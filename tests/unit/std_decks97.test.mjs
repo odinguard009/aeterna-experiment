@@ -63,4 +63,11 @@ test('S97-6 ban lists are per format: the Eternal list does not apply to Standar
   assert.equal(r.l1e, 'limit1'); assert.equal(r.l1s, null); assert.deepEqual(r.mx, [1, 3]);
   assert.match(r.info.checked, /^\d{4}-\d\d-\d\d$/);
 });
+test('S97-8 official 2026-11-21 additions are banned exactly from that date; checked date is current', async () => {
+  const ids = ['BS02-106', 'BS46-RV012', 'BS04-102', 'BS46-RV011', 'BS11-075', 'BS46-RV010', 'BS17-073', 'BS46-RV009', 'BS31-105', 'BS56-076'];
+  const r = await ev((ids) => ({ st: ids.map(i => BS.banStatus(i, 'eternal')), std: ids.map(i => BS.banStatus(i, 'standard')), info: BS.BAN_LIST_INFO }), ids);
+  const on = new Date().toISOString().slice(0, 10) >= '2026-11-21';
+  assert.deepEqual(r.st, ids.map(() => on ? 'banned' : null)); assert.ok(r.std.every(x => x === null));
+  assert.equal(r.info.next, '2026-11-21'); assert.ok(r.info.checked >= '2026-11-08');
+});
 test('S97-7 no page errors', async () => { assert.deepEqual(errors, []); });
