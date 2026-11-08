@@ -3,10 +3,11 @@
    --------------------------------------------------------------------- */
 /* Flash Timing: the defending player gets priority first; every cast gives the other player a chance to respond; it ends when both pass in a row. */
 const successor = (p, inst) => p.spirits.includes(inst) ? inst : (p.spirits.find(x => x.under.includes(inst)) || null);   // an Advent keeps the battle going with the card on top
+const FLASH_PLAY_CAP = 60;
 async function flashTiming(attKey, att, blk) {
   const order = [other(attKey), attKey];
-  let passes = 0, turn = 0, plays = 0;
-  while (passes < 2 && plays < 8 && !G.over) {
+  let passes = 0, turn = 0, plays = 0;      // rules: the window ends only after two passes in a row; FLASH_PLAY_CAP is a loop guard, not a rule (was 8 until 2026-11-09)
+  while (passes < 2 && plays < FLASH_PLAY_CAP && !G.over) {
     const p = G.p[order[turn % 2]];
     const ch = G.noFlash === p.key ? null : p.cpu ? cpuFlashChoice(p, attKey, att, blk) : await humanFlashChoice(p, attKey, att, blk);
     if (ch && ch.cadv) { passes = 0; plays++; if (p.cpu) await doContractAdvent(p, ch.cadv, ch.target, 'flash'); else await humanContractAdvent(ch.cadv, 'flash'); } else if (ch && ch.manifest) { passes = 0; plays++; if (p.cpu) await doManifest(p, ch.manifest, ch.target, 'flash'); else await humanManifest(ch.manifest, 'flash'); } else if (ch && ch.hs) { passes = 0; plays++; await highSpeedSummon(p, ch.hs); } else if (ch && ch.accel) { passes = 0; plays++; await useAccel(p, ch.accel.inst, ch.accel.idx, ch.accel.plan, 'FLASH'); } else if (ch && ch.act) { passes = 0; plays++; await activateFx(p, ch.act.f, ch.act.idx); } else if (ch) { passes = 0; plays++; await castMagic(p, ch); io.view({ type: 'board' }); await wait(650); await flushBursts(); } else passes++;

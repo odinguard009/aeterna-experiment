@@ -52,3 +52,21 @@ Statuses above are taken from the repo's own tests and logs; this stage did not 
 ## Gaps closed in Stage 4
 - Ban data was one revision behind the official page: 10 upcoming bans added with an effective date, `BAN_LIST_INFO` refreshed (`checked: 2026-11-08`, `next: 2026-11-21`), help text updated.
 - Deck builder / pre-match validation already return per-card messages for banned, limited and format-illegal cards; no change needed.
+
+## Audit 2026-11-09 (owner order: gameplay against the current manuals, both formats)
+Sources read this day: Eternal Rule Manual VER.17.0 (English PDF, pages cited) and Standard Comprehensive Rules Ver.1.0 (Japanese PDF, rule numbers cited). Each row was checked in the engine source and pinned by a headless test in `tests/unit/rules_audit_1109.test.mjs` (RA-*), unless the Test column names an older test.
+| Rule | Eternal | Standard | Engine | Status | Test |
+|---|---|---|---|---|---|
+| Life 5, Reserve 3 + Soul Core, hand 4, one optional redraw (first player first) | p.8 | 6-2-1-3/5/7 | `newPlayer`, `15-match.js` | ✅ | RA-01, SR11-01/02 |
+| Steps; Standard has the Second Main Step | p.11 | 7-1-1 | `STEPS`, `STEPS_STANDARD` | ✅ | RA-02 |
+| First turn: no Core Step, no Attack Step (Standard: no Second Main Step either); the Draw Step happens | p.12, p.17 | 7-3-3, 7-7-2, 7-8-2 | `beginTurn`, `intentAttack`, `cpuTurn` | ✅ | RA-03 |
+| Core Step +1 core; Refresh: refresh all cards, all Trash cores back to the Reserve | p.12 | 7-3-2, 7-5-2 | `beginTurn` | ✅ | RA-04 |
+| Costs from Reserve and Field cores (Soul Core too), paid cores to the Trash, reduction per symbol | p.10, 13, 14 | 11-1-1-4/5 | `payCost`, `effCost` | ✅ | existing payment tests |
+| Summon: at least the minimum level's cores; below Lv1 = depleted, cores (and the Soul Core) to the Reserve | p.13, 15, 16 | 3-2-5-4, 10-2-2-5 | `checkDepletion`, `releaseCores` | ✅ | RA-05 |
+| Spirits summoned this turn can attack; only refreshed Spirits attack or block | p.11, 17 | 3-2-4, 8-1-3-1 | `intentAttack`, `canBlockState` | ✅ | existing battle tests |
+| BP tie destroys both; Life loss = attacking symbols; Life cores to the Reserve | p.11-12 | 8-1-5-1, 8-1-6-1 | `doBattleInner`, `lifeTake` | ✅ | existing battle tests |
+| Flash Timing: defender first, ends after two passes in a row | p.19 | 8-1-2-2, 8-1-4-1 | `flashTiming` | ✅ fixed: the window stopped after 8 plays (a loop guard); now 60 | RA-07 |
+| Lose: Life 0, or 0 cards at the start of your own turn (drawing from an empty deck mid-turn does not lose) | p.8 | 1-3-2 | `beginTurn`, `draw` | ✅ | RA-06 |
+| One Burst set per turn in the Main Step; no hand limit | p.13, p.11 | 4-3-4 | `burstSetThisTurn` | ✅ | existing Burst tests |
+| Deck 40+, max 3 per name, ban list | manual | 6-1-1 | `validateDeck` | ✅ | S97-* |
+Findings fixed: 1 (Flash window play cap). No other deviation found in these rows; the open rows of the table above (Succession, constant effects vs "cannot be prevented", Standard-text-in-Eternal reading, Limited<20>, GX numbers) stay open.

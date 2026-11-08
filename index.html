@@ -2851,9 +2851,8 @@ html:not(.layout-pc) #view-lobby .btn.sm{min-height:40px}
 html.layout-mobile .ae-reveal .rv-card{width:clamp(84px,calc(92vw / var(--n) - 10px),118px)}
 html.layout-mobile #action-modal:has(.fxo-list) #modal-actions .modal-btn.primary{font-size:calc(14px*var(--t))}
 html.layout-pc #view-playmat .hand-area .tcg-card:not(:hover):not(.sel):not(:focus-visible) .name{position:absolute;top:28px;bottom:auto;left:4px;right:4px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
-html.layout-pc #view-playmat .hand-area .tcg-card:not(:hover):not(.sel):not(:focus-visible) .bp{position:absolute;top:50px;bottom:auto;left:6px;right:auto}
-html.layout-pc #view-playmat .hand-area .tcg-card:not(:hover):not(.sel):not(:focus-visible) .sym-badge{top:48px;bottom:auto;right:30px;left:auto}
-html.layout-pc #view-playmat .hand-area .tcg-card:not(:hover):not(.sel):not(:focus-visible) .mag-btn{top:48px;left:auto;right:4px}
+html.layout-pc #view-playmat .hand-area .tcg-card:not(:hover):not(.sel):not(:focus-visible) .bp{position:absolute;top:50px;bottom:auto;left:30px;right:auto}
+html.layout-pc #view-playmat .hand-area .tcg-card:not(:hover):not(.sel):not(:focus-visible) .mag-btn{top:48px}
 .ae-reveal.with-dlg{z-index:215;justify-content:flex-start;padding-top:calc(8px + env(safe-area-inset-top,0px));background:linear-gradient(#05080dee,#05080d99 70%,transparent);bottom:auto;pointer-events:none}
 .ae-reveal.with-dlg .rv-card{pointer-events:auto}.ae-reveal.with-dlg .rv-tap{display:none}
 .ae-reveal.with-dlg .rv-card{width:clamp(56px,calc(min(94vw,700px) / var(--n) - 12px),104px)}
@@ -12418,10 +12417,11 @@ function checkInvariants() {
    --------------------------------------------------------------------- */
 /* Flash Timing: the defending player gets priority first; every cast gives the other player a chance to respond; it ends when both pass in a row. */
 const successor = (p, inst) => p.spirits.includes(inst) ? inst : (p.spirits.find(x => x.under.includes(inst)) || null);   // an Advent keeps the battle going with the card on top
+const FLASH_PLAY_CAP = 60;
 async function flashTiming(attKey, att, blk) {
   const order = [other(attKey), attKey];
-  let passes = 0, turn = 0, plays = 0;
-  while (passes < 2 && plays < 8 && !G.over) {
+  let passes = 0, turn = 0, plays = 0;      // rules: the window ends only after two passes in a row; FLASH_PLAY_CAP is a loop guard, not a rule (was 8 until 2026-11-09)
+  while (passes < 2 && plays < FLASH_PLAY_CAP && !G.over) {
     const p = G.p[order[turn % 2]];
     const ch = G.noFlash === p.key ? null : p.cpu ? cpuFlashChoice(p, attKey, att, blk) : await humanFlashChoice(p, attKey, att, blk);
     if (ch && ch.cadv) { passes = 0; plays++; if (p.cpu) await doContractAdvent(p, ch.cadv, ch.target, 'flash'); else await humanContractAdvent(ch.cadv, 'flash'); } else if (ch && ch.manifest) { passes = 0; plays++; if (p.cpu) await doManifest(p, ch.manifest, ch.target, 'flash'); else await humanManifest(ch.manifest, 'flash'); } else if (ch && ch.hs) { passes = 0; plays++; await highSpeedSummon(p, ch.hs); } else if (ch && ch.accel) { passes = 0; plays++; await useAccel(p, ch.accel.inst, ch.accel.idx, ch.accel.plan, 'FLASH'); } else if (ch && ch.act) { passes = 0; plays++; await activateFx(p, ch.act.f, ch.act.idx); } else if (ch) { passes = 0; plays++; await castMagic(p, ch); io.view({ type: 'board' }); await wait(650); await flushBursts(); } else passes++;
