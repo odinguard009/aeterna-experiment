@@ -2026,7 +2026,7 @@
    "Worldswalker",
    "Android"
   ],
-  "text": "Flash - {{Accel|Cost 4 ()}}\nDuring this battle, an \"Android\" family Spirit you control can't be blocked by opposing Spirits. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2][LV3] Flash - (When Attacks)\nOnce per turn, you can use an Accel from your Removed Zone.\n\nDuring Brave [LV2][LV3]\nThis Spirit is unaffected by opposing Spirit/Ultimate/Nexus effects.",
+  "text": "Flash - {{Accel|Cost 4 ( (White Core) (White Core) (White Core))}}\nDuring this battle, an \"Android\" family Spirit you control can't be blocked by opposing Spirits. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2][LV3] Flash - (When Attacks)\nOnce per turn, you can use an Accel from your Removed Zone.\n\nDuring Brave [LV2][LV3]\nThis Spirit is unaffected by opposing Spirit/Ultimate/Nexus effects.",
   "image": "The HolyLanceSteelKnight Leontius.png",
   "block": "48",
   "saga": 10,
@@ -4744,7 +4744,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "This card has \"Fairy\" family.\n\nDuring your End Step, if (Soul Core) is in your Trash, return an exactly-named \"Flower Dance Draw\" from your  Field/Trash to your Hand. This effect can only be used once per turn.\n\nFlash\nDuring this turn, give an opposing Spirit/Ultimate -3000 BP. If it is brought to 0 BP by this effect, destroy it, and draw a card. Then, put this card on your Field.",
+  "text": "This card has \"Fairy\" family.\n\nDuring your End Step, if (Soul Core) is in your Trash, return an exactly-named \"Flower Dance Draw\" from your Field/Trash to your Hand. This effect can only be used once per turn.\n\nFlash\nDuring this turn, give an opposing Spirit/Ultimate -3000 BP. If it is brought to 0 BP by this effect, destroy it, and draw a card. Then, put this card on your Field.",
   "image": "Flower Dance Draw.png",
   "block": "48",
   "saga": 10,
@@ -5628,7 +5628,7 @@
    "Avatar",
    "Galaxian"
   ],
-  "text": "This card's/Accel's reduction symbols are also treated as Red/ Purple/ Green/ White/ Yellow/ Blue.\n\nFlash - {{Accel|Cost 4 ()}}\nRefresh a \"Galaxian\" family Spirit you control. After this effect resolves, put this card face-up on the Removed Zone.\n\n{{Unleash|2|Astral}} [LV1][LV2][LV3] Flash - (Your Attack Step)\nOnce per turn, by putting two cores from any of your six-colored Grandwalker Nexuses to any of your Spirits, during this turn, Cost 5 or more \"Galaxian\" family Spirits you control can't be blocked.",
+  "text": "This card's/Accel's reduction symbols are also treated as Red/ Purple/ Green/ White/ Yellow/ Blue.\n\nFlash - {{Accel|Cost 4 ( (God Core) (God Core) (God Core))}}\nRefresh a \"Galaxian\" family Spirit you control. After this effect resolves, put this card face-up on the Removed Zone.\n\n{{Unleash|2|Astral}} [LV1][LV2][LV3] Flash - (Your Attack Step)\nOnce per turn, by putting two cores from any of your six-colored Grandwalker Nexuses to any of your Spirits, during this turn, Cost 5 or more \"Galaxian\" family Spirits you control can't be blocked.",
   "image": "The ZodiacGoddess Grand-Lilia.png",
   "block": "48",
   "saga": 10,
@@ -7023,7 +7023,7 @@
   "families": [
    "Shellman"
   ],
-  "text": "Flash- (Either Attack Step) You can summon this card from your Removed Zone. When you've done so, banish a total of four Red/Purple/White/facedown cards from the opposing Trash/Removed Zone.\n\nFlash- {{Accel|Cost 2 ()}}\nReturn a Brave on an opposing battling Spirit/Ultimate/Grandwalker Nexus to the Hand. After this effect resolves, put this card face-up on your Removed Zone.",
+  "text": "Flash- (Either Attack Step) You can summon this card from your Removed Zone. When you've done so, banish a total of four Red/Purple/White/facedown cards from the opposing Trash/Removed Zone.\n\nFlash- {{Accel|Cost 2 ( (Green Core))}}\nReturn a Brave on an opposing battling Spirit/Ultimate/Grandwalker Nexus to the Hand. After this effect resolves, put this card face-up on your Removed Zone.",
   "image": "The BeemanKnight Pollistes-Wasp-Ace.png",
   "block": "49",
   "saga": 10,
@@ -7146,7 +7146,7 @@
    "Celeste",
    "Shellman"
   ],
-  "text": "Flash - (Either Attack Step)\nYou can summon this card from your Removed Zone. When you've done so, send three cores from any opposing Grandwalker Nexuses to the Void.\n\nFlash - {{Accel|Cost 3 ()}}\nTarget two opposing Grandwalker Nexuses. Return every non-targeted Grandwalker Nexus to the deckbottom in any order. After this effect resolves, put this card face-up onto the Removed Zone.",
+  "text": "Flash - (Either Attack Step)\nYou can summon this card from your Removed Zone. When you've done so, send three cores from any opposing Grandwalker Nexuses to the Void.\n\nFlash - {{Accel|Cost 3 ( (Green Core) (Green Core))}}\nTarget two opposing Grandwalker Nexuses. Return every non-targeted Grandwalker Nexus to the deckbottom in any order. After this effect resolves, put this card face-up onto the Removed Zone.",
   "image": "The JumpKnight Cruhopper.png",
   "block": "49",
   "saga": 10,
@@ -8180,7 +8180,7 @@
   "families": [
    "Fairy"
   ],
-  "text": "[LV1][LV2]\nWhen you're summoning/using a \"Fairy\" family Spirit card/Magic card, fill one of its  reduction symbols for each Flower Magic card on your Field.\n\n[LV2] (Your Main Step)\nWhen you use a Flower Magic card, return an opposing Nexus to the Hand.",
+  "text": "[LV1][LV2]\nWhen you're summoning/using a \"Fairy\" family Spirit card/Magic card, fill one of its (Yellow Core) reduction symbols for each Flower Magic card on your Field.\n\n[LV2] (Your Main Step)\nWhen you use a Flower Magic card, return an opposing Nexus to the Hand.",
   "image": "The GrandflowerFairy Sunflower.png",
   "block": "49",
   "saga": 10,
@@ -9912,7 +9912,7 @@
    "Celeste",
    "Fairy"
   ],
-  "text": "Type: Flower (While on the Field, all the following effects remain active)\n█ When you're summoning a \"Fairy\" family Spirit card, fulfill one of its  reduction symbols for each Flower Magic card on your Field.\n█ Your Life can only be reduced by one per turn via opposing effects.\n█ Cards can't be discarded from either deck.\n\nMain\nDraw a card. Then, put this card onto your Field.",
+  "text": "Type: Flower (While on the Field, all the following effects remain active)\n█ When you're summoning a \"Fairy\" family Spirit card, fulfill one of its (Yellow Core) reduction symbols for each Flower Magic card on your Field.\n█ Your Life can only be reduced by one per turn via opposing effects.\n█ Cards can't be discarded from either deck.\n\nMain\nDraw a card. Then, put this card onto your Field.",
   "image": "Gardenia Field.png",
   "block": "49",
   "saga": 10,
@@ -10226,7 +10226,7 @@
   "families": [
    "Shellman"
   ],
-  "text": "When this card is revealed from the Deck, it can be added to your Hand.\n\nFlash - {{Accel|Cost 3 ()}}\nExhaust an opposing Cost 4 or less Spirit. Then, return an opposing exhausted Cost 2 Spirit to the deckbottom. The effects of the Spirit returned by this effect can't activate. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2] (When Summoned)\nPut a core from the Void to this Spirit.",
+  "text": "When this card is revealed from the Deck, it can be added to your Hand.\n\nFlash - {{Accel|Cost 3 ( (Green Core) (Green Core))}}\nExhaust an opposing Cost 4 or less Spirit. Then, return an opposing exhausted Cost 2 Spirit to the deckbottom. The effects of the Spirit returned by this effect can't activate. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2] (When Summoned)\nPut a core from the Void to this Spirit.",
   "image": "BS36-021.jpg",
   "block": "49",
   "saga": 10,
@@ -11385,7 +11385,7 @@
    "Ancient Dragon",
    "Creation"
   ],
-  "text": "While this card is in the Removed Zone, all \"Creation\" family cards in your Removed Zone are unaffected by opposing effects.\n\nWhen this card is revealed from the deck by your \"Ancient Dragon\" family Spirit effect, or sent to the Trash by your Red Grandwalker Nexus' effect, you can add it to your Hand.\n\nFlash- {{Accel|Cost 4 ()}}\nDestroy an opposing 7000 BP or less Spirit. After this effect resolves, put this card face-up on your Removed Zone.",
+  "text": "While this card is in the Removed Zone, all \"Creation\" family cards in your Removed Zone are unaffected by opposing effects.\n\nWhen this card is revealed from the deck by your \"Ancient Dragon\" family Spirit effect, or sent to the Trash by your Red Grandwalker Nexus' effect, you can add it to your Hand.\n\nFlash- {{Accel|Cost 4 ( (Red Core) (Red Core) (God Core))}}\nDestroy an opposing 7000 BP or less Spirit. After this effect resolves, put this card face-up on your Removed Zone.",
   "image": "Avatar Dragon Green.png",
   "block": "50",
   "saga": 10,
@@ -12689,7 +12689,7 @@
   "families": [
    "Shellman"
   ],
-  "text": "When this card is revealed from/sent to the Trash from the Deck by your Green effect, you can add it to the Hand.\n\nFlash - (Either Attack Step)\nYou can summon this card from the Removed Zone.\n\nFlash - {{Accel|Cost 3 ()}}\nExhaust an opposing Spirit. Then, return two opposing exhausted Cost 3 or less Spirits to the deckbottom. After this effect resolves, put this card onto your Removed Zone.",
+  "text": "When this card is revealed from/sent to the Trash from the Deck by your Green effect, you can add it to the Hand.\n\nFlash - (Either Attack Step)\nYou can summon this card from the Removed Zone.\n\nFlash - {{Accel|Cost 3 ( (Green Core))}}\nExhaust an opposing Spirit. Then, return two opposing exhausted Cost 3 or less Spirits to the deckbottom. After this effect resolves, put this card onto your Removed Zone.",
   "image": "The SixBladesKnight Chrysis-Ace.jpg",
   "block": "50",
   "saga": 10,
@@ -13847,7 +13847,7 @@
    "Worldswalker",
    "Divine Spirit"
   ],
-  "text": "While this card is in the Removed Zone, every opposing Spirit/Ultimate gets -1000 BP.\n\nFlash - {{Accel|Cost 3 ()}}\nDuring this battle, the symbol of an opposing Grandwalker Nexus becomes zero. After this effect resolves, put this card face-up onto the Removed Zone.",
+  "text": "While this card is in the Removed Zone, every opposing Spirit/Ultimate gets -1000 BP.\n\nFlash - {{Accel|Cost 3 ( (Yellow Core))}}\nDuring this battle, the symbol of an opposing Grandwalker Nexus becomes zero. After this effect resolves, put this card face-up onto the Removed Zone.",
   "image": "The EgytianAngeliaPrincess Ameriel.png",
   "block": "50",
   "saga": 10,
@@ -19738,7 +19738,7 @@
    "Worldswalker",
    "Android"
   ],
-  "text": "Flash- {{Accel|Cost 4 ()}}\nReturn an opposing Spirit to the Hand. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2] (When Summoned/Destroyed)\nYou can summon a Saga Brave card from your Hand, without paying the cost. When you've done so, return two opposing Spirits/Ultimates to the deckbottom, in any order.",
+  "text": "Flash- {{Accel|Cost 4 ( (White Core) (White Core))}}\nReturn an opposing Spirit to the Hand. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2] (When Summoned/Destroyed)\nYou can summon a Saga Brave card from your Hand, without paying the cost. When you've done so, return two opposing Spirits/Ultimates to the deckbottom, in any order.",
   "image": "The SteelKnight Hecateus.png",
   "block": "51",
   "saga": 10,
@@ -21461,7 +21461,7 @@
    "Superstar",
    "Galaxian"
   ],
-  "text": "Flash -  {{Uadvent|During Advent|(Either Attack Step)}}\nBy sending the  from your Reserve/Trash to a \"Superstar\"/\"Galaxian\" family Spirit, stack this from your Hand onto your target Spirit.\n\n[LV1][LV2][LV3] (When Advents/Attacks)\nOnce per turn, this Spirit can refresh. Also, when there is any \"Sagitto\" among this Spirit's pre-Advent cards, if it's your Attack Step, you can send up to two opposing Lives to the Void.\n\n[LV2][LV3] (When Attacks)\nYou can destroy an opposing Spirit/Ultimate with the highest BP.",
+  "text": "Flash -  {{Uadvent|During Advent|(Either Attack Step)}}\nBy sending the (Soul Core) from your Reserve/Trash to a \"Superstar\"/\"Galaxian\" family Spirit, stack this from your Hand onto your target Spirit.\n\n[LV1][LV2][LV3] (When Advents/Attacks)\nOnce per turn, this Spirit can refresh. Also, when there is any \"Sagitto\" among this Spirit's pre-Advent cards, if it's your Attack Step, you can send up to two opposing Lives to the Void.\n\n[LV2][LV3] (When Attacks)\nYou can destroy an opposing Spirit/Ultimate with the highest BP.",
   "image": "The SuperCentaurusDeity Grand-Sagitto-Nova.png",
   "block": "51",
   "saga": 10,
@@ -21501,7 +21501,7 @@
    "Exalted Sword",
    "Celeste"
   ],
-  "text": "Unless you banish a Spirit card from your Hand, this card can't be summoned.\n\nFlash - {{Accel|Cost 3 ()}}\nSend three cores from an opposing Grandwalker Nexus to the Void. After this effect resolves, put this card face-up onto your Removed Zone.",
+  "text": "Unless you banish a Spirit card from your Hand, this card can't be summoned.\n\nFlash - {{Accel|Cost 3 ( (God Core) (God Core))}}\nSend three cores from an opposing Grandwalker Nexus to the Void. After this effect resolves, put this card face-up onto your Removed Zone.",
   "image": "X13-12.jpg",
   "block": "51",
   "saga": 10,
@@ -21543,7 +21543,7 @@
    "Exalted Sword",
    "Celeste"
   ],
-  "text": "Flash - {{Accel|Cost 5 ()}}\nSend two cores from the opposing Field to their Reserve, and draw a card. After this effect resolves, put this card face-up onto the Removed Zone.\n\nDuring Brave (When Attacks)\nTreat this Spirit's color and symbol as colorless. Also, send a core from the opposing Field to their Reserve.",
+  "text": "Flash - {{Accel|Cost 5 ( (Purple Core) (Purple Core))}}\nSend two cores from the opposing Field to their Reserve, and draw a card. After this effect resolves, put this card face-up onto the Removed Zone.\n\nDuring Brave (When Attacks)\nTreat this Spirit's color and symbol as colorless. Also, send a core from the opposing Field to their Reserve.",
   "image": "BS23-X08.jpg",
   "block": "51",
   "saga": 10,
@@ -21587,7 +21587,7 @@
    "Exalted Sword",
    "Celeste"
   ],
-  "text": "Flash - {{Accel|Cost 5 ()}}\nDuring this battle, the opponent can't activate Burst effects. After this effect resolves, put this card face-up onto the Removed Zone. Or, pay one cost to summon it without putting it onto the Removed Zone.\n\nDuring Brave (When Attacks)\nWhen only the opposing Spirit/Ultimate is destroyed by BP comparison, send an opposing Life to their Trash.",
+  "text": "Flash - {{Accel|Cost 5 ( (Green Core) (Green Core) (Green Core))}}\nDuring this battle, the opponent can't activate Burst effects. After this effect resolves, put this card face-up onto the Removed Zone. Or, pay one cost to summon it without putting it onto the Removed Zone.\n\nDuring Brave (When Attacks)\nWhen only the opposing Spirit/Ultimate is destroyed by BP comparison, send an opposing Life to their Trash.",
   "image": "BS19-X07.jpg",
   "block": "51",
   "saga": 10,
@@ -21631,7 +21631,7 @@
    "Exalted Sword",
    "Celeste"
   ],
-  "text": "Flash- {{Accel|Cost 5 ()}}\nDuring this battle, one of your Spirits can't be blocked. After this effect resolves, put this card face-up onto your Removed Zone.\n\nDuring Brave (When Attacks/Blocks)\nPut a core from the Void to this Spirit. Also, once per Step, this Spirit refreshes.",
+  "text": "Flash- {{Accel|Cost 5 ( (White Core) (White Core) (White Core))}}\nDuring this battle, one of your Spirits can't be blocked. After this effect resolves, put this card face-up onto your Removed Zone.\n\nDuring Brave (When Attacks/Blocks)\nPut a core from the Void to this Spirit. Also, once per Step, this Spirit refreshes.",
   "image": "BS21-X07.jpg",
   "block": "51",
   "saga": 10,
@@ -21675,7 +21675,7 @@
    "Exalted Sword",
    "Worldswalker"
   ],
-  "text": "Flash- {{Accel|Cost 5 ()}}\nIf your Life is five or less, put a core from the Void to your Life. After this effect resolves, put this card face-up onto the Removed Zone.\n\nDuring Brave (When Attacks)\nWhile braved to an \"Imaginary Beast\" family Spirit, when this Spirit is blocked, refresh it, and if it wasn't blocked, put a core from the Void to your Life.",
+  "text": "Flash- {{Accel|Cost 5 ( (Yellow Core) (Yellow Core))}}\nIf your Life is five or less, put a core from the Void to your Life. After this effect resolves, put this card face-up onto the Removed Zone.\n\nDuring Brave (When Attacks)\nWhile braved to an \"Imaginary Beast\" family Spirit, when this Spirit is blocked, refresh it, and if it wasn't blocked, put a core from the Void to your Life.",
   "image": "BS22-X08.jpg",
   "block": "51",
   "saga": 10,
@@ -21718,7 +21718,7 @@
    "Exalted Sword",
    "Celeste"
   ],
-  "text": "Flash - {{Accel|Cost 2 ()}}\nDuring this turn, the \"opposing deck discarding/banishing effects\" of your Spirits discard/banish +1 card. After this effect resolves, put this card face-up onto the Removed Zone.\n\nDuring Brave {{Assault|2}} (When Attacks)\nThis Spirit can, up to twice per turn, be refreshed by exhausting one of your Nexuses.",
+  "text": "Flash - {{Accel|Cost 2 ( (Blue Core))}}\nDuring this turn, the \"opposing deck discarding/banishing effects\" of your Spirits discard/banish +1 card. After this effect resolves, put this card face-up onto the Removed Zone.\n\nDuring Brave {{Assault|2}} (When Attacks)\nThis Spirit can, up to twice per turn, be refreshed by exhausting one of your Nexuses.",
   "image": "BS19-X08.jpg",
   "block": "51",
   "saga": 10,

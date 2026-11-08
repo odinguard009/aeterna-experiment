@@ -671,7 +671,7 @@
    "Bannerace",
    "Spiritual Beast"
   ],
-  "text": "(Once per Turn: Same Name) During your Main Step, if you control any Purple Flag Nexus, including those in pre-advent condition, you can set this card from the Trash. When you've done so, your counter +1.\n\n{{Mirage|Cost 2 ()}}\nDuring Set\nWhile you control two or more \"The DemonArmyFlagbearer Amon\", including those in Trash/Soul State/pre-advent condition, all Purple \"Bannerace\" family cards in your Trash are unaffected by opposing effects. This effect can't be prevented by opposing effects.",
+  "text": "(Once per Turn: Same Name) During your Main Step, if you control any Purple Flag Nexus, including those in pre-advent condition, you can set this card from the Trash. When you've done so, your counter +1.\n\n{{Mirage|Cost 2 ( (Purple Core))}}\nDuring Set\nWhile you control two or more \"The DemonArmyFlagbearer Amon\", including those in Trash/Soul State/pre-advent condition, all Purple \"Bannerace\" family cards in your Trash are unaffected by opposing effects. This effect can't be prevented by opposing effects.",
   "image": "BS76-010.png",
   "block": "76",
   "saga": 17,
@@ -1165,7 +1165,7 @@
    "Bannerace",
    "Song Bird"
   ],
-  "text": "(Once per Turn: Same Name) When this card is discarded from the Hand by your Green effect, you can set it without paying the cost.\n\n{{Mirage|Cost 2 ()}}\nDuring Set\n(Once per Turn: Same Name) When activating the (When Advents/Deployed) effect written on your \"The AdventureFlagbearer Liber\", including those in pre-advent condition, you can activate it ignoring (Once per Turn: Same Name).",
+  "text": "(Once per Turn: Same Name) When this card is discarded from the Hand by your Green effect, you can set it without paying the cost.\n\n{{Mirage|Cost 2 ( (Green Core))}}\nDuring Set\n(Once per Turn: Same Name) When activating the (When Advents/Deployed) effect written on your \"The AdventureFlagbearer Liber\", including those in pre-advent condition, you can activate it ignoring (Once per Turn: Same Name).",
   "image": "BS76-021.png",
   "block": "76",
   "saga": 17,
@@ -1295,7 +1295,7 @@
    "Devotee",
    "Weapon Insect"
   ],
-  "text": "{{Mirage|Cost 2 ()}}\nDuring Set\nWhile you control any \"Contractor Ra-Harakhti\", including those in Soul State, you can add a \"Weapon Insect\" family card with Mani revealed from the deck by your effect to the Hand.\n\n[LV1-2] (When Summoned)\nYour counter can +1. Then, you can reveal three cards from your decktop. Among them, add a \"Weapon Insect\" family card with Mani to the Hand. Return any remaining cards to the deckbottom.",
+  "text": "{{Mirage|Cost 2 ( (Green Core))}}\nDuring Set\nWhile you control any \"Contractor Ra-Harakhti\", including those in Soul State, you can add a \"Weapon Insect\" family card with Mani revealed from the deck by your effect to the Hand.\n\n[LV1-2] (When Summoned)\nYour counter can +1. Then, you can reveal three cards from your decktop. Among them, add a \"Weapon Insect\" family card with Mani to the Hand. Return any remaining cards to the deckbottom.",
   "image": "BS76-024.png",
   "block": "76",
   "saga": 17,
@@ -1854,7 +1854,7 @@
    "Bannerace",
    "Glow Insect"
   ],
-  "text": "When this card is revealed from the deck, if you don't have a Mirage set, you can set it without paying the cost.\n\n{{Mirage|Cost 2 ()}}\nDuring Set\nWhen you Flag Contract Advents, you can send out one of your \"Platinum Bug\" Tokens. When you've done so, during this turn, that Token is unaffected by opposing effects.",
+  "text": "When this card is revealed from the deck, if you don't have a Mirage set, you can set it without paying the cost.\n\n{{Mirage|Cost 2 ( (White Core))}}\nDuring Set\nWhen you Flag Contract Advents, you can send out one of your \"Platinum Bug\" Tokens. When you've done so, during this turn, that Token is unaffected by opposing effects.",
   "image": "BS76-037.png",
   "block": "76",
   "saga": 17,
@@ -2540,7 +2540,7 @@
    "Devotee",
    "Hunter Beast"
   ],
-  "text": "When this card is sent to the Trash by your Yellow Mirage effect, during this turn, one of your \"Hunter Beast\" family Spirits can't be blocked. Then, you can summon this card.\n\n{{Mirage|Cost 3 ()}}\nDuring Set (Your Attack Step)\nWhen your Cost 4 or more “Hunter Beast” family Spirit attacks, you can send a card from your decktop to the Trash. If that card's cost is equal or inferior to the attacking target's, send a core from the opposing Life to the Reserve.",
+  "text": "When this card is sent to the Trash by your Yellow Mirage effect, during this turn, one of your \"Hunter Beast\" family Spirits can't be blocked. Then, you can summon this card.\n\n{{Mirage|Cost 3 ( (Yellow Core) (Yellow Core))}}\nDuring Set (Your Attack Step)\nWhen your Cost 4 or more “Hunter Beast” family Spirit attacks, you can send a card from your decktop to the Trash. If that card's cost is equal or inferior to the attacking target's, send a core from the opposing Life to the Reserve.",
   "image": "BS76-049.png",
   "block": "76",
   "saga": 17,
@@ -2758,7 +2758,7 @@
    "Artificial Soldier",
    "Soldier"
   ],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (When Set)\nDuring this turn, one of your \"Primordial\" & \"Soldier\" family Spirits is treated as being on its highest level.\n\n[LV1-2] (When Summoned)\nYou can destroy an opposing Cost 3 or less Spirit/Ultimate.",
+  "text": "{{Mirage|Cost 3 ( (Blue Core) (Blue Core))}}\nDuring Set (When Set)\nDuring this turn, one of your \"Primordial\" & \"Soldier\" family Spirits is treated as being on its highest level.\n\n[LV1-2] (When Summoned)\nYou can destroy an opposing Cost 3 or less Spirit/Ultimate.",
   "image": "BS76-053.png",
   "block": "76",
   "saga": 17,
@@ -3052,7 +3052,7 @@
    "Fusion Beast",
    "Soldier"
   ],
-  "text": "{{Mirage|Cost 6 ()}}\nDuring Set (When Set)\nYou can, ignoring the cost of Braves, destroy an opposing Cost 7 or less Spirit/Ultimate.\n\n[LV1-2-3]\nThe opponent can only use Magic cards once per turn.\n\n[LV2-3] (When Attacks)\nOnce per turn, by destroying a Nexus you or the opponent controls, refresh this Spirit.",
+  "text": "{{Mirage|Cost 6 ( (Blue Core) (Blue Core) (Blue Core))}}\nDuring Set (When Set)\nYou can, ignoring the cost of Braves, destroy an opposing Cost 7 or less Spirit/Ultimate.\n\n[LV1-2-3]\nThe opponent can only use Magic cards once per turn.\n\n[LV2-3] (When Attacks)\nOnce per turn, by destroying a Nexus you or the opponent controls, refresh this Spirit.",
   "image": "BS76-059.png",
   "block": "76",
   "saga": 17,
@@ -5679,7 +5679,7 @@
    "Fusion Beast",
    "Soldier"
   ],
-  "text": "{{Mirage|Cost 5 ()}}\nDuring Set (When Set)\nYou can exhaust any numbeer of Nexuses/Grandwalker Nexuses you control, and for each target exhausted, refresh a Cost 5 or more \"Soldier\" family Spirit you control.\n\nDuring Set Flash - (Either Attack Step)\nIf you have six counters or more, you can summon this Mirage.\n\n[LV2-3] (When Attacks/Blocks)\nYou can target an opposing Spirit/Ultimate. Unless the opponent discards a number of cards from the opposing decktop equal to that target's cost, destroy the chosen target.",
+  "text": "{{Mirage|Cost 5 ( (Blue Core) (Blue Core) (Blue Core))}}\nDuring Set (When Set)\nYou can exhaust any numbeer of Nexuses/Grandwalker Nexuses you control, and for each target exhausted, refresh a Cost 5 or more \"Soldier\" family Spirit you control.\n\nDuring Set Flash - (Either Attack Step)\nIf you have six counters or more, you can summon this Mirage.\n\n[LV2-3] (When Attacks/Blocks)\nYou can target an opposing Spirit/Ultimate. Unless the opponent discards a number of cards from the opposing decktop equal to that target's cost, destroy the chosen target.",
   "image": "BS76-X13.png",
   "block": "76",
   "saga": 17,
@@ -5964,7 +5964,7 @@
    "Bannerace",
    "Lava Fish"
   ],
-  "text": "Flash - {{Flag Contract Advent|Vermillion Contract|(Your Turn)}}\nBy sending your  to the Trash, stack this from the Hand onto your target Spirit/Nexus.\n\n[LV1-2-3] (When Summoned/Advents)\nYou can reveal three cards from your decktop. Among them, add a Red \"Bannerace\" family card to the Hand. Discard any remaining cards.\n\n[LV2-3] (End of Your Main Step)\nYou can send three cores from an opposing Grandwalker Nexus to the Void. Then, (Once per Turn: Same Name) by paying two costs, destroy an opposing Nexus",
+  "text": "Flash - {{Flag Contract Advent|Vermillion Contract|(Your Turn)}}\nBy sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit/Nexus.\n\n[LV1-2-3] (When Summoned/Advents)\nYou can reveal three cards from your decktop. Among them, add a Red \"Bannerace\" family card to the Hand. Discard any remaining cards.\n\n[LV2-3] (End of Your Main Step)\nYou can send three cores from an opposing Grandwalker Nexus to the Void. Then, (Once per Turn: Same Name) by paying two costs, destroy an opposing Nexus",
   "image": null,
   "block": "77",
   "saga": 17,
@@ -6163,7 +6163,7 @@
    "Bannerace",
    "Dark Snake"
   ],
-  "text": "{{Mirage|Cost 2 ()}}\nDuring Set (When Set)\n(Once per Turn: Same Name) If you control two or more \"Amon\", you can send a core, besides , from your Reserve to your Life.\n\n[LV1-2] (When Summoned/Attacks)\n(Once per Turn: Same Name) You can send a card from your decktop to the Trash. If that's a Purple \"Bannerace\" family card, draw a card.",
+  "text": "{{Mirage|Cost 2 ( (Purple Core))}}\nDuring Set (When Set)\n(Once per Turn: Same Name) If you control two or more \"Amon\", you can send a core, besides , from your Reserve to your Life.\n\n[LV1-2] (When Summoned/Attacks)\n(Once per Turn: Same Name) You can send a card from your decktop to the Trash. If that's a Purple \"Bannerace\" family card, draw a card.",
   "image": null,
   "block": "77",
   "saga": 17,
@@ -6999,7 +6999,7 @@
    "Bannerace",
    "Dark Artes"
   ],
-  "text": "When your Life would be reduced by an opposing effect, by discarding this card from the Removed Zone, your Life won't be reduced.\n\nFlash - {{Accel|Cost 4 ()}}\nReturn an opposing LV1/LV2 Spirit to the Hand. Then, (Once per Turn: Same Name) you can return a \"Bannerace\" family Spirit card from your Removed Zone to the Hand. After this effect resolves, put this card onto the Removed Zone.",
+  "text": "When your Life would be reduced by an opposing effect, by discarding this card from the Removed Zone, your Life won't be reduced.\n\nFlash - {{Accel|Cost 4 ( (Yellow Core) (Yellow Core))}}\nReturn an opposing LV1/LV2 Spirit to the Hand. Then, (Once per Turn: Same Name) you can return a \"Bannerace\" family Spirit card from your Removed Zone to the Hand. After this effect resolves, put this card onto the Removed Zone.",
   "image": null,
   "block": "77",
   "saga": 17,
@@ -7229,7 +7229,7 @@
    "Bannerace",
    "Fighting Spirit"
   ],
-  "text": "Flash - {{Flag Contract Advent|Blue-only & Bannerace & Cost 3 or more|(Either Attack Step)}}\nBy sending your  to the Trash, stack this from the Hand onto your target Spirit/Nexus.\n\n[LV1-2-3] (When Advents/Attacks)\nYou can destroy up to two opposing Cost 7 or less Spirits/Ultimates, and for each target destroyed, you can send three cores from any opposing Grandwalker Nexuses to the Void.\n\nDuring Advent [LV2-3]\n(Once per Turn: Same Name) When your Blue \"Bannerace\" family \"Opposing Hand Discarding\" effect activates, if no cards are discarded, you can put two cores from the Void to this Spirit.",
+  "text": "Flash - {{Flag Contract Advent|Blue-only & Bannerace & Cost 3 or more|(Either Attack Step)}}\nBy sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit/Nexus.\n\n[LV1-2-3] (When Advents/Attacks)\nYou can destroy up to two opposing Cost 7 or less Spirits/Ultimates, and for each target destroyed, you can send three cores from any opposing Grandwalker Nexuses to the Void.\n\nDuring Advent [LV2-3]\n(Once per Turn: Same Name) When your Blue \"Bannerace\" family \"Opposing Hand Discarding\" effect activates, if no cards are discarded, you can put two cores from the Void to this Spirit.",
   "image": null,
   "block": "77",
   "saga": 17,
@@ -7381,7 +7381,7 @@
    "Bannerace",
    "Glow Insect"
   ],
-  "text": "This Brave doesn't exhaust and, while in Spirit condition, can't attack nor block.\n\nFlash- {{Accel|Cost 2 ()}}\nSend out up to one of your \"Platinum Bug\" Tokens. After this effect resolves, put this card onto the Removed Zone.\n\n During Left/Right Brave (When Attacks)\nYou can return an opposing Spirit with a cost equal or inferior to this Spirit's to the deckbottom.",
+  "text": "This Brave doesn't exhaust and, while in Spirit condition, can't attack nor block.\n\nFlash- {{Accel|Cost 2 ( (White Core))}}\nSend out up to one of your \"Platinum Bug\" Tokens. After this effect resolves, put this card onto the Removed Zone.\n\n During Left/Right Brave (When Attacks)\nYou can return an opposing Spirit with a cost equal or inferior to this Spirit's to the deckbottom.",
   "image": null,
   "block": "77",
   "saga": 17,
@@ -8461,7 +8461,7 @@
    "Devotee",
    "Machine Beast"
   ],
-  "text": "Main - {{Accel|Cost 3 ()}}\nReveal three cards from your decktop. Among them, add an Imagine Brave card, and a \"Bannerace\"/\"Devotee\"/\"Concluser\"/\"God-King\" family card to the Hand. Discard any remaining cards. After this effect resolves, put this card onto the Removed Zone.\n\n[LV1-2] (When Summoned)\nWhen summoned from the Removed Zone, you can summon an Imagine Brave card from your Hand/Removed Zone, without paying the cost. When you've done so, you can draw a card.",
+  "text": "Main - {{Accel|Cost 3 ( (White Core) (White Core))}}\nReveal three cards from your decktop. Among them, add an Imagine Brave card, and a \"Bannerace\"/\"Devotee\"/\"Concluser\"/\"God-King\" family card to the Hand. Discard any remaining cards. After this effect resolves, put this card onto the Removed Zone.\n\n[LV1-2] (When Summoned)\nWhen summoned from the Removed Zone, you can summon an Imagine Brave card from your Hand/Removed Zone, without paying the cost. When you've done so, you can draw a card.",
   "image": null,
   "block": "77",
   "saga": 17,
@@ -8626,7 +8626,7 @@
    "Bannerace",
    "Nightling"
   ],
-  "text": "Flash - {{Flag Contract Advent|Butler Contract & C1 or more|(Either Attack Step)}}\nBy sending your  to the Trash, stack this from the Hand onto your target Spirit/Nexus.\n\nThis card/Spirit is also treated as being exactly named \"The DemonArmyFlagbearer Amon\".\n\nDuring your Attack Step, when you would activate the \"Core Removal Effect\" of your \"The DemonArmyFlagbearer Amon\", by banishing this card from the Trash, that effect can't be prevented by opposing effects.\n\n[LV1-2-3] (When Advents/Attacks)\nYou can send three cards from your decktop to the Trash. Then, you can send one core from an opposing Spirit to the Reserve for each \"The DemonArmyFlagbearer Amon\" in your Trash.",
+  "text": "Flash - {{Flag Contract Advent|Butler Contract & C1 or more|(Either Attack Step)}}\nBy sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit/Nexus.\n\nThis card/Spirit is also treated as being exactly named \"The DemonArmyFlagbearer Amon\".\n\nDuring your Attack Step, when you would activate the \"Core Removal Effect\" of your \"The DemonArmyFlagbearer Amon\", by banishing this card from the Trash, that effect can't be prevented by opposing effects.\n\n[LV1-2-3] (When Advents/Attacks)\nYou can send three cards from your decktop to the Trash. Then, you can send one core from an opposing Spirit to the Reserve for each \"The DemonArmyFlagbearer Amon\" in your Trash.",
   "image": null,
   "block": "77",
   "saga": 17,

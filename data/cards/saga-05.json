@@ -16064,7 +16064,7 @@
    "Fighting Spirit",
    "Astral Soul"
   ],
-  "text": "[LV1][LV2][LV3] Assault: 1 - (When Attacks) This spirit can, once per turn, be refreshed by exhausting one of your Nexuses.\n\n [LV2][LV3] (Your Attack Step) When your Nexuses are exhausted by the  \"Assault\" effect of your Spirits/Ultimates, destroy an opposing Nexus.",
+  "text": "[LV1][LV2][LV3] Assault: 1 - (When Attacks) This spirit can, once per turn, be refreshed by exhausting one of your Nexuses.\n\n [LV2][LV3] (Your Attack Step) When your Nexuses are exhausted by the \"Assault\" effect of your Spirits/Ultimates, destroy an opposing Nexus.",
   "image": "The Giant Cepheus.jpg",
   "block": "27",
   "saga": 5,
@@ -19178,7 +19178,7 @@
    "Astral Guardian",
    "Shellman"
   ],
-  "text": "[LV1][LV2] (When Summoned) Put a core from the Void to this Spirit. Also, put a core from the Void to another \"Astral Guardian\" family Spirit you control.\n\n [LV2] (Your Attack Step) When the opposing Life is decreased due to attacks from your  \"Astral Guardian\" family Brave Spirits, send an opposing life to their Trash.",
+  "text": "[LV1][LV2] (When Summoned) Put a core from the Void to this Spirit. Also, put a core from the Void to another \"Astral Guardian\" family Spirit you control.\n\n [LV2] (Your Attack Step) When the opposing Life is decreased due to attacks from your \"Astral Guardian\" family Brave Spirits, send an opposing life to their Trash.",
   "image": "Cancerd-Reverse.jpg",
   "block": "28",
   "saga": 5,

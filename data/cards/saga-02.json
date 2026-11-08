@@ -5715,7 +5715,7 @@
    "Infernal Lord",
    "Astral Soul"
   ],
-  "text": "{{Immortality|Cost 5/6}} (Either Attack Step)\nYou can summon this Spirit card from the Trash when your Cost 5/6 Spirit is destroyed.\n\n[LV1][LV2]\nGive every Spirit card with Immortality in your Trash a  reduction symbol.",
+  "text": "{{Immortality|Cost 5/6}} (Either Attack Step)\nYou can summon this Spirit card from the Trash when your Cost 5/6 Spirit is destroyed.\n\n[LV1][LV2]\nGive every Spirit card with Immortality in your Trash a (Purple Core) reduction symbol.",
   "image": "Glasyahound.jpg",
   "block": "11",
   "saga": 2,
@@ -14367,7 +14367,7 @@
   "families": [
    "Divine Spirit"
   ],
-  "text": "[LV1][LV2] (Either Attack Step)\nCost 0/1/4 Spirits can't attack.\n\n[LV2]\nGive every \"Divine Spirit\" family Spirit card in your Hand a  reduction symbol.",
+  "text": "[LV1][LV2] (Either Attack Step)\nCost 0/1/4 Spirits can't attack.\n\n[LV2]\nGive every \"Divine Spirit\" family Spirit card in your Hand a (Yellow Core) reduction symbol.",
   "image": "The Angelia of Olimpics Och.png",
   "block": "13",
   "saga": 2,

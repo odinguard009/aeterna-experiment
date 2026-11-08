@@ -453,7 +453,7 @@
    "Proximate",
    "Machine Dragon"
   ],
-  "text": "Flash - (Either Attack Step)\nIf you have a Red/White Mirage set, you can summon this card from your Hand as Cost 4 ().\n\n[LV1][LV2][LV3] (When Summoned)\nYou can destroy an opposing Spirit with BP equal or inferior to this Spirit's.\n\n[LV2][LV3] (Your Attack Step)\nWhile your \"Machine Dragon\" family Spirit is attacking, the opponent can't end the Attack Step via effects.",
+  "text": "Flash - (Either Attack Step)\nIf you have a Red/White Mirage set, you can summon this card from your Hand as Cost 4 ( (Red Core) (Red Core)).\n\n[LV1][LV2][LV3] (When Summoned)\nYou can destroy an opposing Spirit with BP equal or inferior to this Spirit's.\n\n[LV2][LV3] (Your Attack Step)\nWhile your \"Machine Dragon\" family Spirit is attacking, the opponent can't end the Attack Step via effects.",
   "image": "The ButterflyDragon Farfalla 2.png",
   "block": "56",
   "saga": 12,
@@ -1103,7 +1103,7 @@
    "Proximate",
    "Blade Insect"
   ],
-  "text": "{{Mirage|Cost 2 ()}}\nDuring Set\nNeither player can draw with Purple/Blue Spirit effects. Also, while your “Blade Insect” family Spirit is attacking, the opponent can't end the Attack Step via effects.\n\n[LV2] (When Depleted/Destroyed by the Opponent)\nYou can return this Spirit to the Hand.",
+  "text": "{{Mirage|Cost 2 ( (Green Core))}}\nDuring Set\nNeither player can draw with Purple/Blue Spirit effects. Also, while your “Blade Insect” family Spirit is attacking, the opponent can't end the Attack Step via effects.\n\n[LV2] (When Depleted/Destroyed by the Opponent)\nYou can return this Spirit to the Hand.",
   "image": "Drone Ant.png",
   "block": "56",
   "saga": 12,
@@ -1251,7 +1251,7 @@
    "Proximate",
    "Blade Insect"
   ],
-  "text": "{{Mirage|Cost 2 ()}}\nDuring Set\nNeither player can draw via Yellow/Blue Spirit/Brave effects.\n\n[LV1][LV2] (When Summoned)\nYou can destroy all opposing non-\"Primal\" family Grandwalker Nexuses. After this effect resolves, banish all Grandwalker Nexus cards from the opposing Trash.",
+  "text": "{{Mirage|Cost 2 ( (Green Core))}}\nDuring Set\nNeither player can draw via Yellow/Blue Spirit/Brave effects.\n\n[LV1][LV2] (When Summoned)\nYou can destroy all opposing non-\"Primal\" family Grandwalker Nexuses. After this effect resolves, banish all Grandwalker Nexus cards from the opposing Trash.",
   "image": "Scarab Beetle Drone.png",
   "block": "56",
   "saga": 12,
@@ -3072,7 +3072,7 @@
    }
   ],
   "families": [],
-  "text": "{{mirage|Cost 2 ()}}\nDuring Set Flash - (Your Turn)\nYou can discard a Cost 4 or more \"Machine Dragon\" family card from your Hand. When you've done so, destroy an opposing Nexus/Grandwalker Nexus, and the effects of the destroyed Nexus can't activate.\n\n[LV1] (Your Draw Step)\nIncrease the number of cards you draw by +1. After you draw, discard a card from your Hand.",
+  "text": "{{mirage|Cost 2 ( (Red Core))}}\nDuring Set Flash - (Your Turn)\nYou can discard a Cost 4 or more \"Machine Dragon\" family card from your Hand. When you've done so, destroy an opposing Nexus/Grandwalker Nexus, and the effects of the destroyed Nexus can't activate.\n\n[LV1] (Your Draw Step)\nIncrease the number of cards you draw by +1. After you draw, discard a card from your Hand.",
   "image": "Dragons' Mirage.png",
   "block": "56",
   "saga": 12,
@@ -3148,7 +3148,7 @@
    }
   ],
   "families": [],
-  "text": "{{mirage|Cost 2 ()}}\nDuring Set (Your Draw Step)\nBy discarding a Purple/Blue \"Astroblazer\" family card from your Hand, increase the number of cards you draw by +2.\n\n[LV1][LV2] (Opposing Turn)\nWhen opposing Spirits exhaust, draw a card.\n\n[LV2] (Your Attack Step)\nWhen your Purple/Blue Cost 5 or more Spirit attacks, send two cores from any opposing Spirits/Ultimates to the Trash.",
+  "text": "{{mirage|Cost 2 ( (Purple Core))}}\nDuring Set (Your Draw Step)\nBy discarding a Purple/Blue \"Astroblazer\" family card from your Hand, increase the number of cards you draw by +2.\n\n[LV1][LV2] (Opposing Turn)\nWhen opposing Spirits exhaust, draw a card.\n\n[LV2] (Your Attack Step)\nWhen your Purple/Blue Cost 5 or more Spirit attacks, send two cores from any opposing Spirits/Ultimates to the Trash.",
   "image": "Phantom Mirage.png",
   "block": "56",
   "saga": 12,
@@ -3227,7 +3227,7 @@
    }
   ],
   "families": [],
-  "text": "{{mirage|Cost 3 ()}}\nDuring Set (Either Attack Step)\nEach Cost 4/6/8 \"Astroblazer\"/\"Blade Insect\" family Spirit you control gains +6000 BP, and when it attacks, heavy exhaust an opposing Spirit/Ultimate.\nheb\n\n[LV1]\nWhen the opponent reduces your Life, either draw a card or destroy an opposing non-\"Primal\" family Grandwalker Nexus. This effect can't be prevented by Grandphosis.",
+  "text": "{{mirage|Cost 3 ( (Green Core))}}\nDuring Set (Either Attack Step)\nEach Cost 4/6/8 \"Astroblazer\"/\"Blade Insect\" family Spirit you control gains +6000 BP, and when it attacks, heavy exhaust an opposing Spirit/Ultimate.\nheb\n\n[LV1]\nWhen the opponent reduces your Life, either draw a card or destroy an opposing non-\"Primal\" family Grandwalker Nexus. This effect can't be prevented by Grandphosis.",
   "image": "Nature Mirage.png",
   "block": "56",
   "saga": 12,
@@ -3265,7 +3265,7 @@
    }
   ],
   "families": [],
-  "text": "{{mirage|Cost 3 ()}}\nDuring Set\nWhen your White-only Spirit is summoned by paying the cost, return an opposing Spirit with a cost equal or inferior to that Spirit's to the deckbottom.\n\n[LV1][LV2] (Either Main Step)\nWhen summoning/deploying Cost 3 or less cards, neither player can use reduction symbols to reduce the costs.\n\n[LV2] (Opposing Attack Step)\nEvery White-only Spirit you control gains +3000 BP.",
+  "text": "{{mirage|Cost 3 ( (White Core))}}\nDuring Set\nWhen your White-only Spirit is summoned by paying the cost, return an opposing Spirit with a cost equal or inferior to that Spirit's to the deckbottom.\n\n[LV1][LV2] (Either Main Step)\nWhen summoning/deploying Cost 3 or less cards, neither player can use reduction symbols to reduce the costs.\n\n[LV2] (Opposing Attack Step)\nEvery White-only Spirit you control gains +3000 BP.",
   "image": "Mechanical Mirage.png",
   "block": "56",
   "saga": 12,
@@ -3304,7 +3304,7 @@
    }
   ],
   "families": [],
-  "text": "{{mirage|Cost 3 ()}}\nDuring Set (Either Attack Step)\nWhen you are using a Yellow-only Magic card, fulfill two of its reduction symbols. After that Magic effect resolves, if your Hand has four cards or less, draw a card.\n\n[LV1][LV2] (When Deployed)\nYou can reveal two cards from your decktop. Among them, add a Green/Yellow \"Astroblazer\" family card to the Hand. Discard any remaining cards.\n\n[LV2] (Either Attack Step)\nNeither player can deploy Nexus cards.",
+  "text": "{{mirage|Cost 3 ( (Yellow Core))}}\nDuring Set (Either Attack Step)\nWhen you are using a Yellow-only Magic card, fulfill two of its reduction symbols. After that Magic effect resolves, if your Hand has four cards or less, draw a card.\n\n[LV1][LV2] (When Deployed)\nYou can reveal two cards from your decktop. Among them, add a Green/Yellow \"Astroblazer\" family card to the Hand. Discard any remaining cards.\n\n[LV2] (Either Attack Step)\nNeither player can deploy Nexus cards.",
   "image": "Witch Mirage.png",
   "block": "56",
   "saga": 12,
@@ -3344,7 +3344,7 @@
    }
   ],
   "families": [],
-  "text": "{{mirage|Cost 4 ()}}\nDuring Set (Your Attack Step)\nWhile your Purple/Blue \"Astroblazer\" family Spirit is attacking, the opponent can't block unless they discard a card from their Hand.\n\n[LV1][LV2]\nWhile your Hand has five or less cards, your Hand is unaffected by opposing effects.\n\n[LV2] (Your Attack Step)\nThe opponent cannot use Magic cards/Accel from the Hand/Removed Zone unless they pay two extra costs.",
+  "text": "{{mirage|Cost 4 ( (Blue Core) (Blue Core) (Purple Core))}}\nDuring Set (Your Attack Step)\nWhile your Purple/Blue \"Astroblazer\" family Spirit is attacking, the opponent can't block unless they discard a card from their Hand.\n\n[LV1][LV2]\nWhile your Hand has five or less cards, your Hand is unaffected by opposing effects.\n\n[LV2] (Your Attack Step)\nThe opponent cannot use Magic cards/Accel from the Hand/Removed Zone unless they pay two extra costs.",
   "image": "Abyssal Mirage.png",
   "block": "56",
   "saga": 12,
@@ -3418,7 +3418,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "{{mirage|Cost 3 ()}}\nDuring Set (When Set)\nDestroy an opposing 5000 BP or less Spirit. Then, if you control any Red symbols, destroy an opposing Nexus.\n\nFlash\nDestroy an opposing 15000 BP or less Spirit/Ultimate. Or, negate an opposing active White Magic/Accel effect, other than on-field effects.",
+  "text": "{{mirage|Cost 3 ( (Red Core) (Red Core))}}\nDuring Set (When Set)\nDestroy an opposing 5000 BP or less Spirit. Then, if you control any Red symbols, destroy an opposing Nexus.\n\nFlash\nDestroy an opposing 15000 BP or less Spirit/Ultimate. Or, negate an opposing active White Magic/Accel effect, other than on-field effects.",
   "image": "Laser Volley.png",
   "block": "56",
   "saga": 12,
@@ -3451,7 +3451,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "{{mirage|Cost 3 ()}}\nDuring Set (When Set)\nDraw a card.\n\nDuring Set (Your Attack Step)\nWhile you control any \"The Death\"-named Spirit, when your effect depletes/destroys opposing Spirits, send an opposing Life to the Reserve.\n\nFlash\nSend two cores from an opposing Spirit/Ultimate to the Reserve.",
+  "text": "{{mirage|Cost 3 ( (Purple Core) (Blue Core))}}\nDuring Set (When Set)\nDraw a card.\n\nDuring Set (Your Attack Step)\nWhile you control any \"The Death\"-named Spirit, when your effect depletes/destroys opposing Spirits, send an opposing Life to the Reserve.\n\nFlash\nSend two cores from an opposing Spirit/Ultimate to the Reserve.",
   "image": "BS56 074.png",
   "block": "56",
   "saga": 12,
@@ -3496,7 +3496,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "{{mirage|Cost 2 ()}}\nDuring Set (Start of Opposing Attack Step)\nYou can heavy exhaust an opposing Cost 4 or less Spirit/Ultimate. When you've done so, send three cores from any opposing Grandwalker Nexuses to the Void.\n\nFlash\nHeavy exhaust an opposing Spirit/Ultimate. Or, refresh a \"Blade Insect\" family Spirit you control.",
+  "text": "{{mirage|Cost 2 ( (Green Core))}}\nDuring Set (Start of Opposing Attack Step)\nYou can heavy exhaust an opposing Cost 4 or less Spirit/Ultimate. When you've done so, send three cores from any opposing Grandwalker Nexuses to the Void.\n\nFlash\nHeavy exhaust an opposing Spirit/Ultimate. Or, refresh a \"Blade Insect\" family Spirit you control.",
   "image": "Bind Edge.png",
   "block": "56",
   "saga": 12,
@@ -3529,7 +3529,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "{{mirage|Cost 3 ()}}\nDuring Set (When Set)\nPut a core from the Void to your Trash. If you control any \"The Star\" Spirit, this effect puts +1 core to the Trash.\n\nDuring Set\nNeither player's Life can be increased, and can only be reduced by one per turn. When your or the opposing originally Cost 7 or more Spirit/Ultimate is summoned by paying its original cost, and attacks in the same turn, discard this Mirage.\n\nFlash\nReturn an opposing Spirit/Ultimate to the Hand.",
+  "text": "{{mirage|Cost 3 ( (White Core) (Red Core))}}\nDuring Set (When Set)\nPut a core from the Void to your Trash. If you control any \"The Star\" Spirit, this effect puts +1 core to the Trash.\n\nDuring Set\nNeither player's Life can be increased, and can only be reduced by one per turn. When your or the opposing originally Cost 7 or more Spirit/Ultimate is summoned by paying its original cost, and attacks in the same turn, discard this Mirage.\n\nFlash\nReturn an opposing Spirit/Ultimate to the Hand.",
   "image": "BS56 076.png",
   "block": "56",
   "saga": 12,
@@ -3575,7 +3575,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "{{mirage|Cost 2 ()}}\nDuring Set\nOnce per turn, when your Green/Yellow \"Proximate\" family Spirit is summoned, you can draw a card. If you control any \"The Empress\" Spirit, this effect draws +1 card.\n\nDuring Set (Either Attack Step)\nThe symbol of every attacking LV1 Spirit is fixed as 0.\n\nFlash\nDuring this turn, an opposing Spirit/Ultimate can't attack/block.",
+  "text": "{{mirage|Cost 2 ( (Yellow Core))}}\nDuring Set\nOnce per turn, when your Green/Yellow \"Proximate\" family Spirit is summoned, you can draw a card. If you control any \"The Empress\" Spirit, this effect draws +1 card.\n\nDuring Set (Either Attack Step)\nThe symbol of every attacking LV1 Spirit is fixed as 0.\n\nFlash\nDuring this turn, an opposing Spirit/Ultimate can't attack/block.",
   "image": "BS56 077.png",
   "block": "56",
   "saga": 12,
@@ -3608,7 +3608,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "{{mirage|Cost 3 ()}}\nDuring Set Flash - (Either Attack Step)\nYou can pay one cost. When you've done so, destroy an opposing Cost 3 or less Spirit/Ultimate. Also, if the opposing Hand has six cards or more, the opponent discards from their Hand until it has two left.\n\nFlash\nDestroy any number of opposing Spirits/Ultimates up to a total cost of 6, and when destroys, put a core from the Void to any \"Beast Head\" family Spirit you control.",
+  "text": "{{mirage|Cost 3 ( (Blue Core) (Blue Core))}}\nDuring Set Flash - (Either Attack Step)\nYou can pay one cost. When you've done so, destroy an opposing Cost 3 or less Spirit/Ultimate. Also, if the opposing Hand has six cards or more, the opponent discards from their Hand until it has two left.\n\nFlash\nDestroy any number of opposing Spirits/Ultimates up to a total cost of 6, and when destroys, put a core from the Void to any \"Beast Head\" family Spirit you control.",
   "image": "Hydraulic Shooting.png",
   "block": "56",
   "saga": 12,
@@ -3640,7 +3640,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "{{mirage|Cost 2 ()}}\nDuring Set\nFor each of your set cards, increase the limit of your \"Machine Dragon\"/\"God-King\" family Spirits' \"BP destruction\" effects by +3000.\n\nMain\nDraw two cards. Or, draw two cards from the deckbottom.",
+  "text": "{{mirage|Cost 2 ( (Red Core))}}\nDuring Set\nFor each of your set cards, increase the limit of your \"Machine Dragon\"/\"God-King\" family Spirits' \"BP destruction\" effects by +3000.\n\nMain\nDraw two cards. Or, draw two cards from the deckbottom.",
   "image": "BS38-066.jpg",
   "block": "56",
   "saga": 12,
@@ -3671,7 +3671,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "{{mirage|Cost 2 ()}}\nDuring Set (Opposing Attack Step)\nOnce per turn, when your Life would be reduced, by banishing two Purple \"Knight\"/\"Camelot\"-named cards from your Trash, the number of Lives would be reduced gets -1.\n\nFlash\nSend cores from an opposing Spirit/Ultimate to the Trash until only one core left on it.",
+  "text": "{{mirage|Cost 2 ( (Purple Core))}}\nDuring Set (Opposing Attack Step)\nOnce per turn, when your Life would be reduced, by banishing two Purple \"Knight\"/\"Camelot\"-named cards from your Trash, the number of Lives would be reduced gets -1.\n\nFlash\nSend cores from an opposing Spirit/Ultimate to the Trash until only one core left on it.",
   "image": "Crystal Crack.png",
   "block": "56",
   "saga": 12,
@@ -3701,7 +3701,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "{{mirage|Cost 3 ()}}\nDuring Set\nWhen your Cost 4/6/8 \"Astroblazer\"/\"Blade Insect\" family Spirit is summoned from the Hand, you can reveal two cards from your decktop. Among them, you can summon/deploy a \"Blade Insect\" family card, treating as all its  reduction symbols fulfilled. Return any remaining cards to the deckbottom.\n\nMain\nBy discarding all cards from your Hand (at least one card), draw three cards. If you have a Green Mirage set, this effect draws +1 card.",
+  "text": "{{mirage|Cost 3 ( (Green Core))}}\nDuring Set\nWhen your Cost 4/6/8 \"Astroblazer\"/\"Blade Insect\" family Spirit is summoned from the Hand, you can reveal two cards from your decktop. Among them, you can summon/deploy a \"Blade Insect\" family card, treating as all its (Green Core) reduction symbols fulfilled. Return any remaining cards to the deckbottom.\n\nMain\nBy discarding all cards from your Hand (at least one card), draw three cards. If you have a Green Mirage set, this effect draws +1 card.",
   "image": "SD22-015.png",
   "block": "56",
   "saga": 12,
@@ -3734,7 +3734,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "{{mirage|Cost 4 ()}}\nDuring Set (Either Attack Step)\nWhen your effect returns opposing Spirits to the Hand, discard a random card from the opposing Hand.\n\nFlash\nReturn an opposing Nexus to the decktop. Or, reveal two cards from your decktop. Among them, you can summon/deploy a White \"Proximate\" family card. Return any remaining cards to either only the decktop or only the deckbottom.",
+  "text": "{{mirage|Cost 4 ( (White Core) (White Core))}}\nDuring Set (Either Attack Step)\nWhen your effect returns opposing Spirits to the Hand, discard a random card from the opposing Hand.\n\nFlash\nReturn an opposing Nexus to the decktop. Or, reveal two cards from your decktop. Among them, you can summon/deploy a White \"Proximate\" family card. Return any remaining cards to either only the decktop or only the deckbottom.",
   "image": "White Crack.jpg",
   "block": "56",
   "saga": 12,
@@ -3767,7 +3767,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "{{mirage|Cost 4 ()}}\nDuring Set (Your Turn)\nAll Nexuses can't activate their LV1 effects.\n\nMain\nDraw a card. Then, reveal four cards from your decktop. Among them, add a card with Mirage effect, besides any exactly-named \"Magical Draw\", to the Hand. Return any remaining cards to the deckbottom.",
+  "text": "{{mirage|Cost 4 ( (Yellow Core) (Yellow Core) (Green Core))}}\nDuring Set (Your Turn)\nAll Nexuses can't activate their LV1 effects.\n\nMain\nDraw a card. Then, reveal four cards from your decktop. Among them, add a card with Mirage effect, besides any exactly-named \"Magical Draw\", to the Hand. Return any remaining cards to the deckbottom.",
   "image": "SD15-008.jpg",
   "block": "56",
   "saga": 12,
@@ -3800,7 +3800,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "{{mirage|Cost 3 ()}}\nDuring Set\nWhile your Life is at three or more, the (When Summoned) effects of Spirits/Ultimates and Core Charge of originally Cost 3 or less Grandwalker Nexuses can't activate.\n\nMain\nDraw two cards, then discard a card from your Hand.",
+  "text": "{{mirage|Cost 3 ( (Blue Core) (Blue Core))}}\nDuring Set\nWhile your Life is at three or more, the (When Summoned) effects of Spirits/Ultimates and Core Charge of originally Cost 3 or less Grandwalker Nexuses can't activate.\n\nMain\nDraw two cards, then discard a card from your Hand.",
   "image": "Swallow Tail.jpg",
   "block": "56",
   "saga": 12,
@@ -4555,7 +4555,7 @@
    "Proximate",
    "Machine Dragon"
   ],
-  "text": "{{Mirage|Cost 2 ()}}\nDuring Set (Either Attack Step)\nWhen opposing White/Blue Spirits would refresh, you can destroy one of such 12000 BP or less Spirits, and the destroyed Spirit doesn't refresh. This effect can't be prevented by opposing effects.\n\n[LV1][LV2]\nThis Spirit's color and symbol are also treated as White.",
+  "text": "{{Mirage|Cost 2 ( (Red Core))}}\nDuring Set (Either Attack Step)\nWhen opposing White/Blue Spirits would refresh, you can destroy one of such 12000 BP or less Spirits, and the destroyed Spirit doesn't refresh. This effect can't be prevented by opposing effects.\n\n[LV1][LV2]\nThis Spirit's color and symbol are also treated as White.",
   "image": "BS57 001.png",
   "block": "57",
   "saga": 12,
@@ -4606,7 +4606,7 @@
    "Dragon",
    "Machine Dragon"
   ],
-  "text": "{{Mirage|Cost 2 ()}}\nDuring Set\nWhen you're summoning an Ultimate card, fulfill two of its  reduction symbols.\n\n[LV2][LV3] {{mb|Red}} (When Attacks)\nBy discarding one of your Mirage, set a Red card with Mirage effects from your Hand without paying the cost. When you've done so, draw two cards.",
+  "text": "{{Mirage|Cost 2 ( (Red Core))}}\nDuring Set\nWhen you're summoning an Ultimate card, fulfill two of its (Gold Core) reduction symbols.\n\n[LV2][LV3] {{mb|Red}} (When Attacks)\nBy discarding one of your Mirage, set a Red card with Mirage effects from your Hand without paying the cost. When you've done so, draw two cards.",
   "image": "BS57 002.png",
   "block": "57",
   "saga": 12,
@@ -4694,7 +4694,7 @@
    "Proximate",
    "Machine Dragon"
   ],
-  "text": "When your Red effect destroys any opposing Spirits/Ultimates, you can return this card from the Trash to the Hand. This effect doesn't stack.\n\n{{Mirage|Cost 2 ()}}\nDuring Set Flash - (Your Turn)\nYou can discard a Cost 4 or more \"Machine Dragon\" family card from your Hand. When you've done so, destroy an opposing Nexus/Grandwalker Nexus, and the effects of the destroyed Nexus can't activate.\n\n[LV2] (When Attacks)\nDraw a card.",
+  "text": "When your Red effect destroys any opposing Spirits/Ultimates, you can return this card from the Trash to the Hand. This effect doesn't stack.\n\n{{Mirage|Cost 2 ( (Red Core))}}\nDuring Set Flash - (Your Turn)\nYou can discard a Cost 4 or more \"Machine Dragon\" family card from your Hand. When you've done so, destroy an opposing Nexus/Grandwalker Nexus, and the effects of the destroyed Nexus can't activate.\n\n[LV2] (When Attacks)\nDraw a card.",
   "image": "BS57 004.png",
   "block": "57",
   "saga": 12,
@@ -4858,7 +4858,7 @@
    "Proximate",
    "Machine Dragon"
   ],
-  "text": "When this card is discarded by an opposing \"deck-discarding\" effect, during this turn, your deck can't be discarded, and return up to three cards from your Trash to the decktop only or deckbottom only.\n\n{{Mirage|Cost 3 ()}}\nDuring Set (Either Attack Step)\nWhen your Red effect destroys any opposing Spirits/Ultimates, you can draw a card.\n\n[LV1][LV2] (When Attacks)\nDraw a card.",
+  "text": "When this card is discarded by an opposing \"deck-discarding\" effect, during this turn, your deck can't be discarded, and return up to three cards from your Trash to the decktop only or deckbottom only.\n\n{{Mirage|Cost 3 ( (Red Core) (Red Core))}}\nDuring Set (Either Attack Step)\nWhen your Red effect destroys any opposing Spirits/Ultimates, you can draw a card.\n\n[LV1][LV2] (When Attacks)\nDraw a card.",
   "image": "BS57 007.png",
   "block": "57",
   "saga": 12,
@@ -4985,7 +4985,7 @@
    "Celeste",
    "Terra Dragon"
   ],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (Your Attack Step)\nWhen your \"Astroblazer\"/\"Terra Dragon\" family Spirit attacks, you can destroy an opposing 5000 BP or less Spirit/Ultimate. When that Spirit you control is Cost 5 or more, you can draw a card.\n\n[LV1][LV2][LV3] (When Attacks)\nYou can draw two cards.",
+  "text": "{{Mirage|Cost 3 ( (Red Core))}}\nDuring Set (Your Attack Step)\nWhen your \"Astroblazer\"/\"Terra Dragon\" family Spirit attacks, you can destroy an opposing 5000 BP or less Spirit/Ultimate. When that Spirit you control is Cost 5 or more, you can draw a card.\n\n[LV1][LV2][LV3] (When Attacks)\nYou can draw two cards.",
   "image": "BS57 009.png",
   "block": "57",
   "saga": 12,
@@ -5042,7 +5042,7 @@
    "Proximate",
    "Nightling"
   ],
-  "text": "{{Mirage|Cost 2 ()}}\nDuring Set\nWhen an opposing Spirit attacks, if the opposing (Soul Core) isn't in the Reserve, you can send an opposing Life to the Trash. The opponent can't activate Burst effects/Rebirth with this effect.\n\n[LV1][LV2]\nWhen the opponent increases their Life to four or more, for each core increased, you can send an opposing Life to the Void.",
+  "text": "{{Mirage|Cost 2 ( (Purple Core))}}\nDuring Set\nWhen an opposing Spirit attacks, if the opposing (Soul Core) isn't in the Reserve, you can send an opposing Life to the Trash. The opponent can't activate Burst effects/Rebirth with this effect.\n\n[LV1][LV2]\nWhen the opponent increases their Life to four or more, for each core increased, you can send an opposing Life to the Void.",
   "image": "BS57 010.png",
   "block": "57",
   "saga": 12,
@@ -5210,7 +5210,7 @@
    "Worldswalker",
    "Dark Snake"
   ],
-  "text": "When your \"Astroblazer\"/\"Dark Snake\" family Spirits are destroyed by the opponent, you can pay one cost to summon this card from the Hand.\n\n{{Mirage|Cost 3 ()}}\nDuring Set (Your Attack Step)\nWhen your Purple \"Astroblazer\"/\"Dark Snake\" family Spirit attacks, send a core from any opposing Spirit to the Reserve, and when depletes, draw a card.",
+  "text": "When your \"Astroblazer\"/\"Dark Snake\" family Spirits are destroyed by the opponent, you can pay one cost to summon this card from the Hand.\n\n{{Mirage|Cost 3 ( (Purple Core) (Purple Core))}}\nDuring Set (Your Attack Step)\nWhen your Purple \"Astroblazer\"/\"Dark Snake\" family Spirit attacks, send a core from any opposing Spirit to the Reserve, and when depletes, draw a card.",
   "image": "BS57 014.png",
   "block": "57",
   "saga": 12,
@@ -5525,7 +5525,7 @@
    "Imp",
    "Drifting Spirit"
   ],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set\nOnce per turn, when your Green-only Spirits are destroyed by the opponent, put a core from the Void to your Spirit/Reserve.\n\n[LV1][LV2]\nThis Spirit's color and symbol are also treated as Yellow.",
+  "text": "{{Mirage|Cost 3 ( (Green Core) (Green Core))}}\nDuring Set\nOnce per turn, when your Green-only Spirits are destroyed by the opponent, put a core from the Void to your Spirit/Reserve.\n\n[LV1][LV2]\nThis Spirit's color and symbol are also treated as Yellow.",
   "image": "BS57 021.png",
   "block": "57",
   "saga": 12,
@@ -5572,7 +5572,7 @@
    "Proximate",
    "Blade Insect"
   ],
-  "text": "{{Mirage|Cost 4 ()}}\nDuring Set (Your Attack Step)\nWhile your Green/Yellow \"Proximate\"/\"Astroblazer\" family Spirit is attacking, the opponent can't move cores, besides (Soul Core), on their Field.\n\n[LV1][LV2]\nWhen this Spirit would leave the Field due to the opponent, exhaust an opposing Spirit. Then, return this Spirit to the Hand.",
+  "text": "{{Mirage|Cost 4 ( (Green Core) (Green Core) (Yellow Core))}}\nDuring Set (Your Attack Step)\nWhile your Green/Yellow \"Proximate\"/\"Astroblazer\" family Spirit is attacking, the opponent can't move cores, besides (Soul Core), on their Field.\n\n[LV1][LV2]\nWhen this Spirit would leave the Field due to the opponent, exhaust an opposing Spirit. Then, return this Spirit to the Hand.",
   "image": "BS57 022.png",
   "block": "57",
   "saga": 12,
@@ -5616,7 +5616,7 @@
    "Proximate",
    "Blade Insect"
   ],
-  "text": "When this card is discarded by an opposing \"deck-discarding\" effect, during this turn, your deck can't be discarded, and return up to three cards from your Trash to the decktop only or deckbottom only.\n\n{{Mirage|Cost 3 ()}}\nDuring Set\nWhen the opponent reduces your Life, for each core reduced, put a core from the Void to any Spirits you control.",
+  "text": "When this card is discarded by an opposing \"deck-discarding\" effect, during this turn, your deck can't be discarded, and return up to three cards from your Trash to the decktop only or deckbottom only.\n\n{{Mirage|Cost 3 ( (Green Core) (Yellow Core))}}\nDuring Set\nWhen the opponent reduces your Life, for each core reduced, put a core from the Void to any Spirits you control.",
   "image": "BS57 023.png",
   "block": "57",
   "saga": 12,
@@ -5664,7 +5664,7 @@
    "Proximate",
    "Blade Insect"
   ],
-  "text": "{{Mirage|Cost 2 ()}}\nDuring Set Flash - (Either Attack Step)\nOnce per turn, by paying two costs, return an opposing exhausted Spirit/Ultimate to the Hand.\n\nDuring Set Flash - (Either Attack Step)\nYou can summon this Mirage. When you've done so, exhaust two opposing Spirits/Ultimates.\n\n[LV2][LV3] (When Attacks/Blocks)\nPut a core from the Void to this Spirit.",
+  "text": "{{Mirage|Cost 2 ( (Green Core))}}\nDuring Set Flash - (Either Attack Step)\nOnce per turn, by paying two costs, return an opposing exhausted Spirit/Ultimate to the Hand.\n\nDuring Set Flash - (Either Attack Step)\nYou can summon this Mirage. When you've done so, exhaust two opposing Spirits/Ultimates.\n\n[LV2][LV3] (When Attacks/Blocks)\nPut a core from the Void to this Spirit.",
   "image": "BS57 024.png",
   "block": "57",
   "saga": 12,
@@ -5851,7 +5851,7 @@
    "Blade Insect",
    "Shellman"
   ],
-  "text": "{{Mirage|Cost 2 ()}}\nDuring Set (Your Attack Step)\nWhile your \"Blade Insect\" family Spirit is attacking, the opponent can't end the Attack Step with effects.\n\nDuring Set Flash - (Either Attack Step)\nYou can summon this Mirage.\n\n[LV2] (When Attacks)\nWhen only the opposing Spirit/Ultimate is destroyed via BP comparison, send two opposing Lives to the Reserve.",
+  "text": "{{Mirage|Cost 2 ( (Green Core))}}\nDuring Set (Your Attack Step)\nWhile your \"Blade Insect\" family Spirit is attacking, the opponent can't end the Attack Step with effects.\n\nDuring Set Flash - (Either Attack Step)\nYou can summon this Mirage.\n\n[LV2] (When Attacks)\nWhen only the opposing Spirit/Ultimate is destroyed via BP comparison, send two opposing Lives to the Reserve.",
   "image": "BS57 027.png",
   "block": "57",
   "saga": 12,
@@ -5896,7 +5896,7 @@
    "Proximate",
    "Machine Beast"
   ],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (Opposing Attack Step)\nYour Life can only be reduced by a total of one by the attacks of opposing Cost 4 or less Spirits/Ultimates per turn.\n\n[LV1][LV2]\nThis Spirit's color and symbol are also treated as Red.",
+  "text": "{{Mirage|Cost 3 ( (White Core) (White Core))}}\nDuring Set (Opposing Attack Step)\nYour Life can only be reduced by a total of one by the attacks of opposing Cost 4 or less Spirits/Ultimates per turn.\n\n[LV1][LV2]\nThis Spirit's color and symbol are also treated as Red.",
   "image": "Cosmo Dodo.png",
   "block": "57",
   "saga": 12,
@@ -5942,7 +5942,7 @@
    "Proximate",
    "Flying Fish"
   ],
-  "text": "When this card is discarded by an opposing \"deck-discarding\" effect, during this turn, your deck can't be discarded, and return up to three cards from your Trash to the decktop only or deckbottom only.\n\n{{Mirage|Cost 2 ()}}\nDuring Set\nWhen either player is summoning/deploying a Cost 3 or less card, reduction symbols can't reduce the cost.",
+  "text": "When this card is discarded by an opposing \"deck-discarding\" effect, during this turn, your deck can't be discarded, and return up to three cards from your Trash to the decktop only or deckbottom only.\n\n{{Mirage|Cost 2 ( (White Core))}}\nDuring Set\nWhen either player is summoning/deploying a Cost 3 or less card, reduction symbols can't reduce the cost.",
   "image": "BS57 029.png",
   "block": "57",
   "saga": 12,
@@ -6026,7 +6026,7 @@
    "Proximate",
    "Machine Beast"
   ],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (Opposing Turn)\nWhen an opposing effect would reduce your Life, by discarding this Mirage, during this turn, your Life can't be reduced by opposing effects.\n\n[LV1][LV2] (When Summoned/Blocks)\nPut a core from the Void to any Spirit you control.\n\n[LV1][LV2] Flash - (Either Attack Step)\nBy returning one of your Red/White Mirage to the Hand, set this non-battling Spirit.",
+  "text": "{{Mirage|Cost 3 ( (White Core) (White Core))}}\nDuring Set (Opposing Turn)\nWhen an opposing effect would reduce your Life, by discarding this Mirage, during this turn, your Life can't be reduced by opposing effects.\n\n[LV1][LV2] (When Summoned/Blocks)\nPut a core from the Void to any Spirit you control.\n\n[LV1][LV2] Flash - (Either Attack Step)\nBy returning one of your Red/White Mirage to the Hand, set this non-battling Spirit.",
   "image": "BS57 031.png",
   "block": "57",
   "saga": 12,
@@ -6075,7 +6075,7 @@
    "Proximate",
    "Machine Beast"
   ],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (Opposing Attack Step)\nEach \"Machine Beast\" family Spirit you control gains +4000 BP.\n\n[LV1][LV2][LV3]\nEach \"Machine Beast\" family Spirit you control gains \"{{ha|White/Blue}} This Spirit is unaffected by opposing White/Blue Spirit/Brave/Nexus/Magic effects.\"",
+  "text": "{{Mirage|Cost 3 ( (White Core) (White Core))}}\nDuring Set (Opposing Attack Step)\nEach \"Machine Beast\" family Spirit you control gains +4000 BP.\n\n[LV1][LV2][LV3]\nEach \"Machine Beast\" family Spirit you control gains \"{{ha|White/Blue}} This Spirit is unaffected by opposing White/Blue Spirit/Brave/Nexus/Magic effects.\"",
   "image": "BS57 032.png",
   "block": "57",
   "saga": 12,
@@ -6123,7 +6123,7 @@
    "Astroblazer",
    "Machine Beast"
   ],
-  "text": "{{Mirage|Cost 4 ()}}\nDuring Set (Start of Your Attack Step)\nDuring this turn, an \"Astroblazer\" & \"Machine Beast\" family Spirit you control can't be blocked.\n\n[LV1][LV2][LV3] (When Summoned/Attacks)\nYou can return an opposing Spirit to the Hand.\n\n[LV2][LV3] (When Attacks)\nDiscard an opposing Burst.",
+  "text": "{{Mirage|Cost 4 ( (White Core) (White Core) (Red Core))}}\nDuring Set (Start of Your Attack Step)\nDuring this turn, an \"Astroblazer\" & \"Machine Beast\" family Spirit you control can't be blocked.\n\n[LV1][LV2][LV3] (When Summoned/Attacks)\nYou can return an opposing Spirit to the Hand.\n\n[LV2][LV3] (When Attacks)\nDiscard an opposing Burst.",
   "image": "BS57 033.png",
   "block": "57",
   "saga": 12,
@@ -6248,7 +6248,7 @@
    "Astroblazer",
    "Machine Beast"
   ],
-  "text": "{{Mirage|Cost 4 ()}}\nDuring Set Flash - (Opposing Attack Step)\nOnce per turn, refresh two \"Astroblazer\" family Spirits you control.\n\n[LV1][LV2][LV3] (When Attacks)\nOnce per turn, you can set a White Spirit card with Mirage effects from your Hand without paying the cost.\n\n[LV2][LV3] {{ha|Green/White/Blue}}\nThis Spirit is unaffected by opposing Green/White/Blue Spirit/Brave/Nexus/Magic effects.",
+  "text": "{{Mirage|Cost 4 ( (White Core) (White Core))}}\nDuring Set Flash - (Opposing Attack Step)\nOnce per turn, refresh two \"Astroblazer\" family Spirits you control.\n\n[LV1][LV2][LV3] (When Attacks)\nOnce per turn, you can set a White Spirit card with Mirage effects from your Hand without paying the cost.\n\n[LV2][LV3] {{ha|Green/White/Blue}}\nThis Spirit is unaffected by opposing Green/White/Blue Spirit/Brave/Nexus/Magic effects.",
   "image": "BS57 036.png",
   "block": "57",
   "saga": 12,
@@ -6590,7 +6590,7 @@
    "Astroblazer",
    "Divine Spirit"
   ],
-  "text": "This card is also treated as a Magic card.\n\nFlash - (This effect can't be used while on the Field)\nReturn an opposing LV1/LV2 Spirit to the Hand, and when a LV2 Spirit is returned, draw a card. After this effect resolves, instead of sending this card to the Trash, you can summon/set it.\n\n{{Mirage|Cost 4 ()}}\nDuring Set\nOnce per turn, when your Green/Yellow \"Astroblazer\" family Spirit attacks, put a core from the Void to your Life.",
+  "text": "This card is also treated as a Magic card.\n\nFlash - (This effect can't be used while on the Field)\nReturn an opposing LV1/LV2 Spirit to the Hand, and when a LV2 Spirit is returned, draw a card. After this effect resolves, instead of sending this card to the Trash, you can summon/set it.\n\n{{Mirage|Cost 4 ( (Yellow Core) (Yellow Core))}}\nDuring Set\nOnce per turn, when your Green/Yellow \"Astroblazer\" family Spirit attacks, put a core from the Void to your Life.",
   "image": "BS57 044.png",
   "block": "57",
   "saga": 12,
@@ -6721,7 +6721,7 @@
    "Proximate",
    "Beast Head"
   ],
-  "text": "{{Mirage|Cost 2 ()}}\nDuring Set (Your Attack Step)\nWhen your \"SpacePirate\"-named Spirit attacks, put a core from the Void to that Spirit.\n\n[LV2] (When Attacks)\nYou can deploy one of your Blue/Purple Nexus card Mirage without paying the cost. When you've done so, refresh this Spirit.",
+  "text": "{{Mirage|Cost 2 ( (Blue Core))}}\nDuring Set (Your Attack Step)\nWhen your \"SpacePirate\"-named Spirit attacks, put a core from the Void to that Spirit.\n\n[LV2] (When Attacks)\nYou can deploy one of your Blue/Purple Nexus card Mirage without paying the cost. When you've done so, refresh this Spirit.",
   "image": "BS57 047.png",
   "block": "57",
   "saga": 12,
@@ -7088,7 +7088,7 @@
    "Worldswalker",
    "Winged Beast"
   ],
-  "text": "[Summon Condition: Your Life is at two or more]\n\nWhen summoning this revealed card, ignore the summon condition.\n\n{{Mirage|Cost 5 ()}}\nDuring Set (Your Attack Step)\nWhen your \"Winged Beast\" family Spirit/Ultimate attacks, exhaust an opposing Spirit.\n\n[LV3][LV4] (When Summoned)\nExhaust an opposing Spirit.",
+  "text": "[Summon Condition: Your Life is at two or more]\n\nWhen summoning this revealed card, ignore the summon condition.\n\n{{Mirage|Cost 5 ( (Green Core) (Green Core) (Gold Core))}}\nDuring Set (Your Attack Step)\nWhen your \"Winged Beast\" family Spirit/Ultimate attacks, exhaust an opposing Spirit.\n\n[LV3][LV4] (When Summoned)\nExhaust an opposing Spirit.",
   "image": "BS57 055.png",
   "block": "57",
   "saga": 12,
@@ -7151,7 +7151,7 @@
    "Worldswalker",
    "Winged Beast"
   ],
-  "text": "[Summon Condition: You control one or more Winged Beast Spirit/Ultimate]\n\nWhen summoning this revealed card, ignore the summon condition.\n\n{{Mirage|Cost 3 ()}}\nDuring Set\nIgnore the summon conditions of your \"Winged Beast\" family Ultimate cards.\n\n[LV4] (When Attacks)\nOnce per turn, exhaust an opposing Spirit. Then, if you have a card set, refresh a \"Winged Beast\" family Ultimate you control.",
+  "text": "[Summon Condition: You control one or more Winged Beast Spirit/Ultimate]\n\nWhen summoning this revealed card, ignore the summon condition.\n\n{{Mirage|Cost 3 ( (Green Core) (Gold Core))}}\nDuring Set\nIgnore the summon conditions of your \"Winged Beast\" family Ultimate cards.\n\n[LV4] (When Attacks)\nOnce per turn, exhaust an opposing Spirit. Then, if you have a card set, refresh a \"Winged Beast\" family Ultimate you control.",
   "image": null,
   "block": "57",
   "saga": 12,
@@ -7203,7 +7203,7 @@
    "Worldswalker",
    "Armed Machine"
   ],
-  "text": "[Summon Condition: Your Life is at two or more]\n\n{{Mirage|Cost 2 ()}}\nDuring Set (Either Attack Step)\nWhen opposing Spirits are returned to the Hand/deck, put a core from the Void to your Reserve.\n\n[LV3][LV4] (When Summoned)\nSend four cores from any opposing Grandwalker Nexuses to the Void.\n\n[LV4] (When Attacks/Blocks)\nReturn an opposing Spirit with one core on it to the Hand.",
+  "text": "[Summon Condition: Your Life is at two or more]\n\n{{Mirage|Cost 2 ( (White Core))}}\nDuring Set (Either Attack Step)\nWhen opposing Spirits are returned to the Hand/deck, put a core from the Void to your Reserve.\n\n[LV3][LV4] (When Summoned)\nSend four cores from any opposing Grandwalker Nexuses to the Void.\n\n[LV4] (When Attacks/Blocks)\nReturn an opposing Spirit with one core on it to the Hand.",
   "image": "BS57 057.png",
   "block": "57",
   "saga": 12,
@@ -7390,7 +7390,7 @@
    }
   ],
   "families": [],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (Either Attack Step)\nWhen your Red effect destroys any opposing Spirits/Ultimates, you can draw a card.\n\n[LV1]\n\"Machine Dragon\" family Spirits you control can't be returned to the Hand/deck by opposing effects.",
+  "text": "{{Mirage|Cost 3 ( (Red Core) (Red Core))}}\nDuring Set (Either Attack Step)\nWhen your Red effect destroys any opposing Spirits/Ultimates, you can draw a card.\n\n[LV1]\n\"Machine Dragon\" family Spirits you control can't be returned to the Hand/deck by opposing effects.",
   "image": "BS57 061.png",
   "block": "57",
   "saga": 12,
@@ -7425,7 +7425,7 @@
    }
   ],
   "families": [],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (Your Draw Step)\nIncrease the number of cards you draw by +1. After you draw, discard a card from your Hand.\n\n[LV1] (Either Attack Step)\nWhen opposing White/Blue Spirits would refresh, you can destroy one of such 12000 BP or less Spirits, and the destroyed Spirit doesn't refresh. This effect can't be prevented by opposing effects.",
+  "text": "{{Mirage|Cost 3 ( (Red Core) (Red Core))}}\nDuring Set (Your Draw Step)\nIncrease the number of cards you draw by +1. After you draw, discard a card from your Hand.\n\n[LV1] (Either Attack Step)\nWhen opposing White/Blue Spirits would refresh, you can destroy one of such 12000 BP or less Spirits, and the destroyed Spirit doesn't refresh. This effect can't be prevented by opposing effects.",
   "image": "BS57 062.png",
   "block": "57",
   "saga": 12,
@@ -7464,7 +7464,7 @@
    }
   ],
   "families": [],
-  "text": "{{Mirage|Cost 4 ()}}\nDuring Set (When Set)\nYou can discard two cards from your decktop. Then, by summoning a Purple/Blue Cost 5 or less \"Proximate\" family card from your Trash without paying the cost, discard a card from your Hand.\n\n[LV1][LV2]\nWhen an opposing Cost 3 or less Grandwalker Nexus would put cores via Core Charge, the cores are put from the opposing Reserve instead of the Void.\n\n[LV2]\nEach Purple/Blue Spirit you control gains +5000 BP.",
+  "text": "{{Mirage|Cost 4 ( (Purple Core) (Purple Core) (Blue Core))}}\nDuring Set (When Set)\nYou can discard two cards from your decktop. Then, by summoning a Purple/Blue Cost 5 or less \"Proximate\" family card from your Trash without paying the cost, discard a card from your Hand.\n\n[LV1][LV2]\nWhen an opposing Cost 3 or less Grandwalker Nexus would put cores via Core Charge, the cores are put from the opposing Reserve instead of the Void.\n\n[LV2]\nEach Purple/Blue Spirit you control gains +5000 BP.",
   "image": "BS57 063.png",
   "block": "57",
   "saga": 12,
@@ -7538,7 +7538,7 @@
    }
   ],
   "families": [],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set\nOnce per turn, when your Green/Yellow Cost 4/6/8 \"Proximate\"/\"Astroblazer\" family Spirits have left the Field by opposing effects, you can reveal three cards from your decktop. Among them, you can summon a Green/Yellow \"Proximate\"/\"Astroblazer\" family Spirit card without paying the cost. Return any remaining cards to the deckbottom.\n\n[LV1] (Your End Step)\nPut a core from the Void to any Green/Yellow \"Astroblazer\" family Spirit you control. This effect doesn't stack.",
+  "text": "{{Mirage|Cost 3 ( (Green Core) (Yellow Core))}}\nDuring Set\nOnce per turn, when your Green/Yellow Cost 4/6/8 \"Proximate\"/\"Astroblazer\" family Spirits have left the Field by opposing effects, you can reveal three cards from your decktop. Among them, you can summon a Green/Yellow \"Proximate\"/\"Astroblazer\" family Spirit card without paying the cost. Return any remaining cards to the deckbottom.\n\n[LV1] (Your End Step)\nPut a core from the Void to any Green/Yellow \"Astroblazer\" family Spirit you control. This effect doesn't stack.",
   "image": "BS57 065.png",
   "block": "57",
   "saga": 12,
@@ -7573,7 +7573,7 @@
    }
   ],
   "families": [],
-  "text": "{{mirage|Cost 4 ()}}\nDuring Set (Your Attack Step)\nWhile your “Blade Insect” family Spirit is attacking, the opponent can't move cores, besides (Soul Core), on their Field.\n\n[LV1] (Either Main Step)\nEvery Cost 3 or less Spirit/Ultimate/Nexus/Grandwalker Nexus is fixed as having zero symbols. This effect can't be prevented by opposing effects.",
+  "text": "{{mirage|Cost 4 ( (Green Core) (Green Core))}}\nDuring Set (Your Attack Step)\nWhile your “Blade Insect” family Spirit is attacking, the opponent can't move cores, besides (Soul Core), on their Field.\n\n[LV1] (Either Main Step)\nEvery Cost 3 or less Spirit/Ultimate/Nexus/Grandwalker Nexus is fixed as having zero symbols. This effect can't be prevented by opposing effects.",
   "image": "BS57 066.png",
   "block": "57",
   "saga": 12,
@@ -7608,7 +7608,7 @@
    }
   ],
   "families": [],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (Your End Step)\nYou can reveal two cards from your decktop. By returning this Mirage to the Hand, set a White card with Mirage effects among them without paying the cost. Return any remaining cards to the deckbottom.\n\n[LV1] (Start of Opposing Attack Step)\nYou can set a Spirit card with Mirage effects from your Hand without paying the cost. This effect can only be used once per turn.",
+  "text": "{{Mirage|Cost 3 ( (White Core) (White Core))}}\nDuring Set (Your End Step)\nYou can reveal two cards from your decktop. By returning this Mirage to the Hand, set a White card with Mirage effects among them without paying the cost. Return any remaining cards to the deckbottom.\n\n[LV1] (Start of Opposing Attack Step)\nYou can set a Spirit card with Mirage effects from your Hand without paying the cost. This effect can only be used once per turn.",
   "image": "Machine Mirage.png",
   "block": "57",
   "saga": 12,
@@ -7688,7 +7688,7 @@
    }
   ],
   "families": [],
-  "text": "{{Mirage|Cost 4 ()}}\nDuring Set\nThe Grand Field of Grandwalker Nexuses can't activate.\n\n[LV1][LV2]\nThis Nexus's color and symbol are also treated as Green. Also, when this Nexus would leave the Field by opposing effects, you can return it to the Hand.\n\n[LV2] Flash\nBy exhausting this Nexus, during this turn, give an opposing Spirit/Ultimate -5000 BP.",
+  "text": "{{Mirage|Cost 4 ( (Yellow Core) (Yellow Core) (Yellow Core))}}\nDuring Set\nThe Grand Field of Grandwalker Nexuses can't activate.\n\n[LV1][LV2]\nThis Nexus's color and symbol are also treated as Green. Also, when this Nexus would leave the Field by opposing effects, you can return it to the Hand.\n\n[LV2] Flash\nBy exhausting this Nexus, during this turn, give an opposing Spirit/Ultimate -5000 BP.",
   "image": "BS57 069.png",
   "block": "57",
   "saga": 12,
@@ -7769,7 +7769,7 @@
    }
   ],
   "families": [],
-  "text": "{{mirage|Cost 2 ()}}\nDuring Set (Your Attack Step)\nWhen your \"SpacePirate\"-named Spirit attacks, put a core from the Void to that Spirit.\n\n[LV1][LV2] (Your Turn)\nWhen your Nexus with Mirage effects, besides this Nexus, is deployed, you can put a core from the Void to your Reserve. This effect can only be used once per turn.\n\n[LV2] Flash - (Either Attack Step)\nBy paying two costs, destroy an opposing Cost 7 or less Spirit.",
+  "text": "{{mirage|Cost 2 ( (Blue Core))}}\nDuring Set (Your Attack Step)\nWhen your \"SpacePirate\"-named Spirit attacks, put a core from the Void to that Spirit.\n\n[LV1][LV2] (Your Turn)\nWhen your Nexus with Mirage effects, besides this Nexus, is deployed, you can put a core from the Void to your Reserve. This effect can only be used once per turn.\n\n[LV2] Flash - (Either Attack Step)\nBy paying two costs, destroy an opposing Cost 7 or less Spirit.",
   "image": "BS57 071.png",
   "block": "57",
   "saga": 12,
@@ -7809,7 +7809,7 @@
    }
   ],
   "families": [],
-  "text": "{{mirage|Cost 4 ()}}\nDuring Set (Your Attack Step)\nThe opponent can't use Magic cards that don't share the same colors as the symbols on their Field.\n\n[LV1][LV2]\nThis Nexus's symbol is also treated as Purple.\n\n[LV2] Flash - (Your Attack Step)\nBy discarding a “Proximate” family card from your Hand, during this battle, a Purple/Blue “Astroblazer” family Spirit you control is fixed as having three Blue symbols.",
+  "text": "{{mirage|Cost 4 ( (Blue Core) (Blue Core) (Blue Core))}}\nDuring Set (Your Attack Step)\nThe opponent can't use Magic cards that don't share the same colors as the symbols on their Field.\n\n[LV1][LV2]\nThis Nexus's symbol is also treated as Purple.\n\n[LV2] Flash - (Your Attack Step)\nBy discarding a “Proximate” family card from your Hand, during this battle, a Purple/Blue “Astroblazer” family Spirit you control is fixed as having three Blue symbols.",
   "image": "BS57 072.png",
   "block": "57",
   "saga": 12,
@@ -7841,7 +7841,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "{{mirage|Cost 2 ()}}\nDuring Set (Your Turn)\nEvery Red \"Proximate\"/\"Astroblazer\" family Spirit you control gains + 3000 BP.\n\nMain\nDraw two cards. Or, return a \"Proximate\"/\"Astroblazer\" family Spirit card from your Trash to the Hand.",
+  "text": "{{mirage|Cost 2 ( (Red Core))}}\nDuring Set (Your Turn)\nEvery Red \"Proximate\"/\"Astroblazer\" family Spirit you control gains + 3000 BP.\n\nMain\nDraw two cards. Or, return a \"Proximate\"/\"Astroblazer\" family Spirit card from your Trash to the Hand.",
   "image": "BS57 073.png",
   "block": "57",
   "saga": 12,
@@ -7873,7 +7873,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "{{Mirage|Cost 4 ()}}\nDuring Set\nWhile your \"Proximate\"/\"Astroblazer\" family Spirit is attacking, the opponent can't end the Attack Step via effects, and while you control any \"The Emperor\"-named Spirits, the life reduction due to the attack of that Spirit can't be prevented by opposing White Magic effects.\n\nDuring Set (Either Attack Step)\nNeither player can summon \"Primal\" family Spirit cards from their deck via effects.\n\nFlash\nDestroy every opposing 10000 BP or less Spirit/Ultimate.",
+  "text": "{{Mirage|Cost 4 ( (Red Core) (Red Core) (White Core))}}\nDuring Set\nWhile your \"Proximate\"/\"Astroblazer\" family Spirit is attacking, the opponent can't end the Attack Step via effects, and while you control any \"The Emperor\"-named Spirits, the life reduction due to the attack of that Spirit can't be prevented by opposing White Magic effects.\n\nDuring Set (Either Attack Step)\nNeither player can summon \"Primal\" family Spirit cards from their deck via effects.\n\nFlash\nDestroy every opposing 10000 BP or less Spirit/Ultimate.",
   "image": "BS57 074.png",
   "block": "57",
   "saga": 12,
@@ -7918,7 +7918,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "{{mirage|Cost 2 ()}}\nDuring Set\nWhen your \"Bal-Masque\"-named Spirit would activate a \"core removal\"/\"X cores or less destruction\" effect, treat that Spirit as colorless.\n\nFlash\nSend the opposing (Soul Core), or a core from any opposing Spirit/Ultimate to the Reserve, and when any Spirit/Ultimate is depleted, draw a card.",
+  "text": "{{mirage|Cost 2 ( (Purple Core))}}\nDuring Set\nWhen your \"Bal-Masque\"-named Spirit would activate a \"core removal\"/\"X cores or less destruction\" effect, treat that Spirit as colorless.\n\nFlash\nSend the opposing (Soul Core), or a core from any opposing Spirit/Ultimate to the Reserve, and when any Spirit/Ultimate is depleted, draw a card.",
   "image": "BS57 075.png",
   "block": "57",
   "saga": 12,
@@ -7948,7 +7948,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "{{mirage|Cost 3 ()}}\nDuring Set (Your Attack Step)\nOnce per turn, when your \"Proximate\" family Spirit attacks, you can summon a Purple/Blue \"Astroblazer\" family Spirit card from your Trash.\n\nFlash\nDestroy two opposing Spirits/Ultimates with three cores or more on it. If you control any \"Bal-Masque\"-named Spirits/Nexuses, treat this card as colorless.",
+  "text": "{{mirage|Cost 3 ( (Purple Core) (Blue Core))}}\nDuring Set (Your Attack Step)\nOnce per turn, when your \"Proximate\" family Spirit attacks, you can summon a Purple/Blue \"Astroblazer\" family Spirit card from your Trash.\n\nFlash\nDestroy two opposing Spirits/Ultimates with three cores or more on it. If you control any \"Bal-Masque\"-named Spirits/Nexuses, treat this card as colorless.",
   "image": "BS57 076.png",
   "block": "57",
   "saga": 12,
@@ -7980,7 +7980,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "{{Mirage|Cost 5 ()}}\nDuring Set\nWhile you control any \"Blade Insect\" family Spirits, when either player summons/Advent a card without the \"Astroblazer\" family, it's summoned/Advent in exhausted state.\n\nDuring Set\nNeither player's Life can be increased. Also, while you control any \"The Justice\"-named Spirits, the number of cores on each Green/Yellow \"Proximate\"/\"Astroblazer\" family Spirit you control can't become four or less by opposing effects.\n\nFlash\nReturn an opposing exhausted Spirit/Ultimate to the deckbottom.",
+  "text": "{{Mirage|Cost 5 ( (Green Core) (Green Core) (Yellow Core) (Yellow Core))}}\nDuring Set\nWhile you control any \"Blade Insect\" family Spirits, when either player summons/Advent a card without the \"Astroblazer\" family, it's summoned/Advent in exhausted state.\n\nDuring Set\nNeither player's Life can be increased. Also, while you control any \"The Justice\"-named Spirits, the number of cores on each Green/Yellow \"Proximate\"/\"Astroblazer\" family Spirit you control can't become four or less by opposing effects.\n\nFlash\nReturn an opposing exhausted Spirit/Ultimate to the deckbottom.",
   "image": "BS57 077.png",
   "block": "57",
   "saga": 12,
@@ -8026,7 +8026,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "When the opponent uses a Magic card in your Attack Step, before the effect activates, by paying the cost and discarding this card from your Hand, immediately negate that effect.\n\n{{Mirage|Cost 2 ()}}\nDuring Set (Start of Opposing Attack Step)\nYou can heavy exhaust an opposing Cost 4 or less Spirit/Ultimate. When you've done so, send three cores from any opposing Grandwalker Nexuses to the Void.\n\nFlash\nBanish every card in the opposing Trash.",
+  "text": "When the opponent uses a Magic card in your Attack Step, before the effect activates, by paying the cost and discarding this card from your Hand, immediately negate that effect.\n\n{{Mirage|Cost 2 ( (Green Core))}}\nDuring Set (Start of Opposing Attack Step)\nYou can heavy exhaust an opposing Cost 4 or less Spirit/Ultimate. When you've done so, send three cores from any opposing Grandwalker Nexuses to the Void.\n\nFlash\nBanish every card in the opposing Trash.",
   "image": "Butterfly Jammer.png",
   "block": "57",
   "saga": 12,
@@ -8084,7 +8084,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (Your End Step)\nYou can reveal two cards from your decktop. By returning this Mirage to the Hand, set a White card with Mirage effects among them, without paying the cost. Return any remaining cards to the deckbottom.\n\nFlash\nReturn an opposing Spirit/Ultimate to the deckbottom. Then, by discarding one of your Red/White Mirage, when this battle ends, end the Attack Step.",
+  "text": "{{Mirage|Cost 3 ( (White Core) (White Core))}}\nDuring Set (Your End Step)\nYou can reveal two cards from your decktop. By returning this Mirage to the Hand, set a White card with Mirage effects among them, without paying the cost. Return any remaining cards to the deckbottom.\n\nFlash\nReturn an opposing Spirit/Ultimate to the deckbottom. Then, by discarding one of your Red/White Mirage, when this battle ends, end the Attack Step.",
   "image": "BS57 080.png",
   "block": "57",
   "saga": 12,
@@ -8117,7 +8117,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "{{mirage|Cost 5 ()}}\nDuring Set (Your Attack Step)\nOnce per turn, when your \"Divine Spirit\" family Spirits would leave the Field due to opposing effects, you can put a core from the Void to your Life. When you've done so, one of such Spirits remains on the Field, exhausted.\n\nFlash\nDuring this turn, give an opposing Spirit/Ultimate -4000 BP, and destroy it if its BP is brought down to 0. When this effect destroys, draw a card. After this effect resolves, you can set this card.",
+  "text": "{{mirage|Cost 5 ( (Yellow Core) (Yellow Core))}}\nDuring Set (Your Attack Step)\nOnce per turn, when your \"Divine Spirit\" family Spirits would leave the Field due to opposing effects, you can put a core from the Void to your Life. When you've done so, one of such Spirits remains on the Field, exhausted.\n\nFlash\nDuring this turn, give an opposing Spirit/Ultimate -4000 BP, and destroy it if its BP is brought down to 0. When this effect destroys, draw a card. After this effect resolves, you can set this card.",
   "image": "BS57 081.png",
   "block": "57",
   "saga": 12,
@@ -8150,7 +8150,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (Start of Your Attack Step)\nIf you control any Yellow-only \"Astroblazer\"/\"Divine Spirit\" family Spirits, draw a card.\n\nFlash\nDuring this turn, an opposing Spirit/Ultimate can't activate its effects. Then, return an opposing Spirit/Ultimate to the deckbottom. After this effect resolves, you can set this card.",
+  "text": "{{Mirage|Cost 3 ( (Yellow Core))}}\nDuring Set (Start of Your Attack Step)\nIf you control any Yellow-only \"Astroblazer\"/\"Divine Spirit\" family Spirits, draw a card.\n\nFlash\nDuring this turn, an opposing Spirit/Ultimate can't activate its effects. Then, return an opposing Spirit/Ultimate to the deckbottom. After this effect resolves, you can set this card.",
   "image": "BS57 082.png",
   "block": "57",
   "saga": 12,
@@ -8182,7 +8182,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "{{mirage|Cost 3 ()}}\nDuring Set\nWhile your Life is at three or more, the (When Summoned) effects of Spirits/Ultimates and Core Charge of originally Cost 3 or less Grandwalker Nexuses can't activate.\n\nFlash\nDuring this turn, a Spirit you control is treated at its highest level. If that is a Purple/Blue \"Astroblazer\" family Spirit, you can draw a card.",
+  "text": "{{mirage|Cost 3 ( (Blue Core) (Blue Core))}}\nDuring Set\nWhile your Life is at three or more, the (When Summoned) effects of Spirits/Ultimates and Core Charge of originally Cost 3 or less Grandwalker Nexuses can't activate.\n\nFlash\nDuring this turn, a Spirit you control is treated at its highest level. If that is a Purple/Blue \"Astroblazer\" family Spirit, you can draw a card.",
   "image": "BS57 083.png",
   "block": "57",
   "saga": 12,
@@ -8214,7 +8214,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (When Set)\nYou can deploy a Purple/Blue Nexus card with either the \"Proximate\" family or Mirage effects from your Hand/Trash, without paying the cost.\n\nDuring Set\nWhen this Mirage is discarded by your \"The Strength\"-named effect, during this turn, every card in the opposing Trash is unaffected by any effects besides this one, and can't use its effects.\n\nFlash\nDestroy an opposing Spirit/Ultimate with the highest cost.",
+  "text": "{{Mirage|Cost 3 ( (Blue Core) (Purple Core))}}\nDuring Set (When Set)\nYou can deploy a Purple/Blue Nexus card with either the \"Proximate\" family or Mirage effects from your Hand/Trash, without paying the cost.\n\nDuring Set\nWhen this Mirage is discarded by your \"The Strength\"-named effect, during this turn, every card in the opposing Trash is unaffected by any effects besides this one, and can't use its effects.\n\nFlash\nDestroy an opposing Spirit/Ultimate with the highest cost.",
   "image": "BS57 084.png",
   "block": "57",
   "saga": 12,
@@ -8950,7 +8950,7 @@
    "Astroblazer",
    "Machine Beast"
   ],
-  "text": "{{Mirage|Cost 4 ()}}\nDuring Set {{msyn|Machine Beast}} (Your Attack Step)\nEvery \"Machine Beast\" family Spirit you control also activates its (Your/Opposing/Either Attack Step) Mirage effects.\n\nDuring Set Flash - (Either Attack Step)\nOnce per turn, you can refresh a \"Machine Beast\" family Spirit you control.\n\n[LV2][LV3] {{Ia|Purple/White/Blue}}\nThis Spirit can't be blocked, and is unaffected by opposing Purple/White/Blue Spirit/Brave/Nexus/Magic effects.",
+  "text": "{{Mirage|Cost 4 ( (White Core) (White Core))}}\nDuring Set {{msyn|Machine Beast}} (Your Attack Step)\nEvery \"Machine Beast\" family Spirit you control also activates its (Your/Opposing/Either Attack Step) Mirage effects.\n\nDuring Set Flash - (Either Attack Step)\nOnce per turn, you can refresh a \"Machine Beast\" family Spirit you control.\n\n[LV2][LV3] {{Ia|Purple/White/Blue}}\nThis Spirit can't be blocked, and is unaffected by opposing Purple/White/Blue Spirit/Brave/Nexus/Magic effects.",
   "image": "BS57 X05.png",
   "block": "57",
   "saga": 12,
@@ -9274,7 +9274,7 @@
    "Astral Dragon",
    "Machine Dragon"
   ],
-  "text": "{{Mirage|Cost 4 ()}}\nDuring Set (When Set)\nDestroy an opposing Nexus, and when destroys, draw a card.\n\n[LV1][LV2]\nThis Spirit's color and symbol are also treated as Green.",
+  "text": "{{Mirage|Cost 4 ( (Red Core) (Red Core) (Green Core))}}\nDuring Set (When Set)\nDestroy an opposing Nexus, and when destroys, draw a card.\n\n[LV1][LV2]\nThis Spirit's color and symbol are also treated as Green.",
   "image": "BS58 001.png",
   "block": "58",
   "saga": 12,
@@ -9546,7 +9546,7 @@
    "Primal",
    "Dragon"
   ],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (Your Attack Step)\nEvery Spirit you control with Pursuit written as its effect is treated as having Pursuit from [LV1].\n\n[LV1][LV2][LV3] Pursuit (Your Attack Step)\nThis exhausted Spirit can heavy exhaust to attack. heb",
+  "text": "{{Mirage|Cost 3 ( (Red Core) (Red Core))}}\nDuring Set (Your Attack Step)\nEvery Spirit you control with Pursuit written as its effect is treated as having Pursuit from [LV1].\n\n[LV1][LV2][LV3] Pursuit (Your Attack Step)\nThis exhausted Spirit can heavy exhaust to attack. heb",
   "image": "BS58 006.png",
   "block": "58",
   "saga": 12,
@@ -9751,7 +9751,7 @@
    "Proximate",
    "Evil Shadow"
   ],
-  "text": "{{Mirage|Cost 2 ()}}\nDuring Set (Either Attack Step)\nNeither player can move cores from the Trash to the Field/Reserve.\n\n[LV1][LV2]\nOnce per turn, when an opposing effect would increase cores from the Void, you can send those cores to this Spirit instead.",
+  "text": "{{Mirage|Cost 2 ( (Purple Core))}}\nDuring Set (Either Attack Step)\nNeither player can move cores from the Trash to the Field/Reserve.\n\n[LV1][LV2]\nOnce per turn, when an opposing effect would increase cores from the Void, you can send those cores to this Spirit instead.",
   "image": "BS58 010.png",
   "block": "58",
   "saga": 12,
@@ -9892,7 +9892,7 @@
    "Proximate",
    "Evil Shadow"
   ],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (Either Attack Step)\nWhen your Purple/White \"Proximate\"/\"Astroblazer\" family Spirit attacks/blocks, send a core from any opposing Spirit/Ultimate to the Reserve.\n\n[LV1][LV2] (When Summoned)\nReturn an \"Evil Shadow\"/\"Armed Machine\" family card from your Trash to the Hand. This effect can only be used once per turn.",
+  "text": "{{Mirage|Cost 3 ( (Purple Core) (White Core))}}\nDuring Set (Either Attack Step)\nWhen your Purple/White \"Proximate\"/\"Astroblazer\" family Spirit attacks/blocks, send a core from any opposing Spirit/Ultimate to the Reserve.\n\n[LV1][LV2] (When Summoned)\nReturn an \"Evil Shadow\"/\"Armed Machine\" family card from your Trash to the Hand. This effect can only be used once per turn.",
   "image": null,
   "block": "58",
   "saga": 12,
@@ -10072,7 +10072,7 @@
    "Astroblazer",
    "Nightling"
   ],
-  "text": "{{Mirage|Cost 2 ()}}\nDuring Set\nYou can increase the number of cores to be sent to the Trash by your \"Bal-Masque\"-named Spirit's “Core Removal” effect by +1. While the opposing (Soul Core) isn't in the Reserve, you can change the “+1” text of this effect to \"+2\" instead.\n\n[LV1][LV2][LV3] (Your Attack Step)\nYour Purple/Blue “Proximate”/“Astroblazer” family Spirits can't be returned to the Hand/deck by opposing effects.",
+  "text": "{{Mirage|Cost 2 ( (Purple Core))}}\nDuring Set\nYou can increase the number of cores to be sent to the Trash by your \"Bal-Masque\"-named Spirit's “Core Removal” effect by +1. While the opposing (Soul Core) isn't in the Reserve, you can change the “+1” text of this effect to \"+2\" instead.\n\n[LV1][LV2][LV3] (Your Attack Step)\nYour Purple/Blue “Proximate”/“Astroblazer” family Spirits can't be returned to the Hand/deck by opposing effects.",
   "image": "BS58 016.png",
   "block": "58",
   "saga": 12,
@@ -10113,7 +10113,7 @@
    "Proximate",
    "Blade Beast"
   ],
-  "text": "{{Mirage|Cost 2 ()}}\nDuring Set (Your Attack Step)\nThe opponent can block with exhausted Spirits/Ultimates.\n\n[LV2] (Your Attack Step)\nWhile your Red/Green \"Proximate\"/\"Astroblazer\" family Spirit is attacking, the number of cores on each opposing Spirit/Ultimate can't become less than two due to the opponent.",
+  "text": "{{Mirage|Cost 2 ( (Green Core))}}\nDuring Set (Your Attack Step)\nThe opponent can block with exhausted Spirits/Ultimates.\n\n[LV2] (Your Attack Step)\nWhile your Red/Green \"Proximate\"/\"Astroblazer\" family Spirit is attacking, the number of cores on each opposing Spirit/Ultimate can't become less than two due to the opponent.",
   "image": "BS58 017.png",
   "block": "58",
   "saga": 12,
@@ -10154,7 +10154,7 @@
    "Proximate",
    "Blade Insect"
   ],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set Flash - (Either Attack Step)\nYou can summon/deploy a \"Blade Insect\" family card from your Hand.\n\nDuring Set Flash - (Either Attack Step)\nYou can summon this Mirage. When you've done so, you can set a Green/Yellow card with Mirage effect from your Hand, without paying the cost.",
+  "text": "{{Mirage|Cost 3 ( (Green Core))}}\nDuring Set Flash - (Either Attack Step)\nYou can summon/deploy a \"Blade Insect\" family card from your Hand.\n\nDuring Set Flash - (Either Attack Step)\nYou can summon this Mirage. When you've done so, you can set a Green/Yellow card with Mirage effect from your Hand, without paying the cost.",
   "image": "BS58 018.png",
   "block": "58",
   "saga": 12,
@@ -10264,7 +10264,7 @@
    "Proximate",
    "Blade Beast"
   ],
-  "text": "{{Mirage|Cost 2 ()}}\nDuring Set (Your Attack Step)\nThe opponent can block with exhausted Spirits/Ultimates.\n\n[LV1][LV2] (Your Main Step)\nThis Spirit gains an extra Red symbol.",
+  "text": "{{Mirage|Cost 2 ( (Green Core))}}\nDuring Set (Your Attack Step)\nThe opponent can block with exhausted Spirits/Ultimates.\n\n[LV1][LV2] (Your Main Step)\nThis Spirit gains an extra Red symbol.",
   "image": "BS58 020.png",
   "block": "58",
   "saga": 12,
@@ -10829,7 +10829,7 @@
    "Armed Machine",
    "Machine Beast"
   ],
-  "text": "When this card is discarded by an opposing \"deck-discarding\" effect, before sending to the Trash, it can be summoned without paying the cost.\n\n{{Mirage|Cost 2 ()}}\nDuring Set (Opposing Turn)\nWhen an opposing effect increases the opposing Hand, you can draw a card.\n\n[LV1][LV2]\nNeither deck can be discarded. Also, this Spirit can't be destroyed by opposing effects.",
+  "text": "When this card is discarded by an opposing \"deck-discarding\" effect, before sending to the Trash, it can be summoned without paying the cost.\n\n{{Mirage|Cost 2 ( (White Core))}}\nDuring Set (Opposing Turn)\nWhen an opposing effect increases the opposing Hand, you can draw a card.\n\n[LV1][LV2]\nNeither deck can be discarded. Also, this Spirit can't be destroyed by opposing effects.",
   "image": "BS58 029.png",
   "block": "58",
   "saga": 12,
@@ -10930,7 +10930,7 @@
    "Proximate",
    "Machine Beast"
   ],
-  "text": "{{Mirage|Cost 4 ()}}\nDuring Set (Your Main Step)\nWhen you are summoning a “Machine Beast” family Spirit card, fulfill three of its  reduction symbols.\n\n[LV1][LV2] (Opposing Turn)\nWhen the opposing Hand increases due to opposing effects, if you have a White Mirage set, you can draw one card for each card increased.",
+  "text": "{{Mirage|Cost 4 ( (White Core) (White Core))}}\nDuring Set (Your Main Step)\nWhen you are summoning a “Machine Beast” family Spirit card, fulfill three of its (White Core) reduction symbols.\n\n[LV1][LV2] (Opposing Turn)\nWhen the opposing Hand increases due to opposing effects, if you have a White Mirage set, you can draw one card for each card increased.",
   "image": "BS58 031.png",
   "block": "58",
   "saga": 12,
@@ -10973,7 +10973,7 @@
    "Proximate",
    "Armed Machine"
   ],
-  "text": "When this card is revealed from the deck by your \"Proximate\"/\"Astroblazer\" & \"Armed Machine\" family Spirit effect, you can set it without paying the cost. When you do, return your currently set Mirage to your Hand.\n\n{{Mirage|Cost 3 ()}}\nDuring Set (Your End Step)\nRefresh every \"Armed Machine\" family Spirit you control.\n\n[LV2] (When Attacks/Blocks)\nPut a core from the Void to this Spirit.",
+  "text": "When this card is revealed from the deck by your \"Proximate\"/\"Astroblazer\" & \"Armed Machine\" family Spirit effect, you can set it without paying the cost. When you do, return your currently set Mirage to your Hand.\n\n{{Mirage|Cost 3 ( (White Core) (White Core))}}\nDuring Set (Your End Step)\nRefresh every \"Armed Machine\" family Spirit you control.\n\n[LV2] (When Attacks/Blocks)\nPut a core from the Void to this Spirit.",
   "image": "BS58 032 fix.png",
   "block": "58",
   "saga": 12,
@@ -11155,7 +11155,7 @@
    "Astroblazer",
    "Machine Beast"
   ],
-  "text": "{{Mirage|Cost 5 ()}}\nDuring Set {{msyn|Machine Beast}} (Your Attack Step)\nEvery \"Machine Beast\" family Spirit you control also activates its (Your/Opposing/Either Attack Step) Mirage effects.\n\nDuring Set (Your Attack Step)\nEvery \"Astroblazer\" & \"Machine Beast\" family Spirit you control gains an extra White symbol.\n\n[LV1][LV2] (When Summoned/Blocks)\nYou can return an opposing Nexus to the deckbottom.",
+  "text": "{{Mirage|Cost 5 ( (White Core) (White Core))}}\nDuring Set {{msyn|Machine Beast}} (Your Attack Step)\nEvery \"Machine Beast\" family Spirit you control also activates its (Your/Opposing/Either Attack Step) Mirage effects.\n\nDuring Set (Your Attack Step)\nEvery \"Astroblazer\" & \"Machine Beast\" family Spirit you control gains an extra White symbol.\n\n[LV1][LV2] (When Summoned/Blocks)\nYou can return an opposing Nexus to the deckbottom.",
   "image": "BS58 035.png",
   "block": "58",
   "saga": 12,
@@ -11474,7 +11474,7 @@
    "Astroblazer",
    "Armed Machine"
   ],
-  "text": "When this card is revealed from the deck by your \"Proximate\"/\"Astroblazer\" & \"Armed Machine\" family Spirit effect, you can set it without paying the cost. When you do, return your currently set Mirage to your Hand.\n\n{{Mirage|Cost 4 ()}}\nDuring Set Flash - (Either Attack Step)\nOnce per turn, by exhausting an \"Armed Machine\" family Spirit you control, during this battle, a Spirit you control gains +(the exhausted Spirit's BP) BP.",
+  "text": "When this card is revealed from the deck by your \"Proximate\"/\"Astroblazer\" & \"Armed Machine\" family Spirit effect, you can set it without paying the cost. When you do, return your currently set Mirage to your Hand.\n\n{{Mirage|Cost 4 ( (White Core) (White Core))}}\nDuring Set Flash - (Either Attack Step)\nOnce per turn, by exhausting an \"Armed Machine\" family Spirit you control, during this battle, a Spirit you control gains +(the exhausted Spirit's BP) BP.",
   "image": null,
   "block": "58",
   "saga": 12,
@@ -11515,7 +11515,7 @@
    "Proximate",
    "Hunter Beast"
   ],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (Your Attack Step)\nWhen your \"Hunter Beast\" family Spirit attacks, you can send a card from your decktop to the Trash. If that card's cost is equal or inferior to the attacking target's, add it to the Hand.\n\n[LV1][LV2]\nWhen this Spirit is destroyed by opposing effects, you can return it to the Hand.",
+  "text": "{{Mirage|Cost 3 ( (Yellow Core) (Yellow Core))}}\nDuring Set (Your Attack Step)\nWhen your \"Hunter Beast\" family Spirit attacks, you can send a card from your decktop to the Trash. If that card's cost is equal or inferior to the attacking target's, add it to the Hand.\n\n[LV1][LV2]\nWhen this Spirit is destroyed by opposing effects, you can return it to the Hand.",
   "image": "BS58 040.png",
   "block": "58",
   "saga": 12,
@@ -11606,7 +11606,7 @@
    "Proximate",
    "Hunter Beast"
   ],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (Your Attack Step)\nWhen your \"Hunter Beast\" family Spirit attacks, you can send a card from your decktop to the Trash. If that card's cost is equal or inferior to the attacking target's, put a core form the Void to your Life.\n\n[LV1][LV2][LV3]\nWhen your other Spirits are destroyed, you can refresh this Spirit.",
+  "text": "{{Mirage|Cost 3 ( (Yellow Core) (Yellow Core))}}\nDuring Set (Your Attack Step)\nWhen your \"Hunter Beast\" family Spirit attacks, you can send a card from your decktop to the Trash. If that card's cost is equal or inferior to the attacking target's, put a core form the Void to your Life.\n\n[LV1][LV2][LV3]\nWhen your other Spirits are destroyed, you can refresh this Spirit.",
   "image": "BS58 042.png",
   "block": "58",
   "saga": 12,
@@ -11841,7 +11841,7 @@
    "Astroblazer",
    "Hunter Beast"
   ],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (Your Attack Step)\nWhen your Cost 4 or more “Hunter Beast” family Spirit attacks, you can send a card from your decktop to the Trash. If that card's cost is equal or inferior to the attacking target's, send a core from the opposing Life to the Reserve.\n\n[LV1][LV2][LV3] (When Summoned/Attacks)\nDuring this turn, give two opposing Spirits -5000 BP, and destroy them when their BP reaches 0.",
+  "text": "{{Mirage|Cost 3 ( (Yellow Core) (Yellow Core))}}\nDuring Set (Your Attack Step)\nWhen your Cost 4 or more “Hunter Beast” family Spirit attacks, you can send a card from your decktop to the Trash. If that card's cost is equal or inferior to the attacking target's, send a core from the opposing Life to the Reserve.\n\n[LV1][LV2][LV3] (When Summoned/Attacks)\nDuring this turn, give two opposing Spirits -5000 BP, and destroy them when their BP reaches 0.",
   "image": "BS58 047.png",
   "block": "58",
   "saga": 12,
@@ -12020,7 +12020,7 @@
    "Proximate",
    "Artificial Soldier"
   ],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set Flash - (Opposing Attack Step)\nIf you have any “Artificial Soldier” family card in your Trash, by banishing this Mirage, during this battle, when your life would decrease due to the opponent, reduce the number of cores to be decreased by -1.\n\n[LV1][LV2]\nWhen this Spirit is destroyed by opposing effects, you can return it to your Hand.",
+  "text": "{{Mirage|Cost 3 ( (Blue Core) (Blue Core))}}\nDuring Set Flash - (Opposing Attack Step)\nIf you have any “Artificial Soldier” family card in your Trash, by banishing this Mirage, during this battle, when your life would decrease due to the opponent, reduce the number of cores to be decreased by -1.\n\n[LV1][LV2]\nWhen this Spirit is destroyed by opposing effects, you can return it to your Hand.",
   "image": "BS58 051.png",
   "block": "58",
   "saga": 12,
@@ -12617,7 +12617,7 @@
    }
   ],
   "families": [],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (Your Attack Step)\nWhen your \"Oracle\"-named or \"Astral Dragon\"/\"Blade Beast\" family Spirit attacks, you can draw a card.\n\n[LV1][LV2] (Your Turn)\nThis Nexus gains an extra Green symbol.\n\n[LV2]\nAll \"Astroblazer\" & \"Astral Dragon\"/\"Blade Beast\" family Spirits you control can't be returned to the hand/deck by opposing effects.",
+  "text": "{{Mirage|Cost 3 ( (Red Core) (Green Core))}}\nDuring Set (Your Attack Step)\nWhen your \"Oracle\"-named or \"Astral Dragon\"/\"Blade Beast\" family Spirit attacks, you can draw a card.\n\n[LV1][LV2] (Your Turn)\nThis Nexus gains an extra Green symbol.\n\n[LV2]\nAll \"Astroblazer\" & \"Astral Dragon\"/\"Blade Beast\" family Spirits you control can't be returned to the hand/deck by opposing effects.",
   "image": "BS58 063.png",
   "block": "58",
   "saga": 12,
@@ -12653,7 +12653,7 @@
    }
   ],
   "families": [],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set Flash - (Either Attack Step)\nBy discarding this Mirage, destroy an opposing exhausted Spirit.\n\n[LV1] (Your Main Step)\nYou can summon “Nightling” family Spirit cards from your Trash by using (Soul Core) as part of their summon cost.",
+  "text": "{{Mirage|Cost 3 ( (Purple Core) (Purple Core))}}\nDuring Set Flash - (Either Attack Step)\nBy discarding this Mirage, destroy an opposing exhausted Spirit.\n\n[LV1] (Your Main Step)\nYou can summon “Nightling” family Spirit cards from your Trash by using (Soul Core) as part of their summon cost.",
   "image": "BS58 064.png",
   "block": "58",
   "saga": 12,
@@ -12729,7 +12729,7 @@
    }
   ],
   "families": [],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set Flash - (Your Turn)\nBy paying four costs, refresh a \"Proximate\"/\"Astroblazer\" family Spirit you control. If the Spirit to be refreshed by this effect is \"Arthur\"/\"Woden\"-named, the cost to be paid by this effect becomes two.\n\n[LV1][LV2]\nThis Nexus's color and symbol are also treated as Purple.\n\n[LV2]\nWhile your Hand has five or less cards, your Hand is unaffected by opposing effects.",
+  "text": "{{Mirage|Cost 3 ( (White Core) (Purple Core))}}\nDuring Set Flash - (Your Turn)\nBy paying four costs, refresh a \"Proximate\"/\"Astroblazer\" family Spirit you control. If the Spirit to be refreshed by this effect is \"Arthur\"/\"Woden\"-named, the cost to be paid by this effect becomes two.\n\n[LV1][LV2]\nThis Nexus's color and symbol are also treated as Purple.\n\n[LV2]\nWhile your Hand has five or less cards, your Hand is unaffected by opposing effects.",
   "image": "BS58 066.png",
   "block": "58",
   "saga": 12,
@@ -12768,7 +12768,7 @@
    }
   ],
   "families": [],
-  "text": "[LV1][LV2]\nOnce per turn, when your \"Hunter Beast\" family Spirit/Brave is summoned, draw a card.\n\n[LV2]\nWhen you are summoning a \"Hunter Beast\" family Spirit card, if you have a Yellow Mirage set, fulfill one of its  reduction symbols.",
+  "text": "[LV1][LV2]\nOnce per turn, when your \"Hunter Beast\" family Spirit/Brave is summoned, draw a card.\n\n[LV2]\nWhen you are summoning a \"Hunter Beast\" family Spirit card, if you have a Yellow Mirage set, fulfill one of its (Yellow Core) reduction symbols.",
   "image": "BS58 067.png",
   "block": "58",
   "saga": 12,
@@ -13078,7 +13078,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "{{Mirage|Cost 7 ()}}\nDuring Set (Your Attack Step)\nWhile your \"Astroblazer\" & \"Nightling\" family Spirit is attacking, unless the opponent sends a core from their Reserve to the Trash, they can't use any Magic cards/Accel.\n\nFlash\nSend a core from any opposing Spirit/Ultimate to the Reserve, and when it is not depleted, during this turn, increase the level cost of an opposing Spirit/Ultimate by +1.",
+  "text": "{{Mirage|Cost 7 ( (Purple Core) (Purple Core) (Blue Core) (Blue Core))}}\nDuring Set (Your Attack Step)\nWhile your \"Astroblazer\" & \"Nightling\" family Spirit is attacking, unless the opponent sends a core from their Reserve to the Trash, they can't use any Magic cards/Accel.\n\nFlash\nSend a core from any opposing Spirit/Ultimate to the Reserve, and when it is not depleted, during this turn, increase the level cost of an opposing Spirit/Ultimate by +1.",
   "image": "BS58 075.png",
   "block": "58",
   "saga": 12,
@@ -13109,7 +13109,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (Either Attack Step)\nWhen your Purple/White \"Proximate\"/\"Astroblazer\" family Spirit attacks/blocks, you can send a core from any opposing Spirit/Ultimate to the Reserve.\n\nFlash\nDestroy an opposing exhausted Spirit/Ultimate.",
+  "text": "{{Mirage|Cost 3 ( (Purple Core) (White Core))}}\nDuring Set (Either Attack Step)\nWhen your Purple/White \"Proximate\"/\"Astroblazer\" family Spirit attacks/blocks, you can send a core from any opposing Spirit/Ultimate to the Reserve.\n\nFlash\nDestroy an opposing exhausted Spirit/Ultimate.",
   "image": "BS58 076FIX.png",
   "block": "58",
   "saga": 12,
@@ -13152,7 +13152,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "{{mirage|Cost 3 ()}}\nDuring Set (Your Attack Step)\nWhen your “Astroblazer” & “Astral Dragon”/\"Blade Beast\" family Spirit attacks, the opponent can only block with two Spirits or two Ultimates. When that Spirit is blocked, choose one of them to battle against.\n\nFlash\nThe opponent heavy exhausts two of their Spirits.\nheb",
+  "text": "{{mirage|Cost 3 ( (Green Core) (Red Core))}}\nDuring Set (Your Attack Step)\nWhen your “Astroblazer” & “Astral Dragon”/\"Blade Beast\" family Spirit attacks, the opponent can only block with two Spirits or two Ultimates. When that Spirit is blocked, choose one of them to battle against.\n\nFlash\nThe opponent heavy exhausts two of their Spirits.\nheb",
   "image": "BS58 077.png",
   "block": "58",
   "saga": 12,
@@ -13185,7 +13185,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "{{Mirage|Cost 4 ()}}\nDuring Set (When Set)\nYou can refresh Spirits/Ultimates you and the opponent controls, one of each.\n\nDuring Set (Start of Opposing Attack Step)\nBanish up to five cards from your Trash or the opposing Trash. Also, if you control any “The Hierophant”-named Spirit, you can exhaust an opposing Spirit/Ultimate.\n\nFlash\nExhaust an opposing Spirit. Then, refresh a Red/Green “Proximate”/“Astroblazer” family Spirit you control.",
+  "text": "{{Mirage|Cost 4 ( (Green Core) (Red Core))}}\nDuring Set (When Set)\nYou can refresh Spirits/Ultimates you and the opponent controls, one of each.\n\nDuring Set (Start of Opposing Attack Step)\nBanish up to five cards from your Trash or the opposing Trash. Also, if you control any “The Hierophant”-named Spirit, you can exhaust an opposing Spirit/Ultimate.\n\nFlash\nExhaust an opposing Spirit. Then, refresh a Red/Green “Proximate”/“Astroblazer” family Spirit you control.",
   "image": "BS58 078 fix.png",
   "block": "58",
   "saga": 12,
@@ -13272,7 +13272,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (When Set)\nReturn an opposing Cost 4 or less Spirit/Nexus to the Hand. Or, if you control any \"The Chariot\" Spirit, return an opposing Spirit/Nexus to the deckbottom.\n\nDuring Set\nYour Life can't be reduced to zero by opposing effects.\n\nFlash\nDuring this turn, your Life can't be reduced to zero by opposing effects and the attacks of opposing Cost 4 or more Spirits/Ultimates.",
+  "text": "{{Mirage|Cost 3 ( (White Core) (Purple Core))}}\nDuring Set (When Set)\nReturn an opposing Cost 4 or less Spirit/Nexus to the Hand. Or, if you control any \"The Chariot\" Spirit, return an opposing Spirit/Nexus to the deckbottom.\n\nDuring Set\nYour Life can't be reduced to zero by opposing effects.\n\nFlash\nDuring this turn, your Life can't be reduced to zero by opposing effects and the attacks of opposing Cost 4 or more Spirits/Ultimates.",
   "image": "BS58 080.png",
   "block": "58",
   "saga": 12,
@@ -13305,7 +13305,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "This card in Trash is unaffected by any effects.\n\n{{Mirage|Cost 5 ()}}\nDuring Set (Your Attack Step)\nOnce per turn, when your \"Divine Spirit\" family Spirits would leave the Field by opposing effects, you can put a core from the Void to your Life. When you've done so, one of those Spirits remains on the Field in exhausted state.\n\nFlash\nDuring this turn, your Life can't be reduced by the attacks of opposing Cost 4 or more Spirits.",
+  "text": "This card in Trash is unaffected by any effects.\n\n{{Mirage|Cost 5 ( (Yellow Core) (Yellow Core))}}\nDuring Set (Your Attack Step)\nOnce per turn, when your \"Divine Spirit\" family Spirits would leave the Field by opposing effects, you can put a core from the Void to your Life. When you've done so, one of those Spirits remains on the Field in exhausted state.\n\nFlash\nDuring this turn, your Life can't be reduced by the attacks of opposing Cost 4 or more Spirits.",
   "image": "BS58 081.png",
   "block": "58",
   "saga": 12,
@@ -13371,7 +13371,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set\nYour “opposing deck discarding” effects discard +1 card. If you control any “The Tower” Spirit, change the “+1” text of this effect to “+2”.\n\nDuring Set Flash - (Either Attack Step)\nBy discarding this Mirage, destroy an opposing Spirit/Ultimate with the highest cost.\n\nMain\nDraw three cards, then discard two cards from your Hand.",
+  "text": "{{Mirage|Cost 3 ( (Blue Core) (Blue Core))}}\nDuring Set\nYour “opposing deck discarding” effects discard +1 card. If you control any “The Tower” Spirit, change the “+1” text of this effect to “+2”.\n\nDuring Set Flash - (Either Attack Step)\nBy discarding this Mirage, destroy an opposing Spirit/Ultimate with the highest cost.\n\nMain\nDraw three cards, then discard two cards from your Hand.",
   "image": "BS58 083.png",
   "block": "58",
   "saga": 12,
@@ -13952,7 +13952,7 @@
    "Astroblazer",
    "Astral Dragon"
   ],
-  "text": "{{Mirage|Cost 4 ()}}\nDuring Set (Your Attack Step)\nAt the end of the battle where your Red/Green “Astroblazer” family Spirit is blocked, for each symbol on that Spirit, you can send a core from the opposing Life to the Reserve.\n\n[LV1][LV2][LV3] (When Summoned/Attacks)\nYou can destroy an opposing 12000 BP or less Spirit/Ultimate.\n{{Rush|Green}}\n(While you have a Green symbol, the following effect activate next)\n: You can put a core from the Void to any Spirit you control.",
+  "text": "{{Mirage|Cost 4 ( (Red Core) (Red Core) (Green Core))}}\nDuring Set (Your Attack Step)\nAt the end of the battle where your Red/Green “Astroblazer” family Spirit is blocked, for each symbol on that Spirit, you can send a core from the opposing Life to the Reserve.\n\n[LV1][LV2][LV3] (When Summoned/Attacks)\nYou can destroy an opposing 12000 BP or less Spirit/Ultimate.\n{{Rush|Green}}\n(While you have a Green symbol, the following effect activate next)\n: You can put a core from the Void to any Spirit you control.",
   "image": "BS58 X01.png",
   "block": "58",
   "saga": 12,
@@ -14300,7 +14300,7 @@
    "Astroblazer",
    "Artificial Soldier"
   ],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set Flash - (Opposing Attack Step)\nBy paying one cost, ignoring the costs of Braves, destroy an opposing Cost 4 or less Spirit/Ultimate.\n\n[LV1][LV2] (When Summoned/Attacks)\nDiscard eight cards from the opposing decktop. Then, for each Blue “Proximate”/“Astroblazer” family Spirit you control, discard a card from the opposing decktop.",
+  "text": "{{Mirage|Cost 3 ( (Blue Core) (Blue Core))}}\nDuring Set Flash - (Opposing Attack Step)\nBy paying one cost, ignoring the costs of Braves, destroy an opposing Cost 4 or less Spirit/Ultimate.\n\n[LV1][LV2] (When Summoned/Attacks)\nDiscard eight cards from the opposing decktop. Then, for each Blue “Proximate”/“Astroblazer” family Spirit you control, discard a card from the opposing decktop.",
   "image": "BS58 X08 fix.png",
   "block": "58",
   "saga": 12,
@@ -14557,7 +14557,7 @@
    "Primal",
    "Dragon"
   ],
-  "text": "{{Mirage|Cost 4 ()}}\nDuring Set (Your Attack Step)\nEvery Spirit you control with Pursuit/Great Pursuit gains +3000 BP. Also, at the end of the battle of your heavily exhausted Spirit with Great Pursuit, send an opposing Life to the Reserve.\n\n[LV2][LV3] (Your Attack Step)\nEvery Spirit you control with Pursuit/Great Pursuit gains +3000 BP.",
+  "text": "{{Mirage|Cost 4 ( (Red Core) (Red Core))}}\nDuring Set (Your Attack Step)\nEvery Spirit you control with Pursuit/Great Pursuit gains +3000 BP. Also, at the end of the battle of your heavily exhausted Spirit with Great Pursuit, send an opposing Life to the Reserve.\n\n[LV2][LV3] (Your Attack Step)\nEvery Spirit you control with Pursuit/Great Pursuit gains +3000 BP.",
   "image": "BS59 002.png",
   "block": "59",
   "saga": 12,
@@ -14753,7 +14753,7 @@
    "Astroblazer",
    "Astral Dragon"
   ],
-  "text": "Flash - {{Accel|Cost 5 ()}}\nDestroy an opposing 12000 BP or less Spirit/Ultimate. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2][LV3] (Your Attack Step)\nYour attacking Red/Green “Proximate”/“Astroblazer” family Spirit can't be returned to the Hand/Deck by opposing effects.\n{{Rush|Green}}\n(While you have a Green symbol, the following effect activates next)\n: The cores on your attacking Spirit can't be moved by opposing effects.",
+  "text": "Flash - {{Accel|Cost 5 ( (Red Core) (Red Core) (Green Core))}}\nDestroy an opposing 12000 BP or less Spirit/Ultimate. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2][LV3] (Your Attack Step)\nYour attacking Red/Green “Proximate”/“Astroblazer” family Spirit can't be returned to the Hand/Deck by opposing effects.\n{{Rush|Green}}\n(While you have a Green symbol, the following effect activates next)\n: The cores on your attacking Spirit can't be moved by opposing effects.",
   "image": "BS59 006.png",
   "block": "59",
   "saga": 12,
@@ -14801,7 +14801,7 @@
    "Proximate",
    "Astral Dragon"
   ],
-  "text": "While this card is in your Removed Zone, when you are summoning an \"Astroblazer\" family card, fulfill one of its  reduction symbols.\n\nMain - {{Accel|Cost 4 ()}}\nDraw two cards. After this effect resolves, put this card face-up onto your Removed Zone.\n\n[LV2][LV3] Ultra Clash (When Attacks)\nOpposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects.",
+  "text": "While this card is in your Removed Zone, when you are summoning an \"Astroblazer\" family card, fulfill one of its (Red Core) reduction symbols.\n\nMain - {{Accel|Cost 4 ( (Red Core) (Green Core))}}\nDraw two cards. After this effect resolves, put this card face-up onto your Removed Zone.\n\n[LV2][LV3] Ultra Clash (When Attacks)\nOpposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects.",
   "image": "BS59 007.png",
   "block": "59",
   "saga": 12,
@@ -14892,7 +14892,7 @@
    "Astroblazer",
    "Machine Dragon"
   ],
-  "text": "Main - {{Accel|Cost 3 ()}}\nReturn a \"Machine Dragon\"/\"Exalted Sword\" family Brave card from the Trash to your Hand. After this effect resolves, put this card face-up onto your Removed Zone.\n\n[LV1][LV2] (Your Attack Step)\nSpirits braved to \"Exalted Sword\" family Braves you control are unaffected by opposing Nexus/Magic effects.",
+  "text": "Main - {{Accel|Cost 3 ( (Red Core) (Red Core))}}\nReturn a \"Machine Dragon\"/\"Exalted Sword\" family Brave card from the Trash to your Hand. After this effect resolves, put this card face-up onto your Removed Zone.\n\n[LV1][LV2] (Your Attack Step)\nSpirits braved to \"Exalted Sword\" family Braves you control are unaffected by opposing Nexus/Magic effects.",
   "image": "BS59 009.png",
   "block": "59",
   "saga": 12,
@@ -14977,7 +14977,7 @@
    "Proximate",
    "Evil Shadow"
   ],
-  "text": "Flash - {{Accel|Cost 5 ()}}\nSend two core from an opposing Spirit/Ultiamte to the Reserve, and when depletes, draw a card. After this effect resolves, put this card face-up onto your Removed Zone.\n\n[LV1][LV2] (When Attacks)\nYou can target and attack an opposing exhausted Spirit. When blocked, you can set a Purple/White Mirage card from your Hand, without paying the cost.",
+  "text": "Flash - {{Accel|Cost 5 ( (Purple Core) (Purple Core) (White Core))}}\nSend two core from an opposing Spirit/Ultiamte to the Reserve, and when depletes, draw a card. After this effect resolves, put this card face-up onto your Removed Zone.\n\n[LV1][LV2] (When Attacks)\nYou can target and attack an opposing exhausted Spirit. When blocked, you can set a Purple/White Mirage card from your Hand, without paying the cost.",
   "image": null,
   "block": "59",
   "saga": 12,
@@ -15207,7 +15207,7 @@
    "Astroblazer",
    "Nightling"
   ],
-  "text": "Flash - {{Accel|Cost 5 ()}}\nTreat this card as colorless, and send two cores from an opposing Spirit/Ultimate to the Reserve.  After this effect resolves, put this card face-up onto your Removed Zone.\n\n[LV1][LV2] (When Summoned)\nDestroy three opposing Spirits/Ultimates with two cores or less on them each. Also, if the opposing (Soul Core) isn't in the Reserve, draw two cards.\n\n[LV2] (When Attacks)\nDestroy an opposing exhausted Spirit/Ultimate.",
+  "text": "Flash - {{Accel|Cost 5 ( (Purple Core) (Purple Core) (Purple Core))}}\nTreat this card as colorless, and send two cores from an opposing Spirit/Ultimate to the Reserve.  After this effect resolves, put this card face-up onto your Removed Zone.\n\n[LV1][LV2] (When Summoned)\nDestroy three opposing Spirits/Ultimates with two cores or less on them each. Also, if the opposing (Soul Core) isn't in the Reserve, draw two cards.\n\n[LV2] (When Attacks)\nDestroy an opposing exhausted Spirit/Ultimate.",
   "image": "BS59 016.png",
   "block": "59",
   "saga": 12,
@@ -15269,7 +15269,7 @@
    "Astroblazer",
    "Evil Shadow"
   ],
-  "text": "Flash - {{Accel|Cost 5 ()}}\nSummon a Purple/White Cost 6 or less “Proximate”/“Astroblazer” family Spirit card from the Trash, without paying the cost. After this effect resolves, put this card face-up onto your Removed Zone.\n\n[LV2][LV3] (Your Attack Step)\nWhen your Purple/White “Astroblazer” family Spirit attacks, if you have a Purple/White Mirage set, send three cores from the opposing Reserve to the Trash.",
+  "text": "Flash - {{Accel|Cost 5 ( (Purple Core) (Purple Core) (White Core))}}\nSummon a Purple/White Cost 6 or less “Proximate”/“Astroblazer” family Spirit card from the Trash, without paying the cost. After this effect resolves, put this card face-up onto your Removed Zone.\n\n[LV2][LV3] (Your Attack Step)\nWhen your Purple/White “Astroblazer” family Spirit attacks, if you have a Purple/White Mirage set, send three cores from the opposing Reserve to the Trash.",
   "image": null,
   "block": "59",
   "saga": 12,
@@ -15313,7 +15313,7 @@
    "Proximate",
    "Blade Beast"
   ],
-  "text": "Flash - {{Accel|Cost 3 ()}}\nRefresh an opposing Spirit. When you've done so, you can refresh a Spirit you control. After this effect resolves, put this card face-up onto your Removed Zone.\n\n[LV2] (Your Main Step)\nBy exhausting this Spirit, set a Red-only/Green-only Mirage card from your Hand, without paying the cost.",
+  "text": "Flash - {{Accel|Cost 3 ( (Green Core) (Red Core))}}\nRefresh an opposing Spirit. When you've done so, you can refresh a Spirit you control. After this effect resolves, put this card face-up onto your Removed Zone.\n\n[LV2] (Your Main Step)\nBy exhausting this Spirit, set a Red-only/Green-only Mirage card from your Hand, without paying the cost.",
   "image": "BS59 018.png",
   "block": "59",
   "saga": 12,
@@ -15448,7 +15448,7 @@
    "Proximate",
    "Blade Insect"
   ],
-  "text": "Flash - High Speed\nThis card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Spirit must also be from the Reserve.\n\n{{Mirage|Cost 4 ()}}\nDuring Set Flash - (Either Attack Step)\nOnce per turn, by paying two costs, exhaust an opposing Spirit, and return a Spirit with \"High Speed\"/\"Swift\"-named effects you control to the Hand.",
+  "text": "Flash - High Speed\nThis card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Spirit must also be from the Reserve.\n\n{{Mirage|Cost 4 ( (Green Core) (Green Core))}}\nDuring Set Flash - (Either Attack Step)\nOnce per turn, by paying two costs, exhaust an opposing Spirit, and return a Spirit with \"High Speed\"/\"Swift\"-named effects you control to the Hand.",
   "image": "BS59 021.png",
   "block": "59",
   "saga": 12,
@@ -15612,7 +15612,7 @@
    "Astroblazer",
    "Blade Beast"
   ],
-  "text": "Flash - {{Accel|Cost 4 ()}}\nDuring this turn, cores on opposing Spirits can't become less than one due to the opponent. After this effect resolves, put this card face-up onto your Removed Zone.\n\n[LV1][LV2][LV3] (When Summoned)\nPut two cores from the Void to this Spirit.\n\n[LV2][LV3] (Your Main Step)\nWhen you activate a Red/Green \"Proximate\"/\"Astroblazer\" family Spirit's (When Summoned) effect, the opponent can't activate any Burst effects with the condition:  After an opposing Spirit's (When Summoned) effect resolves due to that effect.",
+  "text": "Flash - {{Accel|Cost 4 ( (Green Core) (Green Core) (Red Core))}}\nDuring this turn, cores on opposing Spirits can't become less than one due to the opponent. After this effect resolves, put this card face-up onto your Removed Zone.\n\n[LV1][LV2][LV3] (When Summoned)\nPut two cores from the Void to this Spirit.\n\n[LV2][LV3] (Your Main Step)\nWhen you activate a Red/Green \"Proximate\"/\"Astroblazer\" family Spirit's (When Summoned) effect, the opponent can't activate any Burst effects with the condition:  After an opposing Spirit's (When Summoned) effect resolves due to that effect.",
   "image": "BS59 024.png",
   "block": "59",
   "saga": 12,
@@ -15729,7 +15729,7 @@
    "Astroblazer",
    "Blade Beast"
   ],
-  "text": "Main - {{Accel|Cost 3 ()}}\nPut a core from the Void to your Reserve. After this effect resolves, put this card face-up onto your Removed Zone.\n\n[LV1][LV2][LV3] (When Attacks)\nReturn two opposing exhausted Spirits to the deckbottom.\n{{Rush|Red}}\n(While you have a Red symbol, the following effect activates next)\n: Destroy two opposing 12000 BP or less Spirits.",
+  "text": "Main - {{Accel|Cost 3 ( (Green Core))}}\nPut a core from the Void to your Reserve. After this effect resolves, put this card face-up onto your Removed Zone.\n\n[LV1][LV2][LV3] (When Attacks)\nReturn two opposing exhausted Spirits to the deckbottom.\n{{Rush|Red}}\n(While you have a Red symbol, the following effect activates next)\n: Destroy two opposing 12000 BP or less Spirits.",
   "image": "BS59 026.png",
   "block": "59",
   "saga": 12,
@@ -16001,7 +16001,7 @@
    "Armed Machine",
    "Machine Beast"
   ],
-  "text": "Flash - {{Accel|Cost 4 ()}}\nRefresh a Purple/White “Astroblazer” family Spirit you control. After this effect resolves, put this card face-up onto your Removed Zone.\n\n[LV2]\nThis Spirit can't be destroyed by opposing effects. Also, while you have a Mirage set, this Spirit gains +3000 BP.",
+  "text": "Flash - {{Accel|Cost 4 ( (White Core) (White Core) (Purple Core))}}\nRefresh a Purple/White “Astroblazer” family Spirit you control. After this effect resolves, put this card face-up onto your Removed Zone.\n\n[LV2]\nThis Spirit can't be destroyed by opposing effects. Also, while you have a Mirage set, this Spirit gains +3000 BP.",
   "image": "BS59 030.png",
   "block": "59",
   "saga": 12,
@@ -16049,7 +16049,7 @@
    "Machine Beast",
    "Machine Dragon"
   ],
-  "text": "Flash - {{Accel|Cost 5 ()}}\nDuring this turn, your Life won't be reduced by the attacks of opposing Cost 4 or more Spirits/Ultimates. After this effect resolves, put this card face-up onto your Removed Zone.\n\n{{Mirage|Cost 2 ()}}\nDuring Set (Oppoding Attack Step)\nEvery White Spirit you control gains +3000 BP.\n\n[LV1][LV2][LV3] (When Summoned/Blocks)\nPut a core from the Void to any Spirit you control.",
+  "text": "Flash - {{Accel|Cost 5 ( (White Core) (White Core) (White Core))}}\nDuring this turn, your Life won't be reduced by the attacks of opposing Cost 4 or more Spirits/Ultimates. After this effect resolves, put this card face-up onto your Removed Zone.\n\n{{Mirage|Cost 2 ( (White Core))}}\nDuring Set (Oppoding Attack Step)\nEvery White Spirit you control gains +3000 BP.\n\n[LV1][LV2][LV3] (When Summoned/Blocks)\nPut a core from the Void to any Spirit you control.",
   "image": "BS59 031.png",
   "block": "59",
   "saga": 12,
@@ -16093,7 +16093,7 @@
    "Astroblazer",
    "Machine Beast"
   ],
-  "text": "Flash - {{Accel|Cost 5 ()}}\nReturn two opposing 10000 BP or less Spirits to the deckbottom. After this effect resolves, put this card face-up onto your Removed Zone.\n\n{{Mirage|Cost 7 ()}}\nDuring Set Flash - (Either Attack Step)\nOnce per turn, refresh a \"Machine Beast\" family Spirit you control, and during this turn, that Spirit gains an extra White symbol.",
+  "text": "Flash - {{Accel|Cost 5 ( (White Core) (White Core) (White Core))}}\nReturn two opposing 10000 BP or less Spirits to the deckbottom. After this effect resolves, put this card face-up onto your Removed Zone.\n\n{{Mirage|Cost 7 ( (White Core) (White Core) (White Core) (White Core))}}\nDuring Set Flash - (Either Attack Step)\nOnce per turn, refresh a \"Machine Beast\" family Spirit you control, and during this turn, that Spirit gains an extra White symbol.",
   "image": "BS59 032.png",
   "block": "59",
   "saga": 12,
@@ -16140,7 +16140,7 @@
    "Astroblazer",
    "Armed Machine"
   ],
-  "text": "When this card is revealed from the deck by your \"Proximate\"/\"Astroblazer\" & \"Armed Machine\" family Spirit effect, if you don't have a Mirage set, you can set it without paying the cost.\n\n{{Mirage|Cost 4 ()}}\nDuring Set (Your Attack Step)\nEvery \"Astroblazer\" & \"Armed Machine\"/\"Mounted Warrior family Spirit you control can't be blocked by opposing Spirits with costs equal or inferior to that Spirit's.\n\n[LV2][LV3] (When Attacks/Blocks)\nOnce per turn, this Spirit refreshes.",
+  "text": "When this card is revealed from the deck by your \"Proximate\"/\"Astroblazer\" & \"Armed Machine\" family Spirit effect, if you don't have a Mirage set, you can set it without paying the cost.\n\n{{Mirage|Cost 4 ( (White Core) (White Core) (White Core))}}\nDuring Set (Your Attack Step)\nEvery \"Astroblazer\" & \"Armed Machine\"/\"Mounted Warrior family Spirit you control can't be blocked by opposing Spirits with costs equal or inferior to that Spirit's.\n\n[LV2][LV3] (When Attacks/Blocks)\nOnce per turn, this Spirit refreshes.",
   "image": "BS59 033.png",
   "block": "59",
   "saga": 12,
@@ -16237,7 +16237,7 @@
    "Armed Machine",
    "Machine Beast"
   ],
-  "text": "Flash - {{Accel|Cost 5 ()}}\nReturn an opposing Spirit to the Hand. Or, during this battle, your Life won't be reduced. After this effect resolves, put this card face-up onto your Removed Zone.\n\n[LV1][LV2][LV3] (When Summoned)\nIf the opponent has four or less cards in Hand, put two cores from the Void to this Spirit. If the opponent has five or more cards in Hand, draw two cards.\n\n[LV2][LV3] (When Attacks)\nReturn an opposing Spirit/Ultimate to the deckbottom.",
+  "text": "Flash - {{Accel|Cost 5 ( (White Core) (White Core) (Purple Core))}}\nReturn an opposing Spirit to the Hand. Or, during this battle, your Life won't be reduced. After this effect resolves, put this card face-up onto your Removed Zone.\n\n[LV1][LV2][LV3] (When Summoned)\nIf the opponent has four or less cards in Hand, put two cores from the Void to this Spirit. If the opponent has five or more cards in Hand, draw two cards.\n\n[LV2][LV3] (When Attacks)\nReturn an opposing Spirit/Ultimate to the deckbottom.",
   "image": "BS59 035.png",
   "block": "59",
   "saga": 12,
@@ -16300,7 +16300,7 @@
    "Astroblazer",
    "Machine Beast"
   ],
-  "text": "Flash - {{Mirage|Cost 4 ()}}\nDuring Set (When Set)\nYou can reveal four cards from your decktop. Swap any number of cards in your Hand with \"Machine Beast\" family cards, or White cards with Mirage effect among them. Return the revealed cards to the deckbottom. This effect can only be used once per turn.\n\n[LV1][LV2][LV3] (End of Your Attack Step)\nAfter the Step ends, an additional Draw Step or Refresh Step occurs only once.",
+  "text": "Flash - {{Mirage|Cost 4 ( (White Core) (White Core))}}\nDuring Set (When Set)\nYou can reveal four cards from your decktop. Swap any number of cards in your Hand with \"Machine Beast\" family cards, or White cards with Mirage effect among them. Return the revealed cards to the deckbottom. This effect can only be used once per turn.\n\n[LV1][LV2][LV3] (End of Your Attack Step)\nAfter the Step ends, an additional Draw Step or Refresh Step occurs only once.",
   "image": "BS59 036.png",
   "block": "59",
   "saga": 12,
@@ -16402,7 +16402,7 @@
    "Hunter Beast",
    "Winged Beast"
   ],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (Your Turn)\nWhile you control any Green/Yellow “Oracle”-named Spirit, you can increase the number of cards drawn by your effects by +1.\n\n[LV1][LV2][LV3][LV4]\nThis Spirit's color and symbol are also treated as Green.",
+  "text": "{{Mirage|Cost 3 ( (Yellow Core))}}\nDuring Set (Your Turn)\nWhile you control any Green/Yellow “Oracle”-named Spirit, you can increase the number of cards drawn by your effects by +1.\n\n[LV1][LV2][LV3][LV4]\nThis Spirit's color and symbol are also treated as Green.",
   "image": "BS59 038.png",
   "block": "59",
   "saga": 12,
@@ -16530,7 +16530,7 @@
    "Proximate",
    "Hunter Beast"
   ],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (Your Attack Step)\nWhen your Cost 4 or more “Hunter Beast” family Spirit attacks, you can put a card from your decktop to the Trash. If that card's cost is equal or inferior to the attacking Spirit's, send a core from the opposing Life to the Reserve.\n\n[LV1][LV2][LV3] (When Summoned)\nReturn an exactly-named \"Grandwalker Parvati\" from your Trash to the Hand.",
+  "text": "{{Mirage|Cost 3 ( (Yellow Core) (Yellow Core))}}\nDuring Set (Your Attack Step)\nWhen your Cost 4 or more “Hunter Beast” family Spirit attacks, you can put a card from your decktop to the Trash. If that card's cost is equal or inferior to the attacking Spirit's, send a core from the opposing Life to the Reserve.\n\n[LV1][LV2][LV3] (When Summoned)\nReturn an exactly-named \"Grandwalker Parvati\" from your Trash to the Hand.",
   "image": "BS59 040.png",
   "block": "59",
   "saga": 12,
@@ -16573,7 +16573,7 @@
    "Proximate",
    "Hunter Beast"
   ],
-  "text": "Flash - {{Accel|Cost 5 ()}}\nWhen this battle resolves, end the battle without comparing BP. Then, refresh a \"Hunter Beast\" family Spirit you control. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV2] (Your Attack Step)\nWhen cards are sent to the Trash by your Yellow Mirage effects, reduce the cost of each of those cards by -1.",
+  "text": "Flash - {{Accel|Cost 5 ( (Yellow Core) (Yellow Core) (Yellow Core))}}\nWhen this battle resolves, end the battle without comparing BP. Then, refresh a \"Hunter Beast\" family Spirit you control. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV2] (Your Attack Step)\nWhen cards are sent to the Trash by your Yellow Mirage effects, reduce the cost of each of those cards by -1.",
   "image": "BS59 041.png",
   "block": "59",
   "saga": 12,
@@ -16620,7 +16620,7 @@
    "Proximate",
    "Divine Spirit"
   ],
-  "text": "When an opposing effect would reduce your Life, by discarding this card from the Removed Zone, your Life is not reduced.\n\nMain- {{Accel|Cost 6 ()}}\nActivaet a (When Summoned) effect of any Yellow-only \"Astroblazer\" family Spirit you control. After this effect resolves, put this card face-up onto your Removed Zone.",
+  "text": "When an opposing effect would reduce your Life, by discarding this card from the Removed Zone, your Life is not reduced.\n\nMain- {{Accel|Cost 6 ( (Yellow Core) (Yellow Core) (Yellow Core))}}\nActivaet a (When Summoned) effect of any Yellow-only \"Astroblazer\" family Spirit you control. After this effect resolves, put this card face-up onto your Removed Zone.",
   "image": "BS59 042.png",
   "block": "59",
   "saga": 12,
@@ -16715,7 +16715,7 @@
    "Proximate",
    "Divine Spirit"
   ],
-  "text": "When you use a Yellow-only Magic card with Mirage effects, after that effect resolves, by discarding this card from your Removed Zone, instead of sending that card to the Trash, set it without paying the cost.\n\nMain- {{Accel|Cost 5 ()}}\nDraw two cards from your deckbottom. After this effect resolves, put this card face-up onto your Removed Zone.\n\n[LV2][LV3]\nGive every opposing Spirit/Ultimate -2000 BP.",
+  "text": "When you use a Yellow-only Magic card with Mirage effects, after that effect resolves, by discarding this card from your Removed Zone, instead of sending that card to the Trash, set it without paying the cost.\n\nMain- {{Accel|Cost 5 ( (Yellow Core) (Yellow Core) (Yellow Core))}}\nDraw two cards from your deckbottom. After this effect resolves, put this card face-up onto your Removed Zone.\n\n[LV2][LV3]\nGive every opposing Spirit/Ultimate -2000 BP.",
   "image": null,
   "block": "59",
   "saga": 12,
@@ -16906,7 +16906,7 @@
    "Astroblazer",
    "Hunter Beast"
   ],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (Your Attack Step)\nWhen your Cost 4 or more “Hunter Beast” family Spirit attacks, you can put a card from your decktop to the Trash. If that card's cost is equal or inferior to the attacking Spirit's, send a core from the opposing Life to the Reserve.\n\n[LV1][LV2][LV3] (When Summoned/Attacks)\nYou can return a non-Cost 6 \"Hunter Beast\" family Spirit card from your Trash to the Hand.",
+  "text": "{{Mirage|Cost 3 ( (Yellow Core) (Yellow Core))}}\nDuring Set (Your Attack Step)\nWhen your Cost 4 or more “Hunter Beast” family Spirit attacks, you can put a card from your decktop to the Trash. If that card's cost is equal or inferior to the attacking Spirit's, send a core from the opposing Life to the Reserve.\n\n[LV1][LV2][LV3] (When Summoned/Attacks)\nYou can return a non-Cost 6 \"Hunter Beast\" family Spirit card from your Trash to the Hand.",
   "image": "BS59 047.png",
   "block": "59",
   "saga": 12,
@@ -17129,7 +17129,7 @@
    "Proximate",
    "Artificial Soldier"
   ],
-  "text": "Main- {{Accel|Cost 4 ()}}\nDestroy an opposing Cost 5 or less Spirit, and when destroys, discard three cards from the opposing decktop. After this effect resolves, put this card face-up onto your Removed Zone.\n\n[LV2] (Your Turn)\nWhen your \"Proximate\"/\"Astroblazer\" family effect discards cards from the opposing deck, for every two cards discarded, put a core from the Void to this Spirit. This effect can only be used once per turn.",
+  "text": "Main- {{Accel|Cost 4 ( (Blue Core) (Blue Core) (Blue Core))}}\nDestroy an opposing Cost 5 or less Spirit, and when destroys, discard three cards from the opposing decktop. After this effect resolves, put this card face-up onto your Removed Zone.\n\n[LV2] (Your Turn)\nWhen your \"Proximate\"/\"Astroblazer\" family effect discards cards from the opposing deck, for every two cards discarded, put a core from the Void to this Spirit. This effect can only be used once per turn.",
   "image": "BS59 052.png",
   "block": "59",
   "saga": 12,
@@ -17310,7 +17310,7 @@
   "families": [
    "Chrownos"
   ],
-  "text": "Flash - {{Accel|Cost 5 ()}}\nBy returning a \"Chrownos\" family card from your Trash to the deckbottom, destroy an opposing Spirit/Ultimate with the highest cost. After this effect resolves, put this card onto the Removed Zone.\n\n[LV2] (Your Attack Step)\nWhen your \"Chrownos\" family Spirit attacks, by returning two \"Chrownos\" family cards from your Trash to the deckbottom, during this battle, that target can't be blocked.",
+  "text": "Flash - {{Accel|Cost 5 ( (Blue Core) (Blue Core) (Blue Core))}}\nBy returning a \"Chrownos\" family card from your Trash to the deckbottom, destroy an opposing Spirit/Ultimate with the highest cost. After this effect resolves, put this card onto the Removed Zone.\n\n[LV2] (Your Attack Step)\nWhen your \"Chrownos\" family Spirit attacks, by returning two \"Chrownos\" family cards from your Trash to the deckbottom, during this battle, that target can't be blocked.",
   "image": "BS59 056.png",
   "block": "59",
   "saga": 12,
@@ -17503,7 +17503,7 @@
   "families": [
    "Chrownos"
   ],
-  "text": "{{Mirage|Cost 4 ()}}\nDuring Set\nOnce per turn, when cards are returned from the Trash to your deck by your “Chrownos” family effect, you can put a core from the Void to any Spirit/Nexus you control.\n\n[LV2] (Your Attack Step)\nAt the end of your “Chrownos” family Spirit's battle, by returning three cards from the Trash to your deckbottom, send an opposing Life to the Reserve.",
+  "text": "{{Mirage|Cost 4 ( (Blue Core) (Blue Core) (Blue Core))}}\nDuring Set\nOnce per turn, when cards are returned from the Trash to your deck by your “Chrownos” family effect, you can put a core from the Void to any Spirit/Nexus you control.\n\n[LV2] (Your Attack Step)\nAt the end of your “Chrownos” family Spirit's battle, by returning three cards from the Trash to your deckbottom, send an opposing Life to the Reserve.",
   "image": "BS59 060.png",
   "block": "59",
   "saga": 12,
@@ -17542,7 +17542,7 @@
    }
   ],
   "families": [],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (Your Main Step)\nWhen your Red-only/Green-only \"Oracle\"-named Spirit is summoned, destroy an opposing Cost 3 or less Grandwalker Nexus.\n\n[LV2] (Your Attack Step)\nOnce per turn, when your  Red/Green \"Proximate\"/\"Astroblazer\" family Spirit is blocked, that Spirit can refresh.",
+  "text": "{{Mirage|Cost 3 ( (Red Core) (Green Core))}}\nDuring Set (Your Main Step)\nWhen your Red-only/Green-only \"Oracle\"-named Spirit is summoned, destroy an opposing Cost 3 or less Grandwalker Nexus.\n\n[LV2] (Your Attack Step)\nOnce per turn, when your Red/Green \"Proximate\"/\"Astroblazer\" family Spirit is blocked, that Spirit can refresh.",
   "image": "BS59 061.png",
   "block": "59",
   "saga": 12,
@@ -17581,7 +17581,7 @@
    }
   ],
   "families": [],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (Your Attack Step)\nWhen your Purple/White \"Astroblazer\" family Spirit attacks, you can put a core from the Void to that Spirit.\n\n[LV2]\nWhen your Purple/White \"Proximate\"/\"Astroblazer\" family Spirits are destroyed by the opponent, you can draw a card.",
+  "text": "{{Mirage|Cost 3 ( (Purple Core) (White Core))}}\nDuring Set (Your Attack Step)\nWhen your Purple/White \"Astroblazer\" family Spirit attacks, you can put a core from the Void to that Spirit.\n\n[LV2]\nWhen your Purple/White \"Proximate\"/\"Astroblazer\" family Spirits are destroyed by the opponent, you can draw a card.",
   "image": "BS59 062.png",
   "block": "59",
   "saga": 12,
@@ -17692,7 +17692,7 @@
    }
   ],
   "families": [],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set Flash - (Opposing Attack Step)\nBy returning a \"Winged Beast\"/\"Hunter Beast\" family card from your Hand to the deckbottom, during this turn, the symbols of every opposing LV1 Spirits are fixed as zero.\n\n[LV1] (Start of Either Attack Step)\nBy exhausting a Green/Yellow \"Proximate\"/\"Astroblazer\" family Spirit you control, draw a card from the deckbottom. This effect doesn't stack.",
+  "text": "{{Mirage|Cost 3 ( (Yellow Core) (Green Core))}}\nDuring Set Flash - (Opposing Attack Step)\nBy returning a \"Winged Beast\"/\"Hunter Beast\" family card from your Hand to the deckbottom, during this turn, the symbols of every opposing LV1 Spirits are fixed as zero.\n\n[LV1] (Start of Either Attack Step)\nBy exhausting a Green/Yellow \"Proximate\"/\"Astroblazer\" family Spirit you control, draw a card from the deckbottom. This effect doesn't stack.",
   "image": "BS59 065.png",
   "block": "59",
   "saga": 12,
@@ -17732,7 +17732,7 @@
   "families": [
    "Chrownos"
   ],
-  "text": "{{Mirage|Cost 4 ()}}\nDuring Set\nOnce per turn, when cards are returned from your Trash to the deck by your “Chrownos” family effect, you can put a core from the Void to any Spirit/Nexus you control.\n\n[LV2] (Either Attack Step)\nTreat every “Chrownos” family Spirit you control as being one LV higher.",
+  "text": "{{Mirage|Cost 4 ( (Blue Core) (Blue Core) (Blue Core))}}\nDuring Set\nOnce per turn, when cards are returned from your Trash to the deck by your “Chrownos” family effect, you can put a core from the Void to any Spirit/Nexus you control.\n\n[LV2] (Either Attack Step)\nTreat every “Chrownos” family Spirit you control as being one LV higher.",
   "image": "BS59 066.png",
   "block": "59",
   "saga": 12,
@@ -17803,7 +17803,7 @@
    }
   ],
   "families": [],
-  "text": "{{Mirage|Cost 4()}}\nDuring Set (Your Attack Step)\nOnce per turn, when the \"opposing-deck-discarding effect\" of your originally Cost 5 or more Spirit discards any Cost 5 or less card, you can send an opposing Life to the Reserve.\n\n[LV1]\nWhen your Spirits are destroyed by opposing effects, put a core from the Void to your Reserve.",
+  "text": "{{Mirage|Cost 4( (Blue Core) (Blue Core))}}\nDuring Set (Your Attack Step)\nOnce per turn, when the \"opposing-deck-discarding effect\" of your originally Cost 5 or more Spirit discards any Cost 5 or less card, you can send an opposing Life to the Reserve.\n\n[LV1]\nWhen your Spirits are destroyed by opposing effects, put a core from the Void to your Reserve.",
   "image": "BS59 068.png",
   "block": "59",
   "saga": 12,
@@ -17963,7 +17963,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "{{mirage|Cost 4 ()}}\nDuring Set (Start of Your Attack Step)\nIf the opponent controls any Spirit, you can draw a card. When you control any \"The Sun\"-named Spirit, increase the number of cards drawn by this effect by +1.\n\nDuring Set (Opposing End Step)\nWhen the opponent didn't summon any Spirit/Ultimate during this turn, if their Life is two or more, you can send an opposing Life to the Reserve.\n\nFlash\nDestroy an opposing Spirit with two symbols or more.",
+  "text": "{{mirage|Cost 4 ( (Red Core) (Red Core) (Green Core))}}\nDuring Set (Start of Your Attack Step)\nIf the opponent controls any Spirit, you can draw a card. When you control any \"The Sun\"-named Spirit, increase the number of cards drawn by this effect by +1.\n\nDuring Set (Opposing End Step)\nWhen the opponent didn't summon any Spirit/Ultimate during this turn, if their Life is two or more, you can send an opposing Life to the Reserve.\n\nFlash\nDestroy an opposing Spirit with two symbols or more.",
   "image": "BS59 072_.png",
   "block": "59",
   "saga": 12,
@@ -17997,7 +17997,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "{{mirage|Cost 4 ()}}\nDuring Set (Start of Your Attack Step)\nYou can send a core from the opposing Field to the Reserve.\n\nDuring Set (Start of Opposing Attack Step)\nThe opponent sends cores from a Spirit/Ultimate they control to the Reserve until only one core remains. If you control any \"The Hermit\"-named Spirit, the cores to be sent to Reserve by this effect are sent to the Trash instead.\n\nFlash\nDestroy an opposing Spirit/Ultimate with three cores or more on it.",
+  "text": "{{mirage|Cost 4 ( (Purple Core) (Purple Core) (White Core))}}\nDuring Set (Start of Your Attack Step)\nYou can send a core from the opposing Field to the Reserve.\n\nDuring Set (Start of Opposing Attack Step)\nThe opponent sends cores from a Spirit/Ultimate they control to the Reserve until only one core remains. If you control any \"The Hermit\"-named Spirit, the cores to be sent to Reserve by this effect are sent to the Trash instead.\n\nFlash\nDestroy an opposing Spirit/Ultimate with three cores or more on it.",
   "image": "BS59 073_.png",
   "block": "59",
   "saga": 12,
@@ -18560,7 +18560,7 @@
    "Fencer",
    "Nightling"
   ],
-  "text": "Main- {{Accel|Cost 6 ()}}\nDestroy an opposing exhausted Spirit. After this effect resolves, put this card face-up onto your Removed Zone.\n\n[LV1][LV2][LV3] (When Summoned)\nDraw a card.\n\n[LV1][LV2][LV3]\nEvery Spirit with (When Summoned/When Reborn) effects can't be returned from the Field to the Hand/Deck.",
+  "text": "Main- {{Accel|Cost 6 ( (Purple Core) (Purple Core) (Purple Core) (Blue Core))}}\nDestroy an opposing exhausted Spirit. After this effect resolves, put this card face-up onto your Removed Zone.\n\n[LV1][LV2][LV3] (When Summoned)\nDraw a card.\n\n[LV1][LV2][LV3]\nEvery Spirit with (When Summoned/When Reborn) effects can't be returned from the Field to the Hand/Deck.",
   "image": "BS22-016.jpg",
   "block": "59",
   "saga": 12,
@@ -18707,7 +18707,7 @@
    "Armed Machine",
    "Android"
   ],
-  "text": "Flash - {{Accel|Cost 4 ()}}\nIf you have a Mirage set, and you have five or less Counters, flip a \"Yggdrasil\"-named pre-Rebirth Spirit you control. After this effect resolves, put this card face-up onto your Removed Zone.\n\n[LV1][LV2][LV3] Flash - (Either Attack Step)\nBy exhausting this Spirit, during this turn, give another Spirit you control +5000 BP. Then, you can return this Spirit to the Hand.",
+  "text": "Flash - {{Accel|Cost 4 ( (White Core) (White Core))}}\nIf you have a Mirage set, and you have five or less Counters, flip a \"Yggdrasil\"-named pre-Rebirth Spirit you control. After this effect resolves, put this card face-up onto your Removed Zone.\n\n[LV1][LV2][LV3] Flash - (Either Attack Step)\nBy exhausting this Spirit, during this turn, give another Spirit you control +5000 BP. Then, you can return this Spirit to the Hand.",
   "image": "The Artifact Fjalar.jpg",
   "block": "59",
   "saga": 12,
@@ -18754,7 +18754,7 @@
    "Proximate",
    "Artificial Soldier"
   ],
-  "text": "Main - {{Accel|Cost 3 ()}}\nDraw two cards, then either return two cards from your Hand to the decktop, or discard an \"Artificial Soldier\" family Spirit card from your Hand. After this effect resolves, put this card onto your Removed Zone.\n\n[LV2][LV3] (Opposing Attack Step)\nThis Spirit can block while exhausted, and when blocks, discard three cards from the opposing decktop.",
+  "text": "Main - {{Accel|Cost 3 ( (Blue Core) (Blue Core))}}\nDraw two cards, then either return two cards from your Hand to the decktop, or discard an \"Artificial Soldier\" family Spirit card from your Hand. After this effect resolves, put this card onto your Removed Zone.\n\n[LV2][LV3] (Opposing Attack Step)\nThis Spirit can block while exhausted, and when blocks, discard three cards from the opposing decktop.",
   "image": "Tower-Golem.jpg",
   "block": "59",
   "saga": 12,
@@ -18795,7 +18795,7 @@
    "Imaginary Beast",
    "Hunter Beast"
   ],
-  "text": "Flash - {{Accel|Cost 4 ()}}\nDuring this turn, a Spirit you control can't be blocked by opposing LV1 Spirits. After this effect resolves, put this card face-up onto your Removed Zone.\n\nDuring Brave (When Attacks)\nOnce per turn, by discarding five cards from your decktop, put a core from the Void to your Life/this Spirit, and this Spirit can't be blocked by opposing LV2/LV3 Spirits.",
+  "text": "Flash - {{Accel|Cost 4 ( (Yellow Core) (Yellow Core))}}\nDuring this turn, a Spirit you control can't be blocked by opposing LV1 Spirits. After this effect resolves, put this card face-up onto your Removed Zone.\n\nDuring Brave (When Attacks)\nOnce per turn, by discarding five cards from your decktop, put a core from the Void to your Life/this Spirit, and this Spirit can't be blocked by opposing LV2/LV3 Spirits.",
   "image": "Chihyu.png",
   "block": "59",
   "saga": 12,
@@ -19038,7 +19038,7 @@
   "mechanics": [
    "Mirage"
   ],
-  "text": "Cost 4 ()\nDuring Set Illusive Rebirth\nWhen your Red/Green \"Proximate\"/\"Astroblazer\" family Spirit destroys opposing Spirits/Ultimates, if it is your Attack Step, you can send an opposing Life to the Reserve. When you've done so, if that Spirit you control is Cost 6 or more, you can put any number of cores from your Reserve onto this Mirage and flip it onto your Field.\n\n[LV1]\nEvery Red/Green Spirit you control gains +5000 BP.",
+  "text": "Cost 4 ( (Green Core) (Green Core) (Red Core))\nDuring Set Illusive Rebirth\nWhen your Red/Green \"Proximate\"/\"Astroblazer\" family Spirit destroys opposing Spirits/Ultimates, if it is your Attack Step, you can send an opposing Life to the Reserve. When you've done so, if that Spirit you control is Cost 6 or more, you can put any number of cores from your Reserve onto this Mirage and flip it onto your Field.\n\n[LV1]\nEvery Red/Green Spirit you control gains +5000 BP.",
   "image": "BS59-TX02.png",
   "block": "8",
   "saga": 12,
@@ -19273,7 +19273,7 @@
    "Astroblazer",
    "Blade Beast"
   ],
-  "text": "Flash - (Either Attack Step)\nYou can summon this card from the Removed Zone. When you've done so, refresh a Red/Green \"Proximate\"/\"Astroblazer\" family Spirit you control.\n\nFlash - {{Accel|Cost 6 ()}}\nExhaust two opposing Spirits/Ultimates. Then, return an opposing exhausted Spirit/Ultimate to the deckbottom. After this effect resolves, put this card face-up onto your Removed Zone.\n\n[LV2][LV3] (Your End Step)\nRefresh every Spirit you control.",
+  "text": "Flash - (Either Attack Step)\nYou can summon this card from the Removed Zone. When you've done so, refresh a Red/Green \"Proximate\"/\"Astroblazer\" family Spirit you control.\n\nFlash - {{Accel|Cost 6 ( (Green Core) (Green Core) (Red Core) (Red Core))}}\nExhaust two opposing Spirits/Ultimates. Then, return an opposing exhausted Spirit/Ultimate to the deckbottom. After this effect resolves, put this card face-up onto your Removed Zone.\n\n[LV2][LV3] (Your End Step)\nRefresh every Spirit you control.",
   "image": "BS59 X04.png",
   "block": "59",
   "saga": 12,
@@ -19321,7 +19321,7 @@
    "Astroblazer",
    "Armed Machine"
   ],
-  "text": "When this card is revealed from the deck by your \"Proximate\"/\"Astroblazer\" & \"Armed Machine\" family Spirit effect, you can add it to the Hand.\n\nFlash - {{Accel|Cost 4 ()}}\nYou can reveal two cards from your decktop. Among them, you can summon/deploy a \"Proximate\"/\"Astroblazer\" & \"Armed Machine\" family, or \"Grandstone\" family card, without paying the cost. Discard any remaining cards. After this effect resolves, put this card face-up onto your Removed Zone.\n\n[LV2][LV3] (When Attacks)\nDiscard an opposing Burst, and once per turn, this Spirit refreshes.",
+  "text": "When this card is revealed from the deck by your \"Proximate\"/\"Astroblazer\" & \"Armed Machine\" family Spirit effect, you can add it to the Hand.\n\nFlash - {{Accel|Cost 4 ( (White Core) (White Core))}}\nYou can reveal two cards from your decktop. Among them, you can summon/deploy a \"Proximate\"/\"Astroblazer\" & \"Armed Machine\" family, or \"Grandstone\" family card, without paying the cost. Discard any remaining cards. After this effect resolves, put this card face-up onto your Removed Zone.\n\n[LV2][LV3] (When Attacks)\nDiscard an opposing Burst, and once per turn, this Spirit refreshes.",
   "image": "BS59 X05.png",
   "block": "59",
   "saga": 12,
@@ -19550,7 +19550,7 @@
    "Astroblazer",
    "Clown"
   ],
-  "text": "{{Mirage|Cost 4 ()}}\nDuring Set (Your Attack Step)\nOnce per turn, when your Spirit's attack reduces the opposing Life, you can put two cores from the Void to your Reserve.\n\n[LV2]\nWhen your Spirits with Mirage effects would leave the Field due to opposing effects, you can set one of those Spirits without paying the cost. When you do, you can summon/deploy the Mirage that is originally set without paying the cost, or return it to the Hand.",
+  "text": "{{Mirage|Cost 4 ( (Green Core) (Green Core))}}\nDuring Set (Your Attack Step)\nOnce per turn, when your Spirit's attack reduces the opposing Life, you can put two cores from the Void to your Reserve.\n\n[LV2]\nWhen your Spirits with Mirage effects would leave the Field due to opposing effects, you can set one of those Spirits without paying the cost. When you do, you can summon/deploy the Mirage that is originally set without paying the cost, or return it to the Hand.",
   "image": "BS59 XX01.png",
   "block": "59",
   "saga": 12,

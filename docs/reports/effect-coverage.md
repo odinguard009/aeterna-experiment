@@ -153,7 +153,7 @@
 | K_DESTROY_PER_SYMBOL_COLOR | phrase | Destroy opposing Spirits/Ultimates with the same colors as your symbols, one of each color | DESTROY_PER_SYMBOL_COLOR {} (Six Heaven Rush clause, with if {symColorsGe, selfSoul}) | wired | 1 |
 | K_SWAP_HAND_WITH_FIELD | phrase | Swap this card from the Hand with a matching Spirit you control in the same condition | ACCEL {cost:0,timing:[FLASH],flashOnly:true} + SWAP_HAND_WITH_FIELD {match} | wired | 0 |
 | K_SYM_ALL_COLORS | phrase | The symbols of your attacking Spirit are fixed as one of each of the six colors | STATIC SYM_ALL_COLORS {to:self, if:{symColorsGe:6}} | wired | 0 |
-| K_SOUL_TREATED | phrase | Every matching Spirit you control is treated as having the Soul Core on it | STATIC SOUL_TREATED {to:own, match, if} | wired | 1 |
+| K_SOUL_TREATED | phrase | Every matching Spirit you control is treated as having the Soul Core on it | STATIC SOUL_TREATED {to:own, match, if} | wired | 0 |
 | K_SEAL_FROM_SELF | phrase | You can send the Soul Core from this Spirit to your Life | SEAL {from:"self"} | wired | 0 |
 | K_SUMMON_SELF_PAY | phrase | You can summon this card from the Hand by paying N cost | SUMMON_SELF_PAY {pay, thenCore} | wired | 0 |
 | K_OPP_BOUNCE_OR_NOBLOCK | phrase | Unless the opponent returns a Spirit they control to the deckbottom, they can't block | OPP_BOUNCE_OR_NOBLOCK | wired | 0 |

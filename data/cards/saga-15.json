@@ -12,7 +12,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "{{Mirage|Cost 4 ()}}\nDuring Set (Your End Step)\nIf you control three or more Blue-only Spirits, return a Blue-only Magic card from your Trash to the Hand.\n\nMain\nDraw three cards, then discard two cards from your Hand.",
+  "text": "{{Mirage|Cost 4 ( (Blue Core) (Blue Core) (Blue Core))}}\nDuring Set (Your End Step)\nIf you control three or more Blue-only Spirits, return a Blue-only Magic card from your Trash to the Hand.\n\nMain\nDraw three cards, then discard two cards from your Hand.",
   "image": "Strong Draw.jpg",
   "block": "68",
   "saga": 15,
@@ -131,7 +131,7 @@
    "Scarlet Flame",
    "Flying Fang"
   ],
-  "text": "{{mirage|Cost 2 ()}}\nDuring Set (Either Attack Step)\nOnce per turn, when your “Scarlet Flame” family Spirit is summoned, you can Contract Advent a \"Blade Contract\" family Spirit card from your Hand, treating your (Soul Core) as being sent to the Trash.\n\nDuring Set Flash - (Your Attack Step)\nIf you control any \"The UltraBladeEmperorDragon Gladi-Bladra\", you can summon this Mirage. When you've done so, draw a card.",
+  "text": "{{mirage|Cost 2 ( (Red Core))}}\nDuring Set (Either Attack Step)\nOnce per turn, when your “Scarlet Flame” family Spirit is summoned, you can Contract Advent a \"Blade Contract\" family Spirit card from your Hand, treating your (Soul Core) as being sent to the Trash.\n\nDuring Set Flash - (Your Attack Step)\nIf you control any \"The UltraBladeEmperorDragon Gladi-Bladra\", you can summon this Mirage. When you've done so, draw a card.",
   "image": "BS68-002.png",
   "block": "68",
   "saga": 15,
@@ -420,7 +420,7 @@
   "families": [
    "Astral Dragon"
   ],
-  "text": "{{mirage|Cost 2 ()}}\nDuring Set (Your Attack Step)\nOnce per turn, when your Red-only “Devotee”/\"Concluser\" family Spirit attacks, you can draw a card.\n\n[LV2][LV3] (Your Attack Step)\nWhen your Red “Devotee”/\"Concluser\" family Spirit attacks, you can destroy an oposing Spirit/Ultimate with the lowest BP.",
+  "text": "{{mirage|Cost 2 ( (Red Core))}}\nDuring Set (Your Attack Step)\nOnce per turn, when your Red-only “Devotee”/\"Concluser\" family Spirit attacks, you can draw a card.\n\n[LV2][LV3] (Your Attack Step)\nWhen your Red “Devotee”/\"Concluser\" family Spirit attacks, you can destroy an oposing Spirit/Ultimate with the lowest BP.",
   "image": "68-008.png",
   "block": "68",
   "saga": 15,
@@ -1976,7 +1976,7 @@
    "Devotee",
    "Android"
   ],
-  "text": "Flash -\nBy discarding this card from the Removed Zone, deploy an \"Athena\" from your Removed Zone/Soul State.\n\nFlash - {{Accel|Cost 4 ()}}\nDiscard an opposing Burst, and when you couldn't discard, return an opposing Spirits/Ultimates to the Hand. After this effect resolves, put this card onto your Removed Zone.",
+  "text": "Flash -\nBy discarding this card from the Removed Zone, deploy an \"Athena\" from your Removed Zone/Soul State.\n\nFlash - {{Accel|Cost 4 ( (White Core) (White Core))}}\nDiscard an opposing Burst, and when you couldn't discard, return an opposing Spirits/Ultimates to the Hand. After this effect resolves, put this card onto your Removed Zone.",
   "image": "BS68-035.png",
   "block": "68",
   "saga": 15,
@@ -2082,7 +2082,7 @@
    "Devotee",
    "Android"
   ],
-  "text": "Flash - {{Accel|Cost 8 ()}}\nReturn three opposing Spirits/Ultimates to the deckbottom, and put two cores from the Void to any \"Concluser\" family Spirits you control. After this effect resolves, put this card onto your Removed Zone.\n\n[LV1][LV2] (When Summoned)\nYou can put a core from the Void to your Trash.",
+  "text": "Flash - {{Accel|Cost 8 ( (White Core) (White Core) (White Core) (White Core))}}\nReturn three opposing Spirits/Ultimates to the deckbottom, and put two cores from the Void to any \"Concluser\" family Spirits you control. After this effect resolves, put this card onto your Removed Zone.\n\n[LV1][LV2] (When Summoned)\nYou can put a core from the Void to your Trash.",
   "image": "BS68-037.png",
   "block": "68",
   "saga": 15,
@@ -2243,7 +2243,7 @@
    "Devotee",
    "Android"
   ],
-  "text": "Main - {{Accel|Cost 3 ()}}\n(Once per Turn: Same Name) Return a White \"Android\" family card from your Removed Zone to the Hand, or summon it by paying one cost. After this effect resolves, put this card onto your Removed Zone.\n\n[LV2][LV3] (Either Attack Step)\nWhen the opponent uses any White/Yellow Magic card, if you control any \"Contractor Athena\", before that effect activates, by exhausting a \"Devotee\"/\"Concluser\" family Spirit you control, immediately negate that effect.",
+  "text": "Main - {{Accel|Cost 3 ( (White Core) (White Core))}}\n(Once per Turn: Same Name) Return a White \"Android\" family card from your Removed Zone to the Hand, or summon it by paying one cost. After this effect resolves, put this card onto your Removed Zone.\n\n[LV2][LV3] (Either Attack Step)\nWhen the opponent uses any White/Yellow Magic card, if you control any \"Contractor Athena\", before that effect activates, by exhausting a \"Devotee\"/\"Concluser\" family Spirit you control, immediately negate that effect.",
   "image": "BS68-039.png",
   "block": "68",
   "saga": 15,
@@ -2416,7 +2416,7 @@
    "Devotee",
    "Android"
   ],
-  "text": "Flash - {{Accel|Cost 3 ()}}\nPut a core from the Void to your Trash. After this effect resolves, put this card onto your Removed Zone.\n\n[LV1][LV2] (When Summoned)\n(Once per Turn: Same Name) Either +2 cores in total to any of your \"Contractor Athena\" Grandwalker Nexuses, or put a core from the Void each to three White \"Devotee\"/\"Concluser\" family Spirits you control.",
+  "text": "Flash - {{Accel|Cost 3 ( (White Core))}}\nPut a core from the Void to your Trash. After this effect resolves, put this card onto your Removed Zone.\n\n[LV1][LV2] (When Summoned)\n(Once per Turn: Same Name) Either +2 cores in total to any of your \"Contractor Athena\" Grandwalker Nexuses, or put a core from the Void each to three White \"Devotee\"/\"Concluser\" family Spirits you control.",
   "image": "BS68-043.png",
   "block": "68",
   "saga": 15,
@@ -2510,7 +2510,7 @@
    "Devotee",
    "Android"
   ],
-  "text": "When summoning this card from the Removed Zone, if your counter is six or more, this card can become Cost 6.\n\nFlash - {{Accel|Cost 4 ()}}\nReturn an opposing Spirits/Ultimates to the Hand. After this effect resolves, put this card onto your Removed Zone.\n\n[LV2][LV3]\nAll your White \"Devotee\"/\"Concluser\" family Spirits are unaffected by opposing Nexus effects and Mirage effects.",
+  "text": "When summoning this card from the Removed Zone, if your counter is six or more, this card can become Cost 6.\n\nFlash - {{Accel|Cost 4 ( (White Core) (White Core) (God Core))}}\nReturn an opposing Spirits/Ultimates to the Hand. After this effect resolves, put this card onto your Removed Zone.\n\n[LV2][LV3]\nAll your White \"Devotee\"/\"Concluser\" family Spirits are unaffected by opposing Nexus effects and Mirage effects.",
   "image": "BS68-045.png",
   "block": "68",
   "saga": 15,
@@ -2851,7 +2851,7 @@
   "families": [
    "Puppet Beast"
   ],
-  "text": "{{Mirage|Cost 2 ()}}\nDuring Set\nWhen your Spirit with \"Holy Life\"-named effects attacks, if you control any \"Contractor Kinich-Ahau\", you can draw a card from the deckbottom. Then, during this battle, the effect of every opposing LV1 Nexus can't activate.\n\n[LV2][LV3] Ultra Holy Life (When Attacks)\nWhen blocked, draw a card from the deckbottom; When not blocked, put a core from the Void to your Life.",
+  "text": "{{Mirage|Cost 2 ( (Yellow Core))}}\nDuring Set\nWhen your Spirit with \"Holy Life\"-named effects attacks, if you control any \"Contractor Kinich-Ahau\", you can draw a card from the deckbottom. Then, during this battle, the effect of every opposing LV1 Nexus can't activate.\n\n[LV2][LV3] Ultra Holy Life (When Attacks)\nWhen blocked, draw a card from the deckbottom; When not blocked, put a core from the Void to your Life.",
   "image": "BS68-051.png",
   "block": "68",
   "saga": 15,
@@ -3405,7 +3405,7 @@
    "Azure Wave",
    "Beast Head"
   ],
-  "text": "{{Mirage|Cost 5 ()}}\nDuring Set (Your Attack Step)\nWhen your \"Dalnia\"/\"SteamNobleThief\" attacks, draw a card, and discard a card from your Hand. During this battle, the opponent can't use cards from their Hand/Removed Zone that are in the same card type as the discard card.\n\n[LV1][LV2] (When Attacks)\nDiscard two cards from the opposing decktop.",
+  "text": "{{Mirage|Cost 5 ( (Blue Core) (Blue Core) (Blue Core))}}\nDuring Set (Your Attack Step)\nWhen your \"Dalnia\"/\"SteamNobleThief\" attacks, draw a card, and discard a card from your Hand. During this battle, the opponent can't use cards from their Hand/Removed Zone that are in the same card type as the discard card.\n\n[LV1][LV2] (When Attacks)\nDiscard two cards from the opposing decktop.",
   "image": "BS68-062.png",
   "block": "68",
   "saga": 15,
@@ -5916,7 +5916,7 @@
    "Devotee",
    "Astral Dragon"
   ],
-  "text": "(Once per Turn: Same Name) When opposing Spirits/Ultimates/Nexuses are destroyed by your Red effects, if you control any \"Contractor Apollon\", you can return this card from your Trash to the Hand.\n\n{{mirage|Cost 3 ()}}\nDuring Set\nFor each counter you have, increase the limit of your \"BP Destruction effects\" by +1000.\n\n[LV1][LV2] (When Attacks)\nYou can draw two cards.",
+  "text": "(Once per Turn: Same Name) When opposing Spirits/Ultimates/Nexuses are destroyed by your Red effects, if you control any \"Contractor Apollon\", you can return this card from your Trash to the Hand.\n\n{{mirage|Cost 3 ( (Red Core) (Red Core))}}\nDuring Set\nFor each counter you have, increase the limit of your \"BP Destruction effects\" by +1000.\n\n[LV1][LV2] (When Attacks)\nYou can draw two cards.",
   "image": "BS69-010+.png",
   "block": "69",
   "saga": 15,
@@ -5965,7 +5965,7 @@
    "Devotee",
    "Reptile Beast"
   ],
-  "text": "{{mirage|Cost 2 ()}}\nDuring Set (Your Attack Step)\nAll your \"Primordial\" family Spirits gain +5000 BP.\n\nDuring Set Flash - (Either Attack Step)\n By destroying one of your \"Primordial\" family Nexuses, pay one cost to summon this Mirage. When you've done so, destroy an opposing 10000 BP or less Spirit/Ultimate.",
+  "text": "{{mirage|Cost 2 ( (Red Core))}}\nDuring Set (Your Attack Step)\nAll your \"Primordial\" family Spirits gain +5000 BP.\n\nDuring Set Flash - (Either Attack Step)\n By destroying one of your \"Primordial\" family Nexuses, pay one cost to summon this Mirage. When you've done so, destroy an opposing 10000 BP or less Spirit/Ultimate.",
   "image": "BS69-011+.png",
   "block": "69",
   "saga": 15,
@@ -6227,7 +6227,7 @@
    "Primal",
    "Evil Shadow"
   ],
-  "text": "{{mirage|Cost 3 ()}}\nDuring Set\nWhen opposing Spirit/Ultimate would become the target of your \"Seize Glory\", during this turn, the target becomes 7000 BP.\n\n[LV1][LV2] (When Summoned)\n(Once per turn: Same Name) You can flip one of your exactly-named \"DragonKnight Grandstone\". (All cores on it are sent to the Void.)",
+  "text": "{{mirage|Cost 3 ( (Purple Core))}}\nDuring Set\nWhen opposing Spirit/Ultimate would become the target of your \"Seize Glory\", during this turn, the target becomes 7000 BP.\n\n[LV1][LV2] (When Summoned)\n(Once per turn: Same Name) You can flip one of your exactly-named \"DragonKnight Grandstone\". (All cores on it are sent to the Void.)",
   "image": "BS69-016+.png",
   "block": "69",
   "saga": 15,
@@ -6926,7 +6926,7 @@
    "Soldier",
    "Blade Beast"
   ],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (Your Attack Step)\nOnce per turn, when cards are put onto the opposing Removed Zone, you can refresh a Green Cost 5 or more \"Blade Beast\" family Spirit you control.\n\n[LV1][LV2][LV3] (When Attacks)\nYou can send an opposing exhausted Spirit/Ultimate to the Removed Zone. When you've done so, put a core from the Void onto this Spirit, or +1 core to a Green-only Grandwalker Nexus you control.",
+  "text": "{{Mirage|Cost 3 ( (Green Core))}}\nDuring Set (Your Attack Step)\nOnce per turn, when cards are put onto the opposing Removed Zone, you can refresh a Green Cost 5 or more \"Blade Beast\" family Spirit you control.\n\n[LV1][LV2][LV3] (When Attacks)\nYou can send an opposing exhausted Spirit/Ultimate to the Removed Zone. When you've done so, put a core from the Void onto this Spirit, or +1 core to a Green-only Grandwalker Nexus you control.",
   "image": "BS69-027+.png",
   "block": "69",
   "saga": 15,
@@ -7588,7 +7588,7 @@
    "Silver Zero",
    "Machine"
   ],
-  "text": "{{mirage|Cost 3 ()}}\nDuring Set (Opposing Attack Step)\nWhen an opposing Spirit/Ultimate attacks, you can put a core from the Void to any \"Silver Zero\" family Spirit you control. When you've done so, your counter +1.\n\n[LV1][LV2] (Opposing Turn)\nWhen your \"Silver Zero\" family Spirits would leave the Field due to the opponent, you can reveal a card from the decktop. If that's a \"Silver Zero\" family card, add it to the Hand. Return any remaining card to the decktop.",
+  "text": "{{mirage|Cost 3 ( (White Core) (White Core))}}\nDuring Set (Opposing Attack Step)\nWhen an opposing Spirit/Ultimate attacks, you can put a core from the Void to any \"Silver Zero\" family Spirit you control. When you've done so, your counter +1.\n\n[LV1][LV2] (Opposing Turn)\nWhen your \"Silver Zero\" family Spirits would leave the Field due to the opponent, you can reveal a card from the decktop. If that's a \"Silver Zero\" family card, add it to the Hand. Return any remaining card to the decktop.",
   "image": "BS69-034+.png",
   "block": "69",
   "saga": 15,
@@ -7701,7 +7701,7 @@
    "Devotee",
    "Android"
   ],
-  "text": "Flash - {{Accel|Cost 2 ()}}\n(Once per Turn: Same Name) Put a \"Steel\" from your Hand onto the Removed Zone, and when put, put a core from the Void to your Trash. If this effect put a \"Devotee\"/\"Concluser\" family card, your counter +1. After this effect resolves, put this card onto your Removed Zone.\n\n[LV1][LV2][LV3] (When Summoned)\nLook at the top three cards of your deck, and return them to the decktop or deckbottom one by one.",
+  "text": "Flash - {{Accel|Cost 2 ( (White Core))}}\n(Once per Turn: Same Name) Put a \"Steel\" from your Hand onto the Removed Zone, and when put, put a core from the Void to your Trash. If this effect put a \"Devotee\"/\"Concluser\" family card, your counter +1. After this effect resolves, put this card onto your Removed Zone.\n\n[LV1][LV2][LV3] (When Summoned)\nLook at the top three cards of your deck, and return them to the decktop or deckbottom one by one.",
   "image": "BS69-036+.png",
   "block": "69",
   "saga": 15,
@@ -7834,7 +7834,7 @@
    "Devotee",
    "Android"
   ],
-  "text": "Flash - {{Accel|Cost 3 ()}}\nDuring this turn, give one of your Spirits +3000 BP. Also, if it's the opposing Attack Step, refresh all your White-only \"Devotee\"/\"Concluser\" family Spirits. After this effect resolves, put this card onto your Removed Zone.\n\n[LV1][LV2][LV3] (Either Attack Step)\n(Can't Stack) When your \"Steel\" exhausts, you can put a core from the Void to this Spirit.",
+  "text": "Flash - {{Accel|Cost 3 ( (White Core) (White Core))}}\nDuring this turn, give one of your Spirits +3000 BP. Also, if it's the opposing Attack Step, refresh all your White-only \"Devotee\"/\"Concluser\" family Spirits. After this effect resolves, put this card onto your Removed Zone.\n\n[LV1][LV2][LV3] (Either Attack Step)\n(Can't Stack) When your \"Steel\" exhausts, you can put a core from the Void to this Spirit.",
   "image": "BS69-039+.png",
   "block": "69",
   "saga": 15,
@@ -7881,7 +7881,7 @@
    "Devotee",
    "Android"
   ],
-  "text": "When any card is put onto your Removed Zone, if you have four counters or more, you can pay one cost to summon this card from the Removed Zone.\n\nFlash - {{Accel|Cost 2 ()}}\nTarget an opposing Spirit/Ultimate. During this turn, your Life can't be reduced by that target. After this effect resolves, put this card onto your Removed Zone.\n\n[LV1][LV2][LV3] (Opposing Attack Step)\nEvery \"Steel\" Spirit you control can block while exhausted.",
+  "text": "When any card is put onto your Removed Zone, if you have four counters or more, you can pay one cost to summon this card from the Removed Zone.\n\nFlash - {{Accel|Cost 2 ( (White Core))}}\nTarget an opposing Spirit/Ultimate. During this turn, your Life can't be reduced by that target. After this effect resolves, put this card onto your Removed Zone.\n\n[LV1][LV2][LV3] (Opposing Attack Step)\nEvery \"Steel\" Spirit you control can block while exhausted.",
   "image": "BS69-040+.png",
   "block": "69",
   "saga": 15,
@@ -8070,7 +8070,7 @@
    "Devotee",
    "Android"
   ],
-  "text": "While this card is in the Removed Zone, all your White-only \"Devotee\"/\"Concluser\" family cards in your Removed Zone are unaffected by opposing effects.\n\nFlash - {{Accel|Cost 4 ()}}\nWhen this battle ends, end the Attack Step. After this effect resolves, put this card onto your Removed Zone.\n\n[LV1][LV2][LV3] (When Summoned)\nYou can return two opposing Spirits/Ultimates to the deckbottom.",
+  "text": "While this card is in the Removed Zone, all your White-only \"Devotee\"/\"Concluser\" family cards in your Removed Zone are unaffected by opposing effects.\n\nFlash - {{Accel|Cost 4 ( (White Core) (White Core))}}\nWhen this battle ends, end the Attack Step. After this effect resolves, put this card onto your Removed Zone.\n\n[LV1][LV2][LV3] (When Summoned)\nYou can return two opposing Spirits/Ultimates to the deckbottom.",
   "image": "BS69-043+.png",
   "block": "69",
   "saga": 15,
@@ -9055,7 +9055,7 @@
    "Devotee",
    "Roaring Azure"
   ],
-  "text": "{{Mirage|Cost 2 ()}}\nDuring Set\nWhen Spirits/Ultimates you or the opponent controls heavily exhaust, if you control any \"Contractor Huracan\", you can draw a card. When you've done so, discard a card from your Hand. You can Mani a \"Devotee\"/\"Concluser\" family card discarded via this effect.\n\n[LV1][LV2] (When Attacks)\nYou can, ignoring the cost of Braves, destroy an opposing Cost 5 or less Spirit/Ultimate.",
+  "text": "{{Mirage|Cost 2 ( (Blue Core))}}\nDuring Set\nWhen Spirits/Ultimates you or the opponent controls heavily exhaust, if you control any \"Contractor Huracan\", you can draw a card. When you've done so, discard a card from your Hand. You can Mani a \"Devotee\"/\"Concluser\" family card discarded via this effect.\n\n[LV1][LV2] (When Attacks)\nYou can, ignoring the cost of Braves, destroy an opposing Cost 5 or less Spirit/Ultimate.",
   "image": "BS69-062+.png",
   "block": "69",
   "saga": 15,
@@ -10216,7 +10216,7 @@
   "families": [
    "Android"
   ],
-  "text": "When this card is sent from the deck to the Trash by your White-only Grandwalker Nexus effect, you can set it without paying the cost. When you do, return your originally set Mirage to the Hand.\n\n{{mirage|Cost 2 ()}}\nDuring Set (Your End Step)\nYou can +1 core to a White-only Grandwalker Nexus you control.\n\nFlash\nReturn an opposing Spirit/Ultimate to the Hand.",
+  "text": "When this card is sent from the deck to the Trash by your White-only Grandwalker Nexus effect, you can set it without paying the cost. When you do, return your originally set Mirage to the Hand.\n\n{{mirage|Cost 2 ( (White Core))}}\nDuring Set (Your End Step)\nYou can +1 core to a White-only Grandwalker Nexus you control.\n\nFlash\nReturn an opposing Spirit/Ultimate to the Hand.",
   "image": "BS69-085+.png",
   "block": "69",
   "saga": 15,
@@ -11600,7 +11600,7 @@
    "Scarlet Flame",
    "Lava Fish"
   ],
-  "text": "{{mirage|Cost 2 ()}}\nDuring Set (Either Attack Step)\nYour \"Scarlet Flame\" family Spirits can't be returned to the Hand/Deck by opposing effects.\n\n[LV1][LV2] (When Summoned)\nDestroy two opposing Cost 3 or less Nexuses. Including being pre-advent, if you control any \"Glow\", effects of the Nexuses destroyed by this effect can't activate.",
+  "text": "{{mirage|Cost 2 ( (Red Core))}}\nDuring Set (Either Attack Step)\nYour \"Scarlet Flame\" family Spirits can't be returned to the Hand/Deck by opposing effects.\n\n[LV1][LV2] (When Summoned)\nDestroy two opposing Cost 3 or less Nexuses. Including being pre-advent, if you control any \"Glow\", effects of the Nexuses destroyed by this effect can't activate.",
   "image": "BS70-002.png",
   "block": "70",
   "saga": 15,
@@ -11992,7 +11992,7 @@
    "Scarlet Flame",
    "Dragon"
   ],
-  "text": "When this card is revealed from the deck, you can add it to the Hand.\n\n{{mirage|Cost 3 ()}}\nDuring Set (Your Turn)\nOnce per turn, when your \"Heat Contract\" family Spirit is summoned/Contract Advents, you can summon a \"Scarlet Flame\" family Brave card from your Hand, without paying the cost.\n\n[LV1][LV2] (When Summoned/Attacks)\nOnce per turn, destroy an opposing 10000 BP or less Spirit/Ultimate.",
+  "text": "When this card is revealed from the deck, you can add it to the Hand.\n\n{{mirage|Cost 3 ( (Red Core) (Red Core))}}\nDuring Set (Your Turn)\nOnce per turn, when your \"Heat Contract\" family Spirit is summoned/Contract Advents, you can summon a \"Scarlet Flame\" family Brave card from your Hand, without paying the cost.\n\n[LV1][LV2] (When Summoned/Attacks)\nOnce per turn, destroy an opposing 10000 BP or less Spirit/Ultimate.",
   "image": "BS70-007.png",
   "block": "70",
   "saga": 15,
@@ -12040,7 +12040,7 @@
    "Primordial",
    "Reptile Beast"
   ],
-  "text": "{{mirage|Cost 3 ()}}\nDuring Set Flash - (Either Attack Step)\nYou can deploy one of your \"Contractor Gaia\" from Soul State, without paying the cost. Then, you can destroy a Nexus you control. Also, return this Mirage to the Hand.\n\n[LV1][LV2][LV3] (When Summoned/Attacks)\nOnce per turn, you can destroy an opposing Spirit/Ultimate with the lowest BP, and when destroys, you can return a \"Reptile Beast\" family Spirit card from your Trash to the Hand.",
+  "text": "{{mirage|Cost 3 ( (Red Core))}}\nDuring Set Flash - (Either Attack Step)\nYou can deploy one of your \"Contractor Gaia\" from Soul State, without paying the cost. Then, you can destroy a Nexus you control. Also, return this Mirage to the Hand.\n\n[LV1][LV2][LV3] (When Summoned/Attacks)\nOnce per turn, you can destroy an opposing Spirit/Ultimate with the lowest BP, and when destroys, you can return a \"Reptile Beast\" family Spirit card from your Trash to the Hand.",
   "image": "BS70-008.png",
   "block": "70",
   "saga": 15,
@@ -13073,7 +13073,7 @@
    "Soldier",
    "Blade Beast"
   ],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (Start of Your Attack Step)\nIf you control any \"Contractor Hermes\", put a random card from the opposing Hand to the Removed Zone. After this effect resolves, return a card from the opposing Removed Zone to the Hand.\n\n[LV2] (When Attacks)\nYou can put a core from the Void to this Spirit.",
+  "text": "{{Mirage|Cost 3 ( (Green Core) (Green Core))}}\nDuring Set (Start of Your Attack Step)\nIf you control any \"Contractor Hermes\", put a random card from the opposing Hand to the Removed Zone. After this effect resolves, return a card from the opposing Removed Zone to the Hand.\n\n[LV2] (When Attacks)\nYou can put a core from the Void to this Spirit.",
   "image": "BS70-029.png",
   "block": "70",
   "saga": 15,
@@ -14303,7 +14303,7 @@
    "Gekiha",
    "Divine Spirit"
   ],
-  "text": "While this card is in the Removed Zone, all your \"Gekiha\" family cards in the Removed Zone are unaffected by opposing effects.\n\nFlash - (Opposing Attack Step)\n(Once per Turn: Same Name) Including being in Soul State, if you control any \"Contractor Dan\", you can summon this card from the Hand/Removed Zone. When you've done so, you can deploy one of your  \"Contractor Dan\" from Soul State, without paying the cost.\n\n[LV1][LV2][LV3] (When Depleted/Destroyed by the Opponent)\n(Once per Turn: Same Name) Return a \"Gekiha\" family card from your Removed Zone/Trash to the Hand.",
+  "text": "While this card is in the Removed Zone, all your \"Gekiha\" family cards in the Removed Zone are unaffected by opposing effects.\n\nFlash - (Opposing Attack Step)\n(Once per Turn: Same Name) Including being in Soul State, if you control any \"Contractor Dan\", you can summon this card from the Hand/Removed Zone. When you've done so, you can deploy one of your \"Contractor Dan\" from Soul State, without paying the cost.\n\n[LV1][LV2][LV3] (When Depleted/Destroyed by the Opponent)\n(Once per Turn: Same Name) Return a \"Gekiha\" family card from your Removed Zone/Trash to the Hand.",
   "image": "BS70-050.png",
   "block": "70",
   "saga": 15,
@@ -14349,7 +14349,7 @@
    "Primordial",
    "Cloudbuilt"
   ],
-  "text": "{{Mirage|Cost 2 ()}}\nDuring Set (Opposing Turn)\nWhen your Life would be reduced by an opposing effect, if you control any \"Contractor Uranus\", by summoning this Mirage without paying the cost, during this turn, your Life would only be reduced by one by opposing effects.\n\n[LV1][LV2][LV3] (When Attacks)\nYour counter +1, and draw a card from the deckbottom.",
+  "text": "{{Mirage|Cost 2 ( (Yellow Core))}}\nDuring Set (Opposing Turn)\nWhen your Life would be reduced by an opposing effect, if you control any \"Contractor Uranus\", by summoning this Mirage without paying the cost, during this turn, your Life would only be reduced by one by opposing effects.\n\n[LV1][LV2][LV3] (When Attacks)\nYour counter +1, and draw a card from the deckbottom.",
   "image": "BS70-051.png",
   "block": "70",
   "saga": 15,
@@ -14672,7 +14672,7 @@
    "Devotee",
    "Fairy"
   ],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (When Set)\nIf you control any \"Contractor Aphrodite\", your counter +1.\n\nDuring Set\nWhen Flower Magic card is put onto your Field, if you have seven counters or more, you can pay two costs to summon this Mirage.\n\n[LV1][LV2][LV3] (When Summoned/Attacks)\nOnce per turn, refresh a Spirit you control.",
+  "text": "{{Mirage|Cost 3 ( (Yellow Core) (Yellow Core))}}\nDuring Set (When Set)\nIf you control any \"Contractor Aphrodite\", your counter +1.\n\nDuring Set\nWhen Flower Magic card is put onto your Field, if you have seven counters or more, you can pay two costs to summon this Mirage.\n\n[LV1][LV2][LV3] (When Summoned/Attacks)\nOnce per turn, refresh a Spirit you control.",
   "image": "BS70-058.png",
   "block": "70",
   "saga": 15,
@@ -14993,7 +14993,7 @@
    "Devotee",
    "Roaring Azure"
   ],
-  "text": "{{Mirage|Cost 2 ()}}\nDuring Set\nWhen Spirits/Ultimates you or the opponent controls heavily exhaust, if you control any \"Contractor Huracan\", you can draw a card. When you've done so, discard a card from your Hand. You can Mani a \"Devotee\"/\"Concluser\" family card discarded via this effect.\n\n[LV1][LV2] (When Summoned)\nYou can, ignoring the cost of Braves, destroy an opposing Cost 4 or less Spirit/Ultimate, and when destroys, you can put two cores from the Void to your \"Roaring Azure\" family Spirits.",
+  "text": "{{Mirage|Cost 2 ( (Blue Core))}}\nDuring Set\nWhen Spirits/Ultimates you or the opponent controls heavily exhaust, if you control any \"Contractor Huracan\", you can draw a card. When you've done so, discard a card from your Hand. You can Mani a \"Devotee\"/\"Concluser\" family card discarded via this effect.\n\n[LV1][LV2] (When Summoned)\nYou can, ignoring the cost of Braves, destroy an opposing Cost 4 or less Spirit/Ultimate, and when destroys, you can put two cores from the Void to your \"Roaring Azure\" family Spirits.",
   "image": "BS70-065.png",
   "block": "70",
   "saga": 15,
@@ -15443,7 +15443,7 @@
    "Primordial",
    "Cloudbuilt"
   ],
-  "text": "{{Mirage|Cost 2 ()}}\nDuring Set (Either Attack Step)\nWhen your Burst is set, if you control any \"Contractor Uranus\", during this battle, the effects of an opposing Spirit/Ultimate/Nexus can't activate.\n\n[LV1]\nThe number of cores on your \"Contractor Uranus\" Grandwalker Nexuses can't be brought to less than three due to opposing effects. Also, your set \"Primordial\" family Bursts can't be discarded by the opponent.",
+  "text": "{{Mirage|Cost 2 ( (Yellow Core))}}\nDuring Set (Either Attack Step)\nWhen your Burst is set, if you control any \"Contractor Uranus\", during this battle, the effects of an opposing Spirit/Ultimate/Nexus can't activate.\n\n[LV1]\nThe number of cores on your \"Contractor Uranus\" Grandwalker Nexuses can't be brought to less than three due to opposing effects. Also, your set \"Primordial\" family Bursts can't be discarded by the opponent.",
   "image": "BS70-075.png",
   "block": "70",
   "saga": 15,
@@ -15584,7 +15584,7 @@
   "families": [
    "Gekiha"
   ],
-  "text": "{{Mirage|Cost 4 ()}}\nDuring Set\nOnce per turn, when your \"Gekiha\" family Spirit is summoned, you can destroy an opposing Nexus.\n\nMain\nDuring this turn, the cost of every \"Gekiha\" family Spirit card in your Hand/Removed Zone becomes the same as your number of Lives, and the (When Summoned) effects of your \"Gekiha\" family Spirits can't activate.",
+  "text": "{{Mirage|Cost 4 ( (Red Core) (Six-Color Core))}}\nDuring Set\nOnce per turn, when your \"Gekiha\" family Spirit is summoned, you can destroy an opposing Nexus.\n\nMain\nDuring this turn, the cost of every \"Gekiha\" family Spirit card in your Hand/Removed Zone becomes the same as your number of Lives, and the (When Summoned) effects of your \"Gekiha\" family Spirits can't activate.",
   "image": "BS70-079.png",
   "block": "70",
   "saga": 15,
@@ -18010,7 +18010,7 @@
   "families": [
    "Weapon Insect"
   ],
-  "text": "{{Mirage|Cost 4 ()}}\nDuring Set (When Set)\n(Once per Turn: Same Name) By +1 core to one of your \"Contractor Ra-Harakhti\" Grandwalker Nexuses, put a core from the Void to your Spirits/Reserve.\n\n[LV1][LV2] (When Summoned)\nYour counter +1. Then, you can put a core from the Void to any of your Spirits. If you have six counters or more, this effect puts +1 core.",
+  "text": "{{Mirage|Cost 4 ( (Green Core) (Green Core))}}\nDuring Set (When Set)\n(Once per Turn: Same Name) By +1 core to one of your \"Contractor Ra-Harakhti\" Grandwalker Nexuses, put a core from the Void to your Spirits/Reserve.\n\n[LV1][LV2] (When Summoned)\nYour counter +1. Then, you can put a core from the Void to any of your Spirits. If you have six counters or more, this effect puts +1 core.",
   "image": "BS71-025.png",
   "block": "71",
   "saga": 15,
@@ -18053,7 +18053,7 @@
   "families": [
    "Weapon Insect"
   ],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (When Set)\n(Once per Turn: Same Name) You can reveal four cards from your decktop. Among them, add either a \"Contractor Ra-Harakhti\", or a \"Concluser\" & \"Weapon Insect\" family card to the Hand. Return any remaining cards to the deckbottom.\n\n[LV1][LV2] (When Attacks)\nBanish three cards from the opposing Trash.",
+  "text": "{{Mirage|Cost 3 ( (Green Core) (Green Core))}}\nDuring Set (When Set)\n(Once per Turn: Same Name) You can reveal four cards from your decktop. Among them, add either a \"Contractor Ra-Harakhti\", or a \"Concluser\" & \"Weapon Insect\" family card to the Hand. Return any remaining cards to the deckbottom.\n\n[LV1][LV2] (When Attacks)\nBanish three cards from the opposing Trash.",
   "image": "BS71-026.png",
   "block": "71",
   "saga": 15,
@@ -18096,7 +18096,7 @@
   "families": [
    "Weapon Insect"
   ],
-  "text": "{{Mirage|Cost 4 ()}}\nDuring Set (When Set)\nExhaust two opposing Spirits/Ultimates.\n\n[LV1][LV2] (When Summoned/Attacks)\nYour counter +1. Then, you can put a core from the Void to any of your Spirits.",
+  "text": "{{Mirage|Cost 4 ( (Green Core) (Green Core) (Green Core))}}\nDuring Set (When Set)\nExhaust two opposing Spirits/Ultimates.\n\n[LV1][LV2] (When Summoned/Attacks)\nYour counter +1. Then, you can put a core from the Void to any of your Spirits.",
   "image": "BS71-027.png",
   "block": "71",
   "saga": 15,
@@ -18185,7 +18185,7 @@
    "Devotee",
    "Weapon Insect"
   ],
-  "text": "When this card is revealed from the deck by your \"Weapon Insect\" family effect, you can pay one cost to summon/set it. When you set it, return your originally set Mirage to the Hand.\n\n{{Mirage|Cost 5 ()}}\nDuring Set (When Set)\nHeavy exhaust an opposing Spirit/Ultimate.\n\n[LV2][LV3] (When Attacks/Blocks)\nPut a core from the Void to any of your Spirits, or +1 core to one of your \"Contractor Ra-Harakhti\" Grandwalker Nexuses.",
+  "text": "When this card is revealed from the deck by your \"Weapon Insect\" family effect, you can pay one cost to summon/set it. When you set it, return your originally set Mirage to the Hand.\n\n{{Mirage|Cost 5 ( (Green Core) (Green Core) (Green Core))}}\nDuring Set (When Set)\nHeavy exhaust an opposing Spirit/Ultimate.\n\n[LV2][LV3] (When Attacks/Blocks)\nPut a core from the Void to any of your Spirits, or +1 core to one of your \"Contractor Ra-Harakhti\" Grandwalker Nexuses.",
   "image": "BS71-029.png",
   "block": "71",
   "saga": 15,
@@ -18230,7 +18230,7 @@
    "Devotee",
    "Weapon Insect"
   ],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (When Set)\n(Once per Turn: Same Name) You can summon either a Cost 6 or less \"Weapon Insect\" family Spirit card from the Hand, or one of your set \"Weapon Insect\" family Mirage, without paying the cost.\n\n[LV1][LV2] (When Attacks)\nYour counter +1, and exhaust up to two opposing Spirits/Ultimates.",
+  "text": "{{Mirage|Cost 3 ( (Green Core) (Green Core))}}\nDuring Set (When Set)\n(Once per Turn: Same Name) You can summon either a Cost 6 or less \"Weapon Insect\" family Spirit card from the Hand, or one of your set \"Weapon Insect\" family Mirage, without paying the cost.\n\n[LV1][LV2] (When Attacks)\nYour counter +1, and exhaust up to two opposing Spirits/Ultimates.",
   "image": "BS71-030.png",
   "block": "71",
   "saga": 15,
@@ -18277,7 +18277,7 @@
    "Devotee",
    "Weapon Insect"
   ],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (When Set)\nDuring this turn, while your \"Weapon Insect\" family Spirit is attacking, the opponent can't activate Burst effects.\n\n[LV1][LV2][LV3] (When Summoned/Attacks)\nPut a core from the Void to any of your Spirit. Then, heavy exhaust an opposing Spirit/Ultimate.\n\n[LV2][LV3] (Your Attack Step)\nWhile your \"Weapon Insect\" family Spirit is attacking, the opponent can't end the Attack Step via effects.",
+  "text": "{{Mirage|Cost 3 ( (Green Core) (Green Core))}}\nDuring Set (When Set)\nDuring this turn, while your \"Weapon Insect\" family Spirit is attacking, the opponent can't activate Burst effects.\n\n[LV1][LV2][LV3] (When Summoned/Attacks)\nPut a core from the Void to any of your Spirit. Then, heavy exhaust an opposing Spirit/Ultimate.\n\n[LV2][LV3] (Your Attack Step)\nWhile your \"Weapon Insect\" family Spirit is attacking, the opponent can't end the Attack Step via effects.",
   "image": "BS71-031.png",
   "block": "71",
   "saga": 15,
@@ -18370,7 +18370,7 @@
    "Devotee",
    "Weapon Insect"
   ],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (Either Attack Step)\nWhen your \"Weapon Insect\" family Spirit attacks/blocks, you can send a core, besides (Soul Core), from your Field/Trash, to any \"Contractor Ra-Harakhti\" Grandwalker Nexus.\n\n[LV1][LV2][LV3] (When Summoned/Attacks)\nOnce per turn, you can heavy exhaust an opposing Spirit.\n\n[LV2][LV3] (When Attacks)\nWhile you have four counters or more, this Spirit gains an extra Green symbol.",
+  "text": "{{Mirage|Cost 3 ( (Green Core) (Green Core))}}\nDuring Set (Either Attack Step)\nWhen your \"Weapon Insect\" family Spirit attacks/blocks, you can send a core, besides (Soul Core), from your Field/Trash, to any \"Contractor Ra-Harakhti\" Grandwalker Nexus.\n\n[LV1][LV2][LV3] (When Summoned/Attacks)\nOnce per turn, you can heavy exhaust an opposing Spirit.\n\n[LV2][LV3] (When Attacks)\nWhile you have four counters or more, this Spirit gains an extra Green symbol.",
   "image": "BS71-033.png",
   "block": "71",
   "saga": 15,
@@ -18699,7 +18699,7 @@
    "Silver Zero",
    "Machine"
   ],
-  "text": "{{mirage|Cost 4 ()}}\nDuring Set (Your Attack Step)\nOnce per turn, when your \"Silver Contract\" family Spirit attacks, you can activate a (When Attacks) effect of your \"The PartnerMachine Stark\", including those that are in pre-advent condition, ignoring \"once per game\".\n\n[LV2][LV3]\nGive all your \"Stark\": \"{{uha|Purple}} This Spirit is unaffected by opposing Purple effects.\"",
+  "text": "{{mirage|Cost 4 ( (White Core) (White Core))}}\nDuring Set (Your Attack Step)\nOnce per turn, when your \"Silver Contract\" family Spirit attacks, you can activate a (When Attacks) effect of your \"The PartnerMachine Stark\", including those that are in pre-advent condition, ignoring \"once per game\".\n\n[LV2][LV3]\nGive all your \"Stark\": \"{{uha|Purple}} This Spirit is unaffected by opposing Purple effects.\"",
   "image": "BS71-040.png",
   "block": "71",
   "saga": 15,
@@ -19847,7 +19847,7 @@
   "families": [
    "Scalostle"
   ],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (Your Attack Step)\nWhile your \"Scalostle\" family Brave Spirit is attacking, the opponent can't end the Attack Step via effects.\n\nDuring Brave [LV2][LV3] (When Attacks)\nLook at the contents of an opposing Burst, and if it's a Spirit card, discard it, and send an opposing Life to the Reserve.",
+  "text": "{{Mirage|Cost 3 ( (Blue Core) (Blue Core))}}\nDuring Set (Your Attack Step)\nWhile your \"Scalostle\" family Brave Spirit is attacking, the opponent can't end the Attack Step via effects.\n\nDuring Brave [LV2][LV3] (When Attacks)\nLook at the contents of an opposing Burst, and if it's a Spirit card, discard it, and send an opposing Life to the Reserve.",
   "image": "BS71-059.png",
   "block": "71",
   "saga": 15,
@@ -20443,7 +20443,7 @@
   "families": [
    "Weapon Insect"
   ],
-  "text": "{{Mirage|Cost 4 ()}}\nDuring Set (Your Attack Step)\nWhen your \"Weapon Insect\" family Spirit attacks, exhaust an opposing Spirit/Ultimate. Then, once per turn, either +1 counter you have, or you can put a core from the Void to your Spirits.\n\n[LV1] (When Deployed)\n+1 core to one of your \"Contractor Ra-Harakhti\" Grandwalker Nexuses.",
+  "text": "{{Mirage|Cost 4 ( (Green Core) (Green Core))}}\nDuring Set (Your Attack Step)\nWhen your \"Weapon Insect\" family Spirit attacks, exhaust an opposing Spirit/Ultimate. Then, once per turn, either +1 counter you have, or you can put a core from the Void to your Spirits.\n\n[LV1] (When Deployed)\n+1 core to one of your \"Contractor Ra-Harakhti\" Grandwalker Nexuses.",
   "image": "BS71-069.png",
   "block": "71",
   "saga": 15,
@@ -20725,7 +20725,7 @@
   "families": [
    "Weapon Insect"
   ],
-  "text": "{{Mirage|Cost 4 ()}}\nDuring Set (When Set)\n(Once per Turn: Same Name) You can discard your entire Hand. When any \"Weapon Insect\" family card is discarded via this effect, draw a card for each card in the opposing Hand + Removed Zone.\n\nFlash\nYou can set a \"Weapon Insect\" family Mirage card from your Hand, without paying the cost. After this effect resolves, summon/deploy one of your set \"Weapon Insect\" family Mirage with a cost equal or inferior to your number of counters, without paying the cost.",
+  "text": "{{Mirage|Cost 4 ( (Green Core) (Green Core))}}\nDuring Set (When Set)\n(Once per Turn: Same Name) You can discard your entire Hand. When any \"Weapon Insect\" family card is discarded via this effect, draw a card for each card in the opposing Hand + Removed Zone.\n\nFlash\nYou can set a \"Weapon Insect\" family Mirage card from your Hand, without paying the cost. After this effect resolves, summon/deploy one of your set \"Weapon Insect\" family Mirage with a cost equal or inferior to your number of counters, without paying the cost.",
   "image": "BS71-077.png",
   "block": "71",
   "saga": 15,
@@ -20760,7 +20760,7 @@
   "families": [
    "Weapon Insect"
   ],
-  "text": "When this card is sent to the Trash from deck by the effect of your \"Contractor Ra-Harakhti\", you can add it to the Hand.\n\n{{Mirage|Cost 3 ()}}\nDuring Set Flash - (Either Attack Step)\nBy discarding this Mirage, heavy exhaust an opposing Spirit/Ultimate.\n\nFlash\nHeavy exhaust an opposing Spirit/Ultimate.",
+  "text": "When this card is sent to the Trash from deck by the effect of your \"Contractor Ra-Harakhti\", you can add it to the Hand.\n\n{{Mirage|Cost 3 ( (Green Core) (Green Core))}}\nDuring Set Flash - (Either Attack Step)\nBy discarding this Mirage, heavy exhaust an opposing Spirit/Ultimate.\n\nFlash\nHeavy exhaust an opposing Spirit/Ultimate.",
   "image": "BS71-078.png",
   "block": "71",
   "saga": 15,
@@ -21425,7 +21425,7 @@
    "Weapon Insect",
    "Winged Beast"
   ],
-  "text": "When this card is discarded from your Hand by your Green-only effect, you can set it without paying the cost. When you do, return your originally set Mirage to the Hand.\n\n{{Mirage|Cost 5 ()}}\nDuring Set (When Set)\n(Once per Turn: Same Name) You can put two cores from the Void to any of your Green Spirits, besides any six-color Spirits.\n\nDuring Set (Either Attack Step)\nWhen your Green Spirits, besides any six-color Spirits, would leave the Field due to opposing effects, you can summon this Mirage, without paying the cost. When you've done so, heavy exhaust two opposing Spirits/Ultimates.",
+  "text": "When this card is discarded from your Hand by your Green-only effect, you can set it without paying the cost. When you do, return your originally set Mirage to the Hand.\n\n{{Mirage|Cost 5 ( (Green Core) (Green Core))}}\nDuring Set (When Set)\n(Once per Turn: Same Name) You can put two cores from the Void to any of your Green Spirits, besides any six-color Spirits.\n\nDuring Set (Either Attack Step)\nWhen your Green Spirits, besides any six-color Spirits, would leave the Field due to opposing effects, you can summon this Mirage, without paying the cost. When you've done so, heavy exhaust two opposing Spirits/Ultimates.",
   "image": "BS71-NX02.png",
   "block": "71",
   "saga": 15,
@@ -21695,7 +21695,7 @@
    "Devotee",
    "Roaring Azure"
   ],
-  "text": "Main- {{Accel|Cost 4 ()}}\nDraw three cards, then discard two cards from your Hand. After this effect resolves, put this card onto the Removed Zone.\n\n[LV1][LV2][LV3]\nWhen you draw via your \"Roaring Azure\" family effect, the opponent can't activate \"when draw/when increase Hand\" effects.",
+  "text": "Main- {{Accel|Cost 4 ( (Blue Core) (Blue Core) (Blue Core))}}\nDraw three cards, then discard two cards from your Hand. After this effect resolves, put this card onto the Removed Zone.\n\n[LV1][LV2][LV3]\nWhen you draw via your \"Roaring Azure\" family effect, the opponent can't activate \"when draw/when increase Hand\" effects.",
   "image": "BS37-063.jpg",
   "block": "71",
   "saga": 15,

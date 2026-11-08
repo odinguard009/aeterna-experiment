@@ -283,7 +283,7 @@
    "Scarlet Flame",
    "Dragon Warrior"
   ],
-  "text": "{{mirage|Cost 2 ()}}\nDuring Set\nWhen your Red \"Siegfried\" would leave the Field due to opposing effects, by discarding this Mirage, put a core from the Void to each of those Spirits, and they remain on the Field, exhausted.\n\n[LV1][LV2][LV3] (When Summoned)\n(Once per Turn: Same Name) You can return a \"Scarlet Flame\" family Spirit card/Brave card from your Trash to the Hand.",
+  "text": "{{mirage|Cost 2 ( (Red Core))}}\nDuring Set\nWhen your Red \"Siegfried\" would leave the Field due to opposing effects, by discarding this Mirage, put a core from the Void to each of those Spirits, and they remain on the Field, exhausted.\n\n[LV1][LV2][LV3] (When Summoned)\n(Once per Turn: Same Name) You can return a \"Scarlet Flame\" family Spirit card/Brave card from your Trash to the Hand.",
   "image": "BS64-007.png",
   "block": "64",
   "saga": 14,
@@ -588,7 +588,7 @@
    "Blood Crystal",
    "Spiritual Beast"
   ],
-  "text": "{{Mirage|Cost 2 ()}}\nDuring Set\nOnce per turn, when your “Blood Crystal” family Spirit would leave the Field due to your effect or an opposing effect, you can summon a “Blood Crystal” family Spirit card from your Hand.\n\n[LV1][LV2]\nWhile you control any “The PartnerMusha Oboro”, including being in Soul State/pre-advent condition, increase the limit of your \"X core or less Destruction Effect\" by +1.",
+  "text": "{{Mirage|Cost 2 ( (Purple Core))}}\nDuring Set\nOnce per turn, when your “Blood Crystal” family Spirit would leave the Field due to your effect or an opposing effect, you can summon a “Blood Crystal” family Spirit card from your Hand.\n\n[LV1][LV2]\nWhile you control any “The PartnerMusha Oboro”, including being in Soul State/pre-advent condition, increase the limit of your \"X core or less Destruction Effect\" by +1.",
   "image": "BS64-013.png",
   "block": "64",
   "saga": 14,
@@ -740,7 +740,7 @@
    "Blood Crystal",
    "Evil Shadow"
   ],
-  "text": "{{Mirage|Cost 2 ()}}\nDuring Set (Start of Your Attack Step)\nDuring this turn, when your Spirits are destroyed by your effects, including those that are in pre-advent condition, all your \"The PartnerMusha Oboro\" can enter Soul State.\n\n[LV1][LV2] (When Destroyed)\nDraw a card. Then, (Once per Turn: Same Name) you can set this Spirit without paying the cost. When you do, return your originally set Mirage to the Hand.",
+  "text": "{{Mirage|Cost 2 ( (Purple Core))}}\nDuring Set (Start of Your Attack Step)\nDuring this turn, when your Spirits are destroyed by your effects, including those that are in pre-advent condition, all your \"The PartnerMusha Oboro\" can enter Soul State.\n\n[LV1][LV2] (When Destroyed)\nDraw a card. Then, (Once per Turn: Same Name) you can set this Spirit without paying the cost. When you do, return your originally set Mirage to the Hand.",
   "image": "BS64-016.png",
   "block": "64",
   "saga": 14,
@@ -1781,7 +1781,7 @@
    "Silver Zero",
    "Android"
   ],
-  "text": "Flash - {{Contract Advent|Zero Contract & C3 or more|(Either Attack Step)}}\nBy sending your  to the Trash, stack this from the Hand onto your target Spirit.\n\n(Once per turn: Same Name) If you have four counters or more, you can Contract Advent this card from the Hand, treating your  as being sent to the Trash.\n\n[LV1][LV2]\nThis Spirit can block while exhausted.\n\nDuring OC [LV1][LV2] {{ua|Purple/Green/Yellow}}\nThis Spirit is unaffected by opposing Purple/Green/Yellow Spirit/Ultimate/Nexus/Magic effects.",
+  "text": "Flash - {{Contract Advent|Zero Contract & C3 or more|(Either Attack Step)}}\nBy sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.\n\n(Once per turn: Same Name) If you have four counters or more, you can Contract Advent this card from the Hand, treating your (Soul Core) as being sent to the Trash.\n\n[LV1][LV2]\nThis Spirit can block while exhausted.\n\nDuring OC [LV1][LV2] {{ua|Purple/Green/Yellow}}\nThis Spirit is unaffected by opposing Purple/Green/Yellow Spirit/Ultimate/Nexus/Magic effects.",
   "image": "BS64-039.png",
   "block": "64",
   "saga": 14,
@@ -1875,7 +1875,7 @@
    "Silver Zero",
    "Machine Beast"
   ],
-  "text": "{{mirage|Cost 4 ()}}\nDuring Set (Your Attack Step)\nWhen the opposing Life is reduced, you can return an opposing Spirit/Ultimate to the deckbottom.\n\n[LV2][LV3] (When Attacks)\nOnce per turn, refresh either this Spirit or a \"Zero Contract\" family Spirit you control. Then, while braved to a Brave, put two cores from the Void to any of your Spirits.",
+  "text": "{{mirage|Cost 4 ( (White Core) (White Core))}}\nDuring Set (Your Attack Step)\nWhen the opposing Life is reduced, you can return an opposing Spirit/Ultimate to the deckbottom.\n\n[LV2][LV3] (When Attacks)\nOnce per turn, refresh either this Spirit or a \"Zero Contract\" family Spirit you control. Then, while braved to a Brave, put two cores from the Void to any of your Spirits.",
   "image": "BS64-041.png",
   "block": "64",
   "saga": 14,
@@ -1963,7 +1963,7 @@
    "Silver Zero",
    "Android"
   ],
-  "text": "{{mirage|Cost 2 ()}}\nDuring Set (Opposing Attack Step)\nBesides this Mirage, when you activate Fast Draw, send three cores from an opposing Grandwalker Nexus to the Void.\n\nDuring Set Flash - {{Fast Draw|1}} (Opposing Attack Step)\nBy discarding one facedown card under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition, summon this Mirage without paying the cost.",
+  "text": "{{mirage|Cost 2 ( (White Core))}}\nDuring Set (Opposing Attack Step)\nBesides this Mirage, when you activate Fast Draw, send three cores from an opposing Grandwalker Nexus to the Void.\n\nDuring Set Flash - {{Fast Draw|1}} (Opposing Attack Step)\nBy discarding one facedown card under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition, summon this Mirage without paying the cost.",
   "image": "BS64-043.png",
   "block": "64",
   "saga": 14,
@@ -2007,7 +2007,7 @@
    "Song Bird",
    "Drifting Spirit"
   ],
-  "text": "{{Mirage|Cost 2 ()}}\nDuring Set (Either Attack Step)\nNeither player's Life can be reduced by the attacks of LV1 Spirits and LV3 Ultimates.\n\n[LV1][LV2] (When Summoned)\nIncluding being in Soul State/pre-advent condition, if you control any \"The PartnerCat Fermat\", and you've summoned for two times or more in this turn, until your next Start Step, the effects of every opposing Nexus/Grandwalker Nexus can't activate.",
+  "text": "{{Mirage|Cost 2 ( (Yellow Core))}}\nDuring Set (Either Attack Step)\nNeither player's Life can be reduced by the attacks of LV1 Spirits and LV3 Ultimates.\n\n[LV1][LV2] (When Summoned)\nIncluding being in Soul State/pre-advent condition, if you control any \"The PartnerCat Fermat\", and you've summoned for two times or more in this turn, until your next Start Step, the effects of every opposing Nexus/Grandwalker Nexus can't activate.",
   "image": "BS64-044.png",
   "block": "64",
   "saga": 14,
@@ -2051,7 +2051,7 @@
    "Celeste",
    "Fairy"
   ],
-  "text": "{{Mirage|Cost 4 ()}}\nDuring Set (Your Attack Step)\nWhen your Cost 6 or more \"Fairy\" family Spirit attacks, during that battle, that Spirit can gain an extra Yellow symbol for each three Flower Magic cards on your Field.\n\n[LV1][LV2] (When Summoned)\n(Once per Turn: Same Name) You can immediately use the Main/Flash effect of a Flower Magic card from your Hand, without paying the cost.",
+  "text": "{{Mirage|Cost 4 ( (Yellow Core) (Yellow Core))}}\nDuring Set (Your Attack Step)\nWhen your Cost 6 or more \"Fairy\" family Spirit attacks, during that battle, that Spirit can gain an extra Yellow symbol for each three Flower Magic cards on your Field.\n\n[LV1][LV2] (When Summoned)\n(Once per Turn: Same Name) You can immediately use the Main/Flash effect of a Flower Magic card from your Hand, without paying the cost.",
   "image": "BS64-045.png",
   "block": "64",
   "saga": 14,
@@ -2097,7 +2097,7 @@
    "Golden Cloud",
    "Dark Artes"
   ],
-  "text": "{{Mirage|Cost 2 ()}}\nDuring Set (Either Attack Step)\nNeither player's Life can be reduced by the attacks of LV1 Spirits and LV3 Ultimates.",
+  "text": "{{Mirage|Cost 2 ( (Yellow Core))}}\nDuring Set (Either Attack Step)\nNeither player's Life can be reduced by the attacks of LV1 Spirits and LV3 Ultimates.",
   "image": "BS64-046.png",
   "block": "64",
   "saga": 14,
@@ -2203,7 +2203,7 @@
    "Golden Cloud",
    "Imaginary Beast"
   ],
-  "text": "[LV1][LV2][LV3] (When Summoned)\nIncluding being in Soul State/pre-advent condition, if you control any \"The PartnerCat Fermat\", your counter +1, and draw a card from the deckbottom. Then, if you have four counters or more, treat this Spirit as being summoned twice.\n\n[LV2][LV3] (Your Main Step)\nIf you've summoned for three times or more during this turn, when summoning/deploying any \"Golden Cloud\" family card from your Hand, by exhausting this Spirit, give that card a  reduction symbol.",
+  "text": "[LV1][LV2][LV3] (When Summoned)\nIncluding being in Soul State/pre-advent condition, if you control any \"The PartnerCat Fermat\", your counter +1, and draw a card from the deckbottom. Then, if you have four counters or more, treat this Spirit as being summoned twice.\n\n[LV2][LV3] (Your Main Step)\nIf you've summoned for three times or more during this turn, when summoning/deploying any \"Golden Cloud\" family card from your Hand, by exhausting this Spirit, give that card a (Yellow Core) reduction symbol.",
   "image": "BS64-048 (Fixed).png",
   "block": "64",
   "saga": 14,
@@ -3370,7 +3370,7 @@
    "Exalted Sword",
    "Golden Cloud"
   ],
-  "text": "{{Mirage|Cost 2 ()}}\nDuring Set Flash\nYou can discard a “Golden Cloud” family card from your Hand. When you've done so, during this turn, an opposing Spirit is treated as LV1.\n\nDuring Brave (When Attacks)\nDuring this turn, you can give an opposing Spirit -3000 BP, and destroy it if its BP is brought to 0.",
+  "text": "{{Mirage|Cost 2 ( (Yellow Core))}}\nDuring Set Flash\nYou can discard a “Golden Cloud” family card from your Hand. When you've done so, during this turn, an opposing Spirit is treated as LV1.\n\nDuring Brave (When Attacks)\nDuring this turn, you can give an opposing Spirit -3000 BP, and destroy it if its BP is brought to 0.",
   "image": "BS64-073 (Fixed).png",
   "block": "64",
   "saga": 14,
@@ -3487,7 +3487,7 @@
   "families": [
    "Scarlet Flame"
   ],
-  "text": "{{mirage|Cost 2 ()}}\nDuring Set Flash - (Your Attack Step)\n(Once per Turn: Same Name) By discarding a card from your Hand, activate one of your Dragon Awaken, ignoring the \"once per turn\".\n\n[LV1] (Either Attack Step)\nYour \"Scarlet Flame\" family Spirits can't be returned to the Hand/Deck by opposing effects.",
+  "text": "{{mirage|Cost 2 ( (Red Core))}}\nDuring Set Flash - (Your Attack Step)\n(Once per Turn: Same Name) By discarding a card from your Hand, activate one of your Dragon Awaken, ignoring the \"once per turn\".\n\n[LV1] (Either Attack Step)\nYour \"Scarlet Flame\" family Spirits can't be returned to the Hand/Deck by opposing effects.",
   "image": "BS64-076.png",
   "block": "64",
   "saga": 14,
@@ -3524,7 +3524,7 @@
   "families": [
    "Evil God"
   ],
-  "text": "{{mirage|Cost 2 ()}}\nDuring Set (Opposing Attack Step)\nWhen your Life is reduced by an opposing attack, including being in Soul State/pre-advent condition, if you control any \"The PartnerDemonLord Javad\", you can send a core from any opposing Spirit to the Trash.\n\n[LV1]\nThis Nexus's symbol can also be treated as Red/Purple/Green/White/Yellow/Blue.",
+  "text": "{{mirage|Cost 2 ( (Gold Core))}}\nDuring Set (Opposing Attack Step)\nWhen your Life is reduced by an opposing attack, including being in Soul State/pre-advent condition, if you control any \"The PartnerDemonLord Javad\", you can send a core from any opposing Spirit to the Trash.\n\n[LV1]\nThis Nexus's symbol can also be treated as Red/Purple/Green/White/Yellow/Blue.",
   "image": "BS64-077.png",
   "block": "64",
   "saga": 14,
@@ -3871,7 +3871,7 @@
   "families": [
    "Jade Thunder"
   ],
-  "text": "{{mirage|Cost 3 ()}}\nDuring Set\nBoth players' Nexuses' “can't Advent” effects can't activate. Also, when any player would Contract Advent onto a Contract Spirit, including those in Soul State/pre-advent condition, the (When Advents) effect of that Spirit is unaffected by “negate that effect” effects.\n\nMain\nDiscard your entire Hand. When this effect discards any “Jade Thunder” family cards, draw a card for each Spirit/Ultimate/Nexus the opponent controls.",
+  "text": "{{mirage|Cost 3 ( (Green Core) (Green Core))}}\nDuring Set\nBoth players' Nexuses' “can't Advent” effects can't activate. Also, when any player would Contract Advent onto a Contract Spirit, including those in Soul State/pre-advent condition, the (When Advents) effect of that Spirit is unaffected by “negate that effect” effects.\n\nMain\nDiscard your entire Hand. When this effect discards any “Jade Thunder” family cards, draw a card for each Spirit/Ultimate/Nexus the opponent controls.",
   "image": "BS64-086.png",
   "block": "64",
   "saga": 14,
@@ -4783,7 +4783,7 @@
    "Golden Cloud",
    "Imaginary Beast"
   ],
-  "text": "{{Mirage|Cost 2 ()}}\nDuring Set (Your Main Step)\n(Once per Turn: Same Name) You can pay one cost to summon one of your \"The PartnerCat Fermat\" that is in Hand/Soul State/pre-advent condition. When you've done so, your counter +1.\n\nDuring Set Flash\nIf the opponent controls any Nexus, you can summon this Mirage.\n\n[LV1][LV2][LV3] (When Summoned/Attacks)\nFor each opposing Nexus/Mirage, you can return an opposing Spirit/Ultimate with printed effects to the Hand.",
+  "text": "{{Mirage|Cost 2 ( (Yellow Core))}}\nDuring Set (Your Main Step)\n(Once per Turn: Same Name) You can pay one cost to summon one of your \"The PartnerCat Fermat\" that is in Hand/Soul State/pre-advent condition. When you've done so, your counter +1.\n\nDuring Set Flash\nIf the opponent controls any Nexus, you can summon this Mirage.\n\n[LV1][LV2][LV3] (When Summoned/Attacks)\nFor each opposing Nexus/Mirage, you can return an opposing Spirit/Ultimate with printed effects to the Hand.",
   "image": "BS64-xv05.png",
   "block": "64",
   "saga": 14,
@@ -4911,7 +4911,7 @@
    "Scarlet Flame",
    "Lava Fish"
   ],
-  "text": "{{mirage|Cost 2 ()}}\nDuring Set (Either Attack Step)\nWhen your Hand is discarded via your \"Scarlet Flame\" family effect, your counter +1. Then, once per turn, you can draw a card.\n\nDuring Set Flash - (Either Attack Step)\nBy discarding a card from your Hand, summon this Mirage without paying the cost.",
+  "text": "{{mirage|Cost 2 ( (Red Core))}}\nDuring Set (Either Attack Step)\nWhen your Hand is discarded via your \"Scarlet Flame\" family effect, your counter +1. Then, once per turn, you can draw a card.\n\nDuring Set Flash - (Either Attack Step)\nBy discarding a card from your Hand, summon this Mirage without paying the cost.",
   "image": "BS65-003.png",
   "block": "65",
   "saga": 14,
@@ -5183,7 +5183,7 @@
    "Scarlet Flame",
    "Dragon Warrior"
   ],
-  "text": "{{mirage|Cost 2 ()}}\nDuring Set (Either Attack Step)\nWhen your Hand is discarded via your \"Scarlet Flame\" family effect, your counter +1. Then, once per turn, you can draw a card.\n\n[LV1][LV2][LV3] (Start of Your Attack Step)\nBy discarding a \"Scarlet Flame\" family card from your Hand, during this turn, when the opponent uses a Magic card/Accel, after that effect resolves, send an opposing Life to the Trash.",
+  "text": "{{mirage|Cost 2 ( (Red Core))}}\nDuring Set (Either Attack Step)\nWhen your Hand is discarded via your \"Scarlet Flame\" family effect, your counter +1. Then, once per turn, you can draw a card.\n\n[LV1][LV2][LV3] (Start of Your Attack Step)\nBy discarding a \"Scarlet Flame\" family card from your Hand, during this turn, when the opponent uses a Magic card/Accel, after that effect resolves, send an opposing Life to the Trash.",
   "image": "BS65-008.png",
   "block": "65",
   "saga": 14,
@@ -5327,7 +5327,7 @@
    "Blood Crystal",
    "Zombie"
   ],
-  "text": "[LV1][LV2][LV3]\nWhen you're summoning \"Blood Crystal\" family Spirit card/Brave card, fulfill one of its  reduction symbols.\n\n[LV3] (When Attacks)\nWhen this Sprit's attack reduces the opposing Life, your counter +3. Also, the opponent discards a card from their Hand.",
+  "text": "[LV1][LV2][LV3]\nWhen you're summoning \"Blood Crystal\" family Spirit card/Brave card, fulfill one of its (Purple Core) reduction symbols.\n\n[LV3] (When Attacks)\nWhen this Sprit's attack reduces the opposing Life, your counter +3. Also, the opponent discards a card from their Hand.",
   "image": "BS65-011.png",
   "block": "65",
   "saga": 14,
@@ -5898,7 +5898,7 @@
    "Jade Thunder",
    "Winged Beast"
   ],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (Either Attack Step)\nOnce per turn, when you've summoned/Advent a \"Jade Thunder\" family Spirit, you can put a core from the Void to your Reserve.\n\n[LV1][LV2] (When Attacks/Blocks)\nPut a core from the Void to your Reserve. Then, if you have eight counters or more, heavy exhaust an opposing Spirit/Ultimate.",
+  "text": "{{Mirage|Cost 3 ( (Green Core) (Green Core))}}\nDuring Set (Either Attack Step)\nOnce per turn, when you've summoned/Advent a \"Jade Thunder\" family Spirit, you can put a core from the Void to your Reserve.\n\n[LV1][LV2] (When Attacks/Blocks)\nPut a core from the Void to your Reserve. Then, if you have eight counters or more, heavy exhaust an opposing Spirit/Ultimate.",
   "image": "BS65-023.png",
   "block": "65",
   "saga": 14,
@@ -6360,7 +6360,7 @@
    "Golden Cloud",
    "Hunter Beast"
   ],
-  "text": "{{Mirage|Cost 2 ()}}\nDuring Set (Either Attack Step)\nOnce per turn, when you use a Magic card, after that effect resolves, you can draw a card from the deckbottom.\n\n[LV1][LV2]\nWhen this Spirit would leave the Field due to opposing effects, you can set this Spirit. When you do, return your originally set Mirage to the Hand.",
+  "text": "{{Mirage|Cost 2 ( (Yellow Core))}}\nDuring Set (Either Attack Step)\nOnce per turn, when you use a Magic card, after that effect resolves, you can draw a card from the deckbottom.\n\n[LV1][LV2]\nWhen this Spirit would leave the Field due to opposing effects, you can set this Spirit. When you do, return your originally set Mirage to the Hand.",
   "image": "BS65-033.png",
   "block": "65",
   "saga": 14,
@@ -7918,7 +7918,7 @@
   "families": [
    "Scarlet Flame"
   ],
-  "text": "{{mirage|Cost 3 ()}}\nDuring Set (Your Attack Step)\nOnce per turn, when your \"Sky Contract\" family Spirit attacks, by paying one cost, draw a card.\n\n[LV1] (Start of Your Attack Step)\n(Can't Stack) Besides (Soul Core), by sending a core from your Trash to any of your \"Sky Contract\" family Spirits, during this turn, the \"target attack\" of your Spirits can also target Ultimates.",
+  "text": "{{mirage|Cost 3 ( (Red Core) (Red Core))}}\nDuring Set (Your Attack Step)\nOnce per turn, when your \"Sky Contract\" family Spirit attacks, by paying one cost, draw a card.\n\n[LV1] (Start of Your Attack Step)\n(Can't Stack) Besides (Soul Core), by sending a core from your Trash to any of your \"Sky Contract\" family Spirits, during this turn, the \"target attack\" of your Spirits can also target Ultimates.",
   "image": "65-067 (Fixed).png",
   "block": "65",
   "saga": 14,
@@ -7992,7 +7992,7 @@
   "families": [
    "Blood Crystal"
   ],
-  "text": "{{mirage|Cost 2 ()}}\nDuring Set\nCards in your Removed Zone are unaffected by opposing effects. Also, while you have five counters or more, when you would Contract Advent an \"Infernal Contract\" family Spirit card from your Removed Zone, by discarding this Mirage, you can Contract Advent it, treating your (Soul Core) as being sent to the Trash.\n\n[LV1] (Opposing Turn)\nWhen the opponent increases cores from the Void via an effect, for each core increased, you can put a core from the Void to one of your \"Infernal Contract\" family Spirits, or to this Nexus.",
+  "text": "{{mirage|Cost 2 ( (Purple Core))}}\nDuring Set\nCards in your Removed Zone are unaffected by opposing effects. Also, while you have five counters or more, when you would Contract Advent an \"Infernal Contract\" family Spirit card from your Removed Zone, by discarding this Mirage, you can Contract Advent it, treating your (Soul Core) as being sent to the Trash.\n\n[LV1] (Opposing Turn)\nWhen the opponent increases cores from the Void via an effect, for each core increased, you can put a core from the Void to one of your \"Infernal Contract\" family Spirits, or to this Nexus.",
   "image": "65-069.png",
   "block": "65",
   "saga": 14,
@@ -8033,7 +8033,7 @@
   "families": [
    "Holies"
   ],
-  "text": "{{mirage|Cost 2 ()}}\nDuring Set\nOnce per Step, when your Ultimate Trigger hits, you can put a core from the Void to your Reserve.\n\n[LV1][LV2]\nThe number of cores on your \"Holies\"/\"Incarnate\" family Ultimates can't be brought to less than three due to opposing effects.\n\n[LV2] (Your Main Step)\nThis Nexus gains an extra Green symbol.",
+  "text": "{{mirage|Cost 2 ( (Gold Core))}}\nDuring Set\nOnce per Step, when your Ultimate Trigger hits, you can put a core from the Void to your Reserve.\n\n[LV1][LV2]\nThe number of cores on your \"Holies\"/\"Incarnate\" family Ultimates can't be brought to less than three due to opposing effects.\n\n[LV2] (Your Main Step)\nThis Nexus gains an extra Green symbol.",
   "image": "65-070.png",
   "block": "65",
   "saga": 14,
@@ -8113,7 +8113,7 @@
   "families": [
    "Holies"
   ],
-  "text": "{{mirage|Cost 2 ()}}\nDuring Set\nThe cost of every card with Advent sent to the Trash by your Ultimate Trigger gets -2.\n\n[LV1][LV2]\nWhile your Hand is five or less, your Hand is unaffected by opposing effects.\n\n[LV2] (Your Main Step)\nThis Nexus gains an extra White symbol.",
+  "text": "{{mirage|Cost 2 ( (Gold Core))}}\nDuring Set\nThe cost of every card with Advent sent to the Trash by your Ultimate Trigger gets -2.\n\n[LV1][LV2]\nWhile your Hand is five or less, your Hand is unaffected by opposing effects.\n\n[LV2] (Your Main Step)\nThis Nexus gains an extra White symbol.",
   "image": "65-072.png",
   "block": "65",
   "saga": 14,
@@ -8295,7 +8295,7 @@
   "families": [
    "Scarlet Flame"
   ],
-  "text": "{{Mirage|Cost 5 ()}}\nDuring Set\nThe Contract Advent of Cost 6 or more \"Sky Contract\" family cards in your Hand can also take \"Red-only & Cost 5 or more\" as target.\n\nMain\n(Once per Turn: Same Name) If you have five counters or more, summon an opposing Cost 4 or less Spirit card/Ultimate card from the opposing Trash without paying the cost by putting a core, besides (Soul Core), from the opposing Reserve/Trash onto it. However, any (When Summoned) effects of the Spirit/Ultimate can't activate.",
+  "text": "{{Mirage|Cost 5 ( (Red Core) (Red Core) (Red Core))}}\nDuring Set\nThe Contract Advent of Cost 6 or more \"Sky Contract\" family cards in your Hand can also take \"Red-only & Cost 5 or more\" as target.\n\nMain\n(Once per Turn: Same Name) If you have five counters or more, summon an opposing Cost 4 or less Spirit card/Ultimate card from the opposing Trash without paying the cost by putting a core, besides (Soul Core), from the opposing Reserve/Trash onto it. However, any (When Summoned) effects of the Spirit/Ultimate can't activate.",
   "image": "65-077.png",
   "block": "65",
   "saga": 14,
@@ -8806,7 +8806,7 @@
    "Phantom Contract",
    "Golden Cloud"
   ],
-  "text": "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.\n\nSoul State Contract Pre-Advent/Spirit [LV1][LV2]\nWhen you're using \"Golden Cloud\" family Magic card, fulfill one of its  reduction symbols. After that Magic effect resolves, your counter +1.\n\nContract Pre-Advent/Spirit [LV1][LV2] (When Attacks/Blocks)\nYou can immediately use one of the Main/Flash effects of a Magic card with Vision that has a cost equal or inferior to this Spirit's from your Hand, without paying the cost.",
+  "text": "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.\n\nSoul State Contract Pre-Advent/Spirit [LV1][LV2]\nWhen you're using \"Golden Cloud\" family Magic card, fulfill one of its (Yellow Core) reduction symbols. After that Magic effect resolves, your counter +1.\n\nContract Pre-Advent/Spirit [LV1][LV2] (When Attacks/Blocks)\nYou can immediately use one of the Main/Flash effects of a Magic card with Vision that has a cost equal or inferior to this Spirit's from your Hand, without paying the cost.",
   "image": "65-cx02.png",
   "block": "65",
   "saga": 14,
@@ -10452,7 +10452,7 @@
    "Blood Crystal",
    "Evil Deity"
   ],
-  "text": "(Once per turn: Same Name) When this card is put onto the Removed Zone via your “Blood Crystal” family effect, you can set this card, without paying the cost.\n\n{{Mirage|Cost 5 ()}}\nDuring Set (Either Attack Step)\n(Once per turn: Same Name) By discarding a \"Blood Crystal\" family card from your Hand/Removed Zone, send up to two cores from any opposing Spirits/Ultimates to their Reserve.\n\n[LV2][LV3] (When Attacks)\nYour counter +1, and put two cards from your decktop onto the Removed Zone.",
+  "text": "(Once per turn: Same Name) When this card is put onto the Removed Zone via your “Blood Crystal” family effect, you can set this card, without paying the cost.\n\n{{Mirage|Cost 5 ( (Purple Core) (Purple Core))}}\nDuring Set (Either Attack Step)\n(Once per turn: Same Name) By discarding a \"Blood Crystal\" family card from your Hand/Removed Zone, send up to two cores from any opposing Spirits/Ultimates to their Reserve.\n\n[LV2][LV3] (When Attacks)\nYour counter +1, and put two cards from your decktop onto the Removed Zone.",
   "image": "66-018.png",
   "block": "66",
   "saga": 14,
@@ -10943,7 +10943,7 @@
    "Jade Thunder",
    "Imp"
   ],
-  "text": "[LV1][LV2] (When Summoned)\nPut three cores from the Void to this Spirit. Also, during this step, when the opponent declare the activation of Burst, if you control any  \"ContractBlade\", put three cores from the Void to this Spirit.\n\n[LV2]\nWhen this Spirit would leave the Field due to the opponent, you can return this Spirit or a card from your Hand to the decktop.",
+  "text": "[LV1][LV2] (When Summoned)\nPut three cores from the Void to this Spirit. Also, during this step, when the opponent declare the activation of Burst, if you control any \"ContractBlade\", put three cores from the Void to this Spirit.\n\n[LV2]\nWhen this Spirit would leave the Field due to the opponent, you can return this Spirit or a card from your Hand to the decktop.",
   "image": "66-028.png",
   "block": "66",
   "saga": 14,
@@ -11238,7 +11238,7 @@
    "Silver Zero",
    "Android"
   ],
-  "text": "{{mirage|Cost 2 ()}}\nDuring Set (Your Attack Step)\nWhile your Spirit with Fast Draw is attacking, your Flash Timing occurs first.\n\n[LV2] Flash - {{Fast Draw|2}} (When Attacks)\nBy discarding two facedown cards under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition, return an opposing Spirit to the deckbottom.",
+  "text": "{{mirage|Cost 2 ( (White Core))}}\nDuring Set (Your Attack Step)\nWhile your Spirit with Fast Draw is attacking, your Flash Timing occurs first.\n\n[LV2] Flash - {{Fast Draw|2}} (When Attacks)\nBy discarding two facedown cards under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition, return an opposing Spirit to the deckbottom.",
   "image": "66-034.png",
   "block": "66",
   "saga": 14,
@@ -11282,7 +11282,7 @@
    "Celeste",
    "Armored Dragon"
   ],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set\nWhen the opposing Hand increases via an opposing effect, for each card increased, you can +1 core to one of your White \"Hindida\" family Grandwalker Nexuses.\n\n[LV1][LV2] (When Summoned)\nDuring this turn, an \"Armored Dragon\" family Spirit you control can't be blocked.",
+  "text": "{{Mirage|Cost 3 ( (White Core) (White Core))}}\nDuring Set\nWhen the opposing Hand increases via an opposing effect, for each card increased, you can +1 core to one of your White \"Hindida\" family Grandwalker Nexuses.\n\n[LV1][LV2] (When Summoned)\nDuring this turn, an \"Armored Dragon\" family Spirit you control can't be blocked.",
   "image": "66-035.png",
   "block": "66",
   "saga": 14,
@@ -11398,7 +11398,7 @@
    "Armored Beast",
    "Giant Beast"
   ],
-  "text": "You can set this card from the Removed Zone.\n\n{{mirage|Cost 2 ()}}\nDuring Set\nAll \"Armored Beast\" family cards in your Removed Zone are unaffected by opposing effects. Also, when your Life is reduced by the opponent, you can put a card from your decktop to the Removed Zone.\n\n[LV1][LV2][LV3] (When Attacks)\nFor every two \"Armored Beast\" family cards in your Removed Zone, this Spirit gains an extra White symbol.",
+  "text": "You can set this card from the Removed Zone.\n\n{{mirage|Cost 2 ( (White Core))}}\nDuring Set\nAll \"Armored Beast\" family cards in your Removed Zone are unaffected by opposing effects. Also, when your Life is reduced by the opponent, you can put a card from your decktop to the Removed Zone.\n\n[LV1][LV2][LV3] (When Attacks)\nFor every two \"Armored Beast\" family cards in your Removed Zone, this Spirit gains an extra White symbol.",
   "image": "66-037.png",
   "block": "66",
   "saga": 14,
@@ -11532,7 +11532,7 @@
    "Golden Cloud",
    "Divine Spirit"
   ],
-  "text": "{{Mirage|Cost 2 ()}}\nDuring Set\nWhen you're summoning/deploying a \"Golden Cloud\" family card, for each Magic card with Vision in your Trash, fulfill one of its  reduction symbols.\n\n[LV1][LV2][LV3] (When Summoned)\n(Once per Turn: Same Name) You can put a Magic card with Vision from your Hand onto the Field. When you've done so, draw two cards from the deckbottom.",
+  "text": "{{Mirage|Cost 2 ( (Yellow Core))}}\nDuring Set\nWhen you're summoning/deploying a \"Golden Cloud\" family card, for each Magic card with Vision in your Trash, fulfill one of its (Yellow Core) reduction symbols.\n\n[LV1][LV2][LV3] (When Summoned)\n(Once per Turn: Same Name) You can put a Magic card with Vision from your Hand onto the Field. When you've done so, draw two cards from the deckbottom.",
   "image": "66-040.png",
   "block": "66",
   "saga": 14,
@@ -11993,7 +11993,7 @@
    "Azure Wave",
    "Fusion Beast"
   ],
-  "text": "{{mirage|Cost 3 ()}}\nDuring Set (Your Attack Step)\nWhen your Spirit with \"Crush\"-named effects attacks, during that battle, you can fix that Spirit as having zero symbols. When you've done so, put a core from the Void to that Spirit.\n\n[LV1][LV2] (When Summoned)\n(Once per Turn: Same Name) Draw three cards, then discard three cards from your Hand. Including being in Soul State/pre-advent condition, for each \"Petit Shack\" you control, this effect discards -1 cards.",
+  "text": "{{mirage|Cost 3 ( (Blue Core) (Blue Core))}}\nDuring Set (Your Attack Step)\nWhen your Spirit with \"Crush\"-named effects attacks, during that battle, you can fix that Spirit as having zero symbols. When you've done so, put a core from the Void to that Spirit.\n\n[LV1][LV2] (When Summoned)\n(Once per Turn: Same Name) Draw three cards, then discard three cards from your Hand. Including being in Soul State/pre-advent condition, for each \"Petit Shack\" you control, this effect discards -1 cards.",
   "image": "66-050.png",
   "block": "66",
   "saga": 14,
@@ -12868,7 +12868,7 @@
   "families": [
    "Scarlet Flame"
   ],
-  "text": "{{mirage|Cost 4 ()}}\nDuring Set (Start of Your Attack Step)\nBesides (Soul Core), you can send two cores from your Trash to any of your \"Scarlet Flame\" family Spirits. For every three counters you have, this effect sends +1 core.\n\n[LV1]\nWhen opposing Spirits/Ultimates/Nexuses are destroyed by your \"Scarlet Flame\" family effects, you can return a \"Scarlet Flame\" family Brave card from your Trash to the Hand.",
+  "text": "{{mirage|Cost 4 ( (Red Core) (Red Core))}}\nDuring Set (Start of Your Attack Step)\nBesides (Soul Core), you can send two cores from your Trash to any of your \"Scarlet Flame\" family Spirits. For every three counters you have, this effect sends +1 core.\n\n[LV1]\nWhen opposing Spirits/Ultimates/Nexuses are destroyed by your \"Scarlet Flame\" family effects, you can return a \"Scarlet Flame\" family Brave card from your Trash to the Hand.",
   "image": "66-069.png",
   "block": "66",
   "saga": 14,
@@ -12905,7 +12905,7 @@
   "families": [
    "Jade Thunder"
   ],
-  "text": "{{mirage|Cost 3 ()}}\nDuring Set Flash - (Opposing Attack Step)\nOnce per turn, including being in Soul State/pre-advent condition, if you control any \"Petit Lampo\", by paying one cost, exhaust an opposing Spirit/Ultimate.\n\n[LV1] (When Deployed)\nYou can summon one of your \"Petit Lampo\" from Soul State. When you've done so, put a core from the Void to this Nexus.",
+  "text": "{{mirage|Cost 3 ( (Green Core) (Green Core))}}\nDuring Set Flash - (Opposing Attack Step)\nOnce per turn, including being in Soul State/pre-advent condition, if you control any \"Petit Lampo\", by paying one cost, exhaust an opposing Spirit/Ultimate.\n\n[LV1] (When Deployed)\nYou can summon one of your \"Petit Lampo\" from Soul State. When you've done so, put a core from the Void to this Nexus.",
   "image": "66-070.png",
   "block": "66",
   "saga": 14,
@@ -13024,7 +13024,7 @@
   "families": [
    "Holies"
   ],
-  "text": "{{mirage|Cost 2 ()}}\nDuring Set\nWhile your During Advent Ultimate is attacking, the opponent can't use Trigger Counter.\n\n[LV1][LV2] (When Deployed)\nYour counter +1. Then, if you control any \"Extreme Contract\" family Ultimate, draw a card from the deckbottom.\n\n[LV2] (Your Main Step)\nThis Nexus gains an extra Yellow symbol.",
+  "text": "{{mirage|Cost 2 ( (Gold Core))}}\nDuring Set\nWhile your During Advent Ultimate is attacking, the opponent can't use Trigger Counter.\n\n[LV1][LV2] (When Deployed)\nYour counter +1. Then, if you control any \"Extreme Contract\" family Ultimate, draw a card from the deckbottom.\n\n[LV2] (Your Main Step)\nThis Nexus gains an extra Yellow symbol.",
   "image": "66-073.png",
   "block": "66",
   "saga": 14,
@@ -13099,7 +13099,7 @@
   "families": [
    "Azure Wave"
   ],
-  "text": "{{mirage|Cost 2 ()}}\nDuring Set (Your Attack Step)\nWhen your Spirit with Crush attacks, during that battle, you can fix that Spirit as having zero symbols. When you've done so, destroy an opposing Spirit/Ultimate with a cost equal or inferior to that Spirit's.\n\n[LV1] (Either End Step)\nThe opponent discards cards from their Hand until their Hand is four. Then, you discard cards from your Hand until your Hand is four.",
+  "text": "{{mirage|Cost 2 ( (Blue Core))}}\nDuring Set (Your Attack Step)\nWhen your Spirit with Crush attacks, during that battle, you can fix that Spirit as having zero symbols. When you've done so, destroy an opposing Spirit/Ultimate with a cost equal or inferior to that Spirit's.\n\n[LV1] (Either End Step)\nThe opponent discards cards from their Hand until their Hand is four. Then, you discard cards from your Hand until your Hand is four.",
   "image": "66-075.png",
   "block": "66",
   "saga": 14,
@@ -13140,7 +13140,7 @@
   "families": [
    "Holies"
   ],
-  "text": "{{mirage|Cost 2 ()}}\nDuring Set\nWhen your Ultimate Trigger hits, you can destroy an opposing Spirit with a cost equal or inferior to the total cost of the cards sent to the Trash by that Ultimate Trigger.\n\n[LV1][LV2]\nIncluding being in Soul State/pre-advent condition, while you control any \"The Extreme Partner, Zetter\", (When Summoned) effects of Spirits can't activate.\n\n[LV2] (Your Main Step)\nThis Nexus gains an extra Blue symbol.",
+  "text": "{{mirage|Cost 2 ( (Gold Core))}}\nDuring Set\nWhen your Ultimate Trigger hits, you can destroy an opposing Spirit with a cost equal or inferior to the total cost of the cards sent to the Trash by that Ultimate Trigger.\n\n[LV1][LV2]\nIncluding being in Soul State/pre-advent condition, while you control any \"The Extreme Partner, Zetter\", (When Summoned) effects of Spirits can't activate.\n\n[LV2] (Your Main Step)\nThis Nexus gains an extra Blue symbol.",
   "image": "66-076.png",
   "block": "66",
   "saga": 14,
@@ -13174,7 +13174,7 @@
   "families": [
    "Scarlet Flame"
   ],
-  "text": "{{Mirage|Cost 2 ()}}\nDuring Set (When Set)\nYour counter +1. Then, destroy an opposing 7000 BP or less Spirit.\n\nMain\nDraw two cards. Then, including being in pre-advent condition, if you control any \"Petit Glow\", you can reveal four cards from the decktop. You can summon a Red Cost 5 or less Spirit card/Brave card among them, without paying the cost. Return any remaining cards to the deckbottom.",
+  "text": "{{Mirage|Cost 2 ( (Red Core))}}\nDuring Set (When Set)\nYour counter +1. Then, destroy an opposing 7000 BP or less Spirit.\n\nMain\nDraw two cards. Then, including being in pre-advent condition, if you control any \"Petit Glow\", you can reveal four cards from the decktop. You can summon a Red Cost 5 or less Spirit card/Brave card among them, without paying the cost. Return any remaining cards to the deckbottom.",
   "image": "66-077.png",
   "block": "66",
   "saga": 14,
@@ -13238,7 +13238,7 @@
   "families": [
    "Jade Thunder"
   ],
-  "text": "{{mirage|Cost 2 ()}}\nDuring Set (Your Attack Step)\nWhen your Spirits are summoned from the deck via your \"Jade Contract\" family Spirit effect, you can heavy exhaust an opposing Spirit/Ultimate.\n\nMain\nBy discarding your entire Hand (at least one card), draw a card for each card in the opposing Hand. Then, including being in Soul State/pre-advent condition, if you control any Green Contract Spirit, heavy exhaust an opposing Spirit/Ultimate.",
+  "text": "{{mirage|Cost 2 ( (Green Core))}}\nDuring Set (Your Attack Step)\nWhen your Spirits are summoned from the deck via your \"Jade Contract\" family Spirit effect, you can heavy exhaust an opposing Spirit/Ultimate.\n\nMain\nBy discarding your entire Hand (at least one card), draw a card for each card in the opposing Hand. Then, including being in Soul State/pre-advent condition, if you control any Green Contract Spirit, heavy exhaust an opposing Spirit/Ultimate.",
   "image": "66-079.png",
   "block": "66",
   "saga": 14,
@@ -14919,7 +14919,7 @@
    "Scarlet Flame",
    "Winged Dragon"
   ],
-  "text": "{{mirage|Cost 2 ()}}\nDuring Set\nEffects of opposing Nexuses destroyed by your \"Scarlet Flame\" family effect can't activate.\n\n[LV1][LV2] (When Summoned)\nDestroy an opposing Nexus. When this effect destroys, by paying one cost, return this Spirit to the Hand.",
+  "text": "{{mirage|Cost 2 ( (Red Core))}}\nDuring Set\nEffects of opposing Nexuses destroyed by your \"Scarlet Flame\" family effect can't activate.\n\n[LV1][LV2] (When Summoned)\nDestroy an opposing Nexus. When this effect destroys, by paying one cost, return this Spirit to the Hand.",
   "image": "67-001.png",
   "block": "67",
   "saga": 14,
@@ -16152,7 +16152,7 @@
    "Silver Zero",
    "Flying Fish"
   ],
-  "text": "{{mirage|Cost 2 ()}}\nDuring Set (Start of Opposing Attack Step)\nIncluding being in Soul State/pre-advent condition, if you control any \"Petit Stark\", you can target an opposing Spirit/Ultimate. That Spirit/Ultimate must attack at the beginning of this step.\n\n[LV1][LV2] (When Summoned/Attacks)\nOnce per turn, your counter +1. Then, you can pay one cost to summon one of your \"Petit Stark\" in Hand/Soul State.",
+  "text": "{{mirage|Cost 2 ( (White Core))}}\nDuring Set (Start of Opposing Attack Step)\nIncluding being in Soul State/pre-advent condition, if you control any \"Petit Stark\", you can target an opposing Spirit/Ultimate. That Spirit/Ultimate must attack at the beginning of this step.\n\n[LV1][LV2] (When Summoned/Attacks)\nOnce per turn, your counter +1. Then, you can pay one cost to summon one of your \"Petit Stark\" in Hand/Soul State.",
   "image": "67-026.png",
   "block": "67",
   "saga": 14,
@@ -17464,7 +17464,7 @@
    "Azure Wave",
    "Beast Head"
   ],
-  "text": "{{Mirage|Cost 2 ()}}\nDuring Set (Either Attack Step)\nOnce per turn, when your \"Opposing Deck Discarding\" effect activates and no cards are discarded, put two cores from the Void to any Spirits you control.\n\n[LV1][LV2][LV3] (When Summoned)\nDestroy an opposing Spirit/Ultimate with a cost equal or inferior to the number of cards in the opposing Trash.",
+  "text": "{{Mirage|Cost 2 ( (Blue Core))}}\nDuring Set (Either Attack Step)\nOnce per turn, when your \"Opposing Deck Discarding\" effect activates and no cards are discarded, put two cores from the Void to any Spirits you control.\n\n[LV1][LV2][LV3] (When Summoned)\nDestroy an opposing Spirit/Ultimate with a cost equal or inferior to the number of cards in the opposing Trash.",
   "image": "67-052.png",
   "block": "67",
   "saga": 14,
@@ -18336,7 +18336,7 @@
   "families": [
    "Incarnate"
   ],
-  "text": "{{mirage|Cost 2 ()}}\nDuring Set (When Set)\nYou can summon one of your \"Mugen\" that is in Soul State/pre-advent condition. When you've done so, your counter +1.\n\n[LV1] (Your Attack Step)\n(Once per Turn: Same Name) If the card hit by your Ultimate Trigger is Cost 8 or more, send an opposing Life to the Reserve.",
+  "text": "{{mirage|Cost 2 ( (Gold Core))}}\nDuring Set (When Set)\nYou can summon one of your \"Mugen\" that is in Soul State/pre-advent condition. When you've done so, your counter +1.\n\n[LV1] (Your Attack Step)\n(Once per Turn: Same Name) If the card hit by your Ultimate Trigger is Cost 8 or more, send an opposing Life to the Reserve.",
   "image": "67-070.png",
   "block": "67",
   "saga": 14,
@@ -18373,7 +18373,7 @@
   "families": [
    "Blood Crystal"
   ],
-  "text": "{{mirage|Cost 2 ()}}\nDuring Set\nOnce per turn, when opposing Spirits/Ultimates exhaust, draw a card.\n\n[LV1] Flash -(Either Attack Step)\nOnce per turn, you can discard a card from your decktop. If that's a card with \"Curse\"-named effects, your counter +1, and send a core from the opposing Field to the Reserve.",
+  "text": "{{mirage|Cost 2 ( (Purple Core))}}\nDuring Set\nOnce per turn, when opposing Spirits/Ultimates exhaust, draw a card.\n\n[LV1] Flash -(Either Attack Step)\nOnce per turn, you can discard a card from your decktop. If that's a card with \"Curse\"-named effects, your counter +1, and send a core from the opposing Field to the Reserve.",
   "image": "67-071.png",
   "block": "67",
   "saga": 14,
@@ -18556,7 +18556,7 @@
   "families": [
    "Golden Cloud"
   ],
-  "text": "{{mirage|Cost 2 ()}}\nDuring Set Flash -\nIncluding being in Soul State/pre-advent condition, if you control any \"Petit Feaniel\", once per turn, draw a card, then discard a card from your Hand.\n\n[LV1] (Opposing Attack Step)\nWhen your Spirits would leave the Field due to the opponent, you can summon/deploy/use a face-up \"Golden Cloud\" family card from your deck.",
+  "text": "{{mirage|Cost 2 ( (Yellow Core))}}\nDuring Set Flash -\nIncluding being in Soul State/pre-advent condition, if you control any \"Petit Feaniel\", once per turn, draw a card, then discard a card from your Hand.\n\n[LV1] (Opposing Attack Step)\nWhen your Spirits would leave the Field due to the opponent, you can summon/deploy/use a face-up \"Golden Cloud\" family card from your deck.",
   "image": "67-076.png",
   "block": "67",
   "saga": 14,

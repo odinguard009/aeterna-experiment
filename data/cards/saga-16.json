@@ -12,7 +12,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "{{mirage|Cost 4 ()}}\nDuring Set (Your Turn)\nWhen your Yellow-only Spirit with (When Summoned/Advents) effects would leave the Field due to opposing effects, by discarding this Mirage, activate one of that target's (When Summoned/Advents) effects.\n\nMain\nActivate a (When Summoned) effect of any Spirit you control.",
+  "text": "{{mirage|Cost 4 ( (Yellow Core) (Yellow Core))}}\nDuring Set (Your Turn)\nWhen your Yellow-only Spirit with (When Summoned/Advents) effects would leave the Field due to opposing effects, by discarding this Mirage, activate one of that target's (When Summoned/Advents) effects.\n\nMain\nActivate a (When Summoned) effect of any Spirit you control.",
   "image": "Time Reap.jpg",
   "block": "72",
   "saga": 16,
@@ -271,7 +271,7 @@
   "families": [
    "Martial"
   ],
-  "text": "{{Mirage|Cost 2 ()}}\nDuring Set (Your Turn)\nOnce per turn, when your \"Devotee\"/\"Martial\" family Saga Brave is summoned, you can draw a card.\n\n[LV1][LV2] (When Summoned)\nYour counter +1. Then, destroy an opposing Cost 4 or less Nexus.",
+  "text": "{{Mirage|Cost 2 ( (Red Core))}}\nDuring Set (Your Turn)\nOnce per turn, when your \"Devotee\"/\"Martial\" family Saga Brave is summoned, you can draw a card.\n\n[LV1][LV2] (When Summoned)\nYour counter +1. Then, destroy an opposing Cost 4 or less Nexus.",
   "image": "BS72-006.png",
   "block": "72",
   "saga": 16,
@@ -774,7 +774,7 @@
    "Primordial",
    "Darkling"
   ],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (Your Attack Step)\nThe cores to be sent to the Reserve from the opposing Life by the attack of your \"Darkling\" family Spirit are sent to the Trash instead.\n\n[LV1][LV2] (When Destroyed)\nYou can +1 core to one of your \"Contractor Nyx\" Grandwalker Nexuses.",
+  "text": "{{Mirage|Cost 3 ( (Purple Core))}}\nDuring Set (Your Attack Step)\nThe cores to be sent to the Reserve from the opposing Life by the attack of your \"Darkling\" family Spirit are sent to the Trash instead.\n\n[LV1][LV2] (When Destroyed)\nYou can +1 core to one of your \"Contractor Nyx\" Grandwalker Nexuses.",
   "image": "BS72-016.png",
   "block": "72",
   "saga": 16,
@@ -1440,7 +1440,7 @@
   "families": [
    "Weapon Insect"
   ],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (When Set)\n(Once per Turn: Same Name) You can set a \"Weapon Insect\" family Mirage card from your Hand, without paying the cost.\n\n[LV1][LV2] (When Summoned)\nYou can reveal five cards from your decktop. Among them, you can add a \"Contractor Ra-Harakhti\" to the Hand. Return any remaining cards to the deckbottom.",
+  "text": "{{Mirage|Cost 3 ( (Green Core) (Green Core))}}\nDuring Set (When Set)\n(Once per Turn: Same Name) You can set a \"Weapon Insect\" family Mirage card from your Hand, without paying the cost.\n\n[LV1][LV2] (When Summoned)\nYou can reveal five cards from your decktop. Among them, you can add a \"Contractor Ra-Harakhti\" to the Hand. Return any remaining cards to the deckbottom.",
   "image": "BS72-026.png",
   "block": "72",
   "saga": 16,
@@ -1489,7 +1489,7 @@
    "Devotee",
    "Weapon Insect"
   ],
-  "text": "Flash -\n(Once per Turn: Same Name) If you control any \"Contractor Ra-Harakhti\", you can set this card from the Hand.\n\n{{Mirage|Cost 4 ()}}\nDuring Set (When Set)\nYou can return an opposing exhausted Spirit/Ultimate to the deckbottom.\n\n[LV2][LV3] (Your Attack Step)\n(Can't Stack) When the attack of your \"Weapon Insect\" family Spirit reduces the opposing Life, if you have six counters or more, send an opposing Life to the Reserve.",
+  "text": "Flash -\n(Once per Turn: Same Name) If you control any \"Contractor Ra-Harakhti\", you can set this card from the Hand.\n\n{{Mirage|Cost 4 ( (Green Core) (Green Core))}}\nDuring Set (When Set)\nYou can return an opposing exhausted Spirit/Ultimate to the deckbottom.\n\n[LV2][LV3] (Your Attack Step)\n(Can't Stack) When the attack of your \"Weapon Insect\" family Spirit reduces the opposing Life, if you have six counters or more, send an opposing Life to the Reserve.",
   "image": "BS72-027.png",
   "block": "72",
   "saga": 16,
@@ -1534,7 +1534,7 @@
    "Devotee",
    "Weapon Insect"
   ],
-  "text": "{{Mirage|Cost 2 ()}}\nDuring Set Flash - (Either Attack Step)\nBy discarding this Mirage, deploy one of your \"Contractor Ra-Harakhti\" from Soul State/Trash, without paying the cost.\n\n[LV1][LV2] (When Summoned)\nYou can put two cores from the Void to your Spirits.\n\n[LV2]\nThe number of cores on your Green \"Weapon Insect\" family Spirits can't be be brought to less than two by opposing effects.",
+  "text": "{{Mirage|Cost 2 ( (Green Core))}}\nDuring Set Flash - (Either Attack Step)\nBy discarding this Mirage, deploy one of your \"Contractor Ra-Harakhti\" from Soul State/Trash, without paying the cost.\n\n[LV1][LV2] (When Summoned)\nYou can put two cores from the Void to your Spirits.\n\n[LV2]\nThe number of cores on your Green \"Weapon Insect\" family Spirits can't be be brought to less than two by opposing effects.",
   "image": "BS72-028.png",
   "block": "72",
   "saga": 16,
@@ -1578,7 +1578,7 @@
    "Jade Thunder",
    "Plant Spirit"
   ],
-  "text": "{{Mirage|Cost 4 ()}}\nDuring Set Flash - (Either Attack Step)\nYou can summon this Mirage, without paying the cost.\n\n[LV1][LV2] (When Summoned)\nHeavy exhaust an opposing Spirit. Then, when summoned via an effect, put a core from the Void to any of your Spirits.",
+  "text": "{{Mirage|Cost 4 ( (Green Core) (Green Core) (Green Core))}}\nDuring Set Flash - (Either Attack Step)\nYou can summon this Mirage, without paying the cost.\n\n[LV1][LV2] (When Summoned)\nHeavy exhaust an opposing Spirit. Then, when summoned via an effect, put a core from the Void to any of your Spirits.",
   "image": "BS72-029.png",
   "block": "72",
   "saga": 16,
@@ -1621,7 +1621,7 @@
   "families": [
    "Weapon Insect"
   ],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set\n(Once per Turn: Same Name) When your \"Weapon Insect\" family Spirits with Mirage effects would leave the Field due to opposing effects, you can set one of those targets, without paying the cost. When you do, return your originally set Mirage to the Hand.\n\n[LV1][LV2] (When Summoned/Attacks)\nFor every three counters you have, exhaust an opposing Spirit.",
+  "text": "{{Mirage|Cost 3 ( (Green Core) (Green Core))}}\nDuring Set\n(Once per Turn: Same Name) When your \"Weapon Insect\" family Spirits with Mirage effects would leave the Field due to opposing effects, you can set one of those targets, without paying the cost. When you do, return your originally set Mirage to the Hand.\n\n[LV1][LV2] (When Summoned/Attacks)\nFor every three counters you have, exhaust an opposing Spirit.",
   "image": "BS72-030.png",
   "block": "72",
   "saga": 16,
@@ -1712,7 +1712,7 @@
    "Jade Thunder",
    "Plant Spirit"
   ],
-  "text": "During your Main Step, by showing a \"Flower Contract\" family card from the Hand to the opponent, summon this card from the Hand by paying 3 () cost. When you've done so, this Spirit's (When Summoned) effects don't activate, your counter +1, and you can put a core from the Void to this Spirit.\n\n[LV1][LV2] (When Summoned)\nYou can exhaust any number of Spirits/Ultimates/Nexuses you or the opponent controls. (Once per Turn: Same Name) For each target exhausted by this effect, you can put a core from the Void to any of your Spirits.",
+  "text": "During your Main Step, by showing a \"Flower Contract\" family card from the Hand to the opponent, summon this card from the Hand by paying 3 ( (Green Core)) cost. When you've done so, this Spirit's (When Summoned) effects don't activate, your counter +1, and you can put a core from the Void to this Spirit.\n\n[LV1][LV2] (When Summoned)\nYou can exhaust any number of Spirits/Ultimates/Nexuses you or the opponent controls. (Once per Turn: Same Name) For each target exhausted by this effect, you can put a core from the Void to any of your Spirits.",
   "image": "BS72-032.png",
   "block": "72",
   "saga": 16,
@@ -2292,7 +2292,7 @@
   "families": [
    "Divine Spirit"
   ],
-  "text": "{{Mirage|Cost 2 ()}}\nDuring Set (Your Main Step)\n(Once per Turn: Same Name) You can put one of your Yellow-only Spirit-condition Imagine Braves to the Removed Zone. When you've done so, after this effect resolves, you can pay one cost to summon one Yellow Cost 8 or less Imagine Brave card from your Hand/Removed Zone.\n\n[LV2][LV3] (Your Attack Step)\nWhile your \"Avrielle\" that is braved to two Braves is attacking, the opponent can't use non-Yellow Magic cards from the Hand/Removed Zone.",
+  "text": "{{Mirage|Cost 2 ( (Yellow Core))}}\nDuring Set (Your Main Step)\n(Once per Turn: Same Name) You can put one of your Yellow-only Spirit-condition Imagine Braves to the Removed Zone. When you've done so, after this effect resolves, you can pay one cost to summon one Yellow Cost 8 or less Imagine Brave card from your Hand/Removed Zone.\n\n[LV2][LV3] (Your Attack Step)\nWhile your \"Avrielle\" that is braved to two Braves is attacking, the opponent can't use non-Yellow Magic cards from the Hand/Removed Zone.",
   "image": "BS72-045.png",
   "block": "72",
   "saga": 16,
@@ -2382,7 +2382,7 @@
    "Song Bird",
    "Drifting Spirit"
   ],
-  "text": "{{Mirage|Cost 2 ()}}\nDuring Set (Your Main Step)\n(Once per Turn: Same Name) You can put one of your Yellow-only Spirit-condition Imagine Braves to the Removed Zone. When you've done so, after this effect resolves, you can pay one cost to summon one Yellow Cost 8 or less Imagine Brave card from your Hand/Removed Zone.\n\n[LV2][LV3]\nAll your \"Imaginate\"/\"Pentan\" that are braved to Imagine Braves are unaffected by opposing Magic effects.",
+  "text": "{{Mirage|Cost 2 ( (Yellow Core))}}\nDuring Set (Your Main Step)\n(Once per Turn: Same Name) You can put one of your Yellow-only Spirit-condition Imagine Braves to the Removed Zone. When you've done so, after this effect resolves, you can pay one cost to summon one Yellow Cost 8 or less Imagine Brave card from your Hand/Removed Zone.\n\n[LV2][LV3]\nAll your \"Imaginate\"/\"Pentan\" that are braved to Imagine Braves are unaffected by opposing Magic effects.",
   "image": "BS72-047.png",
   "block": "72",
   "saga": 16,
@@ -3241,7 +3241,7 @@
   "families": [
    "Weapon Insect"
   ],
-  "text": "When this card is sent to the Trash from your deck by the effect of your \"Contractor Ra-Harakhti\", you can set it without paying the cost.\n\n{{Mirage|Cost 3 ()}}\nDuring Set (When Set)\n(Once per Turn: Same Name) By +1 core to one of your \"Contractor Ra-Harakhti\" Grandwalker Nexuses, during this turn, every \"Weapon Insect\" Spirit you control becomes Cost 3.",
+  "text": "When this card is sent to the Trash from your deck by the effect of your \"Contractor Ra-Harakhti\", you can set it without paying the cost.\n\n{{Mirage|Cost 3 ( (Green Core) (Green Core))}}\nDuring Set (When Set)\n(Once per Turn: Same Name) By +1 core to one of your \"Contractor Ra-Harakhti\" Grandwalker Nexuses, during this turn, every \"Weapon Insect\" Spirit you control becomes Cost 3.",
   "image": "BS72-061.png",
   "block": "72",
   "saga": 16,
@@ -3888,7 +3888,7 @@
   "families": [
    "Martial"
   ],
-  "text": "{{Mirage|Cost 2 ()}}\nDuring Set (Start of Your Attack Step)\nFor every three colors of cards in the opposing Removed Zone, +1 core to one of your \"Contractor Lugh\" Grandwalker Nexuses. When the number of cores on the target becomes three or more via this effect, you can draw a card.\n\nMain\nDraw two cards. Then, if you control any \"Contractor Lugh\", you can reveal four cards from your decktop. Among them, add a \"Concluser\" & \"Martial\" family Spirit card to the Hand. Return any remaining cards to the deckbottom.",
+  "text": "{{Mirage|Cost 2 ( (Red Core))}}\nDuring Set (Start of Your Attack Step)\nFor every three colors of cards in the opposing Removed Zone, +1 core to one of your \"Contractor Lugh\" Grandwalker Nexuses. When the number of cores on the target becomes three or more via this effect, you can draw a card.\n\nMain\nDraw two cards. Then, if you control any \"Contractor Lugh\", you can reveal four cards from your decktop. Among them, add a \"Concluser\" & \"Martial\" family Spirit card to the Hand. Return any remaining cards to the deckbottom.",
   "image": "BS72-075.png",
   "block": "72",
   "saga": 16,
@@ -4058,7 +4058,7 @@
   "families": [
    "Weapon Insect"
   ],
-  "text": "{{Mirage|Cost 5 ()}}\nDuring Set (Your Attack Step)\nWhen the opponent uses any Magic card, before its effect activates, by paying this Mirage's Mirage cost to discard it, immediately negate that effect.\n\nFlash\n(Once per Turn: Same Name) Heavy exhaust an opposing Spirit/Ultimate. Then, if you control any \"Contractor Ra-Harakhti\", and it's the Attack Step, you can set this card, without paying the cost.",
+  "text": "{{Mirage|Cost 5 ( (Green Core) (Green Core))}}\nDuring Set (Your Attack Step)\nWhen the opponent uses any Magic card, before its effect activates, by paying this Mirage's Mirage cost to discard it, immediately negate that effect.\n\nFlash\n(Once per Turn: Same Name) Heavy exhaust an opposing Spirit/Ultimate. Then, if you control any \"Contractor Ra-Harakhti\", and it's the Attack Step, you can set this card, without paying the cost.",
   "image": "BS72-079.png",
   "block": "72",
   "saga": 16,
@@ -5184,7 +5184,7 @@
    "Rekka",
    "Reptile Beast"
   ],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set\nAll your \"Rekka Yukimura\" Grandwalker Nexuses can't be destroyed by opposing effects, and are unaffected by opposing Cost 4 or less Magic effects.\n\n[LV1][LV2] (When Attacks)\nYour counter +1. Then, by sending the (Soul Core) from this Spirit to the Trash, draw a card.",
+  "text": "{{Mirage|Cost 3 ( (Red Core) (Red Core))}}\nDuring Set\nAll your \"Rekka Yukimura\" Grandwalker Nexuses can't be destroyed by opposing effects, and are unaffected by opposing Cost 4 or less Magic effects.\n\n[LV1][LV2] (When Attacks)\nYour counter +1. Then, by sending the (Soul Core) from this Spirit to the Trash, draw a card.",
   "image": "BS73-002.png",
   "block": "73",
   "saga": 16,
@@ -5444,7 +5444,7 @@
   "mechanics": [
    "Manifest"
   ],
-  "text": "Flash - \"Contractor Rekka Yukimura\"\nBy sending your to the Trash, pay one cost from the target to summon this card from the Hand.\n\n[LV1][LV2][LV3] (When Attacks)\nDraw a card, and during this turn, this Spirit gains +5000 BP.\n\n[LV2][LV3] Rebirth3m\nWhen this Spirit attacks, you can flip this Spirit.",
+  "text": "Flash - \"Contractor Rekka Yukimura\"\nBy sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand.\n\n[LV1][LV2][LV3] (When Attacks)\nDraw a card, and during this turn, this Spirit gains +5000 BP.\n\n[LV2][LV3] Rebirth3m\nWhen this Spirit attacks, you can flip this Spirit.",
   "image": "BS73-007.png",
   "block": "12",
   "saga": 16,
@@ -6003,7 +6003,7 @@
    "Primordial",
    "Darkling"
   ],
-  "text": "(Once per Turn: Same Name) When the number of cores on your \"Contractor Nyx\" is reduced, you can set this card from the Trash by paying one cost.\n\n{{Mirage|Cost 2 ()}}\nDuring Set (Your Turn)\nYour \"Contractor Nyx\" Grandwalker Nexuses are unaffected by opposing Cost 5 or less effects.",
+  "text": "(Once per Turn: Same Name) When the number of cores on your \"Contractor Nyx\" is reduced, you can set this card from the Trash by paying one cost.\n\n{{Mirage|Cost 2 ( (Purple Core))}}\nDuring Set (Your Turn)\nYour \"Contractor Nyx\" Grandwalker Nexuses are unaffected by opposing Cost 5 or less effects.",
   "image": "BS73-019.png",
   "block": "73",
   "saga": 16,
@@ -6460,7 +6460,7 @@
   "mechanics": [
    "Rebirth"
   ],
-  "text": "[LV1][LV2] (When Summoned/Attacks)\nPut a core from the Void to this Spirit. Then, once per turn, your counter +1.\n\n[LV1][LV2] Rebirth1m\nWhen your \"Fungal Bed\" is destroyed, or this Spirit would leave the Field due to opposing effects, including being in Soul State, if you control any \"Contractor Yum-Kaax\", you can flip this Spirit.\n\n[LV2] Flash - (Either Attack Step)\nBy sending your to the Trash, flip this Spirit.",
+  "text": "[LV1][LV2] (When Summoned/Attacks)\nPut a core from the Void to this Spirit. Then, once per turn, your counter +1.\n\n[LV1][LV2] Rebirth1m\nWhen your \"Fungal Bed\" is destroyed, or this Spirit would leave the Field due to opposing effects, including being in Soul State, if you control any \"Contractor Yum-Kaax\", you can flip this Spirit.\n\n[LV2] Flash - (Either Attack Step)\nBy sending your (Soul Core) to the Trash, flip this Spirit.",
   "image": "BS73-026.png",
   "block": "12",
   "saga": 16,
@@ -6935,7 +6935,7 @@
   "families": [
    "Machine"
   ],
-  "text": "When this card is sent to the Trash from deck by the effect of your \"Contractor Yamato Takeru\", you can summon/set it without paying the cost. When you've done so, return a card from your Hand to the deckbottom.\n\n{{Mirage|Cost 2 ()}}\nDuring Set (Opposing Turn)\nWhen the opposing Hand increases via an opposing effect, if you control any \"Contractor Yamato Takeru\", you can draw a card.",
+  "text": "When this card is sent to the Trash from deck by the effect of your \"Contractor Yamato Takeru\", you can summon/set it without paying the cost. When you've done so, return a card from your Hand to the deckbottom.\n\n{{Mirage|Cost 2 ( (White Core))}}\nDuring Set (Opposing Turn)\nWhen the opposing Hand increases via an opposing effect, if you control any \"Contractor Yamato Takeru\", you can draw a card.",
   "image": "BS73-032.png",
   "block": "73",
   "saga": 16,
@@ -7478,7 +7478,7 @@
   "families": [
    "Prismwing"
   ],
-  "text": "{{Mirage|Cost 2()}}\nDuring Set (Your Attack Step)\nWhile your \"Prismwing\" family Spirit is attacking, the opponent can't end the Attack Step via effects.\n\n[LV1][LV2][LV3] (Either Attack Step)\nWhen this Spirit would be returned to the Hand via the Contract Skill of your \"Contractor Morrigan\", this Spirit's cost gets +1 for each counter you have.",
+  "text": "{{Mirage|Cost 2( (Yellow Core))}}\nDuring Set (Your Attack Step)\nWhile your \"Prismwing\" family Spirit is attacking, the opponent can't end the Attack Step via effects.\n\n[LV1][LV2][LV3] (Either Attack Step)\nWhen this Spirit would be returned to the Hand via the Contract Skill of your \"Contractor Morrigan\", this Spirit's cost gets +1 for each counter you have.",
   "image": "BS73-042.png",
   "block": "73",
   "saga": 16,
@@ -8332,7 +8332,7 @@
   "families": [
    "Force Fighter"
   ],
-  "text": "{{Mirage|Cost 2 ()}}\nWhen opposing Spirits are summoned via opposing effects, including being in Soul State, if you control any \"Contractor Yamato Takeru\", you can put a core from the Void to your Reserve.\n\n[LV1][LV2] (When Summoned)\n(Once per Turn: Same Name) By paying two costs, reveal three cards from your decktop. Among them, add a \"Machine\"/\"Force Fighter\" family card to the Hand. Return any remaining cards to the deckbottom.",
+  "text": "{{Mirage|Cost 2 ( (Blue Core))}}\nWhen opposing Spirits are summoned via opposing effects, including being in Soul State, if you control any \"Contractor Yamato Takeru\", you can put a core from the Void to your Reserve.\n\n[LV1][LV2] (When Summoned)\n(Once per Turn: Same Name) By paying two costs, reveal three cards from your decktop. Among them, add a \"Machine\"/\"Force Fighter\" family card to the Hand. Return any remaining cards to the deckbottom.",
   "image": "BS73-053.png",
   "block": "73",
   "saga": 16,
@@ -8688,7 +8688,7 @@
   "mechanics": [
    "Rebirth"
   ],
-  "text": "(Once per Turn: Same Name) When the on your \"Rekka\" family Spirit is sent to the Trash, you can return this card from your Trash to the Hand.\n\nDuring Brave Rebirth3m\nAt the end of this Spirit's attack, or when this Spirit would leave the Field due to the opponent, you can separate and flip this Brave.\n\nDuring Brave (When Attacks)\nYour counter +1, and you can target and attack an opposing Spirit.",
+  "text": "(Once per Turn: Same Name) When the (Soul Core) on your \"Rekka\" family Spirit is sent to the Trash, you can return this card from your Trash to the Hand.\n\nDuring Brave Rebirth3m\nAt the end of this Spirit's attack, or when this Spirit would leave the Field due to the opponent, you can separate and flip this Brave.\n\nDuring Brave (When Attacks)\nYour counter +1, and you can target and attack an opposing Spirit.",
   "image": "BS73-061.png",
   "block": "12",
   "saga": 16,
@@ -10478,7 +10478,7 @@
    "Primal",
    "Devotee"
   ],
-  "text": "[LV1] Rebirth5\nWhen your Red Cost 5 or more Spirit attacks, or when this Nexus would leave the Field by opposing effects, you can flip this Nexus, putting your onto it.\n\n[LV1] (When Deployed)\nDestroy an opposing Spirit with the lowest BP.\n\n[LV1] (Your Attack Step)\nAt the end of your Red-only, originally Cost 5 or more Spirit's battle, send an opposing Life to the Reserve. This effect doesn't stack.",
+  "text": "[LV1] Rebirth5\nWhen your Red Cost 5 or more Spirit attacks, or when this Nexus would leave the Field by opposing effects, you can flip this Nexus, putting your (Soul Core) onto it.\n\n[LV1] (When Deployed)\nDestroy an opposing Spirit with the lowest BP.\n\n[LV1] (Your Attack Step)\nAt the end of your Red-only, originally Cost 5 or more Spirit's battle, send an opposing Life to the Reserve. This effect doesn't stack.",
   "image": "BS73-TCP01.png",
   "block": "73",
   "saga": 16,
@@ -10521,7 +10521,7 @@
    "Primal",
    "Devotee"
   ],
-  "text": "[LV1] Rebirth5\nWhen opposing Spirits are depleted/destroyed, or when this Nexus would leave the Field by opposing effects, you can flip this Nexus, putting your onto it.\n\n[LV1] (When Deployed)\nYou can draw a card.\n\n[LV1] (Opposing Attack Step)\n(Can't Stack) While all Nexuses you control are Purple, when an opposing Spirit attacks, you can send a core from that Spirit to the Trash.",
+  "text": "[LV1] Rebirth5\nWhen opposing Spirits are depleted/destroyed, or when this Nexus would leave the Field by opposing effects, you can flip this Nexus, putting your (Soul Core) onto it.\n\n[LV1] (When Deployed)\nYou can draw a card.\n\n[LV1] (Opposing Attack Step)\n(Can't Stack) While all Nexuses you control are Purple, when an opposing Spirit attacks, you can send a core from that Spirit to the Trash.",
   "image": "BS73-TCP02.png",
   "block": "73",
   "saga": 16,
@@ -10564,7 +10564,7 @@
    "Primal",
    "Devotee"
   ],
-  "text": "[LV1] Rebirth5\nWhen opposing Spirits/your Cost 6 or more Green Spirits exhaust, or when this Nexus would leave the Field by opposing effects, you can flip this Nexus, putting your onto it.\n\n[LV1] (When Deployed)\nYou can put a core from the Void to your Reserve.\n\n[LV1]\nWhen your Green \"Primal\" effect, besides this Nexus's effect, would increase cores, instead of increasing cores, you can draw a card.",
+  "text": "[LV1] Rebirth5\nWhen opposing Spirits/your Cost 6 or more Green Spirits exhaust, or when this Nexus would leave the Field by opposing effects, you can flip this Nexus, putting your (Soul Core) onto it.\n\n[LV1] (When Deployed)\nYou can put a core from the Void to your Reserve.\n\n[LV1]\nWhen your Green \"Primal\" effect, besides this Nexus's effect, would increase cores, instead of increasing cores, you can draw a card.",
   "image": "BS73-TCP03.png",
   "block": "73",
   "saga": 16,
@@ -10607,7 +10607,7 @@
    "Primal",
    "Devotee"
   ],
-  "text": "[LV1] Rebirth5\nWhen either your White Spirit blocks/is refreshed by effects, or this Nexus would leave the Field by opposing effects, you can flip this Nexus, putting your onto it.\n\n[LV1] (When Deployed)\nReturn an opposing Spirit with two or more symbols to the deckbottom.\n\n[LV1]\nWhen your Life is reduced, you can return an opposing Spirit to the Hand.",
+  "text": "[LV1] Rebirth5\nWhen either your White Spirit blocks/is refreshed by effects, or this Nexus would leave the Field by opposing effects, you can flip this Nexus, putting your (Soul Core) onto it.\n\n[LV1] (When Deployed)\nReturn an opposing Spirit with two or more symbols to the deckbottom.\n\n[LV1]\nWhen your Life is reduced, you can return an opposing Spirit to the Hand.",
   "image": "BS73-TCP04.png",
   "block": "73",
   "saga": 16,
@@ -10650,7 +10650,7 @@
    "Primal",
    "Devotee"
   ],
-  "text": "[LV1] Rebirth5\nWhen your Life is either reduced, or increased by your \"Primal\" family effect, or when this Nexus would leave the Field by opposing effects, you can flip this Nexus, putting your onto it.\n\n[LV1] (When Deployed)\nDuring this turn, give an opposing Spirit -6000 BP, and destroy it if its BP is brought to 0.\n\n[LV1] (Opposing Attack Step)\nOpposing originally Cost 6 or less Spirits can't be refreshed by effects.",
+  "text": "[LV1] Rebirth5\nWhen your Life is either reduced, or increased by your \"Primal\" family effect, or when this Nexus would leave the Field by opposing effects, you can flip this Nexus, putting your (Soul Core) onto it.\n\n[LV1] (When Deployed)\nDuring this turn, give an opposing Spirit -6000 BP, and destroy it if its BP is brought to 0.\n\n[LV1] (Opposing Attack Step)\nOpposing originally Cost 6 or less Spirits can't be refreshed by effects.",
   "image": "BS73-TCP05.png",
   "block": "73",
   "saga": 16,
@@ -10693,7 +10693,7 @@
    "Primal",
    "Devotee"
   ],
-  "text": "[LV1] Rebirth5\nWhen either your or the opposing Life is reduced, or when this Nexus would leave the Field by opposing effects, you can flip this Nexus, putting your onto it.\n\n[LV1] (When Deployed)\nSend all cores from every opposing Grandwalker Nexus to the Void.\n\n[LV1]\nWhen an opposing Spirit would activate its (When Summoned/Advent/Reborn) effect, before the effect activates, by exhausting a Blue-only \"Primal\" family Spirit you control, immediately negate that effect.",
+  "text": "[LV1] Rebirth5\nWhen either your or the opposing Life is reduced, or when this Nexus would leave the Field by opposing effects, you can flip this Nexus, putting your (Soul Core) onto it.\n\n[LV1] (When Deployed)\nSend all cores from every opposing Grandwalker Nexus to the Void.\n\n[LV1]\nWhen an opposing Spirit would activate its (When Summoned/Advent/Reborn) effect, before the effect activates, by exhausting a Blue-only \"Primal\" family Spirit you control, immediately negate that effect.",
   "image": "BS73-TCP06.png",
   "block": "73",
   "saga": 16,
@@ -10751,7 +10751,7 @@
   "mechanics": [
    "Manifest"
   ],
-  "text": "Flash - \"Contractor Rekka Yukimura\" & C5 or more\nBy sending your to the Trash, pay one cost from the target to summon this card from the Hand.\n\n[LV1][LV2][LV3][LV4] (When Manifests)\nReturn a Soul Burst card from your Trash to the Hand, or set it. Then, you can immediately activate one of your set Soul Bursts. After this effect resolves, you can compare the BP of this Spirit with up to two opposing Spirits. Destroy all targets with the same or lower BP. \n\n[LV2][LV3][LV4] Rebirth4m\nAt the start of your Attack Step, or when opposing Spirits/Ultimates are destroyed by this Spirit, you can flip this Spirit.",
+  "text": "Flash - \"Contractor Rekka Yukimura\" & C5 or more\nBy sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand.\n\n[LV1][LV2][LV3][LV4] (When Manifests)\nReturn a Soul Burst card from your Trash to the Hand, or set it. Then, you can immediately activate one of your set Soul Bursts. After this effect resolves, you can compare the BP of this Spirit with up to two opposing Spirits. Destroy all targets with the same or lower BP. \n\n[LV2][LV3][LV4] Rebirth4m\nAt the start of your Attack Step, or when opposing Spirits/Ultimates are destroyed by this Spirit, you can flip this Spirit.",
   "image": "BS73-TX01.png",
   "block": "12",
   "saga": 16,
@@ -10857,7 +10857,7 @@
   "mechanics": [
    "Manifest"
   ],
-  "text": "Flash - \"Contractor Yamato Takeru\" & C5 or more\nBy sending your to the Trash, pay one cost from the target to summon this card from the Hand.\n\n[LV1][LV2][LV3] Rebirth7m\nWhen this Spirit attacks/blocks, or would leave the Field due to the opponent, you can flip and refresh this Spirit. \n\n[LV2][LV3] (When Attacks)\nYou can destroy an opposing Spirit/Ultimate with the highest cost. After this effect resolves, you can return every card from the opposing Trash to the deckbottom.",
+  "text": "Flash - \"Contractor Yamato Takeru\" & C5 or more\nBy sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand.\n\n[LV1][LV2][LV3] Rebirth7m\nWhen this Spirit attacks/blocks, or would leave the Field due to the opponent, you can flip and refresh this Spirit. \n\n[LV2][LV3] (When Attacks)\nYou can destroy an opposing Spirit/Ultimate with the highest cost. After this effect resolves, you can return every card from the opposing Trash to the deckbottom.",
   "image": "BS73-TX03.png",
   "block": "12",
   "saga": 16,
@@ -11897,7 +11897,7 @@
   "families": [
    "Lava Fish"
   ],
-  "text": "{{mirage|Cost 2 ()}}\nDuring Set (Your Attack Step)\nWhen your \"Lava Fish\" family Spirit/Ultimate attacks, you can send two cores, besides (Soul Core), from your Trash to that target.\n\nDuring Set Flash - (Opposing Attack Step)\nBy sending your (Soul Core) to any \"Contractor Ometeotl\" Grandwalker Nexus, summon this Mirage without paying the cost.",
+  "text": "{{mirage|Cost 2 ( (Red Core))}}\nDuring Set (Your Attack Step)\nWhen your \"Lava Fish\" family Spirit/Ultimate attacks, you can send two cores, besides (Soul Core), from your Trash to that target.\n\nDuring Set Flash - (Opposing Attack Step)\nBy sending your (Soul Core) to any \"Contractor Ometeotl\" Grandwalker Nexus, summon this Mirage without paying the cost.",
   "image": "BS74-008.png",
   "block": "74",
   "saga": 16,
@@ -12464,7 +12464,7 @@
    "Devotee",
    "Zombie"
   ],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set\nOnce per turn, when your LV3 or higher \"Nether\" would leave the Field due to the opponent, you can send the (Soul Core) from your Trash to the Reserve.\n\nDuring Set (Opposing Main Step)\nOnce per turn, when the opponent increases cores from the Void via opposing effects, if you control any \"Contractor Dionysus\", for each core increased, you can put a core from the Void to your Trash.\n\n[LV1][LV2][LV3] (When Summoned/Destroyed)\nYou can draw a card.",
+  "text": "{{Mirage|Cost 3 ( (Purple Core) (Purple Core))}}\nDuring Set\nOnce per turn, when your LV3 or higher \"Nether\" would leave the Field due to the opponent, you can send the (Soul Core) from your Trash to the Reserve.\n\nDuring Set (Opposing Main Step)\nOnce per turn, when the opponent increases cores from the Void via opposing effects, if you control any \"Contractor Dionysus\", for each core increased, you can put a core from the Void to your Trash.\n\n[LV1][LV2][LV3] (When Summoned/Destroyed)\nYou can draw a card.",
   "image": "74-015.png",
   "block": "74",
   "saga": 16,
@@ -12683,7 +12683,7 @@
    "Devotee",
    "Zombie"
   ],
-  "text": "During your Main Step, including being in Soul State, if you control any \"Dionysus\", you can set this card from the Trash.\n\n{{Mirage|Cost 3 ()}}\nDuring Set\nOnce per turn, when your \"Nether\" is summoned from your Trash, you can draw a card.\n\n[LV1][LV2][LV3] (When Summoned/Destroyed)\nFor each LV this Spirit has, you can send a core from the opposing Field to the Reserve.",
+  "text": "During your Main Step, including being in Soul State, if you control any \"Dionysus\", you can set this card from the Trash.\n\n{{Mirage|Cost 3 ( (Purple Core) (Purple Core))}}\nDuring Set\nOnce per turn, when your \"Nether\" is summoned from your Trash, you can draw a card.\n\n[LV1][LV2][LV3] (When Summoned/Destroyed)\nFor each LV this Spirit has, you can send a core from the opposing Field to the Reserve.",
   "image": "BS74-019.png",
   "block": "74",
   "saga": 16,
@@ -13108,7 +13108,7 @@
    "Devotee",
    "Fungal Tree"
   ],
-  "text": "(Can't Stack) When this card sent to the Trash from the deck by the effect of your \"Contractor Yum-Kaax\", you can add it to the Hand.\n\n{{Mirage|Cost 3 ()}}\nDuring Set\nOnce per turn, when your \"Fungal Tree\" family Spirit/Nexus is summoned/deployed, your counter +1, or +1 core to one of your \"Contractor Yum-Kaax\" Grandwalker Nexuses.\n\n[LV1][LV2] (When Summoned/Attacks)\nOnce per turn, you can put a core from the Void to this Spirit.",
+  "text": "(Can't Stack) When this card sent to the Trash from the deck by the effect of your \"Contractor Yum-Kaax\", you can add it to the Hand.\n\n{{Mirage|Cost 3 ( (Green Core) (Green Core))}}\nDuring Set\nOnce per turn, when your \"Fungal Tree\" family Spirit/Nexus is summoned/deployed, your counter +1, or +1 core to one of your \"Contractor Yum-Kaax\" Grandwalker Nexuses.\n\n[LV1][LV2] (When Summoned/Attacks)\nOnce per turn, you can put a core from the Void to this Spirit.",
   "image": "BS74-027.png",
   "block": "74",
   "saga": 16,
@@ -15020,7 +15020,7 @@
    "Proximate",
    "Hunter Beast"
   ],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (Your Attack Step)\nWhen your Cost 5 or more \"Hunter Beast\" family Spirit attacks, you can send a card from your decktop to the Trash. If that card is a Yellow-only \"Hunter Beast\"/\"Grandwalker\" family card with a cost equal or inferior to the attacking target's, you can summon/deploy it without paying the cost.\n\n[LV1][LV2] (When Summoned/Attacks)\nOnce per turn, you can +1 counter. When you've done so, draw a card from the deckbottom.",
+  "text": "{{Mirage|Cost 3 ( (Yellow Core) (Yellow Core))}}\nDuring Set (Your Attack Step)\nWhen your Cost 5 or more \"Hunter Beast\" family Spirit attacks, you can send a card from your decktop to the Trash. If that card is a Yellow-only \"Hunter Beast\"/\"Grandwalker\" family card with a cost equal or inferior to the attacking target's, you can summon/deploy it without paying the cost.\n\n[LV1][LV2] (When Summoned/Attacks)\nOnce per turn, you can +1 counter. When you've done so, draw a card from the deckbottom.",
   "image": "BS74-054.png",
   "block": "74",
   "saga": 16,
@@ -15717,7 +15717,7 @@
    "Devotee",
    "Scalostle"
   ],
-  "text": "(Once per Turn: Same Name) When this card is discarded from the Hand by your \"Scalostle\" family effect, or sent to the Trash from deck by the effect of your \"Contractor Nuadha\", you can set it without paying the cost. When you do, return your originally set Mirage to the Hand.\n\n{{Mirage|Cost 5 ()}}\nDuring Set\nYour \"Contractor Nuadha\" Grandwalker Nexuses can't be destroyed by opposing effects. Also, your \"Destruction Effects\" can't be prevented by opposing Cost 4 or less Spirit/Ultimate effects.",
+  "text": "(Once per Turn: Same Name) When this card is discarded from the Hand by your \"Scalostle\" family effect, or sent to the Trash from deck by the effect of your \"Contractor Nuadha\", you can set it without paying the cost. When you do, return your originally set Mirage to the Hand.\n\n{{Mirage|Cost 5 ( (Blue Core) (Blue Core))}}\nDuring Set\nYour \"Contractor Nuadha\" Grandwalker Nexuses can't be destroyed by opposing effects. Also, your \"Destruction Effects\" can't be prevented by opposing Cost 4 or less Spirit/Ultimate effects.",
   "image": "BS74-064.png",
   "block": "74",
   "saga": 16,
@@ -20017,7 +20017,7 @@
   "families": [
    "Zombie"
   ],
-  "text": "When your LV3 or more \"Nether\" is summoned, you can set this card from the Trash without paying the cost.\n\n{{Mirage|Cost 2 ()}}\nDuring Set\nWhen the \"Core Removal Effect\" of your \"Nether\" would activate, by discarding this Mirage, that effect sends +1 core to the Reserve/Trash.\n\n[LV1][LV2] (When Summoned/Destroyed)\nYou can draw a card.",
+  "text": "When your LV3 or more \"Nether\" is summoned, you can set this card from the Trash without paying the cost.\n\n{{Mirage|Cost 2 ( (Purple Core))}}\nDuring Set\nWhen the \"Core Removal Effect\" of your \"Nether\" would activate, by discarding this Mirage, that effect sends +1 core to the Reserve/Trash.\n\n[LV1][LV2] (When Summoned/Destroyed)\nYou can draw a card.",
   "image": "BS75-015.png",
   "block": "75",
   "saga": 16,
@@ -20276,7 +20276,7 @@
    "Devotee",
    "Weapon Insect"
   ],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (When Set)\nExhaust an opposing Spirit/Ultimate.\n\n[LV1][LV2]\nThe number of cores on all your \"Contractor Ra-Harakhti\" Grandwalker Nexuses can't be brought to less than four by opposing effects.\n\n[LV2]\nWhile you have two \"Weapon Insect\" family Mirage set, this Spirit can't attack, and is unaffected by opposing effects.",
+  "text": "{{Mirage|Cost 3 ( (Green Core) (Green Core))}}\nDuring Set (When Set)\nExhaust an opposing Spirit/Ultimate.\n\n[LV1][LV2]\nThe number of cores on all your \"Contractor Ra-Harakhti\" Grandwalker Nexuses can't be brought to less than four by opposing effects.\n\n[LV2]\nWhile you have two \"Weapon Insect\" family Mirage set, this Spirit can't attack, and is unaffected by opposing effects.",
   "image": "BS75-020.png",
   "block": "75",
   "saga": 16,
@@ -20320,7 +20320,7 @@
    "Devotee",
    "Weapon Insect"
   ],
-  "text": "You can put any number of this card in deck.\n\n(Once per Turn: Same Name) When summoning this card, if you control any \"Contractor Ra-Harakhti\", this card can become Cost 1.\n\n{{Mirage|Cost 2 ()}}\nDuring Set (When Set)\n+1 core to one of your \"Contractor Ra-Harakhti\" Grandwalker Nexuses. Then, by paying one cost, exhaust an opposing Spirit.",
+  "text": "You can put any number of this card in deck.\n\n(Once per Turn: Same Name) When summoning this card, if you control any \"Contractor Ra-Harakhti\", this card can become Cost 1.\n\n{{Mirage|Cost 2 ( (Green Core))}}\nDuring Set (When Set)\n+1 core to one of your \"Contractor Ra-Harakhti\" Grandwalker Nexuses. Then, by paying one cost, exhaust an opposing Spirit.",
   "image": "BS75-021.png",
   "block": "75",
   "saga": 16,
@@ -20408,7 +20408,7 @@
   "families": [
    "Weapon Insect"
   ],
-  "text": "(Once per Turn: Same Name) When your Mirage is set, you can return this card from the Trash to your Hand.\n\nFlash - (Either Attack Step)\nIf you control any \"Contractor Ra-Harakhti\", by paying one cost to discard this card from the Hand, exhaust an opposing Spirit.\n\n{{Mirage|Cost 3 ()}}\nDuring Set (When Set)\nPut a core from the Void to any of your \"Weapon Insect\" family Spirit.",
+  "text": "(Once per Turn: Same Name) When your Mirage is set, you can return this card from the Trash to your Hand.\n\nFlash - (Either Attack Step)\nIf you control any \"Contractor Ra-Harakhti\", by paying one cost to discard this card from the Hand, exhaust an opposing Spirit.\n\n{{Mirage|Cost 3 ( (Green Core))}}\nDuring Set (When Set)\nPut a core from the Void to any of your \"Weapon Insect\" family Spirit.",
   "image": "BS75-023.png",
   "block": "75",
   "saga": 16,
@@ -20456,7 +20456,7 @@
    "Devotee",
    "Weapon Insect"
   ],
-  "text": "{{Mirage|Cost 5 ()}}\nDuring Set (Your Attack Step)\nWhile you control any \"Contractor Ra-Harakhti\", the opponent can't move cores from their exhausted Spirits/Ultimates.\n\n[LV1][LV2][LV3] (When Attacks)\nHeavy exhaust an opposing Spirit. (Once per Turn: Same Name) At the end of battle, you can set this Spirit. Summon your originally set Mirage without paying the cost, or discard it.",
+  "text": "{{Mirage|Cost 5 ( (Green Core) (Green Core) (Green Core))}}\nDuring Set (Your Attack Step)\nWhile you control any \"Contractor Ra-Harakhti\", the opponent can't move cores from their exhausted Spirits/Ultimates.\n\n[LV1][LV2][LV3] (When Attacks)\nHeavy exhaust an opposing Spirit. (Once per Turn: Same Name) At the end of battle, you can set this Spirit. Summon your originally set Mirage without paying the cost, or discard it.",
   "image": "BS75-024.png",
   "block": "75",
   "saga": 16,
@@ -20501,7 +20501,7 @@
    "Ninja Gale",
    "Shellman"
   ],
-  "text": "When this card is revealed from the deck by your Green effect, or sent to the Trash via your Core Charge, if you don't have a Mirage set, you can set it without paying the cost.\n\n{{Mirage|Cost 4 ()}}\nDuring Set (Your Attack Step)\nGive all your Cost 4 or more \"Ninja Gale\" family Spirits: \"{{W Catl|Green}} (When Attacks) By sending your (Soul Core), or a core from any of your Grandwalker Nexus to the Trash, immediately activate one of your Green Soul Bursts.\"",
+  "text": "When this card is revealed from the deck by your Green effect, or sent to the Trash via your Core Charge, if you don't have a Mirage set, you can set it without paying the cost.\n\n{{Mirage|Cost 4 ( (Green Core) (Green Core) (Green Core))}}\nDuring Set (Your Attack Step)\nGive all your Cost 4 or more \"Ninja Gale\" family Spirits: \"{{W Catl|Green}} (When Attacks) By sending your (Soul Core), or a core from any of your Grandwalker Nexus to the Trash, immediately activate one of your Green Soul Bursts.\"",
   "image": "BS75-025 (Fixed).png",
   "block": "75",
   "saga": 16,
@@ -20545,7 +20545,7 @@
    "Devotee",
    "Weapon Insect"
   ],
-  "text": "Flash - {{Mani|\"Contractor Ra-Harakhti\" & C3 or more|(Either Attack Step)}}\nBy sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand.\n\n {{Mirage|Cost 3 ()}}\nDuring Set\n(Once per Turn: Same Name) While you have four counters or more, you can Mani this Mirage, treating your (Soul Core) as being sent to Trash.\n\n[LV1][LV2] (When Summoned/Attacks)\nYou can heavy exhaust an opposing Spirit. Then, you can return an opposing exhausted Spirit to the deckbottom.",
+  "text": "Flash - {{Mani|\"Contractor Ra-Harakhti\" & C3 or more|(Either Attack Step)}}\nBy sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand.\n\n {{Mirage|Cost 3 ( (Green Core) (Green Core))}}\nDuring Set\n(Once per Turn: Same Name) While you have four counters or more, you can Mani this Mirage, treating your (Soul Core) as being sent to Trash.\n\n[LV1][LV2] (When Summoned/Attacks)\nYou can heavy exhaust an opposing Spirit. Then, you can return an opposing exhausted Spirit to the deckbottom.",
   "image": "BS75-026.png",
   "block": "75",
   "saga": 16,
@@ -20713,7 +20713,7 @@
   "families": [
    "Armed Machine"
   ],
-  "text": "{{Mirage|Cost 2 ()}}\nDuring Set (Opposing Turn)\nOnce per step, when the opposing Hand increases via an opposing effect, including being in Soul State, if you control any \"Argent\", you can draw a card.\n\n[LV2][LV3]\n(Once per Turn: Same Name) When this Spirit is exhausted by your effect, you can put a core from the Void to any of your Spirits. When you've done so, if you have six counters or more, you can refresh one of your \"Argent\".",
+  "text": "{{Mirage|Cost 2 ( (White Core))}}\nDuring Set (Opposing Turn)\nOnce per step, when the opposing Hand increases via an opposing effect, including being in Soul State, if you control any \"Argent\", you can draw a card.\n\n[LV2][LV3]\n(Once per Turn: Same Name) When this Spirit is exhausted by your effect, you can put a core from the Void to any of your Spirits. When you've done so, if you have six counters or more, you can refresh one of your \"Argent\".",
   "image": "BS75-029.png",
   "block": "75",
   "saga": 16,
@@ -21509,7 +21509,7 @@
   "families": [
    "Thunderive"
   ],
-  "text": "{{Mirage|Cost 2()}}\nDuring Set\nAll your \"Contractor Indra\" Grandwalker Nexuses can't be destroyed by opposing effects. Also, when cores on your \"Contractor Indra\" are sent to the Void, you can summon this Mirage.\n\n[LV1][LV2][LV3] (Your Attack Step)\n(Once per Turn: Same Name) When your \"Thunderive\" family Spirit attacks, you can +1 core to one of your \"Contractor Indra\" Grandwalker Nexuses.",
+  "text": "{{Mirage|Cost 2( (Yellow Core))}}\nDuring Set\nAll your \"Contractor Indra\" Grandwalker Nexuses can't be destroyed by opposing effects. Also, when cores on your \"Contractor Indra\" are sent to the Void, you can summon this Mirage.\n\n[LV1][LV2][LV3] (Your Attack Step)\n(Once per Turn: Same Name) When your \"Thunderive\" family Spirit attacks, you can +1 core to one of your \"Contractor Indra\" Grandwalker Nexuses.",
   "image": "BS75-042.png",
   "block": "75",
   "saga": 16,
@@ -22464,7 +22464,7 @@
    "Beast Head",
    "Soldier"
   ],
-  "text": "{{Mirage|Cost 4 ()}}\nDuring Set (When Set)\nDuring this turn, while your \"Soldier\" family Spirit is attacking, the opponent can't use cards from Hand during Flash Timing.\n\n[LV1][LV2]\nCards can't be discarded from either player's deck, and neither player's Life can be reduced by effects.",
+  "text": "{{Mirage|Cost 4 ( (Blue Core) (Blue Core))}}\nDuring Set (When Set)\nDuring this turn, while your \"Soldier\" family Spirit is attacking, the opponent can't use cards from Hand during Flash Timing.\n\n[LV1][LV2]\nCards can't be discarded from either player's deck, and neither player's Life can be reduced by effects.",
   "image": "BS75-052.png",
   "block": "75",
   "saga": 16,
@@ -22509,7 +22509,7 @@
    "Creator",
    "Soldier"
   ],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (When Set)\nDuring this turn, unless the opponent sends a core from their Reserve to the Trash, they can't attack/block.\n\n[LV1][LV2] (When Summoned)\n(Once per Turn: Same name) You can reveal three cards from your decktop. Among them, add a \"Khaos\", and a Blue \"Primordial\" family card, besides any \"Michelangelo\", to your Hand. Discard any remaining cards.",
+  "text": "{{Mirage|Cost 3 ( (Blue Core) (Blue Core))}}\nDuring Set (When Set)\nDuring this turn, unless the opponent sends a core from their Reserve to the Trash, they can't attack/block.\n\n[LV1][LV2] (When Summoned)\n(Once per Turn: Same name) You can reveal three cards from your decktop. Among them, add a \"Khaos\", and a Blue \"Primordial\" family card, besides any \"Michelangelo\", to your Hand. Discard any remaining cards.",
   "image": "BS75-053.png",
   "block": "75",
   "saga": 16,
@@ -22696,7 +22696,7 @@
    "Beast Head",
    "Soldier"
   ],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (When Set)\nDuring this turn, unless the opponent sends a core from their Reserve to the Trash, they can't attack/block.\n\n[LV1][LV2][LV3]\nWhen the opponent would increase cores from the Void via their effects, instead of increasing, send a core from the opposing Field to the Void.\n\n[LV2][LV3] (When Attacks)\nYou can destroy an opposing Spirit with the lowest cost.",
+  "text": "{{Mirage|Cost 3 ( (Blue Core) (Blue Core))}}\nDuring Set (When Set)\nDuring this turn, unless the opponent sends a core from their Reserve to the Trash, they can't attack/block.\n\n[LV1][LV2][LV3]\nWhen the opponent would increase cores from the Void via their effects, instead of increasing, send a core from the opposing Field to the Void.\n\n[LV2][LV3] (When Attacks)\nYou can destroy an opposing Spirit with the lowest cost.",
   "image": "BS75-056.png",
   "block": "75",
   "saga": 16,
@@ -22761,7 +22761,7 @@
    "Beast Head",
    "Soldier"
   ],
-  "text": "{{Mirage|Cost 4 ()}}\nDuring Set (When Set)\nYou can destroy opposing Red/Purple/White/Yellow Spirits or Ultimates, one of each. This effect can't be prevented by opposing originally Cost 3 or less effects.\n\n[LV2][LV3] (When Attacks/Blocks)\nOnce per turn, by exhausting one of your Nexuses/Grandwalker Nexuses, refresh this Spirit.",
+  "text": "{{Mirage|Cost 4 ( (Blue Core) (Blue Core))}}\nDuring Set (When Set)\nYou can destroy opposing Red/Purple/White/Yellow Spirits or Ultimates, one of each. This effect can't be prevented by opposing originally Cost 3 or less effects.\n\n[LV2][LV3] (When Attacks/Blocks)\nOnce per turn, by exhausting one of your Nexuses/Grandwalker Nexuses, refresh this Spirit.",
   "image": "BS75-057.png",
   "block": "75",
   "saga": 16,
@@ -22809,7 +22809,7 @@
    "Fighting Spirit",
    "Soldier"
   ],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (When Set)\nYou can summon/deploy/set a Blue \"Soldier\" family Mirage card from your Trash.\n\n[LV1][LV2][LV3] (When Summoned)\nYou can put two cores from the Void to any of your Blue Nexuses.\n\n[LV2][LV3] (When Attacks)\nYour counter +1, and you can activate the (When Set) effect written on this Spirit.",
+  "text": "{{Mirage|Cost 3 ( (Blue Core) (Blue Core))}}\nDuring Set (When Set)\nYou can summon/deploy/set a Blue \"Soldier\" family Mirage card from your Trash.\n\n[LV1][LV2][LV3] (When Summoned)\nYou can put two cores from the Void to any of your Blue Nexuses.\n\n[LV2][LV3] (When Attacks)\nYour counter +1, and you can activate the (When Set) effect written on this Spirit.",
   "image": "BS75-058.png",
   "block": "75",
   "saga": 16,
@@ -22875,7 +22875,7 @@
    "Fighting Spirit",
    "Soldier"
   ],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (When Set)\nYou can send three cores from any opposing Grandwalker Nexuses to the Void.\n\n[LV1][LV2] (When Attacks)\nDuring this turn, the opponent can't end the Attack Step via effects. Also, once per turn, you can refresh a Spirit you control.\n\n[LV2] (When Attacks)\nFor each Nexus with Mirage effects you control, you can send three cores from one opposing Spirit to the Reserve.",
+  "text": "{{Mirage|Cost 3 ( (Blue Core) (Blue Core))}}\nDuring Set (When Set)\nYou can send three cores from any opposing Grandwalker Nexuses to the Void.\n\n[LV1][LV2] (When Attacks)\nDuring this turn, the opponent can't end the Attack Step via effects. Also, once per turn, you can refresh a Spirit you control.\n\n[LV2] (When Attacks)\nFor each Nexus with Mirage effects you control, you can send three cores from one opposing Spirit to the Reserve.",
   "image": "BS75-059.png",
   "block": "75",
   "saga": 16,
@@ -23556,7 +23556,7 @@
    "Primordial",
    "Soldier"
   ],
-  "text": "When this card is sent to the Trash from deck by the effect of your \"Contractor Khaos\", you can add it to the Hand.\n\n{{Mirage|Cost 3 ()}}\nDuring Set (When Set)\nYou can destroy an opposing Spirit/Ultimate with a cost equal or inferior to your number of counters.\n\n[LV1]\nOnce per turn, when your Mirage is set, either put a core from the Void to this Nexus, or +2 cores to one of your \"Contractor Khaos\" Grandwalker Nexuses.",
+  "text": "When this card is sent to the Trash from deck by the effect of your \"Contractor Khaos\", you can add it to the Hand.\n\n{{Mirage|Cost 3 ( (Blue Core) (Blue Core))}}\nDuring Set (When Set)\nYou can destroy an opposing Spirit/Ultimate with a cost equal or inferior to your number of counters.\n\n[LV1]\nOnce per turn, when your Mirage is set, either put a core from the Void to this Nexus, or +2 cores to one of your \"Contractor Khaos\" Grandwalker Nexuses.",
   "image": "BS75-070.png",
   "block": "75",
   "saga": 16,
@@ -23596,7 +23596,7 @@
    "Primordial",
    "Soldier"
   ],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (When Set)\nPut a core from the Void to your Nexus, or +1 core to one of your \"Contractor Khaos\" Grandwalker Nexuses.\n\n[LV1] Flash - (Either Attack Step)\nOnce per turn, by sending a core from any of your \"Contractor Khaos\" Grandwalker Nexus to the Void, draw two cards. Then, discard two cards from your Hand.",
+  "text": "{{Mirage|Cost 3 ( (Blue Core))}}\nDuring Set (When Set)\nPut a core from the Void to your Nexus, or +1 core to one of your \"Contractor Khaos\" Grandwalker Nexuses.\n\n[LV1] Flash - (Either Attack Step)\nOnce per turn, by sending a core from any of your \"Contractor Khaos\" Grandwalker Nexus to the Void, draw two cards. Then, discard two cards from your Hand.",
   "image": "BS75-071.png",
   "block": "75",
   "saga": 16,
@@ -23637,7 +23637,7 @@
    "Primordial",
    "Soldier"
   ],
-  "text": "{{Mirage|Cost 3 ()}}\nDuring Set (When Set)\nTarget a card type. During this turn, the opponent can't activate Burst effects of the targeted card type.\n\n[LV1][LV2]\nWhile you control any \"Contractor Khaos\", all the cards in the opposing Trash are unaffected by opposing effects, and their effects can't be used.\n\n[LV2]\nAll your \"Contractor Khaos\" Grandwalker Nexuses can't be destroyed, nor have their cores moved by opposing effects.",
+  "text": "{{Mirage|Cost 3 ( (Blue Core))}}\nDuring Set (When Set)\nTarget a card type. During this turn, the opponent can't activate Burst effects of the targeted card type.\n\n[LV1][LV2]\nWhile you control any \"Contractor Khaos\", all the cards in the opposing Trash are unaffected by opposing effects, and their effects can't be used.\n\n[LV2]\nAll your \"Contractor Khaos\" Grandwalker Nexuses can't be destroyed, nor have their cores moved by opposing effects.",
   "image": "BS75-072.png",
   "block": "75",
   "saga": 16,
@@ -24031,7 +24031,7 @@
   "families": [
    "Mounted Warrior"
   ],
-  "text": "When this card is revealed from the deck by your \"Argent\" effect, you can set it without paying the cost. Return your originally set Mirage to the Hand.\n\n{{Mirage|Cost 3 ()}}\nDuring Set (Either Attack Step)\n(Once per Turn: Same Name) When your \"Argent\" is exhausted by your effects, if you have five counters or more, you can send the (Soul Core) from your Trash to any \"Knight Contract\" family Spirit.\n\nFlash\nReturn an opposing Spirit/Ultimate/Nexus to the Hand.",
+  "text": "When this card is revealed from the deck by your \"Argent\" effect, you can set it without paying the cost. Return your originally set Mirage to the Hand.\n\n{{Mirage|Cost 3 ( (White Core) (White Core))}}\nDuring Set (Either Attack Step)\n(Once per Turn: Same Name) When your \"Argent\" is exhausted by your effects, if you have five counters or more, you can send the (Soul Core) from your Trash to any \"Knight Contract\" family Spirit.\n\nFlash\nReturn an opposing Spirit/Ultimate/Nexus to the Hand.",
   "image": "BS75-080.png",
   "block": "75",
   "saga": 16,
@@ -24273,7 +24273,7 @@
    "Primordial",
    "Soldier"
   ],
-  "text": "{{Mirage|Cost 2 ()}}\nDuring Set (When Set)\n(Once per Turn: Same Name) If you control any \"Contractor Khaos\", your counter +1. When you've done so, you can discard a card from your Hand, and when discarded, you can destroy an opposing Cost 4 or less Spirit/Ultimate.\n\nFlash\nIgnoring the cost of Braves, destroy opposing Cost 3 and 5 and 7 Spirits/Ultimates, one of each cost. After this effect resolves, you can set this card. Return your originally set Mirage to the Hand.",
+  "text": "{{Mirage|Cost 2 ( (Blue Core))}}\nDuring Set (When Set)\n(Once per Turn: Same Name) If you control any \"Contractor Khaos\", your counter +1. When you've done so, you can discard a card from your Hand, and when discarded, you can destroy an opposing Cost 4 or less Spirit/Ultimate.\n\nFlash\nIgnoring the cost of Braves, destroy opposing Cost 3 and 5 and 7 Spirits/Ultimates, one of each cost. After this effect resolves, you can set this card. Return your originally set Mirage to the Hand.",
   "image": "BS75-085.png",
   "block": "75",
   "saga": 16,
@@ -24553,7 +24553,7 @@
    "Astral Dragon",
    "Soldier"
   ],
-  "text": "If you have six counters or more, instead of returning this card from the Field/Mirage to the Deck, you can summon it, without paying the cost.\n\n{{Mirage|Cost 5 ()}}\nDuring Set (When Set)\nIf you control any \"Contractor Khaos\", target a Cost. During this turn, the opponent can't activate Hand/Field effects of the targeted cost.\n\n[LV2][LV3] (When Attacks)\nDestroy any number of opposing Spirits up to a total of Cost 8, and once per turn, this Spirit can refresh. Then, once per game, you can send any number of cores from your \"Contractor Khaos\" Grandwalker Nexuses to your Life until it is five.",
+  "text": "If you have six counters or more, instead of returning this card from the Field/Mirage to the Deck, you can summon it, without paying the cost.\n\n{{Mirage|Cost 5 ( (Blue Core) (Blue Core) (Blue Core))}}\nDuring Set (When Set)\nIf you control any \"Contractor Khaos\", target a Cost. During this turn, the opponent can't activate Hand/Field effects of the targeted cost.\n\n[LV2][LV3] (When Attacks)\nDestroy any number of opposing Spirits up to a total of Cost 8, and once per turn, this Spirit can refresh. Then, once per game, you can send any number of cores from your \"Contractor Khaos\" Grandwalker Nexuses to your Life until it is five.",
   "image": "BS75-AX03.png",
   "block": "75",
   "saga": 16,

@@ -343,7 +343,10 @@ const magBtnHTML = (id, uid) => `<button class="mag-btn" data-a="mag" data-v="${
 /* live state of a card on the Field (shown in the card detail opened from the magnifier) */
 function liveStatusHTML(inst) {
   const c = inst && CARDS[inst.id]; if (!c || !(isSpiritForm(c) || c.type === 'Nexus')) return '';
-  return `<div class="live-st">Now: Lv${lvNo(inst)} · ${inst.cores} core${inst.cores === 1 ? '' : 's'}${inst.soul ? ' + Soul' : ''}${isSpiritForm(c) ? ' · ' + bpOf(inst) + ' BP' : ''}${inst.heavy ? ' · heavy exhausted' : inst.exhausted ? ' · exhausted' : ''}</div>`;
+  /* 2026-11-08 owner review: the symbols the card has right now (printed + Brave + every active "extra symbol" effect) */
+  const own = G && (fieldList(G.p.player).includes(inst) ? G.p.player : fieldList(G.p.cpu).includes(inst) ? G.p.cpu : null);
+  const extra = own ? extraSymbolsOf(own, inst).length : 0, sy = (c.symbols || 0) + (inst.brave ? (CARDS[inst.brave.id].symbols || 0) : 0) + extra;
+  return `<div class="live-st">Now: Lv${lvNo(inst)} · ${inst.cores} core${inst.cores === 1 ? '' : 's'}${inst.soul ? ' + Soul' : ''}${isSpiritForm(c) ? ' · ' + bpOf(inst) + ' BP' : ''} · ${sy} symbol${sy === 1 ? '' : 's'}${extra ? ` (+${extra} from effects)` : ''}${inst.heavy ? ' · heavy exhausted' : inst.exhausted ? ' · exhausted' : ''}</div>`;
 }
 document.addEventListener('keydown', e => {
   const t = evT(e), tag = t.tagName; if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || e.ctrlKey || e.metaKey || e.altKey) return;

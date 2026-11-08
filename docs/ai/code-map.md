@@ -143,7 +143,7 @@ humanCan, legalityHTML, FX_KW_START, FX_LINE_STOP, TPL_NAMES, descText, glossTex
 ## apps/web/src/12-zones.js (110 lines, ~2.4k tokens) — ZONES, LOG, RULES COVERAGE
 openZoneModal, fieldFxRows, openFieldFx, openLogModal, showRules
 
-## apps/web/src/13-render.js (410 lines, ~9.9k tokens) — RENDERING
+## apps/web/src/13-render.js (413 lines, ~10k tokens) — RENDERING
 fitHand, nameHTML, isPC, applyLayout, _rz, colorVar, cardColors, isMulti, colorSty, symSlices, symCount, isUltimate, cardCls, rebMark, symBadgeHTML, HAND_TYPE_RANK, sortedHand, handCardHTML, gemsHTML, fieldCardHTML, rowHTML, burstAreaHTML, soulAreaHTML, PILL_FULL, fieldAreaHTML, zoneBox, pv, zoneChip, trashBox, pileHTML, lifePlate, resPlate, STEP_WARN, stepTargets, stepWarn, stepClick, SLEEVE_TINTS, CORE_LOOKS, deckLook, coreVars, SLEEVE_IMG, CARD_BACK_URL, CARD_BACK_OK, loadCardBack, sleeveSrc, sleeveImgCss, applyLook, hintText, renderBoard, fitGems, render, CUE, fxCueReset, aeRibbon, aeStrip, fxCues, LOG_OPEN, updateLogDrawer, toggleFullscreen, toggleLog, magBtnHTML, liveStatusHTML, HIST_KEY, HISTORY, recordMatch, histHTML, lifeTxt, switchView, renderSettings, renderLobby
 
 ## apps/web/src/13a-deckbuilder.js (550 lines, ~13.4k tokens) — DECK BUILDER (v0.53.0 redesign; list performance from v0.52.1)

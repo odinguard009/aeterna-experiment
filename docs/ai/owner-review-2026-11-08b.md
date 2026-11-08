@@ -175,6 +175,18 @@ skill `web-design-guidelines` on the battle screen and fix what it finds, then t
 `bs-playwright-tester`, one subagent) and fix what it finds. List in the release notes what you changed and what you left (with the
 reason).
 
+## 12. More life in the animations (owner, 2026-11-08 22:23)
+
+Make the battle feel alive, using Battle Spirits CrossOver gameplay footage (YouTube) as the mood reference: a summon gets an
+entrance (the card drops in with a flash of its colour and a short burst of light), a level-up pulses, an attack charges and the
+attacker dashes toward the target, a hit flashes and shakes the struck card or Life, a destroy breaks the card into shards, Life
+cores fly away one by one, Magic and Flash cards get a spotlight with a coloured backdrop, turn change and step change get a
+sweeping banner ("YOUR TURN", "ATTACK STEP"), Burst flips with a burst of light, and the board has quiet idle motion (a soft
+shimmer on glowing cards, drifting particles in the side colour). Keep every animation short (under ~700 ms except the turn banner),
+skippable by tapping, off when the system asks for reduced motion and under the existing animation setting (full / reduced / off),
+never blocking input longer than it plays, and never moving the layout (transforms and opacity only). Tests: the animation setting
+"off" leaves no running animations; a full CPU-vs-CPU match with animations on has no errors.
+
 ## Done means
 
 - Every item above is done or recorded as blocked with the reason; the 14 word gaps and the 461 empty brackets are repaired and the

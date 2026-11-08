@@ -2529,7 +2529,7 @@
   "families": [
    "Divine Attendant"
   ],
-  "text": "This card in Hand/Removed Zone is unaffected by opposing effects, and when your Life is reduced by the opponent, if you have two counters or more, you can use it without paying the cost.\n\n{{mirage|Cost 2 ()}}\nDuring Set (When Set)\nYou can pay one cost to summon one of your \"Divine Attendant\" family Spirit cards that is in Hand/Removed Zone/Soul State/pre-advent condition.\n\nFlash\nReturn an opposing Spirit/Ultimate to the deckbottom. Including being in Soul State/pre-advent condition, if you control any \"Divine Attendant\" family Spirit, this effect can't be prevented by opposing effects.",
+  "text": "This card in Hand/Removed Zone is unaffected by opposing effects, and when your Life is reduced by the opponent, if you have two counters or more, you can use it without paying the cost.\n\n{{mirage|Cost 2 ( (Six-Color Core))}}\nDuring Set (When Set)\nYou can pay one cost to summon one of your \"Divine Attendant\" family Spirit cards that is in Hand/Removed Zone/Soul State/pre-advent condition.\n\nFlash\nReturn an opposing Spirit/Ultimate to the deckbottom. Including being in Soul State/pre-advent condition, if you control any \"Divine Attendant\" family Spirit, this effect can't be prevented by opposing effects.",
   "image": "BS67-CP08.png",
   "block": "P",
   "saga": 60,
@@ -6454,7 +6454,7 @@
    "Astral Soul",
    "Astral Dragon"
   ],
-  "text": "Flash- {{Accel|Cost 5 ()}}\nDestroy an opposing 10000 BP or less Spirit, or an opposing 15000 BP or less Ultimate. After this effect resolves, put this card face-up onto the Removed Zone.\n\nDuring Seal [LV3]\nThis Spirit gains an extra Red symbol.",
+  "text": "Flash- {{Accel|Cost 5 ( (Red Core) (Red Core) (Red Core))}}\nDestroy an opposing 10000 BP or less Spirit, or an opposing 15000 BP or less Ultimate. After this effect resolves, put this card face-up onto the Removed Zone.\n\nDuring Seal [LV3]\nThis Spirit gains an extra Red symbol.",
   "image": "EX13-01.png",
   "block": "P",
   "saga": 60,
@@ -6537,7 +6537,7 @@
    "Astral Soul",
    "Winged Beast"
   ],
-  "text": "Flash- {{Accel|Cost 4 ()}}\nExhaust an opposing Spirit/Ultimate. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2] (When Summoned)\nPut a core from the Void to your Reserve.",
+  "text": "Flash- {{Accel|Cost 4 ( (Green Core) (Green Core))}}\nExhaust an opposing Spirit/Ultimate. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2] (When Summoned)\nPut a core from the Void to your Reserve.",
   "image": "EX13-03.png",
   "block": "P",
   "saga": 60,
@@ -6650,7 +6650,7 @@
    "Astral Soul",
    "Divine Spirit"
   ],
-  "text": "Flash {{Accel|Cost 7 ()}}\nDuring this turn, every opposing Spirit/Ultimate can't attack/block. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV2][LV3] Holy Life (When Attacks)\nWhen this Spirit's attack reduces the opposing Life, put a core from the Void to your Life.",
+  "text": "Flash {{Accel|Cost 7 ( (Yellow Core) (Yellow Core))}}\nDuring this turn, every opposing Spirit/Ultimate can't attack/block. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV2][LV3] Holy Life (When Attacks)\nWhen this Spirit's attack reduces the opposing Life, put a core from the Void to your Life.",
   "image": "EX13-05.png",
   "block": "P",
   "saga": 60,
@@ -6710,7 +6710,7 @@
    "Astral Soul",
    "Fighting Spirit"
   ],
-  "text": "The symbol of this card in your Removed Zone is also treated as a symbol on the Field.\n\nFlash- {{Accel|Cost 5 ()}}\nDestroy up to three opposing Cost 3 or less Spirit/Ultimates. For each Spirit/Ultimate destroyed by this effect, discard three cards from the opposing decktop. After this effect resolves, put this card face-up onto the Removed Zone.",
+  "text": "The symbol of this card in your Removed Zone is also treated as a symbol on the Field.\n\nFlash- {{Accel|Cost 5 ( (Blue Core) (Blue Core) (Blue Core))}}\nDestroy up to three opposing Cost 3 or less Spirit/Ultimates. For each Spirit/Ultimate destroyed by this effect, discard three cards from the opposing decktop. After this effect resolves, put this card face-up onto the Removed Zone.",
   "image": "EX13-06.png",
   "block": "P",
   "saga": 60,
@@ -25811,7 +25811,7 @@
    "Avatar",
    "Diva"
   ],
-  "text": "This card/Nexus's reduction symbols are also treated as Red/Purple/Green/White/Blue, and its (When Deployed) effect is unaffected by opposing effects.\n\n[LV1] Rebirth5\nWhen your \"Magoichi\"/\"Agrs\"/\"Kirika\"-named Spirit attacks, or when this Nexus would leave the Field due to an opposing effect, you can flip this Nexus, putting your onto it.\n\n[LV1] (When Deployed)\nYou can reveal four cards from your decktop. Among them, you can summon/deploy a \"Magoichi\"/\"Agrs\"/\"Kirika\"-named card without paying the cost. Return any remaining card(s) to the deckbottom. However, any (When Summoned/Deployed) effects of the Spirit/Nexus can't activate.\n\n[LV1] (Your Main Step)\nBy paying two costs, activate this Nexus's (When Deployed) effect. This effect can only be used once per turn.",
+  "text": "This card/Nexus's reduction symbols are also treated as Red/Purple/Green/White/Blue, and its (When Deployed) effect is unaffected by opposing effects.\n\n[LV1] Rebirth5\nWhen your \"Magoichi\"/\"Agrs\"/\"Kirika\"-named Spirit attacks, or when this Nexus would leave the Field due to an opposing effect, you can flip this Nexus, putting your (Soul Core) onto it.\n\n[LV1] (When Deployed)\nYou can reveal four cards from your decktop. Among them, you can summon/deploy a \"Magoichi\"/\"Agrs\"/\"Kirika\"-named card without paying the cost. Return any remaining card(s) to the deckbottom. However, any (When Summoned/Deployed) effects of the Spirit/Nexus can't activate.\n\n[LV1] (Your Main Step)\nBy paying two costs, activate this Nexus's (When Deployed) effect. This effect can only be used once per turn.",
   "image": "PB09-004.png",
   "block": "P",
   "saga": 60,
@@ -42377,7 +42377,7 @@
   "families": [
    "Terra Dragon"
   ],
-  "text": "Main - {{Accel|Cost 4 ()}}\nDuring this turn, the cost of all your \"Wurm\"-named Spirit card in your Hand is the same as your life. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV2][LV3]\nWhile you control any other \"Terra Dragon\"/\"Astral Dragon\" family Spirit, this Spirit gains +5000 BP.",
+  "text": "Main - {{Accel|Cost 4 ( (Red Core) (Red Core) (Red Core))}}\nDuring this turn, the cost of all your \"Wurm\"-named Spirit card in your Hand is the same as your life. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV2][LV3]\nWhile you control any other \"Terra Dragon\"/\"Astral Dragon\" family Spirit, this Spirit gains +5000 BP.",
   "image": "SD01-003.png",
   "block": "P",
   "saga": 60,
@@ -44446,7 +44446,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "{{Mirage|Cost 4 ()}}\nDuring Set (Your End Step)\nIf you control three or more Blue-only Spirits, return a Blue-only Magic card from your Trash to the Hand.\n\nMain\nDraw three cards, then discard two cards from your Hand.",
+  "text": "{{Mirage|Cost 4 ( (Blue Core) (Blue Core) (Blue Core))}}\nDuring Set (Your End Step)\nIf you control three or more Blue-only Spirits, return a Blue-only Magic card from your Trash to the Hand.\n\nMain\nDraw three cards, then discard two cards from your Hand.",
   "image": "SD02-017.png",
   "block": "P",
   "saga": 60,
@@ -49345,7 +49345,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "{{mirage|Cost 4 ()}}\nDuring Set (Your Turn)\nAll Nexuses can't activate their LV1 effects.\n\nMain\nDraw a card. Then, reveal four cards from your decktop. Among them, add a card with Mirage effect, besides any exactly-named \"Magical Draw\", to the Hand. Return any remaining cards to the deckbottom.",
+  "text": "{{mirage|Cost 4 ( (Yellow Core) (Yellow Core) (Green Core))}}\nDuring Set (Your Turn)\nAll Nexuses can't activate their LV1 effects.\n\nMain\nDraw a card. Then, reveal four cards from your decktop. Among them, add a card with Mirage effect, besides any exactly-named \"Magical Draw\", to the Hand. Return any remaining cards to the deckbottom.",
   "image": "SD15-008.png",
   "block": "P",
   "saga": 60,
@@ -53397,7 +53397,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "{{mirage|Cost 3 ()}}\nDuring Set\nWhen your Cost 4/6/8 \"Astroblazer\"/\"Blade Insect\" family Spirit is summoned from the Hand, you can reveal two cards from your decktop. Among them, you can summon/deploy a \"Blade Insect\" family card, treating as all its  reduction symbols fulfilled. Return any remaining cards to the deckbottom.\n\nMain\nBy discarding all cards from your Hand (at least one card), draw three cards. If you have a Green Mirage set, this effect draws +1 card.",
+  "text": "{{mirage|Cost 3 ( (Green Core))}}\nDuring Set\nWhen your Cost 4/6/8 \"Astroblazer\"/\"Blade Insect\" family Spirit is summoned from the Hand, you can reveal two cards from your decktop. Among them, you can summon/deploy a \"Blade Insect\" family card, treating as all its (Green Core) reduction symbols fulfilled. Return any remaining cards to the deckbottom.\n\nMain\nBy discarding all cards from your Hand (at least one card), draw three cards. If you have a Green Mirage set, this effect draws +1 card.",
   "image": "SD22-015.png",
   "block": "P",
   "saga": 60,
@@ -66128,7 +66128,7 @@
   "families": [
    "Machine Beast"
   ],
-  "text": "Flash- {{Accel|Cost 4 ()}}\nReturn an opposing 7000 BP or less Spirit to the deckbottom. When any Spirit is returned to the deckbottom by this effect, put a core from Void to any Red-only Grandwalker Nexus you control. After this effect resolves, put this card face-up on your Removed Zone.",
+  "text": "Flash- {{Accel|Cost 4 ( (White Core) (White Core) (God Core))}}\nReturn an opposing 7000 BP or less Spirit to the deckbottom. When any Spirit is returned to the deckbottom by this effect, put a core from Void to any Red-only Grandwalker Nexus you control. After this effect resolves, put this card face-up on your Removed Zone.",
   "image": "SD44-005.png",
   "block": "P",
   "saga": 60,
@@ -73362,7 +73362,7 @@
   "families": [
    "Primal"
   ],
-  "text": "[LV1][LV2] Rebirth3\nWhen either the opposing Life is reduced, or when this Nexus would leave the Field due to opposing effects, you can flip this Nexus, putting your onto it.\n\n[LV1][LV2] (Your Main Step)\nWhen you're summoning a \"Primal\" family Spirit card, this Nexus's symbol is also treated as Red/Purple/Green/White/Yellow/Blue.\n\n[LV2]\nWhile your originally Cost 4/5/6 \"Primal\" family Spirit is attacking, the opponent can't activate Burst effects.",
+  "text": "[LV1][LV2] Rebirth3\nWhen either the opposing Life is reduced, or when this Nexus would leave the Field due to opposing effects, you can flip this Nexus, putting your (Soul Core) onto it.\n\n[LV1][LV2] (Your Main Step)\nWhen you're summoning a \"Primal\" family Spirit card, this Nexus's symbol is also treated as Red/Purple/Green/White/Yellow/Blue.\n\n[LV2]\nWhile your originally Cost 4/5/6 \"Primal\" family Spirit is attacking, the opponent can't activate Burst effects.",
   "image": "SD55-011.png",
   "block": "P",
   "saga": 60,
@@ -73506,7 +73506,7 @@
    "Avatar",
    "Chrownos"
   ],
-  "text": "This card's reduction symbols are also treated as Purple/Green/White/Yellow/Blue.\n\n[LV1][LV2][LV3] (When Attacks)\nDraw a card. Also, the opponent can't activate Burst effects.\n\n[LV2][LV3] Rebirth5\nWhen either the opposing Life is decreased or this Spirit would leave the field due to the opponent, you can flip this Spirit, putting your onto it.",
+  "text": "This card's reduction symbols are also treated as Purple/Green/White/Yellow/Blue.\n\n[LV1][LV2][LV3] (When Attacks)\nDraw a card. Also, the opponent can't activate Burst effects.\n\n[LV2][LV3] Rebirth5\nWhen either the opposing Life is decreased or this Spirit would leave the field due to the opponent, you can flip this Spirit, putting your (Soul Core) onto it.",
   "image": "SD55-TX01.png",
   "block": "P",
   "saga": 60,
@@ -74710,7 +74710,7 @@
   "families": [
    "Primal"
   ],
-  "text": "[LV1] Rebirth3\nWhen your Spirit with two colors or more attacks, or this Nexus would leave the Field by an opposing effect, you can flip this Nexus, putting your onto it.\n\n[LV1]\nWhen you're summoning a \"God-Sechs\"/\"Six Heaven\"-named card, this Nexus's symbols are also treated as Red/Purple/Green/White/Yellow/Blue.\n\n[LV1] (Your Attack Step)\nEvery \"God-Sechs\"-named Spirit you control is treated as being on its highest level.",
+  "text": "[LV1] Rebirth3\nWhen your Spirit with two colors or more attacks, or this Nexus would leave the Field by an opposing effect, you can flip this Nexus, putting your (Soul Core) onto it.\n\n[LV1]\nWhen you're summoning a \"God-Sechs\"/\"Six Heaven\"-named card, this Nexus's symbols are also treated as Red/Purple/Green/White/Yellow/Blue.\n\n[LV1] (Your Attack Step)\nEvery \"God-Sechs\"-named Spirit you control is treated as being on its highest level.",
   "image": "SD57-006(A).png",
   "block": "P",
   "saga": 60,
@@ -79646,7 +79646,7 @@
    "Evil God",
    "Death Dragon"
   ],
-  "text": "{{sumcon|You have one or more counters}}\n\n{{Mirage|Cost 2 ()}}\nDuring Set Flash - (Your Turn)\nBy discarding this Mirage, your counter +1. When you do, send a core from any opposing Spirit to the Reserve.\n\n[LV3][LV4] (When Summoned)\nYour counter +1, and draw a card.",
+  "text": "{{sumcon|You have one or more counters}}\n\n{{Mirage|Cost 2 ( (Gold Core))}}\nDuring Set Flash - (Your Turn)\nBy discarding this Mirage, your counter +1. When you do, send a core from any opposing Spirit to the Reserve.\n\n[LV3][LV4] (When Summoned)\nYour counter +1, and draw a card.",
   "image": "SD65-002.png",
   "block": "P",
   "saga": 60,
@@ -81174,7 +81174,7 @@
   "families": [
    "Incarnate"
   ],
-  "text": "{{Mirage|Cost 2 ()}}\nDuring Set (Your Turn)\nWhile you have six counters or more, if the total cost of the cards sent to the Trash by your Ultimate Trigger is 5 or more, you can return an \"Incarnate\" family card from your Trash to the Hand.\n\n[LV1]\nWhen your \"Incarnate\" family Ultimate is summoned/Contract Advents, your counter +1. Also, (Once per Turn: Same Name) draw a card.",
+  "text": "{{Mirage|Cost 2 ( (Gold Core))}}\nDuring Set (Your Turn)\nWhile you have six counters or more, if the total cost of the cards sent to the Trash by your Ultimate Trigger is 5 or more, you can return an \"Incarnate\" family card from your Trash to the Hand.\n\n[LV1]\nWhen your \"Incarnate\" family Ultimate is summoned/Contract Advents, your counter +1. Also, (Once per Turn: Same Name) draw a card.",
   "image": "SD67-007.png",
   "block": "P",
   "saga": 60,

@@ -9063,7 +9063,7 @@
   "families": [
    "Terra Dragon"
   ],
-  "text": "Flash - {{Accel|Cost 4 ()}}\nDuring this turn, give all your Spirits +5000 BP. After this effect resolves, put this card face-up onto the Removed Zone.",
+  "text": "Flash - {{Accel|Cost 4 ( (Red Core) (Red Core))}}\nDuring this turn, give all your Spirits +5000 BP. After this effect resolves, put this card face-up onto the Removed Zone.",
   "image": "BS37-004.jpg",
   "block": "37",
   "saga": 7,
@@ -9124,7 +9124,7 @@
    "Emperor Beast",
    "Machine Beast"
   ],
-  "text": "Flash- {{Accel|Cost 5 ()}}\nBy destroying an opposing 6000 BP or less Spirit, draw a card. After this effect resolves, put this card face-up on the Removed Zone.\n\n[LV1][LV2][LV3] (When Summoned)\nDestroy an opposing Nexus.",
+  "text": "Flash- {{Accel|Cost 5 ( (Red Core) (Red Core) (White Core) (White Core))}}\nBy destroying an opposing 6000 BP or less Spirit, draw a card. After this effect resolves, put this card face-up on the Removed Zone.\n\n[LV1][LV2][LV3] (When Summoned)\nDestroy an opposing Nexus.",
   "image": "BS37-005.jpg",
   "block": "37",
   "saga": 7,
@@ -9399,7 +9399,7 @@
    "Emperor Beast",
    "Machine Beast"
   ],
-  "text": "Flash- {{Accel|Cost 4 ()}}\nYou can destroy an opposing 5000 BP or less Spirit. When you've done so, refresh a \"God-King\"/\"Ten Crown\" family Spirit you control. After this effect resolves, put this card face-up onto the Removed Zone.\n\nWhen Braved [LV2] (When Attacks/Blocks)\nBy destroying an opposing 10000 BP or less Spirit, once per turn, refresh this Spirit.",
+  "text": "Flash- {{Accel|Cost 4 ( (Red Core) (Red Core) (White Core))}}\nYou can destroy an opposing 5000 BP or less Spirit. When you've done so, refresh a \"God-King\"/\"Ten Crown\" family Spirit you control. After this effect resolves, put this card face-up onto the Removed Zone.\n\nWhen Braved [LV2] (When Attacks/Blocks)\nBy destroying an opposing 10000 BP or less Spirit, once per turn, refresh this Spirit.",
   "image": "BS37-010.jpg",
   "block": "37",
   "saga": 7,
@@ -9489,7 +9489,7 @@
    "Ten Crown",
    "Ancient Dragon"
   ],
-  "text": "Main - {{Accel|Cost 4()}}\nDraw two cards. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2] (When Summoned)\nYou can summon any number of Spirit cards with Accel from your Removed Zone , without paying the cost.\n\n[LV2] (When Attacks)\nDestroy an opposing 15000 BP or less Spirit.",
+  "text": "Main - {{Accel|Cost 4( (Red Core) (Red Core))}}\nDraw two cards. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2] (When Summoned)\nYou can summon any number of Spirit cards with Accel from your Removed Zone , without paying the cost.\n\n[LV2] (When Attacks)\nDestroy an opposing 15000 BP or less Spirit.",
   "image": "BS37-012.jpg",
   "block": "37",
   "saga": 7,
@@ -9542,7 +9542,7 @@
   "families": [
    "Death Dragon"
   ],
-  "text": "Flash- {{Accel|Cost 4 ()}}\nSend two cores from an opposing Spirit to the Reserve. After this effect resolves, put this card face-up on the Removed Zone.",
+  "text": "Flash- {{Accel|Cost 4 ( (Purple Core) (Purple Core))}}\nSend two cores from an opposing Spirit to the Reserve. After this effect resolves, put this card face-up on the Removed Zone.",
   "image": "BS37-013.jpg",
   "block": "37",
   "saga": 7,
@@ -9634,7 +9634,7 @@
   "families": [
    "Nightling"
   ],
-  "text": "Flash- {{Accel|Cost 3 () }}\nDraw a card. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2] (When Summoned)\nFor each Spirit card with Accel in your Removed Zone, draw a card.",
+  "text": "Flash- {{Accel|Cost 3 ( (Purple Core) (Purple Core)) }}\nDraw a card. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2] (When Summoned)\nFor each Spirit card with Accel in your Removed Zone, draw a card.",
   "image": "BS37-015.jpg",
   "block": "37",
   "saga": 7,
@@ -9721,7 +9721,7 @@
    "Ten Crown",
    "Death Dragon"
   ],
-  "text": "Flash- {{Accel|Cost 5 ()}}\nSummon a \"Death Dragon\" family Spirit card from your Trash, without paying the cost. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2][LV3] (When Summoned)\nSend a core from any opposing Spirit to the Reserve.",
+  "text": "Flash- {{Accel|Cost 5 ( (Purple Core) (Purple Core) (Purple Core))}}\nSummon a \"Death Dragon\" family Spirit card from your Trash, without paying the cost. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2][LV3] (When Summoned)\nSend a core from any opposing Spirit to the Reserve.",
   "image": "BS37-017.jpg",
   "block": "37",
   "saga": 7,
@@ -9866,7 +9866,7 @@
   "families": [
    "Death Dragon"
   ],
-  "text": "Flash- {{Accel|Cost 3 ()}}\nThe opponent destroys a Spirit they control. Then, you destroy a Spirit you control. After this effect resolves, put this card face-up on the Removed Zone.\n\n[LV1][LV2] (When Summoned)\nFor each Spirit card with Accel in your Removed Zone, send a core from any opposing Spirits to the Reserve.",
+  "text": "Flash- {{Accel|Cost 3 ( (Purple Core) (Purple Core))}}\nThe opponent destroys a Spirit they control. Then, you destroy a Spirit you control. After this effect resolves, put this card face-up on the Removed Zone.\n\n[LV1][LV2] (When Summoned)\nFor each Spirit card with Accel in your Removed Zone, send a core from any opposing Spirits to the Reserve.",
   "image": "BS37-020.jpg",
   "block": "37",
   "saga": 7,
@@ -10000,7 +10000,7 @@
   "families": [
    "Ogre Wizard"
   ],
-  "text": "When summoning this card from your Removed Zone, you can discard up to three cards from your decktop. For each card discarded, this card's cost gets -1.\n\nFlash- {{Accel|Cost 6 ()}}\nDestroy all opposing Spirits/Ultimates with three cores or less on them. After this effect resolves, put this card face-up onto the Removed Zone.",
+  "text": "When summoning this card from your Removed Zone, you can discard up to three cards from your decktop. For each card discarded, this card's cost gets -1.\n\nFlash- {{Accel|Cost 6 ( (Purple Core) (Purple Core) (Purple Core))}}\nDestroy all opposing Spirits/Ultimates with three cores or less on them. After this effect resolves, put this card face-up onto the Removed Zone.",
   "image": "BS37-023.jpg",
   "block": "37",
   "saga": 7,
@@ -10124,7 +10124,7 @@
   "families": [
    "Winged Beast"
   ],
-  "text": "Flash - (Either Attack Step)\nYou can summon this Spirit card from your Removed Zone by paying the summon cost and putting cores on it from your Reserve.\n\nFlash- {{Accel|Cost 3 ()}}\nExhaust an opposing Spirit. After this effect resolves, put this card face-up onto the Removed Zone.",
+  "text": "Flash - (Either Attack Step)\nYou can summon this Spirit card from your Removed Zone by paying the summon cost and putting cores on it from your Reserve.\n\nFlash- {{Accel|Cost 3 ( (Green Core) (Green Core))}}\nExhaust an opposing Spirit. After this effect resolves, put this card face-up onto the Removed Zone.",
   "image": "BS37-026.jpg",
   "block": "37",
   "saga": 7,
@@ -10205,7 +10205,7 @@
   "families": [
    "Shellman"
   ],
-  "text": "Flash - (Either Attack Step)\nYou can summon this Spirit card from your Removed Zone by paying the summon cost and putting cores on it from your Reserve.\n\nFlash- {{Accel|Cost 2 ()}}\nDuring this turn, give one of your Spirits +5000 BP. After this effect resolves, put this card face-up onto the Removed Zone.",
+  "text": "Flash - (Either Attack Step)\nYou can summon this Spirit card from your Removed Zone by paying the summon cost and putting cores on it from your Reserve.\n\nFlash- {{Accel|Cost 2 ( (Green Core))}}\nDuring this turn, give one of your Spirits +5000 BP. After this effect resolves, put this card face-up onto the Removed Zone.",
   "image": "BS37-028.jpg",
   "block": "37",
   "saga": 7,
@@ -10245,7 +10245,7 @@
    "Ninja Gale",
    "Shellman"
   ],
-  "text": "Flash- {{Accel|Cost 3 ()}}\nDuring this turn, give one of your Spirits: \"(When Attacks) When only the opposing Spirit/Ultimate is destroyed by BP Comparison, send an opposing Life to the Trash.\" After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV2] (When Attacks/Blocks)\nYou can return this Spirit to the Hand. When you've done so, refresh one of your Spirits.",
+  "text": "Flash- {{Accel|Cost 3 ( (Green Core) (Green Core))}}\nDuring this turn, give one of your Spirits: \"(When Attacks) When only the opposing Spirit/Ultimate is destroyed by BP Comparison, send an opposing Life to the Trash.\" After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV2] (When Attacks/Blocks)\nYou can return this Spirit to the Hand. When you've done so, refresh one of your Spirits.",
   "image": "BS37-029.jpg",
   "block": "37",
   "saga": 7,
@@ -10433,7 +10433,7 @@
   "families": [
    "Shellman"
   ],
-  "text": "Flash- {{Accel|Cost 4 ()}}\nExhaust two opposing Spirits. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2] (When Summoned)\nPut three cores from the Void to any Spirits you control. Or, return three opposing exhausted Spirits to the Hand.\n\n[LV2] (When Attacks)\nOnce per turn, this Spirit refreshes.",
+  "text": "Flash- {{Accel|Cost 4 ( (Green Core) (Green Core))}}\nExhaust two opposing Spirits. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2] (When Summoned)\nPut three cores from the Void to any Spirits you control. Or, return three opposing exhausted Spirits to the Hand.\n\n[LV2] (When Attacks)\nOnce per turn, this Spirit refreshes.",
   "image": "BS37-033.jpg",
   "block": "37",
   "saga": 7,
@@ -10522,7 +10522,7 @@
    "Ten Crown",
    "Winged Beast"
   ],
-  "text": "Flash- {{Accel|Cost 5 ()}}\nExhaust three opposing Spirits. After this effect resolves, put this card face-up onto the Removed Zone.",
+  "text": "Flash- {{Accel|Cost 5 ( (Green Core) (Green Core) (Green Core))}}\nExhaust three opposing Spirits. After this effect resolves, put this card face-up onto the Removed Zone.",
   "image": "BS37-035.jpg",
   "block": "37",
   "saga": 7,
@@ -10576,7 +10576,7 @@
   "families": [
    "Machine Beast"
   ],
-  "text": "Flash- {{Accel|Cost 2 ()}}\nDuring this turn, give all your Spirits +3000 BP. After this effect resolves, put this card face-up onto the Removed Zone.",
+  "text": "Flash- {{Accel|Cost 2 ( (White Core) (Red Core))}}\nDuring this turn, give all your Spirits +3000 BP. After this effect resolves, put this card face-up onto the Removed Zone.",
   "image": "BS37-036.jpg",
   "block": "37",
   "saga": 7,
@@ -10710,7 +10710,7 @@
    "Ten Crown",
    "Android"
   ],
-  "text": "Main- {{Accel|Cost 4 ()}}\nReveal two cards from your decktop. Among them, summon an \"Android\" family Spirit/Ultimate card, without paying the cost. Return any remaining cards to the deckbottom in any order. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV2]\nThis Spirit is unaffected by opposing Magic effects.",
+  "text": "Main- {{Accel|Cost 4 ( (White Core) (White Core))}}\nReveal two cards from your decktop. Among them, summon an \"Android\" family Spirit/Ultimate card, without paying the cost. Return any remaining cards to the deckbottom in any order. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV2]\nThis Spirit is unaffected by opposing Magic effects.",
   "image": "BS37-039.jpg",
   "block": "37",
   "saga": 7,
@@ -10766,7 +10766,7 @@
   "families": [
    "Clever Machine"
   ],
-  "text": "Flash- {{Accel|Cost 4 ()}}\nWhen this battle ends, end the Attack Step. After this effect resolves, put this card face-up onto the Removed Zone.",
+  "text": "Flash- {{Accel|Cost 4 ( (White Core) (White Core))}}\nWhen this battle ends, end the Attack Step. After this effect resolves, put this card face-up onto the Removed Zone.",
   "image": "BS37-040.jpg",
   "block": "37",
   "saga": 7,
@@ -10828,7 +10828,7 @@
    "Ten Crown",
    "Android"
   ],
-  "text": "Flash- {{Accel|Cost 5 ()}}\nDuring this turn, your Life can't be reduced by the attacks of opposing Cost 4 or more Spirits/Ultimates. After this effect resolves, put this card face-up onto the Removed Zone.",
+  "text": "Flash- {{Accel|Cost 5 ( (White Core) (White Core) (Red Core))}}\nDuring this turn, your Life can't be reduced by the attacks of opposing Cost 4 or more Spirits/Ultimates. After this effect resolves, put this card face-up onto the Removed Zone.",
   "image": "BS37-041.jpg",
   "block": "37",
   "saga": 7,
@@ -11046,7 +11046,7 @@
    "Ten Crown",
    "Machine Beast"
   ],
-  "text": "Flash- {{Accel|Cost 5 ()}}\nReturn an opposing Spirit/Ultimate to the Hand. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2][LV3] (When Summoned)\nYou can reveal five cards from your decktop. Among them, add a Brave card and a \"God-King\" family Spirit card to the Hand. Discard any remaining cards.",
+  "text": "Flash- {{Accel|Cost 5 ( (White Core) (White Core) (White Core))}}\nReturn an opposing Spirit/Ultimate to the Hand. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2][LV3] (When Summoned)\nYou can reveal five cards from your decktop. Among them, add a Brave card and a \"God-King\" family Spirit card to the Hand. Discard any remaining cards.",
   "image": "BS37-044.jpg",
   "block": "37",
   "saga": 7,
@@ -11291,7 +11291,7 @@
    "Drifting Spirit",
    "Song Bird"
   ],
-  "text": "After Errata = When your Life would be reduced by an opposing effect, by discarding this card from the Removed Zone, your Life is not reduced.\n\nFlash - {{Accel|Cost 4 ()}}\nDuring this turn, an opposing Spirit/Ultimate's symbol is fixed at zero. After this effect resolves, put this card face-up onto the Removed Zone.",
+  "text": "After Errata = When your Life would be reduced by an opposing effect, by discarding this card from the Removed Zone, your Life is not reduced.\n\nFlash - {{Accel|Cost 4 ( (Yellow Core) (Yellow Core))}}\nDuring this turn, an opposing Spirit/Ultimate's symbol is fixed at zero. After this effect resolves, put this card face-up onto the Removed Zone.",
   "image": "BS37-049.jpg",
   "block": "37",
   "saga": 7,
@@ -11340,7 +11340,7 @@
    "Ten Crown",
    "Imaginary Beast"
   ],
-  "text": "Flash- {{Accel|Cost 3 ()}}\nWhen resolving the battle, destroy the Spirit/Ultimate with the higher BP, instead of the Spirit/Ultimate with the lower BP. When they're equal, destroy both players' Spirits/Ultimates. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV2][LV3] (When Attacks/Blocks)\nDuring this turn, give an opposing Spirit -5000 BP. Destroy the Spirit that is brought to 0 BP by this effect.",
+  "text": "Flash- {{Accel|Cost 3 ( (Yellow Core) (Yellow Core))}}\nWhen resolving the battle, destroy the Spirit/Ultimate with the higher BP, instead of the Spirit/Ultimate with the lower BP. When they're equal, destroy both players' Spirits/Ultimates. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV2][LV3] (When Attacks/Blocks)\nDuring this turn, give an opposing Spirit -5000 BP. Destroy the Spirit that is brought to 0 BP by this effect.",
   "image": "BS37-050.jpg",
   "block": "37",
   "saga": 7,
@@ -11540,7 +11540,7 @@
    "Ten Crown",
    "Imaginary Beast"
   ],
-  "text": "When your Life would be reduced by an opposing effect, by discarding this card from your Removed Zone, your Life isn't decreased.\n\nFlash- {{Accel|Cost 8 ()}}\nDuring this turn, give all your Yellow Spirits an extra Yellow symbol. After this effect resolves, put this card face-up on the Removed Zone.",
+  "text": "When your Life would be reduced by an opposing effect, by discarding this card from your Removed Zone, your Life isn't decreased.\n\nFlash- {{Accel|Cost 8 ( (Yellow Core) (Yellow Core) (Yellow Core) (Yellow Core))}}\nDuring this turn, give all your Yellow Spirits an extra Yellow symbol. After this effect resolves, put this card face-up on the Removed Zone.",
   "image": "BS37-055.jpg",
   "block": "37",
   "saga": 7,
@@ -11583,7 +11583,7 @@
   "families": [
    "Fairy"
   ],
-  "text": "Flash- {{Accel|Cost 4 ()}}\nDuring this turn, give an opposing Spirit -4000 BP. If that Spirit is brought to 0 BP by this effect, destroy it and draw a card. After this effect resolves, put this card face-up on the Removed Zone.\n\n[LV1][LV2][LV3] (When Summoned)\nYou can reveal five cards from your decktop. Among them, add a Brave card and a \"God-King\" family Spirit card to the Hand. Discard any remaining cards.",
+  "text": "Flash- {{Accel|Cost 4 ( (Yellow Core) (Yellow Core))}}\nDuring this turn, give an opposing Spirit -4000 BP. If that Spirit is brought to 0 BP by this effect, destroy it and draw a card. After this effect resolves, put this card face-up on the Removed Zone.\n\n[LV1][LV2][LV3] (When Summoned)\nYou can reveal five cards from your decktop. Among them, add a Brave card and a \"God-King\" family Spirit card to the Hand. Discard any remaining cards.",
   "image": "BS37-056.jpg",
   "block": "37",
   "saga": 7,
@@ -11708,7 +11708,7 @@
    "Ten Crown",
    "Imaginary Beast"
   ],
-  "text": "Flash- {{Accel|Cost 3 ()}}\nDuring this turn, when your \"Imaginary Beast\"/\"Fighting Spirit\" family Spirits are destroyed by the opponent, they can remain on the Field,  refreshed. After this effect resolves, put this card face-up on the Removed Zone.\n\nDuring Seal [LV2][LV3] (When Attacks)\nOnce per turn, by putting a core from the Void to your Life, this Spirit refreshes.",
+  "text": "Flash- {{Accel|Cost 3 ( (Yellow Core) (Blue Core))}}\nDuring this turn, when your \"Imaginary Beast\"/\"Fighting Spirit\" family Spirits are destroyed by the opponent, they can remain on the Field,  refreshed. After this effect resolves, put this card face-up on the Removed Zone.\n\nDuring Seal [LV2][LV3] (When Attacks)\nOnce per turn, by putting a core from the Void to your Life, this Spirit refreshes.",
   "image": "BS37-059.jpg",
   "block": "37",
   "saga": 7,
@@ -11747,7 +11747,7 @@
   "families": [
    "Fighting Spirit"
   ],
-  "text": "The symbol of this card on your Removed Zone is also treated as a symbol on the Field.\n\nMain- {{Accel|Cost 3 ()}}\nDraw two cards, then discard two cards from your Hand. After this effect resolves, put this card face-up on the Removed Zone.",
+  "text": "The symbol of this card on your Removed Zone is also treated as a symbol on the Field.\n\nMain- {{Accel|Cost 3 ( (Blue Core) (Blue Core))}}\nDraw two cards, then discard two cards from your Hand. After this effect resolves, put this card face-up on the Removed Zone.",
   "image": "BS37-060.jpg",
   "block": "37",
   "saga": 7,
@@ -11795,7 +11795,7 @@
   "families": [
    "Fighting Spirit"
   ],
-  "text": "The symbol of this card on your Removed Zone is also treated as a symbol on the field.\n\nFlash- {{Accel|Cost 3 ()}}\nDestroy an opposing Cost 4 or less Spirit. After this effect resolves, put this card face-up on the Removed Zone.",
+  "text": "The symbol of this card on your Removed Zone is also treated as a symbol on the field.\n\nFlash- {{Accel|Cost 3 ( (Blue Core) (Blue Core))}}\nDestroy an opposing Cost 4 or less Spirit. After this effect resolves, put this card face-up on the Removed Zone.",
   "image": null,
   "block": "37",
   "saga": 7,
@@ -11880,7 +11880,7 @@
    "Ten Crown",
    "Roaring Azure"
   ],
-  "text": "Main- {{Accel|Cost 4 ()}}\nDraw three cards. Then, discard two cards from your Hand. After this effect resolves, put this card face-up on the Removed Zone.",
+  "text": "Main- {{Accel|Cost 4 ( (Blue Core) (Blue Core) (Blue Core))}}\nDraw three cards. Then, discard two cards from your Hand. After this effect resolves, put this card face-up on the Removed Zone.",
   "image": "BS37-063.jpg",
   "block": "37",
   "saga": 7,
@@ -12163,7 +12163,7 @@
    "Fighting Spirit",
    "Beast Head"
   ],
-  "text": "Flash- {{Accel|Cost 5 ()}}\nDestroy an opposing Cost 5 or less Spirit. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2] (When Summoned)\nFor each Spirit card with Accel in your Removed Zone, destroy an opposing Cost 6 or less Spirit.",
+  "text": "Flash- {{Accel|Cost 5 ( (Blue Core) (Blue Core) (Yellow Core))}}\nDestroy an opposing Cost 5 or less Spirit. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2] (When Summoned)\nFor each Spirit card with Accel in your Removed Zone, destroy an opposing Cost 6 or less Spirit.",
   "image": "BS37-070.jpg",
   "block": "37",
   "saga": 7,
@@ -12488,7 +12488,7 @@
    "Accel Hero",
    "Ten Crown"
   ],
-  "text": "Main- {{Accel|Cost 3 ()}}\nYou can reveal three cards from your decktop. Add every card with Accel among them to the Hand. Return any remaining cards to the deckbottom in any order. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV2][LV3] (When Attacks)\nFor each differently-named \"AccelHero\"-named Spirit, draw a card.",
+  "text": "Main- {{Accel|Cost 3 ( (Red Core) (Red Core))}}\nYou can reveal three cards from your decktop. Add every card with Accel among them to the Hand. Return any remaining cards to the deckbottom in any order. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV2][LV3] (When Attacks)\nFor each differently-named \"AccelHero\"-named Spirit, draw a card.",
   "image": "BS37-CP01.jpg",
   "block": "37",
   "saga": 7,
@@ -12528,7 +12528,7 @@
    "Accel Hero",
    "Ten Crown"
   ],
-  "text": "Main- {{Accel|Cost 3 ()}}\nYou can reveal three cards from your decktop. Add every card with Accel among them to the Hand. Return any remaining cards to the deckbottom in any order. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2] (When Summoned)\nFor each differently-named \"Accel Hero\"-named Spirit, put a core from the Void to this Spirit.",
+  "text": "Main- {{Accel|Cost 3 ( (Green Core) (Green Core))}}\nYou can reveal three cards from your decktop. Add every card with Accel among them to the Hand. Return any remaining cards to the deckbottom in any order. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2] (When Summoned)\nFor each differently-named \"Accel Hero\"-named Spirit, put a core from the Void to this Spirit.",
   "image": "BS37-CP02.jpg",
   "block": "37",
   "saga": 7,
@@ -12572,7 +12572,7 @@
    "Accel Hero",
    "Ten Crown"
   ],
-  "text": "When your Life would be reduced by an opposing effect, by discarding this Spirit card from your Removed Zone, your Life won't be reduced.\n\nMain- {{Accel|Cost 3 ()}}\nYou can reveal three cards from your decktop. Add every card with Accel among them to the Hand. Return any remaining cards to the deckbottom in any order. After this effect resolves, put this card face-up onto the Removed Zone.",
+  "text": "When your Life would be reduced by an opposing effect, by discarding this Spirit card from your Removed Zone, your Life won't be reduced.\n\nMain- {{Accel|Cost 3 ( (Yellow Core) (Yellow Core))}}\nYou can reveal three cards from your decktop. Add every card with Accel among them to the Hand. Return any remaining cards to the deckbottom in any order. After this effect resolves, put this card face-up onto the Removed Zone.",
   "image": "BS37-CP03.jpg",
   "block": "37",
   "saga": 7,
@@ -12701,7 +12701,7 @@
    "Ten Crown",
    "Winged Beast"
   ],
-  "text": "During your Attack Step, when the opponent uses a Magic card, before that effect activates, you can use the following Accel of this card from your Hand.\n\n{{Accel|Cost 5 ()}}\nImmediately negate that Magic effect. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2] (When Summoned)\nExhaust two opposing Spirits/Ultimates.",
+  "text": "During your Attack Step, when the opponent uses a Magic card, before that effect activates, you can use the following Accel of this card from your Hand.\n\n{{Accel|Cost 5 ( (Green Core) (Green Core) (White Core) (White Core))}}\nImmediately negate that Magic effect. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2] (When Summoned)\nExhaust two opposing Spirits/Ultimates.",
   "image": "BS37-X03.jpg",
   "block": "37",
   "saga": 7,
@@ -12751,7 +12751,7 @@
    "Ten Crown",
    "Machine Beast"
   ],
-  "text": "Flash- {{Accel|Cost 6 ()}}\nReturn an opposing Spirit/Ultimate to the decktop or deckbottom. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV2][LV3] (Your Attack Step)\nWhen your \"God-King\"/\"Ten Crown\" family Spirit attacks, return an opposing Spirit to the decktop.",
+  "text": "Flash- {{Accel|Cost 6 ( (White Core) (White Core) (White Core))}}\nReturn an opposing Spirit/Ultimate to the decktop or deckbottom. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV2][LV3] (Your Attack Step)\nWhen your \"God-King\"/\"Ten Crown\" family Spirit attacks, return an opposing Spirit to the decktop.",
   "image": "BS37-X04.jpg",
   "block": "37",
   "saga": 7,
@@ -16708,7 +16708,7 @@
    "Ten Crown",
    "Imaginary Beast"
   ],
-  "text": "Flash- {{Accel|Cost 3 ()}}\nBy putting a Spirit card with Accel from your Hand face-up onto the Removed Zone, draw a card. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2] (When Summoned)\nReturn any number of Green/Yellow/Blue Spirit cards with Accel from your Removed Zone to your Hand.",
+  "text": "Flash- {{Accel|Cost 3 ( (Yellow Core) (Blue Core))}}\nBy putting a Spirit card with Accel from your Hand face-up onto the Removed Zone, draw a card. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2] (When Summoned)\nReturn any number of Green/Yellow/Blue Spirit cards with Accel from your Removed Zone to your Hand.",
   "image": "BS38-CP07.jpg",
   "block": "38",
   "saga": 7,
@@ -16833,7 +16833,7 @@
    "Astral Soul",
    "Astral Dragon"
   ],
-  "text": "Flash- {{Accel|Cost 5 ()}}\nDestroy an opposing 10000 BP or less Spirit, or an opposing 15000 BP or less Ultimate. After this effect resolves, put this card face-up onto the Removed Zone.\n\nDuring Seal [LV3]\nThis Spirit gains an extra Red symbol.",
+  "text": "Flash- {{Accel|Cost 5 ( (Red Core) (Red Core) (Red Core))}}\nDestroy an opposing 10000 BP or less Spirit, or an opposing 15000 BP or less Ultimate. After this effect resolves, put this card face-up onto the Removed Zone.\n\nDuring Seal [LV3]\nThis Spirit gains an extra Red symbol.",
   "image": "EX13-01.jpg",
   "block": "38",
   "saga": 7,
@@ -16875,7 +16875,7 @@
    "Astral Soul",
    "Emperor Beast"
   ],
-  "text": "Main- {{Accel|Cost 3 ()}}\nReturn a Red Spirit card from your Trash to the Hand. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2] (When Summoned)\nReturn a Spirit card/Brave card from your Trash to the Hand.",
+  "text": "Main- {{Accel|Cost 3 ( (Red Core))}}\nReturn a Red Spirit card from your Trash to the Hand. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2] (When Summoned)\nReturn a Spirit card/Brave card from your Trash to the Hand.",
   "image": "Yashium.jpg",
   "block": "38",
   "saga": 7,
@@ -17053,7 +17053,7 @@
    "Astral Soul",
    "Dark Snake"
   ],
-  "text": "Main- {{Accel|Cost 4 ()}}\nSummon a Purple \"Ten Crown\" family Spirit card, or a Purple \"Astral Soul\" family Brave card from your Trash, without paying the cost. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2] (When Summoned)\nFor each  \"Ten Crown\" family Spirit you control, send a core from any opposing Spirits/Ultimates to their Reserve.",
+  "text": "Main- {{Accel|Cost 4 ( (Purple Core) (Purple Core))}}\nSummon a Purple \"Ten Crown\" family Spirit card, or a Purple \"Astral Soul\" family Brave card from your Trash, without paying the cost. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2] (When Summoned)\nFor each  \"Ten Crown\" family Spirit you control, send a core from any opposing Spirits/Ultimates to their Reserve.",
   "image": "20 (2).jpg",
   "block": "38",
   "saga": 7,
@@ -17263,7 +17263,7 @@
    "Astral Soul",
    "Machine Beast"
   ],
-  "text": "While this Spirit card is in your Removed Zone, no more than four cards can be discarded from either player's deck each turn due to \"Deck Discarding effects\".\n\n Flash- {{Accel|Cost 2()}}\nDuring this turn, give all your \"Galaxian\"/\"Astral Soul\"/\"God-King\"/\"Ten Crown\" family Spirits +3000 BP. After this effect resolves, put this card face-up onto the Removed Zone.",
+  "text": "While this Spirit card is in your Removed Zone, no more than four cards can be discarded from either player's deck each turn due to \"Deck Discarding effects\".\n\n Flash- {{Accel|Cost 2( (White Core))}}\nDuring this turn, give all your \"Galaxian\"/\"Astral Soul\"/\"God-King\"/\"Ten Crown\" family Spirits +3000 BP. After this effect resolves, put this card face-up onto the Removed Zone.",
   "image": "Kigna-Swan Mk-II.png",
   "block": "38",
   "saga": 7,
@@ -17394,7 +17394,7 @@
    "Astral Soul",
    "Flying Fish"
   ],
-  "text": "Flash - {{Accel|Cost 2()}}\nReturn an opposing braved Brave to the Hand. After this effect resolves, put this card face-up onto the Removed Zone.",
+  "text": "Flash - {{Accel|Cost 2( (White Core))}}\nReturn an opposing braved Brave to the Hand. After this effect resolves, put this card face-up onto the Removed Zone.",
   "image": "The CrystalFish Crysteel.jpg",
   "block": "38",
   "saga": 7,
@@ -17604,7 +17604,7 @@
    "Astral Soul",
    "Beast Head"
   ],
-  "text": "Flash - {{Accel|Cost 4 ()}}\nReveal three cards from your decktop. You can summon all \"Imagine\" family Brave cards among them, without paying the cost. Discard any remaining cards. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV2] (Your Attack Step)\nAll your Brave Spirits are treated as being on their highest levels.",
+  "text": "Flash - {{Accel|Cost 4 ( (Blue Core) (Blue Core) (Green Core))}}\nReveal three cards from your decktop. You can summon all \"Imagine\" family Brave cards among them, without paying the cost. Discard any remaining cards. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV2] (Your Attack Step)\nAll your Brave Spirits are treated as being on their highest levels.",
   "image": "The BlackBeastKing Cepheus.jpg",
   "block": "38",
   "saga": 7,
@@ -18719,7 +18719,7 @@
    "Emperor Beast",
    "Machine Beast"
   ],
-  "text": "Flash- {{Accel|Cost 4 ()}}\nDestroy an opposing Spirit/Ultimate with two or more symbols, and draw a card. After this effect resolves, put this card face-up onto the Removed Zone. If you control any \"God-King\" family Spirit, without putting it onto the Removed Zone, you can summon it without paying the cost.\n\n[LV2][LV3] Flash - (Either Attack Step)\nBy discarding two cards from your Hand, destroy an opposing 15000 BP or less Spirit/Ultimate.",
+  "text": "Flash- {{Accel|Cost 4 ( (Red Core) (Red Core) (White Core))}}\nDestroy an opposing Spirit/Ultimate with two or more symbols, and draw a card. After this effect resolves, put this card face-up onto the Removed Zone. If you control any \"God-King\" family Spirit, without putting it onto the Removed Zone, you can summon it without paying the cost.\n\n[LV2][LV3] Flash - (Either Attack Step)\nBy discarding two cards from your Hand, destroy an opposing 15000 BP or less Spirit/Ultimate.",
   "image": "BS38-X01.jpg",
   "block": "38",
   "saga": 7,
@@ -20798,7 +20798,7 @@
   "families": [
    "Drifting Spirit"
   ],
-  "text": "Flash- {{Accel|Cost 3 ()}}\nDuring this turn, give an opposing Spirit -3000 BP. Destroy the Spirit whose BP was brought to 0 by this effect. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2][LV3] (Your Main Step)\nWhile  (Soul Core) is on this Spirit, when Spirits are summoned via your Mealtiply, put a core from the Void to the summoned Spirit.",
+  "text": "Flash- {{Accel|Cost 3 ( (Yellow Core) (Yellow Core))}}\nDuring this turn, give an opposing Spirit -3000 BP. Destroy the Spirit whose BP was brought to 0 by this effect. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2][LV3] (Your Main Step)\nWhile  (Soul Core) is on this Spirit, when Spirits are summoned via your Mealtiply, put a core from the Void to the summoned Spirit.",
   "image": "BS39-036.jpg",
   "block": "39",
   "saga": 7,
@@ -20921,7 +20921,7 @@
    "Ten Crown",
    "Imaginary Beast"
   ],
-  "text": "Flash - {{Accel|Cost 4 ()}}\nReturn a Spirit card from your Removed Zone to the Hand. When a Yellow Spirit card is returned by this effect, return an opposing Spirit to the Hand. After this effect resolves, put this card face-up on your Removed Zone.\n\nDuring Seal [LV2][LV3] (Your Attack Step)\nAfter your Accel effect resolves, during this turn, this Spirit gains an extra Yellow symbol.",
+  "text": "Flash - {{Accel|Cost 4 ( (Yellow Core) (Yellow Core) (Yellow Core))}}\nReturn a Spirit card from your Removed Zone to the Hand. When a Yellow Spirit card is returned by this effect, return an opposing Spirit to the Hand. After this effect resolves, put this card face-up on your Removed Zone.\n\nDuring Seal [LV2][LV3] (Your Attack Step)\nAfter your Accel effect resolves, during this turn, this Spirit gains an extra Yellow symbol.",
   "image": "BS39-039.jpg",
   "block": "39",
   "saga": 7,
@@ -22815,7 +22815,7 @@
    "Astral Soul",
    "Winged Beast"
   ],
-  "text": "Flash- {{Accel|Cost 4 ()}}\nExhaust an opposing Spirit/Ultimate. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2] (When Summoned)\nPut a core from the Void to your Reserve.",
+  "text": "Flash- {{Accel|Cost 4 ( (Green Core) (Green Core))}}\nExhaust an opposing Spirit/Ultimate. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2] (When Summoned)\nPut a core from the Void to your Reserve.",
   "image": "EX13-03.jpg",
   "block": "39",
   "saga": 7,
@@ -23383,7 +23383,7 @@
    "Astral Soul",
    "Fairy"
   ],
-  "text": "Trigger Counter\nWhen an opposing Ultimate Trigger hits, if this card is in the Hand, you can summon it before the \"When hits\" effect activates. Activate the following effect after the summon.\n\n█ If the hit card is a Yellow card, treat it as a Guard. When guarded, return a Yellow card from your Trash to the Hand.\n\nFlash- {{Accel|Cost 4 ()}}\nReturn a Yellow card from your Trash to the Hand. After this effect resolves, put this card onto the Removed Zone.",
+  "text": "Trigger Counter\nWhen an opposing Ultimate Trigger hits, if this card is in the Hand, you can summon it before the \"When hits\" effect activates. Activate the following effect after the summon.\n\n█ If the hit card is a Yellow card, treat it as a Guard. When guarded, return a Yellow card from your Trash to the Hand.\n\nFlash- {{Accel|Cost 4 ( (Yellow Core) (Yellow Core))}}\nReturn a Yellow card from your Trash to the Hand. After this effect resolves, put this card onto the Removed Zone.",
   "image": "The FairyPriest Andromeda.jpg",
   "block": "39",
   "saga": 7,
@@ -23432,7 +23432,7 @@
    "Astral Soul",
    "Divine Spirit"
   ],
-  "text": "Flash {{Accel|Cost 7 ()}}\nDuring this turn, every opposing Spirit/Ultimate can't attack/block. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV2][LV3] Holy Life (When Attacks)\nWhen this Spirit's attack reduces the opposing Life, put a core from the Void to your Life.",
+  "text": "Flash {{Accel|Cost 7 ( (Yellow Core) (Yellow Core))}}\nDuring this turn, every opposing Spirit/Ultimate can't attack/block. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV2][LV3] Holy Life (When Attacks)\nWhen this Spirit's attack reduces the opposing Life, put a core from the Void to your Life.",
   "image": "EX13-05.jpg",
   "block": "39",
   "saga": 7,
@@ -23585,7 +23585,7 @@
    "Astral Soul",
    "Fighting Spirit"
   ],
-  "text": "The symbol of this card in your Removed Zone is also treated as a symbol on the Field.\n\nFlash- {{Accel|Cost 5 ()}}\nDestroy up to three opposing Cost 3 or less Spirit/Ultimates. For each Spirit/Ultimate destroyed by this effect, discard three cards from the opposing decktop. After this effect resolves, put this card face-up onto the Removed Zone.",
+  "text": "The symbol of this card in your Removed Zone is also treated as a symbol on the Field.\n\nFlash- {{Accel|Cost 5 ( (Blue Core) (Blue Core) (Blue Core))}}\nDestroy up to three opposing Cost 3 or less Spirit/Ultimates. For each Spirit/Ultimate destroyed by this effect, discard three cards from the opposing decktop. After this effect resolves, put this card face-up onto the Removed Zone.",
   "image": null,
   "block": "39",
   "saga": 7,
@@ -24768,7 +24768,7 @@
   "families": [
    "Fairy"
   ],
-  "text": "Flash- {{Accel|Cost 8 ()}}\nDuring this turn, give every opposing Spirit/Ultimate -13000 BP. Spirits/Ultimates which had their BPs reduced to 0 by this effect are destroyed, and for each Spirit destroyed, draw a card. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV2] (Either Attack Step)\nYou can use Magic cards/Accel from your Hand without paying the cost.",
+  "text": "Flash- {{Accel|Cost 8 ( (Yellow Core) (Yellow Core) (Yellow Core) (Yellow Core))}}\nDuring this turn, give every opposing Spirit/Ultimate -13000 BP. Spirits/Ultimates which had their BPs reduced to 0 by this effect are destroyed, and for each Spirit destroyed, draw a card. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV2] (Either Attack Step)\nYou can use Magic cards/Accel from your Hand without paying the cost.",
   "image": "BS39-X05.jpg",
   "block": "39",
   "saga": 7,
@@ -24866,7 +24866,7 @@
    "Origin Dragon",
    "God-King"
   ],
-  "text": "Flash -  {{Advent|Ten Crown & Cost 5 or more|(Either Attack Step)}}\nBy sending (Soul Core) to your Trash, stack this card from your Hand onto your  Spirit in the same condition.\n\n[LV1][LV2][LV3] (When Advents)\nBy destroying an opposing Ultimate, send an opposing Life to the Reserve.\n\n[LV2][LV3] Flash - (Either Attack Step)\nBy discarding one pre-Advent card beneath this Spirit, destroy an opposing Spirit.",
+  "text": "Flash -  {{Advent|Ten Crown & Cost 5 or more|(Either Attack Step)}}\nBy sending (Soul Core) to your Trash, stack this card from your Hand onto your Spirit in the same condition.\n\n[LV1][LV2][LV3] (When Advents)\nBy destroying an opposing Ultimate, send an opposing Life to the Reserve.\n\n[LV2][LV3] Flash - (Either Attack Step)\nBy discarding one pre-Advent card beneath this Spirit, destroy an opposing Spirit.",
   "image": "BS39-XX01.jpg",
   "block": "39",
   "saga": 7,

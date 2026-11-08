@@ -5184,7 +5184,7 @@
    "Ninja Gale",
    "Shellman"
   ],
-  "text": "[LV1][LV2][LV3] (When Attacks)\nPut a core from the Void to any Spirit you control.\n\n[LV2][LV3] (When Attacks/Blocks)\nBy sending the (Soul Core) from this Spirit to your Reserve, reveal three cards from your decktop. Among them, summon any number of  \"Ninja Gale\" family Spirit cards/Brave cards, without paying the cost. Return any remaining cards to the deckbottom in any order.",
+  "text": "[LV1][LV2][LV3] (When Attacks)\nPut a core from the Void to any Spirit you control.\n\n[LV2][LV3] (When Attacks/Blocks)\nBy sending the (Soul Core) from this Spirit to your Reserve, reveal three cards from your decktop. Among them, summon any number of \"Ninja Gale\" family Spirit cards/Brave cards, without paying the cost. Return any remaining cards to the deckbottom in any order.",
   "image": "The ArmoredMothHead Kuwagaslayer.jpg",
   "block": "31",
   "saga": 6,
@@ -12354,7 +12354,7 @@
    }
   ],
   "families": [],
-  "text": "[LV1][LV2] (Your Attack Step)\nWhen your \"Beast Head\" family Spirit/Ultimate effect destroys opposing Spirits, put two cores from the Void to your Spirits/Ultimates/Nexuses.\n\n[LV2] (Opposing End Step)\nIf the  is on your Field, the opponent must discard cards from their Hand until it it is three or less.",
+  "text": "[LV1][LV2] (Your Attack Step)\nWhen your \"Beast Head\" family Spirit/Ultimate effect destroys opposing Spirits, put two cores from the Void to your Spirits/Ultimates/Nexuses.\n\n[LV2] (Opposing End Step)\nIf the (Soul Core) is on your Field, the opponent must discard cards from their Hand until it it is three or less.",
   "image": "No. 2 Blue Forest.png",
   "block": "33",
   "saga": 6,

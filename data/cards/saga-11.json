@@ -4540,7 +4540,7 @@
   "mechanics": [
    "Rebirth"
   ],
-  "text": "[LV1] Rebirth5\nWhen your Red Cost 5 or more Spirit attacks, or when this Nexus would leave the Field by opposing effects, you can flip this Nexus, putting your onto it.\n\n[LV1] (When Deployed)\nDestroy an opposing Spirit with the lowest BP.\n\n[LV1] (Your Attack Step)\nAt the end of your Red-only, originally Cost 5 or more Spirit's battle, send an opposing Life to the Reserve. This effect doesn't stack.",
+  "text": "[LV1] Rebirth5\nWhen your Red Cost 5 or more Spirit attacks, or when this Nexus would leave the Field by opposing effects, you can flip this Nexus, putting your (Soul Core) onto it.\n\n[LV1] (When Deployed)\nDestroy an opposing Spirit with the lowest BP.\n\n[LV1] (Your Attack Step)\nAt the end of your Red-only, originally Cost 5 or more Spirit's battle, send an opposing Life to the Reserve. This effect doesn't stack.",
   "image": "BS52-TX01.png",
   "block": "7",
   "saga": 11,
@@ -4583,7 +4583,7 @@
   "mechanics": [
    "Rebirth"
   ],
-  "text": "[LV1] Rebirth5\nWhen either your White Spirit blocks/is refreshed by effects, or this Nexus would leave the Field by opposing effects, you can flip this Nexus, putting your onto it.\n\n[LV1] (When Deployed)\nReturn an opposing Spirit with two or more symbols to the deckbottom.\n\n[LV1]\nWhen your Life is reduced, you can return an opposing Spirit to the Hand.",
+  "text": "[LV1] Rebirth5\nWhen either your White Spirit blocks/is refreshed by effects, or this Nexus would leave the Field by opposing effects, you can flip this Nexus, putting your (Soul Core) onto it.\n\n[LV1] (When Deployed)\nReturn an opposing Spirit with two or more symbols to the deckbottom.\n\n[LV1]\nWhen your Life is reduced, you can return an opposing Spirit to the Hand.",
   "image": "BS52-TX02.png",
   "block": "7",
   "saga": 11,
@@ -4625,7 +4625,7 @@
   "mechanics": [
    "Rebirth"
   ],
-  "text": "[LV1] Rebirth5\nWhen either your or the opposing Life is reduced, or when this Nexus would leave the Field by opposing effects, you can flip this Nexus, putting your onto it.\n\n[LV1] (When Deployed)\nSend all cores from every opposing Grandwalker Nexus to the Void.\n\n[LV1]\nWhen an opposing Spirit would activate its (When Summoned/Advent/Reborn) effect, before the effect activates, by exhausting a Blue-only \"Primal\" family Spirit you control, immediately negate that effect.",
+  "text": "[LV1] Rebirth5\nWhen either your or the opposing Life is reduced, or when this Nexus would leave the Field by opposing effects, you can flip this Nexus, putting your (Soul Core) onto it.\n\n[LV1] (When Deployed)\nSend all cores from every opposing Grandwalker Nexus to the Void.\n\n[LV1]\nWhen an opposing Spirit would activate its (When Summoned/Advent/Reborn) effect, before the effect activates, by exhausting a Blue-only \"Primal\" family Spirit you control, immediately negate that effect.",
   "image": "BS52-TX03.png",
   "block": "7",
   "saga": 11,
@@ -6284,7 +6284,7 @@
   "mechanics": [
    "Rebirth"
   ],
-  "text": "[LV1][LV2] (When Summoned)\nSend two cores from an opposing Spirit to the Reserve, and send the opposing from the Field/Reserve to the Trash. Also, if you have three counters or more, until the next opposing End Step, the opponent can't move their from their Trash to the Field/Reserve.\n\n[LV1][LV2] Rebirth3\nWhen this Spirit attacks, it can flip.\n\n[LV2] (When Attacks)\nDestroy an opposing Spirit with two cores or less on it.",
+  "text": "[LV1][LV2] (When Summoned)\nSend two cores from an opposing Spirit to the Reserve, and send the opposing from the Field/Reserve to the Trash. Also, if you have three counters or more, until the next opposing End Step, the opponent can't move their (Soul Core) from their Trash to the Field/Reserve.\n\n[LV1][LV2] Rebirth3\nWhen this Spirit attacks, it can flip.\n\n[LV2] (When Attacks)\nDestroy an opposing Spirit with two cores or less on it.",
   "image": "BS53-021.png",
   "block": "7",
   "saga": 11,
@@ -7371,7 +7371,7 @@
    "Worldswalker",
    "Android"
   ],
-  "text": "Flash - (Either Attack Step)\nBy discarding this card from the Removed Zone, refresh a \"Steel\"-named Spirit you control.\n\nFlash - {{Accel|Cost 5 ()}}\nRefresh a \"Primal\"/\"Android\" family Spirit you control. After this effect resolves, put this card face-up onto the Removed Zone.",
+  "text": "Flash - (Either Attack Step)\nBy discarding this card from the Removed Zone, refresh a \"Steel\"-named Spirit you control.\n\nFlash - {{Accel|Cost 5 ( (White Core) (White Core))}}\nRefresh a \"Primal\"/\"Android\" family Spirit you control. After this effect resolves, put this card face-up onto the Removed Zone.",
   "image": "The WanderingSteelKnight Deucalion.png",
   "block": "53",
   "saga": 11,
@@ -8506,7 +8506,7 @@
    "God Arms",
    "Primal"
   ],
-  "text": "During Spirit Brave (When Attacks)\nDraw two cards, then discard a card from your Hand.\n\nDuring Nexus Brave Grand Field\nWhen you are summoning a \"Primal\" & \"Fighting Spirit\" family Spirit card, fill three of its  reduction symbols.",
+  "text": "During Spirit Brave (When Attacks)\nDraw two cards, then discard a card from your Hand.\n\nDuring Nexus Brave Grand Field\nWhen you are summoning a \"Primal\" & \"Fighting Spirit\" family Spirit card, fill three of its (Blue Core) reduction symbols.",
   "image": "The DivineOrb Puruna-Karasha.png",
   "block": "53",
   "saga": 11,
@@ -9357,7 +9357,7 @@
   "mechanics": [
    "Accel"
   ],
-  "text": "This card is also treated as being exactly-named \"Grandwalker Athena\".\n\nFlash - Accel: Cost 3 ()\nReturn an opposing Nexus to the deckbottom. After this effect resolves, put this card face-up onto the Removed Zone. Or, instead of sending it to the Removed Zone, summon it by paying one cost.\n\n[LV2][LV3] Rebirth5\nWhen either the opposing Life is reduced, or when this Spirit would leave the Field due to the opponent, you can flip this Spirit. (Cores on it are sent to the Reserve.)",
+  "text": "This card is also treated as being exactly-named \"Grandwalker Athena\".\n\nFlash - Accel: Cost 3 ( (White Core))\nReturn an opposing Nexus to the deckbottom. After this effect resolves, put this card face-up onto the Removed Zone. Or, instead of sending it to the Removed Zone, summon it by paying one cost.\n\n[LV2][LV3] Rebirth5\nWhen either the opposing Life is reduced, or when this Spirit would leave the Field due to the opponent, you can flip this Spirit. (Cores on it are sent to the Reserve.)",
   "image": "BS53-TCP02.png",
   "block": "7",
   "saga": 11,
@@ -9450,7 +9450,7 @@
   "mechanics": [
    "Rebirth"
   ],
-  "text": "[LV1] Rebirth5\nWhen opposing Spirits are depleted/destroyed, or when this Nexus would leave the Field by opposing effects, you can flip this Nexus, putting your onto it.\n\n[LV1] (When Deployed)\nYou can draw a card.\n\n[LV1] (Opposing Attack Step)\n(Can't Stack) While all Nexuses you control are Purple, when an opposing Spirit attacks, you can send a core from that Spirit to the Trash.",
+  "text": "[LV1] Rebirth5\nWhen opposing Spirits are depleted/destroyed, or when this Nexus would leave the Field by opposing effects, you can flip this Nexus, putting your (Soul Core) onto it.\n\n[LV1] (When Deployed)\nYou can draw a card.\n\n[LV1] (Opposing Attack Step)\n(Can't Stack) While all Nexuses you control are Purple, when an opposing Spirit attacks, you can send a core from that Spirit to the Trash.",
   "image": "BS53-TX02.png",
   "block": "7",
   "saga": 11,
@@ -9492,7 +9492,7 @@
   "mechanics": [
    "Rebirth"
   ],
-  "text": "[LV1] Rebirth5\nWhen opposing Spirits/your Cost 6 or more Green Spirits exhaust, or when this Nexus would leave the Field by opposing effects, you can flip this Nexus, putting your onto it.\n\n[LV1] (When Deployed)\nYou can put a core from the Void to your Reserve.\n\n[LV1]\nWhen your Green \"Primal\" effect, besides this Nexus's effect, would increase cores, instead of increasing cores, you can draw a card.",
+  "text": "[LV1] Rebirth5\nWhen opposing Spirits/your Cost 6 or more Green Spirits exhaust, or when this Nexus would leave the Field by opposing effects, you can flip this Nexus, putting your (Soul Core) onto it.\n\n[LV1] (When Deployed)\nYou can put a core from the Void to your Reserve.\n\n[LV1]\nWhen your Green \"Primal\" effect, besides this Nexus's effect, would increase cores, instead of increasing cores, you can draw a card.",
   "image": "BS53-TX03.png",
   "block": "7",
   "saga": 11,
@@ -9534,7 +9534,7 @@
   "mechanics": [
    "Rebirth"
   ],
-  "text": "[LV1] Rebirth5\nWhen your Life is either reduced, or increased by your \"Primal\" family effect, or when this Nexus would leave the Field by opposing effects, you can flip this Nexus, putting your onto it.\n\n[LV1] (When Deployed)\nDuring this turn, give an opposing Spirit -6000 BP, and destroy it if its BP is brought to 0.\n\n[LV1] (Opposing Attack Step)\nOpposing originally Cost 6 or less Spirits can't be refreshed by effects.",
+  "text": "[LV1] Rebirth5\nWhen your Life is either reduced, or increased by your \"Primal\" family effect, or when this Nexus would leave the Field by opposing effects, you can flip this Nexus, putting your (Soul Core) onto it.\n\n[LV1] (When Deployed)\nDuring this turn, give an opposing Spirit -6000 BP, and destroy it if its BP is brought to 0.\n\n[LV1] (Opposing Attack Step)\nOpposing originally Cost 6 or less Spirits can't be refreshed by effects.",
   "image": "BS53-TX04.png",
   "block": "7",
   "saga": 11,
@@ -16810,7 +16810,7 @@
    "Pastwalker",
    "Plant Spirit"
   ],
-  "text": "[LV1][LV2][LV3] (When Summoned)\nYou can reveal three cards from your decktop. Among them, add an exactly-named \"Grandwalkers Izanagi & Izanami\", and a \"Spiritual Beast\"/\"Plant Spirit\" family card, besides any \"Godseeker\"/\"Pioneer\", to the Hand. Discard any remaining cards.\n\n[LV1][LV2][LV3]\nWhen you're summoning/deploying any \"Spiritual Beast\"/\"Plant Spirit\"/\"Amahara\" family Spirit card/Grandwalker Nexus card, treat one of its  reduction symbols as fulfilled.",
+  "text": "[LV1][LV2][LV3] (When Summoned)\nYou can reveal three cards from your decktop. Among them, add an exactly-named \"Grandwalkers Izanagi & Izanami\", and a \"Spiritual Beast\"/\"Plant Spirit\" family card, besides any \"Godseeker\"/\"Pioneer\", to the Hand. Discard any remaining cards.\n\n[LV1][LV2][LV3]\nWhen you're summoning/deploying any \"Spiritual Beast\"/\"Plant Spirit\"/\"Amahara\" family Spirit card/Grandwalker Nexus card, treat one of its (Purple Core) reduction symbols as fulfilled.",
   "image": "Godseeker KamiumiWing Kuninotokotachi.png",
   "block": "55",
   "saga": 11,
@@ -24373,7 +24373,7 @@
   "mechanics": [
    "Armed Intervention"
   ],
-  "text": "Flash - Cost 5 () (Opposing Attack Step)\nYou can summon this card from the Hand at Cost 5 ().\n\n[LV1][LV2][LV3] (When Attacks)\nPut a core from the Void to your exactly-named \"Ptolemaios 2\".\n\n[LV2][LV3] Zero Rebirth\nWhen this Spirit attacks/blocks, it can be flipped.",
+  "text": "Flash - Cost 5 ( (Blue Core) (Blue Core) (Blue Core)) (Opposing Attack Step)\nYou can summon this card from the Hand at Cost 5 ( (Blue Core) (Blue Core) (Blue Core)).\n\n[LV1][LV2][LV3] (When Attacks)\nPut a core from the Void to your exactly-named \"Ptolemaios 2\".\n\n[LV2][LV3] Zero Rebirth\nWhen this Spirit attacks/blocks, it can be flipped.",
   "image": "CB13-046.png",
   "block": "7",
   "saga": 11,
@@ -24425,7 +24425,7 @@
   "mechanics": [
    "Armed Intervention"
   ],
-  "text": "Flash - Cost 5 () (Opposing Attack Step)\nYou can summon this card from the Hand at Cost 5 ().\n\n[LV1][LV2][LV3] (When Summoned/Attacks)\nIgnoring the Cost of Braves, destroy an opposing Cost 4 or less Spirit.\n\n[LV2][LV3] Zero Rebirth\nWhen this Spirit attacks/blocks, it can be flipped.",
+  "text": "Flash - Cost 5 ( (Blue Core) (Blue Core) (Blue Core)) (Opposing Attack Step)\nYou can summon this card from the Hand at Cost 5 ( (Blue Core) (Blue Core) (Blue Core)).\n\n[LV1][LV2][LV3] (When Summoned/Attacks)\nIgnoring the Cost of Braves, destroy an opposing Cost 4 or less Spirit.\n\n[LV2][LV3] Zero Rebirth\nWhen this Spirit attacks/blocks, it can be flipped.",
   "image": "CB13-047.png",
   "block": "7",
   "saga": 11,
@@ -24675,7 +24675,7 @@
   "mechanics": [
    "Armed Intervention"
   ],
-  "text": "Flash - Cost 6 () (Opposing Attack Step)\nYou can summon this card from the Hand at Cost 6 ().\n\n[LV1][LV2][LV3] (When Summoned/Attacks)\nDuring this turn, all \"CB\" family Spirits you control are treated as being on their highest level.\n\n[LV2][LV3] Zero Rebirth\nWhen this Spirit attacks/blocks, you can flip it.",
+  "text": "Flash - Cost 6 ( (Blue Core) (Blue Core) (Blue Core) (Blue Core)) (Opposing Attack Step)\nYou can summon this card from the Hand at Cost 6 ( (Blue Core) (Blue Core) (Blue Core) (Blue Core)).\n\n[LV1][LV2][LV3] (When Summoned/Attacks)\nDuring this turn, all \"CB\" family Spirits you control are treated as being on their highest level.\n\n[LV2][LV3] Zero Rebirth\nWhen this Spirit attacks/blocks, you can flip it.",
   "image": "CB13-052.png",
   "block": "7",
   "saga": 11,

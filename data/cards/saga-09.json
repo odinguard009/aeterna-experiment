@@ -364,7 +364,7 @@
    "Worldswalker",
    "Terra Dragon"
   ],
-  "text": "Flash- {{Accel|Cost 5 ()}}\nDestroy an opposing 12000 BP or less Spirit. After this effect resolves, put this card face-up on your Removed Zone. If you control any \"Terra Dragon\" family Spirit with Advent, instead of sending it to the Removed Zone, you can add this card as a pre-advent to it.\n\n [LV1][LV2] While you control any Spirit with Advent, this Spirit gains an extra Red symbol.",
+  "text": "Flash- {{Accel|Cost 5 ( (Red Core) (Red Core) (God Core))}}\nDestroy an opposing 12000 BP or less Spirit. After this effect resolves, put this card face-up on your Removed Zone. If you control any \"Terra Dragon\" family Spirit with Advent, instead of sending it to the Removed Zone, you can add this card as a pre-advent to it.\n\n [LV1][LV2] While you control any Spirit with Advent, this Spirit gains an extra Red symbol.",
   "image": "The EruptionDinosaur Stego-Erupt.png",
   "block": "44",
   "saga": 9,
@@ -2551,7 +2551,7 @@
   "families": [
    "Magician"
   ],
-  "text": "Flash - {{Accel|Cost 5 ()}}\nDuring this turn, give two opposing Spirits -5000 BP. Exhaust evert Spirit whose BP is brought to 0 by this effect. After this effect resolves, put this card face-up onto the Removed Zone.",
+  "text": "Flash - {{Accel|Cost 5 ( (Yellow Core) (Yellow Core) (Yellow Core))}}\nDuring this turn, give two opposing Spirits -5000 BP. Exhaust evert Spirit whose BP is brought to 0 by this effect. After this effect resolves, put this card face-up onto the Removed Zone.",
   "image": "The Wonderland Kitty and Snowdrop.png",
   "block": "44",
   "saga": 9,
@@ -4323,7 +4323,7 @@
   "families": [
    "Divine Weapon"
   ],
-  "text": "Flash- {{Accel|Cost 4 ()}}\nDestroy two opposing 7000 BP or less Spirits. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1] Reload\nYou can Advent onto this Spirit-condition Brave. When you Advent onto this Brave, you can brave this pre-Advent card to that Spirit.\n\nDuring Brave (When Attacks)\nDestroy any number of opposing Spirits up to a total of Cost 8.",
+  "text": "Flash- {{Accel|Cost 4 ( (Red Core) (White Core))}}\nDestroy two opposing 7000 BP or less Spirits. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1] Reload\nYou can Advent onto this Spirit-condition Brave. When you Advent onto this Brave, you can brave this pre-Advent card to that Spirit.\n\nDuring Brave (When Attacks)\nDestroy any number of opposing Spirits up to a total of Cost 8.",
   "image": "The SacredEmperorWeapon Siegfrieden-Cannon.png",
   "block": "44",
   "saga": 9,
@@ -6861,7 +6861,7 @@
    "Soldier",
    "Blade Beast"
   ],
-  "text": "While this card is in the Removed Zone, neither player can draw via Red/Purple/Yellow/Blue Spirit/Nexus effects.\n\nMain - {{Accel|Cost 3 ()}}\nPut a core from the Void to your Trash. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2] (When Attacks)\nThe opposing Burst can't activate.",
+  "text": "While this card is in the Removed Zone, neither player can draw via Red/Purple/Yellow/Blue Spirit/Nexus effects.\n\nMain - {{Accel|Cost 3 ( (Green Core) (Green Core))}}\nPut a core from the Void to your Trash. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2] (When Attacks)\nThe opposing Burst can't activate.",
   "image": "The SevenGreatHeroBeasts Hector.jpg",
   "block": "45",
   "saga": 9,
@@ -7731,7 +7731,7 @@
    "Worldswalker",
    "Android"
   ],
-  "text": "Flash- {{Accel|Cost 4 ()}}\nReturn every opposing Spirit/Ultimate with two symbols or more to the decktop, in any order. Braves can't remain on the Field with this effect. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2][LV3] (Your Attack Step)\nAll your \"Android\" family Spirits can't be blocked.",
+  "text": "Flash- {{Accel|Cost 4 ( (White Core) (White Core))}}\nReturn every opposing Spirit/Ultimate with two symbols or more to the decktop, in any order. Braves can't remain on the Field with this effect. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2][LV3] (Your Attack Step)\nAll your \"Android\" family Spirits can't be blocked.",
   "image": "The CyclopsGigantic Arges.jpg",
   "block": "45",
   "saga": 9,
@@ -8046,7 +8046,7 @@
   "families": [
    "Magician"
   ],
-  "text": "Main - {{Accel|Cost 4 ()}}\nDraw a card. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2][LV3] (When Summoned)\nSend a core from any opposing Grandwalker Nexus to the Void.\n\n[LV3] (When Destroyed by the Opponent)\nDraw a card.",
+  "text": "Main - {{Accel|Cost 4 ( (Yellow Core) (Yellow Core))}}\nDraw a card. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2][LV3] (When Summoned)\nSend a core from any opposing Grandwalker Nexus to the Void.\n\n[LV3] (When Destroyed by the Opponent)\nDraw a card.",
   "image": "The Wonderland White King.jpg",
   "block": "45",
   "saga": 9,
@@ -13214,7 +13214,7 @@
    "Worldswalker",
    "Android"
   ],
-  "text": "This card in Removed Zone is unaffected by opposing effects.\n\nFlash - {{Accel|Cost 3 ()}}\nPut a core from the Void to your Trash. After this effect resolves, put this card onto the Removed Zone.\n\n[LV1][LV2][LV3] (Either Attack Step)\nWhen the opponent uses a White/Yellow Magic card, before the effect activates, by exhausting another \"Android\" family Spirit you control, immediately negate that effect.",
+  "text": "This card in Removed Zone is unaffected by opposing effects.\n\nFlash - {{Accel|Cost 3 ( (White Core))}}\nPut a core from the Void to your Trash. After this effect resolves, put this card onto the Removed Zone.\n\n[LV1][LV2][LV3] (Either Attack Step)\nWhen the opponent uses a White/Yellow Magic card, before the effect activates, by exhausting another \"Android\" family Spirit you control, immediately negate that effect.",
   "image": "The SteelMaiden007 Madeleine.jpg",
   "block": "46",
   "saga": 9,
@@ -13547,7 +13547,7 @@
   "families": [
    "Android"
   ],
-  "text": "Flash- {{Accel|Cost 4 ()}}\nReturn an opposing Spirit/Ultimate to the Hand. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2] (When Summoned)\nPut two cores from the Void to your exactly-named \"Grandwalker Athena\". Then, by sending a core from either your or an opposing White-only Grandwalker Nexus to the Void, put a core from the Void to an \"Android\" family Spirit you control.",
+  "text": "Flash- {{Accel|Cost 4 ( (White Core) (God Core))}}\nReturn an opposing Spirit/Ultimate to the Hand. After this effect resolves, put this card face-up onto the Removed Zone.\n\n[LV1][LV2] (When Summoned)\nPut two cores from the Void to your exactly-named \"Grandwalker Athena\". Then, by sending a core from either your or an opposing White-only Grandwalker Nexus to the Void, put a core from the Void to an \"Android\" family Spirit you control.",
   "image": "The SteelKnight Karol-An.jpg",
   "block": "46",
   "saga": 9,
@@ -13629,7 +13629,7 @@
    "Worldswalker",
    "Android"
   ],
-  "text": "Flash - {{Accel|Cost 2 ()}}\nReveal two cards from your decktop. Among them, you can pay one cost to summon one \"Steel\" Spirit card/Brave card. Return any remaining cards to either the decktop or deckbottom. After this effect resolves, put this card onto the Removed Zone.\n\n[LV2] (When Attacks)\nYou can return an opposing Spirit to the Hand. When you've done so, once per turn, this Spirit refreshes.",
+  "text": "Flash - {{Accel|Cost 2 ( (White Core))}}\nReveal two cards from your decktop. Among them, you can pay one cost to summon one \"Steel\" Spirit card/Brave card. Return any remaining cards to either the decktop or deckbottom. After this effect resolves, put this card onto the Removed Zone.\n\n[LV2] (When Attacks)\nYou can return an opposing Spirit to the Hand. When you've done so, once per turn, this Spirit refreshes.",
   "image": "The SteelAirKnight Lysander.jpg",
   "block": "46",
   "saga": 9,
@@ -13678,7 +13678,7 @@
   "families": [
    "Android"
   ],
-  "text": "This card/Spirit on the Field/Trash/Removed Zone can't be returned to the Hand/Deck, nor switched in places by either player's effects.\n\nMain- {{Accel|Cost 4 ()}}\nWhen all your Spirits/Ultimates have the \"Android\" family, until the next opposing End Step, your Life can't be reduced. After this effect resolves, put this card onto the Removed Zone.\n\n[LV2][LV3] (When Attacks)\nReturn an opposing Spirit and an opposing Ultimate to the deckbottom.",
+  "text": "This card/Spirit on the Field/Trash/Removed Zone can't be returned to the Hand/Deck, nor switched in places by either player's effects.\n\nMain- {{Accel|Cost 4 ( (White Core) (God Core))}}\nWhen all your Spirits/Ultimates have the \"Android\" family, until the next opposing End Step, your Life can't be reduced. After this effect resolves, put this card onto the Removed Zone.\n\n[LV2][LV3] (When Attacks)\nReturn an opposing Spirit and an opposing Ultimate to the deckbottom.",
   "image": "The HeadSteelKnight Zenobios.jpg",
   "block": "46",
   "saga": 9,
@@ -14096,7 +14096,7 @@
   "families": [
    "Magician"
   ],
-  "text": "Flash - {{Accel|Cost 3 ()}}\nDuring this battle, a Spirit you control with no effects other than Accel can't be blocked. After this effect resolves, put this card face-up onto the Removed Zone.",
+  "text": "Flash - {{Accel|Cost 3 ( (Yellow Core))}}\nDuring this battle, a Spirit you control with no effects other than Accel can't be blocked. After this effect resolves, put this card face-up onto the Removed Zone.",
   "image": "Pawn-Fawn.jpg",
   "block": "46",
   "saga": 9,
@@ -14317,7 +14317,7 @@
    "Song Bird",
    "Drifting Spirit"
   ],
-  "text": "When your Life would be reduced by opposing effects, by discarding this card from your Removed Zone, your Life isn't reduced.\n\nMain- {{Accel|Cost 3 ()}}\nDraw a card. After this effect resolves, put this card face-up on your Removed Zone.\n\n[LV2] (When Attacks)\nBy sending one core from any Grandwalker Nexus you or the opponent controls to the Void, during this turn, give an opposing Spirit -5000 BP. Destroy the Spirit who is brought to 0 BP by this effect.",
+  "text": "When your Life would be reduced by opposing effects, by discarding this card from your Removed Zone, your Life isn't reduced.\n\nMain- {{Accel|Cost 3 ( (Yellow Core) (God Core))}}\nDraw a card. After this effect resolves, put this card face-up on your Removed Zone.\n\n[LV2] (When Attacks)\nBy sending one core from any Grandwalker Nexus you or the opponent controls to the Void, during this turn, give an opposing Spirit -5000 BP. Destroy the Spirit who is brought to 0 BP by this effect.",
   "image": "The PentanKaiser -Birth of the SunGod-.jpg",
   "block": "46",
   "saga": 9,
@@ -15719,7 +15719,7 @@
    "God-King",
    "Heavenly Demon God-King"
   ],
-  "text": "[LV1][LV2][LV3] {{Seal|Seal}} (When Attacks)\nYou can send the  from this Spirit to your Life.\n\n{{Seal|During Seal}} [LV1][LV2][LV3]\nEvery \"God-Sechs\"-named Spirit you control is treated as having the  on it, and is unaffected by opposing Spirit/Magic effects.\n\n[LV2][LV3] (When Attacks)\nReturn an opposing Spirit/Ultimate to the deckbottom.\n{{Seal|During Seal}} {{Six Heaven Rush|4}}\nIf you have four or more symbol colors, refresh every \"Heavenly Demon King\" family Spirit you control.",
+  "text": "[LV1][LV2][LV3] {{Seal|Seal}} (When Attacks)\nYou can send the (Soul Core) from this Spirit to your Life.\n\n{{Seal|During Seal}} [LV1][LV2][LV3]\nEvery \"God-Sechs\"-named Spirit you control is treated as having the (Soul Core) on it, and is unaffected by opposing Spirit/Magic effects.\n\n[LV2][LV3] (When Attacks)\nReturn an opposing Spirit/Ultimate to the deckbottom.\n{{Seal|During Seal}} {{Six Heaven Rush|4}}\nIf you have four or more symbol colors, refresh every \"Heavenly Demon King\" family Spirit you control.",
   "image": "The HeavenlyDemonGodKing God-Sechs -Type God-.png",
   "block": "46",
   "saga": 9,
@@ -15845,7 +15845,7 @@
    "Lord",
    "Dark Snake"
   ],
-  "text": "{{sumcon|You control one or more Purple Grandwalker Nexus}}\n\n When summoning this card, you can discard up to four cards from your Hand. For each card discarded via this effect, this card's cost gets -1.\n\n[LV3][LV4][LV5] (Either Attack Step)\nWhen your \"Dark Snake\" family Spirits/Ultimates are destroyed by opposing effects, discard a random card from the opposing Hand.\n\n[LV4][LV5] (When Attacks)\nSoul Drive If you banish the  on this Ultimate from the game, send three cores each from every opposing Spirit to the Void.",
+  "text": "{{sumcon|You control one or more Purple Grandwalker Nexus}}\n\n When summoning this card, you can discard up to four cards from your Hand. For each card discarded via this effect, this card's cost gets -1.\n\n[LV3][LV4][LV5] (Either Attack Step)\nWhen your \"Dark Snake\" family Spirits/Ultimates are destroyed by opposing effects, discard a random card from the opposing Hand.\n\n[LV4][LV5] (When Attacks)\nSoul Drive If you banish the (Soul Core) on this Ultimate from the game, send three cores each from every opposing Spirit to the Void.",
   "image": "The SengokuSnakeGeneral Ultimate-Asklepiooze.png",
   "block": "46",
   "saga": 9,
@@ -16083,7 +16083,7 @@
    "Investigator",
    "Dark Snake"
   ],
-  "text": "[LV1][LV2][LV3]\nWhen your  \"Investigator\" family Spirit is destroyed by opposing effects, for each \"Investigator\" family Spirit you control, send a core from an opposing Spirit to their Reserve.\n\n[LV2][LV3] (When Attacks)\nIf you control any \"Antarc\"-named Ultimate/Nexus, send a core from any opposing Spirit to their Reserve.",
+  "text": "[LV1][LV2][LV3]\nWhen your \"Investigator\" family Spirit is destroyed by opposing effects, for each \"Investigator\" family Spirit you control, send a core from an opposing Spirit to their Reserve.\n\n[LV2][LV3] (When Attacks)\nIf you control any \"Antarc\"-named Ultimate/Nexus, send a core from any opposing Spirit to their Reserve.",
   "image": "Frk.png",
   "block": "46",
   "saga": 9,
@@ -16423,7 +16423,7 @@
    "Investigator",
    "Fighting Spirit"
   ],
-  "text": "[LV1][LV2] (Your Attack Step)\nWhen your  \"Investigator\" family Spirit attacks, destroy an opposing Spirit with a cost equal or inferior to the number of \"Investigator\" family Spirits you control.\n\n[LV2]\nTreat all your \"Investigator\" family Spirits as being one level higher.",
+  "text": "[LV1][LV2] (Your Attack Step)\nWhen your \"Investigator\" family Spirit attacks, destroy an opposing Spirit with a cost equal or inferior to the number of \"Investigator\" family Spirits you control.\n\n[LV2]\nTreat all your \"Investigator\" family Spirits as being one level higher.",
   "image": "Nord.png",
   "block": "46",
   "saga": 9,
@@ -19755,7 +19755,7 @@
    "Worldswalker",
    "Android"
   ],
-  "text": "Main- {{Accel|Cost 3()}}\nReveal two cards from your decktop. You can put \"Steel\" among them to your Removed Zone until it has six cards. Return any remaining cards to the decktop. After this effect resolves, put this card onto the Removed Zone.\n\n[LV1][LV2] (When Summoned)\nYou can summon up to two \"Steel\" from your Removed Zone, paying one cost for each. This effect doesn't trigger Core Charge.",
+  "text": "Main- {{Accel|Cost 3( (White Core))}}\nReveal two cards from your decktop. You can put \"Steel\" among them to your Removed Zone until it has six cards. Return any remaining cards to the decktop. After this effect resolves, put this card onto the Removed Zone.\n\n[LV1][LV2] (When Summoned)\nYou can summon up to two \"Steel\" from your Removed Zone, paying one cost for each. This effect doesn't trigger Core Charge.",
   "image": "The SteelMaiden009 Aspasia.png",
   "block": "47",
   "saga": 9,
@@ -19843,7 +19843,7 @@
   "families": [
    "Android"
   ],
-  "text": "When summoning this card from the Removed Zone, by sending your (Soul Core) to the Trash, treat as having paid all the summon cost.\n\nFlash- {{Accel|Cost 4 ()}}\nReturn every opposing 10000 BP or less Spirit to the Hand. After this effect resolves, put this card onto the Removed Zone.\n\n[LV2]\nYour \"Android\" family Spirits can't have their number of cores brought to less than three due to opposing effects, and are unaffected by opposing Nexus effects.",
+  "text": "When summoning this card from the Removed Zone, by sending your (Soul Core) to the Trash, treat as having paid all the summon cost.\n\nFlash- {{Accel|Cost 4 ( (White Core) (White Core))}}\nReturn every opposing 10000 BP or less Spirit to the Hand. After this effect resolves, put this card onto the Removed Zone.\n\n[LV2]\nYour \"Android\" family Spirits can't have their number of cores brought to less than three due to opposing effects, and are unaffected by opposing Nexus effects.",
   "image": "The SteelKnight Firogados.png",
   "block": "47",
   "saga": 9,
@@ -21800,7 +21800,7 @@
    "Worldswalker",
    "Android"
   ],
-  "text": "This Brave doesn't exhaust and, while in Spirit form, can't attack nor block.\n\nFlash- {{Accel|Cost 3 ()}}\nLook at the top three cards of your deck, and return each of them to either the decktop or deckbottom one by one. After this effect resolves, put this card onto the Removed Zone.\n\n During Left/Right Brave\nThis Spirit is unaffected by opposing Nexus effects.",
+  "text": "This Brave doesn't exhaust and, while in Spirit form, can't attack nor block.\n\nFlash- {{Accel|Cost 3 ( (White Core) (White Core))}}\nLook at the top three cards of your deck, and return each of them to either the decktop or deckbottom one by one. After this effect resolves, put this card onto the Removed Zone.\n\n During Left/Right Brave\nThis Spirit is unaffected by opposing Nexus effects.",
   "image": "Steel Demon-God.png",
   "block": "47",
   "saga": 9,
@@ -22260,7 +22260,7 @@
    "Avatar",
    "Galaxian"
   ],
-  "text": "Flash - {{Advent|Galaxian & Cost 6 or more|(Either Attack Step)}}\nBy sending your  to the Trash, stack this from your Hand onto your target Spirit.\n\n[LV1][LV2][LV3] (When Advents/Attacks)\nYou can destroy an opposing 20000 BP or less Spirit/Ultimate.\n\nDuring Advent {{Unleash|3}} [LV2][LV3] (When Attacks)\nBy putting three cores from any Grandwalker Nexuses you control to this Spirit, send a number of opposing Lives to the Void, up to the amount of \"Galaxian\" family Spirits you control (Max: 3).",
+  "text": "Flash - {{Advent|Galaxian & Cost 6 or more|(Either Attack Step)}}\nBy sending your (Soul Core) to the Trash, stack this from your Hand onto your target Spirit.\n\n[LV1][LV2][LV3] (When Advents/Attacks)\nYou can destroy an opposing 20000 BP or less Spirit/Ultimate.\n\nDuring Advent {{Unleash|3}} [LV2][LV3] (When Attacks)\nBy putting three cores from any Grandwalker Nexuses you control to this Spirit, send a number of opposing Lives to the Void, up to the amount of \"Galaxian\" family Spirits you control (Max: 3).",
   "image": null,
   "block": "47",
   "saga": 9,

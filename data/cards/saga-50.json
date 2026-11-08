@@ -43092,13 +43092,14 @@
   "effects": [
    {
     "trigger": "STATIC",
-    "flag": "SUMMON_SYMBOL",
-    "to": "own",
+    "flag": "EXTRA_SYMBOL",
     "color": "yellow",
     "if": {
      "magicUsed": {
       "team": "Yellow Rise"
-     }
+     },
+     "step": "MAIN",
+     "oppTurn": false
     },
     "lv": [
      1,
@@ -44119,7 +44120,7 @@
   "families": [
    "Purgatory Wings"
   ],
-  "text": "[LV1-2] (Your Main Step)\nIf your Life is at two or less, this Nexus gains an extra Red symbol.\n\n[LV2] (Your Attack Step) {{Invoke|Flash}}\nSend your to the Trash ▶ Target one of your Spirits. During this turn, give it +3000 BP.",
+  "text": "[LV1-2] (Your Main Step)\nIf your Life is at two or less, this Nexus gains an extra Red symbol.\n\n[LV2] (Your Attack Step) {{Invoke|Flash}}\nSend your (Soul Core) to the Trash ▶ Target one of your Spirits. During this turn, give it +3000 BP.",
   "image": "26RSD09-010.png",
   "block": "A",
   "saga": 50,
@@ -44132,11 +44133,12 @@
   "effects": [
    {
     "trigger": "STATIC",
-    "flag": "SUMMON_SYMBOL",
-    "to": "own",
+    "flag": "EXTRA_SYMBOL",
     "color": "red",
     "if": {
-     "lifeLe": 2
+     "lifeLe": 2,
+     "step": "MAIN",
+     "oppTurn": false
     },
     "lv": [
      1,
