@@ -62,6 +62,7 @@ Generated reports live in `reports/` (first line names the tool).
 - `ai/monorepo-plan.md` (hand): plan. Finished plans are archived in `ai/roadmap-archive.md`.
 - `ai/compiler-v2-plan.md` (hand): clause-level effect compiler (target + action sentences), block A import, evidence and sessions.
 - `ai/next-session-prompt.md` (hand): auto-mode rules and the scheduled prompt.
+- `ai/owner-review-2026-11-08b.md` (hand): paste-ready master prompt for the owner's second review of 2026-11-08 (effect order and confirm dialogs, status markers, Brave stack, reveal view, result screen, missing "Soul Core" text, phone lobby).
 - `ai/owner-instructions.md` (hand): the owner's instructions in their words.
 - `ai/deleted-branches.md` (hand): backup branches listed for deletion, restorable by SHA.
 - `ai/lane-k-mission.md` (hand): Lane K mission state, model routing and handoff for DeepSeek/Claude sessions; tools `tools/lane_k_packet.mjs`, `tools/lane_k_status.sh`, `tools/lane_k_guard.sh`, `tools/lane_k_release.sh`.
