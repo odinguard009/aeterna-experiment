@@ -13401,7 +13401,7 @@ function showRules() {
    --------------------------------------------------------------------- */
 /* 2026-11-08 owner review: the PC hand shows the top half of bigger cards and never scrolls; the cards overlap just enough to fit */
 function fitHand() {
-  const h = document.querySelector('#view-playmat [data-scroll="hand"]'); if (!h) return;
+  const h = /** @type {HTMLElement | null} */ (document.querySelector('#view-playmat [data-scroll="hand"]')); if (!h) return;
   const cs = [...h.querySelectorAll(':scope > .tcg-card')];
   if (!isPC() || cs.length < 2) { h.style.removeProperty('--hov'); return; }
   const w = cs[0].getBoundingClientRect().width, room = h.clientWidth - 16, need = cs.length * w + (cs.length - 1) * 6;
