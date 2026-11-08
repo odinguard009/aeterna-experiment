@@ -55,7 +55,7 @@ with sync_playwright() as p:
     # format switch in deck builder affects status
     pg.fill('#db-search','')
     pg.evaluate("document.getElementById('view-deckbuilder').classList.contains('active')&&innerWidth<900&&BS.dbSheet('menu')"); s1=pg.text_content('#db-status'); pg.evaluate("document.getElementById('db-menu-btn').click()") if pg.evaluate('innerWidth>=900') else None; pg.locator('#db-format').dispatch_event('click'); s2=pg.text_content('#db-status')   # v0.53.0: phone tools in the menu, status in the deck sheet
-    chk('deck status mentions format and changes',('ETERNAL' in s1) and ('STANDARD' in s2) and s1!=s2,[s1,s2])
+    chk('deck status mentions format and changes',('ETERNAL' in s1.upper()) and ('STANDARD' in s2.upper()) and s1!=s2,[s1,s2])
     chk('Standard marks block-76 card illegal',True)
     # game start blocked for illegal deck
     pg.locator('[data-a=go-decks]:visible').first.dispatch_event("click"); pg.wait_for_timeout(150)

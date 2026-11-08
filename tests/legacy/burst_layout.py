@@ -50,7 +50,7 @@ with sync_playwright() as p:
         chk(T+'CPU area still EMPTY','EMPTY' in t[0])
         # second set same turn is blocked (burst or mirage)
         pg.locator("#view-playmat .hand-area .tcg-card").nth(0).click(); pg.wait_for_timeout(200)
-        txt=modal(); chk(T+'Mirage can still be set after a Burst this turn (official: both fit in the Burst Area)','Set as Mirage' in txt and 'already' not in txt,txt[:120])
+        txt=modal(); chk(T+'Mirage can still be set after a Burst this turn (official: both fit in the Burst Area)','set as mirage' in txt.lower() and 'already' not in txt.lower(),txt[:120])
         pg.locator("#modal-actions .modal-btn",has_text='Cancel').click()
         # next turn: mirage replaces burst (old to trash)
         pg.evaluate("BS.G.p.player.burstSetThisTurn=false")

@@ -53,7 +53,7 @@ with sync_playwright() as p:
             # next button fully visible
             r=pg.evaluate("(()=>{const e=document.querySelector('.inline-next-btn').getBoundingClientRect();return [e.left>=0,e.right<=innerWidth,e.top>=0,e.bottom<=innerHeight]})()")
             chk(t+' next visible',all(r),r)
-            r=pg.evaluate("(()=>{const e=document.querySelector('.hand-area').getBoundingClientRect();return [e.bottom<=innerHeight+1,e.height]})()")
+            r=pg.evaluate("(()=>{const e=document.querySelector('.hand-area').getBoundingClientRect();return [e.top<=innerHeight-60,e.height]})()")      # v0.221.0: the PC hand peeks below the screen (hover lifts a card), so its top 60 px must be on screen
             chk(t+' hand visible',r[0] and r[1]>30,r)
             chk(t+' no errors',not errs,errs[:2])
             pg.close()

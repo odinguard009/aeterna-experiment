@@ -16,7 +16,7 @@ def press(pg, t): pg.locator("#modal-actions .modal-btn", has_text=t).first.clic
 def wait_btn(pg, t, ms=4000):
     t0 = time.time()
     while time.time() - t0 < ms / 1000:
-        if any(t in x for x in btns(pg)): return True
+        if any(t.lower() in x.lower() for x in btns(pg)): return True      # labels are shown in Title Case since v0.221.0
         settle(pg)
     return False
 def run(pg, js, ms=1200): ev(pg, "(()=>{window.pr=(async()=>{" + js + "})().catch(e=>console.error('RUNERR '+e.message));return 1})()"); settle(pg)
@@ -51,7 +51,7 @@ with sync_playwright() as p:
     def start(seed, deck=None, choose='FIRST', contract='Add to Hand'):
         pg = page(b)
         run(pg, "await BS.startNewGame({seed:%d%s});" % (seed, (',deckA:' + json.dumps(deck)) if deck else ''), 50)
-        wait_btn(pg, 'HEADS'); press(pg, 'HEADS')
+        wait_btn(pg, 'HEAD'); press(pg, 'HEAD')
         if wait_btn(pg, 'FIRST', 1500): press(pg, choose)
         if wait_btn(pg, 'Add to Hand', 1500): press(pg, contract)      # v0.40.2: the Contract card is optional in the starting Hand
         wait_btn(pg, 'Redraw All Cards')
@@ -64,7 +64,7 @@ with sync_playwright() as p:
     s = ev(pg, "BS.G.p.player.hand.map(h=>h.uid).join()")
     chk('6 [SETUP-REDRAW] the redrawn Hand is a new draw (not the same 4 cards in the same order)', s != before, [before, s])
     settle(pg)
-    chk('7 [SETUP-REDRAW] only one redraw: the starting-hand prompt does not come back', not any('Redraw All Cards' in x for x in btns(pg)), btns(pg))
+    chk('7 [SETUP-REDRAW] only one redraw: the starting-hand prompt does not come back', not any('redraw all cards' in x.lower() for x in btns(pg)), btns(pg))
     pg2 = start(11, CONTRACT_DECK, contract='Keep in Deck')
     s = ev(pg2, "(()=>{const q=BS.G.p.player;return [q.hand.length,q.hand.filter(h=>h.id==='BS74-CX03').length,q.deck.filter(h=>h.id==='BS74-CX03').length]})()")
     chk('8 [SETUP-CONTRACT-CHOICE] Keep in Deck: 4 cards in Hand without the Contract card, the Contract card is in the Deck (v0.40.2)', s == [4, 0, 1], s)
@@ -76,7 +76,7 @@ with sync_playwright() as p:
     won = lost = None
     for seed in range(1, 12):
         pg = page(b); run(pg, "await BS.startNewGame({seed:%d});" % seed, 50)
-        wait_btn(pg, 'HEADS'); press(pg, 'HEADS')
+        wait_btn(pg, 'HEAD'); press(pg, 'HEAD')
         if wait_btn(pg, 'FIRST', 1200):
             if won is None:
                 won = 'SECOND' in ' '.join(btns(pg)); press(pg, 'SECOND'); (wait_btn(pg, 'Add to Hand', 800) and press(pg, 'Add to Hand')); wait_btn(pg, 'Keep Hand'); press(pg, 'Keep Hand'); settle(pg)

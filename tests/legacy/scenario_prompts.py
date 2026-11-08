@@ -52,7 +52,7 @@ with sync_playwright() as p:
         pg.evaluate("mk('opponent','TRAIN-01',1); mk('opponent','TRAIN-02',2); mk('opponent','TRAIN-10',3)")
         pg.evaluate("(()=>{const p=BS.G.p.player; const i=BS.mkInst('TST-BST1'); p.burst=i;})()")
         pg.evaluate("window.pr=BS.doBattle('opponent',BS.G.p.opponent.spirits[2]);0"); pg.wait_for_timeout(1500)
-        chk('burst prompt',modal_title(pg).startswith('💥'),modal_title(pg))
+        chk('burst prompt','burst' in modal_title(pg).lower(),modal_title(pg))      # v0.221.0: title icons are drawn as SVG, not emoji text
         press(pg,'Activate'); pg.wait_for_timeout(300)
         chk('target pick bar',pk(pg) and 'Choose a target' in pg.inner_text('#pick-text'))
         chk('only <=BP spirits glow',pg.locator('.tcg-card.pickable').count()>=1)
