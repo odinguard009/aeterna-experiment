@@ -63,10 +63,10 @@ test('U08 peek bar buttons are rendered in Title Case', async () => {
 });
 
 // ---- coin toss / first player labels ----
-test('U09 coin toss buttons read HEADS / TAILS and the turn order buttons FIRST / SECOND', async () => {
+test('U09 coin toss buttons read HEAD / TAIL and the turn order buttons FIRST / SECOND', async () => {
   const { page } = await open('pc');
   let coin = null, order = null;
-  for (const pick of ['HEADS', 'TAILS']) {     // a fixed Math.random gives a fixed seed, so one of the two calls wins the toss
+  for (const pick of ['HEAD', 'TAIL']) {     // a fixed Math.random gives a fixed seed, so one of the two calls wins the toss
     await page.evaluate(() => { window.__mr = Math.random; Math.random = () => 0.37; BS.testSetup(); document.querySelector('[data-a="start"]').click(); return 1; });
     await page.waitForFunction(() => document.querySelector('#action-modal.active #modal-actions .modal-btn'));
     coin = await page.$$eval('#modal-actions .modal-btn', b => b.map(x => x.textContent));
@@ -75,7 +75,7 @@ test('U09 coin toss buttons read HEADS / TAILS and the turn order buttons FIRST 
     await page.evaluate(() => { Math.random = window.__mr; BS.testSetup(); return 1; });
     if (t.includes('FIRST')) { order = t; break; }
   }
-  assert.deepEqual(coin, ['HEADS', 'TAILS']);
+  assert.deepEqual(coin, ['HEAD', 'TAIL']);
   assert.deepEqual(order, ['FIRST', 'SECOND']);
 });
 

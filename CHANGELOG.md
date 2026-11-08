@@ -4,6 +4,13 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.220.0
+- Lane: U/I (owner's feature batch, 2026-11-08)
+- **Lore data (Stage 1):** flavor text +1,578 cards, illustrator and family per card number (Fandom wiki, cached; `tools/fetch_flavor.py`, `docs/reports/lore-coverage.md`). Fields the source does not have stay empty.
+- **Battle UI (Stage 2):** played-card preview queue, 5 s effect timer bar, pick-your-cores payment, original SVG icon set, HEAD/TAIL coin, stacked dialog buttons (test V155-3 updated to the stacked layout).
+- **Alternative art (Stage 3):** 5,494 cards with 9,027 alternative pictures (Fandom gallery links, `tools/fetch_art_variants.py`), picker on the card page, export/import of choices. Pictures are hotlinked and shown online only. Budget B02 raised 445 -> 450 KB on purpose; B11/B13 untouched.
+- **Rules (Stage 4):** ban list refreshed from the official page (revision applied 2026-11-21, announced 2026-10-30): 10 new bans switch on by date (`BAN_UPCOMING`), `BAN_LIST_INFO` checked 2026-11-08, test S97-8. Rule manuals confirmed current: Standard Ver.1.1, Eternal Ver.17.1. New `docs/rules-conformance.md`; Limited<20> (P16-26) is recorded, not enforced.
+
 ## v0.219.0
 - Lane: K
 - **Lane K: +145 complete cards (2,780 -> 2,925 of 10,291; 145 in this release)**

@@ -20,7 +20,7 @@ after(async () => { if (page) await page.context().close(); await closeBrowser()
 // the Starting Hand prompt is open and after the player keeps the hand
 async function redrawOrder(seat) {
   const pg = await open();
-  for (const pick of ['HEADS', 'TAILS']) {      // a fixed Math.random gives a fixed seed: one of the two calls wins the toss
+  for (const pick of ['HEAD', 'TAIL']) {      // a fixed Math.random gives a fixed seed: one of the two calls wins the toss
     await pg.evaluate(() => { window.__mr = window.__mr || Math.random; Math.random = () => 0.37; BS.testSetup(); document.querySelector('[data-a="start"]').click(); return 1; });
     await pg.waitForFunction(() => document.querySelector('#action-modal.active #modal-actions .modal-btn'));
     await pg.locator('#modal-actions .modal-btn', { hasText: pick }).click();

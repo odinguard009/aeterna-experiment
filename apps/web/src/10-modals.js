@@ -19,16 +19,30 @@ function modalBtns() {
   if (MODAL.stage === 0) return [{ label: '⚡ Use Flash', cls: 'primary', value: '__flash1' }, { label: 'Pass', cls: 'cancel', value: null }];
   return (c.buttons || []).filter(b => b.value !== null).concat([{ label: 'Cancel', cls: 'cancel', value: '__flash0' }]);
 }
+/* 2026-11-08 Stage 2d: one original SVG icon set for dialog titles and buttons, replacing the system emoji (they differed per device and clashed with the theme).
+   Display only: the engine still sends its plain strings; modalKind() keeps reading the raw title. Unknown symbols stay as text. */
+const IC_D = {
+  '✨': 'M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z', '⚡': 'M13 2L4 14h7l-1 8 9-12h-7z', '🛡': 'M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z',
+  '🧊': 'M12 2l9 5v10l-9 5-9-5V7zM12 12l9-5M12 12v10M12 12L3 7', '💥': 'M12 1l2.5 6.5L21 5l-3 6.5L23 14l-6.5 1L15 22l-3-5.5L9 22l-1.5-7L1 14l5-2.5L3 5l6.5 2.5z',
+  '🪙': 'M12 3a9 9 0 100 18 9 9 0 000-18zM12 8a4 4 0 100 8 4 4 0 000-8z', '📜': 'M6 3h12v15a3 3 0 01-3 3H6zM6 3a3 3 0 00-3 3v1h3M9 8h6M9 12h6M9 16h4',
+  '🎴': 'M5 4h10a1 1 0 011 1v15a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1zM18 7l2 .5-3 13', '🔎': 'M10 3a7 7 0 100 14 7 7 0 000-14zM15 15l6 6',
+  '✖': 'M5 5l14 14M19 5L5 19', '🗡': 'M14 3l7-1-1 7-9 9-3-3zM5 16l3 3M3 21l3-3', 'ℹ': 'M12 3a9 9 0 100 18 9 9 0 000-18zM12 11v6M12 7.5v.5',
+  '💎': 'M6 3h12l4 6-10 13L2 9zM2 9h20M9 3l-2 6 5 13 5-13-2-6', '📤': 'M12 15V3M7 8l5-5 5 5M4 15v5h16v-5', '➡': 'M4 12h16M14 6l6 6-6 6', '↩': 'M9 5L4 10l5 5M4 10h10a6 6 0 010 12h-3',
+  '🔄': 'M20 8a8 8 0 00-14-2M4 4v4h4M4 16a8 8 0 0014 2M20 20v-4h-4', '⚔': 'M4 4l16 16M20 4L4 20', '🌀': 'M12 12m-1 0a1 1 0 102 0 1 1 0 10-2 0M12 8a4 4 0 11-4 4 7 7 0 117 7',
+  '▶': 'M7 4l13 8-13 8z', '◀': 'M17 4L4 12l13 8z', '⏮': 'M6 4v16M20 4L8 12l12 8z', '⏭': 'M18 4v16M4 4l12 8L4 20z', '💾': 'M4 4h13l3 3v13H4zM8 4v6h8V4M8 20v-6h8v6'
+};
+const IC_RE = new RegExp('(' + Object.keys(IC_D).join('|') + ')️?', 'g');
+const iconize = t => esc(t).replace(IC_RE, (m, k) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC_D[k]}"/></svg>`);
 function paintModal() {
   const c = MODAL.cfg, kind = modalKind(c), btns = modalBtns(), vis = btns.filter(b => !b.hidden);
   const yes = kind !== 'RESULT' && kind !== 'MATCH SETUP' && vis.length >= 2 && vis.filter(b => /\bprimary\b/.test(b.cls || '')).length === 1 && vis.every(b => /\b(primary|cancel)\b/.test(b.cls || ''));
-  $('modal-card-title').textContent = c.title || '';
+  $('modal-card-title').innerHTML = iconize(c.title || '');
   $('modal-card-desc').innerHTML = c.flash && MODAL.stage === 0 ? c.flash + '<br>Do you want to use Flash Timing?' : c.html || '';
   $('modal-actions').classList.toggle('vlist', !!c.flash && MODAL.stage === 1);
   const mb = dq('#action-modal .modal-box');
   if (mb) { mb.classList.toggle('wide', !!c.wide); mb.dataset.kind = kind; mb.classList.toggle('lose', kind === 'RESULT' && /DEFEAT/.test(c.title)); }
   $('modal-actions').innerHTML = btns.map((b, i) => b.hidden ? '' :
-    `<button class="modal-btn ${b.cls || ''}${yes && /\bprimary\b/.test(b.cls || '') ? ' yes' : ''}" ${b.dis ? 'disabled' : ''} data-mi="${i}">${esc(titleCase(b.label))}</button>`).join('')
+    `<button class="modal-btn ${b.cls || ''}${yes && /\bprimary\b/.test(b.cls || '') ? ' yes' : ''}" ${b.dis ? 'disabled' : ''} data-mi="${i}">${iconize(titleCase(b.label))}</button>`).join('')
     + (c.peek && G ? '<button class="modal-btn blue" data-peek="1">🔍 View Field</button>' : '');
 }
 /* a message of the page itself (log, glossary, import notes): a plain modal, not an engine decision, so it is not part of the port record */

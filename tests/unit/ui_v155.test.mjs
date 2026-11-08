@@ -20,12 +20,12 @@ test('V155-2 starter decks: equal cells in a grid; phone shows the Key card and 
   const p = await page.evaluate(() => { BS.switchView('view-decks'); document.querySelector('#dk-sfmt [data-v="standard"]').click(); const s = document.querySelector('#dk-starters .dk-st-sub'), t = document.querySelector('#dk-list .dtile'); return { sub: getComputedStyle(s).display, fan: [...t.querySelectorAll('.stack .cf')].filter(x => getComputedStyle(x).display !== 'none').length }; });
   assert.deepEqual(p, { sub: 'none', fan: 1 });
 });
-test('V155-3 card dialog: the card face is not cut into a parallelogram; Add / Remove share a row, Close spans', async () => {
+test('V155-3 card dialog: the card face is not cut into a parallelogram; dialog buttons are stacked in one column at one width (Stage 2f)', async () => {
   await open(1366, 768);
   const r = await page.evaluate(async () => {
     BS.switchView('view-deckbuilder'); showCardDetail(Object.keys(BS.CARDS)[5], 'deck'); await new Promise(x => setTimeout(x, 300));
     const f = document.querySelector('#modal-card-desc .cface'), b = [...document.querySelectorAll('#modal-actions .modal-btn')].map(x => x.getBoundingClientRect());
-    return { clip: getComputedStyle(f).clipPath, rows: [Math.round(b[0].top) === Math.round(b[1].top), Math.round(b[2].width) > Math.round(b[0].width) * 1.5], n: b.length };
+    return { clip: getComputedStyle(f).clipPath, rows: [Math.round(b[0].top) !== Math.round(b[1].top), Math.round(b[2].width) === Math.round(b[0].width)], n: b.length };
   });
   assert.equal(r.clip, 'none'); assert.deepEqual(r.rows, [true, true]);
 });

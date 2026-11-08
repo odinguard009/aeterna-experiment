@@ -51,7 +51,7 @@ function treatLv3(i) {      // the level (2 or 3) the Spirit is treated as being
   const o = ownerOf(i); if (!o || !o.spirits.includes(i)) return 0;
   _tl3 = true; try { return [3, 2].find(n => flagActive(o, 'TREAT_LV3', i, e => (e.n || 3) === n)) || 0; } finally { _tl3 = false; }
 }
-// ids of cards that carry a TREAT_HIGHEST flag, built once: the old per-call scan of every Field card's effects made lvIndex cubic on a big Field (the E23 hang, 2026-11-02)
+// ids of cards with a TREAT_HIGHEST flag, built once (a per-call scan made lvIndex cubic on a big Field: the E23 hang, 2026-11-02)
 let TH_IDS = null;
 const thIds = () => TH_IDS || (TH_IDS = new Set(Object.keys(CARDS).filter(k => (CARDS[k].effects || []).some(e => e.flag === 'TREAT_HIGHEST'))));
 let _th = false;  // v322 re-entrancy guard
@@ -486,7 +486,7 @@ function handUp(p, k) { if (G && !G.over && k !== 0 && G.evQ) G.evQ.push({ type:
 function summon(p, inst, plan, opts) {
   const card = CARDS[inst.id]; let c = opts && opts.costN != null ? opts.costN : effCost(p, card);
   if (opts && opts.viaShaman && card.shamanReduction) c = Math.max(0, card.cost - Object.values(card.reduction || {}).reduce((a, b) => a + b, 0)) + summonTaxOf(p, card);      // v201 "When summoning this card via Shamanism, fulfill all its reduction symbols"
-  legacyPay(p, inst);
+  legacyPay(p, inst); io.view({ type: 'played', side: p.key, id: inst.id });
   removeFrom(p.hand, inst); removeFrom(p.soulState, inst); removeFrom(p.removed, inst); removeFrom(p.trash, inst); inst.inSoulState = false; inst.mirage = false;   // v0.50: Accel Spirits are summoned from the Removed Zone; v0.183 Immortality from the Trash
   const soulPaid = payCost(p, c, plan);
   inst.viaFC = false; inst.viaHS = false; inst.viaFx = false; inst.soulPaid = soulPaid; inst.soulLost = false; inst.cores = 0; inst.soul = false; inst.exhausted = false; inst.heavy = false; inst.noAB = false; inst.summonedTurn = G.turnNo; inst.bpMod = 0;

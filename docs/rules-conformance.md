@@ -1,0 +1,54 @@
+# Rules conformance matrix (Stage 4, 2026-11-08)
+
+Condensed view of the engine against the official rules. The long history log stays in `docs/rules-coverage.md`; the chunked manual
+text and fingerprints are in `docs/rules/` (`kb.json`, `standard-jp-1.1.md`).
+
+## Sources (read 2026-11-08)
+| Source | Version / date | URL | Kind |
+|---|---|---|---|
+| Rules hub (lists current manual versions) | Standard Ver.1.1, Eternal Ver.17.1 | https://www.battlespirits.com/rule/ | official |
+| Standard Rule Manual (web, Japanese) | Ver.1.1 (2026-10-02) | https://www.battlespirits.com/rule/official-rule-manual-standard/ | official |
+| Eternal Rule Manual (web, Japanese) | Ver.17.1 (2026-05-29) | https://www.battlespirits.com/rule/official-rule-manual-eternal/ | official, not chunked in `kb.json` |
+| Eternal Rule Manual (English PDF) | VER.17.0 (2026-03-27) | https://asia-en.battlespirits.com/pdf/official-rule-manual_eternal.pdf | official, one revision behind the Japanese 17.1 |
+| Standard Comprehensive Rules (PDF) | Ver.1.0 (2026-04-01) | https://www.battlespirits.com/pdf/comprehensive-rules-standard.pdf | official |
+| Banned / limited list | revision applied from 2026-11-21 (announced 2026-10-30) | https://www.battlespirits.com/rule/limited.php , news https://www.battlespirits.com/news/2026/limited-261121.php | official |
+| Card wiki (flavor, art, rulings background) | live | https://battle-spirits.fandom.com | **secondary**, never used for rules text |
+
+Not used: the Battle Spirits **Saga** banned page (battlespirits-saga.com) is a different game.
+The 17.1 / 1.1 *change notes* list only titles on the site, so rows that depend on them stay "not verified".
+
+## Format and ban list (changed this stage)
+| Rule | Source | Engine | Status | Test |
+|---|---|---|---|---|
+| Deck 40+ cards | manuals | `validateDeck` | ✅ | `std_decks97` S97-*, `deckbuilder_*` |
+| Max 3 copies by name | manuals | `validateDeck` (by name, not number) | ✅ | S97 |
+| One Contract type, no tokens | manuals | `validateDeck` | ✅ | S97 |
+| Banned (0 copies) | limited.php | `BANNED` (75 numbers + EX017 alias of P043), clear error "banned." | ✅ | S97-6 |
+| Limited<1> (1 copy) | limited.php | `LIMITED1` (81 numbers), error "limited to 1 copy." | ✅ | S97-6 |
+| 2026-11-21 additions (10 numbers, loop with BS77-CX01) | news 2026-11-06 | `BAN_UPCOMING`, switches on by local date | ✅ | S97-8 |
+| Limited<2>, banned pairs | limited.php: none listed | not needed | ✅ (empty) | - |
+| Limited<20> (P16-26) | limited.php | recorded in `BAN_LIST_INFO.limit20`; not a library card | 🟡 not enforced | - |
+| Standard format: block A only, no ban list | rules hub / limited.php (no Standard list) | `STANDARD_BLOCKS`, `BAN_LISTS.standard` empty | ✅ | S97-6 |
+| Ban list excludes GX-number and non-paper cards | limited.php | not modelled | belum | - |
+
+Data file with the full parsed list: `data/index/ban-list-official.json` (source URLs inside). Library check: all banned and all Limited<1> numbers exist as library cards except `LM19-02` (Limited<1>, not in the library).
+
+## Core game rules (summary of `rules-coverage.md`, 76 rows ✅ / 24 🟡 / 8 ❌ in that log)
+| Area | Status | Note |
+|---|---|---|
+| Setup, turn steps, cost/reduction, levels, attack/block, symbols, deck-out, life to Reserve | ✅ | many unit tests |
+| Rule priority (cannot > must > may) | ✅ | v0.58.0 tests |
+| Standby state, flash windows, Burst | ✅ / 🟡 | partial: ordering across two players |
+| Soul Core, Soul Magic, Heavy Exhaust, Removed zone, Void | ✅ / 🟡 | Removed-zone returns and locks partial |
+| Rebirth, Grandwalker / Grandstone Nexus, Flag Nexus | ✅ | engine + tests exist (`rebirth_flip`, `k_rebirth_1`, `grandwalker_cores`, flag tests); the log rows that still say ❌ are stale |
+| Standard Second Main Step | ✅ | `STEPS_STANDARD` |
+| Succession (継召) | belum | no dedicated engine path or test found |
+| Standard-card text read in Eternal ("this Spirit's" omitted) | belum | |
+| Standard Rule Card / Play Sheet layout | belum | cosmetic |
+| Constant effects vs "cannot be prevented" (17.0) | belum | |
+
+Statuses above are taken from the repo's own tests and logs; this stage did not re-run a rule-by-rule audit against the 17.1 / 1.1 change notes (unreadable, see above).
+
+## Gaps closed in Stage 4
+- Ban data was one revision behind the official page: 10 upcoming bans added with an effective date, `BAN_LIST_INFO` refreshed (`checked: 2026-11-08`, `next: 2026-11-21`), help text updated.
+- Deck builder / pre-match validation already return per-card messages for banned, limited and format-illegal cards; no change needed.

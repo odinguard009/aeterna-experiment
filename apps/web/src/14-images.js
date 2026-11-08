@@ -86,6 +86,8 @@ async function clearImages() { Object.keys(IMG).forEach(id => { URL.revokeObject
 const IMG_BAD = new Set(), IMG_OK = new Set();   // v0.216 UI: mirror URLs that 404 (no art for that card) and ones that loaded; a bad one falls back to the text face everywhere, also on hand / field cards drawn with a CSS background
 const ART_REV = 2;      // 2 = v0.205.3 (10thX files, Rebirth back faces)
 function cardImgSrc(id) {
+  const vf = !IMG[id] && artVOf(id);      // Stage 3: a picked alternative picture (wiki gallery) shows everywhere unless the player has an own image for the card
+  if (vf) return variantUrl(vf);
   const k = artOf(id);           // v0.132.0 U14g2: the picture picked for this card
   if (IMG[k]) return IMG[k];
   const c = CARDS[k] || REB_BY_ID[k];      // a Rebirth back face is not a CARDS entry: its picture is <front id>B on the same mirror
@@ -279,6 +281,7 @@ document.addEventListener('change', async e => {
   else if (t.id === 'set-color') { setTheme('color', t.value); navTools(); if (G) render(); }
   else if (t.id === 'set-mode') { setTheme('mode', t.value); navTools(); if (G) render(); }
   else if (t.id === 'set-handsort') { if (t.value === 'off') delete SETTINGS.handSort; else SETTINGS.handSort = t.value; saveSettings(); }
+  else if (t.id === 'set-paypick') { if (t.value === 'on') SETTINGS.payPick = true; else delete SETTINGS.payPick; saveSettings(); }
   else if (t.id === 'set-effpop') { if (t.value === 'off') SETTINGS.effPop = 'off'; else delete SETTINGS.effPop; saveSettings(); }
   else if (t.id === 'set-anim') { if (['full', 'reduced', 'off'].includes(t.value)) SETTINGS.anim = t.value; else delete SETTINGS.anim; saveSettings(); }
   else if (t.id === 'set-ts') { if (TEXT_SIZES.includes(t.value) && t.value !== 'normal') SETTINGS.textSize = t.value; else delete SETTINGS.textSize; saveSettings(); applyTextSize(); }
@@ -302,6 +305,8 @@ function libAction(a) {
     libMsg('Template downloaded. Edit it, then use "Import card data".');
   } else if (a === 'lib-cards-clear') { clearImported(); libMsg('Imported cards removed.'); refreshViews(); }
   else if (a === 'lib-imgs-clear') clearImages().then(() => { libMsg('All images removed.'); refreshViews(); });
+  else if (a === 'lib-art-export') { $('lib-deck').value = JSON.stringify({ aeternaArt: 1, same: ART_ALT, variant: ARTV }); libMsg(`Exported ${Object.keys(ART_ALT).length + Object.keys(ARTV).length} art choice(s).`); }
+  else if (a === 'lib-art-import') { const n = artImport($('lib-deck').value); libMsg(n < 0 ? 'Not an art choices export.' : `Imported ${n} art choice(s).`, n < 0); if (n > 0) refreshViews(); }
   else if (a === 'lib-deck-export') { $('lib-deck').value = deckToText(); libMsg(`Exported ${deckTotal(PLAYER_DECK)} card(s).`); }
   else if (a === 'lib-deck-import') {
     const r = textToDeck($('lib-deck').value);

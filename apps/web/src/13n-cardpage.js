@@ -21,8 +21,29 @@ let ART_ALT = (() => {
   if (dirty) { try { localStorage.setItem(ART_KEY, JSON.stringify(o)); } catch (e) { /* blocked */ } }
   return o;
 })();
+/*ARTV_START*//*ARTV_END*/
+/* Stage 3 (2026-11-08): alternative pictures of a card by its official number (full art, secret, parallel, English / Japanese edition ...): { id: [[wiki file, label]] } from the
+   Fandom gallery (tools/fetch_art_variants.py). Own save key, so saved art picks of older versions stay valid; the single choice per card is either an identical reprint or one of these. */
+const ARTV_KEY = 'bse.artv.v1';
+let ARTV_DATA = null;
+const artVariants = id => (ARTV_DATA || (ARTV_DATA = (typeof BUILTIN_ARTV === 'string' && BUILTIN_ARTV) ? loadFlavor(BUILTIN_ARTV) : {}))[id] || [];
+const variantUrl = f => 'https://battle-spirits.fandom.com/wiki/Special:FilePath/' + encodeURIComponent(f);
+const ARTV = (() => { let o; try { o = JSON.parse(localStorage.getItem(ARTV_KEY)); } catch (e) { o = null; } return o && typeof o === 'object' ? o : {}; })();
+const artVOf = id => { const f = ARTV[id]; return typeof f === 'string' && artVariants(id).some(v => v[0] === f) ? f : ''; };      // checked against the data only when a pick exists
+const saveArtV = () => { try { localStorage.setItem(ARTV_KEY, JSON.stringify(ARTV)); } catch (e) { /* blocked: this visit only */ } };
+function setArtV(id, f) { if (f && artVariants(id).some(v => v[0] === f)) { ARTV[id] = f; delete ART_ALT[id]; } else delete ARTV[id]; saveArtV(); try { localStorage.setItem(ART_KEY, JSON.stringify(ART_ALT)); } catch (e) { /* blocked */ } }
+/** merge a pasted { aeternaArt: 1, same: {id: reprint id}, variant: {id: file} } into this browser's picks; returns how many were kept (unknown ids / files are skipped) */
+function artImport(txt) {
+  let o; try { o = JSON.parse(txt); } catch (e) { return -1; }
+  if (!o || o.aeternaArt !== 1) return -1;
+  let n = 0;
+  for (const id of Object.keys(o.same || {})) if (artOk(id, o.same[id]) && !(o.variant || {})[id]) { setArt(id, o.same[id]); delete ARTV[id]; n++; }
+  for (const id of Object.keys(o.variant || {})) if (CARDS[id] && artVariants(id).some(v => v[0] === o.variant[id])) { setArtV(id, o.variant[id]); n++; }
+  saveArtV(); return n;
+}
 const usedInDecks = id => SLOTS.map((s, i) => [s.name, (s.cards || {})[id] || 0, i]).filter(x => x[1] > 0);
 function setArt(id, from) {                          // from '' = back to the card's own picture
+  if (typeof ARTV !== 'undefined' && ARTV[id]) { delete ARTV[id]; saveArtV(); }
   if (artOk(id, from)) ART_ALT[id] = from; else delete ART_ALT[id];
   try { localStorage.setItem(ART_KEY, JSON.stringify(ART_ALT)); } catch (e) { /* blocked: this visit only */ }
 }
@@ -53,8 +74,10 @@ function renderCardPage() {
   const tags = `<span class="tag${std ? '' : ' cpu'}">${std ? 'Standard Legal' : 'Not Standard Legal'}</span><span class="tag${ete ? ' dim' : ' cpu'}">${ete ? 'Eternal Legal' : 'Not Eternal Legal'}</span><span class="tag dim">Cost ${c.cost}</span>${c.implemented ? '<span class="tag dim">Effects Complete</span>' : '<span class="tag yes">! Partly Implemented</span>'}`;
   const sl = SLOTS[ACTIVE_SLOT], used = usedInDecks(CP_ID), can = dbCanAdd(CP_ID);
   const rel = showB ? [] : sameName(CP_ID), cur = artOf(CP_ID) === CP_ID ? '' : ART_ALT[CP_ID], arts = showB ? [] : [CP_ID].concat(sameArt(CP_ID)), fl = showB ? '' : lore()[CP_ID];
-  const flv = fl ? `<blockquote class="flv">“${esc(fl).replace(/\n/g, '<br>')}”<cite>Flavor Text · ${esc(c.name)}</cite></blockquote>` : '';
-  const artBlock = `<div class="card flat" style="padding:10px 14px"><span class="cp-h">${arts.length > 1 ? `Art · ${arts.length} available` : 'Art'}</span><div class="cp-arts">${arts.map(x => { const on = x === CP_ID ? !cur : cur === x; return `<button class="cp-art${on ? ' on' : ''}" data-a="art" data-v="${esc(x)}" aria-pressed="${on}" aria-label="Use the art of ${esc(x)}"><span class="cp-art-f">${cardFaceHTML(CARDS[x], false)}</span><span translate="no">${esc(x)}</span></button>`; }).join('')}</div><span class="mut" style="font-size:.72em">${arts.length > 1 ? 'The picture you pick shows for this card everywhere in this browser (needs card images on this device).' : 'No identical reprint of this card.'}</span></div>`;
+  const vars = showB ? [] : artVariants(CP_ID), vcur = showB ? '' : artVOf(CP_ID);
+  const li = showB ? { illustrator: '', family: '' } : loreInfo(CP_ID);
+  const flv = `<div class="cp-lore">${fl ? `<blockquote class="flv">“${esc(fl).replace(/\n/g, '<br>')}”<cite>Flavor Text · ${esc(c.name)}</cite></blockquote>` : '<span class="sub">No flavor text on this card.</span>'}<span class="mut cp-lore-meta" style="font-size:.8em">${li.illustrator ? 'Illustrator · ' + esc(li.illustrator) : ''}${li.illustrator && li.family ? ' · ' : ''}${li.family ? 'Family · ' + esc(li.family) : ''}</span></div>`;
+  const artBlock = `<div class="card flat" style="padding:10px 14px"><span class="cp-h">${arts.length + vars.length > 1 ? `Art · ${arts.length + vars.length} available` : 'Art'}</span><div class="cp-arts">${arts.map(x => { const on = x === CP_ID ? !cur && !vcur : cur === x; return `<button class="cp-art${on ? ' on' : ''}" data-a="art" data-v="${esc(x)}" aria-pressed="${on}" aria-label="Use the art of ${esc(x)}"><span class="cp-art-f">${cardFaceHTML(CARDS[x], false)}</span><span translate="no">${esc(x)}</span></button>`; }).join('')}${vars.map(([f, l]) => `<button class="cp-art${vcur === f ? ' on' : ''}" data-a="artv" data-v="${esc(f)}" aria-pressed="${vcur === f}" aria-label="Use the alternative art ${esc(l || f)}"><span class="cp-art-f"><img class="cface" loading="lazy" alt="" src="${esc(variantUrl(f))}" onerror="this.closest('button').remove()"></span><span>${esc(l || 'Alternative art')}</span></button>`).join('')}</div><span class="mut" style="font-size:.72em">${arts.length > 1 || vars.length ? 'The picture you pick shows for this card everywhere in this browser (needs card images on this device).' : 'No identical reprint of this card.'}</span></div>`;
   const fams = c.families || [], same = x => !CARDS[x].token && !x.startsWith('TRAIN-') && x !== CP_ID && CARDS[x].name !== c.name;
   const othBlock = rel.filter(x => !arts.includes(x)).length ? `<div class="card flat" style="padding:10px 14px"><span class="cp-h">Other printings · different cards with the same name</span><div class="cp-row">${rel.filter(x => !arts.includes(x)).map(x => `<button class="cp-chip" data-a="cp-open" data-v="${esc(x)}" translate="no">${esc(x)}</button>`).join('')}</div></div>` : '';
   const relCards = Object.keys(CARDS).filter(x => same(x) && fams.length && (CARDS[x].families || []).some(f => fams.includes(f))).slice(0, 7);
