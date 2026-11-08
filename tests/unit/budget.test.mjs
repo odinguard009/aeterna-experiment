@@ -47,7 +47,7 @@ const packLen = between('/*PACK_START*/', '/*PACK_END*/'), code = html.slice(0, 
 // v0.182.0 (Lane K): raised B02 285 -> 290 KB on purpose: Tribute, Assault, USE_FLASH, HAND_COST and NO_ATTACK_LIFE engine code.
 // v0.135.0 (Form Change): raised B01 790 -> 796 KB and B02 224 -> 226 KB on purpose: the FORM_CHANGE action, the viaFormChange condition and 8 more complete cards.
 // v0.125.0 (U14d2): B02 raised 212 -> 218 KB on purpose: the Effect Active panel, the emoticons and the 'effect' view record.
-const FONT_URL = /url\(data:font\/woff2;base64,[A-Za-z0-9+/=]+\)/g, SIDES_RE = /\/\*SIDES_START\*\/const BUILTIN_SIDES = "[A-Za-z0-9+\/=]*";\/\*SIDES_END\*\//, FLAVOR_RE = /\/\*FLAVOR_START\*\/const BUILTIN_FLAVOR = "[A-Za-z0-9+\/=]*";\/\*FLAVOR_END\*\//, META_RE = /\/\*META_START\*\/const BUILTIN_META = "[A-Za-z0-9+\/=]*";\/\*META_END\*\//, noFont = t => t.replace(FONT_URL, 'url()').replace(FLAVOR_RE, '/*FLAVOR*/').replace(META_RE, '/*META*/').replace(SIDES_RE, '/*SIDES*/');   // v0.131.0 U14g: the Lore flavor blob is data like the pack: its own budget B15
+const FONT_URL = /url\(data:font\/woff2;base64,[A-Za-z0-9+/=]+\)/g, SIDES_RE = /\/\*SIDES_START\*\/const BUILTIN_SIDES = "[A-Za-z0-9+\/=]*";\/\*SIDES_END\*\//, FLAVOR_RE = /\/\*FLAVOR_START\*\/const BUILTIN_FLAVOR = "[A-Za-z0-9+\/=]*";\/\*FLAVOR_END\*\//, META_RE = /\/\*META_START\*\/const BUILTIN_META = "[A-Za-z0-9+\/=]*";\/\*META_END\*\//, ARTV_RE = /\/\*ARTV_START\*\/const BUILTIN_ARTV = "[A-Za-z0-9+\/=]*";\/\*ARTV_END\*\//, noFont = t => t.replace(FONT_URL, 'url()').replace(ARTV_RE, '/*ARTV*/').replace(FLAVOR_RE, '/*FLAVOR*/').replace(META_RE, '/*META*/').replace(SIDES_RE, '/*SIDES*/');   // v0.131.0 U14g: the Lore flavor blob is data like the pack: its own budget B15
 // v0.153.0 (mockup parity part 2): raised B01 975 -> 985 KB on purpose: New Deck chooser, richer bug report form and concede wording (~2 KB) on top of the v0.151-v0.152 UI work.
 // v0.155.0 (owner review batch): raised B01 985 -> 1005 KB and B04 210 -> 225 KB on purpose: ~30 review items (Home background, deck-sheet sizes, filter groups, card-page and battle-layout CSS) are mostly stylesheet.
 // v0.158.0 (owner review round 3): B01 1015 -> 1030 KB: the shared Colour / Type / Cost / Group dropdowns, the Lore minimize controls and the phone and battle CSS.
@@ -123,7 +123,8 @@ test('B01 index.html without the card pack stays under 1700 KB', () => assert.ok
 // v0.213.0 (Lane K): raised B02 370 -> 375 KB on purpose (engine flags SUMMON_DISCOUNT, MAGIC_WALL, ALSO_TREATED etc. added by card work).
 // Lane K schemas 572-575: raised B02 440 -> 445 KB on purpose.
 // v0.219.0 (Lane K): raised B02 435 -> 440 KB on purpose (Rebirth-free Nuadha actions: DISCARD_OPP_HAND_REMOVED, EXHAUST_NEXUS_BRAVE_TRASH, RETURN_OPP_SUN).
-test('B02 index.html without the card pack, gzipped, stays under 445 KB', () => { const n = gzipSync(noFont(code), { level: 9 }).length; assert.ok(n < 445e3, n); });
+// 2026-11-08 Stage 3: raised B02 445 -> 450 KB on purpose (alternative-art picker code; 388 B over the old limit).
+test('B02 index.html without the card pack, gzipped, stays under 450 KB', () => { const n = gzipSync(noFont(code), { level: 9 }).length; assert.ok(n < 450e3, n); });
 test('B03 the embedded card pack stays under 3.2 MB (room for all cards; never embed staging data; 2.1e6 -> 3.2e6 on 2026-11-04 after the master import)', () => assert.ok(packLen < 3.2e6, packLen));
 // v0.93.0 (U6): raised 90 -> 96 KB on purpose (roadmap item U allows it with a note): U6-U8 add the My decks page and the
 // deck builder restyle; unused rules were trimmed first in v0.92.0. The next raise needs the same kind of note.
@@ -197,6 +198,12 @@ test('B15 the Lore flavor blob (compressed English flavor texts) stays under 900
 test('B17 the card-meta blob (illustrator + family) stays under 400 KB and is decoded lazily', () => {
   const m = html.match(META_RE); assert.ok(m, 'blob present'); assert.ok(m[0].length < 400e3, m[0].length);
   assert.match(html, /const loreMeta = \(\) => LORE_META \|\|/);
+});
+
+// 2026-11-08 Stage 3: alternative art index (data only, decoded when a card page opens).
+test('B18 the art-variants blob stays under 200 KB and is decoded lazily', () => {
+  const m = html.match(ARTV_RE); assert.ok(m, 'blob present'); assert.ok(m[0].length < 200e3, m[0].length);
+  assert.match(html, /ARTV_DATA \|\| \(ARTV_DATA = /);
 });
 
 // 2026-11-01: the Rebirth Side B blob (display-only back faces) is data like the flavor blob: its own budget, outside B01/B02.

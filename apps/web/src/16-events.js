@@ -154,6 +154,7 @@ document.addEventListener('click', e => {
   else if (a === 'db-share') dbShare();
   else if (a === 'cp-open') openCardPage(v);
   else if (a === 'zoom') openZoom(v);
+  else if (a === 'artv') { setArtV(CP_ID, v === artVOf(CP_ID) ? '' : v); renderCardPage(); refreshViews(); }
   else if (a === 'art') { const pg = $('view-card').classList.contains('active'), zid = pg ? CP_ID : $('zoom-overlay').dataset.id; setArt(zid, v === zid ? '' : v); if (pg) renderCardPage(); else openZoom(zid); refreshViews(); }
   else if (a === 'home-deck') { switchSlot(Number(v)); renderLobby(); }
   else if (a === 'avatar') { setAvatar(v); renderProfilePage(); if (MODAL && MODAL.cfg.title === 'Choose your avatar') closeModal(null); }
