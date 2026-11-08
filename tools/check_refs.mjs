@@ -55,7 +55,7 @@ const walk = (dir, out = []) => {
  *  (a session's scratch work) and the history files are out of scope. */
 function livingDocs() {
   const tracked = spawnSync('git', ['ls-files', '*.md'], { cwd: ROOT, encoding: 'utf8' }).stdout.split('\n').filter(Boolean);
-  if (!tracked.length) return [...['README.md', 'AGENTS.md', 'CLAUDE.md'].filter((f) => existsSync(join(ROOT, f))), ...walk(join(ROOT, 'docs')).map((p) => relative(ROOT, p).split('\\').join('/'))]
+  if (!tracked.length) return [...['README.md', 'CLAUDE.md'].filter((f) => existsSync(join(ROOT, f))), ...walk(join(ROOT, 'docs')).map((p) => relative(ROOT, p).split('\\').join('/'))]
     .filter((f) => !HISTORY.has(f)).sort();
   return tracked.filter((f) => !HISTORY.has(f) && !f.startsWith('docs/ai/settings/')).sort();   // settings copy: verbatim ~/.claude files, refs are not repo paths
 }
