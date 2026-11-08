@@ -13,12 +13,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: wip/lane-k
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main-tools
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm ci && npx playwright install --with-deps chromium
       - name: Cheap pre-release gate
-        run: if [ -f tools/pre_release_check.sh ]; then bash tools/pre_release_check.sh; else echo 'gate not on wip/lane-k yet (rebase onto main)'; fi
+        run: bash main-tools/tools/pre_release_check.sh   # main's copy of the gate (it prints failing test names); it runs against the wip/lane-k checkout in the cwd
       - name: Build check and lint
         run: npm run check && npm run lint
       - name: Effect format
