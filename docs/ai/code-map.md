@@ -215,8 +215,8 @@ fxParagraph, fxPanelHTML, FXO, webOrder, confirmFxHTML
 ## apps/web/src/13v-marks.js (75 lines, ~1.5k tokens) — STATUS MARKERS, BRAVE STACK AND "CAN ACT" GLOW (owner review 2026-11-08 (b), items 4, 5, 10)
 MARK_D, markSvg, flagSource, kBP, statusMarks, marksHTML, marksText, braveUnderHTML, actCls, canActGlow, zoneGlow
 
-## apps/web/src/13w-reveal.js (35 lines, ~0.7k tokens) — REVEAL VIEW (owner review 2026-11-08 (b), item 6; Aegis-style)
-REVEAL, REVEAL_MS, revealClose, revealView, revealHold
+## apps/web/src/13w-reveal.js (44 lines, ~0.9k tokens) — REVEAL VIEW (owner review 2026-11-08 (b), item 6; Aegis-style)
+REVEAL, REVEAL_MS, revealClose, revealView, revealTick, revealHold
 
 ## apps/web/src/13x-result.js (58 lines, ~1.3k tokens) — RESULT SCREEN (owner review 2026-11-08 (b), item 7; Aegis layout, Aeterna style)
 sideIds, deckTileHTML, resultHTML, deckOfMatchHTML, showGameOver, resultBtn

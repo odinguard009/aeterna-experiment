@@ -738,3 +738,13 @@ html.layout-mobile .mag-btn::after{inset:-9px}
 html:not(.layout-pc) #view-lobby .btn.sm{min-height:40px}
 html.layout-mobile .ae-reveal .rv-card{width:clamp(84px,calc(92vw / var(--n) - 10px),118px)}
 html.layout-mobile #action-modal:has(.fxo-list) #modal-actions .modal-btn.primary{font-size:calc(14px*var(--t))}
+/* PC hand (2026-11-09): the hand peeks below the screen until hovered, so BP and the symbol sit in the visible upper part */
+html.layout-pc #view-playmat .hand-area .tcg-card:not(:hover):not(.sel):not(:focus-visible) .name{position:absolute;top:28px;bottom:auto;left:4px;right:4px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+html.layout-pc #view-playmat .hand-area .tcg-card:not(:hover):not(.sel):not(:focus-visible) .bp{position:absolute;top:50px;bottom:auto;left:6px;right:auto}
+html.layout-pc #view-playmat .hand-area .tcg-card:not(:hover):not(.sel):not(:focus-visible) .sym-badge{top:48px;bottom:auto;right:30px;left:auto}
+html.layout-pc #view-playmat .hand-area .tcg-card:not(:hover):not(.sel):not(:focus-visible) .mag-btn{top:48px;left:auto;right:4px}
+/* own reveal with its choice dialog: the row sits in the upper part, above the dialog, and stays until the dialog closes */
+.ae-reveal.with-dlg{z-index:215;justify-content:flex-start;padding-top:calc(8px + env(safe-area-inset-top,0px));background:linear-gradient(#05080dee,#05080d99 70%,transparent);bottom:auto;pointer-events:none}
+.ae-reveal.with-dlg .rv-card{pointer-events:auto}.ae-reveal.with-dlg .rv-tap{display:none}
+.ae-reveal.with-dlg .rv-card{width:clamp(56px,calc(min(94vw,700px) / var(--n) - 12px),104px)}
+html.layout-mobile .ae-reveal.with-dlg .rv-card{width:clamp(52px,calc(92vw / var(--n) - 8px),84px)}

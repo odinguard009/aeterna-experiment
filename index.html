@@ -2850,6 +2850,14 @@ html.layout-mobile .mag-btn::after{inset:-9px}
 html:not(.layout-pc) #view-lobby .btn.sm{min-height:40px}
 html.layout-mobile .ae-reveal .rv-card{width:clamp(84px,calc(92vw / var(--n) - 10px),118px)}
 html.layout-mobile #action-modal:has(.fxo-list) #modal-actions .modal-btn.primary{font-size:calc(14px*var(--t))}
+html.layout-pc #view-playmat .hand-area .tcg-card:not(:hover):not(.sel):not(:focus-visible) .name{position:absolute;top:28px;bottom:auto;left:4px;right:4px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+html.layout-pc #view-playmat .hand-area .tcg-card:not(:hover):not(.sel):not(:focus-visible) .bp{position:absolute;top:50px;bottom:auto;left:6px;right:auto}
+html.layout-pc #view-playmat .hand-area .tcg-card:not(:hover):not(.sel):not(:focus-visible) .sym-badge{top:48px;bottom:auto;right:30px;left:auto}
+html.layout-pc #view-playmat .hand-area .tcg-card:not(:hover):not(.sel):not(:focus-visible) .mag-btn{top:48px;left:auto;right:4px}
+.ae-reveal.with-dlg{z-index:215;justify-content:flex-start;padding-top:calc(8px + env(safe-area-inset-top,0px));background:linear-gradient(#05080dee,#05080d99 70%,transparent);bottom:auto;pointer-events:none}
+.ae-reveal.with-dlg .rv-card{pointer-events:auto}.ae-reveal.with-dlg .rv-tap{display:none}
+.ae-reveal.with-dlg .rv-card{width:clamp(56px,calc(min(94vw,700px) / var(--n) - 12px),104px)}
+html.layout-mobile .ae-reveal.with-dlg .rv-card{width:clamp(52px,calc(92vw / var(--n) - 8px),84px)}
 </style>
 </head>
 <body>
@@ -16644,12 +16652,21 @@ function revealView(ev) {
   el.addEventListener('click', e => { if (evT(e).closest('[data-cbzoom]')) return; revealClose(); });
   host.appendChild(el);
   const ms = animMode() === 'off' ? 900 : REVEAL_MS * (typeof spdF === 'function' ? spdF() : 1);
-  REVEAL = { el, done: null, timer: setTimeout(revealClose, ms) };
+  REVEAL = { el, done: null, own: !cpu, timer: setTimeout(revealTick, ms) };
+}
+/* your own reveal: the choice that follows (pick / order / put back) opens as a dialog while the row stays on screen above it,
+   so you choose with the revealed cards in view; the row closes when that dialog closes (2026-11-09, item 6) */
+function revealTick() {
+  if (!REVEAL) return;
+  if (REVEAL.own && typeof MODAL !== 'undefined' && MODAL) { REVEAL.el.classList.add('with-dlg'); REVEAL.timer = setTimeout(revealTick, 400); return; }
+  if (REVEAL.own && REVEAL.el.classList.contains('with-dlg')) return revealClose();
+  revealClose();
 }
 document.addEventListener('keydown', e => { if (REVEAL && ['Enter', 'Escape', ' '].includes(e.key)) { e.preventDefault(); revealClose(); } }, true);
 /** called by the engine (02d-effects-resolve.js revealedFx) after the view: wait until the view closes (not under automation) */
 function revealHold() {
   if (SIM || !REVEAL || animMode() === 'off' || (typeof navigator !== 'undefined' && navigator.webdriver)) return null;
+  if (REVEAL.own) { REVEAL.el.classList.add('with-dlg'); return null; }        // the choice dialog opens at once, under the row
   return new Promise(res => { if (!REVEAL) return res(); REVEAL.done = res; });
 }
 /* ---------------------------------------------------------------------

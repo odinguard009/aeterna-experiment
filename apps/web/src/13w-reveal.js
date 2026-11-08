@@ -25,11 +25,20 @@ function revealView(ev) {
   el.addEventListener('click', e => { if (evT(e).closest('[data-cbzoom]')) return; revealClose(); });
   host.appendChild(el);
   const ms = animMode() === 'off' ? 900 : REVEAL_MS * (typeof spdF === 'function' ? spdF() : 1);
-  REVEAL = { el, done: null, timer: setTimeout(revealClose, ms) };
+  REVEAL = { el, done: null, own: !cpu, timer: setTimeout(revealTick, ms) };
+}
+/* your own reveal: the choice that follows (pick / order / put back) opens as a dialog while the row stays on screen above it,
+   so you choose with the revealed cards in view; the row closes when that dialog closes (2026-11-09, item 6) */
+function revealTick() {
+  if (!REVEAL) return;
+  if (REVEAL.own && typeof MODAL !== 'undefined' && MODAL) { REVEAL.el.classList.add('with-dlg'); REVEAL.timer = setTimeout(revealTick, 400); return; }
+  if (REVEAL.own && REVEAL.el.classList.contains('with-dlg')) return revealClose();
+  revealClose();
 }
 document.addEventListener('keydown', e => { if (REVEAL && ['Enter', 'Escape', ' '].includes(e.key)) { e.preventDefault(); revealClose(); } }, true);
 /** called by the engine (02d-effects-resolve.js revealedFx) after the view: wait until the view closes (not under automation) */
 function revealHold() {
   if (SIM || !REVEAL || animMode() === 'off' || (typeof navigator !== 'undefined' && navigator.webdriver)) return null;
+  if (REVEAL.own) { REVEAL.el.classList.add('with-dlg'); return null; }        // the choice dialog opens at once, under the row
   return new Promise(res => { if (!REVEAL) return res(); REVEAL.done = res; });
 }

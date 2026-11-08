@@ -1,5 +1,6 @@
 import re
 # Soul State / Void / Activate / trigger-order tests (v0.13.0). Every chk() is one numbered test.
+# Run: python3 tests/make_fixtures.py && PYTHONPATH=tests python3 tests/suites/mitra_tests.py   (PYTHONPATH=tests loads the test-only fixture cards such as TST-BST1, tests/sitecustomize.py)
 from playwright.sync_api import sync_playwright
 from waits import settle, ready
 import json, sys, time

@@ -165,3 +165,22 @@ test('RB-09 animations: Off leaves nothing running on the battle screen; Full ad
   assert.deepEqual(r, { off: { mode: 'off', running: 0, idle: false }, full: { burst: 1, idle: true, drop: true, skipped: true, idleOff: true } });
   assert.deepEqual(errors, []); await ctx.close();
 });
+
+test('RB-10 your own reveal stays above its choice dialog and closes with it; the PC hand shows name and BP without hover', async () => {
+  const { ctx, page, errors } = await open();
+  const r = await page.evaluate(async () => {
+    BS.testSetup(); const G = BS.G, P = G.p.player; G.active = P.key; BS.setStep(4); BS.render();
+    const ids = ['BS74-CX03', 'BS75-030'];
+    revealView({ type: 'reveal', side: 'player', ids, src: 'Divine Oracle' });
+    const pr = ask({ title: 'Pick', peek: true, html: 'x', cards: ids, buttons: ids.map(id => ({ label: BS.CARDS[id].name, value: id })) });
+    await new Promise(res => setTimeout(res, 30)); revealTick();
+    const el = document.querySelector('.ae-reveal'), above = el && el.classList.contains('with-dlg') && +getComputedStyle(el).zIndex > +getComputedStyle(document.getElementById('action-modal')).zIndex;
+    BS.closeModal(ids[0]); await pr; revealTick(); await new Promise(res => setTimeout(res, 300));
+    const closed = !document.querySelector('.ae-reveal');
+    P.hand = [BS.mkInst(Object.keys(BS.CARDS).find(k => BS.CARDS[k].type === 'Spirit' && BS.CARDS[k].levels && BS.CARDS[k].levels[0].bp))]; BS.render();
+    const c = document.querySelector('#view-playmat .hand-area .tcg-card'), bp = c.querySelector('.bp').getBoundingClientRect();
+    return { above, closed, bpVisible: bp.bottom <= innerHeight && bp.top >= 0 };
+  });
+  assert.deepEqual(r, { above: true, closed: true, bpVisible: true });
+  assert.deepEqual(errors, []); await ctx.close();
+});
