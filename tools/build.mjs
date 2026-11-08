@@ -65,6 +65,11 @@ function joinScript(parts, cards) {
     const fp = join(ROOT, 'data/index/flavor.json'), fl = existsSync(fp) ? readFileSync(fp, 'utf8') : '{}';
     js = js.replace('/*FLAVOR_START*//*FLAVOR_END*/', () => '/*FLAVOR_START*/const BUILTIN_FLAVOR = "' + deflateRawSync(Buffer.from(JSON.stringify(JSON.parse(fl)), 'utf8'), { level: 9 }).toString('base64') + '";/*FLAVOR_END*/');
   }
+  // 2026-11-08: illustrator + family per card id (data/index/card-meta.json, tools/fetch_flavor.py): same blob form, decoded on first use by the card page / Lore tab (own budget B17)
+  if (js.includes('/*META_START*//*META_END*/')) {
+    const mp = join(ROOT, 'data/index/card-meta.json'), md = existsSync(mp) ? readFileSync(mp, 'utf8') : '{}';
+    js = js.replace('/*META_START*//*META_END*/', () => '/*META_START*/const BUILTIN_META = "' + deflateRawSync(Buffer.from(JSON.stringify(JSON.parse(md)), 'utf8'), { level: 9 }).toString('base64') + '";/*META_END*/');
+  }
   // Rebirth back faces (data/index/rebirth-sides.json, tools/import_rebirth_sides.py): display only, never CARDS entries; same blob form as the flavor index
   if (js.includes('/*SIDES_START*//*SIDES_END*/')) {
     const sp = join(ROOT, 'data/index/rebirth-sides.json'), sd = existsSync(sp) ? readFileSync(sp, 'utf8') : '{}';

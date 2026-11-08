@@ -576,6 +576,8 @@
 .mk .artl{font-size:.7em;color:var(--text2);text-align:center;line-height:1.25;max-width:84px;overflow-wrap:anywhere}
 .mk .artl em{color:var(--text3);font-style:normal}
 .mk .flv{margin:0;padding:12px 16px 10px;border-left:4px solid var(--you);background:var(--panel3);font-style:italic;line-height:1.6;font-size:.92em;border-radius:0 8px 8px 0}
+.mk .cp-lore{display:flex;flex-direction:column;gap:6px}
+.mk .lore-meta{display:block;margin-top:4px;font-size:.78em;color:var(--text3)}
 .mk .flv cite{display:block;margin-top:6px;font-size:.8em;font-style:normal;color:var(--text3)}
 .mk .cardq{flex-direction:row!important;gap:22px!important;align-items:flex-start}
 .mk .cqf{width:200px;flex:none}

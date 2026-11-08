@@ -4,6 +4,11 @@
    compressed blob; this part only reads it. Display only: nothing here touches the rules.
    --------------------------------------------------------------------- */
 /*FLAVOR_START*//*FLAVOR_END*/
+/*META_START*//*META_END*/
+let LORE_META = null;
+const loreMeta = () => LORE_META || (LORE_META = (typeof BUILTIN_META === 'string' && BUILTIN_META) ? loadFlavor(BUILTIN_META) : {});   // { id: [illustrator, family] }, decoded on first use
+/** illustrator / family of a card for display: the wiki value, the family falls back to the card data; '' when unknown (never invented) */
+const loreInfo = id => { const m = loreMeta()[id] || [], c = CARDS[id] || {}; return { illustrator: m[0] || '', family: m[1] || (c.families || []).join(', ') }; };
 let LORE_SET = '', LORE_DATA = null;
 const lore = () => LORE_DATA || (LORE_DATA = (typeof BUILTIN_FLAVOR === 'string' && BUILTIN_FLAVOR) ? loadFlavor(BUILTIN_FLAVOR) : {});   // decoded on first use (the Library page), not at load
 /* Saga reading order (owner review 2026-10-27; docs/saga-map.md, from the VASSAL asset folder): a set code belongs to one of the 17 Sagas.
@@ -47,5 +52,5 @@ function renderLore() {
   $('lib-lore-prev').disabled = at === 0; $('lib-lore-next').disabled = at === series.length - 1;
   $('lib-lore-fs').innerHTML = [[0.9, 'A−'], [1, 'A'], [1.15, 'A+']].map(([v, l]) => `<button data-a="lib-lore-fs" data-v="${v}" aria-pressed="${LORE_FS === v}">${l}</button>`).join('');
   out.style.fontSize = `${LORE_FS}em`;
-  out.innerHTML = ids.map(id => `<article class="lore-item" data-a="zoom" data-v="${esc(id)}" style="--lc:${colorVar(CARDS[id].symbol)}" tabindex="0"><b>${esc(CARDS[id].name)}</b><span class="lore-id" translate="no">${esc(id)}</span><p>“${esc(lore()[id])}”</p></article>`).join('');
+  out.innerHTML = ids.map(id => `<article class="lore-item" data-a="zoom" data-v="${esc(id)}" style="--lc:${colorVar(CARDS[id].symbol)}" tabindex="0"><b>${esc(CARDS[id].name)}</b><span class="lore-id" translate="no">${esc(id)}</span><p>“${esc(lore()[id])}”</p>${loreInfo(id).illustrator ? `<small class="lore-meta">Illustrator · ${esc(loreInfo(id).illustrator)}</small>` : ''}</article>`).join('');
 }
