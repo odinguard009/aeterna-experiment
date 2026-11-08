@@ -31,7 +31,7 @@ for (const screen of ['pc', 'phone']) {
         btnClip: getComputedStyle(yes).clipPath, wide: document.documentElement.scrollWidth > innerWidth + 1 };
     });
     assert.equal(r.kind, 'EFFECT');
-    assert.equal(r.title, '✨ Sample Spirit');
+    assert.equal(r.title.trim(), 'Sample Spirit');  // Stage 2d: the emoji is an SVG icon now
     assert.notEqual(r.clip, 'none'); assert.equal(r.radius, '0px');
     assert.match(r.yes, /\bprimary\b/); assert.match(r.yes, /\byes\b/);
     assert.equal(r.yesBg, 'rgb(255, 212, 71)');

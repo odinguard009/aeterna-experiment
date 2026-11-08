@@ -31,7 +31,7 @@ test('V86-02 the viewer steps by frame and by turn; the history row watches and 
     /* eslint-disable no-undef */
     const sleep = ms => new Promise(res => setTimeout(res, ms));
     const bar = () => document.querySelector('#modal-card-desc .rv-bar')?.textContent || '';
-    const press = lbl => { const b = [...document.querySelectorAll('#modal-actions button')].find(x => x.textContent.toLowerCase().includes(lbl.toLowerCase())); b.click(); };
+    const press = lbl => { const b = [...document.querySelectorAll('#modal-actions button')].filter(x => x.textContent.toLowerCase().includes(lbl.toLowerCase())).pop(); b.click(); };
     const out = {};
     HISTORY.push({ t: Date.now(), fmt: 'eternal', you: 'Test', cpu: 'Test', won: true, turns: rec.final.turn, port: rec });
     BS.switchView('view-settings'); await sleep(50);
@@ -39,7 +39,7 @@ test('V86-02 the viewer steps by frame and by turn; the history row watches and 
     document.querySelector('[data-a="rv-watch"]').click();
     for (let k = 0; k < 200 && !bar(); k++) await sleep(50);
     out.first = bar(); press('Next'); await sleep(50); out.second = bar();
-    press('Turn ▶'); await sleep(50); out.turn = bar(); press('End'); await sleep(50); out.end = bar();
+    press('Turn'); await sleep(50); out.turn = bar(); press('End'); await sleep(50); out.end = bar();
     out.sides = document.querySelectorAll('#modal-card-desc .rv-side').length;
     press('Close'); await sleep(50); out.closed = !MODAL;
     BS.testSetup(); await sleep(50);                       // a match is open
