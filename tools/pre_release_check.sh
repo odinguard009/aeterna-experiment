@@ -16,6 +16,6 @@ run "size budgets B01-B04" node --test --test-name-pattern="^B0[1-4] " tests/uni
 wait
 fail=0
 for ((k=0; k<i; k++)); do
-  if [ "$(cat "$tmp/$k.rc")" = 0 ]; then echo "ok   ${names[$k]}"; else echo "FAIL ${names[$k]}"; tail -n 15 "$tmp/$k.log"; fail=1; fi
+  if [ "$(cat "$tmp/$k.rc")" = 0 ]; then echo "ok   ${names[$k]}"; else echo "FAIL ${names[$k]}"; { grep -E -A12 '^not ok|^ *not ok' "$tmp/$k.log" | head -n 80; echo "--- tail"; tail -n 25 "$tmp/$k.log"; } ; fail=1; fi
 done
 [ "$fail" = 0 ] && echo "pre-release gate: ok" || { echo "pre-release gate: FAILED" >&2; exit 1; }
