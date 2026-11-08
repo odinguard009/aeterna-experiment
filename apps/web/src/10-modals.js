@@ -61,13 +61,25 @@ function paintModal() {
   const used = new Set();
   const cardBtn = (b, i, id) => {
     used.add(id); const card = CARDS[id], lab = String(b.label || '').replace(IC_RE, '').trim();
-    const tx = cbNorm(lab) === cbNorm(card.name) ? `${esc(card.name)}<span class="cb-fx">${esc(plainFx(card))}</span>` : esc(lab);
-    return `<button class="modal-btn cardbtn ${b.cls || ''}" ${b.dis ? 'disabled' : ''} data-mi="${i}"><span class="cb-tx">${tx}</span><span class="cb-art" data-cbzoom="${esc(id)}" title="Card info">${cardFaceHTML(card, false)}</span></button>`;
+    /* 2026-11-08 (b): one look for every card option - the card name, a small zone tag, then the effect as a sentence (the printed
+       paragraph of the trigger when the engine names it, b.trg) in regular weight; no special colour (only a disabled state) */
+    let head = '', rest = lab;
+    const at = cbNorm(lab).indexOf(cbNorm(card.name));
+    if (cbNorm(lab) === cbNorm(card.name)) rest = plainFx(card), head = card.name;
+    else if (at >= 0 && lab.toLowerCase().includes(card.name.toLowerCase())) {
+      const k = lab.toLowerCase().indexOf(card.name.toLowerCase()), pre = lab.slice(0, k).replace(/[:\s]+$/, '');
+      head = card.name; rest = (pre ? pre + ' · ' : '') + lab.slice(k + card.name.length).replace(/^\s*(\[from [^\]]*\]|\[from Soul State\])?\s*[:—-]?\s*/, '');
+    }
+    if (b.trg && typeof fxParagraph === 'function') { const para = fxParagraph(card, b.trg, b.trgN); if (para && para.replace(/[^a-z]/gi, '').length > String(b.trg).replace(/[^a-z]/gi, '').length + 4) rest = (b.pay ? b.pay + ' · ' : '') + para; }
+    const zone = b.zone ? `<span class="fx-tag zone">${esc(b.zone)}</span>` : '';
+    const tx = head ? `<b class="cb-nm">${esc(head)}</b>${zone}<span class="cb-fx">${esc(rest)}</span>` : `${zone}${esc(lab)}`;
+    return `<button class="modal-btn cardbtn${/\bcancel\b/.test(b.cls || '') ? ' cancel' : ''}" ${b.dis ? 'disabled' : ''} data-mi="${i}"><span class="cb-tx">${tx}</span><span class="cb-art" data-cbzoom="${esc(id)}" title="Card info">${cardFaceHTML(card, false)}</span></button>`;
   };
   $('modal-actions').innerHTML = btns.map((b, i) => b.hidden ? '' : cid(b) ? cardBtn(b, i, cid(b)) :
     `<button class="modal-btn ${b.cls || ''}${yes && /\bprimary\b/.test(b.cls || '') ? ' yes' : ''}" ${b.dis ? 'disabled' : ''} data-mi="${i}">${iconize(titleCase(b.label))}</button>`).join('')
     + (c.peek && G ? `<button class="modal-btn blue" data-peek="1">${icoSVG('🔍')}View Field</button>` : '');
   $('modal-actions').classList.toggle('cards', used.size > 0);
+  if (used.size) requestAnimationFrame(() => document.querySelectorAll('#modal-actions .cardbtn .cb-tx').forEach(t => cbMore(t)));
   if (used.size) {
     dqa('#modal-card-desc .card-strip .mull-card').forEach(e => { if (used.has(e.dataset.v)) e.remove(); });
     dqa('#modal-card-desc .card-strip').forEach(e => { if (!e.children.length) { const h = e.previousElementSibling; if (h && h.classList.contains('strip-head')) h.remove(); e.remove(); } });
@@ -77,12 +89,17 @@ const cbNorm = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
 /** effect text of a card as one plain line (for the card buttons) */
 const plainFx = card => String(card.desc || card.text || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 /** which card a dialog button stands for: its value is a card id of the dialog, or its label starts with the name of one */
+/** a card option whose text does not fit shows it: a fade at the bottom edge until the text is scrolled to its end */
+function cbMore(t) { const more = t.scrollHeight > t.clientHeight + 2 && t.scrollTop + t.clientHeight < t.scrollHeight - 2; t.classList.toggle('more', more); }
+document.addEventListener('scroll', e => { const t = e.target; if (t && t.classList && t.classList.contains('cb-tx')) cbMore(t); }, true);
 function cardOfBtn(c) {
   const ids = (c.cards || []).map(x => (typeof x === 'string' ? x : x && x.id)).filter(id => CARDS[id]);
-  if (!ids.length) return () => null;
+  const own = b => (b && !b.hidden && b.value != null && b.card && CARDS[b.card] ? b.card : null);   // the engine names the source card (b.card): no name matching needed
+  if (!ids.length) return own;
   const byName = ids.map(id => [cbNorm(CARDS[id].name), id]).filter(x => x[0]).sort((a, b) => b[0].length - a[0].length);
   return b => {
     if (!b || b.value == null || b.hidden) return null;
+    if (own(b)) return own(b);
     if (typeof b.value === 'string' && ids.includes(b.value)) return b.value;
     const l = cbNorm(String(b.label || '').replace(IC_RE, ''));
     const hit = byName.find(([n]) => l.startsWith(n)); return hit ? hit[1] : null;

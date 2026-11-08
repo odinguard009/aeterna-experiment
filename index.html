@@ -2451,7 +2451,6 @@ html.layout-pc #view-lobby .lob-ctl{top:12px;left:56px;right:auto;bottom:auto}
 html.layout-pc #view-lobby .herotop>.l{padding-top:62px}
 }
 html.layout-pc body[data-view="view-lobby"] .bugfab,body[data-view="view-lobby"].mk .bugfab{display:none}
-@container fr (max-width:700px){body[data-view="view-lobby"].mk .bugfab{display:inline-flex}}
 #view-lobby .lob-foot{display:none}
 @container fr (max-width:700px){
 #view-lobby .lob-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;margin:6px 14px 22px;padding:10px 12px;font-size:.74em;color:var(--text2);text-align:center;border-top:1px solid var(--line)}
@@ -2713,6 +2712,128 @@ html.layout-mobile .ls-turn{display:none}
 .ls-side.l{grid-area:cl}.ls-row.cpu{grid-area:cf}.ls-side.r{grid-area:cr}.ls-band{grid-area:bd}
 .ls-side.l.b{grid-area:yl}.ls-row.you{grid-area:yf}.ls-side.r.b{grid-area:yr}.ls-hand{grid-area:hd}
 html.layout-pc #view-playmat .hand-area .tcg-card .mag-btn{top:30%;bottom:auto;left:4px;width:22px;height:22px}
+.fx-tag{display:inline-block;font:800 calc(9.5px*var(--t))/1 var(--f-display,inherit);letter-spacing:.08em;text-transform:uppercase;padding:3px 6px;margin-left:6px;vertical-align:1px;clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%);background:var(--ae-chip,#1d2430);color:var(--ae-text2,#c9d1dc)}
+.fx-tag.fxt-opt{background:color-mix(in srgb,var(--you) 22%,transparent);color:var(--you-text,var(--you))}
+.fx-tag.fxt-mand{background:#ffb84733;color:#ffc35c}
+.fx-tag.cpu{background:color-mix(in srgb,var(--cpu) 28%,transparent);color:#ffb3b8}
+.fxo-lead{margin:0 0 8px}
+.fxo-count{font:800 calc(11px*var(--t))/1 var(--f-display,inherit);letter-spacing:.08em;text-transform:uppercase;color:var(--ae-text3,#8a93a3);margin-bottom:8px}
+.fxo-list{display:grid;gap:8px;max-height:min(52vh,460px);overflow-y:auto;overscroll-behavior:contain;padding:2px 4px 2px 2px;scrollbar-width:thin}
+.fxp{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;min-height:104px;padding:8px 10px 8px 14px;text-align:left;background:var(--ae-panel2,#151a22);border:1px solid var(--ae-line2,#ffffff22);clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.fxo-row{cursor:pointer;transition:border-color .15s,background .15s}
+.fxo-row:hover{border-color:var(--you)}
+.fxo-row.set{border-color:var(--you);background:color-mix(in srgb,var(--you) 9%,var(--ae-panel2,#151a22))}
+.fxo-row.skip .fxp-t{opacity:.55;text-decoration:line-through}
+.fxp-n{position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:900 calc(13px*var(--t))/1 var(--f-num,inherit);background:#ff9f1a;color:#1a1000;box-shadow:0 2px 6px #0008;z-index:2}
+.fxp-n:empty{display:none}
+.fxo-row.set,html.layout-mobile .fxo-row.set{padding-left:34px}
+.fxp-l{min-width:0;padding-left:14px}
+.fxp-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;margin-bottom:4px}
+.fxp-h b{font-size:calc(13px*var(--t));margin-right:2px}
+.fxp-t{max-height:4.1em;overflow-y:auto;font-size:calc(12.5px*var(--t));line-height:1.35;font-weight:400;overscroll-behavior:contain;scrollbar-width:thin;mask-image:linear-gradient(180deg,#000 80%,#0000);-webkit-mask-image:linear-gradient(180deg,#000 80%,#0000)}
+.fxp-t:hover,.fxp-t:focus{mask-image:none;-webkit-mask-image:none}
+.fxp-art{width:62px;aspect-ratio:63/88;border-radius:4px;overflow:hidden;cursor:zoom-in;flex:none}
+.fxp-art .cface{width:100%;height:100%;object-fit:cover;font-size:calc(6px*var(--t))}
+.fxp-art .cface.ph .ph-txt{display:none}
+.fxo-yn{display:inline-flex;gap:4px;margin-top:6px}
+.fxo-yn button{min-width:52px;height:28px;padding:0 10px;font:800 calc(11px*var(--t))/1 var(--f-display,inherit);text-transform:uppercase;background:var(--ae-chip,#1d2430);color:var(--ae-text2,#c9d1dc);border:1px solid var(--ae-line2,#ffffff22);cursor:pointer}
+.fxo-yn button.on{background:var(--you);color:var(--you-ink,#04140f);border-color:var(--you)}
+.fxo-yn button[data-fno].on{background:#5b2a30;color:#ffd5d8;border-color:#ff6b74}
+.fxc{margin-top:2px}
+html.layout-mobile .fxp{min-height:92px;padding:8px 8px 8px 12px}
+html.layout-mobile .fxp-art{width:52px}
+html.layout-mobile .fxo-list{max-height:46vh}
+#action-modal:has(.fxo-list) #modal-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#action-modal:has(.fxo-list) #modal-actions .modal-btn{min-height:36px;font-size:calc(11.5px*var(--t));padding:6px 8px}
+#action-modal:has(.fxo-list) #modal-actions .modal-btn.primary{grid-column:1/-1;min-height:44px;font-size:calc(14px*var(--t))}
+#modal-actions .modal-btn.cardbtn .cb-nm{font-weight:700;margin-right:2px}
+#modal-actions .modal-btn.cardbtn .fx-tag{margin-left:6px}
+#modal-actions .modal-btn.cardbtn .cb-tx.more{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+#modal-actions .modal-btn.cardbtn .cb-tx::-webkit-scrollbar{width:4px}
+#modal-actions .modal-btn.cardbtn .cb-tx::-webkit-scrollbar-thumb{background:var(--you,#2dd4bf);border-radius:2px}
+#modal-actions .modal-btn.cardbtn:not(:disabled):hover{border-color:var(--you)}
+.field-row .fslot.has-marks,.field-row .fslot.has-brave{position:relative}
+.st-marks{position:absolute;right:calc(85.8% + 1px);top:16%;z-index:4;display:flex;flex-direction:column;align-items:flex-end;gap:3px;pointer-events:auto}
+.st-marks .stm{min-width:18px;height:18px;padding:0 3px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;gap:1px;background:#0b0f16ee;border:1px solid #ffffff40;color:#e8eef7;box-shadow:0 1px 4px #000a;font:800 9px/1 var(--f-num,inherit)}
+.st-marks .stm svg{width:11px;height:11px;fill:currentColor}
+.st-marks .stm b{font-weight:800;font-size:9px}
+.st-marks .stm-noatk,.st-marks .stm-noblk{color:#ff8a8f;border-color:#ff5a6466}
+.st-marks .stm-immune,.st-marks .stm-nodes,.st-marks .stm-noret{color:#7fe3ff;border-color:#41c7ff66}
+.st-marks .stm-bpup{color:#6ff0b0;border-color:#2dd4bf66}.st-marks .stm-bpdn{color:#ff8a8f}
+.st-marks .stm-sym{color:#ffd56b;border-color:#ffc35c66}.st-marks .stm-brave{color:#ffb35c}
+html.layout-mobile .st-marks .stm{min-width:15px;height:15px;font-size:8px}html.layout-mobile .st-marks .stm svg{width:9px;height:9px}
+.live-st.marks{color:var(--you-text,#7fe3ff)}
+.field-row .fslot.has-brave{position:relative}
+.field-row .fslot.has-brave>*{grid-area:1/1}
+.field-row .fslot .brave-under{height:100%;width:auto;aspect-ratio:var(--card-ar,63/88);transform:translate(16%,-9%) scale(.94);z-index:0;opacity:.95;filter:brightness(.8);pointer-events:none;margin:0}
+.field-row .fslot .brave-under .name{font-size:calc(7px*var(--t,1))}
+.field-row .fslot.has-brave>.tcg-card{position:relative;z-index:1}
+@keyframes ae-canact{0%,100%{box-shadow:0 0 0 1px var(--you,#2dd4bf),0 0 6px 1px color-mix(in srgb,var(--you,#2dd4bf) 55%,transparent)}50%{box-shadow:0 0 0 2px var(--you,#2dd4bf),0 0 14px 4px color-mix(in srgb,var(--you,#2dd4bf) 70%,transparent)}}
+.tcg-card.can-act,.soul-area.can-act,.tr-half.can-act{animation:ae-canact 1.8s ease-in-out infinite}
+.tcg-card.can-act.still,.soul-area.can-act.still,.tr-half.can-act.still{animation:none;box-shadow:0 0 0 2px var(--you,#2dd4bf),0 0 8px 1px color-mix(in srgb,var(--you,#2dd4bf) 55%,transparent)}
+.ae-reveal{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;background:radial-gradient(ellipse at center,#05080dd9 0%,#05080d99 55%,#05080d40 100%);cursor:pointer;animation:rvIn .22s ease-out both}
+html.layout-pc:has(#view-playmat.active .has-cp) .ae-reveal{right:240px}
+.ae-reveal.out{animation:rvOut .2s ease-in both}
+.ae-reveal .rv-ban{display:flex;align-items:center;gap:10px;padding:8px 18px 8px 12px;background:linear-gradient(90deg,color-mix(in srgb,var(--you) 30%,#0b0f16),#0b0f16ee);border-left:3px solid var(--you);clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%);font:800 calc(14px*var(--t,1))/1.2 var(--f-display,inherit);color:#eaf6ff;max-width:min(92vw,640px)}
+.ae-reveal.cpu .rv-ban{background:linear-gradient(90deg,color-mix(in srgb,var(--cpu) 30%,#0b0f16),#0b0f16ee);border-left-color:var(--cpu)}
+.ae-reveal .rv-who{font-size:.72em;letter-spacing:.12em;padding:3px 6px;background:var(--you);color:#06231d}.ae-reveal.cpu .rv-who{background:var(--cpu);color:#2a0507}
+.ae-reveal .rv-what{font-size:.72em;letter-spacing:.12em;opacity:.75;text-transform:uppercase}
+.ae-reveal .rv-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:min(94vw,900px)}
+.ae-reveal .rv-card{width:clamp(78px,calc(min(94vw,900px) / var(--n) - 14px),150px);aspect-ratio:63/88;padding:0;border:0;background:none;cursor:zoom-in;animation:rvCard .38s cubic-bezier(.2,.8,.3,1.2) both;animation-delay:calc(var(--i) * 90ms)}
+.ae-reveal .rv-card .cface{width:100%;height:100%;box-shadow:0 6px 20px #000c,0 0 0 2px #ffffff30}
+.ae-reveal .rv-toast{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 14px;background:#0b0f16ee;border:1px solid #ffffff22;font:600 calc(12.5px*var(--t,1))/1.3 inherit;color:#dfe8f3}
+.ae-reveal .rv-tap{font-size:.8em;opacity:.6}
+html.layout-mobile .ae-reveal .rv-card{width:clamp(64px,calc(92vw / var(--n) - 10px),118px)}
+.ae-reveal.calm,.ae-reveal.calm .rv-card{animation:none}
+@keyframes rvIn{from{opacity:0}to{opacity:1}}
+@keyframes rvOut{to{opacity:0}}
+@keyframes rvCard{from{opacity:0;transform:translateY(24px) rotateY(80deg) scale(.85)}to{opacity:1;transform:none}}
+.rs{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:4px 0 2px}
+.rs-sub{font:700 calc(11px*var(--t,1))/1 var(--f-display,inherit);letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+.rs-big{font:900 italic calc(46px*var(--t,1))/1 var(--f-display,inherit);letter-spacing:.04em;color:var(--you);text-shadow:0 0 24px color-mix(in srgb,var(--you) 60%,transparent);animation:rsPop .5s cubic-bezier(.2,.9,.3,1.3) both}
+.rs.lose .rs-big{color:var(--cpu);text-shadow:0 0 24px color-mix(in srgb,var(--cpu) 60%,transparent)}
+.rs.draw .rs-big,.rs.watch .rs-big{color:#ffd56b;text-shadow:0 0 20px #ffd56b66}
+.rs-why{font-size:calc(12.5px*var(--t,1));opacity:.85;max-width:52ch}
+.rs-decks{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;width:100%;margin-top:4px}
+.rs-deck{display:flex;align-items:center;gap:8px;padding:6px 8px;background:var(--ae-panel2,#151a22);border:1px solid #ffffff1f;text-align:left;min-width:0}
+.rs-deck:last-child{flex-direction:row-reverse;text-align:right}
+.rs-dk-art:empty{display:none}.rs-dk-art{width:40px;height:56px;flex:none;overflow:hidden;border-radius:3px}.rs-dk-art .cface{width:100%;height:100%;font-size:5px}.rs-dk-art .cface .ph-txt{display:none}
+.rs-dk-tx{display:flex;flex-direction:column;gap:2px;min-width:0}.rs-dk-tx small{font-size:calc(10px*var(--t,1));opacity:.65;text-transform:uppercase;letter-spacing:.08em}.rs-dk-tx b{font-size:calc(13px*var(--t,1));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rs-vs{font:900 italic 14px/1 var(--f-display,inherit);opacity:.6}
+.rs-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;width:100%}
+.rs-tile{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;background:var(--ae-panel2,#151a22);border:1px solid #ffffff1f;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.rs-tile b{font:900 calc(22px*var(--t,1))/1 var(--f-num,inherit)}.rs-tile small{font-size:calc(9.5px*var(--t,1));opacity:.7;text-transform:uppercase;letter-spacing:.06em}
+html.layout-mobile .rs-tiles{gap:4px}html.layout-mobile .rs-tile{padding:6px 2px}html.layout-mobile .rs-tile b{font-size:calc(18px*var(--t,1))}html.layout-mobile .rs-tile small{font-size:calc(8px*var(--t,1));letter-spacing:0}
+.modal-box[data-kind="RESULT"]:has(.rs) .modal-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html.layout-mobile .rs-decks{grid-template-columns:1fr;gap:6px}html.layout-mobile .rs-vs{display:none}html.layout-mobile .rs-deck:last-child{flex-direction:row;text-align:left}
+#action-modal .modal-box[data-kind="RESULT"] #modal-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#action-modal .modal-box[data-kind="RESULT"] #modal-actions .modal-btn.primary{grid-column:1/-1}
+#rs-reopen{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:95;min-width:180px;width:auto}
+.rs-dl-n{margin:0 0 6px;opacity:.75}
+@keyframes rsPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rs-big{animation:none}}
+html:not(.layout-pc) #view-lobby .lob-ctl{align-self:flex-end;margin:6px 4px 0;order:99}
+html:not(.layout-pc) #view-lobby .lob-ctl .btn{min-height:32px;padding:4px 10px;font-size:calc(11px*var(--t,1));opacity:.85}
+html:not(.layout-pc) #view-lobby #home-tiles .tile2,html:not(.layout-pc) #view-lobby #home-tiles .tile2>span{min-width:0}
+html:not(.layout-pc) #view-lobby #home-tiles .tile2 b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:calc(12px*var(--t,1));letter-spacing:0}
+html:not(.layout-pc) #view-lobby #home-tiles .tile2 .ic{width:26px;height:26px;flex:none}
+html:not(.layout-pc) #view-lobby #home-tiles .tile2{gap:6px;padding-left:9px;padding-right:6px}
+html:not(.layout-pc) #view-lobby .hero.scroll{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+#ae-fx .ae-a-burst{position:fixed;pointer-events:none;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c,#fff) 85%,#fff) 0%,color-mix(in srgb,var(--c,#fff) 45%,transparent) 32%,transparent 66%);animation:aeBurst .6s ease-out both;mix-blend-mode:screen}
+#ae-fx .ae-a-burst.big{animation-duration:.7s}
+@keyframes aeBurst{0%{opacity:0;transform:scale(.3)}25%{opacity:1}100%{opacity:0;transform:scale(1.6)}}
+#ae-fx .ae-rib{overflow:hidden}
+#ae-fx .ae-rib::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#ffffff40 48%,transparent 66%);transform:translateX(-100%);animation:aeSweep .9s .12s ease-out both;pointer-events:none}
+@keyframes aeSweep{to{transform:translateX(100%)}}
+#ae-idle{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+#ae-idle i{position:absolute;left:var(--x);top:50%;width:4px;height:4px;border-radius:50%;background:var(--s);box-shadow:0 0 8px 2px color-mix(in srgb,var(--s) 60%,transparent);opacity:0;animation:aeDrift var(--d) linear var(--w) infinite}
+@keyframes aeDrift{0%{opacity:0;transform:translateY(calc(var(--y) * 40vh)) scale(.6)}15%{opacity:.45}85%{opacity:.3}100%{opacity:0;transform:translateY(calc(var(--y) * -10vh)) scale(1)}}
+@media (prefers-reduced-motion:reduce){#ae-idle{display:none}#ae-fx .ae-rib::after{animation:none;display:none}}
+html.anim-off #view-playmat .step-chip.active,html.anim-off .mk .stp.on,html.anim-off #ae-idle i{animation:none!important}
+.fxo-row:focus-visible,.ae-reveal .rv-card:focus-visible{outline:2px solid var(--you);outline-offset:2px}
+.rs-tile b,.fxo-count{font-variant-numeric:tabular-nums}
+.rs-big{text-wrap:balance}
+.ae-reveal,.fxo-list{overscroll-behavior:contain}
 </style>
 </head>
 <body>
@@ -3159,7 +3280,7 @@ const MAGIC_FX = {
   REVEAL_ADD: { side: null, text: (v, m) => `Reveal ${v} cards from your decktop. Add one matching card per name keyword to your Hand and discard the rest.`,
     apply: (p, opp, t, v, m) => {
       const top = p.deck.splice(0, Math.min(v, p.deck.length)); let added = 0;
-      log(`${who(p)} ${p.cpu ? 'reveals' : 'reveal'} ${top.map(x => CARDS[x.id].name).join(', ') || 'nothing'}.`);
+      log(`${who(p)} ${p.cpu ? 'reveals' : 'reveal'} ${top.map(x => CARDS[x.id].name).join(', ') || 'nothing'}.`); if (top.length) io.view({ type: 'reveal', side: p.key, ids: top.map(x => x.id), src: typeof FX_NOW === 'string' ? FX_NOW : '' });
       const keep = new Set();
       for (const key of (m && m.match && m.match.name) || []) { const x = top.find(y => !keep.has(y) && CARDS[y.id].name.toLowerCase().includes(key.toLowerCase())); if (x) keep.add(x); }
       for (const x of top) { if (keep.has(x)) { p.hand.push(x); added++; } else p.trash.push(x); }
@@ -3296,17 +3417,20 @@ applyTheme();
      burst {side, id}       v0.126.0 (U14d3): the set Burst of `side` is flipped to resolve; display only
      played {side, id}      2026-11-08: a card of `side` was played (summoned); display only (the centre preview queue), hosts may ignore it
      acted {seat, ok}       v0.84.0: the seat's intent (answer to an action decision) was applied (ok) or refused
+     reveal {side, ids, src} 2026-11-08: cards an effect reveals (src = the effect's card name); display only
+   io.hold(kind)            2026-11-08: a promise the engine awaits after a display record ('reveal': until the player has seen it), or null (no wait)
    --------------------------------------------------------------------- */
-const VIEW_TYPES = ['board', 'decks', 'screen', 'reset', 'matchEnd', 'acted', 'effect', 'core', 'draw', 'burst', 'played'];
+const VIEW_TYPES = ['board', 'decks', 'screen', 'reset', 'matchEnd', 'acted', 'effect', 'core', 'draw', 'burst', 'played', 'reveal'];      // reveal (2026-11-08): cards an effect reveals {side, ids, src}
 /** @typedef {{ type: string, id?: string, winner?: string }} ViewRecord */
-/** @typedef {{ name: string, view: (ev: ViewRecord) => void, log: (text: string) => void, decide: (p: any, d: any) => Promise<any> }} Host */
+/** @typedef {{ name: string, view: (ev: ViewRecord) => void, log: (text: string) => void, decide: (p: any, d: any) => Promise<any>, hold?: (kind: string) => Promise<any> | null }} Host */
 /** @type {Host} */
-const HOST_NONE = { name: 'none', view: () => {}, log: () => {}, decide: () => Promise.reject(new Error('io.decide: no host answers decisions (bind one with bindHost)')) };
+const HOST_NONE = { name: 'none', view: () => {}, log: () => {}, hold: () => null, decide: () => Promise.reject(new Error('io.decide: no host answers decisions (bind one with bindHost)')) };
 const io = {
   host: HOST_NONE,
   view(ev) { this.host.view(ev); },
   log(text) { this.host.log(text); },
-  decide(p, d) { return this.host.decide(p, d); }
+  decide(p, d) { return this.host.decide(p, d); },
+  hold(kind) { return this.host.hold ? this.host.hold(kind) : null; }
 };
 /** Binds a host ({name, view, log, decide}); missing handlers fall back to the no-op host. Returns the previous host. */
 function bindHost(h) {
@@ -4517,8 +4641,10 @@ function parseEffects(arr) {
 /* an effect can resolve when at least one action that does not depend on a previous action ({"prev":true}) is possible */
 function fxCan(c, e) { return e.actions.some(a => { const d = FX_ACTIONS[a.do]; if (!d) return fxUnknown('action', a.do); return !(a.if && a.if.prev === true) && (!d.can || d.can(c, a)); }); }
 /* run the actions of one effect. Each action sets ctx.did = false when it could not do anything; the next action can test {"prev":true/false} */
+let FX_NOW = '';
 async function runActions(c, e, trg) {
   let last = false;
+  if (c.src && CARDS[c.src.id]) FX_NOW = CARDS[c.src.id].name;      // the effect source named by reveal views (not game state)
   if (c.src && c.src.id) { let text = ''; try { text = fxDescribe(e); } catch (x) { /* an unknown action name: the strict / release handling below reports it */ } io.view({ type: 'effect', side: c.p.key, id: c.src.id, text, trg: trg || '' }); if (text && CARDS[c.src.id]) log(`Effect · ${who(c.p)}: ${CARDS[c.src.id].name}${trg ? ' (' + String(trg).toLowerCase().replace(/_/g, ' ') + ')' : ''} — ${text}`); }   // v0.125.0 U14d2: the Effect Active panel (display only, never changes the match)
   for (const a of e.actions) {
     if (G.over) return;
@@ -4624,24 +4750,50 @@ async function flushDerived() {
     await braveSummonedEvs(evs);
   }
 }
+/* 2026-11-08 owner review (Aegis-style): the human turn player orders the whole pool of simultaneous effects in one sheet (numbered,
+   optional ones with Yes / No, mandatory ones marked), and every own effect asks before it resolves: optional = Yes / No, mandatory =
+   Resolve (setting confirmEffects; off for automation, so sims, the CPU and replays are unchanged). */
+const confirmEffects = () => (SETTINGS.confirmEffects != null ? !!SETTINGS.confirmEffects : !SIM && !(typeof navigator !== 'undefined' && navigator.webdriver));
+const fxItem = (x, turnP) => ({ id: x.f.id, uid: x.f.uid, owner: x.owner === turnP ? 'you' : 'cpu', trg: FX_TRIGGER_TEXT[x.trg] || x.trg, desc: fxDescribe(x.e), optional: !!x.e.optional, zone: zoneOfInst(x.owner, x.f) });
+function zoneOfInst(p, f) {
+  if (!p || !f) return '';
+  return p.spirits.includes(f) || (p.nexus || []).includes(f) ? 'Field' : (p.soulState || []).includes(f) ? 'Soul State' : p.trash.includes(f) ? 'Trash' : p.hand.includes(f) ? 'Hand'
+    : p.mirage === f ? 'Burst/Mirage' : p.burst === f ? 'Burst' : (p.removed || []).includes(f) ? 'Removed' : '';
+}
 async function resolvePool(pending) {
+  let planned = null, answered = new Map();             // planned: the order the human chose (pool items); answered: Yes/No already given in the sheet
   while (pending.length) {
     if (G.over) return;
     const cands = pending.filter(fxValid);
     if (!cands.length) return;
     const turnP = G.p[G.active];
     let chosen = cands.find(x => x.owner === turnP) || cands[0];                  // CPU turn player: its own effects first, in card order
-    if (cands.length > 1 && !turnP.cpu) {
-      const v = await ask({ title: '⚡ Order of triggered effects', peek: true, html: 'Several effects trigger at the same time. As the turn player, choose which one resolves first.',
-        buttons: cands.map((x, i) => ({ label: `${x.owner === turnP ? '' : 'CPU · '}${CARDS[x.f.id].name}: [${FX_TRIGGER_TEXT[x.trg]}] ${fxDescribe(x.e)}`.slice(0, 120), cls: 'primary', value: i })) });
-      chosen = cands[Number.isInteger(v) ? v : 0] || cands[0];
+    if (planned) chosen = planned.find(x => cands.includes(x)) || chosen;
+    else if (cands.length > 1 && !turnP.cpu) {
+      const items = cands.map(x => fxItem(x, turnP));
+      const v = await ask({ title: '⚡ Order Pending Effects', peek: true, order: items, wide: true,
+        html: 'Several effects trigger at the same time. As the turn player you choose the order: tap the effects in the order they resolve.',
+        buttons: [{ label: 'Resolve In Shown Order', cls: 'primary', value: 'default' }].concat(cands.map((x, i) => ({ label: `${x.owner === turnP ? '' : 'CPU · '}${CARDS[x.f.id].name}: [${FX_TRIGGER_TEXT[x.trg]}] ${fxDescribe(x.e)}`.slice(0, 120), value: i, hidden: true }))) });
+      let ord = cands.slice();
+      if (v && typeof v === 'object' && Array.isArray(v.order)) {
+        ord = v.order.map(i => cands[i]).filter(Boolean); cands.forEach(x => { if (!ord.includes(x)) ord.push(x); });
+        (v.skip || []).forEach(i => { if (cands[i]) answered.set(cands[i], false); });
+        (v.yes || []).forEach(i => { if (cands[i]) answered.set(cands[i], true); });
+      } else if (Number.isInteger(v) && cands[v]) ord = [cands[v]].concat(cands.filter(x => x !== cands[v]));      // the one-at-a-time answer of the old prompt
+      planned = ord; chosen = ord[0];
     }
     pending = cands.filter(x => x !== chosen);
     const { owner, opp, f, idx, e, trg, trigger, ctx } = chosen, card = CARDS[f.id], c = { p: owner, opp, src: f, ctx };
-    if (e.optional && !owner.cpu) {
-      const yes = await ask({ title: `✨ ${card.name}`, peek: true, html: `[${FX_TRIGGER_TEXT[trg]}] You can ${esc(fxDescribe(e))}.`,
-        buttons: [{ label: 'Use effect', cls: 'primary', value: true }, { label: 'Skip', cls: 'cancel', value: false }] });
+    if (!owner.cpu && answered.has(chosen)) { if (!answered.get(chosen)) continue; }
+    else if (e.optional && !owner.cpu) {
+      const yes = await ask({ title: `✨ ${card.name}`, peek: true, cards: [f.id], confirmFx: { optional: true, trg: FX_TRIGGER_TEXT[trg], zone: zoneOfInst(owner, f) },
+        html: `<span class="fx-tag fxt-opt">Optional</span> [${FX_TRIGGER_TEXT[trg]}] You can ${esc(fxDescribe(e))}.`,
+        buttons: [{ label: 'Yes · Use Effect', cls: 'primary', value: true }, { label: 'No · Skip', cls: 'cancel', value: false }] });
       if (!yes) continue;
+    } else if (!owner.cpu && confirmEffects()) {
+      await ask({ title: `✨ ${card.name}`, peek: true, cards: [f.id], confirmFx: { optional: false, trg: FX_TRIGGER_TEXT[trg], zone: zoneOfInst(owner, f) },
+        html: `<span class="fx-tag fxt-mand">Mandatory</span> [${FX_TRIGGER_TEXT[trg]}] ${esc(fxDescribe(e))}.`,
+        buttons: [{ label: 'Resolve', cls: 'primary', value: true }] });
     }
     if (e.once) markUsed(owner, f, idx, e);
     log(`${card.name}: [${trigger === 'ADVENT' && trg === 'SUMMONED' ? 'When Advents' : FX_TRIGGER_TEXT[trg]}] ${fxDescribe(e)}.`);
@@ -4831,6 +4983,9 @@ function markUsed(p, f, idx, e) { const k = e.onceKey || idx; if (e.sameName) { 
    otherwise leave with the rest (the Eternal manual VER.17.0 gives no timing; chosen ruling, see docs/manual-notes.md). Optional for the human, the CPU always uses it. */
 async function revealedFx(p) {
   if (!G || G.over) return;
+  /* 2026-11-08 (b): the revealed cards are shown first (web: a row in the middle of the battle area with a banner and a toast;
+     the host decides how long through io.hold, web: revealHold in 13w-reveal.js), then their REVEALED effects and the action's own handling follow */
+  if (p.revealed && p.revealed.length) { io.view({ type: 'reveal', side: p.key, ids: p.revealed.map(x => x.id), src: FX_NOW }); const h = io.hold('reveal'); if (h) await h; }
   for (const x of p.revealed.slice()) {
     const card = CARDS[x.id]; if (!card.effects) continue;
     for (let idx = 0; idx < card.effects.length; idx++) {
@@ -11086,6 +11241,21 @@ async function askBlock(att, D, blockers, must, bound) {
   if (D.cpu) return must ? (bound || blockers).slice().sort((x, y) => bpOf(x) - bpOf(y))[0] : null;   // the same fallback the inline CPU had in 08-battle.js
   return must ? blockers[0] : null;
 }
+/** 2026-11-08 owner review: Legacy is optional ("you can banish ..."), so a human player is asked before it is used.
+ *  No = the card is paid without Legacy (p.legacyOff until the payment). Returns false when the player cancels. */
+async function askLegacy(p, card, L) {
+  p.legacyOff = null;
+  if (!p || p.cpu || !card || !card.legacy || !confirmEffects()) return true;
+  const lp = legacyPlan(p, card); if (!lp) return true;
+  const withL = effCost(p, card); p.legacyOff = card.id; const without = effCost(p, card); p.legacyOff = null;
+  const names = lp.cards.map(t => CARDS[t.id].name).join(', ');
+  const v = await ask({ title: `✨ ${card.name}: Legacy`, peek: true, cards: [card.id], confirmFx: { optional: true, trg: 'Legacy', zone: 'Hand' },
+    html: `<span class="fx-tag fxt-opt">Optional</span> [Legacy] Banish ${lp.n} EX-symbol card${lp.n === 1 ? '' : 's'} from your Trash (${esc(names)}) to pay ${withL} instead of ${without}.`,
+    buttons: [{ label: 'Yes · Use Legacy', cls: 'primary', value: 'yes' }, { label: `No · Pay ${without}`, value: 'no', dis: without + (L || 0) > coresAvailable(p) }, { label: 'Cancel', cls: 'cancel', value: null }] });
+  if (v == null) return false;
+  if (v === 'no') p.legacyOff = card.id;
+  return true;
+}
 /** Ask the player when the Reserve cannot cover the cost, or (setting `payPick`) whenever there is a choice of cores. */
 function wantPayChoice(p, c, L) { return c > 0 && !p.cpu && (reserveTotal(p) < c + (L || 0) || (!!G.payPick && (p.reserve.soul || fieldList(p).some(f => freeCores(f) > 0)))); }
 /** A plan from the host must pay exactly `c` cores that exist; anything else (a bad replay or client) falls back to the automatic plan. */
@@ -11103,8 +11273,12 @@ async function askPayment(card, c, L) {
 }
 const uniqById = L => { const seen = new Set(); return L.filter(x => (seen.has(x.id) ? false : (seen.add(x.id), true))); };
 /* target + payment for a human Magic cast; returns { inst, target, plan } or null when cancelled */
-async function prepareHumanMagic(p, inst, ctx, free) {
+async function prepareHumanMagic(p, inst, ctx, free) {          // a cancel drops a No to Legacy (2026-11-08)
+  const r = await prepareHumanMagic0(p, inst, ctx, free); if (!r && p) p.legacyOff = null; return r;
+}
+async function prepareHumanMagic0(p, inst, ctx, free) {
   ctx = ctx || 'main';
+  if (!free && !(await askLegacy(p, CARDS[inst.id], 0))) return null;
   const card = CARDS[inst.id], c = free ? 0 : effCostM(p, card), m = magicFx(card, ctx);
   let target = null;
   const tg = magicTargets(p, inst, ctx);
@@ -11138,7 +11312,13 @@ async function humanFlashChoice(p, attKey, att, blk) {
     if (!usable.length && !acts.length && !cadv.length && !mani.length && !hsp.length && !acc.length) return null;
     const ctx = `${esc(CARDS[att.id].name)} (${bpOf(att)} BP) is attacking` + (blk ? `, blocked by ${esc(CARDS[blk.id].name)} (${bpOf(blk)} BP)` : '') + '.';
     const v = await ask({ title: '⚡ Flash Timing', peek: true, wide: true, html: `${ctx}<br>Cast a [Flash] Magic card or use a Flash effect?`, cards: cardIds(uniqById(usable.concat(cadv, mani, hsp, acc.map(x => x.inst)))), cardsHead: 'Cards you can use',
-      buttons: usable.map(h => ({ label: `${CARDS[h.id].name}${p.trash.includes(h) ? ' [from the Trash]' : magicFromSoul(p, h) ? ' [from Soul State]' : ''} (Pay ${effCostM(p, CARDS[h.id])}) — ${magicText(CARDS[h.id]).replace(/^(\[[^\]]*\])+ /, '')}`, cls: 'purple', value: h.uid })).concat(cadv.map(h => ({ label: `✨ Contract Advent: ${CARDS[h.id].name}`, cls: 'purple', value: 'c:' + h.uid }))).concat(mani.map(h => ({ label: `✨ Manifest: ${CARDS[h.id].name}`, cls: 'purple', value: 'm:' + h.uid }))).concat(hsp.map(h => ({ label: `⚡ High Speed: summon ${CARDS[h.id].name} (Pay ${effCost(p, CARDS[h.id])} from the Reserve)`, cls: 'primary', value: 'h:' + h.uid }))).concat(acc.map(x => ({ label: accelLabel(p, x), cls: 'primary', value: `x:${x.inst.uid}:${x.idx}` }))).concat(acts.map(x => ({ label: `⚡ ${CARDS[x.f.id].name}: ${fxDescribe(x.e)}`.slice(0, 140), cls: 'primary', value: `a:${x.f.uid}:${x.idx}` }))).concat([{ label: 'Pass', cls: 'cancel', value: null }]) });
+      buttons: usable.map(h => ({ label: `${CARDS[h.id].name}${p.trash.includes(h) ? ' [from the Trash]' : magicFromSoul(p, h) ? ' [from Soul State]' : ''} (Pay ${effCostM(p, CARDS[h.id])}) — ${magicText(CARDS[h.id]).replace(/^(\[[^\]]*\])+ /, '')}`, cls: 'purple', value: h.uid, card: h.id, zone: p.trash.includes(h) ? 'Trash' : magicFromSoul(p, h) ? 'Soul State' : 'Hand', trg: 'Flash', pay: `Pay ${effCostM(p, CARDS[h.id])}` }))
+        .concat(cadv.map(h => ({ label: `✨ Contract Advent: ${CARDS[h.id].name}`, cls: 'purple', value: 'c:' + h.uid, card: h.id, zone: 'Hand' })))
+        .concat(mani.map(h => ({ label: `✨ Manifest: ${CARDS[h.id].name}`, cls: 'purple', value: 'm:' + h.uid, card: h.id, zone: 'Hand' })))
+        .concat(hsp.map(h => ({ label: `⚡ High Speed: summon ${CARDS[h.id].name} (Pay ${effCost(p, CARDS[h.id])} from the Reserve)`, cls: 'primary', value: 'h:' + h.uid, card: h.id, zone: 'Hand' })))
+        .concat(acc.map(x => ({ label: accelLabel(p, x), cls: 'primary', value: `x:${x.inst.uid}:${x.idx}`, card: x.inst.id, zone: 'Hand' })))
+        .concat(acts.map(x => ({ label: `⚡ ${CARDS[x.f.id].name}: ${fxDescribe(x.e)}`.slice(0, 140), cls: 'primary', value: `a:${x.f.uid}:${x.idx}`, card: x.f.id, zone: zoneOfInst(p, x.f) || 'Field', trg: 'Flash', trgN: fxEntries(x.f).slice(0, x.idx).filter(o => o.e && o.e.trigger === 'ACTIVATE' && (o.e.timing || []).includes('FLASH')).length })))
+        .concat([{ label: 'Pass', cls: 'cancel', value: null }]) });
     if (v == null) return null;
     if (typeof v === 'string' && v.startsWith('c:')) { const h = cadv.find(x => x.uid === Number(v.slice(2))); if (h) return { cadv: h }; return null; }
     if (typeof v === 'string' && v.startsWith('h:')) { const h = hsp.find(x => x.uid === Number(v.slice(2))); if (h) return { hs: h }; return null; }
@@ -11220,7 +11400,9 @@ async function intentNext(key) {
 async function intentSummon(p, inst) {
   const card = CARDS[inst.id];
   if (!isSpiritForm(card) && card.type !== 'Nexus') return false;
+  p.legacyOff = null;
   if (!canPlayCard(p, inst)) { log(`Not enough cores for ${card.name}.`); boardView(); return false; }
+  if (!(await askLegacy(p, card, minCores(card)))) { boardView(); return false; }
   const c = effCost(p, card), L = minCores(card);
   let plan = null;
   let hs = !!card.highSpeed && reserveTotal(p) >= c + L;   // paid from the Reserve only = a High Speed summon (official Q&A)
@@ -11704,28 +11886,6 @@ function summonSymbols(p, card) {
    a reduction symbol saves an EX card). EX colour = the card's colour(s) (no two-colour EX card exists in block A). */
 /* v0.205 EX_SYMBOL_TRASH: a Trash card is also an EX-symbol card while its exMark matches the current turn and step */
 const hasExSym = t => !!CARDS[t.id] && (CARDS[t.id].exSymbols > 0 || (!!t.exMark && !!G && t.exMark.turn === G.turnNo && t.exMark.step === G.step));
-function legacyPlan(p, card, syms, extra) {
-  if (!card || !card.legacy || !p || costAltActive(p, card)) return null;
-  const slots = []; for (const [k, n] of Object.entries(card.reduction || {})) for (let i = 0; i < n; i++) slots.push(k);
-  const pool = p.trash.filter(t => hasExSym(t));
-  if (!slots.length || !pool.length) return null;
-  syms = syms || fieldSymbols(p, card.soulReduce, true).concat(trashSymsOn(p, card) ? p.trash.flatMap(t => symbolAttrs(CARDS[t.id])) : []);
-  const fits = (k, a) => (k === 'all' ? a.some(x => COLORS.includes(x)) : a.includes(k));
-  const need = slots.map((k, i) => ({ k, i, fit: syms.filter(a => fits(k, a)).length })).sort((a, b) => a.fit - b.fit);   // slots the Field cannot pay come first
-  const left = pool.slice(), pick = [];
-  for (const s of need) {
-    const j = left.findIndex(t => { const c = CARDS[t.id], cols = c.colors && c.colors.length ? c.colors : [c.symbol]; return s.k === 'all' ? cols.some(x => COLORS.includes(x)) : cols.includes(s.k); });
-    if (j >= 0) { pick.push({ s, t: left[j] }); left.splice(j, 1); }
-  }
-  let best = null;
-  for (let k = 0; k <= pick.length; k++) {                      // fewest EX cards for the lowest cost
-    const gone = new Set(pick.slice(0, k).map(x => x.s.i)), rest = { reduction: {} };
-    slots.forEach((c, i) => { if (!gone.has(i)) rest.reduction[c] = (rest.reduction[c] || 0) + 1; });
-    const total = k + reductionOf(rest, syms, extra || extraReduction(p, card));
-    if (!best || total > best.total) best = { n: k, cards: pick.slice(0, k).map(x => x.t), total };
-  }
-  return best.n > 0 ? best : null;
-}
 /* v0.186 STATIC HAND_COST {n, match} ("The cost of all <family> Spirit cards in your Hand becomes N"): the base cost of a matching card the owner pays for */
 function handCostSet(p, card) {
   if (!G) return null; const opp = G.p[other(p.key)];
@@ -11764,13 +11924,6 @@ function effCost(p, card) {                       // cost reduction is mandatory
   const redIf = card.reduceIf && G && fxIf(p, G.p[other(p.key)], card.reduceIf, {}) ? (card.reducePerOppReserve ? Math.min(redTotal, G.p[other(p.key)].reserve.n + (G.p[other(p.key)].reserve.soul ? 1 : 0)) : redTotal) : 0;      // v208 "When summoning this card, if <cond>, fulfill all / one per opposing Reserve core of its reduction symbols"
   const redAll = card.reduceAllSlotsGe != null && redTotal + extra.length >= card.reduceAllSlotsGe ? redTotal + extra.length : 0;      // v423 "if this card has N or more reduction symbols, fulfill all of them"
   return Math.max(0, (costAltActive(p, card) ? Math.min(base, card.costAlt.cost) : base) - Math.max(r, redIf, redAll, freeRed(p, card, r, redTotal + extra.length)) - per - summonDiscountOf(p, card)) + summonTaxOf(p, card);
-}
-function legacyPay(p, inst) {                     // v0.69: banish the Legacy cards (call once, before the cost is paid: the state must still be the one effCost saw)
-  const lp = legacyPlan(p, CARDS[inst.id]); inst.legacyN = lp ? lp.n : 0; inst.legacyCards = lp ? lp.cards.map(t => t.id) : [];      // v193: the banished ids ("EX Symbols of <family> cards banished via this Legacy")
-  if (!lp) return 0;
-  for (const t of lp.cards) { removeFrom(p.trash, t); p.removed.push(t); }
-  log(`${who(p)} ${p.cpu ? 'banishes' : 'banish'} ${lp.n} EX-symbol card${lp.n === 1 ? '' : 's'} from the Trash via Legacy.`);
-  return lp.n;
 }
 const tributeList = (p, c) => !c.tribute ? [] : p.spirits.filter(s => { const k = CARDS[s.id]; return c.tribute.costGe != null ? k.cost >= c.tribute.costGe : (k.families || []).includes(c.tribute.family); });      // v0.182 Tribute: your Spirits that can be sacrificed
 function canPlayCard(p, inst, noTribute) { const c = CARDS[inst.id]; return summonOK(p, c) && effCost(p, c) + minCores(c) <= coresAvailable(p) && (noTribute || !c.tribute || tributeList(p, c).length > 0); }
@@ -12117,6 +12270,40 @@ function returnSoul(p, f) {
   coreEv(p, 'soul', f.uid, 'reserve'); f.soul = false; p.reserve.soul = true; return 'ok';
 }
 
+/* ---------------------------------------------------------------------
+   LEGACY (v0.69, moved out of 06-rules.js on 2026-11-08 to keep that part under 60 KB)
+   legacyPlan: which EX-symbol Trash cards pay reduction slots for the lowest cost; p.legacyOff = the card id the human player
+   said No to Legacy for (05b-decide.js askLegacy), cleared when the cost is paid.
+   --------------------------------------------------------------------- */
+function legacyPlan(p, card, syms, extra) {
+  if (!card || !card.legacy || !p || costAltActive(p, card) || p.legacyOff === card.id) return null;
+  const slots = []; for (const [k, n] of Object.entries(card.reduction || {})) for (let i = 0; i < n; i++) slots.push(k);
+  const pool = p.trash.filter(t => hasExSym(t));
+  if (!slots.length || !pool.length) return null;
+  syms = syms || fieldSymbols(p, card.soulReduce, true).concat(trashSymsOn(p, card) ? p.trash.flatMap(t => symbolAttrs(CARDS[t.id])) : []);
+  const fits = (k, a) => (k === 'all' ? a.some(x => COLORS.includes(x)) : a.includes(k));
+  const need = slots.map((k, i) => ({ k, i, fit: syms.filter(a => fits(k, a)).length })).sort((a, b) => a.fit - b.fit);   // slots the Field cannot pay come first
+  const left = pool.slice(), pick = [];
+  for (const s of need) {
+    const j = left.findIndex(t => { const c = CARDS[t.id], cols = c.colors && c.colors.length ? c.colors : [c.symbol]; return s.k === 'all' ? cols.some(x => COLORS.includes(x)) : cols.includes(s.k); });
+    if (j >= 0) { pick.push({ s, t: left[j] }); left.splice(j, 1); }
+  }
+  let best = null;
+  for (let k = 0; k <= pick.length; k++) {                      // fewest EX cards for the lowest cost
+    const gone = new Set(pick.slice(0, k).map(x => x.s.i)), rest = { reduction: {} };
+    slots.forEach((c, i) => { if (!gone.has(i)) rest.reduction[c] = (rest.reduction[c] || 0) + 1; });
+    const total = k + reductionOf(rest, syms, extra || extraReduction(p, card));
+    if (!best || total > best.total) best = { n: k, cards: pick.slice(0, k).map(x => x.t), total };
+  }
+  return best.n > 0 ? best : null;
+}
+function legacyPay(p, inst) {                     // v0.69: banish the Legacy cards (call once, before the cost is paid: the state must still be the one effCost saw)
+  const lp = legacyPlan(p, CARDS[inst.id]); p.legacyOff = null; inst.legacyN = lp ? lp.n : 0; inst.legacyCards = lp ? lp.cards.map(t => t.id) : [];      // v193: the banished ids ("EX Symbols of <family> cards banished via this Legacy")
+  if (!lp) return 0;
+  for (const t of lp.cards) { removeFrom(p.trash, t); p.removed.push(t); }
+  log(`${who(p)} ${p.cpu ? 'banishes' : 'banish'} ${lp.n} EX-symbol card${lp.n === 1 ? '' : 's'} from the Trash via Legacy.`);
+  return lp.n;
+}
 /* ---------------------------------------------------------------------
    TURN FLOW
    --------------------------------------------------------------------- */
@@ -12813,13 +13000,25 @@ function paintModal() {
   const used = new Set();
   const cardBtn = (b, i, id) => {
     used.add(id); const card = CARDS[id], lab = String(b.label || '').replace(IC_RE, '').trim();
-    const tx = cbNorm(lab) === cbNorm(card.name) ? `${esc(card.name)}<span class="cb-fx">${esc(plainFx(card))}</span>` : esc(lab);
-    return `<button class="modal-btn cardbtn ${b.cls || ''}" ${b.dis ? 'disabled' : ''} data-mi="${i}"><span class="cb-tx">${tx}</span><span class="cb-art" data-cbzoom="${esc(id)}" title="Card info">${cardFaceHTML(card, false)}</span></button>`;
+    /* 2026-11-08 (b): one look for every card option - the card name, a small zone tag, then the effect as a sentence (the printed
+       paragraph of the trigger when the engine names it, b.trg) in regular weight; no special colour (only a disabled state) */
+    let head = '', rest = lab;
+    const at = cbNorm(lab).indexOf(cbNorm(card.name));
+    if (cbNorm(lab) === cbNorm(card.name)) rest = plainFx(card), head = card.name;
+    else if (at >= 0 && lab.toLowerCase().includes(card.name.toLowerCase())) {
+      const k = lab.toLowerCase().indexOf(card.name.toLowerCase()), pre = lab.slice(0, k).replace(/[:\s]+$/, '');
+      head = card.name; rest = (pre ? pre + ' · ' : '') + lab.slice(k + card.name.length).replace(/^\s*(\[from [^\]]*\]|\[from Soul State\])?\s*[:—-]?\s*/, '');
+    }
+    if (b.trg && typeof fxParagraph === 'function') { const para = fxParagraph(card, b.trg, b.trgN); if (para && para.replace(/[^a-z]/gi, '').length > String(b.trg).replace(/[^a-z]/gi, '').length + 4) rest = (b.pay ? b.pay + ' · ' : '') + para; }
+    const zone = b.zone ? `<span class="fx-tag zone">${esc(b.zone)}</span>` : '';
+    const tx = head ? `<b class="cb-nm">${esc(head)}</b>${zone}<span class="cb-fx">${esc(rest)}</span>` : `${zone}${esc(lab)}`;
+    return `<button class="modal-btn cardbtn${/\bcancel\b/.test(b.cls || '') ? ' cancel' : ''}" ${b.dis ? 'disabled' : ''} data-mi="${i}"><span class="cb-tx">${tx}</span><span class="cb-art" data-cbzoom="${esc(id)}" title="Card info">${cardFaceHTML(card, false)}</span></button>`;
   };
   $('modal-actions').innerHTML = btns.map((b, i) => b.hidden ? '' : cid(b) ? cardBtn(b, i, cid(b)) :
     `<button class="modal-btn ${b.cls || ''}${yes && /\bprimary\b/.test(b.cls || '') ? ' yes' : ''}" ${b.dis ? 'disabled' : ''} data-mi="${i}">${iconize(titleCase(b.label))}</button>`).join('')
     + (c.peek && G ? `<button class="modal-btn blue" data-peek="1">${icoSVG('🔍')}View Field</button>` : '');
   $('modal-actions').classList.toggle('cards', used.size > 0);
+  if (used.size) requestAnimationFrame(() => document.querySelectorAll('#modal-actions .cardbtn .cb-tx').forEach(t => cbMore(t)));
   if (used.size) {
     dqa('#modal-card-desc .card-strip .mull-card').forEach(e => { if (used.has(e.dataset.v)) e.remove(); });
     dqa('#modal-card-desc .card-strip').forEach(e => { if (!e.children.length) { const h = e.previousElementSibling; if (h && h.classList.contains('strip-head')) h.remove(); e.remove(); } });
@@ -12829,12 +13028,17 @@ const cbNorm = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
 /** effect text of a card as one plain line (for the card buttons) */
 const plainFx = card => String(card.desc || card.text || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 /** which card a dialog button stands for: its value is a card id of the dialog, or its label starts with the name of one */
+/** a card option whose text does not fit shows it: a fade at the bottom edge until the text is scrolled to its end */
+function cbMore(t) { const more = t.scrollHeight > t.clientHeight + 2 && t.scrollTop + t.clientHeight < t.scrollHeight - 2; t.classList.toggle('more', more); }
+document.addEventListener('scroll', e => { const t = e.target; if (t && t.classList && t.classList.contains('cb-tx')) cbMore(t); }, true);
 function cardOfBtn(c) {
   const ids = (c.cards || []).map(x => (typeof x === 'string' ? x : x && x.id)).filter(id => CARDS[id]);
-  if (!ids.length) return () => null;
+  const own = b => (b && !b.hidden && b.value != null && b.card && CARDS[b.card] ? b.card : null);   // the engine names the source card (b.card): no name matching needed
+  if (!ids.length) return own;
   const byName = ids.map(id => [cbNorm(CARDS[id].name), id]).filter(x => x[0]).sort((a, b) => b[0].length - a[0].length);
   return b => {
     if (!b || b.value == null || b.hidden) return null;
+    if (own(b)) return own(b);
     if (typeof b.value === 'string' && ids.includes(b.value)) return b.value;
     const l = cbNorm(String(b.label || '').replace(IC_RE, ''));
     const hit = byName.find(([n]) => l.startsWith(n)); return hit ? hit[1] : null;
@@ -13301,7 +13505,7 @@ function openZoneModal(key, zone) {
       desc = `Trash: ${p.trash.length} cards, ${p.trashCores.n}${p.trashCores.soul ? ' + Soul' : ''} cores`; list = p.trash.slice().reverse();
       const ta = []; if (mine && humanCan() && isMainStep()) for (const t of list) for (const { idx, e } of activatable(p, t, 'MAIN')) ta.push({ t, idx, e });      // v432 [Main] effects that work from the Trash
       if (ta.length) {
-        modal({ uiOnly: true, title: `${label} TRASH`, wide: true, html: esc(desc) + cardStripHTML(list, 'Cards (newest first)'), buttons: ta.map((x, i) => ({ label: `⚡ ${CARDS[x.t.id].name}: ${fxDescribe(x.e)}`.slice(0, 140), cls: 'primary', value: 't' + i })).concat([{ label: 'Close', cls: 'cancel', value: null }]) })
+        modal({ uiOnly: true, title: `${label} TRASH`, wide: true, html: esc(desc) + cardStripHTML(list, 'Cards (newest first)'), buttons: ta.map((x, i) => ({ label: `⚡ ${CARDS[x.t.id].name}: ${fxDescribe(x.e)}`.slice(0, 140), cls: 'primary', value: 't' + i, card: x.t.id, zone: 'Trash' })).concat([{ label: 'Close', cls: 'cancel', value: null }]) })
           .then(async v => { const x = typeof v === 'string' && ta[Number(v.slice(1))]; if (x && humanCan()) await sendIntent({ type: 'act', uid: x.t.uid, idx: x.idx }); });
         return;
       }
@@ -13320,7 +13524,7 @@ function openZoneModal(key, zone) {
       const ms = mine && humanCan() && isMainStep() ? p.soulState.filter(x => CARDS[x.id].mirage && CARDS[x.id].mirageNexus && CARDS[x.id].mirageNexus.soul && mirageUsable(p, x)) : [];      // v433 Mirage set from Soul State
       const ca = mine && humanCan() && isMainStep() ? cadvSources(p).filter(x => p.soulState.includes(x) && contractAdventTargets(p, x, 'main').length) : [];
       if (rv.length || ca.length || ms.length) {
-        modal({ uiOnly: true, title: `${label} SOUL STATE`, wide: true, html: esc(desc) + cardStripHTML(list, 'Cards'), buttons: rv.map(t => ({ label: `⚡ Revive: deploy ${CARDS[t.id].name}`, cls: 'primary', value: 'r' + t.uid })).concat(ca.map(t => ({ label: `✨ Contract Advent: ${CARDS[t.id].name}`, cls: 'purple', value: 'c' + t.uid }))).concat(ms.map(t => ({ label: `🌀 Set as Mirage: ${CARDS[t.id].name} (Pay ${CARDS[t.id].mirage.cost})`, cls: 'blue', value: 'm' + t.uid }))).concat([{ label: 'Close', cls: 'cancel', value: null }]) })
+        modal({ uiOnly: true, title: `${label} SOUL STATE`, wide: true, html: esc(desc) + cardStripHTML(list, 'Cards'), buttons: rv.map(t => ({ label: `⚡ Revive: deploy ${CARDS[t.id].name}`, cls: 'primary', value: 'r' + t.uid, card: t.id, zone: 'Soul State' })).concat(ca.map(t => ({ label: `✨ Contract Advent: ${CARDS[t.id].name}`, cls: 'purple', value: 'c' + t.uid, card: t.id, zone: 'Soul State' }))).concat(ms.map(t => ({ label: `🌀 Set as Mirage: ${CARDS[t.id].name} (Pay ${CARDS[t.id].mirage.cost})`, cls: 'blue', value: 'm' + t.uid, card: t.id, zone: 'Soul State' }))).concat([{ label: 'Close', cls: 'cancel', value: null }]) })
           .then(async v => {
             if (typeof v !== 'string' || !humanCan()) return;
             const m = ms.find(x => 'm' + x.uid === v); if (m) { await sendIntent({ type: 'mirage', uid: m.uid }); return; }
@@ -13454,7 +13658,7 @@ function handCardHTML(inst, i, n) {
   const can = humanCan() && isMainStep();
   const ok = can && (card.type === 'Magic' ? magicUsable(p, inst, 'main') : (canPlayCard(p, inst) || (card.burst && !p.burstSetThisTurn) || mirageUsable(p, inst)));
   const bp = card.levels[0] && card.levels[0].bp != null ? card.levels[0].bp : card.brave ? '+' + card.brave.bp : '-';
-  return `<div class="tcg-card ${ok ? '' : 'dim'}${cardCls(card)}${imgCls(inst.id)}" style="${colorSty(card)}${imgSty(inst.id)}" data-a="hand" data-v="${inst.uid}">
+  return `<div class="tcg-card ${ok ? '' : 'dim'}${ok && card.type === 'Magic' ? actCls() : ''}${cardCls(card)}${imgCls(inst.id)}" style="${colorSty(card)}${imgSty(inst.id)}" data-a="hand" data-v="${inst.uid}">
     <div class="cost">${card.cost}</div><div class="type-badge">${card.contract ? 'CON' : card.token ? 'TOK' : card.type.substring(0, 3).toUpperCase()}${rebMark(card)}</div>
     <div class="name">${nameHTML(card.name)}</div><div class="bp">${bp}</div>${magBtnHTML(inst.id, inst.uid)}${symBadgeHTML(inst.id)}</div>`;
 }
@@ -13471,9 +13675,11 @@ function fieldCardHTML(key, kind, f) {
   const sel = PEEK && PEEK.cfg.selected ? PEEK.cfg.selected(f.uid) : 0;
   const pk = PICK ? (PICK.uids.has(f.uid) ? ' pickable' : PICK.mark === f.uid ? ' pick-att' : '') : (PEEK && PEEK.cfg.tappable && PEEK.cfg.tappable(f.uid) ? ' pickable' : '');
   const selB = sel ? `<span class="sel-badge">−${sel}</span>` : '';
-  return `<div class="fslot ${f.exhausted && !f.heavy ? 'ex' : ''}"><div class="tcg-card ${f.exhausted ? 'exhausted' : ''}${f.heavy ? ' heavy' : ''} ${f.soul ? 'has-soul-core' : ''}${pk}${cardCls(card)}${imgCls(f.id)}" style="${colorSty(card)}${imgSty(f.id)}" data-a="field" data-v="${key}:${kind}:${f.uid}">
+  const own = G && G.p[key], glow = canActGlow(key, f) ? actCls() : '';     // 2026-11-08 (b): status markers, Brave stack, "can act" glow (13v-marks.js)
+  const mk = own ? marksHTML(own, f) : '';
+  return `<div class="fslot ${f.exhausted && !f.heavy ? 'ex' : ''}${f.brave ? ' has-brave' : ''}${mk ? ' has-marks' : ''}">${braveUnderHTML(f)}<div class="tcg-card${glow} ${f.exhausted ? 'exhausted' : ''}${f.heavy ? ' heavy' : ''} ${f.soul ? 'has-soul-core' : ''}${pk}${cardCls(card)}${imgCls(f.id)}" style="${colorSty(card)}${imgSty(f.id)}" data-a="field" data-v="${key}:${kind}:${f.uid}">
     ${selB}<div class="cost">${card.cost}</div><div class="type-badge">${f.under.length ? 'ADV' : card.contract ? 'CON' : card.token ? 'TOK' : card.type.substring(0, 3).toUpperCase()}${rebMark(card)}</div>
-    <div class="name">${nameHTML(card.name)}</div><div class="core-tag${f.soul ? ' soul-active' : ''}${f.cores ? '' : ' none'}" title="${f.cores} core${f.cores === 1 ? '' : 's'}${f.soul ? ' (Soul Core included)' : ''}"><span class="gems">${gemsHTML(plain, f.soul, 6)}</span><span class="sr-only">C:${f.cores}${f.soul ? ' S' : ''}</span></div>${stack}<div class="bp">${bp}</div>${isSpiritForm(card) ? `<span class="lv-dia" aria-hidden="true" title="Level ${lvNo(f)}"><b>${lvNo(f)}</b></span>` : ''}${magBtnHTML(f.id, f.uid)}${symBadgeHTML(f.id)}</div></div>`;
+    <div class="name">${nameHTML(card.name)}</div><div class="core-tag${f.soul ? ' soul-active' : ''}${f.cores ? '' : ' none'}" title="${f.cores} core${f.cores === 1 ? '' : 's'}${f.soul ? ' (Soul Core included)' : ''}"><span class="gems">${gemsHTML(plain, f.soul, 6)}</span><span class="sr-only">C:${f.cores}${f.soul ? ' S' : ''}</span></div>${stack}<div class="bp">${bp}</div>${isSpiritForm(card) ? `<span class="lv-dia" aria-hidden="true" title="Level ${lvNo(f)}"><b>${lvNo(f)}</b></span>` : ''}${magBtnHTML(f.id, f.uid)}${symBadgeHTML(f.id)}</div>${mk}</div>`;
 }
 function rowHTML(title, scroll, key, items, emptyText, cls, pad, tag, cells) {       // items: [{kind, f}]; tag (v0.155.0): the hand-count tag beside a Nexus
   return `<div class="field-row-wrapper ${cls || ''}"><div class="row-header-badge"><span>${title}</span></div>${tag || ''}
@@ -13492,7 +13698,7 @@ function soulAreaHTML(p) {
   /* v0.63.0 (U1): the last card that entered is the cover (its image, or its name), the count sits in the corner */
   const card = n ? `<div class="ba-card has-soul${imgCls(last.id)}" style="${imgSty(last.id).replace(/^;/, '')}">${lc && !imgCls(last.id) ? `<span class="ss-name">${nameHTML(lc.name)}</span>` : ''}<span class="ss-count">${n}</span><span class="ss-sub">CARD${n === 1 ? '' : 'S'}</span></div>` : '<div class="ba-card"></div>';
   const lab = n ? `<div class="ba-lab set">${n} IN</div>` : '<div class="ba-lab empty">EMPTY</div>';
-  return `<div class="soul-area" data-a="zone" data-v="${p.key}:soulstate" title="Soul State Area (no card limit)"><div class="ba-title">SOUL STATE</div>${card}${lab}</div>`;
+  return `<div class="soul-area${zoneGlow(p.key, 'soul') ? actCls() : ''}" data-a="zone" data-v="${p.key}:soulstate" title="Soul State Area (no card limit)"><div class="ba-title">SOUL STATE</div>${card}${lab}</div>`;
 }
 const PILL_FULL = {LIFE:'Life',RES:'Reserve',HD:'Hand',DECK:'Deck',TR:'Trash',CNT:'Count',VD:'Void',BAN:'Banished'};   // v0.152.0: the phone stat cells read as full words (CSS shows data-f; the text itself keeps the short label)
 function fieldAreaHTML(p, isPlayer) {
@@ -13529,7 +13735,7 @@ const zoneChip = (key, zone, label, valueHTML) => zoneBox(key, zone, label, valu
 /* v0.158.0 (owner review): the Trash area is bigger and split in two - the cards (Trash) and the cores (Core Trash); the core half keeps data-v "trash" (core flights land there, its zone view lists both) */
 function trashBox(key, p, mark) {
   const tc = p.trashCores, mine = key === 'player';
-  return `<div class="zone-box trash2 ${mine ? 'side-you' : 'side-cpu'}"><div class="tr-half" data-a="zone" data-v="${key}:trashcards"><div class="zone-label"><span>Trash</span></div>${pileHTML(p.trash.length, mark)}</div><div class="tr-half" data-a="zone" data-v="${key}:trash"><div class="zone-label"><span>Core Trash</span></div><span class="gems sm">${gemsHTML(tc.n, !!tc.soul, 6)}</span>${pv(tc.n + (tc.soul ? '+S' : ''))}</div></div>`;
+  return `<div class="zone-box trash2 ${mine ? 'side-you' : 'side-cpu'}"><div class="tr-half${zoneGlow(key, 'trash') ? actCls() : ''}" data-a="zone" data-v="${key}:trashcards"><div class="zone-label"><span>Trash</span></div>${pileHTML(p.trash.length, mark)}</div><div class="tr-half" data-a="zone" data-v="${key}:trash"><div class="zone-label"><span>Core Trash</span></div><span class="gems sm">${gemsHTML(tc.n, !!tc.soul, 6)}</span>${pv(tc.n + (tc.soul ? '+S' : ''))}</div></div>`;
 }
 const pileHTML = (n, mark) => `<span class="deckv">${n ? `<span class="sleeve${mark ? ' ' + mark : ''}" aria-hidden="true"></span>` : ''}${pv(n)}</span>`;
 const lifePlate = p => `<span class="gems">${gemsHTML(p.life - (p.lifeSoul ? 1 : 0), !!p.lifeSoul, 10)}</span>${pv(lifeTxt(p))}`;
@@ -13686,7 +13892,7 @@ function fitGems() {
     let z = 1; while (z > .45 && (h.scrollWidth > h.clientWidth + 1 || h.scrollHeight > h.clientHeight + 1 || h.offsetWidth > box.clientWidth + 1)) { z -= .1; h.style.zoom = String(z); }
   });
 }
-function render() { renderBoard(); updateLogDrawer(); fxCues(); animCues(); fitGems(); }
+function render() { renderBoard(); updateLogDrawer(); fxCues(); animCues(); fitGems(); aliveIdle(); const rb = $('rs-reopen'); if (rb && !(G && G.over)) rb.remove(); }
 /* ---- v0.91.0 U5: one shared overlay layer #ae-fx (index.template.html) above the board, under every dialog, never hit by a tap.
    Ribbons (turn, Main / Attack step, your Flash Timing) and the match-start banner with the motto run about 1.2 s, one at a time;
    the block strip stays while the block pick is open. Sims (?sim=1) draw nothing; reduced motion keeps them static (CSS). U5b adds the animations. */
@@ -13741,9 +13947,9 @@ const magBtnHTML = (id, uid) => `<button class="mag-btn" data-a="mag" data-v="${
 function liveStatusHTML(inst) {
   const c = inst && CARDS[inst.id]; if (!c || !(isSpiritForm(c) || c.type === 'Nexus')) return '';
   /* 2026-11-08 owner review: the symbols the card has right now (printed + Brave + every active "extra symbol" effect) */
-  const own = G && (fieldList(G.p.player).includes(inst) ? G.p.player : fieldList(G.p.cpu).includes(inst) ? G.p.cpu : null);
+  const own = G && (fieldList(G.p.player).includes(inst) ? G.p.player : fieldList(G.p.opponent).includes(inst) ? G.p.opponent : null);
   const extra = own ? extraSymbolsOf(own, inst).length : 0, sy = (c.symbols || 0) + (inst.brave ? (CARDS[inst.brave.id].symbols || 0) : 0) + extra;
-  return `<div class="live-st">Now: Lv${lvNo(inst)} · ${inst.cores} core${inst.cores === 1 ? '' : 's'}${inst.soul ? ' + Soul' : ''}${isSpiritForm(c) ? ' · ' + bpOf(inst) + ' BP' : ''} · ${sy} symbol${sy === 1 ? '' : 's'}${extra ? ` (+${extra} from effects)` : ''}${inst.heavy ? ' · heavy exhausted' : inst.exhausted ? ' · exhausted' : ''}</div>`;
+  return (own ? marksText(own, inst) : '') + `<div class="live-st">Now: Lv${lvNo(inst)} · ${inst.cores} core${inst.cores === 1 ? '' : 's'}${inst.soul ? ' + Soul' : ''}${isSpiritForm(c) ? ' · ' + bpOf(inst) + ' BP' : ''} · ${sy} symbol${sy === 1 ? '' : 's'}${extra ? ` (+${extra} from effects)` : ''}${inst.heavy ? ' · heavy exhausted' : inst.exhausted ? ' · exhausted' : ''}</div>`;
 }
 document.addEventListener('keydown', e => {
   const t = evT(e), tag = t.tagName; if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -14451,7 +14657,7 @@ function renderHomeMore() {
   $('cotd').className = 'cotd' + (fl ? '' : ' solo');
   $('cotd').innerHTML = fl ? `${cf}<div class="card qb"><span class="eyebrow">Card Of The Day</span>${who}<div class="qm">“</div><div class="qt">${esc(fl).replace(/\n/g, '<br>')}</div><span class="mut" style="font-size:.8em">Flavor Text · ${esc(id)}</span>${btns}${foot}</div>`
     : `<div class="col cinfo"><span class="eyebrow">Card Of The Day</span>${c ? `${who}<span class="sub">No flavor text on this card.</span>${btns}` : ''}${foot}</div>${cf}`;
-  $('home-missions').innerHTML = dailyMissions().map(m => `<div class="mission"><span class="grow">${esc(m.txt)}</span><div class="bar" style="max-width:90px"><i style="width:${Math.min(100, m.v / m.goal * 100)}%"></i></div><b style="width:36px;text-align:right">${m.v}/${m.goal}</b></div>`).join('') + '<span class="mut" style="font-size:.74em">Resets at 00:00 UTC.</span>';
+  $('home-missions').innerHTML = dailyMissions().map(m => `<div class="mission"><span class="grow">${esc(titleCase(m.txt))}</span><div class="bar" style="max-width:90px"><i style="width:${Math.min(100, m.v / m.goal * 100)}%"></i></div><b style="width:36px;text-align:right">${m.v}/${m.goal}</b></div>`).join('') + '<span class="mut" style="font-size:.74em">Resets at 00:00 UTC.</span>';
   const h = HISTORY && HISTORY[HISTORY.length - 1];
   $('home-last').innerHTML = h ? `<div class="row"><span class="tag">${esc(h.won ? 'Win' : 'Loss')}</span><b>vs ${esc(h.cpu || 'CPU')}</b></div><span class="sub" style="font-size:.84em">Turn ${h.turns || '?'} · ${esc(h.you || '')}</span><button class="btn sm" style="align-self:flex-start" data-a="go-history">History</button>`
     : '<span class="sub" style="font-size:.84em">No match played yet.</span><button class="btn sm" style="align-self:flex-start" data-a="go-play">Play one</button>';
@@ -14594,17 +14800,7 @@ function sfx(kind) {                                   // tiny synthesized sound
     o.connect(g); g.connect(AUDIO.destination); o.start(); o.stop(AUDIO.currentTime + tones[1] + 0.02);
   } catch (e) { /* audio blocked */ }
 }
-function showGameOver() {
-  const youWon = G.winner === 'player', W = !!G.watch;
-  modal({
-    uiOnly: true,
-    title: W ? '🏁 MATCH OVER' : youWon ? '🏆 VICTORY' : '💀 DEFEAT', html: esc(G.last),
-    buttons: [{ label: W ? 'Watch again' : 'Rematch', cls: 'primary', value: 'again' }, { label: 'Back to Lobby', value: 'lobby' }, { label: 'Close', cls: 'cancel', value: null }]
-  }).then(v => {
-    if (v === 'again') startNewGame(W ? { watch: true } : undefined);
-    else if (v === 'lobby') { SESSION++; clearPick(); G = null; switchView('view-lobby'); }
-  });
-}
+/* showGameOver: the result screen, apps/web/src/13x-result.js (owner review 2026-11-08 b) */
 /* Board actions (v0.84.0, F3 = M3 rest): the engine asks the human seat for its next action (decision kind "action");
    buttons answer it with an intent (sendIntent). An intent sent while the engine is still running the previous one waits
    in ACT_Q (same turn only); a press while the engine is busy (G.busy: an attack resolving) is ignored, as before.
@@ -14641,6 +14837,7 @@ function webView(ev) {
     case 'core': coreFly(ev); break;
     case 'draw': drawFly(ev); break;
     case 'burst': burstFlip(ev); break;
+    case 'reveal': revealView(ev); break;
     case 'acted': { const d = ACT_DONE; ACT_DONE = null; if (d) d(ev.ok); break; }
     default: throw new Error('unknown view record: ' + JSON.stringify(ev));
   }
@@ -14658,7 +14855,10 @@ function webDecide(seat, d) {
     return Promise.resolve(cpuAnswer(seat, d));
   }
   switch (d && d.kind) {
-    case 'choice': return modal({ title: d.title, html: choiceHTML(d), cards: d.cardsStyle === 'mull' ? undefined : d.cards, buttons: d.buttons, peek: d.peek, wide: d.wide, flash: /^⚡ Flash Timing/.test(d.title || '') ? String(d.html || '').split('<br>')[0] : undefined });
+    case 'choice':
+      if (Array.isArray(d.order) && d.order.length) return webOrder(d);                         // 2026-11-08: the order sheet of simultaneous effects
+      if (d.confirmFx) return modal({ title: d.title, html: confirmFxHTML(d), buttons: d.buttons, peek: d.peek, wide: true });
+      return modal({ title: d.title, html: choiceHTML(d), cards: d.cardsStyle === 'mull' ? undefined : d.cards, buttons: d.buttons, peek: d.peek, wide: d.wide, flash: /^⚡ Flash Timing/.test(d.title || '') ? String(d.html || '').split('<br>')[0] : undefined });
     case 'pick': return webPick(d);
     case 'payment': return webPayment(CARDS[d.card], d.cost, d.L);
     case 'info': return modal({ title: d.title, html: d.html, buttons: [{ label: 'Close', cls: 'cancel', value: null }] });
@@ -14666,7 +14866,7 @@ function webDecide(seat, d) {
     default: return Promise.reject(new Error('unknown decision record: ' + JSON.stringify(d)));
   }
 }
-bindHost({ name: 'web', view: webView, decide: webDecide, log(t) { if (SETTINGS.sound) sfx(sfxOf(t)); } });
+bindHost({ name: 'web', view: webView, decide: webDecide, hold: k => (k === 'reveal' ? revealHold() : null), log(t) { if (SETTINGS.sound) sfx(sfxOf(t)); } });
 /* ---------------------------------------------------------------------
    REPLAY VIEWER (v0.86.0, phase F4 part 2 = monorepo step M4 rest; formats: packages/engine/src/15b-replay.js)
    The last 3 finished matches keep their port record in the match history (Settings). "Watch" re-runs the record in
@@ -14820,6 +15020,7 @@ function burstFlip(ev) {
   const mid = innerHeight / 2, all = [...document.querySelectorAll('#view-playmat .ba-card.set-burst')].map(rectOf).filter(r => r && (ev.side === 'opponent') === (r.y + r.h / 2 < mid));
   const r = all[0], L = $('ae-fx'); if (!r || !L) return;
   const d = aeFx('ae-a-flip', { x: r.x - r.w * .3, y: r.y - r.h * .3, w: r.w * 1.6, h: r.h * 1.6 }, cardFaceHTML(CARDS[ev.id], true), 800);
+  aliveBurst({ x: r.x - r.w * .5, y: r.y - r.h * .5, w: r.w * 2, h: r.h * 2 }, '#ffd56b', true);
   if (d) d.style.setProperty('--w', Math.round(r.w * 1.6) + 'px');
 }
 /* v0.216.0 (owner): a card the CPU just put on the field scrolls into view (row and page), so you see what was played; SIM and Off mode never reach this */
@@ -14874,6 +15075,7 @@ function animCues() {
       aeBeam(a.r, t ? t.r : rectOf(visEl(`[data-a="zone"][data-v="${def}:life"]`)), a.k === 'opponent', !full);
     }
   }
+  if (full) animAlive(prev, now);                  // 2026-11-08 (b): summon drop-in, level-up pulse, attack dash, Life shake (13y-alive.js)
   if (full) for (const uid of now.hand) if (!prev.hand.has(uid)) { const e = document.querySelector(`.hand-area [data-a="hand"][data-v="${uid}"]`); if (e) e.classList.add('ae-a-draw'); }
 }
 /* ---------------------------------------------------------------------
@@ -16235,6 +16437,324 @@ async function learnAnimPlay(i) {
   try { await A.run(K, say); if (K.live()) { cap.textContent = 'Done. Press Replay to see it again.'; li.forEach(e => e.classList.remove('on')); } } catch (e) { /* stopped: the dialog closed or another run started */ }
 }
 const learnAnimHTML = i => { const A = LEARN_ANIM[i]; return A ? `<div class="ls-wrap"><div class="ls-host"></div><div class="ls-sub">Animations in this action</div><ol class="ls-list">${A.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>` : ''; };
+/* ---------------------------------------------------------------------
+   EFFECT ORDER SHEET AND EFFECT CONFIRM (owner review 2026-11-08, Aegis-style)
+   - order: several effects trigger at the same time; the human turn player taps them in the order they resolve (numbered badges),
+     answers optional ones Yes / No, and resolves. Answer = {order:[i], yes:[i], skip:[i]} (05b-decide.js choice record, field order).
+   - confirm: one own effect asks before it resolves: optional = Yes / No, mandatory = Resolve.
+   Every row is one fixed-size panel: effect text left (the printed paragraph when it can be found; scrolls past three lines),
+   card picture right (tap = card info), the zone and an Optional / Mandatory tag.
+   --------------------------------------------------------------------- */
+/** the printed text of one effect of a card, found by its trigger or timing word ("When Summoned", "Flash"; n = the n-th one of
+ *  that word on the card): from its [LV..] marks (or the sentence start) to the next [LV..] mark or line end; '' when none matches */
+function fxParagraph(card, trg, n) {
+  const t = String((card && (card.desc || card.text)) || '').replace(/\{\{[^{}|]*\|([^{}]*)\}\}/g, '$1').replace(/\{\{([^{}|]*)\}\}/g, '$1');
+  if (!t || !trg) return '';
+  const k = String(trg).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), re = new RegExp('[\\[(]' + k + '(?=[\\])/:])', 'gi'), hits = [];
+  for (let m; (m = re.exec(t));) hits.push(m.index);
+  if (!hits.length) return '';
+  const at = hits[Math.min(n || 0, hits.length - 1)];
+  const lineS = t.lastIndexOf('\n', at) + 1, before = t.slice(lineS, at);
+  const lv = before.match(/(\[LV\d+\]\s*)+(?:[A-Z][\w-]*(?: [\w:-]+){0,3}\s*)?$/);       // "[LV1][LV2] Contract Field " before "[Flash]"
+  let start = lv ? at - lv[0].length : Math.max(lineS, before.lastIndexOf('. ') >= 0 ? lineS + before.lastIndexOf('. ') + 2 : lineS);
+  const nl = t.slice(at).search(/\n\s*[[(]/), nx = t.slice(at + 1).search(/\[LV\d+\]/);      // body lines belong to it; a new heading line ends it
+  let end = nl < 0 ? t.length : at + nl; if (nx >= 0 && at + 1 + nx < end) end = at + 1 + nx;
+  return t.slice(start, end).replace(/\s+/g, ' ').trim();
+}
+function fxPanelHTML(it, extra) {
+  const card = CARDS[it.id] || null, para = fxParagraph(card, it.trg), bare = para && para.replace(/[^a-z]/gi, '').toLowerCase() === String(it.trg).replace(/[^a-z]/gi, '').toLowerCase();
+  const text = para && !bare ? para : `[${it.trg}] ${it.desc}`;          // a keyword line alone ("(Legacy)") says nothing: the engine wording instead
+  return `<div class="fxp${extra && extra.cls ? ' ' + extra.cls : ''}"${extra && extra.attr ? ' ' + extra.attr : ''}>
+    ${extra && extra.badge != null ? `<span class="fxp-n">${extra.badge}</span>` : ''}
+    <div class="fxp-l"><div class="fxp-h"><b>${esc(card ? card.name : it.id || '')}</b>${it.owner === 'cpu' ? '<span class="fx-tag cpu">CPU</span>' : ''}${it.zone ? `<span class="fx-tag zone">${esc(it.zone)}</span>` : ''}<span class="fx-tag ${it.optional ? 'fxt-opt' : 'fxt-mand'}">${it.optional ? 'Optional' : 'Mandatory'}</span></div>
+      <div class="fxp-t">${esc(text)}</div>${extra && extra.foot ? extra.foot : ''}</div>
+    ${card ? `<span class="fxp-art" data-cbzoom="${esc(it.id)}" title="Card info">${cardFaceHTML(card, false)}</span>` : ''}</div>`;
+}
+let FXO = null;                                         // the open order sheet state
+function webOrder(d) {
+  const items = d.order || [];
+  const st = { order: [], yes: new Set(), skip: new Set() };
+  const build = () => {
+    const pos = i => st.order.indexOf(i);
+    return `<p class="fxo-lead">${esc(d.html || '')}</p><div class="fxo-count">${st.order.length} of ${items.length} ordered</div><div class="fxo-list">`
+      + items.map((it, i) => {
+        const n = pos(i), yn = it.optional && it.owner === 'you'
+          ? `<div class="fxo-yn"><button class="${st.skip.has(i) ? '' : 'on'}" data-fyes="${i}">Yes</button><button class="${st.skip.has(i) ? 'on' : ''}" data-fno="${i}">No</button></div>` : '';
+        return fxPanelHTML(it, { cls: 'fxo-row' + (n >= 0 ? ' set' : '') + (st.skip.has(i) ? ' skip' : ''), attr: `data-ford="${i}" role="button" tabindex="0" aria-label="${esc((CARDS[it.id] || {}).name || '')}: ${n >= 0 ? 'number ' + (n + 1) : 'not ordered'}"`, badge: n >= 0 ? n + 1 : '', foot: yn });
+      }).join('') + '</div>';
+  };
+  const cfg = {
+    title: d.title, wide: true, peek: d.peek, html: build(),
+    buttons: [{ label: 'Yes To All', value: '__yes' }, { label: 'No To All', value: '__no' }, { label: 'Reset', value: '__reset' },
+      { label: 'Mandatory First', value: '__mand' }, { label: 'Rest In Shown Order', value: '__rest' }, { label: 'Resolve', cls: 'primary', value: '__go' }],
+    onPress: v => {
+      if (v === '__yes') { st.skip.clear(); items.forEach((it, i) => { if (it.optional) st.yes.add(i); }); }
+      else if (v === '__no') items.forEach((it, i) => { if (it.optional && it.owner === 'you') { st.skip.add(i); st.yes.delete(i); } });
+      else if (v === '__reset') { st.order = []; st.skip.clear(); st.yes.clear(); }
+      else if (v === '__mand') { items.forEach((it, i) => { if (!it.optional && !st.order.includes(i)) st.order.push(i); }); }
+      else if (v === '__rest') { items.forEach((it, i) => { if (!st.order.includes(i)) st.order.push(i); }); }
+      else if (v === '__go') { items.forEach((it, i) => { if (!st.order.includes(i)) st.order.push(i); if (it.optional && it.owner === 'you' && !st.skip.has(i)) st.yes.add(i); });   /* a row left on Yes is a Yes */ FXO = null; setTimeout(() => closeModal({ order: st.order.slice(), yes: [...st.yes], skip: [...st.skip] }), 0); return true; }
+      else return false;
+      cfg.html = build(); return true;
+    }
+  };
+  FXO = { st, items, cfg, build };
+  return modal(cfg);
+}
+/** row taps of the order sheet: tap = next number (tap again = remove it and the numbers after it); Yes / No toggles */
+document.addEventListener('click', e => {
+  if (!FXO || !MODAL || MODAL.cfg !== FXO.cfg) return;
+  const t = evT(e);
+  if (t.closest('[data-cbzoom]')) return;              // the picture opens the card info (16-events.js)
+  const y = t.closest('[data-fyes]'), n = t.closest('[data-fno]'), r = t.closest('[data-ford]');
+  const st = FXO.st;
+  if (y) { const i = +y.dataset.fyes; st.skip.delete(i); st.yes.add(i); }
+  else if (n) { const i = +n.dataset.fno; st.skip.add(i); st.yes.delete(i); }
+  else if (r) { const i = +r.dataset.ford, k = st.order.indexOf(i); if (k >= 0) st.order.splice(k); else st.order.push(i); }
+  else return;
+  e.stopPropagation(); FXO.cfg.html = FXO.build(); paintModal();
+}, true);
+/** keyboard: Enter / Space on a focused row taps it (the rows are role="button") */
+document.addEventListener('keydown', e => {
+  if (!FXO || (e.key !== 'Enter' && e.key !== ' ')) return;
+  const r = evT(e); if (!r || !r.matches || !r.matches('[data-ford]')) return;
+  e.preventDefault(); r.click();
+  const i = r.dataset.ford; setTimeout(() => { const n = document.querySelector(`#action-modal [data-ford="${i}"]`); if (n) n.focus(); }, 0);
+}, true);
+/** the one-effect confirm: the same panel, Yes / No or Resolve */
+function confirmFxHTML(d) {
+  const id = (d.cards || [])[0], it = { id, owner: 'you', zone: d.confirmFx.zone, trg: d.confirmFx.trg, optional: d.confirmFx.optional, desc: String(d.html || '').replace(/<[^>]+>/g, '').replace(/^\s*(Optional|Mandatory)\s*/, '').replace(/^\[[^\]]*\]\s*/, '') };
+  return `<p class="fxo-lead">${d.confirmFx.optional ? 'This effect is optional: use it?' : 'This effect is mandatory: it resolves now.'}</p>` + fxPanelHTML(it, { cls: 'fxc' });
+}
+/* ---------------------------------------------------------------------
+   STATUS MARKERS, BRAVE STACK AND "CAN ACT" GLOW (owner review 2026-11-08 (b), items 4, 5, 10)
+   - statusMarks(p, f): what the engine says about a Field card right now (can't attack / block, unaffected, can't be destroyed /
+     returned, BP change, extra symbols, Brave), each with a short text and the card the effect comes from when it can be found.
+     The board shows them as a column of small round badges at the card's left edge (title = the text); the card info lists them.
+   - Brave: the Brave card sits behind its Spirit, shifted up and right, so the pair reads as one stack.
+   - glow: a card (or a Trash / Soul State box) with an effect the human player can use now has a soft pulsing outline.
+   --------------------------------------------------------------------- */
+const MARK_D = {
+  shield: 'M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z',
+  check: 'M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5zm-1.2 13.6l6-6-1.4-1.4-4.6 4.6-2.2-2.2-1.4 1.4z',
+  lock: 'M7 10V7a5 5 0 0110 0v3h1.5A1.5 1.5 0 0120 11.5v9a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 20.5v-9A1.5 1.5 0 015.5 10zm2.5 0h5V7a2.5 2.5 0 00-5 0z',
+  back: 'M10 4L3 11l7 7v-4.5c5 0 8.5 1.5 11 5.5-1-5-4-10-11-11z',
+  sym: 'M12 2l9 10-9 10-9-10z'
+};
+const markSvg = (d, slash) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${d}"/>${slash ? '<path d="M3 3l18 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>' : ''}</svg>`;
+/** the name of a Field card whose STATIC effect gives `flag` to f (either side); '' when none is found (a granted keyword, an instance lock) */
+function flagSource(p, flag, f) {
+  if (!G) return '';
+  for (const side of [p, G.p[other(p.key)]]) for (const src of fieldList(side)) for (const { e } of fxEntries(src)) {
+    if (e.trigger === 'STATIC' && e.flag === flag && (src === f || !e.match || fxMatch(CARDS[f.id], e.match, f))) return CARDS[src.id].name;
+  }
+  return '';
+}
+const kBP = n => (Math.abs(n) >= 1000 && n % 500 === 0 ? (n / 1000) + 'K' : String(n));
+function statusMarks(p, f) {
+  const out = [], card = CARDS[f.id]; if (!G || !card || !p) return out;
+  const spirit = isSpiritForm(card), from = flag => { const n = flagSource(p, flag, f); return n ? ` (from ${n})` : ''; };
+  const add = (k, ico, tip, txt) => out.push({ k, ico, tip, txt: txt || '' });
+  if (spirit) {
+    if (cantAttack(p, f)) add('noatk', markSvg(SWORD_D, true), "Can't attack" + (f.noAB || f.noAtkTurn === G.turnNo ? ' (an effect)' : from('CANT_ATTACK')));
+    const blkLock = f.noAB || (f.noBlockB && f.noBlockB === G.battleNo) || (f.noBlockT != null && f.noBlockT === G.turnNo) || flagActive(p, 'CANT_BLOCK', f);
+    if (blkLock) add('noblk', markSvg(MARK_D.shield, true), "Can't block" + (flagActive(p, 'CANT_BLOCK', f) ? from('CANT_BLOCK') : ' (an effect)'));
+  }
+  let un = null; if (flagActive(p, 'UNAFFECTED', f, e => { un = un || e; return true; })) {
+    const fr = un && un.from, cols = fr && (fr.colors || fr.color) ? [].concat(fr.colors || fr.color).join('/') : '';
+    add('immune', markSvg(MARK_D.check), `Unaffected by opposing ${cols ? cols + ' ' : ''}effects${from('UNAFFECTED')}`);
+  }
+  if (flagActive(p, 'NO_DESTROY', f)) add('nodes', markSvg(MARK_D.lock), "Can't be destroyed by opposing effects" + from('NO_DESTROY'));
+  if (flagActive(p, 'NO_RETURN', f)) add('noret', markSvg(MARK_D.back, true), "Can't be returned" + from('NO_RETURN'));
+  if (spirit) {
+    const k = lvIndex(f), base = k >= 0 && card.levels[k] && card.levels[k].bp != null ? card.levels[k].bp : null, d = base == null ? 0 : bpOf(f) - base;
+    if (d) add(d > 0 ? 'bpup' : 'bpdn', '', `BP ${d > 0 ? '+' : '−'}${Math.abs(d)} (now ${bpOf(f)})`, (d > 0 ? '+' : '−') + kBP(Math.abs(d)));
+  }
+  const ex = extraSymbolsOf(p, f).length; if (ex) add('sym', markSvg(MARK_D.sym), `+${ex} symbol${ex === 1 ? '' : 's'} from effects`, '+' + ex);
+  if (f.brave && CARDS[f.brave.id]) add('brave', markSvg(SWORD_D), `Brave: ${CARDS[f.brave.id].name} is combined with it`);
+  return out;
+}
+function marksHTML(p, f) {
+  const m = statusMarks(p, f); if (!m.length) return '';
+  return `<div class="st-marks">${m.slice(0, 6).map(x => `<span class="stm stm-${x.k}" title="${esc(x.tip)}" aria-label="${esc(x.tip)}">${x.ico}${x.txt ? `<b>${esc(x.txt)}</b>` : ''}</span>`).join('')}</div>`;
+}
+function marksText(p, f) { const m = statusMarks(p, f); return m.length ? `<div class="live-st marks">${m.map(x => esc(x.tip)).join(' · ')}</div>` : ''; }
+/** the Brave card behind its Spirit (a second card face, shifted up and right) */
+function braveUnderHTML(f) {
+  const b = f.brave && CARDS[f.brave.id]; if (!b) return '';
+  return `<div class="brave-under tcg-card${imgCls(b.id)}" style="${colorSty(b)}${imgSty(b.id)}" aria-hidden="true"><div class="name">${nameHTML(b.name)}</div></div>`;
+}
+const actCls = () => ' can-act' + (animMode() === 'full' ? '' : ' still');      // Reduced / Off: a steady outline, no pulse
+/** does the human player have an effect of this Field card to use now? (Main Step [Main] effects; the Flash window has its own dialog) */
+function canActGlow(key, f) {
+  if (key !== 'player' || !G || G.over || typeof humanCan !== 'function' || !humanCan() || !isMainStep() || PICK || PEEK) return false;
+  try { return activatable(G.p.player, f, 'MAIN').length > 0; } catch (e) { return false; }
+}
+/** a Trash or Soul State box holding a card the human player can use now (the same lists the zone dialog offers) */
+function zoneGlow(key, zone) {
+  if (key !== 'player' || !G || G.over || typeof humanCan !== 'function' || !humanCan() || PICK || PEEK) return false;
+  const p = G.p.player;
+  try {
+    if (zone === 'trash') return isMainStep() && p.trash.some(t => activatable(p, t, 'MAIN').length);
+    if (zone === 'soul') return reviveTargets(p).length > 0 || (isMainStep() && (cadvSources(p).some(x => p.soulState.includes(x) && contractAdventTargets(p, x, 'main').length)
+      || p.soulState.some(x => CARDS[x.id].mirage && CARDS[x.id].mirageNexus && CARDS[x.id].mirageNexus.soul && mirageUsable(p, x))));
+  } catch (e) { return false; }
+  return false;
+}
+/* ---------------------------------------------------------------------
+   REVEAL VIEW (owner review 2026-11-08 (b), item 6; Aegis-style)
+   An effect that reveals cards (engine view record 'reveal' {side, ids, src}) first shows them face up in a row in the middle of the
+   battle area, with a banner naming the effect's card and a toast ("CPU revealed 3 cards with Divine Oracle"). The engine then waits
+   in revealHold() until the player taps the view or the hold time ends (Speed setting scales it); Animations Off, automation and
+   sims do not wait (the view still flashes up for a moment in the page, never in sims).
+   --------------------------------------------------------------------- */
+let REVEAL = null;                                       // { el, done, timer }
+const REVEAL_MS = 2200;
+function revealClose() {
+  const r = REVEAL; REVEAL = null; if (!r) return;
+  clearTimeout(r.timer); r.el.classList.add('out'); setTimeout(() => r.el.remove(), 220);
+  if (r.done) r.done();
+}
+function revealView(ev) {
+  if (SIM || !ev || !Array.isArray(ev.ids) || !ev.ids.length) return;
+  revealClose();
+  const host = $('view-playmat'); if (!host || !host.classList.contains('active')) return;
+  const cpu = ev.side === 'opponent', n = ev.ids.length, src = ev.src || '';
+  const el = document.createElement('div'); el.className = 'ae-reveal' + (cpu ? ' cpu' : '') + (animMode() === 'full' ? '' : ' calm');
+  el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite');
+  el.innerHTML = `<div class="rv-ban"><span class="rv-who">${cpu ? 'CPU' : 'YOU'}</span><b>${esc(src || 'Effect')}</b><span class="rv-what">Reveal</span></div>
+    <div class="rv-row" style="--n:${Math.min(n, 6)}">${ev.ids.slice(0, 10).map((id, i) => CARDS[id] ? `<button class="rv-card" style="--i:${i}" data-cbzoom="${esc(id)}" aria-label="${esc(CARDS[id].name)}">${cardFaceHTML(CARDS[id], !document.documentElement.classList.contains('layout-mobile'))}</button>` : '').join('')}</div>
+    <div class="rv-toast">${cpu ? 'CPU revealed' : 'You revealed'} ${n} card${n === 1 ? '' : 's'}${src ? ` with ${esc(src)}` : ''}<span class="rv-tap">Tap to continue</span></div>`;
+  el.addEventListener('click', e => { if (evT(e).closest('[data-cbzoom]')) return; revealClose(); });
+  host.appendChild(el);
+  const ms = animMode() === 'off' ? 900 : REVEAL_MS * (typeof spdF === 'function' ? spdF() : 1);
+  REVEAL = { el, done: null, timer: setTimeout(revealClose, ms) };
+}
+document.addEventListener('keydown', e => { if (REVEAL && ['Enter', 'Escape', ' '].includes(e.key)) { e.preventDefault(); revealClose(); } }, true);
+/** called by the engine (02d-effects-resolve.js revealedFx) after the view: wait until the view closes (not under automation) */
+function revealHold() {
+  if (SIM || !REVEAL || animMode() === 'off' || (typeof navigator !== 'undefined' && navigator.webdriver)) return null;
+  return new Promise(res => { if (!REVEAL) return res(); REVEAL.done = res; });
+}
+/* ---------------------------------------------------------------------
+   RESULT SCREEN (owner review 2026-11-08 (b), item 7; Aegis layout, Aeterna style)
+   VICTORY / DEFEAT / DRAW / MATCH OVER, the reason (the last log line), both decks with their Key Card, stat tiles from the real game
+   state only (turns, Life left on both sides, cards left in each Deck, cards in each Trash), and the actions: Rematch, Change Deck,
+   Main Menu, Your Deck, Opponent's Deck, View Board (closes it; a button on the board reopens it), Save Replay, Copy Log.
+   The online result (13i-online.js onlineOver) keeps its short dialog: the online client holds no full board state to count from.
+   --------------------------------------------------------------------- */
+function sideIds(p) {                                    // every card of one side in this match (its whole deck), one entry per copy
+  const L = [].concat(p.deck, p.hand, p.trash, fieldList(p), p.soulState || [], p.removed || [], p.burst ? [p.burst] : [], p.mirage ? [p.mirage] : []);
+  const out = []; for (const x of L) { if (!x) continue; out.push(x.id); for (const u of x.under || []) out.push(u.id); if (x.brave) out.push(x.brave.id); }
+  return out.filter(id => CARDS[id] && !CARDS[id].token);
+}
+function deckTileHTML(label, name, key) {
+  const k = key && CARDS[key];
+  return `<div class="rs-deck"><span class="rs-dk-art">${k ? cardFaceHTML(k, false) : ''}</span><span class="rs-dk-tx"><small>${esc(label)}</small><b>${esc(name || '—')}</b></span></div>`;
+}
+function resultHTML() {
+  const P = G.p.player, O = G.p.opponent, W = !!G.watch, draw = !G.winner, won = G.winner === 'player';
+  const big = W ? 'MATCH OVER' : draw ? 'DRAW' : won ? 'VICTORY' : 'DEFEAT';
+  const pk = typeof keyOfDeck === 'function' && typeof PLAYER_DECK !== 'undefined' && SLOTS[ACTIVE_SLOT] ? keyOfDeck(PLAYER_DECK, SLOTS[ACTIVE_SLOT].key) : null;
+  const tile = (n, l) => `<div class="rs-tile"><b>${n}</b><small>${esc(l)}</small></div>`;
+  return `<div class="rs ${W ? 'watch' : draw ? 'draw' : won ? 'win' : 'lose'}">
+    <div class="rs-sub">Match complete</div><div class="rs-big">${big}</div><div class="rs-why">${esc(G.last || '')}</div>
+    <div class="rs-decks">${deckTileHTML(W ? 'Player deck' : 'Your deck', G.meta ? G.meta.you : '', pk)}<span class="rs-vs">VS</span>${deckTileHTML("Opponent's deck", G.meta ? G.meta.cpu : '', typeof CPU_KEY !== 'undefined' ? CPU_KEY : null)}</div>
+    <div class="rs-tiles">${tile(G.turnNo, 'Turns')}${tile(P.life, W ? 'Player Life' : 'Your Life')}${tile(O.life, 'Opp. Life')}${tile(P.deck.length, W ? 'Player Deck' : 'Your Deck')}${tile(P.trash.length, W ? 'Player Trash' : 'Your Trash')}</div>
+  </div>`;
+}
+function deckOfMatchHTML(p) {
+  const counts = {}; for (const id of sideIds(p)) counts[id] = (counts[id] || 0) + 1;
+  const ids = Object.keys(counts).sort((a, b) => (CARDS[a].cost || 0) - (CARDS[b].cost || 0) || CARDS[a].name.localeCompare(CARDS[b].name));
+  return `<p class="rs-dl-n">${sideIds(p).length} cards</p>` + cardStripHTML(ids, '');
+}
+function showGameOver() {
+  if (!G) return;
+  const W = !!G.watch, won = G.winner === 'player', draw = !G.winner;
+  const hk = HISTORY.length - 1;
+  return modal({
+    uiOnly: true, wide: true,
+    title: W ? '🏁 MATCH OVER' : draw ? '🏁 MATCH OVER · DRAW' : won ? '🏆 VICTORY' : '💀 DEFEAT', html: resultHTML(),
+    buttons: [{ label: W ? 'Watch Again' : 'Rematch', cls: 'primary', value: 'again' }, { label: 'Change Deck', value: 'deck' }, { label: 'Main Menu', value: 'lobby' },
+      { label: W ? "Player's Deck" : 'Your Deck', value: 'dk-you' }, { label: "Opponent's Deck", value: 'dk-cpu' }, { label: 'View Board', value: 'board' },
+      { label: 'Save Replay', value: 'replay', dis: !(HISTORY[hk] && HISTORY[hk].port) }, { label: 'Copy Log', value: 'log' }]
+  }).then(async v => {
+    if (v === 'again') { resultBtn(false); startNewGame(W ? { watch: true } : undefined); }
+    else if (v === 'lobby' || v === 'deck') { SESSION++; clearPick(); G = null; resultBtn(false); switchView(v === 'deck' ? 'view-decks' : 'view-lobby'); }
+    else if (v === 'dk-you' || v === 'dk-cpu') { await uiInfo(v === 'dk-you' ? (W ? "Player's deck" : 'Your deck') : "Opponent's deck", deckOfMatchHTML(v === 'dk-you' ? G.p.player : G.p.opponent)); showGameOver(); }
+    else if (v === 'replay') { replaySave(hk); showGameOver(); }
+    else if (v === 'log') { try { await navigator.clipboard.writeText(G.history.join('\n')); } catch (e) { /* clipboard blocked */ } showGameOver(); }
+    else resultBtn(true);                              // View Board or the close button: the final board stays, a button reopens this screen
+  });
+}
+function resultBtn(on) {
+  const old = $('rs-reopen'); if (old) old.remove();
+  if (!on || !G || !G.over) return;
+  const b = document.createElement('button'); b.id = 'rs-reopen'; b.className = 'modal-btn primary'; b.type = 'button'; b.textContent = 'Match Result';
+  b.addEventListener('click', () => { b.remove(); showGameOver(); });
+  const pm = $('view-playmat'); if (pm) pm.appendChild(b);
+}
+/* ---------------------------------------------------------------------
+   LIVELIER BATTLE (owner review 2026-11-08 (b), item 12; mood reference: Battle Spirits CrossOver gameplay footage)
+   Added on top of the U5b cues (13g-anim.js), Animations "Full" only, transforms and opacity only, every cue under ~700 ms:
+   - summon: the card drops in with a burst of light in its colour; level-up: the card pulses
+   - attack: the attacker dashes a short way toward its target and back; Life hit: the Life box shakes
+   - Burst: a burst of light where it flips; turn / step ribbons get a light sweep (CSS)
+   - idle: a few slow particles in the side colour drift over the board while a match runs
+   A tap anywhere finishes the running cues at once (they never block input; the engine never waits for them).
+   --------------------------------------------------------------------- */
+const ALIVE_ANIMS = new Set();
+function aliveRun(el, frames, opt) {
+  if (!el || !el.animate) return null;
+  const a = el.animate(frames, Object.assign({ duration: 420, easing: 'cubic-bezier(.2,.8,.3,1)' }, opt, { duration: ((opt && opt.duration) || 420) * spdF() }));
+  ALIVE_ANIMS.add(a); a.onfinish = a.oncancel = () => ALIVE_ANIMS.delete(a); return a;
+}
+const fieldEl = uid => document.querySelector(`[data-a="field"][data-v$=":${uid}"]`);
+function aliveBurst(r, color, big) {
+  const d = aeFx('ae-a-burst' + (big ? ' big' : ''), r, '', 650); if (d && color) d.style.setProperty('--c', color);
+}
+function animAlive(prev, now) {
+  if (SIM || animMode() !== 'full') return;
+  for (const [uid, c] of now.cards) {
+    const o = prev.cards.get(uid), el = fieldEl(uid);
+    if (!o) {                                            // summon / deploy: drop in + light in the card's colour
+      aliveRun(el, [{ transform: 'translateY(-34px) scale(1.12)', opacity: 0 }, { transform: 'translateY(4px) scale(.98)', opacity: 1, offset: .7 }, { transform: 'none', opacity: 1 }], { duration: 460 });
+      const k = G && fieldList(G.p[c.k]).find(f => f.uid === uid), col = k && CARDS[k.id] ? `var(--color-${(CARDS[k.id].colors || [CARDS[k.id].symbol])[0]})` : '';
+      aliveBurst(c.r, col); continue;
+    }
+    if (c.lv != null && o.lv != null && c.lv > o.lv) aliveRun(el, [{ transform: 'scale(1)' }, { transform: 'scale(1.09)', offset: .4 }, { transform: 'scale(1)' }], { duration: 520 });
+  }
+  if (now.att && now.att !== prev.att) {                 // attack: a short dash toward the target and back
+    const a = now.cards.get(now.att), el = fieldEl(now.att);
+    const def = a && (a.k === 'player' ? 'opponent' : 'player'), t = now.blk ? now.cards.get(now.blk) : null;
+    const tr = t ? t.r : rectOf(visEl(`[data-a="zone"][data-v="${def}:life"]`));
+    if (a && a.r && tr) {
+      const dx = (tr.x + tr.w / 2 - a.r.x - a.r.w / 2) * .18, dy = (tr.y + tr.h / 2 - a.r.y - a.r.h / 2) * .18;
+      aliveRun(el, [{ transform: 'none' }, { transform: `translate(${-dx * .25}px,${-dy * .25}px) scale(.97)`, offset: .25 }, { transform: `translate(${dx}px,${dy}px) scale(1.04)`, offset: .6 }, { transform: 'none' }], { duration: 520 });
+    }
+  }
+  for (const k of ['player', 'opponent']) {              // Life hit: the Life box shakes
+    if (!(now.life[k] < prev.life[k])) continue;
+    aliveRun(visEl(`[data-a="zone"][data-v="${k}:life"]`), [{ transform: 'none' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(-3px)' }, { transform: 'none' }], { duration: 380, easing: 'linear' });
+  }
+}
+/* idle particles: one quiet layer per match on the battle screen (Full only); removed when the setting or the screen changes */
+function aliveIdle() {
+  document.documentElement.classList.toggle('anim-off', !SIM && animMode() === 'off');      // Off: the looping glows stand still too
+  const host = $('view-playmat'), old = $('ae-idle');
+  const on = !SIM && !!G && !G.over && animMode() === 'full' && host && host.classList.contains('active');
+  if (!on) { if (old) old.remove(); return; }
+  if (old) return;
+  const d = document.createElement('div'); d.id = 'ae-idle'; d.setAttribute('aria-hidden', 'true');
+  d.innerHTML = Array.from({ length: 12 }, (_, i) => `<i style="--x:${(i * 83) % 100}%;--d:${9 + (i * 7) % 8}s;--w:${(i * 37) % 7 - 3}s;--s:${i % 2 ? 'var(--you)' : 'var(--cpu)'};--y:${i % 2 ? 1 : -1}"></i>`).join('');
+  host.appendChild(d);
+}
+/* a tap finishes the running cues (they are decoration only) */
+document.addEventListener('pointerdown', () => {
+  for (const a of [...ALIVE_ANIMS]) { try { a.finish(); } catch (e) { /* already gone */ } }
+  ALIVE_ANIMS.clear();
+  const L = $('ae-fx'); if (L) L.querySelectorAll('.ae-a-burst,.ae-a-sum,.ae-a-lv,.ae-a-bp,.ae-a-flash,.ae-a-card-shard,.ae-a-shard').forEach(x => x.remove());
+}, true);
 /* ---------------------------------------------------------------------
    CARD IMAGES  (user supplied files kept in IndexedDB, never uploaded)
    --------------------------------------------------------------------- */

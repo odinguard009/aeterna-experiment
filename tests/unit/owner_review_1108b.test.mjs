@@ -21,3 +21,147 @@ test('RB-01 the card status line shows the symbols the card has now, effect symb
   assert.match(r.a, /2 symbols \(\+1 from effects\)/); assert.match(r.b, /1 symbol(?!s)/);
   assert.deepEqual(errors, []); await ctx.close();
 });
+
+
+test('RB-02 order sheet: rows tap to numbers 1, 2, 3; optional rows have Yes / No; Resolve returns order, yes and skip', async () => {
+  const { ctx, page, errors } = await open();
+  const r = await page.evaluate(async () => {
+    BS.testSetup(); const its = Object.keys(BS.CARDS).filter(id => BS.CARDS[id].type === 'Spirit' && !BS.CARDS[id].token).slice(0, 3)
+      .map((id, i) => ({ id, uid: i, owner: 'you', trg: 'When Summoned', desc: 'draw 1 card', optional: i !== 0, zone: 'Field' }));
+    const pr = ask({ title: 'Order', peek: true, order: its, wide: true, html: 'lead', buttons: [{ label: 'Resolve In Shown Order', value: 'default' }] });
+    await new Promise(res => setTimeout(res, 30));
+    const rows = () => [...document.querySelectorAll('#action-modal .fxo-row')];
+    const n = rows().length, yn = rows().map(x => !!x.querySelector('.fxo-yn')), tags = rows().map(x => x.querySelector('.fx-tag.fxt-opt, .fx-tag.fxt-mand').textContent);
+    rows()[2].click(); rows()[0].click();
+    document.querySelector('#action-modal [data-fno="1"]').click();
+    const badges = rows().map(x => (x.querySelector('.fxp-n') || {}).textContent || '');
+    const art = rows().every(x => x.querySelector('.fxp-art').getBoundingClientRect().left > x.querySelector('.fxp-t').getBoundingClientRect().left);
+    [...document.querySelectorAll('#modal-actions .modal-btn')].find(b => /^Resolve$/.test(b.textContent.trim())).click();
+    const v = await pr; return { n, yn, tags, badges, art, v };
+  });
+  assert.deepEqual(r, { n: 3, yn: [false, true, true], tags: ['Mandatory', 'Optional', 'Optional'], badges: ['2', '', '1'], art: true, v: { order: [2, 0, 1], yes: [2], skip: [1] } });
+  assert.deepEqual(errors, []); await ctx.close();
+});
+
+test('RB-03 one optional own effect asks Yes / No in the effect panel (text left, picture right)', async () => {
+  const { ctx, page, errors } = await open(390, 844, true);
+  const r = await page.evaluate(async () => {
+    BS.testSetup(); const id = Object.keys(BS.CARDS).find(x => BS.CARDS[x].type === 'Spirit' && /\(When Summoned\)/.test(BS.CARDS[x].desc || ''));
+    const pr = ask({ title: 't', peek: true, cards: [id], confirmFx: { optional: true, trg: 'When Summoned', zone: 'Field' }, html: '<span class="fx-tag fxt-opt">Optional</span> [When Summoned] You can draw 1 card.',
+      buttons: [{ label: 'Yes · Use Effect', cls: 'primary', value: true }, { label: 'No · Skip', cls: 'cancel', value: false }] });
+    await new Promise(res => setTimeout(res, 30));
+    const p = document.querySelector('#action-modal .fxc'), labels = [...document.querySelectorAll('#modal-actions .modal-btn')].map(b => b.textContent.trim());
+    const out = { panel: !!p, right: p.querySelector('.fxp-art').getBoundingClientRect().left > p.querySelector('.fxp-t').getBoundingClientRect().left, para: /When Summoned/.test(p.querySelector('.fxp-t').textContent), labels };
+    [...document.querySelectorAll('#modal-actions .modal-btn')].find(b => /Skip/.test(b.textContent)).click();
+    out.v = await pr; return out;
+  });
+  assert.equal(r.panel, true); assert.equal(r.right, true); assert.equal(r.para, true); assert.equal(r.v, false);
+  assert.ok(r.labels.some(l => /Yes/.test(l)) && r.labels.some(l => /Skip/.test(l)));
+  assert.deepEqual(errors, []); await ctx.close();
+});
+
+test('RB-04 Legacy asks first; No pays the full cost (Legacy off for that payment), the confirm setting follows automation', async () => {
+  const { ctx, page, errors } = await open();
+  const r = await page.evaluate(async () => {
+    BS.testSetup(); const G = BS.G, P = G.p.player; G.active = P.key; BS.setStep(4);
+    const auto = confirmEffects(); SETTINGS.confirmEffects = true;
+    const lid = Object.keys(BS.CARDS).find(x => BS.CARDS[x].legacy && BS.CARDS[x].type === 'Spirit'), col = (BS.CARDS[lid].colors || [BS.CARDS[lid].symbol])[0];
+    const ex = Object.keys(BS.CARDS).find(x => BS.CARDS[x].exSymbols > 0 && (BS.CARDS[x].colors || [BS.CARDS[x].symbol]).includes(col));
+    P.trash = [BS.mkInst(ex)]; P.reserve.n = 20;
+    const plan = !!legacyPlan(P, BS.CARDS[lid]);
+    const pr = askLegacy(P, BS.CARDS[lid], 0); await new Promise(res => setTimeout(res, 30));
+    const title = document.querySelector('#modal-card-title').textContent;
+    [...document.querySelectorAll('#modal-actions .modal-btn')].find(b => /^No/.test(b.textContent.trim())).click();
+    const ok = await pr, off = P.legacyOff === lid, noPlan = legacyPlan(P, BS.CARDS[lid]) === null;
+    SETTINGS.confirmEffects = null; return { auto, plan, title: /Legacy/.test(title), ok, off, noPlan };
+  });
+  assert.deepEqual(r, { auto: false, plan: true, title: true, ok: true, off: true, noPlan: true });
+  assert.deepEqual(errors, []); await ctx.close();
+});
+
+test('RB-05 a card option named by the engine (btn.card) is a card button: name, zone tag, effect sentence, no special colour; long text fades', async () => {
+  const { ctx, page, errors } = await open(390, 844, true);
+  const r = await page.evaluate(async () => {
+    BS.testSetup(); const id = 'BS74-CX03';
+    BS.modal({ title: '⚡ Flash Timing', html: 'x', wide: true, buttons: [{ label: '⚡ The CovenantContractor Mitra: let a matching card enter Soul State', cls: 'primary', value: 'a:1:0', card: id, zone: 'Field', trg: 'Flash' }, { label: 'Pass', cls: 'cancel', value: null }] });
+    await new Promise(res => requestAnimationFrame(() => setTimeout(res, 30)));
+    const b = document.querySelector('#modal-actions .modal-btn.cardbtn');
+    const out = { card: !!b, primary: b ? b.classList.contains('primary') : null, zone: b ? b.querySelector('.fx-tag.zone').textContent : '', name: b ? b.querySelector('.cb-nm').textContent : '',
+      weight: b ? getComputedStyle(b.querySelector('.cb-fx')).fontWeight : '', art: !!(b && b.querySelector('.cb-art')), flash: b ? /\(Flash\)|Flash/.test(b.querySelector('.cb-fx').textContent) : false };
+    const t = b.querySelector('.cb-tx'); out.more = t.scrollHeight > t.clientHeight + 2 ? t.classList.contains('more') : true;
+    BS.closeModal(null); return out;
+  });
+  assert.deepEqual(r, { card: true, primary: false, zone: 'Field', name: 'The CovenantContractor Mitra', weight: '400', art: true, flash: true, more: true });
+  assert.deepEqual(errors, []); await ctx.close();
+});
+
+test('RB-06 status markers come from the engine state; the Brave card sits behind its Spirit; a usable Field card glows', async () => {
+  const { ctx, page, errors } = await open();
+  const r = await page.evaluate(() => {
+    BS.testSetup(); const G = BS.G, P = G.p.player; G.active = P.key; BS.setStep(4);
+    const ids = Object.keys(BS.CARDS), sp = ids.filter(k => BS.CARDS[k].type === 'Spirit' && BS.CARDS[k].levels && BS.CARDS[k].levels[0].bp), br = ids.find(k => BS.CARDS[k].type === 'Brave');
+    const a = BS.mkInst(sp[3]); a.cores = 2; a.noAB = true; a.bpMod = 3000; P.spirits.push(a);
+    const b = BS.mkInst(sp[5]); b.cores = 1; b.brave = BS.mkInst(br); P.spirits.push(b);
+    const old = activatable; activatable = (p, f, t) => (f === b && t === 'MAIN' ? [{ idx: 0, e: {} }] : []);
+    BS.render();
+    const kinds = statusMarks(P, a).map(x => x.k), slotA = document.querySelector(`[data-v="player:spirit:${a.uid}"]`), slotB = document.querySelector(`[data-v="player:spirit:${b.uid}"]`);
+    const out = { kinds, badges: slotA ? slotA.closest('.fslot').querySelectorAll('.st-marks .stm').length : -1, left: slotA ? slotA.closest('.fslot').querySelector('.st-marks').getBoundingClientRect().right <= slotA.getBoundingClientRect().left + 2 : false,
+      brave: slotB ? !!slotB.closest('.fslot').querySelector('.brave-under') : false, glow: slotB ? slotB.classList.contains('can-act') : false, noGlowA: slotA ? !slotA.classList.contains('can-act') : false,
+      info: /Can(&#0?39;|')t attack/.test(liveStatusHTML(a)) };
+    activatable = old; return out;
+  });
+  assert.deepEqual(r, { kinds: ['noatk', 'noblk', 'bpup'], badges: 3, left: true, brave: true, glow: true, noGlowA: true, info: true });
+  assert.deepEqual(errors, []); await ctx.close();
+});
+
+test('RB-07 a reveal shows the cards in the battle area with a banner and a toast; a tap closes it; automation never waits', async () => {
+  const { ctx, page, errors } = await open(390, 844, true);
+  const r = await page.evaluate(async () => {
+    BS.testSetup(); BS.render();
+    io.view({ type: 'reveal', side: 'opponent', ids: ['BS74-CX03', 'BS75-030'], src: 'Divine Oracle' });
+    const el = document.querySelector('.ae-reveal');
+    const out = { cards: el ? el.querySelectorAll('.rv-card').length : 0, ban: el ? [...el.querySelector('.rv-ban').children].map(x => x.textContent).join(' ') : '', toast: el ? /CPU revealed 2 cards with Divine Oracle/.test(el.querySelector('.rv-toast').textContent) : false, hold: revealHold() };
+    el.click(); await new Promise(res => setTimeout(res, 300));
+    out.closed = !document.querySelector('.ae-reveal'); return out;
+  });
+  assert.deepEqual(r, { cards: 2, ban: 'CPU Divine Oracle Reveal', toast: true, hold: null, closed: true });
+  assert.deepEqual(errors, []); await ctx.close();
+});
+
+test('RB-08 result screen: title, reason, both decks, five stat tiles; View Board keeps the board and a button reopens the screen', async () => {
+  const { ctx, page, errors } = await open();
+  const r = await page.evaluate(async () => {
+    BS.testSetup(); const G = BS.G; G.meta = { fmt: 'standard', you: 'Deck A', cpu: 'Deck B' }; G.winner = 'player'; G.over = true; G.last = "CPU's Life reaches 0."; BS.render();
+    showGameOver(); await new Promise(res => setTimeout(res, 50));
+    const box = document.querySelector('#action-modal .modal-box');
+    const out = { kind: box.dataset.kind, big: box.querySelector('.rs-big').textContent, why: box.querySelector('.rs-why').textContent, decks: [...box.querySelectorAll('.rs-dk-tx b')].map(b => b.textContent), tiles: box.querySelectorAll('.rs-tile').length,
+      btns: [...document.querySelectorAll('#modal-actions .modal-btn')].map(b => b.textContent.trim()) };
+    [...document.querySelectorAll('#modal-actions .modal-btn')].find(b => /View Board/.test(b.textContent)).click(); await new Promise(res => setTimeout(res, 50));
+    out.reopen = !!document.getElementById('rs-reopen'); out.closed = !document.getElementById('action-modal').classList.contains('active');
+    document.getElementById('rs-reopen').click(); await new Promise(res => setTimeout(res, 50));
+    out.again = document.querySelector('#action-modal .modal-box').dataset.kind; BS.closeModal(null); return out;
+  });
+  assert.equal(r.kind, 'RESULT'); assert.equal(r.big, 'VICTORY'); assert.match(r.why, /Life reaches 0/); assert.deepEqual(r.decks, ['Deck A', 'Deck B']); assert.equal(r.tiles, 5);
+  for (const b of ['Rematch', 'Change Deck', 'Main Menu', 'Your Deck', "Opponent's Deck", 'View Board', 'Save Replay', 'Copy Log']) assert.ok(r.btns.includes(b), b);
+  assert.equal(r.reopen, true); assert.equal(r.closed, true); assert.equal(r.again, 'RESULT');
+  assert.deepEqual(errors, []); await ctx.close();
+});
+
+test('RB-09 animations: Off leaves nothing running on the battle screen; Full adds the summon light, the idle layer and the attack dash', async () => {
+  const { ctx, page, errors } = await open();
+  const r = await page.evaluate(async () => {
+    BS.testSetup(); const G = BS.G, P = G.p.player; G.active = P.key; BS.setStep(4);
+    const sp = Object.keys(BS.CARDS).filter(k => BS.CARDS[k].type === 'Spirit' && BS.CARDS[k].levels && BS.CARDS[k].levels[0].bp);
+    const a = BS.mkInst(sp[1]); a.cores = 1; P.spirits.push(a); BS.render(); BS.render();
+    const running = () => document.getAnimations().filter(x => x.playState === 'running').length;
+    const off = { mode: animMode(), running: running(), idle: !!document.getElementById('ae-idle') };
+    SETTINGS.anim = 'full'; BS.render();
+    const b = BS.mkInst(sp[2]); b.cores = 1; P.spirits.push(b); BS.render();
+    const full = { burst: document.querySelectorAll('#ae-fx .ae-a-burst').length, idle: !!document.getElementById('ae-idle'), drop: ALIVE_ANIMS.size > 0 };
+    document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); full.skipped = ALIVE_ANIMS.size === 0 && !document.querySelector('#ae-fx .ae-a-burst');
+    delete SETTINGS.anim; BS.render(); full.idleOff = !document.getElementById('ae-idle');
+    return { off, full };
+  });
+  assert.deepEqual(r, { off: { mode: 'off', running: 0, idle: false }, full: { burst: 1, idle: true, drop: true, skipped: true, idleOff: true } });
+  assert.deepEqual(errors, []); await ctx.close();
+});

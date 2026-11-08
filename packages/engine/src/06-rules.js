@@ -262,28 +262,6 @@ function summonSymbols(p, card) {
    a reduction symbol saves an EX card). EX colour = the card's colour(s) (no two-colour EX card exists in block A). */
 /* v0.205 EX_SYMBOL_TRASH: a Trash card is also an EX-symbol card while its exMark matches the current turn and step */
 const hasExSym = t => !!CARDS[t.id] && (CARDS[t.id].exSymbols > 0 || (!!t.exMark && !!G && t.exMark.turn === G.turnNo && t.exMark.step === G.step));
-function legacyPlan(p, card, syms, extra) {
-  if (!card || !card.legacy || !p || costAltActive(p, card)) return null;
-  const slots = []; for (const [k, n] of Object.entries(card.reduction || {})) for (let i = 0; i < n; i++) slots.push(k);
-  const pool = p.trash.filter(t => hasExSym(t));
-  if (!slots.length || !pool.length) return null;
-  syms = syms || fieldSymbols(p, card.soulReduce, true).concat(trashSymsOn(p, card) ? p.trash.flatMap(t => symbolAttrs(CARDS[t.id])) : []);
-  const fits = (k, a) => (k === 'all' ? a.some(x => COLORS.includes(x)) : a.includes(k));
-  const need = slots.map((k, i) => ({ k, i, fit: syms.filter(a => fits(k, a)).length })).sort((a, b) => a.fit - b.fit);   // slots the Field cannot pay come first
-  const left = pool.slice(), pick = [];
-  for (const s of need) {
-    const j = left.findIndex(t => { const c = CARDS[t.id], cols = c.colors && c.colors.length ? c.colors : [c.symbol]; return s.k === 'all' ? cols.some(x => COLORS.includes(x)) : cols.includes(s.k); });
-    if (j >= 0) { pick.push({ s, t: left[j] }); left.splice(j, 1); }
-  }
-  let best = null;
-  for (let k = 0; k <= pick.length; k++) {                      // fewest EX cards for the lowest cost
-    const gone = new Set(pick.slice(0, k).map(x => x.s.i)), rest = { reduction: {} };
-    slots.forEach((c, i) => { if (!gone.has(i)) rest.reduction[c] = (rest.reduction[c] || 0) + 1; });
-    const total = k + reductionOf(rest, syms, extra || extraReduction(p, card));
-    if (!best || total > best.total) best = { n: k, cards: pick.slice(0, k).map(x => x.t), total };
-  }
-  return best.n > 0 ? best : null;
-}
 /* v0.186 STATIC HAND_COST {n, match} ("The cost of all <family> Spirit cards in your Hand becomes N"): the base cost of a matching card the owner pays for */
 function handCostSet(p, card) {
   if (!G) return null; const opp = G.p[other(p.key)];
@@ -322,13 +300,6 @@ function effCost(p, card) {                       // cost reduction is mandatory
   const redIf = card.reduceIf && G && fxIf(p, G.p[other(p.key)], card.reduceIf, {}) ? (card.reducePerOppReserve ? Math.min(redTotal, G.p[other(p.key)].reserve.n + (G.p[other(p.key)].reserve.soul ? 1 : 0)) : redTotal) : 0;      // v208 "When summoning this card, if <cond>, fulfill all / one per opposing Reserve core of its reduction symbols"
   const redAll = card.reduceAllSlotsGe != null && redTotal + extra.length >= card.reduceAllSlotsGe ? redTotal + extra.length : 0;      // v423 "if this card has N or more reduction symbols, fulfill all of them"
   return Math.max(0, (costAltActive(p, card) ? Math.min(base, card.costAlt.cost) : base) - Math.max(r, redIf, redAll, freeRed(p, card, r, redTotal + extra.length)) - per - summonDiscountOf(p, card)) + summonTaxOf(p, card);
-}
-function legacyPay(p, inst) {                     // v0.69: banish the Legacy cards (call once, before the cost is paid: the state must still be the one effCost saw)
-  const lp = legacyPlan(p, CARDS[inst.id]); inst.legacyN = lp ? lp.n : 0; inst.legacyCards = lp ? lp.cards.map(t => t.id) : [];      // v193: the banished ids ("EX Symbols of <family> cards banished via this Legacy")
-  if (!lp) return 0;
-  for (const t of lp.cards) { removeFrom(p.trash, t); p.removed.push(t); }
-  log(`${who(p)} ${p.cpu ? 'banishes' : 'banish'} ${lp.n} EX-symbol card${lp.n === 1 ? '' : 's'} from the Trash via Legacy.`);
-  return lp.n;
 }
 const tributeList = (p, c) => !c.tribute ? [] : p.spirits.filter(s => { const k = CARDS[s.id]; return c.tribute.costGe != null ? k.cost >= c.tribute.costGe : (k.families || []).includes(c.tribute.family); });      // v0.182 Tribute: your Spirits that can be sacrificed
 function canPlayCard(p, inst, noTribute) { const c = CARDS[inst.id]; return summonOK(p, c) && effCost(p, c) + minCores(c) <= coresAvailable(p) && (noTribute || !c.tribute || tributeList(p, c).length > 0); }

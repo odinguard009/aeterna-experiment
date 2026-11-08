@@ -141,7 +141,7 @@ const MAGIC_FX = {
   REVEAL_ADD: { side: null, text: (v, m) => `Reveal ${v} cards from your decktop. Add one matching card per name keyword to your Hand and discard the rest.`,
     apply: (p, opp, t, v, m) => {
       const top = p.deck.splice(0, Math.min(v, p.deck.length)); let added = 0;
-      log(`${who(p)} ${p.cpu ? 'reveals' : 'reveal'} ${top.map(x => CARDS[x.id].name).join(', ') || 'nothing'}.`);
+      log(`${who(p)} ${p.cpu ? 'reveals' : 'reveal'} ${top.map(x => CARDS[x.id].name).join(', ') || 'nothing'}.`); if (top.length) io.view({ type: 'reveal', side: p.key, ids: top.map(x => x.id), src: typeof FX_NOW === 'string' ? FX_NOW : '' });
       const keep = new Set();
       for (const key of (m && m.match && m.match.name) || []) { const x = top.find(y => !keep.has(y) && CARDS[y.id].name.toLowerCase().includes(key.toLowerCase())); if (x) keep.add(x); }
       for (const x of top) { if (keep.has(x)) { p.hand.push(x); added++; } else p.trash.push(x); }

@@ -37,6 +37,7 @@ test('BR2 the form opens from the header on any page, submit opens the issue pag
 test('BR3 phone: the form fits and the page does not scroll sideways', async () => {
   await ctx.close();
   await open({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await page.evaluate(() => BS.switchView('view-library'));       // 2026-11-08 (b): the phone Home has no floating bug button (its footer link opens the form)
   await page.click('#mk-bugfab');
   const r = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, vw: innerWidth, fit: document.querySelector('#bug-form').getBoundingClientRect().width <= innerWidth }));
   assert.equal(r.sw, r.vw); assert.equal(r.fit, true);

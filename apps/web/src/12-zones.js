@@ -13,7 +13,7 @@ function openZoneModal(key, zone) {
       desc = `Trash: ${p.trash.length} cards, ${p.trashCores.n}${p.trashCores.soul ? ' + Soul' : ''} cores`; list = p.trash.slice().reverse();
       const ta = []; if (mine && humanCan() && isMainStep()) for (const t of list) for (const { idx, e } of activatable(p, t, 'MAIN')) ta.push({ t, idx, e });      // v432 [Main] effects that work from the Trash
       if (ta.length) {
-        modal({ uiOnly: true, title: `${label} TRASH`, wide: true, html: esc(desc) + cardStripHTML(list, 'Cards (newest first)'), buttons: ta.map((x, i) => ({ label: `⚡ ${CARDS[x.t.id].name}: ${fxDescribe(x.e)}`.slice(0, 140), cls: 'primary', value: 't' + i })).concat([{ label: 'Close', cls: 'cancel', value: null }]) })
+        modal({ uiOnly: true, title: `${label} TRASH`, wide: true, html: esc(desc) + cardStripHTML(list, 'Cards (newest first)'), buttons: ta.map((x, i) => ({ label: `⚡ ${CARDS[x.t.id].name}: ${fxDescribe(x.e)}`.slice(0, 140), cls: 'primary', value: 't' + i, card: x.t.id, zone: 'Trash' })).concat([{ label: 'Close', cls: 'cancel', value: null }]) })
           .then(async v => { const x = typeof v === 'string' && ta[Number(v.slice(1))]; if (x && humanCan()) await sendIntent({ type: 'act', uid: x.t.uid, idx: x.idx }); });
         return;
       }
@@ -32,7 +32,7 @@ function openZoneModal(key, zone) {
       const ms = mine && humanCan() && isMainStep() ? p.soulState.filter(x => CARDS[x.id].mirage && CARDS[x.id].mirageNexus && CARDS[x.id].mirageNexus.soul && mirageUsable(p, x)) : [];      // v433 Mirage set from Soul State
       const ca = mine && humanCan() && isMainStep() ? cadvSources(p).filter(x => p.soulState.includes(x) && contractAdventTargets(p, x, 'main').length) : [];
       if (rv.length || ca.length || ms.length) {
-        modal({ uiOnly: true, title: `${label} SOUL STATE`, wide: true, html: esc(desc) + cardStripHTML(list, 'Cards'), buttons: rv.map(t => ({ label: `⚡ Revive: deploy ${CARDS[t.id].name}`, cls: 'primary', value: 'r' + t.uid })).concat(ca.map(t => ({ label: `✨ Contract Advent: ${CARDS[t.id].name}`, cls: 'purple', value: 'c' + t.uid }))).concat(ms.map(t => ({ label: `🌀 Set as Mirage: ${CARDS[t.id].name} (Pay ${CARDS[t.id].mirage.cost})`, cls: 'blue', value: 'm' + t.uid }))).concat([{ label: 'Close', cls: 'cancel', value: null }]) })
+        modal({ uiOnly: true, title: `${label} SOUL STATE`, wide: true, html: esc(desc) + cardStripHTML(list, 'Cards'), buttons: rv.map(t => ({ label: `⚡ Revive: deploy ${CARDS[t.id].name}`, cls: 'primary', value: 'r' + t.uid, card: t.id, zone: 'Soul State' })).concat(ca.map(t => ({ label: `✨ Contract Advent: ${CARDS[t.id].name}`, cls: 'purple', value: 'c' + t.uid, card: t.id, zone: 'Soul State' }))).concat(ms.map(t => ({ label: `🌀 Set as Mirage: ${CARDS[t.id].name} (Pay ${CARDS[t.id].mirage.cost})`, cls: 'blue', value: 'm' + t.uid, card: t.id, zone: 'Soul State' }))).concat([{ label: 'Close', cls: 'cancel', value: null }]) })
           .then(async v => {
             if (typeof v !== 'string' || !humanCan()) return;
             const m = ms.find(x => 'm' + x.uid === v); if (m) { await sendIntent({ type: 'mirage', uid: m.uid }); return; }

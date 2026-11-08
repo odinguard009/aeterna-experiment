@@ -1,0 +1,75 @@
+/* ---------------------------------------------------------------------
+   STATUS MARKERS, BRAVE STACK AND "CAN ACT" GLOW (owner review 2026-11-08 (b), items 4, 5, 10)
+   - statusMarks(p, f): what the engine says about a Field card right now (can't attack / block, unaffected, can't be destroyed /
+     returned, BP change, extra symbols, Brave), each with a short text and the card the effect comes from when it can be found.
+     The board shows them as a column of small round badges at the card's left edge (title = the text); the card info lists them.
+   - Brave: the Brave card sits behind its Spirit, shifted up and right, so the pair reads as one stack.
+   - glow: a card (or a Trash / Soul State box) with an effect the human player can use now has a soft pulsing outline.
+   --------------------------------------------------------------------- */
+const MARK_D = {
+  shield: 'M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z',
+  check: 'M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5zm-1.2 13.6l6-6-1.4-1.4-4.6 4.6-2.2-2.2-1.4 1.4z',
+  lock: 'M7 10V7a5 5 0 0110 0v3h1.5A1.5 1.5 0 0120 11.5v9a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 20.5v-9A1.5 1.5 0 015.5 10zm2.5 0h5V7a2.5 2.5 0 00-5 0z',
+  back: 'M10 4L3 11l7 7v-4.5c5 0 8.5 1.5 11 5.5-1-5-4-10-11-11z',
+  sym: 'M12 2l9 10-9 10-9-10z'
+};
+const markSvg = (d, slash) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${d}"/>${slash ? '<path d="M3 3l18 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>' : ''}</svg>`;
+/** the name of a Field card whose STATIC effect gives `flag` to f (either side); '' when none is found (a granted keyword, an instance lock) */
+function flagSource(p, flag, f) {
+  if (!G) return '';
+  for (const side of [p, G.p[other(p.key)]]) for (const src of fieldList(side)) for (const { e } of fxEntries(src)) {
+    if (e.trigger === 'STATIC' && e.flag === flag && (src === f || !e.match || fxMatch(CARDS[f.id], e.match, f))) return CARDS[src.id].name;
+  }
+  return '';
+}
+const kBP = n => (Math.abs(n) >= 1000 && n % 500 === 0 ? (n / 1000) + 'K' : String(n));
+function statusMarks(p, f) {
+  const out = [], card = CARDS[f.id]; if (!G || !card || !p) return out;
+  const spirit = isSpiritForm(card), from = flag => { const n = flagSource(p, flag, f); return n ? ` (from ${n})` : ''; };
+  const add = (k, ico, tip, txt) => out.push({ k, ico, tip, txt: txt || '' });
+  if (spirit) {
+    if (cantAttack(p, f)) add('noatk', markSvg(SWORD_D, true), "Can't attack" + (f.noAB || f.noAtkTurn === G.turnNo ? ' (an effect)' : from('CANT_ATTACK')));
+    const blkLock = f.noAB || (f.noBlockB && f.noBlockB === G.battleNo) || (f.noBlockT != null && f.noBlockT === G.turnNo) || flagActive(p, 'CANT_BLOCK', f);
+    if (blkLock) add('noblk', markSvg(MARK_D.shield, true), "Can't block" + (flagActive(p, 'CANT_BLOCK', f) ? from('CANT_BLOCK') : ' (an effect)'));
+  }
+  let un = null; if (flagActive(p, 'UNAFFECTED', f, e => { un = un || e; return true; })) {
+    const fr = un && un.from, cols = fr && (fr.colors || fr.color) ? [].concat(fr.colors || fr.color).join('/') : '';
+    add('immune', markSvg(MARK_D.check), `Unaffected by opposing ${cols ? cols + ' ' : ''}effects${from('UNAFFECTED')}`);
+  }
+  if (flagActive(p, 'NO_DESTROY', f)) add('nodes', markSvg(MARK_D.lock), "Can't be destroyed by opposing effects" + from('NO_DESTROY'));
+  if (flagActive(p, 'NO_RETURN', f)) add('noret', markSvg(MARK_D.back, true), "Can't be returned" + from('NO_RETURN'));
+  if (spirit) {
+    const k = lvIndex(f), base = k >= 0 && card.levels[k] && card.levels[k].bp != null ? card.levels[k].bp : null, d = base == null ? 0 : bpOf(f) - base;
+    if (d) add(d > 0 ? 'bpup' : 'bpdn', '', `BP ${d > 0 ? '+' : '−'}${Math.abs(d)} (now ${bpOf(f)})`, (d > 0 ? '+' : '−') + kBP(Math.abs(d)));
+  }
+  const ex = extraSymbolsOf(p, f).length; if (ex) add('sym', markSvg(MARK_D.sym), `+${ex} symbol${ex === 1 ? '' : 's'} from effects`, '+' + ex);
+  if (f.brave && CARDS[f.brave.id]) add('brave', markSvg(SWORD_D), `Brave: ${CARDS[f.brave.id].name} is combined with it`);
+  return out;
+}
+function marksHTML(p, f) {
+  const m = statusMarks(p, f); if (!m.length) return '';
+  return `<div class="st-marks">${m.slice(0, 6).map(x => `<span class="stm stm-${x.k}" title="${esc(x.tip)}" aria-label="${esc(x.tip)}">${x.ico}${x.txt ? `<b>${esc(x.txt)}</b>` : ''}</span>`).join('')}</div>`;
+}
+function marksText(p, f) { const m = statusMarks(p, f); return m.length ? `<div class="live-st marks">${m.map(x => esc(x.tip)).join(' · ')}</div>` : ''; }
+/** the Brave card behind its Spirit (a second card face, shifted up and right) */
+function braveUnderHTML(f) {
+  const b = f.brave && CARDS[f.brave.id]; if (!b) return '';
+  return `<div class="brave-under tcg-card${imgCls(b.id)}" style="${colorSty(b)}${imgSty(b.id)}" aria-hidden="true"><div class="name">${nameHTML(b.name)}</div></div>`;
+}
+const actCls = () => ' can-act' + (animMode() === 'full' ? '' : ' still');      // Reduced / Off: a steady outline, no pulse
+/** does the human player have an effect of this Field card to use now? (Main Step [Main] effects; the Flash window has its own dialog) */
+function canActGlow(key, f) {
+  if (key !== 'player' || !G || G.over || typeof humanCan !== 'function' || !humanCan() || !isMainStep() || PICK || PEEK) return false;
+  try { return activatable(G.p.player, f, 'MAIN').length > 0; } catch (e) { return false; }
+}
+/** a Trash or Soul State box holding a card the human player can use now (the same lists the zone dialog offers) */
+function zoneGlow(key, zone) {
+  if (key !== 'player' || !G || G.over || typeof humanCan !== 'function' || !humanCan() || PICK || PEEK) return false;
+  const p = G.p.player;
+  try {
+    if (zone === 'trash') return isMainStep() && p.trash.some(t => activatable(p, t, 'MAIN').length);
+    if (zone === 'soul') return reviveTargets(p).length > 0 || (isMainStep() && (cadvSources(p).some(x => p.soulState.includes(x) && contractAdventTargets(p, x, 'main').length)
+      || p.soulState.some(x => CARDS[x.id].mirage && CARDS[x.id].mirageNexus && CARDS[x.id].mirageNexus.soul && mirageUsable(p, x))));
+  } catch (e) { return false; }
+  return false;
+}

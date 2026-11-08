@@ -1,3 +1,4 @@
+import re
 # Soul State / Void / Activate / trigger-order tests (v0.13.0). Every chk() is one numbered test.
 from playwright.sync_api import sync_playwright
 from waits import settle, ready
@@ -147,18 +148,16 @@ with sync_playwright() as p:
     ev(pg, "BS.G.p.player.cpu=false;window.mi=mk('player','BS74-CX03',0);window.pc=put('player','hand','BS75-030');BS.G.p.player.soulState.push(BS.mkInst('BS74-043'));BS.G.p.player.soulState[0].inSoulState=true;BS.G.p.player.deckSize++;BS.G.p.player.reserve.n=20")
     ev(pg, "BS.summon(BS.G.p.player,pc,null);window.pr=BS.fireFx(BS.G.p.player,'SUMMONED',pc);0")
     chk('two simultaneous triggers: human is asked for the order', wait_for(pg, "document.getElementById('action-modal').classList.contains('active')") and 'Order' in modal_title(pg), modal_title(pg))
-    buttons = pg.locator("#modal-actions .modal-btn").all_inner_texts()
-    buttons = [x for x in buttons if 'View Field' not in x]
-    chk('order modal lists both effects', len(buttons) == 2 and any('Mitra' in x for x in buttons) and any('Pachhattar' in x for x in buttons), buttons)
-    press(pg, 'Mitra')       # Neo-Core first
-    wait_for(pg, "document.getElementById('action-modal').classList.contains('active')")
-    t = modal_title(pg)
-    chk('after the first effect the next prompt appears', modal_open(pg), t)
+    rows = pg.locator("#action-modal .fxo-row .fxp-h").all_inner_texts()      # 2026-11-08: one order sheet (tap rows in order, then Resolve)
+    chk('order modal lists both effects', len(rows) == 2 and any('Mitra' in x for x in rows) and any('Pachhattar' in x for x in rows), rows)
+    pg.locator("#action-modal .fxo-row", has_text='Mitra').first.click()       # Neo-Core first
+    chk('the tapped effect is number 1', pg.locator("#action-modal .fxo-row", has_text='Mitra').first.locator('.fxp-n').inner_text().strip() == '1')
+    pg.locator("#modal-actions .modal-btn").filter(has_text=re.compile(r'^\s*Resolve\s*$')).first.click(); settle(pg)
     for _ in range(8):
         if not wait_for(pg, "document.getElementById('action-modal').classList.contains('active')", 1500): break   # derived effects (v0.28) open their prompt after the current effect has finished
         l = pg.locator("#modal-actions .modal-btn"); txt = l.all_inner_texts()
         pick = [x for x in txt if 'Use Effect' in x] or [x for x in txt if 'Skip' not in x and 'Pass' not in x and 'Cancel' not in x]
-        press(pg, (pick or txt)[0]); settle(pg)
+        l.nth(txt.index((pick or txt)[0])).click(); settle(pg)      # card buttons carry several lines of text: click by index
     chk('both effects resolved: Mitra got +1 core from Neo-Core and Pachhattar added +1 core', ev(pg, "mi.cores>=1"), ev(pg, "mi.cores"))
     chk('trigger-order run leaves invariants intact', ev(pg, "inv()") == 'ok', ev(pg, "inv()"))
     settle(pg)

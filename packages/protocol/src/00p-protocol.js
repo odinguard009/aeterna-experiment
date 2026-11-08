@@ -18,17 +18,20 @@
      burst {side, id}       v0.126.0 (U14d3): the set Burst of `side` is flipped to resolve; display only
      played {side, id}      2026-11-08: a card of `side` was played (summoned); display only (the centre preview queue), hosts may ignore it
      acted {seat, ok}       v0.84.0: the seat's intent (answer to an action decision) was applied (ok) or refused
+     reveal {side, ids, src} 2026-11-08: cards an effect reveals (src = the effect's card name); display only
+   io.hold(kind)            2026-11-08: a promise the engine awaits after a display record ('reveal': until the player has seen it), or null (no wait)
    --------------------------------------------------------------------- */
-const VIEW_TYPES = ['board', 'decks', 'screen', 'reset', 'matchEnd', 'acted', 'effect', 'core', 'draw', 'burst', 'played'];
+const VIEW_TYPES = ['board', 'decks', 'screen', 'reset', 'matchEnd', 'acted', 'effect', 'core', 'draw', 'burst', 'played', 'reveal'];      // reveal (2026-11-08): cards an effect reveals {side, ids, src}
 /** @typedef {{ type: string, id?: string, winner?: string }} ViewRecord */
-/** @typedef {{ name: string, view: (ev: ViewRecord) => void, log: (text: string) => void, decide: (p: any, d: any) => Promise<any> }} Host */
+/** @typedef {{ name: string, view: (ev: ViewRecord) => void, log: (text: string) => void, decide: (p: any, d: any) => Promise<any>, hold?: (kind: string) => Promise<any> | null }} Host */
 /** @type {Host} */
-const HOST_NONE = { name: 'none', view: () => {}, log: () => {}, decide: () => Promise.reject(new Error('io.decide: no host answers decisions (bind one with bindHost)')) };
+const HOST_NONE = { name: 'none', view: () => {}, log: () => {}, hold: () => null, decide: () => Promise.reject(new Error('io.decide: no host answers decisions (bind one with bindHost)')) };
 const io = {
   host: HOST_NONE,
   view(ev) { this.host.view(ev); },
   log(text) { this.host.log(text); },
-  decide(p, d) { return this.host.decide(p, d); }
+  decide(p, d) { return this.host.decide(p, d); },
+  hold(kind) { return this.host.hold ? this.host.hold(kind) : null; }
 };
 /** Binds a host ({name, view, log, decide}); missing handlers fall back to the no-op host. Returns the previous host. */
 function bindHost(h) {

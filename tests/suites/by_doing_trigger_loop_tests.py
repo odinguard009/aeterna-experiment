@@ -1,3 +1,4 @@
+import re
 # v0.28: "By doing X, do Y" (Eternal Rule Manual FAQ Q5) and the trigger loop (turn player orders simultaneous effects of both players;
 # an effect caused by a resolving effect resolves right after it, before older pending effects). Every chk() is one numbered test.
 # Run: python3 tests/make_fixtures.py && python3 tests/suites/by_doing_trigger_loop_tests.py      (no fixtures needed; ZT-* cards exist only inside this test page)
@@ -15,6 +16,9 @@ def is_open(pg): return ev(pg, "document.getElementById('action-modal').classLis
 def title(pg): return pg.inner_text("#modal-card-title") if is_open(pg) else ''
 def btns(pg): return pg.locator("#modal-actions .modal-btn").all_inner_texts() if is_open(pg) else []
 def press(pg, t): pg.locator("#modal-actions .modal-btn", has_text=t).first.click(); settle(pg)
+# 2026-11-08: simultaneous effects are ordered in one sheet (tap rows in order, then Resolve)
+def rows(pg): return [r.replace('\n', ' ') for r in pg.locator("#action-modal .fxo-row .fxp-h").all_inner_texts()] if is_open(pg) else []
+def first(pg, t): pg.locator("#action-modal .fxo-row", has_text=t).first.click(); pg.locator("#modal-actions .modal-btn").filter(has_text=re.compile(r'^\s*Resolve\s*$')).first.click(); settle(pg); pg.wait_for_timeout(1500); settle(pg)
 def wait_modal(pg, ms=2500):
     t0 = time.time()
     while time.time() - t0 < ms / 1000:
@@ -106,8 +110,8 @@ with sync_playwright() as p:
     chk('19 an Activate effect: what it causes resolves after it (counter before ZT Two draw)', 0 <= idx(pg, 'ZT Activator: counter') < idx(pg, 'ZT Two: [When Summoned]'), ev(pg, H + ".slice(-6)"))
     pg = page(b); scen(pg, {"players": {"player": {"cpu": False, "reserve": 4, "deck": ["BS75-001", "BS75-002"], "spirits": [{"id": "ZT-4", "cores": 1, "as": "st"}, {"id": "ZT-5", "cores": 1, "as": "ch"}]}, "opponent": {}}})
     run(pg, "await BS.fireFxMulti([{owner:BS.G.p.player,trigger:'ATTACKS',src:SC.st,ctx:{attacker:SC.st}},{owner:BS.G.p.player,trigger:'ALLY_ATTACKS',src:SC.st,ctx:{attacker:SC.st}}]);", 600)
-    chk('20 When Attacks and an ally "when attacks" trigger together: the human orders them', 'Order' in title(pg) and len([x for x in btns(pg) if 'ZT' in x]) == 2, [title(pg), btns(pg)])
-    press(pg, 'ZT Cheer'); settle(pg)
+    chk('20 When Attacks and an ally "when attacks" trigger together: the human orders them', 'Order' in title(pg) and len([x for x in rows(pg) if 'ZT' in x]) == 2, [title(pg), rows(pg)])
+    first(pg, 'ZT Cheer'); settle(pg)
     chk('21 ... the chosen one resolves first', 0 <= idx(pg, 'ZT Cheer: [') < idx(pg, 'ZT Striker: ['), ev(pg, H + ".slice(-5)"))
     def lifepool(human_turn):
         pg = page(b)
@@ -118,8 +122,8 @@ with sync_playwright() as p:
         run(pg, "const A=BS.G.p.player,D=BS.G.p.opponent;await BS.fireFxMulti([{owner:A,trigger:'ALLY_LIFE_HIT',src:null,ctx:{attacker:SC.st}},{owner:A,trigger:'MIRAGE_OPP_LIFE',src:null,ctx:{}},{owner:D,trigger:'MIRAGE_OWN_LIFE',src:null,ctx:{}}]);", 700)
         return pg
     pg = lifepool(True)
-    chk('22 Life reduced: the human turn player orders his and the CPU\'s effects in one prompt', 'Order' in title(pg) and any(x.startswith('CPU') and 'ZT Mirage' in x for x in btns(pg)) and any('ZT Striker' in x and not x.startswith('CPU') for x in btns(pg)), btns(pg))
-    press(pg, 'ZT Mirage'); settle(pg)
+    chk('22 Life reduced: the human turn player orders his and the CPU\'s effects in one prompt', 'Order' in title(pg) and any('CPU' in x and 'ZT Mirage' in x for x in rows(pg)) and any('ZT Striker' in x and 'CPU' not in x for x in rows(pg)), rows(pg))
+    first(pg, 'ZT Mirage'); settle(pg)
     chk('23 ... the CPU Mirage resolved first because the turn player chose it', 0 <= idx(pg, 'ZT Mirage: [') < idx(pg, 'ZT Striker: ['), ev(pg, H + ".slice(-5)"))
     pg = b.new_page(); errs = []; ALLERR.append(errs); pg.on("pageerror", lambda e: errs.append(str(e)[:300])); pg.goto(OUT); ready(pg); ev(pg, ZT)
     scen(pg, {"turn": 4, "active": "opponent", "step": 5, "players": {"player": {"cpu": False, "reserve": 4, "deck": ["BS75-001", "BS75-002"]}, "opponent": {"reserve": 4, "deck": ["BS75-001", "BS75-002"], "spirits": [{"id": "ZT-4", "cores": 1, "as": "st"}]}}})
@@ -129,7 +133,7 @@ with sync_playwright() as p:
     pg = page(b); scen(pg, {"turn": 4, "active": "player", "step": 5, "players": {"player": {"cpu": False, "reserve": 5, "void": 2, "count": 5, "hand": [{"id": "BS75-013", "as": "sph"}], "nexus": [{"id": "BS74-CX01", "cores": 2, "as": "om"}], "spirits": [{"id": "ZT-3", "cores": 1}]}, "opponent": {"reserve": 3, "spirits": [{"id": "BS75-012", "cores": 2}]}}})
     ev(pg, "BS.CARDS['ZT-3'].effects[0].match={name:['Sphinott']};1")
     run(pg, "await BS.doManifest(BS.G.p.player,SC.sph,SC.om,'flash');", 900)
-    chk('25 your Attack Step: When Manifests and "when an ally is summoned" trigger together and you order them', 'Order' in title(pg) and any('When Manifests' in x for x in btns(pg)) and any('ZT Watcher' in x for x in btns(pg)), [title(pg), btns(pg)])
+    chk('25 your Attack Step: When Manifests and "when an ally is summoned" trigger together and you order them', 'Order' in title(pg) and any('Sphinott' in x for x in rows(pg)) and any('ZT Watcher' in x for x in rows(pg)), [title(pg), rows(pg)])
     chk('26 glossary: "by doing X" is wired and cites FAQ Q5', (lambda g: g['status'] == 'wired' and 'Q5' in g['rule'])(next(x for x in json.load(open(_os_repo.path.join(_REPO, 'data/glossary/effects.json'))) if x['id'] == 'M_BY_DOING')))
     chk('27 no page errors or console errors in this suite', not any(ALLERR), [e for e in ALLERR if e])
     print(f'TOTAL {sum(res)}/{len(res)}')

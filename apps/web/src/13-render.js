@@ -57,7 +57,7 @@ function handCardHTML(inst, i, n) {
   const can = humanCan() && isMainStep();
   const ok = can && (card.type === 'Magic' ? magicUsable(p, inst, 'main') : (canPlayCard(p, inst) || (card.burst && !p.burstSetThisTurn) || mirageUsable(p, inst)));
   const bp = card.levels[0] && card.levels[0].bp != null ? card.levels[0].bp : card.brave ? '+' + card.brave.bp : '-';
-  return `<div class="tcg-card ${ok ? '' : 'dim'}${cardCls(card)}${imgCls(inst.id)}" style="${colorSty(card)}${imgSty(inst.id)}" data-a="hand" data-v="${inst.uid}">
+  return `<div class="tcg-card ${ok ? '' : 'dim'}${ok && card.type === 'Magic' ? actCls() : ''}${cardCls(card)}${imgCls(inst.id)}" style="${colorSty(card)}${imgSty(inst.id)}" data-a="hand" data-v="${inst.uid}">
     <div class="cost">${card.cost}</div><div class="type-badge">${card.contract ? 'CON' : card.token ? 'TOK' : card.type.substring(0, 3).toUpperCase()}${rebMark(card)}</div>
     <div class="name">${nameHTML(card.name)}</div><div class="bp">${bp}</div>${magBtnHTML(inst.id, inst.uid)}${symBadgeHTML(inst.id)}</div>`;
 }
@@ -74,9 +74,11 @@ function fieldCardHTML(key, kind, f) {
   const sel = PEEK && PEEK.cfg.selected ? PEEK.cfg.selected(f.uid) : 0;
   const pk = PICK ? (PICK.uids.has(f.uid) ? ' pickable' : PICK.mark === f.uid ? ' pick-att' : '') : (PEEK && PEEK.cfg.tappable && PEEK.cfg.tappable(f.uid) ? ' pickable' : '');
   const selB = sel ? `<span class="sel-badge">−${sel}</span>` : '';
-  return `<div class="fslot ${f.exhausted && !f.heavy ? 'ex' : ''}"><div class="tcg-card ${f.exhausted ? 'exhausted' : ''}${f.heavy ? ' heavy' : ''} ${f.soul ? 'has-soul-core' : ''}${pk}${cardCls(card)}${imgCls(f.id)}" style="${colorSty(card)}${imgSty(f.id)}" data-a="field" data-v="${key}:${kind}:${f.uid}">
+  const own = G && G.p[key], glow = canActGlow(key, f) ? actCls() : '';     // 2026-11-08 (b): status markers, Brave stack, "can act" glow (13v-marks.js)
+  const mk = own ? marksHTML(own, f) : '';
+  return `<div class="fslot ${f.exhausted && !f.heavy ? 'ex' : ''}${f.brave ? ' has-brave' : ''}${mk ? ' has-marks' : ''}">${braveUnderHTML(f)}<div class="tcg-card${glow} ${f.exhausted ? 'exhausted' : ''}${f.heavy ? ' heavy' : ''} ${f.soul ? 'has-soul-core' : ''}${pk}${cardCls(card)}${imgCls(f.id)}" style="${colorSty(card)}${imgSty(f.id)}" data-a="field" data-v="${key}:${kind}:${f.uid}">
     ${selB}<div class="cost">${card.cost}</div><div class="type-badge">${f.under.length ? 'ADV' : card.contract ? 'CON' : card.token ? 'TOK' : card.type.substring(0, 3).toUpperCase()}${rebMark(card)}</div>
-    <div class="name">${nameHTML(card.name)}</div><div class="core-tag${f.soul ? ' soul-active' : ''}${f.cores ? '' : ' none'}" title="${f.cores} core${f.cores === 1 ? '' : 's'}${f.soul ? ' (Soul Core included)' : ''}"><span class="gems">${gemsHTML(plain, f.soul, 6)}</span><span class="sr-only">C:${f.cores}${f.soul ? ' S' : ''}</span></div>${stack}<div class="bp">${bp}</div>${isSpiritForm(card) ? `<span class="lv-dia" aria-hidden="true" title="Level ${lvNo(f)}"><b>${lvNo(f)}</b></span>` : ''}${magBtnHTML(f.id, f.uid)}${symBadgeHTML(f.id)}</div></div>`;
+    <div class="name">${nameHTML(card.name)}</div><div class="core-tag${f.soul ? ' soul-active' : ''}${f.cores ? '' : ' none'}" title="${f.cores} core${f.cores === 1 ? '' : 's'}${f.soul ? ' (Soul Core included)' : ''}"><span class="gems">${gemsHTML(plain, f.soul, 6)}</span><span class="sr-only">C:${f.cores}${f.soul ? ' S' : ''}</span></div>${stack}<div class="bp">${bp}</div>${isSpiritForm(card) ? `<span class="lv-dia" aria-hidden="true" title="Level ${lvNo(f)}"><b>${lvNo(f)}</b></span>` : ''}${magBtnHTML(f.id, f.uid)}${symBadgeHTML(f.id)}</div>${mk}</div>`;
 }
 function rowHTML(title, scroll, key, items, emptyText, cls, pad, tag, cells) {       // items: [{kind, f}]; tag (v0.155.0): the hand-count tag beside a Nexus
   return `<div class="field-row-wrapper ${cls || ''}"><div class="row-header-badge"><span>${title}</span></div>${tag || ''}
@@ -95,7 +97,7 @@ function soulAreaHTML(p) {
   /* v0.63.0 (U1): the last card that entered is the cover (its image, or its name), the count sits in the corner */
   const card = n ? `<div class="ba-card has-soul${imgCls(last.id)}" style="${imgSty(last.id).replace(/^;/, '')}">${lc && !imgCls(last.id) ? `<span class="ss-name">${nameHTML(lc.name)}</span>` : ''}<span class="ss-count">${n}</span><span class="ss-sub">CARD${n === 1 ? '' : 'S'}</span></div>` : '<div class="ba-card"></div>';
   const lab = n ? `<div class="ba-lab set">${n} IN</div>` : '<div class="ba-lab empty">EMPTY</div>';
-  return `<div class="soul-area" data-a="zone" data-v="${p.key}:soulstate" title="Soul State Area (no card limit)"><div class="ba-title">SOUL STATE</div>${card}${lab}</div>`;
+  return `<div class="soul-area${zoneGlow(p.key, 'soul') ? actCls() : ''}" data-a="zone" data-v="${p.key}:soulstate" title="Soul State Area (no card limit)"><div class="ba-title">SOUL STATE</div>${card}${lab}</div>`;
 }
 const PILL_FULL = {LIFE:'Life',RES:'Reserve',HD:'Hand',DECK:'Deck',TR:'Trash',CNT:'Count',VD:'Void',BAN:'Banished'};   // v0.152.0: the phone stat cells read as full words (CSS shows data-f; the text itself keeps the short label)
 function fieldAreaHTML(p, isPlayer) {
@@ -132,7 +134,7 @@ const zoneChip = (key, zone, label, valueHTML) => zoneBox(key, zone, label, valu
 /* v0.158.0 (owner review): the Trash area is bigger and split in two - the cards (Trash) and the cores (Core Trash); the core half keeps data-v "trash" (core flights land there, its zone view lists both) */
 function trashBox(key, p, mark) {
   const tc = p.trashCores, mine = key === 'player';
-  return `<div class="zone-box trash2 ${mine ? 'side-you' : 'side-cpu'}"><div class="tr-half" data-a="zone" data-v="${key}:trashcards"><div class="zone-label"><span>Trash</span></div>${pileHTML(p.trash.length, mark)}</div><div class="tr-half" data-a="zone" data-v="${key}:trash"><div class="zone-label"><span>Core Trash</span></div><span class="gems sm">${gemsHTML(tc.n, !!tc.soul, 6)}</span>${pv(tc.n + (tc.soul ? '+S' : ''))}</div></div>`;
+  return `<div class="zone-box trash2 ${mine ? 'side-you' : 'side-cpu'}"><div class="tr-half${zoneGlow(key, 'trash') ? actCls() : ''}" data-a="zone" data-v="${key}:trashcards"><div class="zone-label"><span>Trash</span></div>${pileHTML(p.trash.length, mark)}</div><div class="tr-half" data-a="zone" data-v="${key}:trash"><div class="zone-label"><span>Core Trash</span></div><span class="gems sm">${gemsHTML(tc.n, !!tc.soul, 6)}</span>${pv(tc.n + (tc.soul ? '+S' : ''))}</div></div>`;
 }
 const pileHTML = (n, mark) => `<span class="deckv">${n ? `<span class="sleeve${mark ? ' ' + mark : ''}" aria-hidden="true"></span>` : ''}${pv(n)}</span>`;
 const lifePlate = p => `<span class="gems">${gemsHTML(p.life - (p.lifeSoul ? 1 : 0), !!p.lifeSoul, 10)}</span>${pv(lifeTxt(p))}`;
@@ -289,7 +291,7 @@ function fitGems() {
     let z = 1; while (z > .45 && (h.scrollWidth > h.clientWidth + 1 || h.scrollHeight > h.clientHeight + 1 || h.offsetWidth > box.clientWidth + 1)) { z -= .1; h.style.zoom = String(z); }
   });
 }
-function render() { renderBoard(); updateLogDrawer(); fxCues(); animCues(); fitGems(); }
+function render() { renderBoard(); updateLogDrawer(); fxCues(); animCues(); fitGems(); aliveIdle(); const rb = $('rs-reopen'); if (rb && !(G && G.over)) rb.remove(); }
 /* ---- v0.91.0 U5: one shared overlay layer #ae-fx (index.template.html) above the board, under every dialog, never hit by a tap.
    Ribbons (turn, Main / Attack step, your Flash Timing) and the match-start banner with the motto run about 1.2 s, one at a time;
    the block strip stays while the block pick is open. Sims (?sim=1) draw nothing; reduced motion keeps them static (CSS). U5b adds the animations. */
@@ -344,9 +346,9 @@ const magBtnHTML = (id, uid) => `<button class="mag-btn" data-a="mag" data-v="${
 function liveStatusHTML(inst) {
   const c = inst && CARDS[inst.id]; if (!c || !(isSpiritForm(c) || c.type === 'Nexus')) return '';
   /* 2026-11-08 owner review: the symbols the card has right now (printed + Brave + every active "extra symbol" effect) */
-  const own = G && (fieldList(G.p.player).includes(inst) ? G.p.player : fieldList(G.p.cpu).includes(inst) ? G.p.cpu : null);
+  const own = G && (fieldList(G.p.player).includes(inst) ? G.p.player : fieldList(G.p.opponent).includes(inst) ? G.p.opponent : null);
   const extra = own ? extraSymbolsOf(own, inst).length : 0, sy = (c.symbols || 0) + (inst.brave ? (CARDS[inst.brave.id].symbols || 0) : 0) + extra;
-  return `<div class="live-st">Now: Lv${lvNo(inst)} · ${inst.cores} core${inst.cores === 1 ? '' : 's'}${inst.soul ? ' + Soul' : ''}${isSpiritForm(c) ? ' · ' + bpOf(inst) + ' BP' : ''} · ${sy} symbol${sy === 1 ? '' : 's'}${extra ? ` (+${extra} from effects)` : ''}${inst.heavy ? ' · heavy exhausted' : inst.exhausted ? ' · exhausted' : ''}</div>`;
+  return (own ? marksText(own, inst) : '') + `<div class="live-st">Now: Lv${lvNo(inst)} · ${inst.cores} core${inst.cores === 1 ? '' : 's'}${inst.soul ? ' + Soul' : ''}${isSpiritForm(c) ? ' · ' + bpOf(inst) + ' BP' : ''} · ${sy} symbol${sy === 1 ? '' : 's'}${extra ? ` (+${extra} from effects)` : ''}${inst.heavy ? ' · heavy exhausted' : inst.exhausted ? ' · exhausted' : ''}</div>`;
 }
 document.addEventListener('keydown', e => {
   const t = evT(e), tag = t.tagName; if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || e.ctrlKey || e.metaKey || e.altKey) return;

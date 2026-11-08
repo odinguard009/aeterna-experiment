@@ -90,6 +90,7 @@ function burstFlip(ev) {
   const mid = innerHeight / 2, all = [...document.querySelectorAll('#view-playmat .ba-card.set-burst')].map(rectOf).filter(r => r && (ev.side === 'opponent') === (r.y + r.h / 2 < mid));
   const r = all[0], L = $('ae-fx'); if (!r || !L) return;
   const d = aeFx('ae-a-flip', { x: r.x - r.w * .3, y: r.y - r.h * .3, w: r.w * 1.6, h: r.h * 1.6 }, cardFaceHTML(CARDS[ev.id], true), 800);
+  aliveBurst({ x: r.x - r.w * .5, y: r.y - r.h * .5, w: r.w * 2, h: r.h * 2 }, '#ffd56b', true);
   if (d) d.style.setProperty('--w', Math.round(r.w * 1.6) + 'px');
 }
 /* v0.216.0 (owner): a card the CPU just put on the field scrolls into view (row and page), so you see what was played; SIM and Off mode never reach this */
@@ -144,5 +145,6 @@ function animCues() {
       aeBeam(a.r, t ? t.r : rectOf(visEl(`[data-a="zone"][data-v="${def}:life"]`)), a.k === 'opponent', !full);
     }
   }
+  if (full) animAlive(prev, now);                  // 2026-11-08 (b): summon drop-in, level-up pulse, attack dash, Life shake (13y-alive.js)
   if (full) for (const uid of now.hand) if (!prev.hand.has(uid)) { const e = document.querySelector(`.hand-area [data-a="hand"][data-v="${uid}"]`); if (e) e.classList.add('ae-a-draw'); }
 }

@@ -67,7 +67,9 @@ async function intentNext(key) {
 async function intentSummon(p, inst) {
   const card = CARDS[inst.id];
   if (!isSpiritForm(card) && card.type !== 'Nexus') return false;
+  p.legacyOff = null;
   if (!canPlayCard(p, inst)) { log(`Not enough cores for ${card.name}.`); boardView(); return false; }
+  if (!(await askLegacy(p, card, minCores(card)))) { boardView(); return false; }
   const c = effCost(p, card), L = minCores(card);
   let plan = null;
   let hs = !!card.highSpeed && reserveTotal(p) >= c + L;   // paid from the Reserve only = a High Speed summon (official Q&A)

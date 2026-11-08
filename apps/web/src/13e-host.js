@@ -16,17 +16,7 @@ function sfx(kind) {                                   // tiny synthesized sound
     o.connect(g); g.connect(AUDIO.destination); o.start(); o.stop(AUDIO.currentTime + tones[1] + 0.02);
   } catch (e) { /* audio blocked */ }
 }
-function showGameOver() {
-  const youWon = G.winner === 'player', W = !!G.watch;
-  modal({
-    uiOnly: true,
-    title: W ? '🏁 MATCH OVER' : youWon ? '🏆 VICTORY' : '💀 DEFEAT', html: esc(G.last),
-    buttons: [{ label: W ? 'Watch again' : 'Rematch', cls: 'primary', value: 'again' }, { label: 'Back to Lobby', value: 'lobby' }, { label: 'Close', cls: 'cancel', value: null }]
-  }).then(v => {
-    if (v === 'again') startNewGame(W ? { watch: true } : undefined);
-    else if (v === 'lobby') { SESSION++; clearPick(); G = null; switchView('view-lobby'); }
-  });
-}
+/* showGameOver: the result screen, apps/web/src/13x-result.js (owner review 2026-11-08 b) */
 /* Board actions (v0.84.0, F3 = M3 rest): the engine asks the human seat for its next action (decision kind "action");
    buttons answer it with an intent (sendIntent). An intent sent while the engine is still running the previous one waits
    in ACT_Q (same turn only); a press while the engine is busy (G.busy: an attack resolving) is ignored, as before.
@@ -63,6 +53,7 @@ function webView(ev) {
     case 'core': coreFly(ev); break;
     case 'draw': drawFly(ev); break;
     case 'burst': burstFlip(ev); break;
+    case 'reveal': revealView(ev); break;
     case 'acted': { const d = ACT_DONE; ACT_DONE = null; if (d) d(ev.ok); break; }
     default: throw new Error('unknown view record: ' + JSON.stringify(ev));
   }
@@ -80,7 +71,10 @@ function webDecide(seat, d) {
     return Promise.resolve(cpuAnswer(seat, d));
   }
   switch (d && d.kind) {
-    case 'choice': return modal({ title: d.title, html: choiceHTML(d), cards: d.cardsStyle === 'mull' ? undefined : d.cards, buttons: d.buttons, peek: d.peek, wide: d.wide, flash: /^⚡ Flash Timing/.test(d.title || '') ? String(d.html || '').split('<br>')[0] : undefined });
+    case 'choice':
+      if (Array.isArray(d.order) && d.order.length) return webOrder(d);                         // 2026-11-08: the order sheet of simultaneous effects
+      if (d.confirmFx) return modal({ title: d.title, html: confirmFxHTML(d), buttons: d.buttons, peek: d.peek, wide: true });
+      return modal({ title: d.title, html: choiceHTML(d), cards: d.cardsStyle === 'mull' ? undefined : d.cards, buttons: d.buttons, peek: d.peek, wide: d.wide, flash: /^⚡ Flash Timing/.test(d.title || '') ? String(d.html || '').split('<br>')[0] : undefined });
     case 'pick': return webPick(d);
     case 'payment': return webPayment(CARDS[d.card], d.cost, d.L);
     case 'info': return modal({ title: d.title, html: d.html, buttons: [{ label: 'Close', cls: 'cancel', value: null }] });
@@ -88,4 +82,4 @@ function webDecide(seat, d) {
     default: return Promise.reject(new Error('unknown decision record: ' + JSON.stringify(d)));
   }
 }
-bindHost({ name: 'web', view: webView, decide: webDecide, log(t) { if (SETTINGS.sound) sfx(sfxOf(t)); } });
+bindHost({ name: 'web', view: webView, decide: webDecide, hold: k => (k === 'reveal' ? revealHold() : null), log(t) { if (SETTINGS.sound) sfx(sfxOf(t)); } });

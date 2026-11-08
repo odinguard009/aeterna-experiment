@@ -272,7 +272,7 @@ html.layout-pc #view-lobby .lob-ctl{top:12px;left:56px;right:auto;bottom:auto}
 html.layout-pc #view-lobby .herotop>.l{padding-top:62px}
 }
 html.layout-pc body[data-view="view-lobby"] .bugfab, body[data-view="view-lobby"].mk .bugfab{display:none}
-@container fr (max-width:700px){ body[data-view="view-lobby"].mk .bugfab{display:inline-flex} }
+/* 2026-11-08 (b): no floating bug button on the phone Home either - it covered the What's New card; the footer link opens the form */
 /* Home phone: the footer line the PC has (version, Report A Bug, fan-project note) closes the page */
 #view-lobby .lob-foot{display:none}
 @container fr (max-width:700px){
@@ -587,3 +587,137 @@ html.layout-mobile .ls-turn{display:none}
 .ls-side.l.b{grid-area:yl}.ls-row.you{grid-area:yf}.ls-side.r.b{grid-area:yr}.ls-hand{grid-area:hd}
 /* the half-shown PC hand keeps its magnifier in the visible upper half */
 html.layout-pc #view-playmat .hand-area .tcg-card .mag-btn{top:30%;bottom:auto;left:4px;width:22px;height:22px}
+/* ===== 2026-11-08 owner review (b) ===== */
+/* effect order sheet and effect confirm: one fixed-size panel per effect (text left, picture right), number badge, tags */
+.fx-tag{display:inline-block;font:800 calc(9.5px*var(--t))/1 var(--f-display,inherit);letter-spacing:.08em;text-transform:uppercase;padding:3px 6px;margin-left:6px;vertical-align:1px;clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%);background:var(--ae-chip,#1d2430);color:var(--ae-text2,#c9d1dc)}
+.fx-tag.fxt-opt{background:color-mix(in srgb,var(--you) 22%,transparent);color:var(--you-text,var(--you))}
+.fx-tag.fxt-mand{background:#ffb84733;color:#ffc35c}
+.fx-tag.cpu{background:color-mix(in srgb,var(--cpu) 28%,transparent);color:#ffb3b8}
+.fxo-lead{margin:0 0 8px}
+.fxo-count{font:800 calc(11px*var(--t))/1 var(--f-display,inherit);letter-spacing:.08em;text-transform:uppercase;color:var(--ae-text3,#8a93a3);margin-bottom:8px}
+.fxo-list{display:grid;gap:8px;max-height:min(52vh,460px);overflow-y:auto;overscroll-behavior:contain;padding:2px 4px 2px 2px;scrollbar-width:thin}
+.fxp{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;min-height:104px;padding:8px 10px 8px 14px;text-align:left;background:var(--ae-panel2,#151a22);border:1px solid var(--ae-line2,#ffffff22);clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.fxo-row{cursor:pointer;transition:border-color .15s,background .15s}
+.fxo-row:hover{border-color:var(--you)}
+.fxo-row.set{border-color:var(--you);background:color-mix(in srgb,var(--you) 9%,var(--ae-panel2,#151a22))}
+.fxo-row.skip .fxp-t{opacity:.55;text-decoration:line-through}
+.fxp-n{position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:900 calc(13px*var(--t))/1 var(--f-num,inherit);background:#ff9f1a;color:#1a1000;box-shadow:0 2px 6px #0008;z-index:2}
+.fxp-n:empty{display:none}
+.fxo-row.set,html.layout-mobile .fxo-row.set{padding-left:34px}
+.fxp-l{min-width:0;padding-left:14px}
+.fxp-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;margin-bottom:4px}
+.fxp-h b{font-size:calc(13px*var(--t));margin-right:2px}
+.fxp-t{max-height:4.1em;overflow-y:auto;font-size:calc(12.5px*var(--t));line-height:1.35;font-weight:400;overscroll-behavior:contain;scrollbar-width:thin;mask-image:linear-gradient(180deg,#000 80%,#0000);-webkit-mask-image:linear-gradient(180deg,#000 80%,#0000)}
+.fxp-t:hover,.fxp-t:focus{mask-image:none;-webkit-mask-image:none}
+.fxp-art{width:62px;aspect-ratio:63/88;border-radius:4px;overflow:hidden;cursor:zoom-in;flex:none}
+.fxp-art .cface{width:100%;height:100%;object-fit:cover;font-size:calc(6px*var(--t))}
+.fxp-art .cface.ph .ph-txt{display:none}
+.fxo-yn{display:inline-flex;gap:4px;margin-top:6px}
+.fxo-yn button{min-width:52px;height:28px;padding:0 10px;font:800 calc(11px*var(--t))/1 var(--f-display,inherit);text-transform:uppercase;background:var(--ae-chip,#1d2430);color:var(--ae-text2,#c9d1dc);border:1px solid var(--ae-line2,#ffffff22);cursor:pointer}
+.fxo-yn button.on{background:var(--you);color:var(--you-ink,#04140f);border-color:var(--you)}
+.fxo-yn button[data-fno].on{background:#5b2a30;color:#ffd5d8;border-color:#ff6b74}
+.fxc{margin-top:2px}
+html.layout-mobile .fxp{min-height:92px;padding:8px 8px 8px 12px}
+html.layout-mobile .fxp-art{width:52px}
+html.layout-mobile .fxo-list{max-height:46vh}
+#action-modal:has(.fxo-list) #modal-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#action-modal:has(.fxo-list) #modal-actions .modal-btn{min-height:36px;font-size:calc(11.5px*var(--t));padding:6px 8px}
+#action-modal:has(.fxo-list) #modal-actions .modal-btn.primary{grid-column:1/-1;min-height:44px;font-size:calc(14px*var(--t))}
+
+/* card options (b): name, zone tag, effect sentence; a fade at the bottom shows that the text scrolls */
+#modal-actions .modal-btn.cardbtn .cb-nm{font-weight:700;margin-right:2px}
+#modal-actions .modal-btn.cardbtn .fx-tag{margin-left:6px}
+#modal-actions .modal-btn.cardbtn .cb-tx.more{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+#modal-actions .modal-btn.cardbtn .cb-tx::-webkit-scrollbar{width:4px}
+#modal-actions .modal-btn.cardbtn .cb-tx::-webkit-scrollbar-thumb{background:var(--you,#2dd4bf);border-radius:2px}
+#modal-actions .modal-btn.cardbtn:not(:disabled):hover{border-color:var(--you)}
+/* status markers (2026-11-08 b): small round badges down the card's left edge, from the engine state (13v-marks.js) */
+.field-row .fslot.has-marks,.field-row .fslot.has-brave{position:relative}
+.st-marks{position:absolute;right:calc(85.8% + 1px);top:16%;z-index:4;display:flex;flex-direction:column;align-items:flex-end;gap:3px;pointer-events:auto}
+.st-marks .stm{min-width:18px;height:18px;padding:0 3px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;gap:1px;background:#0b0f16ee;border:1px solid #ffffff40;color:#e8eef7;box-shadow:0 1px 4px #000a;font:800 9px/1 var(--f-num,inherit)}
+.st-marks .stm svg{width:11px;height:11px;fill:currentColor}
+.st-marks .stm b{font-weight:800;font-size:9px}
+.st-marks .stm-noatk,.st-marks .stm-noblk{color:#ff8a8f;border-color:#ff5a6466}
+.st-marks .stm-immune,.st-marks .stm-nodes,.st-marks .stm-noret{color:#7fe3ff;border-color:#41c7ff66}
+.st-marks .stm-bpup{color:#6ff0b0;border-color:#2dd4bf66}.st-marks .stm-bpdn{color:#ff8a8f}
+.st-marks .stm-sym{color:#ffd56b;border-color:#ffc35c66}.st-marks .stm-brave{color:#ffb35c}
+html.layout-mobile .st-marks .stm{min-width:15px;height:15px;font-size:8px}html.layout-mobile .st-marks .stm svg{width:9px;height:9px}
+.live-st.marks{color:var(--you-text,#7fe3ff)}
+/* Brave stack: the Brave card behind its Spirit, shifted up and right */
+.field-row .fslot.has-brave{position:relative}
+.field-row .fslot.has-brave>*{grid-area:1/1}
+.field-row .fslot .brave-under{height:100%;width:auto;aspect-ratio:var(--card-ar,63/88);transform:translate(16%,-9%) scale(.94);z-index:0;opacity:.95;filter:brightness(.8);pointer-events:none;margin:0}
+.field-row .fslot .brave-under .name{font-size:calc(7px*var(--t,1))}
+.field-row .fslot.has-brave>.tcg-card{position:relative;z-index:1}
+/* "can act" glow: an effect the human player can use now (Field card, Trash, Soul State) */
+@keyframes ae-canact{0%,100%{box-shadow:0 0 0 1px var(--you,#2dd4bf),0 0 6px 1px color-mix(in srgb,var(--you,#2dd4bf) 55%,transparent)}50%{box-shadow:0 0 0 2px var(--you,#2dd4bf),0 0 14px 4px color-mix(in srgb,var(--you,#2dd4bf) 70%,transparent)}}
+.tcg-card.can-act,.soul-area.can-act,.tr-half.can-act{animation:ae-canact 1.8s ease-in-out infinite}
+.tcg-card.can-act.still,.soul-area.can-act.still,.tr-half.can-act.still{animation:none;box-shadow:0 0 0 2px var(--you,#2dd4bf),0 0 8px 1px color-mix(in srgb,var(--you,#2dd4bf) 55%,transparent)}
+/* reveal view (2026-11-08 b): revealed cards in a row in the middle of the battle area, a banner and a toast; tap = continue */
+.ae-reveal{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;background:radial-gradient(ellipse at center,#05080dd9 0%,#05080d99 55%,#05080d40 100%);cursor:pointer;animation:rvIn .22s ease-out both}
+html.layout-pc:has(#view-playmat.active .has-cp) .ae-reveal{right:240px}
+.ae-reveal.out{animation:rvOut .2s ease-in both}
+.ae-reveal .rv-ban{display:flex;align-items:center;gap:10px;padding:8px 18px 8px 12px;background:linear-gradient(90deg,color-mix(in srgb,var(--you) 30%,#0b0f16),#0b0f16ee);border-left:3px solid var(--you);clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%);font:800 calc(14px*var(--t,1))/1.2 var(--f-display,inherit);color:#eaf6ff;max-width:min(92vw,640px)}
+.ae-reveal.cpu .rv-ban{background:linear-gradient(90deg,color-mix(in srgb,var(--cpu) 30%,#0b0f16),#0b0f16ee);border-left-color:var(--cpu)}
+.ae-reveal .rv-who{font-size:.72em;letter-spacing:.12em;padding:3px 6px;background:var(--you);color:#06231d}.ae-reveal.cpu .rv-who{background:var(--cpu);color:#2a0507}
+.ae-reveal .rv-what{font-size:.72em;letter-spacing:.12em;opacity:.75;text-transform:uppercase}
+.ae-reveal .rv-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:min(94vw,900px)}
+.ae-reveal .rv-card{width:clamp(78px,calc(min(94vw,900px) / var(--n) - 14px),150px);aspect-ratio:63/88;padding:0;border:0;background:none;cursor:zoom-in;animation:rvCard .38s cubic-bezier(.2,.8,.3,1.2) both;animation-delay:calc(var(--i) * 90ms)}
+.ae-reveal .rv-card .cface{width:100%;height:100%;box-shadow:0 6px 20px #000c,0 0 0 2px #ffffff30}
+.ae-reveal .rv-toast{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 14px;background:#0b0f16ee;border:1px solid #ffffff22;font:600 calc(12.5px*var(--t,1))/1.3 inherit;color:#dfe8f3}
+.ae-reveal .rv-tap{font-size:.8em;opacity:.6}
+html.layout-mobile .ae-reveal .rv-card{width:clamp(64px,calc(92vw / var(--n) - 10px),118px)}
+.ae-reveal.calm,.ae-reveal.calm .rv-card{animation:none}
+@keyframes rvIn{from{opacity:0}to{opacity:1}}
+@keyframes rvOut{to{opacity:0}}
+@keyframes rvCard{from{opacity:0;transform:translateY(24px) rotateY(80deg) scale(.85)}to{opacity:1;transform:none}}
+/* result screen (2026-11-08 b): big title, reason, both decks with their Key Card, stat tiles */
+.rs{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:4px 0 2px}
+.rs-sub{font:700 calc(11px*var(--t,1))/1 var(--f-display,inherit);letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+.rs-big{font:900 italic calc(46px*var(--t,1))/1 var(--f-display,inherit);letter-spacing:.04em;color:var(--you);text-shadow:0 0 24px color-mix(in srgb,var(--you) 60%,transparent);animation:rsPop .5s cubic-bezier(.2,.9,.3,1.3) both}
+.rs.lose .rs-big{color:var(--cpu);text-shadow:0 0 24px color-mix(in srgb,var(--cpu) 60%,transparent)}
+.rs.draw .rs-big,.rs.watch .rs-big{color:#ffd56b;text-shadow:0 0 20px #ffd56b66}
+.rs-why{font-size:calc(12.5px*var(--t,1));opacity:.85;max-width:52ch}
+.rs-decks{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;width:100%;margin-top:4px}
+.rs-deck{display:flex;align-items:center;gap:8px;padding:6px 8px;background:var(--ae-panel2,#151a22);border:1px solid #ffffff1f;text-align:left;min-width:0}
+.rs-deck:last-child{flex-direction:row-reverse;text-align:right}
+.rs-dk-art:empty{display:none}.rs-dk-art{width:40px;height:56px;flex:none;overflow:hidden;border-radius:3px}.rs-dk-art .cface{width:100%;height:100%;font-size:5px}.rs-dk-art .cface .ph-txt{display:none}
+.rs-dk-tx{display:flex;flex-direction:column;gap:2px;min-width:0}.rs-dk-tx small{font-size:calc(10px*var(--t,1));opacity:.65;text-transform:uppercase;letter-spacing:.08em}.rs-dk-tx b{font-size:calc(13px*var(--t,1));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rs-vs{font:900 italic 14px/1 var(--f-display,inherit);opacity:.6}
+.rs-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;width:100%}
+.rs-tile{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;background:var(--ae-panel2,#151a22);border:1px solid #ffffff1f;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.rs-tile b{font:900 calc(22px*var(--t,1))/1 var(--f-num,inherit)}.rs-tile small{font-size:calc(9.5px*var(--t,1));opacity:.7;text-transform:uppercase;letter-spacing:.06em}
+html.layout-mobile .rs-tiles{gap:4px}html.layout-mobile .rs-tile{padding:6px 2px}html.layout-mobile .rs-tile b{font-size:calc(18px*var(--t,1))}html.layout-mobile .rs-tile small{font-size:calc(8px*var(--t,1));letter-spacing:0}
+.modal-box[data-kind="RESULT"]:has(.rs) .modal-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html.layout-mobile .rs-decks{grid-template-columns:1fr;gap:6px}html.layout-mobile .rs-vs{display:none}html.layout-mobile .rs-deck:last-child{flex-direction:row;text-align:left}
+#action-modal .modal-box[data-kind="RESULT"] #modal-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#action-modal .modal-box[data-kind="RESULT"] #modal-actions .modal-btn.primary{grid-column:1/-1}
+#rs-reopen{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:95;min-width:180px;width:auto}
+.rs-dl-n{margin:0 0 6px;opacity:.75}
+@keyframes rsPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rs-big{animation:none}}
+
+/* phone Home (2026-11-08 b): Background Picture sits with the Card of the Day, compact tiles with small icons and one-line labels */
+html:not(.layout-pc) #view-lobby .lob-ctl{align-self:flex-end;margin:6px 4px 0;order:99}
+html:not(.layout-pc) #view-lobby .lob-ctl .btn{min-height:32px;padding:4px 10px;font-size:calc(11px*var(--t,1));opacity:.85}
+html:not(.layout-pc) #view-lobby #home-tiles .tile2,html:not(.layout-pc) #view-lobby #home-tiles .tile2>span{min-width:0}
+html:not(.layout-pc) #view-lobby #home-tiles .tile2 b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:calc(12px*var(--t,1));letter-spacing:0}
+html:not(.layout-pc) #view-lobby #home-tiles .tile2 .ic{width:26px;height:26px;flex:none}
+html:not(.layout-pc) #view-lobby #home-tiles .tile2{gap:6px;padding-left:9px;padding-right:6px}
+html:not(.layout-pc) #view-lobby .hero.scroll{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+/* livelier battle (2026-11-08 b, 13y-alive.js): light bursts, a light sweep on the ribbons, idle particles; transforms / opacity only */
+#ae-fx .ae-a-burst{position:fixed;pointer-events:none;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c,#fff) 85%,#fff) 0%,color-mix(in srgb,var(--c,#fff) 45%,transparent) 32%,transparent 66%);animation:aeBurst .6s ease-out both;mix-blend-mode:screen}
+#ae-fx .ae-a-burst.big{animation-duration:.7s}
+@keyframes aeBurst{0%{opacity:0;transform:scale(.3)}25%{opacity:1}100%{opacity:0;transform:scale(1.6)}}
+#ae-fx .ae-rib{overflow:hidden}
+#ae-fx .ae-rib::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#ffffff40 48%,transparent 66%);transform:translateX(-100%);animation:aeSweep .9s .12s ease-out both;pointer-events:none}
+@keyframes aeSweep{to{transform:translateX(100%)}}
+#ae-idle{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+#ae-idle i{position:absolute;left:var(--x);top:50%;width:4px;height:4px;border-radius:50%;background:var(--s);box-shadow:0 0 8px 2px color-mix(in srgb,var(--s) 60%,transparent);opacity:0;animation:aeDrift var(--d) linear var(--w) infinite}
+@keyframes aeDrift{0%{opacity:0;transform:translateY(calc(var(--y) * 40vh)) scale(.6)}15%{opacity:.45}85%{opacity:.3}100%{opacity:0;transform:translateY(calc(var(--y) * -10vh)) scale(1)}}
+@media (prefers-reduced-motion:reduce){#ae-idle{display:none}#ae-fx .ae-rib::after{animation:none;display:none}}
+html.anim-off #view-playmat .step-chip.active,html.anim-off .mk .stp.on,html.anim-off #ae-idle i{animation:none!important}
+.fxo-row:focus-visible,.ae-reveal .rv-card:focus-visible{outline:2px solid var(--you);outline-offset:2px}
+.rs-tile b,.fxo-count{font-variant-numeric:tabular-nums}
+.rs-big{text-wrap:balance}
+.ae-reveal,.fxo-list{overscroll-behavior:contain}

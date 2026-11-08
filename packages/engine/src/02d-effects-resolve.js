@@ -1,8 +1,10 @@
 /* an effect can resolve when at least one action that does not depend on a previous action ({"prev":true}) is possible */
 function fxCan(c, e) { return e.actions.some(a => { const d = FX_ACTIONS[a.do]; if (!d) return fxUnknown('action', a.do); return !(a.if && a.if.prev === true) && (!d.can || d.can(c, a)); }); }
 /* run the actions of one effect. Each action sets ctx.did = false when it could not do anything; the next action can test {"prev":true/false} */
+let FX_NOW = '';
 async function runActions(c, e, trg) {
   let last = false;
+  if (c.src && CARDS[c.src.id]) FX_NOW = CARDS[c.src.id].name;      // the effect source named by reveal views (not game state)
   if (c.src && c.src.id) { let text = ''; try { text = fxDescribe(e); } catch (x) { /* an unknown action name: the strict / release handling below reports it */ } io.view({ type: 'effect', side: c.p.key, id: c.src.id, text, trg: trg || '' }); if (text && CARDS[c.src.id]) log(`Effect · ${who(c.p)}: ${CARDS[c.src.id].name}${trg ? ' (' + String(trg).toLowerCase().replace(/_/g, ' ') + ')' : ''} — ${text}`); }   // v0.125.0 U14d2: the Effect Active panel (display only, never changes the match)
   for (const a of e.actions) {
     if (G.over) return;
@@ -108,24 +110,50 @@ async function flushDerived() {
     await braveSummonedEvs(evs);
   }
 }
+/* 2026-11-08 owner review (Aegis-style): the human turn player orders the whole pool of simultaneous effects in one sheet (numbered,
+   optional ones with Yes / No, mandatory ones marked), and every own effect asks before it resolves: optional = Yes / No, mandatory =
+   Resolve (setting confirmEffects; off for automation, so sims, the CPU and replays are unchanged). */
+const confirmEffects = () => (SETTINGS.confirmEffects != null ? !!SETTINGS.confirmEffects : !SIM && !(typeof navigator !== 'undefined' && navigator.webdriver));
+const fxItem = (x, turnP) => ({ id: x.f.id, uid: x.f.uid, owner: x.owner === turnP ? 'you' : 'cpu', trg: FX_TRIGGER_TEXT[x.trg] || x.trg, desc: fxDescribe(x.e), optional: !!x.e.optional, zone: zoneOfInst(x.owner, x.f) });
+function zoneOfInst(p, f) {
+  if (!p || !f) return '';
+  return p.spirits.includes(f) || (p.nexus || []).includes(f) ? 'Field' : (p.soulState || []).includes(f) ? 'Soul State' : p.trash.includes(f) ? 'Trash' : p.hand.includes(f) ? 'Hand'
+    : p.mirage === f ? 'Burst/Mirage' : p.burst === f ? 'Burst' : (p.removed || []).includes(f) ? 'Removed' : '';
+}
 async function resolvePool(pending) {
+  let planned = null, answered = new Map();             // planned: the order the human chose (pool items); answered: Yes/No already given in the sheet
   while (pending.length) {
     if (G.over) return;
     const cands = pending.filter(fxValid);
     if (!cands.length) return;
     const turnP = G.p[G.active];
     let chosen = cands.find(x => x.owner === turnP) || cands[0];                  // CPU turn player: its own effects first, in card order
-    if (cands.length > 1 && !turnP.cpu) {
-      const v = await ask({ title: '⚡ Order of triggered effects', peek: true, html: 'Several effects trigger at the same time. As the turn player, choose which one resolves first.',
-        buttons: cands.map((x, i) => ({ label: `${x.owner === turnP ? '' : 'CPU · '}${CARDS[x.f.id].name}: [${FX_TRIGGER_TEXT[x.trg]}] ${fxDescribe(x.e)}`.slice(0, 120), cls: 'primary', value: i })) });
-      chosen = cands[Number.isInteger(v) ? v : 0] || cands[0];
+    if (planned) chosen = planned.find(x => cands.includes(x)) || chosen;
+    else if (cands.length > 1 && !turnP.cpu) {
+      const items = cands.map(x => fxItem(x, turnP));
+      const v = await ask({ title: '⚡ Order Pending Effects', peek: true, order: items, wide: true,
+        html: 'Several effects trigger at the same time. As the turn player you choose the order: tap the effects in the order they resolve.',
+        buttons: [{ label: 'Resolve In Shown Order', cls: 'primary', value: 'default' }].concat(cands.map((x, i) => ({ label: `${x.owner === turnP ? '' : 'CPU · '}${CARDS[x.f.id].name}: [${FX_TRIGGER_TEXT[x.trg]}] ${fxDescribe(x.e)}`.slice(0, 120), value: i, hidden: true }))) });
+      let ord = cands.slice();
+      if (v && typeof v === 'object' && Array.isArray(v.order)) {
+        ord = v.order.map(i => cands[i]).filter(Boolean); cands.forEach(x => { if (!ord.includes(x)) ord.push(x); });
+        (v.skip || []).forEach(i => { if (cands[i]) answered.set(cands[i], false); });
+        (v.yes || []).forEach(i => { if (cands[i]) answered.set(cands[i], true); });
+      } else if (Number.isInteger(v) && cands[v]) ord = [cands[v]].concat(cands.filter(x => x !== cands[v]));      // the one-at-a-time answer of the old prompt
+      planned = ord; chosen = ord[0];
     }
     pending = cands.filter(x => x !== chosen);
     const { owner, opp, f, idx, e, trg, trigger, ctx } = chosen, card = CARDS[f.id], c = { p: owner, opp, src: f, ctx };
-    if (e.optional && !owner.cpu) {
-      const yes = await ask({ title: `✨ ${card.name}`, peek: true, html: `[${FX_TRIGGER_TEXT[trg]}] You can ${esc(fxDescribe(e))}.`,
-        buttons: [{ label: 'Use effect', cls: 'primary', value: true }, { label: 'Skip', cls: 'cancel', value: false }] });
+    if (!owner.cpu && answered.has(chosen)) { if (!answered.get(chosen)) continue; }
+    else if (e.optional && !owner.cpu) {
+      const yes = await ask({ title: `✨ ${card.name}`, peek: true, cards: [f.id], confirmFx: { optional: true, trg: FX_TRIGGER_TEXT[trg], zone: zoneOfInst(owner, f) },
+        html: `<span class="fx-tag fxt-opt">Optional</span> [${FX_TRIGGER_TEXT[trg]}] You can ${esc(fxDescribe(e))}.`,
+        buttons: [{ label: 'Yes · Use Effect', cls: 'primary', value: true }, { label: 'No · Skip', cls: 'cancel', value: false }] });
       if (!yes) continue;
+    } else if (!owner.cpu && confirmEffects()) {
+      await ask({ title: `✨ ${card.name}`, peek: true, cards: [f.id], confirmFx: { optional: false, trg: FX_TRIGGER_TEXT[trg], zone: zoneOfInst(owner, f) },
+        html: `<span class="fx-tag fxt-mand">Mandatory</span> [${FX_TRIGGER_TEXT[trg]}] ${esc(fxDescribe(e))}.`,
+        buttons: [{ label: 'Resolve', cls: 'primary', value: true }] });
     }
     if (e.once) markUsed(owner, f, idx, e);
     log(`${card.name}: [${trigger === 'ADVENT' && trg === 'SUMMONED' ? 'When Advents' : FX_TRIGGER_TEXT[trg]}] ${fxDescribe(e)}.`);
@@ -315,6 +343,9 @@ function markUsed(p, f, idx, e) { const k = e.onceKey || idx; if (e.sameName) { 
    otherwise leave with the rest (the Eternal manual VER.17.0 gives no timing; chosen ruling, see docs/manual-notes.md). Optional for the human, the CPU always uses it. */
 async function revealedFx(p) {
   if (!G || G.over) return;
+  /* 2026-11-08 (b): the revealed cards are shown first (web: a row in the middle of the battle area with a banner and a toast;
+     the host decides how long through io.hold, web: revealHold in 13w-reveal.js), then their REVEALED effects and the action's own handling follow */
+  if (p.revealed && p.revealed.length) { io.view({ type: 'reveal', side: p.key, ids: p.revealed.map(x => x.id), src: FX_NOW }); const h = io.hold('reveal'); if (h) await h; }
   for (const x of p.revealed.slice()) {
     const card = CARDS[x.id]; if (!card.effects) continue;
     for (let idx = 0; idx < card.effects.length; idx++) {

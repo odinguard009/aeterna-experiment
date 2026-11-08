@@ -58,6 +58,21 @@ async function askBlock(att, D, blockers, must, bound) {
   if (D.cpu) return must ? (bound || blockers).slice().sort((x, y) => bpOf(x) - bpOf(y))[0] : null;   // the same fallback the inline CPU had in 08-battle.js
   return must ? blockers[0] : null;
 }
+/** 2026-11-08 owner review: Legacy is optional ("you can banish ..."), so a human player is asked before it is used.
+ *  No = the card is paid without Legacy (p.legacyOff until the payment). Returns false when the player cancels. */
+async function askLegacy(p, card, L) {
+  p.legacyOff = null;
+  if (!p || p.cpu || !card || !card.legacy || !confirmEffects()) return true;
+  const lp = legacyPlan(p, card); if (!lp) return true;
+  const withL = effCost(p, card); p.legacyOff = card.id; const without = effCost(p, card); p.legacyOff = null;
+  const names = lp.cards.map(t => CARDS[t.id].name).join(', ');
+  const v = await ask({ title: `✨ ${card.name}: Legacy`, peek: true, cards: [card.id], confirmFx: { optional: true, trg: 'Legacy', zone: 'Hand' },
+    html: `<span class="fx-tag fxt-opt">Optional</span> [Legacy] Banish ${lp.n} EX-symbol card${lp.n === 1 ? '' : 's'} from your Trash (${esc(names)}) to pay ${withL} instead of ${without}.`,
+    buttons: [{ label: 'Yes · Use Legacy', cls: 'primary', value: 'yes' }, { label: `No · Pay ${without}`, value: 'no', dis: without + (L || 0) > coresAvailable(p) }, { label: 'Cancel', cls: 'cancel', value: null }] });
+  if (v == null) return false;
+  if (v === 'no') p.legacyOff = card.id;
+  return true;
+}
 /** Ask the player when the Reserve cannot cover the cost, or (setting `payPick`) whenever there is a choice of cores. */
 function wantPayChoice(p, c, L) { return c > 0 && !p.cpu && (reserveTotal(p) < c + (L || 0) || (!!G.payPick && (p.reserve.soul || fieldList(p).some(f => freeCores(f) > 0)))); }
 /** A plan from the host must pay exactly `c` cores that exist; anything else (a bad replay or client) falls back to the automatic plan. */
@@ -75,8 +90,12 @@ async function askPayment(card, c, L) {
 }
 const uniqById = L => { const seen = new Set(); return L.filter(x => (seen.has(x.id) ? false : (seen.add(x.id), true))); };
 /* target + payment for a human Magic cast; returns { inst, target, plan } or null when cancelled */
-async function prepareHumanMagic(p, inst, ctx, free) {
+async function prepareHumanMagic(p, inst, ctx, free) {          // a cancel drops a No to Legacy (2026-11-08)
+  const r = await prepareHumanMagic0(p, inst, ctx, free); if (!r && p) p.legacyOff = null; return r;
+}
+async function prepareHumanMagic0(p, inst, ctx, free) {
   ctx = ctx || 'main';
+  if (!free && !(await askLegacy(p, CARDS[inst.id], 0))) return null;
   const card = CARDS[inst.id], c = free ? 0 : effCostM(p, card), m = magicFx(card, ctx);
   let target = null;
   const tg = magicTargets(p, inst, ctx);
@@ -110,7 +129,13 @@ async function humanFlashChoice(p, attKey, att, blk) {
     if (!usable.length && !acts.length && !cadv.length && !mani.length && !hsp.length && !acc.length) return null;
     const ctx = `${esc(CARDS[att.id].name)} (${bpOf(att)} BP) is attacking` + (blk ? `, blocked by ${esc(CARDS[blk.id].name)} (${bpOf(blk)} BP)` : '') + '.';
     const v = await ask({ title: '⚡ Flash Timing', peek: true, wide: true, html: `${ctx}<br>Cast a [Flash] Magic card or use a Flash effect?`, cards: cardIds(uniqById(usable.concat(cadv, mani, hsp, acc.map(x => x.inst)))), cardsHead: 'Cards you can use',
-      buttons: usable.map(h => ({ label: `${CARDS[h.id].name}${p.trash.includes(h) ? ' [from the Trash]' : magicFromSoul(p, h) ? ' [from Soul State]' : ''} (Pay ${effCostM(p, CARDS[h.id])}) — ${magicText(CARDS[h.id]).replace(/^(\[[^\]]*\])+ /, '')}`, cls: 'purple', value: h.uid })).concat(cadv.map(h => ({ label: `✨ Contract Advent: ${CARDS[h.id].name}`, cls: 'purple', value: 'c:' + h.uid }))).concat(mani.map(h => ({ label: `✨ Manifest: ${CARDS[h.id].name}`, cls: 'purple', value: 'm:' + h.uid }))).concat(hsp.map(h => ({ label: `⚡ High Speed: summon ${CARDS[h.id].name} (Pay ${effCost(p, CARDS[h.id])} from the Reserve)`, cls: 'primary', value: 'h:' + h.uid }))).concat(acc.map(x => ({ label: accelLabel(p, x), cls: 'primary', value: `x:${x.inst.uid}:${x.idx}` }))).concat(acts.map(x => ({ label: `⚡ ${CARDS[x.f.id].name}: ${fxDescribe(x.e)}`.slice(0, 140), cls: 'primary', value: `a:${x.f.uid}:${x.idx}` }))).concat([{ label: 'Pass', cls: 'cancel', value: null }]) });
+      buttons: usable.map(h => ({ label: `${CARDS[h.id].name}${p.trash.includes(h) ? ' [from the Trash]' : magicFromSoul(p, h) ? ' [from Soul State]' : ''} (Pay ${effCostM(p, CARDS[h.id])}) — ${magicText(CARDS[h.id]).replace(/^(\[[^\]]*\])+ /, '')}`, cls: 'purple', value: h.uid, card: h.id, zone: p.trash.includes(h) ? 'Trash' : magicFromSoul(p, h) ? 'Soul State' : 'Hand', trg: 'Flash', pay: `Pay ${effCostM(p, CARDS[h.id])}` }))
+        .concat(cadv.map(h => ({ label: `✨ Contract Advent: ${CARDS[h.id].name}`, cls: 'purple', value: 'c:' + h.uid, card: h.id, zone: 'Hand' })))
+        .concat(mani.map(h => ({ label: `✨ Manifest: ${CARDS[h.id].name}`, cls: 'purple', value: 'm:' + h.uid, card: h.id, zone: 'Hand' })))
+        .concat(hsp.map(h => ({ label: `⚡ High Speed: summon ${CARDS[h.id].name} (Pay ${effCost(p, CARDS[h.id])} from the Reserve)`, cls: 'primary', value: 'h:' + h.uid, card: h.id, zone: 'Hand' })))
+        .concat(acc.map(x => ({ label: accelLabel(p, x), cls: 'primary', value: `x:${x.inst.uid}:${x.idx}`, card: x.inst.id, zone: 'Hand' })))
+        .concat(acts.map(x => ({ label: `⚡ ${CARDS[x.f.id].name}: ${fxDescribe(x.e)}`.slice(0, 140), cls: 'primary', value: `a:${x.f.uid}:${x.idx}`, card: x.f.id, zone: zoneOfInst(p, x.f) || 'Field', trg: 'Flash', trgN: fxEntries(x.f).slice(0, x.idx).filter(o => o.e && o.e.trigger === 'ACTIVATE' && (o.e.timing || []).includes('FLASH')).length })))
+        .concat([{ label: 'Pass', cls: 'cancel', value: null }]) });
     if (v == null) return null;
     if (typeof v === 'string' && v.startsWith('c:')) { const h = cadv.find(x => x.uid === Number(v.slice(2))); if (h) return { cadv: h }; return null; }
     if (typeof v === 'string' && v.startsWith('h:')) { const h = hsp.find(x => x.uid === Number(v.slice(2))); if (h) return { hs: h }; return null; }
