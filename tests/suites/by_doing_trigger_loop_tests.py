@@ -18,7 +18,9 @@ def btns(pg): return pg.locator("#modal-actions .modal-btn").all_inner_texts() i
 def press(pg, t): pg.locator("#modal-actions .modal-btn", has_text=t).first.click(); settle(pg)
 # 2026-11-08: simultaneous effects are ordered in one sheet (tap rows in order, then Resolve)
 def rows(pg): return [r.replace('\n', ' ') for r in pg.locator("#action-modal .fxo-row .fxp-h").all_inner_texts()] if is_open(pg) else []
-def first(pg, t): pg.locator("#action-modal .fxo-row", has_text=t).first.click(); pg.locator("#modal-actions .modal-btn").filter(has_text=re.compile(r'^\s*Resolve\s*$')).first.click(); settle(pg); pg.wait_for_timeout(1500); settle(pg)
+def first(pg, t):
+    pg.locator("#action-modal .fxo-row", has_text=t).first.click(); pg.locator("#modal-actions .modal-btn").filter(has_text=re.compile(r'^\s*Resolve\s*$')).first.click()
+    for _ in range(7): settle(pg)      # the sheet closes, then the effects resolve one after another
 def wait_modal(pg, ms=2500):
     t0 = time.time()
     while time.time() - t0 < ms / 1000:

@@ -32,7 +32,7 @@ function statusMarks(p, f) {
     const blkLock = f.noAB || (f.noBlockB && f.noBlockB === G.battleNo) || (f.noBlockT != null && f.noBlockT === G.turnNo) || flagActive(p, 'CANT_BLOCK', f);
     if (blkLock) add('noblk', markSvg(MARK_D.shield, true), "Can't block" + (flagActive(p, 'CANT_BLOCK', f) ? from('CANT_BLOCK') : ' (an effect)'));
   }
-  let un = null; if (flagActive(p, 'UNAFFECTED', f, e => { un = un || e; return true; })) {
+  /** @type {any} */ let un = null; if (flagActive(p, 'UNAFFECTED', f, e => { un = un || e; return true; })) {
     const fr = un && un.from, cols = fr && (fr.colors || fr.color) ? [].concat(fr.colors || fr.color).join('/') : '';
     add('immune', markSvg(MARK_D.check), `Unaffected by opposing ${cols ? cols + ' ' : ''}effects${from('UNAFFECTED')}`);
   }

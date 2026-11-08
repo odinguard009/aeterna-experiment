@@ -67,7 +67,7 @@ document.addEventListener('click', e => {
   if (!FXO || !MODAL || MODAL.cfg !== FXO.cfg) return;
   const t = evT(e);
   if (t.closest('[data-cbzoom]')) return;              // the picture opens the card info (16-events.js)
-  const y = t.closest('[data-fyes]'), n = t.closest('[data-fno]'), r = t.closest('[data-ford]');
+  const y = /** @type {HTMLElement} */ (t.closest('[data-fyes]')), n = /** @type {HTMLElement} */ (t.closest('[data-fno]')), r = /** @type {HTMLElement} */ (t.closest('[data-ford]'));
   const st = FXO.st;
   if (y) { const i = +y.dataset.fyes; st.skip.delete(i); st.yes.add(i); }
   else if (n) { const i = +n.dataset.fno; st.skip.add(i); st.yes.delete(i); }
@@ -80,7 +80,7 @@ document.addEventListener('keydown', e => {
   if (!FXO || (e.key !== 'Enter' && e.key !== ' ')) return;
   const r = evT(e); if (!r || !r.matches || !r.matches('[data-ford]')) return;
   e.preventDefault(); r.click();
-  const i = r.dataset.ford; setTimeout(() => { const n = document.querySelector(`#action-modal [data-ford="${i}"]`); if (n) n.focus(); }, 0);
+  const i = r.dataset.ford; setTimeout(() => { const n = /** @type {HTMLElement} */ (document.querySelector(`#action-modal [data-ford="${i}"]`)); if (n) n.focus(); }, 0);
 }, true);
 /** the one-effect confirm: the same panel, Yes / No or Resolve */
 function confirmFxHTML(d) {

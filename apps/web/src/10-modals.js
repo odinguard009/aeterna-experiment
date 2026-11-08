@@ -91,7 +91,7 @@ const plainFx = card => String(card.desc || card.text || '').replace(/<[^>]+>/g,
 /** which card a dialog button stands for: its value is a card id of the dialog, or its label starts with the name of one */
 /** a card option whose text does not fit shows it: a fade at the bottom edge until the text is scrolled to its end */
 function cbMore(t) { const more = t.scrollHeight > t.clientHeight + 2 && t.scrollTop + t.clientHeight < t.scrollHeight - 2; t.classList.toggle('more', more); }
-document.addEventListener('scroll', e => { const t = e.target; if (t && t.classList && t.classList.contains('cb-tx')) cbMore(t); }, true);
+document.addEventListener('scroll', e => { const t = /** @type {HTMLElement} */ (e.target); if (t && t.classList && t.classList.contains('cb-tx')) cbMore(t); }, true);
 function cardOfBtn(c) {
   const ids = (c.cards || []).map(x => (typeof x === 'string' ? x : x && x.id)).filter(id => CARDS[id]);
   const own = b => (b && !b.hidden && b.value != null && b.card && CARDS[b.card] ? b.card : null);   // the engine names the source card (b.card): no name matching needed

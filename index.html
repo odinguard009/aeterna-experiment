@@ -13030,7 +13030,7 @@ const plainFx = card => String(card.desc || card.text || '').replace(/<[^>]+>/g,
 /** which card a dialog button stands for: its value is a card id of the dialog, or its label starts with the name of one */
 /** a card option whose text does not fit shows it: a fade at the bottom edge until the text is scrolled to its end */
 function cbMore(t) { const more = t.scrollHeight > t.clientHeight + 2 && t.scrollTop + t.clientHeight < t.scrollHeight - 2; t.classList.toggle('more', more); }
-document.addEventListener('scroll', e => { const t = e.target; if (t && t.classList && t.classList.contains('cb-tx')) cbMore(t); }, true);
+document.addEventListener('scroll', e => { const t = /** @type {HTMLElement} */ (e.target); if (t && t.classList && t.classList.contains('cb-tx')) cbMore(t); }, true);
 function cardOfBtn(c) {
   const ids = (c.cards || []).map(x => (typeof x === 'string' ? x : x && x.id)).filter(id => CARDS[id]);
   const own = b => (b && !b.hidden && b.value != null && b.card && CARDS[b.card] ? b.card : null);   // the engine names the source card (b.card): no name matching needed
@@ -13505,7 +13505,7 @@ function openZoneModal(key, zone) {
       desc = `Trash: ${p.trash.length} cards, ${p.trashCores.n}${p.trashCores.soul ? ' + Soul' : ''} cores`; list = p.trash.slice().reverse();
       const ta = []; if (mine && humanCan() && isMainStep()) for (const t of list) for (const { idx, e } of activatable(p, t, 'MAIN')) ta.push({ t, idx, e });      // v432 [Main] effects that work from the Trash
       if (ta.length) {
-        modal({ uiOnly: true, title: `${label} TRASH`, wide: true, html: esc(desc) + cardStripHTML(list, 'Cards (newest first)'), buttons: ta.map((x, i) => ({ label: `⚡ ${CARDS[x.t.id].name}: ${fxDescribe(x.e)}`.slice(0, 140), cls: 'primary', value: 't' + i, card: x.t.id, zone: 'Trash' })).concat([{ label: 'Close', cls: 'cancel', value: null }]) })
+        modal({ uiOnly: true, title: `${label} TRASH`, wide: true, html: esc(desc) + cardStripHTML(list, 'Cards (newest first)'), buttons: /** @type {any[]} */ (ta.map((x, i) => ({ label: `⚡ ${CARDS[x.t.id].name}: ${fxDescribe(x.e)}`.slice(0, 140), cls: 'primary', value: 't' + i, card: x.t.id, zone: 'Trash' }))).concat([{ label: 'Close', cls: 'cancel', value: null }]) })
           .then(async v => { const x = typeof v === 'string' && ta[Number(v.slice(1))]; if (x && humanCan()) await sendIntent({ type: 'act', uid: x.t.uid, idx: x.idx }); });
         return;
       }
@@ -16506,7 +16506,7 @@ document.addEventListener('click', e => {
   if (!FXO || !MODAL || MODAL.cfg !== FXO.cfg) return;
   const t = evT(e);
   if (t.closest('[data-cbzoom]')) return;              // the picture opens the card info (16-events.js)
-  const y = t.closest('[data-fyes]'), n = t.closest('[data-fno]'), r = t.closest('[data-ford]');
+  const y = /** @type {HTMLElement} */ (t.closest('[data-fyes]')), n = /** @type {HTMLElement} */ (t.closest('[data-fno]')), r = /** @type {HTMLElement} */ (t.closest('[data-ford]'));
   const st = FXO.st;
   if (y) { const i = +y.dataset.fyes; st.skip.delete(i); st.yes.add(i); }
   else if (n) { const i = +n.dataset.fno; st.skip.add(i); st.yes.delete(i); }
@@ -16519,7 +16519,7 @@ document.addEventListener('keydown', e => {
   if (!FXO || (e.key !== 'Enter' && e.key !== ' ')) return;
   const r = evT(e); if (!r || !r.matches || !r.matches('[data-ford]')) return;
   e.preventDefault(); r.click();
-  const i = r.dataset.ford; setTimeout(() => { const n = document.querySelector(`#action-modal [data-ford="${i}"]`); if (n) n.focus(); }, 0);
+  const i = r.dataset.ford; setTimeout(() => { const n = /** @type {HTMLElement} */ (document.querySelector(`#action-modal [data-ford="${i}"]`)); if (n) n.focus(); }, 0);
 }, true);
 /** the one-effect confirm: the same panel, Yes / No or Resolve */
 function confirmFxHTML(d) {
@@ -16560,7 +16560,7 @@ function statusMarks(p, f) {
     const blkLock = f.noAB || (f.noBlockB && f.noBlockB === G.battleNo) || (f.noBlockT != null && f.noBlockT === G.turnNo) || flagActive(p, 'CANT_BLOCK', f);
     if (blkLock) add('noblk', markSvg(MARK_D.shield, true), "Can't block" + (flagActive(p, 'CANT_BLOCK', f) ? from('CANT_BLOCK') : ' (an effect)'));
   }
-  let un = null; if (flagActive(p, 'UNAFFECTED', f, e => { un = un || e; return true; })) {
+  /** @type {any} */ let un = null; if (flagActive(p, 'UNAFFECTED', f, e => { un = un || e; return true; })) {
     const fr = un && un.from, cols = fr && (fr.colors || fr.color) ? [].concat(fr.colors || fr.color).join('/') : '';
     add('immune', markSvg(MARK_D.check), `Unaffected by opposing ${cols ? cols + ' ' : ''}effects${from('UNAFFECTED')}`);
   }
