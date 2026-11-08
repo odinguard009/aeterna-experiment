@@ -210,6 +210,7 @@ with sync_playwright() as p:
         ev(pg, RS + "for(let i=1;i<%d;i++)put('player','soulState','BS74-CX03');" % n)
         run(pg, "await cpuRevive(BS.G.p.player);")
         chk(f'CPU revive loop #{i+1}: {n} Mitra in Soul State -> exactly 1 revived this turn', ev(pg, "P.nexus.length===1&&P.soulState.length===%d&&inv()==='ok'" % (n - 1)) and not errs, errs)
+        pg.context.close()
     # ================= full CPU games =================
     for i in range(10):
         pg, errs, _ = new_page(b)
@@ -217,5 +218,6 @@ with sync_playwright() as p:
         pg.evaluate("(t)=>BS.importCards(t)", WH)
         ok = pg.evaluate("(()=>{try{BS.setSimDeckB(null)}catch(e){};return true})()")
         chk(f'sim page #{i+1} loads with no errors', not errs, errs)
+        pg.context.close()      # 2026-11-09: close each sim page; ~100 open pages ran the runner out of memory (navigation timeout)
     b.close()
 print('TOTAL %d/%d' % (sum(res), len(res)))

@@ -39,7 +39,8 @@ for v in "${versions[@]}"; do
   awk -v h="## v$v" '$0 == h {f = 1; next} f && /^## / {exit} f' CHANGELOG.md CHANGELOG-archive.md | sed -e '/./,$!d' > "$out/body.md"
   # v0.106.0: the first two bullets are always "- Lane:" and "- Time:", so skip both for the title
   # (the releases up to v0.105.0 are all titled "Time" because of that)
-  title=$(grep -vE '^- (Lane|Time):' "$out/body.md" | grep -m1 '^- ' | sed -E 's/^- //; s/\*\*//g; s/`//g; s/[(:].*$//; s/[ .,;]+$//' | cut -c1-70)
+  # 2026-11-09: awk reads the file and stops itself; the old grep | grep -m1 pair could die of SIGPIPE under pipefail on a long entry
+  title=$(awk '/^- / && !/^- (Lane|Time):/ {print; exit}' "$out/body.md" | sed -E 's/^- //; s/\*\*//g; s/`//g; s/[(:].*$//; s/[ .,;]+$//' | cut -c1-70)
   # v0.96.0: data/cards/all-cards.json left git; cardsAtRev reads the old file at older commits and joins the Saga files at newer ones
   n=$(node -e "import('./tools/all_cards.mjs').then(m => console.log(m.cardsAtRev(process.argv[1]).length.toLocaleString('en-US')))" "$c")
   {
