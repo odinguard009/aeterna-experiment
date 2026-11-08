@@ -167,6 +167,7 @@ test('B12 starting a new match takes under 1.5 s', async () => {
   const ms = await g.page.evaluate(() => { const t = performance.now(); BS.startNewGame({ seed: 11 }); return performance.now() - t; });
   assert.ok(ms < 1500, ms);
 });
+// 2026-11-08: B13 is machine-sensitive (measured 7.7-8.7 s locally on a slow laptop, passes in CI); the 4 s limit is deliberately unchanged. Page HTML grew 2.8 -> 5.2 MB since v0.51.0.
 // B13 (v0.51.0): the whole card list in the pack, phone layout, CPU slowed 4x (~ a mid-range phone; measured 2.3 s).
 // Limit 4 s so only real regressions fail. v0.60.2: skipped in the quick loop (BS_QUICK), where parallel test files on a
 // 2-core session machine gave 4-8 s for the same build; CI (npm test) still guards it. Skipped in the light clone without data/import.
