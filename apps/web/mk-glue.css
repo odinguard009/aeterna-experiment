@@ -721,3 +721,20 @@ html.anim-off #view-playmat .step-chip.active,html.anim-off .mk .stp.on,html.ani
 .rs-tile b,.fxo-count{font-variant-numeric:tabular-nums}
 .rs-big{text-wrap:balance}
 .ae-reveal,.fxo-list{overscroll-behavior:contain}
+/* player-view pass fixes (2026-11-08 b) */
+html.layout-mobile #modal-actions .modal-btn{min-height:40px}
+#modal-actions.vlist .modal-btn:not(.cardbtn){justify-content:center;text-align:center}
+#action-modal:has(.fxo-list) #modal-actions .modal-btn{min-height:40px;height:40px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#action-modal:has(.fxo-list) #modal-actions .modal-btn.primary{height:44px}
+.fxo-row{min-height:124px}.fxo-row .fxp-l{display:flex;flex-direction:column;height:100%;justify-content:center}.fxo-row .fxp-t{flex:0 1 auto;min-height:0}
+html.layout-mobile .fxo-row{min-height:132px}html.layout-mobile #action-modal:has(.fxo-list) #modal-actions .modal-btn{font-size:calc(11px*var(--t));padding:6px 4px}
+.fxo-yn button{height:40px;min-width:64px}
+html.layout-pc #view-playmat .step-hint{display:none}
+html.layout-pc #view-playmat .hand-area .tcg-card .mag-btn{top:56%}
+html.layout-mobile #view-playmat .stat-pill{padding-left:12px;padding-right:12px}
+html.layout-mobile .mag-btn,html.layout-mobile #view-playmat .step-chip,html.layout-mobile #view-playmat .ae-btn.icb,html.layout-mobile #fe-btn{position:relative}
+html.layout-mobile .mag-btn::after,html.layout-mobile #view-playmat .step-chip::after,html.layout-mobile #view-playmat .ae-btn.icb::after,html.layout-mobile #fe-btn::after{content:"";position:absolute;inset:-8px -4px}
+html.layout-mobile .mag-btn::after{inset:-9px}
+html:not(.layout-pc) #view-lobby .btn.sm{min-height:40px}
+html.layout-mobile .ae-reveal .rv-card{width:clamp(84px,calc(92vw / var(--n) - 10px),118px)}
+html.layout-mobile #action-modal:has(.fxo-list) #modal-actions .modal-btn.primary{font-size:calc(14px*var(--t))}

@@ -4,6 +4,21 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.222.0
+- Lane: U/I (owner review (b) of v0.221.0, 12 items, 2026-11-08; prompt `docs/ai/owner-review-2026-11-08b.md`)
+- **Owner review (b): card text icons, effect order sheet and confirms, card option buttons, status markers, Brave stack, glow, reveal view, result screen, phone Home, livelier battle**
+- Card text: 521 cards had lost their core icons at import (35 lost "Soul Core", ~480 had empty cost brackets); repaired from the official Japanese text and the wiki, checker `tools/text_gaps.py --check` in `pre_release_check.sh`. The Floating Crag Link and Yellow Rise Stage give a real extra symbol; the card status line names the symbols the card has now.
+- Effects: several effects that trigger together open one order sheet (tap the order 1, 2, 3; Yes / No on optional rows; Mandatory First; Resolve). Every own effect asks first: optional = Yes / No, mandatory = Resolve (setting `confirmEffects`, off under automation so sims and replays are unchanged). Legacy asks before it banishes (No = pay the full cost); Legacy code moved to `packages/engine/src/06l-legacy.js`.
+- Dialog options that come from a card (Flash Timing field effects, Soul State, Trash) carry the card id from the engine: one card button look, zone tag, the printed effect paragraph, a fade when the text scrolls; no special colour.
+- Board: status badges at the left of a Field card from the engine state (can't attack / block, unaffected, can't be destroyed / returned, BP change, extra symbols, Brave), also listed in the card info; the Brave card sits behind its Spirit; Field cards, castable Magic, Trash and Soul State with a usable effect glow (steady when animations are Reduced / Off).
+- Reveal: a new view record `reveal` (and `io.hold`) shows revealed cards in the middle of the battle area with a banner and a toast; the engine waits until the player taps (never under automation).
+- Result screen: VICTORY / DEFEAT title, reason, both decks with their Key Card, five stat tiles from the game state, Rematch, Change Deck, Main Menu, both deck lists, View Board (a button reopens the screen), Save Replay, Copy Log. The online result keeps its short dialog.
+- Phone Home: no floating bug button over What's New (the footer link opens the form), compact tiles with small icons and one-line labels at 360-430 px, Background Picture beside the Card of the Day, Daily Missions in Title Case.
+- Animations (Full only, transforms / opacity, tap skips): summon drop-in with a light burst in the card colour, level-up pulse, attack dash, Life box shake, Burst light, light sweep on turn / step ribbons, idle particles; Off also stops the looping step glow.
+- Battle tidiness (`web-design-guidelines` + one read-only player-view pass): effect panels resolve the wiki tabber / templates (82 cards showed raw markup); Flash step-2 buttons centred; order sheet buttons one height; phone touch targets at least 40 px (dialog buttons, Yes / No, magnifier, step chips, header tools, Home small buttons); PC hand magnifier no longer covers the name; Reserve pill text no longer clipped on 360-390 px; phone reveal cards wider; the PC step hint (always clipped by the step band) is hidden on PC. Left as is: the PC hand peeks 80 px below the screen until hovered (the v0.221.0 hovering hand, on purpose).
+- Tests: `tests/unit/owner_review_1108b.test.mjs` (RB-01..09); trigger-order and Mitra suites use the order sheet. Budgets raised on purpose: B01 1760 -> 1810 KB, B02 465 -> 480 KB, B04 265 -> 280 KB.
+- Revert: `git revert` the commits of this release; the CSS is the "2026-11-08 owner review (b)" blocks at the end of `apps/web/mk-glue.css`.
+
 ## v0.221.0
 - Lane: U/I (owner review of v0.220.0, 27 pinned comments, 2026-11-08)
 - **UI review: Learn animation library, card option buttons, card detail with the picture on the right, hovering PC hand, silhouette icons, Key Card for any card, responsive Home and board**

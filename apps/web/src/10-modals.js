@@ -87,7 +87,7 @@ function paintModal() {
 }
 const cbNorm = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
 /** effect text of a card as one plain line (for the card buttons) */
-const plainFx = card => String(card.desc || card.text || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const plainFx = card => descText(card.desc || card.text || '').replace(/⟦([^⟧]*)⟧/g, '$1').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 /** which card a dialog button stands for: its value is a card id of the dialog, or its label starts with the name of one */
 /** a card option whose text does not fit shows it: a fade at the bottom edge until the text is scrolled to its end */
 function cbMore(t) { const more = t.scrollHeight > t.clientHeight + 2 && t.scrollTop + t.clientHeight < t.scrollHeight - 2; t.classList.toggle('more', more); }

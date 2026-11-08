@@ -9,7 +9,7 @@
 /** the printed text of one effect of a card, found by its trigger or timing word ("When Summoned", "Flash"; n = the n-th one of
  *  that word on the card): from its [LV..] marks (or the sentence start) to the next [LV..] mark or line end; '' when none matches */
 function fxParagraph(card, trg, n) {
-  const t = String((card && (card.desc || card.text)) || '').replace(/\{\{[^{}|]*\|([^{}]*)\}\}/g, '$1').replace(/\{\{([^{}|]*)\}\}/g, '$1');
+  const t = descText((card && (card.desc || card.text)) || '').replace(/⟦([^⟧]*)⟧/g, (m, x) => x.replace(/^Invoke: /, ''));      // wiki templates and the Jap / Eng tabber resolved as on the card page
   if (!t || !trg) return '';
   const k = String(trg).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), re = new RegExp('[\\[(]' + k + '(?=[\\])/:])', 'gi'), hits = [];
   for (let m; (m = re.exec(t));) hits.push(m.index);
@@ -47,7 +47,7 @@ function webOrder(d) {
   const cfg = {
     title: d.title, wide: true, peek: d.peek, html: build(),
     buttons: [{ label: 'Yes To All', value: '__yes' }, { label: 'No To All', value: '__no' }, { label: 'Reset', value: '__reset' },
-      { label: 'Mandatory First', value: '__mand' }, { label: 'Rest In Shown Order', value: '__rest' }, { label: 'Resolve', cls: 'primary', value: '__go' }],
+      { label: 'Mandatory First', value: '__mand' }, { label: 'Rest In Order', value: '__rest' }, { label: 'Resolve', cls: 'primary', value: '__go' }],
     onPress: v => {
       if (v === '__yes') { st.skip.clear(); items.forEach((it, i) => { if (it.optional) st.yes.add(i); }); }
       else if (v === '__no') items.forEach((it, i) => { if (it.optional && it.owner === 'you') { st.skip.add(i); st.yes.delete(i); } });

@@ -2834,6 +2834,22 @@ html.anim-off #view-playmat .step-chip.active,html.anim-off .mk .stp.on,html.ani
 .rs-tile b,.fxo-count{font-variant-numeric:tabular-nums}
 .rs-big{text-wrap:balance}
 .ae-reveal,.fxo-list{overscroll-behavior:contain}
+html.layout-mobile #modal-actions .modal-btn{min-height:40px}
+#modal-actions.vlist .modal-btn:not(.cardbtn){justify-content:center;text-align:center}
+#action-modal:has(.fxo-list) #modal-actions .modal-btn{min-height:40px;height:40px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#action-modal:has(.fxo-list) #modal-actions .modal-btn.primary{height:44px}
+.fxo-row{min-height:124px}.fxo-row .fxp-l{display:flex;flex-direction:column;height:100%;justify-content:center}.fxo-row .fxp-t{flex:0 1 auto;min-height:0}
+html.layout-mobile .fxo-row{min-height:132px}html.layout-mobile #action-modal:has(.fxo-list) #modal-actions .modal-btn{font-size:calc(11px*var(--t));padding:6px 4px}
+.fxo-yn button{height:40px;min-width:64px}
+html.layout-pc #view-playmat .step-hint{display:none}
+html.layout-pc #view-playmat .hand-area .tcg-card .mag-btn{top:56%}
+html.layout-mobile #view-playmat .stat-pill{padding-left:12px;padding-right:12px}
+html.layout-mobile .mag-btn,html.layout-mobile #view-playmat .step-chip,html.layout-mobile #view-playmat .ae-btn.icb,html.layout-mobile #fe-btn{position:relative}
+html.layout-mobile .mag-btn::after,html.layout-mobile #view-playmat .step-chip::after,html.layout-mobile #view-playmat .ae-btn.icb::after,html.layout-mobile #fe-btn::after{content:"";position:absolute;inset:-8px -4px}
+html.layout-mobile .mag-btn::after{inset:-9px}
+html:not(.layout-pc) #view-lobby .btn.sm{min-height:40px}
+html.layout-mobile .ae-reveal .rv-card{width:clamp(84px,calc(92vw / var(--n) - 10px),118px)}
+html.layout-mobile #action-modal:has(.fxo-list) #modal-actions .modal-btn.primary{font-size:calc(14px*var(--t))}
 </style>
 </head>
 <body>
@@ -3443,7 +3459,7 @@ function bindHost(h) {
    type: 'Spirit' | 'Nexus' | 'Magic'      symbol: card color     symbols: number of symbols
    reduction: {color: n}         levels: [{cores, bp}]  (Nexus levels have no bp)
    --------------------------------------------------------------------- */
-const VERSION = '0.221.0';
+const VERSION = '0.222.0';
 const CARDS = {};
 function defCard(o) {
   CARDS[o.id] = Object.assign({ type: 'Spirit', reduction: {}, symbols: 1, families: [], keywords: [], implemented: true, desc: 'Vanilla test card (no effect).', block: 'A' }, o);
@@ -13026,7 +13042,7 @@ function paintModal() {
 }
 const cbNorm = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
 /** effect text of a card as one plain line (for the card buttons) */
-const plainFx = card => String(card.desc || card.text || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const plainFx = card => descText(card.desc || card.text || '').replace(/⟦([^⟧]*)⟧/g, '$1').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 /** which card a dialog button stands for: its value is a card id of the dialog, or its label starts with the name of one */
 /** a card option whose text does not fit shows it: a fade at the bottom edge until the text is scrolled to its end */
 function cbMore(t) { const more = t.scrollHeight > t.clientHeight + 2 && t.scrollTop + t.clientHeight < t.scrollHeight - 2; t.classList.toggle('more', more); }
@@ -16448,7 +16464,7 @@ const learnAnimHTML = i => { const A = LEARN_ANIM[i]; return A ? `<div class="ls
 /** the printed text of one effect of a card, found by its trigger or timing word ("When Summoned", "Flash"; n = the n-th one of
  *  that word on the card): from its [LV..] marks (or the sentence start) to the next [LV..] mark or line end; '' when none matches */
 function fxParagraph(card, trg, n) {
-  const t = String((card && (card.desc || card.text)) || '').replace(/\{\{[^{}|]*\|([^{}]*)\}\}/g, '$1').replace(/\{\{([^{}|]*)\}\}/g, '$1');
+  const t = descText((card && (card.desc || card.text)) || '').replace(/⟦([^⟧]*)⟧/g, (m, x) => x.replace(/^Invoke: /, ''));      // wiki templates and the Jap / Eng tabber resolved as on the card page
   if (!t || !trg) return '';
   const k = String(trg).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), re = new RegExp('[\\[(]' + k + '(?=[\\])/:])', 'gi'), hits = [];
   for (let m; (m = re.exec(t));) hits.push(m.index);
@@ -16486,7 +16502,7 @@ function webOrder(d) {
   const cfg = {
     title: d.title, wide: true, peek: d.peek, html: build(),
     buttons: [{ label: 'Yes To All', value: '__yes' }, { label: 'No To All', value: '__no' }, { label: 'Reset', value: '__reset' },
-      { label: 'Mandatory First', value: '__mand' }, { label: 'Rest In Shown Order', value: '__rest' }, { label: 'Resolve', cls: 'primary', value: '__go' }],
+      { label: 'Mandatory First', value: '__mand' }, { label: 'Rest In Order', value: '__rest' }, { label: 'Resolve', cls: 'primary', value: '__go' }],
     onPress: v => {
       if (v === '__yes') { st.skip.clear(); items.forEach((it, i) => { if (it.optional) st.yes.add(i); }); }
       else if (v === '__no') items.forEach((it, i) => { if (it.optional && it.owner === 'you') { st.skip.add(i); st.yes.delete(i); } });

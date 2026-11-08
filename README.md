@@ -17,7 +17,7 @@ A fan-made, single-file web simulator for a trading card game. You play against 
 Card images are not included; you can import your own in the game (Library).
 
 ## Status
-Current build: **v0.221.0** (15,548 of 15,550 cards playable, 2,925 complete). Download `aeterna-v0.221.0.html` from the [latest release](https://github.com/odinguard009/aeterna-experiment/releases/latest) and open it in Chrome or Edge; release notes are in [CHANGELOG.md](CHANGELOG.md).
+Current build: **v0.222.0** (15,548 of 15,550 cards playable, 2,925 complete). Download `aeterna-v0.222.0.html` from the [latest release](https://github.com/odinguard009/aeterna-experiment/releases/latest) and open it in Chrome or Edge; release notes are in [CHANGELOG.md](CHANGELOG.md).
 
 Next: card sessions that add the mechanics unlocking the most cards, alternating with the move to a TypeScript workspace (server and online play later). Open items: [`docs/ai/roadmap-open.md`](docs/ai/roadmap-open.md); progress page: [`docs/progress.html`](docs/progress.html); mind map: [`docs/roadmap.html`](docs/roadmap.html).
 
@@ -28,6 +28,7 @@ Full notes: [CHANGELOG.md](CHANGELOG.md) (older: [CHANGELOG-archive.md](CHANGELO
 
 | Version | Date | Headline |
 |---|---|---|
+| v0.222.0 | 2026-11-08 | Owner review (b): card text icon repair (521 cards), effect order sheet, effect / Legacy confirms, card option buttons, status markers, Brave stack, can-act glow, reveal view, result screen, phone Home fixes, livelier battle animations |
 | v0.221.0 | 2026-11-08 | Owner UI review: Learn animation library, card option buttons, card detail with picture right, hovering PC hand, silhouette icons, Key Card (any card type), responsive Home and board, deck ring colours, merged ready decks, card-back sleeve |
 | v0.220.0 | 2026-11-08 | Lore data by card number, battle UI (preview queue, effect timer, core payment, SVG icons, coin), alternative art per card, official ban list incl. the 2026-11-21 revision, rules conformance matrix |
 | v0.219.0 | 2026-11-05 | Lane K: +145 complete cards (2,780 -> 2,925); priority list finished; Rebirth and other new engine mechanics |
