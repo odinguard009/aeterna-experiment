@@ -17,10 +17,10 @@ function effectPanel(ev) {
   /** @type {HTMLElement} */ let st = $('ae-eff-stack'); if (!st) { st = document.createElement('div'); st.id = 'ae-eff-stack'; st.setAttribute('role', 'status'); st.setAttribute('aria-live', 'polite'); L.appendChild(st); }
   const text = String(ev.text || '').slice(0, 200), trg = (typeof FX_TRIGGER_TEXT !== 'undefined' && FX_TRIGGER_TEXT[ev.trg]) || '';
   const dup = /** @type {HTMLElement[]} */ ([...st.children]).find(e => e.dataset.k === ev.id + '|' + text);        // the same effect again within 5 s refreshes its timer instead of stacking
-  if (dup) { clearTimeout(+dup.dataset.t); dup.dataset.t = String(setTimeout(() => dup.remove(), EFF_MS)); return; }
+  if (dup) { clearTimeout(+dup.dataset.t); dup.dataset.t = String(setTimeout(() => dup.remove(), EFF_MS)); const bar = /** @type {HTMLElement} */ (dup.querySelector('.ae-eff-bar')); if (bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; } return; }
   const max = isPC() ? 4 : 2; while (st.children.length >= max) st.firstElementChild.remove();
   const d = document.createElement('div'); d.className = 'ae-eff' + (ev.side === 'opponent' ? ' cpu' : ''); d.dataset.k = ev.id + '|' + text;
-  d.innerHTML = `<span class="ae-eff-h">${ev.side === 'opponent' ? 'CPU' : 'YOU'} · EFFECT${trg ? ' · ' + esc(trg) : ''}</span><b>${esc(c.name)}</b><span class="ae-eff-t">${esc(text)}</span><button class="ae-eff-x" type="button" aria-label="Close this effect pop-up">✕</button>`;
+  d.innerHTML = `<span class="ae-eff-h">${ev.side === 'opponent' ? 'CPU' : 'YOU'} · EFFECT${trg ? ' · ' + esc(trg) : ''}</span><b>${esc(c.name)}</b><span class="ae-eff-t">${esc(text)}</span><button class="ae-eff-x" type="button" aria-label="Close this effect pop-up">✕</button><i class="ae-eff-bar" aria-hidden="true"></i>`;
   d.querySelector('button').addEventListener('click', e => { e.stopPropagation(); clearTimeout(+d.dataset.t); d.remove(); });
   d.title = 'Tap to read the full card'; d.tabIndex = 0; d.setAttribute('role', 'button');      // owner 2026-10-30: a tap opens the full card (all its effects)
   const full = () => { clearTimeout(+d.dataset.t); d.remove(); openZoom(ev.id); };
@@ -28,14 +28,20 @@ function effectPanel(ev) {
   d.dataset.t = String(setTimeout(() => d.remove(), EFF_MS));
   st.appendChild(d);
 }
-/* v0.216.0 (owner, like Aegis): a Magic card played by you or the CPU (Main or Flash) appears large in the middle of the screen for about 1.6 s, then fades out;
-   it never blocks a tap, Off and sims show nothing, Reduced shows it without the zoom. */
-function magicReveal(ev) {
-  if (SIM || animMode() === 'off') return;
-  const L = $('ae-fx'), c = CARDS[ev.id]; if (!L || !c) return;
-  const d = document.createElement('div'); d.className = 'ae-magic' + (ev.side === 'opponent' ? ' cpu' : '') + (animMode() === 'full' ? '' : ' calm');
-  d.innerHTML = `<div class="ae-magic-card">${cardFaceHTML(c, true)}</div><div class="ae-magic-h">${ev.side === 'opponent' ? 'CPU' : 'YOU'} · MAGIC · ${esc(c.name)}</div>`;
-  L.appendChild(d); setTimeout(() => d.remove(), 1700 * spdF());
+/* v0.216.0 (owner, like Aegis); 2026-11-08: every played card (Spirit, Nexus, Magic; yours or the CPU's) appears large in the middle of the screen for 2 s, one after the other
+   (a queue of at most 4, the oldest waiting one is dropped), then fades out; it never blocks a tap, Off and sims show nothing, Reduced shows it without the zoom. */
+const PLAYED_MS = 2000; let PLAYED_Q = [], PLAYED_ON = false;
+function playedReveal(ev, kind) {
+  if (SIM || animMode() === 'off' || !CARDS[ev.id]) return;
+  if (PLAYED_Q.length >= 4) PLAYED_Q.shift();
+  PLAYED_Q.push({ ev, kind }); if (!PLAYED_ON) playedNext();
+}
+function playedNext() {
+  const it = PLAYED_Q.shift(), L = $('ae-fx'); if (!it || !L) { PLAYED_ON = false; return; }
+  PLAYED_ON = true; const c = CARDS[it.ev.id];
+  const d = document.createElement('div'); d.className = 'ae-magic' + (it.ev.side === 'opponent' ? ' cpu' : '') + (animMode() === 'full' ? '' : ' calm'); d.dataset.kind = it.kind;
+  d.innerHTML = `<div class="ae-magic-card">${cardFaceHTML(c, true)}</div><div class="ae-magic-h">${it.ev.side === 'opponent' ? 'CPU' : 'YOU'} · ${it.kind} · ${esc(c.name)}</div>`;
+  L.appendChild(d); setTimeout(() => { d.remove(); playedNext(); }, PLAYED_MS);
 }
 function emotePop() {
   /** @type {HTMLElement} */ let p = $('emote-pop');

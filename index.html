@@ -885,6 +885,8 @@ html.layout-pc #view-playmat .playmat-layout.has-cp > :not(#card-panel){grid-col
 @keyframes aeArrow{0%{transform:var(--r);clip-path:inset(0 100% 0 0);opacity:1;}45%{clip-path:inset(0);opacity:1;}100%{clip-path:inset(0);opacity:0;transform:var(--r);}}
 #ae-eff-stack{position:fixed;left:8px;bottom:8px;width:224px;display:flex;flex-direction:column;gap:6px;z-index:5;pointer-events:none;}
 .ae-eff{position:relative;padding:7px 30px 7px 12px;display:flex;flex-direction:column;gap:1px;background:linear-gradient(180deg,var(--ae-panel1),var(--ae-panel2));color:var(--ae-text);box-shadow:inset 4px 0 0 var(--you),0 6px 18px #0008;pointer-events:auto;animation:aeFade2 .25s ease-out both;}
+.ae-eff .ae-eff-bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--you);transform-origin:left;animation:aeEffBar 5s linear forwards;}.ae-eff.cpu .ae-eff-bar{background:var(--cpu);}
+@keyframes aeEffBar{to{transform:scaleX(0);}}
 .ae-eff.cpu{box-shadow:inset 4px 0 0 var(--cpu),0 6px 18px #0008;}
 .ae-eff .ae-eff-h{font-size:calc(9px*var(--t));font-weight:900;letter-spacing:.14em;color:var(--you);}.ae-eff.cpu .ae-eff-h{color:var(--cpu);}
 .ae-eff b{font-size:calc(13px*var(--t));}.ae-eff .ae-eff-t{font-size:calc(11.5px*var(--t));line-height:1.3;color:var(--ae-text2);}
@@ -1031,6 +1033,9 @@ html[data-hc] :focus-visible{outline:3px solid #fff;outline-offset:2px;box-shado
 @media (max-width:480px){.db-share{flex-direction:column;align-items:stretch;}.db-qr{align-self:center;}}
 .coin-wrap{perspective:600px;height:96px;display:grid;place-items:center;}
 .coin-d{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;font-size:32px;font-weight:900;color:#5a3a05;background:radial-gradient(circle at 35% 30%,#fff3b0,#e0a92a 60%,#8a5a10);box-shadow:0 8px 20px #000a,inset 0 0 0 5px #ffffff40;animation:coin-spin 1.5s ease-out forwards;}
+.coin-h,.coin-t{background-size:62%,100%;background-repeat:no-repeat;background-position:center;font-size:0;}
+.coin-h{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='%235a3a05'%3E%3Cpath d='M10 40c2-12 10-20 22-22l8-8 2 10c6 3 10 8 10 16l-8 4 4 6-12-2-6 6-2-8-14-2z'/%3E%3C/g%3E%3Cg fill='%23fff3b0'%3E%3Ccircle cx='38' cy='28' r='2.5'/%3E%3Cpath d='M16 40l8 1-6 3z'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(circle at 35% 30%,#fff3b0,#e0a92a 60%,#8a5a10);}
+.coin-t{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='%235a3a05'%3E%3Cpath d='M8 50c14 4 26-2 28-14 1-8-4-12-2-18l6 4c-2 6 4 8 4 16 0 14-16 22-36 12z'/%3E%3Cpath d='M44 14l12 14-10-2z'/%3E%3C/g%3E%3Cg fill='%23fff3b0'%3E%3Cpath d='M20 46l4-6 2 7z'/%3E%3Cpath d='M30 40l4-6 1 7z'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(circle at 35% 30%,#fff3b0,#e0a92a 60%,#8a5a10);}
 @keyframes coin-spin{to{transform:rotateY(1260deg);}}
 @media (prefers-reduced-motion:reduce){.coin-d{animation:none;}}
 .skip-link{position:fixed;left:8px;top:-48px;z-index:100000;padding:8px 14px;background:var(--accent,#19c9a6);color:#000;font-weight:700;border-radius:4px;text-decoration:none;transition:top .15s;}
@@ -1040,13 +1045,14 @@ html[data-hc] :focus-visible{outline:3px solid #fff;outline-offset:2px;box-shado
 #view-playmat:not(.active) #fe-btn{display:none;}
 .fx-list .fxrow{padding:6px 0;border-bottom:1px solid var(--ae-line2,#3338);text-align:left;}
 .fx-list .fxrow.cpu b{color:var(--cpu,#ff7a7a);}.fx-list .fxrow.you b{color:var(--you,#7ad0ff);}
-#ae-fx .ae-magic{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;pointer-events:none;z-index:6;animation:aeMagic 1.7s ease-out both;}
+#ae-fx .ae-magic{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;pointer-events:none;z-index:6;animation:aeMagic 2s ease-out both;}
 #ae-fx .ae-magic-card{width:min(46vw,250px);aspect-ratio:5 / 7;border-radius:10px;box-shadow:0 0 0 3px var(--you),0 0 40px var(--you),0 14px 40px #000a;overflow:hidden;}
 #ae-fx .ae-magic.cpu .ae-magic-card{box-shadow:0 0 0 3px var(--cpu),0 0 40px var(--cpu),0 14px 40px #000a;}
 #ae-fx .ae-magic-card .cface{width:100%;height:100%;}
 #ae-fx .ae-magic-h{padding:4px 12px;font-size:calc(12px*var(--t));font-weight:900;letter-spacing:.12em;background:#000b;color:#fff;border-radius:3px;}
 @keyframes aeMagic{0%{opacity:0;transform:scale(.6);}14%{opacity:1;transform:scale(1.04);}22%{transform:scale(1);}80%{opacity:1;}100%{opacity:0;transform:scale(1.02);}}
-#ae-fx .ae-magic.calm{animation-name:aeFade;animation-duration:1.7s;}
+#ae-fx .ae-magic.calm{animation-name:aeFade;animation-duration:2s;}
+.ic{width:1.1em;height:1.1em;vertical-align:-.18em;margin-right:.3em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
 .mk{--page:#0d1015;--page-fg:#eef1f5;--page-muted:#a9b2c1;--page-line:#ffffff24;--page-panel:#161a22;
 --bg1:#1b2029;--bg2:#11141a;--lattice:#ffffff08;
 --panel:#232935;--panel2:#161a22;--panel3:#0f1218;--line:#ffffff1a;--line2:#ffffff40;
@@ -2304,9 +2310,8 @@ html:not(.layout-pc) .mk .dgrid .dtile .stack .cf:not(.key){display:none}
 html:not(.layout-pc) .mk .dgrid .dtile>*:nth-child(5){grid-column:1 / -1}
 html:not(.layout-pc) .mk .dgrid .dtile .row .btn{flex:1 1 0;min-width:0;white-space:nowrap;padding-inline:8px;overflow:visible}
 html:not(.layout-pc) .mk .dgrid .dtile .row b.grow{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#modal-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#modal-actions{display:flex;flex-direction:column;align-items:stretch;gap:8px}
 #modal-actions .modal-btn{min-width:0;width:100%;margin:0;white-space:normal;line-height:1.2;padding:8px 10px}
-#modal-actions .modal-btn:last-child:nth-child(odd){grid-column:1 / -1}
 .modal-box,.bug-box,#modal-card-desc{font-weight:600}
 .modal-box .modal-btn,.bug-box button{font-weight:800}
 .bug-box label,.modal-box label{font-weight:700}
@@ -2622,7 +2627,7 @@ html:not(.layout-pc) .mk #view-deckbuilder.db-open-deck:not([data-dsize="min"]) 
       <div class="col" id="set-menu" role="group" aria-label="Settings sections" style="gap:4px;position:sticky;top:0;align-self:start"><button class="opt on" data-a="set-sec" data-v="appearance" style="padding:10px 12px" aria-current="true"><b>Appearance</b></button><button class="opt" data-a="set-sec" data-v="game" style="padding:10px 12px"><b>Game</b></button><button class="opt" data-a="set-sec" data-v="sound" style="padding:10px 12px"><b>Animation And Sound</b></button><button class="opt" data-a="set-sec" data-v="access" style="padding:10px 12px"><b>Accessibility</b></button><button class="opt" data-a="set-sec" data-v="data" style="padding:10px 12px"><b>Cards And Saved Data</b></button><button class="opt" data-a="set-sec" data-v="history" style="padding:10px 12px"><b>Match history</b></button></div>
       <div class="card set-body" style="padding:6px 20px 14px">
         <section class="set-card" id="set-s-appearance" aria-label="Appearance"><div class="setrow"><div class="grow"><b id="set-l-mode">Mode</b><span class="sub" style="font-size:.84em">Dark or light board and menus.</span></div><div class="ctl"><span class="seg" id="set-mode" role="group" aria-labelledby="set-l-mode" style="border-color:var(--line2)"><button data-a="theme-mode" data-v="dark" aria-pressed="true">Dark</button><button data-a="theme-mode" data-v="light" aria-pressed="false">Light</button></span></div></div><div class="setrow"><div class="grow"><b id="set-l-color">Your colour</b><span class="sub" style="font-size:.84em">Marks your side: turn banner, zone tags, Life, card glow, buttons. Teal by default, or one of the eight card symbol colours.</span></div><div class="ctl"><div class="sws" id="set-color" role="group" aria-labelledby="set-l-color"></div></div></div><div class="setrow"><div class="grow"><b>Playmat image</b><span class="sub" style="font-size:.84em">Your own picture behind the battle board. It fills the board; edges are trimmed when the shape differs, the centre stays.</span></div><div class="ctl"><label class="btn sm ae-upl"><span>Upload</span><input id="set-mat" type="file" accept="image/*" aria-label="Upload playmat image" hidden></label><button class="btn sm" data-a="set-mat-clear" id="set-mat-clear">Remove</button></div></div><div class="setrow"><div class="grow"><b>CPU colour</b><span class="sub" style="font-size:.84em">Crimson; blue when your colour is red, so the two sides never match.</span></div><div class="ctl"><span class="set-val" id="set-cpucol">Crimson</span></div></div></section>
-        <section class="set-card" id="set-s-game" aria-label="Game" hidden><div class="setrow"><div class="grow"><b>Speed</b><span class="sub" style="font-size:.84em">Animation and CPU pause length.</span></div><div class="ctl"><select id="set-speed" class="in" aria-label="Game speed"><option value="slow">Slow</option><option value="normal">Normal</option><option value="fast">Fast</option><option value="instant">Instant</option></select></div></div><div class="setrow"><div class="grow"><b>Effect pop-ups</b><span class="sub" style="font-size:.84em">A short info card when a Spirit or card effect runs. It never asks anything and closes after 5 seconds or with its X.</span></div><div class="ctl"><select id="set-effpop" class="in" aria-label="Effect pop-ups"><option value="on">On</option><option value="off">Off</option></select></div></div><div class="setrow"><div class="grow"><b>Hand order</b><span class="sub" style="font-size:.84em">Sorts your hand on screen only (the game order is unchanged). Cost then type puts the cheapest cards first.</span></div><div class="ctl"><select id="set-handsort" class="in" aria-label="Hand order"><option value="off">As drawn</option><option value="cost">By cost</option><option value="type">By type</option><option value="both">Cost, then type</option></select></div></div><div class="setrow"><div class="grow"><b>Style</b><span class="sub" style="font-size:.84em">How the CPU weighs attacks, blocks and plays (balanced is the default).</span></div><div class="ctl"><select id="set-cpu" class="in" aria-label="CPU style"></select></div></div><div class="setrow"><div class="grow"><b>Server URL</b><span class="sub" style="font-size:.84em">Base address of the Aeterna server (http, no trailing slash). Leave empty to use this page's own address when the server serves it; the online room connects to the WebSocket one port up. Online rooms play Standard.</span></div><div class="ctl"><input id="set-online-url" aria-label="Online server URL" class="in" type="url" placeholder="http://localhost:8080" autocomplete="off" spellcheck="false"></div></div></section>
+        <section class="set-card" id="set-s-game" aria-label="Game" hidden><div class="setrow"><div class="grow"><b>Speed</b><span class="sub" style="font-size:.84em">Animation and CPU pause length.</span></div><div class="ctl"><select id="set-speed" class="in" aria-label="Game speed"><option value="slow">Slow</option><option value="normal">Normal</option><option value="fast">Fast</option><option value="instant">Instant</option></select></div></div><div class="setrow"><div class="grow"><b>Choose payment cores</b><span class="sub" style="font-size:.84em">Off: the game pays from the Reserve first and asks only when it is short. On: you pick which cores pay every cost (Reserve, field cards, Soul Core). Applies to new matches.</span></div><div class="ctl"><select id="set-paypick" class="in" aria-label="Choose payment cores"><option value="off">Off</option><option value="on">On</option></select></div></div><div class="setrow"><div class="grow"><b>Effect pop-ups</b><span class="sub" style="font-size:.84em">A short info card when a Spirit or card effect runs. It never asks anything and closes after 5 seconds or with its X.</span></div><div class="ctl"><select id="set-effpop" class="in" aria-label="Effect pop-ups"><option value="on">On</option><option value="off">Off</option></select></div></div><div class="setrow"><div class="grow"><b>Hand order</b><span class="sub" style="font-size:.84em">Sorts your hand on screen only (the game order is unchanged). Cost then type puts the cheapest cards first.</span></div><div class="ctl"><select id="set-handsort" class="in" aria-label="Hand order"><option value="off">As drawn</option><option value="cost">By cost</option><option value="type">By type</option><option value="both">Cost, then type</option></select></div></div><div class="setrow"><div class="grow"><b>Style</b><span class="sub" style="font-size:.84em">How the CPU weighs attacks, blocks and plays (balanced is the default).</span></div><div class="ctl"><select id="set-cpu" class="in" aria-label="CPU style"></select></div></div><div class="setrow"><div class="grow"><b>Server URL</b><span class="sub" style="font-size:.84em">Base address of the Aeterna server (http, no trailing slash). Leave empty to use this page's own address when the server serves it; the online room connects to the WebSocket one port up. Online rooms play Standard.</span></div><div class="ctl"><input id="set-online-url" aria-label="Online server URL" class="in" type="url" placeholder="http://localhost:8080" autocomplete="off" spellcheck="false"></div></div></section>
         <section class="set-card" id="set-s-sound" aria-label="Animation And Sound" hidden><div class="setrow"><div class="grow"><b>Animations</b><span class="sub" style="font-size:.84em">Attack beam, Life shatter and other short battle cues. Reduced keeps only fades. Auto follows the device's reduced-motion setting.</span></div><div class="ctl"><select id="set-anim" class="in" aria-label="Animations"><option value="auto">Auto (device)</option><option value="full">Full</option><option value="reduced">Reduced</option><option value="off">Off</option></select></div></div><div class="setrow"><div class="grow"><b>Sound effects</b><span class="sub" style="font-size:.84em">Short synthesized sounds for attacks, hits, summons and draws (no audio files).</span></div><div class="ctl"><select id="set-sound" class="in" aria-label="Sound"><option value="off">Off</option><option value="on">On</option></select></div></div></section>
         <section class="set-card" id="set-s-access" aria-label="Accessibility" hidden><div class="setrow"><div class="grow"><b>Long-press for card info</b><span class="sub" style="font-size:.84em">Deck builder on a touch screen: hold a card to read it instead of adding it.</span></div><div class="ctl"><select id="set-lp" class="in" aria-label="Long-press for card info"><option value="on">On</option><option value="off">Off</option></select></div></div><div class="setrow"><div class="grow"><b>Text size</b><span class="sub" style="font-size:.84em">Bigger text on the menu screens (Home, Decks, Library, Settings).</span></div><div class="ctl"><select id="set-ts" class="in" aria-label="Text size"><option value="small">Small</option><option value="normal">Medium</option><option value="large">Large</option><option value="larger">Extra large</option></select></div></div><div class="setrow"><div class="grow"><b>Colour-blind markers</b><span class="sub" style="font-size:.84em">Adds a shape to each card colour so colours are never the only signal.</span></div><div class="ctl"><select id="set-cb" class="in" aria-label="Colour-blind markers"><option value="off">Off</option><option value="on">On</option></select></div></div><div class="setrow"><div class="grow"><b>High contrast edges</b><span class="sub" style="font-size:.84em">Thicker card borders and focus rings.</span></div><div class="ctl"><select id="set-hc" class="in" aria-label="High contrast edges"><option value="off">Off</option><option value="on">On</option></select></div></div><div class="setrow"><div class="grow"><b>Keyboard shortcuts</b><span class="sub" style="font-size:.84em">Also opens with the ? key.</span></div><div class="ctl"><button class="btn sm" data-a="shortcuts">Show list</button></div></div></section>
         <section class="set-card" id="set-s-data" aria-label="Cards And Saved Data" hidden><div class="setrow"><div class="grow"><b>Your card images</b><span class="sub" style="font-size:.84em"><span id="set-imgs">Pictures you add in the Library. They stay on this device.</span></span></div><div class="ctl"><button class="btn sm" data-a="go-lib">Open Library</button></div></div><div class="setrow"><div class="grow"><b>Download all card pictures</b><span class="sub" style="font-size:.84em" id="set-dl-st" role="status">Saves every card's picture on this device so the art also works offline. Needs the picture server and some storage space (several hundred MB); you can stop and continue later.</span><progress id="set-dl-bar" value="0" max="1" hidden style="width:100%;height:8px;margin-top:6px"></progress></div><div class="ctl"><button class="btn sm" id="set-dl" data-a="set-dlimgs">Download</button></div></div><div class="setrow"><div class="grow"><b>Reset settings</b><span class="sub" style="font-size:.84em">Decks, imported cards, images and settings stay in this browser only. Reset puts speed, sound, CPU deck and CPU style back to the defaults.</span></div><div class="ctl"><button class="btn sm dng" data-a="set-reset">Reset</button></div></div></section>
@@ -3105,9 +3110,10 @@ applyTheme();
      core {side, kind, from, to}  v0.126.0 (U14d3): one core ('core' | 'soul') moved; from / to = a card uid or a zone ('reserve', 'void', 'trash'; v0.138.0 Core and Refresh Steps; nth = stagger index); sent just before the board is redrawn so a host can fly it; display only
      draw {side}            v0.138.0: the Draw Step of `side` is about to add a card (a host may fly one from the deck); display only
      burst {side, id}       v0.126.0 (U14d3): the set Burst of `side` is flipped to resolve; display only
+     played {side, id}      2026-11-08: a card of `side` was played (summoned); display only (the centre preview queue), hosts may ignore it
      acted {seat, ok}       v0.84.0: the seat's intent (answer to an action decision) was applied (ok) or refused
    --------------------------------------------------------------------- */
-const VIEW_TYPES = ['board', 'decks', 'screen', 'reset', 'matchEnd', 'acted', 'effect', 'core', 'draw', 'burst'];
+const VIEW_TYPES = ['board', 'decks', 'screen', 'reset', 'matchEnd', 'acted', 'effect', 'core', 'draw', 'burst', 'played'];
 /** @typedef {{ type: string, id?: string, winner?: string }} ViewRecord */
 /** @typedef {{ name: string, view: (ev: ViewRecord) => void, log: (text: string) => void, decide: (p: any, d: any) => Promise<any> }} Host */
 /** @type {Host} */
@@ -10897,7 +10903,21 @@ async function askBlock(att, D, blockers, must, bound) {
   return must ? blockers[0] : null;
 }
 /** Which cores pay a cost the Reserve cannot cover: the host lets the player choose (web: the payment dialog). */
-function askPayment(card, c, L) { return decide('player', { kind: 'payment', card: card.id, cost: c, L: L || 0 }); }
+/** Ask the player when the Reserve cannot cover the cost, or (setting `payPick`) whenever there is a choice of cores. */
+function wantPayChoice(p, c, L) { return c > 0 && !p.cpu && (reserveTotal(p) < c + (L || 0) || (!!G.payPick && (p.reserve.soul || fieldList(p).some(f => freeCores(f) > 0)))); }
+/** A plan from the host must pay exactly `c` cores that exist; anything else (a bad replay or client) falls back to the automatic plan. */
+function validPayPlan(p, c, plan) {
+  if (!plan || typeof plan !== 'object' || !plan.by) return false;
+  const by = Object.entries(plan.by); let n = (plan.reserve | 0) + (plan.rsoul ? 1 : 0) + (plan.fsoul ? 1 : 0);
+  if ((plan.reserve | 0) < 0 || (plan.reserve | 0) > p.reserve.n || (plan.rsoul && !p.reserve.soul)) return false;
+  for (const [u, k] of by) { const f = fieldList(p).find(x => x.uid === Number(u)); if (!f || !(k > 0) || k > freeCores(f)) return false; n += k; }
+  if (plan.fsoul && !fieldList(p).some(f => f.uid === plan.fsoul && f.soul)) return false;
+  return n === c;
+}
+async function askPayment(card, c, L) {
+  const plan = await decide('player', { kind: 'payment', card: card.id, cost: c, L: L || 0 });
+  return plan && !validPayPlan(G.p.player, c, plan) ? cpuPaymentPlan(G.p.player, c, L || 0) : plan;
+}
 const uniqById = L => { const seen = new Set(); return L.filter(x => (seen.has(x.id) ? false : (seen.add(x.id), true))); };
 /* target + payment for a human Magic cast; returns { inst, target, plan } or null when cancelled */
 async function prepareHumanMagic(p, inst, ctx, free) {
@@ -10921,7 +10941,7 @@ async function prepareHumanMagic(p, inst, ctx, free) {
       soulMagic = v === 'soul';
     }
   }
-  if (!soulMagic && c > 0 && reserveTotal(p) < c) { plan = await askPayment(card, c, 0); if (!plan) return null; }
+  if (!soulMagic && wantPayChoice(p, c, 0)) { plan = await askPayment(card, c, 0); if (!plan) return null; }
   return { inst, target, plan, ctx, soulMagic, free };
 }
 async function humanFlashChoice(p, attKey, att, blk) {
@@ -11020,8 +11040,8 @@ async function intentSummon(p, inst) {
   if (!canPlayCard(p, inst)) { log(`Not enough cores for ${card.name}.`); boardView(); return false; }
   const c = effCost(p, card), L = minCores(card);
   let plan = null;
-  const hs = !!card.highSpeed && reserveTotal(p) >= c + L;   // paid from the Reserve only = a High Speed summon (official Q&A)
-  if (c > 0 && reserveTotal(p) < c + L) { plan = await askPayment(card, c, L); if (!plan) return false; }
+  let hs = !!card.highSpeed && reserveTotal(p) >= c + L;   // paid from the Reserve only = a High Speed summon (official Q&A)
+  if (wantPayChoice(p, c, L)) { plan = await askPayment(card, c, L); if (!plan) return false; if (plan.fsoul || Object.keys(plan.by).length) hs = false; }
   if (!seatCan(p.key) || !p.hand.includes(inst)) return false;
   summon(p, inst, plan); inst.viaHS = hs; await tributePay(p, inst); boardView();
   await fireFx(p, 'SUMMONED', inst);
@@ -11725,7 +11745,7 @@ function handUp(p, k) { if (G && !G.over && k !== 0 && G.evQ) G.evQ.push({ type:
 function summon(p, inst, plan, opts) {
   const card = CARDS[inst.id]; let c = opts && opts.costN != null ? opts.costN : effCost(p, card);
   if (opts && opts.viaShaman && card.shamanReduction) c = Math.max(0, card.cost - Object.values(card.reduction || {}).reduce((a, b) => a + b, 0)) + summonTaxOf(p, card);      // v201 "When summoning this card via Shamanism, fulfill all its reduction symbols"
-  legacyPay(p, inst);
+  legacyPay(p, inst); io.view({ type: 'played', side: p.key, id: inst.id });
   removeFrom(p.hand, inst); removeFrom(p.soulState, inst); removeFrom(p.removed, inst); removeFrom(p.trash, inst); inst.inSoulState = false; inst.mirage = false;   // v0.50: Accel Spirits are summoned from the Removed Zone; v0.183 Immortality from the Trash
   const soulPaid = payCost(p, c, plan);
   inst.viaFC = false; inst.viaHS = false; inst.viaFx = false; inst.soulPaid = soulPaid; inst.soulLost = false; inst.cores = 0; inst.soul = false; inst.exhausted = false; inst.heavy = false; inst.noAB = false; inst.summonedTurn = G.turnNo; inst.bpMod = 0;
@@ -12568,16 +12588,30 @@ function modalBtns() {
   if (MODAL.stage === 0) return [{ label: '⚡ Use Flash', cls: 'primary', value: '__flash1' }, { label: 'Pass', cls: 'cancel', value: null }];
   return (c.buttons || []).filter(b => b.value !== null).concat([{ label: 'Cancel', cls: 'cancel', value: '__flash0' }]);
 }
+/* 2026-11-08 Stage 2d: one original SVG icon set for dialog titles and buttons, replacing the system emoji (they differed per device and clashed with the theme).
+   Display only: the engine still sends its plain strings; modalKind() keeps reading the raw title. Unknown symbols stay as text. */
+const IC_D = {
+  '✨': 'M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z', '⚡': 'M13 2L4 14h7l-1 8 9-12h-7z', '🛡': 'M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z',
+  '🧊': 'M12 2l9 5v10l-9 5-9-5V7zM12 12l9-5M12 12v10M12 12L3 7', '💥': 'M12 1l2.5 6.5L21 5l-3 6.5L23 14l-6.5 1L15 22l-3-5.5L9 22l-1.5-7L1 14l5-2.5L3 5l6.5 2.5z',
+  '🪙': 'M12 3a9 9 0 100 18 9 9 0 000-18zM12 8a4 4 0 100 8 4 4 0 000-8z', '📜': 'M6 3h12v15a3 3 0 01-3 3H6zM6 3a3 3 0 00-3 3v1h3M9 8h6M9 12h6M9 16h4',
+  '🎴': 'M5 4h10a1 1 0 011 1v15a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1zM18 7l2 .5-3 13', '🔎': 'M10 3a7 7 0 100 14 7 7 0 000-14zM15 15l6 6',
+  '✖': 'M5 5l14 14M19 5L5 19', '🗡': 'M14 3l7-1-1 7-9 9-3-3zM5 16l3 3M3 21l3-3', 'ℹ': 'M12 3a9 9 0 100 18 9 9 0 000-18zM12 11v6M12 7.5v.5',
+  '💎': 'M6 3h12l4 6-10 13L2 9zM2 9h20M9 3l-2 6 5 13 5-13-2-6', '📤': 'M12 15V3M7 8l5-5 5 5M4 15v5h16v-5', '➡': 'M4 12h16M14 6l6 6-6 6', '↩': 'M9 5L4 10l5 5M4 10h10a6 6 0 010 12h-3',
+  '🔄': 'M20 8a8 8 0 00-14-2M4 4v4h4M4 16a8 8 0 0014 2M20 20v-4h-4', '⚔': 'M4 4l16 16M20 4L4 20', '🌀': 'M12 12m-1 0a1 1 0 102 0 1 1 0 10-2 0M12 8a4 4 0 11-4 4 7 7 0 117 7',
+  '▶': 'M7 4l13 8-13 8z', '◀': 'M17 4L4 12l13 8z', '⏮': 'M6 4v16M20 4L8 12l12 8z', '⏭': 'M18 4v16M4 4l12 8L4 20z', '💾': 'M4 4h13l3 3v13H4zM8 4v6h8V4M8 20v-6h8v6'
+};
+const IC_RE = new RegExp('(' + Object.keys(IC_D).join('|') + ')️?', 'g');
+const iconize = t => esc(t).replace(IC_RE, (m, k) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC_D[k]}"/></svg>`);
 function paintModal() {
   const c = MODAL.cfg, kind = modalKind(c), btns = modalBtns(), vis = btns.filter(b => !b.hidden);
   const yes = kind !== 'RESULT' && kind !== 'MATCH SETUP' && vis.length >= 2 && vis.filter(b => /\bprimary\b/.test(b.cls || '')).length === 1 && vis.every(b => /\b(primary|cancel)\b/.test(b.cls || ''));
-  $('modal-card-title').textContent = c.title || '';
+  $('modal-card-title').innerHTML = iconize(c.title || '');
   $('modal-card-desc').innerHTML = c.flash && MODAL.stage === 0 ? c.flash + '<br>Do you want to use Flash Timing?' : c.html || '';
   $('modal-actions').classList.toggle('vlist', !!c.flash && MODAL.stage === 1);
   const mb = dq('#action-modal .modal-box');
   if (mb) { mb.classList.toggle('wide', !!c.wide); mb.dataset.kind = kind; mb.classList.toggle('lose', kind === 'RESULT' && /DEFEAT/.test(c.title)); }
   $('modal-actions').innerHTML = btns.map((b, i) => b.hidden ? '' :
-    `<button class="modal-btn ${b.cls || ''}${yes && /\bprimary\b/.test(b.cls || '') ? ' yes' : ''}" ${b.dis ? 'disabled' : ''} data-mi="${i}">${esc(titleCase(b.label))}</button>`).join('')
+    `<button class="modal-btn ${b.cls || ''}${yes && /\bprimary\b/.test(b.cls || '') ? ' yes' : ''}" ${b.dis ? 'disabled' : ''} data-mi="${i}">${iconize(titleCase(b.label))}</button>`).join('')
     + (c.peek && G ? '<button class="modal-btn blue" data-peek="1">🔍 View Field</button>' : '');
 }
 /* a message of the page itself (log, glossary, import notes): a plain modal, not an engine decision, so it is not part of the port record */
@@ -13505,7 +13539,7 @@ function switchView(id) {
   if (id === 'view-card') renderCardPage();
   if (id === 'view-recipe') renderRecipe();
 }
-function renderSettings() { $('set-hist').innerHTML = histHTML(); $('set-cpu').innerHTML = CPU_PROFILE_NAMES.map(n => `<option value="${n}">${cap(n)}</option>`).join(''); $('set-cpu').value = cpuProfileName(null); $('set-speed').value = SETTINGS.speed; $('set-sound').value = SETTINGS.sound ? 'on' : 'off'; $('set-anim').value = SETTINGS.anim || 'auto'; $('set-effpop').value = SETTINGS.effPop === 'off' ? 'off' : 'on'; $('set-handsort').value = SETTINGS.handSort || 'off'; $('set-lp').value = SETTINGS.longpress === 'off' ? 'off' : 'on'; $('set-cb').value = SETTINGS.cbShapes ? 'on' : 'off'; $('set-hc').value = SETTINGS.hiContrast ? 'on' : 'off'; $('set-ts').value = SETTINGS.textSize || 'normal';
+function renderSettings() { $('set-hist').innerHTML = histHTML(); $('set-cpu').innerHTML = CPU_PROFILE_NAMES.map(n => `<option value="${n}">${cap(n)}</option>`).join(''); $('set-cpu').value = cpuProfileName(null); $('set-speed').value = SETTINGS.speed; $('set-sound').value = SETTINGS.sound ? 'on' : 'off'; $('set-anim').value = SETTINGS.anim || 'auto'; $('set-paypick').value = SETTINGS.payPick ? 'on' : 'off'; $('set-effpop').value = SETTINGS.effPop === 'off' ? 'off' : 'on'; $('set-handsort').value = SETTINGS.handSort || 'off'; $('set-lp').value = SETTINGS.longpress === 'off' ? 'off' : 'on'; $('set-cb').value = SETTINGS.cbShapes ? 'on' : 'off'; $('set-hc').value = SETTINGS.hiContrast ? 'on' : 'off'; $('set-ts').value = SETTINGS.textSize || 'normal';
   renderSetPage(); $('set-back').hidden = !G || !!G.over; }   // v0.122.0 U14b: Options from a running match shows BACK TO MATCH; v0.68.0 U4: colour grid, Dark/Light, playmat and CPU colour rows (13d-pages.js)
 function renderLobby() {
   renderHome();
@@ -14346,7 +14380,8 @@ function webView(ev) {
     case 'screen': switchView(ev.id); break;
     case 'reset': actFlush(); clearPick(); closeModal(null); break;
     case 'matchEnd': actFlush(); if (!SIM) { recordMatch(ev.winner); showGameOver(); } break;
-    case 'effect': effectPanel(ev); if (ev.magic) magicReveal(ev); break;
+    case 'effect': effectPanel(ev); if (ev.magic) playedReveal(ev, 'MAGIC'); break;
+    case 'played': playedReveal(ev, 'SUMMON'); break;
     case 'core': coreFly(ev); break;
     case 'draw': drawFly(ev); break;
     case 'burst': burstFlip(ev); break;
@@ -15369,10 +15404,10 @@ function effectPanel(ev) {
   /** @type {HTMLElement} */ let st = $('ae-eff-stack'); if (!st) { st = document.createElement('div'); st.id = 'ae-eff-stack'; st.setAttribute('role', 'status'); st.setAttribute('aria-live', 'polite'); L.appendChild(st); }
   const text = String(ev.text || '').slice(0, 200), trg = (typeof FX_TRIGGER_TEXT !== 'undefined' && FX_TRIGGER_TEXT[ev.trg]) || '';
   const dup = /** @type {HTMLElement[]} */ ([...st.children]).find(e => e.dataset.k === ev.id + '|' + text);        // the same effect again within 5 s refreshes its timer instead of stacking
-  if (dup) { clearTimeout(+dup.dataset.t); dup.dataset.t = String(setTimeout(() => dup.remove(), EFF_MS)); return; }
+  if (dup) { clearTimeout(+dup.dataset.t); dup.dataset.t = String(setTimeout(() => dup.remove(), EFF_MS)); const bar = /** @type {HTMLElement} */ (dup.querySelector('.ae-eff-bar')); if (bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; } return; }
   const max = isPC() ? 4 : 2; while (st.children.length >= max) st.firstElementChild.remove();
   const d = document.createElement('div'); d.className = 'ae-eff' + (ev.side === 'opponent' ? ' cpu' : ''); d.dataset.k = ev.id + '|' + text;
-  d.innerHTML = `<span class="ae-eff-h">${ev.side === 'opponent' ? 'CPU' : 'YOU'} · EFFECT${trg ? ' · ' + esc(trg) : ''}</span><b>${esc(c.name)}</b><span class="ae-eff-t">${esc(text)}</span><button class="ae-eff-x" type="button" aria-label="Close this effect pop-up">✕</button>`;
+  d.innerHTML = `<span class="ae-eff-h">${ev.side === 'opponent' ? 'CPU' : 'YOU'} · EFFECT${trg ? ' · ' + esc(trg) : ''}</span><b>${esc(c.name)}</b><span class="ae-eff-t">${esc(text)}</span><button class="ae-eff-x" type="button" aria-label="Close this effect pop-up">✕</button><i class="ae-eff-bar" aria-hidden="true"></i>`;
   d.querySelector('button').addEventListener('click', e => { e.stopPropagation(); clearTimeout(+d.dataset.t); d.remove(); });
   d.title = 'Tap to read the full card'; d.tabIndex = 0; d.setAttribute('role', 'button');      // owner 2026-10-30: a tap opens the full card (all its effects)
   const full = () => { clearTimeout(+d.dataset.t); d.remove(); openZoom(ev.id); };
@@ -15380,14 +15415,20 @@ function effectPanel(ev) {
   d.dataset.t = String(setTimeout(() => d.remove(), EFF_MS));
   st.appendChild(d);
 }
-/* v0.216.0 (owner, like Aegis): a Magic card played by you or the CPU (Main or Flash) appears large in the middle of the screen for about 1.6 s, then fades out;
-   it never blocks a tap, Off and sims show nothing, Reduced shows it without the zoom. */
-function magicReveal(ev) {
-  if (SIM || animMode() === 'off') return;
-  const L = $('ae-fx'), c = CARDS[ev.id]; if (!L || !c) return;
-  const d = document.createElement('div'); d.className = 'ae-magic' + (ev.side === 'opponent' ? ' cpu' : '') + (animMode() === 'full' ? '' : ' calm');
-  d.innerHTML = `<div class="ae-magic-card">${cardFaceHTML(c, true)}</div><div class="ae-magic-h">${ev.side === 'opponent' ? 'CPU' : 'YOU'} · MAGIC · ${esc(c.name)}</div>`;
-  L.appendChild(d); setTimeout(() => d.remove(), 1700 * spdF());
+/* v0.216.0 (owner, like Aegis); 2026-11-08: every played card (Spirit, Nexus, Magic; yours or the CPU's) appears large in the middle of the screen for 2 s, one after the other
+   (a queue of at most 4, the oldest waiting one is dropped), then fades out; it never blocks a tap, Off and sims show nothing, Reduced shows it without the zoom. */
+const PLAYED_MS = 2000; let PLAYED_Q = [], PLAYED_ON = false;
+function playedReveal(ev, kind) {
+  if (SIM || animMode() === 'off' || !CARDS[ev.id]) return;
+  if (PLAYED_Q.length >= 4) PLAYED_Q.shift();
+  PLAYED_Q.push({ ev, kind }); if (!PLAYED_ON) playedNext();
+}
+function playedNext() {
+  const it = PLAYED_Q.shift(), L = $('ae-fx'); if (!it || !L) { PLAYED_ON = false; return; }
+  PLAYED_ON = true; const c = CARDS[it.ev.id];
+  const d = document.createElement('div'); d.className = 'ae-magic' + (it.ev.side === 'opponent' ? ' cpu' : '') + (animMode() === 'full' ? '' : ' calm'); d.dataset.kind = it.kind;
+  d.innerHTML = `<div class="ae-magic-card">${cardFaceHTML(c, true)}</div><div class="ae-magic-h">${it.ev.side === 'opponent' ? 'CPU' : 'YOU'} · ${it.kind} · ${esc(c.name)}</div>`;
+  L.appendChild(d); setTimeout(() => { d.remove(); playedNext(); }, PLAYED_MS);
 }
 function emotePop() {
   /** @type {HTMLElement} */ let p = $('emote-pop');
@@ -15980,6 +16021,7 @@ document.addEventListener('change', async e => {
   else if (t.id === 'set-color') { setTheme('color', t.value); navTools(); if (G) render(); }
   else if (t.id === 'set-mode') { setTheme('mode', t.value); navTools(); if (G) render(); }
   else if (t.id === 'set-handsort') { if (t.value === 'off') delete SETTINGS.handSort; else SETTINGS.handSort = t.value; saveSettings(); }
+  else if (t.id === 'set-paypick') { if (t.value === 'on') SETTINGS.payPick = true; else delete SETTINGS.payPick; saveSettings(); }
   else if (t.id === 'set-effpop') { if (t.value === 'off') SETTINGS.effPop = 'off'; else delete SETTINGS.effPop; saveSettings(); }
   else if (t.id === 'set-anim') { if (['full', 'reduced', 'off'].includes(t.value)) SETTINGS.anim = t.value; else delete SETTINGS.anim; saveSettings(); }
   else if (t.id === 'set-ts') { if (TEXT_SIZES.includes(t.value) && t.value !== 'normal') SETTINGS.textSize = t.value; else delete SETTINGS.textSize; saveSettings(); applyTextSize(); }
@@ -16056,6 +16098,7 @@ async function startNewGame(opts) {
   const my = SESSION;
   const deckB = opts.deckB || (SIM ? (SIM_DECK_B || PRESET_DECK) : cpuDeckFor(FORMAT));
   G = newGame(deckA, deckB, FORMAT); G.lvl = lvl;
+  G.payPick = !SIM && !opts.watch && (opts.payPick != null ? !!opts.payPick : !!SETTINGS.payPick);   // 2026-11-08: the player chooses which cores pay (the setting); recorded so a replay asks the same questions
   const prof = CPU_PROFILES[opts.prof] ? opts.prof : (!SIM && opts.prof !== null && SETTINGS.cpuRandom ? CPU_PROFILE_NAMES[seed % CPU_PROFILE_NAMES.length] : null);   // v0.137.0: CPU Style "Random" = one fixed style per match, from the seed
   if (prof) G.p.opponent.cpuProfile = prof;
   const keyA = opts.keyA != null ? keyOfDeck(deckA, opts.keyA) : (!SIM && !opts.deckA ? keyOfDeck(PLAYER_DECK, SLOTS[ACTIVE_SLOT].key) : null);
@@ -16063,7 +16106,7 @@ async function startNewGame(opts) {
   G.p.player.keySpirit = keyA || null; G.p.opponent.keySpirit = keyB || null;
   const W = !SIM && !!opts.watch;   // U3 "Watch CPU vs CPU": the CPU plays your deck too, at the chosen speed, no history entry
   if (W) { G.watch = true; G.p.player.cpu = true; G.p.player.name = 'Your deck'; }
-  G.rec = { v: 1, build: VERSION, seed, format: FORMAT, sim: SIM, deckA: Object.assign({}, deckA), deckB: Object.assign({}, deckB), inputs: [], lvl, first: firstOpt, prof, keyA: keyA || null, keyB: keyB || null, keyW: KEY_WEIGHT };
+  G.rec = { v: 1, build: VERSION, seed, format: FORMAT, sim: SIM, deckA: Object.assign({}, deckA), deckB: Object.assign({}, deckB), inputs: [], lvl, payPick: G.payPick, first: firstOpt, prof, keyA: keyA || null, keyB: keyB || null, keyW: KEY_WEIGHT };
   G.prec = newPortRecord(seed, deckA, deckB, W, keyA || null, keyB || null);         // v0.85.0 (F4 = M4): the host-independent input record, 15b-replay.js
   if (!SIM && !W && !opts.noHistory) G.meta = { fmt: FORMAT, you: opts.deckA ? 'Replay' : SLOTS[ACTIVE_SLOT].name, cpu: opts.deckB ? 'Replay' : CPU_DECK_NAME, done: false };
   io.view({ type: 'screen', id: 'view-playmat' });
@@ -16073,12 +16116,12 @@ async function startNewGame(opts) {
     if (SIM || W) { first = rng() < 0.5 ? 'player' : 'opponent'; if (W) log('Watching: the CPU plays both sides.'); log(`${G.p[first].name} goes first.`); }
     else if (firstOpt !== 'coin') { first = firstOpt === 'me' ? 'player' : 'opponent'; log(first === 'player' ? 'You go first (set in the match setup).' : 'The CPU goes first (set in the match setup).'); }
     else {
-      const call = await ask({ title: '🪙 Coin Toss', html: '<div class="coin-wrap"><div class="coin-d">?</div></div>Pick a side. The winner chooses who goes first.', buttons: [{ label: 'HEADS', cls: 'primary', value: 'h' }, { label: 'TAILS', cls: 'primary', value: 't' }] });
+      const call = await ask({ title: '🪙 Coin Toss', html: '<div class="coin-wrap"><div class="coin-d">?</div></div>Pick a side. The winner chooses who goes first.', buttons: [{ label: 'HEAD', cls: 'primary', value: 'h' }, { label: 'TAIL', cls: 'primary', value: 't' }] });
       const heads = rng() < 0.5, won = (call === 'h') === heads;
       if (won) {
-        first = await ask({ title: `Coin: ${heads ? 'HEADS' : 'TAILS'} — you win!`, html: `<div class="coin-wrap"><div class="coin-d">${heads ? 'H' : 'T'}</div></div>Do you want to go first or second?`, buttons: [{ label: 'FIRST', cls: 'primary', value: 'player' }, { label: 'SECOND', cls: 'primary', value: 'opponent' }] });
+        first = await ask({ title: `Coin: ${heads ? 'HEAD' : 'TAIL'} — you win!`, html: `<div class="coin-wrap"><div class="coin-d ${heads ? 'coin-h' : 'coin-t'}" role="img" aria-label="${heads ? 'HEAD' : 'TAIL'}"></div></div>Do you want to go first or second?`, buttons: [{ label: 'FIRST', cls: 'primary', value: 'player' }, { label: 'SECOND', cls: 'primary', value: 'opponent' }] });
         log(first === 'player' ? 'You won the coin toss and go first.' : 'You won the coin toss and go second.');
-      } else { first = 'opponent'; log(`Coin: ${heads ? 'HEADS' : 'TAILS'}. CPU won the toss and goes first.`); }
+      } else { first = 'opponent'; log(`Coin: ${heads ? 'HEAD' : 'TAIL'}. CPU won the toss and goes first.`); }
       io.view({ type: 'board' });
     }
     if (!SIM && !W && G.p.player.hand.some(h => CARDS[h.id].contract)) {
@@ -16119,7 +16162,7 @@ const matchSummary = () => ({ winner: G.winner, turn: G.turnNo, life: [G.p.playe
    --------------------------------------------------------------------- */
 function newPortRecord(seed, deckA, deckB, watch, keyA, keyB) {
   const human = ['player', 'opponent'].filter(k => G.p[k] && !G.p[k].cpu);
-  return { v: 2, build: VERSION, s: SESSION, seed, format: FORMAT, sim: SIM, watch: !!watch, deckA: Object.assign({}, deckA), deckB: Object.assign({}, deckB), human, lvl: G.lvl, first: G.rec.first, prof: G.rec.prof, keyA: keyA || null, keyB: keyB || null, keyW: KEY_WEIGHT,
+  return { v: 2, build: VERSION, s: SESSION, seed, format: FORMAT, sim: SIM, watch: !!watch, deckA: Object.assign({}, deckA), deckB: Object.assign({}, deckB), human, lvl: G.lvl, payPick: !!G.payPick, first: G.rec.first, prof: G.rec.prof, keyA: keyA || null, keyB: keyB || null, keyW: KEY_WEIGHT,
     cpu: SIM ? { profiles: Object.assign({}, CPU_SIM_PROFILES), fuzz: Object.assign({}, FUZZ) } : null, answers: [], wait: null };
 }
 /** A copy of the current match's port record; `cut` when a decision is open now (the match waits for a host). */
@@ -16181,7 +16224,7 @@ async function runPortRecord(rec, opts) {
   /** @type {PortRunResult} */
   let res;
   try {
-    startNewGame({ seed: rec.seed, deckA: rec.deckA, deckB: rec.deckB, noHistory: true, watch: !!rec.watch, keyA: rec.keyA, keyB: rec.keyB, lvl: rec.lvl || 'normal', first: rec.first || 'coin', prof: rec.prof || null }).catch(e => { if (e !== ABORT && errors.length < 3) errors.push(String(e && e.message)); });
+    startNewGame({ seed: rec.seed, deckA: rec.deckA, deckB: rec.deckB, noHistory: true, watch: !!rec.watch, keyA: rec.keyA, keyB: rec.keyB, lvl: rec.lvl || 'normal', payPick: !!rec.payPick, first: rec.first || 'coin', prof: rec.prof || null }).catch(e => { if (e !== ABORT && errors.length < 3) errors.push(String(e && e.message)); });
     while (!(G && G.over) && !stop && !errors.length && Date.now() - t0 < timeoutMs) await new Promise(r => setTimeout(r, 2));
     const over = !!(G && G.over), final = over ? matchSummary() : null, cut = G ? { log: G.hn || 0, hash: (G.hh >>> 0).toString(16) } : null;
     const same = !!(rec.final && final && ['winner', 'turn', 'log', 'hash'].every(k => rec.final[k] === final[k]));
@@ -16328,7 +16371,7 @@ document.addEventListener('click', e => {
       refreshViews(); renderSetPage();
     });
   }
-  else if (a === 'set-reset') { SETTINGS.speed = 'normal'; SETTINGS.sound = false; delete SETTINGS.anim; delete SETTINGS.effPop; delete SETTINGS.handSort; delete SETTINGS.textSize; delete SETTINGS.cbShapes; delete SETTINGS.hiContrast; applyTextSize(); applyAccess(); SETTINGS.cpuDeck = 'std03'; SETTINGS.cpuProfile = 'balanced'; delete SETTINGS.cpuRandom; delete SETTINGS.cpuLevel; delete SETTINGS.firstTurn; delete SETTINGS.hints; saveSettings(); renderSettings(); $('set-msg').textContent = 'Settings reset.'; }
+  else if (a === 'set-reset') { SETTINGS.speed = 'normal'; SETTINGS.sound = false; delete SETTINGS.anim; delete SETTINGS.effPop; delete SETTINGS.payPick; delete SETTINGS.handSort; delete SETTINGS.textSize; delete SETTINGS.cbShapes; delete SETTINGS.hiContrast; applyTextSize(); applyAccess(); SETTINGS.cpuDeck = 'std03'; SETTINGS.cpuProfile = 'balanced'; delete SETTINGS.cpuRandom; delete SETTINGS.cpuLevel; delete SETTINGS.firstTurn; delete SETTINGS.hints; saveSettings(); renderSettings(); $('set-msg').textContent = 'Settings reset.'; }
   else if (a === 'go-lib') switchView('view-library');
   else if (a === 'set-sec') setSection(v);
   else if (a === 'set-mat-clear') matClear();
@@ -16407,7 +16450,7 @@ function gameAct(a, v) {
 }
 
 /* ---- v0.26: replay of an input record, and named test scenarios (ideas from the Aegis study) ---- */
-function replayOf(g) { const r = g.rec; return { v: r.v, build: r.build, seed: r.seed, format: r.format, sim: !!r.sim, deckA: r.deckA, deckB: r.deckB, inputs: r.inputs.slice(), lossy: !!r.lossy, final: r.final || null, keyA: r.keyA || null, keyB: r.keyB || null, lvl: r.lvl || 'normal', first: r.first || 'coin', prof: r.prof || null }; }
+function replayOf(g) { const r = g.rec; return { v: r.v, build: r.build, seed: r.seed, format: r.format, sim: !!r.sim, deckA: r.deckA, deckB: r.deckB, inputs: r.inputs.slice(), lossy: !!r.lossy, final: r.final || null, keyA: r.keyA || null, keyB: r.keyB || null, lvl: r.lvl || 'normal', payPick: !!r.payPick, first: r.first || 'coin', prof: r.prof || null }; }
 function lastReplay() { if (G && G.rec) return replayOf(G); for (let i = HISTORY.length - 1; i >= 0; i--) if (HISTORY[i].replay) return HISTORY[i].replay; return null; }
 /* replays a record: same seed and decks, then every recorded prompt answer / pick / board action in order.
    Resolves {ok, reason, at, total, over, final, same}: "same" compares the final result and the hash of the whole log with the recorded match. */
@@ -16422,7 +16465,7 @@ async function runReplay(rec, opts) {
     const same = !!(rec.final && final && rec.final.winner === final.winner && rec.final.turn === final.turn && rec.final.hash === final.hash && rec.final.log === final.log);
     return { ok, reason: reason || '', at: R.i, total: inputs.length, over: !!(G && G.over), final, same };
   };
-  startNewGame({ seed: rec.seed, deckA: rec.deckA, deckB: rec.deckB, noHistory: true, lvl: rec.lvl || 'normal', first: rec.first || 'coin', prof: rec.prof || null });
+  startNewGame({ seed: rec.seed, deckA: rec.deckA, deckB: rec.deckB, noHistory: true, lvl: rec.lvl || 'normal', payPick: !!rec.payPick, first: rec.first || 'coin', prof: rec.prof || null });
   const t0 = Date.now(); let idle = Date.now();
   const desc = x => (x ? JSON.stringify(x).slice(0, 80) : 'nothing');
   while (Date.now() - t0 < (opts.timeoutMs || 180000)) {

@@ -58,8 +58,21 @@ async function askBlock(att, D, blockers, must, bound) {
   if (D.cpu) return must ? (bound || blockers).slice().sort((x, y) => bpOf(x) - bpOf(y))[0] : null;   // the same fallback the inline CPU had in 08-battle.js
   return must ? blockers[0] : null;
 }
-/** Which cores pay a cost the Reserve cannot cover: the host lets the player choose (web: the payment dialog). */
-function askPayment(card, c, L) { return decide('player', { kind: 'payment', card: card.id, cost: c, L: L || 0 }); }
+/** Ask the player when the Reserve cannot cover the cost, or (setting `payPick`) whenever there is a choice of cores. */
+function wantPayChoice(p, c, L) { return c > 0 && !p.cpu && (reserveTotal(p) < c + (L || 0) || (!!G.payPick && (p.reserve.soul || fieldList(p).some(f => freeCores(f) > 0)))); }
+/** A plan from the host must pay exactly `c` cores that exist; anything else (a bad replay or client) falls back to the automatic plan. */
+function validPayPlan(p, c, plan) {
+  if (!plan || typeof plan !== 'object' || !plan.by) return false;
+  const by = Object.entries(plan.by); let n = (plan.reserve | 0) + (plan.rsoul ? 1 : 0) + (plan.fsoul ? 1 : 0);
+  if ((plan.reserve | 0) < 0 || (plan.reserve | 0) > p.reserve.n || (plan.rsoul && !p.reserve.soul)) return false;
+  for (const [u, k] of by) { const f = fieldList(p).find(x => x.uid === Number(u)); if (!f || !(k > 0) || k > freeCores(f)) return false; n += k; }
+  if (plan.fsoul && !fieldList(p).some(f => f.uid === plan.fsoul && f.soul)) return false;
+  return n === c;
+}
+async function askPayment(card, c, L) {
+  const plan = await decide('player', { kind: 'payment', card: card.id, cost: c, L: L || 0 });
+  return plan && !validPayPlan(G.p.player, c, plan) ? cpuPaymentPlan(G.p.player, c, L || 0) : plan;
+}
 const uniqById = L => { const seen = new Set(); return L.filter(x => (seen.has(x.id) ? false : (seen.add(x.id), true))); };
 /* target + payment for a human Magic cast; returns { inst, target, plan } or null when cancelled */
 async function prepareHumanMagic(p, inst, ctx, free) {
@@ -83,7 +96,7 @@ async function prepareHumanMagic(p, inst, ctx, free) {
       soulMagic = v === 'soul';
     }
   }
-  if (!soulMagic && c > 0 && reserveTotal(p) < c) { plan = await askPayment(card, c, 0); if (!plan) return null; }
+  if (!soulMagic && wantPayChoice(p, c, 0)) { plan = await askPayment(card, c, 0); if (!plan) return null; }
   return { inst, target, plan, ctx, soulMagic, free };
 }
 async function humanFlashChoice(p, attKey, att, blk) {

@@ -96,7 +96,7 @@ def pick(pr, prefix):
 
 def our_cards():
     cards = []
-    for f in sorted(glob.glob(os.path.join(ROOT, 'data/cards/*.json'))):
+    for f in sorted(glob.glob(os.path.join(ROOT, 'data/cards/saga-*.json'))):
         d = json.load(open(f, encoding='utf8'))
         cards += d if isinstance(d, list) else d.get('cards', [])
     return [(c['id'], c['name']) for c in cards if not c.get('token')]

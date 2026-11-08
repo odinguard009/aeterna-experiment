@@ -101,9 +101,8 @@ html:not(.layout-pc) .mk .dgrid .dtile .stack .cf:not(.key){display:none}   /* p
 html:not(.layout-pc) .mk .dgrid .dtile>*:nth-child(5){grid-column:1 / -1}
 html:not(.layout-pc) .mk .dgrid .dtile .row .btn{flex:1 1 0;min-width:0;white-space:nowrap;padding-inline:8px;overflow:visible}
 html:not(.layout-pc) .mk .dgrid .dtile .row b.grow{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#modal-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}                         /* dialog buttons: an even grid, a last odd button spans the row */
+#modal-actions{display:flex;flex-direction:column;align-items:stretch;gap:8px}                         /* 2026-11-08 Stage 2f: dialog buttons stacked vertically, one width, one gap */
 #modal-actions .modal-btn{min-width:0;width:100%;margin:0;white-space:normal;line-height:1.2;padding:8px 10px}
-#modal-actions .modal-btn:last-child:nth-child(odd){grid-column:1 / -1}
 .modal-box,.bug-box,#modal-card-desc{font-weight:600}                                                         /* dialog text was too thin */
 .modal-box .modal-btn,.bug-box button{font-weight:800}
 .bug-box label,.modal-box label{font-weight:700}

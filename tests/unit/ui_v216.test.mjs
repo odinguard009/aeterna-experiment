@@ -8,7 +8,7 @@ async function open() {
   const ctx = await (await getBrowser()).newContext({ viewport: { width: 1366, height: 768 } });
   const page = await ctx.newPage();
   await page.goto(GAME_URL);
-  await page.waitForFunction(() => !!window.BS && typeof rebirthSideOf === 'function' && typeof magicReveal === 'function');
+  await page.waitForFunction(() => !!window.BS && typeof rebirthSideOf === 'function' && typeof playedReveal === 'function');
   return { ctx, page };
 }
 
@@ -24,7 +24,7 @@ test('U216-02 a Magic card reveal appears centred, never blocks taps, and remove
   const { ctx, page } = await open();
   const r = await page.evaluate(async () => {
     const m = Object.values(CARDS).find(c => c.type === 'Magic' && !c.token);
-    SETTINGS.anim = 'full'; magicReveal({ side: 'opponent', id: m.id });
+    SETTINGS.anim = 'full'; playedReveal({ side: 'opponent', id: m.id }, 'MAGIC');
     const e = document.querySelector('.ae-magic'), cs = e && getComputedStyle(e), cpu = !!(e && e.classList.contains('cpu'));
     return { shown: !!e, pe: cs && cs.pointerEvents, cpu };
   });
