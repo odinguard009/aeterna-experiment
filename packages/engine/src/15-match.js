@@ -26,7 +26,7 @@ async function startNewGame(opts) {
   G.payPick = !SIM && !opts.watch && (opts.payPick != null ? !!opts.payPick : !!SETTINGS.payPick);   // 2026-11-08: the player chooses which cores pay (the setting); recorded so a replay asks the same questions
   const prof = CPU_PROFILES[opts.prof] ? opts.prof : (!SIM && opts.prof !== null && SETTINGS.cpuRandom ? CPU_PROFILE_NAMES[seed % CPU_PROFILE_NAMES.length] : null);   // v0.137.0: CPU Style "Random" = one fixed style per match, from the seed
   if (prof) G.p.opponent.cpuProfile = prof;
-  // Key Spirit (Aeterna house rule, v0.103.0): a recorded key wins (replay/port); else the deck's marked key — the CPU seat's key is already resolved by cpuDeckFor/setSimDeckB
+  // Key Card (Aeterna house rule, v0.103.0): a recorded key wins (replay/port); else the deck's marked key — the CPU seat's key is already resolved by cpuDeckFor/setSimDeckB
   const keyA = opts.keyA != null ? keyOfDeck(deckA, opts.keyA) : (!SIM && !opts.deckA ? keyOfDeck(PLAYER_DECK, SLOTS[ACTIVE_SLOT].key) : null);
   const keyB = opts.keyB != null ? keyOfDeck(deckB, opts.keyB) : keyOfDeck(deckB, SIM ? SIM_DECK_B_KEY : CPU_KEY);
   G.p.player.keySpirit = keyA || null; G.p.opponent.keySpirit = keyB || null;
@@ -42,7 +42,7 @@ async function startNewGame(opts) {
     if (SIM || W) { first = rng() < 0.5 ? 'player' : 'opponent'; if (W) log('Watching: the CPU plays both sides.'); log(`${G.p[first].name} goes first.`); }
     else if (firstOpt !== 'coin') { first = firstOpt === 'me' ? 'player' : 'opponent'; log(first === 'player' ? 'You go first (set in the match setup).' : 'The CPU goes first (set in the match setup).'); }
     else {
-      const call = await ask({ title: '🪙 Coin Toss', html: '<div class="coin-wrap"><div class="coin-d">?</div></div>Pick a side. The winner chooses who goes first.', buttons: [{ label: 'HEAD', cls: 'primary', value: 'h' }, { label: 'TAIL', cls: 'primary', value: 't' }] });
+      const call = await ask({ title: '🪙 Coin Toss', html: '<div class="coin-wrap"><div class="coin-d coin-q" role="img" aria-label="Coin: red HEAD with a dragon head, blue TAIL with a dragon tail">?</div></div>Pick a side: HEAD (red, dragon head) or TAIL (blue, dragon tail). The winner chooses who goes first.', buttons: [{ label: 'HEAD', cls: 'primary', value: 'h' }, { label: 'TAIL', cls: 'primary', value: 't' }] });
       const heads = rng() < 0.5, won = (call === 'h') === heads;
       if (won) {
         first = await ask({ title: `Coin: ${heads ? 'HEAD' : 'TAIL'} — you win!`, html: `<div class="coin-wrap"><div class="coin-d ${heads ? 'coin-h' : 'coin-t'}" role="img" aria-label="${heads ? 'HEAD' : 'TAIL'}"></div></div>Do you want to go first or second?`, buttons: [{ label: 'FIRST', cls: 'primary', value: 'player' }, { label: 'SECOND', cls: 'primary', value: 'opponent' }] });

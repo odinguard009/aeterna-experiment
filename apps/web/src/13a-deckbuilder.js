@@ -232,17 +232,19 @@ function dbTab(v) {
   if (DB_TAB === 'look') renderDbLook();
 }
 function renderDbLook() {
-  const L = deckLook(ACTIVE_SLOT), tint = SLEEVE_TINTS[L.sleeve] || '#aab3c2', sp = Object.keys(PLAYER_DECK).filter(id => CARDS[id] && PLAYER_DECK[id] && CARDS[id].type === 'Spirit' && !CARDS[id].contract).slice(0, 6), cov = SLOTS[ACTIVE_SLOT].cover;
+  const L = deckLook(ACTIVE_SLOT), tint = SLEEVE_TINTS[L.sleeve] || '#aab3c2', sp = Object.keys(PLAYER_DECK).filter(id => CARDS[id] && PLAYER_DECK[id] && CARDS[id].type === 'Spirit' && !CARDS[id].contract)
+    .sort((a, b) => (CARDS[b].cost || 0) - (CARDS[a].cost || 0) || DB_COLL.compare(CARDS[a].name, CARDS[b].name)), cov = SLOTS[ACTIVE_SLOT].cover;   // 2026-11-08 owner: every Spirit, highest cost first
+  const coverTop = dkCover(PLAYER_DECK, SLOTS[ACTIVE_SLOT].key || null, cov);   // the playmat preview shows the same cards as the My decks cover
   const grid = (k, list, sw) => `<div class="dgrp"><span>${k === 'soul' ? 'Soul Core' : 'Core'}</span></div><div class="db-lkg">${Object.keys(list).map(n =>
     `<button class="db-lkb" data-a="db-look" data-v="${k}:${n}" aria-pressed="${L[k] === n}" title="${cap(n)}">${sw(n)}<span>${cap(n)}</span></button>`).join('')}</div>`;
-  const img = SLEEVE_IMG[ACTIVE_SLOT];
+  const img = sleeveSrc(ACTIVE_SLOT);
   $('db-look').innerHTML = `<div class="dgrp"><span>Sleeve</span><b>${cap(L.sleeve)}</b></div><div class="row" style="gap:12px;flex-wrap:wrap"><div style="width:74px"><div class="cf back${img ? ' up' : ''}" style="--sl:${tint};${img ? `--sleeveimg:url('${img}')` : ''}"></div></div>
     <div class="row" style="gap:8px;flex-wrap:wrap;flex:1">${Object.keys(SLEEVE_TINTS).map(n => `<button class="pip${L.sleeve === n ? ' on' : ''}" style="--c:${SLEEVE_TINTS[n]}" data-a="db-look" data-v="sleeve:${n}" aria-pressed="${L.sleeve === n}" aria-label="Sleeve ${cap(n)}" title="${cap(n)}"><i></i></button>`).join('')}
-    <label class="btn sm ae-upl"><span>Upload</span><input id="db-sl-up" type="file" accept="image/*" aria-label="Upload a sleeve picture"></label>${img ? '<button class="btn sm" data-a="db-sl-clear">Remove</button>' : ''}</div></div>`
+    <label class="btn sm ae-upl"><span>Upload</span><input id="db-sl-up" type="file" accept="image/*" aria-label="Upload a sleeve picture"></label>${SLEEVE_IMG[ACTIVE_SLOT] ? '<button class="btn sm" data-a="db-sl-clear">Remove</button>' : img ? '<span class="sub">Default: card back</span>' : ''}</div></div>`
     + `<div class="dgrp"><span>Deck cover</span><b>shown in My decks</b></div>` + (sp.length ? `<div class="row" style="gap:8px;overflow:auto;padding:4px 2px 10px">${sp.map(id => `<button style="border:0;background:none;padding:0;width:58px;flex:none;${cov === id ? 'outline:3px solid var(--yes);outline-offset:2px;border-radius:7px' : ''}" data-a="db-cover" data-v="${id}" aria-pressed="${cov === id}" aria-label="Cover: ${esc(CARDS[id].name)}">${cardFaceHTML(CARDS[id], false)}</button>`).join('')}</div>` : '<div class="sub">Add a Spirit to pick a cover.</div>')
     + grid('core', CORE_LOOKS, n => `<i class="g-core" style="${coreVars('core', n)}" aria-hidden="true"></i>`)
     + grid('soul', CORE_LOOKS, n => `<i class="g-soul" style="${coreVars('soul', n)}" aria-hidden="true"></i>`)
-    + `<div class="dgrp"><span>Preview on the playmat</span></div><div class="card flat" style="padding:12px;display:flex;gap:10px;align-items:flex-end;background:linear-gradient(180deg,var(--bg1),var(--bg2))"><div style="width:56px"><div class="cf back${img ? ' up' : ''}" style="--sl:${tint};${img ? `--sleeveimg:url('${img}')` : ''}"></div></div>${sp.slice(0, 3).map(id => `<div style="width:56px">${cardFaceHTML(CARDS[id], false)}</div>`).join('')}</div>`;
+    + `<div class="dgrp"><span>Preview on the playmat</span></div><div class="card flat" style="padding:12px;display:flex;gap:10px;align-items:flex-end;background:linear-gradient(180deg,var(--bg1),var(--bg2))"><div style="width:56px"><div class="cf back${img ? ' up' : ''}" style="--sl:${tint};${img ? `--sleeveimg:url('${img}')` : ''}"></div></div>${coverTop.map(id => `<div style="width:56px">${cardFaceHTML(CARDS[id], false)}</div>`).join('')}</div>`;
 }
 function dbCover(id) { const sl = SLOTS[ACTIVE_SLOT]; if (sl.cover === id) delete sl.cover; else if (PLAYER_DECK[id]) sl.cover = id; saveDeck(); renderDbLook(); }
 const SLEEVE_BLOB = {};
@@ -361,8 +363,8 @@ document.addEventListener('mouseover', e => {
 });
 document.addEventListener('scroll', dbPeekHide, true);
 function dbTap(id) { if (Date.now() - DB_LP_AT < 800) return; if (!dbChange(id, 1)) showCardDetail(id, 'deck'); }   // illegal or at max: the detail says why
-function dbKey(id) {                // the deck's Key Spirit mark: one Spirit per deck; unmark by pressing again (v0.103.0)
-  if (!CARDS[id] || CARDS[id].type !== 'Spirit') return;
+function dbKey(id) {                // the deck's Key Card mark: one card of any type per deck (owner 2026-11-08; Spirit only before); unmark by pressing again
+  if (!CARDS[id] || CARDS[id].token) return;
   if (SLOTS[ACTIVE_SLOT].key === id) delete SLOTS[ACTIVE_SLOT].key;
   else SLOTS[ACTIVE_SLOT].key = PLAYER_DECK[id] > 0 ? id : undefined;
   saveDeck(); renderDeckBuilder();
@@ -391,7 +393,7 @@ async function dbImport() {
   if (v !== 'ok') return;
   const r = textToDeck(dbShareResolve(DB_IO));
   if (!deckTotal(r.deck)) { uiInfo('Nothing imported', 'No cards recognised.' + (r.bad.length ? '<br>' + r.bad.slice(0, 8).map(esc).join('<br>') : '')); return; }
-  SLOTS[ACTIVE_SLOT].key = r.key && CARDS[r.key] ? r.key : null;      // the KEY line marks the deck's Key Spirit (v0.103.0)
+  SLOTS[ACTIVE_SLOT].key = r.key && CARDS[r.key] ? r.key : null;      // the KEY line marks the deck's Key Card (v0.103.0)
   dbReplace(r.deck);
   if (r.bad.length) uiInfo('Imported with skipped lines', esc(r.bad.slice(0, 8).join('\n')).replace(/\n/g, '<br>'));
 }
@@ -439,8 +441,8 @@ function dbChips(v) {                 // the validation chips under the deck nam
   const over = Object.keys(PLAYER_DECK).some(id => PLAYER_DECK[id] > maxCopies(id, FORMAT)), a = [];
   a.push(n >= 40 ? ['', `✓ ${n} cards`] : ['warn', `Add ${40 - n} more`]);
   a.push(over ? ['bad', '! Over the copy limit'] : ['', '✓ Max 3 copies']);
-  a.push(SLOTS[ACTIVE_SLOT].key ? ['', '★ Key Spirit set'] : ['warn', '★ Pick a Key Spirit']);
-  a.push(v.ok ? ['', `✓ ${fmtName(FORMAT)} legal`] : ['bad', `! ${fmtName(FORMAT)}: ${v.errors.filter(e => !/^Needs at least/.test(e)).length || 1} issue(s)`, errSummary(v)]);
+  a.push(SLOTS[ACTIVE_SLOT].key ? ['', '★ Key Card set'] : ['warn', '★ Pick a Key Card']);
+  a.push(v.ok ? ['', `✓ ${cap(FORMAT)} Legal`] : ['bad', `! ${cap(FORMAT)}: ${v.errors.filter(e => !/^Needs at least/.test(e)).length || 1} issue(s)`, errSummary(v)]);
   if (parts) a.push(['warn', `! ${parts} partly implemented`]);
   if (cols > 2) a.push(['warn', `${cols} colours`]);
   return a.map(([c, t, tt]) => `<span class="vc ${c}"${tt ? ` title="${esc(tt)}"` : ''}>${esc(t)}</span>`).join('');
@@ -464,7 +466,7 @@ function dbStatsHTML(v) {
     <div class="dgrp"><span>Card types</span></div>
     <div class="kpi" style="grid-template-columns:repeat(${DB_TYPES.length},1fr);gap:6px">${DB_TYPES.map(t => `<div class="card flat" style="padding:8px 10px"><b style="font-size:1.4em">${types[t] || 0}</b><span class="mut" style="font-size:.74em">${t}s</span></div>`).join('')}</div>
     <div class="dgrp"><span>Checks</span></div><div style="display:flex;flex-direction:column;gap:6px;font-size:.84em">
-      <span>Soul Core users: <b>${soul}</b></span><span>★ Key Spirit: <b>${keyC ? esc(keyC.name) : 'none'}</b></span><span>! Partly implemented: <b>${parts}</b></span></div>`;
+      <span>Soul Core users: <b>${soul}</b></span><span>★ Key Card: <b>${keyC ? esc(keyC.name) : 'none'}</b></span><span>! Partly implemented: <b>${parts}</b></span></div>`;
 }
 function dbRowsHTML() {
   const ids = Object.keys(PLAYER_DECK).filter(id => CARDS[id] && PLAYER_DECK[id]);
@@ -475,13 +477,14 @@ function dbRowsHTML() {
     const tot = g.reduce((s, id) => s + PLAYER_DECK[id], 0);
     return `<div class="dgrp"><span>${t === 'Nexus' || t === 'Magic' ? t : t + 's'}</span><b>${tot}</b></div>` + g.map(id => {
       const c = CARDS[id], n = PLAYER_DECK[id], bad = legalityOf(id, FORMAT), isKey = SLOTS[ACTIVE_SLOT].key === id, nm = esc(c.name);
-      return `<div class="drow${bad ? ' bad' : ''}" data-c="${cardColors(c).length > 1 ? 'x' : DB_COLCH[cardColors(c)[0]] || 'g'}" data-id="${id}"><button class="thumb" data-a="dbinfo" data-v="${id}" aria-label="Card info: ${nm}">${cardFaceHTML(c, false)}</button><span class="k">${c.cost}</span><button class="n" data-a="dbinfo" data-v="${id}" title="${esc(id)}">${nm}${fxMarkHTML(c)}${bad ? ' 🚫' : ''}</button>${c.type === 'Spirit' ? `<button class="st${isKey ? ' on' : ''}" data-a="db-key" data-v="${id}" aria-pressed="${isKey}" aria-label="${isKey ? 'Unmark ' : 'Mark '}${nm} as the deck's Key Spirit" title="${isKey ? 'Draws favour this Spirit: tap to unmark' : 'Mark this Spirit: while no copy is in the Hand or on the Field, draws favour it'}">${isKey ? '★' : '☆'}</button>` : ''}<button class="pm" data-a="db-row" data-v="${id}:-1" aria-label="Remove one ${nm}">−</button><span class="q">${n}</span><button class="pm" data-a="db-row" data-v="${id}:1" aria-label="Add one ${nm}"${dbCanAdd(id) ? '' : ' disabled'}>+</button></div>`;
+      return `<div class="drow${bad ? ' bad' : ''}" data-c="${cardColors(c).length > 1 ? 'x' : DB_COLCH[cardColors(c)[0]] || 'g'}" data-id="${id}"><button class="thumb" data-a="dbinfo" data-v="${id}" aria-label="Card info: ${nm}">${cardFaceHTML(c, false)}</button><span class="k">${c.cost}</span><button class="n" data-a="dbinfo" data-v="${id}" title="${esc(id)}">${nm}${fxMarkHTML(c)}${bad ? ' 🚫' : ''}</button>${!c.token ? `<button class="st${isKey ? ' on' : ''}" data-a="db-key" data-v="${id}" aria-pressed="${isKey}" aria-label="${isKey ? 'Unmark ' : 'Mark '}${nm} as the deck's Key Card" title="${isKey ? 'Draws favour this card: tap to unmark' : 'Mark this card: while no copy is in the Hand or on the Field, draws favour it'}">${isKey ? '★' : '☆'}</button>` : ''}<button class="pm" data-a="db-row" data-v="${id}:-1" aria-label="Remove one ${nm}">−</button><span class="q">${n}</span><button class="pm" data-a="db-row" data-v="${id}:1" aria-label="Add one ${nm}"${dbCanAdd(id) ? '' : ' disabled'}>+</button></div>`;
     }).join('');
   }).join('');
 }
 function renderDbDeck(v) {
   const ok = v.ok, n = v.total, rg = $('db-ring');
-  rg.className = 'ring' + (n === 40 ? ' full' : ''); rg.innerHTML = dbRingHTML(n);
+  const illegal = v.errors.some(e => !/^Needs at least/.test(e)) || Object.keys(PLAYER_DECK).some(id => PLAYER_DECK[id] && legalityOf(id, FORMAT));
+  rg.className = 'ring ' + (illegal ? 'bad' : n < 40 ? 'low' : 'ok'); rg.innerHTML = dbRingHTML(n);   // 2026-11-08 owner: red = an illegal card, yellow = under 40, green = 40+ and legal
   $('db-status').innerHTML = dbChips(v);
   $('db-dk-list').innerHTML = dbRowsHTML();
   $('db-dk-stats').innerHTML = dbStatsHTML(v);
@@ -491,7 +494,7 @@ function renderDbDeck(v) {
   $('db-undo').disabled = !DB_UNDO.length; $('db-redo').disabled = !DB_REDO.length;
   $('db-play-now').disabled = !ok;
   const db = $('db-deckbar'); db.className = 'mbar'; db.title = ok ? '' : errSummary(v);
-  db.innerHTML = `<div class="ring${n === 40 ? ' full' : ''}">${dbRingHTML(n)}</div><div class="grow"><b>${esc(SLOTS[ACTIVE_SLOT].name)}</b><br><span class="sub">${ok ? 'Ready to play' : n < 40 ? 'Add ' + (40 - n) + ' more cards' : 'Deck not legal'}</span></div><span class="btn pri sm">View deck ▲</span>`;
+  db.innerHTML = `<div class="${rg.className}">${dbRingHTML(n)}</div><div class="grow"><b>${esc(SLOTS[ACTIVE_SLOT].name)}</b><br><span class="sub">${ok ? 'Ready to play' : n < 40 ? 'Add ' + (40 - n) + ' more cards' : 'Deck not legal'}</span></div><span class="btn pri sm">View deck ▲</span>`;
 }
 function dbPlayNow() {                // Play: the same gate as the My decks tile
   const v = validateDeck(PLAYER_DECK, null, SLOTS[ACTIVE_SLOT].key);

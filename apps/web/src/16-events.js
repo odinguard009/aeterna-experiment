@@ -58,6 +58,8 @@ document.addEventListener('click', e => {
   }
   const pkb = evC(e, '[data-pk]');
   if (pkb && PICK) { PICK.res(PICK.buttons[Number(pkb.dataset.pk)].value); return; }
+  const cbz = evC(e, '[data-cbzoom]');   // 2026-11-08: the picture inside a card button opens the card info, the rest of the button chooses
+  if (cbz) { openZoom(cbz.dataset.cbzoom); return; }
   const mi = evC(e, '[data-mi]');
   if (mi) { modalPress(Number(mi.dataset.mi)); return; }
   const el = evC(e, '[data-a]'); if (!el) return;
@@ -162,7 +164,7 @@ document.addEventListener('click', e => {
   else if (a === 'bug-close') bugOpen(false);
   else if (a === 'zoominfo') return;
   else if (a === 'zoomclose') $('zoom-overlay').classList.remove('active');
-  else if (a === 'gloss') uiInfo(`GLOSSARY: ${v}`, esc(glossText(v) || 'No note for this word yet.'));
+  else if (a === 'gloss') uiInfo(`Glossary: ${termCase(v)}`, esc(glossText(v) || 'No note for this word yet.'));
   else if (a === 'online') { switchView('view-online'); renderOnlineLobby(); }   // v0.109.0 M8 part 2: the online lobby (13j-online-lobby.js)
   else if (a === 'onl-quick') onlQuick();
   else if (a === 'onl-join') onlJoin();

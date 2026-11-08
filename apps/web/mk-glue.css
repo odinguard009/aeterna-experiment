@@ -383,3 +383,207 @@ html:not(.layout-pc) .mk #view-deckbuilder.db-open-deck:not([data-dsize="min"]) 
 /* v0.216 UI: Light mode - the card info beside the zoomed card sits on the dark zoom overlay, so its text must be light (it inherited the dark page text and vanished) */
 [data-mode="light"] #zoom-overlay .zc-info{color:#eef2f7;--text:#eef2f7;--text2:#cfd6e0;--text3:#b4bdca}
 [data-mode="light"] #zoom-overlay .zc-info .cd-info{color:#141922}
+/* ===== 2026-11-08 owner review (pinned comments on v0.220.0); revert: delete from here to the end of the file ===== */
+/* battle header: PC shows the same silhouette buttons as the phone (Log, Fullscreen, Emote, Options, Report Bug); Concede keeps its text */
+#view-playmat .ae-tools .ae-btn.icb > .l{display:none}
+#view-playmat .ae-tools .ae-btn.icb > .s{display:inline-flex}
+html.layout-pc #view-playmat .ae-tools .ae-btn.icb{display:inline-flex;align-items:center;justify-content:center;min-width:38px;padding-inline:8px}
+html.layout-mobile #view-playmat .ae-tools .ae-btn.icb svg.ic{width:15px;height:15px}
+html.layout-pc #view-playmat .ae-tools .ae-btn.icb svg.ic{width:18px;height:18px;margin:0}
+#view-playmat .ae-tools .ae-btn.icb svg.ic{margin:0}
+/* Effects button: icon + text on PC, icon only on the phone */
+#fe-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#fe-btn svg.ic{width:16px;height:16px;margin:0;fill:currentColor}
+html.layout-mobile #fe-btn .fe-l{display:none}
+html.layout-mobile #fe-btn{width:36px;height:36px;min-height:36px;padding:0}
+/* every button with an icon: icon and text sit together in the middle */
+.modal-btn,.btn-nav-small{display:inline-flex;align-items:center;justify-content:center;gap:.4em;text-align:center}
+.modal-btn svg.ic,.btn-nav-small svg.ic{margin-right:0}
+.mag-btn{display:inline-flex;align-items:center;justify-content:center}
+.mag-btn svg.ic{width:60%;height:60%;margin:0}
+.zoom-ic{display:inline-flex}.zoom-ic svg.ic{margin:0}
+/* phone dialog buttons were 120 px tall: in the vertical button column the phone rule "flex: 1 1 120px" became a height; one fixed height now */
+#modal-actions .modal-btn{flex:0 0 auto;min-height:40px}
+html.layout-mobile{--btn-h:40px;--btn-h-s:36px}
+html.layout-mobile #modal-actions .modal-btn{min-height:38px;padding:6px 10px;font-size:calc(12.5px*var(--t))}
+/* card option buttons: one fixed size for every option, text left (regular weight, scrolls past three lines), card picture right */
+#modal-actions.cards .modal-btn{height:auto;min-height:40px}
+#modal-actions .modal-btn.cardbtn{display:grid;grid-template-columns:1fr auto;align-items:stretch;gap:10px;height:96px;min-height:96px;max-height:96px;padding:8px 18px 8px 16px;text-align:left;font-weight:400;letter-spacing:0;text-transform:none;white-space:normal;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+#modal-actions .modal-btn.cardbtn .cb-tx{align-self:center;max-height:80px;overflow-y:auto;font-size:calc(12.5px*var(--t));line-height:1.3;font-weight:400;overscroll-behavior:contain;scrollbar-width:thin}
+#modal-actions .modal-btn.cardbtn .cb-fx{display:block;margin-top:2px;opacity:.82;font-size:calc(11.5px*var(--t))}
+#modal-actions .modal-btn.cardbtn .cb-art{width:57px;height:80px;flex:none;align-self:center;cursor:zoom-in;overflow:hidden;border-radius:3px;position:relative}
+#modal-actions .modal-btn.cardbtn .cb-art .cface{width:100%;height:100%;object-fit:cover;font-size:calc(6px*var(--t))}
+#modal-actions .modal-btn.cardbtn .cb-art .cface.ph .ph-txt{display:none}
+html.layout-mobile #modal-actions .modal-btn.cardbtn{height:84px;min-height:84px;max-height:84px}
+html.layout-mobile #modal-actions .modal-btn.cardbtn .cb-tx{max-height:68px;font-size:calc(12px*var(--t))}
+html.layout-mobile #modal-actions .modal-btn.cardbtn .cb-art{width:49px;height:68px}
+/* Card Detail dialog: text left (the only part that scrolls), card picture right and fixed; same on the phone with a smaller picture */
+.cd-split{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:start;text-align:left}
+.cd-split .cd-scroll{max-height:min(58vh,520px);overflow-y:auto;overscroll-behavior:contain;padding-right:4px;scrollbar-width:thin}
+.cd-split .art-thumb{width:clamp(110px,18vw,220px);margin:0;position:sticky;top:0}
+html.layout-mobile .cd-split{gap:10px}
+html.layout-mobile .cd-split .art-thumb{width:clamp(96px,32vw,140px)}
+html.layout-mobile .cd-split .cd-scroll{max-height:min(48vh,420px)}
+.cd-fam{color:var(--ae-text2,inherit)}
+.cd-split .cd-scroll{font-size:calc(12.5px*var(--t));line-height:1.4}
+.cd-split .cd-scroll .cd-info > div,.cd-split .cd-scroll > div:not(.cd-info){font-size:calc(12.5px*var(--t))!important}
+.cd-split .cd-scroll .cd-info b{font-size:calc(15px*var(--t))}
+.cd-split .art-thumb{width:clamp(150px,22vw,240px)}
+html.layout-mobile .cd-split .cd-scroll .cd-info > div,html.layout-mobile .cd-split .cd-scroll > div:not(.cd-info){font-size:calc(11.5px*var(--t))!important}
+html.layout-mobile .cd-split .art-thumb{width:clamp(96px,32vw,140px)}
+:root{--coin-hd:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='#ffe9a8' fill-rule='evenodd' d='M6 41c3-10 10-17 20-19l7-10 3 8 11-3-4 7c7 2 13 7 15 12l-9 1 5 6-11-1c-3 4-8 6-13 6l3 7-9-4-6 6-1-8c-5-1-8-3-10-8zM38 26a2.5 2.5 0 100 5 2.5 2.5 0 000-5z'/%3E%3C/svg%3E");--coin-tl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='#e8f3ff' d='M6 50c16 7 31-1 33-15 1-9-5-14-3-21l5 1c-1 6 5 9 5 18 0 16-18 26-40 21zM39 4l17 6-8 5 3 10-11-7z'/%3E%3C/svg%3E")}
+/* coin toss: HEAD = red coin with a dragon head, TAIL = blue coin with a dragon tail; the coin to call spins between both faces */
+.coin-d.coin-h{background:var(--coin-hd) center/62% no-repeat,radial-gradient(circle at 35% 30%,#ff8a8d,#d42f36 58%,#6e0f14);color:transparent;box-shadow:0 8px 20px #000a,inset 0 0 0 5px #ffd5d6aa}
+.coin-d.coin-t{background:var(--coin-tl) center/62% no-repeat,radial-gradient(circle at 35% 30%,#9fd3ff,#2f80ed 58%,#0b2f63);color:transparent;box-shadow:0 8px 20px #000a,inset 0 0 0 5px #d3e8ffaa}
+.coin-d.coin-q{font-size:0;color:transparent;animation:coin-q 1.6s linear infinite}
+@keyframes coin-q{0%,49.9%{background:var(--coin-hd) center/62% no-repeat,radial-gradient(circle at 35% 30%,#ff8a8d,#d42f36 58%,#6e0f14);transform:rotateY(0)}25%{transform:rotateY(90deg)}50%,100%{background:var(--coin-tl) center/62% no-repeat,radial-gradient(circle at 35% 30%,#9fd3ff,#2f80ed 58%,#0b2f63);transform:rotateY(180deg)}75%{transform:rotateY(270deg)}}
+@media (prefers-reduced-motion:reduce){.coin-d.coin-q{animation:none;background:var(--coin-hd) center/62% no-repeat,radial-gradient(circle at 35% 30%,#ff8a8d,#d42f36 58%,#6e0f14)}}
+.coin-btn-ic{display:inline-block;width:1.25em;height:1.25em;border-radius:50%;margin-right:.45em;vertical-align:-.25em;flex:none}
+/* no coloured "tip" on the slanted (parallelogram) housings: the inset left stripe showed as a green / red / colour triangle at the corner.
+   Content and state stay; a selected or done item keeps a full thin outline instead of the stripe */
+.mk .drow{box-shadow:none;border-left:0;padding-left:10px}
+.mk .flv{box-shadow:none;border-left:0}
+.mk .toast{border-left:0}
+.mk .efi.run{box-shadow:0 0 0 1px var(--you)}
+.ae-eff{box-shadow:0 6px 18px #0008}.ae-eff.cpu{box-shadow:0 6px 18px #0008}
+.lore-item{box-shadow:inset 0 0 0 1px var(--ae-line)}
+.hm-cotd,.hm-deck{box-shadow:none}.hm-deck.on{box-shadow:inset 0 0 0 2px var(--you)}
+.gl-item{box-shadow:inset 0 0 0 1px var(--ae-line2)}
+.pg-list li{box-shadow:none}.pg-list li.done{box-shadow:inset 0 0 0 1px var(--you)}
+.dk-tile.on{box-shadow:inset 0 0 0 2px var(--you)}
+html.layout-pc .set-menu button[aria-current="true"]{box-shadow:inset 0 0 0 1px var(--you)}
+.rv-side.rv-you,.rv-side.rv-cpu{border-left:0}
+.step-hint{border-left:0}
+/* deck panel tools: one tidy grid of equal buttons (Save, Import, Export / Share, Test Hand, Play), Play keeps the yellow; the floating
+   Report Bug button no longer sits on top of Play in the deck builder (the footer link stays) */
+html.layout-pc .mk .dact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+html.layout-pc .mk .dact .grow,html.layout-pc .mk .dact .more{display:none}
+html.layout-pc .mk .dact .btn{width:100%;justify-content:center;margin:0;min-width:0}
+body[data-view="view-deckbuilder"].mk .bugfab{display:none!important}
+/* deck count ring: yellow under 40 cards, green at 40+ and legal, red when the deck holds an illegal card (number follows the ring) */
+.mk .ring.low .pr{stroke:#ffd447}.mk .ring.ok .pr{stroke:#2fd27a}.mk .ring.bad .pr{stroke:#ff4d57}
+.mk .ring.low b{color:#ffd447}.mk .ring.ok b{color:#2fd27a}.mk .ring.bad b{color:#ff4d57}
+/* one casing rule for every label (owner review): the first letter of each word is a capital, as on the other labels of the app;
+   running text (descriptions, effect text, card text in a card button) keeps normal sentence case */
+.mk .chip,.mk .vc,.mk summary,.mk section.card>b,.mk .dbox b,.mk .dk-add b,.mk .opt b,#gl-list .card>b,.modal-btn,.btn-nav-small,.mk .btn,.mk .tile2 b,.mk .pip span,.mk .seg button,.glossary-pill,.modal-card-title{text-transform:capitalize}
+#modal-actions .modal-btn.cardbtn,#modal-actions .modal-btn.cardbtn *{text-transform:none}
+/* text that fits its housing (owner review): the home / learn tiles carried 12 px labels in 70 px tiles; one size per group, scaled with the window */
+.mk .tile2{font-size:calc(clamp(13px,1.15vw,17px)*var(--t));min-height:72px}
+.mk .tile2 b{font-size:1.12em;line-height:1.2}
+.mk .tile2 b+span{display:block;font-size:.84em;line-height:1.3}
+.mk .tile2 .ic svg.ic{width:52%;height:52%;margin:0}
+.mk .tile2 .ic{width:clamp(40px,3.6vw,54px);height:clamp(40px,3.6vw,54px);font-size:1.3em}
+html.layout-mobile .mk .tile2{font-size:calc(13px*var(--t));min-height:64px}
+/* Home follows the window (owner review, ALL): the hero text and the Card Of The Day share one grid instead of an absolute box that
+   covered the text at mid widths; title, card and tiles scale with the window; the page scrolls when the window is short */
+@container fr (min-width:701px){
+#view-lobby .hero{overflow-y:auto;overflow-x:hidden}
+#view-lobby .herotop{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:center;gap:clamp(12px,2cqw,32px);min-height:0!important;flex:none!important;padding-right:clamp(14px,3cqw,48px)}
+#view-lobby .herotop>.l{padding:clamp(18px,3.2cqw,46px) 0 clamp(14px,2cqw,30px) clamp(18px,4cqw,56px)!important;max-width:none;min-width:0}
+#view-lobby .hero h1{font-size:clamp(46px,5.6cqw,80px)}
+html.layout-pc #view-lobby .cotd,#view-lobby .cotd,#view-lobby .cotd.solo{position:relative!important;right:auto!important;top:auto!important;transform:none!important;width:clamp(300px,44cqw,620px);flex-direction:row;align-items:center;padding:0;gap:clamp(10px,1.6cqw,22px)}
+#view-lobby .cotd .cfw{width:clamp(120px,15cqw,210px);margin:0}
+#view-lobby .cotd .qb{min-width:0}
+#view-lobby .tiles{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));padding:0 clamp(14px,4cqw,56px) 22px}
+html.layout-pc #view-lobby .lob-ctl{position:absolute;top:auto;left:auto;right:clamp(14px,3cqw,48px);bottom:6px}
+html.layout-pc #view-lobby .herotop>.l{padding-top:clamp(18px,3.2cqw,46px)}
+}
+@container fr (min-width:701px) and (max-width:1100px){
+#view-lobby .cotd,#view-lobby .cotd.solo{flex-direction:column;width:clamp(260px,36cqw,360px)}
+#view-lobby .cotd .cfw{width:clamp(110px,14cqw,150px)}
+#view-lobby .cotd .qt{max-height:120px}
+}
+@container fr (min-width:701px) and (max-width:880px){
+#view-lobby .herotop{grid-template-columns:minmax(0,1fr)}
+#view-lobby .cotd,#view-lobby .cotd.solo{flex-direction:row;width:auto;margin:0 0 10px clamp(18px,4cqw,56px)}
+}
+/* top bar: the tools never wrap or squeeze; on a narrower window the theme switch shows only the active mode */
+.mk .nav{min-width:0}
+.mk .nav>*{flex:none}
+.mk .nav .ae-toggle,.mk .nav .seg{white-space:nowrap;flex-wrap:nowrap}
+@container fr (min-width:701px) and (max-width:980px){.mk .nav{gap:4px;padding:0 12px}.mk .nv{padding:0 10px;letter-spacing:.08em}}
+.mk .nav .ibtn svg.ic{width:18px;height:18px;margin:0}
+@container fr (min-width:701px) and (max-width:880px){
+#view-lobby .cotd,#view-lobby .cotd.solo{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;width:auto!important;max-width:640px;margin-right:clamp(14px,3cqw,48px)}
+#view-lobby .cotd .qb{width:auto}
+}
+@container fr (min-width:701px) and (max-width:920px){.mk .nav .brand .logo{display:none}.mk .nav{padding:0 10px}}
+@container fr (min-width:701px) and (max-width:880px){#view-lobby .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* battle board keeps its size (owner review: the field shook or grew when a card was played): every field card has a fixed box and
+   its picture fills it, rows never grow a scrollbar that pushes the layout, the board never shows a page scrollbar */
+#view-playmat,#view-playmat #app{overflow:clip!important}
+#view-playmat .field-row{overflow-y:hidden;scrollbar-gutter:stable;contain:layout paint}
+#view-playmat .tcg-card img.cface,#view-playmat .hand-area img.cface{width:100%;height:100%;object-fit:cover}
+#view-playmat .half-field,#view-playmat .field-container-dual,#view-playmat .hand-area{contain:layout}
+/* PC hand (owner review): bigger cards, only the top half shows above the bottom edge; the card under the pointer (or focused / picked)
+   rises to full size over the field, like a hand hovering over the board */
+html.layout-pc #view-playmat .hand-container-wrapper{overflow:visible!important;position:relative;z-index:25}
+html.layout-pc #view-playmat .hand-area{overflow:visible!important;align-items:flex-start;justify-content:center;padding-top:6px;gap:0;--hc-h:clamp(130px,calc((100% - 6px) * 2),260px)}
+html.layout-pc #view-playmat .hand-area .tcg-card{height:clamp(130px,21vh,250px);width:auto;aspect-ratio:63/88;flex:none;transition:transform .18s var(--ease,ease),box-shadow .18s;transform:translateY(0);position:relative}
+html.layout-pc #view-playmat .hand-area .tcg-card:hover,html.layout-pc #view-playmat .hand-area .tcg-card.sel,html.layout-pc #view-playmat .hand-area .tcg-card:focus-visible{transform:translateY(calc(-50% - 10px));z-index:40;box-shadow:0 18px 40px #000c,0 0 0 2px var(--you)}
+html.layout-pc #view-playmat .hand-area .tcg-card+.tcg-card{margin-left:var(--hov,6px)}
+@media (prefers-reduced-motion:reduce){html.layout-pc #view-playmat .hand-area .tcg-card{transition:none}}
+/* NEXT: icon and word always sit together in the exact middle of the diamond */
+#view-playmat .inline-next-btn{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0!important;min-height:0!important;line-height:1;aspect-ratio:1/1}
+#view-playmat .inline-next-btn .ic{display:flex;align-items:center;justify-content:center;width:auto;height:auto;margin:0;line-height:0}
+#view-playmat .inline-next-btn .ic svg.ic{width:16px;height:16px;margin:0 0 0 2px}
+#view-playmat .inline-next-btn .tx{display:block;line-height:1;margin:0;text-align:center}
+html.layout-mobile #view-playmat .inline-next-btn .ic svg.ic{width:15px;height:15px}
+/* Learn animation library: a small cut of the battle area (field rows, zone boxes, step band, hand) that plays each chapter's animations */
+.ls-wrap{margin-top:10px;text-align:left}
+.lstage{position:relative;display:grid;grid-template-columns:76px minmax(0,1fr) 76px;grid-template-rows:96px 30px 96px 74px;gap:4px;padding:6px;background:linear-gradient(180deg,var(--ae-panel1,#161b24),var(--ae-panel2,#10141b));border:1px solid var(--ae-line2,#ffffff22);overflow:hidden;font-size:calc(11px*var(--t));user-select:none}
+.ls-side{display:flex;flex-direction:column;gap:4px;min-height:0}.ls-side.b{grid-row:3}
+.ls-zone{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--ae-chip,#1d2430);clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+.ls-tag{font:800 calc(9px*var(--t))/1 var(--f-display,inherit);letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;color:#fff;background:var(--you);clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%)}
+.ls-zone.cpu .ls-tag{background:var(--cpu)}
+.ls-zv{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;min-height:12px;max-width:66px}
+.ls-row{position:relative;display:flex;flex-direction:column;min-width:0;background:#0003;border:1px solid var(--ae-line,#ffffff14)}
+.ls-lab{font:800 calc(9px*var(--t))/1 var(--f-display,inherit);letter-spacing:.1em;text-transform:uppercase;padding:3px 6px;color:var(--you)}
+.ls-row.cpu .ls-lab{color:var(--cpu)}
+.ls-slots{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:0}
+.ls-band{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:4px;background:#0006;border-block:1px solid var(--you)}
+.ls-turn{font:900 italic calc(11px*var(--t))/1 var(--f-display,inherit);color:var(--you);margin-right:8px;text-transform:uppercase}
+.ls-stp{font:800 calc(9px*var(--t))/1 var(--f-display,inherit);letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;color:var(--ae-text3,#8a93a3);background:var(--ae-chip,#1d2430);clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%);transition:background .2s,color .2s}
+.ls-stp.on{background:var(--you);color:var(--you-ink,#04140f)}
+.ls-hand{grid-column:2;display:flex;align-items:center;justify-content:center;gap:6px;background:#0003;border:1px solid var(--ae-line,#ffffff14)}
+.ls-card{position:relative;height:78px;aspect-ratio:63/88;flex:none;border-radius:4px;overflow:hidden;border:1.5px solid var(--ae-line2,#ffffff33);background:var(--ae-card2,#202836)}
+.ls-hand .ls-card{height:62px}
+.ls-card.you{box-shadow:0 0 0 1px var(--you),0 0 8px var(--you-soft)}.ls-card.cpu{box-shadow:0 0 0 1px var(--cpu)}
+.ls-card .cface{width:100%;height:100%;object-fit:cover;font-size:calc(5px*var(--t))}
+.ls-card .cface.ph .ph-txt{display:none}
+.ls-card.back,.ls-mini.back{background:repeating-linear-gradient(45deg,#101520 0 6px,#161d2b 6px 12px);border-color:var(--ae-line2,#aab3c2)}
+.ls-lv{position:absolute;left:2px;top:2px;font:900 calc(8px*var(--t))/1 var(--f-num,inherit);background:#000b;color:#fff;padding:1px 3px;border-radius:2px}.ls-lv:empty{display:none}
+.ls-gems{position:absolute;left:0;right:0;bottom:3px;display:flex;justify-content:center;gap:2px}
+.ls-gem{display:inline-block;width:9px;height:9px;background:#3aa0ff;clip-path:polygon(50% 0,100% 38%,82% 100%,18% 100%,0 38%)}
+.ls-gem.soul{background:#e5484d}
+.ls-mini{display:block;width:30px;aspect-ratio:63/88;border-radius:3px;overflow:hidden}
+.ls-mini .cface{width:100%;height:100%;font-size:calc(3px*var(--t))}
+.ls-fx{position:absolute;inset:0;pointer-events:none;z-index:5}
+.ls-fly{position:absolute;display:flex;gap:2px}.ls-fly.card{width:52px;aspect-ratio:63/88;border-radius:4px;overflow:hidden}
+.ls-fly.card .cface{width:100%;height:100%;font-size:calc(4px*var(--t))}
+.ls-badge{position:absolute;font:900 calc(12px*var(--t))/1 var(--f-display,inherit);padding:3px 8px;background:#000c;color:#fff;white-space:nowrap;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%)}
+.ls-badge.up{color:#2fd27a}.ls-badge.down{color:#ff6b74}
+.ls-beam{position:absolute;height:14px;margin-top:-7px;transform-origin:0 50%;display:flex;justify-content:space-around;align-items:center}
+.ls-beam i{width:14px;height:14px;background:var(--you);clip-path:polygon(0 0,60% 50%,0 100%,30% 50%)}
+.ls-beam.cpu i{background:var(--cpu)}
+.ls-spot{position:absolute;left:50%;top:50%;width:110px;display:flex;flex-direction:column;align-items:center;gap:4px;filter:drop-shadow(0 10px 24px #000c)}
+.ls-spot .cface{width:110px;aspect-ratio:63/88;border-radius:6px;font-size:calc(7px*var(--t))}
+.ls-spot b{font:900 italic calc(12px*var(--t))/1 var(--f-display,inherit);background:var(--you);color:var(--you-ink,#04140f);padding:3px 10px;text-transform:uppercase}
+.ls-ribbon{position:absolute;left:-5%;right:-5%;top:50%;padding:10px 0;text-align:center;font:900 italic calc(20px*var(--t))/1 var(--f-display,inherit);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,transparent,var(--you) 20%,var(--you) 80%,transparent)}
+.ls-ribbon.cpu{background:linear-gradient(90deg,transparent,var(--cpu) 20%,var(--cpu) 80%,transparent)}
+.ls-ring{position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;display:grid;place-items:center;font:900 calc(20px*var(--t))/1 var(--f-num,inherit);background:#000b;border:6px solid #ffd447;color:#ffd447}
+.ls-ring[data-c="ok"]{border-color:#2fd27a;color:#2fd27a}.ls-ring[data-c="bad"]{border-color:#ff4d57;color:#ff4d57}
+.ls-coin{position:absolute;left:50%;top:50%;margin:-39px 0 0 -39px}
+.ls-cap{margin-top:6px;min-height:1.4em;font-weight:700;color:var(--you-text,var(--you))}
+.ls-sub{margin-top:8px;font:800 calc(10px*var(--t))/1 var(--f-display,inherit);letter-spacing:.1em;text-transform:uppercase;color:var(--ae-text3,#8a93a3)}
+.ls-list{margin:6px 0 0;padding-left:20px;display:grid;gap:2px;font-size:calc(12px*var(--t))}
+.ls-list li.on{color:var(--you-text,var(--you));font-weight:700}
+html.layout-mobile .lstage{grid-template-columns:56px minmax(0,1fr) 56px;grid-template-rows:84px 26px 84px 64px}
+html.layout-mobile .ls-card{height:66px}html.layout-mobile .ls-hand .ls-card{height:52px}
+html.layout-mobile .ls-stp{padding:3px 4px;font-size:calc(8px*var(--t))}
+html.layout-mobile .ls-turn{display:none}
+.lstage{grid-template-areas:"cl cf cr" "bd bd bd" "yl yf yr" ". hd ."}
+.ls-side.l{grid-area:cl}.ls-row.cpu{grid-area:cf}.ls-side.r{grid-area:cr}.ls-band{grid-area:bd}
+.ls-side.l.b{grid-area:yl}.ls-row.you{grid-area:yf}.ls-side.r.b{grid-area:yr}.ls-hand{grid-area:hd}
+/* the half-shown PC hand keeps its magnifier in the visible upper half */
+html.layout-pc #view-playmat .hand-area .tcg-card .mag-btn{top:30%;bottom:auto;left:4px;width:22px;height:22px}

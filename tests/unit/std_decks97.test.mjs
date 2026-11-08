@@ -55,7 +55,7 @@ test('S97-5 defaults: Standard format, first-run deck is a Standard starter, CPU
   const r = await ev(() => ({ fmt: BS.FORMAT, def: BS.validateDeck(BS.defaultDeck(), 'standard'), cpu: BS.SETTINGS.cpuDeck, names: BS.PREBUILT.map(d => d.name), btn: BS.fmtButton('eternal') + '|' + BS.fmtButton('standard') }));
   assert.equal(r.fmt, 'standard'); assert.ok(r.def.ok, r.def.errors.join(' / ')); assert.equal(r.cpu, 'std03');
   for (const n of r.names) assert.doesNotMatch(n, /\bv0\.\d|for testing|draft/i, n);
-  assert.equal(r.btn, 'ETERNAL (PREVIEW)|STANDARD');
+  assert.equal(r.btn, 'ETERNAL|STANDARD');
 });
 test('S97-6 ban lists are per format: the Eternal list does not apply to Standard (no Standard list exists on the official page)', async () => {
   const r = await ev(() => ({ e: BS.banStatus('bs72-019', 'eternal'), s: BS.banStatus('bs72-019', 'standard'), d: BS.banStatus('BS75-054'), l1e: BS.banStatus('BS75-054', 'eternal'), l1s: BS.banStatus('BS75-054', 'standard'), mx: [BS.maxCopies('BS75-054', 'eternal'), BS.maxCopies('BS75-054', 'standard')], info: BS.BAN_LIST_INFO }));

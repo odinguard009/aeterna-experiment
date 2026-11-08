@@ -7,7 +7,7 @@ function modalKind(c) {
   const t = c.title || '', vis = (c.buttons || []).filter(b => !b.hidden);
   return /Flash Timing/.test(t) ? 'FLASH TIMING' : /^Pay for /.test(t) ? 'PAYMENT' : /VICTORY|DEFEAT|MATCH OVER/.test(t) ? 'RESULT'
     : /Burst/.test(t) ? 'BURST' : /Order of triggered/.test(t) ? 'EFFECT ORDER' : /^(✨|🛡|⚡)/.test(t) ? 'EFFECT'
-    : /Coin|Starting Hand|Contract card/.test(t) ? 'MATCH SETUP' : /Card Detail/.test(t) ? 'CARD'
+    : /^Chapter \d+ of 16/.test(t) ? 'LEARN' : /Coin|Starting Hand|Contract card/.test(t) ? 'MATCH SETUP' : /Card Detail/.test(t) ? 'CARD'
     : /AREA|ZONE|SOUL STATE|TRASH|DECK|HAND|LIFE|RESERVE|COUNT|VOID|BANISHED/.test(t) ? 'ZONE'
     : vis.length <= 1 ? 'INFO' : 'CHOICE';
 }
@@ -21,18 +21,32 @@ function modalBtns() {
 }
 /* 2026-11-08 Stage 2d: one original SVG icon set for dialog titles and buttons, replacing the system emoji (they differed per device and clashed with the theme).
    Display only: the engine still sends its plain strings; modalKind() keeps reading the raw title. Unknown symbols stay as text. */
+/* 2026-11-08 owner review: every icon is a filled silhouette in the theme colour (no system emoji, no outline glyphs);
+   a symbol with no fitting silhouette (the swirl) is dropped. One set for dialogs, buttons, the battle header and the hand. */
+const MAG_D = 'M10 2a8 8 0 016.3 12.9l5.4 5.4-1.4 1.4-5.4-5.4A8 8 0 1110 2zm0 3a5 5 0 100 10 5 5 0 000-10z';
+const SWORD_D = 'M22 2l-.6 4.5-9.9 9.9-3.9-3.9L17.5 2.6zM4.9 12.1l1.4-1.4 7 7-1.4 1.4zM7.8 16.2l1.6 1.6-4.3 4.3a1.13 1.13 0 01-1.6-1.6z';
 const IC_D = {
-  '✨': 'M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z', '⚡': 'M13 2L4 14h7l-1 8 9-12h-7z', '🛡': 'M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z',
-  '🧊': 'M12 2l9 5v10l-9 5-9-5V7zM12 12l9-5M12 12v10M12 12L3 7', '💥': 'M12 1l2.5 6.5L21 5l-3 6.5L23 14l-6.5 1L15 22l-3-5.5L9 22l-1.5-7L1 14l5-2.5L3 5l6.5 2.5z',
-  '🪙': 'M12 3a9 9 0 100 18 9 9 0 000-18zM12 8a4 4 0 100 8 4 4 0 000-8z', '📜': 'M6 3h12v15a3 3 0 01-3 3H6zM6 3a3 3 0 00-3 3v1h3M9 8h6M9 12h6M9 16h4',
-  '🎴': 'M5 4h10a1 1 0 011 1v15a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1zM18 7l2 .5-3 13', '🔎': 'M10 3a7 7 0 100 14 7 7 0 000-14zM15 15l6 6',
-  '✖': 'M5 5l14 14M19 5L5 19', '🗡': 'M14 3l7-1-1 7-9 9-3-3zM5 16l3 3M3 21l3-3', 'ℹ': 'M12 3a9 9 0 100 18 9 9 0 000-18zM12 11v6M12 7.5v.5',
-  '💎': 'M6 3h12l4 6-10 13L2 9zM2 9h20M9 3l-2 6 5 13 5-13-2-6', '📤': 'M12 15V3M7 8l5-5 5 5M4 15v5h16v-5', '➡': 'M4 12h16M14 6l6 6-6 6', '↩': 'M9 5L4 10l5 5M4 10h10a6 6 0 010 12h-3',
-  '🔄': 'M20 8a8 8 0 00-14-2M4 4v4h4M4 16a8 8 0 0014 2M20 20v-4h-4', '⚔': 'M4 4l16 16M20 4L4 20', '🌀': 'M12 12m-1 0a1 1 0 102 0 1 1 0 10-2 0M12 8a4 4 0 11-4 4 7 7 0 117 7',
-  '▶': 'M7 4l13 8-13 8z', '◀': 'M17 4L4 12l13 8z', '⏮': 'M6 4v16M20 4L8 12l12 8z', '⏭': 'M18 4v16M4 4l12 8L4 20z', '💾': 'M4 4h13l3 3v13H4zM8 4v6h8V4M8 20v-6h8v6'
+  '✨': 'M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z', '✦': 'M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z',
+  '⚡': 'M13.5 1L3.5 14h7L9 23 20.5 9.5h-7.2z', '🛡': 'M12 1.5L21 5v6.2c0 5.4-3.8 9.8-9 11.3-5.2-1.5-9-5.9-9-11.3V5z',
+  '🧊': 'M12 1.5l9.5 5.3v10.4L12 22.5l-9.5-5.3V6.8z', '💥': 'M12 1l2.5 6.5L21 5l-3 6.5L23 14l-6.5 1L15 22l-3-5.5L9 22l-1.5-7L1 14l5-2.5L3 5l6.5 2.5z',
+  '🪙': 'M12 2a10 10 0 110 20 10 10 0 010-20zm0 4a6 6 0 100 12 6 6 0 000-12z', '📜': 'M5 3h12a3 3 0 013 3v12a3 3 0 01-3 3H8a3 3 0 01-3-3V7H3V5a2 2 0 012-2zm4 5v2h8V8zm0 4v2h8v-2zm0 4v2h5v-2z',
+  '🎴': 'M5.5 2h9A2 2 0 0116.5 4v16a2 2 0 01-2 2h-9a2 2 0 01-2-2V4a2 2 0 012-2zM18 5.5l1.9.5a2 2 0 011.4 2.4L18 20.6z', '🔎': MAG_D, '🔍': MAG_D,
+  '✖': 'M4.2 6.3l2.1-2.1L12 9.9l5.7-5.7 2.1 2.1-5.7 5.7 5.7 5.7-2.1 2.1-5.7-5.7-5.7 5.7-2.1-2.1 5.7-5.7z', '🗡': SWORD_D, '⚔': SWORD_D,
+  'ℹ': 'M12 2a10 10 0 110 20 10 10 0 010-20zm-1.3 8v8h2.6v-8zm0-4v2.6h2.6V6z', '💎': 'M6 3h12l4.5 6L12 22 1.5 9z',
+  '📤': 'M12 2l6 6h-4v7h-4V8H6zM3 14h3v5h12v-5h3v8H3z', '➡': 'M3 10h11V5l8 7-8 7v-5H3z', '↩': 'M9 3v4h6a7 7 0 010 14h-3v-3h3a4 4 0 000-8H9v4L2 8.5z',
+  '🔄': 'M12 3a9 9 0 018.5 6H23l-4 5-4-5h2.2A6 6 0 006.4 8L4 6.2A9 9 0 0112 3zM1 15l4-5 4 5H6.8a6 6 0 0010.8 1l2.4 1.8A9 9 0 013.5 15z', '↻': 'M12 3a9 9 0 018.5 6H23l-4 5-4-5h2.2A6 6 0 106.3 15.7l-2.4 1.8A9 9 0 0112 3z',
+  '▶': 'M6 3l15 9-15 9z', '◀': 'M18 3L3 12l15 9z', '⏮': 'M4 3h3v18H4zM21 3L8 12l13 9z', '⏭': 'M17 3h3v18h-3zM3 3l13 9-13 9z',
+  '💾': 'M3 3h14l4 4v14H3zm4 0v6h9V3zm0 11v7h10v-7z', '🚫': 'M12 2a10 10 0 110 20 10 10 0 010-20zm0 3a7 7 0 00-5.6 11.2l9.8-9.8A7 7 0 0012 5zm5.6 2.8l-9.8 9.8A7 7 0 0017.6 7.8z',
+  '⚠': 'M12 2l11 20H1zm-1.3 7v6h2.6V9zm0 8v2.6h2.6V17z', '📄': 'M5 2h9l6 6v14H5zM8 11v2h9v-2zm0 4v2h9v-2z',
+  '⛶': 'M3 3h7v3H6v4H3zm11 0h7v7h-3V6h-4zM3 14h3v4h4v3H3zm15 0h3v7h-7v-3h4z', '☺': 'M12 2a10 10 0 110 20 10 10 0 010-20zM8.5 8a1.5 1.5 0 100 3 1.5 1.5 0 000-3zm7 0a1.5 1.5 0 100 3 1.5 1.5 0 000-3zM7 14a5 5 0 0010 0z',
+  '⚙': 'M19.4 13a7.5 7.5 0 000-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 00-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 00-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 000 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM12 15.5a3.5 3.5 0 110-7 3.5 3.5 0 010 7z',
+  '＋': 'M10.5 3h3v7.5H21v3h-7.5V21h-3v-7.5H3v-3h7.5z', '▦': 'M8 2h11a2 2 0 012 2v13a2 2 0 01-2 2H8a2 2 0 01-2-2V4a2 2 0 012-2zM3 6h1.5v13.5A1.5 1.5 0 006 21h12v1.5H5.5A2.5 2.5 0 013 20z',
+  '▣': 'M4 3h7a3 3 0 013 3v15a2.5 2.5 0 00-2.5-2.5H4zM20 3h-3a3 3 0 00-2 .8V20a2.5 2.5 0 012-1h3z', '?': 'M12 2a10 10 0 110 20 10 10 0 010-20zm-1.4 14.3V19h2.8v-2.7zM12 5.5c-2.4 0-4 1.4-4.2 3.6h2.8c.1-.9.6-1.4 1.4-1.4.9 0 1.4.5 1.4 1.2 0 .7-.4 1.1-1.3 1.7-1.2.8-1.8 1.6-1.7 3.3v.4h2.7v-.3c0-.8.3-1.2 1.2-1.8 1.1-.7 1.9-1.6 1.9-3.1 0-2.1-1.7-3.6-4.2-3.6z', '－': 'M3 10.5h18v3H3z', '🌀': ''
 };
-const IC_RE = new RegExp('(' + Object.keys(IC_D).join('|') + ')️?', 'g');
-const iconize = t => esc(t).replace(IC_RE, (m, k) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC_D[k]}"/></svg>`);
+/** one silhouette as inline SVG (k = the symbol); '' for an unknown or dropped symbol */
+const icoSVG = (k, cls) => IC_D[k] ? `<svg class="ic${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${IC_D[k]}"/></svg>` : '';
+const IC_RE = new RegExp('(' + Object.keys(IC_D).filter(k => !'?▦▣＋－'.includes(k)).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')️? ?', 'g');   // tile-only symbols ('?', the grids, + / -) are never read out of a label
+const iconize = t => esc(t).replace(IC_RE, (m, k) => icoSVG(k));
 function paintModal() {
   const c = MODAL.cfg, kind = modalKind(c), btns = modalBtns(), vis = btns.filter(b => !b.hidden);
   const yes = kind !== 'RESULT' && kind !== 'MATCH SETUP' && vis.length >= 2 && vis.filter(b => /\bprimary\b/.test(b.cls || '')).length === 1 && vis.every(b => /\b(primary|cancel)\b/.test(b.cls || ''));
@@ -41,9 +55,38 @@ function paintModal() {
   $('modal-actions').classList.toggle('vlist', !!c.flash && MODAL.stage === 1);
   const mb = dq('#action-modal .modal-box');
   if (mb) { mb.classList.toggle('wide', !!c.wide); mb.dataset.kind = kind; mb.classList.toggle('lose', kind === 'RESULT' && /DEFEAT/.test(c.title)); }
-  $('modal-actions').innerHTML = btns.map((b, i) => b.hidden ? '' :
+  /* 2026-11-08 owner review: an option that is a card becomes one fixed-size button - its text on the left (scrolls past three lines),
+     the card picture on the right (tap = card info); the separate card strip above the buttons then drops the cards it repeats */
+  const cid = cardOfBtn(c);
+  const used = new Set();
+  const cardBtn = (b, i, id) => {
+    used.add(id); const card = CARDS[id], lab = String(b.label || '').replace(IC_RE, '').trim();
+    const tx = cbNorm(lab) === cbNorm(card.name) ? `${esc(card.name)}<span class="cb-fx">${esc(plainFx(card))}</span>` : esc(lab);
+    return `<button class="modal-btn cardbtn ${b.cls || ''}" ${b.dis ? 'disabled' : ''} data-mi="${i}"><span class="cb-tx">${tx}</span><span class="cb-art" data-cbzoom="${esc(id)}" title="Card info">${cardFaceHTML(card, false)}</span></button>`;
+  };
+  $('modal-actions').innerHTML = btns.map((b, i) => b.hidden ? '' : cid(b) ? cardBtn(b, i, cid(b)) :
     `<button class="modal-btn ${b.cls || ''}${yes && /\bprimary\b/.test(b.cls || '') ? ' yes' : ''}" ${b.dis ? 'disabled' : ''} data-mi="${i}">${iconize(titleCase(b.label))}</button>`).join('')
-    + (c.peek && G ? '<button class="modal-btn blue" data-peek="1">🔍 View Field</button>' : '');
+    + (c.peek && G ? `<button class="modal-btn blue" data-peek="1">${icoSVG('🔍')}View Field</button>` : '');
+  $('modal-actions').classList.toggle('cards', used.size > 0);
+  if (used.size) {
+    dqa('#modal-card-desc .card-strip .mull-card').forEach(e => { if (used.has(e.dataset.v)) e.remove(); });
+    dqa('#modal-card-desc .card-strip').forEach(e => { if (!e.children.length) { const h = e.previousElementSibling; if (h && h.classList.contains('strip-head')) h.remove(); e.remove(); } });
+  }
+}
+const cbNorm = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+/** effect text of a card as one plain line (for the card buttons) */
+const plainFx = card => String(card.desc || card.text || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+/** which card a dialog button stands for: its value is a card id of the dialog, or its label starts with the name of one */
+function cardOfBtn(c) {
+  const ids = (c.cards || []).map(x => (typeof x === 'string' ? x : x && x.id)).filter(id => CARDS[id]);
+  if (!ids.length) return () => null;
+  const byName = ids.map(id => [cbNorm(CARDS[id].name), id]).filter(x => x[0]).sort((a, b) => b[0].length - a[0].length);
+  return b => {
+    if (!b || b.value == null || b.hidden) return null;
+    if (typeof b.value === 'string' && ids.includes(b.value)) return b.value;
+    const l = cbNorm(String(b.label || '').replace(IC_RE, ''));
+    const hit = byName.find(([n]) => l.startsWith(n)); return hit ? hit[1] : null;
+  };
 }
 /* a message of the page itself (log, glossary, import notes): a plain modal, not an engine decision, so it is not part of the port record */
 function uiInfo(title, html) { return modal({ uiOnly: true, title, html, buttons: [{ label: 'Close', cls: 'cancel', value: null }] }); }

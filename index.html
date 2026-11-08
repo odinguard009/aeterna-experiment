@@ -1052,7 +1052,7 @@ html[data-hc] :focus-visible{outline:3px solid #fff;outline-offset:2px;box-shado
 #ae-fx .ae-magic-h{padding:4px 12px;font-size:calc(12px*var(--t));font-weight:900;letter-spacing:.12em;background:#000b;color:#fff;border-radius:3px;}
 @keyframes aeMagic{0%{opacity:0;transform:scale(.6);}14%{opacity:1;transform:scale(1.04);}22%{transform:scale(1);}80%{opacity:1;}100%{opacity:0;transform:scale(1.02);}}
 #ae-fx .ae-magic.calm{animation-name:aeFade;animation-duration:2s;}
-.ic{width:1.1em;height:1.1em;vertical-align:-.18em;margin-right:.3em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+svg.ic{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em;margin-right:.35em;fill:currentColor;stroke:none;}
 .mk{--page:#0d1015;--page-fg:#eef1f5;--page-muted:#a9b2c1;--page-line:#ffffff24;--page-panel:#161a22;
 --bg1:#1b2029;--bg2:#11141a;--lattice:#ffffff08;
 --panel:#232935;--panel2:#161a22;--panel3:#0f1218;--line:#ffffff1a;--line2:#ffffff40;
@@ -2535,6 +2535,184 @@ html:not(.layout-pc) .mk #view-deckbuilder.db-open-deck:not([data-dsize="min"]) 
 .decksel{scrollbar-width:none}.decksel::-webkit-scrollbar{display:none}
 [data-mode="light"] #zoom-overlay .zc-info{color:#eef2f7;--text:#eef2f7;--text2:#cfd6e0;--text3:#b4bdca}
 [data-mode="light"] #zoom-overlay .zc-info .cd-info{color:#141922}
+#view-playmat .ae-tools .ae-btn.icb > .l{display:none}
+#view-playmat .ae-tools .ae-btn.icb > .s{display:inline-flex}
+html.layout-pc #view-playmat .ae-tools .ae-btn.icb{display:inline-flex;align-items:center;justify-content:center;min-width:38px;padding-inline:8px}
+html.layout-mobile #view-playmat .ae-tools .ae-btn.icb svg.ic{width:15px;height:15px}
+html.layout-pc #view-playmat .ae-tools .ae-btn.icb svg.ic{width:18px;height:18px;margin:0}
+#view-playmat .ae-tools .ae-btn.icb svg.ic{margin:0}
+#fe-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#fe-btn svg.ic{width:16px;height:16px;margin:0;fill:currentColor}
+html.layout-mobile #fe-btn .fe-l{display:none}
+html.layout-mobile #fe-btn{width:36px;height:36px;min-height:36px;padding:0}
+.modal-btn,.btn-nav-small{display:inline-flex;align-items:center;justify-content:center;gap:.4em;text-align:center}
+.modal-btn svg.ic,.btn-nav-small svg.ic{margin-right:0}
+.mag-btn{display:inline-flex;align-items:center;justify-content:center}
+.mag-btn svg.ic{width:60%;height:60%;margin:0}
+.zoom-ic{display:inline-flex}.zoom-ic svg.ic{margin:0}
+#modal-actions .modal-btn{flex:0 0 auto;min-height:40px}
+html.layout-mobile{--btn-h:40px;--btn-h-s:36px}
+html.layout-mobile #modal-actions .modal-btn{min-height:38px;padding:6px 10px;font-size:calc(12.5px*var(--t))}
+#modal-actions.cards .modal-btn{height:auto;min-height:40px}
+#modal-actions .modal-btn.cardbtn{display:grid;grid-template-columns:1fr auto;align-items:stretch;gap:10px;height:96px;min-height:96px;max-height:96px;padding:8px 18px 8px 16px;text-align:left;font-weight:400;letter-spacing:0;text-transform:none;white-space:normal;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+#modal-actions .modal-btn.cardbtn .cb-tx{align-self:center;max-height:80px;overflow-y:auto;font-size:calc(12.5px*var(--t));line-height:1.3;font-weight:400;overscroll-behavior:contain;scrollbar-width:thin}
+#modal-actions .modal-btn.cardbtn .cb-fx{display:block;margin-top:2px;opacity:.82;font-size:calc(11.5px*var(--t))}
+#modal-actions .modal-btn.cardbtn .cb-art{width:57px;height:80px;flex:none;align-self:center;cursor:zoom-in;overflow:hidden;border-radius:3px;position:relative}
+#modal-actions .modal-btn.cardbtn .cb-art .cface{width:100%;height:100%;object-fit:cover;font-size:calc(6px*var(--t))}
+#modal-actions .modal-btn.cardbtn .cb-art .cface.ph .ph-txt{display:none}
+html.layout-mobile #modal-actions .modal-btn.cardbtn{height:84px;min-height:84px;max-height:84px}
+html.layout-mobile #modal-actions .modal-btn.cardbtn .cb-tx{max-height:68px;font-size:calc(12px*var(--t))}
+html.layout-mobile #modal-actions .modal-btn.cardbtn .cb-art{width:49px;height:68px}
+.cd-split{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:start;text-align:left}
+.cd-split .cd-scroll{max-height:min(58vh,520px);overflow-y:auto;overscroll-behavior:contain;padding-right:4px;scrollbar-width:thin}
+.cd-split .art-thumb{width:clamp(110px,18vw,220px);margin:0;position:sticky;top:0}
+html.layout-mobile .cd-split{gap:10px}
+html.layout-mobile .cd-split .art-thumb{width:clamp(96px,32vw,140px)}
+html.layout-mobile .cd-split .cd-scroll{max-height:min(48vh,420px)}
+.cd-fam{color:var(--ae-text2,inherit)}
+.cd-split .cd-scroll{font-size:calc(12.5px*var(--t));line-height:1.4}
+.cd-split .cd-scroll .cd-info > div,.cd-split .cd-scroll > div:not(.cd-info){font-size:calc(12.5px*var(--t))!important}
+.cd-split .cd-scroll .cd-info b{font-size:calc(15px*var(--t))}
+.cd-split .art-thumb{width:clamp(150px,22vw,240px)}
+html.layout-mobile .cd-split .cd-scroll .cd-info > div,html.layout-mobile .cd-split .cd-scroll > div:not(.cd-info){font-size:calc(11.5px*var(--t))!important}
+html.layout-mobile .cd-split .art-thumb{width:clamp(96px,32vw,140px)}
+:root{--coin-hd:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='#ffe9a8' fill-rule='evenodd' d='M6 41c3-10 10-17 20-19l7-10 3 8 11-3-4 7c7 2 13 7 15 12l-9 1 5 6-11-1c-3 4-8 6-13 6l3 7-9-4-6 6-1-8c-5-1-8-3-10-8zM38 26a2.5 2.5 0 100 5 2.5 2.5 0 000-5z'/%3E%3C/svg%3E");--coin-tl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='#e8f3ff' d='M6 50c16 7 31-1 33-15 1-9-5-14-3-21l5 1c-1 6 5 9 5 18 0 16-18 26-40 21zM39 4l17 6-8 5 3 10-11-7z'/%3E%3C/svg%3E")}
+.coin-d.coin-h{background:var(--coin-hd) center/62% no-repeat,radial-gradient(circle at 35% 30%,#ff8a8d,#d42f36 58%,#6e0f14);color:transparent;box-shadow:0 8px 20px #000a,inset 0 0 0 5px #ffd5d6aa}
+.coin-d.coin-t{background:var(--coin-tl) center/62% no-repeat,radial-gradient(circle at 35% 30%,#9fd3ff,#2f80ed 58%,#0b2f63);color:transparent;box-shadow:0 8px 20px #000a,inset 0 0 0 5px #d3e8ffaa}
+.coin-d.coin-q{font-size:0;color:transparent;animation:coin-q 1.6s linear infinite}
+@keyframes coin-q{0%,49.9%{background:var(--coin-hd) center/62% no-repeat,radial-gradient(circle at 35% 30%,#ff8a8d,#d42f36 58%,#6e0f14);transform:rotateY(0)}25%{transform:rotateY(90deg)}50%,100%{background:var(--coin-tl) center/62% no-repeat,radial-gradient(circle at 35% 30%,#9fd3ff,#2f80ed 58%,#0b2f63);transform:rotateY(180deg)}75%{transform:rotateY(270deg)}}
+@media (prefers-reduced-motion:reduce){.coin-d.coin-q{animation:none;background:var(--coin-hd) center/62% no-repeat,radial-gradient(circle at 35% 30%,#ff8a8d,#d42f36 58%,#6e0f14)}}
+.coin-btn-ic{display:inline-block;width:1.25em;height:1.25em;border-radius:50%;margin-right:.45em;vertical-align:-.25em;flex:none}
+.mk .drow{box-shadow:none;border-left:0;padding-left:10px}
+.mk .flv{box-shadow:none;border-left:0}
+.mk .toast{border-left:0}
+.mk .efi.run{box-shadow:0 0 0 1px var(--you)}
+.ae-eff{box-shadow:0 6px 18px #0008}.ae-eff.cpu{box-shadow:0 6px 18px #0008}
+.lore-item{box-shadow:inset 0 0 0 1px var(--ae-line)}
+.hm-cotd,.hm-deck{box-shadow:none}.hm-deck.on{box-shadow:inset 0 0 0 2px var(--you)}
+.gl-item{box-shadow:inset 0 0 0 1px var(--ae-line2)}
+.pg-list li{box-shadow:none}.pg-list li.done{box-shadow:inset 0 0 0 1px var(--you)}
+.dk-tile.on{box-shadow:inset 0 0 0 2px var(--you)}
+html.layout-pc .set-menu button[aria-current="true"]{box-shadow:inset 0 0 0 1px var(--you)}
+.rv-side.rv-you,.rv-side.rv-cpu{border-left:0}
+.step-hint{border-left:0}
+html.layout-pc .mk .dact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+html.layout-pc .mk .dact .grow,html.layout-pc .mk .dact .more{display:none}
+html.layout-pc .mk .dact .btn{width:100%;justify-content:center;margin:0;min-width:0}
+body[data-view="view-deckbuilder"].mk .bugfab{display:none!important}
+.mk .ring.low .pr{stroke:#ffd447}.mk .ring.ok .pr{stroke:#2fd27a}.mk .ring.bad .pr{stroke:#ff4d57}
+.mk .ring.low b{color:#ffd447}.mk .ring.ok b{color:#2fd27a}.mk .ring.bad b{color:#ff4d57}
+.mk .chip,.mk .vc,.mk summary,.mk section.card>b,.mk .dbox b,.mk .dk-add b,.mk .opt b,#gl-list .card>b,.modal-btn,.btn-nav-small,.mk .btn,.mk .tile2 b,.mk .pip span,.mk .seg button,.glossary-pill,.modal-card-title{text-transform:capitalize}
+#modal-actions .modal-btn.cardbtn,#modal-actions .modal-btn.cardbtn *{text-transform:none}
+.mk .tile2{font-size:calc(clamp(13px,1.15vw,17px)*var(--t));min-height:72px}
+.mk .tile2 b{font-size:1.12em;line-height:1.2}
+.mk .tile2 b+span{display:block;font-size:.84em;line-height:1.3}
+.mk .tile2 .ic svg.ic{width:52%;height:52%;margin:0}
+.mk .tile2 .ic{width:clamp(40px,3.6vw,54px);height:clamp(40px,3.6vw,54px);font-size:1.3em}
+html.layout-mobile .mk .tile2{font-size:calc(13px*var(--t));min-height:64px}
+@container fr (min-width:701px){
+#view-lobby .hero{overflow-y:auto;overflow-x:hidden}
+#view-lobby .herotop{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:center;gap:clamp(12px,2cqw,32px);min-height:0!important;flex:none!important;padding-right:clamp(14px,3cqw,48px)}
+#view-lobby .herotop>.l{padding:clamp(18px,3.2cqw,46px) 0 clamp(14px,2cqw,30px) clamp(18px,4cqw,56px)!important;max-width:none;min-width:0}
+#view-lobby .hero h1{font-size:clamp(46px,5.6cqw,80px)}
+html.layout-pc #view-lobby .cotd,#view-lobby .cotd,#view-lobby .cotd.solo{position:relative!important;right:auto!important;top:auto!important;transform:none!important;width:clamp(300px,44cqw,620px);flex-direction:row;align-items:center;padding:0;gap:clamp(10px,1.6cqw,22px)}
+#view-lobby .cotd .cfw{width:clamp(120px,15cqw,210px);margin:0}
+#view-lobby .cotd .qb{min-width:0}
+#view-lobby .tiles{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));padding:0 clamp(14px,4cqw,56px) 22px}
+html.layout-pc #view-lobby .lob-ctl{position:absolute;top:auto;left:auto;right:clamp(14px,3cqw,48px);bottom:6px}
+html.layout-pc #view-lobby .herotop>.l{padding-top:clamp(18px,3.2cqw,46px)}
+}
+@container fr (min-width:701px) and (max-width:1100px){
+#view-lobby .cotd,#view-lobby .cotd.solo{flex-direction:column;width:clamp(260px,36cqw,360px)}
+#view-lobby .cotd .cfw{width:clamp(110px,14cqw,150px)}
+#view-lobby .cotd .qt{max-height:120px}
+}
+@container fr (min-width:701px) and (max-width:880px){
+#view-lobby .herotop{grid-template-columns:minmax(0,1fr)}
+#view-lobby .cotd,#view-lobby .cotd.solo{flex-direction:row;width:auto;margin:0 0 10px clamp(18px,4cqw,56px)}
+}
+.mk .nav{min-width:0}
+.mk .nav>*{flex:none}
+.mk .nav .ae-toggle,.mk .nav .seg{white-space:nowrap;flex-wrap:nowrap}
+@container fr (min-width:701px) and (max-width:980px){.mk .nav{gap:4px;padding:0 12px}.mk .nv{padding:0 10px;letter-spacing:.08em}}
+.mk .nav .ibtn svg.ic{width:18px;height:18px;margin:0}
+@container fr (min-width:701px) and (max-width:880px){
+#view-lobby .cotd,#view-lobby .cotd.solo{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;width:auto!important;max-width:640px;margin-right:clamp(14px,3cqw,48px)}
+#view-lobby .cotd .qb{width:auto}
+}
+@container fr (min-width:701px) and (max-width:920px){.mk .nav .brand .logo{display:none}.mk .nav{padding:0 10px}}
+@container fr (min-width:701px) and (max-width:880px){#view-lobby .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#view-playmat,#view-playmat #app{overflow:clip!important}
+#view-playmat .field-row{overflow-y:hidden;scrollbar-gutter:stable;contain:layout paint}
+#view-playmat .tcg-card img.cface,#view-playmat .hand-area img.cface{width:100%;height:100%;object-fit:cover}
+#view-playmat .half-field,#view-playmat .field-container-dual,#view-playmat .hand-area{contain:layout}
+html.layout-pc #view-playmat .hand-container-wrapper{overflow:visible!important;position:relative;z-index:25}
+html.layout-pc #view-playmat .hand-area{overflow:visible!important;align-items:flex-start;justify-content:center;padding-top:6px;gap:0;--hc-h:clamp(130px,calc((100% - 6px) * 2),260px)}
+html.layout-pc #view-playmat .hand-area .tcg-card{height:clamp(130px,21vh,250px);width:auto;aspect-ratio:63/88;flex:none;transition:transform .18s var(--ease,ease),box-shadow .18s;transform:translateY(0);position:relative}
+html.layout-pc #view-playmat .hand-area .tcg-card:hover,html.layout-pc #view-playmat .hand-area .tcg-card.sel,html.layout-pc #view-playmat .hand-area .tcg-card:focus-visible{transform:translateY(calc(-50% - 10px));z-index:40;box-shadow:0 18px 40px #000c,0 0 0 2px var(--you)}
+html.layout-pc #view-playmat .hand-area .tcg-card+.tcg-card{margin-left:var(--hov,6px)}
+@media (prefers-reduced-motion:reduce){html.layout-pc #view-playmat .hand-area .tcg-card{transition:none}}
+#view-playmat .inline-next-btn{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0!important;min-height:0!important;line-height:1;aspect-ratio:1/1}
+#view-playmat .inline-next-btn .ic{display:flex;align-items:center;justify-content:center;width:auto;height:auto;margin:0;line-height:0}
+#view-playmat .inline-next-btn .ic svg.ic{width:16px;height:16px;margin:0 0 0 2px}
+#view-playmat .inline-next-btn .tx{display:block;line-height:1;margin:0;text-align:center}
+html.layout-mobile #view-playmat .inline-next-btn .ic svg.ic{width:15px;height:15px}
+.ls-wrap{margin-top:10px;text-align:left}
+.lstage{position:relative;display:grid;grid-template-columns:76px minmax(0,1fr) 76px;grid-template-rows:96px 30px 96px 74px;gap:4px;padding:6px;background:linear-gradient(180deg,var(--ae-panel1,#161b24),var(--ae-panel2,#10141b));border:1px solid var(--ae-line2,#ffffff22);overflow:hidden;font-size:calc(11px*var(--t));user-select:none}
+.ls-side{display:flex;flex-direction:column;gap:4px;min-height:0}.ls-side.b{grid-row:3}
+.ls-zone{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--ae-chip,#1d2430);clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+.ls-tag{font:800 calc(9px*var(--t))/1 var(--f-display,inherit);letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;color:#fff;background:var(--you);clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%)}
+.ls-zone.cpu .ls-tag{background:var(--cpu)}
+.ls-zv{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;min-height:12px;max-width:66px}
+.ls-row{position:relative;display:flex;flex-direction:column;min-width:0;background:#0003;border:1px solid var(--ae-line,#ffffff14)}
+.ls-lab{font:800 calc(9px*var(--t))/1 var(--f-display,inherit);letter-spacing:.1em;text-transform:uppercase;padding:3px 6px;color:var(--you)}
+.ls-row.cpu .ls-lab{color:var(--cpu)}
+.ls-slots{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:0}
+.ls-band{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:4px;background:#0006;border-block:1px solid var(--you)}
+.ls-turn{font:900 italic calc(11px*var(--t))/1 var(--f-display,inherit);color:var(--you);margin-right:8px;text-transform:uppercase}
+.ls-stp{font:800 calc(9px*var(--t))/1 var(--f-display,inherit);letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;color:var(--ae-text3,#8a93a3);background:var(--ae-chip,#1d2430);clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%);transition:background .2s,color .2s}
+.ls-stp.on{background:var(--you);color:var(--you-ink,#04140f)}
+.ls-hand{grid-column:2;display:flex;align-items:center;justify-content:center;gap:6px;background:#0003;border:1px solid var(--ae-line,#ffffff14)}
+.ls-card{position:relative;height:78px;aspect-ratio:63/88;flex:none;border-radius:4px;overflow:hidden;border:1.5px solid var(--ae-line2,#ffffff33);background:var(--ae-card2,#202836)}
+.ls-hand .ls-card{height:62px}
+.ls-card.you{box-shadow:0 0 0 1px var(--you),0 0 8px var(--you-soft)}.ls-card.cpu{box-shadow:0 0 0 1px var(--cpu)}
+.ls-card .cface{width:100%;height:100%;object-fit:cover;font-size:calc(5px*var(--t))}
+.ls-card .cface.ph .ph-txt{display:none}
+.ls-card.back,.ls-mini.back{background:repeating-linear-gradient(45deg,#101520 0 6px,#161d2b 6px 12px);border-color:var(--ae-line2,#aab3c2)}
+.ls-lv{position:absolute;left:2px;top:2px;font:900 calc(8px*var(--t))/1 var(--f-num,inherit);background:#000b;color:#fff;padding:1px 3px;border-radius:2px}.ls-lv:empty{display:none}
+.ls-gems{position:absolute;left:0;right:0;bottom:3px;display:flex;justify-content:center;gap:2px}
+.ls-gem{display:inline-block;width:9px;height:9px;background:#3aa0ff;clip-path:polygon(50% 0,100% 38%,82% 100%,18% 100%,0 38%)}
+.ls-gem.soul{background:#e5484d}
+.ls-mini{display:block;width:30px;aspect-ratio:63/88;border-radius:3px;overflow:hidden}
+.ls-mini .cface{width:100%;height:100%;font-size:calc(3px*var(--t))}
+.ls-fx{position:absolute;inset:0;pointer-events:none;z-index:5}
+.ls-fly{position:absolute;display:flex;gap:2px}.ls-fly.card{width:52px;aspect-ratio:63/88;border-radius:4px;overflow:hidden}
+.ls-fly.card .cface{width:100%;height:100%;font-size:calc(4px*var(--t))}
+.ls-badge{position:absolute;font:900 calc(12px*var(--t))/1 var(--f-display,inherit);padding:3px 8px;background:#000c;color:#fff;white-space:nowrap;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%)}
+.ls-badge.up{color:#2fd27a}.ls-badge.down{color:#ff6b74}
+.ls-beam{position:absolute;height:14px;margin-top:-7px;transform-origin:0 50%;display:flex;justify-content:space-around;align-items:center}
+.ls-beam i{width:14px;height:14px;background:var(--you);clip-path:polygon(0 0,60% 50%,0 100%,30% 50%)}
+.ls-beam.cpu i{background:var(--cpu)}
+.ls-spot{position:absolute;left:50%;top:50%;width:110px;display:flex;flex-direction:column;align-items:center;gap:4px;filter:drop-shadow(0 10px 24px #000c)}
+.ls-spot .cface{width:110px;aspect-ratio:63/88;border-radius:6px;font-size:calc(7px*var(--t))}
+.ls-spot b{font:900 italic calc(12px*var(--t))/1 var(--f-display,inherit);background:var(--you);color:var(--you-ink,#04140f);padding:3px 10px;text-transform:uppercase}
+.ls-ribbon{position:absolute;left:-5%;right:-5%;top:50%;padding:10px 0;text-align:center;font:900 italic calc(20px*var(--t))/1 var(--f-display,inherit);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,transparent,var(--you) 20%,var(--you) 80%,transparent)}
+.ls-ribbon.cpu{background:linear-gradient(90deg,transparent,var(--cpu) 20%,var(--cpu) 80%,transparent)}
+.ls-ring{position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;display:grid;place-items:center;font:900 calc(20px*var(--t))/1 var(--f-num,inherit);background:#000b;border:6px solid #ffd447;color:#ffd447}
+.ls-ring[data-c="ok"]{border-color:#2fd27a;color:#2fd27a}.ls-ring[data-c="bad"]{border-color:#ff4d57;color:#ff4d57}
+.ls-coin{position:absolute;left:50%;top:50%;margin:-39px 0 0 -39px}
+.ls-cap{margin-top:6px;min-height:1.4em;font-weight:700;color:var(--you-text,var(--you))}
+.ls-sub{margin-top:8px;font:800 calc(10px*var(--t))/1 var(--f-display,inherit);letter-spacing:.1em;text-transform:uppercase;color:var(--ae-text3,#8a93a3)}
+.ls-list{margin:6px 0 0;padding-left:20px;display:grid;gap:2px;font-size:calc(12px*var(--t))}
+.ls-list li.on{color:var(--you-text,var(--you));font-weight:700}
+html.layout-mobile .lstage{grid-template-columns:56px minmax(0,1fr) 56px;grid-template-rows:84px 26px 84px 64px}
+html.layout-mobile .ls-card{height:66px}html.layout-mobile .ls-hand .ls-card{height:52px}
+html.layout-mobile .ls-stp{padding:3px 4px;font-size:calc(8px*var(--t))}
+html.layout-mobile .ls-turn{display:none}
+.lstage{grid-template-areas:"cl cf cr" "bd bd bd" "yl yf yr" ". hd ."}
+.ls-side.l{grid-area:cl}.ls-row.cpu{grid-area:cf}.ls-side.r{grid-area:cr}.ls-band{grid-area:bd}
+.ls-side.l.b{grid-area:yl}.ls-row.you{grid-area:yf}.ls-side.r.b{grid-area:yr}.ls-hand{grid-area:hd}
+html.layout-pc #view-playmat .hand-area .tcg-card .mag-btn{top:30%;bottom:auto;left:4px;width:22px;height:22px}
 </style>
 </head>
 <body>
@@ -2591,9 +2769,9 @@ html:not(.layout-pc) .mk #view-deckbuilder.db-open-deck:not([data-dsize="min"]) 
 <g transform="translate(395.0 120.1)"><circle r="23" fill="#0d1015" stroke="var(--lg1)" stroke-width="2"/><g fill="#e5484d" stroke="#eef1f5" stroke-width="1.5" stroke-linejoin="round" transform="scale(.95)"><polygon points="-16,0 -8,-16 8,-16 16,0 8,16 -8,16"/><polygon points="-8,0 -4,-8 4,-8 8,0 4,8 -4,8" stroke="#ffffff" stroke-opacity=".6" stroke-width="1.2" fill="none" stroke-linejoin="round"/><path d="M-16 0H-8M16 0H8M-8-16L-4-8M8-16L4-8M-8 16L-4 8M8 16L4 8" stroke="#ffffff" stroke-opacity=".6" stroke-width="1.2" fill="none" stroke-linejoin="round"/></g></g><g transform="translate(470.0 250.0)"><circle r="23" fill="#0d1015" stroke="var(--lg1)" stroke-width="2"/><g fill="#2fbf71" stroke="#eef1f5" stroke-width="1.5" stroke-linejoin="round" transform="scale(.95)"><polygon points="-8,-16 8,-16 14,-9 14,9 8,16 -8,16 -14,9 -14,-9"/><polygon points="-5,-10 5,-10 8,-6 8,6 5,10 -5,10 -8,6 -8,-6" stroke="#ffffff" stroke-opacity=".6" stroke-width="1.2" fill="none" stroke-linejoin="round"/></g></g><g transform="translate(395.0 379.9)"><circle r="23" fill="#0d1015" stroke="var(--lg1)" stroke-width="2"/><g fill="#9b5de5" stroke="#eef1f5" stroke-width="1.5" stroke-linejoin="round" transform="scale(.95)"><ellipse rx="13.4" ry="16"/><ellipse rx="7" ry="9.5" stroke="#ffffff" stroke-opacity=".6" stroke-width="1.2" fill="none" stroke-linejoin="round"/><path d="M0-16V-9.5M0 16V9.5M-13.4 0H-7M13.4 0H7" stroke="#ffffff" stroke-opacity=".6" stroke-width="1.2" fill="none" stroke-linejoin="round"/></g></g><g transform="translate(245.0 379.9)"><circle r="23" fill="#0d1015" stroke="var(--lg1)" stroke-width="2"/><g fill="#eef1f5" stroke="#eef1f5" stroke-width="1.5" stroke-linejoin="round" transform="scale(.95)"><polygon points="-16,0 -11,-11.5 0,-16 11,-11.5 16,0 11,11.5 0,16 -11,11.5"/><path d="M0-16V16M-16 0H16M-11-11.5L11 11.5M11-11.5L-11 11.5" stroke="#6b7a88" stroke-opacity=".8" stroke-width="1.2" fill="none" stroke-linejoin="round"/><polygon points="-6,-6 0,-8 6,-6 8,0 6,6 0,8 -6,6 -8,0" stroke="#6b7a88" stroke-opacity=".8" stroke-width="1.2" fill="none" stroke-linejoin="round"/></g></g><g transform="translate(170.0 250.0)"><circle r="23" fill="#0d1015" stroke="var(--lg1)" stroke-width="2"/><g fill="#3aa0ff" stroke="#eef1f5" stroke-width="1.5" stroke-linejoin="round" transform="scale(.95)"><polygon points="0,-16 13.4,-8 13.4,8 0,16 -13.4,8 -13.4,-8"/><path d="M0-16V16M-13.4-8L13.4 8M13.4-8L-13.4 8" stroke="#ffffff" stroke-opacity=".6" stroke-width="1.2" fill="none" stroke-linejoin="round"/><polygon points="0,-8 7,-4 7,4 0,8 -7,4 -7,-4" stroke="#ffffff" stroke-opacity=".6" stroke-width="1.2" fill="none" stroke-linejoin="round"/></g></g><g transform="translate(245.0 120.1)"><circle r="23" fill="#0d1015" stroke="var(--lg1)" stroke-width="2"/><g fill="#ffd447" stroke="#eef1f5" stroke-width="1.5" stroke-linejoin="round" transform="scale(.95)"><ellipse rx="13.4" ry="16"/><ellipse cx="-3.5" cy="-6" rx="4" ry="6" fill="#fff" fill-opacity=".45" stroke="none" transform="rotate(-18 -3.5 -6)"/></g></g></symbol></svg>
 <nav id="app-nav" class="nav" aria-label="Main"><span class="brand" data-a="go-lobby"><svg class="lg" aria-hidden="true"><use href="#ae-logo"/></svg><span class="logo" translate="no">AETERNA</span></span><span id="app-tabs" class="mk-tabs"><button class="nv" data-a="go-lobby" data-nav="view-lobby">Home</button><button class="nv" data-a="go-play" data-nav="view-play">Play</button><button class="nv" data-a="go-decks" data-nav="view-decks">Decks</button><button class="nv" data-a="go-lib" data-nav="view-library">Library</button><button class="nv" data-a="go-howto" data-nav="view-howto">Learn</button></span><span class="sp"></span>
   <button class="ibtn colb" id="theme-btn" data-a="theme-pop" aria-label="Your colour" title="Your colour" aria-expanded="false" aria-controls="theme-pop"></button>
-  <button class="ibtn fsb" data-a="fullscreen" aria-label="Full screen" title="Full screen" aria-pressed="false">⛶</button>
   <div class="seg mini" role="group" aria-label="Mode"><button data-a="theme-mode" data-v="dark" aria-pressed="true">Dark</button><button data-a="theme-mode" data-v="light" aria-pressed="false">Light</button></div>
-  <button class="ibtn" data-a="go-history" aria-label="Match history" title="History">↺</button><button class="ibtn" data-a="go-settings" aria-label="Settings" title="Settings">⚙</button>
+  <button class="ibtn fsb" data-a="fullscreen" aria-label="Full screen" title="Full screen" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 3h7v3H6v4H3zm11 0h7v7h-3V6h-4zM3 14h3v4h4v3H3zm15 0h3v7h-7v-3h4z"/></svg></button>
+  <button class="ibtn" data-a="go-history" aria-label="Match history" title="History"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M13 3a9 9 0 11-8.5 12h3.2A6 6 0 1013 6c-1.7 0-3.2.7-4.3 1.8L11 10H4V3l2.6 2.6A9 9 0 0113 3zm-1 4h2v5.6l3.6 2.1-1 1.7L12 13.8z"/></svg></button><button class="ibtn" data-a="go-settings" aria-label="Settings" title="Settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M19.4 13a7.5 7.5 0 000-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 00-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 00-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 000 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM12 15.5a3.5 3.5 0 110-7 3.5 3.5 0 010 7z"/></svg></button>
   <button class="pchip" data-a="go-profile"><span class="av">A</span><span><b>Player</b><br><span class="mut">Offline</span></span></button>
 </nav>
 <div class="phonebar"><span class="brand" data-a="go-lobby"><svg class="lg" aria-hidden="true"><use href="#ae-logo"/></svg><span class="logo" style="font-size:17px;margin:0">AETERNA</span></span><span class="grow" id="pb-title" style="text-align:center;font-weight:800;font-size:.86em;letter-spacing:.12em;text-transform:uppercase;color:var(--text2)">Home</span><button class="ibtn colb" data-a="theme-pop" aria-label="Your colour"></button><button class="ibtn fsb" data-a="fullscreen" aria-label="Full screen" title="Full screen" aria-pressed="false">⛶</button><button class="ibtn" data-a="go-settings" aria-label="Settings">⚙</button><button class="pchip" style="padding:3px" data-a="go-profile" aria-label="Profile"><span class="av" style="width:28px;height:28px">A</span></button></div>
@@ -2614,7 +2792,7 @@ html:not(.layout-pc) .mk #view-deckbuilder.db-open-deck:not([data-dsize="min"]) 
     <div class="tiles" id="home-tiles"></div>
     <div class="tiles" style="grid-template-columns:1.2fr 1fr 1fr;padding-bottom:24px">
       <div class="card news"><span class="sec" style="margin:0">Daily missions</span><div id="home-missions"></div></div>
-      <div class="card news"><span class="sec" style="margin:0">What's new</span><b>Key Spirit is in</b><span class="sub" style="font-size:.84em">Pick one Key Spirit per deck; draws favour its copies.</span><button class="btn sm" style="align-self:flex-start" data-a="go-howto">Read the note</button></div>
+      <div class="card news"><span class="sec" style="margin:0">What's new</span><b>Key Card is in</b><span class="sub" style="font-size:.84em">Pick one Key Card per deck; draws favour its copies.</span><button class="btn sm" style="align-self:flex-start" data-a="go-howto">Read the note</button></div>
       <div class="card news" id="home-last-card"><span class="sec" style="margin:0">Last match</span><div id="home-last"></div></div></div>
     <div class="lob-foot" id="lob-foot"><span id="home-ver2" translate="no">Aeterna</span><a href="#" data-a="bug-open">Report A Bug</a><span>Unofficial non-commercial fan project</span></div>
   </div>
@@ -2743,7 +2921,7 @@ html:not(.layout-pc) .mk #view-deckbuilder.db-open-deck:not([data-dsize="min"]) 
       <div class="dpane scroll db-dk-list" id="db-dk-list" data-pane="list" role="tabpanel"></div>
       <div class="dpane scroll db-pane" data-pane="curve" role="tabpanel"><div id="db-dk-stats"></div><ul class="db-check" id="db-check"></ul></div>
       <div class="dpane scroll db-pane" data-pane="look" role="tabpanel"><div id="db-look" class="db-look"></div></div>
-      <div class="dact"><button class="btn sm" id="db-save" data-a="db-save" title="Save this deck">Save</button><button class="btn sm" data-a="db-import">Import</button><button class="btn sm" data-a="db-export">Export</button><button class="btn sm" data-a="db-share">Share</button><button class="btn sm" data-a="db-test">Test Hand</button><span class="grow"></span><button class="btn yes sm" data-a="db-play-now" id="db-play-now">Play ▶</button></div>
+      <div class="dact"><button class="btn sm" id="db-save" data-a="db-save" title="Save this deck">Save</button><button class="btn sm" data-a="db-import">Import</button><button class="btn sm" data-a="db-export">Export</button><button class="btn sm" data-a="db-share">Share</button><button class="btn sm" data-a="db-test">Test Hand</button><button class="btn yes sm" data-a="db-play-now" id="db-play-now">Play</button></div>
     </aside>
     <div class="mbar" id="db-deckbar" data-a="db-sheet" data-v="deck" role="button" tabindex="0"></div>
   </div>
@@ -2756,8 +2934,8 @@ html:not(.layout-pc) .mk #view-deckbuilder.db-open-deck:not([data-dsize="min"]) 
       <select id="dk-sort" class="in" aria-label="Sort"><option value="slot">Slot</option><option value="played">Last played</option><option value="name">Name</option><option value="wr">Win rate</option><option value="cards">Cards</option></select>
       <button class="btn" data-a="dk-import">Import</button><button class="btn pri" data-a="dk-new">+ New deck</button></div>
     <div class="dgrid" id="dk-list" aria-label="My decks"></div>
-    <div class="row" style="gap:10px;align-items:center;flex-wrap:wrap"><div class="sec grow" style="margin:0">Starter decks · read only</div><div class="seg" role="group" aria-label="Starter deck format" id="dk-sfmt"><button data-a="dk-sfmt" data-v="standard" aria-pressed="false">Standard</button><button data-a="dk-sfmt" data-v="eternal" aria-pressed="false">Eternal</button></div></div>
-    <div id="dk-starters" aria-label="Starter decks"></div>
+    <div class="row" style="gap:10px;align-items:center;flex-wrap:wrap"><div class="sec grow" style="margin:0">Starter And Ready Decks · Read Only</div><div class="seg" role="group" aria-label="Starter deck format" id="dk-sfmt"><button data-a="dk-sfmt" data-v="standard" aria-pressed="false">Standard</button><button data-a="dk-sfmt" data-v="eternal" aria-pressed="false">Eternal</button></div></div>
+    <div id="dk-starters" aria-label="Starter and official ready decks"></div>
     <div class="sec" id="dk-ready-sec">Official ready decks · read only</div>
     <div id="dk-ready" aria-label="Official ready decks"></div>
   </div>
@@ -2804,7 +2982,7 @@ html:not(.layout-pc) .mk #view-deckbuilder.db-open-deck:not([data-dsize="min"]) 
 </div></div>
 <div id="view-playmat" class="app-view">
   <div id="app" class="viewport" tabindex="-1"></div>
-  <button id="fe-btn" class="btn-nav-small" data-a="field-fx" title="Effects in force on the Field" aria-label="Effects in force on the Field">✦ Effects</button>
+  <button id="fe-btn" class="btn-nav-small" data-a="field-fx" title="Effects in force on the Field" aria-label="Effects in force on the Field"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/></svg><span class="fe-l">Effects</span></button>
 </div>
 
 <div id="log-drawer"><div class="ld-head"><span>📜 Game Log</span><span class="ld-acts"><button class="btn-nav-small" data-a="log-copy" id="log-copy">Copy</button><button class="btn-nav-small" data-a="log-close">Close ✕</button></span></div><div class="ld-body" id="ld-body"></div></div>
@@ -2885,9 +3063,13 @@ const titleCase = s => { let first = true; return String(s == null ? '' : s).spl
   const m = /^([^A-Za-z]*)([a-z])(.*)$/.exec(w);
   if (m && (first || !TC_MINOR.has(m[2] + m[3]))) w = m[1] + m[2].toUpperCase() + m[3];
   if (/[A-Za-z]/.test(w)) first = false; return w; }).join(' '); };
+/* 2026-11-08 owner review: one way to write a rule word or label: underscores become spaces, an all-capital word (ADVENT,
+   HEAVY_EXHAUST) is written as a normal word, known abbreviations stay capital, then the usual Title Case. Display only. */
+const TC_ABBR = new Set(['BP', 'LV', 'CPU', 'EX', 'X', 'XX', 'XV', 'CP', 'AX', 'TX', 'RV', 'PC', 'OK', 'ID']);
+const termCase = s => titleCase(String(s == null ? '' : s).replace(/_/g, ' ').split(' ').map(w => (/^[A-Z][A-Z'-]{2,}$/.test(w) && !TC_ABBR.has(w) ? w[0] + w.slice(1).toLowerCase() : w)).join(' '));
 /* v0.26 seeded randomness: every match has a seed (G.rec.seed), so the same seed + decks + inputs replay the same match (idea from the Aegis input record). mulberry32. */
 let RNG_STATE = 1;
-/* Aeterna house rule (owner, 2026-10-21): the Key Spirit — one Spirit card per deck marked in the deck builder; while no copy of it is
+/* Aeterna house rule (owner, 2026-10-21): the Key Card — one card per deck (any type since 2026-11-08) marked in the deck builder; while no copy of it is
    in the Hand or on the Field, draws from the Deck favour its copies. 2x per copy to start, sized by cpu_bench (docs/mechanics/key-spirit.md). */
 const KEY_WEIGHT = 2;
 function seedRng(seed) { RNG_STATE = (seed >>> 0) || 1; }
@@ -3137,7 +3319,7 @@ function bindHost(h) {
    type: 'Spirit' | 'Nexus' | 'Magic'      symbol: card color     symbols: number of symbols
    reduction: {color: n}         levels: [{cores, bp}]  (Nexus levels have no bp)
    --------------------------------------------------------------------- */
-const VERSION = '0.220.0';
+const VERSION = '0.221.0';
 const CARDS = {};
 function defCard(o) {
   CARDS[o.id] = Object.assign({ type: 'Spirit', reduction: {}, symbols: 1, families: [], keywords: [], implemented: true, desc: 'Vanilla test card (no effect).', block: 'A' }, o);
@@ -10583,11 +10765,11 @@ function validateDeck(d, format, key) {
   if (total < 40) errors.push(`Needs at least 40 cards (has ${total}).`);
   if (Object.keys(d).filter(id => CARDS[id] && CARDS[id].contract).length > 1) errors.push('Only one type of Contract card is allowed.');
   if (Object.keys(d).some(id => CARDS[id] && CARDS[id].token && d[id] > 0)) errors.push('Token cards cannot be put into a Deck.');
-  if (key != null) {                     // Key Spirit (Aeterna house rule, v0.103.0): optional 3rd argument; the marked key must be a Spirit with at least one copy in the deck
+  if (key != null) {                     // Key Card (Aeterna house rule, v0.103.0; any card type since 2026-11-08, owner): optional 3rd argument; the marked key must have at least one copy in the deck
     const kc = CARDS[key];
-    if (!kc) errors.push(`Key Spirit: unknown card (${key}).`);
-    else if (kc.type !== 'Spirit' || kc.token) errors.push(`${kc.name} (${key}) cannot be the Key Spirit: a Spirit card is required.`);
-    else if (!(d[key] > 0)) errors.push(`${kc.name} (${key}) must be in the Deck to mark it as the Key Spirit.`);
+    if (!kc) errors.push(`Key Card: unknown card (${key}).`);
+    else if (kc.token) errors.push(`${kc.name} (${key}) cannot be the Key Card: a Token never goes in a Deck.`);
+    else if (!(d[key] > 0)) errors.push(`${kc.name} (${key}) must be in the Deck to mark it as the Key Card.`);
   }
   const byName = {};
   for (const [id, n] of Object.entries(d)) {
@@ -10600,17 +10782,17 @@ function validateDeck(d, format, key) {
   for (const [nm, n] of Object.entries(byName)) if (n > 3) errors.push(`${nm}: max 3 copies with the same name (has ${n}).`);
   return { total, errors, ok: errors.length === 0, format };
 }
-/* Key Spirit (Aeterna house rule, v0.103.0): a marked key resolves only while it is a Spirit with at least one copy in the deck;
+/* Key Card (Aeterna house rule, v0.103.0; was Key Card until 2026-11-08): a marked key resolves while it is any non-Token card with at least one copy in the deck;
    decks without one draw exactly as before. pickKey is the CPU's deterministic pick (most copies, then the smallest id) for a
    player-built deck it uses without a marked key. */
-const keyOfDeck = (d, key) => key != null && CARDS[key] && CARDS[key].type === 'Spirit' && !CARDS[key].token && (d && d[key]) > 0 ? key : null;
+const keyOfDeck = (d, key) => key != null && CARDS[key] && !CARDS[key].token && (d && d[key]) > 0 ? key : null;
 const pickKey = d => {
   let best = null, bn = 0;
   for (const [id, n] of Object.entries(d || {})) if (n > 0 && CARDS[id] && CARDS[id].type === 'Spirit' && !CARDS[id].token && (n > bn || (n === bn && id < best))) { best = id; bn = n; }
   return best;
 };
 const fmtName = f => (f === 'standard' ? 'STANDARD' : 'ETERNAL');
-const fmtButton = f => (f === 'standard' ? 'STANDARD' : 'ETERNAL (PREVIEW)');      // button text: Eternal is a preview while most Eternal cards are partial (owner, 2026-10-21)
+const fmtButton = f => (f === 'standard' ? 'STANDARD' : 'ETERNAL');      // button text (owner 2026-11-08: Eternal is playable now, the "(PREVIEW)" label of 2026-10-21 is gone)
 function setFormat(f) {
   FORMAT = f === 'standard' ? 'standard' : 'eternal';
   try { localStorage.setItem(FORMAT_KEY, FORMAT); } catch (e) { /* blocked */ }
@@ -10736,7 +10918,7 @@ function loadSlots() {
   try {
     const o = JSON.parse(localStorage.getItem(SLOT_KEY));
     if (o && Array.isArray(o.slots) && o.slots.length === SLOT_COUNT) {
-      SLOTS = o.slots.map((x, i) => Object.assign({ name: String(x && x.name || 'Deck ' + (i + 1)).slice(0, 24), cards: cleanDeck(x && x.cards) }, x && x.used ? { used: true } : {}, x && x.look && typeof x.look === 'object' ? { look: x.look } : {}, x && x.key && CARDS[x.key] && CARDS[x.key].type === 'Spirit' ? { key: x.key } : {}, x && x.cover && CARDS[x.cover] ? { cover: x.cover } : {}));   // cover: chosen Deck look cover card (kept on reload since v0.205.1); used: listed on My decks (v0.93.0); look: Deck look (v0.94.0); key: marked Key Spirit (v0.103.0)
+      SLOTS = o.slots.map((x, i) => Object.assign({ name: String(x && x.name || 'Deck ' + (i + 1)).slice(0, 24), cards: cleanDeck(x && x.cards) }, x && x.used ? { used: true } : {}, x && x.look && typeof x.look === 'object' ? { look: x.look } : {}, x && x.key && CARDS[x.key] && CARDS[x.key].type === 'Spirit' ? { key: x.key } : {}, x && x.cover && CARDS[x.cover] ? { cover: x.cover } : {}));   // cover: chosen Deck look cover card (kept on reload since v0.205.1); used: listed on My decks (v0.93.0); look: Deck look (v0.94.0); key: marked Key Card (v0.103.0)
       ACTIVE_SLOT = Number.isInteger(o.active) && o.active >= 0 && o.active < SLOT_COUNT ? o.active : 0; return;
     }
   } catch (e) { /* ignore */ }
@@ -10759,7 +10941,7 @@ function loadPrebuilt(id) {
   const d = PREBUILT.find(x => x.id === id); if (!d) return false;
   PLAYER_DECK = cleanDeck(d.cards); if (SLOTS[ACTIVE_SLOT].name.startsWith('Deck ')) SLOTS[ACTIVE_SLOT].name = d.name.slice(0, 24); SLOTS[ACTIVE_SLOT].key = d.key || null; saveDeck(); return true;
 }
-let CPU_DECK_NAME = '', CPU_KEY = null;                 // CPU_KEY: the CPU seat's Key Spirit, resolved with the deck pick (v0.103.0)
+let CPU_DECK_NAME = '', CPU_KEY = null;                 // CPU_KEY: the CPU seat's Key Card, resolved with the deck pick (v0.103.0)
 function cpuDeckFor(format) {                          // the CPU deck: the chosen one when legal in this format, else a random legal prebuilt deck
   const sel = SETTINGS.cpuDeck;
   if (sel === 'mine') { CPU_DECK_NAME = 'Mirror of ' + SLOTS[ACTIVE_SLOT].name; CPU_KEY = keyOfDeck(PLAYER_DECK, SLOTS[ACTIVE_SLOT] && SLOTS[ACTIVE_SLOT].key) || pickKey(PLAYER_DECK); return Object.assign({}, PLAYER_DECK); }
@@ -10790,7 +10972,7 @@ const fnv = (h, t) => { let x = h == null ? 2166136261 : h; for (let i = 0; i < 
 /* v0.26 input record: every prompt answer (m), field pick (k:'pick') and board action (a) of the human, in order */
 function recIn(o) { if (G && G.rec && !G.rec.closed && !G.over) { let x = o; try { x = JSON.parse(JSON.stringify(o)); } catch (e) { G.rec.lossy = true; x = { lossy: true }; } G.rec.inputs.push(x); } }
 let SIM_DECK_B = null;   // test hook (?sim=1 only): the second CPU deck
-let SIM_DECK_B_KEY = null;   // test hook (?sim=1 only): the second CPU deck's Key Spirit (v0.103.0)
+let SIM_DECK_B_KEY = null;   // test hook (?sim=1 only): the second CPU deck's Key Card (v0.103.0)
 let SIM_HUMAN = false;   // test hook (?sim=1 only, v0.83.0): the first seat is a human whose prompts go through io.decide (headless scripted answers)
 let DELAYS = 0;          // v0.87.0 (F5): engine pauses still running; engineIdle() lets tests wait on the state instead of a fixed time
 const delay = ms => new Promise(r => { DELAYS++; setTimeout(() => { DELAYS--; r(); }, SIM || (REPLAY && REPLAY.fast) ? 0 : Math.round(ms * (SPEEDS[SETTINGS.speed] || 1))); });
@@ -11722,9 +11904,9 @@ function releaseStandby(force) {
 const poss = p => (p.key === 'player' && !p.cpu ? 'Your' : p.name + "'s");
 const who = p => (p.key === 'player' && !p.cpu ? 'You' : p.name);
 
-/* Key Spirit draws (Aeterna house rule, v0.103.0): while a deck's marked Key Spirit has no copy in the Hand or on the Field,
+/* Key Card draws (Aeterna house rule, v0.103.0): while a deck's marked Key Card has no copy in the Hand or on the Field,
    every draw from the Deck favours its copies (weight KEY_WEIGHT per copy vs 1). The weighted pick reads the seeded RNG exactly
-   once, and only while the rule is active, so decks without a Key Spirit draw exactly as before (replay/sim determinism). */
+   once, and only while the rule is active, so decks without a Key Card draw exactly as before (replay/sim determinism). */
 const keyDrawActive = p => !!p.keySpirit && !(G && G.over) && !p.hand.some(h => h.id === p.keySpirit) && !fieldList(p).some(f => f.id === p.keySpirit);
 function drawKeyFirst(p) {                       // the picked Key copy moves to the front first, so the following natural draws keep their order
   const ks = p.keySpirit; let tot = 0;
@@ -12577,7 +12759,7 @@ function modalKind(c) {
   const t = c.title || '', vis = (c.buttons || []).filter(b => !b.hidden);
   return /Flash Timing/.test(t) ? 'FLASH TIMING' : /^Pay for /.test(t) ? 'PAYMENT' : /VICTORY|DEFEAT|MATCH OVER/.test(t) ? 'RESULT'
     : /Burst/.test(t) ? 'BURST' : /Order of triggered/.test(t) ? 'EFFECT ORDER' : /^(✨|🛡|⚡)/.test(t) ? 'EFFECT'
-    : /Coin|Starting Hand|Contract card/.test(t) ? 'MATCH SETUP' : /Card Detail/.test(t) ? 'CARD'
+    : /^Chapter \d+ of 16/.test(t) ? 'LEARN' : /Coin|Starting Hand|Contract card/.test(t) ? 'MATCH SETUP' : /Card Detail/.test(t) ? 'CARD'
     : /AREA|ZONE|SOUL STATE|TRASH|DECK|HAND|LIFE|RESERVE|COUNT|VOID|BANISHED/.test(t) ? 'ZONE'
     : vis.length <= 1 ? 'INFO' : 'CHOICE';
 }
@@ -12591,18 +12773,32 @@ function modalBtns() {
 }
 /* 2026-11-08 Stage 2d: one original SVG icon set for dialog titles and buttons, replacing the system emoji (they differed per device and clashed with the theme).
    Display only: the engine still sends its plain strings; modalKind() keeps reading the raw title. Unknown symbols stay as text. */
+/* 2026-11-08 owner review: every icon is a filled silhouette in the theme colour (no system emoji, no outline glyphs);
+   a symbol with no fitting silhouette (the swirl) is dropped. One set for dialogs, buttons, the battle header and the hand. */
+const MAG_D = 'M10 2a8 8 0 016.3 12.9l5.4 5.4-1.4 1.4-5.4-5.4A8 8 0 1110 2zm0 3a5 5 0 100 10 5 5 0 000-10z';
+const SWORD_D = 'M22 2l-.6 4.5-9.9 9.9-3.9-3.9L17.5 2.6zM4.9 12.1l1.4-1.4 7 7-1.4 1.4zM7.8 16.2l1.6 1.6-4.3 4.3a1.13 1.13 0 01-1.6-1.6z';
 const IC_D = {
-  '✨': 'M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z', '⚡': 'M13 2L4 14h7l-1 8 9-12h-7z', '🛡': 'M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z',
-  '🧊': 'M12 2l9 5v10l-9 5-9-5V7zM12 12l9-5M12 12v10M12 12L3 7', '💥': 'M12 1l2.5 6.5L21 5l-3 6.5L23 14l-6.5 1L15 22l-3-5.5L9 22l-1.5-7L1 14l5-2.5L3 5l6.5 2.5z',
-  '🪙': 'M12 3a9 9 0 100 18 9 9 0 000-18zM12 8a4 4 0 100 8 4 4 0 000-8z', '📜': 'M6 3h12v15a3 3 0 01-3 3H6zM6 3a3 3 0 00-3 3v1h3M9 8h6M9 12h6M9 16h4',
-  '🎴': 'M5 4h10a1 1 0 011 1v15a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1zM18 7l2 .5-3 13', '🔎': 'M10 3a7 7 0 100 14 7 7 0 000-14zM15 15l6 6',
-  '✖': 'M5 5l14 14M19 5L5 19', '🗡': 'M14 3l7-1-1 7-9 9-3-3zM5 16l3 3M3 21l3-3', 'ℹ': 'M12 3a9 9 0 100 18 9 9 0 000-18zM12 11v6M12 7.5v.5',
-  '💎': 'M6 3h12l4 6-10 13L2 9zM2 9h20M9 3l-2 6 5 13 5-13-2-6', '📤': 'M12 15V3M7 8l5-5 5 5M4 15v5h16v-5', '➡': 'M4 12h16M14 6l6 6-6 6', '↩': 'M9 5L4 10l5 5M4 10h10a6 6 0 010 12h-3',
-  '🔄': 'M20 8a8 8 0 00-14-2M4 4v4h4M4 16a8 8 0 0014 2M20 20v-4h-4', '⚔': 'M4 4l16 16M20 4L4 20', '🌀': 'M12 12m-1 0a1 1 0 102 0 1 1 0 10-2 0M12 8a4 4 0 11-4 4 7 7 0 117 7',
-  '▶': 'M7 4l13 8-13 8z', '◀': 'M17 4L4 12l13 8z', '⏮': 'M6 4v16M20 4L8 12l12 8z', '⏭': 'M18 4v16M4 4l12 8L4 20z', '💾': 'M4 4h13l3 3v13H4zM8 4v6h8V4M8 20v-6h8v6'
+  '✨': 'M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z', '✦': 'M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z',
+  '⚡': 'M13.5 1L3.5 14h7L9 23 20.5 9.5h-7.2z', '🛡': 'M12 1.5L21 5v6.2c0 5.4-3.8 9.8-9 11.3-5.2-1.5-9-5.9-9-11.3V5z',
+  '🧊': 'M12 1.5l9.5 5.3v10.4L12 22.5l-9.5-5.3V6.8z', '💥': 'M12 1l2.5 6.5L21 5l-3 6.5L23 14l-6.5 1L15 22l-3-5.5L9 22l-1.5-7L1 14l5-2.5L3 5l6.5 2.5z',
+  '🪙': 'M12 2a10 10 0 110 20 10 10 0 010-20zm0 4a6 6 0 100 12 6 6 0 000-12z', '📜': 'M5 3h12a3 3 0 013 3v12a3 3 0 01-3 3H8a3 3 0 01-3-3V7H3V5a2 2 0 012-2zm4 5v2h8V8zm0 4v2h8v-2zm0 4v2h5v-2z',
+  '🎴': 'M5.5 2h9A2 2 0 0116.5 4v16a2 2 0 01-2 2h-9a2 2 0 01-2-2V4a2 2 0 012-2zM18 5.5l1.9.5a2 2 0 011.4 2.4L18 20.6z', '🔎': MAG_D, '🔍': MAG_D,
+  '✖': 'M4.2 6.3l2.1-2.1L12 9.9l5.7-5.7 2.1 2.1-5.7 5.7 5.7 5.7-2.1 2.1-5.7-5.7-5.7 5.7-2.1-2.1 5.7-5.7z', '🗡': SWORD_D, '⚔': SWORD_D,
+  'ℹ': 'M12 2a10 10 0 110 20 10 10 0 010-20zm-1.3 8v8h2.6v-8zm0-4v2.6h2.6V6z', '💎': 'M6 3h12l4.5 6L12 22 1.5 9z',
+  '📤': 'M12 2l6 6h-4v7h-4V8H6zM3 14h3v5h12v-5h3v8H3z', '➡': 'M3 10h11V5l8 7-8 7v-5H3z', '↩': 'M9 3v4h6a7 7 0 010 14h-3v-3h3a4 4 0 000-8H9v4L2 8.5z',
+  '🔄': 'M12 3a9 9 0 018.5 6H23l-4 5-4-5h2.2A6 6 0 006.4 8L4 6.2A9 9 0 0112 3zM1 15l4-5 4 5H6.8a6 6 0 0010.8 1l2.4 1.8A9 9 0 013.5 15z', '↻': 'M12 3a9 9 0 018.5 6H23l-4 5-4-5h2.2A6 6 0 106.3 15.7l-2.4 1.8A9 9 0 0112 3z',
+  '▶': 'M6 3l15 9-15 9z', '◀': 'M18 3L3 12l15 9z', '⏮': 'M4 3h3v18H4zM21 3L8 12l13 9z', '⏭': 'M17 3h3v18h-3zM3 3l13 9-13 9z',
+  '💾': 'M3 3h14l4 4v14H3zm4 0v6h9V3zm0 11v7h10v-7z', '🚫': 'M12 2a10 10 0 110 20 10 10 0 010-20zm0 3a7 7 0 00-5.6 11.2l9.8-9.8A7 7 0 0012 5zm5.6 2.8l-9.8 9.8A7 7 0 0017.6 7.8z',
+  '⚠': 'M12 2l11 20H1zm-1.3 7v6h2.6V9zm0 8v2.6h2.6V17z', '📄': 'M5 2h9l6 6v14H5zM8 11v2h9v-2zm0 4v2h9v-2z',
+  '⛶': 'M3 3h7v3H6v4H3zm11 0h7v7h-3V6h-4zM3 14h3v4h4v3H3zm15 0h3v7h-7v-3h4z', '☺': 'M12 2a10 10 0 110 20 10 10 0 010-20zM8.5 8a1.5 1.5 0 100 3 1.5 1.5 0 000-3zm7 0a1.5 1.5 0 100 3 1.5 1.5 0 000-3zM7 14a5 5 0 0010 0z',
+  '⚙': 'M19.4 13a7.5 7.5 0 000-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 00-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 00-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 000 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM12 15.5a3.5 3.5 0 110-7 3.5 3.5 0 010 7z',
+  '＋': 'M10.5 3h3v7.5H21v3h-7.5V21h-3v-7.5H3v-3h7.5z', '▦': 'M8 2h11a2 2 0 012 2v13a2 2 0 01-2 2H8a2 2 0 01-2-2V4a2 2 0 012-2zM3 6h1.5v13.5A1.5 1.5 0 006 21h12v1.5H5.5A2.5 2.5 0 013 20z',
+  '▣': 'M4 3h7a3 3 0 013 3v15a2.5 2.5 0 00-2.5-2.5H4zM20 3h-3a3 3 0 00-2 .8V20a2.5 2.5 0 012-1h3z', '?': 'M12 2a10 10 0 110 20 10 10 0 010-20zm-1.4 14.3V19h2.8v-2.7zM12 5.5c-2.4 0-4 1.4-4.2 3.6h2.8c.1-.9.6-1.4 1.4-1.4.9 0 1.4.5 1.4 1.2 0 .7-.4 1.1-1.3 1.7-1.2.8-1.8 1.6-1.7 3.3v.4h2.7v-.3c0-.8.3-1.2 1.2-1.8 1.1-.7 1.9-1.6 1.9-3.1 0-2.1-1.7-3.6-4.2-3.6z', '－': 'M3 10.5h18v3H3z', '🌀': ''
 };
-const IC_RE = new RegExp('(' + Object.keys(IC_D).join('|') + ')️?', 'g');
-const iconize = t => esc(t).replace(IC_RE, (m, k) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC_D[k]}"/></svg>`);
+/** one silhouette as inline SVG (k = the symbol); '' for an unknown or dropped symbol */
+const icoSVG = (k, cls) => IC_D[k] ? `<svg class="ic${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${IC_D[k]}"/></svg>` : '';
+const IC_RE = new RegExp('(' + Object.keys(IC_D).filter(k => !'?▦▣＋－'.includes(k)).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')️? ?', 'g');   // tile-only symbols ('?', the grids, + / -) are never read out of a label
+const iconize = t => esc(t).replace(IC_RE, (m, k) => icoSVG(k));
 function paintModal() {
   const c = MODAL.cfg, kind = modalKind(c), btns = modalBtns(), vis = btns.filter(b => !b.hidden);
   const yes = kind !== 'RESULT' && kind !== 'MATCH SETUP' && vis.length >= 2 && vis.filter(b => /\bprimary\b/.test(b.cls || '')).length === 1 && vis.every(b => /\b(primary|cancel)\b/.test(b.cls || ''));
@@ -12611,9 +12807,38 @@ function paintModal() {
   $('modal-actions').classList.toggle('vlist', !!c.flash && MODAL.stage === 1);
   const mb = dq('#action-modal .modal-box');
   if (mb) { mb.classList.toggle('wide', !!c.wide); mb.dataset.kind = kind; mb.classList.toggle('lose', kind === 'RESULT' && /DEFEAT/.test(c.title)); }
-  $('modal-actions').innerHTML = btns.map((b, i) => b.hidden ? '' :
+  /* 2026-11-08 owner review: an option that is a card becomes one fixed-size button - its text on the left (scrolls past three lines),
+     the card picture on the right (tap = card info); the separate card strip above the buttons then drops the cards it repeats */
+  const cid = cardOfBtn(c);
+  const used = new Set();
+  const cardBtn = (b, i, id) => {
+    used.add(id); const card = CARDS[id], lab = String(b.label || '').replace(IC_RE, '').trim();
+    const tx = cbNorm(lab) === cbNorm(card.name) ? `${esc(card.name)}<span class="cb-fx">${esc(plainFx(card))}</span>` : esc(lab);
+    return `<button class="modal-btn cardbtn ${b.cls || ''}" ${b.dis ? 'disabled' : ''} data-mi="${i}"><span class="cb-tx">${tx}</span><span class="cb-art" data-cbzoom="${esc(id)}" title="Card info">${cardFaceHTML(card, false)}</span></button>`;
+  };
+  $('modal-actions').innerHTML = btns.map((b, i) => b.hidden ? '' : cid(b) ? cardBtn(b, i, cid(b)) :
     `<button class="modal-btn ${b.cls || ''}${yes && /\bprimary\b/.test(b.cls || '') ? ' yes' : ''}" ${b.dis ? 'disabled' : ''} data-mi="${i}">${iconize(titleCase(b.label))}</button>`).join('')
-    + (c.peek && G ? '<button class="modal-btn blue" data-peek="1">🔍 View Field</button>' : '');
+    + (c.peek && G ? `<button class="modal-btn blue" data-peek="1">${icoSVG('🔍')}View Field</button>` : '');
+  $('modal-actions').classList.toggle('cards', used.size > 0);
+  if (used.size) {
+    dqa('#modal-card-desc .card-strip .mull-card').forEach(e => { if (used.has(e.dataset.v)) e.remove(); });
+    dqa('#modal-card-desc .card-strip').forEach(e => { if (!e.children.length) { const h = e.previousElementSibling; if (h && h.classList.contains('strip-head')) h.remove(); e.remove(); } });
+  }
+}
+const cbNorm = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+/** effect text of a card as one plain line (for the card buttons) */
+const plainFx = card => String(card.desc || card.text || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+/** which card a dialog button stands for: its value is a card id of the dialog, or its label starts with the name of one */
+function cardOfBtn(c) {
+  const ids = (c.cards || []).map(x => (typeof x === 'string' ? x : x && x.id)).filter(id => CARDS[id]);
+  if (!ids.length) return () => null;
+  const byName = ids.map(id => [cbNorm(CARDS[id].name), id]).filter(x => x[0]).sort((a, b) => b[0].length - a[0].length);
+  return b => {
+    if (!b || b.value == null || b.hidden) return null;
+    if (typeof b.value === 'string' && ids.includes(b.value)) return b.value;
+    const l = cbNorm(String(b.label || '').replace(IC_RE, ''));
+    const hit = byName.find(([n]) => l.startsWith(n)); return hit ? hit[1] : null;
+  };
 }
 /* a message of the page itself (log, glossary, import notes): a plain modal, not an engine decision, so it is not part of the port record */
 function uiInfo(title, html) { return modal({ uiOnly: true, title, html, buttons: [{ label: 'Close', cls: 'cancel', value: null }] }); }
@@ -12843,20 +13068,21 @@ function effectTextHTML(card, head) {
 }
 function cardDetailHTML(card, noArt) {
   const col = `var(--color-${card.symbol})`;
-  const pills = (card.keywords || []).map(k => `<span class="glossary-pill" data-a="gloss" data-v="${k}">${k}</span>`).join(' ');
+  const pills = (card.keywords || []).map(k => `<span class="glossary-pill" data-a="gloss" data-v="${k}">${esc(termCase(k))}</span>`).join(' ');
   const lv = card.type === 'Magic' ? `Timing: ${(card.magic ? card.magic.timing : ['MAIN']).map(x => x === 'MAIN' ? 'Main' : 'Flash').join(' / ')}` : card.levels.map((L, i) => card.countLv ? `LV${i + 1}: Count ${L.cores}` : `LV${i + lvBase(card)}: ${L.cores} core${L.cores === 1 ? '' : 's'}${L.bp != null ? ' / ' + L.bp + ' BP' : ''}`).join('<br>');
   const red = Object.entries(card.reduction || {}).map(([k, n]) => `${cap(k)} ×${n}`).join(', ') || 'none';
-  const art = noArt ? '' : `<div class="art-thumb" data-a="zoom" data-v="${esc(card.id)}" title="Tap to enlarge">${cardFaceHTML(card, false)}<span class="zoom-ic">🔍</span></div>`;
-  return `${art}<div class="cd-info" style="border:2px solid ${col};border-radius:6px;padding:8px;text-align:left;margin-bottom:8px;">
+  const art = noArt ? '' : `<div class="art-thumb" data-a="zoom" data-v="${esc(card.id)}" title="Tap to enlarge">${cardFaceHTML(card, false)}<span class="zoom-ic">${icoSVG('🔍')}</span></div>`;
+  const fam = `<div class="cd-fam" style="font-size:calc(8.5px*var(--t));margin-top:3px;"><b>Family:</b> ${(card.families || []).length ? card.families.map(f => esc(f)).join(', ') : 'None'}</div>`;
+  return `${noArt ? '' : '<div class="cd-split"><div class="cd-scroll">'}<div class="cd-info" style="border:2px solid ${col};border-radius:6px;padding:8px;text-align:left;margin-bottom:8px;">
       <div style="display:flex;justify-content:space-between;align-items:center;"><b>${esc(card.name)}</b>
         <span class="cd-cost" style="background:${col};color:${['yellow', 'white'].includes(card.symbol) ? '#141922' : '#fff'};">Cost ${card.cost}</span></div>
       <div style="font-size:calc(8.5px*var(--t));color:var(--text-muted);margin-top:3px;">${esc(card.token ? 'Token Spirit' : card.type)} · ${esc(cap(card.symbol))} · ${card.symbols} symbol${card.symbols === 1 ? '' : 's'} · Reduction: ${esc(red)}</div>
-      ${(card.families || []).length ? `<div class="cd-fam" style="font-size:calc(8.5px*var(--t));margin-top:3px;"><b>Family:</b> ${card.families.map(f => esc(f)).join(', ')}</div>` : ''}
+      ${fam}
       <div class="cd-lv" style="font-size:calc(8.5px*var(--t));margin-top:3px;">${lv}</div>
       ${noArt ? '' : legalityHTML(card)}
       ${pills ? `<div style="margin-top:4px;">${pills}</div>` : ''}</div>
     <div style="font-size:calc(9.5px*var(--t));text-align:left;background:rgba(255,255,255,.05);padding:6px;border-radius:4px;border:1px solid var(--border-line);">
-      <b>Effect text:</b>${effectTextHTML(card, false)}${card.implemented ? '' : card.partial ? '<div class="warn-note">⚠ Only part of this effect text is implemented in this build yet.' + residualHTML(card) + '</div>' : '<div class="warn-note">⚠ This effect is not implemented in this build yet.</div>'}</div>`;
+      <b>Effect text:</b>${effectTextHTML(card, false)}${card.implemented ? '' : card.partial ? '<div class="warn-note">⚠ Only part of this effect text is implemented in this build yet.' + residualHTML(card) + '</div>' : '<div class="warn-note">⚠ This effect is not implemented in this build yet.</div>'}</div>${noArt ? '' : `</div>${art}</div>`}`;
 }
 const residualHTML = card => (card.residual && card.residual.length ? '<br>Not implemented yet:<ul style="margin:2px 0 0 14px;padding:0;">' + card.residual.map(r => `<li>${esc(r)}</li>`).join('') + '</ul>' : '');
 /* v0.155.0 (batch 4, mockup art()): a card without a picture gets generated art (colour glow, ridges, a silhouette by type); drawn by code from the card id, no printed artwork */
@@ -12984,7 +13210,7 @@ async function showCardDetail(id, ctx, uid, back) {
   buttons.push({ label: 'Close', cls: 'cancel', value: null });
   /* v0.105.1 fix (regression R15): with inst (a hand card mid-match) this menu carries the played action, so it records again -
      v0.104's uiOnly tagging was for view-only dialogs and wrongly swallowed these action menus (the replay diverged at a hand tap) */
-  const v = await modal({ uiOnly: !inst, title: '🎴 Card Detail', html: showB ? cardDetailHTML(sideCard, true) : cardDetailHTML(card), buttons });
+  const v = await modal({ uiOnly: !inst, wide: true, title: '🎴 Card Detail', html: showB ? cardDetailHTML(sideCard, true) : cardDetailHTML(card), buttons });
   if (v === 'flip' && sideCard) { showCardDetail(id, ctx, uid, !showB); return; }
   if (inst) { runHandAction(G.p.player, inst, v); return; }
   if (ctx === 'deck' && (v === 'add' || v === 'sub')) {
@@ -13173,6 +13399,14 @@ function showRules() {
 /* ---------------------------------------------------------------------
    RENDERING
    --------------------------------------------------------------------- */
+/* 2026-11-08 owner review: the PC hand shows the top half of bigger cards and never scrolls; the cards overlap just enough to fit */
+function fitHand() {
+  const h = document.querySelector('#view-playmat [data-scroll="hand"]'); if (!h) return;
+  const cs = [...h.querySelectorAll(':scope > .tcg-card')];
+  if (!isPC() || cs.length < 2) { h.style.removeProperty('--hov'); return; }
+  const w = cs[0].getBoundingClientRect().width, room = h.clientWidth - 16, need = cs.length * w + (cs.length - 1) * 6;
+  h.style.setProperty('--hov', need <= room ? '6px' : Math.floor((room - cs.length * w) / (cs.length - 1)) + 'px');
+}
 /* ---------- layout: PC (two field rows) or Phone (one swipeable row) ---------- */
 /* layout is always automatic: PC needs width >= 768px and height >= 620px; wide-but-short screens (landscape phones) use the phone layout */
 function nameHTML(n) { return esc(n).replace(/([a-z])(?=[A-Z])/g, '$1<wbr>'); }
@@ -13184,7 +13418,7 @@ function applyLayout() {
   return changed;
 }
 let _rz = 0;
-window.addEventListener('resize', () => { clearTimeout(_rz); _rz = setTimeout(() => { if (applyLayout() && G && $('view-playmat').classList.contains('active')) render(); }, 120); });
+window.addEventListener('resize', () => { clearTimeout(_rz); _rz = setTimeout(() => { applyLayout(); if (G && $('view-playmat').classList.contains('active')) render(); else fitHand(); }, 120); });   // 2026-11-08: every resize redraws the board for the new size (not only a PC <-> phone switch)
 applyLayout();
 
 const colorVar = s => `var(--color-${s})`;
@@ -13351,10 +13585,24 @@ function deckLook(i) {
 const coreVars = (k, n) => CORE_LOOKS[n].map((c, j) => `--ae-${k}${j + 1}:${c}`).join(';');
 /* v0.95.0 U7 part 2: your own sleeve picture per deck slot (IndexedDB key '~sleeve:<slot>'), multiplied with the tint (Silver = as it is) */
 const SLEEVE_IMG = {};
-const sleeveImgCss = (sel, i, tint) => SLEEVE_IMG[i] ? `${sel}{background:url("${SLEEVE_IMG[i]}") center/cover${tint === 'silver' ? '' : `,${SLEEVE_TINTS[tint]}`};background-blend-mode:multiply}${sel}::before,${sel}::after{display:none}` : '';
-function applyLook() {                                // your side of the board (and the hand row) takes the active deck's look; the CPU keeps the default
+/* 2026-11-08 owner: a deck without its own sleeve picture uses the official card back (Fandom wiki file, online only). It is
+   loaded once in the background and used only after it really loaded, so offline the drawn sleeve stays as before. */
+const CARD_BACK_URL = 'https://battle-spirits.fandom.com/wiki/Special:FilePath/BS_back.jpg';
+let CARD_BACK_OK = false, CARD_BACK_TRY = false;
+function loadCardBack() {
+  if (CARD_BACK_TRY || typeof Image === 'undefined' || SIM || (typeof navigator !== 'undefined' && navigator.webdriver)) return;
+  CARD_BACK_TRY = true;
+  const im = new Image(); im.referrerPolicy = 'no-referrer';
+  im.onload = () => { CARD_BACK_OK = true; try { applyLook(); if ($('view-deckbuilder') && $('view-deckbuilder').classList.contains('active') && DB_TAB === 'look') renderDbLook(); } catch (_) { /* not ready yet */ } };
+  im.src = CARD_BACK_URL;
+}
+const sleeveSrc = i => SLEEVE_IMG[i] || (CARD_BACK_OK ? CARD_BACK_URL : '');
+const sleeveImgCss = (sel, i, tint) => sleeveSrc(i) ? `${sel}{background:url("${sleeveSrc(i)}") center/cover${tint === 'silver' ? '' : `,${SLEEVE_TINTS[tint]}`};background-blend-mode:multiply}${sel}::before,${sel}::after{display:none}` : '';
+function applyLook() {
+  loadCardBack();                                     // your side of the board (and the hand row) takes the active deck's look; the CPU keeps the default
   const L = deckLook(ACTIVE_SLOT), css = `#view-playmat .side-you{--sl-tint:${SLEEVE_TINTS[L.sleeve]};${coreVars('core', L.core)};${coreVars('soul', L.soul)}}` + sleeveImgCss('#view-playmat .side-you .sleeve,.db-mini .sleeve', ACTIVE_SLOT, L.sleeve)
-    + SLOTS.map((s, i) => sleeveImgCss(`.dk-tile[data-v="${i}"]:not(.st) .dk-sl`, i, deckLook(i).sleeve)).join('');
+    + SLOTS.map((s, i) => sleeveImgCss(`.dk-tile[data-v="${i}"]:not(.st) .dk-sl`, i, deckLook(i).sleeve)).join('')
+    + (CARD_BACK_OK ? `#view-playmat .side-cpu .sleeve,#view-playmat .cpu-sleeve{background:url("${CARD_BACK_URL}") center/cover}#view-playmat .side-cpu .sleeve::before,#view-playmat .side-cpu .sleeve::after,#view-playmat .cpu-sleeve::before,#view-playmat .cpu-sleeve::after{display:none}` : '');
   /** @type {HTMLElement} */
   let s = $('ae-look'); if (!s) { s = document.createElement('style'); s.id = 'ae-look'; document.head.appendChild(s); }
   if (s.textContent !== css) s.textContent = css;
@@ -13375,7 +13623,7 @@ function renderBoard() {
   const turnLbl = G.over ? '<span>GAME</span> <span>OVER</span>' : cpuTurn ? `<span>OPPONENT</span> <span>TURN ${G.turnNo}</span>` : `<span>PLAYER</span> <span>TURN ${G.turnNo}</span>`;   // v0.152.0: the band carries the turn number, like the mockup
   app.innerHTML = `
     <header class="ae-head"><div class="ae-turn"><h1 translate="no">Aeterna</h1><span class="ae-ver">v${VERSION}</span>${G.over ? '' : `<span class="ae-turnno">${cpuTurn ? 'OPPONENT' : 'PLAYER'} TURN ${G.turnNo}</span>`}</div><span class="ae-step"><span>${G.over ? 'GAME OVER' : esc(stepName)}</span></span><span class="ae-fill"><span class="ae-sub">${G.format === 'standard' ? 'Standard' : 'Eternal'} · vs ${esc(cap(cpuProfileName(null)))} CPU</span></span>
-      <span class="ae-tools"><button class="btn-nav-small ae-btn" data-a="log-toggle" title="Game log (L)" aria-label="Game log"><span class="l">LOG</span><span class="s" aria-hidden="true">📄</span></button><button class="btn-nav-small ae-btn" data-a="fullscreen" title="Fullscreen (F)" aria-label="Toggle fullscreen"><span class="l">FULL</span><span class="s" aria-hidden="true">⛶</span></button><button class="btn-nav-small ae-btn" data-a="emote" title="Emoticon (one every 30 s)" aria-label="Emoticon"><span class="l">EMOTE</span><span class="s" aria-hidden="true">☺</span></button><button class="btn-nav-small ae-btn" data-a="options" title="Settings (the match waits)" aria-label="Options"><span class="l">OPTIONS</span><span class="s" aria-hidden="true">⚙</span></button><button class="btn-nav-small ae-btn" data-a="bug-open" aria-label="Report a bug" title="Report A Bug"><span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 7a3 3 0 016 0M7 11h10M12 11v9M5 8l3 2M19 8l-3 2M4 14h3M17 14h3M5 20l3-3M19 20l-3-3"/><rect x="7" y="8" width="10" height="11" rx="5"/></svg></span></button>${G.over ? '<button class="btn-nav-small ae-btn" data-a="leave" aria-label="Back to the lobby"><span class="l">LOBBY</span><span class="s">Lobby</span></button>' : '<button class="btn-nav-small ae-btn dng" data-a="leave" aria-label="Concede and leave the match"><span class="l">CONCEDE</span><span class="s">Concede</span></button>'}</span></header>
+      <span class="ae-tools"><button class="btn-nav-small ae-btn icb" data-a="log-toggle" title="Game log (L)" aria-label="Game log"><span class="l">LOG</span><span class="s" aria-hidden="true">${icoSVG('📄')}</span></button><button class="btn-nav-small ae-btn icb" data-a="fullscreen" title="Fullscreen (F)" aria-label="Toggle fullscreen"><span class="l">FULL</span><span class="s" aria-hidden="true">${icoSVG('⛶')}</span></button><button class="btn-nav-small ae-btn icb" data-a="emote" title="Emoticon (one every 30 s)" aria-label="Emoticon"><span class="l">EMOTE</span><span class="s" aria-hidden="true">${icoSVG('☺')}</span></button><button class="btn-nav-small ae-btn icb" data-a="options" title="Settings (the match waits)" aria-label="Options"><span class="l">OPTIONS</span><span class="s" aria-hidden="true">${icoSVG('⚙')}</span></button><button class="btn-nav-small ae-btn icb" data-a="bug-open" aria-label="Report a bug" title="Report A Bug"><span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 7a3 3 0 016 0M7 11h10M12 11v9M5 8l3 2M19 8l-3 2M4 14h3M17 14h3M5 20l3-3M19 20l-3-3"/><rect x="7" y="8" width="10" height="11" rx="5"/></svg></span></button>${G.over ? '<button class="btn-nav-small ae-btn" data-a="leave" aria-label="Back to the lobby"><span class="l">LOBBY</span><span class="s">Lobby</span></button>' : '<button class="btn-nav-small ae-btn dng" data-a="leave" aria-label="Concede and leave the match"><span class="l">CONCEDE</span><span class="s">Concede</span></button>'}</span></header>
     <div class="playmat-layout${isPC() ? ' has-cp' + (CP_MIN ? ' cp-min' : '') : ''}">${isPC() ? cardPanelHTML() : ''}
       <div class="half-field">
         <div class="side-flank-pc">
@@ -13396,7 +13644,7 @@ function renderBoard() {
           <div class="turn-title">${turnLbl}</div>
           <div class="phase-steps-container" data-scroll="phase"><div class="phase-steps">
             ${G.steps.map((s, i) => `<button class="step-chip${s === stepName ? ' active' : i < G.step ? ' done' : ''}" data-a="step" data-v="${i}"${s === stepName ? ' aria-current="step"' : ''}>${s}</button>`).join('')}</div></div>
-          <div class="next-btn-wrapper"><button class="inline-next-btn" data-a="next" aria-label="Next step" ${nextOff ? 'disabled' : ''}><span class="ic">▶</span><span class="tx">NEXT</span></button></div>
+          <div class="next-btn-wrapper"><button class="inline-next-btn" data-a="next" aria-label="Next step" ${nextOff ? 'disabled' : ''}><span class="ic">${icoSVG('▶')}</span><span class="tx">NEXT</span></button></div>
         </div>
         <div class="control-log-row" data-a="log" title="Tap to see the game log">${esc(G.last)}</div>
         ${hintText() ? `<div class="step-hint" role="note">${hintText()}</div>` : ''}
@@ -13421,6 +13669,7 @@ function renderBoard() {
       </div>
     </div>`;
   dqa('[data-scroll]').forEach(e => { if (keep[e.dataset.scroll]) { e.style.scrollBehavior = 'auto'; e.scrollLeft = keep[e.dataset.scroll]; e.style.scrollBehavior = ''; } });   // v0.92.0: at once, not smooth, so the cues measure the real card places
+  fitHand();
   const ch = dq('.step-chip.active'), cont = dq('.phase-steps-container');
   if (ch && cont) {
     const target = ch.offsetLeft - cont.clientWidth / 2 + ch.offsetWidth / 2, prev = keep.phase || 0;
@@ -13487,7 +13736,7 @@ function updateLogDrawer() {
 function toggleFullscreen() { const d = document; try { if (d.fullscreenElement) d.exitFullscreen(); else if (d.documentElement.requestFullscreen) d.documentElement.requestFullscreen().catch(() => {}); } catch (e) { /* not supported */ } }
 function toggleLog(force) { LOG_OPEN = typeof force === 'boolean' ? force : !LOG_OPEN; const b = $('ld-body'); if (b) delete b.dataset.sig; updateLogDrawer(); }
 /* v0.31: the automatic hover / long-press preview is replaced by a magnifier button on every card (issue #6) */
-const magBtnHTML = (id, uid) => `<button class="mag-btn" data-a="mag" data-v="${esc(id)}"${uid != null ? ` data-u="${uid}"` : ''} aria-label="Card details" title="Card details">🔍</button>`;
+const magBtnHTML = (id, uid) => `<button class="mag-btn" data-a="mag" data-v="${esc(id)}"${uid != null ? ` data-u="${uid}"` : ''} aria-label="Card details" title="Card details">${icoSVG('🔍')}</button>`;
 /* live state of a card on the Field (shown in the card detail opened from the magnifier) */
 function liveStatusHTML(inst) {
   const c = inst && CARDS[inst.id]; if (!c || !(isSpiritForm(c) || c.type === 'Nexus')) return '';
@@ -13787,17 +14036,19 @@ function dbTab(v) {
   if (DB_TAB === 'look') renderDbLook();
 }
 function renderDbLook() {
-  const L = deckLook(ACTIVE_SLOT), tint = SLEEVE_TINTS[L.sleeve] || '#aab3c2', sp = Object.keys(PLAYER_DECK).filter(id => CARDS[id] && PLAYER_DECK[id] && CARDS[id].type === 'Spirit' && !CARDS[id].contract).slice(0, 6), cov = SLOTS[ACTIVE_SLOT].cover;
+  const L = deckLook(ACTIVE_SLOT), tint = SLEEVE_TINTS[L.sleeve] || '#aab3c2', sp = Object.keys(PLAYER_DECK).filter(id => CARDS[id] && PLAYER_DECK[id] && CARDS[id].type === 'Spirit' && !CARDS[id].contract)
+    .sort((a, b) => (CARDS[b].cost || 0) - (CARDS[a].cost || 0) || DB_COLL.compare(CARDS[a].name, CARDS[b].name)), cov = SLOTS[ACTIVE_SLOT].cover;   // 2026-11-08 owner: every Spirit, highest cost first
+  const coverTop = dkCover(PLAYER_DECK, SLOTS[ACTIVE_SLOT].key || null, cov);   // the playmat preview shows the same cards as the My decks cover
   const grid = (k, list, sw) => `<div class="dgrp"><span>${k === 'soul' ? 'Soul Core' : 'Core'}</span></div><div class="db-lkg">${Object.keys(list).map(n =>
     `<button class="db-lkb" data-a="db-look" data-v="${k}:${n}" aria-pressed="${L[k] === n}" title="${cap(n)}">${sw(n)}<span>${cap(n)}</span></button>`).join('')}</div>`;
-  const img = SLEEVE_IMG[ACTIVE_SLOT];
+  const img = sleeveSrc(ACTIVE_SLOT);
   $('db-look').innerHTML = `<div class="dgrp"><span>Sleeve</span><b>${cap(L.sleeve)}</b></div><div class="row" style="gap:12px;flex-wrap:wrap"><div style="width:74px"><div class="cf back${img ? ' up' : ''}" style="--sl:${tint};${img ? `--sleeveimg:url('${img}')` : ''}"></div></div>
     <div class="row" style="gap:8px;flex-wrap:wrap;flex:1">${Object.keys(SLEEVE_TINTS).map(n => `<button class="pip${L.sleeve === n ? ' on' : ''}" style="--c:${SLEEVE_TINTS[n]}" data-a="db-look" data-v="sleeve:${n}" aria-pressed="${L.sleeve === n}" aria-label="Sleeve ${cap(n)}" title="${cap(n)}"><i></i></button>`).join('')}
-    <label class="btn sm ae-upl"><span>Upload</span><input id="db-sl-up" type="file" accept="image/*" aria-label="Upload a sleeve picture"></label>${img ? '<button class="btn sm" data-a="db-sl-clear">Remove</button>' : ''}</div></div>`
+    <label class="btn sm ae-upl"><span>Upload</span><input id="db-sl-up" type="file" accept="image/*" aria-label="Upload a sleeve picture"></label>${SLEEVE_IMG[ACTIVE_SLOT] ? '<button class="btn sm" data-a="db-sl-clear">Remove</button>' : img ? '<span class="sub">Default: card back</span>' : ''}</div></div>`
     + `<div class="dgrp"><span>Deck cover</span><b>shown in My decks</b></div>` + (sp.length ? `<div class="row" style="gap:8px;overflow:auto;padding:4px 2px 10px">${sp.map(id => `<button style="border:0;background:none;padding:0;width:58px;flex:none;${cov === id ? 'outline:3px solid var(--yes);outline-offset:2px;border-radius:7px' : ''}" data-a="db-cover" data-v="${id}" aria-pressed="${cov === id}" aria-label="Cover: ${esc(CARDS[id].name)}">${cardFaceHTML(CARDS[id], false)}</button>`).join('')}</div>` : '<div class="sub">Add a Spirit to pick a cover.</div>')
     + grid('core', CORE_LOOKS, n => `<i class="g-core" style="${coreVars('core', n)}" aria-hidden="true"></i>`)
     + grid('soul', CORE_LOOKS, n => `<i class="g-soul" style="${coreVars('soul', n)}" aria-hidden="true"></i>`)
-    + `<div class="dgrp"><span>Preview on the playmat</span></div><div class="card flat" style="padding:12px;display:flex;gap:10px;align-items:flex-end;background:linear-gradient(180deg,var(--bg1),var(--bg2))"><div style="width:56px"><div class="cf back${img ? ' up' : ''}" style="--sl:${tint};${img ? `--sleeveimg:url('${img}')` : ''}"></div></div>${sp.slice(0, 3).map(id => `<div style="width:56px">${cardFaceHTML(CARDS[id], false)}</div>`).join('')}</div>`;
+    + `<div class="dgrp"><span>Preview on the playmat</span></div><div class="card flat" style="padding:12px;display:flex;gap:10px;align-items:flex-end;background:linear-gradient(180deg,var(--bg1),var(--bg2))"><div style="width:56px"><div class="cf back${img ? ' up' : ''}" style="--sl:${tint};${img ? `--sleeveimg:url('${img}')` : ''}"></div></div>${coverTop.map(id => `<div style="width:56px">${cardFaceHTML(CARDS[id], false)}</div>`).join('')}</div>`;
 }
 function dbCover(id) { const sl = SLOTS[ACTIVE_SLOT]; if (sl.cover === id) delete sl.cover; else if (PLAYER_DECK[id]) sl.cover = id; saveDeck(); renderDbLook(); }
 const SLEEVE_BLOB = {};
@@ -13916,8 +14167,8 @@ document.addEventListener('mouseover', e => {
 });
 document.addEventListener('scroll', dbPeekHide, true);
 function dbTap(id) { if (Date.now() - DB_LP_AT < 800) return; if (!dbChange(id, 1)) showCardDetail(id, 'deck'); }   // illegal or at max: the detail says why
-function dbKey(id) {                // the deck's Key Spirit mark: one Spirit per deck; unmark by pressing again (v0.103.0)
-  if (!CARDS[id] || CARDS[id].type !== 'Spirit') return;
+function dbKey(id) {                // the deck's Key Card mark: one card of any type per deck (owner 2026-11-08; Spirit only before); unmark by pressing again
+  if (!CARDS[id] || CARDS[id].token) return;
   if (SLOTS[ACTIVE_SLOT].key === id) delete SLOTS[ACTIVE_SLOT].key;
   else SLOTS[ACTIVE_SLOT].key = PLAYER_DECK[id] > 0 ? id : undefined;
   saveDeck(); renderDeckBuilder();
@@ -13946,7 +14197,7 @@ async function dbImport() {
   if (v !== 'ok') return;
   const r = textToDeck(dbShareResolve(DB_IO));
   if (!deckTotal(r.deck)) { uiInfo('Nothing imported', 'No cards recognised.' + (r.bad.length ? '<br>' + r.bad.slice(0, 8).map(esc).join('<br>') : '')); return; }
-  SLOTS[ACTIVE_SLOT].key = r.key && CARDS[r.key] ? r.key : null;      // the KEY line marks the deck's Key Spirit (v0.103.0)
+  SLOTS[ACTIVE_SLOT].key = r.key && CARDS[r.key] ? r.key : null;      // the KEY line marks the deck's Key Card (v0.103.0)
   dbReplace(r.deck);
   if (r.bad.length) uiInfo('Imported with skipped lines', esc(r.bad.slice(0, 8).join('\n')).replace(/\n/g, '<br>'));
 }
@@ -13994,8 +14245,8 @@ function dbChips(v) {                 // the validation chips under the deck nam
   const over = Object.keys(PLAYER_DECK).some(id => PLAYER_DECK[id] > maxCopies(id, FORMAT)), a = [];
   a.push(n >= 40 ? ['', `✓ ${n} cards`] : ['warn', `Add ${40 - n} more`]);
   a.push(over ? ['bad', '! Over the copy limit'] : ['', '✓ Max 3 copies']);
-  a.push(SLOTS[ACTIVE_SLOT].key ? ['', '★ Key Spirit set'] : ['warn', '★ Pick a Key Spirit']);
-  a.push(v.ok ? ['', `✓ ${fmtName(FORMAT)} legal`] : ['bad', `! ${fmtName(FORMAT)}: ${v.errors.filter(e => !/^Needs at least/.test(e)).length || 1} issue(s)`, errSummary(v)]);
+  a.push(SLOTS[ACTIVE_SLOT].key ? ['', '★ Key Card set'] : ['warn', '★ Pick a Key Card']);
+  a.push(v.ok ? ['', `✓ ${cap(FORMAT)} Legal`] : ['bad', `! ${cap(FORMAT)}: ${v.errors.filter(e => !/^Needs at least/.test(e)).length || 1} issue(s)`, errSummary(v)]);
   if (parts) a.push(['warn', `! ${parts} partly implemented`]);
   if (cols > 2) a.push(['warn', `${cols} colours`]);
   return a.map(([c, t, tt]) => `<span class="vc ${c}"${tt ? ` title="${esc(tt)}"` : ''}>${esc(t)}</span>`).join('');
@@ -14019,7 +14270,7 @@ function dbStatsHTML(v) {
     <div class="dgrp"><span>Card types</span></div>
     <div class="kpi" style="grid-template-columns:repeat(${DB_TYPES.length},1fr);gap:6px">${DB_TYPES.map(t => `<div class="card flat" style="padding:8px 10px"><b style="font-size:1.4em">${types[t] || 0}</b><span class="mut" style="font-size:.74em">${t}s</span></div>`).join('')}</div>
     <div class="dgrp"><span>Checks</span></div><div style="display:flex;flex-direction:column;gap:6px;font-size:.84em">
-      <span>Soul Core users: <b>${soul}</b></span><span>★ Key Spirit: <b>${keyC ? esc(keyC.name) : 'none'}</b></span><span>! Partly implemented: <b>${parts}</b></span></div>`;
+      <span>Soul Core users: <b>${soul}</b></span><span>★ Key Card: <b>${keyC ? esc(keyC.name) : 'none'}</b></span><span>! Partly implemented: <b>${parts}</b></span></div>`;
 }
 function dbRowsHTML() {
   const ids = Object.keys(PLAYER_DECK).filter(id => CARDS[id] && PLAYER_DECK[id]);
@@ -14030,13 +14281,14 @@ function dbRowsHTML() {
     const tot = g.reduce((s, id) => s + PLAYER_DECK[id], 0);
     return `<div class="dgrp"><span>${t === 'Nexus' || t === 'Magic' ? t : t + 's'}</span><b>${tot}</b></div>` + g.map(id => {
       const c = CARDS[id], n = PLAYER_DECK[id], bad = legalityOf(id, FORMAT), isKey = SLOTS[ACTIVE_SLOT].key === id, nm = esc(c.name);
-      return `<div class="drow${bad ? ' bad' : ''}" data-c="${cardColors(c).length > 1 ? 'x' : DB_COLCH[cardColors(c)[0]] || 'g'}" data-id="${id}"><button class="thumb" data-a="dbinfo" data-v="${id}" aria-label="Card info: ${nm}">${cardFaceHTML(c, false)}</button><span class="k">${c.cost}</span><button class="n" data-a="dbinfo" data-v="${id}" title="${esc(id)}">${nm}${fxMarkHTML(c)}${bad ? ' 🚫' : ''}</button>${c.type === 'Spirit' ? `<button class="st${isKey ? ' on' : ''}" data-a="db-key" data-v="${id}" aria-pressed="${isKey}" aria-label="${isKey ? 'Unmark ' : 'Mark '}${nm} as the deck's Key Spirit" title="${isKey ? 'Draws favour this Spirit: tap to unmark' : 'Mark this Spirit: while no copy is in the Hand or on the Field, draws favour it'}">${isKey ? '★' : '☆'}</button>` : ''}<button class="pm" data-a="db-row" data-v="${id}:-1" aria-label="Remove one ${nm}">−</button><span class="q">${n}</span><button class="pm" data-a="db-row" data-v="${id}:1" aria-label="Add one ${nm}"${dbCanAdd(id) ? '' : ' disabled'}>+</button></div>`;
+      return `<div class="drow${bad ? ' bad' : ''}" data-c="${cardColors(c).length > 1 ? 'x' : DB_COLCH[cardColors(c)[0]] || 'g'}" data-id="${id}"><button class="thumb" data-a="dbinfo" data-v="${id}" aria-label="Card info: ${nm}">${cardFaceHTML(c, false)}</button><span class="k">${c.cost}</span><button class="n" data-a="dbinfo" data-v="${id}" title="${esc(id)}">${nm}${fxMarkHTML(c)}${bad ? ' 🚫' : ''}</button>${!c.token ? `<button class="st${isKey ? ' on' : ''}" data-a="db-key" data-v="${id}" aria-pressed="${isKey}" aria-label="${isKey ? 'Unmark ' : 'Mark '}${nm} as the deck's Key Card" title="${isKey ? 'Draws favour this card: tap to unmark' : 'Mark this card: while no copy is in the Hand or on the Field, draws favour it'}">${isKey ? '★' : '☆'}</button>` : ''}<button class="pm" data-a="db-row" data-v="${id}:-1" aria-label="Remove one ${nm}">−</button><span class="q">${n}</span><button class="pm" data-a="db-row" data-v="${id}:1" aria-label="Add one ${nm}"${dbCanAdd(id) ? '' : ' disabled'}>+</button></div>`;
     }).join('');
   }).join('');
 }
 function renderDbDeck(v) {
   const ok = v.ok, n = v.total, rg = $('db-ring');
-  rg.className = 'ring' + (n === 40 ? ' full' : ''); rg.innerHTML = dbRingHTML(n);
+  const illegal = v.errors.some(e => !/^Needs at least/.test(e)) || Object.keys(PLAYER_DECK).some(id => PLAYER_DECK[id] && legalityOf(id, FORMAT));
+  rg.className = 'ring ' + (illegal ? 'bad' : n < 40 ? 'low' : 'ok'); rg.innerHTML = dbRingHTML(n);   // 2026-11-08 owner: red = an illegal card, yellow = under 40, green = 40+ and legal
   $('db-status').innerHTML = dbChips(v);
   $('db-dk-list').innerHTML = dbRowsHTML();
   $('db-dk-stats').innerHTML = dbStatsHTML(v);
@@ -14046,7 +14298,7 @@ function renderDbDeck(v) {
   $('db-undo').disabled = !DB_UNDO.length; $('db-redo').disabled = !DB_REDO.length;
   $('db-play-now').disabled = !ok;
   const db = $('db-deckbar'); db.className = 'mbar'; db.title = ok ? '' : errSummary(v);
-  db.innerHTML = `<div class="ring${n === 40 ? ' full' : ''}">${dbRingHTML(n)}</div><div class="grow"><b>${esc(SLOTS[ACTIVE_SLOT].name)}</b><br><span class="sub">${ok ? 'Ready to play' : n < 40 ? 'Add ' + (40 - n) + ' more cards' : 'Deck not legal'}</span></div><span class="btn pri sm">View deck ▲</span>`;
+  db.innerHTML = `<div class="${rg.className}">${dbRingHTML(n)}</div><div class="grow"><b>${esc(SLOTS[ACTIVE_SLOT].name)}</b><br><span class="sub">${ok ? 'Ready to play' : n < 40 ? 'Add ' + (40 - n) + ' more cards' : 'Deck not legal'}</span></div><span class="btn pri sm">View deck ▲</span>`;
 }
 function dbPlayNow() {                // Play: the same gate as the My decks tile
   const v = validateDeck(PLAYER_DECK, null, SLOTS[ACTIVE_SLOT].key);
@@ -14157,7 +14409,7 @@ function renderHome() {
   const top = sl && dkCover(sl.cards, sl.key)[0];
   $('home-cont').hidden = !t;   // v0.216 UI: an empty deck shows no "Continue with" panel
   $('home-cont').innerHTML = `${top ? `<div style="width:36px">${cardFaceHTML(CARDS[top], false)}</div>` : ''}<div><span class="mut" style="font-size:.72em;letter-spacing:.14em;text-transform:uppercase;font-weight:800">Continue with</span><br><b>${esc(sl ? sl.name : 'Deck')}</b> <span class="mut">· ${fmtTitle()} · ${t}/40${ok ? '' : ' · not ready'}</span></div><button class="btn sm" data-a="go-deck">Edit</button>`;
-  $('home-tiles').innerHTML = MK_TILES.map(x => `<button class="card tile2" data-a="${x[2]}"><span class="ic">${x[0]}</span><span><b>${x[1]}</b><span>${esc(x[3]())}</span></span></button>`).join('');
+  $('home-tiles').innerHTML = MK_TILES.map(x => `<button class="card tile2" data-a="${x[2]}"><span class="ic">${icoSVG(x[0]) || esc(x[0])}</span><span><b>${x[1]}</b><span>${esc(x[3]())}</span></span></button>`).join('');
   $('home-ver').textContent = 'Aeterna v' + VERSION;
   if ($('home-ver2')) $('home-ver2').textContent = 'Aeterna v' + VERSION;
   renderHomeMore();
@@ -14228,7 +14480,7 @@ function renderPlay() {
   $('pl-stats').innerHTML = `<span><b>${HISTORY.length}</b> matches played</span>`;
   const sty = PLAY_STYLES.find(x => x[0] === prof) || PLAY_STYLES[0];
   $('pl-sum').innerHTML = [['Deck', sl ? sl.name : 'Deck'], ['Opponent', PLAY_MODE === 'watch' ? 'CPU vs CPU' : PLAY_MODE === 'online' ? 'Server bot' : sty[1] + ' CPU · ' + cap(lvl)], ['Format', fmtTitle()], ['First Turn', (PLAY_FIRST.find(x => x[0] === first) || PLAY_FIRST[0])[1]], ['Speed', cap(SETTINGS.speed)]].map(([k, v]) => `<div class="sbox"><span>${k}</span><b>${esc(v)}</b></div>`).join('');
-  $('play-decks').innerHTML = SLOTS.map((x, i) => { const t = deckTotal(x.cards), ok = t && validateDeck(x.cards, FORMAT).ok, top = dkCover(x.cards, x.key || null, x.cover)[0];      // the same cover as the My decks tile (chosen cover, Key Spirit, key Nexus, most played)
+  $('play-decks').innerHTML = SLOTS.map((x, i) => { const t = deckTotal(x.cards), ok = t && validateDeck(x.cards, FORMAT).ok, top = dkCover(x.cards, x.key || null, x.cover)[0];      // the same cover as the My decks tile (chosen cover, Key Card, key Nexus, most played)
     return `<button class="dbox${i === ACTIVE_SLOT ? ' on' : ''}" data-a="play-slot" data-v="${i}" aria-pressed="${i === ACTIVE_SLOT}">${top ? cardFaceHTML(CARDS[top], false) : '<div class="cf"></div>'}<b>${esc(x.name)}</b><small>${t}/40 · ${t ? (ok ? 'legal' : 'not ready') : 'empty'}</small></button>`; }).join('');
   $('pl-style').innerHTML = PLAY_STYLES.map(([v, l, d]) => `<button class="opt${v === prof ? ' on' : ''}" data-a="play-style" data-v="${v}" aria-pressed="${v === prof}"><span><b>${l}</b><span>${d}</span></span></button>`).join('');
   $('pl-level').innerHTML = PLAY_LEVELS.map(([v, l]) => `<button data-a="play-level" data-v="${v}" aria-pressed="${v === lvl}" style="flex:1">${l}</button>`).join('');
@@ -14403,7 +14655,7 @@ function webDecide(seat, d) {
     return Promise.resolve(cpuAnswer(seat, d));
   }
   switch (d && d.kind) {
-    case 'choice': return modal({ title: d.title, html: choiceHTML(d), buttons: d.buttons, peek: d.peek, wide: d.wide, flash: /^⚡ Flash Timing/.test(d.title || '') ? String(d.html || '').split('<br>')[0] : undefined });
+    case 'choice': return modal({ title: d.title, html: choiceHTML(d), cards: d.cardsStyle === 'mull' ? undefined : d.cards, buttons: d.buttons, peek: d.peek, wide: d.wide, flash: /^⚡ Flash Timing/.test(d.title || '') ? String(d.html || '').split('<br>')[0] : undefined });
     case 'pick': return webPick(d);
     case 'payment': return webPayment(CARDS[d.card], d.cost, d.L);
     case 'info': return modal({ title: d.title, html: d.html, buttons: [{ label: 'Close', cls: 'cancel', value: null }] });
@@ -14645,7 +14897,7 @@ function dkColors(cards) {                          // the deck's colours, most 
   for (const [id, k] of Object.entries(cards)) { const c = CARDS[id]; if (c && k) for (const col of cardColors(c)) if (COLORS.includes(col)) n[col] = (n[col] || 0) + k; }
   return Object.keys(n).sort((a, b) => n[b] - n[a]).slice(0, 3);
 }
-/* Deck cover (owner review 2026-10-30): the deck's key card is the front of its cover. Order of preference: the marked Key Spirit, then a
+/* Deck cover (owner review 2026-10-30): the deck's key card is the front of its cover. Order of preference: the marked Key Card, then a
    Grandwalker / Contract Nexus (Grandwalker family, a "...Contractor" name or a CX Nexus), then the most-played card. The two other cover
    cards follow the same order. Display only. */
 const dkKeyNexus = id => { const c = CARDS[id]; return !!c && c.type === 'Nexus' && ((c.families || []).includes('Grandwalker') || /Contractor/.test(c.name) || /-CX\d+$/.test(id)); };
@@ -14675,7 +14927,7 @@ function dkAgo(t) {
 }
 function dkTile(i, name, cards, starter) {
   const key = starter ? ((PREBUILT[i] || {}).key || null) : (SLOTS[i] && SLOTS[i].key || null);
-  const st = dkStatus(cards, key), act = !starter && i === ACTIVE_SLOT, open = !starter && DK_MENU === i, nm = esc(name), kb = key && CARDS[key] ? '<span class="tag dim" title="Key Spirit: draws favour it">Key</span>' : '';
+  const st = dkStatus(cards, key), act = !starter && i === ACTIVE_SLOT, open = !starter && DK_MENU === i, nm = esc(name), kb = key && CARDS[key] ? '<span class="tag dim" title="Key Card: draws favour it">Key</span>' : '';
   const dots = dkColors(cards).map(c => `<i class="dot" style="display:inline-block;width:11px;height:11px;background:${colorVar(c)};clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)" title="${cap(c)}"></i>`).join('');
   const item = (a, l, cls) => `<button class="opt ${cls || ''}" role="menuitem" data-a="${a}" data-v="${i}"><b>${l}</b></button>`;
   const menu = open ? `<div class="dk-menu" role="menu" aria-label="${nm}"><div class="dk-mh">${nm}</div>${item('dk-edit', 'Edit cards')}${item('dk-play', 'Play with this deck')}${act ? '' : item('dk-active', 'Set active')}${item('dk-rename', 'Rename…')}${item('dk-dup', 'Duplicate')}${item('dk-look', 'Deck look')}${item('dk-code', 'Copy deck code')}${item('dk-del', 'Delete…', 'del')}<button class="btn sm dk-x" data-a="dk-more" data-v="-1">Cancel</button></div>` : '';
@@ -14683,7 +14935,7 @@ function dkTile(i, name, cards, starter) {
   const stat = `<div class="stat"><span>${deckTotal(cards)}/40 cards</span>${ds ? `<span>${ds.wr == null ? 'No matches' : 'Win ' + ds.wr + '%'}</span><span>${dkAgo(ds.last)}</span>` : ''}</div>`;
   const btns = starter ? `<div class="row dk-st-btns" style="gap:6px;flex-wrap:nowrap"><button class="btn sm" data-a="dk-recipe" data-v="${i}" aria-label="View the recipe of ${nm}">Recipe</button><button class="btn sm grow" data-a="dk-copy" data-v="${i}" aria-label="Copy ${nm} to my decks">Copy</button></div>`
     : `<button class="btn sm grow" data-a="dk-edit" data-v="${i}" aria-label="Edit ${nm}">Edit</button><button class="btn sm pri grow" data-a="dk-play" data-v="${i}" aria-label="Play with ${nm}"${st.ok ? '' : ' disabled'}>Play</button><button class="ibtn sq dk-more" data-a="dk-more" data-v="${i}" aria-label="More actions for ${nm}" aria-haspopup="menu" aria-expanded="${open}">⋯</button>`;
-  if (starter) { const kc = dkFront(cards) || dkCover(cards, key)[0];   // the thumbnail is the Key Spirit (else the most played card)
+  if (starter) { const kc = dkFront(cards) || dkCover(cards, key)[0];   // the thumbnail is the Key Card (else the most played card)
     return `<div class="card flat dk-st-row" data-v="${i}"><div class="dk-st-th">${kc ? cardFaceHTML(CARDS[kc], false) : ''}</div><div class="dk-st-nm"><b>${nm}</b> ${kb}<span class="dk-st-sub">${esc(st.ok ? st.txt : deckTotal(cards) + ' cards')}</span></div>${btns}</div>`; }
   return `<div class="card dtile${act ? ' on' : ''}${open ? ' open' : ''}" data-v="${i}">${dkFan(cards, key, SLOTS[i] && SLOTS[i].cover)}<div class="row"><b class="grow" style="font-size:1.02em" title="${nm}">${nm}</b>${kb}${act ? '<span class="tag">Active</span>' : ''}</div><div class="row" style="gap:6px">${dots}<span class="grow"></span><span class="${st.ok ? 'vc' : 'vc warn'}">${st.ok ? '✓ Legal' : deckTotal(cards) < 40 ? 'Needs ' + (40 - deckTotal(cards)) + ' more' : 'Not legal'}</span></div>${stat}<div class="row" style="gap:6px">${btns}</div>${menu}</div>`;
 }
@@ -14703,9 +14955,9 @@ function renderDecks() {
   const sf = DK_SFMT || FORMAT;
   dqa('#dk-sfmt button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === sf)));
   const rows = kind => prebuiltOrder(sf).filter(({ d }) => (d.kind || 'starter') === kind && prebuiltFmt(d) === sf).map(({ d, i }) => dkTile(i, prebuiltLabel(d), d.cards, true)).join('');
-  $('dk-starters').innerHTML = rows('starter');
-  if ($('dk-ready')) $('dk-ready').innerHTML = rows('ready');
-  if ($('dk-ready-sec')) $('dk-ready-sec').style.display = rows('ready') ? '' : 'none';
+  $('dk-starters').innerHTML = rows('starter') + rows('ready');   // 2026-11-08 owner: starter and official ready decks are one list in the starter-deck format
+  if ($('dk-ready')) $('dk-ready').innerHTML = '';
+  if ($('dk-ready-sec')) $('dk-ready-sec').style.display = 'none';
   $('dk-fmt').textContent = fmtTitle();
 }
 function dkMenu(i) {
@@ -14718,7 +14970,7 @@ function dkNewSlot(name, cards, keep, key) {        // the first free slot (made
   const i = dkFree();
   if (i < 0) { uiInfo('No free deck slot', `All ${SLOTS.length} deck slots are in use. Delete a deck first.`); return false; }
   const sl = { name: (name || SLOTS[i].name).slice(0, 24), cards: cleanDeck(cards || {}), used: true };
-  const k = keyOfDeck(sl.cards, key); if (k) sl.key = k;   // copied starters / duplicates bring their Key Spirit (v0.103.0)
+  const k = keyOfDeck(sl.cards, key); if (k) sl.key = k;   // copied starters / duplicates bring their Key Card (v0.103.0)
   if (keep) { SLOTS[i] = sl; if (i === ACTIVE_SLOT) PLAYER_DECK = Object.assign({}, sl.cards); saveDeck(); return true; }   // the active slot's cards live in PLAYER_DECK: without this saveDeck() wiped the copy
   switchSlot(i); SLOTS[i] = sl; PLAYER_DECK = Object.assign({}, sl.cards); saveDeck();
   return true;
@@ -14798,7 +15050,7 @@ function renderRecipe() {
   const cnt = t => (grp[t] || []).reduce((n, id) => n + rec[id], 0);
   const curve = {}; for (const id of ids) { const c = CARDS[id]; if (c) { const k = Math.min(c.cost, 9); curve[k] = (curve[k] || 0) + rec[id]; } }
   const mx = Math.max(1, ...Object.values(curve)), cols = dkColors(d.cards).map(c => `<span class="tag dim" style="display:inline-flex;align-items:center;gap:6px"><i style="display:inline-block;width:10px;height:10px;background:${colorVar(c)};clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)"></i>${cap(c)}</span>`).join('');
-  const fr = dkFront(d.cards), key = fr ? `<span class="tag dim" title="${dkKeyNexus(fr) ? 'Cover card: the Grandwalker Nexus of the deck' : 'Key Spirit: the highest-cost Spirit, draws favour it'}">${dkKeyNexus(fr) ? 'Cover' : 'Key'} · ${esc(CARDS[fr].name)}</span>` : '';
+  const fr = dkFront(d.cards), key = fr ? `<span class="tag dim" title="${dkKeyNexus(fr) ? 'Cover card: the Grandwalker Nexus of the deck' : 'Key Card: the highest-cost Spirit, draws favour it'}">${dkKeyNexus(fr) ? 'Cover' : 'Key'} · ${esc(CARDS[fr].name)}</span>` : '';
   const src = d.source ? `<a class="tag dim" href="${esc(d.source)}" target="_blank" rel="noopener" title="Official deck-feature page on battlespirits.com">Official recipe ↗</a>` : '';
   const row = id => { const c = CARDS[id], n = rec[id]; return c
     ? `<button class="rc-row" data-a="cp-open" data-v="${esc(id)}" aria-label="Open ${esc(c.name)}"><b class="rc-n">${n}×</b><span class="rc-nm" translate="no">${esc(c.name)}</span><span class="rc-id">${esc(id)}</span><span class="rc-c">${c.type === 'Magic' || c.type === 'Nexus' ? '' : 'Cost '}${c.cost}</span></button>`
@@ -15567,6 +15819,23 @@ function cardTilt(el) {                              // pointer tilt of the card
   el.addEventListener('pointerleave', () => { el.style.transform = ''; });
 }
 
+/* Related cards (owner review 2026-11-08): cards that share a family AND a keyword with this card, most shared first; when no card
+   shares both, the ones sharing a family (or, for a card without a family, a keyword); one card per name, up to 12 */
+function relatedCards(c, ok) {
+  const fams = c.families || [], kws = (c.keywords || []).map(k => String(k).toLowerCase());
+  if (!fams.length && !kws.length) return [];
+  const seen = new Set(), both = [], one = [];
+  for (const x of Object.keys(CARDS)) {
+    if (!ok(x)) continue;
+    const o = CARDS[x], f = (o.families || []).filter(v => fams.includes(v)).length, k = (o.keywords || []).filter(v => kws.includes(String(v).toLowerCase())).length;
+    const score = [f, k, o.symbol === c.symbol ? 1 : 0, -Math.abs((o.cost || 0) - (c.cost || 0))];
+    if (f && k) both.push([x, score]); else if (fams.length ? f : k) one.push([x, score]);
+  }
+  const rank = (a, b) => b[1][1] - a[1][1] || b[1][0] - a[1][0] || b[1][2] - a[1][2] || b[1][3] - a[1][3] || DB_COLL.compare(a[0], b[0]);
+  const out = [];
+  for (const [x] of (both.length ? both : one).sort(rank)) { const n = CARDS[x].name; if (seen.has(n)) continue; seen.add(n); out.push(x); if (out.length >= 12) break; }
+  return out;
+}
 let CP_ID = '', CP_SIDE = '';          // CP_SIDE = the Rebirth card whose Side B shows
 const cpIds = id => { const l = typeof LIBV !== 'undefined' && LIBV.list.includes(id) ? LIBV.list : Object.keys(CARDS).filter(x => !CARDS[x].token && !x.startsWith('TRAIN-')).sort(DB_COLL.compare); return l; };
 function openCardPage(id) { if (!CARDS[id]) return; if (CP_ID !== id) CP_SIDE = ''; CP_ID = id; if (!$('view-card').classList.contains('active')) switchView('view-card'); else renderCardPage(); }
@@ -15585,7 +15854,7 @@ function renderCardPage() {
   const artBlock = `<div class="card flat" style="padding:10px 14px"><span class="cp-h">${arts.length + vars.length > 1 ? `Art · ${arts.length + vars.length} available` : 'Art'}</span><div class="cp-arts">${arts.map(x => { const on = x === CP_ID ? !cur && !vcur : cur === x; return `<button class="cp-art${on ? ' on' : ''}" data-a="art" data-v="${esc(x)}" aria-pressed="${on}" aria-label="Use the art of ${esc(x)}"><span class="cp-art-f">${cardFaceHTML(CARDS[x], false)}</span><span translate="no">${esc(x)}</span></button>`; }).join('')}${vars.map(([f, l]) => `<button class="cp-art${vcur === f ? ' on' : ''}" data-a="artv" data-v="${esc(f)}" aria-pressed="${vcur === f}" aria-label="Use the alternative art ${esc(l || f)}"><span class="cp-art-f"><img class="cface" loading="lazy" alt="" src="${esc(variantUrl(f))}" onerror="this.closest('button').remove()"></span><span>${esc(l || 'Alternative art')}</span></button>`).join('')}</div><span class="mut" style="font-size:.72em">${arts.length > 1 || vars.length ? 'The picture you pick shows for this card everywhere in this browser (needs card images on this device).' : 'No identical reprint of this card.'}</span></div>`;
   const fams = c.families || [], same = x => !CARDS[x].token && !x.startsWith('TRAIN-') && x !== CP_ID && CARDS[x].name !== c.name;
   const othBlock = rel.filter(x => !arts.includes(x)).length ? `<div class="card flat" style="padding:10px 14px"><span class="cp-h">Other printings · different cards with the same name</span><div class="cp-row">${rel.filter(x => !arts.includes(x)).map(x => `<button class="cp-chip" data-a="cp-open" data-v="${esc(x)}" translate="no">${esc(x)}</button>`).join('')}</div></div>` : '';
-  const relCards = Object.keys(CARDS).filter(x => same(x) && fams.length && (CARDS[x].families || []).some(f => fams.includes(f))).slice(0, 7);
+  const relCards = relatedCards(c, same);
   const relBlock = relCards.length ? `<div class="sec">Related cards</div><div class="row scroll" style="gap:10px;padding:6px 2px 12px">${relCards.map(x => `<button class="cp-rel" data-a="cp-open" data-v="${esc(x)}" aria-label="${esc(CARDS[x].name)}">${cardFaceHTML(CARDS[x], false)}</button>`).join('')}</div>` : '';
   const usedBlock = `<div class="sec">Used in your decks</div>${used.length ? `<div class="cp-row">${used.map(([n, k]) => `<span class="cp-chip">${esc(n)} ×${k}</span>`).join('')}</div>` : '<span class="sub">Not in any deck yet.</span>'}`;
   const rows = lv ? lv.map((L, i) => `<tr><td><b>LV${i + 1}</b></td><td>${c.countLv ? 'Count ' : ''}${L.cores} ${L.cores === 1 ? 'Core' : 'Cores'}</td><td>${L.bp == null ? '-' : L.bp}</td></tr>`).join('') : '';
@@ -15614,7 +15883,7 @@ function renderGlossary() {
   const el = $('howto-gloss'); if (!el) return;
   const q = (($('gl-q') || {}).value || '').toLowerCase();
   const ks = Object.keys(KEYWORD_GLOSSARY).sort().filter(k => (k + KEYWORD_GLOSSARY[k]).toLowerCase().includes(q));
-  el.innerHTML = ks.map(k => `<div class="card flat" style="padding:10px 14px"><b>${esc(k)}</b><br><span class="sub">${esc(KEYWORD_GLOSSARY[k])}</span></div>`).join('') || '<span class="mut">No rule word matches.</span>';   // v0.137.0: mockup glossary cards + search
+  el.innerHTML = ks.map(k => `<div class="card flat" style="padding:10px 14px"><b>${esc(termCase(k))}</b><br><span class="sub">${esc(KEYWORD_GLOSSARY[k])}</span></div>`).join('') || '<span class="mut">No rule word matches.</span>';   // v0.137.0: mockup glossary cards + search
 }
 /* ---------------------------------------------------------------------
    REPORT A BUG (v0.134.0, U14i): a form on every page that opens a pre-filled "new issue" page of the repository. The player sends it
@@ -15723,8 +15992,8 @@ const LEARN_CHAPS = [
   ['Magic', 'Magic cards are cast in the Main Step (or in a Flash window if they have Flash), do their effect and go to the Trash.'],
   ['Nexus', 'A Nexus is a permanent you deploy in the Main Step. It supports your Spirits as long as it stays on the Field.'],
   ['Soul Core', 'The Soul Core is a special core that counts as any colour. Advent, Contract Advent and Manifest use it; some effects send it to the Trash, a Nexus or the Void.'],
-  ['Key Spirit', 'In the Deck Builder mark one Spirit as your Key Spirit. While no copy of it is in your Hand or Field, it is a little more likely to be drawn (an Aeterna house rule).'],
-  ['Deck rules', 'A deck has 40 cards, at most 3 copies of a card, and a Key Spirit if you like. The Deck Builder checks your deck and shows what is missing.'],
+  ['Key Card', 'In the Deck Builder mark one card (any type) as your Key Card. While no copy of it is in your Hand or Field, it is a little more likely to be drawn (an Aeterna house rule).'],
+  ['Deck rules', 'A deck has 40 cards, at most 3 copies of a card, and a Key Card if you like. The Deck Builder checks your deck and shows what is missing.'],
   ['First match', 'Open Play, pick a deck, an opponent and the rules, then press Start. Tap a card to open its actions; long-press a card to read it. Space or Enter = Next step, Esc = close.'],
 ];
 function learnDone() { try { const a = JSON.parse(localStorage.getItem(LEARN_KEY)); return Array.isArray(a) ? a.filter(n => Number.isInteger(n) && n >= 0 && n < 16) : []; } catch (e) { return []; } }
@@ -15741,7 +16010,13 @@ function renderLearn() {
 async function learnOpen(i) {
   const c = LEARN_CHAPS[i]; if (!c) return;
   const done = learnDone().includes(i);
-  const r = await modal({ uiOnly: true, title: `Chapter ${i + 1} of 16 · ${c[0]}`, html: `<p>${esc(c[1])}</p>`, buttons: [{ label: 'Later', cls: 'cancel', value: null }, { label: done ? 'Read again' : 'Mark as done', cls: 'primary', value: 'done' }] });
+  /* 2026-11-08 owner review: the chapter plays its own battle animations (13t-learn-anim.js); Replay keeps the dialog open */
+  const go = () => setTimeout(() => learnAnimPlay(i), 30);
+  const p = modal({ uiOnly: true, wide: true, title: `Chapter ${i + 1} of 16 · ${titleCase(c[0])}`, html: `<p>${esc(c[1])}</p>${learnAnimHTML(i)}`,
+    onPress: v => { if (v === 'replay') { go(); return true; } return false; },
+    buttons: [{ label: 'Replay', cls: 'blue', value: 'replay' }, { label: 'Later', cls: 'cancel', value: null }, { label: done ? 'Read again' : 'Mark as done', cls: 'primary', value: 'done' }] });
+  go();
+  const r = await p; LS_RUN++;
   if (r === 'done' && !done) learnSave(learnDone().concat(i));
   renderLearn();
 }
@@ -15763,6 +16038,200 @@ if (typeof document !== 'undefined') document.addEventListener('keydown', e => {
   const t = evT(e), tag = t.tagName; if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || t.isContentEditable || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.key === '?') { e.preventDefault(); shortcutsDialog(); }
 });
+/* ---------------------------------------------------------------------
+   LEARN ANIMATION LIBRARY (owner review 2026-11-08)
+   Every Learn chapter opens with a small cut of the battle area that plays the animations of that action, step by step, with one
+   caption per step and a list of every animation in the action. Display only: no engine state, no record, no random numbers.
+   The pieces copy the look of the battle screen (field rows, zone boxes, cores, card faces, step band) at a smaller size.
+   --------------------------------------------------------------------- */
+const LS_STEPS = ['Start', 'Core', 'Draw', 'Refresh', 'Main', 'Attack', 'End'];
+let LS_RUN = 0;                                         // run token: a new run (or closing the dialog) stops the running script
+/** a demo card of a type and colour from the library (first by id, so every visit shows the same card) */
+function lsCard(type, sym) {
+  const ids = Object.keys(CARDS).filter(id => !CARDS[id].token && !id.startsWith('TRAIN-') && CARDS[id].type === type && (!sym || CARDS[id].symbol === sym)).sort();
+  return ids.find(id => /^26R/.test(id)) || ids[0] || Object.keys(CARDS)[0];
+}
+function lsStageHTML() {
+  const box = (k, side, label, body) => `<div class="ls-zone ${side}" data-z="${side}:${k}"><span class="ls-tag">${label}</span><span class="ls-zv">${body}</span></div>`;
+  return `<div class="lstage" aria-hidden="true">
+    <div class="ls-side l">${box('life', 'cpu', 'Life', '')}${box('reserve', 'cpu', 'Reserve', '')}</div>
+    <div class="ls-row cpu"><span class="ls-lab">CPU Field</span><div class="ls-slots" data-row="cpu"></div></div>
+    <div class="ls-side r">${box('deck', 'cpu', 'Deck', '')}${box('trash', 'cpu', 'Trash', '')}</div>
+    <div class="ls-band"><span class="ls-turn">Turn</span>${LS_STEPS.map(s => `<span class="ls-stp" data-s="${s}">${s}</span>`).join('')}</div>
+    <div class="ls-side l b">${box('life', 'you', 'Life', '')}${box('reserve', 'you', 'Reserve', '')}</div>
+    <div class="ls-row you"><span class="ls-lab">Your Field</span><div class="ls-slots" data-row="you"></div></div>
+    <div class="ls-side r b">${box('deck', 'you', 'Deck', '')}${box('trash', 'you', 'Trash', '')}${box('burst', 'you', 'Burst', '')}</div>
+    <div class="ls-hand" data-row="hand"></div>
+    <div class="ls-fx"></div>
+  </div><div class="ls-cap" role="status" aria-live="polite"></div>`;
+}
+/** the stage helpers handed to a chapter script */
+function lsKit(root, run) {
+  const q = s => root.querySelector(s), live = () => run === LS_RUN && document.body.contains(root);
+  const reduce = animMode() !== 'full';
+  const wait = ms => new Promise(r => setTimeout(r, reduce ? Math.min(ms, 120) : ms));
+  const rel = e => { const a = root.getBoundingClientRect(), b = e.getBoundingClientRect(); return { x: b.left - a.left, y: b.top - a.top, w: b.width, h: b.height }; };
+  const anim = (e, kf, ms, ease) => (reduce || !e.animate) ? Promise.resolve() : e.animate(kf, { duration: ms, easing: ease || 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' }).finished.catch(() => {});
+  const K = {
+    live, wait, q,
+    zone: z => q(`[data-z="${z}"] .ls-zv`),
+    row: r => q(`[data-row="${r}"]`),
+    card(id, opt) {
+      const c = CARDS[id], e = document.createElement('div');
+      e.className = 'ls-card' + (opt && opt.back ? ' back' : '') + (opt && opt.side ? ' ' + opt.side : '');
+      e.innerHTML = opt && opt.back ? '' : cardFaceHTML(c, false) + '<span class="ls-lv"></span><span class="ls-gems"></span>';
+      return e;
+    },
+    gems(el, n, soul) { el.innerHTML = Array.from({ length: n }, () => '<i class="ls-gem"></i>').join('') + (soul ? '<i class="ls-gem soul"></i>' : ''); },
+    put(rowName, el) { K.row(rowName).appendChild(el); return el; },
+    async fly(from, to, html, cls, ms) {                // a copy travels from one place to another (cores, cards)
+      const fx = q('.ls-fx'), a = rel(from), b = rel(to), d = document.createElement('div');
+      d.className = 'ls-fly ' + (cls || ''); d.innerHTML = html || ''; d.style.cssText = `left:${a.x + a.w / 2}px;top:${a.y + a.h / 2}px`;
+      fx.appendChild(d);
+      await anim(d, [{ transform: 'translate(-50%,-50%) scale(.9)', opacity: 0.2 }, { transform: 'translate(-50%,-50%) scale(1.15)', opacity: 1, offset: 0.2 },
+        { transform: `translate(calc(-50% + ${b.x + b.w / 2 - a.x - a.w / 2}px),calc(-50% + ${b.y + b.h / 2 - a.y - a.h / 2}px)) scale(1)`, opacity: 1 }], ms || 650);
+      d.remove();
+    },
+    pop: (e, ms) => anim(e, [{ transform: 'scale(.6)', opacity: 0 }, { transform: 'scale(1.08)', opacity: 1, offset: .7 }, { transform: 'scale(1)', opacity: 1 }], ms || 420),
+    turn: (e, deg, ms) => anim(e, [{ transform: `rotate(${deg ? 0 : 90}deg)` }, { transform: `rotate(${deg}deg)` }], ms || 320),
+    glow: (e, ms) => anim(e, [{ boxShadow: '0 0 0 0 var(--you)' }, { boxShadow: '0 0 0 6px var(--you-soft)' }, { boxShadow: '0 0 0 0 transparent' }], ms || 700, 'ease-in-out'),
+    shake: (e, ms) => anim(e, [{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], ms || 300),
+    async badge(e, txt, cls) {                          // a floating label over a card or zone (LV UP, +2000, -1 Life ...)
+      const fx = q('.ls-fx'), r = rel(e), d = document.createElement('div');
+      d.className = 'ls-badge ' + (cls || ''); d.textContent = txt; d.style.cssText = `left:${r.x + r.w / 2}px;top:${r.y + r.h / 2}px`;
+      fx.appendChild(d); await anim(d, [{ transform: 'translate(-50%,-50%) scale(.6)', opacity: 0 }, { transform: 'translate(-50%,-90%) scale(1.1)', opacity: 1, offset: .3 }, { transform: 'translate(-50%,-160%) scale(1)', opacity: 0 }], 900, 'ease-out'); d.remove();
+    },
+    async beam(a, b, cpu) {                             // the attack / block arrow: chevrons from one card to another
+      const fx = q('.ls-fx'), ra = rel(a), rb = rel(b), x1 = ra.x + ra.w / 2, y1 = ra.y + ra.h / 2, x2 = rb.x + rb.w / 2, y2 = rb.y + rb.h / 2;
+      const len = Math.hypot(x2 - x1, y2 - y1), ang = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI, d = document.createElement('div');
+      d.className = 'ls-beam' + (cpu ? ' cpu' : ''); d.style.cssText = `left:${x1}px;top:${y1}px;width:${len}px;transform:rotate(${ang}deg)`; d.innerHTML = '<i></i><i></i><i></i><i></i>';
+      fx.appendChild(d); await anim(d, [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], 520); await wait(500); d.remove();
+    },
+    async shatter(e) {                                  // destroy: flash, then the card breaks apart and leaves
+      await anim(e, [{ filter: 'brightness(1)' }, { filter: 'brightness(2.4)' }, { filter: 'brightness(1)', opacity: 1 }, { opacity: 0, transform: 'scale(.7) rotate(8deg)' }], 650); e.remove();
+    },
+    async spot(id, label) {                             // a played Magic / Flash card shown large in the middle
+      const fx = q('.ls-fx'), d = document.createElement('div');
+      d.className = 'ls-spot'; d.innerHTML = `${cardFaceHTML(CARDS[id], false)}${label ? `<b>${esc(label)}</b>` : ''}`; fx.appendChild(d);
+      await anim(d, [{ transform: 'translate(-50%,-50%) scale(.5)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }], 380); await wait(900);
+      await anim(d, [{ opacity: 1 }, { opacity: 0 }], 250); d.remove();
+    },
+    async ribbon(txt, cpu) {
+      const fx = q('.ls-fx'), d = document.createElement('div'); d.className = 'ls-ribbon' + (cpu ? ' cpu' : ''); d.textContent = txt; fx.appendChild(d);
+      await anim(d, [{ opacity: 0, transform: 'translateY(-50%) scaleY(.2)' }, { opacity: 1, transform: 'translateY(-50%) scaleY(1)', offset: .25 }, { opacity: 1, transform: 'translateY(-50%) scaleY(1)', offset: .8 }, { opacity: 0, transform: 'translateY(-50%) scaleY(.2)' }], 1300); d.remove();
+    },
+    step: s => { root.querySelectorAll('.ls-stp').forEach(e => e.classList.toggle('on', e.dataset.s === s)); },
+    lv(e, n) { const b = e.querySelector('.ls-lv'); if (b) b.textContent = 'LV' + n; },
+    cores(e, n, soul) { const g = e.querySelector('.ls-gems'); if (g) K.gems(g, n, soul); }
+  };
+  return K;
+}
+/* one entry per chapter of LEARN_CHAPS: the captions (shown as the list of animations) and the script that plays them */
+const LEARN_ANIM = [
+  { steps: ['Your attack is not blocked: the arrow reaches the opponent', 'Each hit takes one core from the opposing Life', 'Life at 0: the match is won'],
+    run: async (K, say) => {
+      const sp = K.put('you', K.card(lsCard('Spirit', 'red'), { side: 'you' })); K.gems(K.zone('cpu:life'), 2);
+      say(0); await K.beam(sp, K.zone('cpu:life')); await K.turn(sp, 90);
+      say(1); for (let i = 2; i > 0; i--) { await K.fly(K.zone('cpu:life'), K.zone('cpu:reserve'), '<i class="ls-gem"></i>', 'gem', 520); K.gems(K.zone('cpu:life'), i - 1); }
+      say(2); await K.ribbon('Victory'); } },
+  { steps: ['Deck: draw from here', 'Hand: the cards you hold', 'Field: Spirits and Nexus', 'Reserve: your free cores', 'Trash: spent cores and used cards', 'Life: lose them all and you lose', 'Burst: a card set face down'],
+    run: async (K, say) => {
+      for (let i = 0; i < 4; i++) K.put('hand', K.card(lsCard('Spirit', ['red', 'blue', 'green', 'purple'][i])));
+      K.put('you', K.card(lsCard('Spirit', 'red'), { side: 'you' })); K.gems(K.zone('you:reserve'), 4, true); K.gems(K.zone('you:life'), 5); K.gems(K.zone('you:trash'), 1);
+      const z = [K.zone('you:deck'), K.row('hand'), K.row('you'), K.zone('you:reserve'), K.zone('you:trash'), K.zone('you:life'), K.zone('you:burst')];
+      for (let i = 0; i < z.length; i++) { say(i); await K.glow(z[i].closest('.ls-zone') || z[i], 900); } } },
+  { steps: ['Paying a cost: cores leave the Reserve for the Trash', 'One core goes onto the new Spirit', 'Refresh Step: Trash cores return to the Reserve'],
+    run: async (K, say) => {
+      K.gems(K.zone('you:reserve'), 4); const sp = K.card(lsCard('Spirit', 'red'), { side: 'you' });
+      say(0); for (let i = 0; i < 2; i++) { await K.fly(K.zone('you:reserve'), K.zone('you:trash'), '<i class="ls-gem"></i>', 'gem', 480); K.gems(K.zone('you:reserve'), 3 - i); K.gems(K.zone('you:trash'), i + 1); }
+      say(1); K.put('you', sp); await K.pop(sp); await K.fly(K.zone('you:reserve'), sp, '<i class="ls-gem"></i>', 'gem', 480); K.gems(K.zone('you:reserve'), 1); K.cores(sp, 1); K.lv(sp, 1);
+      say(2); K.step('Refresh'); await K.wait(300); await K.fly(K.zone('you:trash'), K.zone('you:reserve'), '<i class="ls-gem"></i><i class="ls-gem"></i>', 'gem', 600); K.gems(K.zone('you:trash'), 0); K.gems(K.zone('you:reserve'), 3); } },
+  { steps: LS_STEPS.map(s => `${s} Step`), run: async (K, say) => { for (let i = 0; i < LS_STEPS.length; i++) { say(i); K.step(LS_STEPS[i]); await K.glow(K.q(`.ls-stp[data-s="${LS_STEPS[i]}"]`), 650); } } },
+  { steps: ['Tap a card in your Hand', 'Pay the cost: cores go from the Reserve to the Trash', 'The Spirit enters the Field', 'At least one core goes onto it: LV1'],
+    run: async (K, say) => {
+      const id = lsCard('Spirit', 'red'), h = K.put('hand', K.card(id)); K.gems(K.zone('you:reserve'), 4); K.step('Main');
+      say(0); await K.glow(h, 600);
+      say(1); for (let i = 0; i < 2; i++) { await K.fly(K.zone('you:reserve'), K.zone('you:trash'), '<i class="ls-gem"></i>', 'gem', 420); K.gems(K.zone('you:reserve'), 3 - i); K.gems(K.zone('you:trash'), i + 1); }
+      say(2); const sp = K.card(id, { side: 'you' }); await K.fly(h, K.row('you'), h.innerHTML, 'card', 600); h.remove(); K.put('you', sp); await K.pop(sp);
+      say(3); await K.fly(K.zone('you:reserve'), sp, '<i class="ls-gem"></i>', 'gem', 420); K.gems(K.zone('you:reserve'), 1); K.cores(sp, 1); K.lv(sp, 1); await K.badge(sp, 'LV1'); } },
+  { steps: ['Move cores from the Reserve onto the Spirit', 'More cores: the level goes up', 'A higher level gives more BP'],
+    run: async (K, say) => {
+      const sp = K.put('you', K.card(lsCard('Spirit', 'red'), { side: 'you' })); K.cores(sp, 1); K.lv(sp, 1); K.gems(K.zone('you:reserve'), 3); K.step('Main');
+      say(0); for (let i = 0; i < 2; i++) { await K.fly(K.zone('you:reserve'), sp, '<i class="ls-gem"></i>', 'gem', 420); K.gems(K.zone('you:reserve'), 2 - i); K.cores(sp, 2 + i); }
+      say(1); K.lv(sp, 2); await K.badge(sp, 'LV UP', 'up'); say(2); await K.badge(sp, '+2000 BP', 'up'); } },
+  { steps: ['Attack Step: pick a ready Spirit', 'It turns sideways (exhausted)', 'The arrow points at the opponent', 'Not blocked: the opponent loses Life'],
+    run: async (K, say) => {
+      const sp = K.put('you', K.card(lsCard('Spirit', 'red'), { side: 'you' })); K.cores(sp, 1); K.lv(sp, 1); K.gems(K.zone('cpu:life'), 5); K.step('Attack');
+      say(0); await K.glow(sp, 600); say(1); await K.turn(sp, 90); say(2); await K.beam(sp, K.zone('cpu:life'));
+      say(3); await K.fly(K.zone('cpu:life'), K.zone('cpu:reserve'), '<i class="ls-gem"></i>', 'gem', 500); K.gems(K.zone('cpu:life'), 4); await K.badge(K.zone('cpu:life'), '−1 Life', 'down'); } },
+  { steps: ['Your Spirit attacks', 'The opponent blocks with a ready Spirit', 'Higher BP wins the battle', 'The losing Spirit is destroyed'],
+    run: async (K, say) => {
+      const a = K.put('you', K.card(lsCard('Spirit', 'red'), { side: 'you' })), b = K.put('cpu', K.card(lsCard('Spirit', 'blue'), { side: 'cpu' })); K.step('Attack');
+      say(0); await K.turn(a, 90); await K.beam(a, K.row('cpu'));
+      say(1); await K.turn(b, 90); await K.beam(b, a, true);
+      say(2); await K.badge(a, '5000 BP', 'up'); await K.badge(b, '3000 BP', 'down');
+      say(3); await K.shatter(b); } },
+  { steps: ['An attack hits your Life', 'A Life core goes to your Reserve', 'Your face-down Burst flips when its condition is met', 'The Burst effect resolves'],
+    run: async (K, say) => {
+      const opp = K.put('cpu', K.card(lsCard('Spirit', 'blue'), { side: 'cpu' })); K.gems(K.zone('you:life'), 5); const bz = K.zone('you:burst');
+      bz.innerHTML = '<span class="ls-mini back"></span>';
+      say(0); await K.turn(opp, 90); await K.beam(opp, K.zone('you:life'), true);
+      say(1); await K.fly(K.zone('you:life'), K.zone('you:reserve'), '<i class="ls-gem"></i>', 'gem', 480); K.gems(K.zone('you:life'), 4); K.gems(K.zone('you:reserve'), 1);
+      say(2); const m = lsCard('Magic', 'red'); bz.innerHTML = `<span class="ls-mini">${cardFaceHTML(CARDS[m], false)}</span>`; await K.pop(bz.firstElementChild);
+      say(3); await K.spot(m, 'Burst'); bz.innerHTML = ''; } },
+  { steps: ['A battle opens a Flash window', 'The defender may use Flash first, then the attacker', 'The Flash card resolves'],
+    run: async (K, say) => {
+      const a = K.put('you', K.card(lsCard('Spirit', 'red'), { side: 'you' })); K.step('Attack');
+      say(0); await K.turn(a, 90); await K.ribbon('Flash Timing'); say(1); await K.glow(K.row('cpu'), 500); await K.glow(K.row('you'), 500);
+      say(2); await K.spot(lsCard('Magic', 'red'), 'Flash'); await K.badge(a, '+2000 BP', 'up'); } },
+  { steps: ['Use a Magic card from your Hand', 'Pay its cost', 'It shows in the middle and its effect happens', 'Then it goes to the Trash'],
+    run: async (K, say) => {
+      const m = lsCard('Magic', 'red'), h = K.put('hand', K.card(m)); K.gems(K.zone('you:reserve'), 3); K.step('Main');
+      say(0); await K.glow(h, 500);
+      say(1); await K.fly(K.zone('you:reserve'), K.zone('you:trash'), '<i class="ls-gem"></i>', 'gem', 420); K.gems(K.zone('you:reserve'), 2); K.gems(K.zone('you:trash'), 1);
+      say(2); h.remove(); await K.spot(m, 'Magic');
+      say(3); await K.fly(K.row('you'), K.zone('you:trash'), cardFaceHTML(CARDS[m], false), 'card', 520); } },
+  { steps: ['Deploy a Nexus from your Hand', 'It stays on your Field', 'Its effect supports your Spirits'],
+    run: async (K, say) => {
+      const id = lsCard('Nexus', 'red'), h = K.put('hand', K.card(id)); K.step('Main');
+      say(0); await K.glow(h, 500); const n = K.card(id, { side: 'you' }); await K.fly(h, K.row('you'), h.innerHTML, 'card', 600); h.remove();
+      say(1); K.put('you', n); await K.pop(n); K.lv(n, 1);
+      say(2); const sp = K.put('you', K.card(lsCard('Spirit', 'red'), { side: 'you' })); await K.pop(sp); await K.badge(sp, '+1000 BP', 'up'); } },
+  { steps: ['The Soul Core (red) sits in your Reserve', 'It pays a cost like any core', 'Advent / Manifest send it to the Trash'],
+    run: async (K, say) => {
+      K.gems(K.zone('you:reserve'), 2, true); const sp = K.put('you', K.card(lsCard('Spirit', 'red'), { side: 'you' }));
+      say(0); await K.glow(K.zone('you:reserve').closest('.ls-zone'), 700);
+      say(1); await K.fly(K.zone('you:reserve'), sp, '<i class="ls-gem soul"></i>', 'gem', 520); K.gems(K.zone('you:reserve'), 2); K.cores(sp, 0, true);
+      say(2); await K.fly(sp, K.zone('you:trash'), '<i class="ls-gem soul"></i>', 'gem', 520); K.cores(sp, 0); K.gems(K.zone('you:trash'), 0, true); } },
+  { steps: ['Mark one card of your deck with the star', 'While no copy is in your Hand or on your Field', 'draws favour that card'],
+    run: async (K, say) => {
+      const id = lsCard('Spirit', 'red');
+      say(0); await K.badge(K.zone('you:deck'), '★ Key Card', 'up');
+      say(1); await K.glow(K.row('hand'), 500); await K.glow(K.row('you'), 500);
+      say(2); K.step('Draw'); const c = K.card(id); await K.fly(K.zone('you:deck'), K.row('hand'), c.innerHTML, 'card', 600); K.put('hand', c); await K.badge(c, '★', 'up'); } },
+  { steps: ['Under 40 cards: the count ring is yellow', '40 cards and legal: it turns green', 'An illegal card turns it red'],
+    run: async (K, say) => {
+      const r = document.createElement('div'); r.className = 'ls-ring'; K.q('.ls-fx').appendChild(r);
+      say(0); r.dataset.c = 'low'; r.textContent = '32'; await K.pop(r); await K.wait(600);
+      say(1); r.dataset.c = 'ok'; r.textContent = '40'; await K.pop(r); await K.wait(600);
+      say(2); r.dataset.c = 'bad'; r.textContent = '40'; await K.shake(r); await K.wait(700); r.remove(); } },
+  { steps: ['Coin toss: HEAD (red) or TAIL (blue)', 'The winner picks who goes first', 'Both players draw 4 cards', 'Turn 1 starts'],
+    run: async (K, say) => {
+      const coin = document.createElement('div'); coin.className = 'ls-coin coin-d coin-q'; K.q('.ls-fx').appendChild(coin);
+      say(0); await K.wait(1400); coin.className = 'ls-coin coin-d coin-h'; await K.pop(coin);
+      say(1); await K.wait(500); coin.remove();
+      say(2); for (let i = 0; i < 4; i++) { const c = K.card(lsCard('Spirit', ['red', 'blue', 'green', 'purple'][i])); await K.fly(K.zone('you:deck'), K.row('hand'), c.innerHTML, 'card', 360); K.put('hand', c); }
+      say(3); K.step('Start'); await K.ribbon('Gate Open, Release!'); } }
+];
+/** plays the animation of chapter i in the open Learn dialog; a new call or a closed dialog ends the previous run */
+async function learnAnimPlay(i) {
+  const run = ++LS_RUN, wrap = document.querySelector('#modal-card-desc .ls-wrap'), A = LEARN_ANIM[i]; if (!wrap || !A) return;
+  wrap.querySelector('.ls-host').innerHTML = lsStageHTML();
+  const root = wrap.querySelector('.lstage'), K = lsKit(root, run), cap = wrap.querySelector('.ls-cap'), li = [...wrap.querySelectorAll('.ls-list li')];
+  const say = n => { if (!K.live()) throw new Error('stop'); cap.textContent = `${n + 1}. ${A.steps[n]}`; li.forEach((e, k) => e.classList.toggle('on', k === n)); };
+  try { await A.run(K, say); if (K.live()) { cap.textContent = 'Done. Press Replay to see it again.'; li.forEach(e => e.classList.remove('on')); } } catch (e) { /* stopped: the dialog closed or another run started */ }
+}
+const learnAnimHTML = i => { const A = LEARN_ANIM[i]; return A ? `<div class="ls-wrap"><div class="ls-host"></div><div class="ls-sub">Animations in this action</div><ol class="ls-list">${A.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>` : ''; };
 /* ---------------------------------------------------------------------
    CARD IMAGES  (user supplied files kept in IndexedDB, never uploaded)
    --------------------------------------------------------------------- */
@@ -15987,7 +16456,7 @@ function renderLibraryGrid() {
 }
 function libScroll() { if (!LIBV.raf) LIBV.raf = requestAnimationFrame(() => { LIBV.raf = 0; if ($('view-library').classList.contains('active')) libWindow(false); }); }
 function libSearchInput() { clearTimeout(LIBV.timer); LIBV.timer = setTimeout(() => { LIBV.timer = 0; libBar(); renderLibraryGrid(); }, 120); }
-function deckToText(d, key) {          // key: the deck's marked Key Spirit (v0.103.0) becomes a "KEY <id>" line
+function deckToText(d, key) {          // key: the deck's marked Key Card (v0.103.0) becomes a "KEY <id>" line
   d = d || PLAYER_DECK;
   const lines = Object.keys(d).filter(id => d[id] > 0 && CARDS[id]).map(id => `${d[id]} ${id}   # ${CARDS[id].name}`);
   if (key && CARDS[key]) lines.push(`KEY ${key}   # ${CARDS[key].name}`);
@@ -15999,7 +16468,7 @@ function textToDeck(text) {
   text.split(/\r?\n/).forEach((raw, i) => {
     const line = raw.replace(/#.*$/, '').trim(); if (!line) return;
     const km = line.match(/^KEY\s+(.+)$/i);
-    if (km) {                          // the Key Spirit marker line (v0.103.0); at most one
+    if (km) {                          // the Key Card marker line (v0.103.0); at most one
       if (keyLines) bad.push(`line ${i + 1}: only one KEY line is allowed`);
       else { const kc = cardsByKey(km[1]); if (kc.length > 1) bad.push(`line ${i + 1}: KEY "${km[1].trim()}" ${ambiguousMsg('', kc).trim()}`); else if (!kc.length) bad.push(`line ${i + 1}: KEY "${km[1].trim()}" not found`); else key = kc[0]; }
       keyLines++; return;
@@ -16143,7 +16612,7 @@ async function startNewGame(opts) {
     if (SIM || W) { first = rng() < 0.5 ? 'player' : 'opponent'; if (W) log('Watching: the CPU plays both sides.'); log(`${G.p[first].name} goes first.`); }
     else if (firstOpt !== 'coin') { first = firstOpt === 'me' ? 'player' : 'opponent'; log(first === 'player' ? 'You go first (set in the match setup).' : 'The CPU goes first (set in the match setup).'); }
     else {
-      const call = await ask({ title: '🪙 Coin Toss', html: '<div class="coin-wrap"><div class="coin-d">?</div></div>Pick a side. The winner chooses who goes first.', buttons: [{ label: 'HEAD', cls: 'primary', value: 'h' }, { label: 'TAIL', cls: 'primary', value: 't' }] });
+      const call = await ask({ title: '🪙 Coin Toss', html: '<div class="coin-wrap"><div class="coin-d coin-q" role="img" aria-label="Coin: red HEAD with a dragon head, blue TAIL with a dragon tail">?</div></div>Pick a side: HEAD (red, dragon head) or TAIL (blue, dragon tail). The winner chooses who goes first.', buttons: [{ label: 'HEAD', cls: 'primary', value: 'h' }, { label: 'TAIL', cls: 'primary', value: 't' }] });
       const heads = rng() < 0.5, won = (call === 'h') === heads;
       if (won) {
         first = await ask({ title: `Coin: ${heads ? 'HEAD' : 'TAIL'} — you win!`, html: `<div class="coin-wrap"><div class="coin-d ${heads ? 'coin-h' : 'coin-t'}" role="img" aria-label="${heads ? 'HEAD' : 'TAIL'}"></div></div>Do you want to go first or second?`, buttons: [{ label: 'FIRST', cls: 'primary', value: 'player' }, { label: 'SECOND', cls: 'primary', value: 'opponent' }] });
@@ -16334,6 +16803,8 @@ document.addEventListener('click', e => {
   }
   const pkb = evC(e, '[data-pk]');
   if (pkb && PICK) { PICK.res(PICK.buttons[Number(pkb.dataset.pk)].value); return; }
+  const cbz = evC(e, '[data-cbzoom]');   // 2026-11-08: the picture inside a card button opens the card info, the rest of the button chooses
+  if (cbz) { openZoom(cbz.dataset.cbzoom); return; }
   const mi = evC(e, '[data-mi]');
   if (mi) { modalPress(Number(mi.dataset.mi)); return; }
   const el = evC(e, '[data-a]'); if (!el) return;
@@ -16438,7 +16909,7 @@ document.addEventListener('click', e => {
   else if (a === 'bug-close') bugOpen(false);
   else if (a === 'zoominfo') return;
   else if (a === 'zoomclose') $('zoom-overlay').classList.remove('active');
-  else if (a === 'gloss') uiInfo(`GLOSSARY: ${v}`, esc(glossText(v) || 'No note for this word yet.'));
+  else if (a === 'gloss') uiInfo(`Glossary: ${termCase(v)}`, esc(glossText(v) || 'No note for this word yet.'));
   else if (a === 'online') { switchView('view-online'); renderOnlineLobby(); }   // v0.109.0 M8 part 2: the online lobby (13j-online-lobby.js)
   else if (a === 'onl-quick') onlQuick();
   else if (a === 'onl-join') onlJoin();

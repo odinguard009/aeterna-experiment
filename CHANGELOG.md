@@ -4,6 +4,21 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.221.0
+- Lane: U/I (owner review of v0.220.0, 27 pinned comments, 2026-11-08)
+- **UI review: Learn animation library, card option buttons, card detail with the picture on the right, hovering PC hand, silhouette icons, Key Card for any card, responsive Home and board**
+- Learn: every chapter opens a small cut of the battle area that plays the animations of that action step by step (caption per step, list of all animations, Replay); new `apps/web/src/13t-learn-anim.js`. The battle screen already had each of these cues (summon, core moves, exhaust, attack / block arrows, destroy, Life loss, Burst flip, Magic spotlight, LV / BP change).
+- Dialogs: an option that stands for a card is one fixed-size button (text left, scrolls past three lines, regular weight; card picture right, tap = card info); the separate card strip drops the cards it repeats. Card Detail: text left (the only part that scrolls), picture right and fixed, Family line always shown; same on the phone. Phone dialog buttons were 120 px tall (a flex-basis became a height): one fixed height now.
+- Icons: one filled silhouette set (magnifier, lightning, shield, sword for Attack and Brave, card, scroll, coin, gear, log, fullscreen, emote ...) replaces the system emoji and outline glyphs in dialogs, the battle header, the top bar, the hand / field magnifier, the home tiles and NEXT; the swirl has no fitting silhouette and is dropped. PC battle header shows icons like the phone (Concede keeps its text); phone Effects button is icon only. Coin toss: red HEAD with a dragon head, blue TAIL with a dragon tail, the coin to call spins between both.
+- Layout: Home hero and Card Of The Day share one grid that scales with the window (no overlap at 700-1100 px), tiles flow by width, the page scrolls when short; top bar never wraps; every window resize redraws the board; the board clips instead of scrolling and field cards keep a fixed box. PC hand: bigger cards, top half visible, the card under the pointer rises to full size over the field. Dark / Light switch sits right after the colour button. NEXT: icon and word centred.
+- Decks: Key Spirit is now Key Card (engine: any non-Token card can be the key; the draw rule is unchanged); starter and official ready decks are one list in the starter format; deck panel tools in one 3x2 grid (the floating bug button no longer covers Play); count ring yellow under 40, green at 40+ and legal, red with an illegal card; Deck look: cover choices are every Spirit by highest cost, the playmat preview shows the cover cards; a deck without its own sleeve uses the official card back (online only, after it loads). Eternal loses its "(PREVIEW)" label.
+- Text: labels use one capitalisation (first letter of each word), rule words and glossary terms are written as normal words (ADVENT -> Advent, CONTRACT_ADVENT -> Contract Advent); text fits its housing (home / learn tiles scale with the window).
+- Library: Related cards = cards sharing a family AND a keyword, most shared first (falls back to family only), one per name, up to 12.
+- Removed the coloured tip (inset stripe) from every slanted housing (deck rows, flavor quote, effect panels, lore and glossary items); state keeps a thin outline.
+- Brand guard: the brand-name check is off on the owner's order; the personal-data part (account name, mail domain) stays on. Revert note in `tools/brand_guard.mjs`.
+- Budgets raised on purpose: B01 1700 -> 1760 KB, B02 450 -> 465 KB, B04 250 -> 265 KB.
+- Revert: `git revert` this release commit; the CSS of this round is the block at the end of `apps/web/mk-glue.css` that starts with "2026-11-08 owner review".
+
 ## v0.220.0
 - Lane: U/I (owner's feature batch, 2026-11-08)
 - **Lore data (Stage 1):** flavor text +1,578 cards, illustrator and family per card number (Fandom wiki, cached; `tools/fetch_flavor.py`, `docs/reports/lore-coverage.md`). Fields the source does not have stay empty.

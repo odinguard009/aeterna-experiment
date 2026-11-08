@@ -33,7 +33,7 @@ test('S2-02 the "played" view record is known to the protocol and the CPU never 
 test('S2-03 dialog titles and buttons use the original SVG icons, not system emoji; unknown text stays as text', async () => {
   const { ctx, page } = await open();
   const r = await page.evaluate(() => ({ t: iconize('🪙 Coin Toss'), b: iconize('⚡ Use Flash'), plain: iconize('Pass'), n: ['✨', '⚡', '🛡', '🪙', '📜', '🔎', '💎', '🗡'].every(k => /<svg class="ic"/.test(iconize(k))) }));
-  assert.match(r.t, /^<svg class="ic"[^>]*><path d="[^"]+"\/><\/svg> Coin Toss$/); assert.ok(!/🪙/.test(r.t));
+  assert.match(r.t, /^<svg class="ic"[^>]*><path fill-rule="evenodd" d="[^"]+"\/><\/svg>Coin Toss$/); assert.ok(!/🪙/.test(r.t));   // 2026-11-08: filled silhouettes; the icon eats the space after it
   assert.ok(!/⚡/.test(r.b)); assert.equal(r.plain, 'Pass'); assert.ok(r.n);
   await ctx.close();
 });

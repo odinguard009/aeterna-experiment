@@ -99,7 +99,8 @@ const FONT_URL = /url\(data:font\/woff2;base64,[A-Za-z0-9+/=]+\)/g, SIDES_RE = /
 // Lane K, BSC48-009..011: raised 1620 -> 1640 KB; BS71-NX03: 1640 -> 1660 KB on purpose (new engine actions).
 // Lane K, Rebirth/Tenma/Contract Field engine work (schemas 572-575): raised 1680 -> 1700 KB on purpose.
 // Lane K, BSC48-XX01 (Advent2 costIn/orNexus, RETURN_OPP_SUN): raised 1660 -> 1680 KB on purpose (page was 1 KB over).
-test('B01 index.html without the card pack stays under 1700 KB', () => assert.ok(Buffer.byteLength(noFont(code)) < 1700e3, Buffer.byteLength(noFont(code))));
+// 2026-11-08 owner review batch (Learn animation library, card option buttons, silhouette icon set, layout rules): raised B01 1700 -> 1760, B02 450 -> 465, B04 250 -> 265 KB on purpose.
+test('B01 index.html without the card pack stays under 1760 KB', () => assert.ok(Buffer.byteLength(noFont(code)) < 1760e3, Buffer.byteLength(noFont(code))));
 // v0.186.0 (Brave costLe): raised B02 290 -> 292 KB on purpose: the Brave combine condition costLe (parser, braveFits, types) put the page 0.9 KB over the limit.
 // v0.188.0 (R2): raised B02 292 -> 294 KB on purpose: the Family list, BP / core and colour-mode filters (shared by the Deck Builder and the Library) put the page 0.04 KB over the limit.
 // v0.195.0 (Lane K): raised B02 294 -> 296 KB on purpose: viaLegacy and BOUNCE_OPP n/bpLe put the engine 0.01 KB over the limit.
@@ -124,7 +125,7 @@ test('B01 index.html without the card pack stays under 1700 KB', () => assert.ok
 // Lane K schemas 572-575: raised B02 440 -> 445 KB on purpose.
 // v0.219.0 (Lane K): raised B02 435 -> 440 KB on purpose (Rebirth-free Nuadha actions: DISCARD_OPP_HAND_REMOVED, EXHAUST_NEXUS_BRAVE_TRASH, RETURN_OPP_SUN).
 // 2026-11-08 Stage 3: raised B02 445 -> 450 KB on purpose (alternative-art picker code; 388 B over the old limit).
-test('B02 index.html without the card pack, gzipped, stays under 450 KB', () => { const n = gzipSync(noFont(code), { level: 9 }).length; assert.ok(n < 450e3, n); });
+test('B02 index.html without the card pack, gzipped, stays under 465 KB', () => { const n = gzipSync(noFont(code), { level: 9 }).length; assert.ok(n < 465e3, n); });
 test('B03 the embedded card pack stays under 3.2 MB (room for all cards; never embed staging data; 2.1e6 -> 3.2e6 on 2026-11-04 after the master import)', () => assert.ok(packLen < 3.2e6, packLen));
 // v0.93.0 (U6): raised 90 -> 96 KB on purpose (roadmap item U allows it with a note): U6-U8 add the My decks page and the
 // deck builder restyle; unused rules were trimmed first in v0.92.0. The next raise needs the same kind of note.
@@ -132,9 +133,9 @@ test('B03 the embedded card pack stays under 3.2 MB (room for all cards; never e
 // v0.205.2: raised B04 232 -> 234 KB on purpose: two-step Flash list, field-effects button, rectangular draw card (~1 KB).
 // 2026-11-02: headroom B01 1320 -> 1340 KB and B02 355 -> 365 KB (Lane K adds ~5 KB per cycle).
 // v0.207.0 (text size): B04 234 -> 240 KB, then 240 -> 250 KB for headroom (2026-11-02; a size-budget miss cost a CI cycle).
-test('B04 the stylesheet stays under 250 KB', () => {
+test('B04 the stylesheet stays under 265 KB', () => {
   const css = (noFont(html).match(/<style[\s\S]*?<\/style>/g) || []).reduce((n, s) => n + s.length, 0);
-  assert.ok(css < 250e3, css);
+  assert.ok(css < 265e3, css);
 });
 test('B05 the page has one app script plus the tiny early theme script, and no external requests', () => {
   assert.equal((html.match(/<script/g) || []).length, 2);   // v0.141.0: the second one only paints the saved theme colour before boot (loading screen)

@@ -22,7 +22,7 @@ function dkColors(cards) {                          // the deck's colours, most 
   for (const [id, k] of Object.entries(cards)) { const c = CARDS[id]; if (c && k) for (const col of cardColors(c)) if (COLORS.includes(col)) n[col] = (n[col] || 0) + k; }
   return Object.keys(n).sort((a, b) => n[b] - n[a]).slice(0, 3);
 }
-/* Deck cover (owner review 2026-10-30): the deck's key card is the front of its cover. Order of preference: the marked Key Spirit, then a
+/* Deck cover (owner review 2026-10-30): the deck's key card is the front of its cover. Order of preference: the marked Key Card, then a
    Grandwalker / Contract Nexus (Grandwalker family, a "...Contractor" name or a CX Nexus), then the most-played card. The two other cover
    cards follow the same order. Display only. */
 const dkKeyNexus = id => { const c = CARDS[id]; return !!c && c.type === 'Nexus' && ((c.families || []).includes('Grandwalker') || /Contractor/.test(c.name) || /-CX\d+$/.test(id)); };
@@ -53,7 +53,7 @@ function dkAgo(t) {
 }
 function dkTile(i, name, cards, starter) {
   const key = starter ? ((PREBUILT[i] || {}).key || null) : (SLOTS[i] && SLOTS[i].key || null);
-  const st = dkStatus(cards, key), act = !starter && i === ACTIVE_SLOT, open = !starter && DK_MENU === i, nm = esc(name), kb = key && CARDS[key] ? '<span class="tag dim" title="Key Spirit: draws favour it">Key</span>' : '';
+  const st = dkStatus(cards, key), act = !starter && i === ACTIVE_SLOT, open = !starter && DK_MENU === i, nm = esc(name), kb = key && CARDS[key] ? '<span class="tag dim" title="Key Card: draws favour it">Key</span>' : '';
   const dots = dkColors(cards).map(c => `<i class="dot" style="display:inline-block;width:11px;height:11px;background:${colorVar(c)};clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)" title="${cap(c)}"></i>`).join('');
   const item = (a, l, cls) => `<button class="opt ${cls || ''}" role="menuitem" data-a="${a}" data-v="${i}"><b>${l}</b></button>`;
   const menu = open ? `<div class="dk-menu" role="menu" aria-label="${nm}"><div class="dk-mh">${nm}</div>${item('dk-edit', 'Edit cards')}${item('dk-play', 'Play with this deck')}${act ? '' : item('dk-active', 'Set active')}${item('dk-rename', 'Rename…')}${item('dk-dup', 'Duplicate')}${item('dk-look', 'Deck look')}${item('dk-code', 'Copy deck code')}${item('dk-del', 'Delete…', 'del')}<button class="btn sm dk-x" data-a="dk-more" data-v="-1">Cancel</button></div>` : '';
@@ -61,7 +61,7 @@ function dkTile(i, name, cards, starter) {
   const stat = `<div class="stat"><span>${deckTotal(cards)}/40 cards</span>${ds ? `<span>${ds.wr == null ? 'No matches' : 'Win ' + ds.wr + '%'}</span><span>${dkAgo(ds.last)}</span>` : ''}</div>`;
   const btns = starter ? `<div class="row dk-st-btns" style="gap:6px;flex-wrap:nowrap"><button class="btn sm" data-a="dk-recipe" data-v="${i}" aria-label="View the recipe of ${nm}">Recipe</button><button class="btn sm grow" data-a="dk-copy" data-v="${i}" aria-label="Copy ${nm} to my decks">Copy</button></div>`
     : `<button class="btn sm grow" data-a="dk-edit" data-v="${i}" aria-label="Edit ${nm}">Edit</button><button class="btn sm pri grow" data-a="dk-play" data-v="${i}" aria-label="Play with ${nm}"${st.ok ? '' : ' disabled'}>Play</button><button class="ibtn sq dk-more" data-a="dk-more" data-v="${i}" aria-label="More actions for ${nm}" aria-haspopup="menu" aria-expanded="${open}">⋯</button>`;
-  if (starter) { const kc = dkFront(cards) || dkCover(cards, key)[0];   // the thumbnail is the Key Spirit (else the most played card)
+  if (starter) { const kc = dkFront(cards) || dkCover(cards, key)[0];   // the thumbnail is the Key Card (else the most played card)
     return `<div class="card flat dk-st-row" data-v="${i}"><div class="dk-st-th">${kc ? cardFaceHTML(CARDS[kc], false) : ''}</div><div class="dk-st-nm"><b>${nm}</b> ${kb}<span class="dk-st-sub">${esc(st.ok ? st.txt : deckTotal(cards) + ' cards')}</span></div>${btns}</div>`; }
   return `<div class="card dtile${act ? ' on' : ''}${open ? ' open' : ''}" data-v="${i}">${dkFan(cards, key, SLOTS[i] && SLOTS[i].cover)}<div class="row"><b class="grow" style="font-size:1.02em" title="${nm}">${nm}</b>${kb}${act ? '<span class="tag">Active</span>' : ''}</div><div class="row" style="gap:6px">${dots}<span class="grow"></span><span class="${st.ok ? 'vc' : 'vc warn'}">${st.ok ? '✓ Legal' : deckTotal(cards) < 40 ? 'Needs ' + (40 - deckTotal(cards)) + ' more' : 'Not legal'}</span></div>${stat}<div class="row" style="gap:6px">${btns}</div>${menu}</div>`;
 }
@@ -81,9 +81,9 @@ function renderDecks() {
   const sf = DK_SFMT || FORMAT;
   dqa('#dk-sfmt button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === sf)));
   const rows = kind => prebuiltOrder(sf).filter(({ d }) => (d.kind || 'starter') === kind && prebuiltFmt(d) === sf).map(({ d, i }) => dkTile(i, prebuiltLabel(d), d.cards, true)).join('');
-  $('dk-starters').innerHTML = rows('starter');
-  if ($('dk-ready')) $('dk-ready').innerHTML = rows('ready');
-  if ($('dk-ready-sec')) $('dk-ready-sec').style.display = rows('ready') ? '' : 'none';
+  $('dk-starters').innerHTML = rows('starter') + rows('ready');   // 2026-11-08 owner: starter and official ready decks are one list in the starter-deck format
+  if ($('dk-ready')) $('dk-ready').innerHTML = '';
+  if ($('dk-ready-sec')) $('dk-ready-sec').style.display = 'none';
   $('dk-fmt').textContent = fmtTitle();
 }
 function dkMenu(i) {
@@ -96,7 +96,7 @@ function dkNewSlot(name, cards, keep, key) {        // the first free slot (made
   const i = dkFree();
   if (i < 0) { uiInfo('No free deck slot', `All ${SLOTS.length} deck slots are in use. Delete a deck first.`); return false; }
   const sl = { name: (name || SLOTS[i].name).slice(0, 24), cards: cleanDeck(cards || {}), used: true };
-  const k = keyOfDeck(sl.cards, key); if (k) sl.key = k;   // copied starters / duplicates bring their Key Spirit (v0.103.0)
+  const k = keyOfDeck(sl.cards, key); if (k) sl.key = k;   // copied starters / duplicates bring their Key Card (v0.103.0)
   if (keep) { SLOTS[i] = sl; if (i === ACTIVE_SLOT) PLAYER_DECK = Object.assign({}, sl.cards); saveDeck(); return true; }   // the active slot's cards live in PLAYER_DECK: without this saveDeck() wiped the copy
   switchSlot(i); SLOTS[i] = sl; PLAYER_DECK = Object.assign({}, sl.cards); saveDeck();
   return true;
@@ -176,7 +176,7 @@ function renderRecipe() {
   const cnt = t => (grp[t] || []).reduce((n, id) => n + rec[id], 0);
   const curve = {}; for (const id of ids) { const c = CARDS[id]; if (c) { const k = Math.min(c.cost, 9); curve[k] = (curve[k] || 0) + rec[id]; } }
   const mx = Math.max(1, ...Object.values(curve)), cols = dkColors(d.cards).map(c => `<span class="tag dim" style="display:inline-flex;align-items:center;gap:6px"><i style="display:inline-block;width:10px;height:10px;background:${colorVar(c)};clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)"></i>${cap(c)}</span>`).join('');
-  const fr = dkFront(d.cards), key = fr ? `<span class="tag dim" title="${dkKeyNexus(fr) ? 'Cover card: the Grandwalker Nexus of the deck' : 'Key Spirit: the highest-cost Spirit, draws favour it'}">${dkKeyNexus(fr) ? 'Cover' : 'Key'} · ${esc(CARDS[fr].name)}</span>` : '';
+  const fr = dkFront(d.cards), key = fr ? `<span class="tag dim" title="${dkKeyNexus(fr) ? 'Cover card: the Grandwalker Nexus of the deck' : 'Key Card: the highest-cost Spirit, draws favour it'}">${dkKeyNexus(fr) ? 'Cover' : 'Key'} · ${esc(CARDS[fr].name)}</span>` : '';
   const src = d.source ? `<a class="tag dim" href="${esc(d.source)}" target="_blank" rel="noopener" title="Official deck-feature page on battlespirits.com">Official recipe ↗</a>` : '';
   const row = id => { const c = CARDS[id], n = rec[id]; return c
     ? `<button class="rc-row" data-a="cp-open" data-v="${esc(id)}" aria-label="Open ${esc(c.name)}"><b class="rc-n">${n}×</b><span class="rc-nm" translate="no">${esc(c.name)}</span><span class="rc-id">${esc(id)}</span><span class="rc-c">${c.type === 'Magic' || c.type === 'Nexus' ? '' : 'Cost '}${c.cost}</span></button>`

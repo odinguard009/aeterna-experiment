@@ -29,7 +29,7 @@ test('SV01 an account needs a reachable login, a display name and a unique email
   assert.equal((await s.accounts.byLogin({ discordId: GUEST.discordId })).id, GUEST.id);
 });
 
-test('SV02 a deck slot is keyed by (account, slot) and keeps its look and Key Spirit', async () => {
+test('SV02 a deck slot is keyed by (account, slot) and keeps its look and Key Card', async () => {
   const s = memoryStore();
   await s.accounts.create(ACC);
   const base = { accountId: ACC.id, slot: 1, name: 'Red', format: 'standard', cards: DECK, keyCard: 'BS75-001', sleeve: { tint: 'jade' } };

@@ -1,6 +1,14 @@
 /* ---------------------------------------------------------------------
    RENDERING
    --------------------------------------------------------------------- */
+/* 2026-11-08 owner review: the PC hand shows the top half of bigger cards and never scrolls; the cards overlap just enough to fit */
+function fitHand() {
+  const h = document.querySelector('#view-playmat [data-scroll="hand"]'); if (!h) return;
+  const cs = [...h.querySelectorAll(':scope > .tcg-card')];
+  if (!isPC() || cs.length < 2) { h.style.removeProperty('--hov'); return; }
+  const w = cs[0].getBoundingClientRect().width, room = h.clientWidth - 16, need = cs.length * w + (cs.length - 1) * 6;
+  h.style.setProperty('--hov', need <= room ? '6px' : Math.floor((room - cs.length * w) / (cs.length - 1)) + 'px');
+}
 /* ---------- layout: PC (two field rows) or Phone (one swipeable row) ---------- */
 /* layout is always automatic: PC needs width >= 768px and height >= 620px; wide-but-short screens (landscape phones) use the phone layout */
 // Card names wrap at word and CamelCase boundaries ("Crimson / Dragon / Star"), never in the middle of a word.
@@ -13,7 +21,7 @@ function applyLayout() {
   return changed;
 }
 let _rz = 0;
-window.addEventListener('resize', () => { clearTimeout(_rz); _rz = setTimeout(() => { if (applyLayout() && G && $('view-playmat').classList.contains('active')) render(); }, 120); });
+window.addEventListener('resize', () => { clearTimeout(_rz); _rz = setTimeout(() => { applyLayout(); if (G && $('view-playmat').classList.contains('active')) render(); else fitHand(); }, 120); });   // 2026-11-08: every resize redraws the board for the new size (not only a PC <-> phone switch)
 applyLayout();
 
 const colorVar = s => `var(--color-${s})`;
@@ -180,10 +188,24 @@ function deckLook(i) {
 const coreVars = (k, n) => CORE_LOOKS[n].map((c, j) => `--ae-${k}${j + 1}:${c}`).join(';');
 /* v0.95.0 U7 part 2: your own sleeve picture per deck slot (IndexedDB key '~sleeve:<slot>'), multiplied with the tint (Silver = as it is) */
 const SLEEVE_IMG = {};
-const sleeveImgCss = (sel, i, tint) => SLEEVE_IMG[i] ? `${sel}{background:url("${SLEEVE_IMG[i]}") center/cover${tint === 'silver' ? '' : `,${SLEEVE_TINTS[tint]}`};background-blend-mode:multiply}${sel}::before,${sel}::after{display:none}` : '';
-function applyLook() {                                // your side of the board (and the hand row) takes the active deck's look; the CPU keeps the default
+/* 2026-11-08 owner: a deck without its own sleeve picture uses the official card back (Fandom wiki file, online only). It is
+   loaded once in the background and used only after it really loaded, so offline the drawn sleeve stays as before. */
+const CARD_BACK_URL = 'https://battle-spirits.fandom.com/wiki/Special:FilePath/BS_back.jpg';
+let CARD_BACK_OK = false, CARD_BACK_TRY = false;
+function loadCardBack() {
+  if (CARD_BACK_TRY || typeof Image === 'undefined' || SIM || (typeof navigator !== 'undefined' && navigator.webdriver)) return;
+  CARD_BACK_TRY = true;
+  const im = new Image(); im.referrerPolicy = 'no-referrer';
+  im.onload = () => { CARD_BACK_OK = true; try { applyLook(); if ($('view-deckbuilder') && $('view-deckbuilder').classList.contains('active') && DB_TAB === 'look') renderDbLook(); } catch (_) { /* not ready yet */ } };
+  im.src = CARD_BACK_URL;
+}
+const sleeveSrc = i => SLEEVE_IMG[i] || (CARD_BACK_OK ? CARD_BACK_URL : '');
+const sleeveImgCss = (sel, i, tint) => sleeveSrc(i) ? `${sel}{background:url("${sleeveSrc(i)}") center/cover${tint === 'silver' ? '' : `,${SLEEVE_TINTS[tint]}`};background-blend-mode:multiply}${sel}::before,${sel}::after{display:none}` : '';
+function applyLook() {
+  loadCardBack();                                     // your side of the board (and the hand row) takes the active deck's look; the CPU keeps the default
   const L = deckLook(ACTIVE_SLOT), css = `#view-playmat .side-you{--sl-tint:${SLEEVE_TINTS[L.sleeve]};${coreVars('core', L.core)};${coreVars('soul', L.soul)}}` + sleeveImgCss('#view-playmat .side-you .sleeve,.db-mini .sleeve', ACTIVE_SLOT, L.sleeve)
-    + SLOTS.map((s, i) => sleeveImgCss(`.dk-tile[data-v="${i}"]:not(.st) .dk-sl`, i, deckLook(i).sleeve)).join('');
+    + SLOTS.map((s, i) => sleeveImgCss(`.dk-tile[data-v="${i}"]:not(.st) .dk-sl`, i, deckLook(i).sleeve)).join('')
+    + (CARD_BACK_OK ? `#view-playmat .side-cpu .sleeve,#view-playmat .cpu-sleeve{background:url("${CARD_BACK_URL}") center/cover}#view-playmat .side-cpu .sleeve::before,#view-playmat .side-cpu .sleeve::after,#view-playmat .cpu-sleeve::before,#view-playmat .cpu-sleeve::after{display:none}` : '');
   /** @type {HTMLElement} */
   let s = $('ae-look'); if (!s) { s = document.createElement('style'); s.id = 'ae-look'; document.head.appendChild(s); }
   if (s.textContent !== css) s.textContent = css;
@@ -204,7 +226,7 @@ function renderBoard() {
   const turnLbl = G.over ? '<span>GAME</span> <span>OVER</span>' : cpuTurn ? `<span>OPPONENT</span> <span>TURN ${G.turnNo}</span>` : `<span>PLAYER</span> <span>TURN ${G.turnNo}</span>`;   // v0.152.0: the band carries the turn number, like the mockup
   app.innerHTML = `
     <header class="ae-head"><div class="ae-turn"><h1 translate="no">Aeterna</h1><span class="ae-ver">v${VERSION}</span>${G.over ? '' : `<span class="ae-turnno">${cpuTurn ? 'OPPONENT' : 'PLAYER'} TURN ${G.turnNo}</span>`}</div><span class="ae-step"><span>${G.over ? 'GAME OVER' : esc(stepName)}</span></span><span class="ae-fill"><span class="ae-sub">${G.format === 'standard' ? 'Standard' : 'Eternal'} · vs ${esc(cap(cpuProfileName(null)))} CPU</span></span>
-      <span class="ae-tools"><button class="btn-nav-small ae-btn" data-a="log-toggle" title="Game log (L)" aria-label="Game log"><span class="l">LOG</span><span class="s" aria-hidden="true">📄</span></button><button class="btn-nav-small ae-btn" data-a="fullscreen" title="Fullscreen (F)" aria-label="Toggle fullscreen"><span class="l">FULL</span><span class="s" aria-hidden="true">⛶</span></button><button class="btn-nav-small ae-btn" data-a="emote" title="Emoticon (one every 30 s)" aria-label="Emoticon"><span class="l">EMOTE</span><span class="s" aria-hidden="true">☺</span></button><button class="btn-nav-small ae-btn" data-a="options" title="Settings (the match waits)" aria-label="Options"><span class="l">OPTIONS</span><span class="s" aria-hidden="true">⚙</span></button><button class="btn-nav-small ae-btn" data-a="bug-open" aria-label="Report a bug" title="Report A Bug"><span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 7a3 3 0 016 0M7 11h10M12 11v9M5 8l3 2M19 8l-3 2M4 14h3M17 14h3M5 20l3-3M19 20l-3-3"/><rect x="7" y="8" width="10" height="11" rx="5"/></svg></span></button>${G.over ? '<button class="btn-nav-small ae-btn" data-a="leave" aria-label="Back to the lobby"><span class="l">LOBBY</span><span class="s">Lobby</span></button>' : '<button class="btn-nav-small ae-btn dng" data-a="leave" aria-label="Concede and leave the match"><span class="l">CONCEDE</span><span class="s">Concede</span></button>'}</span></header>
+      <span class="ae-tools"><button class="btn-nav-small ae-btn icb" data-a="log-toggle" title="Game log (L)" aria-label="Game log"><span class="l">LOG</span><span class="s" aria-hidden="true">${icoSVG('📄')}</span></button><button class="btn-nav-small ae-btn icb" data-a="fullscreen" title="Fullscreen (F)" aria-label="Toggle fullscreen"><span class="l">FULL</span><span class="s" aria-hidden="true">${icoSVG('⛶')}</span></button><button class="btn-nav-small ae-btn icb" data-a="emote" title="Emoticon (one every 30 s)" aria-label="Emoticon"><span class="l">EMOTE</span><span class="s" aria-hidden="true">${icoSVG('☺')}</span></button><button class="btn-nav-small ae-btn icb" data-a="options" title="Settings (the match waits)" aria-label="Options"><span class="l">OPTIONS</span><span class="s" aria-hidden="true">${icoSVG('⚙')}</span></button><button class="btn-nav-small ae-btn icb" data-a="bug-open" aria-label="Report a bug" title="Report A Bug"><span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 7a3 3 0 016 0M7 11h10M12 11v9M5 8l3 2M19 8l-3 2M4 14h3M17 14h3M5 20l3-3M19 20l-3-3"/><rect x="7" y="8" width="10" height="11" rx="5"/></svg></span></button>${G.over ? '<button class="btn-nav-small ae-btn" data-a="leave" aria-label="Back to the lobby"><span class="l">LOBBY</span><span class="s">Lobby</span></button>' : '<button class="btn-nav-small ae-btn dng" data-a="leave" aria-label="Concede and leave the match"><span class="l">CONCEDE</span><span class="s">Concede</span></button>'}</span></header>
     <div class="playmat-layout${isPC() ? ' has-cp' + (CP_MIN ? ' cp-min' : '') : ''}">${isPC() ? cardPanelHTML() : ''}
       <div class="half-field">
         <div class="side-flank-pc">
@@ -225,7 +247,7 @@ function renderBoard() {
           <div class="turn-title">${turnLbl}</div>
           <div class="phase-steps-container" data-scroll="phase"><div class="phase-steps">
             ${G.steps.map((s, i) => `<button class="step-chip${s === stepName ? ' active' : i < G.step ? ' done' : ''}" data-a="step" data-v="${i}"${s === stepName ? ' aria-current="step"' : ''}>${s}</button>`).join('')}</div></div>
-          <div class="next-btn-wrapper"><button class="inline-next-btn" data-a="next" aria-label="Next step" ${nextOff ? 'disabled' : ''}><span class="ic">▶</span><span class="tx">NEXT</span></button></div>
+          <div class="next-btn-wrapper"><button class="inline-next-btn" data-a="next" aria-label="Next step" ${nextOff ? 'disabled' : ''}><span class="ic">${icoSVG('▶')}</span><span class="tx">NEXT</span></button></div>
         </div>
         <div class="control-log-row" data-a="log" title="Tap to see the game log">${esc(G.last)}</div>
         ${hintText() ? `<div class="step-hint" role="note">${hintText()}</div>` : ''}
@@ -250,6 +272,7 @@ function renderBoard() {
       </div>
     </div>`;
   dqa('[data-scroll]').forEach(e => { if (keep[e.dataset.scroll]) { e.style.scrollBehavior = 'auto'; e.scrollLeft = keep[e.dataset.scroll]; e.style.scrollBehavior = ''; } });   // v0.92.0: at once, not smooth, so the cues measure the real card places
+  fitHand();
   const ch = dq('.step-chip.active'), cont = dq('.phase-steps-container');
   if (ch && cont) {
     const target = ch.offsetLeft - cont.clientWidth / 2 + ch.offsetWidth / 2, prev = keep.phase || 0;
@@ -316,7 +339,7 @@ function updateLogDrawer() {
 function toggleFullscreen() { const d = document; try { if (d.fullscreenElement) d.exitFullscreen(); else if (d.documentElement.requestFullscreen) d.documentElement.requestFullscreen().catch(() => {}); } catch (e) { /* not supported */ } }
 function toggleLog(force) { LOG_OPEN = typeof force === 'boolean' ? force : !LOG_OPEN; const b = $('ld-body'); if (b) delete b.dataset.sig; updateLogDrawer(); }
 /* v0.31: the automatic hover / long-press preview is replaced by a magnifier button on every card (issue #6) */
-const magBtnHTML = (id, uid) => `<button class="mag-btn" data-a="mag" data-v="${esc(id)}"${uid != null ? ` data-u="${uid}"` : ''} aria-label="Card details" title="Card details">🔍</button>`;
+const magBtnHTML = (id, uid) => `<button class="mag-btn" data-a="mag" data-v="${esc(id)}"${uid != null ? ` data-u="${uid}"` : ''} aria-label="Card details" title="Card details">${icoSVG('🔍')}</button>`;
 /* live state of a card on the Field (shown in the card detail opened from the magnifier) */
 function liveStatusHTML(inst) {
   const c = inst && CARDS[inst.id]; if (!c || !(isSpiritForm(c) || c.type === 'Nexus')) return '';

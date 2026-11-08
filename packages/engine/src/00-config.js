@@ -45,9 +45,13 @@ const titleCase = s => { let first = true; return String(s == null ? '' : s).spl
   const m = /^([^A-Za-z]*)([a-z])(.*)$/.exec(w);
   if (m && (first || !TC_MINOR.has(m[2] + m[3]))) w = m[1] + m[2].toUpperCase() + m[3];
   if (/[A-Za-z]/.test(w)) first = false; return w; }).join(' '); };
+/* 2026-11-08 owner review: one way to write a rule word or label: underscores become spaces, an all-capital word (ADVENT,
+   HEAVY_EXHAUST) is written as a normal word, known abbreviations stay capital, then the usual Title Case. Display only. */
+const TC_ABBR = new Set(['BP', 'LV', 'CPU', 'EX', 'X', 'XX', 'XV', 'CP', 'AX', 'TX', 'RV', 'PC', 'OK', 'ID']);
+const termCase = s => titleCase(String(s == null ? '' : s).replace(/_/g, ' ').split(' ').map(w => (/^[A-Z][A-Z'-]{2,}$/.test(w) && !TC_ABBR.has(w) ? w[0] + w.slice(1).toLowerCase() : w)).join(' '));
 /* v0.26 seeded randomness: every match has a seed (G.rec.seed), so the same seed + decks + inputs replay the same match (idea from the Aegis input record). mulberry32. */
 let RNG_STATE = 1;
-/* Aeterna house rule (owner, 2026-10-21): the Key Spirit — one Spirit card per deck marked in the deck builder; while no copy of it is
+/* Aeterna house rule (owner, 2026-10-21): the Key Card — one card per deck (any type since 2026-11-08) marked in the deck builder; while no copy of it is
    in the Hand or on the Field, draws from the Deck favour its copies. 2x per copy to start, sized by cpu_bench (docs/mechanics/key-spirit.md). */
 const KEY_WEIGHT = 2;
 function seedRng(seed) { RNG_STATE = (seed >>> 0) || 1; }

@@ -11,7 +11,10 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const NAMES = ['YnMgZXRlcm5hbA==', 'YnMtZXRlcm5hbA==', 'YmF0dGxlIHNwaXJpdHM=', 'YmFuZGFp', 'Z3VhcmRpbm8=', 'Z21haWw=']
+// 2026-11-08 owner: the brand check is OFF ("Matikan brand-guard"): the original names may appear again. Only the personal-data
+// part stays on (the owner's account name and mail domain must never reach a public file or commit). Revert: restore the four
+// brand entries 'YnMgZXRlcm5hbA==', 'YnMtZXRlcm5hbA==', 'YmF0dGxlIHNwaXJpdHM=', 'YmFuZGFp' in front of the list below.
+const NAMES = ['Z3VhcmRpbm8=', 'Z21haWw=']
   .map((b) => Buffer.from(b, 'base64').toString('utf8'));
 const FILES = ['README.md', 'CHANGELOG.md', 'CHANGELOG-archive.md', 'package.json', 'apps/web/index.template.html', 'packages/engine/src/00-config.js', 'packages/engine/src/01-cards.js',
   'apps/web/src/13-render.js', 'docs/progress.html', 'docs/roadmap.html'];

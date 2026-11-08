@@ -49,7 +49,7 @@ test('U05 titleCase is safe on empty and missing input', async () => {
 test('U06 every dialog button is rendered in Title Case', async () => {
   const r = await ev(() => { BS.testSetup(); BS.modal({ title: 't', html: '', peek: true, buttons: [{ label: 'do not block' }, { label: 'keep it set', cls: 'cancel' }] });
     const t = [...document.querySelectorAll('#modal-actions .modal-btn')].map(b => b.textContent); BS.closeModal(null); return t; });
-  assert.deepEqual(r, ['Do Not Block', 'Keep It Set', '🔍 View Field']);
+  assert.deepEqual(r, ['Do Not Block', 'Keep It Set', 'View Field']);
 });
 test('U07 a hidden dialog button stays hidden', async () => {
   const r = await ev(() => { BS.testSetup(); BS.modal({ title: 't', html: '', buttons: [{ label: 'x', hidden: true }, { label: 'ok' }] });
@@ -135,12 +135,13 @@ test('U21 the enlarged card view uses the card-style formatter', async () => {
 
 // ---- magnifier instead of the automatic preview ----
 for (const screen of ['pc', 'phone']) {
-  test(`U22-${screen} every hand and field card has a magnifier button in its bottom-left corner`, async () => {
+  test(`U22-${screen} every hand and field card has a magnifier button on its left side (bottom-left; the half-shown PC hand: upper left, 2026-11-08)`, async () => {
     const r = await ev(board, null, screen);
     const m = await ev(() => [...document.querySelectorAll('#view-playmat .tcg-card[data-a="hand"], #view-playmat .tcg-card[data-a="field"]')].map(c => {
       const b = c.querySelector(':scope > .mag-btn'); if (!b) return 'missing';
       const cr = c.getBoundingClientRect(), br = b.getBoundingClientRect(), ex = c.classList.contains('exhausted');
-      return ex || (br.left - cr.left < cr.width / 2 && br.bottom > cr.top + cr.height / 2) ? 'ok' : 'misplaced'; }), null, screen);
+      const pcHand = c.dataset.a === 'hand' && document.documentElement.classList.contains('layout-pc');
+      return ex || (br.left - cr.left < cr.width / 2 && (pcHand ? br.bottom < cr.top + cr.height / 2 : br.bottom > cr.top + cr.height / 2)) ? 'ok' : 'misplaced'; }), null, screen);
     assert.ok(r.sp && m.length >= 4, `cards: ${m.length}`); assert.deepEqual([...new Set(m)], ['ok']);
   });
   test(`U23-${screen} tapping the magnifier opens the card detail page directly (no action dialog)`, async () => {

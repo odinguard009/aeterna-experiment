@@ -1,4 +1,4 @@
-// v0.103.0: Key Spirit (Aeterna house rule, roadmap U/I queue): one Spirit card per deck marked in the deck builder; while no copy
+// v0.103.0: Key Card (Aeterna house rule, roadmap U/I queue): one Spirit card per deck marked in the deck builder; while no copy
 // of it is in the Hand or on the Field, draws from the Deck favour its copies (KEY_WEIGHT = 2 per copy vs 1). Covered here by unit
 // tests + a full headless replay; NOT by a scenario JSON (documented decision: the scenario format models card boards, not deck
 // sequences / draw steps — tests/scenarios/* has no deck or draw-step knob).
@@ -18,7 +18,7 @@ after(async () => { await closeBrowser(); });
 const RNG_JS = "const mk = s => { let st = (s >>> 0) || 1; return () => { let t = st = (st + 0x6D2B79F5) | 0; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };";
 const SETUP_JS = "BS.testSetup(); const p = BS.G.p.player; p.key = 'player'; p.spirits = []; p.nexus = []; const K = 'BS75-001', OTHER = 'BS75-002'; const mkDeck = ids => { p.deck = ids.map(id => BS.mkInst(id)); p.hand = []; p.spirits = []; p.nexus = []; }; const keyedDeck = () => mkDeck(Array(3).fill(K).concat(Array(37).fill(OTHER)));";
 
-test('KEY-1 validateDeck on the marked Key Spirit (optional 3rd argument)', async () => {
+test('KEY-1 validateDeck on the marked Key Card (optional 3rd argument)', async () => {
   const r = await ev(() => {
     const K = 'BS75-001', kn = BS.CARDS[K].name, names = [kn], ids = [];
     for (const [id, c] of Object.entries(BS.CARDS)) {                       // 13 distinct-name, eternal-legal Spirits for a 40-card fixture
@@ -41,19 +41,19 @@ test('KEY-1 validateDeck on the marked Key Spirit (optional 3rd argument)', asyn
   });
   assert.ok(errors.length === 0, 'page errors: ' + errors.join(' | '));
   assert.equal(r.okTwoArgs, true, 'the existing 2-argument calls still validate');
-  assert.equal(r.okGoodKey, true, 'a Spirit with copies is a valid Key Spirit');
+  assert.equal(r.okGoodKey, true, 'a Spirit with copies is a valid Key Card');
   assert.ok(r.absent.some(t => /must be in the Deck/.test(t)), 'a key with zero copies in the deck is reported');
-  assert.ok(r.magic.some(t => /Spirit card is required/.test(t)), 'a Magic cannot be a Key Spirit');
+  assert.ok(!r.magic.some(t => /Key Card/.test(t)), 'since 2026-11-08 a Magic card can be the Key Card');
   assert.ok(r.unknown.some(t => /unknown card/.test(t)), 'an unknown key id is reported');
-  assert.ok(r.token.some(t => /must be in the Deck|Spirit card is required|unknown card/.test(t)), 'a Token id is refused as a key');
+  assert.ok(r.token.some(t => /must be in the Deck|Token never goes in a Deck|Token cards cannot|unknown card/.test(t)), 'a Token id is refused as a key');
 });
 
-test('KEY-2 every prebuilt deck names its own valid Key Spirit; pickKey is deterministic (most copies, then the smallest id)', async () => {
+test('KEY-2 every prebuilt deck names its own valid Key Card; pickKey is deterministic (most copies, then the smallest id)', async () => {
   const r = await ev(() => {
     const rows = [];
     for (const d of BS.PREBUILT) {
       if (d.id === 'train' || !d.key) continue;
-      const errs = BS.validateDeck(d.cards, d.format || 'eternal', d.key).errors.filter(t => /Key Spirit/.test(t));
+      const errs = BS.validateDeck(d.cards, d.format || 'eternal', d.key).errors.filter(t => /Key Card/.test(t));
       rows.push([d.id, d.key, d.cards[d.key] > 0, errs.length, BS.pickKey(d.cards), d.kind || '']);
     }
     let magic = null; for (const [id, c] of Object.entries(BS.CARDS)) if (c.type === 'Magic') { magic = id; break; }
@@ -73,7 +73,7 @@ test('KEY-2 every prebuilt deck names its own valid Key Spirit; pickKey is deter
   assert.equal(r.noSpirit, null, 'a deck with no Spirits has no pickable key');
 });
 
-test('KEY-3 no Key Spirit: draws stay in natural order and read the seeded RNG zero times', async () => {
+test('KEY-3 no Key Card: draws stay in natural order and read the seeded RNG zero times', async () => {
   const r = await ev(new Function('seed', RNG_JS + SETUP_JS + `
     BS.seedRng(seed);
     mkDeck(['BS75-001', 'BS75-002', 'BS75-003', 'BS75-004', 'BS75-006', 'BS75-007']);
@@ -200,11 +200,11 @@ test('KEY-8 deck builder: the KEY button toggles the mark, the last copy leaving
   });
   assert.ok(errors.length === 0, 'page errors: ' + errors.join(' | '));
   assert.ok(r.wasOn && r.pressed === 'true', 'the starter arrives with its Key marked and aria-pressed');
-  assert.ok(r.off && r.offOn && r.offPressed, 'pressing again unmarks the Key Spirit (button state follows)');
+  assert.ok(r.off && r.offOn && r.offPressed, 'pressing again unmarks the Key Card (button state follows)');
   assert.ok(r.ids.length > 3, 'Spirit rows carry the KEY button; non-Spirits do not');
   assert.ok(r.setKey && r.setKey !== '26RSD01-001' && r.setKey === r.ids[0] && r.setOn, 'marking another Spirit works');
   assert.ok(r.cleared, 'removing the last copy clears the mark');
-  assert.equal(r.impKey, '26RSD01-001', 'the KEY line of an imported code marks the Key Spirit');
+  assert.equal(r.impKey, '26RSD01-001', 'the KEY line of an imported code marks the Key Card');
   assert.ok(r.outHas, 'exporting a marked deck shows the KEY line');
 });
 
@@ -229,7 +229,7 @@ test('KEY-9 My decks: tiles show the KEY badge, Copy and Duplicate bring it alon
   });
   assert.ok(errors.length === 0, 'page errors: ' + errors.join(' | '));
   assert.ok(r.mineKey, 'the active deck tile shows the KEY badge');
-  assert.ok(r.startKeys >= 10, 'the starter tiles show their Key Spirit badges');
+  assert.ok(r.startKeys >= 10, 'the starter tiles show their Key Card badges');
   assert.ok(r.copied >= 0 && r.copyBadge, 'COPY of a starter keeps its Key (tile ' + r.copied + ', key ' + r.starterKey + ')');
-  assert.ok(r.starterKey ? r.withKey >= 2 : r.withKey >= 1, 'Duplicate carried the Key Spirit: ' + r.withKey + ' slot(s) now carry ' + r.starterKey);
+  assert.ok(r.starterKey ? r.withKey >= 2 : r.withKey >= 1, 'Duplicate carried the Key Card: ' + r.withKey + ' slot(s) now carry ' + r.starterKey);
 });

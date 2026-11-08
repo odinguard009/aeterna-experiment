@@ -14,11 +14,11 @@ function validateDeck(d, format, key) {
   if (total < 40) errors.push(`Needs at least 40 cards (has ${total}).`);
   if (Object.keys(d).filter(id => CARDS[id] && CARDS[id].contract).length > 1) errors.push('Only one type of Contract card is allowed.');
   if (Object.keys(d).some(id => CARDS[id] && CARDS[id].token && d[id] > 0)) errors.push('Token cards cannot be put into a Deck.');
-  if (key != null) {                     // Key Spirit (Aeterna house rule, v0.103.0): optional 3rd argument; the marked key must be a Spirit with at least one copy in the deck
+  if (key != null) {                     // Key Card (Aeterna house rule, v0.103.0; any card type since 2026-11-08, owner): optional 3rd argument; the marked key must have at least one copy in the deck
     const kc = CARDS[key];
-    if (!kc) errors.push(`Key Spirit: unknown card (${key}).`);
-    else if (kc.type !== 'Spirit' || kc.token) errors.push(`${kc.name} (${key}) cannot be the Key Spirit: a Spirit card is required.`);
-    else if (!(d[key] > 0)) errors.push(`${kc.name} (${key}) must be in the Deck to mark it as the Key Spirit.`);
+    if (!kc) errors.push(`Key Card: unknown card (${key}).`);
+    else if (kc.token) errors.push(`${kc.name} (${key}) cannot be the Key Card: a Token never goes in a Deck.`);
+    else if (!(d[key] > 0)) errors.push(`${kc.name} (${key}) must be in the Deck to mark it as the Key Card.`);
   }
   const byName = {};
   for (const [id, n] of Object.entries(d)) {
@@ -31,17 +31,17 @@ function validateDeck(d, format, key) {
   for (const [nm, n] of Object.entries(byName)) if (n > 3) errors.push(`${nm}: max 3 copies with the same name (has ${n}).`);
   return { total, errors, ok: errors.length === 0, format };
 }
-/* Key Spirit (Aeterna house rule, v0.103.0): a marked key resolves only while it is a Spirit with at least one copy in the deck;
+/* Key Card (Aeterna house rule, v0.103.0; was Key Card until 2026-11-08): a marked key resolves while it is any non-Token card with at least one copy in the deck;
    decks without one draw exactly as before. pickKey is the CPU's deterministic pick (most copies, then the smallest id) for a
    player-built deck it uses without a marked key. */
-const keyOfDeck = (d, key) => key != null && CARDS[key] && CARDS[key].type === 'Spirit' && !CARDS[key].token && (d && d[key]) > 0 ? key : null;
+const keyOfDeck = (d, key) => key != null && CARDS[key] && !CARDS[key].token && (d && d[key]) > 0 ? key : null;
 const pickKey = d => {
   let best = null, bn = 0;
   for (const [id, n] of Object.entries(d || {})) if (n > 0 && CARDS[id] && CARDS[id].type === 'Spirit' && !CARDS[id].token && (n > bn || (n === bn && id < best))) { best = id; bn = n; }
   return best;
 };
 const fmtName = f => (f === 'standard' ? 'STANDARD' : 'ETERNAL');
-const fmtButton = f => (f === 'standard' ? 'STANDARD' : 'ETERNAL (PREVIEW)');      // button text: Eternal is a preview while most Eternal cards are partial (owner, 2026-10-21)
+const fmtButton = f => (f === 'standard' ? 'STANDARD' : 'ETERNAL');      // button text (owner 2026-11-08: Eternal is playable now, the "(PREVIEW)" label of 2026-10-21 is gone)
 function setFormat(f) {
   FORMAT = f === 'standard' ? 'standard' : 'eternal';
   try { localStorage.setItem(FORMAT_KEY, FORMAT); } catch (e) { /* blocked */ }
@@ -167,7 +167,7 @@ function loadSlots() {
   try {
     const o = JSON.parse(localStorage.getItem(SLOT_KEY));
     if (o && Array.isArray(o.slots) && o.slots.length === SLOT_COUNT) {
-      SLOTS = o.slots.map((x, i) => Object.assign({ name: String(x && x.name || 'Deck ' + (i + 1)).slice(0, 24), cards: cleanDeck(x && x.cards) }, x && x.used ? { used: true } : {}, x && x.look && typeof x.look === 'object' ? { look: x.look } : {}, x && x.key && CARDS[x.key] && CARDS[x.key].type === 'Spirit' ? { key: x.key } : {}, x && x.cover && CARDS[x.cover] ? { cover: x.cover } : {}));   // cover: chosen Deck look cover card (kept on reload since v0.205.1); used: listed on My decks (v0.93.0); look: Deck look (v0.94.0); key: marked Key Spirit (v0.103.0)
+      SLOTS = o.slots.map((x, i) => Object.assign({ name: String(x && x.name || 'Deck ' + (i + 1)).slice(0, 24), cards: cleanDeck(x && x.cards) }, x && x.used ? { used: true } : {}, x && x.look && typeof x.look === 'object' ? { look: x.look } : {}, x && x.key && CARDS[x.key] && CARDS[x.key].type === 'Spirit' ? { key: x.key } : {}, x && x.cover && CARDS[x.cover] ? { cover: x.cover } : {}));   // cover: chosen Deck look cover card (kept on reload since v0.205.1); used: listed on My decks (v0.93.0); look: Deck look (v0.94.0); key: marked Key Card (v0.103.0)
       ACTIVE_SLOT = Number.isInteger(o.active) && o.active >= 0 && o.active < SLOT_COUNT ? o.active : 0; return;
     }
   } catch (e) { /* ignore */ }
@@ -190,7 +190,7 @@ function loadPrebuilt(id) {
   const d = PREBUILT.find(x => x.id === id); if (!d) return false;
   PLAYER_DECK = cleanDeck(d.cards); if (SLOTS[ACTIVE_SLOT].name.startsWith('Deck ')) SLOTS[ACTIVE_SLOT].name = d.name.slice(0, 24); SLOTS[ACTIVE_SLOT].key = d.key || null; saveDeck(); return true;
 }
-let CPU_DECK_NAME = '', CPU_KEY = null;                 // CPU_KEY: the CPU seat's Key Spirit, resolved with the deck pick (v0.103.0)
+let CPU_DECK_NAME = '', CPU_KEY = null;                 // CPU_KEY: the CPU seat's Key Card, resolved with the deck pick (v0.103.0)
 function cpuDeckFor(format) {                          // the CPU deck: the chosen one when legal in this format, else a random legal prebuilt deck
   const sel = SETTINGS.cpuDeck;
   if (sel === 'mine') { CPU_DECK_NAME = 'Mirror of ' + SLOTS[ACTIVE_SLOT].name; CPU_KEY = keyOfDeck(PLAYER_DECK, SLOTS[ACTIVE_SLOT] && SLOTS[ACTIVE_SLOT].key) || pickKey(PLAYER_DECK); return Object.assign({}, PLAYER_DECK); }

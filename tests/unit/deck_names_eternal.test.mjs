@@ -10,7 +10,7 @@ const open = async (w = 1366, h = 768) => {
   return { ctx, page };
 };
 
-test('DE1 the Eternal toggle on My decks lists Eternal starter decks; each is 40 cards, valid as Eternal and names a Key Spirit', async () => {
+test('DE1 the Eternal toggle on My decks lists Eternal starter decks; each is 40 cards, valid as Eternal and names a Key Card', async () => {
   const { ctx, page } = await open();
   const r = await page.evaluate(async () => {
     const B = window.BS, tick = () => new Promise(x => setTimeout(x, 60));

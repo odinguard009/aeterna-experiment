@@ -222,7 +222,7 @@ function renderLibraryGrid() {
 }
 function libScroll() { if (!LIBV.raf) LIBV.raf = requestAnimationFrame(() => { LIBV.raf = 0; if ($('view-library').classList.contains('active')) libWindow(false); }); }
 function libSearchInput() { clearTimeout(LIBV.timer); LIBV.timer = setTimeout(() => { LIBV.timer = 0; libBar(); renderLibraryGrid(); }, 120); }
-function deckToText(d, key) {          // key: the deck's marked Key Spirit (v0.103.0) becomes a "KEY <id>" line
+function deckToText(d, key) {          // key: the deck's marked Key Card (v0.103.0) becomes a "KEY <id>" line
   d = d || PLAYER_DECK;
   const lines = Object.keys(d).filter(id => d[id] > 0 && CARDS[id]).map(id => `${d[id]} ${id}   # ${CARDS[id].name}`);
   if (key && CARDS[key]) lines.push(`KEY ${key}   # ${CARDS[key].name}`);
@@ -234,7 +234,7 @@ function textToDeck(text) {
   text.split(/\r?\n/).forEach((raw, i) => {
     const line = raw.replace(/#.*$/, '').trim(); if (!line) return;
     const km = line.match(/^KEY\s+(.+)$/i);
-    if (km) {                          // the Key Spirit marker line (v0.103.0); at most one
+    if (km) {                          // the Key Card marker line (v0.103.0); at most one
       if (keyLines) bad.push(`line ${i + 1}: only one KEY line is allowed`);
       else { const kc = cardsByKey(km[1]); if (kc.length > 1) bad.push(`line ${i + 1}: KEY "${km[1].trim()}" ${ambiguousMsg('', kc).trim()}`); else if (!kc.length) bad.push(`line ${i + 1}: KEY "${km[1].trim()}" not found`); else key = kc[0]; }
       keyLines++; return;

@@ -52,7 +52,7 @@ test('T01 Swordish is registered as a Token Spirit with verified properties (com
   });
 });
 
-test('T02 Swordish token can never be put into a Deck or chosen as Key Spirit', async () => {
+test('T02 Swordish token can never be put into a Deck or chosen as Key Card', async () => {
   const r = await g.page.evaluate(id => {
     const d = { [id]: 1 };
     const deckErr = BS.validateDeck(d).errors;
@@ -61,7 +61,7 @@ test('T02 Swordish token can never be put into a Deck or chosen as Key Spirit', 
   }, SWORDISH);
 
   assert.ok(r.deckErr.some(e => /Token cards cannot be put into a Deck/.test(e)));
-  assert.ok(r.keyErr.some(e => /A Spirit card is required as the Key Spirit|Token cards cannot be put into a Deck/.test(e)));
+  assert.ok(r.keyErr.some(e => /Token never goes in a Deck|Token cards cannot be put into a Deck/.test(e)));
 });
 
 test('T03 sending out Swordish token uses 1 core for Lv1 and has 2000 BP', async () => {

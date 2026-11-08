@@ -18,8 +18,8 @@ const LEARN_CHAPS = [
   ['Magic', 'Magic cards are cast in the Main Step (or in a Flash window if they have Flash), do their effect and go to the Trash.'],
   ['Nexus', 'A Nexus is a permanent you deploy in the Main Step. It supports your Spirits as long as it stays on the Field.'],
   ['Soul Core', 'The Soul Core is a special core that counts as any colour. Advent, Contract Advent and Manifest use it; some effects send it to the Trash, a Nexus or the Void.'],
-  ['Key Spirit', 'In the Deck Builder mark one Spirit as your Key Spirit. While no copy of it is in your Hand or Field, it is a little more likely to be drawn (an Aeterna house rule).'],
-  ['Deck rules', 'A deck has 40 cards, at most 3 copies of a card, and a Key Spirit if you like. The Deck Builder checks your deck and shows what is missing.'],
+  ['Key Card', 'In the Deck Builder mark one card (any type) as your Key Card. While no copy of it is in your Hand or Field, it is a little more likely to be drawn (an Aeterna house rule).'],
+  ['Deck rules', 'A deck has 40 cards, at most 3 copies of a card, and a Key Card if you like. The Deck Builder checks your deck and shows what is missing.'],
   ['First match', 'Open Play, pick a deck, an opponent and the rules, then press Start. Tap a card to open its actions; long-press a card to read it. Space or Enter = Next step, Esc = close.'],
 ];
 function learnDone() { try { const a = JSON.parse(localStorage.getItem(LEARN_KEY)); return Array.isArray(a) ? a.filter(n => Number.isInteger(n) && n >= 0 && n < 16) : []; } catch (e) { return []; } }
@@ -36,7 +36,13 @@ function renderLearn() {
 async function learnOpen(i) {
   const c = LEARN_CHAPS[i]; if (!c) return;
   const done = learnDone().includes(i);
-  const r = await modal({ uiOnly: true, title: `Chapter ${i + 1} of 16 · ${c[0]}`, html: `<p>${esc(c[1])}</p>`, buttons: [{ label: 'Later', cls: 'cancel', value: null }, { label: done ? 'Read again' : 'Mark as done', cls: 'primary', value: 'done' }] });
+  /* 2026-11-08 owner review: the chapter plays its own battle animations (13t-learn-anim.js); Replay keeps the dialog open */
+  const go = () => setTimeout(() => learnAnimPlay(i), 30);
+  const p = modal({ uiOnly: true, wide: true, title: `Chapter ${i + 1} of 16 · ${titleCase(c[0])}`, html: `<p>${esc(c[1])}</p>${learnAnimHTML(i)}`,
+    onPress: v => { if (v === 'replay') { go(); return true; } return false; },
+    buttons: [{ label: 'Replay', cls: 'blue', value: 'replay' }, { label: 'Later', cls: 'cancel', value: null }, { label: done ? 'Read again' : 'Mark as done', cls: 'primary', value: 'done' }] });
+  go();
+  const r = await p; LS_RUN++;
   if (r === 'done' && !done) learnSave(learnDone().concat(i));
   renderLearn();
 }

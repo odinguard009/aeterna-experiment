@@ -61,6 +61,23 @@ function cardTilt(el) {                              // pointer tilt of the card
   el.addEventListener('pointerleave', () => { el.style.transform = ''; });
 }
 
+/* Related cards (owner review 2026-11-08): cards that share a family AND a keyword with this card, most shared first; when no card
+   shares both, the ones sharing a family (or, for a card without a family, a keyword); one card per name, up to 12 */
+function relatedCards(c, ok) {
+  const fams = c.families || [], kws = (c.keywords || []).map(k => String(k).toLowerCase());
+  if (!fams.length && !kws.length) return [];
+  const seen = new Set(), both = [], one = [];
+  for (const x of Object.keys(CARDS)) {
+    if (!ok(x)) continue;
+    const o = CARDS[x], f = (o.families || []).filter(v => fams.includes(v)).length, k = (o.keywords || []).filter(v => kws.includes(String(v).toLowerCase())).length;
+    const score = [f, k, o.symbol === c.symbol ? 1 : 0, -Math.abs((o.cost || 0) - (c.cost || 0))];
+    if (f && k) both.push([x, score]); else if (fams.length ? f : k) one.push([x, score]);
+  }
+  const rank = (a, b) => b[1][1] - a[1][1] || b[1][0] - a[1][0] || b[1][2] - a[1][2] || b[1][3] - a[1][3] || DB_COLL.compare(a[0], b[0]);
+  const out = [];
+  for (const [x] of (both.length ? both : one).sort(rank)) { const n = CARDS[x].name; if (seen.has(n)) continue; seen.add(n); out.push(x); if (out.length >= 12) break; }
+  return out;
+}
 // v0.137.0 (mockup parity): the Library card opens as a page (card with tilt, name, tags, effect text, art picker, level table, Add to deck, Copy Link, related)
 let CP_ID = '', CP_SIDE = '';          // CP_SIDE = the Rebirth card whose Side B shows
 const cpIds = id => { const l = typeof LIBV !== 'undefined' && LIBV.list.includes(id) ? LIBV.list : Object.keys(CARDS).filter(x => !CARDS[x].token && !x.startsWith('TRAIN-')).sort(DB_COLL.compare); return l; };
@@ -80,7 +97,7 @@ function renderCardPage() {
   const artBlock = `<div class="card flat" style="padding:10px 14px"><span class="cp-h">${arts.length + vars.length > 1 ? `Art · ${arts.length + vars.length} available` : 'Art'}</span><div class="cp-arts">${arts.map(x => { const on = x === CP_ID ? !cur && !vcur : cur === x; return `<button class="cp-art${on ? ' on' : ''}" data-a="art" data-v="${esc(x)}" aria-pressed="${on}" aria-label="Use the art of ${esc(x)}"><span class="cp-art-f">${cardFaceHTML(CARDS[x], false)}</span><span translate="no">${esc(x)}</span></button>`; }).join('')}${vars.map(([f, l]) => `<button class="cp-art${vcur === f ? ' on' : ''}" data-a="artv" data-v="${esc(f)}" aria-pressed="${vcur === f}" aria-label="Use the alternative art ${esc(l || f)}"><span class="cp-art-f"><img class="cface" loading="lazy" alt="" src="${esc(variantUrl(f))}" onerror="this.closest('button').remove()"></span><span>${esc(l || 'Alternative art')}</span></button>`).join('')}</div><span class="mut" style="font-size:.72em">${arts.length > 1 || vars.length ? 'The picture you pick shows for this card everywhere in this browser (needs card images on this device).' : 'No identical reprint of this card.'}</span></div>`;
   const fams = c.families || [], same = x => !CARDS[x].token && !x.startsWith('TRAIN-') && x !== CP_ID && CARDS[x].name !== c.name;
   const othBlock = rel.filter(x => !arts.includes(x)).length ? `<div class="card flat" style="padding:10px 14px"><span class="cp-h">Other printings · different cards with the same name</span><div class="cp-row">${rel.filter(x => !arts.includes(x)).map(x => `<button class="cp-chip" data-a="cp-open" data-v="${esc(x)}" translate="no">${esc(x)}</button>`).join('')}</div></div>` : '';
-  const relCards = Object.keys(CARDS).filter(x => same(x) && fams.length && (CARDS[x].families || []).some(f => fams.includes(f))).slice(0, 7);
+  const relCards = relatedCards(c, same);
   const relBlock = relCards.length ? `<div class="sec">Related cards</div><div class="row scroll" style="gap:10px;padding:6px 2px 12px">${relCards.map(x => `<button class="cp-rel" data-a="cp-open" data-v="${esc(x)}" aria-label="${esc(CARDS[x].name)}">${cardFaceHTML(CARDS[x], false)}</button>`).join('')}</div>` : '';
   const usedBlock = `<div class="sec">Used in your decks</div>${used.length ? `<div class="cp-row">${used.map(([n, k]) => `<span class="cp-chip">${esc(n)} ×${k}</span>`).join('')}</div>` : '<span class="sub">Not in any deck yet.</span>'}`;
   const rows = lv ? lv.map((L, i) => `<tr><td><b>LV${i + 1}</b></td><td>${c.countLv ? 'Count ' : ''}${L.cores} ${L.cores === 1 ? 'Core' : 'Cores'}</td><td>${L.bp == null ? '-' : L.bp}</td></tr>`).join('') : '';

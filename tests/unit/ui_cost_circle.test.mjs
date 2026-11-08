@@ -315,9 +315,13 @@ async function narrow(width) {
   return { ctx, page, errors, at };
 }
 for (const width of [900, 700, 390]) {
-  test(`H01-${width} the mouse wheel scrolls the Hand sideways`, async () => {
+  test(`H01-${width} the mouse wheel scrolls the Hand sideways (phone); the PC hand fits without scrolling`, async () => {
     const n = await narrow(width);
     try {
+      if (width >= 768) {                 // 2026-11-08 owner review: the PC hand never scrolls; the cards overlap to fit (half shown, hover lifts one)
+        const f = await n.page.$eval('[data-scroll="hand"]', e => { const r = e.getBoundingClientRect(), c = [...e.children].map(x => x.getBoundingClientRect()); return { max: e.scrollWidth - e.clientWidth, inside: c.every(x => x.left >= r.left - 1 && x.right <= r.right + 1), n: c.length }; });
+        assert.deepEqual([f.max <= 1, f.inside, f.n], [true, true, 12]); assert.deepEqual(n.errors, []); return;
+      }
       const a = await n.at(); assert.ok(a.max > 0, 'hand should overflow at this width');
       await n.page.mouse.move(a.x, a.y); await n.page.mouse.wheel(0, 240); await n.page.waitForTimeout(150);
       const b = await n.at(); assert.ok(b.sl >= Math.min(100, a.max), JSON.stringify(b));

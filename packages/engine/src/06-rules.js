@@ -462,9 +462,9 @@ function releaseStandby(force) {
 const poss = p => (p.key === 'player' && !p.cpu ? 'Your' : p.name + "'s");
 const who = p => (p.key === 'player' && !p.cpu ? 'You' : p.name);
 
-/* Key Spirit draws (Aeterna house rule, v0.103.0): while a deck's marked Key Spirit has no copy in the Hand or on the Field,
+/* Key Card draws (Aeterna house rule, v0.103.0): while a deck's marked Key Card has no copy in the Hand or on the Field,
    every draw from the Deck favours its copies (weight KEY_WEIGHT per copy vs 1). The weighted pick reads the seeded RNG exactly
-   once, and only while the rule is active, so decks without a Key Spirit draw exactly as before (replay/sim determinism). */
+   once, and only while the rule is active, so decks without a Key Card draw exactly as before (replay/sim determinism). */
 const keyDrawActive = p => !!p.keySpirit && !(G && G.over) && !p.hand.some(h => h.id === p.keySpirit) && !fieldList(p).some(f => f.id === p.keySpirit);
 function drawKeyFirst(p) {                       // the picked Key copy moves to the front first, so the following natural draws keep their order
   const ks = p.keySpirit; let tot = 0;

@@ -58,7 +58,7 @@ test('RF-03 the detail modal offers the flip on a library card and flips to Side
   try {
     const f = ids[0];
     const r = await page.evaluate(async f => {
-      const wait = () => new Promise(r => setTimeout(r, 200)), flip = () => [...document.querySelectorAll('button')].find(b => /↻ Side [AB]/.test(b.innerText));
+      const wait = () => new Promise(r => setTimeout(r, 200)), flip = () => [...document.querySelectorAll('button')].find(b => /Side [AB]/.test(b.innerText));
       showCardDetail(f, 'lib'); await wait();
       const first = flip() && flip().innerText; flip().click(); await wait();
       return { first, second: flip() && flip().innerText };
