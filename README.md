@@ -1,10 +1,14 @@
 # Aeterna
 
+[![CI](https://github.com/odinguard009/aeterna-experiment/actions/workflows/ci.yml/badge.svg)](https://github.com/odinguard009/aeterna-experiment/actions/workflows/ci.yml) [![Latest release](https://img.shields.io/github/v/release/odinguard009/aeterna-experiment)](https://github.com/odinguard009/aeterna-experiment/releases/latest)
+
 A fan-made, single-file web simulator for a trading card game. You play against a CPU. It runs on PC and phone with no install.
+
+**Contents:** [What it does](#what-it-does) · [Status](#status) · [Version history](#version-history) · [Architecture](#architecture) · [Development](#development) · [Disclaimer](#disclaimer)
 
 ## What it does
 - Play a full match against the CPU on PC (playmat layout) or phone (stacked layout), from one HTML file with no install and no network.
-- Card pool: all 10,289 cards (Saga 1-17, Standard block A and 1,376 starter-deck, premium-box and promo cards) load from a compact built-in pack; the cards whose effects are wired and tested are playable (count below).
+- Card pool: the library holds 15,550 cards (15,548 playable) and loads from a compact built-in pack; the cards whose effects are wired and tested are playable (count below).
 - Deck builder with filters, cost curve, ready-made decks and format legality.
 - Standard (the default) and Eternal (preview: most Eternal cards are still partial) formats with the ban list, and the ten official Standard starter decks; the rules follow the official manuals, with sources and open points tracked in `docs/manual-notes.md`.
 - Data-driven rules engine: card effects are data (triggers, actions, conditions), compiled from card text and checked by tests.
@@ -19,6 +23,18 @@ Next: card sessions that add the mechanics unlocking the most cards, alternating
 
 Planned UI languages: English (now), then Japanese, Thai and Chinese.
 
+## Version history
+Full notes: [CHANGELOG.md](CHANGELOG.md) (older: [CHANGELOG-archive.md](CHANGELOG-archive.md)); every version from v0.57.1 has a GitHub Release.
+
+| Version | Date | Headline |
+|---|---|---|
+| v0.219.0 | 2026-11-05 | Lane K: +145 complete cards (2,780 -> 2,925); priority list finished; Rebirth and other new engine mechanics |
+| v0.218.1 | 2026-11-04 | English-only card data completed |
+| v0.218.0 | 2026-11-04 | Master database import: 15,548 cards playable, flavor text in the Lore tab |
+| v0.217.0 | 2026-11-04 | Lane K: +78 complete cards; lobby and Light-mode UI fixes, random CPU decks |
+| v0.215.0 | 2026-11-04 | Lane K: +55 complete cards; Grandwalker decks Mitra, Indra, Antarc |
+| v0.214.0 | 2026-11-03 | Lane K: +100 complete cards (2,547 -> 2,647) |
+
 ## Architecture
 ```mermaid
 flowchart LR
@@ -31,7 +47,7 @@ flowchart LR
 Build, runtime, effect engine, card data pipeline, compiler, tests and tooling: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ## Development
-Only Node 20+, Playwright and TypeScript are needed (no npm packages to install). `index.html` is generated: edit `packages/` or `apps/web/`, then build.
+Node 20+; run `npm install` once for the two dev dependencies (Playwright and TypeScript). `index.html` is generated: edit `packages/` or `apps/web/`, then build.
 ```
 node tools/build.mjs     # build index.html
 npm run -s loop          # build + lint + smoke tests + changed test files
