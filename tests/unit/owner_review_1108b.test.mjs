@@ -157,6 +157,7 @@ test('RB-09 animations: Off leaves nothing running on the battle screen; Full ad
     const off = { mode: animMode(), running: running(), idle: !!document.getElementById('ae-idle') };
     SETTINGS.anim = 'full'; BS.render();
     const b = BS.mkInst(sp[2]); b.cores = 1; P.spirits.push(b); BS.render();
+    for (let t = 0; t < 40 && !document.querySelector('#ae-fx .ae-a-burst'); t++) await new Promise(res => setTimeout(res, 50));   // 2026-11-09: the other card makes room first, then the new one appears
     const full = { burst: document.querySelectorAll('#ae-fx .ae-a-burst').length, idle: !!document.getElementById('ae-idle'), drop: ALIVE_ANIMS.size > 0 };
     document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); full.skipped = ALIVE_ANIMS.size === 0 && !document.querySelector('#ae-fx .ae-a-burst');
     delete SETTINGS.anim; BS.render(); full.idleOff = !document.getElementById('ae-idle');
@@ -212,5 +213,55 @@ test('RB-12 the step hint stays silent while a field pick is open (the pick bar 
     return { before, during };
   });
   assert.deepEqual(r, { before: true, during: '' });
+  assert.deepEqual(errors, []); await ctx.close();
+});
+
+// owner review of v0.223.0 (2026-11-09 09:44)
+for (const [w, h, mob] of [[390, 844, true], [1366, 768, false]]) {
+  test(`RC-01 ${mob ? 'phone' : 'pc'}: a conditional continuous effect says whether it is active now (Floating Crag: Life 2 or less, your Main Step); the +1 symbol badge follows`, async () => {
+    const { ctx, page, errors } = await open(w, h, mob);
+    const r = await page.evaluate(() => {
+      const G = BS.testSetup(), P = G.p.player; G.active = 'player'; G.step = 4; const n = BS.mkInst('26RSD09-010'); n.cores = 1; P.nexus.push(n);
+      const look = () => { BS.render(); const row = fieldFxRows().find(x => x.id === '26RSD09-010'); const e = document.querySelector(`[data-a="field"][data-v$=":${n.uid}"]`);
+        const badge = e && e.parentElement.querySelector('.stm-sym'); return [row.tag, /Life is 2 or less/.test(row.t), !!badge]; };
+      P.life = 5; const hi = look(); P.life = 2; const lo = look(); G.step = 5; const atk = look();
+      return { hi, lo, atk };
+    });
+    assert.deepEqual(r, { hi: ['off', true, false], lo: ['on', true, true], atk: ['off', true, false] });
+    assert.deepEqual(errors, []); await ctx.close();
+  });
+}
+test('RC-02 PC and phone: your deck pile shows the sleeve like the CPU pile; a sleeve colour tints the whole card back; Home tile icons sit inside their diamond', async () => {
+  for (const [w, h, mob] of [[1366, 768, false], [390, 844, true]]) {
+    const { ctx, page, errors } = await open(w, h, mob);
+    const r = await page.evaluate(() => {
+      BS.testSetup(); BS.render();
+      const vis = sel => [...document.querySelectorAll(sel)].filter(e => getComputedStyle(e).display !== 'none').length;
+      const you = vis('#view-playmat .side-you .sleeve'), cpu = vis('#view-playmat .side-cpu .sleeve');
+      BS.SLOTS()[BS.ACTIVE_SLOT].look = { sleeve: 'crimson', core: 'blue', soul: 'red' }; BS.switchView('view-deckbuilder'); document.querySelector('[data-a="db-tab"][data-v="look"]').click();
+      const cf = document.querySelector('#db-look .cf.back'), cs = getComputedStyle(cf);
+      BS.switchView('view-lobby'); BS.renderHome();
+      const ic = [...document.querySelectorAll('#home-tiles .tile2>.ic')].map(e => { const a = e.getBoundingClientRect(), s = e.querySelector('svg').getBoundingClientRect(); return s.width > 0 && s.width <= a.width * 0.6 && Math.abs((s.left + s.width / 2) - (a.left + a.width / 2)) < 2; });
+      return { you: you > 0, cpu: cpu > 0, blend: cs.backgroundBlendMode.includes('multiply'), mul: cf.style.getPropertyValue('--slmul'), ic };
+    });
+    assert.deepEqual(r, { you: true, cpu: true, blend: true, mul: '#ff2e44', ic: [true, true, true, true] }, mob ? 'phone' : 'pc');
+    assert.deepEqual(errors, []); await ctx.close();
+  }
+});
+test('RC-03 one board update plays in order: destruction, the other card slides over, Life break, then the cores travel', async () => {
+  const { ctx, page, errors } = await open(390, 844, true);
+  const r = await page.evaluate(async () => {
+    const G = BS.testSetup(), P = G.p.player, id = Object.keys(BS.CARDS).find(i => BS.CARDS[i].type === 'Spirit' && BS.isSpiritForm(BS.CARDS[i]));
+    const a = BS.mkInst(id), b = BS.mkInst(id); a.cores = 1; b.cores = 1; P.spirits = [a, b]; BS.SETTINGS.anim = 'full'; BS.SETTINGS.speed = 'fast'; BS.fxCueReset(); BS.render();
+    const seen = {}, t0 = performance.now(), mark = k => { if (seen[k] == null) seen[k] = Math.round(performance.now() - t0); };
+    new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.classList) for (const k of ['ae-a-die', 'ae-a-shard', 'ae-a-fly']) if (n.classList.contains(k)) mark(k); }).observe(document.getElementById('ae-fx'), { childList: true });
+    P.spirits = [b]; P.life -= 1; P.reserve.n += 1; BS.render();
+    const eb = document.querySelector(`[data-a="field"][data-v$=":${b.uid}"]`); const slide = eb.getAnimations().find(x => x.effect.getKeyframes()[0].transform.startsWith('translate'));
+    if (slide) seen.slide = Math.round(slide.effect.getTiming().delay);
+    await new Promise(res => setTimeout(res, 3000));
+    return seen;
+  });
+  assert.ok(r['ae-a-die'] != null && r['ae-a-shard'] != null && r['ae-a-fly'] != null, JSON.stringify(r));
+  assert.ok(r['ae-a-die'] <= r.slide && r.slide <= r['ae-a-shard'] && r['ae-a-shard'] < r['ae-a-fly'], JSON.stringify(r));
   assert.deepEqual(errors, []); await ctx.close();
 });

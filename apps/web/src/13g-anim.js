@@ -67,17 +67,29 @@ function flyGem(a, b, side, soul, nth) {            // a, b: rects; one core gem
   const L = $('ae-fx'); if (!a || !b || !L) return;
   const d = document.createElement('div'); d.className = 'ae-a-fly' + (soul ? ' soul' : '') + (side === 'opponent' ? ' cpu' : '');
   d.style.cssText = `left:${a.x + a.w / 2 - 10}px;top:${a.y + a.h / 2 - 10}px;width:20px;height:20px`;
-  L.appendChild(d);
-  const f = spdF(), dx = b.x + b.w / 2 - a.x - a.w / 2, dy = b.y + b.h / 2 - a.y - a.h / 2, q = aeSlot((480 + (nth || 0) * 110 + 350) * f);
-  const run = d.animate([{ transform: 'translate(0,0) scale(1.35)', opacity: 1 }, { transform: `translate(${dx}px,${dy}px) scale(.9)`, opacity: .95 }], { duration: 480 * f, delay: q + (nth || 0) * 110 * f, fill: 'backwards', easing: 'cubic-bezier(.3,.1,.2,1)' });
-  const land = () => { d.remove(); const g = 'land' + (++AE_SEQ); aeGroup(g); AE_TICK.set(g, performance.now()); aeFx('ae-a-land' + (side === 'opponent' ? ' cpu' : ''), { x: b.x, y: b.y, w: b.w, h: b.h }, '', 350); };
-  run.onfinish = land; setTimeout(() => d.remove(), q + 900 * f + (nth || 0) * 110 * f);
+  const f = spdF(), dx = b.x + b.w / 2 - a.x - a.w / 2, dy = b.y + b.h / 2 - a.y - a.h / 2, q = aeSlot((480 + (nth || 0) * 110 + 350) * f), lag = (nth || 0) * 110 * f;
+  const go = () => {                               // 2026-11-09: the gem appears only when its turn comes (it used to wait, visible, at its start)
+    L.appendChild(d);
+    const run = d.animate([{ transform: 'translate(0,0) scale(1.35)', opacity: 1 }, { transform: `translate(${dx}px,${dy}px) scale(.9)`, opacity: .95 }], { duration: 480 * f, delay: lag, fill: 'backwards', easing: 'cubic-bezier(.3,.1,.2,1)' });
+    run.onfinish = () => { d.remove(); const g = 'land' + (++AE_SEQ); aeGroup(g); AE_TICK.set(g, performance.now()); aeFx('ae-a-land' + (side === 'opponent' ? ' cpu' : ''), { x: b.x, y: b.y, w: b.w, h: b.h }, '', 350); };
+    setTimeout(() => d.remove(), 900 * f + lag);
+  };
+  if (q > 4) setTimeout(go, q); else go();
 }
 const coreEnd = (x, side) => ['reserve', 'void', 'trash', 'life', 'count'].includes(x) ? rectOf(visEl(`[data-a="zone"][data-v="${side}:${x}"]`)) : rectOf(document.querySelector(`[data-a="field"][data-v$=":${x}"]`));
+/* 2026-11-09 owner: engine core cues wait for the board update that follows them, so they play in the order of the update
+   (the attack, a destruction, the Life break first; then the cores travel), not before it. Ends are read again after the redraw,
+   so a gem lands where its card now stands; with no redraw within 250 ms they play anyway. */
+let CF_PEND = [], CF_T = 0;
 function coreFly(ev) {
   if (SIM || animMode() !== 'full') return;
   const k = `${ev.side}|${ev.from}|${ev.to}`; CF_SEEN[k] = (CF_SEEN[k] || 0) + 1;
-  aeGroup('core' + ev.side); flyGem(coreEnd(ev.from, ev.side), coreEnd(ev.to, ev.side), ev.side, ev.kind === 'soul', ev.nth);
+  CF_PEND.push({ ev, a: coreEnd(ev.from, ev.side), b: coreEnd(ev.to, ev.side) });
+  if (!CF_T) CF_T = setTimeout(cfFlush, 250);
+}
+function cfFlush() {
+  const L = CF_PEND; CF_PEND = []; clearTimeout(CF_T); CF_T = 0;
+  for (const x of L) { const e = x.ev; aeGroup('core' + e.side); flyGem(coreEnd(e.from, e.side) || x.a, coreEnd(e.to, e.side) || x.b, e.side, e.kind === 'soul', e.nth); }
 }
 /* v0.151.0: every other core move (summon payment, destroyed Spirit, Void and Life moves, effects without a cue) is found by comparing the cores in each place
    with the last board: places that lost cores send gems to places that gained them. Net moves only; cues the engine already sent are skipped. */
@@ -107,9 +119,11 @@ function drawFly(ev) {
   if (SIM || animMode() !== 'full') return;
   const a = rectOf(visEl(`[data-a="zone"][data-v="${ev.side}:deck"]`)), b = ev.side === 'player' ? rectOf(visEl('.hand-area')) : rectOf(visEl('.opp-hand-pill')), L = $('ae-fx'); if (!a || !b || !L) return;
   const d = document.createElement('div'); d.className = 'ae-a-flyc' + (ev.side === 'opponent' ? ' cpu' : '');
-  d.style.cssText = `left:${a.x + a.w / 2 - 14}px;top:${a.y + a.h / 2 - 19}px`; L.appendChild(d);
-  aeGroup('draw' + ev.side); const f = spdF(), q = aeSlot(460 * f), run = d.animate([{ transform: 'translate(0,0) scale(1.3)', opacity: 1 }, { transform: `translate(${b.x + b.w / 2 - a.x - a.w / 2}px,${b.y + b.h / 2 - a.y - a.h / 2}px) scale(.8)`, opacity: .6 }], { duration: 460 * f, delay: q, fill: 'backwards', easing: 'ease-in-out' });
-  run.onfinish = () => d.remove(); setTimeout(() => d.remove(), q + 900 * f);
+  d.style.cssText = `left:${a.x + a.w / 2 - 14}px;top:${a.y + a.h / 2 - 19}px`;
+  aeGroup('draw' + ev.side); const f = spdF(), q = aeSlot(460 * f);
+  const go = () => { L.appendChild(d); const run = d.animate([{ transform: 'translate(0,0) scale(1.3)', opacity: 1 }, { transform: `translate(${b.x + b.w / 2 - a.x - a.w / 2}px,${b.y + b.h / 2 - a.y - a.h / 2}px) scale(.8)`, opacity: .6 }], { duration: 460 * f, fill: 'backwards', easing: 'ease-in-out' });
+    run.onfinish = () => d.remove(); setTimeout(() => d.remove(), 900 * f); };
+  if (q > 4) setTimeout(go, q); else go();
 }
 function burstFlip(ev) {
   if (SIM || animMode() !== 'full' || !CARDS[ev.id]) return;
@@ -124,6 +138,17 @@ function focusNew(uid) {
   const e = document.querySelector(`[data-a="field"][data-v$=":${uid}"]`); if (!e || !e.scrollIntoView) return;
   try { e.scrollIntoView({ behavior: animMode() === 'full' ? 'smooth' : 'auto', inline: 'center', block: 'nearest' }); } catch (_) { /* old WebView: skip */ }
 }
+/** 2026-11-09 owner: Field cards that moved (a card left or arrived beside them) slide from the old place to the new one, in their own
+    step after the destructions, instead of jumping (FLIP: the card is drawn at its old place until its turn in the queue) */
+function aeSlides(prev, now) {
+  const f = spdF(), mv = [];
+  for (const [uid, c] of now.cards) { const o = prev.cards.get(uid); if (!o || !o.r || !c.r) continue;
+    const dx = (o.r.x + o.r.w / 2) - (c.r.x + c.r.w / 2), dy = (o.r.y + o.r.h / 2) - (c.r.y + c.r.h / 2);
+    if (Math.abs(dx) > 3 || Math.abs(dy) > 3) mv.push({ uid, dx, dy }); }
+  if (!mv.length) return;
+  aeGroup('slide'); const q = aeSlot(320 * f);
+  for (const m of mv) { const e = document.querySelector(`[data-a="field"][data-v$=":${m.uid}"]`); if (e && e.animate) e.animate([{ transform: `translate(${Math.round(m.dx)}px,${Math.round(m.dy)}px)` }, { transform: 'translate(0,0)' }], { duration: 320 * f, delay: q, fill: 'backwards', easing: 'cubic-bezier(.3,.1,.2,1)', composite: 'add' }); }
+}
 function animCues() {
   if (SIM || !G) { ANIM = null; return; }
   const mode = animMode(), cards = new Map();
@@ -136,16 +161,21 @@ function animCues() {
   const now = { g: G, cards, zn, hand: new Set(G.p.player.hand.map(h => h.uid)), life: { player: G.p.player.life, opponent: G.p.opponent.life },
     att: G.attacker ? G.attacker.uid : null, blk: G.blocker ? G.blocker.uid : null };
   const prev = ANIM; ANIM = now;
-  if (!prev || prev.g !== G || G.over) { for (const k in CF_SEEN) delete CF_SEEN[k]; return; }      // the first board of a match sets the baseline
+  if (!prev || prev.g !== G || G.over) { for (const k in CF_SEEN) delete CF_SEEN[k]; CF_PEND = []; clearTimeout(CF_T); CF_T = 0; return; }      // the first board of a match sets the baseline
   const full = mode === 'full';
-  coreFlows(prev, now, full); for (const k in CF_SEEN) delete CF_SEEN[k];
-  for (const [uid, c] of cards) {
-    const o = prev.cards.get(uid); aeGroup('c' + uid);
-    if (!o) { aeFx('ae-a-sum' + (c.k === 'opponent' ? ' cpu' : ''), c.r, '', 500); if (c.k === 'opponent') focusNew(uid); continue; }
-    if (full && c.ex !== o.ex) { const e = document.querySelector(`[data-a="field"][data-v$=":${uid}"]`); if (e && e.animate) e.animate([{ transform: `rotate(${o.ex}deg)` }, { transform: `rotate(${c.ex}deg)` }], { duration: 280 * spdF(), delay: aeSlot(280 * spdF()), fill: 'backwards', easing: 'ease-out' }); }   // one Refresh = one level (180 -> 90 -> 0)
-    if (c.lv != null && o.lv != null && c.lv > o.lv) aeFx('ae-a-lv', c.r, '', 600);
-    if (c.bp != null && o.bp != null && c.bp !== o.bp) aeFx('ae-a-bp' + (c.bp < o.bp ? ' down' : ''), c.r, `${c.bp > o.bp ? '+' : '−'}${Math.abs(c.bp - o.bp)}`, 650);
+  /* 2026-11-09 owner: one board update plays in the order things happen: attack, new cards, destructions, the remaining cards
+     sliding to their new places, the Life break, then the cores travelling (engine cues first, then the other net moves), and last
+     the changes on each card (exhaust, level, BP). Each step is its own group in the queue (aeGroup), so they never overlap. */
+  if (now.att && (now.att !== prev.att || (now.blk && now.blk !== prev.blk))) {
+    const a = cards.get(now.att);
+    if (a) {
+      const t = now.blk && cards.get(now.blk), def = a.k === 'player' ? 'opponent' : 'player';
+      aeGroup('att' + now.att); aeBeam(a.r, t ? t.r : rectOf(visEl(`[data-a="zone"][data-v="${def}:life"]`)), a.k === 'opponent', !full);
+    }
   }
+  const gone = [...prev.cards.keys()].some(u => !cards.has(u));
+  if (full && !gone) aeSlides(prev, now);         // a card arrives: the others make room first, then it appears
+  for (const [uid, c] of cards) if (!prev.cards.has(uid)) { aeGroup('c' + uid); aeFx('ae-a-sum' + (c.k === 'opponent' ? ' cpu' : ''), c.r, '', 500); if (c.k === 'opponent') focusNew(uid); }
   for (const [uid, o] of prev.cards) if (!cards.has(uid)) {
     aeGroup('d' + uid); aeFx('ae-a-die', o.r, '', 550);
     if (!full || !o.r) continue;                    // v0.124.0 U14d: flash, shards and dust where the card stood
@@ -155,6 +185,7 @@ function animCues() {
       if (d) { d.style.setProperty('--dx', Math.round(Math.cos(a) * 54) + 'px'); d.style.setProperty('--dy', Math.round(Math.sin(a) * 54 + 10) + 'px'); }
     }
   }
+  if (full && gone) aeSlides(prev, now);          // a card left: it breaks first, then the others close the gap
   for (const k of ['player', 'opponent']) {
     if (!(now.life[k] < prev.life[k])) continue;
     const r = rectOf(visEl(`[data-a="zone"][data-v="${k}:life"]`)); if (!r) continue; aeGroup('l' + k);
@@ -164,12 +195,12 @@ function animCues() {
       if (d) { const a = i * Math.PI / 3 + 0.4; d.style.setProperty('--dx', Math.round(Math.cos(a) * 42) + 'px'); d.style.setProperty('--dy', Math.round(Math.sin(a) * 42) + 'px'); }
     }
   }
-  if (now.att && (now.att !== prev.att || (now.blk && now.blk !== prev.blk))) {
-    const a = cards.get(now.att);
-    if (a) {
-      const t = now.blk && cards.get(now.blk), def = a.k === 'player' ? 'opponent' : 'player';
-      aeGroup('att' + now.att); aeBeam(a.r, t ? t.r : rectOf(visEl(`[data-a="zone"][data-v="${def}:life"]`)), a.k === 'opponent', !full);
-    }
+  cfFlush(); coreFlows(prev, now, full); for (const k in CF_SEEN) delete CF_SEEN[k];
+  for (const [uid, c] of cards) {
+    const o = prev.cards.get(uid); if (!o) continue; aeGroup('c' + uid);
+    if (full && c.ex !== o.ex) { const e = document.querySelector(`[data-a="field"][data-v$=":${uid}"]`); if (e && e.animate) e.animate([{ transform: `rotate(${o.ex}deg)` }, { transform: `rotate(${c.ex}deg)` }], { duration: 280 * spdF(), delay: aeSlot(280 * spdF()), fill: 'backwards', easing: 'ease-out' }); }   // one Refresh = one level (180 -> 90 -> 0)
+    if (c.lv != null && o.lv != null && c.lv > o.lv) aeFx('ae-a-lv', c.r, '', 600);
+    if (c.bp != null && o.bp != null && c.bp !== o.bp) aeFx('ae-a-bp' + (c.bp < o.bp ? ' down' : ''), c.r, `${c.bp > o.bp ? '+' : '−'}${Math.abs(c.bp - o.bp)}`, 650);
   }
   if (full) animAlive(prev, now);                  // 2026-11-08 (b): summon drop-in, level-up pulse, attack dash, Life shake (13y-alive.js)
   if (full) for (const uid of now.hand) if (!prev.hand.has(uid)) { const e = document.querySelector(`.hand-area [data-a="hand"][data-v="${uid}"]`); if (e) e.classList.add('ae-a-draw'); }

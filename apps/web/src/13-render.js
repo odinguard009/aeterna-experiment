@@ -183,6 +183,10 @@ function stepClick(i) {
 }
 /* v0.94.0 U7 Deck look (DESIGN.md section 0, 18:30 / 17:59): built-in sleeve tints and core / Soul Core colours per deck slot */
 const SLEEVE_TINTS = { silver: '#cfcfcf', crimson: '#ff6b7d', azure: '#7fb4ff', jade: '#6fe0b8', gold: '#e9c46a', violet: '#c39bff' };
+/* 2026-11-09 owner: a sleeve colour turns the whole card-back picture that colour (its white parts become red for Crimson), not only the edge:
+   the picture is multiplied with this deeper shade; Silver keeps the picture as it is */
+const SLEEVE_MUL = { crimson: '#ff2e44', azure: '#3d86ff', jade: '#22cf95', gold: '#f5bd3a', violet: '#9b5cff' };
+const sleeveMul = n => SLEEVE_MUL[n] || '';
 const CORE_LOOKS = { blue: ['#cfe8ff', '#3a8cf0', '#0b3f8a'], red: ['#ffd0d0', '#e5484d', '#7a0f16'], purple: ['#eadcff', '#9b6bff', '#3d1a7a'], green: ['#d3f7e0', '#2fbf71', '#0d5530'],
   white: ['#ffffff', '#d9dee6', '#7d8696'], yellow: ['#fff6c2', '#ffe14a', '#8a6d00'], gold: ['#ffe9b0', '#c9952a', '#6b4a0c'], silver: ['#ffffff', '#b8c0cc', '#5d6676'], onyx: ['#8a93a3', '#2a303b', '#05070a'] };
 function deckLook(i) {
@@ -199,7 +203,7 @@ function loadCardBack() { /* embedded: nothing to load */ }
 if (typeof document !== 'undefined' && !document.getElementById('ae-cardback')) { const s = document.createElement('style'); s.id = 'ae-cardback'; s.textContent = `:root{--card-back:url("${CARD_BACK_DATA}")}`; document.head.appendChild(s); }
 const sleeveSrc = i => SLEEVE_IMG[i] || (CARD_BACK_OK ? CARD_BACK_URL : '');
 const cssUrl = u => (u === CARD_BACK_URL ? 'var(--card-back)' : `url("${u}")`);     // the card back is defined once (:root --card-back), never repeated per rule
-const sleeveImgCss = (sel, i, tint) => sleeveSrc(i) ? `${sel}{background:${cssUrl(sleeveSrc(i))} center/cover${tint === 'silver' ? '' : `,${SLEEVE_TINTS[tint]}`};background-blend-mode:multiply}${sel}::before,${sel}::after{display:none}` : '';
+const sleeveImgCss = (sel, i, tint) => sleeveSrc(i) ? `${sel}{background:${cssUrl(sleeveSrc(i))} center/cover${sleeveMul(tint) ? `,${sleeveMul(tint)}` : ''};background-blend-mode:multiply}${sel.split(',').map(x => `${x}::before,${x}::after`).join(',')}{display:none}` : '';   // each selector of a list gets its own ::before / ::after (a joined list hid the player's sleeve itself, 2026-11-09)
 function applyLook() {
   loadCardBack();                                     // your side of the board (and the hand row) takes the active deck's look; the CPU keeps the default
   const L = deckLook(ACTIVE_SLOT), css = `#view-playmat .side-you{--sl-tint:${SLEEVE_TINTS[L.sleeve]};${coreVars('core', L.core)};${coreVars('soul', L.soul)}}` + sleeveImgCss('#view-playmat .side-you .sleeve,.db-mini .sleeve', ACTIVE_SLOT, L.sleeve)

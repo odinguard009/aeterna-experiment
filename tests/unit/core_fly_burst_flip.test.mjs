@@ -30,6 +30,7 @@ test('CF02 Full flies a gem for a core move; Reduced and Off draw none; the matc
     await board(mode);
     await page.evaluate(() => document.querySelectorAll('#ae-fx .ae-a-fly').forEach(e => e.remove()));
     const cores = await page.evaluate(() => { BS.moveCore(BS.G.p.player, window.__a, window.__b); return [window.__a.cores, window.__b.cores]; });
+    await page.waitForTimeout(400);      // 2026-11-09: an engine core cue waits for the board update (or 250 ms) so it plays after the destruction / Life break
     assert.deepEqual(cores, [2, 2]); assert.equal(await flies(), n, mode);
   }
 });

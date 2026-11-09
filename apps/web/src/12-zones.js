@@ -69,18 +69,43 @@ function fieldFxRows() {
         if (e.lv && !e.lv.includes(L)) continue;
         let t = ''; try { t = e.actions ? fxDescribe(e) : ''; } catch (x) { t = ''; }
         if (!t) t = String(e.flag || e.trigger || '').toLowerCase().replace(/_/g, ' ') + (e.n != null ? ' ' + e.n : '');
-        rows.push({ key, id: f.id, name: c.name, tag: granted ? 'granted' : 'continuous', t });
+        /* 2026-11-09 owner: a continuous effect with a condition ("If your Life is at two or less ...") was listed as "Always on"; it now
+           says whether the condition holds right now (the same fxIf the rules use) and names the condition */
+        let on = true; if (!granted && e.if) { try { on = !!fxIf(p, G.p[other(key)], e.if, { selfInst: f }); } catch (x) { on = true; } }
+        if (e.oc && typeof ocActive === 'function' && !ocActive(f)) on = false;
+        const cond = !granted && (e.if || e.oc) ? fxCondText(e.if || {}, e.oc) : '';
+        rows.push({ key, id: f.id, name: c.name, tag: granted ? 'granted' : !cond ? 'continuous' : on ? 'on' : 'off', t: cond ? `${t} (${cond})` : t });
       }
       if (f.bpMod) rows.push({ key, id: f.id, name: c.name, tag: 'BP', t: `${f.bpMod > 0 ? '+' : ''}${f.bpMod} BP until the end of the turn` });
     }
   }
   return rows;
 }
+/** a short English phrase for the common conditions of a continuous effect (the rest reads "a condition on the card") */
+function fxCondText(c, oc) {
+  const out = [], STEP = { MAIN: 'Main Step', ATTACK: 'Attack Step', START: 'Start Step', END: 'End Step' };
+  if (c.oppTurn === false) out.push('during your turn'); else if (c.oppTurn === true) out.push("during the opponent's turn");
+  if (c.step) out.push('in the ' + [].concat(c.step).map(x => STEP[x] || String(x)).join(' / '));
+  if (c.attackStep) out.push('in an Attack Step');
+  if (c.lifeLe != null) out.push(`while your Life is ${c.lifeLe} or less`);
+  if (c.lifeGe != null) out.push(`while your Life is ${c.lifeGe} or more`);
+  if (c.handLe != null) out.push(`while your hand has ${c.handLe} or fewer cards`);
+  if (c.trashGe != null) out.push(`while your Trash has ${c.trashGe} or more cards`);
+  if (c.burstSet) out.push('while your Burst is set');
+  if (c.selfSoul || c.soulOn) out.push('while this card has the Soul Core');
+  if (c.selfAttacking) out.push('while this Spirit attacks');
+  if (c.selfExhausted) out.push('while this card is exhausted');
+  if (c.sealed) out.push('while a core is sealed');
+  if (oc) out.push('while its Overcharge is active');
+  const known = ['oppTurn', 'step', 'attackStep', 'lifeLe', 'lifeGe', 'handLe', 'trashGe', 'burstSet', 'selfSoul', 'soulOn', 'selfAttacking', 'selfExhausted', 'sealed'];
+  if (Object.keys(c).some(k => !known.includes(k))) out.push('when the condition on the card is met');
+  return out.join(', ');
+}
 function openFieldFx() {
   if (!G) return;
   const rows = fieldFxRows();
-  const lab = { continuous: 'Always on', granted: 'Given by another card', BP: 'This turn' };
-  const grp = k => { const rs = rows.filter(r => r.key === k); return rs.length ? `<div class="fxgrp ${k === 'opponent' ? 'cpu' : 'you'}"><h4>${k === 'opponent' ? 'CPU Field' : 'Your Field'}</h4>${rs.map(r => `<div class="fxrow"><div class="fxhd"><b>${esc(r.name)}</b><span class="fxtag">${lab[r.tag] || r.tag}</span></div><div class="fxtx">${esc(r.t)}</div></div>`).join('')}</div>` : ''; };
+  const lab = { continuous: 'Always on', on: 'Active now', off: 'Not active now', granted: 'Given by another card', BP: 'This turn' };
+  const grp = k => { const rs = rows.filter(r => r.key === k); return rs.length ? `<div class="fxgrp ${k === 'opponent' ? 'cpu' : 'you'}"><h4>${k === 'opponent' ? 'CPU Field' : 'Your Field'}</h4>${rs.map(r => `<div class="fxrow${r.tag === 'off' ? ' off' : ''}"><div class="fxhd"><b>${esc(r.name)}</b><span class="fxtag">${lab[r.tag] || r.tag}</span></div><div class="fxtx">${esc(r.t)}</div></div>`).join('')}</div>` : ''; };
   const html = rows.length ? `<div class="fx-list">${grp('player')}${grp('opponent')}</div>` : 'No continuous effect is in force on the Field right now.';
   uiInfo('Active Effects', html);
 }

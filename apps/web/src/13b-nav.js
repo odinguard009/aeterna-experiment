@@ -51,13 +51,22 @@ const fmtTitle = () => cap(String(fmtButton(FORMAT)).toLowerCase());
 /** @type {Array<[string, string, string, () => string]>} */
 const MK_TILES = [['⚔', 'Match vs CPU', 'go-play', () => `${SLOTS[ACTIVE_SLOT].name} · ${fmtTitle()}`], ['▦', 'My decks', 'go-decks', () => `${SLOTS.filter(s => deckTotal(s.cards)).length} of ${SLOTS.length} slots used`],
   ['▣', 'Library', 'go-lib', () => `${Object.keys(CARDS).filter(id => !CARDS[id].token && !id.startsWith('TRAIN-')).length.toLocaleString('en-US')} cards, search and filters`], ['?', 'Learn the game', 'go-howto', () => 'Rules, glossary and keywords']];
+/* 2026-11-09 owner: the Home tile glyphs were cut by the diamond (the fill silhouettes ran past its inner square). Tile icons are
+   their own line drawings, kept inside the diamond's inner square (viewBox 24, content within 4..20). */
+const TILE_SVG = inner => `<svg class="ic tic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+const TILE_IC = {
+  '⚔': TILE_SVG('<path d="M19 5h-3.5L8.5 12l3.5 3.5L19 8.5z" fill="currentColor" stroke-width="1.6"/><path d="M6.5 11.5l6 6M9.2 14.8L5 19"/>'),
+  '▦': TILE_SVG('<rect x="9" y="4" width="10" height="13" rx="1.5" fill="currentColor"/><path d="M6 7.5v11A1.5 1.5 0 007.5 20H15"/>'),
+  '▣': TILE_SVG('<path d="M12 7.2C10 5.6 7.4 5.2 4.5 5.6v12c2.9-.4 5.5 0 7.5 1.6 2-1.6 4.6-2 7.5-1.6v-12c-2.9-.4-5.5 0-7.5 1.6zM12 7.2v12"/>'),
+  '?': TILE_SVG('<circle cx="12" cy="12" r="8"/><path d="M9.6 9.7a2.5 2.5 0 014.8 1c0 1.7-2.4 2-2.4 3.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>')
+};
 function renderHome() {
   if (typeof document === 'undefined' || !$('home-sub')) return;
   const sl = SLOTS[ACTIVE_SLOT], t = deckTotal(PLAYER_DECK), ok = t && validateDeck(PLAYER_DECK, FORMAT).ok;
   const top = sl && dkCover(sl.cards, sl.key)[0];
   $('home-cont').hidden = !t;   // v0.216 UI: an empty deck shows no "Continue with" panel
   $('home-cont').innerHTML = `${top ? `<div style="width:36px">${cardFaceHTML(CARDS[top], false)}</div>` : ''}<div><span class="mut" style="font-size:.72em;letter-spacing:.14em;text-transform:uppercase;font-weight:800">Continue with</span><br><b>${esc(sl ? sl.name : 'Deck')}</b> <span class="mut">· ${fmtTitle()} · ${t}/40${ok ? '' : ' · not ready'}</span></div><button class="btn sm" data-a="go-deck">Edit</button>`;
-  $('home-tiles').innerHTML = MK_TILES.map(x => `<button class="card tile2" data-a="${x[2]}"><span class="ic">${icoSVG(x[0]) || esc(x[0])}</span><span><b>${x[1]}</b><span>${esc(x[3]())}</span></span></button>`).join('');
+  $('home-tiles').innerHTML = MK_TILES.map(x => `<button class="card tile2" data-a="${x[2]}"><span class="ic">${TILE_IC[x[0]] || icoSVG(x[0]) || esc(x[0])}</span><span><b>${x[1]}</b><span>${esc(x[3]())}</span></span></button>`).join('');
   $('home-ver').textContent = 'Aeterna v' + VERSION;
   if ($('home-ver2')) $('home-ver2').textContent = 'Aeterna v' + VERSION;
   renderHomeMore();

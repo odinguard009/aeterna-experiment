@@ -958,7 +958,7 @@
 .mk .plate.deckp::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#000b,#0007);z-index:0}
 .mk .plate.deckp>*{position:relative;z-index:1}
 .mk .sleevebg{--sleeve:repeating-linear-gradient(45deg,var(--st,#aab3c2) 0 7px,color-mix(in srgb,var(--st,#aab3c2) 55%,#000) 7px 14px)}
-.mk .cf.back.up{background:var(--sleeveimg) center/cover no-repeat;border-color:var(--sl)}
+.mk .cf.back.up{background:var(--sleeveimg) center/cover no-repeat,var(--slmul,transparent);background-blend-mode:multiply;border-color:var(--sl)}   /* 2026-11-09: the sleeve colour tints the whole picture */
 .mk .cf.back.up::before{display:none}
 @container fr (max-width:700px){.mk .bat{grid-template-columns:minmax(0,1fr)!important}
 .mk .bat>.insp{display:none}

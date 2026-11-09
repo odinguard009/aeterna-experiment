@@ -2012,7 +2012,7 @@ color-scheme:light;}
 .mk .plate.deckp::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#000b,#0007);z-index:0}
 .mk .plate.deckp>*{position:relative;z-index:1}
 .mk .sleevebg{--sleeve:repeating-linear-gradient(45deg,var(--st,#aab3c2) 0 7px,color-mix(in srgb,var(--st,#aab3c2) 55%,#000) 7px 14px)}
-.mk .cf.back.up{background:var(--sleeveimg) center/cover no-repeat;border-color:var(--sl)}
+.mk .cf.back.up{background:var(--sleeveimg) center/cover no-repeat,var(--slmul,transparent);background-blend-mode:multiply;border-color:var(--sl)}
 .mk .cf.back.up::before{display:none}
 @container fr (max-width:700px){.mk .bat{grid-template-columns:minmax(0,1fr)!important}
 .mk .bat>.insp{display:none}
@@ -2870,6 +2870,9 @@ html.layout-mobile .ae-reveal.with-dlg .rv-card{width:clamp(52px,calc(92vw / var
 #view-playmat .fc-main{position:relative}
 html.layout-mobile #view-playmat .side-tog{min-height:32px}
 html.layout-mobile #view-playmat .side-tog::after{content:"";position:absolute;inset:-6px -2px}
+#home-tiles .tile2>.ic svg.tic,html:not(.layout-pc) #view-lobby #home-tiles .tile2>.ic svg.tic{width:58%;height:58%;margin:0;fill:none;stroke:currentColor;overflow:visible}
+.fx-list .fxrow.off{opacity:.55}.fx-list .fxrow.off .fxtag{border-style:dashed}
+html.layout-mobile #view-playmat .st-marks{right:auto;left:-5px;align-items:flex-start}
 </style>
 </head>
 <body>
@@ -13611,18 +13614,43 @@ function fieldFxRows() {
         if (e.lv && !e.lv.includes(L)) continue;
         let t = ''; try { t = e.actions ? fxDescribe(e) : ''; } catch (x) { t = ''; }
         if (!t) t = String(e.flag || e.trigger || '').toLowerCase().replace(/_/g, ' ') + (e.n != null ? ' ' + e.n : '');
-        rows.push({ key, id: f.id, name: c.name, tag: granted ? 'granted' : 'continuous', t });
+        /* 2026-11-09 owner: a continuous effect with a condition ("If your Life is at two or less ...") was listed as "Always on"; it now
+           says whether the condition holds right now (the same fxIf the rules use) and names the condition */
+        let on = true; if (!granted && e.if) { try { on = !!fxIf(p, G.p[other(key)], e.if, { selfInst: f }); } catch (x) { on = true; } }
+        if (e.oc && typeof ocActive === 'function' && !ocActive(f)) on = false;
+        const cond = !granted && (e.if || e.oc) ? fxCondText(e.if || {}, e.oc) : '';
+        rows.push({ key, id: f.id, name: c.name, tag: granted ? 'granted' : !cond ? 'continuous' : on ? 'on' : 'off', t: cond ? `${t} (${cond})` : t });
       }
       if (f.bpMod) rows.push({ key, id: f.id, name: c.name, tag: 'BP', t: `${f.bpMod > 0 ? '+' : ''}${f.bpMod} BP until the end of the turn` });
     }
   }
   return rows;
 }
+/** a short English phrase for the common conditions of a continuous effect (the rest reads "a condition on the card") */
+function fxCondText(c, oc) {
+  const out = [], STEP = { MAIN: 'Main Step', ATTACK: 'Attack Step', START: 'Start Step', END: 'End Step' };
+  if (c.oppTurn === false) out.push('during your turn'); else if (c.oppTurn === true) out.push("during the opponent's turn");
+  if (c.step) out.push('in the ' + [].concat(c.step).map(x => STEP[x] || String(x)).join(' / '));
+  if (c.attackStep) out.push('in an Attack Step');
+  if (c.lifeLe != null) out.push(`while your Life is ${c.lifeLe} or less`);
+  if (c.lifeGe != null) out.push(`while your Life is ${c.lifeGe} or more`);
+  if (c.handLe != null) out.push(`while your hand has ${c.handLe} or fewer cards`);
+  if (c.trashGe != null) out.push(`while your Trash has ${c.trashGe} or more cards`);
+  if (c.burstSet) out.push('while your Burst is set');
+  if (c.selfSoul || c.soulOn) out.push('while this card has the Soul Core');
+  if (c.selfAttacking) out.push('while this Spirit attacks');
+  if (c.selfExhausted) out.push('while this card is exhausted');
+  if (c.sealed) out.push('while a core is sealed');
+  if (oc) out.push('while its Overcharge is active');
+  const known = ['oppTurn', 'step', 'attackStep', 'lifeLe', 'lifeGe', 'handLe', 'trashGe', 'burstSet', 'selfSoul', 'soulOn', 'selfAttacking', 'selfExhausted', 'sealed'];
+  if (Object.keys(c).some(k => !known.includes(k))) out.push('when the condition on the card is met');
+  return out.join(', ');
+}
 function openFieldFx() {
   if (!G) return;
   const rows = fieldFxRows();
-  const lab = { continuous: 'Always on', granted: 'Given by another card', BP: 'This turn' };
-  const grp = k => { const rs = rows.filter(r => r.key === k); return rs.length ? `<div class="fxgrp ${k === 'opponent' ? 'cpu' : 'you'}"><h4>${k === 'opponent' ? 'CPU Field' : 'Your Field'}</h4>${rs.map(r => `<div class="fxrow"><div class="fxhd"><b>${esc(r.name)}</b><span class="fxtag">${lab[r.tag] || r.tag}</span></div><div class="fxtx">${esc(r.t)}</div></div>`).join('')}</div>` : ''; };
+  const lab = { continuous: 'Always on', on: 'Active now', off: 'Not active now', granted: 'Given by another card', BP: 'This turn' };
+  const grp = k => { const rs = rows.filter(r => r.key === k); return rs.length ? `<div class="fxgrp ${k === 'opponent' ? 'cpu' : 'you'}"><h4>${k === 'opponent' ? 'CPU Field' : 'Your Field'}</h4>${rs.map(r => `<div class="fxrow${r.tag === 'off' ? ' off' : ''}"><div class="fxhd"><b>${esc(r.name)}</b><span class="fxtag">${lab[r.tag] || r.tag}</span></div><div class="fxtx">${esc(r.t)}</div></div>`).join('')}</div>` : ''; };
   const html = rows.length ? `<div class="fx-list">${grp('player')}${grp('opponent')}</div>` : 'No continuous effect is in force on the Field right now.';
   uiInfo('Active Effects', html);
 }
@@ -13834,6 +13862,10 @@ function stepClick(i) {
 }
 /* v0.94.0 U7 Deck look (DESIGN.md section 0, 18:30 / 17:59): built-in sleeve tints and core / Soul Core colours per deck slot */
 const SLEEVE_TINTS = { silver: '#cfcfcf', crimson: '#ff6b7d', azure: '#7fb4ff', jade: '#6fe0b8', gold: '#e9c46a', violet: '#c39bff' };
+/* 2026-11-09 owner: a sleeve colour turns the whole card-back picture that colour (its white parts become red for Crimson), not only the edge:
+   the picture is multiplied with this deeper shade; Silver keeps the picture as it is */
+const SLEEVE_MUL = { crimson: '#ff2e44', azure: '#3d86ff', jade: '#22cf95', gold: '#f5bd3a', violet: '#9b5cff' };
+const sleeveMul = n => SLEEVE_MUL[n] || '';
 const CORE_LOOKS = { blue: ['#cfe8ff', '#3a8cf0', '#0b3f8a'], red: ['#ffd0d0', '#e5484d', '#7a0f16'], purple: ['#eadcff', '#9b6bff', '#3d1a7a'], green: ['#d3f7e0', '#2fbf71', '#0d5530'],
   white: ['#ffffff', '#d9dee6', '#7d8696'], yellow: ['#fff6c2', '#ffe14a', '#8a6d00'], gold: ['#ffe9b0', '#c9952a', '#6b4a0c'], silver: ['#ffffff', '#b8c0cc', '#5d6676'], onyx: ['#8a93a3', '#2a303b', '#05070a'] };
 function deckLook(i) {
@@ -13850,7 +13882,7 @@ function loadCardBack() { /* embedded: nothing to load */ }
 if (typeof document !== 'undefined' && !document.getElementById('ae-cardback')) { const s = document.createElement('style'); s.id = 'ae-cardback'; s.textContent = `:root{--card-back:url("${CARD_BACK_DATA}")}`; document.head.appendChild(s); }
 const sleeveSrc = i => SLEEVE_IMG[i] || (CARD_BACK_OK ? CARD_BACK_URL : '');
 const cssUrl = u => (u === CARD_BACK_URL ? 'var(--card-back)' : `url("${u}")`);     // the card back is defined once (:root --card-back), never repeated per rule
-const sleeveImgCss = (sel, i, tint) => sleeveSrc(i) ? `${sel}{background:${cssUrl(sleeveSrc(i))} center/cover${tint === 'silver' ? '' : `,${SLEEVE_TINTS[tint]}`};background-blend-mode:multiply}${sel}::before,${sel}::after{display:none}` : '';
+const sleeveImgCss = (sel, i, tint) => sleeveSrc(i) ? `${sel}{background:${cssUrl(sleeveSrc(i))} center/cover${sleeveMul(tint) ? `,${sleeveMul(tint)}` : ''};background-blend-mode:multiply}${sel.split(',').map(x => `${x}::before,${x}::after`).join(',')}{display:none}` : '';   // each selector of a list gets its own ::before / ::after (a joined list hid the player's sleeve itself, 2026-11-09)
 function applyLook() {
   loadCardBack();                                     // your side of the board (and the hand row) takes the active deck's look; the CPU keeps the default
   const L = deckLook(ACTIVE_SLOT), css = `#view-playmat .side-you{--sl-tint:${SLEEVE_TINTS[L.sleeve]};${coreVars('core', L.core)};${coreVars('soul', L.soul)}}` + sleeveImgCss('#view-playmat .side-you .sleeve,.db-mini .sleeve', ACTIVE_SLOT, L.sleeve)
@@ -14303,13 +14335,13 @@ function renderDbLook() {
   const grid = (k, list, sw) => `<div class="dgrp"><span>${k === 'soul' ? 'Soul Core' : 'Core'}</span></div><div class="db-lkg">${Object.keys(list).map(n =>
     `<button class="db-lkb" data-a="db-look" data-v="${k}:${n}" aria-pressed="${L[k] === n}" title="${cap(n)}">${sw(n)}<span>${cap(n)}</span></button>`).join('')}</div>`;
   const img = sleeveSrc(ACTIVE_SLOT);
-  $('db-look').innerHTML = `<div class="dgrp"><span>Sleeve</span><b>${cap(L.sleeve)}</b></div><div class="row" style="gap:12px;flex-wrap:wrap"><div style="width:74px"><div class="cf back${img ? ' up' : ''}" style="--sl:${tint};${img ? `--sleeveimg:${cssUrl(img)}` : ''}"></div></div>
+  $('db-look').innerHTML = `<div class="dgrp"><span>Sleeve</span><b>${cap(L.sleeve)}</b></div><div class="row" style="gap:12px;flex-wrap:wrap"><div style="width:74px"><div class="cf back${img ? ' up' : ''}" style="--sl:${tint};${img ? `--sleeveimg:${cssUrl(img)};${sleeveMul(L.sleeve) ? `--slmul:${sleeveMul(L.sleeve)}` : ''}` : ''}"></div></div>
     <div class="row" style="gap:8px;flex-wrap:wrap;flex:1">${Object.keys(SLEEVE_TINTS).map(n => `<button class="pip${L.sleeve === n ? ' on' : ''}" style="--c:${SLEEVE_TINTS[n]}" data-a="db-look" data-v="sleeve:${n}" aria-pressed="${L.sleeve === n}" aria-label="Sleeve ${cap(n)}" title="${cap(n)}"><i></i></button>`).join('')}
     <label class="btn sm ae-upl"><span>Upload</span><input id="db-sl-up" type="file" accept="image/*" aria-label="Upload a sleeve picture"></label>${SLEEVE_IMG[ACTIVE_SLOT] ? '<button class="btn sm" data-a="db-sl-clear">Remove</button>' : img ? '<span class="sub">Default: card back</span>' : ''}</div></div>`
     + `<div class="dgrp"><span>Deck cover</span><b>shown in My decks</b></div>` + (sp.length ? `<div class="row" style="gap:8px;overflow:auto;padding:4px 2px 10px">${sp.map(id => `<button style="border:0;background:none;padding:0;width:58px;flex:none;${cov === id ? 'outline:3px solid var(--yes);outline-offset:2px;border-radius:7px' : ''}" data-a="db-cover" data-v="${id}" aria-pressed="${cov === id}" aria-label="Cover: ${esc(CARDS[id].name)}">${cardFaceHTML(CARDS[id], false)}</button>`).join('')}</div>` : '<div class="sub">Add a Spirit to pick a cover.</div>')
     + grid('core', CORE_LOOKS, n => `<i class="g-core" style="${coreVars('core', n)}" aria-hidden="true"></i>`)
     + grid('soul', CORE_LOOKS, n => `<i class="g-soul" style="${coreVars('soul', n)}" aria-hidden="true"></i>`)
-    + `<div class="dgrp"><span>Preview on the playmat</span></div><div class="card flat" style="padding:12px;display:flex;gap:10px;align-items:flex-end;background:linear-gradient(180deg,var(--bg1),var(--bg2))"><div style="width:56px"><div class="cf back${img ? ' up' : ''}" style="--sl:${tint};${img ? `--sleeveimg:url('${img}')` : ''}"></div></div>${coverTop.map(id => `<div style="width:56px">${cardFaceHTML(CARDS[id], false)}</div>`).join('')}</div>`;
+    + `<div class="dgrp"><span>Preview on the playmat</span></div><div class="card flat" style="padding:12px;display:flex;gap:10px;align-items:flex-end;background:linear-gradient(180deg,var(--bg1),var(--bg2))"><div style="width:56px"><div class="cf back${img ? ' up' : ''}" style="--sl:${tint};${img ? `--sleeveimg:${cssUrl(img)};${sleeveMul(L.sleeve) ? `--slmul:${sleeveMul(L.sleeve)}` : ''}` : ''}"></div></div>${coverTop.map(id => `<div style="width:56px">${cardFaceHTML(CARDS[id], false)}</div>`).join('')}</div>`;
 }
 function dbCover(id) { const sl = SLOTS[ACTIVE_SLOT]; if (sl.cover === id) delete sl.cover; else if (PLAYER_DECK[id]) sl.cover = id; saveDeck(); renderDbLook(); }
 const SLEEVE_BLOB = {};
@@ -14664,13 +14696,22 @@ const fmtTitle = () => cap(String(fmtButton(FORMAT)).toLowerCase());
 /** @type {Array<[string, string, string, () => string]>} */
 const MK_TILES = [['⚔', 'Match vs CPU', 'go-play', () => `${SLOTS[ACTIVE_SLOT].name} · ${fmtTitle()}`], ['▦', 'My decks', 'go-decks', () => `${SLOTS.filter(s => deckTotal(s.cards)).length} of ${SLOTS.length} slots used`],
   ['▣', 'Library', 'go-lib', () => `${Object.keys(CARDS).filter(id => !CARDS[id].token && !id.startsWith('TRAIN-')).length.toLocaleString('en-US')} cards, search and filters`], ['?', 'Learn the game', 'go-howto', () => 'Rules, glossary and keywords']];
+/* 2026-11-09 owner: the Home tile glyphs were cut by the diamond (the fill silhouettes ran past its inner square). Tile icons are
+   their own line drawings, kept inside the diamond's inner square (viewBox 24, content within 4..20). */
+const TILE_SVG = inner => `<svg class="ic tic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+const TILE_IC = {
+  '⚔': TILE_SVG('<path d="M19 5h-3.5L8.5 12l3.5 3.5L19 8.5z" fill="currentColor" stroke-width="1.6"/><path d="M6.5 11.5l6 6M9.2 14.8L5 19"/>'),
+  '▦': TILE_SVG('<rect x="9" y="4" width="10" height="13" rx="1.5" fill="currentColor"/><path d="M6 7.5v11A1.5 1.5 0 007.5 20H15"/>'),
+  '▣': TILE_SVG('<path d="M12 7.2C10 5.6 7.4 5.2 4.5 5.6v12c2.9-.4 5.5 0 7.5 1.6 2-1.6 4.6-2 7.5-1.6v-12c-2.9-.4-5.5 0-7.5 1.6zM12 7.2v12"/>'),
+  '?': TILE_SVG('<circle cx="12" cy="12" r="8"/><path d="M9.6 9.7a2.5 2.5 0 014.8 1c0 1.7-2.4 2-2.4 3.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>')
+};
 function renderHome() {
   if (typeof document === 'undefined' || !$('home-sub')) return;
   const sl = SLOTS[ACTIVE_SLOT], t = deckTotal(PLAYER_DECK), ok = t && validateDeck(PLAYER_DECK, FORMAT).ok;
   const top = sl && dkCover(sl.cards, sl.key)[0];
   $('home-cont').hidden = !t;   // v0.216 UI: an empty deck shows no "Continue with" panel
   $('home-cont').innerHTML = `${top ? `<div style="width:36px">${cardFaceHTML(CARDS[top], false)}</div>` : ''}<div><span class="mut" style="font-size:.72em;letter-spacing:.14em;text-transform:uppercase;font-weight:800">Continue with</span><br><b>${esc(sl ? sl.name : 'Deck')}</b> <span class="mut">· ${fmtTitle()} · ${t}/40${ok ? '' : ' · not ready'}</span></div><button class="btn sm" data-a="go-deck">Edit</button>`;
-  $('home-tiles').innerHTML = MK_TILES.map(x => `<button class="card tile2" data-a="${x[2]}"><span class="ic">${icoSVG(x[0]) || esc(x[0])}</span><span><b>${x[1]}</b><span>${esc(x[3]())}</span></span></button>`).join('');
+  $('home-tiles').innerHTML = MK_TILES.map(x => `<button class="card tile2" data-a="${x[2]}"><span class="ic">${TILE_IC[x[0]] || icoSVG(x[0]) || esc(x[0])}</span><span><b>${x[1]}</b><span>${esc(x[3]())}</span></span></button>`).join('');
   $('home-ver').textContent = 'Aeterna v' + VERSION;
   if ($('home-ver2')) $('home-ver2').textContent = 'Aeterna v' + VERSION;
   renderHomeMore();
@@ -15049,17 +15090,29 @@ function flyGem(a, b, side, soul, nth) {            // a, b: rects; one core gem
   const L = $('ae-fx'); if (!a || !b || !L) return;
   const d = document.createElement('div'); d.className = 'ae-a-fly' + (soul ? ' soul' : '') + (side === 'opponent' ? ' cpu' : '');
   d.style.cssText = `left:${a.x + a.w / 2 - 10}px;top:${a.y + a.h / 2 - 10}px;width:20px;height:20px`;
-  L.appendChild(d);
-  const f = spdF(), dx = b.x + b.w / 2 - a.x - a.w / 2, dy = b.y + b.h / 2 - a.y - a.h / 2, q = aeSlot((480 + (nth || 0) * 110 + 350) * f);
-  const run = d.animate([{ transform: 'translate(0,0) scale(1.35)', opacity: 1 }, { transform: `translate(${dx}px,${dy}px) scale(.9)`, opacity: .95 }], { duration: 480 * f, delay: q + (nth || 0) * 110 * f, fill: 'backwards', easing: 'cubic-bezier(.3,.1,.2,1)' });
-  const land = () => { d.remove(); const g = 'land' + (++AE_SEQ); aeGroup(g); AE_TICK.set(g, performance.now()); aeFx('ae-a-land' + (side === 'opponent' ? ' cpu' : ''), { x: b.x, y: b.y, w: b.w, h: b.h }, '', 350); };
-  run.onfinish = land; setTimeout(() => d.remove(), q + 900 * f + (nth || 0) * 110 * f);
+  const f = spdF(), dx = b.x + b.w / 2 - a.x - a.w / 2, dy = b.y + b.h / 2 - a.y - a.h / 2, q = aeSlot((480 + (nth || 0) * 110 + 350) * f), lag = (nth || 0) * 110 * f;
+  const go = () => {                               // 2026-11-09: the gem appears only when its turn comes (it used to wait, visible, at its start)
+    L.appendChild(d);
+    const run = d.animate([{ transform: 'translate(0,0) scale(1.35)', opacity: 1 }, { transform: `translate(${dx}px,${dy}px) scale(.9)`, opacity: .95 }], { duration: 480 * f, delay: lag, fill: 'backwards', easing: 'cubic-bezier(.3,.1,.2,1)' });
+    run.onfinish = () => { d.remove(); const g = 'land' + (++AE_SEQ); aeGroup(g); AE_TICK.set(g, performance.now()); aeFx('ae-a-land' + (side === 'opponent' ? ' cpu' : ''), { x: b.x, y: b.y, w: b.w, h: b.h }, '', 350); };
+    setTimeout(() => d.remove(), 900 * f + lag);
+  };
+  if (q > 4) setTimeout(go, q); else go();
 }
 const coreEnd = (x, side) => ['reserve', 'void', 'trash', 'life', 'count'].includes(x) ? rectOf(visEl(`[data-a="zone"][data-v="${side}:${x}"]`)) : rectOf(document.querySelector(`[data-a="field"][data-v$=":${x}"]`));
+/* 2026-11-09 owner: engine core cues wait for the board update that follows them, so they play in the order of the update
+   (the attack, a destruction, the Life break first; then the cores travel), not before it. Ends are read again after the redraw,
+   so a gem lands where its card now stands; with no redraw within 250 ms they play anyway. */
+let CF_PEND = [], CF_T = 0;
 function coreFly(ev) {
   if (SIM || animMode() !== 'full') return;
   const k = `${ev.side}|${ev.from}|${ev.to}`; CF_SEEN[k] = (CF_SEEN[k] || 0) + 1;
-  aeGroup('core' + ev.side); flyGem(coreEnd(ev.from, ev.side), coreEnd(ev.to, ev.side), ev.side, ev.kind === 'soul', ev.nth);
+  CF_PEND.push({ ev, a: coreEnd(ev.from, ev.side), b: coreEnd(ev.to, ev.side) });
+  if (!CF_T) CF_T = setTimeout(cfFlush, 250);
+}
+function cfFlush() {
+  const L = CF_PEND; CF_PEND = []; clearTimeout(CF_T); CF_T = 0;
+  for (const x of L) { const e = x.ev; aeGroup('core' + e.side); flyGem(coreEnd(e.from, e.side) || x.a, coreEnd(e.to, e.side) || x.b, e.side, e.kind === 'soul', e.nth); }
 }
 /* v0.151.0: every other core move (summon payment, destroyed Spirit, Void and Life moves, effects without a cue) is found by comparing the cores in each place
    with the last board: places that lost cores send gems to places that gained them. Net moves only; cues the engine already sent are skipped. */
@@ -15089,9 +15142,11 @@ function drawFly(ev) {
   if (SIM || animMode() !== 'full') return;
   const a = rectOf(visEl(`[data-a="zone"][data-v="${ev.side}:deck"]`)), b = ev.side === 'player' ? rectOf(visEl('.hand-area')) : rectOf(visEl('.opp-hand-pill')), L = $('ae-fx'); if (!a || !b || !L) return;
   const d = document.createElement('div'); d.className = 'ae-a-flyc' + (ev.side === 'opponent' ? ' cpu' : '');
-  d.style.cssText = `left:${a.x + a.w / 2 - 14}px;top:${a.y + a.h / 2 - 19}px`; L.appendChild(d);
-  aeGroup('draw' + ev.side); const f = spdF(), q = aeSlot(460 * f), run = d.animate([{ transform: 'translate(0,0) scale(1.3)', opacity: 1 }, { transform: `translate(${b.x + b.w / 2 - a.x - a.w / 2}px,${b.y + b.h / 2 - a.y - a.h / 2}px) scale(.8)`, opacity: .6 }], { duration: 460 * f, delay: q, fill: 'backwards', easing: 'ease-in-out' });
-  run.onfinish = () => d.remove(); setTimeout(() => d.remove(), q + 900 * f);
+  d.style.cssText = `left:${a.x + a.w / 2 - 14}px;top:${a.y + a.h / 2 - 19}px`;
+  aeGroup('draw' + ev.side); const f = spdF(), q = aeSlot(460 * f);
+  const go = () => { L.appendChild(d); const run = d.animate([{ transform: 'translate(0,0) scale(1.3)', opacity: 1 }, { transform: `translate(${b.x + b.w / 2 - a.x - a.w / 2}px,${b.y + b.h / 2 - a.y - a.h / 2}px) scale(.8)`, opacity: .6 }], { duration: 460 * f, fill: 'backwards', easing: 'ease-in-out' });
+    run.onfinish = () => d.remove(); setTimeout(() => d.remove(), 900 * f); };
+  if (q > 4) setTimeout(go, q); else go();
 }
 function burstFlip(ev) {
   if (SIM || animMode() !== 'full' || !CARDS[ev.id]) return;
@@ -15106,6 +15161,17 @@ function focusNew(uid) {
   const e = document.querySelector(`[data-a="field"][data-v$=":${uid}"]`); if (!e || !e.scrollIntoView) return;
   try { e.scrollIntoView({ behavior: animMode() === 'full' ? 'smooth' : 'auto', inline: 'center', block: 'nearest' }); } catch (_) { /* old WebView: skip */ }
 }
+/** 2026-11-09 owner: Field cards that moved (a card left or arrived beside them) slide from the old place to the new one, in their own
+    step after the destructions, instead of jumping (FLIP: the card is drawn at its old place until its turn in the queue) */
+function aeSlides(prev, now) {
+  const f = spdF(), mv = [];
+  for (const [uid, c] of now.cards) { const o = prev.cards.get(uid); if (!o || !o.r || !c.r) continue;
+    const dx = (o.r.x + o.r.w / 2) - (c.r.x + c.r.w / 2), dy = (o.r.y + o.r.h / 2) - (c.r.y + c.r.h / 2);
+    if (Math.abs(dx) > 3 || Math.abs(dy) > 3) mv.push({ uid, dx, dy }); }
+  if (!mv.length) return;
+  aeGroup('slide'); const q = aeSlot(320 * f);
+  for (const m of mv) { const e = document.querySelector(`[data-a="field"][data-v$=":${m.uid}"]`); if (e && e.animate) e.animate([{ transform: `translate(${Math.round(m.dx)}px,${Math.round(m.dy)}px)` }, { transform: 'translate(0,0)' }], { duration: 320 * f, delay: q, fill: 'backwards', easing: 'cubic-bezier(.3,.1,.2,1)', composite: 'add' }); }
+}
 function animCues() {
   if (SIM || !G) { ANIM = null; return; }
   const mode = animMode(), cards = new Map();
@@ -15118,16 +15184,21 @@ function animCues() {
   const now = { g: G, cards, zn, hand: new Set(G.p.player.hand.map(h => h.uid)), life: { player: G.p.player.life, opponent: G.p.opponent.life },
     att: G.attacker ? G.attacker.uid : null, blk: G.blocker ? G.blocker.uid : null };
   const prev = ANIM; ANIM = now;
-  if (!prev || prev.g !== G || G.over) { for (const k in CF_SEEN) delete CF_SEEN[k]; return; }      // the first board of a match sets the baseline
+  if (!prev || prev.g !== G || G.over) { for (const k in CF_SEEN) delete CF_SEEN[k]; CF_PEND = []; clearTimeout(CF_T); CF_T = 0; return; }      // the first board of a match sets the baseline
   const full = mode === 'full';
-  coreFlows(prev, now, full); for (const k in CF_SEEN) delete CF_SEEN[k];
-  for (const [uid, c] of cards) {
-    const o = prev.cards.get(uid); aeGroup('c' + uid);
-    if (!o) { aeFx('ae-a-sum' + (c.k === 'opponent' ? ' cpu' : ''), c.r, '', 500); if (c.k === 'opponent') focusNew(uid); continue; }
-    if (full && c.ex !== o.ex) { const e = document.querySelector(`[data-a="field"][data-v$=":${uid}"]`); if (e && e.animate) e.animate([{ transform: `rotate(${o.ex}deg)` }, { transform: `rotate(${c.ex}deg)` }], { duration: 280 * spdF(), delay: aeSlot(280 * spdF()), fill: 'backwards', easing: 'ease-out' }); }   // one Refresh = one level (180 -> 90 -> 0)
-    if (c.lv != null && o.lv != null && c.lv > o.lv) aeFx('ae-a-lv', c.r, '', 600);
-    if (c.bp != null && o.bp != null && c.bp !== o.bp) aeFx('ae-a-bp' + (c.bp < o.bp ? ' down' : ''), c.r, `${c.bp > o.bp ? '+' : '−'}${Math.abs(c.bp - o.bp)}`, 650);
+  /* 2026-11-09 owner: one board update plays in the order things happen: attack, new cards, destructions, the remaining cards
+     sliding to their new places, the Life break, then the cores travelling (engine cues first, then the other net moves), and last
+     the changes on each card (exhaust, level, BP). Each step is its own group in the queue (aeGroup), so they never overlap. */
+  if (now.att && (now.att !== prev.att || (now.blk && now.blk !== prev.blk))) {
+    const a = cards.get(now.att);
+    if (a) {
+      const t = now.blk && cards.get(now.blk), def = a.k === 'player' ? 'opponent' : 'player';
+      aeGroup('att' + now.att); aeBeam(a.r, t ? t.r : rectOf(visEl(`[data-a="zone"][data-v="${def}:life"]`)), a.k === 'opponent', !full);
+    }
   }
+  const gone = [...prev.cards.keys()].some(u => !cards.has(u));
+  if (full && !gone) aeSlides(prev, now);         // a card arrives: the others make room first, then it appears
+  for (const [uid, c] of cards) if (!prev.cards.has(uid)) { aeGroup('c' + uid); aeFx('ae-a-sum' + (c.k === 'opponent' ? ' cpu' : ''), c.r, '', 500); if (c.k === 'opponent') focusNew(uid); }
   for (const [uid, o] of prev.cards) if (!cards.has(uid)) {
     aeGroup('d' + uid); aeFx('ae-a-die', o.r, '', 550);
     if (!full || !o.r) continue;                    // v0.124.0 U14d: flash, shards and dust where the card stood
@@ -15137,6 +15208,7 @@ function animCues() {
       if (d) { d.style.setProperty('--dx', Math.round(Math.cos(a) * 54) + 'px'); d.style.setProperty('--dy', Math.round(Math.sin(a) * 54 + 10) + 'px'); }
     }
   }
+  if (full && gone) aeSlides(prev, now);          // a card left: it breaks first, then the others close the gap
   for (const k of ['player', 'opponent']) {
     if (!(now.life[k] < prev.life[k])) continue;
     const r = rectOf(visEl(`[data-a="zone"][data-v="${k}:life"]`)); if (!r) continue; aeGroup('l' + k);
@@ -15146,12 +15218,12 @@ function animCues() {
       if (d) { const a = i * Math.PI / 3 + 0.4; d.style.setProperty('--dx', Math.round(Math.cos(a) * 42) + 'px'); d.style.setProperty('--dy', Math.round(Math.sin(a) * 42) + 'px'); }
     }
   }
-  if (now.att && (now.att !== prev.att || (now.blk && now.blk !== prev.blk))) {
-    const a = cards.get(now.att);
-    if (a) {
-      const t = now.blk && cards.get(now.blk), def = a.k === 'player' ? 'opponent' : 'player';
-      aeGroup('att' + now.att); aeBeam(a.r, t ? t.r : rectOf(visEl(`[data-a="zone"][data-v="${def}:life"]`)), a.k === 'opponent', !full);
-    }
+  cfFlush(); coreFlows(prev, now, full); for (const k in CF_SEEN) delete CF_SEEN[k];
+  for (const [uid, c] of cards) {
+    const o = prev.cards.get(uid); if (!o) continue; aeGroup('c' + uid);
+    if (full && c.ex !== o.ex) { const e = document.querySelector(`[data-a="field"][data-v$=":${uid}"]`); if (e && e.animate) e.animate([{ transform: `rotate(${o.ex}deg)` }, { transform: `rotate(${c.ex}deg)` }], { duration: 280 * spdF(), delay: aeSlot(280 * spdF()), fill: 'backwards', easing: 'ease-out' }); }   // one Refresh = one level (180 -> 90 -> 0)
+    if (c.lv != null && o.lv != null && c.lv > o.lv) aeFx('ae-a-lv', c.r, '', 600);
+    if (c.bp != null && o.bp != null && c.bp !== o.bp) aeFx('ae-a-bp' + (c.bp < o.bp ? ' down' : ''), c.r, `${c.bp > o.bp ? '+' : '−'}${Math.abs(c.bp - o.bp)}`, 650);
   }
   if (full) animAlive(prev, now);                  // 2026-11-08 (b): summon drop-in, level-up pulse, attack dash, Life shake (13y-alive.js)
   if (full) for (const uid of now.hand) if (!prev.hand.has(uid)) { const e = document.querySelector(`.hand-area [data-a="hand"][data-v="${uid}"]`); if (e) e.classList.add('ae-a-draw'); }

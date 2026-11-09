@@ -764,3 +764,8 @@ html.layout-mobile .ae-reveal.with-dlg .rv-card{width:clamp(52px,calc(92vw / var
 #view-playmat .fc-main{position:relative}
 html.layout-mobile #view-playmat .side-tog{min-height:32px}
 html.layout-mobile #view-playmat .side-tog::after{content:"";position:absolute;inset:-6px -2px}
+
+/* 2026-11-09 owner: Home tile icons are line drawings sized to the diamond's inner square (they were cut by the diamond) */
+#home-tiles .tile2>.ic svg.tic,html:not(.layout-pc) #view-lobby #home-tiles .tile2>.ic svg.tic{width:58%;height:58%;margin:0;fill:none;stroke:currentColor;overflow:visible}
+.fx-list .fxrow.off{opacity:.55}.fx-list .fxrow.off .fxtag{border-style:dashed}   /* 2026-11-09: a continuous effect whose condition does not hold now */
+html.layout-mobile #view-playmat .st-marks{right:auto;left:-5px;align-items:flex-start}   /* 2026-11-09: on the phone the badges overlap the card edge, so a card at the start of a row never has them cut off */
