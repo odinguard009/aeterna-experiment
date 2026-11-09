@@ -146,7 +146,7 @@ modalKind, modalBtns, MAG_D, SWORD_D, IC_D, icoSVG, IC_RE, iconize, paintModal, 
 ## apps/web/src/11-human.js (331 lines, ~8.4k tokens) — HUMAN ACTIONS: the dialogs of the human seat. Board actions are intent records (v0.84.0, F3 = M3 rest):
 humanCan, legalityHTML, FX_KW_START, FX_LINE_STOP, TPL_NAMES, descText, glossText, FX_TERM_RE, familyRowHTML, FX_JUNK, FX_HEAD, fxLevelRuns, effectLines, FX_CORE_RE, fxCoreIcon, fxMark, fxTerms, fxMark0, slashBreak, effectTextHTML, cardDetailHTML, residualHTML, ART_HEX, ART_CACHE, artMix, cardArtSVG, cardFacePlaceholder, cardFaceHTML, cardStripHTML, mullCardHTML, openZoom, handButtons, HAND_INTENTS, runHandAction, humanCast, humanAttack, onNext, REB_SIDES, rebirthSideOf, showCardDetail, openHandModal, openFieldModal
 
-## apps/web/src/12-zones.js (135 lines, ~3k tokens) — ZONES, LOG, RULES COVERAGE
+## apps/web/src/12-zones.js (136 lines, ~3.1k tokens) — ZONES, LOG, RULES COVERAGE
 openZoneModal, fieldFxRows, fxCondText, openFieldFx, openLogModal, showRules
 
 ## apps/web/src/13-render.js (421 lines, ~10.5k tokens) — RENDERING

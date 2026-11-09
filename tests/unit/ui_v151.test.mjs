@@ -22,7 +22,7 @@ test('V151-2 core moves with no engine cue still fly as gems (board diff), cued 
     f.cores = 2; P.spirits.push(f); P.reserve.n = 6; BS.render(); await new Promise(r => setTimeout(r, 300));
     let k = 0; new MutationObserver(m => m.forEach(x => x.addedNodes.forEach(e => { if (e.classList && e.classList.contains('ae-a-fly')) k++; }))).observe(document.getElementById('ae-fx'), { childList: true });
     P.reserve.n -= 2; f.cores += 2; P.trashCores.n += 1; f.cores -= 1; P.life -= 1; P.reserve.n += 1;   // net: reserve -1, life -1, trash +1, spirit +1
-    BS.render(); await new Promise(r => setTimeout(r, 100)); return k;
+    BS.render(); await new Promise(r => setTimeout(r, 2500)); return k;      // 2026-11-09: the cores travel after the Life break (one group after the other)
   });
   assert.equal(n, 2);
 });

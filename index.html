@@ -3484,7 +3484,7 @@ function bindHost(h) {
    type: 'Spirit' | 'Nexus' | 'Magic'      symbol: card color     symbols: number of symbols
    reduction: {color: n}         levels: [{cores, bp}]  (Nexus levels have no bp)
    --------------------------------------------------------------------- */
-const VERSION = '0.223.0';
+const VERSION = '0.224.0';
 const CARDS = {};
 function defCard(o) {
   CARDS[o.id] = Object.assign({ type: 'Spirit', reduction: {}, symbols: 1, families: [], keywords: [], implemented: true, desc: 'Vanilla test card (no effect).', block: 'A' }, o);
@@ -13613,6 +13613,7 @@ function fieldFxRows() {
         if (!granted && e.trigger !== 'STATIC') continue;
         if (e.lv && !e.lv.includes(L)) continue;
         let t = ''; try { t = e.actions ? fxDescribe(e) : ''; } catch (x) { t = ''; }
+        if (!t && e.flag === 'EXTRA_SYMBOL') t = `+${e.n || 1} ${e.color ? e.color[0].toUpperCase() + e.color.slice(1) + ' ' : ''}symbol`;
         if (!t) t = String(e.flag || e.trigger || '').toLowerCase().replace(/_/g, ' ') + (e.n != null ? ' ' + e.n : '');
         /* 2026-11-09 owner: a continuous effect with a condition ("If your Life is at two or less ...") was listed as "Always on"; it now
            says whether the condition holds right now (the same fxIf the rules use) and names the condition */
@@ -13650,7 +13651,7 @@ function openFieldFx() {
   if (!G) return;
   const rows = fieldFxRows();
   const lab = { continuous: 'Always on', on: 'Active now', off: 'Not active now', granted: 'Given by another card', BP: 'This turn' };
-  const grp = k => { const rs = rows.filter(r => r.key === k); return rs.length ? `<div class="fxgrp ${k === 'opponent' ? 'cpu' : 'you'}"><h4>${k === 'opponent' ? 'CPU Field' : 'Your Field'}</h4>${rs.map(r => `<div class="fxrow${r.tag === 'off' ? ' off' : ''}"><div class="fxhd"><b>${esc(r.name)}</b><span class="fxtag">${lab[r.tag] || r.tag}</span></div><div class="fxtx">${esc(r.t)}</div></div>`).join('')}</div>` : ''; };
+  const grp = k => { const rs = rows.filter(r => r.key === k); return rs.length ? `<div class="fxgrp ${k === 'opponent' ? 'cpu' : 'you'}"><h4>${k === 'opponent' ? 'CPU Field' : 'Your Field'}</h4>${rs.map(r => `<div class="fxrow ${r.tag === 'off' ? 'off' : ''}"><div class="fxhd"><b>${esc(r.name)}</b><span class="fxtag">${lab[r.tag] || r.tag}</span></div><div class="fxtx">${esc(r.t)}</div></div>`).join('')}</div>` : ''; };
   const html = rows.length ? `<div class="fx-list">${grp('player')}${grp('opponent')}</div>` : 'No continuous effect is in force on the Field right now.';
   uiInfo('Active Effects', html);
 }

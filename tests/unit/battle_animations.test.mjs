@@ -27,6 +27,8 @@ const board = page => page.evaluate(() => {
   BS.render(); return 1;
 });
 const count = (page, sel) => page.evaluate(s => document.querySelectorAll(s).length, sel);
+// a cue may wait for an earlier group of the same update (other cards slide first): wait up to 3 s for it to appear
+const waitCount = (page, sel) => page.waitForFunction(s => document.querySelectorAll(s).length > 0, sel, { timeout: 3000 }).then(() => count(page, sel), () => 0);
 
 test('U92-1 Settings has Animations Full / Reduced / Off; automation defaults to Off; the choice is saved', async () => {
   const { page, errors } = await open('pc');
@@ -45,18 +47,18 @@ for (const screen of ['pc', 'phone']) {
     await board(page);
     await page.evaluate(() => { BS.SETTINGS.anim = 'full'; BS.fxCueReset(); BS.render(); return 1; });
     await page.evaluate(() => { BS.aeQueueReset(); const G = BS.G, f = BS.mkInst(window.__id); f.cores = 1; G.p.player.spirits.push(f); window.__f = f; BS.render(); return 1; });
-    assert.equal(await count(page, '#ae-fx .ae-a-sum'), 1, 'summon flash');
+    assert.equal(await waitCount(page, '#ae-fx .ae-a-sum'), 1, 'summon flash');
     await page.evaluate(() => { BS.aeQueueReset(); window.__f.bpMod += 3000; BS.render(); return 1; });
     assert.match(await page.evaluate(() => (document.querySelector('#ae-fx .ae-a-bp') || {}).textContent || ''), /^\+3000$/, 'BP pop');
     await page.evaluate(() => { BS.aeQueueReset(); const f = window.__f, c = BS.CARDS[f.id]; f.cores = c.levels[c.levels.length - 1].cores; BS.render(); return 1; });
-    assert.equal(await count(page, '#ae-fx .ae-a-lv'), 1, 'level-up glow');
+    assert.equal(await waitCount(page, '#ae-fx .ae-a-lv'), 1, 'level-up glow');
     await page.evaluate(() => { BS.aeQueueReset(); const G = BS.G; G.attacker = G.p.opponent.spirits[0]; BS.render(); return 1; });
     const beam = await page.evaluate(() => { const b = document.querySelector('#ae-fx .ae-a-beam'); return b && { w: parseFloat(b.style.width), cpu: b.classList.contains('cpu') }; });
     assert.ok(beam && beam.w > 40 && beam.cpu, JSON.stringify(beam));
     await page.evaluate(() => { BS.aeQueueReset(); const G = BS.G; G.attacker = null; G.p.player.life -= 2; BS.render(); return 1; });
-    assert.ok(await count(page, '#ae-fx .ae-a-shard') >= 5, 'Life shatter');
+    assert.ok(await waitCount(page, '#ae-fx .ae-a-shard') >= 5, 'Life shatter');
     await page.evaluate(() => { BS.aeQueueReset(); const G = BS.G; G.p.player.spirits = G.p.player.spirits.filter(x => x !== window.__f); G.p.player.hand.push(BS.mkInst(window.__id)); BS.render(); return 1; });
-    assert.equal(await count(page, '#ae-fx .ae-a-die'), 1, 'destroy fade');
+    assert.equal(await waitCount(page, '#ae-fx .ae-a-die'), 1, 'destroy fade');
     assert.equal(await count(page, '.hand-area .tcg-card.ae-a-draw'), 1, 'draw slide');
     const r = await page.evaluate(() => { const l = getComputedStyle(document.getElementById('ae-fx')); return { pe: l.pointerEvents, kids: [...document.querySelectorAll('#ae-fx [class^="ae-a-"]')].every(e => getComputedStyle(e).pointerEvents === 'none' || l.pointerEvents === 'none') }; });
     assert.deepEqual(r, { pe: 'none', kids: true });

@@ -4,6 +4,17 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.224.0
+- Lane: U/I (owner review of v0.223.0, 5 items, 2026-11-09)
+- **Owner review: Home tile icons, your sleeve on the PC board, sleeve colour over the whole card back, conditional effects shown honestly, animations in the order things happen**
+- Home tiles (phone and PC): the icons were filled silhouettes larger than the inner square of the diamond, so the diamond cut them; they are now line drawings (sword, two cards, open book, question mark) sized to sit inside it.
+- Sleeve: your deck pile (and the deck builder preview, a set Burst) showed no sleeve on the PC while the CPU's did: the rule that hides the old pattern was written for a list of selectors as one string, so it hid your sleeve itself. Each selector now gets its own rule.
+- Sleeve colour: the default card back is multiplied with a deeper shade of the chosen colour, so with Crimson its white parts turn red (deck builder preview, My decks, the board); Silver keeps the picture as it is.
+- Active Effects: a continuous effect with a condition (The Floating Crag Link: "Your Main Step, if your Life is two or less, an extra Red symbol") was listed as "Always on". It now says "Active now" or "Not active now" with the condition, read with the same check the rules use. The rules were already right on every layout: the extra symbol counts and its +1 badge shows only while the condition holds (a source check found the condition read for every continuous effect kind that carries one). On the phone the status badges overlap the card edge so the first card of a row never has them cut off.
+- Animations: one board update now plays in this order: attack, the other cards making room, new cards, destructions, the remaining cards sliding to their new places (they used to jump), the Life break, then the cores travelling, then exhaust / level / BP. Core moves the engine reports wait for that update (they used to fly before the Life broke), and a gem appears only when its turn comes (it used to sit visible at its start).
+- Tests: `tests/unit/owner_review_1108b.test.mjs` RC-01..03; RB-09, CF02, U92-2 and V151-2 wait for the queued cue; FX-1 keeps the `fxrow` class form.
+- Revert: `git revert` the commits of this release.
+
 ## v0.223.0
 - Lane: U/I (owner review of v0.222.0, 9 items, 2026-11-09)
 - **Owner review: official card back as default sleeve, one animation at a time, slower speeds, core icons in both formats, Standard side areas on request**
