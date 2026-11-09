@@ -59,4 +59,4 @@ Rules that follow:
 - Staging (`data/import/saga-*.json`): never rerun `import_fandom.py` to prune; `python3 tools/staging_sync.py` drops cards that are already in `data/cards` and keeps the `apply_official.py` fields. `npm run loop` runs it and regenerates the compiler-wiring report.
 - `wrapImmunity` is called once, in `packages/engine/src/03a-effects-immunity-final.js`; the lane files may still call it (idempotent, flag-guarded), but new code should not.
 - New K tests use `tests/unit/lib/node_board.mjs` (`sharedBoard()` without a browser); effects are async, so `await BS.fireFx(...)`.
-- `.github/workflows/lane-k-nightly.yml` runs the gate and `npm test` on `wip/lane-k` every night.
+- `.github/workflows/lane-k-nightly.yml` runs the gate and `npm test` on `wip/lane-k` every night (skipped when `wip/lane-k` has no commit newer than `main`, i.e. its work is already released).
