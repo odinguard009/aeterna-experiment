@@ -22,7 +22,7 @@ const visEl = sel => [...document.querySelectorAll(sel)].find(e => e.getBounding
    attack beam ...); a group starts only when the previous group has ended, and the cues inside one group play together.
    aeGroup(key) picks the group for the cues that follow in this tick; AE_END is when the last queued group ends; the engine
    waits for it after each pause (io.hold('anim'), 13e-host.js), so the game never runs ahead of its animations. */
-let AE_END = 0, AE_GRP = null, AE_TICK = null;
+let AE_END = 0, AE_GRP = null, AE_TICK = null, AE_SEQ = 0;
 function aeGroup(key) {
   if (!AE_TICK) { AE_TICK = new Map(); Promise.resolve().then(() => { AE_TICK = null; AE_GRP = null; }); }
   if (!AE_TICK.has(key)) AE_TICK.set(key, Math.max(performance.now(), AE_END));
@@ -30,10 +30,12 @@ function aeGroup(key) {
 }
 /** delay (ms from now) of the current group, and book its cue until `end` ms after that start */
 function aeSlot(dur) {
-  if (!AE_GRP || !AE_TICK || !AE_TICK.has(AE_GRP)) aeGroup('g' + Math.random());
+  if (!AE_GRP || !AE_TICK || !AE_TICK.has(AE_GRP)) aeGroup('g' + (++AE_SEQ));
   const start = AE_TICK.get(AE_GRP); AE_END = Math.max(AE_END, start + dur);
   return Math.max(0, start - performance.now());
 }
+/** tests: drop the queue so the next cue starts at once (each test step checks its own cue) */
+function aeQueueReset() { AE_END = 0; AE_GRP = null; AE_TICK = null; }
 function animIdle() {                               // a promise that resolves when the queued cues have played (null: nothing queued)
   const left = AE_END - performance.now();
   return left > 20 && !SIM && animMode() !== 'off' && !navigator.webdriver ? new Promise(r => setTimeout(r, left)) : null;
@@ -68,7 +70,7 @@ function flyGem(a, b, side, soul, nth) {            // a, b: rects; one core gem
   L.appendChild(d);
   const f = spdF(), dx = b.x + b.w / 2 - a.x - a.w / 2, dy = b.y + b.h / 2 - a.y - a.h / 2, q = aeSlot((480 + (nth || 0) * 110 + 350) * f);
   const run = d.animate([{ transform: 'translate(0,0) scale(1.35)', opacity: 1 }, { transform: `translate(${dx}px,${dy}px) scale(.9)`, opacity: .95 }], { duration: 480 * f, delay: q + (nth || 0) * 110 * f, fill: 'backwards', easing: 'cubic-bezier(.3,.1,.2,1)' });
-  const land = () => { d.remove(); const g = 'land' + Math.random(); aeGroup(g); AE_TICK.set(g, performance.now()); aeFx('ae-a-land' + (side === 'opponent' ? ' cpu' : ''), { x: b.x, y: b.y, w: b.w, h: b.h }, '', 350); };
+  const land = () => { d.remove(); const g = 'land' + (++AE_SEQ); aeGroup(g); AE_TICK.set(g, performance.now()); aeFx('ae-a-land' + (side === 'opponent' ? ' cpu' : ''), { x: b.x, y: b.y, w: b.w, h: b.h }, '', 350); };
   run.onfinish = land; setTimeout(() => d.remove(), q + 900 * f + (nth || 0) * 110 * f);
 }
 const coreEnd = (x, side) => ['reserve', 'void', 'trash', 'life', 'count'].includes(x) ? rectOf(visEl(`[data-a="zone"][data-v="${side}:${x}"]`)) : rectOf(document.querySelector(`[data-a="field"][data-v$=":${x}"]`));

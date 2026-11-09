@@ -9,7 +9,7 @@ after(async () => { if (ctx) await ctx.close(); await closeBrowser(); });
 const board = mode => page.evaluate(m => {
   const G = BS.testSetup(), id = Object.keys(BS.CARDS).find(i => BS.CARDS[i].type === 'Spirit' && BS.isSpiritForm(BS.CARDS[i]));
   const a = BS.mkInst(id), b = BS.mkInst(id); a.cores = 3; b.cores = 1; G.p.player.spirits = [a, b]; G.p.player.reserve.n = 4;
-  window.__a = a; window.__b = b; window.__ev = []; BS.SETTINGS.anim = m;
+  window.__a = a; window.__b = b; window.__ev = []; BS.SETTINGS.anim = m; BS.aeQueueReset();   // cues queue one group at a time (2026-11-09): start each case with an empty queue
   const prev = BS.io.host; BS.bindHost({ ...prev, view: ev => { if (ev.type === 'core' || ev.type === 'burst') window.__ev.push(ev); prev.view(ev); } });
   BS.render(); return 1;
 }, mode);
@@ -37,7 +37,7 @@ test('CF03 a flipped Burst sends a burst record and Full shows the flip', async 
   await board('full');
   const r = await page.evaluate(async () => {
     const P = BS.G.p.player, O = BS.G.p.opponent, id = Object.keys(BS.CARDS).find(i => BS.CARDS[i].burst && BS.CARDS[i].implemented);
-    O.burst = BS.mkInst(id); BS.render();
+    O.burst = BS.mkInst(id); BS.render(); BS.aeQueueReset();
     BS.io.view({ type: 'burst', side: 'opponent', id });
     return document.querySelectorAll('#ae-fx .ae-a-flip').length;
   });

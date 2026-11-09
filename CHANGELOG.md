@@ -4,6 +4,21 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.223.0
+- Lane: U/I (owner review of v0.222.0, 9 items, 2026-11-09)
+- **Owner review: official card back as default sleeve, one animation at a time, slower speeds, core icons in both formats, Standard side areas on request**
+- Sleeve: the official card back is embedded in the game file (one 240x350 WebP, defined once as the CSS variable `--card-back`) and is the default sleeve and the CPU's back; the sleeve colour tints still apply. The brand-name check stays off (owner order 2026-11-08).
+- Speed: the engine pause (`wait`) now also waits for the running animation group (`io.hold('anim')`), so Slow really is slow; speed factors Slow 2.4, Normal 1.25, Fast 0.55. Cause of the old behaviour: the engine only waited its own short pause while animations ran on top of each other.
+- Animations: one group at a time (summon, core moves, exhaust, attack, idle effects queue in `13g-anim.js`); the next starts when the previous ends; tap still skips.
+- Core icons: the core gems in card text work in both formats (they were lost when the term highlighter ran over them), and a pictured card on the field shows its core count pill in Standard as in Eternal; effect text is left aligned.
+- Standard battle: the Burst / Mirage and Soul State areas are hidden while both are empty and come back with the Show button at the field edge (or by themselves once a card sits there); Eternal is unchanged.
+- Starting hand: no "Easy" tag any more (it marked cards with cost 3 or less, payable on turn 1-2).
+- Phone Home: tile icons centred and sized, Background Picture button centred with space around it.
+- The step hint stays silent while a field pick or a dialog is open (it said "tap a card in your hand" during a target pick).
+- Checks: 40 CPU-vs-CPU fuzz matches healthy; 10 played matches through the screen (phone and PC, Standard and Eternal) with no page errors, no invariant breaks and no stuck states; full quick test set.
+- Tests: `tests/unit/owner_review_1108b.test.mjs` RB-11, RB-12; animation tests drop the queue per step (`BS.aeQueueReset()`, also run by `fxCueReset`); Z02 / Z04 now expect left-aligned effect text (justified lines left wide gaps on the phone); the animation queue no longer calls `Math.random` (OB-04). Budgets raised on purpose for the embedded card back: B01 1810 -> 1850 KB, B02 480 -> 505 KB, B06 allows that one WebP data URI.
+- Revert: `git revert` the commits of this release.
+
 ## v0.222.0
 - Lane: U/I (owner review (b) of v0.221.0, 12 items, 2026-11-08; prompt `docs/ai/owner-review-2026-11-08b.md`)
 - **Owner review (b): card text icons, effect order sheet and confirms, card option buttons, status markers, Brave stack, glow, reveal view, result screen, phone Home, livelier battle**

@@ -1,3 +1,4 @@
+// (2026-11-09: cues queue one group at a time; each step below drops the queue with BS.aeQueueReset() so it checks its own cue at once)
 // v0.92.0 U5b light battle animations (roadmap item U, owner 2026-10-21): attack beam, Life shatter, summon flash, destroy fade,
 // BP pop, level-up glow, draw slide. Overlay layer #ae-fx only (transform / opacity), never blocks a tap or the engine;
 // Settings "Animations: Full / Reduced / Off" (Off by default under automation and never in sims), reduced motion = Reduced.
@@ -43,23 +44,23 @@ for (const screen of ['pc', 'phone']) {
     const { page, errors } = await open(screen);
     await board(page);
     await page.evaluate(() => { BS.SETTINGS.anim = 'full'; BS.fxCueReset(); BS.render(); return 1; });
-    await page.evaluate(() => { const G = BS.G, f = BS.mkInst(window.__id); f.cores = 1; G.p.player.spirits.push(f); window.__f = f; BS.render(); return 1; });
+    await page.evaluate(() => { BS.aeQueueReset(); const G = BS.G, f = BS.mkInst(window.__id); f.cores = 1; G.p.player.spirits.push(f); window.__f = f; BS.render(); return 1; });
     assert.equal(await count(page, '#ae-fx .ae-a-sum'), 1, 'summon flash');
-    await page.evaluate(() => { window.__f.bpMod += 3000; BS.render(); return 1; });
+    await page.evaluate(() => { BS.aeQueueReset(); window.__f.bpMod += 3000; BS.render(); return 1; });
     assert.match(await page.evaluate(() => (document.querySelector('#ae-fx .ae-a-bp') || {}).textContent || ''), /^\+3000$/, 'BP pop');
-    await page.evaluate(() => { const f = window.__f, c = BS.CARDS[f.id]; f.cores = c.levels[c.levels.length - 1].cores; BS.render(); return 1; });
+    await page.evaluate(() => { BS.aeQueueReset(); const f = window.__f, c = BS.CARDS[f.id]; f.cores = c.levels[c.levels.length - 1].cores; BS.render(); return 1; });
     assert.equal(await count(page, '#ae-fx .ae-a-lv'), 1, 'level-up glow');
-    await page.evaluate(() => { const G = BS.G; G.attacker = G.p.opponent.spirits[0]; BS.render(); return 1; });
+    await page.evaluate(() => { BS.aeQueueReset(); const G = BS.G; G.attacker = G.p.opponent.spirits[0]; BS.render(); return 1; });
     const beam = await page.evaluate(() => { const b = document.querySelector('#ae-fx .ae-a-beam'); return b && { w: parseFloat(b.style.width), cpu: b.classList.contains('cpu') }; });
     assert.ok(beam && beam.w > 40 && beam.cpu, JSON.stringify(beam));
-    await page.evaluate(() => { const G = BS.G; G.attacker = null; G.p.player.life -= 2; BS.render(); return 1; });
+    await page.evaluate(() => { BS.aeQueueReset(); const G = BS.G; G.attacker = null; G.p.player.life -= 2; BS.render(); return 1; });
     assert.ok(await count(page, '#ae-fx .ae-a-shard') >= 5, 'Life shatter');
-    await page.evaluate(() => { const G = BS.G; G.p.player.spirits = G.p.player.spirits.filter(x => x !== window.__f); G.p.player.hand.push(BS.mkInst(window.__id)); BS.render(); return 1; });
+    await page.evaluate(() => { BS.aeQueueReset(); const G = BS.G; G.p.player.spirits = G.p.player.spirits.filter(x => x !== window.__f); G.p.player.hand.push(BS.mkInst(window.__id)); BS.render(); return 1; });
     assert.equal(await count(page, '#ae-fx .ae-a-die'), 1, 'destroy fade');
     assert.equal(await count(page, '.hand-area .tcg-card.ae-a-draw'), 1, 'draw slide');
     const r = await page.evaluate(() => { const l = getComputedStyle(document.getElementById('ae-fx')); return { pe: l.pointerEvents, kids: [...document.querySelectorAll('#ae-fx [class^="ae-a-"]')].every(e => getComputedStyle(e).pointerEvents === 'none' || l.pointerEvents === 'none') }; });
     assert.deepEqual(r, { pe: 'none', kids: true });
-    await page.waitForTimeout(1000);
+    await page.waitForFunction(() => !document.querySelector('#ae-fx [class*="ae-a-"]'), null, { timeout: 4000 }).catch(() => {});   // queued groups play one after the other
     assert.equal(await count(page, '#ae-fx [class*="ae-a-"]'), 0, 'every cue removes itself');
     await page.evaluate(() => { BS.SETTINGS.anim = 'off'; const G = BS.G; G.p.player.life -= 1; G.p.player.spirits.push(BS.mkInst(window.__id)); BS.render(); return 1; });
     assert.equal(await count(page, '#ae-fx [class*="ae-a-"]'), 0, 'Off');
@@ -73,7 +74,10 @@ test('U92-3 Reduced keeps fades only: no shards, a still beam', async () => {
     const { page, errors } = await open('pc', '', extra);
     await board(page);
     await page.evaluate(m => { BS.SETTINGS.anim = m; BS.fxCueReset(); BS.render(); const G = BS.G; G.p.player.life -= 1; G.attacker = G.p.opponent.spirits[0]; BS.render(); return 1; }, mode);
-    const r = await page.evaluate(() => ({ eff: BS.animMode(), shards: document.querySelectorAll('#ae-fx .ae-a-shard').length, hit: document.querySelectorAll('#ae-fx .ae-a-hit').length, still: !!document.querySelector('#ae-fx .ae-a-beam.still') }));
+    // the Life hit and the beam are two groups that play one after the other: watch the layer until both have shown
+    const r = await page.evaluate(() => new Promise(res => { const seen = { eff: BS.animMode(), shards: 0, hit: 0, still: false }, t0 = performance.now();
+      (function look() { seen.shards = Math.max(seen.shards, document.querySelectorAll('#ae-fx .ae-a-shard').length); seen.hit = Math.max(seen.hit, document.querySelectorAll('#ae-fx .ae-a-hit').length);
+        seen.still = seen.still || !!document.querySelector('#ae-fx .ae-a-beam.still'); if ((seen.hit && seen.still) || performance.now() - t0 > 5000) res(seen); else requestAnimationFrame(look); })(); }));
     assert.deepEqual(r, { eff: 'reduced', shards: 0, hit: 1, still: true }, mode);
     assert.deepEqual(errors, []);
   }

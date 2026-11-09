@@ -298,7 +298,7 @@ function render() { renderBoard(); updateLogDrawer(); fxCues(); animCues(); fitG
    Ribbons (turn, Main / Attack step, your Flash Timing) and the match-start banner with the motto run about 1.2 s, one at a time;
    the block strip stays while the block pick is open. Sims (?sim=1) draw nothing; reduced motion keeps them static (CSS). U5b adds the animations. */
 let CUE = { g: null, turn: 0, step: -1, act: '' };
-function fxCueReset() { CUE = { g: null, turn: 0, step: -1, act: '' }; }
+function fxCueReset() { CUE = { g: null, turn: 0, step: -1, act: '' }; aeQueueReset(); }
 function aeRibbon(text, opt) {
   const L = $('ae-fx'); if (!L) return;
   L.querySelectorAll('.ae-rib').forEach(r => r.remove()); clearTimeout(aeRibbon.t);
