@@ -13862,7 +13862,7 @@ function applyLook() {
 }
 /* v0.137.0 Learning hints (play setup switch, mockup "Shows what you can do now"): one line under the log while it is your Main or Attack Step */
 function hintText() {
-  if (!G || G.over || SETTINGS.hints === false || !humanCan()) return '';
+  if (!G || G.over || SETTINGS.hints === false || !humanCan() || PICK || (typeof MODAL !== 'undefined' && MODAL)) return '';   // a pick bar / dialog gives its own instruction
   if (isMainStep()) return 'Main Step: tap a card in your hand to summon or cast it, then press NEXT to attack.';
   return G.step === 5 ? 'Attack Step: tap a ready Spirit to attack, or press NEXT to end your turn.' : '';
 }

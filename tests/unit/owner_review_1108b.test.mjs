@@ -201,3 +201,16 @@ test('RB-11 Standard hides Burst / Soul State until asked (Eternal keeps them); 
   assert.deepEqual(r, { std: 0, shown: 4, et: 4, tog: false, core: true, raw: false, back: true, easy: false });
   assert.deepEqual(errors, []); await ctx.close();
 });
+
+test('RB-12 the step hint stays silent while a field pick is open (the pick bar gives the instruction)', async () => {
+  const { ctx, page, errors } = await open(390, 844, true);
+  const r = await page.evaluate(async () => {
+    BS.testSetup(); const G = BS.G; G.active = 'player'; G.step = 4; BS.render();
+    const before = hintText() !== '';
+    const pr = webPick({ uids: [], text: 'Choose a target', buttons: [{ label: 'Cancel', value: null, cls: 'cancel' }] });
+    const during = hintText(); clearPick(); await pr;
+    return { before, during };
+  });
+  assert.deepEqual(r, { before: true, during: '' });
+  assert.deepEqual(errors, []); await ctx.close();
+});
