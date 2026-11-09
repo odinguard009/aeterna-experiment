@@ -4,6 +4,15 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.225.0
+- Lane: U/I (owner task 2026-11-09: Core / Soul Core and payment mode, CPU upgrade)
+- Payment setting **Manual / Automatic**. **Manual is the default for new players** (existing saved settings are kept): every payment of the human opens a dialog, step 1 picks the cores to pay, step 2 places cores on a newly summoned Spirit (the Soul Core can pay or be placed). The engine validates the plan and falls back to the automatic plan; Automatic quick-fills; the CPU always pays automatically. Replays record `payMode`.
+- Soul Core gem: it shows on its own card again. Cause: the render counted plain gems as `cores - (soul ? 1 : 0)`, but `inst.cores` already excludes the Soul Core, so one gem too few was drawn. Core and Soul Core also look first in Deck look and apply to both sides and the flying gems; Soul glow option.
+- CPU: new `09b-cpu-smart.js` used by Normal and Hard (Easy and every recorded game without the `smart` flag keep the old CPU, so old replays are unchanged): guard need from the opponent's unblocked symbols, attack only with a positive expected outcome, no chump block of a non-lethal hit, Flash-cost cores kept when leveling up, Burst never wastes a payable Spirit, smarter mulligan. Audit of 18 real bad decisions: `docs/reports/cpu-audit-2026-11.md`.
+- Measured (200 matches per format, smart vs old CPU, both seats): Standard 54.0 %, Eternal 58.5 % wins; the 60 % target is **not reached**. 0 errors, no timeouts, think time 1.8 ms average, 108 ms maximum. Report: `docs/reports/cpu-smart-bench.md`. Not done: separate Hard lookahead (Hard = Normal for now), Flash/Burst timing and effect-target areas beyond the Burst pick.
+- Tests: `cpu_smart_1` (9, incl. hidden information), B01 budget 1850 -> 1860 KB on purpose; `playHeadless` takes `smart` (default false so existing sim hashes stay).
+- Revert: `git revert` the commits of this release.
+
 ## v0.224.1
 - Lane: U/I (owner review comments on v0.224.0, 2026-11-09)
 - Home tiles: the icon glyphs are drawn smaller inside their own box (within 6..18 of 24), so the diamond never cuts them at any size; the diamond grows with the tile (phone 34 px, PC 42-52 px) and sits further from the slanted left edge on the phone (20 px instead of 9 px).
