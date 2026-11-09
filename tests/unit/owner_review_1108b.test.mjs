@@ -241,7 +241,7 @@ test('RC-02 PC and phone: your deck pile shows the sleeve like the CPU pile; a s
       BS.SLOTS()[BS.ACTIVE_SLOT].look = { sleeve: 'crimson', core: 'blue', soul: 'red' }; BS.switchView('view-deckbuilder'); document.querySelector('[data-a="db-tab"][data-v="look"]').click();
       const cf = document.querySelector('#db-look .cf.back'), cs = getComputedStyle(cf);
       BS.switchView('view-lobby'); BS.renderHome();
-      const ic = [...document.querySelectorAll('#home-tiles .tile2>.ic')].map(e => { const a = e.getBoundingClientRect(), s = e.querySelector('svg').getBoundingClientRect(); return s.width > 0 && s.width <= a.width * 0.6 && Math.abs((s.left + s.width / 2) - (a.left + a.width / 2)) < 2; });
+      const ic = [...document.querySelectorAll('#home-tiles .tile2>.ic')].map(e => { const a = e.getBoundingClientRect(), s = e.querySelector('svg').getBoundingClientRect(); const t = e.closest('.tile2').getBoundingClientRect(); return s.width > 0 && s.width <= a.width * 0.8 && Math.abs((s.left + s.width / 2) - (a.left + a.width / 2)) < 2 && a.left - t.left >= 18; });   // glyph drawn within 6..18 of 24: whole inside the diamond; clear of the slanted edge
       return { you: you > 0, cpu: cpu > 0, blend: cs.backgroundBlendMode.includes('multiply'), mul: cf.style.getPropertyValue('--slmul'), ic };
     });
     assert.deepEqual(r, { you: true, cpu: true, blend: true, mul: '#ff2e44', ic: [true, true, true, true] }, mob ? 'phone' : 'pc');

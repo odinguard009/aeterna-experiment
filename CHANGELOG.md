@@ -4,6 +4,12 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.224.1
+- Lane: U/I (owner review comments on v0.224.0, 2026-11-09)
+- Home tiles: the icon glyphs are drawn smaller inside their own box (within 6..18 of 24), so the diamond never cuts them at any size; the diamond grows with the tile (phone 34 px, PC 42-52 px) and sits further from the slanted left edge on the phone (20 px instead of 9 px).
+- Tests: RC-02 checks the glyph stays inside the diamond and the diamond keeps clear of the tile edge.
+- Revert: `git revert` the commit of this release.
+
 ## v0.224.0
 - Lane: U/I (owner review of v0.223.0, 5 items, 2026-11-09)
 - **Owner review: Home tile icons, your sleeve on the PC board, sleeve colour over the whole card back, conditional effects shown honestly, animations in the order things happen**
