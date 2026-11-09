@@ -186,6 +186,10 @@ async function webPayment(card, c, L) {
   const soulSrc = src.find(s => s.key === 'rsoul' || s.key.startsWith('fsoul:'));
   const sel = {}; src.forEach(s => { sel[s.key] = 0; });
   const total = () => src.reduce((a, s) => a + sel[s.key], 0);
+  const fillAuto = () => {      // the same plan the Automatic mode would use
+    src.forEach(s => { sel[s.key] = 0; }); const ap = c > 0 ? cpuPaymentPlan(p, c, L) : { reserve: 0, by: {} };
+    sel.reserve = ap.reserve || 0; if (ap.rsoul) sel.rsoul = 1; if (ap.fsoul) sel['fsoul:' + ap.fsoul] = 1; for (const [u, k] of Object.entries(ap.by)) sel[u] = k;
+  };
   const build = () => {
     const perCard = {}; src.forEach(s => { if (s.f) perCard[s.f.uid] = (perCard[s.f.uid] || 0) + sel[s.key]; });
     const warn = fieldList(p).filter(f => perCard[f.uid] > 0 && isSpiritForm(CARDS[f.id]) && totalCores(f) - perCard[f.uid] < minCores(CARDS[f.id]))
@@ -193,14 +197,16 @@ async function webPayment(card, c, L) {
     const rows = src.map((s, i) => `<div class="pay-row"><span class="l">${esc(s.label)} — ${s.max}</span><button class="pay-btn" data-mi="${2 * i}" aria-label="Fewer ${esc(s.label)}">−</button><b>${sel[s.key]}</b><button class="pay-btn" data-mi="${2 * i + 1}" aria-label="More ${esc(s.label)}">+</button></div>`).join('');
     const btns = [];
     src.forEach(s => { btns.push({ value: 'dec:' + s.key, hidden: true }); btns.push({ value: 'inc:' + s.key, hidden: true }); });
+    btns.push({ label: 'Auto', value: 'auto' });
     btns.push({ label: 'Pay', cls: 'primary', value: 'ok', dis: total() !== c });
     btns.push({ label: 'Cancel', cls: 'cancel', value: null });
-    return { html: `Choose ${c} core${c === 1 ? '' : 's'} to pay (selected ${total()}/${c}).${L ? ` The new card then takes ${L} more core${L === 1 ? '' : 's'} automatically.` : ''}${rows}${warn}`, buttons: btns };
+    return { html: `${c ? `Choose ${c} core${c === 1 ? '' : 's'} to pay (selected ${total()}/${c}).` : 'Nothing to pay.'}${L ? (isSpiritForm(card) ? ' Next you place the cores on the new card.' : '') : ''}${rows}${warn}`, buttons: btns };
   };
   const refresh = () => { Object.assign(MODAL.cfg, build()); if (PEEK) peekRefresh(); else paintModal(); };
   const cfg = Object.assign({ title: `Pay for ${card.name}`, peek: true,
     peekHTML: () => `Selected ${total()}/${c} · Tap a glowing card to take 1 of its cores (tap again at the limit to reset).<br>Reserve: ${sel.reserve || 0}/${p.reserve.n}`,
     peekButtons: () => (soulSrc ? [{ label: sel[soulSrc.key] ? '✨ Soul Core ✓' : '✨ Use Soul Core', cls: 'purple', dis: !sel[soulSrc.key] && total() >= c, act: () => { sel[soulSrc.key] = sel[soulSrc.key] ? 0 : 1; refresh(); } }] : []).concat([
+      { label: 'Auto', cls: 'blue', dis: false, act: () => { fillAuto(); refresh(); } },
       { label: 'Reserve −', cls: 'blue', dis: !(sel.reserve > 0), act: () => { sel.reserve--; refresh(); } },
       { label: 'Reserve +', cls: 'blue', dis: !(src[0] && src[0].key === 'reserve' && sel.reserve < src[0].max && total() < c), act: () => { sel.reserve++; refresh(); } },
       { label: `Pay (${total()}/${c})`, cls: 'primary', dis: total() !== c, act: () => closeModal('ok') }
@@ -214,6 +220,7 @@ async function webPayment(card, c, L) {
     },
     onPress: v => {
     if (typeof v !== 'string' || v === 'ok') return false;
+    if (v === 'auto') { fillAuto(); Object.assign(MODAL.cfg, build()); return true; }
     const i = v.indexOf(':'), op = v.slice(0, i), key = v.slice(i + 1), s = src.find(x => x.key === key); if (!s) return true;   // keys like 'fsoul:12' hold a colon (v0.91.0 fix)
     if (op === 'inc' && sel[key] < s.max && total() < c) sel[key]++;
     if (op === 'dec' && sel[key] > 0) sel[key]--;
@@ -229,6 +236,40 @@ async function webPayment(card, c, L) {
     else if (s.soul) plan.fsoul = s.f.uid;
     else if (s.f) plan.by[s.f.uid] = sel[s.key];
   });
+  if (G.payMode === 'manual' && L > 0 && isSpiritForm(card)) { const pl = await webPlace(card, plan, L); if (!pl) return null; plan.place = pl; }
   return plan;
+}
+/* Manual step 2: how many cores the new Spirit takes (at least its Lv1 cores) and from where; shows the level and BP per core count */
+async function webPlace(card, plan, L) {
+  const p = G.p.player, paid = plan.by || {};
+  const src = [{ key: 'reserve', label: 'Reserve', max: p.reserve.n - plan.reserve }]
+    .concat(fieldList(p).map(f => ({ key: String(f.uid), label: `${CARDS[f.id].name} (field)`, max: freeCores(f) - (paid[f.uid] | 0) })))
+    .concat(p.reserve.soul && !plan.rsoul ? [{ key: 'rsoul', label: '✨ Soul Core (Reserve)', max: 1 }] : [])
+    .concat(fieldList(p).filter(f => f.soul && plan.fsoul !== f.uid).map(f => ({ key: 'fsoul:' + f.uid, label: `✨ Soul Core on ${CARDS[f.id].name}`, max: 1 })))
+    .filter(x => x.max > 0);
+  const sel = {}; src.forEach(x => { sel[x.key] = 0; });
+  const total = () => src.reduce((a, x) => a + sel[x.key], 0), room = src.reduce((a, x) => a + x.max, 0);
+  const lvOf = n => { let i = -1; card.levels.forEach((l, k) => { if (n >= l.cores) i = k; }); return i; };
+  const fillAuto = () => { src.forEach(x => { sel[x.key] = 0; }); let n = L; for (const x of src.filter(x => !x.key.includes('soul')).concat(src.filter(x => x.key.includes('soul')))) { const k = Math.min(n, x.max); sel[x.key] = k; n -= k; } };
+  const build = () => {
+    const t = total(), lv = lvOf(t), l = card.levels[lv];
+    const rows = src.map((x, i) => `<div class="pay-row"><span class="l">${esc(x.label)} — ${x.max}</span><button class="pay-btn" data-mi="${2 * i}" aria-label="Fewer ${esc(x.label)}">−</button><b>${sel[x.key]}</b><button class="pay-btn" data-mi="${2 * i + 1}" aria-label="More ${esc(x.label)}">+</button></div>`).join('');
+    const btns = []; src.forEach(x => { btns.push({ value: 'dec:' + x.key, hidden: true }); btns.push({ value: 'inc:' + x.key, hidden: true }); });
+    btns.push({ label: 'Auto', value: 'auto' }, { label: 'Place', cls: 'primary', value: 'ok', dis: t < L }, { label: 'Cancel', cls: 'cancel', value: null });
+    return { html: `Place cores on <b>${esc(card.name)}</b>: ${t} (minimum ${L}, up to ${room}).<br>${l ? `<b>Lv${lv + 1}</b> · BP ${l.bp}` : '<span class="warn-note">Below Lv1: the Spirit would be depleted.</span>'}${rows}`, buttons: btns };
+  };
+  fillAuto();
+  const v = await modal(Object.assign({ title: `Place cores on ${card.name}`, onPress: v => {
+    if (typeof v !== 'string' || v === 'ok') return false;
+    if (v === 'auto') { fillAuto(); Object.assign(MODAL.cfg, build()); return true; }
+    const i = v.indexOf(':'), op = v.slice(0, i), key = v.slice(i + 1), x = src.find(y => y.key === key); if (!x) return true;
+    if (op === 'inc' && sel[key] < x.max) sel[key]++;
+    if (op === 'dec' && sel[key] > 0 && total() > 0) sel[key]--;
+    Object.assign(MODAL.cfg, build()); return true;
+  } }, build()));
+  if (v !== 'ok') return null;
+  const q = { reserve: sel.reserve || 0, by: {} };
+  src.forEach(x => { if (!(sel[x.key] > 0)) return; if (x.key === 'rsoul') q.rsoul = true; else if (x.key.startsWith('fsoul:')) q.fsoul = Number(x.key.slice(6)); else if (x.key !== 'reserve') q.by[x.key] = sel[x.key]; });
+  return q;
 }
 

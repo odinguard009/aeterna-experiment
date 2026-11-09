@@ -125,7 +125,7 @@ document.addEventListener('click', e => {
       refreshViews(); renderSetPage();
     });
   }
-  else if (a === 'set-reset') { SETTINGS.speed = 'normal'; SETTINGS.sound = false; delete SETTINGS.anim; delete SETTINGS.effPop; delete SETTINGS.payPick; delete SETTINGS.handSort; delete SETTINGS.textSize; delete SETTINGS.cbShapes; delete SETTINGS.hiContrast; applyTextSize(); applyAccess(); SETTINGS.cpuDeck = 'std03'; SETTINGS.cpuProfile = 'balanced'; delete SETTINGS.cpuRandom; delete SETTINGS.cpuLevel; delete SETTINGS.firstTurn; delete SETTINGS.hints; saveSettings(); renderSettings(); $('set-msg').textContent = 'Settings reset.'; }
+  else if (a === 'set-reset') { SETTINGS.speed = 'normal'; SETTINGS.sound = false; delete SETTINGS.anim; delete SETTINGS.effPop; delete SETTINGS.payPick; delete SETTINGS.payMode; delete SETTINGS.handSort; delete SETTINGS.textSize; delete SETTINGS.cbShapes; delete SETTINGS.hiContrast; applyTextSize(); applyAccess(); SETTINGS.cpuDeck = 'std03'; SETTINGS.cpuProfile = 'balanced'; delete SETTINGS.cpuRandom; delete SETTINGS.cpuLevel; delete SETTINGS.firstTurn; delete SETTINGS.hints; saveSettings(); renderSettings(); $('set-msg').textContent = 'Settings reset.'; }
   else if (a === 'go-lib') switchView('view-library');
   else if (a === 'set-sec') setSection(v);
   else if (a === 'set-mat-clear') matClear();
@@ -220,7 +220,7 @@ async function runReplay(rec, opts) {
     const same = !!(rec.final && final && rec.final.winner === final.winner && rec.final.turn === final.turn && rec.final.hash === final.hash && rec.final.log === final.log);
     return { ok, reason: reason || '', at: R.i, total: inputs.length, over: !!(G && G.over), final, same };
   };
-  startNewGame({ seed: rec.seed, deckA: rec.deckA, deckB: rec.deckB, noHistory: true, lvl: rec.lvl || 'normal', payPick: !!rec.payPick, first: rec.first || 'coin', prof: rec.prof || null });
+  startNewGame({ seed: rec.seed, deckA: rec.deckA, deckB: rec.deckB, noHistory: true, lvl: rec.lvl || 'normal', payPick: !!rec.payPick, payMode: rec.payMode || 'auto', first: rec.first || 'coin', prof: rec.prof || null });
   const t0 = Date.now(); let idle = Date.now();
   const desc = x => (x ? JSON.stringify(x).slice(0, 80) : 'nothing');
   while (Date.now() - t0 < (opts.timeoutMs || 180000)) {

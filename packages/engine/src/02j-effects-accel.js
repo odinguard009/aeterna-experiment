@@ -71,7 +71,7 @@ async function humanAccel(inst, idx, timing) {
   const p = G.p.player, x = { inst, idx, e: CARDS[inst.id].effects[idx] };
   if (!accelOK(p, inst, idx, timing)) return null;
   const c = accelCost(p, x.e); let plan = null;
-  if (c > 0 && reserveTotal(p) < c) { plan = await askPayment(CARDS[inst.id], c, 0); if (!plan) return null; }
+  if (wantPayChoice(p, c, 0)) { plan = await askPayment(CARDS[inst.id], c, 0); if (!plan) return null; }
   return { inst, idx, plan };
 }
 /* CPU: score an Accel effect for the current board (0 = not worth it) */

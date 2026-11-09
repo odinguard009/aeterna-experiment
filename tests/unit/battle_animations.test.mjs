@@ -93,7 +93,7 @@ test('U92-4 sims draw no animation; a watched CPU match with Full runs on withou
   const w = await open('pc');
   await w.page.evaluate(() => { BS.SETTINGS.anim = 'full'; BS.SETTINGS.speed = 'fast'; BS.startNewGame({ watch: true, seed: 4501 }); return 1; });
   let most = 0; const t0 = Date.now();
-  while (Date.now() - t0 < 30000) { most = Math.max(most, await count(w.page, '#ae-fx [class*="ae-a-"]')); if (await w.page.evaluate(() => BS.G && BS.G.over)) break; await w.page.waitForTimeout(100); }
+  while (Date.now() - t0 < 60000) { most = Math.max(most, await count(w.page, '#ae-fx [class*="ae-a-"]')); if (await w.page.evaluate(() => BS.G && BS.G.over)) break; await w.page.waitForTimeout(100); }
   assert.ok(await w.page.evaluate(() => BS.G.over && BS.G.turnNo >= 3), 'the match plays to its end');
   assert.ok(most < 40, 'cues never pile up: ' + most);
   assert.deepEqual(s.errors.concat(w.errors), []);

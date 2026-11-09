@@ -73,8 +73,13 @@ async function askLegacy(p, card, L) {
   if (v === 'no') p.legacyOff = card.id;
   return true;
 }
-/** Ask the player when the Reserve cannot cover the cost, or (setting `payPick`) whenever there is a choice of cores. */
-function wantPayChoice(p, c, L) { return c > 0 && !p.cpu && (reserveTotal(p) < c + (L || 0) || (!!G.payPick && (p.reserve.soul || fieldList(p).some(f => freeCores(f) > 0)))); }
+/** Ask the player when the Reserve cannot cover the cost, or (setting `payPick`) whenever there is a choice of cores.
+ *  2026-11-09 Payment: Manual (G.payMode, default for new players) asks for every payment of a human, also a free Spirit that still takes L cores. */
+function wantPayChoice(p, c, L) {
+  if (p.cpu) return false;
+  if (G.payMode === 'manual') return c > 0 || (L || 0) > 0;
+  return c > 0 && (reserveTotal(p) < c + (L || 0) || (!!G.payPick && (p.reserve.soul || fieldList(p).some(f => freeCores(f) > 0))));
+}
 /** A plan from the host must pay exactly `c` cores that exist; anything else (a bad replay or client) falls back to the automatic plan. */
 function validPayPlan(p, c, plan) {
   if (!plan || typeof plan !== 'object' || !plan.by) return false;
@@ -84,9 +89,21 @@ function validPayPlan(p, c, plan) {
   if (plan.fsoul && !fieldList(p).some(f => f.uid === plan.fsoul && f.soul)) return false;
   return n === c;
 }
+/** Manual placement (plan.place, same shape as a payment): the cores the new Spirit takes after the payment, at least L, from what is left. */
+function validPlace(p, plan, L) {
+  const q = plan && plan.place; if (!q || typeof q !== 'object' || !q.by) return false;
+  let n = (q.reserve | 0) + (q.rsoul ? 1 : 0) + (q.fsoul ? 1 : 0);
+  if ((q.reserve | 0) < 0 || (q.reserve | 0) > p.reserve.n - (plan.reserve | 0)) return false;
+  if (q.rsoul && (!p.reserve.soul || plan.rsoul)) return false;
+  for (const [u, k] of Object.entries(q.by)) { const f = fieldList(p).find(x => x.uid === Number(u)); if (!f || !(k > 0) || k > freeCores(f) - ((plan.by || {})[u] | 0)) return false; n += k; }
+  if (q.fsoul && (plan.fsoul === q.fsoul || !fieldList(p).some(f => f.uid === q.fsoul && f.soul))) return false;
+  return n >= (L || 0);
+}
 async function askPayment(card, c, L) {
-  const plan = await decide('player', { kind: 'payment', card: card.id, cost: c, L: L || 0 });
-  return plan && !validPayPlan(G.p.player, c, plan) ? cpuPaymentPlan(G.p.player, c, L || 0) : plan;
+  let plan = await decide('player', { kind: 'payment', card: card.id, cost: c, L: L || 0 });
+  if (plan && !validPayPlan(G.p.player, c, plan)) return cpuPaymentPlan(G.p.player, c, L || 0);
+  if (plan && plan.place && !validPlace(G.p.player, plan, L)) { plan = Object.assign({}, plan); delete plan.place; }
+  return plan;
 }
 const uniqById = L => { const seen = new Set(); return L.filter(x => (seen.has(x.id) ? false : (seen.add(x.id), true))); };
 /* target + payment for a human Magic cast; returns { inst, target, plan } or null when cancelled */

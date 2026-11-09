@@ -3,6 +3,7 @@
    --------------------------------------------------------------------- */
 /* ---- settings (saved in this browser) ---- */
 const SET_KEY = 'bse.settings.v1';
+const PAY_DEFAULT = 'manual';      // new players pay by hand; the test copy of the game (tests/unit/lib/game.mjs) switches this to 'auto'
 const SETTINGS = Object.assign({ speed: 'normal', sound: false, cpuDeck: 'std03' }, (() => { try { const o = JSON.parse(localStorage.getItem(SET_KEY)); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } })());
 const SPEEDS = { slow: 2.4, normal: 1.25, fast: 0.55, instant: 0.08 };   // 2026-11-09 owner: Slow was still too fast (1.8 / 1 / .45 before)   // v0.138.0: every pause (CPU thinking, steps) and every animation scales by this factor
 if (!SPEEDS[SETTINGS.speed]) SETTINGS.speed = 'normal';

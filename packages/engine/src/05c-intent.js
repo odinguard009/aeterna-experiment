@@ -92,7 +92,7 @@ async function intentMirage(p, inst) {
   const c = card.mirage.cost; let plan = null;
   const zone = () => p.hand.includes(inst) ? p.hand : card.mirageNexus && card.mirageNexus.soul && p.soulState.includes(inst) ? p.soulState : null;      // v433 Sat: set from Soul State
   if (!zone()) return false;
-  if (c > 0 && reserveTotal(p) < c) { plan = await askPayment(card, c, 0); if (!plan) return false; }
+  if (wantPayChoice(p, c, 0)) { plan = await askPayment(card, c, 0); if (!plan) return false; }
   if (!seatCan(p.key) || !isMainStep() || !zone() || p.mirageSetThisTurn) return false;
   removeFrom(zone(), inst); inst.inSoulState = false; payCost(p, c, plan); checkDepletion(p);
   setBurst(p, inst, true); boardView();
@@ -107,7 +107,7 @@ async function intentBraveSummon(p, inst) {
   const t = fieldList(p).find(s => s.uid === uid);
   if (!t || !seatCan(p.key) || !p.hand.includes(inst) || !braveFits(inst, t)) { boardView(); return false; }
   const c = effCost(p, card); let plan = null;
-  if (c > 0 && reserveTotal(p) < c) { plan = await askPayment(card, c, 0); if (!plan) { boardView(); return false; } }
+  if (wantPayChoice(p, c, 0)) { plan = await askPayment(card, c, 0); if (!plan) { boardView(); return false; } }
   if (!seatCan(p.key) || !p.hand.includes(inst) || !braveFits(inst, t)) return false;
   braveSummon(p, inst, t, plan); boardView(); await braveSummonedFx(p, inst);
   return true;

@@ -395,7 +395,7 @@ FX_ACTIONS.REVEAL_FLASH = {
         const u = await chooseCard(c, L, `✨ ${nm}`, `Use the Flash effect of a revealed card${a.free ? ' (no cost)' : ' (pay one cost)'}?`, true); if (!u) break;
         ch = await prepareHumanMagic(c.p, u, 'flash', true); if (!ch) break;
       }
-      if (a.pay1) { payCost(c.p, 1, !c.p.cpu && reserveTotal(c.p) < 1 ? await askPayment(CARDS[ch.inst.id], 1, 0) : null); }
+      if (a.pay1) { payCost(c.p, 1, wantPayChoice(c.p, 1, 0) ? await askPayment(CARDS[ch.inst.id], 1, 0) : null); }
       removeFrom(c.p.revealed, ch.inst); used++;
       await castMagic(c.p, ch); io.view({ type: 'board' });
     }

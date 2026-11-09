@@ -1,0 +1,59 @@
+// 2026-11-09 B3: the Manual payment dialog (two steps for a Spirit) in the real page, phone first then PC.
+import { test, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { getBrowser, closeBrowser, GAME_URL } from './lib/game.mjs';
+
+const SCREENS = {
+  phone: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
+  pc: { viewport: { width: 1366, height: 768 } },
+};
+const ctxs = [];
+after(async () => { for (const c of ctxs) await c.close(); await closeBrowser(); });
+
+for (const screen of ['phone', 'pc']) {
+  test(`PMU-1 ${screen}: Manual opens the pay dialog, then the place dialog; sizes fit; the engine uses the choice`, async () => {
+    const ctx = await (await getBrowser()).newContext(SCREENS[screen]); ctxs.push(ctx);
+    const page = await ctx.newPage(), errors = [];
+    page.on('pageerror', e => errors.push(e.message.slice(0, 200)));
+    await page.goto(GAME_URL); await page.waitForFunction(() => !!window.BS);
+    await page.evaluate(() => {
+      BS.testSetup(); const p = G.p.player; G.payMode = 'manual'; p.cpu = false;
+      const sp = Object.keys(CARDS).find(k => CARDS[k].type === 'Spirit' && CARDS[k].cost === 1 && CARDS[k].levels[0].cores === 1 && !CARDS[k].tribute && !CARDS[k].legacy);
+      window.__i = mkInst(sp); p.hand.push(window.__i); p.reserve.n = 5; p.reserve.soul = true; G.turnNo = 3;
+      window.__r = 'open'; intentSummon(p, window.__i).then(v => { window.__r = v; });
+    });
+    const dlg = async () => { await page.waitForTimeout(700); return page.evaluate(() => {
+      const box = document.querySelector('#action-modal .modal-box'), r = box.getBoundingClientRect();
+      return { title: document.getElementById('modal-card-title').textContent.trim(), fits: r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1, wide: document.documentElement.scrollWidth > innerWidth + 1,
+        small: [...document.querySelectorAll('#action-modal button')].filter(b => b.offsetParent && (b.getBoundingClientRect().width < 36 || b.getBoundingClientRect().height < 36)).length };
+    }); };
+    await page.waitForSelector('#action-modal .modal-box', { state: 'visible' });
+    await page.screenshot({ path: `build/shots/pay-${screen}-1.png` });
+    const a = await dlg(); assert.match(a.title, /^Pay for/); assert.equal(a.wide, false); assert.deepEqual(a.fits, true, JSON.stringify(a)); assert.equal(a.small, 0, 'finger-sized buttons ' + JSON.stringify(a));
+    await page.getByRole('button', { name: 'Auto' }).first().click();
+    await page.getByRole('button', { name: /^Pay/ }).click();
+    await page.waitForFunction(() => /Place cores/.test(document.getElementById('modal-card-title')?.textContent || ''));
+    await page.screenshot({ path: `build/shots/pay-${screen}-2.png` });
+    const b = await dlg(); assert.equal(b.wide, false); assert.deepEqual(b.fits, true, JSON.stringify(b));
+    await page.getByRole('button', { name: 'Place' }).click();
+    await page.waitForFunction(() => window.__r === true);
+    assert.equal(await page.evaluate(() => G.p.player.spirits.includes(window.__i)), true);
+    assert.deepEqual(errors, []);
+  });
+}
+
+test('PMU-2 the Settings select sets and saves the payment mode, also mid-match', async () => {
+  const ctx = await (await getBrowser()).newContext(SCREENS.phone); ctxs.push(ctx);
+  const page = await ctx.newPage();
+  await page.goto(GAME_URL); await page.waitForFunction(() => !!window.BS);
+  const r = await page.evaluate(() => {
+    BS.testSetup(); G.sim = false; G.over = false; G.payMode = 'manual'; const el = document.getElementById('set-paypick'); const opts = [...el.options].map(o => o.value);
+    el.value = 'auto'; el.dispatchEvent(new Event('change', { bubbles: true }));
+    const a = [SETTINGS.payMode, G.payMode, JSON.parse(localStorage.getItem(Object.keys(localStorage).find(k => /settings/i.test(k))) || '{}').payMode];
+    el.value = 'manual'; el.dispatchEvent(new Event('change', { bubbles: true }));
+    return { opts, a, b: [SETTINGS.payMode, G.payMode] };
+  });
+  assert.deepEqual(r.opts, ['manual', 'auto']);
+  assert.deepEqual(r.a, ['auto', 'auto', 'auto']);
+  assert.deepEqual(r.b, ['manual', 'manual']);
+});
