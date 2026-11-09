@@ -190,24 +190,19 @@ function deckLook(i) {
 const coreVars = (k, n) => CORE_LOOKS[n].map((c, j) => `--ae-${k}${j + 1}:${c}`).join(';');
 /* v0.95.0 U7 part 2: your own sleeve picture per deck slot (IndexedDB key '~sleeve:<slot>'), multiplied with the tint (Silver = as it is) */
 const SLEEVE_IMG = {};
-/* 2026-11-08 owner: a deck without its own sleeve picture uses the official card back (Fandom wiki file, online only). It is
-   loaded once in the background and used only after it really loaded, so offline the drawn sleeve stays as before. */
-const CARD_BACK_URL = 'https://battle-spirits.fandom.com/wiki/Special:FilePath/BS_back.jpg';
-let CARD_BACK_OK = false, CARD_BACK_TRY = false;
-function loadCardBack() {
-  if (CARD_BACK_TRY || typeof Image === 'undefined' || SIM || (typeof navigator !== 'undefined' && navigator.webdriver)) return;
-  CARD_BACK_TRY = true;
-  const im = new Image(); im.referrerPolicy = 'no-referrer';
-  im.onload = () => { CARD_BACK_OK = true; try { applyLook(); if ($('view-deckbuilder') && $('view-deckbuilder').classList.contains('active') && DB_TAB === 'look') renderDbLook(); } catch (_) { /* not ready yet */ } };
-  im.src = CARD_BACK_URL;
-}
+/* the default sleeve is the official card back (owner 2026-11-08 / 2026-11-09): embedded (00d-cardback.js), so it shows offline
+   and on every device; the colour pips still tint it (multiply), Silver = the plain back; an uploaded picture replaces it */
+const CARD_BACK_URL = CARD_BACK_DATA, CARD_BACK_OK = true;
+function loadCardBack() { /* embedded: nothing to load */ }
+if (typeof document !== 'undefined' && !document.getElementById('ae-cardback')) { const s = document.createElement('style'); s.id = 'ae-cardback'; s.textContent = `:root{--card-back:url("${CARD_BACK_DATA}")}`; document.head.appendChild(s); }
 const sleeveSrc = i => SLEEVE_IMG[i] || (CARD_BACK_OK ? CARD_BACK_URL : '');
-const sleeveImgCss = (sel, i, tint) => sleeveSrc(i) ? `${sel}{background:url("${sleeveSrc(i)}") center/cover${tint === 'silver' ? '' : `,${SLEEVE_TINTS[tint]}`};background-blend-mode:multiply}${sel}::before,${sel}::after{display:none}` : '';
+const cssUrl = u => (u === CARD_BACK_URL ? 'var(--card-back)' : `url("${u}")`);     // the card back is defined once (:root --card-back), never repeated per rule
+const sleeveImgCss = (sel, i, tint) => sleeveSrc(i) ? `${sel}{background:${cssUrl(sleeveSrc(i))} center/cover${tint === 'silver' ? '' : `,${SLEEVE_TINTS[tint]}`};background-blend-mode:multiply}${sel}::before,${sel}::after{display:none}` : '';
 function applyLook() {
   loadCardBack();                                     // your side of the board (and the hand row) takes the active deck's look; the CPU keeps the default
   const L = deckLook(ACTIVE_SLOT), css = `#view-playmat .side-you{--sl-tint:${SLEEVE_TINTS[L.sleeve]};${coreVars('core', L.core)};${coreVars('soul', L.soul)}}` + sleeveImgCss('#view-playmat .side-you .sleeve,.db-mini .sleeve', ACTIVE_SLOT, L.sleeve)
     + SLOTS.map((s, i) => sleeveImgCss(`.dk-tile[data-v="${i}"]:not(.st) .dk-sl`, i, deckLook(i).sleeve)).join('')
-    + (CARD_BACK_OK ? `#view-playmat .side-cpu .sleeve,#view-playmat .cpu-sleeve{background:url("${CARD_BACK_URL}") center/cover}#view-playmat .side-cpu .sleeve::before,#view-playmat .side-cpu .sleeve::after,#view-playmat .cpu-sleeve::before,#view-playmat .cpu-sleeve::after{display:none}` : '');
+    + (CARD_BACK_OK ? `#view-playmat .side-cpu .sleeve,#view-playmat .cpu-sleeve{background:var(--card-back) center/cover}#view-playmat .side-cpu .sleeve::before,#view-playmat .side-cpu .sleeve::after,#view-playmat .cpu-sleeve::before,#view-playmat .cpu-sleeve::after{display:none}` : '');
   /** @type {HTMLElement} */
   let s = $('ae-look'); if (!s) { s = document.createElement('style'); s.id = 'ae-look'; document.head.appendChild(s); }
   if (s.textContent !== css) s.textContent = css;

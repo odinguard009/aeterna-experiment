@@ -82,4 +82,4 @@ function webDecide(seat, d) {
     default: return Promise.reject(new Error('unknown decision record: ' + JSON.stringify(d)));
   }
 }
-bindHost({ name: 'web', view: webView, decide: webDecide, hold: k => (k === 'reveal' ? revealHold() : null), log(t) { if (SETTINGS.sound) sfx(sfxOf(t)); } });
+bindHost({ name: 'web', view: webView, decide: webDecide, hold: k => (k === 'reveal' ? revealHold() : k === 'anim' ? animIdle() : null), log(t) { if (SETTINGS.sound) sfx(sfxOf(t)); } });

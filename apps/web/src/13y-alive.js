@@ -10,7 +10,8 @@
 const ALIVE_ANIMS = new Set();
 function aliveRun(el, frames, opt) {
   if (!el || !el.animate) return null;
-  const a = el.animate(frames, Object.assign({ duration: 420, easing: 'cubic-bezier(.2,.8,.3,1)' }, opt, { duration: ((opt && opt.duration) || 420) * spdF() }));
+  const dur = ((opt && opt.duration) || 420) * spdF();
+  const a = el.animate(frames, Object.assign({ duration: 420, easing: 'cubic-bezier(.2,.8,.3,1)' }, opt, { duration: dur, delay: aeSlot(dur), fill: 'backwards' }));
   ALIVE_ANIMS.add(a); a.onfinish = a.oncancel = () => ALIVE_ANIMS.delete(a); return a;
 }
 const fieldEl = uid => document.querySelector(`[data-a="field"][data-v$=":${uid}"]`);
@@ -20,7 +21,7 @@ function aliveBurst(r, color, big) {
 function animAlive(prev, now) {
   if (SIM || animMode() !== 'full') return;
   for (const [uid, c] of now.cards) {
-    const o = prev.cards.get(uid), el = fieldEl(uid);
+    const o = prev.cards.get(uid), el = fieldEl(uid); aeGroup('c' + uid);
     if (!o) {                                            // summon / deploy: drop in + light in the card's colour
       aliveRun(el, [{ transform: 'translateY(-34px) scale(1.12)', opacity: 0 }, { transform: 'translateY(4px) scale(.98)', opacity: 1, offset: .7 }, { transform: 'none', opacity: 1 }], { duration: 460 });
       const k = G && fieldList(G.p[c.k]).find(f => f.uid === uid), col = k && CARDS[k.id] ? `var(--color-${(CARDS[k.id].colors || [CARDS[k.id].symbol])[0]})` : '';
@@ -29,6 +30,7 @@ function animAlive(prev, now) {
     if (c.lv != null && o.lv != null && c.lv > o.lv) aliveRun(el, [{ transform: 'scale(1)' }, { transform: 'scale(1.09)', offset: .4 }, { transform: 'scale(1)' }], { duration: 520 });
   }
   if (now.att && now.att !== prev.att) {                 // attack: a short dash toward the target and back
+    aeGroup('att' + now.att);
     const a = now.cards.get(now.att), el = fieldEl(now.att);
     const def = a && (a.k === 'player' ? 'opponent' : 'player'), t = now.blk ? now.cards.get(now.blk) : null;
     const tr = t ? t.r : rectOf(visEl(`[data-a="zone"][data-v="${def}:life"]`));
@@ -39,7 +41,7 @@ function animAlive(prev, now) {
   }
   for (const k of ['player', 'opponent']) {              // Life hit: the Life box shakes
     if (!(now.life[k] < prev.life[k])) continue;
-    aliveRun(visEl(`[data-a="zone"][data-v="${k}:life"]`), [{ transform: 'none' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(-3px)' }, { transform: 'none' }], { duration: 380, easing: 'linear' });
+    aeGroup('l' + k); aliveRun(visEl(`[data-a="zone"][data-v="${k}:life"]`), [{ transform: 'none' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(-3px)' }, { transform: 'none' }], { duration: 380, easing: 'linear' });
   }
 }
 /* idle particles: one quiet layer per match on the battle screen (Full only); removed when the setting or the screen changes */

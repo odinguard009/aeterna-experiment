@@ -4,7 +4,7 @@
 /* ---- settings (saved in this browser) ---- */
 const SET_KEY = 'bse.settings.v1';
 const SETTINGS = Object.assign({ speed: 'normal', sound: false, cpuDeck: 'std03' }, (() => { try { const o = JSON.parse(localStorage.getItem(SET_KEY)); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } })());
-const SPEEDS = { slow: 1.8, normal: 1, fast: 0.45, instant: 0.08 };   // v0.138.0: every pause (CPU thinking, steps) and every animation scales by this factor
+const SPEEDS = { slow: 2.4, normal: 1.25, fast: 0.55, instant: 0.08 };   // 2026-11-09 owner: Slow was still too fast (1.8 / 1 / .45 before)   // v0.138.0: every pause (CPU thinking, steps) and every animation scales by this factor
 if (!SPEEDS[SETTINGS.speed]) SETTINGS.speed = 'normal';
 SETTINGS.sound = SETTINGS.sound === true;
 function saveSettings() { try { localStorage.setItem(SET_KEY, JSON.stringify(SETTINGS)); } catch (e) { /* blocked */ } }
@@ -19,7 +19,11 @@ let DELAYS = 0;          // v0.87.0 (F5): engine pauses still running; engineIdl
 const delay = ms => new Promise(r => { DELAYS++; setTimeout(() => { DELAYS--; r(); }, SIM || (REPLAY && REPLAY.fast) ? 0 : Math.round(ms * (SPEEDS[SETTINGS.speed] || 1))); });
 /** The engine waits for nobody but a host: a prompt is open, or no engine pause is running. */
 const engineIdle = () => !!MODAL || DELAYS === 0;
-async function wait(ms) { const s = SESSION; await delay(ms); if (s !== SESSION) throw ABORT; }
+async function wait(ms) {
+  const s = SESSION; await delay(ms);
+  const h = io.hold('anim'); if (h) await h;      // 2026-11-09: the host's animations play out before the game moves on (web: animIdle)
+  if (s !== SESSION) throw ABORT;
+}
 function log(t) { if (!G) return; G.last = t; G.history.push(t); if (!/^Effect · /.test(t)) { G.hh = fnv(G.hh, t); G.hn = (G.hn || 0) + 1; }   // v0.205.2: the effect lines are history only; replays and saved hashes stay as they were
  
   io.log(t); if (G.history.length > 800) G.history.shift(); }   // web host: sound per line (13e-host.js)

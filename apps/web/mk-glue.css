@@ -698,11 +698,12 @@ html.layout-mobile .rs-decks{grid-template-columns:1fr;gap:6px}html.layout-mobil
 @media (prefers-reduced-motion:reduce){.rs-big{animation:none}}
 
 /* phone Home (2026-11-08 b): Background Picture sits with the Card of the Day, compact tiles with small icons and one-line labels */
-html:not(.layout-pc) #view-lobby .lob-ctl{align-self:flex-end;margin:6px 4px 0;order:99}
+html:not(.layout-pc) #view-lobby .lob-ctl{align-self:center;justify-content:center;margin:14px auto 12px;order:99}
 html:not(.layout-pc) #view-lobby .lob-ctl .btn{min-height:32px;padding:4px 10px;font-size:calc(11px*var(--t,1));opacity:.85}
 html:not(.layout-pc) #view-lobby #home-tiles .tile2,html:not(.layout-pc) #view-lobby #home-tiles .tile2>span{min-width:0}
 html:not(.layout-pc) #view-lobby #home-tiles .tile2 b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:calc(12px*var(--t,1));letter-spacing:0}
-html:not(.layout-pc) #view-lobby #home-tiles .tile2 .ic{width:26px;height:26px;flex:none}
+html:not(.layout-pc) #view-lobby #home-tiles .tile2>.ic{width:30px;height:30px;flex:none}
+html:not(.layout-pc) #view-lobby #home-tiles .tile2>.ic svg.ic{width:56%;height:56%;margin:0}
 html:not(.layout-pc) #view-lobby #home-tiles .tile2{gap:6px;padding-left:9px;padding-right:6px}
 html:not(.layout-pc) #view-lobby .hero.scroll{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 /* livelier battle (2026-11-08 b, 13y-alive.js): light bursts, a light sweep on the ribbons, idle particles; transforms / opacity only */

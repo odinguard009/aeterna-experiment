@@ -100,8 +100,8 @@ const FONT_URL = /url\(data:font\/woff2;base64,[A-Za-z0-9+/=]+\)/g, SIDES_RE = /
 // Lane K, Rebirth/Tenma/Contract Field engine work (schemas 572-575): raised 1680 -> 1700 KB on purpose.
 // Lane K, BSC48-XX01 (Advent2 costIn/orNexus, RETURN_OPP_SUN): raised 1660 -> 1680 KB on purpose (page was 1 KB over).
 // 2026-11-08 owner review batch (Learn animation library, card option buttons, silhouette icon set, layout rules): raised B01 1700 -> 1760, B02 450 -> 465, B04 250 -> 265 KB on purpose.
-// 2026-11-08 owner review (b) (effect order sheet, effect / Legacy confirm, card option tags, status markers, result screen, animations): raised B01 1760 -> 1810, B02 465 -> 480, B04 265 -> 280 KB on purpose.
-test('B01 index.html without the card pack stays under 1810 KB', () => assert.ok(Buffer.byteLength(noFont(code)) < 1810e3, Buffer.byteLength(noFont(code))));
+// 2026-11-08 owner review (b) (effect order sheet, effect / Legacy confirm, card option tags, status markers, result screen, animations): raised B01 1760 -> 1810, B02 465 -> 480, B04 265 -> 280 KB on purpose; 2026-11-09 the embedded card back: B01 -> 1850, B02 -> 505 KB.
+test('B01 index.html without the card pack stays under 1850 KB', () => assert.ok(Buffer.byteLength(noFont(code)) < 1850e3, Buffer.byteLength(noFont(code))));
 // v0.186.0 (Brave costLe): raised B02 290 -> 292 KB on purpose: the Brave combine condition costLe (parser, braveFits, types) put the page 0.9 KB over the limit.
 // v0.188.0 (R2): raised B02 292 -> 294 KB on purpose: the Family list, BP / core and colour-mode filters (shared by the Deck Builder and the Library) put the page 0.04 KB over the limit.
 // v0.195.0 (Lane K): raised B02 294 -> 296 KB on purpose: viaLegacy and BOUNCE_OPP n/bpLe put the engine 0.01 KB over the limit.
@@ -126,7 +126,7 @@ test('B01 index.html without the card pack stays under 1810 KB', () => assert.ok
 // Lane K schemas 572-575: raised B02 440 -> 445 KB on purpose.
 // v0.219.0 (Lane K): raised B02 435 -> 440 KB on purpose (Rebirth-free Nuadha actions: DISCARD_OPP_HAND_REMOVED, EXHAUST_NEXUS_BRAVE_TRASH, RETURN_OPP_SUN).
 // 2026-11-08 Stage 3: raised B02 445 -> 450 KB on purpose (alternative-art picker code; 388 B over the old limit).
-test('B02 index.html without the card pack, gzipped, stays under 480 KB', () => { const n = gzipSync(noFont(code), { level: 9 }).length; assert.ok(n < 480e3, n); });
+test('B02 index.html without the card pack, gzipped, stays under 505 KB', () => { const n = gzipSync(noFont(code), { level: 9 }).length; assert.ok(n < 505e3, n); });
 test('B03 the embedded card pack stays under 3.2 MB (room for all cards; never embed staging data; 2.1e6 -> 3.2e6 on 2026-11-04 after the master import)', () => assert.ok(packLen < 3.2e6, packLen));
 // v0.93.0 (U6): raised 90 -> 96 KB on purpose (roadmap item U allows it with a note): U6-U8 add the My decks page and the
 // deck builder restyle; unused rules were trimmed first in v0.92.0. The next raise needs the same kind of note.
@@ -142,7 +142,8 @@ test('B05 the page has one app script plus the tiny early theme script, and no e
   assert.equal((html.match(/<script/g) || []).length, 2);   // v0.141.0: the second one only paints the saved theme colour before boot (loading screen)
   assert.doesNotMatch(html, /<(?:script|link|img)[^>]+(?:src|href)=["']https?:/);
 });
-test('B06 no base64 data URIs in the page except the three UI fonts', () => assert.doesNotMatch(html, /data:(?!font\/woff2;)[a-z0-9/+-]+;base64,/));
+// 2026-11-09 owner: the official card back is the default sleeve, embedded once as WebP (apps/web/src/00d-cardback.js, ~25 KB)
+test('B06 no base64 data URIs in the page except the three UI fonts and the one card back', () => { const m = html.match(/data:(?!font\/woff2;)[a-z0-9/+-]+;base64,/g) || []; assert.ok(m.length <= 1 && m.every(x => x === 'data:image/webp;base64,'), m.join()); });
 test('B14 the embedded fonts: exactly Oxanium, Saira, Orbitron, under 80 KB together', () => {
   const f = html.match(FONT_URL) || [];
   assert.equal(f.length, 3); assert.ok(f.reduce((n, u) => n + u.length, 0) < 80e3 * 4 / 3, f.length);
