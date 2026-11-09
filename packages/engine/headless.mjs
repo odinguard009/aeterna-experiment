@@ -55,6 +55,7 @@ export function loadEngine({ sim = true, format = 'eternal', fixtures = false } 
   ctx.BS = new Proxy(ctx.__engine, { get: (t, k) => { if (k in t || typeof k !== 'string' || !/^[A-Za-z_$][\w$]*$/.test(k)) return t[k]; try { return vm.runInContext(k, ctx); } catch (e) { return undefined; } } });
   // the Node twin of the page hook window.BS (tests/unit/lib/node_board.mjs)
   ctx.__engine.__eval = (code) => vm.runInContext(code, ctx);
+  ctx.__engine.__ctx = ctx;
   if (!sim) ctx.__engine.setReplayFast();
   return ctx.__engine;
 }
@@ -65,9 +66,10 @@ const deckOf = (E, d) => (typeof d === 'string' ? (E.PREBUILT.find(x => x.id ===
  *  Checks the rules invariants after every board view. Resolves a plain summary; never rejects. */
 // real: true plays a web match (coin toss, Starting Hand prompts; the first seat is always human): records replay in the page.
 // format: 'eternal' (default) or 'standard'; onBoard(E): called after every board view (tools/cpu_bench.mjs counts idle turns there).
-export async function playHeadless({ seed = 1, deckA = 'red', deckB = 'mitra', timeoutMs = 60000, profiles = null, fuzz = null, human = false, answer = firstAnswer, real = false, format = 'eternal', onBoard = null, keyA: keyAOpt = null, keyB: keyBOpt = null } = {}) {
+export async function playHeadless({ seed = 1, deckA = 'red', deckB = 'mitra', timeoutMs = 60000, profiles = null, fuzz = null, human = false, answer = firstAnswer, real = false, format = 'eternal', onBoard = null, onEngine = null, keyA: keyAOpt = null, keyB: keyBOpt = null } = {}) {
   const E = loadEngine({ sim: !real, format, fixtures: true }), views = {}, errors = [], decisions = [], acted = { ok: 0, refused: 0 };
   let logs = 0;
+  if (onEngine) onEngine(E);
   const A = deckOf(E, deckA), B = deckOf(E, deckB);
   if (!A || !B) return { over: false, errors: ['unknown deck ' + (A ? deckB : deckA)] };
   const keyA = keyAOpt != null ? (keyAOpt || null) : null, keyB = keyBOpt != null ? (keyBOpt || null) : null;   // Key Spirit per seat ONLY when the caller asks (v0.103.0; no hidden auto-keys: sims stay identical)
