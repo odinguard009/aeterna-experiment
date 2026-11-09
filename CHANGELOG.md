@@ -8,6 +8,7 @@ Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.m
 - Lane: U/I (owner review comments on v0.224.0, 2026-11-09)
 - Home tiles: the icon glyphs are drawn smaller inside their own box (within 6..18 of 24), so the diamond never cuts them at any size; the diamond grows with the tile (phone 34 px, PC 42-52 px) and sits further from the slanted left edge on the phone (20 px instead of 9 px).
 - Tests: RC-02 checks the glyph stays inside the diamond and the diamond keeps clear of the tile edge.
+- CI / Regression stability: the property tests are split in two files (`props.test.mjs` white / mirror / profiles, `props_colors.test.mjs` blue / purple; shared checks in `tests/unit/lib/props_checks.mjs`), since the one file (~4 min) hit the 300 s per-file limit on a busy runner; trigger-order tests 21 / 23 wait for both effects' log lines (the v0.224.0 Regression failed there on a slow runner; both pass locally).
 - Revert: `git revert` the commit of this release.
 
 ## v0.224.0
