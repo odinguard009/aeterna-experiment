@@ -57,3 +57,20 @@ test('PMU-2 the Settings select sets and saves the payment mode, also mid-match'
   assert.deepEqual(r.a, ['auto', 'auto', 'auto']);
   assert.deepEqual(r.b, ['manual', 'manual']);
 });
+
+test('PMU-3 the Auto button pays even when the Reserve alone cannot (Soul Core), so Pay becomes available', async () => {
+  const ctx = await (await getBrowser()).newContext(SCREENS.pc); ctxs.push(ctx);
+  const page = await ctx.newPage(), errors = [];
+  page.on('pageerror', e => errors.push(e.message.slice(0, 200)));
+  await page.goto(GAME_URL); await page.waitForFunction(() => !!window.BS);
+  const r = await page.evaluate(async () => {
+    BS.testSetup(); const p = G.p.player; G.payMode = 'manual'; p.cpu = false; G.turnNo = 3;
+    const sp = Object.keys(CARDS).find(k => CARDS[k].type === 'Spirit' && CARDS[k].cost === 1 && CARDS[k].levels[0].cores === 1 && !CARDS[k].tribute && !CARDS[k].legacy);
+    const i = mkInst(sp); p.hand.push(i); p.reserve.n = 1; p.reserve.soul = true; intentSummon(p, i);
+    await new Promise(res => setTimeout(res, 400));
+    modalPress(modalBtns().findIndex(x => x.value === 'auto'));
+    return { title: MODAL && MODAL.cfg.title, pay: modalBtns().find(x => x.value === 'ok') };
+  });
+  assert.ok(r.pay && !r.pay.dis, 'Pay is enabled after Auto');
+  assert.deepEqual(errors, []);
+});

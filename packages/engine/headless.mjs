@@ -66,7 +66,7 @@ const deckOf = (E, d) => (typeof d === 'string' ? (E.PREBUILT.find(x => x.id ===
  *  Checks the rules invariants after every board view. Resolves a plain summary; never rejects. */
 // real: true plays a web match (coin toss, Starting Hand prompts; the first seat is always human): records replay in the page.
 // format: 'eternal' (default) or 'standard'; onBoard(E): called after every board view (tools/cpu_bench.mjs counts idle turns there).
-export async function playHeadless({ seed = 1, deckA = 'red', deckB = 'mitra', timeoutMs = 60000, profiles = null, fuzz = null, human = false, answer = firstAnswer, real = false, format = 'eternal', onBoard = null, onEngine = null, smart = false, keyA: keyAOpt = null, keyB: keyBOpt = null } = {}) {
+export async function playHeadless({ seed = 1, deckA = 'red', deckB = 'mitra', timeoutMs = 60000, profiles = null, fuzz = null, human = false, answer = firstAnswer, real = false, format = 'eternal', onBoard = null, onEngine = null, smart = null, keyA: keyAOpt = null, keyB: keyBOpt = null } = {}) {
   const E = loadEngine({ sim: !real, format, fixtures: true }), views = {}, errors = [], decisions = [], acted = { ok: 0, refused: 0 };
   let logs = 0;
   if (onEngine) onEngine(E);
@@ -106,7 +106,7 @@ export async function playHeadless({ seed = 1, deckA = 'red', deckB = 'mitra', t
   process.on('unhandledRejection', onRej);
   const t0 = Date.now();
   try {
-    await E.startNewGame(real ? { seed, deckA: A, deckB: B, noHistory: true, keyA, keyB, smart: !!smart } : { seed, keyA, keyB, smart: !!smart });   // real: the rules of a web match, the first seat is human
+    await E.startNewGame(real ? { seed, deckA: A, deckB: B, noHistory: true, keyA, keyB, smart } : { seed, keyA, keyB, smart });   // real: the rules of a web match, the first seat is human
     while (!(E.G && E.G.over) && !errors.length && Date.now() - t0 < timeoutMs) {
       await new Promise(r => setTimeout(r, 2));
     }

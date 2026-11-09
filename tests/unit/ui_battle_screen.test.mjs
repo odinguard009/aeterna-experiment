@@ -70,10 +70,10 @@ test('U09 phone: the CPU stat grid is the point mirror of yours and the field ca
   assert.deepEqual(r[0][1], ['life', 'reserve', 'hand', 'deck', 'trash', 'count', 'void', 'removed']);
   assert.deepEqual(r[0][0], r[0][1].slice().reverse()); assert.equal(r[1], true);
 });
-test('U10 field cards draw one gem per core and the Soul Core as its own gem', async () => {
+test('U10 field cards draw one gem per core and the Soul Core as its own gem (cores excludes the Soul Core)', async () => {
   const r = await ev(() => { BS.testSetup(); const P = BS.G.p.player, s = BS.mkInst('BS74-047'); s.cores = 3; s.soul = true; P.spirits.push(s); BS.render();
     const e = document.querySelector(`.tcg-card[data-v="player:spirit:${s.uid}"] .core-tag`); return [e.querySelectorAll('.g-core').length, e.querySelectorAll('.g-soul').length, e.textContent.trim()]; });
-  assert.deepEqual(r, [2, 1, 'C:3 S']);
+  assert.deepEqual(r, [3, 1, 'C:4 S']);
 });
 test('U11 no page errors on either layout', async () => {
   await ev(() => BS.render(), null, 'phone');

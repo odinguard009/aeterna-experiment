@@ -66,7 +66,7 @@ test('R85-05 browser: a real match record (cut while the human is asked) replays
     const t0 = Date.now(); let n0 = -1, n1 = -1, last = null; const skip = new Set();   // item T: a summon whose payment was cancelled is not tried again
     while (Date.now() - t0 < 60000 && BS.G && !BS.G.over && BS.G.turnNo < 4) {
       await sleep(30);
-      if (MODAL) { const b = (MODAL.cfg.buttons || []).find(x => !x.dis && !x.hidden); if (last && !(b && b.value)) skip.add(last); last = null; closeModal(b ? b.value : null); continue; }
+      if (MODAL) { const bs = modalBtns(), ai = bs.findIndex(x => x.value === 'auto'); if (ai >= 0) { modalPress(ai); const oi = modalBtns().findIndex(x => x.value === 'ok' && !x.dis); if (oi >= 0) { modalPress(oi); continue; } } const b = (MODAL.cfg.buttons || []).find(x => !x.dis && !x.hidden); if (last && !(b && b.value)) skip.add(last); last = null; closeModal(b ? b.value : null); continue; }
       if (PICK) { PICK.res([...PICK.uids][0]); continue; }
       if (!BS.seatLoopOpen('player') || !BS.humanCan()) continue;
       if (n0 < 0) { n0 = BS.portRecord().answers.length; uiInfo('Glossary', 'a page message'); await sleep(30); closeModal(null); await sleep(30); n1 = BS.portRecord().answers.length; }
@@ -75,7 +75,7 @@ test('R85-05 browser: a real match record (cut while the human is asked) replays
     }
     for (let k = 0; k < 400 && !(BS.seatLoopOpen('player') && BS.humanCan() && !MODAL && !PICK); k++) {
       await sleep(30);
-      if (MODAL) { const b = (MODAL.cfg.buttons || []).find(x => !x.dis && !x.hidden); closeModal(b ? b.value : null); }
+      if (MODAL) { const bs = modalBtns(), ai = bs.findIndex(x => x.value === 'auto'); if (ai >= 0) { modalPress(ai); const oi = modalBtns().findIndex(x => x.value === 'ok' && !x.dis); if (oi >= 0) { modalPress(oi); continue; } } const b = (MODAL.cfg.buttons || []).find(x => !x.dis && !x.hidden); closeModal(b ? b.value : null); }
       else if (PICK) PICK.res([...PICK.uids][0]);
     }
     const r = BS.portRecord(); r.n0 = n0; r.n1 = n1; r.turn = BS.G && BS.G.turnNo; r.over = !!(BS.G && BS.G.over);

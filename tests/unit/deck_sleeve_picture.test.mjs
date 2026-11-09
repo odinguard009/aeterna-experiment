@@ -41,6 +41,6 @@ test('U95-2 phone: the Look tab previews the deck look (sleeve tint, selected co
   const { page, errors } = await open({ width: 390, height: 844 }, true);
   await page.evaluate(() => { BS.SLOTS()[BS.ACTIVE_SLOT].look = { sleeve: 'gold', core: 'green', soul: 'purple' }; BS.switchView('view-deckbuilder'); document.querySelector('[data-a="db-tab"][data-v="look"]').click(); return 1; });
   const r = await page.evaluate(() => { const m = document.querySelector('#db-look .cf.back'); return m && { sl: m.style.getPropertyValue('--sl'), on: [...document.querySelectorAll('#db-look .db-lkb[aria-pressed="true"]')].map(b => b.dataset.v) }; });
-  assert.deepEqual(r, { sl: '#e9c46a', on: ['core:green', 'soul:purple'] });
+  assert.deepEqual(r, { sl: '#e9c46a', on: ['core:green', 'soul:purple', 'glow:soft'] });
   assert.deepEqual(errors, []);
 });

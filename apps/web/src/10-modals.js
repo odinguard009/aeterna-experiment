@@ -186,9 +186,10 @@ async function webPayment(card, c, L) {
   const soulSrc = src.find(s => s.key === 'rsoul' || s.key.startsWith('fsoul:'));
   const sel = {}; src.forEach(s => { sel[s.key] = 0; });
   const total = () => src.reduce((a, s) => a + sel[s.key], 0);
-  const fillAuto = () => {      // the same plan the Automatic mode would use
+  const fillAuto = () => {      // the same plan the Automatic mode would use; when that keeps cores back for the new Spirit and cannot pay, take whatever pays (Soul Core last)
     src.forEach(s => { sel[s.key] = 0; }); const ap = c > 0 ? cpuPaymentPlan(p, c, L) : { reserve: 0, by: {} };
-    sel.reserve = ap.reserve || 0; if (ap.rsoul) sel.rsoul = 1; if (ap.fsoul) sel['fsoul:' + ap.fsoul] = 1; for (const [u, k] of Object.entries(ap.by)) sel[u] = k;
+    if (ap) { sel.reserve = ap.reserve || 0; if (ap.rsoul) sel.rsoul = 1; if (ap.fsoul) sel['fsoul:' + ap.fsoul] = 1; for (const [u, k] of Object.entries(ap.by)) sel[u] = k; return; }
+    let need = c; for (const s of src.filter(x => !x.soul && !x.key.includes('soul')).concat(src.filter(x => x.soul || x.key.includes('soul')))) { const k = Math.min(need, s.max); sel[s.key] = k; need -= k; }
   };
   const build = () => {
     const perCard = {}; src.forEach(s => { if (s.f) perCard[s.f.uid] = (perCard[s.f.uid] || 0) + sel[s.key]; });
