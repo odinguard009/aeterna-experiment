@@ -1,0 +1,88 @@
+{
+ "date": "2026-11-09",
+ "note": "smart CPU vs legacy CPU, 200 matches per format, both seats alternate, seeds 9000+, balanced profile; tool tools/cpu_smart_bench.mjs",
+ "standard": {
+  "format": "standard",
+  "matches": 200,
+  "smartWins": 108,
+  "legacyWins": 92,
+  "draws": 0,
+  "timeouts": 0,
+  "errors": [],
+  "idle": {
+   "smart": [
+    57,
+    10,
+    431
+   ],
+   "legacy": [
+    52,
+    17,
+    443
+   ]
+  },
+  "think": {
+   "n": 7048,
+   "sum": 12896.028700001858,
+   "max": 108.56729999999516
+  },
+  "winRate": 54,
+  "idleRates": {
+   "smart": {
+    "attack": 0.132,
+    "summon": 0.023
+   },
+   "legacy": {
+    "attack": 0.117,
+    "summon": 0.038
+   }
+  },
+  "thinkMs": {
+   "avg": 1.83,
+   "max": 108.6,
+   "decisions": 7048
+  }
+ },
+ "eternal": {
+  "format": "eternal",
+  "matches": 200,
+  "smartWins": 117,
+  "legacyWins": 83,
+  "draws": 0,
+  "timeouts": 0,
+  "errors": [],
+  "idle": {
+   "smart": [
+    52,
+    12,
+    485
+   ],
+   "legacy": [
+    41,
+    14,
+    488
+   ]
+  },
+  "think": {
+   "n": 6690,
+   "sum": 12272.423399999336,
+   "max": 36.006200000003446
+  },
+  "winRate": 58.5,
+  "idleRates": {
+   "smart": {
+    "attack": 0.107,
+    "summon": 0.025
+   },
+   "legacy": {
+    "attack": 0.084,
+    "summon": 0.029
+   }
+  },
+  "thinkMs": {
+   "avg": 1.834,
+   "max": 36,
+   "decisions": 6690
+  }
+ }
+}

@@ -15,8 +15,8 @@
    --------------------------------------------------------------------- */
 function newPortRecord(seed, deckA, deckB, watch, keyA, keyB) {
   const human = ['player', 'opponent'].filter(k => G.p[k] && !G.p[k].cpu);
-  return { v: 2, build: VERSION, s: SESSION, seed, format: FORMAT, sim: SIM, watch: !!watch, deckA: Object.assign({}, deckA), deckB: Object.assign({}, deckB), human, lvl: G.lvl, payPick: !!G.payPick, payMode: G.payMode, first: G.rec.first, prof: G.rec.prof, keyA: keyA || null, keyB: keyB || null, keyW: KEY_WEIGHT,
-    cpu: SIM ? { profiles: Object.assign({}, CPU_SIM_PROFILES), fuzz: Object.assign({}, FUZZ) } : null, answers: [], wait: null };
+  return { v: 2, build: VERSION, s: SESSION, seed, format: FORMAT, sim: SIM, watch: !!watch, deckA: Object.assign({}, deckA), deckB: Object.assign({}, deckB), human, lvl: G.lvl, smart: !!G.smart, payPick: !!G.payPick, payMode: G.payMode, first: G.rec.first, prof: G.rec.prof, keyA: keyA || null, keyB: keyB || null, keyW: KEY_WEIGHT,
+    cpu: SIM ? { profiles: Object.assign({}, CPU_SIM_PROFILES), fuzz: Object.assign({}, FUZZ), legacy: Object.assign({}, CPU_LEGACY) } : null, answers: [], wait: null };
 }
 /** A copy of the current match's port record; `cut` when a decision is open now (the match waits for a host). */
 function portRecord() {
@@ -76,15 +76,15 @@ async function runPortRecord(rec, opts) {
       stop = `diverged at answer ${i}: the engine asks ${seat} for ${d.kind}, the record has ${a.s} ${a.k}`; return never();
     }
   });
-  const fast = REPLAY, simH = SIM_HUMAN, prof = CPU_SIM_PROFILES, fz = FUZZ;
+  const fast = REPLAY, simH = SIM_HUMAN, prof = CPU_SIM_PROFILES, fz = FUZZ, lg = CPU_LEGACY;
   REPLAY = { fast: true, i: 0, port: true };
   if (rec.format && rec.format !== FORMAT) setFormat(rec.format);
-  if (SIM) { SIM_HUMAN = (rec.human || []).includes('player'); CPU_SIM_PROFILES = Object.assign({}, rec.cpu && rec.cpu.profiles); FUZZ = Object.assign({}, rec.cpu && rec.cpu.fuzz); }
+  if (SIM) { SIM_HUMAN = (rec.human || []).includes('player'); CPU_SIM_PROFILES = Object.assign({}, rec.cpu && rec.cpu.profiles); FUZZ = Object.assign({}, rec.cpu && rec.cpu.fuzz); CPU_LEGACY = Object.assign({}, rec.cpu && rec.cpu.legacy); }
   const t0 = Date.now(), timeoutMs = opts.timeoutMs || 60000;
   /** @type {PortRunResult} */
   let res;
   try {
-    startNewGame({ seed: rec.seed, deckA: rec.deckA, deckB: rec.deckB, noHistory: true, watch: !!rec.watch, keyA: rec.keyA, keyB: rec.keyB, lvl: rec.lvl || 'normal', payPick: !!rec.payPick, payMode: rec.payMode || 'auto', first: rec.first || 'coin', prof: rec.prof || null }).catch(e => { if (e !== ABORT && errors.length < 3) errors.push(String(e && e.message)); });
+    startNewGame({ seed: rec.seed, deckA: rec.deckA, deckB: rec.deckB, noHistory: true, watch: !!rec.watch, keyA: rec.keyA, keyB: rec.keyB, lvl: rec.lvl || 'normal', smart: !!rec.smart, payPick: !!rec.payPick, payMode: rec.payMode || 'auto', first: rec.first || 'coin', prof: rec.prof || null }).catch(e => { if (e !== ABORT && errors.length < 3) errors.push(String(e && e.message)); });
     while (!(G && G.over) && !stop && !errors.length && Date.now() - t0 < timeoutMs) await new Promise(r => setTimeout(r, 2));
     const over = !!(G && G.over), final = over ? matchSummary() : null, cut = G ? { log: G.hn || 0, hash: (G.hh >>> 0).toString(16) } : null;
     const same = !!(rec.final && final && ['winner', 'turn', 'log', 'hash'].every(k => rec.final[k] === final[k]));
@@ -95,7 +95,7 @@ async function runPortRecord(rec, opts) {
     if (opts.viewer) res.frames = frames;
   } finally {
     io.host = prev; REPLAY = fast; if (FORMAT !== fmt) setFormat(fmt);
-    if (SIM) { SIM_HUMAN = simH; CPU_SIM_PROFILES = prof; FUZZ = fz; }
+    if (SIM) { SIM_HUMAN = simH; CPU_SIM_PROFILES = prof; FUZZ = fz; CPU_LEGACY = lg; }
     if (opts.close) { SESSION++; G = null; }                         // the web page: drop the replayed (maybe waiting) match
   }
   return res;

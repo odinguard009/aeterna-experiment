@@ -9,13 +9,14 @@ function cpuCanPlay(p, inst) {
   return summonOK(p, c) && effCost(p, c) + minCores(c) <= free;
 }
 function cpuLevelUp(p) {
-  for (let g = 0; g < 30 && p.reserve.n > 0; g++) {
+  const keep = cpuSmart(p) ? smartFlashKeep(p) : 0;
+  for (let g = 0; g < 30 && p.reserve.n > keep; g++) {
     let best = null;
     for (const f of p.spirits) {
       const k = lvIndex(f), L = CARDS[f.id].levels;
       if (k + 1 >= L.length) continue;
       const need = L[k + 1].cores - totalCores(f);
-      if (need <= 0 || need > p.reserve.n) continue;
+      if (need <= 0 || need > p.reserve.n - keep) continue;
       const ratio = (L[k + 1].bp - L[k].bp) / need;
       if (!best || ratio > best.ratio) best = { f, need, ratio };
     }
@@ -124,7 +125,8 @@ async function cpuMain(p) {
     const mh = p.hand.find(h => CARDS[h.id].mirage && (CARDS[h.id].effects || []).some(e => e.trigger === 'MIRAGE_OWN_LIFE' || e.trigger === 'MIRAGE_OPP_LIFE' || e.trigger === 'MIRAGE_SET') && CARDS[h.id].mirage.cost <= reserveTotal(p) && mirageUsable(p, h));
     if (mh) { removeFrom(p.hand, mh); payCost(p, CARDS[mh.id].mirage.cost, null); checkDepletion(p); setBurst(p, mh, true); await fireFx(p, 'MIRAGE_SET', mh, {}); io.view({ type: 'board' }); await wait(400); }
   }
-  if (!p.burstSetThisTurn && !p.burst) { const b = p.hand.find(h => CARDS[h.id].burst); if (b) { setBurst(p, b); io.view({ type: 'board' }); await fireBurstSet(p); await wait(400); } }
+  const setBurstCard = async () => { if (!p.burstSetThisTurn && !p.burst) { const b = cpuBurstPick(p); if (b) { setBurst(p, b); io.view({ type: 'board' }); await fireBurstSet(p); await wait(400); } } };
+  if (!cpuSmart(p)) await setBurstCard();
   for (let g = 0; g < 14 && !G.over; g++) {
     const opts = summonableOpts(p);                                       // v0.105.0 (M6 step 2): shared with the cpuAnswer summon route
     if (!opts.length) break;
@@ -135,6 +137,7 @@ async function cpuMain(p) {
     await cpuActivate(p);
   }
   await cpuBrave(p);
+  if (cpuSmart(p)) await setBurstCard();
   cpuLevelUp(p); io.view({ type: 'board' }); await wait(350);
 }
 /* Brave: combine a Brave from the Hand (direct summon) or from the Field with the strongest fitting Spirit (manual p. 34-35) */

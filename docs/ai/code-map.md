@@ -113,7 +113,7 @@ REBIRTH_B_IDS, registerRebirthB, rebirthTarget, rebirthFlip, rebirthUnflip, rebi
 ## packages/engine/src/04-decks.js (208 lines, ~9.9k tokens) — DECK STORAGE AND VALIDATION
 deckTotal, cleanDeck, validateDeck, keyOfDeck, pickKey, fmtName, fmtButton, setFormat, errSummary, prebuiltDeck, stdDeck, eternalDeck, readyDeck, prebuiltFmt, prebuiltOrder, prebuiltLabel, PREBUILT, defaultDeck, SLOT_KEY, SLOTS, ACTIVE_SLOT, loadSlots, PLAYER_DECK, saveDeck, switchSlot, loadPrebuilt, CPU_DECK_NAME, cpuDeckFor
 
-## packages/engine/src/05-state.js (74 lines, ~1.4k tokens) — GAME STATE
+## packages/engine/src/05-state.js (75 lines, ~1.5k tokens) — GAME STATE
 SET_KEY, PAY_DEFAULT, SETTINGS, SPEEDS, saveSettings, G, fnv, recIn, SIM_DECK_B, SIM_DECK_B_KEY, SIM_HUMAN, DELAYS, delay, engineIdle, wait, log, mkInst, newPlayer, contractToDeck, redrawHand, cpuWantsRedraw, newGame
 
 ## packages/engine/src/05b-decide.js (167 lines, ~3.7k tokens) — DECISIONS (v0.83.0, phase F3 = monorepo step M3 part 1; docs/ai/monorepo-plan.md "Design" 1)
@@ -134,11 +134,14 @@ isMainStep, revertNexusSpirits, setStep, beginTurn, endMainHas, endMainFx, endSt
 ## packages/engine/src/08-battle.js (246 lines, ~6.4k tokens) — BATTLE
 successor, FLASH_PLAY_CAP, flashTiming, battleEndAttack, attackStepOver, doBattle, doBattleInner, maybeBurst, lifeFlashDiscard, maybeBurst1, burstFlash, flushBursts
 
-## packages/engine/src/09-cpu.js (175 lines, ~3.1k tokens) — CPU
+## packages/engine/src/09-cpu.js (178 lines, ~3.1k tokens) — CPU
 cpuCanPlay, cpuLevelUp, cpuBurstFlash, cpuFlashChoice, summonableOpts, cpuCastMain, cpuMain, cpuBrave, cpuAttack, startAttackFx, cpuTurn
 
-## packages/engine/src/09a-cpu-eval.js (131 lines, ~2.2k tokens) — CPU EVALUATION POLICY (v0.32, Aegis study point 7)
-CPU_PROFILES, CPU_PROFILE_NAMES, CPU_SIM_PROFILES, cpuProfileName, cpuW, lifeValue, lifeLoss, symOf, unitValue, cpuEval, cpuPlayScore, FUZZ, cpuSlips, fuzzPick, cpuPlayChoice, cpuKeepMagicOrPay, cpuLethal, guardNeed, cpuFlashThreat, cpuAttackScore, cpuAttackChoice, cpuBlockScore, cpuChooseBlock, setCpuProfile
+## packages/engine/src/09a-cpu-eval.js (138 lines, ~2.2k tokens) — CPU EVALUATION POLICY (v0.32, Aegis study point 7)
+CPU_PROFILES, CPU_PROFILE_NAMES, CPU_SIM_PROFILES, cpuProfileName, cpuW, lifeValue, lifeLoss, symOf, unitValue, cpuEval, cpuPlayScore, FUZZ, cpuSlips, fuzzPick, cpuPlayChoice, cpuKeepMagicOrPay, cpuLethal, guardNeed, legacyGuardNeed, cpuFlashThreat, cpuAttackScore, legacyAttackScore, cpuAttackChoice, cpuBlockScore, cpuChooseBlock, setCpuProfile
+
+## packages/engine/src/09b-cpu-smart.js (56 lines, ~1k tokens) — SMART CPU (2026-11-09, roadmap A): rational play from public information only.
+CPU_LEGACY, cpuSmart, smartGuardNeed, smartAttackScore, smartBlockScore, smartFlashKeep, cpuBurstPick, smartWantsRedraw
 
 ## apps/web/src/10-modals.js (275 lines, ~5.9k tokens) — MODALS (promise based)
 modalKind, modalBtns, MAG_D, SWORD_D, IC_D, icoSVG, IC_RE, iconize, paintModal, cbNorm, plainFx, cbMore, cardOfBtn, uiInfo, modal, PEEK, endPeek, paintPeek, startPeek, peekRefresh, closeModal, modalPress, PICK, clearPick, webPick, webPayment, webPlace
@@ -233,7 +236,7 @@ IMG, IDB, normKey, idbOpen, idbTx, setImg, loadImages, shrinkImage, stripExt, fi
 ## packages/engine/src/15-match.js (76 lines, ~1.9k tokens) — MATCH START / END
 closeMatch, startNewGame, matchSummary
 
-## packages/engine/src/15b-replay.js (109 lines, ~2.5k tokens) — REPLAY RECORDS (v0.85.0, phase F4 = monorepo step M4 part 1; docs/ai/monorepo-plan.md "Design" 2)
+## packages/engine/src/15b-replay.js (109 lines, ~2.6k tokens) — REPLAY RECORDS (v0.85.0, phase F4 = monorepo step M4 part 1; docs/ai/monorepo-plan.md "Design" 2)
 newPortRecord, portRecord, boardSnapshot, runPortRecord, viewerReplayOf
 
 ## apps/web/src/16-events.js (331 lines, ~7.3k tokens) — EVENTS (delegation)

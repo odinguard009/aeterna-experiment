@@ -22,7 +22,7 @@ async function startNewGame(opts) {
   if (!v.ok && !SIM && !opts.deckA) { await info(`Your deck is not legal in ${fmtName(FORMAT)}`, esc(errSummary(v)) + (v.errors.length > 3 ? '<br>Open the Deck Builder to see all issues.' : '')); io.view({ type: 'screen', id: 'view-deckbuilder' }); return; }
   const my = SESSION;
   const deckB = opts.deckB || (SIM ? (SIM_DECK_B || PRESET_DECK) : cpuDeckFor(FORMAT));
-  G = newGame(deckA, deckB, FORMAT); G.lvl = lvl;
+  G = newGame(deckA, deckB, FORMAT); G.lvl = lvl; G.smart = opts.smart != null ? !!opts.smart : lvl !== 'easy';   // 2026-11-09: smart CPU (09b-cpu-smart.js); a recorded game without the flag replays with the old CPU
   G.payMode = SIM || opts.watch ? 'auto' : (opts.payMode || (SETTINGS.payMode || PAY_DEFAULT));   // 2026-11-09: Manual = the payment dialog always opens for the human; recorded for replay
   G.payPick = !SIM && !opts.watch && (opts.payPick != null ? !!opts.payPick : !!SETTINGS.payPick);   // 2026-11-08: the player chooses which cores pay (the setting); recorded so a replay asks the same questions
   const prof = CPU_PROFILES[opts.prof] ? opts.prof : (!SIM && opts.prof !== null && SETTINGS.cpuRandom ? CPU_PROFILE_NAMES[seed % CPU_PROFILE_NAMES.length] : null);   // v0.137.0: CPU Style "Random" = one fixed style per match, from the seed
@@ -33,7 +33,7 @@ async function startNewGame(opts) {
   G.p.player.keySpirit = keyA || null; G.p.opponent.keySpirit = keyB || null;
   const W = !SIM && !!opts.watch;   // U3 "Watch CPU vs CPU": the CPU plays your deck too, at the chosen speed, no history entry
   if (W) { G.watch = true; G.p.player.cpu = true; G.p.player.name = 'Your deck'; }
-  G.rec = { v: 1, build: VERSION, seed, format: FORMAT, sim: SIM, deckA: Object.assign({}, deckA), deckB: Object.assign({}, deckB), inputs: [], lvl, payPick: G.payPick, payMode: G.payMode, first: firstOpt, prof, keyA: keyA || null, keyB: keyB || null, keyW: KEY_WEIGHT };
+  G.rec = { v: 1, build: VERSION, seed, format: FORMAT, sim: SIM, deckA: Object.assign({}, deckA), deckB: Object.assign({}, deckB), inputs: [], lvl, smart: G.smart, payPick: G.payPick, payMode: G.payMode, first: firstOpt, prof, keyA: keyA || null, keyB: keyB || null, keyW: KEY_WEIGHT };
   G.prec = newPortRecord(seed, deckA, deckB, W, keyA || null, keyB || null);         // v0.85.0 (F4 = M4): the host-independent input record, 15b-replay.js
   if (!SIM && !W && !opts.noHistory) G.meta = { fmt: FORMAT, you: opts.deckA ? 'Replay' : SLOTS[ACTIVE_SLOT].name, cpu: opts.deckB ? 'Replay' : CPU_DECK_NAME, done: false };
   io.view({ type: 'screen', id: 'view-playmat' });
@@ -59,8 +59,8 @@ async function startNewGame(opts) {
     // starting hand: each player may redraw once, in turn order (JP Standard Rule Manual 1.1 setup step 7, kb SJP:setup): the first player decides first
     G.setupRedraw = [];
     for (const seat of first === 'player' ? ['player', 'opponent'] : ['opponent', 'player']) {
-      if (seat === 'opponent') { if (cpuWantsRedraw(G.p.opponent.hand)) { redrawHand(G.p.opponent); log('CPU redrew its starting hand.'); } }
-      else if (W) { if (cpuWantsRedraw(G.p.player.hand)) { redrawHand(G.p.player); log('Your deck (CPU) redrew its starting hand.'); } }
+      if (seat === 'opponent') { if (cpuWantsRedraw(G.p.opponent.hand, G.p.opponent)) { redrawHand(G.p.opponent); log('CPU redrew its starting hand.'); } }
+      else if (W) { if (cpuWantsRedraw(G.p.player.hand, G.p.player)) { redrawHand(G.p.player); log('Your deck (CPU) redrew its starting hand.'); } }
       else if (!SIM) {
         const r = await ask({ title: '🎴 Starting Hand', cards: cardIds(G.p.player.hand), cardsStyle: 'mull', html: `<div style="margin-top:8px">You may redraw the whole hand once.</div>${G.p.player.hand.some(h => CARDS[h.id].contract) ? '<div class="mull-note">📜 A redraw returns your Contract card to the Deck too, and it cannot be added to your Hand again this game (official rules).</div>' : ''}`, wide: true, peek: true, buttons: [{ label: 'Redraw all cards', cls: 'primary', value: true }, { label: 'Keep hand', cls: 'cancel', value: false }] });
         if (r) { redrawHand(G.p.player); log('You redrew your starting hand.'); }

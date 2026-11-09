@@ -231,7 +231,7 @@ function cpuIntent(key) {
     const opts = p.hand.filter(h => (isSpiritForm(CARDS[h.id]) || CARDS[h.id].type === 'Nexus') && CARDS[h.id].type !== 'Brave' && canPlayCard(p, h) && cpuCanPlay(p, h) && pays(h));
     const pick = opts.length ? cpuPlayChoice(p, opts) : null;
     if (pick) return { type: 'summon', uid: pick.uid };
-    const b = !p.burstSetThisTurn && !p.burst && p.hand.find(h => CARDS[h.id].burst);
+    const b = !p.burstSetThisTurn && !p.burst && cpuBurstPick(p);
     if (b) return { type: 'burst', uid: b.uid };
   } else if (G.step === 5) {
     const a = cpuAttackChoice(p);

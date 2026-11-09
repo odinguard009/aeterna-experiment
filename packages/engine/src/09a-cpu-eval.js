@@ -68,6 +68,10 @@ function cpuLethal(p) {
 }
 /* how many of my Spirits should stay ready to block: enough when the opponent's next attack could take most of my Life */
 function guardNeed(p, W) {
+  if (cpuSmart(p)) return smartGuardNeed(p);
+  return legacyGuardNeed(p, W);
+}
+function legacyGuardNeed(p, W) {
   const o = G.p[other(p.key)], threat = o.spirits.reduce((n, s) => n + symOf(s), 0);
   if (!o.spirits.length) return 0;
   if (threat >= p.life) return Math.min(o.spirits.length, Math.ceil(W.guard));
@@ -80,6 +84,9 @@ function cpuFlashThreat(o) {
 }
 /* Attack Step: score attacking with a; 0 or less = keep it home */
 function cpuAttackScore(p, a, W = cpuW(p)) {
+  return cpuSmart(p) ? smartAttackScore(p, a, W) : legacyAttackScore(p, a, W);
+}
+function legacyAttackScore(p, a, W) {
   const o = G.p[other(p.key)], oppB = o.spirits.filter(s => !s.exhausted && !s.noAB), sym = symOf(a), abp = bpOf(a);
   const dmg = W.oppLife * lifeLoss(o.life, Math.min(sym, o.life));
   if (!oppB.length) return dmg + 0.1;
@@ -117,7 +124,7 @@ function cpuChooseBlock(d, att) {
   const W = cpuW(d), lethalHit = symOf(att) >= d.life;
   let best = null;
   for (const b of blockers) {
-    let sc = cpuBlockScore(d, att, b, W);
+    let sc = cpuSmart(d) ? smartBlockScore(d, att, b, W) : cpuBlockScore(d, att, b, W);
     if (lethalHit) sc += 1000;                            // must block; the scores still prefer a winner, else the cheapest body
     else sc -= 0.01 * bpOf(b) / 1000;                     // equal value: block with the weaker one
     if (!best || sc > best.sc) best = { b, sc };

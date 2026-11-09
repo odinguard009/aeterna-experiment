@@ -1,0 +1,56 @@
+/* ---------------------------------------------------------------------
+   SMART CPU (2026-11-09, roadmap A): rational play from public information only.
+   The CPU never reads the opponent's Hand cards, Deck order or a face-down Burst: it sees life, Spirits, Reserve and the Hand SIZE.
+   A game gets G.smart when it starts (Normal/Hard; Easy keeps the old behaviour plus its slips). A recorded game without the flag replays
+   with the legacy CPU. CPU_LEGACY[side] switches one seat back to the legacy rules (benchmark only, recorded in the replay).
+   --------------------------------------------------------------------- */
+let CPU_LEGACY = {}, SMART_OFF = {};   // SMART_OFF: ablation switches of the benchmark (guard, attack, block, keep, burst, redraw)
+const cpuSmart = p => !!(G && G.smart && p && p.cpu && !CPU_LEGACY[p.key]);
+/* (a) defence: the fewest ready blockers so that the symbols left unblocked cannot take my Life (the opponent's best attackers get blocked first) */
+function smartGuardNeed(p) {
+  if (SMART_OFF.guard) return legacyGuardNeed(p, cpuW(p));
+  const o = G.p[other(p.key)], sy = o.spirits.filter(s => !cantAttack(o, s)).map(symOf).filter(n => n > 0).sort((a, b) => b - a);
+  if (!o.spirits.length) return 0;
+  let k = 0;
+  while (k < sy.length && sy.slice(k).reduce((n, x) => n + x, 0) >= p.life) k++;
+  return Math.min(sy.length, p.life <= 2 ? Math.max(k, 1) : k);
+}
+/* (b) attack only with a positive expected outcome: through no ready blocker, past weaker blockers, or a trade that kills a body worth more */
+function smartAttackScore(p, a, W) {
+  if (SMART_OFF.attack) return legacyAttackScore(p, a, W);
+  const o = G.p[other(p.key)], oppB = o.spirits.filter(s => !s.exhausted && !s.noAB), sym = symOf(a), abp = bpOf(a);
+  const dmg = W.oppLife * lifeLoss(o.life, Math.min(sym, o.life));
+  if (!oppB.length) return dmg + 0.1;
+  const maxB = oppB.reduce((m, b) => Math.max(m, bpOf(b)), 0);
+  if (abp > maxB) {
+    const win = Math.max(0.5, Math.min(dmg, Math.min(...oppB.map(b => W.unit * unitValue(b, W))))) + 0.1, thr = cpuFlashThreat(o);
+    return thr && abp - maxB <= 3000 && o.life > sym ? win - W.risk * thr * W.unit * unitValue(a, W) * 0.5 : win;
+  }
+  if (abp === maxB) return o.life <= sym ? dmg : Math.min(...oppB.filter(b => bpOf(b) === maxB).map(b => unitValue(b, W))) - unitValue(a, W) - 0.5;   // an even trade only when their body is worth more
+  return -1;                                                                                               // a stronger blocker waits
+}
+/* (c) block by value: win or trade when it pays; a smaller body only blocks a hit that would end the game */
+function smartBlockScore(d, att, b, W) {
+  if (SMART_OFF.block) return cpuBlockScore(d, att, b, W);
+  if (symOf(att) < d.life && bpOf(b) < bpOf(att)) return -99;
+  return cpuBlockScore(d, att, b, W);
+}
+/* (d) core economy: keep the cores a held Flash Magic costs when leveling up (the Soul Core is never spent by the payment plan) */
+function smartFlashKeep(p) {
+  if (SMART_OFF.keep) return 0;
+  let k = 0;
+  for (const h of p.hand) { const c = CARDS[h.id]; if (c.type === 'Magic' && c.magic && c.magic.timing.includes('FLASH') && magicFx(c, 'flash')) { const n = effCost(p, c); if (n <= reserveTotal(p) && (!k || n < k)) k = n; } }
+  return k;
+}
+/* (e) Main Step: the Burst card is set last and is never a Spirit I can still pay for */
+function cpuBurstPick(p) {
+  const bs = p.hand.filter(h => CARDS[h.id].burst);
+  return cpuSmart(p) && !SMART_OFF.burst ? bs.find(h => !(isSpiritForm(CARDS[h.id]) && p.spirits.length < 6 && cpuCanPlay(p, h))) || null : bs[0] || null;
+}
+/* (h) mulligan: keep a hand with a Spirit I can play on the first turns and one more cheap card */
+function smartWantsRedraw(hand) {
+  if (SMART_OFF.redraw) return !(hand.some(h => CARDS[h.id].contract)) && hand.every(h => CARDS[h.id].cost > 3);
+  if (hand.some(h => CARDS[h.id].contract)) return false;
+  const cheap = hand.filter(h => CARDS[h.id].cost <= 4);
+  return !(cheap.length >= 2 && cheap.some(h => CARDS[h.id].type === 'Spirit'));
+}
