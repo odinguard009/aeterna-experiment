@@ -115,9 +115,8 @@ with sync_playwright() as p:
     chk('20 When Attacks and an ally "when attacks" trigger together: the human orders them', 'Order' in title(pg) and len([x for x in rows(pg) if 'ZT' in x]) == 2, [title(pg), rows(pg)])
     def wait_log(pg, *keys, ms=6000):
         # CI runners are slow: wait until every named effect has written its log line (2026-11-09 Regression flake on tests 21 / 23)
-        for _ in range(ms // 100):
-            if all(idx(pg, k) >= 0 for k in keys): return
-            pg.wait_for_timeout(100)
+        try: pg.wait_for_function("ks => ks.every(k => BS.G.history.some(t => t.includes(k)))", arg=list(keys), timeout=ms)
+        except Exception: pass
     first(pg, 'ZT Cheer'); settle(pg); wait_log(pg, 'ZT Cheer: [', 'ZT Striker: [')
     chk('21 ... the chosen one resolves first', 0 <= idx(pg, 'ZT Cheer: [') < idx(pg, 'ZT Striker: ['), ev(pg, H + ".slice(-5)"))
     def lifepool(human_turn):
