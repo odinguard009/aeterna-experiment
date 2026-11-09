@@ -113,7 +113,12 @@ with sync_playwright() as p:
     pg = page(b); scen(pg, {"players": {"player": {"cpu": False, "reserve": 4, "deck": ["BS75-001", "BS75-002"], "spirits": [{"id": "ZT-4", "cores": 1, "as": "st"}, {"id": "ZT-5", "cores": 1, "as": "ch"}]}, "opponent": {}}})
     run(pg, "await BS.fireFxMulti([{owner:BS.G.p.player,trigger:'ATTACKS',src:SC.st,ctx:{attacker:SC.st}},{owner:BS.G.p.player,trigger:'ALLY_ATTACKS',src:SC.st,ctx:{attacker:SC.st}}]);", 600)
     chk('20 When Attacks and an ally "when attacks" trigger together: the human orders them', 'Order' in title(pg) and len([x for x in rows(pg) if 'ZT' in x]) == 2, [title(pg), rows(pg)])
-    first(pg, 'ZT Cheer'); settle(pg)
+    def wait_log(pg, *keys, ms=6000):
+        # CI runners are slow: wait until every named effect has written its log line (2026-11-09 Regression flake on tests 21 / 23)
+        for _ in range(ms // 100):
+            if all(idx(pg, k) >= 0 for k in keys): return
+            pg.wait_for_timeout(100)
+    first(pg, 'ZT Cheer'); settle(pg); wait_log(pg, 'ZT Cheer: [', 'ZT Striker: [')
     chk('21 ... the chosen one resolves first', 0 <= idx(pg, 'ZT Cheer: [') < idx(pg, 'ZT Striker: ['), ev(pg, H + ".slice(-5)"))
     def lifepool(human_turn):
         pg = page(b)
@@ -125,7 +130,7 @@ with sync_playwright() as p:
         return pg
     pg = lifepool(True)
     chk('22 Life reduced: the human turn player orders his and the CPU\'s effects in one prompt', 'Order' in title(pg) and any('CPU' in x and 'ZT Mirage' in x for x in rows(pg)) and any('ZT Striker' in x and 'CPU' not in x for x in rows(pg)), rows(pg))
-    first(pg, 'ZT Mirage'); settle(pg)
+    first(pg, 'ZT Mirage'); settle(pg); wait_log(pg, 'ZT Mirage: [', 'ZT Striker: [')
     chk('23 ... the CPU Mirage resolved first because the turn player chose it', 0 <= idx(pg, 'ZT Mirage: [') < idx(pg, 'ZT Striker: ['), ev(pg, H + ".slice(-5)"))
     pg = b.new_page(); errs = []; ALLERR.append(errs); pg.on("pageerror", lambda e: errs.append(str(e)[:300])); pg.goto(OUT); ready(pg); ev(pg, ZT)
     scen(pg, {"turn": 4, "active": "opponent", "step": 5, "players": {"player": {"cpu": False, "reserve": 4, "deck": ["BS75-001", "BS75-002"]}, "opponent": {"reserve": 4, "deck": ["BS75-001", "BS75-002"], "spirits": [{"id": "ZT-4", "cores": 1, "as": "st"}]}}})
