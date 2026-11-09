@@ -38,14 +38,13 @@ const onlineResPlate = p => `<span class="gems">${gemsHTML(p.res, !!p.rs, 10)}</
 
 function onlineFieldCard(key, kind, f) {
   const card = CARDS[f.id]; if (!card) return '';
-  const plain = Math.max(0, f.c - (f.s ? 1 : 0));
   const stack = (f.u && f.u.length) ? `<div class="stack-badge">STK:${f.u.length}</div>` : '';
   const bp = isSpiritForm(card) ? f.bp : 'Lv' + f.lv;
   const pickable = ON.pick && ON.pick.uids.has(f.uid);
   const pickAtt = ON.pick && ON.pick.mark === f.uid;
   return `<div class="slot ${f.x && !f.h ? 'ex' : ''}"><div class="tcg-card ${f.x ? 'exhausted' : ''}${f.h ? ' heavy' : ''} ${f.s ? 'has-soul-core' : ''}${pickable ? ' pickable' : ''}${pickAtt ? ' pick-att' : ''}${cardCls(card)}${imgCls(f.id)}" style="${colorSty(card)}${imgSty(f.id)}" data-a="ofield" data-v="${key}:${kind}:${f.uid}">
     <div class="cost">${card.cost}</div><div class="type-badge">${f.u && f.u.length ? 'ADV' : card.contract ? 'CON' : card.token ? 'TOK' : card.type.substring(0, 3).toUpperCase()}${rebMark(card)}</div>
-    <div class="name">${nameHTML(card.name)}</div><div class="core-tag${f.s ? ' soul-active' : ''}${f.c ? '' : ' none'}" title="${f.c} core${f.c === 1 ? '' : 's'}${f.s ? ' (Soul Core included)' : ''}"><span class="gems">${gemsHTML(plain, f.s, 6)}</span><span class="sr-only">C:${f.c}${f.s ? ' S' : ''}</span></div>${stack}<div class="bp">${bp}</div>${isSpiritForm(card) ? `<span class="lv-dia" aria-hidden="true" title="Level ${f.lv}"><b>${f.lv}</b></span>` : ''}${magBtnHTML(f.id, f.uid)}${symBadgeHTML(f.id)}</div></div>`;
+    <div class="name">${nameHTML(card.name)}</div>${coreTagHTML(f.c, !!f.s)}${stack}<div class="bp">${bp}</div>${isSpiritForm(card) ? `<span class="lv-dia" aria-hidden="true" title="Level ${f.lv}"><b>${f.lv}</b></span>` : ''}${magBtnHTML(f.id, f.uid)}${symBadgeHTML(f.id)}</div></div>`;
 }
 function onlineHandCard(id, uid, dim) {
   const card = CARDS[id]; if (!card) return '';

@@ -51,7 +51,7 @@ for (const screen of ['pc', 'phone']) {
     assert.equal(await page.evaluate(() => document.querySelector('#db-deck [data-a="db-tab"][data-v="look"]').getAttribute('aria-selected')), 'true');
     const n = await page.evaluate(() => ['sleeve', 'core', 'soul'].map(k => document.querySelectorAll(`#db-look [data-v^="${k}:"]`).length));
     assert.deepEqual(n, [6, 9, 9]);
-    assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('#db-look [aria-pressed="true"]')].map(b => b.dataset.v)), ['sleeve:silver', 'core:blue', 'soul:red'], 'defaults');
+    assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('#db-look [aria-pressed="true"]')].map(b => b.dataset.v)), ['core:blue', 'soul:red', 'glow:soft', 'sleeve:silver'], 'defaults');
     // U94-2 flaky phase 1 (roadmap-open, "never skip the test"): stage messages + storage diagnostics on failure; behaviour otherwise unchanged.
     const diagNow = () => page.evaluate(() => { try { const raw = localStorage.getItem('bse.slots.v1'); let p = null; try { p = JSON.parse(raw); } catch (x) {} const a = BS.ACTIVE_SLOT, sp = p && Array.isArray(p.slots) ? (p.slots[a] || null) : null, s = (BS.SLOTS()[a] || null);
       return { u94: sessionStorage.getItem('u94'), rawLen: raw == null ? null : raw.length, parseOk: p ? 1 : 0, savedActive: p ? p.active : null, savedLook: sp && sp.look ? sp.look : null, active: a, memLook: s ? s.look : null }; } catch (x) { return { diagError: String(x && x.message).slice(0, 160) }; } });
@@ -65,9 +65,9 @@ for (const screen of ['pc', 'phone']) {
     // actually be in localStorage (a write that never arrives is a real failure); after it, the restored slot is awaited the
     // same way. Timing races on a loaded box used to be read as a lost look; the bounded wait keeps the failure it loses.
     for (const v of ['sleeve:jade', 'core:red', 'soul:gold']) await page.click(`#db-look [data-v="${v}"]`);
-    await lookAssert('after clicks, before reload', { sleeve: 'jade', core: 'red', soul: 'gold' });
+    await lookAssert('after clicks, before reload', { sleeve: 'jade', core: 'red', soul: 'gold', glow: 'soft' });
     try {
-      await page.waitForFunction(v => { const raw = localStorage.getItem('bse.slots.v1'); let p = null; try { p = JSON.parse(raw || 'null'); } catch (x) {} const sp = p && p.slots ? p.slots[BS.ACTIVE_SLOT] : null; return JSON.stringify(sp && sp.look || null) === JSON.stringify(v); }, { sleeve: 'jade', core: 'red', soul: 'gold' }, { timeout: 8000 });
+      await page.waitForFunction(v => { const raw = localStorage.getItem('bse.slots.v1'); let p = null; try { p = JSON.parse(raw || 'null'); } catch (x) {} const sp = p && p.slots ? p.slots[BS.ACTIVE_SLOT] : null; return JSON.stringify(sp && sp.look || null) === JSON.stringify(v); }, { sleeve: 'jade', core: 'red', soul: 'gold', glow: 'soft' }, { timeout: 8000 });
     } catch (e) {
       throw new Error(`U94-2 ${screen}: the look never reached localStorage before the reload; diagnostics: ${JSON.stringify(await diagNow())}`);
     }
@@ -78,18 +78,18 @@ for (const screen of ['pc', 'phone']) {
     // BS.loadSlots() here: the payload written by the deck builder must parse back into the slot look.
     // A smaller loop than a reload, and the same claim: what was saved is what the app restores.
     await page.evaluate(() => { BS.loadSlots(); return 1; });
-    await lookAssert('after reload', { sleeve: 'jade', core: 'red', soul: 'gold' });
+    await lookAssert('after reload', { sleeve: 'jade', core: 'red', soul: 'gold', glow: 'soft' });
     assert.deepEqual(errors, [], 'U94-2 page errors must stay empty');
   });
 }
 
-test('U94-3 the Deck look colours your cores and sleeve on the board; the CPU keeps the default look', async () => {
+test('U94-3 the Deck look colours your cores and sleeve on the board; the CPU side uses the same core colours (2026-11-09 B1)', async () => {
   const { page, errors } = await open('pc');
   const r = await page.evaluate(() => {
     BS.SLOTS()[BS.ACTIVE_SLOT].look = { sleeve: 'jade', core: 'red', soul: 'gold' }; BS.testSetup();
     const v = (sel, p) => { const e = document.querySelector(sel); return e ? getComputedStyle(e).getPropertyValue(p).trim() : null; };
     return { you: v('#view-playmat .side-you .g-core', '--ae-core2'), cpu: v('#view-playmat .side-cpu .g-core', '--ae-core2'), sl: v('#view-playmat .side-you .sleeve', '--sl-tint'), cslv: v('#view-playmat .side-cpu .sleeve', '--sl-tint') };
   });
-  assert.equal(r.you, '#e5484d'); assert.equal(r.cpu, '#3a8cf0'); assert.equal(r.sl, '#6fe0b8'); assert.notEqual(r.cslv, '#6fe0b8');
+  assert.equal(r.you, '#e5484d'); assert.equal(r.cpu, '#e5484d'); assert.equal(r.sl, '#6fe0b8'); assert.notEqual(r.cslv, '#6fe0b8');
   assert.deepEqual(errors, []);
 });

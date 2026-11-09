@@ -66,9 +66,13 @@ function gemsHTML(n, soul, max) {
   max = max || 8; const k = Math.max(0, Math.min(n, max));
   return '<i class="g-core" aria-hidden="true"></i>'.repeat(k) + (soul ? '<i class="g-soul" aria-hidden="true"></i>' : '') + (n > max ? `<em class="g-more">+${n - max}</em>` : '');
 }
+/* 2026-11-09 B2: `cores` never includes the Soul Core (totalCores = cores + soul), so the tag shows `cores` plain gems plus the Soul gem and is hidden only when the card holds neither */
+function coreTagHTML(cores, soul) {
+  const total = cores + (soul ? 1 : 0);
+  return `<div class="core-tag${soul ? ' soul-active' : ''}${total ? '' : ' none'}" title="${total} core${total === 1 ? '' : 's'}${soul ? ' (Soul Core included)' : ''}"><span class="gems">${gemsHTML(cores, soul, 6)}</span><span class="sr-only">C:${total}${soul ? ' S' : ''}</span></div>`;
+}
 function fieldCardHTML(key, kind, f) {
   const card = CARDS[f.id];
-  const plain = Math.max(0, f.cores - (f.soul ? 1 : 0));
   const stack = f.under.length ? `<div class="stack-badge">STK:${f.under.length}</div>` : '';
   const bp = isSpiritForm(card) ? bpOf(f) : 'Lv' + lvNo(f);
   const sel = PEEK && PEEK.cfg.selected ? PEEK.cfg.selected(f.uid) : 0;
@@ -78,7 +82,7 @@ function fieldCardHTML(key, kind, f) {
   const mk = own ? marksHTML(own, f) : '';
   return `<div class="fslot ${f.exhausted && !f.heavy ? 'ex' : ''}${f.brave ? ' has-brave' : ''}${mk ? ' has-marks' : ''}">${braveUnderHTML(f)}<div class="tcg-card${glow} ${f.exhausted ? 'exhausted' : ''}${f.heavy ? ' heavy' : ''} ${f.soul ? 'has-soul-core' : ''}${pk}${cardCls(card)}${imgCls(f.id)}" style="${colorSty(card)}${imgSty(f.id)}" data-a="field" data-v="${key}:${kind}:${f.uid}">
     ${selB}<div class="cost">${card.cost}</div><div class="type-badge">${f.under.length ? 'ADV' : card.contract ? 'CON' : card.token ? 'TOK' : card.type.substring(0, 3).toUpperCase()}${rebMark(card)}</div>
-    <div class="name">${nameHTML(card.name)}</div><div class="core-tag${f.soul ? ' soul-active' : ''}${f.cores ? '' : ' none'}" title="${f.cores} core${f.cores === 1 ? '' : 's'}${f.soul ? ' (Soul Core included)' : ''}"><span class="gems">${gemsHTML(plain, f.soul, 6)}</span><span class="sr-only">C:${f.cores}${f.soul ? ' S' : ''}</span></div>${stack}<div class="bp">${bp}</div>${isSpiritForm(card) ? `<span class="lv-dia" aria-hidden="true" title="Level ${lvNo(f)}"><b>${lvNo(f)}</b></span>` : ''}${magBtnHTML(f.id, f.uid)}${symBadgeHTML(f.id)}</div>${mk}</div>`;
+    <div class="name">${nameHTML(card.name)}</div>${coreTagHTML(f.cores, f.soul)}${stack}<div class="bp">${bp}</div>${isSpiritForm(card) ? `<span class="lv-dia" aria-hidden="true" title="Level ${lvNo(f)}"><b>${lvNo(f)}</b></span>` : ''}${magBtnHTML(f.id, f.uid)}${symBadgeHTML(f.id)}</div>${mk}</div>`;
 }
 function rowHTML(title, scroll, key, items, emptyText, cls, pad, tag, cells) {       // items: [{kind, f}]; tag (v0.155.0): the hand-count tag beside a Nexus
   return `<div class="field-row-wrapper ${cls || ''}"><div class="row-header-badge"><span>${title}</span></div>${tag || ''}
@@ -189,9 +193,11 @@ const SLEEVE_MUL = { crimson: '#ff2e44', azure: '#3d86ff', jade: '#22cf95', gold
 const sleeveMul = n => SLEEVE_MUL[n] || '';
 const CORE_LOOKS = { blue: ['#cfe8ff', '#3a8cf0', '#0b3f8a'], red: ['#ffd0d0', '#e5484d', '#7a0f16'], purple: ['#eadcff', '#9b6bff', '#3d1a7a'], green: ['#d3f7e0', '#2fbf71', '#0d5530'],
   white: ['#ffffff', '#d9dee6', '#7d8696'], yellow: ['#fff6c2', '#ffe14a', '#8a6d00'], gold: ['#ffe9b0', '#c9952a', '#6b4a0c'], silver: ['#ffffff', '#b8c0cc', '#5d6676'], onyx: ['#8a93a3', '#2a303b', '#05070a'] };
+/* 2026-11-09 B1: Soul-Core-only option; the Soul Core has every plain-core setting (colour) plus this glow */
+const SOUL_GLOW = { off: '0px', soft: '3px', strong: '8px' };
 function deckLook(i) {
   const l = (SLOTS[i] && SLOTS[i].look) || {};
-  return { sleeve: SLEEVE_TINTS[l.sleeve] ? l.sleeve : 'silver', core: CORE_LOOKS[l.core] ? l.core : 'blue', soul: CORE_LOOKS[l.soul] ? l.soul : 'red' };
+  return { sleeve: SLEEVE_TINTS[l.sleeve] ? l.sleeve : 'silver', core: CORE_LOOKS[l.core] ? l.core : 'blue', soul: CORE_LOOKS[l.soul] ? l.soul : 'red', glow: SOUL_GLOW[l.glow] ? l.glow : 'soft' };
 }
 const coreVars = (k, n) => CORE_LOOKS[n].map((c, j) => `--ae-${k}${j + 1}:${c}`).join(';');
 /* v0.95.0 U7 part 2: your own sleeve picture per deck slot (IndexedDB key '~sleeve:<slot>'), multiplied with the tint (Silver = as it is) */
@@ -206,7 +212,7 @@ const cssUrl = u => (u === CARD_BACK_URL ? 'var(--card-back)' : `url("${u}")`); 
 const sleeveImgCss = (sel, i, tint) => sleeveSrc(i) ? `${sel}{background:${cssUrl(sleeveSrc(i))} center/cover${sleeveMul(tint) ? `,${sleeveMul(tint)}` : ''};background-blend-mode:multiply}${sel.split(',').map(x => `${x}::before,${x}::after`).join(',')}{display:none}` : '';   // each selector of a list gets its own ::before / ::after (a joined list hid the player's sleeve itself, 2026-11-09)
 function applyLook() {
   loadCardBack();                                     // your side of the board (and the hand row) takes the active deck's look; the CPU keeps the default
-  const L = deckLook(ACTIVE_SLOT), css = `#view-playmat .side-you{--sl-tint:${SLEEVE_TINTS[L.sleeve]};${coreVars('core', L.core)};${coreVars('soul', L.soul)}}` + sleeveImgCss('#view-playmat .side-you .sleeve,.db-mini .sleeve', ACTIVE_SLOT, L.sleeve)
+  const L = deckLook(ACTIVE_SLOT), css = `:root,#view-playmat .side-you,#view-playmat .side-cpu{${coreVars('core', L.core)};${coreVars('soul', L.soul)};--ae-glow:${SOUL_GLOW[L.glow]}}#view-playmat .side-you{--sl-tint:${SLEEVE_TINTS[L.sleeve]}}` + sleeveImgCss('#view-playmat .side-you .sleeve,.db-mini .sleeve', ACTIVE_SLOT, L.sleeve)
     + SLOTS.map((s, i) => sleeveImgCss(`.dk-tile[data-v="${i}"]:not(.st) .dk-sl`, i, deckLook(i).sleeve)).join('')
     + (CARD_BACK_OK ? `#view-playmat .side-cpu .sleeve,#view-playmat .cpu-sleeve{background:var(--card-back) center/cover}#view-playmat .side-cpu .sleeve::before,#view-playmat .side-cpu .sleeve::after,#view-playmat .cpu-sleeve::before,#view-playmat .cpu-sleeve::after{display:none}` : '');
   /** @type {HTMLElement} */

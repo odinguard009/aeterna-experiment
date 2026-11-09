@@ -396,7 +396,7 @@ html.layout-mobile .ae-step{display:none;}
 .g-core,.g-soul{position:relative;display:inline-block;flex:none;font-style:normal;}
 .g-core{width:11px;height:11px;clip-path:polygon(50% 0,100% 38%,81% 100%,19% 100%,0 38%);background:conic-gradient(from 18deg at 50% 56%,var(--ae-core1) 0 72deg,var(--ae-core2) 72deg 144deg,var(--ae-core3) 144deg 216deg,var(--ae-core2) 216deg 288deg,var(--ae-core1) 288deg);filter:drop-shadow(0 0 2px var(--ae-core2));}
 .g-core::before{content:"";position:absolute;inset:26% 26% 30%;clip-path:polygon(50% 0,100% 38%,81% 100%,19% 100%,0 38%);background:linear-gradient(160deg,#ffffffcc,var(--ae-core1) 45%,var(--ae-core2));}
-.g-soul{width:14px;height:14px;clip-path:polygon(50% 0,100% 38%,81% 100%,19% 100%,0 38%);background:linear-gradient(150deg,#ffffff,#b9c0ca 35%,#eef1f5 55%,#6f7887 100%);filter:drop-shadow(0 0 3px var(--ae-soul2));}
+.g-soul{width:14px;height:14px;clip-path:polygon(50% 0,100% 38%,81% 100%,19% 100%,0 38%);background:linear-gradient(150deg,#ffffff,#b9c0ca 35%,#eef1f5 55%,#6f7887 100%);filter:drop-shadow(0 0 var(--ae-glow,3px) var(--ae-soul2));}
 .g-soul::after{content:"";position:absolute;inset:22% 22% 18%;clip-path:polygon(50% 0,100% 38%,81% 100%,19% 100%,0 38%);background:radial-gradient(circle at 40% 35%,var(--ae-soul1) 0 12%,var(--ae-soul2) 45%,var(--ae-soul3) 100%);}
 .gems.sm .g-core{width:8px;height:8px;}.gems.sm .g-soul{width:10px;height:10px;}
 .g-more{font-style:normal;font-size:calc(9px*var(--t));font-weight:800;color:var(--ae-text2);}
@@ -480,7 +480,7 @@ html.layout-pc #view-playmat .inline-next-btn{width:62px;height:62px;}
 #view-playmat .tcg-card.has-img .bp{background:none;}
 #view-playmat .tcg-card .core-tag{background:#000000a0;border:0;padding:2px 1px;min-height:13px;}
 #view-playmat .tcg-card .core-tag.soul-active{background:#000000a0;border:0;}
-#view-playmat .tcg-card .core-tag .g-core{width:9px;height:9px;}#view-playmat .tcg-card .core-tag .g-soul{width:11px;height:11px;}
+#view-playmat .tcg-card .core-tag .g-core{width:9px;height:9px;}#view-playmat .tcg-card .core-tag .g-soul{width:13px;height:13px;}
 #view-playmat .lv-dia{position:absolute;right:5px;bottom:25px;z-index:4;width:12px;height:12px;transform:rotate(45deg);background:var(--you);display:flex;align-items:center;justify-content:center;pointer-events:none;}
 #view-playmat .lv-dia b{transform:rotate(-45deg);font-size:calc(8px*var(--t));font-weight:900;color:var(--you-ink);}
 #view-playmat .side-cpu .lv-dia{background:var(--cpu);}#view-playmat .side-cpu .lv-dia b{color:var(--cpu-ink);}
@@ -904,7 +904,7 @@ html:not(.layout-pc) .ae-eff{padding:4px 30px 4px 10px;}html:not(.layout-pc) .ae
 .ae-a-land{position:fixed;pointer-events:none;border-radius:4px;box-shadow:0 0 0 2px var(--you),0 0 14px var(--you);animation:ae-land .35s ease-out forwards;}
 .ae-a-land.cpu{box-shadow:0 0 0 2px var(--cpu),0 0 14px var(--cpu);}
 @keyframes ae-land{from{opacity:.95;transform:scale(1);}to{opacity:0;transform:scale(1.1);}}
-.ae-a-fly.soul{background:linear-gradient(150deg,#fff,#b9c0ca 35%,#eef1f5 55%,#6f7887);filter:drop-shadow(0 0 6px var(--ae-soul2));}
+.ae-a-fly.soul{background:radial-gradient(circle at 40% 38%,var(--ae-soul1) 0 14%,var(--ae-soul2) 50%,var(--ae-soul3));filter:drop-shadow(0 0 calc(var(--ae-glow,3px) + 3px) var(--ae-soul2));}
 .ae-a-flip{overflow:hidden;animation:aeFlip .8s ease-out both;}.ae-a-flip .cface{width:100%;height:100%;}
 @keyframes aeFlip{0%{transform:perspective(500px) rotateY(90deg) scale(.6);opacity:0;}35%{transform:perspective(500px) rotateY(0) scale(1);opacity:1;}80%{opacity:1;}100%{transform:scale(1.05);opacity:0;}}
 .ae-tools .s{display:none;}
@@ -13749,9 +13749,13 @@ function gemsHTML(n, soul, max) {
   max = max || 8; const k = Math.max(0, Math.min(n, max));
   return '<i class="g-core" aria-hidden="true"></i>'.repeat(k) + (soul ? '<i class="g-soul" aria-hidden="true"></i>' : '') + (n > max ? `<em class="g-more">+${n - max}</em>` : '');
 }
+/* 2026-11-09 B2: `cores` never includes the Soul Core (totalCores = cores + soul), so the tag shows `cores` plain gems plus the Soul gem and is hidden only when the card holds neither */
+function coreTagHTML(cores, soul) {
+  const total = cores + (soul ? 1 : 0);
+  return `<div class="core-tag${soul ? ' soul-active' : ''}${total ? '' : ' none'}" title="${total} core${total === 1 ? '' : 's'}${soul ? ' (Soul Core included)' : ''}"><span class="gems">${gemsHTML(cores, soul, 6)}</span><span class="sr-only">C:${total}${soul ? ' S' : ''}</span></div>`;
+}
 function fieldCardHTML(key, kind, f) {
   const card = CARDS[f.id];
-  const plain = Math.max(0, f.cores - (f.soul ? 1 : 0));
   const stack = f.under.length ? `<div class="stack-badge">STK:${f.under.length}</div>` : '';
   const bp = isSpiritForm(card) ? bpOf(f) : 'Lv' + lvNo(f);
   const sel = PEEK && PEEK.cfg.selected ? PEEK.cfg.selected(f.uid) : 0;
@@ -13761,7 +13765,7 @@ function fieldCardHTML(key, kind, f) {
   const mk = own ? marksHTML(own, f) : '';
   return `<div class="fslot ${f.exhausted && !f.heavy ? 'ex' : ''}${f.brave ? ' has-brave' : ''}${mk ? ' has-marks' : ''}">${braveUnderHTML(f)}<div class="tcg-card${glow} ${f.exhausted ? 'exhausted' : ''}${f.heavy ? ' heavy' : ''} ${f.soul ? 'has-soul-core' : ''}${pk}${cardCls(card)}${imgCls(f.id)}" style="${colorSty(card)}${imgSty(f.id)}" data-a="field" data-v="${key}:${kind}:${f.uid}">
     ${selB}<div class="cost">${card.cost}</div><div class="type-badge">${f.under.length ? 'ADV' : card.contract ? 'CON' : card.token ? 'TOK' : card.type.substring(0, 3).toUpperCase()}${rebMark(card)}</div>
-    <div class="name">${nameHTML(card.name)}</div><div class="core-tag${f.soul ? ' soul-active' : ''}${f.cores ? '' : ' none'}" title="${f.cores} core${f.cores === 1 ? '' : 's'}${f.soul ? ' (Soul Core included)' : ''}"><span class="gems">${gemsHTML(plain, f.soul, 6)}</span><span class="sr-only">C:${f.cores}${f.soul ? ' S' : ''}</span></div>${stack}<div class="bp">${bp}</div>${isSpiritForm(card) ? `<span class="lv-dia" aria-hidden="true" title="Level ${lvNo(f)}"><b>${lvNo(f)}</b></span>` : ''}${magBtnHTML(f.id, f.uid)}${symBadgeHTML(f.id)}</div>${mk}</div>`;
+    <div class="name">${nameHTML(card.name)}</div>${coreTagHTML(f.cores, f.soul)}${stack}<div class="bp">${bp}</div>${isSpiritForm(card) ? `<span class="lv-dia" aria-hidden="true" title="Level ${lvNo(f)}"><b>${lvNo(f)}</b></span>` : ''}${magBtnHTML(f.id, f.uid)}${symBadgeHTML(f.id)}</div>${mk}</div>`;
 }
 function rowHTML(title, scroll, key, items, emptyText, cls, pad, tag, cells) {       // items: [{kind, f}]; tag (v0.155.0): the hand-count tag beside a Nexus
   return `<div class="field-row-wrapper ${cls || ''}"><div class="row-header-badge"><span>${title}</span></div>${tag || ''}
@@ -13872,9 +13876,11 @@ const SLEEVE_MUL = { crimson: '#ff2e44', azure: '#3d86ff', jade: '#22cf95', gold
 const sleeveMul = n => SLEEVE_MUL[n] || '';
 const CORE_LOOKS = { blue: ['#cfe8ff', '#3a8cf0', '#0b3f8a'], red: ['#ffd0d0', '#e5484d', '#7a0f16'], purple: ['#eadcff', '#9b6bff', '#3d1a7a'], green: ['#d3f7e0', '#2fbf71', '#0d5530'],
   white: ['#ffffff', '#d9dee6', '#7d8696'], yellow: ['#fff6c2', '#ffe14a', '#8a6d00'], gold: ['#ffe9b0', '#c9952a', '#6b4a0c'], silver: ['#ffffff', '#b8c0cc', '#5d6676'], onyx: ['#8a93a3', '#2a303b', '#05070a'] };
+/* 2026-11-09 B1: Soul-Core-only option; the Soul Core has every plain-core setting (colour) plus this glow */
+const SOUL_GLOW = { off: '0px', soft: '3px', strong: '8px' };
 function deckLook(i) {
   const l = (SLOTS[i] && SLOTS[i].look) || {};
-  return { sleeve: SLEEVE_TINTS[l.sleeve] ? l.sleeve : 'silver', core: CORE_LOOKS[l.core] ? l.core : 'blue', soul: CORE_LOOKS[l.soul] ? l.soul : 'red' };
+  return { sleeve: SLEEVE_TINTS[l.sleeve] ? l.sleeve : 'silver', core: CORE_LOOKS[l.core] ? l.core : 'blue', soul: CORE_LOOKS[l.soul] ? l.soul : 'red', glow: SOUL_GLOW[l.glow] ? l.glow : 'soft' };
 }
 const coreVars = (k, n) => CORE_LOOKS[n].map((c, j) => `--ae-${k}${j + 1}:${c}`).join(';');
 /* v0.95.0 U7 part 2: your own sleeve picture per deck slot (IndexedDB key '~sleeve:<slot>'), multiplied with the tint (Silver = as it is) */
@@ -13889,7 +13895,7 @@ const cssUrl = u => (u === CARD_BACK_URL ? 'var(--card-back)' : `url("${u}")`); 
 const sleeveImgCss = (sel, i, tint) => sleeveSrc(i) ? `${sel}{background:${cssUrl(sleeveSrc(i))} center/cover${sleeveMul(tint) ? `,${sleeveMul(tint)}` : ''};background-blend-mode:multiply}${sel.split(',').map(x => `${x}::before,${x}::after`).join(',')}{display:none}` : '';   // each selector of a list gets its own ::before / ::after (a joined list hid the player's sleeve itself, 2026-11-09)
 function applyLook() {
   loadCardBack();                                     // your side of the board (and the hand row) takes the active deck's look; the CPU keeps the default
-  const L = deckLook(ACTIVE_SLOT), css = `#view-playmat .side-you{--sl-tint:${SLEEVE_TINTS[L.sleeve]};${coreVars('core', L.core)};${coreVars('soul', L.soul)}}` + sleeveImgCss('#view-playmat .side-you .sleeve,.db-mini .sleeve', ACTIVE_SLOT, L.sleeve)
+  const L = deckLook(ACTIVE_SLOT), css = `:root,#view-playmat .side-you,#view-playmat .side-cpu{${coreVars('core', L.core)};${coreVars('soul', L.soul)};--ae-glow:${SOUL_GLOW[L.glow]}}#view-playmat .side-you{--sl-tint:${SLEEVE_TINTS[L.sleeve]}}` + sleeveImgCss('#view-playmat .side-you .sleeve,.db-mini .sleeve', ACTIVE_SLOT, L.sleeve)
     + SLOTS.map((s, i) => sleeveImgCss(`.dk-tile[data-v="${i}"]:not(.st) .dk-sl`, i, deckLook(i).sleeve)).join('')
     + (CARD_BACK_OK ? `#view-playmat .side-cpu .sleeve,#view-playmat .cpu-sleeve{background:var(--card-back) center/cover}#view-playmat .side-cpu .sleeve::before,#view-playmat .side-cpu .sleeve::after,#view-playmat .cpu-sleeve::before,#view-playmat .cpu-sleeve::after{display:none}` : '');
   /** @type {HTMLElement} */
@@ -14339,12 +14345,10 @@ function renderDbLook() {
   const grid = (k, list, sw) => `<div class="dgrp"><span>${k === 'soul' ? 'Soul Core' : 'Core'}</span></div><div class="db-lkg">${Object.keys(list).map(n =>
     `<button class="db-lkb" data-a="db-look" data-v="${k}:${n}" aria-pressed="${L[k] === n}" title="${cap(n)}">${sw(n)}<span>${cap(n)}</span></button>`).join('')}</div>`;
   const img = sleeveSrc(ACTIVE_SLOT);
-  $('db-look').innerHTML = `<div class="dgrp"><span>Sleeve</span><b>${cap(L.sleeve)}</b></div><div class="row" style="gap:12px;flex-wrap:wrap"><div style="width:74px"><div class="cf back${img ? ' up' : ''}" style="--sl:${tint};${img ? `--sleeveimg:${cssUrl(img)};${sleeveMul(L.sleeve) ? `--slmul:${sleeveMul(L.sleeve)}` : ''}` : ''}"></div></div>
+  $('db-look').innerHTML = grid('core', CORE_LOOKS, n => `<i class="g-core" style="${coreVars('core', n)}" aria-hidden="true"></i>`) + grid('soul', CORE_LOOKS, n => `<i class="g-soul" style="${coreVars('soul', n)}" aria-hidden="true"></i>`) + `<div class="dgrp"><span>Soul Core glow</span><b>Soul Core only</b></div><div class="db-lkg">${Object.keys(SOUL_GLOW).map(n => `<button class="db-lkb" data-a="db-look" data-v="glow:${n}" aria-pressed="${L.glow === n}"><i class="g-soul" style="${coreVars('soul', L.soul)};--ae-glow:${SOUL_GLOW[n]}" aria-hidden="true"></i><span>${cap(n)}</span></button>`).join('')}</div>` + `<div class="dgrp"><span>Sleeve</span><b>${cap(L.sleeve)}</b></div><div class="row" style="gap:12px;flex-wrap:wrap"><div style="width:74px"><div class="cf back${img ? ' up' : ''}" style="--sl:${tint};${img ? `--sleeveimg:${cssUrl(img)};${sleeveMul(L.sleeve) ? `--slmul:${sleeveMul(L.sleeve)}` : ''}` : ''}"></div></div>
     <div class="row" style="gap:8px;flex-wrap:wrap;flex:1">${Object.keys(SLEEVE_TINTS).map(n => `<button class="pip${L.sleeve === n ? ' on' : ''}" style="--c:${SLEEVE_TINTS[n]}" data-a="db-look" data-v="sleeve:${n}" aria-pressed="${L.sleeve === n}" aria-label="Sleeve ${cap(n)}" title="${cap(n)}"><i></i></button>`).join('')}
     <label class="btn sm ae-upl"><span>Upload</span><input id="db-sl-up" type="file" accept="image/*" aria-label="Upload a sleeve picture"></label>${SLEEVE_IMG[ACTIVE_SLOT] ? '<button class="btn sm" data-a="db-sl-clear">Remove</button>' : img ? '<span class="sub">Default: card back</span>' : ''}</div></div>`
     + `<div class="dgrp"><span>Deck cover</span><b>shown in My decks</b></div>` + (sp.length ? `<div class="row" style="gap:8px;overflow:auto;padding:4px 2px 10px">${sp.map(id => `<button style="border:0;background:none;padding:0;width:58px;flex:none;${cov === id ? 'outline:3px solid var(--yes);outline-offset:2px;border-radius:7px' : ''}" data-a="db-cover" data-v="${id}" aria-pressed="${cov === id}" aria-label="Cover: ${esc(CARDS[id].name)}">${cardFaceHTML(CARDS[id], false)}</button>`).join('')}</div>` : '<div class="sub">Add a Spirit to pick a cover.</div>')
-    + grid('core', CORE_LOOKS, n => `<i class="g-core" style="${coreVars('core', n)}" aria-hidden="true"></i>`)
-    + grid('soul', CORE_LOOKS, n => `<i class="g-soul" style="${coreVars('soul', n)}" aria-hidden="true"></i>`)
     + `<div class="dgrp"><span>Preview on the playmat</span></div><div class="card flat" style="padding:12px;display:flex;gap:10px;align-items:flex-end;background:linear-gradient(180deg,var(--bg1),var(--bg2))"><div style="width:56px"><div class="cf back${img ? ' up' : ''}" style="--sl:${tint};${img ? `--sleeveimg:${cssUrl(img)};${sleeveMul(L.sleeve) ? `--slmul:${sleeveMul(L.sleeve)}` : ''}` : ''}"></div></div>${coverTop.map(id => `<div style="width:56px">${cardFaceHTML(CARDS[id], false)}</div>`).join('')}</div>`;
 }
 function dbCover(id) { const sl = SLOTS[ACTIVE_SLOT]; if (sl.cover === id) delete sl.cover; else if (PLAYER_DECK[id]) sl.cover = id; saveDeck(); renderDbLook(); }
@@ -14361,7 +14365,7 @@ async function dbSleeveClear() {
   await idbTx('readwrite', st => st.delete('~sleeve:' + i)); applyLook(); renderDbLook();
 }
 function dbLook(v) {
-  const [k, n] = v.split(':'); if (!['sleeve', 'core', 'soul'].includes(k) || !(k === 'sleeve' ? SLEEVE_TINTS : CORE_LOOKS)[n]) return;
+  const [k, n] = v.split(':'); if (!['sleeve', 'core', 'soul', 'glow'].includes(k) || !(k === 'sleeve' ? SLEEVE_TINTS : k === 'glow' ? SOUL_GLOW : CORE_LOOKS)[n]) return;
   SLOTS[ACTIVE_SLOT].look = Object.assign(deckLook(ACTIVE_SLOT), { [k]: n }); saveDeck(); applyLook(); renderDbLook();
 }
 function dbToggle(group, v) {
@@ -15465,14 +15469,13 @@ const onlineResPlate = p => `<span class="gems">${gemsHTML(p.res, !!p.rs, 10)}</
 
 function onlineFieldCard(key, kind, f) {
   const card = CARDS[f.id]; if (!card) return '';
-  const plain = Math.max(0, f.c - (f.s ? 1 : 0));
   const stack = (f.u && f.u.length) ? `<div class="stack-badge">STK:${f.u.length}</div>` : '';
   const bp = isSpiritForm(card) ? f.bp : 'Lv' + f.lv;
   const pickable = ON.pick && ON.pick.uids.has(f.uid);
   const pickAtt = ON.pick && ON.pick.mark === f.uid;
   return `<div class="slot ${f.x && !f.h ? 'ex' : ''}"><div class="tcg-card ${f.x ? 'exhausted' : ''}${f.h ? ' heavy' : ''} ${f.s ? 'has-soul-core' : ''}${pickable ? ' pickable' : ''}${pickAtt ? ' pick-att' : ''}${cardCls(card)}${imgCls(f.id)}" style="${colorSty(card)}${imgSty(f.id)}" data-a="ofield" data-v="${key}:${kind}:${f.uid}">
     <div class="cost">${card.cost}</div><div class="type-badge">${f.u && f.u.length ? 'ADV' : card.contract ? 'CON' : card.token ? 'TOK' : card.type.substring(0, 3).toUpperCase()}${rebMark(card)}</div>
-    <div class="name">${nameHTML(card.name)}</div><div class="core-tag${f.s ? ' soul-active' : ''}${f.c ? '' : ' none'}" title="${f.c} core${f.c === 1 ? '' : 's'}${f.s ? ' (Soul Core included)' : ''}"><span class="gems">${gemsHTML(plain, f.s, 6)}</span><span class="sr-only">C:${f.c}${f.s ? ' S' : ''}</span></div>${stack}<div class="bp">${bp}</div>${isSpiritForm(card) ? `<span class="lv-dia" aria-hidden="true" title="Level ${f.lv}"><b>${f.lv}</b></span>` : ''}${magBtnHTML(f.id, f.uid)}${symBadgeHTML(f.id)}</div></div>`;
+    <div class="name">${nameHTML(card.name)}</div>${coreTagHTML(f.c, !!f.s)}${stack}<div class="bp">${bp}</div>${isSpiritForm(card) ? `<span class="lv-dia" aria-hidden="true" title="Level ${f.lv}"><b>${f.lv}</b></span>` : ''}${magBtnHTML(f.id, f.uid)}${symBadgeHTML(f.id)}</div></div>`;
 }
 function onlineHandCard(id, uid, dim) {
   const card = CARDS[id]; if (!card) return '';

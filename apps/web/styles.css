@@ -442,7 +442,7 @@ html[data-ts="small"]{--t:.9;--tb:.92}html[data-ts="large"]{--t:1.15;--tb:1.12}h
   .g-core, .g-soul { position: relative; display: inline-block; flex: none; font-style: normal; }
   .g-core { width: 11px; height: 11px; clip-path: polygon(50% 0, 100% 38%, 81% 100%, 19% 100%, 0 38%); background: conic-gradient(from 18deg at 50% 56%, var(--ae-core1) 0 72deg, var(--ae-core2) 72deg 144deg, var(--ae-core3) 144deg 216deg, var(--ae-core2) 216deg 288deg, var(--ae-core1) 288deg); filter: drop-shadow(0 0 2px var(--ae-core2)); }
   .g-core::before { content: ""; position: absolute; inset: 26% 26% 30%; clip-path: polygon(50% 0, 100% 38%, 81% 100%, 19% 100%, 0 38%); background: linear-gradient(160deg, #ffffffcc, var(--ae-core1) 45%, var(--ae-core2)); }
-  .g-soul { width: 14px; height: 14px; clip-path: polygon(50% 0, 100% 38%, 81% 100%, 19% 100%, 0 38%); background: linear-gradient(150deg, #ffffff, #b9c0ca 35%, #eef1f5 55%, #6f7887 100%); filter: drop-shadow(0 0 3px var(--ae-soul2)); }
+  .g-soul { width: 14px; height: 14px; clip-path: polygon(50% 0, 100% 38%, 81% 100%, 19% 100%, 0 38%); background: linear-gradient(150deg, #ffffff, #b9c0ca 35%, #eef1f5 55%, #6f7887 100%); filter: drop-shadow(0 0 var(--ae-glow, 3px) var(--ae-soul2)); }
   .g-soul::after { content: ""; position: absolute; inset: 22% 22% 18%; clip-path: polygon(50% 0, 100% 38%, 81% 100%, 19% 100%, 0 38%); background: radial-gradient(circle at 40% 35%, var(--ae-soul1) 0 12%, var(--ae-soul2) 45%, var(--ae-soul3) 100%); }
   .gems.sm .g-core { width: 8px; height: 8px; } .gems.sm .g-soul { width: 10px; height: 10px; }
   .g-more { font-style: normal; font-size: calc(9px*var(--t)); font-weight: 800; color: var(--ae-text2); }
@@ -542,7 +542,7 @@ html[data-ts="small"]{--t:.9;--tb:.92}html[data-ts="large"]{--t:1.15;--tb:1.12}h
   #view-playmat .tcg-card.has-img .bp { background: none; }
   #view-playmat .tcg-card .core-tag { background: #000000a0; border: 0; padding: 2px 1px; min-height: 13px; }
   #view-playmat .tcg-card .core-tag.soul-active { background: #000000a0; border: 0; }
-  #view-playmat .tcg-card .core-tag .g-core { width: 9px; height: 9px; } #view-playmat .tcg-card .core-tag .g-soul { width: 11px; height: 11px; }
+  #view-playmat .tcg-card .core-tag .g-core { width: 9px; height: 9px; } #view-playmat .tcg-card .core-tag .g-soul { width: 13px; height: 13px; }
   #view-playmat .lv-dia { position: absolute; right: 5px; bottom: 25px; z-index: 4; width: 12px; height: 12px; transform: rotate(45deg); background: var(--you); display: flex; align-items: center; justify-content: center; pointer-events: none; }
   #view-playmat .lv-dia b { transform: rotate(-45deg); font-size: calc(8px*var(--t)); font-weight: 900; color: var(--you-ink); }
   #view-playmat .side-cpu .lv-dia { background: var(--cpu); } #view-playmat .side-cpu .lv-dia b { color: var(--cpu-ink); }
@@ -1011,7 +1011,7 @@ html[data-ts="small"]{--t:.9;--tb:.92}html[data-ts="large"]{--t:1.15;--tb:1.12}h
   .ae-a-land { position: fixed; pointer-events: none; border-radius: 4px; box-shadow: 0 0 0 2px var(--you), 0 0 14px var(--you); animation: ae-land .35s ease-out forwards; }   /* v0.151.0: a core arrives: the place it lands on flashes */
   .ae-a-land.cpu { box-shadow: 0 0 0 2px var(--cpu), 0 0 14px var(--cpu); }
   @keyframes ae-land { from { opacity: .95; transform: scale(1); } to { opacity: 0; transform: scale(1.1); } }
-  .ae-a-fly.soul { background: linear-gradient(150deg, #fff, #b9c0ca 35%, #eef1f5 55%, #6f7887); filter: drop-shadow(0 0 6px var(--ae-soul2)); }
+  .ae-a-fly.soul { background: radial-gradient(circle at 40% 38%, var(--ae-soul1) 0 14%, var(--ae-soul2) 50%, var(--ae-soul3)); filter: drop-shadow(0 0 calc(var(--ae-glow, 3px) + 3px) var(--ae-soul2)); }
   .ae-a-flip { overflow: hidden; animation: aeFlip .8s ease-out both; } .ae-a-flip .cface { width: 100%; height: 100%; }
   @keyframes aeFlip { 0% { transform: perspective(500px) rotateY(90deg) scale(.6); opacity: 0; } 35% { transform: perspective(500px) rotateY(0) scale(1); opacity: 1; } 80% { opacity: 1; } 100% { transform: scale(1.05); opacity: 0; } }
 
