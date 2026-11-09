@@ -2858,6 +2858,18 @@ html.layout-pc #view-playmat .hand-area .tcg-card:not(:hover):not(.sel):not(:foc
 .ae-reveal.with-dlg .rv-card{pointer-events:auto}.ae-reveal.with-dlg .rv-tap{display:none}
 .ae-reveal.with-dlg .rv-card{width:clamp(56px,calc(min(94vw,700px) / var(--n) - 12px),104px)}
 html.layout-mobile .ae-reveal.with-dlg .rv-card{width:clamp(52px,calc(92vw / var(--n) - 8px),84px)}
+#view-playmat .tcg-card.has-img .core-tag{position:absolute;top:auto;left:50%;right:auto;bottom:calc(16% + 4px);transform:translateX(-50%);background:#000000c8;border-radius:7px;padding:2px 5px;min-height:14px;z-index:3}
+#view-playmat .tcg-card.has-img .core-tag.none{display:none}
+.fx-core{display:inline-flex;align-items:center;vertical-align:-1px;margin:0 1px}.fx-core .g-core,.fx-core .g-soul{width:.95em;height:.95em}
+.fx-core[data-c="red"] .g-core{--ae-core1:#ff9a9a;--ae-core2:#e0383f;--ae-core3:#6e1015}.fx-core[data-c="purple"] .g-core{--ae-core1:#d6a5ff;--ae-core2:#9a4fe0;--ae-core3:#3d1466}.fx-core[data-c="green"] .g-core{--ae-core1:#a6f0b8;--ae-core2:#2fb35a;--ae-core3:#0f4a22}.fx-core[data-c="white"] .g-core{--ae-core1:#ffffff;--ae-core2:#d9dde6;--ae-core3:#7d8594}.fx-core[data-c="yellow"] .g-core{--ae-core1:#fff3a0;--ae-core2:#f0c419;--ae-core3:#7a5c00}.fx-core[data-c="blue"] .g-core{--ae-core1:#a8d8ff;--ae-core2:#3b8eea;--ae-core3:#123a73}.fx-core[data-c="gold"] .g-core{--ae-core1:#ffe9a0;--ae-core2:#d9a42b;--ae-core3:#6b4a08}.fx-core[data-c="silver"] .g-core{--ae-core1:#f4f6fa;--ae-core2:#b9c0cc;--ae-core3:#5b6270}
+.fx-core[data-c] .g-core{filter:drop-shadow(0 0 1px #000)}
+.fx-line,.fx-pay{text-align:left;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:break-word}
+#view-playmat .fc-body.side-hidden>.burst-area,#view-playmat .fc-body.side-hidden>.soul-area{display:none}
+#view-playmat .fc-body.side-hidden{grid-template-columns:minmax(0,1fr)!important}#view-playmat .fc-body.side-hidden>.fc-main{grid-column:1/-1!important;width:100%}
+#view-playmat .side-tog{position:absolute;right:6px;top:2px;z-index:5;min-height:24px;padding:3px 10px;white-space:nowrap;font:700 calc(10px*var(--t,1))/1 var(--f-display,inherit);letter-spacing:.06em;text-transform:uppercase;color:var(--you);background:#0b0f16d9;border:1px solid color-mix(in srgb,var(--you) 50%,transparent);clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+#view-playmat .fc-main{position:relative}
+html.layout-mobile #view-playmat .side-tog{min-height:32px}
+html.layout-mobile #view-playmat .side-tog::after{content:"";position:absolute;inset:-6px -2px}
 </style>
 </head>
 <body>
@@ -13275,6 +13287,11 @@ function effectLines(text) {
   for (let i = out.length - 2; i >= 0; i--) if (/^(?:\[LV[\d-]+\])+$/.test(out[i])) out.splice(i, 2, out[i] + ' ' + out[i + 1]);
   return out;
 }
+const FX_CORE_RE = /\((Soul|Red|Purple|Green|White|Yellow|Blue|Gold|Silver|Six-Color|Ultimate) Core\)/g;
+function fxCoreIcon(c) {
+  const soul = c === 'Soul', name = c + ' Core';
+  return `<span class="fx-core${soul ? ' soul' : ''}" data-c="${c.toLowerCase()}" title="${name}" aria-label="${name}"${soul ? ' data-a="gloss" data-v="Soul Core"' : ''}><i class="${soul ? 'g-soul' : 'g-core'}" aria-hidden="true"></i></span>`;
+}
 function fxMark(line) {
   return fxTerms(fxMark0(line));
 }
@@ -13284,7 +13301,9 @@ function fxTerms(h) {
     if (p.charAt(0) === '<') return p;
     if (p.charAt(0) === '⟦') { const s = p.slice(1, -1), i = s.indexOf(': '), nm = i < 0 ? s : s.slice(0, i), rest = i < 0 ? '' : s.slice(i + 2);
       return `<span class="fx-tpl"${glossText(nm.replace(/&#039;/g, "'")) ? ` data-a="gloss" data-v="${nm}"` : ''}>${nm}</span>${rest ? `<span class="fx-ta">${rest}</span>` : ''}`; }
-    return p.replace(FX_TERM_RE, (m, w) => `<span class="fx-term" data-a="gloss" data-v="${w}">${w}</span>`);
+    const cores = [];                                      // 2026-11-09 owner: core icons in card text show as core pictures in both formats
+    p = p.replace(FX_CORE_RE, (m, c) => { cores.push(c); return '\u0001' + (cores.length - 1) + '\u0001'; });
+    return p.replace(FX_TERM_RE, (m, w) => `<span class="fx-term" data-a="gloss" data-v="${w}">${w}</span>`).replace(/\u0001(\d+)\u0001/g, (m, i) => fxCoreIcon(cores[+i]));
   }).join('');
 }
 function fxMark0(line) {
@@ -13365,7 +13384,7 @@ function cardStripHTML(list, head) {
   const ids = list.map(x => (typeof x === 'string' ? x : x.id)).filter(id => CARDS[id]);
   return `${head ? `<div class="strip-head">${esc(head)} (${ids.length})</div>` : ''}<div class="card-strip">${ids.map(id => mullCardHTML(CARDS[id])).join('')}</div>`;
 }
-function mullCardHTML(card, mark) {   // mark (v0.155.0, mockup mulligan): an "Easy" tag on cards that cost 3 or less, payable from the first Reserve
+function mullCardHTML(card, mark) {   // mark: kept for callers; the starting-hand marker was removed on 2026-11-09 (owner)
   return `<div class="mull-card" data-a="zoom" data-v="${esc(card.id)}" title="Tap to enlarge">${cardFaceHTML(card, false)}<div class="nm">${esc(card.name)}</div></div>`;
 }
 function openZoom(id, uid) {
@@ -13754,7 +13773,9 @@ function fieldAreaHTML(p, isPlayer) {
   /* the two mats face each other: your Burst Area is at the top-left of your field, the CPU's at the bottom-right of its field; the panels span the full width and stay centered */
   /* PC: the CPU's hand count sits at the top centre of its field (the player's is in the hand flank) */
   const oppHand = '';   // v0.155.0: moved into the Nexus row (nx-tag)
-  const body = `<div class="fc-body ${isPlayer ? '' : 'mir'}">${burstAreaHTML(p)}<div class="fc-main">${oppHand}${rows}</div>${soulAreaHTML(p)}</div>`;
+  /* 2026-11-09 owner: Standard hides the Burst / Mirage and Soul State areas (an area that holds a card still shows); the toggle shows them */
+  const hideSide = sideHidden(), tog = isPlayer && G.meta && G.meta.fmt === 'standard' ? `<button class="side-tog" data-a="side-toggle" aria-pressed="${!hideSide}" title="${hideSide ? 'Show' : 'Hide'} the Burst / Mirage and Soul State areas">${hideSide ? 'Show' : 'Hide'} Burst · Soul</button>` : '';
+  const body = `<div class="fc-body ${isPlayer ? '' : 'mir'}${hideSide ? ' side-hidden' : ''}">${burstAreaHTML(p)}<div class="fc-main">${oppHand}${rows}${tog}</div>${soulAreaHTML(p)}</div>`;
   return `<div class="field-container-dual ${isPlayer ? 'side-you' : 'side-cpu'}">${isPlayer ? body + stats : stats + body}</div>`;
 }
 /* v0.63.0 (U1): PC zone plates: a skewed tag in the side colour, the value without prefixes, gems and sleeve stacks */
@@ -13844,6 +13865,11 @@ function hintText() {
   if (!G || G.over || SETTINGS.hints === false || !humanCan()) return '';
   if (isMainStep()) return 'Main Step: tap a card in your hand to summon or cast it, then press NEXT to attack.';
   return G.step === 5 ? 'Attack Step: tap a ready Spirit to attack, or press NEXT to end your turn.' : '';
+}
+let SHOW_SIDE = false;                                // Standard: the Burst / Mirage and Soul State areas are shown on request
+function sideHidden() {
+  if (!G || !G.meta || G.meta.fmt !== 'standard' || SHOW_SIDE) return false;
+  return !['player', 'opponent'].some(k => { const q = G.p[k]; return q.burst || q.mirage || q.soulState.length; });
 }
 function renderBoard() {
   const app = $('app'); if (!app || !G) return;
@@ -17433,6 +17459,7 @@ document.addEventListener('click', e => {
   else if (a === 'theme-color') { navTheme('color', v); if (G) render(); }
   else if (a === 'sound-toggle') navSound();
   else if (a === 'log-toggle') toggleLog();
+  else if (a === 'side-toggle') { SHOW_SIDE = !SHOW_SIDE; render(); }
   else if (a === 'fullscreen') toggleFullscreen();
   else if (a === 'cp-min') cpMinToggle();
   else if (a === 'log-close') toggleLog(false);

@@ -104,6 +104,7 @@ document.addEventListener('click', e => {
   else if (a === 'theme-color') { navTheme('color', v); if (G) render(); }
   else if (a === 'sound-toggle') navSound();
   else if (a === 'log-toggle') toggleLog();
+  else if (a === 'side-toggle') { SHOW_SIDE = !SHOW_SIDE; render(); }
   else if (a === 'fullscreen') toggleFullscreen();
   else if (a === 'cp-min') cpMinToggle();
   else if (a === 'log-close') toggleLog(false);

@@ -74,6 +74,11 @@ function effectLines(text) {
   for (let i = out.length - 2; i >= 0; i--) if (/^(?:\[LV[\d-]+\])+$/.test(out[i])) out.splice(i, 2, out[i] + ' ' + out[i + 1]);
   return out;
 }
+const FX_CORE_RE = /\((Soul|Red|Purple|Green|White|Yellow|Blue|Gold|Silver|Six-Color|Ultimate) Core\)/g;
+function fxCoreIcon(c) {
+  const soul = c === 'Soul', name = c + ' Core';
+  return `<span class="fx-core${soul ? ' soul' : ''}" data-c="${c.toLowerCase()}" title="${name}" aria-label="${name}"${soul ? ' data-a="gloss" data-v="Soul Core"' : ''}><i class="${soul ? 'g-soul' : 'g-core'}" aria-hidden="true"></i></span>`;
+}
 function fxMark(line) {
   return fxTerms(fxMark0(line));
 }
@@ -83,7 +88,9 @@ function fxTerms(h) {
     if (p.charAt(0) === '<') return p;
     if (p.charAt(0) === '⟦') { const s = p.slice(1, -1), i = s.indexOf(': '), nm = i < 0 ? s : s.slice(0, i), rest = i < 0 ? '' : s.slice(i + 2);
       return `<span class="fx-tpl"${glossText(nm.replace(/&#039;/g, "'")) ? ` data-a="gloss" data-v="${nm}"` : ''}>${nm}</span>${rest ? `<span class="fx-ta">${rest}</span>` : ''}`; }
-    return p.replace(FX_TERM_RE, (m, w) => `<span class="fx-term" data-a="gloss" data-v="${w}">${w}</span>`);
+    const cores = [];                                      // 2026-11-09 owner: core icons in card text show as core pictures in both formats
+    p = p.replace(FX_CORE_RE, (m, c) => { cores.push(c); return '\u0001' + (cores.length - 1) + '\u0001'; });
+    return p.replace(FX_TERM_RE, (m, w) => `<span class="fx-term" data-a="gloss" data-v="${w}">${w}</span>`).replace(/\u0001(\d+)\u0001/g, (m, i) => fxCoreIcon(cores[+i]));
   }).join('');
 }
 function fxMark0(line) {
@@ -166,7 +173,7 @@ function cardStripHTML(list, head) {
   const ids = list.map(x => (typeof x === 'string' ? x : x.id)).filter(id => CARDS[id]);
   return `${head ? `<div class="strip-head">${esc(head)} (${ids.length})</div>` : ''}<div class="card-strip">${ids.map(id => mullCardHTML(CARDS[id])).join('')}</div>`;
 }
-function mullCardHTML(card, mark) {   // mark (v0.155.0, mockup mulligan): an "Easy" tag on cards that cost 3 or less, payable from the first Reserve
+function mullCardHTML(card, mark) {   // mark: kept for callers; the starting-hand marker was removed on 2026-11-09 (owner)
   return `<div class="mull-card" data-a="zoom" data-v="${esc(card.id)}" title="Tap to enlarge">${cardFaceHTML(card, false)}<div class="nm">${esc(card.name)}</div></div>`;
 }
 function openZoom(id, uid) {

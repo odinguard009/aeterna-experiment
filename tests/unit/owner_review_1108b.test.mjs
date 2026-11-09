@@ -184,3 +184,20 @@ test('RB-10 your own reveal stays above its choice dialog and closes with it; th
   assert.deepEqual(r, { above: true, closed: true, bpVisible: true });
   assert.deepEqual(errors, []); await ctx.close();
 });
+
+test('RB-11 Standard hides Burst / Soul State until asked (Eternal keeps them); core icons in card text; card back sleeve; no Easy tag', async () => {
+  const { ctx, page, errors } = await open(390, 844, true);
+  const r = await page.evaluate(async () => {
+    BS.testSetup(); const G = BS.G; G.meta = Object.assign(G.meta || {}, { fmt: 'standard' }); BS.render();
+    const vis = () => [...document.querySelectorAll('#view-playmat .burst-area, #view-playmat .soul-area')].filter(e => e.getBoundingClientRect().width > 0).length;
+    const std = vis(); document.querySelector('#view-playmat .side-tog').click(); await new Promise(res => setTimeout(res, 50)); const shown = vis();
+    document.querySelector('#view-playmat .side-tog').click(); await new Promise(res => setTimeout(res, 50));
+    G.meta.fmt = 'eternal'; BS.render(); const et = vis(), tog = !!document.querySelector('#view-playmat .side-tog');
+    showCardDetail('BS70-028'); await new Promise(res => setTimeout(res, 100));
+    const core = document.querySelector('#modal-card-desc .fx-core.soul'), raw = [...document.querySelectorAll('#modal-card-desc .fx-line')].some(l => /\(Soul Core\)/.test(l.textContent)); BS.closeModal(null);
+    const back = getComputedStyle(document.documentElement).getPropertyValue('--card-back').includes('data:image/webp');
+    return { std, shown, et, tog, core: !!core, raw, back, easy: /mull-easy/.test(mullCardHTML ? mullCardHTML.toString() : '') };
+  });
+  assert.deepEqual(r, { std: 0, shown: 4, et: 4, tog: false, core: true, raw: false, back: true, easy: false });
+  assert.deepEqual(errors, []); await ctx.close();
+});

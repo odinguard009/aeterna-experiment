@@ -748,3 +748,19 @@ html.layout-pc #view-playmat .hand-area .tcg-card:not(:hover):not(.sel):not(:foc
 .ae-reveal.with-dlg .rv-card{pointer-events:auto}.ae-reveal.with-dlg .rv-tap{display:none}
 .ae-reveal.with-dlg .rv-card{width:clamp(56px,calc(min(94vw,700px) / var(--n) - 12px),104px)}
 html.layout-mobile .ae-reveal.with-dlg .rv-card{width:clamp(52px,calc(92vw / var(--n) - 8px),84px)}
+/* 2026-11-09 owner: with card pictures the core gems sat under the magnifier (top left) and looked gone; they now sit in a dark
+   pill above the BP strip, the same in Standard and Eternal */
+#view-playmat .tcg-card.has-img .core-tag{position:absolute;top:auto;left:50%;right:auto;bottom:calc(16% + 4px);transform:translateX(-50%);background:#000000c8;border-radius:7px;padding:2px 5px;min-height:14px;z-index:3}
+#view-playmat .tcg-card.has-img .core-tag.none{display:none}
+/* core pictures inside card text (2026-11-09): "(Soul Core)", "(Red Core)" ... drawn as gems; Soul Core opens its glossary */
+.fx-core{display:inline-flex;align-items:center;vertical-align:-1px;margin:0 1px}.fx-core .g-core,.fx-core .g-soul{width:.95em;height:.95em}
+.fx-core[data-c="red"] .g-core{--ae-core1:#ff9a9a;--ae-core2:#e0383f;--ae-core3:#6e1015}.fx-core[data-c="purple"] .g-core{--ae-core1:#d6a5ff;--ae-core2:#9a4fe0;--ae-core3:#3d1466}.fx-core[data-c="green"] .g-core{--ae-core1:#a6f0b8;--ae-core2:#2fb35a;--ae-core3:#0f4a22}.fx-core[data-c="white"] .g-core{--ae-core1:#ffffff;--ae-core2:#d9dde6;--ae-core3:#7d8594}.fx-core[data-c="yellow"] .g-core{--ae-core1:#fff3a0;--ae-core2:#f0c419;--ae-core3:#7a5c00}.fx-core[data-c="blue"] .g-core{--ae-core1:#a8d8ff;--ae-core2:#3b8eea;--ae-core3:#123a73}.fx-core[data-c="gold"] .g-core{--ae-core1:#ffe9a0;--ae-core2:#d9a42b;--ae-core3:#6b4a08}.fx-core[data-c="silver"] .g-core{--ae-core1:#f4f6fa;--ae-core2:#b9c0cc;--ae-core3:#5b6270}
+.fx-core[data-c] .g-core{filter:drop-shadow(0 0 1px #000)}
+.fx-line,.fx-pay{text-align:left;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:break-word}      /* 2026-11-09: justified lines left wide gaps on phone ("Flash      -      Mani") */
+/* Standard (2026-11-09): Burst / Mirage and Soul State areas hidden until asked; the field takes their room */
+#view-playmat .fc-body.side-hidden>.burst-area,#view-playmat .fc-body.side-hidden>.soul-area{display:none}
+#view-playmat .fc-body.side-hidden{grid-template-columns:minmax(0,1fr)!important}#view-playmat .fc-body.side-hidden>.fc-main{grid-column:1/-1!important;width:100%}
+#view-playmat .side-tog{position:absolute;right:6px;top:2px;z-index:5;min-height:24px;padding:3px 10px;white-space:nowrap;font:700 calc(10px*var(--t,1))/1 var(--f-display,inherit);letter-spacing:.06em;text-transform:uppercase;color:var(--you);background:#0b0f16d9;border:1px solid color-mix(in srgb,var(--you) 50%,transparent);clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+#view-playmat .fc-main{position:relative}
+html.layout-mobile #view-playmat .side-tog{min-height:32px}
+html.layout-mobile #view-playmat .side-tog::after{content:"";position:absolute;inset:-6px -2px}

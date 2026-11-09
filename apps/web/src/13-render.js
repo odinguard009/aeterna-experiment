@@ -122,7 +122,9 @@ function fieldAreaHTML(p, isPlayer) {
   /* the two mats face each other: your Burst Area is at the top-left of your field, the CPU's at the bottom-right of its field; the panels span the full width and stay centered */
   /* PC: the CPU's hand count sits at the top centre of its field (the player's is in the hand flank) */
   const oppHand = '';   // v0.155.0: moved into the Nexus row (nx-tag)
-  const body = `<div class="fc-body ${isPlayer ? '' : 'mir'}">${burstAreaHTML(p)}<div class="fc-main">${oppHand}${rows}</div>${soulAreaHTML(p)}</div>`;
+  /* 2026-11-09 owner: Standard hides the Burst / Mirage and Soul State areas (an area that holds a card still shows); the toggle shows them */
+  const hideSide = sideHidden(), tog = isPlayer && G.meta && G.meta.fmt === 'standard' ? `<button class="side-tog" data-a="side-toggle" aria-pressed="${!hideSide}" title="${hideSide ? 'Show' : 'Hide'} the Burst / Mirage and Soul State areas">${hideSide ? 'Show' : 'Hide'} Burst · Soul</button>` : '';
+  const body = `<div class="fc-body ${isPlayer ? '' : 'mir'}${hideSide ? ' side-hidden' : ''}">${burstAreaHTML(p)}<div class="fc-main">${oppHand}${rows}${tog}</div>${soulAreaHTML(p)}</div>`;
   return `<div class="field-container-dual ${isPlayer ? 'side-you' : 'side-cpu'}">${isPlayer ? body + stats : stats + body}</div>`;
 }
 /* v0.63.0 (U1): PC zone plates: a skewed tag in the side colour, the value without prefixes, gems and sleeve stacks */
@@ -212,6 +214,11 @@ function hintText() {
   if (!G || G.over || SETTINGS.hints === false || !humanCan()) return '';
   if (isMainStep()) return 'Main Step: tap a card in your hand to summon or cast it, then press NEXT to attack.';
   return G.step === 5 ? 'Attack Step: tap a ready Spirit to attack, or press NEXT to end your turn.' : '';
+}
+let SHOW_SIDE = false;                                // Standard: the Burst / Mirage and Soul State areas are shown on request
+function sideHidden() {
+  if (!G || !G.meta || G.meta.fmt !== 'standard' || SHOW_SIDE) return false;
+  return !['player', 'opponent'].some(k => { const q = G.p[k]; return q.burst || q.mirage || q.soulState.length; });
 }
 function renderBoard() {
   const app = $('app'); if (!app || !G) return;
