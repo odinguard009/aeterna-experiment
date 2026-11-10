@@ -65,3 +65,9 @@ test('H82-05 the browser binds the web host; the port rejects unknown records; a
   assert.equal(E.io.host.name, 'none');
   await assert.rejects(E.io.decide('player', { kind: 'x' }), /no host answers/);
 });
+
+test('HE-seed40125: bouncing opposing Spirits (all / exhausted) releases their cores, no "Core mismatch"', async () => {
+  const r = await playHeadless({ seed: 40125, deckA: 'sd11', deckB: 'sd20', format: 'eternal', timeoutMs: 60000, fuzz: { player: true, opponent: true } });
+  assert.deepEqual(r.errors, []);
+  assert.equal(r.over, true);
+});
