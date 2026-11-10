@@ -17485,6 +17485,19 @@
   ],
   "effects": [
    {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "colors": [
+     "red"
+    ],
+    "color": true
+   },
+   {
     "trigger": "ATTACKS",
     "lv": [
      2
