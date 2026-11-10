@@ -63,4 +63,4 @@ Rules that follow:
 
 ## Visual check (before every UI release)
 
-`node tools/visual_check.mjs` compares 7 screens x 4 viewports (360x800, 390x844, 768x1024, 1366x768) with `tests/visual/baseline` (diff images land in `build/visual-diff`). Baselines are rendered on the owner machine (Windows fonts), so this is NOT in the CI quick set; after a deliberate UI change run `node tools/visual_check.mjs --update` and commit the PNGs. The result screen is opt-in (`--only result`): conceding in a real game crashes headless Chromium (open).
+`node tools/visual_check.mjs` compares 8 screens x 4 viewports (360x800, 390x844, 768x1024, 1366x768) with `tests/visual/baseline` (diff images land in `build/visual-diff`). Baselines are rendered on the owner machine (Windows fonts), so this is NOT in the CI quick set; after a deliberate UI change run `node tools/visual_check.mjs --update` and commit the PNGs. The result screen is reached from a testSetup board plus `BS.win`; a real game's concede or win hangs or crashes headless Chromium, so do not use one.

@@ -95,3 +95,22 @@ for (const [fmt, url] of [['Standard', PRODUCT_URL], ['Eternal', GAME_URL]]) {
     assert.deepEqual(errors, []);
   });
 }
+
+test('PMU-5 a cost of 0 skips the pay dialog; a cost above 0 opens it prefilled', async () => {
+  const ctx = await (await getBrowser()).newContext(SCREENS.phone); ctxs.push(ctx);
+  const page = await ctx.newPage(), errors = [];
+  page.on('pageerror', e => errors.push(e.message.slice(0, 200)));
+  await page.goto(PRODUCT_URL); await page.waitForFunction(() => !!window.BS);
+  const r = await page.evaluate(async () => {
+    BS.testSetup(); const p = G.p.player; G.payMode = 'manual'; p.cpu = false; p.reserve.n = 4;
+    const sp = Object.keys(CARDS).find(k => CARDS[k].type === 'Spirit' && CARDS[k].cost === 2 && !CARDS[k].tribute && !CARDS[k].legacy);
+    const w = ms => new Promise(res => setTimeout(res, ms));
+    let done0 = false; webPayment(CARDS[sp], 0, 0).then(() => { done0 = true; }); await w(300);
+    const open0 = !!MODAL && !done0; if (MODAL) closeModal(null);
+    webPayment(CARDS[sp], 2, 0); await w(300);
+    const open2 = !!MODAL; if (MODAL) closeModal(null); await w(100);
+    return { done0, open0, open2 };
+  });
+  assert.equal(r.open0, false, 'cost 0 must not leave a pay dialog open'); assert.equal(r.open2, true);
+  assert.deepEqual(errors, []);
+});
