@@ -1,7 +1,7 @@
 // 2026-11-09 B3: the Manual payment dialog (two steps for a Spirit) in the real page, phone first then PC.
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { getBrowser, closeBrowser, GAME_URL } from './lib/game.mjs';
+import { getBrowser, closeBrowser, GAME_URL, PRODUCT_URL } from './lib/game.mjs';
 
 const SCREENS = {
   phone: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
@@ -74,3 +74,24 @@ test('PMU-3 the Auto button pays even when the Reserve alone cannot (Soul Core),
   assert.ok(r.pay && !r.pay.dis, 'Pay is enabled after Auto');
   assert.deepEqual(errors, []);
 });
+
+for (const [fmt, url] of [['Standard', PRODUCT_URL], ['Eternal', GAME_URL]]) {
+  test(`PMU-4 ${fmt}: the dialog opens prefilled with the full cost (Pay enabled)`, async () => {
+    const ctx = await (await getBrowser()).newContext(SCREENS.phone); ctxs.push(ctx);
+    const page = await ctx.newPage(), errors = [];
+    page.on('pageerror', e => errors.push(e.message.slice(0, 200)));
+    await page.goto(url); await page.waitForFunction(() => !!window.BS);
+    const r = await page.evaluate(async () => {
+      BS.testSetup(); const p = G.p.player; G.payMode = 'manual'; p.cpu = false; G.turnNo = 3; p.reserve.n = 6; p.reserve.soul = true;
+      const sp = Object.keys(CARDS).find(k => CARDS[k].type === 'Spirit' && CARDS[k].cost === 2 && CARDS[k].levels[0].cores === 1 && !CARDS[k].tribute && !CARDS[k].legacy);
+      const w = ms => new Promise(res => setTimeout(res, ms)), st = () => ({ title: MODAL && MODAL.cfg.title, pay: modalBtns().find(x => x.value === 'ok'), html: MODAL && MODAL.cfg.html });
+      const i = mkInst(sp); p.hand.push(i); intentSummon(p, i); await w(500);
+      const a = st(); modalPress(modalBtns().findIndex(x => x.value === 'dec:reserve')); await w(50);
+      const dec = modalBtns().findIndex(x => x.value === 'dec:rsoul'), hasSoul = dec >= 0;
+      const b = st(); closeModal(null); await w(300);
+      return { a: { title: a.title, payOn: !!a.pay && !a.pay.dis, sel: /selected (\d+)\/2/.exec(a.html || '')[1] }, hasSoul, b: { payOn: !!b.pay && !b.pay.dis } };
+    });
+    assert.match(r.a.title, /^Pay for/); assert.equal(r.a.payOn, true, 'Pay enabled at open'); assert.equal(r.a.sel, '2');
+    assert.deepEqual(errors, []);
+  });
+}

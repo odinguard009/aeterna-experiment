@@ -12470,6 +12470,14 @@ function checkInvariants() {
     for (const s of p.spirits) if (totalCores(s) < CARDS[s.id].levels[0].cores) throw new Error(`Undepleted spirit ${CARDS[s.id].name}`);
     if (p.void < 0 || p.count < 0 || p.reserve.n < 0) throw new Error(`Negative core zone for ${p.name}`);
     for (const x of p.soulState) if (!x.inSoulState) throw new Error(`Soul State flag for ${CARDS[x.id].name}`);
+    /* referee (task E): every card instance sits in exactly one zone, and a Field Spirit's level follows from its cores */
+    const seen = new Set();
+    for (const x of [...p.deck, ...p.hand, ...p.spirits, ...p.nexus, ...p.soulState, ...p.standby, ...p.trash, ...p.removed, ...p.revealed, ...fieldList(p).flatMap(i => i.under)]) {
+      if (!x || x.token) continue;
+      if (seen.has(x.uid)) throw new Error(`Card in two zones for ${p.name}: ${CARDS[x.id].name}`);
+      seen.add(x.uid);
+    }
+    for (const s of p.spirits) if (lvIndex(s) < 0) throw new Error(`Spirit without level for ${CARDS[s.id].name}`);
   }
 }
 /* ---------------------------------------------------------------------
@@ -13265,6 +13273,7 @@ function webPick(cfg) {
 }
 
 /* the payment dialog of a 'payment' decision (05b-decide.js): Reserve, field cores and the Soul Core, with View Field taps */
+const PAY_LAST = {};      // card kind -> last Manual choice {sourceKey: n}
 async function webPayment(card, c, L) {
   const p = G.p.player;
   const src = [{ key: 'reserve', label: 'Reserve', max: p.reserve.n }]
@@ -13277,9 +13286,14 @@ async function webPayment(card, c, L) {
   const total = () => src.reduce((a, s) => a + sel[s.key], 0);
   const fillAuto = () => {      // the same plan the Automatic mode would use; when that keeps cores back for the new Spirit and cannot pay, take whatever pays (Soul Core last)
     src.forEach(s => { sel[s.key] = 0; }); const ap = c > 0 ? cpuPaymentPlan(p, c, L) : { reserve: 0, by: {} };
-    if (ap) { sel.reserve = ap.reserve || 0; if (ap.rsoul) sel.rsoul = 1; if (ap.fsoul) sel['fsoul:' + ap.fsoul] = 1; for (const [u, k] of Object.entries(ap.by)) sel[u] = k; return; }
+    const nonSoul = src.filter(x => !x.soul && x.key !== 'rsoul').reduce((a, x) => a + x.max, 0);
+    if (ap && !(G.payMode === 'manual' && (ap.rsoul || ap.fsoul) && nonSoul >= c)) { sel.reserve = ap.reserve || 0; if (ap.rsoul) sel.rsoul = 1; if (ap.fsoul) sel['fsoul:' + ap.fsoul] = 1; for (const [u, k] of Object.entries(ap.by)) sel[u] = k; return; }
     let need = c; for (const s of src.filter(x => !x.soul && !x.key.includes('soul')).concat(src.filter(x => x.soul || x.key.includes('soul')))) { const k = Math.min(need, s.max); sel[s.key] = k; need -= k; }
   };
+  const kind = card.type, mem = PAY_LAST[kind];      // K (2026-11-10): the dialog opens ready to Pay: last choice of this card kind when it still fits, else the Auto plan; Soul Core never prefilled
+  if (c > 0) {
+    if (G.payMode === 'manual' && mem && Object.entries(mem).reduce((a, [k, n]) => a + n, 0) === c && Object.entries(mem).every(([k, n]) => (src.find(x => x.key === k) || { max: -1 }).max >= n)) Object.assign(sel, mem); else fillAuto();
+  }
   const build = () => {
     const perCard = {}; src.forEach(s => { if (s.f) perCard[s.f.uid] = (perCard[s.f.uid] || 0) + sel[s.key]; });
     const warn = fieldList(p).filter(f => perCard[f.uid] > 0 && isSpiritForm(CARDS[f.id]) && totalCores(f) - perCard[f.uid] < minCores(CARDS[f.id]))
@@ -13317,8 +13331,9 @@ async function webPayment(card, c, L) {
     Object.assign(MODAL.cfg, build());
     return true;
   } }, build());
-  const v = await modal(cfg);
+  const v = c > 0 ? await modal(cfg) : 'ok';      // cost 0: no dialog (the place step below still asks)
   if (v !== 'ok') return null;
+  if (c > 0) { PAY_LAST[kind] = {}; src.forEach(x => { if (sel[x.key] > 0 && !x.soul && x.key !== 'rsoul') PAY_LAST[kind][x.key] = sel[x.key]; }); if (Object.keys(PAY_LAST[kind]).reduce((a, k) => a + PAY_LAST[kind][k], 0) !== c) delete PAY_LAST[kind]; }
   const plan = { reserve: sel.reserve || 0, by: {} };
   src.forEach(s => {
     if (!(sel[s.key] > 0)) return;
