@@ -7,7 +7,7 @@ Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.m
 ## v0.227.0
 - Lane: U/I (owner task 2026-11-10: all follow-up proposals)
 - **Merge: wip/lane-k (8 commits, schemas 578-582 renumbered to 579-583) is now on main; new invariant: no cores on Hand/Deck/Trash cards**
-- wip/lane-k merged with 8 conflicts resolved (budget, code-map, schema numbers, fxImmune wrapper + unaffTurn clause, tests renamed LK-1701/LK-1702). Page budgets raised on purpose: B01 1900 KB, B02 520 KB.
+- wip/lane-k merged with 8 conflicts resolved (budget, code-map, schema numbers, fxImmune wrapper + unaffTurn clause, tests renamed LK-1701/LK-1702). Page budgets raised on purpose: B01 1900 KB, B02 520 KB. Complete cards 2,925 -> 2,936 (lane-k). Glossary status "done" -> "wired".
 - `checkInvariants` now throws "Cores left on a Hand/Deck/Trash card", so any other raw `hand.push` path that keeps cores is caught by the referee at once. Eternal fuzz 200 matches: 0 violations. PMU-6 tests that the Manual payment keeps PAY_LAST (sum equals cost, no soul).
 - Checked, no new test needed: effect order across two players (legacy, effect_priority A58-10) and Burst in a two-sided Flash (burst_order B552-03, burst_then_flash F01-F23) are already covered.
 - Not done (recorded): CPU lookahead (G holds closures, no cheap state clone; each smart rule is worth 2-5% while a 200-match bench has +-3.5% noise, so the 60% target stays open at 54% Standard / 58.5% Eternal); lazy card parsing (CARDS has many consumers, gain about 1-2 s on a phone, risk above gain).
