@@ -112,6 +112,7 @@ test('U91-6 payment: + on the "Soul Core on <Spirit>" row works (its key holds a
     let plan; const done = webPayment(BS.CARDS[id], 1, 0).then(v => { plan = v; });
     const rows = [...document.querySelectorAll('#modal-card-desc .pay-row')].map(e => e.textContent);
     const k = rows.findIndex(t => /Soul Core on/.test(t));
+    for (let i = 0; i < rows.length; i++) if (i !== k) document.querySelector(`#modal-card-desc .pay-btn[data-mi="${2 * i}"]`).click();   // v0.226.0: the dialog opens prefilled, empty the other rows first
     document.querySelector(`#modal-card-desc .pay-btn[data-mi="${2 * k + 1}"]`).click();
     const sel = document.querySelectorAll('#modal-card-desc .pay-row b')[k].textContent;
     document.querySelector('#modal-actions .modal-btn.primary').click(); await done;

@@ -81,5 +81,13 @@ function checkInvariants() {
     for (const s of p.spirits) if (totalCores(s) < CARDS[s.id].levels[0].cores) throw new Error(`Undepleted spirit ${CARDS[s.id].name}`);
     if (p.void < 0 || p.count < 0 || p.reserve.n < 0) throw new Error(`Negative core zone for ${p.name}`);
     for (const x of p.soulState) if (!x.inSoulState) throw new Error(`Soul State flag for ${CARDS[x.id].name}`);
+    /* referee (task E): every card instance sits in exactly one zone, and a Field Spirit's level follows from its cores */
+    const seen = new Set();
+    for (const x of [...p.deck, ...p.hand, ...p.spirits, ...p.nexus, ...p.soulState, ...p.standby, ...p.trash, ...p.removed, ...p.revealed, ...fieldList(p).flatMap(i => i.under)]) {
+      if (!x || x.token) continue;
+      if (seen.has(x.uid)) throw new Error(`Card in two zones for ${p.name}: ${CARDS[x.id].name}`);
+      seen.add(x.uid);
+    }
+    for (const s of p.spirits) if (lvIndex(s) < 0) throw new Error(`Spirit without level for ${CARDS[s.id].name}`);
   }
 }

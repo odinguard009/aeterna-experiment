@@ -48,6 +48,13 @@ function boardSnapshot(viewerKey) {
   const log = !local ? G.history.slice(-200) : undefined;
   return { t: G.turnNo, st: G.step, sn: G.steps[G.step] || '', steps: G.steps.slice(), a: G.active, n: G.hn || 0, last: G.history.length ? G.history[G.history.length - 1] : '', log, over: !!G.over, w: G.winner || null, p: { player: side(G.p.player), opponent: side(G.p.opponent) } };
 }
+/** Report package (v0.226.0): everything needed to replay a problem without the reporter: the port record (seed, decks, every answer;
+ *  cut at the open decision), the last 30 log lines, the visible board, version, format, pay mode and device. Display data only. */
+function reportPackage(note, device) {
+  if (!G) return null;
+  return { v: 1, kind: 'aeterna-report', build: VERSION, format: FORMAT, payMode: G.payMode, device: device || {}, note: String(note || '').slice(0, 1000), over: !!G.over,
+    turn: G.turnNo, step: G.steps[G.step] || '', log: G.history.slice(-30).map(h => String(h && h.text || h)), board: boardSnapshot(), port: portRecord() };
+}
 /** Re-runs a port record in this engine (any host: headless, or the web page when no match is open). Every decision is
  *  answered from the record in order (same seat and kind, else "diverged at answer N"); the host is restored afterwards.
  *  Resolves { ok, reason, at, total, over, final, same, cut, sameCut, build, recBuild, frames? } (frames: viewer: true).

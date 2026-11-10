@@ -4,6 +4,19 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.226.0
+- Lane: U/I (owner task 2026-11-10: quality pass A-K)
+- **Quality pass: report button, why-explanations, card audit, referee checks, visual checks, tidier Manual payment**
+- Report button: one tap packs the replay, the log and the settings into a bug-report file (tests report_package).
+- The game log now explains why: attack and block outcomes, cost payment, effect triggers (tests why_log).
+- Card audit (screen `tools/card_audit_screen.py`, report `docs/reports/card-audit-2026-11.md`): 408 deck cards screened, 52 read by hand, 3 data fixes (Medon, Autolycus green-only; Armadidragon also Red), no downgrades. The 150-card target was not reached.
+- Rules conformance: `rules_conf_2` RC-01..06; referee checks (card in two zones, Spirit without level) and `tools/referee_fuzz.mjs` (200 matches per format: Standard 0 violations, Eternal 1, seed 40125 "Core mismatch", not reproducible alone).
+- `tools/visual_check.mjs`: 7 screens x 4 viewports against baselines in `tests/visual/baseline` (run before every UI release, not in CI because of font differences).
+- Manual payment dialog opens prefilled (Auto plan, Soul Core not auto-picked when other cores pay), remembers the last choice per card kind, cost 0 skips the pay step (test PMU-4).
+- CLAUDE.md shortened (20.8 KB to 11.4 KB, rules moved verbatim to `docs/ai/lane-k-rules.md`).
+- Not done: faster tests, file-size reduction (index.html 5.84 MB, phone load about 8 s at 4x CPU), CPU search plan (needs a match-state clone; design in `docs/reports/cpu-audit-2026-11b.md`), wip/lane-k merge (schema collision).
+- Test budget B01 raised 1860 -> 1870 KB on purpose.
+
 ## v0.225.0
 - Lane: U/I (owner task 2026-11-09: Core / Soul Core and payment mode, CPU upgrade)
 - Payment setting **Manual / Automatic**. **Manual is the default for new players** (existing saved settings are kept): every payment of the human opens a dialog, step 1 picks the cores to pay, step 2 places cores on a newly summoned Spirit (the Soul Core can pay or be placed). The engine validates the plan and falls back to the automatic plan; Automatic quick-fills; the CPU always pays automatically. Replays record `payMode`.

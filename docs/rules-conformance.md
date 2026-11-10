@@ -70,3 +70,10 @@ Sources read this day: Eternal Rule Manual VER.17.0 (English PDF, pages cited) a
 | One Burst set per turn in the Main Step; no hand limit | p.13, p.11 | 4-3-4 | `burstSetThisTurn` | ✅ | existing Burst tests |
 | Deck 40+, max 3 per name, ban list | manual | 6-1-1 | `validateDeck` | ✅ | S97-* |
 Findings fixed: 1 (Flash window play cap). No other deviation found in these rows; the open rows of the table above (Succession, constant effects vs "cannot be prevented", Standard-text-in-Eternal reading, Limited<20>, GX numbers) stay open.
+
+## Stage D/E 2026-11-10 (play scenarios and referee)
+`tests/unit/rules_conf_2.test.mjs` (RC-01..06) pins level-from-cores, colour reduction, the single Soul Core, win at Life 0, and the new referee checks.
+`BS.checkInvariants` (07-turn.js) now also reports a card instance sitting in two zones and a Field Spirit without a level; the headless sims run it at every board event.
+Fuzz (`node tools/referee_fuzz.mjs`, CPU-vs-CPU with random legal picks, seeds 40000-40199): Standard 0 violations in 200 matches; Eternal 1 in 200:
+seed 40125 (sd11 vs sd20): "Core mismatch for Sim A" right after the opponent's Last Rebellion bounced two Spirits (Rhinogold, Shrikun). It does not reproduce when that match is run alone (state from earlier matches in the same process matters), so it is recorded, not fixed.
+Rows still without a dedicated scenario: Succession, "cannot be prevented" vs constant effects, effect order across two players, Burst timing in two-sided Flash. Not verified against the 17.1 / 1.1 change notes.

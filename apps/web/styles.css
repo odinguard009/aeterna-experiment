@@ -261,6 +261,8 @@ html[data-ts="small"]{--t:.9;--tb:.92}html[data-ts="large"]{--t:1.15;--tb:1.12}h
   #log-drawer .ld-head { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px; border-bottom: 1px solid var(--border-line); color: var(--accent); font-weight: bold; font-size: calc(11px*var(--t)); }
   #log-drawer .ld-body { flex: 1; overflow-y: auto; padding: 4px 8px; font-size: calc(10px*var(--t)); line-height: 1.45; text-align: left; }
   #log-drawer .ld-body div { border-bottom: 1px solid rgba(255,255,255,.06); padding: 1px 0; }
+  #log-drawer .ld-body div.ld-fx { cursor: pointer; opacity: .8; }
+  #log-drawer .ld-body div.ld-fx.open::after { content: attr(data-why); display: block; color: var(--accent); }
   #log-drawer .ld-body div.ld-turn { color: var(--accent); font-weight: bold; border-bottom: 1px solid var(--accent); margin-top: 4px; }
   @media (max-width: 767px), (max-height: 479px) { #log-drawer { top: auto; height: 46%; width: 100%; max-width: 100%; border-left: 0; border-top: 1px solid var(--accent); } }
   .hist-table { width: 100%; border-collapse: collapse; font-size: calc(10px*var(--t)); margin-top: 6px; }

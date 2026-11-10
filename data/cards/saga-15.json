@@ -6556,7 +6556,8 @@
        "family": [
         "Devotee",
         "Concluser"
-       ]
+       ],
+       "color": "green"
       },
       "counterIfFamily": "Blade Beast"
      }
@@ -7223,7 +7224,8 @@
      "family": [
       "Devotee",
       "Concluser"
-     ]
+     ],
+     "color": "green"
     },
     "actions": [
      {
