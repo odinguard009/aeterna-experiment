@@ -82,6 +82,7 @@ function checkInvariants() {
     if (p.void < 0 || p.count < 0 || p.reserve.n < 0) throw new Error(`Negative core zone for ${p.name}`);
     for (const x of p.soulState) if (!x.inSoulState) throw new Error(`Soul State flag for ${CARDS[x.id].name}`);
     /* referee (task E): every card instance sits in exactly one zone, and a Field Spirit's level follows from its cores */
+    for (const x of [...p.hand, ...p.deck, ...p.trash]) if (x.cores > 0) throw new Error(`Cores left on a ${p.hand.includes(x) ? 'Hand' : p.deck.includes(x) ? 'Deck' : 'Trash'} card for ${p.name}: ${CARDS[x.id].name}`);      // cores must go to the Reserve when a card leaves the Field
     const seen = new Set();
     for (const x of [...p.deck, ...p.hand, ...p.spirits, ...p.nexus, ...p.soulState, ...p.standby, ...p.trash, ...p.removed, ...p.revealed, ...fieldList(p).flatMap(i => i.under)]) {
       if (!x || x.token) continue;
