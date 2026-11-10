@@ -10,3 +10,6 @@ Open design (for a dedicated session):
 3. Bench with `tools/cpu_smart_bench.mjs` (200 matches per format, both seats) against legacy and smart v0.225.0.
 
 Existing evidence: `docs/reports/cpu-smart-bench.md` (v0.225.0 smart vs legacy: 54% Standard, 58.5% Eternal).
+
+## Follow-up 2026-11-10 (v0.227.0)
+No lookahead built: G holds closures and async handlers, so there is no cheap state clone; each rule of 09b-cpu-smart gives about 2-5 0x0p+0nd a 200-match bench has +-3.5% noise. Win rate stays 54% Standard / 58.5% Eternal; the 60% target is open and needs its own design session (clone-free evaluator on the board snapshot).
