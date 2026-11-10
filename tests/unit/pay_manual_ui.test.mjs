@@ -114,3 +114,25 @@ test('PMU-5 a cost of 0 skips the pay dialog; a cost above 0 opens it prefilled'
   assert.equal(r.open0, false, 'cost 0 must not leave a pay dialog open'); assert.equal(r.open2, true);
   assert.deepEqual(errors, []);
 });
+
+test('PMU-6 the last Manual choice of a card kind is remembered and never holds the Soul Core', async () => {
+  const ctx = await (await getBrowser()).newContext(SCREENS.phone); ctxs.push(ctx);
+  const page = await ctx.newPage();
+  await page.goto(GAME_URL); await page.waitForFunction(() => !!window.BS);
+  await page.evaluate(() => {
+    BS.testSetup(); const p = G.p.player; G.payMode = 'manual'; p.cpu = false;
+    const sp = Object.keys(CARDS).find(k => CARDS[k].type === 'Spirit' && CARDS[k].cost === 1 && CARDS[k].levels[0].cores === 1 && !CARDS[k].tribute && !CARDS[k].legacy);
+    window.__i = mkInst(sp); p.hand.push(window.__i); p.reserve.n = 5; p.reserve.soul = true; G.turnNo = 3;
+    for (const k in PAY_LAST) delete PAY_LAST[k];
+    window.__r = 'open'; intentSummon(p, window.__i).then(v => { window.__r = v; });
+  });
+  await page.waitForSelector('#action-modal .modal-box', { state: 'visible' });
+  await page.getByRole('button', { name: /^Pay/ }).click();
+  await page.waitForFunction(() => /Place cores/.test(document.getElementById('modal-card-title')?.textContent || ''));
+  await page.getByRole('button', { name: 'Place' }).click();
+  await page.waitForFunction(() => window.__r === true);
+  const m = await page.evaluate(() => PAY_LAST.Spirit);
+  assert.ok(m && Object.keys(m).length > 0, 'memory saved');
+  assert.equal(Object.values(m).reduce((a, b) => a + b, 0), 1);
+  assert.ok(!('rsoul' in m));
+});

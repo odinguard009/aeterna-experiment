@@ -37,7 +37,7 @@ const endMainHas = p => fieldList(p).some(f => (CARDS[f.id].effects || []).some(
 async function endMainFx(p) { if (G.over || !endMainHas(p)) return; await fireFx(p, 'END_MAIN', null, {}); await flushBursts(); checkDepletion(G.p.player); checkDepletion(G.p.opponent); io.view({ type: 'board' }); }      // v513 "(End of Your Main Step)" effects: the first Main Step only, before the Attack Step
 async function endStep(key) {
   setStep(G.steps.length - 1);
-  if (!G.over) { await fireFx(G.p[key], 'END_STEP', null, {}); await flushBursts(); checkDepletion(G.p.player); checkDepletion(G.p.opponent); }      // v0.169 "(Your End Step)" effects, before the "during this turn" effects end
+  if (!G.over) { await fireFx(G.p[key], 'END_STEP', null, {}); await flushBursts(); await fireFx(G.p[other(key)], 'OPP_END_STEP', null, {}); await flushBursts(); checkDepletion(G.p.player); checkDepletion(G.p.opponent); }      // v0.169 + v579 "(Opposing End Step)" fires right after "(Your End Step)" effects, before the "during this turn" effects end
   if (G.over) return;
   for (const k of ['player', 'opponent']) for (const f of fieldList(G.p[k])) { f.bpMod = 0; f.lv2Turn = false; f.lvHighTurn = false; f.lv1Turn = false; f.lvPlusTurn = false; if (f.noABTurn != null) { f.noAB = false; f.noABTurn = null; } }   // v0.88 S1: "during this turn, can't attack/block" ends
   log(`${who(G.p[key])} ${G.p[key].cpu ? 'ends' : 'end'} the turn.`);
@@ -45,6 +45,7 @@ async function endStep(key) {
 }
 function win(key, why) {
   if (G.over) return;
+  const lo = G.p[other(key)]; if (lo && lo.noLoseThru >= G.turnNo && /Life|deck/i.test(why)) { log(`${poss(lo)} would lose (${why}) but does not (BS73-TX04B).`); return; }      // v582 NO_LOSE_NEXT_TURN
   G.over = true; G.winner = key; G.busy = true;
   log(`${who(G.p[key])} ${G.p[key].cpu || key === 'opponent' ? 'wins' : 'win'}: ${why}.`);
   if (G.rec) G.rec.final = matchSummary();
@@ -82,6 +83,7 @@ function checkInvariants() {
     if (p.void < 0 || p.count < 0 || p.reserve.n < 0) throw new Error(`Negative core zone for ${p.name}`);
     for (const x of p.soulState) if (!x.inSoulState) throw new Error(`Soul State flag for ${CARDS[x.id].name}`);
     /* referee (task E): every card instance sits in exactly one zone, and a Field Spirit's level follows from its cores */
+    for (const x of [...p.hand, ...p.deck, ...p.trash]) if (x.cores > 0) throw new Error(`Cores left on a ${p.hand.includes(x) ? 'Hand' : p.deck.includes(x) ? 'Deck' : 'Trash'} card for ${p.name}: ${CARDS[x.id].name}`);      // cores must go to the Reserve when a card leaves the Field
     const seen = new Set();
     for (const x of [...p.deck, ...p.hand, ...p.spirits, ...p.nexus, ...p.soulState, ...p.standby, ...p.trash, ...p.removed, ...p.revealed, ...fieldList(p).flatMap(i => i.under)]) {
       if (!x || x.token) continue;

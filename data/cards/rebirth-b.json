@@ -168,5 +168,813 @@
     ]
    }
   ]
+ },
+ {
+  "id": "BS73-026B",
+  "name": "The FungalBeast SheeSheep -Battle Form-",
+  "name_jp": "菌獣シーシープ -戦闘態-",
+  "type": "Spirit",
+  "color": "green",
+  "cost": 6,
+  "symbols": 1,
+  "levels": [
+   {
+    "cores": 1,
+    "bp": 6000
+   },
+   {
+    "cores": 2,
+    "bp": 10000
+   }
+  ],
+  "families": [
+   "Devotee",
+   "Fungal Tree"
+  ],
+  "text": "Count +1\n\n[LV1][LV2] (When Reborn/Attacks)\nYou can put a core from the Void to any of your \"Fungal Tree\" family Spirit/Nexus. Then, once per turn, if you have six counters or more, return an opposing exhausted Spirit/Ultimate to the deckbottom.\n\n[LV2] Flash - (Either Attack Step)\nOnce per turn, by destroying one of your \"Fungal Bed\", exhaust an opposing Spirit/Ultimate, or return an opposing exhausted Spirit/Ultimate to the deckbottom.",
+  "image": "BS73-026b.png",
+  "rebirthSide": true,
+  "fxComplete": true,
+  "note": "Back face of BS73-026 (v579). Count +1 is done by the flip. The Flash 'or' is two Invoke effects sharing one once-per-turn key.",
+  "effects": [
+   {
+    "trigger": "REBORN",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "match": {
+       "family": [
+        "Fungal Tree"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "match": {
+       "family": [
+        "Fungal Tree"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "REBORN",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "six",
+    "if": {
+     "counterGe": 6
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "exhaustedOnly": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "six",
+    "if": {
+     "counterGe": 6
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "exhaustedOnly": true
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "FLASH"
+    ],
+    "when": "eitherAttack",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "onceKey": "fl",
+    "cost": {
+     "destroyOwn": {
+      "kind": "nexus",
+      "match": {
+       "name": [
+        "Fungal Bed"
+       ]
+      }
+     }
+    },
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "FLASH"
+    ],
+    "when": "eitherAttack",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "onceKey": "fl",
+    "cost": {
+     "destroyOwn": {
+      "kind": "nexus",
+      "match": {
+       "name": [
+        "Fungal Bed"
+       ]
+      }
+     }
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "exhaustedOnly": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS73-028B",
+  "name": "The FungalBeast GoriGorilla -Battle Form-",
+  "name_jp": "菌獣ゴリゴリラ -戦闘態-",
+  "type": "Spirit",
+  "color": "green",
+  "cost": 8,
+  "symbols": 1,
+  "levels": [
+   {
+    "cores": 1,
+    "bp": 8000
+   },
+   {
+    "cores": 3,
+    "bp": 12000
+   },
+   {
+    "cores": 5,
+    "bp": 18000
+   }
+  ],
+  "families": [
+   "Devotee",
+   "Fungal Tree"
+  ],
+  "text": "Count +1\n\n[LV1][LV2][LV3] (When Attacks)\nYou can send out one of your \"Fungal Bed\" Tokens. When you've done so, you can put one core from the Void each to two \"Fungal Bed\" you control. Then, you can heavy exhaust an opposing Spirit/Ultimate. \n\n[LV2][LV3] (Either Attack Step)\nWhile your \"Devotee\"/\"Fungal Tree\" family Spirit is attacking/blocking, the opponent can't activate Burst effects.",
+  "image": "BS73-028b.png",
+  "rebirthSide": true,
+  "fxComplete": true,
+  "note": "Back face of BS73-028 (v579). Count +1 is done by the flip. Two cores go to Fungal Beds without enforcing two different Beds.",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SEND_TOKEN",
+      "token": "BS73-T001",
+      "n": 1,
+      "ask": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyNexus",
+      "match": {
+       "name": [
+        "Fungal Bed"
+       ]
+      },
+      "if": {
+       "prev": true
+      }
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyNexus",
+      "match": {
+       "name": [
+        "Fungal Bed"
+       ]
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_OPP_BURST",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Devotee",
+      "Fungal Tree"
+     ]
+    },
+    "mode": "battling"
+   }
+  ]
+ },
+ {
+  "id": "BS73-067B",
+  "name": "The GreatMushroomMan Oninarada",
+  "name_jp": "大茸人オニナラダ",
+  "type": "Spirit",
+  "color": "green",
+  "cost": 5,
+  "symbols": 1,
+  "levels": [
+   {
+    "cores": 1,
+    "bp": 5000
+   },
+   {
+    "cores": 2,
+    "bp": 9000
+   }
+  ],
+  "families": [
+   "Fungal Tree"
+  ],
+  "text": "Count +1\n\n[LV1][LV2]\n(Can't Stack) Once per turn, when your counter increases, if you control four or less \"Fungal Bed\", you can send out one of your \"Fungal Bed\" Tokens.\n\n[LV1][LV2] (When Depleted/Destroyed by the Opponent)\nThe opponent discards cards from their Hand until their Hand is four. \n\n[LV2]\nWhile you control three or more \"Fungal Bed\", this Spirit gains +10000 BP, and its symbol is fixed as two Green symbols.",
+  "image": "BS73-067b.png",
+  "rebirthSide": true,
+  "fxComplete": true,
+  "note": "Back face of BS73-067 (v579). Count +1 by the flip. The REBORN core to self models 'put a core to this Reborn Spirit'.",
+  "effects": [
+   {
+    "trigger": "REBORN",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   },
+   {
+    "trigger": "COUNTER_UP",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "noStack": true,
+    "optional": true,
+    "if": {
+     "not": {
+      "bedsGe": 5
+     }
+    },
+    "actions": [
+     {
+      "do": "SEND_TOKEN",
+      "token": "BS73-T001",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "alsoDepleted": true,
+    "actions": [
+     {
+      "do": "OPP_DISCARD",
+      "downTo": 4
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "bp": 10000,
+    "to": "self",
+    "if": {
+     "bedsGe": 3
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "EXTRA_SYMBOL",
+    "color": "green",
+    "to": "self",
+    "if": {
+     "bedsGe": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS73-TX02B",
+  "name": "The FungalBeastKing Uaxa-Ctuun -Battle Form-",
+  "name_jp": "菌獣王ワシャ・クトゥーン -戦闘態-",
+  "type": "Spirit",
+  "color": "green",
+  "cost": 10,
+  "symbols": 1,
+  "levels": [
+   {
+    "cores": 1,
+    "bp": 10000
+   },
+   {
+    "cores": 3,
+    "bp": 15000
+   },
+   {
+    "cores": 5,
+    "bp": 25000
+   }
+  ],
+  "families": [
+   "Devotee",
+   "Concluser",
+   "Fungal Tree"
+  ],
+  "text": "Count +1\n\n{{Unleash|2}} [LV1][LV2][LV3] (When Reborn)\nBy sending two cores from any of your Green Grandwalker Nexuses to this Spirit, during this turn, opposing \"can't summon\" effects don't activate. Then, (Once per Turn: Same Name) you can reveal four cards from your decktop. By destroying any number of \"Fungal Bed\" you control, for each target destroyed, summon one \"Fungal Tree\" family card among them, without paying the cost. Return any remaining cards to the deckbottom.\n\n[LV2][LV3] (Your Attack Step)\nNeither player can use cards with a cost equal or inferior to your number of counters during Flash Timing.",
+  "image": "BS73-TX02b.png",
+  "rebirthSide": true,
+  "fxComplete": true,
+  "note": "Back face of BS73-TX02 (v580). Count +1 by the flip. Unleash = the two-core payment from a green Grandwalker Nexus. The opposing can't-summon clause has no engine effect to suppress (none exists). FLASH_COST_LOCK covers Magic cards only. Only Spirit cards are summoned from the reveal.",
+  "effects": [
+   {
+    "trigger": "REBORN",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_SELF",
+      "n": 2,
+      "match": {
+       "family": [
+        "Grandwalker"
+       ],
+       "color": [
+        "Green"
+       ]
+      }
+     },
+     {
+      "do": "REVEAL_BED_SUMMON",
+      "n": 4,
+      "match": {
+       "family": [
+        "Fungal Tree"
+       ]
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "FLASH_COST_LOCK",
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS73-051B",
+  "name": "The PearlHolyFaeKnight Pearel",
+  "name_jp": "真珠の妖聖騎士パーレル",
+  "type": "Spirit",
+  "color": "yellow",
+  "cost": 10,
+  "symbols": 1,
+  "levels": [
+   {
+    "cores": 1,
+    "bp": 12000
+   },
+   {
+    "cores": 2,
+    "bp": 16000
+   },
+   {
+    "cores": 3,
+    "bp": 24000
+   }
+  ],
+  "families": [
+   "Devotee",
+   "Prismwing"
+  ],
+  "text": "Count +1\n\n[LV1][LV2][LV3] (When Reborn)\nYou can reveal five cards from your decktop. Immediately activate one of the Flash effects of a \"Prismwing\" family Magic card among them, without paying the cost. Return any remaining cards to the deckbottom.\n\n[LV2][LV3] (Your Attack Step)\nAfter your Magic effects resolves, you can return an opposing LV1/LV3 Spirit/Ultimate to the deckbottom.",
+  "image": "BS73-051b.png",
+  "rebirthSide": true,
+  "fxComplete": true,
+  "note": "Rebirth back face (display only): the flip rule is not in the engine yet.",
+  "effects": [
+   {
+    "trigger": "REBORN",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_FLASH",
+      "n": 5,
+      "match": {
+       "family": [
+        "Prismwing"
+       ],
+       "type": "Magic"
+      },
+      "rest": "bottom",
+      "free": true,
+      "max": 1
+     }
+    ]
+   },
+   {
+    "trigger": "MAGIC_USED",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "lv": [
+       1,
+       3
+      ],
+      "ultLv": [
+       1,
+       3
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS73-043B",
+  "name": "The CitrineMajewelGirl Citri",
+  "name_jp": "黄水晶の魔宝少女シトリィー",
+  "type": "Spirit",
+  "color": "yellow",
+  "cost": 6,
+  "symbols": 1,
+  "levels": [
+   {
+    "cores": 1,
+    "bp": 4000
+   },
+   {
+    "cores": 2,
+    "bp": 6000
+   },
+   {
+    "cores": 3,
+    "bp": 8000
+   }
+  ],
+  "families": [
+   "Devotee",
+   "Prismwing"
+  ],
+  "text": "Count +1\n\n[LV1][LV2][LV3] (When Reborn)\nYou can reveal three cards from your decktop. Among them, add a Yellow Rebirth card to the Hand. Discard any remaining cards.\n\n[LV2][LV3] (Either Attack Step)\nWhen opposing Spirits are brought to 0 BP, you can send four cores from any opposing Grandwalker Nexuses to the Void.",
+  "image": "BS73-043b.png",
+  "rebirthSide": true,
+  "fxComplete": true,
+  "note": "Rebirth back face (display only): the flip rule is not in the engine yet.",
+  "effects": [
+   {
+    "trigger": "REBORN",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "keyword": "Rebirth",
+       "color": "yellow"
+      },
+      "rest": "trash"
+     }
+    ]
+   },
+   {
+    "trigger": "OPP_DIED",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "bpLe": 0
+    },
+    "optional": true,
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 4,
+      "spread": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS73-048B",
+  "name": "The GarnetMajewelSwordsman Garneta",
+  "name_jp": "柘榴石の魔宝剣士ガーネッタ",
+  "type": "Spirit",
+  "color": "yellow",
+  "cost": 7,
+  "symbols": 1,
+  "levels": [
+   {
+    "cores": 1,
+    "bp": 6000
+   },
+   {
+    "cores": 2,
+    "bp": 8000
+   },
+   {
+    "cores": 3,
+    "bp": 12000
+   }
+  ],
+  "families": [
+   "Devotee",
+   "Prismwing"
+  ],
+  "text": "Count +1\n\n[LV1][LV2][LV3] (When Reborn)\nDuring this turn, give an opposing Spirit/Ultimate -10000 BP, and destroy it when it is brought to 0 BP. If you have five counters or more, the target of this \"BP- Effect\" gets +2. \n\n[LV2][LV3] (Your Turn)\nWhen summoning your \"Prismwing\" family Spirit cards without paying the cost, the effects of every opposing Spirit/Nexus can't activate.",
+  "image": "BS73-048b.png",
+  "rebirthSide": true,
+  "fxComplete": true,
+  "note": "Assumed: 'the target of this BP- Effect gets +2' means two more targets (3 at 5+ counters). 'Without paying the cost' is read as any summon through an effect (subjViaEffect).",
+  "effects": [
+   {
+    "trigger": "REBORN",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "counterGe": 5
+    },
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 10000,
+      "targets": 3
+     }
+    ]
+   },
+   {
+    "trigger": "REBORN",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "not": {
+      "counterGe": 5
+     }
+    },
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 10000
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Prismwing"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "subjViaEffect": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "OPP_FX_LOCK_TURN"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS73-TX04B",
+  "name": "The JewelEmpress Bijour-Joyaux",
+  "name_jp": "宝石の女皇帝ビジュール・ジュワイオー",
+  "type": "Spirit",
+  "color": "yellow",
+  "cost": 9,
+  "symbols": 1,
+  "levels": [
+   {
+    "cores": 1,
+    "bp": 12000
+   },
+   {
+    "cores": 2,
+    "bp": 15000
+   },
+   {
+    "cores": 6,
+    "bp": 24000
+   }
+  ],
+  "families": [
+   "Devotee",
+   "Concluser",
+   "Prismwing"
+  ],
+  "text": "Count +1\n\n{{Unleash|1}} [LV1][LV2][LV3] (When Reborn)\nBy sending one core from any of your Yellow Grandwalker Nexuses to this Spirit, during this turn, this Spirit is unaffected by opposing effects, and all your Spirits can't be blocked. \n\n[LV2][LV3] (When Attacks)\nYou can +2 cores to one of your Yellow-only Grandwalker Nexuses. When you've done so, (Once per Game: Same Name) if you have five counters or more, until the End Step of your next turn, even if your deck is zero, or your Life becomes zero, you won't lose the game.",
+  "image": "BS73-TX04b.png",
+  "rebirthSide": true,
+  "fxComplete": true,
+  "note": "Rebirth back face. Assumed: 'all your Spirits can't be blocked' affects the Spirits on the field when it resolves; the 5-counter check is made after the +2 cores.",
+  "effects": [
+   {
+    "trigger": "REBORN",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "NEXUS_CORES_TO_SELF",
+       "n": 1,
+       "match": {
+        "family": [
+         "Grandwalker"
+        ],
+        "color": "yellow"
+       }
+      },
+      "then": [
+       {
+        "do": "SELF_UNAFFECTED_TURN"
+       },
+       {
+        "do": "UNBLOCKABLE_PICK",
+        "all": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 2,
+      "match": {
+       "family": [
+        "Grandwalker"
+       ],
+       "color": "yellow",
+       "mono": true
+      }
+     },
+     {
+      "do": "NO_LOSE_NEXT_TURN",
+      "if": {
+       "prev": true,
+       "counterGe": 5
+      }
+     }
+    ]
+   }
+  ]
  }
 ]
