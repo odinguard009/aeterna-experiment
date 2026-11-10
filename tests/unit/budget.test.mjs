@@ -126,7 +126,8 @@ test('B01 index.html without the card pack stays under 1860 KB', () => assert.ok
 // Lane K schemas 572-575: raised B02 440 -> 445 KB on purpose.
 // v0.219.0 (Lane K): raised B02 435 -> 440 KB on purpose (Rebirth-free Nuadha actions: DISCARD_OPP_HAND_REMOVED, EXHAUST_NEXUS_BRAVE_TRASH, RETURN_OPP_SUN).
 // 2026-11-08 Stage 3: raised B02 445 -> 450 KB on purpose (alternative-art picker code; 388 B over the old limit).
-test('B02 index.html without the card pack, gzipped, stays under 505 KB', () => { const n = gzipSync(noFont(code), { level: 9 }).length; assert.ok(n < 505e3, n); });
+// 2026-11-10 (task A, Report button): raised B02 505 -> 508 KB on purpose (report package, board picture, Report buttons; 191 B over). Task H tries to bring it back.
+test('B02 index.html without the card pack, gzipped, stays under 508 KB', () => { const n = gzipSync(noFont(code), { level: 9 }).length; assert.ok(n < 508e3, n); });
 test('B03 the embedded card pack stays under 3.2 MB (room for all cards; never embed staging data; 2.1e6 -> 3.2e6 on 2026-11-04 after the master import)', () => assert.ok(packLen < 3.2e6, packLen));
 // v0.93.0 (U6): raised 90 -> 96 KB on purpose (roadmap item U allows it with a note): U6-U8 add the My decks page and the
 // deck builder restyle; unused rules were trimmed first in v0.92.0. The next raise needs the same kind of note.

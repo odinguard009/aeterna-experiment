@@ -3148,7 +3148,7 @@ html.layout-mobile #view-playmat .st-marks{right:auto;left:-5px;align-items:flex
   <button id="fe-btn" class="btn-nav-small" data-a="field-fx" title="Effects in force on the Field" aria-label="Effects in force on the Field"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/></svg><span class="fe-l">Effects</span></button>
 </div>
 
-<div id="log-drawer"><div class="ld-head"><span>📜 Game Log</span><span class="ld-acts"><button class="btn-nav-small" data-a="log-copy" id="log-copy">Copy</button><button class="btn-nav-small" data-a="log-close">Close ✕</button></span></div><div class="ld-body" id="ld-body"></div></div>
+<div id="log-drawer"><div class="ld-head"><span>📜 Game Log</span><span class="ld-acts"><button class="btn-nav-small" data-a="report-make" id="log-report">Report</button><button class="btn-nav-small" data-a="log-copy" id="log-copy">Copy</button><button class="btn-nav-small" data-a="log-close">Close ✕</button></span></div><div class="ld-body" id="ld-body"></div></div>
 <div id="peek-bar"><div id="peek-text"></div><div id="peek-btns"></div></div>
 <div id="pick-bar"><div id="pick-text" role="status" aria-live="polite"></div><div id="pick-btns"></div></div>
 <div id="zoom-overlay" data-a="zoomclose"></div>
@@ -16408,6 +16408,32 @@ function bugSend() {   // the three fields below are inputs of the form
   window.open(url, '_blank', 'noopener'); bugOpen(false); /** @type {any} */ ($("bug-form")).reset();
 }
 /* ---------------------------------------------------------------------
+   REPORT BUTTON (v0.226.0, task A): one tap in a match (log drawer) or on the result screen saves a report package (.json: replay record, last 30
+   log lines, board, version/format/pay mode/device, optional note) and a board picture (.png drawn from the board data, no personal data), then
+   opens a pre-filled GitHub "new issue" page (online). `node tools/replay_report.mjs <file>` replays the package in the headless engine.
+   --------------------------------------------------------------------- */
+function reportDevice() { return { w: innerWidth, h: innerHeight, dpr: devicePixelRatio || 1, touch: 'ontouchstart' in window, ua: String(navigator.userAgent || '').slice(0, 160) }; }
+/** A plain picture of the board (both sides, last log lines) as a PNG data URL. */
+function reportPicture(R) {
+  const c = document.createElement('canvas'), W = 900, side = s => [`${s.name}: Life ${s.life} · Reserve ${s.res} · Trash cores ${s.tc} · Count ${s.count} · Deck ${s.deck}`,
+    'Spirits: ' + (s.spirits.map(f => `${rvName(f.id)} Lv${f.lv} ${f.bp}BP ${f.c}c${f.x ? ' (exh)' : ''}`).join(' | ') || '-'), 'Nexus: ' + (s.nexus.map(f => rvName(f.id)).join(' | ') || '-')];
+  const lines = [`Aeterna v${R.build} · ${R.format} · pay ${R.payMode} · turn ${R.turn} · ${R.step}${R.over ? ' · match over' : ''}`, ...side(R.board.p.opponent), '', ...side(R.board.p.player), '', 'Log:', ...R.log.slice(-12).map(l => l.replace(/<[^>]*>/g, ''))];
+  c.width = W; c.height = 24 + lines.length * 22; const x = c.getContext('2d');
+  x.fillStyle = '#10141c'; x.fillRect(0, 0, c.width, c.height); x.fillStyle = '#e8ecf4'; x.font = '15px sans-serif';
+  lines.forEach((l, i) => x.fillText(l.slice(0, 120), 12, 28 + i * 22));
+  return c.toDataURL('image/png');
+}
+function downloadURL(name, url) { const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
+/** Builds, saves and (online) opens the report. note: the player's optional words. Returns the package. */
+function reportMake(note) {
+  const R = reportPackage(note, reportDevice()); if (!R) return null;
+  const id = `${R.port ? R.port.seed : 'x'}-t${R.turn}`;
+  downloadText(`aeterna-report-${id}.json`, JSON.stringify(R));
+  try { downloadURL(`aeterna-report-${id}.png`, reportPicture(R)); } catch (e) { /* canvas blocked: the .json still holds the whole state */ }
+  if (navigator.onLine !== false) window.open(bugURL('bug', `Match report v${R.build} turn ${R.turn}`, (R.note || 'Describe what went wrong here.') + `\n\nAttach the two downloaded files aeterna-report-${id}.json and .png.`, true, 'match', '', R.log.slice(-8).join('\n')), '_blank', 'noopener');
+  return R;
+}
+/* ---------------------------------------------------------------------
    PROGRESS (v0.134.0, U15): rank, daily missions, achievements and avatars. Everything is derived from the saved match history on this
    device (no server, no rewards that touch the rules); the only stored value is the chosen avatar. Display only.
    --------------------------------------------------------------------- */
@@ -16976,12 +17002,13 @@ function showGameOver() {
     title: W ? '🏁 MATCH OVER' : draw ? '🏁 MATCH OVER · DRAW' : won ? '🏆 VICTORY' : '💀 DEFEAT', html: resultHTML(),
     buttons: [{ label: W ? 'Watch Again' : 'Rematch', cls: 'primary', value: 'again' }, { label: 'Change Deck', value: 'deck' }, { label: 'Main Menu', value: 'lobby' },
       { label: W ? "Player's Deck" : 'Your Deck', value: 'dk-you' }, { label: "Opponent's Deck", value: 'dk-cpu' }, { label: 'View Board', value: 'board' },
-      { label: 'Save Replay', value: 'replay', dis: !(HISTORY[hk] && HISTORY[hk].port) }, { label: 'Copy Log', value: 'log' }]
+      { label: 'Save Replay', value: 'replay', dis: !(HISTORY[hk] && HISTORY[hk].port) }, { label: 'Copy Log', value: 'log' }, { label: 'Report', value: 'report' }]
   }).then(async v => {
     if (v === 'again') { resultBtn(false); startNewGame(W ? { watch: true } : undefined); }
     else if (v === 'lobby' || v === 'deck') { SESSION++; clearPick(); G = null; resultBtn(false); switchView(v === 'deck' ? 'view-decks' : 'view-lobby'); }
     else if (v === 'dk-you' || v === 'dk-cpu') { await uiInfo(v === 'dk-you' ? (W ? "Player's deck" : 'Your deck') : "Opponent's deck", deckOfMatchHTML(v === 'dk-you' ? G.p.player : G.p.opponent)); showGameOver(); }
     else if (v === 'replay') { replaySave(hk); showGameOver(); }
+    else if (v === 'report') { reportMake(''); showGameOver(); }
     else if (v === 'log') { try { await navigator.clipboard.writeText(G.history.join('\n')); } catch (e) { /* clipboard blocked */ } showGameOver(); }
     else resultBtn(true);                              // View Board or the close button: the final board stays, a button reopens this screen
   });
@@ -17511,6 +17538,13 @@ function boardSnapshot(viewerKey) {
   const log = !local ? G.history.slice(-200) : undefined;
   return { t: G.turnNo, st: G.step, sn: G.steps[G.step] || '', steps: G.steps.slice(), a: G.active, n: G.hn || 0, last: G.history.length ? G.history[G.history.length - 1] : '', log, over: !!G.over, w: G.winner || null, p: { player: side(G.p.player), opponent: side(G.p.opponent) } };
 }
+/** Report package (v0.226.0): everything needed to replay a problem without the reporter: the port record (seed, decks, every answer;
+ *  cut at the open decision), the last 30 log lines, the visible board, version, format, pay mode and device. Display data only. */
+function reportPackage(note, device) {
+  if (!G) return null;
+  return { v: 1, kind: 'aeterna-report', build: VERSION, format: FORMAT, payMode: G.payMode, device: device || {}, note: String(note || '').slice(0, 1000), over: !!G.over,
+    turn: G.turnNo, step: G.steps[G.step] || '', log: G.history.slice(-30).map(h => String(h && h.text || h)), board: boardSnapshot(), port: portRecord() };
+}
 /** Re-runs a port record in this engine (any host: headless, or the web page when no match is open). Every decision is
  *  answered from the record in order (same seat and kind, else "diverged at answer N"); the host is restored afterwards.
  *  Resolves { ok, reason, at, total, over, final, same, cut, sameCut, build, recBuild, frames? } (frames: viewer: true).
@@ -17678,6 +17712,7 @@ document.addEventListener('click', e => {
   else if (a === 'fullscreen') toggleFullscreen();
   else if (a === 'cp-min') cpMinToggle();
   else if (a === 'log-close') toggleLog(false);
+  else if (a === 'report-make') reportMake('');
   else if (a === 'log-copy') {      // owner review 2026-10-27: copy the whole match log as plain text
     const txt = G ? G.history.join('\n') : '', b = $('log-copy');
     (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => 'Copied', () => 'Select + copy').then(m => { if (b) { b.textContent = m; setTimeout(() => { b.textContent = 'Copy'; }, 1500); } });

@@ -200,8 +200,8 @@ ART_KEY, normTxt, printSig, sameName, sameArt, artOk, artOf, ART_ALT, ARTV_KEY, 
 ## apps/web/src/13o-profile.js (17 lines, ~0.4k tokens) — PROFILE and GLOSSARY (v0.133.0, U14h): statistics read from the saved match history only, and the Learn page's keyword glossary.
 profileStats, renderGlossary
 
-## apps/web/src/13p-bugreport.js (27 lines, ~0.5k tokens) — REPORT A BUG (v0.134.0, U14i): a form on every page that opens a pre-filled "new issue" page of the repository. The player sends it
-BUG_REPO, BUG_LABEL, bugURL, bugOpen, bugSend
+## apps/web/src/13p-bugreport.js (53 lines, ~1.2k tokens) — REPORT A BUG (v0.134.0, U14i): a form on every page that opens a pre-filled "new issue" page of the repository. The player sends it
+BUG_REPO, BUG_LABEL, bugURL, bugOpen, bugSend, reportDevice, reportPicture, downloadURL, reportMake
 
 ## apps/web/src/13q-progress.js (62 lines, ~2.3k tokens) — PROGRESS (v0.134.0, U15): rank, daily missions, achievements and avatars. Everything is derived from the saved match history on this
 RANKS, AVATARS, AVATAR_KEY, AVATAR, dayNo, MISSIONS, ACHIEVEMENTS, rankOf, dailyMissions, setAvatar, avatarDialog, historyDialog, renderProfilePage
@@ -224,7 +224,7 @@ MARK_D, markSvg, flagSource, kBP, statusMarks, marksHTML, marksText, braveUnderH
 ## apps/web/src/13w-reveal.js (44 lines, ~0.9k tokens) — REVEAL VIEW (owner review 2026-11-08 (b), item 6; Aegis-style)
 REVEAL, REVEAL_MS, revealClose, revealView, revealTick, revealHold
 
-## apps/web/src/13x-result.js (58 lines, ~1.3k tokens) — RESULT SCREEN (owner review 2026-11-08 (b), item 7; Aegis layout, Aeterna style)
+## apps/web/src/13x-result.js (59 lines, ~1.3k tokens) — RESULT SCREEN (owner review 2026-11-08 (b), item 7; Aegis layout, Aeterna style)
 sideIds, deckTileHTML, resultHTML, deckOfMatchHTML, showGameOver, resultBtn
 
 ## apps/web/src/13y-alive.js (63 lines, ~1.2k tokens) — LIVELIER BATTLE (owner review 2026-11-08 (b), item 12; mood reference: Battle Spirits CrossOver gameplay footage)
@@ -236,8 +236,8 @@ IMG, IDB, normKey, idbOpen, idbTx, setImg, loadImages, shrinkImage, stripExt, fi
 ## packages/engine/src/15-match.js (76 lines, ~1.9k tokens) — MATCH START / END
 closeMatch, startNewGame, matchSummary
 
-## packages/engine/src/15b-replay.js (109 lines, ~2.6k tokens) — REPLAY RECORDS (v0.85.0, phase F4 = monorepo step M4 part 1; docs/ai/monorepo-plan.md "Design" 2)
-newPortRecord, portRecord, boardSnapshot, runPortRecord, viewerReplayOf
+## packages/engine/src/15b-replay.js (116 lines, ~2.7k tokens) — REPLAY RECORDS (v0.85.0, phase F4 = monorepo step M4 part 1; docs/ai/monorepo-plan.md "Design" 2)
+newPortRecord, portRecord, boardSnapshot, reportPackage, runPortRecord, viewerReplayOf
 
-## apps/web/src/16-events.js (331 lines, ~7.3k tokens) — EVENTS (delegation)
+## apps/web/src/16-events.js (332 lines, ~7.4k tokens) — EVENTS (delegation)
 hScrollable, HDRAG, GAME_ACTS, gameAct, replayOf, lastReplay, runReplay, loadScenario, testSetup, defBuiltin, toggleFullscreen

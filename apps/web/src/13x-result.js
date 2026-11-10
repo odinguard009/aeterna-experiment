@@ -39,12 +39,13 @@ function showGameOver() {
     title: W ? '🏁 MATCH OVER' : draw ? '🏁 MATCH OVER · DRAW' : won ? '🏆 VICTORY' : '💀 DEFEAT', html: resultHTML(),
     buttons: [{ label: W ? 'Watch Again' : 'Rematch', cls: 'primary', value: 'again' }, { label: 'Change Deck', value: 'deck' }, { label: 'Main Menu', value: 'lobby' },
       { label: W ? "Player's Deck" : 'Your Deck', value: 'dk-you' }, { label: "Opponent's Deck", value: 'dk-cpu' }, { label: 'View Board', value: 'board' },
-      { label: 'Save Replay', value: 'replay', dis: !(HISTORY[hk] && HISTORY[hk].port) }, { label: 'Copy Log', value: 'log' }]
+      { label: 'Save Replay', value: 'replay', dis: !(HISTORY[hk] && HISTORY[hk].port) }, { label: 'Copy Log', value: 'log' }, { label: 'Report', value: 'report' }]
   }).then(async v => {
     if (v === 'again') { resultBtn(false); startNewGame(W ? { watch: true } : undefined); }
     else if (v === 'lobby' || v === 'deck') { SESSION++; clearPick(); G = null; resultBtn(false); switchView(v === 'deck' ? 'view-decks' : 'view-lobby'); }
     else if (v === 'dk-you' || v === 'dk-cpu') { await uiInfo(v === 'dk-you' ? (W ? "Player's deck" : 'Your deck') : "Opponent's deck", deckOfMatchHTML(v === 'dk-you' ? G.p.player : G.p.opponent)); showGameOver(); }
     else if (v === 'replay') { replaySave(hk); showGameOver(); }
+    else if (v === 'report') { reportMake(''); showGameOver(); }
     else if (v === 'log') { try { await navigator.clipboard.writeText(G.history.join('\n')); } catch (e) { /* clipboard blocked */ } showGameOver(); }
     else resultBtn(true);                              // View Board or the close button: the final board stays, a button reopens this screen
   });
