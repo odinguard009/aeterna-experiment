@@ -6469,17 +6469,120 @@
    "12"
   ],
   "rebirthTo": "BS73-026B",
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned/Attacks)",
-   "Put a core from the Void to this Spirit.",
-   "Then, once per turn, your counter +1.",
-   "[LV1][LV2] Rebirth1m",
-   "When your \"Fungal Bed\" is destroyed, or this Spirit would leave the Field due to opposing effects, including being in Soul State, if you control any \"Contractor Yum-Kaax\", you can flip this Spirit.",
-   "[LV2] Flash - (Either Attack Step)",
-   "By sending your to the Trash, flip this Spirit."
-  ],
-  "note": "Partial card (v0.79.0 Rebirth import 2026-11-01): Rebirth front side only, effects not wired; the flip/rebirth rule is not in the engine yet."
+  "fxComplete": true,
+  "note": "Rebirth1m (v579): the flip needs a Fungal Bed destroyed (any cause) or an opposing effect that would remove it, while you control a card named Contractor Yum-Kaax; the once-per-turn Counter is shared between Summoned and Attacks (onceKey). Assumed: the Soul State clause is not modelled separately.",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "cnt",
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "cnt",
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_NEXUS_DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "name": [
+      "Fungal Bed"
+     ]
+    },
+    "if": {
+     "controlName": "Contractor Yum-Kaax"
+    },
+    "actions": [
+     {
+      "do": "REBIRTH_FLIP",
+      "ask": true
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REBIRTH_ON_LEAVE",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "controlName": "Contractor Yum-Kaax"
+    }
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "FLASH"
+    ],
+    "when": "eitherAttack",
+    "lv": [
+     2
+    ],
+    "cost": {
+     "soulToTrash": true
+    },
+    "actions": [
+     {
+      "do": "REBIRTH_FLIP"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS73-027",
@@ -6634,17 +6737,77 @@
    "12"
   ],
   "rebirthTo": "BS73-028B",
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] Rebirth4m",
-   "When this Spirit attacks, or would leave the Field due to opposing effects, including being in Soul State, if you control any \"Contractor Yum-Kaax\", you can flip this Spirit.",
-   "[LV1][LV2] (When Attacks)",
-   "Once per turn, if you control any \"Contractor Yum-Kaax\", you can put two cores from the Void to this Spirit.",
-   "Then, if you control three or more \"Fungal Bed\", you can heavy exhaust an opposing Spirit.",
-   "[LV2] (When Attacks)",
-   "Once per turn, this Spirit can refresh."
-  ],
-  "note": "Partial card (v0.79.0 Rebirth import 2026-11-01): Rebirth front side only, effects not wired; the flip/rebirth rule is not in the engine yet."
+  "fxComplete": true,
+  "note": "v579: Rebirth flip on attack or when leaving by opposing effects (Soul State not modelled separately). Two cores to self then heavy exhaust if 3+ Fungal Beds.",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "optional": true,
+    "if": {
+     "controlName": "Contractor Yum-Kaax"
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 2,
+      "to": "self"
+     },
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1,
+      "if": {
+       "bedsGe": 3
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "self": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "controlName": "Contractor Yum-Kaax"
+    },
+    "actions": [
+     {
+      "do": "REBIRTH_FLIP",
+      "ask": true
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REBIRTH_ON_LEAVE",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "controlName": "Contractor Yum-Kaax"
+    }
+   }
+  ]
  },
  {
   "id": "BS73-029",
@@ -7552,16 +7715,80 @@
    "12"
   ],
   "rebirthTo": "BS73-043B",
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned)",
-   "If you control any \"Contractor Morrigan\", your counter +1, and draw a card.",
-   "[LV1][LV2][LV3] Rebirth2m",
-   "When your other \"Prismwing\" family Spirit attacks, or this Spirit would leave the Field due to opposing effects, you can flip this Spirit.",
-   "[LV2][LV3] (Either Attack Step)",
-   "When opposing Spirits are brought to 0 BP, you can send two cores from any opposing Grandwalker Nexuses to the Void."
-  ],
-  "note": "Partial card (v0.79.0 Rebirth import 2026-11-01): Rebirth front side only, effects not wired; the flip/rebirth rule is not in the engine yet."
+  "fxComplete": true,
+  "note": "Rebirth2m: flips when another Prismwing Spirit attacks (ALLY_ATTACKS, ask) or when it would leave the Field to an opposing effect. 'Brought to 0 BP' is read as an opposing Spirit destroyed while at 0 BP (OPP_DIED bpLe 0).",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "controlName": "Contractor Morrigan"
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Prismwing"
+     ]
+    },
+    "other": true,
+    "actions": [
+     {
+      "do": "REBIRTH_FLIP",
+      "ask": true
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REBIRTH_ON_LEAVE",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "OPP_DIED",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "bpLe": 0
+    },
+    "optional": true,
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 2,
+      "spread": true
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS73-044",
@@ -7949,16 +8176,65 @@
    "12"
   ],
   "rebirthTo": "BS73-048B",
-  "fxComplete": false,
-  "residual": [
-   "When your \"Prismwing\" family Spirit attacks, if you have four counters or more, you can immediately activate this set card.",
-   "Burst: After your Spirit is destroyed by the Opponent",
-   "Besides \"The GarnetWanderwelFairy Garneta\", return a \"Prismwing\"/\"Celtica\" family card from your Trash to the Hand.",
-   "After this effect resolves, summon this card without paying the cost.",
-   "[LV1][LV2][LV3] Rebirth3m",
-   "When your Spirit attacks, or this Spirit would leave the Field due to opposing effects, you can flip this Spirit."
-  ],
-  "note": "Partial card (v0.79.0 Rebirth import 2026-11-01): Rebirth front side only, effects not wired; the flip/rebirth rule is not in the engine yet."
+  "fxComplete": true,
+  "note": "Rebirth3m: flips when any of your Spirits attacks (ALLY_ATTACKS, ask) or when it would leave the Field to an opposing effect; the Rebirth cost is not modelled separately. The set-card activation from a Prismwing attack uses burst.also ALLY_ATTACK (counters 4+).",
+  "burst": {
+   "when": "ALLY_DESTROYED",
+   "actions": [
+    {
+     "do": "RETURN_TRASH",
+     "match": {
+      "family": [
+       "Prismwing",
+       "Celtica"
+      ],
+      "notName": [
+       "The GarnetWanderwelFairy Garneta"
+      ]
+     }
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ],
+   "also": {
+    "when": "ALLY_ATTACK",
+    "match": {
+     "family": [
+      "Prismwing"
+     ]
+    },
+    "if": {
+     "counterGe": 4
+    }
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "REBIRTH_FLIP",
+      "ask": true
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REBIRTH_ON_LEAVE",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ]
  },
  {
   "id": "BS73-049",
@@ -8192,16 +8468,74 @@
    "12"
   ],
   "rebirthTo": "BS73-051B",
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Rebirth4m",
-   "When your Spirit attacks, or this Spirit would leave the Field due to opposing effects, you can flip this Spirit.",
-   "[LV1][LV2][LV3] (When Attacks)",
-   "Your counter +1, and +1 core to one of your Yellow Grandwalker Nexuses.",
-   "[LV2][LV3] (When Attacks)",
-   "If you control any \"Contractor Morrigan\", during this turn, effects of every opposing Nexus/Grandwalker Nexus can't activate."
-  ],
-  "note": "Partial card (v0.79.0 Rebirth import 2026-11-01): Rebirth front side only, effects not wired; the flip/rebirth rule is not in the engine yet."
+  "fxComplete": true,
+  "note": "Rebirth4m: flips when any of your Spirits attacks (ALLY_ATTACKS, ask) or when it would leave the Field to an opposing effect; the Rebirth cost (4 cores on the Nexus) is not modelled separately. NEXUS_LOCK lasts until your next Start Step instead of only this turn.",
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "REBIRTH_FLIP",
+      "ask": true
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REBIRTH_ON_LEAVE",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "family": [
+        "Grandwalker"
+       ],
+       "color": "yellow"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "controlName": "Contractor Morrigan"
+    },
+    "actions": [
+     {
+      "do": "NEXUS_LOCK",
+      "costLe": 20
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS73-052",
@@ -8970,15 +9304,62 @@
    "12"
   ],
   "rebirthTo": "BS73-067B",
-  "fxComplete": false,
-  "residual": [
-   "[LV1] Rebirth2m",
-   "When your \"Fungal Bed\" is destroyed, or this Nexus would leave the Field due to opposing effects, including being in Soul State, if you control any \"Contractor Yum-Kaax\", you can flip this Nexus.",
-   "When you do, put a core from the Void to this Reborn Spirit.",
-   "[LV1] (Opposing End Step)",
-   "(Can't Stack) Including being in Soul State, if you control any \"Contractor Yum-Kaax\", and you control four or less \"Fungal Bed\", you can send out one of your \"Fungal Bed\" Tokens."
-  ],
-  "note": "Partial card (v0.79.0 Rebirth import 2026-11-01): Rebirth front side only, effects not wired; the flip/rebirth rule is not in the engine yet."
+  "fxComplete": true,
+  "note": "v579: flip when a Fungal Bed is destroyed or on opposing leave (Soul State not modelled). The core put on the Reborn Spirit is done by the back face REBORN effect.",
+  "effects": [
+   {
+    "trigger": "ALLY_NEXUS_DESTROYED",
+    "lv": [
+     1
+    ],
+    "match": {
+     "name": [
+      "Fungal Bed"
+     ]
+    },
+    "if": {
+     "controlName": "Contractor Yum-Kaax"
+    },
+    "actions": [
+     {
+      "do": "REBIRTH_FLIP",
+      "ask": true
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REBIRTH_ON_LEAVE",
+    "to": "self",
+    "lv": [
+     1
+    ],
+    "if": {
+     "controlName": "Contractor Yum-Kaax"
+    }
+   },
+   {
+    "trigger": "OPP_END_STEP",
+    "lv": [
+     1
+    ],
+    "noStack": true,
+    "optional": true,
+    "if": {
+     "controlName": "Contractor Yum-Kaax",
+     "not": {
+      "bedsGe": 5
+     }
+    },
+    "actions": [
+     {
+      "do": "SEND_TOKEN",
+      "token": "BS73-T001",
+      "n": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS73-068",
@@ -10810,18 +11191,103 @@
    "12"
   ],
   "rebirthTo": "BS73-TX02B",
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned)",
-   "(Once per Turn: Same Name) You can put three cores from the Void to this Spirit.",
-   "Then, you can put one core from the Void each to two \"Fungal Bed\" you control.",
-   "[LV1][LV2] Rebirth6m",
-   "When your \"Fungal Bed\" Token is sent out, or this Spirit would leave the Field due to opposing effects, including being in Soul State, if you control any \"Contractor Yum-Kaax\", you can flip this Spirit.",
-   "[LV2] (Your Attack Step)",
-   "(Can't Stack) When your \"Concluser\"/\"Fungal Tree\" family Spirit attacks, you can send out one of your \"Fungal Bed\" Tokens.",
-   "Then, you can heavy exhaust an opposing Spirit/Ultimate."
-  ],
-  "note": "Partial card (v0.79.0 Rebirth import 2026-11-01): Rebirth front side only, effects not wired; the flip/rebirth rule is not in the engine yet."
+  "fxComplete": true,
+  "note": "BS73-TX02 front (v580): BED_SENT trigger (Fungal Bed Token sent out) flips with Yum-Kaax.",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 3,
+      "to": "self"
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyNexus",
+      "match": {
+       "name": [
+        "Fungal Bed"
+       ]
+      }
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyNexus",
+      "match": {
+       "name": [
+        "Fungal Bed"
+       ]
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "BED_SENT",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "controlName": "Contractor Yum-Kaax"
+    },
+    "actions": [
+     {
+      "do": "REBIRTH_FLIP",
+      "ask": true
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REBIRTH_ON_LEAVE",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "controlName": "Contractor Yum-Kaax"
+    }
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "noStack": true,
+    "optional": true,
+    "match": {
+     "family": [
+      "Concluser",
+      "Fungal Tree"
+     ]
+    },
+    "actions": [
+     {
+      "do": "SEND_TOKEN",
+      "token": "BS73-T001",
+      "n": 1,
+      "ask": true
+     },
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS73-TX03",
@@ -10910,18 +11376,51 @@
    "12"
   ],
   "rebirthTo": "BS73-TX04B",
-  "fxComplete": false,
-  "residual": [
-   "Release:",
-   "◆When the Release condition is fulfilled, you can +1 core to this Nexus.",
-   "[LV1] Rebirth4m",
-   "When the number of cores on this Nexus becomes four or more, this Nexus can be flipped.",
-   "(Send the cores on it to the Void such that the number of cores becomes the same as the LV1 cost of the Reborn Spirit.)",
-   "Grand Mystery [LV1]",
-   "(Can't Stack) When you're summoning/deploying/using any \"Prismwing\" family card, fulfill one of its reduction symbols.",
-   "If it's the opposing Attack Step, instead, fulfill three of its reduction symbols."
-  ],
-  "note": "Partial card (v0.79.0 Rebirth import 2026-11-01): Rebirth front side only, effects not wired; the flip/rebirth rule is not in the engine yet."
+  "fxComplete": true,
+  "note": "Assumed: Release is modelled as 'after your own Flash Magic resolves or a Flash Invoke effect resolves' (FLASH_RESOLVED); the Rebirth check (4+ cores, flip, extra cores sent to the Void down to the Reborn Spirit's LV1 cost) is made right after the +1 core. \"Can't Stack\" is not modelled. Grand Mystery: 1 reduction symbol fulfilled, 3 in the opposing Attack Step.",
+  "effects": [
+   {
+    "trigger": "FLASH_RESOLVED",
+    "lv": [
+     1
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "CORE_TO_SELF",
+      "n": 1
+     },
+     {
+      "do": "REBIRTH_FLIP",
+      "ask": true,
+      "coresGe": 4,
+      "trimLv1": true
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REBIRTH_ON_LEAVE",
+    "to": "self",
+    "lv": [
+     1
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "FREE_REDUCTION",
+    "n": 1,
+    "oppAtk": 3,
+    "match": {
+     "family": [
+      "Prismwing"
+     ]
+    },
+    "lv": [
+     1
+    ]
+   }
+  ]
  },
  {
   "id": "BS73-X01",
@@ -24704,17 +25203,67 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{UMani|\"Contractor Yum-Kaax\" & C7 or more|(Your Turn)}}",
-   "(Once per Turn: Same Name) By putting your (Soul Core) on top, +1 core to one of the targets, and summon this card from the Hand, treating all summon costs as paid.",
-   "[LV1][LV2][LV3]",
-   "The \"exhaustion effects\" of your \"Fungal Tree\" family Spirits/Nexuses and your \"Contractor Yum-Kaax\" can't be prevented by opposing effects.",
-   "[LV2][LV3] Flash - (Either Attack Step)",
-   "By exhausting two \"Fungal Bed\" you control, either heavy exhaust an opposing Spirit/Ultimate, or refresh one of your Spirits/Ultimates."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "fxComplete": true,
+  "note": "EXHAUST_UNPREVENTABLE (v581): overrides the only modelled exhaustion prevention (Soul State UNAFFECTED) for exhaustion by Fungal Tree family cards and Contractor Yum-Kaax. Assumed: the Flash heavy-exhaust targets Spirits only, the refresh targets Spirits only (no Ultimate in the engine).",
+  "rcode": "CP",
+  "manifest": {
+   "name": "Contractor Yum-Kaax",
+   "counterGe": 7,
+   "turn": "YOURS",
+   "ultra": true
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXHAUST_UNPREVENTABLE",
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "FLASH"
+    ],
+    "when": "eitherAttack",
+    "lv": [
+     2,
+     3
+    ],
+    "cost": {
+     "exhaustOwn": {
+      "kind": "nexus",
+      "n": 2,
+      "match": {
+       "name": [
+        "Fungal Bed"
+       ]
+      }
+     }
+    },
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "HEAVY_EXHAUST_OPP",
+         "n": 1
+        }
+       ],
+       [
+        {
+         "do": "REFRESH_SPIRIT"
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS75-CP04",
