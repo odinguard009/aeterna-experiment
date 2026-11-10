@@ -17,3 +17,9 @@ Ablations (attack, guard, block off): 50.6%, 51.4%, 49.8%, i.e. within noise (ab
 
 ## Not done
 Board evaluator, replay lookahead and self-play tuning (1000+ matches per candidate): not built. Replay without a state clone is estimated at 2-3 s per match (estimate, not measured). The 60% target stays open in Standard.
+
+## Update v0.227.2
+- `--rounds` / `--boost` / `--fail`; weekly workflow `effect-probe.yml`.
+- Coverage with boost, 2 rounds, 123 fuzz matches: 785 of 2469 complete cards with effects ran. Random play ends games after 3-4 turns, so most cards are never drawn; more rounds converge slowly (about 10% of the remainder per round).
+- New crash: `DISCARD_ANY_CORES` (BS60-CP01, seed 71026) fixed; the same seeds are clean afterwards. No dedicated replay test (the failing deck was not saved at the time; the probe now saves failing cases in `cases`).
+- CPU clone / lookahead: `structuredClone(G)` works (0 ms) but `G` is a module-level `let` and effects are async with `io` side effects, so simulating a move needs a swappable `G` and silent `io`. Not built; no measured gain expected, since attack, guard and block ablations were within noise.
