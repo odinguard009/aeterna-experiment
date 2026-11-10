@@ -8,13 +8,13 @@ import { DECKS, KEYS } from './cpu_bench.mjs';
 
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const FORMAT = arg('--format', 'standard'), N = Number(arg('--matches', 200)), HARD = process.argv.includes('--hard');
-const OFF = arg('--off', '');
+const OFF = arg('--off', ''), FROM = Number(arg('--from', 0));   // --from: shard start, so parallel processes cover disjoint seeds
 const ETERNAL = ['red', 'mitra', 'green', 'blue', 'white', 'yellow', 'purple'];
 
 export async function run({ format = FORMAT, matches = N, hard = HARD } = {}) {
   const pool = format === 'standard' ? DECKS : (() => { const E = loadEngine({ sim: true, format: 'eternal', fixtures: true }); const ids = E.PREBUILT.map(x => x.id); return ETERNAL.filter(x => ids.includes(x)).length >= 4 ? ETERNAL.filter(x => ids.includes(x)) : ids; })();
   const res = { format, matches, smartWins: 0, legacyWins: 0, draws: 0, timeouts: 0, errors: [], idle: { smart: [0, 0, 0], legacy: [0, 0, 0] }, think: { n: 0, sum: 0, max: 0 } };
-  for (let i = 0; i < matches; i++) {
+  for (let i = FROM; i < FROM + matches; i++) {
     const a = pool[i % pool.length], b = pool[(i * 3 + 1 + Math.floor(i / pool.length)) % pool.length], seed = 9000 + i, smart = i % 2 ? 'opponent' : 'player', legacy = smart === 'player' ? 'opponent' : 'player';
     let cur = null;
     const stat = { player: [0, 0, 0], opponent: [0, 0, 0] };   // idleAttack, idleSummon, own turns

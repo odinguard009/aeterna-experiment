@@ -104,7 +104,7 @@ async function coresFromSpirits(c, q, total, exact) {
     coreEvN(q, t.uid, 'trash', m, false); t.cores -= m; q.trashCores.n += m; moved += m;
     log(`${nm}: 1 core from ${poss(q)} ${CARDS[t.id].name} goes to the Trash.`);
   }
-  io.view({ type: 'board' }); return moved;
+  checkDepletion(q); io.view({ type: 'board' }); return moved;
 }
 Object.assign(FX_ACTIONS, {
   OWN_CORES_TO_TRASH: { chk: a => Number.isInteger(a.total) && a.total >= 1 && a.total <= 8 && Object.keys(a).every(k => ['do', 'if', 'total'].includes(k)),
@@ -453,7 +453,7 @@ FX_ACTIONS.SPIRIT_BUT_ONE_TO_RESERVE = {
     const own = c.p.spirits.includes(t) ? c.p : c.opp;
     const m = Math.min(t.cores - 1, coreTakeCap(own, t, t.cores - 1)); if (m <= 0) { c.ctx.did = false; return; }
     coreEvN(own, t.uid, 'reserve', m, false); t.cores -= m; own.reserve.n += m;
-    log(`${_nm(c)}: ${m} core${m === 1 ? '' : 's'} from ${poss(own)} ${CARDS[t.id].name} go to the Reserve.`); io.view({ type: 'board' });
+    log(`${_nm(c)}: ${m} core${m === 1 ? '' : 's'} from ${poss(own)} ${CARDS[t.id].name} go to the Reserve.`); checkDepletion(own); io.view({ type: 'board' });
   } };
 
 /* v332 RESERVE_TRASH_MIRROR: "Move any number of cores from your Reserve to your Trash. Then move the same number of cores from the opposing Reserve to their Trash." The human picks 0-5; the CPU sends two (or fewer). The opposing part is capped by the opposing Reserve. */

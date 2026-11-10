@@ -14,10 +14,10 @@ function cpuLevelUp(p) {
     let best = null;
     for (const f of p.spirits) {
       const k = lvIndex(f), L = CARDS[f.id].levels;
-      if (k + 1 >= L.length) continue;
+      if (!L[k] || k + 1 >= L.length) continue;
       const need = L[k + 1].cores - totalCores(f);
       if (need <= 0 || need > p.reserve.n - keep) continue;
-      const ratio = (L[k + 1].bp - L[k].bp) / need;
+      const ratio = (L[k + 1].bp - L[k].bp) / need + (cpuSmart(p) ? smartLevelFlip(p, f, L[k + 1].bp - L[k].bp) : 0);
       if (!best || ratio > best.ratio) best = { f, need, ratio };
     }
     if (!best) break;

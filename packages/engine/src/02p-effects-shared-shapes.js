@@ -230,7 +230,7 @@ Object.assign(FX_ACTIONS, {
           log(`${nm}: 1 core from ${poss(q)} ${CARDS[t.id].name} goes to the Trash.`);
         }
       }
-      c.ctx.did = moved > 0; io.view({ type: 'board' });
+      c.ctx.did = moved > 0; checkDepletion(c.p); checkDepletion(c.opp); io.view({ type: 'board' });
     } },
   /* v263 "Put cores from the Void to a Nexus you control until it reaches [LV2]" (as many as the Void holds, up to the missing cores) */
   VOID_TO_NEXUS_LV: { chk: a => (a.lv === 2 || a.lv === 3) && Object.keys(a).every(k => ['do', 'if', 'lv'].includes(k)),

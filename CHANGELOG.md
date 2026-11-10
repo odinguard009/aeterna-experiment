@@ -4,6 +4,12 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.227.1
+- Lane: U/I (owner task 2026-11-10: CPU suggestions, tested with complete cards only)
+- **Effect probe finds 4 engine crashes in complete cards; CPU loss analysis tooling**
+- New `tools/effect_probe.mjs`: plays matches with only complete cards and wraps every effect action to count runs, "did nothing" results and exceptions. 0 cards threw; 5 seeds hit the "Undepleted spirit" invariant (effects removed cores and emitted a board view before `checkDepletion`): fixed in `BOTH_CORES_TO_TRASH`, `coresFromSpirits`, `SPIRIT_BUT_ONE_TO_RESERVE`. `fxMatch` crashed on a card whose `family` is a string; `cpuLevelUp` crashed past the last level.
+- New `tools/cpu_loss_analysis.mjs`, `--from` in `tools/cpu_smart_bench.mjs` (disjoint seeds). CPU: smart seat wins 51.0% (Standard, 500) and 59.4% (Eternal, 500); attack/guard/block ablations do not move it. Lookahead and self-play tuning not built. Report: `docs/reports/effect-probe-2026-11.md`.
+
 ## v0.227.0
 - Lane: U/I (owner task 2026-11-10: all follow-up proposals)
 - **Merge: wip/lane-k (8 commits, schemas 578-582 renumbered to 579-583) is now on main; new invariant: no cores on Hand/Deck/Trash cards**
