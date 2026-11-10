@@ -54,3 +54,9 @@ function smartWantsRedraw(hand) {
   const cheap = hand.filter(h => CARDS[h.id].cost <= 4);
   return !(cheap.length >= 2 && cheap.some(h => CARDS[h.id].type === 'Spirit'));
 }
+/* (i) level-up by the fights it wins: +1000 BP that lifts this Spirit past the opponent's best Spirit (to attack through it, or to hold the line) is worth far more than the BP per core */
+function smartLevelFlip(p, f, gain) {
+  if (SMART_OFF.levelup) return 0;
+  const o = G.p[other(p.key)], top = o.spirits.reduce((m, x) => Math.max(m, bpOf(x)), 0), now = bpOf(f);
+  return top > 0 && now <= top && now + gain > top ? 4000 : 0;
+}

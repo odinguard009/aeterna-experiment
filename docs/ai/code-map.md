@@ -140,8 +140,8 @@ cpuCanPlay, cpuLevelUp, cpuBurstFlash, cpuFlashChoice, summonableOpts, cpuCastMa
 ## packages/engine/src/09a-cpu-eval.js (138 lines, ~2.2k tokens) — CPU EVALUATION POLICY (v0.32, Aegis study point 7)
 CPU_PROFILES, CPU_PROFILE_NAMES, CPU_SIM_PROFILES, cpuProfileName, cpuW, lifeValue, lifeLoss, symOf, unitValue, cpuEval, cpuPlayScore, FUZZ, cpuSlips, fuzzPick, cpuPlayChoice, cpuKeepMagicOrPay, cpuLethal, guardNeed, legacyGuardNeed, cpuFlashThreat, cpuAttackScore, legacyAttackScore, cpuAttackChoice, cpuBlockScore, cpuChooseBlock, setCpuProfile
 
-## packages/engine/src/09b-cpu-smart.js (56 lines, ~1k tokens) — SMART CPU (2026-11-09, roadmap A): rational play from public information only.
-CPU_LEGACY, cpuSmart, smartGuardNeed, smartAttackScore, smartBlockScore, smartFlashKeep, cpuBurstPick, smartWantsRedraw
+## packages/engine/src/09b-cpu-smart.js (62 lines, ~1.1k tokens) — SMART CPU (2026-11-09, roadmap A): rational play from public information only.
+CPU_LEGACY, cpuSmart, smartGuardNeed, smartAttackScore, smartBlockScore, smartFlashKeep, cpuBurstPick, smartWantsRedraw, smartLevelFlip
 
 ## apps/web/src/10-modals.js (283 lines, ~6.2k tokens) — MODALS (promise based)
 modalKind, modalBtns, MAG_D, SWORD_D, IC_D, icoSVG, IC_RE, iconize, paintModal, cbNorm, plainFx, cbMore, cardOfBtn, uiInfo, modal, PEEK, endPeek, paintPeek, startPeek, peekRefresh, closeModal, modalPress, PICK, clearPick, webPick, PAY_LAST, webPayment, webPlace

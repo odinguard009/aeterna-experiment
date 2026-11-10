@@ -3489,7 +3489,7 @@ function bindHost(h) {
    type: 'Spirit' | 'Nexus' | 'Magic'      symbol: card color     symbols: number of symbols
    reduction: {color: n}         levels: [{cores, bp}]  (Nexus levels have no bp)
    --------------------------------------------------------------------- */
-const VERSION = '0.227.0';
+const VERSION = '0.227.1';
 const CARDS = {};
 function defCard(o) {
   CARDS[o.id] = Object.assign({ type: 'Spirit', reduction: {}, symbols: 1, families: [], keywords: [], implemented: true, desc: 'Vanilla test card (no effect).', block: 'A' }, o);
@@ -3757,7 +3757,7 @@ function fxMatch(card, m, inst) {
   if (m.keywordAny && !m.keywordAny.some(k => cardHasKeyword(card, k))) return false;
   if (m.noText) { const t = String(card.desc || card.text || '').trim(); if (t && t !== 'Vanilla card (no effect text).') return false; }      // v0.90 S1 'with no printed effects'
   if (!m.name && !m.family) return true;
-  return [].concat(m.name || []).some(n => card.name.toLowerCase().includes(n.toLowerCase())) || (m.family || []).some(n => (card.families || []).includes(n));
+  return [].concat(m.name || []).some(n => card.name.toLowerCase().includes(n.toLowerCase())) || [].concat(m.family || []).some(n => (card.families || []).includes(n));
 }
 /* v0.70 STATIC BLOCK_EXHAUSTED ("This Spirit can block while exhausted", usually inside a step window): an exhausted Spirit may still block */
 function oppAttackLock(p, s) {     
@@ -7034,7 +7034,7 @@ Object.assign(FX_ACTIONS, {
           log(`${nm}: 1 core from ${poss(q)} ${CARDS[t.id].name} goes to the Trash.`);
         }
       }
-      c.ctx.did = moved > 0; io.view({ type: 'board' });
+      c.ctx.did = moved > 0; checkDepletion(c.p); checkDepletion(c.opp); io.view({ type: 'board' });
     } },
   /* v263 "Put cores from the Void to a Nexus you control until it reaches [LV2]" (as many as the Void holds, up to the missing cores) */
   VOID_TO_NEXUS_LV: { chk: a => (a.lv === 2 || a.lv === 3) && Object.keys(a).every(k => ['do', 'if', 'lv'].includes(k)),
@@ -8552,7 +8552,7 @@ async function coresFromSpirits(c, q, total, exact) {
     coreEvN(q, t.uid, 'trash', m, false); t.cores -= m; q.trashCores.n += m; moved += m;
     log(`${nm}: 1 core from ${poss(q)} ${CARDS[t.id].name} goes to the Trash.`);
   }
-  io.view({ type: 'board' }); return moved;
+  checkDepletion(q); io.view({ type: 'board' }); return moved;
 }
 Object.assign(FX_ACTIONS, {
   OWN_CORES_TO_TRASH: { chk: a => Number.isInteger(a.total) && a.total >= 1 && a.total <= 8 && Object.keys(a).every(k => ['do', 'if', 'total'].includes(k)),
@@ -8901,7 +8901,7 @@ FX_ACTIONS.SPIRIT_BUT_ONE_TO_RESERVE = {
     const own = c.p.spirits.includes(t) ? c.p : c.opp;
     const m = Math.min(t.cores - 1, coreTakeCap(own, t, t.cores - 1)); if (m <= 0) { c.ctx.did = false; return; }
     coreEvN(own, t.uid, 'reserve', m, false); t.cores -= m; own.reserve.n += m;
-    log(`${_nm(c)}: ${m} core${m === 1 ? '' : 's'} from ${poss(own)} ${CARDS[t.id].name} go to the Reserve.`); io.view({ type: 'board' });
+    log(`${_nm(c)}: ${m} core${m === 1 ? '' : 's'} from ${poss(own)} ${CARDS[t.id].name} go to the Reserve.`); checkDepletion(own); io.view({ type: 'board' });
   } };
 
 /* v332 RESERVE_TRASH_MIRROR: "Move any number of cores from your Reserve to your Trash. Then move the same number of cores from the opposing Reserve to their Trash." The human picks 0-5; the CPU sends two (or fewer). The opposing part is capped by the opposing Reserve. */
@@ -12800,10 +12800,10 @@ function cpuLevelUp(p) {
     let best = null;
     for (const f of p.spirits) {
       const k = lvIndex(f), L = CARDS[f.id].levels;
-      if (k + 1 >= L.length) continue;
+      if (!L[k] || k + 1 >= L.length) continue;
       const need = L[k + 1].cores - totalCores(f);
       if (need <= 0 || need > p.reserve.n - keep) continue;
-      const ratio = (L[k + 1].bp - L[k].bp) / need;
+      const ratio = (L[k + 1].bp - L[k].bp) / need + (cpuSmart(p) ? smartLevelFlip(p, f, L[k + 1].bp - L[k].bp) : 0);
       if (!best || ratio > best.ratio) best = { f, need, ratio };
     }
     if (!best) break;
@@ -13155,6 +13155,12 @@ function smartWantsRedraw(hand) {
   if (hand.some(h => CARDS[h.id].contract)) return false;
   const cheap = hand.filter(h => CARDS[h.id].cost <= 4);
   return !(cheap.length >= 2 && cheap.some(h => CARDS[h.id].type === 'Spirit'));
+}
+/* (i) level-up by the fights it wins: +1000 BP that lifts this Spirit past the opponent's best Spirit (to attack through it, or to hold the line) is worth far more than the BP per core */
+function smartLevelFlip(p, f, gain) {
+  if (SMART_OFF.levelup) return 0;
+  const o = G.p[other(p.key)], top = o.spirits.reduce((m, x) => Math.max(m, bpOf(x)), 0), now = bpOf(f);
+  return top > 0 && now <= top && now + gain > top ? 4000 : 0;
 }
 /* ---------------------------------------------------------------------
    MODALS (promise based)
