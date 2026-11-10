@@ -60,3 +60,7 @@ Rules that follow:
 - `wrapImmunity` is called once, in `packages/engine/src/03a-effects-immunity-final.js`; the lane files may still call it (idempotent, flag-guarded), but new code should not.
 - New K tests use `tests/unit/lib/node_board.mjs` (`sharedBoard()` without a browser); effects are async, so `await BS.fireFx(...)`.
 - `.github/workflows/lane-k-nightly.yml` runs the gate and `npm test` on `wip/lane-k` every night (skipped when `wip/lane-k` has no commit newer than `main`, i.e. its work is already released).
+
+## Visual check (before every UI release)
+
+`node tools/visual_check.mjs` compares 7 screens x 4 viewports (360x800, 390x844, 768x1024, 1366x768) with `tests/visual/baseline` (diff images land in `build/visual-diff`). Baselines are rendered on the owner machine (Windows fonts), so this is NOT in the CI quick set; after a deliberate UI change run `node tools/visual_check.mjs --update` and commit the PNGs. The result screen is opt-in (`--only result`): conceding in a real game crashes headless Chromium (open).
