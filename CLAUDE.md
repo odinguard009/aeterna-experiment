@@ -36,5 +36,5 @@ Single-file web simulator for a trading card game vs CPU (Windows + Android), mo
 
 ## Roadmap (history: `CHANGELOG.md`; downloads: GitHub Releases)
 - **Done:** release history in `CHANGELOG.md`, the mind map `docs/roadmap.html` and finished items in `docs/ai/roadmap-archive.md`; only the Next line changes per session.
-- **Next:** v0.225.0 (2026-11-09, U/I): Manual payment dialog (default for new players), Soul Core gem fix, smarter CPU for Normal/Hard (54% Standard, 58.5% Eternal vs the old CPU; 60% target open). Older release notes of this line: `docs/ai/lane-k-rules.md` (section "Next line history"), full history in `CHANGELOG.md`.
+- **Next:** v0.226.0 (2026-11-10, U/I): quality pass (report button, why-log, card audit, referee, visual check, prefilled Manual payment); open: CPU search needs a state clone, faster tests, file size, wip/lane-k merge. v0.225.0: Manual payment, Soul Core gem fix, smarter CPU (54% Standard, 58.5% Eternal; 60% target open). Older release notes of this line: `docs/ai/lane-k-rules.md` (section "Next line history"), full history in `CHANGELOG.md`.
 - Alongside: glossary rule notes (issue #2), missing mechanics checklist (issue #3). Issue numbers up to v0.57.0 refer to the private vault repo (its #3 / #4 / #9 are #2 / #3 / #1 here).

@@ -6,7 +6,7 @@ Why: the beam search of I2 needs a copy of the match state to play candidate Mai
 
 Open design (for a dedicated session):
 1. Add `cloneMatch()` through the replay path (seed + inputs so far) and measure its cost per candidate on the phone profile.
-2. `09c-cpu-plan.js`: depth-limited beam over summon/cast/attack orders, time-bounded (300 ms), best-so-far fallback, `G.smart`-gated so replays and Easy stay unchanged.
+2. a new CPU-plan source file: depth-limited beam over summon/cast/attack orders, time-bounded (300 ms), best-so-far fallback, `G.smart`-gated so replays and Easy stay unchanged.
 3. Bench with `tools/cpu_smart_bench.mjs` (200 matches per format, both seats) against legacy and smart v0.225.0.
 
 Existing evidence: `docs/reports/cpu-smart-bench.md` (v0.225.0 smart vs legacy: 54% Standard, 58.5% Eternal).
