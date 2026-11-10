@@ -37,3 +37,10 @@ for (const A of actions) {
 }
 }
 wrapImmunity(Object.values(FX_ACTIONS));
+/* task B: why an effect was skipped or blocked (display-only log lines, hash-safe) */
+/* task B: a short reason for a failed condition, from live values (display only; unknown keys fall back to the key name) */
+function ifWhy(owner, opp, c) {
+  const W = { lifeLe: ['Life', o => o.life, 'or less'], lifeGe: ['Life', o => o.life, 'or more'], handLe: ['Hand', o => o.hand.length, 'or less'], handGe: ['Hand', o => o.hand.length, 'or more'], soulGe: ['Soul cards', o => o.soulState.length, 'or more'], soulLe: ['Soul cards', o => o.soulState.length, 'or less'], counterGe: ['Count', o => o.count, 'or more'], voidGe: ['Void', o => o.void, 'or more'] };
+  for (const k in c) if (W[k]) return `${W[k][0]} is ${W[k][1](owner)}, needs ${c[k]} ${W[k][2]}`;
+  return `condition not met (${Object.keys(c).join(', ')})`; }
+const fxImmuneWhy = (r, t, c) => { if (r && c && c.src && CARDS[c.src.id] && CARDS[t.id] && G) { const m = `Effect · ${CARDS[c.src.id].name}: ${CARDS[t.id].name} is unaffected (immune), effect skipped`; if (G.last !== m) log(m); } return r; };

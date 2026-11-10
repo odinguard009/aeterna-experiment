@@ -243,7 +243,8 @@ const STATIC_FLAGS = ['CANT_BRAVE', 'NO_REFRESH', 'SIX_HEAVEN_COLOR', 'SET_UNAFF
    UNAFFECTED_SOUL (Ometeotl Contract Field: this card is unaffected by opposing effects while a Soul Core is on it),
    NO_END_ATTACK (v0.43: while the matching Spirit of the owner attacks, the opponent can't end the Attack Step via effects; Sunya Lv3, Crimson Crater Lv2) */
 /* v0.58 STATIC UNAFFECTED {to:self|own, match, from:{colors,types}}: unaffected by OPPOSING effects of that source (no "from" = all); c = {p: owner of the effect, src}. Priority: "cannot be prevented" > "unaffected" > "cannot activate". */
-const fxImmune = (owner, t, c) => !!t && ((!!t.soul && flagActive(owner, 'UNAFFECTED_SOUL', t)) || (!!c && !!c.p && !!c.src && c.p !== owner && (unaffectedBy(owner, t, c.src) || (!!G && t.noMagicB != null && t.noMagicB === G.battleNo && CARDS[c.src.id].type === 'Magic') || (!!G && G.blocker === t && owner.blockUnaffTurn === G.turnNo)))) || (!!c && !!c.p && c.p !== owner && soulUnaff(owner, t));      // v310 BLOCKER_UNAFFECTED
+const fxImmune = (owner, t, c) => fxImmuneWhy(!!t && fxImmune0(owner, t, c), t, c);
+const fxImmune0 = (owner, t, c) => !!t && ((!!t.soul && flagActive(owner, 'UNAFFECTED_SOUL', t)) || (!!c && !!c.p && !!c.src && c.p !== owner && (unaffectedBy(owner, t, c.src) || (!!G && t.noMagicB != null && t.noMagicB === G.battleNo && CARDS[c.src.id].type === 'Magic') || (!!G && G.blocker === t && owner.blockUnaffTurn === G.turnNo)))) || (!!c && !!c.p && c.p !== owner && soulUnaff(owner, t));      // v310 BLOCKER_UNAFFECTED
 function unaffectedBy(owner, t, src) {
   const k = CARDS[src.id]; if (!k) return false;
   const cols = (k.colors || [k.symbol]).concat(alsoTreated(src, 'color'));      // v384 ALSO_TREATED

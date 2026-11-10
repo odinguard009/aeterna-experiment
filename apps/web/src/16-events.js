@@ -108,6 +108,7 @@ document.addEventListener('click', e => {
   else if (a === 'fullscreen') toggleFullscreen();
   else if (a === 'cp-min') cpMinToggle();
   else if (a === 'log-close') toggleLog(false);
+  else if (a === 'log-why') { el.classList.toggle('open'); }
   else if (a === 'report-make') reportMake('');
   else if (a === 'log-copy') {      // owner review 2026-10-27: copy the whole match log as plain text
     const txt = G ? G.history.join('\n') : '', b = $('log-copy');

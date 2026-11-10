@@ -241,6 +241,8 @@ html #action-modal #modal-actions.vlist .modal-btn.cancel{margin-top:6px;text-al
 #log-drawer .ld-head{display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-bottom:1px solid var(--border-line);color:var(--accent);font-weight:bold;font-size:calc(11px*var(--t));}
 #log-drawer .ld-body{flex:1;overflow-y:auto;padding:4px 8px;font-size:calc(10px*var(--t));line-height:1.45;text-align:left;}
 #log-drawer .ld-body div{border-bottom:1px solid rgba(255,255,255,.06);padding:1px 0;}
+#log-drawer .ld-body div.ld-fx{cursor:pointer;opacity:.8;}
+#log-drawer .ld-body div.ld-fx.open::after{content:attr(data-why);display:block;color:var(--accent);}
 #log-drawer .ld-body div.ld-turn{color:var(--accent);font-weight:bold;border-bottom:1px solid var(--accent);margin-top:4px;}
 @media (max-width:767px),(max-height:479px){#log-drawer{top:auto;height:46%;width:100%;max-width:100%;border-left:0;border-top:1px solid var(--accent);}}
 .hist-table{width:100%;border-collapse:collapse;font-size:calc(10px*var(--t));margin-top:6px;}
@@ -3925,7 +3927,8 @@ const STATIC_FLAGS = ['CANT_BRAVE', 'NO_REFRESH', 'SIX_HEAVEN_COLOR', 'SET_UNAFF
    UNAFFECTED_SOUL (Ometeotl Contract Field: this card is unaffected by opposing effects while a Soul Core is on it),
    NO_END_ATTACK (v0.43: while the matching Spirit of the owner attacks, the opponent can't end the Attack Step via effects; Sunya Lv3, Crimson Crater Lv2) */
 /* v0.58 STATIC UNAFFECTED {to:self|own, match, from:{colors,types}}: unaffected by OPPOSING effects of that source (no "from" = all); c = {p: owner of the effect, src}. Priority: "cannot be prevented" > "unaffected" > "cannot activate". */
-const fxImmune = (owner, t, c) => !!t && ((!!t.soul && flagActive(owner, 'UNAFFECTED_SOUL', t)) || (!!c && !!c.p && !!c.src && c.p !== owner && (unaffectedBy(owner, t, c.src) || (!!G && t.noMagicB != null && t.noMagicB === G.battleNo && CARDS[c.src.id].type === 'Magic') || (!!G && G.blocker === t && owner.blockUnaffTurn === G.turnNo)))) || (!!c && !!c.p && c.p !== owner && soulUnaff(owner, t));      // v310 BLOCKER_UNAFFECTED
+const fxImmune = (owner, t, c) => fxImmuneWhy(!!t && fxImmune0(owner, t, c), t, c);
+const fxImmune0 = (owner, t, c) => !!t && ((!!t.soul && flagActive(owner, 'UNAFFECTED_SOUL', t)) || (!!c && !!c.p && !!c.src && c.p !== owner && (unaffectedBy(owner, t, c.src) || (!!G && t.noMagicB != null && t.noMagicB === G.battleNo && CARDS[c.src.id].type === 'Magic') || (!!G && G.blocker === t && owner.blockUnaffTurn === G.turnNo)))) || (!!c && !!c.p && c.p !== owner && soulUnaff(owner, t));      // v310 BLOCKER_UNAFFECTED
 function unaffectedBy(owner, t, src) {
   const k = CARDS[src.id]; if (!k) return false;
   const cols = (k.colors || [k.symbol]).concat(alsoTreated(src, 'color'));      // v384 ALSO_TREATED
@@ -4694,7 +4697,7 @@ async function runActions(c, e, trg) {
     if (G.over) return;
     c.ctx.prev = last; last = false; if (c.ctx.viaFC == null && c.src) c.ctx.viaFC = !!c.src.viaFC; if (c.ctx.viaHS == null && c.src) c.ctx.viaHS = !!c.src.viaHS; if (c.ctx.viaLegacy == null && c.src) c.ctx.viaLegacy = (c.src.legacyN || 0) > 0; if (c.ctx.viaMagirrate == null && c.src) c.ctx.viaMagirrate = !!c.src.viaMagirrate;
     if (!fieldList(c.p).includes(c.src) && trg !== 'SUMMONED' && a.do === 'REFRESH') continue;
-    if (a.if && !fxIf(c.p, c.opp, a.if, c.src ? Object.assign({}, c.ctx, { selfUid: c.src.uid, selfInst: c.src }) : c.ctx)) continue;
+    if (a.if && !fxIf(c.p, c.opp, a.if, c.src ? Object.assign({}, c.ctx, { selfUid: c.src.uid, selfInst: c.src }) : c.ctx)) { if (c.src && CARDS[c.src.id]) log(`Effect · ${CARDS[c.src.id].name} effect skipped: ${ifWhy(c.p, c.opp, a.if)}`); continue; }      // task B: the skipped effect says why (display only)
     if (!FX_ACTIONS[a.do]) { fxUnknown('action', a.do); continue; }             // v0.59.4 strict effects (release: skip it)
     c.ctx.did = true;
     const by = G.fxBy, bySrc = G.fxSrc; G.fxBy = c.p.key; G.fxSrc = c.src;                 // v0.73: whose effect is resolving (LEAVES / byOppFx: "due to opposing effects", depletion and returns included)
@@ -6075,6 +6078,13 @@ for (const A of actions) {
 }
 }
 wrapImmunity(Object.values(FX_ACTIONS));
+/* task B: why an effect was skipped or blocked (display-only log lines, hash-safe) */
+/* task B: a short reason for a failed condition, from live values (display only; unknown keys fall back to the key name) */
+function ifWhy(owner, opp, c) {
+  const W = { lifeLe: ['Life', o => o.life, 'or less'], lifeGe: ['Life', o => o.life, 'or more'], handLe: ['Hand', o => o.hand.length, 'or less'], handGe: ['Hand', o => o.hand.length, 'or more'], soulGe: ['Soul cards', o => o.soulState.length, 'or more'], soulLe: ['Soul cards', o => o.soulState.length, 'or less'], counterGe: ['Count', o => o.count, 'or more'], voidGe: ['Void', o => o.void, 'or more'] };
+  for (const k in c) if (W[k]) return `${W[k][0]} is ${W[k][1](owner)}, needs ${c[k]} ${W[k][2]}`;
+  return `condition not met (${Object.keys(c).join(', ')})`; }
+const fxImmuneWhy = (r, t, c) => { if (r && c && c.src && CARDS[c.src.id] && CARDS[t.id] && G) { const m = `Effect · ${CARDS[c.src.id].name}: ${CARDS[t.id].name} is unaffected (immune), effect skipped`; if (G.last !== m) log(m); } return r; };
 /* ---------------------------------------------------------------------
    v0.68 INVOKE (Standard activations): "{{Invoke|Flash}}" / "{{Invoke|Main}}" + "<cost> ▶ <effect>".
    Rules (Standard manual "FAQ on Effects" Q11; data/glossary/mechanics.json kind:invoke): the part before ▶ is the cost; it must
@@ -7446,7 +7456,7 @@ Object.assign(FX_ACTIONS, {
       const pickN = (a.pick || 0) + (a.pickPerLegacy ? (c.src.legacyN || 0) : 0);      // v195
       if (pickN && L.length > pickN) { const ch = []; while (ch.length < pickN) { const t = await fxPickTarget(c, L.filter(x => !ch.includes(x)), `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap up to ${pickN} of your Spirits (${ch.length} chosen) for +${a.n} BP.`); if (!t) break; ch.push(t); } L = ch; }      // v0.196 pick: "target up to N Spirits you control"
       const n = a.perCrushed ? a.n * (c.ctx.crushed || []).filter(x => ['Spirit', 'Ultimate', 'Token Spirit'].includes(CARDS[x.id].type)).length : a.perReserve ? a.n * c.p.reserve.n : a.per ? a.n * perCount(c.p, a.per, c.opp) : a.n;     // v0.72 per: counted when it resolves; v0.195 perReserve: cores in your Reserve
-      if (n) for (const s of L) { s.bpMod = (s.bpMod || 0) + n; log(`${CARDS[s.id].name} gets +${n} BP.`); }
+      if (n) for (const s of L) { s.bpMod = (s.bpMod || 0) + n; log(`${CARDS[s.id].name} gets +${n} BP.`); log(`Effect · ${CARDS[c.src.id].name}: ${CARDS[s.id].name} +${n} BP this turn${a.if ? ' (condition met)' : ''}`); }
     } },
   CORE_TO_SELF: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 7, txt: a => `+${a.n} core to this card`,
     can: c => c.p.reserve.n > 0,
@@ -14163,7 +14173,7 @@ function updateLogDrawer() {
   if (!LOG_OPEN || !G) return;
   const rows = G.history.slice(-150), atEnd = body.scrollTop + body.clientHeight >= body.scrollHeight - 30 || !body.dataset.n;
   const sig = rows.length + '|' + (rows[rows.length - 1] || ''); if (body.dataset.sig === sig) return; body.dataset.sig = sig; body.dataset.n = '1';
-  body.innerHTML = rows.map(t => `<div${/^(Turn|--- Turn|=== )/.test(t) ? ' class="ld-turn"' : ''}>${esc(t)}</div>`).join('');
+  body.innerHTML = rows.map(t => /^Effect · /.test(t) ? `<div class="ld-fx" data-a="log-why" data-why="${esc(t.replace(/^Effect · /, 'Why: '))}">${esc(t)}</div>` : `<div${/^(Turn|--- Turn|=== )/.test(t) ? ' class="ld-turn"' : ''}>${esc(t)}</div>`).join('');      // task B: tap an effect line to see the reason
   if (atEnd) body.scrollTop = body.scrollHeight;
 }
 function toggleFullscreen() { const d = document; try { if (d.fullscreenElement) d.exitFullscreen(); else if (d.documentElement.requestFullscreen) d.documentElement.requestFullscreen().catch(() => {}); } catch (e) { /* not supported */ } }
@@ -17712,6 +17722,7 @@ document.addEventListener('click', e => {
   else if (a === 'fullscreen') toggleFullscreen();
   else if (a === 'cp-min') cpMinToggle();
   else if (a === 'log-close') toggleLog(false);
+  else if (a === 'log-why') { el.classList.toggle('open'); }
   else if (a === 'report-make') reportMake('');
   else if (a === 'log-copy') {      // owner review 2026-10-27: copy the whole match log as plain text
     const txt = G ? G.history.join('\n') : '', b = $('log-copy');

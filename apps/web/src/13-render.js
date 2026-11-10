@@ -347,7 +347,7 @@ function updateLogDrawer() {
   if (!LOG_OPEN || !G) return;
   const rows = G.history.slice(-150), atEnd = body.scrollTop + body.clientHeight >= body.scrollHeight - 30 || !body.dataset.n;
   const sig = rows.length + '|' + (rows[rows.length - 1] || ''); if (body.dataset.sig === sig) return; body.dataset.sig = sig; body.dataset.n = '1';
-  body.innerHTML = rows.map(t => `<div${/^(Turn|--- Turn|=== )/.test(t) ? ' class="ld-turn"' : ''}>${esc(t)}</div>`).join('');
+  body.innerHTML = rows.map(t => /^Effect · /.test(t) ? `<div class="ld-fx" data-a="log-why" data-why="${esc(t.replace(/^Effect · /, 'Why: '))}">${esc(t)}</div>` : `<div${/^(Turn|--- Turn|=== )/.test(t) ? ' class="ld-turn"' : ''}>${esc(t)}</div>`).join('');      // task B: tap an effect line to see the reason
   if (atEnd) body.scrollTop = body.scrollHeight;
 }
 function toggleFullscreen() { const d = document; try { if (d.fullscreenElement) d.exitFullscreen(); else if (d.documentElement.requestFullscreen) d.documentElement.requestFullscreen().catch(() => {}); } catch (e) { /* not supported */ } }
