@@ -13,7 +13,7 @@ const FX_ACTIONS = {
       if (a.all) {
         const all = FX_ACTIONS.BOUNCE_OPP.cands(c, a);
         if (!all.length) { c.ctx.did = false; return; }
-        for (const t of all) { removeFrom(c.opp.spirits, t); c.opp.hand.push(t); log(`${CARDS[t.id].name} returns to the Hand.`); }
+        for (const t of all) bounceCard(c.opp, t, 'hand');      // releases the cores to the Reserve (a raw hand.push left them on the card)
         io.view({ type: 'board' });
         return;
       }

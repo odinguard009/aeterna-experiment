@@ -17,8 +17,8 @@ const SCREENS = {
   battle: { act: () => { BS.testSetup(); const ids = Object.keys(BS.CARDS).filter(k => BS.CARDS[k].type === 'Spirit' && !BS.CARDS[k].legacy).slice(0, 8); ['player', 'opponent'].forEach((k, j) => { const p = BS.G.p[k]; ids.slice(j * 4, j * 4 + 4).forEach(id => { const i = BS.mkInst(id); i.cores = 1; p.spirits.push(i); }); }); BS.render(); } },
   pay: { act: () => { BS.testSetup(); const p = BS.G.p.player; BS.G.payMode = 'manual'; p.cpu = false; const sp = Object.keys(BS.CARDS).find(k => BS.CARDS[k].type === 'Spirit' && BS.CARDS[k].cost === 1 && !BS.CARDS[k].tribute && !BS.CARDS[k].legacy); const i = BS.mkInst(sp); p.hand.push(i); p.reserve.n = 5; BS.G.turnNo = 3; BS.summon ? 0 : 0; BS.sendIntent && BS.sendIntent({ type: 'summon', uid: i.uid }); }, wait: () => !!document.querySelector('#action-modal .modal-box') },
   info: { act: () => { BS.switchView('view-card'); BS.openZoom ? 0 : 0; document.querySelector('[data-a="cp-open"]')?.click(); } },
-  // result: opt-in (--only result): concede in a real game crashes headless Chromium ("Target crashed", same family as E23) - open, see docs/reports/test-speed-2026-11.md
-  result: { act: () => { BS.startNewGame({ seed: 4501 }); }, wait: () => BS.G && BS.G.turnNo >= 1, then: 1, wait2: () => !!document.querySelector('#action-modal .modal-box') },
+  // result: opt-in (default set now); a real game's concede/win crashes or hangs headless Chromium, so the result screen is reached from a testSetup board
+  result: { act: () => { BS.testSetup(); BS.win('player', 'visual'); }, wait: () => !!document.querySelector('#action-modal .modal-box') },
 };
 const b = await getBrowser(); let bad = 0, n = 0;
 const cmp = await b.newPage();
@@ -33,7 +33,7 @@ const diff = async (a, c) => cmp.evaluate(async ([a, c]) => {
   return { ratio: d / (A.data.length / 4), png: k.toDataURL('image/png').split(',')[1] };
 }, [a, c]);
 for (const [name, s] of Object.entries(SCREENS)) {
-  if (ONLY ? !ONLY.includes(name) : name === 'result') continue;
+  if (ONLY && !ONLY.includes(name)) continue;
   for (const [vp, [width, height]] of Object.entries(VP)) {
     n++; const tag = `${name}-${vp}`, f = `${BASE}/${tag}.png`;
     const ctx = await b.newContext({ viewport: { width, height }, isMobile: width < 768, hasTouch: width < 768, reducedMotion: 'reduce' }), p = await ctx.newPage(), errs = [];

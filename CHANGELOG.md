@@ -4,6 +4,13 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.226.1
+- Lane: U/I (owner task 2026-11-10: follow-up proposals)
+- **Fix: returning opposing Spirits to the Hand now releases their cores**
+- BOUNCE_OPP (all) and BOUNCE_EXHAUSTED_CORES moved the Spirit to the Hand with a raw push, so its cores stayed on the card in hand (referee: "Core mismatch", Eternal fuzz seed 40125). They now use bounceCard (test HE-seed40125).
+- Visual check: the result screen is reached from a test board (no real game, no headless crash); 8 screens. PMU-5 tests that cost 0 skips the Manual payment dialog. `tools/referee_fuzz.mjs --from N` resumes at a match index.
+- Not done (recorded): wip/lane-k merge (8 conflicts incl. schema numbers 578-582), lazy card parsing (CARDS has many consumers; risk above gain), CPU state clone + lookahead (G holds closures; needs its own design session).
+
 ## v0.226.0
 - Lane: U/I (owner task 2026-11-10: quality pass A-K)
 - **Quality pass: report button, why-explanations, card audit, referee checks, visual checks, tidier Manual payment**

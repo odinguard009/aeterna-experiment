@@ -382,7 +382,7 @@ FX_ACTIONS.EXHAUST_FUNGAL_BEDS = { chk: a => Object.keys(a).every(k => ['do', 'i
 FX_ACTIONS.BOUNCE_EXHAUSTED_CORES = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'return all opposing exhausted Spirits/Ultimates to the Hand; a core from the Void to this Spirit for each', can: c => c.opp.spirits.some(t => t.exhausted),
   run: async c => {
     const L = c.opp.spirits.filter(t => t.exhausted); c.ctx.did = false; if (!L.length) return;
-    for (const t of L) { removeFrom(c.opp.spirits, t); c.opp.hand.push(t); log(`${CARDS[t.id].name} returns to the Hand.`); if (c.p.spirits.includes(c.src) && takeFromVoid(c.p, 1)) { c.src.cores += 1; log(`${CARDS[c.src.id].name}: a core moves from the Void to this Spirit.`); } }
+    for (const t of L) { bounceCard(c.opp, t, 'hand'); if (c.p.spirits.includes(c.src) && takeFromVoid(c.p, 1)) { c.src.cores += 1; log(`${CARDS[c.src.id].name}: a core moves from the Void to this Spirit.`); } }
     c.ctx.did = true; checkDepletion(c.opp); io.view({ type: 'board' }); } };
 /* v518 magicToTrash(p, inst): a used Magic goes to the Trash, or back to the Hand when its effect set inst.toHand (MAGIC_BACK_HAND). */
 function magicToTrash(p, inst) { if (inst.toHand) { inst.toHand = false; p.hand.push(inst); log(`${CARDS[inst.id].name} returns to the Hand (${who(p)}).`); } else p.trash.push(inst); }
