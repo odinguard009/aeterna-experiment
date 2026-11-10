@@ -61,7 +61,7 @@ function parseCond(c) {
   if (typeof c !== 'object' || c === null) return { error: 'effect "if" must be an object' };
   for (const [k, v] of Object.entries(c)) {
     if (k === 'not') { const sub = parseCond(v); if (sub.error || Object.keys(v).length === 0 || 'not' in v) return { error: 'condition "not" must hold one valid condition (no nesting): ' + (sub.error || 'empty') }; continue; }      // v0.135
-    const okInt = ['symColorsGe', 'oppLifeGe', 'blocksGe', 'oppExhaustedGe', 'oppReserveGe', 'reserveGe', 'handLe', 'handGe', 'lifeLe', 'anyLifeLe', 'counterGe', 'soulGe', 'oppHandGe', 'voidGe', 'soulLe', 'putGe', 'lifeGe', 'oppRemovedGe', 'removedGe', 'oppSpiritsLe', 'oppNexusGe', 'oppTrashGe', 'selfBpGe', 'blockerBpLe', 'attackerCostLe', 'oppRefreshedLe', 'legacyGe', 'crushedSpiritGe', 'selfLvGe', 'selfReductionGe', 'underCostGe'].includes(k) && Number.isInteger(v);
+    const okInt = ['symColorsGe', 'oppLifeGe', 'blocksGe', 'oppExhaustedGe', 'oppReserveGe', 'reserveGe', 'handLe', 'handGe', 'lifeLe', 'anyLifeLe', 'counterGe', 'bedsGe', 'soulGe', 'oppHandGe', 'voidGe', 'soulLe', 'putGe', 'lifeGe', 'oppRemovedGe', 'removedGe', 'oppSpiritsLe', 'oppNexusGe', 'oppTrashGe', 'selfBpGe', 'blockerBpLe', 'attackerCostLe', 'oppRefreshedLe', 'legacyGe', 'crushedSpiritGe', 'selfLvGe', 'selfReductionGe', 'underCostGe'].includes(k) && Number.isInteger(v);
     const okStr = ((k === 'controlName' || k === 'controlLv2' || k === 'hasName' || k === 'soulOn' || k === 'selfNameHas' || k === 'nexusBraved' || k === 'pickedKeyword' || k === 'pickedFamily' || k === 'underFamily' || k === 'attackerKeyword' || k === 'blockerKeyword') && typeof v === 'string' && v.length > 0 && v.length <= 60)
       || (k === 'controlName' && Array.isArray(v) && v.length > 1 && v.length <= 4 && v.every(y => typeof y === 'string' && y.length > 0 && y.length <= 60));
     const okCol = (k === 'trashAllColor' && COLORS.includes(v)) || k === 'hasSymbol' && (COLORS.includes(v) || (Array.isArray(v) && v.length >= 2 && v.length <= 3 && new Set(v).size === v.length && v.every(y => COLORS.includes(y))));      // v0.184: a list = all of those symbols
@@ -157,6 +157,7 @@ function parseEffects(arr) {
         if (!Number.isInteger(e.n) || e.n < 1 || e.n > 2000) return { error: 'CHARGE needs a whole-number "n"' };
         o.kind = e.kind; o.n = e.n; if (e.noUlt === true) o.noUlt = true;
       }
+      if (e.flag === 'FREE_REDUCTION' && e.oppAtk != null) { if (!Number.isInteger(e.oppAtk) || e.oppAtk < 1 || e.oppAtk > 5) return { error: 'FREE_REDUCTION "oppAtk" must be 1-5' }; o.oppAtk = e.oppAtk; }      // v582 more symbols in the opposing Attack Step
       if (e.flag === 'TREAT_LV3' && e.n != null) { if (e.n !== 2) return { error: 'TREAT_LV3 "n" must be 2 (default 3)' }; o.n = 2; }      // v0.184 "treated as being at LV2"
       if (e.flag === 'HAND_COST') {                               // v0.186 "The cost of all <family> Spirit cards in your Hand becomes N"
         if (!Number.isInteger(e.n) || e.n < 0 || e.n > 30) return { error: 'HAND_COST needs a whole-number "n" (0-30)' };
@@ -322,6 +323,7 @@ function parseEffects(arr) {
       if (e.other === true && /^(ALLY_|RUMBLE_DISCARD$)/.test(e.trigger)) o.other = true; if (e.exOnly === true && e.trigger === 'RUMBLE_DISCARD') o.exOnly = true;      // v0.185 Rumble discard: exOnly = at least one discarded card has an EX Symbol; other = besides the Rumble's own Spirit
       if (e.diffName === true && /^ALLY_/.test(e.trigger)) o.diffName = true;      // v0.197 "with a different name from this Spirit's"
       if (e.costLeCounters === true) o.costLeCounters = true;
+      if (e.viaHoly === true && e.trigger === 'LIFE_UP') o.viaHoly = true;      // v578 LIFE_UP only via Holy Life
       if (e.noStack === true) o.noStack = true;      // v0.40: "your other X" / "(Can't Stack)"
       if (e.attackingOnly === true && (e.trigger === 'BATTLE_WIN' || e.trigger === 'ALLY_BATTLE_WIN')) o.attackingOnly = true;   // v0.72 (During Attack): only as the attacker
       if (e.blockingOnly === true && (e.trigger === 'BATTLE_WIN' || e.trigger === 'ALLY_BATTLE_WIN')) o.blockingOnly = true;   // v0.74 (When Blocks) battle result: only as the blocker
