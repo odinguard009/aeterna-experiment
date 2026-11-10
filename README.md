@@ -17,7 +17,7 @@ A fan-made, single-file web simulator for a trading card game. You play against 
 Card images are not included; you can import your own in the game (Library).
 
 ## Status
-Current build: **v0.227.1** (15,548 of 15,550 cards playable, 2,936 complete). Download `aeterna-v0.227.1.html` from the [latest release](https://github.com/odinguard009/aeterna-experiment/releases/latest) and open it in Chrome or Edge; release notes are in [CHANGELOG.md](CHANGELOG.md).
+Current build: **v0.227.2** (15,548 of 15,550 cards playable, 2,936 complete). Download `aeterna-v0.227.2.html` from the [latest release](https://github.com/odinguard009/aeterna-experiment/releases/latest) and open it in Chrome or Edge; release notes are in [CHANGELOG.md](CHANGELOG.md).
 
 Next: card sessions that add the mechanics unlocking the most cards, alternating with the move to a TypeScript workspace (server and online play later). Open items: [`docs/ai/roadmap-open.md`](docs/ai/roadmap-open.md); progress page: [`docs/progress.html`](docs/progress.html); mind map: [`docs/roadmap.html`](docs/roadmap.html).
 
@@ -28,6 +28,7 @@ Full notes: [CHANGELOG.md](CHANGELOG.md) (older: [CHANGELOG-archive.md](CHANGELO
 
 | Version | Date | Headline |
 |---|---|---|
+| v0.227.2 | 2026-11-10 | Probe: adaptive rounds + boost, weekly CI workflow, DISCARD_ANY_CORES crash fix |
 | v0.227.1 | 2026-11-10 | Effect probe (new tool), 4 engine crash fixes found by it, CPU loss analysis |
 | v0.227.0 | 2026-11-10 | Merge wip/lane-k (schemas 579-583); invariant: no cores on Hand/Deck/Trash cards |
 | v0.226.1 | 2026-11-10 | Fix: returning opposing Spirits to the Hand releases their cores (referee seed 40125) |

@@ -4,6 +4,12 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.227.2
+- Lane: U/I (owner task 2026-11-10: probe coverage and CI)
+- **Effect probe gets adaptive rounds and a boost mode; weekly CI probe; one more depletion crash fixed**
+- `tools/effect_probe.mjs`: `--rounds N` re-plays only the cards that never ran, `--boost` pulls unseen cards into the hand each turn, `--fail` exits 1 on any exception or invariant error. New workflow `.github/workflows/effect-probe.yml` runs it weekly (Sunday) and uploads the JSON.
+- `DISCARD_ANY_CORES` (BS60-CP01) left an undepleted Spirit on the board; it now calls `checkDepletion` before the view. Coverage is still low: 785 of 2469 complete cards with effects ran in 123 matches, so a clean probe is not proof of correct effects. The 3 cards that always did nothing (Tsurugimukade flag effect, The Passionate Circuit, The HeroBeast Peirithus) look conditional, not wrong.
+
 ## v0.227.1
 - Lane: U/I (owner task 2026-11-10: CPU suggestions, tested with complete cards only)
 - **Effect probe finds 4 engine crashes in complete cards; CPU loss analysis tooling**

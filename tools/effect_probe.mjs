@@ -18,13 +18,14 @@ let sd = 12345; const rnd = () => (sd = (sd * 1664525 + 1013904223) >>> 0) / 429
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 /** decks of 20 distinct cards x2 copies, neighbours share a colour so the decks can actually be played */
-function decks() {
+function decks(ids = pool, sweeps = SWEEPS) {
   const out = [];
-  for (let s = 0; s < SWEEPS; s++) {
+  for (let s = 0; s < sweeps; s++) {
     const by = {};
-    for (const id of pool) (by[String(C[id].symbol || C[id].color || C[id].colors || '')] ||= []).push(id);
+    for (const id of ids) (by[String(C[id].symbol || C[id].color || C[id].colors || '')] ||= []).push(id);
     const flat = [].concat(...Object.values(by).map(shuffle));
-    for (let i = 0; i + 20 <= flat.length; i += 20) { const d = {}; for (const id of flat.slice(i, i + 20)) d[id] = 2; out.push(d); }
+    while (flat.length % 20) flat.push(pool[Math.floor(rnd() * pool.length)]);   // pad the tail with random cards so no id is dropped
+    for (let i = 0; i < flat.length; i += 20) { const d = {}; for (const id of flat.slice(i, i + 20)) d[id] = (d[id] || 0) + 2; out.push(d); }
   }
   return out;
 }
@@ -42,7 +43,7 @@ function fp(G) {
   return o + (G.turnNo) + G.step + (G.attacker ? G.attacker.uid : '');
 }
 const probe = {
-  fp,
+  fp, boostTurn: -1, seen: id => !!stats[id],
   last: [],
   rec(id, k, did, changed) { probe.last.push(id + ':' + k); if (probe.last.length > 4) probe.last.shift(); if (!id) return; const r = rec(id); r.runs++; const a = (r.acts[k] ||= [0, 0, 0]); a[0]++; if (!did) { r.didFalse++; a[1]++; } else if (!changed) { r.noop++; a[2]++; } },
   err(id, k, x) { if (!id) return; const r = rec(id); if (r.errs.length < 3) r.errs.push(`${k}: ${String(x && x.message || x).slice(0, 160)}`); },
@@ -54,20 +55,31 @@ const onEngine = E => {
     P.rec(id, k, c.ctx.did !== false, P.fp(G) !== f0); }; d.__w = 1; } })()`);
 };
 
-const D = decks();
+// --boost: at the start of every turn pull up to 4 cards whose effects never ran from each deck into the hand (random play ends games after 3-4 turns, so
+// most cards are otherwise never drawn). The board is still legal (hand size is not capped by the invariants checked here).
+const BOOST = process.argv.includes('--boost');
+const boost = E => { E.__eval(`(() => { const P = __PROBE; if (P.boostTurn === G.turnNo) return; P.boostTurn = G.turnNo; for (const k of ['player', 'opponent']) { const p = G.p[k]; let n = 0; for (let i = 0; i < p.deck.length && n < 4 && p.hand.length < 10; i++) if (!P.seen(p.deck[i].id)) { p.hand.push(p.deck.splice(i, 1)[0]); n++; i--; } } })()`); };
+const ROUNDS = Number(arg('--rounds', 1));   // rounds > 1: after each round only the cards that never ran are put into new decks
+const hasFx = id => (C[id].effects || []).length || C[id].burst || C[id].type === 'Magic';
+let D = decks();
 if (process.argv.includes('--dump')) { console.log(JSON.stringify({ seed: 70000 + FROM, deckA: D[FROM], deckB: D[FROM + 1] })); process.exit(0); }
-let matches = 0, bad = [];
+let matches = 0, bad = []; const cases = [];
 const t0 = Date.now();
-for (let i = FROM; i + 1 < D.length && i < TO; i += 2) {
-  probe.last.length = 0;
-  const r = await playHeadless({ seed: 70000 + i, deckA: D[i], deckB: D[i + 1], format: FORMAT, timeoutMs: 60000, fuzz: CPU ? null : { player: true, opponent: true }, smart: CPU ? true : null, onEngine });
-  matches++;
-  if (r.errors.length) bad.push(`${70000 + i}: ${String(r.errors[0]).slice(0, 200)} | last: ${probe.last.join(' ')}`);
-  if (matches % 20 === 0) console.error(`${matches} matches, ${Math.round((Date.now() - t0) / 1000)} s`);
+for (let round = 0; round < ROUNDS; round++) {
+  if (round > 0) { const left = pool.filter(id => hasFx(id) && !stats[id]); if (!left.length) break; D = decks(left, 1); console.error(`round ${round + 1}: ${left.length} cards left`); }
+  for (let i = round ? 0 : FROM; i + 1 < D.length && i < TO; i += 2) {
+    probe.last.length = 0;
+    probe.boostTurn = -1;
+    const r = await playHeadless({ seed: 70000 + round * 1000 + i, deckA: D[i], deckB: D[i + 1], format: FORMAT, timeoutMs: 60000, fuzz: CPU ? null : { player: true, opponent: true }, smart: CPU ? true : null, onEngine, onBoard: BOOST ? boost : null });
+    matches++;
+    if (r.errors.length) cases.push({ seed: 70000 + round * 1000 + i, deckA: D[i], deckB: D[i + 1], boost: BOOST });
+    if (r.errors.length) bad.push(`${70000 + round * 1000 + i}: ${String(r.errors[0]).slice(0, 200)} | last: ${probe.last.join(' ')}`);
+    if (matches % 20 === 0) console.error(`${matches} matches, ${Math.round((Date.now() - t0) / 1000)} s`);
+  }
 }
 
 // verdicts over the complete cards that have effects
-const withFx = pool.filter(i => (C[i].effects || []).length || C[i].burst || (C[i].type === 'Magic'));
+const withFx = pool.filter(hasFx);
 const never = [], allNoop = [], errs = [];
 for (const id of withFx) {
   const s = stats[id];
@@ -75,6 +87,7 @@ for (const id of withFx) {
   if (s.errs.length) errs.push({ id, name: C[id].name, errs: s.errs });
   if (s.runs >= 4 && s.runs === s.didFalse + s.noop) allNoop.push({ id, name: C[id].name, runs: s.runs, didFalse: s.didFalse, noop: s.noop, acts: s.acts });
 }
-const out = { format: FORMAT, mode: CPU ? 'cpu' : 'fuzz', matches, poolCards: pool.length, cardsWithFx: withFx.length, ran: withFx.length - never.length, never: never.length, allNoop, errs, matchErrors: bad.slice(0, 20), neverIds: never };
+const out = { format: FORMAT, mode: CPU ? 'cpu' : 'fuzz', matches, poolCards: pool.length, cardsWithFx: withFx.length, ran: withFx.length - never.length, never: never.length, allNoop, errs, matchErrors: bad.slice(0, 20), cases: cases.slice(0, 5), neverIds: never };
 if (arg('--out', null)) writeFileSync(arg('--out'), JSON.stringify(out, null, 1));
-console.log(JSON.stringify({ ...out, neverIds: undefined, allNoop: out.allNoop.length + ' cards', errs: out.errs.length + ' cards' }));
+console.log(JSON.stringify({ ...out, neverIds: undefined, cases: undefined, allNoop: out.allNoop.length + ' cards', errs: out.errs.length + ' cards' }));
+if (process.argv.includes('--fail') && (out.errs.length || bad.length)) { console.error(`probe FAILED: ${out.errs.length} cards threw, ${bad.length} matches had errors`); process.exit(1); }

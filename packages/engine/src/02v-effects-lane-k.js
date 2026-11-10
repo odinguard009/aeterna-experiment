@@ -414,7 +414,7 @@ FX_ACTIONS.DISCARD_ANY_CORES = {
     await sentToTrashFx(c, out, 'hand');
     const m = Math.min(out.length, t.cores, coreTakeCap(c.opp, t, out.length));
     if (m > 0) { coreEvN(c.opp, t.uid, 'trash', m, false); t.cores -= m; c.opp.trashCores.n += m; log(`${_pn(c)}: ${m} core${m === 1 ? '' : 's'} from ${poss(c.opp)} ${CARDS[t.id].name} go to the Trash.`); }
-    io.view({ type: 'board' });
+    checkDepletion(c.opp); io.view({ type: 'board' });
   } };
 
 /* v329 LIFE_HIT_DESTROY_TURN: "During this turn, when the attack of an opposing Spirit without Tribute reduces your Life, destroy that Spirit." Marks lifeHitDestroy on the player (turn number); 08-battle destroys the unblocked attacker after the Life loss unless it has Tribute or is protected (fxImmune). */

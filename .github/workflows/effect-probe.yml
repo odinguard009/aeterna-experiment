@@ -1,0 +1,23 @@
+# Weekly effect probe: plays fuzzed matches with only complete cards and fails on any engine exception or board invariant error
+# (tools/effect_probe.mjs). Report JSON is uploaded as an artifact. Manual run: "Run workflow".
+name: Effect probe
+on:
+  schedule:
+    - cron: '43 21 * * 0'
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/build.mjs
+      - run: node tools/effect_probe.mjs --sweeps 1 --rounds 6 --fail --out probe.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: effect-probe
+          path: probe.json
