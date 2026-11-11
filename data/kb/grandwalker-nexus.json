@@ -1156,12 +1156,8 @@
     "P25-04"
    ],
    "revival_open": [],
-   "deck_incomplete": [
-    "BS75-CP05"
-   ],
-   "order_cards": [
-    "BS75-CP05"
-   ]
+   "deck_incomplete": [],
+   "order_cards": []
   },
   {
    "id": "BS73-CX03",
@@ -30143,7 +30139,7 @@
     "name": "The JewelSwordEmpress Bijour-Joyaux",
     "type": "Spirit",
     "cost": 10,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS75-CP06",
@@ -30894,7 +30890,7 @@
     "name": "The JewelSwordEmpress Bijour-Joyaux",
     "type": "Spirit",
     "cost": 10,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS75-CP06",
@@ -33563,7 +33559,7 @@
     "name": "The JewelSwordEmpress Bijour-Joyaux",
     "type": "Spirit",
     "cost": 10,
-    "complete": false
+    "complete": true
    },
    {
     "id": "P25-04",

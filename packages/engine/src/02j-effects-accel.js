@@ -18,6 +18,7 @@ function accelOK(p, inst, idx, timing) {
   if (!G || G.over || !p.hand.includes(inst)) return false;
   const e = (CARDS[inst.id].effects || [])[idx]; if (!e || e.trigger !== 'ACCEL') return false;
   if (p.noAccelB != null && p.noAccelB === G.battleNo && G.attacker) return false;      // v498 BS69-NX01
+  if (cardUseLocked(p, CARDS[inst.id])) return false;      // v584 OPP_CARD_LOCK_TURN
   if (timing === 'FLASH' ? !e.timing.includes('FLASH') : (e.flashOnly || !accelMainStep(p))) return false;
   if (e.once && usedThisTurn(p, inst, idx, e)) return false;
   const opp = G.p[other(p.key)], ctx = {};

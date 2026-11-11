@@ -25351,17 +25351,58 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{UMani|\"Contractor Morrigan\" & C8 or more|(Your Turn)}}",
-   "(Once per Turn: Same Name) By putting your (Soul Core) on top, +1 core to one of the targets, and summon this card from the Hand, treating all summon costs as paid.",
-   "[LV1][LV2][LV3] (When Manifests)",
-   "During this turn, the opponent can't use non-Yellow cards.",
-   "[LV2][LV3] Flash - (Either Attack Step)",
-   "Once per turn, during this turn, an opposing Spirit/Ultimate becomes 1000 BP. Then, you can immediately use one of the Flash effects of a \"Prismwing\" family Magic card from your Trash, without paying the cost."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "fxComplete": true,
+  "note": "Effects wired 2026-11-11 (schema 584): Ultra Manifest on Contractor Morrigan at 8+ counters; (When Manifests) the opponent cannot use non-Yellow cards this turn; Flash once per turn: an opposing Spirit/Ultimate becomes 1000 BP, then a Prismwing Magic Flash from the Trash for free.",
+  "rcode": "CP",
+  "manifest": {
+   "name": "Contractor Morrigan",
+   "counterGe": 8,
+   "turn": "YOURS",
+   "ultra": true
+  },
+  "effects": [
+   {
+    "trigger": "MANIFEST",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CARD_LOCK_TURN",
+      "notColor": "yellow"
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "FLASH"
+    ],
+    "when": "eitherAttack",
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "BP_SET",
+      "n": 1000
+     },
+     {
+      "do": "USE_TRASH_FLASH",
+      "match": {
+       "family": [
+        "Prismwing"
+       ]
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS75-CP06",

@@ -18,7 +18,13 @@ const isUlt = i => !!i && !!CARDS[i.id] && CARDS[i.id].type === 'Ultimate';
 const lvBase = card => (card && card.lvBase) || 1;
 const lvNo = i => lvIndex(i) + lvBase(CARDS[i.id]);
 /* Summon condition (Ultimates, {{sumcon|...}}): checked for every summon or Advent of the card; house reading v0.46 (manual page not read this session) */
-const summonOK = (p, card) => !card || !card.summonIf || (!!G && (fxIf(p, G.p[other(p.key)], card.summonIf, null) || ignoreSumCond(p, card)));
+const summonOK = (p, card) => !card || (!cardUseLocked(p, card) && (!card.summonIf || (!!G && (fxIf(p, G.p[other(p.key)], card.summonIf, null) || ignoreSumCond(p, card)))));
+/* v584 OPP_CARD_LOCK_TURN: p.useLock = { t, color | notColor }: this turn the player can't use cards of that colour (or of any other colour) from the Hand: summon, deploy, Magic, Accel */
+function cardUseLocked(p, card) {
+  const u = p && p.useLock; if (!u || !G || u.t !== G.turnNo || !card) return false;
+  const cols = card.colors && card.colors.length ? card.colors : [card.symbol];
+  return u.notColor ? !cols.includes(u.notColor) : cols.includes(u.color);
+}
 /* v379 STATIC IGNORE_SUMMON_COND: "ignore the summon conditions of all your <match> Ultimate cards" (a source on your Field at an active level) */
 function ignoreSumCond(p, card) {
   const opp = G.p[other(p.key)];
@@ -82,7 +88,9 @@ function lvIndex(i) {
   if (card.trueRelease && i.soul && L.length > 1 && k < 1) k = 1;   // v0.66 True Release (Standard CR 12-2-1-1): the Soul Core alone fulfils LV2 (a rule, not an effect)
   return k;
 }
-function bpOf(i) { const k = lvIndex(i); if (k < 0) return 0; const b = i.asSpirit ? (i.gpBp || (k ? 7000 : 5000)) : CARDS[i.id].levels[k].bp; return b == null ? 0 : Math.max(0, b + (i.bpMod || 0) + bpBattle(i) + staticBp(i) + braveBp(i) + (ocActive(i) ? CARDS[i.id].overCount.bp : 0)); }
+function bpOf(i) { const k = lvIndex(i); if (k < 0) return 0; const b = i.asSpirit ? (i.gpBp || (k ? 7000 : 5000)) : CARDS[i.id].levels[k].bp; if (b == null) return 0; const m = bpMods(i);
+  return Math.max(0, i.bpSet && G && i.bpSet.t === G.turnNo ? i.bpSet.n + m - i.bpSet.m : b + m); }      // v584 BP_SET: "becomes N BP this turn" replaces the printed BP; BP changes after it still count
+const bpMods = i => (i.bpMod || 0) + bpBattle(i) + staticBp(i) + braveBp(i) + (ocActive(i) ? CARDS[i.id].overCount.bp : 0);
 /* Over Count (Eternal manual p. 60): active while the owner's Count meets the card's OC condition, whatever the Spirit's Lv; adds its BP like a combined Brave */
 function ocActive(i) { const oc = CARDS[i.id] && CARDS[i.id].overCount; if (!oc || !G) return false; const o = ownerOf(i); return !!o && o.count >= oc.count; }
 /* Brave (manual p. 34-36): a combined Brave (inst.brave) adds its BP+ and symbol to the Spirit; one Brave per Spirit; no cost to combine or separate */
@@ -537,6 +545,7 @@ function soulMagicPick(p, card, ch) {
 function magicUsable(p, inst, ctx, free) {   // free: "without paying the cost" (USE_FLASH)
   const card = CARDS[inst.id]; if (!card || (card.type !== 'Magic' && !(card.magic && card.magic.alsoMagic && ctx === 'flash' && p.hand.includes(inst)))) return false;      // v371 alsoMagic: a Spirit "also treated as a Magic card" can be used from the Hand only
   if (noMagicHit(p, card)) return false;      // v421 OPP_NO_MAGIC
+  if (cardUseLocked(p, card)) return false;      // v584 OPP_CARD_LOCK_TURN
   const timing = card.magic ? card.magic.timing : ['MAIN'];
   if (ctx === 'flash' && !timing.includes('FLASH')) return false;
   if (ctx !== 'flash' && card.magic && card.magic.noMain) return false;   // v0.44 (Can't Use in Main)

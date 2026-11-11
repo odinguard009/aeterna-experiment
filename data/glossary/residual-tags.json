@@ -78934,20 +78934,6 @@
   "T_MANIFESTS",
   "T_SUMMONED"
  ],
- "BS75-CP05": [
-  "A_CORE_TO_SELF",
-  "A_SUMMON_FREE",
-  "C_COUNTER",
-  "C_LEVEL",
-  "C_ONCE",
-  "C_OPP_TURN",
-  "K_MANIFEST",
-  "K_ULTIMATE",
-  "M_BY_DOING",
-  "M_OPTIONAL",
-  "M_THEN",
-  "T_MANIFESTS"
- ],
  "BS75-CP06": [
   "A_CORE_TO_SELF",
   "A_VOID",

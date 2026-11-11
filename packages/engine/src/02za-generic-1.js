@@ -1,0 +1,15 @@
+/* Generic actions added in the 2026-11 upgrade run (schema 584+). Each one is named for what it does and takes plain fields so other cards can reuse it. */
+/* v584 OPP_CARD_LOCK_TURN {color | notColor}: "during this turn, the opponent can't use <color> cards" / "... non-<color> cards" (BS75-CP05). Sets opp.useLock, read by
+   cardUseLocked (06-rules.js) in summonOK (summon / deploy / Brave from the Hand), magicUsable and accelOK. Burst activation is not "using" a card and stays possible. */
+FX_ACTIONS.OPP_CARD_LOCK_TURN = { chk: a => { const C = ['red', 'purple', 'green', 'white', 'yellow', 'blue']; return (C.includes(a.color) !== C.includes(a.notColor)) && Object.keys(a).every(k => ['do', 'if', 'color', 'notColor'].includes(k)); },
+  txt: a => `during this turn, the opponent can't use ${a.notColor ? 'non-' + a.notColor : a.color} cards`, can: () => true,
+  run: async (c, a) => { c.opp.useLock = a.notColor ? { t: G.turnNo, notColor: a.notColor } : { t: G.turnNo, color: a.color }; c.ctx.did = true; log(`${CARDS[c.src.id].name}: this turn ${c.opp.name} can't use ${a.notColor ? 'non-' + a.notColor : a.color} cards.`); } };
+/* v584 BP_SET {n}: "during this turn, an opposing Spirit/Ultimate becomes N BP" (BS75-CP05). The printed BP is replaced for the turn (target.bpSet, read by bpOf); BP changes made after it still apply. */
+FX_ACTIONS.BP_SET = { chk: a => Number.isInteger(a.n) && a.n >= 0 && a.n <= 30000 && a.n % 1000 === 0 && Object.keys(a).every(k => ['do', 'if', 'n'].includes(k)),
+  txt: a => `during this turn, an opposing Spirit/Ultimate becomes ${a.n} BP`,
+  cands: c => c.opp.spirits.filter(t => !fxImmune(c.opp, t)), can: c => FX_ACTIONS.BP_SET.cands(c).length > 0,
+  run: async (c, a) => {
+    const L = FX_ACTIONS.BP_SET.cands(c); c.ctx.did = false; if (!L.length) return;
+    const T = await pickOppSpirits(c, L, 1, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the opposing Spirit/Ultimate that becomes ${a.n} BP this turn (glowing).`); if (!T.length) return;
+    const t = T[0]; t.bpSet = { t: G.turnNo, n: a.n, m: bpMods(t) }; c.ctx.did = true; log(`${CARDS[c.src.id].name}: ${poss(c.opp)} ${CARDS[t.id].name} becomes ${a.n} BP this turn.`); io.view({ type: 'board' });
+  } };
