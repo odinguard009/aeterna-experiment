@@ -17,7 +17,7 @@ test('B01 index.html is the exact build of src/', () => {
 test('B02 every script part is named NN-name.js and the numbers are unique', () => {
   const all = SRC_DIRS.flatMap(d => readdirSync(join(ROOT, d)).filter(f => f.endsWith('.js')));
   assert.equal(all.length, parts.length, 'a .js file in a source folder is not a script part');
-  const nums = parts.map(p => { const f = p.split('/').pop(); assert.match(f, /^\d\d[a-z]?-[a-z0-9-]+\.js$/); return f.split('-')[0]; });
+  const nums = parts.map(p => { const f = p.split('/').pop(); assert.match(f, /^\d\d[a-z]{0,2}-[a-z0-9-]+\.js$/); return f.split('-')[0]; });
   assert.equal(new Set(nums).size, nums.length);
 });
 test('B03 every script part is non-empty and ends with a newline', () => {

@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const SRC_DIRS = ['packages/protocol/src', 'packages/engine/src', 'apps/web/src'];
-export const PART_RE = /^\d\d[a-z]?-[\w-]+\.js$/;
+export const PART_RE = /^\d\d[a-z]{0,2}-[\w-]+\.js$/;
 
 // [{ name: '02a-effects-base.js', rel: 'packages/engine/src/02a-effects-base.js' }, ...] in build order
 export function srcParts(root = ROOT) {

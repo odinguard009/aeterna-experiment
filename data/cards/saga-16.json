@@ -3453,7 +3453,7 @@
    "Contract Field"
   ],
   "fxComplete": true,
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "note": "",
   "brave": {
    "bp": 10000
   },
@@ -3832,7 +3832,7 @@
   "block": "72",
   "saga": 16,
   "fxComplete": true,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
   "bicon": [
    "12"
   ],
@@ -4978,7 +4978,7 @@
    "Burst"
   ],
   "fxComplete": true,
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "note": "",
   "burst": {
    "when": "OPP_SUMMON_FX",
    "also": {
@@ -10295,7 +10295,7 @@
    "Six Heaven Rush"
   ],
   "fxComplete": true,
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "note": "",
   "effects": [
    {
     "trigger": "ALLY_ATTACKS",
@@ -11652,7 +11652,7 @@
    "Manifest"
   ],
   "fxComplete": true,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
   "bicon": [
    "12"
   ],
@@ -15845,7 +15845,7 @@
   "block": "74",
   "saga": 16,
   "fxComplete": true,
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
   "bicon": [
    "12"
   ],
@@ -25351,17 +25351,58 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{UMani|\"Contractor Morrigan\" & C8 or more|(Your Turn)}}",
-   "(Once per Turn: Same Name) By putting your (Soul Core) on top, +1 core to one of the targets, and summon this card from the Hand, treating all summon costs as paid.",
-   "[LV1][LV2][LV3] (When Manifests)",
-   "During this turn, the opponent can't use non-Yellow cards.",
-   "[LV2][LV3] Flash - (Either Attack Step)",
-   "Once per turn, during this turn, an opposing Spirit/Ultimate becomes 1000 BP. Then, you can immediately use one of the Flash effects of a \"Prismwing\" family Magic card from your Trash, without paying the cost."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "manifest": {
+   "name": "Contractor Morrigan",
+   "counterGe": 8,
+   "turn": "YOURS",
+   "ultra": true
+  },
+  "effects": [
+   {
+    "trigger": "MANIFEST",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_NO_NONCOLOR",
+      "color": "yellow"
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "FLASH"
+    ],
+    "when": "eitherAttack",
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "BP_BECOME",
+      "n": 1000
+     },
+     {
+      "do": "USE_FLASH_TRASH",
+      "match": {
+       "family": [
+        "Prismwing"
+       ]
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS75-CP06",

@@ -302,7 +302,9 @@ function effCost(p, card) {                       // cost reduction is mandatory
   return Math.max(0, (costAltActive(p, card) ? Math.min(base, card.costAlt.cost) : base) - Math.max(r, redIf, redAll, freeRed(p, card, r, redTotal + extra.length)) - per - summonDiscountOf(p, card)) + summonTaxOf(p, card);
 }
 const tributeList = (p, c) => !c.tribute ? [] : p.spirits.filter(s => { const k = CARDS[s.id]; return c.tribute.costGe != null ? k.cost >= c.tribute.costGe : (k.families || []).includes(c.tribute.family); });      // v0.182 Tribute: your Spirits that can be sacrificed
-function canPlayCard(p, inst, noTribute) { const c = CARDS[inst.id]; return summonOK(p, c) && effCost(p, c) + minCores(c) <= coresAvailable(p) && (noTribute || !c.tribute || tributeList(p, c).length > 0); }
+/* v584 OPP_NO_NONCOLOR: "during this turn the opponent can't use non-<colour> cards" (p.noUseTurn {turn, color}); gates summon/deploy here and Magic in magicUsable */
+const useLockHit = (p, card) => { const u = p && p.noUseTurn; return !!u && !!card && u.turn === G.turnNo && !fxMatch(card, { color: u.color }); };
+function canPlayCard(p, inst, noTribute) { const c = CARDS[inst.id]; return !useLockHit(p, c) && summonOK(p, c) && effCost(p, c) + minCores(c) <= coresAvailable(p) && (noTribute || !c.tribute || tributeList(p, c).length > 0); }
 
 /* take n cores: Reserve first, then spare field cores, then the Soul Core last */
 function takeCores(p, n, excludeUid) {
@@ -536,7 +538,7 @@ function soulMagicPick(p, card, ch) {
 }
 function magicUsable(p, inst, ctx, free) {   // free: "without paying the cost" (USE_FLASH)
   const card = CARDS[inst.id]; if (!card || (card.type !== 'Magic' && !(card.magic && card.magic.alsoMagic && ctx === 'flash' && p.hand.includes(inst)))) return false;      // v371 alsoMagic: a Spirit "also treated as a Magic card" can be used from the Hand only
-  if (noMagicHit(p, card)) return false;      // v421 OPP_NO_MAGIC
+  if (noMagicHit(p, card) || useLockHit(p, card)) return false;      // v421 OPP_NO_MAGIC, v584 OPP_NO_NONCOLOR
   const timing = card.magic ? card.magic.timing : ['MAIN'];
   if (ctx === 'flash' && !timing.includes('FLASH')) return false;
   if (ctx !== 'flash' && card.magic && card.magic.noMain) return false;   // v0.44 (Can't Use in Main)
