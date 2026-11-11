@@ -11,7 +11,7 @@
   python3 tools/k_sweep.py demand      the skip reasons by count (what to build next)
 
 Every card is read in full against its printed text by the session before it is patched; `node tools/k_sweep_check.mjs ID...`
-then shows how the engine parses and words each patched card. Format of the data files is kept (indent 1 + newline)."""
+then shows how the engine parses and words each patched card. The format of the data files is kept (indent 1, no final newline)."""
 import sys, json, glob, re, os, collections
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 LEDGER = os.path.join(ROOT, 'data/kb/k-sweep.json')
@@ -66,7 +66,7 @@ def cmd_apply(path):
             c['fxComplete'] = True; c.pop('residual', None)
             c['note'] = (c.get('note') or '').split(' Partial card (')[0].rstrip() + ' Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.'
             done.append(c['id']); dirty = True
-        if dirty: open(p, 'w', encoding='utf-8', newline='').write(json.dumps(cards, indent=1, ensure_ascii=False) + '\n')
+        if dirty: open(p, 'w', encoding='utf-8', newline='').write(json.dumps(cards, indent=1, ensure_ascii=False))      # the Saga files end without a newline
     if missing: sys.exit('unknown ids: ' + ' '.join(sorted(missing)))
     L['done'] = sorted(set(L['done']) | set(done)); save_ledger(L)
     print(f"completed {len(done)}: {' '.join(done)}"); print(f"skipped {sum(1 for q in patch.values() if 'skip' in q)}")

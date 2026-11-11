@@ -42,3 +42,4 @@ The owner lifted every working limit in `CLAUDE.md`, the memory and `docs/ai/*` 
 6. **Phase 6 - online (H):** decisions and prerequisites in docs only.
 
 ## Lessons (one file each in `docs/ai/lessons/`, one line here)
+- `docs/ai/lessons/destroy-match-ignores-bounds.md`: in `DESTROY`, `match` / `ultimate` make the engine ignore sibling `bpLe` / `costLe`; put the bound inside `match` and behaviour-test new shapes.

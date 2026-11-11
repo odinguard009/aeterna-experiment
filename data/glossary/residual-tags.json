@@ -103,10 +103,6 @@
   "A_BP_PLUS",
   "C_LEVEL"
  ],
- "BS02-006": [
-  "C_LEVEL",
-  "T_ATTACKS"
- ],
  "BS02-009": [
   "C_LEVEL"
  ],
@@ -125,11 +121,6 @@
   "C_LEVEL",
   "M_THEN",
   "T_SUMMONED"
- ],
- "BS02-013": [
-  "C_LEVEL",
-  "T_ALLY_BLOCKED",
-  "T_ATTACKS"
  ],
  "BS02-016": [
   "A_LIFE_TO_RESERVE",
@@ -589,12 +580,6 @@
   "C_LEVEL",
   "T_SUMMONED"
  ],
- "BS03-X12": [
-  "A_DISCARD_OPP",
-  "C_LEVEL",
-  "T_ATTACKS",
-  "T_SUMMONED"
- ],
  "BS04-007": [
   "C_LEVEL",
   "T_ATTACKS",
@@ -842,11 +827,6 @@
   "A_BP_PLUS",
   "A_EXHAUST",
   "C_LEVEL"
- ],
- "BS05-008": [
-  "A_BP_PLUS",
-  "C_LEVEL",
-  "T_DESTROYED"
  ],
  "BS05-009": [
   "C_LEVEL",
@@ -1152,11 +1132,6 @@
  "BS06-059": [
   "C_LEVEL",
   "T_ATTACKS"
- ],
- "BS06-060": [
-  "A_EXHAUST",
-  "C_LEVEL",
-  "T_SUMMONED"
  ],
  "BS06-064": [
   "C_LEVEL"
@@ -1961,11 +1936,6 @@
   "M_BY_DOING",
   "T_DESTROYED"
  ],
- "BS09-043": [
-  "C_LEVEL",
-  "T_DESTROYED",
-  "T_SUMMONED"
- ],
  "BS09-044": [
   "C_LEVEL",
   "T_ATTACKS"
@@ -2139,10 +2109,6 @@
   "M_OPTIONAL",
   "T_DESTROYED"
  ],
- "BS10-016": [
-  "C_LEVEL",
-  "T_ATTACKS"
- ],
  "BS10-019": [
   "A_DRAW",
   "A_VOID",
@@ -2184,10 +2150,6 @@
   "K_BRAVE",
   "K_HOLY_LIFE",
   "T_ATTACKS"
- ],
- "BS10-053": [
-  "C_LEVEL",
-  "K_BRAVE"
  ],
  "BS10-056": [
   "A_VOID",
@@ -2454,12 +2416,6 @@
   "K_HIGH_SPEED",
   "S_EXTRA_REDUCTION"
  ],
- "BS11-019": [
-  "A_VOID",
-  "C_LEVEL",
-  "F_OTHER_NOSTACK",
-  "T_SUMMONED"
- ],
  "BS11-020": [
   "A_BRAVE_AS_SPIRIT",
   "C_LEVEL",
@@ -2710,11 +2666,6 @@
   "C_LEVEL",
   "K_CRUSH",
   "T_ATTACKS"
- ],
- "BS12-003": [
-  "C_LEVEL",
-  "K_BRAVE",
-  "T_DESTROYED"
  ],
  "BS12-004": [
   "A_BP_PLUS",
@@ -3656,13 +3607,6 @@
  "BSC05-028": [
   "K_BRAVE"
  ],
- "BS14-005": [
-  "A_RETURN_TRASH",
-  "A_TRASH_TO_RESERVE",
-  "C_LEVEL",
-  "K_BURST",
-  "T_SUMMONED"
- ],
  "BS14-010": [
   "A_DESTROY_BP",
   "C_LEVEL",
@@ -4071,12 +4015,6 @@
  "BS15-005": [
   "C_LEVEL",
   "K_BURST"
- ],
- "BS15-007": [
-  "A_DESTROY_BP",
-  "C_LEVEL",
-  "M_BY_DOING",
-  "T_SUMMONED"
  ],
  "BS15-008": [
   "C_LEVEL",
@@ -4510,12 +4448,6 @@
   "C_LEVEL",
   "T_BLOCKS"
  ],
- "BS16-015": [
-  "A_TRASH_TO_RESERVE",
-  "C_LEVEL",
-  "T_DESTROYED",
-  "T_SUMMONED"
- ],
  "BS16-018": [
   "A_EXHAUST",
   "C_LEVEL",
@@ -4635,11 +4567,6 @@
   "A_TRASH_TO_RESERVE",
   "K_BRAVE",
   "K_BURST"
- ],
- "BS16-056": [
-  "C_LEVEL",
-  "K_BRAVE",
-  "T_SUMMONED"
  ],
  "BS16-058": [
   "C_LEVEL",
@@ -7959,11 +7886,6 @@
   "K_RUSH",
   "M_OPTIONAL"
  ],
- "BS25-032": [
-  "A_VOID",
-  "C_LEVEL",
-  "T_SUMMONED"
- ],
  "BS25-033": [
   "A_REFRESH",
   "C_LEVEL",
@@ -9015,12 +8937,6 @@
  "BS27-042": [
   "C_LEVEL",
   "K_ULTIMATE"
- ],
- "BS27-044": [
-  "A_BP_PLUS",
-  "C_LEVEL",
-  "T_ATTACKS",
-  "T_SUMMONED"
  ],
  "BS27-045": [
   "A_EXHAUST",
@@ -11651,18 +11567,10 @@
   "M_OPTIONAL",
   "T_SUMMONED"
  ],
- "BSC19-008": [
-  "C_LEVEL",
-  "T_ATTACKS"
- ],
  "BSC19-009": [
   "C_LEVEL",
   "K_ULTIMATE",
   "S_MUST_BLOCK",
-  "T_ATTACKS"
- ],
- "BSC19-010": [
-  "C_LEVEL",
   "T_ATTACKS"
  ],
  "BSC19-011": [
@@ -11674,13 +11582,6 @@
  "BSC19-012": [
   "C_LEVEL",
   "T_SUMMONED"
- ],
- "BSC19-013": [
-  "A_SUMMON_FREE",
-  "C_LEVEL",
-  "M_OPTIONAL",
-  "T_ATTACKS",
-  "T_DESTROYED"
  ],
  "BSC19-014": [
   "C_LEVEL",
@@ -11707,11 +11608,6 @@
  ],
  "BSC19-017": [
   "K_HIGH_SPEED"
- ],
- "BSC19-019": [
-  "A_VOID",
-  "C_LEVEL",
-  "T_SUMMONED"
  ],
  "BSC19-021": [
   "A_EXHAUST",
@@ -11760,11 +11656,6 @@
   "C_LEVEL",
   "T_ATTACKS"
  ],
- "BSC19-030": [
-  "C_LEVEL",
-  "T_ATTACKS",
-  "T_SUMMONED"
- ],
  "BSC19-031": [
   "A_BP_PLUS",
   "A_REFRESH",
@@ -11796,20 +11687,12 @@
   "S_UNAFFECTED",
   "T_ATTACKS"
  ],
- "BSC19-036": [
-  "C_LEVEL",
-  "T_ATTACKS"
- ],
  "BSC19-037": [
   "A_BP_PLUS",
   "C_LEVEL",
   "K_ARMOR",
   "K_ULTIMATE",
   "S_UNAFFECTED",
-  "T_SUMMONED"
- ],
- "BSC19-038": [
-  "C_LEVEL",
   "T_SUMMONED"
  ],
  "BSC19-039": [
@@ -12102,13 +11985,6 @@
  ],
  "BS31-010": [
   "A_REFRESH",
-  "C_LEVEL",
-  "K_ULTIMATE",
-  "T_ATTACKS",
-  "T_SUMMONED"
- ],
- "BS31-012": [
-  "A_DESTROY_BP",
   "C_LEVEL",
   "K_ULTIMATE",
   "T_ATTACKS",
