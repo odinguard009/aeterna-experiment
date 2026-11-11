@@ -3277,15 +3277,24 @@
   "image": "BS35-068 (Fixed).jpg",
   "block": "35",
   "saga": 7,
-  "fxComplete": false,
-  "residual": [
-   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "fxComplete": true,
+  "note": "",
   "brave": {
    "bp": 6000,
    "costGe": 4
-  }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_ATTACK",
+    "to": "self"
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_BLOCK",
+    "to": "self"
+   }
+  ]
  },
  {
   "id": "BS35-069",
