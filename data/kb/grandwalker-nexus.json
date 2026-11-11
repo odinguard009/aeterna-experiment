@@ -1284,7 +1284,6 @@
     "BS73-039",
     "BS73-053",
     "BS73-054",
-    "BS73-055",
     "BS73-057",
     "BS73-060",
     "BS73-068",
@@ -1320,7 +1319,6 @@
     "BS73-039",
     "BS73-053",
     "BS73-054",
-    "BS73-055",
     "BS73-057",
     "BS73-060",
     "BS73-068",
@@ -29596,7 +29594,7 @@
     "name": "BirdBeastForceFighter NumberFour Ete",
     "type": "Spirit",
     "cost": 4,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS73-056",
@@ -33755,7 +33753,7 @@
     "name": "BirdBeastForceFighter NumberFour Ete",
     "type": "Spirit",
     "cost": 4,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS73-057",

@@ -77370,17 +77370,6 @@
   "M_THEN",
   "T_SUMMONED"
  ],
- "BS73-055": [
-  "A_DRAW",
-  "A_REMOVED_ZONE",
-  "C_LEVEL",
-  "C_ONCE",
-  "K_BRAVE",
-  "M_IF_YOU_DO",
-  "M_OPTIONAL",
-  "T_ATTACKS",
-  "T_SUMMONED"
- ],
  "BS73-056": [
   "A_CORE_TO_SELF",
   "A_REFRESH",

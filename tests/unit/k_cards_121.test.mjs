@@ -25,3 +25,17 @@ test('K-1191 BS73-CX03 Yamato Takeru: protects itself and Machine / Force Fighte
     return { self: BS.nexusShielded(P, nx), other: BS.nexusShielded(P, other) }; })()`);
   assert.equal(r.self, true, JSON.stringify(r)); assert.equal(r.other, false, JSON.stringify(r));
 });
+
+test('K-1192 BS73-055 Ete: draws two and returns two (one fewer, once per turn, when the opposing Hand + Removed Zone have five or more); the LV2 attack returns Cost 4/5/6 opposing Trash cards and destroys a Brave', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${pre}
+    const ete = BS.mkInst('BS73-055'); ete.cores = 2; P.spirits = [ete]; P.hand = [BS.mkInst(ids(c => c.cost === 1)[0])]; O.hand = []; O.removed = [];
+    const eff = BS.CARDS['BS73-055'].effects, mk = () => ({ p: P, opp: O, src: ete, ctx: { selfInst: ete } });
+    const h0 = P.hand.length; await BS.runActions(mk(), { actions: eff[0].actions }); const a = P.hand.length - h0;
+    O.hand = ids(c => c.cost === 1).slice(0, 5).map(i => BS.mkInst(i)); const h1 = P.hand.length; await BS.runActions(mk(), { actions: eff[0].actions }); const b = P.hand.length - h1;
+    const h2 = P.hand.length; await BS.runActions(mk(), { actions: eff[0].actions }); const c3 = P.hand.length - h2;
+    const c5 = ids(c => c.cost === 5)[0], c2 = ids(c => c.cost === 2)[0]; O.trash = [BS.mkInst(c5), BS.mkInst(c2)];
+    await BS.runActions(mk(), { actions: eff[2].actions });
+    return { a, b, c3, trash: O.trash.map(x => x.id), c2, partial: BS.CARDS['BS73-055'].partial }; })()`);
+  assert.equal(r.partial, false, JSON.stringify(r)); assert.equal(r.a, 0, JSON.stringify(r)); assert.equal(r.b, 1, JSON.stringify(r)); assert.equal(r.c3, 0, JSON.stringify(r)); assert.deepEqual(r.trash, [r.c2], JSON.stringify(r));
+});

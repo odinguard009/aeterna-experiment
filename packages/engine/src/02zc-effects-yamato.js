@@ -6,13 +6,22 @@ async function deckReturnCheck(c, dk) {
 }
 Object.assign(FX_ACTIONS, {
   /* v585 RETURN_OPP_TRASH_BOTTOM {costLe}: "return every Cost N or less card in the opposing Trash to the deckbottom" */
-  RETURN_OPP_TRASH_BOTTOM: { chk: a => Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 20, txt: a => `return every Cost ${a.costLe} or less card in the opposing Trash to the deckbottom`,
-    cands: (c, a) => c.opp.trash.filter(h => CARDS[h.id] && CARDS[h.id].cost <= a.costLe),
+  RETURN_OPP_TRASH_BOTTOM: { chk: a => (Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 20) !== (Array.isArray(a.costIn) && a.costIn.length > 0 && a.costIn.every(x => Number.isInteger(x) && x >= 0 && x <= 20)), txt: a => `return every Cost ${a.costIn ? a.costIn.join('/') : a.costLe + ' or less'} card in the opposing Trash to the deckbottom`,
+    cands: (c, a) => c.opp.trash.filter(h => CARDS[h.id] && (a.costIn ? a.costIn.includes(CARDS[h.id].cost) : CARDS[h.id].cost <= a.costLe)),
     can: () => true,
     run: async (c, a) => {
       const L = FX_ACTIONS.RETURN_OPP_TRASH_BOTTOM.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
       for (const h of L) { removeFrom(c.opp.trash, h); c.opp.deck.push(h); }
-      log(`${CARDS[c.src.id].name}: ${L.length} Cost ${a.costLe} or less card(s) from ${poss(c.opp)} Trash return to the deckbottom.`); io.view({ type: 'board' });
+      log(`${CARDS[c.src.id].name}: ${L.length} Cost ${a.costIn ? a.costIn.join('/') : a.costLe + ' or less'} card(s) from ${poss(c.opp)} Trash return to the deckbottom.`); io.view({ type: 'board' });
+    } },
+  /* v586 HAND_TO_BOTTOM_LESS {n, lessIf}: "return N cards from your Hand to the deckbottom; (Once per Turn: Same Name) if the opposing Hand + Removed Zone have <lessIf> cards or more, this returns -1 card" (BS73-055). Forced (the cards were just drawn). */
+  HAND_TO_BOTTOM_LESS: { chk: a => Number.isInteger(a.n) && a.n === 2 && Number.isInteger(a.lessIf) && a.lessIf >= 1 && a.lessIf <= 20, txt: a => `return ${a.n} cards from your Hand to the deckbottom (one fewer, once per turn, if the opposing Hand + Removed Zone have ${a.lessIf} or more cards)`,
+    can: (c, a) => c.p.hand.length >= a.n - 1,
+    run: async (c, a) => {
+      const k = CARDS[c.src.id].name + '#less', fewer = c.opp.hand.length + c.opp.removed.length >= a.lessIf && !(c.p.onceUsed && c.p.onceUsed[k] === G.turnNo);
+      if (fewer) { c.p.onceUsed = c.p.onceUsed || {}; c.p.onceUsed[k] = G.turnNo; }
+      const n = a.n - (fewer ? 1 : 0); if (c.p.hand.length < n) { c.ctx.did = false; return; }
+      await FX_ACTIONS.HAND_TO_BOTTOM.run(c, { do: 'HAND_TO_BOTTOM', n, forced: true });
     } },
   /* v585 RETURN_OR_DESTROY_COUNTERS: "return to the deckbottom an opposing Spirit with a cost equal or inferior to your number of counters, or destroy it" (the cost limit is read when the action runs) */
   RETURN_OR_DESTROY_COUNTERS: { chk: a => a.n == null, txt: () => 'return to the deckbottom an opposing Spirit with a cost equal or inferior to your number of counters, or destroy it',
