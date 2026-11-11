@@ -25050,13 +25050,25 @@
   "bicon": [
    "4"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Attacks)",
-   "Destroy an opposing 5000 BP or less Spirit."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 5000
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC25-003",
@@ -25171,13 +25183,25 @@
   "image": "BSC25-005.png",
   "block": "P",
   "saga": 7,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned)",
-   "Destroy an opposing 6000 BP or less Spirit."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 6000
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC25-006",
@@ -25560,13 +25584,32 @@
   "image": "BSC25-015.png",
   "block": "P",
   "saga": 7,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Attacks)",
-   "Send a core from any opposing Spirit to their Reserve. If you control any [The HolyDemon Esperanza], also, send two cores from any opposing Spirits to their Reserve."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 1
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 2,
+      "if": {
+       "controlName": "The HolyDemon Esperanza"
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC25-016",
@@ -25964,13 +26007,30 @@
   "image": "BSC25-025.png",
   "block": "P",
   "saga": 7,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Attacks)",
-   "Put a core from the Void each to two \"Winged Beast\" family Spirits you control."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_MATCHING",
+      "targets": 2,
+      "match": {
+       "family": [
+        "Winged Beast"
+       ]
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC25-026",
@@ -26000,13 +26060,31 @@
   "image": "BSC25-026.png",
   "block": "P",
   "saga": 7,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Attacks)",
-   "Exhaust an opposing Spirit. If you control any [The AeroKnight Gold-Pheasant], also, put a core from the Void to this Spirit."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1,
+      "if": {
+       "controlName": "The AeroKnight Gold-Pheasant"
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC25-027",
@@ -27338,13 +27416,24 @@
   "image": "BSC26-008.png",
   "block": "P",
   "saga": 7,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Attacks)",
-   "This Spirit gains +5000 BP."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 5000
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC26-009",
@@ -27380,13 +27469,32 @@
   "image": "BSC26-009.png",
   "block": "P",
   "saga": 7,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Attacks)",
-   "Destroy an opposing 4000 BP or less Spirit. If (Soul Core)(Soul Core) is on this Spirit, also, draw a card."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 4000
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "selfSoul": true
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC26-010",
@@ -28400,13 +28508,26 @@
   "image": "BSC26-035.png",
   "block": "P",
   "saga": 7,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Attacks)",
-   "Return an opposing Spirit with a cost equal or inferior to this Spirit's to the Hand."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "costLeSubject": true
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC26-036",

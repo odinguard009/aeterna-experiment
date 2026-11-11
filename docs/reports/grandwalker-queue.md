@@ -53,11 +53,11 @@ Rule (owner 2026-11-04): Nexus with 50 or fewer own-family cards (SD44+, pool fa
 | 47 | large | BS51-X10 Grandwalker Saraswati | OPEN, first | Imp | 53 | 3 | open |
 | 48 | large | BS50-X10 Grandwalker Anubis | OPEN, first | Terra Dragon | 63 | 8 | open |
 | 49 | large | BS50-X11 Grandwalker Tsukuyomi | OPEN, first | Evil Shadow, Youkai | 144 | 15 | open |
-| 50 | large | BS50-X12 Grandwalker of Preservation Vishnu | complete | Armored Dragon | 62 | 7 | open |
+| 50 | large | BS50-X12 Grandwalker of Preservation Vishnu | complete | Armored Dragon | 62 | 8 | open |
 | 51 | large | BS50-X13 Grandwalker Hephaestus | OPEN, first | Artificial Soldier | 107 | 7 | open |
 | 52 | large | BS50-XX02 Grandwalker Zeus-Lolo | OPEN, first | Worldswalker | 229 | 14 | open |
 | 53 | large | BS49-X08 Grandwalker Ares | OPEN, first | Parasite, Shellman | 96 | 8 | open |
-| 54 | large | BS49-X09 Grandwalker Krishna | complete | Armored Dragon | 62 | 7 | open |
+| 54 | large | BS49-X09 Grandwalker Krishna | complete | Armored Dragon | 62 | 8 | open |
 | 55 | large | BS49-X10 Grandwalker Susanoo | OPEN, first | Terra Dragon, Ocean Emperor | 100 | 9 | open |
 | 56 | large | BS49-XX02 Grandwalker Guren | OPEN, first | Ancient Dragon | 91 | 2 | open |
 | 57 | large | BS48-SP01 Bashin Dan | OPEN, first | Astral Dragon, Astral Soul, Astral Deity, Galaxian | 183 | 8 | open |

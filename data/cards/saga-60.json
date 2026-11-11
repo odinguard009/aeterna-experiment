@@ -6659,6 +6659,19 @@
   ],
   "effects": [
    {
+    "trigger": "ACCEL",
+    "cost": 7,
+    "timing": [
+     "FLASH"
+    ],
+    "actions": [
+     {
+      "do": "CANT_ATTACK_BLOCK_ALL",
+      "opp": true
+     }
+    ]
+   },
+   {
     "trigger": "ALLY_LIFE_HIT",
     "self": true,
     "actions": [
@@ -6673,11 +6686,8 @@
     ]
    }
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash {{Accel|Cost 7 ()}} During this turn, every opposing Spirit/Ultimate can't attack/block. After this effect resolves, put this card face-up onto the Removed Zone."
-  ],
-  "note": "Reprint of BS39-RV018 (same name and stats), added v0.210.0 from the official product list.",
+  "fxComplete": true,
+  "note": "Reprint of BS39-RV018 (same name and stats), added v0.210.0 from the official product list. Completed in the Lane K sweep (2026-11): same printed text as BS39-RV018, effects copied from it.",
   "rcode": "C"
  },
  {
@@ -7227,12 +7237,23 @@
   "image": "KF-05.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV2] (When Blocks) This Spirit gains +3000 BP."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page).",
-  "rcode": "KF"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Completed in the Lane K sweep (2026-11): same printed text as BS07-032, effects copied from it.",
+  "rcode": "KF",
+  "effects": [
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 3000
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "KF-06",
@@ -7405,12 +7426,24 @@
   "image": "KF-10.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned) Put a core from the Void to your Reserve."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page).",
-  "rcode": "KF"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Completed in the Lane K sweep (2026-11): same printed text as BS01-061, effects copied from it.",
+  "rcode": "KF",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "KF-11",
@@ -7440,13 +7473,24 @@
   "image": "KF-11.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned)",
-   "Draw a card."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum).",
-  "rcode": "KF"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum). Completed in the Lane K sweep (2026-11): same printed text as BS01-030, effects copied from it.",
+  "rcode": "KF",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "KF-12",
@@ -8946,13 +8990,31 @@
   "image": "P010.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Attacks)",
-   "If you control two or more \"Winged Dragon\" family Spirits, this Spirit gains +1000 BP."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "P"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as BS69-CP01, effects copied from it.",
+  "rcode": "P",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 1000,
+      "if": {
+       "ctrl": {
+        "n": 2,
+        "type": "Both",
+        "family": "Winged Dragon"
+       }
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "P011",
@@ -9023,13 +9085,28 @@
   "image": "P012.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Crush (When Attacks)",
-   "Discard cards from the opposing decktop equal to this Spirit's LV."
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Completed in the Lane K sweep (2026-11): same printed text as BS17-053, effects copied from it.",
+  "rcode": "P",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": "lv"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
   ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page).",
-  "rcode": "P"
+  "mechanics": [
+   "Crush"
+  ]
  },
  {
   "id": "P013",
@@ -9666,13 +9743,27 @@
    "bp": 3000,
    "costGe": 4
   },
-  "fxComplete": false,
-  "residual": [
-   "When Braved {{Armor|White}}",
-   "This Spirit is unaffected by opposing White Spirit/Nexus/Magic effects."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. English text copied from library card EX011 (same Japanese name, type and cost).",
-  "rcode": "P"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. English text copied from library card EX011 (same Japanese name, type and cost). Completed in the Lane K sweep (2026-11): same printed text as EX011, effects copied from it.",
+  "rcode": "P",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "braved": true,
+    "from": {
+     "colors": [
+      "white"
+     ],
+     "types": [
+      "Spirit",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "P029",
@@ -12019,13 +12110,26 @@
   "image": "P13-05.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Charge",
-   "Your “BP- effect” decreases 1000 further."
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum). Completed in the Lane K sweep (2026-11): same printed text as BS20-038, effects copied from it.",
+  "rcode": "P",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CHARGE",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "kind": "bpMinus",
+    "n": 1000
+   }
   ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum).",
-  "rcode": "P"
+  "mechanics": [
+   "Charge"
+  ]
  },
  {
   "id": "P13-06",
@@ -20383,13 +20487,29 @@
   "bicon": [
    "7"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV2] (Your Attack Step)",
-   "All your \"Dragon\"/\"Winged Dragon\" family Spirits gain +1000 BP."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. English text copied from library card EX002 (same Japanese name, type and cost).",
-  "rcode": "P"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. English text copied from library card EX002 (same Japanese name, type and cost). Completed in the Lane K sweep (2026-11): same printed text as EX002, effects copied from it.",
+  "rcode": "P",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Dragon",
+      "Winged Dragon"
+     ]
+    },
+    "lv": [
+     2
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "P20-09",
@@ -20872,15 +20992,8 @@
   "bicon": [
    "7"
   ],
-  "fxComplete": false,
-  "residual": [
-   "This card's reduction symbols are also treated as Purple/Green/White/Yellow/Blue.",
-   "[LV1][LV2][LV3]",
-   "While you or the opponent have any card set, neither player's Burst can be discarded, nor returned to the Hand/Deck.",
-   "[LV2][LV3] (When Attacks/Blocks)",
-   "This Spirit is unaffected by opposing Burst effects."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum).",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum). Completed in the Lane K sweep (2026-11): same printed text as EX001, effects copied from it.",
   "rcode": "P"
  },
  {
@@ -43069,17 +43182,62 @@
   "image": "SD01-018.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Attacks)",
-   "If your Life is three or more, once per turn, this Spirit refreshes.",
-   "[LV1][LV2][LV3] (When Attacks)",
-   "If your Life is three or less, return an opposing exhausted Spirit to the deckbottom.",
-   "[LV2][LV3] (When Attacks/Blocks)",
-   "Put one core from the Void to any Spirit you control."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data.",
-  "rcode": "R"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Completed in the Lane K sweep (2026-11): same printed text as BS44-RV003, effects copied from it.",
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "REFRESH",
+      "if": {
+       "lifeGe": 3
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "exhaustedOnly": true,
+      "if": {
+       "lifeLe": 3
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "SD01-019",
@@ -43381,17 +43539,72 @@
   "image": "SD01-025.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned/Attacks)",
-   "Put a core from the Void to this Spirit.",
-   "[LV1][LV2][LV3]",
-   "While you have two counters or more, this Spirit is unaffected by opposing Spirit effects.",
-   "[LV2][LV3] (When Attacks)",
-   "Once per turn, this Spirit refreshes."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Completed in the Lane K sweep (2026-11): same printed text as BS52-RV004, effects copied from it.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "types": [
+      "Spirit"
+     ]
+    },
+    "if": {
+     "counterGe": 2
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "SD01-026",
@@ -44280,17 +44493,67 @@
   "image": "SD02-010.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Attacks)",
-   "Ignoring the cost of Braves, destroy opposing Cost 1/3/5/7/9 Spirits, one of each.",
-   "[LV1][LV2][LV3] (Your Attack Step)",
-   "All your \"Beast Head\" family Spirits gain +5000 BP.",
-   "[LV2][LV3] {{Assault|2}} (When Attacks)",
-   "This Spirit can, up to twice per turn, be refreshed by exhausting one of your Nexuses."
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Completed in the Lane K sweep (2026-11): same printed text as BS44-RV006, effects copied from it.",
+  "rcode": "M",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_EACH_COST",
+      "costs": [
+       1,
+       3,
+       5,
+       7,
+       9
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 5000,
+    "to": "own",
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "match": {
+     "family": [
+      "Beast Head"
+     ]
+    },
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "ASSAULT",
+      "n": 2
+     }
+    ]
+   }
   ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data.",
-  "rcode": "M"
+  "mechanics": [
+   "Assault"
+  ]
  },
  {
   "id": "SD02-011",
@@ -50701,11 +50964,20 @@
   "image": "SD18-003.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] Clash (When Attacks) The opponent must block if possible."
-  ],
-  "note": "Added by tools/master/resolve_stubs.py from the Fandom card page (no official record); effects not wired yet, stats unverified."
+  "fxComplete": true,
+  "note": "Added by tools/master/resolve_stubs.py from the Fandom card page (no official record); effects not wired yet, stats unverified. Completed in the Lane K sweep (2026-11): same printed text as BS21-008, effects copied from it.",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "MUST_BLOCK",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ]
  },
  {
   "id": "SD18-004",
@@ -65715,11 +65987,8 @@
   "image": "SD43-RV001.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "| jpeffect ="
-  ],
-  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
+  "fxComplete": true,
+  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified; Completed in the Lane K sweep (2026-11): same printed text as EX003, effects copied from it.",
   "rcode": "C"
  },
  {
@@ -75295,13 +75564,46 @@
   "image": "SD57-RV005.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|s|After an opposing Spirit attacks}} For each symbol color you have, refresh a Spirit you control. Then, by paying the cost, activate this card's Flash effect.",
-   "Flash Return an opposing Spirit to the Hand. While Soul Core is on your Red/Purple Spirit, also, draw a card."
-  ],
-  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified; Completed in the Lane K sweep (2026-11): same printed text as SD32-007, effects copied from it.",
+  "rcode": "C",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "kind": "spirit",
+     "to": "hand"
+    },
+    {
+     "do": "DRAW",
+     "n": 1,
+     "if": {
+      "ctrl": {
+       "type": "Spirit",
+       "colors": [
+        "red",
+        "purple"
+       ],
+       "soul": true
+      }
+     }
+    }
+   ]
+  },
+  "burst": {
+   "when": "OPP_ATTACK",
+   "actions": [
+    {
+     "do": "REFRESH_PER_SYMCOLOR"
+    }
+   ],
+   "thenFlash": true
+  }
  },
  {
   "id": "SD57-X01",
@@ -84172,13 +84474,25 @@
   "image": "SJ13-17.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Destroyed)",
-   "Return an opposing Spirit to the Hand."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum).",
-  "rcode": "SJ"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum). Completed in the Lane K sweep (2026-11): same printed text as BS16-030, effects copied from it.",
+  "rcode": "SJ",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "SJ13-18",
@@ -84504,13 +84818,25 @@
   "image": "SJ13-26.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned)",
-   "Put a core from the Void to this Spirit."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum).",
-  "rcode": "SJ"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum). Completed in the Lane K sweep (2026-11): same printed text as BSC19-019, effects copied from it.",
+  "rcode": "SJ",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "SJ14-01",
@@ -89549,17 +89875,56 @@
   "image": "X012A.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After your Life is reduced}}",
-   "Summon this Spirit card.",
-   "[LV1][LV2][LV3] (When Summoned)",
-   "By setting a card with Burst effect from your Hand, draw a card.",
-   "[LV3] (Your Attack Step)",
-   "While you have a Burst set, this Spirit gains +3000 BP."
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum). Completed in the Lane K sweep (2026-11): same printed text as BS18-X012A, effects copied from it.",
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SET_BURST"
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "self",
+    "lv": [
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false,
+     "burstSet": true
+    }
+   }
   ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum).",
-  "rcode": "X"
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "mechanics": [
+   "Burst"
+  ]
  },
  {
   "id": "X012D",
@@ -89594,17 +89959,56 @@
   "image": "X012D.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After your Life is reduced}}",
-   "Summon this Spirit card.",
-   "[LV1][LV2][LV3] (When Summoned)",
-   "By setting a card with Burst effect from your Hand, draw a card.",
-   "[LV3] (Your Attack Step)",
-   "While you have a Burst set, this Spirit gains +3000 BP."
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum). Completed in the Lane K sweep (2026-11): same printed text as BS18-X012A, effects copied from it.",
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SET_BURST"
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "self",
+    "lv": [
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false,
+     "burstSet": true
+    }
+   }
   ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum).",
-  "rcode": "X"
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "mechanics": [
+   "Burst"
+  ]
  },
  {
   "id": "X012E",
@@ -89639,17 +90043,56 @@
   "image": "X012E.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After your Life is reduced}}",
-   "Summon this Spirit card.",
-   "[LV1][LV2][LV3] (When Summoned)",
-   "By setting a card with Burst effect from your Hand, draw a card.",
-   "[LV3] (Your Attack Step)",
-   "While you have a Burst set, this Spirit gains +3000 BP."
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum). Completed in the Lane K sweep (2026-11): same printed text as BS18-X012A, effects copied from it.",
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SET_BURST"
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "self",
+    "lv": [
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false,
+     "burstSet": true
+    }
+   }
   ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum).",
-  "rcode": "X"
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "mechanics": [
+   "Burst"
+  ]
  },
  {
   "id": "X012R",
@@ -89684,17 +90127,56 @@
   "image": "X012R.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After your Life is reduced}}",
-   "Summon this Spirit card.",
-   "[LV1][LV2][LV3] (When Summoned)",
-   "By setting a card with Burst effect from your Hand, draw a card.",
-   "[LV3] (Your Attack Step)",
-   "While you have a Burst set, this Spirit gains +3000 BP."
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum). Completed in the Lane K sweep (2026-11): same printed text as BS18-X012A, effects copied from it.",
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SET_BURST"
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "self",
+    "lv": [
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false,
+     "burstSet": true
+    }
+   }
   ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum).",
-  "rcode": "X"
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "mechanics": [
+   "Burst"
+  ]
  },
  {
   "id": "X012S",
@@ -89729,17 +90211,56 @@
   "image": "X012S.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After your Life is reduced}}",
-   "Summon this Spirit card.",
-   "[LV1][LV2][LV3] (When Summoned)",
-   "By setting a card with Burst effect from your Hand, draw a card.",
-   "[LV3] (Your Attack Step)",
-   "While you have a Burst set, this Spirit gains +3000 BP."
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum). Completed in the Lane K sweep (2026-11): same printed text as BS18-X012A, effects copied from it.",
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SET_BURST"
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "self",
+    "lv": [
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false,
+     "burstSet": true
+    }
+   }
   ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum).",
-  "rcode": "X"
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "mechanics": [
+   "Burst"
+  ]
  },
  {
   "id": "X012T",
@@ -89774,17 +90295,56 @@
   "image": "X012T.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After your Life is reduced}}",
-   "Summon this Spirit card.",
-   "[LV1][LV2][LV3] (When Summoned)",
-   "By setting a card with Burst effect from your Hand, draw a card.",
-   "[LV3] (Your Attack Step)",
-   "While you have a Burst set, this Spirit gains +3000 BP."
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum). Completed in the Lane K sweep (2026-11): same printed text as BS18-X012A, effects copied from it.",
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SET_BURST"
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "self",
+    "lv": [
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false,
+     "burstSet": true
+    }
+   }
   ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum).",
-  "rcode": "X"
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "mechanics": [
+   "Burst"
+  ]
  },
  {
   "id": "X013",

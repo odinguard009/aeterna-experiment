@@ -9,6 +9,10 @@
       A card with add/set/magic/burst becomes complete (fxComplete true, residual removed); a card with "skip" goes to the
       ledger data/kb/k-sweep.json so it is not listed again and its reason counts as demand for a mechanic.
   python3 tools/k_sweep.py demand      the skip reasons by count (what to build next)
+  python3 tools/k_sweep.py twins [--apply]
+      partial cards whose printed text is the same (case, spaces and line breaks aside) as a complete card of the same type
+      with the same number of levels: the effect fields are copied from that twin (reprints). Twins that disagree with each
+      other are left alone.
 
 Every card is read in full against its printed text by the session before it is patched; `node tools/k_sweep_check.mjs ID...`
 then shows how the engine parses and words each patched card. The format of the data files is kept (indent 1, no final newline)."""
@@ -71,6 +75,39 @@ def cmd_apply(path):
     L['done'] = sorted(set(L['done']) | set(done)); save_ledger(L)
     print(f"completed {len(done)}: {' '.join(done)}"); print(f"skipped {sum(1 for q in patch.values() if 'skip' in q)}")
 
+def norm_text(t):
+    t = re.sub(r'^\s*(original \(jap version\)|jap version)\s*=\s*', '', (t or '').lower())
+    t = re.sub(r'[\s/]+', ' ', t)
+    return re.sub(r'\s*([\[\]\(\)\.,:;])\s*', r'\1', t).strip()
+TWIN_FIELDS = ('effects', 'magic', 'burst', 'highSpeed', 'mechanics')      # what a reprint shares with its twin; stats, families and combine data stay the card's own
+def cmd_twins(apply):
+    files = load(); comp = collections.defaultdict(list)
+    for cards in files.values():
+        for c in cards:
+            if c.get('fxComplete') and (c.get('text') or '').strip(): comp[(c['type'], norm_text(c['text']))].append(c)
+    L = ledger(); done = []; held = []
+    for p, cards in files.items():
+        dirty = False
+        for c in cards:
+            if c.get('fxComplete') is not False or not (c.get('text') or '').strip(): continue
+            T = comp.get((c['type'], norm_text(c['text'])))
+            if not T: continue
+            if len({json.dumps({k: t.get(k) for k in TWIN_FIELDS}, sort_keys=True) for t in T}) > 1: held.append((c['id'], 'twins disagree')); continue
+            t = T[0]
+            if len(c.get('levels') or []) != len(t.get('levels') or []): held.append((c['id'], f"levels differ from {t['id']}")); continue
+            done.append((c['id'], t['id']))
+            if not apply: continue
+            for k in TWIN_FIELDS:
+                if k in t: c[k] = json.loads(json.dumps(t[k]))
+                else: c.pop(k, None)
+            c['fxComplete'] = True; c.pop('residual', None)
+            c['note'] = (c.get('note') or '').split(' Partial card (')[0].rstrip() + f" Completed in the Lane K sweep (2026-11): same printed text as {t['id']}, effects copied from it."
+            dirty = True
+        if dirty: open(p, 'w', encoding='utf-8', newline='').write(json.dumps(cards, indent=1, ensure_ascii=False))
+    if apply: L['done'] = sorted(set(L['done']) | {a for a, _ in done}); save_ledger(L)
+    print(('completed ' if apply else 'would complete ') + str(len(done)) + ': ' + ' '.join(f'{a}<={b}' for a, b in done))
+    for a, why in held: print('held', a, why)
+
 def cmd_demand():
     c = collections.Counter(ledger()['skip'].values())
     for k, v in c.most_common(60): print(v, k)
@@ -80,4 +117,5 @@ if __name__ == '__main__':
     if a == 'list': cmd_list()
     elif a == 'apply': cmd_apply(sys.argv[2])
     elif a == 'demand': cmd_demand()
+    elif a == 'twins': cmd_twins('--apply' in sys.argv)
     else: print(__doc__)

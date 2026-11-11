@@ -13320,7 +13320,6 @@
     "BS77-CP03",
     "BS77-RV007",
     "P026",
-    "P028",
     "P036",
     "P041"
    ],
@@ -13361,7 +13360,6 @@
     "BS77-077",
     "BS77-CP03",
     "P026",
-    "P028",
     "P036",
     "P041"
    ]
@@ -15987,7 +15985,6 @@
     "BS77-CP03",
     "BS77-RV007",
     "P026",
-    "P028",
     "P036",
     "P041"
    ],
@@ -27265,7 +27262,7 @@
    "name": "Demon King Blade",
    "type": "Magic",
    "families_jp": [],
-   "complete": false
+   "complete": true
   },
   {
    "id": "BS59-RV001",
@@ -51817,7 +51814,7 @@
     "name": "The SilverBrave Shield-Dragon",
     "type": "Brave",
     "cost": 4,
-    "complete": false
+    "complete": true
    },
    {
     "id": "P036",
