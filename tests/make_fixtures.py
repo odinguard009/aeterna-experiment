@@ -17,6 +17,11 @@ def eternal_copy(src, dst):
     s = open(src, encoding='utf-8').read()
     t = s.replace("let FORMAT = 'standard';", "let FORMAT = 'eternal';", 1)
     assert t != s, "default-format line not found in the build"
+    # the suites drive a scripted human that answers a prompt with its first button; with Manual payment (product default since
+    # 2026-11-09) that button is "Auto" and the match never moves on, so the test copy pays automatically, like tests/unit/lib/game.mjs
+    u = t.replace("const PAY_DEFAULT = 'manual';", "const PAY_DEFAULT = 'auto';", 1)
+    assert u != t, "PAY_DEFAULT line not found in the build"
+    t = u
     open(dst, 'w', encoding='utf-8').write(t)
 eternal_copy(os.path.join(root, 'index.html'), '/mnt/user-data/outputs/wip.html')
 _deck = {l.split('#')[0].split()[-1] for l in open(os.path.join(root, 'data/decks/white-mitra-awakened-dragon.txt'), encoding='utf-8') if l.split('#')[0].split()}
