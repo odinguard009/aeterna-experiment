@@ -2198,10 +2198,6 @@
   "A_REFRESH",
   "K_BRAVE"
  ],
- "BS10-071": [
-  "K_ARMOR",
-  "S_UNAFFECTED"
- ],
  "BS10-072": [
   "C_LEVEL",
   "T_ATTACKS",
@@ -3544,12 +3540,6 @@
  "BSC05-014": [
   "T_ATTACKS"
  ],
- "BSC05-015": [
-  "K_ARMOR",
-  "K_BRAVE",
-  "S_UNAFFECTED",
-  "T_DURING_BRAVE"
- ],
  "BSC05-016": [
   "K_BRAVE"
  ],
@@ -4233,11 +4223,6 @@
   "K_BURST",
   "M_BY_DOING",
   "T_DESTROYED"
- ],
- "BS15-058": [
-  "K_ARMOR",
-  "K_BRAVE",
-  "S_UNAFFECTED"
  ],
  "BS15-059": [
   "A_VOID",
@@ -9067,10 +9052,6 @@
   "M_OPTIONAL",
   "T_BLOCKS"
  ],
- "BS27-069": [
-  "A_VOID",
-  "K_BRAVE"
- ],
  "BS27-070": [
   "A_BP_PLUS",
   "A_LIFE_TO_RESERVE",
@@ -11019,9 +11000,6 @@
   "T_ALLY_LOST",
   "T_ATTACKS"
  ],
- "BSC16-030": [
-  "K_BRAVE"
- ],
  "BSC16-031": [],
  "BSC16-032": [
   "A_REFRESH",
@@ -12229,11 +12207,6 @@
   "T_ATTACKS"
  ],
  "BS31-079": [
-  "K_ARMOR",
-  "K_ULTIMATE",
-  "S_UNAFFECTED"
- ],
- "BS31-080": [
   "K_ARMOR",
   "K_ULTIMATE",
   "S_UNAFFECTED"
@@ -13913,13 +13886,6 @@
   "K_ULTIMATE",
   "T_ATTACKS"
  ],
- "BSC20-014": [
-  "A_RETURN_TRASH",
-  "A_TRASH_TO_RESERVE",
-  "C_LEVEL",
-  "T_DESTROYED",
-  "T_DESTROYED_OPP"
- ],
  "BSC20-015": [
   "C_LEVEL",
   "T_START_ATTACK"
@@ -14169,10 +14135,6 @@
  "BSC22-073": [
   "C_LEVEL",
   "K_HIGH_SPEED"
- ],
- "BSC22-083": [
-  "C_LEVEL",
-  "T_ATTACKS"
  ],
  "BSC22-086": [
   "C_LEVEL"
@@ -18204,10 +18166,6 @@
   "M_REPLACEMENT",
   "T_ATTACKS"
  ],
- "BSC25-007": [
-  "C_LEVEL",
-  "T_ATTACKS"
- ],
  "BSC25-008": [
   "A_REFRESH",
   "A_SUMMON_FREE",
@@ -18236,11 +18194,6 @@
   "K_BRAVE",
   "M_BY_DOING",
   "T_SUMMONED"
- ],
- "BSC25-012": [
-  "A_RETURN_TRASH",
-  "A_TRASH_TO_RESERVE",
-  "C_LEVEL"
  ],
  "BSC25-013": [
   "A_EXHAUST",
@@ -41478,11 +41431,6 @@
   "T_ATTACKS",
   "T_SUMMONED"
  ],
- "CB13-002": [
-  "C_LEVEL",
-  "F_OTHER_NOSTACK",
-  "T_DESTROYED"
- ],
  "CB13-003": [
   "C_LEVEL",
   "M_OPTIONAL",
@@ -63186,11 +63134,6 @@
   "M_UP_TO",
   "T_DESTROYED"
  ],
- "BSC42-019": [
-  "C_LEVEL",
-  "M_OPTIONAL",
-  "T_SUMMONED"
- ],
  "BSC42-020": [
   "A_CORE_TO_SELF",
   "C_LEVEL",
@@ -63238,11 +63181,6 @@
  "BSC42-026": [
   "C_LIFE",
   "K_HIGH_SPEED"
- ],
- "BSC42-027": [
-  "A_VOID",
-  "C_LEVEL",
-  "T_SUMMONED"
  ],
  "BSC42-029": [
   "A_REFRESH",
@@ -71018,11 +70956,6 @@
   "C_LEVEL",
   "M_OPTIONAL",
   "T_ALLY_ATTACKS"
- ],
- "BSC45-039": [
-  "A_VOID",
-  "C_LEVEL",
-  "T_SUMMONED"
  ],
  "BSC45-040": [
   "A_EXHAUST",
@@ -80032,12 +79965,6 @@
   "T_OPP_REMOVED",
   "T_SUMMONED"
  ],
- "BSC49-063": [
-  "A_EXHAUST",
-  "C_LEVEL",
-  "K_ULTIMATE",
-  "T_SUMMONED"
- ],
  "BSC49-064": [
   "A_EXHAUST",
   "A_REMOVED_ZONE",
@@ -84217,10 +84144,6 @@
   "C_LEVEL",
   "K_BRAVE"
  ],
- "EX015": [
-  "A_DESTROY_NEXUS",
-  "K_BRAVE"
- ],
  "EX016": [
   "A_EXHAUST",
   "A_REFRESH",
@@ -84374,11 +84297,6 @@
   "M_THEN",
   "T_BLOCKS"
  ],
- "EX13-13": [
-  "K_ARMOR",
-  "K_BRAVE",
-  "S_UNAFFECTED"
- ],
  "KA12-01": [
   "A_EXHAUST",
   "C_LEVEL",
@@ -84395,18 +84313,10 @@
   "A_BP_PLUS",
   "C_LEVEL"
  ],
- "KF-06": [
-  "A_REFRESH",
-  "C_LEVEL",
-  "T_ATTACKS"
- ],
  "KF-07": [
   "A_BP_PLUS",
   "C_LEVEL",
   "T_SUMMONED"
- ],
- "KF-08": [
-  "T_BLOCKS"
  ],
  "KF-12": [
   "A_BP_PLUS"
@@ -84713,9 +84623,6 @@
   "K_BRAVE",
   "T_SUMMONED"
  ],
- "P030": [
-  "K_BRAVE"
- ],
  "P031": [
   "A_EXHAUST",
   "A_REFRESH",
@@ -84729,10 +84636,6 @@
  ],
  "P033": [
   "T_BATTLE_WIN"
- ],
- "P034": [
-  "A_DESTROY_NEXUS",
-  "K_BRAVE"
  ],
  "P035": [
   "A_VOID",
@@ -84771,11 +84674,6 @@
   "A_SUMMON_FREE",
   "C_LEVEL",
   "K_BRAVE"
- ],
- "P041": [
-  "K_ARMOR",
-  "K_BRAVE",
-  "S_UNAFFECTED"
  ],
  "P042": [
   "A_REFRESH",
@@ -84921,11 +84819,6 @@
  ],
  "P066": [
   "C_LEVEL"
- ],
- "P067": [
-  "A_BP_PLUS",
-  "C_LEVEL",
-  "T_ATTACKS"
  ],
  "P068": [
   "A_EXHAUST",
@@ -87479,11 +87372,6 @@
   "A_VOID",
   "C_LEVEL",
   "M_THEN"
- ],
- "PB13-P041": [
-  "K_ARMOR",
-  "K_BRAVE",
-  "S_UNAFFECTED"
  ],
  "PB13-P042": [
   "A_REFRESH",
@@ -92426,10 +92314,6 @@
   "C_LEVEL",
   "K_ULTIMATE"
  ],
- "SD29-CP01": [
-  "C_LEVEL",
-  "T_ATTACKS"
- ],
  "SD29-X01": [
   "A_BP_PLUS",
   "A_LIFE_TO_RESERVE",
@@ -97065,11 +96949,6 @@
   "K_BRAVE",
   "K_ULTIMATE"
  ],
- "SJ14-29": [
-  "C_LEVEL",
-  "K_ULTIMATE",
-  "T_ATTACKS"
- ],
  "SJ15-01": [
   "A_BP_PLUS",
   "C_LEVEL",
@@ -97603,11 +97482,6 @@
   "M_OPTIONAL",
   "T_ATTACKS",
   "T_SUMMONED"
- ],
- "X001": [
-  "A_VOID",
-  "C_LEVEL",
-  "T_DESTROYED"
  ],
  "X002": [
   "A_AWAKEN",

@@ -10506,13 +10506,29 @@
    "bp": 3000,
    "costGe": 4
   },
-  "fxComplete": false,
-  "residual": [
-   "When Braved {{ha|Red/Purple}}",
-   "This Spirit is unaffected by opposing Red/Purple Spirit/Brave/Nexus/Magic effects."
-  ],
-  "note": "Reprint of EX13-13 (same name, text and stats in the master database); added by tools/import_master.py. English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum).",
-  "rcode": "P"
+  "fxComplete": true,
+  "note": "Reprint of EX13-13 (same name, text and stats in the master database); added by tools/import_master.py. English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum). Completed in the Lane K sweep (2026-11): same printed text as EX13-13, effects copied from it.",
+  "rcode": "P",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "braved": true,
+    "from": {
+     "colors": [
+      "red",
+      "purple"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "P042",
@@ -27040,12 +27056,28 @@
    "bp": 3000,
    "costGe": 4
   },
-  "fxComplete": false,
-  "residual": [
-   "When Braved {{ha|Red/Purple}}",
-   "This Spirit is unaffected by opposing Red/Purple Spirit/Brave/Nexus/Magic effects."
-  ],
-  "note": "Reprint of EX13-13 (same name on the Fandom set page); added by tools/master/resolve_stubs.py."
+  "fxComplete": true,
+  "note": "Reprint of EX13-13 (same name on the Fandom set page); added by tools/master/resolve_stubs.py. Completed in the Lane K sweep (2026-11): same printed text as EX13-13, effects copied from it.",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "braved": true,
+    "from": {
+     "colors": [
+      "red",
+      "purple"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "PB13-P042",
