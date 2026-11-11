@@ -5789,13 +5789,34 @@
    "bp": 3000,
    "costGe": 4
   },
-  "fxComplete": false,
-  "residual": [
-   "When Braved (When Brave Attacks)",
-   "Destroy an opposing 4000 BP or less Spirit. Or, destroy an opposing Nexus."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum).",
-  "rcode": "EX"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum). Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "EX",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "DESTROY",
+         "bpLe": 4000
+        }
+       ],
+       [
+        {
+         "do": "DESTROY",
+         "nexus": true
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "EX016",
@@ -7005,13 +7026,29 @@
    "bp": 3000,
    "costGe": 4
   },
-  "fxComplete": false,
-  "residual": [
-   "When Braved {{ha|Red/Purple}}",
-   "This Spirit is unaffected by opposing Red/Purple Spirit/Brave/Nexus/Magic effects."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum).",
-  "rcode": "EX"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum). Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "EX",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "braved": true,
+    "from": {
+     "colors": [
+      "red",
+      "purple"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "KA12-01",
@@ -7374,12 +7411,23 @@
    "bp": 3000,
    "costGe": 4
   },
-  "fxComplete": false,
-  "residual": [
-   "[When Braved] (When Blocks) Return an opposing 4000 BP or less Spirit to the Hand."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum).",
-  "rcode": "KF"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum). Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "KF",
+  "effects": [
+   {
+    "trigger": "BLOCKS",
+    "braved": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "bpLe": 4000
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "KF-09",
@@ -9973,13 +10021,27 @@
    "bp": 2000,
    "costGe": 4
   },
-  "fxComplete": false,
-  "residual": [
-   "When Braved (When Brave Attacks)",
-   "Draw a card, and send a core from any opposing Cost 4 or less Spirit to their Reserve."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum).",
-  "rcode": "P"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum). Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "P",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "costLe": 4
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "P031",
@@ -10126,13 +10188,34 @@
    "bp": 3000,
    "costGe": 4
   },
-  "fxComplete": false,
-  "residual": [
-   "When Braved (When Brave Attacks)",
-   "Destroy an opposing 4000 BP or less Spirit. Or, destroy an opposing Nexus."
-  ],
-  "note": "Reprint of EX015 (same name, text and stats in the master database); added by tools/import_master.py. English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum).",
-  "rcode": "P"
+  "fxComplete": true,
+  "note": "Reprint of EX015 (same name, text and stats in the master database); added by tools/import_master.py. English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum). Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "P",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "DESTROY",
+         "bpLe": 4000
+        }
+       ],
+       [
+        {
+         "do": "DESTROY",
+         "nexus": true
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "P035",

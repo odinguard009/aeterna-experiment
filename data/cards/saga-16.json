@@ -36204,13 +36204,24 @@
    "bp": 3000,
    "costGe": 4
   },
-  "fxComplete": false,
-  "residual": [
-   "[LV1] (When Summoned)",
-   "The opponent heavy exhausts two Spirits/Ultimates they control."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 2,
+      "oppChooses": true
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC49-064",
