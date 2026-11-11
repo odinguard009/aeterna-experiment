@@ -13951,6 +13951,16 @@ function fitHand() {
   const w = cs[0].getBoundingClientRect().width, room = h.clientWidth - 16, need = cs.length * w + (cs.length - 1) * 6;
   h.style.setProperty('--hov', need <= room ? '6px' : Math.floor((room - cs.length * w) / (cs.length - 1)) + 'px');
 }
+/* PC: the hand-count tag sits beside the Nexus (mockup); with two or more Nexuses the fixed place covered the second card (audit 2026-11-11), so it moves to the right of the last one */
+function fitNxTags() {
+  if (!isPC()) return;
+  for (const w of document.querySelectorAll('#view-playmat .nexus-row')) {
+    const tag = /** @type {HTMLElement | null} */ (w.querySelector('.nx-tag')), cs = w.querySelectorAll('.field-row > :not(.empty-note)'); if (!tag) continue;
+    if (cs.length < 2) { tag.style.removeProperty('left'); continue; }
+    const wr = w.getBoundingClientRect(), r = cs[cs.length - 1].getBoundingClientRect();
+    tag.style.left = Math.max(0, Math.min(r.right - wr.left + 24, wr.width - tag.offsetWidth - 8)) + 'px';
+  }
+}
 /* ---------- layout: PC (two field rows) or Phone (one swipeable row) ---------- */
 /* layout is always automatic: PC needs width >= 768px and height >= 620px; wide-but-short screens (landscape phones) use the phone layout */
 function nameHTML(n) { return esc(n).replace(/([a-z])(?=[A-Z])/g, '$1<wbr>'); }
@@ -14228,7 +14238,7 @@ function renderBoard() {
       </div>
     </div>`;
   dqa('[data-scroll]').forEach(e => { if (keep[e.dataset.scroll]) { e.style.scrollBehavior = 'auto'; e.scrollLeft = keep[e.dataset.scroll]; e.style.scrollBehavior = ''; } });   // v0.92.0: at once, not smooth, so the cues measure the real card places
-  fitHand();
+  fitHand(); fitNxTags();
   const ch = dq('.step-chip.active'), cont = dq('.phase-steps-container');
   if (ch && cont) {
     const target = ch.offsetLeft - cont.clientWidth / 2 + ch.offsetWidth / 2, prev = keep.phase || 0;

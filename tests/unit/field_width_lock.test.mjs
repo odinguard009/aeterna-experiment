@@ -70,3 +70,22 @@ test('X1-css: one square slot footprint, the card (either way up) fits inside it
   assert.equal(rows.length, 4);
   for (const r of rows) assert.ok(r.every(x => x[0] === x[1] && x[0] === r[0][0] && x[1] === r[0][1] && x[2]), JSON.stringify(r));
 });
+
+// Audit 2026-11-11: with two Nexuses the PC hand-count tag ("Your Hand n" / "CPU Hand n") covered the second Nexus card.
+test('X1-NX the PC hand-count tag never covers a Nexus card (1, 2 and 4 Nexuses, both sides)', async () => {
+  const ctx = await (await getBrowser()).newContext(SCREENS.pc); ctxs.push(ctx);
+  const page = await ctx.newPage(); await page.goto(GAME_URL); await page.waitForFunction(() => !!window.BS);
+  const r = await page.evaluate(() => {
+    BS.testSetup(); const nx = Object.keys(BS.CARDS).filter(k => BS.CARDS[k].type === 'Nexus' && !BS.CARDS[k].token).slice(0, 4), bad = [];
+    for (const n of [1, 2, 4]) {
+      for (const k of ['player', 'opponent']) BS.G.p[k].nexus = nx.slice(0, n).map(id => BS.mkInst(id));
+      BS.switchView('view-playmat'); BS.render();
+      for (const w of document.querySelectorAll('#view-playmat .nexus-row')) {
+        const t = w.querySelector('.nx-tag').getBoundingClientRect(), wr = w.getBoundingClientRect(), cs = [...w.querySelectorAll('.field-row > *')].map(c => c.getBoundingClientRect());
+        if (cs.length !== n || cs.some(c => c.left < t.right && t.left < c.right) || t.right > wr.right || t.width < 20) bad.push({ n, tag: [t.left, t.right], cards: cs.map(c => [c.left, c.right]) });
+      }
+    }
+    return bad;
+  });
+  assert.deepEqual(r, []);
+});
