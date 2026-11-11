@@ -9,6 +9,7 @@ run() { local n="$1"; shift; names[$i]="$n"; ( "$@" >"$tmp/$i.log" 2>&1; echo $?
 run "import_fandom --check" python3 tools/import_fandom.py --check
 run "staging_sync --check"  python3 tools/staging_sync.py --check
 run "grandwalker_data --check" python3 tools/grandwalker_data.py --check
+run "release_order --check" python3 tools/release_order.py --check
 run "text_gaps --check" python3 tools/text_gaps.py --check
 run "audit_heads"           python3 tools/audit_heads.py
 run "compiler_wiring --check" node tools/compiler_wiring.mjs --check

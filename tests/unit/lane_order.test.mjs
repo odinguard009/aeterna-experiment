@@ -1,4 +1,4 @@
-// Lane order (owner, 2026-10-21): phase F -> S1 Standard Magic (K) -> U/I queue -> K (Standard first).
+// Lane order (owner, 2026-10-21): phase F -> S1 Standard Magic (K) -> U/I queue -> K (release-date order since 2026-11-12, tools/release_order.py).
 // tools/lane_next.mjs decides the next lane from docs/ai/roadmap-open.md; CHANGELOG.md keeps the "- Lane:" bullet.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

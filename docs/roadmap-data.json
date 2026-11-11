@@ -5,7 +5,7 @@
     "waitingHtml": "<b>Waiting on you:</b> nothing; Report Bug and missions / ranks / avatars are decided (2026-10-25).",
     "updated": "11 Nov 2026",
     "updatedAt": "0.228.0",
-    "next": "next: Lane K Grandwalker queue (section G; G0 priority list finished in v0.219.0), then Eternal Saga 17 and 16; 2,925 of 10,291 cards complete, 15,548 playable"
+    "next": "next: Lane K in release-date order from 2022-05-28 (BS60 wave first, owner 2026-11-12); 3,139 cards complete, 15,548 playable"
   },
   "phases": [
     {
@@ -743,7 +743,7 @@
         },
         {
           "s": "next",
-          "t": "Grandwalker queue (section G of roadmap-open), then Eternal Saga 17, then Saga 16, by measured unlocks"
+          "t": "Release-date order from 2022-05-28 (section G of roadmap-open): BS60 wave first, then by product date; older cards after the scope"
         }
       ]
     },

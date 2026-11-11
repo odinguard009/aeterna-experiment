@@ -9,6 +9,8 @@
       A card with add/set/magic/burst becomes complete (fxComplete true, residual removed); a card with "skip" goes to the
       ledger data/kb/k-sweep.json so it is not listed again and its reason counts as demand for a mechanic.
   python3 tools/k_sweep.py demand      the skip reasons by count (what to build next)
+  --scope s0528 (default; list / twins / demand): only the active wave of the release-date order (tools/release_order.py);
+  --scope all: every partial card (the order before 2026-11-12).
   python3 tools/k_sweep.py twins [--apply]
       partial cards whose printed text is the same (case, spaces and line breaks aside) as a complete card of the same type
       with the same number of levels: the effect fields are copied from that twin (reprints). Twins that disagree with each
@@ -17,6 +19,7 @@
 Every card is read in full against its printed text by the session before it is patched; `node tools/k_sweep_check.mjs ID...`
 then shows how the engine parses and words each patched card. The format of the data files is kept (indent 1, no final newline)."""
 import sys, json, glob, re, os, collections
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 LEDGER = os.path.join(ROOT, 'data/kb/k-sweep.json')
 
@@ -31,15 +34,23 @@ def save_ledger(L):
     open(LEDGER, 'w', encoding='utf-8', newline='').write(json.dumps(L, ensure_ascii=False, indent=1, sort_keys=True) + '\n')
 def arg(k, d):
     return sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
+def scope():
+    """None = no limit; else the ids of the active release-date wave (owner order S-0528, 2026-11-12)"""
+    sc = arg('--scope', 's0528')
+    if sc == 'all': return None
+    if sc != 's0528': sys.exit('--scope must be s0528 or all')
+    import release_order
+    d = release_order.build(); print(f"-- scope s0528: {d['activeWave'] or 'scope complete'} wave", file=sys.stderr)
+    return release_order.scope_ids(d)
 
 def cmd_list():
     n, chars, cl = int(arg('--n', 40)), int(arg('--chars', 170)), int(arg('--clauses', 2))
     types = set(arg('--types', 'Spirit,Brave,Nexus,Magic,Ultimate').split(',')); rx = re.compile(arg('--grep', '.'), re.I)
-    L = ledger(); seen = set(L['skip']) | set(L['done']); out = 0; total = 0
+    L = ledger(); seen = set(L['skip']) | set(L['done']) | set(L.get('blocked', {})); out = 0; total = 0; S = scope()
     for p, cards in load().items():
         for c in cards:
             r = c.get('residual')
-            if c.get('fxComplete') is not False or not isinstance(r, list) or c['id'] in seen or c['type'] not in types: continue
+            if c.get('fxComplete') is not False or not isinstance(r, list) or c['id'] in seen or c['type'] not in types or (S is not None and c['id'] not in S): continue
             if len(r) > cl or sum(len(x) for x in r) > chars or not rx.search(' '.join(r)): continue
             total += 1
             if out >= n: continue
@@ -85,11 +96,11 @@ def cmd_twins(apply):
     for cards in files.values():
         for c in cards:
             if c.get('fxComplete') and (c.get('text') or '').strip(): comp[(c['type'], norm_text(c['text']))].append(c)
-    L = ledger(); done = []; held = []
+    L = ledger(); done = []; held = []; S = scope()
     for p, cards in files.items():
         dirty = False
         for c in cards:
-            if c.get('fxComplete') is not False or not (c.get('text') or '').strip(): continue
+            if c.get('fxComplete') is not False or not (c.get('text') or '').strip() or (S is not None and c['id'] not in S): continue
             T = comp.get((c['type'], norm_text(c['text'])))
             if not T: continue
             if len({json.dumps({k: t.get(k) for k in TWIN_FIELDS}, sort_keys=True) for t in T}) > 1: held.append((c['id'], 'twins disagree')); continue
@@ -109,7 +120,7 @@ def cmd_twins(apply):
     for a, why in held: print('held', a, why)
 
 def cmd_demand():
-    c = collections.Counter(ledger()['skip'].values())
+    S = scope(); c = collections.Counter(v for k, v in ledger()['skip'].items() if S is None or k in S)
     for k, v in c.most_common(60): print(v, k)
 
 if __name__ == '__main__':

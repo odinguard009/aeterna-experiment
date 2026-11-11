@@ -30,7 +30,7 @@ export function uiQueue(roadmap) {
   return body.split(/[,;]/).map((x) => x.trim().replace(/\.$/, '')).filter(Boolean);
 }
 
-// Owner hold (2026-11-03): item G of roadmap-open.md starts with "- **Accepted, ON HOLD.**" until the owner says start;
+// Owner hold (2026-11-03): item G of roadmap-open.md (the Lane K order, release date since 2026-11-12) starts with "- **Accepted, ON HOLD.**" until the owner says start;
 // while it is there no K item is taken (U/I items still are). Delete that line to lift the hold.
 export function kHold(roadmap) {
   return /^- \*\*Accepted, ON HOLD\.\*\*/m.test(roadmap);
@@ -43,7 +43,7 @@ export function nextLane(_changelog, roadmap) {
   if (/^- \*\*S1 /m.test(roadmap)) return k('S1 Standard Magic is still open');
   const q = uiQueue(roadmap);
   if (q.length) return { lane: 'U/I', why: `U/I queue first: ${q[0]} next, ${q.length} left` };
-  return k('U/I queue is empty: cards; K ORDER = 1) the priority list (tools/priority_queue.py) until every group is complete, 2) only then the Grandwalker queue');
+  return k('U/I queue is empty: cards; K ORDER = release date from 2022-05-28, one product wave at a time (tools/release_order.py, owner 2026-11-12)');
 }
 
 /* Windows note (2026-10-23): `file://` + a bare argv path never matched on Windows (no file:/// + slashes), so the tool

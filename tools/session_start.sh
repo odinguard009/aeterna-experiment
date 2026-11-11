@@ -67,8 +67,9 @@ LOOP_RC=0; npm run -s loop || LOOP_RC=$?   # v0.60.2: print the summary even whe
 echo "[session_start] version $(node -p "require('./package.json').version")"
 git log --oneline -5 | sed 's/^/[session_start]   /'
 grep -m1 -o '\*\*Next:.*' CLAUDE.md | cut -c1-400 | sed 's/^/[session_start] /' || true
-node tools/lane_next.mjs 2>/dev/null | sed 's/^/[session_start] /' || true   # lane order: F, S1 Standard Magic, U/I queue, then K: priority list first, Grandwalker queue after (owner, 2026-11-05)
-python3 tools/priority_queue.py 2>/dev/null | sed 's/^/[session_start] /' || true   # Lane K priority 53 (owner, 2026-11-04)
+node tools/lane_next.mjs 2>/dev/null | sed 's/^/[session_start] /' || true   # lane order: F, S1 Standard Magic, U/I queue, then K in release-date order (owner, 2026-11-12)
+python3 tools/release_order.py --line 2>/dev/null | sed 's/^/[session_start] /' || true   # Lane K order S-0528: waves by product release date from 2022-05-28 (owner, 2026-11-12)
+python3 tools/release_order.py --check >/dev/null 2>&1 || echo '[session_start] WARNING release-order files stale: run python3 tools/release_order.py'
 # Lane K release per 100 (owner, 2026-10-28): new complete cards since the last released version, and local commits older than 24 h
 # Baseline = the complete count printed in the newest CHANGELOG release ("1,368 -> 1,419 of 8,709"); the nearest git tag is wrong in a shallow
 # clone (measured 2026-10-30: it said v0.195.0 and printed 110/50 when 9 cards were new). The tag stays the fallback; the 24 h check counts from the last commit that touched CHANGELOG.md.
@@ -77,8 +78,11 @@ python3 - "$REL" <<'PY' | sed 's/^/[session_start] /' || true
 import json, re, subprocess, sys, time
 rel = sys.argv[1]
 now = json.load(open('docs/reports/card-counts.json'))['complete']
-m = re.search(r'->\s*([\d,]+)\s+of\s+[\d,]+', open('CHANGELOG.md').read().split('\n## ', 2)[1])
+log = open('CHANGELOG.md').read(); m = re.search(r'->\s*([\d,]+)\s+of\s+[\d,]+', log.split('\n## ', 2)[1])
+ver = re.search(r'(?m)^## (v[\d.]+)', log)      # 2026-11-12: the release commit's card-counts.json (v0.232.x sections have no "-> N of M"; the shallow tag said v0.229.0)
+sha = ver and subprocess.run(['git', 'log', '-1', '--format=%H', '--grep=^' + re.escape(ver.group(1)) + ':'], capture_output=True, text=True).stdout.strip()
 if m: old, src = int(m.group(1).replace(',', '')), 'the newest CHANGELOG release'
+elif sha: old, src = json.loads(subprocess.check_output(['git', 'show', sha + ':docs/reports/card-counts.json']))['complete'], ver.group(1)
 elif rel: old, src = json.loads(subprocess.check_output(['git', 'show', rel + ':docs/reports/card-counts.json']))['complete'], rel
 else: sys.exit(0)
 new = now - old

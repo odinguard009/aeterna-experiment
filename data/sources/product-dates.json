@@ -1,0 +1,1637 @@
+{
+ "_about": "Release dates of the products that first print each library card id (Lane K order S-0528). date = ISO release date with its source; before / notBefore = a proven bound when no day is published; a row without date waits (never guessed). Built 2026-11-12 from the official product index (www.battlespirits.com/product/index.php) and the Fandom set pages for Premium Bandai items.",
+ "cutoff": "2022-05-28",
+ "cutoffSource": "https://www.battlespirits.com/product/booster/booster_60th.php",
+ "products": {
+  "26RBS01": {
+   "date": "2026-04-18",
+   "source": "https://www.battlespirits.com/product/booster/booster-26rbs01.php"
+  },
+  "26RBS02": {
+   "date": "2026-07-18",
+   "source": "https://www.battlespirits.com/product/booster/booster-26rbs02.php"
+  },
+  "26RBS03": {
+   "date": "2026-10-17",
+   "source": "https://www.battlespirits.com/product/booster/booster-26rbs03.php"
+  },
+  "26RBS04": {
+   "date": "2027-01-23",
+   "source": "https://www.battlespirits.com/product/booster/booster-26rbs04.php"
+  },
+  "26RCB01": {
+   "date": "2026-06-20",
+   "source": "https://www.battlespirits.com/product/booster/booster-26rcb01.php"
+  },
+  "26RCB02": {
+   "date": "2026-12-26",
+   "source": "https://www.battlespirits.com/product/booster/booster-26rcb02.php"
+  },
+  "26RCB03": {
+   "date": "2027-02-27",
+   "source": "https://www.battlespirits.com/product/booster/booster-26rcb03.php"
+  },
+  "26RDB01": {
+   "date": "2026-09-26",
+   "source": "https://www.battlespirits.com/product/booster/booster-26rdb01.php"
+  },
+  "26REB01": {
+   "date": "2027-03-27",
+   "source": "https://www.battlespirits.com/product/booster/booster-26reb01.php"
+  },
+  "26RSD01": {
+   "date": "2026-04-11",
+   "source": "https://www.battlespirits.com/product/starter/26rsd01-06.php"
+  },
+  "26RSD02": {
+   "date": "2026-04-11",
+   "source": "https://www.battlespirits.com/product/starter/26rsd01-06.php"
+  },
+  "26RSD03": {
+   "date": "2026-04-11",
+   "source": "https://www.battlespirits.com/product/starter/26rsd01-06.php"
+  },
+  "26RSD04": {
+   "date": "2026-04-11",
+   "source": "https://www.battlespirits.com/product/starter/26rsd01-06.php"
+  },
+  "26RSD05": {
+   "date": "2026-04-11",
+   "source": "https://www.battlespirits.com/product/starter/26rsd01-06.php"
+  },
+  "26RSD06": {
+   "date": "2026-04-11",
+   "source": "https://www.battlespirits.com/product/starter/26rsd01-06.php"
+  },
+  "26RSD07": {
+   "date": "2026-06-20",
+   "source": "https://www.battlespirits.com/product/starter/starter-26rsd07.php"
+  },
+  "26RSD08": {
+   "date": "2026-09-26",
+   "source": "https://www.battlespirits.com/product/starter/starter-26rsd08.php"
+  },
+  "26RSD09": {
+   "date": "2026-10-10",
+   "source": "https://www.battlespirits.com/product/starter/starter-26rsd09.php"
+  },
+  "26RSD10": {
+   "date": "2026-10-10",
+   "source": "https://www.battlespirits.com/product/starter/starter-26rsd10.php"
+  },
+  "26RSD11": {
+   "date": "2026-12-19",
+   "source": "https://www.battlespirits.com/product/starter/starter-26rsd11.php"
+  },
+  "26RSD12": {
+   "date": "2026-12-26",
+   "source": "https://www.battlespirits.com/product/starter/starter-26rsd12.php"
+  },
+  "26RSD13": {
+   "date": "2027-02-27",
+   "source": "https://www.battlespirits.com/product/starter/starter-26rsd13.php"
+  },
+  "26RSD14": {
+   "date": "2026-03-27",
+   "source": "https://www.battlespirits.com/product/starter/starter-26rsd14.php"
+  },
+  "BS01": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS02": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS03": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS04": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS05": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS06": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS07": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS08": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS09": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS10": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS11": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS12": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS13": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS14": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS15": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS16": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS17": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS18": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS19": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS20": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS21": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS22": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS23": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS24": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS25": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS26": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS27": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS28": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS29": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS30": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS31": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS32": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS33": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS34": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS35": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS36": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS37": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS38": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS39": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS40": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS41": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS42": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS43": {
+   "date": null,
+   "before": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php",
+   "note": "numbered series: older than BS44 (2018-04-21), the oldest BS product on the official list"
+  },
+  "BS44": {
+   "date": "2018-04-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_44th.php"
+  },
+  "BS45": {
+   "date": "2018-07-28",
+   "source": "https://www.battlespirits.com/product/booster/booster_45th.php"
+  },
+  "BS46": {
+   "date": "2018-10-27",
+   "source": "https://www.battlespirits.com/product/booster/booster_46th.php"
+  },
+  "BS47": {
+   "date": "2019-01-26",
+   "source": "https://www.battlespirits.com/product/booster/booster_47th.php"
+  },
+  "BS48": {
+   "date": "2019-04-27",
+   "source": "https://www.battlespirits.com/product/booster/booster_48th.php"
+  },
+  "BS49": {
+   "date": "2019-07-27",
+   "source": "https://www.battlespirits.com/product/booster/booster_49th.php"
+  },
+  "BS50": {
+   "date": "2019-10-26",
+   "source": "https://www.battlespirits.com/product/booster/booster_50th.php"
+  },
+  "BS51": {
+   "date": "2020-01-25",
+   "source": "https://www.battlespirits.com/product/booster/booster_51th.php"
+  },
+  "BS52": {
+   "date": "2020-04-25",
+   "source": "https://www.battlespirits.com/product/booster/booster_52th.php"
+  },
+  "BS53": {
+   "date": "2020-08-29",
+   "source": "https://www.battlespirits.com/product/booster/booster_53th.php"
+  },
+  "BS54": {
+   "date": "2020-10-31",
+   "source": "https://www.battlespirits.com/product/booster/booster_54th.php"
+  },
+  "BS55": {
+   "date": "2021-01-30",
+   "source": "https://www.battlespirits.com/product/booster/booster_55th.php"
+  },
+  "BS56": {
+   "date": "2021-04-24",
+   "source": "https://www.battlespirits.com/product/booster/booster_56th.php"
+  },
+  "BS57": {
+   "date": "2021-07-31",
+   "source": "https://www.battlespirits.com/product/booster/booster_57th.php"
+  },
+  "BS58": {
+   "date": "2021-10-30",
+   "source": "https://www.battlespirits.com/product/booster/booster_58th.php"
+  },
+  "BS59": {
+   "date": "2022-01-29",
+   "source": "https://www.battlespirits.com/product/booster/booster_59th.php"
+  },
+  "BS60": {
+   "date": "2022-05-28",
+   "source": "https://www.battlespirits.com/product/booster/booster_60th.php"
+  },
+  "BS61": {
+   "date": "2022-08-27",
+   "source": "https://www.battlespirits.com/product/booster/booster_61th.php"
+  },
+  "BS62": {
+   "date": "2022-10-29",
+   "source": "https://www.battlespirits.com/product/booster/booster_62th.php"
+  },
+  "BS63": {
+   "date": "2023-01-28",
+   "source": "https://www.battlespirits.com/product/booster/booster_63th.php"
+  },
+  "BS64": {
+   "date": "2023-05-27",
+   "source": "https://www.battlespirits.com/product/booster/booster_64th_stbox.php"
+  },
+  "BS65": {
+   "date": "2023-08-26",
+   "source": "https://www.battlespirits.com/product/booster/booster_65th.php"
+  },
+  "BS66": {
+   "date": "2023-11-25",
+   "source": "https://www.battlespirits.com/product/booster/booster_66th.php"
+  },
+  "BS67": {
+   "date": "2024-01-27",
+   "source": "https://www.battlespirits.com/product/booster/booster_67th.php"
+  },
+  "BS68": {
+   "date": "2024-04-27",
+   "source": "https://www.battlespirits.com/product/booster/booster_68th.php"
+  },
+  "BS69": {
+   "date": "2024-07-27",
+   "source": "https://www.battlespirits.com/product/booster/booster_69th.php"
+  },
+  "BS70": {
+   "date": "2024-10-26",
+   "source": "https://www.battlespirits.com/product/booster/booster_70th.php"
+  },
+  "BS71": {
+   "date": "2025-01-25",
+   "source": "https://www.battlespirits.com/product/booster/booster_71th.php"
+  },
+  "BS72": {
+   "date": "2025-05-17",
+   "source": "https://www.battlespirits.com/product/booster/booster_72.php"
+  },
+  "BS73": {
+   "date": "2025-08-30",
+   "source": "https://www.battlespirits.com/product/booster/booster-73.php"
+  },
+  "BS74": {
+   "date": "2025-11-22",
+   "source": "https://www.battlespirits.com/product/booster/booster-74.php"
+  },
+  "BS75": {
+   "date": "2026-02-14",
+   "source": "https://www.battlespirits.com/product/booster/booster-75.php"
+  },
+  "BS76": {
+   "date": "2026-05-30",
+   "source": "https://www.battlespirits.com/product/booster/booster-76.php"
+  },
+  "BS77": {
+   "date": "2026-11-21",
+   "source": "https://www.battlespirits.com/product/booster/booster-77.php"
+  },
+  "BSC05": {
+   "date": null,
+   "before": "2018-08-25",
+   "source": "https://www.battlespirits.com/product/booster/booster_bsc32-dreambooster.php",
+   "note": "numbered series: older than BSC32 (2018-08-25), the oldest BSC product on the official list"
+  },
+  "BSC15": {
+   "date": null,
+   "before": "2018-08-25",
+   "source": "https://www.battlespirits.com/product/booster/booster_bsc32-dreambooster.php",
+   "note": "numbered series: older than BSC32 (2018-08-25), the oldest BSC product on the official list"
+  },
+  "BSC16": {
+   "date": null,
+   "before": "2018-08-25",
+   "source": "https://www.battlespirits.com/product/booster/booster_bsc32-dreambooster.php",
+   "note": "numbered series: older than BSC32 (2018-08-25), the oldest BSC product on the official list"
+  },
+  "BSC17": {
+   "date": null,
+   "before": "2018-08-25",
+   "source": "https://www.battlespirits.com/product/booster/booster_bsc32-dreambooster.php",
+   "note": "numbered series: older than BSC32 (2018-08-25), the oldest BSC product on the official list"
+  },
+  "BSC18": {
+   "date": null,
+   "before": "2018-08-25",
+   "source": "https://www.battlespirits.com/product/booster/booster_bsc32-dreambooster.php",
+   "note": "numbered series: older than BSC32 (2018-08-25), the oldest BSC product on the official list"
+  },
+  "BSC19": {
+   "date": null,
+   "before": "2018-08-25",
+   "source": "https://www.battlespirits.com/product/booster/booster_bsc32-dreambooster.php",
+   "note": "numbered series: older than BSC32 (2018-08-25), the oldest BSC product on the official list"
+  },
+  "BSC20": {
+   "date": null,
+   "before": "2018-08-25",
+   "source": "https://www.battlespirits.com/product/booster/booster_bsc32-dreambooster.php",
+   "note": "numbered series: older than BSC32 (2018-08-25), the oldest BSC product on the official list"
+  },
+  "BSC21": {
+   "date": null,
+   "before": "2018-08-25",
+   "source": "https://www.battlespirits.com/product/booster/booster_bsc32-dreambooster.php",
+   "note": "numbered series: older than BSC32 (2018-08-25), the oldest BSC product on the official list"
+  },
+  "BSC22": {
+   "date": null,
+   "before": "2018-08-25",
+   "source": "https://www.battlespirits.com/product/booster/booster_bsc32-dreambooster.php",
+   "note": "numbered series: older than BSC32 (2018-08-25), the oldest BSC product on the official list"
+  },
+  "BSC23": {
+   "date": null,
+   "before": "2018-08-25",
+   "source": "https://www.battlespirits.com/product/booster/booster_bsc32-dreambooster.php",
+   "note": "numbered series: older than BSC32 (2018-08-25), the oldest BSC product on the official list"
+  },
+  "BSC24": {
+   "date": null,
+   "before": "2018-08-25",
+   "source": "https://www.battlespirits.com/product/booster/booster_bsc32-dreambooster.php",
+   "note": "numbered series: older than BSC32 (2018-08-25), the oldest BSC product on the official list"
+  },
+  "BSC25": {
+   "date": null,
+   "before": "2018-08-25",
+   "source": "https://www.battlespirits.com/product/booster/booster_bsc32-dreambooster.php",
+   "note": "numbered series: older than BSC32 (2018-08-25), the oldest BSC product on the official list"
+  },
+  "BSC26": {
+   "date": null,
+   "before": "2018-08-25",
+   "source": "https://www.battlespirits.com/product/booster/booster_bsc32-dreambooster.php",
+   "note": "numbered series: older than BSC32 (2018-08-25), the oldest BSC product on the official list"
+  },
+  "BSC28": {
+   "date": null,
+   "before": "2018-08-25",
+   "source": "https://www.battlespirits.com/product/booster/booster_bsc32-dreambooster.php",
+   "note": "numbered series: older than BSC32 (2018-08-25), the oldest BSC product on the official list"
+  },
+  "BSC29": {
+   "date": null,
+   "before": "2018-08-25",
+   "source": "https://www.battlespirits.com/product/booster/booster_bsc32-dreambooster.php",
+   "note": "numbered series: older than BSC32 (2018-08-25), the oldest BSC product on the official list"
+  },
+  "BSC30": {
+   "date": null,
+   "before": "2018-08-25",
+   "source": "https://www.battlespirits.com/product/booster/booster_bsc32-dreambooster.php",
+   "note": "numbered series: older than BSC32 (2018-08-25), the oldest BSC product on the official list"
+  },
+  "BSC31": {
+   "date": null,
+   "before": "2018-08-25",
+   "source": "https://www.battlespirits.com/product/booster/booster_bsc32-dreambooster.php",
+   "note": "numbered series: older than BSC32 (2018-08-25), the oldest BSC product on the official list"
+  },
+  "BSC32": {
+   "date": "2018-08-25",
+   "source": "https://www.battlespirits.com/product/booster/booster_bsc32-dreambooster.php"
+  },
+  "BSC33": {
+   "date": "2019-03-23",
+   "source": "https://www.battlespirits.com/product/booster/booster_diva5th.php"
+  },
+  "BSC34": {
+   "date": "2019-06-29",
+   "source": "https://www.battlespirits.com/product/booster/booster_bsc34-allkira.php"
+  },
+  "BSC35": {
+   "date": "2019-11-30",
+   "source": "https://www.battlespirits.com/product/booster/booster_diva_bsc35.php"
+  },
+  "BSC36": {
+   "date": "2020-07-25",
+   "source": "https://www.battlespirits.com/product/booster/booster_bsc36.php"
+  },
+  "BSC37": {
+   "date": "2020-11-28",
+   "source": "https://www.battlespirits.com/product/booster/booster_bsc37.php"
+  },
+  "BSC38": {
+   "date": "2021-05-29",
+   "source": "https://www.battlespirits.com/product/booster/booster_bsc38.php"
+  },
+  "BSC39": {
+   "date": "2022-02-26",
+   "source": "https://www.battlespirits.com/product/booster/booster_bsc39.php"
+  },
+  "BSC40": {
+   "date": "2023-04-15",
+   "source": "https://www.battlespirits.com/product/booster/booster_bsc40.php"
+  },
+  "BSC41": {
+   "date": "2023-06-24",
+   "source": "https://www.battlespirits.com/product/booster/booster_bsc41.php"
+  },
+  "BSC42": {
+   "date": "2023-07-29",
+   "source": "https://www.battlespirits.com/product/booster/booster_bsc42.php"
+  },
+  "BSC43": {
+   "date": "2024-06-29",
+   "source": "https://www.battlespirits.com/product/booster/booster_bsc43.php"
+  },
+  "BSC44": {
+   "date": "2024-08-31",
+   "source": "https://www.battlespirits.com/product/booster/booster_bsc44.php"
+  },
+  "BSC45": {
+   "date": "2024-09-28",
+   "source": "https://www.battlespirits.com/product/booster/booster_bsc45.php"
+  },
+  "BSC46": {
+   "date": "2025-03-15",
+   "source": "https://www.battlespirits.com/product/booster/booster_bsc46.php"
+  },
+  "BSC47": {
+   "date": "2025-06-28",
+   "source": "https://www.battlespirits.com/product/booster/booster_bsc47.php"
+  },
+  "BSC48": {
+   "date": "2025-07-26",
+   "source": "https://www.battlespirits.com/product/booster/booster_bsc48.php"
+  },
+  "BSC49": {
+   "date": "2025-10-18",
+   "source": "https://www.battlespirits.com/product/booster/booster-bsc49.php"
+  },
+  "BSC50": {
+   "date": "2025-12-27",
+   "source": "https://www.battlespirits.com/product/booster/booster-bsc50.php"
+  },
+  "BSC51": {
+   "date": "2026-01-31",
+   "source": "https://www.battlespirits.com/product/booster/booster-bsc51.php"
+  },
+  "CB01": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/booster/booster_collabo-kamen-rider.php",
+   "note": "numbered series: older than CB04 (2018-03-24), the oldest CB product on the official list"
+  },
+  "CB02": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/booster/booster_collabo-kamen-rider.php",
+   "note": "numbered series: older than CB04 (2018-03-24), the oldest CB product on the official list"
+  },
+  "CB03": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/booster/booster_collabo-kamen-rider.php",
+   "note": "numbered series: older than CB04 (2018-03-24), the oldest CB product on the official list"
+  },
+  "CB04": {
+   "date": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/booster/booster_collabo-kamen-rider.php"
+  },
+  "CB05": {
+   "date": "2018-05-26",
+   "source": "https://www.battlespirits.com/product/booster/booster_collabo-digimon2.php"
+  },
+  "CB06": {
+   "date": "2018-09-29",
+   "source": "https://www.battlespirits.com/product/booster/booster_cb06-kamen-rider.php"
+  },
+  "CB07": {
+   "date": "2018-11-24",
+   "source": "https://www.battlespirits.com/product/booster/booster_cb07-digimon.php"
+  },
+  "CB08": {
+   "date": "2019-02-23",
+   "source": "https://www.battlespirits.com/product/booster/booster_cb08-kamen-rider.php"
+  },
+  "CB09": {
+   "date": "2019-08-31",
+   "source": "https://www.battlespirits.com/product/booster/booster_cb09-kamen-rider.php"
+  },
+  "CB10": {
+   "date": "2019-12-21",
+   "source": "https://www.battlespirits.com/product/booster/booster_cb10-kamen-rider.php"
+  },
+  "CB11": {
+   "date": "2020-02-29",
+   "source": "https://www.battlespirits.com/product/booster/booster_cb11-digimon.php"
+  },
+  "CB12": {
+   "date": "2020-03-28",
+   "source": "https://www.battlespirits.com/product/booster/booster_cb12-kamen-rider.php"
+  },
+  "CB13": {
+   "date": "2020-05-30",
+   "source": "https://www.battlespirits.com/product/booster/booster_cb13-gundam.php"
+  },
+  "CB14": {
+   "date": "2020-06-27",
+   "source": "https://www.battlespirits.com/product/booster/booster_cb14-aikatsu.php"
+  },
+  "CB15": {
+   "date": "2020-09-26",
+   "source": "https://www.battlespirits.com/product/booster/booster_cb15-kamen-rider.php"
+  },
+  "CB16": {
+   "date": "2021-02-27",
+   "source": "https://www.battlespirits.com/product/booster/booster_cb16-gundam.php"
+  },
+  "CB17": {
+   "date": "2021-03-27",
+   "source": "https://www.battlespirits.com/product/booster/booster_cb17-kamen-rider.php"
+  },
+  "CB18": {
+   "date": "2021-06-26",
+   "source": "https://www.battlespirits.com/product/booster/booster_cb18-ultraman.php"
+  },
+  "CB19": {
+   "date": "2021-09-25",
+   "source": "https://www.battlespirits.com/product/booster/booster_cb19-kamen-rider.php"
+  },
+  "CB20": {
+   "date": "2021-11-27",
+   "source": "https://www.battlespirits.com/product/booster/booster_cb20-kamen-rider.php"
+  },
+  "CB21": {
+   "date": "2021-12-18",
+   "source": "https://www.battlespirits.com/product/booster/booster_cb21-evangelion.php"
+  },
+  "CB22": {
+   "date": "2022-03-12",
+   "source": "https://www.battlespirits.com/product/booster/booster_cb22-ultraman.php"
+  },
+  "CB23": {
+   "date": "2022-07-30",
+   "source": "https://www.battlespirits.com/product/booster/booster_cb23-evangelion.php"
+  },
+  "CB24": {
+   "date": "2022-09-24",
+   "source": "https://www.battlespirits.com/product/booster/booster_cb24-kamen-rider.php"
+  },
+  "CB25": {
+   "date": "2022-11-26",
+   "source": "https://www.battlespirits.com/product/booster/booster_cb25-gundam.php"
+  },
+  "CB26": {
+   "date": "2022-12-24",
+   "source": "https://www.battlespirits.com/product/booster/booster_cb26-tigerandbunny.php"
+  },
+  "CB27": {
+   "date": "2023-03-25",
+   "source": "https://www.battlespirits.com/product/booster/booster_cb27-gundam.php"
+  },
+  "CB28": {
+   "date": "2023-09-30",
+   "source": "https://www.battlespirits.com/product/booster/booster_cb28-godzilla.php"
+  },
+  "CB29": {
+   "date": "2023-12-16",
+   "source": "https://www.battlespirits.com/product/booster/booster_cb29-gundam.php"
+  },
+  "CB30": {
+   "date": "2024-03-16",
+   "source": "https://www.battlespirits.com/product/booster/booster_cb30-rider.php"
+  },
+  "CB31": {
+   "date": "2024-09-14",
+   "source": "https://www.battlespirits.com/product/booster/booster_cb31-rider.php"
+  },
+  "CB32": {
+   "date": "2024-12-28",
+   "source": "https://www.battlespirits.com/product/booster/booster_cb32-ultraman.php"
+  },
+  "CB33": {
+   "date": "2025-02-22",
+   "source": "https://www.battlespirits.com/product/booster/booster_cb33-persona.php"
+  },
+  "CB34": {
+   "date": "2025-03-29",
+   "source": "https://www.battlespirits.com/product/booster/booster_cb34-rider.php"
+  },
+  "CBX01": {
+   "date": "2024-02-03",
+   "source": "https://www.battlespirits.com/product/booster/booster_cbx01-gundam.php"
+  },
+  "CP13": {
+   "date": null,
+   "before": "2014-01-01",
+   "source": null,
+   "note": "year 2013 in the card number"
+  },
+  "CP14": {
+   "date": null,
+   "before": "2015-01-01",
+   "source": null,
+   "note": "year 2014 in the card number"
+  },
+  "EX": {
+   "date": null,
+   "source": null,
+   "note": "no release date found"
+  },
+  "EX13": {
+   "date": null,
+   "before": "2014-01-01",
+   "source": null,
+   "note": "year 2013 in the card number"
+  },
+  "KA12": {
+   "date": null,
+   "before": "2013-01-01",
+   "source": null,
+   "note": "year 2012 in the card number"
+  },
+  "KF": {
+   "date": null,
+   "source": null,
+   "note": "no release date found"
+  },
+  "LM14": {
+   "date": null,
+   "before": "2015-01-01",
+   "source": null,
+   "note": "year 2014 in the card number"
+  },
+  "LM16": {
+   "date": null,
+   "before": "2017-01-01",
+   "source": null,
+   "note": "year 2016 in the card number"
+  },
+  "LM17": {
+   "date": null,
+   "before": "2018-01-01",
+   "source": null,
+   "note": "year 2017 in the card number"
+  },
+  "LM18": {
+   "date": null,
+   "before": "2019-01-01",
+   "source": null,
+   "note": "year 2018 in the card number"
+  },
+  "LM19": {
+   "date": null,
+   "before": "2020-01-01",
+   "source": null,
+   "note": "year 2019 in the card number"
+  },
+  "P": {
+   "date": null,
+   "source": null,
+   "note": "no release date found"
+  },
+  "P13": {
+   "date": null,
+   "before": "2014-01-01",
+   "source": null,
+   "note": "year 2013 in the card number"
+  },
+  "P14": {
+   "date": null,
+   "before": "2015-01-01",
+   "source": null,
+   "note": "year 2014 in the card number"
+  },
+  "P15": {
+   "date": null,
+   "before": "2016-01-01",
+   "source": null,
+   "note": "year 2015 in the card number"
+  },
+  "P16": {
+   "date": null,
+   "before": "2017-01-01",
+   "source": null,
+   "note": "year 2016 in the card number"
+  },
+  "P17": {
+   "date": null,
+   "before": "2018-01-01",
+   "source": null,
+   "note": "year 2017 in the card number"
+  },
+  "P18": {
+   "date": null,
+   "before": "2019-01-01",
+   "source": null,
+   "note": "year 2018 in the card number"
+  },
+  "P19": {
+   "date": null,
+   "before": "2020-01-01",
+   "source": null,
+   "note": "year 2019 in the card number"
+  },
+  "P20": {
+   "date": null,
+   "before": "2021-01-01",
+   "source": null,
+   "note": "year 2020 in the card number"
+  },
+  "P21": {
+   "date": null,
+   "before": "2022-01-01",
+   "source": null,
+   "note": "year 2021 in the card number"
+  },
+  "P22": {
+   "date": null,
+   "source": null,
+   "note": "year 2022 in the card number: before or after 2022-05-28 is unknown per card"
+  },
+  "P23": {
+   "date": null,
+   "notBefore": "2023-01-01",
+   "source": null,
+   "note": "year 2023 in the card number; no release date per card, so it waits"
+  },
+  "P24": {
+   "date": null,
+   "notBefore": "2024-01-01",
+   "source": null,
+   "note": "year 2024 in the card number; no release date per card, so it waits"
+  },
+  "P25": {
+   "date": null,
+   "notBefore": "2025-01-01",
+   "source": null,
+   "note": "year 2025 in the card number; no release date per card, so it waits"
+  },
+  "PB01": {
+   "date": "2019-01-18",
+   "source": "https://battle-spirits.fandom.com/wiki/PB01",
+   "note": "Premium Bandai: first day of the order period (Fandom set page); card numbers use the Fandom/card numbering, not the official PB numbering"
+  },
+  "PB02": {
+   "date": null,
+   "before": "2021-02-01",
+   "source": "https://battle-spirits.fandom.com/wiki/PB02",
+   "note": "re-offered from 2021-02-01, first order period year not given"
+  },
+  "PB05": {
+   "date": "2019-11-20",
+   "source": "https://battle-spirits.fandom.com/wiki/PB05",
+   "note": "Premium Bandai: first day of the order period (Fandom set page); card numbers use the Fandom/card numbering, not the official PB numbering"
+  },
+  "PB08": {
+   "date": "2020-06-26",
+   "source": "https://battle-spirits.fandom.com/wiki/PB08",
+   "note": "Premium Bandai: first day of the order period (Fandom set page); card numbers use the Fandom/card numbering, not the official PB numbering"
+  },
+  "PB09": {
+   "date": "2020-10-23",
+   "source": "https://battle-spirits.fandom.com/wiki/PB09",
+   "note": "Premium Bandai: first day of the order period (Fandom set page); card numbers use the Fandom/card numbering, not the official PB numbering"
+  },
+  "PB12": {
+   "date": "2012-09-27",
+   "source": "https://battle-spirits.fandom.com/wiki/PB12",
+   "note": "Premium Bandai: first day of the order period (Fandom set page); card numbers use the Fandom/card numbering, not the official PB numbering"
+  },
+  "PB13": {
+   "date": "2013-03-28",
+   "source": "https://battle-spirits.fandom.com/wiki/PB13",
+   "note": "Premium Bandai: first day of the order period (Fandom set page); card numbers use the Fandom/card numbering, not the official PB numbering"
+  },
+  "PB14": {
+   "date": "2021-04-28",
+   "source": "https://battle-spirits.fandom.com/wiki/PB14",
+   "note": "Premium Bandai: first day of the order period (Fandom set page); card numbers use the Fandom/card numbering, not the official PB numbering"
+  },
+  "PB15": {
+   "date": "2015-08-19",
+   "source": "https://battle-spirits.fandom.com/wiki/PB15",
+   "note": "Premium Bandai: first day of the order period (Fandom set page); card numbers use the Fandom/card numbering, not the official PB numbering"
+  },
+  "PB16": {
+   "date": "2017-03-29",
+   "source": "https://battle-spirits.fandom.com/wiki/PB16",
+   "note": "Premium Bandai: first day of the order period (Fandom set page); card numbers use the Fandom/card numbering, not the official PB numbering"
+  },
+  "PB17": {
+   "date": "2017-11-08",
+   "source": "https://battle-spirits.fandom.com/wiki/PB17",
+   "note": "Premium Bandai: first day of the order period (Fandom set page); card numbers use the Fandom/card numbering, not the official PB numbering"
+  },
+  "PB18": {
+   "date": null,
+   "before": "2019-01-01",
+   "source": "https://www.battlespirits.com/news/2018/pb-ultramandeck/",
+   "note": "official news page filed under 2018; no day given"
+  },
+  "PB27": {
+   "date": "2022-08-05",
+   "source": "https://battle-spirits.fandom.com/wiki/PB27",
+   "note": "Premium Bandai: first day of the order period (Fandom set page); card numbers use the Fandom/card numbering, not the official PB numbering"
+  },
+  "PB29": {
+   "date": "2022-10-14",
+   "source": "https://battle-spirits.fandom.com/wiki/PB29",
+   "note": "Premium Bandai: first day of the order period (Fandom set page); card numbers use the Fandom/card numbering, not the official PB numbering"
+  },
+  "PB33": {
+   "date": "2023-04-27",
+   "source": "https://battle-spirits.fandom.com/wiki/PB33",
+   "note": "Premium Bandai: first day of the order period (Fandom set page); card numbers use the Fandom/card numbering, not the official PB numbering"
+  },
+  "PB39": {
+   "date": "2024-10-31",
+   "source": "https://battle-spirits.fandom.com/wiki/PB39",
+   "note": "Premium Bandai: first day of the order period (Fandom set page); card numbers use the Fandom/card numbering, not the official PB numbering"
+  },
+  "PB41": {
+   "date": "2025-06-19",
+   "source": "https://battle-spirits.fandom.com/wiki/PB41",
+   "note": "Premium Bandai: first day of the order period (Fandom set page); card numbers use the Fandom/card numbering, not the official PB numbering"
+  },
+  "PB42": {
+   "date": "2025-07-24",
+   "source": "https://battle-spirits.fandom.com/wiki/PB42",
+   "note": "Premium Bandai: first day of the order period (Fandom set page); card numbers use the Fandom/card numbering, not the official PB numbering"
+  },
+  "PB44": {
+   "date": "2025-08-21",
+   "source": "https://battle-spirits.fandom.com/wiki/PB44",
+   "note": "Premium Bandai: first day of the order period (Fandom set page); card numbers use the Fandom/card numbering, not the official PB numbering"
+  },
+  "PB46": {
+   "date": "2025-09-25",
+   "source": "https://battle-spirits.fandom.com/wiki/PB46",
+   "note": "Premium Bandai: first day of the order period (Fandom set page); card numbers use the Fandom/card numbering, not the official PB numbering"
+  },
+  "PB48": {
+   "date": "2025-09-26",
+   "source": "https://battle-spirits.fandom.com/wiki/PB48",
+   "note": "Premium Bandai: first day of the order period (Fandom set page); card numbers use the Fandom/card numbering, not the official PB numbering"
+  },
+  "PC01": {
+   "date": "2022-06-25",
+   "source": "https://www.battlespirits.com/product/p-cardset/pc01.php"
+  },
+  "PC02": {
+   "date": "2022-06-25",
+   "source": "https://www.battlespirits.com/product/p-cardset/pc02.php"
+  },
+  "PC03": {
+   "date": "2022-09-10",
+   "source": "https://www.battlespirits.com/product/p-cardset/pc03.php"
+  },
+  "PC04": {
+   "date": "2023-07-05",
+   "source": "https://www.battlespirits.com/product/p-cardset/pc04.php"
+  },
+  "PC05": {
+   "date": "2023-07-29",
+   "source": "https://www.battlespirits.com/product/p-cardset/pc05.php"
+  },
+  "PC06": {
+   "date": "2023-09-23",
+   "source": "https://www.battlespirits.com/product/p-cardset/pc06.php"
+  },
+  "PC07": {
+   "date": "2023-09-23",
+   "source": "https://www.battlespirits.com/product/p-cardset/pc07.php"
+  },
+  "PC08": {
+   "date": "2023-10-14",
+   "source": "https://www.battlespirits.com/product/p-cardset/pc08.php"
+  },
+  "PC09": {
+   "date": "2023-10-14",
+   "source": "https://www.battlespirits.com/product/p-cardset/pc09.php"
+  },
+  "PC10": {
+   "date": "2023-10-14",
+   "source": "https://www.battlespirits.com/product/p-cardset/pc10.php"
+  },
+  "PC11": {
+   "date": "2023-12-23",
+   "source": "https://www.battlespirits.com/product/p-cardset/pc11.php"
+  },
+  "PC12": {
+   "date": "2023-12-23",
+   "source": "https://www.battlespirits.com/product/p-cardset/pc12.php"
+  },
+  "PX": {
+   "date": null,
+   "source": null,
+   "note": "no release date found"
+  },
+  "PX13": {
+   "date": null,
+   "before": "2014-01-01",
+   "source": null,
+   "note": "year 2013 in the card number"
+  },
+  "PX14": {
+   "date": null,
+   "before": "2015-01-01",
+   "source": null,
+   "note": "year 2014 in the card number"
+  },
+  "PX15": {
+   "date": null,
+   "before": "2016-01-01",
+   "source": null,
+   "note": "year 2015 in the card number"
+  },
+  "PX16": {
+   "date": null,
+   "before": "2017-01-01",
+   "source": null,
+   "note": "year 2016 in the card number"
+  },
+  "PX17": {
+   "date": null,
+   "before": "2018-01-01",
+   "source": null,
+   "note": "year 2017 in the card number"
+  },
+  "PX18": {
+   "date": null,
+   "before": "2019-01-01",
+   "source": null,
+   "note": "year 2018 in the card number"
+  },
+  "PX19": {
+   "date": null,
+   "before": "2020-01-01",
+   "source": null,
+   "note": "year 2019 in the card number"
+  },
+  "PX20": {
+   "date": null,
+   "before": "2021-01-01",
+   "source": null,
+   "note": "year 2020 in the card number"
+  },
+  "PX21": {
+   "date": null,
+   "before": "2022-01-01",
+   "source": null,
+   "note": "year 2021 in the card number"
+  },
+  "PX22": {
+   "date": null,
+   "source": null,
+   "note": "year 2022 in the card number: before or after 2022-05-28 is unknown per card"
+  },
+  "PX23": {
+   "date": null,
+   "notBefore": "2023-01-01",
+   "source": null,
+   "note": "year 2023 in the card number; no release date per card, so it waits"
+  },
+  "PX24": {
+   "date": null,
+   "notBefore": "2024-01-01",
+   "source": null,
+   "note": "year 2024 in the card number; no release date per card, so it waits"
+  },
+  "PX25": {
+   "date": null,
+   "notBefore": "2025-01-01",
+   "source": null,
+   "note": "year 2025 in the card number; no release date per card, so it waits"
+  },
+  "PX26": {
+   "date": null,
+   "notBefore": "2026-01-01",
+   "source": null,
+   "note": "year 2026 in the card number; no release date per card, so it waits"
+  },
+  "RP26": {
+   "date": null,
+   "notBefore": "2026-01-01",
+   "source": null,
+   "note": "year 2026 in the card number; no release date per card, so it waits"
+  },
+  "RPX26": {
+   "date": null,
+   "notBefore": "2026-01-01",
+   "source": null,
+   "note": "year 2026 in the card number; no release date per card, so it waits"
+  },
+  "SD01": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php",
+   "note": "numbered series: older than SD42 (2018-03-24), the oldest SD product on the official list"
+  },
+  "SD02": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php",
+   "note": "numbered series: older than SD42 (2018-03-24), the oldest SD product on the official list"
+  },
+  "SD03": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php",
+   "note": "numbered series: older than SD42 (2018-03-24), the oldest SD product on the official list"
+  },
+  "SD04": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php",
+   "note": "numbered series: older than SD42 (2018-03-24), the oldest SD product on the official list"
+  },
+  "SD05": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php",
+   "note": "numbered series: older than SD42 (2018-03-24), the oldest SD product on the official list"
+  },
+  "SD06": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php",
+   "note": "numbered series: older than SD42 (2018-03-24), the oldest SD product on the official list"
+  },
+  "SD08": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php",
+   "note": "numbered series: older than SD42 (2018-03-24), the oldest SD product on the official list"
+  },
+  "SD09": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php",
+   "note": "numbered series: older than SD42 (2018-03-24), the oldest SD product on the official list"
+  },
+  "SD10": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php",
+   "note": "numbered series: older than SD42 (2018-03-24), the oldest SD product on the official list"
+  },
+  "SD11": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php",
+   "note": "numbered series: older than SD42 (2018-03-24), the oldest SD product on the official list"
+  },
+  "SD12": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php",
+   "note": "numbered series: older than SD42 (2018-03-24), the oldest SD product on the official list"
+  },
+  "SD13": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php",
+   "note": "numbered series: older than SD42 (2018-03-24), the oldest SD product on the official list"
+  },
+  "SD14": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php",
+   "note": "numbered series: older than SD42 (2018-03-24), the oldest SD product on the official list"
+  },
+  "SD15": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php",
+   "note": "numbered series: older than SD42 (2018-03-24), the oldest SD product on the official list"
+  },
+  "SD16": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php",
+   "note": "numbered series: older than SD42 (2018-03-24), the oldest SD product on the official list"
+  },
+  "SD17": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php",
+   "note": "numbered series: older than SD42 (2018-03-24), the oldest SD product on the official list"
+  },
+  "SD18": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php",
+   "note": "numbered series: older than SD42 (2018-03-24), the oldest SD product on the official list"
+  },
+  "SD19": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php",
+   "note": "numbered series: older than SD42 (2018-03-24), the oldest SD product on the official list"
+  },
+  "SD20": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php",
+   "note": "numbered series: older than SD42 (2018-03-24), the oldest SD product on the official list"
+  },
+  "SD21": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php",
+   "note": "numbered series: older than SD42 (2018-03-24), the oldest SD product on the official list"
+  },
+  "SD22": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php",
+   "note": "numbered series: older than SD42 (2018-03-24), the oldest SD product on the official list"
+  },
+  "SD23": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php",
+   "note": "numbered series: older than SD42 (2018-03-24), the oldest SD product on the official list"
+  },
+  "SD24": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php",
+   "note": "numbered series: older than SD42 (2018-03-24), the oldest SD product on the official list"
+  },
+  "SD25": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php",
+   "note": "numbered series: older than SD42 (2018-03-24), the oldest SD product on the official list"
+  },
+  "SD26": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php",
+   "note": "numbered series: older than SD42 (2018-03-24), the oldest SD product on the official list"
+  },
+  "SD27": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php",
+   "note": "numbered series: older than SD42 (2018-03-24), the oldest SD product on the official list"
+  },
+  "SD28": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php",
+   "note": "numbered series: older than SD42 (2018-03-24), the oldest SD product on the official list"
+  },
+  "SD29": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php",
+   "note": "numbered series: older than SD42 (2018-03-24), the oldest SD product on the official list"
+  },
+  "SD30": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php",
+   "note": "numbered series: older than SD42 (2018-03-24), the oldest SD product on the official list"
+  },
+  "SD31": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php",
+   "note": "numbered series: older than SD42 (2018-03-24), the oldest SD product on the official list"
+  },
+  "SD32": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php",
+   "note": "numbered series: older than SD42 (2018-03-24), the oldest SD product on the official list"
+  },
+  "SD33": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php",
+   "note": "numbered series: older than SD42 (2018-03-24), the oldest SD product on the official list"
+  },
+  "SD34": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php",
+   "note": "numbered series: older than SD42 (2018-03-24), the oldest SD product on the official list"
+  },
+  "SD35": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php",
+   "note": "numbered series: older than SD42 (2018-03-24), the oldest SD product on the official list"
+  },
+  "SD36": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php",
+   "note": "numbered series: older than SD42 (2018-03-24), the oldest SD product on the official list"
+  },
+  "SD37": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php",
+   "note": "numbered series: older than SD42 (2018-03-24), the oldest SD product on the official list"
+  },
+  "SD38": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php",
+   "note": "numbered series: older than SD42 (2018-03-24), the oldest SD product on the official list"
+  },
+  "SD39": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php",
+   "note": "numbered series: older than SD42 (2018-03-24), the oldest SD product on the official list"
+  },
+  "SD40": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php",
+   "note": "numbered series: older than SD42 (2018-03-24), the oldest SD product on the official list"
+  },
+  "SD41": {
+   "date": null,
+   "before": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php",
+   "note": "numbered series: older than SD42 (2018-03-24), the oldest SD product on the official list"
+  },
+  "SD42": {
+   "date": "2018-03-24",
+   "source": "https://www.battlespirits.com/product/starter/sd42_collabo-kamen-rider.php"
+  },
+  "SD43": {
+   "date": "2018-04-07",
+   "source": "https://www.battlespirits.com/product/starter/sd43.php"
+  },
+  "SD44": {
+   "date": "2018-04-07",
+   "source": "https://www.battlespirits.com/product/starter/sd44.php"
+  },
+  "SD45": {
+   "date": "2018-05-26",
+   "source": "https://www.battlespirits.com/product/starter/sd45_collabo-digimon.php"
+  },
+  "SD46": {
+   "date": "2018-12-08",
+   "source": "https://www.battlespirits.com/product/starter/sd46.php"
+  },
+  "SD47": {
+   "date": "2018-12-08",
+   "source": "https://www.battlespirits.com/product/starter/sd47.php"
+  },
+  "SD48": {
+   "date": "2019-04-13",
+   "source": "https://www.battlespirits.com/product/starter/sd48.php"
+  },
+  "SD49": {
+   "date": "2019-06-15",
+   "source": "https://www.battlespirits.com/product/starter/sd49.php"
+  },
+  "SD50": {
+   "date": "2019-11-30",
+   "source": "https://www.battlespirits.com/product/starter/sd50_collabo-aikatsu.php"
+  },
+  "SD51": {
+   "date": "2019-12-07",
+   "source": "https://www.battlespirits.com/product/starter/sd51.php"
+  },
+  "SD52": {
+   "date": "2020-03-14",
+   "source": "https://www.battlespirits.com/product/starter/sd_collabo-gundam.php"
+  },
+  "SD53": {
+   "date": "2020-03-14",
+   "source": "https://www.battlespirits.com/product/starter/sd_collabo-gundam.php"
+  },
+  "SD54": {
+   "date": "2020-03-14",
+   "source": "https://www.battlespirits.com/product/starter/sd_collabo-gundam.php"
+  },
+  "SD55": {
+   "date": "2020-04-11",
+   "source": "https://www.battlespirits.com/product/starter/sd55.php"
+  },
+  "SD56": {
+   "date": "2020-12-12",
+   "source": "https://www.battlespirits.com/product/starter/sd56.php"
+  },
+  "SD57": {
+   "date": "2020-12-12",
+   "source": "https://www.battlespirits.com/product/starter/sd57.php"
+  },
+  "SD58": {
+   "date": "2021-03-13",
+   "source": "https://www.battlespirits.com/product/starter/sd58.php"
+  },
+  "SD59": {
+   "date": "2021-04-24",
+   "source": "https://www.battlespirits.com/product/starter/sd59.php"
+  },
+  "SD60": {
+   "date": "2021-10-30",
+   "source": "https://www.battlespirits.com/product/starter/sd60.php"
+  },
+  "SD61": {
+   "date": "2021-10-30",
+   "source": "https://www.battlespirits.com/product/starter/sd61.php"
+  },
+  "SD62": {
+   "date": "2021-12-18",
+   "source": "https://www.battlespirits.com/product/starter/sd62_collabo-evangelion.php"
+  },
+  "SD63": {
+   "date": "2022-03-26",
+   "source": "https://www.battlespirits.com/product/starter/sd63.php"
+  },
+  "SD64": {
+   "date": "2022-06-25",
+   "source": "https://www.battlespirits.com/product/starter/sd64.php"
+  },
+  "SD65": {
+   "date": "2023-04-29",
+   "source": "https://www.battlespirits.com/product/starter/sd65.php"
+  },
+  "SD66": {
+   "date": "2023-09-23",
+   "source": "https://www.battlespirits.com/product/starter/sd66.php"
+  },
+  "SD67": {
+   "date": "2023-09-23",
+   "source": "https://www.battlespirits.com/product/starter/sd67.php"
+  },
+  "SD68": {
+   "date": "2024-03-30",
+   "source": "https://www.battlespirits.com/product/starter/sd68.php"
+  },
+  "SD69": {
+   "date": "2025-01-11",
+   "source": "https://www.battlespirits.com/product/starter/sd69.php"
+  },
+  "SD70": {
+   "date": "2025-02-22",
+   "source": "https://www.battlespirits.com/product/starter/sd70.php"
+  },
+  "SJ12": {
+   "date": null,
+   "before": "2013-01-01",
+   "source": null,
+   "note": "year 2012 in the card number"
+  },
+  "SJ13": {
+   "date": null,
+   "before": "2014-01-01",
+   "source": null,
+   "note": "year 2013 in the card number"
+  },
+  "SJ14": {
+   "date": null,
+   "before": "2015-01-01",
+   "source": null,
+   "note": "year 2014 in the card number"
+  },
+  "SJ15": {
+   "date": null,
+   "before": "2016-01-01",
+   "source": null,
+   "note": "year 2015 in the card number"
+  },
+  "SJ16": {
+   "date": null,
+   "before": "2017-01-01",
+   "source": null,
+   "note": "year 2016 in the card number"
+  },
+  "SJ17": {
+   "date": null,
+   "before": "2018-01-01",
+   "source": null,
+   "note": "year 2017 in the card number"
+  },
+  "SJ18": {
+   "date": null,
+   "before": "2019-01-01",
+   "source": null,
+   "note": "year 2018 in the card number"
+  },
+  "SJ19": {
+   "date": null,
+   "before": "2020-01-01",
+   "source": null,
+   "note": "year 2019 in the card number"
+  },
+  "X": {
+   "date": null,
+   "source": null,
+   "note": "no release date found"
+  },
+  "X13": {
+   "date": null,
+   "before": "2014-01-01",
+   "source": null,
+   "note": "year 2013 in the card number"
+  }
+ }
+}

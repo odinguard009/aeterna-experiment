@@ -5,11 +5,11 @@ Owner order, 2026-10-31: work Lane K for all cards (Standard block A first, then
 - DSH setup (2026-11-02): a DeepSeek-harness session starts from `docs/ai/dsh/start-prompt.md`; MCP install and rules are in `docs/ai/dsh/README.md`.
 - resolved (2026-11-02): the legacy `hscroll_layout` Regression failure was fixed by the test-side Close guard (wip/lane-k run 41398991849); Regression on `main` was green for v0.210.0 (run 41459255561) and v0.211.0 (run 41472688628).
 - status: ON
-- target: all cards (Standard block A first, then Eternal Saga 17 down; roadmap item L)
-- last Lane K release: v0.213.0 (complete 2547)
+- target (owner order S-0528, 2026-11-12): every scope card complete except blocked (library cards first printed on or after 2022-05-28, waves by product release date; `python3 tools/release_order.py --line`), then dated leftovers, then the older cards
+- last Lane K release: v0.232.0 (complete 3,139; v0.232.1 had no card change)
 - data release: v0.204.1 (complete 1696; 1,785 partial playable cards added without effects, owner order 2026-11-01; not a Lane K cycle)
-- next release: v0.220.0 (complete 3025)
-- cycle: 0/100 new complete cards since v0.219.0
+- next release: at +100 complete cards since v0.232.1 (complete 3,239), never waiting for 200
+- cycle: the count `bash tools/session_start.sh` prints ("K release: N/100")
 - release v0.204.0 verified 2026-11-01: +50 complete cards (1,643 -> 1,693 of 8,709); CI success (run 41263316751, 13m35s), Release workflow success (run 41264264079) and the GitHub Release v0.204.0 exists (https://github.com/odinguard009/aeterna-experiment/releases/tag/v0.204.0). The release Regression (run 41263536368) failed on one legacy check: `Goradon draws 2 for a Wurm` fired ALLY_BLOCKED outside the Attack Step - the BS75-001 clause was tightened to the printed "Your Attack Step + Red Wurm" scope in bundle 37. The scenario now sets `BS.G.step=5; BS.G.active=player` before the effect; fix commit 2a4fe3d on main and wip, and the follow-up Regression (run 41266532805) is green.
 - post-release plan towards the owner's 500-card target: the Magic pool is the biggest lever (172 partial Magic cards; a partial Magic usually keeps a compiled FLASH and misses MAIN, so author Main into `magic.by`), then the remaining single-clause Eternal cards, Mirage/Burst data and the mechanic clusters. Keep the release rhythm at every +50: v0.205.0 at 1,743, then 1,793, ...
 - release v0.203.0 verified 2026-11-01: +50 complete cards (1,593 -> 1,643 of 8,709); CI success (run 41252273110, 9m54s), Release workflow success (run 41252960688) and the GitHub Release v0.203.0 exists (https://github.com/odinguard009/aeterna-experiment/releases/tag/v0.203.0); Regression dispatched with 30 sims (tool said DUE: 11 core engine files changed since 9e2081a).
@@ -97,7 +97,7 @@ Owner order, 2026-10-31: work Lane K for all cards (Standard block A first, then
 
 - **Efficiency rules (owner, 2026-11-04):**
   - Red CI or Regression on `main`: no release until fixed. A red Regression after a Lane K release usually means a legacy `tests/suites/*.py` check still expects the card as partial; update the expectation to the completed card (verify first with `tests/unit/lib/node_board.mjs`, no browser needed).
-  - Queue order: the Grandwalker order above stays strict; inside one Grandwalker family, take the mechanic that unlocks the most cards first (`python3 tools/residual_tags.py --block A`), reuse an existing effect before writing a new one.
+  - Queue order (2026-11-12): the release-date order of `docs/ai/lane-k-rules.md` (one product wave at a time, `tools/k_sweep.py --scope s0528`); inside a wave, short cards and text twins first, then the mechanic `k_sweep.py demand` ranks highest; reuse an existing effect before writing a new one.
   - Light tests only in a session: `npm run -s loop` plus a new `tests/unit/k_cards_<n>.test.mjs` (at most 25 tests, `sharedBoard()`); the full set and the legacy Python suites run in CI.
   - Shared files: only the Lane K release edits `CHANGELOG.md`, `CLAUDE.md` and `docs/progress.html`; U/I work adds its notes to an `## Unreleased` section that the next Lane K release folds into its entry.
   - Big audits (images, text, counts) run once per release or per new set, not per bundle.
