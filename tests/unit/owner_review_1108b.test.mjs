@@ -23,6 +23,17 @@ test('RB-01 the card status line shows the symbols the card has now, effect symb
 });
 
 
+// 2026-11-12 owner bug: a "this turn" extra symbol (SYMBOL_PLUS_TURN, e.g. Magma Call) was counted for attacks but not shown in the card status line / field mark
+test('RB-01b the card status line and field mark include an extra symbol given for this turn', async () => {
+  const { ctx, page, errors } = await open();
+  const r = await page.evaluate(() => { BS.testSetup(); const G = BS.G, P = G.p.player; G.active = P.key; BS.setStep(4);
+    const id = Object.keys(BS.CARDS).find(k => BS.CARDS[k].type === 'Spirit' && !BS.CARDS[k].token && BS.CARDS[k].symbols === 1 && !(BS.CARDS[k].effects || []).length);
+    const s = BS.mkInst(id); s.cores = 1; P.spirits = [s]; const before = statusMarks(P, s).map(x => x.k);
+    s.symTurn = { turn: G.turnNo, cols: ['red'] }; return { before, after: statusMarks(P, s).map(x => x.k), txt: BS.liveStatusHTML(s) }; });
+  assert.ok(!r.before.includes('sym')); assert.ok(r.after.includes('sym')); assert.match(r.txt, /2 symbols \(\+1 from effects\)/);
+  assert.deepEqual(errors, []); await ctx.close();
+});
+
 test('RB-02 order sheet: rows tap to numbers 1, 2, 3; optional rows have Yes / No; Resolve returns order, yes and skip', async () => {
   const { ctx, page, errors } = await open();
   const r = await page.evaluate(async () => {

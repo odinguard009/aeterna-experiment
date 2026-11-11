@@ -42,7 +42,7 @@ function statusMarks(p, f) {
     const k = lvIndex(f), base = k >= 0 && card.levels[k] && card.levels[k].bp != null ? card.levels[k].bp : null, d = base == null ? 0 : bpOf(f) - base;
     if (d) add(d > 0 ? 'bpup' : 'bpdn', '', `BP ${d > 0 ? '+' : '−'}${Math.abs(d)} (now ${bpOf(f)})`, (d > 0 ? '+' : '−') + kBP(Math.abs(d)));
   }
-  const ex = extraSymbolsOf(p, f).length; if (ex) add('sym', markSvg(MARK_D.sym), `+${ex} symbol${ex === 1 ? '' : 's'} from effects`, '+' + ex);
+  const ex = extraSymbolsOf(p, f).length + symTurnCols(f).length; if (ex) add('sym', markSvg(MARK_D.sym), `+${ex} symbol${ex === 1 ? '' : 's'} from effects`, '+' + ex);
   if (f.brave && CARDS[f.brave.id]) add('brave', markSvg(SWORD_D), `Brave: ${CARDS[f.brave.id].name} is combined with it`);
   return out;
 }

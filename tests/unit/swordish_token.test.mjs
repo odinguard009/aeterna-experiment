@@ -151,3 +151,25 @@ test('T06 dependent cards retain fxComplete: false and are not prematurely marke
     assert.equal(dep.hasResidual, true, `${dep.id} must have residual clauses`);
   }
 });
+
+// Owner bug 2026-11-12: a Swordish sent out in the Main Step showed 0 symbols (sendToken fires no "When Summoned"; the old START_MAIN /
+// SUMMONED SYMBOL_PLUS_TURN never ran and the card detail / field marks read only static extra symbols). Now a STATIC EXTRA_SYMBOL (Your Turn).
+test('T07 Swordish has its extra Green symbol on your turn right after being sent out, and none on the opposing turn', async () => {
+  const r = await ev(`
+    G.active = P.key; const t = BS.sendToken(P, SW);
+    const mine = [BS.extraSymbolsOf(P, t).length, BS.attackSymbols(t), (BS.symbolsOn(P).green || 0)];
+    G.active = O.key;
+    const theirs = [BS.extraSymbolsOf(P, t).length, (BS.symbolsOn(P).green || 0)];
+    return { mine, theirs };
+  `);
+  assert.deepEqual(r, { mine: [1, 1, 1], theirs: [0, 0] });
+});
+
+test('T08 Beat Mirage (BS58-063, same printed paragraph) has its extra Green symbol on your turn only', async () => {
+  const r = await ev(`
+    const nx = BS.mkInst('BS58-063'); nx.cores = 0; P.nexus = [nx];
+    G.active = P.key; const mine = BS.extraSymbolsOf(P, nx).length; G.active = O.key; const theirs = BS.extraSymbolsOf(P, nx).length;
+    return [mine, theirs, BS.CARDS['BS58-063'].partial];
+  `);
+  assert.deepEqual(r, [1, 0, true]);
+});
