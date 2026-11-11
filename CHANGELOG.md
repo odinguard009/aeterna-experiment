@@ -4,6 +4,14 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.229.0
+- Lane: U/I (owner task 2026-11-11: check alternative art on all cards; it did not show in the Library / Deck Builder and could not be the main picture in a game)
+- **Alternative art as the main picture:** Settings > Game > "Alternative art" (Original art / Prefer alternative art). With Prefer, every card that has a wiki-gallery alternative picture shows it in the Library, Deck Builder, card page and in matches (own images still win). On a card page, picking the original art (or toggling the active alternative off) stores a keep-original marker (`-` in `bse.artv.v1`) so that card skips the setting; a same-art reprint pick also wins over the automatic choice. Export / import of art picks carries the marker.
+- Library: "Alt art" chip filters to cards with alternative art (5,494 cards). Library and Deck Builder tiles get an "ALT n" badge (accent colour while the alternative picture is the one showing).
+- `tools/audit_alt_art.py` (+ `--check`) validates `data/index/art-variants.json` against the library and writes `docs/reports/alt-art-audit.md` (coverage per saga, shared files, 264 same-name sibling gaps kept as candidates for a later fetch). Unit tests `alt_art_prefer.test.mjs`.
+- Regression test hardening for slow runners (longer waits in seed_replay and card_image_strips, instant speed in magic_flow). Not verified in CI yet; the cpu-bench crash (exit 134) in CI is still unexplained.
+- Not verified here: the Fandom picture requests are blocked in the build sandbox (403), so actual image loading of variants was not tested; URL building and selection logic are tested.
+
 ## v0.228.0
 - Lane: U/I (owner task 2026-11-11: gap plan from the Battle Spirits CrossOver comparison, phases 1-5 where the code allows)
 - **CrossOver gap plan: chips for effects on players, Key Card banner, log explanations, Rules Quiz, guided first match, Tag Battle, Gauntlet, achievements, turn timer**

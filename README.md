@@ -17,7 +17,7 @@ A fan-made, single-file web simulator for a trading card game. You play against 
 Card images are not included; you can import your own in the game (Library).
 
 ## Status
-Current build: **v0.228.0** (15,548 of 15,550 cards playable, 2,936 complete). Download `aeterna-v0.228.0.html` from the [latest release](https://github.com/odinguard009/aeterna-experiment/releases/latest) and open it in Chrome or Edge; release notes are in [CHANGELOG.md](CHANGELOG.md).
+Current build: **v0.229.0** (15,548 of 15,550 cards playable, 2,936 complete). Download `aeterna-v0.229.0.html` from the [latest release](https://github.com/odinguard009/aeterna-experiment/releases/latest) and open it in Chrome or Edge; release notes are in [CHANGELOG.md](CHANGELOG.md).
 
 Next: card sessions that add the mechanics unlocking the most cards, alternating with the move to a TypeScript workspace (server and online play later). Open items: [`docs/ai/roadmap-open.md`](docs/ai/roadmap-open.md); progress page: [`docs/progress.html`](docs/progress.html); mind map: [`docs/roadmap.html`](docs/roadmap.html).
 
@@ -28,6 +28,7 @@ Full notes: [CHANGELOG.md](CHANGELOG.md) (older: [CHANGELOG-archive.md](CHANGELO
 
 | Version | Date | Headline |
 |---|---|---|
+| v0.229.0 | 2026-11-11 | Alternative art everywhere: Settings option to use alt art as the main picture (Library, Deck Builder, matches), "Alt art" Library filter, ALT badges, keep-original marker per card, alt-art audit tool + report, Regression test hardening |
 | v0.228.0 | 2026-11-11 | Battle Spirits CrossOver gap plan: player effect chips, Key Card banner, log "why", Rules Quiz, guided first match, Tag Battle, Gauntlet, achievements, turn timer |
 | v0.227.2 | 2026-11-10 | Probe: adaptive rounds + boost, weekly CI workflow, DISCARD_ANY_CORES crash fix |
 | v0.227.1 | 2026-11-10 | Effect probe (new tool), 4 engine crash fixes found by it, CPU loss analysis |

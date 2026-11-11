@@ -916,6 +916,10 @@
         },
         {
           "s": "done",
+          "t": "Alternative art (v0.229.0): Settings option for alt art as main picture, Library filter + ALT badges, keep-original marker, audit tool"
+        },
+        {
+          "s": "done",
           "t": "CrossOver gap plan (v0.228.0): player effect chips, Key Card banner, log why, Rules Quiz, guided first match, Tag Battle, Gauntlet, achievements, turn timer; open: online Password Room / Random / Rank, per-card Rule button"
         }
       ]

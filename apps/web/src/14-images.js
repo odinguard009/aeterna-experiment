@@ -86,7 +86,7 @@ async function clearImages() { Object.keys(IMG).forEach(id => { URL.revokeObject
 const IMG_BAD = new Set(), IMG_OK = new Set();   // v0.216 UI: mirror URLs that 404 (no art for that card) and ones that loaded; a bad one falls back to the text face everywhere, also on hand / field cards drawn with a CSS background
 const ART_REV = 2;      // 2 = v0.205.3 (10thX files, Rebirth back faces)
 function cardImgSrc(id) {
-  const vf = !IMG[id] && artVOf(id);      // Stage 3: a picked alternative picture (wiki gallery) shows everywhere unless the player has an own image for the card
+  const vf = !IMG[id] && artVEff(id);      // Stage 3: a picked alternative picture (wiki gallery) shows everywhere unless the player has an own image for the card
   if (vf) return variantUrl(vf);
   const k = artOf(id);           // v0.132.0 U14g2: the picture picked for this card
   if (IMG[k]) return IMG[k];
@@ -121,13 +121,13 @@ function renderLibrary() {
 const LIBV = { list: [], from: -1, to: -1, cols: 0, rowH: 0, raf: 0, timer: 0, key: '' };
 const LIB_GAP = 16, LIB_BUF = 2;
 const libSetOf = id => String(id).replace(/-.*$/, '');
-const LIBF = { colors: new Set(), costs: new Set(), types: new Set(), groups: new Set(), bps: new Set(), cores: new Set(), fams: new Set(), icons: new Set(), rars: new Set(), collabs: new Set(), cmode: false, ffall: false, fq: '', family: '', complete: true, partly: false, fmt: '', dd: '', sort: 'set', sortDir: 'asc', size: 'm', tab: 'cards', min: false };   // mockup toolbar state (v0.137.0)
+const LIBF = { colors: new Set(), costs: new Set(), types: new Set(), groups: new Set(), bps: new Set(), cores: new Set(), fams: new Set(), icons: new Set(), rars: new Set(), collabs: new Set(), cmode: false, ffall: false, fq: '', family: '', complete: true, partly: false, alt: false, fmt: '', dd: '', sort: 'set', sortDir: 'asc', size: 'm', tab: 'cards', min: false };   // mockup toolbar state (v0.137.0)
 const LIB_SIZES = [['s', 'S', 8], ['m', 'M', 6], ['l', 'L', 4]];
 function libActive() { return LIBF.colors.size + LIBF.costs.size + LIBF.types.size + LIBF.groups.size + LIBF.bps.size + LIBF.cores.size + LIBF.fams.size + LIBF.icons.size + LIBF.rars.size + LIBF.collabs.size + (LIBF.family ? 1 : 0) + (LIBF.fmt ? 1 : 0) + ((($('lib-set') || {}).value) ? 1 : 0) + (($('lib-search') || {}).value ? 1 : 0); }
 function libFilter() {
   const q = (($('lib-search') || {}).value || '').trim().toLowerCase(), fam = LIBF.family.trim().toLowerCase();
   const set = (($('lib-set') || {}).value) || '';
-  const key = [CARDS_VER, q, set, fam, [...LIBF.colors], [...LIBF.costs], [...LIBF.types], [...LIBF.groups], [...LIBF.bps], [...LIBF.cores], [...LIBF.fams].join('~'), [...LIBF.icons].join(), [...LIBF.rars].join(), [...LIBF.collabs].join(), LIBF.cmode, LIBF.ffall, LIBF.complete, LIBF.partly, LIBF.fmt, LIBF.sort, LIBF.sortDir].join('|');
+  const key = [CARDS_VER, q, set, fam, [...LIBF.colors], [...LIBF.costs], [...LIBF.types], [...LIBF.groups], [...LIBF.bps], [...LIBF.cores], [...LIBF.fams].join('~'), [...LIBF.icons].join(), [...LIBF.rars].join(), [...LIBF.collabs].join(), LIBF.cmode, LIBF.ffall, LIBF.complete, LIBF.partly, LIBF.alt, SETTINGS.altArt, LIBF.fmt, LIBF.sort, LIBF.sortDir].join('|');
   if (key === LIBV.key) return LIBV.list;
   LIBV.key = key;
   let l = dbIndex().filter(e => {
@@ -137,6 +137,7 @@ function libFilter() {
     const c = CARDS[e.id];
     if (LIBF.complete && !q && fxMarked(c) && !LIBF.groups.has('rebirth')) return false;   // a typed search shows partial cards too (2026-11-02: SD33-X01 was hidden behind the default Complete filter); Rebirth cards are partial but must show under the Rebirth chip
     if (LIBF.fmt && legalityOf(e.id, LIBF.fmt)) return false;
+    if (LIBF.alt && !artAltCount(e.id)) return false;      // v0.229.0: only cards that have a wiki-gallery alternative picture
     if (LIBF.partly && !fxMarked(c)) return false;   // v0.158.0: the "! Partly Implemented" chip is a filter (only the cards marked "!")
     return dbFilterOK(c, LIBF.colors, LIBF.costs, LIBF.types, LIBF.cmode) && dbPlusOK(c, LIBF) && [...LIBF.groups].every(g => dbGroupOK(c, g));
   });
@@ -158,6 +159,7 @@ function libBar() {                                   // the mockup toolbar: col
   $('lib-size').innerHTML = LIB_SIZES.map(([v, l]) => `<button data-a="lib-size" data-v="${v}" aria-pressed="${LIBF.size === v}">${l}</button>`).join('');
   if (document.activeElement !== $('lib-family')) $('lib-family').value = LIBF.family;
   $('lib-complete').classList.toggle('on', LIBF.complete); $('lib-complete').setAttribute('aria-pressed', String(LIBF.complete));
+  $('lib-alt').classList.toggle('on', LIBF.alt); $('lib-alt').setAttribute('aria-pressed', String(LIBF.alt));
   $('lib-partly').classList.toggle('on', LIBF.partly); $('lib-partly').setAttribute('aria-pressed', String(LIBF.partly));
   dqa('#lib-lore-pane [data-a="lib-lore-min"]').forEach(b => { const k = b.dataset.v === 'head' ? 'lore-head-min' : 'lore-nav-min', m = $('lib-lore-pane').classList.contains(k); b.setAttribute('aria-pressed', String(m)); b.textContent = (m ? '▼ Show ' : '▲ Hide ') + (b.dataset.v === 'head' ? 'details' : 'list'); });
   const n = libActive(); $('lib-clear').innerHTML = n ? `<button class="chip" data-a="lib-clear">Clear ${n} ✕</button>` : '';
@@ -184,6 +186,7 @@ function libTool(a, v) {
   else if (a === 'lib-min') LIBF.min = !LIBF.min;
   else if (a === 'lib-tab') LIBF.tab = v === 'lore' ? 'lore' : 'cards';
   else if (a === 'lib-complete') { LIBF.complete = !LIBF.complete; if (LIBF.complete) LIBF.partly = false; }
+  else if (a === 'lib-alt') LIBF.alt = !LIBF.alt;
   else if (a === 'lib-partly') { LIBF.partly = !LIBF.partly; if (LIBF.partly) LIBF.complete = false; }
   else if (a === 'lib-lore-min') { const k = v === 'head' ? 'lore-head-min' : 'lore-nav-min'; $('lib-lore-pane').classList.toggle(k); }
   else if (a === 'lib-clear') { ddReset(LIBF); LIBF.family = ''; LIBF.fmt = ''; $('lib-set').value = ''; $('lib-search').value = ''; }
@@ -193,9 +196,11 @@ function libTool(a, v) {
   else if (a === 'lib-lore-fs') LORE_FS = Number(v);
   renderLibrary();
 }
+/* v0.229.0: "ALT" corner badge on a Library / Deck Builder tile whose card has alternative art (accent when the alt picture is the one showing) */
+function altBadgeHTML(id) { const n = artAltCount(id); if (!n) return ''; const on = !!(!IMG[id] && artVEff(id)); return `<span class="alt-badge${on ? ' on' : ''}" title="${n} alternative art${n > 1 ? 's' : ''}${on ? ' - showing' : ''}" aria-hidden="true">ALT${n > 1 ? ' ' + n : ''}</span>`; }
 function libCardHTML(id) {
   const c = CARDS[id];
-  return `<div class="tile" data-a="libcard" data-v="${id}" title="${esc(c.name)} (${id})${fxMarked(c) ? ' - ' + FX_MARK_LBL : ''}: tap to open" tabindex="0">${cardFaceHTML(c, false)}</div>`;
+  return `<div class="tile" data-a="libcard" data-v="${id}" title="${esc(c.name)} (${id})${fxMarked(c) ? ' - ' + FX_MARK_LBL : ''}: tap to open" tabindex="0">${cardFaceHTML(c, false)}${altBadgeHTML(id)}</div>`;
 }
 function libWindow(force) {
   const el = $('lib-grid'); if (!el) return;
@@ -283,6 +288,7 @@ document.addEventListener('change', async e => {
   else if (t.id === 'set-handsort') { if (t.value === 'off') delete SETTINGS.handSort; else SETTINGS.handSort = t.value; saveSettings(); }
   else if (t.id === 'set-paypick') { SETTINGS.payMode = t.value === 'auto' ? 'auto' : 'manual'; saveSettings(); if (typeof G !== 'undefined' && G && !G.over && !G.sim && G.payMode) { G.payMode = SETTINGS.payMode; if (G.rec) G.rec.lossy = true; } }   // mid-match change: live, the replay of this match is marked lossy
   else if (t.id === 'set-effpop') { if (t.value === 'off') SETTINGS.effPop = 'off'; else delete SETTINGS.effPop; saveSettings(); }
+  else if (t.id === 'set-altart') { if (t.value === 'on') SETTINGS.altArt = true; else delete SETTINGS.altArt; saveSettings(); LIBV.key = ''; refreshViews(); }
   else if (t.id === 'set-timer') { const n = Number(t.value); if (n > 0) SETTINGS.turnTimer = n; else delete SETTINGS.turnTimer; saveSettings(); timerTick(true); }
   else if (t.id === 'set-anim') { if (['full', 'reduced', 'off'].includes(t.value)) SETTINGS.anim = t.value; else delete SETTINGS.anim; saveSettings(); }
   else if (t.id === 'set-ts') { if (TEXT_SIZES.includes(t.value) && t.value !== 'normal') SETTINGS.textSize = t.value; else delete SETTINGS.textSize; saveSettings(); applyTextSize(); }

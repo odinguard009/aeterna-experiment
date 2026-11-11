@@ -801,3 +801,7 @@ html.layout-mobile #view-playmat .st-marks{right:auto;left:-5px;align-items:flex
 /* v0.228.0 turn timer chip (14f-timer.js): top-right under the header, never over the hand */
 #tmr-chip{position:fixed;right:10px;top:calc(env(safe-area-inset-top,0px) + 44px);z-index:44;min-width:48px;text-align:center;padding:4px 8px;border-radius:4px;transform:skewX(-8deg);background:#0b0f16ee;border:1px solid #ffffff40;color:#fff;font:800 12px/1 var(--ae-num,Orbitron,sans-serif);pointer-events:none}
 #tmr-chip.low{color:#ff8a8f;border-color:#ff5a64aa}
+/* v0.229.0 alt-art badge (Library / Deck Builder tiles) */
+.mk .tile{position:relative}
+.mk .tile .alt-badge{position:absolute;left:4px;bottom:4px;z-index:2;padding:1px 5px;border-radius:6px;background:#000b;color:#e8e8f0;font:700 10px/1.4 sans-serif;letter-spacing:.04em;pointer-events:none;box-shadow:0 0 0 1px #fff3}
+.mk .tile .alt-badge.on{background:var(--acc,#7c5cff);color:#fff}

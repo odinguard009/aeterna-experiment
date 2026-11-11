@@ -10,7 +10,7 @@ with sync_playwright() as p:
     b=p.chromium.launch()
     for (w,h) in [(390,844),(1280,800)]:
         T=f'{w}: '
-        pg=b.new_page(viewport={'width':w,'height':h}); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)[:200])); pg.goto(F)
+        pg=b.new_page(viewport={'width':w,'height':h}); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)[:200])); pg.goto(F); pg.evaluate("BS.SETTINGS.speed='instant'")
         _o=pg.evaluate
         def ev(js,*a):
             js=js.replace("BS.render(); window.PR","BS.render(); bal(); window.PR").replace("window.PR=BS.cpuTurn","bal(); window.PR=BS.cpuTurn")
@@ -145,7 +145,7 @@ with sync_playwright() as p:
         chk(T+'no page errors',errs==[],errs)
         pg.close()
     # import tests
-    pg=b.new_page(viewport={'width':1280,'height':800}); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)[:200])); pg.goto(F)
+    pg=b.new_page(viewport={'width':1280,'height':800}); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)[:200])); pg.goto(F); pg.evaluate("BS.SETTINGS.speed='instant'")
     r=pg.evaluate("""(()=>{const out={};
       out.ok=BS.importCards(JSON.stringify([{id:'IM-M1',name:'Imp Magic',type:'Magic',color:'red',cost:3,reduction:{red:1},text:'[Main][Flash] x',magic:{timing:['MAIN','FLASH'],effect:'DESTROY_BP_LE',value:5000},block:'A'}]));
       out.bad1=BS.importCards(JSON.stringify([{id:'IM-M2',name:'Bad',type:'Magic',color:'red',cost:3,magic:{effect:'NUKE'}}]));

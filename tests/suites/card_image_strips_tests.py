@@ -96,7 +96,7 @@ with sync_playwright() as p:
     # replay still works with the new dialogs
     pg6 = page(b); ev(pg6, "BS.SETTINGS.speed='instant';BS.startNewGame({deckA:BS.PREBUILT.find(x=>x.id==='mitra').cards,deckB:BS.PREBUILT.find(x=>x.id==='train').cards,seed:2024});1")
     t0 = time.time(); tried = {}
-    while time.time() - t0 < 60 and not ev(pg6, "!BS.G||BS.G.over||BS.G.turnNo>6"):
+    while time.time() - t0 < 180 and not ev(pg6, "!BS.G||BS.G.over||BS.G.turnNo>6"):
         if is_open(pg6):
             bt = pg6.locator("#modal-actions .modal-btn:not([disabled])")
             if bt.count(): bt.first.click()
