@@ -73,3 +73,29 @@ function zoneGlow(key, zone) {
   } catch (e) { return false; }
   return false;
 }
+/* v0.228.0 (CrossOver gap plan, D1/D2): effects that act on a PLAYER, not on one card. Display only: it reads the same engine fields the rules read.
+   Each chip says what holds, for how long and (when the card can be found) where it comes from; tapping a chip opens the Active Effects sheet. */
+function playerFx(key) {
+  const out = [], p = G && G.p[key]; if (!p) return out;
+  const o = G.p[other(key)], add = (k, t, tip) => out.push({ k, t, tip });
+  if (p.lifeCapAll === G.turnNo) add('lifecap', 'Life −1 max', 'During this turn, your Life can only be reduced by one per attack of an opposing unblocked Spirit.');
+  if (fieldList(o).some(s => s.lifeCapTurn && s.lifeCapTurn.turn === G.turnNo)) add('lifecap', 'Life cap vs 1 Spirit', 'This turn, one opposing Spirit can reduce your Life by one at most.');
+  const nm = p.noMagicB;
+  if (nm && nm.no === G.battleNo && G.attacker) add('nomagic', nm.all ? "No Magic" : `No ${nm.color} Magic`, nm.all ? "You can't use Magic cards this battle." : `You can't use ${nm.color} Magic cards this battle.`);
+  if (p.noAccelB != null && p.noAccelB === G.battleNo && G.attacker) add('noaccel', 'No Accel', "You can't use Accel this battle.");
+  if (p.noLoseThru != null && p.noLoseThru >= G.turnNo) add('nolose', 'Cannot lose', 'You do not lose by Life or deck loss until the end of the turn it names.');
+  if (p.noBlock && p.noBlock.turn === G.turnNo) add('noblock', 'Blockers locked', 'Your Spirits of the named level and up cannot block this turn.');
+  if (p.cantAbFree === G.turnNo) add('abfree', 'Locks unstoppable', "This turn, your Can't Attack / Can't Block effects can't be prevented.");
+  if (fieldList(p).some(f => fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'LIFE_CAP_SYM2'))) add('lifecap', 'Life cap (static)', 'A card on your Field limits Life loss from attacks with two or more symbols to one.');
+  return out;
+}
+function playerFxHTML() {
+  if (!G || G.over) return '';
+  const side = (key, cls) => {
+    const c = playerFx(key); if (!c.length) return '';
+    const shown = c.slice(0, 3), more = c.length - shown.length;
+    return `<span class="pfx-side ${cls}"><b class="pfx-who">${key === 'player' ? 'You' : 'CPU'}</b>${shown.map(x => `<button class="pfx-chip pfx-${x.k}" data-a="field-fx" title="${esc(x.tip)}" aria-label="${esc(x.tip)}">${esc(x.t)}</button>`).join('')}${more > 0 ? `<button class="pfx-chip pfx-more" data-a="field-fx" aria-label="${more} more effects">+${more}</button>` : ''}</span>`;
+  };
+  const h = side('opponent', 'cpu') + side('player', 'you');
+  return h ? `<div class="pfx-row" role="status" aria-label="Effects on players">${h}</div>` : '';
+}

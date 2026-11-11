@@ -32,6 +32,8 @@ function deckOfMatchHTML(p) {
 }
 function showGameOver() {
   if (!G) return;
+  if (typeof tagOver === 'function') { const t = tagOver(); if (t) return t; }
+  if (typeof gauntletOver === 'function') { const t = gauntletOver(); if (t) return t; }      // a game of a Tag Battle: score and next game
   const W = !!G.watch, won = G.winner === 'player', draw = !G.winner;
   const hk = HISTORY.length - 1;
   return modal({

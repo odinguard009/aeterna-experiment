@@ -102,7 +102,8 @@ const FONT_URL = /url\(data:font\/woff2;base64,[A-Za-z0-9+/=]+\)/g, SIDES_RE = /
 // Lane K, BSC48-XX01 (Advent2 costIn/orNexus, RETURN_OPP_SUN): raised 1660 -> 1680 KB on purpose (page was 1 KB over).
 // 2026-11-08 owner review batch (Learn animation library, card option buttons, silhouette icon set, layout rules): raised B01 1700 -> 1760, B02 450 -> 465, B04 250 -> 265 KB on purpose.
 // 2026-11-08 owner review (b) (effect order sheet, effect / Legacy confirm, card option tags, status markers, result screen, animations): raised B01 1760 -> 1810, B02 465 -> 480, B04 265 -> 280 KB on purpose; 2026-11-09 the embedded card back: B01 -> 1850, B02 -> 505 KB.
-test('B01 index.html without the card pack stays under 1900 KB', () => assert.ok(Buffer.byteLength(noFont(code)) < 1900e3, Buffer.byteLength(noFont(code))));   // 2026-11-09: 1850 -> 1860 KB on purpose (smart CPU 09b + Manual payment dialog, about 14 KB); 2026-11-10: 1860 -> 1870 (why-log, report button, payment prefill)
+// v0.228.0 (CrossOver gap plan): raised B01 1900 -> 2100 KB and B02 520 -> 580 KB on purpose: rules quiz bank, log explanations, tutorial, match formats, gauntlet.
+test('B01 index.html without the card pack stays under 2100 KB', () => assert.ok(Buffer.byteLength(noFont(code)) < 2100e3, Buffer.byteLength(noFont(code))));   // 2026-11-09: 1850 -> 1860 KB on purpose (smart CPU 09b + Manual payment dialog, about 14 KB); 2026-11-10: 1860 -> 1870 (why-log, report button, payment prefill)
 // v0.186.0 (Brave costLe): raised B02 290 -> 292 KB on purpose: the Brave combine condition costLe (parser, braveFits, types) put the page 0.9 KB over the limit.
 // v0.188.0 (R2): raised B02 292 -> 294 KB on purpose: the Family list, BP / core and colour-mode filters (shared by the Deck Builder and the Library) put the page 0.04 KB over the limit.
 // v0.195.0 (Lane K): raised B02 294 -> 296 KB on purpose: viaLegacy and BOUNCE_OPP n/bpLe put the engine 0.01 KB over the limit.
@@ -129,7 +130,7 @@ test('B01 index.html without the card pack stays under 1900 KB', () => assert.ok
 // 2026-11-08 Stage 3: raised B02 445 -> 450 KB on purpose (alternative-art picker code; 388 B over the old limit).
 // 2026-11-10 (lane-k merge): B01 1870 -> 1900 KB, B02 508 -> 520 KB on purpose (lane-k engine code, 500+ cards of effects).
 // 2026-11-10 (task A, Report button): raised B02 505 -> 508 KB on purpose (report package, board picture, Report buttons; 191 B over). Task H tries to bring it back.
-test('B02 index.html without the card pack, gzipped, stays under 520 KB', () => { const n = gzipSync(noFont(code), { level: 9 }).length; assert.ok(n < 520e3, n); });
+test('B02 index.html without the card pack, gzipped, stays under 580 KB', () => { const n = gzipSync(noFont(code), { level: 9 }).length; assert.ok(n < 580e3, n); });
 test('B03 the embedded card pack stays under 3.2 MB (room for all cards; never embed staging data; 2.1e6 -> 3.2e6 on 2026-11-04 after the master import)', () => assert.ok(packLen < 3.2e6, packLen));
 // v0.93.0 (U6): raised 90 -> 96 KB on purpose (roadmap item U allows it with a note): U6-U8 add the My decks page and the
 // deck builder restyle; unused rules were trimmed first in v0.92.0. The next raise needs the same kind of note.
@@ -137,9 +138,10 @@ test('B03 the embedded card pack stays under 3.2 MB (room for all cards; never e
 // v0.205.2: raised B04 232 -> 234 KB on purpose: two-step Flash list, field-effects button, rectangular draw card (~1 KB).
 // 2026-11-02: headroom B01 1320 -> 1340 KB and B02 355 -> 365 KB (Lane K adds ~5 KB per cycle).
 // v0.207.0 (text size): B04 234 -> 240 KB, then 240 -> 250 KB for headroom (2026-11-02; a size-budget miss cost a CI cycle).
-test('B04 the stylesheet stays under 280 KB', () => {
+// v0.228.0 (CrossOver gap plan): raised B04 280 -> 310 KB on purpose: player effect chips, tutorial, quiz, Key Card cut-in, avatars, match screens.
+test('B04 the stylesheet stays under 310 KB', () => {
   const css = (noFont(html).match(/<style[\s\S]*?<\/style>/g) || []).reduce((n, s) => n + s.length, 0);
-  assert.ok(css < 280e3, css);
+  assert.ok(css < 310e3, css);
 });
 test('B05 the page has one app script plus the tiny early theme script, and no external requests', () => {
   assert.equal((html.match(/<script/g) || []).length, 2);   // v0.141.0: the second one only paints the saved theme colour before boot (loading screen)

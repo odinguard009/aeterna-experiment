@@ -31,7 +31,7 @@ function renderLearn() {
   $('learn-bars').innerHTML = LEARN_CHAPS.map((_, i) => `<i style="width:18px;height:6px;background:${d.includes(i) ? 'var(--you)' : 'var(--chip)'}"></i>`).join('') + `<span class="mut" style="font-size:.76em;margin-left:8px">${d.length} / 16 done</span>`;
   const cont = $('learn-cont'); cont.hidden = nx < 0; cont.dataset.v = String(nx); cont.textContent = `▶ Continue · chapter ${nx + 1}`;
   el.innerHTML = LEARN_CHAPS.map((c, i) => `<button class="card tile2" style="min-height:74px" data-a="learn-open" data-v="${i}"><span class="ic" style="${d.includes(i) ? '' : i === nx ? 'background:var(--yes);color:var(--yes-ink)' : 'background:var(--chip);color:var(--text3)'}">${d.includes(i) ? '✓' : i + 1}</span><span><b>${esc(c[0])}</b><span>${d.includes(i) ? 'Done' : i === nx ? 'Next · 2 min' : '2 min'}</span></span></button>`).join('');
-  renderGlossary();
+  renderGlossary(); if (typeof renderQuiz === 'function') renderQuiz();
 }
 async function learnOpen(i) {
   const c = LEARN_CHAPS[i]; if (!c) return;

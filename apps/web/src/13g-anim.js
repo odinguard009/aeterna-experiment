@@ -149,6 +149,16 @@ function aeSlides(prev, now) {
   aeGroup('slide'); const q = aeSlot(320 * f);
   for (const m of mv) { const e = document.querySelector(`[data-a="field"][data-v$=":${m.uid}"]`); if (e && e.animate) e.animate([{ transform: `translate(${Math.round(m.dx)}px,${Math.round(m.dy)}px)` }, { transform: 'translate(0,0)' }], { duration: 320 * f, delay: q, fill: 'backwards', easing: 'cubic-bezier(.3,.1,.2,1)', composite: 'add' }); }
 }
+/** v0.228.0 (CrossOver gap plan, D7): the first time a side's Key Card enters the Field a banner crosses the screen (card art, name, "KEY CARD"), once per match
+    and side, ~1.5 s at Normal (it follows the speed setting; Reduced / Off / Instant show none). Original CSS only; display only, input is never blocked. */
+function keyCut(uid, k) {
+  const f = fieldList(G.p[k]).find(x => x.uid === uid), key = G.p[k].keySpirit; if (!f || !key || f.id !== key) return;
+  G.keyCutDone = G.keyCutDone || {}; if (G.keyCutDone[k]) return; G.keyCutDone[k] = true;
+  const c = CARDS[f.id], vw = innerWidth, vh = innerHeight, h = Math.round(Math.min(vh * .26, 150));
+  aeGroup('key' + uid);
+  aeFx('ae-a-keycut' + (k === 'opponent' ? ' cpu' : ''), { x: 0, y: Math.round(vh * .34), w: vw, h },
+    `<i class="kc-art${imgCls(c.id)}" style="${colorSty(c)}${imgSty(c.id)}"></i><span class="kc-tx"><small>${k === 'opponent' ? 'CPU KEY CARD' : 'KEY CARD'}</small><b>${esc(c.name)}</b></span>`, 1200);
+}
 function animCues() {
   if (SIM || !G) { ANIM = null; return; }
   const mode = animMode(), cards = new Map();
@@ -175,7 +185,7 @@ function animCues() {
   }
   const gone = [...prev.cards.keys()].some(u => !cards.has(u));
   if (full && !gone) aeSlides(prev, now);         // a card arrives: the others make room first, then it appears
-  for (const [uid, c] of cards) if (!prev.cards.has(uid)) { aeGroup('c' + uid); aeFx('ae-a-sum' + (c.k === 'opponent' ? ' cpu' : ''), c.r, '', 500); if (c.k === 'opponent') focusNew(uid); }
+  for (const [uid, c] of cards) if (!prev.cards.has(uid)) { aeGroup('c' + uid); aeFx('ae-a-sum' + (c.k === 'opponent' ? ' cpu' : ''), c.r, '', 500); if (c.k === 'opponent') focusNew(uid); if (full) keyCut(uid, c.k); }
   for (const [uid, o] of prev.cards) if (!cards.has(uid)) {
     aeGroup('d' + uid); aeFx('ae-a-die', o.r, '', 550);
     if (!full || !o.r) continue;                    // v0.124.0 U14d: flash, shards and dust where the card stood

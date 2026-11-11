@@ -149,10 +149,10 @@ modalKind, modalBtns, MAG_D, SWORD_D, IC_D, icoSVG, IC_RE, iconize, paintModal, 
 ## apps/web/src/11-human.js (331 lines, ~8.4k tokens) — HUMAN ACTIONS: the dialogs of the human seat. Board actions are intent records (v0.84.0, F3 = M3 rest):
 humanCan, legalityHTML, FX_KW_START, FX_LINE_STOP, TPL_NAMES, descText, glossText, FX_TERM_RE, familyRowHTML, FX_JUNK, FX_HEAD, fxLevelRuns, effectLines, FX_CORE_RE, fxCoreIcon, fxMark, fxTerms, fxMark0, slashBreak, effectTextHTML, cardDetailHTML, residualHTML, ART_HEX, ART_CACHE, artMix, cardArtSVG, cardFacePlaceholder, cardFaceHTML, cardStripHTML, mullCardHTML, openZoom, handButtons, HAND_INTENTS, runHandAction, humanCast, humanAttack, onNext, REB_SIDES, rebirthSideOf, showCardDetail, openHandModal, openFieldModal
 
-## apps/web/src/12-zones.js (136 lines, ~3.1k tokens) — ZONES, LOG, RULES COVERAGE
+## apps/web/src/12-zones.js (138 lines, ~3.1k tokens) — ZONES, LOG, RULES COVERAGE
 openZoneModal, fieldFxRows, fxCondText, openFieldFx, openLogModal, showRules
 
-## apps/web/src/13-render.js (427 lines, ~10.7k tokens) — RENDERING
+## apps/web/src/13-render.js (429 lines, ~10.7k tokens) — RENDERING
 fitHand, nameHTML, isPC, applyLayout, _rz, colorVar, cardColors, isMulti, colorSty, symSlices, symCount, isUltimate, cardCls, rebMark, symBadgeHTML, HAND_TYPE_RANK, sortedHand, handCardHTML, gemsHTML, coreTagHTML, fieldCardHTML, rowHTML, burstAreaHTML, soulAreaHTML, PILL_FULL, fieldAreaHTML, zoneBox, pv, zoneChip, trashBox, pileHTML, lifePlate, resPlate, STEP_WARN, stepTargets, stepWarn, stepClick, SLEEVE_TINTS, SLEEVE_MUL, sleeveMul, CORE_LOOKS, SOUL_GLOW, deckLook, coreVars, SLEEVE_IMG, CARD_BACK_URL, loadCardBack, sleeveSrc, cssUrl, sleeveImgCss, applyLook, hintText, SHOW_SIDE, sideHidden, renderBoard, fitGems, render, CUE, fxCueReset, aeRibbon, aeStrip, fxCues, LOG_OPEN, updateLogDrawer, toggleFullscreen, toggleLog, magBtnHTML, liveStatusHTML, HIST_KEY, HISTORY, recordMatch, histHTML, lifeTxt, switchView, renderSettings, renderLobby
 
 ## apps/web/src/13a-deckbuilder.js (548 lines, ~13.6k tokens) — DECK BUILDER (v0.53.0 redesign; list performance from v0.52.1)
@@ -161,7 +161,7 @@ DB_COLORS, DB_TYPES, DB_COSTS, DB_GROUP_ALL, DB_TYPE_GROUPS, DB_GROUPS, RAINBOW,
 ## apps/web/src/13b-nav.js (119 lines, ~3.4k tokens) — APP NAVIGATION + HOME (v0.65.0, UI/UX overhaul U2; docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html)
 NAV_HIDDEN, MK_OFF, MK_TITLES, navSync, navTools, themePop, navTheme, navSound, navHistory, fmtTitle, MK_TILES, TILE_SVG, TILE_IC, renderHome, cardOfDay, MK_COL, mkMix, mkArt, mkFace, renderHomeMore
 
-## apps/web/src/13c-play.js (45 lines, ~1.2k tokens) — PLAY SETUP PAGE (v0.67.0, UI/UX overhaul U3; docs/DESIGN.md section 0 "Play = deck chip + mode cards + setup chips")
+## apps/web/src/13c-play.js (46 lines, ~1.4k tokens) — PLAY SETUP PAGE (v0.67.0, UI/UX overhaul U3; docs/DESIGN.md section 0 "Play = deck chip + mode cards + setup chips")
 PLAY_SPEEDS, PLAY_STYLES, PLAY_LEVELS, PLAY_FIRST, playChips, PLAY_MODE, playGo, renderPlay, playSet
 
 ## apps/web/src/13d-pages.js (73 lines, ~1.3k tokens) — SETTINGS, HOW TO PLAY, LIBRARY PAGES (v0.68.0, UI/UX overhaul U4; docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html "Settings")
@@ -173,8 +173,8 @@ AUDIO, sfx, ACT, ACT_Q, actFlush, webAction, sendIntent, webView, sfxOf, choiceH
 ## apps/web/src/13f-replay.js (61 lines, ~1.4k tokens) — REPLAY VIEWER (v0.86.0, phase F4 part 2 = monorepo step M4 rest; formats: packages/engine/src/15b-replay.js)
 rvName, rvCards, rvField, rvSideHTML, rvFrameHTML, openViewer, replayFromRecord, replayWatch, replaySave, replayOpenFile
 
-## apps/web/src/13g-anim.js (207 lines, ~4.3k tokens) — v0.92.0 U5b LIGHT BATTLE ANIMATIONS (roadmap item U, owner 2026-10-21; docs/DESIGN.md section 0, U5b)
-spdF, animMode, ANIM, rectOf, visEl, AE_END, aeGroup, aeSlot, aeQueueReset, animIdle, aeFx, aeBeam, CF_SEEN, flyGem, coreEnd, CF_PEND, coreFly, cfFlush, coreFlows, drawFly, burstFlip, focusNew, aeSlides, animCues
+## apps/web/src/13g-anim.js (217 lines, ~4.5k tokens) — v0.92.0 U5b LIGHT BATTLE ANIMATIONS (roadmap item U, owner 2026-10-21; docs/DESIGN.md section 0, U5b)
+spdF, animMode, ANIM, rectOf, visEl, AE_END, aeGroup, aeSlot, aeQueueReset, animIdle, aeFx, aeBeam, CF_SEEN, flyGem, coreEnd, CF_PEND, coreFly, cfFlush, coreFlows, drawFly, burstFlip, focusNew, aeSlides, keyCut, animCues
 
 ## apps/web/src/13h-decks.js (194 lines, ~5.4k tokens) — v0.93.0 U6 MY DECKS (docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html "My decks PC / phone")
 DK_MENU, dkCards, dkUsed, dkFree, dkStatus, dkColors, dkKeyNexus, dkCover, dkFront, dkFan, dkStats, dkAgo, dkTile, renderDecks, dkMenu, dkNewSlot, dkAct, RC_ID, openRecipe, RC_TYPES, renderRecipe
@@ -203,7 +203,7 @@ profileStats, renderGlossary
 ## apps/web/src/13p-bugreport.js (53 lines, ~1.2k tokens) — REPORT A BUG (v0.134.0, U14i): a form on every page that opens a pre-filled "new issue" page of the repository. The player sends it
 BUG_REPO, BUG_LABEL, bugURL, bugOpen, bugSend, reportDevice, reportPicture, downloadURL, reportMake
 
-## apps/web/src/13q-progress.js (62 lines, ~2.3k tokens) — PROGRESS (v0.134.0, U15): rank, daily missions, achievements and avatars. Everything is derived from the saved match history on this
+## apps/web/src/13q-progress.js (65 lines, ~2.4k tokens) — PROGRESS (v0.134.0, U15): rank, daily missions, achievements and avatars. Everything is derived from the saved match history on this
 RANKS, AVATARS, AVATAR_KEY, AVATAR, dayNo, MISSIONS, ACHIEVEMENTS, rankOf, dailyMissions, setAvatar, avatarDialog, historyDialog, renderProfilePage
 
 ## apps/web/src/13r-learn.js (48 lines, ~1.4k tokens) — LEARN (v0.137.0, mockup parity): 16 short chapters with saved progress, a Continue button and a searchable glossary.
@@ -218,20 +218,41 @@ LS_STEPS, LS_RUN, lsCard, lsStageHTML, lsKit, LEARN_ANIM, learnAnimPlay, learnAn
 ## apps/web/src/13u-fxorder.js (89 lines, ~1.9k tokens) — EFFECT ORDER SHEET AND EFFECT CONFIRM (owner review 2026-11-08, Aegis-style)
 fxParagraph, fxPanelHTML, FXO, webOrder, confirmFxHTML
 
-## apps/web/src/13v-marks.js (75 lines, ~1.5k tokens) — STATUS MARKERS, BRAVE STACK AND "CAN ACT" GLOW (owner review 2026-11-08 (b), items 4, 5, 10)
-MARK_D, markSvg, flagSource, kBP, statusMarks, marksHTML, marksText, braveUnderHTML, actCls, canActGlow, zoneGlow
+## apps/web/src/13v-marks.js (101 lines, ~2.2k tokens) — STATUS MARKERS, BRAVE STACK AND "CAN ACT" GLOW (owner review 2026-11-08 (b), items 4, 5, 10)
+MARK_D, markSvg, flagSource, kBP, statusMarks, marksHTML, marksText, braveUnderHTML, actCls, canActGlow, zoneGlow, playerFx, playerFxHTML
 
 ## apps/web/src/13w-reveal.js (44 lines, ~0.9k tokens) — REVEAL VIEW (owner review 2026-11-08 (b), item 6; Aegis-style)
 REVEAL, REVEAL_MS, revealClose, revealView, revealTick, revealHold
 
-## apps/web/src/13x-result.js (59 lines, ~1.3k tokens) — RESULT SCREEN (owner review 2026-11-08 (b), item 7; Aegis layout, Aeterna style)
+## apps/web/src/13x-result.js (61 lines, ~1.3k tokens) — RESULT SCREEN (owner review 2026-11-08 (b), item 7; Aegis layout, Aeterna style)
 sideIds, deckTileHTML, resultHTML, deckOfMatchHTML, showGameOver, resultBtn
 
 ## apps/web/src/13y-alive.js (63 lines, ~1.2k tokens) — LIVELIER BATTLE (owner review 2026-11-08 (b), item 12; mood reference: Battle Spirits CrossOver gameplay footage)
 ALIVE_ANIMS, aliveRun, fieldEl, aliveBurst, animAlive, aliveIdle
 
-## apps/web/src/14-images.js (337 lines, ~7.1k tokens) — CARD IMAGES
+## apps/web/src/13z-why.js (42 lines, ~1.3k tokens) — v0.228.0 (CrossOver gap plan, D3/D6): "why did that happen?" for the game log.
+LOG_WHY, whyFor, logRowsHTML, whyToggle
+
+## apps/web/src/14-images.js (338 lines, ~7.2k tokens) — CARD IMAGES
 IMG, IDB, normKey, idbOpen, idbTx, setImg, loadImages, shrinkImage, stripExt, findCardByFile, fileCandidates, cardsByKey, ambiguousMsg, findCardByKey, importImages, clearImages, IMG_BAD, ART_REV, cardImgSrc, imgCls, imgSty, refreshViews, libMsg, renderLibrary, LIBV, LIB_GAP, libSetOf, LIBF, LIB_SIZES, libActive, libFilter, libBar, libMenu, libTool, libCardHTML, libWindow, renderLibraryGrid, libScroll, libSearchInput, deckToText, textToDeck, downloadText, readFileText, libAction
+
+## apps/web/src/14a-quiz.js (99 lines, ~4.1k tokens) — v0.228.0 (CrossOver gap plan, D4): RULES QUIZ on the Learn page. 63 multiple-choice questions in three levels, written in our own words from
+QUIZ_BANK, QUIZ_KEY, quizBest, quizSave, quizRound, quizPlay, renderQuiz
+
+## apps/web/src/14b-tutorial.js (48 lines, ~1.2k tokens) — v0.228.0 (CrossOver gap plan, D5): GUIDED FIRST MATCH. A real match against the Easy CPU with a fixed seed, the Standard starter deck and you
+TUT_KEY, TUT, tutP, TUT_STEPS, tutDone, tutStart, tutRebase, tutSkip, tutExit, tutTick
+
+## apps/web/src/14c-match.js (70 lines, ~1.5k tokens) — v0.228.0 (CrossOver gap plan, D9): TAG BATTLE, a best-of-3 match with two decks per side against the CPU (Play page > Tag Battle).
+TAG_SEL, TAG, tagCheck, tagToggle, tagStart, tagNext, tagOver
+
+## apps/web/src/14d-stats.js (22 lines, ~0.5k tokens) — v0.228.0 (CrossOver gap plan, D11): LIFETIME COUNTERS for achievements that the 100-match history cannot hold: total wins and matches, wins per
+STATS_KEY, statsLoad, statsSave, deckColorOf, statsBump, statsFlag
+
+## apps/web/src/14e-gauntlet.js (48 lines, ~1.1k tokens) — v0.228.0 (CrossOver gap plan, D10): GAUNTLET. Eight named CPU opponents in a fixed order, each with a fixed ready-made deck, a play style and a
+GAUNTLET_KEY, GAUNTLET, GAUNT, gauntletLoad, gauntletSave, gauntletDecks, gauntletStart, gauntletOver, gauntletHTML
+
+## apps/web/src/14f-timer.js (20 lines, ~0.5k tokens) — v0.228.0 (CrossOver gap plan, D12): TURN TIMER (Settings > Turn timer: Off / 60 / 120 / 180 s). It counts down your own turn in a small chip in the
+TMR, timerOn, timerTick
 
 ## packages/engine/src/15-match.js (76 lines, ~1.9k tokens) — MATCH START / END
 closeMatch, startNewGame, matchSummary
@@ -239,5 +260,5 @@ closeMatch, startNewGame, matchSummary
 ## packages/engine/src/15b-replay.js (116 lines, ~2.7k tokens) — REPLAY RECORDS (v0.85.0, phase F4 = monorepo step M4 part 1; docs/ai/monorepo-plan.md "Design" 2)
 newPortRecord, portRecord, boardSnapshot, reportPackage, runPortRecord, viewerReplayOf
 
-## apps/web/src/16-events.js (333 lines, ~7.4k tokens) — EVENTS (delegation)
+## apps/web/src/16-events.js (340 lines, ~7.6k tokens) — EVENTS (delegation)
 hScrollable, HDRAG, GAME_ACTS, gameAct, replayOf, lastReplay, runReplay, loadScenario, testSetup, defBuiltin, toggleFullscreen

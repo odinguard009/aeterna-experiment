@@ -2878,6 +2878,29 @@ html:not(.layout-pc) #view-lobby #home-tiles .tile2>.ic{width:calc(34px*var(--t,
 html:not(.layout-pc) #view-lobby #home-tiles .tile2{padding-left:20px;gap:9px}
 .fx-list .fxrow.off{opacity:.55}.fx-list .fxrow.off .fxtag{border-style:dashed}
 html.layout-mobile #view-playmat .st-marks{right:auto;left:-5px;align-items:flex-start}
+.pfx-row{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center;padding:3px 6px 0}
+.pfx-side{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px}
+.pfx-who{font:800 10px/1 var(--ae-num,Orbitron,sans-serif);letter-spacing:.06em;opacity:.7}
+.pfx-chip{min-height:28px;padding:0 9px;border-radius:4px;transform:skewX(-8deg);border:1px solid #ffffff40;background:#0b0f16ee;color:#7fe3ff;font:700 11px/1 var(--ae-text,Saira,sans-serif);cursor:pointer}
+.pfx-cpu .pfx-chip{color:#ff8a8f;border-color:#ff5a6466}.pfx-chip.pfx-more{color:inherit}
+@media (min-width:900px){.pfx-chip{min-height:22px;font-size:11px}}
+.ae-a-keycut{position:fixed;pointer-events:none;display:flex;align-items:center;gap:14px;padding:0 6vw;background:linear-gradient(100deg,#0b0f16f2 0%,#1b2740ee 55%,#0b0f1600 100%);border-block:2px solid #ffd56b;animation:kc-in 1200ms cubic-bezier(.2,.8,.2,1) both;z-index:60}
+.ae-a-keycut.cpu{background:linear-gradient(260deg,#0b0f16f2 0%,#401b22ee 55%,#0b0f1600 100%);border-color:#ff8a8f;flex-direction:row-reverse;text-align:right}
+.ae-a-keycut .kc-art{width:min(30vw,128px);aspect-ratio:3/4;border-radius:6px;background-size:cover;background-position:center;box-shadow:0 0 18px #ffd56b88;transform:skewX(-6deg);flex:none}
+.ae-a-keycut .kc-tx{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ae-a-keycut small{font:800 12px/1 var(--ae-num,Orbitron,sans-serif);letter-spacing:.2em;color:#ffd56b}
+.ae-a-keycut b{font:800 clamp(16px,4.6vw,26px)/1.1 var(--ae-display,Oxanium,sans-serif);color:#fff;overflow:hidden;text-overflow:ellipsis}
+@keyframes kc-in{0%{transform:translateX(-100%);opacity:0}18%{transform:translateX(0);opacity:1}82%{transform:translateX(0);opacity:1}100%{transform:translateX(8%);opacity:0}}
+.ae-a-keycut.cpu{animation-name:kc-in-r}@keyframes kc-in-r{0%{transform:translateX(100%);opacity:0}18%{transform:translateX(0);opacity:1}82%{transform:translateX(0);opacity:1}100%{transform:translateX(-8%);opacity:0}}
+.log-list .why{cursor:pointer;position:relative;padding-right:22px}
+.log-list .why>i{position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:50%;border:1px solid #7fe3ff88;color:#7fe3ff;font:800 10px/14px var(--ae-num,Orbitron,sans-serif);text-align:center;font-style:normal}
+.log-list .why>p{margin:3px 0 4px;padding:6px 8px;border-left:3px solid #7fe3ff;background:#7fe3ff14;font-size:1.05em;line-height:1.4;white-space:normal}
+#tut-bar{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 44px);width:min(94vw,520px);z-index:45;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:8px 12px;border-radius:6px;background:#0b0f16f4;border:1px solid #ffd56b99;box-shadow:0 4px 18px #0008;color:#fff}
+#tut-bar small{grid-column:1/-1;font:800 10px/1 var(--ae-num,Orbitron,sans-serif);letter-spacing:.14em;color:#ffd56b}
+#tut-bar p{margin:0;font:600 13px/1.35 var(--ae-text,Saira,sans-serif)}
+#tut-bar span{display:flex;gap:6px}#tut-bar .btn{min-height:34px;padding:0 10px}
+#tmr-chip{position:fixed;right:10px;top:calc(env(safe-area-inset-top,0px) + 44px);z-index:44;min-width:48px;text-align:center;padding:4px 8px;border-radius:4px;transform:skewX(-8deg);background:#0b0f16ee;border:1px solid #ffffff40;color:#fff;font:800 12px/1 var(--ae-num,Orbitron,sans-serif);pointer-events:none}
+#tmr-chip.low{color:#ff8a8f;border-color:#ff5a64aa}
 </style>
 </head>
 <body>
@@ -2970,7 +2993,7 @@ html.layout-mobile #view-playmat .st-marks{right:auto;left:-5px;align-items:flex
       <div class="col" id="set-menu" role="group" aria-label="Settings sections" style="gap:4px;position:sticky;top:0;align-self:start"><button class="opt on" data-a="set-sec" data-v="appearance" style="padding:10px 12px" aria-current="true"><b>Appearance</b></button><button class="opt" data-a="set-sec" data-v="game" style="padding:10px 12px"><b>Game</b></button><button class="opt" data-a="set-sec" data-v="sound" style="padding:10px 12px"><b>Animation And Sound</b></button><button class="opt" data-a="set-sec" data-v="access" style="padding:10px 12px"><b>Accessibility</b></button><button class="opt" data-a="set-sec" data-v="data" style="padding:10px 12px"><b>Cards And Saved Data</b></button><button class="opt" data-a="set-sec" data-v="history" style="padding:10px 12px"><b>Match history</b></button></div>
       <div class="card set-body" style="padding:6px 20px 14px">
         <section class="set-card" id="set-s-appearance" aria-label="Appearance"><div class="setrow"><div class="grow"><b id="set-l-mode">Mode</b><span class="sub" style="font-size:.84em">Dark or light board and menus.</span></div><div class="ctl"><span class="seg" id="set-mode" role="group" aria-labelledby="set-l-mode" style="border-color:var(--line2)"><button data-a="theme-mode" data-v="dark" aria-pressed="true">Dark</button><button data-a="theme-mode" data-v="light" aria-pressed="false">Light</button></span></div></div><div class="setrow"><div class="grow"><b id="set-l-color">Your colour</b><span class="sub" style="font-size:.84em">Marks your side: turn banner, zone tags, Life, card glow, buttons. Teal by default, or one of the eight card symbol colours.</span></div><div class="ctl"><div class="sws" id="set-color" role="group" aria-labelledby="set-l-color"></div></div></div><div class="setrow"><div class="grow"><b>Playmat image</b><span class="sub" style="font-size:.84em">Your own picture behind the battle board. It fills the board; edges are trimmed when the shape differs, the centre stays.</span></div><div class="ctl"><label class="btn sm ae-upl"><span>Upload</span><input id="set-mat" type="file" accept="image/*" aria-label="Upload playmat image" hidden></label><button class="btn sm" data-a="set-mat-clear" id="set-mat-clear">Remove</button></div></div><div class="setrow"><div class="grow"><b>CPU colour</b><span class="sub" style="font-size:.84em">Crimson; blue when your colour is red, so the two sides never match.</span></div><div class="ctl"><span class="set-val" id="set-cpucol">Crimson</span></div></div></section>
-        <section class="set-card" id="set-s-game" aria-label="Game" hidden><div class="setrow"><div class="grow"><b>Speed</b><span class="sub" style="font-size:.84em">Animation and CPU pause length.</span></div><div class="ctl"><select id="set-speed" class="in" aria-label="Game speed"><option value="slow">Slow</option><option value="normal">Normal</option><option value="fast">Fast</option><option value="instant">Instant</option></select></div></div><div class="setrow"><div class="grow"><b>Payment</b><span class="sub" style="font-size:.84em">Automatic: the game pays from the Reserve first and asks only when it is short. Manual: you choose the source of every payment and where the cores go (Reserve, field cards, Soul Core). Can be changed during a match.</span></div><div class="ctl"><select id="set-paypick" class="in" aria-label="Payment"><option value="manual">Manual</option><option value="auto">Automatic</option></select></div></div><div class="setrow"><div class="grow"><b>Effect pop-ups</b><span class="sub" style="font-size:.84em">A short info card when a Spirit or card effect runs. It never asks anything and closes after 5 seconds or with its X.</span></div><div class="ctl"><select id="set-effpop" class="in" aria-label="Effect pop-ups"><option value="on">On</option><option value="off">Off</option></select></div></div><div class="setrow"><div class="grow"><b>Hand order</b><span class="sub" style="font-size:.84em">Sorts your hand on screen only (the game order is unchanged). Cost then type puts the cheapest cards first.</span></div><div class="ctl"><select id="set-handsort" class="in" aria-label="Hand order"><option value="off">As drawn</option><option value="cost">By cost</option><option value="type">By type</option><option value="both">Cost, then type</option></select></div></div><div class="setrow"><div class="grow"><b>Style</b><span class="sub" style="font-size:.84em">How the CPU weighs attacks, blocks and plays (balanced is the default).</span></div><div class="ctl"><select id="set-cpu" class="in" aria-label="CPU style"></select></div></div><div class="setrow"><div class="grow"><b>Server URL</b><span class="sub" style="font-size:.84em">Base address of the Aeterna server (http, no trailing slash). Leave empty to use this page's own address when the server serves it; the online room connects to the WebSocket one port up. Online rooms play Standard.</span></div><div class="ctl"><input id="set-online-url" aria-label="Online server URL" class="in" type="url" placeholder="http://localhost:8080" autocomplete="off" spellcheck="false"></div></div></section>
+        <section class="set-card" id="set-s-game" aria-label="Game" hidden><div class="setrow"><div class="grow"><b>Speed</b><span class="sub" style="font-size:.84em">Animation and CPU pause length.</span></div><div class="ctl"><select id="set-speed" class="in" aria-label="Game speed"><option value="slow">Slow</option><option value="normal">Normal</option><option value="fast">Fast</option><option value="instant">Instant</option></select></div></div><div class="setrow"><div class="grow"><b>Payment</b><span class="sub" style="font-size:.84em">Automatic: the game pays from the Reserve first and asks only when it is short. Manual: you choose the source of every payment and where the cores go (Reserve, field cards, Soul Core). Can be changed during a match.</span></div><div class="ctl"><select id="set-paypick" class="in" aria-label="Payment"><option value="manual">Manual</option><option value="auto">Automatic</option></select></div></div><div class="setrow"><div class="grow"><b>Turn timer</b><span class="sub" style="font-size:.84em">A countdown for each of your turns. When it ends, the turn is passed for you (the same moves you would make by pressing Next). It pauses while a question is open.</span></div><div class="ctl"><select id="set-timer" class="in" aria-label="Turn timer"><option value="0">Off</option><option value="60">60 seconds</option><option value="120">120 seconds</option><option value="180">180 seconds</option></select></div></div><div class="setrow"><div class="grow"><b>Effect pop-ups</b><span class="sub" style="font-size:.84em">A short info card when a Spirit or card effect runs. It never asks anything and closes after 5 seconds or with its X.</span></div><div class="ctl"><select id="set-effpop" class="in" aria-label="Effect pop-ups"><option value="on">On</option><option value="off">Off</option></select></div></div><div class="setrow"><div class="grow"><b>Hand order</b><span class="sub" style="font-size:.84em">Sorts your hand on screen only (the game order is unchanged). Cost then type puts the cheapest cards first.</span></div><div class="ctl"><select id="set-handsort" class="in" aria-label="Hand order"><option value="off">As drawn</option><option value="cost">By cost</option><option value="type">By type</option><option value="both">Cost, then type</option></select></div></div><div class="setrow"><div class="grow"><b>Style</b><span class="sub" style="font-size:.84em">How the CPU weighs attacks, blocks and plays (balanced is the default).</span></div><div class="ctl"><select id="set-cpu" class="in" aria-label="CPU style"></select></div></div><div class="setrow"><div class="grow"><b>Server URL</b><span class="sub" style="font-size:.84em">Base address of the Aeterna server (http, no trailing slash). Leave empty to use this page's own address when the server serves it; the online room connects to the WebSocket one port up. Online rooms play Standard.</span></div><div class="ctl"><input id="set-online-url" aria-label="Online server URL" class="in" type="url" placeholder="http://localhost:8080" autocomplete="off" spellcheck="false"></div></div></section>
         <section class="set-card" id="set-s-sound" aria-label="Animation And Sound" hidden><div class="setrow"><div class="grow"><b>Animations</b><span class="sub" style="font-size:.84em">Attack beam, Life shatter and other short battle cues. Reduced keeps only fades. Auto follows the device's reduced-motion setting.</span></div><div class="ctl"><select id="set-anim" class="in" aria-label="Animations"><option value="auto">Auto (device)</option><option value="full">Full</option><option value="reduced">Reduced</option><option value="off">Off</option></select></div></div><div class="setrow"><div class="grow"><b>Sound effects</b><span class="sub" style="font-size:.84em">Short synthesized sounds for attacks, hits, summons and draws (no audio files).</span></div><div class="ctl"><select id="set-sound" class="in" aria-label="Sound"><option value="off">Off</option><option value="on">On</option></select></div></div></section>
         <section class="set-card" id="set-s-access" aria-label="Accessibility" hidden><div class="setrow"><div class="grow"><b>Long-press for card info</b><span class="sub" style="font-size:.84em">Deck builder on a touch screen: hold a card to read it instead of adding it.</span></div><div class="ctl"><select id="set-lp" class="in" aria-label="Long-press for card info"><option value="on">On</option><option value="off">Off</option></select></div></div><div class="setrow"><div class="grow"><b>Text size</b><span class="sub" style="font-size:.84em">Bigger text on the menu screens (Home, Decks, Library, Settings).</span></div><div class="ctl"><select id="set-ts" class="in" aria-label="Text size"><option value="small">Small</option><option value="normal">Medium</option><option value="large">Large</option><option value="larger">Extra large</option></select></div></div><div class="setrow"><div class="grow"><b>Colour-blind markers</b><span class="sub" style="font-size:.84em">Adds a shape to each card colour so colours are never the only signal.</span></div><div class="ctl"><select id="set-cb" class="in" aria-label="Colour-blind markers"><option value="off">Off</option><option value="on">On</option></select></div></div><div class="setrow"><div class="grow"><b>High contrast edges</b><span class="sub" style="font-size:.84em">Thicker card borders and focus rings.</span></div><div class="ctl"><select id="set-hc" class="in" aria-label="High contrast edges"><option value="off">Off</option><option value="on">On</option></select></div></div><div class="setrow"><div class="grow"><b>Keyboard shortcuts</b><span class="sub" style="font-size:.84em">Also opens with the ? key.</span></div><div class="ctl"><button class="btn sm" data-a="shortcuts">Show list</button></div></div></section>
         <section class="set-card" id="set-s-data" aria-label="Cards And Saved Data" hidden><div class="setrow"><div class="grow"><b>Your card images</b><span class="sub" style="font-size:.84em"><span id="set-imgs">Pictures you add in the Library. They stay on this device.</span></span></div><div class="ctl"><button class="btn sm" data-a="go-lib">Open Library</button></div></div><div class="setrow"><div class="grow"><b>Download all card pictures</b><span class="sub" style="font-size:.84em" id="set-dl-st" role="status">Saves every card's picture on this device so the art also works offline. Needs the picture server and some storage space (several hundred MB); you can stop and continue later.</span><progress id="set-dl-bar" value="0" max="1" hidden style="width:100%;height:8px;margin-top:6px"></progress></div><div class="ctl"><button class="btn sm" id="set-dl" data-a="set-dlimgs">Download</button></div></div><div class="setrow"><div class="grow"><b>Reset settings</b><span class="sub" style="font-size:.84em">Decks, imported cards, images and settings stay in this browser only. Reset puts speed, sound, CPU deck and CPU style back to the defaults.</span></div><div class="ctl"><button class="btn sm dng" data-a="set-reset">Reset</button></div></div></section>
@@ -2987,6 +3010,10 @@ html.layout-mobile #view-playmat .st-marks{right:auto;left:-5px;align-items:flex
   <div class="pg scroll">
     <div class="card hdcard" style="background:linear-gradient(90deg,var(--you-soft),transparent)"><div class="grow"><span class="eyebrow">New and not sure how to play?</span><h2 class="hd">Learn the game in 16 short chapters</h2><span class="sub">From the opening coin toss to your first win. About 25 minutes.</span><div class="row" id="learn-bars" style="gap:3px;margin-top:8px"></div></div><button class="btn yes lg" id="learn-cont" data-a="learn-open" data-v="0">&#9654; Continue &middot; chapter 1</button></div>
     <div class="dgrid" id="learn-tiles" style="grid-template-columns:repeat(4,1fr)"></div>
+    <div class="sec">Guided first match</div>
+    <div class="card flat" style="padding:10px 14px"><span class="sub">A short real match against the Easy CPU with a coach that tells you the next move: summon, end turn, level up, attack. About three minutes.</span><div class="row" style="margin-top:8px"><button class="btn yes lg" data-a="tut-start">&#9654; Start guided match</button></div></div>
+    <div class="sec">Rules quiz</div>
+    <div class="card flat" style="padding:10px 14px"><span class="sub">Ten questions per round, with the reason after every answer.</span><div class="row" id="quiz-tiles" style="gap:8px;margin-top:8px;flex-wrap:wrap"></div></div>
     <div class="sec">Controls</div>
     <div class="card flat" style="padding:10px 14px"><span class="sub">Tap a card to open its actions; tap a zone (Trash, Soul State, Burst) to look inside it. Long-press a card to zoom it. On a PC hover a card to read it. Keyboard: <b>Space</b> or <b>Enter</b> = Next step, <b>L</b> = game log, <b>Esc</b> = close.</span></div>
     <div class="sec">Glossary</div>
@@ -3032,6 +3059,7 @@ html.layout-mobile #view-playmat .st-marks{right:auto;left:-5px;align-items:flex
         <span class="sub" style="font-size:.78em;font-weight:800;letter-spacing:.14em">GAME SPEED</span><div class="row" id="pl-speed" role="group" aria-label="Game speed" style="gap:6px;flex-wrap:wrap"></div>
         <div class="setrow" style="border:0;padding:4px 0"><div class="grow"><b>Learning hints</b><span class="sub" style="font-size:.8em">Shows what you can do now.</span></div><button class="sw2" id="pl-hints" data-a="play-hints" aria-label="Learning hints"></button></div></div></div>
     <div class="card readybox"><div class="sumgrid" id="pl-sum"></div><button class="btn yes lg startb pl-start" data-a="start">&#9654; Start Match</button></div>
+    <div class="card flat" id="pl-gauntlet" style="padding:10px 14px" hidden></div>
   </div>
 </div>
 
@@ -3489,7 +3517,7 @@ function bindHost(h) {
    type: 'Spirit' | 'Nexus' | 'Magic'      symbol: card color     symbols: number of symbols
    reduction: {color: n}         levels: [{cores, bp}]  (Nexus levels have no bp)
    --------------------------------------------------------------------- */
-const VERSION = '0.227.2';
+const VERSION = '0.228.0';
 const CARDS = {};
 function defCard(o) {
   CARDS[o.id] = Object.assign({ type: 'Spirit', reduction: {}, symbols: 1, families: [], keywords: [], implemented: true, desc: 'Vanilla test card (no effect).', block: 'A' }, o);
@@ -13880,12 +13908,14 @@ function openFieldFx() {
   const rows = fieldFxRows();
   const lab = { continuous: 'Always on', on: 'Active now', off: 'Not active now', granted: 'Given by another card', BP: 'This turn' };
   const grp = k => { const rs = rows.filter(r => r.key === k); return rs.length ? `<div class="fxgrp ${k === 'opponent' ? 'cpu' : 'you'}"><h4>${k === 'opponent' ? 'CPU Field' : 'Your Field'}</h4>${rs.map(r => `<div class="fxrow ${r.tag === 'off' ? 'off' : ''}"><div class="fxhd"><b>${esc(r.name)}</b><span class="fxtag">${lab[r.tag] || r.tag}</span></div><div class="fxtx">${esc(r.t)}</div></div>`).join('')}</div>` : ''; };
-  const html = rows.length ? `<div class="fx-list">${grp('player')}${grp('opponent')}</div>` : 'No continuous effect is in force on the Field right now.';
+  const pg = k => { const c = playerFx(k); return c.length ? `<div class="fxgrp ${k === 'opponent' ? 'cpu' : 'you'}"><h4>${k === 'opponent' ? 'CPU (player effects)' : 'You (player effects)'}</h4>${c.map(x => `<div class="fxrow"><span class="fxn">${esc(x.t)}</span> ${esc(x.tip)}</div>`).join('')}</div>` : ''; };
+  const pfx = pg('player') + pg('opponent');
+  const html = rows.length || pfx ? `<div class="fx-list">${pfx}${grp('player')}${grp('opponent')}</div>` : 'No continuous effect is in force on the Field right now.';
   uiInfo('Active Effects', html);
 }
 function openLogModal() {
   if (!G) return;
-  uiInfo('Game Log', `<div class="log-list">${G.history.slice(-200).reverse().map(t => `<div>${esc(t)}</div>`).join('')}</div>`);
+  uiInfo('Game Log', `<div class="log-list">${logRowsHTML(G.history.slice(-200).reverse())}</div>`);
 }
 function showRules() {
   uiInfo('Rules coverage (Eternal Ver.17.1 / Standard Ver.1.1)', `
@@ -14172,6 +14202,7 @@ function renderBoard() {
           <div class="next-btn-wrapper"><button class="inline-next-btn" data-a="next" aria-label="Next step" ${nextOff ? 'disabled' : ''}><span class="ic">${icoSVG('▶')}</span><span class="tx">NEXT</span></button></div>
         </div>
         <div class="control-log-row" data-a="log" title="Tap to see the game log">${esc(G.last)}</div>
+        ${playerFxHTML()}
         ${hintText() ? `<div class="step-hint" role="note">${hintText()}</div>` : ''}
         <div class="step-warn" role="status" aria-live="polite"${STEP_WARN && Date.now() - STEP_WARN.at < 2200 ? '' : ' hidden'}><b>ILLEGAL MOVE</b><span class="sw-t">${STEP_WARN ? esc(STEP_WARN.text) : ''}</span></div>
       </div>
@@ -14211,7 +14242,7 @@ function fitGems() {
     let z = 1; while (z > .45 && (h.scrollWidth > h.clientWidth + 1 || h.scrollHeight > h.clientHeight + 1 || h.offsetWidth > box.clientWidth + 1)) { z -= .1; h.style.zoom = String(z); }
   });
 }
-function render() { renderBoard(); updateLogDrawer(); fxCues(); animCues(); fitGems(); aliveIdle(); const rb = $('rs-reopen'); if (rb && !(G && G.over)) rb.remove(); }
+function render() { renderBoard(); updateLogDrawer(); fxCues(); animCues(); fitGems(); aliveIdle(); if (typeof tutTick === 'function') tutTick(); const rb = $('rs-reopen'); if (rb && !(G && G.over)) rb.remove(); }
 /* ---- v0.91.0 U5: one shared overlay layer #ae-fx (index.template.html) above the board, under every dialog, never hit by a tap.
    Ribbons (turn, Main / Attack step, your Flash Timing) and the match-start banner with the motto run about 1.2 s, one at a time;
    the block strip stays while the block pick is open. Sims (?sim=1) draw nothing; reduced motion keeps them static (CSS). U5b adds the animations. */
@@ -14285,6 +14316,7 @@ const HIST_KEY = 'bse.history.v1';
 let HISTORY = (() => { try { const a = JSON.parse(localStorage.getItem(HIST_KEY)); return Array.isArray(a) ? a.slice(-100) : []; } catch (e) { return []; } })();
 function recordMatch(winnerKey) {
   if (!G || !G.meta || G.meta.done) return; G.meta.done = true;
+  try { statsBump(winnerKey === 'player'); } catch (e) { /* counters are optional */ }
   HISTORY.push({ t: Date.now(), fmt: G.meta.fmt, you: G.meta.you, cpu: G.meta.cpu, won: winnerKey === 'player', turns: G.turnNo, replay: G.rec ? replayOf(G) : undefined, port: portRecord() || undefined });
   if (HISTORY.length > 100) HISTORY.shift();
   for (let i = 0; i < HISTORY.length - 3; i++) { delete HISTORY[i].replay; delete HISTORY[i].port; }   // only the last 3 matches keep their replays (storage size)
@@ -14317,7 +14349,7 @@ function switchView(id) {
   if (id === 'view-card') renderCardPage();
   if (id === 'view-recipe') renderRecipe();
 }
-function renderSettings() { $('set-hist').innerHTML = histHTML(); $('set-cpu').innerHTML = CPU_PROFILE_NAMES.map(n => `<option value="${n}">${cap(n)}</option>`).join(''); $('set-cpu').value = cpuProfileName(null); $('set-speed').value = SETTINGS.speed; $('set-sound').value = SETTINGS.sound ? 'on' : 'off'; $('set-anim').value = SETTINGS.anim || 'auto'; $('set-paypick').value = SETTINGS.payMode || PAY_DEFAULT; $('set-effpop').value = SETTINGS.effPop === 'off' ? 'off' : 'on'; $('set-handsort').value = SETTINGS.handSort || 'off'; $('set-lp').value = SETTINGS.longpress === 'off' ? 'off' : 'on'; $('set-cb').value = SETTINGS.cbShapes ? 'on' : 'off'; $('set-hc').value = SETTINGS.hiContrast ? 'on' : 'off'; $('set-ts').value = SETTINGS.textSize || 'normal';
+function renderSettings() { $('set-hist').innerHTML = histHTML(); $('set-cpu').innerHTML = CPU_PROFILE_NAMES.map(n => `<option value="${n}">${cap(n)}</option>`).join(''); $('set-cpu').value = cpuProfileName(null); $('set-speed').value = SETTINGS.speed; $('set-sound').value = SETTINGS.sound ? 'on' : 'off'; $('set-anim').value = SETTINGS.anim || 'auto'; $('set-timer').value = String(SETTINGS.turnTimer || 0); $('set-paypick').value = SETTINGS.payMode || PAY_DEFAULT; $('set-effpop').value = SETTINGS.effPop === 'off' ? 'off' : 'on'; $('set-handsort').value = SETTINGS.handSort || 'off'; $('set-lp').value = SETTINGS.longpress === 'off' ? 'off' : 'on'; $('set-cb').value = SETTINGS.cbShapes ? 'on' : 'off'; $('set-hc').value = SETTINGS.hiContrast ? 'on' : 'off'; $('set-ts').value = SETTINGS.textSize || 'normal';
   renderSetPage(); $('set-back').hidden = !G || !!G.over; }   // v0.122.0 U14b: Options from a running match shows BACK TO MATCH; v0.68.0 U4: colour grid, Dark/Light, playmat and CPU colour rows (13d-pages.js)
 function renderLobby() {
   renderHome();
@@ -15007,21 +15039,22 @@ function playChips(id, list, cur, act) {
   el.innerHTML = list.map(([v, l]) => `<button class="chip${v === cur ? ' on' : ''}" data-a="${act}" data-v="${v}" aria-pressed="${v === cur}">${esc(l)}</button>`).join('');
 }
 let PLAY_MODE = 'cpu';                                  // what Start does: 'cpu' (match), 'watch' (CPU vs CPU) or 'online' (online lobby)
-function playGo() { if (PLAY_MODE === 'watch') startNewGame({ watch: true }); else if (PLAY_MODE === 'online') { switchView('view-online'); renderOnlineLobby(); } else startNewGame(); }
+function playGo() { if (PLAY_MODE === 'watch') startNewGame({ watch: true }); else if (PLAY_MODE === 'online') { switchView('view-online'); renderOnlineLobby(); } else if (PLAY_MODE === 'tag') tagStart(); else if (PLAY_MODE === 'gauntlet') gauntletStart(); else startNewGame(); }
 function renderPlay() {
   if (typeof document === 'undefined' || !$('pl-style')) return;
-  playChips('pl-mode', [['cpu', 'vs CPU'], ['watch', 'Watch CPU vs CPU'], ['online', 'Online vs Bot']], PLAY_MODE, 'play-mode');
+  playChips('pl-mode', [['cpu', 'vs CPU'], ['watch', 'Watch CPU vs CPU'], ['tag', 'Tag Battle (best of 3)'], ['gauntlet', 'Gauntlet'], ['online', 'Online vs Bot']], PLAY_MODE, 'play-mode');
   const sl = SLOTS[ACTIVE_SLOT], prof = SETTINGS.cpuRandom ? 'random' : cpuProfileName(null), lvl = SETTINGS.cpuLevel || 'normal', first = SETTINGS.firstTurn || 'coin';
   $('pl-stats').innerHTML = `<span><b>${HISTORY.length}</b> matches played</span>`;
   const sty = PLAY_STYLES.find(x => x[0] === prof) || PLAY_STYLES[0];
-  $('pl-sum').innerHTML = [['Deck', sl ? sl.name : 'Deck'], ['Opponent', PLAY_MODE === 'watch' ? 'CPU vs CPU' : PLAY_MODE === 'online' ? 'Server bot' : sty[1] + ' CPU · ' + cap(lvl)], ['Format', fmtTitle()], ['First Turn', (PLAY_FIRST.find(x => x[0] === first) || PLAY_FIRST[0])[1]], ['Speed', cap(SETTINGS.speed)]].map(([k, v]) => `<div class="sbox"><span>${k}</span><b>${esc(v)}</b></div>`).join('');
+  $('pl-sum').innerHTML = [['Deck', PLAY_MODE === 'tag' ? (TAG_SEL.length ? TAG_SEL.map(i => SLOTS[i].name).join(' + ') : 'Pick two decks') : sl ? sl.name : 'Deck'], ['Opponent', PLAY_MODE === 'watch' ? 'CPU vs CPU' : PLAY_MODE === 'online' ? 'Server bot' : PLAY_MODE === 'tag' ? 'Tag Battle · first to 2' : PLAY_MODE === 'gauntlet' ? GAUNTLET[Math.min(gauntletLoad().next, GAUNTLET.length - 1)].n : sty[1] + ' CPU · ' + cap(lvl)], ['Format', fmtTitle()], ['First Turn', (PLAY_FIRST.find(x => x[0] === first) || PLAY_FIRST[0])[1]], ['Speed', cap(SETTINGS.speed)]].map(([k, v]) => `<div class="sbox"><span>${k}</span><b>${esc(v)}</b></div>`).join('');
   $('play-decks').innerHTML = SLOTS.map((x, i) => { const t = deckTotal(x.cards), ok = t && validateDeck(x.cards, FORMAT).ok, top = dkCover(x.cards, x.key || null, x.cover)[0];      // the same cover as the My decks tile (chosen cover, Key Card, key Nexus, most played)
-    return `<button class="dbox${i === ACTIVE_SLOT ? ' on' : ''}" data-a="play-slot" data-v="${i}" aria-pressed="${i === ACTIVE_SLOT}">${top ? cardFaceHTML(CARDS[top], false) : '<div class="cf"></div>'}<b>${esc(x.name)}</b><small>${t}/40 · ${t ? (ok ? 'legal' : 'not ready') : 'empty'}</small></button>`; }).join('');
+    return `<button class="dbox${(PLAY_MODE === 'tag' ? TAG_SEL.includes(i) : i === ACTIVE_SLOT) ? ' on' : ''}" data-a="play-slot" data-v="${i}" aria-pressed="${PLAY_MODE === 'tag' ? TAG_SEL.includes(i) : i === ACTIVE_SLOT}">${top ? cardFaceHTML(CARDS[top], false) : '<div class="cf"></div>'}<b>${esc(x.name)}</b><small>${t}/40 · ${t ? (ok ? 'legal' : 'not ready') : 'empty'}</small></button>`; }).join('');
   $('pl-style').innerHTML = PLAY_STYLES.map(([v, l, d]) => `<button class="opt${v === prof ? ' on' : ''}" data-a="play-style" data-v="${v}" aria-pressed="${v === prof}"><span><b>${l}</b><span>${d}</span></span></button>`).join('');
   $('pl-level').innerHTML = PLAY_LEVELS.map(([v, l]) => `<button data-a="play-level" data-v="${v}" aria-pressed="${v === lvl}" style="flex:1">${l}</button>`).join('');
   playChips('pl-fmt', [['standard', 'Standard'], ['eternal', 'Eternal']], FORMAT, 'play-fmt');
   playChips('pl-first', PLAY_FIRST, first, 'play-first');
   playChips('pl-speed', PLAY_SPEEDS, SETTINGS.speed, 'play-speed');
+  const gb = $('pl-gauntlet'); if (gb) { gb.hidden = PLAY_MODE !== 'gauntlet'; if (PLAY_MODE === 'gauntlet') gb.innerHTML = '<div class="sec" style="margin:0 0 6px">Gauntlet</div>' + gauntletHTML(); }
   $('pl-hints').setAttribute('aria-pressed', String(SETTINGS.hints !== false));
   const ok = validateDeck(PLAYER_DECK).ok;
   document.querySelectorAll('#view-play .pl-start').forEach(b => b.classList.toggle('blocked', !ok));   // still clickable: start explains why
@@ -15034,7 +15067,7 @@ function playSet(kind, v) {
   else if (kind === 'first' && PLAY_FIRST.some(x => x[0] === v)) { SETTINGS.firstTurn = v; saveSettings(); }
   else if (kind === 'fmt') setFormat(v);
   else if (kind === 'hints') { SETTINGS.hints = SETTINGS.hints === false; saveSettings(); }
-  else if (kind === 'slot') { switchSlot(Number(v)); renderLobby(); return; }
+  else if (kind === 'slot') { if (PLAY_MODE === 'tag') tagToggle(Number(v)); else switchSlot(Number(v)); renderLobby(); return; }
   else if (kind === 'speed' && SPEEDS[v]) { SETTINGS.speed = v; saveSettings(); }
   renderPlay();
 }
@@ -15405,6 +15438,16 @@ function aeSlides(prev, now) {
   aeGroup('slide'); const q = aeSlot(320 * f);
   for (const m of mv) { const e = document.querySelector(`[data-a="field"][data-v$=":${m.uid}"]`); if (e && e.animate) e.animate([{ transform: `translate(${Math.round(m.dx)}px,${Math.round(m.dy)}px)` }, { transform: 'translate(0,0)' }], { duration: 320 * f, delay: q, fill: 'backwards', easing: 'cubic-bezier(.3,.1,.2,1)', composite: 'add' }); }
 }
+/** v0.228.0 (CrossOver gap plan, D7): the first time a side's Key Card enters the Field a banner crosses the screen (card art, name, "KEY CARD"), once per match
+    and side, ~1.5 s at Normal (it follows the speed setting; Reduced / Off / Instant show none). Original CSS only; display only, input is never blocked. */
+function keyCut(uid, k) {
+  const f = fieldList(G.p[k]).find(x => x.uid === uid), key = G.p[k].keySpirit; if (!f || !key || f.id !== key) return;
+  G.keyCutDone = G.keyCutDone || {}; if (G.keyCutDone[k]) return; G.keyCutDone[k] = true;
+  const c = CARDS[f.id], vw = innerWidth, vh = innerHeight, h = Math.round(Math.min(vh * .26, 150));
+  aeGroup('key' + uid);
+  aeFx('ae-a-keycut' + (k === 'opponent' ? ' cpu' : ''), { x: 0, y: Math.round(vh * .34), w: vw, h },
+    `<i class="kc-art${imgCls(c.id)}" style="${colorSty(c)}${imgSty(c.id)}"></i><span class="kc-tx"><small>${k === 'opponent' ? 'CPU KEY CARD' : 'KEY CARD'}</small><b>${esc(c.name)}</b></span>`, 1200);
+}
 function animCues() {
   if (SIM || !G) { ANIM = null; return; }
   const mode = animMode(), cards = new Map();
@@ -15431,7 +15474,7 @@ function animCues() {
   }
   const gone = [...prev.cards.keys()].some(u => !cards.has(u));
   if (full && !gone) aeSlides(prev, now);         // a card arrives: the others make room first, then it appears
-  for (const [uid, c] of cards) if (!prev.cards.has(uid)) { aeGroup('c' + uid); aeFx('ae-a-sum' + (c.k === 'opponent' ? ' cpu' : ''), c.r, '', 500); if (c.k === 'opponent') focusNew(uid); }
+  for (const [uid, c] of cards) if (!prev.cards.has(uid)) { aeGroup('c' + uid); aeFx('ae-a-sum' + (c.k === 'opponent' ? ' cpu' : ''), c.r, '', 500); if (c.k === 'opponent') focusNew(uid); if (full) keyCut(uid, c.k); }
   for (const [uid, o] of prev.cards) if (!cards.has(uid)) {
     aeGroup('d' + uid); aeFx('ae-a-die', o.r, '', 550);
     if (!full || !o.r) continue;                    // v0.124.0 U14d: flash, shards and dust where the card stood
@@ -16464,7 +16507,7 @@ function profileStats(h = HISTORY) {
   for (const x of h) { const k = String(x.fmt || '?'); (byFmt[k] = byFmt[k] || [0, 0])[x.won ? 0 : 1]++; }
   let best = 0, run = 0; for (const x of h) { run = x.won ? run + 1 : 0; best = Math.max(best, run); }
   let streak = 0; for (let i = n - 1; i >= 0 && h[i].won; i--) streak++;
-  return { n, won, lost: n - won, rate: n ? Math.round(won * 100 / n) : 0, streak, best, turns: n ? Math.round(h.reduce((a, x) => a + (x.turns || 0), 0) / n) : 0, byFmt };
+  return { n, won, lost: n - won, rate: n ? Math.round(won * 100 / n) : 0, streak, best, turns: n ? Math.round(h.reduce((a, x) => a + (x.turns || 0), 0) / n) : 0, byFmt, fast: h.filter(x => x.won && x.turns <= 6).length, life: typeof statsLoad === 'function' ? statsLoad() : { won: 0, n: 0, col: {}, tag: 0, flags: {} } };
 }
 function renderGlossary() {
   const el = $('howto-gloss'); if (!el) return;
@@ -16545,6 +16588,9 @@ const MISSIONS = [
 const ACHIEVEMENTS = [
   { n: 'First win', f: s => s.won >= 1 }, { n: '10 wins', f: s => s.won >= 10 }, { n: '50 wins', f: s => s.won >= 50 }, { n: '25 matches', f: s => s.n >= 25 },
   { n: '3 wins in a row', f: s => s.best >= 3 }, { n: '5 wins in a row', f: s => s.best >= 5 }, { n: 'Played both formats', f: s => !!(s.byFmt.eternal && s.byFmt.standard) },
+  { n: '100 wins', f: s => Math.max(s.won, s.life.won) >= 100 }, { n: '200 wins', f: s => Math.max(s.won, s.life.won) >= 200 }, { n: 'Won in 6 turns', f: s => s.fast >= 1 },
+  { n: '10 wins with one colour', f: s => Object.values(s.life.col).some(n => n >= 10) }, { n: 'Won with all six colours', f: s => STAT_COLORS.every(c => s.life.col[c] >= 1) },
+  { n: 'Tag Battle won', f: s => s.life.tag >= 1 }, { n: 'Guided match done', f: s => !!s.life.flags.guided }, { n: 'Perfect quiz round', f: s => !!s.life.flags.quiz },
 ];
 function rankOf(wins) {
   let i = 0; RANKS.forEach((r, k) => { if (wins >= r.w) i = k; });
@@ -16618,7 +16664,7 @@ function renderLearn() {
   $('learn-bars').innerHTML = LEARN_CHAPS.map((_, i) => `<i style="width:18px;height:6px;background:${d.includes(i) ? 'var(--you)' : 'var(--chip)'}"></i>`).join('') + `<span class="mut" style="font-size:.76em;margin-left:8px">${d.length} / 16 done</span>`;
   const cont = $('learn-cont'); cont.hidden = nx < 0; cont.dataset.v = String(nx); cont.textContent = `▶ Continue · chapter ${nx + 1}`;
   el.innerHTML = LEARN_CHAPS.map((c, i) => `<button class="card tile2" style="min-height:74px" data-a="learn-open" data-v="${i}"><span class="ic" style="${d.includes(i) ? '' : i === nx ? 'background:var(--yes);color:var(--yes-ink)' : 'background:var(--chip);color:var(--text3)'}">${d.includes(i) ? '✓' : i + 1}</span><span><b>${esc(c[0])}</b><span>${d.includes(i) ? 'Done' : i === nx ? 'Next · 2 min' : '2 min'}</span></span></button>`).join('');
-  renderGlossary();
+  renderGlossary(); if (typeof renderQuiz === 'function') renderQuiz();
 }
 async function learnOpen(i) {
   const c = LEARN_CHAPS[i]; if (!c) return;
@@ -17009,6 +17055,32 @@ function zoneGlow(key, zone) {
   } catch (e) { return false; }
   return false;
 }
+/* v0.228.0 (CrossOver gap plan, D1/D2): effects that act on a PLAYER, not on one card. Display only: it reads the same engine fields the rules read.
+   Each chip says what holds, for how long and (when the card can be found) where it comes from; tapping a chip opens the Active Effects sheet. */
+function playerFx(key) {
+  const out = [], p = G && G.p[key]; if (!p) return out;
+  const o = G.p[other(key)], add = (k, t, tip) => out.push({ k, t, tip });
+  if (p.lifeCapAll === G.turnNo) add('lifecap', 'Life −1 max', 'During this turn, your Life can only be reduced by one per attack of an opposing unblocked Spirit.');
+  if (fieldList(o).some(s => s.lifeCapTurn && s.lifeCapTurn.turn === G.turnNo)) add('lifecap', 'Life cap vs 1 Spirit', 'This turn, one opposing Spirit can reduce your Life by one at most.');
+  const nm = p.noMagicB;
+  if (nm && nm.no === G.battleNo && G.attacker) add('nomagic', nm.all ? "No Magic" : `No ${nm.color} Magic`, nm.all ? "You can't use Magic cards this battle." : `You can't use ${nm.color} Magic cards this battle.`);
+  if (p.noAccelB != null && p.noAccelB === G.battleNo && G.attacker) add('noaccel', 'No Accel', "You can't use Accel this battle.");
+  if (p.noLoseThru != null && p.noLoseThru >= G.turnNo) add('nolose', 'Cannot lose', 'You do not lose by Life or deck loss until the end of the turn it names.');
+  if (p.noBlock && p.noBlock.turn === G.turnNo) add('noblock', 'Blockers locked', 'Your Spirits of the named level and up cannot block this turn.');
+  if (p.cantAbFree === G.turnNo) add('abfree', 'Locks unstoppable', "This turn, your Can't Attack / Can't Block effects can't be prevented.");
+  if (fieldList(p).some(f => fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'LIFE_CAP_SYM2'))) add('lifecap', 'Life cap (static)', 'A card on your Field limits Life loss from attacks with two or more symbols to one.');
+  return out;
+}
+function playerFxHTML() {
+  if (!G || G.over) return '';
+  const side = (key, cls) => {
+    const c = playerFx(key); if (!c.length) return '';
+    const shown = c.slice(0, 3), more = c.length - shown.length;
+    return `<span class="pfx-side ${cls}"><b class="pfx-who">${key === 'player' ? 'You' : 'CPU'}</b>${shown.map(x => `<button class="pfx-chip pfx-${x.k}" data-a="field-fx" title="${esc(x.tip)}" aria-label="${esc(x.tip)}">${esc(x.t)}</button>`).join('')}${more > 0 ? `<button class="pfx-chip pfx-more" data-a="field-fx" aria-label="${more} more effects">+${more}</button>` : ''}</span>`;
+  };
+  const h = side('opponent', 'cpu') + side('player', 'you');
+  return h ? `<div class="pfx-row" role="status" aria-label="Effects on players">${h}</div>` : '';
+}
 /* ---------------------------------------------------------------------
    REVEAL VIEW (owner review 2026-11-08 (b), item 6; Aegis-style)
    An effect that reveals cards (engine view record 'reveal' {side, ids, src}) first shows them face up in a row in the middle of the
@@ -17087,6 +17159,8 @@ function deckOfMatchHTML(p) {
 }
 function showGameOver() {
   if (!G) return;
+  if (typeof tagOver === 'function') { const t = tagOver(); if (t) return t; }
+  if (typeof gauntletOver === 'function') { const t = gauntletOver(); if (t) return t; }      // a game of a Tag Battle: score and next game
   const W = !!G.watch, won = G.winner === 'player', draw = !G.winner;
   const hk = HISTORY.length - 1;
   return modal({
@@ -17175,6 +17249,48 @@ document.addEventListener('pointerdown', () => {
   ALIVE_ANIMS.clear();
   const L = $('ae-fx'); if (L) L.querySelectorAll('.ae-a-burst,.ae-a-sum,.ae-a-lv,.ae-a-bp,.ae-a-flash,.ae-a-card-shard,.ae-a-shard').forEach(x => x.remove());
 }, true);
+/* ---------------------------------------------------------------------
+   v0.228.0 (CrossOver gap plan, D3/D6): "why did that happen?" for the game log.
+   Each log line that matches a known pattern gets a "?" mark; tapping the line opens a short explanation in our own words. The table is
+   display only (it never changes the match) and is matched against the English log lines the engine writes. Lines that match no pattern
+   stay plain. The same table feeds the rule button in the card sheet (whyFor).
+   --------------------------------------------------------------------- */
+/** @type {Array<[RegExp, string]>} */
+const LOG_WHY = [
+  [/^First turn: the Core Step is skipped/, 'The player who goes first skips the Core Step on the first turn (and cannot attack that turn), so the first player does not get an extra core.'],
+  [/ goes first\.?$/, 'The coin-toss winner chooses who takes the first turn.'],
+  [/redrew its starting hand|redraws|redraw/i, 'Once at the start, a player may put the whole starting hand back and draw a new one (a mulligan).'],
+  [/Refresh Step/, 'Refresh Step: exhausted cards stand up again and the cores in the Trash go back to the Reserve.'],
+  [/adds \d+ cores? from the Void to the Reserve/, 'Core Step: the turn player adds one core from the Void to the Reserve.'],
+  [/ draws (a card|\d+ cards?)\./, 'Draw Step: the turn player draws one card (effects can draw more). A player who must draw from an empty Deck loses.'],
+  [/ summons .*\(paid/, 'Summon: the cost is paid with Reserve cores (colour-matching cards on your Field lower it). The new Spirit needs at least one core on it, otherwise it is depleted. Paid cores go to the Trash and come back at Refresh.'],
+  [/ casts .*\(paid/, 'Magic is paid like a Spirit. Its effect happens once, then the card goes to the Trash. Cards with Flash can also be cast in the Flash windows of a battle.'],
+  [/ deploys .*\(paid/, 'A Nexus is deployed like a Spirit and stays on the Field, supporting your Spirits with its effects.'],
+  [/ attacks with /, 'Attack Step: a ready Spirit can attack. It becomes exhausted when it attacks. The opponent may block with one ready Spirit.'],
+  [/ is not blocked: .* loses \d+ Life/, 'Nobody blocked, so the attack reduces the defender\'s Life by the Spirit\'s symbols. Each lost Life is a core that goes to the Reserve.'],
+  [/ blocks with /, 'A ready Spirit may block an attack. Compare BP: the higher BP wins and the lower is destroyed; on a tie both are destroyed.'],
+  [/ is destroyed\.?$/, 'A Spirit is destroyed by losing a battle, by reaching 0 BP, or by an effect. Its cores go to the Reserve and the card goes to the Trash.'],
+  [/ is depleted/, 'Depleted: a Spirit or Nexus with no core left on it is destroyed. This happens when cores are removed from it or too few were put on it.'],
+  [/ levels up .* to Lv\d/, 'Putting more cores on a Spirit raises its level. A higher level can have more BP and different effects.'],
+  [/ gets [+\-−]\d+ BP/, 'An effect changed the Spirit\'s BP. The text says how long it lasts (this battle or this turn).'],
+  [/effect skipped: condition not met/, 'The effect has a condition and it was not true when the effect tried to resolve, so nothing happened.'],
+  [/can't be blocked/, 'An effect stops Spirits that meet its description from blocking this attack.'],
+  [/must attack/, 'An effect forces that Spirit to attack at the start of the Attack Step if it is able to.'],
+  [/can't reduce .* Life/, 'An effect prevents this attack from taking Life, so the defender keeps all their Life.'],
+  [/ returns to the Hand/, 'The card was returned to its owner\'s Hand. Cores that were on it go to the Reserve.'],
+  [/ banishes /, 'Banished cards are removed from the game zone they came from into the Banished zone; they do not come back to the Deck.'],
+  [/Burst/, 'Burst: a set card with a Burst effect can flip by itself when its stated condition happens (most often when Life is reduced) and its effect is used without paying.'],
+  [/ ends the turn/, 'End Step: end-of-turn effects happen, then the turn passes to the opponent.'],
+  [/wins: .* Life reached 0/, 'A player loses as soon as their Life reaches 0.'],
+  [/^— Turn \d+/, 'A new turn begins: Start, Core, Draw, Refresh, Main, Attack, End (Standard also has a second Main Step).'],
+  [/^Effect · .*\((summoned|attacks|activate|end step)\)/, 'Triggered effect: the card says when it happens ([When Summoned], [When Attacks], [Invoke] or [Your End Step]) and the text after the dash is what it does.'],
+];
+/** the explanation for one log line, or '' */
+function whyFor(t) { for (const [re, s] of LOG_WHY) if (re.test(t)) return s; return ''; }
+function logRowsHTML(lines) {
+  return lines.map(t => { const w = whyFor(t); return w ? `<div class="why" data-a="why" role="button" tabindex="0" aria-expanded="false">${esc(t)}<i aria-hidden="true">?</i><p hidden>${esc(w)}</p></div>` : `<div>${esc(t)}</div>`; }).join('');
+}
+function whyToggle(el) { const p = el && el.querySelector('p'); if (!p) return; p.hidden = !p.hidden; el.setAttribute('aria-expanded', String(!p.hidden)); }
 /* ---------------------------------------------------------------------
    CARD IMAGES  (user supplied files kept in IndexedDB, never uploaded)
    --------------------------------------------------------------------- */
@@ -17460,6 +17576,7 @@ document.addEventListener('change', async e => {
   else if (t.id === 'set-handsort') { if (t.value === 'off') delete SETTINGS.handSort; else SETTINGS.handSort = t.value; saveSettings(); }
   else if (t.id === 'set-paypick') { SETTINGS.payMode = t.value === 'auto' ? 'auto' : 'manual'; saveSettings(); if (typeof G !== 'undefined' && G && !G.over && !G.sim && G.payMode) { G.payMode = SETTINGS.payMode; if (G.rec) G.rec.lossy = true; } }   // mid-match change: live, the replay of this match is marked lossy
   else if (t.id === 'set-effpop') { if (t.value === 'off') SETTINGS.effPop = 'off'; else delete SETTINGS.effPop; saveSettings(); }
+  else if (t.id === 'set-timer') { const n = Number(t.value); if (n > 0) SETTINGS.turnTimer = n; else delete SETTINGS.turnTimer; saveSettings(); timerTick(true); }
   else if (t.id === 'set-anim') { if (['full', 'reduced', 'off'].includes(t.value)) SETTINGS.anim = t.value; else delete SETTINGS.anim; saveSettings(); }
   else if (t.id === 'set-ts') { if (TEXT_SIZES.includes(t.value) && t.value !== 'normal') SETTINGS.textSize = t.value; else delete SETTINGS.textSize; saveSettings(); applyTextSize(); }
   else if (t.id === 'set-cb' || t.id === 'set-hc') { const k = t.id === 'set-cb' ? 'cbShapes' : 'hiContrast'; if (t.value === 'on') SETTINGS[k] = true; else delete SETTINGS[k]; saveSettings(); applyAccess(); }
@@ -17512,6 +17629,313 @@ function libAction(a) {
   };
   let q = 0; new MutationObserver(() => { clearTimeout(q); q = setTimeout(scan, 80); }).observe(document.body, { childList: true, subtree: true });
 })();
+/* ---------------------------------------------------------------------
+   v0.228.0 (CrossOver gap plan, D4): RULES QUIZ on the Learn page. 63 multiple-choice questions in three levels, written in our own words from
+   docs/rules/standard-jp-1.1.md (the engine-vs-manual table) and the Learn chapters. Each round asks 10 questions of one level, shows the
+   reason after every answer, and keeps the best score per level on this device. Display only: it never changes a match.
+   Entry: [level 1-3, question, [right answer, wrong, wrong, wrong], reason]; the right answer is shuffled into a fixed place per question.
+   --------------------------------------------------------------------- */
+/** @type {Array<[number, string, string[], string]>} */
+const QUIZ_BANK = [
+  [1, 'How much Life does each player start with?', ['5', '3', '4', '6'], 'Each player starts with 5 Life.'],
+  [1, 'How many cards are in your starting hand before any redraw?', ['4', '3', '5', '7'], 'You draw 4 cards at the start.'],
+  [1, 'What is in your Reserve at the start of a match?', ['3 cores and the Soul Core', '5 cores', 'Only the Soul Core', '2 cores and 2 Soul Cores'], 'Setup puts 3 cores and the Soul Core in the Reserve.'],
+  [1, 'How do you win a match?', ['Reduce the opposing Life to 0', 'Destroy every opposing Spirit', 'Have the most cores', 'Play the most Magic cards'], 'Life 0 loses. The other way to win is an opponent who has no card to draw at their Start Step.'],
+  [1, 'Which order are the steps of a turn in Eternal?', ['Start, Core, Draw, Refresh, Main, Attack, End', 'Start, Draw, Core, Main, Attack, Refresh, End', 'Core, Start, Draw, Main, Refresh, Attack, End', 'Start, Refresh, Core, Draw, Main, End, Attack'], 'The seven steps run in that order. Standard adds a second Main Step after the Attack Step.'],
+  [1, 'What does Standard add to the turn?', ['A second Main Step', 'A second Draw Step', 'A second Attack Step', 'An extra Core Step'], 'Standard has eight steps: the Second Main Step comes after the Attack Step.'],
+  [1, 'How many copies of one card name may a deck hold?', ['3', '1', '2', '4'], 'At most 3 copies per card name.'],
+  [1, 'What is the smallest legal deck size?', ['40 cards', '30 cards', '50 cards', '60 cards'], 'A deck has at least 40 cards.'],
+  [1, 'Where do free cores wait?', ['In the Reserve', 'In the Void', 'In the Trash', 'In the Life'], 'Free cores sit in the Reserve until you spend or move them.'],
+  [1, 'Where do the cores you spent on a cost go?', ['To the Trash', 'To the Void', 'Back to the Reserve at once', 'To your Life'], 'Paid cores go to the Trash and come back to the Reserve at your next Refresh Step.'],
+  [1, 'What does the Refresh Step do?', ['Exhausted cards stand up and Trash cores return to the Reserve', 'You draw a card', 'You add a core from the Void', 'Your Life is restored'], 'Refresh readies your cards and returns the cores in the Trash.'],
+  [1, 'What decides a Spirit\'s level?', ['The number of cores on it', 'Its cost', 'The turn number', 'Its colour'], 'More cores on a Spirit means a higher level (and usually more BP).'],
+  [1, 'What happens to a Spirit that attacks?', ['It becomes exhausted', 'It is destroyed', 'It returns to the Hand', 'It gains a core'], 'Attacking exhausts the Spirit.'],
+  [1, 'Who can block an attack?', ['One ready Spirit of the defender', 'Any number of Spirits', 'Only Nexus cards', 'Only the Spirit with most cores'], 'The defender may block with a single ready (not exhausted) Spirit.'],
+  [1, 'Two Spirits with equal BP fight. What happens?', ['Both are destroyed', 'Only the attacker is destroyed', 'Only the blocker is destroyed', 'Nothing happens'], 'On a tie both Spirits are destroyed.'],
+  [1, 'An attack is not blocked. What does it do?', ['It reduces Life by the attacker\'s symbols', 'It destroys a random Spirit', 'It draws you a card', 'It does nothing'], 'An unblocked attack takes Life equal to the Spirit\'s symbols.'],
+  [1, 'Where does the core of a lost Life point go?', ['To the Reserve', 'To the Trash', 'To the Void', 'It is removed from the game'], 'A core that leaves Life is added to the Reserve of the player who lost that Life.'],
+  [1, 'What is a Burst?', ['A set card that flips by itself when its condition happens', 'A Spirit that attacks twice', 'A kind of core', 'A step of the turn'], 'A Burst card is set face down and flips when its stated condition is met, without paying its cost.'],
+  [1, 'Who may use Flash first in a Flash window?', ['The defender', 'The attacker', 'The player with more Life', 'Whoever has more cards'], 'Flash timing starts with the defending player.'],
+  [1, 'What happens to a Magic card after its effect?', ['It goes to the Trash', 'It stays on the Field', 'It returns to the Hand', 'It goes to the Void'], 'Magic resolves once and is put in the Trash.'],
+  [1, 'What is a Nexus?', ['A permanent card that stays on the Field', 'A Magic card with Flash', 'A kind of Spirit that cannot block', 'A core'], 'A Nexus is deployed and stays on the Field, supporting your Spirits.'],
+  [1, 'Which player skips the Core Step on turn 1?', ['The first player', 'The second player', 'Both players', 'Neither player'], 'The first player skips the Core Step on the first turn.'],
+  [1, 'Does the first player draw on turn 1?', ['Yes, the Draw Step still happens', 'No, they skip it', 'Only in Standard', 'Only in Eternal'], 'Turn 1 skips Core, Attack and (in Standard) Second Main, but the Draw Step still happens.'],
+  [1, 'Can the first player attack on turn 1?', ['No', 'Yes', 'Only with a Burst', 'Only in Standard'], 'The first turn has no Attack Step.'],
+  [1, 'How often may you redraw your starting hand?', ['Once, the whole hand', 'Twice', 'Any number of times', 'Only one card'], 'Once: the whole hand goes back and you draw a new one.'],
+  [1, 'What is the Soul Core?', ['A special core that works as a normal core and has extra uses', 'A card type', 'A Spirit family', 'A step of the turn'], 'The Soul Core is a special core; Advent, Contract Advent and Manifest use it.'],
+  [1, 'Can a cost be paid with Life?', ['No, only with Reserve or Field cores', 'Yes, always', 'Only for Magic', 'Only on the first turn'], 'Costs are paid from the Reserve or from cores on your Field, never from Life.'],
+  [1, 'A Spirit is summoned. What must be on it afterwards?', ['At least one core', 'Three cores', 'The Soul Core', 'No core'], 'A Spirit with too few cores is depleted.'],
+  [1, 'What happens to a destroyed Spirit?', ['Its cores go to the Reserve and the card goes to the Trash', 'It goes back to the Hand', 'It goes to the Void', 'It stays on the Field exhausted'], 'Destroyed cards go to the Trash, their cores to the Reserve.'],
+  [1, 'Where does the core you add in the Core Step come from?', ['The Void', 'The Trash', 'The Life', 'The Hand'], 'Core Step: you add one core from the Void to the Reserve.'],
+  [2, 'Cost reduction from matching symbols on your Field is...', ['Applied automatically; you cannot refuse it', 'Optional, you choose', 'Only for Magic', 'Only for Nexus cards'], 'Reduction by matching Field symbols is mandatory.'],
+  [2, 'How many Flash windows can a battle have?', ['Two', 'One', 'Three', 'None'], 'One after the attack is declared and one after a block.'],
+  [2, 'When does the second Flash window happen?', ['Only after the attack was blocked', 'Always', 'Only when Life is hit', 'Only on the first turn'], 'The second Flash window comes only after a block.'],
+  [2, 'When does a Flash window end?', ['After both players pass in a row', 'After one use', 'After 10 seconds', 'When the attacker chooses'], 'It ends after two passes in a row; a player who passed may act again if the other acts.'],
+  [2, 'How can a Spirit become heavy exhausted?', ['Only by an effect', 'By attacking twice', 'By being blocked', 'By losing a core'], 'Heavy exhaust comes only from effects.'],
+  [2, 'How many Refresh steps does it take to stand a heavy exhausted Spirit up?', ['Two: one makes it exhausted, one readies it', 'One', 'Three', 'It never stands up'], 'One refresh turns heavy exhausted into exhausted; the next readies it.'],
+  [2, 'Does a heavy exhausted Spirit count as exhausted?', ['Yes', 'No', 'Only on your turn', 'Only in Standard'], 'Heavy exhaust counts as exhausted.'],
+  [2, 'A Spirit loses its last core. Is it destroyed?', ['No, it is depleted and goes to the Trash', 'Yes, destroyed', 'It stays on the Field', 'It returns to the Hand'], 'Below Lv1 a Spirit is depleted, which is not the same as destroyed.'],
+  [2, 'Where may the Soul Core be?', ['In the Reserve, on a Field card or in the Trash (unless an effect targets it)', 'Only in the Reserve', 'Anywhere in the Hand', 'Only on a Nexus'], 'Unless an effect specifically targets it, the Soul Core stays in those places.'],
+  [2, 'What is the True Release state?', ['A Spirit at Lv2 with the Soul Core on it', 'Any Lv3 Spirit', 'A Spirit with no cores', 'A Spirit attacking twice'], 'Lv2 with the Soul Core on it is True Release.'],
+  [2, 'How does a Token enter play?', ['It enters play only by effects and is not summoned', 'It is summoned from the Hand', 'It is added to the Deck', 'It is paid for with the Soul Core'], 'Tokens are prepared outside the deck and enter only by effects; sending one out is not a summon.'],
+  [2, 'A card text contradicts a rule. Which wins?', ['The card', 'The rule', 'The player who went first', 'The card with the lower cost'], 'The card text beats the general rule.'],
+  [2, 'An effect says "cannot" and another says "can". Which wins?', ['"Cannot"', '"Can"', 'The newer effect', 'The Magic card'], 'Prohibitions beat permissions.'],
+  [2, 'An effect needs 2 targets but only 1 exists. What happens?', ['It resolves with the 1 target', 'It does nothing', 'It targets a card in the Trash', 'The player chooses to cancel'], 'With fewer targets than asked, the effect resolves with what exists; with no target it is not done.'],
+  [2, 'Can "up to 2" choose 0 targets?', ['Yes', 'No', 'Only for Magic', 'Only in Standard'], 'Up to allows zero.'],
+  [2, 'Does an effect that affects "all" Spirits target them?', ['No', 'Yes', 'Only for opposing ones', 'Only for Nexus'], '"All" does not target.'],
+  [2, 'A player has no card to draw. When do they lose?', ['At their own Start Step', 'At once', 'At the end of the match', 'When they next draw by an effect'], 'The Deck-out loss is checked at the player\'s own Start Step.'],
+  [2, 'In what order do the players decide on the starting redraw?', ['In turn order, first player first', 'Second player first', 'At the same time', 'The loser of the coin toss first'], 'Redraws are decided in turn order.'],
+  [2, 'What does Legacy / Inherit do when paying?', ['Removes EX-symbol cards from the Trash to count as symbols', 'Draws a card', 'Adds a core', 'Destroys a Spirit'], 'EX-symbol cards in the Trash can be removed while paying to count toward reduction.'],
+  [2, 'Effects trigger while another effect is resolving. What happens?', ['The new ones resolve first', 'They are cancelled', 'They wait for the next turn', 'The opponent chooses'], 'Effects triggered during a resolution resolve before the rest continues.'],
+  [2, 'Can you swap cores between your Spirits in the Main Step?', ['Yes, and that is not a depletion', 'No', 'Only the Soul Core', 'Only with Magic'], 'Moving cores freely in the Main Step is allowed and a swap is not a depletion.'],
+  [2, 'Can many cores be put on one card?', ['Yes, there is no cap', 'Up to 5', 'Up to 10', 'Up to its cost'], 'There is no cap on cores on a card.'],
+  [3, 'How is a Spirit\'s BP worked out?', ['Level BP plus or minus each modifier in order', 'The highest modifier only', 'Its cost times 1000', 'Printed BP only'], 'BP is the level BP with each modifier applied in order.'],
+  [3, 'An effect gives -2000 BP and says "destroy it if it has 0 BP". When is that checked?', ['Once, when the effect is applied', 'Continuously', 'At the end of the turn', 'At the next Refresh'], 'The 0-BP check happens once, when the BP change is applied.'],
+  [3, 'Can you exhaust an exhausted Spirit to make it heavy exhausted?', ['No, exhausting an exhausted Spirit is not heavy exhaust', 'Yes', 'Only with Magic', 'Only on your turn'], 'Heavy exhaust is its own effect; plain exhaust on an exhausted Spirit does nothing special.'],
+  [3, 'What does a Spirit in waiting state respond to?', ['Only effects that make it leave', 'All effects', 'No effects at all', 'Only your Magic'], 'In the waiting state only "leave" effects work, but other effects can still refer to it.'],
+  [3, 'When is a cost fixed?', ['Before paying', 'After paying', 'When the card resolves', 'At the end of the turn'], 'The cost is fixed first, then paid; a declared card must be paid or the board is restored.'],
+  [3, 'Soul Magic is paid with...', ['Just the Soul Core and a symbol of its colour on your Field', 'Three cores', 'Any card from the Hand', 'Life'], 'Soul Magic needs only the Soul Core plus one symbol of the colour on your Field.'],
+  [3, 'Which effects are resolved first when several trigger?', ['Constant effects, then timed ones in the turn player\'s order', 'The opponent\'s', 'Magic first', 'In random order'], 'Constant effects first; timed ones in the turn player\'s order.'],
+  [3, 'When the attacker left the Field during a battle, what still happens?', ['Flash and end-of-battle effects, but no block and no Life loss', 'The battle is cancelled', 'The defender is destroyed', 'The attacker comes back'], 'The battle goes on without the attacker: no block, no Life loss.'],
+  [3, 'Standard format uses which cards?', ['Cards with the current letter block icon (block A until March 2027)', 'Every card ever printed', 'Only Contract cards', 'Only Spirits'], 'Standard is limited to the rotating block icon pool.'],
+  [3, 'What does a Nexus deployed with no core on it become?', ['Level 1', 'Destroyed', 'Level 0', 'Level 2'], 'A Nexus deployed without cores is treated as Lv1.'],
+  [3, 'What does the Burst area allow per turn in Aeterna?', ['One set', 'Three sets', 'Unlimited sets', 'None'], 'Aeterna follows the rule of one Burst set per turn.'],
+];
+const QUIZ_KEY = 'aeterna.quiz.v1', QUIZ_LV = ['', 'Basic', 'Intermediate', 'Advanced'];
+function quizBest() { try { const o = JSON.parse(localStorage.getItem(QUIZ_KEY)); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
+function quizSave(lv, n) { try { const o = quizBest(); if (!(o[lv] >= n)) o[lv] = n; localStorage.setItem(QUIZ_KEY, JSON.stringify(o)); } catch (e) { /* blocked: this visit only */ } }
+/** the 10 questions of a round: the level's questions in a day-seeded order, each with its options shuffled to a fixed place */
+function quizRound(lv, seed = dayNo ? dayNo() : 0) {
+  const pool = QUIZ_BANK.map((q, i) => ({ q, i })).filter(x => x.q[0] === lv);
+  const rnd = n => { seed = (seed * 1103515245 + 12345 + n) % 2147483648; return seed; };
+  pool.sort((a, b) => rnd(a.i) % 1009 - rnd(b.i) % 1009);
+  return pool.slice(0, 10).map(({ q, i }) => { const pos = (i * 7 + 3) % 4, opts = q[2].slice(1); opts.splice(pos, 0, q[2][0]); return { q: q[1], opts, a: pos, why: q[3] }; });
+}
+async function quizPlay(lv) {
+  const R = quizRound(lv); let ok = 0;
+  for (let k = 0; k < R.length; k++) {
+    const r = R[k];
+    const pick = await modal({ uiOnly: true, title: `${QUIZ_LV[lv]} quiz · ${k + 1} / ${R.length}`, html: `<p>${esc(r.q)}</p>`, buttons: r.opts.map((o, j) => ({ label: o, cls: 'blue', value: j })).concat([{ label: 'Stop', cls: 'cancel', value: null }]) });
+    if (pick == null) { renderQuiz(); return; }
+    const right = pick === r.a; if (right) ok++;
+    await modal({ uiOnly: true, title: right ? 'Correct' : 'Not quite', html: `<p>${right ? '' : `Answer: <b>${esc(r.opts[r.a])}</b><br>`}${esc(r.why)}</p>`, buttons: [{ label: k + 1 < R.length ? 'Next' : 'Finish', cls: 'primary', value: true }] });
+  }
+  quizSave(lv, ok); if (ok === R.length) statsFlag('quiz');
+  await modal({ uiOnly: true, title: 'Quiz finished', html: `<p>You answered <b>${ok} / ${R.length}</b> correctly in the ${QUIZ_LV[lv]} round. Best: <b>${quizBest()[lv]} / ${R.length}</b>.</p>`, buttons: [{ label: 'Close', cls: 'primary', value: true }] });
+  renderQuiz();
+}
+function renderQuiz() {
+  const el = $('quiz-tiles'); if (!el) return; const b = quizBest();
+  el.innerHTML = [1, 2, 3].map(l => `<button class="btn lg" data-a="quiz" data-v="${l}"><b>${QUIZ_LV[l]}</b> <span class="mut">${b[l] != null ? `best ${b[l]} / 10` : '10 questions'}</span></button>`).join('');
+}
+/* ---------------------------------------------------------------------
+   v0.228.0 (CrossOver gap plan, D5): GUIDED FIRST MATCH. A real match against the Easy CPU with a fixed seed, the Standard starter deck and you
+   going first, with a coach bar that gives one instruction at a time and moves on by itself when the board shows you did it (summon, end turn,
+   wait for the CPU, level up, attack). Skip step and Exit are always there; a step whose action is not possible is skipped. Display only:
+   the bar reads the match, it never plays for you. Progress (finished once) is the only thing stored.
+   --------------------------------------------------------------------- */
+const TUT_KEY = 'aeterna.tutorial.v1';
+/** @type {any} */
+let TUT = null;   // { i, g, base }
+const tutP = () => G.p.player;
+/** @type {Array<{t: string, can?: () => boolean, done: () => boolean}>} */
+const TUT_STEPS = [
+  { t: 'Welcome. You go first. Choose Keep Hand when asked, then press NEXT to walk through your Start, Core and Draw steps until you reach the MAIN step.', done: () => G.active === 'player' && isMainStep() },
+  { t: 'Summon a Spirit: tap a Spirit card in your hand and choose Summon. Reserve cores pay its cost; at least one core stays on it.', can: () => tutP().hand.some(h => { try { return canPlayCard(tutP(), h); } catch (e) { return false; } }), done: () => tutP().spirits.length >= 1 },
+  { t: 'Turn 1 has no attack. Press NEXT until the turn passes to the CPU.', done: () => G.active === 'opponent' },
+  { t: 'The CPU plays its turn. Read the log line under the steps to follow it. When your turn returns, press NEXT until you reach MAIN.', done: () => G.active === 'player' && G.turnNo >= 3 && isMainStep() },
+  { t: 'Level up: tap your Spirit and choose + Core to put a free Reserve core on it. More cores means a higher level and more BP.', can: () => tutP().spirits.length > 0 && (tutP().reserve.n > 0 || tutP().reserve.soul), done: () => tutP().spirits.reduce((n, s) => n + (s.cores || 0), 0) > TUT.base.cores },
+  { t: 'Attack: press NEXT to reach the ATTACK step, tap a ready Spirit and choose Attack. The CPU decides whether to block.', can: () => tutP().spirits.some(s => !s.exhausted), done: () => G.battleNo > TUT.base.battle || G.p.opponent.life < TUT.base.oppLife },
+  { t: 'That is the whole loop: Summon, Attack, Block, Life. Keep playing to win, or open Learn for the other chapters.', done: () => false },
+];
+function tutDone() { try { return localStorage.getItem(TUT_KEY) === '1'; } catch (e) { return false; } }
+async function tutStart() {
+  const d = PREBUILT.find(x => x.id === 'std02'); if (!d) return;
+  TUT = { i: 0, g: null, base: { cores: 0, battle: 0, oppLife: 5 } };
+  await startNewGame({ seed: 4242, lvl: 'easy', first: 'me', deckA: Object.assign({}, d.cards), payMode: 'auto', noHistory: true, smart: false });
+  if (G && !TUT.g) { TUT.g = G; tutRebase(); } tutTick();
+}
+function tutRebase() { if (!TUT || !G) return; TUT.base = { cores: tutP().spirits.reduce((n, s) => n + (s.cores || 0), 0), battle: G.battleNo || 0, oppLife: G.p.opponent.life }; }
+function tutSkip() { if (!TUT) return; if (TUT.i < TUT_STEPS.length - 1) { TUT.i++; tutRebase(); } tutTick(true); }
+function tutExit(finished) {
+  if (finished) { try { localStorage.setItem(TUT_KEY, '1'); } catch (e) { /* blocked: this visit only */ } statsFlag('guided'); }
+  TUT = null; const b = $('tut-bar'); if (b) b.remove();
+}
+/** called after every render: moves to the next step when the current one is done (or cannot be done) and draws the bar */
+function tutTick(force) {
+  if (!TUT) return;
+  if (!TUT.g && G && !G.over) { TUT.g = G; tutRebase(); }      // the first board of the lesson match
+  if (!TUT.g) return;
+  if (!G || G !== TUT.g || G.over) { tutExit(!!(G && G === TUT.g && G.over && TUT.i >= TUT_STEPS.length - 1)); return; }
+  for (let n = 0; n < TUT_STEPS.length; n++) {
+    const s = TUT_STEPS[TUT.i]; if (!s || TUT.i >= TUT_STEPS.length - 1) break;
+    let ok = false; try { ok = s.done() || (s.can && !s.can() && G.active === 'player' && isMainStep()); } catch (e) { ok = false; }
+    if (!ok) break; TUT.i++; tutRebase();
+  }
+  const s = TUT_STEPS[TUT.i], last = TUT.i >= TUT_STEPS.length - 1;
+  /** @type {any} */ let b = $('tut-bar'); if (!b) { b = document.createElement('div'); b.id = 'tut-bar'; b.setAttribute('role', 'status'); b.setAttribute('aria-live', 'polite'); document.body.appendChild(b); }
+  b.innerHTML = `<small>Lesson ${TUT.i + 1} / ${TUT_STEPS.length}</small><p>${esc(s.t)}</p><span>${last ? '<button class="btn yes" data-a="tut-end">Finish</button>' : '<button class="btn" data-a="tut-skip">Skip step</button><button class="btn cancel" data-a="tut-exit">Exit</button>'}</span>`;
+}
+/* ---------------------------------------------------------------------
+   v0.228.0 (CrossOver gap plan, D9): TAG BATTLE, a best-of-3 match with two decks per side against the CPU (Play page > Tag Battle).
+   Rules (Aeterna's own format, the same idea as the console game): first to 2 game wins; a side may not use a deck it has already won with;
+   the loser of a game goes first in the next; a draw does not count and the game is replayed. Both decks must be legal and the two together
+   may hold at most 3 copies of one card name and must not use the same Contract card. The CPU gets two different decks. Each game is a normal
+   match (history, replay and the Key Card work as always); this layer only keeps the score and picks the decks.
+   --------------------------------------------------------------------- */
+let TAG_SEL = [];            // the two Play-page deck slots chosen for a Tag Battle (first = deck A)
+/** @type {any} */
+let TAG = null;              // { slots:[a,b], cpu:[{deck,key,name} x2], wins:{you,cpu}, won:{you:[],cpu:[]}, game, last, cur, counted, over }
+/** why two decks cannot be used together (a list; empty = fine) */
+function tagCheck(d1, d2, format = FORMAT) {
+  const out = [], n = {};
+  for (const d of [d1, d2]) for (const id of Object.keys(d || {})) n[id] = (n[id] || 0) + d[id];
+  const byName = {};
+  for (const id of Object.keys(n)) { const c = CARDS[id]; if (!c) continue; byName[c.name] = (byName[c.name] || 0) + n[id]; }
+  for (const nm of Object.keys(byName)) if (byName[nm] > 3) out.push(`Together the two decks have ${byName[nm]} copies of ${nm} (at most 3).`);
+  const ct = d => Object.keys(d || {}).filter(id => CARDS[id] && CARDS[id].contract);
+  const c1 = ct(d1), c2 = ct(d2); if (c1.some(id => c2.includes(id))) out.push('The two decks use the same Contract card.');
+  for (const [i, d] of [d1, d2].entries()) { const v = validateDeck(d, format); if (!v.ok) out.push(`Deck ${i + 1} is not legal: ${errSummary(v)}`); }
+  return out;
+}
+function tagToggle(i) { const k = TAG_SEL.indexOf(i); if (k >= 0) TAG_SEL.splice(k, 1); else { if (TAG_SEL.length >= 2) TAG_SEL.shift(); TAG_SEL.push(i); } }
+async function tagStart() {
+  if (TAG_SEL.length !== 2) { await info('Tag Battle', 'Pick two decks on this page (tap two deck tiles), then press Start.'); return; }
+  const [a, b] = TAG_SEL, bad = tagCheck(SLOTS[a].cards, SLOTS[b].cards);
+  if (bad.length) { await info('Tag Battle: the decks do not fit', bad.map(esc).join('<br>')); return; }
+  const pick = () => { const d = cpuDeckFor(FORMAT); return { deck: Object.assign({}, d), key: CPU_KEY, name: CPU_DECK_NAME }; };
+  const c1 = pick(); let c2 = pick(); for (let t = 0; t < 8 && c2.name === c1.name; t++) c2 = pick();
+  TAG = { slots: [a, b], cpu: [c1, c2], wins: { you: 0, cpu: 0 }, won: { you: [], cpu: [] }, game: 0, last: null, cur: null, counted: null, over: false };
+  tagNext();
+}
+async function tagNext() {
+  const T = TAG; if (!T || T.over) return;
+  const ok = [0, 1].filter(i => !T.won.you.includes(i)), okC = [0, 1].filter(i => !T.won.cpu.includes(i));
+  let mine = ok[0]; if (ok.length > 1) {
+    const v = await modal({ uiOnly: true, title: `Tag Battle · Game ${T.game + 1}`, html: `<p>Score ${T.wins.you} – ${T.wins.cpu}. Choose your deck for this game.</p>`,
+      buttons: [0, 1].map(i => ({ label: SLOTS[T.slots[i]].name, cls: 'blue', value: i })) });
+    mine = v == null ? 0 : v;
+  }
+  const cp = okC[T.game % okC.length], cpu = T.cpu[cp], slot = SLOTS[T.slots[mine]];
+  CPU_KEY = cpu.key; T.game++; T.cur = { you: mine, cpu: cp }; T.counted = null;
+  const first = T.last === 'you' ? 'cpu' : T.last === 'cpu' ? 'me' : 'coin';      // the loser of the last game goes first
+  const run = startNewGame({ deckA: Object.assign({}, slot.cards), keyA: slot.key || null, deckB: Object.assign({}, cpu.deck), keyB: cpu.key || null, first });
+  T.g = G;      // startNewGame sets G before its first wait and then runs until the game is over, so it is not awaited here
+  if (G && G.meta) { G.meta.you = `${slot.name} · Tag ${T.game}`; G.meta.cpu = cpu.name; }
+  run.catch(() => { /* the match was closed (leave, new match): nothing to finish */ });
+}
+/** the result screen of a game that belongs to a Tag Battle: score, next game or match result; null when the game is a normal one */
+function tagOver() {
+  const T = TAG; if (!T || !G || T.g !== G || !G.over) return null;
+  if (T.counted !== G) {
+    T.counted = G;
+    if (G.winner === 'player') { T.wins.you++; T.won.you.push(T.cur.you); T.last = 'cpu'; }
+    else if (G.winner === 'opponent') { T.wins.cpu++; T.won.cpu.push(T.cur.cpu); T.last = 'you'; }
+    else { T.last = null; T.game--; }                     // a draw does not count: the game is replayed
+    if (T.wins.you >= 2 || T.wins.cpu >= 2 || T.game >= 5) { T.over = true; if (T.wins.you > T.wins.cpu) statsFlag('', true); }
+  }
+  const won = T.wins.you > T.wins.cpu, line = `Score ${T.wins.you} – ${T.wins.cpu}`;
+  const gameWord = G.winner === 'player' ? 'You won this game.' : G.winner === 'opponent' ? 'The CPU won this game.' : 'This game was a draw and will be replayed.';
+  return modal({ uiOnly: true, title: T.over ? (won ? '🏆 TAG BATTLE WON' : T.wins.you === T.wins.cpu ? '🏁 TAG BATTLE · DRAW' : '💀 TAG BATTLE LOST') : `Tag Battle · ${line}`,
+    html: `<p>${gameWord}</p><p><b>${line}</b>${T.over ? '' : ' · first to 2 wins'}</p>${T.over ? '' : '<p>A deck that has won cannot be used again by the same side.</p>'}`,
+    buttons: T.over ? [{ label: 'Play Again', cls: 'primary', value: 'again' }, { label: 'Main Menu', value: 'lobby' }, { label: 'View Board', value: 'board' }]
+      : [{ label: `Game ${T.game + 1}`, cls: 'primary', value: 'next' }, { label: 'Leave Match', value: 'lobby' }, { label: 'View Board', value: 'board' }] }).then(v => {
+    if (v === 'next') { resultBtn(false); tagNext(); }
+    else if (v === 'again') { resultBtn(false); const s = T.slots.slice(); TAG = null; TAG_SEL = s; tagStart(); }
+    else if (v === 'lobby') { TAG = null; SESSION++; clearPick(); G = null; resultBtn(false); switchView('view-lobby'); }
+    else resultBtn(true);
+  });
+}
+/* ---------------------------------------------------------------------
+   v0.228.0 (CrossOver gap plan, D11): LIFETIME COUNTERS for achievements that the 100-match history cannot hold: total wins and matches, wins per
+   deck colour, Tag Battles won, and one-off flags (guided match, perfect quiz round). Stored on this device only; display only (no rewards that
+   touch the rules). recordMatch() calls statsBump once per finished match.
+   --------------------------------------------------------------------- */
+const STATS_KEY = 'aeterna.stats.v1', STAT_COLORS = ['red', 'purple', 'green', 'white', 'yellow', 'blue'];
+function statsLoad() {
+  try { const o = JSON.parse(localStorage.getItem(STATS_KEY)); if (o && typeof o === 'object') return { won: o.won | 0, n: o.n | 0, col: o.col && typeof o.col === 'object' ? o.col : {}, tag: o.tag | 0, flags: o.flags && typeof o.flags === 'object' ? o.flags : {} }; } catch (e) { /* blocked or damaged: start again */ }
+  return { won: 0, n: 0, col: {}, tag: 0, flags: {} };
+}
+function statsSave(o) { try { localStorage.setItem(STATS_KEY, JSON.stringify(o)); } catch (e) { /* blocked: this visit only */ } }
+/** the colour most of the player's deck cards have in this match ('' when no colour card) */
+function deckColorOf(p) {
+  const n = {}; for (const id of sideIds(p)) for (const c of cardColors(CARDS[id]) || []) n[c] = (n[c] || 0) + 1;
+  let best = '', bn = 0; for (const c of STAT_COLORS) if ((n[c] || 0) > bn) { best = c; bn = n[c]; }
+  return best;
+}
+function statsBump(won) {
+  const o = statsLoad(); o.n++; if (won) { o.won++; let c = ''; try { c = G ? deckColorOf(G.p.player) : ''; } catch (e) { c = ''; } if (c) o.col[c] = (o.col[c] | 0) + 1; }
+  statsSave(o);
+}
+function statsFlag(k, tag) { const o = statsLoad(); if (tag) o.tag++; else o.flags[k] = 1; statsSave(o); }
+/* ---------------------------------------------------------------------
+   v0.228.0 (CrossOver gap plan, D10): GAUNTLET. Eight named CPU opponents in a fixed order, each with a fixed ready-made deck, a play style and a
+   level that rises from Easy to Hard. Beat one to unlock the next; the progress is kept on this device. The characters are Aeterna's own
+   (names and colours only). A normal match against the CPU otherwise: your active deck, history and replay work as always.
+   --------------------------------------------------------------------- */
+const GAUNTLET_KEY = 'aeterna.gauntlet.v1';
+const GAUNTLET = [
+  { n: 'Ember Scout', lv: 'easy', prof: 'aggressive', say: 'Fast and careless. A good first test.' },
+  { n: 'Quiet Tide', lv: 'easy', prof: 'defensive', say: 'Waits, blocks and counts your cores.' },
+  { n: 'Iron Warden', lv: 'normal', prof: 'balanced', say: 'Plays a bit of everything.' },
+  { n: 'Gale Raider', lv: 'normal', prof: 'aggressive', say: 'Attacks every turn it can.' },
+  { n: 'Moss Keeper', lv: 'normal', prof: 'defensive', say: 'Hard to break, slow to win.' },
+  { n: 'Dusk Strategist', lv: 'hard', prof: 'balanced', say: 'Weighs every trade.' },
+  { n: 'Storm Duelist', lv: 'hard', prof: 'aggressive', say: 'Pressure from the first turn.' },
+  { n: 'Aeterna Sovereign', lv: 'hard', prof: 'balanced', say: 'The last opponent.' },
+];
+/** @type {any} */
+let GAUNT = null;      // the running gauntlet match: { i, g, counted }
+function gauntletLoad() { try { const o = JSON.parse(localStorage.getItem(GAUNTLET_KEY)); return { next: Math.max(0, Math.min(GAUNTLET.length, o && o.next | 0)), clears: o && o.clears | 0 }; } catch (e) { return { next: 0, clears: 0 }; } }
+function gauntletSave(o) { try { localStorage.setItem(GAUNTLET_KEY, JSON.stringify(o)); } catch (e) { /* blocked: this visit only */ } }
+/** the ready-made decks the CPU can use in this format, in a fixed order */
+function gauntletDecks(format = FORMAT) { return PREBUILT.filter(d => !d.hidden && !d.missing && validateDeck(d.cards, format).ok).sort((a, b) => (a.id < b.id ? -1 : 1)); }
+function gauntletStart() {
+  const st = gauntletLoad(), i = st.next >= GAUNTLET.length ? 0 : st.next, o = GAUNTLET[i], decks = gauntletDecks();
+  if (!decks.length) return info('Gauntlet', 'No ready-made CPU deck is legal in this format.');
+  const d = decks[(i * 3) % decks.length]; CPU_KEY = keyOfDeck(d.cards, d.key) || null; CPU_DECK_NAME = d.name;
+  const run = startNewGame({ deckB: Object.assign({}, d.cards), keyB: CPU_KEY, lvl: o.lv, prof: o.prof, first: SETTINGS.firstTurn || 'coin' });
+  GAUNT = { i, g: G, counted: null };
+  if (G && G.meta) G.meta.cpu = `${o.n} · ${d.name}`;
+  run.catch(() => { /* the match was closed */ });
+}
+function gauntletOver() {
+  const T = GAUNT; if (!T || !G || T.g !== G || !G.over) return null;
+  const won = G.winner === 'player', o = GAUNTLET[T.i], st = gauntletLoad();
+  if (T.counted !== G) { T.counted = G; if (won && st.next === T.i) { st.next = T.i + 1; if (st.next >= GAUNTLET.length) st.clears++; gauntletSave(st); } }
+  const fin = won && T.i === GAUNTLET.length - 1;
+  return modal({ uiOnly: true, title: won ? (fin ? '🏆 GAUNTLET CLEARED' : `🏆 ${o.n} defeated`) : G.winner ? `💀 ${o.n} wins` : '🏁 Draw',
+    html: `<p>${fin ? 'You beat all eight opponents.' : won ? `Next: <b>${esc(GAUNTLET[T.i + 1].n)}</b>.` : 'Try again, or change your deck first.'}</p>`,
+    buttons: [{ label: won && !fin ? 'Next Opponent' : fin ? 'Start Over' : 'Retry', cls: 'primary', value: 'go' }, { label: 'Main Menu', value: 'lobby' }, { label: 'View Board', value: 'board' }] }).then(v => {
+    if (v === 'go') { resultBtn(false); gauntletStart(); }
+    else if (v === 'lobby') { GAUNT = null; SESSION++; clearPick(); G = null; resultBtn(false); switchView('view-lobby'); }
+    else resultBtn(true);
+  });
+}
+function gauntletHTML() {
+  const st = gauntletLoad();
+  return GAUNTLET.map((o, i) => `<div class="drow${i === st.next ? ' on' : ''}" style="opacity:${i > st.next ? .45 : 1}"><b>${i + 1}. ${esc(o.n)}</b> <span class="mut">${cap(o.lv)} · ${esc(o.say)}${i < st.next ? ' · ✓' : ''}</span></div>`).join('') + (st.clears ? `<div class="mut" style="margin-top:6px">Cleared ${st.clears} time${st.clears === 1 ? '' : 's'}.</div>` : '');
+}
+/* ---------------------------------------------------------------------
+   v0.228.0 (CrossOver gap plan, D12): TURN TIMER (Settings > Turn timer: Off / 60 / 120 / 180 s). It counts down your own turn in a small chip in the
+   header; at 0 it presses the same NEXT button you would press, one step per half second, until the turn has passed. It pauses while a dialog,
+   a pick or an animation is open, so it never answers a question for you, and it only runs in a live match against the CPU. Because it uses the
+   normal Next action, a saved replay plays back the same moves. Display + input only: no rule changes.
+   --------------------------------------------------------------------- */
+let TMR = { turn: -1, g: null, left: 0, at: 0 };
+function timerOn() { return !!(SETTINGS.turnTimer > 0 && G && !G.over && !G.watch && !SIM && G.active === 'player' && typeof humanCan === 'function' && humanCan()); }
+function timerTick(reset) {
+  const chip = $('tmr-chip'), limit = Number(SETTINGS.turnTimer) || 0;
+  if (!limit || !timerOn()) { if (chip) chip.remove(); if (reset) TMR.turn = -1; return; }
+  const now = Date.now();
+  if (reset || TMR.g !== G || TMR.turn !== G.turnNo) { TMR = { turn: G.turnNo, g: G, left: limit, at: now }; }
+  const paused = PICK || PEEK || (typeof MODAL !== 'undefined' && MODAL);
+  if (paused) { TMR.at = now; } else { TMR.left -= (now - TMR.at) / 1000; TMR.at = now; }
+  /** @type {any} */ let c = chip; if (!c) { c = document.createElement('div'); c.id = 'tmr-chip'; c.setAttribute('role', 'timer'); document.body.appendChild(c); }
+  const s = Math.max(0, Math.ceil(TMR.left)); c.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; c.className = s <= 15 ? 'low' : '';
+  if (TMR.left <= 0 && !paused) { const b = /** @type {HTMLButtonElement|null} */ (dq('.inline-next-btn')); if (b && !b.disabled) b.click(); }
+}
+setInterval(() => { try { timerTick(false); } catch (e) { /* the timer is optional */ } }, 500);
 /* ---------------------------------------------------------------------
    MATCH START / END
    --------------------------------------------------------------------- */
@@ -17793,6 +18217,11 @@ document.addEventListener('click', e => {
   else if (a === 'go-profile') switchView('view-profile');
   else if (a === 'pf-avatars') avatarDialog();
   else if (a === 'learn-open') learnOpen(Number(v));
+  else if (a === 'quiz') quizPlay(Number(v));
+  else if (a === 'tut-start') tutStart();
+  else if (a === 'tut-skip') tutSkip();
+  else if (a === 'tut-exit') tutExit(false);
+  else if (a === 'tut-end') tutExit(true);
   else if (a === 'go-history') historyDialog();
   else if (a === 'theme-pop') themePop();
   else if (a === 'fullscreen') toggleFullscreen();
@@ -17884,6 +18313,7 @@ document.addEventListener('click', e => {
   else if (a === 'field' && PICK) { const u = Number(v.split(':')[2]); if (PICK.uids.has(u)) PICK.res(u); }
   else if (a === 'log') openLogModal();
   else if (a === 'field-fx') openFieldFx();
+  else if (a === 'why') whyToggle(el);
   else if (GAME_ACTS.includes(a)) gameAct(a, v);
 });
 /* the board actions of the human; the replay calls the same function */
@@ -17987,7 +18417,7 @@ function testSetup() {            // dev hook: a quiet board with no match loop 
   switchView('view-playmat'); render(); return G;
 }
 const defBuiltin = o => { defCard(o); BUILTIN_IDS.add(o.id); };      // test fixtures register through this so their ids stay reserved
-window.BS = { rebirthFlip, rebirthUnflip, rebirthSweep, rebirthTarget, fxMatch, rankOf, dailyMissions, setAvatar, get AVATAR() { return AVATAR; }, ACHIEVEMENTS, dayNo, bugURL, profileStats, cardOfDay, ART_ALT, setArt, cardPageHTML, DB_COLL, lore, loreSeries, renderLore, dbResetFilters, dbTap, dbRedo, dbSize, dbTestHand, get DB_SIZE() { return DB_SIZE; }, io, bindHost, removeCore, moveSoulTo, returnSoul, EMOTES, emoteLeft, emoteSend, setEmoteClock: f => { EMOTE_NOW = f; }, BAN_LIST_INFO, webPick, maxCopies, prebuiltLabel, fmtButton, defaultDeck, get CPU_DECK_NAME() { return CPU_DECK_NAME; }, SLEEVE_IMG, renderDecks, animMode, fxCueReset, aeQueueReset, aeRibbon, endOfBattle, MAT, matUse, setSection, navSync, renderHome, themePop, soulMagicOK, soulMagicHolder, soulMagicPick, THEME, THEME_COLS, setTheme, stepClick, stepTargets, get FX_STRICT() { return FX_STRICT; }, setFxStrict(v) { FX_STRICT = !!v; }, FX_WARNED, collectFx, setFuzz(o) { FUZZ = Object.assign({}, o || {}); }, get FUZZ() { return FUZZ; }, fuzzPick, ERR_LOG, errReport, onGameError, releaseStandby, leaveStandby, renderDeckBuilder, dbChange, dbUndo, dbSheet, DBF, dbSortCmp, get DB_UNDO() { return DB_UNDO.length; }, accelList, accelCost, accelOK, accelSources, useAccel, removedSummonable, summonFromRemoved, cpuAccelScore, cpuAccelMain, cpuAccelFlash, cpuSilverWheel, highSpeedOK, highSpeedSources, highSpeedSummon, cpuHighSpeed, isSealed, soulToLife, lifeTake, braveSummonedFx, abTaxOK, unblockableLow, activeLowAtk, fxValid, payBlockTax, payAtkTax, exhaustCostRelief, payAbTax, oppAttackHandFx, sentToTrashFx, magicFxAt, summonOK, lvNo, isUlt, noBlockActive, burstFlash, cpuBurstFlash, humanAttack, cpuAttack, attackStepOver, endAttackLocked, battleEndAttack, isGW, freeCores, moveCore, swapSoul, payCost, cpuCanPlay, coresAvailable, addCore, cpuKeepMagicOrPay, nameHTML, switchView, SET_KEY, dbFilterOK, cardColors, contractToDeck, redrawHand, cpuWantsRedraw, setHeavy, refreshOne, toRemoved, fxIf, burstLocked, drawPlusOf, costDestroyBonus, sendToken, canSendToken, tokenHome, attackSymbols, TOKEN_SUPPLY, isSpiritForm, ocActive, braveFits, braveTargets, combineBrave, braveSummon, separateBrave, canSeparate, braveRecheck, braveAfford, cpuBrave, handButtons, minCores, openFieldModal, cpuMain, VERSION, defBuiltin, beginTurn, endStep, newGame, takeFromVoid, checkDepletion, removeSpirit, lvIndex, mirageUsable, cpuCastMain, magicFx, magicText, costAltActive, flagActive, chargeAction, coresSent, startAttackFx, win, recordMatch, HISTORY: () => HISTORY, toggleLog, effectTextHTML, effectLines, titleCase, liveStatusHTML, openZoom, modal, closeModal, startPeek, SETTINGS, SLOTS: () => SLOTS, loadSlots, get ACTIVE_SLOT() { return ACTIVE_SLOT; }, switchSlot, loadPrebuilt, PREBUILT, cpuDeckFor, saveSettings, PACK_IDS, registerPack, clearImported, summonPaid, reviveTargets, doRevive, handUp, contractAdventTargets, doContractAdvent, manifestTargets, doManifest, soulCoreHolder, rng, seedRng, newSeed, runReplay, lastReplay, fireFxMulti, asResolving, replayOf, loadScenario, gameAct, matchSummary, get REPLAY() { return REPLAY; }, soulSource, soulToNexus, fxImmune, residualHTML, cardDetailHTML, setSimDeckB(d, key) { SIM_DECK_B = d; SIM_DECK_B_KEY = key || null; }, activatable, activateFx, cpuActivate, toSoulState, bounceCard, runActions, maybeBurst, flushBursts, summonFree, parseBurst, parseActionList, BURST_WHEN, fireFx, parseEffects, staticBp, FX_ACTIONS, removeNexus, magicUsable, magicTargets, castMagic, flashTiming, cpuFlashChoice, setFormat, validateDeck, legalityOf, banStatus, get FORMAT() { return FORMAT; }, isPC, applyLayout, testSetup, mkInst, draw, keyOfDeck, pickKey, render, takeCores, IMG, cardImgSrc, imgCls, imgSty, importCards, importImages, textToDeck, deckToText, parseCard, loadImages, get PLAYER_DECK() { return PLAYER_DECK; }, get G() { return G; }, startNewGame, checkInvariants, CARDS, PRESET_DECK, humanCan, onNext, engineIdle, runPortRecord, viewerReplayOf, openViewer, replayFromRecord, portRecord, boardSnapshot, sendIntent, applyIntent, seatLoopOpen, cpuAnswer, INTENT_TYPES, cpuTurn, doBattle, summon, tributePay, effCost, effCostM, changeView, legacyPlan, legacyPay, canBlockState, blockedInferior, blockedByMark, canPlayCard, setBurst, fieldList, bpOf, setStep, get SESSION() { return SESSION; }, CPU_PROFILES, cpuProfileName, cpuEval, cpuPlayScore, cpuPlayChoice, cpuLethal, cpuAttackScore, cpuAttackChoice, cpuBlockScore, cpuChooseBlock, setCpuProfile, setSimProfiles(o) { CPU_SIM_PROFILES = Object.assign({}, o || {}); }, lifeValue, symbolAttrs, fieldSymbols, symbolsOn, reductionOf, extraReduction };
+window.BS = { timerTick, get TMR() { return TMR; }, GAUNTLET, gauntletLoad, gauntletStart, gauntletOver, gauntletHTML, get GAUNT() { return GAUNT; }, statsLoad, statsBump, statsFlag, deckColorOf, tagOverNext: () => tagNext(), tagCheck, tagToggle, tagStart, tagOver, get TAG() { return TAG; }, get TAG_SEL() { return TAG_SEL; }, tutStart, tutTick, get TUT() { return TUT; }, QUIZ_BANK, quizRound, openLogModal, whyFor, keyCut, playerFx, playerFxHTML, rebirthFlip, rebirthUnflip, rebirthSweep, rebirthTarget, fxMatch, rankOf, dailyMissions, setAvatar, get AVATAR() { return AVATAR; }, ACHIEVEMENTS, dayNo, bugURL, profileStats, cardOfDay, ART_ALT, setArt, cardPageHTML, DB_COLL, lore, loreSeries, renderLore, dbResetFilters, dbTap, dbRedo, dbSize, dbTestHand, get DB_SIZE() { return DB_SIZE; }, io, bindHost, removeCore, moveSoulTo, returnSoul, EMOTES, emoteLeft, emoteSend, setEmoteClock: f => { EMOTE_NOW = f; }, BAN_LIST_INFO, webPick, maxCopies, prebuiltLabel, fmtButton, defaultDeck, get CPU_DECK_NAME() { return CPU_DECK_NAME; }, SLEEVE_IMG, renderDecks, animMode, fxCueReset, aeQueueReset, aeRibbon, endOfBattle, MAT, matUse, setSection, navSync, renderHome, themePop, soulMagicOK, soulMagicHolder, soulMagicPick, THEME, THEME_COLS, setTheme, stepClick, stepTargets, get FX_STRICT() { return FX_STRICT; }, setFxStrict(v) { FX_STRICT = !!v; }, FX_WARNED, collectFx, setFuzz(o) { FUZZ = Object.assign({}, o || {}); }, get FUZZ() { return FUZZ; }, fuzzPick, ERR_LOG, errReport, onGameError, releaseStandby, leaveStandby, renderDeckBuilder, dbChange, dbUndo, dbSheet, DBF, dbSortCmp, get DB_UNDO() { return DB_UNDO.length; }, accelList, accelCost, accelOK, accelSources, useAccel, removedSummonable, summonFromRemoved, cpuAccelScore, cpuAccelMain, cpuAccelFlash, cpuSilverWheel, highSpeedOK, highSpeedSources, highSpeedSummon, cpuHighSpeed, isSealed, soulToLife, lifeTake, braveSummonedFx, abTaxOK, unblockableLow, activeLowAtk, fxValid, payBlockTax, payAtkTax, exhaustCostRelief, payAbTax, oppAttackHandFx, sentToTrashFx, magicFxAt, summonOK, lvNo, isUlt, noBlockActive, burstFlash, cpuBurstFlash, humanAttack, cpuAttack, attackStepOver, endAttackLocked, battleEndAttack, isGW, freeCores, moveCore, swapSoul, payCost, cpuCanPlay, coresAvailable, addCore, cpuKeepMagicOrPay, nameHTML, switchView, SET_KEY, dbFilterOK, cardColors, contractToDeck, redrawHand, cpuWantsRedraw, setHeavy, refreshOne, toRemoved, fxIf, burstLocked, drawPlusOf, costDestroyBonus, sendToken, canSendToken, tokenHome, attackSymbols, TOKEN_SUPPLY, isSpiritForm, ocActive, braveFits, braveTargets, combineBrave, braveSummon, separateBrave, canSeparate, braveRecheck, braveAfford, cpuBrave, handButtons, minCores, openFieldModal, cpuMain, VERSION, defBuiltin, beginTurn, endStep, newGame, takeFromVoid, checkDepletion, removeSpirit, lvIndex, mirageUsable, cpuCastMain, magicFx, magicText, costAltActive, flagActive, chargeAction, coresSent, startAttackFx, win, recordMatch, HISTORY: () => HISTORY, toggleLog, effectTextHTML, effectLines, titleCase, liveStatusHTML, openZoom, modal, closeModal, startPeek, SETTINGS, SLOTS: () => SLOTS, loadSlots, get ACTIVE_SLOT() { return ACTIVE_SLOT; }, switchSlot, loadPrebuilt, PREBUILT, cpuDeckFor, saveSettings, PACK_IDS, registerPack, clearImported, summonPaid, reviveTargets, doRevive, handUp, contractAdventTargets, doContractAdvent, manifestTargets, doManifest, soulCoreHolder, rng, seedRng, newSeed, runReplay, lastReplay, fireFxMulti, asResolving, replayOf, loadScenario, gameAct, matchSummary, get REPLAY() { return REPLAY; }, soulSource, soulToNexus, fxImmune, residualHTML, cardDetailHTML, setSimDeckB(d, key) { SIM_DECK_B = d; SIM_DECK_B_KEY = key || null; }, activatable, activateFx, cpuActivate, toSoulState, bounceCard, runActions, maybeBurst, flushBursts, summonFree, parseBurst, parseActionList, BURST_WHEN, fireFx, parseEffects, staticBp, FX_ACTIONS, removeNexus, magicUsable, magicTargets, castMagic, flashTiming, cpuFlashChoice, setFormat, validateDeck, legalityOf, banStatus, get FORMAT() { return FORMAT; }, isPC, applyLayout, testSetup, mkInst, draw, keyOfDeck, pickKey, render, takeCores, IMG, cardImgSrc, imgCls, imgSty, importCards, importImages, textToDeck, deckToText, parseCard, loadImages, get PLAYER_DECK() { return PLAYER_DECK; }, get G() { return G; }, startNewGame, checkInvariants, CARDS, PRESET_DECK, humanCan, onNext, engineIdle, runPortRecord, viewerReplayOf, openViewer, replayFromRecord, portRecord, boardSnapshot, sendIntent, applyIntent, seatLoopOpen, cpuAnswer, INTENT_TYPES, cpuTurn, doBattle, summon, tributePay, effCost, effCostM, changeView, legacyPlan, legacyPay, canBlockState, blockedInferior, blockedByMark, canPlayCard, setBurst, fieldList, bpOf, setStep, get SESSION() { return SESSION; }, CPU_PROFILES, cpuProfileName, cpuEval, cpuPlayScore, cpuPlayChoice, cpuLethal, cpuAttackScore, cpuAttackChoice, cpuBlockScore, cpuChooseBlock, setCpuProfile, setSimProfiles(o) { CPU_SIM_PROFILES = Object.assign({}, o || {}); }, lifeValue, symbolAttrs, fieldSymbols, symbolsOn, reductionOf, extraReduction };
 navSync();
 renderLobby();
 loadImages();
@@ -18027,6 +18457,7 @@ function toggleFullscreen() {
   new MutationObserver(soon).observe($('app'), { childList: true, subtree: true });
   window.addEventListener('resize', soon); soon();
 })();
+document.addEventListener('keydown', e => { const t = /** @type {any} */ (e.target); if ((e.key === 'Enter' || e.key === ' ') && t && t.classList && t.classList.contains('why')) { e.preventDefault(); whyToggle(t); } });
 </script>
 </body>
 </html>

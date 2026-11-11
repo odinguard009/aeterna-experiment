@@ -107,12 +107,14 @@ function openFieldFx() {
   const rows = fieldFxRows();
   const lab = { continuous: 'Always on', on: 'Active now', off: 'Not active now', granted: 'Given by another card', BP: 'This turn' };
   const grp = k => { const rs = rows.filter(r => r.key === k); return rs.length ? `<div class="fxgrp ${k === 'opponent' ? 'cpu' : 'you'}"><h4>${k === 'opponent' ? 'CPU Field' : 'Your Field'}</h4>${rs.map(r => `<div class="fxrow ${r.tag === 'off' ? 'off' : ''}"><div class="fxhd"><b>${esc(r.name)}</b><span class="fxtag">${lab[r.tag] || r.tag}</span></div><div class="fxtx">${esc(r.t)}</div></div>`).join('')}</div>` : ''; };
-  const html = rows.length ? `<div class="fx-list">${grp('player')}${grp('opponent')}</div>` : 'No continuous effect is in force on the Field right now.';
+  const pg = k => { const c = playerFx(k); return c.length ? `<div class="fxgrp ${k === 'opponent' ? 'cpu' : 'you'}"><h4>${k === 'opponent' ? 'CPU (player effects)' : 'You (player effects)'}</h4>${c.map(x => `<div class="fxrow"><span class="fxn">${esc(x.t)}</span> ${esc(x.tip)}</div>`).join('')}</div>` : ''; };
+  const pfx = pg('player') + pg('opponent');
+  const html = rows.length || pfx ? `<div class="fx-list">${pfx}${grp('player')}${grp('opponent')}</div>` : 'No continuous effect is in force on the Field right now.';
   uiInfo('Active Effects', html);
 }
 function openLogModal() {
   if (!G) return;
-  uiInfo('Game Log', `<div class="log-list">${G.history.slice(-200).reverse().map(t => `<div>${esc(t)}</div>`).join('')}</div>`);
+  uiInfo('Game Log', `<div class="log-list">${logRowsHTML(G.history.slice(-200).reverse())}</div>`);
 }
 function showRules() {
   uiInfo('Rules coverage (Eternal Ver.17.1 / Standard Ver.1.1)', `

@@ -18,6 +18,9 @@ const MISSIONS = [
 const ACHIEVEMENTS = [
   { n: 'First win', f: s => s.won >= 1 }, { n: '10 wins', f: s => s.won >= 10 }, { n: '50 wins', f: s => s.won >= 50 }, { n: '25 matches', f: s => s.n >= 25 },
   { n: '3 wins in a row', f: s => s.best >= 3 }, { n: '5 wins in a row', f: s => s.best >= 5 }, { n: 'Played both formats', f: s => !!(s.byFmt.eternal && s.byFmt.standard) },
+  { n: '100 wins', f: s => Math.max(s.won, s.life.won) >= 100 }, { n: '200 wins', f: s => Math.max(s.won, s.life.won) >= 200 }, { n: 'Won in 6 turns', f: s => s.fast >= 1 },
+  { n: '10 wins with one colour', f: s => Object.values(s.life.col).some(n => n >= 10) }, { n: 'Won with all six colours', f: s => STAT_COLORS.every(c => s.life.col[c] >= 1) },
+  { n: 'Tag Battle won', f: s => s.life.tag >= 1 }, { n: 'Guided match done', f: s => !!s.life.flags.guided }, { n: 'Perfect quiz round', f: s => !!s.life.flags.quiz },
 ];
 function rankOf(wins) {
   let i = 0; RANKS.forEach((r, k) => { if (wins >= r.w) i = k; });

@@ -4,6 +4,18 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.228.0
+- Lane: U/I (owner task 2026-11-11: gap plan from the Battle Spirits CrossOver comparison, phases 1-5 where the code allows)
+- **CrossOver gap plan: chips for effects on players, Key Card banner, log explanations, Rules Quiz, guided first match, Tag Battle, Gauntlet, achievements, turn timer**
+- Effects on players (Life cap, no Magic / no Accel this battle, cannot lose, blockers locked, unstoppable locks) show as chips under the log line (phone first) and in the Active Effects sheet; display only, read from the same fields the rules read.
+- Key Card banner: the first time a side's Key Card enters the Field, a banner with its art and name crosses the screen (~1.5 s at Normal, Full animations only, queued with the other cues, original CSS).
+- Game log: lines with a known pattern (summon, block, destroy, depleted, Burst, skipped condition ...) get a "?" and open a short explanation in our own words (`13z-why.js`). Lines without a pattern stay plain.
+- Learn page: Rules Quiz (63 questions, three levels, 10 per round, reason after each answer, best score kept) written from `docs/rules/standard-jp-1.1.md`; Guided first match (real match against Easy CPU, coach bar with 7 lessons, Skip step / Exit).
+- Play page: Tag Battle (best of 3, two decks per side, a deck that won cannot be reused, combined 3-copy and Contract check, loser goes first) and Gauntlet (8 named CPU opponents Easy to Hard, progress kept).
+- Achievements: lifetime counters (100 / 200 wins, 10 wins with one colour, all six colours, Tag Battle won, guided match, perfect quiz round, win in 6 turns). Settings: Turn timer (Off / 60 / 120 / 180 s; presses Next at 0, pauses under dialogs).
+- Not done: Password Room / Random / Rank online (needs the server deploy), a per-card "Rule" button in the card sheet (card keywords are already tappable), engine-verified quiz scenarios (the bank is checked for shape and its setup facts, not run through the engine). Budgets raised on purpose: B01 2100 KB, B02 580 KB, B04 310 KB.
+- Tests: `player_fx_chips`, `key_card_cutin`, `log_why`, `rules_quiz`, `tutorial`, `tag_battle`, `lifetime_stats`, `gauntlet`, `turn_timer`.
+
 ## v0.227.2
 - Lane: U/I (owner task 2026-11-10: probe coverage and CI)
 - **Effect probe gets adaptive rounds and a boost mode; weekly CI probe; one more depletion crash fixed**
