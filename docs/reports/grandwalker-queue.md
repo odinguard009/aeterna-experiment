@@ -8,7 +8,7 @@ Rule (owner 2026-11-04): Nexus with 50 or fewer own-family cards (SD44+, pool fa
 | 2 | small | BS74-CX01 The Light-DarkContractor Ometeotl | complete | Lava Fish | 34 | 34 | done |
 | 3 | small | BS74-CX03 The CovenantContractor Mitra | complete | Awakened Dragon | 25 | 25 | done |
 | 4 | small | BS73-CX01 The ForestMasterContractor Yum-Kaax | complete | Fungal Tree | 23 | 23 | done |
-| 5 | small | BS73-CX02 The MagicJewelContractor Morrigan | complete | Prismwing | 24 | 23 | open |
+| 5 | small | BS73-CX02 The MagicJewelContractor Morrigan | complete | Prismwing | 24 | 24 | done |
 | 6 | small | BS73-CX03 The CycleForceContractor Yamato Takeru | OPEN, first | Machine, Force Fighter | 38 | 4 | open |
 | 7 | small | BS72-CX01 The MartialArtsContractor Lugh | OPEN, first | Martial | 27 | 1 | open |
 | 8 | small | BS72-CX02 The NightlyDarknessContractor Nyx | complete | Darkling | 32 | 12 | open |
@@ -41,11 +41,11 @@ Rule (owner 2026-11-04): Nexus with 50 or fewer own-family cards (SD44+, pool fa
 | 35 | large | BS75-CX04 The ChaosContractor Khaos | OPEN, first | Soldier | 65 | 31 | open |
 | 36 | large | BS74-CX02 The NetherContractor Dionysus | OPEN, first | Zombie | 70 | 7 | open |
 | 37 | large | BS71-CX01 The ThunderboltContractor Zeus | OPEN, first | Emperor Beast | 105 | 6 | open |
-| 38 | large | BS70-CX01 The CurseConsortContractor Hera | OPEN, first | Ogre Wizard | 81 | 3 | open |
+| 38 | large | BS70-CX01 The CurseConsortContractor Hera | OPEN, first | Ogre Wizard | 81 | 4 | open |
 | 39 | large | SD69-CX01 The GenesisContractor Brahma | OPEN, first | Ancient Dragon | 91 | 2 | open |
 | 40 | large | BS68-CX01 The SorcererContractor Hades | OPEN, first | Infernal Lord | 57 | 4 | open |
 | 41 | large | BS68-CX02 The SteelContractor Athena | OPEN, first | Android | 81 | 5 | open |
-| 42 | large | BS62-X09 Grandwalker Kukulkan | OPEN, first | Dark Snake | 72 | 6 | open |
+| 42 | large | BS62-X09 Grandwalker Kukulkan | OPEN, first | Dark Snake | 72 | 7 | open |
 | 43 | large | BS55-X09 Grandwalkers Izanagi & Izanami | OPEN, first | Spiritual Beast, Plant Spirit | 83 | 10 | open |
 | 44 | large | BS53-X09 Grandwalker Lakshmi | OPEN, first | Fighting Spirit | 59 | 5 | open |
 | 45 | large | BS51-X08 Grandwalker Amaterasu | OPEN, first | War Dragon, Clever Machine, Vassal, Lord | 63 | 10 | open |
@@ -55,7 +55,7 @@ Rule (owner 2026-11-04): Nexus with 50 or fewer own-family cards (SD44+, pool fa
 | 49 | large | BS50-X11 Grandwalker Tsukuyomi | OPEN, first | Evil Shadow, Youkai | 144 | 15 | open |
 | 50 | large | BS50-X12 Grandwalker of Preservation Vishnu | complete | Armored Dragon | 62 | 7 | open |
 | 51 | large | BS50-X13 Grandwalker Hephaestus | OPEN, first | Artificial Soldier | 107 | 7 | open |
-| 52 | large | BS50-XX02 Grandwalker Zeus-Lolo | OPEN, first | Worldswalker | 229 | 14 | open |
+| 52 | large | BS50-XX02 Grandwalker Zeus-Lolo | OPEN, first | Worldswalker | 229 | 15 | open |
 | 53 | large | BS49-X08 Grandwalker Ares | OPEN, first | Parasite, Shellman | 96 | 8 | open |
 | 54 | large | BS49-X09 Grandwalker Krishna | complete | Armored Dragon | 62 | 7 | open |
 | 55 | large | BS49-X10 Grandwalker Susanoo | OPEN, first | Terra Dragon, Ocean Emperor | 100 | 9 | open |
@@ -71,7 +71,7 @@ Rule (owner 2026-11-04): Nexus with 50 or fewer own-family cards (SD44+, pool fa
 | 65 | large | BS46-CP01 Hinobori Hajime | OPEN, first | Dragon Warrior, Supreme Hero | 56 | 2 | open |
 | 66 | large | BS46-CP02 Rekka Yukimura | OPEN, first | War Dragon, Vassal, Lord | 58 | 8 | open |
 | 67 | large | BS46-X09 Grandwalker Zeus | OPEN, first | Emperor Beast | 105 | 6 | open |
-| 68 | large | BS46-X10 Grandwalker Hera | OPEN, first | Ogre Wizard | 81 | 3 | open |
+| 68 | large | BS46-X10 Grandwalker Hera | OPEN, first | Ogre Wizard | 81 | 4 | open |
 | 69 | large | BS46-X11 Grandwalker Athena | OPEN, first | Android | 81 | 5 | open |
 | 70 | large | BS46-X12 Grandwalker Ra | OPEN, first | Imaginary Beast | 72 | 4 | open |
 | 71 | large | BS45-CP01 Bashin Toppa | OPEN, first | Ancient Dragon | 91 | 2 | open |
@@ -79,4 +79,4 @@ Rule (owner 2026-11-04): Nexus with 50 or fewer own-family cards (SD44+, pool fa
 | 73 | large | BS45-X08 Grandwalker Isis | OPEN, first | Divine Spirit | 94 | 4 | open |
 | 74 | large | BS45-X09 Grandwalker Set | OPEN, first | Beast Head | 100 | 5 | open |
 | 75 | large | BS44-X07 Grandwalker Apollon | OPEN, first | Astral Dragon | 106 | 7 | open |
-| 76 | large | BS44-X08 Grandwalker Osiris | OPEN, first | Dark Snake | 72 | 6 | open |
+| 76 | large | BS44-X08 Grandwalker Osiris | OPEN, first | Dark Snake | 72 | 7 | open |

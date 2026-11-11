@@ -10823,21 +10823,147 @@
   "mechanics": [
    "Neo-Core Charge"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Neo-Core Charge:",
-   "◆When your target Spirit/Nexus is summoned/deployed, you can +1 core to this Nexus.",
-   "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash.",
-   "For each target card among them, +1 core to this Nexus.",
-   "Revive Main - (Once per Turn: Same Name) You can deploy this card from Soul State.",
-   "Contract Field [LV1]",
-   "This Nexus and all your \"Machine\"/\"Force Fighter\" family Nexuses can't be destroyed by the opponent.",
-   "Also, once per turn, when your cards or the opposing cards are returned to the deck via your effects, you can +2 counters.",
-   "{{cs|2}} [LV1] Flash",
-   "(Once per turn, send two cores from this Nexus to the Void) Return every Cost 3 or less card in the opposing Trash to the deckbottom.",
-   "After this effect resolves, return to the deckbottom an opposing Spirit with a cost equal or inferior to your number of counters, or destroy it."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "",
+  "contract": true,
+  "revive": true,
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1
+    ],
+    "optional": true,
+    "match": {
+     "anyOf": [
+      {
+       "family": [
+        "Amahara",
+        "Devotee",
+        "Concluser"
+       ],
+       "costGe": 3,
+       "type": "Spirit"
+      },
+      {
+       "family": [
+        "Amahara",
+        "Devotee",
+        "Concluser"
+       ],
+       "costGe": 3,
+       "type": "Ultimate"
+      }
+     ]
+    },
+    "actions": [
+     {
+      "do": "CORE_TO_SELF",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "DECK_TO_TRASH_CORES",
+      "n": 3,
+      "match": {
+       "anyOf": [
+        {
+         "family": [
+          "Amahara",
+          "Devotee",
+          "Concluser"
+         ],
+         "costGe": 3,
+         "type": "Spirit"
+        },
+        {
+         "family": [
+          "Amahara",
+          "Devotee",
+          "Concluser"
+         ],
+         "costGe": 3,
+         "type": "Ultimate"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NEXUS_SAFE_OPP",
+    "lv": [
+     1
+    ],
+    "match": {
+     "name": [
+      "Yamato Takeru"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NEXUS_SAFE_OPP",
+    "lv": [
+     1
+    ],
+    "match": {
+     "family": [
+      "Machine",
+      "Force Fighter"
+     ],
+     "type": "Nexus"
+    }
+   },
+   {
+    "trigger": "DECK_RETURNED",
+    "lv": [
+     1
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 2,
+      "max": 30
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "cost": {
+     "nexusToVoid": 2
+    },
+    "actions": [
+     {
+      "do": "RETURN_OPP_TRASH_BOTTOM",
+      "costLe": 3
+     },
+     {
+      "do": "RETURN_OR_DESTROY_COUNTERS"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS73-TCP01",

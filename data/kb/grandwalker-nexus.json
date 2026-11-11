@@ -1156,12 +1156,8 @@
     "P25-04"
    ],
    "revival_open": [],
-   "deck_incomplete": [
-    "BS75-CP05"
-   ],
-   "order_cards": [
-    "BS75-CP05"
-   ]
+   "deck_incomplete": [],
+   "order_cards": []
   },
   {
    "id": "BS73-CX03",
@@ -1306,7 +1302,6 @@
     "BS75-CX02"
    ],
    "order_cards": [
-    "BS73-CX03",
     "BS61-035",
     "BS62-037",
     "BS62-042",
@@ -3008,7 +3003,6 @@
     "BS47-021",
     "BS47-022",
     "BS47-024",
-    "BS47-088",
     "BS47-X02",
     "BS48-018",
     "BS48-023",
@@ -3089,7 +3083,6 @@
     "BS47-021",
     "BS47-022",
     "BS47-024",
-    "BS47-088",
     "BS47-X02",
     "BS48-018",
     "BS48-023",
@@ -4427,7 +4420,6 @@
     "SD45-008",
     "BS46-032",
     "BS46-035",
-    "BS46-083",
     "BS47-033",
     "BS47-CP03",
     "BS48-032",
@@ -4526,7 +4518,6 @@
     "SD45-008",
     "BS46-032",
     "BS46-035",
-    "BS46-083",
     "BS47-033",
     "BS47-CP03",
     "BS48-032",
@@ -5560,7 +5551,6 @@
     "BS45-017",
     "BS45-018",
     "BS45-070",
-    "BS45-080",
     "BS46-019",
     "BS46-029",
     "BS46-10THX03",
@@ -5629,7 +5619,6 @@
     "BS45-017",
     "BS45-018",
     "BS45-070",
-    "BS45-080",
     "BS46-019",
     "BS46-029",
     "BS46-10THX03",
@@ -14526,7 +14515,6 @@
     "BS47-083",
     "BS47-086",
     "BS47-087",
-    "BS47-088",
     "BS47-089",
     "BS47-090",
     "BS47-091",
@@ -22779,7 +22767,6 @@
     "BS47-021",
     "BS47-022",
     "BS47-024",
-    "BS47-088",
     "BS47-X02",
     "BS48-018",
     "BS48-023",
@@ -24121,7 +24108,6 @@
     "SD45-008",
     "BS46-032",
     "BS46-035",
-    "BS46-083",
     "BS47-033",
     "BS47-CP03",
     "BS48-032",
@@ -25359,7 +25345,6 @@
     "BS45-017",
     "BS45-018",
     "BS45-070",
-    "BS45-080",
     "BS46-019",
     "BS46-029",
     "BS46-10THX03",
@@ -30143,7 +30128,7 @@
     "name": "The JewelSwordEmpress Bijour-Joyaux",
     "type": "Spirit",
     "cost": 10,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS75-CP06",
@@ -30894,7 +30879,7 @@
     "name": "The JewelSwordEmpress Bijour-Joyaux",
     "type": "Spirit",
     "cost": 10,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS75-CP06",
@@ -33563,7 +33548,7 @@
     "name": "The JewelSwordEmpress Bijour-Joyaux",
     "type": "Spirit",
     "cost": 10,
-    "complete": false
+    "complete": true
    },
    {
     "id": "P25-04",
@@ -36607,7 +36592,7 @@
     "name": "Queen Demon-God",
     "type": "Brave",
     "cost": 4,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS47-X02",
@@ -38586,7 +38571,7 @@
     "name": "Blade Beast Demon-God",
     "type": "Brave",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS46-X03",
@@ -40913,7 +40898,7 @@
     "name": "Dark Snake Demon-God",
     "type": "Brave",
     "cost": 4,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS46-019",
@@ -48867,7 +48852,7 @@
     "name": "The CycleForceContractor Yamato Takeru",
     "type": "Nexus",
     "cost": 4,
-    "complete": false
+    "complete": true
    }
   ],
   "剣刃": [
@@ -53442,7 +53427,7 @@
     "name": "Queen Demon-God",
     "type": "Brave",
     "cost": 4,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS47-089",

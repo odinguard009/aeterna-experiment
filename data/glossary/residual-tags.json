@@ -77605,20 +77605,6 @@
   "M_IF_YOU_DO",
   "M_OPTIONAL"
  ],
- "BS73-CX03": [
-  "A_CORE_TO_SELF",
-  "A_MILL",
-  "A_SOUL_STATE",
-  "A_VOID",
-  "C_LEVEL",
-  "C_ONCE",
-  "K_CONTRACT",
-  "K_REVIVE",
-  "M_OPTIONAL",
-  "T_ACTIVATE",
-  "T_ALLY_LOST",
-  "T_ALLY_SUMMONED"
- ],
  "BS73-TCP01": [
   "A_LIFE_TO_RESERVE",
   "C_LEVEL",
