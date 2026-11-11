@@ -8,8 +8,9 @@ A match does not prove the effect is right (order and edge cases are not seen he
 import argparse, glob, json, os, re, sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+# 2026-11-11: ALLY_BLOCKED counts for an attack head ("(When Attacks) when this Spirit is blocked ...", BS02-013, like BS03-008)
 # JP head -> engine triggers that must ALL be present (a list of alternatives per slash part is not needed: every part must appear)
-ALT = {'summon': {'SUMMONED'}, 'attack': {'ATTACKS', 'BATTLE_WIN', 'ALLY_LIFE_HIT'}, 'destroy': {'DESTROYED', 'LEAVES'}, 'block': {'BLOCKS', 'BATTLE_WIN', 'ATTACKS'},
+ALT = {'summon': {'SUMMONED'}, 'attack': {'ATTACKS', 'BATTLE_WIN', 'ALLY_LIFE_HIT', 'ALLY_BLOCKED'}, 'destroy': {'DESTROYED', 'LEAVES'}, 'block': {'BLOCKS', 'BATTLE_WIN', 'ATTACKS'},
        'end': {'END_STEP'}, 'manifest': {'MANIFEST'}, 'startatk': {'START_ATTACK', 'OPP_START_ATTACK'}}
 HEADS = [('アタックステップ開始', 'startatk'), ('エンドステップ', 'end'), ('顕現', 'manifest'), ('召喚', 'summon'), ('配置時', 'summon'),
          ('アタック', 'attack'), ('ブロック', 'block'), ('破壊', 'destroy'), ('消滅', 'destroy')]
