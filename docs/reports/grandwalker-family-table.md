@@ -113,7 +113,7 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | BS50-X11 Grandwalker Tsukuyomi | Grandwalker | 妖戒 | Youkai |  | 21 | 21 | 3 | 14% | 55 | 17 |
 | BS50-X11 Grandwalker Tsukuyomi | Grandwalker | 天渡 | Celeste |  | 177 | 177 | 10 | 6% | 177 | 10 |
 | BS50-X11 Grandwalker Tsukuyomi | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |
-| BS50-X12 Grandwalker of Preservation Vishnu | Grandwalker | 甲竜 | Armored Dragon |  | 48 | 48 | 6 | 12% | 85 | 18 |
+| BS50-X12 Grandwalker of Preservation Vishnu | Grandwalker | 甲竜 | Armored Dragon |  | 48 | 48 | 7 | 15% | 85 | 19 |
 | BS50-X12 Grandwalker of Preservation Vishnu | Grandwalker | 天渡 | Celeste |  | 177 | 177 | 10 | 6% | 177 | 10 |
 | BS50-X12 Grandwalker of Preservation Vishnu | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |
 | BS50-X13 Grandwalker Hephaestus | Grandwalker | 造兵 | Artificial Soldier |  | 81 | 81 | 7 | 9% | 167 | 29 |
@@ -125,7 +125,7 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | BS49-X08 Grandwalker Ares | Grandwalker | 殻人 | Shellman |  | 79 | 79 | 4 | 5% | 181 | 29 |
 | BS49-X08 Grandwalker Ares | Grandwalker | 天渡 | Celeste |  | 177 | 177 | 10 | 6% | 177 | 10 |
 | BS49-X08 Grandwalker Ares | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |
-| BS49-X09 Grandwalker Krishna | Grandwalker | 甲竜 | Armored Dragon |  | 48 | 48 | 6 | 12% | 85 | 18 |
+| BS49-X09 Grandwalker Krishna | Grandwalker | 甲竜 | Armored Dragon |  | 48 | 48 | 7 | 15% | 85 | 19 |
 | BS49-X09 Grandwalker Krishna | Grandwalker | 天渡 | Celeste |  | 177 | 177 | 10 | 6% | 177 | 10 |
 | BS49-X09 Grandwalker Krishna | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |
 | BS49-X10 Grandwalker Susanoo | Grandwalker | 地竜 | Terra Dragon |  | 49 | 49 | 7 | 14% | 153 | 63 |
@@ -191,7 +191,7 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | BS46-X11 Grandwalker Athena | Grandwalker | 機人 | Android |  | 74 | 74 | 5 | 7% | 144 | 31 |
 | BS46-X11 Grandwalker Athena | Grandwalker | 界渡 | Worldswalker | yes | 200 | 200 | 14 | 7% | 200 | 14 |
 | BS46-X11 Grandwalker Athena | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |
-| BS46-X12 Grandwalker Ra | Grandwalker | 想獣 | Imaginary Beast |  | 57 | 57 | 4 | 7% | 165 | 36 |
+| BS46-X12 Grandwalker Ra | Grandwalker | 想獣 | Imaginary Beast |  | 57 | 57 | 5 | 9% | 165 | 37 |
 | BS46-X12 Grandwalker Ra | Grandwalker | 界渡 | Worldswalker | yes | 200 | 200 | 14 | 7% | 200 | 14 |
 | BS46-X12 Grandwalker Ra | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |
 | BS46-XX02 Grandwalker Antarc | Grandwalker | 調査員 | Investigator |  | 9 | 9 | 9 | 100% | 17 | 14 |

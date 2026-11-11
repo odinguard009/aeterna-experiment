@@ -46,3 +46,40 @@ test('K-1716 action key againPer (BS60-055): -5000 BP once, plus once more for e
   assert.equal(r.c6, 3, j);      // six counters: two more activations
   assert.deepEqual(r.bad, [false, true, true], j);      // a bad per type or n is refused at load
 });
+
+test('K-1717 action key may (BS60-045 "Then, you can return ..."): CPU uses it, a human who says no skips only that action', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const run = async (cpu, answer, count) => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = cpu; O.cpu = true; G.active = P.key;
+      const s = BS.mkInst('BS60-045'); s.cores = 1; P.spirits = [s]; P.count = count;
+      O.spirits = Object.keys(BS.CARDS).filter(id => BS.CARDS[id].type === 'Spirit' && (BS.CARDS[id].levels || []).length).slice(0, 3).map(id => { const t = BS.mkInst(id); t.cores = 1; return t; });
+      const old = ask; let asked = 0; ask = async () => { asked++; return answer; };
+      try { await BS.fireFx(P, 'ATTACKS', s, {}); } finally { ask = old; }
+      return { left: O.spirits.length, count: P.count, asked }; };
+    const pa = x => !!BS.parseActionList([{ do: 'DRAW', n: 1, may: x }]).error;
+    return { cpu: await run(true, false, 0), no: await run(false, false, 0), yes: await run(false, true, 0), six: await run(true, false, 4), bad: [pa(true), pa(false), pa('y')],
+      ok: BS.CARDS['BS60-045'].partial === false && BS.CARDS['BS60-057'].partial === false && BS.CARDS['BS60-057'].overCount.count === 6 };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.ok(r.ok, j);
+  assert.deepEqual([r.cpu.left, r.cpu.count, r.cpu.asked], [2, 2, 0], j);      // CPU: counter +2, one returned, never asked
+  assert.equal(r.no.left, 3, j); assert.equal(r.no.count, 2, j); assert.ok(r.no.asked >= 1, j);      // human "no": the counter still rises
+  assert.equal(r.yes.left, 2, j);
+  assert.equal(r.six.left, 1, j);      // 4 + 2 = 6 counters: two returned
+  assert.deepEqual(r.bad, [false, true, true], j);
+});
+
+test('K-1718 BS60-057 During OC (6 counters): When Attacks summons a Golden Cloud Spirit from the Hand for free; below OC it does not', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const gc = Object.keys(BS.CARDS).find(id => BS.CARDS[id].type === 'Spirit' && (BS.CARDS[id].families || []).includes('Golden Cloud') && BS.CARDS[id].cost <= 3 && !(BS.CARDS[id].effects || []).some(e => e.trigger === 'SUMMONED'));
+    const run = async count => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key;
+      const s = BS.mkInst('BS60-057'); s.cores = 1; P.spirits = [s]; P.count = count; P.hand = [BS.mkInst(gc)]; P.void = 20; O.spirits = [];
+      await BS.fireFx(P, 'ATTACKS', s, {}); return { hand: P.hand.length, field: P.spirits.length, oc: BS.ocActive(s) }; };
+    return { gc, below: await run(5), at: await run(6) };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.ok(r.gc, j);
+  assert.deepEqual([r.below.oc, r.below.hand, r.below.field], [false, 1, 1], j);
+  assert.deepEqual([r.at.oc, r.at.hand, r.at.field], [true, 0, 2], j);
+});

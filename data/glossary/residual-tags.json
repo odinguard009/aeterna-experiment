@@ -51707,20 +51707,6 @@
   "C_OPP_TURN",
   "T_SUMMONED"
  ],
- "BS60-045": [
-  "A_COUNTER",
-  "C_COUNTER",
-  "C_LEVEL",
-  "K_ADVENT",
-  "K_ARMOR",
-  "K_BRAVE",
-  "K_ULTIMATE",
-  "M_BY_DOING",
-  "M_OPTIONAL",
-  "M_THEN",
-  "S_UNAFFECTED",
-  "T_ADVENT"
- ],
  "BS60-046": [
   "A_COUNTER",
   "A_REFRESH",
@@ -51800,17 +51786,6 @@
   "A_VOID",
   "C_LEVEL",
   "M_OPTIONAL"
- ],
- "BS60-057": [
-  "A_BP_MINUS",
-  "A_SUMMON_FREE",
-  "C_COUNTER",
-  "C_LEVEL",
-  "K_ADVENT",
-  "M_BY_DOING",
-  "M_OPTIONAL",
-  "T_ADVENT",
-  "T_ATTACKS"
  ],
  "BS60-058": [
   "A_LIFE_TO_TRASH",

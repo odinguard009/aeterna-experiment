@@ -614,3 +614,4 @@ Test FS02 (`tests/unit/fx_schema.test.mjs`) compares the schema with the live en
 - v584 (Lane K): actions OPP_CARD_LOCK_TURN and BP_SET (BS75-CP05; note added with v585).
 - v585 (Lane K, S-0528 BS60 wave): REFRESH_SPIRIT key `sameFamily` (with `count`: "Target a family. Refresh N of your Spirits in it"; each pick shares a family with the picks before it) (BS60-CP02, BSC05-024).
 - v586 (Lane K, S-0528 BS60 wave): generic action key `againPer {per: {type, side?}, n}` ("for every N <per>, this effect activates once more": the action runs once, then floor(count / n) more times while it can; checked in parseActionList, run in runActions) (BS60-055).
+- v587 (Lane K, S-0528 BS60 wave): generic action key `may: true` ("Then, you can <action>": a human owner is asked before that action, the CPU uses it; skipped -> `prev` false) (BS60-045). BS60-057 / BS60-045 use `contractAdvent` + `overCount` from the official OC line (《OC条件：カウントN以上》).
