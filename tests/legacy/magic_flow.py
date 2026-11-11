@@ -72,7 +72,8 @@ with sync_playwright() as p:
         pg.evaluate("1")
         txt=pg.inner_text('#peek-text'); chk(T+'payment selecting',True,txt[:80])
         # reserve + button
-        if pg.locator("#peek-btns .modal-btn",has_text='Reserve +').count(): pg.locator("#peek-btns .modal-btn",has_text='Reserve +').click(); pg.wait_for_timeout(100)
+        rp=pg.locator("#peek-btns .modal-btn",has_text='Reserve +')   # the dialog opens prefilled since v0.226.0: "Reserve +" is disabled when the Reserve is already fully selected
+        if rp.count() and rp.is_enabled(): rp.click(); pg.wait_for_timeout(100)
         pb=pg.locator("#peek-btns .modal-btn",has_text='Pay (')
         if pb.count() and pb.is_enabled(): pb.click(); pg.wait_for_timeout(300)
         else:
