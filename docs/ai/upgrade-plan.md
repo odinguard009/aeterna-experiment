@@ -52,7 +52,7 @@ The owner lifted every working limit in `CLAUDE.md`, the memory and `docs/ai/*` 
 
 ## Status at the end of the 2026-11-11 session
 - Released: v0.230.0, v0.231.0, v0.232.0, v0.232.1 (CI green on v0.230.0 after one red run on R4-01, on v0.232.0 and on v0.232.1; v0.231.0 had one red CI run on budget B13 and was released together with v0.232.0). Regression: success on v0.230.0 (43086009068), v0.232.0 (43091152090) and v0.232.1 (43093867446).
-- Cards: 2,936 complete at the start, 3,139 at the end (+203): 1 Morrigan card with two generic actions, 96 reprint twins, 106 by hand in nine sweep batches; 317 cards recorded in the ledger with what they need.
+- Cards: 2,936 complete at the start, 3,139 at the end by the repo counter `docs/reports/card-counts.json` (+203). The sweep ledger lists 206 finished cards (96 reprint twins, 110 by hand in nine batches) and 197 recorded with what they need; with the Morrigan card that is 207 finished, four more than the counter's difference. The four were not traced (the counter and the ledger count different sets); the counter is the number to quote.
 - Done besides cards: Regression green again (two test fixes), the PC hand-tag overlap, a shorter `CLAUDE.md`, lazy pack parsing (phone start-up 3.5-3.8 s to 2.6-3.1 s at 4x CPU slowdown).
 - Not started: phase 3 (CPU state clone + lookahead), phase 4 (animation, sound, the three phone polish items listed under "Seen, not changed"), phase 5 except lazy parsing (per-card Rule button, engine-verified quiz, test time), phase 6 (online design), the Yamato Takeru deck. Next session starts with `python3 tools/k_sweep.py list --types Spirit --chars 200 --clauses 3` and `python3 tools/k_sweep.py demand`.
 
