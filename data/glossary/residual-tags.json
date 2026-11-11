@@ -5465,11 +5465,6 @@
   "M_THEN",
   "M_UP_TO"
  ],
- "BS18-075": [
-  "K_BURST",
-  "M_THEN",
-  "T_ALLY_LOST"
- ],
  "BS18-077": [
   "A_RETURN_TRASH",
   "A_TRASH_TO_RESERVE"
@@ -15793,10 +15788,6 @@
   "K_BRAVE",
   "M_OPTIONAL",
   "T_ATTACKS"
- ],
- "BS35-068": [
-  "A_EXHAUST",
-  "K_BRAVE"
  ],
  "BS35-069": [
   "A_DESTROY_NEXUS",
@@ -26921,11 +26912,6 @@
   "K_ULTIMATE",
   "T_ATTACKS"
  ],
- "BS45-080": [
-  "A_EXHAUST",
-  "K_BRAVE",
-  "T_ATTACKS"
- ],
  "BS45-081": [
   "A_EXHAUST",
   "A_VOID",
@@ -27846,12 +27832,6 @@
   "T_DESTROYED",
   "T_DURING_BRAVE",
   "T_SUMMONED"
- ],
- "BS46-083": [
-  "A_EXHAUST",
-  "K_BRAVE",
-  "K_ULTIMATE",
-  "T_ATTACKS"
  ],
  "BS46-084": [
   "A_VOID",
@@ -28803,12 +28783,6 @@
   "K_ULTIMATE",
   "M_OPTIONAL",
   "T_ATTACKS"
- ],
- "BS47-088": [
-  "A_EXHAUST",
-  "C_LEVEL",
-  "K_BRAVE",
-  "T_SUMMONED"
  ],
  "BS47-089": [
   "A_BOUNCE",

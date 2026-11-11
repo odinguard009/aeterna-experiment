@@ -175,3 +175,21 @@ test('K-1187 battle wins, braved TREAT_LV3, hand discard (BS05-022, BS34-056, BS
   assert.equal(r.awRef, true, JSON.stringify(r)); assert.equal(r.selfStay, true, JSON.stringify(r)); assert.equal(r.destroyed, 1, JSON.stringify(r));
   assert.ok(r.lv1 === 3 && r.lv0 < 3, JSON.stringify(r)); assert.equal(r.hand, 3, JSON.stringify(r)); assert.equal(r.hand5, 5, JSON.stringify(r));
 });
+
+test('K-1188 Brave idle in Spirit form, braved attack effects, Flash Burst Magic (BS35-068, BS47-088, BS45-080, BS46-083, BS18-075)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key; G.step = 5;
+    const mk = (id, n) => { const s = BS.mkInst(id); s.cores = n; return s; }; const out = {};
+    const br = mk('BS35-068', 2); P.spirits = [br]; out.cantA = BS.cantAttack(P, br); out.cantB = !BS.canBlockState(P, br);
+    const sp = Object.values(BS.CARDS).find(c => c.type === 'Spirit' && c.cost <= 3 && !(c.effects || []).length);
+    const host = mk(sp.id, 2); host.brave = BS.mkInst('BS45-080'); P.spirits = [host]; const tgt = mk(sp.id, 3); O.spirits = [tgt];
+    out.cantHost = BS.cantAttack(P, host); await BS.fireFx(P, 'ATTACKS', host); out.moved = 3 - tgt.cores;
+    const h2 = mk(sp.id, 2); h2.brave = BS.mkInst('BS46-083'); P.spirits = [h2]; O.life = 5; const l0 = O.life;
+    await BS.fireFxMulti([{ owner: P, trigger: 'BATTLE_WIN', src: h2, ctx: { subject: h2, attacking: true } }]); out.life = l0 - O.life;
+    const h3 = mk(sp.id, 2); P.spirits = [h3]; const l1 = O.life; await BS.fireFxMulti([{ owner: P, trigger: 'BATTLE_WIN', src: h3, ctx: { subject: h3, attacking: true } }]); out.noBrave = l1 - O.life;
+    const w = mk('BS47-088', 1); P.spirits = [w]; P.hand = []; P.deck = Array.from({ length: 5 }, () => BS.mkInst(sp.id)); await BS.fireFx(P, 'SUMMONED', w); out.draw = P.hand.length;
+    out.ok = ['BS35-068', 'BS47-088', 'BS45-080', 'BS46-083', 'BS18-075'].every(k => BS.CARDS[k].fxComplete !== false) && BS.CARDS['BS18-075'].burst.thenFlash === true; return out; })()`);
+  assert.equal(r.ok, true, JSON.stringify(r)); assert.equal(r.cantA, true, JSON.stringify(r)); assert.equal(r.cantB, true, JSON.stringify(r));
+  assert.equal(r.cantHost, false, JSON.stringify(r)); assert.equal(r.moved, 1, JSON.stringify(r)); assert.equal(r.life, 1, JSON.stringify(r));
+  assert.equal(r.noBrave, 0, JSON.stringify(r)); assert.equal(r.draw, 1, JSON.stringify(r));
+});
