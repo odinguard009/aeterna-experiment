@@ -16,7 +16,9 @@ async function runActions(c, e, trg) {
     c.ctx.did = true;
     const by = G.fxBy, bySrc = G.fxSrc; G.fxBy = c.p.key; G.fxSrc = c.src;                 // v0.73: whose effect is resolving (LEAVES / byOppFx: "due to opposing effects", depletion and returns included)
     const cw = coreWatchBegin(), hs = c.p.hand.slice();
-    try { await FX_ACTIONS[a.do].run(c, chargeAction(c, a)); } finally { G.fxBy = by; G.fxSrc = bySrc; }
+    try { await FX_ACTIONS[a.do].run(c, chargeAction(c, a));
+      if (a.againPer) for (let k = Math.floor(perCount(c.p, a.againPer.per, c.opp) / a.againPer.n); k > 0 && !G.over; k--) { const d = FX_ACTIONS[a.do]; if (d.can && !d.can(c, a)) break; await d.run(c, chargeAction(c, a)); }      // v586 againPer: "for every N <per>, this effect activates once more" (the count is read once, after the first activation)
+    } finally { G.fxBy = by; G.fxSrc = bySrc; }
     await coreWatchEnd(cw, c.src); await ownDiscardCheck(c, hs);
     last = c.ctx.did !== false;
     if (a.cost && !last) return;                        // v0.43: a cost that could not be paid stops the rest of the effect

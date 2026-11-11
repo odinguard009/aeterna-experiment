@@ -24,7 +24,7 @@ Rule (owner 2026-11-04): Nexus with 50 or fewer own-family cards (SD44+, pool fa
 | 18 | small | BS61-X09 Grandwalker Tezcatlipoca | OPEN, first | Armored Beast | 33 | 2 | open |
 | 19 | small | BS59-X09 Grandwalker Chronos | OPEN, first | Chrownos | 29 | 1 | open |
 | 20 | small | BS58-X09 Grandwalker Parvati | OPEN, first | Hunter Beast | 46 | 4 | open |
-| 21 | small | BS52-X07 Grandwalker Demeter | OPEN, first | Dark Artes | 44 | 0 | open |
+| 21 | small | BS52-X07 Grandwalker Demeter | OPEN, first | Dark Artes | 44 | 1 | open |
 | 22 | small | BS52-X08 The GuideGirl Vina | OPEN, first | (pool or cost-only: Nexus card only) | 0 | 0 | open |
 | 23 | small | BS51-XX03 Grandwalker Alex-Lolo | complete | (pool or cost-only: Nexus card only) | 0 | 0 | done |
 | 24 | small | BS50-CP01 Soaring Grandwalker Alex | complete | (pool or cost-only: Nexus card only) | 0 | 0 | done |
@@ -76,7 +76,7 @@ Rule (owner 2026-11-04): Nexus with 50 or fewer own-family cards (SD44+, pool fa
 | 70 | large | BS46-X12 Grandwalker Ra | OPEN, first | Imaginary Beast | 72 | 4 | open |
 | 71 | large | BS45-CP01 Bashin Toppa | OPEN, first | Ancient Dragon | 91 | 4 | open |
 | 72 | large | BS45-CP02 Rei the Number One Star | OPEN, first | Incarnate, Dragon | 92 | 12 | open |
-| 73 | large | BS45-X08 Grandwalker Isis | OPEN, first | Divine Spirit | 94 | 5 | open |
+| 73 | large | BS45-X08 Grandwalker Isis | OPEN, first | Divine Spirit | 94 | 6 | open |
 | 74 | large | BS45-X09 Grandwalker Set | OPEN, first | Beast Head | 100 | 5 | open |
 | 75 | large | BS44-X07 Grandwalker Apollon | OPEN, first | Astral Dragon | 106 | 7 | open |
 | 76 | large | BS44-X08 Grandwalker Osiris | OPEN, first | Dark Snake | 72 | 6 | open |

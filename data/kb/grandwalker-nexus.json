@@ -8517,7 +8517,6 @@
     "SD59-004",
     "SD59-TX01",
     "SD59-X01",
-    "BS60-055",
     "BS63-064",
     "BS63-065",
     "BS64-046",
@@ -8554,7 +8553,6 @@
     "BS47-057",
     "BS51-10THX02",
     "BS53-CP07",
-    "BS60-055",
     "BS63-064",
     "BS63-065",
     "BS64-046",
@@ -24407,7 +24405,6 @@
     "BS59-044",
     "BS59-048",
     "BS60-054",
-    "BS60-055",
     "BS61-051",
     "BS62-047",
     "BS63-064",
@@ -46655,7 +46652,7 @@
     "name": "The FallenAngelia Rix-Tetra",
     "type": "Spirit",
     "cost": 4,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS63-064",
@@ -62462,7 +62459,7 @@
     "name": "The FallenAngelia Rix-Tetra",
     "type": "Spirit",
     "cost": 4,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS61-051",

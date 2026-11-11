@@ -89,7 +89,7 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | BS55-X09 Grandwalkers Izanagi & Izanami | Grandwalker | 樹魔 | Plant Spirit |  | 42 | 42 | 5 | 12% | 78 | 26 |
 | BS53-X09 Grandwalker Lakshmi | Grandwalker | 闘神 | Fighting Spirit |  | 50 | 50 | 5 | 10% | 177 | 33 |
 | BS53-X09 Grandwalker Lakshmi | Grandwalker | 起幻 | Primal |  | 275 | 275 | 46 | 17% | 275 | 46 |
-| BS52-X07 Grandwalker Demeter | Grandwalker | 導魔 | Dark Artes |  | 33 | 33 | 0 | 0% | 58 | 4 |
+| BS52-X07 Grandwalker Demeter | Grandwalker | 導魔 | Dark Artes |  | 33 | 33 | 1 | 3% | 58 | 5 |
 | BS52-X07 Grandwalker Demeter | Grandwalker | 起幻 | Primal |  | 275 | 275 | 46 | 17% | 275 | 46 |
 | BS52-X08 The GuideGirl Vina | Grandwalker | 起幻 | Primal |  | 275 | 275 | 46 | 17% | 275 | 46 |
 | BS51-X08 Grandwalker Amaterasu | Grandwalker | 武竜 | War Dragon |  | 26 | 26 | 2 | 8% | 66 | 7 |
@@ -203,7 +203,7 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | BS45-X07 Grandwalker Hermes | Grandwalker | 剣獣 | Blade Beast |  | 123 | 123 | 39 | 32% | 255 | 77 |
 | BS45-X07 Grandwalker Hermes | Grandwalker | 界渡 | Worldswalker | yes | 200 | 200 | 14 | 7% | 200 | 14 |
 | BS45-X07 Grandwalker Hermes | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |
-| BS45-X08 Grandwalker Isis | Grandwalker | 天霊 | Divine Spirit |  | 81 | 81 | 4 | 5% | 207 | 32 |
+| BS45-X08 Grandwalker Isis | Grandwalker | 天霊 | Divine Spirit |  | 81 | 81 | 5 | 6% | 207 | 33 |
 | BS45-X08 Grandwalker Isis | Grandwalker | 界渡 | Worldswalker | yes | 200 | 200 | 14 | 7% | 200 | 14 |
 | BS45-X08 Grandwalker Isis | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |
 | BS45-X09 Grandwalker Set | Grandwalker | 獣頭 | Beast Head |  | 90 | 90 | 5 | 6% | 190 | 39 |
