@@ -3581,9 +3581,6 @@
   "A_EXHAUST",
   "A_REFRESH"
  ],
- "BSC05-024": [
-  "A_REFRESH"
- ],
  "BSC05-025": [
   "A_BP_PLUS",
   "A_REFRESH",
@@ -83284,9 +83281,6 @@
   "K_GRANDWALKER",
   "M_IF_YOU_DO",
   "M_OPTIONAL"
- ],
- "BS60-CP02": [
-  "A_REFRESH"
  ],
  "BS61-CP02": [
   "A_DESTROY_BP",

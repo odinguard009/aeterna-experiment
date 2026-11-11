@@ -611,3 +611,5 @@ Test FS02 (`tests/unit/fx_schema.test.mjs`) compares the schema with the live en
 - v581 (Lane K): trigger BED_SENT (a Fungal Bed Token is sent out; SEND_TOKEN wrapper in 02z), STATIC flag FLASH_COST_LOCK (Magic only), action REVEAL_BED_SUMMON {n, match} (BS73-TX02 / TX02B).
 - v582 (Lane K): STATIC flag EXHAUST_UNPREVENTABLE (BS75-CP03; EXHAUST_OPP / HEAVY_EXHAUST_OPP ignore Soul State immunity for Fungal Tree sources / Yum-Kaax).
 - v583 (Lane K): trigger FLASH_RESOLVED (after your Flash Magic / Flash Invoke effect resolves; Release), REBIRTH_FLIP keys `coresGe` and `trimLv1`, FREE_REDUCTION key `oppAtk`, actions SELF_UNAFFECTED_TURN and NO_LOSE_NEXT_TURN (BS73-TX04 / TX04B).
+- v584 (Lane K): actions OPP_CARD_LOCK_TURN and BP_SET (BS75-CP05; note added with v585).
+- v585 (Lane K, S-0528 BS60 wave): REFRESH_SPIRIT key `sameFamily` (with `count`: "Target a family. Refresh N of your Spirits in it"; each pick shares a family with the picks before it) (BS60-CP02, BSC05-024).

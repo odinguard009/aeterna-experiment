@@ -1686,13 +1686,22 @@
   "image": "BS60-CP02.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Flash",
-   "Target a family.",
-   "Refresh three Spirits of the target family you control."
-  ],
-  "note": "Reprint of BS03-129 (same name and stats), added v0.210.0 from the official product list."
+  "fxComplete": true,
+  "note": "Reprint of BS03-129 (same name and stats), added v0.210.0 from the official product list. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REFRESH_SPIRIT",
+     "count": 3,
+     "sameFamily": true
+    }
+   ]
+  }
  },
  {
   "id": "BS60-CP03",

@@ -17669,13 +17669,23 @@
   "image": "BSC05-024.png",
   "block": "P",
   "saga": 2,
-  "fxComplete": false,
-  "residual": [
-   "Flash",
-   "Target a family. Refresh two of your Spirits with the targeted family."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "R",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REFRESH_SPIRIT",
+     "count": 2,
+     "sameFamily": true
+    }
+   ]
+  }
  },
  {
   "id": "BSC05-025",

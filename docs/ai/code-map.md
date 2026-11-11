@@ -71,7 +71,7 @@ endOfBattle, symAllColorsOn, soulTreated
 ## packages/engine/src/02p-effects-shared-shapes.js (621 lines, ~15k tokens)
 cardTeams, allHaveShapeOK, allHaveOK, winRiderRun, fxOppMark, blockTaxOK, payAtkTax, payBlockTax, blockedInferior, unblockableLow, shamanNoBlock, blockedByMark, rumbleNOf
 
-## packages/engine/src/02q-effects-actions-own.js (251 lines, ~7.7k tokens)
+## packages/engine/src/02q-effects-actions-own.js (252 lines, ~7.8k tokens)
 
 
 ## packages/engine/src/02r-effects-actions-deck.js (146 lines, ~5.2k tokens)
