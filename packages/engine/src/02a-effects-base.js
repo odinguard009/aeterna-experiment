@@ -381,6 +381,7 @@ function staticBp(i) {
       if (e.lv && !e.lv.includes(L)) continue;
       if (e.oc && !ocActive(src)) continue;
       if ((e.to || 'self') === 'self' ? src !== i : (e.match != null && !fxMatch(CARDS[i.id], e.match, i))) continue;
+      if (e.other && src === i) continue;      // 2026-11 sweep: "all your other Spirits gain +N BP" (P084): the source itself is left out
       if (e.targetRefreshed && i.exhausted) continue;      // v132 "Spirits in refreshed state gain +N BP"
       if (e.attackingOnly && G.attacker !== i) continue;
       if (e.blockingOnly && G.blocker !== i) continue;           // v0.159 (During Block)

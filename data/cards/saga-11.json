@@ -22330,13 +22330,27 @@
   "bicon": [
    "7"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV2] (Either Attack Step)",
-   "Every \"Sleeves\" family Spirit you control gains +1000 BP."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "match": {
+     "family": [
+      "Sleeves"
+     ]
+    },
+    "if": {
+     "step": "ATTACK"
+    }
+   }
+  ]
  },
  {
   "id": "CB13-002",

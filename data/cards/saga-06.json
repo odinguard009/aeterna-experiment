@@ -20650,13 +20650,30 @@
   "image": "BSC22-029.png",
   "block": "P",
   "saga": 6,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2]",
-   "While there is any Red Spirit/Nexus on your Field, this Spirit gains +1000 BP."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "ctrl": {
+      "n": 1,
+      "type": "Spirit",
+      "colors": [
+       "red"
+      ],
+      "nexus": true
+     }
+    }
+   }
+  ]
  },
  {
   "id": "BSC22-030",
@@ -22696,13 +22713,27 @@
   "image": "BSC22-076.png",
   "block": "P",
   "saga": 6,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2]",
-   "While you control any \"Armored Dragon\" family Spirit, this Spirit gains +1000 BP."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "ctrl": {
+      "n": 1,
+      "type": "Spirit",
+      "family": "Armored Dragon"
+     }
+    }
+   }
+  ]
  },
  {
   "id": "BSC22-077",
@@ -22831,13 +22862,29 @@
   "image": "BSC22-079.png",
   "block": "P",
   "saga": 6,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2]",
-   "While you control any Green spirit, this Spirit gains +1000 BP."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "ctrl": {
+      "n": 1,
+      "type": "Spirit",
+      "colors": [
+       "green"
+      ]
+     }
+    }
+   }
+  ]
  },
  {
   "id": "BSC22-080",
@@ -23202,13 +23249,23 @@
   "image": "BSC22-088.png",
   "block": "P",
   "saga": 6,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2]",
-   "This Spirit gains +1000 BP for each Nexus you control."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "per": {
+     "type": "Nexus"
+    }
+   }
+  ]
  },
  {
   "id": "BSC22-089",

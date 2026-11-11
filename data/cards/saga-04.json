@@ -1654,13 +1654,34 @@
   "image": "BS19-035.jpg",
   "block": "19",
   "saga": 4,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] Cards can't be discarded from either deck.",
-   "[LV2] (Opposing Turn) All your exhausted Spirits gain +2000 BP."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DECK_DISCARD",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "match": {
+     "exhausted": true
+    },
+    "if": {
+     "oppTurn": true
+    }
+   }
+  ]
  },
  {
   "id": "BS19-036",

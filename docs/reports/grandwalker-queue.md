@@ -42,7 +42,7 @@ Rule (owner 2026-11-04): Nexus with 50 or fewer own-family cards (SD44+, pool fa
 | 36 | large | BS74-CX02 The NetherContractor Dionysus | OPEN, first | Zombie | 70 | 7 | open |
 | 37 | large | BS71-CX01 The ThunderboltContractor Zeus | OPEN, first | Emperor Beast | 105 | 6 | open |
 | 38 | large | BS70-CX01 The CurseConsortContractor Hera | OPEN, first | Ogre Wizard | 81 | 3 | open |
-| 39 | large | SD69-CX01 The GenesisContractor Brahma | OPEN, first | Ancient Dragon | 91 | 2 | open |
+| 39 | large | SD69-CX01 The GenesisContractor Brahma | OPEN, first | Ancient Dragon | 91 | 3 | open |
 | 40 | large | BS68-CX01 The SorcererContractor Hades | OPEN, first | Infernal Lord | 57 | 4 | open |
 | 41 | large | BS68-CX02 The SteelContractor Athena | OPEN, first | Android | 81 | 5 | open |
 | 42 | large | BS62-X09 Grandwalker Kukulkan | OPEN, first | Dark Snake | 72 | 6 | open |
@@ -59,12 +59,12 @@ Rule (owner 2026-11-04): Nexus with 50 or fewer own-family cards (SD44+, pool fa
 | 53 | large | BS49-X08 Grandwalker Ares | OPEN, first | Parasite, Shellman | 96 | 8 | open |
 | 54 | large | BS49-X09 Grandwalker Krishna | complete | Armored Dragon | 62 | 8 | open |
 | 55 | large | BS49-X10 Grandwalker Susanoo | OPEN, first | Terra Dragon, Ocean Emperor | 100 | 9 | open |
-| 56 | large | BS49-XX02 Grandwalker Guren | OPEN, first | Ancient Dragon | 91 | 2 | open |
+| 56 | large | BS49-XX02 Grandwalker Guren | OPEN, first | Ancient Dragon | 91 | 3 | open |
 | 57 | large | BS48-SP01 Bashin Dan | OPEN, first | Astral Dragon, Astral Soul, Astral Deity, Galaxian | 183 | 8 | open |
 | 58 | large | BS48-SP02 The Moonlight Barone | OPEN, first | Armed Machine, Astral Soul, Astral Deity, Galaxian | 199 | 7 | open |
-| 59 | large | BS48-X08 Grandwalker of Creation Brahma | complete | Ancient Dragon | 91 | 2 | open |
+| 59 | large | BS48-X08 Grandwalker of Creation Brahma | complete | Ancient Dragon | 91 | 3 | open |
 | 60 | large | BS48-XX02 Grandwalker Lilia | OPEN, first | Astral Deity, Galaxian, Astral Soul | 83 | 1 | open |
-| 61 | large | BS47-CP07 Clash King Dan | OPEN, first | Reptile Beast, Terra Dragon, Winged Dragon, Ancient Dragon, Astral Dragon | 333 | 42 | open |
+| 61 | large | BS47-CP07 Clash King Dan | OPEN, first | Reptile Beast, Terra Dragon, Winged Dragon, Ancient Dragon, Astral Dragon | 333 | 43 | open |
 | 62 | large | BS47-X07 Grandwalker Horus | OPEN, first | Winged Beast | 87 | 13 | open |
 | 63 | large | BS47-X08 Grandwalker Thoth | OPEN, first | Armed Machine | 123 | 6 | open |
 | 64 | large | BS47-X09 Grandwalker Poseidon | OPEN, first | Fusion Beast | 74 | 1 | open |
@@ -74,9 +74,9 @@ Rule (owner 2026-11-04): Nexus with 50 or fewer own-family cards (SD44+, pool fa
 | 68 | large | BS46-X10 Grandwalker Hera | OPEN, first | Ogre Wizard | 81 | 3 | open |
 | 69 | large | BS46-X11 Grandwalker Athena | OPEN, first | Android | 81 | 5 | open |
 | 70 | large | BS46-X12 Grandwalker Ra | OPEN, first | Imaginary Beast | 72 | 4 | open |
-| 71 | large | BS45-CP01 Bashin Toppa | OPEN, first | Ancient Dragon | 91 | 2 | open |
+| 71 | large | BS45-CP01 Bashin Toppa | OPEN, first | Ancient Dragon | 91 | 3 | open |
 | 72 | large | BS45-CP02 Rei the Number One Star | OPEN, first | Incarnate, Dragon | 92 | 12 | open |
-| 73 | large | BS45-X08 Grandwalker Isis | OPEN, first | Divine Spirit | 94 | 4 | open |
+| 73 | large | BS45-X08 Grandwalker Isis | OPEN, first | Divine Spirit | 94 | 5 | open |
 | 74 | large | BS45-X09 Grandwalker Set | OPEN, first | Beast Head | 100 | 5 | open |
 | 75 | large | BS44-X07 Grandwalker Apollon | OPEN, first | Astral Dragon | 106 | 7 | open |
 | 76 | large | BS44-X08 Grandwalker Osiris | OPEN, first | Dark Snake | 72 | 6 | open |

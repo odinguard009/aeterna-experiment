@@ -4,6 +4,14 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.231.0
+- Lane: K (the sweep continues; no UI change)
+- **42 more cards complete (3,112):** Lane K sweep batches 4-6, every card read against its printed text. Batch 4 (16): CB01-006, CB01-010, CB02-007, CB06-047, CB06-048, CB06-049, CB28-RV002, KF-03, KF-04, KF-09, P008, P014, P018, P14-01, BSC42-006, BSC45-034. Batch 5, "During Seal" (6): BS35-011, BS36-003, BS37-034, BS37-037, BS39-020, BS39-RV001. Batch 6, static BP (20): BS19-035, BS42-084, BS48-006, BSC22-029, BSC22-076, BSC22-079, BSC22-088, BSC34-014, CB13-001, P005, P013, P015, P020, P084, P14-31, P14-43, PB12-01, SD20-007, SD26-002, SD29-CP02. 65 more cards are recorded in the ledger with the mechanic they need (`python3 tools/k_sweep.py demand`).
+- Engine (no schema change): a static BP effect for "all your other Spirits" (`"to": "own", "other": true`) leaves the source out. Found by behaviour test KU-018 on P084 before the card shipped.
+- Behaviour tests KU-016, KU-017, KU-018 (conditional branches, sealed and unsealed, control conditions, Soul Core on the source, exhausted-only buff). Read against the text only, no behaviour test of their own: CB01-006, CB01-010, CB06-047, CB28-RV002, KF-03, KF-04, P008, P014, BSC42-006, BSC45-034, BS35-011, BS39-RV001, BS37-037, BS42-084, BS48-006, BSC22-076, CB13-001, P013, P015, P020, P14-31, P14-43, PB12-01, SD20-007, SD26-002, SD29-CP02.
+- Model rule (owner, 2026-11-11): Opus 5.5 high for ordinary work, Fable 5.2 as the advisor and for heavy work; this session stayed on Fable 5.2 (the session setting did not change while it ran) and has no advisor tool.
+- Regression for v0.230.0 (run 43086009068) was still running when this version was pushed; its result is in the session's closing note, not here.
+
 ## v0.230.0
 - Lane: K + U/I (owner order 2026-11-11: backup first, then a broad upgrade run in one session; subagents were tried, used up the usage limit within minutes and are forbidden again)
 - **Regression is green again and 134 more cards are complete (3,070):** the Regression workflow had failed on every run since 2026-11-09. All three red parts were test problems: the Python suites' scripted human kept pressing "Auto" in the Manual payment dialog (the Python test copy now pays automatically, like the Node test copy), and `magic_flow` clicked the disabled "Reserve +" of the prefilled dialog. Run 42983234877 on `67e81d72`: success.
