@@ -25444,13 +25444,33 @@
   "image": "BSC25-007.png",
   "block": "P",
   "saga": 7,
-  "fxComplete": false,
-  "residual": [
-   "When Braved [LV1][LV2][LV3] (When Attacks)",
-   "Draw a card. If you control any [Dragonoid-Fire], also, draw a card."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "braved": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "controlName": "Dragonoid-Fire"
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC25-008",
