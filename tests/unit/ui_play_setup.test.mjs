@@ -34,7 +34,7 @@ for (const screen of ['pc', 'phone']) {
     });
     assert.ok(r.head && r.deck && r.fmt && r.cpu, 'header, deck select, format button and CPU deck select visible');
     assert.match(r.status, /legal in ETERNAL/);
-    assert.deepEqual(r.modes, ['cpu', 'watch', 'online']);
+    assert.deepEqual(r.modes, ['cpu', 'watch', 'tag', 'gauntlet', 'online']);
     assert.deepEqual(r.styles, ['balanced', 'aggressive', 'defensive', 'random']);
     assert.deepEqual(r.speeds, ['slow', 'normal', 'fast', 'instant']);
     assert.deepEqual(r.pressed, ['balanced', 'normal']);
