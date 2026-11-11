@@ -491,13 +491,39 @@
   "image": "BS35-011 (Fixed).png",
   "block": "35",
   "saga": 7,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned) Destroy any number of opposing Spirits/Ultimates up to a total of 20000 BP.",
-   "During Seal [LV2] (When Attacks) When the opposing Life is reduced, refresh this Spirit."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "M"
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "M",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_TOTAL",
+      "total": 20000
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "self": true,
+    "lv": [
+     2
+    ],
+    "if": {
+     "sealed": true
+    },
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS35-012",
@@ -5452,13 +5478,47 @@
   "image": "BS36-003.jpg",
   "block": "36",
   "saga": 7,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] All your \"God-King\"/\"Ten Crown\" family Spirits can't be returned to the Hand/Deck by opposing effects.",
-   "[LV2][LV3] (When Attacks) Draw a card. During Seal Also, draw a card."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "R"
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_RETURN",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "God-King",
+      "Ten Crown"
+     ]
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "sealed": true
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS36-004",
@@ -10486,12 +10546,32 @@
   "image": "BS37-034.jpg",
   "block": "37",
   "saga": 7,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned) Put three cores from the Void to this Spirit. During Seal Also, put two cores from the Void to this Spirit."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_SELF",
+      "n": 3
+     },
+     {
+      "do": "VOID_TO_SELF",
+      "n": 2,
+      "if": {
+       "sealed": true
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS37-035",
@@ -10640,13 +10720,48 @@
   "mechanics": [
    "Ultra Armor"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (Your Main Step) This Spirit gains an extra Red symbol.",
-   "During Seal [LV2] {{ua|Purple/Blue}} This Spirit is unaffected by opposing Purple/Blue Spirit/Ultimate/Nexus/Magic effects."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "color": "red",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "if": {
+     "sealed": true
+    },
+    "from": {
+     "colors": [
+      "purple",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "BS37-038",
@@ -19971,16 +20086,43 @@
   "image": "BS39-020.jpg",
   "block": "39",
   "saga": 7,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned) Put a core from the Void to this Spirit. During Seal Also, put a core from the Void to this Spirit.",
-   "When Braved [LV2] This Spirit gains +5000 BP."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "4"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1,
+      "if": {
+       "sealed": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 5000,
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "braved": true
+   }
+  ]
  },
  {
   "id": "BS39-021",
@@ -22531,13 +22673,44 @@
   "image": "Aquilam.jpg",
   "block": "39",
   "saga": 7,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Attacks) This Spirit gains +5000 BP. During Seal Also, destroy an opposing braved Brave.",
-   "[LV2][LV3] (When Attacks) You can target and attack an opposing Spirit/Ultimate."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 5000
+     },
+     {
+      "do": "DESTROY_BRAVE",
+      "if": {
+       "sealed": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "ATTACK_SPIRIT"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS39-RV002",

@@ -8,3 +8,4 @@
 - [Auto git](feedback-auto-git.md) — commit/push/merge run automatically, no asking
 - [Owner prefs 2026-11-02](feedback-owner-prefs-2026-11-02.md) — suggest faster Lane K methods anytime; ignore tinyfish/Karpathy ask rule; official site before Fandom
 - [No subagents](feedback-no-subagents.md) — owner 2026-11-11: Agent tool forbidden on Aeterna; all work in the main session
+- [Model policy, Claude sessions](feedback-model-policy-claude.md) — owner 2026-11-11: Opus 5.5 high for ordinary work, Fable 5.2 as advisor and for heavy work
