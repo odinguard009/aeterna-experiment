@@ -52,3 +52,4 @@ The owner lifted every working limit in `CLAUDE.md`, the memory and `docs/ai/*` 
 
 ## Lessons (one file each in `docs/ai/lessons/`, one line here)
 - `docs/ai/lessons/destroy-match-ignores-bounds.md`: in `DESTROY`, `match` / `ultimate` make the engine ignore sibling `bpLe` / `costLe`; put the bound inside `match` and behaviour-test new shapes.
+- Start-up (lesson file `docs/ai/lessons/lazy-pack-startup.md`): the pack is lazy since v0.232.1 (`packCardNow` in `03-imported-cards.js`). Anything that reads `CARDS[id]` for every id at load parses the whole pack again and costs about 0.8 s on a phone; use `TOKEN_IDS` / `PACK_IDS` for counts and lists at start-up (test LZ-02 checks the Library count).

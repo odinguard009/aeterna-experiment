@@ -50,7 +50,7 @@ const fmtTitle = () => cap(String(fmtButton(FORMAT)).toLowerCase());
 // Home (v0.137.0, mockup parity): hero, "Continue with" deck panel, four tiles, Daily missions / What's new / Last match cards
 /** @type {Array<[string, string, string, () => string]>} */
 const MK_TILES = [['⚔', 'Match vs CPU', 'go-play', () => `${SLOTS[ACTIVE_SLOT].name} · ${fmtTitle()}`], ['▦', 'My decks', 'go-decks', () => `${SLOTS.filter(s => deckTotal(s.cards)).length} of ${SLOTS.length} slots used`],
-  ['▣', 'Library', 'go-lib', () => `${Object.keys(CARDS).filter(id => !CARDS[id].token && !id.startsWith('TRAIN-')).length.toLocaleString('en-US')} cards, search and filters`], ['?', 'Learn the game', 'go-howto', () => 'Rules, glossary and keywords']];
+  ['▣', 'Library', 'go-lib', () => `${Object.keys(CARDS).filter(id => !TOKEN_IDS.has(id) && !id.startsWith('TRAIN-')).length.toLocaleString('en-US')} cards, search and filters`], ['?', 'Learn the game', 'go-howto', () => 'Rules, glossary and keywords']];
 /* 2026-11-09 owner: the Home tile glyphs were cut by the diamond (the fill silhouettes ran past its inner square). Tile icons are
    their own line drawings, kept inside the diamond's inner square (viewBox 24, content within 6..18, so any icon size keeps them whole). */
 const TILE_SVG = inner => `<svg class="ic tic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
@@ -73,7 +73,7 @@ function renderHome() {
 }
 // v0.133.0 U14h: Card of the Day (the same card all day, from the date), the missions and the last match
 function cardOfDay(d = new Date()) {
-  const ids = Object.keys(CARDS).filter(id => !CARDS[id].token && !id.startsWith('TRAIN-')).sort(DB_COLL.compare);
+  const ids = Object.keys(CARDS).filter(id => !TOKEN_IDS.has(id) && !id.startsWith('TRAIN-')).sort(DB_COLL.compare);      // TOKEN_IDS, not CARDS[id].token: reading every card would parse the whole lazy pack at start-up
   return ids.length ? ids[(Math.floor(d.getTime() / 864e5) * 7919) % ids.length] : '';
 }
 // v0.141.0: the mockup card face (generated art, cost gem, type chip, name, footer) for the Card of the Day; a real picture still wins

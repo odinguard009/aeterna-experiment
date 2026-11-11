@@ -237,11 +237,23 @@ function clearImported() {
 }
 /*PACK_START*//*PACK_END*/
 const PACK_IDS = new Set();
-function registerPack() {                                // built-in Saga 15-17 pack: always available, not removable, can be overridden by an import
+/* v0.232.1 lazy pack: a pack card is parsed the first time CARDS[id] is read (start-up budget B13: parsing all 15,548 cards at load cost about
+   a quarter of the start-up). The key exists from the start and keeps its place, so Object.keys(CARDS) and its order are as before; the value
+   becomes a plain data property on first use. A card whose data does not parse disappears on first read (the old loop skipped it at load). */
+function packCardNow(o) {
+  Object.defineProperty(CARDS, o.id, { value: undefined, writable: true, enumerable: true, configurable: true });      // as before the card existed: parseCard sees no entry
+  const ver = CARDS_VER, r = parseCard(o);
+  if (!r.card || r.card.id !== o.id) { delete CARDS[o.id]; PACK_IDS.delete(o.id); return undefined; }
+  registerImported(r.card); delete IMPORTED[o.id]; CARDS_VER = ver;      // the set of cards did not change: caches keyed on CARDS_VER stay valid
+  CARDS[o.id].imported = false; CARDS[o.id].pack = true;
+  return CARDS[o.id];
+}
+function registerPack() {                                // built-in pack: always available, not removable, can be overridden by an import
   for (const o of BUILTIN_PACK) {
-    const r = parseCard(o); if (!r.card) continue;       // cards whose data does not parse are skipped
-    registerImported(r.card); delete IMPORTED[r.card.id];
-    CARDS[r.card.id].imported = false; CARDS[r.card.id].pack = true; PACK_IDS.add(r.card.id);
+    if (!o || typeof o.id !== 'string' || !o.id) continue;
+    PACK_IDS.add(o.id);
+    Object.defineProperty(CARDS, o.id, { enumerable: true, configurable: true, get: () => packCardNow(o),
+      set(v) { Object.defineProperty(CARDS, o.id, { value: v, writable: true, enumerable: true, configurable: true }); } });      // an import or defCard writes the card in place
   }
 }
 registerPack();

@@ -4,6 +4,12 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.232.1
+- Lane: U/I (start-up time; no card change)
+- **The phone start-up is about a quarter faster: pack cards are parsed on first use.** Measured with the product file on a phone viewport, CPU slowed 4x, four runs each: 3.5-3.8 s before, 2.6-3.1 s after (`loadEventEnd`). After load 14,405 of 15,561 cards are still unparsed; the keys of `CARDS`, their order and `CARDS_VER` are unchanged, a card becomes a plain entry the first time it is read. Two Home-screen lines read every card at start-up (the Library count and the Card of the Day) and now use the token set instead of each card's flag.
+- Tests LZ-01..03 (`tests/unit/lazy_pack.test.mjs`): lazy after load, parse in place, same key order, an import over an unread pack card. The whole quick set ran locally on this change before the push: 3,277 tests, 3,265 passed, 0 failed, 12 skipped. Not run locally: the seeded match properties and the Python suites (CI and Regression run them).
+- Why: budget test B13 failed in CI on v0.231.0 (4,092 ms against 4,000). The limit is unchanged.
+
 ## v0.232.0
 - Lane: K (sweep batches 7-9; no UI change)
 - **27 more cards complete (3,139):** two reprint twins of a card finished in batch 8 (P041 and PB13-P041 from EX13-13); batch 7 (1): BSC25-012. Batch 8, Braves (12): BS10-071, BS15-058, BS27-069, BS31-080, BSC05-015, BSC16-030, BSC49-063, EX015, EX13-13, KF-08, P030, P034. Batch 9 (12): BSC20-014, BSC22-083, BSC25-007, BSC42-019, BSC42-027, BSC45-039, CB13-002, KF-06, P067, SD29-CP01, SJ14-29, X001. 68 more cards recorded in the ledger (52 of them step-timed rules of one kind each, recorded with a coarse reason and not read for a generic mechanic yet).
