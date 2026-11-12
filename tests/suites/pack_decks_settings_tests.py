@@ -53,7 +53,7 @@ with sync_playwright() as p:
     ctx.close()
     # ---------- C. slots ----------
     pg, errs, ctx = page(b)
-    chk('slots: 8 slots, slot 1 holds the default deck (40 cards)', ev(pg, "BS.SLOTS().length")==8 and ev(pg, "Object.values(BS.SLOTS()[0].cards).reduce((a,b)=>a+b,0)")==40)
+    chk('slots: 10 slots, slot 1 holds the default deck (40 cards)', ev(pg, "BS.SLOTS().length")==10 and ev(pg, "Object.values(BS.SLOTS()[0].cards).reduce((a,b)=>a+b,0)")==40)
     ev(pg, "BS.switchSlot(2)"); 
     chk('switching to an empty slot gives an empty deck', ev(pg, "Object.keys(BS.PLAYER_DECK).length")==0 and ev(pg, "BS.ACTIVE_SLOT")==2)
     ev(pg, "BS.loadPrebuilt('mitra')")
@@ -73,7 +73,7 @@ with sync_playwright() as p:
         pg.locator('[data-a=go-deck]:visible').first.click(); settle(pg)
         if lab == 'phone': pg.click('#db-deckbar'); settle(pg)   # v0.129.0: the phone deck sheet opens from the bottom bar
         pg.click('#db-menu-btn'); settle(pg)   # the slot / ready-made tools sit in the Deck options menu
-        chk(f'{lab} builder: slot select has 8 options and the name field shows the slot name', pg.locator('#db-slot option').count()==8 and pg.input_value('#db-name')=='Deck 1')
+        chk(f'{lab} builder: slot select has 10 options and the name field shows the slot name', pg.locator('#db-slot option').count()==10 and pg.input_value('#db-name')=='Deck 1')
         pg.select_option('#db-slot', '3'); settle(pg)
         chk(f'{lab} builder: choosing slot 4 shows an empty deck', 'Add 40 more' in pg.text_content('#db-status') and ev(pg, "BS.ACTIVE_SLOT")==3)
         pg.fill('#db-name', 'My Red Test'); pg.press('#db-name', 'Enter'); pg.locator('#db-name').blur(); settle(pg)

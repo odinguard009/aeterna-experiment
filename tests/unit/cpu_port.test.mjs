@@ -6,6 +6,7 @@
 // v0.215.0: all six matches re-measured after the Flash Advent, Soul Magic and Revival changes of this release (pin refresh; 09-cpu.js also changed, one line so the CPU counts a Mirage Spirit in its Field scan; the cause of the shift was not bisected).
 // v0.214.0: seeds 3 and 11 and both M6-02 matches re-measured after the Mitra and Soul State card promotions (winners and CPU pick counts for seeds 2, 8, 11 unchanged; seed 3 summon 8 -> 7, activate 6 -> 5).
 // 2026-11-12: yellow vs mitra (seed 7) re-pinned 'fb4f22de' -> '2280fe28' after the Void gates were removed (VOID_TO_LIFE, SUMMON_SELF_PAY, VOID_TO_NEXUS_*, VOID_SPLIT_SELF_GW, LEAVE_VOID_LIFE, Rebirth Count +1: the Void is unlimited); winner unchanged, the action that shifted it was not bisected.
+// 2026-11-12 (v0.233.2): seed 11 re-pinned 'player' / '15d4bfc' -> 'opponent' / '6029246d' after the Soul Core on a Grandwalker Nexus stopped paying costs (rules audit RA-03); checked: reverting only that engine change gives the old pin back.
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { playHeadless, firstAnswer, loadEngine } from '../../packages/engine/headless.mjs';
@@ -18,7 +19,7 @@ test('M6-01 CPU decisions answer the port with the unchanged CPU policy: sims st
     [2, 'opponent', '9080714', { block: 0, summon: 8, activate: 4, revive: 0, advent: 1, brave: 5, attack: 10 }],
     [3, 'player', '8915f8ae', { block: 0, summon: 9, activate: 8, revive: 0, advent: 0, brave: 6, attack: 9 }],
     [8, 'player', '5dd4c498', { block: 1, summon: 9, activate: 4, revive: 0, advent: 0, brave: 6, attack: 11 }],
-    [11, 'player', '15d4bfc', { block: 6, summon: 26, activate: 11, revive: 2, advent: 2, brave: 21, attack: 33 }],
+    [11, 'opponent', '6029246d', { block: 1, summon: 12, activate: 6, revive: 1, advent: 2, brave: 10, attack: 16 }],
   ]) {
     const r = await playHeadless({ seed });
     assert.deepEqual(r.errors, [], 'seed ' + seed);

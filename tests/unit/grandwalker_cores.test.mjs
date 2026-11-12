@@ -70,7 +70,9 @@ test('G14 a Spirit with spare cores is still a payment source', async () => {
   const r = await ev(`P.reserve.n = 0; const s = sp('${T3}', P, 3); const got = BS.takeCores(P, 2, null); return [got.n, s.cores];`);
   assert.deepEqual(r, [2, 1]);
 });
-test('G15 the Soul Core on a Grandwalker Nexus keeps its old behaviour (not covered by pp. 22/26)', async () => {
+// 2026-11-12 rules audit: was "keeps its old behaviour (not covered by pp. 22/26)" = 1. EN manual 17.0 PDF p. 25 (GW Nexus cores never pay)
+// with PDF p. 27 (the Soul Core is treated as a normal core) covers it: the Soul Core there does not pay either (rules_audit_core RA-03).
+test('G15 the Soul Core on a Grandwalker Nexus cannot pay a cost either', async () => {
   const r = await ev(`P.reserve.n = 0; const a = nx('${GW}', P, 0); a.soul = true; return BS.coresAvailable(P);`);
-  assert.equal(r, 1);
+  assert.equal(r, 0);
 });
