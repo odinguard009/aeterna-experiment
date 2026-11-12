@@ -83,7 +83,7 @@ cardTeams, allHaveShapeOK, allHaveOK, winRiderRun, fxOppMark, blockTaxOK, payAtk
 ## packages/engine/src/02s-effects-actions-soul.js (250 lines, ~7k tokens)
 leaveHook
 
-## packages/engine/src/02t-effects-actions-opp.js (335 lines, ~9.1k tokens)
+## packages/engine/src/02t-effects-actions-opp.js (335 lines, ~9.2k tokens)
 dtBoost, lifeGuardFx
 
 ## packages/engine/src/02u-effects-form-change.js (54 lines, ~1.6k tokens) — FORM CHANGE (v0.135.0, schema v8; Kamen Rider cross-over cards): {{F Change|"X" & Cost N}} {{Invoke|Main}}

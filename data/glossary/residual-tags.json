@@ -51462,16 +51462,6 @@
   "M_OPTIONAL",
   "T_SUMMONED"
  ],
- "BS60-042": [
-  "A_BOUNCE",
-  "A_COUNTER",
-  "A_REFRESH",
-  "A_SUMMON_FREE",
-  "C_LEVEL",
-  "K_BURST",
-  "M_OPTIONAL",
-  "T_SUMMONED"
- ],
  "BS60-044": [
   "A_VOID",
   "A_VOID_TO_MATCHING",

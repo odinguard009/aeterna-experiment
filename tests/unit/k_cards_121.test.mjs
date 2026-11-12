@@ -1104,3 +1104,22 @@ test('K-1774 BS60-090: discard the Hand, then on a Jade Thunder card draw one pe
   assert.deepEqual(r.jt, [3, 2], j); assert.deepEqual(r.none, [0, 2], j);
   assert.equal(r.l6, 0, j); assert.ok(r.l5 > 0, j);
 });
+
+test('K-1775 BS60-042: attack returns an opposing Spirit to the Hand, or once per turn refreshes a Silver Zero Spirit; Burst counter +1 and an opposing card to the deckbottom', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const ids = Object.keys(BS.CARDS), sz = ids.find(id => { const k = BS.CARDS[id]; return k.type === 'Spirit' && !(k.effects || []).length && !k.token && (k.families || []).includes('Silver Zero'); }),
+      sp = ids.find(id => { const k = BS.CARDS[id]; return k.type === 'Spirit' && !(k.effects || []).length && !k.token; });
+    ${setup} const x = BS.mkInst('BS60-042'); x.cores = 1; const z = BS.mkInst(sz); z.cores = 1; z.exhausted = true; P.spirits = [x, z]; O.spirits = [];
+    await BS.fireFx(P, 'ATTACKS', x, {}); await BS.flushBursts(); const first = z.exhausted; z.exhausted = true;
+    await BS.fireFx(P, 'ATTACKS', x, {}); await BS.flushBursts(); const second = z.exhausted;
+    const t = BS.mkInst(sp); t.cores = 1; O.spirits = [t]; await BS.fireFx(P, 'ATTACKS', x, {}); await BS.flushBursts(); const bounced = O.hand.includes(t);
+    P.count = 0; const u = BS.mkInst(sp); u.cores = 1; O.spirits = [u]; O.deck = [BS.mkInst(sp)];
+    await BS.runActions({ p: P, opp: O, src: x, ctx: {} }, { actions: BS.CARDS['BS60-042'].burst.actions.slice(0, 2) });
+    return { first, second, bounced, cnt: P.count, bottom: O.deck[O.deck.length - 1] === u, partial: BS.CARDS['BS60-042'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.equal(r.partial, false, j);
+  assert.deepEqual([r.first, r.second, r.bounced], [false, true, true], j);
+  assert.equal(r.cnt, 1, j); assert.equal(r.bottom, true, j);
+});
