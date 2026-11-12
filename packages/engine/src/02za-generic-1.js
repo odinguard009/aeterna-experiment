@@ -48,3 +48,5 @@ FX_ACTIONS.ADVENT_HAND = { chk: a => hasMatch(a.match) && Object.keys(a).every(k
     const t = c.p.cpu ? L.slice().sort((x, y) => x.cores - y.cores)[0] : await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the Nexus to destroy (glowing).`);
     if (!t) { c.ctx.did = false; return; }
     t.noFx = true; log(`${CARDS[c.src.id].name}: ${CARDS[t.id].name} is destroyed.`); removeNexus(c.p, t, 'destroyed'); delete t.noFx; c.ctx.did = true; io.view({ type: 'board' }); } }
+/* v611 canPlaceN: can p summon inst by paying exactly n cost (not its own cost); was a full-cost check before v611 */
+const canPlaceN = (p, inst, n) => { const k = CARDS[inst.id]; return summonOK(p, k) && n + minCores(k) <= coresAvailable(p) && (!k.tribute || tributeList(p, k).length > 0); };

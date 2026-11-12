@@ -1468,16 +1468,95 @@
   "image": "BS60 019.png",
   "block": "60",
   "saga": 13,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned) You can send two cores from the opposing Field to the Reserve. Then, for each \"The PartnerKnight Bat\" you control, including those being in Soul State/pre-advent, you can destroy two opposing originally Cost 3 or less Grandwalker Nexuses.",
-   "[LV2][LV3] (When Attacks) You can discard two cards from your decktop. After this effect resolves, you can pay one cost to summon a Cost 4 or less \"Blood Crystal\" family Spirit card from your Trash."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "9"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 2,
+      "may": true
+     },
+     {
+      "do": "DESTROY",
+      "nexus": true,
+      "may": true,
+      "match": {
+       "type": "Nexus",
+       "family": [
+        "Grandwalker"
+       ],
+       "costLe": 3
+      },
+      "timesPer": {
+       "per": {
+        "type": "NameAll",
+        "name": "The PartnerKnight Bat"
+       },
+       "n": 1
+      }
+     },
+     {
+      "do": "DESTROY",
+      "nexus": true,
+      "may": true,
+      "match": {
+       "type": "Nexus",
+       "family": [
+        "Grandwalker"
+       ],
+       "costLe": 3
+      },
+      "timesPer": {
+       "per": {
+        "type": "NameAll",
+        "name": "The PartnerKnight Bat"
+       },
+       "n": 1
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 2,
+      "may": true
+     },
+     {
+      "do": "SUMMON_HAND",
+      "from": "trash",
+      "pay": true,
+      "payN": 1,
+      "costLe": 4,
+      "may": true,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Blood Crystal"
+       ]
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS60-020",

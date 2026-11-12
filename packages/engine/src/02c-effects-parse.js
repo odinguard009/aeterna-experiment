@@ -55,7 +55,7 @@ async function tributePay(p, inst) {      // v0.182 Tribute: after the cost is p
   checkDepletion(p);
 }
 const summonBy = (p, inst, pay, opts) => pay ? summonPaid(p, inst, opts) : summonFree(p, inst, opts);
-const PER_TXT = { Counter: 'counters', Spirit: 'Spirits', Nexus: 'Nexuses', Hand: 'cards in the Hand', NexusBrave: 'Braved Nexuses' };
+const PER_TXT = { Counter: 'counters', Spirit: 'Spirits', Nexus: 'Nexuses', Hand: 'cards in the Hand', NexusBrave: 'Braved Nexuses', NameAll: 'named cards (incl. Soul State/pre-advent)' };
 function fxDescribe(e) { return (e.invoke && e.cost ? invokeCostText(e.cost) + ' ▶ ' : '') + e.actions.map(a => (a.timesPer ? `for every ${a.timesPer.n} ${PER_TXT[a.timesPer.per.type]}${a.timesPer.per.side === 'opp' ? ' the opponent has' : ''}, ` : '') + (a.may ? 'you can ' : '') + FX_ACTIONS[a.do].txt(a) + (a.againPer ? ` (once more for every ${a.againPer.n} ${PER_TXT[a.againPer.per.type]}${a.againPer.per.side === 'opp' ? ' the opponent has' : ''})` : '')).join(', then '); }
 const BURST_WHEN = { LIFE_DECREASE: 'After your Life is reduced', LIFE_ANY: 'After your Life or the opposing Life is reduced', ALLY_DESTROYED: 'After your Spirit is destroyed by the opponent', ALLY_LOST: 'After your Spirit is depleted/destroyed by the opponent', OPP_SUMMON_FX: "After an opposing Spirit's (When Summoned) effect activates", OPP_HAND_UP: 'After the opposing Hand increases with an opposing effect', OPP_ATTACK: 'After an opposing Spirit attacks', OPP_SUMMON_ADV_FX: "After an opposing Spirit's (When Summoned/Advents) effect resolves" };   // v0.71 OPP_ATTACK, OPP_SUMMON_ADV_FX
 function parseCond(c) {

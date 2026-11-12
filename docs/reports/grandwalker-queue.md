@@ -45,7 +45,7 @@ Rule (owner 2026-11-04): Nexus with 50 or fewer own-family cards (SD44+, pool fa
 | 39 | large | SD69-CX01 The GenesisContractor Brahma | OPEN, first | Ancient Dragon | 91 | 4 | open |
 | 40 | large | BS68-CX01 The SorcererContractor Hades | OPEN, first | Infernal Lord | 57 | 5 | open |
 | 41 | large | BS68-CX02 The SteelContractor Athena | OPEN, first | Android | 81 | 6 | open |
-| 42 | large | BS62-X09 Grandwalker Kukulkan | OPEN, first | Dark Snake | 72 | 6 | open |
+| 42 | large | BS62-X09 Grandwalker Kukulkan | OPEN, first | Dark Snake | 72 | 7 | open |
 | 43 | large | BS55-X09 Grandwalkers Izanagi & Izanami | OPEN, first | Spiritual Beast, Plant Spirit | 83 | 11 | open |
 | 44 | large | BS53-X09 Grandwalker Lakshmi | OPEN, first | Fighting Spirit | 59 | 6 | open |
 | 45 | large | BS51-X08 Grandwalker Amaterasu | OPEN, first | War Dragon, Clever Machine, Vassal, Lord | 63 | 10 | open |
@@ -79,4 +79,4 @@ Rule (owner 2026-11-04): Nexus with 50 or fewer own-family cards (SD44+, pool fa
 | 73 | large | BS45-X08 Grandwalker Isis | OPEN, first | Divine Spirit | 94 | 6 | open |
 | 74 | large | BS45-X09 Grandwalker Set | OPEN, first | Beast Head | 100 | 5 | open |
 | 75 | large | BS44-X07 Grandwalker Apollon | OPEN, first | Astral Dragon | 106 | 7 | open |
-| 76 | large | BS44-X08 Grandwalker Osiris | OPEN, first | Dark Snake | 72 | 6 | open |
+| 76 | large | BS44-X08 Grandwalker Osiris | OPEN, first | Dark Snake | 72 | 7 | open |

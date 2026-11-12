@@ -5555,7 +5555,6 @@
     "BS57-015",
     "BS57-TCP05",
     "BS59-CP02",
-    "BS60-019",
     "BS61-009",
     "BS61-020",
     "BS62-015",
@@ -5622,7 +5621,6 @@
     "BS57-015",
     "BS57-TCP05",
     "BS59-CP02",
-    "BS60-019",
     "BS61-009",
     "BS61-020",
     "BS62-015",
@@ -25276,7 +25274,6 @@
     "BS57-015",
     "BS57-TCP05",
     "BS59-CP02",
-    "BS60-019",
     "BS61-009",
     "BS61-020",
     "BS62-015",
@@ -40953,7 +40950,7 @@
     "name": "The SagaciousWhiteSnake Adel-Braska",
     "type": "Spirit",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS61-009",

@@ -809,3 +809,24 @@ test('K-1757 BS60-013: hand summon at 6 counters with Glow pre-advent; one-symbo
   assert.deepEqual(r.des, [1, 0], j);
   assert.deepEqual(r.s1, [true, 0], j); assert.deepEqual(r.s0, [false, 0], j);
 });
+
+test('K-1758 BS60-019 per-Bat GW destroy + pay-1 summon from Trash; DEPLOY_SELF_PAID checks N, not the full cost (BS69-026)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const ids = Object.keys(BS.CARDS), calm = id => !BS.CARDS[id].token && !(BS.CARDS[id].effects || []).length;
+    const gw = ids.find(id => BS.CARDS[id].type === 'Nexus' && calm(id) && (BS.CARDS[id].families || []).includes('Grandwalker') && BS.CARDS[id].cost <= 3) || ids.find(id => BS.CARDS[id].type === 'Nexus' && (BS.CARDS[id].families || []).includes('Grandwalker') && BS.CARDS[id].cost <= 3);
+    const bc = ids.find(id => BS.CARDS[id].type === 'Spirit' && calm(id) && (BS.CARDS[id].families || []).includes('Blood Crystal') && BS.CARDS[id].cost === 4 && BS.CARDS[id].levels[0].cores === 1);
+    const sum = async bats => { ${setup} const x = BS.mkInst('BS60-019'); x.cores = 1; P.spirits = [x]; P.soulState = bats > 0 ? [BS.mkInst('BS60-CX02')] : []; if (bats > 1) x.under = [BS.mkInst('BS60-CX02')];
+      O.nexus = [0, 1, 2, 3, 4].map(() => BS.mkInst(gw)); O.spirits = []; await BS.fireFx(P, 'SUMMONED', x); await BS.flushBursts(); return 5 - O.nexus.length; };
+    const att = async res => { ${setup} const x = BS.mkInst('BS60-019'); x.cores = 2; P.spirits = [x]; P.deck = [BS.mkInst(bc), BS.mkInst(bc)]; const t = BS.mkInst(bc); P.trash = [t]; P.reserve.n = res; P.reserve.soul = false;
+      await BS.fireFx(P, 'ATTACKS', x, { attacker: x }); await BS.flushBursts(); return [P.spirits.length, P.reserve.n]; };
+    ${setup} const pr = BS.mkInst('BS69-026'); P.hand = [pr]; P.spirits = []; P.nexus = []; P.reserve.n = 2; P.reserve.soul = false;
+    const paidN = BS.FX_ACTIONS.DEPLOY_SELF_PAID.can({ p: P, opp: O, src: pr, ctx: {} }, { costN: 1 });
+    return { b0: await sum(0), b1: await sum(1), b2: await sum(2), a2: await att(2), a1: await att(1), paidN, partial: BS.CARDS['BS60-019'] && BS.CARDS['BS60-019'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.equal(r.partial, false, j);
+  assert.equal(r.b0, 0, j); assert.equal(r.b1, 2, j); assert.equal(r.b2, 4, j);
+  assert.deepEqual(r.a2, [2, 0], j); assert.equal(r.a1[0], 1, j);
+  assert.equal(r.paidN, true, j);
+});
