@@ -159,7 +159,7 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | BS48-XX02 Grandwalker Lilia | Grandwalker | 星魂 | Astral Soul |  | 1 | 1 | 0 | 0% | 136 | 38 |
 | BS47-CP07 Clash King Dan | Grandwalker | 爬獣 | Reptile Beast |  | 35 | 35 | 21 | 60% | 62 | 42 |
 | BS47-CP07 Clash King Dan | Grandwalker | 地竜 | Terra Dragon |  | 49 | 49 | 8 | 16% | 153 | 64 |
-| BS47-CP07 Clash King Dan | Grandwalker | 翼竜 | Winged Dragon |  | 29 | 29 | 3 | 10% | 60 | 18 |
+| BS47-CP07 Clash King Dan | Grandwalker | 翼竜 | Winged Dragon |  | 29 | 29 | 4 | 14% | 60 | 19 |
 | BS47-CP07 Clash King Dan | Grandwalker | 古竜 | Ancient Dragon |  | 56 | 56 | 3 | 5% | 124 | 20 |
 | BS47-CP07 Clash King Dan | Grandwalker | 星竜 | Astral Dragon |  | 65 | 65 | 5 | 8% | 156 | 28 |
 | BS47-X07 Grandwalker Horus | Grandwalker | 爪鳥 | Winged Beast |  | 71 | 71 | 13 | 18% | 218 | 65 |

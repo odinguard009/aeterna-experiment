@@ -64,7 +64,7 @@ Rule (owner 2026-11-04): Nexus with 50 or fewer own-family cards (SD44+, pool fa
 | 58 | large | BS48-SP02 The Moonlight Barone | OPEN, first | Armed Machine, Astral Soul, Astral Deity, Galaxian | 199 | 11 | open |
 | 59 | large | BS48-X08 Grandwalker of Creation Brahma | complete | Ancient Dragon | 91 | 4 | open |
 | 60 | large | BS48-XX02 Grandwalker Lilia | OPEN, first | Astral Deity, Galaxian, Astral Soul | 83 | 3 | open |
-| 61 | large | BS47-CP07 Clash King Dan | OPEN, first | Reptile Beast, Terra Dragon, Winged Dragon, Ancient Dragon, Astral Dragon | 333 | 46 | open |
+| 61 | large | BS47-CP07 Clash King Dan | OPEN, first | Reptile Beast, Terra Dragon, Winged Dragon, Ancient Dragon, Astral Dragon | 333 | 47 | open |
 | 62 | large | BS47-X07 Grandwalker Horus | OPEN, first | Winged Beast | 87 | 13 | open |
 | 63 | large | BS47-X08 Grandwalker Thoth | OPEN, first | Armed Machine | 123 | 8 | open |
 | 64 | large | BS47-X09 Grandwalker Poseidon | OPEN, first | Fusion Beast | 74 | 3 | open |

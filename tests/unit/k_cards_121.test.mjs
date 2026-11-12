@@ -772,3 +772,20 @@ test('K-1755 BS60-022 When Set: purple top draws, white top returns an opposing 
   assert.equal(r.partial, false, j);
   assert.deepEqual(r.p, [1, true], j); assert.deepEqual(r.w, [0, false], j); assert.deepEqual(r.r, [0, true], j);
 });
+
+test('K-1756 BS60-007: destroy per two counters; OC battle end of a During Advent red Spirit sends Life to the Reserve', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const ids = Object.keys(BS.CARDS), sp = id => BS.CARDS[id].type === 'Spirit' && (BS.CARDS[id].levels || []).length && !(BS.CARDS[id].effects || []).length && !BS.CARDS[id].token;
+    const fil = ids.find(id => sp(id) && BS.CARDS[id].levels[0].bp <= 3000);
+    const att = async cnt => { ${setup} const w = BS.mkInst('BS60-007'); w.cores = 1; P.spirits = [w]; P.count = cnt; O.spirits = [0, 1, 2].map(() => { const s = BS.mkInst(fil); s.cores = 1; return s; });
+      await BS.fireFx(P, 'ATTACKS', w, { attacker: w }); await BS.flushBursts(); return 3 - O.spirits.length; };
+    const end = async adv => { ${setup} G.step = 5; const w = BS.mkInst('BS60-007'); w.cores = 1; if (adv) w.under = [BS.mkInst(fil)]; P.spirits = [w]; P.count = 5; O.life = 5; const r0 = O.reserve.n;
+      await BS.fireFx(P, 'ALLY_BATTLE_END', null, { subject: w, attacker: w }); return [O.life, O.reserve.n - r0]; };
+    return { a3: await att(3), a0: await att(0), adv: await end(true), plain: await end(false), partial: BS.CARDS['BS60-007'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.equal(r.partial, false, j);
+  assert.equal(r.a3, 2, j); assert.equal(r.a0, 0, j);
+  assert.deepEqual(r.adv, [4, 1], j); assert.deepEqual(r.plain, [5, 0], j);
+});

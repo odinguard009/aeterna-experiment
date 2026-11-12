@@ -51371,19 +51371,6 @@
   "M_THEN",
   "T_ATTACKS"
  ],
- "BS60-007": [
-  "A_COUNTER",
-  "A_DESTROY_BP",
-  "A_LIFE_TO_RESERVE",
-  "C_COUNTER",
-  "C_LEVEL",
-  "F_OTHER_NOSTACK",
-  "K_ADVENT",
-  "M_BY_DOING",
-  "M_THEN",
-  "M_UNSTACKABLE",
-  "T_ADVENT"
- ],
  "BS60-008": [
   "A_COUNTER",
   "A_DESTROY_BP",

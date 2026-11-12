@@ -20796,7 +20796,6 @@
     "BS59-CP01",
     "BS59-RV001",
     "BS60-002",
-    "BS60-007",
     "BS60-009",
     "BS60-011",
     "BS60-013",
@@ -20936,7 +20935,6 @@
    "order_cards": [
     "BS47-CP07",
     "SD56-RV001",
-    "BS60-007",
     "BS60-X01",
     "BS61-002",
     "BS61-005",
@@ -58857,7 +58855,7 @@
     "name": "The RedBladeDragon Wywald",
     "type": "Spirit",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS60-X01",
