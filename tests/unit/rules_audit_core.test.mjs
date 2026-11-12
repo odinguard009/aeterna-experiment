@@ -213,3 +213,19 @@ test('RA-15 a combined Spirit leaves the Field: its Brave stays as a Spirit when
   })()`);
   assert.deepEqual(r, [[true, 1, false, true, true], [false, true]]);
 });
+
+test('RA-16 a destroyed Spirit that remains on the Field exhausted is not "exhausted" by that: no (When Exhausted) and no leave event; by its own effect it is destroyed (FAQ About the state of Spirits Q3, p. 67)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${main}
+    const seen = [], keep = fireFx; fireFx = async (p, trg, ...a) => { seen.push(trg); return keep(p, trg, ...a); };
+    try {
+      const s = BS.mkInst('BS46-043'); s.cores = 1; P.spirits = [s]; G.evQ = []; G.fxBy = O.key;
+      BS.removeSpirit(P, s, 'destroyed', true);
+      const stays = [P.spirits.includes(s), s.exhausted, P.trash.includes(s), G.evQ.length, seen.includes('EXHAUSTED_FX')];
+      const t = BS.mkInst('BS46-043'); t.cores = 1; P.spirits = [t]; G.evQ = []; G.fxBy = P.key;
+      BS.removeSpirit(P, t, 'destroyed', false);
+      return [stays, P.spirits.includes(t)];
+    } finally { fireFx = keep; G.fxBy = null; }
+  })()`);
+  assert.deepEqual(r, [[true, true, false, 0, false], false]);
+});

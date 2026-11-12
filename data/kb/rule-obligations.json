@@ -182,9 +182,9 @@
     {
       "id": "BANISH",
       "rule": "Banished cards leave the game (Banished zone).",
-      "source": "not found in the online text yet",
-      "status": "partial",
-      "note": "Engine behaviour; the manual page still has to be found.",
+      "source": "Eternal manual glossary \"Remove from Game\" (p. 76)",
+      "status": "enforced",
+      "note": "Audit 2026-11-12: \"Remove from Game\" places cards in a separate zone, unusable for the game (engine: p.removed, shown as Banished); a card text that returns cards from it is a card exception (REMOVED-ZONE).",
       "test": "by_doing_trigger_loop_tests.py:11 ... with a destroyed target: Soul Core to Ometeotl and the target is banished"
     },
     {
@@ -204,10 +204,26 @@
     {
       "id": "WHEN-DESTROYED",
       "rule": "(When Destroyed) effects resolve when the Spirit is destroyed (battle or effect), not when it is depleted, using the level it had.",
-      "source": "Eternal manual p. 31",
+      "source": "Eternal manual p. 31; FAQ \"About the state of Spirits, Nexuses, etc.\" Q1 (p. 66)",
+      "status": "enforced",
+      "note": "Audit 2026-11-12: built as the Standby (pending) state since v0.57.0: the card waits in p.standby while its (When Destroyed) resolves (cores already in the Reserve, FAQ Q1), with the level it had (S557-09), then goes to the Trash. The old note (Trash first) was stale.",
+      "test": "standby_state.test.mjs:S557-01"
+    },
+    {
+      "id": "RA-PENDING-REF",
+      "rule": "A card in the pending state can still be referenced by other effects and its continuous effects stay active; it can newly activate only the effects of that state (When Destroyed, When it leaves the Field) and takes no new effects except those that name pending cards.",
+      "source": "Eternal manual FAQ \"About the state of Spirits, Nexuses, etc.\" Q2 (pp. 66-67)",
       "status": "partial",
-      "note": "The manual resolves them before the card is placed in the Trash; the engine moves the card first and resolves right after with the stored level.",
-      "test": "mech_blocks_destroyed.test.mjs:M12"
+      "note": "Audit 2026-11-12: Standby keeps only the card's symbols for cost reduction (S557-02, S557-13). Its static effects, \"for each Spirit\" counts and symbol conditions such as Rush do not see it (S557-14). Window is only while its own leave triggers resolve.",
+      "test": "standby_state.test.mjs:S557-02"
+    },
+    {
+      "id": "RA-REMAIN-NOT-EXH",
+      "rule": "A Spirit destroyed while refreshed that remains on the Field exhausted by an effect is not considered to have been exhausted: (When Exhausted) effects do not activate (and the reverse for one that remains refreshed).",
+      "source": "Eternal manual FAQ \"About the state of Spirits, Nexuses, etc.\" Q3 (p. 67)",
+      "status": "enforced",
+      "note": "Audit 2026-11-12: remain paths (REMAIN_DESTROY, REMAIN_RETURN, leaveHook) set the state directly; EXHAUSTED_FX fires only from exhaust actions.",
+      "test": "rules_audit_core.test.mjs:RA-16"
     },
     {
       "id": "WHEN-REVEALED",
