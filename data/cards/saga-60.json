@@ -2927,7 +2927,7 @@
   "reduction": {
    "red": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -3086,7 +3086,7 @@
   "color": "white",
   "cost": 10,
   "reduction": {},
-  "symbols": 1,
+  "symbols": 3,
   "levels": [
    {
     "cores": 1,
@@ -51375,7 +51375,7 @@
   "reduction": {
    "red": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -59189,7 +59189,7 @@
   "reduction": {
    "green": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -64824,7 +64824,7 @@
    "purple": 3,
    "red": 3
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -77549,7 +77549,7 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [],
   "families": [],
   "text": "[LV1][LV2] (Opposing Main Step)\nWhen an opposing Spirit is summoned, you can send three cards from your decktop to the Trash.\n\n[LV2] (Your Start Step)\nYou can return a \"Great General\"/\"Evil Shadow\" family Spirit card from your Trash to the Hand.",
@@ -78170,7 +78170,7 @@
    "purple": 2,
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -79750,7 +79750,7 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -83576,7 +83576,7 @@
    "red": 2,
    "god": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,

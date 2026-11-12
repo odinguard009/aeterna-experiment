@@ -13592,7 +13592,7 @@
    "red": 3,
    "purple": 3
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -13645,7 +13645,7 @@
    "red": 3,
    "white": 3
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -13698,7 +13698,7 @@
    "red": 3,
    "green": 3
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -13751,7 +13751,7 @@
    "red": 3,
    "blue": 3
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -13804,7 +13804,7 @@
    "red": 3,
    "yellow": 3
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,

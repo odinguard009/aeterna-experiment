@@ -12024,7 +12024,7 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [],
   "families": [
    "Silver Zero"
@@ -12077,7 +12077,7 @@
   "reduction": {
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [],
   "families": [
    "Azure Wave"
@@ -16200,7 +16200,7 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [],
   "families": [
    "Blood Crystal"
@@ -16260,7 +16260,7 @@
   "reduction": {
    "green": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [],
   "families": [
    "Jade Thunder"

@@ -102,3 +102,26 @@ test('OB-07 a braved Spirit takes its own symbols plus the Brave\'s (BS10-007 + 
   assert.deepEqual(await run(true), [true, 2, 3]);
   assert.deepEqual(await run(false), [false, 1, 4]);
 });
+
+test('OB-08 Ultimate-Amaterasu-Dragon (BS74-AX03) has 3 Ultimate symbols and takes 3 Life (owner report: it took 1)', async () => {
+  const { page } = await sharedBoard();
+  assert.deepEqual(await page.evaluate(attackLife('BS74-AX03')), [3, 2]);
+  assert.equal(await page.evaluate(`BS.CARDS['BS74-AX01'].symbols`), 2);      // red + Ultimate symbol (Fandom export), was 1
+  assert.equal(await page.evaluate(`BS.CARDS['BSC22-109'].symbols`), 1);      // a reprint has its original's symbols (BS01-109), was 0
+});
+
+test('OB-09 a targeted attack (ATTACK_SPIRIT) exhausts a refreshed target, so it cannot block again this turn; an exhausted target still battles', async () => {
+  const { page } = await quietBoard();
+  const run = exhausted => page.evaluate(`(async () => {
+    BS.bindHost({ name: 'ob09', view() {}, log() {}, async decide() { return 'none'; } });
+    BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = false; O.cpu = true;
+    G.active = O.key; G.turnNo = 4; G.step = 5; P.life = 5;
+    const a = BS.mkInst('BS07-010'); a.cores = 1; a.summonedTurn = 1; O.spirits = [a];
+    const t = BS.mkInst('BS10-007'); t.cores = 1; t.exhausted = ${exhausted}; P.spirits = [t];
+    a.atkT = { s: t, b: (G.battleNo || 0) + 1 };
+    await BS.doBattle(O.key, a);
+    return [G.blocker === t || !O.spirits.includes(a), t.exhausted, BS.canBlockState(P, t), P.life];
+  })()`);
+  assert.deepEqual(await run(false), [true, true, false, 5]);      // battled, now exhausted, cannot block the next attack, no Life lost
+  assert.deepEqual(await run(true), [true, true, false, 5]);
+});
