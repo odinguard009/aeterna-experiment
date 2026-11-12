@@ -18197,7 +18197,6 @@
     "BS60-004",
     "BS60-041",
     "BS60-043",
-    "BS60-047",
     "BS60-X03",
     "BS60-X05",
     "BS60-X06",
@@ -18284,7 +18283,6 @@
     "BS59-033",
     "BS59-070",
     "BS59-X05",
-    "BS60-047",
     "BS60-X05",
     "BS60-X06",
     "SD60-004",
@@ -21522,7 +21520,6 @@
     "BS59-RV004",
     "BS59-X05",
     "BS60-041",
-    "BS60-047",
     "BS60-X05",
     "BS60-X06",
     "SD60-001",
@@ -57854,7 +57851,7 @@
     "name": "The ElectromagnetKing Disruptus",
     "type": "Spirit",
     "cost": 8,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS60-X05",

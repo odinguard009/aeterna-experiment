@@ -51635,19 +51635,6 @@
   "T_ATTACKS",
   "T_SUMMONED"
  ],
- "BS60-047": [
-  "A_BOUNCE",
-  "A_REFRESH",
-  "C_COUNTER",
-  "C_LEVEL",
-  "K_ADVENT",
-  "K_BURST",
-  "M_BY_DOING",
-  "M_OPTIONAL",
-  "M_THEN",
-  "T_ATTACKS",
-  "T_SUMMONED"
- ],
  "BS60-048": [
   "K_MIRAGE",
   "T_MIRAGE_LIFE"

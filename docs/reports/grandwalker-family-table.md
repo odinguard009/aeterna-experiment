@@ -140,7 +140,7 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | BS48-SP01 Bashin Dan | Grandwalker | 神星 | Astral Deity |  | 4 | 4 | 0 | 0% | 25 | 1 |
 | BS48-SP01 Bashin Dan | Grandwalker | 光導 | Galaxian |  | 35 | 35 | 0 | 0% | 63 | 1 |
 | BS48-SP01 Bashin Dan | Grandwalker | 界渡 | Worldswalker | yes | 200 | 200 | 14 | 7% | 200 | 14 |
-| BS48-SP02 The Moonlight Barone | Grandwalker | 武装 | Armed Machine |  | 89 | 89 | 5 | 6% | 262 | 56 |
+| BS48-SP02 The Moonlight Barone | Grandwalker | 武装 | Armed Machine |  | 89 | 89 | 6 | 7% | 262 | 57 |
 | BS48-SP02 The Moonlight Barone | Grandwalker | 星魂 | Astral Soul |  | 1 | 1 | 0 | 0% | 136 | 38 |
 | BS48-SP02 The Moonlight Barone | Grandwalker | 神星 | Astral Deity |  | 4 | 4 | 0 | 0% | 25 | 1 |
 | BS48-SP02 The Moonlight Barone | Grandwalker | 光導 | Galaxian |  | 35 | 35 | 0 | 0% | 63 | 1 |
@@ -165,7 +165,7 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | BS47-X07 Grandwalker Horus | Grandwalker | 爪鳥 | Winged Beast |  | 71 | 71 | 13 | 18% | 218 | 65 |
 | BS47-X07 Grandwalker Horus | Grandwalker | 界渡 | Worldswalker | yes | 200 | 200 | 14 | 7% | 200 | 14 |
 | BS47-X07 Grandwalker Horus | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |
-| BS47-X08 Grandwalker Thoth | Grandwalker | 武装 | Armed Machine |  | 89 | 89 | 5 | 6% | 262 | 56 |
+| BS47-X08 Grandwalker Thoth | Grandwalker | 武装 | Armed Machine |  | 89 | 89 | 6 | 7% | 262 | 57 |
 | BS47-X08 Grandwalker Thoth | Grandwalker | 界渡 | Worldswalker | yes | 200 | 200 | 14 | 7% | 200 | 14 |
 | BS47-X08 Grandwalker Thoth | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |
 | BS47-X09 Grandwalker Poseidon | Grandwalker | 異合 | Fusion Beast |  | 63 | 63 | 1 | 2% | 224 | 55 |

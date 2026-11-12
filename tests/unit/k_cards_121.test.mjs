@@ -423,3 +423,24 @@ test('K-1736 SUMMON_HAND from under (BS60-005): during OC the attacking Spirit s
   assert.deepEqual(r.s1, { gone: true, count: 1 }, j);
   assert.deepEqual(r.s2, { gone: false, count: 1 }, j);
 });
+
+test('K-1737 BS60-047: for every 3 counters return an opposing Spirit/Nexus to the deckbottom, then the opposing Burst goes to their Hand; OC 6: unblockable, refresh only with The PartnerMachine Stark underneath (underName)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const van = Object.keys(BS.CARDS).filter(id => id.startsWith('BS') && BS.CARDS[id].type === 'Spirit' && !BS.CARDS[id].token && (BS.CARDS[id].levels || []).length && !(BS.CARDS[id].effects || []).length && BS.CARDS[id].cost <= 3);
+    const bu = Object.keys(BS.CARDS).find(id => BS.CARDS[id].burst);
+    const sum = async count => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key; G.step = 4;
+      O.spirits = van.slice(0, 3).map(id => { const s = BS.mkInst(id); s.cores = 1; return s; }); O.nexus = []; const b = BS.mkInst(bu); O.burst = b; O.hand = [];
+      const g = BS.mkInst('BS60-047'); g.cores = 1; P.spirits = [g]; P.count = count;
+      await BS.fireFx(P, 'SUMMONED', g, { subject: g }); return { back: 3 - O.spirits.length, burstHand: O.hand.includes(b) && !O.burst }; };
+    const atk = async (count, under) => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key; G.step = 5;
+      const g = BS.mkInst('BS60-047'); g.cores = 3; g.under = [BS.mkInst(under)]; g.exhausted = true; P.spirits = [g]; P.count = count; G.attacker = g;
+      await BS.fireFx(P, 'ATTACKS', g, { attacker: g, subject: g }); return [!!(g.noBlockBy && g.noBlockBy.all), !g.exhausted]; };
+    return { bu, s6: await sum(6), s2: await sum(2), a: await atk(6, 'BS60-CX04'), b: await atk(6, van[0]), c: await atk(5, 'BS60-CX04'), stark: BS.CARDS['BS60-CX04'].name, partial: BS.CARDS['BS60-047'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.ok(r.bu, j); assert.equal(r.stark, 'The PartnerMachine Stark', j); assert.equal(r.partial, false, j);
+  assert.deepEqual(r.s6, { back: 2, burstHand: true }, j);
+  assert.deepEqual(r.s2, { back: 0, burstHand: true }, j);
+  assert.deepEqual([r.a, r.b, r.c], [[true, true], [true, false], [false, false]], j);
+});

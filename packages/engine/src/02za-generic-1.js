@@ -22,3 +22,5 @@ FX_ACTIONS.REVEAL_OPP_TOP_COUNTER = { chk: a => Number.isInteger(a.per) && a.per
     const k = CARDS[t.id], n = Math.floor((k.cost || 0) / a.per); log(`${CARDS[c.src.id].name}: reveals ${k.name} (cost ${k.cost || 0}) from ${poss(c.opp)} decktop; it returns to the deckbottom.`); c.opp.deck.push(t);
     if (n) await FX_ACTIONS.COUNTER.run(c, { n });
   } };
+// v597 wording of CANT_BE_BLOCKED_BY all:true (02p is at its size limit)
+{ const t0 = FX_ACTIONS.CANT_BE_BLOCKED_BY.txt; FX_ACTIONS.CANT_BE_BLOCKED_BY.txt = a => a && a.all ? "this Spirit can't be blocked during this battle" : t0(a); }
