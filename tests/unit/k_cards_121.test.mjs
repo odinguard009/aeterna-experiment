@@ -522,3 +522,40 @@ test('K-1741 REMAIN_MILL_OPP (BS60-067 LV2): an opposing destroy effect discards
   assert.deepEqual(r.lv2, [true, true, 4, 1, false], j);
   assert.deepEqual(r.lv1.slice(0, 1).concat(r.lv1.slice(2, 4)), [false, 5, 0], j);
 });
+
+test('K-1742 END_STEP zone trash + Flash (BS60-091 Binding Thunder): your End Step, discarding a Jade Thunder card returns it from the Trash, once per turn; no Jade Thunder card, it stays; Flash heavy exhausts then returns an exhausted Spirit at 6 counters', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const sp = id => BS.CARDS[id].type === 'Spirit' && (BS.CARDS[id].levels || []).length && !(BS.CARDS[id].effects || []).length && !BS.CARDS[id].token;
+    const jt = Object.keys(BS.CARDS).find(id => sp(id) && (BS.CARDS[id].families || []).includes('Jade Thunder'));
+    const other = Object.keys(BS.CARDS).find(id => sp(id) && !(BS.CARDS[id].families || []).includes('Jade Thunder'));
+    const end = async hid => { ${setup} const m = BS.mkInst('BS60-091'); P.trash = [m]; P.hand = [BS.mkInst(hid), BS.mkInst(hid)];
+      await BS.fireFx(P, 'END_STEP', null, {}); const a = [P.hand.includes(m), P.trash.length, P.hand.length];
+      if (P.hand.includes(m)) { P.hand.splice(P.hand.indexOf(m), 1); P.trash.push(m); } await BS.fireFx(P, 'END_STEP', null, {}); return a.concat([P.hand.includes(m)]); };
+    const flash = async cnt => { ${setup} const m = BS.mkInst('BS60-091'); P.hand = [m]; P.reserve.n = 9; P.count = cnt; G.step = 5; G.active = O.key;
+      const a = BS.mkInst(other), b = BS.mkInst(other); a.cores = b.cores = 1; O.spirits = [a, b]; O.deck = [];
+      await BS.castMagic(P, { inst: m, target: null, plan: null, ctx: 'flash' }); return [O.spirits.length, O.deck.length, O.spirits.some(x => x.heavy || x.heavyExhausted)]; };
+    return { yes: await end(jt), no: await end(other), f6: await flash(6), f5: await flash(5), partial: BS.CARDS['BS60-091'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.equal(r.partial, false, j);
+  assert.deepEqual(r.yes, [true, 1, 2, false], j);
+  assert.deepEqual(r.no, [false, 1, 2, false], j);
+  assert.deepEqual(r.f6.slice(0, 2), [1, 1], j);
+  assert.deepEqual(r.f5.slice(0, 2), [2, 0], j);
+});
+
+test('K-1743 SUMMON_HAND costPerCounter (BS60-088): a Cost 3 or less Blood Crystal Spirit from the Trash, the limit +1 for every three counters', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const bc = c => Object.keys(BS.CARDS).find(id => BS.CARDS[id].type === 'Spirit' && !BS.CARDS[id].token && (BS.CARDS[id].families || []).includes('Blood Crystal') && BS.CARDS[id].cost === c && (BS.CARDS[id].levels || []).length);
+    const run = async cnt => { ${setup} const m = BS.mkInst('BS60-088'); P.hand = [m]; P.reserve.n = 9; P.count = cnt; G.step = 5; G.active = O.key;
+      const t = BS.mkInst(bc(4)); P.trash = [t]; P.spirits = [];
+      await BS.castMagic(P, { inst: m, target: null, plan: null, ctx: 'flash' }); return P.spirits.includes(t); };
+    return { c3: await run(3), c2: await run(2), partial: BS.CARDS['BS60-088'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.equal(r.partial, false, j);
+  assert.equal(r.c3, true, j);
+  assert.equal(r.c2, false, j);
+});

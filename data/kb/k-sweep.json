@@ -55,6 +55,8 @@
   "BS60-080",
   "BS60-081",
   "BS60-086",
+  "BS60-088",
+  "BS60-091",
   "BS60-096",
   "BS60-097",
   "BS60-CP02",
@@ -393,6 +395,7 @@
   "BS50-043": "condition: Hand + Removed Zone size compared with the opponent's",
   "BS51-051": "step-timed static or trigger rule, one of a kind (not read for a generic mechanic yet)",
   "BS60-041": "condition: summoned from the deck",
+  "BS60-056": "Attack Step effect waits for Strelitzia (BS59-TX01) to be reborn; its back face BS59-TX01B is not in data/cards/rebirth-b.json, so the Rebirth cannot run yet",
   "BS62-030": "condition: a named card in Soul State / pre-advent",
   "BS64-068": "discard whole Hand; draw per card in the opposing Hand/Removed Zone",
   "BS65-016": "effect treated as colorless while braved",
@@ -434,7 +437,6 @@
   "SD11-008": "step-timed static or trigger rule, one of a kind (not read for a generic mechanic yet)",
   "SD44-RV001": "step-timed static or trigger rule, one of a kind (not read for a generic mechanic yet)",
   "SD66-RV002": "short triggered effect, one of a kind (see card text)",
-  "SJ12-05": "step-timed static or trigger rule, one of a kind (not read for a generic mechanic yet)",
-  "BS60-056": "Attack Step effect waits for Strelitzia (BS59-TX01) to be reborn; its back face BS59-TX01B is not in data/cards/rebirth-b.json, so the Rebirth cannot run yet"
+  "SJ12-05": "step-timed static or trigger rule, one of a kind (not read for a generic mechanic yet)"
  }
 }

@@ -51822,21 +51822,12 @@
   "M_THEN",
   "S_CANT_PREVENT"
  ],
- "BS60-088": [
-  "A_SUMMON_FREE"
- ],
  "BS60-089": [],
  "BS60-090": [
   "A_EXHAUST",
   "A_REFRESH",
   "A_REMOVED_ZONE",
   "T_MIRAGE_LIFE"
- ],
- "BS60-091": [
-  "A_DISCARD_HAND",
-  "A_EXHAUST",
-  "M_OPTIONAL",
-  "M_THEN"
  ],
  "BS60-092": [
   "A_END_ATTACK",

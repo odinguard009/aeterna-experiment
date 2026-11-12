@@ -29,7 +29,7 @@ FX_STRICT, FX_WARNED, fxUnknown, FX_COND_KEYS, FX_TRIGGERS, FX_TRIGGER_TEXT, BR_
 ## packages/engine/src/02aa-effects-zones.js (41 lines, ~0.9k tokens)
 toSoulState, chooseCard, bounceCard
 
-## packages/engine/src/02b-effects-actions.js (147 lines, ~6.5k tokens)
+## packages/engine/src/02b-effects-actions.js (147 lines, ~6.6k tokens)
 FX_ACTIONS
 
 ## packages/engine/src/02c-effects-parse.js (373 lines, ~13.3k tokens)

@@ -5578,13 +5578,30 @@
   "image": "BS60 088.png",
   "block": "60",
   "saga": 13,
-  "fxComplete": false,
-  "residual": [
-   "Flash",
-   "Summon a Cost 3 or less \"Blood Crystal\" family Spirit card from your Trash, without paying the cost.",
-   "Increase the cost of the card to be summoned by this effect by +1 for every three counters you have."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "effects": [],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "SUMMON_HAND",
+     "from": "trash",
+     "match": {
+      "family": [
+       "Blood Crystal"
+      ],
+      "type": "Spirit"
+     },
+     "costLe": 3,
+     "costPerCounter": 3
+    }
+   ]
+  }
  },
  {
   "id": "BS60-089",
@@ -5667,14 +5684,57 @@
   "image": "BS60 091.png",
   "block": "60",
   "saga": 13,
-  "fxComplete": false,
-  "residual": [
-   "(Once per turn: Same Name) During your End Step, by discarding a \"Jade Thunder\" family card from your Hand, return this card from the Trash to your Hand.",
-   "Flash",
-   "Heavy exhaust an opposing Spirit.",
-   "Then, if you have six counters or more, you can return an opposing exhausted Spirit to the deckbottom."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "effects": [
+   {
+    "trigger": "END_STEP",
+    "zone": "trash",
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "DISCARD_HAND",
+      "n": 1,
+      "match": {
+       "family": [
+        "Jade Thunder"
+       ]
+      }
+     },
+     {
+      "do": "TRASH_SELF_TO_HAND",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "HEAVY_EXHAUST_OPP",
+     "n": 1
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "kind": "spirit",
+     "to": "deckBottom",
+     "exhaustedOnly": true,
+     "may": true,
+     "if": {
+      "counterGe": 6
+     }
+    }
+   ]
+  }
  },
  {
   "id": "BS60-092",

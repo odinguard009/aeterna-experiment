@@ -72,7 +72,7 @@ Object.assign(FX_ACTIONS, {
   /* discard n cards from the Hand (you choose; the CPU throws away the cheapest). match limits the cards that may be discarded (Purple, a name or family).
      Used as the cost of BY ("by discarding a card from your Hand, ..."). ctx.discardedCost = cost of the last discarded card. */
   DISCARD_HAND: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 3 && (a.match == null || hasMatch(a.match)),
-    txt: a => `discard ${a.n === 1 ? 'a' : a.n} ${a.match && a.match.color ? a.match.color[0].toUpperCase() + a.match.color.slice(1) + ' ' : ''}card${a.n === 1 ? '' : 's'} from your Hand`,
+    txt: a => `discard ${a.n === 1 ? 'a' : a.n} ${a.match && a.match.color ? a.match.color[0].toUpperCase() + a.match.color.slice(1) + ' ' : ''}${a.match && a.match.family ? '"' + a.match.family.join('/') + '" family ' : ''}card${a.n === 1 ? '' : 's'} from your Hand`,
     cands: (c, a) => c.p.hand.filter(h => h !== c.src && (!a.match || fxMatch(CARDS[h.id], a.match))),   // never the card that pays with it (a Magic still in the Hand while its use is checked)
     can: (c, a) => FX_ACTIONS.DISCARD_HAND.cands(c, a).length >= a.n,
     run: async (c, a) => {
