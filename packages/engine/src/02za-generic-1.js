@@ -56,7 +56,7 @@ function chargeSum(owner, kind, srcCard) {
   if (!G || !owner) return 0; let n = 0;
   for (const src of fieldList(owner).concat(owner.mirage ? [owner.mirage] : [])) { const L = lvNo(src);
     for (const { e } of fxEntries(src)) {
-      if (e.trigger !== 'STATIC' || e.flag !== 'CHARGE' || e.kind !== kind || (e.zone === 'mirage') !== (src === owner.mirage) || (e.lv && !e.lv.includes(L)) || (e.noUlt && srcCard && CARDS[srcCard.id].type === 'Ultimate')) continue;
+      if (e.trigger !== 'STATIC' || e.flag !== 'CHARGE' || e.kind !== kind || (e.zone === 'mirage') !== (src === owner.mirage) || (e.lv && !e.lv.includes(L)) || (e.noUlt && srcCard && CARDS[srcCard.id].type === 'Ultimate') || (e.if && !fxIf(owner, G.p[other(owner.key)], e.if, { selfInst: src }))) continue;      // v616 if
       n += e.perCounter ? e.n * (owner.count || 0) : e.n;      // v615 perCounter: "+N for each of your counters"
     } }
   return n;

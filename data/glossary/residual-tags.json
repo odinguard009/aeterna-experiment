@@ -51615,11 +51615,6 @@
   "S_UNAFFECTED",
   "T_BLOCKS"
  ],
- "BS60-073": [
-  "C_LEVEL",
-  "M_OPTIONAL",
-  "T_MIRAGE_LIFE"
- ],
  "BS60-076": [
   "A_DRAW",
   "A_END_ATTACK",

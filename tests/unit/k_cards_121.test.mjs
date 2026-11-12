@@ -902,3 +902,21 @@ test('K-1762 BS60-085: while set as Mirage, BP destruction limit +1000 per count
   assert.equal(r.unset, 5000, j); assert.equal(r.set, 8000, j);
   assert.equal(r.d3, 2, j); assert.equal(r.d4, 3, j); assert.equal(r.d8, 4, j);
 });
+
+test('K-1763 BS60-073: LV1 BP destruction limit +5000 in an Attack Step with The PartnerDragon Glow (pre-advent counts); while set, a Scarlet Flame counter increase draws', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const ids = Object.keys(BS.CARDS), plain = ids.find(id => BS.CARDS[id].type === 'Spirit' && !(BS.CARDS[id].effects || []).length && !BS.CARDS[id].token && BS.CARDS[id].levels.length && !(BS.CARDS[id].families || []).includes('Scarlet Flame'));
+    ${setup} const n = BS.mkInst('BS60-073'); P.nexus = [n]; const s = BS.mkInst(plain); s.cores = 1; P.spirits = [s];
+    const lim = () => BS.chargeAction({ p: P, opp: O, src: s, ctx: {} }, { do: 'DESTROY', bpLe: 5000 }).bpLe;
+    G.step = 5; const noGlow = lim(); s.under = [BS.mkInst('BS60-CX01')]; const glow = lim(); G.step = 3; const main = lim(); G.step = 5;
+    P.nexus = []; const m = BS.mkInst('BS60-073'); m.mirage = true; P.mirage = m; P.deck = Array.from({ length: 5 }, () => BS.mkInst(plain));
+    const up = async src => { P.hand = []; await BS.runActions({ p: P, opp: O, src, ctx: {} }, { actions: [{ do: 'COUNTER', n: 1 }] }); await BS.flushBursts(); return P.hand.length; };
+    const sf = await up(BS.mkInst('BS60-085')), other = await up(s);
+    return { noGlow, glow, main, sf, other, partial: BS.CARDS['BS60-073'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.equal(r.partial, false, j);
+  assert.equal(r.noGlow, 5000, j); assert.equal(r.glow, 10000, j); assert.equal(r.main, 5000, j);
+  assert.equal(r.sf, 1, j); assert.equal(r.other, 0, j);
+});
