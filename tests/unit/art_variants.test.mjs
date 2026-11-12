@@ -27,7 +27,7 @@ test('AV02 pick, save, drop on reload, export and import of art choices; a repri
     ARTV[id] = 'gone.png'; out.stale = artVOf(id);
     return out;
   }, [id, f]);
-  assert.equal(r.picked, f); assert.ok(r.url.includes('Special:FilePath/')); assert.equal(r.saved, f); assert.equal(r.cleared, '');
+  assert.equal(r.picked, f); assert.ok(r.url.startsWith('https://static.wikia.nocookie.net/battle-spirits/images/'), r.url);      // 2026-11-12: Special:FilePath answers 403 to browsers assert.equal(r.saved, f); assert.equal(r.cleared, '');
   assert.deepEqual(r.bad, [-1, 0]); assert.equal(r.good, 1); assert.equal(r.back, f); assert.equal(r.stale, '');
   await ctx.close();
 });
