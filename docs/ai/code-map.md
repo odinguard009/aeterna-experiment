@@ -71,7 +71,7 @@ INVOKE_WHEN, INVOKE_COSTS, invokeMatchOK, invokeParse, invokeWhenOK, exhaustOwnC
 ## packages/engine/src/02o-effects-battle-end.js (262 lines, ~6.6k tokens)
 endOfBattle, symAllColorsOn, soulTreated
 
-## packages/engine/src/02p-effects-shared-shapes.js (603 lines, ~14.6k tokens)
+## packages/engine/src/02p-effects-shared-shapes.js (603 lines, ~14.7k tokens)
 cardTeams, allHaveShapeOK, allHaveOK, winRiderRun, fxOppMark, blockTaxOK, payAtkTax, payBlockTax, blockedInferior, unblockableLow, shamanNoBlock, blockedByMark
 
 ## packages/engine/src/02q-effects-actions-own.js (255 lines, ~8.2k tokens)

@@ -13092,16 +13092,16 @@
    },
    {
     "trigger": "ATTACKS",
-    "lv": [
-     2
-    ],
     "actions": [
      {
       "do": "CANT_BE_BLOCKED_BY",
       "noSoul": true,
       "if": {
        "firstAttack": false
-      }
+      },
+      "duringLv": [
+       2
+      ]
      }
     ]
    }
@@ -19947,16 +19947,16 @@
   "effects": [
    {
     "trigger": "ATTACKS",
-    "lv": [
-     2
-    ],
     "actions": [
      {
       "do": "CANT_BE_BLOCKED_BY",
       "costLe": 7,
       "if": {
        "onlySymbols": "white"
-      }
+      },
+      "duringLv": [
+       2
+      ]
      }
     ]
    }
@@ -29962,13 +29962,13 @@
    },
    {
     "trigger": "ATTACKS",
-    "lv": [
-     2
-    ],
     "actions": [
      {
       "do": "CANT_BE_BLOCKED_BY",
-      "coresLe": 2
+      "coresLe": 2,
+      "duringLv": [
+       2
+      ]
      }
     ]
    }
@@ -39251,13 +39251,13 @@
    },
    {
     "trigger": "ATTACKS",
-    "lv": [
-     2
-    ],
     "actions": [
      {
       "do": "CANT_BE_BLOCKED_BY",
-      "costLe": 7
+      "costLe": 7,
+      "duringLv": [
+       2
+      ]
      }
     ]
    }

@@ -486,3 +486,15 @@ test('RA-36 "(During Attack) At the end of battle, ..." is not a When Attacks ef
   })()`);
   assert.deepEqual(r, [1, 1]);
 });
+
+test('RA-37 "[LV2] (During Attack) can\'t be blocked by Spirits with two cores or less" reads the level when the block is declared (Text Changes Q9; 26RCB01-X03)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${main}
+    const L = BS.CARDS['26RCB01-X03'].levels, a = BS.mkInst('26RCB01-X03'), b = BS.mkInst('BS75-001'); b.cores = 1; P.spirits = [a]; O.spirits = [b]; G.battleNo = 7;
+    a.cores = L[0].cores; await BS.fireFx(P, 'ATTACKS', a); const lv1 = BS.blockedByMark(a, b);
+    a.cores = L[1].cores; const up = BS.blockedByMark(a, b);
+    G.battleNo = 8; await BS.fireFx(P, 'ATTACKS', a); a.cores = L[0].cores; const down = BS.blockedByMark(a, b);
+    return [lv1, up, down];
+  })()`);
+  assert.deepEqual(r, [false, true, false]);
+});
