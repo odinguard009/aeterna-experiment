@@ -236,12 +236,12 @@ Object.assign(FX_ACTIONS, {
   VOID_TO_NEXUS_LV: { chk: a => (a.lv === 2 || a.lv === 3) && Object.keys(a).every(k => ['do', 'if', 'lv'].includes(k)),
     txt: a => `put cores from the Void to a Nexus you control until it reaches LV${a.lv}`,
     cands: (c, a) => c.p.nexus.filter(x => { const L = CARDS[x.id].levels; return L && L[a.lv - 1] && x.cores < L[a.lv - 1].cores; }),
-    can: (c, a) => c.p.void > 0 && FX_ACTIONS.VOID_TO_NEXUS_LV.cands(c, a).length > 0,
+    can: (c, a) => FX_ACTIONS.VOID_TO_NEXUS_LV.cands(c, a).length > 0,
     run: async (c, a) => {
-      const L = FX_ACTIONS.VOID_TO_NEXUS_LV.cands(c, a); if (!L.length || c.p.void <= 0) { c.ctx.did = false; return; }
+      const L = FX_ACTIONS.VOID_TO_NEXUS_LV.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
       const t = c.p.cpu ? L.slice().sort((x, y) => CARDS[y.id].cost - CARDS[x.id].cost)[0] : await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the Nexus that receives cores from the Void until it reaches LV${a.lv}.`);
       if (!t) { c.ctx.did = false; return; }
-      const give = Math.min(c.p.void, CARDS[t.id].levels[a.lv - 1].cores - t.cores); c.p.void -= give; t.cores += give; c.ctx.did = give > 0;
+      const give = Math.max(0, CARDS[t.id].levels[a.lv - 1].cores - t.cores); takeFromVoid(c.p, give); t.cores += give; c.ctx.did = give > 0;
       log(`${CARDS[c.src.id].name}: ${give} core${give === 1 ? '' : 's'} go from the Void to ${CARDS[t.id].name}.`); io.view({ type: 'board' });
     } },
   /* v215 "the opponent returns N cards from their Hand to the deckbottom" (the CPU puts its cheapest card down) */

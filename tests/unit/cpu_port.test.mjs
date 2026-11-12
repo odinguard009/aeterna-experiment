@@ -5,6 +5,7 @@
 // measured on the pre-change build 93bf8b7; seed 11 re-measured at v0.182.0 after card promotions changed a log line, winner and pick counts unchanged).
 // v0.215.0: all six matches re-measured after the Flash Advent, Soul Magic and Revival changes of this release (pin refresh; 09-cpu.js also changed, one line so the CPU counts a Mirage Spirit in its Field scan; the cause of the shift was not bisected).
 // v0.214.0: seeds 3 and 11 and both M6-02 matches re-measured after the Mitra and Soul State card promotions (winners and CPU pick counts for seeds 2, 8, 11 unchanged; seed 3 summon 8 -> 7, activate 6 -> 5).
+// 2026-11-12: yellow vs mitra (seed 7) re-pinned 'fb4f22de' -> '2280fe28' after the Void gates were removed (VOID_TO_LIFE, SUMMON_SELF_PAY, VOID_TO_NEXUS_*, VOID_SPLIT_SELF_GW, LEAVE_VOID_LIFE, Rebirth Count +1: the Void is unlimited); winner unchanged, the action that shifted it was not bisected.
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { playHeadless, firstAnswer, loadEngine } from '../../packages/engine/headless.mjs';
@@ -31,7 +32,7 @@ test('M6-01 CPU decisions answer the port with the unchanged CPU policy: sims st
 
 test('M6-02 a human seat vs CPU: the CPU defender block pick reaches the host as a cpu-marked record and the match is unchanged', async () => {
   for (const [deckA, deckB, seed, winner, hash, asks] of [
-    ['yellow', 'mitra', 7, 'player', 'fb4f22de', 1],
+    ['yellow', 'mitra', 7, 'player', '2280fe28', 1],
     ['mitra', 'yellow', 10, 'opponent', 'bfc6098a', 3],
   ]) {
     const r = await playHeadless({ seed, deckA, deckB, human: true });

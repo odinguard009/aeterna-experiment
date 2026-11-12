@@ -247,7 +247,7 @@ FX_ACTIONS.REBIRTH_FLIP = { chk: a => (a.ask == null || a.ask === true) && (a.li
 STATIC_FLAGS.push('REBIRTH_ON_LEAVE');      // v573 "when it would leave the Field due to an opposing effect, you can flip (and deploy) it": Nexus -> Spirit and Return to Prime (rebirthLeave, 03b)
 /** after a flip: Count +1 (one core from the Void becomes a counter) and the back face's (When Reborn) effects */
 async function rebirthAfter(p, src) {
-  if (p.void >= 1) { takeFromVoid(p, 1); p.count += 1; log(`${CARDS[src.id].name}: counter +1 (Count +1).`); await fireFx(p, 'COUNTER_UP', null, { by: src }); }
+  { takeFromVoid(p, 1); p.count += 1; log(`${CARDS[src.id].name}: counter +1 (Count +1).`); await fireFx(p, 'COUNTER_UP', null, { by: src }); }
   if (!G.over) await fireFx(p, 'REBORN', src, {});
 }
 /* v573 DESTROY_OPP_GW_NEXUS {n, notFamily}: "destroy N opposing non-<family> Grandwalker Nexuses" (Six Heaven Rush 5, SD57-006B). Not a target: the strongest (most cores) go first when there are more than N. */

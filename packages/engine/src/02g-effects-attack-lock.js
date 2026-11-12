@@ -57,7 +57,7 @@ Object.assign(FX_ACTIONS, {
     } },
   /* put cores from your Void on your Life (Naraka, Temple): only while your Life is at most lifeLe */
   VOID_TO_LIFE: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 5 && (a.lifeLe == null || Number.isInteger(a.lifeLe)), txt: a => `put ${a.n} core${a.n === 1 ? '' : 's'} from the Void to your Life${a.lifeLe != null ? ' if your Life is ' + a.lifeLe + ' or less' : ''}`,
-    can: (c, a) => c.p.void > 0 && (a.lifeLe == null || c.p.life <= a.lifeLe),
+    can: (c, a) => (a.lifeLe == null || c.p.life <= a.lifeLe),
     run: async (c, a) => {
       if (a.lifeLe != null && c.p.life > a.lifeLe) { c.ctx.did = false; return; }
       const m = takeFromVoid(c.p, a.n); if (!m) { c.ctx.did = false; return; }

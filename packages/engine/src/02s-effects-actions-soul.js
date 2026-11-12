@@ -228,7 +228,7 @@ function leaveHook(p, s, why, battle) {
     s.remainOppT = G.turnNo; const d = q.deck.shift(); q.trash.push(d); s.exhausted = true; log(`${CARDS[s.id].name}: ${CARDS[d.id].name} is discarded from ${poss(q)} decktop; it remains on the Field, exhausted.`); return true; }
   if (oppFx && (why === 'destroyed' || why === 'returned') && p.count >= 1 && fxEntries(s).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'REMAIN_COUNTER' && (!e.lv || e.lv.includes(lvNo(s))))) { p.count--; s.exhausted = true; log(`${CARDS[s.id].name}: ${poss(p)} counter -1; it remains on the Field, exhausted.`); return true; }      // v610 BS60-013
   for (const src of fieldList(p)) for (const { e } of fxEntries(src)) {
-    if (e.trigger !== 'STATIC' || e.flag !== 'LEAVE_VOID_LIFE' || (e.lv && !e.lv.includes(lvNo(src))) || (src.leaveTurn != null && src.leaveTurn === G.turnNo) || p.void < 1 || !fxMatch(CARDS[s.id], e.match, s)) continue;
+    if (e.trigger !== 'STATIC' || e.flag !== 'LEAVE_VOID_LIFE' || (e.lv && !e.lv.includes(lvNo(src))) || (src.leaveTurn != null && src.leaveTurn === G.turnNo) || !fxMatch(CARDS[s.id], e.match, s)) continue;
     src.leaveTurn = G.turnNo; takeFromVoid(p, 1); p.life++; log(`${CARDS[src.id].name}: a core moves from the Void to ${poss(p)} Life.`);
   }
   if (oppFx && s.noAB) for (const src of fieldList(q)) for (const { e } of fxEntries(src)) {

@@ -159,7 +159,7 @@ Object.assign(FX_ACTIONS, {
       if (!(await summonFree(c.p, c.src))) return;
       c.ctx.did = true; if (!a.thenCore || !fieldList(c.p).includes(c.src)) return;
       if (c.p.trashCores.soul && c.p.trashCores.n > 0 && !c.src.soul) { c.p.trashCores.soul = false; c.p.trashCores.n--; c.src.cores += 1; c.src.soul = true; log(`${CARDS[c.src.id].name} receives the Soul Core from the Trash.`); }
-      else if (c.p.void > 0) { c.p.void--; c.src.cores++; log(`${CARDS[c.src.id].name}: 1 core goes from the Void onto it.`); }
+      else { takeFromVoid(c.p, 1); c.src.cores++; log(`${CARDS[c.src.id].name}: 1 core goes from the Void onto it.`); }
       io.view({ type: 'board' }); } },
   /* v537 OPP_BOUNCE_OR_NOBLOCK {}: "unless the opponent returns a Spirit they control to the deckbottom, they can't block" (BS73-AX03, ALLY_ATTACKS). The attacking card is marked unblockable for the turn (approximation of "this attack"); the CPU never returns a Spirit, a player may. */
   OPP_BOUNCE_OR_NOBLOCK: { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)),
@@ -198,10 +198,10 @@ Object.assign(FX_ACTIONS, {
   VOID_TO_NEXUS_TOTAL: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 4 && hasMatch(a.match) && Object.keys(a).every(k => ['do', 'if', 'n', 'match'].includes(k)),
     txt: a => `put ${a.n} cores in total from the Void on your matching Nexuses`,
     cands: (c, a) => c.p.nexus.filter(x => fxMatch(CARDS[x.id], a.match, x)),
-    can: (c, a) => c.p.void > 0 && FX_ACTIONS.VOID_TO_NEXUS_TOTAL.cands(c, a).length > 0,
+    can: (c, a) => FX_ACTIONS.VOID_TO_NEXUS_TOTAL.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.VOID_TO_NEXUS_TOTAL.cands(c, a); c.ctx.did = false; if (!L.length) return;
-      for (let j = 0; j < a.n && c.p.void > 0; j++) {
+      for (let j = 0; j < a.n; j++) {
         const t = L.length === 1 ? L[0] : c.p.cpu ? L.slice().sort((x, y) => x.cores - y.cores)[0] : await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap a Nexus that receives a core from the Void (${j + 1}/${a.n}).`);
         if (!t || !takeFromVoid(c.p, 1)) break; t.cores += 1; c.ctx.did = true; log(`${_nm(c)}: a core moves from the Void to ${CARDS[t.id].name}.`);
       } io.view({ type: 'board' }); } },
