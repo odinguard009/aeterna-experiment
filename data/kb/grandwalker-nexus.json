@@ -17593,9 +17593,7 @@
     "BS59-RV001",
     "BS59-TX03",
     "BS59-X02",
-    "BS60-004",
     "BS60-009",
-    "BS60-043",
     "BS60-X03",
     "BS61-CP02",
     "BS61-CP03",
@@ -17733,9 +17731,7 @@
     "BS59-RV001",
     "BS59-TX03",
     "BS59-X02",
-    "BS60-004",
     "BS60-009",
-    "BS60-043",
     "BS60-X03",
     "BS61-CP02",
     "BS61-CP03",
@@ -18187,9 +18183,7 @@
     "BS59-TX03",
     "BS59-X02",
     "BS59-X05",
-    "BS60-004",
     "BS60-041",
-    "BS60-043",
     "BS60-X03",
     "BS60-X05",
     "SD60-001",
@@ -20236,8 +20230,6 @@
     "BS59-CP07",
     "BS59-TX03",
     "BS59-X02",
-    "BS60-004",
-    "BS60-043",
     "BS60-X03",
     "BS61-CP03",
     "BS61-X03",
@@ -57332,14 +57324,14 @@
     "name": "The ShootingPontiff Sagittoerophant",
     "type": "Spirit",
     "cost": 4,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS60-043",
     "name": "The SunLion Sunrion",
     "type": "Spirit",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS60-X03",

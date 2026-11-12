@@ -60,10 +60,10 @@ Rule (owner 2026-11-04): Nexus with 50 or fewer own-family cards (SD44+, pool fa
 | 54 | large | BS49-X09 Grandwalker Krishna | complete | Armored Dragon | 62 | 10 | open |
 | 55 | large | BS49-X10 Grandwalker Susanoo | OPEN, first | Terra Dragon, Ocean Emperor | 100 | 11 | open |
 | 56 | large | BS49-XX02 Grandwalker Guren | OPEN, first | Ancient Dragon | 91 | 4 | open |
-| 57 | large | BS48-SP01 Bashin Dan | OPEN, first | Astral Dragon, Astral Soul, Astral Deity, Galaxian | 183 | 8 | open |
-| 58 | large | BS48-SP02 The Moonlight Barone | OPEN, first | Armed Machine, Astral Soul, Astral Deity, Galaxian | 199 | 9 | open |
+| 57 | large | BS48-SP01 Bashin Dan | OPEN, first | Astral Dragon, Astral Soul, Astral Deity, Galaxian | 183 | 10 | open |
+| 58 | large | BS48-SP02 The Moonlight Barone | OPEN, first | Armed Machine, Astral Soul, Astral Deity, Galaxian | 199 | 11 | open |
 | 59 | large | BS48-X08 Grandwalker of Creation Brahma | complete | Ancient Dragon | 91 | 4 | open |
-| 60 | large | BS48-XX02 Grandwalker Lilia | OPEN, first | Astral Deity, Galaxian, Astral Soul | 83 | 1 | open |
+| 60 | large | BS48-XX02 Grandwalker Lilia | OPEN, first | Astral Deity, Galaxian, Astral Soul | 83 | 3 | open |
 | 61 | large | BS47-CP07 Clash King Dan | OPEN, first | Reptile Beast, Terra Dragon, Winged Dragon, Ancient Dragon, Astral Dragon | 333 | 46 | open |
 | 62 | large | BS47-X07 Grandwalker Horus | OPEN, first | Winged Beast | 87 | 13 | open |
 | 63 | large | BS47-X08 Grandwalker Thoth | OPEN, first | Armed Machine | 123 | 8 | open |

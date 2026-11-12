@@ -625,3 +625,46 @@ test('K-1747 NEXUS_CORES_TO_VOID perCounter + Mirage NO_RETURN (BS60-001) + OWN_
   assert.equal(r.atk, true, j); assert.equal(r.main, false, j);
   assert.equal(r.aw, 3, j); assert.equal(r.pl, 5, j);
 });
+
+test('K-1748 reductionAllColors + perRemovedColors + MILL toRemoved / Astromulet (BS60-004)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const ids = Object.keys(BS.CARDS), sp = id => BS.CARDS[id].type === 'Spirit' && (BS.CARDS[id].levels || []).length && !(BS.CARDS[id].effects || []).length && !BS.CARDS[id].token;
+    const K = BS.CARDS['BS60-004'], plainK = Object.assign({}, K, { reductionAllColors: undefined });
+    const red = { any: BS.reductionOf(K, [['purple'], ['blue']], []), plain: BS.reductionOf(plainK, [['purple'], ['blue']], []), god: BS.reductionOf(K, [['god']], []) };
+    const gwId = ids.find(id => BS.CARDS[id].type === 'Nexus' && (BS.CARDS[id].families || []).includes('Grandwalker'));
+    const gal = col => ids.find(id => sp(id) && (BS.CARDS[id].families || []).includes('Galaxian') && BS.CARDS[id].symbol === col && (BS.CARDS[id].colors || [col]).length === 1);
+    const nonGal = ids.find(id => sp(id) && !(BS.CARDS[id].families || []).includes('Galaxian'));
+    const rc = async rem => { ${setup} const g = BS.mkInst(gwId); g.cores = 9; O.nexus = [g]; P.removed = rem.map(id => BS.mkInst(id)); const c = { p: P, opp: O, src: BS.mkInst('BS60-004'), ctx: {} };
+      await BS.runActions(c, { actions: [{ do: 'NEXUS_CORES_TO_VOID', family: 'Grandwalker', n: 2, spread: true, perRemovedColors: { family: ['Galaxian'] } }] }); return 9 - g.cores; };
+    const hit = ids.find(id => sp(id) && (BS.CARDS[id].families || []).includes('Galaxian') && (BS.CARDS[id].families || []).some(f => f === 'Proximate' || f === 'Astroblazer'));
+    const one = ids.find(id => sp(id) && BS.CARDS[id].symbols === 1);
+    const am = async top => { ${setup} const s = BS.mkInst('BS60-004'); s.cores = 3; P.spirits = [s]; P.deck = [BS.mkInst(top), BS.mkInst(top)]; P.removed = []; const t = BS.mkInst(one); t.cores = 1; O.spirits = [t];
+      await BS.fireFx(P, 'ATTACKS', s); return [P.deck.length, P.removed.length, P.trash.length, O.spirits.includes(t)]; };
+    return { red, hit, two: await rc([gal('red'), gal('red'), gal('blue')]), none: await rc([nonGal]), ah: await am(hit), ap: await am(nonGal), partial: K.partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.equal(r.partial, false, j); assert.ok(r.hit, j);
+  assert.deepEqual(r.red, { any: 2, plain: 0, god: 0 }, j);
+  assert.equal(r.two, 4, j); assert.equal(r.none, 0, j);
+  assert.deepEqual(r.ah, [1, 1, 0, false], j);
+  assert.deepEqual(r.ap, [1, 1, 0, true], j);
+});
+
+test('K-1749 removedMatchGe + Astromulet discard Burst (BS60-043)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const ids = Object.keys(BS.CARDS), sp = id => BS.CARDS[id].type === 'Spirit' && (BS.CARDS[id].levels || []).length && !(BS.CARDS[id].effects || []).length && !BS.CARDS[id].token;
+    const gal = ids.find(id => sp(id) && (BS.CARDS[id].families || []).includes('Galaxian')), nonGal = ids.find(id => sp(id) && !(BS.CARDS[id].families || []).includes('Galaxian'));
+    const nex = ids.find(id => BS.CARDS[id].type === 'Nexus' && !(BS.CARDS[id].effects || []).length);
+    const hit = ids.find(id => sp(id) && (BS.CARDS[id].families || []).includes('Galaxian') && (BS.CARDS[id].families || []).some(f => f === 'Proximate' || f === 'Astroblazer'));
+    const imm = async (n, srcId) => { ${setup} const s = BS.mkInst('BS60-043'); s.cores = 3; P.spirits = [s]; P.removed = Array.from({ length: n }, () => BS.mkInst(gal)); return BS.fxImmune(P, s, { p: O, src: BS.mkInst(srcId) }); };
+    const bur = async top => { ${setup} const s = BS.mkInst('BS60-043'); s.cores = 1; P.spirits = [s]; P.deck = [BS.mkInst(top), BS.mkInst(top)]; P.removed = []; O.burst = BS.mkInst(nonGal);
+      await BS.fireFx(P, 'SUMMONED', s); return [P.removed.length, !!O.burst]; };
+    return { s4: await imm(4, nonGal), s3: await imm(3, nonGal), nx: await imm(0, nex), bh: await bur(hit), bp: await bur(nonGal), partial: BS.CARDS['BS60-043'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.equal(r.partial, false, j);
+  assert.equal(r.s4, true, j); assert.equal(r.s3, false, j); assert.equal(r.nx, true, j);
+  assert.deepEqual(r.bh, [1, false], j); assert.deepEqual(r.bp, [1, true], j);
+});

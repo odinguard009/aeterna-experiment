@@ -81,7 +81,7 @@ function parseCond(c) {
     const okMirCol = k === 'mirageColor' && Array.isArray(v) && v.length > 0 && v.every(y => COLORS.includes(y));      // v364
     const okOnlySym = k === 'onlySymbols' && COLORS.includes(v);      // v0.179
     const okByOwn = k === 'byOwnFx' && !!v && typeof v === 'object' && Array.isArray(v.family) && v.family.length > 0 && v.family.every(x => typeof x === 'string' && x);
-    const okTrash = k === 'trashGe' && !!v && typeof v === 'object' && Number.isInteger(v.n) && v.n >= 1 && v.n <= 20 && hasMatch(v.match);
+    const okTrash = (k === 'trashGe' || k === 'removedMatchGe') && !!v && typeof v === 'object' && Number.isInteger(v.n) && v.n >= 1 && v.n <= 20 && hasMatch(v.match);
     const okMagic = k === 'magicUsed' && !!v && typeof v === 'object' && [].concat(v.name || [], v.family || []).every(x => typeof x === 'string')
       && (v.type == null || ['Spirit', 'Nexus', 'Magic', 'Brave'].includes(v.type)) && Object.keys(v).every(y => ['name', 'family', 'type', 'color', 'costGe', 'costLe', 'team'].includes(y)) && (v.team == null || typeof v.team === 'string');   // v0.116 "if you used a <family> Magic card this turn"
     const okTrashM = k === 'trashAllMatch' && hasMatch(v);

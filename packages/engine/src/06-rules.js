@@ -217,7 +217,7 @@ function symbolsOn(p, withSoulState) {        // count per attribute (a two-attr
    ("all" = six-colour reduction symbol, matched by any coloured symbol, p. 25) */
 function reductionOf(card, syms, extra) {
   const slots = (extra || []).slice();
-  for (const [k, n] of Object.entries(card.reduction || {})) for (let i = 0; i < n; i++) slots.push(k);
+  for (const [k, n] of Object.entries(card.reduction || {})) for (let i = 0; i < n; i++) slots.push(card.reductionAllColors && COLORS.includes(k) ? 'all' : k);      // v605 "this card's reduction symbols are also treated as every other color"
   if (!slots.length || !syms.length) return 0;
   const fits = (k, a) => (k === 'all' ? a.some(x => COLORS.includes(x)) : a.includes(k));
   const owner = new Array(syms.length).fill(-1);
