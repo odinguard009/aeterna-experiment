@@ -223,7 +223,7 @@ async function soulToNexus(p, t) {
 }
 /* v430 contractAdvent.freeGe: "(Once per Turn: Same Name) with N or more counters, treat the Soul Core as sent to the Trash" = no Soul Core needed */
 const cadvFree = (p, inst) => { const sp = CARDS[inst.id].contractAdvent; return !!sp.freeGe && p.count >= sp.freeGe && !(p.onceUsed && p.onceUsed['cadvfree:' + CARDS[inst.id].name] === G.turnNo); };
-const advTiming = (p, spec, where) => where === 'flash' ? (spec.turn === 'EITHER' || G.active === p.key) : (G.active === p.key);
+const advTiming = (p, spec, where) => where === 'fx' || (where === 'flash' ? (spec.turn === 'EITHER' || G.active === p.key) : (G.active === p.key));      // v602 'fx': an effect's Contract Advent (ADVENT_HAND) ignores the card's own timing
 const soulAdventOK = (p, inst) => p.soulState.includes(inst) && p.csAdventTurn === G.turnNo && (CARDS[inst.id].families || []).includes('Awakened Dragon');   // Contract Field: this turn only
 const cadvSources = p => p.hand.concat(p.csAdventTurn === G.turnNo ? p.soulState : []).filter(h => CARDS[h.id].contractAdvent);
 function contractAdventTargets(p, inst, where) {
@@ -231,15 +231,16 @@ function contractAdventTargets(p, inst, where) {
   if (p.count < (spec.counterGe || 0)) return [];
   if (!summonOK(p, CARDS[inst.id])) return [];
   if (spec.soulTo && !p.reserve.soul && !p.trashCores.soul) return [];      // v425 UTadvent: the Soul Core comes from the Reserve/Trash and goes to the target
-  return p.spirits.concat(spec.nexus && !p.cpu ? p.nexus : []).filter(sp => !isUlt(sp) && (spec.family === '*' || [].concat(spec.family).some(f => (CARDS[sp.id].families || []).includes(f))) && CARDS[sp.id].cost >= (spec.costGe || 0) && (!spec.costIn || spec.costIn.includes(CARDS[sp.id].cost)) && !sp.under.includes(inst) && (spec.soulTo ? !sp.soul || sp.cores >= minCores(CARDS[inst.id]) : sp.soul ? sp.cores >= minCores(CARDS[inst.id]) : (cadvFree(p, inst) || soulCoreHolder(p, null) !== null || !!advNexus(p, spec))));
+  return p.spirits.concat(spec.nexus && !p.cpu ? p.nexus : []).filter(sp => !isUlt(sp) && (spec.family === '*' || [].concat(spec.family).some(f => (CARDS[sp.id].families || []).includes(f))) && CARDS[sp.id].cost >= (spec.costGe || 0) && (!spec.costIn || spec.costIn.includes(CARDS[sp.id].cost)) && !sp.under.includes(inst) && (spec.soulTo ? !sp.soul || sp.cores >= minCores(CARDS[inst.id]) : sp.soul ? sp.cores >= minCores(CARDS[inst.id]) : (where === 'fx' || cadvFree(p, inst) || soulCoreHolder(p, null) !== null || !!advNexus(p, spec))));
 }
 /* v568 contractAdvent.costIn (original cost list) / orNexus (family): Advent2 - "either send the Soul Core to the Trash, or put a core from your <family> Grandwalker Nexus to a Spirit" (the Soul Core is used when it can be taken, else the Nexus core goes onto the adventing card) */
 const advNexus = (p, spec) => spec.orNexus ? p.nexus.find(n => n.cores > 0 && isGW(n) && (CARDS[n.id].families || []).includes(spec.orNexus)) || null : null;
 async function doContractAdvent(p, adv, src, where) {
   if (!contractAdventTargets(p, adv, where || 'main').includes(src)) return false;
-  const nxc = !src.soul && !CARDS[adv.id].contractAdvent.soulTo && !cadvFree(p, adv) && soulCoreHolder(p, null) === null ? advNexus(p, CARDS[adv.id].contractAdvent) : null;
-  const free = !nxc && !CARDS[adv.id].contractAdvent.soulTo && cadvFree(p, adv), sh = src.soul ? src : soulCoreHolder(p, null), toTarget = !!CARDS[adv.id].contractAdvent.soulTo;
-  if (nxc) { /* the Nexus core is paid below */ } else if (free) { p.onceUsed = p.onceUsed || {}; p.onceUsed['cadvfree:' + CARDS[adv.id].name] = G.turnNo; }      // the Soul Core stays where it is
+  const fxFree = where === 'fx';      // v602 ADVENT_HAND: "treating your Soul Core as being sent to the Trash"
+  const nxc = !fxFree && !src.soul && !CARDS[adv.id].contractAdvent.soulTo && !cadvFree(p, adv) && soulCoreHolder(p, null) === null ? advNexus(p, CARDS[adv.id].contractAdvent) : null;
+  const free = fxFree || (!nxc && !CARDS[adv.id].contractAdvent.soulTo && cadvFree(p, adv)), sh = src.soul ? src : soulCoreHolder(p, null), toTarget = !!CARDS[adv.id].contractAdvent.soulTo;
+  if (nxc) { /* the Nexus core is paid below */ } else if (free) { if (!fxFree) { p.onceUsed = p.onceUsed || {}; p.onceUsed['cadvfree:' + CARDS[adv.id].name] = G.turnNo; } }      // the Soul Core stays where it is
   else if (toTarget) { if (!src.soul) { if (p.reserve.soul) p.reserve.soul = false; else p.trashCores.soul = false; } }      // v425 the Soul Core ends up on the adventing card
   else if (CARDS[adv.id].contractAdvent.seal) soulToLife(p, sh); else soulToTrash(p, sh);   // v0.48 Seal Contract Advent: the Soul Core goes to the Life
   const fromSoul = p.soulState.includes(adv);

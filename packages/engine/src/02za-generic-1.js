@@ -28,3 +28,15 @@ FX_ACTIONS.REVEAL_OPP_TOP_COUNTER = { chk: a => Number.isInteger(a.per) && a.per
 FX_ACTIONS.OPP_HAND_DOWN_TO = { chk: a => Number.isInteger(a.n) && a.n >= 0 && a.n <= 9 && Object.keys(a).every(k => ['do', 'if', 'n', 'may'].includes(k)),
   txt: a => `discard cards at random from the opposing Hand until they have ${a.n}`, can: (c, a) => c.opp.hand.length > a.n,
   run: async (c, a) => { const k = c.opp.hand.length - a.n; if (k <= 0) { c.ctx.did = false; return; } await FX_ACTIONS.OPP_DISCARD_RANDOM.run(c, { n: k }); } };
+/* v602 ADVENT_HAND {match}: "you can Contract Advent a <match> Spirit card from your Hand, treating your Soul Core as being sent to the Trash" (BS60-094; the card's own counter / target rules apply, its timing does not) */
+const advHandCands = (c, a) => c.p.hand.filter(h => CARDS[h.id].contractAdvent && fxMatch(CARDS[h.id], a.match) && contractAdventTargets(c.p, h, 'fx').length);
+FX_ACTIONS.ADVENT_HAND = { chk: a => hasMatch(a.match) && Object.keys(a).every(k => ['do', 'if', 'match', 'may'].includes(k)),
+  txt: () => 'Contract Advent a matching Spirit card from your Hand, treating your Soul Core as being sent to the Trash', can: (c, a) => advHandCands(c, a).length > 0,
+  run: async (c, a) => {
+    const L = advHandCands(c, a); if (!L.length) { c.ctx.did = false; return; }
+    let h = L.slice().sort((x, y) => CARDS[y.id].cost - CARDS[x.id].cost)[0];
+    if (!c.p.cpu && L.length > 1) { const ids = Array.from(new Set(L.map(x => x.id))).slice(0, 8); const id = await ask({ title: `✨ ${CARDS[c.src.id].name}`, peek: true, wide: true, html: 'Choose a card to Contract Advent.', cards: cardIds(ids), buttons: ids.map(i => ({ label: CARDS[i].name, value: i })) }); h = L.find(x => x.id === id) || h; }
+    const T = contractAdventTargets(c.p, h, 'fx'); let t = T.slice().sort((x, y) => bpOf(y) - bpOf(x))[0];
+    if (!c.p.cpu && T.length > 1) { const v = await ask({ title: `✨ ${CARDS[h.id].name}`, peek: true, html: 'Contract Advent: choose the target.', buttons: T.map(x => ({ label: `${CARDS[x.id].name} (${bpOf(x)} BP)`, cls: 'purple', value: x.uid })) }); t = T.find(x => x.uid === v) || t; }
+    if (!(await doContractAdvent(c.p, h, t, 'fx'))) c.ctx.did = false;
+  } };

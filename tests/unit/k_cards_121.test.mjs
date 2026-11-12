@@ -559,3 +559,26 @@ test('K-1743 SUMMON_HAND costPerCounter (BS60-088): a Cost 3 or less Blood Cryst
   assert.equal(r.c3, true, j);
   assert.equal(r.c2, false, j);
 });
+
+test('K-1744 ADVENT_HAND (BS60-094 Flash): at 6 counters, Contract Advent a Golden Cloud card from the Hand with no Soul Core, even on the opposing turn; at 5 counters, no Advent', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const run = async cnt => { ${setup} const m = BS.mkInst('BS60-094'); const adv = BS.mkInst('BS60-057'); P.hand = [m, adv]; P.reserve.n = 9; P.reserve.soul = false; P.trashCores.soul = false; P.count = cnt; G.step = 5; G.active = O.key;
+      const tg = BS.mkInst('BS60-CX05'); tg.cores = 2; P.spirits = [tg]; O.spirits = [];
+      await BS.castMagic(P, { inst: m, target: null, plan: null, ctx: 'flash' }); return [P.spirits.includes(adv), (adv.under || []).includes(tg), P.hand.includes(adv), adv.cores]; };
+    return { c6: await run(6), c5: await run(5), partial: BS.CARDS['BS60-094'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.equal(r.partial, false, j);
+  assert.deepEqual(r.c6, [true, true, false, 2], j);
+  assert.deepEqual(r.c5.slice(0, 3), [false, false, true], j);
+});
+
+test('K-1745 BS60-092: the set Burst is unaffected while The PartnerMachine Stark is in Soul State; without it, not', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${setup}
+    P.burst = BS.mkInst('BS60-092'); P.soulState = []; const off = BS.burstSetSafe(P); P.soulState = [BS.mkInst('BS60-CX04')]; const on = BS.burstSetSafe(P);
+    return { off, on, partial: BS.CARDS['BS60-092'].partial }; })()`);
+  const j = JSON.stringify(r);
+  assert.equal(r.partial, false, j); assert.equal(r.off, false, j); assert.equal(r.on, true, j);
+});

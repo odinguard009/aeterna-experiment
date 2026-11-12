@@ -51829,17 +51829,6 @@
   "A_REMOVED_ZONE",
   "T_MIRAGE_LIFE"
  ],
- "BS60-092": [
-  "A_END_ATTACK",
-  "A_SOUL_STATE",
-  "A_VOID",
-  "A_VOID_TO_LIFE",
-  "C_CONTROL",
-  "K_BURST",
-  "M_OPTIONAL",
-  "M_THEN",
-  "S_UNAFFECTED"
- ],
  "BS60-093": [
   "A_COUNTER",
   "A_SOUL_STATE",
@@ -51848,18 +51837,6 @@
   "K_BURST",
   "M_THEN",
   "T_OPP_HAND_UP"
- ],
- "BS60-094": [
-  "A_BP_MINUS",
-  "A_SUMMON_FREE",
-  "A_VOID",
-  "A_VOID_TO_LIFE",
-  "K_ADVENT",
-  "K_BURST",
-  "K_ULTIMATE",
-  "M_IF_YOU_DO",
-  "M_OPTIONAL",
-  "M_THEN"
  ],
  "BS60-095": [
   "A_REMOVED_ZONE",
