@@ -96,3 +96,18 @@ test('K-1785 BS60-039 Shoebilloader: on summon swaps the revealed Silver Zero ca
     return { sz: !!sz, swap, oc: [b3[0] - b2[0], b3[1] - b2[1]] }; })()`);
   assert.deepEqual(r, { sz: true, swap: [true, true, 2, true, true, 5], oc: [5000, 0] }, JSON.stringify(r));
 });
+
+test('K-1786 BS60-X08 The PhoenixPrincess Feaniel: on Advent draws four from the deckbottom and summons every Golden Cloud Spirit in the Hand free; OC 8 attack uses a Yellow Magic Flash (cost paid), then an opposing Life goes to the Void; not below OC', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${setup}
+    const gc = Object.keys(BS.CARDS).find(i => { const k = BS.CARDS[i]; return k.type === 'Spirit' && !k.partial && (k.families || []).includes('Golden Cloud') && !(k.effects || []).length && k.cost <= 4; });
+    const fil = Object.keys(BS.CARDS).find(i => BS.CARDS[i].type === 'Magic' && !(BS.CARDS[i].families || []).includes('Golden Cloud'));
+    const x = BS.mkInst('BS60-X08'); x.cores = 1; P.spirits = [x]; P.count = 0; P.reserve.n = 10; P.reserve.soul = false;
+    P.hand = [BS.mkInst(gc)]; P.deck = [BS.mkInst(fil), BS.mkInst(fil), BS.mkInst(gc), BS.mkInst(fil), BS.mkInst(fil)];
+    await BS.fireFx(P, 'ADVENT', x, {}); const adv = [P.spirits.length, P.hand.length, P.deck.length, CARDS[P.deck[0].id].id === fil];
+    const mk = () => { P.spirits = [x]; P.trash = []; P.reserve.n = 10; O.life = 5; O.void = 0; P.hand = Object.keys(BS.CARDS).filter(i => { const k = BS.CARDS[i]; return k.type === 'Magic' && !k.partial && (k.colors || [k.symbol]).includes('yellow') && k.cost <= 4; }).map(i => BS.mkInst(i)).filter(h => magicUsable(P, h, 'flash', false)).slice(0, 1); return P.hand.length; };
+    const has = mk(); P.count = 7; await BS.fireFx(P, 'ATTACKS', x, {}); const low = [O.life, P.hand.length];
+    mk(); P.count = 8; const cost = BS.CARDS[P.hand[0].id].cost, r0 = P.reserve.n; await BS.fireFx(P, 'ATTACKS', x, {}); const oc = [O.life, O.void, P.hand.length, r0 - P.reserve.n > 0];
+    return { gc: !!gc, has, adv, low, oc }; })()`);
+  assert.deepEqual(r, { gc: true, has: 1, adv: [3, 3, 1, true], low: [5, 1], oc: [4, 1, 0, true] }, JSON.stringify(r));
+});

@@ -1,6 +1,6 @@
 {
  "stats": {
-  "cards": 5959,
+  "cards": 5958,
   "per_saga": {
    "1": 452,
    "2": 246,
@@ -14,7 +14,7 @@
    "10": 473,
    "11": 272,
    "12": 303,
-   "13": 310,
+   "13": 309,
    "14": 418,
    "15": 319,
    "16": 252,
@@ -22,7 +22,7 @@
   },
   "tokens": 3,
   "missing_page": 3,
-  "skipped_curated": 2747,
+  "skipped_curated": 2748,
   "nexus_levels_added": 631,
   "nexus_levels_missing": 37,
   "merged": 100,
@@ -1815,6 +1815,7 @@
   "BS60-CX05",
   "BS60-CX06",
   "BS60-X06",
+  "BS60-X08",
   "BS61-004",
   "BS61-008",
   "BS61-023",

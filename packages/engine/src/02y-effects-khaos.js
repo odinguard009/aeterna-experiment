@@ -312,14 +312,7 @@ FX_ACTIONS.SOUL_DRIVE_VOID = { chk: a => hasMatch(a.match) && Number.isInteger(a
     if (!c.p.cpu && !(await ask({ title: `✨ ${nm}`, peek: true, html: L.length ? `Soul Drive: send your Soul Core to ${esc(CARDS[L[0].id].name)}?` : 'Soul Drive: banish your Soul Core from the game?', buttons: [{ label: 'Soul Drive', cls: 'purple', value: true }, { label: 'Skip', cls: 'cancel', value: false }] }))) return;
     if (L.length) { if (!(await soulToNexus(c.p, L[0]))) return; }
     else { if (src === 'trash') c.p.trashCores.soul = false; else if (src === 'reserve') c.p.reserve.soul = false; else src.soul = false; log(`${poss(c.p)} Soul Core is banished from the game.`); io.view({ type: 'board' }); }
-    let m = Math.min(a.n, c.opp.life); if (!m) { c.ctx.did = true; return; }
-    m = await lifeGuardFx(c.opp, m); c.ctx.did = true; if (!m) return;
-    const soul = c.opp.lifeSoul && m >= c.opp.life, n = m - (soul ? 1 : 0);
-    if (n > 0) { coreEvN(c.opp, 'life', 'void', n, false); c.opp.life -= n; c.opp.void += n; c.opp.lifeRedTurn = G.turnNo; }
-    if (soul) lifeTake(c.opp, 1, 'trash');
-    log(`${nm}: ${m} opposing Life${m === 1 ? ' is' : 's are'} sent to the Void.`); io.view({ type: 'board' });
-    if (c.opp.life <= 0) { win(c.p.key, `${poss(c.opp)} Life reached 0`); return; }
-    await maybeBurst(c.opp, 'LIFE_DECREASE', {});
+    c.ctx.did = true; await oppLifeToVoid(c, a.n, nm);
   } };
 
 /* v511 NEXUS_SOUL_TO_TRASH {}: "by sending your Soul Core from your Nexus to the Trash" (BS75-062): did = true when the Soul Core sat on one of your Nexuses and went to the Trash (a plain action: the next action tests {"prev":true}). */

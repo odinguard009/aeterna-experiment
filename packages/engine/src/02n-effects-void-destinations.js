@@ -80,3 +80,18 @@
     io.view({ type: 'board' });
   };
 })();
+
+/* v639 oppLifeToVoid (shared with SOUL_DRIVE_VOID) and action OPP_LIFE_TO_VOID {n}: "send N opposing Lives to the Void" (BS60-X08; after the Life guard; a sealed Soul Core in the Life goes to the Trash instead). */
+async function oppLifeToVoid(c, n, nm) {
+  let m = Math.min(n, c.opp.life); if (!m) return 0;
+  m = await lifeGuardFx(c.opp, m); if (!m) return 0;
+  const soul = c.opp.lifeSoul && m >= c.opp.life, k = m - (soul ? 1 : 0);
+  if (k > 0) { coreEvN(c.opp, 'life', 'void', k, false); c.opp.life -= k; c.opp.void += k; c.opp.lifeRedTurn = G.turnNo; }
+  if (soul) lifeTake(c.opp, 1, 'trash');
+  log(`${nm}: ${m} opposing Life${m === 1 ? ' is' : 's are'} sent to the Void.`); io.view({ type: 'board' });
+  if (c.opp.life <= 0) { win(c.p.key, `${poss(c.opp)} Life reached 0`); return m; }
+  await maybeBurst(c.opp, 'LIFE_DECREASE', {}); return m;
+}
+FX_ACTIONS.OPP_LIFE_TO_VOID = { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 3 && Object.keys(a).every(k => ['do', 'if', 'n'].includes(k)),
+  txt: a => `send ${a.n} opposing Life${a.n === 1 ? '' : 's'} to the Void`, can: c => c.opp.life > 0,
+  run: async (c, a) => { c.ctx.did = (await oppLifeToVoid(c, a.n, CARDS[c.src.id].name)) > 0; } };

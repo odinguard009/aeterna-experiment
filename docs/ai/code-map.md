@@ -65,8 +65,8 @@ INVOKE_WHEN, INVOKE_COSTS, invokeMatchOK, invokeParse, invokeWhenOK, exhaustOwnC
 ## packages/engine/src/02m-effects-destroy-filters.js (103 lines, ~2.5k tokens)
 
 
-## packages/engine/src/02n-effects-void-destinations.js (82 lines, ~2.2k tokens)
-
+## packages/engine/src/02n-effects-void-destinations.js (97 lines, ~2.5k tokens)
+oppLifeToVoid
 
 ## packages/engine/src/02o-effects-battle-end.js (262 lines, ~6.6k tokens)
 endOfBattle, symAllColorsOn, soulTreated
@@ -98,7 +98,7 @@ symFixedOnSummon, fxLockBusy, fxLocked, leaveSummonOffer, mirageNexusOf, mirageS
 ## packages/engine/src/02x-effects-soul-magic.js (490 lines, ~12.7k tokens)
 magicFromSoul, magicSoulSrc, fromCols, soulBurstCheck, isGwNexus, gwNexusCount, gpShield, gpBattleSafe, drawOneOnly, nyxNexus, lvCostUp, nexusCoresDown, trashCoreGw, muddyDraw, coreWatchBegin, coreWatchEnd, ownReturned, bounceCost, magicLike, trashFlashOK, handUpLocked, soulUnaff, mirageEndLock, nsfOK, nsfPay
 
-## packages/engine/src/02y-effects-khaos.js (463 lines, ~14.9k tokens)
+## packages/engine/src/02y-effects-khaos.js (456 lines, ~14.7k tokens)
 burstSetSafe, pickFightingBlocker, coreSafeEvery, removedLocked, burstOnDiscard, removedDrawLocked, noMagicHit, freeRed, costPerCount, nexusSwapSave, flagActive, ownDiscardCheck, isFungalBed, fungalBeds, useFungalBeds, magicToTrash, bedPay, _sendBedToken, _deployPool
 
 ## packages/engine/src/02z-effects-khaos2.js (336 lines, ~9.7k tokens)
