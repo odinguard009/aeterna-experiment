@@ -46,7 +46,7 @@ Rule (owner 2026-11-04): Nexus with 50 or fewer own-family cards (SD44+, pool fa
 | 40 | large | BS68-CX01 The SorcererContractor Hades | OPEN, first | Infernal Lord | 57 | 5 | open |
 | 41 | large | BS68-CX02 The SteelContractor Athena | OPEN, first | Android | 81 | 6 | open |
 | 42 | large | BS62-X09 Grandwalker Kukulkan | OPEN, first | Dark Snake | 72 | 6 | open |
-| 43 | large | BS55-X09 Grandwalkers Izanagi & Izanami | OPEN, first | Spiritual Beast, Plant Spirit | 83 | 10 | open |
+| 43 | large | BS55-X09 Grandwalkers Izanagi & Izanami | OPEN, first | Spiritual Beast, Plant Spirit | 83 | 11 | open |
 | 44 | large | BS53-X09 Grandwalker Lakshmi | OPEN, first | Fighting Spirit | 59 | 6 | open |
 | 45 | large | BS51-X08 Grandwalker Amaterasu | OPEN, first | War Dragon, Clever Machine, Vassal, Lord | 63 | 10 | open |
 | 46 | large | BS51-X09 Grandwalker Dionysus | OPEN, first | Zombie | 70 | 9 | open |

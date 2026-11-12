@@ -86,7 +86,7 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | BS59-X09 Grandwalker Chronos | Grandwalker | 時冠 | Chrownos |  | 20 | 20 | 1 | 5% | 20 | 1 |
 | BS58-X09 Grandwalker Parvati | Grandwalker | 戯狩 | Hunter Beast |  | 42 | 42 | 4 | 10% | 85 | 23 |
 | BS55-X09 Grandwalkers Izanagi & Izanami | Grandwalker | 霊獣 | Spiritual Beast |  | 31 | 31 | 4 | 13% | 87 | 37 |
-| BS55-X09 Grandwalkers Izanagi & Izanami | Grandwalker | 樹魔 | Plant Spirit |  | 42 | 42 | 5 | 12% | 78 | 26 |
+| BS55-X09 Grandwalkers Izanagi & Izanami | Grandwalker | 樹魔 | Plant Spirit |  | 42 | 42 | 6 | 14% | 78 | 27 |
 | BS53-X09 Grandwalker Lakshmi | Grandwalker | 闘神 | Fighting Spirit |  | 50 | 50 | 6 | 12% | 177 | 34 |
 | BS53-X09 Grandwalker Lakshmi | Grandwalker | 起幻 | Primal |  | 275 | 275 | 46 | 17% | 275 | 46 |
 | BS52-X07 Grandwalker Demeter | Grandwalker | 導魔 | Dark Artes |  | 33 | 33 | 1 | 3% | 58 | 5 |

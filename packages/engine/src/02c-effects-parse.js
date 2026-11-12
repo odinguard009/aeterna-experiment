@@ -55,7 +55,8 @@ async function tributePay(p, inst) {      // v0.182 Tribute: after the cost is p
   checkDepletion(p);
 }
 const summonBy = (p, inst, pay, opts) => pay ? summonPaid(p, inst, opts) : summonFree(p, inst, opts);
-function fxDescribe(e) { return (e.invoke && e.cost ? invokeCostText(e.cost) + ' ▶ ' : '') + e.actions.map(a => (a.may ? 'you can ' : '') + FX_ACTIONS[a.do].txt(a) + (a.againPer ? ` (once more for every ${a.againPer.n} ${{ Counter: 'counters', Spirit: 'Spirits', Nexus: 'Nexuses', Hand: 'cards in the Hand', NexusBrave: 'Braved Nexuses' }[a.againPer.per.type]}${a.againPer.per.side === 'opp' ? ' the opponent has' : ''})` : '')).join(', then '); }
+const PER_TXT = { Counter: 'counters', Spirit: 'Spirits', Nexus: 'Nexuses', Hand: 'cards in the Hand', NexusBrave: 'Braved Nexuses' };
+function fxDescribe(e) { return (e.invoke && e.cost ? invokeCostText(e.cost) + ' ▶ ' : '') + e.actions.map(a => (a.timesPer ? `for every ${a.timesPer.n} ${PER_TXT[a.timesPer.per.type]}${a.timesPer.per.side === 'opp' ? ' the opponent has' : ''}, ` : '') + (a.may ? 'you can ' : '') + FX_ACTIONS[a.do].txt(a) + (a.againPer ? ` (once more for every ${a.againPer.n} ${PER_TXT[a.againPer.per.type]}${a.againPer.per.side === 'opp' ? ' the opponent has' : ''})` : '')).join(', then '); }
 const BURST_WHEN = { LIFE_DECREASE: 'After your Life is reduced', LIFE_ANY: 'After your Life or the opposing Life is reduced', ALLY_DESTROYED: 'After your Spirit is destroyed by the opponent', ALLY_LOST: 'After your Spirit is depleted/destroyed by the opponent', OPP_SUMMON_FX: "After an opposing Spirit's (When Summoned) effect activates", OPP_HAND_UP: 'After the opposing Hand increases with an opposing effect', OPP_ATTACK: 'After an opposing Spirit attacks', OPP_SUMMON_ADV_FX: "After an opposing Spirit's (When Summoned/Advents) effect resolves" };   // v0.71 OPP_ATTACK, OPP_SUMMON_ADV_FX
 function parseCond(c) {
   if (typeof c !== 'object' || c === null) return { error: 'effect "if" must be an object' };
@@ -94,10 +95,11 @@ function parseActionList(list) {                    // validates every action; a
   for (const a of list) {
     const def = a && Object.prototype.hasOwnProperty.call(FX_ACTIONS, a.do) ? FX_ACTIONS[a.do] : null;
     if (!def) return { error: `unknown action "${a && a.do}" (${Object.keys(FX_ACTIONS).join(', ')})` };
-    const bare = Object.assign({}, a); delete bare.may; delete bare.againPer;      // v589 generic keys are checked below, not by each action's own chk
+    const bare = Object.assign({}, a); delete bare.may; delete bare.againPer; delete bare.timesPer;      // v589 generic keys are checked below, not by each action's own chk
     if (!def.chk(bare)) return { error: `invalid parameters for action ${a.do}` };
     if (a.may != null && a.may !== true) return { error: `"may" must be true (action ${a.do})` };      // v587 "Then, you can <action>": the owner is asked (CPU: yes)
     if (a.againPer != null && !(a.againPer && perOk(a.againPer.per) && Number.isInteger(a.againPer.n) && a.againPer.n >= 1 && a.againPer.n <= 5)) return { error: `invalid againPer for action ${a.do} ({per:{type}, n:1-5})` };      // v586 "for every N <per>, this effect activates once more"
+    if (a.timesPer != null && !(a.againPer == null && a.timesPer && perOk(a.timesPer.per) && Number.isInteger(a.timesPer.n) && a.timesPer.n >= 1 && a.timesPer.n <= 10)) return { error: `invalid timesPer for action ${a.do} ({per:{type}, n:1-10}, not with againPer)` };      // v592
     const o = JSON.parse(JSON.stringify(a));
     if (a.if != null) { const r = parseCond(a.if); if (r.error) return r; o.if = r.cond; }
     out.push(o);

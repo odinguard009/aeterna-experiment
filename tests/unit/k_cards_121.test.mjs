@@ -236,3 +236,60 @@ test('K-1727 conditions counterGeOpp / oppCounterLe; Mirage END_STEP (BS60-036 d
   assert.deepEqual([r.high.lock, r.high.imm], [false, false], j);
   assert.deepEqual(r.c, [true, false, true, true, false], j);
 });
+
+test('K-1728 generic key timesPer (BS60-035 When Summoned): "for every two counters" heavy exhausts floor(count/2) times, none below two; parse rejects bad shapes', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const sp = Object.keys(BS.CARDS).find(id => id.startsWith('BS') && BS.CARDS[id].type === 'Spirit' && BS.CARDS[id].cost === 5 && (BS.CARDS[id].levels || []).length && !(BS.CARDS[id].effects || []).length);
+    const run = async n => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key;
+      const g = BS.mkInst('BS60-035'); g.cores = 1; P.spirits = [g]; P.count = n; O.nexus = [];
+      O.spirits = [0, 1, 2].map(() => { const s = BS.mkInst(sp); s.cores = 1; return s; });
+      await BS.fireFx(P, 'SUMMONED', g, {}); return O.spirits.filter(s => s.heavy).length; };
+    const bad = x => !!BS.parseActionList([Object.assign({ do: 'DRAW', n: 1 }, x)]).error;
+    return { sp, h: [await run(0), await run(1), await run(3)],
+      bad: [bad({ timesPer: { per: { type: 'Counter' }, n: 0 } }), bad({ timesPer: { per: { type: 'Counter' }, n: 2 }, againPer: { per: { type: 'Counter' }, n: 2 } }), bad({ timesPer: { per: { type: 'Counter' }, n: 2 } })] };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.ok(r.sp, j);
+  assert.deepEqual(r.h, [0, 1, 2], j);      // 0+1 = 1 counter: none; 1+1 = 2: one; 3+1 = 4: two
+  assert.deepEqual(r.bad, [true, true, false], j);
+});
+
+test('K-1729 card field highSpeedAsCost (BS60-035): Flash summon from the Hand as Cost 5 (reductions still apply) only with 4 counters and Lampo, in an attack step', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const run = (n, lampo, step, extra) => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = O.key; G.step = step;
+      const g = BS.mkInst('BS60-035'); P.hand = [g]; P.count = n; P.spirits = []; if (lampo) { const l = BS.mkInst('BS60-CX03'); l.cores = 1; P.spirits = [l]; }
+      const pay = Math.max(0, BS.effCost(P, BS.CARDS['BS60-035']) - 4), full = BS.effCost(P, BS.CARDS['BS60-035']);
+      P.reserve.n = pay + BS.minCores(BS.CARDS['BS60-035']) + extra; P.reserve.soul = false; return { ok: BS.highSpeedOK(P, g), pay, full }; };
+    return { yes: run(4, true, 5, 0), short: run(4, true, 5, -1), few: run(3, true, 5, 0), none: run(4, false, 5, 0), main: run(4, true, 3, 0) };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.equal(r.yes.ok, true, j); assert.equal(r.yes.pay, r.yes.full - 4, j);
+  assert.deepEqual([r.short.ok, r.few.ok, r.none.ok, r.main.ok], [false, false, false, false], j);
+});
+
+test('K-1730 LIFE_SYMBOL_SHIELD printed (BS60-097): attacks and effects of opposing Spirits with printed effects do not reduce the Life, a vanilla attacker still does; Hand cost 4 at 3 Lives', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const pick = fx => Object.keys(BS.CARDS).find(id => id.startsWith('BS') && BS.CARDS[id].type === 'Spirit' && (BS.CARDS[id].levels || []).length && !(BS.CARDS[id].effects || []).length && BS.CARDS[id].cost <= 3 && BS.CARDS[id].symbols === 1
+      && !((BS.CARDS[id].keywords || []).length) && (t => fx ? t.length > 40 : !t || t === 'Vanilla card (no effect text).')(String(BS.CARDS[id].desc || BS.CARDS[id].text || '').trim()));
+    const T = pick(true), V = pick(false);
+    const fight = async (id, shield) => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key; G.step = 5;
+      const a = BS.mkInst(id); a.cores = 1; P.spirits = [a]; O.spirits = []; O.hand = []; O.life = 5; if (shield) O.symShield = { turn: G.turnNo, printed: true, b: null };
+      await BS.doBattle(P.key, a); const l1 = 5 - O.life; O.life = 5;
+      await BS.runActions({ p: P, opp: O, src: a, ctx: {} }, { actions: [{ do: 'OPP_LIFE_TO_TRASH', n: 1 }] }); return [l1, 5 - O.life]; };
+    const cast = async n => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = O.key; G.step = 5; P.count = n;
+      const s = BS.mkInst(T); s.cores = 1; O.spirits = [s]; const m = BS.mkInst('BS60-097'); P.hand = [m]; P.reserve.n = 9;
+      await BS.castMagic(P, { inst: m, target: null, plan: null, ctx: 'flash' }); return { gone: !O.spirits.includes(s), sh: !!(P.symShield && P.symShield.printed) }; };
+    const cost = l => { BS.testSetup(); const P = BS.G.p.player; P.spirits = []; P.nexus = []; P.life = l; return BS.effCost(P, BS.CARDS['BS60-097']); };
+    return { T, V, txt: await fight(T, true), van: await fight(V, true), off: await fight(T, false), c3: await cast(3), c2: await cast(2), cost: [cost(3), cost(4)] };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.ok(r.T && r.V, j);
+  assert.deepEqual(r.txt, [0, 0], j);
+  assert.deepEqual(r.van, [1, 1], j);
+  assert.deepEqual(r.off, [1, 1], j);
+  assert.deepEqual([r.c3.gone, r.c3.sh, r.c2.gone, r.c2.sh], [true, true, true, false], j);
+  assert.deepEqual(r.cost, [4, 5], j);
+});

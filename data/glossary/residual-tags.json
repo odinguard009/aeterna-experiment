@@ -51586,19 +51586,6 @@
   "M_OPTIONAL",
   "T_ALLY_LOST"
  ],
- "BS60-035": [
-  "A_BP_PLUS",
-  "A_COUNTER",
-  "A_EXHAUST",
-  "A_SOUL_STATE",
-  "A_SYMBOL",
-  "A_SYMBOL_PLUS",
-  "C_LEVEL",
-  "M_OPTIONAL",
-  "M_THEN",
-  "T_ATTACKS",
-  "T_SUMMONED"
- ],
  "BS60-038": [
   "C_LEVEL",
   "K_ARMOR",
@@ -51974,9 +51961,6 @@
   "K_ULTIMATE"
  ],
  "BS60-096": [],
- "BS60-097": [
-  "K_ULTIMATE"
- ],
  "BS60-098": [
   "K_MIRAGE",
   "K_ULTIMATE",

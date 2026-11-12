@@ -313,6 +313,8 @@ Object.assign(FX_ACTIONS, {
 wrapImmunity(Object.values(FX_ACTIONS));
 /* v413 LIFE_GUARD (zone hand/trash): "When your Life would be reduced by an opposing effect, by <paying the cost to summon this card | banishing this card from the Trash>, <your Life won't be reduced | the effect reduces 1 less Life>" */
 async function lifeGuardFx(D, m) {
+  const sh = D.symShield, k = G.fxSrc && CARDS[G.fxSrc.id];      // v592 LIFE_SYMBOL_SHIELD printed: the effects of opposing Spirits/Ultimates with printed effects don't reduce the Life either
+  if (sh && sh.printed && sh.turn === G.turnNo && (sh.b == null || sh.b === G.battleNo) && k && (k.type === 'Spirit' || k.type === 'Ultimate') && !fxNoText(k)) { log(`${poss(D)} Life is not reduced (${k.name} has printed effects).`); return 0; }
   for (const z of ['hand', 'trash']) for (const h of D[z].slice()) {
     if (m <= 0 || G.over || !D[z].includes(h)) continue;
     const g = (CARDS[h.id].effects || []).find(e => e.trigger === 'LIFE_GUARD' && e.zone === z); if (!g) continue;
