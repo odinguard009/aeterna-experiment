@@ -85,9 +85,9 @@ async function clearImages() { Object.keys(IMG).forEach(id => { URL.revokeObject
    Empty when neither is available (offline, no image). */
 const IMG_BAD = new Set(), IMG_OK = new Set();   // v0.216 UI: mirror URLs that 404 (no art for that card) and ones that loaded; a bad one falls back to the text face everywhere, also on hand / field cards drawn with a CSS background
 const ART_REV = 2;      // 2 = v0.205.3 (10thX files, Rebirth back faces)
-function cardImgSrc(id) {
-  const vf = !IMG[id] && artVEff(id);      // Stage 3: a picked alternative picture (wiki gallery) shows everywhere unless the player has an own image for the card
-  if (vf) return variantUrl(vf);
+function cardImgSrc(id, own) {      // own: the card's own picture, without the picked alternative (card page thumbnails)
+  const vf = !own && !IMG[id] && artVEff(id);      // Stage 3: a picked alternative picture (wiki gallery) shows everywhere unless the player has an own image for the card
+  if (vf && !IMG_BAD.has(variantUrl(vf))) return variantUrl(vf);      // a variant that failed to load falls back to the card's own picture, not an empty face
   const k = artOf(id);           // v0.132.0 U14g2: the picture picked for this card
   if (IMG[k]) return IMG[k];
   const c = CARDS[k] || REB_BY_ID[k];      // a Rebirth back face is not a CARDS entry: its picture is <front id>B on the same mirror

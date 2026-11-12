@@ -12,6 +12,7 @@ import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from 
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { deflateRawSync } from 'node:zlib';
+import { createHash } from 'node:crypto';
 import { codeMap } from './code_map.mjs';
 import { srcParts } from './src_parts.mjs';
 import { ensureAllCards } from './all_cards.mjs';
@@ -73,7 +74,10 @@ function joinScript(parts, cards) {
   // 2026-11-08 Stage 3: alternative art per card id (data/index/art-variants.json, tools/fetch_art_variants.py): same blob form, decoded when a card page opens (own budget B18)
   if (js.includes('/*ARTV_START*//*ARTV_END*/')) {
     const ap = join(ROOT, 'data/index/art-variants.json'), ad = existsSync(ap) ? readFileSync(ap, 'utf8') : '{}';
-    js = js.replace('/*ARTV_START*//*ARTV_END*/', () => '/*ARTV_START*/const BUILTIN_ARTV = "' + deflateRawSync(Buffer.from(JSON.stringify(JSON.parse(ad)), 'utf8'), { level: 9 }).toString('base64') + '";/*ARTV_END*/');
+    // 2026-11-12 owner report (alt art missing): Special:FilePath answers 403 to browsers, so each variant carries the 2-hex MediaWiki hash dir of its file for the static CDN URL (variantUrl)
+    const av = JSON.parse(ad), mwHash = f => { const n = f.replace(/ /g, '_'); return createHash('md5').update(n.charAt(0).toUpperCase() + n.slice(1), 'utf8').digest('hex').slice(0, 2); };
+    for (const id of Object.keys(av)) av[id] = av[id].map(v => [v[0], v[1], mwHash(v[0])]);
+    js = js.replace('/*ARTV_START*//*ARTV_END*/', () => '/*ARTV_START*/const BUILTIN_ARTV = "' + deflateRawSync(Buffer.from(JSON.stringify(av), 'utf8'), { level: 9 }).toString('base64') + '";/*ARTV_END*/');
   }
   // Rebirth back faces (data/index/rebirth-sides.json, tools/import_rebirth_sides.py): display only, never CARDS entries; same blob form as the flavor index
   if (js.includes('/*SIDES_START*//*SIDES_END*/')) {
