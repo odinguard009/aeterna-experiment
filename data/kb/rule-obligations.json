@@ -543,6 +543,21 @@
       "source": "EN Eternal manual 17.0, PDF p. 59",
       "status": "enforced",
       "test": "rules_audit_core.test.mjs:RA-11"
+    },
+    {
+      "id": "RA-CASRC",
+      "rule": "A [Contract Advent Source] effect of a Contract Spirit works as an effect of the Spirit that Contract Advented onto it, regardless of that Spirit's LV; not when the card is the Advent Source of a plain Advent; a once-per-turn already used keeps counting.",
+      "source": "EN Eternal manual 17.0, PDF pp. 50, 55 and FAQ Q3 (Contract)",
+      "status": "enforced",
+      "test": "rules_audit_core.test.mjs:RA-12"
+    },
+    {
+      "id": "RA-HANDFLASH",
+      "rule": "\"The opponent can't use cards from Hand outside Flash Timing\" (STATIC flag OPP_HAND_FLASH_ONLY) restricts the opponent's triggered uses of Hand cards.",
+      "source": "card text BS67-XV05",
+      "status": "open",
+      "test": "",
+      "note": "Audit 2026-11-12: the flag had no reader; BS67-XV05 was marked complete and is back to partial."
     }
   ]
 }

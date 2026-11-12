@@ -147,3 +147,30 @@ test('RA-11 Heavy Exhaust: cannot block, one Refresh leaves it exhausted, the ne
   })()`);
   assert.deepEqual(r, [false, true, false, false, true]);
 });
+
+test('RA-12 [Contract Advent Source] effects work on the Spirit that Contract Advented, at any of its LVs, not under a plain Advent (manual PDF pp. 50, 55; FAQ Q3)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${main}
+    const keep = { cx: BS.CARDS['BS60-CX01'].effects, b: BS.CARDS['BS60-008'].effects };
+    try {
+      BS.CARDS['BS60-CX01'].effects = [{ trigger: 'ATTACKS', caSrc: true, lv: [2], once: true, actions: [{ do: 'VOID_TO_TRASH', n: 2 }] }, { trigger: 'ATTACKS', lv: [1, 2], actions: [{ do: 'VOID_TO_TRASH', n: 1 }] }];
+      BS.CARDS['BS60-008'].effects = [{ trigger: 'ATTACKS', caSrc: true, actions: [{ do: 'VOID_TO_TRASH', n: 2 }] }];
+      const inh = f => fxEntries(f).filter(x => x.idx >= 400);
+      // Contract Advent (Magnaliger, Flame Contract) onto the Partner at LV1: only the caSrc effect is inherited, and without its LV limit
+      const src = BS.mkInst('BS60-CX01'); src.cores = 1; P.spirits = [src]; P.reserve.n = 0; P.reserve.soul = true;
+      const adv = BS.mkInst('BS60-005'); P.hand = [adv];
+      const ok = await doContractAdvent(P, adv, src, 'fx');
+      const a = inh(adv), lvFree = a.length === 1 && a[0].e.lv === undefined && P.spirits.includes(adv);
+      // FAQ Q3: the once-per-turn used by the Partner as a Spirit stays used after it becomes the Advent Source
+      const before = usedThisTurn(P, adv, a[0].idx, a[0].e);
+      markUsed(P, src, 0, BS.CARDS['BS60-CX01'].effects[0]); const shared = usedThisTurn(P, adv, a[0].idx, a[0].e);
+      // removing the Advent Source ends the inheritance
+      adv.under = []; const gone = inh(adv).length;
+      // a plain Advent (Kingdom of Advent, cost 5+) onto a Spirit with a caSrc effect inherits nothing
+      const t = BS.mkInst('BS60-008'); t.cores = 1; P.spirits = [t]; P.reserve.soul = true; const pl = BS.mkInst('BS44-RV002'); P.hand = [pl];
+      const ok2 = await doContractAdvent(P, pl, t, 'fx');
+      return [ok, lvFree, before, shared, gone, ok2, inh(pl).length];
+    } finally { BS.CARDS['BS60-CX01'].effects = keep.cx; BS.CARDS['BS60-008'].effects = keep.b; }
+  })()`);
+  assert.deepEqual(r, [true, true, false, true, 0, true, 0]);
+});

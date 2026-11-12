@@ -54,7 +54,7 @@ function collectFx(ev) {
   if (trigger === 'ALLY_BLOCKED' || trigger === 'ALLY_ATTACKS' || trigger === 'ALLY_BLOCKS' || trigger === 'SILVER_WHEEL' || trigger === 'ALLY_SUMMONED' || trigger === 'ALLY_NEXUS_DESTROYED' || trigger === 'NEXUS_SOUL' || trigger === 'OPP_HAND_UP' || trigger === 'START_MAIN' || trigger === 'ALLY_BATTLE_END' || trigger === 'COUNTER_UP') for (const h of owner.hand) collect(trigger, h);           // zone:'hand' effects (e.g. deploy this from the Hand)
   if (trigger === 'SUMMONED' || trigger === 'ADVENT') for (const f of fieldList(owner)) collect('ALLY_SUMMONED', f);
   if (trigger === 'SUMMONED' || trigger === 'ADVENT') for (const f of fieldList(opp)) for (const { e, idx } of fxEntries(f)) if (e.trigger === 'OPP_SUMMONED') out.push({ owner: opp, opp: owner, f, idx, e, trg: 'OPP_SUMMONED', trigger, ctx });      // v515 Contract Field: the opponent's summon/deploy
-  if (out.some(i => i.e.noStack)) { const seen = new Set(); return out.filter(i => { if (!i.e.noStack) return true; const k = CARDS[i.f.id].name + ':' + i.idx; if (seen.has(k)) return false; seen.add(k); return true; }); }     // v0.40 (Can't Stack): the same-name effect works once
+  if (out.some(i => i.e.noStack)) { const seen = new Set(); return out.filter(i => { if (!i.e.noStack) return true; const k = i.e.caInst ? CARDS[i.e.caInst.id].name + ':' + i.e.caJ : CARDS[i.f.id].name + ':' + i.idx; if (seen.has(k)) return false; seen.add(k); return true; }); }     // v0.40 (Can't Stack): the same-name effect works once
   return out;
 }
 function fxValid(it) {
@@ -236,6 +236,13 @@ function contractAdventTargets(p, inst, where) {
 }
 /* v568 contractAdvent.costIn (original cost list) / orNexus (family): Advent2 - "either send the Soul Core to the Trash, or put a core from your <family> Grandwalker Nexus to a Spirit" (the Soul Core is used when it can be taken, else the Nexus core goes onto the adventing card) */
 const advNexus = (p, spec) => spec.orNexus ? p.nexus.find(n => n.cores > 0 && isGW(n) && (CARDS[n.id].families || []).includes(spec.orNexus)) || null : null;
+/* v632 caSrc ("Contract Pre-Advent/Spirit", manual PDF pp. 50, 55): an effect with caSrc:true also works as an effect of the Spirit that
+   Contract Advented onto this card (f.caSrc = that card, still underneath), at any LV of that Spirit; never under a normal Advent.
+   The clone keeps the partner instance (caInst) so "once per turn" and (Can't Stack) count the partner card, not the adventing Spirit (FAQ Q3). */
+function caEntries(u) {
+  if (!u._caE) u._caE = (CARDS[u.id].effects || []).map((e, j) => { if (!e.caSrc) return null; const x = Object.assign({}, e, { caInst: u, caJ: j }); delete x.lv; return x; });
+  return u._caE;
+}
 async function doContractAdvent(p, adv, src, where) {
   if (!contractAdventTargets(p, adv, where || 'main').includes(src)) return false;
   const fxFree = where === 'fx';      // v602 ADVENT_HAND: "treating your Soul Core as being sent to the Trash"
@@ -248,7 +255,8 @@ async function doContractAdvent(p, adv, src, where) {
   removeFrom(p.hand, adv); removeFrom(p.soulState, adv); adv.inSoulState = false;
   const nx = p.nexus.indexOf(src), idx = nx >= 0 ? -1 : p.spirits.indexOf(src);
   adv.cores = src.cores + (nxc ? (nxc.cores--, 1) : 0); adv.soul = toTarget || (free && src.soul); adv.exhausted = src.exhausted; adv.summonedTurn = src.summonedTurn; adv.bpMod = src.bpMod; adv.fxUsed = {};
-  adv.under = src.under.concat([src]); src.under = []; src.cores = 0; src.soul = false; src.exhausted = false; src.heavy = false; src.noAB = false; src.bpMod = 0;
+  adv.under = src.under.concat([src]); adv.caSrc = /contract advent/i.test(CARDS[adv.id].desc || '') ? src : null;      // v632 only a 《Contract Advent》 inherits [Contract Advent Source] effects, a plain 《Advent》 does not (manual PDF p. 55)
+  src.under = []; src.cores = 0; src.soul = false; src.exhausted = false; src.heavy = false; src.noAB = false; src.bpMod = 0;
   if (nx >= 0) { p.nexus.splice(nx, 1); p.spirits.push(adv); } else p.spirits[idx] = adv;
   if (src.brave) { adv.brave = src.brave; src.brave = null; braveRecheck(p, adv); }
   log(`${who(p)} ${p.cpu ? 'performs' : 'perform'} ${CARDS[adv.id].contractAdvent.seal ? 'Seal ' : ''}Contract Advent${fromSoul ? ' from Soul State' : ''}: ${CARDS[adv.id].name} on ${CARDS[src.id].name}.`);
@@ -348,8 +356,8 @@ async function cpuAdvents(p) {
 /* ACTIVATE effects: a button on the field card (Main Step; Flash windows for Spirits are not wired yet) */
 const onceKey = (f, idx) => `${CARDS[f.id].name}#${idx}`;      // v0.135: "the same card name once per turn" is the printed name, so two printings of one card share the limit
 /* e.onceKey (v0.33): effects of one card that share a name share one "once per turn" (e.g. "(When Summoned/Attacks) (Once per Turn)") */
-function usedThisTurn(p, f, idx, e) { const k = e.onceKey || idx; return e.sameName ? !!p.onceUsed && p.onceUsed[onceKey(f, k)] === G.turnNo : !!f.fxUsed && f.fxUsed[k] === G.turnNo; }
-function markUsed(p, f, idx, e) { const k = e.onceKey || idx; if (e.sameName) { p.onceUsed = p.onceUsed || {}; p.onceUsed[onceKey(f, k)] = G.turnNo; } else { f.fxUsed = f.fxUsed || {}; f.fxUsed[k] = G.turnNo; } }
+function usedThisTurn(p, f, idx, e) { if (e.caInst) { f = e.caInst; idx = e.caJ; } const k = e.onceKey || idx; return e.sameName ? !!p.onceUsed && p.onceUsed[onceKey(f, k)] === G.turnNo : !!f.fxUsed && f.fxUsed[k] === G.turnNo; }
+function markUsed(p, f, idx, e) { if (e.caInst) { f = e.caInst; idx = e.caJ; } const k = e.onceKey || idx; if (e.sameName) { p.onceUsed = p.onceUsed || {}; p.onceUsed[onceKey(f, k)] = G.turnNo; } else { f.fxUsed = f.fxUsed || {}; f.fxUsed[k] = G.turnNo; } }
 /* v0.33 "When this card is revealed from the deck": resolved at once, while the revealing effect resolves, because the card would
    otherwise leave with the rest (the Eternal manual VER.17.0 gives no timing; chosen ruling, see docs/manual-notes.md). Optional for the human, the CPU always uses it. */
 async function revealedFx(p) {

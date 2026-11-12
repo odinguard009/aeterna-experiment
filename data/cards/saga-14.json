@@ -20043,7 +20043,7 @@
   "mechanics": [
    "AFO"
   ],
-  "fxComplete": true,
+  "fxComplete": false,
   "bicon": [
    "10"
   ],
@@ -20106,7 +20106,11 @@
      }
     ]
    }
-  ]
+  ],
+  "residual": [
+   "[LV1][LV2][LV3] (Your Turn) The opponent can't use cards from Hand outside Flash Timing."
+  ],
+  "note": "Rules audit 2026-11-12: set back to partial - the flag OPP_HAND_FLASH_ONLY of its (Your Turn) clause had no reader in the engine, so the clause did nothing."
  },
  {
   "id": "BSC42-001",
