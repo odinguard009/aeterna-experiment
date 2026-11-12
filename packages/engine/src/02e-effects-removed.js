@@ -10,9 +10,9 @@ function refreshOne(t) { if (t.gpNoRefresh || (G && ownerOf(t) && flagActiveFiel
 function toRemoved(owner, card) { owner.removed.push(card); if (G && G.evQ && !G.over) G.evQ.push({ type: 'REMOVED', key: owner.key }); }
 function fromHandRemoved(owner, card) { removeFrom(owner.hand, card); toRemoved(owner, card); }
 const _nm = c => CARDS[c.src.id].name;
-const handSafe = (h, o, c) => !!CARDS[h.id].handUnaffected || (!!o && handLocked(o, c));
+const handSafe = (h, o, c) => !!CARDS[h.id].handUnaffected || (!!o && handLocked(o, c, h));
 /* v0.58 STATIC HAND_UNAFFECTED: "your Hand is unaffected by opposing effects" while that Field card (level, condition) is active */
-const handLocked = (o, c) => !!c && c.p !== o && fieldList(o).some(f => flagActive(o, 'HAND_UNAFFECTED', f));      // v0.47 Lightning Tempest: "this card in Hand/Removed Zone is unaffected by opposing effects"
+const handLocked = (o, c, h) => !!c && c.p !== o && fieldList(o).some(f => flagActive(o, 'HAND_UNAFFECTED', f, e => !e.match || (!!h && fxMatch(CARDS[h.id], e.match))));      // v620 match: only matching Hand cards      // v0.47 Lightning Tempest: "this card in Hand/Removed Zone is unaffected by opposing effects"
 async function pickOppSpirits(c, L, n, text) {                       // up to n distinct targets; the CPU takes the strongest untapped ones first
   const out = [];
   for (let j = 0; j < n; j++) {

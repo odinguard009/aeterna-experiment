@@ -974,3 +974,20 @@ test('K-1766 BS60-002: in your Main Step a Scarlet Flame card fulfils one more r
   assert.equal(r.main, r.atk - 1, j); assert.equal(r.oppMain, r.atk, j);
   assert.equal(r.glow, 2, j); assert.equal(r.lv1, 1, j); assert.equal(r.other, 1, j); assert.equal(r.mainStep, 1, j);
 });
+
+test('K-1767 BS60-038: with four or fewer cards in Hand your Silver Zero Hand cards are unaffected by opposing effects; LV2 gives Silver Zero Spirits yellow/blue Armor', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const ids = Object.keys(BS.CARDS), sp = id => BS.CARDS[id].type === 'Spirit' && !BS.CARDS[id].token && BS.CARDS[id].levels.length && !(BS.CARDS[id].effects || []).length;
+    const sz = ids.find(id => sp(id) && (BS.CARDS[id].families || []).includes('Silver Zero')), plain = ids.find(id => sp(id) && !(BS.CARDS[id].families || []).includes('Silver Zero'));
+    const rm = async (hand, n) => { ${setup} const x = BS.mkInst('BS60-038'); x.cores = 1; O.spirits = [x]; O.hand = hand.map(i => BS.mkInst(i)); O.removed = [];
+      await BS.runActions({ p: P, opp: O, src: BS.mkInst(plain), ctx: {} }, { actions: [{ do: 'REMOVE_OPP_HAND', n }] }); return O.removed.map(h => h.id === sz ? 'sz' : 'p').sort().join(); };
+    const armor = (cores, col) => { ${setup} const x = BS.mkInst('BS60-038'); x.cores = cores; const s = BS.mkInst(sz); s.cores = 1; O.spirits = [x, s];
+      const src = BS.mkInst(ids.find(id => sp(id) && (c => c.length === 1 && c[0] === col)(BS.CARDS[id].colors || [BS.CARDS[id].symbol]))); return BS.fxImmune(O, s, { p: P, src }); };
+    return { small: await rm([sz, sz, plain], 3), four: await rm([sz, sz, sz, sz], 1), big: await rm([sz, sz, sz, sz, sz], 1), lv2: [armor(2, 'yellow'), armor(2, 'blue'), armor(2, 'red')], lv1: armor(1, 'yellow'), partial: BS.CARDS['BS60-038'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.equal(r.partial, false, j);
+  assert.equal(r.small, 'p', j); assert.equal(r.four, '', j); assert.equal(r.big, 'sz', j);
+  assert.deepEqual(r.lv2, [true, true, false], j); assert.equal(r.lv1, false, j);
+});

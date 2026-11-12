@@ -51452,12 +51452,6 @@
   "M_OPTIONAL",
   "T_ALLY_LOST"
  ],
- "BS60-038": [
-  "C_LEVEL",
-  "K_ARMOR",
-  "K_BRAVE",
-  "S_UNAFFECTED"
- ],
  "BS60-039": [
   "A_BP_PLUS",
   "A_REVEAL_DECK",
