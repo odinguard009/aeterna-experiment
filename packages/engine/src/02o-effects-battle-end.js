@@ -125,7 +125,7 @@ Object.assign(FX_ACTIONS, {
   /* v535 "swap this card from the Hand with a <match> Spirit you control in the same condition" (BS35-XX02): this card takes the Spirit's place with its cores, Soul Core, exhausted/heavy state and battle role; the Spirit returns to the Hand. */
   SWAP_HAND_WITH_FIELD: { chk: a => hasMatch(a.match) && Object.keys(a).every(k => ['do', 'if', 'match'].includes(k)),
     txt: () => 'swap this card from the Hand with a matching Spirit you control in the same condition',
-    cands: (c, a) => c.p.spirits.filter(s => s !== c.src && !s.under.length && fxMatch(CARDS[s.id], a.match, s)),
+    cands: (c, a) => c.p.spirits.filter(s => s !== c.src && fxMatch(CARDS[s.id], a.match, s)),
     can: (c, a) => (c.p.hand.includes(c.src) || c.p.limbo === c.src) && CARDS[c.src.id].type === 'Spirit' && FX_ACTIONS.SWAP_HAND_WITH_FIELD.cands(c, a).length > 0,
     run: async (c, a) => {
       if (!FX_ACTIONS.SWAP_HAND_WITH_FIELD.can(c, a)) { c.ctx.did = false; return; }
@@ -136,7 +136,7 @@ Object.assign(FX_ACTIONS, {
       removeFrom(c.p.hand, n); if (c.p.limbo === n) c.p.limbo = null; c.p.spirits[i] = n;
       n.cores = t.cores; n.soul = t.soul; n.exhausted = t.exhausted; n.heavy = t.heavy; n.viaFx = true;
       t.cores = 0; t.soul = false; t.exhausted = false; t.heavy = false; t.noAB = false; t.bpMod = 0; t.symBattle = 0; t.viaFC = false; t.viaHS = false; t.legacyN = 0;
-      c.p.hand.push(t);
+      c.p.hand.push(t); for (const u of t.under) { u.under = []; c.p.hand.push(u); } t.under = []; t.caSrc = null;      // Advent FAQ Q6 (p. 71): the Advent Source cards go to the Hand too (not a Hand increase)
       if (G.attacker === t) G.attacker = n; if (G.blocker === t) G.blocker = n;
       if (t.brave) { n.brave = t.brave; t.brave = null; braveRecheck(c.p, n); }      // About Braves Q8 (manual p. 70): the Brave combines with the swapped-in card, or separates
       log(`${CARDS[n.id].name} swaps places with ${CARDS[t.id].name} (the cores stay).`);
@@ -159,7 +159,8 @@ Object.assign(FX_ACTIONS, {
       if (!c.p.hand.includes(c.src) || !canPlaceFree(c.p, c.src)) return;
       if (!(await summonFree(c.p, c.src))) return;
       c.ctx.did = true; if (!a.thenCore || !fieldList(c.p).includes(c.src)) return;
-      if (c.p.trashCores.soul && c.p.trashCores.n > 0 && !c.src.soul) { c.p.trashCores.soul = false; c.p.trashCores.n--; c.src.cores += 1; c.src.soul = true; log(`${CARDS[c.src.id].name} receives the Soul Core from the Trash.`); }
+      if (c.p.trashCores.soul && !c.src.soul) { c.p.trashCores.soul = false; c.src.soul = true;      // the Soul Core is not counted in trashCores.n / cores (totalCores)
+        log(`${CARDS[c.src.id].name} receives the Soul Core from the Trash.`); }
       else { takeFromVoid(c.p, 1); c.src.cores++; log(`${CARDS[c.src.id].name}: 1 core goes from the Void onto it.`); }
       io.view({ type: 'board' }); } },
   /* v537 OPP_BOUNCE_OR_NOBLOCK {}: "unless the opponent returns a Spirit they control to the deckbottom, they can't block" (BS73-AX03, ALLY_ATTACKS). The attacking card is marked unblockable for the turn (approximation of "this attack"); the CPU never returns a Spirit, a player may. */

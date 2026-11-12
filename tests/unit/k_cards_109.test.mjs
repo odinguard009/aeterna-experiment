@@ -252,12 +252,12 @@ test('K-1124 BS75-X02 Blezion: Flash discard sends the Soul Core to the Ometeotl
     const nx = BS.mkInst('BS74-CX01'); nx.cores = 3; P.nexus = [nx]; P.trashCores.soul = true; P.trashCores.n = 1; P.count = 8;
     const tg = BS.mkInst(any); tg.cores = 1; O.spirits = [tg]; const b = BS.mkInst('BS75-X02'); P.hand = [b]; const used = await BS.useAccel(P, b, 0, null, 'FLASH');
     const sum = P.spirits.includes(b), soulNx = nx.soul || b.soul;
-    const r2 = { gone: !O.spirits.includes(tg), bSoul: !!b.soul, nxLost: 3 - nx.cores, bCores: b.cores };
+    const r2 = { gone: !O.spirits.includes(tg), bSoul: !!b.soul, nxSoul: !!nx.soul, nxLost: 3 - nx.cores, bCores: b.cores };
     P.count = 3; P.onceUsed = {}; const b2 = BS.mkInst('BS75-X02'); P.hand = [b2]; nx.soul = false; P.trashCores.soul = true; P.trashCores.n = 1; P.spirits = [];
     await BS.useAccel(P, b2, 0, null, 'FLASH');
     return { used, sum, soulNx, r2, noSummon: !P.spirits.includes(b2), inTrash: P.trash.includes(b2), partial: BS.CARDS['BS75-X02'].partial }; })()`);
   assert.equal(r.partial, false, JSON.stringify(r)); assert.equal(r.used, true, JSON.stringify(r)); assert.equal(r.sum, true, JSON.stringify(r)); assert.equal(r.soulNx, true, JSON.stringify(r));
-  assert.equal(r.r2.gone, true, JSON.stringify(r)); assert.equal(r.r2.bSoul, true, JSON.stringify(r)); assert.equal(r.r2.nxLost, 1, JSON.stringify(r));
+  assert.equal(r.r2.gone, true, JSON.stringify(r)); assert.equal(r.r2.bSoul, true, JSON.stringify(r)); assert.equal(r.r2.nxSoul, false, JSON.stringify(r)); assert.equal(r.r2.nxLost, 0, JSON.stringify(r));      // one core to Blezion, +1 back from its Neo-Core Charge (2026-11-12: the Soul Core no longer takes a 2nd core)
   assert.equal(r.noSummon, true, JSON.stringify(r)); assert.equal(r.inTrash, true, JSON.stringify(r));
 });
 

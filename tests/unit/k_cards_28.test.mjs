@@ -64,10 +64,10 @@ test('K-376 26RBS03-X03 LV1-2 (Soul Awaken): the Soul Core moves to it and it re
     t.exhausted = true;
     const c0 = t.cores;
     await BS.fireFx(P, 'ATTACKS', t);
-    const on = [t.cores - c0, !!t.soul, !t.exhausted, !!soul.soul];
+    const on = [t.cores + (t.soul ? 1 : 0) - c0, !!t.soul, !t.exhausted, !!soul.soul];      // the Soul Core is not one of .cores
     t.exhausted = true;
     await BS.fireFx(P, 'ATTACKS', t);                     // once per turn
-    return [on, t.cores - c0, t.exhausted];
+    return [on, t.cores + (t.soul ? 1 : 0) - c0, t.exhausted];
   }, SPEC('sakura-and-zekuga'));
   assert.deepEqual(r[0], [1, true, true, false], JSON.stringify(r));
   assert.deepEqual(r[1], 1, JSON.stringify(r));

@@ -290,6 +290,22 @@
       "test": "rules_audit_core.test.mjs:RA-25"
     },
     {
+      "id": "RA-ADV-SWAP",
+      "rule": "A Spirit with Advent Source cards can be swapped with a card from the Hand; its Advent Source cards go to the Hand with it",
+      "source": "Eternal manual FAQ \"About Advent\" Q6 (p. 71)",
+      "status": "enforced",
+      "note": "Audit 2026-11-12: SWAP_HAND_WITH_FIELD refused any Spirit with cards under it; now allowed, and the cards under it go to the Hand. Q1 (no Advent that would deplete a Soul-Core-only Spirit) was already met by contractAdventTargets (the target keeps cores for the adventing card's Lv1 after the Soul Core leaves).",
+      "test": "rules_audit_core.test.mjs:RA-27"
+    },
+    {
+      "id": "RA-SOUL-COUNT",
+      "rule": "Moving the Soul Core moves that one core only; a card holding the Soul Core and one core can still send that core",
+      "source": "Eternal manual FAQ \"About the Soul Core\" Q1-Q4 (p. 65)",
+      "status": "enforced",
+      "note": "Audit 2026-11-12: .cores / reserve.n / trashCores.n exclude the Soul Core. SUMMON_SELF_PAY thenCore (BS73-AX03) and SOUL_AWAKEN also took a normal core from where the Soul Core came from; SOUL_UNLEASH_SELF (BS75-X02 'the Soul Core and one core from your Ometeotl Nexus') now takes both from that Nexus; NEXUS_CORE_TO_RESERVE, the RETURN_OPP_SNB unleash pay, OPP_REMOVED_LOCK, SOUL_UNLEASH_SELF and adventFieldCores refused a card with the Soul Core and one core.",
+      "test": "rules_audit_core.test.mjs:RA-30"
+    },
+    {
       "id": "RA-SWAP-HAND",
       "rule": "A swap with the Hand is not a return to the Hand by an opposing effect and does not increase the Hand",
       "source": "Eternal manual FAQ \"About Effects in General\" Q11, Q12 (p. 64)",

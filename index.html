@@ -5035,7 +5035,7 @@ async function doContractAdvent(p, adv, src, where) {
   return true;
 }
 async function adventFieldCores(p, adv) {
-  const spare = x => x.cores - (x.soul ? 1 : 0) - (CARDS[x.id].type === 'Nexus' ? 0 : minCores(CARDS[x.id]));
+  const spare = x => Math.min(x.cores, totalCores(x) - (CARDS[x.id].type === 'Nexus' ? 0 : minCores(CARDS[x.id])));      // normal cores only (the Soul Core is not in .cores), never below Lv1
   const pool = fieldList(p).filter(x => x !== adv && spare(x) > 0), tot = pool.reduce((a, x) => a + spare(x), 0); if (!tot) return;
   const mx = Math.min(tot, 6), opts = [0, 1, 2, mx].filter((v, i, a) => v <= mx && a.indexOf(v) === i);
   const v = await ask({ title: `✨ ${CARDS[adv.id].name}`, peek: true, html: 'Contract Field: put how many cores from your other Field cards onto the adventing card?', buttons: opts.map(n => ({ label: n === mx && mx > 2 ? `All (${n})` : String(n), cls: n ? 'primary' : 'cancel', value: n })) });
@@ -6812,7 +6812,7 @@ Object.assign(FX_ACTIONS, {
   /* v535 "swap this card from the Hand with a <match> Spirit you control in the same condition" (BS35-XX02): this card takes the Spirit's place with its cores, Soul Core, exhausted/heavy state and battle role; the Spirit returns to the Hand. */
   SWAP_HAND_WITH_FIELD: { chk: a => hasMatch(a.match) && Object.keys(a).every(k => ['do', 'if', 'match'].includes(k)),
     txt: () => 'swap this card from the Hand with a matching Spirit you control in the same condition',
-    cands: (c, a) => c.p.spirits.filter(s => s !== c.src && !s.under.length && fxMatch(CARDS[s.id], a.match, s)),
+    cands: (c, a) => c.p.spirits.filter(s => s !== c.src && fxMatch(CARDS[s.id], a.match, s)),
     can: (c, a) => (c.p.hand.includes(c.src) || c.p.limbo === c.src) && CARDS[c.src.id].type === 'Spirit' && FX_ACTIONS.SWAP_HAND_WITH_FIELD.cands(c, a).length > 0,
     run: async (c, a) => {
       if (!FX_ACTIONS.SWAP_HAND_WITH_FIELD.can(c, a)) { c.ctx.did = false; return; }
@@ -6823,7 +6823,7 @@ Object.assign(FX_ACTIONS, {
       removeFrom(c.p.hand, n); if (c.p.limbo === n) c.p.limbo = null; c.p.spirits[i] = n;
       n.cores = t.cores; n.soul = t.soul; n.exhausted = t.exhausted; n.heavy = t.heavy; n.viaFx = true;
       t.cores = 0; t.soul = false; t.exhausted = false; t.heavy = false; t.noAB = false; t.bpMod = 0; t.symBattle = 0; t.viaFC = false; t.viaHS = false; t.legacyN = 0;
-      c.p.hand.push(t);
+      c.p.hand.push(t); for (const u of t.under) { u.under = []; c.p.hand.push(u); } t.under = []; t.caSrc = null;      // Advent FAQ Q6 (p. 71): the Advent Source cards go to the Hand too (not a Hand increase)
       if (G.attacker === t) G.attacker = n; if (G.blocker === t) G.blocker = n;
       if (t.brave) { n.brave = t.brave; t.brave = null; braveRecheck(c.p, n); }      // About Braves Q8 (manual p. 70): the Brave combines with the swapped-in card, or separates
       log(`${CARDS[n.id].name} swaps places with ${CARDS[t.id].name} (the cores stay).`);
@@ -6846,7 +6846,8 @@ Object.assign(FX_ACTIONS, {
       if (!c.p.hand.includes(c.src) || !canPlaceFree(c.p, c.src)) return;
       if (!(await summonFree(c.p, c.src))) return;
       c.ctx.did = true; if (!a.thenCore || !fieldList(c.p).includes(c.src)) return;
-      if (c.p.trashCores.soul && c.p.trashCores.n > 0 && !c.src.soul) { c.p.trashCores.soul = false; c.p.trashCores.n--; c.src.cores += 1; c.src.soul = true; log(`${CARDS[c.src.id].name} receives the Soul Core from the Trash.`); }
+      if (c.p.trashCores.soul && !c.src.soul) { c.p.trashCores.soul = false; c.src.soul = true;      // the Soul Core is not counted in trashCores.n / cores (totalCores)
+        log(`${CARDS[c.src.id].name} receives the Soul Core from the Trash.`); }
       else { takeFromVoid(c.p, 1); c.src.cores++; log(`${CARDS[c.src.id].name}: 1 core goes from the Void onto it.`); }
       io.view({ type: 'board' }); } },
   /* v537 OPP_BOUNCE_OR_NOBLOCK {}: "unless the opponent returns a Spirit they control to the deckbottom, they can't block" (BS73-AX03, ALLY_ATTACKS). The attacking card is marked unblockable for the turn (approximation of "this attack"); the CPU never returns a Spirit, a player may. */
@@ -8010,11 +8011,11 @@ Object.assign(FX_ACTIONS, {
       let from = null;
       if (c.p.spirits.some(s => s !== c.src && s.soul)) from = c.p.spirits.find(s => s !== c.src && s.soul);
       else if (c.p.nexus.some(n => n.soul)) from = c.p.nexus.find(n => n.soul);
-      else if (c.p.reserve.soul && c.p.reserve.n > 0) { c.p.reserve.soul = false; c.p.reserve.n--; from = 'reserve'; }
-      else if (c.p.trashCores.soul && c.p.trashCores.n > 0) { c.p.trashCores.soul = false; c.p.trashCores.n--; from = 'trash'; }
+      else if (c.p.reserve.soul) { c.p.reserve.soul = false; from = 'reserve'; }      // the Soul Core alone: it is not one of reserve.n / trashCores.n / .cores
+      else if (c.p.trashCores.soul) { c.p.trashCores.soul = false; from = 'trash'; }
       if (!from) { c.ctx.did = false; return; }
-      if (from !== 'reserve' && from !== 'trash') { from.soul = false; from.cores--; }
-      c.src.cores += 1; c.src.soul = true; c.ctx.did = true;
+      if (from !== 'reserve' && from !== 'trash') from.soul = false;
+      c.src.soul = true; c.ctx.did = true;
       log(`${CARDS[c.src.id].name} receives the Soul Core${from === 'trash' ? ' from the Trash' : ''}.`);
       checkDepletion(c.p);
       refreshOne(c.src); log(`${CARDS[c.src.id].name} is refreshed (Soul Awaken).`);
@@ -9634,7 +9635,7 @@ const drawOneOnly = () => !!G && [G.p.player, G.p.opponent].some(o => fieldList(
 Object.assign(FX_ACTIONS, {
   NEXUS_CORE_TO_RESERVE: { chk: a => typeof a.family === 'string' && a.family.length > 0 && Object.keys(a).every(k => ['do', 'if', 'family'].includes(k)),
     txt: a => `send a core from any of your "${a.family}" Nexus to the Reserve`,
-    cands: (c, a) => c.p.nexus.filter(x => x.cores - (x.soul ? 1 : 0) > 0 && (CARDS[x.id].families || []).some(f => f.toLowerCase().includes(a.family.toLowerCase()))),
+    cands: (c, a) => c.p.nexus.filter(x => x.cores > 0 && (CARDS[x.id].families || []).some(f => f.toLowerCase().includes(a.family.toLowerCase()))),
     can: (c, a) => FX_ACTIONS.NEXUS_CORE_TO_RESERVE.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.NEXUS_CORE_TO_RESERVE.cands(c, a), p = c.p, nm = CARDS[c.src.id].name; c.ctx.did = false; if (!L.length) return;
@@ -9705,7 +9706,7 @@ Object.assign(FX_ACTIONS, {
   RETURN_OPP_SNB: { chk: a => a.to === 'deckBottom' && Object.keys(a).every(k => ['do', 'if', 'to', 'unleash'].includes(k)) && (a.unleash == null || (a.unleash.family && typeof a.unleash.family === 'string' && (a.unleash.color == null || COLORS.includes(a.unleash.color)))),
     txt: a => 'return an opposing Spirit, Nexus or set Burst to the bottom of the Deck' + (a.unleash ? `; by sending a core from one of your ${a.unleash.color ? cap(a.unleash.color) + ' ' : ''}${a.unleash.family} Nexus to this card, it can't be prevented` : ''),
     kinds: (c, free) => ['spirit', 'nexus', 'burst'].filter(k => k === 'burst' ? !!c.opp.burst && !c.opp.burst.mirage && !burstSetSafe(c.opp) : (k === 'spirit' ? c.opp.spirits : c.opp.nexus).some(x => free || !fxImmune(c.opp, x, c))),
-    pay: (c, a) => !a.unleash || !c.p.spirits.includes(c.src) ? [] : c.p.nexus.filter(x => x.cores - (x.soul ? 1 : 0) > 0 && (CARDS[x.id].families || []).some(f => f.toLowerCase().includes(a.unleash.family.toLowerCase())) && (!a.unleash.color || (CARDS[x.id].colors || [CARDS[x.id].symbol]).includes(a.unleash.color))),
+    pay: (c, a) => !a.unleash || !c.p.spirits.includes(c.src) ? [] : c.p.nexus.filter(x => x.cores > 0 && (CARDS[x.id].families || []).some(f => f.toLowerCase().includes(a.unleash.family.toLowerCase())) && (!a.unleash.color || (CARDS[x.id].colors || [CARDS[x.id].symbol]).includes(a.unleash.color))),
     can: (c, a) => FX_ACTIONS.RETURN_OPP_SNB.kinds(c, FX_ACTIONS.RETURN_OPP_SNB.pay(c, a).length > 0).length > 0,
     run: async (c, a) => {
       const F = FX_ACTIONS.RETURN_OPP_SNB, nm = CARDS[c.src.id].name; c.ctx.did = false;
@@ -10087,7 +10088,7 @@ const removedLocked = p => { if (!G) return false; if (G.removedLock && G.remove
   return fieldList(o).some(src => fxEntries(src).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'REMOVED_LOCK' && (!e.lv || e.lv.includes(lvNo(src))) && o.nexus.some(n => isGwNexus(n) && onlyCol(CARDS[n.id], e.gwColor)))); };
 FX_ACTIONS.OPP_REMOVED_LOCK = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)),
   txt: () => "by sending a core from any of your Green Grandwalker Nexus to this Spirit, until your next Start Step, cards in the opposing Removed Zone can't be used by the opponent",
-  pay: c => c.p.spirits.includes(c.src) ? c.p.nexus.filter(x => x.cores - (x.soul ? 1 : 0) > 0 && (CARDS[x.id].families || []).includes('Grandwalker') && onlyCol(CARDS[x.id], 'green')) : [],
+  pay: c => c.p.spirits.includes(c.src) ? c.p.nexus.filter(x => x.cores > 0 && (CARDS[x.id].families || []).includes('Grandwalker') && onlyCol(CARDS[x.id], 'green')) : [],
   can: c => FX_ACTIONS.OPP_REMOVED_LOCK.pay(c).length > 0,
   run: async c => {
     c.ctx.did = false; const P = FX_ACTIONS.OPP_REMOVED_LOCK.pay(c), nm = CARDS[c.src.id].name; if (!P.length) return;
@@ -10365,13 +10366,11 @@ FX_ACTIONS.SUMMON_ACCEL_SELF = { chk: a => Object.keys(a).every(k => ['do', 'if'
     await summonFree(c.p, c.src); c.summoned = true; c.ctx.did = true; } };
 /* v512 SOUL_UNLEASH_SELF {match}: Soul Unleash "send the Soul Core and one core from your <match> Grandwalker Nexus to this Spirit" (BS75-X02): both or nothing (did = false when either is missing); a human may decline. */
 FX_ACTIONS.SOUL_UNLEASH_SELF = { chk: a => hasMatch(a.match) && Object.keys(a).every(k => ['do', 'if', 'match'].includes(k)), txt: () => 'you can send the Soul Core and one core from your matching Nexus to this Spirit',
-  nx: (c, a) => c.p.nexus.find(n => fxMatch(CARDS[n.id], a.match) && n.cores - (n.soul ? 1 : 0) > 0),
-  from: c => { const p = c.p; return p.spirits.find(s => s !== c.src && s.soul) || p.nexus.find(n => n.soul) || (p.reserve.soul && p.reserve.n > 0 ? 'reserve' : null) || (p.trashCores.soul && p.trashCores.n > 0 ? 'trash' : null) || null; },
-  can: (c, a) => !!FX_ACTIONS.SOUL_UNLEASH_SELF.nx(c, a) && !!FX_ACTIONS.SOUL_UNLEASH_SELF.from(c) && c.p.spirits.includes(c.src),
-  run: async (c, a) => { c.ctx.did = false; const F = FX_ACTIONS.SOUL_UNLEASH_SELF; const n = F.nx(c, a), from = F.from(c); if (!n || !from || !c.p.spirits.includes(c.src) || c.src.soul) return;
+  nx: (c, a) => c.p.nexus.find(n => fxMatch(CARDS[n.id], a.match) && n.soul && n.cores > 0),      // both come from that Nexus; .cores never counts the Soul Core (totalCores)
+  can: (c, a) => !!FX_ACTIONS.SOUL_UNLEASH_SELF.nx(c, a) && c.p.spirits.includes(c.src),
+  run: async (c, a) => { c.ctx.did = false; const F = FX_ACTIONS.SOUL_UNLEASH_SELF; const n = F.nx(c, a); if (!n || !c.p.spirits.includes(c.src) || c.src.soul) return;
     if (!c.p.cpu && !(await ask({ title: `✨ ${CARDS[c.src.id].name}`, peek: true, html: `Soul Unleash: send your Soul Core and one core from ${esc(CARDS[n.id].name)} to this Spirit?`, buttons: [{ label: 'Unleash', cls: 'purple', value: true }, { label: 'Skip', cls: 'cancel', value: false }] }))) return;
-    if (from === 'reserve') { c.p.reserve.soul = false; c.p.reserve.n--; } else if (from === 'trash') { c.p.trashCores.soul = false; c.p.trashCores.n--; } else { from.soul = false; from.cores--; }
-    n.cores--; c.src.cores += 2; c.src.soul = true; c.ctx.did = true; log(`${CARDS[c.src.id].name}: Soul Unleash, the Soul Core and a core of ${CARDS[n.id].name} are put on it.`); checkDepletion(c.p); io.view({ type: 'board' }); } };
+    n.soul = false; n.cores--; c.src.cores += 1; c.src.soul = true; c.ctx.did = true; log(`${CARDS[c.src.id].name}: Soul Unleash, the Soul Core and a core of ${CARDS[n.id].name} are put on it.`); checkDepletion(c.p); io.view({ type: 'board' }); } };
 /* v512 NEGATE_OPP_MAGIC {color}: "negate an opposing active <color> Magic effect, besides on-field effects" (BS75-X02). Effects resolve one at a time here (events raised during a Magic wait until it ends, G.derivedQ),
    so no Magic is ever "active" when this runs: the action only logs it (documented approximation). */
 FX_ACTIONS.NEGATE_OPP_MAGIC = { chk: a => typeof a.color === 'string' && COLORS.includes(a.color) && Object.keys(a).every(k => ['do', 'if', 'color'].includes(k)), txt: a => `negate an opposing active ${a.color} Magic effect`, can: () => true,

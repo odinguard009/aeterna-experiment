@@ -361,3 +361,66 @@ test('RA-26 Imagine Braves (two-sided combining, Brave FAQ Q4-Q7, pp. 69-70) are
     return [L.length > 0, L.filter(k => !BS.CARDS[k].partial)]; })()`);
   assert.deepEqual(r, [true, []]);
 });
+
+test('RA-27 swapping an Advented Spirit with a card from the Hand: allowed, and its Advent Source cards go to the Hand with it (Advent FAQ Q6, p. 71)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${main}
+    const sid = Object.keys(BS.CARDS).find(k => BS.CARDS[k].type === 'Spirit' && /God-Sechs/.test(BS.CARDS[k].name) && k !== 'BS35-XX02' && BS.CARDS[k].levels && BS.CARDS[k].levels.length);
+    const s = BS.mkInst(sid), u = BS.mkInst(sid), n = BS.mkInst('BS35-XX02'); s.cores = 3; s.under = [u]; P.spirits = [s]; P.hand = [n];
+    const can = BS.FX_ACTIONS.SWAP_HAND_WITH_FIELD.can({ p: P, opp: O, src: n, ctx: {} }, { match: { name: 'God-Sechs' } });
+    await BS.FX_ACTIONS.SWAP_HAND_WITH_FIELD.run({ p: P, opp: O, src: n, ctx: {} }, { match: { name: 'God-Sechs' } });
+    return [can, P.spirits.includes(n), P.hand.includes(s), P.hand.includes(u), s.under.length, n.under.length, P.trash.includes(u)];
+  })()`);
+  assert.deepEqual(r, [true, true, true, true, 0, 0, false]);
+});
+
+test('RA-28 "send the Soul Core from your Trash to this Spirit" moves the Soul Core only, no normal Trash core (BS73-AX03; Soul Core FAQ, p. 65)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${main}
+    const e = BS.CARDS['BS73-AX03'].effects.find(x => (x.actions || []).some(a => a.do === 'SUMMON_SELF_PAY')), a = e.actions.find(x => x.do === 'SUMMON_SELF_PAY');
+    const s = BS.mkInst('BS73-AX03'); P.hand = [s]; P.spirits = []; P.reserve = { n: 10, soul: false }; P.trashCores = { n: 2, soul: true };
+    await BS.FX_ACTIONS.SUMMON_SELF_PAY.run({ p: P, opp: O, src: s, ctx: {} }, a);
+    return [P.spirits.includes(s), s.soul, P.trashCores.soul, P.trashCores.n];
+  })()`);
+  assert.deepEqual(r, [true, true, false, 3]);      // 2 + the core paid for the summon; the Soul Core leaves alone
+});
+
+test('RA-29 Contract Field cores from your other Field cards: a card holding the Soul Core still gives its normal cores (the Soul Core is not one of .cores)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${main}
+    const nid = Object.keys(BS.CARDS).find(k => BS.CARDS[k].type === 'Nexus' && !(BS.CARDS[k].families || []).includes('Grandwalker'));
+    const sid = Object.keys(BS.CARDS).find(k => BS.CARDS[k].type === 'Spirit' && BS.CARDS[k].levels && BS.CARDS[k].levels[0].cores === 1);
+    const adv = BS.mkInst(sid), x = BS.mkInst(nid), y = BS.mkInst(sid); x.cores = 2; x.soul = true; y.cores = 1; y.soul = true; adv.cores = 1;
+    P.nexus = [x]; P.spirits = [adv, y];
+    const ask0 = window.ask; window.ask = async () => 6;
+    try { await window.adventFieldCores(P, adv); } finally { window.ask = ask0; }
+    return [adv.cores, x.cores, x.soul, y.cores, y.soul];
+  })()`);
+  assert.deepEqual(r, [4, 0, true, 0, true]);      // 1 + Nexus 2 + Spirit 1 (its Soul Core keeps it at Lv1)
+});
+
+test('RA-30 a Nexus holding the Soul Core and one core can send that core; Soul Unleash takes the Soul Core and exactly one core from that Nexus (the Soul Core is not one of .cores)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${main}
+    const gw = BS.mkInst('BS74-CX01'); gw.cores = 1; gw.soul = true; P.nexus = [gw];
+    const ncr = BS.FX_ACTIONS.NEXUS_CORE_TO_RESERVE.cands({ p: P, opp: O, src: null, ctx: {} }, { family: 'Grandwalker' }).length;
+    P.reserve = { n: 0, soul: false }; P.trashCores = { n: 0, soul: false };
+    const sid = Object.keys(BS.CARDS).find(k => BS.CARDS[k].type === 'Spirit' && BS.CARDS[k].levels && BS.CARDS[k].levels[0].cores === 1);
+    const s = BS.mkInst(sid); s.cores = 1; P.spirits = [s];
+    const ask0 = window.ask; window.ask = async () => true;
+    try { await BS.FX_ACTIONS.SOUL_UNLEASH_SELF.run({ p: P, opp: O, src: s, ctx: {} }, { match: { name: ['Contractor Ometeotl'] } }); } finally { window.ask = ask0; }
+    return [ncr, s.cores, s.soul, gw.cores, gw.soul];
+  })()`);
+  assert.deepEqual(r, [1, 2, true, 0, false]);
+});
+
+test('RA-31 Soul Awaken moves the Soul Core alone onto this Spirit: no normal core leaves the Reserve with it', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${main}
+    const sid = Object.keys(BS.CARDS).find(k => BS.CARDS[k].type === 'Spirit' && BS.CARDS[k].levels && BS.CARDS[k].levels[0].cores === 1);
+    const s = BS.mkInst(sid); s.cores = 1; s.exhausted = true; P.spirits = [s]; P.nexus = []; P.reserve = { n: 2, soul: true }; P.trashCores = { n: 0, soul: false };
+    await BS.FX_ACTIONS.SOUL_AWAKEN.run({ p: P, opp: O, src: s, ctx: {} }, {});
+    return [s.cores, s.soul, s.exhausted, P.reserve.n, P.reserve.soul];
+  })()`);
+  assert.deepEqual(r, [1, true, false, 2, false]);
+});
