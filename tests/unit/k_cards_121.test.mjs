@@ -1173,14 +1173,17 @@ test('K-1778 BS60-021: an opposing Spirit summoned by an effect costs the oppone
   assert.deepEqual(r.burst, [4], j);
 });
 
-test('K-1779 the Void is unlimited: VOID_TO_LIFE, SUMMON_SELF_PAY thenCore and Rebirth Count +1 work at void 0', async () => {
+test('K-1779 the Void is unlimited: VOID_TO_LIFE, Rebirth Count +1, VOID_TO_NEXUS_LV and VOID_SPLIT_SELF_GW work at void 0', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => {
     ${setup} P.life = 3; const s = BS.mkInst(Object.keys(BS.CARDS).find(id => BS.CARDS[id].type === 'Spirit')); s.cores = 1; P.spirits = [s]; P.void = 0;
     const c = { p: P, opp: O, src: s, ctx: {} }, can = BS.FX_ACTIONS.VOID_TO_LIFE.can(c, { n: 1 }); await BS.FX_ACTIONS.VOID_TO_LIFE.run(c, { n: 1 });
     const n0 = P.count; await BS.rebirthAfter(P, s);
-    return { can, life: P.life, count: P.count - n0, void: P.void };
+    const nx = BS.mkInst(Object.keys(BS.CARDS).find(id => { const k = BS.CARDS[id]; return k.type === 'Nexus' && k.levels && k.levels[1] && k.levels[1].cores === 1; })); nx.cores = 0; P.nexus = [nx];
+    await BS.FX_ACTIONS.VOID_TO_NEXUS_LV.run(c, { lv: 2 }); const s0 = s.cores; P.nexus = [];
+    await BS.FX_ACTIONS.VOID_SPLIT_SELF_GW.run(c, { n: 2, color: 'red' });
+    return { can, life: P.life, count: P.count - n0, nx: nx.cores, split: s.cores - s0, void: P.void };
   })()`);
   const j = JSON.stringify(r);
-  assert.deepEqual([r.can, r.life, r.count, r.void], [true, 4, 1, 0], j);
+  assert.deepEqual([r.can, r.life, r.count, r.nx, r.split, r.void], [true, 4, 1, 1, 2, 0], j);
 });
