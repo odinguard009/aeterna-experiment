@@ -94,5 +94,5 @@ FX_ACTIONS.SET_BURST_HAND = { chk: a => Object.keys(a).every(k => ['do', 'if'].i
   run: async c => {
     const L = FX_ACTIONS.SET_BURST_HAND.cands(c); c.ctx.did = false; if (!L.length) return;
     const h = c.p.cpu ? L.slice().sort((x, y) => CARDS[x.id].cost - CARDS[y.id].cost)[0] : await chooseCard(c, L, `✨ ${CARDS[c.src.id].name}`, 'Set a card with Burst effect from your Hand.', true);
-    if (!h) return; c.ctx.did = true; setBurst(c.p, h, false); io.view({ type: 'board' }); await fireBurstSet(c.p);
+    if (!h) return; c.ctx.did = true; h.burstHold = true; c.heldBurst = h; setBurst(c.p, h, false); io.view({ type: 'board' }); await fireBurstSet(c.p);
   } };

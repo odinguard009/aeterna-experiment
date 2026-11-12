@@ -294,3 +294,18 @@ test('RA-21 "exhaust 2 opposing Spirits" with only 1 there exhausts that one; wi
   })()`);
   assert.deepEqual(r, [[true, true], false]);
 });
+
+test('RA-22 a Burst set by an effect cannot be activated while that same effect resolves; it can once the effect has resolved (FAQ Burst Q4, p. 70)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${main}
+    const id = 'BS15-074', h = BS.mkInst(id), t = BS.mkInst('BS01-028'); t.cores = 1; P.spirits = [t]; O.hand = [h]; O.burst = null;      // Burst: destroy an opposing Spirit
+    const c = { p: O, opp: P, src: BS.mkInst('BS42-058'), ctx: {} };
+    let during = null;
+    BS.FX_ACTIONS.__RA22 = { chk: () => true, txt: () => 'probe', run: async () => { during = await BS.maybeBurst(O, 'FORCE', { force: true }); } };
+    await BS.runActions(c, { actions: [{ do: 'SET_BURST_HAND' }, { do: '__RA22' }] });
+    delete BS.FX_ACTIONS.__RA22;
+    const set = O.burst === h, after = await BS.maybeBurst(O, 'FORCE', { force: true });
+    return [!!BS.CARDS[id].burst, set, during, after];
+  })()`);
+  assert.deepEqual(r, [true, true, false, true]);
+});

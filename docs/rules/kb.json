@@ -501,6 +501,17 @@
    "sha256": "5e27f45fd5a5494d529b27c4dcfa4437599e8c142f2409e11d953d2ba2adc7aa"
   },
   {
+   "id": "ETR:faq.burst",
+   "manual": "ETR",
+   "page": 70,
+   "page_end": 71,
+   "title": "FAQ: Burst",
+   "anchor": "ABOUT BURST",
+   "until": "ABOUT 《ADVENT》",
+   "paraphrase": "A set Burst may be checked by its owner and need not be used when its condition is met, a Burst set by an effect cannot answer that same effect, and it is declared at the trigger's own timing.",
+   "sha256": "5a757030f300d9a2f4a7efeb80ab68c219d34551e3208dc956ba8b4f6a4eee2a"
+  },
+  {
    "id": "STD:1-4-6",
    "manual": "STD",
    "page": 2,

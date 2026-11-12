@@ -258,6 +258,14 @@
       "test": "rules_audit_core.test.mjs:RA-21"
     },
     {
+      "id": "RA-BURST-SET-HOLD",
+      "rule": "A Burst set by an effect cannot be activated by a condition that same effect meets; it can answer later conditions",
+      "source": "Manual FAQ \"About Burst\" Q4 (p. 70)",
+      "status": "enforced",
+      "note": "Audit 2026-11-12: SET_BURST / SET_BURST_HAND / the thenSet Burst mark the card burstHold until the outermost runActions of that effect ends. Same section: Q2 (need not be used) = the Keep it set button; Q5 (declared at the trigger's timing) = the Burst is asked right at its trigger; its order against other effects of the same event (attacker's When Attacks first) was not re-checked.",
+      "test": "rules_audit_core.test.mjs:RA-22"
+    },
+    {
       "id": "WHEN-REVEALED",
       "rule": "'When this card is revealed from the deck' effects resolve while the revealing effect resolves.",
       "source": "not found in the manual (house ruling v0.33)",

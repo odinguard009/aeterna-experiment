@@ -4752,7 +4752,10 @@ function parseEffects(arr) {
 function fxCan(c, e) { return e.actions.some(a => { const d = FX_ACTIONS[a.do]; if (!d) return fxUnknown('action', a.do); return !(a.if && a.if.prev === true) && (!d.can || d.can(c, a)); }); }
 /* run the actions of one effect. Each action sets ctx.did = false when it could not do anything; the next action can test {"prev":true/false} */
 let FX_NOW = '';
-async function runActions(c, e, trg) {
+/* Manual FAQ "About Burst" Q4 (p. 70): a Burst set by an effect cannot answer a condition that same effect meets; the set actions mark it
+   burstHold (maybeBurst1 skips it) and the mark ends here when the outermost run of that effect has resolved. */
+async function runActions(c, e, trg) { c.raDepth = (c.raDepth || 0) + 1; try { return await runActions0(c, e, trg); } finally { if (!--c.raDepth && c.heldBurst) { c.heldBurst.burstHold = null; c.heldBurst = null; } } }
+async function runActions0(c, e, trg) {
   let last = false;
   if (c.src && CARDS[c.src.id]) FX_NOW = CARDS[c.src.id].name;      // the effect source named by reveal views (not game state)
   if (c.src && c.src.id) { let text = ''; try { text = fxDescribe(e); } catch (x) { /* an unknown action name: the strict / release handling below reports it */ } io.view({ type: 'effect', side: c.p.key, id: c.src.id, text, trg: trg || '' }); if (text && CARDS[c.src.id]) log(`Effect · ${who(c.p)}: ${CARDS[c.src.id].name}${trg ? ' (' + String(trg).toLowerCase().replace(/_/g, ' ') + ')' : ''} — ${text}`); }   // v0.125.0 U14d2: the Effect Active panel (display only, never changes the match)
@@ -8311,7 +8314,7 @@ Object.assign(FX_ACTIONS, {
     run: async c => {
       const L = FX_ACTIONS.SET_BURST.cands(c); if (!L.length) { c.ctx.did = false; return; }
       const h = c.p.cpu ? L.slice().sort((x, y) => CARDS[x.id].cost - CARDS[y.id].cost)[0] : await chooseCard(c, L, `✨ ${_pn(c)}`, 'Choose a card with Burst effect from your Hand to set.', false);
-      setBurst(c.p, h, false); io.view({ type: 'board' }); await fireBurstSet(c.p);
+      h.burstHold = true; c.heldBurst = h; setBurst(c.p, h, false); io.view({ type: 'board' }); await fireBurstSet(c.p);
     } },
   DISCARD_OPP_BURST: { chk: a => a.toHand == null || a.toHand === true, txt: a => a.toHand ? "return the opposing Burst to the opponent's Hand" : 'discard the opposing Burst',      // v597 toHand
     run: async (c, a) => { const b = c.opp.burst; if (!b || burstSetSafe(c.opp)) { c.ctx.did = false; return; } if (a && a.toHand) { c.opp.burst = null; b.mirage = false; c.opp.hand.push(b); log(`${CARDS[c.src.id].name}: the opposing Burst returns to the Hand.`); return; }
@@ -9645,7 +9648,7 @@ Object.assign(FX_ACTIONS, {
       const ok = await maybeBurst1(c.p, 'FORCE', { force: true }); c.ctx.did = ok; if (!ok || !a.thenSet || G.over) return;
       const L = c.p.hand.filter(h => h !== c.src && CARDS[h.id].burst); if (!L.length) return;
       const h = c.p.cpu ? L.slice().sort((x, y) => CARDS[x.id].cost - CARDS[y.id].cost)[0] : await chooseCard(c, L, `✨ ${_pn(c)}`, 'You can set a card with Burst effect from your Hand.', true);
-      if (!h) return; setBurst(c.p, h, false); io.view({ type: 'board' }); await fireBurstSet(c.p);
+      if (!h) return; h.burstHold = true; c.heldBurst = h; setBurst(c.p, h, false); io.view({ type: 'board' }); await fireBurstSet(c.p);
     } },
   /* v442 GRANDPHOSIS {bp}: "During this turn, this Nexus is also treated as a Spirit with LV1/LV2 <bp> BP, and can only be destroyed by Grandwalker Nexuses" (cost: nexusToVoid on the ability) */
   GRANDPHOSIS: { chk: a => Number.isInteger(a.bp) && a.bp > 0 && Object.keys(a).every(k => ['do', 'bp', 'if', 'noRefresh'].includes(k)) && (a.noRefresh == null || a.noRefresh === true), txt: a => `during this turn, this Nexus is also treated as a Spirit with ${a.bp} BP${a.noRefresh ? ' that can\'t be refreshed' : ''} and can only be destroyed by Grandwalker Nexuses`,
@@ -10915,7 +10918,7 @@ FX_ACTIONS.SET_BURST_HAND = { chk: a => Object.keys(a).every(k => ['do', 'if'].i
   run: async c => {
     const L = FX_ACTIONS.SET_BURST_HAND.cands(c); c.ctx.did = false; if (!L.length) return;
     const h = c.p.cpu ? L.slice().sort((x, y) => CARDS[x.id].cost - CARDS[y.id].cost)[0] : await chooseCard(c, L, `✨ ${CARDS[c.src.id].name}`, 'Set a card with Burst effect from your Hand.', true);
-    if (!h) return; c.ctx.did = true; setBurst(c.p, h, false); io.view({ type: 'board' }); await fireBurstSet(c.p);
+    if (!h) return; c.ctx.did = true; h.burstHold = true; c.heldBurst = h; setBurst(c.p, h, false); io.view({ type: 'board' }); await fireBurstSet(c.p);
   } };
 /* ---------------------------------------------------------------------
    IMPORTED CARD DATA  (user supplied JSON; validated, stored in localStorage)
@@ -12926,7 +12929,7 @@ async function lifeFlashDiscard(owner) {
 }
 async function maybeBurst1(owner, trigger, ctx) {
   if (trigger === 'LIFE_DECREASE' && !(ctx && ctx.selfCost) && G && !G.over) await lifeHandFx(owner);      // v411 magic.lifeHand
-  const b = (ctx && ctx.fromSoul) || owner.burst; if (!b || b.mirage || !G || G.over) return false;
+  const b = (ctx && ctx.fromSoul) || owner.burst; if (!b || b.mirage || b.burstHold || !G || G.over) return false;      // burstHold: FAQ Burst Q4 (runActions)
   if (G.noBurst === owner.key) return false;           // v0.38 "the opponent can't activate Burst effects" (this battle)
   if (burstLocked(owner)) return false;      // v340 static NO_OPP_BURST
   if (G.noBurstType && G.noBurstType.key === owner.key && CARDS[b.id].type === G.noBurstType.type) return false;      // v575 per-type lock (BS71-CX03)

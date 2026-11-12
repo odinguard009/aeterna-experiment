@@ -129,7 +129,7 @@ async function lifeFlashDiscard(owner) {
 }
 async function maybeBurst1(owner, trigger, ctx) {
   if (trigger === 'LIFE_DECREASE' && !(ctx && ctx.selfCost) && G && !G.over) await lifeHandFx(owner);      // v411 magic.lifeHand
-  const b = (ctx && ctx.fromSoul) || owner.burst; if (!b || b.mirage || !G || G.over) return false;
+  const b = (ctx && ctx.fromSoul) || owner.burst; if (!b || b.mirage || b.burstHold || !G || G.over) return false;      // burstHold: FAQ Burst Q4 (runActions)
   if (G.noBurst === owner.key) return false;           // v0.38 "the opponent can't activate Burst effects" (this battle)
   if (burstLocked(owner)) return false;      // v340 static NO_OPP_BURST
   if (G.noBurstType && G.noBurstType.key === owner.key && CARDS[b.id].type === G.noBurstType.type) return false;      // v575 per-type lock (BS71-CX03)
