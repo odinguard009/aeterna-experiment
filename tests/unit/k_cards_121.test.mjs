@@ -668,3 +668,61 @@ test('K-1749 removedMatchGe + Astromulet discard Burst (BS60-043)', async () => 
   assert.equal(r.s4, true, j); assert.equal(r.s3, false, j); assert.equal(r.nx, true, j);
   assert.deepEqual(r.bh, [1, false], j); assert.deepEqual(r.bp, [1, true], j);
 });
+
+test('K-1750 SYMBOL_PLUS_TURN perMilled + counter-switched DESTROY (BS60-012)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const ids = Object.keys(BS.CARDS), sp = id => BS.CARDS[id].type === 'Spirit' && (BS.CARDS[id].levels || []).length && !(BS.CARDS[id].effects || []).length && !BS.CARDS[id].token;
+    const mag = ids.find(id => BS.CARDS[id].type === 'Magic' && !BS.CARDS[id].burst);
+    const bp = v => ids.find(id => sp(id) && BS.CARDS[id].levels[0].bp === v && BS.CARDS[id].levels[0].cores <= 1);
+    const atk = async top => { ${setup} const s = BS.mkInst('BS60-012'); s.cores = 3; P.spirits = [s]; P.deck = top.map(id => BS.mkInst(id)).concat([BS.mkInst(mag)]);
+      await BS.fireFx(P, 'ATTACKS', s); return BS.symbolsOn(P).red || 0; };
+    const des = async cnt => { ${setup} const s = BS.mkInst('BS60-012'); s.cores = 1; P.spirits = [s]; P.count = cnt; const a = BS.mkInst(bp(9000)), b = BS.mkInst(bp(15000)); a.cores = b.cores = 1; O.spirits = [a, b];
+      await BS.fireFx(P, 'SUMMONED', s); return [O.spirits.includes(a), O.spirits.includes(b)]; };
+    const spi = ids.find(sp);
+    return { two: await atk([spi, spi]), one: await atk([spi, mag]), none: await atk([mag, mag]), lo: await des(0), hi: await des(6), ok: !!bp(9000) && !!bp(15000), partial: BS.CARDS['BS60-012'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.equal(r.partial, false, j); assert.ok(r.ok, j);
+  assert.equal(r.two - r.none, 2, j); assert.equal(r.one - r.none, 1, j);
+  assert.deepEqual(r.lo, [false, true], j); assert.deepEqual(r.hi, [false, false], j);
+});
+
+test('K-1751 BS60-016: Purple/White discard draw; Oracle-gated self-destroy for a Cost 3 or less Grandwalker Nexus', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const ids = Object.keys(BS.CARDS), sp = id => BS.CARDS[id].type === 'Spirit' && (BS.CARDS[id].levels || []).length && !(BS.CARDS[id].effects || []).length && !BS.CARDS[id].token;
+    const col = k => ids.find(id => sp(id) && BS.CARDS[id].symbol === k && (BS.CARDS[id].colors || [k]).length === 1);
+    const oracle = ids.find(id => BS.CARDS[id].type === 'Spirit' && BS.CARDS[id].name.includes('Oracle'));
+    const gw = cl => ids.find(id => BS.CARDS[id].type === 'Nexus' && (BS.CARDS[id].families || []).includes('Grandwalker') && cl(BS.CARDS[id].cost));
+    const dr = async hid => { ${setup} const s = BS.mkInst('BS60-016'); s.cores = 1; P.spirits = [s]; P.hand = [BS.mkInst(hid)]; P.deck = [BS.mkInst(hid)];
+      await BS.fireFx(P, 'ATTACKS', s); return [P.trash.length, P.hand.length]; };
+    const al = async (orc, nx) => { ${setup} const s = BS.mkInst('BS60-016'); s.cores = 3; const a = BS.mkInst(orc); a.cores = 3; P.spirits = [s, a]; const n = BS.mkInst(nx); O.nexus = [n];
+      await BS.fireFx(P, 'ALLY_ATTACKS', a, { attacker: a }); return [P.spirits.includes(s), O.nexus.includes(n)]; };
+    const plain = col('red');
+    return { w: await dr(col('white')), r: await dr(plain), hit: await al(oracle, gw(c => c <= 3)), big: await al(oracle, gw(c => c > 3)), noOr: await al(plain, gw(c => c <= 3)),
+      ok: [!!oracle, !!gw(c => c <= 3), !!gw(c => c > 3)], partial: BS.CARDS['BS60-016'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.equal(r.partial, false, j); assert.deepEqual(r.ok, [true, true, true], j);
+  assert.deepEqual(r.w, [1, 1], j); assert.deepEqual(r.r, [0, 1], j);
+  assert.deepEqual(r.hit, [false, false], j); assert.deepEqual(r.big, [true, true], j); assert.deepEqual(r.noOr, [true, true], j);
+});
+
+test('K-1752 COUNTER perVoidSent + ALLY_LEAVES Yellow-only life (BS60-082)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const ids = Object.keys(BS.CARDS), sp = id => BS.CARDS[id].type === 'Spirit' && (BS.CARDS[id].levels || []).length && !(BS.CARDS[id].effects || []).length && !BS.CARDS[id].token;
+    const gwId = ids.find(id => BS.CARDS[id].type === 'Nexus' && (BS.CARDS[id].families || []).includes('Grandwalker'));
+    const dep = async cores => { ${setup} const n = BS.mkInst('BS60-082'); n.cores = 0; P.nexus = [n]; P.count = 0; P.void = 20; O.nexus = []; if (cores) { const g = BS.mkInst(gwId); g.cores = cores; O.nexus = [g]; }
+      await BS.fireFx(P, 'SUMMONED', n); return P.count; };
+    const col = k => ids.find(id => sp(id) && BS.CARDS[id].symbol === k && (BS.CARDS[id].colors || [k]).length === 1);
+    const lv = async (id, step) => { ${setup} G.step = step; const n = BS.mkInst('BS60-082'); n.cores = 1; P.nexus = [n]; P.life = 3; P.void = 5; const s = BS.mkInst(id);
+      await BS.fireFx(P, 'ALLY_LEAVES', s, { subject: s, byOpp: true, byOppFx: true }); return P.life; };
+    return { five: await dep(5), one: await dep(1), none: await dep(0), y: await lv(col('yellow'), 5), main: await lv(col('yellow'), 4), r: await lv(col('red'), 5), partial: BS.CARDS['BS60-082'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.equal(r.partial, false, j);
+  assert.equal(r.five, 3, j); assert.equal(r.one, 1, j); assert.equal(r.none, 1, j);
+  assert.equal(r.y, 4, j); assert.equal(r.main, 3, j); assert.equal(r.r, 3, j);
+});

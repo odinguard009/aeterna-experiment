@@ -236,7 +236,7 @@ Object.assign(FX_ACTIONS, {
         const t = await pick(lst, `that loses core ${j + 1} of ${a.n}`); if (!t || !coreTakeCap(c.opp, t, 1)) break;
         coreEv(c.opp, 'core', t.uid, 'void'); t.cores--; c.opp.void++; k++;
       }
-      c.ctx.did = k > 0; if (k) log(`${nm}: ${k} core${k === 1 ? '' : 's'} are sent to the opposing Void.`);
+      c.ctx.did = k > 0; c.ctx.voidSent = k; if (k) log(`${nm}: ${k} core${k === 1 ? '' : 's'} are sent to the opposing Void.`);      // v607 voidSent: read by COUNTER.perVoidSent
     } },
   /* v0.45 "for each differently named <family> family Brave you control, send an opposing Life to the Trash" (Agateram Unleash).
      Braves counted: combined on your Spirits/Nexuses and Brave cards on the Field as Spirits; distinct names. Not damage: one Burst check. */

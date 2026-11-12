@@ -12615,7 +12615,6 @@
     "SD59-TX01",
     "SD59-X01",
     "BS60-010",
-    "BS60-016",
     "BS60-017",
     "BS60-022",
     "BS60-044",
@@ -12707,7 +12706,6 @@
     "BS59-017",
     "SD59-RV002",
     "SD59-RV004",
-    "BS60-016",
     "BS60-017",
     "BS60-022",
     "BS60-X02",
@@ -13915,7 +13913,6 @@
     "BS59-058",
     "BS59-RV005",
     "BS60-010",
-    "BS60-012",
     "BS60-044",
     "BS61-057",
     "BS61-060",
@@ -14016,7 +14013,6 @@
     "BS59-052",
     "BS59-058",
     "BS59-RV005",
-    "BS60-012",
     "BS61-057",
     "BS61-060",
     "BS62-053",
@@ -50835,7 +50831,7 @@
     "name": "The Hermit-Ritter Hermenegildo",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS60-017",
@@ -52143,7 +52139,7 @@
     "name": "The FlamingRageGiantDeity Fury-Golem",
     "type": "Spirit",
     "cost": 8,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS60-061",

@@ -51421,14 +51421,6 @@
   "S_UNAFFECTED",
   "T_SUMMONED"
  ],
- "BS60-012": [
-  "A_SYMBOL",
-  "A_SYMBOL_PLUS",
-  "C_LEVEL",
-  "M_REPLACEMENT",
-  "T_ATTACKS",
-  "T_SUMMONED"
- ],
  "BS60-013": [
   "A_EXHAUST",
   "A_SUMMON_FREE",
@@ -51436,14 +51428,6 @@
   "C_LEVEL",
   "M_OPTIONAL",
   "T_SUMMONED"
- ],
- "BS60-016": [
-  "C_CONTROL",
-  "C_LEVEL",
-  "K_GRANDWALKER",
-  "M_BY_DOING",
-  "T_ALLY_ATTACKS",
-  "T_ATTACKS"
  ],
  "BS60-017": [
   "A_EXHAUST",
@@ -51748,14 +51732,6 @@
   "C_LEVEL",
   "M_OPTIONAL",
   "S_UNAFFECTED"
- ],
- "BS60-082": [
-  "A_COUNTER",
-  "A_VOID",
-  "A_VOID_TO_LIFE",
-  "C_LEVEL",
-  "K_GRANDWALKER",
-  "M_THEN"
  ],
  "BS60-083": [
   "A_REFRESH",

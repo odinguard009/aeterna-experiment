@@ -9,9 +9,10 @@ Object.assign(FX_ACTIONS, {
     run: async (c, a) => { const k = draw(c.p, a.perOppHand ? c.opp.hand.length : a.per ? a.n * perCount(c.p, a.per) : a.dbl != null && c.p.hand.length <= a.dbl ? a.n * 2 : a.n); log(`${CARDS[c.src.id].name}: ${who(c.p)} ${c.p.cpu ? 'draws' : 'draw'} ${k} card${k === 1 ? '' : 's'}.`); handUp(c.p, k); } },
   DRAW_UNTIL: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 10, txt: a => `draw until your Hand is ${a.n}`,      // v0.185 "draw until your Hand is three"
     run: async (c, a) => { const k = c.p.hand.length < a.n ? draw(c.p, a.n - c.p.hand.length) : 0; log(`${CARDS[c.src.id].name}: ${who(c.p)} ${c.p.cpu ? 'draws' : 'draw'} ${k} card${k === 1 ? '' : 's'}.`); handUp(c.p, k); } },
-  COUNTER: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 7 && (a.max == null || (Number.isInteger(a.max) && a.max >= 1 && a.max <= 30)), txt: a => `counter +${a.n}${a.max ? ' (max ' + a.max + ' counters)' : ''}`,
+  COUNTER: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 7 && (a.max == null || (Number.isInteger(a.max) && a.max >= 1 && a.max <= 30)) && (a.perVoidSent == null || (Number.isInteger(a.perVoidSent) && a.perVoidSent >= 1 && a.perVoidSent <= 5)), txt: a => `counter +${a.n}${a.perVoidSent ? ' for every ' + a.perVoidSent + ' cores sent' : ''}${a.max ? ' (max ' + a.max + ' counters)' : ''}`,      // v607 perVoidSent: "for every N cores sent (by NEXUS_CORES_TO_VOID before it), your counter +n"
     run: async (c, a) => {
-      const n = a.max != null ? Math.max(0, Math.min(a.n, a.max - c.p.count)) : a.n;
+      const n0 = a.perVoidSent ? a.n * Math.floor((c.ctx.voidSent || 0) / a.perVoidSent) : a.n; if (!n0) { c.ctx.did = false; return; }
+      const n = a.max != null ? Math.max(0, Math.min(n0, a.max - c.p.count)) : n0;
       if (!n) { c.ctx.did = false; log(`${CARDS[c.src.id].name}: the counter is already at its maximum.`); return; }
       takeFromVoid(c.p, n); c.p.count += n; log(`${CARDS[c.src.id].name}: counter +${n}.`); await fireFx(c.p, 'COUNTER_UP', null, { by: c.src });      // official: Count Area cores come from the Void
     } },
