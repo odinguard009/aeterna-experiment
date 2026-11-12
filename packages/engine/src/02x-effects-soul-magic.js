@@ -47,7 +47,7 @@ FX_ACTIONS.REVEAL_SUMMON_PAY = { chk: a => Object.keys(a).every(k => ['do', 'if'
     log(`${nm}: ${who(c.p)} ${c.p.cpu ? 'reveals' : 'reveal'} ${top.map(x => CARDS[x.id].name).join(', ') || 'nothing'}.`); io.view({ type: 'board' }); await revealedFx(c.p);
     const L = c.p.revealed.filter(x => CARDS[x.id].type === 'Spirit' && fxMatch(CARDS[x.id], a.match) && canPlacePaid(c.p, x));
     const t = L.length ? await chooseCard(c, L, `✨ ${nm}`, 'Pay the cost to summon one of these revealed Spirits?', true) : null;
-    if (t) { removeFrom(c.p.revealed, t); c.p.hand.push(t); if (await summonPaid(c.p, t)) c.ctx.did = true; else { removeFrom(c.p.hand, t); c.p.revealed.push(t); } }
+    if (t) { removeFrom(c.p.revealed, t); c.p.hand.push(t); c.p.deckSum = t; if (await summonPaid(c.p, t)) c.ctx.did = true; else { removeFrom(c.p.hand, t); c.p.revealed.push(t); } }
     const rest = c.p.revealed.splice(0); for (const x of rest) c.p.deck.push(x);
   } };
 FX_ACTIONS.LIFE_COST_SHIELD = { chk: a => Object.keys(a).every(k => ['do', 'if', 'costGe'].includes(k)) && Number.isInteger(a.costGe) && a.costGe >= 1 && a.costGe <= 20,

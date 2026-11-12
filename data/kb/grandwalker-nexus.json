@@ -5142,7 +5142,6 @@
     "BS54-036",
     "BS55-048",
     "BS59-RV004",
-    "BS60-041",
     "BS62-038",
     "BS63-X06",
     "BS63-XX01",
@@ -5218,7 +5217,6 @@
     "BS54-036",
     "BS55-048",
     "BS59-RV004",
-    "BS60-041",
     "BS62-038",
     "BS63-X06",
     "BS63-XX01",
@@ -18168,7 +18166,6 @@
     "BS59-TX03",
     "BS59-X02",
     "BS59-X05",
-    "BS60-041",
     "BS60-X03",
     "BS60-X05",
     "SD60-001",
@@ -21483,7 +21480,6 @@
     "BS59-070",
     "BS59-RV004",
     "BS59-X05",
-    "BS60-041",
     "BS60-X05",
     "SD60-001",
     "SD60-002",
@@ -22911,7 +22907,6 @@
     "BS54-036",
     "BS55-048",
     "BS59-RV004",
-    "BS60-041",
     "BS62-038",
     "BS63-X06",
     "BS63-XX01",
@@ -40192,7 +40187,7 @@
     "name": "The ShieldMachineDeity Fjalar",
     "type": "Spirit",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS62-038",
@@ -57801,7 +57796,7 @@
     "name": "The ShieldMachineDeity Fjalar",
     "type": "Spirit",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS60-047",

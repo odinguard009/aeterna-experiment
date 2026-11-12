@@ -313,7 +313,7 @@ FX_ACTIONS.REVEAL_BED_SUMMON = { chk: a => Number.isInteger(a.n) && a.n >= 1 && 
       const beds = fungalBeds(c.p).sort((x, y) => x.cores - y.cores); if (!beds.length) break;
       const L = c.p.revealed.filter(x => CARDS[x.id].type === 'Spirit' && fxMatch(CARDS[x.id], a.match) && canPlaceFree(c.p, x)); if (!L.length) break;
       const t = await chooseCard(c, L, `✨ ${nm}`, 'Destroy a Fungal Bed to summon one of these? (Cancel to stop)', true); if (!t) break;
-      removeFrom(c.p.revealed, t); c.p.hand.push(t);
+      removeFrom(c.p.revealed, t); c.p.hand.push(t); c.p.deckSum = t;
       removeNexus(c.p, beds[0], 'destroyed'); log(`${nm}: ${CARDS[beds[0].id].name} is destroyed.`);
       if (await summonFree(c.p, t)) c.ctx.did = true; else { removeFrom(c.p.hand, t); c.p.revealed.push(t); break; }
     }

@@ -869,3 +869,21 @@ test('K-1760 BS60-030: discard the Hand, draw per opposing Spirit/Nexus if Jade 
   assert.equal(r.partial, false, j);
   assert.deepEqual(r.jt, [3, 2], j); assert.deepEqual(r.ctl, [2, 3], j); assert.deepEqual(r.none, [0, 2], j);
 });
+
+test('K-1761 BS60-041: Void cores on summon; refresh an Astroblazer/Proximate Armed Machine Spirit only when summoned from the deck', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const ids = Object.keys(BS.CARDS), am = ids.find(id => { const k = BS.CARDS[id], f = k.families || []; return k.type === 'Spirit' && !(k.effects || []).length && !k.token && f.includes('Armed Machine') && f.includes('Astroblazer'); });
+    const go = async deck => { ${setup} const m = BS.mkInst(am); m.cores = 1; m.exhausted = true; P.spirits = [m]; P.reserve.n = 6; const x = BS.mkInst('BS60-041'); P.trash = [];
+      if (deck) { P.deck = [x]; await BS.runActions({ p: P, opp: O, src: m, ctx: {} }, { actions: [{ do: 'REVEAL_SUMMON', n: 1, count: 1, match: { family: ['Astroblazer'] } }] }); }
+      else { P.hand = [x]; await BS.summonFree(P, x); }
+      await BS.flushBursts();
+      return [P.spirits.includes(x), m.exhausted, P.spirits.reduce((s, f) => s + f.cores, 0)]; };
+    return { deck: await go(true), hand: await go(false), partial: BS.CARDS['BS60-041'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.equal(r.partial, false, j);
+  assert.equal(r.deck[0], true, j); assert.equal(r.deck[1], false, j);
+  assert.equal(r.hand[0], true, j); assert.equal(r.hand[1], true, j);
+  assert.equal(r.deck[2], r.hand[2], j);
+});

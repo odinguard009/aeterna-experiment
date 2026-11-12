@@ -112,7 +112,7 @@ FX_ACTIONS.REVEAL_SUMMON_PAY_ANY = { chk: a => Number.isInteger(a.pay) && a.pay 
       const L = c.p.revealed.filter(x => CARDS[x.id].type === 'Spirit' && fxMatch(CARDS[x.id], a.match) && coresAvailable(c.p) >= a.pay && canPlaceFree(c.p, x)); if (!L.length) break;
       const t = c.p.cpu ? L[0] : await chooseCard(c, L, `✨ ${nm}`, `Pay ${a.pay} cost to summon one of these revealed Spirits?`, true); if (!t) break;
       if (a.pay && !(await payInvokeCost(c.p, c.src, { pay: a.pay }))) break;
-      removeFrom(c.p.revealed, t); c.p.hand.push(t);
+      removeFrom(c.p.revealed, t); c.p.hand.push(t); c.p.deckSum = t;
       if (await summonFree(c.p, t)) c.ctx.did = true; else { removeFrom(c.p.hand, t); c.p.revealed.push(t); break; }
     }
     const rest = c.p.revealed.splice(0); for (const x of rest) c.p.trash.push(x);

@@ -3,7 +3,7 @@ const deckSummonOffer = async (p, pool, from) => {      // v544 deckSummon cards
     if (!canPlaceFree(p, x)) continue;
     const go = p.cpu || await ask({ title: `✨ ${esc(CARDS[x.id].name)}`, peek: true, html: 'Summon this card without paying the cost?', buttons: [{ label: 'Summon', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] });
     if (!go) continue;
-    if (from) removeFrom(from, x); else { removeFrom(p.hand, x); removeFrom(p.trash, x); }
+    if (from) { removeFrom(from, x); p.deckSum = x; } else { removeFrom(p.hand, x); removeFrom(p.trash, x); }
     await summonFree(p, x);
   } };
 /* ---------------------------------------------------------------------

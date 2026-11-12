@@ -44,7 +44,7 @@ Rule (owner 2026-11-04): Nexus with 50 or fewer own-family cards (SD44+, pool fa
 | 38 | large | BS70-CX01 The CurseConsortContractor Hera | OPEN, first | Ogre Wizard | 81 | 4 | open |
 | 39 | large | SD69-CX01 The GenesisContractor Brahma | OPEN, first | Ancient Dragon | 91 | 4 | open |
 | 40 | large | BS68-CX01 The SorcererContractor Hades | OPEN, first | Infernal Lord | 57 | 5 | open |
-| 41 | large | BS68-CX02 The SteelContractor Athena | OPEN, first | Android | 81 | 6 | open |
+| 41 | large | BS68-CX02 The SteelContractor Athena | OPEN, first | Android | 81 | 7 | open |
 | 42 | large | BS62-X09 Grandwalker Kukulkan | OPEN, first | Dark Snake | 72 | 7 | open |
 | 43 | large | BS55-X09 Grandwalkers Izanagi & Izanami | OPEN, first | Spiritual Beast, Plant Spirit | 83 | 11 | open |
 | 44 | large | BS53-X09 Grandwalker Lakshmi | OPEN, first | Fighting Spirit | 59 | 6 | open |
@@ -61,18 +61,18 @@ Rule (owner 2026-11-04): Nexus with 50 or fewer own-family cards (SD44+, pool fa
 | 55 | large | BS49-X10 Grandwalker Susanoo | OPEN, first | Terra Dragon, Ocean Emperor | 100 | 12 | open |
 | 56 | large | BS49-XX02 Grandwalker Guren | OPEN, first | Ancient Dragon | 91 | 4 | open |
 | 57 | large | BS48-SP01 Bashin Dan | OPEN, first | Astral Dragon, Astral Soul, Astral Deity, Galaxian | 183 | 10 | open |
-| 58 | large | BS48-SP02 The Moonlight Barone | OPEN, first | Armed Machine, Astral Soul, Astral Deity, Galaxian | 199 | 11 | open |
+| 58 | large | BS48-SP02 The Moonlight Barone | OPEN, first | Armed Machine, Astral Soul, Astral Deity, Galaxian | 199 | 12 | open |
 | 59 | large | BS48-X08 Grandwalker of Creation Brahma | complete | Ancient Dragon | 91 | 4 | open |
 | 60 | large | BS48-XX02 Grandwalker Lilia | OPEN, first | Astral Deity, Galaxian, Astral Soul | 83 | 3 | open |
 | 61 | large | BS47-CP07 Clash King Dan | OPEN, first | Reptile Beast, Terra Dragon, Winged Dragon, Ancient Dragon, Astral Dragon | 333 | 48 | open |
 | 62 | large | BS47-X07 Grandwalker Horus | OPEN, first | Winged Beast | 87 | 13 | open |
-| 63 | large | BS47-X08 Grandwalker Thoth | OPEN, first | Armed Machine | 123 | 8 | open |
+| 63 | large | BS47-X08 Grandwalker Thoth | OPEN, first | Armed Machine | 123 | 9 | open |
 | 64 | large | BS47-X09 Grandwalker Poseidon | OPEN, first | Fusion Beast | 74 | 3 | open |
 | 65 | large | BS46-CP01 Hinobori Hajime | OPEN, first | Dragon Warrior, Supreme Hero | 56 | 2 | open |
 | 66 | large | BS46-CP02 Rekka Yukimura | OPEN, first | War Dragon, Vassal, Lord | 58 | 8 | open |
 | 67 | large | BS46-X09 Grandwalker Zeus | OPEN, first | Emperor Beast | 105 | 7 | open |
 | 68 | large | BS46-X10 Grandwalker Hera | OPEN, first | Ogre Wizard | 81 | 4 | open |
-| 69 | large | BS46-X11 Grandwalker Athena | OPEN, first | Android | 81 | 6 | open |
+| 69 | large | BS46-X11 Grandwalker Athena | OPEN, first | Android | 81 | 7 | open |
 | 70 | large | BS46-X12 Grandwalker Ra | OPEN, first | Imaginary Beast | 72 | 5 | open |
 | 71 | large | BS45-CP01 Bashin Toppa | OPEN, first | Ancient Dragon | 91 | 4 | open |
 | 72 | large | BS45-CP02 Rei the Number One Star | OPEN, first | Incarnate, Dragon | 92 | 12 | open |

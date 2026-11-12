@@ -149,7 +149,7 @@ Object.assign(FX_ACTIONS, {
       for (let j = 0; j < a.count; j++) {
         const L = c.p.revealed.filter(x => CARDS[x.id].type === 'Spirit' && fxMatch(CARDS[x.id], a.match) && !(a.diffName && CARDS[x.id].name === CARDS[c.src.id].name) && canPlaceFree(c.p, x)); if (!L.length) break;
         const t = await chooseCard(c, L, `✨ ${nm}`, 'Choose a revealed Spirit to summon.', true); if (!t) break;
-        removeFrom(c.p.revealed, t); c.p.hand.push(t);
+        removeFrom(c.p.revealed, t); c.p.hand.push(t); c.p.deckSum = t;
         if (await summonFree(c.p, t)) c.ctx.did = true; else { removeFrom(c.p.hand, t); c.p.revealed.push(t); break; }
       }
       const rest = c.p.revealed.splice(0); for (const x of rest) c.p.deck.push(x);
