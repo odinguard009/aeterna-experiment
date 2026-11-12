@@ -77,7 +77,7 @@ cardTeams, allHaveShapeOK, allHaveOK, winRiderRun, fxOppMark, blockTaxOK, payAtk
 ## packages/engine/src/02q-effects-actions-own.js (252 lines, ~7.8k tokens)
 
 
-## packages/engine/src/02r-effects-actions-deck.js (146 lines, ~5.2k tokens)
+## packages/engine/src/02r-effects-actions-deck.js (147 lines, ~5.3k tokens)
 
 
 ## packages/engine/src/02s-effects-actions-soul.js (247 lines, ~6.7k tokens)

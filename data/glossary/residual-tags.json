@@ -51530,14 +51530,6 @@
   "M_UP_TO",
   "T_SUMMONED"
  ],
- "BS60-027": [
-  "A_SOUL_STATE",
-  "A_VOID",
-  "C_CONTROL",
-  "C_LEVEL",
-  "K_GRANDWALKER",
-  "T_SUMMONED"
- ],
  "BS60-030": [
   "A_DISCARD_ALL_HAND",
   "A_REFRESH",
@@ -51960,7 +51952,6 @@
   "A_REMOVED_ZONE",
   "K_ULTIMATE"
  ],
- "BS60-096": [],
  "BS60-098": [
   "K_MIRAGE",
   "K_ULTIMATE",

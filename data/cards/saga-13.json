@@ -1554,6 +1554,47 @@
   "saga": 13,
   "effects": [
    {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "nexus": true,
+      "match": {
+       "anyOf": [
+        {
+         "family": [
+          "Grandwalker",
+          "Grandstone"
+         ],
+         "type": "Nexus",
+         "costLe": 3
+        },
+        {
+         "family": [
+          "Grandwalker",
+          "Grandstone"
+         ],
+         "type": "Nexus",
+         "symbolsGe": 2
+        }
+       ]
+      },
+      "if": {
+       "hasNameAny": "The PartnerWolf Lampo"
+      }
+     }
+    ]
+   },
+   {
     "trigger": "ATTACKS",
     "lv": [
      2,
@@ -1573,11 +1614,8 @@
     ]
    }
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned) Put a core from the Void to this Spirit. Also, if you control any \"The PartnerWolf Lampo\", including being in Soul State/as pre-advent, destroy an opposing Grandwalker Nexus that is originally Cost 3 or less, or originally having two symbols."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "9"
   ],
@@ -5344,16 +5382,40 @@
   "saga": 13,
   "magic": {
    "timing": [
+    "MAIN",
     "FLASH"
    ],
-   "effect": "BP_PLUS",
-   "value": 3000
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "LOOT",
+       "draw": 3,
+       "discard": 2,
+       "famAny": "Azure Wave"
+      },
+      {
+       "do": "DESTROY",
+       "costLe": 3,
+       "costBoost": {
+        "counterGe": 5,
+        "n": 5
+       },
+       "if": {
+        "prev": true
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 3000
+    }
+   }
   },
-  "fxComplete": false,
-  "residual": [
-   "Main Draw three cards, then discard two cards from your Hand. When this effect discards any \"Azure Wave\" family card, destroy an opposing Cost 3 or less Spirit. If you have five counters or more, the limit of this \"cost destroy effect\" is increased by +5."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "11"
   ],

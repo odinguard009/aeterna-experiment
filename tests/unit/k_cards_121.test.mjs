@@ -313,3 +313,28 @@ test('K-1731 BS68-001 fix: Flash summon from the Hand for one cost with Bladra (
   assert.equal(r.a.on, true, j); assert.equal(r.a.paid, r.a.cost, j); assert.equal(r.a.count, 1, j);
   assert.equal(r.n.on, false, j); assert.equal(r.n.count, 1, j);
 });
+
+test('K-1732 DESTROY nexus + match (BS60-027: a Grandwalker Nexus of Cost 3 or less, only with Lampo); LOOT famAny (BS60-096: a discarded Azure Wave card lets it destroy, limit +5 at 5 counters)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const K = BS.CARDS, ids = Object.keys(K).filter(k => k.startsWith('BS') && !K[k].token);
+    const gw = k => (K[k].families || []).some(f => f === 'Grandwalker' || f === 'Grandstone');
+    const G3 = ids.find(k => K[k].type === 'Nexus' && gw(k) && K[k].cost <= 3 && !(K[k].symbols >= 2)), G5 = ids.find(k => K[k].type === 'Nexus' && gw(k) && K[k].cost >= 4 && !(K[k].symbols >= 2)), N3 = ids.find(k => K[k].type === 'Nexus' && !gw(k) && K[k].cost <= 3);
+    const nex = async (lampo, list) => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key;
+      const e = BS.mkInst('BS60-027'); e.cores = 1; P.spirits = [e]; if (lampo) { const l = BS.mkInst('BS60-CX03'); l.cores = 1; P.spirits.push(l); }
+      O.spirits = []; O.nexus = list.map(k => BS.mkInst(k)); await BS.fireFx(P, 'SUMMONED', e, {}); return O.nexus.map(n => n.id); };
+    const aw = ids.find(k => (K[k].families || []).includes('Azure Wave') && K[k].cost <= 2 && K[k].type === 'Spirit');
+    const big = ids.find(k => K[k].type === 'Spirit' && K[k].cost === 9 && !(K[k].families || []).includes('Azure Wave'));
+    const vic = c => ids.find(k => K[k].type === 'Spirit' && K[k].cost === c && (K[k].levels || []).length && !(K[k].effects || []).length);
+    const loot = async (withAw, count, cost) => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key; G.step = 3; P.count = count;
+      P.hand = []; P.deck = [withAw ? aw : big, big, big].map(k => BS.mkInst(k)); const v = BS.mkInst(vic(cost)); v.cores = 1; O.spirits = [v];
+      const m = BS.mkInst('BS60-096'); P.hand = [m]; P.reserve.n = 9; await BS.castMagic(P, { inst: m, target: null, plan: null, ctx: 'main' }); return !O.spirits.includes(v); };
+    return { G3, G5, N3, aw, big, lampo: await nex(true, [G3, G5, N3]), none: await nex(false, [G3]),
+      l: [await loot(true, 0, 3), await loot(false, 0, 3), await loot(true, 0, 8), await loot(true, 5, 8)] };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.ok(r.G3 && r.G5 && r.N3 && r.aw && r.big, j);
+  assert.deepEqual(r.lampo, [r.G5, r.N3], j);      // only the Cost 3 Grandwalker Nexus goes
+  assert.deepEqual(r.none, [r.G3], j);
+  assert.deepEqual(r.l, [true, false, false, true], j);
+});
