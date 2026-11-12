@@ -88,3 +88,17 @@ test('OB-06 the block prompt names the symbols the attack takes (BS29-001 LV3: +
   assert.equal(r[1], 3);
   assert.match(r[2], /\(2 symbols\)/);
 });
+
+test('OB-07 a braved Spirit takes its own symbols plus the Brave\'s (BS10-007 + BS10-068: 2 Life); unbraved it takes 1', async () => {
+  const { page } = await sharedBoard();
+  const run = braved => page.evaluate(`(async () => {
+    BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = false; O.cpu = true;
+    G.active = P.key; G.turnNo = 3; G.step = 5; O.life = 5; O.spirits = [];
+    const s = BS.mkInst('BS10-007'); s.cores = 2; s.summonedTurn = 1; P.spirits = [s];
+    if (${braved}) { const b = BS.mkInst('BS10-068'); P.hand.push(b); BS.braveSummon(P, b, s, null); }
+    await BS.applyIntent(P.key, { type: 'attack', uid: s.uid });
+    return [!!s.brave, BS.attackSymbols(s), O.life];
+  })()`);
+  assert.deepEqual(await run(true), [true, 2, 3]);
+  assert.deepEqual(await run(false), [false, 1, 4]);
+});
