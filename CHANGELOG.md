@@ -4,6 +4,21 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.234.0
+- Lane: rules audit (owner request 2026-11-12: finish the rules audit and fix the battle-field card positions before Lane K). Complete cards 3,206 -> 3,205 (BS67-XV05 back to partial, below); playable 15,548 / 15,550.
+- **Battle field: every card keeps its slot.** Cards no longer slide up, down, left or right when another card leaves, levels up or gets cores; an Advented card takes the slot of the card it went onto. Measured with Playwright on CPU matches: PC 0 slot moves; phone still 1-4 moves per match (the Nexus row shifts when a Nexus is added) - known limit, not fixed in this version.
+- **Rules audit against the official manual FAQ, each fix with a test that fails without it:**
+  - Contract Advent: [Contract Advent Source] effects of the card under an Advent are inherited (caSrc); no Advent onto a Brave or a Nexus treated as a Spirit (Advent FAQ Q2); swapping an Advented Spirit with a card from the Hand is allowed and its Advent sources go to the Hand (Q6). BS67-XV05 marked partial (its Source effect is not built).
+  - Braves: a Brave stays on the Field as a Spirit when its Spirit leaves; a swapped combined Spirit's Brave stays and combines with the new Spirit (Brave FAQ Q8).
+  - "Effects on all Spirits this turn" (BP, symbols, keywords, levels) also reach Spirits that arrive later that turn (Targeting FAQ Q4, BP FAQ Q3).
+  - A Burst set by an effect cannot answer that same effect (Burst FAQ Q4); the opposing "Flash from Hand only" lock is read for Hand triggers, Life Guard and effect Contract Advent; pending state (State FAQ Q1-Q3).
+  - "<colour>-only" never matches a multi-colour card (Effects FAQ Q13): the Grandwalker colour checks used the first colour of a multi-colour card; 4 cards gain `mono`.
+  - The Soul Core is moved alone: summon-pay, Soul Awaken and Nexus core paths no longer add or remove a normal core with it; Soul Unleash (BS75-X02) takes the Soul Core and one core from the Ometeotl Nexus as printed.
+  - "This effect can only be used once per turn" is [Once per turn: Same Name] (Text Changes Q7) on the 11 cards printed with that phrase; a card that leaves the Field and is summoned again can use its once-per-turn effect again (Contract FAQ Q3).
+  - Checked and pinned without change: draw-then-discard still discards when the draw is locked (Text Changes Q4), the owner chooses which core an opposing effect moves (Soul Core FAQ Q3), Burst declaration timing (Burst FAQ Q2/Q5).
+- Rule ledger: 95 obligations, 70 enforced, 5 equivalent, 20 partial, 0 problems (`python3 tools/check_obligations.py`).
+- Not done / not verified: about 259 effects printed "Once per turn, ..." stay per card (Q7 does not name that wording); Imagine Brave FAQ Q4-Q7 not built (36 cards, ledger partial); manual pages 74-79 not checked yet. CI run 438 failed once on two timing tests (RB-09, B17) that passed on the next runs. The local full-set count moved between 3,294 and 3,328 passed across runs this session as tests were added; not traced further.
+
 ## v0.233.3
 - Lane: U (owner request 2026-11-12: alt art in the deck and battle only, the Learn Burst chapter, card type tutorials); no card change.
 - **Alternative art is picked for a card in your deck and shows in the Deck Builder and in battle; the Library and every card outside the deck keep the normal picture, and other arts there are view-only.** Pick: Deck Builder, tap a card in your deck, "Art in your deck and in battle". The Library card page shows all arts as a preview (tapping one changes only the big picture). Revert: `git revert 5996a919`.

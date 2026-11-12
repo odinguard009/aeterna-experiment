@@ -296,6 +296,7 @@
    "revival_open": [],
    "deck_incomplete": [
     "BS58-TCP09",
+    "BS67-XV05",
     "BS69-018",
     "BS70-008",
     "BS70-010",
@@ -389,6 +390,7 @@
    "order_cards": [
     "BS75-CX04",
     "BS58-TCP09",
+    "BS67-XV05",
     "BS69-018",
     "BS70-008",
     "BS70-010",
@@ -24661,6 +24663,7 @@
     "BS67-052",
     "BS67-054",
     "BS67-X07",
+    "BS67-XV05",
     "BS68-060",
     "BS68-062",
     "BS68-068",
@@ -31080,7 +31083,7 @@
     "name": "The HugeBeastLord Behedoth XV",
     "type": "Spirit",
     "cost": 8,
-    "complete": true
+    "complete": false
    },
    {
     "id": "BS69-023",
@@ -63147,7 +63150,7 @@
     "name": "The HugeBeastLord Behedoth XV",
     "type": "Spirit",
     "cost": 8,
-    "complete": true
+    "complete": false
    },
    {
     "id": "BS68-060",
