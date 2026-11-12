@@ -3014,7 +3014,6 @@
     "BS54-TCP01",
     "BS55-017",
     "BS58-TCP05",
-    "BS60-021",
     "BS61-013",
     "BS61-015",
     "BS61-X02",
@@ -3094,7 +3093,6 @@
     "BS54-TCP01",
     "BS55-017",
     "BS58-TCP05",
-    "BS60-021",
     "BS61-013",
     "BS61-015",
     "BS61-X02",
@@ -22690,7 +22688,6 @@
     "BS54-TCP01",
     "BS55-017",
     "BS58-TCP05",
-    "BS60-021",
     "BS61-013",
     "BS61-015",
     "BS61-X02",
@@ -36605,7 +36602,7 @@
     "name": "The EvilMarquisKnight L'Empereudo",
     "type": "Spirit",
     "cost": 6,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS61-013",

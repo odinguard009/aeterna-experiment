@@ -1156,3 +1156,19 @@ test('K-1777 BS60-046: Burst returns two opposing Spirits to the deckbottom, cou
   assert.equal(r.set, true, j);
   assert.deepEqual([r.r1, r.r2], [false, true], j);
 });
+
+test('K-1778 BS60-021: an opposing Spirit summoned by an effect costs the opponent cores equal to its cost; Burst destroys three Spirits with three cores or less', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const ids = Object.keys(BS.CARDS), sp = c => ids.find(id => { const k = BS.CARDS[id]; return k.type === 'Spirit' && !(k.effects || []).length && !k.token && k.cost === c; });
+    const go = async viaFx => { ${setup} const e = BS.mkInst('BS60-021'); e.cores = 1; P.spirits = [e]; const big = BS.mkInst(sp(6)); big.cores = 6; const x = BS.mkInst(sp(3)); x.cores = 1; x.viaFx = viaFx; O.spirits = [big, x]; O.trashCores.n = 0;
+      await BS.fireFx(O, 'SUMMONED', x, {}); await BS.flushBursts(); return O.trashCores.n; };
+    const burst = async () => { ${setup} const e = BS.mkInst('BS60-021'); O.spirits = [1, 2, 3, 4].map(n => { const s = BS.mkInst(sp(3)); s.cores = n; return s; });
+      await BS.runActions({ p: P, opp: O, src: e, ctx: {} }, { actions: BS.CARDS['BS60-021'].burst.actions.slice(0, 3) }); return O.spirits.map(s => s.cores); };
+    return { fx: await go(true), hand: await go(false), burst: await burst(), partial: BS.CARDS['BS60-021'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.equal(r.partial, false, j);
+  assert.deepEqual([r.fx, r.hand], [3, 0], j);
+  assert.deepEqual(r.burst, [4], j);
+});

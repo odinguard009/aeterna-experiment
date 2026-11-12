@@ -41,7 +41,7 @@ fxCan, FX_NOW, runActions, fireFx, collectFx, fxValid, fireFxMulti, asResolving,
 ## packages/engine/src/02e-effects-removed.js (169 lines, ~4.6k tokens) — v0.38 GREEN (Contractor Hermes / Lionheart): Heavy Exhaust, the Removed Zone, exhaust effects, "the opponent can't activate Burst effects".
 setHeavy, refreshOne, toRemoved, fromHandRemoved, _nm, handSafe, handLocked, pickOppSpirits
 
-## packages/engine/src/02f-effects-mill-discard.js (173 lines, ~4.8k tokens)
+## packages/engine/src/02f-effects-mill-discard.js (174 lines, ~4.8k tokens)
 deckSummonOffer, _pn
 
 ## packages/engine/src/02g-effects-attack-lock.js (96 lines, ~2.4k tokens) — v0.40 YELLOW (Contractor Indra / Thunderive): "can't attack/block" (permanent flag noAB), drawing from the bottom of the Deck, discarding the whole Hand,

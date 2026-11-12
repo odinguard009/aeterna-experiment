@@ -657,3 +657,4 @@ Test FS02 (`tests/unit/fx_schema.test.mjs`) compares the schema with the live en
 - v627 (Lane K BS60-042): CHOOSE_ONE `onceOpt:<index>`: that option can be picked once per turn per card ("Do A. Or, once per turn, do B"); the other options stay open.
 - v628 (Lane K BS60-034): REVEAL_SUMMON `rest:"trash"` discards the cards not summoned ("Discard any remaining cards") instead of returning them to the deckbottom.
 - v629 (Lane K BS60-046): action `SET_BURST_HAND` ("set a Burst card from your Hand"; the CPU sets its cheapest Burst card). Used as the second CHOOSE_ONE option after a Burst (the Burst Area is empty while a Burst resolves).
+- v630 (Lane K BS60-021): condition `subjViaEffect` also works on OPP_SUMMONED ("when opposing Spirits are summoned by an effect"); OPP_CORES_TO_TRASH `perSubjCost:true` sends as many cores as the subject's cost (from opposing Spirits, the house reading of "the opposing Field").
