@@ -6963,17 +6963,47 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{mirage|Cost 2 ()}}",
-   "During Set",
-   "While you have six counters or more, the effects of every opposing heavily exhausted Spirit/Nexus can't activate, and those Spirits/Nexuses can't refresh.",
-   "Main",
-   "Discard your entire Hand.",
-   "When this effect discards any “Jade Thunder” family cards, draw a card for each card in the opposing Hand/Removed Zone.",
-   "The opponent can't activate Nexus effects via this effect."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "zone": "mirage",
+    "flag": "OPP_HEAVY_LOCK",
+    "to": "self",
+    "if": {
+     "counterGe": 6
+    }
+   }
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "mirage": {
+   "cost": 2
+  },
+  "magic": {
+   "timing": [
+    "MAIN"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DISCARD_ALL_HAND"
+    },
+    {
+     "do": "DRAW",
+     "perOppHand": true,
+     "plusOppRemoved": true,
+     "oppNoNexus": true,
+     "if": {
+      "discardedMatch": {
+       "family": [
+        "Jade Thunder"
+       ]
+      }
+     }
+    }
+   ]
+  }
  },
  {
   "id": "BS60-091",

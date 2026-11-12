@@ -51610,12 +51610,6 @@
   "M_THEN",
   "S_CANT_PREVENT"
  ],
- "BS60-090": [
-  "A_EXHAUST",
-  "A_REFRESH",
-  "A_REMOVED_ZONE",
-  "T_MIRAGE_LIFE"
- ],
  "BS60-093": [
   "A_COUNTER",
   "A_SOUL_STATE",

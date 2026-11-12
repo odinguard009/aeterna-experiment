@@ -1088,3 +1088,19 @@ test('K-1773 BS60-077: deploy counter +1 and a Void core with a PartnerWolf Lamp
   assert.ok(r.l5[0] > 0, j); assert.deepEqual(r.l5.slice(1), [false, true], j);
   assert.ok(r.plain[0] > 0, j); assert.equal(r.plain[2], false, j);
 });
+
+test('K-1774 BS60-090: discard the Hand, then on a Jade Thunder card draw one per card in the opposing Hand and Removed Zone; set as Mirage at six counters, the heavy-exhausted lock', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const ids = Object.keys(BS.CARDS), sp = ids.find(id => { const k = BS.CARDS[id]; return k.type === 'Spirit' && !(k.effects || []).length && !k.token && !(k.families || []).includes('Jade Thunder'); }),
+      jt = ids.find(id => { const k = BS.CARDS[id]; return k.type === 'Spirit' && (k.families || []).includes('Jade Thunder'); });
+    const run = async withJt => { ${setup} const x = BS.mkInst('BS60-090'); P.hand = [BS.mkInst(withJt ? jt : sp), BS.mkInst(sp)]; P.deck = Array.from({ length: 8 }, () => BS.mkInst(sp));
+      O.hand = [BS.mkInst(sp), BS.mkInst(sp)]; O.removed = [BS.mkInst(sp)]; await BS.runActions({ p: P, opp: O, src: x, ctx: {} }, { actions: BS.CARDS['BS60-090'].magic.actions }); await BS.flushBursts(); return [P.hand.length, P.trash.length]; };
+    const lock = cnt => { ${setup} const m = BS.mkInst('BS60-090'); m.mirage = true; P.mirage = m; P.count = cnt; const t = BS.mkInst('BS60-069'); t.cores = 1; t.exhausted = true; t.heavy = true; O.spirits = [t]; return BS.fxEntries(t).length; };
+    return { jt: await run(true), none: await run(false), l6: lock(6), l5: lock(5), partial: BS.CARDS['BS60-090'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.equal(r.partial, false, j);
+  assert.deepEqual(r.jt, [3, 2], j); assert.deepEqual(r.none, [0, 2], j);
+  assert.equal(r.l6, 0, j); assert.ok(r.l5 > 0, j);
+});
