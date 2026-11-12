@@ -1,0 +1,53 @@
+// Owner report 2026-11-12: "double/triple symbol only takes 1 Life", "reduction not active", "exhausted Spirits can block".
+// These lock the rules on the seat path the human uses (applyIntent attack -> doBattle) and in effCost / canBlockState.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { sharedBoard } from './lib/node_board.mjs';
+
+const attackLife = id => `(async () => {
+  BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = false; O.cpu = true;
+  G.active = P.key; G.turnNo = 3; G.step = 5; O.life = 5; O.spirits = [];
+  const a = BS.mkInst('${id}'); a.cores = BS.CARDS['${id}'].levels[0].cores; a.summonedTurn = 1; P.spirits = [a];
+  await BS.applyIntent(P.key, { type: 'attack', uid: a.uid });
+  return [BS.attackSymbols(a), O.life];
+})()`;
+
+test('OB-01 a triple symbol Spirit takes 3 Life on the human attack path, a double takes 2, a single takes 1', async () => {
+  const { page } = await sharedBoard();
+  assert.deepEqual(await page.evaluate(attackLife('BS45-X02')), [3, 2]);
+  assert.deepEqual(await page.evaluate(attackLife('BS48-068')), [2, 3]);
+  assert.deepEqual(await page.evaluate(attackLife('SD11-004')), [1, 4]);
+  const cpuSide = await page.evaluate(`(async () => {      // the CPU attacking the human: same Life loss
+    BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = false; O.cpu = true;
+    G.active = O.key; G.turnNo = 4; G.step = 5; P.life = 5; P.spirits = [];
+    const a = BS.mkInst('BS48-068'); a.cores = BS.CARDS['BS48-068'].levels[0].cores; a.summonedTurn = 1; O.spirits = [a];
+    await BS.doBattle(O.key, a); return P.life;
+  })()`);
+  assert.equal(cpuSide, 3);
+});
+
+test('OB-02 reduction lowers the cost only with matching symbols on the field', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(() => {
+    BS.testSetup(); const P = BS.G.p.player, c = BS.CARDS['BS45-X02'];
+    const before = BS.effCost(P, c);
+    const col = Object.keys(c.reduction)[0], n = c.reduction[col];
+    for (let i = 0; i < n; i++) { const t = BS.mkInst('BS07-010'); t.cores = 1; P.spirits.push(t); }      // purple, one symbol, no text
+    return [c.cost, before, BS.effCost(P, c), n, col];
+  })()`);
+  assert.equal(r[4], 'purple');
+  assert.equal(r[1], r[0], 'no field symbols: full cost');
+  assert.equal(r[2], r[0] - r[3], 'matching symbols: cost minus the reduction');
+});
+
+test('OB-03 an exhausted Spirit cannot block; one with "can block while exhausted" can', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(() => {
+    BS.testSetup(); const O = BS.G.p.opponent;
+    const plain = BS.mkInst('BS48-068'); plain.cores = 1; plain.exhausted = true;
+    const ex = BS.mkInst('SD11-004'); ex.cores = 1; ex.exhausted = true; O.spirits = [plain, ex];
+    const fresh = BS.mkInst('BS48-068'); fresh.cores = 1;
+    return [BS.canBlockState(O, plain), BS.canBlockState(O, ex), BS.canBlockState(O, fresh)];
+  })()`);
+  assert.deepEqual(r, [false, true, true]);
+});
