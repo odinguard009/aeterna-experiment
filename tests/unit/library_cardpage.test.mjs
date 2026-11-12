@@ -11,7 +11,7 @@ const open = async (vp) => {
   await page.evaluate(() => { BS.switchView('view-library'); return 1; });
 };
 
-test('CP1 only identical reprints are offered as art (picking is stored and undone); different cards with the same name are "Other printings"', async () => {
+test('CP1 only identical reprints are offered as art (the page previews it; the deck pick is stored and undone, owner 2026-11-12); different cards with the same name are "Other printings"', async () => {
   await open({ viewport: { width: 1366, height: 768 } });
   const r = await page.evaluate(() => {
     openZoom('BS01-X01');                                   // v0.185: BS01-X01 and 26RBS03-X02 share a name but are different cards
@@ -25,14 +25,15 @@ test('CP1 only identical reprints are offered as art (picking is stored and undo
     const [a, c] = pair;
     openZoom(a);
     const rel = [...document.querySelectorAll('#cp-page .cp-art')].map(b => b.dataset.v);
-    document.querySelector('#cp-page [data-a="art"][data-v="' + c + '"]').click();
-    const picked = BS.ART_ALT[a], on = document.querySelector('#cp-page .cp-art.on').dataset.v;
-    document.querySelector('#cp-page [data-a="art"][data-v="' + a + '"]').click();
-    return { arts0, oth0, refused, rel, a, c, picked, on, after: BS.ART_ALT[a] || '' };
+    document.querySelector('#cp-page [data-a="cpview"][data-v="r:' + c + '"]').click();      // the Library only previews
+    const viewOnly = !BS.ART_ALT[a], on = document.querySelector('#cp-page .cp-art.on').dataset.v;
+    BS.artPick(a, 'r:' + c); const picked = BS.ART_ALT[a], marked = BS.artPicked(a);
+    BS.artPick(a, 'r:' + a);
+    return { arts0, oth0, refused, rel, a, c, picked, on, viewOnly, marked, after: BS.ART_ALT[a] || '' };
   });
-  assert.equal(r.arts0[0], 'BS01-X01'); assert.ok(!r.arts0.includes('26RBS03-X02'));   // BSC22-X01 is an identical reprint, so it may be listed too assert.ok(r.oth0); assert.ok(r.refused);
+  assert.equal(r.arts0[0], 'r:BS01-X01'); assert.ok(!r.arts0.includes('r:26RBS03-X02'));   // BSC22-X01 is an identical reprint, so it may be listed too assert.ok(r.oth0); assert.ok(r.refused);
   if (r.none) return;
-  assert.equal(r.rel[0], r.a); assert.ok(r.rel.includes(r.c)); assert.equal(r.picked, r.c); assert.equal(r.on, r.c); assert.equal(r.after, '');
+  assert.equal(r.rel[0], 'r:' + r.a); assert.ok(r.rel.includes('r:' + r.c)); assert.ok(r.viewOnly); assert.equal(r.on, 'r:' + r.c); assert.equal(r.picked, r.c); assert.equal(r.marked, 'r:' + r.c); assert.equal(r.after, '');
 });
 test('CP2 the saved decks that hold the card are listed with their count', async () => {
   const r = await page.evaluate(() => { const id = Object.keys(SLOTS[0].cards)[0], n = SLOTS[0].cards[id]; openZoom(id); return { n, txt: [...document.querySelectorAll('#cp-page .sec')].find(h => h.textContent === 'Used in your decks').nextElementSibling.textContent, name: SLOTS[0].name }; });

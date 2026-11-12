@@ -39,7 +39,7 @@ function lsKit(root, run) {
     card(id, opt) {
       const c = CARDS[id], e = document.createElement('div');
       e.className = 'ls-card' + (opt && opt.back ? ' back' : '') + (opt && opt.side ? ' ' + opt.side : '');
-      e.innerHTML = opt && opt.back ? '' : cardFaceHTML(c, false) + '<span class="ls-lv"></span><span class="ls-gems"></span>';
+      e.innerHTML = opt && opt.back ? '' : cardFaceHTML(c, false, true) + '<span class="ls-lv"></span><span class="ls-gems"></span>';
       return e;
     },
     gems(el, n, soul) { el.innerHTML = Array.from({ length: n }, () => '<i class="ls-gem"></i>').join('') + (soul ? '<i class="ls-gem soul"></i>' : ''); },
@@ -72,7 +72,7 @@ function lsKit(root, run) {
     },
     async spot(id, label) {                             // a played Magic / Flash card shown large in the middle
       const fx = q('.ls-fx'), d = document.createElement('div');
-      d.className = 'ls-spot'; d.innerHTML = `${cardFaceHTML(CARDS[id], false)}${label ? `<b>${esc(label)}</b>` : ''}`; fx.appendChild(d);
+      d.className = 'ls-spot'; d.innerHTML = `${cardFaceHTML(CARDS[id], false, true)}${label ? `<b>${esc(label)}</b>` : ''}`; fx.appendChild(d);
       await anim(d, [{ transform: 'translate(-50%,-50%) scale(.5)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }], 380); await wait(900);
       await anim(d, [{ opacity: 1 }, { opacity: 0 }], 250); d.remove();
     },
@@ -137,7 +137,7 @@ const LEARN_ANIM = [
       bz.innerHTML = '<span class="ls-mini back"></span>';
       say(0); await K.turn(opp, 90); await K.beam(opp, K.zone('you:life'), true);
       say(1); await K.fly(K.zone('you:life'), K.zone('you:reserve'), '<i class="ls-gem"></i>', 'gem', 480); K.gems(K.zone('you:life'), 4); K.gems(K.zone('you:reserve'), 1);
-      say(2); const m = lsCard('Magic', 'red'); bz.innerHTML = `<span class="ls-mini">${cardFaceHTML(CARDS[m], false)}</span>`; await K.pop(bz.firstElementChild);
+      say(2); const m = lsCard('Magic', 'red'); bz.innerHTML = `<span class="ls-mini">${cardFaceHTML(CARDS[m], false, true)}</span>`; await K.pop(bz.firstElementChild);
       say(3); await K.spot(m, 'Burst'); bz.innerHTML = ''; } },
   { steps: ['A battle opens a Flash window', 'The defender may use Flash first, then the attacker', 'The Flash card resolves'],
     run: async (K, say) => {
@@ -150,7 +150,7 @@ const LEARN_ANIM = [
       say(0); await K.glow(h, 500);
       say(1); await K.fly(K.zone('you:reserve'), K.zone('you:trash'), '<i class="ls-gem"></i>', 'gem', 420); K.gems(K.zone('you:reserve'), 2); K.gems(K.zone('you:trash'), 1);
       say(2); h.remove(); await K.spot(m, 'Magic');
-      say(3); await K.fly(K.row('you'), K.zone('you:trash'), cardFaceHTML(CARDS[m], false), 'card', 520); } },
+      say(3); await K.fly(K.row('you'), K.zone('you:trash'), cardFaceHTML(CARDS[m], false, true), 'card', 520); } },
   { steps: ['Deploy a Nexus from your Hand', 'It stays on your Field', 'Its effect supports your Spirits'],
     run: async (K, say) => {
       const id = lsCard('Nexus', 'red'), h = K.put('hand', K.card(id)); K.step('Main');

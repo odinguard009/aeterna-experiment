@@ -7,7 +7,7 @@ so this script does no network access and is idempotent) and writes
 Only what the page lists is stored; nothing is invented. A file belongs to a card id when the wiki name has exactly one library card, or (several cards share the
 name) when the file name or caption names the card's set prefix; any other file is counted as unmatched and left out rather than guessed.
 Picture URL (client side): https://battle-spirits.fandom.com/wiki/Special:FilePath/<file>   Source page: https://battle-spirits.fandom.com/wiki/<card name>"""
-import json, os, re, glob, collections
+import json, os, re, glob, collections, urllib.parse
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 CACHE = os.path.join(ROOT, 'build/flavor-cache.json')
@@ -29,7 +29,8 @@ def gallery(wt):
     for g in re.findall(r'<gallery[^>]*>(.*?)</gallery>', wt, re.S | re.I):
         for ln in g.strip().splitlines():
             f, _, cap = ln.partition('|')
-            f = re.sub(r'^(File|Image):\s*', '', f.strip(), flags=re.I)
+            # 2026-11-12 link check (7 of 9027 did not load): a '[[File:' wrapper, %-escaped names and the ideographic space are not part of the file name
+            f = re.sub(r'^(?:\[\[)?(File|Image):\s*', '', urllib.parse.unquote(f.strip()), flags=re.I).replace('\u3000', ' ')
             if f and EXT.search(f): out.append((f, label(cap)))
     return out
 

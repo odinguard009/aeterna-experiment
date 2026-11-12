@@ -235,6 +235,7 @@ function rebirthSideOf(id) {
   const face = (REB_CACHE[id] = Object.assign({}, r.card, { desc: o.text || '', implemented: false, partial: true, residual: (o.residual || []).slice(), side: true }));
   REB_BY_ID[face.id] = face; return face;
 }
+let DB_ART_ID = '';      // the deck card whose art picker is open (showCardDetail)
 async function showCardDetail(id, ctx, uid, back) {
   const card = CARDS[id]; if (!card) return;
   const sideCard = ctx !== 'hand' ? rebirthSideOf(id) : null, showB = !!(back && sideCard);      // no flip for a hand card: that menu is a recorded match action
@@ -253,7 +254,11 @@ async function showCardDetail(id, ctx, uid, back) {
   buttons.push({ label: 'Close', cls: 'cancel', value: null });
   /* v0.105.1 fix (regression R15): with inst (a hand card mid-match) this menu carries the played action, so it records again -
      v0.104's uiOnly tagging was for view-only dialogs and wrongly swallowed these action menus (the replay diverged at a hand tap) */
-  const v = await modal({ uiOnly: !inst, wide: true, title: '🎴 Card Detail', html: showB ? cardDetailHTML(sideCard, true) : cardDetailHTML(card), buttons });
+  /* owner 2026-11-12: the art used in the deck and in battle is picked here, for a card in the deck (the Library only previews it) */
+  const arts = !showB && ctx === 'deck' && PLAYER_DECK[id] ? artChoicesHTML(id, 'dbart', artPicked(id)) : '';
+  if (arts) DB_ART_ID = id;
+  const artSec = arts ? `<div class="card flat" style="padding:10px 14px;margin-top:10px"><span class="cp-h">Art in your deck and in battle</span><div class="cp-arts">${arts}</div><span class="mut" style="font-size:.72em">Tap an art to use it for this card in your decks and in battle. The Library keeps the normal picture.</span></div>` : '';
+  const v = await modal({ uiOnly: !inst, wide: true, title: '🎴 Card Detail', html: (showB ? cardDetailHTML(sideCard, true) : cardDetailHTML(card)) + artSec, buttons });
   if (v === 'flip' && sideCard) { showCardDetail(id, ctx, uid, !showB); return; }
   if (inst) { runHandAction(G.p.player, inst, v); return; }
   if (ctx === 'deck' && (v === 'add' || v === 'sub')) {

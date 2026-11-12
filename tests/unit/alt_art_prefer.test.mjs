@@ -74,11 +74,36 @@ test('AA05 owner report 2026-11-12 (glitch): with a variant picked, the original
     const w = document.querySelector('#view-card .cp-arts'), first = w.children[0], o = {};
     o.origShowsVariant = [...first.querySelectorAll('img')].some(i => i.getAttribute('src') === u);
     o.n0 = w.children.length; o.h0 = w.previousElementSibling.textContent;
-    cpArtGone(w.querySelector('button[data-a="artv"] img')); o.n1 = w.children.length; o.h1 = w.previousElementSibling.textContent;
+    cpArtGone(w.querySelector('button[data-a="cpview"] img')); o.n1 = w.children.length; o.h1 = w.previousElementSibling.textContent;
     delete ARTV[id]; return o;
   });
   assert.equal(r.origShowsVariant, false);
   assert.equal(r.h0, `Art · ${r.n0} available`);
   assert.equal(r.n1, r.n0 - 1); assert.equal(r.h1, r.n1 > 1 ? `Art · ${r.n1} available` : 'Art');
+  await ctx.close();
+});
+
+test('AA06 owner 2026-11-12: the Library shows the normal picture and only previews other arts; the art is picked for a card in the deck and shows in the deck and in battle', async () => {
+  const ctx = await (await getBrowser()).newContext({ viewport: { width: 1366, height: 768 } }), page = await ctx.newPage();
+  await page.route('https://static.wikia.nocookie.net/**', r => r.fulfill({ status: 200, contentType: 'image/gif', body: Buffer.from('R0lGODlhAQABAAAAACw=', 'base64') }));
+  await page.goto(GAME_URL); await page.waitForFunction(() => window.BS && typeof BS.artPick === 'function');
+  const r = await page.evaluate(async () => {
+    const id = '26RBS01-011', f = '26RBS01-011-SCR.png', u = BS.variantUrl(f), o = {}, tick = () => new Promise(res => setTimeout(res, 30)), q = async sel => { for (let i = 0; i < 60; i++) { const e = document.querySelector(sel); if (e) return e; await tick(); } return null; };
+    BS.setArtV(id, f);
+    o.lib = libCardHTML(id).includes(u); o.deckRow = cardFaceHTML(CARDS[id], false).includes(u); o.battle = imgSty(id).includes(u);
+    openCardPage(id); o.big = document.querySelector('#cp-page .cibig').innerHTML.includes(u); o.pickOnPage = !!document.querySelector('#cp-page [data-a="artv"], #cp-page [data-a="dbart"]');
+    document.querySelector('#cp-page [data-a="cpview"][data-v="v:' + f + '"]').click();
+    o.view = document.querySelector('#cp-page .cibig').innerHTML.includes(u); o.viewKeepsPick = BS.artVEff(id) === f;
+    BS.setArtOrig(id); PLAYER_DECK[id] = 0;
+    switchView('view-deckbuilder'); showCardDetail(id, 'deck'); await q('#action-modal.active');
+    o.noPickerOutsideDeck = !document.querySelector('#action-modal [data-a="dbart"]'); closeModal(null);
+    PLAYER_DECK[id] = 1; showCardDetail(id, 'deck');
+    (await q('#action-modal [data-a="dbart"][data-v="v:' + f + '"]')).click();
+    o.picked = BS.artVEff(id) === f; o.marked = !!(await q('#action-modal [data-a="dbart"][aria-pressed="true"][data-v="v:' + f + '"]'));
+    (await q('#action-modal [data-a="dbart"][data-v="r:' + id + '"]')).click();
+    o.back = BS.artVEff(id) === ''; closeModal(null); delete PLAYER_DECK[id]; delete ARTV[id];
+    return o;
+  });
+  assert.deepEqual(r, { lib: false, deckRow: true, battle: true, big: false, pickOnPage: false, view: true, viewKeepsPick: true, noPickerOutsideDeck: true, picked: true, marked: true, back: true });
   await ctx.close();
 });

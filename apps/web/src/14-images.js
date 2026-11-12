@@ -88,7 +88,7 @@ const ART_REV = 2;      // 2 = v0.205.3 (10thX files, Rebirth back faces)
 function cardImgSrc(id, own) {      // own: the card's own picture, without the picked alternative (card page thumbnails)
   const vf = !own && !IMG[id] && artVEff(id);      // Stage 3: a picked alternative picture (wiki gallery) shows everywhere unless the player has an own image for the card
   if (vf && !IMG_BAD.has(variantUrl(vf))) return variantUrl(vf);      // a variant that failed to load falls back to the card's own picture, not an empty face
-  const k = artOf(id);           // v0.132.0 U14g2: the picture picked for this card
+  const k = own ? id : artOf(id);           // v0.132.0 U14g2: the picture picked for this card (own: the card's normal picture, Library)
   if (IMG[k]) return IMG[k];
   const c = CARDS[k] || REB_BY_ID[k];      // a Rebirth back face is not a CARDS entry: its picture is <front id>B on the same mirror
   if (!c || !c.id) return '';
@@ -197,10 +197,10 @@ function libTool(a, v) {
   renderLibrary();
 }
 /* v0.229.0: "ALT" corner badge on a Library / Deck Builder tile whose card has alternative art (accent when the alt picture is the one showing) */
-function altBadgeHTML(id) { const n = artAltCount(id); if (!n) return ''; const on = !!(!IMG[id] && artVEff(id)); return `<span class="alt-badge${on ? ' on' : ''}" title="${n} alternative art${n > 1 ? 's' : ''}${on ? ' - showing' : ''}" aria-hidden="true">ALT${n > 1 ? ' ' + n : ''}</span>`; }
+function altBadgeHTML(id) { const n = artAltCount(id); if (!n) return ''; const on = !!(!IMG[id] && artVEff(id)); return `<span class="alt-badge${on ? ' on' : ''}" title="${n} alternative art${n > 1 ? 's' : ''}${on ? ' - used in your decks and in battle' : ''}" aria-hidden="true">ALT${n > 1 ? ' ' + n : ''}</span>`; }
 function libCardHTML(id) {
   const c = CARDS[id];
-  return `<div class="tile" data-a="libcard" data-v="${id}" title="${esc(c.name)} (${id})${fxMarked(c) ? ' - ' + FX_MARK_LBL : ''}: tap to open" tabindex="0">${cardFaceHTML(c, false)}${altBadgeHTML(id)}</div>`;
+  return `<div class="tile" data-a="libcard" data-v="${id}" title="${esc(c.name)} (${id})${fxMarked(c) ? ' - ' + FX_MARK_LBL : ''}: tap to open" tabindex="0">${cardFaceHTML(c, false, true)}${altBadgeHTML(id)}</div>`;      // owner 2026-11-12: the Library shows the normal picture
 }
 function libWindow(force) {
   const el = $('lib-grid'); if (!el) return;

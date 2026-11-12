@@ -32,15 +32,16 @@ test('AV02 pick, save, drop on reload, export and import of art choices; a repri
   await ctx.close();
 });
 
-test('AV03 the card page shows the variants next to the reprints and a picked one is marked', async () => {
+test('AV03 the card page shows the variants next to the reprints for viewing; the one viewed is marked, a deck pick is not (owner 2026-11-12)', async () => {
   const ctx = await (await getBrowser()).newContext({ viewport: { width: 1366, height: 768 } }), page = await ctx.newPage();
   await page.goto(GAME_URL); await page.waitForFunction(() => typeof openCardPage === 'function');
   const id = Object.keys(V)[0], f = V[id][0][0];
   const r = await page.evaluate(([id, f]) => {
-    openCardPage(id); const n = document.querySelectorAll('#cp-page [data-a="artv"]').length;
-    setArtV(id, f); renderCardPage(); const on = document.querySelector('#cp-page [data-a="artv"][aria-pressed="true"]');
-    return { n, on: !!on, own: !document.querySelector('#cp-page [data-a="art"][aria-pressed="true"]') };
+    openCardPage(id); const n = document.querySelectorAll('#cp-page [data-a="cpview"][data-v^="v:"]').length;
+    setArtV(id, f); renderCardPage(); const own = !!document.querySelector('#cp-page [data-a="cpview"][data-v="r:' + id + '"][aria-pressed="true"]');
+    document.querySelector('#cp-page [data-a="cpview"][data-v="v:' + f + '"]').click(); const on = document.querySelector('#cp-page [data-a="cpview"][data-v="v:' + f + '"][aria-pressed="true"]');
+    delete ARTV[id]; return { n, on: !!on, own };
   }, [id, f]);
-  assert.ok(r.n >= 1); assert.ok(r.on); assert.ok(r.own, 'the own-art button is not marked while a variant is');
+  assert.ok(r.n >= 1); assert.ok(r.on); assert.ok(r.own, 'the Library page marks the normal art even while a variant is the deck pick');
   await ctx.close();
 });

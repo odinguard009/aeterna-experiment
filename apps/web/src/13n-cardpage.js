@@ -88,22 +88,35 @@ function relatedCards(c, ok) {
   return out;
 }
 // v0.137.0 (mockup parity): the Library card opens as a page (card with tilt, name, tags, effect text, art picker, level table, Add to deck, Copy Link, related)
-let CP_ID = '', CP_SIDE = '';          // CP_SIDE = the Rebirth card whose Side B shows
+let CP_ID = '', CP_SIDE = '', CP_VIEW = '';          // CP_SIDE = the Rebirth card whose Side B shows; CP_VIEW = the art previewed on the page ('r:<id>' / 'v:<file>', '' = the card's own)
+/* owner 2026-11-12: the Library always shows a card's normal picture and only previews its other arts; the art used in the deck and in battle is
+   picked in the deck builder (Card Detail of a card in the deck). One row of choices for both: 'r:<id>' = an identical reprint, 'v:<file>' = a wiki gallery variant. */
+const artPicked = id => { const f = artVEff(id); return f ? 'v:' + f : 'r:' + artOf(id); };
+function artChoicesHTML(id, act, cur) {
+  const arts = [id].concat(sameArt(id)), vars = artVariants(id);
+  if (arts.length + vars.length < 2) return '';
+  const b = (v, face, lab, aria) => `<button class="cp-art${cur === v ? ' on' : ''}" data-a="${act}" data-v="${esc(v)}" aria-pressed="${cur === v}" aria-label="${aria}"><span class="cp-art-f">${face}</span>${lab}</button>`;
+  return arts.map(x => b('r:' + x, cardFaceHTML(CARDS[x], false, true), `<span translate="no">${esc(x)}</span>`, `Art of ${esc(x)}`)).join('')
+    + vars.map(([f, l]) => b('v:' + f, `<img class="cface" loading="lazy" alt="" src="${esc(variantUrl(f))}" onerror="cpArtGone(this)">`, `<span>${esc(l || 'Alternative art')}</span>`, `Alternative art ${esc(l || f)}`)).join('');
+}
+/** apply a choice of artChoicesHTML as the card's deck / battle art */
+function artPick(id, v) { if (v.startsWith('v:')) setArtV(id, v.slice(2)); else if (v.slice(2) === id) setArtOrig(id); else setArt(id, v.slice(2)); }
 const cpIds = id => { const l = typeof LIBV !== 'undefined' && LIBV.list.includes(id) ? LIBV.list : Object.keys(CARDS).filter(x => !CARDS[x].token && !x.startsWith('TRAIN-')).sort(DB_COLL.compare); return l; };
-function openCardPage(id) { if (!CARDS[id]) return; if (CP_ID !== id) CP_SIDE = ''; CP_ID = id; if (!$('view-card').classList.contains('active')) switchView('view-card'); else renderCardPage(); }
+function openCardPage(id) { if (!CARDS[id]) return; if (CP_ID !== id) CP_SIDE = '', CP_VIEW = ''; CP_ID = id; if (!$('view-card').classList.contains('active')) switchView('view-card'); else renderCardPage(); }
 function renderCardPage() {
   const el = $('cp-page'), front = CARDS[CP_ID]; if (!el || !front) return;
   const sideCard = rebirthSideOf(CP_ID), showB = !!sideCard && CP_SIDE === CP_ID, c = showB ? sideCard : front;      // Rebirth: the Side B button swaps the face, name, text and levels
-  const ids = cpIds(CP_ID), at = Math.max(0, ids.indexOf(CP_ID)), art = showB ? sideCard : CARDS[artOf(CP_ID)];
+  const ids = cpIds(CP_ID), at = Math.max(0, ids.indexOf(CP_ID)), art = showB ? sideCard : CARDS[CP_ID];
   const lv = c.type !== 'Magic' && c.levels && c.levels.some(L => L.bp != null) ? c.levels : null;
   const std = !legalityOf(CP_ID, 'standard'), ete = !legalityOf(CP_ID, 'eternal');
   const tags = `<span class="tag${std ? '' : ' cpu'}">${std ? 'Standard Legal' : 'Not Standard Legal'}</span><span class="tag${ete ? ' dim' : ' cpu'}">${ete ? 'Eternal Legal' : 'Not Eternal Legal'}</span><span class="tag dim">Cost ${c.cost}</span>${c.implemented ? '<span class="tag dim">Effects Complete</span>' : '<span class="tag yes">! Partly Implemented</span>'}`;
   const sl = SLOTS[ACTIVE_SLOT], used = usedInDecks(CP_ID), can = dbCanAdd(CP_ID);
-  const rel = showB ? [] : sameName(CP_ID), cur = artOf(CP_ID) === CP_ID ? '' : ART_ALT[CP_ID], arts = showB ? [] : [CP_ID].concat(sameArt(CP_ID)), fl = showB ? '' : lore()[CP_ID];
-  const vars = showB ? [] : artVariants(CP_ID), vcur = showB ? '' : artVEff(CP_ID);
+  const rel = showB ? [] : sameName(CP_ID), arts = showB ? [] : [CP_ID].concat(sameArt(CP_ID)), fl = showB ? '' : lore()[CP_ID];
+  const vars = showB ? [] : artVariants(CP_ID);
   const li = showB ? { illustrator: '', family: '' } : loreInfo(CP_ID);
   const flv = `<div class="cp-lore">${fl ? `<blockquote class="flv">“${esc(fl).replace(/\n/g, '<br>')}”<cite>Flavor Text · ${esc(c.name)}</cite></blockquote>` : '<span class="sub">No flavor text on this card.</span>'}<span class="mut cp-lore-meta" style="font-size:.8em">${li.illustrator ? 'Illustrator · ' + esc(li.illustrator) : ''}${li.illustrator && li.family ? ' · ' : ''}${li.family ? 'Family · ' + esc(li.family) : ''}</span></div>`;
-  const artBlock = `<div class="card flat" style="padding:10px 14px"><span class="cp-h">${arts.length + vars.length > 1 ? `Art · ${arts.length + vars.length} available` : 'Art'}</span><div class="cp-arts">${arts.map(x => { const on = x === CP_ID ? !cur && !vcur : cur === x; return `<button class="cp-art${on ? ' on' : ''}" data-a="art" data-v="${esc(x)}" aria-pressed="${on}" aria-label="Use the art of ${esc(x)}"><span class="cp-art-f">${cardFaceHTML(CARDS[x], false, true)}</span><span translate="no">${esc(x)}</span></button>`; }).join('')}${vars.map(([f, l]) => `<button class="cp-art${vcur === f ? ' on' : ''}" data-a="artv" data-v="${esc(f)}" aria-pressed="${vcur === f}" aria-label="Use the alternative art ${esc(l || f)}"><span class="cp-art-f"><img class="cface" loading="lazy" alt="" src="${esc(variantUrl(f))}" onerror="cpArtGone(this)"></span><span>${esc(l || 'Alternative art')}</span></button>`).join('')}</div><span class="mut" style="font-size:.72em">${arts.length > 1 || vars.length ? 'The picture you pick shows for this card everywhere in this browser (needs card images on this device).' : 'No identical reprint of this card.'}</span></div>`;
+  const artN = arts.length + vars.length, artRow = showB ? '' : artChoicesHTML(CP_ID, 'cpview', CP_VIEW || 'r:' + CP_ID);
+  const artBlock = `<div class="card flat" style="padding:10px 14px"><span class="cp-h">${artN > 1 ? `Art · ${artN} available` : 'Art'}</span><div class="cp-arts">${artRow}</div><span class="mut" style="font-size:.72em">${artN > 1 ? 'Tap an art to view it. The Library keeps the normal picture; pick the art used in your deck and in battle in the Deck Builder (tap the card in your deck).' : 'No alternative art for this card.'}</span></div>`;
   const fams = c.families || [], same = x => !CARDS[x].token && !x.startsWith('TRAIN-') && x !== CP_ID && CARDS[x].name !== c.name;
   const othBlock = rel.filter(x => !arts.includes(x)).length ? `<div class="card flat" style="padding:10px 14px"><span class="cp-h">Other printings · different cards with the same name</span><div class="cp-row">${rel.filter(x => !arts.includes(x)).map(x => `<button class="cp-chip" data-a="cp-open" data-v="${esc(x)}" translate="no">${esc(x)}</button>`).join('')}</div></div>` : '';
   const relCards = relatedCards(c, same);
@@ -111,7 +124,7 @@ function renderCardPage() {
   const usedBlock = `<div class="sec">Used in your decks</div>${used.length ? `<div class="cp-row">${used.map(([n, k]) => `<span class="cp-chip">${esc(n)} ×${k}</span>`).join('')}</div>` : '<span class="sub">Not in any deck yet.</span>'}`;
   const rows = lv ? lv.map((L, i) => `<tr><td><b>LV${i + 1}</b></td><td>${c.countLv ? 'Count ' : ''}${L.cores} ${L.cores === 1 ? 'Core' : 'Cores'}</td><td>${L.bp == null ? '-' : L.bp}</td></tr>`).join('') : '';
   el.innerHTML = `<div class="row" style="gap:10px;flex-wrap:wrap"><button class="btn sm" data-a="go-lib">‹ Library</button><span class="grow"></span><button class="ibtn sq" data-a="cp-nav" data-v="-1" aria-label="Previous card">‹</button><span class="mut" style="font-size:.8em">${at + 1} / ${ids.length}</span><button class="ibtn sq" data-a="cp-nav" data-v="1" aria-label="Next card">›</button></div>
-  <div class="ciw" style="display:grid;grid-template-columns:330px 1fr;gap:30px;align-items:start"><div class="tilt" id="cp-tilt"><div class="cibig" style="width:300px;margin:0 auto">${cardFaceHTML(art, true)}</div><span class="mut hidem" style="display:block;text-align:center;font-size:.74em;margin-top:10px">Move the pointer over the card - it tilts and shines.</span></div>
+  <div class="ciw" style="display:grid;grid-template-columns:330px 1fr;gap:30px;align-items:start"><div class="tilt" id="cp-tilt"><div class="cibig" style="width:300px;margin:0 auto">${!showB && CP_VIEW.startsWith('v:') ? `<img class="cface" alt="${esc(c.name)}" src="${esc(variantUrl(CP_VIEW.slice(2)))}" onerror="this.style.visibility='hidden'">` : cardFaceHTML(!showB && CP_VIEW ? CARDS[CP_VIEW.slice(2)] || art : art, true, true)}</div><span class="mut hidem" style="display:block;text-align:center;font-size:.74em;margin-top:10px">Move the pointer over the card - it tilts and shines.</span></div>
   <div class="col" style="gap:12px;min-width:0"><div><span class="eyebrow">${esc(c.token ? 'Token Spirit' : c.type)} · ${esc(cap(c.symbol))}${sideCard ? ' · Rebirth ' + (showB ? 'Side B' : 'Side A') : ''}</span><h2 class="hd" style="font-size:1.9em">${esc(c.name)}</h2><span class="mut">${esc(c.id)}${(c.families || []).length ? ' · ' + esc(c.families.join(', ')) : ''}</span></div>
    <div class="row" style="gap:6px;flex-wrap:wrap">${tags}${sideCard ? `<button class="btn sm pri" data-a="cp-flip">↻ ${showB ? 'Side A' : 'Side B'}</button>` : ''}</div>
    ${familyRowHTML(c)}

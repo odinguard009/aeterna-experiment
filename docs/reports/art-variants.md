@@ -2,5 +2,7 @@
 
 Source: gallery sections of the Fandom wiki card pages (https://battle-spirits.fandom.com/wiki/<card name>, cached by tools/fetch_flavor.py; picture = Special:FilePath/<file>).
 
-- library cards: 15548; cards with at least one alternative picture: 5494; picture links: 9027
+- library cards: 15548; cards with at least one alternative picture: 5493; picture links: 9025
 - gallery files seen: 9725; matched to a card id: 9027 link(s); left out because several cards share the name and the file names no set: 745
+
+- 2026-11-12 link check of every picture on the static CDN: 9020 of 9027 loaded; 4 names fixed (a '[[File:' wrapper, %-escapes, an ideographic space), 2 files missing on the wiki dropped (BSC40-015-PB38.png, SD55-011b-C47.png), 1 answered 503 once and loads on retry.
