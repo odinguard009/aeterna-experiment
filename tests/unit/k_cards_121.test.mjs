@@ -582,3 +582,24 @@ test('K-1745 BS60-092: the set Burst is unaffected while The PartnerMachine Star
   const j = JSON.stringify(r);
   assert.equal(r.partial, false, j); assert.equal(r.off, false, j); assert.equal(r.on, true, j);
 });
+
+test('K-1746 COUNTER_UP zone mirage + milledMatch (BS60-075): the set Mirage sends an opposing core to the Reserve when a Purple effect raises the counter (not a non-Purple one); LV1 Flash destroys a one-core Spirit only when the discarded card is Purple-only', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const sp = id => BS.CARDS[id].type === 'Spirit' && (BS.CARDS[id].levels || []).length && !(BS.CARDS[id].effects || []).length && !BS.CARDS[id].token;
+    const mono = (id, col) => sp(id) && BS.CARDS[id].symbol === col && (BS.CARDS[id].colors || [col]).length === 1;
+    const pur = Object.keys(BS.CARDS).find(id => mono(id, 'purple'));
+    const red = Object.keys(BS.CARDS).find(id => mono(id, 'red'));
+    const up = async by => { ${setup} const m = BS.mkInst('BS60-075'); m.mirage = true; P.mirage = m; const t = BS.mkInst(red); t.cores = 3; O.spirits = [t]; O.reserve.n = 0;
+      await BS.fireFx(P, 'COUNTER_UP', null, { by: BS.mkInst(by) }); return [t.cores, O.reserve.n]; };
+    const fl = async top => { ${setup} G.step = 5; const n = BS.mkInst('BS60-075'); n.cores = 0; P.nexus = [n]; P.deck = [BS.mkInst(top), BS.mkInst(top)]; const t = BS.mkInst(red); t.cores = 1; O.spirits = [t];
+      const L = BS.activatable(P, n, 'FLASH'); if (!L.length) return 'none'; await BS.activateFx(P, n, L[0].idx); return [P.deck.length, O.spirits.includes(t)]; };
+    return { purple: await up(pur), red: await up(red), fp: await fl(pur), fr: await fl(red), partial: BS.CARDS['BS60-075'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.equal(r.partial, false, j);
+  assert.deepEqual(r.purple, [2, 1], j);
+  assert.deepEqual(r.red, [3, 0], j);
+  assert.deepEqual(r.fp, [1, false], j);
+  assert.deepEqual(r.fr, [1, true], j);
+});
