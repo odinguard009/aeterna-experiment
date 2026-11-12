@@ -293,3 +293,23 @@ test('K-1730 LIFE_SYMBOL_SHIELD printed (BS60-097): attacks and effects of oppos
   assert.deepEqual([r.c3.gone, r.c3.sh, r.c2.gone, r.c2.sh], [true, true, true, false], j);
   assert.deepEqual(r.cost, [4, 5], j);
 });
+
+test('K-1731 BS68-001 fix: Flash summon from the Hand for one cost with Bladra (once per turn, attack step only); When Attacks pays the cost of the Cost 3 Scarlet Flame Spirit', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const sf = Object.keys(BS.CARDS).find(k => k.startsWith('BS') && BS.CARDS[k].type === 'Spirit' && !BS.CARDS[k].token && BS.CARDS[k].cost === 3 && !(BS.CARDS[k].effects || []).length && (BS.CARDS[k].families || []).includes('Scarlet Flame'));
+    const hs = (bladra, step, used) => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = O.key; G.step = step;
+      const g = BS.mkInst('BS68-001'); P.hand = [g]; P.spirits = []; if (bladra) { const b = BS.mkInst('BS63-CP01'); b.cores = 1; P.spirits = [b]; }
+      P.reserve.n = 1 + BS.minCores(BS.CARDS['BS68-001']); if (used) P.hsOnce = { [BS.CARDS['BS68-001'].name]: G.turnNo }; return BS.highSpeedOK(P, g); };
+    const atk = async bladra => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key; G.step = 5;
+      const g = BS.mkInst('BS68-001'); g.cores = 3; P.spirits = [g]; if (bladra) { const b = BS.mkInst('BS63-CP01'); b.cores = 1; P.spirits.push(b); }
+      const h = BS.mkInst(sf); P.hand = [h]; P.count = 0; P.reserve.n = 9; P.reserve.soul = false; const cost = BS.effCost(P, BS.CARDS[sf]); G.attacker = g;
+      await BS.fireFx(P, 'ATTACKS', g, { attacker: g, subject: g }); return { on: P.spirits.includes(h), paid: 9 - P.reserve.n - h.cores, cost, count: P.count }; };
+    return { sf, hs: [hs(true, 5, false), hs(false, 5, false), hs(true, 3, false), hs(true, 5, true)], a: await atk(true), n: await atk(false), partial: BS.CARDS['BS68-001'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.ok(r.sf, j); assert.equal(r.partial, false, j);
+  assert.deepEqual(r.hs, [true, false, false, false], j);
+  assert.equal(r.a.on, true, j); assert.equal(r.a.paid, r.a.cost, j); assert.equal(r.a.count, 1, j);
+  assert.equal(r.n.on, false, j); assert.equal(r.n.count, 1, j);
+});

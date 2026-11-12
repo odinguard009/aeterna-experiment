@@ -92,6 +92,8 @@
       "do": "SUMMON_HAND",
       "from": "hand",
       "costLe": 3,
+      "pay": true,
+      "may": true,
       "match": {
        "type": "Spirit",
        "family": [
@@ -99,12 +101,19 @@
        ]
       },
       "if": {
-       "controlName": "Wanderer Dan's Bladra"
+       "hasNameAny": "Wanderer Dan's Bladra"
       }
      }
     ]
    }
-  ]
+  ],
+  "highSpeed": true,
+  "highSpeedCost": 1,
+  "highSpeedOnce": true,
+  "highSpeedIf": {
+   "attackStep": true,
+   "hasNameAny": "Wanderer Dan's Bladra"
+  }
  },
  {
   "id": "BS68-002",
