@@ -51526,20 +51526,6 @@
   "M_REPLACEMENT",
   "T_SUMMONED"
  ],
- "BS60-031": [
-  "A_COUNTER",
-  "A_EXHAUST",
-  "A_REFRESH",
-  "A_VOID",
-  "C_COUNTER",
-  "C_LEVEL",
-  "K_ADVENT",
-  "M_BY_DOING",
-  "M_OPTIONAL",
-  "M_THEN",
-  "T_ADVENT",
-  "T_ATTACKS"
- ],
  "BS60-032": [
   "A_SUMMON_FREE",
   "A_VOID",
@@ -51719,11 +51705,6 @@
   "M_THEN",
   "T_ATTACKS",
   "T_SUMMONED"
- ],
- "BS60-067": [
-  "A_DISCARD_OPP",
-  "A_EXHAUST",
-  "C_LEVEL"
  ],
  "BS60-069": [
   "A_CORE_TO_SELF",

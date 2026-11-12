@@ -36,6 +36,7 @@
   "BS60-023",
   "BS60-027",
   "BS60-029",
+  "BS60-031",
   "BS60-035",
   "BS60-036",
   "BS60-037",
@@ -48,6 +49,7 @@
   "BS60-062",
   "BS60-064",
   "BS60-066",
+  "BS60-067",
   "BS60-068",
   "BS60-074",
   "BS60-080",
@@ -432,6 +434,7 @@
   "SD11-008": "step-timed static or trigger rule, one of a kind (not read for a generic mechanic yet)",
   "SD44-RV001": "step-timed static or trigger rule, one of a kind (not read for a generic mechanic yet)",
   "SD66-RV002": "short triggered effect, one of a kind (see card text)",
-  "SJ12-05": "step-timed static or trigger rule, one of a kind (not read for a generic mechanic yet)"
+  "SJ12-05": "step-timed static or trigger rule, one of a kind (not read for a generic mechanic yet)",
+  "BS60-056": "Attack Step effect waits for Strelitzia (BS59-TX01) to be reborn; its back face BS59-TX01B is not in data/cards/rebirth-b.json, so the Rebirth cannot run yet"
  }
 }

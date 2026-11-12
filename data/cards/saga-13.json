@@ -1980,17 +1980,108 @@
   "mechanics": [
    "Contract Advent"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Thunder Contract & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Advents/Attacks) Your counter +1, and heavy exhaust an opposing Spirit/Nexus. Then, if you have six counters or more, you can return an opposing exhausted Spirit/Nexus to the deckbottom.",
-   "During OC & During Advent [LV1][LV2] (When Attacks/Blocks) Once per turn, at the end of battle, this Spirit refreshes, and put two cores from the Void to any of your Spirits."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1,
+      "nexus": true
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "any",
+      "to": "deckBottom",
+      "exhaustedOnly": true,
+      "may": true,
+      "if": {
+       "counterGe": 6
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1,
+      "nexus": true
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "any",
+      "to": "deckBottom",
+      "exhaustedOnly": true,
+      "may": true,
+      "if": {
+       "counterGe": 6
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "oc": true,
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "if": {
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "REFRESH"
+       },
+       {
+        "do": "VOID_TO_CARD",
+        "n": 2,
+        "to": "anySpirit"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "contractAdvent": {
+   "family": [
+    "Thunder Contract"
+   ],
+   "counterGe": 3,
+   "turn": "EITHER"
+  },
+  "overCount": {
+   "count": 4
+  }
  },
  {
   "id": "BS60-032",
@@ -4408,13 +4499,18 @@
       }
      }
     ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_MILL_OPP",
+    "lv": [
+     2,
+     3
+    ]
    }
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV2][LV3] Once per turn, when this Spirit would leave the Field due to opposing effects, by discarding a card from the opposing decktop, it remains on the Field, exhausted."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "9"
   ],

@@ -1,6 +1,6 @@
 {
  "stats": {
-  "cards": 6004,
+  "cards": 6001,
   "per_saga": {
    "1": 452,
    "2": 246,
@@ -14,7 +14,7 @@
    "10": 473,
    "11": 272,
    "12": 303,
-   "13": 355,
+   "13": 352,
    "14": 418,
    "15": 319,
    "16": 252,
@@ -22,17 +22,17 @@
   },
   "tokens": 3,
   "missing_page": 3,
-  "skipped_curated": 2702,
+  "skipped_curated": 2705,
   "nexus_levels_added": 638,
   "nexus_levels_missing": 37,
   "merged": 101,
-  "image_problems": 382,
+  "image_problems": 381,
   "brave_unparsed": 168,
   "ut_lines_added": 106,
   "odd_reduction": 742,
   "brave_no_data": 2,
   "ut_lines_missing": 1,
-  "without_image": 380
+  "without_image": 379
  },
  "tokens": [
   "BS73-T001",
@@ -1748,6 +1748,7 @@
   "BS60-027",
   "BS60-028",
   "BS60-029",
+  "BS60-031",
   "BS60-035",
   "BS60-036",
   "BS60-037",
@@ -1757,11 +1758,13 @@
   "BS60-050",
   "BS60-052",
   "BS60-055",
+  "BS60-056",
   "BS60-057",
   "BS60-061",
   "BS60-062",
   "BS60-064",
   "BS60-066",
+  "BS60-067",
   "BS60-068",
   "BS60-074",
   "BS60-080",
@@ -5265,11 +5268,6 @@
    "id": "BS59-X09",
    "name": "Grandwalker Chronos",
    "problem": "no image (near: BS59 X09.png)"
-  },
-  {
-   "id": "BS60-031",
-   "name": "The Dynastes Duke",
-   "problem": "no image (near: BS60 Fix (6).png)"
   },
   {
    "id": "BS61-X09",

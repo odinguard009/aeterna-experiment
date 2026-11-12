@@ -486,3 +486,39 @@ test('K-1739 SOUL_TRASH_TO self (BS60-064): with The PartnerShark Shack undernea
   assert.deepEqual(r.c, [false, true, false], j);
   assert.deepEqual(r.oc, [true, false], j);
 });
+
+test('K-1740 BS60-031: When Advents/Attacks counter +1 and heavy exhaust, then with six counters return the exhausted Spirit to the deckbottom; OC + advent: at the end of the battle it refreshes and gets 2 cores', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const van = Object.keys(BS.CARDS).filter(id => id.startsWith('BS') && BS.CARDS[id].type === 'Spirit' && !BS.CARDS[id].token && (BS.CARDS[id].levels || []).length && !(BS.CARDS[id].effects || []).length && BS.CARDS[id].cost <= 3);
+    const adv = async count => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key; G.step = 5;
+      const A = BS.mkInst(van[0]), B = BS.mkInst(van[1]); A.cores = B.cores = 1; O.spirits = [A, B]; O.nexus = []; const g = BS.mkInst('BS60-031'); g.cores = 1; P.spirits = [g]; P.count = count;
+      await BS.fireFx(P, 'ADVENT', g, { subject: g }); return { count: P.count, left: O.spirits.length, heavy: O.spirits.filter(s => s.heavy).length }; };
+    const bat = async under => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key; G.step = 5;
+      const g = BS.mkInst('BS60-031'); g.cores = 1; g.under = under ? [BS.mkInst(van[0])] : []; P.spirits = [g]; P.count = 4; O.spirits = []; O.nexus = []; O.hand = []; O.life = 5;
+      await BS.doBattle(P.key, g); return { ex: g.exhausted, cores: g.cores }; };
+    return { a6: await adv(5), a4: await adv(4), b1: await bat(true), b0: await bat(false), partial: BS.CARDS['BS60-031'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.equal(r.partial, false, j);
+  assert.deepEqual(r.a6, { count: 6, left: 1, heavy: 0 }, j);
+  assert.deepEqual(r.a4, { count: 5, left: 2, heavy: 1 }, j);
+  assert.deepEqual(r.b1, { ex: false, cores: 3 }, j);
+  assert.deepEqual(r.b0, { ex: true, cores: 1 }, j);
+});
+
+test('K-1741 REMAIN_MILL_OPP (BS60-067 LV2): an opposing destroy effect discards the opposing decktop and the Spirit remains, exhausted, once per turn; at LV1 it is destroyed', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const van = Object.keys(BS.CARDS).filter(id => id.startsWith('BS') && BS.CARDS[id].type === 'Spirit' && !BS.CARDS[id].token && (BS.CARDS[id].levels || []).length && !(BS.CARDS[id].effects || []).length);
+    const run = async cores => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = O.key; G.step = 4;
+      const g = BS.mkInst('BS60-067'); g.cores = cores; P.spirits = [g]; O.deck = van.slice(0, 5).map(id => BS.mkInst(id)); O.trash = []; const src = BS.mkInst(van[0]); src.cores = 1; O.spirits = [src];
+      const kill = async () => { await BS.runActions({ p: O, opp: P, src, ctx: {} }, { actions: [{ do: 'DESTROY', bpLe: 99999 }] }); return P.spirits.includes(g); };
+      const k1 = await kill(); const ex = g.exhausted, deck = O.deck.length, tr = O.trash.length; const k2 = await kill(); return [k1, ex, deck, tr, k2]; };
+    return { lv2: await run(2), lv1: await run(1), partial: BS.CARDS['BS60-067'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.equal(r.partial, false, j);
+  assert.deepEqual(r.lv2, [true, true, 4, 1, false], j);
+  assert.deepEqual(r.lv1.slice(0, 1).concat(r.lv1.slice(2, 4)), [false, 5, 0], j);
+});

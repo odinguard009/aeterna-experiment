@@ -80,7 +80,7 @@ cardTeams, allHaveShapeOK, allHaveOK, winRiderRun, fxOppMark, blockTaxOK, payAtk
 ## packages/engine/src/02r-effects-actions-deck.js (147 lines, ~5.3k tokens)
 
 
-## packages/engine/src/02s-effects-actions-soul.js (247 lines, ~6.7k tokens)
+## packages/engine/src/02s-effects-actions-soul.js (249 lines, ~6.9k tokens)
 leaveHook
 
 ## packages/engine/src/02t-effects-actions-opp.js (333 lines, ~8.9k tokens)
