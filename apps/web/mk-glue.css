@@ -805,3 +805,6 @@ html.layout-mobile #view-playmat .st-marks{right:auto;left:-5px;align-items:flex
 .mk .tile{position:relative}
 .mk .tile .alt-badge{position:absolute;left:4px;bottom:4px;z-index:2;padding:1px 5px;border-radius:6px;background:#000b;color:#e8e8f0;font:700 10px/1.4 sans-serif;letter-spacing:.04em;pointer-events:none;box-shadow:0 0 0 1px #fff3}
 .mk .tile .alt-badge.on{background:var(--acc,#7c5cff);color:#fff}
+/* owner 2026-11-12 Learn card types: a Brave combined on a Spirit (a gold rim) and a Contract card in Soul State (dimmed, violet rim) */
+.ls-card.ls-braved{box-shadow:0 0 0 2px #e8b931,0 0 10px #e8b93188}
+.ls-card.ls-soulstate{filter:grayscale(.6) brightness(.8);box-shadow:0 0 0 2px #a970ff,0 0 10px #a970ff88}

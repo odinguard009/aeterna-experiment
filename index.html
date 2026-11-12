@@ -2904,6 +2904,8 @@ html.layout-mobile #view-playmat .st-marks{right:auto;left:-5px;align-items:flex
 .mk .tile{position:relative}
 .mk .tile .alt-badge{position:absolute;left:4px;bottom:4px;z-index:2;padding:1px 5px;border-radius:6px;background:#000b;color:#e8e8f0;font:700 10px/1.4 sans-serif;letter-spacing:.04em;pointer-events:none;box-shadow:0 0 0 1px #fff3}
 .mk .tile .alt-badge.on{background:var(--acc,#7c5cff);color:#fff}
+.ls-card.ls-braved{box-shadow:0 0 0 2px #e8b931,0 0 10px #e8b93188}
+.ls-card.ls-soulstate{filter:grayscale(.6) brightness(.8);box-shadow:0 0 0 2px #a970ff,0 0 10px #a970ff88}
 </style>
 </head>
 <body>
@@ -3011,7 +3013,7 @@ html.layout-mobile #view-playmat .st-marks{right:auto;left:-5px;align-items:flex
 </div>
 <div id="view-howto" class="app-view">
   <div class="pg scroll">
-    <div class="card hdcard" style="background:linear-gradient(90deg,var(--you-soft),transparent)"><div class="grow"><span class="eyebrow">New and not sure how to play?</span><h2 class="hd">Learn the game in 16 short chapters</h2><span class="sub">From the opening coin toss to your first win. About 25 minutes.</span><div class="row" id="learn-bars" style="gap:3px;margin-top:8px"></div></div><button class="btn yes lg" id="learn-cont" data-a="learn-open" data-v="0">&#9654; Continue &middot; chapter 1</button></div>
+    <div class="card hdcard" style="background:linear-gradient(90deg,var(--you-soft),transparent)"><div class="grow"><span class="eyebrow">New and not sure how to play?</span><h2 class="hd">Learn the game in 24 short chapters</h2><span class="sub">From the opening coin toss to your first win. About 35 minutes.</span><div class="row" id="learn-bars" style="gap:3px;margin-top:8px"></div></div><button class="btn yes lg" id="learn-cont" data-a="learn-open" data-v="0">&#9654; Continue &middot; chapter 1</button></div>
     <div class="dgrid" id="learn-tiles" style="grid-template-columns:repeat(4,1fr)"></div>
     <div class="sec">Guided first match</div>
     <div class="card flat" style="padding:10px 14px"><span class="sub">A short real match against the Easy CPU with a coach that tells you the next move: summon, end turn, level up, attack. About three minutes.</span><div class="row" style="margin-top:8px"><button class="btn yes lg" data-a="tut-start">&#9654; Start guided match</button></div></div>
@@ -16844,7 +16846,7 @@ function renderProfilePage() {
   <div class="card" style="padding:12px 16px"><div class="sec" style="margin:0 0 6px">Recent matches</div>${rows ? `<table class="tb"><tr><th>Result</th><th>Deck</th><th>Opponent</th><th>Turns</th><th></th></tr>${rows}</table>` : '<span class="mut">No finished matches yet.</span>'}</div>`;
 }
 /* ---------------------------------------------------------------------
-   LEARN (v0.137.0, mockup parity): 16 short chapters with saved progress, a Continue button and a searchable glossary.
+   LEARN (v0.137.0, mockup parity): short chapters (24 since 2026-11-12) with saved progress, a Continue button and a searchable glossary.
    Text only: the mockup's practice boards are not built (reported to the owner). Display only: no rules here.
    --------------------------------------------------------------------- */
 const LEARN_KEY = 'aeterna.learn.v1';
@@ -16858,7 +16860,7 @@ const LEARN_CHAPS = [
   ['Level up', 'A Spirit\'s level depends on the cores on it. More cores means a higher level and more BP. Move cores between your Spirits in the Main Step.'],
   ['Attacking', 'In the Attack Step choose a ready Spirit to attack. It becomes exhausted. An unblocked attack removes Life equal to its symbols.'],
   ['Blocking', 'The defender may block with one ready Spirit. The higher BP wins; on a tie both are destroyed.'],
-  ['Life and Burst', 'Each Life point is a core in your Life. When your Life is hit a Burst card you set face down can flip by itself if its condition is met.'],
+  ['Life and Burst', 'Each Life point is a core in your Life; an unblocked attack moves Life cores to your Reserve. In your Main Step you may set one card with a Burst effect face down in the Burst Area, once per turn and for free (a new one sends the old one to the Trash). Every Burst names its own condition, for example [Burst: After your Life is reduced], [After your Spirit is destroyed by the opponent], [After an opposing Spirit attacks] or [After an opposing Spirit\'s (When Summoned) effect]. When that condition is met you may flip it and use the Burst effect without paying a cost. A Magic Burst may then pay its cost to use its Main or Flash effect too; then it goes to the Trash.'],
   ['Flash Timing', 'Magic and effects with Flash can be used in the two Flash windows of a battle, the defender first. The game asks you when one is possible.'],
   ['Magic', 'Magic cards are cast in the Main Step (or in a Flash window if they have Flash), do their effect and go to the Trash.'],
   ['Nexus', 'A Nexus is a permanent you deploy in the Main Step. It supports your Spirits as long as it stays on the Field.'],
@@ -16866,14 +16868,23 @@ const LEARN_CHAPS = [
   ['Key Card', 'In the Deck Builder mark one card (any type) as your Key Card. While no copy of it is in your Hand or Field, it is a little more likely to be drawn (an Aeterna house rule).'],
   ['Deck rules', 'A deck has 40 cards, at most 3 copies of a card, and a Key Card if you like. The Deck Builder checks your deck and shows what is missing.'],
   ['First match', 'Open Play, pick a deck, an opponent and the rules, then press Start. Tap a card to open its actions; long-press a card to read it. Space or Enter = Next step, Esc = close.'],
+  /* owner 2026-11-12: card type chapters (EN Eternal manual VER.17.0: card types, Ultimate, Brave, Grandwalker / Grandstone Nexus, Contract card, Rebirth, Mirage, Advent, Manifest) */
+  ['Card types', 'Every card is a Spirit, an Ultimate, a Brave, a Nexus or a Magic. Spirits and Ultimates are summoned to fight; a Brave fights as a Spirit or combines with one; a Nexus stays on your Field and supports you; a Magic is used from your Hand once and goes to the Trash. Some families and keywords add their own rules: the next chapters show Ultimate, Brave, Grandwalker Nexus, Contract, Rebirth, Mirage and Advent.'],
+  ['Ultimate', 'An Ultimate is summoned like a Spirit, but only while its Summoning Condition is met (for example 1 or more of your red Spirits), and it needs the cores of its lowest level, Lv3. Its Ultimate symbol reduces only Ultimate reduction symbols, never a colour. Many Ultimates have U-Trigger: reveal the top card of the opposing Deck; a lower cost than the Ultimate is a hit.'],
+  ['Brave', 'A Brave can be summoned as a Spirit, or combined with a Spirit that meets its Brave condition. The combined Spirit gains the Brave\'s BP, symbol and effects, and the cores of the Brave move onto it. In your Main Step you may separate them again. An Imagine Brave combines with two Spirits; a Saga Brave can also combine with a Grandwalker Nexus.'],
+  ['Grandwalker Nexus', 'A Nexus of the Grandwalker family (or Grandstone) is deployed with no cores. Cores reach it only through its own effects, such as Oracle, which brings cores from the Void; you cannot move cores onto or off it, and they never pay a cost. Divine Art effects send its cores to the Void. Only effects that target a Grandwalker Nexus affect it. Its God symbol reduces only God reduction symbols.'],
+  ['Contract cards', 'A deck may hold one kind of Contract card, up to 3 copies. At the start you may take one into your opening Hand: you draw 3 cards instead of 4, then add it. When it would leave the Field because of the opponent, you may keep it on the Field in Soul State instead. A Contract Grandwalker Nexus reaches Lv2 by your Count, and its coloured God symbol also reduces that colour.'],
+  ['Rebirth', 'A Rebirth card has a picture and text on both sides. It is summoned on Side A; its Rebirth effect flips it to Side B on the Field, with no cost and without placing cores. Anywhere but the Field it counts as Side A. If Side B is a Spirit with fewer cores than its Lv1 needs, it is depleted.'],
+  ['Mirage', 'A card with Mirage is set face up in your Burst Area in your Main Step, once per turn, by paying its Mirage cost (reductions apply). While it is set its Mirage effect works. Only one Mirage can be set; a new one replaces it.'],
+  ['Advent and Manifest', 'Advent puts a Spirit or Ultimate from your Hand on top of a Spirit that meets its Advent condition, without paying its cost; you move your Soul Core where the card says. Advent is not a summon. Manifest summons a card from your Hand at its timing by sending your Soul Core to the Trash and paying 1 of the cost with a core of a Grandwalker Nexus.'],
 ];
-function learnDone() { try { const a = JSON.parse(localStorage.getItem(LEARN_KEY)); return Array.isArray(a) ? a.filter(n => Number.isInteger(n) && n >= 0 && n < 16) : []; } catch (e) { return []; } }
+function learnDone() { try { const a = JSON.parse(localStorage.getItem(LEARN_KEY)); return Array.isArray(a) ? a.filter(n => Number.isInteger(n) && n >= 0 && n < LEARN_CHAPS.length) : []; } catch (e) { return []; } }
 function learnSave(a) { try { localStorage.setItem(LEARN_KEY, JSON.stringify(a)); } catch (e) { /* blocked: this visit only */ } }
 function learnNext(d = learnDone()) { const i = LEARN_CHAPS.findIndex((_, k) => !d.includes(k)); return i; }
 function renderLearn() {
   const el = $('learn-tiles'); if (!el) return;
   const d = learnDone(), nx = learnNext(d);
-  $('learn-bars').innerHTML = LEARN_CHAPS.map((_, i) => `<i style="width:18px;height:6px;background:${d.includes(i) ? 'var(--you)' : 'var(--chip)'}"></i>`).join('') + `<span class="mut" style="font-size:.76em;margin-left:8px">${d.length} / 16 done</span>`;
+  $('learn-bars').innerHTML = LEARN_CHAPS.map((_, i) => `<i style="width:18px;height:6px;background:${d.includes(i) ? 'var(--you)' : 'var(--chip)'}"></i>`).join('') + `<span class="mut" style="font-size:.76em;margin-left:8px">${d.length} / ${LEARN_CHAPS.length} done</span>`;
   const cont = $('learn-cont'); cont.hidden = nx < 0; cont.dataset.v = String(nx); cont.textContent = `▶ Continue · chapter ${nx + 1}`;
   el.innerHTML = LEARN_CHAPS.map((c, i) => `<button class="card tile2" style="min-height:74px" data-a="learn-open" data-v="${i}"><span class="ic" style="${d.includes(i) ? '' : i === nx ? 'background:var(--yes);color:var(--yes-ink)' : 'background:var(--chip);color:var(--text3)'}">${d.includes(i) ? '✓' : i + 1}</span><span><b>${esc(c[0])}</b><span>${d.includes(i) ? 'Done' : i === nx ? 'Next · 2 min' : '2 min'}</span></span></button>`).join('');
   renderGlossary(); if (typeof renderQuiz === 'function') renderQuiz();
@@ -16883,7 +16894,7 @@ async function learnOpen(i) {
   const done = learnDone().includes(i);
   /* 2026-11-08 owner review: the chapter plays its own battle animations (13t-learn-anim.js); Replay keeps the dialog open */
   const go = () => setTimeout(() => learnAnimPlay(i), 30);
-  const p = modal({ uiOnly: true, wide: true, title: `Chapter ${i + 1} of 16 · ${titleCase(c[0])}`, html: `<p>${esc(c[1])}</p>${learnAnimHTML(i)}`,
+  const p = modal({ uiOnly: true, wide: true, title: `Chapter ${i + 1} of ${LEARN_CHAPS.length} · ${titleCase(c[0])}`, html: `<p>${esc(c[1])}</p>${learnAnimHTML(i)}`,
     onPress: v => { if (v === 'replay') { go(); return true; } return false; },
     buttons: [{ label: 'Replay', cls: 'blue', value: 'replay' }, { label: 'Later', cls: 'cancel', value: null }, { label: done ? 'Read again' : 'Mark as done', cls: 'primary', value: 'done' }] });
   go();
@@ -16922,6 +16933,12 @@ function lsCard(type, sym) {
   const ids = Object.keys(CARDS).filter(id => !CARDS[id].token && !id.startsWith('TRAIN-') && CARDS[id].type === type && (!sym || CARDS[id].symbol === sym)).sort();
   return ids.find(id => /^26R/.test(id)) || ids[0] || Object.keys(CARDS)[0];
 }
+/** a demo card that passes a test (Ultimate, Brave, Grandwalker, Contract, Rebirth ...): the same choice on every visit */
+function lsPick(pred) {
+  const ids = Object.keys(CARDS).filter(id => !CARDS[id].token && !id.startsWith('TRAIN-') && pred(CARDS[id])).sort();
+  return ids.find(id => /^26R/.test(id)) || ids[0] || lsCard('Spirit', 'red');
+}
+const lsGW = c => c.type === 'Nexus' && (c.families || []).includes('Grandwalker');
 function lsStageHTML() {
   const box = (k, side, label, body) => `<div class="ls-zone ${side}" data-z="${side}:${k}"><span class="ls-tag">${label}</span><span class="ls-zv">${body}</span></div>`;
   return `<div class="lstage" aria-hidden="true">
@@ -16966,6 +16983,10 @@ function lsKit(root, run) {
     pop: (e, ms) => anim(e, [{ transform: 'scale(.6)', opacity: 0 }, { transform: 'scale(1.08)', opacity: 1, offset: .7 }, { transform: 'scale(1)', opacity: 1 }], ms || 420),
     turn: (e, deg, ms) => anim(e, [{ transform: `rotate(${deg ? 0 : 90}deg)` }, { transform: `rotate(${deg}deg)` }], ms || 320),
     glow: (e, ms) => anim(e, [{ boxShadow: '0 0 0 0 var(--you)' }, { boxShadow: '0 0 0 6px var(--you-soft)' }, { boxShadow: '0 0 0 0 transparent' }], ms || 700, 'ease-in-out'),
+    async flip(e, html) {                               // a card turns over (Burst, Rebirth): half a turn, new face, back
+      await anim(e, [{ transform: 'perspective(400px) rotateY(0)' }, { transform: 'perspective(400px) rotateY(90deg)' }], 240, 'ease-in');
+      e.innerHTML = html; e.classList.remove('back'); await anim(e, [{ transform: 'perspective(400px) rotateY(-90deg)' }, { transform: 'perspective(400px) rotateY(0)' }], 240, 'ease-out');
+    },
     shake: (e, ms) => anim(e, [{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], ms || 300),
     async badge(e, txt, cls) {                          // a floating label over a card or zone (LV UP, +2000, -1 Life ...)
       const fx = q('.ls-fx'), r = rel(e), d = document.createElement('div');
@@ -17042,14 +17063,16 @@ const LEARN_ANIM = [
       say(1); await K.turn(b, 90); await K.beam(b, a, true);
       say(2); await K.badge(a, '5000 BP', 'up'); await K.badge(b, '3000 BP', 'down');
       say(3); await K.shatter(b); } },
-  { steps: ['An attack hits your Life', 'A Life core goes to your Reserve', 'Your face-down Burst flips when its condition is met', 'The Burst effect resolves'],
+  /* owner 2026-11-12: a Burst is not only "Life reduced": each card names its own condition; activating it is a choice (manual: Burst, Setting / Activating a Burst) */
+  { steps: ['Main Step: set one Burst face down, free, once per turn', 'Every Burst names its own condition', 'Here the condition is: an opposing Spirit attacks', 'It is met: you may flip it, no cost to pay', 'The Burst effect resolves, then a Magic goes to the Trash'],
     run: async (K, say) => {
-      const opp = K.put('cpu', K.card(lsCard('Spirit', 'blue'), { side: 'cpu' })); K.gems(K.zone('you:life'), 5); const bz = K.zone('you:burst');
-      bz.innerHTML = '<span class="ls-mini back"></span>';
-      say(0); await K.turn(opp, 90); await K.beam(opp, K.zone('you:life'), true);
-      say(1); await K.fly(K.zone('you:life'), K.zone('you:reserve'), '<i class="ls-gem"></i>', 'gem', 480); K.gems(K.zone('you:life'), 4); K.gems(K.zone('you:reserve'), 1);
-      say(2); const m = lsCard('Magic', 'red'); bz.innerHTML = `<span class="ls-mini">${cardFaceHTML(CARDS[m], false, true)}</span>`; await K.pop(bz.firstElementChild);
-      say(3); await K.spot(m, 'Burst'); bz.innerHTML = ''; } },
+      const m = lsPick(c => c.type === 'Magic' && !!c.burst), h = K.put('hand', K.card(m)), opp = K.put('cpu', K.card(lsCard('Spirit', 'blue'), { side: 'cpu' })), bz = K.zone('you:burst');
+      K.gems(K.zone('you:life'), 5); K.step('Main');
+      say(0); await K.glow(h, 400); await K.fly(h, bz, '', 'card back', 520); h.remove(); bz.innerHTML = '<span class="ls-mini back"></span>'; await K.pop(bz.firstElementChild);
+      say(1); for (const t of ['Life reduced?', 'Spirit destroyed?', 'Opposing attack?']) await K.badge(bz, t);
+      say(2); K.step('Attack'); await K.turn(opp, 90); await K.beam(opp, K.zone('you:life'), true);
+      say(3); await K.flip(bz.firstElementChild, cardFaceHTML(CARDS[m], false, true)); await K.badge(bz, 'BURST!', 'up');
+      say(4); await K.spot(m, 'Burst'); bz.innerHTML = ''; await K.fly(bz, K.zone('you:trash'), cardFaceHTML(CARDS[m], false, true), 'card', 420); } },
   { steps: ['A battle opens a Flash window', 'The defender may use Flash first, then the attacker', 'The Flash card resolves'],
     run: async (K, say) => {
       const a = K.put('you', K.card(lsCard('Spirit', 'red'), { side: 'you' })); K.step('Attack');
@@ -17092,7 +17115,59 @@ const LEARN_ANIM = [
       say(0); await K.wait(1400); coin.className = 'ls-coin coin-d coin-h'; await K.pop(coin);
       say(1); await K.wait(500); coin.remove();
       say(2); for (let i = 0; i < 4; i++) { const c = K.card(lsCard('Spirit', ['red', 'blue', 'green', 'purple'][i])); await K.fly(K.zone('you:deck'), K.row('hand'), c.innerHTML, 'card', 360); K.put('hand', c); }
-      say(3); K.step('Start'); await K.ribbon('Gate Open, Release!'); } }
+      say(3); K.step('Start'); await K.ribbon('Gate Open, Release!'); } },
+  /* owner 2026-11-12: card type chapters (13r-learn.js) */
+  { steps: ['Spirit: summoned to fight', 'Ultimate: a stronger form with a Summoning Condition', 'Brave: a Spirit that can combine', 'Nexus: stays and supports', 'Magic: used once from the Hand'],
+    run: async (K, say) => {
+      const L = [lsCard('Spirit', 'red'), lsCard('Ultimate', 'red'), lsCard('Brave', 'red'), lsCard('Nexus', 'red'), lsCard('Magic', 'red')];
+      for (let i = 0; i < L.length; i++) { say(i); await K.spot(L[i], ['Spirit', 'Ultimate', 'Brave', 'Nexus', 'Magic'][i]); } } },
+  { steps: ['Summoning Condition: 1 or more of your red Spirits', 'Pay the cost and place the cores for Lv3', 'U-Trigger: reveal the top card of the opposing Deck', 'A lower cost than the Ultimate is a hit'],
+    run: async (K, say) => {
+      const sp = K.put('you', K.card(lsCard('Spirit', 'red'), { side: 'you' })), u = lsCard('Ultimate', 'red'), h = K.put('hand', K.card(u)); K.gems(K.zone('you:reserve'), 6); K.step('Main');
+      say(0); await K.glow(sp, 600); await K.badge(sp, 'Condition met', 'up');
+      say(1); const e = K.card(u, { side: 'you' }); await K.fly(h, K.row('you'), h.innerHTML, 'card', 560); h.remove(); K.put('you', e); await K.pop(e); K.gems(K.zone('you:reserve'), 0); K.cores(e, 3); K.lv(e, 3);
+      say(2); K.step('Attack'); await K.turn(e, 90); await K.fly(K.zone('cpu:deck'), K.row('cpu'), cardFaceHTML(CARDS[lsCard('Spirit', 'blue')], false, true), 'card', 520);
+      say(3); await K.badge(e, 'HIT!', 'up'); } },
+  { steps: ['A Spirit that meets the Brave condition', 'Combine the Brave with it', 'The Spirit gains the Brave\'s BP, symbol and effects', 'Separate them in your Main Step'],
+    run: async (K, say) => {
+      const sp = K.put('you', K.card(lsCard('Spirit', 'red'), { side: 'you' })), b = lsCard('Brave', 'red'), h = K.put('hand', K.card(b)); K.cores(sp, 1); K.lv(sp, 1); K.step('Main');
+      say(0); await K.glow(sp, 600);
+      say(1); await K.fly(h, sp, h.innerHTML, 'card', 560); h.remove(); sp.classList.add('ls-braved'); await K.pop(sp);
+      say(2); await K.badge(sp, '+BP', 'up'); await K.badge(sp, '+1 symbol', 'up');
+      say(3); sp.classList.remove('ls-braved'); const e = K.put('you', K.card(b, { side: 'you' })); await K.pop(e); K.cores(e, 1); K.lv(e, 1); } },
+  { steps: ['Deploy it with no cores', 'Oracle: a core comes from the Void', 'Its cores cannot move or pay a cost', 'Divine Art: cores go back to the Void'],
+    run: async (K, say) => {
+      const id = lsPick(lsGW), h = K.put('hand', K.card(id)), band = K.q('.ls-band'); K.gems(K.zone('you:reserve'), 3); K.step('Main');
+      say(0); const n = K.card(id, { side: 'you' }); await K.fly(h, K.row('you'), h.innerHTML, 'card', 560); h.remove(); K.put('you', n); await K.pop(n); K.lv(n, 1);
+      say(1); await K.badge(band, 'Void'); for (let i = 1; i <= 2; i++) { await K.fly(band, n, '<i class="ls-gem"></i>', 'gem', 480); K.cores(n, i); }
+      say(2); await K.shake(n); await K.badge(n, '✕ no pay, no move', 'down');
+      say(3); await K.fly(n, band, '<i class="ls-gem"></i>', 'gem', 480); K.cores(n, 1); await K.badge(n, 'Divine Art', 'up'); } },
+  { steps: ['Opening Hand: draw 3 cards', 'Reveal the Contract card and add it', 'The opponent would remove it from the Field', 'You keep it in Soul State'],
+    run: async (K, say) => {
+      const id = lsPick(c => !!c.contract), opp = K.put('cpu', K.card(lsCard('Spirit', 'blue'), { side: 'cpu' })); K.step('Start');      // the Contract cards of the library are Contract Grandwalker Nexuses
+      say(0); for (let i = 0; i < 3; i++) { const c = K.card(lsCard('Spirit', ['red', 'blue', 'green'][i])); await K.fly(K.zone('you:deck'), K.row('hand'), c.innerHTML, 'card', 360); K.put('hand', c); }
+      say(1); const h = K.put('hand', K.card(id)); await K.pop(h); await K.badge(h, 'Contract', 'up');
+      say(2); K.step('Main'); const e = K.card(id, { side: 'you' }); await K.fly(h, K.row('you'), h.innerHTML, 'card', 520); h.remove(); K.put('you', e); await K.turn(opp, 0); await K.badge(e, 'Opposing effect', 'down'); await K.shake(e);
+      say(3); e.classList.add('ls-soulstate'); await K.badge(e, 'Soul State', 'up'); } },
+  { steps: ['Summon it on Side A', 'Its Rebirth effect flips it on the Field', 'Side B: no cost and no new cores'],
+    run: async (K, say) => {
+      const id = lsPick(c => typeof rebirthSideOf === 'function' && !!rebirthSideOf(c.id)), side = rebirthSideOf(id), e = K.put('you', K.card(id, { side: 'you' })); K.cores(e, 2); K.lv(e, 1);
+      say(0); await K.pop(e); await K.badge(e, 'Side A');
+      say(1); await K.glow(e, 500); await K.flip(e, (side ? cardFaceHTML(side, false, true) : '') + '<span class="ls-lv"></span><span class="ls-gems"></span>'); K.cores(e, 2); await K.badge(e, 'Rebirth!', 'up');
+      say(2); await K.badge(e, 'Side B'); } },
+  { steps: ['Pay the Mirage cost', 'Set it face up in the Burst Area', 'Its Mirage effect works while it is set'],
+    run: async (K, say) => {
+      const id = lsPick(c => !!c.mirage), h = K.put('hand', K.card(id)), bz = K.zone('you:burst'); K.gems(K.zone('you:reserve'), 3); K.step('Main');
+      say(0); await K.glow(h, 400); await K.fly(K.zone('you:reserve'), K.zone('you:trash'), '<i class="ls-gem"></i>', 'gem', 420); K.gems(K.zone('you:reserve'), 2); K.gems(K.zone('you:trash'), 1);
+      say(1); await K.fly(h, bz, h.innerHTML, 'card', 520); h.remove(); bz.innerHTML = `<span class="ls-mini">${cardFaceHTML(CARDS[id], false, true)}</span>`; await K.pop(bz.firstElementChild);
+      say(2); await K.glow(bz.closest('.ls-zone'), 700); await K.badge(bz, 'Mirage', 'up'); } },
+  { steps: ['A Spirit meets the Advent condition', 'The Advent card goes on top of it, no cost', 'Your Soul Core moves where the card says', 'Manifest: the Soul Core goes to the Trash, a Grandwalker core pays 1'],
+    run: async (K, say) => {
+      const sp = K.put('you', K.card(lsCard('Spirit', 'red'), { side: 'you' })), a = lsPick(c => (c.type === 'Spirit' || c.type === 'Ultimate') && /\{\{Advent\|/.test(c.desc || '')), h = K.put('hand', K.card(a)); K.cores(sp, 2); K.lv(sp, 2); K.gems(K.zone('you:reserve'), 2, true); K.step('Main');
+      say(0); await K.glow(sp, 600);
+      say(1); await K.fly(h, sp, h.innerHTML, 'card', 560); h.remove(); await K.flip(sp, cardFaceHTML(CARDS[a], false, true) + '<span class="ls-lv"></span><span class="ls-gems"></span>'); K.cores(sp, 2); await K.badge(sp, 'Advent', 'up');
+      say(2); await K.fly(K.zone('you:reserve'), K.zone('you:trash'), '<i class="ls-gem soul"></i>', 'gem', 520); K.gems(K.zone('you:reserve'), 2); K.gems(K.zone('you:trash'), 0, true);
+      say(3); const n = K.put('you', K.card(lsPick(lsGW), { side: 'you' })); K.cores(n, 2); await K.pop(n); await K.fly(n, K.zone('you:trash'), '<i class="ls-gem"></i>', 'gem', 480); K.cores(n, 1); await K.badge(n, 'Manifest: pays 1', 'up'); } }
 ];
 /** plays the animation of chapter i in the open Learn dialog; a new call or a closed dialog ends the previous run */
 async function learnAnimPlay(i) {
@@ -17872,7 +17947,7 @@ const QUIZ_BANK = [
   [1, 'Two Spirits with equal BP fight. What happens?', ['Both are destroyed', 'Only the attacker is destroyed', 'Only the blocker is destroyed', 'Nothing happens'], 'On a tie both Spirits are destroyed.'],
   [1, 'An attack is not blocked. What does it do?', ['It reduces Life by the attacker\'s symbols', 'It destroys a random Spirit', 'It draws you a card', 'It does nothing'], 'An unblocked attack takes Life equal to the Spirit\'s symbols.'],
   [1, 'Where does the core of a lost Life point go?', ['To the Reserve', 'To the Trash', 'To the Void', 'It is removed from the game'], 'A core that leaves Life is added to the Reserve of the player who lost that Life.'],
-  [1, 'What is a Burst?', ['A set card that flips by itself when its condition happens', 'A Spirit that attacks twice', 'A kind of core', 'A step of the turn'], 'A Burst card is set face down and flips when its stated condition is met, without paying its cost.'],
+  [1, 'What is a Burst?', ['A card set face down that you may flip when its own condition is met', 'A Spirit that attacks twice', 'A kind of core', 'A step of the turn'], 'A Burst card is set face down in your Main Step. Each one names its own condition (Life reduced, your Spirit destroyed, an opposing attack ...); when it is met you may flip it and use the Burst effect without paying its cost.'],
   [1, 'Who may use Flash first in a Flash window?', ['The defender', 'The attacker', 'The player with more Life', 'Whoever has more cards'], 'Flash timing starts with the defending player.'],
   [1, 'What happens to a Magic card after its effect?', ['It goes to the Trash', 'It stays on the Field', 'It returns to the Hand', 'It goes to the Void'], 'Magic resolves once and is put in the Trash.'],
   [1, 'What is a Nexus?', ['A permanent card that stays on the Field', 'A Magic card with Flash', 'A kind of Spirit that cannot block', 'A core'], 'A Nexus is deployed and stays on the Field, supporting your Spirits.'],

@@ -212,14 +212,14 @@ BUG_REPO, BUG_LABEL, bugURL, bugOpen, bugSend, reportDevice, reportPicture, down
 ## apps/web/src/13q-progress.js (65 lines, ~2.4k tokens) — PROGRESS (v0.134.0, U15): rank, daily missions, achievements and avatars. Everything is derived from the saved match history on this
 RANKS, AVATARS, AVATAR_KEY, AVATAR, dayNo, MISSIONS, ACHIEVEMENTS, rankOf, dailyMissions, setAvatar, avatarDialog, historyDialog, renderProfilePage
 
-## apps/web/src/13r-learn.js (48 lines, ~1.4k tokens) — LEARN (v0.137.0, mockup parity): 16 short chapters with saved progress, a Continue button and a searchable glossary.
+## apps/web/src/13r-learn.js (57 lines, ~2.3k tokens) — LEARN (v0.137.0, mockup parity): short chapters (24 since 2026-11-12) with saved progress, a Continue button and a searchable glossary.
 LEARN_KEY, LEARN_CHAPS, learnDone, learnSave, learnNext, renderLearn, learnOpen
 
 ## apps/web/src/13s-access.js (18 lines, ~0.5k tokens) — v0.138.0 ACCESSIBILITY (mockup "New features"): Text size (Normal / Large / Larger, menu screens) and the keyboard shortcuts list
 TEXT_SIZES, applyTextSize, applyAccess, SHORTCUTS, shortcutsDialog
 
-## apps/web/src/13t-learn-anim.js (194 lines, ~5k tokens) — LEARN ANIMATION LIBRARY (owner review 2026-11-08)
-LS_STEPS, LS_RUN, lsCard, lsStageHTML, lsKit, LEARN_ANIM, learnAnimPlay, learnAnimHTML
+## apps/web/src/13t-learn-anim.js (258 lines, ~7k tokens) — LEARN ANIMATION LIBRARY (owner review 2026-11-08)
+LS_STEPS, LS_RUN, lsCard, lsPick, lsGW, lsStageHTML, lsKit, LEARN_ANIM, learnAnimPlay, learnAnimHTML
 
 ## apps/web/src/13u-fxorder.js (89 lines, ~1.9k tokens) — EFFECT ORDER SHEET AND EFFECT CONFIRM (owner review 2026-11-08, Aegis-style)
 fxParagraph, fxPanelHTML, FXO, webOrder, confirmFxHTML
@@ -242,7 +242,7 @@ LOG_WHY, whyFor, logRowsHTML, whyToggle
 ## apps/web/src/14-images.js (344 lines, ~7.5k tokens) — CARD IMAGES
 IMG, IDB, normKey, idbOpen, idbTx, setImg, loadImages, shrinkImage, stripExt, findCardByFile, fileCandidates, cardsByKey, ambiguousMsg, findCardByKey, importImages, clearImages, IMG_BAD, ART_REV, cardImgSrc, imgCls, imgSty, refreshViews, libMsg, renderLibrary, LIBV, LIB_GAP, libSetOf, LIBF, LIB_SIZES, libActive, libFilter, libBar, libMenu, libTool, altBadgeHTML, libCardHTML, libWindow, renderLibraryGrid, libScroll, libSearchInput, deckToText, textToDeck, downloadText, readFileText, libAction
 
-## apps/web/src/14a-quiz.js (99 lines, ~4.1k tokens) — v0.228.0 (CrossOver gap plan, D4): RULES QUIZ on the Learn page. 63 multiple-choice questions in three levels, written in our own words from
+## apps/web/src/14a-quiz.js (99 lines, ~4.2k tokens) — v0.228.0 (CrossOver gap plan, D4): RULES QUIZ on the Learn page. 63 multiple-choice questions in three levels, written in our own words from
 QUIZ_BANK, QUIZ_KEY, quizBest, quizSave, quizRound, quizPlay, renderQuiz
 
 ## apps/web/src/14b-tutorial.js (48 lines, ~1.2k tokens) — v0.228.0 (CrossOver gap plan, D5): GUIDED FIRST MATCH. A real match against the Easy CPU with a fixed seed, the Standard starter deck and you

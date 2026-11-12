@@ -74,14 +74,14 @@ test('OR-06 every Learn chapter has its animation script and plays it without er
   const { ctx, page, errors } = await open();
   const r = await page.evaluate(async () => {
     const out = [];
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < LEARN_CHAPS.length; i++) {
       learnOpen(i); await new Promise(res => setTimeout(res, 50)); await learnAnimPlay(i);
       out.push([LEARN_ANIM[i].steps.length === document.querySelectorAll('#modal-card-desc .ls-list li').length, !!document.querySelector('#modal-card-desc .lstage'), /Done/.test(document.querySelector('#modal-card-desc .ls-cap').textContent)]);
       BS.closeModal(null);
     }
     return { n: LEARN_ANIM.length, all: out.every(x => x.every(Boolean)), bad: out.map((x, i) => x.every(Boolean) ? -1 : i).filter(i => i >= 0) };
   });
-  assert.deepEqual(r, { n: 16, all: true, bad: [] });
+  assert.deepEqual(r, { n: 24, all: true, bad: [] });      // 24 since 2026-11-12 (8 card type chapters)
   assert.deepEqual(errors, []); await ctx.close();
 });
 

@@ -11,6 +11,12 @@ function lsCard(type, sym) {
   const ids = Object.keys(CARDS).filter(id => !CARDS[id].token && !id.startsWith('TRAIN-') && CARDS[id].type === type && (!sym || CARDS[id].symbol === sym)).sort();
   return ids.find(id => /^26R/.test(id)) || ids[0] || Object.keys(CARDS)[0];
 }
+/** a demo card that passes a test (Ultimate, Brave, Grandwalker, Contract, Rebirth ...): the same choice on every visit */
+function lsPick(pred) {
+  const ids = Object.keys(CARDS).filter(id => !CARDS[id].token && !id.startsWith('TRAIN-') && pred(CARDS[id])).sort();
+  return ids.find(id => /^26R/.test(id)) || ids[0] || lsCard('Spirit', 'red');
+}
+const lsGW = c => c.type === 'Nexus' && (c.families || []).includes('Grandwalker');
 function lsStageHTML() {
   const box = (k, side, label, body) => `<div class="ls-zone ${side}" data-z="${side}:${k}"><span class="ls-tag">${label}</span><span class="ls-zv">${body}</span></div>`;
   return `<div class="lstage" aria-hidden="true">
@@ -55,6 +61,10 @@ function lsKit(root, run) {
     pop: (e, ms) => anim(e, [{ transform: 'scale(.6)', opacity: 0 }, { transform: 'scale(1.08)', opacity: 1, offset: .7 }, { transform: 'scale(1)', opacity: 1 }], ms || 420),
     turn: (e, deg, ms) => anim(e, [{ transform: `rotate(${deg ? 0 : 90}deg)` }, { transform: `rotate(${deg}deg)` }], ms || 320),
     glow: (e, ms) => anim(e, [{ boxShadow: '0 0 0 0 var(--you)' }, { boxShadow: '0 0 0 6px var(--you-soft)' }, { boxShadow: '0 0 0 0 transparent' }], ms || 700, 'ease-in-out'),
+    async flip(e, html) {                               // a card turns over (Burst, Rebirth): half a turn, new face, back
+      await anim(e, [{ transform: 'perspective(400px) rotateY(0)' }, { transform: 'perspective(400px) rotateY(90deg)' }], 240, 'ease-in');
+      e.innerHTML = html; e.classList.remove('back'); await anim(e, [{ transform: 'perspective(400px) rotateY(-90deg)' }, { transform: 'perspective(400px) rotateY(0)' }], 240, 'ease-out');
+    },
     shake: (e, ms) => anim(e, [{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], ms || 300),
     async badge(e, txt, cls) {                          // a floating label over a card or zone (LV UP, +2000, -1 Life ...)
       const fx = q('.ls-fx'), r = rel(e), d = document.createElement('div');
@@ -131,14 +141,16 @@ const LEARN_ANIM = [
       say(1); await K.turn(b, 90); await K.beam(b, a, true);
       say(2); await K.badge(a, '5000 BP', 'up'); await K.badge(b, '3000 BP', 'down');
       say(3); await K.shatter(b); } },
-  { steps: ['An attack hits your Life', 'A Life core goes to your Reserve', 'Your face-down Burst flips when its condition is met', 'The Burst effect resolves'],
+  /* owner 2026-11-12: a Burst is not only "Life reduced": each card names its own condition; activating it is a choice (manual: Burst, Setting / Activating a Burst) */
+  { steps: ['Main Step: set one Burst face down, free, once per turn', 'Every Burst names its own condition', 'Here the condition is: an opposing Spirit attacks', 'It is met: you may flip it, no cost to pay', 'The Burst effect resolves, then a Magic goes to the Trash'],
     run: async (K, say) => {
-      const opp = K.put('cpu', K.card(lsCard('Spirit', 'blue'), { side: 'cpu' })); K.gems(K.zone('you:life'), 5); const bz = K.zone('you:burst');
-      bz.innerHTML = '<span class="ls-mini back"></span>';
-      say(0); await K.turn(opp, 90); await K.beam(opp, K.zone('you:life'), true);
-      say(1); await K.fly(K.zone('you:life'), K.zone('you:reserve'), '<i class="ls-gem"></i>', 'gem', 480); K.gems(K.zone('you:life'), 4); K.gems(K.zone('you:reserve'), 1);
-      say(2); const m = lsCard('Magic', 'red'); bz.innerHTML = `<span class="ls-mini">${cardFaceHTML(CARDS[m], false, true)}</span>`; await K.pop(bz.firstElementChild);
-      say(3); await K.spot(m, 'Burst'); bz.innerHTML = ''; } },
+      const m = lsPick(c => c.type === 'Magic' && !!c.burst), h = K.put('hand', K.card(m)), opp = K.put('cpu', K.card(lsCard('Spirit', 'blue'), { side: 'cpu' })), bz = K.zone('you:burst');
+      K.gems(K.zone('you:life'), 5); K.step('Main');
+      say(0); await K.glow(h, 400); await K.fly(h, bz, '', 'card back', 520); h.remove(); bz.innerHTML = '<span class="ls-mini back"></span>'; await K.pop(bz.firstElementChild);
+      say(1); for (const t of ['Life reduced?', 'Spirit destroyed?', 'Opposing attack?']) await K.badge(bz, t);
+      say(2); K.step('Attack'); await K.turn(opp, 90); await K.beam(opp, K.zone('you:life'), true);
+      say(3); await K.flip(bz.firstElementChild, cardFaceHTML(CARDS[m], false, true)); await K.badge(bz, 'BURST!', 'up');
+      say(4); await K.spot(m, 'Burst'); bz.innerHTML = ''; await K.fly(bz, K.zone('you:trash'), cardFaceHTML(CARDS[m], false, true), 'card', 420); } },
   { steps: ['A battle opens a Flash window', 'The defender may use Flash first, then the attacker', 'The Flash card resolves'],
     run: async (K, say) => {
       const a = K.put('you', K.card(lsCard('Spirit', 'red'), { side: 'you' })); K.step('Attack');
@@ -181,7 +193,59 @@ const LEARN_ANIM = [
       say(0); await K.wait(1400); coin.className = 'ls-coin coin-d coin-h'; await K.pop(coin);
       say(1); await K.wait(500); coin.remove();
       say(2); for (let i = 0; i < 4; i++) { const c = K.card(lsCard('Spirit', ['red', 'blue', 'green', 'purple'][i])); await K.fly(K.zone('you:deck'), K.row('hand'), c.innerHTML, 'card', 360); K.put('hand', c); }
-      say(3); K.step('Start'); await K.ribbon('Gate Open, Release!'); } }
+      say(3); K.step('Start'); await K.ribbon('Gate Open, Release!'); } },
+  /* owner 2026-11-12: card type chapters (13r-learn.js) */
+  { steps: ['Spirit: summoned to fight', 'Ultimate: a stronger form with a Summoning Condition', 'Brave: a Spirit that can combine', 'Nexus: stays and supports', 'Magic: used once from the Hand'],
+    run: async (K, say) => {
+      const L = [lsCard('Spirit', 'red'), lsCard('Ultimate', 'red'), lsCard('Brave', 'red'), lsCard('Nexus', 'red'), lsCard('Magic', 'red')];
+      for (let i = 0; i < L.length; i++) { say(i); await K.spot(L[i], ['Spirit', 'Ultimate', 'Brave', 'Nexus', 'Magic'][i]); } } },
+  { steps: ['Summoning Condition: 1 or more of your red Spirits', 'Pay the cost and place the cores for Lv3', 'U-Trigger: reveal the top card of the opposing Deck', 'A lower cost than the Ultimate is a hit'],
+    run: async (K, say) => {
+      const sp = K.put('you', K.card(lsCard('Spirit', 'red'), { side: 'you' })), u = lsCard('Ultimate', 'red'), h = K.put('hand', K.card(u)); K.gems(K.zone('you:reserve'), 6); K.step('Main');
+      say(0); await K.glow(sp, 600); await K.badge(sp, 'Condition met', 'up');
+      say(1); const e = K.card(u, { side: 'you' }); await K.fly(h, K.row('you'), h.innerHTML, 'card', 560); h.remove(); K.put('you', e); await K.pop(e); K.gems(K.zone('you:reserve'), 0); K.cores(e, 3); K.lv(e, 3);
+      say(2); K.step('Attack'); await K.turn(e, 90); await K.fly(K.zone('cpu:deck'), K.row('cpu'), cardFaceHTML(CARDS[lsCard('Spirit', 'blue')], false, true), 'card', 520);
+      say(3); await K.badge(e, 'HIT!', 'up'); } },
+  { steps: ['A Spirit that meets the Brave condition', 'Combine the Brave with it', 'The Spirit gains the Brave\'s BP, symbol and effects', 'Separate them in your Main Step'],
+    run: async (K, say) => {
+      const sp = K.put('you', K.card(lsCard('Spirit', 'red'), { side: 'you' })), b = lsCard('Brave', 'red'), h = K.put('hand', K.card(b)); K.cores(sp, 1); K.lv(sp, 1); K.step('Main');
+      say(0); await K.glow(sp, 600);
+      say(1); await K.fly(h, sp, h.innerHTML, 'card', 560); h.remove(); sp.classList.add('ls-braved'); await K.pop(sp);
+      say(2); await K.badge(sp, '+BP', 'up'); await K.badge(sp, '+1 symbol', 'up');
+      say(3); sp.classList.remove('ls-braved'); const e = K.put('you', K.card(b, { side: 'you' })); await K.pop(e); K.cores(e, 1); K.lv(e, 1); } },
+  { steps: ['Deploy it with no cores', 'Oracle: a core comes from the Void', 'Its cores cannot move or pay a cost', 'Divine Art: cores go back to the Void'],
+    run: async (K, say) => {
+      const id = lsPick(lsGW), h = K.put('hand', K.card(id)), band = K.q('.ls-band'); K.gems(K.zone('you:reserve'), 3); K.step('Main');
+      say(0); const n = K.card(id, { side: 'you' }); await K.fly(h, K.row('you'), h.innerHTML, 'card', 560); h.remove(); K.put('you', n); await K.pop(n); K.lv(n, 1);
+      say(1); await K.badge(band, 'Void'); for (let i = 1; i <= 2; i++) { await K.fly(band, n, '<i class="ls-gem"></i>', 'gem', 480); K.cores(n, i); }
+      say(2); await K.shake(n); await K.badge(n, '✕ no pay, no move', 'down');
+      say(3); await K.fly(n, band, '<i class="ls-gem"></i>', 'gem', 480); K.cores(n, 1); await K.badge(n, 'Divine Art', 'up'); } },
+  { steps: ['Opening Hand: draw 3 cards', 'Reveal the Contract card and add it', 'The opponent would remove it from the Field', 'You keep it in Soul State'],
+    run: async (K, say) => {
+      const id = lsPick(c => !!c.contract), opp = K.put('cpu', K.card(lsCard('Spirit', 'blue'), { side: 'cpu' })); K.step('Start');      // the Contract cards of the library are Contract Grandwalker Nexuses
+      say(0); for (let i = 0; i < 3; i++) { const c = K.card(lsCard('Spirit', ['red', 'blue', 'green'][i])); await K.fly(K.zone('you:deck'), K.row('hand'), c.innerHTML, 'card', 360); K.put('hand', c); }
+      say(1); const h = K.put('hand', K.card(id)); await K.pop(h); await K.badge(h, 'Contract', 'up');
+      say(2); K.step('Main'); const e = K.card(id, { side: 'you' }); await K.fly(h, K.row('you'), h.innerHTML, 'card', 520); h.remove(); K.put('you', e); await K.turn(opp, 0); await K.badge(e, 'Opposing effect', 'down'); await K.shake(e);
+      say(3); e.classList.add('ls-soulstate'); await K.badge(e, 'Soul State', 'up'); } },
+  { steps: ['Summon it on Side A', 'Its Rebirth effect flips it on the Field', 'Side B: no cost and no new cores'],
+    run: async (K, say) => {
+      const id = lsPick(c => typeof rebirthSideOf === 'function' && !!rebirthSideOf(c.id)), side = rebirthSideOf(id), e = K.put('you', K.card(id, { side: 'you' })); K.cores(e, 2); K.lv(e, 1);
+      say(0); await K.pop(e); await K.badge(e, 'Side A');
+      say(1); await K.glow(e, 500); await K.flip(e, (side ? cardFaceHTML(side, false, true) : '') + '<span class="ls-lv"></span><span class="ls-gems"></span>'); K.cores(e, 2); await K.badge(e, 'Rebirth!', 'up');
+      say(2); await K.badge(e, 'Side B'); } },
+  { steps: ['Pay the Mirage cost', 'Set it face up in the Burst Area', 'Its Mirage effect works while it is set'],
+    run: async (K, say) => {
+      const id = lsPick(c => !!c.mirage), h = K.put('hand', K.card(id)), bz = K.zone('you:burst'); K.gems(K.zone('you:reserve'), 3); K.step('Main');
+      say(0); await K.glow(h, 400); await K.fly(K.zone('you:reserve'), K.zone('you:trash'), '<i class="ls-gem"></i>', 'gem', 420); K.gems(K.zone('you:reserve'), 2); K.gems(K.zone('you:trash'), 1);
+      say(1); await K.fly(h, bz, h.innerHTML, 'card', 520); h.remove(); bz.innerHTML = `<span class="ls-mini">${cardFaceHTML(CARDS[id], false, true)}</span>`; await K.pop(bz.firstElementChild);
+      say(2); await K.glow(bz.closest('.ls-zone'), 700); await K.badge(bz, 'Mirage', 'up'); } },
+  { steps: ['A Spirit meets the Advent condition', 'The Advent card goes on top of it, no cost', 'Your Soul Core moves where the card says', 'Manifest: the Soul Core goes to the Trash, a Grandwalker core pays 1'],
+    run: async (K, say) => {
+      const sp = K.put('you', K.card(lsCard('Spirit', 'red'), { side: 'you' })), a = lsPick(c => (c.type === 'Spirit' || c.type === 'Ultimate') && /\{\{Advent\|/.test(c.desc || '')), h = K.put('hand', K.card(a)); K.cores(sp, 2); K.lv(sp, 2); K.gems(K.zone('you:reserve'), 2, true); K.step('Main');
+      say(0); await K.glow(sp, 600);
+      say(1); await K.fly(h, sp, h.innerHTML, 'card', 560); h.remove(); await K.flip(sp, cardFaceHTML(CARDS[a], false, true) + '<span class="ls-lv"></span><span class="ls-gems"></span>'); K.cores(sp, 2); await K.badge(sp, 'Advent', 'up');
+      say(2); await K.fly(K.zone('you:reserve'), K.zone('you:trash'), '<i class="ls-gem soul"></i>', 'gem', 520); K.gems(K.zone('you:reserve'), 2); K.gems(K.zone('you:trash'), 0, true);
+      say(3); const n = K.put('you', K.card(lsPick(lsGW), { side: 'you' })); K.cores(n, 2); await K.pop(n); await K.fly(n, K.zone('you:trash'), '<i class="ls-gem"></i>', 'gem', 480); K.cores(n, 1); await K.badge(n, 'Manifest: pays 1', 'up'); } }
 ];
 /** plays the animation of chapter i in the open Learn dialog; a new call or a closed dialog ends the previous run */
 async function learnAnimPlay(i) {
