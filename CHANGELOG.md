@@ -4,6 +4,16 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.233.3
+- Lane: U (owner request 2026-11-12: alt art in the deck and battle only, the Learn Burst chapter, card type tutorials); no card change.
+- **Alternative art is picked for a card in your deck and shows in the Deck Builder and in battle; the Library and every card outside the deck keep the normal picture, and other arts there are view-only.** Pick: Deck Builder, tap a card in your deck, "Art in your deck and in battle". The Library card page shows all arts as a preview (tapping one changes only the big picture). Revert: `git revert 5996a919`.
+  - Alt art index: 5 file names fixed (a `[[File:` wrapper, %-escapes, an ideographic space) and 2 files that do not exist on the wiki dropped; 5,493 cards, 9,025 picture links. Link check before the fix: 9,020 of 9,027 loaded (5 name errors, 2 missing files); the fixed names were not re-fetched one by one after the fix.
+  - Known limit: the pick is stored per card id, not per deck, so the same card shows the same art in every deck, and a CPU copy of that card id shows it too.
+- **Learn, "Life and Burst" corrected: a Burst does not only trigger when your Life goes down.** Each Burst names its own condition (after your Life is reduced, after an opposing Spirit's attack, after an opposing effect, ...), it is set once per turn in the Main Step for free, and you may flip it when its condition is met. New 5-step animation; the quiz answer says the same.
+- **8 new Learn chapters (17-24) on card types, each animated with library cards:** Card types, Ultimate, Brave, Grandwalker Nexus, Contract cards, Rebirth, Mirage, Advent and Manifest. Revert: `git revert b831d683`.
+- Tests: `alt_art_prefer` AA06, `learn_cardtypes` LC1-LC2 new; AA05, CP1, AV03, OR-06, LR1 updated. Screenshots checked on PC (1366x768) and phone (390x844) in this sandbox's Chromium only.
+- Not checked: the pictures on the owner's own phone network.
+
 ## v0.233.2
 - Lane: rules audit (owner request 2026-11-12, "audit engine and effects against the Battle Spirits rules"); no card change.
 - **Rules audit, first slices: 11 of the rules on EN Eternal manual 17.0 PDF pp. 13-59 checked with new scenario tests (RA-01..11, `tests/unit/rules_audit_core.test.mjs`, expected values written from the manual), 2 conflicts found, 2 fixed.**
