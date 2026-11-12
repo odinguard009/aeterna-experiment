@@ -71,6 +71,16 @@ Paraphrased notes from the official PDFs, so a session does not have to fetch th
 
 - Invoke (Standard activations; Standard Rule Manual "FAQ on Effects" Q11, read for the v0.64.0 prep; Standard CR 12-2-1-4 / 12-2-1-5 for Main / Flash timing): "<cost> ▶ <effect>" after {{Invoke|Flash}} / {{Invoke|Main}}; the part before ▶ must resolve in full, otherwise the effect does not happen at all (not "as much as possible"); Flash also works in your Main Step; printed heads ((Your / Opposing / Either Attack Step), (During Attack), (During Block)) narrow it and limits apply only when printed ((Once Per Turn), (Once Per Battle), same card name). Engine: v0.68.0 `02l-effects-invoke.js`.
 
+## Rules audit 2026-11-12 (EN Eternal manual VER.17.0, PDF page index; other sections use their own page numbers)
+Paraphrase; ledger ids RA-* in `data/kb/rule-obligations.json`, tests `tests/unit/rules_audit_core.test.mjs`.
+- Main effects only in your Main Step; Flash effects in the Main Step and in Flash Timing (PDF p. 13).
+- Seven steps; the first turn skips the Core Step and the Attack Step (PDF p. 18).
+- A Nexus may be deployed with 0 cores (Lv1); its cost is still paid (PDF p. 20).
+- A Burst and a Mirage are each set once per turn (PDF p. 22).
+- Cores on a Grandwalker / Grandstone Nexus cannot pay costs (PDF p. 25); they cannot be moved, and no core is moved onto one except by Oracle or effects that target it (PDF pp. 26, 40).
+- Attack with a refreshed Spirit, exhausted on declaring; a Spirit summoned this turn can attack (PDF p. 28). One refreshed blocker, exhausted; lower BP destroyed, equal BP both; a blocked attack takes no Life (PDF pp. 28-29).
+- Flash Timing: the defender acts first, players alternate, the window ends when both pass in a row (PDF p. 30).
+
 ## Not found in the online text yet
 - Banish (engine: card goes to the Banished zone).
 - **Seal** (Eternal manual p.49, read through WebFetch 2026-10-16): Seal moves your Soul Core from the stated place to your Life; you are Sealed while it is there and [During Seal] effects can be used; using Seal is optional; with a normal core and the Soul Core in Life the player chooses which leaves when Life is reduced (engine: normal cores first). The manual text read does not cover Flag Nexus or Flag Contract Advent.

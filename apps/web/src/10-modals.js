@@ -182,7 +182,7 @@ async function webPayment(card, c, L) {
   const src = [{ key: 'reserve', label: 'Reserve', max: p.reserve.n }]
     .concat(fieldList(p).filter(f => freeCores(f) > 0).map(f => ({ key: String(f.uid), label: `${CARDS[f.id].name} (field)`, max: freeCores(f), f })))
     .concat(p.reserve.soul ? [{ key: 'rsoul', label: '✨ Soul Core (Reserve)', max: 1 }] : [])
-    .concat(fieldList(p).filter(f => f.soul).map(f => ({ key: 'fsoul:' + f.uid, label: `✨ Soul Core on ${CARDS[f.id].name}`, max: 1, f, soul: true })))
+    .concat(fieldList(p).filter(f => f.soul && !isGW(f)).map(f => ({ key: 'fsoul:' + f.uid, label: `✨ Soul Core on ${CARDS[f.id].name}`, max: 1, f, soul: true })))
     .filter(s => s.max > 0);
   const soulSrc = src.find(s => s.key === 'rsoul' || s.key.startsWith('fsoul:'));
   const sel = {}; src.forEach(s => { sel[s.key] = 0; });

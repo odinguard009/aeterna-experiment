@@ -463,6 +463,57 @@
       "status": "partial",
       "test": "standard_magic_1.test.mjs:S88-03",
       "note": "v0.88.0 S1: condition allHave (02p-effects-shared-shapes.js). The empty-Field reading (not met) is not yet confirmed by a manual or Q&A."
+    },
+    {
+      "id": "RA-BURST-MIRAGE-ONCE",
+      "rule": "A Burst and a Mirage can each be set once per turn, independently of each other.",
+      "source": "EN Eternal manual 17.0, PDF p. 22",
+      "status": "enforced",
+      "test": "rules_audit_core.test.mjs:RA-01"
+    },
+    {
+      "id": "RA-GW-NO-CORE-MOVE",
+      "rule": "No core, the Soul Core included, is moved onto or off a Grandwalker/Grandstone Nexus by a free core move.",
+      "source": "EN Eternal manual 17.0, PDF pp. 26, 40",
+      "status": "enforced",
+      "test": "rules_audit_core.test.mjs:RA-02",
+      "note": "Audit 2026-11-12: conflict fixed. The Soul Core could be moved onto a Grandwalker Nexus and back (05c-intent.js intentCore ops soul/unsoul)."
+    },
+    {
+      "id": "RA-GW-NO-PAY",
+      "rule": "Cores on a Grandwalker/Grandstone Nexus, the Soul Core included, cannot pay a cost.",
+      "source": "EN Eternal manual 17.0, PDF p. 25",
+      "status": "enforced",
+      "test": "rules_audit_core.test.mjs:RA-03",
+      "note": "Audit 2026-11-12: conflict fixed. A Soul Core on a Grandwalker Nexus counted as available and could pay (06-rules.js freeTotal/takeCores, 05b-decide.js validPayPlan/validPlace, 10-modals.js webPayment)."
+    },
+    {
+      "id": "RA-NEXUS-ZERO",
+      "rule": "A Nexus is deployed with 0 cores (Lv1); its cost is paid.",
+      "source": "EN Eternal manual 17.0, PDF p. 20",
+      "status": "enforced",
+      "test": "rules_audit_core.test.mjs:RA-04"
+    },
+    {
+      "id": "RA-ATTACK-LEGAL",
+      "rule": "Only a refreshed Spirit attacks and is exhausted on the declaration; a Spirit summoned this turn may attack; there is no Attack Step on the first turn.",
+      "source": "EN Eternal manual 17.0, PDF pp. 18, 28",
+      "status": "enforced",
+      "test": "rules_audit_core.test.mjs:RA-05"
+    },
+    {
+      "id": "RA-BLOCK-BP",
+      "rule": "The blocker is exhausted; lower BP is destroyed, equal BP destroys both; a blocked attack takes no Life.",
+      "source": "EN Eternal manual 17.0, PDF pp. 28-29",
+      "status": "enforced",
+      "test": "rules_audit_core.test.mjs:RA-06"
+    },
+    {
+      "id": "RA-FLASH-MAGIC",
+      "rule": "Flash Timing takes only Flash effects of Magic; the Main Step takes Main and Flash effects.",
+      "source": "EN Eternal manual 17.0, PDF pp. 13, 30",
+      "status": "enforced",
+      "test": "rules_audit_core.test.mjs:RA-07"
     }
   ]
 }

@@ -86,7 +86,7 @@ function validPayPlan(p, c, plan) {
   const by = Object.entries(plan.by); let n = (plan.reserve | 0) + (plan.rsoul ? 1 : 0) + (plan.fsoul ? 1 : 0);
   if ((plan.reserve | 0) < 0 || (plan.reserve | 0) > p.reserve.n || (plan.rsoul && !p.reserve.soul)) return false;
   for (const [u, k] of by) { const f = fieldList(p).find(x => x.uid === Number(u)); if (!f || !(k > 0) || k > freeCores(f)) return false; n += k; }
-  if (plan.fsoul && !fieldList(p).some(f => f.uid === plan.fsoul && f.soul)) return false;
+  if (plan.fsoul && !fieldList(p).some(f => f.uid === plan.fsoul && f.soul && !isGW(f))) return false;
   return n === c;
 }
 /** Manual placement (plan.place, same shape as a payment): the cores the new Spirit takes after the payment, at least L, from what is left. */
@@ -96,7 +96,7 @@ function validPlace(p, plan, L) {
   if ((q.reserve | 0) < 0 || (q.reserve | 0) > p.reserve.n - (plan.reserve | 0)) return false;
   if (q.rsoul && (!p.reserve.soul || plan.rsoul)) return false;
   for (const [u, k] of Object.entries(q.by)) { const f = fieldList(p).find(x => x.uid === Number(u)); if (!f || !(k > 0) || k > freeCores(f) - ((plan.by || {})[u] | 0)) return false; n += k; }
-  if (q.fsoul && (plan.fsoul === q.fsoul || !fieldList(p).some(f => f.uid === q.fsoul && f.soul))) return false;
+  if (q.fsoul && (plan.fsoul === q.fsoul || !fieldList(p).some(f => f.uid === q.fsoul && f.soul && !isGW(f)))) return false;
   return n >= (L || 0);
 }
 async function askPayment(card, c, L) {

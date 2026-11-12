@@ -6,7 +6,7 @@ const fieldList = p => p.spirits.concat(p.nexus);
    counted as cores on the Field; only effects put them on / take them off. The Soul Core is not covered by these pages and is left as it was. */
 const isGW = f => { const k = CARDS[f.id]; return !!k && k.type === 'Nexus' && (k.families || []).some(x => x === 'Grandwalker' || x === 'Grandstone'); };
 const freeCores = f => isGW(f) ? 0 : f.cores;                   // normal cores of a card that the player may use or move
-const freeTotal = f => freeCores(f) + (f.soul ? 1 : 0);
+const freeTotal = f => freeCores(f) + (f.soul && !isGW(f) ? 1 : 0);      // GW Nexus cores, Soul Core included, never pay (manual p. 25)
 const totalCores = i => i.cores + (i.soul ? 1 : 0);
 const reserveTotal = p => p.reserve.n + (p.reserve.soul ? 1 : 0);
 const minCores = card => (isSpiritForm(card) ? card.levels[0].cores : 0);
@@ -323,7 +323,7 @@ function takeCores(p, n, excludeUid) {
     if (p.reserve.soul) { p.reserve.soul = false; got.soul = true; continue; }
     const any = cands().filter(f => freeCores(f) > 0);
     if (any.length) { any[0].cores--; got.n++; continue; }
-    const sc = cands().filter(f => f.soul);
+    const sc = cands().filter(f => f.soul && !isGW(f));      // GW Nexus cores never pay costs (manual p. 25)
     if (sc.length) { sc[0].soul = false; got.soul = true; continue; }
     break;
   }

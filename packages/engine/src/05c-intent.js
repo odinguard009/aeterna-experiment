@@ -131,11 +131,11 @@ async function intentCore(p, f, op) {
   if (op === 'add') ok = !gw && addCore(p, f);
   else if (op === 'remove') ok = !gw && removeCore(p, f);
   else if (op === 'soul') {
-    if (f.soul) return false;
+    if (f.soul || gw) return false;
     const r = moveSoulTo(p, f); ok = r === 'ok';
     if (!ok) await info('Soul Core', r === 'deplete' ? 'Moving the Soul Core would deplete the Spirit it is on. Use Swap instead.' : 'The Soul Core is not available.', p.key);
   } else if (op === 'unsoul') {
-    if (!f.soul) return false;
+    if (!f.soul || gw) return false;
     const r = returnSoul(p, f); ok = r !== 'deplete';
     if (!ok) await info('Soul Core', 'Returning the Soul Core would deplete this Spirit. Swap it with a normal core first.', p.key);
   } else if (op === 'swaphere') {
