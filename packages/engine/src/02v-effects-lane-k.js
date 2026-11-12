@@ -566,10 +566,10 @@ FX_ACTIONS.OWN_NEXUS_CORE_TO_VOID = {
 
 /* v330+ NEXUS_LOCK {costLe}: "until your next Start Step, the effects of every opposing Cost N or less Nexus can't activate" (flag on the locking player, cleared in beginTurn of that player; read by `activatable`). */
 FX_ACTIONS.NEXUS_LOCK = {
-  chk: a => Object.keys(a).every(k => ['do', 'if', 'costLe'].includes(k)) && Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 20,
-  txt: a => `until your next Start Step, the effects of every opposing Cost ${a.costLe} or less Nexus can't activate`,
+  chk: a => Object.keys(a).every(k => ['do', 'if', 'costLe', 'lv1'].includes(k)) && (a.lv1 === true ? a.costLe == null : Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 20),      // v617 lv1: only the [LV1] effects
+  txt: a => `until your next Start Step, the ${a.lv1 ? 'LV1 effects of every opposing' : `effects of every opposing Cost ${a.costLe} or less`} Nexus can't activate`,
   can: () => true,
-  run: async (c, a) => { c.p.nexusLockLe = Math.max(c.p.nexusLockLe == null ? -1 : c.p.nexusLockLe, a.costLe); c.ctx.did = true; log(`${CARDS[c.src.id].name}: opposing Cost ${a.costLe} or less Nexus effects can't activate until ${poss(c.p)} next Start Step.`); } };
+  run: async (c, a) => { if (a.lv1) { c.p.nexusLockLv1 = true; c.ctx.did = true; log(`${CARDS[c.src.id].name}: opposing Nexus LV1 effects can't activate until ${poss(c.p)} next Start Step.`); return; } c.p.nexusLockLe = Math.max(c.p.nexusLockLe == null ? -1 : c.p.nexusLockLe, a.costLe); c.ctx.did = true; log(`${CARDS[c.src.id].name}: opposing Cost ${a.costLe} or less Nexus effects can't activate until ${poss(c.p)} next Start Step.`); } };
 
 /* v398 LIFE_SYMBOL_SHIELD {symbolsGe, battle?}: "during this battle/turn, your Life can't be reduced by the attacks of opposing Spirits/Ultimates with N symbols or more" (BS75-069 Charged Crystal Cave) */
 FX_ACTIONS.LIFE_SYMBOL_SHIELD = { chk: a => ((Number.isInteger(a.symbolsGe) && a.symbolsGe >= 1 && a.symbolsGe <= 5) || (a.printed === true && a.symbolsGe == null)) && (a.battle == null || a.battle === true),      // v592 printed: "... by opposing Spirits/Ultimates with printed effects"

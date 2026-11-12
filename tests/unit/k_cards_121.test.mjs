@@ -920,3 +920,21 @@ test('K-1763 BS60-073: LV1 BP destruction limit +5000 in an Attack Step with The
   assert.equal(r.noGlow, 5000, j); assert.equal(r.glow, 10000, j); assert.equal(r.main, 5000, j);
   assert.equal(r.sf, 1, j); assert.equal(r.other, 0, j);
 });
+
+test('K-1764 BS60-048: while set, a Golden Cloud counter increase stops the LV1 effects of opposing Nexuses until your next Start Step', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const ids = Object.keys(BS.CARDS), gc = ids.find(id => BS.CARDS[id].type === 'Spirit' && (BS.CARDS[id].families || []).includes('Golden Cloud') && BS.CARDS[id].levels.length && !BS.CARDS[id].token);
+    const plain = ids.find(id => BS.CARDS[id].type === 'Spirit' && !(BS.CARDS[id].effects || []).length && !BS.CARDS[id].token && BS.CARDS[id].levels.length && !(BS.CARDS[id].families || []).includes('Golden Cloud'));
+    const go = async srcId => { ${setup} const m = BS.mkInst('BS60-048'); m.mirage = true; P.mirage = m; P.nexusLockLv1 = false;
+      await BS.runActions({ p: P, opp: O, src: BS.mkInst(srcId), ctx: {} }, { actions: [{ do: 'COUNTER', n: 1 }] }); await BS.flushBursts();
+      const a = BS.mkInst('BS44-CP02'); a.cores = 4; const d = BS.mkInst('BS12-063'); O.nexus = [a, d]; O.hand = []; O.deck = Array.from({ length: 4 }, () => BS.mkInst(plain));
+      const act = BS.activatable(O, a, 'MAIN').length; await BS.fireFx(O, 'SUMMONED', d); await BS.flushBursts();
+      return [!!P.nexusLockLv1, act, O.hand.length]; };
+    return { gc: await go(gc), other: await go(plain), partial: BS.CARDS['BS60-048'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.equal(r.partial, false, j);
+  assert.deepEqual(r.gc, [true, 0, 0], j);
+  assert.equal(r.other[0], false, j); assert.ok(r.other[1] > 0, j); assert.equal(r.other[2], 1, j);
+});

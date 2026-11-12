@@ -3880,6 +3880,25 @@
   ],
   "effects": [
    {
+    "trigger": "COUNTER_UP",
+    "zone": "mirage",
+    "match": {
+     "family": [
+      "Golden Cloud"
+     ],
+     "typeAny": [
+      "Spirit",
+      "Nexus"
+     ]
+    },
+    "actions": [
+     {
+      "do": "NEXUS_LOCK",
+      "lv1": true
+     }
+    ]
+   },
+   {
     "trigger": "LEAVES",
     "lv": [
      1,
@@ -3893,15 +3912,15 @@
     ]
    }
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Mirage|Cost 2 ()}} During Set When your counter increases via your \"Golden Cloud\" family Spirit/Nexus effect, until your next Start Step, the LV1 effects of every opposing Nexus can't activate."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "mirage": {
+   "cost": 2
+  }
  },
  {
   "id": "BS60-049",
