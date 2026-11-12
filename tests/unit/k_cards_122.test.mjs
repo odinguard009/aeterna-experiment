@@ -111,3 +111,19 @@ test('K-1786 BS60-X08 The PhoenixPrincess Feaniel: on Advent draws four from the
     return { gc: !!gc, has, adv, low, oc }; })()`);
   assert.deepEqual(r, { gc: true, has: 1, adv: [3, 3, 1, true], low: [5, 1], oc: [4, 1, 0, true] }, JSON.stringify(r));
 });
+
+test('K-1787 BS60-X09 The GrandseaPrince Gaburu-Shack: advented on your attack step, opposing cards cost +1 per two counters (not unadvented, not on the opposing turn); OC 9 attack destroys up to total cost 15 past a can\'t-be-destroyed static, which a plain destroy does not beat', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${setup}
+    const mag = BS.mkInst(Object.keys(BS.CARDS).find(i => BS.CARDS[i].type === 'Magic' && !BS.CARDS[i].partial && BS.CARDS[i].cost >= 3));
+    const x = BS.mkInst('BS60-X09'); x.cores = 1; x.under = [BS.mkInst('BS60-065')]; P.spirits = [x]; P.count = 5; O.spirits = [];
+    const base = (() => { const u = x.under; x.under = []; const v = effCost(O, BS.CARDS[mag.id]); x.under = u; return v; })();
+    const adv = effCost(O, BS.CARDS[mag.id]); G.active = O.key; const oppT = effCost(O, BS.CARDS[mag.id]); G.active = P.key;
+    const pid = Object.keys(BS.CARDS).find(i => { const k = BS.CARDS[i]; return k.type === 'Spirit' && !k.partial && k.cost <= 7 && (k.effects || []).some(e => e.trigger === 'STATIC' && e.flag === 'NO_DESTROY_OPP' && !e.if && !e.match && (!e.lv || e.lv.includes(1))); });
+    const mk = () => { const t = BS.mkInst(pid); t.cores = BS.CARDS[pid].levels[0].cores || 1; O.spirits = [t]; return t; };
+    let t = mk(); await BS.runActions({ p: P, opp: O, src: x, ctx: {} }, { actions: [{ do: 'DESTROY_TOTAL', byCost: true, total: 15 }] }); const plain = O.spirits.includes(t);
+    t = mk(); P.count = 8; await BS.fireFx(P, 'ATTACKS', x, {}); const low = O.spirits.includes(t);
+    t = mk(); P.count = 9; await BS.fireFx(P, 'ATTACKS', x, {}); const oc = O.spirits.includes(t);
+    return { pid: !!pid, tax: [adv - base, oppT - base], plain, low, oc }; })()`);
+  assert.deepEqual(r, { pid: true, tax: [2, 0], plain: true, low: true, oc: false }, JSON.stringify(r));
+});

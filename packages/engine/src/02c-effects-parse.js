@@ -223,9 +223,11 @@ function parseEffects(arr) {
         o.n = e.n;
       }
       if (e.flag === 'SUMMON_TAX') {                              // v180 "the opponent can't summon <match> unless they pay N extra cost" (effCost of the opposing player)
-        if (!Number.isInteger(e.n) || e.n < 1 || e.n > 3) return { error: 'SUMMON_TAX needs a whole-number "n" (1-3)' };
+        if (e.perCounter != null) { if (e.n != null || !Number.isInteger(e.perCounter) || e.perCounter < 1 || e.perCounter > 5) return { error: 'SUMMON_TAX perCounter needs a whole number 1-5 and no "n"' }; o.perCounter = e.perCounter; }      // v640
+        else if (!Number.isInteger(e.n) || e.n < 1 || e.n > 3) return { error: 'SUMMON_TAX needs a whole-number "n" (1-3)' };
         if (!o.match) return { error: 'SUMMON_TAX needs a "match"' };
-        o.n = e.n;
+        if (e.n != null) o.n = e.n;
+        if (e.anyType != null) { if (e.anyType !== true) return { error: 'SUMMON_TAX anyType must be true' }; o.anyType = true; }
       }
       if (e.flag === 'NO_ATTACK_LIFE') {                          // v0.186 attacks of Cost N or less Spirits can't reduce either Life
         if (e.costIn != null) {                                   // v308 costIn [3,4] + noTribute: "Cost 3/4 Spirits without Tribute"
