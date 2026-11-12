@@ -109,7 +109,7 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | BS50-X10 Grandwalker Anubis | Grandwalker | 地竜 | Terra Dragon |  | 49 | 49 | 8 | 16% | 153 | 64 |
 | BS50-X10 Grandwalker Anubis | Grandwalker | 天渡 | Celeste |  | 177 | 177 | 10 | 6% | 177 | 10 |
 | BS50-X10 Grandwalker Anubis | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |
-| BS50-X11 Grandwalker Tsukuyomi | Grandwalker | 魔影 | Evil Shadow |  | 90 | 90 | 6 | 7% | 173 | 28 |
+| BS50-X11 Grandwalker Tsukuyomi | Grandwalker | 魔影 | Evil Shadow |  | 90 | 90 | 7 | 8% | 173 | 29 |
 | BS50-X11 Grandwalker Tsukuyomi | Grandwalker | 妖戒 | Youkai |  | 21 | 21 | 3 | 14% | 55 | 17 |
 | BS50-X11 Grandwalker Tsukuyomi | Grandwalker | 天渡 | Celeste |  | 177 | 177 | 10 | 6% | 177 | 10 |
 | BS50-X11 Grandwalker Tsukuyomi | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |

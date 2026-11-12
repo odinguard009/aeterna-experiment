@@ -12616,7 +12616,6 @@
     "SD59-X01",
     "BS60-010",
     "BS60-017",
-    "BS60-022",
     "BS60-044",
     "BS60-X02",
     "SD60-001",
@@ -12707,7 +12706,6 @@
     "SD59-RV002",
     "SD59-RV004",
     "BS60-017",
-    "BS60-022",
     "BS60-X02",
     "SD60-001",
     "SD60-002",
@@ -50843,7 +50841,7 @@
     "name": "The Hermit-Ritter Rainerio",
     "type": "Spirit",
     "cost": 6,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS60-X02",

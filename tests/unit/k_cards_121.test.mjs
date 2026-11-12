@@ -758,3 +758,17 @@ test('K-1754 ADVENT from the Trash (Can\'t Stack) + DESTROY_OWN_NEXUS noFx (BS60
   assert.deepEqual(r.blue, [1, 0], j); assert.deepEqual(r.red, [0, 1], j); assert.deepEqual(r.two, [1, 1], j);
   assert.deepEqual(r.hit, [0, 0, false], j); assert.deepEqual(r.none, [1, 0, false], j);
 });
+
+test('K-1755 BS60-022 When Set: purple top draws, white top returns an opposing Spirit', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const ids = Object.keys(BS.CARDS), sp = id => BS.CARDS[id].type === 'Spirit' && (BS.CARDS[id].levels || []).length && !(BS.CARDS[id].effects || []).length && !BS.CARDS[id].token;
+    const col = k => ids.find(id => sp(id) && BS.CARDS[id].symbol === k && (BS.CARDS[id].colors || [k]).length === 1);
+    const set = async k => { ${setup} const m = BS.mkInst('BS60-022'); m.mirage = true; P.mirage = m; P.hand = []; P.deck = [BS.mkInst(col(k)), BS.mkInst(col('red'))]; const t = BS.mkInst(col('red')); t.cores = 1; O.spirits = [t];
+      await BS.fireFx(P, 'MIRAGE_SET', m); return [P.hand.length, O.spirits.includes(t)]; };
+    return { p: await set('purple'), w: await set('white'), r: await set('red'), partial: BS.CARDS['BS60-022'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.equal(r.partial, false, j);
+  assert.deepEqual(r.p, [1, true], j); assert.deepEqual(r.w, [0, false], j); assert.deepEqual(r.r, [0, true], j);
+});

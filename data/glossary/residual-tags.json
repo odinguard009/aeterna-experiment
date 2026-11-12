@@ -51463,16 +51463,6 @@
   "K_BURST",
   "T_SUMMONED"
  ],
- "BS60-022": [
-  "A_BOUNCE",
-  "A_SYMBOL",
-  "A_SYMBOL_PLUS",
-  "C_LEVEL",
-  "K_MIRAGE",
-  "K_ULTIMATE",
-  "T_ATTACKS",
-  "T_MIRAGE_LIFE"
- ],
  "BS60-024": [
   "A_SOUL_STATE",
   "C_CONTROL",
