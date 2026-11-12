@@ -4,6 +4,17 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.233.2
+- Lane: rules audit (owner request 2026-11-12, "audit engine and effects against the Battle Spirits rules"); no card change.
+- **Rules audit, first slices: 11 of the rules on EN Eternal manual 17.0 PDF pp. 13-59 checked with new scenario tests (RA-01..11, `tests/unit/rules_audit_core.test.mjs`, expected values written from the manual), 2 conflicts found, 2 fixed.**
+  - Fixed: the Soul Core could be moved onto a Grandwalker/Grandstone Nexus and back with the free core buttons (manual: no core is moved onto or off one, PDF pp. 26, 40).
+  - Fixed: a Soul Core on a Grandwalker/Grandstone Nexus counted as available and could pay a cost (manual: cores there never pay, PDF p. 25). Root fix in the shared core count, the auto payment, the payment plan check and the payment picker.
+  - Matched the manual already: Burst and Mirage once per turn each, a Nexus at 0 cores, attack legality (refreshed, exhausted on declaring, summoned this turn may attack, none on turn 1), block and BP results, Main/Flash Magic timing (Flash effects are usable in the Main Step too), Ultimate Summoning Condition and Lv3 cores, the Ultimate symbol reduces only Ultimate reduction, U-Trigger hit only on a lower cost, Heavy Exhaust needs two Refreshes.
+  - Checked by reading the code only (no new test): Flash Timing order (defender first, alternating, ends after two passes in a row), simultaneous effects (the turn player orders the whole pool, the opponent's effects too; derived effects first), the battle ending when the attacker or blocker leaves.
+  - Ledger: 11 new entries `RA-*` in `data/kb/rule-obligations.json` (74 rules, 0 open, 18 partial); the stale "OPEN-MECHANICS" entry (Ultimate, Seal, Heavy Exhaust, Unstackable listed as not built) now points at the tests. Notes: `docs/manual-notes.md` section "Rules audit 2026-11-12" (PDF page index, which differs from the page numbers of the older sections).
+- Still open (recorded, not changed): a human player is not asked which Life core goes when the Soul Core is in the Life (the engine always removes a normal core first, a legal choice; SEAL-48); (When Destroyed) resolves after the card is in the Trash (WHEN-DESTROYED); (When Blocks) of a Spirit hit by a targeted attack was not checked against the official Q&A.
+- Not done: the rest of the audit (FAQ pp. 61-71, Brave, Advent, Rebirth, Contract, Grandwalker effects, per-action effect checks). Regression run 165 (main at v0.233.1) was still running when this was written.
+
 ## v0.233.1
 - Lane: U (owner report 2026-11-12, three requests; no card change)
 - **Alternative art shows again and can be the card's picture in battle.** The wiki address used for the pictures (Special:FilePath) answers 403 to browsers, so every variant thumbnail failed and removed itself, and a picked variant left battle cards without a picture. The build now stores the MediaWiki hash folder of each variant file, and the game loads the static picture path, which loads in Chromium here (checked on 26RBS01-011: both variants loaded, the picked one is drawn on the hand and field cards). A variant that still fails falls back to the card's own picture. Two glitches fixed on the card page: the original thumbnail showed the picked variant, and the "Art · N available" count did not follow thumbnails that failed. Tests AA04, AA05 (`tests/unit/alt_art_prefer.test.mjs`; both fail without the fix).
