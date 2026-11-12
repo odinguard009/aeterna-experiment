@@ -51622,11 +51622,6 @@
   "M_OPTIONAL",
   "M_THEN"
  ],
- "BS60-084": [
-  "A_COUNTER",
-  "C_LEVEL",
-  "S_UNAFFECTED"
- ],
  "BS60-087": [
   "A_SOUL_STATE",
   "C_CONTROL",

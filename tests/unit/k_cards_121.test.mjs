@@ -1041,3 +1041,18 @@ test('K-1770 BS60-076: unaffected while the opponent has four counters or less; 
   assert.deepEqual([r.imm4, r.imm5], [true, false], j);
   assert.deepEqual([r.bc, r.other], [2, 0], j);
 });
+
+test('K-1771 BS60-084: Hand unaffected at five cards or less, End Step counter +1 at five or less, LV2 Azure Wave Spirits at highest level during your Attack Step', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const ids = Object.keys(BS.CARDS), sp = ids.find(id => { const k = BS.CARDS[id]; return k.type === 'Spirit' && !(k.effects || []).length && !k.token; }),
+      aw = ids.find(id => { const k = BS.CARDS[id]; return k.type === 'Spirit' && (k.families || []).includes('Azure Wave') && (k.lv || k.levels || []).length >= 3; });
+    const es = async h => { ${setup} const n = BS.mkInst('BS60-084'); P.nexus = [n]; P.count = 0; P.hand = Array.from({ length: h }, () => BS.mkInst(sp)); await BS.fireFx(P, 'END_STEP', null, {}); await BS.flushBursts(); return P.count; };
+    const lv = (step, cores) => { ${setup} const n = BS.mkInst('BS60-084'); n.cores = cores; P.nexus = [n]; const a = BS.mkInst(aw); a.cores = 1; P.spirits = [a]; G.step = step; return BS.lvNo(a); };
+    return { h5: await es(5), h6: await es(6), atk2: lv(5, 2), main2: lv(4, 2), atk1: lv(5, 1), partial: BS.CARDS['BS60-084'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.equal(r.partial, false, j);
+  assert.deepEqual([r.h5, r.h6], [1, 0], j);
+  assert.ok(r.atk2 > r.main2, j); assert.equal(r.main2, r.atk1, j);
+});
