@@ -200,3 +200,16 @@ test('RA-14 no Advent onto a Brave or a Nexus treated as a Spirit (Advent FAQ Q2
   })()`);
   assert.deepEqual(r, [0, 1, true]);
 });
+
+test('RA-15 a combined Spirit leaves the Field: its Brave stays as a Spirit when its Lv1 cores can be paid and continues the attack; else it goes with the Spirit (manual PDF p. 36, Brave FAQ Q3)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${main}
+    const s = BS.mkInst('BS60-008'), b = BS.mkInst('BS53-064'); s.cores = 1; s.brave = b; P.spirits = [s]; P.reserve.n = 0; G.battleNo = 9; G.attacker = s;
+    BS.removeSpirit(P, s, 'destroyed', true);
+    const kept = [P.spirits.includes(b), b.cores, P.trash.includes(b), G.attacker === b, successor(P, s) === b];
+    const s2 = BS.mkInst('BS60-008'), b2 = BS.mkInst('BS53-064'); s2.cores = 0; s2.brave = b2; P.spirits = [s2]; P.reserve.n = 0; P.reserve.soul = false; G.attacker = null;
+    BS.removeSpirit(P, s2, 'destroyed', true);
+    return [kept, [P.spirits.includes(b2), P.trash.includes(b2)]];
+  })()`);
+  assert.deepEqual(r, [[true, 1, false, true, true], [false, true]]);
+});

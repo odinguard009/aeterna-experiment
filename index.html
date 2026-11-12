@@ -4212,6 +4212,19 @@ function bounceCard(owner, t, to) {                   // return a field card to 
   if (wasSpirit && to !== 'deckBottom' && to !== 'deckTop') ownReturned(owner, t);
   log(`${poss(owner)} ${CARDS[t.id].name} returns to the ${to === 'deckBottom' ? 'bottom of the Deck' : to === 'deckTop' ? 'top of the Deck' : 'Hand'}.`);
 }
+/* The Spirit leaves the Field: its Brave goes to the same place, or stays as a Spirit when cores for its Lv1 are moved onto it (manual p. 36, "When a Brave Spirit Leaves the Field").
+   House reading (no prompt; every caller is synchronous): the Brave stays whenever the Reserve alone pays its Lv1 cores, for both players;
+   it stays refreshed, and in a battle it continues the attack/block (successor(), Brave FAQ Q3). shortcut: no "let it go" choice, add one with an async leave path. */
+function shedBrave(p, s, zone) {
+  const b = s.brave; if (!b) return; s.brave = null;
+  const k = CARDS[b.id], need = k.levels && k.levels.length ? minCores(k) : -1;
+  if (need >= 0 && CARDS[s.id].type === 'Spirit' && p.reserve.n >= need && G && !G.over) {
+    p.reserve.n -= need; b.cores = need; b.soul = false; b.exhausted = false; p.spirits.push(b);
+    s.keptBrave = { b, n: G.battleNo }; if (G.attacker === s) G.attacker = b; if (G.blocker === s) G.blocker = b;
+    log(`${k.name} stays on the Field as a Spirit (${need} core${need === 1 ? '' : 's'} from the Reserve).`); return;
+  }
+  zone.push(b); log(`${CARDS[b.id].name} leaves the Field with it.`);
+}
 const FX_ACTIONS = {
   BOUNCE_OPP: { chk: a => ['hand', 'deckBottom', 'deckTop'].includes(a.to) && (a.match == null || hasMatch(a.match)) && ['spirit', 'any', 'nexus'].includes(a.kind) && (a.lv == null || (Array.isArray(a.lv) && a.lv.length > 0 && a.lv.every(x => Number.isInteger(x) && x >= 1 && x <= 4))) && (a.ultLv == null || (Array.isArray(a.ultLv) && a.ultLv.length > 0 && a.ultLv.every(x => Number.isInteger(x) && x >= 1 && x <= 4))) && (a.notColor == null || typeof a.notColor === 'string') && (a.costLeSubject == null || a.costLeSubject === true) && (a.exhaustedOnly == null || a.exhaustedOnly === true) && (a.ignoreImmune == null || a.ignoreImmune === true) && (a.costLe == null || (Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 30)) && (a.bpLe == null || (Number.isInteger(a.bpLe) && a.bpLe >= 1000 && a.bpLe <= 100000)) && (a.n == null || (Number.isInteger(a.n) && a.n >= 2 && a.n <= 3)) && (a.upTo == null || (a.upTo === true && a.n != null)) && (a.spiritCore == null || (a.spiritCore === true && a.kind === 'any' && a.n == null)) && (a.nexusSymbol == null || (COLORS.includes(a.nexusSymbol) && a.kind === 'any' && a.n == null)) && (a.bpPer == null || (a.bpLe != null && Number.isInteger(a.bpPer.n) && typeof a.bpPer.keyword === 'string')) && (a.bpLeSelf == null || (a.bpLeSelf === true && a.bpLe == null)) && (a.symbolsGe == null || (Number.isInteger(a.symbolsGe) && a.symbolsGe >= 1 && a.symbolsGe <= 5)) && (a.all == null || (a.all === true && a.kind !== 'nexus' && a.n == null && a.upTo == null)) && (a.blockedOnly == null || (a.blockedOnly === true && a.kind === 'spirit' && a.n == null && a.all == null)),      // v269 blockedOnly: "the Spirit this Spirit blocks" (only the attacker of the block)
     txt: a => `return ${a.n || 'an'} opposing ${a.lv ? 'LV' + a.lv.join('/') + ' ' : ''}${a.ultLv ? '(Ultimates: LV' + a.ultLv.join('/') + ') ' : ''}${a.kind === 'any' ? 'Spirit/Nexus' : 'Spirit'}${a.costLeSubject ? ' with cost equal or inferior to the attacking card' : ''}${a.costLe != null ? ' with cost ' + a.costLe + ' or less' : ''}${a.bpLe != null ? ' with ' + a.bpLe + ' BP or less' : ''}${a.bpLeSelf ? ' with BP equal or inferior to this Spirit\'s' : ''} to the ${a.to === 'hand' ? 'Hand' : 'bottom of the Deck'}${a.all ? ' (every matching Spirit)' : ''}`,
@@ -4964,7 +4977,7 @@ const cadvFree = (p, inst) => { const sp = CARDS[inst.id].contractAdvent; return
 const advTiming = (p, spec, where) => where === 'fx' ? !handFlashLocked(p) : (where === 'flash' ? (spec.turn === 'EITHER' || G.active === p.key) : (G.active === p.key));      // v602 'fx': an effect's Contract Advent (ADVENT_HAND) ignores the card's own timing
 const soulAdventOK = (p, inst) => p.soulState.includes(inst) && p.csAdventTurn === G.turnNo && (CARDS[inst.id].families || []).includes('Awakened Dragon');   // Contract Field: this turn only
 const cadvSources = p => p.hand.concat(p.csAdventTurn === G.turnNo ? p.soulState : []).filter(h => CARDS[h.id].contractAdvent);
-/* rules audit 2026-11-12, Advent FAQ Q2 (manual PDF p. 71): no Advent onto a Brave or a Nexus that is treated as a Spirit (only a card spec with nexus:true targets p.nexus). */
+/* rules audit 2026-11-12, manual 17.0 FAQ "About Advent", question 2: no Advent onto a Brave or a Nexus that is treated as a Spirit (only a card spec with nexus:true targets p.nexus). */
 function contractAdventTargets(p, inst, where) {
   const spec = CARDS[inst.id].contractAdvent; if (!spec || !(p.hand.includes(inst) || soulAdventOK(p, inst)) || !advTiming(p, spec, where)) return [];
   if (p.count < (spec.counterGe || 0)) return [];
@@ -4974,7 +4987,7 @@ function contractAdventTargets(p, inst, where) {
 }
 /* v568 contractAdvent.costIn (original cost list) / orNexus (family): Advent2 - "either send the Soul Core to the Trash, or put a core from your <family> Grandwalker Nexus to a Spirit" (the Soul Core is used when it can be taken, else the Nexus core goes onto the adventing card) */
 const advNexus = (p, spec) => spec.orNexus ? p.nexus.find(n => n.cores > 0 && isGW(n) && (CARDS[n.id].families || []).includes(spec.orNexus)) || null : null;
-/* v632 caSrc ("Contract Pre-Advent/Spirit", manual PDF pp. 50, 55): an effect with caSrc:true also works as an effect of the Spirit that
+/* v632 caSrc ("Contract Pre-Advent/Spirit", manual 17.0 sections "Contract Advent" and "Soul State"): an effect with caSrc:true also works as an effect of the Spirit that
    Contract Advented onto this card (f.caSrc = that card, still underneath), at any LV of that Spirit; never under a normal Advent.
    The clone keeps the partner instance (caInst) so "once per turn" and (Can't Stack) count the partner card, not the adventing Spirit (FAQ Q3). */
 function caEntries(u) {
@@ -12088,10 +12101,6 @@ function braveRecheck(p, s) {               // the combined Spirit no longer mee
   if (canSeparate(p, s)) { separateBrave(p, s); return; }
   s.brave = null; p.trash.push(b); log(`${CARDS[b.id].name} separates and goes to the Trash (no cores for Lv1).`);
 }
-function shedBrave(p, s, zone) {             // the Spirit leaves the Field: its Brave goes to the same place (manual p. 36)
-  const b = s.brave; if (!b) return; s.brave = null;
-  zone.push(b); log(`${CARDS[b.id].name} leaves the Field with it.`);
-}
 /* Tokens (Eternal manual p. 56-57 + official "How to Use Token Cards" page): prepared outside the Deck before the game (no limit per kind,
    not refilled during the game); placed only by "send out" effects, without paying the cost but with cores for at least Lv1 from the
    Field or Reserve (not a summon); on the Field a Token Spirit is a Spirit; when it leaves the Field it returns to the Token supply. */
@@ -12760,7 +12769,7 @@ function checkInvariants() {
    BATTLE  (declare -> flash -> block -> flash -> resolution)
    --------------------------------------------------------------------- */
 /* Flash Timing: the defending player gets priority first; every cast gives the other player a chance to respond; it ends when both pass in a row. */
-const successor = (p, inst) => p.spirits.includes(inst) ? inst : (p.spirits.find(x => x.under.includes(inst)) || null);   // an Advent keeps the battle going with the card on top
+const successor = (p, inst) => p.spirits.includes(inst) ? inst : (p.spirits.find(x => x.under.includes(inst)) || (inst.keptBrave && inst.keptBrave.n === G.battleNo && p.spirits.includes(inst.keptBrave.b) ? inst.keptBrave.b : null));   // an Advent keeps the battle going with the card on top; a Brave left on the Field continues it (manual p. 36)
 const FLASH_PLAY_CAP = 60;
 async function flashTiming(attKey, att, blk) {
   const order = [other(attKey), attKey];

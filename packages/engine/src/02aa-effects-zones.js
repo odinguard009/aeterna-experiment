@@ -39,3 +39,16 @@ function bounceCard(owner, t, to) {                   // return a field card to 
   if (wasSpirit && to !== 'deckBottom' && to !== 'deckTop') ownReturned(owner, t);
   log(`${poss(owner)} ${CARDS[t.id].name} returns to the ${to === 'deckBottom' ? 'bottom of the Deck' : to === 'deckTop' ? 'top of the Deck' : 'Hand'}.`);
 }
+/* The Spirit leaves the Field: its Brave goes to the same place, or stays as a Spirit when cores for its Lv1 are moved onto it (manual p. 36, "When a Brave Spirit Leaves the Field").
+   House reading (no prompt; every caller is synchronous): the Brave stays whenever the Reserve alone pays its Lv1 cores, for both players;
+   it stays refreshed, and in a battle it continues the attack/block (successor(), Brave FAQ Q3). shortcut: no "let it go" choice, add one with an async leave path. */
+function shedBrave(p, s, zone) {
+  const b = s.brave; if (!b) return; s.brave = null;
+  const k = CARDS[b.id], need = k.levels && k.levels.length ? minCores(k) : -1;
+  if (need >= 0 && CARDS[s.id].type === 'Spirit' && p.reserve.n >= need && G && !G.over) {
+    p.reserve.n -= need; b.cores = need; b.soul = false; b.exhausted = false; p.spirits.push(b);
+    s.keptBrave = { b, n: G.battleNo }; if (G.attacker === s) G.attacker = b; if (G.blocker === s) G.blocker = b;
+    log(`${k.name} stays on the Field as a Spirit (${need} core${need === 1 ? '' : 's'} from the Reserve).`); return;
+  }
+  zone.push(b); log(`${CARDS[b.id].name} leaves the Field with it.`);
+}

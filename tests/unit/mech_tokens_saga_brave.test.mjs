@@ -82,10 +82,10 @@ test('K12 a depleted Token returns to the supply', async () => {
   const r = await ev(`const t = BS.sendToken(P, RAD); t.cores = 0; BS.checkDepletion(P); return [P.spirits.length, P.trash.length, P.tokens[RAD]];`);
   assert.deepEqual(r, [0, 0, 10]);
 });
-test('K13 a Brave can combine with a Token Spirit; when the Token leaves, the Brave goes to the Trash', async () => {
+test('K13 a Brave can combine with a Token Spirit; when the Token leaves, the Brave stays as a Spirit when its Lv1 cores can be paid (manual p. 36)', async () => {
   const r = await ev(`const t = BS.sendToken(P, RAD), b = sp('K-SW'); const fits = BS.braveFits(b, t); BS.combineBrave(P, b, t); BS.removeSpirit(P, t, 'destroyed', true);
-    return [fits, P.trash.map(x => x.id), P.tokens[RAD]];`);
-  assert.deepEqual(r, [true, ['K-SW'], 10]);
+    return [fits, P.trash.map(x => x.id), P.tokens[RAD], P.spirits.includes(b)];`);
+  assert.deepEqual(r, [true, [], 10, true]);
 });
 test('K14 the card count invariant ignores Tokens and counts combined Braves', async () => {
   const r = await g.page.evaluate(id => {

@@ -231,7 +231,7 @@ const cadvFree = (p, inst) => { const sp = CARDS[inst.id].contractAdvent; return
 const advTiming = (p, spec, where) => where === 'fx' ? !handFlashLocked(p) : (where === 'flash' ? (spec.turn === 'EITHER' || G.active === p.key) : (G.active === p.key));      // v602 'fx': an effect's Contract Advent (ADVENT_HAND) ignores the card's own timing
 const soulAdventOK = (p, inst) => p.soulState.includes(inst) && p.csAdventTurn === G.turnNo && (CARDS[inst.id].families || []).includes('Awakened Dragon');   // Contract Field: this turn only
 const cadvSources = p => p.hand.concat(p.csAdventTurn === G.turnNo ? p.soulState : []).filter(h => CARDS[h.id].contractAdvent);
-/* rules audit 2026-11-12, Advent FAQ Q2 (manual PDF p. 71): no Advent onto a Brave or a Nexus that is treated as a Spirit (only a card spec with nexus:true targets p.nexus). */
+/* rules audit 2026-11-12, manual 17.0 FAQ "About Advent", question 2: no Advent onto a Brave or a Nexus that is treated as a Spirit (only a card spec with nexus:true targets p.nexus). */
 function contractAdventTargets(p, inst, where) {
   const spec = CARDS[inst.id].contractAdvent; if (!spec || !(p.hand.includes(inst) || soulAdventOK(p, inst)) || !advTiming(p, spec, where)) return [];
   if (p.count < (spec.counterGe || 0)) return [];
@@ -241,7 +241,7 @@ function contractAdventTargets(p, inst, where) {
 }
 /* v568 contractAdvent.costIn (original cost list) / orNexus (family): Advent2 - "either send the Soul Core to the Trash, or put a core from your <family> Grandwalker Nexus to a Spirit" (the Soul Core is used when it can be taken, else the Nexus core goes onto the adventing card) */
 const advNexus = (p, spec) => spec.orNexus ? p.nexus.find(n => n.cores > 0 && isGW(n) && (CARDS[n.id].families || []).includes(spec.orNexus)) || null : null;
-/* v632 caSrc ("Contract Pre-Advent/Spirit", manual PDF pp. 50, 55): an effect with caSrc:true also works as an effect of the Spirit that
+/* v632 caSrc ("Contract Pre-Advent/Spirit", manual 17.0 sections "Contract Advent" and "Soul State"): an effect with caSrc:true also works as an effect of the Spirit that
    Contract Advented onto this card (f.caSrc = that card, still underneath), at any LV of that Spirit; never under a normal Advent.
    The clone keeps the partner instance (caInst) so "once per turn" and (Can't Stack) count the partner card, not the adventing Spirit (FAQ Q3). */
 function caEntries(u) {

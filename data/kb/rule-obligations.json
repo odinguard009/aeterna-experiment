@@ -243,7 +243,7 @@
       "rule": "When the combined Spirit leaves the Field the Brave goes to the same place.",
       "source": "Eternal Rule Manual VER.17.0 p. 36",
       "status": "partial",
-      "note": "Soul State: the Brave goes to the Trash (house reading). Swaps and Brave-only removal are not wired.",
+      "note": "Soul State: the Brave goes to the Trash (house reading). Swaps and Brave-only removal are not wired. Audit 2026-11-12 (manual PDF p. 36, Brave FAQ Q3): the Brave now stays as a Spirit when the Reserve (with the leaving Spirit's cores) pays its Lv1 cores, and continues the attack/block (successor(), test rules_audit_core RA-15). House reading: no prompt, it always stays when it can (every leave path is synchronous); it stays refreshed; the Imaginary God Brave exception (does not continue the attack) is not built.",
       "test": "mech_brave_overcount.test.mjs:V15"
     },
     {

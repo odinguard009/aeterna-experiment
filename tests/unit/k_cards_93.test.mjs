@@ -82,10 +82,10 @@ test('K-1115 BS21-022 When Attacks: exhausts a non-braved opposing Spirit only',
   assert.equal(r.impl, true, JSON.stringify(r)); assert.deepEqual(r.ex, [false, true], JSON.stringify(r));
 });
 
-test('K-1116 BS20-015 When Attacks: destroys only an exhausted braved opposing Spirit', async () => {
+test('K-1116 BS20-015 When Attacks: destroys only an exhausted braved opposing Spirit; its Brave stays as a Spirit (manual p. 36)', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(runFx('BS20-015', 'ATTACKS', `const a = BS.mkInst('BS01-001'), b = BS.mkInst('BS01-001'); a.cores = b.cores = 1; a.exhausted = b.exhausted = true; b.brave = BS.mkInst('BS53-064'); O.spirits.push(a, b);`, `{ n: O.spirits.length, brave: O.spirits.map(s => !!s.brave) }`));
-  assert.equal(r.impl, true, JSON.stringify(r)); assert.equal(r.n, 1, JSON.stringify(r)); assert.deepEqual(r.brave, [false], JSON.stringify(r));
+  assert.equal(r.impl, true, JSON.stringify(r)); assert.equal(r.n, 2, JSON.stringify(r)); assert.deepEqual(r.brave, [false, false], JSON.stringify(r));
 });
 
 test('K-1117 BS24-032 When Attacks: bounces an opposing Nexus; Purple Rush cores stay without a Purple symbol', async () => {

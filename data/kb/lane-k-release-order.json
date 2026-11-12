@@ -3,9 +3,9 @@
  "cutoff": "2022-05-28",
  "scope": {
   "total": 4652,
-  "complete": 1071,
+  "complete": 1070,
   "blocked": 0,
-  "open": 3581,
+  "open": 3582,
   "waves": 85,
   "outOfScope": 10612,
   "undatedCards": 284
@@ -1810,7 +1810,7 @@
    "code": "BS67",
    "date": "2024-01-27",
    "total": 118,
-   "complete": 6,
+   "complete": 5,
    "blocked": [],
    "open": [
     "BS67-001",
@@ -1924,7 +1924,8 @@
     "BS67-XV01",
     "BS67-XV02",
     "BS67-XV03",
-    "BS67-XV04"
+    "BS67-XV04",
+    "BS67-XV05"
    ]
   },
   {

@@ -90,10 +90,10 @@ test('S557-11 a Contract card destroyed by the opponent enters Soul State, not S
     await BS.flushBursts(); return [mid, P.count, P.trash.includes(s)];`);
   assert.deepEqual(r, [[0, true], 1, false]);
 });
-test('S557-12 a Brave combined with a Spirit leaving into Standby goes to the Trash at once (its traits leave with it)', async () => {
+test('S557-12 a Brave combined with a Spirit leaving into Standby does not go with it: it stays as a Spirit when its Lv1 cores can be paid (manual p. 36); its traits leave the Spirit', async () => {
   const r = await ev(`const s = sp('T557-DIE', P, 2); const b = BS.mkInst('T557-BRV'); s.brave = b; BS.removeSpirit(P, s, 'destroyed', true);
-    const mid = [P.standby.includes(s), P.trash.includes(b), !!s.brave]; await BS.flushBursts(); return [mid, P.trash.includes(s)];`);
-  assert.deepEqual(r, [[true, true, false], true]);
+    const mid = [P.standby.includes(s), P.trash.includes(b), !!s.brave, P.spirits.includes(b)]; await BS.flushBursts(); return [mid, P.trash.includes(s)];`);
+  assert.deepEqual(r, [[true, false, false, true], true]);
 });
 test('S557-13 Standby symbols count for Accel cost reduction too', async () => {
   const r = await ev(`const s = sp('T557-DIE'); const e = { cost: 4, reduction: { red: 1 } }; const before = BS.accelCost(P, e);

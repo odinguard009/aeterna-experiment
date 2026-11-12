@@ -135,10 +135,6 @@ function braveRecheck(p, s) {               // the combined Spirit no longer mee
   if (canSeparate(p, s)) { separateBrave(p, s); return; }
   s.brave = null; p.trash.push(b); log(`${CARDS[b.id].name} separates and goes to the Trash (no cores for Lv1).`);
 }
-function shedBrave(p, s, zone) {             // the Spirit leaves the Field: its Brave goes to the same place (manual p. 36)
-  const b = s.brave; if (!b) return; s.brave = null;
-  zone.push(b); log(`${CARDS[b.id].name} leaves the Field with it.`);
-}
 /* Tokens (Eternal manual p. 56-57 + official "How to Use Token Cards" page): prepared outside the Deck before the game (no limit per kind,
    not refilled during the game); placed only by "send out" effects, without paying the cost but with cores for at least Lv1 from the
    Field or Reserve (not a summon); on the Field a Token Spirit is a Spirit; when it leaves the Field it returns to the Token supply. */

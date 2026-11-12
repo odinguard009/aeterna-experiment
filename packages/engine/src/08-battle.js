@@ -2,7 +2,7 @@
    BATTLE  (declare -> flash -> block -> flash -> resolution)
    --------------------------------------------------------------------- */
 /* Flash Timing: the defending player gets priority first; every cast gives the other player a chance to respond; it ends when both pass in a row. */
-const successor = (p, inst) => p.spirits.includes(inst) ? inst : (p.spirits.find(x => x.under.includes(inst)) || null);   // an Advent keeps the battle going with the card on top
+const successor = (p, inst) => p.spirits.includes(inst) ? inst : (p.spirits.find(x => x.under.includes(inst)) || (inst.keptBrave && inst.keptBrave.n === G.battleNo && p.spirits.includes(inst.keptBrave.b) ? inst.keptBrave.b : null));   // an Advent keeps the battle going with the card on top; a Brave left on the Field continues it (manual p. 36)
 const FLASH_PLAY_CAP = 60;
 async function flashTiming(attKey, att, blk) {
   const order = [other(attKey), attKey];
