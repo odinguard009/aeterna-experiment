@@ -51587,13 +51587,6 @@
   "S_UNAFFECTED",
   "T_BLOCKS"
  ],
- "BS60-076": [
-  "A_DRAW",
-  "A_END_ATTACK",
-  "C_LEVEL",
-  "M_OPTIONAL",
-  "S_UNAFFECTED"
- ],
  "BS60-077": [
   "A_COUNTER",
   "A_EXHAUST",

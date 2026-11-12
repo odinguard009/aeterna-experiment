@@ -32,7 +32,7 @@ toSoulState, chooseCard, bounceCard
 ## packages/engine/src/02b-effects-actions.js (147 lines, ~6.6k tokens)
 FX_ACTIONS
 
-## packages/engine/src/02c-effects-parse.js (373 lines, ~13.5k tokens)
+## packages/engine/src/02c-effects-parse.js (374 lines, ~13.5k tokens)
 canPlaceFree, canPlaceBraveFree, trashSummonLock, freeSummonLocked, summonFree, canPlacePaid, canPlaceBy, summonPaid, tributePay, summonBy, PER_TXT, fxDescribe, BURST_WHEN, parseCond, parseActionList, parseBurst, parseEffects
 
 ## packages/engine/src/02d-effects-resolve.js (500 lines, ~11.9k tokens)

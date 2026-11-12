@@ -21,7 +21,7 @@ async function flashTiming(attKey, att, blk) {
 function battleEndAttack() {                          // v0.43 "when this battle ends, end the Attack Step"
   const by = G.endAttackAfter; G.endAttackAfter = null;
   if (by == null || G.over) return;
-  if (endAttackLocked(G.p[by])) { log('The Attack Step can\'t be ended via effects: the effect does nothing.'); return; }
+  if (endAttackLocked(G.p[by], G.endAttackSrc)) { log('The Attack Step can\'t be ended via effects: the effect does nothing.'); return; }
   G.attackEnded = G.turnNo; log('The battle ends, and with it the Attack Step.');
 }
 const attackStepOver = () => !!G && G.attackEnded === G.turnNo;

@@ -7,9 +7,9 @@
    turns it into G.attackEnded = turnNo when the battle ends, and the human/CPU attack loops stop. Blocked while the attacking side has an active
    STATIC NO_END_ATTACK flag for the attacker (Sunya Lv3, Crimson Crater Lv2); checked when the Magic is used and again when the battle ends.
    --------------------------------------------------------------------- */
-function endAttackLocked(by) {                       // true = "by" can't end the current Attack Step via effects
-  const att = G && G.attacker, owner = att && ownerOf(att);
-  return !!owner && owner !== by && (flagActive(owner, 'NO_END_ATTACK', att) || mirageEndLock(owner, att));      // v461 Mirage "During Set" noEnd
+function endAttackLocked(by, src) {                  // true = "by" can't end the current Attack Step via effects (of card src)
+  const att = G && G.attacker, owner = att && ownerOf(att), spirit = !!src && CARDS[src.id].type === 'Spirit';
+  return !!owner && owner !== by && (flagActive(owner, 'NO_END_ATTACK', att, e => !e.spiritFx || spirit) || mirageEndLock(owner, att));      // v623 spiritFx: only Spirit effects are locked      // v461 Mirage "During Set" noEnd
 }
 const _matchTxt = m => m && m.family ? `"${m.family.join('"/"')}" family ` : m && m.name ? `"${m.name.join('"/"')}" ` : '';
 Object.assign(FX_ACTIONS, {
@@ -61,16 +61,16 @@ Object.assign(FX_ACTIONS, {
     } },
   /* v540 END_ATTACK_NOW: "immediately end the Attack Step" (BSC32-038 Flash). Same lock as END_ATTACK_AFTER_BATTLE; the battle in progress still resolves, then the loops stop. */
   END_ATTACK_NOW: { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'immediately end the Attack Step',
-    can: c => !!G.attacker && !endAttackLocked(c.p),
+    can: c => !!G.attacker && !endAttackLocked(c.p, c.src),
     run: async c => {
-      if (!G.attacker || endAttackLocked(c.p)) { c.ctx.did = false; log(`${_pn(c)}: the Attack Step can't be ended via effects now.`); return; }
+      if (!G.attacker || endAttackLocked(c.p, c.src)) { c.ctx.did = false; log(`${_pn(c)}: the Attack Step can't be ended via effects now.`); return; }
       G.attackEnded = G.turnNo; log(`${_pn(c)}: the Attack Step ends.`);
     } },
   END_ATTACK_AFTER_BATTLE: { chk: () => true, txt: () => 'when this battle ends, end the Attack Step',
-    can: c => !!G.attacker && !endAttackLocked(c.p),
+    can: c => !!G.attacker && !endAttackLocked(c.p, c.src),
     run: async c => {
-      if (!G.attacker || endAttackLocked(c.p)) { c.ctx.did = false; log(`${_pn(c)}: the Attack Step can't be ended via effects now.`); return; }
-      G.endAttackAfter = c.p.key; log(`${_pn(c)}: when this battle ends, the Attack Step ends.`);
+      if (!G.attacker || endAttackLocked(c.p, c.src)) { c.ctx.did = false; log(`${_pn(c)}: the Attack Step can't be ended via effects now.`); return; }
+      G.endAttackAfter = c.p.key; G.endAttackSrc = c.src; log(`${_pn(c)}: when this battle ends, the Attack Step ends.`);
     } },
   DESTROY_EACH_COST: { chk: a => Array.isArray(a.costs) && a.costs.length >= 1 && a.costs.length <= 6 && a.costs.every(k => Number.isInteger(k) && k >= 0 && k <= 30)
       && (a.plus == null || (Number.isInteger(a.plus.counterGe) && a.plus.counterGe >= 0 && Number.isInteger(a.plus.costGe) && a.plus.costGe >= 0)),

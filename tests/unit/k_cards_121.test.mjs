@@ -1022,3 +1022,22 @@ test('K-1769 BS60-069: two Void cores on summon, +1 per PartnerShark Shack incl.
   assert.equal(r.three - r.none, 2, j);
   assert.deepEqual(r.c5, [0, 5], j); assert.deepEqual(r.c6, [1, 4], j);
 });
+
+test('K-1770 BS60-076: unaffected while the opponent has four counters or less; deploy mill draws on Blood Crystal; LV2 at four counters locks ending the Attack Step via Spirit effects only', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const ids = Object.keys(BS.CARDS), sp = ids.find(id => { const k = BS.CARDS[id]; return k.type === 'Spirit' && !(k.effects || []).length && !k.token; }),
+      mg = ids.find(id => BS.CARDS[id].type === 'Magic'), bc = ids.find(id => { const k = BS.CARDS[id]; return k.type === 'Spirit' && (k.families || []).includes('Blood Crystal'); });
+    const end = async (cnt, srcId) => { ${setup} G.step = 5; G.attackEnded = null; const n = BS.mkInst('BS60-076'); n.cores = 1; P.nexus = [n]; P.count = cnt;
+      const a = BS.mkInst(sp); a.cores = 1; P.spirits = [a]; G.attacker = a;
+      await BS.runActions({ p: O, opp: P, src: BS.mkInst(srcId), ctx: {} }, { actions: [{ do: 'END_ATTACK_NOW' }] }); const ended = G.attackEnded === G.turnNo; G.attacker = null; return ended; };
+    const imm = cnt => { ${setup} const n = BS.mkInst('BS60-076'); P.nexus = [n]; O.count = cnt; return BS.fxImmune(P, n, { p: O, src: BS.mkInst(sp) }); };
+    const dep = async top => { ${setup} P.deck = [BS.mkInst(top), BS.mkInst(sp), BS.mkInst(sp)]; P.hand = []; const n = BS.mkInst('BS60-076'); P.hand = [n]; await BS.summonFree(P, n); await BS.flushBursts(); return P.hand.length; };
+    return { spirit4: await end(4, sp), magic4: await end(4, mg), spirit3: await end(3, sp), imm4: imm(4), imm5: imm(5), bc: await dep(bc), other: await dep(sp), partial: BS.CARDS['BS60-076'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.equal(r.partial, false, j);
+  assert.deepEqual([r.spirit4, r.magic4, r.spirit3], [false, true, true], j);
+  assert.deepEqual([r.imm4, r.imm5], [true, false], j);
+  assert.deepEqual([r.bc, r.other], [2, 0], j);
+});
