@@ -65,6 +65,7 @@ Paraphrased notes from the official PDFs, so a session does not have to fetch th
 - Q3 priority: "cannot" > "must" > "may/do". Burst / Grandwalker immunity order: "cannot be prevented" > "unaffected" > "cannot activate".
 - Q5 "By doing X, do Y": X must be done for the effect; X cannot be done if Y cannot be done; the player chooses whether to use the whole effect. Q6 "you can do X; if you do, Y": Y is done as far as possible.
 - Q9 Once per Turn: per card. Once per Turn: Same Name: one use for all copies of that name.
+- Q11, Q12, Q13 (p. 64, read 2026-11-12): a Spirit that cannot be returned to the Hand cannot be swapped into it; a swap with the Hand does not increase the Hand (no 'Hand increased' Burst); an effect that names a '<colour>-only' (or '<colour>/<colour>-only') card cannot reference a card with any other colour, so a six-colour card never qualifies. A plain colour ('a red Spirit') still matches a multi-colour card with that colour (p. 6).
 - Effects that activate at the same time: ongoing (category A) before timed (category B); within a category the **turn player** decides the order. An effect activated by a resolved effect resolves first. Flash effects cannot be interrupted by another Flash effect.
 - Bursts: declared at the same timing as other effects of the event, starting with the defending player; several Bursts resolve in activation order.
 - A Grandwalker Nexus is unaffected by effects except its own and effects that target a Grandwalker Nexus. A card in the Burst state is unaffected except by effects that target Bursts.

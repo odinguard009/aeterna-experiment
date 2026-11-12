@@ -3119,7 +3119,8 @@
     "colors": [
      "white"
     ],
-    "family": "Grandwalker"
+    "family": "Grandwalker",
+    "mono": true
    }
   },
   "costPer": {

@@ -341,3 +341,23 @@ test('RA-24 swapping a combined Spirit with a card from the Hand: the Brave stay
   })()`);
   assert.deepEqual(r, [true, true, true, true, true]);
 });
+
+test('RA-25 a "<colour>-only" card never matches a multi-colour or six-colour card (Effects FAQ Q13, p. 64)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${main}
+    const chr = BS.CARDS['BS55-060'].effects.find(e => e.trigger === 'SUMMONED').actions[0].match;      // "Blue-only Chrownos family card"
+    const pick = (ids) => { P.nexus = ids.map(k => { const x = BS.mkInst(k); x.cores = 3; return x; }); return BS.FX_ACTIONS.OWN_NEXUS_CORE_TO_VOID.cands({ p: P, opp: O, src: null, ctx: {} }, { n: 1, gwColor: 'red' }).length; };
+    const ax03 = BS.CARDS['BS74-AX03'].summonIf;      // "You control one or more White-only Contract Grandwalker Nexus"
+    const sumIf = ids => { P.nexus = ids.map(k => BS.mkInst(k)); return !!BS.fxIf(P, O, ax03); };
+    return [BS.fxMatch(BS.CARDS['BS55-063'], chr), BS.fxMatch(BS.CARDS['SD55-TX01'], chr),
+      pick(['BS48-SP01']), pick(['CB12-CP02']), sumIf(['BS48-SP02']), sumIf(['CB09-CP01'])];
+  })()`);
+  assert.deepEqual(r, [true, false, 1, 0, true, false]);
+});
+
+test('RA-26 Imagine Braves (two-sided combining, Brave FAQ Q4-Q7, pp. 69-70) are not built, so every "Left/Right" Brave stays partial', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(() => { const L = Object.keys(BS.CARDS).filter(k => BS.CARDS[k].type === 'Brave' && /Left\\/Right/.test(BS.CARDS[k].text || BS.CARDS[k].desc || ''));
+    return [L.length > 0, L.filter(k => !BS.CARDS[k].partial)]; })()`);
+  assert.deepEqual(r, [true, []]);
+});

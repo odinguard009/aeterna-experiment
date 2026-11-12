@@ -57,10 +57,10 @@ FX_ACTIONS.SUMMON_SELF_TRASH = { chk: a => Number.isInteger(a.pay) && a.pay >= 0
    G.removedLock = {by, turn}; removedLocked(p) is read by the Accel summon from the Removed Zone (02j removedSummonable) and SUMMON_HAND_REMOVED (02x); other uses of Removed cards do not exist in the engine. It ends when the source's controller's next turn begins (turnNo + 2). */
 const removedLocked = p => { if (!G) return false; if (G.removedLock && G.removedLock.by !== p.key && G.turnNo < G.removedLock.turn + 2) return true;
   const o = G.p[other(p.key)];      // v480 STATIC REMOVED_LOCK {gwColor}: while its controller has a Nexus of that colour among the Grandwalkers
-  return fieldList(o).some(src => fxEntries(src).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'REMOVED_LOCK' && (!e.lv || e.lv.includes(lvNo(src))) && o.nexus.some(n => isGwNexus(n) && CARDS[n.id].symbol === e.gwColor))); };
+  return fieldList(o).some(src => fxEntries(src).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'REMOVED_LOCK' && (!e.lv || e.lv.includes(lvNo(src))) && o.nexus.some(n => isGwNexus(n) && onlyCol(CARDS[n.id], e.gwColor)))); };
 FX_ACTIONS.OPP_REMOVED_LOCK = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)),
   txt: () => "by sending a core from any of your Green Grandwalker Nexus to this Spirit, until your next Start Step, cards in the opposing Removed Zone can't be used by the opponent",
-  pay: c => c.p.spirits.includes(c.src) ? c.p.nexus.filter(x => x.cores - (x.soul ? 1 : 0) > 0 && (CARDS[x.id].families || []).includes('Grandwalker') && CARDS[x.id].symbol === 'green') : [],
+  pay: c => c.p.spirits.includes(c.src) ? c.p.nexus.filter(x => x.cores - (x.soul ? 1 : 0) > 0 && (CARDS[x.id].families || []).includes('Grandwalker') && onlyCol(CARDS[x.id], 'green')) : [],
   can: c => FX_ACTIONS.OPP_REMOVED_LOCK.pay(c).length > 0,
   run: async c => {
     c.ctx.did = false; const P = FX_ACTIONS.OPP_REMOVED_LOCK.pay(c), nm = CARDS[c.src.id].name; if (!P.length) return;
@@ -89,7 +89,7 @@ FX_ACTIONS.VOID_SPLIT_SELF_GW = { chk: a => Number.isInteger(a.n) && a.n >= 1 &&
   can: c => c.p.spirits.includes(c.src),
   run: async (c, a) => {
     const m = a.n; c.ctx.did = false; if (m <= 0 || !c.p.spirits.includes(c.src)) return;
-    const N = c.p.nexus.filter(x => isGwNexus(x) && CARDS[x.id].symbol === a.color), nm = CARDS[c.src.id].name;
+    const N = c.p.nexus.filter(x => isGwNexus(x) && onlyCol(CARDS[x.id], a.color)), nm = CARDS[c.src.id].name;
     let nx = N[0] || null; if (N.length > 1 && !c.p.cpu) nx = (await fxPickTarget(c, N, `✨ <b>${esc(nm)}</b><br>Tap the ${cap(a.color)} Grandwalker Nexus that may receive the cores (glowing).`)) || N[0];
     let toS = 0, toN = 0;
     for (let i = 0; i < m; i++) {

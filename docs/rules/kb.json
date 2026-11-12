@@ -449,6 +449,16 @@
    "sha256": "36e11865d8025bee3f2c30224c5388d4b3f0e29433f1b848c5ffaa4bd69e27d3"
   },
   {
+   "id": "ETR:faq.effects-q13",
+   "manual": "ETR",
+   "page": 64,
+   "title": "FAQ effects Q13: colour-only cards",
+   "anchor": "Q13.",
+   "until": "Q14.",
+   "paraphrase": "An effect that names a single colour or two colours cannot reference a card that has any other colour, so a six-colour card never qualifies.",
+   "sha256": "1575f491de8f6ea24527d1ed427e01af1395fd0a32fc11ff584b452548669672"
+  },
+  {
    "id": "ETR:faq.soul-core",
    "manual": "ETR",
    "page": 65,

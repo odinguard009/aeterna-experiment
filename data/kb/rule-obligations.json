@@ -270,7 +270,31 @@
       "rule": "An Imagine Brave combines with one Spirit on each side, one side at a time; when one combined Spirit is destroyed the other is not attacking; a non-exhausting Imagine Brave left on the Field stays refreshed",
       "source": "Eternal manual pp. 35-36 (Imagine Brave); FAQ \"About Braves\" Q4-Q7 (pp. 69-70)",
       "status": "partial",
-      "note": "Audit 2026-11-12: two-sided combining is not built; the Imagine Brave cards (BS35-067..072, BS36-057..060 and others) are partial (fxComplete false), so no complete card depends on these answers.",
+      "note": "Audit 2026-11-12: two-sided combining is not built; all 36 Brave cards whose text says \"Left/Right\" (the Imagine Braves, e.g. PB17-X04) are partial (fxComplete false), so no complete card depends on these answers; test RA-26 keeps them partial.",
+      "test": "rules_audit_core.test.mjs:RA-26"
+    },
+    {
+      "id": "RA-BRAVE-SWAP",
+      "rule": "When a combined Spirit is swapped with a card from the Hand, its Brave does not go to the Hand: it combines with the swapped-in card, or separates if it cannot",
+      "source": "Eternal manual FAQ \"About Braves\" Q8 (p. 70)",
+      "status": "enforced",
+      "note": "Audit 2026-11-12: SWAP_HAND_WITH_FIELD moved the Brave to the Hand with its Spirit; it now passes the Brave to the new card and runs braveRecheck.",
+      "test": "rules_audit_core.test.mjs:RA-24"
+    },
+    {
+      "id": "RA-COLOR-ONLY",
+      "rule": "An effect that names a '<colour>-only' card cannot reference or target a card that has any other colour (a multi-colour or six-colour card)",
+      "source": "Eternal manual FAQ \"About Effects in General\" Q13 (p. 64)",
+      "status": "enforced",
+      "note": "Audit 2026-11-12: the gwColor checks (OWN_NEXUS_CORE_TO_VOID, REMOVED_LOCK, VOID_SPLIT_SELF_GW, the Khaos green pay) used .symbol, which is the first colour of a multi-colour card; they now use onlyCol. Card data: BS46-RV007, BS47-001, BS55-060 and BS74-AX03 (nexusGe) gained mono. A plain colour filter ('a red Spirit') still matches a multi-colour card that has that colour (manual p. 6, CR 2-11-1-2).",
+      "test": "rules_audit_core.test.mjs:RA-25"
+    },
+    {
+      "id": "RA-SWAP-HAND",
+      "rule": "A swap with the Hand is not a return to the Hand by an opposing effect and does not increase the Hand",
+      "source": "Eternal manual FAQ \"About Effects in General\" Q11, Q12 (p. 64)",
+      "status": "equivalent",
+      "note": "Audit 2026-11-12: SWAP_HAND_WITH_FIELD pushes the old Spirit to the Hand directly, so no hand-increase event fires (Q12); NO_RETURN only blocks opposing effects and the swap is always the controller's own effect (Q11). No card grants 'cannot be returned to the Hand' against own effects.",
       "test": "rules_audit_core.test.mjs:RA-24"
     },
     {
