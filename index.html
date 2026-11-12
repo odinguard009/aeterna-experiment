@@ -15141,11 +15141,11 @@ const fmtTitle = () => cap(String(fmtButton(FORMAT)).toLowerCase());
 const MK_TILES = [['⚔', 'Match vs CPU', 'go-play', () => `${SLOTS[ACTIVE_SLOT].name} · ${fmtTitle()}`], ['▦', 'My decks', 'go-decks', () => `${SLOTS.filter(s => deckTotal(s.cards)).length} of ${SLOTS.length} slots used`],
   ['▣', 'Library', 'go-lib', () => `${Object.keys(CARDS).filter(id => !TOKEN_IDS.has(id) && !id.startsWith('TRAIN-')).length.toLocaleString('en-US')} cards, search and filters`], ['?', 'Learn the game', 'go-howto', () => 'Rules, glossary and keywords']];
 /* 2026-11-09 owner: the Home tile glyphs were cut by the diamond (the fill silhouettes ran past its inner square). Tile icons are
-   their own line drawings, kept inside the diamond's inner square (viewBox 24, content within 6..18, so any icon size keeps them whole). */
-const TILE_SVG = inner => `<svg class="ic tic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+   their own line drawings (2026-11-12 owner: thinner 1.6 outlines, the 2.4 strokes and filled shapes looked smudged), kept inside the diamond's inner square (viewBox 24, content within 6..18, so any icon size keeps them whole). */
+const TILE_SVG = inner => `<svg class="ic tic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
 const TILE_IC = {
-  '⚔': TILE_SVG('<path d="M18 6h-3L9.5 11.5l3 3L18 9z" fill="currentColor" stroke-width="1.4"/><path d="M7.5 11.5l5 5M9.8 14.2L6.5 17.5"/>'),
-  '▦': TILE_SVG('<rect x="10" y="5.5" width="8" height="10.5" rx="1.2" fill="currentColor"/><path d="M7 8.5v8.5A1.2 1.2 0 008.2 18.2H14"/>'),
+  '⚔': TILE_SVG('<path d="M18 6h-3L9.5 11.5l3 3L18 9z"/><path d="M7.5 11.5l5 5M9.8 14.2L6.5 17.5"/>'),
+  '▦': TILE_SVG('<rect x="10" y="5.5" width="8" height="10.5" rx="1.2"/><path d="M7 8.5v8.5A1.2 1.2 0 008.2 18.2H14"/>'),
   '▣': TILE_SVG('<path d="M12 8C10.4 6.8 8.4 6.5 6 6.8v9.6c2.4-.3 4.4 0 6 1.2 1.6-1.2 3.6-1.5 6-1.2V6.8c-2.4-.3-4.4 0-6 1.2zM12 8v9.6"/>'),
   '?': TILE_SVG('<circle cx="12" cy="12" r="6.5"/><path d="M10.1 10.4a2 2 0 013.8.8c0 1.3-1.9 1.6-1.9 2.8"/><circle cx="12" cy="16" r=".5" fill="currentColor"/>')
 };
