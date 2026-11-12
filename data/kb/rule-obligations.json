@@ -558,6 +558,14 @@
       "status": "partial",
       "test": "rules_audit_core.test.mjs:RA-13",
       "note": "v633: read by Hand-zone triggers (fxValid), Life Guard from the Hand and an effect's Contract Advent from the Hand. Not covered: a summon from the Hand by an opposing field card's effect (no ruling found). BS67-XV05 stays partial."
+    },
+    {
+      "id": "RA-ADV-TARGET",
+      "rule": "《Advent》 (also Contract/Divine/Over Advent) can't be done onto a Brave or a Nexus that is treated as a Spirit; Advent onto an Advented Spirit is allowed and the previous top Spirit becomes an Advent Source too.",
+      "source": "EN Eternal manual 17.0, FAQ About Advent Q2, Q5, Q7",
+      "status": "enforced",
+      "test": "rules_audit_core.test.mjs:RA-14",
+      "note": "Audit 2026-11-12: Braves in Spirit form and Nexuses treated as Spirits were Advent targets; fixed in contractAdventTargets. Q5 was already built (under = old under + old top)."
     }
   ]
 }
