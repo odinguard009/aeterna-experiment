@@ -1,6 +1,6 @@
 /* ---------------------------------------------------------------------
    v0.93.0 U6 MY DECKS (docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html "My decks PC / phone")
-   A page on top of the 8 deck slots of packages/engine/src/04-decks.js: PC tiles / phone rows with sleeve, colours, status and
+   A page on top of the deck slots (10, growing by 10) of packages/engine/src/04-decks.js: PC tiles / phone rows with sleeve, colours, status and
    the ACTIVE badge; Edit, Play (disabled while the deck is not ready) and a more menu (PC) / action sheet (phone): Set active,
    Rename, Duplicate, Deck look, Copy deck code, Delete (asks first). Import code and New deck use the first free slot.
    The read-only ready-made decks are two lists (v0.201.0): STARTER DECKS (the ten official 26RSD starters) and OFFICIAL READY
@@ -10,7 +10,12 @@
 let DK_MENU = -1, DK_Q = '', DK_SORT = 'slot', DK_SFMT = '';      // DK_SFMT: which format's starter / ready decks show (''= the chosen play format)                                   // slot whose more menu / action sheet is open
 const dkCards = i => (i === ACTIVE_SLOT ? PLAYER_DECK : SLOTS[i].cards);
 function dkUsed(i) { return !!SLOTS[i].used || deckTotal(dkCards(i)) > 0 || !/^Deck \d+$/.test(SLOTS[i].name); }   // v0.201.0 fix: a wiped slot is no longer listed just because it is the active one (Delete left the deck on screen)
-const dkFree = () => SLOTS.findIndex((s, i) => !dkUsed(i));
+/* 2026-11-12 owner: when every slot holds a deck, 10 new empty slots open, up to 100 as a guest and 1,000 when signed in (slots past the cap are kept, never cut) */
+const dkCap = () => ((typeof ONL_ACCOUNT !== 'undefined' && ONL_ACCOUNT) ? SLOT_MAX : 100);
+function dkGrow() { if (SLOTS.length >= dkCap() || SLOTS.some((s, i) => !dkUsed(i))) return false; for (let k = 0; k < SLOT_COUNT; k++) SLOTS.push({ name: 'Deck ' + (SLOTS.length + 1), cards: {} }); saveDeck(); return true; }
+const dkFree = () => { dkGrow(); return SLOTS.findIndex((s, i) => !dkUsed(i)); };
+const dkListed = i => i < SLOT_COUNT || i === ACTIVE_SLOT || dkUsed(i);      // pickers list the first 10 slots and every used one, not hundreds of empty ones
+const dkFullMsg = () => uiInfo('No free deck slot', `All ${SLOTS.length} deck slots are in use. ${SLOTS.length < SLOT_MAX && !(typeof ONL_ACCOUNT !== 'undefined' && ONL_ACCOUNT) ? 'Sign in on the Online page to get up to 1,000 slots, or delete a deck.' : 'Delete a deck first.'}`);
 function dkStatus(cards, key) {
   const t = deckTotal(cards), v = validateDeck(cards, FORMAT, key);
   if (v.ok) return { ok: true, txt: `${t} cards · Ready` };
@@ -68,7 +73,7 @@ function dkTile(i, name, cards, starter) {
 function renderDecks() {
   if (!$('dk-list')) return;
   applyLook();
-  const used = SLOTS.map((s, i) => i).filter(dkUsed);
+  dkGrow(); const used = SLOTS.map((s, i) => i).filter(dkUsed);
   $('dk-count').textContent = `${used.length} / ${SLOTS.length}`;
   const q = DK_Q.trim().toLowerCase(), shown = used.filter(i => !q || SLOTS[i].name.toLowerCase().includes(q));
   const sk = i => dkStats(SLOTS[i].name);
@@ -92,9 +97,9 @@ function dkMenu(i) {
   if (m.scrollIntoView && getComputedStyle(m).position !== 'fixed') m.scrollIntoView({ block: 'nearest' });   // PC: the last tile's menu stays on screen
   const f = m.querySelector('button'); if (f) f.focus({ preventScroll: true });
 }
-function dkNewSlot(name, cards, keep, key) {        // the first free slot (made active unless keep); false when all 8 are in use
+function dkNewSlot(name, cards, keep, key) {        // the first free slot (made active unless keep); false when every slot is in use and no more can open
   const i = dkFree();
-  if (i < 0) { uiInfo('No free deck slot', `All ${SLOTS.length} deck slots are in use. Delete a deck first.`); return false; }
+  if (i < 0) { dkFullMsg(); return false; }
   const sl = { name: (name || SLOTS[i].name).slice(0, 24), cards: cleanDeck(cards || {}), used: true };
   const k = keyOfDeck(sl.cards, key); if (k) sl.key = k;   // copied starters / duplicates bring their Key Card (v0.103.0)
   if (keep) { SLOTS[i] = sl; if (i === ACTIVE_SLOT) PLAYER_DECK = Object.assign({}, sl.cards); saveDeck(); return true; }   // the active slot's cards live in PLAYER_DECK: without this saveDeck() wiped the copy
@@ -106,7 +111,7 @@ async function dkAct(a, v) {
   const i = Number(v); if (a !== 'dk-more') DK_MENU = -1;
   if (a === 'dk-more') return dkMenu(i);
   if (a === 'dk-new') {                 // mockup New Deck dialog: Blank / From a starter deck / Import a list
-    if (dkFree() < 0) { uiInfo('No free deck slot', `All ${SLOTS.length} deck slots are in use. Delete a deck first.`); return; }
+    if (dkFree() < 0) { dkFullMsg(); return; }
     const c = await modal({ uiOnly: true, title: 'New deck', html: 'Start from an empty list, copy one of the starter decks, or paste a deck list.', buttons: [{ label: 'Blank deck', cls: 'primary', value: 'blank' }, { label: 'From a starter deck', value: 'starter' }, { label: 'Import a list', value: 'import' }, { label: 'Cancel', cls: 'cancel', value: null }] });
     if (c === 'blank') { if (dkNewSlot()) switchView('view-deckbuilder'); }
     else if (c === 'import') return dkAct('dk-import', v);

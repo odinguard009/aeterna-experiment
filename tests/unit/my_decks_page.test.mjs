@@ -1,4 +1,4 @@
-// v0.93.0 U6 My decks page (docs/DESIGN.md section 0, mockup v11 "My decks"): PC tiles / phone rows on top of the 8 deck slots,
+// v0.93.0 U6 My decks page (docs/DESIGN.md section 0, mockup v11 "My decks"): PC tiles / phone rows on top of the deck slots (8 until 2026-11-12, now 10 growing by 10),
 // ACTIVE badge, status, Edit / Play (disabled while not ready), more menu (PC) or action sheet (phone) with Set active, Rename,
 // Duplicate, Deck look, Copy deck code, Delete (asks first); Import code, New deck; read-only starter decks with Copy.
 import { test, after } from 'node:test';
@@ -33,7 +33,7 @@ for (const screen of ['pc', 'phone']) {
       starters: document.querySelectorAll('#dk-starters .dk-st-row').length, ready: document.querySelectorAll('#dk-ready .dk-st-row').length,
       hiddenShown: BS.PREBUILT.filter(d => d.hidden).filter(d => (document.getElementById('dk-starters').textContent + document.getElementById('dk-ready').textContent).includes(d.name)).length,
       pre: BS.PREBUILT.filter(d => !d.hidden).length, sleeve: true, dots: document.querySelectorAll('#dk-list .dtile[data-v] .dot').length }));
-    assert.deepEqual([r.on, r.cur, r.h1, r.count, r.wide, r.starters + r.ready <= r.pre, r.hiddenShown, r.sleeve, r.dots > 0], [true, 'view-decks', 'My decks', '1 / 8', false, true, 0, true, true]);
+    assert.deepEqual([r.on, r.cur, r.h1, r.count, r.wide, r.starters + r.ready <= r.pre, r.hiddenShown, r.sleeve, r.dots > 0], [true, 'view-decks', 'My decks', '1 / 10', false, true, 0, true, true]);
     const t = await tiles(page);
     assert.equal(t.length, 1); assert.equal(t[0].act, true); assert.match(t[0].st, /Legal/); assert.equal(t[0].play, true);
     await page.click('#dk-list [data-a="dk-edit"]');
@@ -83,9 +83,9 @@ for (const screen of ['pc', 'phone']) {
     await page.evaluate(() => { BS.switchView('view-decks'); return 1; });
     t = await tiles(page);
     assert.equal(t.length, 3); assert.match(t[2].st, /Needs 37 more/);
-    await page.evaluate(() => { for (let i = 0; i < 8; i++) if (!BS.SLOTS()[i].cards || !Object.keys(BS.SLOTS()[i].cards).length) BS.SLOTS()[i].name = 'Used ' + i; BS.switchView('view-decks'); return 1; });
+    await page.evaluate(() => { const S = BS.SLOTS(); while (S.length < 100) S.push({ name: 'Deck ' + (S.length + 1), cards: {} }); for (let i = 0; i < 100; i++) if (!BS.SLOTS()[i].cards || !Object.keys(BS.SLOTS()[i].cards).length) BS.SLOTS()[i].name = 'Used ' + i; BS.switchView('view-decks'); return 1; });
     await page.click('#view-decks [data-a="dk-new"]');
-    assert.match(await page.evaluate(() => document.getElementById('modal-card-desc').textContent), /All 8 deck slots/);
+    assert.match(await page.evaluate(() => document.getElementById('modal-card-desc').textContent), /All 100 deck slots are in use\. Sign in on the Online page to get up to 1,000 slots/);      // 2026-11-12 owner: a guest stops at 100
     assert.deepEqual(errors, []);
   });
 }
@@ -114,7 +114,7 @@ test('U93-5 pc: Delete removes the active deck from the list (the deleted slot d
   await page.click('[data-a="dk-del"][data-v="0"]');
   await answer(page, 'Delete');
   assert.equal((await tiles(page)).length, 0, 'the deleted active deck is gone from My decks');
-  assert.equal(await page.evaluate(() => document.getElementById('dk-count').textContent), '0 / 8');
+  assert.equal(await page.evaluate(() => document.getElementById('dk-count').textContent), '0 / 10');
   assert.equal(await page.evaluate(() => document.querySelectorAll('#dk-list .dk-add').length), 1, 'the New deck tile is offered again');
   assert.deepEqual(errors, []);
 });

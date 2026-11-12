@@ -159,16 +159,17 @@ const PREBUILT = [
   prebuiltDeck('fixture', 'yellow', 'Yellow: Indra / Thunderive (Contract)', { 'BS75-CX03': 3, 'BS75-068': 3, 'BS75-042': 3, 'BS75-043': 3, 'BS75-044': 3, 'BS75-045': 3, 'BS75-046': 2, 'BS75-047': 3, 'BS75-048': 3, 'BS75-049': 3, 'BS75-050': 2, 'BS75-X10': 3, 'BS76-047': 3, 'BS76-048': 3 }, 'BS75-042'),
 ];
 const defaultDeck = () => Object.assign({}, PREBUILT.find(d => d.id === 'std02').cards);     // first-run and "Default" deck: the Standard starter 26RSD02 (most complete cards of the ten, 27 of 40 on 2026-10-21)
-const SLOT_KEY = 'bse.slots.v1', SLOT_COUNT = 8;
+const SLOT_KEY = 'bse.slots.v1', SLOT_COUNT = 10, SLOT_MAX = 1000;      // 2026-11-12 owner: 10 slots to start, +10 each time all are used (UI dkGrow: 100 as a guest, 1,000 signed in); was 8
 /** @type {DeckSlot[]} */
 let SLOTS = null;
 let ACTIVE_SLOT = 0;
 function loadSlots() {
   try {
     const o = JSON.parse(localStorage.getItem(SLOT_KEY));
-    if (o && Array.isArray(o.slots) && o.slots.length === SLOT_COUNT) {
+    if (o && Array.isArray(o.slots) && o.slots.length >= 1 && o.slots.length <= SLOT_MAX) {      // any saved length: the 8-slot saves of before 2026-11-12 keep their decks and are padded to 10
       SLOTS = o.slots.map((x, i) => Object.assign({ name: String(x && x.name || 'Deck ' + (i + 1)).slice(0, 24), cards: cleanDeck(x && x.cards) }, x && x.used ? { used: true } : {}, x && x.look && typeof x.look === 'object' ? { look: x.look } : {}, x && x.key && CARDS[x.key] && CARDS[x.key].type === 'Spirit' ? { key: x.key } : {}, x && x.cover && CARDS[x.cover] ? { cover: x.cover } : {}));   // cover: chosen Deck look cover card (kept on reload since v0.205.1); used: listed on My decks (v0.93.0); look: Deck look (v0.94.0); key: marked Key Card (v0.103.0)
-      ACTIVE_SLOT = Number.isInteger(o.active) && o.active >= 0 && o.active < SLOT_COUNT ? o.active : 0; return;
+      while (SLOTS.length % SLOT_COUNT) SLOTS.push({ name: 'Deck ' + (SLOTS.length + 1), cards: {} });
+      ACTIVE_SLOT = Number.isInteger(o.active) && o.active >= 0 && o.active < SLOTS.length ? o.active : 0; return;
     }
   } catch (e) { /* ignore */ }
   let first = {};
@@ -183,7 +184,7 @@ function saveDeck() {
   try { localStorage.setItem(SLOT_KEY, JSON.stringify({ active: ACTIVE_SLOT, slots: SLOTS })); localStorage.setItem('bse.deck.v3', JSON.stringify(PLAYER_DECK)); } catch (e) { /* storage blocked */ }
 }
 function switchSlot(i) {
-  if (!Number.isInteger(i) || i < 0 || i >= SLOT_COUNT) return false;
+  if (!Number.isInteger(i) || i < 0 || i >= SLOTS.length) return false;
   saveDeck(); ACTIVE_SLOT = i; PLAYER_DECK = Object.assign({}, SLOTS[i].cards); saveDeck(); return true;
 }
 function loadPrebuilt(id) {
