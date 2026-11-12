@@ -51,3 +51,14 @@ test('OB-03 an exhausted Spirit cannot block; one with "can block while exhauste
   })()`);
   assert.deepEqual(r, [false, true, true]);
 });
+
+test('OB-04 reductionAlso: "reduction symbols are also treated as Yellow" lets a Yellow symbol reduce, a Green one does not (CB15-001)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(() => {
+    const c = BS.CARDS['CB15-001'], cost = side => { BS.testSetup(); const P = BS.G.p.player; const t = BS.mkInst(side); t.cores = 1; P.spirits = [t]; return BS.effCost(P, c); };
+    return [c.cost, c.reductionAlso, cost('BS10-044'), cost('BS10-022')];
+  })()`);
+  assert.deepEqual(r[1], ['yellow']);
+  assert.equal(r[2], r[0] - 1, 'a Yellow symbol reduces');
+  assert.equal(r[3], r[0], 'a Green symbol does not');
+});

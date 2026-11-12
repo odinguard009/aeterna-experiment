@@ -5672,7 +5672,15 @@
    "{{Unleash|2|Astral}} [LV1][LV2][LV3] Flash - (Your Attack Step)",
    "Once per turn, by putting two cores from any of your six-colored Grandwalker Nexuses to any of your Spirits, during this turn, Cost 5 or more \"Galaxian\" family Spirits you control can't be blocked."
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "reductionAlso": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ]
  },
  {
   "id": "BS48-XX02",
@@ -8477,7 +8485,6 @@
   "saga": 10,
   "fxComplete": false,
   "residual": [
-   "This card's reduction symbols are also treated as Red/Purple/Green/White/Blue.",
    "[LV1][LV2] (When Summoned) You can reveal four cards from your decktop. Among them, add one non-\"Uru\" family Grandwalker Nexus card, and every Saga Brave card to your Hand. Return any remaining cards to the deckbottom in any order. Opposing Bursts can't activate via this effect.",
    "[LV2] Opposing Spirits/Ultimates can't be refreshed via effects."
   ],
@@ -8485,7 +8492,8 @@
   "bicon": [
    "6"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "reductionAllColors": true
  },
  {
   "id": "BS49-060",
@@ -15149,13 +15157,20 @@
   "saga": 10,
   "fxComplete": false,
   "residual": [
-   "This card's reduction symbols are also treated as Red/Purple/Green/White/Yellow/Blue.",
    "This card in Trash is unaffected by any effects.",
    "Flash",
    "(Can't use in Main Step) Summon a Cost 7 or less \"Astral Deity\"/\"Galaxian\" family Spirit card from your Hand, without paying the cost.",
    "However, Core Charge and (When Summoned) effects can't activate via this effect."
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "reductionAlso": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ]
  },
  {
   "id": "BS50-086",
@@ -15182,7 +15197,15 @@
    "Return one Red \"Astral Deity\"/\"Galaxian\" family Spirit card/Brave card from your Trash to the Hand.",
    "This effect can only be used once per turn."
   ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "reductionAlso": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ]
  },
  {
   "id": "BS50-087",
@@ -20942,7 +20965,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "This card's reduction symbols are also treated as Red/Purple/Green/White/Yellow/Blue.",
    "During Spirit Brave",
    "This Spirit can't be destroyed by opposing effects.",
    "During Nexus Brave Grand Field",
@@ -20952,7 +20974,15 @@
   "brave": {
    "bp": 8000,
    "costGe": 5
-  }
+  },
+  "reductionAlso": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ]
  },
  {
   "id": "BS51-084",
@@ -34695,13 +34725,13 @@
   ],
   "fxComplete": false,
   "residual": [
-   "This card's reduction symbols are also treated as Purple/Green/White/Yellow/Blue.",
    "While your \"Kamen\" & \"Mounted Warrior\" family Spirit is attacking, this card in Hand is Cost 4.",
    "Flash",
    "Destroy an opposing 15000 BP or less Spirit/Ultimate. Also, if your \"Kamen\" & \"Mounted Warrior\" family Spirit is attacking, during this battle, add an extra Red symbol to that Spirit, and the opponent can't end the Attack Step via effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "reductionAllColors": true
  },
  {
   "id": "CB10-076",
@@ -34725,12 +34755,14 @@
   ],
   "fxComplete": false,
   "residual": [
-   "This card's reduction symbols are also treated as Red.",
    "Flash",
    "During this turn, give a Spirit you control +5000 BP. Also, if you control any \"Kamen\" & \"Mounted Warrior\" family Spirit, send two cores from an opposing Spirit to their Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "reductionAlso": [
+   "red"
+  ]
  },
  {
   "id": "CB10-077",
@@ -34812,13 +34844,15 @@
   ],
   "fxComplete": false,
   "residual": [
-   "This card's reduction symbols are also treated as Red.",
    "This card in Trash is unaffected by all effects.",
    "Flash",
    "During this battle, a Spirit you control is unaffected by opposing effects. Also, if there are two or more \"Kamen\" & \"Mounted Warrior\" family Spirit cards in your Trash, during this turn, your Life can only be reduced by one."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "reductionAlso": [
+   "red"
+  ]
  },
  {
   "id": "CB10-X01",

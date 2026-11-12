@@ -2217,14 +2217,16 @@
   ],
   "fxComplete": false,
   "residual": [
-   "This card's reduction symbols are also treated as Red.",
    "[LV1][LV2][LV3] (When Summoned) You can reveal three cards from your decktop. Summon a \"Clown\"/\"Dark Artes\" family Spirit card among them, without paying the cost. However, any (When Summoned) effects can't activate. Discard any remaining cards."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "7"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "reductionAlso": [
+   "red"
+  ]
  },
  {
   "id": "BS52-045",
@@ -14877,14 +14879,14 @@
   "rebirthTo": "BS54-TX04B",
   "fxComplete": false,
   "residual": [
-   "This card's reduction symbols are also treated as Red/Purple/Green/White/Blue.",
    "Flash",
    "During this turn, give an opposing Spirit/Ultimate -7000 BP, and destroy it if it reaches 0 BP.",
    "Rebirth5",
    "When this Magic effect destroys any opposing Spirit/Ultimate, you can flip this card.",
    "When you do, this Reborn Brave can either brave to a Spirit you control, or remain in Spirit condition by putting a core from your Reserve/Spirit onto it."
   ],
-  "note": "Partial card (v0.79.0 Rebirth import 2026-11-01): Rebirth front side only, effects not wired; the flip/rebirth rule is not in the engine yet."
+  "note": "Partial card (v0.79.0 Rebirth import 2026-11-01): Rebirth front side only, effects not wired; the flip/rebirth rule is not in the engine yet.",
+  "reductionAllColors": true
  },
  {
   "id": "BS54-X01",
@@ -20314,7 +20316,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "This card's reduction symbols are also treated as Yellow.",
    "[LV1][LV2][LV3] (When Summoned)",
    "During this turn, an opposing Spirit/Nexus can't activate its effects, and return that Spirit/Nexus to the Hand.",
    "[LV1][LV2][LV3]",
@@ -20327,6 +20328,9 @@
   "rebirthTo": "BS55-TCP10B",
   "mechanics": [
    "Rebirth"
+  ],
+  "reductionAlso": [
+   "yellow"
   ]
  },
  {
@@ -29364,7 +29368,10 @@
    "You can reveal three cards from your decktop. Among them, put any number of \"Kamen\" & \"Dark Artes\" family Spirit cards, up to Red/Green/Yellow/Blue one of each, to your Removed Zone. Discard any remaining cards."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "reductionAlso": [
+   "yellow"
+  ]
  },
  {
   "id": "CB15-002",
@@ -29449,7 +29456,10 @@
    "Destroy an opposing 7000 BP or less Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "reductionAlso": [
+   "yellow"
+  ]
  },
  {
   "id": "CB15-004",
@@ -30763,7 +30773,10 @@
    "Put a core from the Void to your Trash, or to another \"Wizard\"/\"Beast\"-named Spirit you control."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "reductionAlso": [
+   "yellow"
+  ]
  },
  {
   "id": "CB15-033",
@@ -31258,7 +31271,10 @@
    "At the end of battle, once per turn, this Spirit can refresh."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "reductionAlso": [
+   "yellow"
+  ]
  },
  {
   "id": "CB15-044",
@@ -32056,7 +32072,10 @@
    "Draw a card, then discard a card from your Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "reductionAlso": [
+   "yellow"
+  ]
  },
  {
   "id": "CB15-062",
@@ -32141,7 +32160,10 @@
    "When you use a Magic card, destroy an opposing Cost 7 or less Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "reductionAlso": [
+   "yellow"
+  ]
  },
  {
   "id": "CB15-064",
@@ -32587,14 +32609,16 @@
   ],
   "fxComplete": false,
   "residual": [
-   "This card's reduction symbols are also treated as Red.",
    "{{Burst|After your Spirit is destroyed by the opponent}}",
    "Summon one \"Kamen\" & \"Mounted Warrior\" family Spirit card from your Trash that was destroyed when this Burst activates, without paying the cost. However, any (When Summoned) effects can't activate. Then by paying the cost, activate this card's Flash effect.",
    "Flash",
    "Destroy an opposing Spirit with one core or less on it. If you control any \"Kamen\" & \"Mounted Warrior\" family Spirit, instead, destroy an opposing Spirit with two cores or less on it."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "reductionAlso": [
+   "red"
+  ]
  },
  {
   "id": "CB15-076",
@@ -32677,13 +32701,15 @@
   ],
   "fxComplete": false,
   "residual": [
-   "This card's reduction symbols are also treated as Red.",
    "When this card is revealed from the deck by your \"Kamen\" family Spirit effect, you can add it to the Hand.",
    "Flash",
    "Return an opposing Cost 6 or less Spirit to the Hand. Also, if you control any \"Kamen\" & \"Mounted Warrior\" family Spirit, return an opposing Spirit to the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "reductionAlso": [
+   "red"
+  ]
  },
  {
   "id": "CB15-079",
@@ -33177,7 +33203,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "This card's reduction symbols are also treated as Red/Purple/Green/White/Yellow.",
    "When this card is revealed from the deck, you can add it to the Hand.",
    "[LV1][LV2][LV3] (When Summoned)",
    "(Once per Turn: Same Name) For each other \"Kamen\" family Spirit you control, draw a card (Max. 3).",
@@ -33185,7 +33210,8 @@
    "(Once per Turn: Same Name) Either destroy an opposing 5000 BP or less Spirit, return an opposing Spirit to the Hand, or refresh this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "reductionAllColors": true
  },
  {
   "id": "CB15-XX01",
@@ -37055,7 +37081,10 @@
    "You can reveal three cards from your decktop. Among them, add an exactly-named “Henshin!! Kamen Rider Wizard”, and a “Kamen” & “Dark Artes” family Spirit card to the Hand. Discard any remaining card(s)."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "reductionAlso": [
+   "yellow"
+  ]
  },
  {
   "id": "CB17-004",
@@ -39553,14 +39582,16 @@
   },
   "fxComplete": false,
   "residual": [
-   "This card's reduction symbols are also treated as Red.",
    "[LV1] (When Summoned)",
    "Send two cores from an opposing Spirit to the Reserve, and when depletes, draw a card. When summoned by an effect, instead, send three cores from an opposing Spirit to the Reserve, and when depletes, draw a card.",
    "During Brave",
    "This Spirit's symbols are also treated as Red."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "reductionAlso": [
+   "red"
+  ]
  },
  {
   "id": "CB17-060",
@@ -39634,7 +39665,6 @@
   },
   "fxComplete": false,
   "residual": [
-   "This card's reduction symbols are also treated as Red.",
    "One and only one copy of this card/Brave can brave to a \"Saber\"-named Spirit you control, ignoring the number of Braves on it.",
    "During Brave",
    "This Spirit's symbols are also treated as Red.",
@@ -39642,7 +39672,10 @@
    "During this turn, this Spirit can't be blocked by opposing LV1 Spirits."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "reductionAlso": [
+   "red"
+  ]
  },
  {
   "id": "CB17-062",

@@ -1591,12 +1591,12 @@
    "GWrule",
    "Core Charge: (Galaxian & Cost 3 or more) (Rebirth Nexus) ◆When you summon/advent/deploy a target Spirit/Nexus, you can put one core from the Void onto this Nexus. ◆When this Nexus is deployed, if you don't control a Grandwalker Nexus with the same name as this Nexus, you can send three cards from your decktop to the Trash.",
    "For each target card among them, put one core from the Void onto this Nexus.",
-   "This card's reduction symbols are also treated as Purple/Green/White/Yellow/Blue.",
    "{{gs|2}} [LV1][LV2] Flash - (Either Attack Step) (Send two cores from this Nexus to the Void) Put a card from your Hand to the Removed Zone. When you've done so, destroy an opposing Spirit with the same color as the card being put.",
    "{{gs|4}} [LV2] Flash - (Either Attack Step) (Once per turn, send four cores from this Nexus to the Void) Pay one cost to summon a \"Proximate\"/\"Astroblazer\" & \"Galaxian\" family Spirit card from your Removed Zone."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "CP"
+  "rcode": "CP",
+  "reductionAllColors": true
  },
  {
   "id": "BS59-CP08",
@@ -5197,7 +5197,8 @@
   "saga": 60,
   "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and Japanese text from the official card database; vanilla card (no printed ability), symbols unverified.",
-  "rcode": "EX"
+  "rcode": "EX",
+  "reductionAllColors": true
  },
  {
   "id": "EX002",
@@ -8748,7 +8749,8 @@
   "saga": 60,
   "fxComplete": true,
   "note": "Reprint of EX001 (same name, text and stats in the master database); added by tools/import_master.py.",
-  "rcode": "P"
+  "rcode": "P",
+  "reductionAllColors": true
  },
  {
   "id": "P002",
@@ -20753,7 +20755,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "This card's reduction symbols are also treated as Red/Purple/Green/White/Yellow/Blue.",
    "[LV1][LV2][LV3] 《Rebirth: Your count is 3 or less (Rebirth effects can't be used simultaneously)》",
    "When your \"Galaxian\" family Spirit refreshes by blocking/by an effect, you can flip this Spirit.",
    "[LV1][LV2][LV3] Ultra Armor: Green/White/Yellow/Blue",
@@ -20766,6 +20767,14 @@
   "rebirthTo": "P20-06B",
   "mechanics": [
    "Rebirth"
+  ],
+  "reductionAlso": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
   ]
  },
  {
@@ -20954,14 +20963,14 @@
   ],
   "fxComplete": false,
   "residual": [
-   "This card's reduction symbols are also treated as Purple/Green/White/Yellow/Blue.",
    "[LV1][LV2][LV3] (When Summoned)",
    "You can reveal three cards from your decktop. Among them, add all \"Kamen\" family cards with Change to the Hand. Discard any remaining cards.",
    "[LV2][LV3] Flash - (When Attacks)",
    "You can use the Change of a Cost 6 or less \"Kamen\" family card from your Hand, treating all reduction symbols as fulfilled, and including this Spirit in the replacement condition."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page).",
-  "rcode": "X"
+  "rcode": "X",
+  "reductionAllColors": true
  },
  {
   "id": "P20-11",
@@ -21044,7 +21053,8 @@
    "Draw a card. If you or the opponent controls any Rebirth Spirits, this effect draws +1 card. Then, if you have four counters or more, -1 counter (Send a core from your Counter Area to the Void)."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum).",
-  "rcode": "P"
+  "rcode": "P",
+  "reductionAllColors": true
  },
  {
   "id": "P20-13",
@@ -21349,7 +21359,8 @@
   ],
   "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum). Completed in the Lane K sweep (2026-11): same printed text as EX001, effects copied from it.",
-  "rcode": "P"
+  "rcode": "P",
+  "reductionAllColors": true
  },
  {
   "id": "P21-01",
@@ -22205,14 +22216,14 @@
   ],
   "fxComplete": false,
   "residual": [
-   "This card's reduction symbol is also treated as Purple/Green/White/Yellow/Blue.",
    "[LV1][LV2] {{Astmu|1}} (When Summoned)",
    "You can put a card from your decktop to the Removed Zone. You can add a \"Proximate\"/\"Astroblazer\" & “Galaxian” family card being put to the Removed Zone by this effect to your Hand. When you've done so, return an opposing 7000 BP or less Spirit to the deckbottom.",
    "[LV2] (When Attacks)",
    "Draw a card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum).",
-  "rcode": "P"
+  "rcode": "P",
+  "reductionAllColors": true
  },
  {
   "id": "P21-21",
@@ -22724,14 +22735,14 @@
   ],
   "fxComplete": false,
   "residual": [
-   "This card's reduction symbols are also treated as Red/Purple/White/Yellow/Blue.",
    "[LV1][LV2][LV3] Assemble: 2 (Kamen) (When Summoned/Attacks)",
    "(Once per turn: Assemble) You can reveal two cards from your decktop. Among them, summon any number of \"Kamen\" family cards without paying the cost. Return the remaining cards to the deckbottom.",
    "[LV2][LV3] (Your Attack Step)",
    "When your \"Showa\" family Spirit attacks, exhaust an opposing Spirit and put one core from the Void to your Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text translated by hand from the Japanese official text (unofficial wording).",
-  "rcode": "X"
+  "rcode": "X",
+  "reductionAllColors": true
  },
  {
   "id": "P22-08",
@@ -26337,7 +26348,8 @@
   "rebirthTo": "PB09-004B",
   "mechanics": [
    "Rebirth"
-  ]
+  ],
+  "reductionAllColors": true
  },
  {
   "id": "PB12-01",
@@ -27332,14 +27344,14 @@
   "rebirthTo": "BS54-TX04B",
   "fxComplete": false,
   "residual": [
-   "This card's reduction symbols are also treated as Red/Purple/Green/White/Blue.",
    "Flash",
    "During this turn, give an opposing Spirit/Ultimate -7000 BP, and destroy it if it reaches 0 BP.",
    "Rebirth5",
    "When this Magic effect destroys any opposing Spirit/Ultimate, you can flip this card.",
    "When you do, this Reborn Brave can either brave to a Spirit you control, or remain in Spirit condition by putting a core from your Reserve/Spirit onto it."
   ],
-  "note": "Reprint of BS54-TX04 (same name and stats), added v0.210.0 from the official product list."
+  "note": "Reprint of BS54-TX04 (same name and stats), added v0.210.0 from the official product list.",
+  "reductionAllColors": true
  },
  {
   "id": "PB15-01",
@@ -34404,13 +34416,13 @@
   "saga": 60,
   "fxComplete": false,
   "residual": [
-   "This Spirit card's reduction symbols are also treated as Red/Purple/Green/White/Yellow.",
    "[LV1][LV2][LV3] This Spirit's symbol is also treated as Red/Purple/Green/White/Yellow.",
    "[LV1][LV2][LV3] {{SSoul|∞}} When you are summoning an Ultimate card, this Spirit gains two symbols of the same color as the Ultimate card to be summoned.",
    "[LV2][LV3] (When Battles) Draw a card from your deck, and destroy an opposing 3000 BP or less Spirit."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PC"
+  "rcode": "PC",
+  "reductionAllColors": true
  },
  {
   "id": "PC01-X01",
@@ -35181,7 +35193,11 @@
    "[LV1][LV2] (When Summoned) Put one core from the Void each to two \"Ultraman\" Spirits you control."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PC"
+  "rcode": "PC",
+  "reductionAlso": [
+   "red",
+   "white"
+  ]
  },
  {
   "id": "PC04-005",
@@ -35222,7 +35238,10 @@
    "[LV2][LV3] (Your Turn) This Spirit is unaffected by opposing Spirit/Nexus effects."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PC"
+  "rcode": "PC",
+  "reductionAlso": [
+   "red"
+  ]
  },
  {
   "id": "PC04-006",
@@ -35264,7 +35283,10 @@
    "[LV2][LV3] (When Attacks) Once per turn, if you have any card set, this Spirit can refresh."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PC"
+  "rcode": "PC",
+  "reductionAlso": [
+   "red"
+  ]
  },
  {
   "id": "PC04-X01",
@@ -36548,12 +36570,14 @@
   "saga": 60,
   "fxComplete": false,
   "residual": [
-   "This card's reduction symbol is also treated as Green.",
    "[LV1][LV2] (Can't Stack) When your \"NEXT\" family Spirit advents, you can draw a card.",
    "[LV2] Increase the limit of your \"NEXT\" family Spirits' \"BP Destruction effects\" by +3000. Also, when activating your \"BARNABY BROOKS Jr.\"'s effect that targets one opposing Spirit/Brave/Nexus, you can change the target to two."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PC"
+  "rcode": "PC",
+  "reductionAlso": [
+   "green"
+  ]
  },
  {
   "id": "PC10-X01",
@@ -55184,13 +55208,13 @@
   "saga": 60,
   "fxComplete": false,
   "residual": [
-   "This Spirit card's reduction symbols are also treated as Purple/Green/White/Yellow/Blue.",
    "[LV1][LV2][LV3] This Spirit's symbol is also treated as Purple/Green/White/Yellow/Blue.",
    "[LV1][LV2][LV3] {{SSoul|∞}} When you are summoning an Ultimate card, this Spirit gains two extra symbols of the same color as the Ultimate card to be summoned.",
    "[LV2][LV3] (When Battles) Draw a card from your deck. While you control any Ultimate, also, this Spirit gains +4000 BP."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "U"
+  "rcode": "U",
+  "reductionAllColors": true
  },
  {
   "id": "SD24-008",
@@ -55697,13 +55721,13 @@
   "saga": 60,
   "fxComplete": false,
   "residual": [
-   "This Spirit card's reduction symbols are also treated as Red/Purple/Green/White/Yellow.",
    "[LV1][LV2][LV3] This Spirit's symbol is also treated as Red/Purple/Green/White/Yellow.",
    "[LV1][LV2][LV3] {{SSoul|∞}} When you are summoning an Ultimate card, this Spirit gains two symbols of the same color as the Ultimate card to be summoned.",
    "[LV2][LV3] (When Battles) Draw a card from your deck, and destroy an opposing 3000 BP or less Spirit."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "U"
+  "rcode": "U",
+  "reductionAllColors": true
  },
  {
   "id": "SD25-005",
@@ -74283,7 +74307,6 @@
   "saga": 60,
   "fxComplete": false,
   "residual": [
-   "This card's reduction symbols are also treated as Purple/Green/White/Yellow/Blue.",
    "[LV1][LV2][LV3] (When Attacks) Draw a card. Also, the opponent can't activate Burst effects.",
    "[LV2][LV3] Rebirth5 When either the opposing Life is decreased or this Spirit would leave the field due to the opponent, you can flip this Spirit, putting your onto it."
   ],
@@ -74300,7 +74323,8 @@
    "white",
    "yellow",
    "blue"
-  ]
+  ],
+  "reductionAllColors": true
  },
  {
   "id": "SD55-X01",
@@ -80176,13 +80200,13 @@
   "saga": 60,
   "fxComplete": false,
   "residual": [
-   "This Spirit card's reduction symbols are also treated as Purple/Green/White/Yellow/Blue.",
    "[LV1][LV2][LV3] This Spirit's symbol is also treated as Purple/Green/White/Yellow/Blue.",
    "[LV1][LV2][LV3] {{SSoul|∞}} When you are summoning an Ultimate card, this Spirit gains two extra symbols of the same color as the Ultimate card to be summoned.",
    "[LV2][LV3] (When Battles) Draw a card from your deck. While you control any Ultimate, also, this Spirit gains +4000 BP."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "R"
+  "rcode": "R",
+  "reductionAllColors": true
  },
  {
   "id": "SD64-RV007",
@@ -89276,14 +89300,14 @@
   ],
   "fxComplete": false,
   "residual": [
-   "This card's reduction symbols are also treated as Purple/Green/White/Yellow/Blue.",
    "[LV1][LV2][LV3] (When Summoned)",
    "You can summon a Red Brave card from your Hand, without paying the cost. The opposing Burst can't activate via this effect.",
    "[LV2][LV3] (When Attacks)",
    "This Spirit gains +10000 BP, and can target and attack an opposing Spirit/Ultimate. Also, while braved to a Brave, the opponent can't use White Magic cards/Accel."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page).",
-  "rcode": "SJ"
+  "rcode": "SJ",
+  "reductionAllColors": true
  },
  {
   "id": "SJ19-06",
@@ -89322,7 +89346,6 @@
   ],
   "fxComplete": false,
   "residual": [
-   "This card's reduction symbols are also treated as Red/Purple/Green/Yellow/Blue.",
    "[LV1][LV2][LV3] (When Summoned)",
    "You can summon a White Brave card from your Hand, without paying the Cost. The opposing Burst can't activate via this effect.",
    "[LV1][LV2][LV3] {{ha|Purple/Yellow/Blue}}",
@@ -89331,7 +89354,8 @@
    "This Spirit gains {{ha|Red/White}}."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum).",
-  "rcode": "SJ"
+  "rcode": "SJ",
+  "reductionAllColors": true
  },
  {
   "id": "SJ19-07",
@@ -89366,14 +89390,14 @@
   ],
   "fxComplete": false,
   "residual": [
-   "This card's reduction symbols are also treated as Red/Purple/Green/White/Yellow.",
    "[LV1][LV2] (When Summoned)",
    "You can summon a Blue Brave card from your Hand, without paying the cost. When you've done so, during this turn, all your Spirits are treated as being one level higher.",
    "[LV2] (When Attacks)",
    "When this Spirit destroys any opposing Spirit/Ultimate, refresh this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page).",
-  "rcode": "SJ"
+  "rcode": "SJ",
+  "reductionAllColors": true
  },
  {
   "id": "SJ19-08",
@@ -89408,14 +89432,14 @@
   ],
   "fxComplete": false,
   "residual": [
-   "This card's reduction symbols are also treated as Red/Purple/White/Yellow/Blue.",
    "[LV1][LV2] (When Summoned)",
    "You can summon a Green Brave card from your Hand, without paying the cost.",
    "[LV2] (When Attacks)",
    "Once per turn, this Spirit refreshes. Also, while braved to a Brave, return two opposing exhausted Spirits/Ultimates to the deckbottom, in any order."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum).",
-  "rcode": "SJ"
+  "rcode": "SJ",
+  "reductionAllColors": true
  },
  {
   "id": "X001",
