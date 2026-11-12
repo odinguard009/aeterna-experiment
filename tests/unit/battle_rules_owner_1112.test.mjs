@@ -2,7 +2,7 @@
 // These lock the rules on the seat path the human uses (applyIntent attack -> doBattle) and in effCost / canBlockState.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { sharedBoard } from './lib/node_board.mjs';
+import { sharedBoard, quietBoard } from './lib/node_board.mjs';
 
 const attackLife = id => `(async () => {
   BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = false; O.cpu = true;
@@ -71,4 +71,20 @@ test('OB-05 "(Your Main Step) This Spirit gains two extra Blue symbols" counts o
     return [BS.CARDS['BS49-002'].symbols, at(P.key, 4), at(P.key, 5), at(G.p.opponent.key, 4)];
   })()`);
   assert.deepEqual(r, [1, 3, 1, 1]);
+});
+
+test('OB-06 the block prompt names the symbols the attack takes (BS29-001 LV3: +1 in the Attack Step), not the printed count', async () => {
+  const { page } = await quietBoard();
+  const r = await page.evaluate(`(async () => {
+    const texts = []; BS.bindHost({ name: 'ob06', view() {}, log() {}, async decide(seat, d) { if (d && d.text) texts.push(d.text); return 'none'; } });
+    BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = false; O.cpu = true;
+    G.active = O.key; G.turnNo = 4; G.step = 5; P.life = 5;
+    const a = BS.mkInst('BS29-001'); a.cores = 7; a.summonedTurn = 1; O.spirits = [a];
+    const b = BS.mkInst('BS07-010'); b.cores = 1; P.spirits = [b];
+    await BS.doBattle(O.key, a);
+    return [BS.attackSymbols(a), P.life, texts.find(t => t.includes('Block?')) || ''];
+  })()`);
+  assert.equal(r[0], 2);
+  assert.equal(r[1], 3);
+  assert.match(r[2], /\(2 symbols\)/);
 });

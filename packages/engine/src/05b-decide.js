@@ -46,7 +46,7 @@ async function portCpu(seat, cpuK, offer) {
 }
 
 async function askBlock(att, D, blockers, must, bound) {
-  const sym = CARDS[att.id].symbols;
+  const sym = attackSymbols(att);      // owner report 2026-11-12: the symbols this attack takes (Brave, extra and battle symbols), not the printed count
   const cfg = {
     text: `🛡 <b>${must ? 'You must block!' : 'Block?'}</b> ${esc(CARDS[att.id].name)} attacks with ${bpOf(att)} BP (${sym} symbol${sym === 1 ? '' : 's'}). Your Life: ${D.life}.<br>Tap a glowing Spirit to block with it.`,
     uids: blockers.map(b => b.uid), mark: att.uid, buttons: must ? [] : [{ label: 'Do not block', cls: 'cancel', value: 'none' }]
