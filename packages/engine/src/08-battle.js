@@ -61,7 +61,7 @@ async function doBattleInner(attKey, att) {
   if (blk && !atkT && !(await payBlockTax(D, att, blk))) blk = null;
   if (blk) {
     G.blocker = blk;
-    if (atkT) log(`${CARDS[att.id].name} attacks ${CARDS[blk.id].name} (${bpOf(blk)} BP) directly.`);
+    if (atkT) { blk.exhausted = true; log(`${CARDS[att.id].name} attacks ${CARDS[blk.id].name} (${bpOf(blk)} BP) directly.`); }      // official Q&A BS59-011 / Q31705: the targeted Spirit is treated as declaring a block, so a refreshed one is exhausted (it cannot block again this turn)
     else { blk.exhausted = true; for (const x of team) x.exhausted = true; D.blocksThisTurn = (D.blocksThisTurn || 0) + 1;
     log(`${who(D)} ${D.cpu ? 'blocks' : 'block'} with ${CARDS[blk.id].name} (${bpOf(blk)} BP).`);
     io.view({ type: 'board' }); await wait(450);
