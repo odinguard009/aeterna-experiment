@@ -66,3 +66,19 @@ test('K-1783 BS60-CX05 The PartnerBird Feaniel: on your turn a counter increase 
     return { yel: !!yel, oppTurn, yourTurn, hit, miss }; })()`);
   assert.deepEqual(r, { yel: true, oppTurn: 1, yourTurn: 2, hit: [1, 2], miss: [0, 0, 1] }, JSON.stringify(r));
 });
+
+test('K-1784 BS60-CX06 The PartnerShark Shack: on your turn your Azure Wave Spirit effects discard one card fewer (not on the opposing turn); an Azure Wave discard by its attack effect locks opposing Spirit-card Bursts for the battle, another discard does not', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const az = Object.keys(BS.CARDS).find(i => (BS.CARDS[i].families || []).includes('Azure Wave') && BS.CARDS[i].type === 'Magic'), no = Object.keys(BS.CARDS).find(i => BS.CARDS[i].type === 'Magic' && !(BS.CARDS[i].families || []).length && BS.CARDS[i].cost === 9);
+    const mk = (yours, hand, deck) => { ${setup} if (!yours) G.active = O.key; const cx = BS.mkInst('BS60-CX06'); cx.cores = 1; P.spirits = [cx]; P.count = 0; P.void = 20; P.trash = [];
+      P.hand = hand.map(i => BS.mkInst(i)); P.deck = deck.map(i => BS.mkInst(i)); G.noBurstType = null; return { G, P, cx }; };
+    let { G, P, cx } = mk(false, [no, no, no], []);
+    await BS.runActions({ p: P, opp: G.p.opponent, src: cx, ctx: {} }, { actions: [{ do: 'DISCARD_HAND', n: 2 }] }); const oppTurn = P.trash.length;
+    ({ G, P, cx } = mk(true, [], [az, az, az]));
+    G.attacker = cx; await BS.fireFx(P, 'ATTACKS', cx, {}); const hit = [P.count, P.trash.length, P.hand.length, G.noBurstType && G.noBurstType.type];
+    ({ G, P, cx } = mk(true, [], [no, no, no]));
+    G.attacker = cx; await BS.fireFx(P, 'ATTACKS', cx, {}); const miss = [P.trash.length, G.noBurstType];
+    return { az: !!az, no: !!no, oppTurn, hit, miss }; })()`);
+  assert.deepEqual(r, { az: true, no: true, oppTurn: 2, hit: [2, 1, 1, 'Spirit'], miss: [1, null] }, JSON.stringify(r));
+});

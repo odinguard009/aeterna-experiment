@@ -305,12 +305,12 @@ FX_ACTIONS.VOID_TO_BRAVE_SPIRIT = { chk: a => typeof a.family === 'string' && !!
     if (!t) return;
     const k = takeFromVoid(c.p, 1); t.cores += k; c.ctx.did = k > 0; log(`${CARDS[c.src.id].name}: ${k} core from the Void to ${CARDS[t.id].name}.`); io.view({ type: 'board' });
   } };
-FX_ACTIONS.NO_BURST_TYPE_BATTLE = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)),
-  txt: () => "choose a card type; during this battle, the opponent can't activate Burst effects of that card type",
+FX_ACTIONS.NO_BURST_TYPE_BATTLE = { chk: a => Object.keys(a).every(k => ['do', 'if', 'type'].includes(k)) && (a.type == null || BURST_TYPES.includes(a.type)),      // v637 type: the card type is printed ("Burst effects of Spirit cards")
+  txt: a => a.type ? `during this battle, the opponent can't activate Burst effects of ${a.type} cards` : "choose a card type; during this battle, the opponent can't activate Burst effects of that card type",
   can: () => !!G && !!G.attacker,
-  run: async c => {
-    let ty;
-    if (c.p.cpu) { const n = {}; for (const b of c.opp.hand.concat(c.opp.burst ? [c.opp.burst] : [])) { const t = CARDS[b.id].type; n[t] = (n[t] || 0) + 1; } ty = c.opp.burst ? CARDS[c.opp.burst.id].type : (BURST_TYPES.slice().sort((x, y) => (n[y] || 0) - (n[x] || 0))[0]); }
+  run: async (c, a) => {
+    let ty = a.type;
+    if (ty) { /* printed */ } else if (c.p.cpu) { const n = {}; for (const b of c.opp.hand.concat(c.opp.burst ? [c.opp.burst] : [])) { const t = CARDS[b.id].type; n[t] = (n[t] || 0) + 1; } ty = c.opp.burst ? CARDS[c.opp.burst.id].type : (BURST_TYPES.slice().sort((x, y) => (n[y] || 0) - (n[x] || 0))[0]); }
     else ty = await ask({ title: `✨ ${CARDS[c.src.id].name}`, html: "Choose a card type: the opponent can't activate Burst effects of that type this battle.", buttons: BURST_TYPES.map(t => ({ label: t, cls: 'primary', value: t })) });
     if (!ty) return; G.noBurstType = { key: c.opp.key, type: ty }; log(`${CARDS[c.src.id].name}: ${poss(c.opp)} ${ty} Burst effects cannot be activated during this battle.`);
   } };

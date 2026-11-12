@@ -74,19 +74,21 @@ Object.assign(FX_ACTIONS, {
     } },
   /* discard n cards from the Hand (you choose; the CPU throws away the cheapest). match limits the cards that may be discarded (Purple, a name or family).
      Used as the cost of BY ("by discarding a card from your Hand, ..."). ctx.discardedCost = cost of the last discarded card. */
+  /* v637 STATIC DISCARD_RELIEF {to:'own', match} (BS60-CX06, Can't Stack): "reduce the number of cards to be discarded from your Hand by your <match> Spirit effect by -1" */
   DISCARD_HAND: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 3 && (a.match == null || hasMatch(a.match)),
     txt: a => `discard ${a.n === 1 ? 'a' : a.n} ${a.match && a.match.color ? [].concat(a.match.color).map(x => x[0].toUpperCase() + x.slice(1)).join('/') + ' ' : ''}${a.match && a.match.family ? '"' + a.match.family.join('/') + '" family ' : ''}card${a.n === 1 ? '' : 's'} from your Hand`,
     cands: (c, a) => c.p.hand.filter(h => h !== c.src && (!a.match || fxMatch(CARDS[h.id], a.match))),   // never the card that pays with it (a Magic still in the Hand while its use is checked)
-    can: (c, a) => FX_ACTIONS.DISCARD_HAND.cands(c, a).length >= a.n,
+    can: (c, a) => FX_ACTIONS.DISCARD_HAND.cands(c, a).length >= dhN(c, a),
     run: async (c, a) => {
       if (!FX_ACTIONS.DISCARD_HAND.can(c, a)) { c.ctx.did = false; return; }
-      const out = [];
-      for (let j = 0; j < a.n; j++) {
+      const out = [], n = dhN(c, a); if (n < a.n) log(`${_pn(c)}: one card fewer is discarded.`);
+      for (let j = 0; j < n; j++) {
         const L = FX_ACTIONS.DISCARD_HAND.cands(c, a); if (!L.length) break;
         const d = c.p.cpu ? L.slice().sort((x, y) => CARDS[x.id].cost - CARDS[y.id].cost)[0] : await chooseCard(c, L, `✨ ${_pn(c)}`, 'Choose a card from your Hand to discard.', false);
         removeFrom(c.p.hand, d); c.p.trash.push(d); out.push(d); c.ctx.discardedCost = CARDS[d.id].cost;
         log(`${_pn(c)}: ${who(c.p)} ${c.p.cpu ? 'discards' : 'discard'} ${CARDS[d.id].name}.`);
       }
+      c.ctx.discarded = out;      // v637 for a following "if {discardedMatch}" ("when this effect discards any <X> card")
       await sentToTrashFx(c, out, 'hand');               // v0.47 Hades Disaster discarded by Contractor Hades
       io.view({ type: 'board' });
     } },
@@ -172,3 +174,4 @@ FX_ACTIONS.DISCARD_ALL_HAND = { chk: a => Object.keys(a).every(k => ['do', 'if']
     for (const d of out) { removeFrom(c.p.hand, d); c.p.trash.push(d); log(`${_pn(c)}: ${who(c.p)} ${c.p.cpu ? 'discards' : 'discard'} ${CARDS[d.id].name}.`); }
     await sentToTrashFx(c, out, 'hand'); io.view({ type: 'board' });
   } };
+const dhN = (c, a) => Math.max(0, a.n - (c.src && c.p.spirits.includes(c.src) && flagActive(c.p, 'DISCARD_RELIEF', c.src) ? 1 : 0));
