@@ -444,3 +444,45 @@ test('K-1737 BS60-047: for every 3 counters return an opposing Spirit/Nexus to t
   assert.deepEqual(r.s2, { back: 0, burstHand: true }, j);
   assert.deepEqual([r.a, r.b, r.c], [[true, true], [true, false], [false, false]], j);
 });
+
+test('K-1738 OPP_HAND_DOWN_TO (BS60-X06): during advent the Start of the Attack Step gives every Silver Zero Spirit a White symbol and no block this turn; OC 8 + advent cuts the opposing Hand to 3', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const van = f => Object.keys(BS.CARDS).find(id => id.startsWith('BS') && BS.CARDS[id].type === 'Spirit' && !BS.CARDS[id].token && (BS.CARDS[id].levels || []).length && !(BS.CARDS[id].effects || []).length && BS.CARDS[id].cost <= 4 && f(BS.CARDS[id].families || []));
+    const sz = van(f => f.includes('Silver Zero')), ot = van(f => f.length && !f.includes('Silver Zero'));
+    const st = async adv => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key; G.step = 5;
+      const g = BS.mkInst('BS60-X06'); g.cores = 1; g.under = adv ? [BS.mkInst(ot)] : []; const s = BS.mkInst(sz), o = BS.mkInst(ot); s.cores = o.cores = 1; P.spirits = [g, s, o];
+      await BS.fireFx(P, 'START_ATTACK', g, {}); const t = G.turnNo, sy = x => !!(x.symTurn && x.symTurn.turn === t && x.symTurn.cols.includes('white'));
+      return [sy(s), s.noBlockTurn === t, sy(o), o.noBlockTurn === t]; };
+    const atk = async (count, adv) => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key; G.step = 5;
+      const g = BS.mkInst('BS60-X06'); g.cores = 1; g.under = adv ? [BS.mkInst(ot)] : []; P.spirits = [g]; P.count = count; O.hand = Array.from({ length: 6 }, () => BS.mkInst(ot)); G.attacker = g;
+      await BS.fireFx(P, 'ATTACKS', g, { attacker: g, subject: g }); return O.hand.length; };
+    return { sz, ot, adv: await st(true), plain: await st(false), h: [await atk(8, true), await atk(7, true), await atk(8, false)], partial: BS.CARDS['BS60-X06'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.ok(r.sz && r.ot, j); assert.equal(r.partial, false, j);
+  assert.deepEqual(r.adv, [true, true, false, false], j);
+  assert.deepEqual(r.plain, [false, false, false, false], j);
+  assert.deepEqual(r.h, [3, 6, 6], j);
+});
+
+test('K-1739 SOUL_TRASH_TO self (BS60-064): with The PartnerShark Shack underneath, in your Main Step, the Soul Core moves from the Trash to this Spirit once per turn; not with another pre-advent card or in the Attack Step; OC 4 refreshes on attack', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const van = Object.keys(BS.CARDS).find(id => id.startsWith('BS') && BS.CARDS[id].type === 'Spirit' && !BS.CARDS[id].token && (BS.CARDS[id].levels || []).length && !(BS.CARDS[id].effects || []).length);
+    const adv = async (under, step) => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key; G.step = step;
+      const g = BS.mkInst('BS60-064'); g.cores = 1; g.soul = false; g.under = [BS.mkInst(under)]; P.spirits = [g]; P.nexus = []; P.trashCores.soul = true; if (P.reserve) P.reserve.soul = false;
+      await BS.fireFx(P, 'ADVENT', g, { subject: g }); const one = [g.soul, P.trashCores.soul];
+      g.soul = false; P.trashCores.soul = true; await BS.fireFx(P, 'ADVENT', g, { subject: g }); return one.concat([g.soul]); };
+    const atk = async count => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key; G.step = 5;
+      const g = BS.mkInst('BS60-064'); g.cores = 1; g.exhausted = true; P.spirits = [g]; P.count = count; G.attacker = g;
+      await BS.fireFx(P, 'ATTACKS', g, { attacker: g, subject: g }); return !g.exhausted; };
+    return { van, a: await adv('BS60-CX06', 4), b: await adv(van, 4), c: await adv('BS60-CX06', 5), oc: [await atk(4), await atk(3)], shack: BS.CARDS['BS60-CX06'].name, partial: BS.CARDS['BS60-064'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.equal(r.shack, 'The PartnerShark Shack', j); assert.equal(r.partial, false, j);
+  assert.deepEqual(r.a, [true, false, false], j);
+  assert.deepEqual(r.b, [false, true, false], j);
+  assert.deepEqual(r.c, [false, true, false], j);
+  assert.deepEqual(r.oc, [true, false], j);
+});

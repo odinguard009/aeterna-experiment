@@ -3,9 +3,9 @@
  "cutoff": "2022-05-28",
  "scope": {
   "total": 4652,
-  "complete": 1030,
+  "complete": 1032,
   "blocked": 0,
-  "open": 3622,
+  "open": 3620,
   "waves": 85,
   "outOfScope": 10612,
   "undatedCards": 284
@@ -16,7 +16,7 @@
    "code": "BS60",
    "date": "2022-05-28",
    "total": 118,
-   "complete": 34,
+   "complete": 36,
    "blocked": [],
    "open": [
     "BS60-001",
@@ -59,7 +59,6 @@
     "BS60-059",
     "BS60-060",
     "BS60-063",
-    "BS60-064",
     "BS60-065",
     "BS60-067",
     "BS60-069",
@@ -97,7 +96,6 @@
     "BS60-X03",
     "BS60-X04",
     "BS60-X05",
-    "BS60-X06",
     "BS60-X07",
     "BS60-X08",
     "BS60-X09",

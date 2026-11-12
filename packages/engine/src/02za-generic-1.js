@@ -24,3 +24,7 @@ FX_ACTIONS.REVEAL_OPP_TOP_COUNTER = { chk: a => Number.isInteger(a.per) && a.per
   } };
 // v597 wording of CANT_BE_BLOCKED_BY all:true (02p is at its size limit)
 { const t0 = FX_ACTIONS.CANT_BE_BLOCKED_BY.txt; FX_ACTIONS.CANT_BE_BLOCKED_BY.txt = a => a && a.all ? "this Spirit can't be blocked during this battle" : t0(a); }
+/* v598 OPP_HAND_DOWN_TO {n}: "discard cards from the opposing Hand without looking until they have n" (random picks, OPP_DISCARD_RANDOM's hand protection); did = false when the Hand already has n or less */
+FX_ACTIONS.OPP_HAND_DOWN_TO = { chk: a => Number.isInteger(a.n) && a.n >= 0 && a.n <= 9 && Object.keys(a).every(k => ['do', 'if', 'n', 'may'].includes(k)),
+  txt: a => `discard cards at random from the opposing Hand until they have ${a.n}`, can: (c, a) => c.opp.hand.length > a.n,
+  run: async (c, a) => { const k = c.opp.hand.length - a.n; if (k <= 0) { c.ctx.did = false; return; } await FX_ACTIONS.OPP_DISCARD_RANDOM.run(c, { n: k }); } };

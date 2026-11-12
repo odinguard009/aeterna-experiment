@@ -205,8 +205,8 @@ Object.assign(FX_ACTIONS, {
 });
 
 /* v168 "send the Soul Core from your Trash to one of your matching Spirits/Nexuses" (a Spirit/Nexus without the Soul Core). */
-FX_ACTIONS.SOUL_TRASH_TO = { chk: a => hasMatch(a.match) && Object.keys(a).every(k => ['do', 'match', 'if'].includes(k)), txt: () => 'send the Soul Core from your Trash to one of your matching Spirits/Nexuses',
-  cands: (c, a) => c.p.trashCores.soul ? fieldList(c.p).filter(x => !x.soul && fxMatch(CARDS[x.id], a.match)) : [],
+FX_ACTIONS.SOUL_TRASH_TO = { chk: a => (a.self === true ? a.match == null : hasMatch(a.match)) && Object.keys(a).every(k => ['do', 'match', 'if', 'self'].includes(k)), txt: a => a.self ? 'send the Soul Core from your Trash to this card' : 'send the Soul Core from your Trash to one of your matching Spirits/Nexuses',      // v599 self
+  cands: (c, a) => c.p.trashCores.soul ? fieldList(c.p).filter(x => !x.soul && (a.self ? x === c.src : fxMatch(CARDS[x.id], a.match))) : [],
   can: (c, a) => FX_ACTIONS.SOUL_TRASH_TO.cands(c, a).length > 0,
   run: async (c, a) => {
     const L = FX_ACTIONS.SOUL_TRASH_TO.cands(c, a); if (!L.length) { c.ctx.did = false; return; }

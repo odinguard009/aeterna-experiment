@@ -15,7 +15,7 @@ const _matchTxt = m => m && m.family ? `"${m.family.join('"/"')}" family ` : m &
 Object.assign(FX_ACTIONS, {
   /* v0.44 "during this turn, give one of your X Spirits/Ultimates an extra <colour> symbol" (Magma Call Flash). Counts for attacks and for reductions. */
   SYMBOL_PLUS_TURN: { chk: a => COLORS.includes(a.color) && (a.match == null || hasMatch(a.match)) && (a.self == null || (a.self === true && a.match == null)) && (a.all == null || (a.all === true && a.match != null && a.self == null)),
-    txt: a => a.self ? `during this turn, this card gains an extra ${cap(a.color)} symbol` : `during this turn, give one of your ${_matchTxt(a.match)}Spirits/Ultimates an extra ${cap(a.color)} symbol`,
+    txt: a => a.self ? `during this turn, this card gains an extra ${cap(a.color)} symbol` : a.all ? `during this turn, all your ${_matchTxt(a.match)}Spirits gain an extra ${cap(a.color)} symbol` : `during this turn, give one of your ${_matchTxt(a.match)}Spirits/Ultimates an extra ${cap(a.color)} symbol`,
     cands: (c, a) => a.self ? [c.src].filter(s => c.p.nexus.includes(s) || c.p.spirits.includes(s)) : c.p.spirits.filter(s => !a.match || fxMatch(CARDS[s.id], a.match)),
     can: (c, a) => FX_ACTIONS.SYMBOL_PLUS_TURN.cands(c, a).length > 0,      // v201 also usable outside a battle (When Summoned targets a Spirit)
     run: async (c, a) => {

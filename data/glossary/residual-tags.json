@@ -51708,19 +51708,6 @@
   "T_MIRAGE_LIFE",
   "T_SUMMONED"
  ],
- "BS60-064": [
-  "A_REFRESH",
-  "A_TRASH_TO_RESERVE",
-  "A_VOID",
-  "C_LEVEL",
-  "C_OPP_TURN",
-  "K_ADVENT",
-  "M_BY_DOING",
-  "M_OPTIONAL",
-  "M_THEN",
-  "T_ADVENT",
-  "T_ATTACKS"
- ],
  "BS60-065": [
   "A_SUMMON_FREE",
   "C_LEVEL",
@@ -52029,18 +52016,6 @@
   "S_UNAFFECTED",
   "T_ATTACKS",
   "T_REVEALED"
- ],
- "BS60-X06": [
-  "A_SYMBOL",
-  "A_SYMBOL_PLUS",
-  "C_COUNTER",
-  "C_LEVEL",
-  "C_OPP_TURN",
-  "K_ADVENT",
-  "M_BY_DOING",
-  "M_OPTIONAL",
-  "T_ATTACKS",
-  "T_START_ATTACK"
  ],
  "BS60-X07": [
   "A_SUMMON_FREE",

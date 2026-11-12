@@ -625,3 +625,5 @@ Test FS02 (`tests/unit/fx_schema.test.mjs`) compares the schema with the live en
 - v595 (Lane K, S-0528 BS60 wave): match key `symbolsLe` (printed symbols at most N; with `symbolsGe` it pins an exact count, "a one-symbol Spirit"); `OWN_LIFE_TO_VOID` takes `noBurst: true` ("you can't activate Burst effects via this Life reducing effect"). BS60-086.
 - v596 (Lane K, S-0528 BS60 wave): `SUMMON_HAND` takes `from: "under"` ("summon a pre-advent card of this Spirit": a card stacked under the source; it leaves the stack). BS60-005.
 - v597 (Lane K, S-0528 BS60 wave): condition `underName` ("if there is any <name> among this Spirit's pre-advent cards"); `DISCARD_OPP_BURST` takes `toHand: true` ("return an opposing Burst to the Hand"). BS60-047.
+- v598 (Lane K, S-0528 BS60 wave): action `OPP_HAND_DOWN_TO {n 0-9}` ("discard from the opposing Hand without looking until it has n cards", random picks). BS60-X06.
+- v599 (Lane K, S-0528 BS60 wave): `SOUL_TRASH_TO` takes `self: true` instead of `match` ("put the Soul Core from your Trash on this Spirit"). BS60-064.
