@@ -1,7 +1,7 @@
 /* ---------------------------------------------------------------------
    RULES HELPERS
    --------------------------------------------------------------------- */
-const fieldList = p => p.spirits.concat(p.nexus);
+const fieldList = p => (G && G.turnAll && G.turnAll.length && turnAllSide(p), p.spirits.concat(p.nexus));      // 02e turnAll: Spirits arriving under an "all Spirits this turn" effect
 /* v0.42.1 (manual pp. 22, 26, 42): the cores on a Grandwalker (or Grandstone) Nexus cannot pay costs, cannot be moved by the player and are not
    counted as cores on the Field; only effects put them on / take them off. The Soul Core is not covered by these pages and is left as it was. */
 const isGW = f => { const k = CARDS[f.id]; return !!k && k.type === 'Nexus' && (k.families || []).some(x => x === 'Grandwalker' || x === 'Grandstone'); };
@@ -90,7 +90,7 @@ function lvIndex(i) {
 }
 function bpOf(i) { const k = lvIndex(i); if (k < 0) return 0; const b = i.asSpirit ? (i.gpBp || (k ? 7000 : 5000)) : CARDS[i.id].levels[k].bp; if (b == null) return 0; const m = bpMods(i);
   return Math.max(0, i.bpSet && G && i.bpSet.t === G.turnNo ? i.bpSet.n + m - i.bpSet.m : b + m); }      // v584 BP_SET: "becomes N BP this turn" replaces the printed BP; BP changes after it still count
-const bpMods = i => (i.bpMod || 0) + bpBattle(i) + staticBp(i) + braveBp(i) + (ocActive(i) ? CARDS[i.id].overCount.bp : 0);
+const bpMods = i => turnAllStamp(i) + (i.bpMod || 0) + bpBattle(i) + staticBp(i) + braveBp(i) + (ocActive(i) ? CARDS[i.id].overCount.bp : 0);
 /* Over Count (Eternal manual p. 60): active while the owner's Count meets the card's OC condition, whatever the Spirit's Lv; adds its BP like a combined Brave */
 function ocActive(i) { const oc = CARDS[i.id] && CARDS[i.id].overCount; if (!oc || !G) return false; const o = ownerOf(i); return !!o && o.count >= oc.count; }
 /* Brave (manual p. 34-36): a combined Brave (inst.brave) adds its BP+ and symbol to the Spirit; one Brave per Spirit; no cost to combine or separate */

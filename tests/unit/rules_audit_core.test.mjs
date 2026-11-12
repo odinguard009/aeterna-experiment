@@ -229,3 +229,68 @@ test('RA-16 a destroyed Spirit that remains on the Field exhausted is not "exhau
   })()`);
   assert.deepEqual(r, [[true, true, false, 0, false], false]);
 });
+
+test('RA-17 "during this turn, give every opposing Spirit -N BP. Then, if 0 BP, destroy" also lowers a Spirit summoned later this turn, which is not destroyed; not next turn, not your own (FAQ BP Q3, p. 68)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${main}
+    const mk = (id, n) => { const s = BS.mkInst(id); s.cores = n; return s; }, x = mk('BS01-028', 2); O.spirits = [x]; G.turnAll = [];
+    await BS.FX_ACTIONS.BP_MINUS.run({ p: P, opp: O, src: BS.mkInst('BS42-058'), ctx: {} }, { n: 2000, all: true, zeroDestroy: true });
+    const y = mk('BS01-051', 1), w = mk('BS01-051', 1); O.spirits.push(y); P.spirits.push(w);
+    const now = [BS.bpOf(x), BS.bpOf(y), O.spirits.includes(y), O.trash.includes(y), BS.bpOf(w), BS.bpOf(y)];
+    G.turnNo++; const z = mk('BS01-051', 1); O.spirits.push(z);
+    return [now, BS.bpOf(z)];
+  })()`);
+  assert.deepEqual(r, [[1000, 0, true, false, 2000, 0], 2000]);
+});
+
+test('RA-18 "during this turn, all your <family> Spirits gain +N BP" reaches a matching Spirit summoned later this turn, not another family; a "this Spirit" BP+ stays on it (FAQ BP Q3; BS03-088 "this spirit gets +5000BP")', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${main}
+    const mk = (id, n) => { const s = BS.mkInst(id); s.cores = n; return s; }; P.spirits = []; G.turnAll = [];
+    await BS.FX_ACTIONS.BP_PLUS.run({ p: P, opp: O, src: BS.mkInst('BS04-029'), ctx: {} }, { n: 3000, to: 'own', match: { family: ['Shell Insect'] } });
+    const y = mk('BS01-051', 1), q = mk('BS01-028', 1); P.spirits.push(y, q);
+    const fam = [BS.bpOf(y), BS.bpOf(q)];
+    const s = mk('BS03-088', 1), o = mk('BS01-028', 1); P.spirits = [s, o]; G.turnAll = [];
+    const a = BS.CARDS['BS03-088'].effects[0].actions[1];
+    await BS.FX_ACTIONS.BP_PLUS.run({ p: P, opp: O, src: s, ctx: {} }, a);
+    const late = mk('BS01-028', 1); P.spirits.push(late);
+    return [fam, a.to || 'self', BS.bpOf(s), BS.bpOf(o), BS.bpOf(late)];
+  })()`);
+  assert.deepEqual(r, [[5000, 2000], 'self', 9000, 2000, 2000]);
+});
+
+test('RA-19 a BP+ given at Lv1 stays when the Spirit levels up: it adds to the new Lv BP (FAQ BP Q1, p. 68)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${main}
+    const x = BS.mkInst('BS01-028'); x.cores = 1; P.spirits = [x]; x.bpMod = 3000; const a = BS.bpOf(x); x.cores = 2; return [a, BS.bpOf(x)];
+  })()`);
+  assert.deepEqual(r, [5000, 6000]);
+});
+
+test('RA-20 "during this turn, opposing Spirits can\'t block" / "can\'t attack or block" also bind a Spirit summoned later this turn (cost limit kept); not next turn (FAQ Targeting Q4, p. 67)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${main}
+    const mk = (id, n) => { const s = BS.mkInst(id); s.cores = n; return s; }; O.spirits = []; P.spirits = []; G.turnAll = [];
+    await BS.FX_ACTIONS.CANT_BLOCK_OPP_ALL.run({ p: P, opp: O, src: BS.mkInst('BS42-058'), ctx: {} }, { costLe: 3 });
+    const y = mk('BS01-051', 1), big = mk('BS01-028', 1); BS.CARDS['BS01-028'].cost > 3 || (big.id = Object.keys(BS.CARDS).find(k => BS.CARDS[k].type === 'Spirit' && BS.CARDS[k].cost > 3 && BS.CARDS[k].levels && BS.CARDS[k].levels.length));
+    O.spirits.push(y, big);
+    const blk = [BS.canBlockState(O, y), BS.canBlockState(O, big)];
+    await BS.FX_ACTIONS.CANT_ATTACK_BLOCK_ALL.run({ p: P, opp: O, src: BS.mkInst('BS42-058'), ctx: {} }, { opp: true });
+    const z = mk('BS01-051', 1); O.spirits.push(z);
+    const ab = [BS.canBlockState(O, z), !!z.noAB];
+    G.turnNo++; const n = mk('BS01-051', 1); O.spirits.push(n);
+    return [blk, ab, BS.canBlockState(O, n), !!n.noAB];
+  })()`);
+  assert.deepEqual(r, [[false, true], [false, true], true, false]);
+});
+
+test('RA-21 "exhaust 2 opposing Spirits" with only 1 there exhausts that one; with none it does nothing (FAQ Targeting Q1, p. 67)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${main}
+    const x = BS.mkInst('BS01-028'); x.cores = 1; P.spirits = [x]; const c = { p: O, opp: P, src: BS.mkInst('BS42-058'), ctx: {} };
+    await BS.FX_ACTIONS.EXHAUST_OPP.run(c, { n: 2 }); const one = [x.exhausted, c.ctx.did !== false];
+    P.spirits = []; const c2 = { p: O, opp: P, src: BS.mkInst('BS42-058'), ctx: {} }; await BS.FX_ACTIONS.EXHAUST_OPP.run(c2, { n: 2 });
+    return [one, c2.ctx.did !== false];
+  })()`);
+  assert.deepEqual(r, [[true, true], false]);
+});

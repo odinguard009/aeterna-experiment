@@ -247,7 +247,7 @@ function cpuInvokeOK(p, f, e, timing) {
     }
     const before = new Map(c.opp.spirits.map(t => [t, t.bpMod || 0]));
     if (a.all) {      // v0.197 "give every opposing Spirit -N BP"
-      const L = c.opp.spirits.filter(t => !fxImmune(c.opp, t, c)); if (!L.length) { c.ctx.did = false; return; }
+      const L = c.opp.spirits.filter(t => !fxImmune(c.opp, t, c)); turnAll(c, c.opp.key, { bp: -a.n }, null, true); if (!L.length) { c.ctx.did = false; return; }
       for (const t of L) { t.bpMod = (t.bpMod || 0) - a.n; before.set(t, (t.bpMod || 0) + a.n); }
       log(`${_nm(c)}: every opposing Spirit gets -${a.n} BP.`);
     } else await mRun(c, a.nPer || a.nLegacy || a.perTrash ? { ...a, n: a.n + (a.nPer ? a.nPer.n * c.p.spirits.filter(x => cardTeams(CARDS[x.id]).includes(a.nPer.team)).length : 0) + (a.nLegacy ? a.nLegacy * (c.src.legacyN || 0) : 0) + (a.perTrash ? a.perTrash.n * c.p.trash.filter(t => fxMatch(CARDS[t.id], a.perTrash.match)).length : 0) } : a);
@@ -260,7 +260,7 @@ FX_ACTIONS.UNBLOCKABLE_PICK = { chk: a => invokeMatchOK(a.match) && (a.bpLe == n
   txt: a => a.all ? `all your ${a.match && a.match.name ? '"' + a.match.name.join('"/"') + '"-named ' : a.match && a.match.family ? '"' + a.match.family.join('"/"') + '" family ' : ''}Spirits${a.other ? ' (besides this Spirit)' : ''} can't be blocked during this turn` : `one of your ${a.match && a.match.family ? '"' + a.match.family.join('"/"') + '" ' : ''}Spirits can't be blocked during this turn`,
   can: (c, a) => ownTargetCands(c, a).length > 0,
   run: async (c, a) => {
-    const L = ownTargetCands(c, a); if (!L.length) { c.ctx.did = false; return; }
+    const L = ownTargetCands(c, a); if (a.all) turnAll(c, c.p.key, { set: 'noBlockTurn', v: 'turn' }, { match: a.match }); if (!L.length) { c.ctx.did = false; return; }
     if (a.all) { for (const t of L) t.noBlockTurn = G.turnNo; log(`${CARDS[c.src.id].name}: ${L.map(t => CARDS[t.id].name).join(', ')} can't be blocked during this turn.`); return; }      // v534 all:true
     const t = c.p.cpu ? L.reduce((m, s) => bpOf(s) > bpOf(m) ? s : m) : await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap one of your Spirits that can't be blocked this turn (glowing).`);
     if (!t) { c.ctx.did = false; return; }

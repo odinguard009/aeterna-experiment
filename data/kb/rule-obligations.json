@@ -226,6 +226,38 @@
       "test": "rules_audit_core.test.mjs:RA-16"
     },
     {
+      "id": "RA-BP-ALL-LATER",
+      "rule": "An effect on all (your / opposing) Spirits \"during this turn\" also applies to Spirits that come onto the Field later that turn; its \"Then, if 0 BP, destroy\" part applies only when the effect is first applied.",
+      "source": "Eternal manual FAQ \"About 'BP+' and 'BP-' effects\" Q2, Q3 (p. 68)",
+      "status": "enforced",
+      "note": "Audit 2026-11-12: BP_MINUS all and BP_PLUS to:'own' (no pick, no battle) record the effect (02e turnBpAll); a later Spirit gets it once (turnBpStamp, read by bpMods). BS03-088 / BS03-092 gave +5000 to every own Spirit; the text says this Spirit (fixed).",
+      "test": "rules_audit_core.test.mjs:RA-17"
+    },
+    {
+      "id": "RA-BP-LV",
+      "rule": "A BP+ / BP- effect stays when the Spirit's level changes and is added to the base BP of its current level.",
+      "source": "Eternal manual FAQ \"About 'BP+' and 'BP-' effects\" Q1 (p. 68)",
+      "status": "enforced",
+      "note": "Audit 2026-11-12: bpOf = level BP + bpMod (already built).",
+      "test": "rules_audit_core.test.mjs:RA-19"
+    },
+    {
+      "id": "RA-ALL-TURN-MARKS",
+      "rule": "A \"during this turn, all (opposing) Spirits can't block / can't attack or block\" effect also binds a Spirit that comes to the Field later that turn (cost limit kept), not the next turn",
+      "source": "Manual FAQ \"About Targeting\" Q4 (p. 67)",
+      "status": "enforced",
+      "note": "turnAll marks stamped in canBlockState / cantAttack; UNBLOCKABLE_PICK all marks the attacker when it is checked",
+      "test": "rules_audit_core.test.mjs:RA-20"
+    },
+    {
+      "id": "RA-TARGET-PICK",
+      "rule": "A pick of N resolves with fewer when fewer are there; \"up to\" allows zero; a card that cannot take the effect may be picked but does not count as affected; an \"all\" effect does not select",
+      "source": "Manual FAQ \"About Targeting\" Q1-Q4 (p. 67)",
+      "status": "equivalent",
+      "note": "Audit 2026-11-12: picks take min(N, candidates); candidates leave out cards that cannot take the effect (e.g. already exhausted), the same outcome as picking them and nothing happening; protection from opposing effects (fxImmune) still skips a card under an \"all\" effect.",
+      "test": "rules_audit_core.test.mjs:RA-21"
+    },
+    {
       "id": "WHEN-REVEALED",
       "rule": "'When this card is revealed from the deck' effects resolve while the revealing effect resolves.",
       "source": "not found in the manual (house ruling v0.33)",

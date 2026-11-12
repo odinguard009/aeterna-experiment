@@ -15327,7 +15327,6 @@
      {
       "do": "BP_PLUS",
       "n": 5000,
-      "to": "own",
       "if": {
        "prev": true
       }
@@ -15489,7 +15488,6 @@
      {
       "do": "BP_PLUS",
       "n": 5000,
-      "to": "own",
       "if": {
        "prev": true
       }

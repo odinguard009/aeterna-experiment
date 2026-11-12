@@ -459,6 +459,17 @@
    "sha256": "3c0ae6777ab4b1931b39ecf952ecb576b4ab862cc5845bab1de1ce1bb566b6dd"
   },
   {
+   "id": "ETR:faq.targeting",
+   "manual": "ETR",
+   "page": 67,
+   "page_end": 68,
+   "title": "FAQ: targeting effects",
+   "anchor": "ABOUT TARGETING EFFECTS",
+   "until": "ABOUT 'BP+' AND 'BP-' EFFECTS",
+   "paraphrase": "A pick of N works with fewer, \"up to\" allows zero, an unaffected pick does not count, and an \"all\" effect does not select but a \"during this turn\" one also reaches later Spirits.",
+   "sha256": "d1743b213c8ca8905dd59266f18baec1a6a52677af877dfd85de7e41156a7b45"
+  },
+  {
    "id": "ETR:faq.bp",
    "manual": "ETR",
    "page": 68,

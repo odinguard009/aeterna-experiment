@@ -167,3 +167,34 @@ Object.assign(FX_ACTIONS, {
     can: () => !!G && !!G.attacker,
     run: async c => { G.noBurst = c.opp.key; log(`${_nm(c)}: ${poss(c.opp)} Burst effects cannot be activated during this battle.`); } }
 });
+/* "During this turn, <do X> to all (your / opposing) Spirits" also reaches Spirits that come onto that side's Field later in the turn
+   (Eternal manual p. 67, FAQ "About Targeting Effects" Q4; p. 68, FAQ "About 'BP+' and 'BP-' effects" Q3); a "Then, if 0 BP, destroy" part
+   does not (p. 68). turnAll(c, side, spec, pred, imm) records it with every Spirit already there as seen. spec: {bp: n} adds to bpMod,
+   {set: field, v} sets field (v 'turn' = this turn's number), {noAB: true} = can't attack or block this turn. pred: {match, costLe, costIn}.
+   imm: an opposing protected Spirit is skipped. turnAllStamp gives a later Spirit the record once (read by fieldList and bpMods); the uid
+   is marked before the check, so a check that reads BP or the Field cannot recurse. Records end with the turn (07-turn). */
+function turnAll(c, side, spec, pred, imm) {
+  const seen = {}; for (const s of G.p[side].spirits) seen[s.uid] = 1;
+  (G.turnAll = (G.turnAll || []).filter(e => e.t === G.turnNo)).push({ t: G.turnNo, side, spec, pred: pred || {}, imm: !!imm, by: c.p.key, src: c.src, seen });
+}
+function turnAllStamp(i) {
+  const L = G && G.turnAll; if (!L || !L.length) return 0;
+  for (const e of L) {
+    if (e.t !== G.turnNo || e.seen[i.uid] || !G.p[e.side].spirits.includes(i)) continue;
+    e.seen[i.uid] = 1; const k = CARDS[i.id], q = e.pred;
+    if ((q.match && !fxMatch(k, q.match, i)) || (q.costLe != null && k.cost > q.costLe) || (q.costIn && !q.costIn.includes(k.cost)) || (e.imm && fxImmune(G.p[e.side], i, { p: G.p[e.by], src: e.src }))) continue;
+    const sp = e.spec;
+    if (sp.bp) i.bpMod = (i.bpMod || 0) + sp.bp; else if (sp.noAB) { i.noAB = true; i.noABTurn = G.turnNo; } else if (sp.set) i[sp.set] = sp.v === 'turn' ? G.turnNo : sp.v;
+    log(`${k.name} arrives under ${CARDS[e.src.id].name}'s effect on all Spirits this turn${sp.bp ? ` (${sp.bp > 0 ? '+' : ''}${sp.bp} BP)` : ''}.`);
+  }
+  return 0;
+}
+const turnAllSide = p => { for (const s of p.spirits) turnAllStamp(s); };
+/* v354 CANT_BLOCK_OPP_ALL {costLe}: "During this turn, every opposing Cost N or less Spirit can't block." Opposing side only; protected Spirits skipped; mark noBlockT = turn number (read by canBlockState). */
+FX_ACTIONS.CANT_BLOCK_OPP_ALL = {
+  chk: a => Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 30 && Object.keys(a).every(k => ['do', 'if', 'costLe'].includes(k)),
+  txt: a => `during this turn, every opposing Spirit with cost ${a.costLe} or less can't block`,
+  cands: (c, a) => c.opp.spirits.filter(s => CARDS[s.id].cost <= a.costLe && !fxImmune(c.opp, s, c)),
+  can: (c, a) => FX_ACTIONS.CANT_BLOCK_OPP_ALL.cands(c, a).length > 0,
+  run: async (c, a) => { const L = FX_ACTIONS.CANT_BLOCK_OPP_ALL.cands(c, a); c.ctx.did = L.length > 0; for (const t of L) t.noBlockT = G.turnNo; turnAll(c, c.opp.key, { set: 'noBlockT', v: 'turn' }, { costLe: a.costLe }, true);
+    if (L.length) log(`${CARDS[c.src.id].name}: ${L.length} opposing Spirit${L.length === 1 ? '' : 's'} can't block during this turn.`); } };
