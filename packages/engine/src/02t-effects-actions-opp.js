@@ -321,6 +321,7 @@ async function lifeGuardFx(D, m) {
   for (const z of ['hand', 'trash']) for (const h of D[z].slice()) {
     if (m <= 0 || G.over || !D[z].includes(h)) continue;
     const g = (CARDS[h.id].effects || []).find(e => e.trigger === 'LIFE_GUARD' && e.zone === z); if (!g) continue;
+    if (z === 'hand' && handFlashLocked(D)) continue;      // v633 OPP_HAND_FLASH_ONLY
     const a = g.actions[0], nm = CARDS[h.id].name;
     if (a.pay === 'summon' && !canPlacePaid(D, h)) continue;
     if (!D.cpu && !(await ask({ title: `🛡 ${esc(nm)}`, peek: true, wide: true, html: `Your Life would be reduced by an opposing effect. ${a.pay === 'summon' ? 'Pay the cost to summon' : 'Banish'} ${esc(nm)}${a.pay === 'summon' ? '' : ' from the Trash'} to ${a.mode === 'prevent' ? 'stop the reduction' : 'reduce 1 less Life'}?`, cards: cardIds([h]), buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }))) continue;

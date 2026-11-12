@@ -20108,9 +20108,9 @@
    }
   ],
   "residual": [
-   "[LV1][LV2][LV3] (Your Turn) The opponent can't use cards from Hand outside Flash Timing."
+   "[LV1][LV2][LV3] (Your Turn) The opponent can't use cards from Hand outside Flash Timing: Hand-zone triggers, Life Guard from the Hand and an effect's Contract Advent from the Hand are stopped (v633); a summon from the Hand by an effect of an opposing field card is not stopped (no ruling found on whether that counts as using a card from the Hand)."
   ],
-  "note": "Rules audit 2026-11-12: set back to partial - the flag OPP_HAND_FLASH_ONLY of its (Your Turn) clause had no reader in the engine, so the clause did nothing."
+  "note": "Rules audit 2026-11-12: OPP_HAND_FLASH_ONLY had no reader; v633 reads it for Hand-zone triggers, Life Guard from the Hand and effect Contract Advent from the Hand (test RA-13). Kept partial: effect summons from the Hand by opposing field cards are not covered."
  },
  {
   "id": "BSC42-001",

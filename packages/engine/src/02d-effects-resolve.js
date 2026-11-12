@@ -57,11 +57,15 @@ function collectFx(ev) {
   if (out.some(i => i.e.noStack)) { const seen = new Set(); return out.filter(i => { if (!i.e.noStack) return true; const k = i.e.caInst ? CARDS[i.e.caInst.id].name + ':' + i.e.caJ : CARDS[i.f.id].name + ':' + i.idx; if (seen.has(k)) return false; seen.add(k); return true; }); }     // v0.40 (Can't Stack): the same-name effect works once
   return out;
 }
+/* v633 OPP_HAND_FLASH_ONLY (BS67-XV05 "(Your Turn) The opponent can't use cards from Hand outside Flash Timing"): true while p is not the
+   turn player and the turn player controls that effect at its LV. Read by Hand-zone triggers (fxValid), LIFE_GUARD from the Hand and an effect's Contract Advent from the Hand. */
+function handFlashLocked(p) { const a = G && p && G.p[other(p.key)]; return !!a && G.active === a.key && fieldList(a).some(s => fxEntries(s).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'OPP_HAND_FLASH_ONLY' && (!e.lv || e.lv.includes(lvNo(s))))); }
 function fxValid(it) {
   const { owner, opp, f, idx, e, trg, ctx } = it, subj = ctx.subject || ctx.attacker;
   const isMir = trg === 'MIRAGE_OWN_LIFE' || trg === 'MIRAGE_OPP_LIFE' || trg === 'MIRAGE_SET' || e.zone === 'mirage';
   const fromHand = e.zone === 'hand', fromTrash = e.zone === 'trash', dead = trg === 'DESTROYED' || trg === 'LEAVES';
   if (isMir ? !(owner.mirage === f && f.mirage) : fromTrash ? !owner.trash.includes(f) : fromHand ? !owner.hand.includes(f) : trg === 'LEAVES' ? fieldList(owner).includes(f) : dead ? !(owner.trash.includes(f) || owner.standby.includes(f) || owner.soulState.includes(f)) : !fieldList(owner).includes(f)) return false;
+  if (fromHand && handFlashLocked(owner)) return false;
   if (!isMir && !fromHand && !fromTrash && e.lv && !e.lv.includes(dead ? f.lostLv + lvBase(CARDS[f.id]) : lvNo(f))) return false;
   if (e.oc && (dead || !ocActive(f))) return false;
   if (ctx.noNexus && CARDS[f.id].type === 'Nexus' && !fromHand && !fromTrash) return false;      // v613 DRAW oppNoNexus
@@ -224,7 +228,7 @@ async function soulToNexus(p, t) {
 }
 /* v430 contractAdvent.freeGe: "(Once per Turn: Same Name) with N or more counters, treat the Soul Core as sent to the Trash" = no Soul Core needed */
 const cadvFree = (p, inst) => { const sp = CARDS[inst.id].contractAdvent; return !!sp.freeGe && p.count >= sp.freeGe && !(p.onceUsed && p.onceUsed['cadvfree:' + CARDS[inst.id].name] === G.turnNo); };
-const advTiming = (p, spec, where) => where === 'fx' || (where === 'flash' ? (spec.turn === 'EITHER' || G.active === p.key) : (G.active === p.key));      // v602 'fx': an effect's Contract Advent (ADVENT_HAND) ignores the card's own timing
+const advTiming = (p, spec, where) => where === 'fx' ? !handFlashLocked(p) : (where === 'flash' ? (spec.turn === 'EITHER' || G.active === p.key) : (G.active === p.key));      // v602 'fx': an effect's Contract Advent (ADVENT_HAND) ignores the card's own timing
 const soulAdventOK = (p, inst) => p.soulState.includes(inst) && p.csAdventTurn === G.turnNo && (CARDS[inst.id].families || []).includes('Awakened Dragon');   // Contract Field: this turn only
 const cadvSources = p => p.hand.concat(p.csAdventTurn === G.turnNo ? p.soulState : []).filter(h => CARDS[h.id].contractAdvent);
 function contractAdventTargets(p, inst, where) {

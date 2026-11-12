@@ -174,3 +174,17 @@ test('RA-12 [Contract Advent Source] effects work on the Spirit that Contract Ad
   })()`);
   assert.deepEqual(r, [true, true, false, true, 0, true, 0]);
 });
+
+test('RA-13 (Your Turn) "the opponent can\'t use cards from Hand outside Flash Timing" (BS67-XV05) stops Life Guard from the Hand (and Hand-zone triggers); off on the other turn and below its LV', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${main}
+    const x = BS.mkInst('BS67-XV05'); x.cores = 1; const atk = BS.mkInst('BS60-008'); atk.cores = 1; P.spirits = [x, atk];
+    const h = BS.mkInst('BS52-039'); O.hand = [h];
+    O.reserve.n = 10; G.fxSrc = null; const guard = async () => { O.hand = [h]; O.spirits = []; O.reserve.n = 10; return lifeGuardFx(O, 1); };
+    const onYourTurn = [handFlashLocked(O), await guard()];
+    G.active = O.key; const otherTurn = [handFlashLocked(O), handFlashLocked(P)];
+    G.active = P.key; P.spirits = [atk]; const without = [handFlashLocked(O), await guard()];
+    return [onYourTurn, otherTurn, without];
+  })()`);
+  assert.deepEqual(r, [[true, 1], [false, false], [false, 0]]);
+});
