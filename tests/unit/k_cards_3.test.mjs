@@ -56,13 +56,11 @@ test('K-151 26RSD05-009: Thunder Driftways gives attacking Thunder Dragons a bpL
   assert.deepEqual(r, [1000, 'START_MAIN', 2000], JSON.stringify(r));
 });
 
-test('K-152 26RSD10-T001: Swordish token gains an extra Green symbol on START_MAIN and when summoned', async () => {
+test('K-152 26RSD10-T001: Swordish token has a (Your Turn) extra Green symbol (STATIC EXTRA_SYMBOL since 3d348393; behaviour: swordish_token T07/T08)', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => { ${SETUP}
-    const c = { p: P, opp: O, src: BS.mkInst('26RSD10-T001'), ctx: {} }; P.spirits.push(c.src);
-    await BS.runActions(c, { actions: BS.CARDS['26RSD10-T001'].effects[0].actions });
-    return [c.src.symTurn.cols.join(), BS.CARDS['26RSD10-T001'].effects.map(e => e.trigger).join()]; })()`);
-  assert.deepEqual(r, ['green', 'START_MAIN,SUMMONED'], JSON.stringify(r));
+    const e = BS.CARDS['26RSD10-T001'].effects; return [e.map(x => x.trigger + ':' + (x.flag || '')).join(), e[0].color, JSON.stringify(e[0].if)]; })()`);
+  assert.deepEqual(r, ['STATIC:EXTRA_SYMBOL', 'green', '{"oppTurn":false}'], JSON.stringify(r));
 });
 
 test('K-153 BLOCK_TAX: a blocker needs a Reserve core (reserve) or another untapped Spirit (exhaust); payment moves/exhausts', async () => {
