@@ -49,7 +49,7 @@ test('CB167-04 Striares counts Spirits with Legacy; Shamanism and Legacy are det
 
 test('CB167-05 Mushakko: the end-of-battle draw checks the Hand size when it resolves', async () => {
   const run = hand => ev(`const s = spirit(P, '26RSD01-001', 3000, 3); for (let i = 0; i < ${hand}; i++) P.hand.push(BS.mkInst('BS75-001')); for (let i = 0; i < 3; i++) P.deck.push(BS.mkInst('BS75-004'));
-    G.attacker = s; G.eob = []; await BS.fireFx(P, 'ATTACKS', s); await BS.endOfBattle(); G.attacker = null; return P.hand.length;`);
+    G.attacker = s; await BS.fireFx(P, 'ATTACKS', s); await BS.fireFx(P, 'ALLY_BATTLE_END', null, { subject: s, attacker: s }); G.attacker = null; return P.hand.length;`);      // (During Attack) at the end of battle (Text Changes Q9)
   assert.equal(await run(5), 6);
   assert.equal(await run(6), 6);
 });

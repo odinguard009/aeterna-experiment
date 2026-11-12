@@ -11602,22 +11602,18 @@
     ]
    },
    {
-    "trigger": "ATTACKS",
+    "trigger": "ALLY_BATTLE_END",
+    "self": true,
     "lv": [
      2
     ],
     "optional": true,
     "actions": [
      {
-      "do": "END_BATTLE",
-      "then": [
-       {
-        "do": "BOUNCE_OPP",
-        "to": "hand",
-        "kind": "spirit",
-        "exhaustedOnly": true
-       }
-      ]
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "exhaustedOnly": true
      }
     ]
    }
@@ -17071,51 +17067,47 @@
   "rcode": "C",
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "ALLY_BATTLE_END",
+    "self": true,
     "lv": [
      2
     ],
     "actions": [
      {
-      "do": "END_BATTLE",
-      "then": [
-       {
-        "do": "TRASH_CORES_TO",
-        "n": 1,
-        "onlyCards": true,
-        "one": true,
-        "match": {
-         "family": [
-          "Red Cloud",
-          "Windflame",
-          "Dayspring"
-         ],
-         "type": "Spirit"
-        },
-        "if": {
-         "not": {
-          "selfBpGe": 10000
-         }
-        }
-       },
-       {
-        "do": "TRASH_CORES_TO",
-        "n": 2,
-        "onlyCards": true,
-        "one": true,
-        "match": {
-         "family": [
-          "Red Cloud",
-          "Windflame",
-          "Dayspring"
-         ],
-         "type": "Spirit"
-        },
-        "if": {
-         "selfBpGe": 10000
-        }
+      "do": "TRASH_CORES_TO",
+      "n": 1,
+      "onlyCards": true,
+      "one": true,
+      "match": {
+       "family": [
+        "Red Cloud",
+        "Windflame",
+        "Dayspring"
+       ],
+       "type": "Spirit"
+      },
+      "if": {
+       "not": {
+        "selfBpGe": 10000
        }
-      ]
+      }
+     },
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 2,
+      "onlyCards": true,
+      "one": true,
+      "match": {
+       "family": [
+        "Red Cloud",
+        "Windflame",
+        "Dayspring"
+       ],
+       "type": "Spirit"
+      },
+      "if": {
+       "selfBpGe": 10000
+      }
      }
     ]
    }
@@ -18812,7 +18804,8 @@
   "rcode": "M",
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "ALLY_BATTLE_END",
+    "self": true,
     "lv": [
      1,
      2
@@ -18821,21 +18814,16 @@
     "optional": true,
     "actions": [
      {
-      "do": "END_BATTLE",
-      "then": [
-       {
-        "do": "HAND_TO_BOTTOM",
-        "n": 1
-       },
-       {
-        "do": "SEND_TOKEN",
-        "token": "26RSD10-T001",
-        "n": 1,
-        "if": {
-         "prev": true
-        }
-       }
-      ]
+      "do": "HAND_TO_BOTTOM",
+      "n": 1
+     },
+     {
+      "do": "SEND_TOKEN",
+      "token": "26RSD10-T001",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
      }
     ]
    },
@@ -35416,22 +35404,18 @@
   "saga": 50,
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "ALLY_BATTLE_END",
+    "self": true,
     "lv": [
      2
     ],
     "actions": [
      {
-      "do": "END_BATTLE",
-      "then": [
-       {
-        "do": "DRAW",
-        "n": 1,
-        "if": {
-         "handLe": 5
-        }
-       }
-      ]
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "handLe": 5
+      }
      }
     ]
    }
@@ -38246,7 +38230,8 @@
     ]
    },
    {
-    "trigger": "ATTACKS",
+    "trigger": "ALLY_BATTLE_END",
+    "self": true,
     "lv": [
      2
     ],
@@ -38254,12 +38239,7 @@
     "optional": true,
     "actions": [
      {
-      "do": "END_BATTLE",
-      "then": [
-       {
-        "do": "REFRESH"
-       }
-      ]
+      "do": "REFRESH"
      }
     ]
    }

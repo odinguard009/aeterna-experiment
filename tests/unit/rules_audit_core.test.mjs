@@ -474,3 +474,15 @@ test('RA-35 an opposing "send 1 core from a Spirit to the Trash" on a Spirit wit
   })()`);
   assert.deepEqual(r, [0, true, 1, false, true]);
 });
+
+test('RA-36 "(During Attack) At the end of battle, ..." is not a When Attacks effect: it checks the level at the end of the battle (Text Changes Q9, p. 74; 26RSD01-001)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${main}
+    const L = BS.CARDS['26RSD01-001'].levels, s = BS.mkInst('26RSD01-001'); P.spirits = [s];
+    P.deck = Array.from({ length: 5 }, () => BS.mkInst('26RSD01-001')); P.hand = [];
+    s.cores = L[0].cores; await BS.fireFx(P, 'ATTACKS', s); s.cores = L[1].cores; await BS.fireFx(P, 'ALLY_BATTLE_END', null, { subject: s, attacker: s }); const up = P.hand.length;
+    s.cores = L[0].cores; await BS.fireFx(P, 'ALLY_BATTLE_END', null, { subject: s, attacker: s });
+    return [up, P.hand.length];
+  })()`);
+  assert.deepEqual(r, [1, 1]);
+});
