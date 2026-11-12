@@ -106,7 +106,7 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | BS51-X10 Grandwalker Saraswati | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |
 | BS51-XX03 Grandwalker Alex-Lolo | Grandwalker | (cost only) | - | | - | - | - | - | - | - |
 | BS50-CP01 Soaring Grandwalker Alex | Grandwalker | (cost only) | - | | - | - | - | - | - | - |
-| BS50-X10 Grandwalker Anubis | Grandwalker | 地竜 | Terra Dragon |  | 49 | 49 | 7 | 14% | 153 | 63 |
+| BS50-X10 Grandwalker Anubis | Grandwalker | 地竜 | Terra Dragon |  | 49 | 49 | 8 | 16% | 153 | 64 |
 | BS50-X10 Grandwalker Anubis | Grandwalker | 天渡 | Celeste |  | 177 | 177 | 10 | 6% | 177 | 10 |
 | BS50-X10 Grandwalker Anubis | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |
 | BS50-X11 Grandwalker Tsukuyomi | Grandwalker | 魔影 | Evil Shadow |  | 90 | 90 | 5 | 6% | 173 | 27 |
@@ -128,7 +128,7 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | BS49-X09 Grandwalker Krishna | Grandwalker | 甲竜 | Armored Dragon |  | 48 | 48 | 7 | 15% | 85 | 19 |
 | BS49-X09 Grandwalker Krishna | Grandwalker | 天渡 | Celeste |  | 177 | 177 | 10 | 6% | 177 | 10 |
 | BS49-X09 Grandwalker Krishna | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |
-| BS49-X10 Grandwalker Susanoo | Grandwalker | 地竜 | Terra Dragon |  | 49 | 49 | 7 | 14% | 153 | 63 |
+| BS49-X10 Grandwalker Susanoo | Grandwalker | 地竜 | Terra Dragon |  | 49 | 49 | 8 | 16% | 153 | 64 |
 | BS49-X10 Grandwalker Susanoo | Grandwalker | 海首 | Ocean Emperor |  | 35 | 35 | 1 | 3% | 53 | 4 |
 | BS49-X10 Grandwalker Susanoo | Grandwalker | 天渡 | Celeste |  | 177 | 177 | 10 | 6% | 177 | 10 |
 | BS49-X10 Grandwalker Susanoo | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |
@@ -158,7 +158,7 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | BS48-XX02 Grandwalker Lilia | Grandwalker | 光導 | Galaxian |  | 35 | 35 | 0 | 0% | 63 | 1 |
 | BS48-XX02 Grandwalker Lilia | Grandwalker | 星魂 | Astral Soul |  | 1 | 1 | 0 | 0% | 136 | 38 |
 | BS47-CP07 Clash King Dan | Grandwalker | 爬獣 | Reptile Beast |  | 35 | 35 | 21 | 60% | 62 | 42 |
-| BS47-CP07 Clash King Dan | Grandwalker | 地竜 | Terra Dragon |  | 49 | 49 | 7 | 14% | 153 | 63 |
+| BS47-CP07 Clash King Dan | Grandwalker | 地竜 | Terra Dragon |  | 49 | 49 | 8 | 16% | 153 | 64 |
 | BS47-CP07 Clash King Dan | Grandwalker | 翼竜 | Winged Dragon |  | 29 | 29 | 3 | 10% | 60 | 18 |
 | BS47-CP07 Clash King Dan | Grandwalker | 古竜 | Ancient Dragon |  | 56 | 56 | 3 | 5% | 124 | 20 |
 | BS47-CP07 Clash King Dan | Grandwalker | 星竜 | Astral Dragon |  | 65 | 65 | 5 | 8% | 156 | 28 |

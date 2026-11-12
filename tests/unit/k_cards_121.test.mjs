@@ -603,3 +603,25 @@ test('K-1746 COUNTER_UP zone mirage + milledMatch (BS60-075): the set Mirage sen
   assert.deepEqual(r.fp, [1, false], j);
   assert.deepEqual(r.fr, [1, true], j);
 });
+
+test('K-1747 NEXUS_CORES_TO_VOID perCounter + Mirage NO_RETURN (BS60-001) + OWN_DISCARD discardedMatch (BS60-060)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const ids = Object.keys(BS.CARDS), sp = id => BS.CARDS[id].type === 'Spirit' && (BS.CARDS[id].levels || []).length && !(BS.CARDS[id].effects || []).length && !BS.CARDS[id].token;
+    const gwId = ids.find(id => BS.CARDS[id].type === 'Nexus' && (BS.CARDS[id].families || []).includes('Grandwalker'));
+    const sf = ids.find(id => sp(id) && (BS.CARDS[id].families || []).includes('Scarlet Flame')), aw = ids.find(id => sp(id) && (BS.CARDS[id].families || []).includes('Azure Wave'));
+    const plain = ids.find(id => sp(id) && !(BS.CARDS[id].families || []).some(f => f === 'Azure Wave' || f === 'Scarlet Flame'));
+    const per = async cnt => { ${setup} const g1 = BS.mkInst(gwId), g2 = BS.mkInst(gwId); g1.cores = 3; g2.cores = 3; O.nexus = [g1, g2]; P.count = cnt; const c = { p: P, opp: O, src: BS.mkInst('BS60-001'), ctx: {} };
+      await BS.runActions(c, { actions: [{ do: 'NEXUS_CORES_TO_VOID', family: 'Grandwalker', n: 2, spread: true, perCounter: true }] }); return g1.cores + g2.cores; };
+    const ret = async step => { ${setup} G.step = step; const m = BS.mkInst('BS60-001'); m.mirage = true; P.mirage = m; const s = BS.mkInst(sf); s.cores = 1; P.spirits = [s]; const src = BS.mkInst(plain); src.cores = 1; O.spirits = [src];
+      await BS.runActions({ p: O, opp: P, src, ctx: {} }, { actions: [{ do: 'BOUNCE_OPP', kind: 'spirit', to: 'hand' }] }); return P.spirits.includes(s); };
+    const disc = async hid => { ${setup} const m = BS.mkInst('BS60-060'); m.mirage = true; P.mirage = m; P.count = 2; const g = BS.mkInst(gwId); g.cores = 5; O.nexus = [g]; const src = BS.mkInst(plain); src.cores = 1; P.spirits = [src]; P.hand = [BS.mkInst(hid)];
+      await BS.runActions({ p: P, opp: O, src, ctx: {} }, { actions: [{ do: 'DISCARD_HAND', n: 1 }] }); return g.cores; };
+    return { p2: await per(2), p0: await per(0), atk: await ret(5), main: await ret(4), aw: await disc(aw), pl: await disc(plain), partial: [BS.CARDS['BS60-001'].partial, BS.CARDS['BS60-060'].partial] };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.deepEqual(r.partial, [false, false], j);
+  assert.equal(r.p2, 2, j); assert.equal(r.p0, 6, j);
+  assert.equal(r.atk, true, j); assert.equal(r.main, false, j);
+  assert.equal(r.aw, 3, j); assert.equal(r.pl, 5, j);
+});
