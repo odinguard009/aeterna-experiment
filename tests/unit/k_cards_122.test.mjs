@@ -82,3 +82,17 @@ test('K-1784 BS60-CX06 The PartnerShark Shack: on your turn your Azure Wave Spir
     return { az: !!az, no: !!no, oppTurn, hit, miss }; })()`);
   assert.deepEqual(r, { az: true, no: true, oppTurn: 2, hit: [2, 1, 1, 'Spirit'], miss: [1, null] }, JSON.stringify(r));
 });
+
+test('K-1785 BS60-039 Shoebilloader: on summon swaps the revealed Silver Zero cards with Hand cards and returns the rest to the deckbottom; OC 3 gives Silver Zero Spirits +5000 BP (not at two counters, not a non-Silver Zero Spirit)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${setup}
+    const sz = Object.keys(BS.CARDS).filter(i => (BS.CARDS[i].families || []).includes('Silver Zero') && BS.CARDS[i].type === 'Magic')[0], no = Object.keys(BS.CARDS).find(i => BS.CARDS[i].type === 'Magic' && !(BS.CARDS[i].families || []).length);
+    const sb = BS.mkInst('BS60-039'); sb.cores = 1; P.spirits = [sb]; P.count = 0;
+    const h1 = BS.mkInst(no), h2 = BS.mkInst(no), top = [sz, no, sz, no, no].map(i => BS.mkInst(i)); P.hand = [h1, h2]; P.deck = top.slice();
+    await BS.fireFx(P, 'SUMMONED', sb, {});
+    const swap = [P.hand.includes(top[0]), P.hand.includes(top[2]), P.hand.length, P.deck[0] === top[4], P.deck.slice(-4).includes(h1), P.deck.length];
+    const plain = BS.mkInst(Object.keys(BS.CARDS).find(i => BS.CARDS[i].type === 'Spirit' && !(BS.CARDS[i].families || []).includes('Silver Zero') && (BS.CARDS[i].levels || []).length)); plain.cores = 1; P.spirits.push(plain);
+    P.count = 2; const b2 = [bpOf(sb), bpOf(plain)]; P.count = 3; const b3 = [bpOf(sb), bpOf(plain)];
+    return { sz: !!sz, swap, oc: [b3[0] - b2[0], b3[1] - b2[1]] }; })()`);
+  assert.deepEqual(r, { sz: true, swap: [true, true, 2, true, true, 5], oc: [5000, 0] }, JSON.stringify(r));
+});

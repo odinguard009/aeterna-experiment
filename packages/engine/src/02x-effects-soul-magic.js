@@ -6,8 +6,8 @@
 const magicFromSoul = (p, inst) => !!p && !!p.soulState && p.soulState.includes(inst);
 function magicSoulSrc(p, ctx) { return p.soulState.filter(t => CARDS[t.id].type === 'Magic' && CARDS[t.id].magic && CARDS[t.id].magic.soulUse && magicUsable(p, t, ctx)); }
 
-FX_ACTIONS.SOUL_SWAP = { chk: a => Object.keys(a).every(k => ['do', 'if', 'n', 'match'].includes(k)) && Number.isInteger(a.n) && a.n >= 1 && a.n <= 5 && hasMatch(a.match),
-  txt: a => `reveal ${a.n} cards from the top of your Deck, swap any number of matching revealed cards with your cards in Soul State, return the revealed cards to the bottom of the Deck`,
+FX_ACTIONS.SOUL_SWAP = { chk: a => Object.keys(a).every(k => ['do', 'if', 'n', 'match', 'with'].includes(k)) && Number.isInteger(a.n) && a.n >= 1 && a.n <= 5 && hasMatch(a.match) && (a.with == null || a.with === 'hand'),      // v638 with:'hand': swap with any Hand cards (BS60-039; a swap is no Hand increase, per the official Q&A of that card)
+  txt: a => `reveal ${a.n} cards from the top of your Deck, swap any number of matching revealed cards with ${a.with ? 'cards in your Hand' : 'your cards in Soul State'}, return the revealed cards to the bottom of the Deck`,
   can: c => c.p.deck.length > 0,
   run: async (c, a) => {
     const nm = CARDS[c.src.id].name, top = c.p.deck.splice(0, Math.min(a.n, c.p.deck.length)); c.p.revealed = top;
@@ -15,15 +15,17 @@ FX_ACTIONS.SOUL_SWAP = { chk: a => Object.keys(a).every(k => ['do', 'if', 'n', '
     await revealedFx(c.p);
     let k = 0;
     for (const r of top.filter(x => fxMatch(CARDS[x.id], a.match))) {
-      const L = c.p.soulState.filter(s => fxMatch(CARDS[s.id], a.match)); if (!L.length) break;
+      const H = a.with === 'hand', L = H ? c.p.hand.filter(h => !c.p.cpu || !fxMatch(CARDS[h.id], a.match)) : c.p.soulState.filter(s => fxMatch(CARDS[s.id], a.match)); if (!L.length) break;
       let s = null;
-      if (c.p.cpu) { s = L.slice().sort((x, y) => CARDS[x.id].cost - CARDS[y.id].cost)[0]; if (CARDS[s.id].cost >= CARDS[r.id].cost) continue; }      // the CPU swaps only to raise the cost in Soul State
-      else s = await chooseCard(c, L, `✨ ${nm}`, `Swap ${CARDS[r.id].name} (revealed) with a card in Soul State?`, true);
-      if (!s || !toSoulState(c.p, r)) continue;
+      if (c.p.cpu) { s = L.slice().sort((x, y) => CARDS[x.id].cost - CARDS[y.id].cost)[0]; if (!H && CARDS[s.id].cost >= CARDS[r.id].cost) continue; }      // the CPU swaps only to raise the cost in Soul State; from the Hand it gives its cheapest non-matching card
+      else s = await chooseCard(c, L, `✨ ${nm}`, `Swap ${CARDS[r.id].name} (revealed) with a card in ${H ? 'your Hand' : 'Soul State'}?`, true);
+      if (!s) continue;
+      if (H) { removeFrom(c.p.revealed, r); c.p.hand.push(r); removeFrom(c.p.hand, s); c.p.revealed.push(s); k++; continue; }
+      if (!toSoulState(c.p, r)) continue;
       removeFrom(c.p.soulState, s); s.inSoulState = false; c.p.revealed.push(s); k++;
     }
     const rest = c.p.revealed.splice(0); for (const x of rest) c.p.deck.push(x);
-    log(`${nm}: ${k} card${k === 1 ? '' : 's'} swapped with Soul State; the revealed cards go to the bottom of the Deck.`);
+    log(`${nm}: ${k} card${k === 1 ? '' : 's'} swapped with ${a.with ? 'the Hand' : 'Soul State'}; the revealed cards go to the bottom of the Deck.`);
     c.ctx.did = true;
   } };
 FX_ACTIONS.SOUL_TO_DECKBOTTOM = { chk: a => Object.keys(a).every(k => ['do', 'if', 'match', 'n'].includes(k)) && hasMatch(a.match) && (a.n == null || (Number.isInteger(a.n) && a.n >= 1 && a.n <= 5)),

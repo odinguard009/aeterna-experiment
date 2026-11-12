@@ -51401,16 +51401,6 @@
   "M_UP_TO",
   "T_SUMMONED"
  ],
- "BS60-039": [
-  "A_BP_PLUS",
-  "A_REVEAL_DECK",
-  "C_LEVEL",
-  "C_OPP_TURN",
-  "K_ADVENT",
-  "M_BY_DOING",
-  "M_OPTIONAL",
-  "T_SUMMONED"
- ],
  "BS60-044": [
   "A_VOID",
   "A_VOID_TO_MATCHING",

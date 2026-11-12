@@ -55,6 +55,7 @@
   "BS60-036",
   "BS60-037",
   "BS60-038",
+  "BS60-039",
   "BS60-040",
   "BS60-041",
   "BS60-042",
@@ -478,5 +479,8 @@
   "SD44-RV001": "step-timed static or trigger rule, one of a kind (not read for a generic mechanic yet)",
   "SD66-RV002": "short triggered effect, one of a kind (see card text)",
   "SJ12-05": "step-timed static or trigger rule, one of a kind (not read for a generic mechanic yet)"
+ },
+ "blocked": {
+  "BS60-056": "2026-11-12: needs a trigger for \"when your The HeavenlyKingBird Strelitzia is reborn\"; the reborn side BS59-TX01B is not in the library and BS59-TX01 is partial, so the clause can not fire or be tested. Unblock when BS59-TX01 / TX01B are complete."
  }
 }
