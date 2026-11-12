@@ -41,7 +41,7 @@ function bounceCard(owner, t, to) {                   // return a field card to 
 }
 /* The Spirit leaves the Field: its Brave goes to the same place, or stays as a Spirit when cores for its Lv1 are moved onto it (manual p. 36, "When a Brave Spirit Leaves the Field").
    House reading (no prompt; every caller is synchronous): the Brave stays whenever the Reserve alone pays its Lv1 cores, for both players;
-   it stays refreshed, and in a battle it continues the attack/block (successor(), Brave FAQ Q3). shortcut: no "let it go" choice, add one with an async leave path. */
+   it stays refreshed, and in a battle it continues the attack/block (successor(), About Braves Q3, manual p. 69). shortcut: no "let it go" choice, add one with an async leave path. */
 function shedBrave(p, s, zone) {
   const b = s.brave; if (!b) return; s.brave = null;
   const k = CARDS[b.id], need = k.levels && k.levels.length ? minCores(k) : -1;

@@ -266,6 +266,14 @@
       "test": "rules_audit_core.test.mjs:RA-22"
     },
     {
+      "id": "BRAVE-IMAGINE",
+      "rule": "An Imagine Brave combines with one Spirit on each side, one side at a time; when one combined Spirit is destroyed the other is not attacking; a non-exhausting Imagine Brave left on the Field stays refreshed",
+      "source": "Eternal manual pp. 35-36 (Imagine Brave); FAQ \"About Braves\" Q4-Q7 (pp. 69-70)",
+      "status": "partial",
+      "note": "Audit 2026-11-12: two-sided combining is not built; the Imagine Brave cards (BS35-067..072, BS36-057..060 and others) are partial (fxComplete false), so no complete card depends on these answers.",
+      "test": "rules_audit_core.test.mjs:RA-24"
+    },
+    {
       "id": "WHEN-REVEALED",
       "rule": "'When this card is revealed from the deck' effects resolve while the revealing effect resolves.",
       "source": "not found in the manual (house ruling v0.33)",
@@ -299,7 +307,7 @@
       "rule": "When the combined Spirit leaves the Field the Brave goes to the same place.",
       "source": "Eternal Rule Manual VER.17.0 p. 36",
       "status": "partial",
-      "note": "Soul State: the Brave goes to the Trash (house reading). Swaps and Brave-only removal are not wired. Audit 2026-11-12 (manual PDF p. 36, Brave FAQ Q3): the Brave now stays as a Spirit when the Reserve (with the leaving Spirit's cores) pays its Lv1 cores, and continues the attack/block (successor(), test rules_audit_core RA-15). House reading: no prompt, it always stays when it can (every leave path is synchronous); it stays refreshed; the Imaginary God Brave exception (does not continue the attack) is not built.",
+      "note": "Soul State: the Brave goes to the Trash (house reading). Brave-only removal is not wired; swaps are (Brave FAQ Q8, 2026-11-12: SWAP_HAND_WITH_FIELD hands the Brave to the swapped-in card or separates it, test RA-24). Audit 2026-11-12 (manual PDF p. 36, Brave FAQ Q3): the Brave now stays as a Spirit when the Reserve (with the leaving Spirit's cores) pays its Lv1 cores, and continues the attack/block (successor(), test rules_audit_core RA-15). House reading: no prompt, it always stays when it can (every leave path is synchronous); it stays refreshed; the Imaginary God Brave exception (does not continue the attack) is not built.",
       "test": "mech_brave_overcount.test.mjs:V15"
     },
     {

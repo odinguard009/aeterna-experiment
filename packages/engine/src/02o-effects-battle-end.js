@@ -138,6 +138,7 @@ Object.assign(FX_ACTIONS, {
       t.cores = 0; t.soul = false; t.exhausted = false; t.heavy = false; t.noAB = false; t.bpMod = 0; t.symBattle = 0; t.viaFC = false; t.viaHS = false; t.legacyN = 0;
       c.p.hand.push(t);
       if (G.attacker === t) G.attacker = n; if (G.blocker === t) G.blocker = n;
+      if (t.brave) { n.brave = t.brave; t.brave = null; braveRecheck(c.p, n); }      // About Braves Q8 (manual p. 70): the Brave combines with the swapped-in card, or separates
       log(`${CARDS[n.id].name} swaps places with ${CARDS[t.id].name} (the cores stay).`);
       checkDepletion(c.p); c.ctx.did = true;
       io.view({ type: 'board' });

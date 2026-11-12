@@ -328,3 +328,16 @@ test('RA-23 "during this turn, all your Spirits get a symbol / a keyword / their
   })()`);
   assert.deepEqual(r, [r[0], [1, true, r[0], 0], [0, false, 0, true]]);
 });
+
+test('RA-24 swapping a combined Spirit with a card from the Hand: the Brave stays on the Field with the new card, never goes to the Hand with the old one (Brave FAQ Q8, p. 70)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${main}
+    const sid = Object.keys(BS.CARDS).find(k => BS.CARDS[k].type === 'Spirit' && /God-Sechs/.test(BS.CARDS[k].name) && k !== 'BS35-XX02' && BS.CARDS[k].levels && BS.CARDS[k].levels.length);
+    const bid = Object.keys(BS.CARDS).find(k => BS.CARDS[k].type === 'Brave' && BS.CARDS[k].levels && BS.CARDS[k].levels.length);
+    const s = BS.mkInst(sid), b = BS.mkInst(bid), n = BS.mkInst('BS35-XX02'); s.cores = 5; s.brave = b; P.spirits = [s]; P.hand = [n]; P.reserve.n = 10;
+    await BS.FX_ACTIONS.SWAP_HAND_WITH_FIELD.run({ p: P, opp: O, src: n, ctx: {} }, { match: { name: 'God-Sechs' } });
+    const onField = n.brave === b || P.spirits.includes(b) || P.trash.includes(b);
+    return [!!sid, P.spirits.includes(n), P.hand.includes(s), s.brave == null, onField];
+  })()`);
+  assert.deepEqual(r, [true, true, true, true, true]);
+});

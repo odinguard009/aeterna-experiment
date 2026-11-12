@@ -68,7 +68,7 @@ INVOKE_WHEN, INVOKE_COSTS, invokeMatchOK, invokeParse, invokeWhenOK, exhaustOwnC
 ## packages/engine/src/02n-effects-void-destinations.js (82 lines, ~2.2k tokens)
 
 
-## packages/engine/src/02o-effects-battle-end.js (260 lines, ~6.5k tokens)
+## packages/engine/src/02o-effects-battle-end.js (261 lines, ~6.5k tokens)
 endOfBattle, symAllColorsOn, soulTreated
 
 ## packages/engine/src/02p-effects-shared-shapes.js (603 lines, ~14.6k tokens)

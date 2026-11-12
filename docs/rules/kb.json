@@ -501,6 +501,17 @@
    "sha256": "5e27f45fd5a5494d529b27c4dcfa4437599e8c142f2409e11d953d2ba2adc7aa"
   },
   {
+   "id": "ETR:faq.braves-q3-q8",
+   "manual": "ETR",
+   "page": 69,
+   "page_end": 70,
+   "title": "FAQ Braves Q3-Q8: leaving, Imagine, swaps",
+   "anchor": "Q3. When an attacking Combined Spirit",
+   "until": "ABOUT BURST",
+   "paraphrase": "A Brave left alone keeps the attack, an Imagine Brave's other Spirit is not attacking and combines one side at a time, and a swapped combined Spirit hands its Brave to the new card.",
+   "sha256": "e467d80e367534cc3883f14e11c705939e19f508d162066627c92bef42222954"
+  },
+  {
    "id": "ETR:faq.burst",
    "manual": "ETR",
    "page": 70,
