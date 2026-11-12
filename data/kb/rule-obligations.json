@@ -258,8 +258,9 @@
       "id": "OPEN-MECHANICS",
       "rule": "Ultimate, Seal, Heavy Exhaust, Unstackable.",
       "source": "Eternal manual (to read when that work starts)",
-      "status": "open",
-      "note": "Roadmap issue #4 after v0.35 (Token done)."
+      "status": "partial",
+      "note": "Audit 2026-11-12: no longer open. Ultimate: RA-ULT-SUMMON, RA-ULT-SYMBOL, RA-UTRIGGER; Heavy Exhaust: RA-HEAVY; Unstackable (FAQ Q15: once per card name) is built as noStack, proven for static BP by v168_filters.test.mjs:V168-05; Seal stays partial (SEAL-48). Was: 'Roadmap issue #4 after v0.35 (Token done)'.",
+      "test": "rules_audit_core.test.mjs:RA-08"
     },
     {
       "id": "TOKEN-OUTSIDE-DECK",
@@ -514,6 +515,34 @@
       "source": "EN Eternal manual 17.0, PDF pp. 13, 30",
       "status": "enforced",
       "test": "rules_audit_core.test.mjs:RA-07"
+    },
+    {
+      "id": "RA-ULT-SUMMON",
+      "rule": "An Ultimate is summoned only when its Summoning Condition is met, with enough cores for its lowest level (Lv3) after the cost.",
+      "source": "EN Eternal manual 17.0, PDF p. 38",
+      "status": "enforced",
+      "test": "rules_audit_core.test.mjs:RA-08"
+    },
+    {
+      "id": "RA-ULT-SYMBOL",
+      "rule": "The Ultimate symbol reduces only Ultimate reduction symbols, never one of the six colours.",
+      "source": "EN Eternal manual 17.0, PDF p. 38",
+      "status": "enforced",
+      "test": "rules_audit_core.test.mjs:RA-09"
+    },
+    {
+      "id": "RA-UTRIGGER",
+      "rule": "U-Trigger: the revealed card goes to the Trash; a lower cost than the Ultimate is a hit, an equal or higher cost is a guard.",
+      "source": "EN Eternal manual 17.0, PDF p. 39",
+      "status": "enforced",
+      "test": "rules_audit_core.test.mjs:RA-10"
+    },
+    {
+      "id": "RA-HEAVY",
+      "rule": "A Heavy Exhausted Spirit cannot attack or block; one Refresh leaves it exhausted, the next refreshes it.",
+      "source": "EN Eternal manual 17.0, PDF p. 59",
+      "status": "enforced",
+      "test": "rules_audit_core.test.mjs:RA-11"
     }
   ]
 }

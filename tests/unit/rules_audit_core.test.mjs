@@ -99,3 +99,51 @@ test('RA-07 Flash timing takes only Flash effects of Magic; the Main Step takes 
   })()`);
   assert.deepEqual(r, [[false, true], [true, true], [true, true]]);
 });
+
+test('RA-08 an Ultimate needs its Summoning Condition and cores for its lowest level (Lv3) after the cost (manual PDF p. 38)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const one = async (green, reserve) => { ${main}
+      P.spirits = []; P.nexus = []; P.reserve.soul = false; P.reserve.n = reserve;
+      if (green) { const g = BS.mkInst('BS10-022'); g.cores = 1; g.exhausted = false; P.spirits = [g]; }
+      const u = BS.mkInst('BS24-065'); P.hand = [u];      // green Ultimate, cost 3, reduction green 1, condition: 1 green Spirit
+      const ok = await BS.applyIntent(P.key, { type: 'summon', uid: u.uid });
+      return [ok, P.spirits.includes(u) ? u.cores : -1];
+    };
+    const L = BS.CARDS['BS24-065'].levels[0].cores;
+    return [L, await one(false, 9), await one(true, 2 + L - 1), await one(true, 2 + L)];      // cost 3 - 1 (green symbol) = 2
+  })()`);
+  const L = r[0];
+  assert.deepEqual(r.slice(1), [[false, -1], [false, -1], [true, L]]);
+});
+
+test('RA-09 the Ultimate symbol reduces only Ultimate reduction symbols, never a colour (manual PDF p. 38)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(() => { ${main}
+    const u = BS.mkInst('BS24-065'); u.cores = 1; P.spirits = [u]; P.nexus = [];      // a green Ultimate on the Field
+    return [BS.effCost(P, BS.CARDS['BS24-065']), BS.effCost(P, BS.CARDS['BS28-019'])];      // green reduction 1 / Ultimate reduction 1
+  })()`);
+  assert.deepEqual(r, [3, 0]);
+});
+
+test('RA-10 U-Trigger: a lower cost is a hit, an equal or higher cost is a guard (manual PDF p. 39)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${main}
+    const u = BS.mkInst('BS24-065'); u.cores = 1; P.spirits = [u];      // cost 3
+    const hit = async id => { O.deck = [BS.mkInst(id)]; const c = { p: P, opp: O, src: u, ctx: {} }; await BS.FX_ACTIONS.ULT_TRIGGER.run(c, { do: 'ULT_TRIGGER' }); return c.ctx.utHit; };
+    return [await hit('BS10-022'), await hit('BS10-024'), await hit('BS24-069')];      // cost 2 / 3 / 5
+  })()`);
+  assert.deepEqual(r, [true, false, false]);
+});
+
+test('RA-11 Heavy Exhaust: cannot block, one Refresh leaves it exhausted, the next refreshes it (manual PDF p. 59)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(() => { ${main}
+    const s = BS.mkInst('BS07-010'); s.cores = 1; O.spirits = [s]; setHeavy(s);
+    const out = [BS.canBlockState(O, s)];
+    refreshOne(s); out.push(s.exhausted, BS.canBlockState(O, s));
+    refreshOne(s); out.push(s.exhausted, BS.canBlockState(O, s));
+    return out;
+  })()`);
+  assert.deepEqual(r, [false, true, false, false, true]);
+});

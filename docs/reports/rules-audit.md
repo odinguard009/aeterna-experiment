@@ -391,5 +391,5 @@ Auto verdicts trust the citation written next to the rule; a cited English VER.1
 | glossary | data/glossary/effects.json | C_MAGIC_USED_TURN | Standard Comprehensive Rules 12-2 has no numbered entry fo | auto: source cited |
 | note | docs/manual-notes.md:31 | - True Release (= Super Unleash; Standard manual 'True Relea... | Standard manual 'True Release', CR 12-2-1-1, Fandom True Release | auto: source cited |
 | note | docs/manual-notes.md:32 | - Soul Magic (Standard CR 12-2-1-2; Fandom 'Soul Magic' page... | (Standard CR 12-2-1-2; Fandom 'Soul Magic' | auto: source cited |
-| note | docs/manual-notes.md:113 | - **S1 conditions** (v0.88.0, roadmap S1 Standard Magic; fro... | xport, no manual page found yet): "If your Lif | auto: source cited |
+| note | docs/manual-notes.md:115 | - **S1 conditions** (v0.88.0, roadmap S1 Standard Magic; fro... | xport, no manual page found yet): "If your Lif | auto: source cited |
 | note | docs/ai/roadmap-open.md:124 | - **Legacy + reveal three done in v0.69.0 (HEMAT ON card ses... | Standard CR 12-2-1-3 chunk (Q3 part 2, `d | auto: source cited |

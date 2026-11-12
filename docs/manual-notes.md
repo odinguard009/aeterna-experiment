@@ -80,6 +80,8 @@ Paraphrase; ledger ids RA-* in `data/kb/rule-obligations.json`, tests `tests/uni
 - Cores on a Grandwalker / Grandstone Nexus cannot pay costs (PDF p. 25); they cannot be moved, and no core is moved onto one except by Oracle or effects that target it (PDF pp. 26, 40).
 - Attack with a refreshed Spirit, exhausted on declaring; a Spirit summoned this turn can attack (PDF p. 28). One refreshed blocker, exhausted; lower BP destroyed, equal BP both; a blocked attack takes no Life (PDF pp. 28-29).
 - Flash Timing: the defender acts first, players alternate, the window ends when both pass in a row (PDF p. 30).
+- Ultimate: Summoning Condition, cores for Lv3 after the cost, the Ultimate symbol reduces only Ultimate reduction symbols (PDF p. 38); U-Trigger hit only when the revealed cost is lower (PDF p. 39).
+- Heavy Exhaust: cannot attack or block; a Refresh turns it into a plain Exhausted state (PDF p. 59).
 
 ## Not found in the online text yet
 - Banish (engine: card goes to the Banished zone).
