@@ -11209,7 +11209,6 @@
     "BS57-009",
     "BS57-021",
     "BS60-010",
-    "BS60-030",
     "BS60-044",
     "BS61-026",
     "BS61-029",
@@ -11265,7 +11264,6 @@
     "BS52-021",
     "BS53-023",
     "BS57-021",
-    "BS60-030",
     "BS61-026",
     "BS61-029",
     "BS62-035",
@@ -49635,7 +49633,7 @@
     "name": "The MasterOfJadeWoods Jira-Jerl",
     "type": "Spirit",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS61-026",

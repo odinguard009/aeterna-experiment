@@ -101,7 +101,7 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | BS51-X09 Grandwalker Dionysus | Grandwalker | 無魔 | Zombie |  | 65 | 65 | 8 | 12% | 161 | 49 |
 | BS51-X09 Grandwalker Dionysus | Grandwalker | 天渡 | Celeste |  | 177 | 177 | 10 | 6% | 177 | 10 |
 | BS51-X09 Grandwalker Dionysus | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |
-| BS51-X10 Grandwalker Saraswati | Grandwalker | 遊精 | Imp |  | 44 | 44 | 3 | 7% | 112 | 43 |
+| BS51-X10 Grandwalker Saraswati | Grandwalker | 遊精 | Imp |  | 44 | 44 | 4 | 9% | 112 | 44 |
 | BS51-X10 Grandwalker Saraswati | Grandwalker | 天渡 | Celeste |  | 177 | 177 | 10 | 6% | 177 | 10 |
 | BS51-X10 Grandwalker Saraswati | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |
 | BS51-XX03 Grandwalker Alex-Lolo | Grandwalker | (cost only) | - | | - | - | - | - | - | - |

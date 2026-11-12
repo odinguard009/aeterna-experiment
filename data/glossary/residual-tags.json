@@ -51441,14 +51441,6 @@
   "M_UP_TO",
   "T_SUMMONED"
  ],
- "BS60-030": [
-  "A_DISCARD_ALL_HAND",
-  "A_REFRESH",
-  "C_LEVEL",
-  "M_OPTIONAL",
-  "M_REPLACEMENT",
-  "T_SUMMONED"
- ],
  "BS60-033": [
   "A_NO_BURST",
   "A_SUMMON_FREE",

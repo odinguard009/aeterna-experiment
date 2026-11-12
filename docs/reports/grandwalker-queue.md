@@ -50,7 +50,7 @@ Rule (owner 2026-11-04): Nexus with 50 or fewer own-family cards (SD44+, pool fa
 | 44 | large | BS53-X09 Grandwalker Lakshmi | OPEN, first | Fighting Spirit | 59 | 6 | open |
 | 45 | large | BS51-X08 Grandwalker Amaterasu | OPEN, first | War Dragon, Clever Machine, Vassal, Lord | 63 | 10 | open |
 | 46 | large | BS51-X09 Grandwalker Dionysus | OPEN, first | Zombie | 70 | 9 | open |
-| 47 | large | BS51-X10 Grandwalker Saraswati | OPEN, first | Imp | 53 | 3 | open |
+| 47 | large | BS51-X10 Grandwalker Saraswati | OPEN, first | Imp | 53 | 4 | open |
 | 48 | large | BS50-X10 Grandwalker Anubis | OPEN, first | Terra Dragon | 63 | 11 | open |
 | 49 | large | BS50-X11 Grandwalker Tsukuyomi | OPEN, first | Evil Shadow, Youkai | 144 | 17 | open |
 | 50 | large | BS50-X12 Grandwalker of Preservation Vishnu | complete | Armored Dragon | 62 | 10 | open |

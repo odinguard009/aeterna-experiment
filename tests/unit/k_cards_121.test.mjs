@@ -851,3 +851,21 @@ test('K-1759 BS60-032: set a matching Mirage from the Hand, Rush Red destroys th
   assert.deepEqual(r.ok, [true, false, true], j); assert.deepEqual(r.no, [false, false, true], j);
   assert.deepEqual([r.rg, r.rb, r.r], [true, false, false], j);
 });
+
+test('K-1760 BS60-030: discard the Hand, draw per opposing Spirit/Nexus if Jade Thunder was discarded; opposing Nexus effects do not activate from the draw', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const ids = Object.keys(BS.CARDS), sp = id => BS.CARDS[id].type === 'Spirit' && !(BS.CARDS[id].effects || []).length && !BS.CARDS[id].token && BS.CARDS[id].levels.length;
+    const jt = ids.find(id => sp(id) && (BS.CARDS[id].families || []).includes('Jade Thunder')), plain = ids.find(id => sp(id) && !(BS.CARDS[id].families || []).includes('Jade Thunder'));
+    const go = async (hid, lock) => { ${setup} const x = BS.mkInst('BS60-030'); x.cores = 1; P.spirits = [x]; P.hand = [BS.mkInst(hid), BS.mkInst(plain)]; P.trash = []; P.deck = [0, 1, 2, 3, 4, 5].map(() => BS.mkInst(plain));
+      const n = BS.mkInst('SD63-RV001'); n.cores = 2; O.nexus = [n]; O.spirits = [BS.mkInst(plain), BS.mkInst(plain)]; O.spirits.forEach(s => { s.cores = 1; });
+      if (!lock) BS.CARDS['BS60-030'].effects[0].actions.forEach(a => { if (a.do === 'DRAW') delete a.oppNoNexus; });
+      await BS.fireFx(P, 'SUMMONED', x); await BS.flushBursts();
+      if (!lock) BS.CARDS['BS60-030'].effects[0].actions.forEach(a => { if (a.do === 'DRAW') a.oppNoNexus = true; });
+      return [P.hand.length, P.trash.length]; };
+    return { jt: await go(jt, true), ctl: await go(jt, false), none: await go(plain, true), partial: BS.CARDS['BS60-030'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.equal(r.partial, false, j);
+  assert.deepEqual(r.jt, [3, 2], j); assert.deepEqual(r.ctl, [2, 3], j); assert.deepEqual(r.none, [0, 2], j);
+});

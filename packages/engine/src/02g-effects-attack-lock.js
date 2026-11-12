@@ -30,7 +30,7 @@ Object.assign(FX_ACTIONS, {
     can: c => c.p.hand.length > 0,
     run: async c => {
       if (!c.p.hand.length) { c.ctx.did = false; return; }
-      const k = c.p.hand.length; for (const h of c.p.hand.splice(0)) c.p.trash.push(h);
+      const k = c.p.hand.length, out = c.p.hand.splice(0); for (const h of out) c.p.trash.push(h); c.ctx.discarded = out;      // v613 "when this effect discards any <match>"
       log(`${_pn(c)}: ${who(c.p)} ${c.p.cpu ? 'discards' : 'discard'} the entire Hand (${k} card${k === 1 ? '' : 's'}).`); io.view({ type: 'board' });
     } },
   /* reveal n cards from the top of your Deck and add up to `add` matching cards to the Hand, discarding the rest (Manevajra: three cards, one "Contractor Indra" or "Thunderive" card;
