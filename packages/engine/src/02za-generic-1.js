@@ -73,3 +73,6 @@ function chargeAction(c, a) {
 FX_TRIGGER_TEXT.END_ATTACK = 'End of Your Attack Step';
 FX_ACTIONS.EXTRA_DRAW_STEP = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'after the Attack Step ends, an extra Draw Step occurs once', can: () => true,
   run: async c => { c.p.extraDraw = G.turnNo; c.ctx.did = true; log(`${CARDS[c.src.id].name}: an extra Draw Step follows this Attack Step.`); } };
+/* v624 EXTRA_REFRESH_STEP: the same for "an extra Refresh Step can occur after this step ends" (BS60-079); runs after a pending extra Draw Step */
+FX_ACTIONS.EXTRA_REFRESH_STEP = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'after the Attack Step ends, an extra Refresh Step occurs once', can: () => true,
+  run: async c => { c.p.extraRefresh = G.turnNo; c.ctx.did = true; log(`${CARDS[c.src.id].name}: an extra Refresh Step follows this Attack Step.`); } };

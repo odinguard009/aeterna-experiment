@@ -104,7 +104,7 @@ burstSetSafe, pickFightingBlocker, coreSafeEvery, removedLocked, burstOnDiscard,
 ## packages/engine/src/02z-effects-khaos2.js (336 lines, ~9.7k tokens)
 coreFloorMark, lifeBedSave, coreMoveLocked, lifeSym2Cap, nexusGuarded, magicDiscount, ccost, magicRest, _csEff, _chgView, changeView, effCostM, _chgCands, changeRep, allyLeaves, bedsGeOk, _sendTokenBed, flashCostLocked, exhUnprev
 
-## packages/engine/src/02za-generic-1.js (75 lines, ~2.3k tokens)
+## packages/engine/src/02za-generic-1.js (78 lines, ~2.4k tokens)
 advHandCands, canPlaceN, CHARGE_KINDS, chargeSum, chargeAction
 
 ## packages/engine/src/03-imported-cards.js (276 lines, ~8.9k tokens) — IMPORTED CARD DATA
@@ -134,8 +134,8 @@ fieldList, isGW, freeCores, freeTotal, totalCores, reserveTotal, minCores, isSpi
 ## packages/engine/src/06l-legacy.js (34 lines, ~0.7k tokens) — LEGACY (v0.69, moved out of 06-rules.js on 2026-11-08 to keep that part under 60 KB)
 legacyPlan, legacyPay
 
-## packages/engine/src/07-turn.js (103 lines, ~2.2k tokens) — TURN FLOW
-isMainStep, revertNexusSpirits, setStep, beginTurn, drawStep, endAttackFx, endMainHas, endMainFx, endStep, win, matchLoop, checkInvariants
+## packages/engine/src/07-turn.js (107 lines, ~2.2k tokens) — TURN FLOW
+isMainStep, revertNexusSpirits, setStep, beginTurn, refreshStep, drawStep, endAttackFx, endMainHas, endMainFx, endStep, win, matchLoop, checkInvariants
 
 ## packages/engine/src/08-battle.js (247 lines, ~6.5k tokens) — BATTLE
 successor, FLASH_PLAY_CAP, flashTiming, battleEndAttack, attackStepOver, doBattle, doBattleInner, maybeBurst, lifeFlashDiscard, maybeBurst1, burstFlash, flushBursts

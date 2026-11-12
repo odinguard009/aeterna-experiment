@@ -21,6 +21,12 @@ async function beginTurn(key) {
   await wait(450);
   await drawStep(p, key);
   await wait(450);
+  refreshStep(p, key);
+  await wait(450);
+  setStep(4);
+  if (!G.over) { await fireFx(p, 'START_MAIN', null, {}); await flushBursts(); checkDepletion(G.p.player); checkDepletion(G.p.opponent); io.view({ type: 'board' }); }      // v0.197 "(Start of Your Main Step)" effects
+}
+function refreshStep(p, key) {
   setStep(3);
   const back = Math.min(p.trashCores.n + (p.trashCores.soul ? 1 : 0), 5);
   for (let i = 0; i < back; i++) io.view({ type: 'core', side: key, kind: i === back - 1 && p.trashCores.soul ? 'soul' : 'core', from: 'trash', to: 'reserve', nth: i });
@@ -29,9 +35,6 @@ async function beginTurn(key) {
   if (p.trashCores.soul) { p.reserve.soul = true; p.trashCores.soul = false; }
   log('Refresh Step: cards refreshed, Trash cores returned to the Reserve.');
   io.view({ type: 'board' });
-  await wait(450);
-  setStep(4);
-  if (!G.over) { await fireFx(p, 'START_MAIN', null, {}); await flushBursts(); checkDepletion(G.p.player); checkDepletion(G.p.opponent); io.view({ type: 'board' }); }      // v0.197 "(Start of Your Main Step)" effects
 }
 async function drawStep(p, key) {
   setStep(2); io.view({ type: 'draw', side: key }); const dn = 1 + drawPlusOf(p); draw(p, dn); log(`${who(p)} ${p.cpu ? 'draws' : 'draw'} ${dn === 1 ? 'a card' : dn + ' cards'}.`); io.view({ type: 'board' }); if (!G.over) { await fireFx(p, 'DRAW_STEP', null, {}); await flushBursts(); }      // v0.199 "(Your Draw Step)" effects
@@ -40,6 +43,7 @@ async function endAttackFx(p) {      // v621 "(End of Your Attack Step)" effects
   if (G.over) return;
   if (fieldList(p).some(f => (CARDS[f.id].effects || []).some(e => e.trigger === 'END_ATTACK'))) { await fireFx(p, 'END_ATTACK', null, {}); await flushBursts(); }
   if (!G.over && p.extraDraw === G.turnNo) { p.extraDraw = null; log(`${who(p)}: an extra Draw Step.`); await drawStep(p, p.key); }
+  if (!G.over && p.extraRefresh === G.turnNo) { p.extraRefresh = null; log(`${who(p)}: an extra Refresh Step.`); refreshStep(p, p.key); }      // v624 EXTRA_REFRESH_STEP
 }
 const endMainHas = p => fieldList(p).some(f => (CARDS[f.id].effects || []).some(e => e.trigger === 'END_MAIN'));      // lets the human NEXT stay synchronous when nothing fires
 async function endMainFx(p) { if (G.over || !endMainHas(p)) return; await fireFx(p, 'END_MAIN', null, {}); await flushBursts(); checkDepletion(G.p.player); checkDepletion(G.p.opponent); io.view({ type: 'board' }); }      // v513 "(End of Your Main Step)" effects: the first Main Step only, before the Attack Step

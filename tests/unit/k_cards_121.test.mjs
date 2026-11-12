@@ -1056,3 +1056,19 @@ test('K-1771 BS60-084: Hand unaffected at five cards or less, End Step counter +
   assert.deepEqual([r.h5, r.h6], [1, 0], j);
   assert.ok(r.atk2 > r.main2, j); assert.equal(r.main2, r.atk1, j);
 });
+
+test('K-1772 BS60-079: extra Refresh Step after your Attack Step at one counter or more and not fewer than the opponent; LV2 with a PartnerMachine Stark, an opposing originally Cost 6 or less Spirit can not attack', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const ids = Object.keys(BS.CARDS), sp = c => ids.find(id => { const k = BS.CARDS[id]; return k.type === 'Spirit' && !(k.effects || []).length && !k.token && (c == null || k.cost === c); });
+    const ref = async (mine, theirs) => { ${setup} const n = BS.mkInst('BS60-079'); P.nexus = [n]; P.count = mine; O.count = theirs; const s = BS.mkInst(sp()); s.cores = 1; s.exhausted = true; P.spirits = [s];
+      P.trashCores.n = 2; P.reserve.n = 0; await BS.endAttackFx(P); return [s.exhausted, P.reserve.n]; };
+    const lock = async (stark, c) => { ${setup} const n = BS.mkInst('BS60-079'); n.cores = 2; P.nexus = [n]; P.soulState = stark ? [BS.mkInst('BS60-CX04')] : []; P.spirits = [];
+      const t = BS.mkInst(sp(c)); t.cores = 1; O.spirits = [t]; G.active = O.key; await BS.fireFx(P, 'OPP_START_ATTACK', null, {}); await BS.flushBursts(); return t.noAtkTurn === G.turnNo; };
+    return { eq: await ref(2, 2), less: await ref(2, 3), zero: await ref(0, 0), c6: await lock(true, 6), c7: await lock(true, 7), none: await lock(false, 6), partial: BS.CARDS['BS60-079'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.equal(r.partial, false, j);
+  assert.deepEqual(r.eq, [false, 2], j); assert.deepEqual(r.less, [true, 0], j); assert.deepEqual(r.zero, [true, 0], j);
+  assert.deepEqual([r.c6, r.c7, r.none], [true, false, false], j);
+});
