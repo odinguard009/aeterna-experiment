@@ -168,7 +168,7 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | BS47-X08 Grandwalker Thoth | Grandwalker | 武装 | Armed Machine |  | 89 | 89 | 7 | 8% | 262 | 58 |
 | BS47-X08 Grandwalker Thoth | Grandwalker | 界渡 | Worldswalker | yes | 200 | 200 | 14 | 7% | 200 | 14 |
 | BS47-X08 Grandwalker Thoth | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |
-| BS47-X09 Grandwalker Poseidon | Grandwalker | 異合 | Fusion Beast |  | 63 | 63 | 2 | 3% | 224 | 56 |
+| BS47-X09 Grandwalker Poseidon | Grandwalker | 異合 | Fusion Beast |  | 63 | 63 | 3 | 5% | 224 | 57 |
 | BS47-X09 Grandwalker Poseidon | Grandwalker | 界渡 | Worldswalker | yes | 200 | 200 | 14 | 7% | 200 | 14 |
 | BS47-X09 Grandwalker Poseidon | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |
 | BS47-XX02 Grandwalker Manaka | Grandwalker | (cost only) | - | | - | - | - | - | - | - |

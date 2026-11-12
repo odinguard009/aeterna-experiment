@@ -67,7 +67,7 @@ Rule (owner 2026-11-04): Nexus with 50 or fewer own-family cards (SD44+, pool fa
 | 61 | large | BS47-CP07 Clash King Dan | OPEN, first | Reptile Beast, Terra Dragon, Winged Dragon, Ancient Dragon, Astral Dragon | 333 | 46 | open |
 | 62 | large | BS47-X07 Grandwalker Horus | OPEN, first | Winged Beast | 87 | 13 | open |
 | 63 | large | BS47-X08 Grandwalker Thoth | OPEN, first | Armed Machine | 123 | 8 | open |
-| 64 | large | BS47-X09 Grandwalker Poseidon | OPEN, first | Fusion Beast | 74 | 2 | open |
+| 64 | large | BS47-X09 Grandwalker Poseidon | OPEN, first | Fusion Beast | 74 | 3 | open |
 | 65 | large | BS46-CP01 Hinobori Hajime | OPEN, first | Dragon Warrior, Supreme Hero | 56 | 2 | open |
 | 66 | large | BS46-CP02 Rekka Yukimura | OPEN, first | War Dragon, Vassal, Lord | 58 | 8 | open |
 | 67 | large | BS46-X09 Grandwalker Zeus | OPEN, first | Emperor Beast | 105 | 7 | open |

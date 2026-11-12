@@ -726,3 +726,35 @@ test('K-1752 COUNTER perVoidSent + ALLY_LEAVES Yellow-only life (BS60-082)', asy
   assert.equal(r.five, 3, j); assert.equal(r.one, 1, j); assert.equal(r.none, 1, j);
   assert.equal(r.y, 4, j); assert.equal(r.main, 3, j); assert.equal(r.r, 3, j);
 });
+
+test('K-1753 a destroyed Nexus fires its own (When Destroyed) effect; DESTROY noFx stops it (BS69-072)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const ids = Object.keys(BS.CARDS), sp = id => BS.CARDS[id].type === 'Spirit' && (BS.CARDS[id].levels || []).length && !(BS.CARDS[id].effects || []).length && !BS.CARDS[id].token;
+    const run = async noFx => { ${setup} const n = BS.mkInst('BS69-072'); n.cores = 9; O.nexus = [n]; const s = BS.mkInst(ids.find(sp)); s.cores = 1; P.spirits = [s];
+      await BS.runActions({ p: P, opp: O, src: s, ctx: {} }, { actions: [Object.assign({ do: 'DESTROY', nexus: true }, noFx ? { noFx: true } : {})] }); await BS.flushBursts();
+      return [O.nexus.includes(n), s.exhausted, !!n.noFx]; };
+    return { plain: await run(false), noFx: await run(true) };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.deepEqual(r.plain, [false, true, false], j);
+  assert.deepEqual(r.noFx, [false, false, false], j);
+});
+
+test('K-1754 ADVENT from the Trash (Can\'t Stack) + DESTROY_OWN_NEXUS noFx (BS60-071)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const ids = Object.keys(BS.CARDS), sp = id => BS.CARDS[id].type === 'Spirit' && (BS.CARDS[id].levels || []).length && !(BS.CARDS[id].effects || []).length && !BS.CARDS[id].token;
+    const col = k => ids.find(id => sp(id) && BS.CARDS[id].symbol === k && (BS.CARDS[id].colors || [k]).length === 1);
+    const adv = async (k, copies) => { ${setup} P.trash = Array.from({ length: copies }, () => BS.mkInst('BS60-071')); P.hand = []; const s = BS.mkInst(col(k)); s.cores = 1; P.spirits = [s];
+      await BS.fireFx(P, 'ADVENT', s); return [P.hand.length, P.trash.length]; };
+    const nx = ids.find(id => BS.CARDS[id].type === 'Nexus' && !(BS.CARDS[id].effects || []).length);
+    const sum = async opp => { ${setup} const s = BS.mkInst('BS60-071'); s.cores = 1; P.spirits = [s]; const a = BS.mkInst('BS69-072'); a.cores = 9; P.nexus = [a]; const o = BS.mkInst(nx); O.nexus = opp ? [o] : []; const t = BS.mkInst(col('red')); t.cores = 1; O.spirits = [t];
+      await BS.fireFx(P, 'SUMMONED', s); await BS.flushBursts(); return [P.nexus.length, O.nexus.length, t.exhausted]; };
+    return { blue: await adv('blue', 1), red: await adv('red', 1), two: await adv('blue', 2), hit: await sum(true), none: await sum(false), partial: BS.CARDS['BS60-071'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.equal(r.partial, false, j);
+  assert.deepEqual(r.blue, [1, 0], j); assert.deepEqual(r.red, [0, 1], j); assert.deepEqual(r.two, [1, 1], j);
+  assert.deepEqual(r.hit, [0, 0, false], j); assert.deepEqual(r.none, [1, 0, false], j);
+});

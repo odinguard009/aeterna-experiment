@@ -454,6 +454,8 @@ function removeNexus(p, n, why) {
   if (why === 'destroyed' && nexusShielded(p, n)) return;
   if (why === 'destroyed' && rebirthLeave(p, n)) return;
   if (!removeFrom(p.nexus, n)) return;
+  if (why === 'destroyed') { n.lostLv = lvIndex(n); const o = !!G.fxBy && G.fxBy !== p.key; if (!n.noFx && G.evQ && (CARDS[n.id].effects || []).some(e => e.trigger === 'DESTROYED')) G.evQ.push({ type: 'DESTROYED', key: p.key, inst: n, byOpp: o, byOppFx: o }); }      // v608 a Nexus's own (When Destroyed)
+  delete n.noFx;
   if (why === 'destroyed' && nexusDeathHears(p)) G.evQ.push({ type: 'NEXUS_DIED', key: p.key, inst: n, byOppFx: !!G.fxBy && G.fxBy !== p.key });
   releaseCores(p, n);
   n.cores = 0; n.soul = false; shedBrave(p, n, p.trash);

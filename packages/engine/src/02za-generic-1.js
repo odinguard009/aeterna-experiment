@@ -40,3 +40,11 @@ FX_ACTIONS.ADVENT_HAND = { chk: a => hasMatch(a.match) && Object.keys(a).every(k
     if (!c.p.cpu && T.length > 1) { const v = await ask({ title: `✨ ${CARDS[h.id].name}`, peek: true, html: 'Contract Advent: choose the target.', buttons: T.map(x => ({ label: `${CARDS[x.id].name} (${bpOf(x)} BP)`, cls: 'purple', value: x.uid })) }); t = T.find(x => x.uid === v) || t; }
     if (!(await doContractAdvent(c.p, h, t, 'fx'))) c.ctx.did = false;
   } };
+/* v608 DESTROY_OWN_NEXUS.noFx ("by destroying a Nexus you control ..., and the effects of those Nexuses can't activate"): the chosen Nexus is marked noFx before it goes */
+{ const D = FX_ACTIONS.DESTROY_OWN_NEXUS, dChk = D.chk, dRun = D.run;
+  D.chk = a => { const b = Object.assign({}, a); delete b.noFx; return (a.noFx == null || a.noFx === true) && dChk(b); };
+  D.run = async (c, a) => { if (!a || !a.noFx) return dRun(c, a);
+    const L = c.p.nexus.filter(n => !n.noFx); if (!L.length) { c.ctx.did = false; return; }
+    const t = c.p.cpu ? L.slice().sort((x, y) => x.cores - y.cores)[0] : await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the Nexus to destroy (glowing).`);
+    if (!t) { c.ctx.did = false; return; }
+    t.noFx = true; log(`${CARDS[c.src.id].name}: ${CARDS[t.id].name} is destroyed.`); removeNexus(c.p, t, 'destroyed'); delete t.noFx; c.ctx.did = true; io.view({ type: 'board' }); } }

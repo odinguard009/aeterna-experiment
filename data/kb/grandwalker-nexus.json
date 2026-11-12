@@ -21731,7 +21731,6 @@
     "BS55-RV006",
     "BS55-TX03",
     "BS60-065",
-    "BS60-071",
     "BS60-X09",
     "BS62-051",
     "BS62-054",
@@ -21781,7 +21780,6 @@
     "BS50-065",
     "BS51-072",
     "BS60-065",
-    "BS60-071",
     "BS60-X09",
     "BS62-051",
     "BS62-054",
@@ -59992,7 +59990,7 @@
     "name": "The GiganticSeaBeast Brachiale",
     "type": "Spirit",
     "cost": 8,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS60-X09",
