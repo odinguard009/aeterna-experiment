@@ -830,3 +830,24 @@ test('K-1758 BS60-019 per-Bat GW destroy + pay-1 summon from Trash; DEPLOY_SELF_
   assert.deepEqual(r.a2, [2, 0], j); assert.equal(r.a1[0], 1, j);
   assert.equal(r.paidN, true, j);
 });
+
+test('K-1759 BS60-032: set a matching Mirage from the Hand, Rush Red destroys the highest BP; Red-Green Grandstone match', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const ids = Object.keys(BS.CARDS), calm = id => !BS.CARDS[id].token && !(BS.CARDS[id].effects || []).some(e => e.trigger === 'MIRAGE_SET' || e.trigger === 'DESTROYED');
+    const mir = fam => ids.find(id => BS.CARDS[id].mirage && (BS.CARDS[id].families || []).includes(fam));
+    const other = ids.find(id => BS.CARDS[id].mirage && calm(id) && !(BS.CARDS[id].families || []).some(f => f === 'Astral Dragon' || f === 'Blade Beast'));
+    const sp = id => BS.CARDS[id].type === 'Spirit' && !(BS.CARDS[id].effects || []).length && !BS.CARDS[id].token && BS.CARDS[id].levels.length;
+    const lo = ids.find(id => sp(id) && BS.CARDS[id].levels[0].bp <= 3000), hi = ids.find(id => sp(id) && BS.CARDS[id].levels[0].bp >= 8000), red = ids.find(id => sp(id) && (BS.CARDS[id].colors || [BS.CARDS[id].symbol]).join() === 'red' && BS.CARDS[id].symbols === 1);
+    if (!lo || !hi || !red || !other || !(mir('Blade Beast') || mir('Astral Dragon'))) return { ids: [lo, hi, red, other, mir('Blade Beast')] };
+    const go = async m => { ${setup} const x = BS.mkInst('BS60-032'), rd = BS.mkInst(red); x.cores = 3; rd.cores = 1; P.spirits = [x, rd]; P.mirage = null; const h = BS.mkInst(m); P.hand = [h];
+      const a = BS.mkInst(lo), b = BS.mkInst(hi); a.cores = 1; b.cores = 1; O.spirits = [a, b];
+      await BS.fireFx(P, 'ALLY_ATTACKS', x, { attacker: x }); await BS.flushBursts(); return [P.mirage === h, O.spirits.includes(b), O.spirits.includes(a)]; };
+    const m = BS.CARDS['BS60-032'].effects[0].actions[0].match, nx = c => ({ name: 'X', type: 'Nexus', families: ['Grandstone'], colors: c, symbol: c[0] });
+    return { ok: await go(mir('Blade Beast') || mir('Astral Dragon')), no: await go(other), rg: BS.fxMatch(nx(['red', 'green']), m), rb: BS.fxMatch(nx(['red', 'blue']), m), r: BS.fxMatch(nx(['red']), m), partial: BS.CARDS['BS60-032'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.equal(r.partial, false, j);
+  assert.deepEqual(r.ok, [true, false, true], j); assert.deepEqual(r.no, [false, false, true], j);
+  assert.deepEqual([r.rg, r.rb, r.r], [true, false, false], j);
+});

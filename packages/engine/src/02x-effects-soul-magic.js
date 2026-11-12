@@ -253,12 +253,12 @@ FX_ACTIONS.ACTIVATE_MIRAGE_FX = { chk: a => Object.keys(a).every(k => k === 'do'
   } };
 
 /* v451 MIRAGE_SET_TRASH {match}: "set a matching Mirage card from your Trash without paying the cost" (Silkie LV2 When Attacks); only while you have no Mirage set. */
-FX_ACTIONS.MIRAGE_SET_TRASH = { chk: a => hasMatch(a.match) && Object.keys(a).every(k => ['do', 'match', 'if'].includes(k)), txt: () => 'set a matching Mirage card from your Trash without paying the cost', can: c => !c.p.mirage,
+FX_ACTIONS.MIRAGE_SET_TRASH = { chk: a => hasMatch(a.match) && (a.from == null || a.from === 'hand') && Object.keys(a).every(k => ['do', 'match', 'if', 'from'].includes(k)), txt: a => `set a matching Mirage card from your ${a.from === 'hand' ? 'Hand' : 'Trash'} without paying the cost`, can: c => !c.p.mirage,      // v612 from: 'hand' (BS60-032)
   run: async (c, a) => {
-    const L = c.p.mirage ? [] : c.p.trash.filter(x => CARDS[x.id].mirage && fxMatch(CARDS[x.id], a.match)); c.ctx.did = false; if (!L.length) return;
-    const t = await chooseCard(c, L, `✨ ${CARDS[c.src.id].name}`, 'Choose a Mirage card in your Trash.', true); if (!t) return;
-    removeFrom(c.p.trash, t); t.mirage = true; c.p.mirage = t; c.ctx.did = true;
-    log(`${who(c.p)} ${c.p.cpu ? 'sets' : 'set'} a Mirage from the Trash without paying the cost: ${CARDS[t.id].name}.`);
+    const Z = a.from === 'hand' ? c.p.hand : c.p.trash, L = c.p.mirage ? [] : Z.filter(x => CARDS[x.id].mirage && fxMatch(CARDS[x.id], a.match)); c.ctx.did = false; if (!L.length) return;
+    const t = await chooseCard(c, L, `✨ ${CARDS[c.src.id].name}`, `Choose a Mirage card in your ${a.from === 'hand' ? 'Hand' : 'Trash'}.`, true); if (!t) return;
+    removeFrom(Z, t); t.mirage = true; c.p.mirage = t; c.ctx.did = true;
+    log(`${who(c.p)} ${c.p.cpu ? 'sets' : 'set'} a Mirage from the ${a.from === 'hand' ? 'Hand' : 'Trash'} without paying the cost: ${CARDS[t.id].name}.`);
     await fireFx(c.p, 'MIRAGE_SET', t, {});
   } };
 
