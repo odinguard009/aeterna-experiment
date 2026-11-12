@@ -259,7 +259,7 @@ test('RC-02 PC and phone: your deck pile shows the sleeve like the CPU pile; a s
     assert.deepEqual(errors, []); await ctx.close();
   }
 });
-test('RC-03 one board update plays in order: destruction, the other card slides over, Life break, then the cores travel', async () => {
+test('RC-03 one board update plays in order: destruction, Life break, then the cores travel; the other card keeps its slot (fixed slots, 2026-11-12)', async () => {
   const { ctx, page, errors } = await open(390, 844, true);
   const r = await page.evaluate(async () => {
     const G = BS.testSetup(), P = G.p.player, id = Object.keys(BS.CARDS).find(i => BS.CARDS[i].type === 'Spirit' && BS.isSpiritForm(BS.CARDS[i]));
@@ -273,6 +273,6 @@ test('RC-03 one board update plays in order: destruction, the other card slides 
     return seen;
   });
   assert.ok(r['ae-a-die'] != null && r['ae-a-shard'] != null && r['ae-a-fly'] != null, JSON.stringify(r));
-  assert.ok(r['ae-a-die'] <= r.slide && r.slide <= r['ae-a-shard'] && r['ae-a-shard'] < r['ae-a-fly'], JSON.stringify(r));
+  assert.ok(r.slide == null && r['ae-a-die'] <= r['ae-a-shard'] && r['ae-a-shard'] < r['ae-a-fly'], JSON.stringify(r));
   assert.deepEqual(errors, []); await ctx.close();
 });
