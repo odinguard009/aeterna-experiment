@@ -8725,8 +8725,6 @@
   "T_SUMMONED"
  ],
  "BS27-002": [
-  "A_SYMBOL",
-  "A_SYMBOL_PLUS",
   "C_LEVEL"
  ],
  "BS27-003": [
@@ -9163,9 +9161,6 @@
  ],
  "BS27-X05": [
   "A_REFRESH",
-  "A_SYMBOL",
-  "A_SYMBOL_PLUS",
-  "C_LEVEL",
   "K_ULTIMATE"
  ],
  "BS27-X06": [
@@ -22459,8 +22454,6 @@
  ],
  "BS43-RV028": [
   "A_EXHAUST",
-  "A_SYMBOL",
-  "A_SYMBOL_PLUS",
   "C_LEVEL"
  ],
  "BS43-RV029": [
@@ -26262,8 +26255,6 @@
   "T_ATTACKS"
  ],
  "BS45-076": [
-  "A_SYMBOL",
-  "A_SYMBOL_PLUS",
   "C_LEVEL",
   "K_ULTIMATE",
   "S_UNAFFECTED"
@@ -28096,11 +28087,8 @@
  ],
  "BS47-079": [
   "A_REVEAL_DECK",
-  "A_SYMBOL",
-  "A_SYMBOL_PLUS",
   "C_LEVEL",
   "K_GRANDWALKER",
-  "K_ULTIMATE",
   "M_OPTIONAL",
   "T_SUMMONED"
  ],
@@ -28149,8 +28137,6 @@
   "T_ADVENT"
  ],
  "BS47-085": [
-  "A_SYMBOL",
-  "A_SYMBOL_PLUS",
   "C_LEVEL",
   "K_ULTIMATE"
  ],
@@ -28535,7 +28521,6 @@
  ],
  "BS47-XX01": [
   "A_SUMMON_FREE",
-  "C_LEVEL",
   "K_BURST",
   "K_GRANDWALKER",
   "K_ULTIMATE",
@@ -32934,7 +32919,6 @@
  "BS49-002": [
   "A_REVEAL_ADD",
   "A_REVEAL_DECK",
-  "A_SYMBOL",
   "C_LEVEL",
   "K_GRANDWALKER",
   "M_OPTIONAL",
@@ -33382,7 +33366,6 @@
  "BS49-061": [
   "A_REVEAL_ADD",
   "A_REVEAL_DECK",
-  "A_SYMBOL",
   "C_LEVEL",
   "K_GRANDWALKER",
   "M_OPTIONAL",
@@ -34302,7 +34285,6 @@
  "BS50-052": [
   "A_REVEAL_ADD",
   "A_REVEAL_DECK",
-  "A_SYMBOL",
   "C_LEVEL",
   "K_GRANDWALKER",
   "M_OPTIONAL",
@@ -34928,8 +34910,6 @@
  ],
  "BS51-002": [
   "A_REVEAL_DECK",
-  "A_SYMBOL",
-  "A_SYMBOL_PLUS",
   "C_LEVEL",
   "K_GRANDWALKER",
   "M_OPTIONAL",
@@ -35270,8 +35250,6 @@
  ],
  "BS51-047": [
   "A_REVEAL_DECK",
-  "A_SYMBOL",
-  "A_SYMBOL_PLUS",
   "C_LEVEL",
   "K_GRANDWALKER",
   "M_OPTIONAL",
@@ -38218,7 +38196,6 @@
  "CB12-002": [
   "A_REVEAL_ADD",
   "A_REVEAL_DECK",
-  "A_SYMBOL",
   "C_LEVEL",
   "M_OPTIONAL",
   "T_SUMMONED"
@@ -42182,8 +42159,6 @@
  ],
  "CB14-009": [
   "A_REFRESH",
-  "A_SYMBOL",
-  "A_SYMBOL_PLUS",
   "C_LEVEL",
   "M_OPTIONAL",
   "T_ATTACKS",
@@ -46512,9 +46487,6 @@
  ],
  "BS58-020": [
   "A_EXHAUST",
-  "A_SYMBOL",
-  "A_SYMBOL_PLUS",
-  "C_LEVEL",
   "K_MIRAGE",
   "K_ULTIMATE",
   "T_MIRAGE_LIFE"
@@ -47353,8 +47325,6 @@
   "A_EXHAUST",
   "A_REFRESH",
   "A_SUMMON_FREE",
-  "A_SYMBOL",
-  "A_SYMBOL_PLUS",
   "C_LEVEL",
   "K_BURST",
   "K_ULTIMATE",
@@ -55482,8 +55452,6 @@
   "T_ATTACKS"
  ],
  "CB24-003": [
-  "A_SYMBOL",
-  "A_SYMBOL_PLUS",
   "A_VOID",
   "A_VOID_TO_MATCHING",
   "C_LEVEL",
@@ -56164,8 +56132,6 @@
  "CB24-CP06": [
   "A_CORE_TO_SELF",
   "A_MILL",
-  "A_SYMBOL",
-  "A_SYMBOL_PLUS",
   "A_VOID",
   "C_LEVEL",
   "K_BRAVE",
@@ -57167,8 +57133,6 @@
  "CB26-006": [
   "A_REVEAL_ADD",
   "A_REVEAL_DECK",
-  "A_SYMBOL",
-  "A_SYMBOL_PLUS",
   "C_LEVEL",
   "M_OPTIONAL",
   "T_SUMMONED"
@@ -57214,8 +57178,6 @@
  "CB26-011": [
   "A_REVEAL_ADD",
   "A_REVEAL_DECK",
-  "A_SYMBOL",
-  "A_SYMBOL_PLUS",
   "C_LEVEL",
   "M_OPTIONAL",
   "T_SUMMONED"
@@ -57306,8 +57268,6 @@
  "CB26-021": [
   "A_REVEAL_ADD",
   "A_REVEAL_DECK",
-  "A_SYMBOL",
-  "A_SYMBOL_PLUS",
   "C_LEVEL",
   "M_OPTIONAL",
   "T_SUMMONED"
@@ -60034,8 +59994,6 @@
   "T_MIRAGE_LIFE"
  ],
  "BS65-070": [
-  "A_SYMBOL",
-  "A_SYMBOL_PLUS",
   "A_VOID",
   "C_LEVEL",
   "K_ULTIMATE",
@@ -60053,8 +60011,6 @@
   "M_THEN"
  ],
  "BS65-072": [
-  "A_SYMBOL",
-  "A_SYMBOL_PLUS",
   "C_LEVEL",
   "K_ADVENT",
   "K_ULTIMATE",
@@ -61115,8 +61071,6 @@
  "BS66-073": [
   "A_COUNTER",
   "A_DRAW_BOTTOM",
-  "A_SYMBOL",
-  "A_SYMBOL_PLUS",
   "C_CONTROL",
   "C_LEVEL",
   "K_ADVENT",
@@ -61145,8 +61099,6 @@
  ],
  "BS66-076": [
   "A_SOUL_STATE",
-  "A_SYMBOL",
-  "A_SYMBOL_PLUS",
   "C_LEVEL",
   "K_ULTIMATE",
   "M_OPTIONAL",
@@ -69056,8 +69008,6 @@
  ],
  "BSC43-027": [
   "A_REFRESH",
-  "A_SYMBOL",
-  "A_SYMBOL_PLUS",
   "C_LEVEL",
   "T_ATTACKS"
  ],
@@ -82642,8 +82592,6 @@
  "BS56-TX01": [
   "A_AWAKEN",
   "A_REFRESH",
-  "A_SYMBOL",
-  "A_SYMBOL_PLUS",
   "C_LEVEL",
   "M_IF_YOU_DO",
   "M_OPTIONAL"
@@ -85030,8 +84978,6 @@
   "A_DESTROY_BP",
   "A_REFRESH",
   "A_SEAL",
-  "A_SYMBOL",
-  "A_SYMBOL_PLUS",
   "C_LEVEL",
   "K_SEAL",
   "K_ULTIMATE",
@@ -85349,8 +85295,6 @@
  ],
  "P17-19": [
   "A_CANT_ATTACK_BLOCK",
-  "A_SYMBOL",
-  "A_SYMBOL_PLUS",
   "C_LEVEL",
   "K_ADVENT",
   "M_BY_DOING"
@@ -86570,8 +86514,6 @@
  "PB08-001": [
   "A_DESTROY_NEXUS",
   "A_EXHAUST",
-  "A_SYMBOL",
-  "A_SYMBOL_PLUS",
   "C_LEVEL",
   "M_OPTIONAL",
   "S_UNAFFECTED",
@@ -86623,8 +86565,6 @@
  "PB08-008": [
   "A_DISCARD_HAND",
   "A_EXHAUST",
-  "A_SYMBOL",
-  "A_SYMBOL_PLUS",
   "C_LEVEL",
   "T_SUMMONED"
  ],
@@ -86657,8 +86597,6 @@
   "T_SUMMONED"
  ],
  "PB08-012": [
-  "A_SYMBOL",
-  "A_SYMBOL_PLUS",
   "C_LEVEL",
   "M_OPTIONAL",
   "T_ATTACKS",
@@ -88111,8 +88049,6 @@
  ],
  "PB44-RV001": [
   "A_REFRESH",
-  "A_SYMBOL",
-  "A_SYMBOL_PLUS",
   "C_LEVEL",
   "M_OPTIONAL",
   "T_ATTACKS",
@@ -92836,7 +92772,6 @@
   "T_ATTACKS"
  ],
  "SD44-001": [
-  "A_SYMBOL",
   "A_VOID",
   "C_LEVEL",
   "K_GRANDWALKER",
@@ -93158,8 +93093,6 @@
  ],
  "SD46-002": [
   "A_REMOVED_ZONE",
-  "A_SYMBOL",
-  "A_SYMBOL_PLUS",
   "C_LEVEL",
   "K_ACCEL",
   "K_ULTIMATE"
@@ -94538,8 +94471,6 @@
  "SD58-004": [
   "A_REVEAL_ADD",
   "A_REVEAL_DECK",
-  "A_SYMBOL",
-  "A_SYMBOL_PLUS",
   "C_LEVEL",
   "M_OPTIONAL",
   "T_SUMMONED"
