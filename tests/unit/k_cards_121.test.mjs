@@ -97,3 +97,37 @@ test('K-1719 "Contract Advent: <family> & C3 or more" counts YOUR COUNTERS (offi
   assert.equal(r.two, 0, j); assert.equal(r.three, 1, j);      // the host is legal only once you have 3 counters
   assert.deepEqual(r.ca.map(c => [c.counterGe, c.costGe]), [[3, undefined], [3, undefined], [3, undefined]], j);
 });
+
+test('K-1720 HEAVY_EXHAUST_OPP nexus (BS60-029 "an opposing Spirit/Nexus"): a Nexus is a target only with nexus; BS60-029 banishes up to 5 from the opposing Trash', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${setup}
+    const nx = Object.keys(BS.CARDS).find(id => BS.CARDS[id].type === 'Nexus' && !(BS.CARDS[id].effects || []).length);
+    const run = async a => { const n = BS.mkInst(nx); O.spirits = []; O.nexus = [n]; const src = BS.mkInst('BS60-029'); src.cores = 1; P.spirits = [src];
+      await BS.FX_ACTIONS.HEAVY_EXHAUST_OPP.run({ p: P, opp: O, src, ctx: {} }, a); return !!n.heavy; };
+    const card = async () => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key;
+      const s = BS.mkInst('BS60-029'); s.cores = 1; P.spirits = [s]; P.count = 0; const n = BS.mkInst(nx); O.spirits = []; O.nexus = [n];
+      O.trash = Array.from({ length: 7 }, () => BS.mkInst(nx)); await BS.fireFx(P, 'SUMMONED', s, { subject: s });
+      return { count: P.count, heavy: !!n.heavy, trash: O.trash.length }; };
+    return { nx, with: await run({ do: 'HEAVY_EXHAUST_OPP', n: 1, nexus: true }), without: await run({ do: 'HEAVY_EXHAUST_OPP', n: 1 }), card: await card(),
+      bad: BS.FX_ACTIONS.HEAVY_EXHAUST_OPP.chk({ n: 1, nexus: 'y' }), ok: BS.CARDS['BS60-029'].partial === false && BS.CARDS['BS60-029'].overCount.count === 5 };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.ok(r.nx && r.ok, j);
+  assert.equal(r.with, true, j); assert.equal(r.without, false, j); assert.equal(r.bad, false, j);
+  assert.deepEqual([r.card.count, r.card.heavy, r.card.trash], [1, true, 2], j);
+});
+
+test('K-1721 condition advented ("During Advent"): true only while cards are under the Spirit', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${setup}
+    const s = BS.mkInst('BS60-029'); s.cores = 1; P.spirits = [s];
+    const f = c => BS.fxIf(P, O, c, { selfInst: s });
+    const plain = [f({ advented: true }), f({ advented: false })];
+    s.under = [BS.mkInst('BS60-029')];
+    return { plain, adv: [f({ advented: true }), f({ advented: false })], keys: [...BS.FX_COND_KEYS].includes('advented') };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.ok(r.keys, j);
+  assert.deepEqual(r.plain, [false, true], j);
+  assert.deepEqual(r.adv, [true, false], j);
+});

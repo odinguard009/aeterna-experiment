@@ -51565,19 +51565,6 @@
   "K_GRANDWALKER",
   "T_SUMMONED"
  ],
- "BS60-029": [
-  "A_BANISH",
-  "A_COUNTER",
-  "A_EXHAUST",
-  "A_REFRESH",
-  "C_COUNTER",
-  "C_LEVEL",
-  "K_ADVENT",
-  "M_BY_DOING",
-  "M_THEN",
-  "M_UP_TO",
-  "T_SUMMONED"
- ],
  "BS60-030": [
   "A_DISCARD_ALL_HAND",
   "A_REFRESH",
