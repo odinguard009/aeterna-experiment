@@ -377,3 +377,26 @@ test('K-1734 BS60-074 Ederra: Deployed counts and destroys a 5000 BP Spirit; LV2
   assert.deepEqual(r.d5, { plus: 1, hand: 2 }, j);
   assert.deepEqual(r.imm, [true, false], j);
 });
+
+test('K-1735 BS60-086: Flash destroys a one-symbol Spirit (not a no-symbol one); paying a Life core instead destroys a two-symbol Spirit without a Burst; Cost 2 in the attack step at 2 Lives', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const sp = n => Object.keys(BS.CARDS).find(id => id.startsWith('BS') && BS.CARDS[id].type === 'Spirit' && !BS.CARDS[id].token && (BS.CARDS[id].levels || []).length && !(BS.CARDS[id].effects || []).length && (BS.CARDS[id].symbols || 0) === n);
+    const bu = Object.keys(BS.CARDS).find(id => BS.CARDS[id].burst && BS.CARDS[id].burst.when === 'LIFE_DECREASE' && !BS.CARDS[id].burst.if && BS.CARDS[id].burst.actions.map(a => a.do).join() === 'SUMMON_SELF');
+    const cast = async (ids, noBurst) => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = O.key; G.step = 5;
+      const L = ids.map(id => { const s = BS.mkInst(id); s.cores = 1; return s; }); O.spirits = L.slice(); P.life = 5; P.burst = BS.mkInst(bu);
+      if (noBurst === false) { P.reserve.n = 9; await BS.runActions({ p: P, opp: O, src: BS.mkInst('BS60-086'), ctx: {} }, { actions: [{ do: 'OWN_LIFE_TO_VOID', n: 1 }] }); return { life: P.life, burst: !!P.burst }; }
+      const m = BS.mkInst('BS60-086'); P.hand = [m]; P.reserve.n = 9;
+      await BS.castMagic(P, { inst: m, target: null, plan: null, ctx: 'flash' }); return { gone: L.map(s => !O.spirits.includes(s)), life: P.life, burst: !!P.burst }; };
+    const cost = (l, step) => { BS.testSetup(); const G = BS.G, P = G.p.player; G.step = step; P.spirits = []; P.nexus = []; P.life = l; return BS.effCost(P, BS.CARDS['BS60-086']); };
+    const s0 = sp(0), s1 = sp(1), s2 = sp(2);
+    return { s0, s1, s2, bu, one: await cast([s1]), zero: await cast([s0]), two: await cast([s2, s1]), raw: await cast([], false), cost: [cost(2, 5), cost(3, 5), cost(2, 3)], partial: BS.CARDS['BS60-086'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.ok(r.s0 && r.s1 && r.s2 && r.bu, j); assert.equal(r.partial, false, j);
+  assert.deepEqual([r.one.gone, r.one.life], [[true], 5], j);
+  assert.deepEqual([r.zero.gone, r.zero.life], [[false], 5], j);
+  assert.deepEqual([r.two.gone, r.two.life, r.two.burst], [[true, false], 4, true], j);
+  assert.deepEqual([r.raw.life, r.raw.burst], [4, false], j);
+  assert.deepEqual(r.cost, [2, 4, 4], j);
+});

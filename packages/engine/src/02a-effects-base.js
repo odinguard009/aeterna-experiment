@@ -38,7 +38,7 @@ function fxEntries(f) {
 const nexusDeathHears = p => !!G && !!G.evQ && fieldList(p).concat(p.hand, p.trash).some(f => fxEntries(f).some(({ e }) => e.trigger === 'ALLY_NEXUS_DESTROYED'));
 function fxMatch(card, m, inst) {
   if (m && m.anyOf) return m.anyOf.some(x => fxMatch(card, x, inst));      // v420 OR of match objects
-  if (!m || (!m.name && !m.notName && !m.notColor && !m.bpBoosted && !m.family && !m.familyAll && !m.keyword && !m.keywordAny && !m.notKeyword && !m.noText && !m.hasTrigger && m.costGe == null && m.costLe == null && !m.costIn && !m.type && !m.color && !m.noUlt && !m.team && m.symbolsGe == null && m.redColorsGe == null && m.colorsGe == null && !m.hasBrave && !m.noBrave && !m.hasBurst && !m.noBurst && m.bpLe == null && m.bpGe == null && m.exhausted == null && m.cantAB == null && m.hasSoul == null && m.coresGe == null && m.coresLe == null && !m.originalNexus)) return true;      // v214 originalNexus must not be treated as an empty match
+  if (!m || (!m.name && !m.notName && !m.notColor && !m.bpBoosted && !m.family && !m.familyAll && !m.keyword && !m.keywordAny && !m.notKeyword && !m.noText && !m.hasTrigger && m.costGe == null && m.costLe == null && !m.costIn && !m.type && !m.color && !m.noUlt && !m.team && m.symbolsGe == null && m.symbolsLe == null && m.redColorsGe == null && m.colorsGe == null && !m.hasBrave && !m.noBrave && !m.hasBurst && !m.noBurst && m.bpLe == null && m.bpGe == null && m.exhausted == null && m.cantAB == null && m.hasSoul == null && m.coresGe == null && m.coresLe == null && !m.originalNexus)) return true;      // v214 originalNexus must not be treated as an empty match
   if (m.notName && m.notName.some(n => card.name.toLowerCase().includes(n.toLowerCase()))) return false;
   if (m.bpBoosted && !(inst && lvIndex(inst) >= 0 && bpOf(inst) > (card.levels[lvIndex(inst)].bp || 0))) return false;
   if (m.noUlt && card.type === 'Ultimate') return false;
@@ -67,6 +67,7 @@ function fxMatch(card, m, inst) {
   if (m.colorsGe != null && !((card.colors || [card.symbol]).length >= m.colorsGe)) return false;
   if (m.redColorsGe != null && !(Object.keys(card.reduction || {}).length >= m.redColorsGe)) return false;
   if (m.symbolsGe != null && !((card.symbols || 0) >= m.symbolsGe)) return false;
+  if (m.symbolsLe != null && !((card.symbols || 0) <= m.symbolsLe)) return false;      // v595
   if (m.familyAll && !m.familyAll.every(n => (card.families || []).includes(n))) return false;
   if (m.keyword && !cardHasKeyword(card, m.keyword)) return false;
   if (m.notKeyword && cardHasKeyword(card, m.notKeyword)) return false;
@@ -459,4 +460,4 @@ async function fxPickTarget(c, cands, text) {      // v574: fxPickRaw (02w) is t
   return t && c.src && c.ctx && !c.ctx.tenmaDone ? tenmaRedirect(c, t) : t;
 }
 const SOUL_SRC = ['self', 'hand', 'trash', 'handOrTrash', 'reveal', 'trashOrUnder'];
-const hasMatch = m => !!m && (m.anyOf || m.name || m.notName || m.bpBoosted || m.family || m.costGe != null || m.costLe != null || m.costIn || m.type || m.typeAny || m.color || m.notColor || m.familyAll || m.keyword || m.keywordAny || m.notKeyword || m.noText || m.hasTrigger || m.team || m.coresGe != null || m.coresLe != null || m.originalNexus || m.symbolsGe != null || m.hasBrave || m.noBrave || m.hasBurst || m.noBurst || m.cantAB);      // v300 symbolsGe counts as a match key
+const hasMatch = m => !!m && (m.anyOf || m.name || m.notName || m.bpBoosted || m.family || m.costGe != null || m.costLe != null || m.costIn || m.type || m.typeAny || m.color || m.notColor || m.familyAll || m.keyword || m.keywordAny || m.notKeyword || m.noText || m.hasTrigger || m.team || m.coresGe != null || m.coresLe != null || m.originalNexus || m.symbolsGe != null || m.symbolsLe != null || m.hasBrave || m.noBrave || m.hasBurst || m.noBurst || m.cantAB);      // v300 symbolsGe counts as a match key

@@ -51873,15 +51873,6 @@
  "BS60-085": [
   "T_MIRAGE_LIFE"
  ],
- "BS60-086": [
-  "A_NO_BURST",
-  "A_VOID",
-  "C_LIFE",
-  "K_BURST",
-  "M_BY_DOING",
-  "M_OPTIONAL",
-  "M_REPLACEMENT"
- ],
  "BS60-087": [
   "A_SOUL_STATE",
   "C_CONTROL",

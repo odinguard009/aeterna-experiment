@@ -3,9 +3,9 @@
  "cutoff": "2022-05-28",
  "scope": {
   "total": 4652,
-  "complete": 1027,
+  "complete": 1028,
   "blocked": 0,
-  "open": 3625,
+  "open": 3624,
   "waves": 85,
   "outOfScope": 10612,
   "undatedCards": 284
@@ -16,7 +16,7 @@
    "code": "BS60",
    "date": "2022-05-28",
    "total": 118,
-   "complete": 31,
+   "complete": 32,
    "blocked": [],
    "open": [
     "BS60-001",
@@ -78,7 +78,6 @@
     "BS60-083",
     "BS60-084",
     "BS60-085",
-    "BS60-086",
     "BS60-087",
     "BS60-088",
     "BS60-089",

@@ -14,7 +14,7 @@ FX_ACTIONS.DESTROY_OPP_OWN = {
   } };
 /* v274 OWN_LIFE_TO_VOID {n}: cost "By sending a core from your Life to the Void, ..." (the Soul Core can't go to the Void, so a lone sealed Soul Core in the Life can't pay; ctx.did = false then). */
 FX_ACTIONS.OWN_LIFE_TO_VOID = {
-  chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 2 && Object.keys(a).every(k => ['do', 'if', 'n'].includes(k)),
+  chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 2 && (a.noBurst == null || a.noBurst === true) && Object.keys(a).every(k => ['do', 'if', 'n', 'noBurst'].includes(k)),      // v595 noBurst: "you can't activate Burst effects via this Life reducing"
   txt: a => `send ${a.n} core${a.n === 1 ? '' : 's'} from your Life to the Void`,
   can: (c, a) => c.p.life - (c.p.lifeSoul ? 1 : 0) >= a.n,
   run: async (c, a) => {
@@ -22,7 +22,7 @@ FX_ACTIONS.OWN_LIFE_TO_VOID = {
     coreEvN(c.p, 'life', 'void', a.n, false); c.p.life -= a.n; c.p.void += a.n; c.p.lifeRedTurn = G.turnNo;
     log(`${CARDS[c.src.id].name}: ${a.n} core${a.n === 1 ? '' : 's'} move from ${poss(c.p)} Life to the Void.`); io.view({ type: 'board' });
     if (c.p.life <= 0) { win(c.opp.key, `${poss(c.p)} Life reached 0`); return; }
-    await maybeBurst(c.p, 'LIFE_DECREASE', { selfCost: true });
+    if (!a.noBurst) await maybeBurst(c.p, 'LIFE_DECREASE', { selfCost: true });
   } };
 /* v275 HAND_TO_REMOVED {match}: cost "By putting a <X> card from your Hand face-up onto the Removed Zone, ..." (ctx.did = false when the Hand has no such card). */
 FX_ACTIONS.HAND_TO_REMOVED = {
