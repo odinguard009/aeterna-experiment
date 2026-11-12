@@ -1,0 +1,41 @@
+/* v589 split from 02a-effects-base.js (60 KB part limit): Soul State and bounce helpers (function declarations, hoisted in the joined script). */
+/* ---- Soul State / Void helpers (v0.13) ---- */
+function toSoulState(p, inst) {                       // any zone (Hand, Trash, Deck, revealed, field) -> Soul State
+  if (p.spirits.includes(inst) || p.nexus.includes(inst)) {
+    removeFrom(p.spirits, inst); removeFrom(p.nexus, inst);
+    releaseCores(p, inst);
+    for (const u of inst.under) { u.under = []; p.trash.push(u); }
+    inst.under = []; shedBrave(p, inst, p.trash);
+    if (inst.token) { tokenHome(p, inst); log(`${poss(p)} ${CARDS[inst.id].name} Token returns to the Token supply.`); return false; }
+  } else if (![p.hand, p.trash, p.standby, p.deck, p.revealed, p.soulState].some(z => removeFrom(z, inst))) return false;
+  inst.cores = 0; inst.soul = false; inst.exhausted = false; inst.heavy = false; inst.noAB = false; inst.bpMod = 0; inst.mirage = false; inst.inSoulState = true;
+  p.soulState.push(inst); soulEnterHook(p, inst);
+  log(`${poss(p)} ${CARDS[inst.id].name} enters Soul State.`);
+  return true;
+}
+async function chooseCard(c, L, title, text, optional) {
+  if (!L.length) return null;
+  if (c.p.cpu) return L.slice().sort((a, b) => CARDS[b.id].cost - CARDS[a.id].cost)[0];
+  const ids = Array.from(new Set(L.map(x => x.id))).slice(0, 8);
+  /** @type {AskButton[]} */
+  const buttons = ids.map(i => ({ label: CARDS[i].name, value: i }));
+  if (optional) buttons.push({ label: 'Skip', cls: 'cancel', value: null });
+  const id = await ask({ title, peek: true, wide: true, html: text, cards: cardIds(ids), buttons });
+  if (id == null) return optional ? null : L[0];
+  return L.find(x => x.id === id) || L[0];
+}
+function bounceCard(owner, t, to) {                   // return a field card to the Hand or the bottom of the Deck (cores go to the Reserve)
+  const wasSpirit = owner.spirits.includes(t); if (wasSpirit) t.lostLv = lvIndex(t);
+  if (wasSpirit && G && G.fxBy && G.fxBy !== owner.key && (flagActive(owner, 'REMAIN_RETURN', t) || leaveHook(owner, t, 'returned', false))) { t.exhausted = true; log(`${CARDS[t.id].name} remains on the Field, exhausted.`); return; }      // v404
+  if (!removeFrom(owner.spirits, t)) removeFrom(owner.nexus, t);
+  if (wasSpirit && G && G.fxBy && G.fxBy !== owner.key) { t.noFx = bounceLocked(owner); leaveEvent(owner, t, true, true); delete t.noFx; }   // v0.73 LEAVES: returned by an opposing effect
+  releaseCores(owner, t);
+  t.cores = 0; t.soul = false; t.exhausted = false; t.heavy = false; t.noAB = false; t.bpMod = 0; t.viaFC = false; t.viaHS = false; t.legacyN = 0; t.viaFx = false;
+  for (const u of t.under) { u.under = []; owner.trash.push(u); }
+  t.under = [];
+  if (t.token) { shedBrave(owner, t, to === 'deckBottom' || to === 'deckTop' ? owner.deck : owner.hand); tokenHome(owner, t); log(`${poss(owner)} ${CARDS[t.id].name} Token returns to the Token supply.`); return; }
+  if (to === 'deckBottom') owner.deck.push(t); else if (to === 'deckTop') owner.deck.unshift(t); else owner.hand.push(t);      // v393 deckTop
+  shedBrave(owner, t, to === 'deckBottom' || to === 'deckTop' ? owner.deck : owner.hand);
+  if (wasSpirit && to !== 'deckBottom' && to !== 'deckTop') ownReturned(owner, t);
+  log(`${poss(owner)} ${CARDS[t.id].name} returns to the ${to === 'deckBottom' ? 'bottom of the Deck' : to === 'deckTop' ? 'top of the Deck' : 'Hand'}.`);
+}

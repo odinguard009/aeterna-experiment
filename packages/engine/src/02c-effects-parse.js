@@ -62,7 +62,7 @@ function parseCond(c) {
   for (const [k, v] of Object.entries(c)) {
     if (k === 'not') { const sub = parseCond(v); if (sub.error || Object.keys(v).length === 0 || 'not' in v) return { error: 'condition "not" must hold one valid condition (no nesting): ' + (sub.error || 'empty') }; continue; }      // v0.135
     const okInt = ['symColorsGe', 'oppLifeGe', 'blocksGe', 'oppExhaustedGe', 'oppReserveGe', 'reserveGe', 'handLe', 'handGe', 'lifeLe', 'anyLifeLe', 'counterGe', 'bedsGe', 'soulGe', 'oppHandGe', 'voidGe', 'soulLe', 'putGe', 'lifeGe', 'oppRemovedGe', 'removedGe', 'oppSpiritsLe', 'oppNexusGe', 'oppTrashGe', 'selfBpGe', 'blockerBpLe', 'attackerCostLe', 'oppRefreshedLe', 'legacyGe', 'crushedSpiritGe', 'selfLvGe', 'selfReductionGe', 'underCostGe'].includes(k) && Number.isInteger(v);
-    const okStr = ((k === 'controlName' || k === 'controlLv2' || k === 'hasName' || k === 'soulOn' || k === 'selfNameHas' || k === 'nexusBraved' || k === 'pickedKeyword' || k === 'pickedFamily' || k === 'underFamily' || k === 'attackerKeyword' || k === 'blockerKeyword') && typeof v === 'string' && v.length > 0 && v.length <= 60)
+    const okStr = ((k === 'controlName' || k === 'controlLv2' || k === 'hasName' || k === 'soulOn' || k === 'selfNameHas' || k === 'nexusBraved' || k === 'pickedKeyword' || k === 'pickedFamily' || k === 'underFamily' || k === 'milledFamily' || k === 'hasNameAny' || k === 'attackerKeyword' || k === 'blockerKeyword') && typeof v === 'string' && v.length > 0 && v.length <= 60)
       || (k === 'controlName' && Array.isArray(v) && v.length > 1 && v.length <= 4 && v.every(y => typeof y === 'string' && y.length > 0 && y.length <= 60));
     const okCol = (k === 'trashAllColor' && COLORS.includes(v)) || k === 'hasSymbol' && (COLORS.includes(v) || (Array.isArray(v) && v.length >= 2 && v.length <= 3 && new Set(v).size === v.length && v.every(y => COLORS.includes(y))));      // v0.184: a list = all of those symbols
     const okStep = k === 'step' && STEPS.includes(v);
@@ -94,7 +94,8 @@ function parseActionList(list) {                    // validates every action; a
   for (const a of list) {
     const def = a && Object.prototype.hasOwnProperty.call(FX_ACTIONS, a.do) ? FX_ACTIONS[a.do] : null;
     if (!def) return { error: `unknown action "${a && a.do}" (${Object.keys(FX_ACTIONS).join(', ')})` };
-    if (!def.chk(a)) return { error: `invalid parameters for action ${a.do}` };
+    const bare = Object.assign({}, a); delete bare.may; delete bare.againPer;      // v589 generic keys are checked below, not by each action's own chk
+    if (!def.chk(bare)) return { error: `invalid parameters for action ${a.do}` };
     if (a.may != null && a.may !== true) return { error: `"may" must be true (action ${a.do})` };      // v587 "Then, you can <action>": the owner is asked (CPU: yes)
     if (a.againPer != null && !(a.againPer && perOk(a.againPer.per) && Number.isInteger(a.againPer.n) && a.againPer.n >= 1 && a.againPer.n <= 5)) return { error: `invalid againPer for action ${a.do} ({per:{type}, n:1-5})` };      // v586 "for every N <per>, this effect activates once more"
     const o = JSON.parse(JSON.stringify(a));

@@ -775,8 +775,6 @@
     "BS52-TCP01",
     "BS52-X02",
     "BS56-016",
-    "BS60-015",
-    "BS60-023",
     "BS61-010",
     "BS61-011",
     "BS61-017",
@@ -841,8 +839,6 @@
     "BS52-TCP01",
     "BS52-X02",
     "BS56-016",
-    "BS60-015",
-    "BS60-023",
     "BS61-010",
     "BS61-011",
     "BS61-017",
@@ -3020,7 +3016,6 @@
     "BS54-TCP01",
     "BS55-017",
     "BS58-TCP05",
-    "BS60-018",
     "BS60-021",
     "BS61-013",
     "BS61-015",
@@ -3101,7 +3096,6 @@
     "BS54-TCP01",
     "BS55-017",
     "BS58-TCP05",
-    "BS60-018",
     "BS60-021",
     "BS61-013",
     "BS61-015",
@@ -7325,7 +7319,6 @@
     "SD59-004",
     "SD59-TX01",
     "SD59-X01",
-    "BS60-068",
     "BS62-052",
     "BS62-060",
     "BS62-XX02",
@@ -7644,7 +7637,6 @@
     "SD59-004",
     "SD59-TX01",
     "SD59-X01",
-    "BS60-068",
     "BS62-052",
     "BS62-060",
     "BS62-XX02",
@@ -10669,8 +10661,6 @@
     "BS57-006",
     "BS57-009",
     "BS60-010",
-    "BS60-015",
-    "BS60-023",
     "BS60-044",
     "BS61-010",
     "BS61-011",
@@ -13937,7 +13927,6 @@
     "BS60-010",
     "BS60-012",
     "BS60-044",
-    "BS60-066",
     "BS60-067",
     "BS61-057",
     "BS61-060",
@@ -14039,7 +14028,6 @@
     "BS59-058",
     "BS59-RV005",
     "BS60-012",
-    "BS60-066",
     "BS60-067",
     "BS61-057",
     "BS61-060",
@@ -22764,7 +22752,6 @@
     "BS54-TCP01",
     "BS55-017",
     "BS58-TCP05",
-    "BS60-018",
     "BS60-021",
     "BS61-013",
     "BS61-015",
@@ -32749,14 +32736,14 @@
     "name": "Demon's Skull",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS60-023",
     "name": "The CorpseEmperor Dvorak",
     "type": "Spirit",
     "cost": 8,
-    "complete": false
+    "complete": true
    },
    {
     "id": "SD60-RV002",
@@ -36681,7 +36668,7 @@
     "name": "Noroilicca",
     "type": "Spirit",
     "cost": 4,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS60-021",
@@ -43416,7 +43403,7 @@
     "name": "The TidalKatanaWielder Mashvara",
     "type": "Spirit",
     "cost": 6,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS62-052",
@@ -52205,7 +52192,7 @@
     "name": "Alexandria-Golem",
     "type": "Spirit",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS60-067",

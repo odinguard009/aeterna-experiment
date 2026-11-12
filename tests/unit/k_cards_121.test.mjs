@@ -131,3 +131,86 @@ test('K-1721 condition advented ("During Advent"): true only while cards are und
   assert.deepEqual(r.plain, [false, true], j);
   assert.deepEqual(r.adv, [true, false], j);
 });
+
+test('K-1722 DESTROY ignoreImmune (BS60-068 "can\'t be prevented by opposing effects") hits an unaffected Spirit; plain DESTROY does not; may works on strict actions', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${setup}
+    const v = Object.keys(BS.CARDS).find(id => BS.CARDS[id].type === 'Spirit' && BS.CARDS[id].cost <= 8 && (BS.CARDS[id].levels || []).length && !(BS.CARDS[id].effects || []).length);
+    const run = async a => { const t = BS.mkInst(v); t.cores = 1; t.unaffTurn = G.turnNo; O.spirits = [t]; const src = BS.mkInst('BS60-068'); src.cores = 1; P.spirits = [src];
+      const c = { p: P, opp: O, src, ctx: {} }; await BS.FX_ACTIONS.DESTROY.run(c, a); return O.spirits.includes(t); };
+    return { v, plain: await run({ do: 'DESTROY', costLe: 8 }), ign: await run({ do: 'DESTROY', costLe: 8, ignoreImmune: true }),
+      badIgn: BS.FX_ACTIONS.DESTROY.chk({ do: 'DESTROY', bpLe: 5000, ignoreImmune: true }), okIgn: BS.FX_ACTIONS.DESTROY.chk({ do: 'DESTROY', costLe: 8, ignoreImmune: true }),
+      ok: ['BS60-068', 'BS60-015', 'BS60-018'].map(id => BS.CARDS[id].partial === false) };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.ok(r.v, j);
+  assert.equal(r.plain, true, j);      // still on the Field: unaffected
+  assert.equal(r.ign, false, j);       // destroyed
+  assert.equal(r.badIgn, false, j); assert.equal(r.okIgn, true, j);
+  assert.deepEqual(r.ok, [true, true, true], j);      // BS60-015 parses MIRAGE_SET_TRASH with may (strict key list)
+});
+
+test('K-1723 condition milledFamily (BS60-018): the bonus draw needs a Blood Crystal card among the discarded', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const bc = Object.keys(BS.CARDS).find(id => (BS.CARDS[id].families || []).includes('Blood Crystal') && BS.CARDS[id].type === 'Spirit');
+    const no = Object.keys(BS.CARDS).find(id => BS.CARDS[id].type === 'Spirit' && !(BS.CARDS[id].families || []).includes('Blood Crystal'));
+    const run = async top => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key;
+      const s = BS.mkInst('BS60-018'); s.cores = 1; P.spirits = [s]; P.hand = []; P.deck = [BS.mkInst(top)].concat(Array.from({ length: 5 }, () => BS.mkInst(no)));
+      await BS.fireFx(P, 'SUMMONED', s, { subject: s }); return P.hand.length; };
+    return { bc, with: await run(bc), without: await run(no) };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.ok(r.bc, j);
+  assert.equal(r.with, 2, j); assert.equal(r.without, 1, j);
+});
+
+test('K-1724 condition hasNameAny ("including being in Soul State/pre-advent"): a named card under a Spirit counts; absent it fails', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${setup}
+    const h = BS.mkInst('BS60-029'); h.cores = 1; P.spirits = [h]; P.soulState = [];
+    const f = () => BS.fxIf(P, O, { hasNameAny: 'Eclair-Vesper' }, {});
+    const field = f(); P.spirits = []; const none = f();
+    const host = BS.mkInst('BS60-068'); host.cores = 1; host.under = [BS.mkInst('BS60-029')]; P.spirits = [host]; const under = f();
+    P.spirits = []; P.soulState = [BS.mkInst('BS60-029')]; const soul = f();
+    return { field, none, under, soul, bad: BS.fxIf(P, O, { hasNameAny: 'Nobody' }, {}) };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.deepEqual([r.field, r.none, r.under, r.soul, r.bad], [true, false, true, true, false], j);
+});
+
+test('K-1725 MILL_OPP perCounterMax (BS60-066): 3 cards +1 per counter, capped at +5', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const f = Object.keys(BS.CARDS).find(id => BS.CARDS[id].type === 'Spirit' && !(BS.CARDS[id].effects || []).length);
+    const run = async n => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key;
+      const s = BS.mkInst('BS60-066'); s.cores = 1; P.spirits = [s]; P.count = n; O.deck = Array.from({ length: 20 }, () => BS.mkInst(f)); O.trash = [];
+      await BS.FX_ACTIONS.MILL_OPP.run({ p: P, opp: O, src: s, ctx: {} }, { do: 'MILL_OPP', n: 3, perCounterMax: 5 }); return O.trash.length; };
+    const chk = BS.FX_ACTIONS.MILL_OPP.chk;
+    return { zero: await run(0), two: await run(2), nine: await run(9), bad: [chk({ do: 'MILL_OPP', perOppHand: true, perCounterMax: 5 }), chk({ do: 'MILL_OPP', n: 3, perCounterMax: 0 })], ok: BS.CARDS['BS60-066'].partial === false };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.ok(r.ok, j);
+  assert.deepEqual([r.zero, r.two, r.nine], [3, 5, 8], j);
+  assert.deepEqual(r.bad, [false, false], j);
+});
+
+test('K-1726 BS60-062 When Attacks: below 5 counters a Nexus returns to the Hand; at 5 it is deployed free instead; BS60-023 destroys two', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const nx = Object.keys(BS.CARDS).find(id => id.startsWith('BS') && BS.CARDS[id].type === 'Nexus' && BS.CARDS[id].cost <= 4);
+    const sp = Object.keys(BS.CARDS).find(id => BS.CARDS[id].type === 'Spirit' && (BS.CARDS[id].levels || []).length && !(BS.CARDS[id].effects || []).length);
+    const run = async n => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key;
+      const s = BS.mkInst('BS60-062'); s.cores = 3; P.spirits = [s]; P.nexus = []; P.hand = []; P.count = n; P.trash = [BS.mkInst(nx)];
+      await BS.fireFx(P, 'ATTACKS', s, {}); return { hand: P.hand.length, nexus: P.nexus.length, trash: P.trash.length }; };
+    const two = async () => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key;
+      const s = BS.mkInst('BS60-023'); s.cores = 3; P.spirits = [s]; O.spirits = [1, 2, 3].map(() => { const t = BS.mkInst(sp); t.cores = 1; return t; }); O.spirits[2].cores = 6;
+      await BS.fireFx(P, 'ATTACKS', s, {}); return O.spirits.length; };
+    return { nx, four: await run(4), five: await run(5), left: await two() };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.ok(r.nx, j);
+  assert.deepEqual([r.four.hand, r.four.nexus], [1, 0], j);
+  assert.deepEqual([r.five.hand, r.five.nexus], [0, 1], j);
+  assert.equal(r.left, 1, j);      // two with 5 cores or less destroyed, the 6-core one stays
+});
