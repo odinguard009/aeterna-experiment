@@ -51463,20 +51463,6 @@
   "C_OPP_TURN",
   "T_SUMMONED"
  ],
- "BS60-046": [
-  "A_COUNTER",
-  "A_REFRESH",
-  "A_SOUL_STATE",
-  "A_SUMMON_FREE",
-  "C_CONTROL",
-  "C_LEVEL",
-  "K_ADVENT",
-  "K_BURST",
-  "M_OPTIONAL",
-  "M_THEN",
-  "T_ATTACKS",
-  "T_SUMMONED"
- ],
  "BS60-051": [
   "A_SELF_TO_HAND",
   "C_LEVEL",

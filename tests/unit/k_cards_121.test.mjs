@@ -1137,3 +1137,22 @@ test('K-1776 BS60-034: Burst reveals three, summons the Jade Thunder Spirits fre
   assert.equal(r.partial, false, j);
   assert.deepEqual([r.sum, r.trash, r.deck], [true, 2, 1], j);
 });
+
+test('K-1777 BS60-046: Burst returns two opposing Spirits to the deckbottom, counter +3 with a PartnerMachine Stark, then summons itself (or sets a Burst from the Hand); LV2 refreshes once per turn on attack', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const ids = Object.keys(BS.CARDS), sp = ids.find(id => { const k = BS.CARDS[id]; return k.type === 'Spirit' && !(k.effects || []).length && !k.token; });
+    ${setup} const x = BS.mkInst('BS60-046'); P.burst = x; P.spirits = []; P.count = 0; P.soulState = [BS.mkInst('BS60-CX04')];
+    const a = BS.mkInst(sp), b = BS.mkInst(sp); a.cores = b.cores = 1; O.spirits = [a, b]; O.deck = [BS.mkInst(sp)];
+    await BS.maybeBurst(P, 'OPP_SUMMON_FX', { summoned: a }); await BS.flushBursts();
+    const burst = [O.spirits.length, O.deck.slice(-2).includes(a) && O.deck.slice(-2).includes(b), P.count, P.spirits.includes(x)];
+    const h = BS.mkInst('BS60-034'); P.hand = [h]; P.burst = null; await BS.runActions({ p: P, opp: O, src: x, ctx: {} }, { actions: [{ do: 'SET_BURST_HAND' }] }); const set = P.burst === h && !P.hand.includes(h);
+    x.cores = 3; x.exhausted = true; O.spirits = []; await BS.fireFx(P, 'ATTACKS', x, {}); await BS.flushBursts(); const r1 = x.exhausted; x.exhausted = true; await BS.fireFx(P, 'ATTACKS', x, {}); await BS.flushBursts();
+    return { burst, set, r1, r2: x.exhausted, partial: BS.CARDS['BS60-046'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.equal(r.partial, false, j);
+  assert.deepEqual(r.burst, [0, true, 3, true], j);
+  assert.equal(r.set, true, j);
+  assert.deepEqual([r.r1, r.r2], [false, true], j);
+});

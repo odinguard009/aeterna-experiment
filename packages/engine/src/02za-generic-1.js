@@ -87,3 +87,12 @@ function heavyLocked(f) {
   try { return fieldList(foe).concat(mir ? [mir] : []).some(src => fxEntries(src).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'OPP_HEAVY_LOCK' && (e.zone === 'mirage') === (src === mir) && (!e.lv || e.lv.includes(lvNo(src))) && fxIf(foe, own, e.if, { selfInst: src }))); }
   finally { heavyBusy = false; }
 }
+/* v629 SET_BURST_HAND: "set a Burst card from your Hand" (BS60-046, as the second choice of its Burst; the Burst Area is empty while a Burst resolves) */
+FX_ACTIONS.SET_BURST_HAND = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'set a Burst card from your Hand',
+  cands: c => c.p.burst ? [] : c.p.hand.filter(h => h !== c.src && CARDS[h.id].burst),
+  can: c => FX_ACTIONS.SET_BURST_HAND.cands(c).length > 0,
+  run: async c => {
+    const L = FX_ACTIONS.SET_BURST_HAND.cands(c); c.ctx.did = false; if (!L.length) return;
+    const h = c.p.cpu ? L.slice().sort((x, y) => CARDS[x.id].cost - CARDS[y.id].cost)[0] : await chooseCard(c, L, `✨ ${CARDS[c.src.id].name}`, 'Set a card with Burst effect from your Hand.', true);
+    if (!h) return; c.ctx.did = true; setBurst(c.p, h, false); io.view({ type: 'board' }); await fireBurstSet(c.p);
+  } };

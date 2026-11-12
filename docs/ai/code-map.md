@@ -104,7 +104,7 @@ burstSetSafe, pickFightingBlocker, coreSafeEvery, removedLocked, burstOnDiscard,
 ## packages/engine/src/02z-effects-khaos2.js (336 lines, ~9.7k tokens)
 coreFloorMark, lifeBedSave, coreMoveLocked, lifeSym2Cap, nexusGuarded, magicDiscount, ccost, magicRest, _csEff, _chgView, changeView, effCostM, _chgCands, changeRep, allyLeaves, bedsGeOk, _sendTokenBed, flashCostLocked, exhUnprev
 
-## packages/engine/src/02za-generic-1.js (89 lines, ~2.6k tokens)
+## packages/engine/src/02za-generic-1.js (98 lines, ~2.8k tokens)
 advHandCands, canPlaceN, CHARGE_KINDS, chargeSum, chargeAction, heavyBusy, heavyLocked
 
 ## packages/engine/src/03-imported-cards.js (276 lines, ~8.9k tokens) — IMPORTED CARD DATA
