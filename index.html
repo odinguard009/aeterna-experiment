@@ -2906,6 +2906,10 @@ html.layout-mobile #view-playmat .st-marks{right:auto;left:-5px;align-items:flex
 .mk .tile .alt-badge.on{background:var(--acc,#7c5cff);color:#fff}
 .ls-card.ls-braved{box-shadow:0 0 0 2px #e8b931,0 0 10px #e8b93188}
 .ls-card.ls-soulstate{filter:grayscale(.6) brightness(.8);box-shadow:0 0 0 2px #a970ff,0 0 10px #a970ff88}
+#view-playmat .field-row .fgap::before{content:'';height:92%;aspect-ratio:63/88;border:1px dashed var(--ae-line2,#ffffff40);border-radius:6px;opacity:.45}
+html.layout-pc #view-playmat .nx-tag{left:auto;right:12px}
+html:not(.layout-pc) #view-playmat .field-row.fixed-slots>.fslot:first-child{margin-left:0}
+html:not(.layout-pc) #view-playmat .field-row.fixed-slots>.fslot:last-child{margin-right:0}
 </style>
 </head>
 <body>
@@ -14234,9 +14238,10 @@ function fieldCardHTML(key, kind, f) {
     ${selB}<div class="cost">${card.cost}</div><div class="type-badge">${f.under.length ? 'ADV' : card.contract ? 'CON' : card.token ? 'TOK' : card.type.substring(0, 3).toUpperCase()}${rebMark(card)}</div>
     <div class="name">${nameHTML(card.name)}</div>${coreTagHTML(f.cores, f.soul)}${stack}<div class="bp">${bp}</div>${isSpiritForm(card) ? `<span class="lv-dia" aria-hidden="true" title="Level ${lvNo(f)}"><b>${lvNo(f)}</b></span>` : ''}${magBtnHTML(f.id, f.uid)}${symBadgeHTML(f.id, own ? (isSpiritForm(card) ? attackSymbols(f) : symCount(card) + extraSymbolsOf(own, f).length) : null)}</div>${mk}</div>`;
 }
-function rowHTML(title, scroll, key, items, emptyText, cls, pad, tag, cells) {       // items: [{kind, f}]; tag (v0.155.0): the hand-count tag beside a Nexus
+function rowHTML(title, scroll, key, items, emptyText, cls, pad, tag, cells) {       // items: [{kind, f}] or null = a kept empty slot (fieldSlots); tag (v0.155.0): the hand-count tag beside a Nexus
+  const any = items.some(o => o);
   return `<div class="field-row-wrapper ${cls || ''}"><div class="row-header-badge"><span>${title}</span></div>${tag || ''}
-    <div class="field-row" data-scroll="${scroll}">${cells && !items.length ? '<div class="slot-ph" aria-hidden="true">Empty</div>' : items.length ? items.map(o => fieldCardHTML(key, o.kind, o.f)).join('') + (pad || '') : (pad || `<span class="empty-note">${emptyText}</span>`)}</div></div>`;   // v0.157.0: PC rows show their locked cells (5 Spirits, 1 Nexus) as dashed "Empty" slots, like the mockup
+    <div class="field-row fixed-slots" data-scroll="${scroll}">${cells && !items.length ? '<div class="slot-ph" aria-hidden="true">Empty</div>' : items.length && (any || cells) ? items.map(o => o ? fieldCardHTML(key, o.kind, o.f) : '<div class="fslot fgap" aria-hidden="true"></div>').join('') + (pad || '') : (pad || `<span class="empty-note">${emptyText}</span>`)}</div></div>`;   // v0.157.0: PC rows show their locked cells (5 Spirits, 1 Nexus) as dashed "Empty" slots, like the mockup
 }
 /* Burst / Mirage Area (top-left corner of each field): sleeve = Burst set face down, card face = Mirage set face up */
 function burstAreaHTML(p) {
@@ -14254,17 +14259,36 @@ function soulAreaHTML(p) {
   return `<div class="soul-area${zoneGlow(p.key, 'soul') ? actCls() : ''}" data-a="zone" data-v="${p.key}:soulstate" title="Soul State Area (no card limit)"><div class="ba-title">SOUL STATE</div>${card}${lab}</div>`;
 }
 const PILL_FULL = {LIFE:'Life',RES:'Reserve',HD:'Hand',DECK:'Deck',TR:'Trash',CNT:'Count',VD:'Void',BAN:'Banished'};   // v0.152.0: the phone stat cells read as full words (CSS shows data-f; the text itself keeps the short label)
+/* Fixed field slots (owner 2026-11-12: "cards change position although no effect moves them"): a card keeps its slot while it stays
+   on the Field; a card that leaves leaves an empty slot that the next new card fills; an Advent takes the slot of the card it went onto.
+   PC rows always hold at least `min` slots, so the centred row never shifts; trailing empty slots beyond `min` are dropped (phone: kept).
+   Kept per match (G) and row; the engine arrays are not touched. Revert: git revert <commit "battle field: fixed card slots">. */
+let SLOT_G = null, SLOT_MAP = {};
+function fieldSlots(key, list, min) {
+  if (SLOT_G !== G) { SLOT_G = G; SLOT_MAP = {}; }
+  const s = SLOT_MAP[key] || (SLOT_MAP[key] = []), live = new Set(list.map(f => f.uid));
+  for (let i = 0; i < s.length; i++) if (s[i] != null && !live.has(s[i])) s[i] = null;
+  for (const f of list) {
+    if (s.includes(f.uid)) continue;
+    const old = (f.under || []).map(u => s.indexOf(u.uid)).find(i => i >= 0), j = old != null ? old : s.indexOf(null);
+    if (j >= 0) s[j] = f.uid; else s.push(f.uid);
+  }
+  if (isPC()) while (s.length > min && s[s.length - 1] == null) s.pop();     // the phone keeps its holes (one row: a trimmed Spirit hole would pull the Nexus left)
+  const by = new Map(list.map(f => [f.uid, f]));
+  return Array.from({ length: Math.max(min, s.length) }, (_, i) => (s[i] != null && by.get(s[i])) || null);
+}
 function fieldAreaHTML(p, isPlayer) {
   const k = p.key, pill = (label, val, z, pre) => `<div class="stat-pill${z === 'life' || z === 'reserve' ? ' hl' : ''}" data-a="zone" data-v="${k}:${z}"><span class="pl" data-f="${PILL_FULL[label] || label}">${label}:</span> ${pre || ''}<b>${val}</b></div>`;
-  const sp = p.spirits.map(f => ({ kind: 'spirit', f })), nx = p.nexus.map(f => ({ kind: 'nexus', f }));
+  const pc = isPC(), slot = kind => f => f && { kind, f };
+  const sp = fieldSlots(k + ':sp', p.spirits, pc ? 6 : 2).map(slot('spirit')), nx = fieldSlots(k + ':nx', p.nexus, pc ? 4 : 0).map(slot('nexus'));
   let rows;
-  if (isPC()) {                                  // PC: two rows, Spirits and Nexus
+  if (pc) {                                      // PC: two rows, Spirits and Nexus
     const handTag = isPlayer ? `<span class="nx-tag you" data-a="zone" data-v="${k}:hand">Your Hand ${p.hand.length}</span>` : `<div class="opp-hand-pill nx-tag cpu" data-a="zone" data-v="${k}:hand" title="Cards in the CPU's Hand">CPU Hand <b>${p.hand.length}</b></div>`;   // v0.155.0: the mockup's "CPU Hand 4" / "Your Hand n" tag sits beside the Nexus
     const nexusRow = rowHTML('NEXUS', k + '-nexus', k, nx, 'No Nexus', 'nexus-row', '', handTag, 1);      // v0.63.0: the side colour of the label says whose row it is
     const spiritRow = rowHTML('SPIRITS', k + '-spirits', k, sp, 'No Spirits', '', '', '', 5);
     rows = isPlayer ? spiritRow + nexusRow : nexusRow + spiritRow;
-  } else {                                       // phone: one swipeable row (Spirits, then Nexus)
-    const all = sp.concat(nx), ph = all.length ? '' : '<span class="ph-slot" aria-hidden="true">Empty</span>';   // v0.149.0: cards start in the middle (auto margins), one dashed slot only when the field is empty
+  } else {                                       // phone: one swipeable row (Spirits, then Nexus; at least 2 Spirit slots once a card is out, so the first two Spirits never push a Nexus)
+    const all = sp.concat(nx), ph = all.some(o => o) ? '' : '<span class="ph-slot" aria-hidden="true">Empty</span>';   // v0.149.0: cards start in the middle (auto margins), one dashed slot only when the field is empty
     rows = rowHTML(isPlayer ? 'YOUR FIELD ↔' : 'CPU FIELD ↔', k + '-field', k, all, '', '', ph);
   }
   /* v0.63.0 (U1): the CPU grid is the point mirror of yours (your Life top-left, the CPU's Life bottom-right) */

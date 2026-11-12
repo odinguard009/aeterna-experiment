@@ -808,3 +808,8 @@ html.layout-mobile #view-playmat .st-marks{right:auto;left:-5px;align-items:flex
 /* owner 2026-11-12 Learn card types: a Brave combined on a Spirit (a gold rim) and a Contract card in Soul State (dimmed, violet rim) */
 .ls-card.ls-braved{box-shadow:0 0 0 2px #e8b931,0 0 10px #e8b93188}
 .ls-card.ls-soulstate{filter:grayscale(.6) brightness(.8);box-shadow:0 0 0 2px #a970ff,0 0 10px #a970ff88}
+/* Fixed field slots (2026-11-12): an empty kept slot (13-render.js fieldSlots) shows a faint dashed card outline; the PC hand tag sits at the right edge of the Nexus row so it never covers a slot; the phone row starts at the left so a new card never moves the others. Revert with the "battle field: fixed card slots" commit. */
+#view-playmat .field-row .fgap::before{content:'';height:92%;aspect-ratio:63/88;border:1px dashed var(--ae-line2,#ffffff40);border-radius:6px;opacity:.45}
+html.layout-pc #view-playmat .nx-tag{left:auto;right:12px}
+html:not(.layout-pc) #view-playmat .field-row.fixed-slots>.fslot:first-child{margin-left:0}
+html:not(.layout-pc) #view-playmat .field-row.fixed-slots>.fslot:last-child{margin-right:0}
