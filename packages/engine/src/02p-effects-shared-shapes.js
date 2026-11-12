@@ -166,7 +166,7 @@ Object.assign(FX_ACTIONS, {
     can: (c, a) => FX_ACTIONS.GRANT_FLAG.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.GRANT_FLAG.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
-      if (a.all) { for (const s of L) { s.grantFlag = a.flag; s.grantFlagTurn = G.turnNo; } log(`${CARDS[c.src.id].name}: ${L.length} of ${poss(c.p)} Spirits gain "${a.flag}" for this turn.`); return; }
+      if (a.all) { turnAll(c, c.p.key, { sets: { grantFlag: a.flag, grantFlagTurn: 'turn' } }, { match: a.match }); for (const s of L) { s.grantFlag = a.flag; s.grantFlagTurn = G.turnNo; } log(`${CARDS[c.src.id].name}: ${L.length} of ${poss(c.p)} Spirits gain "${a.flag}" for this turn.`); return; }
       const t = await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap one of your Spirits to give "${a.flag}" for this turn (glowing).`);
       if (!t) { c.ctx.did = false; return; }
       t.grantFlag = a.flag; t.grantFlagTurn = G.turnNo;
@@ -562,24 +562,6 @@ FX_ACTIONS.MAGIC_SHIELD = {
     if (!t) { c.ctx.did = false; return; }
     t.noMagicB = G.battleNo; log(`${CARDS[c.src.id].name}: ${poss(c.p)} ${CARDS[t.id].name} can't be targeted by opposing Magic this battle.`);
   } };
-/* v0.205 SACRIFICE_RUMBLE: "Target one of your attacking Spirits with Rumble. Destroy it. Discard a number of cards from the opposing decktop equal to the number specified by its Rumble." */
-const rumbleNOf = (p, s) => { for (const { e } of fxEntries(s)) { const r = (e.actions || []).find(x => x.do === 'RUMBLE'); if (r) return r.n + rumblePlusOf(p); } return 0; };
-FX_ACTIONS.SACRIFICE_RUMBLE = {
-  chk: () => true,
-  txt: () => 'destroy one of your attacking Spirits with Rumble, then discard cards from the opposing decktop equal to its Rumble number',
-  cands: c => c.p.spirits.filter(s => G && G.attacker === s && rumbleNOf(c.p, s) > 0),
-  can: c => FX_ACTIONS.SACRIFICE_RUMBLE.cands(c).length > 0,
-  run: async c => {
-    const L = FX_ACTIONS.SACRIFICE_RUMBLE.cands(c); if (!L.length) { c.ctx.did = false; return; }
-    const t = L.length === 1 ? L[0] : c.p.cpu ? L[0] : await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap your attacking Spirit with Rumble (glowing).`);
-    if (!t || !c.p.spirits.includes(t)) { c.ctx.did = false; return; }
-    const n = rumbleNOf(c.p, t);
-    log(`${CARDS[c.src.id].name}: ${poss(c.p)} ${CARDS[t.id].name} is destroyed.`);
-    removeSpirit(c.p, t, 'destroyed', false); checkDepletion(c.p);
-    if (!deckDiscardLocked()) { const top = c.opp.deck.splice(0, Math.min(n, c.opp.deck.length)); for (const x of top) c.opp.trash.push(x); log(`${CARDS[c.src.id].name}: ${top.length} card${top.length === 1 ? '' : 's'} from the opposing Deck go to the Trash.`); }
-    io.view({ type: 'board' });
-  } };
-
 /* v0.205 SYMBOL_LOSE_OPP: "Target an opposing Spirit. During this step/turn, it loses one of its symbols." Mark symLoseTurn = the turn number, read by attackSymbols (one fewer symbol; the symbol chosen does not matter for the count). */
 FX_ACTIONS.SYMBOL_LOSE_OPP = {
   chk: () => true,

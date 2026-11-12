@@ -246,7 +246,7 @@
       "rule": "A \"during this turn, all (opposing) Spirits can't block / can't attack or block\" effect also binds a Spirit that comes to the Field later that turn (cost limit kept), not the next turn",
       "source": "Manual FAQ \"About Targeting\" Q4 (p. 67)",
       "status": "enforced",
-      "note": "turnAll marks stamped in canBlockState / cantAttack; UNBLOCKABLE_PICK all marks the attacker when it is checked",
+      "note": "turnAll marks stamped in canBlockState / cantAttack / attackSymbols / flagActive / lvIndex; covers can't block, can't attack or block, unblockable, an extra symbol, a granted keyword, highest LV (own) and LV1 (opposing); RA-23 tests symbol, keyword and LV",
       "test": "rules_audit_core.test.mjs:RA-20"
     },
     {

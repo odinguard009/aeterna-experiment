@@ -82,7 +82,7 @@ function lvIndex(i) {
   if (i.lv2Battle && G && G.attacker && i.lv2Battle === G.battleNo && L.length > 1 && k < 1) k = 1;      // v0.196 TREAT_LV2 battle:true (Level Up)
   if (i.lv1Battle && G && G.battleNo != null && i.lv1Battle === G.battleNo && k > 0) k = 0;      // v205 TREAT_LV1 battle
   if (i.lv2Turn && L.length > 1 && k < 1) k = 1;      // v0.196 TREAT_LV2 action
-  if ((i.lvHighTurn || treatHighest(i)) && L.length > 1) k = L.length - 1;      // v184 TREAT_LV2 highest
+  if ((turnAllStamp(i), i.lvHighTurn || treatHighest(i)) && L.length > 1) k = L.length - 1;      // v184 TREAT_LV2 highest
   if ((i.lvPlusTurn || lvPlusStatic(i)) && L.length > 1) k = Math.min(L.length - 1, Math.max(k, 0) + 1);      // v327 LV_UP_TURN
   if (i.lv1Turn && k > 0) k = 0;      // v326 TREAT_LV1 turn:true: "During this turn, treat an opposing Spirit as being Level 1"
   if (card.trueRelease && i.soul && L.length > 1 && k < 1) k = 1;   // v0.66 True Release (Standard CR 12-2-1-1): the Soul Core alone fulfils LV2 (a rule, not an effect)
@@ -160,7 +160,7 @@ function sendToken(p, id) {
 }
 function tokenHome(p, t) { t.cores = 0; t.soul = false; t.exhausted = false; t.heavy = false; t.noAB = false; t.bpMod = 0; t.symBattle = 0; p.tokens = p.tokens || {}; p.tokens[t.id] = (p.tokens[t.id] || 0) + 1; }
 /* symbols an attacker takes from the Life: its own, a combined Brave's (manual p. 34) and "+N symbol during this battle" effects */
-const symTurnCols = i => i.symTurn && G && i.symTurn.turn === G.turnNo ? i.symTurn.cols : [];   // v0.44 "during this turn, an extra Red symbol"
+const symTurnCols = i => (turnAllStamp(i), i.symTurn) && G && i.symTurn.turn === G.turnNo ? i.symTurn.cols : [];   // v0.44 "during this turn, an extra Red symbol"
 const symZeroAllOn = (q, i) => q.symZeroAll === G.turnNo && !fxImmune(q, i, q.symZeroBy);    // v0.58: an unaffected later arrival keeps its symbols
 const symSetOn = i => !!i.symSet && i.symSet.turn === G.turnNo && (!i.symSet.battle || i.symSet.battle === G.battleNo);   // v160 SYMBOLS_SET
 const attackSymbols = i => { if (symAllColorsOn(i)) return 6;

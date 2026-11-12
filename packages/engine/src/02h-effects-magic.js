@@ -20,6 +20,7 @@ Object.assign(FX_ACTIONS, {
     can: (c, a) => FX_ACTIONS.SYMBOL_PLUS_TURN.cands(c, a).length > 0,      // v201 also usable outside a battle (When Summoned targets a Spirit)
     run: async (c, a) => {
       const L = FX_ACTIONS.SYMBOL_PLUS_TURN.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
+      if (a.all) turnAll(c, c.p.key, { sym: a.color }, { match: a.match });      // later arrivals too (FAQ Targeting Q4)
       if (a.all) { for (const s of L) { if (!s.symTurn || s.symTurn.turn !== G.turnNo) s.symTurn = { turn: G.turnNo, cols: [] }; s.symTurn.cols.push(a.color); } log(`${_pn(c)}: ${L.length} Spirit(s) get an extra ${cap(a.color)} symbol this turn.`); io.view({ type: 'board' }); return; }      // v365 all:true
       const k = a.perMilled ? ((c.ctx && c.ctx.milled) || []).filter(x => fxMatch(CARDS[x.id], a.perMilled)).length : 1; if (!k) { c.ctx.did = false; return; }
       const t = a.self ? L[0] : c.p.cpu ? (L.find(s => s === G.attacker) || L.slice().sort((x, y) => (x.exhausted - y.exhausted) || bpOf(y) - bpOf(x))[0]) : await chooseCard(c, L, `✨ ${_pn(c)}`, `Choose your Spirit that gets an extra ${cap(a.color)} symbol this turn.`, false);

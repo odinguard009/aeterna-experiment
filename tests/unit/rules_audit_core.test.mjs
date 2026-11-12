@@ -309,3 +309,22 @@ test('RA-22 a Burst set by an effect cannot be activated while that same effect 
   })()`);
   assert.deepEqual(r, [true, true, false, true]);
 });
+
+test('RA-23 "during this turn, all your Spirits get a symbol / a keyword / their highest LV" and "all opposing Spirits are LV1" reach a Spirit arriving later this turn; not next turn (FAQ Targeting Q4, p. 67)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${main}
+    const mk = (id, n) => { const s = BS.mkInst(id); s.cores = n; return s; }, A = BS.FX_ACTIONS, id = Object.keys(BS.CARDS).find(k => BS.CARDS[k].type === 'Spirit' && BS.CARDS[k].levels && BS.CARDS[k].levels.length >= 3);
+    P.spirits = [mk(id, 1)]; O.spirits = [mk(id, 9)]; G.turnAll = [];
+    const c = { p: P, opp: O, src: BS.mkInst('BS42-058'), ctx: {} };
+    const s0 = BS.attackSymbols(mk(id, 1));
+    await A.SYMBOL_PLUS_TURN.run(c, { color: 'red', all: true, match: { costLe: 30 } });
+    await A.GRANT_FLAG.run(c, { flag: 'NO_RETURN', all: true });
+    await A.TREAT_LV2.run(c, { all: true, highest: true });
+    await A.TREAT_LV1.run(c, { all: true, turn: true });
+    const y = mk(id, 1), z = mk(id, 9); P.spirits.push(y); O.spirits.push(z);
+    const now = [BS.attackSymbols(y) - s0, BS.flagActive(P, 'NO_RETURN', y), BS.lvIndex(y), BS.lvIndex(z)];
+    G.turnNo++; const y2 = mk(id, 1), z2 = mk(id, 9); P.spirits.push(y2); O.spirits.push(z2);
+    return [BS.CARDS[id].levels.length - 1, now, [BS.attackSymbols(y2) - s0, BS.flagActive(P, 'NO_RETURN', y2), BS.lvIndex(y2), BS.lvIndex(z2) > 0]];
+  })()`);
+  assert.deepEqual(r, [r[0], [1, true, r[0], 0], [0, false, 0, true]]);
+});

@@ -260,7 +260,7 @@ FX_ACTIONS.UNBLOCKABLE_PICK = { chk: a => invokeMatchOK(a.match) && (a.bpLe == n
   txt: a => a.all ? `all your ${a.match && a.match.name ? '"' + a.match.name.join('"/"') + '"-named ' : a.match && a.match.family ? '"' + a.match.family.join('"/"') + '" family ' : ''}Spirits${a.other ? ' (besides this Spirit)' : ''} can't be blocked during this turn` : `one of your ${a.match && a.match.family ? '"' + a.match.family.join('"/"') + '" ' : ''}Spirits can't be blocked during this turn`,
   can: (c, a) => ownTargetCands(c, a).length > 0,
   run: async (c, a) => {
-    const L = ownTargetCands(c, a); if (a.all) turnAll(c, c.p.key, { set: 'noBlockTurn', v: 'turn' }, { match: a.match }); if (!L.length) { c.ctx.did = false; return; }
+    const L = ownTargetCands(c, a); if (a.all) turnAll(c, c.p.key, { sets: { noBlockTurn: 'turn' } }, { match: a.match }); if (!L.length) { c.ctx.did = false; return; }
     if (a.all) { for (const t of L) t.noBlockTurn = G.turnNo; log(`${CARDS[c.src.id].name}: ${L.map(t => CARDS[t.id].name).join(', ')} can't be blocked during this turn.`); return; }      // v534 all:true
     const t = c.p.cpu ? L.reduce((m, s) => bpOf(s) > bpOf(m) ? s : m) : await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap one of your Spirits that can't be blocked this turn (glowing).`);
     if (!t) { c.ctx.did = false; return; }

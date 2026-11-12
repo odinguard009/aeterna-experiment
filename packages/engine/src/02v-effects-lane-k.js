@@ -317,7 +317,7 @@ FX_ACTIONS.TREAT_HIGHEST_ALL = {
   txt: () => 'during this turn, treat every Spirit you control as being on its highest level',
   can: c => c.p.spirits.some(s => CARDS[s.id].levels.length > 1 && !s.lvHighTurn),
   run: async c => {
-    const L = c.p.spirits.filter(s => CARDS[s.id].levels.length > 1 && !s.lvHighTurn); c.ctx.did = L.length > 0;
+    const L = c.p.spirits.filter(s => CARDS[s.id].levels.length > 1 && !s.lvHighTurn); c.ctx.did = L.length > 0; turnAll(c, c.p.key, { sets: { lvHighTurn: true } });
     for (const s of L) s.lvHighTurn = true;
     if (L.length) { log(`${poss(c.p)} Spirits are treated as being on their highest levels this turn.`); io.view({ type: 'board' }); }
   } };

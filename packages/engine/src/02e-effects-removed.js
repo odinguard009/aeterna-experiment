@@ -170,7 +170,7 @@ Object.assign(FX_ACTIONS, {
 /* "During this turn, <do X> to all (your / opposing) Spirits" also reaches Spirits that come onto that side's Field later in the turn
    (Eternal manual p. 67, FAQ "About Targeting Effects" Q4; p. 68, FAQ "About 'BP+' and 'BP-' effects" Q3); a "Then, if 0 BP, destroy" part
    does not (p. 68). turnAll(c, side, spec, pred, imm) records it with every Spirit already there as seen. spec: {bp: n} adds to bpMod,
-   {set: field, v} sets field (v 'turn' = this turn's number), {noAB: true} = can't attack or block this turn. pred: {match, costLe, costIn}.
+   {sets: {field: v}} sets fields (v 'turn' = this turn's number), {sym: color} adds a symbol this turn, {noAB: true} = can't attack or block this turn. pred: {match, costLe, costIn}.
    imm: an opposing protected Spirit is skipped. turnAllStamp gives a later Spirit the record once (read by fieldList and bpMods); the uid
    is marked before the check, so a check that reads BP or the Field cannot recurse. Records end with the turn (07-turn). */
 function turnAll(c, side, spec, pred, imm) {
@@ -184,7 +184,7 @@ function turnAllStamp(i) {
     e.seen[i.uid] = 1; const k = CARDS[i.id], q = e.pred;
     if ((q.match && !fxMatch(k, q.match, i)) || (q.costLe != null && k.cost > q.costLe) || (q.costIn && !q.costIn.includes(k.cost)) || (e.imm && fxImmune(G.p[e.side], i, { p: G.p[e.by], src: e.src }))) continue;
     const sp = e.spec;
-    if (sp.bp) i.bpMod = (i.bpMod || 0) + sp.bp; else if (sp.noAB) { i.noAB = true; i.noABTurn = G.turnNo; } else if (sp.set) i[sp.set] = sp.v === 'turn' ? G.turnNo : sp.v;
+    if (sp.bp) i.bpMod = (i.bpMod || 0) + sp.bp; else if (sp.noAB) { i.noAB = true; i.noABTurn = G.turnNo; } else if (sp.sym) { if (!i.symTurn || i.symTurn.turn !== G.turnNo) i.symTurn = { turn: G.turnNo, cols: [] }; i.symTurn.cols.push(sp.sym); } else for (const f in sp.sets) i[f] = sp.sets[f] === 'turn' ? G.turnNo : sp.sets[f];
     log(`${k.name} arrives under ${CARDS[e.src.id].name}'s effect on all Spirits this turn${sp.bp ? ` (${sp.bp > 0 ? '+' : ''}${sp.bp} BP)` : ''}.`);
   }
   return 0;
@@ -196,5 +196,23 @@ FX_ACTIONS.CANT_BLOCK_OPP_ALL = {
   txt: a => `during this turn, every opposing Spirit with cost ${a.costLe} or less can't block`,
   cands: (c, a) => c.opp.spirits.filter(s => CARDS[s.id].cost <= a.costLe && !fxImmune(c.opp, s, c)),
   can: (c, a) => FX_ACTIONS.CANT_BLOCK_OPP_ALL.cands(c, a).length > 0,
-  run: async (c, a) => { const L = FX_ACTIONS.CANT_BLOCK_OPP_ALL.cands(c, a); c.ctx.did = L.length > 0; for (const t of L) t.noBlockT = G.turnNo; turnAll(c, c.opp.key, { set: 'noBlockT', v: 'turn' }, { costLe: a.costLe }, true);
+  run: async (c, a) => { const L = FX_ACTIONS.CANT_BLOCK_OPP_ALL.cands(c, a); c.ctx.did = L.length > 0; for (const t of L) t.noBlockT = G.turnNo; turnAll(c, c.opp.key, { sets: { noBlockT: 'turn' } }, { costLe: a.costLe }, true);
     if (L.length) log(`${CARDS[c.src.id].name}: ${L.length} opposing Spirit${L.length === 1 ? '' : 's'} can't block during this turn.`); } };
+/* v0.205 SACRIFICE_RUMBLE: "Target one of your attacking Spirits with Rumble. Destroy it. Discard a number of cards from the opposing decktop equal to the number specified by its Rumble." */
+const rumbleNOf = (p, s) => { for (const { e } of fxEntries(s)) { const r = (e.actions || []).find(x => x.do === 'RUMBLE'); if (r) return r.n + rumblePlusOf(p); } return 0; };
+FX_ACTIONS.SACRIFICE_RUMBLE = {
+  chk: () => true,
+  txt: () => 'destroy one of your attacking Spirits with Rumble, then discard cards from the opposing decktop equal to its Rumble number',
+  cands: c => c.p.spirits.filter(s => G && G.attacker === s && rumbleNOf(c.p, s) > 0),
+  can: c => FX_ACTIONS.SACRIFICE_RUMBLE.cands(c).length > 0,
+  run: async c => {
+    const L = FX_ACTIONS.SACRIFICE_RUMBLE.cands(c); if (!L.length) { c.ctx.did = false; return; }
+    const t = L.length === 1 ? L[0] : c.p.cpu ? L[0] : await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap your attacking Spirit with Rumble (glowing).`);
+    if (!t || !c.p.spirits.includes(t)) { c.ctx.did = false; return; }
+    const n = rumbleNOf(c.p, t);
+    log(`${CARDS[c.src.id].name}: ${poss(c.p)} ${CARDS[t.id].name} is destroyed.`);
+    removeSpirit(c.p, t, 'destroyed', false); checkDepletion(c.p);
+    if (!deckDiscardLocked()) { const top = c.opp.deck.splice(0, Math.min(n, c.opp.deck.length)); for (const x of top) c.opp.trash.push(x); log(`${CARDS[c.src.id].name}: ${top.length} card${top.length === 1 ? '' : 's'} from the opposing Deck go to the Trash.`); }
+    io.view({ type: 'board' });
+  } };
+

@@ -4012,7 +4012,7 @@ const bpCompareLocked = s => !!G && ['player', 'opponent'].some(k => flagActive(
 function flagActiveField(owner, flag, subject, pred) {
   if (!STATIC_FLAGS.includes(flag)) return fxUnknown('flag', flag);                  // v0.59.4 strict effects
   if (!G || !owner || !subject) return false;
-  if (subject.grantFlag === flag && subject.grantFlagTurn === G.turnNo && !(pred && !pred({ flag, granted: true }))) return true;      // v209 GRANT_FLAG: "during this turn, give it: <keyword>"
+  if ((turnAllStamp(subject), subject.grantFlag) === flag && subject.grantFlagTurn === G.turnNo && !(pred && !pred({ flag, granted: true }))) return true;      // v209 GRANT_FLAG: "during this turn, give it: <keyword>"
   const opp = G.p[other(owner.key)];
   for (const side of [owner, opp]) for (const src of fieldList(side)) {      // v0.183 to:'all' reaches the Spirits of both players ("Cost 0/3 Spirits can't attack/block")
     const L = lvNo(src), sideOpp = side === owner ? opp : owner;
@@ -5436,7 +5436,7 @@ Object.assign(FX_ACTIONS, {
 /* "During this turn, <do X> to all (your / opposing) Spirits" also reaches Spirits that come onto that side's Field later in the turn
    (Eternal manual p. 67, FAQ "About Targeting Effects" Q4; p. 68, FAQ "About 'BP+' and 'BP-' effects" Q3); a "Then, if 0 BP, destroy" part
    does not (p. 68). turnAll(c, side, spec, pred, imm) records it with every Spirit already there as seen. spec: {bp: n} adds to bpMod,
-   {set: field, v} sets field (v 'turn' = this turn's number), {noAB: true} = can't attack or block this turn. pred: {match, costLe, costIn}.
+   {sets: {field: v}} sets fields (v 'turn' = this turn's number), {sym: color} adds a symbol this turn, {noAB: true} = can't attack or block this turn. pred: {match, costLe, costIn}.
    imm: an opposing protected Spirit is skipped. turnAllStamp gives a later Spirit the record once (read by fieldList and bpMods); the uid
    is marked before the check, so a check that reads BP or the Field cannot recurse. Records end with the turn (07-turn). */
 function turnAll(c, side, spec, pred, imm) {
@@ -5450,7 +5450,7 @@ function turnAllStamp(i) {
     e.seen[i.uid] = 1; const k = CARDS[i.id], q = e.pred;
     if ((q.match && !fxMatch(k, q.match, i)) || (q.costLe != null && k.cost > q.costLe) || (q.costIn && !q.costIn.includes(k.cost)) || (e.imm && fxImmune(G.p[e.side], i, { p: G.p[e.by], src: e.src }))) continue;
     const sp = e.spec;
-    if (sp.bp) i.bpMod = (i.bpMod || 0) + sp.bp; else if (sp.noAB) { i.noAB = true; i.noABTurn = G.turnNo; } else if (sp.set) i[sp.set] = sp.v === 'turn' ? G.turnNo : sp.v;
+    if (sp.bp) i.bpMod = (i.bpMod || 0) + sp.bp; else if (sp.noAB) { i.noAB = true; i.noABTurn = G.turnNo; } else if (sp.sym) { if (!i.symTurn || i.symTurn.turn !== G.turnNo) i.symTurn = { turn: G.turnNo, cols: [] }; i.symTurn.cols.push(sp.sym); } else for (const f in sp.sets) i[f] = sp.sets[f] === 'turn' ? G.turnNo : sp.sets[f];
     log(`${k.name} arrives under ${CARDS[e.src.id].name}'s effect on all Spirits this turn${sp.bp ? ` (${sp.bp > 0 ? '+' : ''}${sp.bp} BP)` : ''}.`);
   }
   return 0;
@@ -5462,8 +5462,26 @@ FX_ACTIONS.CANT_BLOCK_OPP_ALL = {
   txt: a => `during this turn, every opposing Spirit with cost ${a.costLe} or less can't block`,
   cands: (c, a) => c.opp.spirits.filter(s => CARDS[s.id].cost <= a.costLe && !fxImmune(c.opp, s, c)),
   can: (c, a) => FX_ACTIONS.CANT_BLOCK_OPP_ALL.cands(c, a).length > 0,
-  run: async (c, a) => { const L = FX_ACTIONS.CANT_BLOCK_OPP_ALL.cands(c, a); c.ctx.did = L.length > 0; for (const t of L) t.noBlockT = G.turnNo; turnAll(c, c.opp.key, { set: 'noBlockT', v: 'turn' }, { costLe: a.costLe }, true);
+  run: async (c, a) => { const L = FX_ACTIONS.CANT_BLOCK_OPP_ALL.cands(c, a); c.ctx.did = L.length > 0; for (const t of L) t.noBlockT = G.turnNo; turnAll(c, c.opp.key, { sets: { noBlockT: 'turn' } }, { costLe: a.costLe }, true);
     if (L.length) log(`${CARDS[c.src.id].name}: ${L.length} opposing Spirit${L.length === 1 ? '' : 's'} can't block during this turn.`); } };
+/* v0.205 SACRIFICE_RUMBLE: "Target one of your attacking Spirits with Rumble. Destroy it. Discard a number of cards from the opposing decktop equal to the number specified by its Rumble." */
+const rumbleNOf = (p, s) => { for (const { e } of fxEntries(s)) { const r = (e.actions || []).find(x => x.do === 'RUMBLE'); if (r) return r.n + rumblePlusOf(p); } return 0; };
+FX_ACTIONS.SACRIFICE_RUMBLE = {
+  chk: () => true,
+  txt: () => 'destroy one of your attacking Spirits with Rumble, then discard cards from the opposing decktop equal to its Rumble number',
+  cands: c => c.p.spirits.filter(s => G && G.attacker === s && rumbleNOf(c.p, s) > 0),
+  can: c => FX_ACTIONS.SACRIFICE_RUMBLE.cands(c).length > 0,
+  run: async c => {
+    const L = FX_ACTIONS.SACRIFICE_RUMBLE.cands(c); if (!L.length) { c.ctx.did = false; return; }
+    const t = L.length === 1 ? L[0] : c.p.cpu ? L[0] : await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap your attacking Spirit with Rumble (glowing).`);
+    if (!t || !c.p.spirits.includes(t)) { c.ctx.did = false; return; }
+    const n = rumbleNOf(c.p, t);
+    log(`${CARDS[c.src.id].name}: ${poss(c.p)} ${CARDS[t.id].name} is destroyed.`);
+    removeSpirit(c.p, t, 'destroyed', false); checkDepletion(c.p);
+    if (!deckDiscardLocked()) { const top = c.opp.deck.splice(0, Math.min(n, c.opp.deck.length)); for (const x of top) c.opp.trash.push(x); log(`${CARDS[c.src.id].name}: ${top.length} card${top.length === 1 ? '' : 's'} from the opposing Deck go to the Trash.`); }
+    io.view({ type: 'board' });
+  } };
+
 const deckSummonOffer = async (p, pool, from) => {      // v544 deckSummon cards (BSC48-014): summon (free) before the discard resolves; `from` = the discarded list to remove it from
   for (const x of pool.filter(h => CARDS[h.id].deckSummon && canPlaceFree(p, h))) {
     if (!canPlaceFree(p, x)) continue;
@@ -5755,6 +5773,7 @@ Object.assign(FX_ACTIONS, {
     can: (c, a) => FX_ACTIONS.SYMBOL_PLUS_TURN.cands(c, a).length > 0,      // v201 also usable outside a battle (When Summoned targets a Spirit)
     run: async (c, a) => {
       const L = FX_ACTIONS.SYMBOL_PLUS_TURN.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
+      if (a.all) turnAll(c, c.p.key, { sym: a.color }, { match: a.match });      // later arrivals too (FAQ Targeting Q4)
       if (a.all) { for (const s of L) { if (!s.symTurn || s.symTurn.turn !== G.turnNo) s.symTurn = { turn: G.turnNo, cols: [] }; s.symTurn.cols.push(a.color); } log(`${_pn(c)}: ${L.length} Spirit(s) get an extra ${cap(a.color)} symbol this turn.`); io.view({ type: 'board' }); return; }      // v365 all:true
       const k = a.perMilled ? ((c.ctx && c.ctx.milled) || []).filter(x => fxMatch(CARDS[x.id], a.perMilled)).length : 1; if (!k) { c.ctx.did = false; return; }
       const t = a.self ? L[0] : c.p.cpu ? (L.find(s => s === G.attacker) || L.slice().sort((x, y) => (x.exhausted - y.exhausted) || bpOf(y) - bpOf(x))[0]) : await chooseCard(c, L, `✨ ${_pn(c)}`, `Choose your Spirit that gets an extra ${cap(a.color)} symbol this turn.`, false);
@@ -6474,7 +6493,7 @@ FX_ACTIONS.UNBLOCKABLE_PICK = { chk: a => invokeMatchOK(a.match) && (a.bpLe == n
   txt: a => a.all ? `all your ${a.match && a.match.name ? '"' + a.match.name.join('"/"') + '"-named ' : a.match && a.match.family ? '"' + a.match.family.join('"/"') + '" family ' : ''}Spirits${a.other ? ' (besides this Spirit)' : ''} can't be blocked during this turn` : `one of your ${a.match && a.match.family ? '"' + a.match.family.join('"/"') + '" ' : ''}Spirits can't be blocked during this turn`,
   can: (c, a) => ownTargetCands(c, a).length > 0,
   run: async (c, a) => {
-    const L = ownTargetCands(c, a); if (a.all) turnAll(c, c.p.key, { set: 'noBlockTurn', v: 'turn' }, { match: a.match }); if (!L.length) { c.ctx.did = false; return; }
+    const L = ownTargetCands(c, a); if (a.all) turnAll(c, c.p.key, { sets: { noBlockTurn: 'turn' } }, { match: a.match }); if (!L.length) { c.ctx.did = false; return; }
     if (a.all) { for (const t of L) t.noBlockTurn = G.turnNo; log(`${CARDS[c.src.id].name}: ${L.map(t => CARDS[t.id].name).join(', ')} can't be blocked during this turn.`); return; }      // v534 all:true
     const t = c.p.cpu ? L.reduce((m, s) => bpOf(s) > bpOf(m) ? s : m) : await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap one of your Spirits that can't be blocked this turn (glowing).`);
     if (!t) { c.ctx.did = false; return; }
@@ -7092,7 +7111,7 @@ Object.assign(FX_ACTIONS, {
     can: (c, a) => FX_ACTIONS.GRANT_FLAG.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.GRANT_FLAG.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
-      if (a.all) { for (const s of L) { s.grantFlag = a.flag; s.grantFlagTurn = G.turnNo; } log(`${CARDS[c.src.id].name}: ${L.length} of ${poss(c.p)} Spirits gain "${a.flag}" for this turn.`); return; }
+      if (a.all) { turnAll(c, c.p.key, { sets: { grantFlag: a.flag, grantFlagTurn: 'turn' } }, { match: a.match }); for (const s of L) { s.grantFlag = a.flag; s.grantFlagTurn = G.turnNo; } log(`${CARDS[c.src.id].name}: ${L.length} of ${poss(c.p)} Spirits gain "${a.flag}" for this turn.`); return; }
       const t = await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap one of your Spirits to give "${a.flag}" for this turn (glowing).`);
       if (!t) { c.ctx.did = false; return; }
       t.grantFlag = a.flag; t.grantFlagTurn = G.turnNo;
@@ -7483,24 +7502,6 @@ FX_ACTIONS.MAGIC_SHIELD = {
     if (!t) { c.ctx.did = false; return; }
     t.noMagicB = G.battleNo; log(`${CARDS[c.src.id].name}: ${poss(c.p)} ${CARDS[t.id].name} can't be targeted by opposing Magic this battle.`);
   } };
-/* v0.205 SACRIFICE_RUMBLE: "Target one of your attacking Spirits with Rumble. Destroy it. Discard a number of cards from the opposing decktop equal to the number specified by its Rumble." */
-const rumbleNOf = (p, s) => { for (const { e } of fxEntries(s)) { const r = (e.actions || []).find(x => x.do === 'RUMBLE'); if (r) return r.n + rumblePlusOf(p); } return 0; };
-FX_ACTIONS.SACRIFICE_RUMBLE = {
-  chk: () => true,
-  txt: () => 'destroy one of your attacking Spirits with Rumble, then discard cards from the opposing decktop equal to its Rumble number',
-  cands: c => c.p.spirits.filter(s => G && G.attacker === s && rumbleNOf(c.p, s) > 0),
-  can: c => FX_ACTIONS.SACRIFICE_RUMBLE.cands(c).length > 0,
-  run: async c => {
-    const L = FX_ACTIONS.SACRIFICE_RUMBLE.cands(c); if (!L.length) { c.ctx.did = false; return; }
-    const t = L.length === 1 ? L[0] : c.p.cpu ? L[0] : await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap your attacking Spirit with Rumble (glowing).`);
-    if (!t || !c.p.spirits.includes(t)) { c.ctx.did = false; return; }
-    const n = rumbleNOf(c.p, t);
-    log(`${CARDS[c.src.id].name}: ${poss(c.p)} ${CARDS[t.id].name} is destroyed.`);
-    removeSpirit(c.p, t, 'destroyed', false); checkDepletion(c.p);
-    if (!deckDiscardLocked()) { const top = c.opp.deck.splice(0, Math.min(n, c.opp.deck.length)); for (const x of top) c.opp.trash.push(x); log(`${CARDS[c.src.id].name}: ${top.length} card${top.length === 1 ? '' : 's'} from the opposing Deck go to the Trash.`); }
-    io.view({ type: 'board' });
-  } };
-
 /* v0.205 SYMBOL_LOSE_OPP: "Target an opposing Spirit. During this step/turn, it loses one of its symbols." Mark symLoseTurn = the turn number, read by attackSymbols (one fewer symbol; the symbol chosen does not matter for the count). */
 FX_ACTIONS.SYMBOL_LOSE_OPP = {
   chk: () => true,
@@ -8279,7 +8280,7 @@ Object.assign(FX_ACTIONS, {
     can: (c, a) => FX_ACTIONS.TREAT_LV2.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.TREAT_LV2.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
-      if (a.all) { for (const s of L) s.lvHighTurn = true; io.view({ type: 'board' }); return; }      // v339 "each Spirit you control is treated as its highest LV this turn"
+      if (a.all) { turnAll(c, c.p.key, { sets: { lvHighTurn: true } }, { match: a.match }); for (const s of L) s.lvHighTurn = true; io.view({ type: 'board' }); return; }      // v339 "each Spirit you control is treated as its highest LV this turn"
       const t = c.p.cpu || a.self ? L[0] : await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap your Spirit to treat as LV2 (glowing).`);
       if (!t) { c.ctx.did = false; return; }
       if (a.highest) t.lvHighTurn = true; else if (a.battle) t.lv2Battle = G.battleNo; else t.lv2Turn = true; io.view({ type: 'board' });
@@ -8291,7 +8292,7 @@ Object.assign(FX_ACTIONS, {
     can: (c, a) => FX_ACTIONS.TREAT_LV1.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.TREAT_LV1.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
-      if (a.all) { for (const s of L) if (!fxImmune(c.opp, s)) s.lv1Turn = true; io.view({ type: 'board' }); log('Opposing Spirits are treated as LV1 during this turn.'); return; }
+      if (a.all) { turnAll(c, c.opp.key, { sets: { lv1Turn: true } }, { match: a.match }, true); for (const s of L) if (!fxImmune(c.opp, s)) s.lv1Turn = true; io.view({ type: 'board' }); log('Opposing Spirits are treated as LV1 during this turn.'); return; }
       const t = c.p.cpu ? (L.find(s => s === G.attacker) || L[0]) : await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap the opposing attacking Spirit to treat as LV1 (glowing).`);
       if (!t) { c.ctx.did = false; return; }
       if (a.turn) t.lv1Turn = true; else t.lv1Battle = G.battleNo; io.view({ type: 'board' }); log(`${CARDS[t.id].name} is treated as LV1 during this ${a.turn ? 'turn' : 'battle'}.`);
@@ -8901,7 +8902,7 @@ FX_ACTIONS.TREAT_HIGHEST_ALL = {
   txt: () => 'during this turn, treat every Spirit you control as being on its highest level',
   can: c => c.p.spirits.some(s => CARDS[s.id].levels.length > 1 && !s.lvHighTurn),
   run: async c => {
-    const L = c.p.spirits.filter(s => CARDS[s.id].levels.length > 1 && !s.lvHighTurn); c.ctx.did = L.length > 0;
+    const L = c.p.spirits.filter(s => CARDS[s.id].levels.length > 1 && !s.lvHighTurn); c.ctx.did = L.length > 0; turnAll(c, c.p.key, { sets: { lvHighTurn: true } });
     for (const s of L) s.lvHighTurn = true;
     if (L.length) { log(`${poss(c.p)} Spirits are treated as being on their highest levels this turn.`); io.view({ type: 'board' }); }
   } };
@@ -12080,7 +12081,7 @@ function lvIndex(i) {
   if (i.lv2Battle && G && G.attacker && i.lv2Battle === G.battleNo && L.length > 1 && k < 1) k = 1;      // v0.196 TREAT_LV2 battle:true (Level Up)
   if (i.lv1Battle && G && G.battleNo != null && i.lv1Battle === G.battleNo && k > 0) k = 0;      // v205 TREAT_LV1 battle
   if (i.lv2Turn && L.length > 1 && k < 1) k = 1;      // v0.196 TREAT_LV2 action
-  if ((i.lvHighTurn || treatHighest(i)) && L.length > 1) k = L.length - 1;      // v184 TREAT_LV2 highest
+  if ((turnAllStamp(i), i.lvHighTurn || treatHighest(i)) && L.length > 1) k = L.length - 1;      // v184 TREAT_LV2 highest
   if ((i.lvPlusTurn || lvPlusStatic(i)) && L.length > 1) k = Math.min(L.length - 1, Math.max(k, 0) + 1);      // v327 LV_UP_TURN
   if (i.lv1Turn && k > 0) k = 0;      // v326 TREAT_LV1 turn:true: "During this turn, treat an opposing Spirit as being Level 1"
   if (card.trueRelease && i.soul && L.length > 1 && k < 1) k = 1;   // v0.66 True Release (Standard CR 12-2-1-1): the Soul Core alone fulfils LV2 (a rule, not an effect)
@@ -12158,7 +12159,7 @@ function sendToken(p, id) {
 }
 function tokenHome(p, t) { t.cores = 0; t.soul = false; t.exhausted = false; t.heavy = false; t.noAB = false; t.bpMod = 0; t.symBattle = 0; p.tokens = p.tokens || {}; p.tokens[t.id] = (p.tokens[t.id] || 0) + 1; }
 /* symbols an attacker takes from the Life: its own, a combined Brave's (manual p. 34) and "+N symbol during this battle" effects */
-const symTurnCols = i => i.symTurn && G && i.symTurn.turn === G.turnNo ? i.symTurn.cols : [];   // v0.44 "during this turn, an extra Red symbol"
+const symTurnCols = i => (turnAllStamp(i), i.symTurn) && G && i.symTurn.turn === G.turnNo ? i.symTurn.cols : [];   // v0.44 "during this turn, an extra Red symbol"
 const symZeroAllOn = (q, i) => q.symZeroAll === G.turnNo && !fxImmune(q, i, q.symZeroBy);    // v0.58: an unaffected later arrival keeps its symbols
 const symSetOn = i => !!i.symSet && i.symSet.turn === G.turnNo && (!i.symSet.battle || i.symSet.battle === G.battleNo);   // v160 SYMBOLS_SET
 const attackSymbols = i => { if (symAllColorsOn(i)) return 6;
