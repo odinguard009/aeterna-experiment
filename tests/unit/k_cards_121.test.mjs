@@ -1072,3 +1072,19 @@ test('K-1772 BS60-079: extra Refresh Step after your Attack Step at one counter 
   assert.deepEqual(r.eq, [false, 2], j); assert.deepEqual(r.less, [true, 0], j); assert.deepEqual(r.zero, [true, 0], j);
   assert.deepEqual([r.c6, r.c7, r.none], [true, false, false], j);
 });
+
+test('K-1773 BS60-077: deploy counter +1 and a Void core with a PartnerWolf Lampo; LV2 at six counters opposing heavily exhausted Spirits activate no effects and can not refresh', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const dep = async lampo => { ${setup} P.count = 0; P.void = 5; P.soulState = lampo ? [BS.mkInst('BS60-CX03')] : []; P.spirits = []; const n = BS.mkInst('BS60-077'); P.hand = [n]; await BS.summonFree(P, n); await BS.flushBursts(); return [P.count, n.cores]; };
+    const lock = (cnt, heavy) => { ${setup} const n = BS.mkInst('BS60-077'); n.cores = 1; P.nexus = [n]; P.count = cnt; const t = BS.mkInst('BS60-069'); t.cores = 1; t.exhausted = true; t.heavy = heavy; O.spirits = [t];
+      const fx = BS.fxEntries(t).length; BS.refreshOne(t); return [fx, !!t.heavy, !!t.exhausted]; };
+    return { yes: await dep(true), no: await dep(false), l6: lock(6, true), l5: lock(5, true), plain: lock(6, false), partial: BS.CARDS['BS60-077'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.equal(r.partial, false, j);
+  assert.equal(r.yes[0], 1, j); assert.equal(r.yes[1] - r.no[1], 1, j);
+  assert.deepEqual(r.l6, [0, true, true], j);
+  assert.ok(r.l5[0] > 0, j); assert.deepEqual(r.l5.slice(1), [false, true], j);
+  assert.ok(r.plain[0] > 0, j); assert.equal(r.plain[2], false, j);
+});

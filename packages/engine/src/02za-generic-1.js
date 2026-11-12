@@ -76,3 +76,14 @@ FX_ACTIONS.EXTRA_DRAW_STEP = { chk: a => Object.keys(a).every(k => ['do', 'if'].
 /* v624 EXTRA_REFRESH_STEP: the same for "an extra Refresh Step can occur after this step ends" (BS60-079); runs after a pending extra Draw Step */
 FX_ACTIONS.EXTRA_REFRESH_STEP = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'after the Attack Step ends, an extra Refresh Step occurs once', can: () => true,
   run: async c => { c.p.extraRefresh = G.turnNo; c.ctx.did = true; log(`${CARDS[c.src.id].name}: an extra Refresh Step follows this Attack Step.`); } };
+/* v625 STATIC OPP_HEAVY_LOCK (BS60-077 LV2; zone 'mirage' for a set Mirage): "the effects of every opposing heavily exhausted Spirit/Nexus can't activate,
+   and those Spirits/Nexuses can't refresh". Read by fxEntries (no effects, STATIC included) and refreshOne. */
+let heavyBusy = false;
+function heavyLocked(f) {
+  if (!G || !f || !f.heavy || heavyBusy) return false;
+  const own = ownerOf(f); if (!own) return false;
+  const foe = G.p[other(own.key)], mir = foe.mirage && foe.mirage.mirage ? foe.mirage : null;
+  heavyBusy = true;
+  try { return fieldList(foe).concat(mir ? [mir] : []).some(src => fxEntries(src).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'OPP_HEAVY_LOCK' && (e.zone === 'mirage') === (src === mir) && (!e.lv || e.lv.includes(lvNo(src))) && fxIf(foe, own, e.if, { selfInst: src }))); }
+  finally { heavyBusy = false; }
+}

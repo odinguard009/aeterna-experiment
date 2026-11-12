@@ -51587,16 +51587,6 @@
   "S_UNAFFECTED",
   "T_BLOCKS"
  ],
- "BS60-077": [
-  "A_COUNTER",
-  "A_EXHAUST",
-  "A_REFRESH",
-  "A_SOUL_STATE",
-  "A_VOID",
-  "C_CONTROL",
-  "C_LEVEL",
-  "S_UNAFFECTED"
- ],
  "BS60-078": [
   "A_COUNTER",
   "A_VOID",
