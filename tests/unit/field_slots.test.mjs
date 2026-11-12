@@ -38,6 +38,10 @@ for (const [name, vp] of [['PC', { viewport: { width: 1366, height: 768 } }], ['
     await page.evaluate(() => { BS.G.p.player.spirits.pop(); return 1; });             // ...and it does not move back when that Spirit leaves
     const less = await xs(page);
     for (const u of [n, b, c, d]) assert.equal(less[u], more[u], `card ${u} moved after the last Spirit left`);
+    await page.evaluate(() => { BS.G.p.player.spirits.shift(); return 1; });           // a hole at the front, then an Advent onto c: it takes c's slot, not the hole
+    const adv = await page.evaluate(([sid, c]) => { const P = BS.G.p.player, i = P.spirits.findIndex(f => String(f.uid) === c), old = P.spirits[i], f = BS.mkInst(sid); f.cores = 1; f.under = [old]; P.spirits.splice(i, 1); P.spirits.push(f); return String(f.uid); }, [sid, c]);
+    const after = await xs(page);
+    assert.equal(after[adv], more[c], 'the Advent card takes the slot of the card it went onto');
     await ctx.close();
   });
 }

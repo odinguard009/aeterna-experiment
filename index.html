@@ -14267,12 +14267,9 @@ let SLOT_G = null, SLOT_MAP = {};
 function fieldSlots(key, list, min) {
   if (SLOT_G !== G) { SLOT_G = G; SLOT_MAP = {}; }
   const s = SLOT_MAP[key] || (SLOT_MAP[key] = []), live = new Set(list.map(f => f.uid));
+  for (const f of list) if (!s.includes(f.uid)) { const j = (f.under || []).map(u => s.indexOf(u.uid)).find(i => i >= 0); if (j != null) s[j] = f.uid; }   // Advent first, before the card under it is freed
   for (let i = 0; i < s.length; i++) if (s[i] != null && !live.has(s[i])) s[i] = null;
-  for (const f of list) {
-    if (s.includes(f.uid)) continue;
-    const old = (f.under || []).map(u => s.indexOf(u.uid)).find(i => i >= 0), j = old != null ? old : s.indexOf(null);
-    if (j >= 0) s[j] = f.uid; else s.push(f.uid);
-  }
+  for (const f of list) if (!s.includes(f.uid)) { const j = s.indexOf(null); if (j >= 0) s[j] = f.uid; else s.push(f.uid); }
   if (isPC()) while (s.length > min && s[s.length - 1] == null) s.pop();     // the phone keeps its holes (one row: a trimmed Spirit hole would pull the Nexus left)
   const by = new Map(list.map(f => [f.uid, f]));
   return Array.from({ length: Math.max(min, s.length) }, (_, i) => (s[i] != null && by.get(s[i])) || null);
