@@ -1123,3 +1123,17 @@ test('K-1775 BS60-042: attack returns an opposing Spirit to the Hand, or once pe
   assert.deepEqual([r.first, r.second, r.bounced], [false, true, true], j);
   assert.equal(r.cnt, 1, j); assert.equal(r.bottom, true, j);
 });
+
+test('K-1776 BS60-034: Burst reveals three, summons the Jade Thunder Spirits free and discards the rest', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const ids = Object.keys(BS.CARDS), jt = ids.find(id => { const k = BS.CARDS[id]; return k.type === 'Spirit' && !(k.effects || []).length && !k.token && (k.families || []).includes('Jade Thunder'); }),
+      mg = ids.find(id => BS.CARDS[id].type === 'Magic');
+    ${setup} const x = BS.mkInst('BS60-034'); P.spirits = []; P.trash = []; const a = BS.mkInst(jt); P.deck = [a, BS.mkInst(mg), BS.mkInst(mg), BS.mkInst(mg)];
+    await BS.runActions({ p: P, opp: O, src: x, ctx: {} }, { actions: [BS.CARDS['BS60-034'].burst.actions[0]] }); await BS.flushBursts();
+    return { sum: P.spirits.includes(a), trash: P.trash.length, deck: P.deck.length, partial: BS.CARDS['BS60-034'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.equal(r.partial, false, j);
+  assert.deepEqual([r.sum, r.trash, r.deck], [true, 2, 1], j);
+});

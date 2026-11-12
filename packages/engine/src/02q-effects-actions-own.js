@@ -140,8 +140,8 @@ Object.assign(FX_ACTIONS, {
       if (await summonFree(c.p, t)) c.ctx.did = true; else { removeFrom(c.p.hand, t); c.p.trash.push(t); }
     } },
   /* v166 REVEAL_SUMMON {n, count, match, diffName?}: "reveal n cards from your decktop. Among them, summon up to `count` matching Spirit cards without paying the cost (diffName: a name different from this Spirit's). Return the rest to the deckbottom" (house reading: in revealed order) */
-  REVEAL_SUMMON: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 6 && Number.isInteger(a.count) && a.count >= 1 && a.count <= 3 && hasMatch(a.match) && (a.diffName == null || a.diffName === true) && Object.keys(a).every(k => ['do', 'n', 'count', 'match', 'diffName', 'if'].includes(k)),
-    txt: a => `reveal ${a.n} cards from your decktop, summon up to ${a.count} matching Spirit without paying the cost, return the rest to the deckbottom`,
+  REVEAL_SUMMON: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 6 && Number.isInteger(a.count) && a.count >= 1 && a.count <= 3 && hasMatch(a.match) && (a.diffName == null || a.diffName === true) && (a.rest == null || a.rest === 'trash') && Object.keys(a).every(k => ['do', 'n', 'count', 'match', 'diffName', 'if', 'rest'].includes(k)),      // v628 rest:'trash': "Discard any remaining cards"
+    txt: a => `reveal ${a.n} cards from your decktop, summon up to ${a.count} matching Spirit without paying the cost, ${a.rest ? 'discard' : 'return'} the rest${a.rest ? '' : ' to the deckbottom'}`,
     can: c => c.p.deck.length > 0,
     run: async (c, a) => {
       const nm = _pn(c), top = c.p.deck.splice(0, Math.min(a.n, c.p.deck.length)); c.p.revealed = top; c.ctx.did = false;
@@ -153,8 +153,8 @@ Object.assign(FX_ACTIONS, {
         removeFrom(c.p.revealed, t); c.p.hand.push(t); c.p.deckSum = t;
         if (await summonFree(c.p, t)) c.ctx.did = true; else { removeFrom(c.p.hand, t); c.p.revealed.push(t); break; }
       }
-      const rest = c.p.revealed.splice(0); for (const x of rest) c.p.deck.push(x);
-      if (rest.length) log(`${nm}: ${rest.length} card${rest.length === 1 ? '' : 's'} returned to the deckbottom.`);
+      const rest = c.p.revealed.splice(0); for (const x of rest) (a.rest ? c.p.trash : c.p.deck).push(x);
+      if (rest.length) log(`${nm}: ${rest.length} card${rest.length === 1 ? '' : 's'} ${a.rest ? 'discarded' : 'returned to the deckbottom'}.`);
     } },
   /* v167 LIFE_HIT_NEXUS {costLe}: "during this turn, when [the Spirit picked just before] reduces the opposing Life, target an opposing Cost N or less Nexus. Destroy it" (flag read in 08-battle after an unblocked hit) */
   LIFE_HIT_NEXUS: { chk: a => Number.isInteger(a.costLe) && a.costLe >= 1 && a.costLe <= 15 && Object.keys(a).every(k => ['do', 'costLe', 'if'].includes(k)),
