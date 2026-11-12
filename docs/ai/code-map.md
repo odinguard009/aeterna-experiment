@@ -23,7 +23,7 @@ VERSION, CARDS, defCard, TRAIN, PRESET_DECK
 ## packages/engine/src/01a-card-pack.js (167 lines, ~2.4k tokens) — CARD PACK CODEC (v0.51.0; this part must load before 03-imported-cards.js: its consts are used at load): compact, synchronous format of the built-in card pack
 packBlockOf, packCards, unpackCards, INF_LBASE, INF_LEXT, INF_DBASE, INF_DEXT, INF_ORDER, inflateRaw, packBytes, loadFlavor, loadPack
 
-## packages/engine/src/02a-effects-base.js (470 lines, ~14.8k tokens) — EFFECT ENGINE
+## packages/engine/src/02a-effects-base.js (471 lines, ~14.9k tokens) — EFFECT ENGINE
 FX_STRICT, FX_WARNED, fxUnknown, FX_COND_KEYS, FX_TRIGGERS, FX_TRIGGER_TEXT, BR_IDX, fxEntries, nexusDeathHears, fxMatch, oppAttackLock, symZeroLocked, burstLocked, cantAttack, canBlockState, drawLocked, fxIf, fxNoText, ctrlCount, spiritCount, PER_TYPES, perOk, perCount, ownerOf, STATIC_FLAGS, fxImmune, fxImmune0, unaffectedBy, drawPlusOf, attackLifeLocked, deckDiscardLocked, bpCompareLocked, CHARGE_KINDS, chargeSum, chargeAction, flagActiveField, coreSafeMode, coreTakeCap, costDestroyBonus, coresSent, rumblePlusOf, staticBp, blocksAsAtkOn, exhaustCostRelief, activeLowAtk, lowAtkLocked, takeFromVoid, releaseCores, removeNexus, fxPickTarget, SOUL_SRC, hasMatch
 
 ## packages/engine/src/02aa-effects-zones.js (41 lines, ~0.9k tokens)
@@ -32,7 +32,7 @@ toSoulState, chooseCard, bounceCard
 ## packages/engine/src/02b-effects-actions.js (147 lines, ~6.6k tokens)
 FX_ACTIONS
 
-## packages/engine/src/02c-effects-parse.js (373 lines, ~13.3k tokens)
+## packages/engine/src/02c-effects-parse.js (373 lines, ~13.4k tokens)
 canPlaceFree, canPlaceBraveFree, trashSummonLock, freeSummonLocked, summonFree, canPlacePaid, canPlaceBy, summonPaid, tributePay, summonBy, PER_TXT, fxDescribe, BURST_WHEN, parseCond, parseActionList, parseBurst, parseEffects
 
 ## packages/engine/src/02d-effects-resolve.js (499 lines, ~11.9k tokens)
@@ -68,7 +68,7 @@ INVOKE_WHEN, INVOKE_COSTS, invokeMatchOK, invokeParse, invokeWhenOK, exhaustOwnC
 ## packages/engine/src/02n-effects-void-destinations.js (82 lines, ~2.2k tokens)
 
 
-## packages/engine/src/02o-effects-battle-end.js (260 lines, ~6.4k tokens)
+## packages/engine/src/02o-effects-battle-end.js (260 lines, ~6.5k tokens)
 endOfBattle, symAllColorsOn, soulTreated
 
 ## packages/engine/src/02p-effects-shared-shapes.js (621 lines, ~15k tokens)
@@ -80,7 +80,7 @@ cardTeams, allHaveShapeOK, allHaveOK, winRiderRun, fxOppMark, blockTaxOK, payAtk
 ## packages/engine/src/02r-effects-actions-deck.js (147 lines, ~5.3k tokens)
 
 
-## packages/engine/src/02s-effects-actions-soul.js (249 lines, ~6.9k tokens)
+## packages/engine/src/02s-effects-actions-soul.js (250 lines, ~7k tokens)
 leaveHook
 
 ## packages/engine/src/02t-effects-actions-opp.js (335 lines, ~9.1k tokens)

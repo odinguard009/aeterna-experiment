@@ -789,3 +789,23 @@ test('K-1756 BS60-007: destroy per two counters; OC battle end of a During Adven
   assert.equal(r.a3, 2, j); assert.equal(r.a0, 0, j);
   assert.deepEqual(r.adv, [4, 1], j); assert.deepEqual(r.plain, [5, 0], j);
 });
+
+test('K-1757 BS60-013: hand summon at 6 counters with Glow pre-advent; one-symbol destroy; -1 counter to remain', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const ids = Object.keys(BS.CARDS), sp = id => BS.CARDS[id].type === 'Spirit' && (BS.CARDS[id].levels || []).length && !(BS.CARDS[id].effects || []).length && !BS.CARDS[id].token;
+    const calm = id => !BS.CARDS[id].token && !(BS.CARDS[id].effects || []).some(e => e.trigger !== 'STATIC' && e.trigger !== 'ATTACKS');
+    const s2 = ids.find(id => BS.CARDS[id].type === 'Spirit' && calm(id) && BS.CARDS[id].symbols === 2), n1 = ids.find(id => BS.CARDS[id].type === 'Nexus' && calm(id) && BS.CARDS[id].symbols === 1);
+    const hand = async soul => { ${setup} const x = BS.mkInst('BS60-013'); P.hand = [x]; P.count = 6; P.reserve.n = 5; const g = BS.mkInst('BS60-CX01'), w = BS.mkInst(s2); w.cores = 1; P.spirits = [w];
+      if (soul) P.soulState = [g]; else w.under = [g]; await BS.fireFx(P, 'COUNTER_UP', null, {}); await BS.flushBursts(); return P.spirits.includes(x); };
+    const des = async () => { ${setup} const x = BS.mkInst('BS60-013'); x.cores = 1; P.spirits = [x]; const a = BS.mkInst(s2), n = BS.mkInst(n1); a.cores = 1; O.spirits = [a]; O.nexus = [n];
+      await BS.fireFx(P, 'SUMMONED', x); await BS.flushBursts(); return [O.spirits.length, O.nexus.length]; };
+    const stay = async cnt => { ${setup} const x = BS.mkInst('BS60-013'); x.cores = 1; P.spirits = [x]; P.count = cnt; G.fxBy = O.key; BS.removeSpirit(P, x, 'destroyed', true); G.fxBy = null; return [P.spirits.includes(x), P.count]; };
+    return { under: await hand(false), soul: await hand(true), des: await des(), s1: await stay(1), s0: await stay(0), partial: BS.CARDS['BS60-013'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.equal(r.partial, false, j);
+  assert.equal(r.under, true, j); assert.equal(r.soul, false, j);
+  assert.deepEqual(r.des, [1, 0], j);
+  assert.deepEqual(r.s1, [true, 0], j); assert.deepEqual(r.s0, [false, 0], j);
+});

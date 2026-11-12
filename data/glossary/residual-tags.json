@@ -51408,14 +51408,6 @@
   "S_UNAFFECTED",
   "T_SUMMONED"
  ],
- "BS60-013": [
-  "A_EXHAUST",
-  "A_SUMMON_FREE",
-  "C_CONTROL",
-  "C_LEVEL",
-  "M_OPTIONAL",
-  "T_SUMMONED"
- ],
  "BS60-017": [
   "A_EXHAUST",
   "C_LEVEL",

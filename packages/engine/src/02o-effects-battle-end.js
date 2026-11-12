@@ -211,14 +211,14 @@ Object.assign(FX_ACTIONS, {
     can: c => c.opp.reserve.n > 0,
     run: async (c, a) => { const m = Math.min(a.n, c.opp.reserve.n); c.ctx.did = m > 0; if (!m) return; coreEvN(c.opp, 'reserve', 'trash', m, false); c.opp.reserve.n -= m; c.opp.trashCores.n += m; log(`${_nm(c)}: ${m} core${m === 1 ? '' : 's'} from ${poss(c.opp)} Reserve go to the Trash.`); io.view({ type: 'board' }); } },
   /* v541 DESTROY_ANY_SYMBOLS {symbolsLe}: "destroy an opposing Spirit/Nexus with N symbol(s) or less" (BSC48-009). */
-  DESTROY_ANY_SYMBOLS: { chk: a => Number.isInteger(a.symbolsLe) && a.symbolsLe >= 0 && a.symbolsLe <= 5 && Object.keys(a).every(k => ['do', 'if', 'symbolsLe'].includes(k)),
-    txt: a => `destroy an opposing Spirit/Nexus with ${a.symbolsLe} symbol(s) or less`,
-    cands: (c, a) => c.opp.spirits.concat(c.opp.nexus).filter(t => CARDS[t.id].symbols <= a.symbolsLe && (c.ctx.noPrevent || !fxImmune(c.opp, t, { p: c.p, src: c.src }))),
+  DESTROY_ANY_SYMBOLS: { chk: a => Number.isInteger(a.symbolsLe) && a.symbolsLe >= 0 && a.symbolsLe <= 5 && (a.symbolsGe == null || (Number.isInteger(a.symbolsGe) && a.symbolsGe >= 1 && a.symbolsGe <= a.symbolsLe)) && (a.noFx == null || a.noFx === true) && Object.keys(a).every(k => ['do', 'if', 'symbolsLe', 'symbolsGe', 'noFx'].includes(k)),
+    txt: a => `destroy an opposing Spirit/Nexus with ${a.symbolsGe === a.symbolsLe ? 'exactly ' + a.symbolsLe + ' symbol(s)' : a.symbolsLe + ' symbol(s) or less'}` + (a.noFx ? "; its effects can't activate" : ''),
+    cands: (c, a) => c.opp.spirits.concat(c.opp.nexus).filter(t => CARDS[t.id].symbols <= a.symbolsLe && CARDS[t.id].symbols >= (a.symbolsGe || 0) && (c.ctx.noPrevent || !fxImmune(c.opp, t, { p: c.p, src: c.src }))),
     can: (c, a) => FX_ACTIONS.DESTROY_ANY_SYMBOLS.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.DESTROY_ANY_SYMBOLS.cands(c, a); c.ctx.did = false; if (!L.length) return;
       const t = c.p.cpu ? L.slice().sort((x, y) => (c.opp.spirits.includes(y) ? bpOf(y) : 0) - (c.opp.spirits.includes(x) ? bpOf(x) : 0))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap the opposing Spirit/Nexus to destroy (glowing).`);
-      if (!t) return;
+      if (!t) return; if (a.noFx) t.noFx = true;
       if (c.opp.spirits.includes(t)) removeSpirit(c.opp, t, 'destroyed', true); else removeNexus(c.opp, t, 'destroyed');
       checkDepletion(c.opp); c.ctx.did = true; log(`${_nm(c)}: ${CARDS[t.id].name} is destroyed.`); io.view({ type: 'board' }); } },
   /* v541 DISCARD_DRAW_FAMILY {family, draw}: "discard a card from your Hand. (Once per Turn: Same Name) When this effect discards any <family> card, you can draw N cards" (BSC48-011). */
