@@ -17077,7 +17077,8 @@
       "do": "VOID_TO_LIFE",
       "n": 1
      }
-    ]
+    ],
+    "sameName": true
    },
    {
     "trigger": "DESTROYED",
@@ -17198,7 +17199,8 @@
       "do": "CORE_TO_SELF",
       "n": 1
      }
-    ]
+    ],
+    "sameName": true
    }
   ]
  },
@@ -24404,7 +24406,8 @@
      {
       "do": "SELF_TO_HAND"
      }
-    ]
+    ],
+    "sameName": true
    }
   ]
  },

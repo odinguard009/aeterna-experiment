@@ -424,3 +424,28 @@ test('RA-31 Soul Awaken moves the Soul Core alone onto this Spirit: no normal co
   })()`);
   assert.deepEqual(r, [1, true, false, 2, false]);
 });
+
+test('RA-32 "This effect can only be used once per turn" is [Once per turn: Same Name]: two copies of BS21-012 draw once in total; the next turn it works again (Text Changes Q7, p. 73)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${main}
+    const lvc = BS.CARDS['BS21-012'].levels[1].cores; const a = BS.mkInst('BS21-012'), b = BS.mkInst('BS21-012'); a.cores = lvc; b.cores = lvc;
+    const sid = Object.keys(BS.CARDS).find(k => BS.CARDS[k].type === 'Spirit' && BS.CARDS[k].symbol === 'blue' && (BS.CARDS[k].colors || ['blue']).length === 1 && !BS.CARDS[k].ultimate);
+    const s = BS.mkInst(sid); P.spirits = [a, b, s]; P.deck = Array.from({ length: 6 }, () => BS.mkInst(sid)); P.hand = [];
+    for (const x of [a, b]) await BS.fireFx(P, 'ALLY_SUMMONED', x, { subject: s }); const n1 = P.hand.length;
+    G.turnNo = 5; await BS.fireFx(P, 'ALLY_SUMMONED', b, { subject: s });
+    return [n1, P.hand.length];
+  })()`);
+  assert.deepEqual(r, [1, 2]);
+});
+
+test('RA-33 a used "once per turn" effect stays used in Soul State and resets when the card leaves the Field and is summoned again (Contract FAQ Q2/Q3, p. 72)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${main}
+    const s = BS.mkInst('BS51-007'), e = BS.CARDS['BS51-007'].effects[1]; P.spirits = [s]; P.reserve = { n: 9, soul: false };
+    BS.markUsed(P, s, 1, e); const kept = BS.usedThisTurn(P, s, 1, e);
+    BS.toSoulState(P, s); const inSoul = BS.usedThisTurn(P, s, 1, e);
+    await BS.summonFree(P, s, {}); const after = BS.usedThisTurn(P, s, 1, e);
+    return [kept, inSoul, P.spirits.includes(s), after];
+  })()`);
+  assert.deepEqual(r, [true, true, true, false]);
+});

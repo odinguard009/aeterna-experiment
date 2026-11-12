@@ -10009,7 +10009,8 @@
     "if": {
      "step": "MAIN",
      "oppTurn": false
-    }
+    },
+    "sameName": true
    }
   ],
   "fxComplete": true,

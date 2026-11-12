@@ -3866,7 +3866,8 @@
       "do": "RESERVE_TO_LIFE",
       "n": 1
      }
-    ]
+    ],
+    "sameName": true
    }
   ]
  },
@@ -7525,7 +7526,8 @@
     "if": {
      "step": "MAIN",
      "oppTurn": false
-    }
+    },
+    "sameName": true
    }
   ],
   "fxComplete": true,

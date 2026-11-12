@@ -18413,7 +18413,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "sameName": true
    },
    {
     "trigger": "STATIC",

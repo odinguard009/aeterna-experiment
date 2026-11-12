@@ -75386,7 +75386,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "sameName": true
    },
    {
     "trigger": "STATIC",

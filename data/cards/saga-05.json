@@ -2449,7 +2449,8 @@
       "do": "CORE_TO_SELF",
       "n": 1
      }
-    ]
+    ],
+    "sameName": true
    }
   ]
  },
@@ -7436,7 +7437,8 @@
     "if": {
      "step": "MAIN",
      "oppTurn": false
-    }
+    },
+    "sameName": true
    },
    {
     "trigger": "DESTROYED",

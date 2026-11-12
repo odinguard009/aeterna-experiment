@@ -670,6 +670,22 @@
       "status": "enforced",
       "test": "rules_audit_core.test.mjs:RA-14",
       "note": "Audit 2026-11-12: Braves in Spirit form and Nexuses treated as Spirits were Advent targets; fixed in contractAdventTargets. Q5 was already built (under = old under + old top)."
+    },
+    {
+      "id": "RA-ONCE-SAMENAME",
+      "rule": "'This effect can only be used once per turn' is ruled as [Once per turn: Same Name]: one use per turn for all your cards with that card name",
+      "source": "Eternal manual FAQ \"Regarding Text Changes\" Q7 (p. 73)",
+      "status": "partial",
+      "note": "Audit 2026-11-12: the 11 cards whose plain 'once' effect is the only one printed with that exact phrase now carry sameName (BS21-012, BS24-051, BS25-036, BS35-081, BS36-050, BS42-RV009, BS42-RV011, BS43-X05, BS46-061, BS55-058, SD57-002). Not changed: about 259 effects printed 'Once per turn, ...' (keyword reminders such as Rush, older wording) and 14 with no once-per-turn wording on the card; Q7 does not name those, so they stay per card.",
+      "test": "rules_audit_core.test.mjs:RA-32"
+    },
+    {
+      "id": "RA-ONCE-RESUMMON",
+      "rule": "A used 'once per turn' effect stays used while the card is in Soul State or an Advent Source; it is usable again once the card leaves the Field and is summoned again",
+      "source": "Eternal manual FAQ \"About Contract Cards\" Q2, Q3 (p. 72)",
+      "status": "enforced",
+      "note": "Audit 2026-11-12: the per-card use mark (fxUsed) was never cleared, so a Spirit returned to the Hand and summoned again in the same turn could not use the effect. summon() and summonFree() now clear it; Soul State and Advent Sources keep it. Same Name marks are per player and card name and are not cleared. Q1 (the Contract card is one of the 40 and of the 3 copies) and Q2 (a discarded Contract card goes to the Trash, not Soul State) were already met (newPlayer takes it from the deck list; Soul State only from 06 leave-by-opponent).",
+      "test": "rules_audit_core.test.mjs:RA-33"
     }
   ]
 }
