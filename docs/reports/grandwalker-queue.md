@@ -40,7 +40,7 @@ Rule (owner 2026-11-04): Nexus with 50 or fewer own-family cards (SD44+, pool fa
 | 34 | small | BS44-XX02 Grandwalker Lolo | complete | (pool or cost-only: Nexus card only) | 0 | 0 | done |
 | 35 | large | BS75-CX04 The ChaosContractor Khaos | OPEN, first | Soldier | 65 | 31 | open |
 | 36 | large | BS74-CX02 The NetherContractor Dionysus | OPEN, first | Zombie | 70 | 9 | open |
-| 37 | large | BS71-CX01 The ThunderboltContractor Zeus | OPEN, first | Emperor Beast | 105 | 6 | open |
+| 37 | large | BS71-CX01 The ThunderboltContractor Zeus | OPEN, first | Emperor Beast | 105 | 7 | open |
 | 38 | large | BS70-CX01 The CurseConsortContractor Hera | OPEN, first | Ogre Wizard | 81 | 4 | open |
 | 39 | large | SD69-CX01 The GenesisContractor Brahma | OPEN, first | Ancient Dragon | 91 | 4 | open |
 | 40 | large | BS68-CX01 The SorcererContractor Hades | OPEN, first | Infernal Lord | 57 | 5 | open |
@@ -70,7 +70,7 @@ Rule (owner 2026-11-04): Nexus with 50 or fewer own-family cards (SD44+, pool fa
 | 64 | large | BS47-X09 Grandwalker Poseidon | OPEN, first | Fusion Beast | 74 | 1 | open |
 | 65 | large | BS46-CP01 Hinobori Hajime | OPEN, first | Dragon Warrior, Supreme Hero | 56 | 2 | open |
 | 66 | large | BS46-CP02 Rekka Yukimura | OPEN, first | War Dragon, Vassal, Lord | 58 | 8 | open |
-| 67 | large | BS46-X09 Grandwalker Zeus | OPEN, first | Emperor Beast | 105 | 6 | open |
+| 67 | large | BS46-X09 Grandwalker Zeus | OPEN, first | Emperor Beast | 105 | 7 | open |
 | 68 | large | BS46-X10 Grandwalker Hera | OPEN, first | Ogre Wizard | 81 | 4 | open |
 | 69 | large | BS46-X11 Grandwalker Athena | OPEN, first | Android | 81 | 6 | open |
 | 70 | large | BS46-X12 Grandwalker Ra | OPEN, first | Imaginary Beast | 72 | 5 | open |

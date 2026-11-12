@@ -400,3 +400,26 @@ test('K-1735 BS60-086: Flash destroys a one-symbol Spirit (not a no-symbol one);
   assert.deepEqual([r.raw.life, r.raw.burst], [4, false], j);
   assert.deepEqual(r.cost, [2, 4, 4], j);
 });
+
+test('K-1736 SUMMON_HAND from under (BS60-005): during OC the attacking Spirit summons a pre-advent card once per turn; below OC nothing; When Summoned counter +1 and destroys 7000 BP or less only', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const van = Object.keys(BS.CARDS).filter(id => id.startsWith('BS') && BS.CARDS[id].type === 'Spirit' && !BS.CARDS[id].token && (BS.CARDS[id].levels || []).length && !(BS.CARDS[id].effects || []).length && BS.CARDS[id].cost <= 3);
+    const bp = n => van.find(id => BS.CARDS[id].levels[0].bp === n);
+    const atk = async count => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key; G.step = 5;
+      const g = BS.mkInst('BS60-005'); g.cores = 3; const u1 = BS.mkInst(van[0]), u2 = BS.mkInst(van[1]); g.under = [u1, u2]; P.spirits = [g]; P.count = count; P.reserve.n = 9; G.attacker = g;
+      await BS.fireFx(P, 'ATTACKS', g, { attacker: g, subject: g }); await BS.fireFx(P, 'ATTACKS', g, { attacker: g, subject: g });
+      return { on: [u1, u2].filter(u => P.spirits.includes(u)).length, under: g.under.length }; };
+    const sum = async id => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key; G.step = 4;
+      const t = BS.mkInst(id); t.cores = 1; O.spirits = [t]; const g = BS.mkInst('BS60-005'); g.cores = 1; P.spirits = [g]; P.count = 0;
+      await BS.fireFx(P, 'SUMMONED', g, { subject: g }); return { gone: !O.spirits.includes(t), count: P.count }; };
+    const lo = bp(7000) || bp(6000) || bp(5000), hi = van.find(id => BS.CARDS[id].levels[0].bp > 7000);
+    return { lo, hi, oc: await atk(4), no: await atk(3), s1: await sum(lo), s2: await sum(hi), partial: BS.CARDS['BS60-005'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.ok(r.lo && r.hi, j); assert.equal(r.partial, false, j);
+  assert.deepEqual(r.oc, { on: 1, under: 1 }, j);
+  assert.deepEqual(r.no, { on: 0, under: 2 }, j);
+  assert.deepEqual(r.s1, { gone: true, count: 1 }, j);
+  assert.deepEqual(r.s2, { gone: false, count: 1 }, j);
+});
