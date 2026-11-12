@@ -4225,7 +4225,7 @@ function shedBrave(p, s, zone) {
   const k = CARDS[b.id], need = k.levels && k.levels.length ? minCores(k) : -1;
   if (need >= 0 && CARDS[s.id].type === 'Spirit' && p.reserve.n >= need && G && !G.over) {
     p.reserve.n -= need; b.cores = need; b.soul = false; b.exhausted = false; p.spirits.push(b);
-    s.keptBrave = { b, n: G.battleNo }; if (G.attacker === s) G.attacker = b; if (G.blocker === s) G.blocker = b;
+    if (!(G.attacker === s && (k.families || []).includes('Imagine'))) { s.keptBrave = { b, n: G.battleNo }; if (G.attacker === s) G.attacker = b; if (G.blocker === s) G.blocker = b; }      // About Braves Q3: an Imagine Brave does not continue the attack
     log(`${k.name} stays on the Field as a Spirit (${need} core${need === 1 ? '' : 's'} from the Reserve).`); return;
   }
   zone.push(b); log(`${CARDS[b.id].name} leaves the Field with it.`);
@@ -12099,7 +12099,7 @@ const braveBp = i => (i.brave ? CARDS[i.brave.id].brave.bp : 0);
 function braveFits(b, s) {
   const bc = CARDS[b.id].brave, k = CARDS[s.id];
   if (!bc || b === s || s.brave) return false;
-  if (k.type === 'Nexus') return !!bc.nexus && (k.families || []).includes('Grandwalker') && fxMatch(k, { name: bc.nexus.name });
+  if (k.type === 'Nexus') return !!bc.nexus && !(G && [G.p.player, G.p.opponent].some(q => q.spirits.includes(s))) && (k.families || []).includes('Grandwalker') && fxMatch(k, { name: bc.nexus.name });      // About Braves Q1 (p. 69): not while treated as a Spirit
   if (k.type === 'Spirit' && (k.effects || []).some(e => e.trigger === 'STATIC' && e.flag === 'CANT_BRAVE' && (!e.lv || e.lv.includes(lvNo(s))))) return false;      // v554 "can't Brave"
   return k.type === 'Spirit' && fxMatch(k, { name: bc.name, family: bc.family, costGe: bc.costGe, costLe: bc.costLe });
 }

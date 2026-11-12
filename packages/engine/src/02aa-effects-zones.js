@@ -47,7 +47,7 @@ function shedBrave(p, s, zone) {
   const k = CARDS[b.id], need = k.levels && k.levels.length ? minCores(k) : -1;
   if (need >= 0 && CARDS[s.id].type === 'Spirit' && p.reserve.n >= need && G && !G.over) {
     p.reserve.n -= need; b.cores = need; b.soul = false; b.exhausted = false; p.spirits.push(b);
-    s.keptBrave = { b, n: G.battleNo }; if (G.attacker === s) G.attacker = b; if (G.blocker === s) G.blocker = b;
+    if (!(G.attacker === s && (k.families || []).includes('Imagine'))) { s.keptBrave = { b, n: G.battleNo }; if (G.attacker === s) G.attacker = b; if (G.blocker === s) G.blocker = b; }      // About Braves Q3: an Imagine Brave does not continue the attack
     log(`${k.name} stays on the Field as a Spirit (${need} core${need === 1 ? '' : 's'} from the Reserve).`); return;
   }
   zone.push(b); log(`${CARDS[b.id].name} leaves the Field with it.`);

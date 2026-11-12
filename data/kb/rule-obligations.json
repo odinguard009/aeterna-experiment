@@ -347,7 +347,7 @@
       "rule": "When the combined Spirit leaves the Field the Brave goes to the same place.",
       "source": "Eternal Rule Manual VER.17.0 p. 36",
       "status": "partial",
-      "note": "Soul State: the Brave goes to the Trash (house reading). Brave-only removal is not wired; swaps are (Brave FAQ Q8, 2026-11-12: SWAP_HAND_WITH_FIELD hands the Brave to the swapped-in card or separates it, test RA-24). Audit 2026-11-12 (manual PDF p. 36, Brave FAQ Q3): the Brave now stays as a Spirit when the Reserve (with the leaving Spirit's cores) pays its Lv1 cores, and continues the attack/block (successor(), test rules_audit_core RA-15). House reading: no prompt, it always stays when it can (every leave path is synchronous); it stays refreshed; the Imaginary God Brave exception (does not continue the attack) is not built.",
+      "note": "Soul State: the Brave goes to the Trash (house reading). Brave-only removal is not wired; swaps are (Brave FAQ Q8, 2026-11-12: SWAP_HAND_WITH_FIELD hands the Brave to the swapped-in card or separates it, test RA-24). Audit 2026-11-12 (manual PDF p. 36, Brave FAQ Q3): the Brave now stays as a Spirit when the Reserve (with the leaving Spirit's cores) pays its Lv1 cores, and continues the attack/block (successor(), test rules_audit_core RA-15). House reading: no prompt, it always stays when it can (every leave path is synchronous); it stays refreshed; the Imagine Brave exception is built: an Imagine-family Brave stays but does not continue the attack (test rules_audit_core RA-38).",
       "test": "mech_brave_overcount.test.mjs:V15"
     },
     {
@@ -674,9 +674,9 @@
     {
       "id": "RA-ONCE-SAMENAME",
       "rule": "'This effect can only be used once per turn' is ruled as [Once per turn: Same Name]: one use per turn for all your cards with that card name",
-      "source": "Eternal manual FAQ \"Regarding Text Changes\" Q7 (p. 73)",
-      "status": "partial",
-      "note": "Audit 2026-11-12: the 11 cards whose plain 'once' effect is the only one printed with that exact phrase now carry sameName (BS21-012, BS24-051, BS25-036, BS35-081, BS36-050, BS42-RV009, BS42-RV011, BS43-X05, BS46-061, BS55-058, SD57-002). Not changed: about 259 effects printed 'Once per turn, ...' (keyword reminders such as Rush, older wording) and 14 with no once-per-turn wording on the card; Q7 does not name those, so they stay per card.",
+      "source": "Eternal manual FAQ \"Regarding Text Changes\" Q7 (p. 73); \"About Effects in General\" Q9 (p. 63)",
+      "status": "enforced",
+      "note": "Audit 2026-11-12: the 11 cards whose plain 'once' effect is the only one printed with that exact phrase now carry sameName (BS21-012, BS24-051, BS25-036, BS35-081, BS36-050, BS42-RV009, BS42-RV011, BS43-X05, BS46-061, BS55-058, SD57-002). Not changed: about 259 effects printed 'Once per turn, ...' (keyword reminders such as Rush, older wording) and 14 with no once-per-turn wording on the card; Effects FAQ Q9 rules 'Once per turn' / [Once per turn] per card (three same-name Spirits use it once each), so those stay per card as built.",
       "test": "rules_audit_core.test.mjs:RA-32"
     },
     {
@@ -718,6 +718,14 @@
       "status": "partial",
       "note": "Audit 2026-11-12: 5 cards whose '(During Attack) At the end of battle, ...' was compiled as When Attacks + END_BATTLE now use ALLY_BATTLE_END self (the level is read at the end of the battle; a When-Attacks negation no longer reaches it): 26RBS02-035, 26RBS03-002, 26RBS03-029, 26RSD01-001, 26RSD03-X01. The [LV2] '(During Attack) can't be blocked by ...' effects of 26RBS02-057, 26RBS03-045, 26RCB01-X03, 26RSD04-X01 now use CANT_BE_BLOCKED_BY duringLv (schema v634): the level is read when the block is declared (RA-37); 26RSD05-X01 works at every level, so no change. Still read at attack declaration: 26RSD06-X02 '[LV2] (During Attack) the attack reduces the Life by +1' (SYMBOL_PLUS for the battle) - differs only when its level changes during the battle; the When-Attacks negation still reaches the four duringLv effects. Q8 ('When Summoned' = this Spirit) and Q10 ('draw' = from your own Deck) already hold.",
       "test": "rules_audit_core.test.mjs:RA-36"
+    },
+    {
+      "id": "RA-BRAVE-TARGET",
+      "rule": "A Brave cannot combine with a Brave in Spirit form or with a Nexus that is treated as a Spirit",
+      "source": "Eternal manual FAQ \"About Braves\" Q1 (p. 69)",
+      "status": "enforced",
+      "note": "Audit 2026-11-12: braveFits already refused a Brave (type Brave is never a target), but a Grandwalker Nexus treated as a Spirit (GRANDPHOSIS, moved to p.spirits) still matched a Saga Brave's nexus clause; braveFits now refuses a Nexus that sits in either player's spirits list. Imagine Brave Q3 (no attack continuation) is in BRAVE-LEAVE (RA-38).",
+      "test": "rules_audit_core.test.mjs:RA-39"
     }
   ]
 }

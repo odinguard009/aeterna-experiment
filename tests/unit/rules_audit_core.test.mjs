@@ -498,3 +498,24 @@ test('RA-37 "[LV2] (During Attack) can\'t be blocked by Spirits with two cores o
   })()`);
   assert.deepEqual(r, [false, true, false]);
 });
+
+test('RA-38 an attacking Spirit combined with an Imagine Brave is destroyed: the Brave stays as a Spirit but does not continue the attack (About Braves Q3, p. 69)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${main}
+    const s = BS.mkInst('BS60-008'), b = BS.mkInst('PB17-X04'); s.cores = 1; s.brave = b; P.spirits = [s]; P.reserve.n = 0; G.battleNo = 11; G.attacker = s;
+    BS.removeSpirit(P, s, 'destroyed', true);
+    return [P.spirits.includes(b), G.attacker === b, successor(P, s) === b];
+  })()`);
+  assert.deepEqual(r, [true, false, false]);
+});
+
+test('RA-39 a Saga Brave cannot combine with a Grandwalker Nexus while that Nexus is treated as a Spirit; it can when the Nexus is a Nexus (About Braves Q1, p. 69)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${main}
+    const b = BS.mkInst('BS71-063'), n = BS.mkInst('BS71-CX03'); n.cores = 3; P.hand = [b];
+    P.nexus = [n]; P.spirits = []; const asNexus = BS.braveFits(b, n);
+    P.nexus = []; P.spirits = [n]; const asSpirit = BS.braveFits(b, n);
+    return [asNexus, asSpirit];
+  })()`);
+  assert.deepEqual(r, [true, false]);
+});
