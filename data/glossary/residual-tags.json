@@ -51599,14 +51599,6 @@
   "T_ATTACKS",
   "T_SUMMONED"
  ],
- "BS60-036": [
-  "A_SELF_TO_HAND",
-  "C_COUNTER",
-  "C_LEVEL",
-  "M_OPTIONAL",
-  "T_DESTROYED_OPP",
-  "T_MIRAGE_LIFE"
- ],
  "BS60-038": [
   "C_LEVEL",
   "K_ARMOR",
@@ -51890,19 +51882,6 @@
   "C_LEVEL",
   "M_OPTIONAL",
   "S_UNAFFECTED"
- ],
- "BS60-080": [
-  "C_COUNTER",
-  "C_LEVEL",
-  "M_OPTIONAL",
-  "T_MIRAGE_LIFE"
- ],
- "BS60-081": [
-  "A_COUNTER",
-  "C_LEVEL",
-  "C_OPP_TURN",
-  "S_UNAFFECTED",
-  "T_ALLY_SUMMONED"
  ],
  "BS60-082": [
   "A_COUNTER",

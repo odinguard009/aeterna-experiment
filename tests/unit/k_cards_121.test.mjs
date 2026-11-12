@@ -214,3 +214,25 @@ test('K-1726 BS60-062 When Attacks: below 5 counters a Nexus returns to the Hand
   assert.deepEqual([r.five.hand, r.five.nexus], [0, 1], j);
   assert.equal(r.left, 1, j);      // two with 5 cores or less destroyed, the 6-core one stays
 });
+
+test('K-1727 conditions counterGeOpp / oppCounterLe; Mirage END_STEP (BS60-036 draws only with counters >= the opponent\'s); BS60-081 lock and immunity follow the opposing counters', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const sp = Object.keys(BS.CARDS).find(id => id.startsWith('BS') && BS.CARDS[id].type === 'Spirit' && BS.CARDS[id].cost === 5 && (BS.CARDS[id].levels || []).length && !(BS.CARDS[id].effects || []).length);
+    const end = async (mine, theirs) => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key;
+      const m = BS.mkInst('BS60-036'); m.mirage = true; P.mirage = m; P.count = mine; O.count = theirs; P.hand = []; O.hand = [BS.mkInst(sp)];
+      await BS.fireFx(P, 'END_STEP', null, {}); return P.hand.length; };
+    const nex = async n => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = O.key;
+      const x = BS.mkInst('BS60-081'); x.cores = 1; P.nexus = [x]; P.spirits = []; O.count = n; const a = BS.mkInst(sp); a.cores = 1; O.spirits = [a];
+      const src = BS.mkInst(sp); return { lock: BS.cantAttack(O, a), imm: !!BS.fxImmune(P, x, { p: O, opp: P, src, ctx: {} }) }; };
+    const cond = (m, t, c) => { BS.testSetup(); const P = BS.G.p.player, O = BS.G.p.opponent; P.count = m; O.count = t; return BS.fxIf(P, O, c, {}); };
+    return { sp, ge: [end(2, 2), end(1, 2), end(0, 0)], low: await nex(4), high: await nex(5),
+      c: [cond(3, 3, { counterGeOpp: true }), cond(2, 3, { counterGeOpp: true }), cond(2, 3, { counterGeOpp: false }), cond(0, 4, { oppCounterLe: 4 }), cond(0, 5, { oppCounterLe: 4 })] };
+  })()`.replace('ge: [end(2, 2), end(1, 2), end(0, 0)]', 'ge: [await end(2, 2), await end(1, 2), await end(0, 0)]'));
+  const j = JSON.stringify(r);
+  assert.ok(r.sp, j);
+  assert.deepEqual(r.ge, [1, 0, 0], j);      // 2 vs 2: draws; 1 vs 2: no; 0 counters: no ("one counter or more")
+  assert.deepEqual([r.low.lock, r.low.imm], [true, true], j);
+  assert.deepEqual([r.high.lock, r.high.imm], [false, false], j);
+  assert.deepEqual(r.c, [true, false, true, true, false], j);
+});

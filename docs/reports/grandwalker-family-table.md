@@ -73,7 +73,7 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | BS68-CX01 The SorcererContractor Hades | Contract | 冥主 | Infernal Lord |  | 45 | 45 | 4 | 9% | 101 | 21 |
 | BS68-CX01 The SorcererContractor Hades | Contract | 眷属 | Devotee | yes | 287 | 287 | 75 | 26% | 290 | 75 |
 | BS68-CX01 The SorcererContractor Hades | Contract | 締皇 | Concluser | yes | 62 | 62 | 13 | 21% | 62 | 13 |
-| BS68-CX02 The SteelContractor Athena | Contract | 機人 | Android |  | 74 | 74 | 5 | 7% | 144 | 31 |
+| BS68-CX02 The SteelContractor Athena | Contract | 機人 | Android |  | 74 | 74 | 6 | 8% | 144 | 32 |
 | BS68-CX02 The SteelContractor Athena | Contract | 眷属 | Devotee | yes | 287 | 287 | 75 | 26% | 290 | 75 |
 | BS68-CX02 The SteelContractor Athena | Contract | 締皇 | Concluser | yes | 62 | 62 | 13 | 21% | 62 | 13 |
 | BS68-CX03 The ToolcraftContractor Kinich-Ahau | Contract | 動玩 | Puppet Beast |  | 26 | 26 | 1 | 4% | 34 | 4 |
@@ -188,7 +188,7 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | BS46-X10 Grandwalker Hera | Grandwalker | 呪鬼 | Ogre Wizard |  | 79 | 79 | 4 | 5% | 152 | 31 |
 | BS46-X10 Grandwalker Hera | Grandwalker | 界渡 | Worldswalker | yes | 200 | 200 | 14 | 7% | 200 | 14 |
 | BS46-X10 Grandwalker Hera | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |
-| BS46-X11 Grandwalker Athena | Grandwalker | 機人 | Android |  | 74 | 74 | 5 | 7% | 144 | 31 |
+| BS46-X11 Grandwalker Athena | Grandwalker | 機人 | Android |  | 74 | 74 | 6 | 8% | 144 | 32 |
 | BS46-X11 Grandwalker Athena | Grandwalker | 界渡 | Worldswalker | yes | 200 | 200 | 14 | 7% | 200 | 14 |
 | BS46-X11 Grandwalker Athena | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |
 | BS46-X12 Grandwalker Ra | Grandwalker | 想獣 | Imaginary Beast |  | 57 | 57 | 5 | 9% | 165 | 37 |

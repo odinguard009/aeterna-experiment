@@ -2108,16 +2108,63 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{mirage|Cost 2 ()}} During Set (Either End Step) When the number of cards in your Hand is equal or inferior to the opponent's, if you have one counter or more and have a number of counters equal or greater than that of the opponent's, you can draw a card.",
-   "[LV2][LV3] (When Depleted/Destroyed by the Opponent) You can return this Spirit to the Hand."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "END_STEP",
+    "zone": "mirage",
+    "optional": true,
+    "if": {
+     "handLeOpp": true,
+     "counterGe": 1,
+     "counterGeOpp": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "OPP_END_STEP",
+    "zone": "mirage",
+    "optional": true,
+    "if": {
+     "handLeOpp": true,
+     "counterGe": 1,
+     "counterGeOpp": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "alsoDepleted": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "SELF_TO_HAND"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS60-037",
@@ -4609,16 +4656,60 @@
   "mechanics": [
    "Mirage"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{mirage|Cost 2 ()}} During Set (Either End Step) When the number of cards in your Hand is equal or inferior to the opponent's, if you have one counter or more and have a number of counters equal or greater than that of the opponent's, you can draw a card.",
-   "[LV1] (Start of Opposing Attack Step) If you have a number of counters equal or greater than that of the opponent's, during this turn, your Life would only be reduced by one per attack."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "END_STEP",
+    "zone": "mirage",
+    "optional": true,
+    "if": {
+     "handLeOpp": true,
+     "counterGe": 1,
+     "counterGeOpp": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "OPP_END_STEP",
+    "zone": "mirage",
+    "optional": true,
+    "if": {
+     "handLeOpp": true,
+     "counterGe": 1,
+     "counterGeOpp": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "OPP_START_ATTACK",
+    "lv": [
+     1
+    ],
+    "if": {
+     "counterGeOpp": true
+    },
+    "actions": [
+     {
+      "do": "LIFE_CAP_ALL"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS60-081",
@@ -4646,17 +4737,80 @@
   "image": "BS60 081.png",
   "block": "60",
   "saga": 13,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] While the opponent has four or less counters, this Nexus is unaffected by opposing effects.",
-   "[LV1][LV2] (Your Turn) Once per turn, when your \"Golden Cloud\" family Spirit is summoned, either your counter +1, or you draw a card.",
-   "[LV2] (Opposing Attack Step) While the opponent has four or less counters, every opposing originally Cost 5/7 Spirit can't attack."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "oppCounterLe": 4
+    }
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Golden Cloud"
+     ]
+    },
+    "once": true,
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "COUNTER",
+         "n": 1
+        }
+       ],
+       [
+        {
+         "do": "DRAW",
+         "n": 1
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_ATTACK",
+    "to": "opp",
+    "lv": [
+     2
+    ],
+    "match": {
+     "costIn": [
+      5,
+      7
+     ],
+     "noUlt": true
+    },
+    "if": {
+     "oppCounterLe": 4
+    }
+   }
+  ]
  },
  {
   "id": "BS60-082",
