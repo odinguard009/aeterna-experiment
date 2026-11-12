@@ -24647,7 +24647,6 @@
     "BS58-060",
     "BS59-054",
     "BS59-057",
-    "BS60-069",
     "BS61-056",
     "BS61-058",
     "BS62-055",
@@ -24725,7 +24724,6 @@
     "BS58-060",
     "BS59-054",
     "BS59-057",
-    "BS60-069",
     "BS61-056",
     "BS61-058",
     "BS62-055",
@@ -63008,7 +63006,7 @@
     "name": "The GrandseaWarrior Orguard",
     "type": "Spirit",
     "cost": 6,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS61-056",

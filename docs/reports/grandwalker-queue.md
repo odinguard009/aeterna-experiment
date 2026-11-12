@@ -77,6 +77,6 @@ Rule (owner 2026-11-04): Nexus with 50 or fewer own-family cards (SD44+, pool fa
 | 71 | large | BS45-CP01 Bashin Toppa | OPEN, first | Ancient Dragon | 91 | 4 | open |
 | 72 | large | BS45-CP02 Rei the Number One Star | OPEN, first | Incarnate, Dragon | 92 | 12 | open |
 | 73 | large | BS45-X08 Grandwalker Isis | OPEN, first | Divine Spirit | 94 | 6 | open |
-| 74 | large | BS45-X09 Grandwalker Set | OPEN, first | Beast Head | 100 | 5 | open |
+| 74 | large | BS45-X09 Grandwalker Set | OPEN, first | Beast Head | 100 | 6 | open |
 | 75 | large | BS44-X07 Grandwalker Apollon | OPEN, first | Astral Dragon | 106 | 7 | open |
 | 76 | large | BS44-X08 Grandwalker Osiris | OPEN, first | Dark Snake | 72 | 7 | open |

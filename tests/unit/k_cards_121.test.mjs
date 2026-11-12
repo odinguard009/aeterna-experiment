@@ -1004,3 +1004,21 @@ test('K-1768 BS60-040: LV2 at the end of your Attack Step the counter can +1; at
   assert.equal(r.partial, false, j);
   assert.deepEqual(r.five, [5, 1, true], j); assert.deepEqual(r.four, [4, 0, true], j); assert.deepEqual(r.lv1, [4, 0, true], j);
 });
+
+test('K-1769 BS60-069: two Void cores on summon, +1 per PartnerShark Shack incl. pre-advent but not Soul State; LV2 attack destroys a Cost 5 or less Spirit then a Void core', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const ids = Object.keys(BS.CARDS), cheap = c => ids.find(id => { const k = BS.CARDS[id]; return k.type === 'Spirit' && !(k.effects || []).length && !k.token && k.cost === c; });
+    const go = async shacks => { ${setup} const b = BS.mkInst(cheap(3)); b.cores = 1; P.spirits = [b]; P.soulState = []; P.reserve.n = 0;
+      if (shacks) { const f = BS.mkInst('BS60-CX06'); f.cores = 1; P.spirits.push(f); b.under = [BS.mkInst('BS60-CX06')]; P.soulState = [BS.mkInst('BS60-CX06')]; }
+      const x = BS.mkInst('BS60-069'); P.hand = [x]; await BS.summonFree(P, x); await BS.flushBursts();
+      return P.spirits.reduce((s, f) => s + f.cores, 0) - (shacks ? 2 : 1); };
+    const atk = async c => { ${setup} const x = BS.mkInst('BS60-069'); x.cores = 4; P.spirits = [x]; P.reserve.n = 0; const v = BS.mkInst(cheap(c)); v.cores = 1; O.spirits = [v];
+      await BS.fireFx(P, 'ATTACKS', x, {}); await BS.flushBursts(); return [O.spirits.length, x.cores]; };
+    return { none: await go(false), three: await go(true), c5: await atk(5), c6: await atk(6), partial: BS.CARDS['BS60-069'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.equal(r.partial, false, j);
+  assert.equal(r.three - r.none, 2, j);
+  assert.deepEqual(r.c5, [0, 5], j); assert.deepEqual(r.c6, [1, 4], j);
+});
