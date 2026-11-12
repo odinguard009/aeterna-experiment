@@ -260,11 +260,12 @@ function unaffectedBy(owner, t, src) {
 /* v0.181 STATIC DRAW_PLUS {n} ("(Your Draw Step) You draw +N card(s)" / "increase the number of cards you draw by +N", optionally "If <cond>,"): extra cards in the owner's Draw Step */
 function drawPlusOf(p) {
   if (!G) return 0;
-  const opp = G.p[other(p.key)]; let n = 0;
+  const opp = G.p[other(p.key)], seen = new Set(); let n = 0;
   for (const src of fieldList(p)) {
     const L = lvNo(src);
     for (const { e } of fxEntries(src)) {
       if (e.trigger !== 'STATIC' || e.flag !== 'DRAW_PLUS' || (e.lv && !e.lv.includes(L)) || (e.oc && !ocActive(src)) || !fxIf(p, opp, e.if, { selfInst: src })) continue;
+      if (e.noStack) { if (seen.has(CARDS[src.id].name)) continue; seen.add(CARDS[src.id].name); }      // v594 (Can't Stack)
       n += e.n;
     }
   }

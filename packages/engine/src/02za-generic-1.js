@@ -13,3 +13,12 @@ FX_ACTIONS.BP_SET = { chk: a => Number.isInteger(a.n) && a.n >= 0 && a.n <= 3000
     const T = await pickOppSpirits(c, L, 1, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the opposing Spirit/Ultimate that becomes ${a.n} BP this turn (glowing).`); if (!T.length) return;
     const t = T[0]; t.bpSet = { t: G.turnNo, n: a.n, m: bpMods(t) }; c.ctx.did = true; log(`${CARDS[c.src.id].name}: ${poss(c.opp)} ${CARDS[t.id].name} becomes ${a.n} BP this turn.`); io.view({ type: 'board' });
   } };
+/* v594 REVEAL_OPP_TOP_COUNTER {per}: "reveal a card from the opposing decktop. For every <per> cost that card has, your counter +1. Return the revealed card to the deckbottom" (BS60-052). */
+FX_ACTIONS.REVEAL_OPP_TOP_COUNTER = { chk: a => Number.isInteger(a.per) && a.per >= 1 && a.per <= 5 && Object.keys(a).every(k => ['do', 'if', 'per'].includes(k)),
+  txt: a => `reveal a card from the opposing decktop, counter +1 for every ${a.per} cost it has, then return it to the deckbottom`,
+  can: c => c.opp.deck.length > 0,
+  run: async (c, a) => {
+    const t = c.opp.deck.shift(); c.ctx.did = !!t; if (!t) return;
+    const k = CARDS[t.id], n = Math.floor((k.cost || 0) / a.per); log(`${CARDS[c.src.id].name}: reveals ${k.name} (cost ${k.cost || 0}) from ${poss(c.opp)} decktop; it returns to the deckbottom.`); c.opp.deck.push(t);
+    if (n) await FX_ACTIONS.COUNTER.run(c, { n });
+  } };

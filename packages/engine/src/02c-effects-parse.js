@@ -243,7 +243,7 @@ function parseEffects(arr) {
       if (e.flag === 'CAMOU') { if (!Number.isInteger(e.n) || e.n < 1 || e.n > 5) return { error: 'CAMOU needs a whole-number "n" (1-5)' }; o.n = e.n; }      // v158
       if (e.flag === 'DRAW_PLUS') {                               // v0.181 extra cards in your Draw Step
         if (!Number.isInteger(e.n) || e.n < 1 || e.n > 3) return { error: 'DRAW_PLUS needs a whole-number "n" (1-3)' };
-        o.n = e.n;
+        o.n = e.n; if (e.noStack === true) o.noStack = true;      // v594 (Can't Stack)
       }
       if (e.flag === 'RUMBLE_PLUS') {                             // v210 "the number of cards specified by your Rumble gets +n"
         if (!Number.isInteger(e.n) || e.n < 1 || e.n > 3) return { error: 'RUMBLE_PLUS needs a whole-number "n" (1-3)' };

@@ -338,3 +338,42 @@ test('K-1732 DESTROY nexus + match (BS60-027: a Grandwalker Nexus of Cost 3 or l
   assert.deepEqual(r.none, [r.G3], j);
   assert.deepEqual(r.l, [true, false, false, true], j);
 });
+
+test('K-1733 REVEAL_OPP_TOP_COUNTER (BS60-052 Main Step): +1 counter for every 3 cost of the revealed opposing card, which goes to the deckbottom', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const K = BS.CARDS, ids = Object.keys(K).filter(k => k.startsWith('BS') && !K[k].token && K[k].type === 'Spirit');
+    const run = async cost => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key; P.count = 0;
+      const m = BS.mkInst('BS60-052'); m.cores = 1; P.spirits = [m]; O.deck = cost == null ? [] : [ids.find(k => K[k].cost === cost), ids.find(k => K[k].cost === 1)].map(k => BS.mkInst(k));
+      const top = O.deck[0]; const c = { p: P, opp: O, src: m, ctx: {} }; await BS.FX_ACTIONS.REVEAL_OPP_TOP_COUNTER.run(c, { do: 'REVEAL_OPP_TOP_COUNTER', per: 3 });
+      return { count: P.count, bottom: !top || O.deck[O.deck.length - 1] === top, did: c.ctx.did }; };
+    const chk = BS.FX_ACTIONS.REVEAL_OPP_TOP_COUNTER.chk;
+    return { c7: await run(7), c2: await run(2), none: await run(null), chk: [chk({ do: 'x', per: 3 }), chk({ do: 'x', per: 0 }), chk({ do: 'x', per: 3, n: 1 })] };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.deepEqual(r.c7, { count: 2, bottom: true, did: true }, j);
+  assert.deepEqual(r.c2, { count: 0, bottom: true, did: true }, j);
+  assert.equal(r.none.did, false, j); assert.equal(r.none.count, 0, j);
+  assert.deepEqual(r.chk, [true, false, false], j);
+});
+
+test('K-1734 BS60-074 Ederra: Deployed counts and destroys a 5000 BP Spirit; LV2 Draw Step +1 (Can\'t Stack) and a discard below five counters; unaffected while the opponent has four or less counters', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const K = BS.CARDS, ids = Object.keys(K).filter(k => k.startsWith('BS') && !K[k].token && K[k].type === 'Spirit' && (K[k].levels || []).length && !(K[k].effects || []).length);
+    const low = ids.find(k => K[k].levels[0].bp <= 5000 && K[k].cost <= 3), high = ids.find(k => K[k].levels[0].bp >= 6000 && K[k].cost <= 6);
+    const setup = () => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key; return { G, P, O }; };
+    const dep = async () => { const { P, O } = setup(); const x = BS.mkInst('BS60-074'); x.cores = 0; P.nexus = [x]; P.count = 0;
+      const a = BS.mkInst(low), b = BS.mkInst(high); a.cores = b.cores = 1; O.spirits = [a, b]; await BS.fireFx(P, 'SUMMONED', x, {}); return { count: P.count, a: O.spirits.includes(a), b: O.spirits.includes(b) }; };
+    const drawStep = async n => { const { G, P } = setup(); G.step = 2; P.nexus = [0, 1].map(() => { const x = BS.mkInst('BS60-074'); x.cores = 1; return x; }); P.count = n;
+      const plus = BS.drawPlusOf(P); P.hand = [BS.mkInst(low), BS.mkInst(low)]; await BS.fireFx(P, 'DRAW_STEP', null, {}); return { plus, hand: P.hand.length }; };
+    const imm = n => { const { P, O } = setup(); const x = BS.mkInst('BS60-074'); x.cores = 0; P.nexus = [x]; O.count = n; const s = BS.mkInst(low); return !!BS.fxImmune(P, x, { p: O, opp: P, src: s, ctx: {} }); };
+    return { low, high, dep: await dep(), d4: await drawStep(4), d5: await drawStep(5), imm: [imm(4), imm(5)] };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.ok(r.low && r.high, j);
+  assert.deepEqual(r.dep, { count: 1, a: false, b: true }, j);
+  assert.deepEqual(r.d4, { plus: 1, hand: 1 }, j);      // two copies: still +1; one discard (two copies of a Can't Stack effect discard once)
+  assert.deepEqual(r.d5, { plus: 1, hand: 2 }, j);
+  assert.deepEqual(r.imm, [true, false], j);
+});
