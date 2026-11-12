@@ -24940,7 +24940,7 @@
   "rcode": "AX",
   "contractAdvent": {
    "family": "Thunderive",
-   "costGe": 8,
+   "counterGe": 8,
    "soulTo": true,
    "turn": "EITHER"
   },

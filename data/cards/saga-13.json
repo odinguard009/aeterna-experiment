@@ -2435,7 +2435,7 @@
    "family": [
     "Silver Contract"
    ],
-   "costGe": 3,
+   "counterGe": 3,
    "turn": "EITHER"
   },
   "overCount": {
@@ -3158,7 +3158,7 @@
    "family": [
     "Cloud Contract"
    ],
-   "costGe": 3,
+   "counterGe": 3,
    "turn": "EITHER"
   },
   "overCount": {
@@ -10373,7 +10373,7 @@
     "Flame Contract",
     "Lava Fish"
    ],
-   "costGe": 3,
+   "counterGe": 3,
    "turn": "EITHER"
   },
   "overCount": {

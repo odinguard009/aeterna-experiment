@@ -83,3 +83,17 @@ test('K-1718 BS60-057 During OC (6 counters): When Attacks summons a Golden Clou
   assert.deepEqual([r.below.oc, r.below.hand, r.below.field], [false, 1, 1], j);
   assert.deepEqual([r.at.oc, r.at.hand, r.at.field], [true, 0, 2], j);
 });
+
+test('K-1719 "Contract Advent: <family> & C3 or more" counts YOUR COUNTERS (official Q&A BS65-005), not the target cost (BS60-057, BS62-011)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key; G.step = 5;
+    const host = Object.keys(BS.CARDS).find(id => BS.CARDS[id].type === 'Spirit' && (BS.CARDS[id].families || []).includes('Cloud Contract') && id !== 'BS60-057' && (BS.CARDS[id].levels || []).length);
+    const h = BS.mkInst(host); h.cores = 2; P.spirits = [h]; const adv = BS.mkInst('BS60-057'); P.hand = [adv]; P.reserve.soul = true;
+    P.count = 2; const two = BS.contractAdventTargets(P, adv, 'flash').length; P.count = 3; const three = BS.contractAdventTargets(P, adv, 'flash').length;
+    return { host, hostCost: host && BS.CARDS[host].cost, two, three, ca: [BS.CARDS['BS60-057'].contractAdvent, BS.CARDS['BS62-011'].contractAdvent, BS.CARDS['BS60-045'].contractAdvent] };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.ok(r.host, j);
+  assert.equal(r.two, 0, j); assert.equal(r.three, 1, j);      // the host is legal only once you have 3 counters
+  assert.deepEqual(r.ca.map(c => [c.counterGe, c.costGe]), [[3, undefined], [3, undefined], [3, undefined]], j);
+});

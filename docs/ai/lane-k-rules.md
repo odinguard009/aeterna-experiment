@@ -17,6 +17,10 @@
 - **Release** when new complete cards since the last release reach 100 (the count `session_start.sh` prints): minor version bump, CHANGELOG, README, GitHub Release as in `docs/ai/release.md`; never wait for 200. Reports and CHANGELOG name the product and wave (e.g. "BS61 wave, 23/94").
 - **Kept as research only:** the Grandwalker data (`data/kb/grandwalker-nexus.json`, `docs/reports/grandwalker-*.md`, `tools/grandwalker_data.py` + its `--check`, `tools/grandwalker_queue.py`) and the finished groups of `data/kb/lane-k-priority.json` (`tools/priority_queue.py` keeps its report as history).
 
+## Contract data rule (2026-11-12)
+
+- **"<family> & C N or more"** in a Contract / Advent condition (《契約煌臨：雲契約＆C3以上》) means **your counter is N or more** (official Q&A on BS65-005 / BS65-077: "自分のカウント5以下でも" for a C6 card), so it is `contractAdvent.counterGe`, never `costGe` ("Cost N or more" written out stays `costGe`). **OC** (`overCount.count`) comes from the official line 《OC条件：カウントN以上》 in `data/sources/official-fields.json` (textJp); "During OC" effects carry `"oc": true`. Fixed 2026-11-12: BS60-045, BS60-057, BS62-011, BS75-AX02 had `costGe`.
+
 ## Family data rule (owner, 2026-11-05):
 
 - **Family data rule (owner, 2026-11-05):** `data/sources/official-fields.json` does not list every library card (AX/TX/CP/P cards and some BS73-BS77 numbers are absent or have no family), so any list built from it (Grandwalker KB, queue, family reports) must also take library cards by their English `families` field when official-fields has no family for the card (official wins when it has one); counts that say "done" are checked against the library. `python3 tools/grandwalker_data.py` fails (exit 2) on a coverage gap and `--check` is in `pre_release_check.sh`; run it after every library change. Revert note: delete this bullet and the fallback block in `tools/grandwalker_data.py`.

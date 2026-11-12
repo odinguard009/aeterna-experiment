@@ -2,16 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { sharedBoard } from './lib/node_board.mjs';
 
-test('K-1071 BS75-AX02 Grand-Sagitto-Nova: UTadvent needs a Cost 8+ Thunderive and the Soul Core in the Reserve/Trash, which ends up on the adventing card', async () => {
+test('K-1071 BS75-AX02 Grand-Sagitto-Nova: UTadvent needs 8+ counters ("Thunderive & C8 or more": C = your count, official Q&A BS65-005), a Thunderive and the Soul Core in the Reserve/Trash, which ends up on the adventing card', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key; G.step = 5; G.fxBy = P.key;
     const big = BS.mkInst('BS75-051'); big.cores = 3; const small = BS.mkInst('BS75-046'); small.cores = 3; P.spirits = [small, big]; O.spirits = [];
     const adv = BS.mkInst('BS75-AX02'); P.hand = [adv]; P.reserve.soul = true; P.trashCores.soul = false;
+    P.count = 7; const low = BS.contractAdventTargets(P, adv, 'flash').length; P.count = 8;
     const t = BS.contractAdventTargets(P, adv, 'flash').map(x => x.uid);
     P.reserve.soul = false; P.trashCores.soul = false; const none = BS.contractAdventTargets(P, adv, 'flash').length; P.trashCores.soul = true;
     const ok = await BS.doContractAdvent(P, adv, big, 'flash');
-    return { t, bigUid: big.uid, smallUid: small.uid, none, ok, onField: P.spirits.includes(adv), under: adv.under.includes(big), soul: adv.soul, trash: P.trashCores.soul, partial: BS.CARDS['BS75-AX02'].partial }; })()`);
-  assert.equal(r.partial, false, JSON.stringify(r)); assert.deepEqual(r.t, [r.bigUid], JSON.stringify(r)); assert.equal(r.none, 0, JSON.stringify(r));
+    return { low, t, bigUid: big.uid, smallUid: small.uid, none, ok, onField: P.spirits.includes(adv), under: adv.under.includes(big), soul: adv.soul, trash: P.trashCores.soul, partial: BS.CARDS['BS75-AX02'].partial }; })()`);
+  assert.equal(r.partial, false, JSON.stringify(r)); assert.equal(r.low, 0, JSON.stringify(r)); assert.deepEqual(r.t.sort(), [r.smallUid, r.bigUid].sort(), JSON.stringify(r)); assert.equal(r.none, 0, JSON.stringify(r));
   assert.equal(r.ok, true, JSON.stringify(r)); assert.equal(r.onField, true); assert.equal(r.under, true); assert.equal(r.soul, true); assert.equal(r.trash, false);
 });
 
