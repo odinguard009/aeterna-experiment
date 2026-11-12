@@ -8736,8 +8736,8 @@ Object.assign(FX_ACTIONS, {      // v283 "Gain n core(s) on target Spirit you co
   /* v290 "Put a core from the Void to this Nexus/Spirit." */
   VOID_TO_SELF: { chk: a => Object.keys(a).every(k => ['do', 'if', 'n'].includes(k)) && (a.n == null || (Number.isInteger(a.n) && a.n >= 1 && a.n <= 3)),
     txt: a => `put ${a.n || 1} core${(a.n || 1) === 1 ? '' : 's'} from the Void to this card`,
-    can: c => c.p.void > 0 && fieldList(c.p).includes(c.src),
-    run: async (c, a) => { const m = Math.min(a.n || 1, c.p.void); c.ctx.did = m > 0 && fieldList(c.p).includes(c.src); if (!c.ctx.did) return; c.p.void -= m; c.src.cores += m; log(`${CARDS[c.src.id].name}: ${m} core${m === 1 ? '' : 's'} go from the Void onto it.`); io.view({ type: 'board' }); } },
+    can: c => fieldList(c.p).includes(c.src),      // the Void is unlimited (takeFromVoid); p.void starts at 0
+    run: async (c, a) => { c.ctx.did = fieldList(c.p).includes(c.src); if (!c.ctx.did) return; const m = takeFromVoid(c.p, a.n || 1); c.src.cores += m; log(`${CARDS[c.src.id].name}: ${m} core${m === 1 ? '' : 's'} go from the Void onto it.`); io.view({ type: 'board' }); } },
 });
 
 /* v310 BLOCKER_UNAFFECTED: "During this turn, a blocking Spirit you control is unaffected by opposing cards' effects." Marks blockUnaffTurn on the player; fxImmune treats the current blocker (G.blocker) as immune to every opposing effect while the mark matches the turn. */
