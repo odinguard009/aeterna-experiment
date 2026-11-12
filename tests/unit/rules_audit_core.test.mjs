@@ -449,3 +449,28 @@ test('RA-33 a used "once per turn" effect stays used in Soul State and resets wh
   })()`);
   assert.deepEqual(r, [true, true, true, false]);
 });
+
+test('RA-34 "Draw two cards. Then, discard two cards": when the draw is locked you still discard (Text Changes Q4, p. 73)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${main} P.cpu = true;
+    const lk = BS.mkInst('BS08-047'); lk.cores = BS.CARDS['BS08-047'].levels[0].cores; O.spirits = [lk];
+    const s = BS.mkInst('BS32-049'); s.cores = BS.CARDS['BS32-049'].levels[0].cores; P.spirits = [s];
+    P.deck = Array.from({ length: 5 }, () => BS.mkInst('BS32-049')); P.hand = Array.from({ length: 3 }, () => BS.mkInst('BS32-049'));
+    await BS.fireFx(P, 'ATTACKS', s); const locked = [P.hand.length, P.deck.length];
+    O.spirits = []; P.hand = Array.from({ length: 3 }, () => BS.mkInst('BS32-049')); s.fxUsed = {};
+    await BS.fireFx(P, 'ATTACKS', s);
+    return [locked, [P.hand.length, P.deck.length]];
+  })()`);
+  assert.deepEqual(r, [[1, 5], [3, 3]]);
+});
+
+test('RA-35 an opposing "send 1 core from a Spirit to the Trash" on a Spirit with the Soul Core and one core takes the normal core; the Soul Core stays (Soul Core FAQ Q3, p. 65: the owner chooses)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${main}
+    const sid = Object.keys(BS.CARDS).find(k => BS.CARDS[k].type === 'Spirit' && BS.CARDS[k].levels && BS.CARDS[k].levels[0].cores === 1 && !(BS.CARDS[k].effects || []).length);
+    const s = BS.mkInst(sid); s.cores = 1; s.soul = true; P.spirits = [s]; P.trashCores = { n: 0, soul: false };
+    const o = BS.mkInst(sid); O.spirits = [o]; await BS.FX_ACTIONS.OPP_CORES_TO_TRASH.run({ p: O, opp: P, src: o, ctx: {} }, { total: 1 });
+    return [s.cores, s.soul, P.trashCores.n, P.trashCores.soul, P.spirits.includes(s)];
+  })()`);
+  assert.deepEqual(r, [0, true, 1, false, true]);
+});

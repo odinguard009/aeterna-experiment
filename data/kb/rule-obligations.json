@@ -686,6 +686,30 @@
       "status": "enforced",
       "note": "Audit 2026-11-12: the per-card use mark (fxUsed) was never cleared, so a Spirit returned to the Hand and summoned again in the same turn could not use the effect. summon() and summonFree() now clear it; Soul State and Advent Sources keep it. Same Name marks are per player and card name and are not cleared. Q1 (the Contract card is one of the 40 and of the 3 copies) and Q2 (a discarded Contract card goes to the Trash, not Soul State) were already met (newPlayer takes it from the deck list; Soul State only from 06 leave-by-opponent).",
       "test": "rules_audit_core.test.mjs:RA-33"
+    },
+    {
+      "id": "RA-DRAW-DISCARD",
+      "rule": "'Draw X cards. Then, discard Y cards' (now 'After you draw X cards, discard Y'): you still discard when you could not draw",
+      "source": "Eternal manual FAQ \"Regarding Text Changes\" Q4 (p. 73)",
+      "status": "enforced",
+      "note": "Audit 2026-11-12: DRAW reports done even when draw() returns 0 (NO_DRAW_OUTSIDE lock, empty deck), so the DISCARD_HAND with if.prev that follows it (19 effects) still runs. No code change.",
+      "test": "rules_audit_core.test.mjs:RA-34"
+    },
+    {
+      "id": "RA-SOUL-CHOICE",
+      "rule": "An opposing effect that moves N cores from your Spirit: you choose which cores, the Soul Core or a normal core",
+      "source": "Eternal manual FAQ \"About the Soul Core\" Q3 (p. 65)",
+      "status": "equivalent",
+      "note": "Audit 2026-11-12: OPP_CORES_TO_TRASH and the other opposing core-takers move normal cores only (.cores never holds the Soul Core), which is the owner's better choice in every case found; no prompt asks the owner. Q2 (Void effects skip the Soul Core) holds for the same reason.",
+      "test": "rules_audit_core.test.mjs:RA-35"
+    },
+    {
+      "id": "RA-BURST-DECLARE",
+      "rule": "A Burst is declared at the timing of the event that met its condition, together with that event's other triggered effects, defending player first; it cannot wait for a later point",
+      "source": "Eternal manual FAQ \"About Burst\" Q2, Q5 (p. 70)",
+      "status": "equivalent",
+      "note": "Audit 2026-11-12: the event queues the Burst check at once (G.burstQ); flushBursts resolves declared Bursts after the event's non-Burst triggered effects (JP 17.0 revision notice item 6), the non-turn player's first. Declining is allowed (Q2); a later condition can activate it again. No code change.",
+      "test": "burst_order.test.mjs:B552-03"
     }
   ]
 }
