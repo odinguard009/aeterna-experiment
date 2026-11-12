@@ -32,7 +32,7 @@ toSoulState, chooseCard, bounceCard, shedBrave
 ## packages/engine/src/02b-effects-actions.js (147 lines, ~6.6k tokens)
 FX_ACTIONS
 
-## packages/engine/src/02c-effects-parse.js (375 lines, ~13.6k tokens)
+## packages/engine/src/02c-effects-parse.js (376 lines, ~13.6k tokens)
 canPlaceFree, canPlaceBraveFree, trashSummonLock, freeSummonLocked, summonFree, canPlacePaid, canPlaceBy, summonPaid, tributePay, summonBy, PER_TXT, fxDescribe, BURST_WHEN, parseCond, parseActionList, parseBurst, parseEffects
 
 ## packages/engine/src/02d-effects-resolve.js (516 lines, ~12.6k tokens)
@@ -50,7 +50,7 @@ deckSummonOffer, _pn
 ## packages/engine/src/02h-effects-magic.js (234 lines, ~6.1k tokens) — v0.41 MAGIC effect types (Dana Draw, Whirling Tide, Magic Bullet, Hades Disaster, Thunder Counter, Lightning Tempest).
 endAttackLocked, _matchTxt, gwCorePlus, trashMirageSet, sentToTrashFx, abTaxOn, abTaxOK, payAbTax, oppAttackHandFx, lifeHandFx, braveSummonedFx, braveSummonedEvs
 
-## packages/engine/src/02i-effects-keywords.js (81 lines, ~1.9k tokens) — v0.49 KEYWORD EFFECTS as engine data (session D, part 1): High Speed, Crush, Holy Life.
+## packages/engine/src/02i-effects-keywords.js (82 lines, ~2.1k tokens) — v0.49 KEYWORD EFFECTS as engine data (session D, part 1): High Speed, Crush, Holy Life.
 hsCost, highSpeedOK, fsNexus, highSpeedSources, highSpeedSummon, cpuHighSpeed, _nmK
 
 ## packages/engine/src/02j-effects-accel.js (121 lines, ~2.2k tokens) — v0.50 KEYWORD EFFECTS part 2 (session D): Accel and Silver Wheel.
@@ -89,13 +89,13 @@ dtBoost, lifeGuardFx
 ## packages/engine/src/02u-effects-form-change.js (54 lines, ~1.6k tokens) — FORM CHANGE (v0.135.0, schema v8; Kamen Rider cross-over cards): {{F Change|"X" & Cost N}} {{Invoke|Main}}
 fcCands, costAltExhaustPick, costAltActive, grandFieldColors, cardHasKeyword, magicTaxOn, magicTaxHit, magicTaxPay
 
-## packages/engine/src/02v-effects-lane-k.js (620 lines, ~14.8k tokens)
+## packages/engine/src/02v-effects-lane-k.js (620 lines, ~14.9k tokens)
 coresFromSpirits, canPursuit
 
 ## packages/engine/src/02w-effects-indra.js (333 lines, ~7.6k tokens)
 symFixedOnSummon, fxLockBusy, fxLocked, leaveSummonOffer, mirageNexusOf, mirageShield, mirageCoreSafe, bounceLocked, soulDeployOffer, soulEnterHook, destroyUnpreventable, unprevPred, nexusShielded, nexusVoided, mirageSummonOffer, symReplaced, rebirthAfter, fxPickRaw, tenmaRedirect, BURST_TYPES, trashLocked
 
-## packages/engine/src/02x-effects-soul-magic.js (488 lines, ~12.5k tokens)
+## packages/engine/src/02x-effects-soul-magic.js (488 lines, ~12.6k tokens)
 magicFromSoul, magicSoulSrc, fromCols, soulBurstCheck, isGwNexus, gwNexusCount, gpShield, gpBattleSafe, drawOneOnly, nyxNexus, lvCostUp, nexusCoresDown, trashCoreGw, muddyDraw, coreWatchBegin, coreWatchEnd, ownReturned, bounceCost, magicLike, trashFlashOK, handUpLocked, soulUnaff, mirageEndLock, nsfOK, nsfPay
 
 ## packages/engine/src/02y-effects-khaos.js (463 lines, ~14.9k tokens)

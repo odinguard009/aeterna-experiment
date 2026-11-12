@@ -26,15 +26,15 @@ FX_ACTIONS.OWN_LIFE_TO_VOID = {
   } };
 /* v275 HAND_TO_REMOVED {match}: cost "By putting a <X> card from your Hand face-up onto the Removed Zone, ..." (ctx.did = false when the Hand has no such card). */
 FX_ACTIONS.HAND_TO_REMOVED = {
-  chk: a => (hasMatch(a.match) || a.any === true) && Object.keys(a).every(k => ['do', 'if', 'match', 'any'].includes(k)),      // v445 any: a card of any kind (face-down)
-  txt: () => 'put a matching card from your Hand face-up onto the Removed Zone',
-  cands: (c, a) => c.p.hand.filter(h => h !== c.src && fxMatch(CARDS[h.id], a.match)),
+  chk: a => (hasMatch(a.match) || a.any === true) && Object.keys(a).every(k => ['do', 'if', 'match', 'any', 'from'].includes(k)) && (a.from == null || a.from === 'handOrTrash'),      // v445 any: a card of any kind (face-down); v636 from 'handOrTrash' ("by banishing a <X> card from your Hand/Trash")
+  txt: a => `put a matching card from your ${a.from ? 'Hand/Trash' : 'Hand'} face-up onto the Removed Zone`,
+  cands: (c, a) => c.p.hand.concat(a.from ? c.p.trash : []).filter(h => h !== c.src && fxMatch(CARDS[h.id], a.match)),
   can: (c, a) => FX_ACTIONS.HAND_TO_REMOVED.cands(c, a).length > 0,
   run: async (c, a) => {
     const L = FX_ACTIONS.HAND_TO_REMOVED.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
     const d = c.p.cpu ? L.slice().sort((x, y) => CARDS[x.id].cost - CARDS[y.id].cost)[0] : await chooseCard(c, L, `✨ ${CARDS[c.src.id].name}`, 'Choose a card from your Hand to put onto the Removed Zone.', false);
-    if (!d || !c.p.hand.includes(d)) { c.ctx.did = false; return; }
-    removeFrom(c.p.hand, d); c.p.removed.push(d);
+    if (!d || (!c.p.hand.includes(d) && !c.p.trash.includes(d))) { c.ctx.did = false; return; }
+    removeFrom(c.p.hand.includes(d) ? c.p.hand : c.p.trash, d); c.p.removed.push(d);
     if (G && G.evQ && !G.over) G.evQ.push({ type: 'REMOVED', key: c.p.key });
     log(`${CARDS[c.src.id].name}: ${who(c.p)} ${c.p.cpu ? 'puts' : 'put'} ${CARDS[d.id].name} face-up onto the Removed Zone.`); io.view({ type: 'board' });
   } };

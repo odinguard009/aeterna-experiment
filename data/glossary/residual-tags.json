@@ -51401,14 +51401,6 @@
   "M_UP_TO",
   "T_SUMMONED"
  ],
- "BS60-033": [
-  "A_NO_BURST",
-  "A_SUMMON_FREE",
-  "A_VOID",
-  "C_LEVEL",
-  "K_BURST",
-  "M_BY_DOING"
- ],
  "BS60-039": [
   "A_BP_PLUS",
   "A_REVEAL_DECK",
@@ -51580,29 +51572,6 @@
   "M_UNSTACKABLE",
   "S_UNAFFECTED",
   "T_SUMMONED"
- ],
- "BS60-CX03": [
-  "A_NO_BURST",
-  "A_VOID",
-  "C_LEVEL",
-  "K_ADVENT",
-  "K_BURST",
-  "T_ATTACKS"
- ],
- "BS60-CX04": [
-  "A_BANISH",
-  "A_VOID",
-  "C_LEVEL",
-  "K_ADVENT",
-  "T_ATTACKS"
- ],
- "BS60-CX05": [
-  "A_COUNTER",
-  "A_SUMMON_FREE",
-  "C_LEVEL",
-  "C_OPP_TURN",
-  "K_ADVENT",
-  "M_OPTIONAL"
  ],
  "BS60-CX06": [
   "A_COUNTER",

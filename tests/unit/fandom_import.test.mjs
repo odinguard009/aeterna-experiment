@@ -112,7 +112,7 @@ test('I23 Token rows are left out (tokens live in data/cards/tokens.json)', () =
 });
 test('I24 Contract/Burst variants keep the base type and a flag', () => {
   const flagged = all.filter(c => c.flags.length);
-  assert.ok(flagged.length >= 60);
+  assert.ok(flagged.length >= 50);      // 2026-11-12: was 60; promoted cards leave staging (BS60-CX03..CX05 went to the pack)
   for (const c of flagged) assert.ok(TYPES.has(c.type), c.id);
   assert.ok(all.some(c => c.flags.includes('contract')) && all.some(c => c.flags.includes('burst')));
 });

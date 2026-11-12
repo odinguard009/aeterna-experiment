@@ -1,0 +1,68 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { sharedBoard } from './lib/node_board.mjs';
+
+// Lane K S-0528, BS60 wave (2026-11-12).
+const setup = `BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key; G.turnNo = 3; G.step = 5;`;
+
+test('K-1780 BS60-033 Longhorn Falcon: Flash summon by sending two cores from Rin Jivre to the Void (not with one core, not once per turn); attacking Winged/Hunter Beast locks opposing Bursts', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${setup}
+    const rin = BS.mkInst('BS59-CP08'); rin.cores = 1; P.nexus = [rin]; P.reserve.n = 2; P.reserve.soul = false;
+    const a = BS.mkInst('BS60-033'), b = BS.mkInst('BS60-033'); P.hand = [a, b];
+    const one = highSpeedOK(P, a); rin.cores = 5;
+    await highSpeedSummon(P, a); const v1 = rin.cores, on = P.spirits.includes(a), res = P.reserve.n;
+    const again = highSpeedOK(P, b);
+    G.attacker = a; const lock = [burstLocked(O), burstLocked(P)]; G.attacker = null;
+    return { one, v1, on, res, again, lock, partial: BS.CARDS['BS60-033'].partial }; })()`);
+  assert.deepEqual(r, { one: false, v1: 3, on: true, res: 1, again: true, lock: [true, false], partial: false }, JSON.stringify(r));
+});
+
+test('K-1781 BS60-CX03 The PartnerWolf Lampo: Contract card; its Contract Pre-Advent effects work on the Contract Advented Spirit (counter +2, a Void core, Burst lock); a non-Jade Thunder attacker does not lock', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${setup}
+    const cx = BS.mkInst('BS60-CX03'); cx.cores = 1; P.spirits = [cx]; P.count = 1; P.reserve.n = 0; P.reserve.soul = true;
+    const adv = BS.mkInst('BS60-029'); P.hand = [adv];
+    const ok = await doContractAdvent(P, adv, cx, 'fx');
+    const c0 = P.count, k0 = adv.cores; await BS.fireFx(P, 'ATTACKS', adv, {});
+    G.attacker = adv; const lock = burstLocked(O);
+    const plain = BS.mkInst(Object.keys(BS.CARDS).find(i => BS.CARDS[i].type === 'Spirit' && !(BS.CARDS[i].families || []).includes('Jade Thunder') && (BS.CARDS[i].levels || []).length)); plain.cores = 1; P.spirits.push(plain);
+    G.attacker = plain; const lockPlain = burstLocked(O); G.attacker = null;
+    return { contract: BS.CARDS['BS60-CX03'].contract, ok, count: P.count - c0, core: adv.cores - k0, lock, lockPlain }; })()`);
+  assert.deepEqual(r, { contract: true, ok: true, count: 2, core: 1, lock: true, lockPlain: false }, JSON.stringify(r));
+});
+
+test('K-1782 BS60-CX04 The PartnerMachine Stark: Main Step Activate (counter +1, a Void core to the Trash) once per turn; Once per game banish a Silver Zero card from Hand/Trash to activate a set Silver Zero Burst; a non-Silver Zero Burst stays set', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const other = Object.keys(BS.CARDS).find(i => BS.CARDS[i].burst && !BS.CARDS[i].partial && BS.CARDS[i].type === 'Magic' && !(BS.CARDS[i].families || []).includes('Silver Zero'));
+    const mk = async (burstId) => { ${setup} const cx = BS.mkInst('BS60-CX04'); cx.cores = 1; P.spirits = [cx]; P.count = 0; P.void = 20; P.reserve.n = 5;
+      const b = BS.mkInst(burstId); b.face = false; P.burst = b; P.hand = [BS.mkInst('BS60-042')]; P.removed = []; return { G, P, O, cx }; };
+    let { G, P, cx } = await mk(other);
+    await BS.fireFx(P, 'ATTACKS', cx, {}); const neg = [!!P.burst, P.hand.length, P.removed.length];
+    ({ G, P, cx } = await mk('BS60-092'));
+    const act = activatable(P, cx, 'MAIN'); const t0 = P.trashCores.n; await activateFx(P, cx, act[0].idx);
+    const main = [act.length, P.count, P.trashCores.n - t0, activatable(P, cx, 'MAIN').length];
+    await BS.fireFx(P, 'ATTACKS', cx, {}); const first = [P.burst === null, P.removed.length, P.hand.length];
+    G.turnNo++; P.burst = BS.mkInst('BS60-092'); P.hand = [BS.mkInst('BS60-042')];
+    await BS.fireFx(P, 'ATTACKS', cx, {}); const second = [!!P.burst, P.removed.length];
+    return { other: !!other, neg, main, first, second, partial: BS.CARDS['BS60-CX04'].partial }; })()`);
+  assert.deepEqual(r, { other: true, neg: [true, 1, 0], main: [1, 1, 1, 0], first: [true, 1, 0], second: [true, 1], partial: false }, JSON.stringify(r));
+});
+
+test('K-1783 BS60-CX05 The PartnerBird Feaniel: on your turn a counter increase summons a Yellow-only Spirit with cost up to the counters (not on the opposing turn); Main Step reveal adds a Golden Cloud card and counter +2, else discards it', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const yel = Object.keys(BS.CARDS).find(i => { const k = BS.CARDS[i]; return k.type === 'Spirit' && !k.partial && k.cost === 2 && (k.colors || [k.symbol]).join() === 'yellow' && !(k.effects || []).length && k.levels[0].cores <= 1; });
+    const mk = (turnP) => { ${setup} if (!turnP) G.active = O.key; const cx = BS.mkInst('BS60-CX05'); cx.cores = 1; P.spirits = [cx]; P.count = 1; P.void = 20; P.reserve.n = 5; P.hand = [BS.mkInst(yel)]; return { G, P, cx }; };
+    let { P, cx } = mk(false);
+    await BS.runActions({ p: P, opp: BS.G.p.opponent, src: cx, ctx: {} }, { actions: [{ do: 'COUNTER', n: 1 }] }); const oppTurn = P.spirits.length;
+    ({ P, cx } = mk(true));
+    await BS.runActions({ p: P, opp: BS.G.p.opponent, src: cx, ctx: {} }, { actions: [{ do: 'COUNTER', n: 1 }] }); const yourTurn = P.spirits.length;
+    ({ P, cx } = mk(true)); P.hand = [];
+    const gc = Object.keys(BS.CARDS).find(i => (BS.CARDS[i].families || []).includes('Golden Cloud')), no = Object.keys(BS.CARDS).find(i => BS.CARDS[i].type === 'Spirit' && !(BS.CARDS[i].families || []).includes('Golden Cloud'));
+    P.deck = [BS.mkInst(gc), BS.mkInst(no)]; const c0 = P.count; let act = activatable(P, cx, 'MAIN'); await activateFx(P, cx, act[0].idx); const hit = [P.hand.length + P.spirits.length - 1, P.count - c0];      // the added card may be summoned at once by the counter-up effect
+    ({ P, cx } = mk(true)); P.hand = []; P.trash = []; P.deck = [BS.mkInst(no), BS.mkInst(gc)]; act = activatable(P, cx, 'MAIN'); await activateFx(P, cx, act[0].idx); const miss = [P.hand.length, P.count - 1, P.trash.length];
+    return { yel: !!yel, oppTurn, yourTurn, hit, miss }; })()`);
+  assert.deepEqual(r, { yel: true, oppTurn: 1, yourTurn: 2, hit: [1, 2], miss: [0, 0, 1] }, JSON.stringify(r));
+});
