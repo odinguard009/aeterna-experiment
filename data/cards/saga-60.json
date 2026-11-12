@@ -1149,14 +1149,25 @@
   "residual": [
    "[LV1][LV2][LV3][LV4] Rebirth5 When this Spirit attacks, if there is any Red-only card in your Trash, you can flip this Spirit.",
    "[LV1][LV2][LV3][LV4] Cores can't be removed from this Spirit.",
-   "[LV1][LV2][LV3][LV4] Flash - Ultra Awaken You can put any number of cores from your Spirits to this Spirit. When you've done so, refresh this Spirit.",
-   "[LV3][LV4] This Spirit gains an extra Red symbol."
+   "[LV1][LV2][LV3][LV4] Flash - Ultra Awaken You can put any number of cores from your Spirits to this Spirit. When you've done so, refresh this Spirit."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified; v0.217: stats rebuilt from the official front face (the old import took the Rebirth back face).",
   "rcode": "Awaken X",
   "rebirthTo": "BS56-TX01B",
   "mechanics": [
    "Rebirth"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "red",
+    "lv": [
+     3,
+     4
+    ]
+   }
   ]
  },
  {
@@ -16615,12 +16626,25 @@
    "[LV1][LV2][LV3] {{Seal|Seal}} (When Attacks)",
    "You can send the (Soul Core)(Soul Core) from this Spirit to your Life.",
    "{{Seal|When Sealed}} [LV1][LV2][LV3] (When Attacks)",
-   "You can destroy an opposing 12000 BP or less Spirit/Ultimate. When this effect destroys any Spirit/Ultimate, once per turn, this Spirit refreshes.",
-   "[LV3] (Your Attack Step)",
-   "This Spirit gains an extra Red symbol."
+   "You can destroy an opposing 12000 BP or less Spirit/Ultimate. When this effect destroys any Spirit/Ultimate, once per turn, this Spirit refreshes."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum).",
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "red",
+    "lv": [
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "P16-05",
@@ -18744,12 +18768,25 @@
    "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "[Team: Shiny Hearts]",
    "During Advent [LV1][LV2][LV3] (Either Attack Step)",
-   "Opposing 10000 BP or less Spirits can't attack/block.",
-   "[LV3] (Your Attack Step)",
-   "This Spirit gains an extra Yellow symbol."
+   "Opposing 10000 BP or less Spirits can't attack/block."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page \"［No.1 Center］Noa Fleur\", found by card number; not compared with the official Japanese text.",
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "yellow",
+    "lv": [
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "P17-20",
@@ -25490,11 +25527,26 @@
   "fxComplete": false,
   "residual": [
    "[LV1][LV2] (When Summoned) You can destroy an opposing Nexus.",
-   "[LV1][LV2] (Your Main Step) This Spirit gains an extra Purple symbol.",
    "[LV2] This exhausted Spirit is unaffected by opposing Spirit/Magic effects."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PB"
+  "rcode": "PB",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "purple",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "PB08-002",
@@ -25768,11 +25820,25 @@
   "fxComplete": false,
   "residual": [
    "[LV1][LV2] (When Summoned) Draw a card.",
-   "[LV1][LV2] When this Spirit would leave the Field due to an opposing effect, by discarding a \"Kaiju\"/\"Seijin\"/\"Zetton\"-named card from your Hand, it remains on the Field, exhausted.",
-   "[LV2] (Your Main Step) This Spirit gains an extra Red symbol."
+   "[LV1][LV2] When this Spirit would leave the Field due to an opposing effect, by discarding a \"Kaiju\"/\"Seijin\"/\"Zetton\"-named card from your Hand, it remains on the Field, exhausted."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PB"
+  "rcode": "PB",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "red",
+    "lv": [
+     2
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "PB08-009",
@@ -25927,11 +25993,26 @@
   "fxComplete": false,
   "residual": [
    "[LV1][LV2] (When Summoned) You can pay two costs to summon a \"Kaiju\"-named Spirit card from your Hand/Trash.",
-   "[LV1][LV2] (Your Main Step) This Spirit gains an extra Red symbol.",
    "[LV2] (When Attacks) Send two cores from any opposing Spirits to the Reserve."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PB"
+  "rcode": "PB",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "red",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "PB08-013",
@@ -32669,11 +32750,27 @@
   "fxComplete": false,
   "residual": [
    "[LV1][LV2][LV3] (When Summoned/Attacks) You can draw a card.",
-   "[LV1][LV2][LV3] (Your Main Step) This Spirit gains an extra Yellow symbol.",
    "[LV3] Constellation Appeal (When Attacks) Once per turn, by sending (Soul Core) from this Spirit to the Trash, refresh all \"Kiriya Aoi\" you control, and during this turn, all your Cost 3/6 \"Kiriya Aoi\" can't be blocked."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PB"
+  "rcode": "PB",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "yellow",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "PB44-RV002",
@@ -39917,12 +40014,21 @@
    "◆When you Summon/Advent a target Spirit/Ultimate, you can put one core from the Void onto this Nexus.",
    "◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void onto this Nexus.",
    "{{gs|2}} [LV1][LV2] Flash - (Either Attack Step)",
-   "(Once per turn, send two cores from this Nexus to the Void) Target a Red Spirit/Ultimate you control. Destroy an opposing Spirit/Ultimate with a BP equal or inferior to it.",
-   "Grand Field [LV2]",
-   "This Nexus gains an extra Red Symbol."
+   "(Once per turn, send two cores from this Nexus to the Void) Target a Red Spirit/Ultimate you control. Destroy an opposing Spirit/Ultimate with a BP equal or inferior to it."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum).",
-  "rcode": "PX"
+  "rcode": "PX",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "red",
+    "lv": [
+     2
+    ]
+   }
+  ]
  },
  {
   "id": "PX19-02",
@@ -39961,12 +40067,21 @@
    "◆When you Summon/Advent a target Spirit/Ultimate, you can put one core from the Void onto this Nexus.",
    "◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void onto this Nexus.",
    "{{gs|4}} [LV1][LV2] Flash - (Your Attack Step)",
-   "(Once per turn, send four cores from this Nexus to the Void) During this battle, a White-only Spirit/Ultimate you control can't be blocked by opposing originally Cost 6 or less Spirits/Ultimates.",
-   "Grand Field [LV2]",
-   "This Nexus gains an extra White Symbol."
+   "(Once per turn, send four cores from this Nexus to the Void) During this battle, a White-only Spirit/Ultimate you control can't be blocked by opposing originally Cost 6 or less Spirits/Ultimates."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum).",
-  "rcode": "PX"
+  "rcode": "PX",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "white",
+    "lv": [
+     2
+    ]
+   }
+  ]
  },
  {
   "id": "PX19-03",
@@ -40005,12 +40120,21 @@
    "◆When you Summon/Advent a target Spirit/Ultimate, you can put one core from the Void onto this Nexus.",
    "◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void onto this Nexus.",
    "{{gs|4}} [LV1][LV2] Flash - (Either Attack Step)",
-   "(Once per turn, send four cores from this Nexus to the Void) Exhaust an opposing Spirit/Ultimate. Or, refresh a Green-only Spirit/Ultimate you control.",
-   "Grand Field [LV2]",
-   "This Nexus gains an extra Green Symbol."
+   "(Once per turn, send four cores from this Nexus to the Void) Exhaust an opposing Spirit/Ultimate. Or, refresh a Green-only Spirit/Ultimate you control."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page \"Zero the Hurricane\", found by card number; not compared with the official Japanese text.",
-  "rcode": "PX"
+  "rcode": "PX",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "green",
+    "lv": [
+     2
+    ]
+   }
+  ]
  },
  {
   "id": "PX19-04",
@@ -40048,12 +40172,21 @@
    "◆When you Summon/Advent a target Spirit/Ultimate, you can +1 core to this Nexus.",
    "◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
    "{{gs|3}} [LV1][LV2] Flash - (Either Attack Step)",
-   "(Once per turn, send three cores from this Nexus to the Void) Summon a Cost 3 Purple-only Spirit card/Ultimate card from your Trash, without paying the cost. This effect doesn't trigger Core Charge.",
-   "Grand Field [LV2]",
-   "This Nexus gains an extra Purple Symbol."
+   "(Once per turn, send three cores from this Nexus to the Void) Summon a Cost 3 Purple-only Spirit card/Ultimate card from your Trash, without paying the cost. This effect doesn't trigger Core Charge."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page \"Zero the Flash\", found by card number; not compared with the official Japanese text.",
-  "rcode": "PX"
+  "rcode": "PX",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "purple",
+    "lv": [
+     2
+    ]
+   }
+  ]
  },
  {
   "id": "PX19-05",
@@ -40092,12 +40225,21 @@
    "◆When you Summon/Advent a target Spirit/Ultimate, you can put one core from the Void onto this Nexus.",
    "◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void onto this Nexus.",
    "{{gs|3}} [LV1][LV2] Flash - (Either Attack Step)",
-   "(Once per turn, send three cores from this Nexus to the Void) Destroy an opposing Cost 5 or less Spirit/Ultimate. When this effect destroys, put one core from the Void to a Blue-only Spirit/Ultimate/Nexus you control.",
-   "Grand Field [LV2]",
-   "This Nexus gains an extra Blue Symbol."
+   "(Once per turn, send three cores from this Nexus to the Void) Destroy an opposing Cost 5 or less Spirit/Ultimate. When this effect destroys, put one core from the Void to a Blue-only Spirit/Ultimate/Nexus you control."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page \"Zero the Azure\", found by card number; not compared with the official Japanese text.",
-  "rcode": "PX"
+  "rcode": "PX",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "blue",
+    "lv": [
+     2
+    ]
+   }
+  ]
  },
  {
   "id": "PX19-06",
@@ -40136,12 +40278,21 @@
    "◆When you Summon/Advent a target Spirit/Ultimate, you can put one core from the Void onto this Nexus.",
    "◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void onto this Nexus.",
    "{{gs|1}} [LV1][LV2] Flash - (Either Attack Step)",
-   "(Send one core from this Nexus to the Void) During this turn, give an opposing Spirit/Ultimate -2000 BP. When this effect reduces its BP to 0, destroy it and draw a card.",
-   "Grand Field [LV2]",
-   "This Nexus gains an extra Yellow Symbol."
+   "(Send one core from this Nexus to the Void) During this turn, give an opposing Spirit/Ultimate -2000 BP. When this effect reduces its BP to 0, destroy it and draw a card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page \"Zero the Glint\", found by card number; not compared with the official Japanese text.",
-  "rcode": "PX"
+  "rcode": "PX",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "yellow",
+    "lv": [
+     2
+    ]
+   }
+  ]
  },
  {
   "id": "PX20-01",
@@ -66740,12 +66891,28 @@
   "saga": 60,
   "fxComplete": false,
   "residual": [
-   "[LV1][LV2] (Your Main Step) This Spirit gains two extra White symbols.",
    "[LV1][LV2] (When Attacks) Draw a card.",
    "[LV2] (When Destroyed by Opponent) Put a core from Void to any of your White-only Grandwalker Nexus."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "white",
+    "n": 2,
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "SD44-002",
@@ -68393,11 +68560,27 @@
   "fxComplete": false,
   "residual": [
    "Flash - {{Accel|Cost 3 ((Red Core)(White Core))}} Destroy an opposing 5000 BP or less Spirit/Ultimate. After this effect resolves, put this card face-up onto the Removed Zone.",
-   "[LV1][LV2][LV3] This Spirit can't be destroyed by opposing effects.",
-   "[LV1][LV2][LV3] (Your Main Step) This Spirit gains an extra White symbol."
+   "[LV1][LV2][LV3] This Spirit can't be destroyed by opposing effects."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "white",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "SD46-003",
@@ -76378,11 +76561,25 @@
   "fxComplete": false,
   "residual": [
    "[Team: Absolutes]",
-   "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add a “Vo”/“Gt”/“Key”/“Ba”-named card, or a “Producer”-named card to the Hand. Return any remaining cards to either the decktop or deckbottom only.",
-   "[LV2] (Your Main Step) This Spirit gains an extra Yellow symbol."
+   "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add a “Vo”/“Gt”/“Key”/“Ba”-named card, or a “Producer”-named card to the Hand. Return any remaining cards to either the decktop or deckbottom only."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "yellow",
+    "lv": [
+     2
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "SD58-005",

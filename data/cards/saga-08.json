@@ -14750,14 +14750,29 @@
   "saga": 8,
   "fxComplete": false,
   "residual": [
-   "[LV1][LV2] The cores on this Spirit can't be removed by the opponent.",
-   "[LV1][LV2] (Your Main Step) This Spirit gains an extra Green Symbol."
+   "[LV1][LV2] The cores on this Spirit can't be removed by the opponent."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "4"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "green",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "BS42-063",
@@ -23659,14 +23674,29 @@
   "saga": 8,
   "fxComplete": false,
   "residual": [
-   "[LV1][LV2] (Your Main Step) This Spirit gains an extra Red symbol.",
    "[LV1][LV2] (Either Attack Step) When your Spirit would activate an \"Assault\"-named effect, by exhausting this Spirit, treat as having exhausted a Nexus you control."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
   "bicon": [
    "4"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "red",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "BS43-RV029",
@@ -29825,12 +29855,26 @@
   "fxComplete": false,
   "residual": [
    "[LV1][LV2] {{Bunshin|1}} (When Summoned)",
-   "By putting one card from your decktop facedown onto the Field, and putting one or more cores from your Reserve onto it, during this game, that card becomes a \"Cost 0/Family: Bunshin/LV1 BP 3000/ (Green Core)\" Green Bunshin Spirit. (Bunshin Spirits can't be braved/advented onto/switched in place, and are discarded if returned to the Hand/Removed Zone/Deck.)",
-   "[LV1][LV2] (Your Main Step)",
-   "This Spirit gains an extra Green Symbol."
+   "By putting one card from your decktop facedown onto the Field, and putting one or more cores from your Reserve onto it, during this game, that card becomes a \"Cost 0/Family: Bunshin/LV1 BP 3000/ (Green Core)\" Green Bunshin Spirit. (Bunshin Spirits can't be braved/advented onto/switched in place, and are discarded if returned to the Hand/Removed Zone/Deck.)"
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "green",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "CB01-027",

@@ -23749,12 +23749,22 @@
    "[LV1][LV2][LV3][LV4]",
    "The number of cores on this Spirit can't become less than one.",
    "[LV1][LV2][LV3][LV4] Flash - (When Attacks)",
-   "By -1 your counter, this Spirit refreshes.",
-   "[LV3][LV4]",
-   "This Spirit gains an extra Yellow symbol."
+   "By -1 your counter, this Spirit refreshes."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "yellow",
+    "lv": [
+     3,
+     4
+    ]
+   }
+  ]
  },
  {
   "id": "BSC43-028",

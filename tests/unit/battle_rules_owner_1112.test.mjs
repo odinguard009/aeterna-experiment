@@ -62,3 +62,13 @@ test('OB-04 reductionAlso: "reduction symbols are also treated as Yellow" lets a
   assert.equal(r[2], r[0] - 1, 'a Yellow symbol reduces');
   assert.equal(r[3], r[0], 'a Green symbol does not');
 });
+
+test('OB-05 "(Your Main Step) This Spirit gains two extra Blue symbols" counts only in your Main Step (BS49-002)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(() => {
+    BS.testSetup(); const G = BS.G, P = G.p.player; const s = BS.mkInst('BS49-002'); s.cores = BS.CARDS['BS49-002'].levels[0].cores; P.spirits = [s];
+    const at = (active, step) => { G.active = active; G.step = step; return BS.fieldSymbols(P).length; };
+    return [BS.CARDS['BS49-002'].symbols, at(P.key, 4), at(P.key, 5), at(G.p.opponent.key, 4)];
+  })()`);
+  assert.deepEqual(r, [1, 3, 1, 1]);
+});

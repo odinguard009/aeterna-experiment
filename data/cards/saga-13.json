@@ -27837,12 +27837,25 @@
   "residual": [
    "When summoning this card, the symbols of every \"Build\"/\"Cross-Z\"/\"Grease\"/\"Rogue\" Spirit you control are also treated as Blue.",
    "[LV1][LV2] (When Summoned)",
-   "Put a core from the Void each to this Spirit and a \"Cross-Z\"/\"Grease\"/\"Rogue\" Spirit you control.",
-   "[LV2] (Your Main Step)",
-   "This Spirit gains an extra Red symbol."
+   "Put a core from the Void each to this Spirit and a \"Cross-Z\"/\"Grease\"/\"Rogue\" Spirit you control."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "red",
+    "lv": [
+     2
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "CB24-004",
@@ -31470,12 +31483,25 @@
    "◆When you summon/advent a target Spirit/Brave, you can +1 core to this Nexus.",
    "◆When this Nexus is deployed, if you don't control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus..",
    "{{gp|4}} [LV1][LV2] (Start of Your Attack Step)",
-   "(Send four cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit that has \"(When Attacks) Look at the contents of an opposing Burst, and if it's a Spirit card, discard it.\" with [LV1][LV2] 1000 BP, and can only be destroyed by Grandwalker Nexuses.",
-   "Grand Field [LV2] (Your Main Step)",
-   "This Nexus gains an extra Purple symbol."
+   "(Send four cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit that has \"(When Attacks) Look at the contents of an opposing Burst, and if it's a Spirit card, discard it.\" with [LV1][LV2] 1000 BP, and can only be destroyed by Grandwalker Nexuses."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "purple",
+    "lv": [
+     2
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "CB24-CX01",
@@ -35913,12 +35939,25 @@
   "fxComplete": false,
   "residual": [
    "[LV1][LV2] (When Summoned)",
-   "You can reveal three cards from your decktop. Add a \"WILD TIGER\"/\"BARNABY BROOKS Jr.\"/\"Double Chaser\" among them to your Hand. Discard any remaining cards.",
-   "[LV2] (Your Main Step)",
-   "This Spirit gains an extra Green symbol."
+   "You can reveal three cards from your decktop. Add a \"WILD TIGER\"/\"BARNABY BROOKS Jr.\"/\"Double Chaser\" among them to your Hand. Discard any remaining cards."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "green",
+    "lv": [
+     2
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "CB26-007",
@@ -36154,12 +36193,25 @@
   "fxComplete": false,
   "residual": [
    "[LV1][LV2] (When Summoned)",
-   "You can reveal three cards from your decktop. Add a \"BLUE ROSE\"/\"GOLDEN RYAN\"/\"Blue Rose's Bike\" among them to your Hand. Discard any remaining cards.",
-   "[LV2] (Your Main Step)",
-   "This Spirit gains an extra Blue symbol."
+   "You can reveal three cards from your decktop. Add a \"BLUE ROSE\"/\"GOLDEN RYAN\"/\"Blue Rose's Bike\" among them to your Hand. Discard any remaining cards."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "blue",
+    "lv": [
+     2
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "CB26-012",
@@ -36623,12 +36675,25 @@
   "fxComplete": false,
   "residual": [
    "[LV1][LV2] (When Summoned)",
-   "You can reveal three cards from your decktop. Add a \"FIRE EMBLEM\"/\"SKY HIGH\"/\"Fire Emblem Car\" among them to your Hand. Discard any remaining cards.",
-   "[LV2] (Your Main Step)",
-   "This Spirit gains an extra White symbol."
+   "You can reveal three cards from your decktop. Add a \"FIRE EMBLEM\"/\"SKY HIGH\"/\"Fire Emblem Car\" among them to your Hand. Discard any remaining cards."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "white",
+    "lv": [
+     2
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "CB26-022",
