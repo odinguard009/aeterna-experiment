@@ -887,3 +887,18 @@ test('K-1761 BS60-041: Void cores on summon; refresh an Astroblazer/Proximate Ar
   assert.equal(r.hand[0], true, j); assert.equal(r.hand[1], true, j);
   assert.equal(r.deck[2], r.hand[2], j);
 });
+
+test('K-1762 BS60-085: while set as Mirage, BP destruction limit +1000 per counter; Main draws two, +1 per four counters', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    ${setup} const m = BS.mkInst('BS60-085'), src = BS.mkInst('BS60-085'); P.count = 3;
+    const lim = () => BS.chargeAction({ p: P, opp: O, src, ctx: {} }, { do: 'DESTROY', bpLe: 5000 }).bpLe;
+    P.mirage = null; const unset = lim(); m.mirage = true; P.mirage = m; const set = lim(); P.mirage = null; m.mirage = false;
+    const dr = async n => { P.count = n; P.hand = []; P.deck = Array.from({ length: 8 }, () => BS.mkInst('BS60-085')); await BS.runActions({ p: P, opp: O, src, ctx: {} }, { actions: BS.CARDS['BS60-085'].magic.actions }); return P.hand.length; };
+    return { unset, set, d3: await dr(3), d4: await dr(4), d8: await dr(8), partial: BS.CARDS['BS60-085'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.equal(r.partial, false, j);
+  assert.equal(r.unset, 5000, j); assert.equal(r.set, 8000, j);
+  assert.equal(r.d3, 2, j); assert.equal(r.d4, 3, j); assert.equal(r.d8, 4, j);
+});
