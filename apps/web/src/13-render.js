@@ -47,10 +47,10 @@ const symCount = c => symbolAttrs(c).length;
 const isUltimate = c => c.type === 'Ultimate';
 function cardCls(c) { return (isUltimate(c) ? ' ult' : '') + (isMulti(c) ? ' multi' : '') + (c.rebirthSide ? ' reb-side' : c.rebirthTo ? ' reb' : '') + ' sym-' + c.symbol; }
 function rebMark(c) { return c.rebirthSide ? '<span class="reb-mark" title="Rebirth side">↻</span>' : c.rebirthTo ? '<span class="reb-mark" title="Rebirth card: can flip to its rebirth side">↻</span>' : ''; }
-function symBadgeHTML(id) {
+function symBadgeHTML(id, live) {      // live: the count a Field card has right now (owner report 2026-11-12: a braved / extra-symbol Spirit showed its printed count)
   const c = CARDS[id]; if (!c || c.type === 'Magic') return '';          // Spirits, Ultimates, Nexuses (Grandwalker too) and Braves carry symbols; Magic never
-  const n = symCount(c); if (!n) return '';
-  const cols = symSlices(c), k = cols.length, kinds = [...new Set(cols)], god = symbolAttrs(c).some(a => a.includes('god'));
+  const n = live != null ? live : symCount(c); if (!n) return '';
+  const cols = symSlices(c).length ? symSlices(c) : [c.symbol], k = cols.length, kinds = [...new Set(cols)], god = symbolAttrs(c).some(a => a.includes('god'));
   const bg = kinds.length === 1 ? colorVar(kinds[0]) : `conic-gradient(${cols.map((s, i) => `${colorVar(s)} ${Math.round(i * 360 / k)}deg ${Math.round((i + 1) * 360 / k)}deg`).join(', ')})`;
   return `<div class="sym-badge${god ? ' god' : ''}" style="background:${bg}" title="${n} symbol${n > 1 ? 's' : ''}: ${kinds.join(', ')}${god ? ' (God)' : ''}">${n}</div>`;
 }
@@ -92,7 +92,7 @@ function fieldCardHTML(key, kind, f) {
   const mk = own ? marksHTML(own, f) : '';
   return `<div class="fslot ${f.exhausted && !f.heavy ? 'ex' : ''}${f.brave ? ' has-brave' : ''}${mk ? ' has-marks' : ''}">${braveUnderHTML(f)}<div class="tcg-card${glow} ${f.exhausted ? 'exhausted' : ''}${f.heavy ? ' heavy' : ''} ${f.soul ? 'has-soul-core' : ''}${pk}${cardCls(card)}${imgCls(f.id)}" style="${colorSty(card)}${imgSty(f.id)}" data-a="field" data-v="${key}:${kind}:${f.uid}">
     ${selB}<div class="cost">${card.cost}</div><div class="type-badge">${f.under.length ? 'ADV' : card.contract ? 'CON' : card.token ? 'TOK' : card.type.substring(0, 3).toUpperCase()}${rebMark(card)}</div>
-    <div class="name">${nameHTML(card.name)}</div>${coreTagHTML(f.cores, f.soul)}${stack}<div class="bp">${bp}</div>${isSpiritForm(card) ? `<span class="lv-dia" aria-hidden="true" title="Level ${lvNo(f)}"><b>${lvNo(f)}</b></span>` : ''}${magBtnHTML(f.id, f.uid)}${symBadgeHTML(f.id)}</div>${mk}</div>`;
+    <div class="name">${nameHTML(card.name)}</div>${coreTagHTML(f.cores, f.soul)}${stack}<div class="bp">${bp}</div>${isSpiritForm(card) ? `<span class="lv-dia" aria-hidden="true" title="Level ${lvNo(f)}"><b>${lvNo(f)}</b></span>` : ''}${magBtnHTML(f.id, f.uid)}${symBadgeHTML(f.id, own ? (isSpiritForm(card) ? attackSymbols(f) : symCount(card) + extraSymbolsOf(own, f).length) : null)}</div>${mk}</div>`;
 }
 function rowHTML(title, scroll, key, items, emptyText, cls, pad, tag, cells) {       // items: [{kind, f}]; tag (v0.155.0): the hand-count tag beside a Nexus
   return `<div class="field-row-wrapper ${cls || ''}"><div class="row-header-badge"><span>${title}</span></div>${tag || ''}
