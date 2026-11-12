@@ -6548,14 +6548,42 @@
   "image": "BS60 089.png",
   "block": "60",
   "saga": 13,
-  "fxComplete": false,
-  "residual": [
-   "While you have five or more counters, this card in Hand is Cost 4.",
-   "Flash",
-   "Discard four cards from your decktop, and for each \"Blood Crystal\" family card discarded, send a core from the opposing Field to the Reserve.",
-   "Also, if you have four or more counters, this card is treated as colorless."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "effects": [],
+  "handCost": {
+   "n": 4,
+   "if": {
+    "counterGe": 5
+   }
+  },
+  "colorlessIf": {
+   "counterGe": 4
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "MILL",
+     "n": 4
+    },
+    {
+     "do": "OPP_CORES_TO_RESERVE",
+     "total": 1,
+     "timesPer": {
+      "per": {
+       "type": "Milled",
+       "family": "Blood Crystal"
+      },
+      "n": 1
+     }
+    }
+   ]
+  }
  },
  {
   "id": "BS60-090",

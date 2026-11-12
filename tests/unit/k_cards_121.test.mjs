@@ -938,3 +938,23 @@ test('K-1764 BS60-048: while set, a Golden Cloud counter increase stops the LV1 
   assert.deepEqual(r.gc, [true, 0, 0], j);
   assert.equal(r.other[0], false, j); assert.ok(r.other[1] > 0, j); assert.equal(r.other[2], 1, j);
 });
+
+test('K-1765 BS60-089: Hand cost 4 at five counters; per Blood Crystal card discarded, an opposing core to the Reserve; colorless at four counters (purple Armor no longer stops it)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const ids = Object.keys(BS.CARDS), sp = id => BS.CARDS[id].type === 'Spirit' && !BS.CARDS[id].token && BS.CARDS[id].levels.length;
+    const bc = ids.find(id => sp(id) && (BS.CARDS[id].families || []).includes('Blood Crystal')), plain = ids.find(id => sp(id) && !(BS.CARDS[id].effects || []).length && !(BS.CARDS[id].families || []).includes('Blood Crystal'));
+    const armor = 'BS03-043';      // STATIC UNAFFECTED from red/purple Spirit/Nexus/Magic at LV1-2
+    const cast = async (cnt, deck, tid) => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = O.key; G.step = 5; P.count = cnt;
+      const s = BS.mkInst(tid); s.cores = 3; O.spirits = [s]; const m = BS.mkInst('BS60-089'); P.hand = [m]; P.reserve.n = 9; P.deck = deck.concat([plain, plain]).map(i => BS.mkInst(i)); P.trash = [];
+      await BS.castMagic(P, { inst: m, target: null, plan: null, ctx: 'flash' }); return 3 - s.cores; };
+    const cost = n => { BS.testSetup(); const P = BS.G.p.player; P.spirits = []; P.nexus = []; P.count = n; return BS.effCost(P, BS.CARDS['BS60-089']); };
+    return { armor, two: await cast(3, [bc, bc, plain, plain], plain), none: await cast(3, [plain, plain, plain, plain], plain),
+      armor3: await cast(3, [bc, bc, plain, plain], armor), armor4: await cast(4, [bc, bc, plain, plain], armor), cost: [cost(5), cost(4)], partial: BS.CARDS['BS60-089'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.equal(r.partial, false, j); assert.ok(r.armor, j);
+  assert.equal(r.two, 2, j); assert.equal(r.none, 0, j);
+  assert.equal(r.armor3, 0, j); assert.equal(r.armor4, 2, j);
+  assert.deepEqual(r.cost, [4, 8], j);
+});
