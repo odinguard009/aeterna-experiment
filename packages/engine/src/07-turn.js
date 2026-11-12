@@ -19,7 +19,7 @@ async function beginTurn(key) {
     io.view({ type: 'board' });
   }
   await wait(450);
-  setStep(2); io.view({ type: 'draw', side: key }); const dn = 1 + drawPlusOf(p); draw(p, dn); log(`${who(p)} ${p.cpu ? 'draws' : 'draw'} ${dn === 1 ? 'a card' : dn + ' cards'}.`); io.view({ type: 'board' }); if (!G.over) { await fireFx(p, 'DRAW_STEP', null, {}); await flushBursts(); }      // v0.199 "(Your Draw Step)" effects
+  await drawStep(p, key);
   await wait(450);
   setStep(3);
   const back = Math.min(p.trashCores.n + (p.trashCores.soul ? 1 : 0), 5);
@@ -32,6 +32,14 @@ async function beginTurn(key) {
   await wait(450);
   setStep(4);
   if (!G.over) { await fireFx(p, 'START_MAIN', null, {}); await flushBursts(); checkDepletion(G.p.player); checkDepletion(G.p.opponent); io.view({ type: 'board' }); }      // v0.197 "(Start of Your Main Step)" effects
+}
+async function drawStep(p, key) {
+  setStep(2); io.view({ type: 'draw', side: key }); const dn = 1 + drawPlusOf(p); draw(p, dn); log(`${who(p)} ${p.cpu ? 'draws' : 'draw'} ${dn === 1 ? 'a card' : dn + ' cards'}.`); io.view({ type: 'board' }); if (!G.over) { await fireFx(p, 'DRAW_STEP', null, {}); await flushBursts(); }      // v0.199 "(Your Draw Step)" effects
+}
+async function endAttackFx(p) {      // v621 "(End of Your Attack Step)" effects, then an extra Draw Step (EXTRA_DRAW_STEP) once
+  if (G.over) return;
+  if (fieldList(p).some(f => (CARDS[f.id].effects || []).some(e => e.trigger === 'END_ATTACK'))) { await fireFx(p, 'END_ATTACK', null, {}); await flushBursts(); }
+  if (!G.over && p.extraDraw === G.turnNo) { p.extraDraw = null; log(`${who(p)}: an extra Draw Step.`); await drawStep(p, p.key); }
 }
 const endMainHas = p => fieldList(p).some(f => (CARDS[f.id].effects || []).some(e => e.trigger === 'END_MAIN'));      // lets the human NEXT stay synchronous when nothing fires
 async function endMainFx(p) { if (G.over || !endMainHas(p)) return; await fireFx(p, 'END_MAIN', null, {}); await flushBursts(); checkDepletion(G.p.player); checkDepletion(G.p.opponent); io.view({ type: 'board' }); }      // v513 "(End of Your Main Step)" effects: the first Main Step only, before the Attack Step

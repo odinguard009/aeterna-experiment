@@ -3294,16 +3294,61 @@
   "image": "BS60 040.png",
   "block": "60",
   "saga": 13,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] Give all your \"Silver Zero\" family Spirits the effect: \"{{ha|Red/White}} This Spirit is unaffected by opposing Red/White Spirit/Brave/Nexus/Magic effects\".",
-   "[LV2] (End of Your Attack Step) Your counter can +1. When you've done so, if you have five counters or more, after the step ends, an extra Draw Step can occur for once and only once."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "12"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "family": [
+      "Silver Zero"
+     ],
+     "type": "Spirit"
+    },
+    "from": {
+     "colors": [
+      "red",
+      "white"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "END_ATTACK",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "may": true
+     },
+     {
+      "do": "EXTRA_DRAW_STEP",
+      "if": {
+       "prev": true,
+       "counterGe": 5
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS60-041",

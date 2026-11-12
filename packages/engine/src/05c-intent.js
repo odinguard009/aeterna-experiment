@@ -58,6 +58,7 @@ async function intentNext(key) {
       if (G && !G.over) { G.busy = false; boardView(); }
     }
   } else if (G.step === 5) {
+    await endAttackFx(G.p[key]); if (!G || G.over) return true;
     if (G.format === 'standard') { setStep(6); log('Second Main Step.'); }
     else endTurnNow();
   } else if (G.step === 6 && G.format === 'standard') endTurnNow();

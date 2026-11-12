@@ -104,7 +104,7 @@ burstSetSafe, pickFightingBlocker, coreSafeEvery, removedLocked, burstOnDiscard,
 ## packages/engine/src/02z-effects-khaos2.js (336 lines, ~9.7k tokens)
 coreFloorMark, lifeBedSave, coreMoveLocked, lifeSym2Cap, nexusGuarded, magicDiscount, ccost, magicRest, _csEff, _chgView, changeView, effCostM, _chgCands, changeRep, allyLeaves, bedsGeOk, _sendTokenBed, flashCostLocked, exhUnprev
 
-## packages/engine/src/02za-generic-1.js (71 lines, ~2.1k tokens)
+## packages/engine/src/02za-generic-1.js (75 lines, ~2.3k tokens)
 advHandCands, canPlaceN, CHARGE_KINDS, chargeSum, chargeAction
 
 ## packages/engine/src/03-imported-cards.js (276 lines, ~8.9k tokens) — IMPORTED CARD DATA
@@ -125,7 +125,7 @@ SET_KEY, PAY_DEFAULT, SETTINGS, SPEEDS, saveSettings, G, fnv, recIn, SIM_DECK_B,
 ## packages/engine/src/05b-decide.js (167 lines, ~3.7k tokens) — DECISIONS (v0.83.0, phase F3 = monorepo step M3 part 1; docs/ai/monorepo-plan.md "Design" 1)
 DECISION_KINDS, cardIds, portAsk, decide, ask, info, pickFromField, portPick, portCpu, askBlock, askLegacy, wantPayChoice, validPayPlan, validPlace, askPayment, uniqById, prepareHumanMagic, prepareHumanMagic0, humanFlashChoice
 
-## packages/engine/src/05c-intent.js (292 lines, ~4.8k tokens) — INTENTS (v0.84.0, phase F3 part 2 = monorepo step M3 rest; docs/ai/monorepo-plan.md "Design" 1)
+## packages/engine/src/05c-intent.js (293 lines, ~4.8k tokens) — INTENTS (v0.84.0, phase F3 part 2 = monorepo step M3 rest; docs/ai/monorepo-plan.md "Design" 1)
 INTENT_TYPES, CORE_OPS, INTENT_MAX, SEAT_LOOP, seatCan, seatLoopOpen, boardView, endTurnNow, seatTurn, handOf, fieldOf, intentNext, intentSummon, intentCast, intentMirage, intentBraveSummon, intentBraveField, intentCore, intentAttack, applyIntent, cpuPaymentPlan, cpuIntent, cpuAnswer
 
 ## packages/engine/src/06-rules.js (664 lines, ~14.8k tokens) — RULES HELPERS
@@ -134,8 +134,8 @@ fieldList, isGW, freeCores, freeTotal, totalCores, reserveTotal, minCores, isSpi
 ## packages/engine/src/06l-legacy.js (34 lines, ~0.7k tokens) — LEGACY (v0.69, moved out of 06-rules.js on 2026-11-08 to keep that part under 60 KB)
 legacyPlan, legacyPay
 
-## packages/engine/src/07-turn.js (95 lines, ~2k tokens) — TURN FLOW
-isMainStep, revertNexusSpirits, setStep, beginTurn, endMainHas, endMainFx, endStep, win, matchLoop, checkInvariants
+## packages/engine/src/07-turn.js (103 lines, ~2.2k tokens) — TURN FLOW
+isMainStep, revertNexusSpirits, setStep, beginTurn, drawStep, endAttackFx, endMainHas, endMainFx, endStep, win, matchLoop, checkInvariants
 
 ## packages/engine/src/08-battle.js (247 lines, ~6.5k tokens) — BATTLE
 successor, FLASH_PLAY_CAP, flashTiming, battleEndAttack, attackStepOver, doBattle, doBattleInner, maybeBurst, lifeFlashDiscard, maybeBurst1, burstFlash, flushBursts

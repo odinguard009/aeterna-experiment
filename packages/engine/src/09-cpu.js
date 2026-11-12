@@ -171,7 +171,7 @@ async function cpuTurn(p) {
   await endMainFx(p); if (G.over) return;
   if (G.turnNo > 1) {
     setStep(5); await wait(300); await startAttackFx(p); if (G.over) return; await cpuAttack(p);
-    if (G.over) return;
+    if (G.over) return; await endAttackFx(p); if (G.over) return;
     if (G.format === 'standard') { setStep(6); await wait(300); await cpuMain(p); }
   }
 }

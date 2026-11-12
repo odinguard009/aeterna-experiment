@@ -69,3 +69,7 @@ function chargeAction(c, a) {
   else if (kind === 'bp') b.bpLe += n; else if (kind === 'refresh') { if (b.self || b.perN || b.perBp) return a; b.count = (b.count || 1) + n; } else if (kind === 'bpMinus') b.n = Math.min(30000, b.n + n); else b.n += n;
   return b;
 }
+/* v621 EXTRA_DRAW_STEP: "after the step ends, an extra Draw Step can occur (once)" — read by endAttackFx (07-turn) when your Attack Step ends this turn */
+FX_TRIGGER_TEXT.END_ATTACK = 'End of Your Attack Step';
+FX_ACTIONS.EXTRA_DRAW_STEP = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'after the Attack Step ends, an extra Draw Step occurs once', can: () => true,
+  run: async c => { c.p.extraDraw = G.turnNo; c.ctx.did = true; log(`${CARDS[c.src.id].name}: an extra Draw Step follows this Attack Step.`); } };

@@ -991,3 +991,16 @@ test('K-1767 BS60-038: with four or fewer cards in Hand your Silver Zero Hand ca
   assert.equal(r.small, 'p', j); assert.equal(r.four, '', j); assert.equal(r.big, 'sz', j);
   assert.deepEqual(r.lv2, [true, true, false], j); assert.equal(r.lv1, false, j);
 });
+
+test('K-1768 BS60-040: LV2 at the end of your Attack Step the counter can +1; at five counters an extra Draw Step follows (once); LV1 gives Silver Zero Spirits red/white Armor', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const ids = Object.keys(BS.CARDS), plain = ids.find(id => BS.CARDS[id].type === 'Spirit' && !(BS.CARDS[id].effects || []).length && !BS.CARDS[id].token && BS.CARDS[id].levels.length);
+    const turn = async (cnt, cores) => { ${setup} G.turnNo = 3; G.step = 4; const x = BS.mkInst('BS60-040'); x.cores = cores; P.spirits = [x]; P.nexus = []; P.hand = []; P.count = cnt; P.reserve.n = 0;
+      O.spirits = []; O.nexus = []; O.life = 5; P.deck = Array.from({ length: 6 }, () => BS.mkInst(plain)); await BS.cpuTurn(P); return [P.count, 6 - P.deck.length, P.extraDraw == null]; };
+    return { five: await turn(4, 2), four: await turn(3, 2), lv1: await turn(4, 1), partial: BS.CARDS['BS60-040'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.equal(r.partial, false, j);
+  assert.deepEqual(r.five, [5, 1, true], j); assert.deepEqual(r.four, [4, 0, true], j); assert.deepEqual(r.lv1, [4, 0, true], j);
+});
