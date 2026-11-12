@@ -958,3 +958,19 @@ test('K-1765 BS60-089: Hand cost 4 at five counters; per Blood Crystal card disc
   assert.equal(r.armor3, 0, j); assert.equal(r.armor4, 2, j);
   assert.deepEqual(r.cost, [4, 8], j);
 });
+
+test('K-1766 BS60-002: in your Main Step a Scarlet Flame card fulfils one more reduction symbol; LV2 in your Attack Step, The PartnerDragon Glow effect draws +1', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const ids = Object.keys(BS.CARDS), plain = ids.find(id => BS.CARDS[id].type === 'Spirit' && !(BS.CARDS[id].effects || []).length && !BS.CARDS[id].token && BS.CARDS[id].levels.length);
+    ${setup} const x = BS.mkInst('BS60-002'); x.cores = 1; P.spirits = [x]; P.nexus = [];
+    const cost = st => { G.step = st; return BS.effCost(P, BS.CARDS['BS60-085']); };
+    const main = cost(4), atk = cost(5); G.active = O.key; const oppMain = cost(4); G.active = P.key;
+    const dr = async (src, st, cores) => { x.cores = cores; G.step = st; P.hand = []; P.deck = Array.from({ length: 5 }, () => BS.mkInst(plain)); await BS.runActions({ p: P, opp: O, src: BS.mkInst(src), ctx: {} }, { actions: [{ do: 'DRAW', n: 1 }] }); return P.hand.length; };
+    return { main, atk, oppMain, glow: await dr('BS60-CX01', 5, 2), lv1: await dr('BS60-CX01', 5, 1), other: await dr(plain, 5, 2), mainStep: await dr('BS60-CX01', 4, 2), partial: BS.CARDS['BS60-002'].partial };
+  })()`);
+  const j = JSON.stringify(r);
+  assert.equal(r.partial, false, j);
+  assert.equal(r.main, r.atk - 1, j); assert.equal(r.oppMain, r.atk, j);
+  assert.equal(r.glow, 2, j); assert.equal(r.lv1, 1, j); assert.equal(r.other, 1, j); assert.equal(r.mainStep, 1, j);
+});

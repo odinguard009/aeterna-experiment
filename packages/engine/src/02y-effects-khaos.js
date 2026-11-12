@@ -215,7 +215,7 @@ FX_ACTIONS.CORE_SELF_OR_NEXUS = { chk: a => hasMatch(a.match) && Object.keys(a).
 /* v494 STATIC flag FREE_REDUCTION {n, match, lv}: "when you're summoning/deploying a <match> card, fulfill n of its reduction symbols" (v582 oppAtk: n in the opposing Attack Step) */
 function freeRed(p, card, r, tot) {
   let n = 0; if (!G || tot < 1) return 0;
-  for (const src of fieldList(p)) { const L = lvNo(src); for (const { e } of fxEntries(src)) if (e.trigger === 'STATIC' && e.flag === 'FREE_REDUCTION' && (!e.lv || e.lv.includes(L)) && fxMatch(card, e.match)) n += e.oppAtk && G.step === 5 && G.active !== p.key ? e.oppAtk : e.n || 1; }
+  for (const src of fieldList(p)) { const L = lvNo(src); for (const { e } of fxEntries(src)) if (e.trigger === 'STATIC' && e.flag === 'FREE_REDUCTION' && (!e.lv || e.lv.includes(L)) && fxMatch(card, e.match) && fxIf(p, G.p[other(p.key)], e.if, { selfInst: src })) n += e.oppAtk && G.step === 5 && G.active !== p.key ? e.oppAtk : e.n || 1; }
   return n ? Math.min(tot, r + n) : 0;
 }
 /* v498 costPer {nexusTrash:true}: "for each Nexus you control, and each Nexus card in your Trash and the opposing Trash combined, this card's cost in Hand gets -n (Max -max)" (BS69-NX01); one counting helper for all costPer shapes (06-rules reads it) */
