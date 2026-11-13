@@ -4,6 +4,12 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.235.6
+- Lane: PF fix plan (owner order 2026-11-13; Lane K stays paused). No card change: complete 3,213, playable 15,548 / 15,550.
+- **Brave cost counts:** a Spirit combined with a Brave now has its own cost plus the Brave's cost wherever an effect checks cost (for example "destroy a Spirit with cost 3 or less"), and a Nexus with a Saga Brave takes the Brave's cost too (manual p. 34-36 and p. 38-39, as paraphrased in `docs/manual-notes.md`; the manual pages themselves could not be re-read here). Test K34. 39 field-target cost checks were routed through the shared cost helper; the "for each Spirit with cost N" count now also sees cost-raising effects.
+- Still open: a Nexus does not take the Brave's Family yet.
+- Tests run: build, lint, smoke and changed tests; 180 tests in the Brave, cost, field-slot and Play-page files; the generated effect cases. The full quick set was started and then stopped for this release, so it has not run to the end; no CI (GitHub billing block).
+
 ## v0.235.5
 - Lane: PF7, owner requests of 2026-11-13 (phone and Play page). No card change: complete 3,213, playable 15,548 / 15,550.
 - **Play page:** the Opponent row is now vs CPU, vs Bot, CPU vs CPU; Gauntlet and Best of 3 (Tag Battle) moved to their own "Mode / extra rules" row, shown for vs CPU (test U67-1).
