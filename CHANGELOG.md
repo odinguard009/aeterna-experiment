@@ -4,6 +4,17 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.235.4
+- Lane: PF fix plan, leftovers (owner order 2026-11-13; Lane K stays paused). No card change: complete 3,213, playable 15,548 / 15,550.
+- **Sealed Life choice also on the BP-win rider:** "when this Spirit wins a BP battle, the opponent's Life goes to the Reserve" now asks which Life core leaves, like every other Life loss that can wait (test SLC-5). Correction to v0.235.3: the Win Rider did not ask there.
+- **Brave summoned by an effect:** summoned as a Spirit with its Lv1 cores and combinable later with an own Spirit only (tests B32, B32b); rule row enforced.
+- **Removed Zone:** "return from the Removed Zone to the Trash" works (RETURN_TRASH `from: removed`, test G23b). Most cards that use the Removed Zone stay partial (204 of 215).
+- **Elephas fix (26RSD06-X02):** its LV2 effect is now "your attacks take +1 Life" while it attacks, not a symbol that a mid-attack effect could remove (tests RDA-01, RDA-02).
+- **Rules audit:** 6 open rows of 349 (correction to v0.235.3, which said 10 of 353): old backlog lists are skipped, the draw-game rule got its own open row.
+- Found, not fixed: a combined Spirit or Nexus should add the Brave's cost (manual p. 34, p. 38-39); the engine uses the printed cost. Plan in `docs/ai/roadmap-open.md`.
+- Owner requests recorded for the next session (PF7): phone field shifting and gaps, focus on the acting card, minimisable Burst/Mirage/Soul State in CPU vs CPU, play page Opponent order and a separate mode field.
+- Not verified / blocked: no CI run (GitHub billing block, owner action), so no GitHub Release since v0.234.0; manual text and the alt-art image host stay refused by the container proxy (the network change was declined). Tests: the quick set runs in the pre-push hook (BS_FULL=1).
+
 ## v0.235.3
 - Lane: PF fix plan, leftovers (owner order 2026-11-13; Lane K stays paused). No card change: complete 3,213, playable 15,548 / 15,550.
 - **Sealed Life choice everywhere it can wait:** the "which Life core leaves" question now also comes on the opposing "send your Life to the Trash", "Life to Reserve" and reveal effects (test SLC-4 fails without it). Still without the question: the two Life losses that run synchronously (Win Rider, leave triggers) keep normal cores first; a Life loss to the Void needs no choice (the Soul Core never goes there).
