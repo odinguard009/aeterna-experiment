@@ -40,4 +40,18 @@ Object.assign(FX_ACTIONS, {
       else removeSpirit(c.opp, t, 'destroyed', true);
       io.view({ type: 'board' });
     } },
+  /* v588 HAND_REVEAL_KEEP {keep, family}: "reveal three cards from your Hand; if all have <family>, return <keep> of them to the Hand; return the rest to the deckbottom" (BS73-082, BS74-060).
+     shortcut: the reveal is implied - with three matching cards the player reveals those, else three cards go to the deckbottom; upgrade if a card needs a real reveal choice. */
+  HAND_REVEAL_KEEP: { chk: a => [1, 2].includes(a.keep) && Array.isArray(a.family) && a.family.length > 0 && a.family.every(f => typeof f === 'string' && f.length > 0) && Object.keys(a).every(k => ['do', 'if', 'keep', 'family'].includes(k)),
+    txt: a => `reveal three cards from your Hand; if all have ${a.family.join('/')} family, return ${a.keep} of them to the Hand; the rest go to the deckbottom`,
+    can: c => c.p.hand.length > 0,
+    run: async (c, a) => {
+      const ok = c.p.hand.filter(h => (CARDS[h.id].families || []).some(f => a.family.includes(f))), pool = ok.length >= 3 ? ok : c.p.hand.slice(), n = Math.min(ok.length >= 3 ? 3 - a.keep : 3, pool.length);
+      for (let j = 0; j < n; j++) {
+        const L = pool.filter(h => c.p.hand.includes(h));
+        const d = c.p.cpu ? L.slice().sort((x, y) => CARDS[x.id].cost - CARDS[y.id].cost)[0] : await chooseCard(c, L, `✨ ${CARDS[c.src.id].name}`, `Return a card from your Hand to the deckbottom (${j + 1}/${n})`, false);
+        if (!d) break; removeFrom(c.p.hand, d); c.p.deck.push(d);
+      }
+      log(`${CARDS[c.src.id].name}: ${n} card${n === 1 ? '' : 's'} from the Hand go to the deckbottom.`); io.view({ type: 'board' });
+    } },
 });

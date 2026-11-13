@@ -91,3 +91,24 @@ test('K-1197 BS73-060 Urashima: when a Machine Spirit leaves by an opposing effe
     return { summoned: P.spirits.includes(ur), back: P.hand.includes(nz), partial: BS.CARDS['BS73-060'].partial }; })()`);
   assert.equal(r.partial, false, JSON.stringify(r)); assert.equal(r.summoned, true, JSON.stringify(r)); assert.equal(r.back, true, JSON.stringify(r));
 });
+
+test('K-1198 HAND_REVEAL_KEEP (BS73-082 / BS74-060): three family cards keep one and send two to the deckbottom; without three family cards three go to the deckbottom', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${pre}
+    const cpu = P.cpu; P.cpu = true; const src = BS.mkInst('BS73-082'); const mk = () => ({ p: P, opp: O, src, ctx: { selfInst: src } });
+    const fam = ['Devotee', 'Machine', 'Force Fighter', 'Grandwalker'], m = ids(c => (c.families || []).includes('Machine'))[0], o = ids(c => !(c.families || []).some(f => fam.includes(f)))[0];
+    const a = { do: 'HAND_REVEAL_KEEP', keep: 1, family: fam };
+    P.hand = [BS.mkInst(m), BS.mkInst(m), BS.mkInst(m), BS.mkInst(o)]; const d0 = P.deck.length; await BS.runActions(mk(), { actions: [a] }); const one = { hand: P.hand.length, deck: P.deck.length - d0, keptOther: P.hand.some(h => h.id === o) };
+    P.hand = [BS.mkInst(m), BS.mkInst(o), BS.mkInst(o), BS.mkInst(o)]; const d1 = P.deck.length; await BS.runActions(mk(), { actions: [a] }); const two = { hand: P.hand.length, deck: P.deck.length - d1 }; P.cpu = cpu;
+    return { one, two, p82: BS.CARDS['BS73-082'].partial, p60: BS.CARDS['BS74-060'].partial }; })()`);
+  assert.equal(r.p82, false, JSON.stringify(r)); assert.equal(r.p60, false, JSON.stringify(r));
+  assert.deepEqual(r.one, { hand: 2, deck: 2, keptOther: true }, JSON.stringify(r)); assert.deepEqual(r.two, { hand: 1, deck: 3 }, JSON.stringify(r));
+});
+
+test('K-1199 BS73-079 Divine Shield Radiance: LIFE_COST_SHIELD notIn [3,6] stores the window', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${pre}
+    const src = BS.mkInst('BS73-079'); await BS.runActions({ p: P, opp: O, src, ctx: { selfInst: src } }, { actions: [BS.CARDS['BS73-079'].magic.actions[0]] });
+    return { shield: P.costShield && P.costShield.notIn, partial: BS.CARDS['BS73-079'].partial }; })()`);
+  assert.equal(r.partial, false, JSON.stringify(r)); assert.deepEqual(r.shield, [3, 6], JSON.stringify(r));
+});

@@ -10245,15 +10245,51 @@
   "image": "BS73-079.png",
   "block": "73",
   "saga": 16,
-  "fxComplete": false,
-  "residual": [
-   "When this card is sent to Trash from deck by the effect of your \"Contractor Yamato Takeru\", you can add it to the Hand.",
-   "When you've done so, +1 core to one Grandwalker Nexus you control.",
-   "Flash",
-   "During this turn, your Life can't be reduced by opposing Spirits/Ultimates that aren't Cost 3~6.",
-   "Then, by sending two cores from any of your \"Contractor Yamato Takeru\" Grandwalker Nexuses to the Void, return an opposing Spirit/Ultimate to the deckbottom."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "",
+  "trashTrigger": {
+   "from": [
+    "deck"
+   ],
+   "by": {
+    "name": [
+     "Contractor Yamato Takeru"
+    ]
+   },
+   "add": true,
+   "gwCore": 1
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "LIFE_COST_SHIELD",
+     "notIn": [
+      3,
+      6
+     ]
+    },
+    {
+     "do": "BY",
+     "cost": {
+      "do": "OWN_NEXUS_CORE_TO_VOID",
+      "n": 2,
+      "name": "Contractor Yamato Takeru"
+     },
+     "then": [
+      {
+       "do": "BOUNCE_OPP",
+       "to": "deckBottom",
+       "kind": "spirit"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "BS73-080",
@@ -10410,19 +10446,73 @@
   "image": "BS73-082.png",
   "block": "73",
   "saga": 16,
-  "fxComplete": false,
-  "residual": [
-   "When this card is sent to Trash from deck by the effect of your \"Contractor Yamato Takeru\", you can add it to the Hand.",
-   "When you've done so, +1 core to one Grandwalker Nexus you control.",
-   "Main",
-   "If you control any \"Contractor Yamato Takeru\", draw three cards.",
-   "When you've done so, reveal three cards from your Hand.",
-   "If all those cards have \"Devotee\"/ \"Machine\"/ \"Force Fighter\"/ \"Grandwalker\" family, return one of them to your Hand.",
-   "Return the remaining cards to the deckbottom.",
-   "Flash",
-   "During this turn, give a \"Concluser\" & \"Machine\"/\"Force Fighter\" family Spirit you control +10000 BP."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "",
+  "trashTrigger": {
+   "from": [
+    "deck"
+   ],
+   "by": {
+    "name": [
+     "Contractor Yamato Takeru"
+    ]
+   },
+   "add": true,
+   "gwCore": 1
+  },
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "DRAW",
+       "n": 3,
+       "if": {
+        "controlName": "Contractor Yamato Takeru"
+       }
+      },
+      {
+       "do": "HAND_REVEAL_KEEP",
+       "keep": 1,
+       "family": [
+        "Devotee",
+        "Machine",
+        "Force Fighter",
+        "Grandwalker"
+       ],
+       "if": {
+        "prev": true
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "BP_PLUS",
+       "n": 10000,
+       "to": "own",
+       "pick": 1,
+       "match": {
+        "familyAll": [
+         "Concluser"
+        ],
+        "family": [
+         "Machine",
+         "Force Fighter"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  }
  },
  {
   "id": "BS73-083",
@@ -16455,16 +16545,71 @@
   "image": "BS74-060.png",
   "block": "74",
   "saga": 16,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned) Return three cards from the opposing Trash to the deckbottom. When this effect couldn't return, if you control any \"Contractor Yamato Takeru\", you can draw three cards. When you've done so, reveal three cards from your Hand. If all those cards have \"Devotee\"/ \"Machine\"/ \"Force Fighter\"/ \"Grandwalker\" family, return two cards among them to the Hand. Return any rema …",
-   "[LV2][LV3] Your \"Machine\"/\"Force Fighter\" family Spirits/Nexuses are unaffected by opposing Brave effects."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
   "bicon": [
    "12"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "RETURN_OPP_TRASH_BOTTOM",
+      "n": 3
+     },
+     {
+      "do": "DRAW",
+      "n": 3,
+      "if": {
+       "controlName": "Contractor Yamato Takeru",
+       "not": {
+        "prev": true
+       }
+      }
+     },
+     {
+      "do": "HAND_REVEAL_KEEP",
+      "keep": 2,
+      "family": [
+       "Devotee",
+       "Machine",
+       "Force Fighter",
+       "Grandwalker"
+      ],
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Machine",
+      "Force Fighter"
+     ]
+    },
+    "from": {
+     "types": [
+      "Brave"
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "BS74-061",

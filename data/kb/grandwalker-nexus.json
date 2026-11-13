@@ -1283,12 +1283,9 @@
     "BS73-057",
     "BS73-068",
     "BS73-071",
-    "BS73-079",
-    "BS73-082",
     "BS73-TX03",
     "BS74-039",
     "BS74-044",
-    "BS74-060",
     "BS74-065",
     "BS74-073",
     "BS74-085",
@@ -1313,12 +1310,9 @@
     "BS73-057",
     "BS73-068",
     "BS73-071",
-    "BS73-079",
-    "BS73-082",
     "BS73-TX03",
     "BS74-039",
     "BS74-044",
-    "BS74-060",
     "BS74-065",
     "BS74-073",
     "BS74-085",
@@ -29899,7 +29893,7 @@
     "name": "BirdBeastForceFighter NumberEight Ruribird",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS74-063",
@@ -33685,7 +33679,7 @@
     "name": "Divine Shield Radiance",
     "type": "Magic",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS74-039",
@@ -33771,7 +33765,7 @@
     "name": "Divine Dance Draw",
     "type": "Magic",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS73-AX03",
@@ -33792,7 +33786,7 @@
     "name": "BirdBeastForceFighter NumberEight Ruribird",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS74-061",

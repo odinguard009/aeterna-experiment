@@ -77480,26 +77480,6 @@
   "M_THEN",
   "M_TRASH_USE"
  ],
- "BS73-079": [
-  "A_CORE_TO_SELF",
-  "A_VOID",
-  "K_GRANDWALKER",
-  "K_ULTIMATE",
-  "M_IF_YOU_DO",
-  "M_OPTIONAL",
-  "M_THEN",
-  "M_TRASH_TRIGGER"
- ],
- "BS73-082": [
-  "A_BP_PLUS",
-  "A_CORE_TO_SELF",
-  "A_DRAW",
-  "A_REVEAL_DECK",
-  "K_GRANDWALKER",
-  "M_IF_YOU_DO",
-  "M_OPTIONAL",
-  "M_TRASH_TRIGGER"
- ],
  "BS73-083": [
   "A_SOUL_STATE",
   "A_SUMMON_FREE",
@@ -77954,18 +77934,6 @@
   "K_BRAVE",
   "M_OPTIONAL",
   "M_UP_TO",
-  "T_SUMMONED"
- ],
- "BS74-060": [
-  "A_DRAW",
-  "A_REVEAL_DECK",
-  "C_CONTROL",
-  "C_LEVEL",
-  "K_BRAVE",
-  "K_GRANDWALKER",
-  "M_IF_YOU_DO",
-  "M_OPTIONAL",
-  "S_UNAFFECTED",
   "T_SUMMONED"
  ],
  "BS74-062": [

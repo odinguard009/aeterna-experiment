@@ -92,7 +92,7 @@ coresFromSpirits, canPursuit
 ## packages/engine/src/02w-effects-indra.js (333 lines, ~7.6k tokens)
 symFixedOnSummon, fxLockBusy, fxLocked, leaveSummonOffer, mirageNexusOf, mirageShield, mirageCoreSafe, bounceLocked, soulDeployOffer, soulEnterHook, destroyUnpreventable, unprevPred, nexusShielded, nexusVoided, mirageSummonOffer, symReplaced, rebirthAfter, fxPickRaw, tenmaRedirect, BURST_TYPES, trashLocked
 
-## packages/engine/src/02x-effects-soul-magic.js (488 lines, ~12.5k tokens)
+## packages/engine/src/02x-effects-soul-magic.js (488 lines, ~12.6k tokens)
 magicFromSoul, magicSoulSrc, fromCols, soulBurstCheck, isGwNexus, gwNexusCount, gpShield, gpBattleSafe, drawOneOnly, nyxNexus, lvCostUp, nexusCoresDown, trashCoreGw, muddyDraw, coreWatchBegin, coreWatchEnd, ownReturned, bounceCost, magicLike, trashFlashOK, handUpLocked, soulUnaff, mirageEndLock, nsfOK, nsfPay
 
 ## packages/engine/src/02y-effects-khaos.js (465 lines, ~15k tokens)
@@ -104,7 +104,7 @@ coreFloorMark, lifeBedSave, coreMoveLocked, lifeSym2Cap, nexusGuarded, magicDisc
 ## packages/engine/src/02zb-effects-prismwing.js (32 lines, ~1k tokens)
 
 
-## packages/engine/src/02zc-effects-yamato.js (43 lines, ~1.3k tokens)
+## packages/engine/src/02zc-effects-yamato.js (57 lines, ~1.7k tokens)
 deckReturnCheck
 
 ## packages/engine/src/03-imported-cards.js (264 lines, ~8.6k tokens) — IMPORTED CARD DATA

@@ -50,9 +50,9 @@ FX_ACTIONS.REVEAL_SUMMON_PAY = { chk: a => Object.keys(a).every(k => ['do', 'if'
     if (t) { removeFrom(c.p.revealed, t); c.p.hand.push(t); if (await summonPaid(c.p, t)) c.ctx.did = true; else { removeFrom(c.p.hand, t); c.p.revealed.push(t); } }
     const rest = c.p.revealed.splice(0); for (const x of rest) c.p.deck.push(x);
   } };
-FX_ACTIONS.LIFE_COST_SHIELD = { chk: a => Object.keys(a).every(k => ['do', 'if', 'costGe'].includes(k)) && Number.isInteger(a.costGe) && a.costGe >= 1 && a.costGe <= 20,
-  txt: a => `during this turn, your Life can't be reduced by the attacks of opposing Cost ${a.costGe} or more Spirits/Ultimates`, can: () => true,
-  run: async (c, a) => { c.p.costShield = { turn: G.turnNo, ge: a.costGe }; c.ctx.did = true; log(`${CARDS[c.src.id].name}: ${poss(c.p)} Life can't be reduced by the attacks of opposing Cost ${a.costGe} or more Spirits this turn.`); } };
+FX_ACTIONS.LIFE_COST_SHIELD = { chk: a => Object.keys(a).every(k => ['do', 'if', 'costGe', 'notIn'].includes(k)) && (a.notIn != null ? a.costGe == null && Array.isArray(a.notIn) && a.notIn.length === 2 && a.notIn.every(x => Number.isInteger(x) && x >= 0 && x <= 20) && a.notIn[0] <= a.notIn[1] : Number.isInteger(a.costGe) && a.costGe >= 1 && a.costGe <= 20),      // v588 notIn [lo, hi]: "that aren't Cost lo~hi" (BS73-079)
+  txt: a => `during this turn, your Life can't be reduced by the attacks of opposing ${a.notIn ? 'Spirits/Ultimates that aren\'t Cost ' + a.notIn[0] + '~' + a.notIn[1] : 'Cost ' + a.costGe + ' or more Spirits/Ultimates'}`, can: () => true,
+  run: async (c, a) => { c.p.costShield = { turn: G.turnNo, ge: a.costGe, notIn: a.notIn }; c.ctx.did = true; log(`${CARDS[c.src.id].name}: ${poss(c.p)} Life can't be reduced by the attacks of opposing ${a.notIn ? 'Spirits that aren\'t Cost ' + a.notIn[0] + '~' + a.notIn[1] : 'Cost ' + a.costGe + ' or more Spirits'} this turn.`); } };
 FX_ACTIONS.MAGIC_BOTTOM = { chk: a => Object.keys(a).every(k => ['do', 'if', 'oppTurn'].includes(k)) && a.oppTurn === true,
   txt: () => "if it's the opposing turn, return this card to the bottom of the Deck", can: () => true,
   run: async c => { c.ctx.did = G.active !== c.p.key; if (c.ctx.did) c.src.toBottom = true; } };      // castMagic puts the card on the deckbottom instead of the Trash
