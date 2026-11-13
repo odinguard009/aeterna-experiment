@@ -4,6 +4,15 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.235.2
+- Lane: PF fix plan, leftovers (owner order 2026-11-13; Lane K stays paused). No card change: complete 3,213, playable 15,548 / 15,550.
+- **Sealed: you choose which Life core leaves.** While your Soul Core is in your Life, an unblocked hit or a "send your Life to this Spirit" cost now asks whether a normal core or the Soul Core leaves (the Seal ends when the Soul Core leaves). The CPU keeps normal cores first. Not yet asked on a few rarer Life losses that run without a prompt (they keep normal cores first). Tests SLC-1..3 fail without the change.
+- **Rules audit:** 114 rows without a source -> 4. The audit tool now reads citations with version numbers ("VER.17.0", "1.0") and skips table heads and backlog lists; 73 rows got a hand verdict that names the manual section. Left open: trigger order across both players, constant effects vs "can't activate", Flag Nexus / F Contract Advent, Soul Core on a Grandwalker Nexus.
+- **Rule ledger:** Contract card at game start marked enforced (the human gets the Add / Keep prompt; tests E21/E21b). Each remaining partial row has its reason in `docs/ai/roadmap-open.md` (no source, missing card data, or engine design for a later session).
+- **CPU audit:** the 2 "attacker lost for nothing" findings were replayed: both were opposing Flash answers (a depleting Magic, a +3000 BP Magic on the blocker), not a CPU mistake.
+- **CI cause found:** every GitHub Actions job carries the annotation "The job was not started because recent account payments have failed or your spending limit needs to be increased". This is a GitHub billing setting only the owner can change. Until then there is no CI run, no GitHub Release for v0.235.0-v0.235.2, and the README download name points to a file that is not on GitHub (the latest GitHub Release is v0.234.0).
+- Not checked: the Sealed prompt was tested headless, not clicked in the browser on PC or phone (it uses the existing choice dialog).
+
 ## v0.235.1
 - Lane: PF fix plan, second part (owner order 2026-11-13). No card change: complete 3,213, playable 15,548 / 15,550.
 - **Phone battle field: cards keep their place.** Spirits and Nexus now share one slot row in the order they arrived, so a new Spirit no longer pushes the Nexus. Measured in 4 CPU-vs-CPU matches at phone size (390x844): 0 card moves (the same 4 matches on v0.235.0: 4, 1, 0, 2). PC unchanged. Revert: `git revert b21d15de`.

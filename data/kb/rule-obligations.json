@@ -20,8 +20,8 @@
       "id": "SETUP-CONTRACT",
       "rule": "A Contract card is taken from the Deck before shuffling, the player draws 3 and adds the Contract card (4 in Hand).",
       "source": "Eternal manual pp. 12, 55",
-      "status": "partial",
-      "note": "Adding the Contract card is optional in the manual: the human player gets an \"Add to Hand / Keep in Deck\" prompt (15-match.js, covered by void_supply_rules_tests.py and tests/unit/engine.test.mjs); the CPU always adds it (policy, not a rule gap). Re-checked 2026-10-27.",
+      "status": "enforced",
+      "note": "PF5.5 2026-11-13: partial -> enforced (built for both seats; the CPU choice is policy, test engine.test.mjs E21/E21b). Adding the Contract card is optional in the manual: the human player gets an \"Add to Hand / Keep in Deck\" prompt (15-match.js, covered by void_supply_rules_tests.py and tests/unit/engine.test.mjs); the CPU always adds it (policy, not a rule gap). Re-checked 2026-10-27.",
       "test": "void_supply_rules_tests.py:[SETUP-CONTRACT]"
     },
     {
