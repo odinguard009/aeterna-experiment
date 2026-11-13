@@ -141,3 +141,16 @@ test('K-1202 BS74-044 Armadider: leaving by the opponent makes the opponent retu
     return { hand: h0 - O.hand.length, deck: O.deck.length - d0, partial: BS.CARDS['BS74-044'].partial }; })()`);
   assert.equal(r.partial, false, JSON.stringify(r)); assert.deepEqual({ h: r.hand, d: r.deck }, { h: 1, d: 1 }, JSON.stringify(r));
 });
+
+test('K-1203 BS74-073 Kofun Fortress: deploy gives Yamato +1 core, returns an opposing Trash card and Spirit; LV2 then sends an opposing Grandwalker core to the Void', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${pre}
+    const ya = BS.mkInst('BS73-CX03'); ya.cores = 1; const kf = BS.mkInst('BS74-073'); kf.cores = 2; P.nexus = [ya, kf]; P.reserve.n = 3;
+    const og = BS.mkInst('BS73-CX03'); og.cores = 3; O.nexus = [og];
+    O.trash = [BS.mkInst(ids(c => c.cost === 2)[0])]; const t = BS.mkInst(ids(c => c.cost === 3)[0]); t.cores = 1; O.spirits = [t]; const d0 = O.deck.length;
+    await BS.runActions({ p: P, opp: O, src: kf, ctx: { selfInst: kf } }, { actions: BS.CARDS['BS74-073'].effects[0].actions });
+    return { ya: ya.cores, trash: O.trash.length, spirits: O.spirits.length, deck: O.deck.length - d0, og: og.cores, partial: BS.CARDS['BS74-073'].partial }; })()`);
+  assert.equal(r.partial, false, JSON.stringify(r));
+  assert.deepEqual({ ya: r.ya, trash: r.trash, spirits: r.spirits, deck: r.deck }, { ya: 2, trash: 0, spirits: 0, deck: 2 }, JSON.stringify(r));
+  assert.ok(r.og < 3, JSON.stringify(r));
+});

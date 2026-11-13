@@ -1284,7 +1284,6 @@
     "BS73-068",
     "BS73-071",
     "BS73-TX03",
-    "BS74-073",
     "BS74-085",
     "BS74-X09",
     "BS75-CX02"
@@ -1308,7 +1307,6 @@
     "BS73-068",
     "BS73-071",
     "BS73-TX03",
-    "BS74-073",
     "BS74-085",
     "BS74-X09",
     "BS75-CX02"
@@ -33694,7 +33692,7 @@
     "name": "Yamato Takeru's Kofun Fortress",
     "type": "Nexus",
     "cost": 6,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS74-X09",

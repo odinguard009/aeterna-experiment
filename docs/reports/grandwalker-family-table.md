@@ -27,7 +27,7 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | BS73-CX02 The MagicJewelContractor Morrigan | Contract | 彩羽 | Prismwing |  | 18 | 18 | 18 | 100% | 18 | 18 |
 | BS73-CX02 The MagicJewelContractor Morrigan | Contract | 眷属 | Devotee | yes | 287 | 287 | 78 | 27% | 290 | 78 |
 | BS73-CX02 The MagicJewelContractor Morrigan | Contract | 締皇 | Concluser | yes | 62 | 62 | 13 | 21% | 62 | 13 |
-| BS73-CX03 The CycleForceContractor Yamato Takeru | Contract | 動器 | Machine |  | 24 | 24 | 8 | 33% | 47 | 17 |
+| BS73-CX03 The CycleForceContractor Yamato Takeru | Contract | 動器 | Machine |  | 24 | 24 | 9 | 38% | 47 | 18 |
 | BS73-CX03 The CycleForceContractor Yamato Takeru | Contract | 氣兵 | Force Fighter |  | 11 | 11 | 7 | 64% | 11 | 7 |
 | BS73-CX03 The CycleForceContractor Yamato Takeru | Contract | 眷属 | Devotee | yes | 287 | 287 | 78 | 27% | 290 | 78 |
 | BS73-CX03 The CycleForceContractor Yamato Takeru | Contract | 締皇 | Concluser | yes | 62 | 62 | 13 | 21% | 62 | 13 |

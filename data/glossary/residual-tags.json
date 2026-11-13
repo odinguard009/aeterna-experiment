@@ -77969,14 +77969,6 @@
   "K_BURST",
   "T_ALLY_SUMMONED"
  ],
- "BS74-073": [
-  "A_CORE_TO_SELF",
-  "A_VOID",
-  "C_LEVEL",
-  "K_GRANDWALKER",
-  "M_IF_YOU_DO",
-  "M_OPTIONAL"
- ],
  "BS74-075": [
   "A_CANT_ATTACK_BLOCK",
   "A_CORE_TO_SELF",

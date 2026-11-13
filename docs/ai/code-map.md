@@ -80,7 +80,7 @@ cardTeams, allHaveShapeOK, allHaveOK, winRiderRun, fxOppMark, blockTaxOK, payAtk
 ## packages/engine/src/02s-effects-actions-soul.js (247 lines, ~6.7k tokens)
 leaveHook
 
-## packages/engine/src/02t-effects-actions-opp.js (330 lines, ~8.7k tokens)
+## packages/engine/src/02t-effects-actions-opp.js (332 lines, ~8.8k tokens)
 dtBoost, lifeGuardFx
 
 ## packages/engine/src/02u-effects-form-change.js (54 lines, ~1.6k tokens) — FORM CHANGE (v0.135.0, schema v8; Kamen Rider cross-over cards): {{F Change|"X" & Cost N}} {{Invoke|Main}}
@@ -104,7 +104,7 @@ coreFloorMark, lifeBedSave, coreMoveLocked, lifeSym2Cap, nexusGuarded, magicDisc
 ## packages/engine/src/02zb-effects-prismwing.js (32 lines, ~1k tokens)
 
 
-## packages/engine/src/02zc-effects-yamato.js (57 lines, ~1.7k tokens)
+## packages/engine/src/02zc-effects-yamato.js (58 lines, ~1.7k tokens)
 deckReturnCheck
 
 ## packages/engine/src/03-imported-cards.js (264 lines, ~8.6k tokens) — IMPORTED CARD DATA

@@ -17588,15 +17588,59 @@
   "image": "BS74-073.png",
   "block": "74",
   "saga": 16,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Deployed)",
-   "You can +1 core to one of your \"Contractor Yamato Takeru\" Grandwalker Nexuses.",
-   "When you've done so, return a card from the opposing Trash to the deckbottom, and return an opposing Spirit to the deckbottom.",
-   "[LV2]",
-   "Once per turn, when your cards or opposing cards are returned to the deck via your effect, you can send a core from any opposing Grandwalker Nexus to the Void for each card returned."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "name": "Contractor Yamato Takeru"
+      }
+     },
+     {
+      "do": "RETURN_OPP_TRASH_BOTTOM",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "DECK_RETURNED",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 1,
+      "spread": true,
+      "perReturned": true
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS74-074",

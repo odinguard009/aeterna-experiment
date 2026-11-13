@@ -2,7 +2,8 @@
 /* v585 trigger DECK_RETURNED (listed in 02a): "when your cards or the opposing cards are returned to the deck via your effects". Fired by the action runner (02d, deckReturnCheck) for the owner of the effect when either Deck grew during one action. */
 async function deckReturnCheck(c, dk) {
   if (!G || G.over || !c.src || !c.src.id) return;
-  if (G.p.player.deck.length > dk[0] || G.p.opponent.deck.length > dk[1]) await fireFx(c.p, 'DECK_RETURNED', null, { by: c.src });
+  const n = Math.max(0, G.p.player.deck.length - dk[0]) + Math.max(0, G.p.opponent.deck.length - dk[1]);      // v589 ctx.returned: how many cards went back (BS74-073 "for each card returned")
+  if (n > 0) await fireFx(c.p, 'DECK_RETURNED', null, { by: c.src, returned: n });
 }
 Object.assign(FX_ACTIONS, {
   /* v585 RETURN_OPP_TRASH_BOTTOM {costLe | costIn | n}: "return every Cost N or less / Cost A/B/C card in the opposing Trash to the deckbottom"; v587 {n}: "return N card(s) from the opposing Trash" (you choose) */
