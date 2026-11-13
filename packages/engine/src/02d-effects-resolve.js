@@ -204,9 +204,9 @@ function soulToLife(p, holder) {
   else if (holder.soul) holder.soul = false; else return false;
   p.life++; p.lifeSoul = true; log(`${poss(p)} Soul Core is sent to the Life: Sealed.`); return true;
 }
-function lifeTake(p, m, dest) {                          // m Life cores leave to 'reserve' | 'trash' | a card on the Field; returns how many left
+function lifeTake(p, m, dest, soulFirst) {               // m Life cores leave to 'reserve' | 'trash' | a card on the Field; returns how many left
   m = Math.min(m, p.life); if (m <= 0) return 0;
-  const soul = p.lifeSoul && m >= p.life, n = m - (soul ? 1 : 0);
+  const soul = p.lifeSoul && (soulFirst || m >= p.life), n = m - (soul ? 1 : 0);
   coreEvN(p, 'life', dest === 'reserve' || dest === 'trash' ? dest : dest.uid, n, soul);          // v0.149.0: Life cores fly to where they go
   p.life -= m; if (soul) p.lifeSoul = false; p.lifeRedTurn = G.turnNo;      // v0.88 S1: condition lifeReduced
   if (dest === 'reserve') { p.reserve.n += n; if (soul) p.reserve.soul = true; }
@@ -214,6 +214,15 @@ function lifeTake(p, m, dest) {                          // m Life cores leave t
   else { dest.cores += n; if (soul) dest.soul = true; }
   if (soul) log(`${poss(p)} Soul Core leaves the Life: the Seal ends.`);
   return m;
+}
+/* PF5.5 SEAL-48: a Sealed human chooses which Life core leaves (p.49, Soul Core FAQ Q3); the CPU keeps normal cores first.
+   shortcut: sync Life losses (winRiderRun, 02s/02t/02w) and oppLifeToVoid (02n) call lifeTake or their own split and keep the default, upgrade when they turn async. */
+async function lifeTakeAsk(p, m, dest) {
+  let soulFirst = false;
+  if (p && !p.cpu && p.lifeSoul && Math.min(m, p.life) > 0 && Math.min(m, p.life) < p.life)
+    soulFirst = await ask({ title: '🔒 Sealed: Life core', html: `Your Life is reduced by ${Math.min(m, p.life)}. Which core leaves first? The Seal ends when the Soul Core leaves.`,
+      buttons: [{ label: 'A normal core (stay Sealed)', cls: 'primary', value: 'normal' }, { label: 'The Soul Core', value: 'soul' }] }, p.key) === 'soul';
+  return lifeTake(p, m, dest, soulFirst);
 }
 /* official (Eternal manual, Cores and the Soul Core): the Soul Core can only be in the Reserve, on a card on the Field or in the Trash, never in the Void.
    soulSource = where "send your Soul Core to ..." takes it from (never from a Spirit it would deplete). */

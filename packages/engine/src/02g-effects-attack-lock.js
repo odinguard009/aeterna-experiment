@@ -77,7 +77,7 @@ Object.assign(FX_ACTIONS, {
     can: (c, a) => c.p.life > a.n && c.p.spirits.includes(c.src),
     run: async (c, a) => {
       if (c.p.life <= a.n || !c.p.spirits.includes(c.src)) { c.ctx.did = false; return; }
-      lifeTake(c.p, a.n, c.src); log(`${_pn(c)}: ${a.n} Life of ${who(c.p)} moves to ${_pn(c)}.`); io.view({ type: 'board' });
+      await lifeTakeAsk(c.p, a.n, c.src); log(`${_pn(c)}: ${a.n} Life of ${who(c.p)} moves to ${_pn(c)}.`); io.view({ type: 'board' });
     } },
   /* send n cores from your matching Nexus (name) to this Spirit (Vajrawurm Unleash cost) */
   NEXUS_CORES_TO_SELF: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 7 && ((typeof a.name === 'string' && a.name.length > 0) || hasMatch(a.match)), txt: a => `send ${a.n} cores from your "${a.name || 'matching'}" Nexus to this Spirit`,

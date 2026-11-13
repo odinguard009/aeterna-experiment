@@ -527,7 +527,7 @@
       "source": "Eternal Rule Manual p.49 (Seal); p.28 (Soul Core places)",
       "status": "partial",
       "test": "seal.test.mjs:S01",
-      "note": "Life reduction choice is fixed (normal cores first, both players); no human prompt yet. Flag Contract Advent not built: the Flag Nexus rule box is missing from the Fandom export."
+      "note": "Life reduction choice: a Sealed human is asked on battle damage and LIFE_TO_SELF (lifeTakeAsk, seal_life_choice.test.mjs SLC-1..3, 2026-11-13); the CPU and the sync paths (winRiderRun, 02s/02t/02w, oppLifeToVoid) keep normal cores first. Flag Contract Advent not built: the Flag Nexus rule box is missing from the Fandom export."
     },
     {
       "id": "ACCEL-50",
