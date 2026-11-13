@@ -2,40 +2,16 @@
 
 Read the lines for the colour or mechanic you touch before starting. Newest first. When an item is finished, delete it here.
 
-## PF: Fix plan (owner order 2026-11-13): pro-player feedback (Ayumu report 2026-11-12), owner reports, and the unfinished rules audit of the other session (v0.234.0 + 3 commits). Goes before Lane K, which is paused
-Order: CI first, then rules bugs (they change game results), deck builder, UI, CPU, the audit carry-over, then the all-card effect check (PF6). Each item: scenario or unit test first (it must fail without the fix), own commit, push. One release per block.
-- **PF0 base (v0.234.1)**
-  1. Fix the red `main` CI (run on 1c1bb4fd) and the failing Lane K nightly; CI run 438 also flaked once on RB-09 / B17 timing tests: make them stable.
-  2. Release the 3 unreleased audit commits on `main` after v0.234.0 (ed6fe3cd '(During Attack) At the end of battle' is not When Attacks; 52ba66f8 '[LV2] (During Attack) can't be blocked' reads the level at the block; 37755aa6 Imagine Brave does not continue the attack, no Brave onto a Nexus treated as a Spirit).
-- **PF1 rules bugs (v0.235.0)**
-  1. Core Charge and every "+N core to this/target" take cores from the **Void**, not the Reserve (Ayumu 7, major). Today `addCore` (06-rules.js) takes from the Reserve; switch the effect actions (CORE_TO_SELF, CORE_TO_NEXUS, CORE_OR_COUNTER, Core Charge heads) to `takeFromVoid`, keep `addCore` for real payments. Check the manual first (`tools/rules_kb.py --query "core charge"`). The same fix is needed on wip/lane-k (Contractors).
-  2. A Nexus is not triggered by its own deploy (Ayumu 5: Gaia asked "+1 core to Gaia" with an empty field): check the ALLY_SUMMONED collection in 02d-effects-resolve.js and the card's match.
-  3. A Magic may always be used when its cost can be paid, even if the effect has no legal target (Ayumu 8, Blood Sip vs 1-core Spirits). Relax the effect-usable gate in 06-rules.js for the player; the CPU keeps skipping useless Magic.
-  4. The CPU "deployed" Punish Gate, a Magic (Ayumu 9): find the CPU path or log line; only a Nexus deploys. Guard by `type === 'Nexus'` and fix the log word.
-- **PF2 deck builder (v0.236.0)**
-  1. Copy limit exceptions (Ayumu 1): 16 cards say "any number of copies" (BS68-024 Gaudy Trooper G, CB12-017, CB23-018, ...) or "up to N copies" (5, 20, 29). Add a data field (`maxCopies`: number or `"any"`) read by `maxCopies()` in 00-config.js; ban and limit still win.
-  2. Ban list (Ayumu 2): compare BANNED / LIMITED1 / BAN_UPCOMING in 00-config.js with the official limited list card by card; the next list starts 2026-11-21, so check both; record the date in BAN_LIST_INFO.
-  3. Colour filter "Exactly these colours" (Ayumu 4): the dropdown has "Match all selected" (card has all, may have more); add a mode where the card's colours equal the selected set. Library and deck builder share `dbFilterOK`.
-- **PF3 UI (v0.237.0; backup branch, one screenshot per layout, revert note)**
-  1. Alternative art still does not show (owner 2026-11-13): 5,493 cards / 9,025 variants in data/index/art-variants.json; v0.229 builds static CDN URLs from an md5 hash dir. Load a sample in Playwright (PC and phone), find which fail (name case, special characters, hotlink block, files gone from the wiki), fix the URL builder or drop dead variants with `tools/fetch_art_variants.py`; then check the Settings option.
-  2. Learn: split the "Life and Burst" chapter (13r-learn.js) into "Life" and "Burst", each with its own animation (13t-learn-anim.js) (owner 2026-11-13).
-  3. Battle field on phone: cards still move 1-4 times per match when a Nexus is added (v0.234.0 known limit).
-- **PF4 CPU (v0.238.0)**: CPU vs CPU silly plays (Ayumu 10). Collect examples from the 30-game sim logs on Actions, list the top mistakes, fix each by rule with a test. The CPU clone + lookahead item stays open.
-- **PF5 rules audit carry-over (v0.239.0; from the v0.234.0 "not done" list and the rule ledger, `python3 tools/check_obligations.py`: 97 obligations, 72 enforced, 5 equivalent, 20 partial)**
-  1. Read the Eternal manual pages 74-79 (not checked yet) and add their FAQ items as tests or ledger rows.
-  2. Imagine Brave FAQ Q4-Q7: two-sided combining (one Spirit per side) is not built; 36 cards (BRAVE-IMAGINE).
-  3. About 259 effects printed "Once per turn, ..." are still per card; find the rule that says Same Name or per card and apply it (Text Changes Q7 names only "This effect can only be used once per turn").
-  4. BS67-XV05: build its [Contract Advent Source] effect (back to partial in v0.234.0).
-  5. Partial ledger rows to close, smallest first: RA-PENDING-REF (a pending card's static effects), WHEN-REVEALED (Magic reveals), BRAVE-LEAVE (Brave-only removal), BRAVE-BY-EFFECT (combine by effect, summon from Trash), NO-BURST-BATTLE, S1-ALLHAVE-88 (empty Field reading), SEAL-48 (human Life-core choice), ACCEL-50 (Accel cost reductions), SILVER-WHEEL-50, REMOVED-ZONE, SETUP-CONTRACT; the house-reading rows (YELLOW-NOAB, YELLOW-LIFE-MOVE, MAGIC-CLAUSES-47) need a source or stay house readings.
-  6. Rules audit table: 371 items, 130 confirmed, 127 house, 0 conflict, 114 open (`python3 tools/rules_audit.py`); cite a source for open rows in the areas PF1-PF5 touch. Triggered effects of both players at once (rules-coverage row) are still ordered per player only.
-- **PF6 check every card effect so the pro-player bug classes cannot come back (v0.240.0; owner 2026-11-13).** Each Ayumu bug is a class; every class gets a check over all cards, run in CI, not one fix per card.
-  1. Text-vs-data screens (extend `tools/card_audit_screen.py`, report in `docs/reports/` (new file)): core source words in the text ("from the Void", "from your Reserve", "from your Life", "from the Trash") against the action's source; "any number of / up to N copies" against `maxCopies`; "deploy" only on Nexus cards and "summon" only on Spirit/Ultimate/Brave; "this Spirit/Nexus" vs "your Spirit/Nexus" against whether the card can trigger itself; trigger heads already checked by `tools/audit_heads.py`, run for all sagas.
-  2. Engine invariants in `BS.checkInvariants` (run by `tools/referee_fuzz.mjs` at every board event): a Magic never on the Field; total cores conserved and every core move names a legal source and target zone; a card never answers its own trigger unless its data says so; a Burst fires only on its printed event.
-  3. Player options (the class behind Ayumu 8): in fuzz matches, at every step check that each card the rules allow (cost payable, timing right) is offered to a human player, even when its effect would do nothing; the CPU may still skip it.
-  4. Run in Actions over all complete cards: `effect_probe.mjs` (both formats) plus `referee_fuzz.mjs` with the new invariants; triage the list: a real bug gets a test and a fix, or the card goes back to partial (`fxComplete: false` + `residual`) until fixed, so the complete count stays honest.
-  5. Engine-checked scenarios for the board states players reported (Ayumu 5, 7, 8, 9) and for each new report; the in-game report button feeds this list.
-  6. Weekly: the effect-probe workflow runs the screens and invariants; a new failure opens a GitHub issue instead of waiting for a player.
-- Not changed: Ayumu 3 (search inside categories) is praise. Ayumu 6 (Eternal rules): add reports here when they come. Reply to Ayumu after PF2 with what was fixed (the owner sends it).
+## PF: Fix plan (owner order 2026-11-13) - released in v0.235.0; what is left
+Done in v0.235.0 (CHANGELOG has the detail): PF0.2, PF1.1-1.4, PF2.1-2.3, PF3.1 (URL escape; not checked on a real device), PF3.2, PF4 (audit fixed, no CPU rule bug found), PF5.1, PF5.3, PF5.4 (match underName; XV05 stays partial), PF6.1-6.6.
+Still open, in this order; Lane K stays paused until these are done or recorded blocked (owner 2026-11-13: "Jangan mengerjakan lane k jika belum beres"):
+- PF0.1 CI: every GitHub Actions run fails in 2-4 s with no log (account level: billing or Actions disabled). Not fixable from the code; no CI, no GitHub Release, the weekly Effect probe has never run. Check `gh api repos/odinguard009/aeterna-experiment/actions/runs?per_page=3` first in each session.
+- PF3.3 phone battle field: cards still move 1-4 times per match when a Nexus is added (needs a row-layout change; backup branch + screenshots).
+- PF5.2 Imagine Brave FAQ Q4-Q7: two-sided combining (one Spirit per side), 36 cards (ledger BRAVE-IMAGINE).
+- PF5.5 partial ledger rows (20, `python3 tools/check_obligations.py`), smallest first: RA-PENDING-REF, WHEN-REVEALED, BRAVE-LEAVE, BRAVE-BY-EFFECT, NO-BURST-BATTLE, S1-ALLHAVE-88, SEAL-48, ACCEL-50, SILVER-WHEEL-50, REMOVED-ZONE, SETUP-CONTRACT.
+- PF5.6 rules audit table: 372 items, 114 open (`python3 tools/rules_audit.py`); triggered effects of both players at once are still ordered per player only.
+- PF6 follow-ups: Text Changes Q5/Q8 not checked against the data; the CPU-audit "lost attacker" findings (2 in 30 matches) not replayed; effect-probe allNoop cards BS60-032 (MIRAGE_SET_TRASH) and BS74-006 not triaged.
+- Reply to Ayumu with what was fixed (the owner sends it).
 
 ## L: Lane order (owner, 2026-10-21: phase F, then S1 Standard Magic, then the whole U/I queue, then cards with Standard first; replaces the 2 K : 1 U/I cycle of 2026-10-20 and the older item orders where they differ)
 - **Owner, 2026-10-21 (chat):** "Seluruh lane L kita tunda dulu. Prioritaskan bahasa Inggris" (L1 languages deferred, UI stays English); "kita rubah rasio ... dengan prioritas menyelesaikan format standard terlebih dahulu agar game playable"; then agreed to the middle path (F, S1, all U/I, then K) and left the details to Claude.
