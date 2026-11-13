@@ -1280,12 +1280,10 @@
     "BS71-040",
     "BS73-032",
     "BS73-053",
-    "BS73-057",
     "BS73-068",
     "BS73-071",
     "BS73-TX03",
     "BS74-085",
-    "BS74-X09",
     "BS75-CX02"
    ],
    "order_cards": [
@@ -1303,12 +1301,10 @@
     "BS71-040",
     "BS73-032",
     "BS73-053",
-    "BS73-057",
     "BS73-068",
     "BS73-071",
     "BS73-TX03",
     "BS74-085",
-    "BS74-X09",
     "BS75-CX02"
    ]
   },
@@ -29584,7 +29580,7 @@
     "name": "BirdBeastForceFighter NumberFive Kokuri-Golem",
     "type": "Spirit",
     "cost": 6,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS73-058",
@@ -30776,7 +30772,7 @@
     "name": "BirdBeastForceFighter NumberZero Kirinji",
     "type": "Spirit",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS74-X10",
@@ -33699,7 +33695,7 @@
     "name": "BirdBeastForceFighter NumberZero Kirinji",
     "type": "Spirit",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS75-CX02",
@@ -33736,7 +33732,7 @@
     "name": "BirdBeastForceFighter NumberFive Kokuri-Golem",
     "type": "Spirit",
     "cost": 6,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS73-060",
@@ -33806,7 +33802,7 @@
     "name": "BirdBeastForceFighter NumberZero Kirinji",
     "type": "Spirit",
     "cost": 5,
-    "complete": false
+    "complete": true
    }
   ],
   "武迅": [

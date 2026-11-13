@@ -270,6 +270,10 @@ function parseEffects(arr) {
         if (!Number.isInteger(e.pay) || e.pay < 1 || e.pay > 3) return { error: 'BLOCK_TAX needs a whole-number "pay" (1-3)' };
         o.match = e.match; o.pay = e.pay;
       }
+      if (e.flag === 'BURST_TRASH_TOLL') {                        // v590 "unless the opponent returns N cards from their Trash to the deckbottom, they can't activate Burst effects"
+        if (!Number.isInteger(e.n) || e.n < 1 || e.n > 5) return { error: 'BURST_TRASH_TOLL needs a whole-number "n" (1-5)' };
+        o.n = e.n;
+      }
       if (e.flag === 'NO_OPP_BURST') {                            // v340 "while your <match> Spirit is attacking/battling, the opponent can't activate Bursts"
         if (!hasMatch(e.match) || !['attacking', 'battling'].includes(e.mode)) return { error: 'NO_OPP_BURST needs a "match" and "mode" attacking/battling' };
         o.match = e.match; o.mode = e.mode;

@@ -56,3 +56,19 @@ Object.assign(FX_ACTIONS, {
       log(`${CARDS[c.src.id].name}: ${n} card${n === 1 ? '' : 's'} from the Hand go to the deckbottom.`); io.view({ type: 'board' });
     } },
 });
+
+/* v590 STATIC flag BURST_TRASH_TOLL {n}: "unless the opponent returns N cards from their Trash to the deckbottom, they can't activate Burst effects" (BS74-X09).
+   Asked once the Burst owner has chosen to activate; returns false (Burst stays set) when the toll is not paid. The CPU pays when it can. */
+async function burstTrashToll(owner) {
+  const opp = G.p[other(owner.key)];
+  for (const src of fieldList(opp)) { const L = lvNo(src);
+    for (const { e } of fxEntries(src)) {
+      if (e.trigger !== 'STATIC' || e.flag !== 'BURST_TRASH_TOLL' || (e.lv && !e.lv.includes(L)) || !fxIf(opp, owner, e.if, { selfInst: src })) continue;
+      if (owner.trash.length < e.n) return false;
+      if (!owner.cpu && !(await ask({ title: `✨ ${CARDS[src.id].name}`, peek: true, cards: [src.id], html: `Return ${e.n} cards from your Trash to the deckbottom to activate the Burst?`, buttons: [{ label: 'Return and activate', cls: 'primary', value: true }, { label: 'Keep it set', cls: 'cancel', value: false }] }))) return false;
+      const pick = owner.trash.slice().sort((x, y) => CARDS[x.id].cost - CARDS[y.id].cost).slice(0, e.n);      // shortcut: the lowest-cost cards are returned for both players, upgrade to a chooser if players ask
+      for (const h of pick) { removeFrom(owner.trash, h); owner.deck.push(h); }
+      log(`${who(owner)} ${owner.cpu ? 'returns' : 'return'} ${e.n} Trash cards to the deckbottom (${CARDS[src.id].name}).`);
+    } }
+  return true;
+}

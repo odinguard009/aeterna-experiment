@@ -77337,22 +77337,6 @@
   "M_BY_DOING",
   "M_OPTIONAL"
  ],
- "BS73-057": [
-  "A_DRAW",
-  "A_EXHAUST",
-  "A_REFRESH",
-  "C_COUNTER",
-  "C_LEVEL",
-  "C_ONCE",
-  "K_MANIFEST",
-  "M_BY_DOING",
-  "M_IF_YOU_DO",
-  "M_OPTIONAL",
-  "M_THEN",
-  "M_UP_TO",
-  "T_ATTACKS",
-  "T_MANIFESTS"
- ],
  "BS73-058": [
   "A_DESTROY_COST",
   "C_LEVEL",
@@ -78171,18 +78155,6 @@
   "M_OPTIONAL",
   "M_THEN",
   "S_UNAFFECTED"
- ],
- "BS74-X09": [
-  "A_DRAW",
-  "A_NO_BURST",
-  "C_COUNTER",
-  "C_LEVEL",
-  "K_BURST",
-  "K_MANIFEST",
-  "M_BY_DOING",
-  "M_IF_YOU_DO",
-  "M_OPTIONAL",
-  "T_MANIFESTS"
  ],
  "BS74-X10": [
   "A_DISCARD_OPP",

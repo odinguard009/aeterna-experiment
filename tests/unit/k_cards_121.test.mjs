@@ -154,3 +154,41 @@ test('K-1203 BS74-073 Kofun Fortress: deploy gives Yamato +1 core, returns an op
   assert.deepEqual({ ya: r.ya, trash: r.trash, spirits: r.spirits, deck: r.deck }, { ya: 2, trash: 0, spirits: 0, deck: 2 }, JSON.stringify(r));
   assert.ok(r.og < 3, JSON.stringify(r));
 });
+
+test('K-1204 BS74-X09 Kirinji: manifest draws two, then summons a Machine / Force Fighter within the counters or returns two Hand cards', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${pre}
+    const run = async (count) => { const k = BS.mkInst('BS74-X09'); k.cores = 1; P.spirits = [k]; P.count = count; P.reserve.n = 8; P.hand = [];
+      const m = ids(c => c.cost === 3 && (c.families || []).includes('Machine') && !c.effects)[0]; P.deck.push(BS.mkInst(m), BS.mkInst(m)); P.deck.reverse();
+      const d0 = P.deck.length;
+      await BS.runActions({ p: P, opp: O, src: k, ctx: { selfInst: k } }, { actions: BS.CARDS['BS74-X09'].effects[0].actions });
+      return { spirits: P.spirits.length, hand: P.hand.length, deck: P.deck.length - d0 }; };
+    return { hi: await run(5), lo: await run(0), partial: BS.CARDS['BS74-X09'].partial }; })()`);
+  assert.equal(r.partial, false, JSON.stringify(r));
+  assert.equal(r.hi.spirits, 2, JSON.stringify(r)); assert.equal(r.hi.hand, 1, JSON.stringify(r));
+  assert.deepEqual(r.lo, { spirits: 1, hand: 0, deck: 0 }, JSON.stringify(r));
+});
+
+test('K-1205 BS74-X09 Kirinji: in its Attack Step the opponent returns three Trash cards to activate a Burst, or cannot activate it', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${pre}
+    const k = BS.mkInst('BS74-X09'); k.cores = 3; P.spirits = [k]; G.step = 5; G.active = P.key;
+    O.trash = [BS.mkInst(ids(c => c.cost === 1)[0]), BS.mkInst(ids(c => c.cost === 2)[0]), BS.mkInst(ids(c => c.cost === 3)[0])];
+    const paid = await BS.burstTrashToll(O), t1 = O.trash.length; O.trash = [BS.mkInst(ids(c => c.cost === 1)[0])];
+    const short = await BS.burstTrashToll(O); G.step = 4; const main = await BS.burstTrashToll(O);
+    return { paid, t1, short, main }; })()`);
+  assert.deepEqual(r, { paid: true, t1: 0, short: false, main: true }, JSON.stringify(r));
+});
+
+test('K-1206 BS73-057 Kokuri-Golem: LV2 gives an attacking Machine / Force Fighter Spirit Assault 1; attack draws three and returns two while the opposing Trash is small', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${pre}
+    const kg = BS.mkInst('BS73-057'); kg.cores = 2; const m = BS.mkInst(ids(c => c.cost === 3 && (c.families || []).includes('Machine') && !c.effects)[0]); m.cores = 1; m.exhausted = true;
+    P.spirits = [kg, m]; const nx = BS.mkInst('BS73-CX03'); P.nexus = [nx]; O.spirits = []; O.trash = [];
+    await BS.fireFx(P, 'ALLY_ATTACKS', m, { attacker: m });
+    const refreshed = !m.exhausted, nxEx = nx.exhausted; P.hand = []; const d0 = P.deck.length;
+    await BS.runActions({ p: P, opp: O, src: kg, ctx: { selfInst: kg } }, { actions: BS.CARDS['BS73-057'].effects[3].actions });
+    return { refreshed, nxEx, hand: P.hand.length, deck: d0 - P.deck.length, partial: BS.CARDS['BS73-057'].partial }; })()`);
+  assert.equal(r.partial, false, JSON.stringify(r));
+  assert.deepEqual(r, { refreshed: true, nxEx: true, hand: 1, deck: 1, partial: false }, JSON.stringify(r));
+});
