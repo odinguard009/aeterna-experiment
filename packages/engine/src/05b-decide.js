@@ -116,7 +116,7 @@ async function prepareHumanMagic0(p, inst, ctx, free) {
   const card = CARDS[inst.id], c = free ? 0 : effCostM(p, card), m = magicFx(card, ctx);
   let target = null;
   const tg = magicTargets(p, inst, ctx);
-  if (tg) {
+  if (tg && tg.length) {
     const uid = await pickFromField({ text: `✨ <b>${esc(card.name)}</b><br>${esc(MAGIC_FX[m.effect].text(m.value, m))}<br>Tap a glowing Spirit.`, uids: tg.map(t => t.uid), buttons: [{ label: 'Cancel', cls: 'cancel', value: 'none' }] });
     target = tg.find(t => t.uid === uid) || null;
     if (!target) return null;

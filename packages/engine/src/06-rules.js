@@ -458,6 +458,7 @@ function draw(p, n) {
 /* the owner's Hand grew by k through an own effect: the opponent sees an "opposing Hand increase" */
 function handUp(p, k) { if (G && !G.over && k !== 0 && G.evQ) G.evQ.push({ type: 'HAND_UP', key: p.key, k }); }
 function summon(p, inst, plan, opts) {
+  if (CARDS[inst.id].type === 'Magic') return;      // PF1: a Magic is never summoned/deployed
   const card = CARDS[inst.id]; let c = opts && opts.costN != null ? opts.costN : effCost(p, card);
   if (opts && opts.viaShaman && card.shamanReduction) c = Math.max(0, card.cost - Object.values(card.reduction || {}).reduce((a, b) => a + b, 0)) + summonTaxOf(p, card);      // v201 "When summoning this card via Shamanism, fulfill all its reduction symbols"
   legacyPay(p, inst); io.view({ type: 'played', side: p.key, id: inst.id });
@@ -553,8 +554,9 @@ function magicUsable(p, inst, ctx, free) {   // free: "without paying the cost" 
     const c = { p, opp: G.p[other(p.key)], src: inst, ctx: {} };
     const can = a => !FX_ACTIONS[a.do].can || FX_ACTIONS[a.do].can(c, a);
     if (fm.actions.some(a => a.cost && !can(a))) return false;   // v0.43: an action marked "cost" (e.g. "by discarding a Crimson from your Hand") must be payable
-    if (!fm.actions.some(a => !a.cost && (!a.if || (!a.if.prev && fxIf(c.p, c.opp, a.if, c.ctx))) && can(a)) && !fm.actions.every(a => a.cost)) return false;
+    if (p.cpu && !fm.actions.some(a => !a.cost && (!a.if || (!a.if.prev && fxIf(c.p, c.opp, a.if, c.ctx))) && can(a)) && !fm.actions.every(a => a.cost)) return false;
   }
+  if (!p.cpu) return true;      // PF1: a player may use a Magic that would do nothing; the CPU skips it
   const t = magicTargets(p, inst, ctx);
   return !(t && !t.length);
 }

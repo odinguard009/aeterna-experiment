@@ -149,7 +149,7 @@ Object.assign(FX_ACTIONS, {
         if (CARDS[x.id].trashCore) await trashCoreGw(c);      // v447 Acid Shot: "When you've done so, +1 core to one of your Grandwalker Nexuses"
       }
       await sentToTrashFx(c, top, 'deck');               // v0.47 Whirling Tide / Thunder Counter / Hades Disaster
-      let got = 0; if (fieldList(c.p).includes(c.src)) for (let j = 0; j < k; j++) { if (a.void ? (!a.max || c.src.cores < a.max) && (takeFromVoid(c.p, 1), c.src.cores++, true) : addCore(c.p, c.src)) got++; }      // v420 void:true = Oracle (cores come from the Void, max = cap on this Nexus)
+      let got = 0; if (fieldList(c.p).includes(c.src)) for (let j = 0; j < k; j++) { if (a.void ? (!a.max || c.src.cores < a.max) && (takeFromVoid(c.p, 1), c.src.cores++, true) : voidCore(c.p, c.src)) got++; }      // v420 void:true = Oracle (cores come from the Void, max = cap on this Nexus)
       c.ctx.did = got > 0; if (got) log(`${CARDS[c.src.id].name}: +${got} core${got === 1 ? '' : 's'}.`);
       if (a.pickToHand) {      // v442 "add one of the cards sent to the Trash by this Nexus' Core Charge to the Hand" (Grandwalker Alex-Lolo)
         const L = top.filter(y => c.p.trash.includes(y)); if (!L.length) return;

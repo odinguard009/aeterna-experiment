@@ -4,6 +4,7 @@
    load time must load before those parts, which is why the targeting actions stay in 02b;
    every other entry here is read from inside a function.
    ------------------------------------------------------------------------------------ */
+function voidCore(p, f) { takeFromVoid(p, 1); coreEv(p, 'core', 'void', f.uid); f.cores++; return true; }      // PF1 (pro-player report 2026-11-12): '+N core' / Core Charge cores come from the Void
 Object.assign(FX_ACTIONS, {
   /* v619 SRC_DRAW_PLUS (STATIC, to own, match): "your <name>'s effect draws +1 card" (plain DRAW n only) */
   DRAW: { chk: a => ((Number.isInteger(a.n) && a.n >= 1 && a.n <= 7) || a.perOppHand === true) && (a.perOppHand == null || (a.perOppHand === true && a.per == null && a.dbl == null)) && (a.per == null || perOk(a.per)) && (a.dbl == null || (Number.isInteger(a.dbl) && a.dbl >= 0 && a.dbl <= 5 && a.per == null)) && (a.oppNoNexus == null || a.oppNoNexus === true) && (a.plusOppRemoved == null || (a.plusOppRemoved === true && a.perOppHand === true)), txt: a => a.perOppHand ? `draw a card for each card in the opposing Hand${a.plusOppRemoved ? '/Removed Zone' : ''}` : a.dbl != null ? `draw ${a.n} card${a.n === 1 ? '' : 's'} (${a.n * 2} if your Hand is ${a.dbl} or less)` : a.per ? `draw ${a.n} card${a.n === 1 ? '' : 's'} for each of your matching Spirits/Nexuses` : `draw ${a.n} card${a.n === 1 ? '' : 's'}`,      // v137 per: "For each Spirit with X you control, draw a card"
@@ -48,8 +49,8 @@ Object.assign(FX_ACTIONS, {
       if (n) for (const s of L) { s.bpMod = (s.bpMod || 0) + n; log(`${CARDS[s.id].name} gets +${n} BP.`); log(`Effect · ${CARDS[c.src.id].name}: ${CARDS[s.id].name} +${n} BP this turn${a.if ? ' (condition met)' : ''}`); }
     } },
   CORE_TO_SELF: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 7, txt: a => `+${a.n} core to this card`,
-    can: c => c.p.reserve.n > 0,
-    run: async (c, a) => { let k = 0; for (let j = 0; j < a.n; j++) if (addCore(c.p, c.src)) k++; if (k) log(`${CARDS[c.src.id].name} gets +${k} core${k === 1 ? '' : 's'}.`); } },
+    can: () => true,
+    run: async (c, a) => { let k = 0; for (let j = 0; j < a.n; j++) if (voidCore(c.p, c.src)) k++; if (k) log(`${CARDS[c.src.id].name} gets +${k} core${k === 1 ? '' : 's'}.`); } },
   REFRESH_SPIRIT: { chk: a => (a.subject == null || (a.subject === true && a.match == null && a.self == null && a.other == null && a.perBp == null && a.perN == null)) && (a.match == null || hasMatch(a.match)) && (a.self == null || (a.self === true && a.match == null)) && (a.noAttack == null || a.noAttack === true) && (a.other == null || (a.other === true && a.self == null)) && (a.sameCostAttacker == null || a.sameCostAttacker === true) && (a.perBp == null || (Number.isInteger(a.perBp) && a.perBp >= 10000 && a.perBp <= 50000 && a.perBp % 1000 === 0 && a.self == null)) && (a.perN == null || (Number.isInteger(a.perN) && a.perN >= 1 && a.perN <= 4 && a.per != null && perOk(a.per) && a.self == null && a.bp == null && a.noAttack == null)) && (a.per == null || a.perN != null) && (a.count == null || (Number.isInteger(a.count) && a.count >= 2 && a.count <= 4 && a.self == null && a.perN == null && a.perBp == null)) && (a.all == null || (a.all === true && a.self == null && a.count == null && a.perN == null && a.perBp == null && a.bp == null)) && (a.both == null || (a.both === true && a.all === true)) && (a.drawGe == null || (Number.isInteger(a.drawGe) && a.drawGe >= 2 && a.drawGe <= 5 && a.all === true && a.both == null)) && (a.bp == null || (a.bp && Number.isInteger(a.bp.n) && a.bp.n >= 1000 && a.bp.n <= 5000 && a.bp.n % 1000 === 0 && (a.bp.oppAttackStep == null || a.bp.oppAttackStep === true))) && (a.sameFamily == null || (a.sameFamily === true && a.count != null && a.match == null)),      // v0.233 sameFamily: "Target a family. Refresh N of your Spirits in it"; v0.195 bp {n, oppAttackStep}: "refresh it, and during this turn it gains +n BP" (only in the opposing Attack Step with oppAttackStep); v193 sameCostAttacker: "with the same cost as that Spirit"; v195 perBp: "for every N BP this Spirit has"
     txt: a => `refresh one of your ${a.match ? 'matching ' : ''}Spirits`,
     cands: (c, a) => c.p.spirits.filter(s => s.exhausted && (!a || !a.subject || s === c.ctx.subject) && (!a || !a.self || s === c.src) && (!a || !a.other || s !== c.src) && (!a || !a.match || fxMatch(CARDS[s.id], a.match)) && (!a || !a.sameCostAttacker || (G.attacker && CARDS[G.attacker.id].cost === CARDS[s.id].cost))),
@@ -191,12 +192,12 @@ Object.assign(FX_ACTIONS, {
   /* reveal n cards, add one matching card to the Hand, the rest go to the Trash or the bottom of the Deck (v0.33, e.g. Rainydle) */
   CORE_TO_NEXUS: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 7 && hasMatch(a.match) && (a.perDestroyedCost == null || (a.perDestroyedCost === true && Number.isInteger(a.max) && a.max >= 1 && a.max <= 30)), txt: a => `+${a.n} core to one of your matching Nexuses`,
     cands: (c, a) => c.p.nexus.filter(x => fxMatch(CARDS[x.id], a.match)),
-    can: (c, a) => c.p.reserve.n > 0 && FX_ACTIONS.CORE_TO_NEXUS.cands(c, a).length > 0,
+    can: (c, a) => FX_ACTIONS.CORE_TO_NEXUS.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.CORE_TO_NEXUS.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
       const t = await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the Nexus that receives +${a.n} core (glowing).`); let k = 0;
       const total = a.perDestroyedCost ? Math.min(c.ctx.destroyedCost || 0, a.max) : a.n;          // v0.37: +1 core per cost of the Spirit destroyed by the previous action
-      for (let j = 0; j < total; j++) if (addCore(c.p, t)) k++;
+      for (let j = 0; j < total; j++) if (voidCore(c.p, t)) k++;
       c.ctx.did = k > 0; if (k) log(`${CARDS[c.src.id].name}: ${CARDS[t.id].name} gets +${k} core${k === 1 ? '' : 's'}.`);
     } }
 });

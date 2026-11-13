@@ -235,9 +235,9 @@ Object.assign(FX_ACTIONS, {
     } },
 });
 async function trashCoreGw(c) {
-  const L = c.p.nexus.filter(n => isGwNexus(n) && c.p.reserve.n > 0); if (!L.length) return;
+  const L = c.p.nexus.filter(n => isGwNexus(n)); if (!L.length) return;
   const t = L.length === 1 || c.p.cpu ? L.slice().sort((x, y) => y.cores - x.cores)[0] : await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap your Grandwalker Nexus to put 1 core on (glowing).`);
-  if (t && addCore(c.p, t)) { log(`${CARDS[t.id].name}: +1 core.`); io.view({ type: 'board' }); }
+  if (t && voidCore(c.p, t)) { log(`${CARDS[t.id].name}: +1 core.`); io.view({ type: 'board' }); }
 }
 /* v447 Muddy Swing (BS73-075) Main: "During this turn, when opposing Spirits/Ultimates are depleted, if your Hand is six or less, you can draw a card" (Spirits only: the engine has no Nexus depletion) */
 function muddyDraw(ev) {

@@ -90,7 +90,7 @@ function cpuFlashChoice(p, attKey, att, blk) {
 /* CPU Main: cast Main Magic that is clearly worth it (Flash-only Magic is held for battles) */
 /* v0.105.0 (M6 step 2): the summonable options of a CPU seat - the builder the site and cpuAnswer (05c-intent.js) share */
 function summonableOpts(p) {
-  return p.hand.filter(h => cpuCanPlay(p, h) && h !== p.burst && (CARDS[h.id].type !== 'Brave' || isSpiritForm(CARDS[h.id]))).concat(removedSummonable(p).filter(h => cpuCanPlay(p, h)));   // v0.50: Accel Spirits from the Removed Zone
+  return p.hand.filter(h => CARDS[h.id].type !== 'Magic' && cpuCanPlay(p, h) && h !== p.burst && (CARDS[h.id].type !== 'Brave' || isSpiritForm(CARDS[h.id]))).concat(removedSummonable(p).filter(h => cpuCanPlay(p, h)));   // v0.50: Accel Spirits from the Removed Zone
 }
 async function cpuCastMain(p) {
   const o = G.p[other(p.key)];

@@ -390,7 +390,7 @@ FX_ACTIONS.COUNTER_OR_CORE_NAMED = { chk: a => typeof a.name === 'string' && a.n
     const L = c.p.nexus.filter(n => CARDS[n.id].name.toLowerCase().includes(a.name.toLowerCase())); let counter = true;
     if (L.length) counter = c.p.cpu ? c.p.count < 10 : (await ask({ title: `✨ ${CARDS[c.src.id].name}`, html: 'Choose what you get.', buttons: [{ label: '+1 counter', cls: 'primary', value: 'counter' }, { label: `+1 core to ${CARDS[L[0].id].name}`, cls: 'primary', value: 'core' }] })) === 'counter';
     if (counter) { await FX_ACTIONS.COUNTER.run(c, { n: 1 }); return; }
-    c.ctx.did = false; if (addCore(c.p, L[0])) { c.ctx.did = true; log(`${CARDS[c.src.id].name}: +1 core to ${CARDS[L[0].id].name}.`); io.view({ type: 'board' }); } } };
+    c.ctx.did = false; if (voidCore(c.p, L[0])) { c.ctx.did = true; log(`${CARDS[c.src.id].name}: +1 core to ${CARDS[L[0].id].name}.`); io.view({ type: 'board' }); } } };
 
 /* v519 Fungal Bed replacements (BS74-071 / BS74-081). SEND_TOKEN of the Fungal Bed Token is wrapped: "(Once per Turn: Same Name) when you would send out 'Fungal Bed', deploy BS74-071 from the Hand/Trash without paying the cost instead" and
    "... return BS74-081 from the Trash to the Hand instead". The human is asked; the CPU always takes the replacement. bedPay: the card field costAlt.bed (BS74-081 "by destroying one of your Fungal Bed, Cost 4"). */
