@@ -33,12 +33,13 @@ function decks(ids = pool, sweeps = SWEEPS) {
 const stats = {};
 const rec = id => (stats[id] ||= { runs: 0, didFalse: 0, noop: 0, errs: [], acts: {} });
 /** a cheap fingerprint of everything an effect may change */
+// 2026-11-13 (PF6): Count, Void and Trash cores are part of the fingerprint (COUNTER / VOID_TO_TRASH looked like no-ops without them); object marks on a Spirit (noBlockBy, ...) count by presence; player/turn flags (curses, Symbols zero) still do not, so their allNoop rows are expected
 function fp(G) {
-  const sp = s => { let o = s.uid + ':'; for (const k in s) { const v = s[k]; if (typeof v === 'number' || typeof v === 'boolean' || typeof v === 'string') o += k + v + ','; else if (Array.isArray(v)) o += k + v.length + ','; } return o; };
+  const sp = s => { let o = s.uid + ':'; for (const k in s) { const v = s[k]; if (typeof v === 'number' || typeof v === 'boolean' || typeof v === 'string') o += k + v + ','; else if (Array.isArray(v)) o += k + v.length + ','; else if (v && typeof v === 'object') o += k + 'o,'; } return o; };
   let o = '';
   for (const k of ['player', 'opponent']) {
     const p = G.p[k];
-    o += `${p.life}/${p.hand.length}/${p.deck.length}/${p.trash.length}/${p.reserve.n}/${(p.removed || []).length}/${(p.soulState || []).length}/${p.spirits.map(sp).join(';')}|${p.nexus.map(sp).join(';')}|${p.burst ? 1 : 0}${p.mirage ? 1 : 0}|`;
+    o += `${p.count}/${p.void}/${p.trashCores.n}/${p.life}/${p.hand.length}/${p.deck.length}/${p.trash.length}/${p.reserve.n}/${(p.removed || []).length}/${(p.soulState || []).length}/${p.spirits.map(sp).join(';')}|${p.nexus.map(sp).join(';')}|${p.burst ? 1 : 0}${p.mirage ? 1 : 0}|`;
   }
   return o + (G.turnNo) + G.step + (G.attacker ? G.attacker.uid : '');
 }
