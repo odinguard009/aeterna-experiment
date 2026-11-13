@@ -4,6 +4,13 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.235.1
+- Lane: PF fix plan, second part (owner order 2026-11-13). No card change: complete 3,213, playable 15,548 / 15,550.
+- **Phone battle field: cards keep their place.** Spirits and Nexus now share one slot row in the order they arrived, so a new Spirit no longer pushes the Nexus. Measured in 4 CPU-vs-CPU matches at phone size (390x844): 0 card moves (the same 4 matches on v0.235.0: 4, 1, 0, 2). PC unchanged. Revert: `git revert b21d15de`.
+- **Effect probe sees more:** Count, Void and Trash cores and marks on a Spirit are now part of what it compares, so 13 of 15 cards that looked like "always does nothing" turned out to be blind spots of the tool. Runs of 2026-11-13: Eternal 298 matches, Standard 281 matches, 0 errors; 1,442 (Eternal) and 1,614 (Standard) of 2,746 cards with effects ran at least once, so the probe does not yet reach every card.
+- Checked without change: Text Changes Q8 ("When Summoned/Destroyed" means this card: the engine reads only the card's own effects for those triggers; no complete effect has a match there); Q5 ("By doing") was already enforced.
+- Not done / blocked: CI still fails in 2-4 s with no log for every workflow (cause unknown from here), so there is no CI result and no GitHub Release for v0.235.0 or v0.235.1; the README names a download file that is not on GitHub (the latest GitHub Release is v0.234.0). Imagine Brave (91 Left/Right Braves, all partial) is engine design work and stays open; WHEN-REVEALED and S1-ALLHAVE-88 are blocked for lack of a rule source; 9 other partial ledger rows and 114 open rules-audit rows remain.
+
 ## v0.235.0
 - Lane: PF fix plan (owner order 2026-11-13: pro-player report of 2026-11-12, owner reports, rules audit carry-over; Lane K paused). Complete cards 3,205 -> 3,213: all 8 are Lane K BS60 cards committed on `main` before PF started (3990ab66, b9e3f8ad, 6e4bf3cb, 842761d2, 1c1bb4fd), none from PF. Playable 15,548 / 15,550.
 - **Rules fixes from the pro-player report, each with a test that fails without it:** "+N core" and Core Charge take cores from the Void, not the Reserve; a Nexus' Core Charge does not answer its own deploy; a player may use a Magic whose cost is payable even when its effect would do nothing (the CPU still skips it); the CPU never summons or deploys a Magic card.

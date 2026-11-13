@@ -270,7 +270,7 @@
       "rule": "An Imagine Brave combines with one Spirit on each side, one side at a time; when one combined Spirit is destroyed the other is not attacking; a non-exhausting Imagine Brave left on the Field stays refreshed",
       "source": "Eternal manual pp. 35-36 (Imagine Brave); FAQ \"About Braves\" Q4-Q7 (pp. 69-70)",
       "status": "partial",
-      "note": "Audit 2026-11-12: two-sided combining is not built; all 36 Brave cards whose text says \"Left/Right\" (the Imagine Braves, e.g. PB17-X04) are partial (fxComplete false), so no complete card depends on these answers; test RA-26 keeps them partial.",
+      "note": "Audit 2026-11-12: two-sided combining is not built; all 36 Brave cards whose text says \"Left/Right\" (the Imagine Braves, e.g. PB17-X04) are partial (fxComplete false), so no complete card depends on these answers; test RA-26 keeps them partial. 2026-11-13 (PF5.2): 91 Braves print Left or Right (36 with the literal \"Left/Right\" that RA-26 pins); all 91 are partial. Blocked: two-sided combining touches 115 `.brave` readers in the engine and UI plus a side-choice prompt (engine design work for a Fable session); build it together with promoting those cards.",
       "test": "rules_audit_core.test.mjs:RA-26"
     },
     {
@@ -318,7 +318,7 @@
       "rule": "'When this card is revealed from the deck' effects resolve while the revealing effect resolves.",
       "source": "not found in the manual (house ruling v0.33)",
       "status": "partial",
-      "note": "No manual rule; Magic reveals (Star Intention REVEAL_ADD) do not fire it yet.",
+      "note": "No manual rule; Magic reveals (Star Intention REVEAL_ADD) do not fire it yet. 2026-11-13 (PF5.5): blocked, no source (no manual rule or Q&A found); not built on a guess.",
       "test": "mech_blocks_destroyed.test.mjs:M24"
     },
     {
@@ -567,7 +567,7 @@
       "source": "Card texts Burai Kick, Sengoku Fire Dance, Flash Run (Fandom export); manual-notes 'S1 conditions'",
       "status": "partial",
       "test": "standard_magic_1.test.mjs:S88-03",
-      "note": "v0.88.0 S1: condition allHave (02p-effects-shared-shapes.js). The empty-Field reading (not met) is not yet confirmed by a manual or Q&A."
+      "note": "v0.88.0 S1: condition allHave (02p-effects-shared-shapes.js). The empty-Field reading (not met) is not yet confirmed by a manual or Q&A. 2026-11-13 (PF5.5): blocked, no source for the empty-Field reading."
     },
     {
       "id": "RA-BURST-MIRAGE-ONCE",

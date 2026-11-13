@@ -2,15 +2,14 @@
 
 Read the lines for the colour or mechanic you touch before starting. Newest first. When an item is finished, delete it here.
 
-## PF: Fix plan (owner order 2026-11-13) - released in v0.235.0; what is left
-Done in v0.235.0 (CHANGELOG has the detail): PF0.2, PF1.1-1.4, PF2.1-2.3, PF3.1 (URL escape; not checked on a real device), PF3.2, PF4 (audit fixed, no CPU rule bug found), PF5.1, PF5.3, PF5.4 (match underName; XV05 stays partial), PF6.1-6.6.
+## PF: Fix plan (owner order 2026-11-13) - released in v0.235.0 and v0.235.1; what is left
+Done (CHANGELOG has the detail): PF0.2, PF1.1-1.4, PF2.1-2.3, PF3.1 (URL escape; not checked on a real device), PF3.2, PF3.3 (phone 0 moves in 4 CPU matches, was 4/1/0/2), PF4 (audit fixed, no CPU rule bug found), PF5.1, PF5.3, PF5.4 (match underName; XV05 stays partial), PF6.1-6.6, Text Changes Q5 (ledger BY-DOING-X) and Q8 (When Summoned/Destroyed read only the card's own effects; 0 complete effects with a match).
 Still open, in this order; Lane K stays paused until these are done or recorded blocked (owner 2026-11-13: "Jangan mengerjakan lane k jika belum beres"):
-- PF0.1 CI: every GitHub Actions run fails in 2-4 s with no log (account level: billing or Actions disabled). Not fixable from the code; no CI, no GitHub Release, the weekly Effect probe has never run. Check `gh api repos/odinguard009/aeterna-experiment/actions/runs?per_page=3` first in each session.
-- PF3.3 phone battle field: cards still move 1-4 times per match when a Nexus is added (needs a row-layout change; backup branch + screenshots).
-- PF5.2 Imagine Brave FAQ Q4-Q7: two-sided combining (one Spirit per side), 36 cards (ledger BRAVE-IMAGINE).
-- PF5.5 partial ledger rows (20, `python3 tools/check_obligations.py`), smallest first: RA-PENDING-REF, WHEN-REVEALED, BRAVE-LEAVE, BRAVE-BY-EFFECT, NO-BURST-BATTLE, S1-ALLHAVE-88, SEAL-48, ACCEL-50, SILVER-WHEEL-50, REMOVED-ZONE, SETUP-CONTRACT.
+- PF0.1 CI: every GitHub Actions run fails in 2-4 s with no log; the cause is not known from here (account level is a guess: billing or Actions disabled). No CI, no GitHub Release since v0.234.0, the weekly Effect probe has never run. Check `gh api repos/odinguard009/aeterna-experiment/actions/runs?per_page=3` first in each session.
+- PF5.2 Imagine Brave FAQ Q4-Q7: blocked for this lane. 91 Braves print Left or Right, all partial; two-sided combining touches 115 `.brave` readers plus a side-choice prompt (engine design: Fable session, together with promoting those cards). Ledger BRAVE-IMAGINE.
+- PF5.5 partial ledger rows (20, `python3 tools/check_obligations.py`): WHEN-REVEALED and S1-ALLHAVE-88 blocked (no source); left to build: RA-PENDING-REF, BRAVE-LEAVE, BRAVE-BY-EFFECT, NO-BURST-BATTLE, SEAL-48 (human Life-core choice, Soul Core FAQ Q3), ACCEL-50, SILVER-WHEEL-50, REMOVED-ZONE, SETUP-CONTRACT.
 - PF5.6 rules audit table: 372 items, 114 open (`python3 tools/rules_audit.py`); triggered effects of both players at once are still ordered per player only.
-- PF6 follow-ups: Text Changes Q5/Q8 not checked against the data; the CPU-audit "lost attacker" findings (2 in 30 matches) not replayed; effect-probe allNoop cards BS60-032 (MIRAGE_SET_TRASH) and BS74-006 not triaged.
+- PF6 follow-ups: effect probe coverage is partial (Eternal 1,442 and Standard 1,614 of 2,746 cards with effects ran at least once, 0 errors); the CPU-audit "lost attacker" findings (2 in 30 matches) not replayed.
 - Reply to Ayumu with what was fixed (the owner sends it).
 
 ## L: Lane order (owner, 2026-10-21: phase F, then S1 Standard Magic, then the whole U/I queue, then cards with Standard first; replaces the 2 K : 1 U/I cycle of 2026-10-20 and the older item orders where they differ)
