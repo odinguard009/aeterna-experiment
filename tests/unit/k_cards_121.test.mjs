@@ -249,3 +249,17 @@ test('K-1211 BS73-053 Bunguku: set as Mirage with Yamato Takeru, an opposing Spi
     return { viaFx, normal, partial: BS.CARDS['BS73-053'].partial }; })()`);
   assert.deepEqual(r, { viaFx: 1, normal: 0, partial: false }, JSON.stringify(r));
 });
+
+test('K-1212 BS73-032 Shirokumamba: milled by Yamato Takeru it is summoned free and a Hand card goes to the deckbottom; set as Mirage it draws when the opposing Hand grows in the opposing turn', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${pre}
+    const nx = BS.mkInst('BS73-CX03'); nx.cores = 3; P.nexus = [nx]; P.spirits = []; P.reserve.n = 3;
+    const sk = BS.mkInst('BS73-032'); P.trash = [sk]; P.hand = [BS.mkInst(ids(c => c.cost === 4)[0])]; const d0 = P.deck.length;
+    await BS.sentToTrashFx({ p: P, opp: O, src: nx, ctx: {} }, [sk], 'deck');
+    const res = { on: P.spirits.includes(sk), hand: P.hand.length, deck: P.deck.length - d0 };
+    const m = BS.mkInst('BS73-032'); m.mirage = true; P.mirage = m; P.hand = []; G.active = O.key;
+    await BS.fireFx(P, 'OPP_HAND_UP', null, { handN: 1 }); res.drew = P.hand.length;
+    G.active = P.key; P.hand = []; await BS.fireFx(P, 'OPP_HAND_UP', null, { handN: 1 }); res.ownTurn = P.hand.length;
+    res.partial = BS.CARDS['BS73-032'].partial; return res; })()`);
+  assert.deepEqual(r, { on: true, hand: 0, deck: 1, drew: 1, ownTurn: 0, partial: false }, JSON.stringify(r));
+});

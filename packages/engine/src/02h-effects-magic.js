@@ -143,9 +143,14 @@ async function sentToTrashFx(c, cards, from) {
     if (!tt || !tt.from.includes(from) || !c.p.trash.includes(x) || !fxMatch(CARDS[c.src.id], (tt.byFrom && tt.byFrom[from]) || tt.by) || (tt.byFrom && !tt.byFrom[from]) || G.over) continue;
     if (tt.mirageSet) { await trashMirageSet(c, x); continue; }      // v576 BS74-064
     if (tt.summon) {      // v589 BS74-039: "you can summon it" (pay = its normal cost, free = without paying)
-      const pay = tt.summon === 'pay'; if (!canPlaceBy(c.p, x, pay)) continue;
-      const yes = c.p.cpu || await ask({ title: `✨ ${card.name}`, peek: true, wide: true, html: `It was sent to the Trash from your ${from === 'deck' ? 'Deck' : 'Hand'}. Summon it${pay ? '' : ' without paying the cost'}?`, cards: cardIds([x]), buttons: [{ label: 'Summon', cls: 'primary', value: true }, { label: 'Keep in Trash', cls: 'cancel', value: false }] });
-      if (yes) await summonBy(c.p, x, pay); continue;
+      const pay = tt.summon === 'pay', can = canPlaceBy(c.p, x, pay), set = !!tt.orSet && !!card.mirage;      // v596 orSet: "summon/set it" (set = the Mirage, the set one returns to the Hand); handBottom: "when you've done so, return a card from your Hand to the deckbottom" (BS73-032)
+      if (!can && !set) continue;
+      const pick = c.p.cpu ? (can ? 'summon' : 'set') : await ask({ title: `✨ ${card.name}`, peek: true, wide: true, html: `It was sent to the Trash from your ${from === 'deck' ? 'Deck' : 'Hand'}. ${can ? 'Summon it' + (pay ? '' : ' without paying the cost') : ''}${can && set ? ' or set it as your Mirage' : set ? 'Set it as your Mirage' : ''}?`, cards: cardIds([x]), buttons: (can ? [{ label: 'Summon', cls: 'primary', value: 'summon' }] : []).concat(set ? [{ label: 'Set Mirage', cls: 'primary', value: 'set' }] : [], [{ label: 'Keep in Trash', cls: 'cancel', value: null }]) });
+      if (!pick) continue;
+      if (pick === 'set') { if (c.p.mirage) { const o = c.p.mirage; o.mirage = false; c.p.mirage = null; c.p.hand.push(o); handUp(c.p, 1); } removeFrom(c.p.trash, x); x.mirage = true; c.p.mirage = x; log(`${who(c.p)} ${c.p.cpu ? 'sets' : 'set'} ${card.name} as the Mirage without paying the cost.`); await fireFx(c.p, 'MIRAGE_SET', x, {}); }
+      else await summonBy(c.p, x, pay);
+      if (tt.handBottom && c.p.hand.length) await FX_ACTIONS.HAND_TO_BOTTOM.run({ p: c.p, opp: G.p[other(c.p.key)], src: x, ctx: {} }, { do: 'HAND_TO_BOTTOM', n: 1, forced: true });
+      continue;
     }
     if (tt.add) {
       const yes = c.p.cpu ? true : await ask({ title: `✨ ${card.name}`, peek: true, wide: true, html: `It was sent to the Trash from your ${from === 'deck' ? 'Deck' : 'Hand'}. Add it to your Hand${tt.gwCore ? ' (then +' + tt.gwCore + ' core to a Grandwalker Nexus)' : ''}?`, cards: cardIds([x]),

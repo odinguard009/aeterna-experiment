@@ -77237,17 +77237,6 @@
   "M_UP_TO",
   "T_SUMMONED"
  ],
- "BS73-032": [
-  "A_SUMMON_FREE",
-  "C_CONTROL",
-  "C_OPP_TURN",
-  "K_MIRAGE",
-  "M_IF_YOU_DO",
-  "M_OPTIONAL",
-  "M_TRASH_TRIGGER",
-  "T_MIRAGE_LIFE",
-  "T_OPP_HAND_UP"
- ],
  "BS73-034": [
   "A_EXHAUST",
   "A_VOID",

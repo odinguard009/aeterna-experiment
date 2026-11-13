@@ -1278,7 +1278,6 @@
     "BS67-025",
     "BS69-034",
     "BS71-040",
-    "BS73-032",
     "BS73-068",
     "BS73-071",
     "BS75-CX02"
@@ -1296,7 +1295,6 @@
     "BS67-025",
     "BS69-034",
     "BS71-040",
-    "BS73-032",
     "BS73-068",
     "BS73-071",
     "BS75-CX02"
@@ -33626,7 +33624,7 @@
     "name": "The ForceDrivenVacuumCleaner Shirokumamba",
     "type": "Spirit",
     "cost": 1,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS73-033",
