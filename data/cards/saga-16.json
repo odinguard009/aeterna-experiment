@@ -37258,17 +37258,42 @@
    "bp": 3000,
    "costGe": 3
   },
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After an opposing Spirit/Ultimate attacks}}",
-   "Summon this card without paying the cost.",
-   "[LV1] (When Summoned)",
-   "Until the next opposing Refresh Step, an opposing Spirit can't refresh.",
-   "During Brave",
-   "This Spirit is unaffected by opposing Brave/Nexus effects."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "burst": {
+   "when": "OPP_ATTACK",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "NO_REFRESH_OPP"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "from": {
+     "types": [
+      "Brave",
+      "Nexus"
+     ]
+    },
+    "braved": true
+   }
+  ]
  },
  {
   "id": "BSC49-066",
@@ -40578,14 +40603,62 @@
    "bp": 6000,
    "costGe": 5
   },
-  "fxComplete": false,
-  "residual": [
-   "(Can't Stack) During either Attack Step, when your \"Apollo\" is summoned, you can summon this card from the Hand by paying one cost. When you've done so, you can discard an opposing Burst.",
-   "During Brave (Opposing Attack Step)",
-   "This Spirit can block all opposing \"can't be blocked\" Spirits. Also, when your Spirit destroys an opposing Spirit via comparing BP, you can return an opposing Spirit to the deckbottom."
-  ],
+  "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "hand",
+    "optional": true,
+    "match": {
+     "name": [
+      "Apollo"
+     ]
+    },
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_SELF_PAY",
+      "pay": 1
+     },
+     {
+      "do": "DISCARD_OPP_BURST",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_UNBLOCKABLE",
+    "to": "self",
+    "braved": true,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   },
+   {
+    "trigger": "ALLY_BATTLE_WIN",
+    "braved": true,
+    "optional": true,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC50-028",

@@ -192,3 +192,27 @@ test('K-1206 BS73-057 Kokuri-Golem: LV2 gives an attacking Machine / Force Fight
   assert.equal(r.partial, false, JSON.stringify(r));
   assert.deepEqual(r, { refreshed: true, nxEx: true, hand: 1, deck: 1, partial: false }, JSON.stringify(r));
 });
+
+test('K-1207 BSC49-065 Janome-Shielder: Burst summons it after an opposing attack, the attacker skips the next opposing Refresh Step', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${pre}
+    G.active = O.key; G.step = 5; const a = BS.mkInst(ids(c => c.cost === 4)[0]); a.cores = 1; a.exhausted = true; O.spirits = [a]; G.attacker = a;
+    const j = BS.mkInst('BSC49-065'); P.burst = j; P.spirits = []; P.reserve.n = 3;
+    await BS.maybeBurst(P, 'OPP_ATTACK', { attacker: a }); if (BS.flushBursts) await BS.flushBursts();
+    return { on: P.spirits.includes(j), mark: a.noRefreshT - G.turnNo, partial: BS.CARDS['BSC49-065'].partial }; })()`);
+  assert.deepEqual(r, { on: true, mark: 2, partial: false }, JSON.stringify(r));
+});
+
+test('K-1208 BSC50-027 Polar-Caliber: an Apollo summon in the Attack Step summons it from the Hand for one cost and discards the opposing Burst; braved it may block unblockable Spirits', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${pre}
+    G.step = 5; const pc = BS.mkInst('BSC50-027'); P.hand = [pc]; P.reserve.n = 4; P.spirits = [];
+    const apId = Object.keys(BS.CARDS).find(k => BS.CARDS[k].type === 'Spirit' && /Apollo/.test(BS.CARDS[k].name)); const ap = BS.mkInst(apId); ap.cores = 1; P.spirits = [ap];
+    O.burst = BS.mkInst(ids(c => c.cost === 2)[0]);
+    await BS.fireFx(P, 'ALLY_SUMMONED', ap, { subject: ap });
+    const summoned = P.spirits.includes(pc), burst = !!O.burst;
+    const s = BS.mkInst(ids(c => c.cost === 3)[0]); s.brave = BS.mkInst('BSC50-027'); s.cores = 2; G.active = O.key;
+    const yes = BS.blocksUnblockable(P, s); G.active = P.key; const no = BS.blocksUnblockable(P, s);
+    return { summoned, burst, yes, no, partial: BS.CARDS['BSC50-027'].partial }; })()`);
+  assert.deepEqual(r, { summoned: true, burst: false, yes: true, no: false, partial: false }, JSON.stringify(r));
+});

@@ -44,7 +44,7 @@ async function doBattleInner(attKey, att) {
   if (G.over) return;
   if (G.battleCut === G.battleNo) { log('The battle ends immediately.'); io.view({ type: 'board' }); return; }
   if (!A.spirits.includes(att)) { log('The attack ends: the attacking Spirit left the field.'); io.view({ type: 'board' }); return; }
-  const blockers = noBlockActive(D) || att.noBlockTurn === G.turnNo ? [] : D.spirits.filter(s => canBlockState(D, s) && abTaxOK(D, s) && !blockedByMark(att, s) && blockTaxOK(D, att, s) && !blockedInferior(D, att, s) && !unblockableLow(A, att, s));      // v213
+  const blockers = D.spirits.filter(s => canBlockState(D, s) && abTaxOK(D, s) && (blocksUnblockable(D, s) || (!noBlockActive(D) && att.noBlockTurn !== G.turnNo && !blockedByMark(att, s) && blockTaxOK(D, att, s) && !blockedInferior(D, att, s) && !unblockableLow(A, att, s))));      // v592 BLOCK_UNBLOCKABLE skips the "can't be blocked" checks      // v213
   const atkT = att.atkT && att.atkT.b === G.battleNo && D.spirits.includes(att.atkT.s) ? att.atkT.s : null;      // v385 ATTACK_SPIRIT: this attack targets that Spirit instead of the Life: no block, BP comparison with it
   let blk = null;
   /* v0.58 priority "cannot" > "must" > "do" = "can" (JP 17.0 item 9): Spirits that can't block were removed above; a Spirit unaffected by the

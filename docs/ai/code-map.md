@@ -68,7 +68,7 @@ INVOKE_WHEN, INVOKE_COSTS, invokeMatchOK, invokeParse, invokeWhenOK, exhaustOwnC
 ## packages/engine/src/02o-effects-battle-end.js (260 lines, ~6.4k tokens)
 endOfBattle, symAllColorsOn, soulTreated
 
-## packages/engine/src/02p-effects-shared-shapes.js (621 lines, ~15k tokens)
+## packages/engine/src/02p-effects-shared-shapes.js (620 lines, ~14.9k tokens)
 cardTeams, allHaveShapeOK, allHaveOK, winRiderRun, fxOppMark, blockTaxOK, payAtkTax, payBlockTax, blockedInferior, unblockableLow, shamanNoBlock, blockedByMark, rumbleNOf
 
 ## packages/engine/src/02q-effects-actions-own.js (252 lines, ~7.8k tokens)
@@ -104,8 +104,8 @@ coreFloorMark, lifeBedSave, coreMoveLocked, lifeSym2Cap, nexusGuarded, magicDisc
 ## packages/engine/src/02zb-effects-prismwing.js (32 lines, ~1k tokens)
 
 
-## packages/engine/src/02zc-effects-yamato.js (74 lines, ~2.1k tokens)
-deckReturnCheck, burstTrashToll
+## packages/engine/src/02zc-effects-yamato.js (78 lines, ~2.3k tokens)
+deckReturnCheck, burstTrashToll, blocksUnblockable
 
 ## packages/engine/src/03-imported-cards.js (264 lines, ~8.6k tokens) — IMPORTED CARD DATA
 COLORS, BUILTIN_IDS, CARDS_KEY, IMPORTED, CARDS_VER, parseLevels, parseMagicOf, parseCard, registerImported, saveImported, importCards, clearImported, PACK_IDS, registerPack, TOKEN_IDS, registerTokens

@@ -151,11 +151,11 @@ Object.assign(FX_ACTIONS, {
   /* v537 SUMMON_SELF_PAY {pay, thenCore}: "you can summon this card from the Hand by paying N cost" (BS73-AX03, zone hand). thenCore: "when you've done so, you can put a core from the Void to this Spirit, or send the Soul Core from your Trash to this Spirit" (the Soul Core first when it is in the Trash). */
   SUMMON_SELF_PAY: { chk: a => Number.isInteger(a.pay) && a.pay >= 0 && a.pay <= 5 && (a.thenCore == null || a.thenCore === true) && Object.keys(a).every(k => ['do', 'if', 'pay', 'thenCore'].includes(k)),
     txt: a => `pay ${a.pay} cost to summon this card from the Hand${a.thenCore ? '; then put a core from the Void, or the Soul Core from the Trash, onto it' : ''}`,
-    can: (c, a) => c.p.hand.includes(c.src) && coresAvailable(c.p) >= a.pay && canPlaceFree(c.p, c.src),
+    can: (c, a) => c.p.hand.includes(c.src) && coresAvailable(c.p) >= a.pay && (canPlaceFree(c.p, c.src) || canPlaceBraveFree(c.p, c.src)),      // v592 a Brave card is summoned as a Spirit (BSC50-027)
     run: async (c, a) => {
       c.ctx.did = false; if (!FX_ACTIONS.SUMMON_SELF_PAY.can(c, a)) return;
       if (a.pay && !(await payInvokeCost(c.p, c.src, { pay: a.pay }))) return;
-      if (!c.p.hand.includes(c.src) || !canPlaceFree(c.p, c.src)) return;
+      if (!c.p.hand.includes(c.src) || !(canPlaceFree(c.p, c.src) || canPlaceBraveFree(c.p, c.src))) return;
       if (!(await summonFree(c.p, c.src))) return;
       c.ctx.did = true; if (!a.thenCore || !fieldList(c.p).includes(c.src)) return;
       if (c.p.trashCores.soul && c.p.trashCores.n > 0 && !c.src.soul) { c.p.trashCores.soul = false; c.p.trashCores.n--; c.src.cores += 1; c.src.soul = true; log(`${CARDS[c.src.id].name} receives the Soul Core from the Trash.`); }

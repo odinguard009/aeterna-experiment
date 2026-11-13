@@ -72,3 +72,7 @@ async function burstTrashToll(owner) {
     } }
   return true;
 }
+/* v592 STATIC flag BLOCK_UNBLOCKABLE (to self, usually braved + if): "this Spirit can block opposing \"can't be blocked\" Spirits" (BSC50-027). Read by the blocker list (08-battle). */
+const blocksUnblockable = (D, s) => { const L = lvNo(s); return fxEntries(s).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'BLOCK_UNBLOCKABLE' && (!e.lv || e.lv.includes(L)) && fxIf(D, G.p[other(D.key)], e.if, { selfInst: s })); };
+/* moved from 02p (size limit); v591: the mark is the next opposing Refresh Step, turn +2 when used in the opposing turn (BSC49-065) */
+FX_ACTIONS.NO_REFRESH_OPP = { ...fxOppMark('NO_REFRESH_OPP', 'noRefreshT', t => t.exhausted, c => G.turnNo + (G.active === c.p.key ? 1 : 2), 'exhausted opposing Spirit', "can't refresh next Refresh Step") };

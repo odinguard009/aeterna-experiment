@@ -442,9 +442,8 @@ const fxOppMark = (k, key, f, val, ask, txt) => ({ chk: () => true, txt: () => t
   run: async c => {
     const L = FX_ACTIONS[k].cands(c), t = L.length && await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the ${ask} (glowing).`);
     if (!t) { c.ctx.did = false; return; }
-    t[key] = val(); log(`${CARDS[c.src.id].name}: ${CARDS[t.id].name} ${txt}.`);
+    t[key] = val(c); log(`${CARDS[c.src.id].name}: ${CARDS[t.id].name} ${txt}.`);
   } });
-FX_ACTIONS.NO_REFRESH_OPP = { ...fxOppMark('NO_REFRESH_OPP', 'noRefreshT', t => t.exhausted, () => G.turnNo + 1, 'exhausted opposing Spirit', "can't refresh next Refresh Step") };
 FX_ACTIONS.NO_BP_DESTROY = { chk: () => true, txt: () => "can't be destroyed by BP comparison during this battle", can: () => !!G.attacker,      // v0.196 (When Blocks/Attacks): the mark holds for this battle number
   run: async c => { c.src.noBpDestroy = G.battleNo; log(`${CARDS[c.src.id].name} can't be destroyed by BP comparison during this battle.`); } };
 /* v162 "target an opposing <costLe> Spirit. It must attack at the start of the step if possible": mark mustAtk = turn number; startAttackFx (09-cpu) makes it attack once the Start steps are over */
