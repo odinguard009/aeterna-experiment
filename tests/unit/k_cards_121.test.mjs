@@ -371,3 +371,25 @@ test('K-1221 BS71-044 Stymphalides: Burst picks a Primordial card from three and
     return { picked, summoned, core: u.cores, count: P.count, partial: BS.CARDS['BS71-044'].partial }; })()`);
   assert.deepEqual(r, { picked: true, summoned: true, core: 1, count: 1, partial: false }, JSON.stringify(r));
 });
+
+test('K-1222 scenario burst-activated-trigger: BS18-008 (After Your Burst Activates) refreshes itself after the set Burst BS70-049 resolved, (the summoned Spirit has no spare core to send)', async () => {
+  const { page } = await sharedBoard();
+  const spec = JSON.parse((await import('node:fs')).readFileSync(new URL('../scenarios/burst-activated-trigger.json', import.meta.url), 'utf8'));
+  const r = await page.evaluate(async s => {
+    const ld = BS.loadScenario(s); if (!ld.ok) return ld.error; const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true;
+    const l = P.spirits[0], b = P.burst; const fired = await BS.maybeBurst(P, 'LIFE_DECREASE', {});
+    return { refreshed: !l.exhausted, summoned: P.spirits.includes(b), cores: l.cores, partial: BS.CARDS['BS18-008'].partial };
+  }, spec);
+  assert.deepEqual(r, { refreshed: true, summoned: true, cores: 1, partial: false }, JSON.stringify(r));
+});
+
+test('K-1223 REVEAL_ACTIVATE_BURST: the Burst set before is back in the Burst Area while (After Your Burst Activates) effects resolve', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${pre}
+    const cat = BS.mkInst('BS71-049'); cat.cores = 1; const set = BS.mkInst('BS69-009'); P.burst = set; P.life = 3; let seen = null;
+    const l = BS.mkInst('BS18-008'); l.cores = 1; l.exhausted = true; P.spirits = [cat, l]; P.deck.unshift(BS.mkInst('BS70-049'));
+    const R = BS.FX_ACTIONS.REFRESH, keep = R.run; R.run = function (c, a) { seen = P.burst; return keep.apply(this, arguments); };
+    try { await BS.runActions({ p: P, opp: O, src: cat, ctx: { selfInst: cat } }, { actions: BS.CARDS['BS71-049'].effects[0].actions }); } finally { R.run = keep; }
+    return { seen: seen === set, after: P.burst === set, refreshed: !l.exhausted }; })()`);
+  assert.deepEqual(r, { seen: true, after: true, refreshed: true }, JSON.stringify(r));
+});

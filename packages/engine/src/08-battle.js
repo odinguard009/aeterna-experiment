@@ -149,7 +149,7 @@ async function maybeBurst1(owner, trigger, ctx) {
   if (!use || (owner.burst !== b && !(ctx && ctx.fromSoul === b && owner.soulState.includes(b)))) return false;
   if (!(await burstTrashToll(owner))) return false;      // v590 BURST_TRASH_TOLL (BS74-X09)
   io.view({ type: 'burst', side: owner.key, id: b.id });   // v0.126.0 U14d3: display only, before the card leaves the Burst Area
-  if (ctx && ctx.fromSoul === b) { removeFrom(owner.soulState, b); b.inSoulState = false; } else owner.burst = null; owner.limbo = b;                // the card is flipped and leaves the Burst Area while its effect resolves
+  if (ctx && ctx.fromSoul === b) { removeFrom(owner.soulState, b); b.inSoulState = false; } else { owner.burst = owner.burstHold || null; owner.burstHold = null; } owner.limbo = b;      // v604 burstHold: the Burst set before REVEAL_ACTIVATE_BURST comes back at once
   log(`${who(owner)} ${owner.cpu ? 'activates' : 'activate'} Burst: ${CARDS[b.id].name}!`);
   io.view({ type: 'board' });
   G.resolving = (G.resolving || 0) + 1;
@@ -172,6 +172,7 @@ async function maybeBurst1(owner, trigger, ctx) {
   }
   checkDepletion(owner); checkDepletion(opp);
   io.view({ type: 'board' });
+  if (!G.over) await fireFx(owner, 'BURST_ACTIVATED', null, { by: b });      // v604 (After Your Burst Activates): once, after the Burst (and its Flash) resolved
   await flushDerived();
   return true;
 }

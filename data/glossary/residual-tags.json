@@ -5204,12 +5204,6 @@
   "M_OPTIONAL",
   "T_ATTACKS"
  ],
- "BS18-008": [
-  "A_REFRESH",
-  "C_LEVEL",
-  "K_BURST",
-  "M_OPTIONAL"
- ],
  "BS18-009": [
   "C_LEVEL",
   "K_BRAVE",

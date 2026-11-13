@@ -108,10 +108,10 @@ Object.assign(FX_ACTIONS, {
       log(`${CARDS[c.src.id].name}: ${moved} core${moved === 1 ? '' : 's'} put from ${CARDS[t.id].name}.`);
       coresSent(c.p, c.src, moved); checkDepletion(c.p);
     } },
-  AWAKEN: { chk: () => true, txt: () => 'send any number of cores from your other Spirits to this Spirit',
+  AWAKEN: { chk: a => a.max == null || (Number.isInteger(a.max) && a.max >= 1 && a.max <= 5), txt: a => a.max ? `you can send ${a.max} core${a.max === 1 ? '' : 's'} from your other Spirits to this Spirit` : 'send any number of cores from your other Spirits to this Spirit',      // v604 max: "send a core from any Spirit you control to this Spirit"
     can: c => fieldList(c.p).includes(c.src) && c.p.spirits.some(x => x !== c.src && spare(x) > 0),
     run: async (c, a) => {
-      const src = c.p.spirits.filter(x => x !== c.src && spare(x) > 0), max = src.reduce((t, x) => t + spare(x), 0);
+      const src = c.p.spirits.filter(x => x !== c.src && spare(x) > 0), max = Math.min(src.reduce((t, x) => t + spare(x), 0), a.max || 99);
       if (!max) { c.ctx.did = false; return; }
       let n = max;
       if (!c.p.cpu) {

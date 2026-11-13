@@ -173,7 +173,7 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | BS47-X09 Grandwalker Poseidon | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |
 | BS47-XX02 Grandwalker Manaka | Grandwalker | (cost only) | - | | - | - | - | - | - | - |
 | BS47-XX03 Grandwalker Kei | Grandwalker | (cost only) | - | | - | - | - | - | - | - |
-| BS46-CP01 Hinobori Hajime | Grandwalker | 戦竜 | Dragon Warrior |  | 15 | 15 | 0 | 0% | 37 | 5 |
+| BS46-CP01 Hinobori Hajime | Grandwalker | 戦竜 | Dragon Warrior |  | 15 | 15 | 0 | 0% | 37 | 6 |
 | BS46-CP01 Hinobori Hajime | Grandwalker | 覇皇 | Supreme Hero |  | 23 | 23 | 2 | 9% | 70 | 4 |
 | BS46-CP01 Hinobori Hajime | Grandwalker | 界渡 | Worldswalker | yes | 200 | 200 | 15 | 8% | 200 | 15 |
 | BS46-CP01 Hinobori Hajime | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |

@@ -1,10 +1,10 @@
 {
  "stats": {
-  "cards": 6028,
+  "cards": 6027,
   "per_saga": {
    "1": 458,
    "2": 251,
-   "3": 323,
+   "3": 322,
    "4": 299,
    "5": 574,
    "6": 308,
@@ -22,7 +22,7 @@
   },
   "tokens": 3,
   "missing_page": 3,
-  "skipped_curated": 2678,
+  "skipped_curated": 2679,
   "nexus_levels_added": 641,
   "nexus_levels_missing": 35,
   "merged": 99,
@@ -878,6 +878,7 @@
   "BS18-004",
   "BS18-005",
   "BS18-007",
+  "BS18-008",
   "BS18-010",
   "BS18-011",
   "BS18-019",

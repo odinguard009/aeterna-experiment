@@ -631,3 +631,4 @@ Test FS02 (`tests/unit/fx_schema.test.mjs`) compares the schema with the live en
 - v601 (Lane K): conditions `viaBurst` (this Spirit was summoned by its own Burst this turn) and `nexusFamSoul` (a <family> Nexus you control, Soul State included), BS70-049. `toSoulState` moved to `02aa-effects-soul-state.js` (02a size cap).
 - v602 (Lane K): Action `REVEAL_ACTIVATE_BURST {match}` (reveal the decktop, activate it if it is a matching Burst card, BS71-049).
 - v603 (Lane K): action `BURST_TO_HAND {match?}` (reveal your set Burst, return it to the Hand; `prev` = it matched), BS71-046.
+- v604 (Lane K): trigger `BURST_ACTIVATED` ("After your Burst activates": fired once by maybeBurst1 after the Burst and its Flash resolved; `ctx.by` = the activated card, so `match` filters it; also from the Hand with `zone:"hand"`). `AWAKEN.max` (send up to N cores from your other Spirits). BS18-008.

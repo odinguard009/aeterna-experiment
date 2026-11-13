@@ -122,8 +122,8 @@ FX_ACTIONS.REVEAL_ACTIVATE_BURST = { chk: a => hasMatch(a.match) && Object.keys(
     const p = c.p, t = p.deck.shift(); if (!t) { c.ctx.did = false; return; }
     log(`${_pn(c)}: reveals ${CARDS[t.id].name}.`);
     let ok = false;
-    if (CARDS[t.id].burst && fxMatch(CARDS[t.id], a.match)) { const prev = p.burst; p.burst = t; ok = await maybeBurst1(p, 'FORCE', { force: true });
-      if (p.burst === t) p.burst = null; if (!p.burst) p.burst = prev; else if (prev) p.trash.push(prev); }
+    if (CARDS[t.id].burst && fxMatch(CARDS[t.id], a.match)) { const prev = p.burst; p.burst = t; p.burstHold = prev; ok = await maybeBurst1(p, 'FORCE', { force: true });
+      if (p.burst === t) p.burst = prev; p.burstHold = null; }
     if (!ok && !p.trash.includes(t) && !fieldList(p).includes(t) && !p.hand.includes(t)) p.trash.push(t);
     c.ctx.did = ok; io.view({ type: 'board' });
   } };

@@ -1,0 +1,20 @@
+{
+  "name": "burst-activated-trigger",
+  "about": "v604 (After Your Burst Activates): the player's exhausted BS18-008 hears its own Burst. The set Burst BS70-049 (After your Life is reduced: summon this card) activates; after it resolved (the summoned Spirit is on the Field), BS18-008 is refreshed. House reading: the trigger fires once per activation, after the Burst effect (and its Flash) resolved, and the activated card is passed as ctx.by.",
+  "rules": ["ETR:burst@0f4eac30"],
+  "turn": 3,
+  "active": "opponent",
+  "step": 5,
+  "players": {
+    "player": {
+      "reserve": 4,
+      "spirits": [ { "id": "BS18-008", "cores": 1, "exhausted": true, "as": "listener" } ],
+      "deck": ["BS01-001", "BS01-001", "BS01-001"],
+      "burst": "BS70-049"
+    },
+    "opponent": {
+      "reserve": 3,
+      "spirits": [ { "id": "TRAIN-01", "cores": 1, "as": "oppSpirit" } ]
+    }
+  }
+}
