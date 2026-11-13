@@ -4976,7 +4976,7 @@ function lifeTake(p, m, dest, soulFirst) {               // m Life cores leave t
   return m;
 }
 /* PF5.5 SEAL-48: a Sealed human chooses which Life core leaves (p.49, Soul Core FAQ Q3); the CPU keeps normal cores first.
-   shortcut: the sync Life losses (winRiderRun 02p, leaveHook 02s) keep normal cores first; oppLifeToVoid (02n) needs no choice (the Soul Core never goes to the Void, Soul Core FAQ p. 65) and keep the default, upgrade when they turn async. */
+   shortcut: the sync Life loss of leaveHook (02s REMAIN_LIFE, called from the sync leave path) keeps normal cores first; upgrade with the async leave paths (BRAVE-LEAVE); oppLifeToVoid (02n) needs no choice (the Soul Core never goes to the Void, Soul Core FAQ p. 65) and keep the default, upgrade when they turn async. */
 async function lifeTakeAsk(p, m, dest) {
   let soulFirst = false;
   if (p && !p.cpu && p.lifeSoul && Math.min(m, p.life) > 0 && Math.min(m, p.life) < p.life)
@@ -7134,13 +7134,13 @@ FX_ACTIONS.WIN_RIDER = {
     t.winRider = { turn: G.turnNo, battleNo: a.battle ? G.battleNo : null, draw: a.draw || 0, lifeCore: !!a.lifeCore };
   }
 };
-function winRiderRun(ev) {
+async function winRiderRun(ev) {      // PF5.5: async so a Sealed human picks the Life core (lifeTakeAsk)
   const r = ev.inst && ev.inst.winRider; if (!r || r.turn !== G.turnNo) return;
   if (r.battleNo != null && r.battleNo !== G.battleNo) return;
   const p = G.p[ev.key], name = CARDS[ev.inst.id].name;
   if (r.draw) { const k = draw(p, r.draw); log(`${name}: ${who(p)} ${p.cpu ? 'draws' : 'draw'} ${k} card${k === 1 ? '' : 's'} (BP win).`); handUp(p, k); }
   else if (r.lifeCore && ev.att) {
-    const o = G.p[other(ev.key)]; if (o.life > 0) { lifeTake(o, 1, 'reserve'); log(`${name}: a core from ${poss(o)} Life moves to the Reserve (BP win).`); if (o.life <= 0) win(ev.key, `${poss(o)} Life reached 0`); }
+    const o = G.p[other(ev.key)]; if (o.life > 0) { await lifeTakeAsk(o, 1, 'reserve'); log(`${name}: a core from ${poss(o)} Life moves to the Reserve (BP win).`); if (o.life <= 0) win(ev.key, `${poss(o)} Life reached 0`); }
   }
 }
 Object.assign(FX_ACTIONS, {
@@ -13101,7 +13101,7 @@ async function flushBursts() {                         // queued Bursts and even
     else if (ev.type === 'ALLY_LEAVES') await fireFx(G.p[ev.key], 'ALLY_LEAVES', ev.inst, { subject: ev.inst, byOpp: true, byOppFx: true });
     else if (ev.type === 'REBORN') await rebirthAfter(G.p[ev.key], ev.inst);
     else if (ev.type === 'LEAVES') await fireFx(G.p[ev.key], 'LEAVES', ev.inst, { subject: ev.inst, byOpp: true, byOppFx: !!ev.byOppFx });
-    else if (ev.type === 'BATTLE_WIN') await fireFxMulti([{ owner: G.p[ev.key], trigger: 'BATTLE_WIN', src: ev.inst, ctx: { subject: ev.inst, attacking: !!ev.att, victimId: ev.vic } }, { owner: G.p[ev.key], trigger: 'ALLY_BATTLE_WIN', src: null, ctx: { subject: ev.inst, attacking: !!ev.att } }]), winRiderRun(ev);   // v0.78 also "... with your X Spirit" on other cards
+    else if (ev.type === 'BATTLE_WIN') await fireFxMulti([{ owner: G.p[ev.key], trigger: 'BATTLE_WIN', src: ev.inst, ctx: { subject: ev.inst, attacking: !!ev.att, victimId: ev.vic } }, { owner: G.p[ev.key], trigger: 'ALLY_BATTLE_WIN', src: null, ctx: { subject: ev.inst, attacking: !!ev.att } }]), await winRiderRun(ev);   // v0.78 also "... with your X Spirit" on other cards
     else if (ev.type === 'DESTROYS') await fireFx(G.p[ev.key], 'ALLY_DESTROYS', null, { attacker: ev.inst, subject: ev.inst });
     releaseStandby(false);                               // v0.57.0: a card whose leave triggers have all resolved leaves Standby
   }

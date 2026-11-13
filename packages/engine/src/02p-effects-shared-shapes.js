@@ -148,13 +148,13 @@ FX_ACTIONS.WIN_RIDER = {
     t.winRider = { turn: G.turnNo, battleNo: a.battle ? G.battleNo : null, draw: a.draw || 0, lifeCore: !!a.lifeCore };
   }
 };
-function winRiderRun(ev) {
+async function winRiderRun(ev) {      // PF5.5: async so a Sealed human picks the Life core (lifeTakeAsk)
   const r = ev.inst && ev.inst.winRider; if (!r || r.turn !== G.turnNo) return;
   if (r.battleNo != null && r.battleNo !== G.battleNo) return;
   const p = G.p[ev.key], name = CARDS[ev.inst.id].name;
   if (r.draw) { const k = draw(p, r.draw); log(`${name}: ${who(p)} ${p.cpu ? 'draws' : 'draw'} ${k} card${k === 1 ? '' : 's'} (BP win).`); handUp(p, k); }
   else if (r.lifeCore && ev.att) {
-    const o = G.p[other(ev.key)]; if (o.life > 0) { lifeTake(o, 1, 'reserve'); log(`${name}: a core from ${poss(o)} Life moves to the Reserve (BP win).`); if (o.life <= 0) win(ev.key, `${poss(o)} Life reached 0`); }
+    const o = G.p[other(ev.key)]; if (o.life > 0) { await lifeTakeAsk(o, 1, 'reserve'); log(`${name}: a core from ${poss(o)} Life moves to the Reserve (BP win).`); if (o.life <= 0) win(ev.key, `${poss(o)} Life reached 0`); }
   }
 }
 Object.assign(FX_ACTIONS, {

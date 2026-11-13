@@ -1,6 +1,6 @@
 // PF5.5 SEAL-48 (2026-11-13): while Sealed a human chooses which Life core leaves (Eternal manual p.49, Soul Core FAQ Q3):
 // a normal core (the Seal stays) or the Soul Core (the Seal ends). The CPU keeps the engine default: normal cores first.
-// Every async Life loss asks (battle damage, LIFE_TO_SELF, opposing send-Life effects in 02t/02w); winRiderRun and leaveHook are sync and keep the default.
+// Every async Life loss asks (battle damage, LIFE_TO_SELF, opposing send-Life effects in 02t/02w, the BP-win rider); leaveHook is sync and keeps the default.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { quietBoard } from './lib/node_board.mjs';
@@ -29,4 +29,9 @@ test('SLC-4 an opposing "send Life" effect also lets the Sealed human pick (LIFE
     soulToLife(p, 'reserve'); answer = 'normal'; await FX_ACTIONS.OPP_LIFE_TO_TRASH.run({ p: o, opp: p, src, ctx: {} }, { n: 1 });
     return a.concat([asked.length, p.lifeSoul, p.trashCores.soul]);`);
   assert.deepEqual(r, [1, false, true, 2, true, false]);
+});
+test('SLC-5 the BP-win rider "a core from the opposing Life moves to the Reserve" also lets the Sealed human pick', async () => {
+  const r = await run(`answer = 'soul'; const o = G.p.opponent, w = mkInst(Object.keys(CARDS).find(k => CARDS[k].type === 'Spirit')); o.spirits.push(w); w.winRider = { turn: G.turnNo, lifeCore: true };
+    await winRiderRun({ inst: w, key: o.key, att: true }); return [asked.length, p.life, p.lifeSoul, p.reserve.soul];`);
+  assert.deepEqual(r, [1, 3, false, true]);
 });
