@@ -35,17 +35,18 @@ export async function audit({ matches = N, format = FORMAT, legacy = false, prof
         if (kind === 'attack') {
           const ready = p.spirits.filter(s => !s.exhausted);
           if (r) {
+            if (E.__ctx.BS.cpuLethal(p)) r.__audLethal = true;   // a lethal swing may spend an attacker to soak a block
             const oppB = o.spirits.filter(s => !s.exhausted && !s.noAB);
             if (oppB.length && oppB.every(x => E.__ctx.BS.bpOf(x) > E.__ctx.BS.bpOf(r)) && sym(r) < o.life) flag('attack-into-stronger', E, p, `${E.CARDS[r.id].name} ${E.__ctx.BS.bpOf(r)} BP attacks into ${oppB.map(x => E.__ctx.BS.bpOf(x)).join('/')} BP`);
             const stay = ready.filter(s => s !== r).length, threat = o.spirits.reduce((n, s) => n + sym(s), 0);
             if (!stay && o.spirits.length && threat >= p.life && sym(r) < o.life) flag('attack-exposes-lethal', E, p, `last ready Spirit attacks; opp symbols ${threat} vs my life ${p.life}`);
           } else if (ready.length) {
             if (E.__ctx.BS.cpuLethal(p)) flag('missed-lethal', E, p, 'lethal attack available');
-            else if (!o.spirits.some(s => !s.exhausted && !s.noAB) && o.spirits.length < 99 && E.__ctx.BS.guardNeed(p, E.__ctx.BS.cpuW(p)) < ready.length) flag('idle-attack', E, p, `${ready.length} ready attacker(s), opponent has no ready blocker`);
+            else if (ready.some(s => !E.__ctx.BS.cantAttack(p, s)) && !o.spirits.some(s => !s.exhausted && !s.noAB) && o.spirits.length < 99 && E.__ctx.BS.guardNeed(p, E.__ctx.BS.cpuW(p)) < ready.length) flag('idle-attack', E, p, `${ready.length} ready attacker(s), opponent has no ready blocker`);
           }
         } else if (kind === 'battle') {
           const b = x, gone = !p.spirits.includes(att), oppLost = b.os - o.spirits.length, lifeLost = b.ol - o.life;
-          if (gone && oppLost <= 0 && lifeLost <= 0) flag('attacker-lost-for-nothing', E, p, `${b.name} ${b.abp} BP died; opp blockers ${b.ob || 'none'}, opp life ${b.ol}`);
+          if (gone && !att.__audLethal && oppLost <= 0 && lifeLost <= 0) flag('attacker-lost-for-nothing', E, p, `${b.name} ${b.abp} BP died; opp blockers ${b.ob || 'none'}, opp life ${b.ol}`);
         } else if (kind === 'burstspirit') {
           flag('burst-set-payable-spirit', E, p, `${E.CARDS[r.id].name} (cost ${E.CARDS[r.id].cost}) set as Burst while it was payable (reserve ${E.__ctx.BS.reserveTotal(p)})`);
         } else if (kind === 'block') {
@@ -65,7 +66,7 @@ export async function audit({ matches = N, format = FORMAT, legacy = false, prof
       }
       lastMainHand = G.p[G.active].hand.length;
     };
-    const rr = await playHeadless({ seed, deckA: a, deckB: b, format, profiles: { player: profiles[0], opponent: profiles[1] }, timeoutMs: 60000, onBoard, keyA: KEYS[a] || null, keyB: KEYS[b] || null, onEngine: hook }); if (rr.errors.length && process.env.AUD_DEBUG) console.error(seed, rr.errors);
+    const rr = await playHeadless({ seed, deckA: a, deckB: b, format, profiles: { player: profiles[0], opponent: profiles[1] }, timeoutMs: 60000, smart: !legacy, onBoard, keyA: KEYS[a] || null, keyB: KEYS[b] || null, onEngine: hook }); if (rr.errors.length && process.env.AUD_DEBUG) console.error(seed, rr.errors);
   }
   return found;
 }
