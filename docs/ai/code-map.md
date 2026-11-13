@@ -41,7 +41,7 @@ setHeavy, refreshOne, toRemoved, fromHandRemoved, _nm, handSafe, handLocked, pic
 ## packages/engine/src/02f-effects-mill-discard.js (171 lines, ~4.5k tokens)
 deckSummonOffer, _pn
 
-## packages/engine/src/02g-effects-attack-lock.js (96 lines, ~2.4k tokens) — v0.40 YELLOW (Contractor Indra / Thunderive): "can't attack/block" (permanent flag noAB), drawing from the bottom of the Deck, discarding the whole Hand,
+## packages/engine/src/02g-effects-attack-lock.js (97 lines, ~2.5k tokens) — v0.40 YELLOW (Contractor Indra / Thunderive): "can't attack/block" (permanent flag noAB), drawing from the bottom of the Deck, discarding the whole Hand,
 
 
 ## packages/engine/src/02h-effects-magic.js (242 lines, ~6.2k tokens) — v0.41 MAGIC effect types (Dana Draw, Whirling Tide, Magic Bullet, Hades Disaster, Thunder Counter, Lightning Tempest).
@@ -92,7 +92,7 @@ coresFromSpirits, canPursuit
 ## packages/engine/src/02w-effects-indra.js (333 lines, ~7.6k tokens)
 symFixedOnSummon, fxLockBusy, fxLocked, leaveSummonOffer, mirageNexusOf, mirageShield, mirageCoreSafe, bounceLocked, soulDeployOffer, soulEnterHook, destroyUnpreventable, unprevPred, nexusShielded, nexusVoided, mirageSummonOffer, symReplaced, rebirthAfter, fxPickRaw, tenmaRedirect, BURST_TYPES, trashLocked
 
-## packages/engine/src/02x-effects-soul-magic.js (488 lines, ~12.6k tokens)
+## packages/engine/src/02x-effects-soul-magic.js (488 lines, ~12.7k tokens)
 magicFromSoul, magicSoulSrc, fromCols, soulBurstCheck, isGwNexus, gwNexusCount, gpShield, gpBattleSafe, drawOneOnly, nyxNexus, lvCostUp, nexusCoresDown, trashCoreGw, muddyDraw, coreWatchBegin, coreWatchEnd, ownReturned, bounceCost, magicLike, trashFlashOK, handUpLocked, soulUnaff, mirageEndLock, nsfOK, nsfPay
 
 ## packages/engine/src/02y-effects-khaos.js (465 lines, ~15k tokens)

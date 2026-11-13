@@ -16,7 +16,7 @@ Rule (owner 2026-11-04): Nexus with 50 or fewer own-family cards (SD44+, pool fa
 | 10 | small | BS71-CX02 The SkyContractor Ra-Harakhti | OPEN, first | Weapon Insect | 32 | 1 | open |
 | 11 | small | BS71-CX03 The SilverArmContractor Nuadha | complete | Scalostle | 27 | 27 | done |
 | 12 | small | BS70-CX02 The SilverWheelContractor Brigit | OPEN, first | Frostling | 27 | 1 | open |
-| 13 | small | BS70-CX03 The AstralNightContractor Uranus | OPEN, first | Cloudbuilt | 24 | 1 | open |
+| 13 | small | BS70-CX03 The AstralNightContractor Uranus | complete | Cloudbuilt | 24 | 1 | open |
 | 14 | small | BS69-CX01 The AstralMaterContractor Gaia | complete | Reptile Beast | 41 | 22 | open |
 | 15 | small | BS69-CX02 The SwiftContractor Hermes | OPEN, first | (pool or cost-only: Nexus card only) | 0 | 0 | open |
 | 16 | small | BS69-CX03 The RagingGaleContractor Huracan | OPEN, first | Roaring Azure | 40 | 1 | open |

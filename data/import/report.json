@@ -1,6 +1,6 @@
 {
  "stats": {
-  "cards": 6035,
+  "cards": 6034,
   "per_saga": {
    "1": 458,
    "2": 251,
@@ -16,15 +16,15 @@
    "12": 303,
    "13": 380,
    "14": 418,
-   "15": 318,
+   "15": 317,
    "16": 234,
    "17": 104
   },
   "tokens": 3,
   "missing_page": 3,
-  "skipped_curated": 2671,
+  "skipped_curated": 2672,
   "nexus_levels_added": 641,
-  "nexus_levels_missing": 36,
+  "nexus_levels_missing": 35,
   "merged": 100,
   "image_problems": 383,
   "brave_unparsed": 165,
@@ -1829,6 +1829,7 @@
   "BS70-048",
   "BS70-072",
   "BS70-X03",
+  "BS70-CX03",
   "BS71-023",
   "BS71-053",
   "BS71-054",
@@ -3386,7 +3387,6 @@
   "BS69-CX03",
   "BS70-CX01",
   "BS70-CX02",
-  "BS70-CX03",
   "BS71-CX02",
   "BS72-CX03",
   "BS74-CX02",

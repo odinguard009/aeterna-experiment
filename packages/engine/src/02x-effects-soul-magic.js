@@ -104,11 +104,11 @@ Object.assign(FX_ACTIONS, {
       coreEvN(p, t.uid, 'reserve', 1, false); t.cores--; p.reserve.n++; c.ctx.did = true; log(`${nm}: a core from ${CARDS[t.id].name} goes to ${poss(p)} Reserve.`); checkDepletion(p); io.view({ type: 'board' });
     } },
   /* v438 ACTIVATE_SET_BURST {thenSet}: "Immediately activate one of your set Bursts" (Grandwalker Kei): ignores the Burst's own timing (force), its other conditions still apply; thenSet = "after that Burst activates, you can set a Burst card from your Hand" */
-  ACTIVATE_SET_BURST: { chk: a => Object.keys(a).every(k => ['do', 'if', 'thenSet'].includes(k)) && (a.thenSet == null || a.thenSet === true),
-    txt: a => 'immediately activate your set Burst' + (a.thenSet ? '; after that you can set a Burst card from your Hand' : ''),
-    can: c => !!c.p.burst && !c.p.burst.mirage && !!CARDS[c.p.burst.id].burst && !burstLocked(c.p) && G.noBurst !== c.p.key && !(G.noBurstType && G.noBurstType.key === c.p.key && CARDS[c.p.burst.id].type === G.noBurstType.type),
+  ACTIVATE_SET_BURST: { chk: a => Object.keys(a).every(k => ['do', 'if', 'thenSet', 'match'].includes(k)) && (a.thenSet == null || a.thenSet === true) && (a.match == null || hasMatch(a.match)),      // v598 match: "one of your set <family> Bursts" (BS70-CX03)
+    txt: a => 'immediately activate your set ' + (a.match ? 'matching ' : '') + 'Burst' + (a.thenSet ? '; after that you can set a Burst card from your Hand' : ''),
+    can: (c, a) => !!c.p.burst && !c.p.burst.mirage && !!CARDS[c.p.burst.id].burst && (!a || !a.match || fxMatch(CARDS[c.p.burst.id], a.match)) && !burstLocked(c.p) && G.noBurst !== c.p.key && !(G.noBurstType && G.noBurstType.key === c.p.key && CARDS[c.p.burst.id].type === G.noBurstType.type),
     run: async (c, a) => {
-      const b = c.p.burst; if (!b || b.mirage) { c.ctx.did = false; return; }
+      const b = c.p.burst; if (!b || b.mirage || (a.match && !fxMatch(CARDS[b.id], a.match))) { c.ctx.did = false; return; }
       const ok = await maybeBurst1(c.p, 'FORCE', { force: true }); c.ctx.did = ok; if (!ok || !a.thenSet || G.over) return;
       const L = c.p.hand.filter(h => h !== c.src && CARDS[h.id].burst); if (!L.length) return;
       const h = c.p.cpu ? L.slice().sort((x, y) => CARDS[x.id].cost - CARDS[y.id].cost)[0] : await chooseCard(c, L, `✨ ${_pn(c)}`, 'You can set a card with Burst effect from your Hand.', true);

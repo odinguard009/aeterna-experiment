@@ -18,9 +18,10 @@ Object.assign(FX_ACTIONS, {
       io.view({ type: 'board' });
     } },
   /* draw n cards from the bottom of the Deck (Thunderive) */
-  DRAW_BOTTOM: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 7, txt: a => `draw ${a.n} card${a.n === 1 ? '' : 's'} from the bottom of the Deck`,
-    can: c => c.p.deck.length > 0,
+  DRAW_BOTTOM: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 7 && (a.once == null || a.once === true), txt: a => `${a.once ? 'once per turn, ' : ''}draw ${a.n} card${a.n === 1 ? '' : 's'} from the bottom of the Deck`,      // v598 once: once per turn per card name (BS70-CX03)
+    can: (c, a) => c.p.deck.length > 0 && !(a && a.once && (c.p.dbTurn || {})[CARDS[c.src.id].name] === G.turnNo),
     run: async (c, a) => {
+      if (a.once) { if ((c.p.dbTurn || {})[CARDS[c.src.id].name] === G.turnNo) { c.ctx.did = false; return; } c.p.dbTurn = Object.assign({}, c.p.dbTurn, { [CARDS[c.src.id].name]: G.turnNo }); }
       let k = 0; for (; k < a.n && c.p.deck.length; k++) c.p.hand.push(c.p.deck.pop());
       if (!k) { c.ctx.did = false; return; }
       log(`${_pn(c)}: ${who(c.p)} ${c.p.cpu ? 'draws' : 'draw'} ${k} card${k === 1 ? '' : 's'} from the bottom of the Deck.`); handUp(c.p, k);

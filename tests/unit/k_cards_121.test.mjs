@@ -283,3 +283,19 @@ test('K-1214 BS69-079 Gaia Draw: Main draws two and deploys a Primordial Nexus f
     return { nexus: P.nexus.includes(tp), hand: P.hand.length >= 2, partial: BS.CARDS['BS69-079'].partial }; })()`);
   assert.deepEqual(r, { nexus: true, hand: true, partial: false }, JSON.stringify(r));
 });
+
+test('K-1215 BS70-CX03 Uranus: a Cloudbuilt summon charges +1 core; a Cloudbuilt attack gives +2 counters and pays one cost to activate a set Primordial Burst; the Contract Skill sets a Burst and draws from the deckbottom once per turn', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${pre}
+    const u = BS.mkInst('BS70-CX03'); u.cores = 0; P.nexus = [u]; const cb = BS.mkInst('BS70-049'); cb.cores = 1; P.spirits = [cb]; P.reserve.n = 3; P.count = 0;
+    await BS.fireFx(P, 'SUMMONED', cb, {}); const charged = u.cores;
+    G.step = 5; P.burst = BS.mkInst('BS69-009'); const b = P.burst;
+    await BS.fireFx(P, 'ALLY_ATTACKS', cb, { attacker: cb }); const count = P.count, fired = P.burst !== b;
+    u.cores = 6; const h = BS.mkInst('BS69-009'); P.hand = [h]; P.burst = null; const last = P.deck[P.deck.length - 1];
+    const ab = BS.CARDS['BS70-CX03'].effects.find(e => e.trigger === 'ACTIVATE');
+    await BS.runActions({ p: P, opp: O, src: u, ctx: { selfInst: u } }, { actions: ab.actions }); const set = P.burst === h, drew = P.hand.includes(last);
+    P.hand = []; P.burst = null; P.hand.push(BS.mkInst('BS69-009')); const n0 = P.deck.length;
+    await BS.runActions({ p: P, opp: O, src: u, ctx: { selfInst: u } }, { actions: ab.actions }); const again = n0 - P.deck.length;
+    return { charged, count, fired, set, drew, again, partial: BS.CARDS['BS70-CX03'].partial }; })()`);
+  assert.deepEqual(r, { charged: 1, count: 2, fired: true, set: true, drew: true, again: 0, partial: false }, JSON.stringify(r));
+});

@@ -625,3 +625,5 @@ Test FS02 (`tests/unit/fx_schema.test.mjs`) compares the schema with the live en
 - v595 (Lane K): `OPP_SUMMONED` also fires from your set Mirage when the effect has `zone: "mirage"` ("During Set"); the `subjViaEffect` condition now reads the opposing summoned Spirit for `OPP_SUMMONED` too (BS73-053).
 - v596 (Lane K): `trashTrigger.orSet` ("summon/set it": the card may instead be set as your Mirage for free, the set one returns to the Hand) and `trashTrigger.handBottom` ("when you've done so, return a card from your Hand to the deckbottom"); `OPP_HAND_UP` also fires from your set Mirage with `zone: "mirage"` (BS73-032).
 - v597 (Lane K): `BURST_SET` carries `ctx.by` (the effect source that set the Burst) and accepts `match` ("when your <family> effect sets a Burst"; BS61-035).
+- v598 (Lane K): `ACTIVATE_SET_BURST.match` (only a matching set Burst); `ALLY_SUMMONED` with `match.anyOf` holding a Brave entry now also sees Brave summons (BS70-CX03).
+- v599 (Lane K): `DRAW_BOTTOM.once` (once per turn per card name, BS70-CX03).

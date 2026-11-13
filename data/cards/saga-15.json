@@ -16240,7 +16240,14 @@
    "yellow": 1
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   },
+   {
+    "cores": 3
+   }
+  ],
   "families": [
    "Grandwalker",
    "Primordial"
@@ -16252,21 +16259,187 @@
   "mechanics": [
    "Neo-Core Charge"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Neo-Core Charge:",
-   "◆When your target Spirit/Brave is summoned, you can +1 core to this Nexus.",
-   "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash.",
-   "For each target card among them, +1 core to this Nexus.",
-   "Revive Main - (Once per Turn: Same Name) You can deploy this card from Soul State.",
-   "Contract Field [LV1][LV2] (Either Attack Step)",
-   "(Can't Stack) When your \"Primordial\"/\"Cloudbuilt\" family attacks/blocks, your counter +2.",
-   "Then, by paying one cost, immediately activate one of your set \"Primordial\"/\"Cloudbuilt\" family Bursts.",
-   "{{cs|3}} [LV2] Flash - (Either Attack Step)",
-   "(Send three cores from this Nexus to the Void) You can set a Burst card from your Hand.",
-   "When you've done so, once per turn, you can draw a card from deckbottom."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "",
+  "contract": true,
+  "revive": true,
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "match": {
+     "anyOf": [
+      {
+       "family": [
+        "Cloudbuilt",
+        "Primordial",
+        "Concluser"
+       ],
+       "costGe": 3,
+       "type": "Spirit"
+      },
+      {
+       "family": [
+        "Primordial"
+       ],
+       "type": "Brave"
+      }
+     ]
+    },
+    "actions": [
+     {
+      "do": "CORE_TO_SELF",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "DECK_TO_TRASH_CORES",
+      "n": 3,
+      "match": {
+       "anyOf": [
+        {
+         "family": [
+          "Cloudbuilt",
+          "Primordial",
+          "Concluser"
+         ],
+         "costGe": 3,
+         "type": "Spirit"
+        },
+        {
+         "family": [
+          "Primordial"
+         ],
+         "type": "Brave"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "noStack": true,
+    "match": {
+     "family": [
+      "Primordial",
+      "Cloudbuilt"
+     ]
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 2
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "PAY_COST",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "ACTIVATE_SET_BURST",
+        "match": {
+         "family": [
+          "Primordial",
+          "Cloudbuilt"
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "noStack": true,
+    "match": {
+     "family": [
+      "Primordial",
+      "Cloudbuilt"
+     ]
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 2
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "PAY_COST",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "ACTIVATE_SET_BURST",
+        "match": {
+         "family": [
+          "Primordial",
+          "Cloudbuilt"
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "if": {
+     "attackStep": true
+    },
+    "cost": {
+     "nexusToVoid": 3
+    },
+    "actions": [
+     {
+      "do": "SET_BURST"
+     },
+     {
+      "do": "DRAW_BOTTOM",
+      "once": true,
+      "if": {
+       "prev": true
+      },
+      "n": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS70-NX01",
