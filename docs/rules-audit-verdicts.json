@@ -1,6 +1,6 @@
 {
  "_doc": "Hand-set verdicts for tools/rules_audit.py (v0.55.1). Each entry: match = case-insensitive substring of the item text (coverage row, glossary id or rule-note line); verdict = confirmed | house | conflict | open; source = section/page/URL; note = what to do. Entries win over the automatic classification. Sources: docs/manual-notes.md 'Sources and versions'.",
- "checked": "2026-10-17",
+ "checked": "2026-11-13",
  "items": [
   {
    "match": "Mandatory Soul Core use (17.0)",
@@ -105,12 +105,6 @@
    "note": "Cores cannot pay costs / be moved (cited). Open: Soul Core on a Grandwalker Nexus, whether its cores count toward Lv (no text found)."
   },
   {
-   "match": "depleted",
-   "verdict": "open",
-   "source": "Eternal manual p. 28; Standard CR 12-2-1-12-1",
-   "note": "Depletion is not destruction (cited). 'Depleted or destroyed by the opponent' has no separate rule text; card text decides."
-  },
-  {
    "match": "Deck 40+, max 3 same name, one Contract type",
    "verdict": "confirmed",
    "source": "Eternal manual pp. 9-12, 55 (deck, Contract card)",
@@ -157,6 +151,450 @@
    "verdict": "confirmed",
    "source": "JP 17.0 revision notice item 8 (Standard trigger wording)",
    "note": "Abbreviated Standard timings count as the full 'this Spirit's' wording; 'while attacking' is not 'When Attacks'."
+  },
+  {
+   "match": "Lv by core count, BP per level",
+   "verdict": "confirmed",
+   "source": "SJP:core-move (Standard JP manual p. 7); ETR:cores.depletion (Eternal manual pp. 27-28)",
+   "note": "PF5.6 2026-11-13. Levels follow the cores on a card."
+  },
+  {
+   "match": "Effect engine (data-driven effects: When Summoned / When Attacks / ally attacks / ally blocked / static BP)",
+   "verdict": "confirmed",
+   "source": "SJP:effects (Standard JP manual p. 10); Standard CR 12-2-1 (triggered effects)",
+   "note": "PF5.6 2026-11-13. Timing words and constant effects; card-by-card wiring is tracked in the card ledger."
+  },
+  {
+   "match": "Flash timing (2 windows, defender first)",
+   "verdict": "confirmed",
+   "source": "SJP:flash (Standard JP manual p. 8); Eternal manual pp. 30-31",
+   "note": "PF5.6 2026-11-13. Engine Flash timing is the alternating two-window form (CHANGELOG v0.235.0 reading check)."
+  },
+  {
+   "match": "Magic cards ([Main]/[Flash])",
+   "verdict": "confirmed",
+   "source": "SJP:main-step (p. 6) and SJP:flash (p. 8), Standard JP manual",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "Cores sent to the Reserve, Depletion (p. 28)",
+   "verdict": "confirmed",
+   "source": "ETR:cores.depletion (Eternal manual pp. 27-28)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "Deck to Trash (mill)",
+   "verdict": "house",
+   "source": "card text (no rule-manual section)",
+   "note": "PF5.6 2026-11-13. Mill is a card action; no rule section beyond the Trash zone."
+  },
+  {
+   "match": "Contract + Soul State",
+   "verdict": "confirmed",
+   "source": "ETR:contract.setup (p. 54) and ETR:contract.soul-state (pp. 54-55), Eternal manual",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "Advent (煌臨)",
+   "verdict": "confirmed",
+   "source": "Eternal manual FAQ \"About Advent\" (p. 71); ledger RA-ADV-SWAP, RA-ADV-TARGET",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "Burst (once per turn, declare timing per 17.0)",
+   "verdict": "confirmed",
+   "source": "ETR:burst (pp. 46-47), ETR:faq.burst (pp. 70-71), Eternal manual",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "Count area ✅",
+   "verdict": "confirmed",
+   "source": "ETR:count (Eternal manual pp. 59-60)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "Brave 🟨",
+   "verdict": "confirmed",
+   "source": "ETR:brave.basics / brave.summon / brave.combine / brave.leave (Eternal manual pp. 33-35)",
+   "note": "PF5.6 2026-11-13. Imagine Brave (pp. 35-36) is still open: ledger BRAVE-IMAGINE."
+  },
+  {
+   "match": "Token ✅",
+   "verdict": "confirmed",
+   "source": "ETR:tokens (Eternal manual pp. 56-57); SJP:tokens (Standard JP manual p. 9)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "Grandwalker / Grandstone Nexus",
+   "verdict": "confirmed",
+   "source": "ETR:gw.nexus (pp. 41-42), ETR:main.nexus and main.moving-cores (p. 22), Eternal manual",
+   "note": "PF5.6 2026-11-13. Coverage status cell is stale (built since v0.25; ledger RA-GW-NO-PAY, RA-GW-NO-CORE-MOVE)."
+  },
+  {
+   "match": "Contract Grandwalker Nexus ❌",
+   "verdict": "confirmed",
+   "source": "ETR:gw.contract (Eternal manual p. 44)",
+   "note": "PF5.6 2026-11-13. Coverage status cell is stale (Count levels built, row \"Lv of a Contract Grandwalker Nexus\")."
+  },
+  {
+   "match": "Mirage 🟡",
+   "verdict": "confirmed",
+   "source": "ETR:burst-area (Eternal manual p. 49)",
+   "note": "PF5.6 2026-11-13. Coverage status cell is stale (\"During Set\" effects built, row Mirage \"During Set\" effects)."
+  },
+  {
+   "match": "Rebirth ❌",
+   "verdict": "house",
+   "source": "card text (no rule-manual section)",
+   "note": "PF5.6 2026-11-13. No rule-manual section found; built from card text (glossary REBIRTH_ON_LEAVE)."
+  },
+  {
+   "match": "Manifest 🟡",
+   "verdict": "confirmed",
+   "source": "ETR:manifest (Eternal manual p. 56)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "Banned/restricted enforcement (76 banned, 81 limit-1, 1 limit-20; effective 2026-09-01)",
+   "verdict": "confirmed",
+   "source": "Official restriction list effective 2026-09-01 (data/sources, tools/build_cards.py)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "Format selector (Eternal / Standard)",
+   "verdict": "confirmed",
+   "source": "SJP:formats (Standard JP manual p. 2)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "Second Main Step",
+   "verdict": "confirmed",
+   "source": "SJP:turn (Standard JP manual p. 5)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "Letter-block legality (block \"A\" until 2027-03-31)",
+   "verdict": "confirmed",
+   "source": "SJP:deck (Standard JP manual p. 3)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "Succession (継召)",
+   "verdict": "confirmed",
+   "source": "SJP:inherit (Standard JP manual p. 9)",
+   "note": "PF5.6 2026-11-13. Coverage status cell is stale (Inherit Summon built as Legacy, PF1)."
+  },
+  {
+   "match": "\"While attacking\" timing (アタック中)",
+   "verdict": "confirmed",
+   "source": "JP 17.0 revision notice item 8 (Standard trigger wording)",
+   "note": "PF5.6 2026-11-13. While attacking is not When Attacks."
+  },
+  {
+   "match": "Standard Rule Card / Play Sheet layout",
+   "verdict": "house",
+   "source": "no rule (presentation only)",
+   "note": "PF5.6 2026-11-13. Layout of the play sheet; not a game rule."
+  },
+  {
+   "match": "\"Opposing Hand increases by an opposing effect\"",
+   "verdict": "house",
+   "source": "card text (no rule-manual section)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "\"Ally attack reduces the Life\" (Banve)",
+   "verdict": "house",
+   "source": "card text (no rule-manual section)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "\"Ally depleted/destroyed by the opponent\" (Do)",
+   "verdict": "house",
+   "source": "card text (no rule-manual section)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "Revive [Main]",
+   "verdict": "house",
+   "source": "card text (no rule-manual section)",
+   "note": "PF5.6 2026-11-13. Revive cost: row \"Revive/Revival pays the Nexus' cost\"."
+  },
+  {
+   "match": "Advent / Contract Advent in a battle",
+   "verdict": "confirmed",
+   "source": "Eternal manual FAQ \"About Advent\" Q6 (p. 71); ledger RA-ADV-SWAP",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "Contract Field (Soul State Contract Advent)",
+   "verdict": "house",
+   "source": "card text (no rule-manual section)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "CPU Flash use",
+   "verdict": "house",
+   "source": "CPU policy, not a rule",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "Start of Your Attack Step trigger",
+   "verdict": "house",
+   "source": "card text (no rule-manual section)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "Mirage \"During Set\" effects",
+   "verdict": "confirmed",
+   "source": "ETR:burst-area (Eternal manual p. 49)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "\"Must block if possible\" ✅",
+   "verdict": "confirmed",
+   "source": "JP 17.0 revision notice item 9 (cannot > must)",
+   "note": "PF5.6 2026-11-13. Ledger rule priority row."
+  },
+  {
+   "match": "\"Cannot be returned by opposing effects\"",
+   "verdict": "house",
+   "source": "card text (no rule-manual section)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "Awaken (Flash, move cores between Spirits)",
+   "verdict": "house",
+   "source": "card text (no rule-manual section)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "Summon from Soul State by an attack effect",
+   "verdict": "confirmed",
+   "source": "ETR:contract.soul-state (Eternal manual pp. 54-55)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "Magic with different [Main] and [Flash] effects",
+   "verdict": "confirmed",
+   "source": "SJP:main-step (p. 6), SJP:flash (p. 8), Standard JP manual",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "Alternative cost (`costAlt`)",
+   "verdict": "house",
+   "source": "card text (no rule-manual section)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "Burst Area holds one Burst and one Mirage",
+   "verdict": "confirmed",
+   "source": "ETR:burst-area (Eternal manual p. 49)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "A replaced Mirage returns to the Hand; a replaced Burst goes to the Trash",
+   "verdict": "confirmed",
+   "source": "ETR:burst-area (Eternal manual p. 49); ETR:burst (pp. 46-47)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "(Flash) without a step restriction is usable in the Main Step too; \"(Either Attack Step)\" is Flash Timing only",
+   "verdict": "confirmed",
+   "source": "SJP:main-step (Standard JP manual p. 6)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "CPU sets a Mirage that has an effect",
+   "verdict": "house",
+   "source": "CPU policy, not a rule",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "Revive/Revival ✅",
+   "verdict": "confirmed",
+   "source": "Eternal manual (Revive/Revival pays the cost; glossary A_SUMMON_PAID)",
+   "note": "PF5.6 2026-11-13. Rows Revive/Revival and A_SUMMON_PAID cite the same manual reading."
+  },
+  {
+   "match": "Lv of a Contract Grandwalker Nexus is decided by the Count, not by its cores",
+   "verdict": "confirmed",
+   "source": "ETR:gw.contract (Eternal manual p. 44)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "Cores of a Grandwalker Nexus go to the Void when it leaves the Field (destroyed, returned, enters Soul State)",
+   "verdict": "confirmed",
+   "source": "ETR:gw.nexus (Eternal manual pp. 41-42)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "Revive/Revival pays the Nexus' cost",
+   "verdict": "confirmed",
+   "source": "Eternal manual (summon/deploy effects pay the cost unless the text says otherwise)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "\"Summon/deploy\" without \"without paying the cost\" pays the cost",
+   "verdict": "confirmed",
+   "source": "Eternal manual (summon/deploy effects pay the cost unless the text says otherwise)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "Effects from the Hand when your Spirit is blocked",
+   "verdict": "house",
+   "source": "card text (no rule-manual section)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "Nexus Brave Contract Skill of Contractor Nuadha",
+   "verdict": "house",
+   "source": "card text (no rule-manual section)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "Brave summoned by an effect (as a Spirit)",
+   "verdict": "confirmed",
+   "source": "ETR:brave.summon (Eternal manual p. 34)",
+   "note": "PF5.6 2026-11-13. Direct combine by an effect: ledger BRAVE-BY-EFFECT (partial)."
+  },
+  {
+   "match": "Can't attack/block effects (Indra Contract Skill, Nazuma, Vajrawurm)",
+   "verdict": "confirmed",
+   "source": "JP 17.0 revision notice item 9 (cannot > must)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "Extra reduction symbol from a Field card (Indra Contract Field, Shimavajdra)",
+   "verdict": "confirmed",
+   "source": "ETR:card.symbols (Eternal manual p. 13); ETR:cost.paying (pp. 24-26)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "\"(Can't Stack)\" and \"your other X\" effect flags",
+   "verdict": "confirmed",
+   "source": "Standard CR 12-3-2-1 (unstackable)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "Contractor Indra (Neo-Core Charge, Contract Field, Contract Skill)",
+   "verdict": "house",
+   "source": "card text (no rule-manual section)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "Ending the Attack Step via effects, and \"the opponent can't end the Attack Step via effects\"",
+   "verdict": "house",
+   "source": "card text (no rule-manual section)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "Burst \"then by paying the cost, activate this card's (Flash) effect\"; (Can't Use in Main)",
+   "verdict": "confirmed",
+   "source": "ETR:burst (Eternal manual pp. 46-47)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "Magic clauses: sent-to-Trash triggers, use from the Trash, attack/block core tax, Trash symbols, Hand protection, opposing-Attack-Step Hand trigger, Burst then Main",
+   "verdict": "house",
+   "source": "card text (no rule-manual section)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "Standard Magic: \"your Life can't be reduced by its attack\", \"the opponent targets ...\", \"When this battle ends, destroy it\" (Magic delayed effect), \"can block even while exhausted\", Soul Core holder cores, \"If you control any X/Y family Spirit\"",
+   "verdict": "house",
+   "source": "card text (no rule-manual section)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "K_MANIFEST",
+   "verdict": "confirmed",
+   "source": "ETR:manifest (Eternal manual p. 56)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "T_MANIFESTS",
+   "verdict": "confirmed",
+   "source": "ETR:manifest (Eternal manual p. 56)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "A_SUMMON_FREE",
+   "verdict": "confirmed",
+   "source": "Eternal manual (summon/deploy effects pay the cost unless the text says otherwise)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "A_SUMMON_PAID",
+   "verdict": "confirmed",
+   "source": "Eternal manual (Revive/Revival pays the Nexus cost)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "A_SOUL_TO_NEXUS",
+   "verdict": "confirmed",
+   "source": "ETR:cores.soul-core (Eternal manual p. 28)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "A_DISCARD_ALL_HAND",
+   "verdict": "confirmed",
+   "source": "ETR:faq.effects-q5 (Eternal manual p. 62)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "REBIRTH_ON_LEAVE",
+   "verdict": "house",
+   "source": "card text (no rule-manual section)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "(When Blocks) activates after the block",
+   "verdict": "confirmed",
+   "source": "ETR:battle.block (Eternal manual p. 30)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "(When Destroyed) on the card itself",
+   "verdict": "confirmed",
+   "source": "ETR:battle.destruction (p. 31) and ETR:cores.depletion (pp. 27-28), Eternal manual",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "\"When your X destroys an opposing Spirit\"",
+   "verdict": "confirmed",
+   "source": "ETR:battle.destruction (Eternal manual p. 31)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "Brave (pp. 34-36)",
+   "verdict": "confirmed",
+   "source": "ETR:brave.basics / brave.summon / brave.combine / brave.leave (Eternal manual pp. 33-35)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "Over Count (p. 61)",
+   "verdict": "confirmed",
+   "source": "ETR:over-count (Eternal manual p. 60)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "Tokens (p. 56-57",
+   "verdict": "confirmed",
+   "source": "ETR:tokens (Eternal manual pp. 56-57)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "Saga Brave onto a Grandwalker Nexus",
+   "verdict": "confirmed",
+   "source": "ETR:brave.saga (Eternal manual pp. 37-38)",
+   "note": "PF5.6 2026-11-13."
+  },
+  {
+   "match": "depleted",
+   "verdict": "house",
+   "source": "Eternal manual p. 28; Standard CR 12-2-1-12-1",
+   "note": "Depletion is not destruction (cited). 'Depleted or destroyed by the opponent' has no separate rule text; card text decides. PF5.6 2026-11-13: house (no rule text); built as alsoDepleted on DESTROYED effects."
   }
  ]
 }

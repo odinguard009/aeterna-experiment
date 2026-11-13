@@ -11,7 +11,7 @@ import json, re, sys, os, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
 V = json.load(open(P('docs/rules-audit-verdicts.json'), encoding='utf-8'))
-CITE = re.compile(r'(Rule Manual|manual|Comprehensive|\bCR\b|FAQ)[^.;|]*?(p\.|pp\.|sec\.|Q\d|\d+-\d+|page)', re.I)
+CITE = re.compile(r'(Rule Manual|manual|Comprehensive|\bCR\b|FAQ)(?:[^.;|]|\.\d)*?(p\.|pp\.|sec\.|Q\d|\d+-\d+|page)', re.I)   # '.\d' lets 'VER.17.0' / '1.0' through (PF5.6)
 HOUSE = re.compile(r'house reading|ruling chosen|card text|no manual|no (Eternal|official|rule) |not covered|built as printed|Engine:', re.I)
 
 def items():
@@ -21,11 +21,13 @@ def items():
         if not ln.startswith('|') or ln.startswith('|---') or re.match(r'\|\s*(Area|Format)\s*\|', ln): continue
         if sec in ('Formats', 'Status legend'): continue
         cells = [c.strip() for c in ln.strip().strip('|').split('|')]
+        if cells[0] in ('Rule', 'Rule / card', 'Not wired', 'Found in the manuals, not wired', 'Checked and already matching'): continue   # table heads and backlog lists, not rules (PF5.6)
         yield ('coverage', sec[:60], cells[0], ' | '.join(cells[1:]), sec)
     for g in json.load(open(P('data/glossary/effects.json'), encoding='utf-8')):
         if g.get('rule'): yield ('glossary', 'data/glossary/effects.json', g['id'], g['rule'], '')
     for f in ('docs/manual-notes.md', 'docs/ai/roadmap-open.md', 'docs/ai/roadmap-archive.md'):
         for i, ln in enumerate(open(P(f), encoding='utf-8'), 1):
+            if re.search(r'Open from v\d|"\(unverified\)"|unverified rows', ln): continue   # card backlog and process lines, not rule readings (PF5.6)
             if re.search(r'house reading|ruling chosen|not covered|unverified', ln, re.I) and not ln.startswith('#') and 'rules_audit' not in ln:
                 yield ('note', f'{f}:{i}', ln.strip()[:70], ln.strip(), '')
 

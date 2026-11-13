@@ -11,6 +11,7 @@
 //   idle-summon            Main Step ended with a payable Spirit in Hand and nothing played
 //   idle-attack            ready attacker kept home with no opposing ready blocker, no guard needed
 //   lethal-swing-failed    the CPU attacked for lethal (cpuLethal) and the opponent was still alive at the end of that turn (2026-11-13: all 7 in 30 matches were opposing Flash/Burst defence after unblocked hits, not a CPU pick)
+//   attacker-lost-for-nothing  the attacker died without taking Life or a Spirit (2026-11-13: both in 30 matches were opposing Flash answers, seeds 5006 / 5010, not a CPU pick)
 import { writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
