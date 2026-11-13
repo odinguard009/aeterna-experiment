@@ -1,6 +1,6 @@
 {
  "stats": {
-  "cards": 6051,
+  "cards": 6050,
   "per_saga": {
    "1": 458,
    "2": 251,
@@ -17,12 +17,12 @@
    "13": 381,
    "14": 418,
    "15": 319,
-   "16": 248,
+   "16": 247,
    "17": 104
   },
   "tokens": 3,
   "missing_page": 3,
-  "skipped_curated": 2655,
+  "skipped_curated": 2656,
   "nexus_levels_added": 642,
   "nexus_levels_missing": 36,
   "merged": 101,
@@ -1877,6 +1877,7 @@
   "BS73-033",
   "BS73-035",
   "BS73-036",
+  "BS73-039",
   "BS73-042",
   "BS73-044",
   "BS73-045",

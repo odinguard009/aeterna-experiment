@@ -1279,7 +1279,6 @@
     "BS69-034",
     "BS71-040",
     "BS73-032",
-    "BS73-039",
     "BS73-053",
     "BS73-054",
     "BS73-057",
@@ -1312,7 +1311,6 @@
     "BS69-034",
     "BS71-040",
     "BS73-032",
-    "BS73-039",
     "BS73-053",
     "BS73-054",
     "BS73-057",
@@ -29520,7 +29518,7 @@
     "name": "The ForceDrivenPanzer Daitaiger",
     "type": "Spirit",
     "cost": 7,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS73-040",
@@ -33677,7 +33675,7 @@
     "name": "The ForceDrivenPanzer Daitaiger",
     "type": "Spirit",
     "cost": 7,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS73-068",

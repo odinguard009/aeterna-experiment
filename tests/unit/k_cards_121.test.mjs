@@ -62,3 +62,13 @@ test('K-1194 BS73-036 Hebirain: the Burst returns an opposing Trash card (first 
     return { trash: O.trash.length, deck: O.deck.length - d0, res: P.reserve.n - r0, partial: BS.CARDS['BS73-036'].partial }; })()`);
   assert.equal(r.partial, false, JSON.stringify(r)); assert.deepEqual({ trash: r.trash, deck: r.deck, res: r.res }, { trash: 0, deck: 1, res: 1 }, JSON.stringify(r));
 });
+
+test('K-1195 BS73-039 Daitaiger: from the Hand, Life 3 or less with Yamato in Soul State summons it for free (OWN_LIFE_HIT zone hand); not at Life 4', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${pre}
+    const cpu = P.cpu; P.cpu = true; P.soulState = [BS.mkInst('BS73-CX03')]; P.spirits = []; O.spirits = [];
+    const d1 = BS.mkInst('BS73-039'); P.hand = [d1]; P.life = 4; await BS.fireFx(P, 'OWN_LIFE_HIT', null, {}); const at4 = P.spirits.includes(d1);
+    P.life = 3; await BS.fireFx(P, 'OWN_LIFE_HIT', null, {}); const at3 = P.spirits.includes(d1); P.cpu = cpu;
+    return { at4, at3, partial: BS.CARDS['BS73-039'].partial }; })()`);
+  assert.equal(r.partial, false, JSON.stringify(r)); assert.equal(r.at4, false, JSON.stringify(r)); assert.equal(r.at3, true, JSON.stringify(r));
+});

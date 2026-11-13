@@ -7637,17 +7637,71 @@
   "image": "BS73-039.png",
   "block": "73",
   "saga": 16,
-  "fxComplete": false,
-  "residual": [
-   "(Once per Turn: Same Name) When your Life is reduced by the opponent to three or less, including being in Soul State, if you control any \"Contractor Yamato Takeru\", you can summon this card from the Hand, without paying the cost.",
-   "[LV1][LV2][LV3] (When Summoned) Return five cards from the opposing Trash to the deckbottom, and return an opposing Spirit/Nexus to the deckbottom. When this effect returns, you can put two cores from the Void to this Spirit.",
-   "[LV2][LV3] (When Attacks/Blocks) Once per turn, this Spirit can refresh."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
   "bicon": [
    "12"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "OWN_LIFE_HIT",
+    "zone": "hand",
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "if": {
+     "lifeLe": 3,
+     "hasName": "Contractor Yamato Takeru"
+    },
+    "actions": [
+     {
+      "do": "DEPLOY_SELF"
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "any"
+     },
+     {
+      "do": "RETURN_OPP_TRASH_BOTTOM",
+      "n": 5
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 2,
+      "to": "self",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS73-040",
