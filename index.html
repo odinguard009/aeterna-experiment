@@ -14364,15 +14364,15 @@ function fieldSlots(key, list, min) {
 function fieldAreaHTML(p, isPlayer) {
   const k = p.key, pill = (label, val, z, pre) => `<div class="stat-pill${z === 'life' || z === 'reserve' ? ' hl' : ''}" data-a="zone" data-v="${k}:${z}"><span class="pl" data-f="${PILL_FULL[label] || label}">${label}:</span> ${pre || ''}<b>${val}</b></div>`;
   const pc = isPC(), slot = kind => f => f && { kind, f };
-  const sp = fieldSlots(k + ':sp', p.spirits, pc ? 6 : 2).map(slot('spirit')), nx = fieldSlots(k + ':nx', p.nexus, pc ? 4 : 0).map(slot('nexus'));
+  const nxSet = new Set(p.nexus), sp = pc ? fieldSlots(k + ':sp', p.spirits, 6).map(slot('spirit')) : [], nx = pc ? fieldSlots(k + ':nx', p.nexus, 4).map(slot('nexus')) : [];
   let rows;
   if (pc) {                                      // PC: two rows, Spirits and Nexus
     const handTag = isPlayer ? `<span class="nx-tag you" data-a="zone" data-v="${k}:hand">Your Hand ${p.hand.length}</span>` : `<div class="opp-hand-pill nx-tag cpu" data-a="zone" data-v="${k}:hand" title="Cards in the CPU's Hand">CPU Hand <b>${p.hand.length}</b></div>`;   // v0.155.0: the mockup's "CPU Hand 4" / "Your Hand n" tag sits beside the Nexus
     const nexusRow = rowHTML('NEXUS', k + '-nexus', k, nx, 'No Nexus', 'nexus-row', '', handTag, 1);      // v0.63.0: the side colour of the label says whose row it is
     const spiritRow = rowHTML('SPIRITS', k + '-spirits', k, sp, 'No Spirits', '', '', '', 5);
     rows = isPlayer ? spiritRow + nexusRow : nexusRow + spiritRow;
-  } else {                                       // phone: one swipeable row (Spirits, then Nexus; at least 2 Spirit slots once a card is out, so the first two Spirits never push a Nexus)
-    const all = sp.concat(nx), ph = all.some(o => o) ? '' : '<span class="ph-slot" aria-hidden="true">Empty</span>';   // v0.149.0: cards start in the middle (auto margins), one dashed slot only when the field is empty
+  } else {                                       // phone: one swipeable row, Spirits and Nexus in the slot each card first took
+    const all = fieldSlots(k + ':all', p.spirits.concat(p.nexus), 2).map(f => f && { kind: nxSet.has(f) ? 'nexus' : 'spirit', f }), ph = all.some(o => o) ? '' : '<span class="ph-slot" aria-hidden="true">Empty</span>';   // v0.149.0: cards start in the middle (auto margins), one dashed slot only when the field is empty
     rows = rowHTML(isPlayer ? 'YOUR FIELD ↔' : 'CPU FIELD ↔', k + '-field', k, all, '', '', ph);
   }
   /* v0.63.0 (U1): the CPU grid is the point mirror of yours (your Life top-left, the CPU's Life bottom-right) */

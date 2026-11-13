@@ -127,22 +127,22 @@ function fieldSlots(key, list, min) {
   for (let i = 0; i < s.length; i++) if (s[i] != null && !live.has(s[i])) s[i] = null;
   for (const f of list) if (!s.includes(f.uid)) { const j = s.indexOf(null); if (j >= 0) s[j] = f.uid; else s.push(f.uid); }
   if (isPC()) while (s.length > min && s[s.length - 1] == null) s.pop();     // the phone keeps its holes (one row: a trimmed Spirit hole would pull the Nexus left)
-  // shortcut: on the phone a 3rd+ Spirit beyond the most seen so far still pushes the Nexus one slot right (one row holds both); a second phone row would fix it
   const by = new Map(list.map(f => [f.uid, f]));
   return Array.from({ length: Math.max(min, s.length) }, (_, i) => (s[i] != null && by.get(s[i])) || null);
 }
 function fieldAreaHTML(p, isPlayer) {
   const k = p.key, pill = (label, val, z, pre) => `<div class="stat-pill${z === 'life' || z === 'reserve' ? ' hl' : ''}" data-a="zone" data-v="${k}:${z}"><span class="pl" data-f="${PILL_FULL[label] || label}">${label}:</span> ${pre || ''}<b>${val}</b></div>`;
   const pc = isPC(), slot = kind => f => f && { kind, f };
-  const sp = fieldSlots(k + ':sp', p.spirits, pc ? 6 : 2).map(slot('spirit')), nx = fieldSlots(k + ':nx', p.nexus, pc ? 4 : 0).map(slot('nexus'));
+  // PF3.3 (2026-11-13): the phone row is one slot map for Spirits and Nexus in arrival order, so a new card never pushes another one (was: Spirits, then Nexus)
+  const nxSet = new Set(p.nexus), sp = pc ? fieldSlots(k + ':sp', p.spirits, 6).map(slot('spirit')) : [], nx = pc ? fieldSlots(k + ':nx', p.nexus, 4).map(slot('nexus')) : [];
   let rows;
   if (pc) {                                      // PC: two rows, Spirits and Nexus
     const handTag = isPlayer ? `<span class="nx-tag you" data-a="zone" data-v="${k}:hand">Your Hand ${p.hand.length}</span>` : `<div class="opp-hand-pill nx-tag cpu" data-a="zone" data-v="${k}:hand" title="Cards in the CPU's Hand">CPU Hand <b>${p.hand.length}</b></div>`;   // v0.155.0: the mockup's "CPU Hand 4" / "Your Hand n" tag sits beside the Nexus
     const nexusRow = rowHTML('NEXUS', k + '-nexus', k, nx, 'No Nexus', 'nexus-row', '', handTag, 1);      // v0.63.0: the side colour of the label says whose row it is
     const spiritRow = rowHTML('SPIRITS', k + '-spirits', k, sp, 'No Spirits', '', '', '', 5);
     rows = isPlayer ? spiritRow + nexusRow : nexusRow + spiritRow;
-  } else {                                       // phone: one swipeable row (Spirits, then Nexus; at least 2 Spirit slots once a card is out, so the first two Spirits never push a Nexus)
-    const all = sp.concat(nx), ph = all.some(o => o) ? '' : '<span class="ph-slot" aria-hidden="true">Empty</span>';   // v0.149.0: cards start in the middle (auto margins), one dashed slot only when the field is empty
+  } else {                                       // phone: one swipeable row, Spirits and Nexus in the slot each card first took
+    const all = fieldSlots(k + ':all', p.spirits.concat(p.nexus), 2).map(f => f && { kind: nxSet.has(f) ? 'nexus' : 'spirit', f }), ph = all.some(o => o) ? '' : '<span class="ph-slot" aria-hidden="true">Empty</span>';   // v0.149.0: cards start in the middle (auto margins), one dashed slot only when the field is empty
     rows = rowHTML(isPlayer ? 'YOUR FIELD ↔' : 'CPU FIELD ↔', k + '-field', k, all, '', '', ph);
   }
   /* v0.63.0 (U1): the CPU grid is the point mirror of yours (your Life top-left, the CPU's Life bottom-right) */

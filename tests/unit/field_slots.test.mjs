@@ -32,9 +32,9 @@ for (const [name, vp] of [['PC', { viewport: { width: 1366, height: 768 } }], ['
     const back = await xs(page);
     assert.equal(back[d], before[a]);
     for (const u of [n, b, c]) assert.equal(back[u], before[u], `card ${u} moved after a Spirit arrived`);
-    const e = await add(page, sid, 'spirits'), more = await xs(page);                  // one more Spirit: no Spirit moves (phone limit: a Nexus after the Spirits moves one slot)
+    const e = await add(page, sid, 'spirits'), more = await xs(page);                  // one more Spirit: no card moves (PF3.3: the phone row's Nexus no longer moves either)
     assert.ok(more[e] != null);
-    for (const u of name === 'PC' ? [n, b, c, d] : [b, c, d]) assert.equal(more[u], back[u], `card ${u} moved after the field grew`);
+    for (const u of [n, b, c, d]) assert.equal(more[u], back[u], `card ${u} moved after the field grew`);
     await page.evaluate(() => { BS.G.p.player.spirits.pop(); return 1; });             // ...and it does not move back when that Spirit leaves
     const less = await xs(page);
     for (const u of [n, b, c, d]) assert.equal(less[u], more[u], `card ${u} moved after the last Spirit left`);
@@ -45,3 +45,16 @@ for (const [name, vp] of [['PC', { viewport: { width: 1366, height: 768 } }], ['
     await ctx.close();
   });
 }
+
+test('FS-02 phone (PF3.3): a Nexus deployed after the Spirits and a later Spirit never move each other', async () => {
+  const { ctx, page } = await board({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const sid = await spiritId(page), nid = await nexusId(page);
+  const a = await add(page, sid, 'spirits'), b = await add(page, sid, 'spirits'), c = await add(page, sid, 'spirits'), n = await add(page, nid, 'nexus');
+  const one = await xs(page);
+  const d = await add(page, sid, 'spirits'), two = await xs(page);
+  for (const u of [a, b, c, n]) assert.equal(two[u], one[u], `card ${u} moved after a Spirit arrived`);
+  const m = await add(page, nid, 'nexus'), three = await xs(page);
+  assert.ok(three[m] != null);
+  for (const u of [a, b, c, n, d]) assert.equal(three[u], two[u], `card ${u} moved after a Nexus arrived`);
+  await ctx.close();
+});
