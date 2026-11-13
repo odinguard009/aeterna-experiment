@@ -1,6 +1,6 @@
 // PF5.5 SEAL-48 (2026-11-13): while Sealed a human chooses which Life core leaves (Eternal manual p.49, Soul Core FAQ Q3):
 // a normal core (the Seal stays) or the Soul Core (the Seal ends). The CPU keeps the engine default: normal cores first.
-// Async Life losses (battle, Life-to-Spirit moves, Soul Core to the Void) ask; sync paths keep the default (rule-obligations SEAL-48).
+// Every async Life loss asks (battle damage, LIFE_TO_SELF, opposing send-Life effects in 02t/02w); winRiderRun and leaveHook are sync and keep the default.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { quietBoard } from './lib/node_board.mjs';
@@ -22,4 +22,11 @@ test('SLC-3 the CPU is not asked and keeps normal cores first; no question when 
   const r = await run(`p.cpu = true; await lifeTakeAsk(p, 1, 'reserve'); const a = [asked.length, p.lifeSoul]; p.cpu = false;
     await lifeTakeAsk(p, p.life, 'reserve'); return a.concat([asked.length, p.life, p.lifeSoul]);`);
   assert.deepEqual(r, [0, true, 0, 0, false]);
+});
+test('SLC-4 an opposing "send Life" effect also lets the Sealed human pick (LIFE_TO_RESERVE, OPP_LIFE_TO_TRASH)', async () => {
+  const r = await run(`answer = 'soul'; const o = G.p.opponent, src = mkInst(Object.keys(CARDS).find(k => CARDS[k].type === 'Spirit'));
+    await FX_ACTIONS.LIFE_TO_RESERVE.run({ p: o, opp: p, src, ctx: {} }, { n: 1 }); const a = [asked.length, p.lifeSoul, p.reserve.soul];
+    soulToLife(p, 'reserve'); answer = 'normal'; await FX_ACTIONS.OPP_LIFE_TO_TRASH.run({ p: o, opp: p, src, ctx: {} }, { n: 1 });
+    return a.concat([asked.length, p.lifeSoul, p.trashCores.soul]);`);
+  assert.deepEqual(r, [1, false, true, 2, true, false]);
 });

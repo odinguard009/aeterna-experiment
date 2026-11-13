@@ -21,7 +21,7 @@ def items():
         if not ln.startswith('|') or ln.startswith('|---') or re.match(r'\|\s*(Area|Format)\s*\|', ln): continue
         if sec in ('Formats', 'Status legend'): continue
         cells = [c.strip() for c in ln.strip().strip('|').split('|')]
-        if cells[0] in ('Rule', 'Rule / card', 'Not wired', 'Found in the manuals, not wired', 'Checked and already matching'): continue   # table heads and backlog lists, not rules (PF5.6)
+        if cells[0] in ('Rule', 'Rule / card') and cells[1:2] == ['Status']: continue   # a table's own head row, not a rule (PF5.6)
         yield ('coverage', sec[:60], cells[0], ' | '.join(cells[1:]), sec)
     for g in json.load(open(P('data/glossary/effects.json'), encoding='utf-8')):
         if g.get('rule'): yield ('glossary', 'data/glossary/effects.json', g['id'], g['rule'], '')
@@ -34,7 +34,8 @@ def items():
 def verdict(kind, key, text, ctx):
     whole = f'{key} {text}'.lower()
     for v in V['items']:
-        if re.search(r'(?<!\w)' + re.escape(v['match'].lower()) + r'(?!\w)', whole): v['_used'] = True; return v['verdict'], v['source'], v['note']
+        m = v['match']   # '=Key' = exactly this item key (PF5.6: keys that are a prefix of other rows)
+        if (key == m[1:] if m.startswith('=') else re.search(r'(?<!\w)' + re.escape(m.lower()) + r'(?!\w)', whole)): v['_used'] = True; return v['verdict'], v['source'], v['note']
     text = f'{key} | {text}'
     if HOUSE.search(text) and not CITE.search(text): return 'house', 'card text / engine reading', 'auto: no official text cited'
     m = CITE.search(text) or (CITE.search(ctx) if ctx else None)

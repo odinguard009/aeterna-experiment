@@ -4976,7 +4976,7 @@ function lifeTake(p, m, dest, soulFirst) {               // m Life cores leave t
   return m;
 }
 /* PF5.5 SEAL-48: a Sealed human chooses which Life core leaves (p.49, Soul Core FAQ Q3); the CPU keeps normal cores first.
-   shortcut: sync Life losses (winRiderRun, 02s/02t/02w) and oppLifeToVoid (02n) call lifeTake or their own split and keep the default, upgrade when they turn async. */
+   shortcut: the sync Life losses (winRiderRun 02p, leaveHook 02s) keep normal cores first; oppLifeToVoid (02n) needs no choice (the Soul Core never goes to the Void, Soul Core FAQ p. 65) and keep the default, upgrade when they turn async. */
 async function lifeTakeAsk(p, m, dest) {
   let soulFirst = false;
   if (p && !p.cpu && p.lifeSoul && Math.min(m, p.life) > 0 && Math.min(m, p.life) < p.life)
@@ -8414,7 +8414,7 @@ Object.assign(FX_ACTIONS, {
     run: async (c, a) => {
       let m = Math.min(FX_ACTIONS.OPP_LIFE_TO_TRASH.count(c, a), c.opp.life); if (!m) { c.ctx.did = false; return; }
       m = await lifeGuardFx(c.opp, m); if (!m) { c.ctx.did = false; return; }
-      lifeTake(c.opp, m, 'trash'); log(`${CARDS[c.src.id].name}: ${m} opposing Life ${m === 1 ? 'is' : 'are'} sent to the opposing Trash.`); io.view({ type: 'board' });
+      await lifeTakeAsk(c.opp, m, 'trash'); log(`${CARDS[c.src.id].name}: ${m} opposing Life ${m === 1 ? 'is' : 'are'} sent to the opposing Trash.`); io.view({ type: 'board' });
       if (c.opp.life <= 0) { win(c.p.key, `${poss(c.opp)} Life reached 0`); return; }
       await maybeBurst(c.opp, 'LIFE_DECREASE', {});
     } },
@@ -8427,7 +8427,7 @@ Object.assign(FX_ACTIONS, {
     run: async (c, a) => {
       let m = Math.min(a.n, c.opp.life); if (!m) { c.ctx.did = false; return; }
       m = await lifeGuardFx(c.opp, m); if (!m) { c.ctx.did = false; return; }
-      lifeTake(c.opp, m, 'reserve'); log(`${CARDS[c.src.id].name}: ${m} opposing Life moves to the opposing Reserve.`); io.view({ type: 'board' });
+      await lifeTakeAsk(c.opp, m, 'reserve'); log(`${CARDS[c.src.id].name}: ${m} opposing Life moves to the opposing Reserve.`); io.view({ type: 'board' });
       if (c.opp.life <= 0) { win(c.p.key, `${poss(c.opp)} Life reached 0`); return; }
       await maybeBurst(c.opp, 'LIFE_DECREASE', {});
     } },
@@ -8443,7 +8443,7 @@ Object.assign(FX_ACTIONS, {
       c.ctx.did = k > 0;
       let m = Math.min(k, c.opp.life); if (!m) return;
       m = await lifeGuardFx(c.opp, m); if (!m) return;
-      lifeTake(c.opp, m, 'reserve'); log(`${nm}: ${m} opposing Life moves to the opposing Reserve.`); io.view({ type: 'board' });
+      await lifeTakeAsk(c.opp, m, 'reserve'); log(`${nm}: ${m} opposing Life moves to the opposing Reserve.`); io.view({ type: 'board' });
       if (c.opp.life <= 0) { win(c.p.key, `${poss(c.opp)} Life reached 0`); return; }
       await maybeBurst(c.opp, 'LIFE_DECREASE', {});
     } },
@@ -9272,7 +9272,7 @@ FX_ACTIONS.LIFE_TO_RESERVE_PER_CAB = { chk: a => Object.keys(a).every(k => ['do'
   run: async c => {
     let m = Math.min(c.opp.spirits.filter(t => t.noAB).length, c.opp.life); if (!m) { c.ctx.did = false; return; }
     m = await lifeGuardFx(c.opp, m); if (!m) { c.ctx.did = false; return; }
-    lifeTake(c.opp, m, 'reserve'); log(`${CARDS[c.src.id].name}: ${m} opposing Life moves to the opposing Reserve.`); io.view({ type: 'board' });
+    await lifeTakeAsk(c.opp, m, 'reserve'); log(`${CARDS[c.src.id].name}: ${m} opposing Life moves to the opposing Reserve.`); io.view({ type: 'board' });
     if (c.opp.life <= 0) { win(c.p.key, `${poss(c.opp)} Life reached 0`); return; }
     await maybeBurst(c.opp, 'LIFE_DECREASE', {});
   } };
@@ -9392,7 +9392,7 @@ Object.assign(FX_ACTIONS, {
       const gone = hit.filter(t => !c.opp.spirits.includes(t)).length;
       if (gone && a.lifeIf && fxIf(c.p, c.opp, a.lifeIf, { selfInst: c.src })) {
         const m = await lifeGuardFx(c.opp, Math.min(gone, c.opp.life));
-        if (m) { lifeTake(c.opp, m, 'reserve'); log(`${_pn(c)}: ${m} opposing Life moves to the opposing Reserve.`); }
+        if (m) { await lifeTakeAsk(c.opp, m, 'reserve'); log(`${_pn(c)}: ${m} opposing Life moves to the opposing Reserve.`); }
         if (c.opp.life <= 0) { win(c.p.key, `${poss(c.opp)} Life reached 0`); return; }
         if (m) await maybeBurst(c.opp, 'LIFE_DECREASE', {});
       }

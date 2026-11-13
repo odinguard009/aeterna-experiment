@@ -207,19 +207,19 @@
    "note": "PF5.6 2026-11-13."
   },
   {
-   "match": "Count area ✅",
+   "match": "=Count area",
    "verdict": "confirmed",
    "source": "ETR:count (Eternal manual pp. 59-60)",
    "note": "PF5.6 2026-11-13."
   },
   {
-   "match": "Brave 🟨",
+   "match": "=Brave",
    "verdict": "confirmed",
    "source": "ETR:brave.basics / brave.summon / brave.combine / brave.leave (Eternal manual pp. 33-35)",
    "note": "PF5.6 2026-11-13. Imagine Brave (pp. 35-36) is still open: ledger BRAVE-IMAGINE."
   },
   {
-   "match": "Token ✅",
+   "match": "=Token",
    "verdict": "confirmed",
    "source": "ETR:tokens (Eternal manual pp. 56-57); SJP:tokens (Standard JP manual p. 9)",
    "note": "PF5.6 2026-11-13."
@@ -228,28 +228,28 @@
    "match": "Grandwalker / Grandstone Nexus",
    "verdict": "confirmed",
    "source": "ETR:gw.nexus (pp. 41-42), ETR:main.nexus and main.moving-cores (p. 22), Eternal manual",
-   "note": "PF5.6 2026-11-13. Coverage status cell is stale (built since v0.25; ledger RA-GW-NO-PAY, RA-GW-NO-CORE-MOVE)."
+   "note": "PF5.6 2026-11-13. The status cell was not re-checked.25; ledger RA-GW-NO-PAY, RA-GW-NO-CORE-MOVE)."
   },
   {
-   "match": "Contract Grandwalker Nexus ❌",
+   "match": "=Contract Grandwalker Nexus",
    "verdict": "confirmed",
    "source": "ETR:gw.contract (Eternal manual p. 44)",
-   "note": "PF5.6 2026-11-13. Coverage status cell is stale (Count levels built, row \"Lv of a Contract Grandwalker Nexus\")."
+   "note": "PF5.6 2026-11-13. The status cell was not re-checked."
   },
   {
-   "match": "Mirage 🟡",
+   "match": "=Mirage",
    "verdict": "confirmed",
    "source": "ETR:burst-area (Eternal manual p. 49)",
-   "note": "PF5.6 2026-11-13. Coverage status cell is stale (\"During Set\" effects built, row Mirage \"During Set\" effects)."
+   "note": "PF5.6 2026-11-13. The status cell was not re-checked."
   },
   {
-   "match": "Rebirth ❌",
+   "match": "=Rebirth",
    "verdict": "house",
    "source": "card text (no rule-manual section)",
    "note": "PF5.6 2026-11-13. No rule-manual section found; built from card text (glossary REBIRTH_ON_LEAVE)."
   },
   {
-   "match": "Manifest 🟡",
+   "match": "=Manifest",
    "verdict": "confirmed",
    "source": "ETR:manifest (Eternal manual p. 56)",
    "note": "PF5.6 2026-11-13."
@@ -257,8 +257,8 @@
   {
    "match": "Banned/restricted enforcement (76 banned, 81 limit-1, 1 limit-20; effective 2026-09-01)",
    "verdict": "confirmed",
-   "source": "Official restriction list effective 2026-09-01 (data/sources, tools/build_cards.py)",
-   "note": "PF5.6 2026-11-13."
+   "source": "official limited list battlespirits.com/rule/limited.php (packages/engine/src/00-config.js BAN_LIST_INFO, checked 2026-11-13)",
+   "note": "PF5.6 2026-11-13. The counts in the row text are not re-counted here."
   },
   {
    "match": "Format selector (Eternal / Standard)",
@@ -282,7 +282,7 @@
    "match": "Succession (継召)",
    "verdict": "confirmed",
    "source": "SJP:inherit (Standard JP manual p. 9)",
-   "note": "PF5.6 2026-11-13. Coverage status cell is stale (Inherit Summon built as Legacy, PF1)."
+   "note": "PF5.6 2026-11-13. The status cell was not re-checked."
   },
   {
    "match": "\"While attacking\" timing (アタック中)",
@@ -351,7 +351,7 @@
    "note": "PF5.6 2026-11-13."
   },
   {
-   "match": "\"Must block if possible\" ✅",
+   "match": "=\"Must block if possible\"",
    "verdict": "confirmed",
    "source": "JP 17.0 revision notice item 9 (cannot > must)",
    "note": "PF5.6 2026-11-13. Ledger rule priority row."
@@ -394,9 +394,9 @@
   },
   {
    "match": "A replaced Mirage returns to the Hand; a replaced Burst goes to the Trash",
-   "verdict": "confirmed",
-   "source": "ETR:burst-area (Eternal manual p. 49); ETR:burst (pp. 46-47)",
-   "note": "PF5.6 2026-11-13."
+   "verdict": "open",
+   "source": "ETR:burst-area (Eternal manual p. 49) covers the area only",
+   "note": "PF5.6 2026-11-13. Where a replaced Mirage or Burst goes is not in the manual notes; re-read p. 49."
   },
   {
    "match": "(Flash) without a step restriction is usable in the Main Step too; \"(Either Attack Step)\" is Flash Timing only",
@@ -411,10 +411,10 @@
    "note": "PF5.6 2026-11-13."
   },
   {
-   "match": "Revive/Revival ✅",
-   "verdict": "confirmed",
-   "source": "Eternal manual (Revive/Revival pays the cost; glossary A_SUMMON_PAID)",
-   "note": "PF5.6 2026-11-13. Rows Revive/Revival and A_SUMMON_PAID cite the same manual reading."
+   "match": "=Revive/Revival",
+   "verdict": "house",
+   "source": "reading of the general rule (docs/manual-notes.md \"Costs and summons\")",
+   "note": "PF5.6 2026-11-13. Revive text has no \"without paying the cost\", so the cost is paid; no Revive page found."
   },
   {
    "match": "Lv of a Contract Grandwalker Nexus is decided by the Count, not by its cores",
@@ -425,19 +425,19 @@
   {
    "match": "Cores of a Grandwalker Nexus go to the Void when it leaves the Field (destroyed, returned, enters Soul State)",
    "verdict": "confirmed",
-   "source": "ETR:gw.nexus (Eternal manual pp. 41-42)",
+   "source": "Eternal manual p. 44 (docs/manual-notes.md, Cores section)",
    "note": "PF5.6 2026-11-13."
   },
   {
    "match": "Revive/Revival pays the Nexus' cost",
-   "verdict": "confirmed",
-   "source": "Eternal manual (summon/deploy effects pay the cost unless the text says otherwise)",
-   "note": "PF5.6 2026-11-13."
+   "verdict": "house",
+   "source": "reading of the general rule (docs/manual-notes.md \"Costs and summons\")",
+   "note": "PF5.6 2026-11-13. Revive text has no \"without paying the cost\", so the cost is paid; no Revive page found."
   },
   {
    "match": "\"Summon/deploy\" without \"without paying the cost\" pays the cost",
    "verdict": "confirmed",
-   "source": "Eternal manual (summon/deploy effects pay the cost unless the text says otherwise)",
+   "source": "docs/manual-notes.md \"Costs and summons\" (Eternal manual pp. 25-27, FAQ Paying Costs Q3)",
    "note": "PF5.6 2026-11-13."
   },
   {
@@ -460,9 +460,9 @@
   },
   {
    "match": "Can't attack/block effects (Indra Contract Skill, Nazuma, Vajrawurm)",
-   "verdict": "confirmed",
-   "source": "JP 17.0 revision notice item 9 (cannot > must)",
-   "note": "PF5.6 2026-11-13."
+   "verdict": "house",
+   "source": "card text (no rule-manual section re-read)",
+   "note": "PF5.6 2026-11-13. The row itself says the manual text was not re-read."
   },
   {
    "match": "Extra reduction symbol from a Field card (Indra Contract Field, Shimavajdra)",
@@ -521,14 +521,14 @@
   {
    "match": "A_SUMMON_FREE",
    "verdict": "confirmed",
-   "source": "Eternal manual (summon/deploy effects pay the cost unless the text says otherwise)",
+   "source": "docs/manual-notes.md \"Costs and summons\" (Eternal manual pp. 25-27, FAQ Paying Costs Q3)",
    "note": "PF5.6 2026-11-13."
   },
   {
    "match": "A_SUMMON_PAID",
-   "verdict": "confirmed",
-   "source": "Eternal manual (Revive/Revival pays the Nexus cost)",
-   "note": "PF5.6 2026-11-13."
+   "verdict": "house",
+   "source": "reading of the general rule (docs/manual-notes.md \"Costs and summons\")",
+   "note": "PF5.6 2026-11-13. No Revive page found."
   },
   {
    "match": "A_SOUL_TO_NEXUS",

@@ -177,7 +177,7 @@ Object.assign(FX_ACTIONS, {
     run: async (c, a) => {
       let m = Math.min(FX_ACTIONS.OPP_LIFE_TO_TRASH.count(c, a), c.opp.life); if (!m) { c.ctx.did = false; return; }
       m = await lifeGuardFx(c.opp, m); if (!m) { c.ctx.did = false; return; }
-      lifeTake(c.opp, m, 'trash'); log(`${CARDS[c.src.id].name}: ${m} opposing Life ${m === 1 ? 'is' : 'are'} sent to the opposing Trash.`); io.view({ type: 'board' });
+      await lifeTakeAsk(c.opp, m, 'trash'); log(`${CARDS[c.src.id].name}: ${m} opposing Life ${m === 1 ? 'is' : 'are'} sent to the opposing Trash.`); io.view({ type: 'board' });
       if (c.opp.life <= 0) { win(c.p.key, `${poss(c.opp)} Life reached 0`); return; }
       await maybeBurst(c.opp, 'LIFE_DECREASE', {});
     } },
@@ -190,7 +190,7 @@ Object.assign(FX_ACTIONS, {
     run: async (c, a) => {
       let m = Math.min(a.n, c.opp.life); if (!m) { c.ctx.did = false; return; }
       m = await lifeGuardFx(c.opp, m); if (!m) { c.ctx.did = false; return; }
-      lifeTake(c.opp, m, 'reserve'); log(`${CARDS[c.src.id].name}: ${m} opposing Life moves to the opposing Reserve.`); io.view({ type: 'board' });
+      await lifeTakeAsk(c.opp, m, 'reserve'); log(`${CARDS[c.src.id].name}: ${m} opposing Life moves to the opposing Reserve.`); io.view({ type: 'board' });
       if (c.opp.life <= 0) { win(c.p.key, `${poss(c.opp)} Life reached 0`); return; }
       await maybeBurst(c.opp, 'LIFE_DECREASE', {});
     } },
@@ -206,7 +206,7 @@ Object.assign(FX_ACTIONS, {
       c.ctx.did = k > 0;
       let m = Math.min(k, c.opp.life); if (!m) return;
       m = await lifeGuardFx(c.opp, m); if (!m) return;
-      lifeTake(c.opp, m, 'reserve'); log(`${nm}: ${m} opposing Life moves to the opposing Reserve.`); io.view({ type: 'board' });
+      await lifeTakeAsk(c.opp, m, 'reserve'); log(`${nm}: ${m} opposing Life moves to the opposing Reserve.`); io.view({ type: 'board' });
       if (c.opp.life <= 0) { win(c.p.key, `${poss(c.opp)} Life reached 0`); return; }
       await maybeBurst(c.opp, 'LIFE_DECREASE', {});
     } },
