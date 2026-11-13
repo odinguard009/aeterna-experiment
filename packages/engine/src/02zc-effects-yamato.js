@@ -5,14 +5,17 @@ async function deckReturnCheck(c, dk) {
   if (G.p.player.deck.length > dk[0] || G.p.opponent.deck.length > dk[1]) await fireFx(c.p, 'DECK_RETURNED', null, { by: c.src });
 }
 Object.assign(FX_ACTIONS, {
-  /* v585 RETURN_OPP_TRASH_BOTTOM {costLe}: "return every Cost N or less card in the opposing Trash to the deckbottom" */
-  RETURN_OPP_TRASH_BOTTOM: { chk: a => (Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 20) !== (Array.isArray(a.costIn) && a.costIn.length > 0 && a.costIn.every(x => Number.isInteger(x) && x >= 0 && x <= 20)), txt: a => `return every Cost ${a.costIn ? a.costIn.join('/') : a.costLe + ' or less'} card in the opposing Trash to the deckbottom`,
-    cands: (c, a) => c.opp.trash.filter(h => CARDS[h.id] && (a.costIn ? a.costIn.includes(CARDS[h.id].cost) : CARDS[h.id].cost <= a.costLe)),
-    can: () => true,
+  /* v585 RETURN_OPP_TRASH_BOTTOM {costLe | costIn | n}: "return every Cost N or less / Cost A/B/C card in the opposing Trash to the deckbottom"; v587 {n}: "return N card(s) from the opposing Trash" (you choose) */
+  RETURN_OPP_TRASH_BOTTOM: { chk: a => Object.keys(a).every(k => ['do', 'if', 'costLe', 'costIn', 'n'].includes(k)) && ((Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 20 && a.costIn == null && a.n == null) || (Array.isArray(a.costIn) && a.costIn.length > 0 && a.costIn.every(x => Number.isInteger(x) && x >= 0 && x <= 20) && a.costLe == null && a.n == null) || (a.costLe == null && a.costIn == null && Number.isInteger(a.n) && a.n >= 1 && a.n <= 5)),
+    txt: a => a.n ? `return ${a.n === 1 ? 'a card' : a.n + ' cards'} from the opposing Trash to the deckbottom` : `return every Cost ${a.costIn ? a.costIn.join('/') : a.costLe + ' or less'} card in the opposing Trash to the deckbottom`,
+    cands: (c, a) => c.opp.trash.filter(h => CARDS[h.id] && (a.costIn ? a.costIn.includes(CARDS[h.id].cost) : a.costLe != null ? CARDS[h.id].cost <= a.costLe : true)),
+    can: (c, a) => !a.n || c.opp.trash.length >= a.n,
     run: async (c, a) => {
-      const L = FX_ACTIONS.RETURN_OPP_TRASH_BOTTOM.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
+      let L = FX_ACTIONS.RETURN_OPP_TRASH_BOTTOM.cands(c, a);
+      if (a.n) { const out = []; for (let j = 0; j < a.n && L.length; j++) { const h = c.p.cpu ? L.slice().sort((x, y) => CARDS[y.id].cost - CARDS[x.id].cost)[0] : await chooseCard(c, L.filter(x => !out.includes(x)), `✨ ${CARDS[c.src.id].name}`, `Return a card from the opposing Trash to the deckbottom? (${j + 1}/${a.n})`, false); if (!h) break; out.push(h); L = L.filter(x => x !== h); } L = out; }
+      if (!L.length) { c.ctx.did = false; return; }
       for (const h of L) { removeFrom(c.opp.trash, h); c.opp.deck.push(h); }
-      log(`${CARDS[c.src.id].name}: ${L.length} Cost ${a.costIn ? a.costIn.join('/') : a.costLe + ' or less'} card(s) from ${poss(c.opp)} Trash return to the deckbottom.`); io.view({ type: 'board' });
+      log(`${CARDS[c.src.id].name}: ${L.length} card(s) from ${poss(c.opp)} Trash return to the deckbottom.`); io.view({ type: 'board' });
     } },
   /* v586 HAND_TO_BOTTOM_LESS {n, lessIf}: "return N cards from your Hand to the deckbottom; (Once per Turn: Same Name) if the opposing Hand + Removed Zone have <lessIf> cards or more, this returns -1 card" (BS73-055). Forced (the cards were just drawn). */
   HAND_TO_BOTTOM_LESS: { chk: a => Number.isInteger(a.n) && a.n === 2 && Number.isInteger(a.lessIf) && a.lessIf >= 1 && a.lessIf <= 20, txt: a => `return ${a.n} cards from your Hand to the deckbottom (one fewer, once per turn, if the opposing Hand + Removed Zone have ${a.lessIf} or more cards)`,

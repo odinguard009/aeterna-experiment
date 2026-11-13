@@ -1279,7 +1279,6 @@
     "BS69-034",
     "BS71-040",
     "BS73-032",
-    "BS73-033",
     "BS73-036",
     "BS73-039",
     "BS73-053",
@@ -1314,7 +1313,6 @@
     "BS69-034",
     "BS71-040",
     "BS73-032",
-    "BS73-033",
     "BS73-036",
     "BS73-039",
     "BS73-053",
@@ -33667,7 +33665,7 @@
     "name": "The ForceDrivenCar Nezucle",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS73-036",

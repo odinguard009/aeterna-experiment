@@ -7144,16 +7144,88 @@
   "image": "BS73-033.png",
   "block": "73",
   "saga": 16,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned) (Once per Turn: Same Name) By returning a card from the opposing Trash to the deckbottom, put a core from the Void to this Spirit. Or, if there is one card or less in the opposing Trash, and you control any \"Contractor Yamato Takeru\", you can put two cores from the Void to this Spirit.",
-   "[LV2] Give all your \"Machine\"/\"Force Fighter\" family Spirits: \"{{ha|White}} This Spirit is unaffected by opposing White Spirit/Brave/Nexus/Magic effects.\""
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
   "bicon": [
    "12"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "onceKey": "x",
+    "optional": true,
+    "if": {
+     "controlName": "Yamato Takeru",
+     "not": {
+      "oppTrashGe": 2
+     }
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 2,
+      "to": "self"
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "onceKey": "x",
+    "optional": true,
+    "actions": [
+     {
+      "do": "RETURN_OPP_TRASH_BOTTOM",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "from": {
+     "colors": [
+      "white"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    },
+    "match": {
+     "family": [
+      "Machine",
+      "Force Fighter"
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "BS73-034",

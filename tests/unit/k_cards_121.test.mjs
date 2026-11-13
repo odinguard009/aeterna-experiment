@@ -39,3 +39,16 @@ test('K-1192 BS73-055 Ete: draws two and returns two (one fewer, once per turn, 
     return { a, b, c3, trash: O.trash.map(x => x.id), c2, partial: BS.CARDS['BS73-055'].partial }; })()`);
   assert.equal(r.partial, false, JSON.stringify(r)); assert.equal(r.a, 0, JSON.stringify(r)); assert.equal(r.b, 1, JSON.stringify(r)); assert.equal(r.c3, 0, JSON.stringify(r)); assert.deepEqual(r.trash, [r.c2], JSON.stringify(r));
 });
+
+test('K-1193 BS73-033 Nezucle: returns one opposing Trash card for a core; with Yamato and one or fewer Trash cards the condition branch gives two cores', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${pre}
+    const nz = BS.mkInst('BS73-033'); nz.cores = 1; P.spirits = [nz]; const eff = BS.CARDS['BS73-033'].effects, mk = () => ({ p: P, opp: O, src: nz, ctx: { selfInst: nz } });
+    const lo = ids(c => c.cost === 1)[0]; O.trash = [BS.mkInst(lo), BS.mkInst(lo), BS.mkInst(lo)]; P.reserve = P.reserve || 0; G.voidN = G.voidN;
+    const v0 = nz.cores, d0 = O.deck.length; await BS.runActions(mk(), { actions: eff[1].actions });
+    const after1 = { trash: O.trash.length, deck: O.deck.length - d0, cores: nz.cores - v0 };
+    const yam = BS.mkInst('BS73-CX03'); yam.cores = 3; P.nexus = [yam]; O.trash = [];
+    const cond = BS.fxIf ? BS.fxIf(P, O, eff[0].if, { selfInst: nz }) : null; O.trash = [BS.mkInst(lo), BS.mkInst(lo)]; const cond2 = BS.fxIf ? BS.fxIf(P, O, eff[0].if, { selfInst: nz }) : null;
+    return { after1, cond, cond2, partial: BS.CARDS['BS73-033'].partial }; })()`);
+  assert.equal(r.partial, false, JSON.stringify(r)); assert.deepEqual(r.after1, { trash: 2, deck: 1, cores: 1 }, JSON.stringify(r)); assert.equal(r.cond, true, JSON.stringify(r)); assert.equal(r.cond2, false, JSON.stringify(r));
+});

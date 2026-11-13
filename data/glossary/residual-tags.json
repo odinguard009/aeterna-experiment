@@ -77248,17 +77248,6 @@
   "T_MIRAGE_LIFE",
   "T_OPP_HAND_UP"
  ],
- "BS73-033": [
-  "A_VOID",
-  "C_LEVEL",
-  "C_ONCE",
-  "K_ARMOR",
-  "K_BRAVE",
-  "M_BY_DOING",
-  "M_OPTIONAL",
-  "S_UNAFFECTED",
-  "T_SUMMONED"
- ],
  "BS73-034": [
   "A_EXHAUST",
   "A_VOID",
