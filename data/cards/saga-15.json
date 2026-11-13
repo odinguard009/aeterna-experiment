@@ -14432,16 +14432,44 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{burst|After your Life is reduced}} Summon this card without paying the cost.",
-   "[LV1][LV2] (When Summoned) You can draw a card from the deckbottom. When summoned via a Burst effect, if you control any \"Primordial\" family Nexus, including being in Soul State, this effect draws +1 card."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
   "bicon": [
    "11"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     },
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1,
+      "if": {
+       "viaBurst": true,
+       "nexusFamSoul": "Primordial"
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS70-050",
@@ -19508,16 +19536,59 @@
   "image": "BS71-049.png",
   "block": "71",
   "saga": 15,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Attacks) You can reveal a card from your decktop. If that's a \"Cloudbuilt\" family Burst card, you can immediately activate it. Discard any remaining cards.",
-   "[LV2] (Your Attack Step) When your other \"Cloudbuilt\" family Spirit is summoned, if your Hand is four or less, you can draw a card from the deckbottom."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
   "bicon": [
    "11"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_ACTIVATE_BURST",
+      "match": {
+       "family": [
+        "Cloudbuilt"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     2
+    ],
+    "other": true,
+    "match": {
+     "family": [
+      "Cloudbuilt"
+     ],
+     "type": "Spirit"
+    },
+    "optional": true,
+    "if": {
+     "attackStep": true,
+     "handLe": 4,
+     "not": {
+      "oppTurn": true
+     }
+    },
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS71-050",

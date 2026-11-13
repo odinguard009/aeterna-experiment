@@ -628,3 +628,5 @@ Test FS02 (`tests/unit/fx_schema.test.mjs`) compares the schema with the live en
 - v598 (Lane K): `ACTIVATE_SET_BURST.match` (only a matching set Burst); `ALLY_SUMMONED` with `match.anyOf` holding a Brave entry now also sees Brave summons (BS70-CX03).
 - v599 (Lane K): `DRAW_BOTTOM.once` (once per turn per card name, BS70-CX03).
 - v600 (Lane K): `CANT_BLOCK_OPP.turn` ("during this turn, an opposing Spirit can't block", noBlockT, BS70-086). `CHOOSE_ONE`: an option's first action may carry `if` (offered only when it holds).
+- v601 (Lane K): conditions `viaBurst` (this Spirit was summoned by its own Burst this turn) and `nexusFamSoul` (a <family> Nexus you control, Soul State included), BS70-049. `toSoulState` moved to `02aa-effects-soul-state.js` (02a size cap).
+- v602 (Lane K): Action `REVEAL_ACTIVATE_BURST {match}` (reveal the decktop, activate it if it is a matching Burst card, BS71-049).

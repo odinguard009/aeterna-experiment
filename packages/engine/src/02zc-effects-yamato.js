@@ -113,3 +113,17 @@ FX_ACTIONS.DESTROYED_TO_BOTTOM = { chk: a => Object.keys(a).every(k => ['do', 'i
     t.noBlockT = G.turnNo; log(`${_pn(c)}: ${CARDS[t.id].name} can't block during this turn.`);
   };
 })();
+/* v601 REVEAL_ACTIVATE_BURST {match}: "reveal a card from your decktop; if that's a <match> Burst card, you can immediately activate it; discard the rest" (BS71-049).
+   The card sits in the Burst Area while maybeBurst1 resolves it (force: its timing is ignored); a set Burst there before comes back after. */
+FX_ACTIONS.REVEAL_ACTIVATE_BURST = { chk: a => hasMatch(a.match) && Object.keys(a).every(k => ['do', 'if', 'match'].includes(k)),
+  txt: () => 'reveal a card from your decktop; if it is a matching Burst card, you can immediately activate it; discard the rest',
+  can: c => c.p.deck.length > 0,
+  run: async (c, a) => {
+    const p = c.p, t = p.deck.shift(); if (!t) { c.ctx.did = false; return; }
+    log(`${_pn(c)}: reveals ${CARDS[t.id].name}.`);
+    let ok = false;
+    if (CARDS[t.id].burst && fxMatch(CARDS[t.id], a.match)) { const prev = p.burst; p.burst = t; ok = await maybeBurst1(p, 'FORCE', { force: true });
+      if (p.burst === t) p.burst = null; if (!p.burst) p.burst = prev; else if (prev) p.trash.push(prev); }
+    if (!ok && !p.trash.includes(t) && !fieldList(p).includes(t) && !p.hand.includes(t)) p.trash.push(t);
+    c.ctx.did = ok; io.view({ type: 'board' });
+  } };

@@ -68431,16 +68431,6 @@
   "M_OPTIONAL",
   "S_UNAFFECTED"
  ],
- "BS70-049": [
-  "A_DRAW_BOTTOM",
-  "A_SOUL_STATE",
-  "A_SUMMON_FREE",
-  "C_CONTROL",
-  "C_LEVEL",
-  "K_BURST",
-  "M_OPTIONAL",
-  "T_SUMMONED"
- ],
  "BS70-050": [
   "A_REMOVED_ZONE",
   "A_SOUL_STATE",
@@ -69537,15 +69527,6 @@
   "M_OPTIONAL",
   "M_THEN",
   "T_ALLY_LIFE_HIT",
-  "T_ATTACKS"
- ],
- "BS71-049": [
-  "A_DRAW_BOTTOM",
-  "C_LEVEL",
-  "F_OTHER_NOSTACK",
-  "K_BURST",
-  "M_OPTIONAL",
-  "T_ALLY_SUMMONED",
   "T_ATTACKS"
  ],
  "BS71-050": [

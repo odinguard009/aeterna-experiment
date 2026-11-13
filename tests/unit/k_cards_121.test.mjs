@@ -323,3 +323,27 @@ test('K-1217 BS70-086 Gravity Sphere: Burst summons a Cloudbuilt Spirit free; Fl
     return { summoned, noBlock, high, low, partial: BS.CARDS['BS70-086'].partial }; })()`);
   assert.deepEqual(r, { summoned: true, noBlock: true, high: null, low: true, partial: false }, JSON.stringify(r));
 });
+
+test('K-1218 BS70-049 Bunkle: When Summoned draws one from the deckbottom; summoned by its own Burst with a Primordial Nexus in Soul State it draws two', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${pre}
+    const run = async (burst) => { const b = BS.mkInst('BS70-049'); P.hand = []; P.spirits = []; P.reserve.n = 1;
+      if (burst) await BS.FX_ACTIONS.SUMMON_SELF.run({ p: P, opp: O, src: b, burst: true, ctx: {} }); else { b.cores = 1; P.spirits = [b]; }
+      if (!P.spirits.includes(b)) return -1; P.hand = []; await BS.fireFx(P, 'SUMMONED', b, {}); return P.hand.length; };
+    P.soulState = [BS.mkInst('BS69-CX01')]; const plain = await run(false); const viaBurst = await run(true); P.soulState = []; const noNexus = await run(true);
+    return { plain, viaBurst, noNexus, partial: BS.CARDS['BS70-049'].partial }; })()`);
+  assert.deepEqual(r, { plain: 1, viaBurst: 2, noNexus: 1, partial: false }, JSON.stringify(r));
+});
+
+test('K-1219 BS71-049 Catoblepas: When Attacks reveals the decktop and activates a Cloudbuilt Burst card (the set Burst stays); LV2 draws from the deckbottom when another Cloudbuilt Spirit is summoned in your Attack Step with Hand 4 or less', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${pre}
+    const cat = BS.mkInst('BS71-049'); cat.cores = 1; P.spirits = [cat]; const set = BS.mkInst('BS69-009'); P.burst = set; P.life = 3;
+    const top = BS.mkInst('BS70-049'); P.deck.unshift(top); G.step = 5; G.attacker = cat;
+    await BS.fireFx(P, 'ATTACKS', cat, { attacker: cat }); const summoned = P.spirits.includes(top), kept = P.burst === set;
+    const junk = BS.mkInst(ids(c => c.cost === 3 && !c.burst)[0]); P.deck.unshift(junk); await BS.fireFx(P, 'ATTACKS', cat, { attacker: cat }); const junkTrash = P.trash.includes(junk); G.attacker = null;
+    cat.cores = 3; P.hand = []; const o = BS.mkInst('BS70-048'); o.cores = 1; P.spirits.push(o); await BS.fireFx(P, 'SUMMONED', o, {}); P.hand = [];
+    await BS.fireFx(P, 'ALLY_SUMMONED', o, { subject: o }); const drew = P.hand.length;
+    return { summoned, kept, junkTrash, drew, partial: BS.CARDS['BS71-049'].partial }; })()`);
+  assert.deepEqual(r, { summoned: true, kept: true, junkTrash: true, drew: 1, partial: false }, JSON.stringify(r));
+});
