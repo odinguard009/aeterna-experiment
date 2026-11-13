@@ -61,7 +61,7 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | SD69-CX01 The GenesisContractor Brahma | Contract | 古竜 | Ancient Dragon |  | 56 | 56 | 2 | 4% | 124 | 16 |
 | SD69-CX01 The GenesisContractor Brahma | Contract | 眷属 | Devotee | yes | 287 | 287 | 79 | 28% | 290 | 79 |
 | SD69-CX01 The GenesisContractor Brahma | Contract | 締皇 | Concluser | yes | 62 | 62 | 14 | 23% | 62 | 14 |
-| BS69-CX01 The AstralMaterContractor Gaia | Contract | 爬獣 | Reptile Beast |  | 35 | 35 | 21 | 60% | 62 | 42 |
+| BS69-CX01 The AstralMaterContractor Gaia | Contract | 爬獣 | Reptile Beast |  | 35 | 35 | 22 | 63% | 62 | 43 |
 | BS69-CX01 The AstralMaterContractor Gaia | Contract | 原初 | Primordial |  | 106 | 106 | 31 | 29% | 106 | 31 |
 | BS69-CX01 The AstralMaterContractor Gaia | Contract | 締皇 | Concluser | yes | 62 | 62 | 14 | 23% | 62 | 14 |
 | BS69-CX02 The SwiftContractor Hermes | Contract | 剣獣 | Blade Beast |  | 123 | 123 | 40 | 33% | 255 | 78 |
@@ -157,7 +157,7 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | BS48-XX02 Grandwalker Lilia | Grandwalker | 神星 | Astral Deity |  | 4 | 4 | 0 | 0% | 25 | 1 |
 | BS48-XX02 Grandwalker Lilia | Grandwalker | 光導 | Galaxian |  | 35 | 35 | 0 | 0% | 63 | 1 |
 | BS48-XX02 Grandwalker Lilia | Grandwalker | 星魂 | Astral Soul |  | 1 | 1 | 0 | 0% | 136 | 35 |
-| BS47-CP07 Clash King Dan | Grandwalker | 爬獣 | Reptile Beast |  | 35 | 35 | 21 | 60% | 62 | 42 |
+| BS47-CP07 Clash King Dan | Grandwalker | 爬獣 | Reptile Beast |  | 35 | 35 | 22 | 63% | 62 | 43 |
 | BS47-CP07 Clash King Dan | Grandwalker | 地竜 | Terra Dragon |  | 49 | 49 | 7 | 14% | 153 | 62 |
 | BS47-CP07 Clash King Dan | Grandwalker | 翼竜 | Winged Dragon |  | 29 | 29 | 3 | 10% | 60 | 18 |
 | BS47-CP07 Clash King Dan | Grandwalker | 古竜 | Ancient Dragon |  | 56 | 56 | 2 | 4% | 124 | 16 |

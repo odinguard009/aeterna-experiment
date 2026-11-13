@@ -274,3 +274,12 @@ test('K-1213 BS61-035 Byaal: summons Stark from the Hand free; at LV2 a Burst se
     await BS.fireBurstSet(P, by); return { stark, other, after: O.spirits.length, partial: BS.CARDS['BS61-035'].partial }; })()`);
   assert.deepEqual(r, { stark: true, other: 1, after: 0, partial: false }, JSON.stringify(r));
 });
+
+test('K-1214 BS69-079 Gaia Draw: Main draws two and deploys a Primordial Nexus from the Hand free with Contractor Gaia', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${pre}
+    const g = BS.mkInst('BS69-CX01'); g.cores = 2; P.nexus = [g]; const tp = BS.mkInst('BS69-067'); P.hand = [tp]; P.reserve.n = 0; const m = BS.mkInst('BS69-079');
+    await BS.runActions({ p: P, opp: O, src: m, ctx: { selfInst: m } }, { actions: BS.CARDS['BS69-079'].magic.by.MAIN.actions });
+    return { nexus: P.nexus.includes(tp), hand: P.hand.length >= 2, partial: BS.CARDS['BS69-079'].partial }; })()`);
+  assert.deepEqual(r, { nexus: true, hand: true, partial: false }, JSON.stringify(r));
+});

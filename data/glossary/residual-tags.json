@@ -67835,13 +67835,6 @@
   "M_UNSTACKABLE",
   "S_UNAFFECTED"
  ],
- "BS69-079": [
-  "A_BP_PLUS",
-  "A_SUMMON_FREE",
-  "C_CONTROL",
-  "M_OPTIONAL",
-  "M_THEN"
- ],
  "BS69-080": [
   "A_CORE_TO_SELF",
   "C_ONCE",

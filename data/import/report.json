@@ -1,6 +1,6 @@
 {
  "stats": {
-  "cards": 6036,
+  "cards": 6035,
   "per_saga": {
    "1": 458,
    "2": 251,
@@ -16,16 +16,16 @@
    "12": 303,
    "13": 380,
    "14": 418,
-   "15": 319,
+   "15": 318,
    "16": 234,
    "17": 104
   },
   "tokens": 3,
   "missing_page": 3,
-  "skipped_curated": 2670,
+  "skipped_curated": 2671,
   "nexus_levels_added": 641,
   "nexus_levels_missing": 36,
-  "merged": 101,
+  "merged": 100,
   "image_problems": 383,
   "brave_unparsed": 165,
   "ut_lines_added": 106,
@@ -1806,6 +1806,7 @@
   "BS69-071",
   "BS69-072",
   "BS69-078",
+  "BS69-079",
   "BS69-CX01",
   "BS69-CX02",
   "BS69-X01",
@@ -3489,7 +3490,6 @@
   "SD56-RV009",
   "BS67-XV04",
   "BS69-077",
-  "BS69-079",
   "BS69-084",
   "BS69-089",
   "BS70-073",

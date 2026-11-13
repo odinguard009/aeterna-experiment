@@ -17,7 +17,7 @@ Rule (owner 2026-11-04): Nexus with 50 or fewer own-family cards (SD44+, pool fa
 | 11 | small | BS71-CX03 The SilverArmContractor Nuadha | complete | Scalostle | 27 | 27 | done |
 | 12 | small | BS70-CX02 The SilverWheelContractor Brigit | OPEN, first | Frostling | 27 | 1 | open |
 | 13 | small | BS70-CX03 The AstralNightContractor Uranus | OPEN, first | Cloudbuilt | 24 | 1 | open |
-| 14 | small | BS69-CX01 The AstralMaterContractor Gaia | complete | Reptile Beast | 41 | 21 | open |
+| 14 | small | BS69-CX01 The AstralMaterContractor Gaia | complete | Reptile Beast | 41 | 22 | open |
 | 15 | small | BS69-CX02 The SwiftContractor Hermes | OPEN, first | (pool or cost-only: Nexus card only) | 0 | 0 | open |
 | 16 | small | BS69-CX03 The RagingGaleContractor Huracan | OPEN, first | Roaring Azure | 40 | 1 | open |
 | 17 | small | BS68-CX03 The ToolcraftContractor Kinich-Ahau | complete | Puppet Beast | 28 | 1 | open |
@@ -64,7 +64,7 @@ Rule (owner 2026-11-04): Nexus with 50 or fewer own-family cards (SD44+, pool fa
 | 58 | large | BS48-SP02 The Moonlight Barone | OPEN, first | Armed Machine, Astral Soul, Astral Deity, Galaxian | 199 | 7 | open |
 | 59 | large | BS48-X08 Grandwalker of Creation Brahma | complete | Ancient Dragon | 91 | 2 | open |
 | 60 | large | BS48-XX02 Grandwalker Lilia | OPEN, first | Astral Deity, Galaxian, Astral Soul | 83 | 1 | open |
-| 61 | large | BS47-CP07 Clash King Dan | OPEN, first | Reptile Beast, Terra Dragon, Winged Dragon, Ancient Dragon, Astral Dragon | 333 | 42 | open |
+| 61 | large | BS47-CP07 Clash King Dan | OPEN, first | Reptile Beast, Terra Dragon, Winged Dragon, Ancient Dragon, Astral Dragon | 333 | 43 | open |
 | 62 | large | BS47-X07 Grandwalker Horus | OPEN, first | Winged Beast | 87 | 13 | open |
 | 63 | large | BS47-X08 Grandwalker Thoth | OPEN, first | Armed Machine | 123 | 6 | open |
 | 64 | large | BS47-X09 Grandwalker Poseidon | OPEN, first | Fusion Beast | 74 | 1 | open |
