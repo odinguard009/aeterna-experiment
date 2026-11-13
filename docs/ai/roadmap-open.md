@@ -2,6 +2,24 @@
 
 Read the lines for the colour or mechanic you touch before starting. Newest first. When an item is finished, delete it here.
 
+## PF: Pro-player feedback fixes (Ayumu report 2026-11-12, owner order 2026-11-13; goes before Lane K, which is paused)
+Order: rules bugs first (they change game results), then the deck builder, then UI, then CPU. Each item: scenario or unit test first, own commit, push. Releases: PF1 = v0.235.0, PF2 = v0.236.0, PF3 = v0.237.0, PF4 = v0.238.0. Before PF1, fix the red `main` CI (commit 1c1bb4fd) and the failing Lane K nightly.
+- **PF1 rules (v0.235.0)**
+  1. Core Charge and every "+N core to this/target" take cores from the **Void**, not the Reserve (item 7). Today `addCore` (06-rules.js) takes from the Reserve; switch the effect actions (CORE_TO_SELF, CORE_TO_NEXUS, CORE_OR_COUNTER, Core Charge heads) to `takeFromVoid`, keep `addCore` for real payments. Check with the official manual chunk (`tools/rules_kb.py --query "core charge"`). Same fix waits on wip/lane-k (Contractors).
+  2. A Nexus whose "when your Spirit is summoned / deployed" effect fired for its own deploy (Gaia asked "+1 core to Gaia" with an empty field, item 5): the Nexus is not its own trigger; check the ALLY_SUMMONED collection in 02d-effects-resolve.js and the card's match.
+  3. A Magic may always be used when its cost can be paid, even if the effect has no legal target (item 8, Blood Sip vs 1-core Spirits). Relax the effect-usable gate in 06-rules.js for the player; the CPU keeps skipping useless Magic.
+  4. The CPU used "deploy" on Punish Gate (a Magic, item 9): find the CPU path that put it on the field or logged "deploy"; only a Nexus deploys. Guard by `type === 'Nexus'` and fix the log word.
+- **PF2 deck builder (v0.236.0)**
+  1. Copy limit exceptions (item 1): 16 cards say "any number of copies" (e.g. BS68-024 Gaudy Trooper G, CB12-017, CB23-018) or "up to N copies" (5, 20, 29). Add a data field (`maxCopies`: number or `"any"`) read by `maxCopies()` in 00-config.js; ban and limit still win.
+  2. Ban list check (item 2): compare BANNED / LIMITED1 / BAN_UPCOMING in 00-config.js with the official limited list (battlespirits.com rule/limited page) card by card; note the date checked in BAN_LIST_INFO.
+  3. Colour filter "Exactly these colours" (item 4): today the colour dropdown has "Match all selected" (card has all, may have more); add a third mode where the card's colours equal the selected set (e.g. Red + Purple only). Library and deck builder share `dbFilterOK`.
+- **PF3 UI (v0.237.0; backup branch, screenshots, revert note)**
+  1. Alternative art still does not show (owner 2026-11-13): 5,493 cards / 9,025 variants in data/index/art-variants.json; the v0.229 fix builds static CDN URLs from an md5 hash dir. Test a sample of URLs in a real browser (Playwright, PC and phone), find which fail (file name case, special characters, hotlink block, files missing on the wiki), fix the URL builder or drop dead variants with `tools/fetch_art_variants.py`; then check the Settings option shows them.
+  2. Learn: split the "Life and Burst" chapter (13r-learn.js) into two chapters, "Life" and "Burst", each with its own animation (13t-learn-anim.js), because they are different mechanics.
+- **PF4 CPU (v0.238.0)**: CPU vs CPU silly plays (item 10). Collect examples from the 30-game sim logs on Actions, list the top mistakes, fix by rule in the CPU files with a test per mistake. The CPU clone + lookahead item stays open.
+- Item 3 (search inside categories) is praise, no change. Item 6 (Eternal rules): wait for the reports, add them here.
+- Reply to Ayumu after PF2 with what was fixed (owner sends it).
+
 ## L: Lane order (owner, 2026-10-21: phase F, then S1 Standard Magic, then the whole U/I queue, then cards with Standard first; replaces the 2 K : 1 U/I cycle of 2026-10-20 and the older item orders where they differ)
 - **Owner, 2026-10-21 (chat):** "Seluruh lane L kita tunda dulu. Prioritaskan bahasa Inggris" (L1 languages deferred, UI stays English); "kita rubah rasio ... dengan prioritas menyelesaikan format standard terlebih dahulu agar game playable"; then agreed to the middle path (F, S1, all U/I, then K) and left the details to Claude.
 - **Owner, 2026-10-21 (chat, later):** once the non-card lanes are done, all resources go to completing every Standard card (block A). Eternal card work waits until then and reopens in steps: Saga 17 first, then Saga 16 (no Saga 15 or older until both are complete). Eternal is not blocked in the game: the default format becomes Standard and Eternal stays selectable with a "Preview" label (U/I queue item "format default").
