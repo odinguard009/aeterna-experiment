@@ -4,6 +4,15 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.235.5
+- Lane: PF7, owner requests of 2026-11-13 (phone and Play page). No card change: complete 3,213, playable 15,548 / 15,550.
+- **Play page:** the Opponent row is now vs CPU, vs Bot, CPU vs CPU; Gauntlet and Best of 3 (Tag Battle) moved to their own "Mode / extra rules" row, shown for vs CPU (test U67-1).
+- **Watch CPU vs CPU, Standard:** the Burst / Mirage and Soul State areas start hidden with the same Show / Hide toggle as a match vs CPU. Before, Watch had no format record, so the areas always showed and the toggle was missing (test PF7-4).
+- **Phone focus:** the field scrolls to the card that acts on a CPU side: a card played, a card whose effect resolves, an attacker; in Watch both sides (test FA-01 for effects; the attack path was not tested on its own).
+- **Phone field gaps:** an empty slot no longer stays between cards; when a card leaves, the row closes up, and a new card goes to the end without moving the others (test FS-03). This replaces the kept holes of v0.235.1.
+- Card shifts (request 1): one Watch match on phone (to turn 8) showed no card changing place except closing up after a card to its left left. If cards still jump on a real phone, a screen recording is needed to find it.
+- Not verified: only the build/lint/smoke/changed tests ran (no full quick set, no CI: GitHub billing block); no screenshot of the closed-up phone row.
+
 ## v0.235.4
 - Lane: PF fix plan, leftovers (owner order 2026-11-13; Lane K stays paused). No card change: complete 3,213, playable 15,548 / 15,550.
 - **Sealed Life choice also on the BP-win rider:** "when this Spirit wins a BP battle, the opponent's Life goes to the Reserve" now asks which Life core leaves, like every other Life loss that can wait (test SLC-5). Correction to v0.235.3: the Win Rider did not ask there.

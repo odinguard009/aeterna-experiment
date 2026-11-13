@@ -1,7 +1,7 @@
 {
   "name": "aeterna",
   "private": true,
-  "version": "0.235.4",
+  "version": "0.235.5",
   "type": "module",
   "workspaces": [
     "packages/*",
