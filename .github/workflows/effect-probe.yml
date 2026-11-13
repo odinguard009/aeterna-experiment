@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: 22
       - run: node tools/build.mjs
-      - run: node tools/effect_probe.mjs --sweeps 1 --rounds 6 --fail --out probe.json
+      - run: node tools/effect_probe.mjs --sweeps 1 --fail --out probe.json && node tools/effect_probe.mjs --sweeps 1 --format standard --fail --out probe-standard.json
       - run: node tools/referee_fuzz.mjs --matches 60 --format eternal --out fuzz-eternal.json && node tools/referee_fuzz.mjs --matches 60 --format standard --out fuzz-standard.json
       - run: node --test tests/unit/pf6_screens.test.mjs
       - uses: actions/upload-artifact@v4
@@ -27,7 +27,7 @@ jobs:
         with:
           name: effect-probe
           path: |
-            probe.json
+            probe*.json
             fuzz-*.json
       - if: failure() && github.event_name == 'schedule'
         env:

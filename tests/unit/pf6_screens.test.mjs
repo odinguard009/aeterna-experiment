@@ -57,3 +57,29 @@ test('PF6-06 a Nexus token on the Field is not a deck card for the card-count in
   })()`);
   assert.deepEqual(r, ['Nexus', 'ok', 'ok']);
 });
+
+// PF6.3 player options (the class behind Ayumu 8, Blood Sip vs 1-core Spirits): a human may use every Main-step Magic whose cost
+// is payable on an empty opposing Field, even when the effect would do nothing; only printed gates (an "if" condition, a cost
+// action, Can't Use in Main, Soul Magic, use from the Trash) may refuse it. The CPU keeps skipping Magic with no target.
+const optionsScreen = cpu => `(() => { BS.testSetup(); const P = BS.G.p.player; P.cpu = ${cpu}; P.reserve.n += 30; P.made += 30;
+  const refused = []; let checked = 0;
+  for (const id of Object.keys(BS.CARDS)) { const c = BS.CARDS[id]; if (c.type !== 'Magic' || c.partial || c.token) continue;
+    const m = c.magic || {}; if (m.noMain || (m.timing && !m.timing.includes('MAIN')) || m.soul || m.trashUse) continue;
+    const fm = m.by ? m.by.MAIN : m; if (!fm || fm.if || (fm.actions && fm.actions.some(a => a.cost))) continue;
+    const inst = BS.mkInst(id); P.hand.push(inst); checked++;
+    let ok; try { ok = BS.magicUsable(P, inst, 'main'); } catch (e) { ok = 'throws ' + e.message; }
+    P.hand.pop(); if (ok !== true) refused.push(id + ': ' + ok); }
+  P.cpu = false; P.reserve.n -= 30; P.made -= 30; return [checked, refused]; })()`;
+
+test('PF6-07 a human player is offered every Main Magic whose cost is payable, even with nothing to target', async () => {
+  const { page } = await sharedBoard();
+  const [checked, refused] = await page.evaluate(optionsScreen(false));
+  assert.ok(checked >= 100, `only ${checked} Magic cards checked`);
+  assert.deepEqual(refused, []);
+});
+
+test('PF6-08 the same board makes the CPU skip some Magic with no target (negative case: the screen can see a refusal)', async () => {
+  const { page } = await sharedBoard();
+  const [, refused] = await page.evaluate(optionsScreen(true));
+  assert.ok(refused.length > 0);
+});
