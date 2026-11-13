@@ -27,5 +27,5 @@ test('K-452 BS64-078 (When Deployed): counter +1 and a Void core to the Nexus', 
     await BS.fireFx(P, 'SUMMONED', t);
     return [P.count - n0, t.cores - c0, v0 - P.void];
   }, SPEC('divine-trees-kongou'));
-  assert.deepEqual(r, [1, 1, 1], JSON.stringify(r));      // counter +1 and Nexus core +1 (the counter's Void core is counted by takeFromVoid)
+  assert.deepEqual(r, [1, 1, 2], JSON.stringify(r));      // counter +1 and Nexus core +1, both from the Void (PF1 2026-11-13)
 });

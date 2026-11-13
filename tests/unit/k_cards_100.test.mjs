@@ -257,7 +257,8 @@ test('K-1091 BS74-X06 Burst: the opposing Life reduced (LIFE_ANY) sends a Grandw
     const n = BS.mkInst('BS74-CX03'); n.cores = 3; P.nexus = [n]; P.spirits = []; O.spirits = []; const x = BS.mkInst('BS74-X06'); P.burst = x; P.reserve.n = 3;
     const lifeOnly = BS.CARDS['BS74-X06'].burst.when; await BS.maybeBurst(O, 'LIFE_DECREASE', {});
     return { h: G.history.slice(-6), lifeOnly, onField: P.spirits.includes(x), burstLeft: !!P.burst, nexusCores: n.cores, reserve: P.reserve.n, partial: BS.CARDS['BS74-X06'].partial }; })()`);
-  assert.equal(r.partial, false, JSON.stringify(r)); assert.equal(r.onField, true, JSON.stringify(r)); assert.equal(r.nexusCores, 3, JSON.stringify(r)); assert.equal(r.reserve, 2, JSON.stringify(r)); assert.ok(r.h.some(l => /goes to .* Reserve/.test(l))); assert.equal(r.burstLeft, false);
+  assert.equal(r.partial, false, JSON.stringify(r)); assert.equal(r.onField, true, JSON.stringify(r)); assert.equal(r.nexusCores, 3, JSON.stringify(r)); assert.equal(r.reserve, 3, JSON.stringify(r)); // PF1 2026-11-13: "+N core" / Core Charge cores come from the Void, the Reserve is untouched
+  assert.ok(r.h.some(l => /goes to .* Reserve/.test(l))); assert.equal(r.burstLeft, false);
 });
 
 test('K-1092 BS74-X06 Soul Burst: five cards in Soul State let it activate its Burst from Soul State, once per turn', async () => {

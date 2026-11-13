@@ -57,7 +57,7 @@ test('K-1157 BS74-012 Notosaurus: Flash summon needs five counters and a Soul Co
     P.count = 4; const a = highSpeedOK(P, n); P.count = 5; const b = highSpeedOK(P, n);
     await highSpeedSummon(P, n);
     return { a, b, onField: P.spirits.some(s => s.id === 'BS74-012'), soul: nx.soul, viaHS: P.spirits[0] && P.spirits[0].viaHS, res: P.reserve.n }; })()`);
-  assert.deepEqual(r, { a: false, b: true, onField: true, soul: true, viaHS: true, res: 1 }); // the Nexus' Neo-Core Charge moves one more core onto the new Lava Fish
+  assert.deepEqual(r, { a: false, b: true, onField: true, soul: true, viaHS: true, res: 2 }); // PF1 2026-11-13: the Nexus' Neo-Core Charge core comes from the Void, so the Reserve keeps one more
 });
 
 test('K-1158 BS74-012 Notosaurus: When Summoned destroys up to three Spirits; the BP limit is 7000 + 1000 per counter', async () => {

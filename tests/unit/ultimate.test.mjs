@@ -55,7 +55,7 @@ const brahm = (count = 7, nc = 0) => `const n = nx('${BRAHMA}', P, ${nc}); P.cou
 test('U12 Ultra Manifest: the Soul Core goes onto Brahman, the Nexus gets +1 core, no summon cost is paid', async () => {
   const r = await ev(brahm() + ` const res = P.reserve.n; const T = BS.manifestTargets(P, b, 'flash'); await BS.doManifest(P, b, T[0], 'flash');
     return [T.length, P.spirits.includes(b), b.soul, b.cores, n.cores, P.reserve.n, P.reserve.soul, P.trashCores.soul];`);
-  assert.deepEqual(r, [1, true, true, 0, 2, 9, false, false]);   // Nexus: +1 (Ultra Manifest) +1 (Brahma Neo-Core Charge from the Reserve on the Cost 3+ summon)
+  assert.deepEqual(r, [1, true, true, 0, 2, 10, false, false]);   // Nexus: +1 (Ultra Manifest) +1 (Brahma Neo-Core Charge from the Void on the Cost 3+ summon; PF1 2026-11-13)
 });
 test('U13 Ultra Manifest needs 7 counters and your turn', async () => {
   assert.deepEqual(await ev(brahm(6) + ` const a = BS.manifestTargets(P, b, 'flash').length; P.count = 7; G.active = O.key; const c = BS.manifestTargets(P, b, 'flash').length; G.active = P.key; return [a, c, BS.manifestTargets(P, b, 'flash').length];`), [0, 0, 1]);
