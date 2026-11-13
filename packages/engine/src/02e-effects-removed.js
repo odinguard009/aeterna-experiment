@@ -25,7 +25,7 @@ async function pickOppSpirits(c, L, n, text) {                       // up to n 
 Object.assign(FX_ACTIONS, {
   EXHAUST_OPP: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 3 && (a.bpLe == null || (Number.isInteger(a.bpLe) && a.bpLe >= 0)) && (a.costLe == null || (Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 30)) && (a.noSoul == null || a.noSoul === true) && (a.nonBrave == null || a.nonBrave === true) && (a.nexus == null || a.nexus === true) && (a.lv == null || [1, 2, 3].includes(a.lv)),      // v256 lv: "a LV1 Spirit"
     txt: a => `exhaust ${a.n === 1 ? 'an' : 'up to ' + a.n} opposing Spirit${a.n === 1 ? '' : 's'}${a.nexus ? '/Nexus' + (a.n === 1 ? '' : 'es') : ''}${a.costLe != null ? ' with cost ' + a.costLe + ' or less' : ''}${a.bpLe != null ? ' with ' + a.bpLe + ' BP or less' : ''}`,
-    cands: (c, a) => (a.nexus ? c.opp.spirits.concat(c.opp.nexus) : c.opp.spirits).filter(t => !t.exhausted && (!fxImmune(c.opp, t) || exhUnprev(c)) && (a.costLe == null || CARDS[t.id].cost <= a.costLe) && (a.bpLe == null || (CARDS[t.id].type !== 'Nexus' && bpOf(t) <= a.bpLe)) && !(a.noSoul && t.soul) && !(a.nonBrave && t.brave) && (a.lv == null || (CARDS[t.id].type === 'Spirit' && lvNo(t) === a.lv))),      // v256 lv; v0.197 noSoul: "without (Soul Core) on it"
+    cands: (c, a) => (a.nexus ? c.opp.spirits.concat(c.opp.nexus) : c.opp.spirits).filter(t => !t.exhausted && (!fxImmune(c.opp, t) || exhUnprev(c)) && (a.costLe == null || ccost(CARDS[t.id], t) <= a.costLe) && (a.bpLe == null || (CARDS[t.id].type !== 'Nexus' && bpOf(t) <= a.bpLe)) && !(a.noSoul && t.soul) && !(a.nonBrave && t.brave) && (a.lv == null || (CARDS[t.id].type === 'Spirit' && lvNo(t) === a.lv))),      // v256 lv; v0.197 noSoul: "without (Soul Core) on it"
     can: (c, a) => FX_ACTIONS.EXHAUST_OPP.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.EXHAUST_OPP.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
@@ -50,7 +50,7 @@ Object.assign(FX_ACTIONS, {
     } },
   HEAVY_EXHAUST_OPP: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 3 && (a.exhaustedOnly == null || a.exhaustedOnly === true) && (a.costLe == null || (Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 20)) && (a.per == null || perOk(a.per)) && (a.perRemoved == null || (Number.isInteger(a.perRemoved) && a.perRemoved >= 2 && a.perRemoved <= 5 && a.per == null)) && (a.nexus == null || a.nexus === true),      // v588 nexus: "an opposing Spirit/Nexus"; v476 perRemoved: "for each N cards banished, heavy exhaust an opposing Spirit" (after REMOVE_OPP_TRASH, use {if:{prev:true}}); v189 per: "target an opposing Spirit for each <X> you control"
     txt: a => a.per ? 'heavy exhaust an opposing Spirit for each matching card you control' : `heavy exhaust ${a.n === 1 ? 'an' : 'up to ' + a.n} ${a.exhaustedOnly ? 'exhausted ' : ''}opposing Spirit${a.nexus ? '/Nexus' : ''}${a.n === 1 ? '' : 's'}`,
-    cands: (c, a) => c.opp.spirits.concat(a && a.nexus ? c.opp.nexus : []).filter(t => !t.heavy && (!fxImmune(c.opp, t) || exhUnprev(c)) && (!a || !a.exhaustedOnly || t.exhausted) && (!a || a.costLe == null || CARDS[t.id].cost <= a.costLe)),      // v0.195 exhaustedOnly: "target an opposing exhausted Spirit"
+    cands: (c, a) => c.opp.spirits.concat(a && a.nexus ? c.opp.nexus : []).filter(t => !t.heavy && (!fxImmune(c.opp, t) || exhUnprev(c)) && (!a || !a.exhaustedOnly || t.exhausted) && (!a || a.costLe == null || ccost(CARDS[t.id], t) <= a.costLe)),      // v0.195 exhaustedOnly: "target an opposing exhausted Spirit"
     can: (c, a) => (a.per == null || perCount(c.p, a.per) > 0) && FX_ACTIONS.HEAVY_EXHAUST_OPP.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.HEAVY_EXHAUST_OPP.cands(c, a), nR = a.perRemoved ? Math.min(3, Math.floor((c.ctx.removedN || 0) / a.perRemoved)) : null; if (!L.length || nR === 0) { c.ctx.did = false; return; }
@@ -63,7 +63,7 @@ Object.assign(FX_ACTIONS, {
   /* v198 EXHAUST_EITHER "Target an opposing Spirit. If it is refreshed, exhaust it; if it's exhausted, heavy exhaust it" */
   EXHAUST_EITHER: { chk: a => (a.match == null || hasMatch(a.match)) && (a.costLe == null || (Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 20)),
     txt: a => 'target an opposing Spirit; exhaust it if it is refreshed, heavy exhaust it if it is exhausted',
-    cands: (c, a) => c.opp.spirits.filter(t => !fxImmune(c.opp, t) && (!a || a.costLe == null || CARDS[t.id].cost <= a.costLe) && (!a || !a.match || fxMatch(CARDS[t.id], a.match, t))),
+    cands: (c, a) => c.opp.spirits.filter(t => !fxImmune(c.opp, t) && (!a || a.costLe == null || ccost(CARDS[t.id], t) <= a.costLe) && (!a || !a.match || fxMatch(CARDS[t.id], a.match, t))),
     can: (c, a) => FX_ACTIONS.EXHAUST_EITHER.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.EXHAUST_EITHER.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
@@ -126,7 +126,7 @@ Object.assign(FX_ACTIONS, {
   /* "send an opposing Spirit/Ultimate to the Removed Zone" (cores go to its Reserve; Tokens return to the supply instead) */
   SEND_REMOVED: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 10 && (a.costLe == null || Number.isInteger(a.costLe)) && (a.exhaustedOnly == null || a.exhaustedOnly === true) && (a.match == null || hasMatch(a.match)) && (a.armor == null || a.armor === true),
     txt: a => `send ${a.n === 1 ? 'an' : a.n} opposing ${a.exhaustedOnly ? 'exhausted ' : ''}Spirit${a.n === 1 ? '' : 's'}${a.costLe != null ? ' with cost ' + a.costLe + ' or less' : ''} to the Removed Zone`,
-    cands: (c, a) => c.opp.spirits.filter(t => !fxImmune(c.opp, t, a.armor ? c : undefined) && (!a.match || fxMatch(CARDS[t.id], a.match, t)) && (a.costLe == null || CARDS[t.id].cost <= a.costLe) && (!a.exhaustedOnly || t.exhausted)),
+    cands: (c, a) => c.opp.spirits.filter(t => !fxImmune(c.opp, t, a.armor ? c : undefined) && (!a.match || fxMatch(CARDS[t.id], a.match, t)) && (a.costLe == null || ccost(CARDS[t.id], t) <= a.costLe) && (!a.exhaustedOnly || t.exhausted)),
     can: (c, a) => FX_ACTIONS.SEND_REMOVED.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.SEND_REMOVED.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
@@ -194,7 +194,7 @@ const turnAllSide = p => { for (const s of p.spirits) turnAllStamp(s); };
 FX_ACTIONS.CANT_BLOCK_OPP_ALL = {
   chk: a => Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 30 && Object.keys(a).every(k => ['do', 'if', 'costLe'].includes(k)),
   txt: a => `during this turn, every opposing Spirit with cost ${a.costLe} or less can't block`,
-  cands: (c, a) => c.opp.spirits.filter(s => CARDS[s.id].cost <= a.costLe && !fxImmune(c.opp, s, c)),
+  cands: (c, a) => c.opp.spirits.filter(s => ccost(CARDS[s.id], s) <= a.costLe && !fxImmune(c.opp, s, c)),
   can: (c, a) => FX_ACTIONS.CANT_BLOCK_OPP_ALL.cands(c, a).length > 0,
   run: async (c, a) => { const L = FX_ACTIONS.CANT_BLOCK_OPP_ALL.cands(c, a); c.ctx.did = L.length > 0; for (const t of L) t.noBlockT = G.turnNo; turnAll(c, c.opp.key, { sets: { noBlockT: 'turn' } }, { costLe: a.costLe }, true);
     if (L.length) log(`${CARDS[c.src.id].name}: ${L.length} opposing Spirit${L.length === 1 ? '' : 's'} can't block during this turn.`); } };

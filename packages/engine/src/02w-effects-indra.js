@@ -16,7 +16,7 @@ function fxLocked(f) {      // v422 OPP_CAB_FX_LOCK (Nazuma): effects of opposin
   if (foe.fxLockTurn === G.turnNo) return true;
   if (!f.noAB) return false;
   fxLockBusy = true;
-  try { return fieldList(foe).some(src => (CARDS[src.id].effects || []).some(e => e.trigger === 'STATIC' && e.flag === 'OPP_CAB_FX_LOCK' && (!e.lv || e.lv.includes(lvNo(src))) && CARDS[f.id].cost <= foe.count && fxIf(foe, own, e.if, { selfInst: src }))); }
+  try { return fieldList(foe).some(src => (CARDS[src.id].effects || []).some(e => e.trigger === 'STATIC' && e.flag === 'OPP_CAB_FX_LOCK' && (!e.lv || e.lv.includes(lvNo(src))) && ccost(CARDS[f.id], f) <= foe.count && fxIf(foe, own, e.if, { selfInst: src }))); }
   finally { fxLockBusy = false; }
 }
 

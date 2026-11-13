@@ -4,7 +4,7 @@ const FX_ACTIONS = {
     txt: a => `return ${a.n || 'an'} opposing ${a.lv ? 'LV' + a.lv.join('/') + ' ' : ''}${a.ultLv ? '(Ultimates: LV' + a.ultLv.join('/') + ') ' : ''}${a.kind === 'any' ? 'Spirit/Nexus' : 'Spirit'}${a.costLeSubject ? ' with cost equal or inferior to the attacking card' : ''}${a.costLe != null ? ' with cost ' + a.costLe + ' or less' : ''}${a.bpLe != null ? ' with ' + a.bpLe + ' BP or less' : ''}${a.bpLeSelf ? ' with BP equal or inferior to this Spirit\'s' : ''} to the ${a.to === 'hand' ? 'Hand' : 'bottom of the Deck'}${a.all ? ' (every matching Spirit)' : ''}`,
     cands: (c, a) => {
       const sub = c.ctx.subject || c.ctx.attacker, lim = a.costLeSubject ? (sub ? CARDS[sub.id].cost : -1) : null;
-      return (a.kind === 'any' ? c.opp.spirits.concat(c.opp.nexus) : a.kind === 'nexus' ? c.opp.nexus : c.opp.spirits).filter(t => (lim == null || CARDS[t.id].cost <= lim) && (a.costLe == null || CARDS[t.id].cost <= a.costLe) && (a.bpLe == null || (a.kind === 'any' && c.opp.nexus.includes(t)) || bpOf(t) <= a.bpLe + (a.bpPer ? a.bpPer.n * c.p.spirits.filter(x => cardHasKeyword(CARDS[x.id], a.bpPer.keyword)).length : 0)) && (a.bpLeSelf == null || bpOf(t) <= bpOf(c.src)) && (a.symbolsGe == null || (CARDS[t.id].symbols || 0) >= a.symbolsGe) && (a.ultLv && CARDS[t.id].type === 'Ultimate' ? a.ultLv.includes(lvNo(t)) : (!a.lv || a.lv.includes(lvNo(t)))) && (!a.notColor || !(CARDS[t.id].colors || [CARDS[t.id].symbol]).includes(a.notColor)) && (!a.exhaustedOnly || t.exhausted) && (!a.blockedOnly || t === c.ctx.attacker) && (!a.match || fxMatch(CARDS[t.id], a.match, t)) && !flagActive(c.opp, 'NO_RETURN', t) && (a.ignoreImmune === true || !fxImmune(c.opp, t)));
+      return (a.kind === 'any' ? c.opp.spirits.concat(c.opp.nexus) : a.kind === 'nexus' ? c.opp.nexus : c.opp.spirits).filter(t => (lim == null || ccost(CARDS[t.id], t) <= lim) && (a.costLe == null || ccost(CARDS[t.id], t) <= a.costLe) && (a.bpLe == null || (a.kind === 'any' && c.opp.nexus.includes(t)) || bpOf(t) <= a.bpLe + (a.bpPer ? a.bpPer.n * c.p.spirits.filter(x => cardHasKeyword(CARDS[x.id], a.bpPer.keyword)).length : 0)) && (a.bpLeSelf == null || bpOf(t) <= bpOf(c.src)) && (a.symbolsGe == null || (CARDS[t.id].symbols || 0) >= a.symbolsGe) && (a.ultLv && CARDS[t.id].type === 'Ultimate' ? a.ultLv.includes(lvNo(t)) : (!a.lv || a.lv.includes(lvNo(t)))) && (!a.notColor || !(CARDS[t.id].colors || [CARDS[t.id].symbol]).includes(a.notColor)) && (!a.exhaustedOnly || t.exhausted) && (!a.blockedOnly || t === c.ctx.attacker) && (!a.match || fxMatch(CARDS[t.id], a.match, t)) && !flagActive(c.opp, 'NO_RETURN', t) && (a.ignoreImmune === true || !fxImmune(c.opp, t)));
     },
     can: (c, a) => FX_ACTIONS.BOUNCE_OPP.cands(c, a).length >= (a.upTo ? 1 : a.n || 1),      // v0.196 upTo: "up to N" targets
     run: async (c, a) => {
@@ -37,14 +37,14 @@ const FX_ACTIONS = {
       if (a.match && !a.nexus) return c.opp.spirits.filter(s => !fxImmune(c.opp, s) && fxMatch(CARDS[s.id], a.match, s));
       if (a.bpRank) { const all = c.opp.spirits; if (!all.length) return []; const bs = all.map(bpOf), m = a.bpRank === 'lowest' ? Math.min(...bs) : Math.max(...bs); return all.filter(s => bpOf(s) === m && !fxImmune(c.opp, s)); }      // v388 "the opposing Spirit/Ultimate with the lowest BP"
       if (a.ultimate) return c.opp.spirits.filter(s => !fxImmune(c.opp, s) && CARDS[s.id].type === 'Ultimate');      // v237 "destroy an opposing Ultimate"
-      if (a.nexus) return c.opp.nexus.filter(n => (c.ctx.noPrevent || !fxImmune(c.opp, n)) && (a.costLe == null || CARDS[n.id].cost <= a.costLe) && (!a.match || fxMatch(CARDS[n.id], a.match, n)) && !(a.noTR && CARDS[n.id].trueRelease && lvNo(n) >= 2));      // v0.196 noTR: "a Nexus that isn't during True Release"
-      if (a.costIs != null) return c.opp.spirits.filter(s => !fxImmune(c.opp, s) && CARDS[s.id].cost === a.costIs);      // v174 costIs: "Cost N Spirit" exactly
+      if (a.nexus) return c.opp.nexus.filter(n => (c.ctx.noPrevent || !fxImmune(c.opp, n)) && (a.costLe == null || ccost(CARDS[n.id], n) <= a.costLe) && (!a.match || fxMatch(CARDS[n.id], a.match, n)) && !(a.noTR && CARDS[n.id].trueRelease && lvNo(n) >= 2));      // v0.196 noTR: "a Nexus that isn't during True Release"
+      if (a.costIs != null) return c.opp.spirits.filter(s => !fxImmune(c.opp, s) && ccost(CARDS[s.id], s) === a.costIs);      // v174 costIs: "Cost N Spirit" exactly
       if (a.costRank || a.costLe != null || a.costLeSelf || a.costLeDiscarded) {                    // v0.37 cost based destruction ("Cost Destruction effect")
         const all = c.opp.spirits.filter(s => a.ignoreImmune === true || !fxImmune(c.opp, s));      // v589 ignoreImmune: "this effect can't be prevented by opposing effects"
         if (a.costRank) { if (!all.length) return []; const cs = all.map(s => CARDS[s.id].cost), m = a.costRank === 'lowest' ? Math.min(...cs) : Math.max(...cs); return all.filter(s => CARDS[s.id].cost === m); }
         const base = a.costLe != null ? a.costLe : a.costLeSelf ? CARDS[c.src.id].cost : (c.ctx.discardedCost == null ? -1 : c.ctx.discardedCost);
         if (base < 0) return [];
-        const lim = base + (a.costBoost && c.p.count >= a.costBoost.counterGe ? a.costBoost.n : 0) + costDestroyBonus(c.p, c.src) + (a.costPerOwn ? (a.costPerOwn === true ? c.p.spirits.length + c.p.nexus.length : c.p.spirits.filter(x => fxMatch(CARDS[x.id], a.costPerOwn)).length) : 0) + (a.ownNexusBump && c.p.nexus.length ? Math.max(...c.p.nexus.map(n => CARDS[n.id].cost)) : 0);      // v208 ownNexusBump: a destroyed own Nexus raises the limit by its cost      // v0.195 costPerOwn: "for each Spirit/Nexus you control, the target cost gets +1"
+        const lim = base + (a.costBoost && c.p.count >= a.costBoost.counterGe ? a.costBoost.n : 0) + costDestroyBonus(c.p, c.src) + (a.costPerOwn ? (a.costPerOwn === true ? c.p.spirits.length + c.p.nexus.length : c.p.spirits.filter(x => fxMatch(CARDS[x.id], a.costPerOwn)).length) : 0) + (a.ownNexusBump && c.p.nexus.length ? Math.max(...c.p.nexus.map(n => ccost(CARDS[n.id], n))) : 0);      // v208 ownNexusBump: a destroyed own Nexus raises the limit by its cost      // v0.195 costPerOwn: "for each Spirit/Nexus you control, the target cost gets +1"
         return all.filter(s => CARDS[s.id].cost <= lim);
       }
       if (a.coresLe != null) return c.opp.spirits.filter(s => (a.ignoreImmune === true || !fxImmune(c.opp, s)) && totalCores(s) <= a.coresLe);      // v0.39 (Purple): "with N cores or less on it"
@@ -58,8 +58,8 @@ const FX_ACTIONS = {
     can: (c, a) => FX_ACTIONS.DESTROY.cands(c, a).length > 0,
     run: async (c, a) => {
       if (a.ownNexusBump && c.p.nexus.length) {      // v208 "you can target one of your Nexuses. Destroy it. For each cost of the Nexus destroyed, the target cost increases by +1"
-        const base = a.costLe, miss = c.opp.spirits.filter(s => CARDS[s.id].cost > base);
-        const pick = c.p.nexus.slice().sort((x, y) => CARDS[x.id].cost - CARDS[y.id].cost).find(n => miss.some(m => CARDS[m.id].cost <= base + CARDS[n.id].cost));
+        const base = a.costLe, miss = c.opp.spirits.filter(s => ccost(CARDS[s.id], s) > base);
+        const pick = c.p.nexus.slice().sort((x, y) => ccost(CARDS[x.id], x) - ccost(CARDS[y.id], y)).find(n => miss.some(m => ccost(CARDS[m.id], m) <= base + ccost(CARDS[n.id], n)));
         if (pick) { const bump = CARDS[pick.id].cost; log(`${_pn(c)}: ${poss(c.p)} ${CARDS[pick.id].name} is destroyed; the target cost goes up by ${bump}.`); removeNexus(c.p, pick, 'destroyed'); return FX_ACTIONS.DESTROY.run(c, Object.assign({}, a, { costLe: base + bump, ownNexusBump: false })); }
       }
       if (a.all) {      // v0.75 "Destroy every / all opposing <bound> Spirits": every candidate at once
@@ -82,7 +82,7 @@ const FX_ACTIONS = {
       const t = await fxPickTarget(c, FX_ACTIONS.DESTROY.cands(c, a), c.burst ? `💥 <b>Choose a target</b><br>Tap the opposing ${a.nexus ? 'Nexus' : 'Spirit'} to destroy (glowing).` : `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the opposing ${a.nexus ? 'Nexus' : 'Spirit'} to destroy (glowing).`);
       if (!t) { c.ctx.did = false; return; }
       if (a.noFx) t.noFx = true;
-      if (!a.nexus) c.ctx.destroyedCost = CARDS[t.id].cost;
+      if (!a.nexus) c.ctx.destroyedCost = ccost(CARDS[t.id], t);
       if (a.nexus) removeNexus(c.opp, t, 'destroyed'); else { removeSpirit(c.opp, t, 'destroyed', true); checkDepletion(c.opp); }
       if (a.thenDraw) { const k = draw(c.p, a.thenDraw); log(`${who(c.p)} ${c.p.cpu ? 'draws' : 'draw'} ${k} card${k === 1 ? '' : 's'}.`); handUp(c.p, k); }
     } },

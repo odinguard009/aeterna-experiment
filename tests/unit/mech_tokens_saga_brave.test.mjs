@@ -212,3 +212,14 @@ test('K35 a destroyed braved Nexus takes its Brave to the Trash; separating give
     BS.combineBrave(P, y, br); BS.removeNexus(P, br, 'destroyed'); return [ok, sep, P.trash.map(x => x.id).sort()];`);
   assert.deepEqual(r, [true, [true, 1, null], ['BS76-060', 'SD69-CX01']]);
 });
+
+// 2026-11-13 (PF, Brave cost): a combined Spirit's cost is its own plus the Brave's (manual p. 34-36, docs/manual-notes.md
+// "Brave" and data/glossary/mechanics.json Brave rule: BP+, cost and symbol are added); a Saga Brave on a Nexus adds its cost
+// to the Nexus (p. 38-39). Read wherever a cost condition matches a Field card (fxMatch costGe / costLe through ccost).
+test('K34 a braved Spirit is cost 1 + 2 = 3 for "cost 2 or less"; unbraved it is 1; a Nexus with a Saga Brave adds the cost too', async () => {
+  const r = await ev(`const d = sp('K-LOW'), e = sp('K-LOW'), b = sp('K-SW'); BS.CARDS['K-LOW'].families = ['Creation']; BS.combineBrave(P, b, d); BS.CARDS['K-LOW'].families = ['Ancient Dragon'];
+    const m = x => BS.fxMatch(BS.CARDS[x.id], { costLe: 2 }, x);
+    const br = nx('SD69-CX01', P, 2), y = sp('BS76-060', P, 2), c0 = BS.CARDS[br.id].cost, cy = BS.CARDS[y.id].cost; BS.combineBrave(P, y, br);
+    return [d.brave === b, m(d), m(e), BS.fxMatch(BS.CARDS[br.id], { costGe: c0 + cy }, br), BS.fxMatch(BS.CARDS[br.id], { costLe: c0 }, br)];`);
+  assert.deepEqual(r, [true, false, true, true, false]);
+});

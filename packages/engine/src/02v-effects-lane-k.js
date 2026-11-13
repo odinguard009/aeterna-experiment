@@ -288,7 +288,7 @@ FX_ACTIONS.NEXUS_ALL_TO_HAND = {
 FX_ACTIONS.MUST_ATTACK_ALL_OPP = {
   chk: a => Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 30 && Object.keys(a).every(k => ['do', 'if', 'costLe'].includes(k)),
   txt: a => `every opposing Cost ${a.costLe} or less Spirit must attack at the start of the step if possible`,
-  cands: (c, a) => c.opp.spirits.filter(t => !t.exhausted && !fxImmune(c.opp, t) && CARDS[t.id].cost <= a.costLe),
+  cands: (c, a) => c.opp.spirits.filter(t => !t.exhausted && !fxImmune(c.opp, t) && ccost(CARDS[t.id], t) <= a.costLe),
   can: (c, a) => FX_ACTIONS.MUST_ATTACK_ALL_OPP.cands(c, a).length > 0,
   run: async (c, a) => {
     const L = FX_ACTIONS.MUST_ATTACK_ALL_OPP.cands(c, a); c.ctx.did = L.length > 0;
@@ -326,7 +326,7 @@ FX_ACTIONS.TREAT_HIGHEST_ALL = {
 FX_ACTIONS.CANT_ATTACK_BLOCK_ALL = {
   chk: a => Object.keys(a).every(k => ['do', 'if', 'costLe', 'costIn', 'opp'].includes(k)) && (a.opp === true ? a.costLe == null && a.costIn == null : ((Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 30) !== (Array.isArray(a.costIn) && a.costIn.length > 0 && a.costIn.every(Number.isInteger)))),
   txt: a => a.opp ? "during this turn, every opposing Spirit can't attack/block" : `during this turn, all Spirits with cost ${a.costLe != null ? a.costLe + ' or less' : a.costIn.join('/')} can't attack/block`,
-  cands: (c, a) => (a.opp ? [c.opp] : [c.p, c.opp]).flatMap(side => side.spirits.filter(s => !s.noAB && (a.opp || (a.costLe != null ? CARDS[s.id].cost <= a.costLe : a.costIn.includes(CARDS[s.id].cost))) && (side === c.p || !fxImmune(c.opp, s, c)))),
+  cands: (c, a) => (a.opp ? [c.opp] : [c.p, c.opp]).flatMap(side => side.spirits.filter(s => !s.noAB && (a.opp || (a.costLe != null ? ccost(CARDS[s.id], s) <= a.costLe : a.costIn.includes(ccost(CARDS[s.id], s)))) && (side === c.p || !fxImmune(c.opp, s, c)))),
   can: (c, a) => FX_ACTIONS.CANT_ATTACK_BLOCK_ALL.cands(c, a).length > 0,
   run: async (c, a) => {
     const L = FX_ACTIONS.CANT_ATTACK_BLOCK_ALL.cands(c, a); c.ctx.did = L.length > 0;
@@ -364,10 +364,10 @@ FX_ACTIONS.DISCARD_OPP_REMOVED = {
 FX_ACTIONS.SPIRITS_ALL_TO_HAND = {
   chk: a => Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 30 && Object.keys(a).every(k => ['do', 'if', 'costLe'].includes(k)),
   txt: a => `return every Cost ${a.costLe} or less Spirit to its owner's Hand`,
-  can: c => c.p.spirits.concat(c.opp.spirits).some(s => CARDS[s.id].cost <= 30),
+  can: c => c.p.spirits.concat(c.opp.spirits).some(s => ccost(CARDS[s.id], s) <= 30),
   run: async (c, a) => {
     let k = 0;
-    for (const side of [c.p, c.opp]) for (const x of side.spirits.slice()) { if (CARDS[x.id].cost > a.costLe || (side === c.opp && fxImmune(side, x, c))) continue; bounceCard(side, x, 'hand'); k++; }
+    for (const side of [c.p, c.opp]) for (const x of side.spirits.slice()) { if (ccost(CARDS[x.id], x) > a.costLe || (side === c.opp && fxImmune(side, x, c))) continue; bounceCard(side, x, 'hand'); k++; }
     c.ctx.did = k > 0; if (k) { checkDepletion(c.p); checkDepletion(c.opp); io.view({ type: 'board' }); }
   } };
 

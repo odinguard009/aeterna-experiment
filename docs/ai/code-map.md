@@ -89,7 +89,7 @@ dtBoost, lifeGuardFx
 ## packages/engine/src/02u-effects-form-change.js (54 lines, ~1.6k tokens) — FORM CHANGE (v0.135.0, schema v8; Kamen Rider cross-over cards): {{F Change|"X" & Cost N}} {{Invoke|Main}}
 fcCands, costAltExhaustPick, costAltActive, grandFieldColors, cardHasKeyword, magicTaxOn, magicTaxHit, magicTaxPay
 
-## packages/engine/src/02v-effects-lane-k.js (620 lines, ~14.8k tokens)
+## packages/engine/src/02v-effects-lane-k.js (620 lines, ~14.9k tokens)
 coresFromSpirits, canPursuit
 
 ## packages/engine/src/02w-effects-indra.js (334 lines, ~7.8k tokens)
@@ -101,7 +101,7 @@ magicFromSoul, magicSoulSrc, fromCols, soulBurstCheck, isGwNexus, gwNexusCount, 
 ## packages/engine/src/02y-effects-khaos.js (456 lines, ~14.7k tokens)
 burstSetSafe, pickFightingBlocker, coreSafeEvery, removedLocked, burstOnDiscard, removedDrawLocked, noMagicHit, freeRed, costPerCount, nexusSwapSave, flagActive, ownDiscardCheck, isFungalBed, fungalBeds, useFungalBeds, magicToTrash, bedPay, _sendBedToken, _deployPool
 
-## packages/engine/src/02z-effects-khaos2.js (336 lines, ~9.7k tokens)
+## packages/engine/src/02z-effects-khaos2.js (337 lines, ~9.7k tokens)
 coreFloorMark, lifeBedSave, coreMoveLocked, lifeSym2Cap, nexusGuarded, magicDiscount, ccost, magicRest, _csEff, _chgView, changeView, effCostM, _chgCands, changeRep, allyLeaves, bedsGeOk, _sendTokenBed, flashCostLocked, exhUnprev
 
 ## packages/engine/src/02za-generic-1.js (98 lines, ~2.8k tokens)

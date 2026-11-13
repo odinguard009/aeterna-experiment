@@ -323,10 +323,11 @@
     },
     {
       "id": "BRAVE-COMBINE",
-      "rule": "A Brave combines with a Spirit that meets its Brave condition (Main Step, or summoned directly combined) at no cost; its cores move onto the Spirit; BP+ and symbol are added; one Brave per Spirit.",
+      "rule": "A Brave combines with a Spirit that meets its Brave condition (Main Step, or summoned directly combined) at no cost; its cores move onto the Spirit; BP+, cost and symbol are added; one Brave per Spirit.",
       "source": "Eternal Rule Manual VER.17.0 p. 34-35",
       "status": "enforced",
-      "test": "mech_brave_overcount.test.mjs:V10"
+      "test": "mech_brave_overcount.test.mjs:V10",
+      "note": " 2026-11-13: the Brave's cost is added to the combined Spirit wherever a cost condition reads a Field card (ccost; 39 Field-target lines routed through it; test K34)."
     },
     {
       "id": "BRAVE-SPIRIT-FORM",
@@ -355,7 +356,7 @@
       "rule": "A Saga Brave can combine with a Grandwalker Nexus and adds its [While Combined with a Nexus] effect.",
       "source": "Eternal Rule Manual VER.17.0 p. 38-39",
       "status": "partial",
-      "note": "v0.35: combine (cores to the Reserve), direct summon without cores, separation with Lv1 cores, symbol and [While Combined with a Nexus] effects. The Nexus does not take the Brave's cost/family; the Brave's immunity to other effects is implicit (it is not a Field target).",
+      "note": "v0.35: combine (cores to the Reserve), direct summon without cores, separation with Lv1 cores, symbol and [While Combined with a Nexus] effects. The Nexus does not take the Brave's cost/family; the Brave's immunity to other effects is implicit (it is not a Field target). 2026-11-13: the Nexus now takes the Brave's cost (ccost adds the combined Brave's cost; test K34). Family is still not added (manual p. 34 vs p. 35 disagree for Spirits; the Nexus case is not built).",
       "test": "mech_tokens_saga_brave.test.mjs:K32"
     },
     {

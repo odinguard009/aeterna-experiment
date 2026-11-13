@@ -60,7 +60,7 @@
   const tChk = B.chk, tCands = B.cands, tTxt = B.txt; const tRun = B.run;
   const tb = a => { const o = Object.assign({}, a); delete o.costTotalLe; return o; };
   B.chk = a => (a.costTotalLe == null || (Number.isInteger(a.costTotalLe) && a.costTotalLe >= 1 && a.costTotalLe <= 30 && a.upTo === true && a.n === 2 && a.kind === 'spirit' && a.costLe == null)) && tChk(tb(a));
-  B.cands = (c, a) => tCands(c, tb(a)).filter(t => a.costTotalLe == null || CARDS[t.id].cost <= a.costTotalLe);
+  B.cands = (c, a) => tCands(c, tb(a)).filter(t => a.costTotalLe == null || ccost(CARDS[t.id], t) <= a.costTotalLe);
   B.txt = a => tTxt(tb(a)) + (a.costTotalLe != null ? ` (up to two, total cost ${a.costTotalLe} or less)` : '');
   /* bpOrGe (with bpLe): "5000 BP or less or 8000 BP or more" */
   const oChk = B.chk, oCands = B.cands, oTxt = B.txt;
@@ -72,7 +72,7 @@
     if (a.costTotalLe == null) return tRun(c, a);
     const got = []; let sum = 0;
     for (let j = 0; j < 2; j++) {
-      const rest = B.cands(c, a).filter(x => !got.includes(x) && sum + CARDS[x.id].cost <= a.costTotalLe);
+      const rest = B.cands(c, a).filter(x => !got.includes(x) && sum + ccost(CARDS[x.id], x) <= a.costTotalLe);
       if (!rest.length || (j > 0 && c.p.cpu === false && !await ask({ title: `✨ ${esc(CARDS[c.src.id].name)}`, html: 'Return another one?', buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'blue', value: false }] }))) break;
       const t = await fxPickTarget(c, rest, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the opposing Spirit to return (${j + 1}/2, total cost ${a.costTotalLe} or less).`);
       if (!t) break;

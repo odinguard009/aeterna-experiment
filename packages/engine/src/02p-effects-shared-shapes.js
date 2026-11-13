@@ -59,7 +59,7 @@ function allHaveOK(owner, q) {
   const N = FX_ACTIONS.CANT_ATTACK_BLOCK, nChk = N.chk, nCands = N.cands, nRun = N.run, nTxt = N.txt;
   const okN = a => (a.turn == null || a.turn === true) && (a.costLe == null || (Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 30));
   N.chk = a => nChk(a) && okN(a);
-  N.cands = (c, a) => nCands(c, a).filter(t => !a || a.costLe == null || CARDS[t.id].cost <= a.costLe);
+  N.cands = (c, a) => nCands(c, a).filter(t => !a || a.costLe == null || ccost(CARDS[t.id], t) <= a.costLe);
   N.can = (c, a) => N.cands(c, a).length > 0;
   N.txt = a => a.turn ? `during this turn, ${a.n === 1 ? 'an opposing Spirit/Ultimate' : a.n + ' opposing Spirits/Ultimates'}${a.costLe != null ? ' with cost ' + a.costLe + ' or less' : ''} can't attack/block` : nTxt(a);
   N.run = async (c, a) => {
@@ -271,7 +271,7 @@ Object.assign(FX_ACTIONS, {
       for (const n of L) { n.exhausted = true; log(`${poss(c.p)} ${CARDS[n.id].name} is exhausted.`); }
       let gone = 0;
       for (let j = 0; j < L.length; j++) {
-        const cands = c.opp.spirits.filter(s => CARDS[s.id].cost <= a.costLe);
+        const cands = c.opp.spirits.filter(s => ccost(CARDS[s.id], s) <= a.costLe);
         if (!cands.length) break;
         const t = await fxPickTarget(c, cands, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap an opposing Cost ${a.costLe} or less Spirit to destroy (glowing).`);
         if (!t) break;
@@ -311,7 +311,7 @@ Object.assign(FX_ACTIONS, {
     txt: a => `during this battle the Cost ${a.costIs} Spirits bounce an opposing ${a.bpLe} BP or less Spirit after winning the comparison`,
     can: c => c.p.spirits.length > 0,
     run: async (c, a) => {
-      const L = c.p.spirits.filter(s => CARDS[s.id].cost === a.costIs); if (!L.length) { c.ctx.did = false; return; }
+      const L = c.p.spirits.filter(s => ccost(CARDS[s.id], s) === a.costIs); if (!L.length) { c.ctx.did = false; return; }
       for (const t of L) t.winBounce = { battleNo: G.battleNo || 0, bpLe: a.bpLe };
       c.ctx.did = true;
       log(`${CARDS[c.src.id].name}: the Cost ${a.costIs} Spirits win the comparison bounce? armed for this battle.`);
@@ -449,7 +449,7 @@ FX_ACTIONS.NO_BP_DESTROY = { chk: () => true, txt: () => "can't be destroyed by 
   run: async c => { c.src.noBpDestroy = G.battleNo; log(`${CARDS[c.src.id].name} can't be destroyed by BP comparison during this battle.`); } };
 /* v162 "target an opposing <costLe> Spirit. It must attack at the start of the step if possible": mark mustAtk = turn number; startAttackFx (09-cpu) makes it attack once the Start steps are over */
 FX_ACTIONS.MUST_ATTACK_OPP = { chk: a => a.costLe == null || (Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 30), txt: a => `an opposing ${a.costLe != null ? 'Cost ' + a.costLe + ' or less ' : ''}Spirit must attack at the start of the step if possible`,
-  cands: (c, a) => c.opp.spirits.filter(t => !t.exhausted && !fxImmune(c.opp, t) && (a.costLe == null || CARDS[t.id].cost <= a.costLe)),
+  cands: (c, a) => c.opp.spirits.filter(t => !t.exhausted && !fxImmune(c.opp, t) && (a.costLe == null || ccost(CARDS[t.id], t) <= a.costLe)),
   can: (c, a) => FX_ACTIONS.MUST_ATTACK_OPP.cands(c, a).length > 0,
   run: async (c, a) => {
     const L = FX_ACTIONS.MUST_ATTACK_OPP.cands(c, a), t = L.length && await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the opposing Spirit (glowing).`);
@@ -460,7 +460,7 @@ FX_ACTIONS.CANT_BLOCK_OPP = { ...fxOppMark('CANT_BLOCK_OPP', 'noBlockB', () => G
 (() => {      // v159 n (1-3 targets) and costLe: "target three opposing Cost 6 or less Spirits. During this battle, they can't block"
   const B = FX_ACTIONS.CANT_BLOCK_OPP, bRun = B.run;
   B.chk = a => (a.n == null || (Number.isInteger(a.n) && a.n >= 1 && a.n <= 3)) && (a.costLe == null || (Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 30)) && (a.lv == null || a.lv === 1);      // v165 lv:1 "an opposing LV1 Spirit"
-  B.cands = (c, a) => c.opp.spirits.filter(t => G.attacker && !fxImmune(c.opp, t) && (!a || a.costLe == null || CARDS[t.id].cost <= a.costLe) && (!a || a.lv == null || lvNo(t) === a.lv));
+  B.cands = (c, a) => c.opp.spirits.filter(t => G.attacker && !fxImmune(c.opp, t) && (!a || a.costLe == null || ccost(CARDS[t.id], t) <= a.costLe) && (!a || a.lv == null || lvNo(t) === a.lv));
   B.can = (c, a) => B.cands(c, a).length > 0;
   B.txt = a => `during this battle, ${a.n > 1 ? a.n + ' opposing Spirits' : 'an opposing Spirit'}${a.costLe != null ? ' with cost ' + a.costLe + ' or less' : ''} can't block`;
   B.run = async (c, a) => {

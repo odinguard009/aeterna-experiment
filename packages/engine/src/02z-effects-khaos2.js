@@ -97,15 +97,16 @@ function magicDiscount(p, card) {
 }
 FX_ACTIONS.MAGIC_RELIEF_EXHAUST = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'exhaust this Nexus (its cost relief for the Magic card was used)',
   can: () => true,
-  run: async c => { const s = c.ctx.subject; c.ctx.did = false; if (!s || !c.src || c.src.exhausted || G.active !== c.p.key || !c.p.nexus.includes(c.src) || CARDS[s.id].cost < 1) return;
+  run: async c => { const s = c.ctx.subject; c.ctx.did = false; if (!s || !c.src || c.src.exhausted || G.active !== c.p.key || !c.p.nexus.includes(c.src) || ccost(CARDS[s.id], s) < 1) return;
     c.src.exhausted = true; c.ctx.did = true; log(`${CARDS[c.src.id].name} is exhausted: up to two costs of ${CARDS[s.id].name} are treated as paid.`); io.view({ type: 'board' }); } };
 /* v529 STATIC COST_PLUS {n, match}: "(Either Attack Step) the cost of every <match> Spirit in refreshed state you control gets +n" (BS73-070). ccost(card, inst) is the printed cost plus this bonus; fxMatch costGe/costLe read it (a direct CARDS[].cost check elsewhere does not). */
 STATIC_FLAGS.push('COST_PLUS');
 function ccost(card, inst) {
-  if (!inst || !G || G.step !== 5 || inst.exhausted || card.type !== 'Spirit') return card.cost;
-  const p = G.p.player.spirits.includes(inst) ? G.p.player : G.p.opponent.spirits.includes(inst) ? G.p.opponent : null; if (!p) return card.cost;
+  const bc = inst && inst.brave && CARDS[inst.brave.id] ? CARDS[inst.brave.id].cost || 0 : 0;      // a combined Spirit / Nexus adds the Brave's cost (manual p. 34-36, p. 38-39)
+  if (!inst || !G || G.step !== 5 || inst.exhausted || card.type !== 'Spirit') return card.cost + bc;
+  const p = G.p.player.spirits.includes(inst) ? G.p.player : G.p.opponent.spirits.includes(inst) ? G.p.opponent : null; if (!p) return card.cost + bc;
   let n = 0; for (const f of fieldList(p)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'COST_PLUS' && (!e.lv || e.lv.includes(lvNo(f))) && (card.families || []).some(x => (e.match.family || []).includes(x))) n += e.n;
-  return card.cost + n;
+  return card.cost + n + bc;
 }
 
 /* v530 Field Flash: a resolved Magic marked inst.toBottom goes to the deckbottom, inst.toField onto the Field (p.fieldMag, activatable via zone:'field' ACTIVATE; cost {discardSelf:true} moves it to the Trash). */
@@ -148,7 +149,7 @@ function changeView(card) {
   return v;
 }
 const effCostM = (p, card) => effCost(p, changeView(card));
-const _chgCands = (p, a) => p.spirits.filter(s => !isUlt(s) && (CARDS[s.id].families || []).includes(a.family) && CARDS[s.id].cost <= a.costLe);
+const _chgCands = (p, a) => p.spirits.filter(s => !isUlt(s) && (CARDS[s.id].families || []).includes(a.family) && ccost(CARDS[s.id], s) <= a.costLe);
 function changeRep(p, inst) {
   const t = inst.chg; inst.chg = null;
   if (!t || !p.spirits.includes(t)) return magicToTrash(p, inst);

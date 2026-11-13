@@ -39,7 +39,7 @@ function fxEntries(f) {
 const nexusDeathHears = p => !!G && !!G.evQ && fieldList(p).concat(p.hand, p.trash).some(f => fxEntries(f).some(({ e }) => e.trigger === 'ALLY_NEXUS_DESTROYED'));
 function fxMatch(card, m, inst) {
   if (m && m.anyOf) return m.anyOf.some(x => fxMatch(card, x, inst));      // v420 OR of match objects
-  if (!m || (!m.name && !m.underName && !m.notName && !m.notColor && !m.bpBoosted && !m.family && !m.familyAll && !m.keyword && !m.keywordAny && !m.notKeyword && !m.noText && !m.hasTrigger && m.costGe == null && m.costLe == null && !m.costIn && !m.type && !m.color && !m.noUlt && !m.team && m.symbolsGe == null && m.symbolsLe == null && m.redColorsGe == null && m.colorsGe == null && !m.hasBrave && !m.noBrave && !m.hasBurst && !m.noBurst && m.bpLe == null && m.bpGe == null && m.exhausted == null && m.cantAB == null && m.hasSoul == null && m.advented == null && m.coresGe == null && m.coresLe == null && !m.originalNexus)) return true;      // v214 originalNexus must not be treated as an empty match
+  if (!m || (!m.name && !m.underName && !m.notName && !m.notColor && !m.bpBoosted && !m.family && !m.familyAll && !m.keyword && !m.keywordAny && !m.notKeyword && !m.noText && !m.hasTrigger && m.costGe == null && m.costLe == null && !m.costIn && !m.type && !m.color && !m.noUlt && !m.team && m.symbolsGe == null && m.symbolsLe == null && m.redColorsGe == null && m.colorsGe == null && !m.hasBrave && !m.noBrave && !m.hasBurst && !m.noBurst && m.bpLe == null && m.bpGe == null && m.exhausted == null && m.cantAB == null && m.hasSoul == null && m.advented == null && m.coresGe == null && m.coresLe == null && !m.originalNexus)) return true;      // v214 originalNexus is not an empty match
   if (m.notName && m.notName.some(n => card.name.toLowerCase().includes(n.toLowerCase()))) return false;
   if (m.bpBoosted && !(inst && lvIndex(inst) >= 0 && bpOf(inst) > (card.levels[lvIndex(inst)].bp || 0))) return false;
   if (m.noUlt && card.type === 'Ultimate') return false;
@@ -48,7 +48,7 @@ function fxMatch(card, m, inst) {
   if (m.color && ![].concat(m.color).some(x => (card.colors || [card.symbol]).concat(inst ? alsoTreated(inst, 'color') : []).includes(x))) return false;
   if (m.costGe != null && ccost(card, inst) < m.costGe) return false;
   if (m.costLe != null && ccost(card, inst) > m.costLe) return false;
-  if (m.costIn && !m.costIn.includes(card.cost)) return false;
+  if (m.costIn && !m.costIn.includes(ccost(card, inst))) return false;
   if (m.type && card.type !== m.type) return false;
   if (m.hasTrigger && !(card.effects || []).some(e => e.trigger === m.hasTrigger)) return false;
   if (m.typeAny && !m.typeAny.includes(card.type)) return false;
@@ -245,7 +245,7 @@ const ctrlCount = (owner, q, ctx) => owner.spirits.concat(q.nexus ? owner.nexus 
   if (q.soul && !f.soul) return false;      // v552 "a Spirit with a Soul Core on it"
   if (q.keyword && !cardHasKeyword(k, q.keyword)) return false;      // v0.150 "a Spirit with Evolution"
   return (q.type === 'Both' || (q.type === 'Ultimate') === u) && (!q.colors || q.colors.some(x => (k.colors || [k.symbol]).includes(x)))
-    && (q.costIn == null || q.costIn.includes(k.cost)) && (q.costGe == null || k.cost >= q.costGe) && (q.costLe == null || k.cost <= q.costLe) && (q.bpGe == null || bpOf(f) >= q.bpGe) && (q.symbolsGe == null || (k.symbols || 0) >= q.symbolsGe) && (!q.noText || fxNoText(k)) && (!q.hasEx || k.exSymbols > 0) && (!q.braved || !!f.brave) && (!q.name || [].concat(q.name).some(n => k.name.includes(n))) && (!q.team || cardTeams(k).includes(q.team)) && (!q.family || [].concat(q.family).some(x => (k.families || []).includes(x))) && (!q.exhausted || f.exhausted) && (!q.refreshed || !f.exhausted); }).length;
+    && (q.costIn == null || q.costIn.includes(ccost(k, f))) && (q.costGe == null || ccost(k, f) >= q.costGe) && (q.costLe == null || ccost(k, f) <= q.costLe) && (q.bpGe == null || bpOf(f) >= q.bpGe) && (q.symbolsGe == null || (k.symbols || 0) >= q.symbolsGe) && (!q.noText || fxNoText(k)) && (!q.hasEx || k.exSymbols > 0) && (!q.braved || !!f.brave) && (!q.name || [].concat(q.name).some(n => k.name.includes(n))) && (!q.team || cardTeams(k).includes(q.team)) && (!q.family || [].concat(q.family).some(x => (k.families || []).includes(x))) && (!q.exhausted || f.exhausted) && (!q.refreshed || !f.exhausted); }).length;
 const spiritCount = q => q.spirits.filter(f => CARDS[f.id].type !== 'Ultimate').length;      // v0.77 fewerSpirits
 /* v0.72 "for each X you control": cards on the owner's Field matching per {type: 'Spirit'|'Nexus', colors, family, name (part of the name)}; the source itself counts */
 const PER_TYPES = ['Spirit', 'Nexus', 'Hand', 'NexusBrave', 'Counter', 'NameAll', 'SpiritNexus', 'Milled'];      // v264 'Hand': cards in the Hand (side 'opp' = the opposing Hand), no other filter
@@ -285,7 +285,7 @@ function drawPlusOf(p) {
   return n;
 }
 /* v0.186 STATIC NO_ATTACK_LIFE {costLe} ("Neither player's Life can be reduced by the attacks of Cost N or less Spirits."): while any Spirit/Nexus of either player carries it, an unblocked attack of a Spirit with cost <= N takes no Life */
-const attackLifeLocked = att => !!G && ['player', 'opponent'].some(k => fieldList(G.p[k]).some(s => flagActive(G.p[k], 'NO_ATTACK_LIFE', s, e => e.costIn ? e.costIn.includes(CARDS[att.id].cost) && !(e.noTribute && cardHasKeyword(CARDS[att.id], 'Tribute')) : CARDS[att.id].cost <= e.costLe)));      // v308 costIn / noTribute
+const attackLifeLocked = att => !!G && ['player', 'opponent'].some(k => fieldList(G.p[k]).some(s => flagActive(G.p[k], 'NO_ATTACK_LIFE', s, e => e.costIn ? e.costIn.includes(ccost(CARDS[att.id], att)) && !(e.noTribute && cardHasKeyword(CARDS[att.id], 'Tribute')) : ccost(CARDS[att.id], att) <= e.costLe)));      // v308 costIn / noTribute
 /* v0.180 STATIC NO_DECK_DISCARD ("Cards can't be discarded from either deck."): nothing goes from a Deck to a Trash  (v511 + G.deckLockTurn) */
 const deckDiscardLocked = () => !!G && (G.deckLockTurn === G.turnNo || ['player', 'opponent'].some(k => fieldList(G.p[k]).some(s => flagActive(G.p[k], 'NO_DECK_DISCARD', s))));
 /* v143 STATIC NO_BP_COMPARE (to:'all', usually if {selfAttacking:true}): "Neither player's Spirits would be destroyed by BP comparison" */

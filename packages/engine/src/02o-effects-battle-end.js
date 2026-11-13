@@ -113,7 +113,7 @@ Object.assign(FX_ACTIONS, {
       for (const k of COLORS.filter(k => (symbolsOn(c.p)[k] || 0) >= 1)) {
         const cands = c.opp.spirits.filter(s => !gone.includes(s) && !fxImmune(c.opp, s) && fxMatch(CARDS[s.id], { color: [k] }, s));
         if (!cands.length) continue;
-        const t = c.p.cpu ? cands.slice().sort((x, y) => CARDS[x.id].cost - CARDS[y.id].cost)[0] : await fxPickTarget(c, cands, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap an opposing ${k} Spirit/Ultimate to destroy (glowing).`);
+        const t = c.p.cpu ? cands.slice().sort((x, y) => ccost(CARDS[x.id], x) - ccost(CARDS[y.id], y))[0] : await fxPickTarget(c, cands, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap an opposing ${k} Spirit/Ultimate to destroy (glowing).`);
         if (!t) continue;
         gone.push(t); log(`${CARDS[c.src.id].name}: ${CARDS[t.id].name} is destroyed (${k}).`);
         removeSpirit(c.opp, t, 'destroyed', true);
@@ -243,7 +243,7 @@ Object.assign(FX_ACTIONS, {
   /* v539 DESTROY_PIERCE_ARMOR {costLe}: "destroy an opposing Cost N or less Spirit. This effect can only be prevented by 'Armor'-named effects" (BS74-059). A target is skipped only when it is immune AND has an Armor-named keyword; any other immunity is pierced. */
   DESTROY_PIERCE_ARMOR: { chk: a => Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 30 && Object.keys(a).every(k => ['do', 'if', 'costLe'].includes(k)),
     txt: a => `destroy an opposing Cost ${a.costLe} or less Spirit; only Armor-named effects can prevent it`,
-    cands: (c, a) => c.opp.spirits.filter(t => CARDS[t.id].cost <= a.costLe && !(fxImmune(c.opp, t, { p: c.p, src: c.src }) && ['Armor', 'Heavy Armor', 'Ultra Heavy Armor'].some(k => cardHasKeyword(CARDS[t.id], k)))),
+    cands: (c, a) => c.opp.spirits.filter(t => ccost(CARDS[t.id], t) <= a.costLe && !(fxImmune(c.opp, t, { p: c.p, src: c.src }) && ['Armor', 'Heavy Armor', 'Ultra Heavy Armor'].some(k => cardHasKeyword(CARDS[t.id], k)))),
     can: (c, a) => FX_ACTIONS.DESTROY_PIERCE_ARMOR.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.DESTROY_PIERCE_ARMOR.cands(c, a); c.ctx.did = false; if (!L.length) return;

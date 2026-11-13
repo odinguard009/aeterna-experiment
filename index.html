@@ -3765,7 +3765,7 @@ function fxEntries(f) {
 const nexusDeathHears = p => !!G && !!G.evQ && fieldList(p).concat(p.hand, p.trash).some(f => fxEntries(f).some(({ e }) => e.trigger === 'ALLY_NEXUS_DESTROYED'));
 function fxMatch(card, m, inst) {
   if (m && m.anyOf) return m.anyOf.some(x => fxMatch(card, x, inst));      // v420 OR of match objects
-  if (!m || (!m.name && !m.underName && !m.notName && !m.notColor && !m.bpBoosted && !m.family && !m.familyAll && !m.keyword && !m.keywordAny && !m.notKeyword && !m.noText && !m.hasTrigger && m.costGe == null && m.costLe == null && !m.costIn && !m.type && !m.color && !m.noUlt && !m.team && m.symbolsGe == null && m.symbolsLe == null && m.redColorsGe == null && m.colorsGe == null && !m.hasBrave && !m.noBrave && !m.hasBurst && !m.noBurst && m.bpLe == null && m.bpGe == null && m.exhausted == null && m.cantAB == null && m.hasSoul == null && m.advented == null && m.coresGe == null && m.coresLe == null && !m.originalNexus)) return true;      // v214 originalNexus must not be treated as an empty match
+  if (!m || (!m.name && !m.underName && !m.notName && !m.notColor && !m.bpBoosted && !m.family && !m.familyAll && !m.keyword && !m.keywordAny && !m.notKeyword && !m.noText && !m.hasTrigger && m.costGe == null && m.costLe == null && !m.costIn && !m.type && !m.color && !m.noUlt && !m.team && m.symbolsGe == null && m.symbolsLe == null && m.redColorsGe == null && m.colorsGe == null && !m.hasBrave && !m.noBrave && !m.hasBurst && !m.noBurst && m.bpLe == null && m.bpGe == null && m.exhausted == null && m.cantAB == null && m.hasSoul == null && m.advented == null && m.coresGe == null && m.coresLe == null && !m.originalNexus)) return true;      // v214 originalNexus is not an empty match
   if (m.notName && m.notName.some(n => card.name.toLowerCase().includes(n.toLowerCase()))) return false;
   if (m.bpBoosted && !(inst && lvIndex(inst) >= 0 && bpOf(inst) > (card.levels[lvIndex(inst)].bp || 0))) return false;
   if (m.noUlt && card.type === 'Ultimate') return false;
@@ -3774,7 +3774,7 @@ function fxMatch(card, m, inst) {
   if (m.color && ![].concat(m.color).some(x => (card.colors || [card.symbol]).concat(inst ? alsoTreated(inst, 'color') : []).includes(x))) return false;
   if (m.costGe != null && ccost(card, inst) < m.costGe) return false;
   if (m.costLe != null && ccost(card, inst) > m.costLe) return false;
-  if (m.costIn && !m.costIn.includes(card.cost)) return false;
+  if (m.costIn && !m.costIn.includes(ccost(card, inst))) return false;
   if (m.type && card.type !== m.type) return false;
   if (m.hasTrigger && !(card.effects || []).some(e => e.trigger === m.hasTrigger)) return false;
   if (m.typeAny && !m.typeAny.includes(card.type)) return false;
@@ -3971,7 +3971,7 @@ const ctrlCount = (owner, q, ctx) => owner.spirits.concat(q.nexus ? owner.nexus 
   if (q.soul && !f.soul) return false;      // v552 "a Spirit with a Soul Core on it"
   if (q.keyword && !cardHasKeyword(k, q.keyword)) return false;      // v0.150 "a Spirit with Evolution"
   return (q.type === 'Both' || (q.type === 'Ultimate') === u) && (!q.colors || q.colors.some(x => (k.colors || [k.symbol]).includes(x)))
-    && (q.costIn == null || q.costIn.includes(k.cost)) && (q.costGe == null || k.cost >= q.costGe) && (q.costLe == null || k.cost <= q.costLe) && (q.bpGe == null || bpOf(f) >= q.bpGe) && (q.symbolsGe == null || (k.symbols || 0) >= q.symbolsGe) && (!q.noText || fxNoText(k)) && (!q.hasEx || k.exSymbols > 0) && (!q.braved || !!f.brave) && (!q.name || [].concat(q.name).some(n => k.name.includes(n))) && (!q.team || cardTeams(k).includes(q.team)) && (!q.family || [].concat(q.family).some(x => (k.families || []).includes(x))) && (!q.exhausted || f.exhausted) && (!q.refreshed || !f.exhausted); }).length;
+    && (q.costIn == null || q.costIn.includes(ccost(k, f))) && (q.costGe == null || ccost(k, f) >= q.costGe) && (q.costLe == null || ccost(k, f) <= q.costLe) && (q.bpGe == null || bpOf(f) >= q.bpGe) && (q.symbolsGe == null || (k.symbols || 0) >= q.symbolsGe) && (!q.noText || fxNoText(k)) && (!q.hasEx || k.exSymbols > 0) && (!q.braved || !!f.brave) && (!q.name || [].concat(q.name).some(n => k.name.includes(n))) && (!q.team || cardTeams(k).includes(q.team)) && (!q.family || [].concat(q.family).some(x => (k.families || []).includes(x))) && (!q.exhausted || f.exhausted) && (!q.refreshed || !f.exhausted); }).length;
 const spiritCount = q => q.spirits.filter(f => CARDS[f.id].type !== 'Ultimate').length;      // v0.77 fewerSpirits
 /* v0.72 "for each X you control": cards on the owner's Field matching per {type: 'Spirit'|'Nexus', colors, family, name (part of the name)}; the source itself counts */
 const PER_TYPES = ['Spirit', 'Nexus', 'Hand', 'NexusBrave', 'Counter', 'NameAll', 'SpiritNexus', 'Milled'];      // v264 'Hand': cards in the Hand (side 'opp' = the opposing Hand), no other filter
@@ -4011,7 +4011,7 @@ function drawPlusOf(p) {
   return n;
 }
 /* v0.186 STATIC NO_ATTACK_LIFE {costLe} ("Neither player's Life can be reduced by the attacks of Cost N or less Spirits."): while any Spirit/Nexus of either player carries it, an unblocked attack of a Spirit with cost <= N takes no Life */
-const attackLifeLocked = att => !!G && ['player', 'opponent'].some(k => fieldList(G.p[k]).some(s => flagActive(G.p[k], 'NO_ATTACK_LIFE', s, e => e.costIn ? e.costIn.includes(CARDS[att.id].cost) && !(e.noTribute && cardHasKeyword(CARDS[att.id], 'Tribute')) : CARDS[att.id].cost <= e.costLe)));      // v308 costIn / noTribute
+const attackLifeLocked = att => !!G && ['player', 'opponent'].some(k => fieldList(G.p[k]).some(s => flagActive(G.p[k], 'NO_ATTACK_LIFE', s, e => e.costIn ? e.costIn.includes(ccost(CARDS[att.id], att)) && !(e.noTribute && cardHasKeyword(CARDS[att.id], 'Tribute')) : ccost(CARDS[att.id], att) <= e.costLe)));      // v308 costIn / noTribute
 /* v0.180 STATIC NO_DECK_DISCARD ("Cards can't be discarded from either deck."): nothing goes from a Deck to a Trash  (v511 + G.deckLockTurn) */
 const deckDiscardLocked = () => !!G && (G.deckLockTurn === G.turnNo || ['player', 'opponent'].some(k => fieldList(G.p[k]).some(s => flagActive(G.p[k], 'NO_DECK_DISCARD', s))));
 /* v143 STATIC NO_BP_COMPARE (to:'all', usually if {selfAttacking:true}): "Neither player's Spirits would be destroyed by BP comparison" */
@@ -4243,7 +4243,7 @@ const FX_ACTIONS = {
     txt: a => `return ${a.n || 'an'} opposing ${a.lv ? 'LV' + a.lv.join('/') + ' ' : ''}${a.ultLv ? '(Ultimates: LV' + a.ultLv.join('/') + ') ' : ''}${a.kind === 'any' ? 'Spirit/Nexus' : 'Spirit'}${a.costLeSubject ? ' with cost equal or inferior to the attacking card' : ''}${a.costLe != null ? ' with cost ' + a.costLe + ' or less' : ''}${a.bpLe != null ? ' with ' + a.bpLe + ' BP or less' : ''}${a.bpLeSelf ? ' with BP equal or inferior to this Spirit\'s' : ''} to the ${a.to === 'hand' ? 'Hand' : 'bottom of the Deck'}${a.all ? ' (every matching Spirit)' : ''}`,
     cands: (c, a) => {
       const sub = c.ctx.subject || c.ctx.attacker, lim = a.costLeSubject ? (sub ? CARDS[sub.id].cost : -1) : null;
-      return (a.kind === 'any' ? c.opp.spirits.concat(c.opp.nexus) : a.kind === 'nexus' ? c.opp.nexus : c.opp.spirits).filter(t => (lim == null || CARDS[t.id].cost <= lim) && (a.costLe == null || CARDS[t.id].cost <= a.costLe) && (a.bpLe == null || (a.kind === 'any' && c.opp.nexus.includes(t)) || bpOf(t) <= a.bpLe + (a.bpPer ? a.bpPer.n * c.p.spirits.filter(x => cardHasKeyword(CARDS[x.id], a.bpPer.keyword)).length : 0)) && (a.bpLeSelf == null || bpOf(t) <= bpOf(c.src)) && (a.symbolsGe == null || (CARDS[t.id].symbols || 0) >= a.symbolsGe) && (a.ultLv && CARDS[t.id].type === 'Ultimate' ? a.ultLv.includes(lvNo(t)) : (!a.lv || a.lv.includes(lvNo(t)))) && (!a.notColor || !(CARDS[t.id].colors || [CARDS[t.id].symbol]).includes(a.notColor)) && (!a.exhaustedOnly || t.exhausted) && (!a.blockedOnly || t === c.ctx.attacker) && (!a.match || fxMatch(CARDS[t.id], a.match, t)) && !flagActive(c.opp, 'NO_RETURN', t) && (a.ignoreImmune === true || !fxImmune(c.opp, t)));
+      return (a.kind === 'any' ? c.opp.spirits.concat(c.opp.nexus) : a.kind === 'nexus' ? c.opp.nexus : c.opp.spirits).filter(t => (lim == null || ccost(CARDS[t.id], t) <= lim) && (a.costLe == null || ccost(CARDS[t.id], t) <= a.costLe) && (a.bpLe == null || (a.kind === 'any' && c.opp.nexus.includes(t)) || bpOf(t) <= a.bpLe + (a.bpPer ? a.bpPer.n * c.p.spirits.filter(x => cardHasKeyword(CARDS[x.id], a.bpPer.keyword)).length : 0)) && (a.bpLeSelf == null || bpOf(t) <= bpOf(c.src)) && (a.symbolsGe == null || (CARDS[t.id].symbols || 0) >= a.symbolsGe) && (a.ultLv && CARDS[t.id].type === 'Ultimate' ? a.ultLv.includes(lvNo(t)) : (!a.lv || a.lv.includes(lvNo(t)))) && (!a.notColor || !(CARDS[t.id].colors || [CARDS[t.id].symbol]).includes(a.notColor)) && (!a.exhaustedOnly || t.exhausted) && (!a.blockedOnly || t === c.ctx.attacker) && (!a.match || fxMatch(CARDS[t.id], a.match, t)) && !flagActive(c.opp, 'NO_RETURN', t) && (a.ignoreImmune === true || !fxImmune(c.opp, t)));
     },
     can: (c, a) => FX_ACTIONS.BOUNCE_OPP.cands(c, a).length >= (a.upTo ? 1 : a.n || 1),      // v0.196 upTo: "up to N" targets
     run: async (c, a) => {
@@ -4276,14 +4276,14 @@ const FX_ACTIONS = {
       if (a.match && !a.nexus) return c.opp.spirits.filter(s => !fxImmune(c.opp, s) && fxMatch(CARDS[s.id], a.match, s));
       if (a.bpRank) { const all = c.opp.spirits; if (!all.length) return []; const bs = all.map(bpOf), m = a.bpRank === 'lowest' ? Math.min(...bs) : Math.max(...bs); return all.filter(s => bpOf(s) === m && !fxImmune(c.opp, s)); }      // v388 "the opposing Spirit/Ultimate with the lowest BP"
       if (a.ultimate) return c.opp.spirits.filter(s => !fxImmune(c.opp, s) && CARDS[s.id].type === 'Ultimate');      // v237 "destroy an opposing Ultimate"
-      if (a.nexus) return c.opp.nexus.filter(n => (c.ctx.noPrevent || !fxImmune(c.opp, n)) && (a.costLe == null || CARDS[n.id].cost <= a.costLe) && (!a.match || fxMatch(CARDS[n.id], a.match, n)) && !(a.noTR && CARDS[n.id].trueRelease && lvNo(n) >= 2));      // v0.196 noTR: "a Nexus that isn't during True Release"
-      if (a.costIs != null) return c.opp.spirits.filter(s => !fxImmune(c.opp, s) && CARDS[s.id].cost === a.costIs);      // v174 costIs: "Cost N Spirit" exactly
+      if (a.nexus) return c.opp.nexus.filter(n => (c.ctx.noPrevent || !fxImmune(c.opp, n)) && (a.costLe == null || ccost(CARDS[n.id], n) <= a.costLe) && (!a.match || fxMatch(CARDS[n.id], a.match, n)) && !(a.noTR && CARDS[n.id].trueRelease && lvNo(n) >= 2));      // v0.196 noTR: "a Nexus that isn't during True Release"
+      if (a.costIs != null) return c.opp.spirits.filter(s => !fxImmune(c.opp, s) && ccost(CARDS[s.id], s) === a.costIs);      // v174 costIs: "Cost N Spirit" exactly
       if (a.costRank || a.costLe != null || a.costLeSelf || a.costLeDiscarded) {                    // v0.37 cost based destruction ("Cost Destruction effect")
         const all = c.opp.spirits.filter(s => a.ignoreImmune === true || !fxImmune(c.opp, s));      // v589 ignoreImmune: "this effect can't be prevented by opposing effects"
         if (a.costRank) { if (!all.length) return []; const cs = all.map(s => CARDS[s.id].cost), m = a.costRank === 'lowest' ? Math.min(...cs) : Math.max(...cs); return all.filter(s => CARDS[s.id].cost === m); }
         const base = a.costLe != null ? a.costLe : a.costLeSelf ? CARDS[c.src.id].cost : (c.ctx.discardedCost == null ? -1 : c.ctx.discardedCost);
         if (base < 0) return [];
-        const lim = base + (a.costBoost && c.p.count >= a.costBoost.counterGe ? a.costBoost.n : 0) + costDestroyBonus(c.p, c.src) + (a.costPerOwn ? (a.costPerOwn === true ? c.p.spirits.length + c.p.nexus.length : c.p.spirits.filter(x => fxMatch(CARDS[x.id], a.costPerOwn)).length) : 0) + (a.ownNexusBump && c.p.nexus.length ? Math.max(...c.p.nexus.map(n => CARDS[n.id].cost)) : 0);      // v208 ownNexusBump: a destroyed own Nexus raises the limit by its cost      // v0.195 costPerOwn: "for each Spirit/Nexus you control, the target cost gets +1"
+        const lim = base + (a.costBoost && c.p.count >= a.costBoost.counterGe ? a.costBoost.n : 0) + costDestroyBonus(c.p, c.src) + (a.costPerOwn ? (a.costPerOwn === true ? c.p.spirits.length + c.p.nexus.length : c.p.spirits.filter(x => fxMatch(CARDS[x.id], a.costPerOwn)).length) : 0) + (a.ownNexusBump && c.p.nexus.length ? Math.max(...c.p.nexus.map(n => ccost(CARDS[n.id], n))) : 0);      // v208 ownNexusBump: a destroyed own Nexus raises the limit by its cost      // v0.195 costPerOwn: "for each Spirit/Nexus you control, the target cost gets +1"
         return all.filter(s => CARDS[s.id].cost <= lim);
       }
       if (a.coresLe != null) return c.opp.spirits.filter(s => (a.ignoreImmune === true || !fxImmune(c.opp, s)) && totalCores(s) <= a.coresLe);      // v0.39 (Purple): "with N cores or less on it"
@@ -4297,8 +4297,8 @@ const FX_ACTIONS = {
     can: (c, a) => FX_ACTIONS.DESTROY.cands(c, a).length > 0,
     run: async (c, a) => {
       if (a.ownNexusBump && c.p.nexus.length) {      // v208 "you can target one of your Nexuses. Destroy it. For each cost of the Nexus destroyed, the target cost increases by +1"
-        const base = a.costLe, miss = c.opp.spirits.filter(s => CARDS[s.id].cost > base);
-        const pick = c.p.nexus.slice().sort((x, y) => CARDS[x.id].cost - CARDS[y.id].cost).find(n => miss.some(m => CARDS[m.id].cost <= base + CARDS[n.id].cost));
+        const base = a.costLe, miss = c.opp.spirits.filter(s => ccost(CARDS[s.id], s) > base);
+        const pick = c.p.nexus.slice().sort((x, y) => ccost(CARDS[x.id], x) - ccost(CARDS[y.id], y)).find(n => miss.some(m => ccost(CARDS[m.id], m) <= base + ccost(CARDS[n.id], n)));
         if (pick) { const bump = CARDS[pick.id].cost; log(`${_pn(c)}: ${poss(c.p)} ${CARDS[pick.id].name} is destroyed; the target cost goes up by ${bump}.`); removeNexus(c.p, pick, 'destroyed'); return FX_ACTIONS.DESTROY.run(c, Object.assign({}, a, { costLe: base + bump, ownNexusBump: false })); }
       }
       if (a.all) {      // v0.75 "Destroy every / all opposing <bound> Spirits": every candidate at once
@@ -4321,7 +4321,7 @@ const FX_ACTIONS = {
       const t = await fxPickTarget(c, FX_ACTIONS.DESTROY.cands(c, a), c.burst ? `💥 <b>Choose a target</b><br>Tap the opposing ${a.nexus ? 'Nexus' : 'Spirit'} to destroy (glowing).` : `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the opposing ${a.nexus ? 'Nexus' : 'Spirit'} to destroy (glowing).`);
       if (!t) { c.ctx.did = false; return; }
       if (a.noFx) t.noFx = true;
-      if (!a.nexus) c.ctx.destroyedCost = CARDS[t.id].cost;
+      if (!a.nexus) c.ctx.destroyedCost = ccost(CARDS[t.id], t);
       if (a.nexus) removeNexus(c.opp, t, 'destroyed'); else { removeSpirit(c.opp, t, 'destroyed', true); checkDepletion(c.opp); }
       if (a.thenDraw) { const k = draw(c.p, a.thenDraw); log(`${who(c.p)} ${c.p.cpu ? 'draws' : 'draw'} ${k} card${k === 1 ? '' : 's'}.`); handUp(c.p, k); }
     } },
@@ -5012,7 +5012,7 @@ function contractAdventTargets(p, inst, where) {
   if (p.count < (spec.counterGe || 0)) return [];
   if (!summonOK(p, CARDS[inst.id])) return [];
   if (spec.soulTo && !p.reserve.soul && !p.trashCores.soul) return [];      // v425 UTadvent: the Soul Core comes from the Reserve/Trash and goes to the target
-  return p.spirits.concat(spec.nexus && !p.cpu ? p.nexus : []).filter(sp => !isUlt(sp) && (CARDS[sp.id].type === 'Spirit' || !p.spirits.includes(sp)) && (spec.family === '*' || [].concat(spec.family).some(f => (CARDS[sp.id].families || []).includes(f))) && CARDS[sp.id].cost >= (spec.costGe || 0) && (!spec.costIn || spec.costIn.includes(CARDS[sp.id].cost)) && !sp.under.includes(inst) && (spec.soulTo ? !sp.soul || sp.cores >= minCores(CARDS[inst.id]) : sp.soul ? sp.cores >= minCores(CARDS[inst.id]) : (where === 'fx' || cadvFree(p, inst) || soulCoreHolder(p, null) !== null || !!advNexus(p, spec))));
+  return p.spirits.concat(spec.nexus && !p.cpu ? p.nexus : []).filter(sp => !isUlt(sp) && (CARDS[sp.id].type === 'Spirit' || !p.spirits.includes(sp)) && (spec.family === '*' || [].concat(spec.family).some(f => (CARDS[sp.id].families || []).includes(f))) && ccost(CARDS[sp.id], sp) >= (spec.costGe || 0) && (!spec.costIn || spec.costIn.includes(ccost(CARDS[sp.id], sp))) && !sp.under.includes(inst) && (spec.soulTo ? !sp.soul || sp.cores >= minCores(CARDS[inst.id]) : sp.soul ? sp.cores >= minCores(CARDS[inst.id]) : (where === 'fx' || cadvFree(p, inst) || soulCoreHolder(p, null) !== null || !!advNexus(p, spec))));
 }
 /* v568 contractAdvent.costIn (original cost list) / orNexus (family): Advent2 - "either send the Soul Core to the Trash, or put a core from your <family> Grandwalker Nexus to a Spirit" (the Soul Core is used when it can be taken, else the Nexus core goes onto the adventing card) */
 const advNexus = (p, spec) => spec.orNexus ? p.nexus.find(n => n.cores > 0 && isGW(n) && (CARDS[n.id].families || []).includes(spec.orNexus)) || null : null;
@@ -5313,7 +5313,7 @@ async function pickOppSpirits(c, L, n, text) {                       // up to n 
 Object.assign(FX_ACTIONS, {
   EXHAUST_OPP: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 3 && (a.bpLe == null || (Number.isInteger(a.bpLe) && a.bpLe >= 0)) && (a.costLe == null || (Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 30)) && (a.noSoul == null || a.noSoul === true) && (a.nonBrave == null || a.nonBrave === true) && (a.nexus == null || a.nexus === true) && (a.lv == null || [1, 2, 3].includes(a.lv)),      // v256 lv: "a LV1 Spirit"
     txt: a => `exhaust ${a.n === 1 ? 'an' : 'up to ' + a.n} opposing Spirit${a.n === 1 ? '' : 's'}${a.nexus ? '/Nexus' + (a.n === 1 ? '' : 'es') : ''}${a.costLe != null ? ' with cost ' + a.costLe + ' or less' : ''}${a.bpLe != null ? ' with ' + a.bpLe + ' BP or less' : ''}`,
-    cands: (c, a) => (a.nexus ? c.opp.spirits.concat(c.opp.nexus) : c.opp.spirits).filter(t => !t.exhausted && (!fxImmune(c.opp, t) || exhUnprev(c)) && (a.costLe == null || CARDS[t.id].cost <= a.costLe) && (a.bpLe == null || (CARDS[t.id].type !== 'Nexus' && bpOf(t) <= a.bpLe)) && !(a.noSoul && t.soul) && !(a.nonBrave && t.brave) && (a.lv == null || (CARDS[t.id].type === 'Spirit' && lvNo(t) === a.lv))),      // v256 lv; v0.197 noSoul: "without (Soul Core) on it"
+    cands: (c, a) => (a.nexus ? c.opp.spirits.concat(c.opp.nexus) : c.opp.spirits).filter(t => !t.exhausted && (!fxImmune(c.opp, t) || exhUnprev(c)) && (a.costLe == null || ccost(CARDS[t.id], t) <= a.costLe) && (a.bpLe == null || (CARDS[t.id].type !== 'Nexus' && bpOf(t) <= a.bpLe)) && !(a.noSoul && t.soul) && !(a.nonBrave && t.brave) && (a.lv == null || (CARDS[t.id].type === 'Spirit' && lvNo(t) === a.lv))),      // v256 lv; v0.197 noSoul: "without (Soul Core) on it"
     can: (c, a) => FX_ACTIONS.EXHAUST_OPP.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.EXHAUST_OPP.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
@@ -5338,7 +5338,7 @@ Object.assign(FX_ACTIONS, {
     } },
   HEAVY_EXHAUST_OPP: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 3 && (a.exhaustedOnly == null || a.exhaustedOnly === true) && (a.costLe == null || (Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 20)) && (a.per == null || perOk(a.per)) && (a.perRemoved == null || (Number.isInteger(a.perRemoved) && a.perRemoved >= 2 && a.perRemoved <= 5 && a.per == null)) && (a.nexus == null || a.nexus === true),      // v588 nexus: "an opposing Spirit/Nexus"; v476 perRemoved: "for each N cards banished, heavy exhaust an opposing Spirit" (after REMOVE_OPP_TRASH, use {if:{prev:true}}); v189 per: "target an opposing Spirit for each <X> you control"
     txt: a => a.per ? 'heavy exhaust an opposing Spirit for each matching card you control' : `heavy exhaust ${a.n === 1 ? 'an' : 'up to ' + a.n} ${a.exhaustedOnly ? 'exhausted ' : ''}opposing Spirit${a.nexus ? '/Nexus' : ''}${a.n === 1 ? '' : 's'}`,
-    cands: (c, a) => c.opp.spirits.concat(a && a.nexus ? c.opp.nexus : []).filter(t => !t.heavy && (!fxImmune(c.opp, t) || exhUnprev(c)) && (!a || !a.exhaustedOnly || t.exhausted) && (!a || a.costLe == null || CARDS[t.id].cost <= a.costLe)),      // v0.195 exhaustedOnly: "target an opposing exhausted Spirit"
+    cands: (c, a) => c.opp.spirits.concat(a && a.nexus ? c.opp.nexus : []).filter(t => !t.heavy && (!fxImmune(c.opp, t) || exhUnprev(c)) && (!a || !a.exhaustedOnly || t.exhausted) && (!a || a.costLe == null || ccost(CARDS[t.id], t) <= a.costLe)),      // v0.195 exhaustedOnly: "target an opposing exhausted Spirit"
     can: (c, a) => (a.per == null || perCount(c.p, a.per) > 0) && FX_ACTIONS.HEAVY_EXHAUST_OPP.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.HEAVY_EXHAUST_OPP.cands(c, a), nR = a.perRemoved ? Math.min(3, Math.floor((c.ctx.removedN || 0) / a.perRemoved)) : null; if (!L.length || nR === 0) { c.ctx.did = false; return; }
@@ -5351,7 +5351,7 @@ Object.assign(FX_ACTIONS, {
   /* v198 EXHAUST_EITHER "Target an opposing Spirit. If it is refreshed, exhaust it; if it's exhausted, heavy exhaust it" */
   EXHAUST_EITHER: { chk: a => (a.match == null || hasMatch(a.match)) && (a.costLe == null || (Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 20)),
     txt: a => 'target an opposing Spirit; exhaust it if it is refreshed, heavy exhaust it if it is exhausted',
-    cands: (c, a) => c.opp.spirits.filter(t => !fxImmune(c.opp, t) && (!a || a.costLe == null || CARDS[t.id].cost <= a.costLe) && (!a || !a.match || fxMatch(CARDS[t.id], a.match, t))),
+    cands: (c, a) => c.opp.spirits.filter(t => !fxImmune(c.opp, t) && (!a || a.costLe == null || ccost(CARDS[t.id], t) <= a.costLe) && (!a || !a.match || fxMatch(CARDS[t.id], a.match, t))),
     can: (c, a) => FX_ACTIONS.EXHAUST_EITHER.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.EXHAUST_EITHER.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
@@ -5414,7 +5414,7 @@ Object.assign(FX_ACTIONS, {
   /* "send an opposing Spirit/Ultimate to the Removed Zone" (cores go to its Reserve; Tokens return to the supply instead) */
   SEND_REMOVED: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 10 && (a.costLe == null || Number.isInteger(a.costLe)) && (a.exhaustedOnly == null || a.exhaustedOnly === true) && (a.match == null || hasMatch(a.match)) && (a.armor == null || a.armor === true),
     txt: a => `send ${a.n === 1 ? 'an' : a.n} opposing ${a.exhaustedOnly ? 'exhausted ' : ''}Spirit${a.n === 1 ? '' : 's'}${a.costLe != null ? ' with cost ' + a.costLe + ' or less' : ''} to the Removed Zone`,
-    cands: (c, a) => c.opp.spirits.filter(t => !fxImmune(c.opp, t, a.armor ? c : undefined) && (!a.match || fxMatch(CARDS[t.id], a.match, t)) && (a.costLe == null || CARDS[t.id].cost <= a.costLe) && (!a.exhaustedOnly || t.exhausted)),
+    cands: (c, a) => c.opp.spirits.filter(t => !fxImmune(c.opp, t, a.armor ? c : undefined) && (!a.match || fxMatch(CARDS[t.id], a.match, t)) && (a.costLe == null || ccost(CARDS[t.id], t) <= a.costLe) && (!a.exhaustedOnly || t.exhausted)),
     can: (c, a) => FX_ACTIONS.SEND_REMOVED.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.SEND_REMOVED.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
@@ -5482,7 +5482,7 @@ const turnAllSide = p => { for (const s of p.spirits) turnAllStamp(s); };
 FX_ACTIONS.CANT_BLOCK_OPP_ALL = {
   chk: a => Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 30 && Object.keys(a).every(k => ['do', 'if', 'costLe'].includes(k)),
   txt: a => `during this turn, every opposing Spirit with cost ${a.costLe} or less can't block`,
-  cands: (c, a) => c.opp.spirits.filter(s => CARDS[s.id].cost <= a.costLe && !fxImmune(c.opp, s, c)),
+  cands: (c, a) => c.opp.spirits.filter(s => ccost(CARDS[s.id], s) <= a.costLe && !fxImmune(c.opp, s, c)),
   can: (c, a) => FX_ACTIONS.CANT_BLOCK_OPP_ALL.cands(c, a).length > 0,
   run: async (c, a) => { const L = FX_ACTIONS.CANT_BLOCK_OPP_ALL.cands(c, a); c.ctx.did = L.length > 0; for (const t of L) t.noBlockT = G.turnNo; turnAll(c, c.opp.key, { sets: { noBlockT: 'turn' } }, { costLe: a.costLe }, true);
     if (L.length) log(`${CARDS[c.src.id].name}: ${L.length} opposing Spirit${L.length === 1 ? '' : 's'} can't block during this turn.`); } };
@@ -5534,7 +5534,7 @@ Object.assign(FX_ACTIONS, {
     } },
   OPP_CORES_TO_TRASH: { chk: a => a.untilOne === true ? (a.total == null && a.costLe == null && a.perSubjCost == null) : (a.untilOne == null && (a.perSubjCost === true ? a.total == null : Number.isInteger(a.total) && a.total >= 1 && a.total <= 10) && (a.costLe == null || (Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 30))) && (a.ignoreImmune == null || (a.ignoreImmune === true && a.untilOne == null)),      // v572 ignoreImmune "can't be prevented by opposing effects" (no soul immunity, no core-safe cap); v271 untilOne: "send all but one of the Cores on one of the opposing Spirits to the Trash"
     txt: a => a.untilOne ? 'send all but one core from an opposing Spirit to the Trash' : a.perSubjCost ? "send cores equal to that Spirit's cost from any opposing Spirits/Ultimates to the Trash" : `send ${a.total} core${a.total === 1 ? '' : 's'} from any opposing Spirits/Ultimates to the Trash`,      // v630 perSubjCost: as many cores as the subject's cost
-    cands: (c, a) => c.opp.spirits.filter(t => t.cores > (a && a.untilOne ? 1 : 0) && (a && a.ignoreImmune || !fxImmune(c.opp, t)) && (a == null || a.costLe == null || CARDS[t.id].cost <= a.costLe)),
+    cands: (c, a) => c.opp.spirits.filter(t => t.cores > (a && a.untilOne ? 1 : 0) && (a && a.ignoreImmune || !fxImmune(c.opp, t)) && (a == null || a.costLe == null || ccost(CARDS[t.id], t) <= a.costLe)),
     can: (c, a) => FX_ACTIONS.OPP_CORES_TO_TRASH.cands(c, a).length > 0,
     run: async (c, a) => {
       let moved = 0;
@@ -5636,7 +5636,7 @@ Object.assign(FX_ACTIONS, {
      {targets:T, each:K}: up to T different Spirits lose up to K cores each; {total:N}: N cores one by one from any Spirits. drawPerDepleted: draw 1 for each Spirit depleted by this (Vaplus). */
   OPP_CORES_TO_RESERVE: { chk: a => (a.eachPerNexus == null || (a.eachPerNexus === true && a.targets === 1 && a.each === 1)) && ((Number.isInteger(a.targets) && a.targets >= 1 && a.targets <= 3 && Number.isInteger(a.each) && a.each >= 0 && a.each <= 5) || (Number.isInteger(a.total) && a.total >= 1 && a.total <= 7) || a.perSource != null || a.allTargets === true) && (a.drawPerDepleted == null || typeof a.drawPerDepleted === 'boolean') && (a.costLe == null || (Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 30)) && (a.perSource == null || ['own', 'oppColors', 'nexus', 'srcLv', 'ownSymColors'].includes(a.perSource)) && (a.allTargets == null || (a.allTargets === true && Number.isInteger(a.each) && a.each >= 1 && a.each <= 5)) && (a.perMatch == null || (a.perSource === 'own' && typeof a.perMatch === 'object')),      // v196 costLe: "target an opposing Cost N or less Spirit"
     txt: a => a.total ? `send ${a.total} cores from any opposing Spirits/Ultimates to the Reserve` : `send ${a.each} core${a.each === 1 ? '' : 's'} ${a.targets > 1 ? 'each from ' + a.targets + ' opposing Spirits/Ultimates' : 'from an opposing Spirit/Ultimate'} to the Reserve${a.drawPerDepleted ? ', and draw a card for each depleted target' : ''}`,
-    cands: (c, a) => c.opp.spirits.filter(t => t.cores > 0 && !fxImmune(c.opp, t) && (a == null || a.costLe == null || CARDS[t.id].cost <= a.costLe)),
+    cands: (c, a) => c.opp.spirits.filter(t => t.cores > 0 && !fxImmune(c.opp, t) && (a == null || a.costLe == null || ccost(CARDS[t.id], t) <= a.costLe)),
     can: (c, a) => FX_ACTIONS.OPP_CORES_TO_RESERVE.cands(c, a).length > 0,
     run: async (c, a) => {
       const hit = new Set(); let moved = 0;
@@ -6588,7 +6588,7 @@ FX_ACTIONS.UNBLOCKABLE_PICK = { chk: a => invokeMatchOK(a.match) && (a.bpLe == n
   const tChk = B.chk, tCands = B.cands, tTxt = B.txt; const tRun = B.run;
   const tb = a => { const o = Object.assign({}, a); delete o.costTotalLe; return o; };
   B.chk = a => (a.costTotalLe == null || (Number.isInteger(a.costTotalLe) && a.costTotalLe >= 1 && a.costTotalLe <= 30 && a.upTo === true && a.n === 2 && a.kind === 'spirit' && a.costLe == null)) && tChk(tb(a));
-  B.cands = (c, a) => tCands(c, tb(a)).filter(t => a.costTotalLe == null || CARDS[t.id].cost <= a.costTotalLe);
+  B.cands = (c, a) => tCands(c, tb(a)).filter(t => a.costTotalLe == null || ccost(CARDS[t.id], t) <= a.costTotalLe);
   B.txt = a => tTxt(tb(a)) + (a.costTotalLe != null ? ` (up to two, total cost ${a.costTotalLe} or less)` : '');
   /* bpOrGe (with bpLe): "5000 BP or less or 8000 BP or more" */
   const oChk = B.chk, oCands = B.cands, oTxt = B.txt;
@@ -6600,7 +6600,7 @@ FX_ACTIONS.UNBLOCKABLE_PICK = { chk: a => invokeMatchOK(a.match) && (a.bpLe == n
     if (a.costTotalLe == null) return tRun(c, a);
     const got = []; let sum = 0;
     for (let j = 0; j < 2; j++) {
-      const rest = B.cands(c, a).filter(x => !got.includes(x) && sum + CARDS[x.id].cost <= a.costTotalLe);
+      const rest = B.cands(c, a).filter(x => !got.includes(x) && sum + ccost(CARDS[x.id], x) <= a.costTotalLe);
       if (!rest.length || (j > 0 && c.p.cpu === false && !await ask({ title: `✨ ${esc(CARDS[c.src.id].name)}`, html: 'Return another one?', buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'blue', value: false }] }))) break;
       const t = await fxPickTarget(c, rest, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the opposing Spirit to return (${j + 1}/2, total cost ${a.costTotalLe} or less).`);
       if (!t) break;
@@ -6675,7 +6675,7 @@ FX_ACTIONS.UNBLOCKABLE_PICK = { chk: a => invokeMatchOK(a.match) && (a.bpLe == n
     && [a.exhaustedOnly, a.keepOne, a.untilOne, a.fighting, a.eachLegacy, a.blockerOnly].every(v => v == null || v === true) && upOk(a.upgrade) && (a.eachPer == null || perOk(a.eachPer));
   const base = a => { const o = Object.assign({}, a); for (const k of NEW) delete o[k]; if (a.untilOne) o.each = 1; return o; };
   O.chk = a => a && a.allTargets ? oChk(a) : has(a) ? ok(a) && oChk(base(a)) : oChk(a);
-  O.cands = (c, a) => a && a.allTargets ? oCands(c, a) : has(a) ? (upOn(c, a) && a.upgrade.soul ? c.opp.spirits.filter(t => (t.cores > 0 || t.soul) && !fxImmune(c.opp, t)) : oCands(c)).filter(t => (a.costLe == null || CARDS[t.id].cost <= a.costLe) && (!a.exhaustedOnly || t.exhausted || (upOn(c, a) && a.upgrade.anyTarget))
+  O.cands = (c, a) => a && a.allTargets ? oCands(c, a) : has(a) ? (upOn(c, a) && a.upgrade.soul ? c.opp.spirits.filter(t => (t.cores > 0 || t.soul) && !fxImmune(c.opp, t)) : oCands(c)).filter(t => (a.costLe == null || ccost(CARDS[t.id], t) <= a.costLe) && (!a.exhaustedOnly || t.exhausted || (upOn(c, a) && a.upgrade.anyTarget))
     && (a.coresLe == null || totalCores(t) <= a.coresLe) && (!(a.keepOne || a.untilOne) || totalCores(t) > 1) && (!a.fighting || t === G.attacker || t === G.blocker) && (!a.blockerOnly || t === G.blocker)) : oCands(c);
   O.can = (c, a) => a && a.allTargets ? oCan(c, a) : has(a) ? O.cands(c, a).length > 0 : oCan(c, a);
   O.txt = a => a && a.allTargets ? oTxt(a) : has(a) ? (a.untilOne ? 'send cores from an opposing ' : `send ${a.each} core${a.each === 1 ? '' : 's'} from an opposing `)
@@ -6840,7 +6840,7 @@ Object.assign(FX_ACTIONS, {
       for (const k of COLORS.filter(k => (symbolsOn(c.p)[k] || 0) >= 1)) {
         const cands = c.opp.spirits.filter(s => !gone.includes(s) && !fxImmune(c.opp, s) && fxMatch(CARDS[s.id], { color: [k] }, s));
         if (!cands.length) continue;
-        const t = c.p.cpu ? cands.slice().sort((x, y) => CARDS[x.id].cost - CARDS[y.id].cost)[0] : await fxPickTarget(c, cands, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap an opposing ${k} Spirit/Ultimate to destroy (glowing).`);
+        const t = c.p.cpu ? cands.slice().sort((x, y) => ccost(CARDS[x.id], x) - ccost(CARDS[y.id], y))[0] : await fxPickTarget(c, cands, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap an opposing ${k} Spirit/Ultimate to destroy (glowing).`);
         if (!t) continue;
         gone.push(t); log(`${CARDS[c.src.id].name}: ${CARDS[t.id].name} is destroyed (${k}).`);
         removeSpirit(c.opp, t, 'destroyed', true);
@@ -6970,7 +6970,7 @@ Object.assign(FX_ACTIONS, {
   /* v539 DESTROY_PIERCE_ARMOR {costLe}: "destroy an opposing Cost N or less Spirit. This effect can only be prevented by 'Armor'-named effects" (BS74-059). A target is skipped only when it is immune AND has an Armor-named keyword; any other immunity is pierced. */
   DESTROY_PIERCE_ARMOR: { chk: a => Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 30 && Object.keys(a).every(k => ['do', 'if', 'costLe'].includes(k)),
     txt: a => `destroy an opposing Cost ${a.costLe} or less Spirit; only Armor-named effects can prevent it`,
-    cands: (c, a) => c.opp.spirits.filter(t => CARDS[t.id].cost <= a.costLe && !(fxImmune(c.opp, t, { p: c.p, src: c.src }) && ['Armor', 'Heavy Armor', 'Ultra Heavy Armor'].some(k => cardHasKeyword(CARDS[t.id], k)))),
+    cands: (c, a) => c.opp.spirits.filter(t => ccost(CARDS[t.id], t) <= a.costLe && !(fxImmune(c.opp, t, { p: c.p, src: c.src }) && ['Armor', 'Heavy Armor', 'Ultra Heavy Armor'].some(k => cardHasKeyword(CARDS[t.id], k)))),
     can: (c, a) => FX_ACTIONS.DESTROY_PIERCE_ARMOR.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.DESTROY_PIERCE_ARMOR.cands(c, a); c.ctx.did = false; if (!L.length) return;
@@ -7048,7 +7048,7 @@ function allHaveOK(owner, q) {
   const N = FX_ACTIONS.CANT_ATTACK_BLOCK, nChk = N.chk, nCands = N.cands, nRun = N.run, nTxt = N.txt;
   const okN = a => (a.turn == null || a.turn === true) && (a.costLe == null || (Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 30));
   N.chk = a => nChk(a) && okN(a);
-  N.cands = (c, a) => nCands(c, a).filter(t => !a || a.costLe == null || CARDS[t.id].cost <= a.costLe);
+  N.cands = (c, a) => nCands(c, a).filter(t => !a || a.costLe == null || ccost(CARDS[t.id], t) <= a.costLe);
   N.can = (c, a) => N.cands(c, a).length > 0;
   N.txt = a => a.turn ? `during this turn, ${a.n === 1 ? 'an opposing Spirit/Ultimate' : a.n + ' opposing Spirits/Ultimates'}${a.costLe != null ? ' with cost ' + a.costLe + ' or less' : ''} can't attack/block` : nTxt(a);
   N.run = async (c, a) => {
@@ -7259,7 +7259,7 @@ Object.assign(FX_ACTIONS, {
       for (const n of L) { n.exhausted = true; log(`${poss(c.p)} ${CARDS[n.id].name} is exhausted.`); }
       let gone = 0;
       for (let j = 0; j < L.length; j++) {
-        const cands = c.opp.spirits.filter(s => CARDS[s.id].cost <= a.costLe);
+        const cands = c.opp.spirits.filter(s => ccost(CARDS[s.id], s) <= a.costLe);
         if (!cands.length) break;
         const t = await fxPickTarget(c, cands, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap an opposing Cost ${a.costLe} or less Spirit to destroy (glowing).`);
         if (!t) break;
@@ -7299,7 +7299,7 @@ Object.assign(FX_ACTIONS, {
     txt: a => `during this battle the Cost ${a.costIs} Spirits bounce an opposing ${a.bpLe} BP or less Spirit after winning the comparison`,
     can: c => c.p.spirits.length > 0,
     run: async (c, a) => {
-      const L = c.p.spirits.filter(s => CARDS[s.id].cost === a.costIs); if (!L.length) { c.ctx.did = false; return; }
+      const L = c.p.spirits.filter(s => ccost(CARDS[s.id], s) === a.costIs); if (!L.length) { c.ctx.did = false; return; }
       for (const t of L) t.winBounce = { battleNo: G.battleNo || 0, bpLe: a.bpLe };
       c.ctx.did = true;
       log(`${CARDS[c.src.id].name}: the Cost ${a.costIs} Spirits win the comparison bounce? armed for this battle.`);
@@ -7435,7 +7435,7 @@ FX_ACTIONS.NO_BP_DESTROY = { chk: () => true, txt: () => "can't be destroyed by 
   run: async c => { c.src.noBpDestroy = G.battleNo; log(`${CARDS[c.src.id].name} can't be destroyed by BP comparison during this battle.`); } };
 /* v162 "target an opposing <costLe> Spirit. It must attack at the start of the step if possible": mark mustAtk = turn number; startAttackFx (09-cpu) makes it attack once the Start steps are over */
 FX_ACTIONS.MUST_ATTACK_OPP = { chk: a => a.costLe == null || (Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 30), txt: a => `an opposing ${a.costLe != null ? 'Cost ' + a.costLe + ' or less ' : ''}Spirit must attack at the start of the step if possible`,
-  cands: (c, a) => c.opp.spirits.filter(t => !t.exhausted && !fxImmune(c.opp, t) && (a.costLe == null || CARDS[t.id].cost <= a.costLe)),
+  cands: (c, a) => c.opp.spirits.filter(t => !t.exhausted && !fxImmune(c.opp, t) && (a.costLe == null || ccost(CARDS[t.id], t) <= a.costLe)),
   can: (c, a) => FX_ACTIONS.MUST_ATTACK_OPP.cands(c, a).length > 0,
   run: async (c, a) => {
     const L = FX_ACTIONS.MUST_ATTACK_OPP.cands(c, a), t = L.length && await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the opposing Spirit (glowing).`);
@@ -7446,7 +7446,7 @@ FX_ACTIONS.CANT_BLOCK_OPP = { ...fxOppMark('CANT_BLOCK_OPP', 'noBlockB', () => G
 (() => {      // v159 n (1-3 targets) and costLe: "target three opposing Cost 6 or less Spirits. During this battle, they can't block"
   const B = FX_ACTIONS.CANT_BLOCK_OPP, bRun = B.run;
   B.chk = a => (a.n == null || (Number.isInteger(a.n) && a.n >= 1 && a.n <= 3)) && (a.costLe == null || (Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 30)) && (a.lv == null || a.lv === 1);      // v165 lv:1 "an opposing LV1 Spirit"
-  B.cands = (c, a) => c.opp.spirits.filter(t => G.attacker && !fxImmune(c.opp, t) && (!a || a.costLe == null || CARDS[t.id].cost <= a.costLe) && (!a || a.lv == null || lvNo(t) === a.lv));
+  B.cands = (c, a) => c.opp.spirits.filter(t => G.attacker && !fxImmune(c.opp, t) && (!a || a.costLe == null || ccost(CARDS[t.id], t) <= a.costLe) && (!a || a.lv == null || lvNo(t) === a.lv));
   B.can = (c, a) => B.cands(c, a).length > 0;
   B.txt = a => `during this battle, ${a.n > 1 ? a.n + ' opposing Spirits' : 'an opposing Spirit'}${a.costLe != null ? ' with cost ' + a.costLe + ' or less' : ''} can't block`;
   B.run = async (c, a) => {
@@ -7639,7 +7639,7 @@ Object.assign(FX_ACTIONS, {
     run: async (c, a) => { let k = 0; for (let j = 0; j < a.n; j++) if (voidCore(c.p, c.src)) k++; if (k) log(`${CARDS[c.src.id].name} gets +${k} core${k === 1 ? '' : 's'}.`); } },
   REFRESH_SPIRIT: { chk: a => (a.subject == null || (a.subject === true && a.match == null && a.self == null && a.other == null && a.perBp == null && a.perN == null)) && (a.match == null || hasMatch(a.match)) && (a.self == null || (a.self === true && a.match == null)) && (a.noAttack == null || a.noAttack === true) && (a.other == null || (a.other === true && a.self == null)) && (a.sameCostAttacker == null || a.sameCostAttacker === true) && (a.perBp == null || (Number.isInteger(a.perBp) && a.perBp >= 10000 && a.perBp <= 50000 && a.perBp % 1000 === 0 && a.self == null)) && (a.perN == null || (Number.isInteger(a.perN) && a.perN >= 1 && a.perN <= 4 && a.per != null && perOk(a.per) && a.self == null && a.bp == null && a.noAttack == null)) && (a.per == null || a.perN != null) && (a.count == null || (Number.isInteger(a.count) && a.count >= 2 && a.count <= 4 && a.self == null && a.perN == null && a.perBp == null)) && (a.all == null || (a.all === true && a.self == null && a.count == null && a.perN == null && a.perBp == null && a.bp == null)) && (a.both == null || (a.both === true && a.all === true)) && (a.drawGe == null || (Number.isInteger(a.drawGe) && a.drawGe >= 2 && a.drawGe <= 5 && a.all === true && a.both == null)) && (a.bp == null || (a.bp && Number.isInteger(a.bp.n) && a.bp.n >= 1000 && a.bp.n <= 5000 && a.bp.n % 1000 === 0 && (a.bp.oppAttackStep == null || a.bp.oppAttackStep === true))) && (a.sameFamily == null || (a.sameFamily === true && a.count != null && a.match == null)),      // v0.233 sameFamily: "Target a family. Refresh N of your Spirits in it"; v0.195 bp {n, oppAttackStep}: "refresh it, and during this turn it gains +n BP" (only in the opposing Attack Step with oppAttackStep); v193 sameCostAttacker: "with the same cost as that Spirit"; v195 perBp: "for every N BP this Spirit has"
     txt: a => `refresh one of your ${a.match ? 'matching ' : ''}Spirits`,
-    cands: (c, a) => c.p.spirits.filter(s => s.exhausted && (!a || !a.subject || s === c.ctx.subject) && (!a || !a.self || s === c.src) && (!a || !a.other || s !== c.src) && (!a || !a.match || fxMatch(CARDS[s.id], a.match)) && (!a || !a.sameCostAttacker || (G.attacker && CARDS[G.attacker.id].cost === CARDS[s.id].cost))),
+    cands: (c, a) => c.p.spirits.filter(s => s.exhausted && (!a || !a.subject || s === c.ctx.subject) && (!a || !a.self || s === c.src) && (!a || !a.other || s !== c.src) && (!a || !a.match || fxMatch(CARDS[s.id], a.match)) && (!a || !a.sameCostAttacker || (G.attacker && CARDS[G.attacker.id].cost === ccost(CARDS[s.id], s)))),
     can: (c, a) => FX_ACTIONS.REFRESH_SPIRIT.cands(c, a).length > 0 || (a && a.both && c.opp.spirits.some(s => s.exhausted && fxMatch(CARDS[s.id], a.match, s))),
     run: async (c, a) => {
       if (a.all) {      // v307 "Refresh all <match> Spirits" (both: either player's)
@@ -8279,7 +8279,7 @@ Object.assign(FX_ACTIONS, {
   /* v0.183 (schema 38) "Destroy a Nexus" / "Destroy an exhausted Spirit you or the opponent controls": either side is a legal target for a person; the CPU only picks an opposing one (it never destroys its own card) */
   DESTROY_ANY: { chk: a => (a.kind === 'nexus' || (a.kind === 'spirit' && (a.exhaustedOnly === true || a.costLeSymbol != null || (Number.isInteger(a.bpLe) && a.bpLe >= 1000 && a.bpLe <= 100000)))) && (a.costLeSymbol == null || (a.kind === 'spirit' && a.costLe == null && a.oppOnly === true && ['red', 'purple', 'green', 'white', 'yellow', 'blue'].includes(a.costLeSymbol))) && (a.oppOnly == null || (a.oppOnly === true && a.kind === 'spirit')) && (a.costLe == null || (a.kind === 'spirit' && Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 30)) && (a.noTR == null || (a.noTR === true && a.kind === 'nexus')) && (a.braveOnly == null || (a.braveOnly === true && a.kind === 'spirit' && a.oppOnly === true)) && (a.drawIfDone == null || (a.drawIfDone === true && a.kind === 'nexus')) && Object.keys(a).every(k => ['do', 'kind', 'exhaustedOnly', 'bpLe', 'costLe', 'costLeSymbol', 'oppOnly', 'drawIfOpp', 'noTR', 'drawIfDone', 'braveOnly', 'if'].includes(k)),
     txt: a => a.kind === 'nexus' ? 'destroy 1 ' + (a.noTR ? 'Nexus not in True Release' : 'Nexus') + ' (yours or the opponent\'s)' + (a.drawIfDone ? '; if one is destroyed, draw a card' : '') + (a.drawIfOpp ? '; if it was an opposing Nexus, draw a card' : '') : `destroy 1 ${a.bpLe ? a.bpLe + ' BP or less' : 'exhausted'} Spirit (yours or the opponent\'s)`,
-    cands: (c, a) => (c.p.cpu || a.oppOnly ? [c.opp] : [c.opp, c.p]).flatMap(q => (a.kind === 'nexus' ? q.nexus.filter(x => !a.noTR || !(CARDS[x.id].trueRelease && lvNo(x) >= 2)) : q.spirits.filter(s => (!a.exhaustedOnly || s.exhausted) && (!a.braveOnly || s.brave) && (!a.bpLe || bpOf(s) <= a.bpLe) && (a.costLe == null || CARDS[s.id].cost <= a.costLe) && (a.costLeSymbol == null || CARDS[s.id].cost <= (symbolsOn(c.p)[a.costLeSymbol] || 0))))),      // v299 costLe; v301 costLeSymbol: cost <= your Field symbols of that colour, oppOnly
+    cands: (c, a) => (c.p.cpu || a.oppOnly ? [c.opp] : [c.opp, c.p]).flatMap(q => (a.kind === 'nexus' ? q.nexus.filter(x => !a.noTR || !(CARDS[x.id].trueRelease && lvNo(x) >= 2)) : q.spirits.filter(s => (!a.exhaustedOnly || s.exhausted) && (!a.braveOnly || s.brave) && (!a.bpLe || bpOf(s) <= a.bpLe) && (a.costLe == null || ccost(CARDS[s.id], s) <= a.costLe) && (a.costLeSymbol == null || ccost(CARDS[s.id], s) <= (symbolsOn(c.p)[a.costLeSymbol] || 0))))),      // v299 costLe; v301 costLeSymbol: cost <= your Field symbols of that colour, oppOnly
     can: (c, a) => FX_ACTIONS.DESTROY_ANY.cands(c, a).length > 0,
     run: async (c, a) => {
       const t = await fxPickTarget(c, FX_ACTIONS.DESTROY_ANY.cands(c, a), `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the ${a.kind === 'nexus' ? 'Nexus' : 'Spirit'} to destroy (glowing).`);
@@ -8480,12 +8480,12 @@ Object.assign(FX_ACTIONS, {
   /* v0.45 "for each differently named <family> family Brave you control, send an opposing Life to the Trash" (Agateram Unleash).
      Braves counted: combined on your Spirits/Nexuses and Brave cards on the Field as Spirits; distinct names. Not damage: one Burst check. */
   DESTROY_TOTAL: { chk: a => (a.boost == null || (typeof a.boost === 'object' && (a.boost.perCounter != null || a.boost.counterGe != null))) && (a.max == null || (Number.isInteger(a.max) && a.max >= 1 && a.max <= 10)) && Number.isInteger(a.total) && (a.byCost === true ? a.total >= 1 && a.total <= 30 : a.total >= 1000 && a.total <= 100000), txt: a => a.byCost ? `destroy any number of opposing Spirits/Ultimates up to a total cost of ${a.total}` : `destroy any number of opposing Spirits up to a total of ${a.total} BP`,
-    cands: (c, budget, a) => c.opp.spirits.filter(s => (a && a.byCost ? CARDS[s.id].cost : bpOf(s)) <= budget),
+    cands: (c, budget, a) => c.opp.spirits.filter(s => (a && a.byCost ? ccost(CARDS[s.id], s) : bpOf(s)) <= budget),
     can: (c, a) => FX_ACTIONS.DESTROY_TOTAL.cands(c, a.total + dtBoost(c, a), a).length > 0,
     run: async (c, a) => {
       let budget = a.total + dtBoost(c, a); const picked = [];       // v0.41: boost = { counterGe, n } (Dana Draw)
       for (let g = 0; g < (a.max || 10); g++) {      // v0.197 max: "up to three"
-        const val = x => (a.byCost ? CARDS[x.id].cost : bpOf(x)), L = FX_ACTIONS.DESTROY_TOTAL.cands(c, budget, a).filter(s => !picked.includes(s)); if (!L.length) break;
+        const val = x => (a.byCost ? ccost(CARDS[x.id], x) : bpOf(x)), L = FX_ACTIONS.DESTROY_TOTAL.cands(c, budget, a).filter(s => !picked.includes(s)); if (!L.length) break;
         let t;
         if (c.p.cpu) t = L.slice().sort((x, y) => (val(y) - val(x)) || (y.cores - x.cores))[0];
         else {
@@ -8917,7 +8917,7 @@ FX_ACTIONS.NEXUS_ALL_TO_HAND = {
 FX_ACTIONS.MUST_ATTACK_ALL_OPP = {
   chk: a => Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 30 && Object.keys(a).every(k => ['do', 'if', 'costLe'].includes(k)),
   txt: a => `every opposing Cost ${a.costLe} or less Spirit must attack at the start of the step if possible`,
-  cands: (c, a) => c.opp.spirits.filter(t => !t.exhausted && !fxImmune(c.opp, t) && CARDS[t.id].cost <= a.costLe),
+  cands: (c, a) => c.opp.spirits.filter(t => !t.exhausted && !fxImmune(c.opp, t) && ccost(CARDS[t.id], t) <= a.costLe),
   can: (c, a) => FX_ACTIONS.MUST_ATTACK_ALL_OPP.cands(c, a).length > 0,
   run: async (c, a) => {
     const L = FX_ACTIONS.MUST_ATTACK_ALL_OPP.cands(c, a); c.ctx.did = L.length > 0;
@@ -8955,7 +8955,7 @@ FX_ACTIONS.TREAT_HIGHEST_ALL = {
 FX_ACTIONS.CANT_ATTACK_BLOCK_ALL = {
   chk: a => Object.keys(a).every(k => ['do', 'if', 'costLe', 'costIn', 'opp'].includes(k)) && (a.opp === true ? a.costLe == null && a.costIn == null : ((Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 30) !== (Array.isArray(a.costIn) && a.costIn.length > 0 && a.costIn.every(Number.isInteger)))),
   txt: a => a.opp ? "during this turn, every opposing Spirit can't attack/block" : `during this turn, all Spirits with cost ${a.costLe != null ? a.costLe + ' or less' : a.costIn.join('/')} can't attack/block`,
-  cands: (c, a) => (a.opp ? [c.opp] : [c.p, c.opp]).flatMap(side => side.spirits.filter(s => !s.noAB && (a.opp || (a.costLe != null ? CARDS[s.id].cost <= a.costLe : a.costIn.includes(CARDS[s.id].cost))) && (side === c.p || !fxImmune(c.opp, s, c)))),
+  cands: (c, a) => (a.opp ? [c.opp] : [c.p, c.opp]).flatMap(side => side.spirits.filter(s => !s.noAB && (a.opp || (a.costLe != null ? ccost(CARDS[s.id], s) <= a.costLe : a.costIn.includes(ccost(CARDS[s.id], s)))) && (side === c.p || !fxImmune(c.opp, s, c)))),
   can: (c, a) => FX_ACTIONS.CANT_ATTACK_BLOCK_ALL.cands(c, a).length > 0,
   run: async (c, a) => {
     const L = FX_ACTIONS.CANT_ATTACK_BLOCK_ALL.cands(c, a); c.ctx.did = L.length > 0;
@@ -8993,10 +8993,10 @@ FX_ACTIONS.DISCARD_OPP_REMOVED = {
 FX_ACTIONS.SPIRITS_ALL_TO_HAND = {
   chk: a => Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 30 && Object.keys(a).every(k => ['do', 'if', 'costLe'].includes(k)),
   txt: a => `return every Cost ${a.costLe} or less Spirit to its owner's Hand`,
-  can: c => c.p.spirits.concat(c.opp.spirits).some(s => CARDS[s.id].cost <= 30),
+  can: c => c.p.spirits.concat(c.opp.spirits).some(s => ccost(CARDS[s.id], s) <= 30),
   run: async (c, a) => {
     let k = 0;
-    for (const side of [c.p, c.opp]) for (const x of side.spirits.slice()) { if (CARDS[x.id].cost > a.costLe || (side === c.opp && fxImmune(side, x, c))) continue; bounceCard(side, x, 'hand'); k++; }
+    for (const side of [c.p, c.opp]) for (const x of side.spirits.slice()) { if (ccost(CARDS[x.id], x) > a.costLe || (side === c.opp && fxImmune(side, x, c))) continue; bounceCard(side, x, 'hand'); k++; }
     c.ctx.did = k > 0; if (k) { checkDepletion(c.p); checkDepletion(c.opp); io.view({ type: 'board' }); }
   } };
 
@@ -9264,7 +9264,7 @@ function fxLocked(f) {      // v422 OPP_CAB_FX_LOCK (Nazuma): effects of opposin
   if (foe.fxLockTurn === G.turnNo) return true;
   if (!f.noAB) return false;
   fxLockBusy = true;
-  try { return fieldList(foe).some(src => (CARDS[src.id].effects || []).some(e => e.trigger === 'STATIC' && e.flag === 'OPP_CAB_FX_LOCK' && (!e.lv || e.lv.includes(lvNo(src))) && CARDS[f.id].cost <= foe.count && fxIf(foe, own, e.if, { selfInst: src }))); }
+  try { return fieldList(foe).some(src => (CARDS[src.id].effects || []).some(e => e.trigger === 'STATIC' && e.flag === 'OPP_CAB_FX_LOCK' && (!e.lv || e.lv.includes(lvNo(src))) && ccost(CARDS[f.id], f) <= foe.count && fxIf(foe, own, e.if, { selfInst: src }))); }
   finally { fxLockBusy = false; }
 }
 
@@ -10318,7 +10318,7 @@ FX_ACTIONS.OPP_MAGIC_ACCEL_UNLESS_DESTROY = { chk: a => Object.keys(a).every(k =
   run: async c => {
     const o = c.opp; let pay = false;
     if (o.spirits.length) pay = o.cpu ? o.spirits.length >= 2 : !!await ask({ title: `✨ ${esc(_nm(c))}`, html: "Destroy one of your Spirits? If you don't, you can't use Magic or Accel this battle.", buttons: [{ label: 'Destroy a Spirit', cls: 'primary', value: true }, { label: "Don't", cls: 'blue', value: false }] });
-    if (pay) { const t = o.cpu ? o.spirits.slice().sort((x, y) => CARDS[x.id].cost - CARDS[y.id].cost)[0] : await fxPickTarget({ p: o, opp: c.p, src: c.src, ctx: c.ctx }, o.spirits, 'Tap your Spirit to destroy (glowing).'); if (t) { log(`${poss(o)} ${CARDS[t.id].name} is destroyed.`); removeSpirit(o, t, 'destroyed', true); checkDepletion(o); c.ctx.did = true; return; } }
+    if (pay) { const t = o.cpu ? o.spirits.slice().sort((x, y) => ccost(CARDS[x.id], x) - ccost(CARDS[y.id], y))[0] : await fxPickTarget({ p: o, opp: c.p, src: c.src, ctx: c.ctx }, o.spirits, 'Tap your Spirit to destroy (glowing).'); if (t) { log(`${poss(o)} ${CARDS[t.id].name} is destroyed.`); removeSpirit(o, t, 'destroyed', true); checkDepletion(o); c.ctx.did = true; return; } }
     o.noMagicB = { no: G.battleNo, all: true }; o.noAccelB = G.battleNo; c.ctx.did = true; log(`${_nm(c)}: ${poss(o)} can't use Magic or Accel this battle.`);
   } };
 /* v499 RETURN_OPP_REMOVED {voidIfCostGe?, voidN?}: "return a card from the opposing Removed Zone to the deckbottom. When this effect returns a Cost N or more card, put M cores from the Void to your Spirits." (BS69-031) The CPU takes the most expensive card; the cores go one each to the lowest-core Spirits. */
@@ -10330,7 +10330,7 @@ FX_ACTIONS.RETURN_OPP_REMOVED = { chk: a => Object.keys(a).every(k => ['do', 'if
     const t = c.p.cpu ? L.slice().sort((x, y) => CARDS[y.id].cost - CARDS[x.id].cost)[0] : await chooseCard(c, L, `✨ ${_nm(c)}`, 'Choose a card from the opposing Removed Zone to return to the bottom of their Deck.');
     if (!t || !removeFrom(c.opp.removed, t)) { c.ctx.did = false; return; }
     c.opp.deck.push(t); log(`${_nm(c)}: a card from ${poss(c.opp)} Removed Zone returns to the bottom of their Deck.`);
-    if (a.voidIfCostGe != null && CARDS[t.id].cost >= a.voidIfCostGe) for (let j = 0; j < a.voidN && c.p.spirits.length; j++) {
+    if (a.voidIfCostGe != null && ccost(CARDS[t.id], t) >= a.voidIfCostGe) for (let j = 0; j < a.voidN && c.p.spirits.length; j++) {
       const s = c.p.spirits.slice().sort((x, y) => x.cores - y.cores)[0]; if (!takeFromVoid(c.p, 1)) break; s.cores++; log(`${_nm(c)}: a core moves from the Void to ${CARDS[s.id].name}.`);
     }
     c.ctx.did = true;
@@ -10625,15 +10625,16 @@ function magicDiscount(p, card) {
 }
 FX_ACTIONS.MAGIC_RELIEF_EXHAUST = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'exhaust this Nexus (its cost relief for the Magic card was used)',
   can: () => true,
-  run: async c => { const s = c.ctx.subject; c.ctx.did = false; if (!s || !c.src || c.src.exhausted || G.active !== c.p.key || !c.p.nexus.includes(c.src) || CARDS[s.id].cost < 1) return;
+  run: async c => { const s = c.ctx.subject; c.ctx.did = false; if (!s || !c.src || c.src.exhausted || G.active !== c.p.key || !c.p.nexus.includes(c.src) || ccost(CARDS[s.id], s) < 1) return;
     c.src.exhausted = true; c.ctx.did = true; log(`${CARDS[c.src.id].name} is exhausted: up to two costs of ${CARDS[s.id].name} are treated as paid.`); io.view({ type: 'board' }); } };
 /* v529 STATIC COST_PLUS {n, match}: "(Either Attack Step) the cost of every <match> Spirit in refreshed state you control gets +n" (BS73-070). ccost(card, inst) is the printed cost plus this bonus; fxMatch costGe/costLe read it (a direct CARDS[].cost check elsewhere does not). */
 STATIC_FLAGS.push('COST_PLUS');
 function ccost(card, inst) {
-  if (!inst || !G || G.step !== 5 || inst.exhausted || card.type !== 'Spirit') return card.cost;
-  const p = G.p.player.spirits.includes(inst) ? G.p.player : G.p.opponent.spirits.includes(inst) ? G.p.opponent : null; if (!p) return card.cost;
+  const bc = inst && inst.brave && CARDS[inst.brave.id] ? CARDS[inst.brave.id].cost || 0 : 0;      // a combined Spirit / Nexus adds the Brave's cost (manual p. 34-36, p. 38-39)
+  if (!inst || !G || G.step !== 5 || inst.exhausted || card.type !== 'Spirit') return card.cost + bc;
+  const p = G.p.player.spirits.includes(inst) ? G.p.player : G.p.opponent.spirits.includes(inst) ? G.p.opponent : null; if (!p) return card.cost + bc;
   let n = 0; for (const f of fieldList(p)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'COST_PLUS' && (!e.lv || e.lv.includes(lvNo(f))) && (card.families || []).some(x => (e.match.family || []).includes(x))) n += e.n;
-  return card.cost + n;
+  return card.cost + n + bc;
 }
 
 /* v530 Field Flash: a resolved Magic marked inst.toBottom goes to the deckbottom, inst.toField onto the Field (p.fieldMag, activatable via zone:'field' ACTIVATE; cost {discardSelf:true} moves it to the Trash). */
@@ -10676,7 +10677,7 @@ function changeView(card) {
   return v;
 }
 const effCostM = (p, card) => effCost(p, changeView(card));
-const _chgCands = (p, a) => p.spirits.filter(s => !isUlt(s) && (CARDS[s.id].families || []).includes(a.family) && CARDS[s.id].cost <= a.costLe);
+const _chgCands = (p, a) => p.spirits.filter(s => !isUlt(s) && (CARDS[s.id].families || []).includes(a.family) && ccost(CARDS[s.id], s) <= a.costLe);
 function changeRep(p, inst) {
   const t = inst.chg; inst.chg = null;
   if (!t || !p.spirits.includes(t)) return magicToTrash(p, inst);
