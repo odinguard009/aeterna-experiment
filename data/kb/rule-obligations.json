@@ -412,9 +412,9 @@
       "id": "BRAVE-BY-EFFECT",
       "rule": "A Brave summoned by an effect is a Spirit (Lv1, no cost) and can be combined in a later Main Step.",
       "source": "Eternal manual pp. 34-36",
-      "status": "partial",
-      "note": "Direct combining by an effect (Goibniu LV2) and summon from the Trash are not built; the manual page is read through docs/manual-notes.md (Brave).",
-      "test": "contractor_nuadha_deck.test.mjs:B32"
+      "status": "enforced",
+      "note": "2026-11-13 (PF5.5): built and tested: an effect summons a Brave as a Spirit with its Lv1 cores (SUMMON_HAND / REVEAL_DEPLOY allowBrave, B32), it can be combined later with an own Spirit only (B32b), and Goibniu LV2 summons a Brave from the Trash directly combined (EXHAUST_NEXUS_BRAVE_TRASH, K-1212..K-1214). The earlier note ('not built') was out of date.",
+      "test": "contractor_nuadha_deck.test.mjs:B32b"
     },
     {
       "id": "HEAVY-EXHAUST",
@@ -437,7 +437,7 @@
       "rule": "Cards put onto the Removed Zone by Hermes-deck effects leave their zone; Spirits sent there give their cores to the Reserve; 'when cards are put onto the opposing Removed Zone' effects fire once per put event.",
       "source": "card text of the Hermes deck cards; no Removed Zone rule found in the Eternal manual text read 2026-10-14 (docs/manual-notes.md, Heavy Exhaust / Removed Zone)",
       "status": "partial",
-      "note": "Returning cards from the zone, 'can't use' locks and the Set Aside relation are not built.",
+      "note": "2026-11-13 (PF5.5): returning a card from your Removed Zone to the Hand is built (RETURN_TRASH from 'removed', test G23b). Not built: 'can't use' / 'can't be returned' locks, Change/Advent or Accel from the Removed Zone, Set Aside. 204 of 215 cards that use their Removed Zone this way are partial with a long tail of different wordings (the most common wording is on 3 cards): card work, built with those cards.",
       "test": "contractor_hermes_deck.test.mjs:G23"
     },
     {

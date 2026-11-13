@@ -164,6 +164,11 @@ test('B32 Dian summons a revealed Saga Brave as a Spirit (without paying the cos
   const r = await ev(`const d = sp('${DIAN}', P, 1); for (const i of ['${T0}', '${SPEAR}', '${T1}', '${T3}', '${T4}']) dk(i); await BS.fireFx(P, 'SUMMONED', d); return [ids(P.spirits), P.deck.length, P.revealed.length];`);
   assert.deepEqual(r, [[DIAN, SPEAR], 4, 0]);
 });
+test('B32b PF5.5 BRAVE-BY-EFFECT: the Brave summoned by Dian stays a Spirit with its Lv1 core and can be combined later with an own Spirit, not an opposing one', async () => {
+  const r = await ev(`const d = sp('${DIAN}', P, 1); for (const i of ['${T0}', '${SPEAR}', '${T1}', '${T3}', '${T4}']) dk(i); await BS.fireFx(P, 'SUMMONED', d); const b = P.spirits.find(x => x.id === '${SPEAR}'); const o = sp('${SCOUT}', O, 1);
+    const c0 = b.cores, t = BS.braveTargets(P, b); BS.combineBrave(P, b, d); return [c0, t.includes(d), t.includes(o), d.brave === b, P.spirits.includes(b), d.cores];`);
+  assert.deepEqual(r, [1, true, false, true, false, 2]);
+});
 test('B33 Dian reveals but cannot summon when no Saga Brave is among the four cards', async () => {
   const r = await ev(`const d = sp('${DIAN}', P, 1); for (const i of ['${T0}', '${T1}', '${T3}', '${T4}']) dk(i); await BS.fireFx(P, 'SUMMONED', d); return [ids(P.spirits), P.deck.length];`);
   assert.deepEqual(r, [[DIAN], 4]);

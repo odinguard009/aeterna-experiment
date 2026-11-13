@@ -119,6 +119,12 @@ test('G22 Eudoros: three banished cards put no Hand card away; without Hermes no
   const r = await ev(`const e = sp('${EUDO}', P, 1); for (let i = 0; i < 3; i++) O.trash.push(BS.mkInst('${T4}')); hd('${T5}', O); await BS.fireFx(P, 'SUMMONED', e); return [e.cores, O.removed.length, O.hand.length];`);
   assert.deepEqual(r, [1, 3, 1]);
 });
+test('G23b PF5.5 REMOVED-ZONE: RETURN_TRASH from removed returns a matching card from the Removed Zone to the Hand; a match only in the Trash is not taken', async () => {
+  const r = await ev(`const s = sp('${MEDON}'), A = BS.FX_ACTIONS.RETURN_TRASH, a = { do: 'RETURN_TRASH', from: 'removed', match: { costLe: 1 } }, c = { p: P, opp: O, src: s, ctx: {} };
+    P.removed = [BS.mkInst('${T1}'), BS.mkInst('${T5}')]; P.trash = [BS.mkInst('${T0}')]; const ok = A.chk(a), bad = A.chk({ ...a, toTop: true }); await A.run(c, a); const pos = [ids(P.hand), ids(P.removed), ids(P.trash)];
+    P.hand = []; P.removed = [BS.mkInst('${T5}')]; return [ok, bad, pos, A.can(c, a)];`);
+  assert.deepEqual(r, [true, false, [[T1], [T5], [T0]], false]);
+});
 test('G23 Eudoros LV2: when a card goes onto the opposing Removed Zone, heavy exhaust a Spirit (once per turn)', async () => {
   const r = await ev(`sp('${EUDO}', P, 3); const a = sp('${T3}', O), b = sp('${T4}', O); BS.toRemoved(O, BS.mkInst('${T0}')); await BS.flushBursts(); BS.toRemoved(O, BS.mkInst('${T1}')); await BS.flushBursts(); return [O.spirits.filter(s => s.heavy).length, O.removed.length];`);
   assert.deepEqual(r, [1, 2]);
