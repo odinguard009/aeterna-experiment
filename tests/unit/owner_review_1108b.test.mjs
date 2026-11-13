@@ -273,6 +273,7 @@ test('RC-03 one board update plays in order: destruction, Life break, then the c
     return seen;
   });
   assert.ok(r['ae-a-die'] != null && r['ae-a-shard'] != null && r['ae-a-fly'] != null, JSON.stringify(r));
-  assert.ok(r.slide == null && r['ae-a-die'] <= r['ae-a-shard'] && r['ae-a-shard'] < r['ae-a-fly'], JSON.stringify(r));
+  // PF7.2 (owner 2026-11-13): the phone row closes the hole, so the other card slides in its own step after the destruction, before the cores travel
+  assert.ok(r.slide != null && r['ae-a-die'] <= r.slide && r.slide < r['ae-a-fly'] && r['ae-a-die'] <= r['ae-a-shard'] && r['ae-a-shard'] < r['ae-a-fly'], JSON.stringify(r));
   assert.deepEqual(errors, []); await ctx.close();
 });

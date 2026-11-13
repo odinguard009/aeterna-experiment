@@ -4,6 +4,13 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.235.7
+- Lane: PF fix plan (owner order 2026-11-13; Lane K stays paused). No card change: complete 3,213, playable 15,548 / 15,550.
+- **Brave on a Nexus, Family:** a Nexus combined with a Saga Brave now counts as having the Brave's Family for match conditions (manual p. 38-39 as paraphrased in `docs/manual-notes.md`); a braved Spirit gains none (test K35). Other places that read a card's Family directly (52 reads, for example count queries) do not see it yet.
+- **Measured, not built:** BRAVE-LEAVE (a "let the Brave go" choice needs an async leave path: 43 synchronous `removeSpirit` calls) and RA-PENDING-REF (Standby statics: 56 STATIC reads, 36 Field-list loops). Both stay partial; details in `docs/ai/roadmap-open.md`.
+- **Test fix:** RC-03 still expected the phone to keep holes; since v0.235.5 the other card slides into the hole, after the destruction and before the cores travel.
+- Tests: the full quick set ran to the end on this tree before the RC-03 update: 1 failure (RC-03, the expected change above), 0 others; RC-03 passes after the update. No CI (GitHub billing block), so no GitHub Release.
+
 ## v0.235.6
 - Lane: PF fix plan (owner order 2026-11-13; Lane K stays paused). No card change: complete 3,213, playable 15,548 / 15,550.
 - **Brave cost counts:** a Spirit combined with a Brave now has its own cost plus the Brave's cost wherever an effect checks cost (for example "destroy a Spirit with cost 3 or less"), and a Nexus with a Saga Brave takes the Brave's cost too (manual p. 34-36 and p. 38-39, as paraphrased in `docs/manual-notes.md`; the manual pages themselves could not be re-read here). Test K34. 39 field-target cost checks were routed through the shared cost helper; the "for each Spirit with cost N" count now also sees cost-raising effects.
