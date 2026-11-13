@@ -7650,7 +7650,7 @@
   ],
   "fxComplete": true,
   "burst": {
-   "when": "OPP_SUMMON_ADV_FX",
+   "when": "OPP_SUMMON_FX",
    "also": {
     "when": "OPP_REMOVED"
    },

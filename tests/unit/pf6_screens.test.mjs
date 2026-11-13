@@ -83,3 +83,17 @@ test('PF6-08 the same board makes the CPU skip some Magic with no target (negati
   const [, refused] = await page.evaluate(optionsScreen(true));
   assert.ok(refused.length > 0);
 });
+
+test('PF6-09 every complete Burst fires on the event its text prints (BS69-033 said "(When Summoned)" but also fired after an Advent)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(() => { const s = BS.textDataScreen(); return [s.burstChecked, s.burst]; })()`);
+  assert.ok(r[0] >= 60, `only ${r[0]} Burst conditions read`);
+  assert.deepEqual(r[1], []);
+});
+
+test('PF6-10 the Burst screen sees a planted wrong event (negative case)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(() => { const c = BS.CARDS['BS60-042'], keep = c.burst.when; c.burst.when = 'OPP_ATTACK';
+    const s = BS.textDataScreen(); c.burst.when = keep; return s.burst.filter(x => x.id === 'BS60-042'); })()`);
+  assert.deepEqual(r, [{ id: 'BS60-042', want: 'LIFE_DECREASE', got: 'OPP_ATTACK' }]);
+});
