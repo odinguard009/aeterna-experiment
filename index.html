@@ -14367,8 +14367,9 @@ function fieldSlots(key, list, min) {
   const s = SLOT_MAP[key] || (SLOT_MAP[key] = []), live = new Set(list.map(f => f.uid));
   for (const f of list) if (!s.includes(f.uid)) { const j = (f.under || []).map(u => s.indexOf(u.uid)).find(i => i >= 0); if (j != null) s[j] = f.uid; }   // Advent first, before the card under it is freed
   for (let i = 0; i < s.length; i++) if (s[i] != null && !live.has(s[i])) s[i] = null;
+  if (!isPC()) for (let i = s.length - 1; i >= 0; i--) if (s[i] == null || !live.has(s[i])) s.splice(i, 1);      // owner 2026-11-13 (PF7.2): the phone row closes the hole a card leaves; newcomers go to the end, so nobody else moves
   for (const f of list) if (!s.includes(f.uid)) { const j = s.indexOf(null); if (j >= 0) s[j] = f.uid; else s.push(f.uid); }
-  if (isPC()) while (s.length > min && s[s.length - 1] == null) s.pop();     // the phone keeps its holes (one row: a trimmed Spirit hole would pull the Nexus left)
+  if (isPC()) while (s.length > min && s[s.length - 1] == null) s.pop();
   const by = new Map(list.map(f => [f.uid, f]));
   return Array.from({ length: Math.max(min, s.length) }, (_, i) => (s[i] != null && by.get(s[i])) || null);
 }
@@ -14383,7 +14384,7 @@ function fieldAreaHTML(p, isPlayer) {
     const spiritRow = rowHTML('SPIRITS', k + '-spirits', k, sp, 'No Spirits', '', '', '', 5);
     rows = isPlayer ? spiritRow + nexusRow : nexusRow + spiritRow;
   } else {                                       // phone: one swipeable row, Spirits and Nexus in the slot each card first took
-    const all = fieldSlots(k + ':all', p.spirits.concat(p.nexus), 2).map(f => f && { kind: nxSet.has(f) ? 'nexus' : 'spirit', f }), ph = all.some(o => o) ? '' : '<span class="ph-slot" aria-hidden="true">Empty</span>';   // v0.149.0: cards start in the middle (auto margins), one dashed slot only when the field is empty
+    const all = fieldSlots(k + ':all', p.spirits.concat(p.nexus), 0).map(f => f && { kind: nxSet.has(f) ? 'nexus' : 'spirit', f }), ph = all.some(o => o) ? '' : '<span class="ph-slot" aria-hidden="true">Empty</span>';   // v0.149.0: cards start in the middle (auto margins), one dashed slot only when the field is empty
     rows = rowHTML(isPlayer ? 'YOUR FIELD ↔' : 'CPU FIELD ↔', k + '-field', k, all, '', '', ph);
   }
   /* v0.63.0 (U1): the CPU grid is the point mirror of yours (your Life top-left, the CPU's Life bottom-right) */
