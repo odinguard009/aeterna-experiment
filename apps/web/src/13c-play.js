@@ -15,7 +15,10 @@ let PLAY_MODE = 'cpu';                                  // what Start does: 'cpu
 function playGo() { if (PLAY_MODE === 'watch') startNewGame({ watch: true }); else if (PLAY_MODE === 'online') { switchView('view-online'); renderOnlineLobby(); } else if (PLAY_MODE === 'tag') tagStart(); else if (PLAY_MODE === 'gauntlet') gauntletStart(); else startNewGame(); }
 function renderPlay() {
   if (typeof document === 'undefined' || !$('pl-style')) return;
-  playChips('pl-mode', [['cpu', 'vs CPU'], ['watch', 'Watch CPU vs CPU'], ['tag', 'Tag Battle (best of 3)'], ['gauntlet', 'Gauntlet'], ['online', 'Online vs Bot']], PLAY_MODE, 'play-mode');
+  const vsCpu = ['cpu', 'tag', 'gauntlet'].includes(PLAY_MODE);      // owner 2026-11-13: Opponent row, then a separate mode / extra-rules row for vs CPU
+  playChips('pl-mode', [['cpu', 'vs CPU'], ['online', 'vs Bot'], ['watch', 'CPU vs CPU']], vsCpu ? 'cpu' : PLAY_MODE, 'play-opp');
+  playChips('pl-rule', [['cpu', 'Single match'], ['tag', 'Best of 3 (Tag Battle)'], ['gauntlet', 'Gauntlet']], PLAY_MODE, 'play-mode');
+  const rw = $('pl-rule-w'); if (rw) rw.hidden = !vsCpu;
   const sl = SLOTS[ACTIVE_SLOT], prof = SETTINGS.cpuRandom ? 'random' : cpuProfileName(null), lvl = SETTINGS.cpuLevel || 'normal', first = SETTINGS.firstTurn || 'coin';
   $('pl-stats').innerHTML = `<span><b>${HISTORY.length}</b> matches played</span>`;
   const sty = PLAY_STYLES.find(x => x[0] === prof) || PLAY_STYLES[0];
@@ -34,6 +37,7 @@ function renderPlay() {
 }
 function playSet(kind, v) {
   if (kind === 'mode') PLAY_MODE = v;
+  else if (kind === 'opp') { if (!(v === 'cpu' && ['tag', 'gauntlet'].includes(PLAY_MODE))) PLAY_MODE = v; }      // vs CPU keeps the chosen mode
   else if (kind === 'style' && v === 'random') { SETTINGS.cpuRandom = true; saveSettings(); }
   else if (kind === 'style' && CPU_PROFILES[v]) { SETTINGS.cpuRandom = false; setCpuProfile(v); }
   else if (kind === 'level' && PLAY_LEVELS.some(x => x[0] === v)) { SETTINGS.cpuLevel = v; saveSettings(); }

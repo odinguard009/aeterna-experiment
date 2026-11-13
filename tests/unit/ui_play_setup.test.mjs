@@ -34,7 +34,14 @@ for (const screen of ['pc', 'phone']) {
     });
     assert.ok(r.head && r.deck && r.fmt && r.cpu, 'header, deck select, format button and CPU deck select visible');
     assert.match(r.status, /legal in ETERNAL/);
-    assert.deepEqual(r.modes, ['cpu', 'watch', 'tag', 'gauntlet', 'online']);
+    assert.deepEqual(r.modes, ['cpu', 'online', 'watch']);
+    // owner 2026-11-13: Gauntlet / Best of 3 sit in their own row; vs CPU keeps the chosen mode, another opponent hides the row
+    await page.click('#pl-rule [data-v="gauntlet"]'); await page.click('#pl-mode [data-v="cpu"]');
+    const g = await page.evaluate(() => [document.querySelector('#pl-rule [aria-pressed="true"]').dataset.v, document.getElementById('pl-rule-w').hidden]);
+    assert.deepEqual(g, ['gauntlet', false]);
+    await page.click('#pl-mode [data-v="watch"]');
+    assert.equal(await page.evaluate(() => document.getElementById('pl-rule-w').hidden), true, 'CPU vs CPU hides the mode row');
+    await page.click('#pl-mode [data-v="cpu"]'); await page.click('#pl-rule [data-v="cpu"]');
     assert.deepEqual(r.styles, ['balanced', 'aggressive', 'defensive', 'random']);
     assert.deepEqual(r.speeds, ['slow', 'normal', 'fast', 'instant']);
     assert.deepEqual(r.pressed, ['balanced', 'normal']);

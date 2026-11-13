@@ -67,6 +67,7 @@ document.addEventListener('click', e => {
   if (a === 'start') playGo();
   else if (a === 'watch') startNewGame({ watch: true });
   else if (a === 'play-mode') playSet('mode', v);
+  else if (a === 'play-opp') playSet('opp', v);
   else if (a === 'play-style') playSet('style', v);
   else if (a === 'play-speed') playSet('speed', v);
   else if (a === 'play-level') playSet('level', v);

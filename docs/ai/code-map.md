@@ -170,7 +170,7 @@ DB_COLORS, DB_TYPES, DB_COSTS, DB_GROUP_ALL, DB_TYPE_GROUPS, DB_GROUPS, RAINBOW,
 ## apps/web/src/13b-nav.js (119 lines, ~3.4k tokens) — APP NAVIGATION + HOME (v0.65.0, UI/UX overhaul U2; docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html)
 NAV_HIDDEN, MK_OFF, MK_TITLES, navSync, navTools, themePop, navTheme, navSound, navHistory, fmtTitle, MK_TILES, TILE_SVG, TILE_IC, renderHome, cardOfDay, MK_COL, mkMix, mkArt, mkFace, renderHomeMore
 
-## apps/web/src/13c-play.js (46 lines, ~1.4k tokens) — PLAY SETUP PAGE (v0.67.0, UI/UX overhaul U3; docs/DESIGN.md section 0 "Play = deck chip + mode cards + setup chips")
+## apps/web/src/13c-play.js (50 lines, ~1.5k tokens) — PLAY SETUP PAGE (v0.67.0, UI/UX overhaul U3; docs/DESIGN.md section 0 "Play = deck chip + mode cards + setup chips")
 PLAY_SPEEDS, PLAY_STYLES, PLAY_LEVELS, PLAY_FIRST, playChips, PLAY_MODE, playGo, renderPlay, playSet
 
 ## apps/web/src/13d-pages.js (73 lines, ~1.3k tokens) — SETTINGS, HOW TO PLAY, LIBRARY PAGES (v0.68.0, UI/UX overhaul U4; docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html "Settings")
@@ -269,5 +269,5 @@ closeMatch, startNewGame, matchSummary
 ## packages/engine/src/15b-replay.js (116 lines, ~2.7k tokens) — REPLAY RECORDS (v0.85.0, phase F4 = monorepo step M4 part 1; docs/ai/monorepo-plan.md "Design" 2)
 newPortRecord, portRecord, boardSnapshot, reportPackage, runPortRecord, viewerReplayOf
 
-## apps/web/src/16-events.js (342 lines, ~7.7k tokens) — EVENTS (delegation)
+## apps/web/src/16-events.js (343 lines, ~7.7k tokens) — EVENTS (delegation)
 hScrollable, HDRAG, GAME_ACTS, gameAct, replayOf, lastReplay, runReplay, loadScenario, testSetup, defBuiltin, toggleFullscreen
