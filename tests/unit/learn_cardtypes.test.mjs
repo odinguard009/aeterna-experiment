@@ -11,7 +11,7 @@ test('LC1 the Burst chapter and quiz name several Burst conditions and a choice,
   const page = await (await (await getBrowser()).newContext()).newPage();
   await page.goto(GAME_URL); await page.waitForFunction(() => typeof LEARN_CHAPS !== 'undefined');
   const r = await page.evaluate(() => {
-    const t = LEARN_CHAPS.find(c => c[0] === 'Life and Burst')[1], q = QUIZ_BANK.find(x => x[1] === 'What is a Burst?');
+    const t = LEARN_CHAPS.find(c => c[0] === 'Burst')[1], q = QUIZ_BANK.find(x => x[1] === 'What is a Burst?');
     return { self: /by itself/.test(t + q[2][0] + q[3]), conds: ['Life is reduced', 'destroyed by the opponent', 'opposing Spirit attacks'].every(w => t.includes(w)), may: / may flip/.test(t), quizMay: /may flip/.test(q[2][0]) };
   });
   assert.deepEqual(r, { self: false, conds: true, may: true, quizMay: true });

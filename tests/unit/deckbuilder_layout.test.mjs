@@ -15,7 +15,7 @@ async function open(screen) {
   if (pages[screen]) return pages[screen];
   const ctx = await (await getBrowser()).newContext(SCREENS[screen]), page = await ctx.newPage(), errors = [];
   page.on('pageerror', e => errors.push('pageerror: ' + e.message.slice(0, 200)));
-  page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text().slice(0, 200)); });
+  page.on('console', m => { if (m.type() === 'error' && !/net::ERR_/.test(m.text())) errors.push('console: ' + m.text().slice(0, 200)); });      // 2026-11-13: a blocked network (sandbox proxy, offline) is not a page error; HTTP 4xx/5xx still count
   await page.goto(GAME_URL); await page.waitForFunction(() => !!window.BS);
   await page.evaluate(() => { localStorage.clear(); BS.switchView('view-deckbuilder'); });
   pages[screen] = { page, errors, ctx }; return pages[screen];

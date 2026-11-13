@@ -81,7 +81,7 @@ test('OR-06 every Learn chapter has its animation script and plays it without er
     }
     return { n: LEARN_ANIM.length, all: out.every(x => x.every(Boolean)), bad: out.map((x, i) => x.every(Boolean) ? -1 : i).filter(i => i >= 0) };
   });
-  assert.deepEqual(r, { n: 24, all: true, bad: [] });      // 24 since 2026-11-12 (8 card type chapters)
+  assert.deepEqual(r, { n: 25, all: true, bad: [] });      // 25 since 2026-11-13 (Life and Burst split; 24 since 2026-11-12)
   assert.deepEqual(errors, []); await ctx.close();
 });
 

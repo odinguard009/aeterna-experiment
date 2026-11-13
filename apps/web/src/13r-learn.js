@@ -1,8 +1,9 @@
 /* ---------------------------------------------------------------------
-   LEARN (v0.137.0, mockup parity): short chapters (24 since 2026-11-12) with saved progress, a Continue button and a searchable glossary.
+   LEARN (v0.137.0, mockup parity): short chapters (25 since 2026-11-13) with saved progress, a Continue button and a searchable glossary.
    Text only: the mockup's practice boards are not built (reported to the owner). Display only: no rules here.
    --------------------------------------------------------------------- */
-const LEARN_KEY = 'aeterna.learn.v1';
+const LEARN_KEY = 'aeterna.learn.v2';      // v2 (2026-11-13): 'Life and Burst' (8) split into 'Life' (8) and 'Burst' (9); v1 progress is moved once
+try { const o = JSON.parse(localStorage.getItem('aeterna.learn.v1')); if (Array.isArray(o) && localStorage.getItem(LEARN_KEY) === null) localStorage.setItem(LEARN_KEY, JSON.stringify(o.flatMap(n => (n === 8 ? [8, 9] : n > 8 ? [n + 1] : [n])))); } catch (e) { /* blocked */ }
 /** @type {Array<[string, string]>} */
 const LEARN_CHAPS = [
   ['Your goal', 'Reduce the opposing Life from 5 to 0 by attacking with your Spirits. You also win if the opponent has no card to draw at the start of their turn.'],
@@ -13,13 +14,15 @@ const LEARN_CHAPS = [
   ['Level up', 'A Spirit\'s level depends on the cores on it. More cores means a higher level and more BP. Move cores between your Spirits in the Main Step.'],
   ['Attacking', 'In the Attack Step choose a ready Spirit to attack. It becomes exhausted. An unblocked attack removes Life equal to its symbols.'],
   ['Blocking', 'The defender may block with one ready Spirit. The higher BP wins; on a tie both are destroyed.'],
-  ['Life and Burst', 'Each Life point is a core in your Life; an unblocked attack moves Life cores to your Reserve. In your Main Step you may set one card with a Burst effect face down in the Burst Area, once per turn and for free (a new one sends the old one to the Trash). Every Burst names its own condition, for example [Burst: After your Life is reduced], [After your Spirit is destroyed by the opponent], [After an opposing Spirit attacks] or [After an opposing Spirit\'s (When Summoned) effect]. When that condition is met you may flip it and use the Burst effect without paying a cost. A Magic Burst may then pay its cost to use its Main or Flash effect too; then it goes to the Trash.'],
+  /* owner 2026-11-13: Life and Burst are separate chapters (they work differently) */
+  ['Life', 'You start with 5 Life; each Life point is a core in your Life. An unblocked attack removes Life equal to its symbols, and those cores move to your Reserve. When your Life reaches 0 you lose. Some effects also reduce or add Life.'],
+  ['Burst', 'In your Main Step you may set one card with a Burst effect face down in the Burst Area, once per turn and for free (a new one sends the old one to the Trash). Every Burst names its own condition, for example [Burst: After your Life is reduced], [After your Spirit is destroyed by the opponent], [After an opposing Spirit attacks] or [After an opposing Spirit\'s (When Summoned) effect]. When that condition is met you may flip it and use the Burst effect without paying a cost. A Magic Burst may then pay its cost to use its Main or Flash effect too; then it goes to the Trash.'],
   ['Flash Timing', 'Magic and effects with Flash can be used in the two Flash windows of a battle, the defender first. The game asks you when one is possible.'],
   ['Magic', 'Magic cards are cast in the Main Step (or in a Flash window if they have Flash), do their effect and go to the Trash.'],
   ['Nexus', 'A Nexus is a permanent you deploy in the Main Step. It supports your Spirits as long as it stays on the Field.'],
   ['Soul Core', 'The Soul Core is a special core that counts as any colour. Advent, Contract Advent and Manifest use it; some effects send it to the Trash, a Nexus or the Void.'],
   ['Key Card', 'In the Deck Builder mark one card (any type) as your Key Card. While no copy of it is in your Hand or Field, it is a little more likely to be drawn (an Aeterna house rule).'],
-  ['Deck rules', 'A deck has 40 cards, at most 3 copies of a card, and a Key Card if you like. The Deck Builder checks your deck and shows what is missing.'],
+  ['Deck rules', 'A deck has 40 cards, at most 3 copies of a card unless the card says otherwise or the official list limits it, and a Key Card if you like. The Deck Builder checks your deck and shows what is missing.'],
   ['First match', 'Open Play, pick a deck, an opponent and the rules, then press Start. Tap a card to open its actions; long-press a card to read it. Space or Enter = Next step, Esc = close.'],
   /* owner 2026-11-12: card type chapters (EN Eternal manual VER.17.0: card types, Ultimate, Brave, Grandwalker / Grandstone Nexus, Contract card, Rebirth, Mirage, Advent, Manifest) */
   ['Card types', 'Every card is a Spirit, an Ultimate, a Brave, a Nexus or a Magic. Spirits and Ultimates are summoned to fight; a Brave fights as a Spirit or combines with one; a Nexus stays on your Field and supports you; a Magic is used from your Hand once and goes to the Trash. Some families and keywords add their own rules: the next chapters show Ultimate, Brave, Grandwalker Nexus, Contract, Rebirth, Mirage and Advent.'],

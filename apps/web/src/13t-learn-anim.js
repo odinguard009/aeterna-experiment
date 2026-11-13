@@ -141,6 +141,14 @@ const LEARN_ANIM = [
       say(1); await K.turn(b, 90); await K.beam(b, a, true);
       say(2); await K.badge(a, '5000 BP', 'up'); await K.badge(b, '3000 BP', 'down');
       say(3); await K.shatter(b); } },
+  /* owner 2026-11-13: Life has its own chapter: an unblocked hit moves Life cores to the owner's Reserve; 0 Life loses */
+  { steps: ['You start with 5 Life', 'An opposing Spirit attacks and is not blocked', 'Each symbol takes one core from your Life to your Reserve', 'Life at 0: the match is lost'],
+    run: async (K, say) => {
+      const opp = K.put('cpu', K.card(lsCard('Spirit', 'blue'), { side: 'cpu' })); K.gems(K.zone('you:life'), 5); K.step('Attack');
+      say(0); await K.glow(K.zone('you:life').closest('.ls-zone') || K.zone('you:life'), 700);
+      say(1); await K.turn(opp, 90); await K.beam(opp, K.zone('you:life'), true);
+      say(2); await K.fly(K.zone('you:life'), K.zone('you:reserve'), '<i class="ls-gem"></i>', 'gem', 520); K.gems(K.zone('you:life'), 4); K.gems(K.zone('you:reserve'), 1); await K.badge(K.zone('you:life'), '−1 Life', 'down');
+      say(3); K.gems(K.zone('you:life'), 0); await K.ribbon('Defeat', true); } },
   /* owner 2026-11-12: a Burst is not only "Life reduced": each card names its own condition; activating it is a choice (manual: Burst, Setting / Activating a Burst) */
   { steps: ['Main Step: set one Burst face down, free, once per turn', 'Every Burst names its own condition', 'Here the condition is: an opposing Spirit attacks', 'It is met: you may flip it, no cost to pay', 'The Burst effect resolves, then a Magic goes to the Trash'],
     run: async (K, say) => {
