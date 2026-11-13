@@ -226,3 +226,15 @@ test('K-1209 BS73-TX03 Yamato-Orgunar: attacking flips it to BS73-TX03B and refr
     return { flipped: y.id, ref: !y.exhausted, yc: y.cores, nx: nx.cores, hand: O.hand.length, removed: O.removed.length, deck: O.deck.length - d0, life: l0 - O.life, partial: BS.CARDS['BS73-TX03'].partial }; })()`);
   assert.deepEqual(r, { flipped: 'BS73-TX03B', ref: true, yc: 3, nx: 1, hand: 3, removed: 0, deck: 2, life: 0, partial: false }, JSON.stringify(r));
 });
+
+test('K-1210 BS74-085 Sweeping Mallet: destroys up to total cost 9, draws one, returns one, and the destroyed cards go to the deckbottom; Cost 6 in the opposing Attack Step', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${pre}
+    const m = BS.mkInst('BS74-085'); const a = BS.mkInst(ids(c => c.cost === 5)[0]), b = BS.mkInst(ids(c => c.cost === 4)[0]), x = BS.mkInst(ids(c => c.cost === 6)[0]);
+    for (const s of [a, b, x]) s.cores = 1; O.spirits = [a, b, x]; O.trash = []; P.hand = []; const d0 = P.deck.length, o0 = O.deck.length;
+    await BS.runActions({ p: P, opp: O, src: m, ctx: { selfInst: m } }, { actions: BS.CARDS['BS74-085'].magic.actions });
+    const res = { left: O.spirits.length, trash: O.trash.length, oppDeck: O.deck.length - o0, hand: P.hand.length, myDeck: d0 - P.deck.length };
+    G.step = 5; G.active = O.key; res.cost6 = BS.handCostSet(P, BS.CARDS['BS74-085']); G.active = P.key; res.costMine = BS.handCostSet(P, BS.CARDS['BS74-085']);
+    res.partial = BS.CARDS['BS74-085'].partial; return res; })()`);
+  assert.deepEqual(r, { left: 2, trash: 0, oppDeck: 1, hand: 0, myDeck: 0, cost6: 6, costMine: null, partial: false }, JSON.stringify(r));
+});

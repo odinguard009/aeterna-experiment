@@ -18469,14 +18469,48 @@
   "image": "BS74-085.png",
   "block": "74",
   "saga": 16,
-  "fxComplete": false,
-  "residual": [
-   "This card in Hand is unaffected by opposing effects, and if it's the opposing Attack Step, it becomes Cost 6.",
-   "Flash",
-   "Destroy any number of opposing Spirits/Ultimate up to a total of 9 original costs, and when destroys, draw a card, then return a card from your Hand to the deckbottom.",
-   "Then, you can return all targets destroyed by this effect to the deckbottom."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "",
+  "handUnaffected": true,
+  "handCost": {
+   "n": 6,
+   "if": {
+    "step": "ATTACK",
+    "oppTurn": true
+   }
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY_TOTAL",
+     "byCost": true,
+     "total": 9
+    },
+    {
+     "do": "DRAW",
+     "n": 1,
+     "if": {
+      "prev": true
+     }
+    },
+    {
+     "do": "HAND_TO_BOTTOM",
+     "n": 1,
+     "forced": true,
+     "if": {
+      "prev": true
+     }
+    },
+    {
+     "do": "DESTROYED_TO_BOTTOM"
+    }
+   ]
+  }
  },
  {
   "id": "BS74-086",

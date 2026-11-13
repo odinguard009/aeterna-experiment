@@ -1282,7 +1282,6 @@
     "BS73-053",
     "BS73-068",
     "BS73-071",
-    "BS74-085",
     "BS75-CX02"
    ],
    "order_cards": [
@@ -1302,7 +1301,6 @@
     "BS73-053",
     "BS73-068",
     "BS73-071",
-    "BS74-085",
     "BS75-CX02"
    ]
   },
@@ -33793,7 +33791,7 @@
     "name": "Sweeping Mallet",
     "type": "Magic",
     "cost": 8,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS74-X09",

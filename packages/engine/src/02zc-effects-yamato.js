@@ -89,3 +89,13 @@ FX_ACTIONS.OPP_REMOVED_RESET = { chk: a => Number.isInteger(a.keep) && a.keep >=
     const out = o.hand.filter(x => !keep.includes(x)); for (const h of out) { removeFrom(o.hand, h); o.deck.push(h); }
     log(`${CARDS[c.src.id].name}: ${poss(o)} Removed Zone returns to the Hand, then ${out.length} card(s) are revealed and returned to the deckbottom.`); io.view({ type: 'board' });
   } };
+/* v594 DESTROYED_TO_BOTTOM: "you can return all targets destroyed by this effect to the deckbottom" (ctx.destroyed of an earlier action, still in the opposing Trash; BS74-085). The human is asked; the CPU always does it. */
+FX_ACTIONS.DESTROYED_TO_BOTTOM = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'you can return all the Spirits destroyed by this effect to the deckbottom',
+  cands: c => (c.ctx.destroyed || []).filter(t => c.opp.trash.includes(t)),
+  can: c => FX_ACTIONS.DESTROYED_TO_BOTTOM.cands(c).length > 0,
+  run: async c => {
+    const L = FX_ACTIONS.DESTROYED_TO_BOTTOM.cands(c);
+    if (!c.p.cpu && !(await ask({ title: `✨ ${esc(CARDS[c.src.id].name)}`, peek: true, html: 'Return the destroyed cards to the deckbottom?', cards: cardIds(L), buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }))) { c.ctx.did = false; return; }
+    for (const t of L) { removeFrom(c.opp.trash, t); c.opp.deck.push(t); }
+    log(`${CARDS[c.src.id].name}: ${L.length} destroyed card(s) return to ${poss(c.opp)} deckbottom.`); io.view({ type: 'board' });
+  } };

@@ -104,7 +104,7 @@ coreFloorMark, lifeBedSave, coreMoveLocked, lifeSym2Cap, nexusGuarded, magicDisc
 ## packages/engine/src/02zb-effects-prismwing.js (32 lines, ~1k tokens)
 
 
-## packages/engine/src/02zc-effects-yamato.js (91 lines, ~2.7k tokens)
+## packages/engine/src/02zc-effects-yamato.js (101 lines, ~3k tokens)
 deckReturnCheck, burstTrashToll, blocksUnblockable
 
 ## packages/engine/src/03-imported-cards.js (264 lines, ~8.6k tokens) — IMPORTED CARD DATA

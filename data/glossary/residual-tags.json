@@ -77978,13 +77978,6 @@
   "M_THEN",
   "T_ALLY_LOST"
  ],
- "BS74-085": [
-  "K_ULTIMATE",
-  "M_OPTIONAL",
-  "M_THEN",
-  "M_UP_TO",
-  "S_UNAFFECTED"
- ],
  "BS74-086": [
   "A_CORE_TO_SELF",
   "A_RETURN_TRASH",
