@@ -142,6 +142,11 @@ async function sentToTrashFx(c, cards, from) {
     const card = CARDS[x.id], tt = card.trashTrigger;
     if (!tt || !tt.from.includes(from) || !c.p.trash.includes(x) || !fxMatch(CARDS[c.src.id], (tt.byFrom && tt.byFrom[from]) || tt.by) || (tt.byFrom && !tt.byFrom[from]) || G.over) continue;
     if (tt.mirageSet) { await trashMirageSet(c, x); continue; }      // v576 BS74-064
+    if (tt.summon) {      // v589 BS74-039: "you can summon it" (pay = its normal cost, free = without paying)
+      const pay = tt.summon === 'pay'; if (!canPlaceBy(c.p, x, pay)) continue;
+      const yes = c.p.cpu || await ask({ title: `✨ ${card.name}`, peek: true, wide: true, html: `It was sent to the Trash from your ${from === 'deck' ? 'Deck' : 'Hand'}. Summon it${pay ? '' : ' without paying the cost'}?`, cards: cardIds([x]), buttons: [{ label: 'Summon', cls: 'primary', value: true }, { label: 'Keep in Trash', cls: 'cancel', value: false }] });
+      if (yes) await summonBy(c.p, x, pay); continue;
+    }
     if (tt.add) {
       const yes = c.p.cpu ? true : await ask({ title: `✨ ${card.name}`, peek: true, wide: true, html: `It was sent to the Trash from your ${from === 'deck' ? 'Deck' : 'Hand'}. Add it to your Hand${tt.gwCore ? ' (then +' + tt.gwCore + ' core to a Grandwalker Nexus)' : ''}?`, cards: cardIds([x]),
         buttons: [{ label: 'Add to Hand', cls: 'primary', value: true }, { label: 'Keep in Trash', cls: 'cancel', value: false }] });

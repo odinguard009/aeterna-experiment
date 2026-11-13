@@ -96,11 +96,12 @@ Object.assign(FX_ACTIONS, {
       c.p.hand.push(t); c.ctx.returned = t; handUp(c.p, 1); log(`${CARDS[c.src.id].name}: ${CARDS[t.id].name} returns from the Trash to the Hand.`);
     } },
   /* v192 "return that card to the Hand": the card of the trigger's ctx.subject (the Magic card just used, or the ally just destroyed) */
-  RETURN_SUBJECT: { chk: a => Object.keys(a).every(k => ['do', 'if', 'to'].includes(k)) && (a.to == null || a.to === 'hand'),
-    txt: () => 'return that card to the Hand',
-    can: c => !!c.ctx && !!c.ctx.subject && (c.p.trash.includes(c.ctx.subject) || c.p.standby.includes(c.ctx.subject)),
-    run: async c => {
+  RETURN_SUBJECT: { chk: a => Object.keys(a).every(k => ['do', 'if', 'to'].includes(k)) && (a.to == null || a.to === 'hand' || a.to === 'oppDeckBottom'),      // v589 oppDeckBottom: "return one of the (destroyed opposing) targets to the deckbottom" (BS74-065)
+    txt: a => a.to === 'oppDeckBottom' ? 'return that card to the deckbottom' : 'return that card to the Hand',
+    can: (c, a) => !!c.ctx && !!c.ctx.subject && (a && a.to === 'oppDeckBottom' ? c.opp.trash.includes(c.ctx.subject) : (c.p.trash.includes(c.ctx.subject) || c.p.standby.includes(c.ctx.subject))),
+    run: async (c, a) => {
       const s = c.ctx && c.ctx.subject;
+      if (a && a.to === 'oppDeckBottom') { if (!s || !removeFrom(c.opp.trash, s)) { c.ctx.did = false; return; } c.opp.deck.push(s); log(`${CARDS[c.src.id].name}: ${CARDS[s.id].name} returns to the deckbottom.`); io.view({ type: 'board' }); return; }
       if (!s || (!removeFrom(c.p.trash, s) && !removeFrom(c.p.standby, s))) { c.ctx.did = false; return; }
       c.p.hand.push(s); handUp(c.p, 1); c.ctx.returned = s; log(`${CARDS[c.src.id].name}: ${CARDS[s.id].name} returns to the Hand.`);
     } },

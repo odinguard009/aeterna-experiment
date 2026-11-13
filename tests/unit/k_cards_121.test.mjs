@@ -112,3 +112,32 @@ test('K-1199 BS73-079 Divine Shield Radiance: LIFE_COST_SHIELD notIn [3,6] store
     return { shield: P.costShield && P.costShield.notIn, partial: BS.CARDS['BS73-079'].partial }; })()`);
   assert.equal(r.partial, false, JSON.stringify(r)); assert.deepEqual(r.shield, [3, 6], JSON.stringify(r));
 });
+
+test('K-1200 BS74-039 Pelecar: sent from the deck to the Trash by Yamato, it can be summoned paying its cost (trashTrigger summon)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${pre}
+    const cpu = P.cpu; P.cpu = true; P.spirits = []; const yam = BS.mkInst('BS73-CX03'); yam.cores = 3; P.nexus = [yam]; P.reserve.n = 5;
+    const pe = () => BS.mkInst('BS74-039'); P.deck = [pe(), pe(), pe()].concat(P.deck, [pe(), pe(), pe()]);      // decktop or deckbottom, whichever the mill reads
+    const a = BS.CARDS['BS73-CX03'].effects[1].actions; await BS.runActions({ p: P, opp: O, src: yam, ctx: { selfInst: yam } }, { actions: a }); P.cpu = cpu;
+    return { onField: P.spirits.filter(x => x.id === 'BS74-039').length, partial: BS.CARDS['BS74-039'].partial }; })()`);
+  assert.equal(r.partial, false, JSON.stringify(r)); assert.ok(r.onField >= 1, JSON.stringify(r));
+});
+
+test('K-1201 BS74-065 Mez: when an opposing Spirit is destroyed, it returns from the opposing Trash to the deckbottom and a Void core goes to one of your cards', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${pre}
+    const mz = BS.mkInst('BS74-065'); mz.cores = 4; P.spirits = [mz]; const dead = BS.mkInst(ids(c => c.type === 'Spirit' && c.cost === 3)[0]); O.trash = [dead];
+    const a = BS.CARDS['BS74-065'].effects[3].actions, c0 = mz.cores, d0 = O.deck.length, cpu = P.cpu; P.cpu = true;
+    await BS.runActions({ p: P, opp: O, src: mz, ctx: { selfInst: mz, subject: dead } }, { actions: a }); P.cpu = cpu;
+    return { inTrash: O.trash.includes(dead), bottom: O.deck[O.deck.length - 1] === dead, deck: O.deck.length - d0, core: mz.cores - c0, partial: BS.CARDS['BS74-065'].partial }; })()`);
+  assert.equal(r.partial, false, JSON.stringify(r)); assert.deepEqual({ t: r.inTrash, b: r.bottom, d: r.deck, c: r.core }, { t: false, b: true, d: 1, c: 1 }, JSON.stringify(r));
+});
+
+test('K-1202 BS74-044 Armadider: leaving by the opponent makes the opponent return a Hand card to the deckbottom', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${pre}
+    const ar = BS.mkInst('BS74-044'); O.hand = [BS.mkInst(ids(c => c.cost === 1)[0])]; const h0 = O.hand.length, d0 = O.deck.length;
+    await BS.runActions({ p: P, opp: O, src: ar, ctx: { selfInst: ar } }, { actions: BS.CARDS['BS74-044'].effects[2].actions });
+    return { hand: h0 - O.hand.length, deck: O.deck.length - d0, partial: BS.CARDS['BS74-044'].partial }; })()`);
+  assert.equal(r.partial, false, JSON.stringify(r)); assert.deepEqual({ h: r.hand, d: r.deck }, { h: 1, d: 1 }, JSON.stringify(r));
+});

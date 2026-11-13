@@ -77876,19 +77876,6 @@
   "M_THEN",
   "T_SUMMONED"
  ],
- "BS74-039": [
-  "C_LEVEL",
-  "F_OTHER_NOSTACK",
-  "M_OPTIONAL",
-  "M_TRASH_TRIGGER",
-  "M_UNSTACKABLE"
- ],
- "BS74-044": [
-  "A_EXHAUST",
-  "C_LEVEL",
-  "K_BURST",
-  "T_SUMMONED"
- ],
  "BS74-046": [
   "A_REVEAL_DECK",
   "A_VOID",
@@ -77951,13 +77938,6 @@
   "M_IF_YOU_DO",
   "M_OPTIONAL",
   "T_ATTACKS"
- ],
- "BS74-065": [
-  "A_VOID",
-  "C_LEVEL",
-  "K_ULTIMATE",
-  "M_IF_YOU_DO",
-  "M_OPTIONAL"
  ],
  "BS74-066": [
   "A_BP_PLUS",

@@ -1284,9 +1284,6 @@
     "BS73-068",
     "BS73-071",
     "BS73-TX03",
-    "BS74-039",
-    "BS74-044",
-    "BS74-065",
     "BS74-073",
     "BS74-085",
     "BS74-X09",
@@ -1311,9 +1308,6 @@
     "BS73-068",
     "BS73-071",
     "BS73-TX03",
-    "BS74-039",
-    "BS74-044",
-    "BS74-065",
     "BS74-073",
     "BS74-085",
     "BS74-X09",
@@ -33686,14 +33680,14 @@
     "name": "The ForceDrivenTransportAircraft Container Pelecar",
     "type": "Spirit",
     "cost": 1,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS74-044",
     "name": "The ForceDrivenArmoredCar Armadider",
     "type": "Spirit",
     "cost": 4,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS74-073",
@@ -33800,7 +33794,7 @@
     "name": "BirdBeastForceFighter NumberTen Mez",
     "type": "Spirit",
     "cost": 8,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS74-085",
