@@ -77257,19 +77257,6 @@
   "M_OPTIONAL",
   "T_SUMMONED"
  ],
- "BS73-036": [
-  "A_SOUL_STATE",
-  "A_SUMMON_FREE",
-  "A_VOID",
-  "C_CONTROL",
-  "C_LEVEL",
-  "K_ARMOR",
-  "K_BRAVE",
-  "K_BURST",
-  "M_THEN",
-  "S_UNAFFECTED",
-  "T_OPP_HAND_UP"
- ],
  "BS73-037": [
   "A_COUNTER",
   "A_EXHAUST",

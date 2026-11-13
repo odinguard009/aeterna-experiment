@@ -1279,7 +1279,6 @@
     "BS69-034",
     "BS71-040",
     "BS73-032",
-    "BS73-036",
     "BS73-039",
     "BS73-053",
     "BS73-054",
@@ -1313,7 +1312,6 @@
     "BS69-034",
     "BS71-040",
     "BS73-032",
-    "BS73-036",
     "BS73-039",
     "BS73-053",
     "BS73-054",
@@ -33672,7 +33670,7 @@
     "name": "The ForceDrivenTrain Hebirain",
     "type": "Spirit",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS73-039",

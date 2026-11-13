@@ -7439,16 +7439,74 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After the opposing Hand increases via an opposing effect}} Return either a card from the opposing Trash, or an opposing Spirit to the deckbottom. Then, including being in Soul State, if you control any \"Contractor Yamato Takeru\", put a core from the Void to your Reserve. After this effect resolves, summon this card without paying the cost.",
-   "[LV2] Give all your \"Machine\"/\"Force Fighter\" family Spirits: \"{{ha|Red/Purple/White}} This Spirit is unaffected by opposing Red/Purple/White Spirit/Brave/Nexus/Magic effects.\""
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
   "bicon": [
    "12"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "burst": {
+   "when": "OPP_HAND_UP",
+   "actions": [
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "RETURN_OPP_TRASH_BOTTOM",
+        "n": 1
+       }
+      ],
+      [
+       {
+        "do": "BOUNCE_OPP",
+        "to": "deckBottom",
+        "kind": "spirit"
+       }
+      ]
+     ]
+    },
+    {
+     "do": "VOID_TO_RESERVE",
+     "n": 1,
+     "if": {
+      "hasName": "Contractor Yamato Takeru"
+     }
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "purple",
+      "white"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    },
+    "match": {
+     "family": [
+      "Machine",
+      "Force Fighter"
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "BS73-037",

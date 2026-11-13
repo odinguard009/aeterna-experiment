@@ -52,3 +52,13 @@ test('K-1193 BS73-033 Nezucle: returns one opposing Trash card for a core; with 
     return { after1, cond, cond2, partial: BS.CARDS['BS73-033'].partial }; })()`);
   assert.equal(r.partial, false, JSON.stringify(r)); assert.deepEqual(r.after1, { trash: 2, deck: 1, cores: 1 }, JSON.stringify(r)); assert.equal(r.cond, true, JSON.stringify(r)); assert.equal(r.cond2, false, JSON.stringify(r));
 });
+
+test('K-1194 BS73-036 Hebirain: the Burst returns an opposing Trash card (first option), then with Yamato in Soul State puts a Void core into the Reserve', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${pre}
+    const hb = BS.mkInst('BS73-036'); const b = BS.CARDS['BS73-036'].burst; const mk = () => ({ p: P, opp: O, src: hb, ctx: { selfInst: hb } });
+    const lo = ids(c => c.cost === 1)[0]; O.trash = [BS.mkInst(lo)]; const yam = BS.mkInst('BS73-CX03'); P.soulState = [yam]; const cpu = P.cpu; P.cpu = true;
+    const r0 = P.reserve.n, d0 = O.deck.length; await BS.runActions(mk(), { actions: b.actions.slice(0, 2) }); P.cpu = cpu;
+    return { trash: O.trash.length, deck: O.deck.length - d0, res: P.reserve.n - r0, partial: BS.CARDS['BS73-036'].partial }; })()`);
+  assert.equal(r.partial, false, JSON.stringify(r)); assert.deepEqual({ trash: r.trash, deck: r.deck, res: r.res }, { trash: 0, deck: 1, res: 1 }, JSON.stringify(r));
+});
