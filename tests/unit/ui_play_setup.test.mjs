@@ -91,3 +91,21 @@ test('U67-3 pc: Easy strength and First turn "CPU first" reach the match; Hard/N
   assert.equal(r[1], 'normal', 'unknown strength falls back to normal');
   assert.deepEqual(errors, []);
 });
+
+// owner 2026-11-13 (PF7.4): Watch CPU vs CPU on phone, Standard: the Burst / Mirage and Soul State areas start hidden and the
+// toggle shows them, as in a match vs CPU (Watch has no G.meta, so the format came out empty before). Eternal: no toggle.
+test('PF7-4 phone: Watch CPU vs CPU in Standard has the Burst / Soul toggle; Eternal has none', async () => {
+  const { page, errors } = await open('phone');
+  const go = async fmt => {
+    await page.evaluate(() => BS.switchView('view-play')); await page.click(`#pl-fmt [data-v="${fmt}"]`);
+    await page.click('#pl-mode [data-v="watch"]'); await page.click('#view-play [data-a="start"]');
+    await page.waitForFunction(() => BS.G && BS.G.watch && document.querySelector('.field-container-dual'), null, { timeout: 15000 });
+    return page.evaluate(() => [document.querySelectorAll('.side-tog').length, document.querySelectorAll('.side-hidden').length > 0]);
+  };
+  assert.deepEqual(await go('standard'), [1, true]);
+  await page.click('.side-tog');
+  assert.equal(await page.evaluate(() => document.querySelectorAll('.side-hidden').length), 0, 'the toggle shows the areas');
+  await page.click('.side-tog');
+  assert.deepEqual(await go('eternal'), [0, false]);
+  assert.deepEqual(errors, []);
+});

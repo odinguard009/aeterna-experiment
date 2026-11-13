@@ -155,7 +155,7 @@ function fieldAreaHTML(p, isPlayer) {
   /* PC: the CPU's hand count sits at the top centre of its field (the player's is in the hand flank) */
   const oppHand = '';   // v0.155.0: moved into the Nexus row (nx-tag)
   /* 2026-11-09 owner: Standard hides the Burst / Mirage and Soul State areas (an area that holds a card still shows); the toggle shows them */
-  const hideSide = sideHidden(), tog = isPlayer && G.meta && G.meta.fmt === 'standard' ? `<button class="side-tog" data-a="side-toggle" aria-pressed="${!hideSide}" title="${hideSide ? 'Show' : 'Hide'} the Burst / Mirage and Soul State areas">${hideSide ? 'Show' : 'Hide'} Burst · Soul</button>` : '';
+  const hideSide = sideHidden(), tog = isPlayer && sideFmtStd() ? `<button class="side-tog" data-a="side-toggle" aria-pressed="${!hideSide}" title="${hideSide ? 'Show' : 'Hide'} the Burst / Mirage and Soul State areas">${hideSide ? 'Show' : 'Hide'} Burst · Soul</button>` : '';
   const body = `<div class="fc-body ${isPlayer ? '' : 'mir'}${hideSide ? ' side-hidden' : ''}">${burstAreaHTML(p)}<div class="fc-main">${oppHand}${rows}${tog}</div>${soulAreaHTML(p)}</div>`;
   return `<div class="field-container-dual ${isPlayer ? 'side-you' : 'side-cpu'}">${isPlayer ? body + stats : stats + body}</div>`;
 }
@@ -254,8 +254,9 @@ function hintText() {
   return G.step === 5 ? 'Attack Step: tap a ready Spirit to attack, or press NEXT to end your turn.' : '';
 }
 let SHOW_SIDE = false;                                // Standard: the Burst / Mirage and Soul State areas are shown on request
+const sideFmtStd = () => !!G && (G.meta ? G.meta.fmt : G.watch ? FORMAT : null) === 'standard';      // Watch CPU vs CPU has no G.meta (owner 2026-11-13: the toggle there too)
 function sideHidden() {
-  if (!G || !G.meta || G.meta.fmt !== 'standard' || SHOW_SIDE) return false;
+  if (!G || !sideFmtStd() || SHOW_SIDE) return false;
   return !['player', 'opponent'].some(k => { const q = G.p[k]; return q.burst || q.mirage || q.soulState.length; });
 }
 function renderBoard() {
