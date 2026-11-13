@@ -12056,17 +12056,64 @@
    "12"
   ],
   "rebirthTo": "BS73-TX03B",
-  "fxComplete": false,
-  "residual": [
-   "Flash - \"Contractor Yamato Takeru\" & C5 or more",
-   "By sending your to the Trash, pay one cost from the target to summon this card from the Hand.",
-   "[LV1][LV2][LV3] Rebirth7m",
-   "When this Spirit attacks/blocks, or would leave the Field due to the opponent, you can flip and refresh this Spirit.",
-   "[LV2][LV3] (When Attacks)",
-   "You can destroy an opposing Spirit/Ultimate with the highest cost.",
-   "After this effect resolves, you can return every card from the opposing Trash to the deckbottom."
-  ],
-  "note": "Partial card (v0.79.0 Rebirth import 2026-11-01): Rebirth front side only, effects not wired; the flip/rebirth rule is not in the engine yet."
+  "fxComplete": true,
+  "note": "",
+  "manifest": {
+   "name": "Contractor Yamato Takeru",
+   "counterGe": 5,
+   "turn": "EITHER_ATTACK"
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "alsoBlocks": true,
+    "actions": [
+     {
+      "do": "REBIRTH_FLIP",
+      "ask": true
+     },
+     {
+      "do": "REFRESH",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REBIRTH_ON_LEAVE",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costRank": "highest"
+     },
+     {
+      "do": "RETURN_OPP_TRASH_BOTTOM",
+      "costLe": 20
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS73-TX04",

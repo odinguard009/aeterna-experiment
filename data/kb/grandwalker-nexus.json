@@ -1282,7 +1282,6 @@
     "BS73-053",
     "BS73-068",
     "BS73-071",
-    "BS73-TX03",
     "BS74-085",
     "BS75-CX02"
    ],
@@ -1303,7 +1302,6 @@
     "BS73-053",
     "BS73-068",
     "BS73-071",
-    "BS73-TX03",
     "BS74-085",
     "BS75-CX02"
    ]
@@ -29685,7 +29683,7 @@
     "name": "The BirdBeastBushinMachine Yamato-Orgunar -Bushin Form-",
     "type": "Spirit",
     "cost": 6,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS73-X04",
@@ -30688,7 +30686,7 @@
     "name": "The BirdBeastBushinMachine Yamato-Orgunar -Bushin Form-",
     "type": "Spirit",
     "cost": 6,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS73-X02",
@@ -33767,7 +33765,7 @@
     "name": "The BirdBeastBushinMachine Yamato-Orgunar -Bushin Form-",
     "type": "Spirit",
     "cost": 6,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS74-060",

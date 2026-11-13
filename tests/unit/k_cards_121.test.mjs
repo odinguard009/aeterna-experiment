@@ -216,3 +216,13 @@ test('K-1208 BSC50-027 Polar-Caliber: an Apollo summon in the Attack Step summon
     return { summoned, burst, yes, no, partial: BS.CARDS['BSC50-027'].partial }; })()`);
   assert.deepEqual(r, { summoned: true, burst: false, yes: true, no: false, partial: false }, JSON.stringify(r));
 });
+
+test('K-1209 BS73-TX03 Yamato-Orgunar: attacking flips it to BS73-TX03B and refreshes it; the Reborn effect takes two Yamato cores, resets the opposing Removed Zone and Hand to three', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${pre}
+    const y = BS.mkInst('BS73-TX03'); y.cores = 1; y.exhausted = true; P.spirits = [y]; const nx = BS.mkInst('BS73-CX03'); nx.cores = 3; P.nexus = [nx];
+    const c1 = ids(c => c.cost === 1)[0]; O.removed = [BS.mkInst(c1), BS.mkInst(c1)]; O.hand = [BS.mkInst(c1), BS.mkInst(c1), BS.mkInst(c1)]; const d0 = O.deck.length, l0 = O.life;
+    await BS.runActions({ p: P, opp: O, src: y, ctx: { selfInst: y } }, { actions: BS.CARDS['BS73-TX03'].effects[0].actions });
+    return { flipped: y.id, ref: !y.exhausted, yc: y.cores, nx: nx.cores, hand: O.hand.length, removed: O.removed.length, deck: O.deck.length - d0, life: l0 - O.life, partial: BS.CARDS['BS73-TX03'].partial }; })()`);
+  assert.deepEqual(r, { flipped: 'BS73-TX03B', ref: true, yc: 3, nx: 1, hand: 3, removed: 0, deck: 2, life: 0, partial: false }, JSON.stringify(r));
+});

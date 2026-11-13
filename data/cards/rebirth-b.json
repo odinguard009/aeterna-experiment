@@ -976,5 +976,131 @@
     ]
    }
   ]
+ },
+ {
+  "id": "BS73-TX03B",
+  "name": "The BirdBeastBushinMachine Yamato-Orgunar -Bombardment Form-",
+  "name_jp": "鳥獣武神機ヤマト・オーグナー -砲撃形態-",
+  "type": "Spirit",
+  "color": "white",
+  "cost": 9,
+  "symbols": 2,
+  "levels": [
+   {
+    "cores": 1,
+    "bp": 10000
+   },
+   {
+    "cores": 3,
+    "bp": 15000
+   },
+   {
+    "cores": 5,
+    "bp": 22000
+   }
+  ],
+  "families": [
+   "Devotee",
+   "Concluser",
+   "Machine"
+  ],
+  "text": "Count +1\n\n{{CF Unleash|2}} [LV1][LV2][LV3] (When Reborn/Attacks)\nYou can send two cores from any of your \"Yamato Takeru\" Grandwalker Nexuses to this Spirit. When you've done so, return every card from the opposing Removed Zone to the Hand. Then, leaving three cards in the opposing Hand, reveal and return all others to the deckbottom. After this effect resolves, if the opposing Hand + Removed Zone have a total of five cards or more, you can send two opposing Lives to the Trash. \n\n[LV2][LV3]\nAll your \"Machine\"/\"Force Fighter\" family Spirits are unaffected by opposing Spirit/Nexus effects.",
+  "image": "BS73-TX03b.png",
+  "rebirthSide": true,
+  "fxComplete": true,
+  "note": "Rebirth back face (display only): the flip rule is not in the engine yet.",
+  "effects": [
+   {
+    "trigger": "REBORN",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_SELF",
+      "n": 2,
+      "match": {
+       "name": [
+        "Yamato Takeru"
+       ],
+       "type": "Nexus"
+      }
+     },
+     {
+      "do": "OPP_REMOVED_RESET",
+      "keep": 3,
+      "if": {
+       "prev": true
+      }
+     },
+     {
+      "do": "OPP_LIFE_TO_TRASH",
+      "n": 2,
+      "if": {
+       "oppHandRemovedGe": 5
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_SELF",
+      "n": 2,
+      "match": {
+       "name": [
+        "Yamato Takeru"
+       ],
+       "type": "Nexus"
+      }
+     },
+     {
+      "do": "OPP_REMOVED_RESET",
+      "keep": 3,
+      "if": {
+       "prev": true
+      }
+     },
+     {
+      "do": "OPP_LIFE_TO_TRASH",
+      "n": 2,
+      "if": {
+       "oppHandRemovedGe": 5
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Machine",
+      "Force Fighter"
+     ]
+    },
+    "from": {
+     "types": [
+      "Spirit",
+      "Nexus"
+     ]
+    }
+   }
+  ]
  }
 ]

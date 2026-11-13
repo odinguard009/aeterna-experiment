@@ -76,3 +76,16 @@ async function burstTrashToll(owner) {
 const blocksUnblockable = (D, s) => { const L = lvNo(s); return fxEntries(s).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'BLOCK_UNBLOCKABLE' && (!e.lv || e.lv.includes(L)) && fxIf(D, G.p[other(D.key)], e.if, { selfInst: s })); };
 /* moved from 02p (size limit); v591: the mark is the next opposing Refresh Step, turn +2 when used in the opposing turn (BSC49-065) */
 FX_ACTIONS.NO_REFRESH_OPP = { ...fxOppMark('NO_REFRESH_OPP', 'noRefreshT', t => t.exhausted, c => G.turnNo + (G.active === c.p.key ? 1 : 2), 'exhausted opposing Spirit', "can't refresh next Refresh Step") };
+/* v593 OPP_REMOVED_RESET {keep}: "return every card from the opposing Removed Zone to the Hand. Then, leaving <keep> cards in the opposing Hand, reveal and return all others to the deckbottom" (BS73-TX03B).
+   The opponent keeps the cards (CPU: the highest costs; a human opponent picks). */
+FX_ACTIONS.OPP_REMOVED_RESET = { chk: a => Number.isInteger(a.keep) && a.keep >= 0 && a.keep <= 7 && Object.keys(a).every(k => ['do', 'if', 'keep'].includes(k)),
+  txt: a => `return every card from the opposing Removed Zone to the Hand; then, leaving ${a.keep} cards in the opposing Hand, return all others to the deckbottom`,
+  run: async (c, a) => {
+    const o = c.opp; o.hand.push(...o.removed.splice(0));
+    const n = o.hand.length - a.keep; if (n <= 0) { log(`${CARDS[c.src.id].name}: ${poss(o)} Removed Zone returns to the Hand.`); io.view({ type: 'board' }); return; }
+    let keep;
+    if (o.cpu) keep = o.hand.slice().sort((x, y) => CARDS[y.id].cost - CARDS[x.id].cost).slice(0, a.keep);
+    else { keep = []; for (let j = 0; j < a.keep; j++) { const h = await chooseCard({ p: o, opp: c.p, src: c.src, ctx: {} }, o.hand.filter(x => !keep.includes(x)), `✨ ${CARDS[c.src.id].name}`, `Choose a card to keep in your Hand (${j + 1}/${a.keep}).`); if (!h) break; keep.push(h); } }
+    const out = o.hand.filter(x => !keep.includes(x)); for (const h of out) { removeFrom(o.hand, h); o.deck.push(h); }
+    log(`${CARDS[c.src.id].name}: ${poss(o)} Removed Zone returns to the Hand, then ${out.length} card(s) are revealed and returned to the deckbottom.`); io.view({ type: 'board' });
+  } };

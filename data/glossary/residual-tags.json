@@ -77561,16 +77561,6 @@
   "M_UP_TO",
   "T_MANIFESTS"
  ],
- "BS73-TX03": [
-  "A_DESTROY_COST",
-  "A_REFRESH",
-  "C_COUNTER",
-  "C_LEVEL",
-  "K_ULTIMATE",
-  "M_BY_DOING",
-  "M_OPTIONAL",
-  "T_ATTACKS"
- ],
  "BS73-X01": [
   "A_EXHAUST",
   "A_VOID",
