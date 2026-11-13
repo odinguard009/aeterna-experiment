@@ -1279,7 +1279,6 @@
     "BS69-034",
     "BS71-040",
     "BS73-032",
-    "BS73-053",
     "BS73-068",
     "BS73-071",
     "BS75-CX02"
@@ -1298,7 +1297,6 @@
     "BS69-034",
     "BS71-040",
     "BS73-032",
-    "BS73-053",
     "BS73-068",
     "BS73-071",
     "BS75-CX02"
@@ -33707,7 +33705,7 @@
     "name": "BirdBeastForceFighter NumberOne Bunguku",
     "type": "Spirit",
     "cost": 0,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS73-054",

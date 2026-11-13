@@ -238,3 +238,14 @@ test('K-1210 BS74-085 Sweeping Mallet: destroys up to total cost 9, draws one, r
     res.partial = BS.CARDS['BS74-085'].partial; return res; })()`);
   assert.deepEqual(r, { left: 2, trash: 0, oppDeck: 1, hand: 0, myDeck: 0, cost6: 6, costMine: null, partial: false }, JSON.stringify(r));
 });
+
+test('K-1211 BS73-053 Bunguku: set as Mirage with Yamato Takeru, an opposing Spirit summoned via an effect gives a core to the Reserve; a normal summon does not', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${pre}
+    const b = BS.mkInst('BS73-053'); b.mirage = true; P.mirage = b; P.nexus = [BS.mkInst('BS73-CX03')]; P.reserve.n = 0; P.void = 5;
+    const s = BS.mkInst(ids(c => c.cost === 3 && !c.effects)[0]); s.cores = 1; s.viaFx = true; O.spirits = [s];
+    await BS.fireFx(O, 'SUMMONED', s, { subject: s }); const viaFx = P.reserve.n;
+    s.viaFx = false; await BS.fireFx(O, 'SUMMONED', s, { subject: s }); const normal = P.reserve.n - viaFx;
+    return { viaFx, normal, partial: BS.CARDS['BS73-053'].partial }; })()`);
+  assert.deepEqual(r, { viaFx: 1, normal: 0, partial: false }, JSON.stringify(r));
+});
