@@ -134,6 +134,7 @@ function burstFlip(ev) {
   if (d) d.style.setProperty('--w', Math.round(r.w * 1.6) + 'px');
 }
 /* v0.216.0 (owner): a card the CPU just put on the field scrolls into view (row and page), so you see what was played; SIM and Off mode never reach this */
+const cpuSide = k => !!(G && G.p[k] && G.p[k].cpu);      // owner 2026-11-13 (PF7.3): a CPU side's acting card; both sides in Watch CPU vs CPU
 function focusNew(uid) {
   const e = document.querySelector(`[data-a="field"][data-v$=":${uid}"]`); if (!e || !e.scrollIntoView) return;
   try { e.scrollIntoView({ behavior: animMode() === 'full' ? 'smooth' : 'auto', inline: 'center', block: 'nearest' }); } catch (_) { /* old WebView: skip */ }
@@ -180,12 +181,13 @@ function animCues() {
     const a = cards.get(now.att);
     if (a) {
       const t = now.blk && cards.get(now.blk), def = a.k === 'player' ? 'opponent' : 'player';
+      if (cpuSide(a.k)) focusNew(now.att);      // owner 2026-11-13 (PF7.3): the attacker comes into view too
       aeGroup('att' + now.att); aeBeam(a.r, t ? t.r : rectOf(visEl(`[data-a="zone"][data-v="${def}:life"]`)), a.k === 'opponent', !full);
     }
   }
   const gone = [...prev.cards.keys()].some(u => !cards.has(u));
   if (full && !gone) aeSlides(prev, now);         // a card arrives: the others make room first, then it appears
-  for (const [uid, c] of cards) if (!prev.cards.has(uid)) { aeGroup('c' + uid); aeFx('ae-a-sum' + (c.k === 'opponent' ? ' cpu' : ''), c.r, '', 500); if (c.k === 'opponent') focusNew(uid); if (full) keyCut(uid, c.k); }
+  for (const [uid, c] of cards) if (!prev.cards.has(uid)) { aeGroup('c' + uid); aeFx('ae-a-sum' + (c.k === 'opponent' ? ' cpu' : ''), c.r, '', 500); if (cpuSide(c.k)) focusNew(uid); if (full) keyCut(uid, c.k); }
   for (const [uid, o] of prev.cards) if (!cards.has(uid)) {
     aeGroup('d' + uid); aeFx('ae-a-die', o.r, '', 550);
     if (!full || !o.r) continue;                    // v0.124.0 U14d: flash, shards and dust where the card stood
