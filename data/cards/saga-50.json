@@ -41310,16 +41310,13 @@
     ]
    },
    {
-    "trigger": "ATTACKS",
+    "trigger": "STATIC",
     "lv": [
      2
     ],
-    "actions": [
-     {
-      "do": "SYMBOL_PLUS",
-      "n": 1
-     }
-    ]
+    "flag": "LIFE_HIT_PLUS",
+    "n": 1,
+    "to": "self"
    }
   ],
   "fxComplete": true,
