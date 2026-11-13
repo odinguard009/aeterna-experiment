@@ -223,3 +223,10 @@ test('K34 a braved Spirit is cost 1 + 2 = 3 for "cost 2 or less"; unbraved it is
     return [d.brave === b, m(d), m(e), BS.fxMatch(BS.CARDS[br.id], { costGe: c0 + cy }, br), BS.fxMatch(BS.CARDS[br.id], { costLe: c0 }, br)];`);
   assert.deepEqual(r, [true, false, true, true, false]);
 });
+test('K35 a Nexus with a Saga Brave also has the Brave\'s Family (manual p. 38-39); a braved Spirit does not gain one', async () => {
+  const r = await ev(`const br = nx('SD69-CX01', P, 2), y = sp('BS76-060', P, 2), fam = (BS.CARDS[y.id].families || []).find(f => !(BS.CARDS[br.id].families || []).includes(f));
+    const before = BS.fxMatch(BS.CARDS[br.id], { family: [fam] }, br); BS.combineBrave(P, y, br);
+    const d = sp('K-LOW'), b = sp('K-SW'); BS.CARDS['K-LOW'].families = ['Creation']; BS.combineBrave(P, b, d); BS.CARDS['K-LOW'].families = ['Ancient Dragon'];
+    return [!!fam, before, BS.fxMatch(BS.CARDS[br.id], { family: [fam] }, br), BS.fxMatch(BS.CARDS[br.id], { familyAll: [fam] }, br), d.brave === b, BS.fxMatch(BS.CARDS['K-LOW'], { family: ['Creation'] }, d)];`);
+  assert.deepEqual(r, [true, false, true, true, true, false]);
+});

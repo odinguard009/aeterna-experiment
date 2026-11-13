@@ -356,7 +356,7 @@
       "rule": "A Saga Brave can combine with a Grandwalker Nexus and adds its [While Combined with a Nexus] effect.",
       "source": "Eternal Rule Manual VER.17.0 p. 38-39",
       "status": "partial",
-      "note": "v0.35: combine (cores to the Reserve), direct summon without cores, separation with Lv1 cores, symbol and [While Combined with a Nexus] effects. The Nexus does not take the Brave's cost/family; the Brave's immunity to other effects is implicit (it is not a Field target). 2026-11-13: the Nexus now takes the Brave's cost (ccost adds the combined Brave's cost; test K34). Family is still not added (manual p. 34 vs p. 35 disagree for Spirits; the Nexus case is not built).",
+      "note": "v0.35: combine (cores to the Reserve), direct summon without cores, separation with Lv1 cores, symbol and [While Combined with a Nexus] effects. The Nexus does not take the Brave's cost/family; the Brave's immunity to other effects is implicit (it is not a Field target). 2026-11-13: the Nexus now takes the Brave's cost (ccost adds the combined Brave's cost; test K34). Family: fxMatch (family / familyAll) now sees the Brave's Family on a Nexus (cfam; test K35); direct CARDS[x.id].families reads elsewhere (for example count queries) do not yet.",
       "test": "mech_tokens_saga_brave.test.mjs:K32"
     },
     {
