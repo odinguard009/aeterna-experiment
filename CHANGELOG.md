@@ -4,6 +4,15 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.235.3
+- Lane: PF fix plan, leftovers (owner order 2026-11-13; Lane K stays paused). No card change: complete 3,213, playable 15,548 / 15,550.
+- **Sealed Life choice everywhere it can wait:** the "which Life core leaves" question now also comes on the opposing "send your Life to the Trash", "Life to Reserve" and reveal effects (test SLC-4 fails without it). Still without the question: the two Life losses that run synchronously (Win Rider, leave triggers) keep normal cores first; a Life loss to the Void needs no choice (the Soul Core never goes there).
+- **Correction to v0.235.2:** the rules audit has 10 open rows of 353, not 4. Some hand verdicts of v0.235.2 had been chosen from chunk titles; they were checked again against the manual paraphrase and the unsupported ones were changed to house rule or open. Open: cross-player trigger order, constant effects vs "can't activate", Flag Nexus / F Contract Advent, where a replaced Mirage/Burst goes, Soul Core on a Grandwalker Nexus, four "Not wired" backlog rows and one row without a page.
+- **Rule ledger:** "No Burst during a battle" marked enforced (every Burst activation passes the same lock check). Left partial with a reason in `docs/ai/roadmap-open.md`: Brave by effect and Removed-zone return (card work: 70 cards print a Brave-by-effect, most partial), Standby statics and Brave-only removal (engine design), two rows without a source, two without card data.
+- **Effect probe, wider run:** Eternal with `--boost --rounds 10`: 395 matches, 0 errors, 1,729 of 2,746 cards with effects ran at least once (1,017 never reached).
+- **Sealed prompt checked in the browser:** screenshots on PC and phone (`docs/screenshots/pf5-5-seal-pc.png`, `pf5-5-seal-phone.png`).
+- Not verified: no CI run (GitHub billing block, owner action), so no GitHub Release for v0.235.0-v0.235.3; the README download name is still not on GitHub (latest GitHub Release v0.234.0).
+
 ## v0.235.2
 - Lane: PF fix plan, leftovers (owner order 2026-11-13; Lane K stays paused). No card change: complete 3,213, playable 15,548 / 15,550.
 - **Sealed: you choose which Life core leaves.** While your Soul Core is in your Life, an unblocked hit or a "send your Life to this Spirit" cost now asks whether a normal core or the Soul Core leaves (the Seal ends when the Soul Core leaves). The CPU keeps normal cores first. Not yet asked on a few rarer Life losses that run without a prompt (they keep normal cores first). Tests SLC-1..3 fail without the change.

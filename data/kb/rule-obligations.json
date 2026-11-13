@@ -444,8 +444,8 @@
       "id": "NO-BURST-BATTLE",
       "rule": "An effect can stop the opponent from activating Burst effects during one battle.",
       "source": "card text of Contractor Hermes (Contract Field); manual p. 48 names only Heavy Armor / Ultra Armor (docs/manual-notes.md)",
-      "status": "partial",
-      "note": "Only Burst effects of the Burst Area are blocked; the lock ends with the battle.",
+      "status": "enforced",
+      "note": "PF5.5 2026-11-13: partial -> enforced. Every Burst activation (Burst Area, a Burst from Soul State, forced or on-discard activation) goes through maybeBurst1 (08-battle.js), which refuses while G.noBurst names the owner; the lock ends with the battle.",
       "test": "contractor_hermes_deck.test.mjs:G36"
     },
     {
