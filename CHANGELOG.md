@@ -9,7 +9,8 @@ Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.m
 - **Brave on a Nexus, Family:** a Nexus combined with a Saga Brave now counts as having the Brave's Family for match conditions (manual p. 38-39 as paraphrased in `docs/manual-notes.md`); a braved Spirit gains none (test K35). Other places that read a card's Family directly (52 reads, for example count queries) do not see it yet.
 - **Measured, not built:** BRAVE-LEAVE (a "let the Brave go" choice needs an async leave path: 43 synchronous `removeSpirit` calls) and RA-PENDING-REF (Standby statics: 56 STATIC reads, 36 Field-list loops). Both stay partial; details in `docs/ai/roadmap-open.md`.
 - **Test fix:** RC-03 still expected the phone to keep holes; since v0.235.5 the other card slides into the hole, after the destruction and before the cores travel.
-- Tests: the full quick set ran to the end on this tree before the RC-03 update: 1 failure (RC-03, the expected change above), 0 others; RC-03 passes after the update. No CI (GitHub billing block), so no GitHub Release.
+- Tests: the full quick set ran to the end on this tree before the RC-03 update: 1 failure (RC-03, the expected change above), 0 others; RC-03 passes after the update.
+- CI unblocked: after the owner made the repository public, CI run #485 on this release passed (checks, 4 test shards, db) and the Release workflow created the missing GitHub Releases v0.235.0 to v0.235.7 with the game file. The "no CI / no GitHub Release" lines of v0.235.0 to v0.235.6 are superseded by this.
 
 ## v0.235.6
 - Lane: PF fix plan (owner order 2026-11-13; Lane K stays paused). No card change: complete 3,213, playable 15,548 / 15,550.
