@@ -347,3 +347,27 @@ test('K-1219 BS71-049 Catoblepas: When Attacks reveals the decktop and activates
     return { summoned, kept, junkTrash, drew, partial: BS.CARDS['BS71-049'].partial }; })()`);
   assert.deepEqual(r, { summoned: true, kept: true, junkTrash: true, drew: 1, partial: false }, JSON.stringify(r));
 });
+
+test('K-1220 BS71-046 Hippocampus: Main returns the set Burst to the Hand (+1 counter if Cloudbuilt); LV2 is unaffected by opposing Spirit effects while a Burst is set', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${pre}
+    const h = BS.mkInst('BS71-046'); h.cores = 3; P.spirits = [h]; const ab = BS.CARDS['BS71-046'].effects.find(e => e.trigger === 'ACTIVATE').actions;
+    const os = BS.mkInst(ids(c => c.cost === 3)[0]); const C = { p: O, opp: P, src: os, ctx: {} };
+    const b = BS.mkInst('BS70-048'); P.burst = b; const shield = BS.fxImmune(P, h, C); P.count = 0;
+    await BS.runActions({ p: P, opp: O, src: h, ctx: { selfInst: h } }, { actions: ab }); const back = P.hand.includes(b), c1 = P.count, open = BS.fxImmune(P, h, C);
+    P.burst = BS.mkInst('BS69-009'); await BS.runActions({ p: P, opp: O, src: h, ctx: { selfInst: h } }, { actions: ab });
+    return { shield: !!shield, back, c1, open: !!open, c2: P.count, partial: BS.CARDS['BS71-046'].partial }; })()`);
+  assert.deepEqual(r, { shield: true, back: true, c1: 1, open: false, c2: 1, partial: false }, JSON.stringify(r));
+});
+
+test('K-1221 BS71-044 Stymphalides: Burst picks a Primordial card from three and summons itself; leaving by the opponent gives Contractor Uranus +1 core and +1 counter', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${pre}
+    const s = BS.mkInst('BS71-044'); P.burst = s; P.spirits = []; P.hand = []; const pr = BS.mkInst('BS70-049'); P.deck.unshift(pr); P.reserve.n = 3;
+    const a = BS.mkInst(ids(c => c.cost === 3)[0]); a.cores = 1; O.spirits = [a];
+    await BS.maybeBurst(P, 'OPP_ATTACK', { attacker: a }); const picked = P.hand.includes(pr), summoned = P.spirits.includes(s);
+    const u = BS.mkInst('BS70-CX03'); u.cores = 0; P.nexus = [u]; P.count = 0; s.cores = 1; P.spirits = [s];
+    await BS.runActions({ p: P, opp: O, src: s, ctx: { selfInst: s } }, { actions: BS.CARDS['BS71-044'].effects[0].actions });
+    return { picked, summoned, core: u.cores, count: P.count, partial: BS.CARDS['BS71-044'].partial }; })()`);
+  assert.deepEqual(r, { picked: true, summoned: true, core: 1, count: 1, partial: false }, JSON.stringify(r));
+});

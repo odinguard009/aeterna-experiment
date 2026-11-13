@@ -1,6 +1,6 @@
 {
  "stats": {
-  "cards": 6030,
+  "cards": 6028,
   "per_saga": {
    "1": 458,
    "2": 251,
@@ -16,13 +16,13 @@
    "12": 303,
    "13": 380,
    "14": 418,
-   "15": 313,
+   "15": 311,
    "16": 234,
    "17": 104
   },
   "tokens": 3,
   "missing_page": 3,
-  "skipped_curated": 2676,
+  "skipped_curated": 2678,
   "nexus_levels_added": 641,
   "nexus_levels_missing": 35,
   "merged": 99,
@@ -1834,6 +1834,8 @@
   "BS70-X03",
   "BS70-CX03",
   "BS71-023",
+  "BS71-044",
+  "BS71-046",
   "BS71-049",
   "BS71-053",
   "BS71-054",

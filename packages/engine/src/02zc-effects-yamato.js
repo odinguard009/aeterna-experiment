@@ -127,3 +127,12 @@ FX_ACTIONS.REVEAL_ACTIVATE_BURST = { chk: a => hasMatch(a.match) && Object.keys(
     if (!ok && !p.trash.includes(t) && !fieldList(p).includes(t) && !p.hand.includes(t)) p.trash.push(t);
     c.ctx.did = ok; io.view({ type: 'board' });
   } };
+/* v603 BURST_TO_HAND {match?}: "reveal one of your Bursts; if that's a <match> card, ...; return that Burst to the Hand" (BS71-046): ctx.did = the revealed Burst matched (for a following {if:{prev:true}}). */
+FX_ACTIONS.BURST_TO_HAND = { chk: a => (a.match == null || hasMatch(a.match)) && Object.keys(a).every(k => ['do', 'if', 'match'].includes(k)),
+  txt: a => 'reveal your set Burst' + (a.match ? ' (checks whether it matches)' : '') + ' and return it to the Hand',
+  can: c => !!c.p.burst && !c.p.burst.mirage,
+  run: async (c, a) => {
+    const b = c.p.burst; if (!b || b.mirage) { c.ctx.did = false; return; }
+    c.p.burst = null; c.p.hand.push(b); c.ctx.did = !a.match || fxMatch(CARDS[b.id], a.match);
+    log(`${_pn(c)}: reveals the set Burst ${CARDS[b.id].name} and returns it to the Hand.`); io.view({ type: 'board' });
+  } };

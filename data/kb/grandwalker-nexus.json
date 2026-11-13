@@ -325,8 +325,6 @@
     "BS70-XV01",
     "BS71-008",
     "BS71-024",
-    "BS71-044",
-    "BS71-046",
     "BS71-048",
     "BS71-052",
     "BS71-066",
@@ -415,8 +413,6 @@
     "BS70-XV01",
     "BS71-008",
     "BS71-024",
-    "BS71-044",
-    "BS71-046",
     "BS71-048",
     "BS71-052",
     "BS71-066",
@@ -1648,8 +1644,6 @@
     "BS70-X08",
     "BS70-X09",
     "BS71-008",
-    "BS71-044",
-    "BS71-046",
     "BS71-048",
     "BS71-052",
     "BS71-066",
@@ -3443,8 +3437,6 @@
     "BS70-X08",
     "BS70-X09",
     "BS71-008",
-    "BS71-044",
-    "BS71-046",
     "BS71-048",
     "BS71-052",
     "BS71-066",
@@ -4071,8 +4063,6 @@
     "BS70-X08",
     "BS70-X09",
     "BS71-008",
-    "BS71-044",
-    "BS71-046",
     "BS71-048",
     "BS71-052",
     "BS71-066",
@@ -31792,14 +31782,14 @@
     "name": "HighEvo-Stymphalides",
     "type": "Spirit",
     "cost": 1,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS71-046",
     "name": "HighEvo-Hippocampus",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS71-048",
@@ -37311,14 +37301,14 @@
     "name": "HighEvo-Stymphalides",
     "type": "Spirit",
     "cost": 1,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS71-046",
     "name": "HighEvo-Hippocampus",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS71-048",
