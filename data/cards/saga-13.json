@@ -7128,16 +7128,64 @@
   "image": "BS61 035.png",
   "block": "61",
   "saga": 13,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned) You can summon one of your \"The PartnerMachine Stark\" that is in Hand/Soul State/pre-advent condition, without paying the cost.",
-   "[LV2] When your \"Silver Zero\" family effect sets a Burst, either return an opposing Spirit to the Hand, or your counter +1."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "handOrSoul",
+      "match": {
+       "name": [
+        "The PartnerMachine Stark"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "BURST_SET",
+    "lv": [
+     2
+    ],
+    "match": {
+     "family": [
+      "Silver Zero"
+     ]
+    },
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "BOUNCE_OPP",
+         "to": "hand",
+         "kind": "spirit"
+        }
+       ],
+       [
+        {
+         "do": "COUNTER",
+         "n": 1
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BS61-036",

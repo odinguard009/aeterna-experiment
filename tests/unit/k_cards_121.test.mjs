@@ -263,3 +263,14 @@ test('K-1212 BS73-032 Shirokumamba: milled by Yamato Takeru it is summoned free 
     res.partial = BS.CARDS['BS73-032'].partial; return res; })()`);
   assert.deepEqual(r, { on: true, hand: 0, deck: 1, drew: 1, ownTurn: 0, partial: false }, JSON.stringify(r));
 });
+
+test('K-1213 BS61-035 Byaal: summons Stark from the Hand free; at LV2 a Burst set by a Silver Zero effect bounces an opposing Spirit, a Burst set otherwise does nothing', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${pre}
+    const by = BS.mkInst('BS61-035'); by.cores = 1; P.spirits = [by]; const st = BS.mkInst('BS60-CX04'); P.hand = [st]; P.reserve.n = 3;
+    await BS.fireFx(P, 'SUMMONED', by, {}); const stark = P.spirits.includes(st);
+    by.cores = 2; const o = BS.mkInst(ids(c => c.cost === 3)[0]); o.cores = 1; O.spirits = [o];
+    await BS.fireBurstSet(P, BS.mkInst('BS73-CX03')); const other = O.spirits.length;
+    await BS.fireBurstSet(P, by); return { stark, other, after: O.spirits.length, partial: BS.CARDS['BS61-035'].partial }; })()`);
+  assert.deepEqual(r, { stark: true, other: 1, after: 0, partial: false }, JSON.stringify(r));
+});

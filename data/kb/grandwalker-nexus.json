@@ -1266,7 +1266,6 @@
    ],
    "revival_open": [],
    "deck_incomplete": [
-    "BS61-035",
     "BS62-037",
     "BS62-042",
     "BS63-040",
@@ -1283,7 +1282,6 @@
     "BS75-CX02"
    ],
    "order_cards": [
-    "BS61-035",
     "BS62-037",
     "BS62-042",
     "BS63-040",
@@ -33533,7 +33531,7 @@
     "name": "The Anti-GravityRobo Byaal",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS62-037",

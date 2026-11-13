@@ -112,7 +112,7 @@ Object.assign(FX_ACTIONS, {
       const ok = await maybeBurst1(c.p, 'FORCE', { force: true }); c.ctx.did = ok; if (!ok || !a.thenSet || G.over) return;
       const L = c.p.hand.filter(h => h !== c.src && CARDS[h.id].burst); if (!L.length) return;
       const h = c.p.cpu ? L.slice().sort((x, y) => CARDS[x.id].cost - CARDS[y.id].cost)[0] : await chooseCard(c, L, `✨ ${_pn(c)}`, 'You can set a card with Burst effect from your Hand.', true);
-      if (!h) return; setBurst(c.p, h, false); io.view({ type: 'board' }); await fireBurstSet(c.p);
+      if (!h) return; setBurst(c.p, h, false); io.view({ type: 'board' }); await fireBurstSet(c.p, c.src);
     } },
   /* v442 GRANDPHOSIS {bp}: "During this turn, this Nexus is also treated as a Spirit with LV1/LV2 <bp> BP, and can only be destroyed by Grandwalker Nexuses" (cost: nexusToVoid on the ability) */
   GRANDPHOSIS: { chk: a => Number.isInteger(a.bp) && a.bp > 0 && Object.keys(a).every(k => ['do', 'bp', 'if', 'noRefresh'].includes(k)) && (a.noRefresh == null || a.noRefresh === true), txt: a => `during this turn, this Nexus is also treated as a Spirit with ${a.bp} BP${a.noRefresh ? ' that can\'t be refreshed' : ''} and can only be destroyed by Grandwalker Nexuses`,

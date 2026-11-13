@@ -53212,16 +53212,6 @@
   "M_OPTIONAL",
   "T_SUMMONED"
  ],
- "BS61-035": [
-  "A_BOUNCE",
-  "A_COUNTER",
-  "A_SOUL_STATE",
-  "A_SUMMON_FREE",
-  "C_LEVEL",
-  "K_BURST",
-  "M_OPTIONAL",
-  "T_SUMMONED"
- ],
  "BS61-036": [
   "A_REMOVED_ZONE",
   "A_REVEAL_ADD",
