@@ -99,3 +99,17 @@ FX_ACTIONS.DESTROYED_TO_BOTTOM = { chk: a => Object.keys(a).every(k => ['do', 'i
     for (const t of L) { removeFrom(c.opp.trash, t); c.opp.deck.push(t); }
     log(`${CARDS[c.src.id].name}: ${L.length} destroyed card(s) return to ${poss(c.opp)} deckbottom.`); io.view({ type: 'board' });
   } };
+/* v600 CANT_BLOCK_OPP.turn: "During this turn, an opposing Spirit/Ultimate can't block" (noBlockT, read by canBlockState; no battle needed). BS70-086 */
+(() => {
+  const B = FX_ACTIONS.CANT_BLOCK_OPP, chk = B.chk, cands = B.cands, txt = B.txt, run = B.run;
+  const L = c => c.opp.spirits.filter(t => !fxImmune(c.opp, t));
+  B.chk = a => a.turn == null ? chk(a) : a.turn === true && Object.keys(a).every(k => ['do', 'if', 'turn'].includes(k));
+  B.cands = (c, a) => a && a.turn ? L(c) : cands(c, a);
+  B.txt = a => a.turn ? "during this turn, an opposing Spirit can't block" : txt(a);
+  B.run = async (c, a) => {
+    if (!a.turn) return run(c, a);
+    const T = L(c), t = T.length && await fxPickTarget(c, T, `✨ <b>${esc(_pn(c))}</b><br>Tap the opposing Spirit that can't block this turn (glowing).`);
+    if (!t) { c.ctx.did = false; return; }
+    t.noBlockT = G.turnNo; log(`${_pn(c)}: ${CARDS[t.id].name} can't block during this turn.`);
+  };
+})();

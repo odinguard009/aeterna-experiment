@@ -299,3 +299,27 @@ test('K-1215 BS70-CX03 Uranus: a Cloudbuilt summon charges +1 core; a Cloudbuilt
     return { charged, count, fired, set, drew, again, partial: BS.CARDS['BS70-CX03'].partial }; })()`);
   assert.deepEqual(r, { charged: 1, count: 2, fired: true, set: true, drew: true, again: 0, partial: false }, JSON.stringify(r));
 });
+
+test('K-1216 BS70-088 Galactica Breath: every opposing Spirit gets -10000 BP; with a Burst set, up to four 0 BP Spirits are destroyed', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${pre}
+    const run = async () => { O.spirits = [0, 1].map(() => { const s = BS.mkInst(ids(c => c.cost === 3)[0]); s.cores = 1; return s; }); const m = BS.mkInst('BS70-088');
+      await BS.runActions({ p: P, opp: O, src: m, ctx: { selfInst: m } }, { actions: BS.CARDS['BS70-088'].magic.actions }); return O.spirits.length; };
+    P.burst = null; const noBurst = await run(); P.burst = BS.mkInst('BS69-009'); const withBurst = await run();
+    return { noBurst, withBurst, partial: BS.CARDS['BS70-088'].partial }; })()`);
+  assert.deepEqual(r, { noBurst: 2, withBurst: 0, partial: false }, JSON.stringify(r));
+});
+
+test('K-1217 BS70-086 Gravity Sphere: Burst summons a Cloudbuilt Spirit free; Flash offers a cannot-block-this-turn mark, and the end-Attack-Step option only at Life 3 or less with Contractor Uranus', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${pre}
+    const cb = BS.mkInst('BS70-049'); P.hand = [cb]; P.spirits = []; P.reserve.n = 0; const g = BS.mkInst('BS70-086');
+    await BS.runActions({ p: P, opp: O, src: g, ctx: { selfInst: g } }, { actions: BS.CARDS['BS70-086'].burst.actions }); const summoned = P.spirits.includes(cb);
+    const fl = BS.CARDS['BS70-086'].magic.actions; const o = BS.mkInst(ids(c => c.cost === 3)[0]); o.cores = 1; O.spirits = [o];
+    await BS.runActions({ p: P, opp: O, src: g, ctx: { selfInst: g } }, { actions: fl }); const noBlock = o.noBlockT === G.turnNo;
+    O.spirits = []; G.attacker = cb; P.life = 5; P.nexus = [BS.mkInst('BS70-CX03')]; G.endAttackAfter = null;
+    await BS.runActions({ p: P, opp: O, src: g, ctx: { selfInst: g } }, { actions: fl }); const high = G.endAttackAfter;
+    P.life = 3; await BS.runActions({ p: P, opp: O, src: g, ctx: { selfInst: g } }, { actions: fl }); const low = G.endAttackAfter === P.key; G.attacker = null;
+    return { summoned, noBlock, high, low, partial: BS.CARDS['BS70-086'].partial }; })()`);
+  assert.deepEqual(r, { summoned: true, noBlock: true, high: null, low: true, partial: false }, JSON.stringify(r));
+});

@@ -3445,8 +3445,6 @@
     "BS70-075",
     "BS70-076",
     "BS70-080",
-    "BS70-086",
-    "BS70-088",
     "BS70-NX03",
     "BS70-X05",
     "BS70-X08",
@@ -3508,10 +3506,7 @@
     "P25-03",
     "P25-07"
    ],
-   "order_cards": [
-    "BS70-086",
-    "BS70-088"
-   ]
+   "order_cards": []
   },
   {
    "id": "SD69-CX01",
@@ -37298,14 +37293,14 @@
     "name": "Gravity Sphere",
     "type": "Magic",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS70-088",
     "name": "Galactica Breath",
     "type": "Magic",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS70-NX03",

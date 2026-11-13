@@ -15974,16 +15974,56 @@
   "mechanics": [
    "Burst"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After your Life is reduced}}",
-   "You can summon a Cost 6 or less \"Cloudbuilt\" family Spirit card from your Hand, without paying the cost.",
-   "Then, by paying the cost, activate this card's Flash effect.",
-   "Flash",
-   "During this turn, an opposing Spirit/Ultimate can't block.",
-   "Or, if your Life is at three or less, and you control any \"Contractor Uranus\", when this battle ends, end the Attack Step."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "",
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_HAND",
+     "from": "hand",
+     "types": [
+      "Spirit"
+     ],
+     "costLe": 6,
+     "match": {
+      "family": [
+       "Cloudbuilt"
+      ]
+     }
+    }
+   ],
+   "thenFlash": true
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "CANT_BLOCK_OPP",
+        "turn": true
+       }
+      ],
+      [
+       {
+        "do": "END_ATTACK_AFTER_BATTLE",
+        "if": {
+         "lifeLe": 3,
+         "controlName": "Contractor Uranus"
+        }
+       }
+      ]
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "BS70-087",
@@ -16038,15 +16078,42 @@
   "image": "BS70-088.png",
   "block": "70",
   "saga": 15,
-  "fxComplete": false,
-  "residual": [
-   "When this card is sent to the Trash from deck via the effect of your \"Contractor Uranus\", you can add it to the Hand.",
-   "When you've done so, +1 core to one of your Grandwalker Nexuses.",
-   "Flash",
-   "During this turn, give every opposing Spirit/Ultimate -10000 BP.",
-   "Then, if you have a Burst set, destroy up to four opposing 0 BP Spirits/Ultimates."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass."
+  "fxComplete": true,
+  "note": "",
+  "trashTrigger": {
+   "from": [
+    "deck"
+   ],
+   "by": {
+    "name": [
+     "Contractor Uranus"
+    ]
+   },
+   "add": true,
+   "gwCore": 1
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BP_MINUS",
+     "all": true,
+     "n": 10000
+    },
+    {
+     "do": "DESTROY",
+     "bpLe": 0,
+     "n": 4,
+     "if": {
+      "burstSet": true
+     }
+    }
+   ]
+  }
  },
  {
   "id": "BS70-089",

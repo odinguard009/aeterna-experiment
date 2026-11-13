@@ -627,3 +627,4 @@ Test FS02 (`tests/unit/fx_schema.test.mjs`) compares the schema with the live en
 - v597 (Lane K): `BURST_SET` carries `ctx.by` (the effect source that set the Burst) and accepts `match` ("when your <family> effect sets a Burst"; BS61-035).
 - v598 (Lane K): `ACTIVATE_SET_BURST.match` (only a matching set Burst); `ALLY_SUMMONED` with `match.anyOf` holding a Brave entry now also sees Brave summons (BS70-CX03).
 - v599 (Lane K): `DRAW_BOTTOM.once` (once per turn per card name, BS70-CX03).
+- v600 (Lane K): `CANT_BLOCK_OPP.turn` ("during this turn, an opposing Spirit can't block", noBlockT, BS70-086). `CHOOSE_ONE`: an option's first action may carry `if` (offered only when it holds).
