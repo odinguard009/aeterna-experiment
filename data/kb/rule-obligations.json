@@ -661,7 +661,7 @@
       "source": "card text BS67-XV05",
       "status": "partial",
       "test": "rules_audit_core.test.mjs:RA-13",
-      "note": "v633: read by Hand-zone triggers (fxValid), Life Guard from the Hand and an effect's Contract Advent from the Hand. Not covered: a summon from the Hand by an opposing field card's effect (no ruling found). BS67-XV05 stays partial."
+      "note": "v633: read by Hand-zone triggers (fxValid), Life Guard from the Hand and an effect's Contract Advent from the Hand. Not covered: a summon from the Hand by an opposing field card's effect (no ruling found). BS67-XV05 stays partial. 2026-11-13 (PF5): the Lv3 effect given to a \"The PartnerLion Raon\" in pre-advent state now reaches the Spirit it is under (match underName, test PF5-01); the effect-summon question stays open, so the card stays partial."
     },
     {
       "id": "RA-ADV-TARGET",
@@ -726,6 +726,22 @@
       "status": "enforced",
       "note": "Audit 2026-11-12: braveFits already refused a Brave (type Brave is never a target), but a Grandwalker Nexus treated as a Spirit (GRANDPHOSIS, moved to p.spirits) still matched a Saga Brave's nexus clause; braveFits now refuses a Nexus that sits in either player's spirits list. Imagine Brave Q3 (no attack continuation) is in BRAVE-LEAVE (RA-38).",
       "test": "rules_audit_core.test.mjs:RA-39"
+    },
+    {
+      "id": "RA-TEXT-CHANGES",
+      "rule": "Text Changes Q3/Q6/Q10: a Spirit swapped in during a battle continues it; '\"XXX\"' matches any name containing XXX; 'draw' always draws from your own Deck",
+      "source": "Eternal manual FAQ \"Regarding Text Changes\" Q3, Q6, Q10 (pp. 74-75)",
+      "status": "enforced",
+      "note": "Audit 2026-11-13 (PF5): pp. 74-79 read (Text Changes Q1-Q10 and the glossary). Q4/Q7/Q9 were already RA-34/RA-32/RA-36; Q1/Q2/Q5/Q8 are wording notes with no engine choice (Q1: one card, SD63-TCP01, partial).",
+      "test": "rules_audit_core.test.mjs:RA-42"
+    },
+    {
+      "id": "RA-ONCE-PER-CARD",
+      "rule": "An effect written 'Once per turn' or [Once per turn] is used once per turn by each card that has it; 'This effect can only be used once per turn' / [Once per turn: Same Name] once per turn across same-name cards",
+      "source": "Eternal manual FAQ \"About Effects\" Q9 (p. 63)",
+      "status": "enforced",
+      "note": "Audit 2026-11-13 (PF5): settles the open item on about 259 'Once per turn, ...' effects: per card is correct, no data change.",
+      "test": "rules_audit_core.test.mjs:RA-45"
     }
   ]
 }

@@ -20096,8 +20096,9 @@
     "once": true,
     "sameName": true,
     "match": {
-     "name": [
-      "The PartnerLion Raon"
+     "anyOf": [
+      {"name": ["The PartnerLion Raon"]},
+      {"underName": ["The PartnerLion Raon"]}
      ]
     },
     "actions": [

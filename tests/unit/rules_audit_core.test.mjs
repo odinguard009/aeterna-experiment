@@ -519,3 +519,61 @@ test('RA-39 a Saga Brave cannot combine with a Grandwalker Nexus while that Nexu
   })()`);
   assert.deepEqual(r, [true, false]);
 });
+
+test('RA-42 a Spirit swapped in from the Hand during a battle continues that battle (Text Changes Q3, p. 74)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${main}
+    const sid = Object.keys(BS.CARDS).find(k => BS.CARDS[k].type === 'Spirit' && /God-Sechs/.test(BS.CARDS[k].name) && k !== 'BS35-XX02' && BS.CARDS[k].levels && BS.CARDS[k].levels.length);
+    const s = BS.mkInst(sid), n = BS.mkInst('BS35-XX02'); s.cores = 5; s.exhausted = true; P.spirits = [s]; P.hand = [n]; G.attacker = s;
+    await BS.FX_ACTIONS.SWAP_HAND_WITH_FIELD.run({ p: P, opp: O, src: n, ctx: {} }, { match: { name: 'God-Sechs' } });
+    const out = [G.attacker === n, n.exhausted, P.hand.includes(s)]; G.attacker = null; return out;
+  })()`);
+  assert.deepEqual(r, [true, true, true]);
+});
+
+test('RA-43 a name in quotes matches any card whose name contains it, the same as "a card with XXX in its name" (Text Changes Q6, p. 74)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${main}
+    const id = Object.keys(BS.CARDS).find(k => BS.CARDS[k].type === 'Spirit' && /^The /.test(BS.CARDS[k].name) && BS.CARDS[k].name.split(' ').length > 2);
+    const c = BS.CARDS[id], part = c.name.split(' ').slice(1, 3).join(' ');
+    return [!!id, BS.fxMatch(c, { name: part }, null), BS.fxMatch(c, { name: part + ' Zzq' }, null)];
+  })()`);
+  assert.deepEqual(r, [true, true, false]);
+});
+
+test('RA-44 "draw 1 card" always draws from your own Deck, never from the opposing Deck (Text Changes Q10, p. 75)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${main}
+    const a = BS.mkInst('BS14-094'), b = BS.mkInst('BS14-097'); P.deck = [a]; O.deck = [b]; P.hand = []; O.hand = [];
+    await BS.draw(P, 1);
+    return [P.hand.includes(a), O.deck.includes(b), O.hand.length, P.deck.length];
+  })()`);
+  assert.deepEqual(r, [true, true, 0, 0]);
+});
+
+test('RA-45 "Once per turn, ..." is per card: a second copy can still use it; [Once per turn: Same Name] is shared (Effects FAQ Q9, p. 63)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${main}
+    const id = Object.keys(BS.CARDS).find(k => (BS.CARDS[k].effects || []).some(e => e.once && !e.sameName));
+    const j = BS.CARDS[id].effects.findIndex(e => e.once && !e.sameName), e = BS.CARDS[id].effects[j], a = BS.mkInst(id), b = BS.mkInst(id);
+    BS.markUsed(P, a, j, e); const per = [BS.usedThisTurn(P, a, j, e), BS.usedThisTurn(P, b, j, e)];
+    const s = Object.assign({}, e, { sameName: true }); BS.markUsed(P, a, j, s);
+    return [!!id, ...per, BS.usedThisTurn(P, b, j, s)];
+  })()`);
+  assert.deepEqual(r, [true, true, false, true]);
+});
+
+test('PF5-01 BS67-XV05 Lv3 gives the attack lock to a Spirit with "The PartnerLion Raon" as a pre-advent card; a Spirit without one gets nothing (match underName)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key; G.step = 3;
+    const any = Object.keys(BS.CARDS).find(k => BS.CARDS[k].type === 'Spirit' && !BS.CARDS[k].token && !/Raon/.test(BS.CARDS[k].name) && BS.CARDS[k].levels && BS.CARDS[k].levels.length);
+    const run = async (withRaon, no) => {
+      const t = BS.mkInst('BS67-XV05'); t.cores = 6; const s = BS.mkInst(any); s.cores = 3; if (withRaon) s.under = [BS.mkInst('BS62-CX02')];
+      P.spirits = [t, s]; O.noMagicB = null; G.attacker = s; G.battleNo = no; G.turnNo = no;
+      await BS.fireFx(P, 'ALLY_ATTACKS', null, { attacker: s, subject: s });
+      return !!(O.noMagicB && O.noMagicB.all && O.noMagicB.no === no);
+    };
+    const r = [await run(true, 21), await run(false, 22)]; G.attacker = null; return r;
+  })()`);
+  assert.deepEqual(r, [true, false]);
+});

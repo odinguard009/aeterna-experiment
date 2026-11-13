@@ -52,3 +52,5 @@ function shedBrave(p, s, zone) {
   }
   zone.push(b); log(`${CARDS[b.id].name} leaves the Field with it.`);
 }
+/* PF5 match underName (02a fxMatch): the card has a card with one of these names under it (pre-advent / Advent Source) */
+const underHas = (inst, names) => !!inst && (inst.under || []).some(u => [].concat(names).some(n => CARDS[u.id].name.toLowerCase().includes(n.toLowerCase())));
