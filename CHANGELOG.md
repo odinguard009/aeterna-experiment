@@ -13,7 +13,7 @@ Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.m
 - **Rules audit:** 6 open rows of 349 (correction to v0.235.3, which said 10 of 353): old backlog lists are skipped, the draw-game rule got its own open row.
 - Found, not fixed: a combined Spirit or Nexus should add the Brave's cost (manual p. 34, p. 38-39); the engine uses the printed cost. Plan in `docs/ai/roadmap-open.md`.
 - Owner requests recorded for the next session (PF7): phone field shifting and gaps, focus on the acting card, minimisable Burst/Mirage/Soul State in CPU vs CPU, play page Opponent order and a separate mode field.
-- Not verified / blocked: no CI run (GitHub billing block, owner action), so no GitHub Release since v0.234.0; manual text and the alt-art image host stay refused by the container proxy (the network change was declined). Tests: the quick set runs in the pre-push hook (BS_FULL=1).
+- Not verified / blocked: no CI run (GitHub billing block, owner action), so no GitHub Release since v0.234.0; manual text and the alt-art image host stay refused by the container proxy (the network change was declined). Tests: build, lint, smoke and changed tests passed; the full quick set (BS_FULL=1) was stopped by a 590 s timeout before it finished, so it did not run to the end for this release.
 
 ## v0.235.3
 - Lane: PF fix plan, leftovers (owner order 2026-11-13; Lane K stays paused). No card change: complete 3,213, playable 15,548 / 15,550.
