@@ -72,3 +72,22 @@ test('K-1195 BS73-039 Daitaiger: from the Hand, Life 3 or less with Yamato in So
     return { at4, at3, partial: BS.CARDS['BS73-039'].partial }; })()`);
   assert.equal(r.partial, false, JSON.stringify(r)); assert.equal(r.at4, false, JSON.stringify(r)); assert.equal(r.at3, true, JSON.stringify(r));
 });
+
+test('K-1196 BS73-054 Fukurock: SUMMON_HAND pay 1 deploys a White/Blue Machine Nexus from the Trash for one core', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${pre}
+    const fk = BS.mkInst('BS73-054'); fk.cores = 1; P.spirits = [fk]; P.nexus = []; P.hand = []; const nx = BS.mkInst('BS73-068'); P.trash = [nx];
+    const a = BS.CARDS['BS73-054'].effects[1].actions; const cpu = P.cpu; P.cpu = true; P.reserve.n = 3; const r0 = P.reserve.n;
+    await BS.runActions({ p: P, opp: O, src: fk, ctx: { selfInst: fk } }, { actions: a }); P.cpu = cpu;
+    return { deployed: P.nexus.includes(nx), paid: r0 - P.reserve.n, cost: BS.CARDS['BS73-068'].cost, partial: BS.CARDS['BS73-054'].partial }; })()`);
+  assert.equal(r.partial, false, JSON.stringify(r)); assert.equal(r.deployed, true, JSON.stringify(r)); assert.equal(r.paid, 1, JSON.stringify(r));
+});
+
+test('K-1197 BS73-060 Urashima: when a Machine Spirit leaves by an opposing effect, it is summoned free from the Hand and that Spirit returns from the Trash to the Hand', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { ${pre}
+    const cpu = P.cpu; P.cpu = true; P.spirits = []; const ur = BS.mkInst('BS73-060'); const nz = BS.mkInst('BS73-033'); P.hand = [ur]; P.trash = [nz];
+    await BS.fireFx(P, 'ALLY_LEAVES', nz, { subject: nz, byOpp: true, byOppFx: true }); P.cpu = cpu;
+    return { summoned: P.spirits.includes(ur), back: P.hand.includes(nz), partial: BS.CARDS['BS73-060'].partial }; })()`);
+  assert.equal(r.partial, false, JSON.stringify(r)); assert.equal(r.summoned, true, JSON.stringify(r)); assert.equal(r.back, true, JSON.stringify(r));
+});

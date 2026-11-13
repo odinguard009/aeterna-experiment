@@ -1280,9 +1280,7 @@
     "BS71-040",
     "BS73-032",
     "BS73-053",
-    "BS73-054",
     "BS73-057",
-    "BS73-060",
     "BS73-068",
     "BS73-071",
     "BS73-079",
@@ -1312,9 +1310,7 @@
     "BS71-040",
     "BS73-032",
     "BS73-053",
-    "BS73-054",
     "BS73-057",
-    "BS73-060",
     "BS73-068",
     "BS73-071",
     "BS73-079",
@@ -33740,7 +33736,7 @@
     "name": "BirdBeastForceFighter NumberThree Fukurock",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS73-055",
@@ -33761,7 +33757,7 @@
     "name": "BirdBeastForceFighter NumberSeven Urashima",
     "type": "Spirit",
     "cost": 7,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS73-071",

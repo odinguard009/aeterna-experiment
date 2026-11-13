@@ -77327,13 +77327,6 @@
   "M_OPTIONAL",
   "T_SUMMONED"
  ],
- "BS73-054": [
-  "C_CONTROL",
-  "C_LEVEL",
-  "M_OPTIONAL",
-  "M_THEN",
-  "T_SUMMONED"
- ],
  "BS73-056": [
   "A_CORE_TO_SELF",
   "A_REFRESH",
@@ -77381,14 +77374,6 @@
   "S_CANT_PREVENT",
   "T_ATTACKS",
   "T_SUMMONED"
- ],
- "BS73-060": [
-  "A_SUMMON_FREE",
-  "C_LEVEL",
-  "C_ONCE",
-  "M_IF_YOU_DO",
-  "M_OPTIONAL",
-  "T_ALLY_ATTACKS"
  ],
  "BS73-061": [
   "A_COUNTER",

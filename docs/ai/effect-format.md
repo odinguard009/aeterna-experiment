@@ -614,4 +614,4 @@ Test FS02 (`tests/unit/fx_schema.test.mjs`) compares the schema with the live en
 - v584 (Lane K): actions OPP_NO_NONCOLOR {color} (the opponent cannot summon/deploy/cast non-<colour> cards this turn; canPlayCard + magicUsable), BP_BECOME {n} (an opposing Spirit becomes N BP this turn), USE_FLASH_TRASH {match} (use a Flash effect of a matching Magic card from your Trash without paying the cost) (BS75-CP05).
 - v585 (Lane K): trigger DECK_RETURNED (your effect returned cards to either Deck; fired by the action runner), actions RETURN_OPP_TRASH_BOTTOM {costLe} and RETURN_OR_DESTROY_COUNTERS (BS73-CX03).
 - v586 (Lane K): RETURN_OPP_TRASH_BOTTOM key costIn (exact costs), action HAND_TO_BOTTOM_LESS {n, lessIf} (BS73-055).
-- v587 (Lane K): RETURN_OPP_TRASH_BOTTOM key n (choose N cards from the opposing Trash; BS73-033)
+- v587 (Lane K): RETURN_OPP_TRASH_BOTTOM key n (choose N cards from the opposing Trash; BS73-033); `OWN_LIFE_HIT` (BS73-039) and `ALLY_LEAVES` (BS73-060, with RETURN_SUBJECT) work with `zone:"hand"`; SUMMON_HAND `pay` may be an integer N 0-7 ("pay N cost to summon/deploy", BS73-054).
