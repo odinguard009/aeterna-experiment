@@ -43,7 +43,7 @@ function ddList(S, kind) {
   if (kind === 'icon') return DB_ICONS.map(v => ({ l: v === 'none' ? 'No icon' : v === 'A' ? 'Block A' : 'Block ' + v, set: S.icons, v }));
   if (kind === 'rarity') return dbVals('rcode').concat('none').map(v => ({ l: v === 'none' ? 'No data' : v, set: S.rars, v })); // 'none': cards the official site lacks (BS77, a few X cards)
   if (kind === 'collab') return dbVals('collab').map(v => ({ l: v, set: S.collabs, v }));
-  if (kind === 'colour') return [ddMode(S, 'cmode', 'Match all selected'), ...DB_COLORS.map(c => ({ l: cap(c), set: S.colors, v: c, dot: colorVar(c) })), { l: 'All colour', set: S.groups, v: 'multi', dot: RAINBOW }];
+  if (kind === 'colour') return [ddMode(S, 'cmode', 'Match all selected'), ddMode(S, 'cxmode', 'Exactly these colours'), ...DB_COLORS.map(c => ({ l: cap(c), set: S.colors, v: c, dot: colorVar(c) })), { l: 'All colour', set: S.groups, v: 'multi', dot: RAINBOW }];
   if (kind === 'type') return DB_TYPES.map(t => ({ l: t, set: S.types, v: t })).concat(DB_TYPE_GROUPS.map(([g, l]) => ({ l, set: S.groups, v: g })));
   if (kind === 'cost') return DB_COSTS.map(c => ({ l: c === '10' ? '10+' : c, set: S.costs, v: c }));
   return DB_GROUPS.map(([g, l]) => ({ l, set: S.groups, v: g }));
@@ -64,7 +64,7 @@ function ddMenuEl(S, tb, btn, pick, clear) {
   m.style.width = w + 'px'; const mw = m.offsetWidth; m.style.left = Math.max(6, Math.min(t.width - mw - 6, r.left - t.left)) + 'px';   // mw: the phone CSS forces another width than w m.style.top = (r.bottom - t.top + 4) + 'px';
 }
 function ddPick(S, v, clear) { if (clear && S.dd === 'sort') { S.sort = ddSortDef(S); S.sortDir = 'asc'; return; } const items = ddList(S, S.dd); if (clear) items.forEach(i => i.set.delete(i.v)); else { const i = items.find(x => x.v === v); if (i) { if (i.set.has(i.v)) i.set.delete(i.v); else i.set.add(i.v); } } }
-const ddReset = S => { ['colors', 'costs', 'types', 'groups', 'bps', 'cores', 'fams', 'icons', 'rars', 'collabs'].forEach(g => S[g].clear()); S.cmode = S.ffall = false; S.fq = ''; };
+const ddReset = S => { ['colors', 'costs', 'types', 'groups', 'bps', 'cores', 'fams', 'icons', 'rars', 'collabs'].forEach(g => S[g].clear()); S.cmode = S.cxmode = S.ffall = false; S.fq = ''; };
 const DBF = { colors: new Set(), costs: new Set(), types: new Set(), groups: new Set(), bps: new Set(), cores: new Set(), fams: new Set(), icons: new Set(), rars: new Set(), collabs: new Set(), cmode: false, ffall: false, fq: '', set: '', family: '', fmt: '', status: '', only: false, dd: '', sort: 'default', sortDir: 'asc' };
 const DB_UNDO = [], DB_REDO = [];   // v0.128.0 U14f: Redo; any new change empties it
 let DB_IO = '';
@@ -74,7 +74,7 @@ const dbSetOf = id => String(id).replace(/-.*$/, '');
 /** Deck builder filter test. Each filter is a value, a list or a Set; empty = no filter; cost "10" = 10 or more. */
 function dbFilterOK(c, color, cost, type, all) {
   const cl = dbArr(color), co = dbArr(cost), ty = dbArr(type);
-  if (cl.length && !(all ? cl.every(x => cardColors(c).includes(x)) : cardColors(c).some(x => cl.includes(x)))) return false;
+  if (cl.length && !(all === 'x' ? cl.length === cardColors(c).length && cl.every(x => cardColors(c).includes(x)) : all ? cl.every(x => cardColors(c).includes(x)) : cardColors(c).some(x => cl.includes(x)))) return false;
   if (co.length && !co.some(k => (k === '10' ? c.cost >= 10 : c.cost === Number(k)))) return false;
   if (ty.length && !ty.some(t => (t === 'Contract' ? !!c.contract : c.type === t && !c.contract))) return false;
   return true;
@@ -147,10 +147,10 @@ function dbSortCmp(key, dir) {
 }
 function dbFilter() {
   const q = ($('db-search').value || '').trim().toLowerCase(), only = DBF.only, fam = DBF.family.trim().toLowerCase();
-  const idx = dbIndex(), key = [CARDS_VER, q, only ? Object.keys(PLAYER_DECK).filter(id => PLAYER_DECK[id]).sort().join(',') : '', [...DBF.colors].join(), [...DBF.costs].join(), [...DBF.types].join(), [...DBF.groups].join(), [...DBF.bps].join(), [...DBF.cores].join(), [...DBF.fams].join('~'), [...DBF.icons].join(), [...DBF.rars].join(), [...DBF.collabs].join(), DBF.cmode, DBF.ffall, DBF.set, fam, DBF.fmt, DBF.status, DBF.sort, DBF.sortDir, FORMAT].join('|');
+  const idx = dbIndex(), key = [CARDS_VER, q, only ? Object.keys(PLAYER_DECK).filter(id => PLAYER_DECK[id]).sort().join(',') : '', [...DBF.colors].join(), [...DBF.costs].join(), [...DBF.types].join(), [...DBF.groups].join(), [...DBF.bps].join(), [...DBF.cores].join(), [...DBF.fams].join('~'), [...DBF.icons].join(), [...DBF.rars].join(), [...DBF.collabs].join(), DBF.cmode, DBF.cxmode, DBF.ffall, DBF.set, fam, DBF.fmt, DBF.status, DBF.sort, DBF.sortDir, FORMAT].join('|');
   if (key === DBV.key) return DBV.list;
   DBV.key = key;
-  let l = idx.filter(e => (!only || PLAYER_DECK[e.id]) && (!q || e.s.includes(q)) && (!fam || e.f.includes(fam)) && (!DBF.set || dbSetOf(e.id) === DBF.set) && dbFilterOK(CARDS[e.id], DBF.colors, DBF.costs, DBF.types, DBF.cmode) && dbPlusOK(CARDS[e.id], DBF) && ([...DBF.groups].every(g => dbGroupOK(CARDS[e.id], g))) && (!DBF.fmt || !legalityOf(e.id, DBF.fmt)) && (!DBF.status || (DBF.status === 'partial') === fxMarked(CARDS[e.id])));
+  let l = idx.filter(e => (!only || PLAYER_DECK[e.id]) && (!q || e.s.includes(q)) && (!fam || e.f.includes(fam)) && (!DBF.set || dbSetOf(e.id) === DBF.set) && dbFilterOK(CARDS[e.id], DBF.colors, DBF.costs, DBF.types, DBF.cxmode ? 'x' : DBF.cmode) && dbPlusOK(CARDS[e.id], DBF) && ([...DBF.groups].every(g => dbGroupOK(CARDS[e.id], g))) && (!DBF.fmt || !legalityOf(e.id, DBF.fmt)) && (!DBF.status || (DBF.status === 'partial') === fxMarked(CARDS[e.id])));
   const cmp = dbSortCmp(DBF.sort, DBF.sortDir); if (cmp) l = l.slice().sort(cmp);
   DBV.list = l.map(e => e.id);
   const tr = DBV.list.filter(id => id.startsWith('TRAIN-')).length;      // v0.99 U8a: Home counts real cards only; say which extra cards the builder shows

@@ -244,7 +244,7 @@ async function showCardDetail(id, ctx, uid, back) {
   else if (ctx === 'deck') {
     const n = PLAYER_DECK[id] || 0;
     const mx = maxCopies(id, FORMAT), bad = legalityOf(id, FORMAT);
-    buttons.push({ label: bad ? `🚫 Not legal in ${fmtName(FORMAT)}` : `＋ Add to deck (${n}/${mx})`, cls: 'primary', value: 'add', dis: !!bad || n >= mx });
+    buttons.push({ label: bad ? `🚫 Not legal in ${fmtName(FORMAT)}` : `＋ Add to deck (${n}/${mx === Infinity ? "any" : mx})`, cls: 'primary', value: 'add', dis: !!bad || n >= mx });
     buttons.push({ label: '－ Remove from deck', cls: 'blue', value: 'sub', dis: n <= 0 });
   } else if (ctx === 'hand' && G) {
     inst = G.p.player.hand.find(h => h.uid === uid) || null;

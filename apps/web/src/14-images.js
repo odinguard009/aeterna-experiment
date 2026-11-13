@@ -127,7 +127,7 @@ function libActive() { return LIBF.colors.size + LIBF.costs.size + LIBF.types.si
 function libFilter() {
   const q = (($('lib-search') || {}).value || '').trim().toLowerCase(), fam = LIBF.family.trim().toLowerCase();
   const set = (($('lib-set') || {}).value) || '';
-  const key = [CARDS_VER, q, set, fam, [...LIBF.colors], [...LIBF.costs], [...LIBF.types], [...LIBF.groups], [...LIBF.bps], [...LIBF.cores], [...LIBF.fams].join('~'), [...LIBF.icons].join(), [...LIBF.rars].join(), [...LIBF.collabs].join(), LIBF.cmode, LIBF.ffall, LIBF.complete, LIBF.partly, LIBF.alt, SETTINGS.altArt, LIBF.fmt, LIBF.sort, LIBF.sortDir].join('|');
+  const key = [CARDS_VER, q, set, fam, [...LIBF.colors], [...LIBF.costs], [...LIBF.types], [...LIBF.groups], [...LIBF.bps], [...LIBF.cores], [...LIBF.fams].join('~'), [...LIBF.icons].join(), [...LIBF.rars].join(), [...LIBF.collabs].join(), LIBF.cmode, LIBF.cxmode, LIBF.ffall, LIBF.complete, LIBF.partly, LIBF.alt, SETTINGS.altArt, LIBF.fmt, LIBF.sort, LIBF.sortDir].join('|');
   if (key === LIBV.key) return LIBV.list;
   LIBV.key = key;
   let l = dbIndex().filter(e => {
@@ -139,7 +139,7 @@ function libFilter() {
     if (LIBF.fmt && legalityOf(e.id, LIBF.fmt)) return false;
     if (LIBF.alt && !artAltCount(e.id)) return false;      // v0.229.0: only cards that have a wiki-gallery alternative picture
     if (LIBF.partly && !fxMarked(c)) return false;   // v0.158.0: the "! Partly Implemented" chip is a filter (only the cards marked "!")
-    return dbFilterOK(c, LIBF.colors, LIBF.costs, LIBF.types, LIBF.cmode) && dbPlusOK(c, LIBF) && [...LIBF.groups].every(g => dbGroupOK(c, g));
+    return dbFilterOK(c, LIBF.colors, LIBF.costs, LIBF.types, LIBF.cxmode ? 'x' : LIBF.cmode) && dbPlusOK(c, LIBF) && [...LIBF.groups].every(g => dbGroupOK(c, g));
   });
   l = l.slice().sort(dbSortCmp(LIBF.sort, LIBF.sortDir));
   LIBV.list = l.map(e => e.id);
