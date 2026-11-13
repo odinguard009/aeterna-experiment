@@ -22,6 +22,7 @@ def items():
         if sec in ('Formats', 'Status legend'): continue
         cells = [c.strip() for c in ln.strip().strip('|').split('|')]
         if cells[0] in ('Rule', 'Rule / card') and cells[1:2] == ['Status']: continue   # a table's own head row, not a rule (PF5.6)
+        if cells[1:2] == ['↪']: continue   # an old backlog list whose items now have their own rows (PF5.6 2026-11-13)
         yield ('coverage', sec[:60], cells[0], ' | '.join(cells[1:]), sec)
     for g in json.load(open(P('data/glossary/effects.json'), encoding='utf-8')):
         if g.get('rule'): yield ('glossary', 'data/glossary/effects.json', g['id'], g['rule'], '')

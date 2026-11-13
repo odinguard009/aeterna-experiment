@@ -3,6 +3,18 @@
  "checked": "2026-11-13",
  "items": [
   {
+   "match": "=Checked and already matching",
+   "verdict": "confirmed",
+   "source": "ETR:deck (p. 9), ETR:setup (pp. 10-11), ETR:turn.refresh-step (p. 20), ETR:cost.paying (pp. 24-26), ETR:main.moving-cores (p. 22), SJP:win (Standard p. 2, deck-out at the own Start Step)",
+   "note": "PF5.6 2026-11-13: checked against the chunk paraphrases. 'Life cores go to the Reserve' and 'no hand limit' have no chunk of their own."
+  },
+  {
+   "match": "=Draw game when both players lose at the same time (Standard CR 1-3-3, not read: the rules KB has no chunk for it and the manual download is refused)",
+   "verdict": "open",
+   "source": "Standard Comprehensive Rules 1-3-3 (cited by the v0.22 row; text not read)",
+   "note": "PF5.6 2026-11-13: CR 1-3-3 is not in the rules KB and the manual text could not be fetched (proxy 403); unreachable in play (no card reduces both Lives)."
+  },
+  {
    "match": "Mandatory Soul Core use (17.0)",
    "verdict": "confirmed",
    "source": "JP 17.0 revision notice 2026-04-03, item 5 (rule-manual-eternal17-revised.php)",

@@ -116,14 +116,14 @@ UI only (log drawer, hover preview, keyboard, match history, How to play). No ru
 | "Cannot be returned by opposing effects" | 🟡 | Tartargar; only engine return actions check it (Spirit/Nexus return effects). |
 | Awaken (Flash, move cores between Spirits) | 🟡 | Sabecaulus; human only (the CPU does not use it). Draw once per turn when your effects send cores to it. |
 | Summon from Soul State by an attack effect | ✅ | Lizardedge (Hand/Soul State), Altair (Soul State). |
-| Not wired | ⬜ | Grandwalker Nexus core effects (wired in v0.25), Over Count, Brave, Ultimate, Seal. |
+| Not wired then (backlog list) | ↪ | Each item has its own row now: Grandwalker Nexus core effects (v0.25), Over Count (v0.34), Brave (Eternal-specific: Brave), Ultimate (v0.46), Seal (ledger SEAL-48). |
 
 ## v0.20.0 additions
 | Rule / card | Status | Notes |
 |---|---|---|
 | Magic with different [Main] and [Flash] effects | ✅ | `magic.by = {MAIN:{...}, FLASH:{...}}`. Wurm Draw: Main reveals 3 and adds Crimson/Wurm/Kushina (one card per name keyword, needs a Siegwurm incl. Soul State), Flash gives a Wurm +5000 BP. |
 | Alternative cost (`costAlt`) | ✅ | Once per turn per name; Wurm Draw becomes Cost 3 while you control a Wurm (incl. Soul State). Normal cost reduction still applies. |
-| Not wired | ⬜ | Burst "then pay the cost to use the Flash effect" (Meteor Defense, Magma Call); extra symbol effects; Star Intention / Howling Effect reveal triggers. |
+| Not wired then (backlog list) | ↪ | Each item has its own row now: Burst "then by paying the cost" (v0.44 row); extra symbol effects (engine extraSymbol / EXTRA_SYMBOLS); reveal triggers (ledger WHEN-REVEALED, no rule source). |
 
 ## v0.21.0 additions (checked against Eternal Rule Manual and Standard Comprehensive Rules 1.0)
 | Rule | Status | Notes |
@@ -132,7 +132,7 @@ UI only (log drawer, hover preview, keyboard, match history, How to play). No ru
 | A replaced Mirage returns to the Hand; a replaced Burst goes to the Trash | ✅ | Was: both went to the Trash. |
 | (Flash) without a step restriction is usable in the Main Step too; "(Either Attack Step)" is Flash Timing only | ✅ | Sabecaulus Awaken corrected. |
 | CPU sets a Mirage that has an effect | ✅ | New. |
-| Found in the manuals, not wired | ⬜ | Unstackable, Seal (Soul Core in Life), Over Count, Brave, Ultimate rules (not affected by Spirit-targeting effects), Token "by doing X" requiring X, simultaneous-trigger order across both players. |
+| Found in the manuals, not wired then (backlog list) | ↪ | Each item has its own row or ledger entry now: Unstackable (ledger OPEN-MECHANICS, noStack), Seal (SEAL-48), Over Count (v0.34), Brave, Ultimate (RA-ULT-*), Token "by doing X" (Text Changes Q5, enforced), simultaneous-trigger order across both players (open row in the audit). |
 | Revive/Revival | ✅ | Resolved in v0.23: the cost is paid. |
 
 ## v0.22.0 additions (official Eternal manual)
@@ -140,7 +140,7 @@ UI only (log drawer, hover preview, keyboard, match history, How to play). No ru
 |---|---|---|
 | Lv of a Contract Grandwalker Nexus is decided by the Count, not by its cores | ✅ | Zeus (Count 6), Brahma (4), Lugh (2), Ometeotl (2), Mitra (2). `countLv` is set for Grandwalker Nexuses named "...Contractor...". Ordinary Nexuses still level by cores. |
 | Checked and already matching | ✅ | 40+ cards / 3 copies, 5 Life, 3 Reserve + Soul Core, redraw once, Refresh moves Trash cores to the Reserve, Life cores go to the Reserve, deck-out judged at your own Start Step, cost reduction mandatory and no overpay, no hand limit, Core move / Soul Core swap in Main. |
-| Not wired | ⬜ | Draw game when both players lose at the same time (comprehensive rules 1-3-3). |
+| Draw game when both players lose at the same time (Standard CR 1-3-3, not read: the rules KB has no chunk for it and the manual download is refused) | ⬜ | Not built. No card in the pool makes both players lose at once (5 cards mention both players' Life; none reduces both), so the engine never reaches it (2026-11-13). |
 
 ## v0.23.0 additions (official Eternal manual: Void, Revival, summon/deploy)
 | Rule | Status | Notes |
@@ -148,7 +148,7 @@ UI only (log drawer, hover preview, keyboard, match history, How to play). No ru
 | Cores of a Grandwalker Nexus go to the Void when it leaves the Field (destroyed, returned, enters Soul State) | ✅ | `releaseCores`; Soul Core still returns to the Reserve; other cards' cores still go to the Reserve. |
 | Revive/Revival pays the Nexus' cost | ✅ | `summonPaid`; with too few cores it is not offered; the human gets the payment dialog; the once-per-turn mark is released if payment is cancelled. |
 | "Summon/deploy" without "without paying the cost" pays the cost | ✅ | `pay:true` on Mitra Contract Skill and Pachhattar (Soul State), Lizardedge, Altair. Balmung, Nao and Magma Call stay free. |
-| Not wired | ⬜ | Draw game on simultaneous loss; Grandwalker core effects; Over Count; Brave; Ultimate; Token; Seal. |
+| Not wired then (backlog list) | ↪ | Draw game: v0.22 row above; the rest have their own rows (see the v0.19 and v0.21 lists). |
 
 ## v0.25.0 additions (official Eternal manual, read 2026-10-13 from asia-en.battlespirits.com/pdf/official-rule-manual_eternal.pdf, Ver.17.0 text)
 | Rule / card | Status | Notes |
