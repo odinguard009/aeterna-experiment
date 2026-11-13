@@ -134,7 +134,10 @@ fieldList, isGW, freeCores, freeTotal, totalCores, reserveTotal, minCores, isSpi
 ## packages/engine/src/06l-legacy.js (34 lines, ~0.7k tokens) — LEGACY (v0.69, moved out of 06-rules.js on 2026-11-08 to keep that part under 60 KB)
 legacyPlan, legacyPay
 
-## packages/engine/src/07-turn.js (108 lines, ~2.3k tokens) — TURN FLOW
+## packages/engine/src/06m-text-screen.js (22 lines, ~0.5k tokens)
+NUM_WORD, textDataScreen
+
+## packages/engine/src/07-turn.js (109 lines, ~2.3k tokens) — TURN FLOW
 isMainStep, revertNexusSpirits, setStep, beginTurn, refreshStep, drawStep, endAttackFx, endMainHas, endMainFx, endStep, win, matchLoop, checkInvariants
 
 ## packages/engine/src/08-battle.js (247 lines, ~6.6k tokens) — BATTLE
