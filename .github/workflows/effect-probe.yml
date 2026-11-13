@@ -1,10 +1,14 @@
 # Weekly effect probe: plays fuzzed matches with only complete cards and fails on any engine exception or board invariant error
-# (tools/effect_probe.mjs). Report JSON is uploaded as an artifact. Manual run: "Run workflow".
+# (tools/effect_probe.mjs), plus a referee fuzz in both formats (PF6, 2026-11-13). Report JSON is uploaded as an artifact; a failed
+# scheduled run opens an issue. Manual run: "Run workflow".
 name: Effect probe
 on:
   schedule:
     - cron: '43 21 * * 0'
   workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
 jobs:
   probe:
     runs-on: ubuntu-24.04
@@ -16,8 +20,17 @@ jobs:
           node-version: 22
       - run: node tools/build.mjs
       - run: node tools/effect_probe.mjs --sweeps 1 --rounds 6 --fail --out probe.json
+      - run: node tools/referee_fuzz.mjs --matches 60 --format eternal --out fuzz-eternal.json && node tools/referee_fuzz.mjs --matches 60 --format standard --out fuzz-standard.json
+      - run: node --test tests/unit/pf6_screens.test.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: effect-probe
-          path: probe.json
+          path: |
+            probe.json
+            fuzz-*.json
+      - if: failure() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "Weekly effect probe failed ($(date -u +%F))" --body "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID (artifact effect-probe holds the JSON)."

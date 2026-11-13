@@ -16,3 +16,4 @@ for (let i = Number(arg('--from', 0)); i < N; i++) {
 const out = { format: FORMAT, matches: N, violations: bad.length, bad };
 if (arg('--out', null)) writeFileSync(arg('--out'), JSON.stringify(out, null, 1) + '\n');
 console.log(JSON.stringify(out));
+if (bad.length) process.exitCode = 1;      // PF6: the weekly workflow fails (and opens an issue) on a violation
