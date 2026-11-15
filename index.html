@@ -995,10 +995,11 @@ span.pg-av{cursor:default;}.pg-avs{display:flex;flex-wrap:wrap;gap:8px;}.pg-avs 
 #loader .tip{opacity:0;transform-origin:center;animation:pop .45s cubic-bezier(.2,1.6,.4,1) 2.5s forwards}
 #loader .pop{opacity:0;transform-origin:center;transform:scale(0);animation:pop .6s cubic-bezier(.2,1.5,.4,1) calc(2.3s + var(--i)*.14s) forwards,flash 3.6s ease-in-out calc(3.4s + var(--i)*.5s) infinite}
 #loader .scan{opacity:0;animation:fade .8s ease 2.4s forwards}
-#loader .bar{width:min(60vw,240px);height:3px;border-radius:3px;background:#ffffff14;overflow:hidden;opacity:0;animation:fade .6s ease 2.2s forwards}
+#loader .bar{width:min(60vw,240px);height:3px;border-radius:3px;background:#ffffff14;overflow:hidden;opacity:0;animation:fade .6s ease .5s forwards}
 #loader .bar i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--mint));transition:transform .35s ease}
 #loader .bar.indet i{width:38%;transform:none;animation:slide 1.4s ease-in-out infinite}
-#loader .lbl{font-size:calc(11px*var(--t));letter-spacing:.42em;text-indent:.42em;font-weight:600;color:#9fb3ad;text-transform:uppercase;opacity:0;animation:fade .6s ease 2.2s forwards}
+#loader .lbl{font-size:calc(11px*var(--t));letter-spacing:.42em;text-indent:.42em;font-weight:600;color:#9fb3ad;text-transform:uppercase;opacity:0;animation:fade .6s ease .5s forwards}
+#loader.quick .bar,#loader.quick .lbl{animation-delay:.15s}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes fade{to{opacity:1}}
 @keyframes rise{to{transform:scaleY(1)}}
@@ -16466,6 +16467,7 @@ function onlineDisconnect() {
   const s = ON.sock; ON.sock = null;
   if (s) try { s.onclose = null; s.close(); } catch (e) { /* already closed */ }
   clearOnlinePick();
+  hideLoading();
   ON = Object.assign({}, ONL_DEF);
 }
 async function onlineFail(msg) {
@@ -16499,12 +16501,13 @@ function onlineMsg(m) {
 function connectOnline(base, roomId) {
   onlineDisconnect();
   ON = Object.assign({}, ONL_DEF, { room: roomId, connecting: true });
+  showLoading('Connecting');                                   // onlineDisconnect above hid it; hideLoading on open or fail
   switchView('view-playmat');
   renderOnlineStatus('Connecting to the server…');
   let sock;
   try { sock = new WebSocket(base); } catch (e) { onlineFail('WebSocket is not available: ' + e.message); return; }
   ON.sock = sock;
-  sock.onopen = () => sock.send(JSON.stringify({ t: 'join', room: ON.room, seat: 'player', deck: PLAYER_DECK, key: (SLOTS[ACTIVE_SLOT] && SLOTS[ACTIVE_SLOT].key) || null }));
+  sock.onopen = () => { hideLoading(); sock.send(JSON.stringify({ t: 'join', room: ON.room, seat: 'player', deck: PLAYER_DECK, key: (SLOTS[ACTIVE_SLOT] && SLOTS[ACTIVE_SLOT].key) || null })); };
   sock.onmessage = ev => { let m = null; try { m = JSON.parse(String(ev.data)); } catch (e) { return; } onlineMsg(m); };
   sock.onerror = () => { /* the onclose follows */ };
   sock.onclose = () => { if (ON.sock === sock && !ON.over && !ON.connecting) onlineFail('the connection closed'); else if (ON.sock === sock && ON.connecting) onlineFail('the server is unreachable'); };
@@ -16532,6 +16535,7 @@ async function onlineStart(code) {
     return;
   }
   let base = onlineWsBase();
+  showLoading('Connecting');                                   // owner 2026-11-15: the loading screen covers the server wait
   try {
     const r = await fetch(origin.replace(/\/+$/, '') + '/api/config', { cache: 'no-store' });
     if (r.ok) { const j = await r.json(); if (j && j.wsUrl) base = j.wsUrl; }
@@ -18979,14 +18983,42 @@ function testSetup() {            // dev hook: a quiet board with no match loop 
   switchView('view-playmat'); render(); return G;
 }
 const defBuiltin = o => { defCard(o); BUILTIN_IDS.add(o.id); };      // test fixtures register through this so their ids stay reserved
-window.BS = { artPick, artPicked, artChoicesHTML, get CP_VIEW() { return CP_VIEW; }, artVEff, artAltCount, setArtOrig, ARTV, artVariants, setArtV, artVOf, variantUrl, timerTick, get TMR() { return TMR; }, GAUNTLET, gauntletLoad, gauntletStart, gauntletOver, gauntletHTML, get GAUNT() { return GAUNT; }, statsLoad, statsBump, statsFlag, deckColorOf, tagOverNext: () => tagNext(), tagCheck, tagToggle, tagStart, tagOver, get TAG() { return TAG; }, get TAG_SEL() { return TAG_SEL; }, tutStart, tutTick, get TUT() { return TUT; }, QUIZ_BANK, quizRound, openLogModal, whyFor, keyCut, playerFx, playerFxHTML, rebirthFlip, rebirthUnflip, rebirthSweep, rebirthTarget, fxMatch, rankOf, dailyMissions, setAvatar, get AVATAR() { return AVATAR; }, ACHIEVEMENTS, dayNo, bugURL, profileStats, cardOfDay, ART_ALT, setArt, cardPageHTML, DB_COLL, lore, loreSeries, renderLore, dbResetFilters, dbTap, dbRedo, dbSize, dbTestHand, get DB_SIZE() { return DB_SIZE; }, io, bindHost, removeCore, moveSoulTo, returnSoul, EMOTES, emoteLeft, emoteSend, setEmoteClock: f => { EMOTE_NOW = f; }, BAN_LIST_INFO, webPick, maxCopies, prebuiltLabel, fmtButton, defaultDeck, get CPU_DECK_NAME() { return CPU_DECK_NAME; }, SLEEVE_IMG, renderDecks, animMode, fxCueReset, aeQueueReset, aeRibbon, endOfBattle, MAT, matUse, setSection, navSync, renderHome, themePop, soulMagicOK, soulMagicHolder, soulMagicPick, THEME, THEME_COLS, setTheme, stepClick, stepTargets, get FX_STRICT() { return FX_STRICT; }, setFxStrict(v) { FX_STRICT = !!v; }, FX_WARNED, collectFx, setFuzz(o) { FUZZ = Object.assign({}, o || {}); }, get FUZZ() { return FUZZ; }, fuzzPick, ERR_LOG, errReport, onGameError, releaseStandby, leaveStandby, renderDeckBuilder, dbChange, dbUndo, dbSheet, DBF, dbSortCmp, get DB_UNDO() { return DB_UNDO.length; }, accelList, accelCost, accelOK, accelSources, useAccel, removedSummonable, summonFromRemoved, cpuAccelScore, cpuAccelMain, cpuAccelFlash, cpuSilverWheel, highSpeedOK, highSpeedSources, highSpeedSummon, cpuHighSpeed, isSealed, soulToLife, lifeTake, braveSummonedFx, abTaxOK, unblockableLow, activeLowAtk, fxValid, payBlockTax, payAtkTax, exhaustCostRelief, payAbTax, oppAttackHandFx, sentToTrashFx, magicFxAt, summonOK, lvNo, isUlt, noBlockActive, burstFlash, cpuBurstFlash, humanAttack, cpuAttack, attackStepOver, endAttackLocked, battleEndAttack, isGW, freeCores, moveCore, swapSoul, payCost, cpuCanPlay, coresAvailable, addCore, cpuKeepMagicOrPay, nameHTML, switchView, SET_KEY, dbFilterOK, cardColors, contractToDeck, redrawHand, cpuWantsRedraw, setHeavy, refreshOne, toRemoved, fxIf, burstLocked, drawPlusOf, costDestroyBonus, sendToken, canSendToken, tokenHome, attackSymbols, TOKEN_SUPPLY, isSpiritForm, ocActive, braveFits, braveTargets, combineBrave, braveSummon, separateBrave, canSeparate, braveRecheck, braveAfford, cpuBrave, handButtons, minCores, openFieldModal, cpuMain, VERSION, defBuiltin, beginTurn, endStep, newGame, takeFromVoid, checkDepletion, removeSpirit, lvIndex, mirageUsable, cpuCastMain, magicFx, magicText, costAltActive, flagActive, chargeAction, coresSent, startAttackFx, win, recordMatch, HISTORY: () => HISTORY, toggleLog, effectTextHTML, effectLines, titleCase, liveStatusHTML, openZoom, modal, closeModal, startPeek, SETTINGS, SLOTS: () => SLOTS, loadSlots, get ACTIVE_SLOT() { return ACTIVE_SLOT; }, switchSlot, loadPrebuilt, PREBUILT, cpuDeckFor, saveSettings, PACK_IDS, registerPack, clearImported, summonPaid, reviveTargets, doRevive, handUp, contractAdventTargets, doContractAdvent, manifestTargets, doManifest, soulCoreHolder, rng, seedRng, newSeed, runReplay, lastReplay, fireFxMulti, asResolving, replayOf, loadScenario, gameAct, matchSummary, get REPLAY() { return REPLAY; }, soulSource, soulToNexus, fxImmune, residualHTML, cardDetailHTML, setSimDeckB(d, key) { SIM_DECK_B = d; SIM_DECK_B_KEY = key || null; }, activatable, activateFx, cpuActivate, toSoulState, bounceCard, runActions, maybeBurst, flushBursts, summonFree, parseBurst, parseActionList, BURST_WHEN, fireFx, parseEffects, staticBp, FX_ACTIONS, removeNexus, magicUsable, magicTargets, castMagic, summonableOpts, flashTiming, cpuFlashChoice, setFormat, validateDeck, legalityOf, banStatus, get FORMAT() { return FORMAT; }, isPC, applyLayout, testSetup, mkInst, draw, keyOfDeck, pickKey, render, takeCores, IMG, cardImgSrc, imgCls, imgSty, importCards, importImages, textToDeck, deckToText, parseCard, loadImages, get PLAYER_DECK() { return PLAYER_DECK; }, get G() { return G; }, startNewGame, checkInvariants, CARDS, PRESET_DECK, humanCan, onNext, engineIdle, runPortRecord, viewerReplayOf, openViewer, replayFromRecord, portRecord, boardSnapshot, sendIntent, applyIntent, seatLoopOpen, cpuAnswer, INTENT_TYPES, cpuTurn, doBattle, summon, tributePay, effCost, effCostM, changeView, legacyPlan, legacyPay, canBlockState, blockedInferior, blockedByMark, canPlayCard, setBurst, fieldList, bpOf, setStep, get SESSION() { return SESSION; }, CPU_PROFILES, cpuProfileName, cpuEval, cpuPlayScore, cpuPlayChoice, cpuLethal, cpuAttackScore, cpuAttackChoice, cpuBlockScore, cpuChooseBlock, setCpuProfile, setSimProfiles(o) { CPU_SIM_PROFILES = Object.assign({}, o || {}); }, lifeValue, symbolAttrs, fieldSymbols, symbolsOn, reductionOf, extraReduction };
+window.BS = { showLoading, hideLoading, artPick, artPicked, artChoicesHTML, get CP_VIEW() { return CP_VIEW; }, artVEff, artAltCount, setArtOrig, ARTV, artVariants, setArtV, artVOf, variantUrl, timerTick, get TMR() { return TMR; }, GAUNTLET, gauntletLoad, gauntletStart, gauntletOver, gauntletHTML, get GAUNT() { return GAUNT; }, statsLoad, statsBump, statsFlag, deckColorOf, tagOverNext: () => tagNext(), tagCheck, tagToggle, tagStart, tagOver, get TAG() { return TAG; }, get TAG_SEL() { return TAG_SEL; }, tutStart, tutTick, get TUT() { return TUT; }, QUIZ_BANK, quizRound, openLogModal, whyFor, keyCut, playerFx, playerFxHTML, rebirthFlip, rebirthUnflip, rebirthSweep, rebirthTarget, fxMatch, rankOf, dailyMissions, setAvatar, get AVATAR() { return AVATAR; }, ACHIEVEMENTS, dayNo, bugURL, profileStats, cardOfDay, ART_ALT, setArt, cardPageHTML, DB_COLL, lore, loreSeries, renderLore, dbResetFilters, dbTap, dbRedo, dbSize, dbTestHand, get DB_SIZE() { return DB_SIZE; }, io, bindHost, removeCore, moveSoulTo, returnSoul, EMOTES, emoteLeft, emoteSend, setEmoteClock: f => { EMOTE_NOW = f; }, BAN_LIST_INFO, webPick, maxCopies, prebuiltLabel, fmtButton, defaultDeck, get CPU_DECK_NAME() { return CPU_DECK_NAME; }, SLEEVE_IMG, renderDecks, animMode, fxCueReset, aeQueueReset, aeRibbon, endOfBattle, MAT, matUse, setSection, navSync, renderHome, themePop, soulMagicOK, soulMagicHolder, soulMagicPick, THEME, THEME_COLS, setTheme, stepClick, stepTargets, get FX_STRICT() { return FX_STRICT; }, setFxStrict(v) { FX_STRICT = !!v; }, FX_WARNED, collectFx, setFuzz(o) { FUZZ = Object.assign({}, o || {}); }, get FUZZ() { return FUZZ; }, fuzzPick, ERR_LOG, errReport, onGameError, releaseStandby, leaveStandby, renderDeckBuilder, dbChange, dbUndo, dbSheet, DBF, dbSortCmp, get DB_UNDO() { return DB_UNDO.length; }, accelList, accelCost, accelOK, accelSources, useAccel, removedSummonable, summonFromRemoved, cpuAccelScore, cpuAccelMain, cpuAccelFlash, cpuSilverWheel, highSpeedOK, highSpeedSources, highSpeedSummon, cpuHighSpeed, isSealed, soulToLife, lifeTake, braveSummonedFx, abTaxOK, unblockableLow, activeLowAtk, fxValid, payBlockTax, payAtkTax, exhaustCostRelief, payAbTax, oppAttackHandFx, sentToTrashFx, magicFxAt, summonOK, lvNo, isUlt, noBlockActive, burstFlash, cpuBurstFlash, humanAttack, cpuAttack, attackStepOver, endAttackLocked, battleEndAttack, isGW, freeCores, moveCore, swapSoul, payCost, cpuCanPlay, coresAvailable, addCore, cpuKeepMagicOrPay, nameHTML, switchView, SET_KEY, dbFilterOK, cardColors, contractToDeck, redrawHand, cpuWantsRedraw, setHeavy, refreshOne, toRemoved, fxIf, burstLocked, drawPlusOf, costDestroyBonus, sendToken, canSendToken, tokenHome, attackSymbols, TOKEN_SUPPLY, isSpiritForm, ocActive, braveFits, braveTargets, combineBrave, braveSummon, separateBrave, canSeparate, braveRecheck, braveAfford, cpuBrave, handButtons, minCores, openFieldModal, cpuMain, VERSION, defBuiltin, beginTurn, endStep, newGame, takeFromVoid, checkDepletion, removeSpirit, lvIndex, mirageUsable, cpuCastMain, magicFx, magicText, costAltActive, flagActive, chargeAction, coresSent, startAttackFx, win, recordMatch, HISTORY: () => HISTORY, toggleLog, effectTextHTML, effectLines, titleCase, liveStatusHTML, openZoom, modal, closeModal, startPeek, SETTINGS, SLOTS: () => SLOTS, loadSlots, get ACTIVE_SLOT() { return ACTIVE_SLOT; }, switchSlot, loadPrebuilt, PREBUILT, cpuDeckFor, saveSettings, PACK_IDS, registerPack, clearImported, summonPaid, reviveTargets, doRevive, handUp, contractAdventTargets, doContractAdvent, manifestTargets, doManifest, soulCoreHolder, rng, seedRng, newSeed, runReplay, lastReplay, fireFxMulti, asResolving, replayOf, loadScenario, gameAct, matchSummary, get REPLAY() { return REPLAY; }, soulSource, soulToNexus, fxImmune, residualHTML, cardDetailHTML, setSimDeckB(d, key) { SIM_DECK_B = d; SIM_DECK_B_KEY = key || null; }, activatable, activateFx, cpuActivate, toSoulState, bounceCard, runActions, maybeBurst, flushBursts, summonFree, parseBurst, parseActionList, BURST_WHEN, fireFx, parseEffects, staticBp, FX_ACTIONS, removeNexus, magicUsable, magicTargets, castMagic, summonableOpts, flashTiming, cpuFlashChoice, setFormat, validateDeck, legalityOf, banStatus, get FORMAT() { return FORMAT; }, isPC, applyLayout, testSetup, mkInst, draw, keyOfDeck, pickKey, render, takeCores, IMG, cardImgSrc, imgCls, imgSty, importCards, importImages, textToDeck, deckToText, parseCard, loadImages, get PLAYER_DECK() { return PLAYER_DECK; }, get G() { return G; }, startNewGame, checkInvariants, CARDS, PRESET_DECK, humanCan, onNext, engineIdle, runPortRecord, viewerReplayOf, openViewer, replayFromRecord, portRecord, boardSnapshot, sendIntent, applyIntent, seatLoopOpen, cpuAnswer, INTENT_TYPES, cpuTurn, doBattle, summon, tributePay, effCost, effCostM, changeView, legacyPlan, legacyPay, canBlockState, blockedInferior, blockedByMark, canPlayCard, setBurst, fieldList, bpOf, setStep, get SESSION() { return SESSION; }, CPU_PROFILES, cpuProfileName, cpuEval, cpuPlayScore, cpuPlayChoice, cpuLethal, cpuAttackScore, cpuAttackChoice, cpuBlockScore, cpuChooseBlock, setCpuProfile, setSimProfiles(o) { CPU_SIM_PROFILES = Object.assign({}, o || {}); }, lifeValue, symbolAttrs, fieldSymbols, symbolsOn, reductionOf, extraReduction };
+/* Owner 2026-11-15: one loading screen for every wait. showLoading(label) puts the opening screen (a copy kept at boot) over
+   the page, hideLoading() fades it out; a lost wait never traps the page (auto-hide after LOADER_MAX_MS). */
+const BOOT_SPLASH_MS = 3000, LOADER_MAX_MS = 20000;
+let LOADER_TPL = /** @type {HTMLElement|null} */ (null), LOADER_T = /** @type {any} */ (0);
+function showLoading(label = 'Loading') {
+  if (!LOADER_TPL) return;
+  clearTimeout(LOADER_T);
+  let ld = /** @type {HTMLElement|null} */ ($('loader'));
+  if (!ld) { ld = /** @type {HTMLElement} */ (LOADER_TPL.cloneNode(true)); ld.classList.add('quick'); document.body.appendChild(ld); }
+  ld.classList.remove('done');
+  const l = ld.querySelector('.lbl'); if (l) l.textContent = label;
+  ld.setAttribute('aria-label', label);
+  LOADER_T = setTimeout(hideLoading, LOADER_MAX_MS);
+}
+function hideLoading() {
+  clearTimeout(LOADER_T);
+  const ld = $('loader'); if (!ld || ld.classList.contains('done')) return;
+  ld.classList.add('done');
+  setTimeout(() => { if (ld.classList.contains('done')) ld.remove(); }, 700);
+}
 navSync();
 renderLobby();
 loadImages();
 if (SIM) startNewGame();
-{   // U16: the loading screen (first element of the page) fades out when boot is done; removed at once in sims, tests and reduced / off animation
+{   // U16: the loading screen (first element of the page); removed at once in sims, tests and reduced / off animation.
   const ld = $('loader');
-  if (ld) { if (SIM || navigator.webdriver || animMode() !== 'full') ld.remove(); else { ld.classList.add('done'); setTimeout(() => ld.remove(), 700); } }
+  if (ld) {
+    LOADER_TPL = /** @type {HTMLElement} */ (ld.cloneNode(true));
+    if (SIM || navigator.webdriver || animMode() !== 'full') ld.remove();
+    else {
+      const wait = Math.max(0, BOOT_SPLASH_MS - performance.now()), bar = $('bar'), f = $('fill');
+      if (bar && f) { bar.classList.remove('indet'); f.style.transition = `transform ${Math.round(wait)}ms linear`; requestAnimationFrame(() => { f.style.transform = 'scaleX(1)'; }); }
+      setTimeout(hideLoading, wait);
+    }
+  }
 }
 
 /* Full screen (owner request 2026-11-01): the button sits next to the colour picker; browsers without the API (iPhone Safari) hide it. */

@@ -321,6 +321,7 @@ function onlineDisconnect() {
   const s = ON.sock; ON.sock = null;
   if (s) try { s.onclose = null; s.close(); } catch (e) { /* already closed */ }
   clearOnlinePick();
+  hideLoading();
   ON = Object.assign({}, ONL_DEF);
 }
 async function onlineFail(msg) {
@@ -354,12 +355,13 @@ function onlineMsg(m) {
 function connectOnline(base, roomId) {
   onlineDisconnect();
   ON = Object.assign({}, ONL_DEF, { room: roomId, connecting: true });
+  showLoading('Connecting');                                   // onlineDisconnect above hid it; hideLoading on open or fail
   switchView('view-playmat');
   renderOnlineStatus('Connecting to the server…');
   let sock;
   try { sock = new WebSocket(base); } catch (e) { onlineFail('WebSocket is not available: ' + e.message); return; }
   ON.sock = sock;
-  sock.onopen = () => sock.send(JSON.stringify({ t: 'join', room: ON.room, seat: 'player', deck: PLAYER_DECK, key: (SLOTS[ACTIVE_SLOT] && SLOTS[ACTIVE_SLOT].key) || null }));
+  sock.onopen = () => { hideLoading(); sock.send(JSON.stringify({ t: 'join', room: ON.room, seat: 'player', deck: PLAYER_DECK, key: (SLOTS[ACTIVE_SLOT] && SLOTS[ACTIVE_SLOT].key) || null })); };
   sock.onmessage = ev => { let m = null; try { m = JSON.parse(String(ev.data)); } catch (e) { return; } onlineMsg(m); };
   sock.onerror = () => { /* the onclose follows */ };
   sock.onclose = () => { if (ON.sock === sock && !ON.over && !ON.connecting) onlineFail('the connection closed'); else if (ON.sock === sock && ON.connecting) onlineFail('the server is unreachable'); };
@@ -388,6 +390,7 @@ async function onlineStart(code) {
   }
   // The server is authoritative for its own WebSocket endpoint (it can bind any port); ask it first, then fall back to origin + 1.
   let base = onlineWsBase();
+  showLoading('Connecting');                                   // owner 2026-11-15: the loading screen covers the server wait
   try {
     const r = await fetch(origin.replace(/\/+$/, '') + '/api/config', { cache: 'no-store' });
     if (r.ok) { const j = await r.json(); if (j && j.wsUrl) base = j.wsUrl; }

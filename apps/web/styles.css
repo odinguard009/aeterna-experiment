@@ -1127,10 +1127,11 @@ html[data-ts="small"]{--t:.9;--tb:.92}html[data-ts="large"]{--t:1.15;--tb:1.12}h
 #loader .tip{opacity:0;transform-origin:center;animation:pop .45s cubic-bezier(.2,1.6,.4,1) 2.5s forwards}
 #loader .pop{opacity:0;transform-origin:center;transform:scale(0);animation:pop .6s cubic-bezier(.2,1.5,.4,1) calc(2.3s + var(--i)*.14s) forwards,flash 3.6s ease-in-out calc(3.4s + var(--i)*.5s) infinite}
 #loader .scan{opacity:0;animation:fade .8s ease 2.4s forwards}
-#loader .bar{width:min(60vw,240px);height:3px;border-radius:3px;background:#ffffff14;overflow:hidden;opacity:0;animation:fade .6s ease 2.2s forwards}
+#loader .bar{width:min(60vw,240px);height:3px;border-radius:3px;background:#ffffff14;overflow:hidden;opacity:0;animation:fade .6s ease .5s forwards}
 #loader .bar i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--mint));transition:transform .35s ease}
 #loader .bar.indet i{width:38%;transform:none;animation:slide 1.4s ease-in-out infinite}
-#loader .lbl{font-size:calc(11px*var(--t));letter-spacing:.42em;text-indent:.42em;font-weight:600;color:#9fb3ad;text-transform:uppercase;opacity:0;animation:fade .6s ease 2.2s forwards}
+#loader .lbl{font-size:calc(11px*var(--t));letter-spacing:.42em;text-indent:.42em;font-weight:600;color:#9fb3ad;text-transform:uppercase;opacity:0;animation:fade .6s ease .5s forwards}
+#loader.quick .bar,#loader.quick .lbl{animation-delay:.15s}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes fade{to{opacity:1}}
 @keyframes rise{to{transform:scaleY(1)}}
