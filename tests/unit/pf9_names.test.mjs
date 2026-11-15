@@ -73,3 +73,9 @@ test('6a contrast: Learn zone tags and the CPU fill text read at 4.5:1 for every
     assert.equal(r.fab, 'none'); assert.ok(r.bar, 'the phone top bar has the bug button');
   } finally { await g.page.setViewportSize(vp); }
 });
+
+test('PF9-10a the page sends no Referer, so the art CDN does not swap alt art for a hotlink stand-in', async () => {
+  const fs = await import('node:fs');
+  const html = fs.readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
+  assert.match(html.slice(0, 2000), /<meta name="referrer" content="no-referrer">/);
+});
