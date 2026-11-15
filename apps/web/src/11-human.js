@@ -15,12 +15,16 @@ const FX_KW_START = /^(Burst:|Revive\b|Contract Skill\b|Contract Field\b|Awaken\
 const FX_LINE_STOP = ['(Can\'t Stack)', '[Can\'t Stack]', '(Unstackable)'];
 /* v0.205.1: the imported wiki text carries template calls ({{Invoke|Flash}}, {{Rush|Purple}}, {{Armor|Red}}, a {{#tag:tabber}} with a Japanese and an English version).
    descText turns them into readable words: a tabber keeps its English / Standard version, a call becomes a ⟦Name: args⟧ marker that fxMark renders as a tappable word. */
-const TPL_NAMES = { ha: 'Heavy Armor', ua: 'Ultra Armor', catl: 'Catalyze', adcon: 'Advent Condition', mirage: 'Mirage', burst: 'Burst', sumcon: 'Sumcon', invoke: 'Invoke', rush: 'Rush', accel: 'Accel', seal: 'Seal', mani: 'Mani', unleash: 'Unleash',
+const TPL_NAMES = { ha: 'Heavy Armor', ua: 'Ultra Armor', catl: 'Catalyze', adcon: 'Advent Condition', mirage: 'Mirage', burst: 'Burst', sumcon: 'Sumcon', invoke: 'Invoke', rush: 'Rush', accel: 'Accel', seal: 'Seal', mani: 'Manifest', unleash: 'Unleash',
   // wiki template short names spelled out (Template:<name> on the Fandom wiki; owner review 2026-11-01: "Gs: 4" read like a lost word)
   gs: 'Grand Skill', ww: 'Whirlwind', cs: 'Contract Skill', iw: 'Ice Wall', sb: 'Summon Bolt', pb: 'Poison Blade', uha: 'Ultra Heavy Armor', gp: 'Grandphosis', twt: 'Twinkle Trace',
   ws: 'Windstorm', ia: 'Illusive Armor', ii: 'Illusive Immortality', mb: 'Mirage Boost', cb: 'Count Break', camou: 'Camouflage', astmu: 'Astromulet', meal: 'Mealtiply', disp: 'Dispersion',
   shaman: 'Shamanism', msyn: 'Mirage Synchro', mflash: 'Mirage Flash', psa: 'PS Armor', vpsa: 'VPS Armor', 'cf unleash': 'CF Unleash', 'sa unleash': 'SA Unleash', 'in unleash': 'IN Unleash',
-  'd assault': 'D Assault', 'c count break': 'C Count Break', 'f change': 'F Change', 'b engage': 'B Engage', 'tw catl': 'TW Catalyze', 'w catl': 'W Catalyze' };
+  'd assault': 'D Assault', 'c count break': 'C Count Break', 'f change': 'F Change', 'b engage': 'B Engage', 'tw catl': 'TW Catalyze', 'w catl': 'W Catalyze',
+  // owner 2026-11-15 (PF8 m): never shorten a keyword; names from the Fandom Template:<name> pages
+  spdigiv: 'Super Digivolution', digiv: 'Digivolution', armdigiv: 'Armor Digivolution', ssoul: 'Spirit Soul', myu: 'My Unit', suadcon: 'Summon/Advent Condition',
+  umani: 'Ultra Manifest', chen: 'Chou Henshin', resn: 'Resonance', exg: 'Exchange', topg: 'Top Gun', tpa: 'TP Armor', mt: 'Mirage Trance', rc: 'Ringing Charge',
+  uadvent: 'Ultra Advent', coa: 'Count Armor', aua: 'Aurora Armor', utadvent: 'Ultra Thunder Advent', mdrain: 'Mirage Drain', ft: 'Fish Troop' };
 function descText(raw) {
   let t = String(raw || '').replace(/&rarr;/g, '→').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/<\/?span\b[^>]*>/g, '');   // wiki HTML leftovers (50 Tribute cards print &rarr;, two God-Sechs lines a styled span) would show as raw text after escaping
   if (t.indexOf('{{') < 0) return t;
@@ -29,6 +33,7 @@ function descText(raw) {
     n = n.trim(); if (n === '!') return '';
     const nm = TPL_NAMES[n.toLowerCase()] || n.charAt(0).toUpperCase() + n.slice(1);
     const args = a.split('|').slice(1).map(x => x.trim().replace(/^\((.*)\)$/, '$1').replace(/\s*\(\)$/, '').trim()).filter(x => x && x !== '!');
+    if (/^(advent2|rb)$/i.test(n) && args.length) return '⟦' + args[0] + (args.length > 1 ? ': ' + args.slice(1).join(' · ') : '') + '⟧';   // the keyword name is the first argument
     if (n.toLowerCase() === 'tk' && args.length > 1) return '⟦' + args[0] + '⟧ ' + args.slice(1).join(' ');     // {{tk|Ultimate Trigger|[LV4][LV5] (When Attacks)}}: the name is the marker, the level tag stays plain text (a level tag inside a marker split the line)
     return '⟦' + nm + (args.length ? ': ' + args.join(' · ') : '') + '⟧';
   });
@@ -104,7 +109,7 @@ function fxMark0(line) {
 const slashBreak = h => h.replace(/(\w)\/(?=\w)/g, '$1/<wbr>');
 function effectTextHTML(card, head) {
   const lines = effectLines(card && card.desc);
-  const h = head ? `<div class="fx-head"><b>${esc(card.name)}</b><span>${esc(card.token ? 'Token Spirit' : card.type)} · ${esc(cap(card.symbol || ''))} · Cost ${card.cost}</span></div>` : '';
+  const h = head ? `<div class="fx-head"><b>${nameHTML(card.name, true)}</b><span>${esc(card.token ? 'Token Spirit' : card.type)} · ${esc(cap(card.symbol || ''))} · Cost ${card.cost}</span></div>` : '';
   return `<div class="fx-card">${h}<div class="fx-body">${lines.length ? lines.map(l => `<div class="fx-line">${slashBreak(fxMark(l))}</div>`).join('') : '<div class="fx-line fx-none">No effect text.</div>'}</div></div>`;
 }
 function cardDetailHTML(card, noArt) {
@@ -174,7 +179,7 @@ function cardStripHTML(list, head) {
   return `${head ? `<div class="strip-head">${esc(head)} (${ids.length})</div>` : ''}<div class="card-strip">${ids.map(id => mullCardHTML(CARDS[id])).join('')}</div>`;
 }
 function mullCardHTML(card, mark) {   // mark: kept for callers; the starting-hand marker was removed on 2026-11-09 (owner)
-  return `<div class="mull-card" data-a="zoom" data-v="${esc(card.id)}" title="Tap to enlarge">${cardFaceHTML(card, false)}<div class="nm">${esc(card.name)}</div></div>`;
+  return `<div class="mull-card" data-a="zoom" data-v="${esc(card.id)}" title="Tap to enlarge">${cardFaceHTML(card, false)}<div class="nm">${nameHTML(card.name)}</div></div>`;
 }
 function openZoom(id, uid) {
   const card = CARDS[id], z = $('zoom-overlay'); if (!card || !z) return;

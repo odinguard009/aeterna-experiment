@@ -147,8 +147,9 @@ function aeSlides(prev, now) {
     const dx = (o.r.x + o.r.w / 2) - (c.r.x + c.r.w / 2), dy = (o.r.y + o.r.h / 2) - (c.r.y + c.r.h / 2);
     if (Math.abs(dx) > 3 || Math.abs(dy) > 3) mv.push({ uid, dx, dy }); }
   if (!mv.length) return;
-  aeGroup('slide'); const q = aeSlot(320 * f);
-  for (const m of mv) { const e = document.querySelector(`[data-a="field"][data-v$=":${m.uid}"]`); if (e && e.animate) e.animate([{ transform: `translate(${Math.round(m.dx)}px,${Math.round(m.dy)}px)` }, { transform: 'translate(0,0)' }], { duration: 320 * f, delay: q, fill: 'backwards', easing: 'cubic-bezier(.3,.1,.2,1)', composite: 'add' }); }
+  const ms = (isPC() ? 320 : 520) * f;   // owner 2026-11-15 (PF8 n): phone rows re-centre, so the slide is slower there to stay readable
+  aeGroup('slide'); const q = aeSlot(ms);
+  for (const m of mv) { const e = document.querySelector(`[data-a="field"][data-v$=":${m.uid}"]`); if (e && e.animate) e.animate([{ transform: `translate(${Math.round(m.dx)}px,${Math.round(m.dy)}px)` }, { transform: 'translate(0,0)' }], { duration: ms, delay: q, fill: 'backwards', easing: 'cubic-bezier(.3,.1,.2,1)', composite: 'add' }); }
 }
 /** v0.228.0 (CrossOver gap plan, D7): the first time a side's Key Card enters the Field a banner crosses the screen (card art, name, "KEY CARD"), once per match
     and side, ~1.5 s at Normal (it follows the speed setting; Reduced / Off / Instant show none). Original CSS only; display only, input is never blocked. */

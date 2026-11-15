@@ -1,0 +1,49 @@
+// PF8 (owner 2026-11-15): m) keywords never shortened in card text (wiki template short names spelled out);
+// i) the coin toss: two faces with dragon-head / dragon-tail silhouettes, "HEAD or TAIL" with no bracketed words.
+import { test, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { getBrowser, closeBrowser, GAME_URL, ROOT } from './lib/game.mjs';
+
+let pg;
+async function page() {
+  if (pg) return pg;
+  const ctx = await (await getBrowser()).newContext({ viewport: { width: 1366, height: 768 } }); pg = await ctx.newPage();
+  await pg.goto(GAME_URL); await pg.waitForFunction(() => !!window.BS); return pg;
+}
+after(closeBrowser);
+const marks = id => page().then(p => p.evaluate(id => { const d = document.createElement('div'); d.innerHTML = BS.effectTextHTML(BS.CARDS[id], false); return [...d.querySelectorAll('.fx-tpl')].map(e => e.textContent); }, id));
+
+test('PF8-m1 {{Mani|...}} reads "Manifest" and opens the Manifest glossary note', async () => {
+  const p = await page();
+  const r = await p.evaluate(() => { const d = document.createElement('div'); d.innerHTML = BS.effectTextHTML(BS.CARDS['BS69-CP02'], false); const t = d.querySelector('.fx-tpl'); return [t.textContent, t.dataset.v || '']; });
+  assert.deepEqual(r, ['Manifest', 'Manifest']);
+});
+test('PF8-m2 other short template names are spelled out (Spirit Soul, Summon/Advent Condition, Ultra Manifest)', async () => {
+  const p = await page();
+  const ids = await p.evaluate(() => { const find = re => Object.values(BS.CARDS).find(c => re.test(c.desc || '')); return ['{{SSoul|', '{{SuAdcon|', '{{UMani|'].map(s => (find(new RegExp(s.replace(/[{|]/g, '\\$&'))) || {}).id); });
+  const got = await Promise.all(ids.map(marks));
+  assert.ok(got[0].includes('Spirit Soul'), got[0].join());
+  assert.ok(got[1].includes('Summon/Advent Condition'), got[1].join());
+  assert.ok(got[2].includes('Ultra Manifest'), got[2].join());
+});
+test('PF8-m3 no card shows a known short template name as its marker (all cards)', async () => {
+  const p = await page();
+  const bad = await p.evaluate(() => { const SHORT = /^(Mani|UMani|SSoul|Spdigiv|Digiv|ArmDigiv|Myu|SuAdcon|CHen|Resn|Exg|TopG|TPa|Mt|RC|Uadvent|UTadvent|CoA|Aua|Mdrain|FT|Advent2|Rb|Gs|Cs|Ww|Ha|Ua|Uha)$/i, out = []; let n = 0;
+    for (const c of Object.values(BS.CARDS)) { if (!c.desc || c.desc.indexOf('{{') < 0) continue; n++; const d = document.createElement('div'); d.innerHTML = BS.effectTextHTML(c, false);
+      for (const e of d.querySelectorAll('.fx-tpl')) if (SHORT.test(e.textContent)) out.push(c.id + ':' + e.textContent); }
+    return [n > 1000, out.slice(0, 10)]; });
+  assert.deepEqual(bad, [true, []]);   // n: the scan really saw the template cards
+});
+test('PF8-i1 coin text says HEAD or TAIL with no bracketed words', () => {
+  const s = readFileSync(join(ROOT, 'packages/engine/src/15-match.js'), 'utf8'), m = s.match(/Pick a side:[^<'`]*/);
+  assert.ok(m && /HEAD or TAIL/.test(m[0]) && !/[()]/.test(m[0]), m && m[0]);
+});
+test('PF8-i2 the coin has a white HEAD face and a black TAIL face, each with a silhouette picture', async () => {
+  const p = await page();
+  const r = await p.evaluate(() => { const c = document.createElement('div'); c.className = 'coin-d coin-h'; document.body.appendChild(c);
+    const a = getComputedStyle(c, '::before'), b = getComputedStyle(c, '::after'), o = [a.backgroundImage.includes('svg'), b.backgroundImage.includes('svg'), /rgb\(255, 255, 255\)/.test(a.backgroundImage), /rgb\(0, 0, 0\)/.test(b.backgroundImage)]; c.remove(); return o; });
+  assert.equal(r[0], true); assert.equal(r[1], true);
+  assert.deepEqual(r.slice(2), [true, true], 'HEAD face white, TAIL face black');
+});

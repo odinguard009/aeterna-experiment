@@ -98,7 +98,7 @@ const TERM_GLOSSARY = {
   'Ultra Armor': 'Ultra Armor <colour>: unaffected by opposing Spirit / Ultimate / Nexus / Magic effects of that colour.',
   'Soul Magic': 'Soul Magic: a Magic card printed with a Soul Core cost; it is cast as the card says while your Soul Core is where the card needs it.',
   'Sumcon': 'Sumcon: the summon condition of an Ultimate card. You can summon it only while you meet the condition printed (a control, colour, cost, family, Life or counter requirement).',
-  'Mani': 'Mani: summon this card from your Hand during the stated timing. Send your Soul Core to the Trash and pay one cost from the named target as the card says. It is a Manifest-style summon.',
+  'Manifest': 'Manifest: summon this card from your Hand during the stated timing. Send your Soul Core to the Trash and pay one cost from the named target as the card says.',
   'Fast Draw': 'Fast Draw N: an Invoke-style Flash ability. By paying the stated cost (usually discarding a named card) you can use its effect at the printed timing, once per turn.',
   'High Speed': 'High Speed: a Flash ability. You can summon this card from your Hand at Flash Timing by paying its cost with the Lv1 cores taken only from your Reserve.',
   'Crush': 'Crush (When Attacks): discard cards from the top of the opposing Deck equal to this Spirit\'s level.',

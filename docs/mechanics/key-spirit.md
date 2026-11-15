@@ -29,11 +29,11 @@ favours its copies.
   web: the deck builder KEY button (`db-key`, one per Spirit row), the deck code `KEY <id>` line (at most one),
   My decks tile badges, one How-to-play line.
 
-## Measured (the sizing run: 40 starter-vs-starter pairs, seeds 1001-1004, rule on vs off)
+## Measured with the old weight 2 (the sizing run: 40 starter-vs-starter pairs, seeds 1001-1004, rule on vs off)
 - Key in Hand at the End Step of the owner's turns 1-4: 40.0% natural → 46.9% with the rule (+7 points).
 - First-draw rate (unit test): 13.9% weighted vs 7.5% natural (6/43 vs 3/40 for a 3-copy key).
 - Win rate and average turns unchanged (first seat 19 vs 21 → 20 vs 20; 5.7 turns both ways) — a nudge, not a shift.
-- `KEY_WEIGHT` stays 2.
+- Owner 2026-11-15 (PF8 d): `KEY_WEIGHT` is now 1.2 (a Key copy is 20% likelier than an ordinary card); first-draw rate 9.0% vs 7.5% natural for a 3-copy key in a 40-card deck (KEY-5 checks 800-1000 of 10,000). The hand and win-rate numbers above were not re-measured.
 
 ## Official bench record (docs/reports/cpu-bench.*, v0.103.0, the same 240-match matrix with the keys passed by tools/cpu_bench.mjs)
 - 240/240 finished, 0 errors, 0 timeouts; 6.0 turns average, first seat 45%, idle attack 0.141 / idle summon 0.023 per own turn.

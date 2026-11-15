@@ -88,4 +88,11 @@ for (const screen of ['pc', 'phone']) {
     const r = await ev(() => { const o = []; for (const v of ['view-lobby', 'view-deckbuilder', 'view-playmat']) { if (v === 'view-playmat') window.__u3(); else BS.switchView(v); o.push(document.documentElement.scrollWidth > document.documentElement.clientWidth); } return o; }, null, screen);
     assert.deepEqual(r, [false, false, false]);
   });
+  test(`N12-${screen} the card detail heading of a CamelCase name gets soft hyphens; the letters stay the same (PF8 k)`, async () => {
+    const r = await ev(() => { const d = document.createElement('div'); d.innerHTML = BS.effectTextHTML(BS.CARDS['BS75-001'], true); const b = d.querySelector('.fx-head b'); return [b.textContent.split('\u00ad').length - 1, b.textContent.replace(/\u00ad/g, '')]; }, null, screen);
+    assert.deepEqual(r, [2, 'The CrimsonDragonStar Goradon']);
+  });
+  test(`N13-${screen} without the heading flag a name keeps <wbr> and no soft hyphen (PF8 k)`, async () => {
+    assert.equal(await ev(() => BS.nameHTML('AbCd'), null, screen), 'Ab<wbr>Cd');
+  });
 }
