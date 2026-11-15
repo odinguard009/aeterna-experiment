@@ -147,3 +147,14 @@ test('I13w BOUNCE_OPP kind nexus is worded "Nexus" (was "Spirit")', async () => 
   const t = await g.page.evaluate(() => BS.FX_ACTIONS.BOUNCE_OPP.txt({ do: 'BOUNCE_OPP', to: 'deckBottom', kind: 'nexus' }));
   assert.match(t, /opposing Nexus/);
 });
+test('I14 BSC25-X04: Right host destroys a Spirit with BP at or below its own, not a bigger one; Left host discards the opposing Burst and all your Spirits get +5000, no Burst = no BP', async () => {
+  const r = await ev(`G.cpuRev = 5; const V = (lo, hi) => Object.values(BS.CARDS).find(k => k.type === 'Spirit' && !(k.effects || []).length && k.levels && k.levels[0].cores === 1 && k.levels[0].bp >= lo && k.levels[0].bp <= hi).id;
+    const a = sp('K-IS1'), c = sp('K-IS2'), b = sp('BSC25-X04', P, 0); BS.combineBrave(P, b, a, 'R'); BS.combineBrave(P, b, c); const other = sp('K-IS1'), out = [];
+    const small = sp(V(1000, 3000), O), big = sp(V(12000, 20000), O); const lim = BS.bpOf(a);
+    await BS.fireFxMulti([{ owner: P, trigger: 'ATTACKS', src: a, ctx: { attacker: a } }]); out.push(BS.bpOf(big) > lim, O.spirits.includes(small), O.spirits.includes(big));
+    const bu = Object.values(BS.CARDS).find(k => k.burst).id; O.burst = BS.mkInst(bu); const o0 = BS.bpOf(other);
+    await BS.fireFxMulti([{ owner: P, trigger: 'ATTACKS', src: c, ctx: { attacker: c } }]); out.push(O.burst == null, BS.bpOf(other) - o0);
+    O.burst = null; const o1 = BS.bpOf(other); await BS.fireFxMulti([{ owner: P, trigger: 'ATTACKS', src: c, ctx: { attacker: c } }]); out.push(BS.bpOf(other) - o1);
+    return out;`);
+  assert.deepEqual(r, [true, false, true, true, 5000, 0]);
+});

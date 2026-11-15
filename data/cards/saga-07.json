@@ -27640,16 +27640,40 @@
    "bp": 5000,
    "costGe": 4
   },
-  "fxComplete": false,
-  "residual": [
-   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
-   "During Right Brave (When Attacks)",
-   "Destroy an opposing Spirit/Ultimate with a BP equal or inferior to this Spirit's.",
-   "During Left Brave (When Attacks)",
-   "By discarding an opposing Burst, during this turn, all your Spirits gain +5000 BP."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "braveSide": "R",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLeSelf": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "braveSide": "L",
+    "actions": [
+     {
+      "do": "DISCARD_OPP_BURST"
+     },
+     {
+      "do": "BP_PLUS",
+      "n": 5000,
+      "to": "own",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC25-X05",
