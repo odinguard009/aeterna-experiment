@@ -30,18 +30,23 @@ function effectPanel(ev) {
 }
 /* v0.216.0 (owner, like Aegis); 2026-11-08: every played card (Spirit, Nexus, Magic; yours or the CPU's) appears large in the middle of the screen for 2 s, one after the other
    (a queue of at most 4, the oldest waiting one is dropped), then fades out; it never blocks a tap, Off and sims show nothing, Reduced shows it without the zoom. */
-const PLAYED_MS = 2000; let PLAYED_Q = [], PLAYED_ON = false;
+const PLAYED_MS = 2000; let PLAYED_Q = [];
+/* PF9 item 1 (owner 2026-11-15, one animation at a time): the reveal takes its own slot in the cue queue (aeGroup/aeSlot, 13g-anim.js), so it never plays
+   over a summon, a core flight or a ribbon and the engine waits for it; its length follows the Speed setting. PLAYED_Q lists the reveals still waiting.
+   Revert: restore the PLAYED_ON / playedNext queue of v0.238.0 */
 function playedReveal(ev, kind) {
   if (SIM || animMode() === 'off' || !CARDS[ev.id]) return;
-  if (PLAYED_Q.length >= 4) PLAYED_Q.shift();
-  PLAYED_Q.push({ ev, kind }); if (!PLAYED_ON) playedNext();
-}
-function playedNext() {
-  const it = PLAYED_Q.shift(), L = $('ae-fx'); if (!it || !L) { PLAYED_ON = false; return; }
-  PLAYED_ON = true; const c = CARDS[it.ev.id];
-  const d = document.createElement('div'); d.className = 'ae-magic' + (it.ev.side === 'opponent' ? ' cpu' : '') + (animMode() === 'full' ? '' : ' calm'); d.dataset.kind = it.kind;
-  d.innerHTML = `<div class="ae-magic-card">${cardFaceHTML(c, true)}</div><div class="ae-magic-h">${it.ev.side === 'opponent' ? 'CPU' : 'YOU'} · ${it.kind} · ${esc(c.name)}</div>`;
-  L.appendChild(d); setTimeout(() => { d.remove(); playedNext(); }, PLAYED_MS);
+  const L = $('ae-fx'); if (!L) return;
+  const f = spdF(), ms = PLAYED_MS * f, it = { ev, kind }; PLAYED_Q.push(it);
+  aeGroup('played' + (++AE_SEQ)); const q = aeSlot(ms);
+  const go = () => {
+    const i = PLAYED_Q.indexOf(it); if (i >= 0) PLAYED_Q.splice(i, 1);
+    const c = CARDS[ev.id], d = document.createElement('div'); d.className = 'ae-magic' + (ev.side === 'opponent' ? ' cpu' : '') + (animMode() === 'full' ? '' : ' calm'); d.dataset.kind = kind;
+    d.innerHTML = `<div class="ae-magic-card">${cardFaceHTML(c, true)}</div><div class="ae-magic-h">${ev.side === 'opponent' ? 'CPU' : 'YOU'} · ${kind} · ${esc(c.name)}</div>`;
+    L.appendChild(d); setTimeout(() => d.remove(), ms);
+    if (f !== 1 && d.getAnimations) d.getAnimations().forEach(a => { a.updatePlaybackRate(1 / f); });
+  };
+  if (q > 4) setTimeout(go, q); else go();
 }
 function emotePop() {
   /** @type {HTMLElement} */ let p = $('emote-pop');

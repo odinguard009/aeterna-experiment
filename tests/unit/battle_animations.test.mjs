@@ -152,3 +152,42 @@ test('U92-9 the attack beam follows its attacker when the card moves after the c
   assert.ok(r.moved > 20 && r.centre < 2, JSON.stringify(r));
   assert.deepEqual(errors, []);
 });
+
+test('PF9-1a one update, summon + destruction: the summon burst ends before the destruction cue starts (animAlive re-entered the summon group with a longer cue)', async () => {
+  const { page } = await open('pc');
+  await board(page);
+  const r = await page.evaluate(async () => {
+    BS.SETTINGS.anim = 'full'; BS.SETTINGS.speed = 'normal'; BS.render(); BS.aeQueueReset();
+    const t = {}, L = document.getElementById('ae-fx'), t0 = performance.now();
+    const ob = new MutationObserver(ms => { for (const m of ms) { for (const n of m.addedNodes) if (n.classList) t['+' + n.classList[0]] ??= performance.now() - t0; for (const n of m.removedNodes) if (n.classList) t['-' + n.classList[0]] ??= performance.now() - t0; } });
+    ob.observe(L, { childList: true });
+    const G = BS.G, f = BS.mkInst(window.__id); f.cores = 1; G.p.player.spirits.push(f); G.p.opponent.spirits.pop(); BS.render();
+    await new Promise(res => setTimeout(res, 2500)); ob.disconnect(); return t;
+  });
+  assert.ok(r['+ae-a-burst'] != null && r['+ae-a-die'] != null, JSON.stringify(r));
+  assert.ok(r['-ae-a-burst'] <= r['+ae-a-die'] + 80, `burst ends ${Math.round(r['-ae-a-burst'])} ms, destruction starts ${Math.round(r['+ae-a-die'])} ms`);
+});
+
+test('PF9-1b the turn ribbon and the played-card reveal wait for the cue queue and never overlap; a null ribbon drops a waiting one', async () => {
+  const { page } = await open('pc');
+  await board(page);
+  const r = await page.evaluate(async () => {
+    BS.SETTINGS.anim = 'full'; BS.SETTINGS.speed = 'normal'; BS.render(); BS.aeQueueReset();
+    const t = {}, L = document.getElementById('ae-fx'), t0 = performance.now();
+    const ob = new MutationObserver(ms => { for (const m of ms) { for (const n of m.addedNodes) if (n.classList) t['+' + n.classList[0]] ??= performance.now() - t0; for (const n of m.removedNodes) if (n.classList) t['-' + n.classList[0]] ??= performance.now() - t0; } });
+    ob.observe(L, { childList: true });
+    const f = BS.mkInst(window.__id); f.cores = 1; BS.G.p.player.spirits.push(f); BS.render();     // a summon: its cues are queued first
+    BS.aeRibbon('PLAYER TURN 9'); const ribAtOnce = !!L.querySelector('.ae-rib');
+    playedReveal({ side: 'player', id: window.__id }, 'SUMMON');
+    await new Promise(res => setTimeout(res, 4500));
+    BS.aeQueueReset(); BS.render(); BS.G.p.player.spirits.push(BS.mkInst(window.__id)); BS.render();   // a new cue, then a ribbon that the match end cancels
+    BS.aeRibbon('OPPONENT TURN 9'); BS.aeRibbon(null);
+    await new Promise(res => setTimeout(res, 1500)); ob.disconnect();
+    return { t, ribAtOnce, late: [...L.querySelectorAll('.ae-rib')].map(e => e.textContent) };
+  });
+  const t = r.t;
+  assert.equal(r.ribAtOnce, false, 'the ribbon waits for the summon cue');
+  assert.ok(t['+ae-rib'] >= t['-ae-a-sum'] - 30, `ribbon ${Math.round(t['+ae-rib'])} ms, summon cue ends ${Math.round(t['-ae-a-sum'])} ms`);
+  assert.ok(t['+ae-magic'] >= t['-ae-rib'] - 30, `reveal ${Math.round(t['+ae-magic'])} ms, ribbon ends ${Math.round(t['-ae-rib'])} ms`);
+  assert.deepEqual(r.late, []);
+});

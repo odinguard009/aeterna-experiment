@@ -346,17 +346,19 @@ let CUE = { g: null, turn: 0, step: -1, act: '' };
 function fxCueReset() { CUE = { g: null, turn: 0, step: -1, act: '' }; aeQueueReset(); }
 function aeRibbon(text, opt) {
   const L = $('ae-fx'); if (!L) return;
-  L.querySelectorAll('.ae-rib').forEach(r => r.remove()); clearTimeout(aeRibbon.t);
-  if (!text || SIM) return;
+  const clear = () => { L.querySelectorAll('.ae-rib').forEach(r => r.remove()); clearTimeout(aeRibbon.t); };
+  if (!text || SIM) { aeRibbon.cut++; clear(); return; }              // null (match over) also drops the ribbons still waiting in the queue
   const r = document.createElement('div'); opt = opt || {};
   r.className = 'ae-rib' + (opt.cpu ? ' cpu' : '') + (opt.banner ? ' banner' : '');
   r.innerHTML = (opt.eyebrow ? `<span class="ae-rib-e">${esc(opt.eyebrow)}</span>` : '') + `<b>${esc(text)}</b>`;
-  L.appendChild(r);
-  const f = SPEEDS[SETTINGS.speed] || 1;
-  aeRibbon.t = setTimeout(() => r.remove(), (opt.banner ? 1800 : 1200) * f);
-  if (f !== 1 && r.getAnimations) r.getAnimations().forEach(a => { a.updatePlaybackRate(1 / f); });
+  const f = SPEEDS[SETTINGS.speed] || 1, ms = (opt.banner ? 1800 : 1200) * f, cut = aeRibbon.cut;
+  /* PF9 item 1 (owner 2026-11-15): the ribbon waits for its turn in the cue queue (it used to show at once, over the cues still playing). Revert: show at once, no aeGroup/aeSlot */
+  const go = () => { if (aeRibbon.cut !== cut) return; clear(); L.appendChild(r); aeRibbon.t = setTimeout(() => r.remove(), ms);
+    if (f !== 1 && r.getAnimations) r.getAnimations().forEach(a => { a.updatePlaybackRate(1 / f); }); };
+  aeGroup('rib' + (++AE_SEQ)); const q = aeSlot(ms);
+  if (q > 4) setTimeout(go, q); else go();
 }
-aeRibbon.t = 0;   // the timer id lives on the function; initialized so the checker accepts the property
+aeRibbon.t = 0; aeRibbon.cut = 0;   // the timer id lives on the function; initialized so the checker accepts the property
 function aeStrip(text) {
   const L = $('ae-fx'), s = L && elq(L, '.ae-strip'); if (!s) return;
   s.hidden = !text; s.textContent = text || ''; $('pick-bar').classList.toggle('blk', !!text);

@@ -15,8 +15,8 @@ function aliveRun(el, frames, opt) {
   ALIVE_ANIMS.add(a); a.onfinish = a.oncancel = () => ALIVE_ANIMS.delete(a); return a;
 }
 const fieldEl = uid => document.querySelector(`[data-a="field"][data-v$=":${uid}"]`);
-function aliveBurst(r, color, big) {
-  const d = aeFx('ae-a-burst' + (big ? ' big' : ''), r, '', 650); if (d && color) d.style.setProperty('--c', color);
+function aliveBurst(r, color, big, ms) {
+  const d = aeFx('ae-a-burst' + (big ? ' big' : ''), r, '', ms || 650); if (d && color) d.style.setProperty('--c', color);
 }
 function animAlive(prev, now) {
   if (SIM || animMode() !== 'full') return;
@@ -25,7 +25,7 @@ function animAlive(prev, now) {
     if (!o) {                                            // summon / deploy: drop in + light in the card's colour
       aliveRun(el, [{ transform: 'translateY(-34px) scale(1.12)', opacity: 0 }, { transform: 'translateY(4px) scale(.98)', opacity: 1, offset: .7 }, { transform: 'none', opacity: 1 }], { duration: 460 });
       const k = G && fieldList(G.p[c.k]).find(f => f.uid === uid), col = k && CARDS[k.id] ? `var(--color-${(CARDS[k.id].colors || [CARDS[k.id].symbol])[0]})` : '';
-      aliveBurst(c.r, col); continue;
+      aliveBurst(c.r, col, false, 500); continue;   // PF9 item 1: as long as the summon cue of its group, so the next group never starts under it (was 650). Revert: drop the 500
     }
     if (c.lv != null && o.lv != null && c.lv > o.lv) aliveRun(el, [{ transform: 'scale(1)' }, { transform: 'scale(1.09)', offset: .4 }, { transform: 'scale(1)' }], { duration: 520 });
   }

@@ -24,7 +24,7 @@ test('SA2 Full plays a gem per core in the Refresh Step; Instant plays none', as
     const n = await page.evaluate(async sp => {
       const G = BS.testSetup(), P = G.p.opponent; P.trashCores.n = 3; BS.SETTINGS.speed = sp; BS.SETTINGS.anim = 'full';
       let n = 0; const mo = new MutationObserver(l => l.forEach(m => m.addedNodes.forEach(x => { if (x.classList && x.classList.contains('ae-a-fly')) n++; }))); mo.observe(document.getElementById('ae-fx'), { childList: true });
-      G.turnNo = 3; await BS.beginTurn('opponent'); mo.disconnect(); return n;
+      G.turnNo = 3; await BS.beginTurn('opponent'); await new Promise(r => setTimeout(r, 2500)); mo.disconnect(); return n;   // PF9 item 1: the gems play after the turn ribbon's slot in the cue queue
     }, speed);
     assert.ok(speed === 'instant' ? n === min : n >= min, `${speed}: ${n}`);
   }

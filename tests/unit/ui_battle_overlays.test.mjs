@@ -70,8 +70,11 @@ for (const screen of ['pc', 'phone']) {
     const ban = await ribbons(page);
     assert.equal(ban.length, 1); assert.match(ban[0], /gate open, release!/i);
     await page.evaluate(() => { BS.G.turnNo = 2; BS.G.active = 'opponent'; BS.G.step = 0; BS.render(); return 1; });
+    const next = t => page.waitForFunction(t => [...document.querySelectorAll('#ae-fx .ae-rib')].some(r => r.textContent.trim() === t), t, { timeout: 8000 });   // PF9 item 1: a ribbon waits until the one before it has played
+    await next('OPPONENT TURN 2');
     assert.deepEqual(await ribbons(page), ['OPPONENT TURN 2'], 'one ribbon at a time');
     await page.evaluate(() => { BS.G.active = 'player'; BS.G.turnNo = 3; BS.render(); BS.G.step = 4; BS.render(); return 1; });
+    await next('MAIN STEP');
     assert.deepEqual(await ribbons(page), ['MAIN STEP']);
     const r = await page.evaluate(() => { const l = document.getElementById('ae-fx'), s = getComputedStyle(l); const b = document.querySelector('.inline-next-btn').getBoundingClientRect();
       return { pe: s.pointerEvents, hidden: l.getAttribute('aria-hidden'), hit: document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2).closest('#ae-fx') === null, z: +s.zIndex < +getComputedStyle(document.getElementById('action-modal')).zIndex };

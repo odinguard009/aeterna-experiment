@@ -2270,6 +2270,7 @@ html[data-ts="small"] .mk{font-size:13px;}html[data-ts="large"] .mk{font-size:16
 .mk .inf{min-width:24px}
 .mk .phonebar #pb-title{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 @media (max-width:430px){.mk .phonebar{gap:6px;padding:0 10px}.mk .phonebar .brand .logo{display:none}}
+@media (max-width:380px){.mk .phonebar{gap:2px;padding:0 6px}}
 #db-types,#lib-types{flex-wrap:wrap}
 .mk .foot a.foot-bug{color:var(--you-text)}[data-mode="light"] .mk .foot a{color:#8ff0d8;text-decoration:underline}
 #home-cont > div:first-child{aspect-ratio:5/7;overflow:hidden;border-radius:4px}
@@ -14599,7 +14600,7 @@ let SLOT_G = null, SLOT_MAP = {};
 function fieldSlots(key, list, min) {
   if (SLOT_G !== G) { SLOT_G = G; SLOT_MAP = {}; }
   /* PF9 item 3 (owner 2026-11-15): optional display-only field order (Settings > Game > Field order), the hand sort's choices; a Brave is drawn inside its host's slot, so it stays with it. Revert: delete this line and the set-fieldsort row */
-  if (SETTINGS.fieldSort && SETTINGS.fieldSort !== 'off') { delete SLOT_MAP[key]; const a = sortedHand(list, SETTINGS.fieldSort); return a.concat(Array(Math.max(0, min - a.length)).fill(null)); }
+  if (SETTINGS.fieldSort && SETTINGS.fieldSort !== 'off') { delete SLOT_MAP[key]; const a = sortedHand(list, SETTINGS.fieldSort), pad = Math.max(0, min - a.length), l = isPC() ? pad >> 1 : 0; return Array(l).fill(null).concat(a, Array(pad - l).fill(null)); }   // PC: centred like the as-played row
   const s = SLOT_MAP[key] || (SLOT_MAP[key] = []), live = new Set(list.map(f => f.uid));
   for (const f of list) if (!s.includes(f.uid)) { const j = (f.under || []).map(u => s.indexOf(u.uid)).find(i => i >= 0); if (j != null) s[j] = f.uid; }   // Advent first, before the card under it is freed
   for (let i = 0; i < s.length; i++) if (s[i] != null && !live.has(s[i])) s[i] = null;
@@ -14821,17 +14822,19 @@ let CUE = { g: null, turn: 0, step: -1, act: '' };
 function fxCueReset() { CUE = { g: null, turn: 0, step: -1, act: '' }; aeQueueReset(); }
 function aeRibbon(text, opt) {
   const L = $('ae-fx'); if (!L) return;
-  L.querySelectorAll('.ae-rib').forEach(r => r.remove()); clearTimeout(aeRibbon.t);
-  if (!text || SIM) return;
+  const clear = () => { L.querySelectorAll('.ae-rib').forEach(r => r.remove()); clearTimeout(aeRibbon.t); };
+  if (!text || SIM) { aeRibbon.cut++; clear(); return; }              // null (match over) also drops the ribbons still waiting in the queue
   const r = document.createElement('div'); opt = opt || {};
   r.className = 'ae-rib' + (opt.cpu ? ' cpu' : '') + (opt.banner ? ' banner' : '');
   r.innerHTML = (opt.eyebrow ? `<span class="ae-rib-e">${esc(opt.eyebrow)}</span>` : '') + `<b>${esc(text)}</b>`;
-  L.appendChild(r);
-  const f = SPEEDS[SETTINGS.speed] || 1;
-  aeRibbon.t = setTimeout(() => r.remove(), (opt.banner ? 1800 : 1200) * f);
-  if (f !== 1 && r.getAnimations) r.getAnimations().forEach(a => { a.updatePlaybackRate(1 / f); });
+  const f = SPEEDS[SETTINGS.speed] || 1, ms = (opt.banner ? 1800 : 1200) * f, cut = aeRibbon.cut;
+  /* PF9 item 1 (owner 2026-11-15): the ribbon waits for its turn in the cue queue (it used to show at once, over the cues still playing). Revert: show at once, no aeGroup/aeSlot */
+  const go = () => { if (aeRibbon.cut !== cut) return; clear(); L.appendChild(r); aeRibbon.t = setTimeout(() => r.remove(), ms);
+    if (f !== 1 && r.getAnimations) r.getAnimations().forEach(a => { a.updatePlaybackRate(1 / f); }); };
+  aeGroup('rib' + (++AE_SEQ)); const q = aeSlot(ms);
+  if (q > 4) setTimeout(go, q); else go();
 }
-aeRibbon.t = 0;   // the timer id lives on the function; initialized so the checker accepts the property
+aeRibbon.t = 0; aeRibbon.cut = 0;   // the timer id lives on the function; initialized so the checker accepts the property
 function aeStrip(text) {
   const L = $('ae-fx'), s = L && elq(L, '.ae-strip'); if (!s) return;
   s.hidden = !text; s.textContent = text || ''; $('pick-bar').classList.toggle('blk', !!text);
@@ -16894,18 +16897,23 @@ function effectPanel(ev) {
 }
 /* v0.216.0 (owner, like Aegis); 2026-11-08: every played card (Spirit, Nexus, Magic; yours or the CPU's) appears large in the middle of the screen for 2 s, one after the other
    (a queue of at most 4, the oldest waiting one is dropped), then fades out; it never blocks a tap, Off and sims show nothing, Reduced shows it without the zoom. */
-const PLAYED_MS = 2000; let PLAYED_Q = [], PLAYED_ON = false;
+const PLAYED_MS = 2000; let PLAYED_Q = [];
+/* PF9 item 1 (owner 2026-11-15, one animation at a time): the reveal takes its own slot in the cue queue (aeGroup/aeSlot, 13g-anim.js), so it never plays
+   over a summon, a core flight or a ribbon and the engine waits for it; its length follows the Speed setting. PLAYED_Q lists the reveals still waiting.
+   Revert: restore the PLAYED_ON / playedNext queue of v0.238.0 */
 function playedReveal(ev, kind) {
   if (SIM || animMode() === 'off' || !CARDS[ev.id]) return;
-  if (PLAYED_Q.length >= 4) PLAYED_Q.shift();
-  PLAYED_Q.push({ ev, kind }); if (!PLAYED_ON) playedNext();
-}
-function playedNext() {
-  const it = PLAYED_Q.shift(), L = $('ae-fx'); if (!it || !L) { PLAYED_ON = false; return; }
-  PLAYED_ON = true; const c = CARDS[it.ev.id];
-  const d = document.createElement('div'); d.className = 'ae-magic' + (it.ev.side === 'opponent' ? ' cpu' : '') + (animMode() === 'full' ? '' : ' calm'); d.dataset.kind = it.kind;
-  d.innerHTML = `<div class="ae-magic-card">${cardFaceHTML(c, true)}</div><div class="ae-magic-h">${it.ev.side === 'opponent' ? 'CPU' : 'YOU'} · ${it.kind} · ${esc(c.name)}</div>`;
-  L.appendChild(d); setTimeout(() => { d.remove(); playedNext(); }, PLAYED_MS);
+  const L = $('ae-fx'); if (!L) return;
+  const f = spdF(), ms = PLAYED_MS * f, it = { ev, kind }; PLAYED_Q.push(it);
+  aeGroup('played' + (++AE_SEQ)); const q = aeSlot(ms);
+  const go = () => {
+    const i = PLAYED_Q.indexOf(it); if (i >= 0) PLAYED_Q.splice(i, 1);
+    const c = CARDS[ev.id], d = document.createElement('div'); d.className = 'ae-magic' + (ev.side === 'opponent' ? ' cpu' : '') + (animMode() === 'full' ? '' : ' calm'); d.dataset.kind = kind;
+    d.innerHTML = `<div class="ae-magic-card">${cardFaceHTML(c, true)}</div><div class="ae-magic-h">${ev.side === 'opponent' ? 'CPU' : 'YOU'} · ${kind} · ${esc(c.name)}</div>`;
+    L.appendChild(d); setTimeout(() => d.remove(), ms);
+    if (f !== 1 && d.getAnimations) d.getAnimations().forEach(a => { a.updatePlaybackRate(1 / f); });
+  };
+  if (q > 4) setTimeout(go, q); else go();
 }
 function emotePop() {
   /** @type {HTMLElement} */ let p = $('emote-pop');
@@ -17912,8 +17920,8 @@ function aliveRun(el, frames, opt) {
   ALIVE_ANIMS.add(a); a.onfinish = a.oncancel = () => ALIVE_ANIMS.delete(a); return a;
 }
 const fieldEl = uid => document.querySelector(`[data-a="field"][data-v$=":${uid}"]`);
-function aliveBurst(r, color, big) {
-  const d = aeFx('ae-a-burst' + (big ? ' big' : ''), r, '', 650); if (d && color) d.style.setProperty('--c', color);
+function aliveBurst(r, color, big, ms) {
+  const d = aeFx('ae-a-burst' + (big ? ' big' : ''), r, '', ms || 650); if (d && color) d.style.setProperty('--c', color);
 }
 function animAlive(prev, now) {
   if (SIM || animMode() !== 'full') return;
@@ -17922,7 +17930,7 @@ function animAlive(prev, now) {
     if (!o) {                                            // summon / deploy: drop in + light in the card's colour
       aliveRun(el, [{ transform: 'translateY(-34px) scale(1.12)', opacity: 0 }, { transform: 'translateY(4px) scale(.98)', opacity: 1, offset: .7 }, { transform: 'none', opacity: 1 }], { duration: 460 });
       const k = G && fieldList(G.p[c.k]).find(f => f.uid === uid), col = k && CARDS[k.id] ? `var(--color-${(CARDS[k.id].colors || [CARDS[k.id].symbol])[0]})` : '';
-      aliveBurst(c.r, col); continue;
+      aliveBurst(c.r, col, false, 500); continue;   // PF9 item 1: as long as the summon cue of its group, so the next group never starts under it (was 650). Revert: drop the 500
     }
     if (c.lv != null && o.lv != null && c.lv > o.lv) aliveRun(el, [{ transform: 'scale(1)' }, { transform: 'scale(1.09)', offset: .4 }, { transform: 'scale(1)' }], { duration: 520 });
   }
