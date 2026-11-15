@@ -87,7 +87,14 @@ const KEYWORD_GLOSSARY = {
   'DIGIVOLUTION': 'Digivolution <condition> (start of your Attack Step): return this Spirit to your Hand to summon, without paying the cost, a "Champion" family Spirit from your Hand that meets the condition.',
   'SUPER_DIGIVOLUTION': 'Super Digivolution <condition> (When Attacks): return this Spirit to your Hand to summon, without paying the cost, an "Ultimate" family Spirit from your Hand that meets the condition.',
   'GRANDPHOSIS': 'Grandphosis N: send N cores from this Grandwalker Nexus to the Void. During this turn it is also a Spirit with the printed BP (it can attack and block), and only Grandwalker Nexuses can destroy it.',
-  'FRIEND': 'Friend <costs> (When Attacks, or the timing printed): you may reveal the top card of your Deck. If it is a Spirit of a named cost and the named family, summon it exhausted without paying the cost; otherwise it goes to the Trash.'
+  'FRIEND': 'Friend <costs> (When Attacks, or the timing printed): you may reveal the top card of your Deck. If it is a Spirit of a named cost and the named family, summon it exhausted without paying the cost; otherwise it goes to the Trash.',
+  'MY_UNIT': 'My Unit N (When Attacks): with N refreshed "Diva" family Spirits you control placed next to this Spirit (left, right or both sides), the extra effect printed after it activates.',
+  'ULTRA_HEAVY_ARMOR': 'Ultra Heavy Armor <colours>: this Spirit is unaffected by every opposing effect of the named colours.',
+  'ICE_WALL': 'Ice Wall <colours> (opposing turn): when the opponent uses a Magic card of a named colour, you can exhaust this Spirit to negate that Magic\'s effect.',
+  'BUNSHIN': 'Bunshin N: place up to N cards from your decktop face down on your Field and put cores from your Reserve on them; each becomes a green Cost 0 "Bunshin" family Spirit (Lv1: 1 core, BP 3000, one green symbol). Bunshin Spirits can\'t be braved, advented onto or swapped, and are discarded when they would go to the Hand.',
+  'BRAVE_ENGAGE': 'Brave Engage <condition> (once per game per card name): when this Brave combines with a Spirit that meets the condition, you can activate the extra effect printed after it.',
+  'ASTROMULET': 'Astromulet N (at the printed timing): you can put N cards from your decktop into the Removed Zone; when this puts a card of the named families there, the extra effect printed after it activates.',
+  'FORM_CHANGE': 'Form Change <name> & Cost N (Invoke, Main Step; once per turn per card name): return this exhausted Spirit to the Hand, then summon a Cost N "<name>" with a different card name from your Hand without paying the cost.',
 };
 /* v0.205.1: printed rule words and timing tags that card text shows without explaining them. Own wording (reminders, not rule text);
    effect text marks each word as tappable (11-human.js fxMark) and the Learn glossary lists them. Aliases resolve in glossText (11-human.js). */
