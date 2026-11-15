@@ -123,3 +123,11 @@ test('I11 BS36-063: the Right host destroys an opposing Nexus only after it dest
     return out;`);
   assert.deepEqual(r, [['R', true, 0, 0], ['R', false, 0, 1], ['L', false, 0, 1]]);
 });
+test('I12 BS45-079 (either side, When Attacks): destroys an opposing Spirit with two symbols or more, whatever its BP; a one-symbol Spirit stays', async () => {
+  const r = await ev(`G.cpuRev = 5; const V = (s, hi) => Object.values(BS.CARDS).find(k => k.type === 'Spirit' && !(k.effects || []).length && k.levels && k.levels[0].cores === 1 && k.symbols === s && (hi ? k.levels[0].bp >= 9000 : k.levels[0].bp <= 3000)).id;
+    const a = sp('K-IS1'), c = sp('K-IS2'), b = sp('BS45-079', P, 0); BS.combineBrave(P, b, a, 'R'); BS.combineBrave(P, b, c); const out = [];
+    for (const x of [a, c]) { O.spirits = []; const two = sp(V(2, true), O), one = sp(V(1, false), O), big = BS.bpOf(two) > BS.bpOf(x);
+      await BS.fireFxMulti([{ owner: P, trigger: 'ATTACKS', src: x, ctx: { attacker: x } }]); out.push([x.braveSide, big, O.spirits.includes(two), O.spirits.includes(one)]); }
+    return out;`);
+  assert.deepEqual(r, [['R', true, false, true], ['L', true, false, true]]);
+});
