@@ -83,3 +83,20 @@ test('R3-05 on a 390 px phone every filter menu stays inside the screen (menu wi
   await g.page.setViewportSize({ width: 1280, height: 720 });
   assert.deepEqual(bad, []);
 });
+
+test('R3-08 phone: a filter dropdown shows a long list, not ~5 rows (PF9 item 8: max-height was 55% of the short toolbar)', async () => {
+  const vp = g.page.viewportSize();
+  await g.page.setViewportSize({ width: 410, height: 860 });
+  try {
+    const h = await g.page.evaluate(async () => {
+      BS.switchView('view-library'); BS.dbResetFilters();
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      document.querySelector('#lib-groups .ddb[data-v="family"]').click();
+      const m = document.querySelector('#lib-tbar .ddmenu'), r = m.getBoundingClientRect();
+      document.body.click();
+      return { h: r.height, right: r.right, w: innerWidth };
+    });
+    assert.ok(h.h >= 380, `dropdown height ${h.h}`);
+    assert.ok(h.right <= h.w, 'inside the screen');
+  } finally { await g.page.setViewportSize(vp); }
+});

@@ -1017,7 +1017,7 @@
 .mk .ddi.clr{color:var(--text2);justify-content:center;margin-top:4px}
 @container fr (max-width:700px){.mk .ddphone{display:inline-flex}
 .mk .btool .pips{display:none}
-.mk .ddmenu{max-height:max(55%,230px)}
+.mk .ddmenu{max-height:min(60vh,420px)}   /* PF9 item 8: the toolbar is short, so 55% gave ~5 rows; use the screen height */
 }
 .mk .cmenu{min-width:168px;padding:10px 24px 12px;gap:6px}
 .mk .cmenu .btn{width:100%;height:36px}

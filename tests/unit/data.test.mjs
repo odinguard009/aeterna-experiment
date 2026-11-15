@@ -91,7 +91,7 @@ test('D13 cards with "effects" data also carry the printed text they were wired 
   for (const c of cards.filter(x => x.effects)) assert.ok((c.text || '').length > 10, c.id);
 });
 test('D15 a family is one name: no "A, B" strings, which the engine (exact match) would never match (PF9 item 8)', () => {
-  const bad = cards.filter(c => (c.families || []).some(f => f.includes(', ') || f.endsWith(' (Family)'))).map(c => c.id);   // " (Family)" is the wiki's page suffix; the card prints "Ultimate" / "Armor"
+  const bad = cards.filter(c => (c.families || []).some(f => f.includes(', ') || f.endsWith(' (Family)') || !/^[A-Z0-9]/.test(f))).map(c => c.id);   // " (Family)" is the wiki's page suffix; the card prints "Ultimate" / "Armor"
   assert.deepEqual(bad, []);
   const pb = cards.find(c => c.id === 'PB13-02');
   assert.ok(pb.families.includes('Machine Beast') && pb.families.includes('Armed Machine'), 'PB13-02 is both Armed Machine and Machine Beast');
