@@ -95,13 +95,13 @@ for (const screen of ['pc', 'phone']) {
   });
 }
 
-test('LR1 Learn: 25 chapters, Continue opens chapter 1, Mark as done saves progress, the glossary search filters', async () => {
+test('LR1 Learn: 26 chapters, Continue opens chapter 1, Mark as done saves progress, the glossary search filters', async () => {
   const { page, errors } = await open('phone');
   await page.evaluate(() => BS.switchView('view-howto'));
-  assert.equal(await page.locator('#learn-tiles .tile2').count(), 25);
+  assert.equal(await page.locator('#learn-tiles .tile2').count(), 26);
   await page.click('#learn-cont');
   await page.click('#modal-actions .modal-btn.primary');
-  await page.waitForFunction(() => /1 \/ 25 done/.test(document.getElementById('learn-bars').textContent));
+  await page.waitForFunction(() => /1 \/ 26 done/.test(document.getElementById('learn-bars').textContent));
   assert.match(await page.textContent('#learn-cont'), /chapter 2/);
   await page.fill('#gl-q', 'zzzz-no-such-word');
   assert.match(await page.textContent('#howto-gloss'), /No rule word matches/);

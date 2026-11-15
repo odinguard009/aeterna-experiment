@@ -84,7 +84,7 @@ test('PF9-7a Learn: the heading counts the real chapters, a Formats chapter with
   const r = await g.page.evaluate(async () => {
     BS.switchView('view-howto'); await new Promise(res => setTimeout(res, 50));
     const n = LEARN_CHAPS.length, f = LEARN_CHAPS.findIndex(c => c[0] === 'Formats');
-    void learnOpen(f); await new Promise(res => setTimeout(res, 2500));
+    void learnOpen(f); await new Promise(res => setTimeout(res, 50)); await learnAnimPlay(f);
     const err = document.querySelector('.ls-host') ? '' : 'no stage'; document.querySelector('.modal [data-v="null"], .modal .cancel')?.click();
     return { title: document.getElementById('learn-title').textContent, n, f, anim: !!LEARN_ANIM[f], err, deck: LEARN_CHAPS.find(c => c[0] === 'Deck rules')[1] };
   });
