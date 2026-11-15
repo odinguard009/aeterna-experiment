@@ -256,3 +256,13 @@ test('K37 a human may let a Brave that stayed go with the destroyed Spirit; the 
     return out;`);
   assert.deepEqual(r, [[1, 'Keep it/Let it go', false, true, 1], [1, 'Keep it/Let it go', true, false, 0], [0, '', true, false, 0], [0, '', true, false, 0]]);
 });
+test('K38 a Brave that stayed and keeps fighting is asked after the battle, not during it', async () => {
+  const r = await ev(`BS.importCards(JSON.stringify([{ id: 'K-BIG', name: 'Wall Giant', type: 'Spirit', color: 'red', cost: 6, symbols: 1, levels: [{ cores: 1, bp: 9000 }] }]));
+    P.cpu = false; G.cpuRev = 3; G.evQ = []; G.burstQ = []; P.reserve.n = 10; G.active = 'player'; O.life = 5;
+    const s = sp('K-LOW'), b = sp('K-SW'); BS.combineBrave(P, b, s); sp('K-BIG', O); const asked = [];
+    BS.bindHost({ name: 'k38', view() {}, log() {}, async decide(seat, d) { if (d.title && d.title.includes('Token Edge')) { asked.push([seat, !!G.attacker]); return false; } return BS.cpuAnswer(seat, JSON.parse(JSON.stringify(d))); } });
+    try { await BS.doBattle('player', s); } finally { BS.bindHost({ name: 'node-board', view() {}, log() {}, async decide(seat, d) { return BS.cpuAnswer(seat, JSON.parse(JSON.stringify(d))); } }); P.cpu = true; }
+    return { asked, stayedThenLeft: P.trash.includes(b) || !P.spirits.includes(b), sDead: !P.spirits.includes(s) };`);
+  assert.deepEqual(r.asked, [['player', false]], JSON.stringify(r));
+  assert.ok(r.sDead && r.stayedThenLeft, JSON.stringify(r));
+});

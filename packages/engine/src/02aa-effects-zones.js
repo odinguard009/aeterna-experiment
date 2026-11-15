@@ -60,10 +60,11 @@ function shedBrave(p, s, zone) {
 }
 /* BRAVE-LEAVE: the human keeps the Brave that stayed, or lets it go to the Spirit's zone (its cores back to the Reserve). Not while it fights. */
 async function braveStayOffer(p, b, zn) {
-  if (!G || G.over || !p.spirits.includes(b) || G.attacker === b || G.blocker === b) return;
+  if (!G || G.over || !p.spirits.includes(b)) return;
+  if (G.attacker === b || G.blocker === b) { (G.braveLater = G.braveLater || []).push({ key: p.key, inst: b, zone: zn }); return; }      // asked when the battle ends (doBattle)
   const k = CARDS[b.id], where = zn === 'soulState' ? 'Soul State' : zn === 'deck' ? 'Deck' : zn[0].toUpperCase() + zn.slice(1);
   const keep = await ask({ title: `⚔ ${k.name}`, peek: true, html: `${esc(k.name)} stayed on the Field as a Spirit with ${b.cores} core${b.cores === 1 ? '' : 's'} from your Reserve. Keep it, or let it go to the ${where} (its cores return to the Reserve)?`, cards: cardIds([b]),
-    buttons: [{ label: 'Keep it', cls: 'primary', value: true }, { label: 'Let it go', cls: 'cancel', value: false }] });
+    buttons: [{ label: 'Keep it', cls: 'primary', value: true }, { label: 'Let it go', cls: 'cancel', value: false }] }, p.key);
   if (keep || !p.spirits.includes(b)) return;
   removeFrom(p.spirits, b); p.reserve.n += b.cores; b.cores = 0; b.exhausted = false; p[zn].push(b);
   log(`${k.name} leaves the Field (${where}).`); io.view({ type: 'board' });
