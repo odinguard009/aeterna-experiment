@@ -130,6 +130,9 @@ const KEYWORD_GLOSSARY = {
   'OCTA_ULTIMATE_TRIGGER': 'Octa Ultimate Trigger: send eight cards from the opposing decktop to the Trash; each one cheaper than this Ultimate is a hit, and the effect applies once per hit.',
   'BUDDY': 'Buddy: two Spirits can Contract Advent onto the same Contract Spirit, one on its left and one on its right.',
   'ULTIMATE_UNSHEATHE': 'Ultimate Unsheathe (when summoned): summon any number of the named family Braves from your Hand up to the printed total cost; draw one card for each Brave summoned this way.',
+  'CURRENT': 'Current (named family, cost N; Flash in your Attack Step): exhaust this Spirit to give one of your cost N or more Spirits of that family an extra Green symbol for this battle.',
+  'SHAMANISM': 'Shamanism (named family, cost N or less; at the printed timing): you can summon a Spirit card of that family with cost N or less from your Trash.',
+  'ILLUSIVE_ARMOR': 'Illusive Armor (colours): this Spirit cannot be blocked and is unaffected by opposing Spirit/Brave/Nexus/Magic effects of the named colours.',
 };
 /* v0.205.1: printed rule words and timing tags that card text shows without explaining them. Own wording (reminders, not rule text);
    effect text marks each word as tappable (11-human.js fxMark) and the Learn glossary lists them. Aliases resolve in glossText (11-human.js). */

@@ -4,6 +4,14 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.237.2
+- **PF8 S5, part 3: glossary notes.** No card change: complete 3,213, playable 15,548 / 15,550.
+- 45 keyword chips in card text now open a rule note when tapped (written in our own words from the Fandom keyword pages): My Unit, Ultra Heavy Armor, Ice Wall, Bunshin, Brave Engage, Astromulet, Form Change, VPS Armor, PS Armor, Barrage, Windstorm, Mealtiply, Poison Blade, Armed Intervention, Armor Digivolution, Load, Diva Rush, Funnel, Camouflage, Six Heaven Rush, Chou Henshin, Dispersion, Twinkle Trace, Summon Bolt, Resonance, Count Break, Exchange, Assemble, the Advent variants (Flag / Seal Flag / Ultra / Reverse / Final Contract Advent, Grand, Tenma, Ultra, Ultra Thunder Advent), Neo-Core Charge, Double and Octa Ultimate Trigger, Buddy, Ultimate Unsheathe, Current, Shamanism, Illusive Armor.
+- Chip uses in card text without a note: 541 -> 89 (kinds 80 -> 35). Left: Summon/Advent Condition, Advent Condition, Ultra Manifest, Top Gun, the Catalyze, Mirage and Unleash variants and other kinds on one or two cards (the Fandom summaries for Ultra Manifest, Top Gun and Catalyze were cut off, so they have no note yet).
+- The notes are rule summaries only; they do not change how any card plays. Not checked against the official manual one by one.
+- Tests: quick loop green on every batch; the full set runs in the pre-push hook. Test PF8-m5 now uses Fish Troop as the chip without a note.
+- GitHub Release: not created (HTTP 403, as for v0.237.0 and v0.237.1).
+
 ## v0.237.1
 - **PF8 S5, part 2.** No card change: complete 3,213, playable 15,548 / 15,550.
 - Brave leaving (BRAVE-LEAVE, manual p. 36): when your braved Spirit leaves the Field and the Brave stays as a Spirit (the Reserve pays its Lv1 cores), you are now asked "Keep it / Let it go"; letting it go sends it to where the Spirit went, with its cores back to the Reserve. The question comes right after the leave, or after the battle when the Brave keeps fighting. The CPU keeps the Brave as before. Limit: the choice comes after the leave, so an effect that resolves in between sees the Brave on the Field. Tests K37, K38.
