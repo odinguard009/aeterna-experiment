@@ -4,6 +4,15 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.238.0
+- **Rules audit rows, one trigger pool for both players, 21 Imagine Braves complete.** Complete 3,213 -> 3,234 (+21), playable 15,548 / 15,550.
+- Rules audit (manual cache): a Burst set over another Burst sends the old one to the Trash (a replaced Mirage goes to the Hand), tests B552-09/10; Soul Cores on a Grandwalker Nexus count for its level and cannot be moved or swapped onto it, tests GWS-01/02 (the level half is our reading, not a quoted rule). 4 audit rows stay open, each with a named blocker (event-queue pooling, constant effects vs "can't activate", draw game, Flag Nexus moved to the BS76 card wave).
+- Rules revision cpuRev 6: when both players' effects trigger at the same moment (start/end of a step, start of the Attack Step, Burst set, a Spirit destroyed), they now form one pool that the turn player orders, as in the manual section on simultaneous effects. Before, the turn player's effects always resolved first. Old match records replay with the old order. Test FPB-01. This changes CPU play in those moments.
+- Imagine Brave: 21 of 97 Imagine Braves complete (6 through the compiler, 15 written by hand with side-only effects), tests I8-I11. 76 stay partial (new actions, left-and-right family conditions, Double Drive, one-sided statics; listed in the roadmap).
+- Tests: ten checks in the Python Regression suites still expected the rules before v0.235.0 ("+1 core" from the Reserve, a disabled Magic button without a target) and are updated to the PF1 rules; Regression is green again (all parts, fuzz, cpu-bench). CI tests RA-26 and B60-03 follow the Imagine build.
+- CPU measurement (new by-hand workflow CPU ladder, smart vs legacy CPU, 400 matches per format, 0 errors): Standard 49.8%, Eternal 62.5%. The smart CPU (Normal/Hard) is not stronger than the legacy CPU (Easy) in Standard; Hard plays the same as Normal. Blunder audit of 24 matches: no missed or unblocked lethal.
+- Not checked: a real phone; the online button for the Imagine free side.
+
 ## v0.237.4
 - **Owner fixes before PF8 S5 continues, plus Imagine Brave slice 1 and the last chip notes.** No card marked complete: complete 3,213, playable 15,548 / 15,550.
 - Battle animations: the attack arrow and the summon / level / BP cues now start from the card's current position. Before, a cue measured the card when the board changed and played later, so when the field scrolled or slid (CPU card brought into view) the arrow could start from an empty slot (owner screenshot). The cue now follows the card every frame while shown. Test U92-9.
