@@ -61,3 +61,13 @@ test('B552-04 scenario burst-after-when-destroyed (real cards BS11-009 + Burst B
   }, spec);
   assert.deepEqual(r, [['fx-DRAW', 'burst-DESTROY_TOTAL'], false, null]);
 });
+test('B552-09 setting a Burst over a set Burst sends the old one to the Trash (Eternal manual, Setting a Burst)', async () => {
+  const r = await ev(`const a = bu('T552-BD'); const b = BS.mkInst('T552-BH'); P.hand.push(b); BS.setBurst(P, b, false);
+    return [P.burst === b, P.trash.includes(a), P.hand.includes(a)];`);
+  assert.deepEqual(r, [true, true, false]);
+});
+test('B552-10 negative: a replaced Mirage goes to the Hand, not the Trash', async () => {
+  const r = await ev(`const a = BS.mkInst('T552-BD'); a.mirage = true; P.mirage = a; const b = BS.mkInst('T552-BH'); P.hand.push(b); BS.setBurst(P, b, true);
+    return [P.mirage === b, P.trash.includes(a), P.hand.includes(a)];`);
+  assert.deepEqual(r, [true, false, true]);
+});

@@ -406,9 +406,9 @@
   },
   {
    "match": "A replaced Mirage returns to the Hand; a replaced Burst goes to the Trash",
-   "verdict": "open",
-   "source": "ETR:burst-area (Eternal manual p. 49) covers the area only",
-   "note": "PF8 S5 2026-11-15: Mirage half confirmed (Eternal manual VER.17.0, Mirage section: reveal the new Mirage, pay its Mirage Cost, return the previously set one to your Hand, set the new one; read through Firecrawl). Burst half still open: the same read found no text on a Burst set over another."
+   "verdict": "confirmed",
+   "source": "ETR:burst (Eternal manual VER.17.0 pp. 46-47, Setting a Burst) + Mirage section",
+   "note": "PF8 S5 2026-11-15: both halves read in the cached Eternal manual: a Burst set over a set Burst discards the old one to the Trash; a replaced Mirage returns to the Hand. setBurst (06-rules.js) matches; tests B552-09/B552-10."
   },
   {
    "match": "(Flash) without a step restriction is usable in the Main Step too; \"(Either Attack Step)\" is Flash Timing only",
