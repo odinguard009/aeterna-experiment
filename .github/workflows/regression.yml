@@ -17,6 +17,8 @@ on:
       fuzz:
         description: Fuzzed CPU-vs-CPU matches in the fuzz part (random legal choices, tools/fuzz.mjs); 0 skips it
         default: '20'
+permissions:
+  contents: read   # owner 2026-11-15 (PF8 l): read-only token; nothing here pushes
 jobs:
   part:
     runs-on: ubuntu-24.04
