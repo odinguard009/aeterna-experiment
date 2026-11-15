@@ -30,7 +30,7 @@ test('PF8-m2 other short template names are spelled out (Spirit Soul, Summon/Adv
 });
 test('PF8-m3 no card shows a known short template name as its marker (all cards)', async () => {
   const p = await page();
-  const bad = await p.evaluate(() => { const SHORT = /^(Mani|UMani|SSoul|Spdigiv|Digiv|ArmDigiv|Myu|SuAdcon|CHen|Resn|Exg|TopG|TPa|Mt|RC|Uadvent|UTadvent|CoA|Aua|Mdrain|FT|Advent2|Rb|Gs|Cs|Ww|Ha|Ua|Uha)$/i, out = []; let n = 0;
+  const bad = await p.evaluate(() => { const SHORT = /^(Mani|UMani|SSoul|Spdigiv|Digiv|ArmDigiv|Myu|SuAdcon|CHen|Resn|Exg|TopG|TPa|Mt|RC|Uadvent|UTadvent|CoA|Aua|Mdrain|FT|Advent2|Rb|Gs|Cs|Ww|Ha|Ua|Uha|Tk|N Im|Resn Blast|F Wind|Arm Int|(Yo|Ka|I|T|F|SA|IN|CF) Unleash|[GD] Assault|SF Advent|B Engage|F Change|C Count Break|T?W Catalyze)$/i, out = []; let n = 0;
     for (const c of Object.values(BS.CARDS)) { if (!c.desc || c.desc.indexOf('{{') < 0) continue; n++; const d = document.createElement('div'); d.innerHTML = BS.effectTextHTML(c, false);
       for (const e of d.querySelectorAll('.fx-tpl')) if (SHORT.test(e.textContent)) out.push(c.id + ':' + e.textContent); }
     return [n > 1000, out.slice(0, 10)]; });
@@ -46,4 +46,13 @@ test('PF8-i2 the coin has a white HEAD face and a black TAIL face, each with a s
     const a = getComputedStyle(c, '::before'), b = getComputedStyle(c, '::after'), o = [a.backgroundImage.includes('svg'), b.backgroundImage.includes('svg'), /rgb\(255, 255, 255\)/.test(a.backgroundImage), /rgb\(0, 0, 0\)/.test(b.backgroundImage)]; c.remove(); return o; });
   assert.equal(r[0], true); assert.equal(r[1], true);
   assert.deepEqual(r.slice(2), [true, true], 'HEAD face white, TAIL face black');
+});
+test('PF8-m4 a number right after a keyword is part of its link ("Rumble 2", "Grand Skill 4"); a word without a number is unchanged', async () => {
+  const p = await page();
+  const r = await p.evaluate(() => { const h = s => { const d = document.createElement('div'); d.innerHTML = BS.effectTextHTML({ desc: s }, false); return [...d.querySelectorAll('.fx-term,.fx-tpl')].map(e => e.textContent); };
+    const gs = Object.values(BS.CARDS).find(c => /\{\{gs\|\d+\}\}/.test(c.desc || '')), d = document.createElement('div'); d.innerHTML = BS.effectTextHTML(gs, false);
+    return [h('This Spirit gets Rumble 2 this turn.'), h('This Spirit gets Rumble this turn.'), [...d.querySelectorAll('.fx-tpl')].some(e => /^Grand Skill \d+$/.test(e.textContent))]; });
+  assert.deepEqual(r[0], ['Rumble 2']);
+  assert.deepEqual(r[1], ['Rumble']);
+  assert.equal(r[2], true);
 });
