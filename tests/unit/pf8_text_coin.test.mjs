@@ -36,6 +36,12 @@ test('PF8-m3 no card shows a known short template name as its marker (all cards)
     return [n > 1000, out.slice(0, 10)]; });
   assert.deepEqual(bad, [true, []]);   // n: the scan really saw the template cards
 });
+test('PF8-m5 template chips with a rule note are tappable (Grand Skill, Whirlwind, "Core Charge:" without its colon); a chip with no note stays plain', async () => {
+  const p = await page();
+  const r = await p.evaluate(() => { const d = document.createElement('div'), chip = t => { d.innerHTML = BS.effectTextHTML({ desc: t }, false); const e = d.querySelector('.fx-tpl'); return e && (e.dataset.v || ''); };
+    return [chip('{{tk|Grand Skill}} effect'), chip('{{tk|Whirlwind}} effect'), chip('{{tk|Core Charge:}} effect'), chip('{{tk|Ice Wall}} effect')]; });
+  assert.deepEqual(r, ['Grand Skill', 'Whirlwind', 'Core Charge', '']);
+});
 test('PF8-i1 coin text says HEAD or TAIL with no bracketed words', () => {
   const s = readFileSync(join(ROOT, 'packages/engine/src/15-match.js'), 'utf8'), m = s.match(/Pick a side:[^<'`]*/);
   assert.ok(m && /HEAD or TAIL/.test(m[0]) && !/[()]/.test(m[0]), m && m[0]);

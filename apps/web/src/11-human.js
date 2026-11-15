@@ -94,7 +94,8 @@ function fxTerms(h) {
   return h.split(/(<[^>]+>|⟦[^⟧]*⟧)/).map(p => {
     if (p.charAt(0) === '<') return p;
     if (p.charAt(0) === '⟦') { const s = p.slice(1, -1), i = s.indexOf(': '), nm = i < 0 ? s : s.slice(0, i), r0 = i < 0 ? '' : s.slice(i + 2), lead = (r0.match(/^\d+(?= · |$)/) || [''])[0], rest = r0.slice(lead.length).replace(/^ · /, '');   // PF8 m: a lone leading number joins the chip ("Grand Skill 4")
-      return `<span class="fx-tpl"${glossText(nm.replace(/&#039;/g, "'")) ? ` data-a="gloss" data-v="${nm}"` : ''}>${nm}${lead ? ' ' + lead : ''}</span>${rest ? `<span class="fx-ta">${rest}</span>` : ''}`; }
+      const key = nm.replace(/:$/, '');                   // PF8 m: "Core Charge:" / "Release:" chips look up the term without the colon
+      return `<span class="fx-tpl"${glossText(key.replace(/&#039;/g, "'")) ? ` data-a="gloss" data-v="${key}"` : ''}>${nm}${lead ? ' ' + lead : ''}</span>${rest ? `<span class="fx-ta">${rest}</span>` : ''}`; }
     const cores = [];                                      // 2026-11-09 owner: core icons in card text show as core pictures in both formats
     p = p.replace(FX_CORE_RE, (m, c) => { cores.push(c); return '\u0001' + (cores.length - 1) + '\u0001'; });
     return p.replace(FX_TERM_RE, (m, w, n) => `<span class="fx-term" data-a="gloss" data-v="${w}">${w}${n || ''}</span>`).replace(/\u0001(\d+)\u0001/g, (m, i) => fxCoreIcon(cores[+i]));

@@ -76,7 +76,18 @@ const KEYWORD_GLOSSARY = {
   'FLASH': 'An effect usable in your Main Step and in the Flash Timing during battle.',
   'MAGIC': 'Magic cards are cast from your Hand: pay the cost, use the effect, then the card goes to the Trash. [Main] Magic is cast in your Main Step. [Flash] Magic can also be cast in the Flash Timings of a battle, by either player.',
   'RUMBLE': 'During Attack: at the end of the battle, discard X cards from the opposing decktop, minus the cost of the blocking Spirit card that is now in the opposing Trash (the attacker must still be on the Field).',
-  'AMPLIFY': 'Amplify: for each matching Spirit you control, during this battle, this Spirit gains +N BP (printed as {{Amplify|family +N}}).'
+  'AMPLIFY': 'Amplify: for each matching Spirit you control, during this battle, this Spirit gains +N BP (printed as {{Amplify|family +N}}).',
+  /* PF8 m (2026-11-15): notes for the most used template chips that had none; own wording, rule source: the Fandom keyword pages of the same name */
+  'GRAND_SKILL': 'Grand Skill N: an ability of a Grandwalker Nexus. Send N cores from that Nexus to the Void to use the effect printed after it, at the timing it states.',
+  'CONTRACT_SKILL': 'Contract Skill N: an ability of a Contract Grandwalker Nexus. Send N cores from it to the Void to use the effect; these effects also give you counters. It is not a Grand Skill: effects that name Grand Skill do not apply to it.',
+  'ULTIMATE_TRIGGER': 'Ultimate Trigger: send the top card of the opposing Deck to the Trash. If its cost is lower than this Ultimate\'s cost it is a hit and the effect after it happens; otherwise it is a guard. Double / Triple / Quadruple Trigger send that many cards, one hit per lower-cost card.',
+  'SPIRIT_SOUL': 'Spirit Soul <symbol>: while you summon an Ultimate card, this Spirit has one extra symbol of the named kind.',
+  'CATALYZE': 'Catalyze <colour> (When Attacks): by sending the Soul Core on this Spirit to the Trash, activate your set Soul Burst of that colour at once.',
+  'WHIRLWIND': 'Whirlwind N: heavy exhaust N opposing Spirits / Ultimates (turned upside down; one Refresh only makes them Exhausted). Charge effects do not raise N.',
+  'DIGIVOLUTION': 'Digivolution <condition> (start of your Attack Step): return this Spirit to your Hand to summon, without paying the cost, a "Champion" family Spirit from your Hand that meets the condition.',
+  'SUPER_DIGIVOLUTION': 'Super Digivolution <condition> (When Attacks): return this Spirit to your Hand to summon, without paying the cost, an "Ultimate" family Spirit from your Hand that meets the condition.',
+  'GRANDPHOSIS': 'Grandphosis N: send N cores from this Grandwalker Nexus to the Void. During this turn it is also a Spirit with the printed BP (it can attack and block), and only Grandwalker Nexuses can destroy it.',
+  'FRIEND': 'Friend <costs> (When Attacks, or the timing printed): you may reveal the top card of your Deck. If it is a Spirit of a named cost and the named family, summon it exhausted without paying the cost; otherwise it goes to the Trash.'
 };
 /* v0.205.1: printed rule words and timing tags that card text shows without explaining them. Own wording (reminders, not rule text);
    effect text marks each word as tappable (11-human.js fxMark) and the Learn glossary lists them. Aliases resolve in glossText (11-human.js). */
