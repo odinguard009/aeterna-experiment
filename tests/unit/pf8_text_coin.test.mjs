@@ -30,7 +30,7 @@ test('PF8-m2 other short template names are spelled out (Spirit Soul, Summon/Adv
 });
 test('PF8-m3 no card shows a known short template name as its marker (all cards)', async () => {
   const p = await page();
-  const bad = await p.evaluate(() => { const SHORT = /^(Mani|UMani|SSoul|Spdigiv|Digiv|ArmDigiv|Myu|SuAdcon|CHen|Resn|Exg|TopG|TPa|Mt|RC|Uadvent|UTadvent|CoA|Aua|Mdrain|FT|Advent2|Rb|Gs|Cs|Ww|Ha|Ua|Uha|Tk|N Im|Resn Blast|F Wind|Arm Int|(Yo|Ka|I|T|F|SA|IN|CF) Unleash|[GD] Assault|SF Advent|B Engage|F Change|C Count Break|T?W Catalyze)$/i, out = []; let n = 0;
+  const bad = await p.evaluate(() => { const SHORT = /^(Mani|UMani|SSoul|Spdigiv|Digiv|ArmDigiv|Myu|SuAdcon|CHen|Resn|Exg|TopG|TPa|Mt|RC|Uadvent|UTadvent|CoA|Aua|Mdrain|FT|Advent2|Rb|Gs|Cs|Ww|Ha|Ua|Uha|Tk|N Im|Resn Blast|F Wind|Arm Int|(Yo|Ka|I|T|F|SA|IN|CF) Unleash|[GD] Assault|SF Advent|B Engag(e)|F Change|C Count Brea(k)|T?W Catalyz(e))$/i, out = []; let n = 0;
     for (const c of Object.values(BS.CARDS)) { if (!c.desc || c.desc.indexOf('{{') < 0) continue; n++; const d = document.createElement('div'); d.innerHTML = BS.effectTextHTML(c, false);
       for (const e of d.querySelectorAll('.fx-tpl')) if (SHORT.test(e.textContent)) out.push(c.id + ':' + e.textContent); }
     return [n > 1000, out.slice(0, 10)]; });

@@ -1,4 +1,4 @@
-// v0.45.0 BS71-X09 Agateram (blue Nuadha deck): SA Unleash 3 and the Lv2-3 block lock, both "unless the opponent discards a Magic card".
+// v0.45.0 BS71-X09 Agateram (blue Nuadha deck): Silver Arm Unleash 3 and the Lv2-3 block lock, both "unless the opponent discards a Magic card".
 // New vocabulary: ALLY_ATTACKS gate `subjBraved` (the attacker is a Brave Spirit), OPP_LIFE_TO_TRASH {perBraveNames}, OPP_NO_BLOCK (this Attack Step).
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
