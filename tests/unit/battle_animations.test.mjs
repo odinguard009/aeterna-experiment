@@ -111,3 +111,27 @@ test('U92-5 phone: a scrolled field row keeps its place at once after a render (
   assert.ok(r.max > 50, JSON.stringify(r)); assert.ok(Math.abs(r.now - r.max) <= 1, JSON.stringify(r));
   assert.deepEqual(errors, []);
 });
+
+// owner 2026-11-15 (PF8 n): when a Field card leaves, the cards beside it slide in their own group after the destroy fade (never together
+// with it) on the phone, whose rows re-centre (a slower slide); PC slots are fixed, so nothing slides there. Negative: Off draws no slide.
+for (const screen of ['pc', 'phone']) {
+  test(`U92-6 ${screen}: neighbours slide after the destroy fade, not with it`, async () => {
+    const { page, errors } = await open(screen);
+    await board(page);
+    await page.evaluate(() => { const G = BS.G; for (let i = 0; i < 2; i++) { const f = BS.mkInst(window.__id); f.cores = 1; G.p.player.spirits.push(f); } BS.SETTINGS.anim = 'full'; BS.fxCueReset(); BS.render(); return 1; });
+    await page.waitForFunction(() => !document.querySelector('#ae-fx [class*="ae-a-"]'), null, { timeout: 5000 }).catch(() => {});
+    const r = await page.evaluate(() => { BS.aeQueueReset(); const G = BS.G, gone = G.p.player.spirits[0]; G.p.player.spirits.splice(0, 1); BS.render();
+      const die = document.querySelector('#ae-fx .ae-a-die'), dieA = die && die.getAnimations()[0], dieEnd = dieA ? (dieA.effect.getTiming().delay || 0) + dieA.effect.getTiming().duration : null;
+      const sl = G.p.player.spirits.map(f => document.querySelector(`[data-a="field"][data-v$=":${f.uid}"]`)).flatMap(e => e ? e.getAnimations() : []).map(a => a.effect.getTiming()).filter(t => t.fill === 'backwards');
+      return { die: !!die, dieEnd, slides: sl.map(t => ({ delay: Math.round(t.delay), dur: Math.round(t.duration) })), gone: gone.uid }; });
+    assert.ok(r.die, 'destroy fade ' + JSON.stringify(r));
+    if (screen === 'pc') assert.equal(r.slides.length, 0, 'PC Field slots are fixed: the neighbours keep their place ' + JSON.stringify(r));
+    else assert.ok(r.slides.length >= 1, 'a neighbour slides ' + JSON.stringify(r));
+    for (const x of r.slides) assert.ok(x.delay >= (r.dieEnd || 0) - 30, 'slide waits for the destroy fade ' + JSON.stringify(r));
+    if (screen === 'phone') assert.ok(r.slides.every(x => x.dur >= 400), 'phone slide is the slower one ' + JSON.stringify(r));
+    const off = await page.evaluate(() => { BS.SETTINGS.anim = 'off'; BS.aeQueueReset(); const G = BS.G; G.p.player.spirits.splice(0, 1); BS.render();
+      return G.p.player.spirits.map(f => document.querySelector(`[data-a="field"][data-v$=":${f.uid}"]`)).flatMap(e => e ? e.getAnimations() : []).length; });
+    assert.equal(off, 0, 'Off: no slide');
+    assert.deepEqual(errors, []);
+  });
+}
