@@ -34,7 +34,7 @@ body.mk > .ae-pop{position:absolute;top:62px;right:24px;z-index:20}
 .mk #db-check{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:.82em}
 .mk #db-check li.bad{color:var(--no-text,#c0392b)}
 .mk #db-check li.ok{color:var(--yes-text)}
-.mk .db-lkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px;margin-bottom:8px}
+.mk .db-lkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(80px*var(--t)),1fr));gap:6px;margin-bottom:8px}
 .mk #db-card-list{--cols:6}
 
 /* deck row thumbs: a card without art shows its text face; shrink it so it stays inside the 32px thumb */
@@ -118,7 +118,8 @@ html:not(.layout-pc) .mk .bld.sheet[data-size="max"] .bdeck{height:100%;border-r
 html:not(.layout-pc) .mk .bld.sheet[data-size="min"] .bdeck{height:176px}
 html:not(.layout-pc) .mk .bld.sheet[data-size="min"] .dtabs,html:not(.layout-pc) .mk .bld.sheet[data-size="min"] .dpane,html:not(.layout-pc) .mk .bld.sheet[data-size="min"] .dact,html:not(.layout-pc) .mk .bld.sheet[data-size="min"] .dopt{display:none}
 html:not(.layout-pc) .mk .bld.sheet[data-size="min"] .scrim{opacity:0;pointer-events:none}
-html:not(.layout-pc) .mk .dact{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+html:not(.layout-pc) .mk .dact{flex-wrap:wrap}      /* PF9 item 4: the action row wraps instead of cutting "Test Hand" at the edge. Revert: flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity */
+html:not(.layout-pc) .mk .vchips{flex-wrap:wrap;overflow:visible}      /* PF9 item 4: the deck check chips wrap instead of cutting "Pick a Key Card". Revert: delete this line */
 html:not(.layout-pc) .mk .dact .btn,html:not(.layout-pc) .mk .dact .btn.yes,html:not(.layout-pc) .mk .dact .btn.pri{flex:none;white-space:nowrap;scroll-snap-align:start}
 html:not(.layout-pc) #db-types,html:not(.layout-pc) #lib-types{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 html:not(.layout-pc) #db-types .chip,html:not(.layout-pc) #lib-types .chip{flex:none}
@@ -828,14 +829,15 @@ html.layout-mobile #view-playmat .st-marks{right:auto;left:-5px;align-items:flex
 #view-playmat .field-row .fgap::before{content:'';height:92%;aspect-ratio:63/88;border:1px dashed var(--ae-line2,#ffffff40);border-radius:6px;opacity:.45}
 html.layout-pc #view-playmat .nx-tag{left:auto;right:12px}
 /* owner 2026-11-15 (PF8 g): the phone row is centred again while it fits (auto margins, styles.css .field-row); it scrolls from the left once it overflows */
+/* PF9 item 4: columns follow the text size (2 at 360 px or larger text, 3 at 410 px), the label starts at the left edge when it still overflows (safe center). Revert: repeat(3,minmax(0,1fr)) and justify-content:center. */
 /* Owner 2026-11-15 (phone buttons): the filter rows of Deck Builder and Library are an even 3-column grid on a phone instead of a
    side-swipe strip cut at the screen edge; every filter button has the same width and a long label ends in "…".
    Revert: delete this block. */
 @container fr (max-width:700px){
-.mk .btool .r2{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px!important;overflow:visible!important;padding:0!important;margin:0!important;-webkit-mask-image:none!important;mask-image:none!important}
+.mk .btool .r2{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(calc(108px*var(--t)),1fr));gap:6px!important;overflow:visible!important;padding:0!important;margin:0!important;-webkit-mask-image:none!important;mask-image:none!important}
 .mk .btool .r2::after,.mk .btool .r2 .grow{display:none}
 .mk #db-colbtn,.mk #lib-colbtn,.mk #db-groups,.mk #lib-groups,.mk #db-sortbtn,.mk #lib-sortbtn,.mk #db-clear-f,.mk #lib-clear-f{display:contents}
-.mk .btool .r2 .chip{width:100%;min-width:0;justify-content:center;overflow:hidden;white-space:nowrap}
+.mk .btool .r2 .chip{width:100%;min-width:0;justify-content:safe center;overflow:hidden;white-space:nowrap}
 .mk .btool .r2:last-child{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 /* Owner 2026-11-15 (phone): a long card name in the Deck Builder / Library grid hyphenates inside the card instead of running past its

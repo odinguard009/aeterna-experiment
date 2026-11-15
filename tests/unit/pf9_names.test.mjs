@@ -28,3 +28,21 @@ test('5a card page title at 300 px: no overflow, "The" shares its line, the join
     assert.ok(!r[2].shy, 'a name without a camel-case join gets none (negative)');
   } finally { await g.page.setViewportSize(vp); }
 });
+
+test('4a Deck Builder Look tab at 360 px, larger text: colour labels fit their buttons, no chip or action button is cut at the edge', async () => {
+  const vp = g.page.viewportSize();
+  await g.page.setViewportSize({ width: 360, height: 800 });
+  try {
+    const bad = await g.page.evaluate(async () => {
+      const html = document.documentElement, ts = html.dataset.ts; html.dataset.ts = 'larger';
+      BS.switchView('view-deckbuilder'); await new Promise(r => setTimeout(r, 200)); dbSheet('deck'); await new Promise(r => setTimeout(r, 200));
+      [...document.querySelectorAll('[data-a="db-tab"][data-v="look"]')].find(e => e.offsetParent).click(); await new Promise(r => setTimeout(r, 200));
+      const bad = [];
+      for (const b of document.querySelectorAll('#db-look .db-lkb')) { const r = b.getBoundingClientRect(), s = b.querySelector('span').getBoundingClientRect(); if (s.right > r.right + 1) bad.push('look ' + b.textContent); }
+      for (const b of document.querySelectorAll('.dact .btn, #db-status .vc')) if (b.offsetParent && b.getBoundingClientRect().right > innerWidth + 1) bad.push('edge ' + b.textContent.trim());
+      dbSheet(''); if (ts) html.dataset.ts = ts; else delete html.dataset.ts;
+      return bad;
+    });
+    assert.deepEqual(bad, []);
+  } finally { await g.page.setViewportSize(vp); }
+});
