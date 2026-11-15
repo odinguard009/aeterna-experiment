@@ -40,25 +40,32 @@ function animIdle() {                               // a promise that resolves w
   const left = AE_END - performance.now();
   return left > 20 && !SIM && animMode() !== 'off' && !navigator.webdriver ? new Promise(r => setTimeout(r, left)) : null;
 }
-function aeFx(cls, r, html, ms) {
-  const L = $('ae-fx'); if (!L || !r) return null;
+/* owner 2026-11-15: a cue is anchored to its card. `r` may be a function (see anc) that reads the card's rect when the cue really starts
+   (cues wait in the queue while rows re-centre or scroll) and again on every frame while it shows, so a moving card never leaves its cue behind. */
+const anc = (uid, fb) => () => rectOf(document.querySelector(`[data-a="field"][data-v$=":${uid}"]`)) || fb;
+const placeR = (d, r) => { d.style.left = r.x + 'px'; d.style.top = r.y + 'px'; d.style.width = r.w + 'px'; d.style.height = r.h + 'px'; };
+function aeFx(cls, r, html, ms, place) {
+  const L = $('ae-fx'), R = typeof r === 'function' ? r : null; if (!L || !r) return null;
   const d = document.createElement('div'); d.className = cls;
-  d.style.cssText = `left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px`;
+  place = place || (R ? x => { const q = R(); if (q) placeR(x, q); return !!q; } : null);
+  if (!R) placeR(d, r);
   if (html) d.innerHTML = html;
   const f = spdF(); ms = (ms || 700) * f;
   const delay = aeSlot(ms);
   const go = () => {
+    if (place && !place(d)) return;
     L.appendChild(d); setTimeout(() => d.remove(), ms);
+    if (place) { const t = () => { if (d.isConnected && place(d) !== false) requestAnimationFrame(t); }; requestAnimationFrame(t); }
     if (f !== 1 && d.getAnimations) d.getAnimations().forEach(a => { a.updatePlaybackRate(1 / f); });   // the CSS cues keep their look, only their pace follows the speed
   };
   if (delay > 4) setTimeout(go, delay); else go();
   return d;
 }
-function aeBeam(a, b, cpu, still) {               // a, b: rects; v0.124.0 U14d: a thick arrow from centre to centre (after the attacker has turned), scaled in from the attacker
-  if (!a || !b) return;
-  const x1 = a.x + a.w / 2, y1 = a.y + a.h / 2, dx = b.x + b.w / 2 - x1, dy = b.y + b.h / 2 - y1, len = Math.hypot(dx, dy);
-  const d = aeFx(`ae-a-beam${cpu ? ' cpu' : ''}${still ? ' still' : ' arrow'}`, { x: x1, y: y1 - 11, w: len, h: 22 }, '', 850);
-  if (d) d.style.setProperty('--r', `rotate(${Math.atan2(dy, dx)}rad)`);
+function aeBeam(a, b, cpu, still) {               // a, b: rect getters (anc); v0.124.0 U14d: a thick arrow from centre to centre (after the attacker has turned), scaled in from the attacker
+  const place = d => { const A = a(), B = b(); if (!A || !B) return false;
+    const x1 = A.x + A.w / 2, y1 = A.y + A.h / 2, dx = B.x + B.w / 2 - x1, dy = B.y + B.h / 2 - y1;
+    placeR(d, { x: x1, y: y1 - 11, w: Math.hypot(dx, dy), h: 22 }); d.style.setProperty('--r', `rotate(${Math.atan2(dy, dx)}rad)`); return true; };
+  aeFx(`ae-a-beam${cpu ? ' cpu' : ''}${still ? ' still' : ' arrow'}`, a, '', 850, place);
 }
 /* v0.126.0 U14d3: engine records 'core' and 'burst' (06-rules.js, 08-battle.js) arrive just before the board is redrawn, so the old DOM still
    holds both ends: a gem flies from one rect to the other (Full only; Reduced and Off draw nothing), and a flipped Burst turns face up where it was set. */
@@ -183,12 +190,13 @@ function animCues() {
     if (a) {
       const t = now.blk && cards.get(now.blk), def = a.k === 'player' ? 'opponent' : 'player';
       if (cpuSide(a.k)) focusNew(now.att);      // owner 2026-11-13 (PF7.3): the attacker comes into view too
-      aeGroup('att' + now.att); aeBeam(a.r, t ? t.r : rectOf(visEl(`[data-a="zone"][data-v="${def}:life"]`)), a.k === 'opponent', !full);
+      aeGroup('att' + now.att); const lr = rectOf(visEl(`[data-a="zone"][data-v="${def}:life"]`));
+      aeBeam(anc(now.att, a.r), t ? anc(now.blk, t.r) : () => rectOf(visEl(`[data-a="zone"][data-v="${def}:life"]`)) || lr, a.k === 'opponent', !full);
     }
   }
   const gone = [...prev.cards.keys()].some(u => !cards.has(u));
   if (full && !gone) aeSlides(prev, now);         // a card arrives: the others make room first, then it appears
-  for (const [uid, c] of cards) if (!prev.cards.has(uid)) { aeGroup('c' + uid); aeFx('ae-a-sum' + (c.k === 'opponent' ? ' cpu' : ''), c.r, '', 500); if (cpuSide(c.k)) focusNew(uid); if (full) keyCut(uid, c.k); }
+  for (const [uid, c] of cards) if (!prev.cards.has(uid)) { aeGroup('c' + uid); aeFx('ae-a-sum' + (c.k === 'opponent' ? ' cpu' : ''), anc(uid, c.r), '', 500); if (cpuSide(c.k)) focusNew(uid); if (full) keyCut(uid, c.k); }
   for (const [uid, o] of prev.cards) if (!cards.has(uid)) {
     aeGroup('d' + uid); aeFx('ae-a-die', o.r, '', 550);
     if (!full || !o.r) continue;                    // v0.124.0 U14d: flash, shards and dust where the card stood
@@ -212,8 +220,8 @@ function animCues() {
   for (const [uid, c] of cards) {
     const o = prev.cards.get(uid); if (!o) continue; aeGroup('c' + uid);
     if (full && c.ex !== o.ex) { const e = document.querySelector(`[data-a="field"][data-v$=":${uid}"]`); if (e && e.animate) e.animate([{ transform: `rotate(${o.ex}deg)` }, { transform: `rotate(${c.ex}deg)` }], { duration: 280 * spdF(), delay: aeSlot(280 * spdF()), fill: 'backwards', easing: 'ease-out' }); }   // one Refresh = one level (180 -> 90 -> 0)
-    if (c.lv != null && o.lv != null && c.lv > o.lv) aeFx('ae-a-lv', c.r, '', 600);
-    if (c.bp != null && o.bp != null && c.bp !== o.bp) aeFx('ae-a-bp' + (c.bp < o.bp ? ' down' : ''), c.r, `${c.bp > o.bp ? '+' : '−'}${Math.abs(c.bp - o.bp)}`, 650);
+    if (c.lv != null && o.lv != null && c.lv > o.lv) aeFx('ae-a-lv', anc(uid, c.r), '', 600);
+    if (c.bp != null && o.bp != null && c.bp !== o.bp) aeFx('ae-a-bp' + (c.bp < o.bp ? ' down' : ''), anc(uid, c.r), `${c.bp > o.bp ? '+' : '−'}${Math.abs(c.bp - o.bp)}`, 650);
   }
   if (full) animAlive(prev, now);                  // 2026-11-08 (b): summon drop-in, level-up pulse, attack dash, Life shake (13y-alive.js)
   if (full) for (const uid of now.hand) if (!prev.hand.has(uid)) { const e = document.querySelector(`.hand-area [data-a="hand"][data-v="${uid}"]`); if (e) e.classList.add('ae-a-draw'); }

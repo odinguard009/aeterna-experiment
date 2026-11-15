@@ -135,3 +135,18 @@ for (const screen of ['pc', 'phone']) {
     assert.deepEqual(errors, []);
   });
 }
+
+// owner 2026-11-15 (phone screenshot: the arrow started from an empty spot): a cue is anchored to its card, so it starts where the card is when it plays
+// and follows the card while it shows. Without the anchor the beam keeps the rect of the board update.
+test('U92-9 the attack beam follows its attacker when the card moves after the cue was queued', async () => {
+  const { page, errors } = await open('phone');
+  await board(page);
+  await page.evaluate(() => { BS.SETTINGS.anim = 'full'; BS.fxCueReset(); BS.render(); BS.aeQueueReset(); const G = BS.G; G.attacker = G.p.opponent.spirits[0]; BS.render(); return 1; });
+  const r = await page.evaluate(() => new Promise(res => {
+    const b = document.querySelector('#ae-fx .ae-a-beam'), x0 = parseFloat(b.style.left);
+    const e = document.querySelector(`[data-a="field"][data-v$=":${BS.G.attacker.uid}"]`); e.style.marginLeft = '60px';
+    requestAnimationFrame(() => requestAnimationFrame(() => { const er = e.getBoundingClientRect(); res({ moved: parseFloat(b.style.left) - x0, centre: Math.abs(parseFloat(b.style.left) - (er.left + er.width / 2)) }); }));
+  }));
+  assert.ok(r.moved > 20 && r.centre < 2, JSON.stringify(r));
+  assert.deepEqual(errors, []);
+});
