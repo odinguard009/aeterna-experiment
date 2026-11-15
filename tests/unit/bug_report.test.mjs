@@ -38,7 +38,7 @@ test('BR3 phone: the form fits and the page does not scroll sideways', async () 
   await ctx.close();
   await open({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await page.evaluate(() => BS.switchView('view-library'));       // 2026-11-08 (b): the phone Home has no floating bug button (its footer link opens the form)
-  await page.click('#mk-bugfab');
+  await page.click('.phonebar .pb-bug');      // PF9 item 6: on a phone the bug button sits in the top bar (the floating one covered content)
   const r = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, vw: innerWidth, fit: document.querySelector('#bug-form').getBoundingClientRect().width <= innerWidth }));
   assert.equal(r.sw, r.vw); assert.equal(r.fit, true);
 });

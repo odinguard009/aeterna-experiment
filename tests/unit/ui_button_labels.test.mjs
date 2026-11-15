@@ -103,7 +103,7 @@ test('U15 level tags, timing tags and keywords are marked', async () => {
   const h = await ev(() => BS.effectTextHTML({ name: 'N', type: 'Spirit', symbol: 'red', cost: 3, desc: "(Can't Stack) [LV1][LV2] (When Summoned) Burst: x" }, false));
   assert.match(h, /<span class="fx-lv">LV1<\/span><span class="fx-lv">LV2<\/span>/);
   assert.match(h, /<span class="fx-tm">\(<span class="fx-term" data-a="gloss" data-v="When Summoned">When Summoned<\/span>\)<\/span>/);
-  assert.match(h, /<span class="fx-kw">\(Can&#039;t Stack\)<\/span>/);
+  assert.match(h, /<span class="fx-kw"[^>]*>\(Can&#039;t Stack\)<\/span>/);      // PF9 item 9: keywords link to their glossary note (data-a="gloss")
 });
 test('U16 the header line shows name, type, colour and cost apart from the text', async () => {
   const h = await ev(() => BS.effectTextHTML({ name: 'Test Dragon', type: 'Spirit', symbol: 'red', cost: 5, desc: 'Draw.' }, true));
@@ -120,7 +120,7 @@ test('U19 every real card formats into at least one line and the text survives u
   // v0.209: wiki marker lines and repeated level tags are dropped on purpose, so compare the words without them
   const bad = await ev(() => { const n = x => x.replace(/&rarr;/g, '→').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/<\/?span\b[^>]*>/g, '').replace(/\[Lv(?=\d)/g, '[LV').replace(/\[LV[\d-]+\]/g, ' ').replace(/(?:^|\s)(?:[a-z]?utb|uhand|heb|(?:GP)?GWrule|[CF]Arule)(?=\s|$)/g, ' ').replace(/[█◆■]/g, ' ').replace(/\s+/g, ' ').trim();
     return Object.keys(BS.CARDS).filter(id => { const d = (BS.CARDS[id].desc || '').replace(/\s+/g, ' ').trim();
-      return d && !/\{\{/.test(d) && n(BS.effectLines(d).join(' ')) !== n(d); }); });
+      return d && !/\{\{/.test(d) && n(BS.effectLines(d).join(' ')) !== n(descText(d)); }); });      // PF9 item 9: descText cleans the wiki text on purpose (English version only, CSOPT spelled out, Phrase typo, broken ]LV2] tag); the line split must keep every word of that
   assert.deepEqual(bad, []);
 });
 test('U20 the card detail uses the card-style formatter', async () => {

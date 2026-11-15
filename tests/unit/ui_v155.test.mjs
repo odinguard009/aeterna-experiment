@@ -46,16 +46,16 @@ test('V155-5 Look tab: every core and Soul Core swatch has its own colour', asyn
   const r = await page.evaluate(() => { BS.switchView('view-deckbuilder'); dbTab('look'); const bg = k => new Set([...document.querySelectorAll(`.db-lkb[data-v^="${k}:"] i`)].map(i => getComputedStyle(i).backgroundImage + getComputedStyle(i, '::after').backgroundImage + getComputedStyle(i, '::before').backgroundImage)).size; return [bg('core'), bg('soul')]; });
   assert.ok(r[0] >= 8 && r[1] >= 8, JSON.stringify(r));
 });
-test('V155-6 phone deck sheet: maximize / minimize button; the action row is one scrollable line', async () => {
+test('V155-6 phone deck sheet: maximize / minimize button; every action button is whole on screen (PF9 item 4: the row wraps, it used to scroll and cut "Test")', async () => {
   await open(390, 780);
   const r = await page.evaluate(async () => {
     BS.switchView('view-deckbuilder'); dbSheet('deck'); await new Promise(x => setTimeout(x, 500));
     const h = () => Math.round(document.querySelector('#db-deck').getBoundingClientRect().height), a = h(), d = document.querySelector('#db-deck .dact');
-    const scroll = d.scrollWidth > d.clientWidth, one = new Set([...d.querySelectorAll('.btn')].map(b => Math.round(b.getBoundingClientRect().top))).size;
+    const scroll = d.scrollWidth > d.clientWidth + 1, one = [...d.querySelectorAll('.btn')].every(b => { const q = b.getBoundingClientRect(); return q.left >= 0 && q.right <= innerWidth; }) ? 1 : 0;
     dbSheet('size'); await new Promise(x => setTimeout(x, 500)); const mx = h(); dbSheet('size'); await new Promise(x => setTimeout(x, 500)); const mn = h();
     return { a, mx, mn, one, scroll };
   });
-  assert.ok(r.mx > r.a && r.mn < r.a && r.one === 1 && r.scroll, JSON.stringify(r));
+  assert.ok(r.mx > r.a && r.mn < r.a && r.one === 1 && !r.scroll, JSON.stringify(r));
 });
 test('V155-7 Home: the logo backdrop on the theme colour, an own picture replaces it; Library can hide its filters; the game log can be copied', async () => {
   await open(1366, 768);
