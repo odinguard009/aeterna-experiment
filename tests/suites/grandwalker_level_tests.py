@@ -30,7 +30,7 @@ with sync_playwright() as p:
     ev(pg, "P.count=2;P.made+=2;window.tg=put('player','soulState','BS74-041');")
     chk('Contract Skill becomes available at Count 2 with 3 cores', ev(pg, "BS.activatable(P,mi,'FLASH').some(x=>x.e.cost&&x.e.cost.nexusToVoid===3)"))
     run(pg, "const a=BS.activatable(P,mi,'FLASH').find(x=>x.e.cost); await BS.activateFx(P,mi,a.idx);", 800)
-    chk('Contract Skill paid 3 cores to the Void (+1 from Neo-Core Charge on the summon) and the Lv stays (Count based)', ev(pg, "mi.cores===1&&P.void>=3&&BS.lvIndex(mi)===1&&inv()==='ok'"), ev(pg, "[mi.cores,P.void,BS.lvIndex(mi),inv()]"))
+    chk('Contract Skill paid 3 cores to the Void (+1 from Neo-Core Charge on the summon, taken back from the Void since PF1) and the Lv stays (Count based)', ev(pg, "mi.cores===1&&P.void===2&&BS.lvIndex(mi)===1&&inv()==='ok'"), ev(pg, "[mi.cores,P.void,BS.lvIndex(mi),inv()]"))
     pg, errs = fresh("window.mi=mk('player','BS74-CX03',0);window.ad=put('player','hand','BS74-038');")
     chk('Contract Field (Lv1-2) works at Count 0 (Lv1)', ev(pg, "BS.activatable(P,mi,'MAIN').some(x=>x.e.timing.includes('FLASH'))||BS.activatable(P,mi,'FLASH').length>=1"))
     # other Contractor nexuses

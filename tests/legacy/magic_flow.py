@@ -39,7 +39,7 @@ with sync_playwright() as p:
         fresh()
         pg.evaluate("mk('opponent','TRAIN-10',5); BS.G.p.player.hand=[BS.mkInst('TST-MG1')]; BS.G.p.player.reserve.n=5; BS.render()")
         pg.locator("#view-playmat .hand-area .tcg-card").first.click(); pg.wait_for_timeout(200)
-        chk(T+'no valid target disabled',btn('No valid target').count()==1 and btn('No valid target').is_disabled(),pg.inner_text('#modal-actions'))
+        chk(T+'no valid target: Cast still offered (PF1: a Magic that would do nothing may be used)',btn('Cast').count()==1 and not btn('Cast').first.is_disabled(),pg.inner_text('#modal-actions'))
         btn('Cancel').click()
         # 3 draw + cost reduction (red spirit on field gives 1 red symbol -> MG4 cost 1)
         fresh()

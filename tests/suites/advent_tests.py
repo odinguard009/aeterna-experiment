@@ -84,7 +84,7 @@ with sync_playwright() as p:
     chk('Manifest: no Contractor Mitra on the field -> not possible', ev(pg, "BS.manifestTargets(BS.G.p.player,bv).length===0"))
     pg, errs = fresh("window.hz=put('player','hand','BS75-X08');BS.G.p.player.count=6;BS.G.p.player.made+=6;BS.G.p.soulState=BS.G.p.player.soulState;const q=BS.mkInst('BS74-040');q.inSoulState=true;BS.G.p.player.soulState.push(q);BS.G.p.player.deckSize++;tovoid('player',2);")
     ev(pg, "window.pr=BS.doManifest(BS.G.p.player,hz,mi);0"); settle(pg)
-    chk('Hazaar Manifest summons and its When Summoned (Void cores) resolves', ev(pg, "BS.G.p.player.spirits.includes(hz)&&BS.G.p.player.void===1&&inv()==='ok'"), ev(pg, "[BS.G.p.player.void,inv()]"))
+    chk('Hazaar Manifest summons and its When Summoned (Void cores) resolves (Mitra\'s +1 takes the last Void core, PF1)', ev(pg, "BS.G.p.player.spirits.includes(hz)&&BS.G.p.player.void===0&&inv()==='ok'"), ev(pg, "[BS.G.p.player.void,inv()]"))
 
     # human UI
     pg, errs, _ = new_page(b)

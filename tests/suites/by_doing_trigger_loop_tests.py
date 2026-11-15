@@ -66,7 +66,7 @@ with sync_playwright() as p:
     pg = paanch(nexus=False)
     chk('5 Paanch without a Mitra: the card stays in Soul State (X is not done when Y is impossible)', ev(pg, "BS.G.p.player.soulState.includes(SC.ad)&&BS.G.p.player.hand.length===0"))
     pg = paanch(reserve=0)
-    chk('6 Paanch with no Reserve core for Mitra: the card stays in Soul State', ev(pg, "BS.G.p.player.soulState.includes(SC.ad)&&SC.mitra.cores===0"))
+    chk('6 Paanch with an empty Reserve: Mitra is charged from the Void (PF1), so the card still returns to the Hand', ev(pg, "BS.G.p.player.hand.includes(SC.ad)&&SC.mitra.cores===1"), ev(pg, "[BS.G.p.player.hand.length,SC.mitra.cores]"))
     def pach(soul=True):
         pg = page(b); scen(pg, {"players": {"player": {"reserve": 8, "soulState": [{"id": "BS74-043", "as": "ad"}] if soul else [], "nexus": [{"id": "BS74-CX03", "cores": 0, "as": "mitra"}], "spirits": [{"id": "BS75-030", "cores": 1, "as": "pach"}]}, "opponent": {}}})
         run(pg, "await BS.fireFx(BS.G.p.player,'SUMMONED',SC.pach);", 1800); return pg

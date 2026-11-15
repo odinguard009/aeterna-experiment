@@ -73,7 +73,7 @@ with sync_playwright() as p:
     pg, errs = magma(2, ['BS75-001', 'BS74-CX01', 'BS75-012', 'BS75-002', 'BS75-004', 'BS75-011'])
     r0 = ev(pg, "[P.reserve.n,P.deck.length,P.hand.length]")
     run(pg, "await BS.fireFx(P,'SUMMONED',mt);", 1600)
-    chk('22 Magmatodon reveals 5 and deploys Ometeotl, paying its cost (1 after reduction, +1 core from its deploy trigger)', ev(pg, "P.nexus.some(n=>n.id==='BS74-CX01')") and ev(pg, "P.reserve.n") == r0[0] - 2, [r0, ev(pg, "[P.reserve.n,P.nexus.map(n=>n.id)]")])
+    chk('22 Magmatodon reveals 5 and deploys Ometeotl, paying its cost (1 after reduction; its deploy trigger\'s +1 core comes from the Void, PF1)', ev(pg, "P.nexus.some(n=>n.id==='BS74-CX01')") and ev(pg, "P.reserve.n") == r0[0] - 1, [r0, ev(pg, "[P.reserve.n,P.nexus.map(n=>n.id)]")])
     chk('23 ... at LV2 it adds a revealed Lava Fish (Cladoselache) to the Hand', ev(pg, "P.hand.some(h=>h.id==='BS75-012')"), ev(pg, "P.hand.map(h=>h.id)"))
     chk('24 ... the other 3 revealed cards go to the bottom, then Ometeotl mills the top 3 (6th card + 2) into the Trash', ev(pg, "P.deck.length===1&&P.deck[0].id==='BS75-004'&&P.trash.length===3"), ev(pg, "P.deck.map(d=>d.id)"))
     chk('25 ... Soul Core sent to Ometeotl (counters +2) and an opposing 10000 BP Spirit destroyed', ev(pg, "P.nexus.find(n=>n.id==='BS74-CX01').soul&&P.count===2&&!O.spirits.includes(vic)&&inv()==='ok'"), ev(pg, "[P.count,O.spirits.length,inv()]"))

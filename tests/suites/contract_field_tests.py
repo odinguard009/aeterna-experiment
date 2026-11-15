@@ -23,7 +23,7 @@ with sync_playwright() as p:
     ev(pg, "window.rs=P.reserve.n")
     run(pg, "await BS.doContractAdvent(P,tnS,pa,'main');")
     chk('Contract Advent from Soul State: Teen stands on Paanch, left Soul State, flag cleared', ev(pg, "P.spirits.includes(tnS)&&tnS.under.includes(pa)&&!P.soulState.includes(tnS)&&!tnS.inSoulState"), ev(pg, "[P.spirits.map(x=>x.id),P.soulState.map(x=>x.id)]"))
-    chk('Contract Advent from Soul State: 2 cores from the Reserve were added (+1 more went to Mitra via its ally-summoned effect)', ev(pg, "tnS.cores===4&&P.reserve.n===rs-3&&inv()==='ok'"), ev(pg, "[tnS.cores,P.reserve.n,rs,inv()]"))
+    chk('Contract Advent from Soul State: 2 cores from the Reserve were added (Mitra\'s ally-summoned +1 comes from the Void, PF1)', ev(pg, "tnS.cores===4&&P.reserve.n===rs-2&&inv()==='ok'"), ev(pg, "[tnS.cores,P.reserve.n,rs,inv()]"))
     chk('the Soul Core went to the Trash', ev(pg, "P.trashCores.soul===true"))
     chk('Contract Field is Once per Turn: a second use is refused', ev(pg, "BS.activatable(P,mi,'FLASH').every(x=>x.idx!==2)&&BS.activatable(P,mi,'MAIN').every(x=>x.idx!==2)"))
     chk('CF1: no page errors', not errs, errs)
