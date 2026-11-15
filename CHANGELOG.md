@@ -4,13 +4,21 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.237.3
+- **Owner UI revision (before PF8 S5 continues).** No card change: complete 3,213, playable 15,548 / 15,550.
+- Loading screen: the opening animation now plays for 3 seconds and fills its bar before the lobby shows. The same screen is ready for any wait (`showLoading(label)` / `hideLoading()`), first used while connecting to the online server; it hides itself after 20 s if a wait is lost. Tests, sims and reduced / off animation skip it.
+- Light colours: text in your colour (titles, tabs, labels, the turn banner, counters) is now computed per colour so it reads at 4.5:1 or better; Yellow and White in light mode were nearly invisible before. The deck-count ring numbers darken in light mode.
+- Phone buttons: the Deck Builder / Library filter rows are an even 3-column grid instead of a strip cut at the screen edge; long card names in the grid get a smaller size; deck list rows give the name more room; lobby tile names wrap; the battle header keeps Concede on screen on narrow phones; Soul State / Burst-Mir titles wrap inside their box; stat pills shrink below 340 px.
+- Checked with a scan of every page (and a real match with its modals) at 300, 320 and 360 px, the larger text sizes, and screenshots of phone and PC. Not checked on a real phone.
+- Tests: quick loop green on every commit; new test `ui_loading` (positive and negative case). CI ran green on the first two UI commits.
+
 ## v0.237.2
 - **PF8 S5, part 3: glossary notes.** No card change: complete 3,213, playable 15,548 / 15,550.
 - 45 keyword chips in card text now open a rule note when tapped (written in our own words from the Fandom keyword pages): My Unit, Ultra Heavy Armor, Ice Wall, Bunshin, Brave Engage, Astromulet, Form Change, VPS Armor, PS Armor, Barrage, Windstorm, Mealtiply, Poison Blade, Armed Intervention, Armor Digivolution, Load, Diva Rush, Funnel, Camouflage, Six Heaven Rush, Chou Henshin, Dispersion, Twinkle Trace, Summon Bolt, Resonance, Count Break, Exchange, Assemble, the Advent variants (Flag / Seal Flag / Ultra / Reverse / Final Contract Advent, Grand, Tenma, Ultra, Ultra Thunder Advent), Neo-Core Charge, Double and Octa Ultimate Trigger, Buddy, Ultimate Unsheathe, Current, Shamanism, Illusive Armor.
 - Chip uses in card text without a note: 541 -> 89 (kinds 80 -> 35). Left: Summon/Advent Condition, Advent Condition, Ultra Manifest, Top Gun, the Catalyze, Mirage and Unleash variants and other kinds on one or two cards (the Fandom summaries for Ultra Manifest, Top Gun and Catalyze were cut off, so they have no note yet).
 - The notes are rule summaries only; they do not change how any card plays. Not checked against the official manual one by one.
 - Tests: quick loop green on every batch; the full quick set on v0.237.2: 3,411 passed, 0 failed. Test PF8-m5 now uses Fish Troop as the chip without a note.
-- GitHub Release: not created (HTTP 403, as for v0.237.0 and v0.237.1).
+- GitHub Release: created on 2026-11-15 by the Release workflow, once CI could run on the public repository (this session still cannot create releases itself).
 
 ## v0.237.1
 - **PF8 S5, part 2.** No card change: complete 3,213, playable 15,548 / 15,550.
@@ -19,7 +27,7 @@ Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.m
 - RA-PENDING-REF (a card waiting while its When Destroyed resolves): no change. 4 cards would count themselves in "for each X Spirit you control" (HeartKnight-Tin, The PreciousBeast Carbulc, Chained-Boar, The MysticPurple Baphomendes); the manual says a pending card "can still be referenced", not that you still control it, so they keep not counting themselves. Its static effects stay off while pending (recorded as blocked: no shared reader in the engine).
 - Imagine Brave: manual FAQ A4-A6 read and noted; not built (engine design).
 - Tests: the full quick set on the BRAVE-LEAVE commits: 3,411 passed, 0 failed. Golden match records (M6, decision, intent, replay, tutorial) unchanged.
-- GitHub Release: not created (HTTP 403; CI blocked while the repository is private and billing refuses jobs).
+- GitHub Release: created on 2026-11-15 by the Release workflow, once CI could run on the public repository (this session still cannot create releases itself).
 
 ## v0.237.0
 - **PF8 S5, part 1.** No card change: complete 3,213, playable 15,548 / 15,550.
@@ -30,13 +38,13 @@ Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.m
 - Measured: `cpu_bench --check` 240/240 finished, 0 errors, 0 timeouts, avg 6.6 turns, first seat 45.4%, "same or better than the baseline (0.103.0)". Smart vs legacy, 100 Standard matches before the guard change: 53 / 47, which is not distinguishable from 50/50 at that size, so Easy now plays about as strong as Normal until lookahead exists. No per-level win rates with the new guard were measured.
 - Tests: the full quick set on v0.237.0 before the release commit: 3,398 passed, 0 failed (`npm run -s loop -- --full`).
 - Rules audit notes: the Mirage half of the replaced Mirage/Burst row is confirmed from the Eternal manual (the old Mirage returns to the Hand); the Burst half and the draw-game row (Standard CR 1-3-3, no card can cause it) stay open.
-- GitHub Release: not created (this session gets HTTP 403 on releases; CI cannot run while the repository is private and billing blocks jobs). `index.html` on `main` is the build.
+- GitHub Release: created on 2026-11-15 by the Release workflow, once CI could run on the public repository (this session still cannot create releases itself).
 
 ## v0.236.1
 - **PF8 follow-up patch.** No card change: complete 3,213, playable 15,548 / 15,550.
 - Keyword chips: ten more template chips open a glossary note (Grand Skill, Contract Skill, Ultimate Trigger, Spirit Soul, Catalyze, Whirlwind, Digivolution, Super Digivolution, Grandphosis, Friend; own wording, rule source: the Fandom keyword pages); a chip that ends in a colon ("Core Charge:") links to its note. Chip uses without a note over all loaded cards: 1,138 -> 541 (80 kinds left, e.g. Neo-Core Charge, Ultra Heavy Armor, VPS Armor, Ice Wall). The notes are chip-only, so plain words such as "Friend" in card text do not become links.
 - Tests: the coin-toss tests pin `crypto.getRandomValues` as well as `Math.random` (the v0.236.0 seed change made SR11-01 and the button-label toss non-deterministic); S2-04 reads the coin faces from `::before` / `::after`; new PF8-m5 (chip notes, colon, a chip with no note stays plain) and U92-6 (phone: neighbours slide after the destroy fade, at the slower phone duration; PC slots stay put; Off draws no slide). The full quick set on v0.236.0 had 3 failures, all three fixed here; after the release the full quick set ran on v0.236.1: 3,396 passed, 0 failed.
-- GitHub Release: not created (this session gets HTTP 403 on releases; CI cannot run while the repository is private). `index.html` on `main` is the build.
+- GitHub Release: created on 2026-11-15 by the Release workflow, once CI could run on the public repository (this session still cannot create releases itself).
 
 ## v0.236.0
 - **PF8 owner requests (S1-S4):** Lane K stays paused. No card change: complete 3,213, playable 15,548 / 15,550.
@@ -49,7 +57,7 @@ Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.m
 - Keywords are never shortened: "Mani" reads "Manifest" (156 cards) and about 40 other wiki short names are spelled out from their Fandom Template pages; a number after a keyword ("Rumble 2", "Grand Skill 4") is part of its link.
 - Repo: issue digest workflow (every 3 days, one comment on issue #1), read-only tokens for the workflows that do not push, `SECURITY.md` with the admin-only settings the owner sets on GitHub (not set or verified from here).
 - Tests: new PF8 tests (block prompt, result buttons, field slots, Key Card, name breaks, keyword names, coin); the full quick set ran on the S1-S2 tree: 2 failures (OB-06 expected the old prompt text, fixed; B01 because the source changed during the run); the loop is green on the final tree. CI does not run while the repository is private (billing block), so CI did not check this release.
-- GitHub Release: not created yet. This session may not create releases (HTTP 403) and the Release workflow runs only after a green CI, which cannot run while the repository is private; it will be created by that workflow once CI runs again.
+- GitHub Release: created on 2026-11-15 by the Release workflow, once CI could run on the public repository (this session still cannot create releases itself).
 - Open (PF8): about 90 keyword chips have no glossary note yet (not tappable); S5 (open PF rows, CPU skill) not started.
 
 ## v0.235.7
