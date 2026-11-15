@@ -131,3 +131,19 @@ test('I12 BS45-079 (either side, When Attacks): destroys an opposing Spirit with
     return out;`);
   assert.deepEqual(r, [['R', true, false, true], ['L', true, false, true]]);
 });
+test('I13 BS39-055: summoned in Spirit form it returns an opposing Nexus to the deckbottom; either host attacking returns a non-braved opposing Spirit, never a braved one', async () => {
+  const r = await ev(`G.cpuRev = 5; const nx = Object.values(BS.CARDS).find(k => k.type === 'Nexus' && !(k.effects || []).length).id, br = Object.values(BS.CARDS).find(k => k.type === 'Brave' && !(k.families || []).includes('Imagine') && k.brave && k.brave.costGe == null && k.brave.costLe == null).id;
+    const b0 = sp('BS39-055', P, 1); const n = BS.mkInst(nx); O.nexus.push(n); O.deck = [BS.mkInst('K-IS1')];
+    await BS.fireFxMulti([{ owner: P, trigger: 'SUMMONED', src: b0, ctx: {} }]); const out = [O.nexus.includes(n), O.deck[O.deck.length - 1] === n];
+    P.spirits = []; const a = sp('K-IS1'), c = sp('K-IS2'), b = sp('BS39-055', P, 0); BS.combineBrave(P, b, a, 'R'); BS.combineBrave(P, b, c);
+    for (const x of [a, c]) { O.spirits = []; O.hand = []; const host = sp('K-IS1', O), ob = sp(br, O, 0); BS.combineBrave(O, ob, host); const plain = sp('K-IS2', O);
+      await BS.fireFxMulti([{ owner: P, trigger: 'ATTACKS', src: x, ctx: { attacker: x } }]); out.push([x.braveSide, O.spirits.includes(host), O.spirits.includes(plain)]); }
+    O.spirits = []; const lone = sp('K-IS1', O), lb = sp(br, O, 0); BS.combineBrave(O, lb, lone);      // only a braved target: nothing returns
+    await BS.fireFxMulti([{ owner: P, trigger: 'ATTACKS', src: a, ctx: { attacker: a } }]); out.push(O.spirits.includes(lone));
+    return out;`);
+  assert.deepEqual(r, [false, true, ['R', true, false], ['L', true, false], true]);
+});
+test('I13w BOUNCE_OPP kind nexus is worded "Nexus" (was "Spirit")', async () => {
+  const t = await g.page.evaluate(() => BS.FX_ACTIONS.BOUNCE_OPP.txt({ do: 'BOUNCE_OPP', to: 'deckBottom', kind: 'nexus' }));
+  assert.match(t, /opposing Nexus/);
+});
