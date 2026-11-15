@@ -1,7 +1,7 @@
 /* ---------------------------------------------------------------------
    SMART CPU (2026-11-09, roadmap A): rational play from public information only.
    The CPU never reads the opponent's Hand cards, Deck order or a face-down Burst: it sees life, Spirits, Reserve and the Hand SIZE.
-   A game gets G.smart when it starts (Normal/Hard; Easy keeps the old behaviour plus its slips). A recorded game without the flag replays
+   A game gets G.smart when it starts (Normal/Hard; Easy keeps the legacy CPU, no random slips since 2026-11-15). A recorded game without the flag replays
    with the legacy CPU. CPU_LEGACY[side] switches one seat back to the legacy rules (benchmark only, recorded in the replay).
    --------------------------------------------------------------------- */
 let CPU_LEGACY = {}, SMART_OFF = {};   // SMART_OFF: ablation switches of the benchmark (guard, attack, block, keep, burst, redraw)

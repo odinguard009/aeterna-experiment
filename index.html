@@ -13356,9 +13356,8 @@ function cpuPlayScore(p, h, W = cpuW(p)) {
    (or passes) at its play, attack and block decisions, drawing from the seeded game rng, so a fuzzed match replays from its seed +
    the same FUZZ setting (tools/fuzz.mjs, tests/fuzz-cases). Off in normal play. */
 let FUZZ = {};
-/* v0.137.0 CPU strength (play setup, mockup "Strength"): on Easy the CPU seat slips on 3 of 10 play, attack and block decisions (the same random pick as the fuzzer, from the seeded rng so the match still replays); Normal and Hard draw nothing */
-const cpuSlips = p => !!(G && G.lvl === 'easy' && p.cpu && p.key === 'opponent' && rng() < 0.3);
-function fuzzPick(p, opts) { if (!p || !opts.length || (!FUZZ[p.key] && !cpuSlips(p))) return undefined; const i = Math.floor(rng() * (opts.length + 1)); return i < opts.length ? opts[i] : null; }
+/* owner 2026-11-15 (PF8 p): Easy no longer slips at random (it skipped lethal attacks and read as losing on purpose); Easy = the legacy CPU without the smart layer */
+function fuzzPick(p, opts) { if (!p || !opts.length || !FUZZ[p.key]) return undefined; const i = Math.floor(rng() * (opts.length + 1)); return i < opts.length ? opts[i] : null; }
 function cpuPlayChoice(p, opts) {
   const fz = fuzzPick(p, opts); if (fz !== undefined) return fz;
   let best = null;
@@ -13453,7 +13452,7 @@ function setCpuProfile(name, side) {
 /* ---------------------------------------------------------------------
    SMART CPU (2026-11-09, roadmap A): rational play from public information only.
    The CPU never reads the opponent's Hand cards, Deck order or a face-down Burst: it sees life, Spirits, Reserve and the Hand SIZE.
-   A game gets G.smart when it starts (Normal/Hard; Easy keeps the old behaviour plus its slips). A recorded game without the flag replays
+   A game gets G.smart when it starts (Normal/Hard; Easy keeps the legacy CPU, no random slips since 2026-11-15). A recorded game without the flag replays
    with the legacy CPU. CPU_LEGACY[side] switches one seat back to the legacy rules (benchmark only, recorded in the replay).
    --------------------------------------------------------------------- */
 let CPU_LEGACY = {}, SMART_OFF = {};   // SMART_OFF: ablation switches of the benchmark (guard, attack, block, keep, burst, redraw)

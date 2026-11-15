@@ -119,3 +119,12 @@ test('C28 the policy is deterministic (same board, same choice) and leaves the b
   assert.deepEqual(r, [true, true]);
 });
 test('C29 no page errors', () => { assert.deepEqual(g.errors, []); });
+// owner 2026-11-15 (PF8 p): Easy no longer slips at random, so it takes a lethal attack on every seed (with the old 30% slip about
+// 3 in 10 seeds attacked with a random pick or passed). Negative: a fuzzed seat still picks at random.
+test('C30 Easy takes lethal on every seed; a fuzzed seat still picks at random', async () => {
+  const r = await ev(`O.cpu = true; G.lvl = 'easy'; P.life = 1; put('opponent', S1); put('opponent', S1); put('opponent', S5);
+    let hit = 0, fz = 0; for (let s = 1; s <= 40; s++) { BS.seedRng(s); const a = BS.cpuAttackChoice(O); if (a && BS.CARDS[a.id].id === S5) hit++; }
+    BS.setFuzz({ opponent: true }); for (let s = 1; s <= 40; s++) { BS.seedRng(s); const a = BS.cpuAttackChoice(O); if (!a || a.id !== S5) fz++; } BS.setFuzz({});
+    return [hit, fz > 0];`);
+  assert.deepEqual(r, [40, true]);
+});
