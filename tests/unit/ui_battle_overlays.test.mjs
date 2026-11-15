@@ -122,3 +122,22 @@ test('U91-6 payment: + on the "Soul Core on <Spirit>" row works (its key holds a
   assert.ok(r.plan && r.plan.fsoul != null, JSON.stringify(r.plan));
   assert.deepEqual(errors, []);
 });
+
+test('PF8-e block prompt: a shield silhouette instead of the emoji, one line each for title, attacker, numbers and hint', async () => {
+  const { page, errors } = await open('phone');
+  const r = await page.evaluate(async () => {
+    BS.testSetup(); const G = BS.G, s = BS.mkInst('BS75-001'), a = BS.mkInst('BS75-002');
+    G.p.player.spirits.push(s); G.p.opponent.spirits.push(a); BS.render();
+    webPick({ text: '🛡 <b>Block?</b><span class="pk-l">x</span>', uids: [s.uid], buttons: [{ label: 'Do not block', cls: 'cancel', value: 'none' }] });
+    await new Promise(r => setTimeout(r, 100));
+    const t = document.getElementById('pick-text'), out = { svg: !!t.querySelector('svg.pk-ic'), emoji: t.textContent.includes('🛡'), line: getComputedStyle(t.querySelector('.pk-l')).display };
+    document.querySelector('#pick-btns [data-pk="0"]').click();
+    const plain = (webPick({ text: 'Choose a Spirit.', uids: [s.uid], buttons: [{ label: 'Cancel', cls: 'cancel', value: null }] }), document.getElementById('pick-text').innerHTML);
+    document.querySelector('#pick-btns [data-pk="0"]').click();
+    return Object.assign(out, { plain });
+  });
+  assert.ok(errors.length === 0, 'page errors: ' + errors.join(' | '));
+  assert.equal(r.svg, true, 'the shield is an SVG silhouette'); assert.equal(r.emoji, false, 'no shield emoji left');
+  assert.equal(r.line, 'block', 'each detail is its own line');
+  assert.equal(r.plain, 'Choose a Spirit.', 'text without a leading icon is unchanged');
+});

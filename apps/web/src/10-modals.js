@@ -161,7 +161,7 @@ function webPick(cfg) {
   clearPick();
   return new Promise(res => {
     PICK = { uids: new Set(cfg.uids), mark: cfg.mark, buttons: cfg.buttons || [], res };
-    $('pick-text').innerHTML = cfg.text;
+    $('pick-text').innerHTML = String(cfg.text || '').replace(/^(\S+) /, (m, e) => IC_D[e] ? icoSVG(e, 'pk-ic') + ' ' : m);   // owner 2026-11-15: a leading emoji shows as its silhouette
     $('pick-btns').innerHTML = PICK.buttons.map((b, i) => `<button class="modal-btn ${b.cls || ''}" data-pk="${i}">${esc(titleCase(b.label))}</button>`).join('');
     document.documentElement.classList.add('picking'); $('pick-bar').classList.add('active');
     render();

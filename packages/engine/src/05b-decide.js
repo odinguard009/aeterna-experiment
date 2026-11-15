@@ -48,7 +48,7 @@ async function portCpu(seat, cpuK, offer) {
 async function askBlock(att, D, blockers, must, bound) {
   const sym = attackSymbols(att);      // owner report 2026-11-12: the symbols this attack takes (Brave, extra and battle symbols), not the printed count
   const cfg = {
-    text: `🛡 <b>${must ? 'You must block!' : 'Block?'}</b> ${esc(CARDS[att.id].name)} attacks with ${bpOf(att)} BP (${sym} symbol${sym === 1 ? '' : 's'}). Your Life: ${D.life}.<br>Tap a glowing Spirit to block with it.`,
+    text: `🛡 <b>${must ? 'You must block!' : 'Block?'}</b><span class="pk-l"><b>${esc(CARDS[att.id].name)}</b> attacks with</span><span class="pk-l"><b>${bpOf(att)} BP</b> · ${sym} symbol${sym === 1 ? '' : 's'} · Your Life: <b>${D.life}</b></span><span class="pk-l pk-hint">Tap a glowing Spirit to block with it.</span>`,
     uids: blockers.map(b => b.uid), mark: att.uid, buttons: must ? [] : [{ label: 'Do not block', cls: 'cancel', value: 'none' }]
   };
   if (D.cpu) cfg.cpuK = 'block';                // v0.105.0 (M6 step 1): cpuAnswer() answers this pick with cpuChooseBlock (unchanged policy)

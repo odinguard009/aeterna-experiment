@@ -184,6 +184,7 @@ html.layout-pc .inline-next-btn{width:54px;height:54px;}
 .stack-badge{position:absolute;bottom:2px;left:2px;background:rgba(0,0,0,0.85);color:#e5a93c;border:1px solid #e5a93c;font-size:9cqw;font-weight:bold;padding:0px 2px;border-radius:2px;}
 #pick-bar,#peek-bar{position:fixed;left:50%;top:6px;transform:translate(-50%,-160%);z-index:90;width:min(94vw,520px);background:var(--ae-panel1);color:var(--ae-text);padding:12px 14px 10px;text-align:center;font-size:calc(12px*var(--t));line-height:1.4;box-shadow:inset 0 3px 0 var(--you),inset 0 0 0 1px var(--ae-line2),0 14px 30px #0009;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px));transition:transform .2s;pointer-events:none;}
 #pick-bar.active{transform:translate(-50%,0);pointer-events:auto;}
+#pick-text .pk-l{display:block;margin-top:3px;}#pick-text .pk-hint{opacity:.75;font-size:.92em;}#pick-text .pk-ic{width:1.05em;height:1.05em;vertical-align:-2px;fill:currentColor;margin-right:2px;}
 #peek-bar{z-index:95;}#pick-bar.blk{box-shadow:inset 0 3px 0 var(--cpu),inset 0 0 0 1px var(--ae-line2),0 14px 30px #0009;}
 #peek-bar.active{transform:translate(-50%,0);pointer-events:auto;}
 #peek-btns{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:6px;align-items:center;}
@@ -11630,7 +11631,7 @@ async function portCpu(seat, cpuK, offer) {
 async function askBlock(att, D, blockers, must, bound) {
   const sym = attackSymbols(att);      // owner report 2026-11-12: the symbols this attack takes (Brave, extra and battle symbols), not the printed count
   const cfg = {
-    text: `🛡 <b>${must ? 'You must block!' : 'Block?'}</b> ${esc(CARDS[att.id].name)} attacks with ${bpOf(att)} BP (${sym} symbol${sym === 1 ? '' : 's'}). Your Life: ${D.life}.<br>Tap a glowing Spirit to block with it.`,
+    text: `🛡 <b>${must ? 'You must block!' : 'Block?'}</b><span class="pk-l"><b>${esc(CARDS[att.id].name)}</b> attacks with</span><span class="pk-l"><b>${bpOf(att)} BP</b> · ${sym} symbol${sym === 1 ? '' : 's'} · Your Life: <b>${D.life}</b></span><span class="pk-l pk-hint">Tap a glowing Spirit to block with it.</span>`,
     uids: blockers.map(b => b.uid), mark: att.uid, buttons: must ? [] : [{ label: 'Do not block', cls: 'cancel', value: 'none' }]
   };
   if (D.cpu) cfg.cpuK = 'block';                // v0.105.0 (M6 step 1): cpuAnswer() answers this pick with cpuChooseBlock (unchanged policy)
@@ -13656,7 +13657,7 @@ function webPick(cfg) {
   clearPick();
   return new Promise(res => {
     PICK = { uids: new Set(cfg.uids), mark: cfg.mark, buttons: cfg.buttons || [], res };
-    $('pick-text').innerHTML = cfg.text;
+    $('pick-text').innerHTML = String(cfg.text || '').replace(/^(\S+) /, (m, e) => IC_D[e] ? icoSVG(e, 'pk-ic') + ' ' : m);   // owner 2026-11-15: a leading emoji shows as its silhouette
     $('pick-btns').innerHTML = PICK.buttons.map((b, i) => `<button class="modal-btn ${b.cls || ''}" data-pk="${i}">${esc(titleCase(b.label))}</button>`).join('');
     document.documentElement.classList.add('picking'); $('pick-bar').classList.add('active');
     render();
