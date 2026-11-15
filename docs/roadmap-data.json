@@ -3,9 +3,9 @@
     "title": "Aeterna",
     "tagline": "From tested engine to a simulator that plays like Aegis",
     "waitingHtml": "<b>Waiting on you:</b> nothing; Report Bug and missions / ranks / avatars are decided (2026-10-25).",
-    "updated": "12 Nov 2026",
-    "updatedAt": "0.228.0",
-    "next": "next: card work paused by the owner (2026-11-12); then Lane K BS60 wave (release-date order from 2022-05-28); 3,206 cards complete, 15,548 playable; open: full rules audit"
+    "updated": "15 Nov 2026",
+    "updatedAt": "0.239.0",
+    "next": "next: paused PF work (card-input plan check, 4 audit rows, 76 Imagine Braves, CPU edge in Standard); Lane K S-0528 stays paused until PF is done; 3,234 cards complete, 15,548 playable"
   },
   "phases": [
     {

@@ -4,6 +4,20 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.239.0
+- **PF9 UI fixes from the owner's phone screenshots: one animation at a time, cues that stay on their card, Field order, readable effect text, family and collab filters, contrast, Learn Formats chapter.** No card marked complete: complete 3,234, playable 15,548 / 15,550.
+- Animations, one at a time (measured first in a watched match at 410 px): the large played-card picture, the turn / step ribbon and the summon light used to play over other cues. They now wait their turn in the same queue as every other cue; the played-card picture follows the Speed setting. Only cues of one movement play together (the gems of one core move, the shards of one Life hit). Tests PF9-1a/1b. The game waits for the played-card picture too, so a turn with many played cards takes longer at Normal speed.
+- Animations, anchored: a cue whose card has left the Field is no longer shown on the empty spot; core gems, the draw card and the Life shards read their place when they start to play, not when they were queued. Tests PF9-2a/2b. Not done: holding board positions until the queue is empty (the slides already play the moves in order).
+- Field order (Settings > Game): As played / By cost / By type / Cost, then type, for both Fields, screen only; the PC row stays centred. Test FS-09.
+- Effect text: no grey italic text; short wiki names spelled out ("Sumcon" -> Summon Condition, "(CSOPT)" -> Can't Stack, Once Per Turn); "Jap Version / Eng Version" labels dropped; rule words link to their glossary note everywhere. Two new notes (Grand Field, Contract Field), our own wording.
+- Card data: 17 cards stored two or three families in one string and missed effects naming one of them (now split); 75 cards carried "Ultimate (Family)" / "Armor (Family)"; a truncated family removed; collab names for 42 products and CB01-CB03 (2,621 cards). Tests D15/D16. Phone filter menus now show a long list.
+- Phone and text size: long joined card names break with a "-" on the card page; the Deck Builder Look tab and action rows fit at every text size (300-430 px); the bug button sits in the phone top bar.
+- Contrast: zone labels on your colour, the CPU colour text, inactive step chips and the light-mode footer link read at 4.5:1 or better (scan of all 9 colours, both themes). Text over card art and gradients is not measured.
+- Learn: the heading counts its 26 chapters; a new Formats chapter (Eternal vs Standard, block icon, Second Main Step, turn 1 without Core and Attack Step in both formats); "a deck has at least 40 cards". The 25 older chapters were not checked line by line against the manual.
+- Alt art ("BS74 Secret", "Full Art by Hokuyuu"): all 48 named files exist on the wiki and our address rule gives the same folder for each, so the data is right. The page now sends no Referer to the image host; whether that fixes the placeholder on the owner's phone is not verified (the image host is blocked from the build session).
+- CI was red on main from the PF9 item 4 commit to the item 7 follow-up (tests that checked the old UI); fixed in this release, CI green.
+- Not checked: a real phone; the visual baseline (rendered on the owner's machine).
+
 ## v0.238.0
 - **Rules audit rows, one trigger pool for both players, 21 Imagine Braves complete.** Complete 3,213 -> 3,234 (+21), playable 15,548 / 15,550.
 - Rules audit (manual cache): a Burst set over another Burst sends the old one to the Trash (a replaced Mirage goes to the Hand), tests B552-09/10; Soul Cores on a Grandwalker Nexus count for its level and cannot be moved or swapped onto it, tests GWS-01/02 (the level half is our reading, not a quoted rule). 4 audit rows stay open, each with a named blocker (event-queue pooling, constant effects vs "can't activate", draw game, Flag Nexus moved to the BS76 card wave).
