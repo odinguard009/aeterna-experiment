@@ -112,9 +112,9 @@
   },
   {
    "match": "Grandwalker Nexus cores",
-   "verdict": "open",
-   "source": "Eternal manual pp. 22, 26, 42, 44",
-   "note": "Cores cannot pay costs / be moved (cited). Open: Soul Core on a Grandwalker Nexus, whether its cores count toward Lv (no text found)."
+   "verdict": "confirmed",
+   "source": "Eternal manual pp. 22, 26, 42, 44 + VER.17.0 Grandwalker Nexus features and 'Cores and the Soul Core' (local cache)",
+   "note": "PF8 S5 2026-11-15: only effects that target a Grandwalker Nexus (and Oracle) place cores on one, so the Soul Core gets there only by such an effect (SOUL_TO_NEXUS, Soul Drive); it is otherwise treated as a normal core, so it counts toward that Nexus' Lv and, like every core there, never pays. Engine matches; tests GWS-01/GWS-02."
   },
   {
    "match": "Deck 40+, max 3 same name, one Contract type",
