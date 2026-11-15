@@ -15,6 +15,7 @@ Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.m
 - Keywords are never shortened: "Mani" reads "Manifest" (156 cards) and about 40 other wiki short names are spelled out from their Fandom Template pages; a number after a keyword ("Rumble 2", "Grand Skill 4") is part of its link.
 - Repo: issue digest workflow (every 3 days, one comment on issue #1), read-only tokens for the workflows that do not push, `SECURITY.md` with the admin-only settings the owner sets on GitHub (not set or verified from here).
 - Tests: new PF8 tests (block prompt, result buttons, field slots, Key Card, name breaks, keyword names, coin); the full quick set ran on the S1-S2 tree: 2 failures (OB-06 expected the old prompt text, fixed; B01 because the source changed during the run); the loop is green on the final tree. CI does not run while the repository is private (billing block), so CI did not check this release.
+- GitHub Release: not created yet. This session may not create releases (HTTP 403) and the Release workflow runs only after a green CI, which cannot run while the repository is private; it will be created by that workflow once CI runs again.
 - Open (PF8): about 90 keyword chips have no glossary note yet (not tappable); S5 (open PF rows, CPU skill) not started.
 
 ## v0.235.7
