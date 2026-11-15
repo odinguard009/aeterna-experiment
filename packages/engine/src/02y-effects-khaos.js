@@ -158,9 +158,9 @@ FX_ACTIONS.RETURN_TRASH_DISTINCT = { chk: a => hasMatch(a.match) && Number.isInt
   } };
 /* v487 TRASH_CORES_PER_NEXUS {n, family}: "for each <family> Nexus you control, send n cores (not the Soul Core) from your Trash to any of your Spirits/Nexuses" (BS69-008); the cores go to one picked Spirit/Nexus */
 FX_ACTIONS.TRASH_CORES_PER_NEXUS = { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 5 && typeof a.family === 'string' && Object.keys(a).every(k => ['do', 'n', 'family', 'if'].includes(k)), txt: a => `for each "${a.family}" Nexus you control, send ${a.n} cores from your Trash to any of your Spirits/Nexuses`,
-  can: (c, a) => c.p.trashCores.n > 0 && c.p.nexus.some(x => (CARDS[x.id].families || []).includes(a.family)),
+  can: (c, a) => c.p.trashCores.n > 0 && c.p.nexus.some(x => cfam(CARDS[x.id], x).includes(a.family)),
   run: async (c, a) => {
-    const k = c.p.nexus.filter(x => (CARDS[x.id].families || []).includes(a.family)).length, m = Math.min(a.n * k, c.p.trashCores.n), L = c.p.spirits.concat(c.p.nexus);
+    const k = c.p.nexus.filter(x => cfam(CARDS[x.id], x).includes(a.family)).length, m = Math.min(a.n * k, c.p.trashCores.n), L = c.p.spirits.concat(c.p.nexus);
     if (!m || !L.length) { c.ctx.did = false; return; }
     const t = L.length === 1 ? L[0] : c.p.cpu ? L.slice().sort((x, y) => Number(CARDS[y.id].type === 'Spirit') - Number(CARDS[x.id].type === 'Spirit'))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap the Spirit/Nexus that receives ${m} core${m === 1 ? '' : 's'} from the Trash (glowing).`);
     if (!t) { c.ctx.did = false; return; }
@@ -168,9 +168,9 @@ FX_ACTIONS.TRASH_CORES_PER_NEXUS = { chk: a => Number.isInteger(a.n) && a.n >= 1
   } };
 /* v487 DESTROY_OWN_NEXUS_FAMILY {family}: "by destroying one of your <family> Nexuses" (cost half of BS69-011's Mirage Flash; did=false when none); SUMMON_MIRAGE_SELF_PAID: "pay the cost to summon this Mirage" (the paid twin of SUMMON_MIRAGE_SELF) */
 FX_ACTIONS.DESTROY_OWN_NEXUS_FAMILY = { chk: a => typeof a.family === 'string' && Object.keys(a).every(k => ['do', 'family', 'if'].includes(k)), txt: a => `destroy one of your "${a.family}" Nexuses`,
-  can: (c, a) => c.p.nexus.some(n => !n.noFx && (CARDS[n.id].families || []).includes(a.family)),
+  can: (c, a) => c.p.nexus.some(n => !n.noFx && cfam(CARDS[n.id], n).includes(a.family)),
   run: async (c, a) => {
-    const L = c.p.nexus.filter(n => !n.noFx && (CARDS[n.id].families || []).includes(a.family)); if (!L.length) { c.ctx.did = false; return; }
+    const L = c.p.nexus.filter(n => !n.noFx && cfam(CARDS[n.id], n).includes(a.family)); if (!L.length) { c.ctx.did = false; return; }
     const t = L.length === 1 || c.p.cpu ? L.slice().sort((x, y) => x.cores - y.cores)[0] : await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap the Nexus to destroy (glowing).`);
     if (!t) { c.ctx.did = false; return; }
     log(`${_nm(c)}: ${CARDS[t.id].name} is destroyed.`); removeNexus(c.p, t, 'destroyed'); c.ctx.did = true; io.view({ type: 'board' });

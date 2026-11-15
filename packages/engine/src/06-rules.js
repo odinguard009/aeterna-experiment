@@ -528,7 +528,7 @@ function soulMagicOK(p, card) {
   if (soulMagicHolder(p) === null) return false;
   if (fieldSymbols(p).some(a => a.includes(card.soulMagic))) return true;
   const fm = /symbols of all your "([^"]+)" family Spirits\/Nexuses are also treated as/.exec(card.text || '');      // v0.205 Diva On Stage: every "Diva" Spirit/Nexus also counts as the Soul Magic colour
-  return !!fm && fieldList(p).some(f => (CARDS[f.id].families || []).includes(fm[1]));
+  return !!fm && fieldList(p).some(f => cfam(CARDS[f.id], f).includes(fm[1]));
 }
 /* who pays how: an explicit choice (ch.soulMagic true/false) wins; otherwise Soul Magic when the normal cost cannot be paid,
    or for the CPU when the normal cost is 3 or more (one core instead of many) */

@@ -3979,7 +3979,7 @@ function fxIf(owner, opp, c, ctx) {
   if (c.oppLifeGe != null && opp.life < c.oppLifeGe) return false;      // v230 "the opposing Life is N or more"
   if (c.blocksGe != null && owner.spirits.filter(f => (CARDS[f.id].effects || []).some(x => x.trigger === 'BLOCKS')).length < c.blocksGe) return false;      // v218 "three or more Spirits with When Blocks effects"
   if (c.idle != null && !!(G && ctx && (ctx.subject === G.attacker || ctx.subject === G.blocker)) === c.idle) return false;     
-  if (c.ctrlFamily != null && (c.ctrlFamily.withNexus ? fieldList(owner) : owner.spirits).some(f => (!c.ctrlFamily.soul || f.soul) && c.ctrlFamily.any.some(x => (CARDS[f.id].families || []).includes(x))) !== c.ctrlFamily.is) return false;   // v0.89 S1 "if you control any X/Y family Spirit"
+  if (c.ctrlFamily != null && (c.ctrlFamily.withNexus ? fieldList(owner) : owner.spirits).some(f => (!c.ctrlFamily.soul || f.soul) && c.ctrlFamily.any.some(x => cfam(CARDS[f.id], f).includes(x))) !== c.ctrlFamily.is) return false;   // v0.89 S1 "if you control any X/Y family Spirit"
   if (c.magicUsed != null && !(owner.magicTurn && owner.magicTurn.turn === G.turnNo && owner.magicTurn.cards.some(id => fxMatch(CARDS[id], c.magicUsed)))) return false;   // v0.116 "if you used a <family>/<colour> Magic card this turn"
   return true;
 }
@@ -4001,7 +4001,7 @@ const onlyCol = (k, col) => { const L = k.colors || [k.symbol]; return L.length 
 const perCount = (owner, q, opp, ctx) => { const o = q.side === 'opp' && opp ? opp : owner; if (q.type === 'Milled') return ((ctx && ctx.milled) || []).filter(x => !q.family || fxMatch(CARDS[x.id], { family: [].concat(q.family) })).length;      // v618 cards this effect discarded from the deck
   if (q.type === 'Hand') return Math.min(q.max != null ? q.max : Infinity, o.hand.length); if (q.type === 'Counter') return Math.min(q.max != null ? q.max : Infinity, (q.side === 'opp' && opp ? opp : owner).count); if (q.type === 'NameAll') { const F = fieldList(o); return F.concat(q.noSoul ? [] : o.soulState, ...F.map(f => f.under || [])).filter(f => CARDS[f.id].name.includes(q.name)).length; }      // v611 named cards incl. Soul State/pre-advent; v622 noSoul: pre-advent only
   if (q.type === 'NexusBrave') return Math.min(q.max != null ? q.max : Infinity, o.nexus.filter(f => f.brave).length); return Math.min(q.max != null ? q.max : Infinity, (q.type === 'Nexus' ? o.nexus : o.spirits.filter(f => CARDS[f.id].type !== 'Ultimate').concat(q.type === 'SpiritNexus' ? o.nexus : [])).filter(f => { const k = CARDS[f.id];
-  return (!q.colors || q.colors.some(x => (k.colors || [k.color, k.symbol]).includes(x))) && (!q.mono || (k.colors || [k.symbol]).length === 1) && (!q.family || (Array.isArray(q.family) ? q.family : [q.family]).some(f => (k.families || []).includes(f))) && (!q.name || k.name.includes(q.name)) && (!q.team || cardTeams(k).includes(q.team)) && (!q.keyword || cardHasKeyword(k, q.keyword)) && (q.costLe == null || (k.cost || 0) <= q.costLe) && (q.costGe == null || (k.cost || 0) >= q.costGe) && (!q.state || (q.state === 'exhausted') === !!f.exhausted); }).length); };      // v231 "(Max.N)"; v235 side:'opp' + cost bounds
+  return (!q.colors || q.colors.some(x => (k.colors || [k.color, k.symbol]).includes(x))) && (!q.mono || (k.colors || [k.symbol]).length === 1) && (!q.family || (Array.isArray(q.family) ? q.family : [q.family]).some(x => cfam(k, f).includes(x))) && (!q.name || k.name.includes(q.name)) && (!q.team || cardTeams(k).includes(q.team)) && (!q.keyword || cardHasKeyword(k, q.keyword)) && (q.costLe == null || (k.cost || 0) <= q.costLe) && (q.costGe == null || (k.cost || 0) >= q.costGe) && (!q.state || (q.state === 'exhausted') === !!f.exhausted); }).length); };      // v231 "(Max.N)"; v235 side:'opp' + cost bounds
 function ownerOf(i) { if (!G) return null; for (const k of ['player', 'opponent']) if (fieldList(G.p[k]).includes(i)) return G.p[k]; return null; }
 const STATIC_FLAGS = ['OPP_HEAVY_LOCK', 'SRC_DRAW_PLUS', 'CANT_BRAVE', 'REMAIN_MILL_OPP', 'REMAIN_COUNTER', 'NO_REFRESH', 'SIX_HEAVEN_COLOR', 'SET_UNAFFECTED', 'FREE_REDUCTION', 'OPP_HAND_FLASH_ONLY', 'BURST_ON_DISCARD', 'NO_DRAW_REMOVED', 'REMOVED_LOCK', 'BOUNCE_COST_PLUS', 'NO_OPP_HANDUP', 'EXHAUST_ON_CORE_PUT', 'NO_FREE_SUMMON', 'PURSUIT', 'REMAIN_LIFE', 'LEAVE_VOID_LIFE', 'OPP_LEAVE_DRAW', 'OPP_CAB_FX_LOCK', 'OPP_RETURN_FX_LOCK', 'OPP_TRASH_SUMMON_LOCK', 'SYM_FIXED_ON_SUMMON', 'REMAIN_RETURN', 'REMAIN_DESTROY', 'NEXUS_SWAP', 'SUMMON_EXHAUSTED', 'TRASH_SYMBOLS', 'LV_PLUS', 'MUST_BLOCK', 'LOW_ATK_ONCE', 'NO_RETURN', 'CORES_DRAW', 'UNAFFECTED_SOUL', 'COST_DESTROY_PLUS', 'EXTRA_REDUCTION', 'SUMMON_SYMBOL', 'SUMMON_DISCOUNT', 'MAGIC_WALL', 'NO_END_ATTACK', 'UNAFFECTED', 'HAND_UNAFFECTED', 'DRAW_ONE', 'BLOCK_EXHAUSTED', 'CANT_ATTACK', 'CANT_BLOCK', 'NO_DECK_DISCARD', 'NO_ATTACK_LIFE', 'HAND_COST', 'DRAW_PLUS', 'TREAT_LV3', 'TRIBUTE_SAFE', 'IMMORTALITY', 'NO_BLOCK_INFERIOR', 'NO_BP_COMPARE', 'CAMOU', 'SUMMON_TAX', 'CORE_SAFE', 'LIFE_CORE_TO_TRASH', 'EXTRA_SYMBOL', 'ALSO_TREATED', 'NO_BLOCK_SHAMAN', 'BP_VIA_SHAMAN', 'NO_ATTACK_ONE_CORE', 'RUMBLE_PLUS', 'UNBLOCKABLE_LOW', 'BLOCKS_AS_ATTACKS', 'BLOCK_TAX', 'ZERO_BP_DECKBOTTOM', 'LIFE_HIT_PLUS', 'ATK_TAX', 'COST_RELIEF', 'CHARGE', 'NO_DESTROY_OPP', 'MUST_ATTACK', 'TREAT_HIGHEST', 'NO_OPP_BURST', 'NO_DRAW_OUTSIDE', 'FX_SUMMON_EXHAUSTED', 'NO_DESTROY', 'SYM_ZERO_LOCKED', 'IGNORE_SUMMON_COND', 'ULT_SYMBOL_AS', 'OPP_DESTROY_NO_FX', 'LIFE_BED_SAVE', 'OPP_CORE_MOVE_LOCK', 'SYM_ALL_COLORS', 'SOUL_TREATED', 'DESTROY_UNPREVENTABLE', 'TRASH_LOCK', 'DISCARD_RELIEF'];
 /* flag effects: MUST_BLOCK (opposing Spirits must block this attacker), NO_RETURN (cannot be returned by opposing effects), CORES_DRAW (draw once per turn when cores are sent by your effects),
@@ -5032,7 +5032,7 @@ function contractAdventTargets(p, inst, where) {
   if (p.count < (spec.counterGe || 0)) return [];
   if (!summonOK(p, CARDS[inst.id])) return [];
   if (spec.soulTo && !p.reserve.soul && !p.trashCores.soul) return [];      // v425 UTadvent: the Soul Core comes from the Reserve/Trash and goes to the target
-  return p.spirits.concat(spec.nexus && !p.cpu ? p.nexus : []).filter(sp => !isUlt(sp) && (CARDS[sp.id].type === 'Spirit' || !p.spirits.includes(sp)) && (spec.family === '*' || [].concat(spec.family).some(f => (CARDS[sp.id].families || []).includes(f))) && ccost(CARDS[sp.id], sp) >= (spec.costGe || 0) && (!spec.costIn || spec.costIn.includes(ccost(CARDS[sp.id], sp))) && !sp.under.includes(inst) && (spec.soulTo ? !sp.soul || sp.cores >= minCores(CARDS[inst.id]) : sp.soul ? sp.cores >= minCores(CARDS[inst.id]) : (where === 'fx' || cadvFree(p, inst) || soulCoreHolder(p, null) !== null || !!advNexus(p, spec))));
+  return p.spirits.concat(spec.nexus && !p.cpu ? p.nexus : []).filter(sp => !isUlt(sp) && (CARDS[sp.id].type === 'Spirit' || !p.spirits.includes(sp)) && (spec.family === '*' || [].concat(spec.family).some(f => cfam(CARDS[sp.id], sp).includes(f))) && ccost(CARDS[sp.id], sp) >= (spec.costGe || 0) && (!spec.costIn || spec.costIn.includes(ccost(CARDS[sp.id], sp))) && !sp.under.includes(inst) && (spec.soulTo ? !sp.soul || sp.cores >= minCores(CARDS[inst.id]) : sp.soul ? sp.cores >= minCores(CARDS[inst.id]) : (where === 'fx' || cadvFree(p, inst) || soulCoreHolder(p, null) !== null || !!advNexus(p, spec))));
 }
 /* v568 contractAdvent.costIn (original cost list) / orNexus (family): Advent2 - "either send the Soul Core to the Trash, or put a core from your <family> Grandwalker Nexus to a Spirit" (the Soul Core is used when it can be taken, else the Nexus core goes onto the adventing card) */
 const advNexus = (p, spec) => spec.orNexus ? p.nexus.find(n => n.cores > 0 && isGW(n) && (CARDS[n.id].families || []).includes(spec.orNexus)) || null : null;
@@ -5090,7 +5090,7 @@ function manifestTargets(p, inst, where) {
   if (spec.turn === 'YOUR_ATTACK' ? !(where === 'flash' && G.step === 5 && G.active === p.key) : spec.turn === 'EITHER_ATTACK' ? !(where === 'flash' && G.step === 5) : G.active !== p.key) return [];
   if (!canPlaceFree(p, inst) || (soulCoreHolder(p, null) === null && !maniAlt(p, inst))) return [];
   if (spec.ultra && p.onceUsed && p.onceUsed['ultra:' + CARDS[inst.id].name] === G.turnNo) return [];      // (Once per Turn: Same Name)
-  return p.nexus.filter(n => (spec.nexusFamily ? spec.nexusFamily.every(f => (CARDS[n.id].families || []).includes(f)) : CARDS[n.id].name.toLowerCase().includes(spec.name.toLowerCase())) && (spec.ultra || n.cores >= 1));
+  return p.nexus.filter(n => (spec.nexusFamily ? spec.nexusFamily.every(f => cfam(CARDS[n.id], n).includes(f)) : CARDS[n.id].name.toLowerCase().includes(spec.name.toLowerCase())) && (spec.ultra || n.cores >= 1));
 }
 /* v537 manifest.altReturn (BS73-X05): "(Once per Turn: Same Name) by returning a <family> card from your Trash to the Hand, Mani this card, treating the Soul Core as being sent to the Trash" - the Soul Core stays where it is. Used whenever it is available (it only gains a card). */
 const maniAlt = (p, inst) => { const f = CARDS[inst.id].manifest && CARDS[inst.id].manifest.altReturn; return f ? !(p.onceUsed && p.onceUsed['maniAlt:' + CARDS[inst.id].name] === G.turnNo) && p.trash.some(t => (CARDS[t.id].families || []).includes(f)) : false; };
@@ -8471,7 +8471,7 @@ Object.assign(FX_ACTIONS, {
     } },
   NEXUS_CORES_TO_VOID: { chk: a => typeof a.family === 'string' && a.family.length > 0 && (a.n == null || (Number.isInteger(a.n) && a.n >= 1 && a.n <= 10)) && (a.spread == null || typeof a.spread === 'boolean') && (a.orAllIfLifeLe == null || (Number.isInteger(a.orAllIfLifeLe) && a.n != null)) && (a.ignoreImmune == null || a.ignoreImmune === true) && (a.perSymColor == null || (a.perSymColor === true && a.n === 1 && a.spread === true)) && (a.perCounter == null || (a.perCounter === true && a.n != null && a.spread === true)) && (a.perRemovedColors == null || (hasMatch(a.perRemovedColors) && a.n != null && a.spread === true)),      // v605 perRemovedColors: "for each color of <match> cards on your Removed Zone, send n cores ..."      // v604 perCounter: "for each counter you have, send n cores ..."      // v541 perSymColor: "for each of your symbol colors, send a core ..." (n = number of your symbol colors)
     txt: a => (a.ignoreImmune ? "(can't be prevented) " : '') + (a.n ? `send ${a.n} core${a.n === 1 ? '' : 's'} from ${a.spread ? 'any opposing "' + a.family + '" Nexuses' : 'an opposing "' + a.family + '" Nexus'}` : `send all cores from an opposing "${a.family}" Nexus`) + ' to the Void' + (a.perCounter ? ' for each counter you have' : '') + (a.perRemovedColors ? ' for each color of matching cards on your Removed Zone' : '') + (a.orAllIfLifeLe != null ? `, or, if your Life is ${a.orAllIfLifeLe} or less, all cores from one such Nexus` : ''),
-    cands: (c, a) => c.opp.nexus.filter(x => x.cores > 0 && (a.ignoreImmune === true || c.ctx.noPrevent || !fxImmune(c.opp, x)) && (CARDS[x.id].families || []).some(f => f.toLowerCase().includes(a.family.toLowerCase()))),
+    cands: (c, a) => c.opp.nexus.filter(x => x.cores > 0 && (a.ignoreImmune === true || c.ctx.noPrevent || !fxImmune(c.opp, x)) && cfam(CARDS[x.id], x).some(f => f.toLowerCase().includes(a.family.toLowerCase()))),
     can: (c, a) => FX_ACTIONS.NEXUS_CORES_TO_VOID.cands(c, a).length > 0,
     run: async (c, a) => {
       if (a.perSymColor) a = Object.assign({}, a, { n: COLORS.filter(k => (symbolsOn(c.p)[k] || 0) >= 1).length });
@@ -9699,7 +9699,7 @@ const drawOneOnly = () => !!G && [G.p.player, G.p.opponent].some(o => fieldList(
 Object.assign(FX_ACTIONS, {
   NEXUS_CORE_TO_RESERVE: { chk: a => typeof a.family === 'string' && a.family.length > 0 && Object.keys(a).every(k => ['do', 'if', 'family'].includes(k)),
     txt: a => `send a core from any of your "${a.family}" Nexus to the Reserve`,
-    cands: (c, a) => c.p.nexus.filter(x => x.cores > 0 && (CARDS[x.id].families || []).some(f => f.toLowerCase().includes(a.family.toLowerCase()))),
+    cands: (c, a) => c.p.nexus.filter(x => x.cores > 0 && cfam(CARDS[x.id], x).some(f => f.toLowerCase().includes(a.family.toLowerCase()))),
     can: (c, a) => FX_ACTIONS.NEXUS_CORE_TO_RESERVE.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.NEXUS_CORE_TO_RESERVE.cands(c, a), p = c.p, nm = CARDS[c.src.id].name; c.ctx.did = false; if (!L.length) return;
@@ -9770,7 +9770,7 @@ Object.assign(FX_ACTIONS, {
   RETURN_OPP_SNB: { chk: a => a.to === 'deckBottom' && Object.keys(a).every(k => ['do', 'if', 'to', 'unleash'].includes(k)) && (a.unleash == null || (a.unleash.family && typeof a.unleash.family === 'string' && (a.unleash.color == null || COLORS.includes(a.unleash.color)))),
     txt: a => 'return an opposing Spirit, Nexus or set Burst to the bottom of the Deck' + (a.unleash ? `; by sending a core from one of your ${a.unleash.color ? cap(a.unleash.color) + ' ' : ''}${a.unleash.family} Nexus to this card, it can't be prevented` : ''),
     kinds: (c, free) => ['spirit', 'nexus', 'burst'].filter(k => k === 'burst' ? !!c.opp.burst && !c.opp.burst.mirage && !burstSetSafe(c.opp) : (k === 'spirit' ? c.opp.spirits : c.opp.nexus).some(x => free || !fxImmune(c.opp, x, c))),
-    pay: (c, a) => !a.unleash || !c.p.spirits.includes(c.src) ? [] : c.p.nexus.filter(x => x.cores > 0 && (CARDS[x.id].families || []).some(f => f.toLowerCase().includes(a.unleash.family.toLowerCase())) && (!a.unleash.color || (CARDS[x.id].colors || [CARDS[x.id].symbol]).includes(a.unleash.color))),
+    pay: (c, a) => !a.unleash || !c.p.spirits.includes(c.src) ? [] : c.p.nexus.filter(x => x.cores > 0 && cfam(CARDS[x.id], x).some(f => f.toLowerCase().includes(a.unleash.family.toLowerCase())) && (!a.unleash.color || (CARDS[x.id].colors || [CARDS[x.id].symbol]).includes(a.unleash.color))),
     can: (c, a) => FX_ACTIONS.RETURN_OPP_SNB.kinds(c, FX_ACTIONS.RETURN_OPP_SNB.pay(c, a).length > 0).length > 0,
     run: async (c, a) => {
       const F = FX_ACTIONS.RETURN_OPP_SNB, nm = CARDS[c.src.id].name; c.ctx.did = false;
@@ -10250,9 +10250,9 @@ FX_ACTIONS.RETURN_TRASH_DISTINCT = { chk: a => hasMatch(a.match) && Number.isInt
   } };
 /* v487 TRASH_CORES_PER_NEXUS {n, family}: "for each <family> Nexus you control, send n cores (not the Soul Core) from your Trash to any of your Spirits/Nexuses" (BS69-008); the cores go to one picked Spirit/Nexus */
 FX_ACTIONS.TRASH_CORES_PER_NEXUS = { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 5 && typeof a.family === 'string' && Object.keys(a).every(k => ['do', 'n', 'family', 'if'].includes(k)), txt: a => `for each "${a.family}" Nexus you control, send ${a.n} cores from your Trash to any of your Spirits/Nexuses`,
-  can: (c, a) => c.p.trashCores.n > 0 && c.p.nexus.some(x => (CARDS[x.id].families || []).includes(a.family)),
+  can: (c, a) => c.p.trashCores.n > 0 && c.p.nexus.some(x => cfam(CARDS[x.id], x).includes(a.family)),
   run: async (c, a) => {
-    const k = c.p.nexus.filter(x => (CARDS[x.id].families || []).includes(a.family)).length, m = Math.min(a.n * k, c.p.trashCores.n), L = c.p.spirits.concat(c.p.nexus);
+    const k = c.p.nexus.filter(x => cfam(CARDS[x.id], x).includes(a.family)).length, m = Math.min(a.n * k, c.p.trashCores.n), L = c.p.spirits.concat(c.p.nexus);
     if (!m || !L.length) { c.ctx.did = false; return; }
     const t = L.length === 1 ? L[0] : c.p.cpu ? L.slice().sort((x, y) => Number(CARDS[y.id].type === 'Spirit') - Number(CARDS[x.id].type === 'Spirit'))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap the Spirit/Nexus that receives ${m} core${m === 1 ? '' : 's'} from the Trash (glowing).`);
     if (!t) { c.ctx.did = false; return; }
@@ -10260,9 +10260,9 @@ FX_ACTIONS.TRASH_CORES_PER_NEXUS = { chk: a => Number.isInteger(a.n) && a.n >= 1
   } };
 /* v487 DESTROY_OWN_NEXUS_FAMILY {family}: "by destroying one of your <family> Nexuses" (cost half of BS69-011's Mirage Flash; did=false when none); SUMMON_MIRAGE_SELF_PAID: "pay the cost to summon this Mirage" (the paid twin of SUMMON_MIRAGE_SELF) */
 FX_ACTIONS.DESTROY_OWN_NEXUS_FAMILY = { chk: a => typeof a.family === 'string' && Object.keys(a).every(k => ['do', 'family', 'if'].includes(k)), txt: a => `destroy one of your "${a.family}" Nexuses`,
-  can: (c, a) => c.p.nexus.some(n => !n.noFx && (CARDS[n.id].families || []).includes(a.family)),
+  can: (c, a) => c.p.nexus.some(n => !n.noFx && cfam(CARDS[n.id], n).includes(a.family)),
   run: async (c, a) => {
-    const L = c.p.nexus.filter(n => !n.noFx && (CARDS[n.id].families || []).includes(a.family)); if (!L.length) { c.ctx.did = false; return; }
+    const L = c.p.nexus.filter(n => !n.noFx && cfam(CARDS[n.id], n).includes(a.family)); if (!L.length) { c.ctx.did = false; return; }
     const t = L.length === 1 || c.p.cpu ? L.slice().sort((x, y) => x.cores - y.cores)[0] : await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap the Nexus to destroy (glowing).`);
     if (!t) { c.ctx.did = false; return; }
     log(`${_nm(c)}: ${CARDS[t.id].name} is destroyed.`); removeNexus(c.p, t, 'destroyed'); c.ctx.did = true; io.view({ type: 'board' });
@@ -10558,7 +10558,7 @@ FX_ACTIONS.DEPLOY_SELF_FROM = { chk: a => Number.isInteger(a.minOppHandRemoved) 
 /* v522 VOID_TO_FAMILY_OTHERS {n, family}: "put a core from the Void each to up to n other <family> family Spirits/Nexuses you control" (BS73-023) */
 FX_ACTIONS.VOID_TO_FAMILY_OTHERS = { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 5 && typeof a.family === 'string' && a.family.length > 0 && Object.keys(a).every(k => ['do', 'if', 'n', 'family'].includes(k)),
   txt: a => `put one core from the Void each to up to ${a.n} other "${a.family}" family Spirits/Nexuses you control`,
-  cands: (c, a) => c.p.spirits.concat(c.p.nexus).filter(x => x !== c.src && (CARDS[x.id].families || []).includes(a.family)),
+  cands: (c, a) => c.p.spirits.concat(c.p.nexus).filter(x => x !== c.src && cfam(CARDS[x.id], x).includes(a.family)),
   can: (c, a) => FX_ACTIONS.VOID_TO_FAMILY_OTHERS.cands(c, a).length > 0,
   run: async (c, a) => {
     c.ctx.did = false; let L = FX_ACTIONS.VOID_TO_FAMILY_OTHERS.cands(c, a);
@@ -12588,7 +12588,7 @@ function soulMagicOK(p, card) {
   if (soulMagicHolder(p) === null) return false;
   if (fieldSymbols(p).some(a => a.includes(card.soulMagic))) return true;
   const fm = /symbols of all your "([^"]+)" family Spirits\/Nexuses are also treated as/.exec(card.text || '');      // v0.205 Diva On Stage: every "Diva" Spirit/Nexus also counts as the Soul Magic colour
-  return !!fm && fieldList(p).some(f => (CARDS[f.id].families || []).includes(fm[1]));
+  return !!fm && fieldList(p).some(f => cfam(CARDS[f.id], f).includes(fm[1]));
 }
 /* who pays how: an explicit choice (ch.soulMagic true/false) wins; otherwise Soul Magic when the normal cost cannot be paid,
    or for the CPU when the normal cost is 3 or more (one core instead of many) */
