@@ -191,7 +191,10 @@ const TERM_GLOSSARY = {
   'Heavy Armor': 'Heavy Armor <colour>: unaffected by opposing Spirit / Brave / Nexus / Magic effects of that colour (and it keeps Burst effects from being activated).',
   'Ultra Armor': 'Ultra Armor <colour>: unaffected by opposing Spirit / Ultimate / Nexus / Magic effects of that colour.',
   'Soul Magic': 'Soul Magic: a Magic card printed with a Soul Core cost; it is cast as the card says while your Soul Core is where the card needs it.',
-  'Sumcon': 'Sumcon: the summon condition of an Ultimate card. You can summon it only while you meet the condition printed (a control, colour, cost, family, Life or counter requirement).',
+  'Grand Field': 'Grand Field: a lasting effect of a Grandwalker Nexus (and, later, of some Braves braved onto one), usually its LV2 part, so it works only once Core Charge has put enough cores on the Nexus; it mostly helps the family that Nexus supports.',   // PF9 item 9, wiki "Grand Field" (own words)
+  'Contract Field': 'Contract Field: the Grand Field of a Contract Grandwalker Nexus. It is a lasting effect too, but it switches on when you have the stated number of counters instead of cores on the Nexus, so it works at once even right after the Nexus is deployed or revived.',   // PF9 item 9, wiki "Contract Field" (own words)
+  'Summon Condition': 'Summon Condition: the summon condition of an Ultimate card. You can summon it only while you meet the condition printed (a control, colour, cost, family, Life or counter requirement).',
+  'Sumcon': 'Summon Condition (the wiki short name "Sumcon"): the summon condition of an Ultimate card. You can summon it only while you meet the condition printed.',   // PF9 item 9: old key kept for saved links
   'Manifest': 'Manifest: summon this card from your Hand during the stated timing. Send your Soul Core to the Trash and pay one cost from the named target as the card says.',
   'Fast Draw': 'Fast Draw N: an Invoke-style Flash ability. By paying the stated cost (usually discarding a named card) you can use its effect at the printed timing, once per turn.',
   'High Speed': 'High Speed: a Flash ability. You can summon this card from your Hand at Flash Timing by paying its cost with the Lv1 cores taken only from your Reserve.',
