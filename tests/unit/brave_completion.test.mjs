@@ -44,7 +44,7 @@ test('B60-03 braved paragraphs compile with braved:true; Brave Attacks = When At
   assert.match(compile('When Braved (When Destroyed) Draw a card.').review, /braved paragraph trigger DESTROYED/);
   const s = compile('When Braved [LV2] (When Brave Attacks) Draw a card.', { id: 'T-S', name: 'TS', type: 'Spirit', color: 'red', cost: 3, levels: [{ cores: 1, bp: 2000 }, { cores: 3, bp: 4000 }] });
   assert.deepEqual(s.effects, [{ trigger: 'ATTACKS', lv: [2], actions: [{ do: 'DRAW', n: 1 }], braved: true }]);
-  assert.match(compile('When Braved on Left (When Attacks) Draw a card.').review, /keyword|no trigger/);     // two-sided Braves are not built yet
+  assert.match(compile('When Braved on Left (When Attacks) Draw a card.').review, /off an Imagine Brave/);     // a side head is read only on an Imagine Brave (mech_imagine_brave)
 });
 
 let g;

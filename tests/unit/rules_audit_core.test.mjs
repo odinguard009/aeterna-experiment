@@ -355,10 +355,10 @@ test('RA-25 a "<colour>-only" card never matches a multi-colour or six-colour ca
   assert.deepEqual(r, [true, false, 1, 0, true, false]);
 });
 
-test('RA-26 Imagine Braves (two-sided combining, Brave FAQ Q4-Q7, pp. 69-70) are not built, so every "Left/Right" Brave stays partial', async () => {
+test('RA-26 Imagine Braves (two-sided combining, Brave FAQ Q4-Q7, pp. 69-70): a "Left/Right" Brave is complete only when it has the Imagine family (the built two-sided rule)', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(() => { const L = Object.keys(BS.CARDS).filter(k => BS.CARDS[k].type === 'Brave' && /Left\\/Right/.test(BS.CARDS[k].text || BS.CARDS[k].desc || ''));
-    return [L.length > 0, L.filter(k => !BS.CARDS[k].partial)]; })()`);
+    return [L.length > 0, L.filter(k => !BS.CARDS[k].partial && !(BS.CARDS[k].families || []).includes('Imagine'))]; })()`);
   assert.deepEqual(r, [true, []]);
 });
 
