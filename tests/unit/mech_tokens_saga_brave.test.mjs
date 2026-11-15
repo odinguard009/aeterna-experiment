@@ -223,7 +223,7 @@ test('K34 a braved Spirit is cost 1 + 2 = 3 for "cost 2 or less"; unbraved it is
     return [d.brave === b, m(d), m(e), BS.fxMatch(BS.CARDS[br.id], { costGe: c0 + cy }, br), BS.fxMatch(BS.CARDS[br.id], { costLe: c0 }, br)];`);
   assert.deepEqual(r, [true, false, true, true, false]);
 });
-test('K36 a braved Nexus counts with the Brave\'s Family in "you control a <family> Spirit/Nexus" checks and family Nexus counts; a braved Spirit does not', async () => {
+test('K36 a braved Nexus counts with the Brave\'s Family in "you control a <family> Spirit/Nexus" checks; a braved Spirit does not', async () => {
   const r = await ev(`const br = nx('SD69-CX01', P, 2), y = sp('BS76-060', P, 2), fam = (BS.CARDS[y.id].families || []).find(f => !(BS.CARDS[br.id].families || []).includes(f));
     P.spirits = P.spirits.filter(x => x !== y); const q = { ctrlFamily: { any: [fam], withNexus: true, is: true } }, before = BS.fxIf(P, O, q, {});
     P.spirits.push(y); BS.combineBrave(P, y, br); const after = BS.fxIf(P, O, q, {});

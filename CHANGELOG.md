@@ -4,6 +4,17 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.237.0
+- **PF8 S5, part 1.** No card change: complete 3,213, playable 15,548 / 15,550.
+- Family: 13 engine checks that read a card's Family directly now see a Nexus with a Brave as also having the Brave's Families ("you control a <family> Spirit/Nexus" and similar). Test K36 (fails without the fix).
+- CPU, Easy: no more random 30% slips (it sometimes skipped a winning attack and read as losing on purpose); Easy is the legacy CPU without the smart layer. Test C30.
+- CPU, every level: lethal defence. The legacy CPU (Easy and the sims) kept back only its profile's guard count when the opposing board could take its Life, which is 0 for the aggressive profile; it now keeps at least the blockers needed to stay alive. Tests C31 (new), C18 (updated: the old attack in that spot now holds).
+- Replays: records carry `cpuRev` (2 = these CPU rules). A record without it replays with the old rules (slips and the old guard), so older replays play out as recorded. One headless golden match (seed 8, M6-01) changed by the new guard and was re-pinned.
+- Measured: `cpu_bench --check` 240/240 finished, 0 errors, 0 timeouts, avg 6.6 turns, first seat 45.4%, "same or better than the baseline (0.103.0)". Smart vs legacy, 100 Standard matches before the guard change: 53 / 47, which is not distinguishable from 50/50 at that size, so Easy now plays about as strong as Normal until lookahead exists. No per-level win rates with the new guard were measured.
+- Tests: the full quick set on v0.237.0 before the release commit: 3,398 passed, 0 failed (`npm run -s loop -- --full`).
+- Rules audit notes: the Mirage half of the replaced Mirage/Burst row is confirmed from the Eternal manual (the old Mirage returns to the Hand); the Burst half and the draw-game row (Standard CR 1-3-3, no card can cause it) stay open.
+- GitHub Release: not created (this session gets HTTP 403 on releases; CI cannot run while the repository is private and billing blocks jobs). `index.html` on `main` is the build.
+
 ## v0.236.1
 - **PF8 follow-up patch.** No card change: complete 3,213, playable 15,548 / 15,550.
 - Keyword chips: ten more template chips open a glossary note (Grand Skill, Contract Skill, Ultimate Trigger, Spirit Soul, Catalyze, Whirlwind, Digivolution, Super Digivolution, Grandphosis, Friend; own wording, rule source: the Fandom keyword pages); a chip that ends in a colon ("Core Charge:") links to its note. Chip uses without a note over all loaded cards: 1,138 -> 541 (80 kinds left, e.g. Neo-Core Charge, Ultra Heavy Armor, VPS Armor, Ice Wall). The notes are chip-only, so plain words such as "Friend" in card text do not become links.
