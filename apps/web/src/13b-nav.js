@@ -49,7 +49,7 @@ function navHistory() {
 const fmtTitle = () => cap(String(fmtButton(FORMAT)).toLowerCase());
 // Home (v0.137.0, mockup parity): hero, "Continue with" deck panel, four tiles, Daily missions / What's new / Last match cards
 /** @type {Array<[string, string, string, () => string]>} */
-const MK_TILES = [['⚔', 'Match vs CPU', 'go-play', () => `${SLOTS[ACTIVE_SLOT].name} · ${fmtTitle()}`], ['▦', 'My decks', 'go-decks', () => `${SLOTS.filter(s => deckTotal(s.cards)).length} of ${SLOTS.length} slots used`],
+const MK_TILES = [['⚔', 'Match', 'go-play', () => `${SLOTS[ACTIVE_SLOT].name} · ${fmtTitle()}`], ['▦', 'My decks', 'go-decks', () => `${SLOTS.filter(s => deckTotal(s.cards)).length} of ${SLOTS.length} slots used`],
   ['▣', 'Library', 'go-lib', () => `${Object.keys(CARDS).filter(id => !TOKEN_IDS.has(id) && !id.startsWith('TRAIN-')).length.toLocaleString('en-US')} cards, search and filters`], ['?', 'Learn the game', 'go-howto', () => 'Rules, glossary and keywords']];
 /* 2026-11-09 owner: the Home tile glyphs were cut by the diamond (the fill silhouettes ran past its inner square). Tile icons are
    their own line drawings (2026-11-12 owner: thinner 1.6 outlines, the 2.4 strokes and filled shapes looked smudged), kept inside the diamond's inner square (viewBox 24, content within 6..18, so any icon size keeps them whole). */
