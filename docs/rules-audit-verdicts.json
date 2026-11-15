@@ -78,7 +78,7 @@
    "match": "Flag Nexus",
    "verdict": "open",
    "source": "JP 17.0 revision notice item 2 (Flag Nexus, F Contract Advent)",
-   "note": "Rule text now found: a Flag Nexus is an ordinary Nexus (moves cores, hit by Nexus effects); a Contract Flag Nexus also has the Contract card traits (one copy, opening Hand, Soul State when an opposing effect removes it); F Contract Advent can Advent onto Spirits or Nexuses, also in Soul State. Unblocks the Flag Contract Advent item (still to build)."
+   "note": "Rule text now found: a Flag Nexus is an ordinary Nexus (moves cores, hit by Nexus effects); a Contract Flag Nexus also has the Contract card traits (one copy, opening Hand, Soul State when an opposing effect removes it); F Contract Advent can Advent onto Spirits or Nexuses, also in Soul State. Unblocks the Flag Contract Advent item (still to build). PF8 S5 2026-11-15: the rule is known; the build is card work for 22 BS76 cards (all partial), so it moves to the Lane K BS76 wave instead of blocking PF."
   },
   {
    "match": "T_REVEALED",
