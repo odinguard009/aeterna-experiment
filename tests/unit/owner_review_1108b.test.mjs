@@ -277,3 +277,18 @@ test('RC-03 one board update plays in order: destruction, Life break, then the c
   assert.ok(r.slide != null && r['ae-a-die'] <= r.slide && r.slide < r['ae-a-fly'] && r['ae-a-die'] <= r['ae-a-shard'] && r['ae-a-shard'] < r['ae-a-fly'], JSON.stringify(r));
   assert.deepEqual(errors, []); await ctx.close();
 });
+
+test('PF8-f result screen: Rematch full width, Change Deck + Main Menu, six quiet extras in two rows of three', async () => {
+  const { ctx, page, errors } = await open();
+  const r = await page.evaluate(async () => {
+    BS.testSetup(); const G = BS.G; G.meta = { fmt: 'standard', you: 'A', cpu: 'B' }; G.winner = 'player'; G.over = true; BS.render();
+    showGameOver(); await new Promise(res => setTimeout(res, 50));
+    const B = [...document.querySelectorAll('#modal-actions .modal-btn')], w = b => Math.round(b.getBoundingClientRect().width);
+    const out = { sec: B.filter(b => b.classList.contains('rs-sec')).map(b => b.textContent.trim()), main: w(B[0]), half: w(B[1]), third: w(B[3]) };
+    return out;
+  });
+  await ctx.close();
+  assert.ok(errors.length === 0, 'page errors: ' + errors.join(' | '));
+  assert.deepEqual(r.sec, ['Your Deck', "Opponent's Deck", 'View Board', 'Save Replay', 'Copy Log', 'Report']);
+  assert.ok(r.main > r.half && r.half > r.third, 'three sizes: ' + JSON.stringify(r));
+});

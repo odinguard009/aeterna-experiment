@@ -690,8 +690,10 @@ html.layout-mobile .ae-reveal .rv-card{width:clamp(64px,calc(92vw / var(--n) - 1
 html.layout-mobile .rs-tiles{gap:4px}html.layout-mobile .rs-tile{padding:6px 2px}html.layout-mobile .rs-tile b{font-size:calc(18px*var(--t,1))}html.layout-mobile .rs-tile small{font-size:calc(8px*var(--t,1));letter-spacing:0}
 .modal-box[data-kind="RESULT"]:has(.rs) .modal-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 html.layout-mobile .rs-decks{grid-template-columns:1fr;gap:6px}html.layout-mobile .rs-vs{display:none}html.layout-mobile .rs-deck:last-child{flex-direction:row;text-align:left}
-#action-modal .modal-box[data-kind="RESULT"] #modal-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#action-modal .modal-box[data-kind="RESULT"] #modal-actions{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 #action-modal .modal-box[data-kind="RESULT"] #modal-actions .modal-btn.primary{grid-column:1/-1}
+#action-modal .modal-box[data-kind="RESULT"] #modal-actions .modal-btn{grid-column:span 3}   /* owner 2026-11-15 (PF8 f): Rematch full width, Change Deck + Main Menu, then a quiet row of extras */
+#action-modal .modal-box[data-kind="RESULT"] #modal-actions .modal-btn.rs-sec{grid-column:span 2;min-height:30px;padding:4px 6px;font-size:calc(11px*var(--t,1));font-weight:600;background:transparent;box-shadow:inset 0 0 0 1px var(--ae-line2,#ffffff22);opacity:.85}
 #rs-reopen{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:95;min-width:180px;width:auto}
 .rs-dl-n{margin:0 0 6px;opacity:.75}
 @keyframes rsPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
