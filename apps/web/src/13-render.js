@@ -104,7 +104,7 @@ function burstAreaHTML(p) {
   const b = p.burst, m = p.mirage; let title = 'BURST·MIR', card = '<div class="ba-card"></div>', lab = '<div class="ba-lab empty">EMPTY</div>';
   if (m) { const c = CARDS[m.id]; title = b ? 'MIRAGE+BURST' : 'MIRAGE'; card = `<div class="ba-card set-mirage" style="--card-col:${colorVar(c.symbol)}">${cardFaceHTML(c, false)}<span class="btag">MIRAGE SET</span></div>`; lab = `<div class="ba-lab set">${b ? 'SET +B' : 'SET'}</div>`; }
   else if (b) { title = 'BURST'; card = '<div class="ba-card set-burst"><span class="sleeve fill" aria-hidden="true"></span><span class="btag">BURST SET</span></div>'; lab = '<div class="ba-lab set">SET</div>'; }
-  return `<div class="burst-area" data-a="zone" data-v="${p.key}:burst" title="Burst / Mirage Area"><div class="ba-title">${title}</div>${card}${lab}</div>`;
+  return `<div class="burst-area" data-a="zone" data-v="${p.key}:burst" title="Burst / Mirage Area"><div class="ba-title">${title.replace(/[·+]/g, '$&<wbr>')}</div>${card}${lab}</div>`;   // <wbr>: the narrow phone title wraps after the dot
 }
 /* Soul State Area (top-right corner of your field, mirrored at the bottom-left of the CPU field): no card limit, the badge shows how many cards are in it */
 function soulAreaHTML(p) {

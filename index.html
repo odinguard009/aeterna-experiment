@@ -2829,7 +2829,7 @@ html.layout-mobile .rs-decks{grid-template-columns:1fr;gap:6px}html.layout-mobil
 html:not(.layout-pc) #view-lobby .lob-ctl{align-self:center;justify-content:center;margin:14px auto 12px;order:99}
 html:not(.layout-pc) #view-lobby .lob-ctl .btn{min-height:32px;padding:4px 10px;font-size:calc(11px*var(--t,1));opacity:.85}
 html:not(.layout-pc) #view-lobby #home-tiles .tile2,html:not(.layout-pc) #view-lobby #home-tiles .tile2>span{min-width:0}
-html:not(.layout-pc) #view-lobby #home-tiles .tile2 b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:calc(12px*var(--t,1));letter-spacing:0}
+html:not(.layout-pc) #view-lobby #home-tiles .tile2 b{white-space:normal;overflow-wrap:break-word;line-height:1.1;font-size:calc(12px*var(--t,1));letter-spacing:0}
 html:not(.layout-pc) #view-lobby #home-tiles .tile2>.ic{width:30px;height:30px;flex:none}
 html:not(.layout-pc) #view-lobby #home-tiles .tile2>.ic svg.ic{width:56%;height:56%;margin:0}
 html:not(.layout-pc) #view-lobby #home-tiles .tile2{gap:6px;padding-left:9px;padding-right:6px}
@@ -2920,6 +2920,21 @@ html.layout-mobile #view-playmat .st-marks{right:auto;left:-5px;align-items:flex
 .ls-card.ls-soulstate{filter:grayscale(.6) brightness(.8);box-shadow:0 0 0 2px #a970ff,0 0 10px #a970ff88}
 #view-playmat .field-row .fgap::before{content:'';height:92%;aspect-ratio:63/88;border:1px dashed var(--ae-line2,#ffffff40);border-radius:6px;opacity:.45}
 html.layout-pc #view-playmat .nx-tag{left:auto;right:12px}
+@container fr (max-width:700px){
+.mk .btool .r2{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px!important;overflow:visible!important;padding:0!important;margin:0!important;-webkit-mask-image:none!important;mask-image:none!important}
+.mk .btool .r2::after,.mk .btool .r2 .grow{display:none}
+.mk #db-colbtn,.mk #lib-colbtn,.mk #db-groups,.mk #lib-groups,.mk #db-sortbtn,.mk #lib-sortbtn,.mk #db-clear-f,.mk #lib-clear-f{display:contents}
+.mk .btool .r2 .chip{width:100%;min-width:0;justify-content:center;overflow:hidden;white-space:nowrap}
+.mk .btool .r2:last-child{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.pgrid .tile .cface.ph .ph-name{overflow-wrap:anywhere;padding-right:9px}html:not(.layout-pc) .pgrid .cface.ph .ph-name[data-long]{font-size:.7em}
+@media (max-width:380px){html.layout-mobile #view-playmat .ae-tools .btn-nav-small{padding-inline:6px}html.layout-mobile #view-playmat .ae-turn{padding:0 14px 0 8px}html.layout-mobile #view-playmat .ae-turn h1{font-size:calc(12px*var(--t))}}
+html.layout-mobile #view-playmat .burst-area .ba-title,html.layout-mobile #view-playmat .soul-area .ba-title{white-space:normal;text-align:center;line-height:1.05;letter-spacing:.04em}
+@media (max-width:340px){html.layout-mobile #view-playmat .stat-pill{font-size:calc(8.5px*var(--t));padding-left:10px;padding-right:10px;gap:2px}.mobile-stats-bar .stat-pill .pl::after{font-size:calc(8.5px*var(--t))}}
+@media (max-width:420px){.mk .drow{gap:4px}.mk .drow .k{margin-left:4px}html:not(.layout-pc) #db-dk-list .drow .st{width:24px}html:not(.layout-pc) #db-dk-list .drow .pm{width:28px}
+.mk .drow .n{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.1;text-align:left}}
+@media (max-width:340px){html:not(.layout-pc) #db-dk-list .drow .thumb{display:none}}
+@media (max-width:340px){.mk .btool .r2 .chip{font-size:.84em!important;padding-left:6px!important;padding-right:6px!important}}
 </style>
 </head>
 <body>
@@ -14031,9 +14046,11 @@ function cardArtSVG(card) {
   const out = `<svg class="ph-art" viewBox="0 0 100 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg>`;
   ART_CACHE.set(card.id, out); return out;
 }
+/* owner 2026-11-15 (phone): a placeholder name with a word of 9+ letters gets a smaller size so it stays inside a narrow card */
+const phLong = n => (String(n).split(/\s+/).some(w => w.length >= 9) ? ' data-long="1"' : '');
 function cardFacePlaceholder(card, withCost, col, extra) {
   const bp = card.levels[0] && card.levels[0].bp != null ? card.levels[0].bp + ' BP' : card.brave ? 'Brave +' + card.brave.bp + ' BP' : '';
-  return `<div class="cface ph" style="--card-col:${col}${extra ? ';' + extra : ''}">${cardArtSVG(card)}<div class="ph-name">${esc(card.name)}</div><div class="ph-sub">${esc(card.token ? 'Token Spirit' : card.type)} · ${esc(cap(card.symbol))}${withCost ? ' · Cost ' + card.cost : ''}</div><div class="ph-txt">${slashBreak(esc(descText(card.desc).replace(/[⟦⟧]/g, '')))}</div><div class="ph-bp">${bp}</div></div>`;
+  return `<div class="cface ph" style="--card-col:${col}${extra ? ';' + extra : ''}">${cardArtSVG(card)}<div class="ph-name"${phLong(card.name)}>${esc(card.name)}</div><div class="ph-sub">${esc(card.token ? 'Token Spirit' : card.type)} · ${esc(cap(card.symbol))}${withCost ? ' · Cost ' + card.cost : ''}</div><div class="ph-txt">${slashBreak(esc(descText(card.desc).replace(/[⟦⟧]/g, '')))}</div><div class="ph-bp">${bp}</div></div>`;
 }
 function cardFaceHTML(card, withCost, own) {
   const col = `var(--color-${card.symbol})`;
@@ -14454,7 +14471,7 @@ function burstAreaHTML(p) {
   const b = p.burst, m = p.mirage; let title = 'BURST·MIR', card = '<div class="ba-card"></div>', lab = '<div class="ba-lab empty">EMPTY</div>';
   if (m) { const c = CARDS[m.id]; title = b ? 'MIRAGE+BURST' : 'MIRAGE'; card = `<div class="ba-card set-mirage" style="--card-col:${colorVar(c.symbol)}">${cardFaceHTML(c, false)}<span class="btag">MIRAGE SET</span></div>`; lab = `<div class="ba-lab set">${b ? 'SET +B' : 'SET'}</div>`; }
   else if (b) { title = 'BURST'; card = '<div class="ba-card set-burst"><span class="sleeve fill" aria-hidden="true"></span><span class="btag">BURST SET</span></div>'; lab = '<div class="ba-lab set">SET</div>'; }
-  return `<div class="burst-area" data-a="zone" data-v="${p.key}:burst" title="Burst / Mirage Area"><div class="ba-title">${title}</div>${card}${lab}</div>`;
+  return `<div class="burst-area" data-a="zone" data-v="${p.key}:burst" title="Burst / Mirage Area"><div class="ba-title">${title.replace(/[·+]/g, '$&<wbr>')}</div>${card}${lab}</div>`;   // <wbr>: the narrow phone title wraps after the dot
 }
 /* Soul State Area (top-right corner of your field, mirrored at the bottom-left of the CPU field): no card limit, the badge shows how many cards are in it */
 function soulAreaHTML(p) {
