@@ -214,7 +214,7 @@
       "rule": "A card in the pending state can still be referenced by other effects and its continuous effects stay active; it can newly activate only the effects of that state (When Destroyed, When it leaves the Field) and takes no new effects except those that name pending cards.",
       "source": "Eternal manual FAQ \"About the state of Spirits, Nexuses, etc.\" Q2 (pp. 66-67)",
       "status": "partial",
-      "note": "Audit 2026-11-12: Standby keeps only the card's symbols for cost reduction (S557-02, S557-13). Its static effects, \"for each Spirit\" counts and symbol conditions such as Rush do not see it (S557-14). Window is only while its own leave triggers resolve.",
+      "note": "Audit 2026-11-12: Standby keeps only the card's symbols for cost reduction (S557-02, S557-13). Its static effects, \"for each Spirit\" counts and symbol conditions such as Rush do not see it (S557-14). Window is only while its own leave triggers resolve. 2026-11-15: manual FAQ Q2 re-read (targeted query): \"can still be referenced\" does not say the card is still controlled, so 'for each X Spirit you control' counts (BS16-040, BS02-071, BS40-058, 26RBS01-028) keep excluding it; static flags stay off (no shared reader).",
       "test": "standby_state.test.mjs:S557-02"
     },
     {

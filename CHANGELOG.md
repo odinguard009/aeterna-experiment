@@ -4,6 +4,15 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.237.1
+- **PF8 S5, part 2.** No card change: complete 3,213, playable 15,548 / 15,550.
+- Brave leaving (BRAVE-LEAVE, manual p. 36): when your braved Spirit leaves the Field and the Brave stays as a Spirit (the Reserve pays its Lv1 cores), you are now asked "Keep it / Let it go"; letting it go sends it to where the Spirit went, with its cores back to the Reserve. The question comes right after the leave, or after the battle when the Brave keeps fighting. The CPU keeps the Brave as before. Limit: the choice comes after the leave, so an effect that resolves in between sees the Brave on the Field. Tests K37, K38.
+- Records: rules revision `cpuRev` 3 (the prompt above); a record with an older revision replays without it.
+- RA-PENDING-REF (a card waiting while its When Destroyed resolves): no change. 4 cards would count themselves in "for each X Spirit you control" (HeartKnight-Tin, The PreciousBeast Carbulc, Chained-Boar, The MysticPurple Baphomendes); the manual says a pending card "can still be referenced", not that you still control it, so they keep not counting themselves. Its static effects stay off while pending (recorded as blocked: no shared reader in the engine).
+- Imagine Brave: manual FAQ A4-A6 read and noted; not built (engine design).
+- Tests: the full quick set on the BRAVE-LEAVE commits: 3,411 passed, 0 failed. Golden match records (M6, decision, intent, replay, tutorial) unchanged.
+- GitHub Release: not created (HTTP 403; CI blocked while the repository is private and billing refuses jobs).
+
 ## v0.237.0
 - **PF8 S5, part 1.** No card change: complete 3,213, playable 15,548 / 15,550.
 - Family: 13 engine checks that read a card's Family directly now see a Nexus with a Brave as also having the Brave's Families ("you control a <family> Spirit/Nexus" and similar). Test K36 (fails without the fix).
