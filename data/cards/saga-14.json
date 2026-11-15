@@ -7666,22 +7666,27 @@
   },
   "effects": [
    {
-    "trigger": "ATTACKS",
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
     "actions": [
      {
-      "do": "OPP_CORES_TO_RESERVE",
-      "targets": 1,
-      "each": 1
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "hasNameAny": "The Infernal Partner, Camus"
+      }
      }
-    ],
-    "braved": true
+    ]
    }
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1] (When Summoned) Your counter +1. Also, including being in Soul State/pre-advent condition, if you control any \"The Infernal Partner, Camus\", draw a card."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "10"
   ],
@@ -20151,13 +20156,25 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Accel|Cost 1}}",
-   "During this turn, give a Spirit +3000 BP. After this effect resolves, put this card face-up onto the Removed Zone."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 1,
+    "timing": [
+     "FLASH"
+    ],
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 3000,
+      "to": "pick"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC42-002",
@@ -20195,13 +20212,27 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3]",
-   "While you control two or less Spirits, this Spirit is treated as being on LV3."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "TREAT_LV3",
+    "to": "self",
+    "if": {
+     "ctrl": {
+      "type": "Spirit",
+      "nLe": 2
+     }
+    },
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ]
  },
  {
   "id": "BSC42-003",
@@ -21238,13 +21269,25 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Accel|Cost 1}}",
-   "During this turn, give a Spirit +3000 BP. After this effect resolves, put this card face-up onto the Removed Zone."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 1,
+    "timing": [
+     "FLASH"
+    ],
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 3000,
+      "to": "pick"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC42-026",
@@ -21815,13 +21858,28 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Accel|Cost 4 ( (White Core) (White Core))}}",
-   "Return an opposing Spirit to the Hand. After this effect resolves, put this card face-up onto the Removed Zone."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 4,
+    "timing": [
+     "FLASH"
+    ],
+    "reduction": {
+     "white": 2
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC42-039",
@@ -21941,13 +21999,25 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Accel|Cost 1}}",
-   "During this turn, give a Spirit +3000 BP. After this effect resolves, put this card face-up onto the Removed Zone."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 1,
+    "timing": [
+     "FLASH"
+    ],
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 3000,
+      "to": "pick"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC42-042",
@@ -26713,16 +26783,35 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash",
-   "Destroy an opposing 10000 BP or less Spirit/Ultimate. After this effect resolves, return any number of \"Destoroyah\"-named Spirit cards from your Trash to the Hand."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Godzilla"
-  ]
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "bpLe": 10000
+    },
+    {
+     "do": "RETURN_TRASH",
+     "all": true,
+     "match": {
+      "name": [
+       "Destoroyah"
+      ],
+      "type": "Spirit"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "CB28-RV022",
@@ -26744,16 +26833,37 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash",
-   "Refresh one of your White Spirits. Then, refresh all \"Type-3 Kiryu\"/\"MechaGodzilla\"-named Spirits you control."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Godzilla"
-  ]
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REFRESH_SPIRIT",
+     "match": {
+      "color": "white"
+     }
+    },
+    {
+     "do": "REFRESH_SPIRIT",
+     "all": true,
+     "match": {
+      "name": [
+       "Type-3 Kiryu",
+       "MechaGodzilla"
+      ]
+     }
+    }
+   ]
+  }
  },
  {
   "id": "CB28-X01",

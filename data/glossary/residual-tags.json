@@ -52109,12 +52109,6 @@
   "T_MAGIC_USED",
   "T_MIRAGE_LIFE"
  ],
- "BS61-074": [
-  "A_CANT_ATTACK_BLOCK",
-  "A_REFRESH",
-  "K_ULTIMATE",
-  "M_THEN"
- ],
  "BS61-075": [
   "A_REFRESH",
   "K_ULTIMATE",
@@ -52280,13 +52274,6 @@
   "C_CONTROL",
   "C_LEVEL",
   "C_ONCE"
- ],
- "BS62-002": [
-  "A_TRASH_TO_RESERVE",
-  "C_LEVEL",
-  "M_THEN",
-  "T_ATTACKS",
-  "T_SUMMONED"
  ],
  "BS62-003": [
   "A_REFRESH",
@@ -55206,13 +55193,6 @@
   "M_OPTIONAL",
   "T_ATTACKS",
   "T_MIRAGE_LIFE"
- ],
- "CB24-002": [
-  "C_LEVEL",
-  "K_ULTIMATE",
-  "S_CANT_PREVENT",
-  "S_MUST_BLOCK",
-  "T_ATTACKS"
  ],
  "CB24-003": [
   "A_VOID",
@@ -59663,13 +59643,6 @@
   "M_OPTIONAL",
   "T_SUMMONED"
  ],
- "BS65-061": [
-  "A_COUNTER",
-  "A_SOUL_STATE",
-  "C_CONTROL",
-  "C_LEVEL",
-  "T_SUMMONED"
- ],
  "BS65-062": [
   "A_COUNTER",
   "A_OPP_CORES_TO_RESERVE",
@@ -62217,14 +62190,6 @@
   "C_OPP_TURN",
   "K_ADVENT"
  ],
- "BSC42-001": [
-  "A_BP_PLUS",
-  "A_REMOVED_ZONE",
-  "K_ACCEL"
- ],
- "BSC42-002": [
-  "C_LEVEL"
- ],
  "BSC42-004": [
   "A_BP_PLUS",
   "C_LEVEL",
@@ -62352,11 +62317,6 @@
   "T_ATTACKS",
   "T_SUMMONED"
  ],
- "BSC42-025": [
-  "A_BP_PLUS",
-  "A_REMOVED_ZONE",
-  "K_ACCEL"
- ],
  "BSC42-026": [
   "C_LIFE",
   "K_HIGH_SPEED"
@@ -62426,10 +62386,6 @@
   "T_ACTIVATE",
   "T_ALLY_LIFE_HIT"
  ],
- "BSC42-038": [
-  "A_REMOVED_ZONE",
-  "K_ACCEL"
- ],
  "BSC42-039": [
   "A_REFRESH",
   "A_REMOVED_ZONE",
@@ -62440,11 +62396,6 @@
   "C_ONCE",
   "M_UP_TO",
   "T_ATTACKS"
- ],
- "BSC42-041": [
-  "A_BP_PLUS",
-  "A_REMOVED_ZONE",
-  "K_ACCEL"
  ],
  "BSC42-042": [
   "A_BP_PLUS",
@@ -63234,15 +63185,6 @@
   "M_THEN",
   "M_UP_TO",
   "T_SUMMONED"
- ],
- "CB28-RV021": [
-  "A_RETURN_TRASH",
-  "A_TRASH_TO_RESERVE",
-  "K_ULTIMATE"
- ],
- "CB28-RV022": [
-  "A_REFRESH",
-  "M_THEN"
  ],
  "CB28-X01": [
   "A_BANISH",
@@ -69873,13 +69815,6 @@
   "S_NO_RETURN",
   "T_ALLY_ATTACKS"
  ],
- "BSC45-004": [
-  "C_LEVEL",
-  "K_ULTIMATE",
-  "S_CANT_PREVENT",
-  "S_MUST_BLOCK",
-  "T_ATTACKS"
- ],
  "BSC45-005": [
   "A_REMOVED_ZONE",
   "C_LEVEL",
@@ -70079,11 +70014,6 @@
   "K_ULTIMATE",
   "M_OPTIONAL",
   "T_ATTACKS"
- ],
- "BSC45-030": [
-  "A_VOID",
-  "C_LEVEL",
-  "T_DESTROYED_OPP"
  ],
  "BSC45-031": [
   "A_CORE_TO_SELF",
@@ -95007,12 +94937,6 @@
   "M_IF_YOU_DO",
   "M_OPTIONAL",
   "M_UNSTACKABLE"
- ],
- "SD65-RV001": [
-  "A_VOID",
-  "C_LEVEL",
-  "K_ULTIMATE",
-  "T_SUMMONED"
  ],
  "SD65-RV003": [
   "A_DESTROY_TOTAL",

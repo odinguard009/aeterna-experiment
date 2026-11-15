@@ -81481,13 +81481,40 @@
   "image": "SD65-RV001.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "{{sumcon|Your Life is at two or more}}",
-   "[LV3][LV4] (When Summoned) Destroy an opposing 5000 BP or less Spirit. Or, put a core from the Void to this Ultimate."
+  "fxComplete": true,
+  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified; Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     3,
+     4
+    ],
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "DESTROY",
+         "bpLe": 5000
+        }
+       ],
+       [
+        {
+         "do": "VOID_TO_SELF",
+         "n": 1
+        }
+       ]
+      ]
+     }
+    ]
+   }
   ],
-  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "summonIf": {
+   "lifeGe": 2
+  }
  },
  {
   "id": "SD65-RV002",
