@@ -4,6 +4,15 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.237.4
+- **Owner fixes before PF8 S5 continues, plus Imagine Brave slice 1 and the last chip notes.** No card marked complete: complete 3,213, playable 15,548 / 15,550.
+- Battle animations: the attack arrow and the summon / level / BP cues now start from the card's current position. Before, a cue measured the card when the board changed and played later, so when the field scrolled or slid (CPU card brought into view) the arrow could start from an empty slot (owner screenshot). The cue now follows the card every frame while shown. Test U92-9.
+- Game Log: every row uses the same padding and a larger font, turn lines are headers, and the "?" next to explainable lines is upright (the number font drew it slanted). Tests LW-01.
+- Effect pop-ups: a coloured YOU / CPU chip with the trigger in plain words ("When Attacks"), then the card name, then the effect text in the main text colour. Test EF01.
+- Imagine Brave, slice 1 (rules revision cpuRev 4): one Imagine Brave can combine with two Spirits (left and right), stays combined while one side remains, cannot attack or block on its own and never becomes exhausted. Not done yet: choosing the side (the first side is always Left), Left/Right conditions and side-only effects, the online button. The 97 Imagine Braves stay partial. Rule note `docs/mechanics/imagine-brave.md`; tests I1-I4.
+- 35 more keyword chips have a rule note; every chip in card text now has one. Our own wording, not checked against the official manual one by one.
+- Checked: quick loop green on every commit, screenshots of phone and PC for the log and the pop-ups. Not checked on a real phone; the arrow may still shift slightly during the attack dash animation.
+
 ## v0.237.3
 - **Owner UI revision (before PF8 S5 continues).** No card change: complete 3,213, playable 15,548 / 15,550.
 - Loading screen: the opening animation now plays for 3 seconds and fills its bar before the lobby shows. The same screen is ready for any wait (`showLoading(label)` / `hideLoading()`), first used while connecting to the online server; it hides itself after 20 s if a wait is lost. Tests, sims and reduced / off animation skip it.
