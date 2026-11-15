@@ -99,6 +99,10 @@ for (const [name, vp] of [['PC', { viewport: { width: 1366, height: 768 } }], ['
     assert.deepEqual(sorted, [u[1], u[2], u[0]]);
     assert.deepEqual(engine, u);
     assert.deepEqual(back, asPlayed, 'turning the sort off rebuilds the as-played slots');
+    if (name === 'PC') {     // the sorted PC row is centred like the as-played one, not packed to the left
+      const r = await page.evaluate(() => { BS.SETTINGS.fieldSort = 'cost'; BS.render(); const x = e => e.getBoundingClientRect().x, left = Math.min(...[...document.querySelectorAll('#view-playmat .side-you .fslot')].map(x)), first = Math.min(...[...document.querySelectorAll('#view-playmat .side-you .field-row .mag-btn[data-u]')].map(b => x(b.closest('.fslot')))); delete BS.SETTINGS.fieldSort; return { left, first }; });
+      assert.ok(r.first > r.left + 1, `sorted row starts at ${r.first}, leftmost slot ${r.left}`);
+    }
     await ctx.close();
   });
 }

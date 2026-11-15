@@ -123,7 +123,7 @@ let SLOT_G = null, SLOT_MAP = {};
 function fieldSlots(key, list, min) {
   if (SLOT_G !== G) { SLOT_G = G; SLOT_MAP = {}; }
   /* PF9 item 3 (owner 2026-11-15): optional display-only field order (Settings > Game > Field order), the hand sort's choices; a Brave is drawn inside its host's slot, so it stays with it. Revert: delete this line and the set-fieldsort row */
-  if (SETTINGS.fieldSort && SETTINGS.fieldSort !== 'off') { delete SLOT_MAP[key]; const a = sortedHand(list, SETTINGS.fieldSort); return a.concat(Array(Math.max(0, min - a.length)).fill(null)); }
+  if (SETTINGS.fieldSort && SETTINGS.fieldSort !== 'off') { delete SLOT_MAP[key]; const a = sortedHand(list, SETTINGS.fieldSort), pad = Math.max(0, min - a.length), l = isPC() ? pad >> 1 : 0; return Array(l).fill(null).concat(a, Array(pad - l).fill(null)); }   // PC: centred like the as-played row
   const s = SLOT_MAP[key] || (SLOT_MAP[key] = []), live = new Set(list.map(f => f.uid));
   for (const f of list) if (!s.includes(f.uid)) { const j = (f.under || []).map(u => s.indexOf(u.uid)).find(i => i >= 0); if (j != null) s[j] = f.uid; }   // Advent first, before the card under it is freed
   for (let i = 0; i < s.length; i++) if (s[i] != null && !live.has(s[i])) s[i] = null;
