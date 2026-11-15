@@ -79,3 +79,16 @@ test('PF9-10a the page sends no Referer, so the art CDN does not swap alt art fo
   const html = fs.readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
   assert.match(html.slice(0, 2000), /<meta name="referrer" content="no-referrer">/);
 });
+
+test('PF9-7a Learn: the heading counts the real chapters, a Formats chapter with its animation exists, deck rules say "at least 40"', async () => {
+  const r = await g.page.evaluate(async () => {
+    BS.switchView('view-howto'); await new Promise(res => setTimeout(res, 50));
+    const n = LEARN_CHAPS.length, f = LEARN_CHAPS.findIndex(c => c[0] === 'Formats');
+    void learnOpen(f); await new Promise(res => setTimeout(res, 2500));
+    const err = document.querySelector('.ls-host') ? '' : 'no stage'; document.querySelector('.modal [data-v="null"], .modal .cancel')?.click();
+    return { title: document.getElementById('learn-title').textContent, n, f, anim: !!LEARN_ANIM[f], err, deck: LEARN_CHAPS.find(c => c[0] === 'Deck rules')[1] };
+  });
+  assert.equal(r.title, `Learn the game in ${r.n} short chapters`);
+  assert.ok(r.f >= 0 && r.anim && !r.err);
+  assert.match(r.deck, /at least 40 cards/);
+});

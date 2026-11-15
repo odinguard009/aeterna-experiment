@@ -253,7 +253,13 @@ const LEARN_ANIM = [
       say(0); await K.glow(sp, 600);
       say(1); await K.fly(h, sp, h.innerHTML, 'card', 560); h.remove(); await K.flip(sp, cardFaceHTML(CARDS[a], false, true) + '<span class="ls-lv"></span><span class="ls-gems"></span>'); K.cores(sp, 2); await K.badge(sp, 'Advent', 'up');
       say(2); await K.fly(K.zone('you:reserve'), K.zone('you:trash'), '<i class="ls-gem soul"></i>', 'gem', 520); K.gems(K.zone('you:reserve'), 2); K.gems(K.zone('you:trash'), 0, true);
-      say(3); const n = K.put('you', K.card(lsPick(lsGW), { side: 'you' })); K.cores(n, 2); await K.pop(n); await K.fly(n, K.zone('you:trash'), '<i class="ls-gem"></i>', 'gem', 480); K.cores(n, 1); await K.badge(n, 'Manifest: pays 1', 'up'); } }
+      say(3); const n = K.put('you', K.card(lsPick(lsGW), { side: 'you' })); K.cores(n, 2); await K.pop(n); await K.fly(n, K.zone('you:trash'), '<i class="ls-gem"></i>', 'gem', 480); K.cores(n, 1); await K.badge(n, 'Manifest: pays 1', 'up'); } },
+  { steps: ['A card with a block icon (A) is legal in Standard and Eternal', 'A card with no block icon is Eternal only', 'Standard adds a Second Main Step after the Attack Step'],
+    run: async (K, say) => {
+      const a = K.put('you', K.card(lsPick(c => c.type === 'Spirit' && (c.bicon || []).includes('A')), { side: 'you' })), o = K.put('you', K.card(lsPick(c => c.type === 'Spirit' && !(c.bicon || []).length), { side: 'you' }));
+      say(0); await K.pop(a); await K.badge(a, 'Standard + Eternal', 'up');
+      say(1); await K.pop(o); await K.badge(o, 'Eternal only', 'up');
+      say(2); K.step('Attack'); await K.glow(K.q('.ls-stp[data-s="Attack"]'), 500); await K.badge(K.q('.ls-band'), 'Standard: then Second Main', 'up'); } }
 ];
 /** plays the animation of chapter i in the open Learn dialog; a new call or a closed dialog ends the previous run */
 async function learnAnimPlay(i) {

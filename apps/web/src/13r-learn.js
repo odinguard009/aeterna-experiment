@@ -22,7 +22,7 @@ const LEARN_CHAPS = [
   ['Nexus', 'A Nexus is a permanent you deploy in the Main Step. It supports your Spirits as long as it stays on the Field.'],
   ['Soul Core', 'The Soul Core is a special core that counts as any colour. Advent, Contract Advent and Manifest use it; some effects send it to the Trash, a Nexus or the Void.'],
   ['Key Card', 'In the Deck Builder mark one card (any type) as your Key Card. While no copy of it is in your Hand or Field, it is a little more likely to be drawn (an Aeterna house rule).'],
-  ['Deck rules', 'A deck has 40 cards, at most 3 copies of a card unless the card says otherwise or the official list limits it, and a Key Card if you like. The Deck Builder checks your deck and shows what is missing.'],
+  ['Deck rules', 'A deck has at least 40 cards, at most 3 copies of a card unless the card says otherwise or the official list limits it, and a Key Card if you like. The Deck Builder checks your deck and shows what is missing.'],
   ['First match', 'Open Play, pick a deck, an opponent and the rules, then press Start. Tap a card to open its actions; long-press a card to read it. Space or Enter = Next step, Esc = close.'],
   /* owner 2026-11-12: card type chapters (EN Eternal manual VER.17.0: card types, Ultimate, Brave, Grandwalker / Grandstone Nexus, Contract card, Rebirth, Mirage, Advent, Manifest) */
   ['Card types', 'Every card is a Spirit, an Ultimate, a Brave, a Nexus or a Magic. Spirits and Ultimates are summoned to fight; a Brave fights as a Spirit or combines with one; a Nexus stays on your Field and supports you; a Magic is used from your Hand once and goes to the Trash. Some families and keywords add their own rules: the next chapters show Ultimate, Brave, Grandwalker Nexus, Contract, Rebirth, Mirage and Advent.'],
@@ -33,6 +33,8 @@ const LEARN_CHAPS = [
   ['Rebirth', 'A Rebirth card has a picture and text on both sides. It is summoned on Side A; its Rebirth effect flips it to Side B on the Field, with no cost and without placing cores. Anywhere but the Field it counts as Side A. If Side B is a Spirit with fewer cores than its Lv1 needs, it is depleted.'],
   ['Mirage', 'A card with Mirage is set face up in your Burst Area in your Main Step, once per turn, by paying its Mirage cost (reductions apply). While it is set its Mirage effect works. Only one Mirage can be set; a new one replaces it.'],
   ['Advent and Manifest', 'Advent puts a Spirit or Ultimate from your Hand on top of a Spirit that meets its Advent condition, without paying its cost; you move your Soul Core where the card says. Advent is not a summon. Manifest summons a card from your Hand at its timing by sending your Soul Core to the Trash and paying 1 of the cost with a core of a Grandwalker Nexus.'],
+  /* PF9 item 7 (owner 2026-11-15): formats; appended last so saved progress keeps its chapter numbers. Sources: Standard manual JP 1.1 / EN CR 1.0 (docs/rules/standard-jp-1.1.md), Eternal manual EN VER.17.0 */
+  ['Formats', 'Pick a format before a match. Eternal: every card can be played; the official limited list caps some cards. Standard: only cards with a letter block icon in the lower corner can be played (now block A; old blocks rotate out), and each turn has a Second Main Step after the Attack Step. On turn 1 of Standard there is no Core, Attack or Second Main Step. A card page shows where the card is legal.'],
 ];
 function learnDone() { try { const a = JSON.parse(localStorage.getItem(LEARN_KEY)); return Array.isArray(a) ? a.filter(n => Number.isInteger(n) && n >= 0 && n < LEARN_CHAPS.length) : []; } catch (e) { return []; } }
 function learnSave(a) { try { localStorage.setItem(LEARN_KEY, JSON.stringify(a)); } catch (e) { /* blocked: this visit only */ } }
@@ -40,6 +42,7 @@ function learnNext(d = learnDone()) { const i = LEARN_CHAPS.findIndex((_, k) => 
 function renderLearn() {
   const el = $('learn-tiles'); if (!el) return;
   const d = learnDone(), nx = learnNext(d);
+  const lt = $('learn-title'); if (lt) lt.textContent = `Learn the game in ${LEARN_CHAPS.length} short chapters`;
   $('learn-bars').innerHTML = LEARN_CHAPS.map((_, i) => `<i style="width:18px;height:6px;background:${d.includes(i) ? 'var(--you)' : 'var(--chip)'}"></i>`).join('') + `<span class="mut" style="font-size:.76em;margin-left:8px">${d.length} / ${LEARN_CHAPS.length} done</span>`;
   const cont = $('learn-cont'); cont.hidden = nx < 0; cont.dataset.v = String(nx); cont.textContent = `▶ Continue · chapter ${nx + 1}`;
   el.innerHTML = LEARN_CHAPS.map((c, i) => `<button class="card tile2" style="min-height:74px" data-a="learn-open" data-v="${i}"><span class="ic" style="${d.includes(i) ? '' : i === nx ? 'background:var(--yes);color:var(--yes-ink)' : 'background:var(--chip);color:var(--text3)'}">${d.includes(i) ? '✓' : i + 1}</span><span><b>${esc(c[0])}</b><span>${d.includes(i) ? 'Done' : i === nx ? 'Next · 2 min' : '2 min'}</span></span></button>`).join('');
