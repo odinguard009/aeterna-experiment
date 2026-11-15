@@ -21,7 +21,7 @@ after(async () => { if (page) await page.context().close(); await closeBrowser()
 async function redrawOrder(seat) {
   const pg = await open();
   for (const pick of ['HEAD', 'TAIL']) {      // a fixed Math.random gives a fixed seed: one of the two calls wins the toss
-    await pg.evaluate(() => { window.__mr = window.__mr || Math.random; Math.random = () => 0.37; BS.testSetup(); document.querySelector('[data-a="start"]').click(); return 1; });
+    await pg.evaluate(() => { window.__mr = window.__mr || Math.random; Math.random = () => 0.37; window.__gr = window.__gr || crypto.getRandomValues; crypto.getRandomValues = a => { a[0] = 0x9e3779b9; return a; }; BS.testSetup(); document.querySelector('[data-a="start"]').click(); return 1; });
     await pg.waitForFunction(() => document.querySelector('#action-modal.active #modal-actions .modal-btn'));
     await pg.locator('#modal-actions .modal-btn', { hasText: pick }).click();
     await pg.waitForFunction(() => !/Coin Toss/.test((document.querySelector('#action-modal.active') || {}).textContent || 'Coin Toss'));
@@ -36,7 +36,7 @@ async function redrawOrder(seat) {
     const during = await pg.evaluate(() => BS.G.setupRedraw.slice());
     await pg.locator('#modal-actions .modal-btn', { hasText: 'Keep hand' }).click();
     await pg.waitForFunction(() => BS.G.setupRedraw.length === 2);
-    const done = await pg.evaluate(() => { const r = BS.G.setupRedraw.slice(); Math.random = window.__mr; BS.testSetup(); return r; });
+    const done = await pg.evaluate(() => { const r = BS.G.setupRedraw.slice(); Math.random = window.__mr; if (window.__gr) crypto.getRandomValues = window.__gr; BS.testSetup(); return r; });
     return { during, done };
   }
   throw new Error('the coin toss was never won');

@@ -67,12 +67,12 @@ test('U09 coin toss buttons read HEAD / TAIL and the turn order buttons FIRST / 
   const { page } = await open('pc');
   let coin = null, order = null;
   for (const pick of ['HEAD', 'TAIL']) {     // a fixed Math.random gives a fixed seed, so one of the two calls wins the toss
-    await page.evaluate(() => { window.__mr = Math.random; Math.random = () => 0.37; BS.testSetup(); document.querySelector('[data-a="start"]').click(); return 1; });
+    await page.evaluate(() => { window.__mr = Math.random; Math.random = () => 0.37; window.__gr = window.__gr || crypto.getRandomValues; crypto.getRandomValues = a => { a[0] = 0x9e3779b9; return a; }; BS.testSetup(); document.querySelector('[data-a="start"]').click(); return 1; });
     await page.waitForFunction(() => document.querySelector('#action-modal.active #modal-actions .modal-btn'));
     coin = await page.$$eval('#modal-actions .modal-btn', b => b.map(x => x.textContent));
     await page.locator('#modal-actions .modal-btn', { hasText: pick }).click(); await page.waitForTimeout(200);
     const t = await page.$$eval('#modal-actions .modal-btn', b => b.map(x => x.textContent));
-    await page.evaluate(() => { Math.random = window.__mr; BS.testSetup(); return 1; });
+    await page.evaluate(() => { Math.random = window.__mr; if (window.__gr) crypto.getRandomValues = window.__gr; BS.testSetup(); return 1; });
     if (t.includes('FIRST')) { order = t; break; }
   }
   assert.deepEqual(coin, ['HEAD', 'TAIL']);
