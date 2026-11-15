@@ -53,7 +53,7 @@ html[data-ts="small"] .mk { font-size: 13px; } html[data-ts="large"] .mk { font-
 .mk .phonebar #pb-title{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 @media (max-width:430px){.mk .phonebar{gap:6px;padding:0 10px}.mk .phonebar .brand .logo{display:none}}      /* 360 px phones: the title no longer runs into the colour diamond */
 #db-types,#lib-types{flex-wrap:wrap}                                                                         /* Spirit / Ultimate / Brave / Nexus ... wrap instead of being cut at the edge */
-[data-mode="light"] .mk .foot a{color:#8ff0d8;text-decoration:underline}                                      /* the footer bar stays dark in Light mode: the link needs a light colour */
+.mk .foot a.foot-bug{color:var(--you-text)}[data-mode="light"] .mk .foot a{color:#8ff0d8;text-decoration:underline}   /* PF9 item 6: the inline --you-text (dark in Light mode) beat this rule: 1.3-1.8:1 on the dark bar */                                      /* the footer bar stays dark in Light mode: the link needs a light colour */
 #home-cont > div:first-child{aspect-ratio:5/7;overflow:hidden;border-radius:4px}                              /* the 36 px thumbnail never shows overflowing text */
 #home-cont > div:first-child .cface.ph{font-size:calc(4px*var(--t));padding:2px;overflow:hidden}
 #home-cont > div:first-child .cface.ph .ph-txt,#home-cont > div:first-child .cface.ph .ph-sub,#home-cont > div:first-child .cface.ph .ph-bp{display:none}
@@ -164,7 +164,7 @@ html.layout-pc #view-playmat .g-core, html.layout-pc #view-playmat .core-gem { m
 /* ---- v0.155.0 batch 4: battle PC toward the mockup (Nexus row with its hand tag, fan hand, Mirage Set tag) ---- */
 html.layout-pc #view-playmat .field-row-wrapper.nexus-row { position: relative; }
 html.layout-pc #view-playmat .nx-tag { position: absolute; left: calc(50% + 74px); top: 50%; transform: translateY(-50%); z-index: 4; padding: 3px 14px; font-size: calc(11px*var(--t)); font-weight: 900; letter-spacing: .08em; text-transform: uppercase; clip-path: var(--par); border: 0; cursor: pointer; }
-html.layout-pc #view-playmat .nx-tag.cpu { background: var(--cpu); color: #fff; } html.layout-pc #view-playmat .nx-tag.cpu b { color: #fff; font-size: calc(11px*var(--t)); }
+html.layout-pc #view-playmat .nx-tag.cpu { background: var(--cpu); color: var(--cpu-ink); } html.layout-pc #view-playmat .nx-tag.cpu b { color: var(--cpu-ink); font-size: calc(11px*var(--t)); }
 html.layout-pc #view-playmat .nx-tag.you { background: var(--you); color: var(--you-ink); }
 #view-playmat .ba-card.set-mirage { position: relative; }
 #view-playmat .ba-card.set-mirage .btag { position: absolute; left: -3px; right: -3px; bottom: -2px; z-index: 2; background: var(--you); color: var(--you-ink); font-size: .8em; font-weight: 900; letter-spacing: .06em; text-align: center; }
@@ -473,7 +473,7 @@ body[data-view="view-deckbuilder"].mk .bugfab{display:none!important}
 /* deck count ring: yellow under 40 cards, green at 40+ and legal, red when the deck holds an illegal card (number follows the ring) */
 .mk .ring.low .pr{stroke:#ffd447}.mk .ring.ok .pr{stroke:#2fd27a}.mk .ring.bad .pr{stroke:#ff4d57}
 .mk .ring.low b{color:#ffd447}.mk .ring.ok b{color:#2fd27a}.mk .ring.bad b{color:#ff4d57}
-[data-mode="light"] .mk .ring.low b{color:#7a5a00}[data-mode="light"] .mk .ring.ok b{color:#16784a}[data-mode="light"] .mk .ring.bad b{color:#b3202b}
+[data-mode="light"] .mk .ring.low b{color:#7a5a00}[data-mode="light"] .mk .ring.ok b{color:#0f6038}[data-mode="light"] .mk .ring.bad b{color:#b3202b}
 /* one casing rule for every label (owner review): the first letter of each word is a capital, as on the other labels of the app;
    running text (descriptions, effect text, card text in a card button) keeps normal sentence case */
 .mk .chip,.mk .vc,.mk summary,.mk section.card>b,.mk .dbox b,.mk .dk-add b,.mk .opt b,#gl-list .card>b,.modal-btn,.btn-nav-small,.mk .btn,.mk .tile2 b,.mk .pip span,.mk .seg button,.glossary-pill,.modal-card-title{text-transform:capitalize}
@@ -545,8 +545,8 @@ html.layout-mobile #view-playmat .inline-next-btn .ic svg.ic{width:15px;height:1
 .lstage{position:relative;display:grid;grid-template-columns:76px minmax(0,1fr) 76px;grid-template-rows:96px 30px 96px 74px;gap:4px;padding:6px;background:linear-gradient(180deg,var(--ae-panel1,#161b24),var(--ae-panel2,#10141b));border:1px solid var(--ae-line2,#ffffff22);overflow:hidden;font-size:calc(11px*var(--t));user-select:none}
 .ls-side{display:flex;flex-direction:column;gap:4px;min-height:0}.ls-side.b{grid-row:3}
 .ls-zone{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--ae-chip,#1d2430);clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
-.ls-tag{font:800 calc(9px*var(--t))/1 var(--f-display,inherit);letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;color:#fff;background:var(--you);clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%)}
-.ls-zone.cpu .ls-tag{background:var(--cpu)}
+.ls-tag{font:800 calc(9px*var(--t))/1 var(--f-display,inherit);letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;color:var(--you-ink);background:var(--you);clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%)}
+.ls-zone.cpu .ls-tag{background:var(--cpu);color:var(--cpu-ink)}
 .ls-zv{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;min-height:12px;max-width:66px}
 .ls-row{position:relative;display:flex;flex-direction:column;min-width:0;background:#0003;border:1px solid var(--ae-line,#ffffff14)}
 .ls-lab{font:800 calc(9px*var(--t))/1 var(--f-display,inherit);letter-spacing:.1em;text-transform:uppercase;padding:3px 6px;color:var(--you-text)}
@@ -554,7 +554,7 @@ html.layout-mobile #view-playmat .inline-next-btn .ic svg.ic{width:15px;height:1
 .ls-slots{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:0}
 .ls-band{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:4px;background:#0006;border-block:1px solid var(--you)}
 .ls-turn{font:900 italic calc(11px*var(--t))/1 var(--f-display,inherit);color:var(--you-text);margin-right:8px;text-transform:uppercase}
-.ls-stp{font:800 calc(9px*var(--t))/1 var(--f-display,inherit);letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;color:var(--ae-text3,#8a93a3);background:var(--ae-chip,#1d2430);clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%);transition:background .2s,color .2s}
+.ls-stp{font:800 calc(9px*var(--t))/1 var(--f-display,inherit);letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;color:var(--ae-text2,#a9b2c1);background:var(--ae-chip,#1d2430);clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%);transition:background .2s,color .2s}
 .ls-stp.on{background:var(--you);color:var(--you-ink,#04140f)}
 .ls-hand{grid-column:2;display:flex;align-items:center;justify-content:center;gap:6px;background:#0003;border:1px solid var(--ae-line,#ffffff14)}
 .ls-card{position:relative;height:78px;aspect-ratio:63/88;flex:none;border-radius:4px;overflow:hidden;border:1.5px solid var(--ae-line2,#ffffff33);background:var(--ae-card2,#202836)}
@@ -585,7 +585,7 @@ html.layout-mobile #view-playmat .inline-next-btn .ic svg.ic{width:15px;height:1
 .ls-ring{position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;display:grid;place-items:center;font:900 calc(20px*var(--t))/1 var(--f-num,inherit);background:#000b;border:6px solid #ffd447;color:#ffd447}
 .ls-ring[data-c="ok"]{border-color:#2fd27a;color:#2fd27a}.ls-ring[data-c="bad"]{border-color:#ff4d57;color:#ff4d57}
 .ls-coin{position:absolute;left:50%;top:50%;margin:-39px 0 0 -39px}
-.ls-cap{margin-top:6px;min-height:1.4em;font-weight:700;color:var(--you-text,var(--you))}
+.ls-cap{margin-bottom:6px;min-height:1.4em;font-weight:700;color:var(--you-text,var(--you))}
 .ls-sub{margin-top:8px;font:800 calc(10px*var(--t))/1 var(--f-display,inherit);letter-spacing:.1em;text-transform:uppercase;color:var(--ae-text3,#8a93a3)}
 .ls-list{margin:6px 0 0;padding-left:20px;display:grid;gap:2px;font-size:calc(12px*var(--t))}
 .ls-list li.on{color:var(--you-text,var(--you));font-weight:700}

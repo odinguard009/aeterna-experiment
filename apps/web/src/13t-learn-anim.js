@@ -19,7 +19,7 @@ function lsPick(pred) {
 const lsGW = c => c.type === 'Nexus' && (c.families || []).includes('Grandwalker');
 function lsStageHTML() {
   const box = (k, side, label, body) => `<div class="ls-zone ${side}" data-z="${side}:${k}"><span class="ls-tag">${label}</span><span class="ls-zv">${body}</span></div>`;
-  return `<div class="lstage" aria-hidden="true">
+  return `<div class="ls-cap" role="status" aria-live="polite"></div><div class="lstage" aria-hidden="true">
     <div class="ls-side l">${box('life', 'cpu', 'Life', '')}${box('reserve', 'cpu', 'Reserve', '')}</div>
     <div class="ls-row cpu"><span class="ls-lab">CPU Field</span><div class="ls-slots" data-row="cpu"></div></div>
     <div class="ls-side r">${box('deck', 'cpu', 'Deck', '')}${box('trash', 'cpu', 'Trash', '')}</div>
@@ -29,7 +29,7 @@ function lsStageHTML() {
     <div class="ls-side r b">${box('deck', 'you', 'Deck', '')}${box('trash', 'you', 'Trash', '')}${box('burst', 'you', 'Burst', '')}</div>
     <div class="ls-hand" data-row="hand"></div>
     <div class="ls-fx"></div>
-  </div><div class="ls-cap" role="status" aria-live="polite"></div>`;
+  </div>`;   // PF9 item 6: the caption sits above the board, so the sticky dialog buttons never cover it
 }
 /** the stage helpers handed to a chapter script */
 function lsKit(root, run) {

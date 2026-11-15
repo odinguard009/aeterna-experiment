@@ -32,11 +32,11 @@ function applyTheme() {
   // owner 2026-11-15: accent-coloured TEXT (--you-text) is the accent mixed toward black (light mode) or white (dark mode) until it reads at 4.5:1 on the darkest panel of that mode; Yellow and White text were unreadable on light panels
   const mixHex = (h, t, k) => '#' + [1, 3, 5].map(i => Math.round(parseInt(h.slice(i, i + 2), 16) * (1 - k) + parseInt(t.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
   const bg = light ? '#cbd1d9' : '#1e2733', to = light ? '#000000' : '#ffffff';
-  let tx = v; for (let k = 0.1; cr(tx, bg) < 4.5 && k <= 1; k += 0.1) tx = mixHex(v, to, k);
+  let tx = v; for (let k = 0.1; cr(tx, bg) < 5 && k <= 1; k += 0.1) tx = mixHex(v, to, k);   // PF9 item 6: 5:1 on the panel leaves room for the tinted active fills (tab bar, deck ring read 4.1-4.3:1 at 4.5)
   r.style.setProperty('--you-text', tx);
   r.style.setProperty('--you-soft', c.id === 'white' && light ? '#0b1a3022' : v + '40');
   r.style.setProperty('--cpu', c.id === 'red' ? (light ? '#1f6fd9' : '#3a8cf0') : (light ? '#c42b40' : '#d8344b'));
-  r.style.setProperty('--cpu-ink', '#ffffff');
+  r.style.setProperty('--cpu-ink', cr('#ffffff', r.style.getPropertyValue('--cpu')) >= 4.5 ? '#ffffff' : '#000000');   // PF9 item 6: white on the dark-mode blue CPU (player Red) read at 3.4:1
   // U16b: the favicon and the early-paint colour of the loading screen follow the chosen colour
   const ic = /** @type {HTMLLinkElement|null} */ (document.querySelector('link[rel="icon"]'));
   if (ic) { if (!ic.dataset.h) ic.dataset.h = ic.getAttribute('href') || ''; const mix = k => '%23' + [1, 3, 5].map(i => Math.round(parseInt(v.substr(i, 2), 16) * (1 - k) + 255 * k).toString(16).padStart(2, '0')).join(''); ic.setAttribute('href', ic.dataset.h.replace(/%2317b897/gi, '%23' + v.slice(1)).replace(/%239fe8d8/gi, mix(.4))); }

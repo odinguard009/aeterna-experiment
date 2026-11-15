@@ -49,7 +49,7 @@
 .mk .btn:active{transform:translateY(1px) scale(.98)}
 .mk .btn.pri{--bc:var(--you);--bt:var(--you-ink)}
 .mk .btn.yes{--bc:var(--yes);--bt:var(--yes-ink)}
-.mk .btn.dng{--bc:var(--cpu);--bt:#fff}
+.mk .btn.dng{--bc:var(--cpu);--bt:var(--cpu-ink)}
 .mk .btn.sm{height:30px;padding:0 16px;font-size:.78em}
 .mk .btn.lg{height:52px;padding:0 34px;font-size:1em}
 .mk .btn[disabled]{opacity:.4;pointer-events:none}
@@ -456,7 +456,7 @@
 [data-mode="light"] .mk .chip{color:#27303d}
 [data-mode="light"] .mk .chip.on{color:#10151d}
 [data-mode="light"] .mk .btn{--bt:#10151d}
-[data-mode="light"] .mk .btn.pri,[data-mode="light"] .mk .btn.dng{--bt:#fff}
+[data-mode="light"] .mk .btn.pri{--bt:#fff}[data-mode="light"] .mk .btn.dng{--bt:var(--cpu-ink)}
 [data-mode="light"] .mk .btn.pri{--bt:var(--you-ink)}
 [data-mode="light"] .mk .narr{color:#fff}
 .mk .eyebrow,.mk .lbl2,.mk .dgrp,.mk .sec,.mk .zl,.mk table.tb th,.mk .sbox span,.mk .curvelbl,.mk .kpi span{font-size:max(11px,.72em)}
@@ -1080,7 +1080,7 @@
 }
 .mk .bugfab{position:absolute;right:16px;bottom:44px;z-index:6;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 16px 0 12px;border:0;background:var(--chip);color:var(--text2);font:700 .72em var(--f-display);letter-spacing:.06em;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);opacity:.72;transition:opacity .15s,background .15s}
 .mk .bugfab:hover,.mk .bugfab:focus-visible{opacity:1;background:var(--panel);color:var(--text)}
-.mk .bugfab svg,.mk .bugb svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+.mk .bugfab svg,.mk .bugb svg,.mk .pb-bug svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
 .mk .bugb{padding:0 12px}
 .mk .fld{display:flex;flex-direction:column;gap:4px}
 .mk .fld .in{height:auto;min-height:38px;width:100%}
@@ -1091,7 +1091,8 @@
 .mk .bugprog{display:flex;flex-direction:column;gap:6px}
 .mk .okmark{width:64px;height:64px;display:grid;place-items:center;font-size:34px;font-weight:900;background:var(--you);color:var(--you-ink);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);animation:mk-okpop .5s var(--ease)}
 @keyframes mk-okpop{from{transform:scale(.3) rotate(-90deg);opacity:0}}
-@container fr (max-width:700px){.mk .bugfab{right:10px;bottom:72px;width:38px;height:38px;padding:0;justify-content:center;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%)}
+@container fr (max-width:700px){.mk .bugfab{display:none!important}      /* PF9 item 6: the floating button covered page content on a phone; the phone top bar has the bug button (.pb-bug). Revert: delete this rule and the .pb-bug button */
+.mk .bugfab{right:10px;bottom:72px;width:38px;height:38px;padding:0;justify-content:center;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%)}
 .mk .bugfab span{display:none}
 .mk .bugf{padding-left:28px;padding-right:28px}
 .mk .atts .chip{font-size:.78em}

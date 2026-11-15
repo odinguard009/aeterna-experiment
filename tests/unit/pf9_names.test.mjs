@@ -46,3 +46,30 @@ test('4a Deck Builder Look tab at 360 px, larger text: colour labels fit their b
     assert.deepEqual(bad, []);
   } finally { await g.page.setViewportSize(vp); }
 });
+
+test('6a contrast: Learn zone tags and the CPU fill text read at 4.5:1 for every player colour; caption above the board; phone bug button in the top bar', async () => {
+  const vp = g.page.viewportSize();
+  await g.page.setViewportSize({ width: 410, height: 860 });
+  try {
+    const r = await g.page.evaluate(async () => {
+      const keep = { ...THEME }, rgb = s => s.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number);
+      const lum = c => { const f = x => { x /= 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }; const [R, G, B] = rgb(c); return .2126 * f(R) + .7152 * f(G) + .0722 * f(B); };
+      const cr = (a, b) => (Math.max(lum(a), lum(b)) + .05) / (Math.min(lum(a), lum(b)) + .05);
+      BS.switchView('view-howto'); learnOpen(0); await new Promise(r => setTimeout(r, 150));
+      const low = [];
+      for (const mode of ['dark', 'light']) for (const c of THEME_COLS) {
+        setTheme('mode', mode); setTheme('color', c.id);
+        for (const t of document.querySelectorAll('.ls-tag')) { const s = getComputedStyle(t); const x = cr(s.color, s.backgroundColor); if (x < 4.5) low.push(`${mode}/${c.id} ${t.textContent} ${x.toFixed(2)}`); }
+      }
+      const cap = document.querySelector('.ls-cap'), stage = document.querySelector('.lstage');
+      const capFirst = !!(cap && stage && (cap.compareDocumentPosition(stage) & Node.DOCUMENT_POSITION_FOLLOWING));
+      document.querySelector('.modal-btn.cancel')?.click();
+      setTheme('mode', keep.mode); setTheme('color', keep.color);
+      const fab = getComputedStyle(document.getElementById('mk-bugfab')).display, bar = document.querySelector('.phonebar .pb-bug');
+      return { low, capFirst, fab, bar: !!(bar && bar.offsetParent) };
+    });
+    assert.deepEqual(r.low, []);
+    assert.ok(r.capFirst, 'caption sits above the board');
+    assert.equal(r.fab, 'none'); assert.ok(r.bar, 'the phone top bar has the bug button');
+  } finally { await g.page.setViewportSize(vp); }
+});
