@@ -158,3 +158,15 @@ test('I14 BSC25-X04: Right host destroys a Spirit with BP at or below its own, n
     return out;`);
   assert.deepEqual(r, [true, false, true, true, 5000, 0]);
 });
+
+test('I15 BSC25-033: Right host destroys a 10000 BP Spirit only with 4+ cores on it (selfCoresGe); Left host puts 2 Void cores on a "Terra Dragon" Spirit, never on another family', async () => {
+  const r = await ev(`G.cpuRev = 5; const S = f => Object.values(BS.CARDS).find(k => k.type === 'Spirit' && !(k.effects || []).length && k.levels && k.levels[0].cores === 1 && f(k)).id;
+    const td = S(k => (k.families || []).includes('Terra Dragon')), plain = S(k => !(k.families || []).includes('Terra Dragon')), mid = S(k => k.levels[0].bp > 3000 && k.levels[0].bp <= 10000);
+    const a = sp('K-IS1', P, 3), c = sp('K-IS2'), b = sp('BSC25-033', P, 0); BS.combineBrave(P, b, a, 'R'); BS.combineBrave(P, b, c); const out = [];
+    const v1 = sp(mid, O); await BS.fireFxMulti([{ owner: P, trigger: 'ATTACKS', src: a, ctx: { attacker: a } }]); out.push(O.spirits.includes(v1));
+    a.cores = 4; await BS.fireFxMulti([{ owner: P, trigger: 'ATTACKS', src: a, ctx: { attacker: a } }]); out.push(O.spirits.includes(v1));
+    const t = sp(td), q = sp(plain), t0 = t.cores, q0 = q.cores; P.voidCores = 0; G.voidCores = 99;
+    await BS.fireFxMulti([{ owner: P, trigger: 'ATTACKS', src: c, ctx: { attacker: c } }]); out.push(t.cores - t0, q.cores - q0);
+    return out;`);
+  assert.deepEqual(r, [true, false, 2, 0]);
+});

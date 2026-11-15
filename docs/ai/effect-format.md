@@ -675,3 +675,4 @@ Test FS02 (`tests/unit/fx_schema.test.mjs`) compares the schema with the live en
 - v642: match `underName: [names]`: the card has a card with that name under it (pre-advent / Advent Source); BS67-XV05 gives its Lv3 attack lock to Spirits with "The PartnerLion Raon" under them.
 - v643: RETURN_TRASH `from: 'removed'`: return a <match> card from your Removed Zone to the Hand (not with toTop / toBottom / milled); PF5.5 REMOVED-ZONE, test G23b.
 - v644: `braveSide: 'L' | 'R'` on a `braved` triggered effect of an Imagine Brave: the effect is on the host combined on that side only ("When Braved on Left/Right", "During Left/Right Brave"); BRAVE-IMAGINE slice 2, tests I5, I5n.
+- v645: condition `selfCoresGe: N` ("If there are N or more cores on this Spirit"): the cores on the effect's own Spirit (the host for a Brave effect); BSC25-033, test I15.
