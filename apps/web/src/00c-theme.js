@@ -29,6 +29,11 @@ function applyTheme() {
   const lum = h => { const [R, G, B] = [1, 3, 5].map(i => { const x = parseInt(h.slice(i, i + 2), 16) / 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }); return .2126 * R + .7152 * G + .0722 * B; };
   const cr = (a, b) => (Math.max(lum(a), lum(b)) + .05) / (Math.min(lum(a), lum(b)) + .05), ink0 = light && c.lk ? c.lk : c.ink;
   r.style.setProperty('--you-ink', cr(ink0, v) >= 4.5 ? ink0 : '#000000');   // v0.147 audit: the colour's own ink when it reads at 4.5:1, else black (Red, Purple, Blue in dark mode); v0.99 U8a lk: light-mode ink on the darker light colour
+  // owner 2026-11-15: accent-coloured TEXT (--you-text) is the accent mixed toward black (light mode) or white (dark mode) until it reads at 4.5:1 on the darkest panel of that mode; Yellow and White text were unreadable on light panels
+  const mixHex = (h, t, k) => '#' + [1, 3, 5].map(i => Math.round(parseInt(h.slice(i, i + 2), 16) * (1 - k) + parseInt(t.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
+  const bg = light ? '#cbd1d9' : '#1e2733', to = light ? '#000000' : '#ffffff';
+  let tx = v; for (let k = 0.1; cr(tx, bg) < 4.5 && k <= 1; k += 0.1) tx = mixHex(v, to, k);
+  r.style.setProperty('--you-text', tx);
   r.style.setProperty('--you-soft', c.id === 'white' && light ? '#0b1a3022' : v + '40');
   r.style.setProperty('--cpu', c.id === 'red' ? (light ? '#1f6fd9' : '#3a8cf0') : (light ? '#c42b40' : '#d8344b'));
   r.style.setProperty('--cpu-ink', '#ffffff');

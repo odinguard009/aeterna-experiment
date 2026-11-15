@@ -8,7 +8,7 @@ SIM, TRAIN_FIXTURES, STEPS, STEPS_STANDARD, FORMAT_KEY, FORMAT, STANDARD_BLOCKS,
 ## apps/web/src/00b-errors.js (57 lines, ~1.1k tokens) — IN-GAME ERROR CATCHER (v0.59.5, Q1 quality bundle, Aegis idea)
 $, dq, dqa, elq, evT, evC, evV, ERR_LOG, errReport, errNotice, onGameError
 
-## apps/web/src/00c-theme.js (47 lines, ~1k tokens) — THEME (v0.63.0, UI/UX overhaul U1; docs/DESIGN.md section 0)
+## apps/web/src/00c-theme.js (52 lines, ~1.1k tokens) — THEME (v0.63.0, UI/UX overhaul U1; docs/DESIGN.md section 0)
 THEME_KEY, THEME_COLS, THEME, applyTheme, setTheme
 
 ## apps/web/src/00d-cardback.js (2 lines, ~6.4k tokens)

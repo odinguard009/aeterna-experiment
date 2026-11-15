@@ -447,8 +447,8 @@
 @media (prefers-reduced-motion:reduce){.mk *{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 .mk [data-anim="reduced"] *,.mk [data-anim="off"] *{animation-duration:.01ms!important}
-.mk{--you-text:var(--you);--yes-text:var(--yes)}
-[data-mode="light"] .mk{--text2:#39424f;--text3:#4f5a6a;--page-muted:#3d4757;--you-text:color-mix(in srgb,var(--you) 52%,#000);--yes-text:#6e5000;--cw:#6b7686}
+.mk{--yes-text:var(--yes)}
+[data-mode="light"] .mk{--text2:#39424f;--text3:#4f5a6a;--page-muted:#3d4757;--yes-text:#6e5000;--cw:#6b7686}
 [data-mode="light"] .mk .vc{background:color-mix(in srgb,var(--you) 22%,#fff)}
 [data-mode="light"] .mk .vc.warn{background:#ffe9a8;color:#5c4300}
 [data-mode="light"] .mk .vc.bad{background:#ffd3d9;color:#8e1428}

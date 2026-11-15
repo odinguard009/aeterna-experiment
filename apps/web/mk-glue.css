@@ -471,6 +471,7 @@ body[data-view="view-deckbuilder"].mk .bugfab{display:none!important}
 /* deck count ring: yellow under 40 cards, green at 40+ and legal, red when the deck holds an illegal card (number follows the ring) */
 .mk .ring.low .pr{stroke:#ffd447}.mk .ring.ok .pr{stroke:#2fd27a}.mk .ring.bad .pr{stroke:#ff4d57}
 .mk .ring.low b{color:#ffd447}.mk .ring.ok b{color:#2fd27a}.mk .ring.bad b{color:#ff4d57}
+[data-mode="light"] .mk .ring.low b{color:#7a5a00}[data-mode="light"] .mk .ring.ok b{color:#16784a}[data-mode="light"] .mk .ring.bad b{color:#b3202b}
 /* one casing rule for every label (owner review): the first letter of each word is a capital, as on the other labels of the app;
    running text (descriptions, effect text, card text in a card button) keeps normal sentence case */
 .mk .chip,.mk .vc,.mk summary,.mk section.card>b,.mk .dbox b,.mk .dk-add b,.mk .opt b,#gl-list .card>b,.modal-btn,.btn-nav-small,.mk .btn,.mk .tile2 b,.mk .pip span,.mk .seg button,.glossary-pill,.modal-card-title{text-transform:capitalize}
@@ -546,11 +547,11 @@ html.layout-mobile #view-playmat .inline-next-btn .ic svg.ic{width:15px;height:1
 .ls-zone.cpu .ls-tag{background:var(--cpu)}
 .ls-zv{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;min-height:12px;max-width:66px}
 .ls-row{position:relative;display:flex;flex-direction:column;min-width:0;background:#0003;border:1px solid var(--ae-line,#ffffff14)}
-.ls-lab{font:800 calc(9px*var(--t))/1 var(--f-display,inherit);letter-spacing:.1em;text-transform:uppercase;padding:3px 6px;color:var(--you)}
+.ls-lab{font:800 calc(9px*var(--t))/1 var(--f-display,inherit);letter-spacing:.1em;text-transform:uppercase;padding:3px 6px;color:var(--you-text)}
 .ls-row.cpu .ls-lab{color:var(--cpu)}
 .ls-slots{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:0}
 .ls-band{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:4px;background:#0006;border-block:1px solid var(--you)}
-.ls-turn{font:900 italic calc(11px*var(--t))/1 var(--f-display,inherit);color:var(--you);margin-right:8px;text-transform:uppercase}
+.ls-turn{font:900 italic calc(11px*var(--t))/1 var(--f-display,inherit);color:var(--you-text);margin-right:8px;text-transform:uppercase}
 .ls-stp{font:800 calc(9px*var(--t))/1 var(--f-display,inherit);letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;color:var(--ae-text3,#8a93a3);background:var(--ae-chip,#1d2430);clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%);transition:background .2s,color .2s}
 .ls-stp.on{background:var(--you);color:var(--you-ink,#04140f)}
 .ls-hand{grid-column:2;display:flex;align-items:center;justify-content:center;gap:6px;background:#0003;border:1px solid var(--ae-line,#ffffff14)}
@@ -682,7 +683,7 @@ html.layout-mobile .ae-reveal .rv-card{width:clamp(64px,calc(92vw / var(--n) - 1
 /* result screen (2026-11-08 b): big title, reason, both decks with their Key Card, stat tiles */
 .rs{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:4px 0 2px}
 .rs-sub{font:700 calc(11px*var(--t,1))/1 var(--f-display,inherit);letter-spacing:.2em;text-transform:uppercase;opacity:.7}
-.rs-big{font:900 italic calc(46px*var(--t,1))/1 var(--f-display,inherit);letter-spacing:.04em;color:var(--you);text-shadow:0 0 24px color-mix(in srgb,var(--you) 60%,transparent);animation:rsPop .5s cubic-bezier(.2,.9,.3,1.3) both}
+.rs-big{font:900 italic calc(46px*var(--t,1))/1 var(--f-display,inherit);letter-spacing:.04em;color:var(--you-text);text-shadow:0 0 24px color-mix(in srgb,var(--you) 60%,transparent);animation:rsPop .5s cubic-bezier(.2,.9,.3,1.3) both}
 .rs.lose .rs-big{color:var(--cpu);text-shadow:0 0 24px color-mix(in srgb,var(--cpu) 60%,transparent)}
 .rs.draw .rs-big,.rs.watch .rs-big{color:#ffd56b;text-shadow:0 0 20px #ffd56b66}
 .rs-why{font-size:calc(12.5px*var(--t,1));opacity:.85;max-width:52ch}
@@ -770,7 +771,7 @@ html.layout-mobile .ae-reveal.with-dlg .rv-card{width:clamp(52px,calc(92vw / var
 /* Standard (2026-11-09): Burst / Mirage and Soul State areas hidden until asked; the field takes their room */
 #view-playmat .fc-body.side-hidden>.burst-area,#view-playmat .fc-body.side-hidden>.soul-area{display:none}
 #view-playmat .fc-body.side-hidden{grid-template-columns:minmax(0,1fr)!important}#view-playmat .fc-body.side-hidden>.fc-main{grid-column:1/-1!important;width:100%}
-#view-playmat .side-tog{position:absolute;right:6px;top:2px;z-index:5;min-height:24px;padding:3px 10px;white-space:nowrap;font:700 calc(10px*var(--t,1))/1 var(--f-display,inherit);letter-spacing:.06em;text-transform:uppercase;color:var(--you);background:#0b0f16d9;border:1px solid color-mix(in srgb,var(--you) 50%,transparent);clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+#view-playmat .side-tog{position:absolute;right:6px;top:2px;z-index:5;min-height:24px;padding:3px 10px;white-space:nowrap;font:700 calc(10px*var(--t,1))/1 var(--f-display,inherit);letter-spacing:.06em;text-transform:uppercase;color:var(--you-text);background:#0b0f16d9;border:1px solid color-mix(in srgb,var(--you) 50%,transparent);clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
 #view-playmat .fc-main{position:relative}
 html.layout-mobile #view-playmat .side-tog{min-height:32px}
 html.layout-mobile #view-playmat .side-tog::after{content:"";position:absolute;inset:-6px -2px}
