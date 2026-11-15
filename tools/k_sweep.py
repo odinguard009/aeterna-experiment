@@ -9,7 +9,8 @@
       A card with add/set/magic/burst becomes complete (fxComplete true, residual removed); a card with "skip" goes to the
       ledger data/kb/k-sweep.json so it is not listed again and its reason counts as demand for a mechanic.
   python3 tools/k_sweep.py demand      the skip reasons by count (what to build next)
-  --scope s0528 (default; list / twins / demand): only the active wave of the release-date order (tools/release_order.py);
+  --scope s0528 (list / twins / demand): only the active wave of the release-date order (tools/release_order.py);
+  --scope s0528all (default): every post-BS60 wave at once (owner 2026-11-15: post-BS60 cards first, easiest first across waves);
   --scope all: every partial card (the order before 2026-11-12).
   python3 tools/k_sweep.py twins [--apply]
       partial cards whose printed text is the same (case, spaces and line breaks aside) as a complete card of the same type
@@ -36,11 +37,14 @@ def arg(k, d):
     return sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
 def scope():
     """None = no limit; else the ids of the active release-date wave (owner order S-0528, 2026-11-12)"""
-    sc = arg('--scope', 's0528')
+    sc = arg('--scope', 's0528all')
     if sc == 'all': return None
-    if sc != 's0528': sys.exit('--scope must be s0528 or all')
+    if sc not in ('s0528', 's0528all'): sys.exit('--scope must be s0528, s0528all or all')
     import release_order
-    d = release_order.build(); print(f"-- scope s0528: {d['activeWave'] or 'scope complete'} wave", file=sys.stderr)
+    d = release_order.build()
+    if sc == 's0528all':      # owner 2026-11-15: every post-BS60 card before any older card; easiest first across all waves
+        print('-- scope s0528all: every wave from BS60 on', file=sys.stderr); return release_order.scope_ids(d, 'all')
+    print(f"-- scope s0528: {d['activeWave'] or 'scope complete'} wave", file=sys.stderr)
     return release_order.scope_ids(d)
 
 def cmd_list():
