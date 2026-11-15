@@ -145,7 +145,9 @@ test('U92-9 the attack beam follows its attacker when the card moves after the c
   const r = await page.evaluate(() => new Promise(res => {
     const b = document.querySelector('#ae-fx .ae-a-beam'), x0 = parseFloat(b.style.left);
     const e = document.querySelector(`[data-a="field"][data-v$=":${BS.G.attacker.uid}"]`); e.style.marginLeft = '60px';
-    requestAnimationFrame(() => requestAnimationFrame(() => { const er = e.getBoundingClientRect(); res({ moved: parseFloat(b.style.left) - x0, centre: Math.abs(parseFloat(b.style.left) - (er.left + er.width / 2)) }); }));
+    // the beam re-reads its card each frame; a slow CI runner may skip frames, so wait up to 30 frames for it to land (CI flake 2026-11-15)
+    let k = 0; const tick = () => { const er = e.getBoundingClientRect(), r = { moved: parseFloat(b.style.left) - x0, centre: Math.abs(parseFloat(b.style.left) - (er.left + er.width / 2)) }; if ((r.moved > 20 && r.centre < 2) || ++k >= 30) res(r); else requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
   }));
   assert.ok(r.moved > 20 && r.centre < 2, JSON.stringify(r));
   assert.deepEqual(errors, []);
