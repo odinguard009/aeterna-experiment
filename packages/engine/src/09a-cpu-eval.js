@@ -43,7 +43,7 @@ function cpuPlayScore(p, h, W = cpuW(p)) {
    the same FUZZ setting (tools/fuzz.mjs, tests/fuzz-cases). Off in normal play. */
 let FUZZ = {};
 /* owner 2026-11-15 (PF8 p): Easy no longer slips at random (it skipped lethal attacks and read as losing on purpose); Easy = the legacy CPU without the smart layer.
-   G.cpuRev (rules revision, kept in records): 1 = before 2026-11-15 (Easy slips, legacy guard without lethal defence), 2 = v0.237.0, 3 = the human Brave stay prompt (BRAVE_STAY), 4 = Imagine Brave rules (isImagine, 06-rules.js).
+   G.cpuRev (rules revision, kept in records): 1 = before 2026-11-15 (Easy slips, legacy guard without lethal defence), 2 = v0.237.0, 3 = the human Brave stay prompt (BRAVE_STAY), 4 = Imagine Brave rules (isImagine, 06b-brave.js), 5 = Imagine side choice (askBraveSide).
    A record without cpuRev replays as 1, so old records replay as they were played. */
 const cpuSlips = p => !!(G && G.cpuRev < 2 && G.lvl === 'easy' && p.cpu && p.key === 'opponent' && rng() < 0.3);
 function fuzzPick(p, opts) { if (!p || !opts.length || (!FUZZ[p.key] && !cpuSlips(p))) return undefined; const i = Math.floor(rng() * (opts.length + 1)); return i < opts.length ? opts[i] : null; }

@@ -22,7 +22,12 @@ Brave FAQ A4-A6 (targeted query, see roadmap-open PF). Paraphrased in our own wo
 ## Tests
 `tests/unit/mech_imagine_brave.test.mjs` I1-I4 (positive and negative cases).
 
-## Open (slice 2)
-- Side choice prompt (the first side is always Left now; shortcut comment in `combineBrave`).
-- Separate Left / Right Brave conditions and side-gated effects ("When Braved on Left/Right", "During Left/Right Brave") in the card data; cards stay partial until then.
-- Online client: the free-side button is not shown in the online client yet.
+## Slice 2 (rules revision cpuRev 5, 2026-11-15)
+- The first host picks a side: a human is asked Left / Right (`askBraveSide`, the buttons show how many side effects each side has); the CPU and effect-driven combines take the side with more side effects, Left on a tie (`braveAutoSide`). The second host takes the other side and is not asked. Records with cpuRev 4 or less keep "first side is Left" and are never asked.
+- Card data: a `braved` triggered effect can carry `braveSide: 'L' | 'R'` (schema v644); it is on the host combined on that side only (`fxEntries`). "Left/Right" (both sides) needs no field.
+- Tests I5, I5n, I6.
+
+## Open
+- Promote the 97 Imagine Braves: write their side effects with `braveSide` (91 print Left or Right), then mark complete one by one.
+- Side Brave conditions ("Left Brave Condition: Cost 4", 3 cards) and "Spirits braved to the left and right of this Brave" conditions (about 10 cards) are not built.
+- Online client: the free-side button and the side prompt are not shown in the online client yet.

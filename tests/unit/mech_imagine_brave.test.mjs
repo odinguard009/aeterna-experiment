@@ -9,6 +9,8 @@ let g;
 const FIX = [
   { id: 'K-IS1', name: 'Left Lizard', type: 'Spirit', color: 'red', cost: 3, symbols: 1, levels: [{ cores: 1, bp: 2000 }] },
   { id: 'K-IS2', name: 'Right Lizard', type: 'Spirit', color: 'red', cost: 3, symbols: 1, levels: [{ cores: 1, bp: 1000 }] },
+  { id: 'K-IMG2', name: 'Side Imagine', type: 'Brave', color: 'red', cost: 3, symbols: 1, families: ['Imagine'], levels: [{ cores: 0, bp: 3000 }], brave: { bp: 3000, costGe: 3 },
+    effects: [{ trigger: 'ATTACKS', braved: true, braveSide: 'R', actions: [{ do: 'DRAW', n: 1 }] }] },
   { id: 'K-IMG', name: 'Dream Imagine', type: 'Brave', color: 'red', cost: 3, symbols: 1, families: ['Imagine'], levels: [{ cores: 0, bp: 3000 }], brave: { bp: 3000, costGe: 3 } },
 ];
 before(async () => {
@@ -57,4 +59,22 @@ test('I4 the CPU fills the free side of its Imagine Brave in the Main Step', asy
   const r = await ev(`G.cpuRev = 4; G.active = 'player'; const a = sp('K-IS1'), c = sp('K-IS2'), b = sp('K-IMG', P, 0); BS.combineBrave(P, b, a);
     await BS.cpuBrave(P); return { both: a.brave === b && c.brave === b };`);
   assert.deepEqual(r, { both: true });
+});
+test('I5 a side effect (braveSide R) is on the Right host only; the CPU and effects take the side with more side effects', async () => {
+  const r = await ev(`G.cpuRev = 5; const a = sp('K-IS1'), c = sp('K-IS2'), b = sp('K-IMG2', P, 0); BS.combineBrave(P, b, a); BS.combineBrave(P, b, c);
+    const n = x => BS.fxEntries(x).filter(({ e }) => e.braveSide).length; return { sides: a.braveSide + c.braveSide, a: n(a), c: n(c), auto: [BS.braveAutoSide(b), BS.braveAutoSide(BS.mkInst('K-IMG'))] };`);
+  assert.deepEqual(r, { sides: 'RL', a: 1, c: 0, auto: ['R', 'L'] });
+});
+test('I5n a braveSide that is not L or R, or on an effect that is not braved, is refused by the importer', async () => {
+  const r = await g.page.evaluate(() => [{ braved: true, braveSide: 'X' }, { braveSide: 'L' }].map((x, i) => BS.importCards(JSON.stringify([{ id: 'K-BAD' + i, name: 'Bad ' + i, type: 'Brave', color: 'red', cost: 3, symbols: 1, families: ['Imagine'], levels: [{ cores: 0, bp: 3000 }], brave: { bp: 3000, costGe: 3 },
+    effects: [Object.assign({ trigger: 'ATTACKS', actions: [{ do: 'DRAW', n: 1 }] }, x)] }])).ok));
+  assert.deepEqual(r, [0, 0]);
+});
+test('I6 a human picks the side of the first host (cpuRev 5); the second host is not asked; an old record (cpuRev 4) is never asked', async () => {
+  const r = await ev(`const out = []; for (const rev of [5, 4]) { G.cpuRev = rev; P.cpu = false; P.spirits = []; const asked = [];
+      BS.bindHost({ name: 'i6', view() {}, log() {}, async decide(seat, d) { asked.push(d.buttons.map(x => x.label).join('/')); return 'R'; } });
+      const b = sp('K-IMG2', P, 0), a = sp('K-IS1'), c = sp('K-IS2'); const s1 = await BS.askBraveSide(P, b); BS.combineBrave(P, b, a, s1); const s2 = await BS.askBraveSide(P, b); BS.combineBrave(P, b, c, s2);
+      out.push([rev, asked, a.braveSide + c.braveSide]); }
+    BS.bindHost({ name: 'node-board', view() {}, log() {}, async decide(seat, d) { return BS.cpuAnswer(seat, JSON.parse(JSON.stringify(d))); } }); P.cpu = true; return out;`);
+  assert.deepEqual(r, [[5, ['Left/Right (1 side effect)'], 'RL'], [4, [], 'LR']]);
 });

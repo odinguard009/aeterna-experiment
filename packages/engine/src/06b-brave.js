@@ -19,14 +19,25 @@ function braveFits(b, s) {
   return k.type === 'Spirit' && fxMatch(k, { name: bc.name, family: bc.family, costGe: bc.costGe, costLe: bc.costLe });
 }
 const braveTargets = (p, b) => p.spirits.concat(p.nexus).filter(s => braveFits(b, s));
-function combineBrave(p, b, s) {             // from the Field (Spirit form) or straight from the Hand (cost already paid); the Brave's cores move onto the Spirit
+function combineBrave(p, b, s, side) {             // from the Field (Spirit form) or straight from the Hand (cost already paid); the Brave's cores move onto the Spirit
   const nx = CARDS[s.id].type === 'Nexus';   // Saga Brave onto a Grandwalker Nexus: its cores go back to the Reserve first (p. 38)
   if (removeFrom(p.spirits, b)) { if (nx) { p.reserve.n += b.cores; if (b.soul) p.reserve.soul = true; } else { s.cores += b.cores; if (b.soul) s.soul = true; if (b.exhausted) s.exhausted = true; } }
   removeFrom(p.hand, b); removeFrom(p.soulState, b);
   b.cores = 0; b.soul = false; b.exhausted = false; b.heavy = false; b.noAB = false; b.bpMod = 0; b.inSoulState = false; b.mirage = false;
   const two = isImagine(b) ? braveHosts(p, b) : [];
-  s.brave = b; if (isImagine(b)) s.braveSide = two.length && two[0].braveSide === 'L' ? 'R' : 'L';      // shortcut: the first side is always Left (no side prompt yet); add the prompt with the side-gated effects (slice 2)
+  s.brave = b; if (isImagine(b)) s.braveSide = two.length ? (two[0].braveSide === 'L' ? 'R' : 'L') : side || (G.cpuRev >= 5 ? braveAutoSide(b) : 'L');      // the second host takes the other side
   log(`${CARDS[b.id].name} combines with ${poss(p)} ${CARDS[s.id].name} (${nx ? 'Nexus Brave' : 'Brave +' + CARDS[b.id].brave.bp + ' BP'}).`);
+}
+/* Imagine slice 2 (cpuRev 5): the first host picks its side; a side effect (braveSide 'L' / 'R') runs only on the host on that side.
+   A human is asked (askBraveSide); the CPU and effects take the side with more side effects (Left on a tie). */
+const braveSideFx = (b, sd) => (CARDS[b.id].effects || []).filter(e => e.braved && e.braveSide === sd).length;
+const braveAutoSide = b => braveSideFx(b, 'R') > braveSideFx(b, 'L') ? 'R' : 'L';
+async function askBraveSide(p, b) {
+  if (!isImagine(b) || braveHosts(p, b).length || G.cpuRev < 5) return undefined;
+  if (p.cpu) return braveAutoSide(b);
+  const k = CARDS[b.id], fx = sd => braveSideFx(b, sd) ? ` (${braveSideFx(b, sd)} side effect${braveSideFx(b, sd) === 1 ? '' : 's'})` : '';
+  return ask({ title: `🗡 ${k.name}`, peek: true, html: `Combine ${esc(k.name)} on its Left or Right side? The other side stays free for a second Spirit.`, cards: cardIds([b]),
+    buttons: [{ label: 'Left' + fx('L'), cls: 'primary', value: 'L' }, { label: 'Right' + fx('R'), cls: 'primary', value: 'R' }] }, p.key);
 }
 const canSeparate = (p, s) => !!s.brave && (imagineTwo(p, s) || CARDS[s.brave.id].levels.length > 0 && reserveTotal(p) + fieldList(p).reduce((n, f) => n + Math.max(0, spare(f)), 0) >= minCores(CARDS[s.brave.id]));
 const imagineTwo = (p, s) => isImagine(s.brave) && braveHosts(p, s.brave).length > 1;      // the Imagine Brave stays combined with the other side: separating this side needs no cores
@@ -40,12 +51,12 @@ function separateBrave(p, s) {               // Main Step: the Brave becomes a S
   return true;
 }
 const braveAfford = (p, b) => effCost(p, CARDS[b.id]) <= reserveTotal(p) + fieldList(p).reduce((n, f) => n + Math.max(0, spare(f)), 0);
-function braveSummon(p, b, s, plan) {        // Summon a Brave directly combined (manual p. 34): pay its cost, no cores go on the Brave; it is not a Spirit summon
+function braveSummon(p, b, s, plan, side) {        // Summon a Brave directly combined (manual p. 34): pay its cost, no cores go on the Brave; it is not a Spirit summon
   const c = effCost(p, CARDS[b.id]);
   removeFrom(p.hand, b); payCost(p, c, plan);
   b.summonedTurn = G.turnNo;
   log(`${who(p)} ${p.cpu ? 'summons' : 'summon'} ${CARDS[b.id].name} (paid ${c}).`);
-  combineBrave(p, b, s); checkDepletion(p);
+  combineBrave(p, b, s, side); checkDepletion(p);
 }
 function braveRecheck(p, s) {               // the combined Spirit no longer meets the Brave condition: it separates at once (manual p. 35); a Brave that cannot keep Lv1 goes to the Trash (not destroyed)
   const b = s.brave; if (!b) return;

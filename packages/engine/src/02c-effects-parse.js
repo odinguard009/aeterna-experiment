@@ -326,7 +326,7 @@ function parseEffects(arr) {
       if (!Array.isArray(e.actions) || !e.actions.length || e.actions.length > 6) return { error: 'every triggered effect needs 1-6 "actions"' };
       const ar = parseActionList(e.actions); if (ar.error) return { error: ar.error };
       o.actions = ar.actions;
-      if (e.braved === true) o.braved = true;
+      if (e.braved === true) o.braved = true; if (e.braveSide != null) { if (!e.braved || (e.braveSide !== 'L' && e.braveSide !== 'R')) return { error: '"braveSide" is L or R on a braved effect' }; o.braveSide = e.braveSide; }      // Imagine Brave side effects (06b-brave.js)
       if (typeof e.subjBraved === 'string' && e.subjBraved && e.trigger === 'ALLY_ATTACKS') o.subjBraved = e.subjBraved;   // v0.45: "when your <family> Brave Spirit attacks" (Agateram Unleash)                      // [During Brave]: only while a Brave is combined with this Spirit (v0.37)
       if (e.optional) o.optional = true; if (e.once) o.once = true; if (e.sameName) o.sameName = true; if (e.alsoAdvent && e.trigger === 'SUMMONED') o.alsoAdvent = true; if (e.self && (e.trigger === 'EXHAUSTED_FX' || e.trigger === 'SOUL_PLACED' || e.trigger === 'ALLY_LIFE_HIT' || e.trigger === 'ALLY_BLOCKED' || e.trigger === 'ALLY_BATTLE_END')) o.self = true;
       if (e.other === true && /^(ALLY_|RUMBLE_DISCARD$)/.test(e.trigger)) o.other = true; if (e.exOnly === true && e.trigger === 'RUMBLE_DISCARD') o.exOnly = true;      // v0.185 Rumble discard: exOnly = at least one discarded card has an EX Symbol; other = besides the Rumble's own Spirit
