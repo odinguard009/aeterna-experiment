@@ -3392,20 +3392,56 @@
   "image": "BS35-069 (Fixed).jpg",
   "block": "35",
   "saga": 7,
-  "fxComplete": false,
-  "residual": [
-   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
-   "When Braved on Right (When Attacks)",
-   "You can summon a \"Ninja Gale\" family Spirit card from your Hand, without paying the cost.",
-   "When Braved on Left (When Attacks)",
-   "Draw a card.",
-   "Or, destroy an opposing Nexus."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "fxComplete": true,
+  "note": "Partial card from the v0.79.0 bulk playable pass (2026-11-01) until this sweep. Effects written by hand 2026-11-15 (Imagine sweep).",
   "brave": {
    "bp": 3000,
    "costGe": 4
-  }
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Ninja Gale"
+       ]
+      },
+      "from": "hand"
+     }
+    ],
+    "braved": true,
+    "braveSide": "R",
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "DRAW",
+         "n": 1
+        }
+       ],
+       [
+        {
+         "do": "DESTROY",
+         "nexus": true
+        }
+       ]
+      ]
+     }
+    ],
+    "braved": true,
+    "braveSide": "L"
+   }
+  ]
  },
  {
   "id": "BS35-070",
@@ -7850,20 +7886,38 @@
   "image": "BS36-058.jpg",
   "block": "36",
   "saga": 7,
-  "fxComplete": false,
-  "residual": [
-   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
-   "When Braved on Right (When Attacks)",
-   "Send a core from any opposing Spirits to the Reserve.",
-   "When Braved on Left (When Attacks)",
-   "During this turn, give an opposing Spirit -5000 BP.",
-   "Destroy the Spirit that is brought to 0 BP by this effect."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "fxComplete": true,
+  "note": "Partial card from the v0.79.0 bulk playable pass (2026-11-01) until this sweep. Effects written by hand 2026-11-15 (Imagine sweep).",
   "brave": {
    "bp": 2000,
    "costLe": 4
-  }
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1
+     }
+    ],
+    "braved": true,
+    "braveSide": "R"
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 5000,
+      "zeroDestroy": true
+     }
+    ],
+    "braved": true,
+    "braveSide": "L"
+   }
+  ]
  },
  {
   "id": "BS36-059",
@@ -7891,19 +7945,37 @@
   "image": "BS36-059.jpg",
   "block": "36",
   "saga": 7,
-  "fxComplete": false,
-  "residual": [
-   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
-   "When Braved on Right (When Attacks)",
-   "When this Spirit's attack reduces the opposing Life, send an opposing Life to the Reserve.",
-   "When Braved on Left (When Attacks)",
-   "Destroy an opposing 5000 BP or less Spirit."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "fxComplete": true,
+  "note": "Partial card from the v0.79.0 bulk playable pass (2026-11-01) until this sweep. Effects written by hand 2026-11-15 (Imagine sweep).",
   "brave": {
    "bp": 2000,
    "costLe": 3
-  }
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ],
+    "braved": true,
+    "braveSide": "R",
+    "self": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 5000
+     }
+    ],
+    "braved": true,
+    "braveSide": "L"
+   }
+  ]
  },
  {
   "id": "BS36-060",
@@ -8068,20 +8140,43 @@
   "image": "BS36-063.jpg",
   "block": "36",
   "saga": 7,
-  "fxComplete": false,
-  "residual": [
-   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
-   "When Braved on Right (When Attacks)",
-   "Destroy an opposing 6000 BP  or less Spirit.",
-   "When you've done so, destroy an opposing Nexus.",
-   "When Braved on Left (When Attacks)",
-   "During this turn, give an opposing Spirit -4000 BP."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "fxComplete": true,
+  "note": "Partial card from the v0.79.0 bulk playable pass (2026-11-01) until this sweep. Effects written by hand 2026-11-15 (Imagine sweep).",
   "brave": {
    "bp": 4000,
    "costGe": 4
-  }
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 6000
+     },
+     {
+      "do": "DESTROY",
+      "nexus": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "braved": true,
+    "braveSide": "R"
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 4000
+     }
+    ],
+    "braved": true,
+    "braveSide": "L"
+   }
+  ]
  },
  {
   "id": "BS36-064",
@@ -8109,21 +8204,44 @@
   "image": "BS36-064.jpg",
   "block": "36",
   "saga": 7,
-  "fxComplete": false,
-  "residual": [
-   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
-   "When Braved on Right (When Attacks)",
-   "Draw two cards.",
-   "Then, discard two cards from your Hand.",
-   "When Braved on Left (When Attacks)",
-   "Target an opposing Spirit.",
-   "During this turn, that Spirit can't block."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "fxComplete": true,
+  "note": "Partial card from the v0.79.0 bulk playable pass (2026-11-01) until this sweep. Effects written by hand 2026-11-15 (Imagine sweep).",
   "brave": {
    "bp": 3000,
    "costLe": 4
-  }
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 2,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "braved": true,
+    "braveSide": "R"
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CANT_ATTACK_BLOCK",
+      "n": 1,
+      "turn": true
+     }
+    ],
+    "braved": true,
+    "braveSide": "L"
+   }
+  ]
  },
  {
   "id": "BS36-065",
@@ -8151,19 +8269,38 @@
   "image": "BS36-065.jpg",
   "block": "36",
   "saga": 7,
-  "fxComplete": false,
-  "residual": [
-   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
-   "When Braved on Right (When Attacks)",
-   "Discard three cards from the opposing decktop.",
-   "When Braved on Left (When Attacks)",
-   "Return an opposing Cost 4 or less Spirit to the decktop."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "fxComplete": true,
+  "note": "Partial card from the v0.79.0 bulk playable pass (2026-11-01) until this sweep. Effects written by hand 2026-11-15 (Imagine sweep).",
   "brave": {
    "bp": 3000,
    "costGe": 4
-  }
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": 3
+     }
+    ],
+    "braved": true,
+    "braveSide": "R"
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckTop",
+      "kind": "spirit",
+      "costLe": 4
+     }
+    ],
+    "braved": true,
+    "braveSide": "L"
+   }
+  ]
  },
  {
   "id": "BS36-066",
@@ -12433,19 +12570,46 @@
   "image": "BS37-073.jpg",
   "block": "37",
   "saga": 7,
-  "fxComplete": false,
-  "residual": [
-   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
-   "When Braved on Right (When Attacks)",
-   "You can summon a Cost 4 or less Spirit card from your Hand, without paying the cost.",
-   "When Braved on Left (When Attacks)",
-   "Send a core from any opposing Spirit to their Reserve, and draw a card."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "fxComplete": true,
+  "note": "Partial card from the v0.79.0 bulk playable pass (2026-11-01) until this sweep. Effects written by hand 2026-11-15 (Imagine sweep).",
   "brave": {
    "bp": 4000,
    "costGe": 5
-  }
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "type": "Spirit"
+      },
+      "from": "hand",
+      "costLe": 4
+     }
+    ],
+    "braved": true,
+    "braveSide": "R",
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "braved": true,
+    "braveSide": "L"
+   }
+  ]
  },
  {
   "id": "BS37-074",
@@ -21640,19 +21804,35 @@
   "image": "BS39-049.jpg",
   "block": "39",
   "saga": 7,
-  "fxComplete": false,
-  "residual": [
-   "This Brave can't exhaust, and while in Spirit condition, can't attack nor block.",
-   "[LV1] (When Summoned)",
-   "Destroy an opposing braved Brave.",
-   "During Left/Right Brave (When Attacks)",
-   "Draw a card."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "fxComplete": true,
+  "note": "Partial card from the v0.79.0 bulk playable pass (2026-11-01) until this sweep. Effects written by hand 2026-11-15 (Imagine sweep).",
   "brave": {
    "bp": 6000,
    "costGe": 6
-  }
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_BRAVE"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "braved": true
+   }
+  ]
  },
  {
   "id": "BS39-050",
@@ -21715,19 +21895,37 @@
   "image": "BS39-051.jpg",
   "block": "39",
   "saga": 7,
-  "fxComplete": false,
-  "residual": [
-   "This Brave can't exhaust, and while in Spirit condition, can't attack nor block.",
-   "[LV1] (When Summoned)",
-   "Send a core from any opposing Spirit/Ultimate to the Reserve.",
-   "During Left/Right Brave (When Attacks)",
-   "Destroy an opposing exhausted Spirit."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "fxComplete": true,
+  "note": "Partial card from the v0.79.0 bulk playable pass (2026-11-01) until this sweep. Effects written by hand 2026-11-15 (Imagine sweep).",
   "brave": {
    "bp": 6000,
    "costGe": 6
-  }
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "exhaustedOnly": true
+     }
+    ],
+    "braved": true
+   }
+  ]
  },
  {
   "id": "BS39-052",
@@ -21753,19 +21951,39 @@
   "image": "BS39-052.jpg",
   "block": "39",
   "saga": 7,
-  "fxComplete": false,
-  "residual": [
-   "This Brave can't exhaust, and while in Spirit condition, can't attack nor block.",
-   "[LV1] (When Summoned)",
-   "Return an opposing exhausted Spirit to the Hand.",
-   "During Left/Right Brave (When Attacks)",
-   "Put a core from the Void to this Spirit."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "fxComplete": true,
+  "note": "Partial card from the v0.79.0 bulk playable pass (2026-11-01) until this sweep. Effects written by hand 2026-11-15 (Imagine sweep).",
   "brave": {
    "bp": 6000,
    "costGe": 6
-  }
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "exhaustedOnly": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ],
+    "braved": true
+   }
+  ]
  },
  {
   "id": "BS39-053",
@@ -21952,19 +22170,43 @@
   "image": "BS39-057.jpg",
   "block": "39",
   "saga": 7,
-  "fxComplete": false,
-  "residual": [
-   "This Brave can't exhaust, and while in Spirit condition, can't attack nor block.",
-   "[LV1] (When Summoned)",
-   "During this turn, an opposing Spirit can't attack/block.",
-   "During Left/Right Brave (When Attacks)",
-   "Return a Yellow Magic card from your Trash to the Hand."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "fxComplete": true,
+  "note": "Partial card from the v0.79.0 bulk playable pass (2026-11-01) until this sweep. Effects written by hand 2026-11-15 (Imagine sweep).",
   "brave": {
    "bp": 6000,
    "costGe": 6
-  }
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "CANT_ATTACK_BLOCK",
+      "n": 1,
+      "turn": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "type": "Magic",
+       "color": [
+        "yellow"
+       ]
+      },
+      "anyType": true
+     }
+    ],
+    "braved": true
+   }
+  ]
  },
  {
   "id": "BS39-058",
@@ -22029,20 +22271,47 @@
   "image": "BS39-059.jpg",
   "block": "39",
   "saga": 7,
-  "fxComplete": false,
-  "residual": [
-   "This Brave can't exhaust, and while in Spirit condition, can't attack nor block.",
-   "[LV1] (When Summoned)",
-   "Destroy two opposing Cost 3 or less Spirits.",
-   "During Left/Right Brave (When Attacks)",
-   "Draw two cards.",
-   "Then, discard two cards from your Hand."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "fxComplete": true,
+  "note": "Partial card from the v0.79.0 bulk playable pass (2026-11-01) until this sweep. Effects written by hand 2026-11-15 (Imagine sweep).",
   "brave": {
    "bp": 6000,
    "costGe": 6
-  }
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 3
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 3
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 2,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "braved": true
+   }
+  ]
  },
  {
   "id": "BS39-060",
@@ -26705,16 +26974,35 @@
    "bp": 5000,
    "costGe": 4
   },
-  "fxComplete": false,
-  "residual": [
-   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
-   "When Braved on the Right (When Attacks)",
-   "The opponent discards a card from their Hand.",
-   "When Braved on the Left (When Attacks)",
-   "Return an opposing Cost 6 or less Spirit to the Hand."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki. Effects written by hand 2026-11-15 (Imagine sweep).",
+  "rcode": "M",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "OPP_DISCARD",
+      "n": 1
+     }
+    ],
+    "braved": true,
+    "braveSide": "R"
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "costLe": 6
+     }
+    ],
+    "braved": true,
+    "braveSide": "L"
+   }
+  ]
  },
  {
   "id": "BSC25-036",

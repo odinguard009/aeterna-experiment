@@ -86,3 +86,40 @@ test('I7 a real card (BS36-057): the Right host attacking draws, the Left host a
     return out;`);
   assert.deepEqual(r, [['R', 1, 0], ['L', 0, 1]]);
 });
+// Imagine sweep 2026-11-15: real cards with one effect per side; each side fires only on its own host.
+test('I8 BS36-059: only the Right host\'s unblocked attack sends one more opposing Life to the Reserve; the Left host attacking destroys a 5000 BP or less Spirit', async () => {
+  const r = await ev(`G.cpuRev = 5; const a = sp('K-IS1'), c = sp('K-IS2'), b = sp('BS36-059', P, 0); BS.combineBrave(P, b, a, 'R'); BS.combineBrave(P, b, c);
+    O.life = 5; const out = [];
+    for (const x of [a, c]) { const l0 = O.life; await BS.fireFx(P, 'ALLY_LIFE_HIT', null, { attacker: x }); out.push([x.braveSide, l0 - O.life]); }
+    const t = sp('K-IS1', O, 1); const n0 = O.spirits.length;
+    await BS.fireFxMulti([{ owner: P, trigger: 'ATTACKS', src: a, ctx: { attacker: a } }]); out.push(['R-atk', n0 - O.spirits.length]);
+    await BS.fireFxMulti([{ owner: P, trigger: 'ATTACKS', src: c, ctx: { attacker: c } }]); out.push(['L-atk', n0 - O.spirits.length]);
+    return out;`);
+  assert.deepEqual(r, [['R', 1], ['L', 0], ['R-atk', 0], ['L-atk', 1]]);
+});
+test('I9 BS36-065: the Right host attacking discards three opposing decktop cards; the Left host attacking returns an opposing Cost 4 or less Spirit to the decktop', async () => {
+  const r = await ev(`G.cpuRev = 5; const a = sp('K-IS1'), c = sp('K-IS2'), b = sp('BS36-065', P, 0); BS.combineBrave(P, b, a, 'R'); BS.combineBrave(P, b, c);
+    O.deck = [1, 2, 3, 4, 5].map(() => BS.mkInst('K-IS2')); const t = sp('K-IS1', O, 1); const out = [];
+    for (const x of [a, c]) { const d0 = O.deck.length, t0 = O.trash.length, s0 = O.spirits.length;
+      await BS.fireFxMulti([{ owner: P, trigger: 'ATTACKS', src: x, ctx: { attacker: x } }]);
+      out.push([x.braveSide, O.trash.length - t0, s0 - O.spirits.length, O.deck.length - d0]); }
+    return { out, top: O.deck[0] === t || O.deck[0].uid === t.uid };`);
+  assert.deepEqual(r, { out: [['R', 3, 0, -3], ['L', 0, 1, 1]], top: true });
+});
+test('I10 SD34-X01: the Right host destroys an opposing exhausted Spirit and gains a core; the Left host exhausts an opposing Spirit and draws', async () => {
+  const r = await ev(`G.cpuRev = 5; const a = sp('K-IS1'), c = sp('K-IS2'), b = sp('SD34-X01', P, 0); BS.combineBrave(P, b, a, 'R'); BS.combineBrave(P, b, c);
+    P.deck = [BS.mkInst('K-IS1'), BS.mkInst('K-IS1')]; const e = sp('K-IS1', O, 1); e.exhausted = true; const f = sp('K-IS2', O, 1); const out = [];
+    for (const x of [a, c]) { const s0 = O.spirits.length, h0 = P.hand.length, k0 = x.cores, ex0 = O.spirits.filter(s => s.exhausted).length;
+      await BS.fireFxMulti([{ owner: P, trigger: 'ATTACKS', src: x, ctx: { attacker: x } }]);
+      out.push([x.braveSide, s0 - O.spirits.length, x.cores - k0, P.hand.length - h0, O.spirits.filter(s => s.exhausted).length - ex0]); }
+    return out;`);
+  assert.deepEqual(r, [['R', 1, 1, 0, -1], ['L', 0, 0, 1, 1]]);
+});
+test('I11 BS36-063: the Right host destroys an opposing Nexus only after it destroyed a 6000 BP or less Spirit; the Left host destroys no Nexus', async () => {
+  const r = await ev(`G.cpuRev = 5; const a = sp('K-IS1'), c = sp('K-IS2'), b = sp('BS36-063', P, 0); BS.combineBrave(P, b, a, 'R'); BS.combineBrave(P, b, c);
+    const out = [], run = async (x, withSpirit) => { O.spirits = []; O.nexus = [BS.mkInst('BS01-108')]; if (withSpirit) sp('K-IS1', O, 1);
+      await BS.fireFxMulti([{ owner: P, trigger: 'ATTACKS', src: x, ctx: { attacker: x } }]); out.push([x.braveSide, withSpirit, O.spirits.length, O.nexus.length]); };
+    await run(a, true); await run(a, false); await run(c, false);
+    return out;`);
+  assert.deepEqual(r, [['R', true, 0, 0], ['R', false, 0, 1], ['L', false, 0, 1]]);
+});

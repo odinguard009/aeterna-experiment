@@ -15265,14 +15265,6 @@
   "M_OPTIONAL",
   "T_ATTACKS"
  ],
- "BS35-069": [
-  "A_DESTROY_NEXUS",
-  "A_EXHAUST",
-  "A_SUMMON_FREE",
-  "K_BRAVE",
-  "M_OPTIONAL",
-  "T_ATTACKS"
- ],
  "BS35-070": [
   "A_DESTROY_BP",
   "A_EXHAUST",
@@ -15787,19 +15779,6 @@
   "M_REPLACEMENT",
   "T_ATTACKS"
  ],
- "BS36-058": [
-  "A_BP_MINUS",
-  "A_EXHAUST",
-  "K_BRAVE",
-  "T_ATTACKS"
- ],
- "BS36-059": [
-  "A_EXHAUST",
-  "A_LIFE_TO_RESERVE",
-  "K_BRAVE",
-  "T_ALLY_LIFE_HIT",
-  "T_ATTACKS"
- ],
  "BS36-061": [
   "A_EXHAUST",
   "K_BRAVE",
@@ -15811,25 +15790,6 @@
   "A_SUMMON_FREE",
   "K_BRAVE",
   "M_OPTIONAL",
-  "T_ATTACKS"
- ],
- "BS36-063": [
-  "A_BP_MINUS",
-  "A_DESTROY_NEXUS",
-  "A_EXHAUST",
-  "K_BRAVE",
-  "M_IF_YOU_DO",
-  "T_ATTACKS"
- ],
- "BS36-064": [
-  "A_EXHAUST",
-  "K_BRAVE",
-  "M_THEN",
-  "T_ATTACKS"
- ],
- "BS36-065": [
-  "A_EXHAUST",
-  "K_BRAVE",
   "T_ATTACKS"
  ],
  "BS36-066": [
@@ -16313,13 +16273,6 @@
   "K_BRAVE",
   "K_ULTIMATE",
   "S_MUST_BLOCK",
-  "T_ATTACKS"
- ],
- "BS37-073": [
-  "A_EXHAUST",
-  "A_SUMMON_FREE",
-  "K_BRAVE",
-  "M_OPTIONAL",
   "T_ATTACKS"
  ],
  "BS37-074": [
@@ -17601,13 +17554,6 @@
   "K_ULTIMATE",
   "T_SUMMONED"
  ],
- "BS39-049": [
-  "A_EXHAUST",
-  "C_LEVEL",
-  "K_BRAVE",
-  "T_ATTACKS",
-  "T_SUMMONED"
- ],
  "BS39-050": [
   "A_EXHAUST",
   "A_RETURN_TRASH",
@@ -17615,22 +17561,6 @@
   "K_BRAVE",
   "M_OPTIONAL",
   "T_ALLY_SUMMONED"
- ],
- "BS39-051": [
-  "A_EXHAUST",
-  "C_LEVEL",
-  "K_BRAVE",
-  "K_ULTIMATE",
-  "T_ATTACKS",
-  "T_SUMMONED"
- ],
- "BS39-052": [
-  "A_EXHAUST",
-  "A_VOID",
-  "C_LEVEL",
-  "K_BRAVE",
-  "T_ATTACKS",
-  "T_SUMMONED"
  ],
  "BS39-053": [
   "A_EXHAUST",
@@ -17665,28 +17595,10 @@
   "K_ULTIMATE",
   "T_ATTACKS"
  ],
- "BS39-057": [
-  "A_CANT_ATTACK_BLOCK",
-  "A_EXHAUST",
-  "A_RETURN_TRASH",
-  "A_TRASH_TO_RESERVE",
-  "C_LEVEL",
-  "K_BRAVE",
-  "T_ATTACKS",
-  "T_SUMMONED"
- ],
  "BS39-058": [
   "A_EXHAUST",
   "K_BRAVE",
   "T_ATTACKS"
- ],
- "BS39-059": [
-  "A_EXHAUST",
-  "C_LEVEL",
-  "K_BRAVE",
-  "M_THEN",
-  "T_ATTACKS",
-  "T_SUMMONED"
  ],
  "BS39-061": [
   "A_EXHAUST",
@@ -18287,12 +18199,6 @@
  ],
  "BSC25-034": [
   "A_DESTROY_BP",
-  "A_EXHAUST",
-  "K_BRAVE",
-  "T_ATTACKS"
- ],
- "BSC25-035": [
-  "A_DISCARD_OPP",
   "A_EXHAUST",
   "K_BRAVE",
   "T_ATTACKS"
@@ -27177,12 +27083,6 @@
   "T_DESTROYED",
   "T_DURING_BRAVE",
   "T_SUMMONED"
- ],
- "BS46-083": [
-  "A_EXHAUST",
-  "K_BRAVE",
-  "K_ULTIMATE",
-  "T_ATTACKS"
  ],
  "BS46-084": [
   "A_VOID",
@@ -91800,12 +91700,6 @@
   "A_EXHAUST",
   "K_ULTIMATE",
   "M_REPLACEMENT"
- ],
- "SD34-X01": [
-  "A_EXHAUST",
-  "A_VOID",
-  "K_BRAVE",
-  "T_ATTACKS"
  ],
  "SD35-001": [
   "C_LEVEL",

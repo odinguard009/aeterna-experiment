@@ -15214,17 +15214,25 @@
   "image": "Blade Beast Demon God.jpg",
   "block": "46",
   "saga": 9,
-  "fxComplete": false,
-  "residual": [
-   "This Brave doesn't exhaust and, while in Spirit form, can't attack nor block.",
-   "During Left/Right Brave (When Attacks)",
-   "When only the opposing Spirit/Ultimate is destroyed by BP comparison, send an opposing Life to their Trash."
-  ],
-  "note": "Partial card (v0.79.0 bulk playable pass 2026-11-01): printed text only, effects not wired; staging record kept in data/import for a later compiler pass.",
+  "fxComplete": true,
+  "note": "Partial card from the v0.79.0 bulk playable pass (2026-11-01) until this sweep. Effects written by hand 2026-11-15 (Imagine sweep).",
   "brave": {
    "bp": 3000,
    "costGe": 3
-  }
+  },
+  "effects": [
+   {
+    "trigger": "BATTLE_WIN",
+    "actions": [
+     {
+      "do": "OPP_LIFE_TO_TRASH",
+      "n": 1
+     }
+    ],
+    "braved": true,
+    "attackingOnly": true
+   }
+  ]
  },
  {
   "id": "BS46-084",
