@@ -17578,14 +17578,6 @@
   "K_ULTIMATE",
   "S_UNAFFECTED"
  ],
- "BS39-055": [
-  "A_EXHAUST",
-  "C_LEVEL",
-  "K_BRAVE",
-  "K_ULTIMATE",
-  "T_ATTACKS",
-  "T_SUMMONED"
- ],
  "BS39-056": [
   "A_EXHAUST",
   "A_SYMBOL",
@@ -18308,16 +18300,6 @@
   "M_OPTIONAL",
   "T_ATTACKS",
   "T_SUMMONED"
- ],
- "BSC25-X04": [
-  "A_BP_PLUS",
-  "A_DISCARD_OPP",
-  "A_EXHAUST",
-  "K_BRAVE",
-  "K_BURST",
-  "K_ULTIMATE",
-  "M_BY_DOING",
-  "T_ATTACKS"
  ],
  "BSC25-X05": [
   "A_EXHAUST",
@@ -26156,12 +26138,6 @@
   "A_VOID",
   "K_GRANDWALKER",
   "K_ULTIMATE"
- ],
- "BS45-079": [
-  "A_EXHAUST",
-  "K_BRAVE",
-  "K_ULTIMATE",
-  "T_ATTACKS"
  ],
  "BS45-081": [
   "A_EXHAUST",
@@ -83514,9 +83490,6 @@
   "C_LEVEL",
   "T_SUMMONED"
  ],
- "KF-12": [
-  "A_BP_PLUS"
- ],
  "KF-13": [
   "A_DESTROY_BP",
   "C_LEVEL",
@@ -90918,13 +90891,6 @@
   "K_ULTIMATE",
   "T_ATTACKS",
   "T_SUMMONED"
- ],
- "SD22-004": [
-  "A_VOID",
-  "C_LEVEL",
-  "K_HIGH_SPEED",
-  "K_ULTIMATE",
-  "T_DESTROYED"
  ],
  "SD22-007": [
   "A_BP_PLUS",
