@@ -55,11 +55,12 @@ const termCase = s => titleCase(String(s == null ? '' : s).replace(/_/g, ' ').sp
 /* v0.26 seeded randomness: every match has a seed (G.rec.seed), so the same seed + decks + inputs replay the same match (idea from the Aegis input record). mulberry32. */
 let RNG_STATE = 1;
 /* Aeterna house rule (owner, 2026-10-21): the Key Card — one card per deck (any type since 2026-11-08) marked in the deck builder; while no copy of it is
-   in the Hand or on the Field, draws from the Deck favour its copies. 2x per copy to start, sized by cpu_bench (docs/mechanics/key-spirit.md). */
-const KEY_WEIGHT = 2;
+   in the Hand or on the Field, a draw from the Deck takes a Key copy with KEY_WEIGHT times the natural chance (owner 2026-11-15: +20%, was 2x per copy; docs/mechanics/key-spirit.md). */
+const KEY_WEIGHT = 1.2;
 function seedRng(seed) { RNG_STATE = (seed >>> 0) || 1; }
 function rng() { let t = RNG_STATE = (RNG_STATE + 0x6D2B79F5) | 0; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
-const newSeed = () => (Math.floor(Math.random() * 4294967295) >>> 0) || 1;
+/* owner 2026-11-15: match seeds come from the browser's cryptographic source; Math.random only where crypto is missing */
+const newSeed = () => { try { const a = new Uint32Array(1); globalThis.crypto.getRandomValues(a); return a[0] || 1; } catch (e) { return (Math.floor(Math.random() * 4294967295) >>> 0) || 1; } };
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function removeFrom(arr, x) { const i = arr.indexOf(x); if (i >= 0) arr.splice(i, 1); return i >= 0; }
 

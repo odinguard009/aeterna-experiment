@@ -1,5 +1,5 @@
 // v0.103.0: Key Card (Aeterna house rule, roadmap U/I queue): one Spirit card per deck marked in the deck builder; while no copy
-// of it is in the Hand or on the Field, draws from the Deck favour its copies (KEY_WEIGHT = 2 per copy vs 1). Covered here by unit
+// of it is in the Hand or on the Field, draws from the Deck favour its copies (KEY_WEIGHT = 1.2 times the natural chance, owner 2026-11-15). Covered here by unit
 // tests + a full headless replay; NOT by a scenario JSON (documented decision: the scenario format models card boards, not deck
 // sequences / draw steps — tests/scenarios/* has no deck or draw-step knob).
 import { test, before, after } from 'node:test';
@@ -121,19 +121,26 @@ test('KEY-4 weighted draws: deterministic per seed, inactive while a copy sits i
   assert.ok(r.sr, 'after the copy leaves the Hand the weighted rule applies again (seed ' + r.sr + ')');
 });
 
-test('KEY-5 the favour is measurable but modest (2x per copy vs 1: ~13.9% first draw vs ~7.5% natural)', async () => {
+test('KEY-5 the favour is +20%: 3 copies in 40 cards are drawn ~9% of the time instead of 7.5% (10,000 seeded draws)', async () => {
   const r = await ev(new Function(RNG_JS + SETUP_JS + `
     const otherFirstDeck = () => mkDeck([OTHER].concat(Array(3).fill(K)).concat(Array(36).fill(OTHER)));
     let picks = 0, nat = 0;
-    for (let s = 1; s <= 100; s++) {
+    for (let s = 1; s <= 10000; s++) {
       BS.seedRng(s); otherFirstDeck(); p.keySpirit = K; BS.draw(p, 1); if (p.hand[0].id === K) picks++;
-      BS.seedRng(s); otherFirstDeck(); p.keySpirit = null; BS.draw(p, 1); if (p.hand[0].id === K) nat++;
+      if (s <= 100) { BS.seedRng(s); otherFirstDeck(); p.keySpirit = null; BS.draw(p, 1); if (p.hand[0].id === K) nat++; }
     }
     return { picks, nat };
   `));
   assert.ok(errors.length === 0, 'page errors: ' + errors.join(' | '));
-  assert.ok(r.picks >= 8 && r.picks <= 20, 'weighted first-draw rate ~14% (got ' + r.picks + '%)');
+  assert.ok(r.picks >= 800 && r.picks <= 1000, 'weighted first-draw rate 9% = 1.2 x 7.5% (got ' + r.picks + ' of 10000)');
+  assert.ok(r.picks < 1100, 'the old 2x weight (13.9%) is gone');
   assert.equal(r.nat, 0, 'an unweighted draw takes the other-front deck\'s first card, never the buried key');
+});
+
+test('KEY-10 match seeds come from crypto.getRandomValues', async () => {
+  const r = await ev(() => { const a = new Set(); for (let i = 0; i < 50; i++) a.add(BS.newSeed()); let called = 0; const keep = crypto.getRandomValues.bind(crypto); crypto.getRandomValues = x => { called++; return keep(x); }; BS.newSeed(); crypto.getRandomValues = keep; return { n: a.size, called }; });
+  assert.equal(r.called, 1, 'newSeed reads the crypto source');
+  assert.ok(r.n >= 49, '50 seeds are (almost) all different: ' + r.n);
 });
 
 test('KEY-6 the port record carries both keys (keyW) and a full match replays identically with them', async () => {
@@ -141,7 +148,7 @@ test('KEY-6 the port record carries both keys (keyW) and a full match replays id
   assert.ok(a.over, 'the keyed match finishes: ' + JSON.stringify(a.errors));
   assert.equal(a.port.keyA, '26RSD01-001', 'seat A key from the prebuilt id');
   assert.equal(a.port.keyB, '26RSD02-001', 'seat B key from the prebuilt id');
-  assert.equal(a.port.keyW, 2, 'the weight rides in the record');
+  assert.equal(a.port.keyW, 1.2, 'the weight rides in the record');
   const rep = await replayPort(a.port, { timeoutMs: 60000 });
   assert.equal(rep.ok, true, rep.reason);
   assert.equal(rep.same, true, 'the recorded match replays to the same hash with its keys');

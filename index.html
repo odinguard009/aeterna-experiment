@@ -3148,7 +3148,7 @@ html:not(.layout-pc) #view-playmat .field-row.fixed-slots>.fslot:last-child{marg
   <div class="card flat hdcard lib-hd" style="margin:16px 20px 0"><div class="grow"><span class="eyebrow" id="lib-eyebrow">Library</span><h2 class="hd" id="lib-title">All Cards</h2><span class="sub" id="lib-sub">Search and filter the whole card data. Click a card for its page.</span></div>
     <div class="row lib-ctl" style="gap:8px;flex-wrap:nowrap;flex:0 0 auto"><div class="seg" role="group" aria-label="Library view" id="lib-tabs"><button data-a="lib-tab" data-v="cards" aria-pressed="true">Cards</button><button data-a="lib-tab" data-v="lore" aria-pressed="false">Lore</button></div>
     <button class="btn sm" id="lib-min" data-a="lib-min" aria-pressed="false" title="Hide the header and the filter rows to see more cards">▲ Hide filters</button></div>
-    <span id="lib-chips" class="row" style="gap:8px"><button class="chip on" id="lib-complete" data-a="lib-complete" aria-pressed="true">Complete Effects Only</button><button class="chip" id="lib-alt" data-a="lib-alt" aria-pressed="false">Alt art</button><button class="chip" id="lib-partly" data-a="lib-partly" aria-pressed="false"><b style="color:var(--yes-text)">!</b> Partly Implemented</button></span></div>
+    <span id="lib-chips" class="row" style="gap:8px"><button class="chip on" id="lib-complete" data-a="lib-complete" aria-pressed="true">Complete Effects Only</button><button class="chip" id="lib-partly" data-a="lib-partly" aria-pressed="false"><b style="color:var(--yes-text)">!</b> Partly Implemented</button></span></div>
   <section id="lib-cards-pane" class="bpool" style="border:0;display:flex;flex-direction:column;min-height:0;flex:1">
     <div class="btool" id="lib-tbar">
       <div class="r1"><div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="lib-search" class="in" type="search" placeholder="Search name, code or text" aria-label="Search cards" autocomplete="off" spellcheck="false" style="width:100%"></div>
@@ -3277,11 +3277,12 @@ const termCase = s => titleCase(String(s == null ? '' : s).replace(/_/g, ' ').sp
 /* v0.26 seeded randomness: every match has a seed (G.rec.seed), so the same seed + decks + inputs replay the same match (idea from the Aegis input record). mulberry32. */
 let RNG_STATE = 1;
 /* Aeterna house rule (owner, 2026-10-21): the Key Card — one card per deck (any type since 2026-11-08) marked in the deck builder; while no copy of it is
-   in the Hand or on the Field, draws from the Deck favour its copies. 2x per copy to start, sized by cpu_bench (docs/mechanics/key-spirit.md). */
-const KEY_WEIGHT = 2;
+   in the Hand or on the Field, a draw from the Deck takes a Key copy with KEY_WEIGHT times the natural chance (owner 2026-11-15: +20%, was 2x per copy; docs/mechanics/key-spirit.md). */
+const KEY_WEIGHT = 1.2;
 function seedRng(seed) { RNG_STATE = (seed >>> 0) || 1; }
 function rng() { let t = RNG_STATE = (RNG_STATE + 0x6D2B79F5) | 0; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
-const newSeed = () => (Math.floor(Math.random() * 4294967295) >>> 0) || 1;
+/* owner 2026-11-15: match seeds come from the browser's cryptographic source; Math.random only where crypto is missing */
+const newSeed = () => { try { const a = new Uint32Array(1); globalThis.crypto.getRandomValues(a); return a[0] || 1; } catch (e) { return (Math.floor(Math.random() * 4294967295) >>> 0) || 1; } };
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function removeFrom(arr, x) { const i = arr.indexOf(x); if (i >= 0) arr.splice(i, 1); return i >= 0; }
 
@@ -12476,15 +12477,15 @@ function releaseStandby(force) {
 const poss = p => (p.key === 'player' && !p.cpu ? 'Your' : p.name + "'s");
 const who = p => (p.key === 'player' && !p.cpu ? 'You' : p.name);
 
-/* Key Card draws (Aeterna house rule, v0.103.0): while a deck's marked Key Card has no copy in the Hand or on the Field,
-   every draw from the Deck favours its copies (weight KEY_WEIGHT per copy vs 1). The weighted pick reads the seeded RNG exactly
-   once, and only while the rule is active, so decks without a Key Card draw exactly as before (replay/sim determinism). */
+/* Key Card draws (house rule; owner 2026-11-15: +20%): with no copy in Hand or Field a draw takes a Key copy at KEY_WEIGHT x its
+   natural chance, else a non-Key card; one rng() read, only while active (decks without a Key draw as before). */
 const keyDrawActive = p => !!p.keySpirit && !(G && G.over) && !p.hand.some(h => h.id === p.keySpirit) && !fieldList(p).some(f => f.id === p.keySpirit);
-function drawKeyFirst(p) {                       // the picked Key copy moves to the front first, so the following natural draws keep their order
-  const ks = p.keySpirit; let tot = 0;
-  for (const d of p.deck) tot += d.id === ks ? KEY_WEIGHT : 1;
-  let r = rng() * tot, ix = p.deck.length - 1;
-  for (let i = 0; i < p.deck.length; i++) { r -= p.deck[i].id === ks ? KEY_WEIGHT : 1; if (r < 0) { ix = i; break; } }
+function drawKeyFirst(p) {   // the pick moves to the front; later natural draws keep their order
+  const ks = p.keySpirit, keys = [], rest = [];
+  p.deck.forEach((d, i) => (d.id === ks ? keys : rest).push(i));
+  if (!keys.length || !rest.length) return;
+  const q = Math.min(1, KEY_WEIGHT * keys.length / p.deck.length), r = rng();
+  const ix = r < q ? keys[Math.min(keys.length - 1, Math.floor(r / q * keys.length))] : rest[Math.min(rest.length - 1, Math.floor((r - q) / (1 - q) * rest.length))];
   if (ix) p.deck.unshift(p.deck.splice(ix, 1)[0]);
 }
 function draw(p, n) {
@@ -14693,7 +14694,7 @@ function renderLobby() {
   el.className = 'lobby-deck' + (v.ok ? '' : ' bad');
   el.textContent = v.ok ? `Your deck: ${v.total} cards · legal in ${fmtName(FORMAT)}` : `Your deck is not legal in ${fmtName(FORMAT)}: ${errSummary(v)}`;
   if ($('play-cpu')) {
-    $('play-cpu').innerHTML = [...prebuiltOrder(FORMAT).map(({ d }) => `<option value="${d.id}">${esc(prebuiltLabel(d))}${validateDeck(d.cards, FORMAT).ok ? (d.missing ? ' (random instead)' : '') : ' (not legal in ' + fmtName(FORMAT) + ': random instead)'}</option>`), '<option value="random-standard">Random legal Standard deck</option>', '<option value="random-eternal">Random legal Eternal deck</option>', '<option value="random">Random legal deck (Standard)</option>', '<option value="mine">Mirror: copy of your deck</option>'].join('');
+    $('play-cpu').innerHTML = [...prebuiltOrder(FORMAT).map(({ d }) => `<option value="${d.id}">${esc(prebuiltLabel(d))}${validateDeck(d.cards, FORMAT).ok ? (d.missing ? ' (random instead)' : '') : ' (not legal in ' + fmtName(FORMAT) + ': random instead)'}</option>`), '<option value="random-standard">Random legal Standard deck</option>', '<option value="random-eternal">Random legal Eternal deck</option>', '<option value="random">Random legal deck</option>', '<option value="mine">Mirror: copy of your deck</option>'].join('');
     $('play-cpu').value = SETTINGS.cpuDeck;
   }
   renderPlay();
@@ -15295,7 +15296,7 @@ function navHistory() {
 }
 const fmtTitle = () => cap(String(fmtButton(FORMAT)).toLowerCase());
 /** @type {Array<[string, string, string, () => string]>} */
-const MK_TILES = [['⚔', 'Match vs CPU', 'go-play', () => `${SLOTS[ACTIVE_SLOT].name} · ${fmtTitle()}`], ['▦', 'My decks', 'go-decks', () => `${SLOTS.filter(s => deckTotal(s.cards)).length} of ${SLOTS.length} slots used`],
+const MK_TILES = [['⚔', 'Match', 'go-play', () => `${SLOTS[ACTIVE_SLOT].name} · ${fmtTitle()}`], ['▦', 'My decks', 'go-decks', () => `${SLOTS.filter(s => deckTotal(s.cards)).length} of ${SLOTS.length} slots used`],
   ['▣', 'Library', 'go-lib', () => `${Object.keys(CARDS).filter(id => !TOKEN_IDS.has(id) && !id.startsWith('TRAIN-')).length.toLocaleString('en-US')} cards, search and filters`], ['?', 'Learn the game', 'go-howto', () => 'Rules, glossary and keywords']];
 /* 2026-11-09 owner: the Home tile glyphs were cut by the diamond (the fill silhouettes ran past its inner square). Tile icons are
    their own line drawings (2026-11-12 owner: thinner 1.6 outlines, the 2.4 strokes and filled shapes looked smudged), kept inside the diamond's inner square (viewBox 24, content within 6..18, so any icon size keeps them whole). */
@@ -17905,7 +17906,6 @@ function libBar() {                                   // the mockup toolbar: col
   $('lib-size').innerHTML = LIB_SIZES.map(([v, l]) => `<button data-a="lib-size" data-v="${v}" aria-pressed="${LIBF.size === v}">${l}</button>`).join('');
   if (document.activeElement !== $('lib-family')) $('lib-family').value = LIBF.family;
   $('lib-complete').classList.toggle('on', LIBF.complete); $('lib-complete').setAttribute('aria-pressed', String(LIBF.complete));
-  $('lib-alt').classList.toggle('on', LIBF.alt); $('lib-alt').setAttribute('aria-pressed', String(LIBF.alt));
   $('lib-partly').classList.toggle('on', LIBF.partly); $('lib-partly').setAttribute('aria-pressed', String(LIBF.partly));
   dqa('#lib-lore-pane [data-a="lib-lore-min"]').forEach(b => { const k = b.dataset.v === 'head' ? 'lore-head-min' : 'lore-nav-min', m = $('lib-lore-pane').classList.contains(k); b.setAttribute('aria-pressed', String(m)); b.textContent = (m ? '▼ Show ' : '▲ Hide ') + (b.dataset.v === 'head' ? 'details' : 'list'); });
   const n = libActive(); $('lib-clear').innerHTML = n ? `<button class="chip" data-a="lib-clear">Clear ${n} ✕</button>` : '';
@@ -17932,7 +17932,6 @@ function libTool(a, v) {
   else if (a === 'lib-min') LIBF.min = !LIBF.min;
   else if (a === 'lib-tab') LIBF.tab = v === 'lore' ? 'lore' : 'cards';
   else if (a === 'lib-complete') { LIBF.complete = !LIBF.complete; if (LIBF.complete) LIBF.partly = false; }
-  else if (a === 'lib-alt') LIBF.alt = !LIBF.alt;
   else if (a === 'lib-partly') { LIBF.partly = !LIBF.partly; if (LIBF.partly) LIBF.complete = false; }
   else if (a === 'lib-lore-min') { const k = v === 'head' ? 'lore-head-min' : 'lore-nav-min'; $('lib-lore-pane').classList.toggle(k); }
   else if (a === 'lib-clear') { ddReset(LIBF); LIBF.family = ''; LIBF.fmt = ''; $('lib-set').value = ''; $('lib-search').value = ''; }

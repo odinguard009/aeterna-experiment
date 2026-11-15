@@ -436,15 +436,15 @@ function releaseStandby(force) {
 const poss = p => (p.key === 'player' && !p.cpu ? 'Your' : p.name + "'s");
 const who = p => (p.key === 'player' && !p.cpu ? 'You' : p.name);
 
-/* Key Card draws (Aeterna house rule, v0.103.0): while a deck's marked Key Card has no copy in the Hand or on the Field,
-   every draw from the Deck favours its copies (weight KEY_WEIGHT per copy vs 1). The weighted pick reads the seeded RNG exactly
-   once, and only while the rule is active, so decks without a Key Card draw exactly as before (replay/sim determinism). */
+/* Key Card draws (house rule; owner 2026-11-15: +20%): with no copy in Hand or Field a draw takes a Key copy at KEY_WEIGHT x its
+   natural chance, else a non-Key card; one rng() read, only while active (decks without a Key draw as before). */
 const keyDrawActive = p => !!p.keySpirit && !(G && G.over) && !p.hand.some(h => h.id === p.keySpirit) && !fieldList(p).some(f => f.id === p.keySpirit);
-function drawKeyFirst(p) {                       // the picked Key copy moves to the front first, so the following natural draws keep their order
-  const ks = p.keySpirit; let tot = 0;
-  for (const d of p.deck) tot += d.id === ks ? KEY_WEIGHT : 1;
-  let r = rng() * tot, ix = p.deck.length - 1;
-  for (let i = 0; i < p.deck.length; i++) { r -= p.deck[i].id === ks ? KEY_WEIGHT : 1; if (r < 0) { ix = i; break; } }
+function drawKeyFirst(p) {   // the pick moves to the front; later natural draws keep their order
+  const ks = p.keySpirit, keys = [], rest = [];
+  p.deck.forEach((d, i) => (d.id === ks ? keys : rest).push(i));
+  if (!keys.length || !rest.length) return;
+  const q = Math.min(1, KEY_WEIGHT * keys.length / p.deck.length), r = rng();
+  const ix = r < q ? keys[Math.min(keys.length - 1, Math.floor(r / q * keys.length))] : rest[Math.min(rest.length - 1, Math.floor((r - q) / (1 - q) * rest.length))];
   if (ix) p.deck.unshift(p.deck.splice(ix, 1)[0]);
 }
 function draw(p, n) {

@@ -13,7 +13,7 @@ favours its copies.
 3. "No copy in the Hand or on the Field" reads as a presence check over `p.hand` and the field list (`fieldList(p)` =
    Spirits + Nexuses). Soul State / Mirage / a copy sitting under something do NOT count — the literal wording is
    honoured (documented reading).
-4. Weight = `KEY_WEIGHT` (2) per copy vs 1. The weighted pick splices the drawn copy to the deck front first, so later
+4. Weight = `KEY_WEIGHT` (1.2): a Key copy is drawn with 1.2 times its natural chance (owner 2026-11-15, was 2 per copy vs 1). The weighted pick splices the drawn copy to the deck front first, so later
    natural draws keep their order; the seeded RNG is read exactly once per weighted draw and not at all while the rule
    is inactive (decks without a Key Spirit draw exactly as before, replays stay deterministic).
 5. Records: `G.rec` and the port record carry `keyA` / `keyB` / `keyW`; replays replay a match with its keys; records
