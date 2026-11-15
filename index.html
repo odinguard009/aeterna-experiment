@@ -15911,7 +15911,7 @@ function animIdle() {                               // a promise that resolves w
    (cues wait in the queue while rows re-centre or scroll) and again on every frame while it shows, so a moving card never leaves its cue behind. */
 /* PF9 item 2 (owner 2026-11-15): a card that has left the DOM gives null, so its waiting or showing cue is dropped instead of playing on the empty spot (was: the old rect). Revert: `|| fb` for a missing element */
 const anc = (uid, fb) => () => { const e = document.querySelector(`[data-a="field"][data-v$=":${uid}"]`); return e ? rectOf(e) || fb : null; };
-const at = (r, f) => typeof r === 'function' ? () => { const q = r(); return q && (f ? f(q) : q); } : f && r ? f(r) : r;   // a rect or a live getter, mapped by f
+const aeAt = (r, f) => typeof r === 'function' ? () => { const q = r(); return q && (f ? f(q) : q); } : f && r ? f(r) : r;   // a rect or a live getter, mapped by f
 const placeR = (d, r) => { d.style.left = r.x + 'px'; d.style.top = r.y + 'px'; d.style.width = r.w + 'px'; d.style.height = r.h + 'px'; };
 function aeFx(cls, r, html, ms, place) {
   const L = $('ae-fx'), R = typeof r === 'function' ? r : null; if (!L || !r) return null;
@@ -16083,7 +16083,7 @@ function animCues() {
     const r = () => rectOf(visEl(`[data-a="zone"][data-v="${k}:life"]`)); if (!r()) continue; aeGroup('l' + k);      // PF9 item 2: follows the Life box
     if (!full) { aeFx('ae-a-hit', r, '', 450); continue; }
     for (let i = 0; i < 6; i++) {
-      const d = aeFx('ae-a-shard', at(r, q => ({ x: q.x + q.w / 2 - 5, y: q.y + q.h / 2 - 5, w: 10, h: 10 })), '', 650);
+      const d = aeFx('ae-a-shard', aeAt(r, q => ({ x: q.x + q.w / 2 - 5, y: q.y + q.h / 2 - 5, w: 10, h: 10 })), '', 650);
       if (d) { const a = i * Math.PI / 3 + 0.4; d.style.setProperty('--dx', Math.round(Math.cos(a) * 42) + 'px'); d.style.setProperty('--dy', Math.round(Math.sin(a) * 42) + 'px'); }
     }
   }
