@@ -216,7 +216,7 @@ function gameAct(a, v) {
 }
 
 /* ---- v0.26: replay of an input record, and named test scenarios (ideas from the Aegis study) ---- */
-function replayOf(g) { const r = g.rec; return { v: r.v, build: r.build, seed: r.seed, format: r.format, sim: !!r.sim, deckA: r.deckA, deckB: r.deckB, smart: !!r.smart, easySlips: !!r.easySlips, inputs: r.inputs.slice(), lossy: !!r.lossy, final: r.final || null, keyA: r.keyA || null, keyB: r.keyB || null, lvl: r.lvl || 'normal', payPick: !!r.payPick, first: r.first || 'coin', prof: r.prof || null }; }
+function replayOf(g) { const r = g.rec; return { v: r.v, build: r.build, seed: r.seed, format: r.format, sim: !!r.sim, deckA: r.deckA, deckB: r.deckB, smart: !!r.smart, cpuRev: r.cpuRev || 1, inputs: r.inputs.slice(), lossy: !!r.lossy, final: r.final || null, keyA: r.keyA || null, keyB: r.keyB || null, lvl: r.lvl || 'normal', payPick: !!r.payPick, first: r.first || 'coin', prof: r.prof || null }; }
 function lastReplay() { if (G && G.rec) return replayOf(G); for (let i = HISTORY.length - 1; i >= 0; i--) if (HISTORY[i].replay) return HISTORY[i].replay; return null; }
 /* replays a record: same seed and decks, then every recorded prompt answer / pick / board action in order.
    Resolves {ok, reason, at, total, over, final, same}: "same" compares the final result and the hash of the whole log with the recorded match. */
@@ -231,7 +231,7 @@ async function runReplay(rec, opts) {
     const same = !!(rec.final && final && rec.final.winner === final.winner && rec.final.turn === final.turn && rec.final.hash === final.hash && rec.final.log === final.log);
     return { ok, reason: reason || '', at: R.i, total: inputs.length, over: !!(G && G.over), final, same };
   };
-  startNewGame({ seed: rec.seed, deckA: rec.deckA, deckB: rec.deckB, noHistory: true, lvl: rec.lvl || 'normal', slips: rec.easySlips != null ? !!rec.easySlips : rec.lvl === 'easy', smart: !!rec.smart, payPick: !!rec.payPick, payMode: rec.payMode || 'auto', first: rec.first || 'coin', prof: rec.prof || null });
+  startNewGame({ seed: rec.seed, deckA: rec.deckA, deckB: rec.deckB, noHistory: true, lvl: rec.lvl || 'normal', cpuRev: rec.cpuRev || 1, smart: !!rec.smart, payPick: !!rec.payPick, payMode: rec.payMode || 'auto', first: rec.first || 'coin', prof: rec.prof || null });
   const t0 = Date.now(); let idle = Date.now();
   const desc = x => (x ? JSON.stringify(x).slice(0, 80) : 'nothing');
   while (Date.now() - t0 < (opts.timeoutMs || 180000)) {

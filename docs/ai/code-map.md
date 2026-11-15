@@ -146,10 +146,10 @@ successor, FLASH_PLAY_CAP, flashTiming, battleEndAttack, attackStepOver, doBattl
 ## packages/engine/src/09-cpu.js (178 lines, ~3.2k tokens) — CPU
 cpuCanPlay, cpuLevelUp, cpuBurstFlash, cpuFlashChoice, summonableOpts, cpuCastMain, cpuMain, cpuBrave, cpuAttack, startAttackFx, cpuTurn
 
-## packages/engine/src/09a-cpu-eval.js (139 lines, ~2.3k tokens) — CPU EVALUATION POLICY (v0.32, Aegis study point 7)
-CPU_PROFILES, CPU_PROFILE_NAMES, CPU_SIM_PROFILES, cpuProfileName, cpuW, lifeValue, lifeLoss, symOf, unitValue, cpuEval, cpuPlayScore, FUZZ, cpuSlips, fuzzPick, cpuPlayChoice, cpuKeepMagicOrPay, cpuLethal, guardNeed, legacyGuardNeed, cpuFlashThreat, cpuAttackScore, legacyAttackScore, cpuAttackChoice, cpuBlockScore, cpuChooseBlock, setCpuProfile
+## packages/engine/src/09a-cpu-eval.js (147 lines, ~2.4k tokens) — CPU EVALUATION POLICY (v0.32, Aegis study point 7)
+CPU_PROFILES, CPU_PROFILE_NAMES, CPU_SIM_PROFILES, cpuProfileName, cpuW, lifeValue, lifeLoss, symOf, unitValue, cpuEval, cpuPlayScore, FUZZ, cpuSlips, fuzzPick, cpuPlayChoice, cpuKeepMagicOrPay, cpuLethal, guardNeed, lethalGuard, legacyGuardNeed, cpuFlashThreat, cpuAttackScore, legacyAttackScore, cpuAttackChoice, cpuBlockScore, cpuChooseBlock, setCpuProfile
 
-## packages/engine/src/09b-cpu-smart.js (62 lines, ~1.1k tokens) — SMART CPU (2026-11-09, roadmap A): rational play from public information only.
+## packages/engine/src/09b-cpu-smart.js (60 lines, ~1.1k tokens) — SMART CPU (2026-11-09, roadmap A): rational play from public information only.
 CPU_LEGACY, cpuSmart, smartGuardNeed, smartAttackScore, smartBlockScore, smartFlashKeep, cpuBurstPick, smartWantsRedraw, smartLevelFlip
 
 ## apps/web/src/10-modals.js (283 lines, ~6.3k tokens) — MODALS (promise based)
@@ -266,7 +266,7 @@ TMR, timerOn, timerTick
 ## packages/engine/src/15-match.js (76 lines, ~1.9k tokens) — MATCH START / END
 closeMatch, startNewGame, matchSummary
 
-## packages/engine/src/15b-replay.js (116 lines, ~2.8k tokens) — REPLAY RECORDS (v0.85.0, phase F4 = monorepo step M4 part 1; docs/ai/monorepo-plan.md "Design" 2)
+## packages/engine/src/15b-replay.js (116 lines, ~2.7k tokens) — REPLAY RECORDS (v0.85.0, phase F4 = monorepo step M4 part 1; docs/ai/monorepo-plan.md "Design" 2)
 newPortRecord, portRecord, boardSnapshot, reportPackage, runPortRecord, viewerReplayOf
 
 ## apps/web/src/16-events.js (343 lines, ~7.7k tokens) — EVENTS (delegation)

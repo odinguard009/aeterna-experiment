@@ -19,7 +19,7 @@ test('M6-01 CPU decisions answer the port with the unchanged CPU policy: sims st
   for (const [seed, winner, hash, asks] of [
     [2, 'opponent', '1959edc4', { block: 0, summon: 8, activate: 4, revive: 0, advent: 1, brave: 5, attack: 10 }],
     [3, 'player', '2cc3a5ce', { block: 3, summon: 14, activate: 10, revive: 0, advent: 1, brave: 6, attack: 13 }],
-    [8, 'player', '9eea206d', { block: 1, summon: 8, activate: 4, revive: 0, advent: 0, brave: 6, attack: 11 }],
+    [8, 'player', 'e490564c', { block: 2, summon: 8, activate: 4, revive: 0, advent: 0, brave: 6, attack: 12 }],   // 2026-11-15: lethal defence (cpuRev 2), was 9eea206d
     [11, 'opponent', '95ba4830', { block: 2, summon: 10, activate: 3, revive: 0, advent: 0, brave: 6, attack: 9 }],
   ]) {
     const r = await playHeadless({ seed });

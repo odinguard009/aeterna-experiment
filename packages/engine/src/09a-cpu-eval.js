@@ -43,8 +43,9 @@ function cpuPlayScore(p, h, W = cpuW(p)) {
    the same FUZZ setting (tools/fuzz.mjs, tests/fuzz-cases). Off in normal play. */
 let FUZZ = {};
 /* owner 2026-11-15 (PF8 p): Easy no longer slips at random (it skipped lethal attacks and read as losing on purpose); Easy = the legacy CPU without the smart layer.
-   G.slips is set only when a record made before this change replays (no easySlips field + Easy), so old Easy records replay as they were played. */
-const cpuSlips = p => !!(G && G.slips && G.lvl === 'easy' && p.cpu && p.key === 'opponent' && rng() < 0.3);
+   G.cpuRev (CPU rules revision, kept in records): 1 = before 2026-11-15 (Easy slips, legacy guard without lethal defence), 2 = now.
+   A record without cpuRev replays as 1, so old records replay as they were played. */
+const cpuSlips = p => !!(G && G.cpuRev < 2 && G.lvl === 'easy' && p.cpu && p.key === 'opponent' && rng() < 0.3);
 function fuzzPick(p, opts) { if (!p || !opts.length || (!FUZZ[p.key] && !cpuSlips(p))) return undefined; const i = Math.floor(rng() * (opts.length + 1)); return i < opts.length ? opts[i] : null; }
 function cpuPlayChoice(p, opts) {
   const fz = fuzzPick(p, opts); if (fz !== undefined) return fz;
@@ -70,7 +71,14 @@ function cpuLethal(p) {
 /* how many of my Spirits should stay ready to block: enough when the opponent's next attack could take most of my Life */
 function guardNeed(p, W) {
   if (cpuSmart(p)) return smartGuardNeed(p);
-  return legacyGuardNeed(p, W);
+  return G.cpuRev >= 2 ? Math.max(legacyGuardNeed(p, W), lethalGuard(p)) : legacyGuardNeed(p, W);   // PF8 p: lethal defence at every level
+}
+/* the fewest ready blockers that keep the opponent's ready attackers (largest symbols first) below my Life */
+function lethalGuard(p) {
+  const o = G.p[other(p.key)], sy = o.spirits.filter(s => !cantAttack(o, s)).map(symOf).filter(n => n > 0).sort((a, b) => b - a);
+  let k = 0;
+  while (k < sy.length && sy.slice(k).reduce((n, x) => n + x, 0) >= p.life) k++;
+  return k;
 }
 function legacyGuardNeed(p, W) {
   const o = G.p[other(p.key)], threat = o.spirits.reduce((n, s) => n + symOf(s), 0);

@@ -74,8 +74,10 @@ test('C16 lethal overrides caution: weak attackers swing when the blocks cannot 
 test('C17 balanced keeps a guard home when the opponent can take its Life next turn', async () => {
   assert.equal(await ev(`P.life = 2; put('player', S9); put('opponent', S9, 1, true); put('opponent', S9, 1, true); return BS.cpuAttackChoice(P);`), null);
 });
-test('C18 aggressive attacks in the same spot (weights only, same code)', async () => {
-  assert.equal(await ev(`BS.setCpuProfile('aggressive', 'player'); P.life = 2; const a = put('player', S9); put('opponent', S9, 1, true); put('opponent', S9, 1, true); const r = BS.cpuAttackChoice(P) === a; BS.setSimProfiles({}); return r;`), true);
+// 2026-11-15 (PF8 p): with lethal defence (cpuRev 2) the aggressive legacy CPU also keeps its one blocker here; an old record (cpuRev 1) still attacks.
+test('C18 aggressive attacks in the same spot (weights only, same code) only under the old rules', async () => {
+  assert.deepEqual(await ev(`BS.setCpuProfile('aggressive', 'player'); P.life = 2; const a = put('player', S9); put('opponent', S9, 1, true); put('opponent', S9, 1, true);
+    const r = [BS.cpuAttackChoice(P) === a]; G.cpuRev = 1; r.push(BS.cpuAttackChoice(P) === a); G.cpuRev = 2; BS.setSimProfiles({}); return r;`), [false, true]);
 });
 test('C19 attack scores order: unblockable > beats every blocker > walks into a stronger blocker', async () => {
   const [free, beat, bad] = await ev(`const a = put('player', S5); const r0 = BS.cpuAttackScore(P, a); put('opponent', S3); const r1 = BS.cpuAttackScore(P, a); put('opponent', S9); return [r0, r1, BS.cpuAttackScore(P, a)];`);
@@ -121,11 +123,21 @@ test('C28 the policy is deterministic (same board, same choice) and leaves the b
 test('C29 no page errors', () => { assert.deepEqual(g.errors, []); });
 // owner 2026-11-15 (PF8 p): Easy no longer slips at random, so it takes a lethal attack on every seed (with the old 30% slip about
 // 3 in 10 seeds attacked with a random pick or passed). Negative: a fuzzed seat still picks at random.
-test('C30 Easy takes lethal on every seed; a fuzzed seat and an old Easy record (G.slips) still pick at random', async () => {
+test('C30 Easy takes lethal on every seed; a fuzzed seat and an old Easy record (cpuRev 1) still pick at random', async () => {
   const r = await ev(`O.cpu = true; G.lvl = 'easy'; P.life = 1; put('opponent', S1); put('opponent', S1); put('opponent', S5);
     let hit = 0, fz = 0; for (let s = 1; s <= 40; s++) { BS.seedRng(s); const a = BS.cpuAttackChoice(O); if (a && BS.CARDS[a.id].id === S5) hit++; }
     BS.setFuzz({ opponent: true }); for (let s = 1; s <= 40; s++) { BS.seedRng(s); const a = BS.cpuAttackChoice(O); if (!a || a.id !== S5) fz++; } BS.setFuzz({});
-    G.slips = true; let old = 0; for (let s = 1; s <= 40; s++) { BS.seedRng(s); const a = BS.cpuAttackChoice(O); if (!a || a.id !== S5) old++; } G.slips = false;   // a record from before 2026-11-15 replays with its slips
+    G.cpuRev = 1; let old = 0; for (let s = 1; s <= 40; s++) { BS.seedRng(s); const a = BS.cpuAttackChoice(O); if (!a || a.id !== S5) old++; } G.cpuRev = 2;   // a record from before 2026-11-15 replays with its slips
     return [hit, fz > 0, old > 0];`);
   assert.deepEqual(r, [40, true, true]);
+});
+// owner 2026-11-15 (PF8 p): lethal defence at every level. The legacy guard (Easy) kept ceil(profile guard) blockers back when the
+// opposing board could take its Life, which is 0 for the aggressive profile; it now keeps at least the blockers the smart guard counts.
+// Negative: no blocker is held back at full Life; an old record (cpuRev 1) keeps the old guard.
+test('C31 Easy keeps a blocker back when the opposing board threatens lethal, even when aggressive', async () => {
+  const r = await ev(`O.cpu = true; G.lvl = 'easy'; G.smart = false; BS.setCpuProfile('aggressive', 'opponent');
+    put('player', S1); put('player', S1); put('opponent', S5); const out = [];
+    for (const life of [2, 5]) { O.life = life; const a = BS.cpuAttackChoice(O); out.push(a ? 'attack' : 'hold'); }
+    G.cpuRev = 1; G.lvl = 'normal'; O.life = 2; out.push(BS.cpuAttackChoice(O) ? 'attack' : 'hold'); G.cpuRev = 2; BS.setSimProfiles({}); return out;`);
+  assert.deepEqual(r, ['hold', 'attack', 'attack']);
 });

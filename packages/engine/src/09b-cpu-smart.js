@@ -1,7 +1,7 @@
 /* ---------------------------------------------------------------------
    SMART CPU (2026-11-09, roadmap A): rational play from public information only.
    The CPU never reads the opponent's Hand cards, Deck order or a face-down Burst: it sees life, Spirits, Reserve and the Hand SIZE.
-   A game gets G.smart when it starts (Normal/Hard; Easy keeps the legacy CPU, no random slips since 2026-11-15). A recorded game without the flag replays
+   A game gets G.smart when it starts (Normal/Hard; Easy keeps the legacy CPU, no random slips and lethal defence since 2026-11-15 (G.cpuRev 2)). A recorded game without the flag replays
    with the legacy CPU. CPU_LEGACY[side] switches one seat back to the legacy rules (benchmark only, recorded in the replay).
    --------------------------------------------------------------------- */
 let CPU_LEGACY = {}, SMART_OFF = {};   // SMART_OFF: ablation switches of the benchmark (guard, attack, block, keep, burst, redraw)
@@ -9,11 +9,9 @@ const cpuSmart = p => !!(G && G.smart && p && p.cpu && !CPU_LEGACY[p.key]);
 /* (a) defence: the fewest ready blockers so that the symbols left unblocked cannot take my Life (the opponent's best attackers get blocked first) */
 function smartGuardNeed(p) {
   if (SMART_OFF.guard) return legacyGuardNeed(p, cpuW(p));
-  const o = G.p[other(p.key)], sy = o.spirits.filter(s => !cantAttack(o, s)).map(symOf).filter(n => n > 0).sort((a, b) => b - a);
+  const o = G.p[other(p.key)], n = o.spirits.filter(s => !cantAttack(o, s) && symOf(s) > 0).length, k = lethalGuard(p);
   if (!o.spirits.length) return 0;
-  let k = 0;
-  while (k < sy.length && sy.slice(k).reduce((n, x) => n + x, 0) >= p.life) k++;
-  return Math.min(sy.length, p.life <= 2 ? Math.max(k, 1) : k);
+  return Math.min(n, p.life <= 2 ? Math.max(k, 1) : k);
 }
 /* (b) attack only with a positive expected outcome: through no ready blocker, past weaker blockers, or a trade that kills a body worth more */
 function smartAttackScore(p, a, W) {
