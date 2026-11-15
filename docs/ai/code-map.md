@@ -35,8 +35,8 @@ FX_ACTIONS
 ## packages/engine/src/02c-effects-parse.js (378 lines, ~13.8k tokens)
 canPlaceFree, canPlaceBraveFree, trashSummonLock, freeSummonLocked, summonFree, canPlacePaid, canPlaceBy, summonPaid, tributePay, summonBy, PER_TXT, fxDescribe, BURST_WHEN, parseCond, parseActionList, parseBurst, parseEffects
 
-## packages/engine/src/02d-effects-resolve.js (526 lines, ~12.9k tokens)
-fxCan, FX_NOW, runActions, runActions0, fireFx, collectFx, handFlashLocked, fxValid, fireFxMulti, asResolving, flushDerived, confirmEffects, fxItem, zoneOfInst, resolvePool, soulCoreHolder, soulToTrash, isSealed, soulToLife, lifeTake, lifeTakeAsk, soulSource, soulToNexus, cadvFree, advTiming, soulAdventOK, cadvSources, contractAdventTargets, advNexus, caEntries, doContractAdvent, adventFieldCores, manifestTargets, maniAlt, doManifest, humanContractAdvent, humanManifest, cpuAdvents, onceKey, usedThisTurn, markUsed, revealedFx, handDiscardedFx, NB_IDX, actList, effAt, activatable, bpReachedCheck, FX_ACTIVE_BP, activateFx, cpuActivate, reviveKey, reviveTargets, doRevive, cpuRevive
+## packages/engine/src/02d-effects-resolve.js (532 lines, ~13.1k tokens)
+fxCan, FX_NOW, runActions, runActions0, fireFx, fireFxBoth, collectFx, handFlashLocked, fxValid, fireFxMulti, asResolving, flushDerived, confirmEffects, fxItem, zoneOfInst, resolvePool, soulCoreHolder, soulToTrash, isSealed, soulToLife, lifeTake, lifeTakeAsk, soulSource, soulToNexus, cadvFree, advTiming, soulAdventOK, cadvSources, contractAdventTargets, advNexus, caEntries, doContractAdvent, adventFieldCores, manifestTargets, maniAlt, doManifest, humanContractAdvent, humanManifest, cpuAdvents, onceKey, usedThisTurn, markUsed, revealedFx, handDiscardedFx, NB_IDX, actList, effAt, activatable, bpReachedCheck, FX_ACTIVE_BP, activateFx, cpuActivate, reviveKey, reviveTargets, doRevive, cpuRevive
 
 ## packages/engine/src/02e-effects-removed.js (218 lines, ~5.8k tokens) — v0.38 GREEN (Contractor Hermes / Lionheart): Heavy Exhaust, the Removed Zone, exhaust effects, "the opponent can't activate Burst effects".
 setHeavy, refreshOne, toRemoved, fromHandRemoved, _nm, handSafe, handLocked, pickOppSpirits, turnAll, turnAllStamp, turnAllSide, rumbleNOf
@@ -149,7 +149,7 @@ successor, FLASH_PLAY_CAP, flashTiming, battleEndAttack, attackStepOver, doBattl
 ## packages/engine/src/09-cpu.js (179 lines, ~3.2k tokens) — CPU
 cpuCanPlay, cpuLevelUp, cpuBurstFlash, cpuFlashChoice, summonableOpts, cpuCastMain, cpuMain, cpuBrave, cpuAttack, startAttackFx, cpuTurn
 
-## packages/engine/src/09a-cpu-eval.js (147 lines, ~2.4k tokens) — CPU EVALUATION POLICY (v0.32, Aegis study point 7)
+## packages/engine/src/09a-cpu-eval.js (147 lines, ~2.5k tokens) — CPU EVALUATION POLICY (v0.32, Aegis study point 7)
 CPU_PROFILES, CPU_PROFILE_NAMES, CPU_SIM_PROFILES, cpuProfileName, cpuW, lifeValue, lifeLoss, symOf, unitValue, cpuEval, cpuPlayScore, FUZZ, cpuSlips, fuzzPick, cpuPlayChoice, cpuKeepMagicOrPay, cpuLethal, guardNeed, lethalGuard, legacyGuardNeed, cpuFlashThreat, cpuAttackScore, legacyAttackScore, cpuAttackChoice, cpuBlockScore, cpuChooseBlock, setCpuProfile
 
 ## packages/engine/src/09b-cpu-smart.js (60 lines, ~1.1k tokens) — SMART CPU (2026-11-09, roadmap A): rational play from public information only.

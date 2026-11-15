@@ -11,7 +11,7 @@ async function beginTurn(key) {
   setStep(0); await wait(300);
   if (p.deck.length === 0) { win(other(key), `${poss(p)} deck is empty at the start step`); return; }
   setStep(1);
-  if (!G.over) { await fireFx(p, 'START_STEP', null, {}); await flushBursts(); await fireFx(G.p[other(p.key)], 'OPP_START_STEP', null, {}); await flushBursts(); }      // v238 "(Your Start Step)"
+  if (!G.over) { await fireFxBoth([{ owner: p, trigger: 'START_STEP', src: null, ctx: {} }, { owner: G.p[other(p.key)], trigger: 'OPP_START_STEP', src: null, ctx: {} }], true); await flushBursts(); }      // v238 "(Your Start Step)"
   if (G.turnNo === 1) log('First turn: the Core Step is skipped.');
   else {
     io.view({ type: 'core', side: key, kind: 'core', from: 'void', to: 'reserve' });   // v0.138.0: display cue, the old board still shows the core in the Void
@@ -49,7 +49,7 @@ const endMainHas = p => fieldList(p).some(f => (CARDS[f.id].effects || []).some(
 async function endMainFx(p) { if (G.over || !endMainHas(p)) return; await fireFx(p, 'END_MAIN', null, {}); await flushBursts(); checkDepletion(G.p.player); checkDepletion(G.p.opponent); io.view({ type: 'board' }); }      // v513 "(End of Your Main Step)" effects: the first Main Step only, before the Attack Step
 async function endStep(key) {
   setStep(G.steps.length - 1);
-  if (!G.over) { await fireFx(G.p[key], 'END_STEP', null, {}); await flushBursts(); await fireFx(G.p[other(key)], 'OPP_END_STEP', null, {}); await flushBursts(); checkDepletion(G.p.player); checkDepletion(G.p.opponent); }      // v0.169 + v579 "(Opposing End Step)" fires right after "(Your End Step)" effects, before the "during this turn" effects end
+  if (!G.over) { await fireFxBoth([{ owner: G.p[key], trigger: 'END_STEP', src: null, ctx: {} }, { owner: G.p[other(key)], trigger: 'OPP_END_STEP', src: null, ctx: {} }], true); await flushBursts(); checkDepletion(G.p.player); checkDepletion(G.p.opponent); }      // v0.169 + v579 "(Opposing End Step)" fires right after "(Your End Step)" effects, before the "during this turn" effects end
   if (G.over) return;
   G.turnAll = [];      // "all Spirits this turn" records end with the turn (02e turnAll)
   for (const k of ['player', 'opponent']) for (const f of fieldList(G.p[k])) { f.bpMod = 0; f.lv2Turn = false; f.lvHighTurn = false; f.lv1Turn = false; f.lvPlusTurn = false; if (f.noABTurn != null) { f.noAB = false; f.noABTurn = null; } }   // v0.88 S1: "during this turn, can't attack/block" ends

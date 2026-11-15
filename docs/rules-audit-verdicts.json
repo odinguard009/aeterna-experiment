@@ -60,7 +60,7 @@
    "match": "Triggered effects order (turn player chooses)",
    "verdict": "open",
    "source": "JP 17.0 revision notice item 6 (Bursts resolve last, declaration order)",
-   "note": "Cross-player ordering of triggered effects still partial; Burst ordering fixed in v0.55.2 (K_BURST)."
+   "note": "Burst ordering fixed in v0.55.2 (K_BURST). PF8 S5 2026-11-15 (cpuRev 6, fireFxBoth, test FPB-01): Start/End Step, Start of the Attack Step, a Burst set and any Spirit destroyed now pool both players (Eternal manual: the turn player orders simultaneous effects). Still partial: the event queue (flushBursts: DESTROYED, OPP_DIED, ALLY_DIED, OPP_DRAWS, OPP_HAND_UP ...) resolves each event as its own pool, so one destruction is not yet one pool; needs a same-moment marker on queued events."
   },
   {
    "match": "Keyword effects (renamed in 17.0",

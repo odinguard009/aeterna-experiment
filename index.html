@@ -4947,6 +4947,12 @@ async function runActions0(c, e, trg) {
    - an effect activated as a result of a resolving effect is resolved first, right after that effect has finished (derived queue).
    fireFxMulti takes several events that happen at the same time (e.g. Life reduced: attacker and defender effects). */
 async function fireFx(owner, trigger, src, ctx) { const r = await fireFxMulti([{ owner, trigger, src, ctx }]); if (typeof rebirthSweep === 'function') rebirthSweep(); return r; }
+/* both players' triggers of one moment (Start/End Step, Start of the Attack Step, a Burst set, any Spirit destroyed): one pool the turn player
+   orders (rules revision G.cpuRev 6); an older record keeps its old two-step order, flush = the Burst flush that ran between the halves */
+async function fireFxBoth(evs, flush) {
+  if (G.cpuRev >= 6) { await fireFxMulti(evs); if (typeof rebirthSweep === 'function') rebirthSweep(); return; }
+  for (let i = 0; i < evs.length; i++) { if (G.over) return; await fireFx(evs[i].owner, evs[i].trigger, evs[i].src, evs[i].ctx); if (flush && i < evs.length - 1) await flushBursts(); }
+}
 function collectFx(ev) {
   const owner = ev.owner, trigger = ev.trigger, src = ev.src, ctx = ev.ctx || {};
   if (trigger === 'SUMMONED') ctx.subject = src;
@@ -11724,7 +11730,7 @@ function cpuWantsRedraw(hand, p) {
 function newGame(deckA, deckB, format) {
   format = format || FORMAT;
   return {
-    format, cpuRev: 5, steps: format === 'standard' ? STEPS_STANDARD : STEPS,
+    format, cpuRev: 6, steps: format === 'standard' ? STEPS_STANDARD : STEPS,
     p: { player: newPlayer('player', SIM ? 'Sim A' : 'You', SIM && !SIM_HUMAN, deckA), opponent: newPlayer('opponent', SIM ? 'Sim B' : 'CPU', true, deckB) },
     step: 0, turnNo: 0, active: 'player', next: 'player', over: false, winner: null, busy: true,
     last: 'Match started.', history: [], turnResolver: null, burstQ: [], evQ: []
@@ -12646,7 +12652,7 @@ function setBurst(p, inst, mirage) {          // the Burst Area holds one card: 
   log(mirage ? `${who(p)} ${p.cpu ? 'sets' : 'set'} a Mirage face up: ${CARDS[inst.id].name}.` : `${who(p)} ${p.cpu ? 'sets' : 'set'} a Burst.`);
 }
 /* v382 "When you / the opponent set(s) a Burst": BURST_SET for the setter's Field, OPP_BURST_SET for the other side (face-up Mirages do not count) */
-async function fireBurstSet(p) { if (!G || G.over) return; await fireFx(p, 'BURST_SET', null, {}); await fireFx(G.p[other(p.key)], 'OPP_BURST_SET', null, {}); }
+async function fireBurstSet(p) { if (!G || G.over) return; await fireFxBoth([{ owner: p, trigger: 'BURST_SET', src: null, ctx: {} }, { owner: G.p[other(p.key)], trigger: 'OPP_BURST_SET', src: null, ctx: {} }]); }
 const mirageUsable = (p, inst) => !!CARDS[inst.id].mirage && !p.mirageSetThisTurn && CARDS[inst.id].mirage.cost <= coresAvailable(p);
 
 /* Magic cards: [Main] in the Main Step, [Flash] also in the Flash Timings of a battle */
@@ -12955,7 +12961,7 @@ async function beginTurn(key) {
   setStep(0); await wait(300);
   if (p.deck.length === 0) { win(other(key), `${poss(p)} deck is empty at the start step`); return; }
   setStep(1);
-  if (!G.over) { await fireFx(p, 'START_STEP', null, {}); await flushBursts(); await fireFx(G.p[other(p.key)], 'OPP_START_STEP', null, {}); await flushBursts(); }      // v238 "(Your Start Step)"
+  if (!G.over) { await fireFxBoth([{ owner: p, trigger: 'START_STEP', src: null, ctx: {} }, { owner: G.p[other(p.key)], trigger: 'OPP_START_STEP', src: null, ctx: {} }], true); await flushBursts(); }      // v238 "(Your Start Step)"
   if (G.turnNo === 1) log('First turn: the Core Step is skipped.');
   else {
     io.view({ type: 'core', side: key, kind: 'core', from: 'void', to: 'reserve' });   // v0.138.0: display cue, the old board still shows the core in the Void
@@ -12993,7 +12999,7 @@ const endMainHas = p => fieldList(p).some(f => (CARDS[f.id].effects || []).some(
 async function endMainFx(p) { if (G.over || !endMainHas(p)) return; await fireFx(p, 'END_MAIN', null, {}); await flushBursts(); checkDepletion(G.p.player); checkDepletion(G.p.opponent); io.view({ type: 'board' }); }      // v513 "(End of Your Main Step)" effects: the first Main Step only, before the Attack Step
 async function endStep(key) {
   setStep(G.steps.length - 1);
-  if (!G.over) { await fireFx(G.p[key], 'END_STEP', null, {}); await flushBursts(); await fireFx(G.p[other(key)], 'OPP_END_STEP', null, {}); await flushBursts(); checkDepletion(G.p.player); checkDepletion(G.p.opponent); }      // v0.169 + v579 "(Opposing End Step)" fires right after "(Your End Step)" effects, before the "during this turn" effects end
+  if (!G.over) { await fireFxBoth([{ owner: G.p[key], trigger: 'END_STEP', src: null, ctx: {} }, { owner: G.p[other(key)], trigger: 'OPP_END_STEP', src: null, ctx: {} }], true); await flushBursts(); checkDepletion(G.p.player); checkDepletion(G.p.opponent); }      // v0.169 + v579 "(Opposing End Step)" fires right after "(Your End Step)" effects, before the "during this turn" effects end
   if (G.over) return;
   G.turnAll = [];      // "all Spirits this turn" records end with the turn (02e turnAll)
   for (const k of ['player', 'opponent']) for (const f of fieldList(G.p[k])) { f.bpMod = 0; f.lv2Turn = false; f.lvHighTurn = false; f.lv1Turn = false; f.lvPlusTurn = false; if (f.noABTurn != null) { f.noAB = false; f.noABTurn = null; } }   // v0.88 S1: "during this turn, can't attack/block" ends
@@ -13268,7 +13274,7 @@ async function flushBursts() {                         // queued Bursts and even
       await fireFx(G.p[ev.key], 'OPP_DESTROYED_FX', null, { bp: ev.bp, fxSrc: ev.src });
     } else if (ev.type === 'DIED') {
       await fireFx(G.p[ev.key], 'ALLY_DIED', null, { subject: ev.inst, byBattle: !!ev.byBattle, byOpp: !!ev.byOpp });
-      for (const q of [G.p.player, G.p.opponent]) await fireFx(q, 'SPIRIT_DIED', null, { subject: ev.inst, byBattle: !!ev.byBattle });      // v240 "when any Spirit is destroyed"      // v191 byBattle: "destroyed via BP comparison"
+      await fireFxBoth([G.p.player, G.p.opponent].map(q => ({ owner: q, trigger: 'SPIRIT_DIED', src: null, ctx: { subject: ev.inst, byBattle: !!ev.byBattle } })));      // v240 "when any Spirit is destroyed"      // v191 byBattle: "destroyed via BP comparison"
     } else if (ev.type === 'LOST') {
       await fireFx(G.p[ev.key], 'ALLY_LOST', null, { subject: ev.inst, depl: !!ev.depl, byOpp: !!ev.byOpp }); muddyDraw(ev);      // v212
     } else if (ev.type === 'NEXUS_SOUL') {
@@ -13463,7 +13469,7 @@ async function cpuAttack(p) {
     if (attackStepOver()) break;
   }
 }
-async function startAttackFx(p) { await fireFx(p, 'START_ATTACK', null, {}); if (!G.over) await fireFx(G.p[other(p.key)], 'OPP_START_ATTACK', null, {}); await flushBursts(); if (!G.over) await oppAttackHandFx(G.p[other(p.key)]); checkDepletion(p); checkDepletion(G.p[other(p.key)]); io.view({ type: 'board' });
+async function startAttackFx(p) { await fireFxBoth([{ owner: p, trigger: 'START_ATTACK', src: null, ctx: {} }, { owner: G.p[other(p.key)], trigger: 'OPP_START_ATTACK', src: null, ctx: {} }]); await flushBursts(); if (!G.over) await oppAttackHandFx(G.p[other(p.key)]); checkDepletion(p); checkDepletion(G.p[other(p.key)]); io.view({ type: 'board' });
   for (const s of p.spirits.slice()) if (!G.over && (s.mustAtk === G.turnNo || flagActive(p, 'MUST_ATTACK', s)) && p.spirits.includes(s) && isSpiritForm(CARDS[s.id]) && !s.exhausted && !cantAttack(p, s) && abTaxOK(p, s) && !attackStepOver()) { s.mustAtk = 0; await doBattle(p.key, s); } }      // v162 MUST_ATTACK_OPP
 async function cpuTurn(p) {
   await wait(500);
@@ -13522,7 +13528,7 @@ function cpuPlayScore(p, h, W = cpuW(p)) {
    the same FUZZ setting (tools/fuzz.mjs, tests/fuzz-cases). Off in normal play. */
 let FUZZ = {};
 /* owner 2026-11-15 (PF8 p): Easy no longer slips at random (it skipped lethal attacks and read as losing on purpose); Easy = the legacy CPU without the smart layer.
-   G.cpuRev (rules revision, kept in records): 1 = before 2026-11-15 (Easy slips, legacy guard without lethal defence), 2 = v0.237.0, 3 = the human Brave stay prompt (BRAVE_STAY), 4 = Imagine Brave rules (isImagine, 06b-brave.js), 5 = Imagine side choice (askBraveSide).
+   G.cpuRev (rules revision, kept in records): 1 = before 2026-11-15 (Easy slips, legacy guard without lethal defence), 2 = v0.237.0, 3 = the human Brave stay prompt (BRAVE_STAY), 4 = Imagine Brave rules (isImagine, 06b-brave.js), 5 = Imagine side choice (askBraveSide), 6 = both players' triggers of one moment in one pool (fireFxBoth).
    A record without cpuRev replays as 1, so old records replay as they were played. */
 const cpuSlips = p => !!(G && G.cpuRev < 2 && G.lvl === 'easy' && p.cpu && p.key === 'opponent' && rng() < 0.3);
 function fuzzPick(p, opts) { if (!p || !opts.length || (!FUZZ[p.key] && !cpuSlips(p))) return undefined; const i = Math.floor(rng() * (opts.length + 1)); return i < opts.length ? opts[i] : null; }
@@ -18633,7 +18639,7 @@ async function startNewGame(opts) {
   if (!v.ok && !SIM && !opts.deckA) { await info(`Your deck is not legal in ${fmtName(FORMAT)}`, esc(errSummary(v)) + (v.errors.length > 3 ? '<br>Open the Deck Builder to see all issues.' : '')); io.view({ type: 'screen', id: 'view-deckbuilder' }); return; }
   const my = SESSION;
   const deckB = opts.deckB || (SIM ? (SIM_DECK_B || PRESET_DECK) : cpuDeckFor(FORMAT));
-  G = newGame(deckA, deckB, FORMAT); G.lvl = lvl; G.cpuRev = opts.cpuRev != null ? opts.cpuRev : 5; G.smart = opts.smart != null ? !!opts.smart : (!SIM && lvl !== 'easy');   // 2026-11-09: smart CPU (09b-cpu-smart.js); a recorded game without the flag replays with the old CPU
+  G = newGame(deckA, deckB, FORMAT); G.lvl = lvl; G.cpuRev = opts.cpuRev != null ? opts.cpuRev : 6; G.smart = opts.smart != null ? !!opts.smart : (!SIM && lvl !== 'easy');   // 2026-11-09: smart CPU (09b-cpu-smart.js); a recorded game without the flag replays with the old CPU
   G.payMode = SIM || opts.watch ? 'auto' : (opts.payMode || (SETTINGS.payMode || PAY_DEFAULT));   // 2026-11-09: Manual = the payment dialog always opens for the human; recorded for replay
   G.payPick = !SIM && !opts.watch && (opts.payPick != null ? !!opts.payPick : !!SETTINGS.payPick);   // 2026-11-08: the player chooses which cores pay (the setting); recorded so a replay asks the same questions
   const prof = CPU_PROFILES[opts.prof] ? opts.prof : (!SIM && opts.prof !== null && SETTINGS.cpuRandom ? CPU_PROFILE_NAMES[seed % CPU_PROFILE_NAMES.length] : null);   // v0.137.0: CPU Style "Random" = one fixed style per match, from the seed

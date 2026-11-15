@@ -38,6 +38,12 @@ async function runActions0(c, e, trg) {
    - an effect activated as a result of a resolving effect is resolved first, right after that effect has finished (derived queue).
    fireFxMulti takes several events that happen at the same time (e.g. Life reduced: attacker and defender effects). */
 async function fireFx(owner, trigger, src, ctx) { const r = await fireFxMulti([{ owner, trigger, src, ctx }]); if (typeof rebirthSweep === 'function') rebirthSweep(); return r; }
+/* both players' triggers of one moment (Start/End Step, Start of the Attack Step, a Burst set, any Spirit destroyed): one pool the turn player
+   orders (rules revision G.cpuRev 6); an older record keeps its old two-step order, flush = the Burst flush that ran between the halves */
+async function fireFxBoth(evs, flush) {
+  if (G.cpuRev >= 6) { await fireFxMulti(evs); if (typeof rebirthSweep === 'function') rebirthSweep(); return; }
+  for (let i = 0; i < evs.length; i++) { if (G.over) return; await fireFx(evs[i].owner, evs[i].trigger, evs[i].src, evs[i].ctx); if (flush && i < evs.length - 1) await flushBursts(); }
+}
 function collectFx(ev) {
   const owner = ev.owner, trigger = ev.trigger, src = ev.src, ctx = ev.ctx || {};
   if (trigger === 'SUMMONED') ctx.subject = src;

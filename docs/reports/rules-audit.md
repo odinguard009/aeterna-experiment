@@ -12,7 +12,7 @@ Auto verdicts trust the citation written next to the rule; a cited English VER.1
 
 | Kind | Where | Item | Source | Note |
 |---|---|---|---|---|
-| coverage | A. Core rules (both formats) | Triggered effects order (turn player chooses) | JP 17.0 revision notice item 6 (Bursts resolve last, declaration order) | Cross-player ordering of triggered effects still partial; Burst ordering fixed in v0.55.2 (K_BURST). |
+| coverage | A. Core rules (both formats) | Triggered effects order (turn player chooses) | JP 17.0 revision notice item 6 (Bursts resolve last, declaration order) | Burst ordering fixed in v0.55.2 (K_BURST). PF8 S5 2026-11-15 (cpuRev 6, fireFxBoth, test FPB-01): Start/End Step, Start of the Attack Step, a Burst set and any ... |
 | coverage | A. Core rules (both formats) | Constant effects not negatable by "cannot be prevented" (17.... | JP 17.0 revision notice item 9 (constant effects) | Official: constant effects with no place or condition (granting a family or symbol) are not stopped by 'effects can't activate'. Engine still has no 'effects ca... |
 | coverage | B. Eternal-specific | Flag Nexus + F-Contract Advent (BS76) | JP 17.0 revision notice item 2 (Flag Nexus, F Contract Advent) | Rule text now found: a Flag Nexus is an ordinary Nexus (moves cores, hit by Nexus effects); a Contract Flag Nexus also has the Contract card traits (one copy, o... |
 | coverage | v0.22.0 additions (official Eternal manu... | Draw game when both players lose at the same time (Standard ... | Standard Comprehensive Rules 1-3-3 (read 2026-11-15 through Firecrawl: when several player... | PF8 S5 2026-11-15: source read; the engine has no draw result yet. Unreachable in play (no card reduces both Lives), so it stays open as a not-built rule. |

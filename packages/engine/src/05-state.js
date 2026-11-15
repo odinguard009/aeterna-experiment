@@ -71,7 +71,7 @@ function cpuWantsRedraw(hand, p) {
 function newGame(deckA, deckB, format) {
   format = format || FORMAT;
   return {
-    format, cpuRev: 5, steps: format === 'standard' ? STEPS_STANDARD : STEPS,
+    format, cpuRev: 6, steps: format === 'standard' ? STEPS_STANDARD : STEPS,
     p: { player: newPlayer('player', SIM ? 'Sim A' : 'You', SIM && !SIM_HUMAN, deckA), opponent: newPlayer('opponent', SIM ? 'Sim B' : 'CPU', true, deckB) },
     step: 0, turnNo: 0, active: 'player', next: 'player', over: false, winner: null, busy: true,
     last: 'Match started.', history: [], turnResolver: null, burstQ: [], evQ: []
