@@ -24243,7 +24243,10 @@
    "Draw a card. Then, by returning this Spirit to the deckbottom, summon a \"Godzilla Amphibia\" from your Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-002",
@@ -24286,7 +24289,10 @@
    "You can reveal two cards from your decktop. Among them, add a \"Gigan Rex\" to the Hand, and you can summon a \"Gigan Miles\". Discard any remaining cards."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-003",
@@ -24328,7 +24334,10 @@
    "All your \"Ghidorah\" Spirits can't be returned to the Hand/Deck by opposing effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-004",
@@ -24374,7 +24383,10 @@
    "Put a core from the Void to this Spirit. Then, once per turn, if you have four counters or more, this Spirit can refresh."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-005",
@@ -24418,7 +24430,10 @@
    "Destroy an opposing Nexus, and the effects of the destroyed Nexus can't activate."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-006",
@@ -24463,7 +24478,10 @@
    "Destroy an opposing 7000 BP or less Spirit. Then, by returning this Spirit to the deckbottom, summon a \"Godzilla Terrestris\" from your Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-007",
@@ -24509,7 +24527,10 @@
    "(Once per Turn: Same Name) When \"Ghidorah\" is discarded from your Hand by paying the cost, you can summon that Spirit card, without paying the cost. However, any (When Summoned) effects can't activate."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-008",
@@ -24552,7 +24573,10 @@
    "Increase the limit of this Spirit's \"BP destruction effect\" by +5000, and Spirits/Braves can't remain on the Field with that \"BP Destruction effect\"."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-009",
@@ -24595,7 +24619,10 @@
    "When summoned via an effect, your counters +2, and destroy an opposing Nexus; When destroys, draw two cards."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-010",
@@ -24642,7 +24669,10 @@
    "Increase the limit of this Spirit's \"BP destruction effect\" by +10000. Also, once per turn, when opposing Spirits are destroyed, draw two cards."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-011",
@@ -24687,7 +24717,10 @@
    "Draw two cards. Then, by returning this Spirit to the deckbottom, summon a \"Godzilla Ultima\" from your Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-012",
@@ -24729,7 +24762,10 @@
    "Look at the contents of the entire opposing Hand, and target a card among them. The opponent can't use cards with the same card name as the targeted card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-013",
@@ -24774,7 +24810,10 @@
    "The effects of \"Ghidorah\" discarded from your Hand that target opposing Spirits/Ultimates can only be prevented by Heavy Armor/Ultra Heavy Armor."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-014",
@@ -24821,7 +24860,10 @@
    "Increase the limit of this Spirit's \"BP Destruction effect\" by +10000, and change its target to all."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-015",
@@ -24866,7 +24908,10 @@
    "Destroy an opposing Nexus."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-016",
@@ -24912,7 +24957,10 @@
    "Ignoring the \"BP+\" of Braves, destroy an opposing 15000 BP or less Spirit/Ultimate. Also, (Once per Turn: Same Name) by paying three costs, refresh one of your \"Ghidorah\"."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-017",
@@ -24960,7 +25008,10 @@
    "By destroying six \"Gigan Miles\" you control, send up to two opposing Lives to the Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-018",
@@ -25002,7 +25053,10 @@
    "Put a core from the Void each to this Spirit and one of your \"Godzilla\" Spirits. Then, when summoned via an effect, heavy exhaust an opposing Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-019",
@@ -25053,7 +25107,10 @@
    "When this Spirit's attack ends, or when this Spirit is destroyed by an opposing effect, you can summon a \"Godzilla Earth\" from your Hand, and -10 for its cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-020",
@@ -25105,7 +25162,10 @@
    "Your counters +2, and put two cores from the Void to any of your Spirits. Then, if you have six counters or more, heavy exhaust two opposing Spirits."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-021",
@@ -25146,7 +25206,10 @@
    "When this Spirit would leave the Field due to opposing effects, you can reveal four cards from your decktop. Add an \"Android\"/\"Machine Beast\" family card among them to the Hand. Return any remaining cards to the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-022",
@@ -25188,7 +25251,10 @@
    "Return any number of opposing Spirits up to a total cost of this Spirit's cost to the deckbottom. When this effect returns, return this Spirit to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-023",
@@ -25236,7 +25302,10 @@
    "You can return an opposing Spirit/Nexus to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-024",
@@ -25289,7 +25358,10 @@
    "Effects of the Spirits/Nexuses destroyed by your \"Ghidorah\" effects can't activate."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-025",
@@ -25336,7 +25408,10 @@
    "Once per turn, at the end of battle, this Spirit refreshes."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-026",
@@ -25383,7 +25458,10 @@
    "Return an opposing Cost 7 or more Spirit/Ultimate to the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-027",
@@ -25420,7 +25498,10 @@
    "Including being in Soul State/pre-advent condition, if you control any \"G-Force MechaGodzilla\", after the step ends, an extra Draw Step and Refresh Step can occur once and only once."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-028",
@@ -25449,7 +25530,10 @@
    "For every three counters you have, destroy an opposing one-symbol Spirit. If you control any Cost 9 or more \"Godzilla\", effects of the Spirits destroyed by this effect can't activate."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-029",
@@ -25483,7 +25567,10 @@
    "Treat this card as colorless, and destroy an opposing 30000 BP or less Spirit/Ultimate. After this effect resolves, if your originally Cost 10 or more \"Destoroyah\" is attacking, send every core from the opposing Reserve to their Trash."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-CX01",
@@ -25526,7 +25613,10 @@
    "Your counters +2. Then, if you have eight counters or more, during this battle, this Spirit's \"BP Destruction effects\" can only be prevented by Heavy Armor/Ultra Heavy Armor. After this effect resolves, destroy an opposing 5000 BP or less Spirit/Ultimate."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-CX02",
@@ -25568,7 +25658,10 @@
    "Your counters +2. Then, if this Spirit isn't braved, and you have five counters or more, this Spirit can, once per turn, be refreshed; If you have ten counters or more, this Spirit can, once per turn, be refreshed."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-CX03",
@@ -25619,7 +25712,10 @@
    "For each of your symbols, you can reveal a card from your decktop (Max. 5). Destroy any number of opposing Spirits up to (the total number of symbols among the \"Destoroyah\" revealed). Return the revealed cards to the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-CX04",
@@ -25661,7 +25757,10 @@
    "Your counters +2. Then, if you have 6 counters or more, during this battle, opposing cards to be returned to the Hand via this Spirit's effect are returned to the deckbottom instead. After this effect resolves, you can return an opposing Spirit to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-RV001",
@@ -25701,7 +25800,10 @@
    "By destroying four \"Destoroyah\"-named Spirits you control, summon a \"Destoroyah\"-named Spirit card from your Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-RV002",
@@ -25764,6 +25866,9 @@
      }
     ]
    }
+  ],
+  "collab": [
+   "Godzilla"
   ]
  },
  {
@@ -25810,7 +25915,10 @@
    "Destroy an opposing 6000 BP or less Spirit, and draw a card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-RV004",
@@ -25856,7 +25964,10 @@
    "Draw a card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-RV005",
@@ -25902,7 +26013,10 @@
    "This Spirit can, up to twice per turn, be refreshed by exhausting one of your Nexuses."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-RV006",
@@ -25943,7 +26057,10 @@
    "You can summon a Cost 8 or more \"Destoroyah\"-named Spirit card from your Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-RV007",
@@ -25984,7 +26101,10 @@
    "Destroy an opposing 5000 BP or less Spirit. When any Spirit is destroyed by this effect, draw a card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-RV008",
@@ -26031,7 +26151,10 @@
    "Treat all your [The Crystal Zone] as LV2."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-RV009",
@@ -26080,7 +26203,10 @@
    "You can discard five cards from your decktop. For each Spirit card among them, destroy an opposing 10000 BP or less Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-RV010",
@@ -26130,7 +26256,10 @@
    "By destroying an opposing exhausted Spirit, destroy this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-RV011",
@@ -26171,7 +26300,10 @@
    "This Spirit is unaffected by opposing Red Spirit/Ultimate/Nexus/Magic effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-RV012",
@@ -26213,7 +26345,10 @@
    "You can reveal three cards from your decktop. Add a \"MechaGodzilla\"/\"Type-3 Kiryu\"-named Spirit card among them to the Hand. Discard any remaining cards."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-RV013",
@@ -26261,7 +26396,10 @@
    "This Spirit can block while exhausted."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-RV014",
@@ -26307,7 +26445,10 @@
    "Your White Spirits with Soul Core on them can't be blocked by opposing Spirits."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-RV015",
@@ -26355,7 +26496,10 @@
    "When your Red/White Spirit refreshes, you can activate this Spirit's (When Summoned) effect."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-RV016",
@@ -26395,7 +26539,10 @@
    "This Spirit gains +3000 BP, and put a core from the Void to this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-RV017",
@@ -26429,7 +26576,10 @@
    "All your Red Spirits get +3000 BP."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-RV018",
@@ -26468,7 +26618,10 @@
    "All your \"Godzilla\"-named Spirit can't be returned to Hand/Deck by opposing effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-RV019",
@@ -26502,7 +26655,10 @@
    "When your White Spirit blocks, put a core from the Void to any of your Spirits."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-RV020",
@@ -26532,7 +26688,10 @@
    "Return a Red Spirit card from your Trash to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-RV021",
@@ -26560,7 +26719,10 @@
    "Destroy an opposing 10000 BP or less Spirit/Ultimate. After this effect resolves, return any number of \"Destoroyah\"-named Spirit cards from your Trash to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-RV022",
@@ -26588,7 +26750,10 @@
    "Refresh one of your White Spirits. Then, refresh all \"Type-3 Kiryu\"/\"MechaGodzilla\"-named Spirits you control."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-X01",
@@ -26634,7 +26799,10 @@
    "(Can't Stack) Unless the opponent sends two cores from their Life to to the Reserve, they can't use Cost 4 or less Magic cards."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-X02",
@@ -26686,7 +26854,10 @@
    "(Can't Stack) All the During OC-named effects written on this Spirit's \"Godzilla\" pre-advent cards activate as this Spirit's effect."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-X03",
@@ -26733,7 +26904,10 @@
    "Destroy an opposing Nexus, and draw a card for each symbol on that destroyed Nexus."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-X04",
@@ -26780,7 +26954,10 @@
    "This Spirit is unaffected by opposing Purple/White/Blue effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-X05",
@@ -26827,7 +27004,10 @@
    "When this Spirit would leave the Field due to the opponent, you can deploy a \"MechaGodzilla City\" from your Hand/Trash, without paying the cost. When you've done so, you can return this Spirit to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-X06",
@@ -26880,7 +27060,10 @@
    "When this Spirit's effect, or a \"Ghidorah\" effect discarded from your Hand destroys any opposing Spirit/Ultimate, send an opposing Life to the Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB28-XX01",
@@ -26929,7 +27112,10 @@
    "Destroy every opposing Spirit/Ultimate with a BP equal or inferior to this Spirit's, and when destroys, send three opposing Lives to the Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "XX"
+  "rcode": "XX",
+  "collab": [
+   "Godzilla"
+  ]
  },
  {
   "id": "CB29-001",
@@ -26972,7 +27158,10 @@
    "Once per turn, destroy any number of opposing Spirits up to a total of 5000 BP. By paying one cost, during this turn, increase the limit of your “Sleeves\"/“NZ” family Spirit's “BP Destruction Effect” by +5000."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-002",
@@ -27021,7 +27210,10 @@
    "(Once per Turn: Same Name) When your \"LB\" family effects destroy opposing Spirits, you can draw two cards."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-003",
@@ -27069,7 +27261,10 @@
    "Once per turn, destroy any number of opposing Spirits up to a total of 12000 BP. By paying one cost, this effect can't be prevented by opposing effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-004",
@@ -27118,7 +27313,10 @@
    "All your Spirits can target and attack an opposing Spirit. Also, when your Spirits are blocked, by paying two costs, send an opposing Life to the Trash."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-005",
@@ -27166,7 +27364,10 @@
    "You can return a Red Spirit card/Brave card, besides \"Banshee\", from your Trash to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-006",
@@ -27210,7 +27411,10 @@
    "Send three cores from any opposing Spirits to their Reserve. When this effect doesn't deplete, if you control any \"Gaelio\", send two cores from the opposing Field to the Trash. This effect can't be prevented by opposing Spirit effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-007",
@@ -27257,7 +27461,10 @@
    "All your \"MS\" family Brave Spirits gain +5000 BP, and can refresh once per turn per Spirit at the end of battle."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-008",
@@ -27304,7 +27511,10 @@
    "Every opposing Spirit with one core or less on it can't attack/block."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-009",
@@ -27345,7 +27555,10 @@
    "By paying one cost, switch this Spirit with an \"Impulse\" in your Hand in refreshed condition."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-010",
@@ -27387,7 +27600,10 @@
    "Return an opposing Spirit to the Hand, and when returns, you can put a core from the Void to this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-011",
@@ -27429,7 +27645,10 @@
    "You can put a core from the Void to any \"Orb\" family Spirit/Nexus you control."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-012",
@@ -27471,7 +27690,10 @@
    "By exhausting two other \"DOM\" you control, return an opposing Spirit to the deckbottom, and during this turn, this Spirit gains +20000 BP, and has its symbol fixed as three White symbols."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-013",
@@ -27515,7 +27737,10 @@
    "Your \"Eternal\" Nexuses are unaffected by opposing effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-014",
@@ -27563,7 +27788,10 @@
    "Return an opposing Brave to the Hand. After this effect resolves, return either an opposing Spirit with the highest BP, or an opposing \"Orb\" family Spirit to the deckbottom. This effect also activates when this card changes places from the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-015",
@@ -27610,7 +27838,10 @@
    "Once per turn, at the end of battle, this Spirit can refresh."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-016",
@@ -27658,7 +27889,10 @@
    "Discard an opposing Burst."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-017",
@@ -27707,7 +27941,10 @@
    "When only the opposing Spirit is destroyed by comparing BP, this Spirit refreshes, and discard a random card from the opposing Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-018",
@@ -27744,7 +27981,10 @@
    "When opposing Brave Spirits are destroyed by your \"School\" family effects, Braves can't remain on the Field."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-019",
@@ -27785,7 +28025,10 @@
    "By paying one cost, return a Yellow \"Crew\" family Nexus card from your Trash to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-020",
@@ -27830,7 +28073,10 @@
    "If this Spirit has 5000 BP or more, draw a card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-021",
@@ -27868,7 +28114,10 @@
    "When your Spirits braved to \"Guel\"/Lauda\" would leave the Field due to the opponent, you can summon this card from the Hand. When you've done so, all those Spirits remain on the Field, exhausted."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-022",
@@ -27911,7 +28160,10 @@
    "Every \"School\" family card in your Hand can be used as a Cost 3 ( (Yellow Core) (Yellow Core)) Magic card with \"(Flash) Draw a card from the deckbottom.\""
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-023",
@@ -27952,7 +28204,10 @@
    "During this turn, give an opposing Spirit -3000, and destroy it if it is brought to 0 BP. If you control any \"Ericht\", instead, during this turn, give an opposing Spirit -8000 BP, and destroy it if it is brought to 0 BP."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-024",
@@ -27993,7 +28248,10 @@
    "When this Spirit would leave the Field due to the opponent, you can return up to four \"Guel\"/\"Lauda\" from your Trash to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-025",
@@ -28033,7 +28291,10 @@
    "Once per turn, by sending one of your Lives to any of your Yellow \"Gundam\", this Spirit refreshes."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-026",
@@ -28080,7 +28341,10 @@
    "You can return an opposing Spirit to the deckbottom. At the end of battle, destroy one of this Spirit's Braves."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-027",
@@ -28125,7 +28389,10 @@
    "Return an opposing Brave Spirit to the deckbottom. Braves can't remain on the Field via this effect."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-028",
@@ -28168,7 +28435,10 @@
    "When this Spirit, or your \"Gundnode\" attacks/blocks, you can draw a card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-029",
@@ -28210,7 +28480,10 @@
    "Once per turn, you can send one of your Lives to this Spirit. When you've done so, return an opposing Spirit to the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-030",
@@ -28257,7 +28530,10 @@
    "During this turn, you can give an opposing Spirit -10000 BP, and destroy it when its BP is brought to 0."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-031",
@@ -28302,7 +28578,10 @@
    "You can summon/deploy up to one of each of \"Suletta\"/\"Miorine\"/\"Chuatury\" from your Hand/Trash, paying one cost each."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-032",
@@ -28349,7 +28628,10 @@
    "Your exhausted Brave Spirits can heavy exhaust to attack."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-033",
@@ -28397,7 +28679,10 @@
    "During this turn, you can change an opposing Spirit to 0 BP."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-034",
@@ -28442,7 +28727,10 @@
    "At the end of your \"School\" family Spirit's blocked battle, for each symbol on this Spirit, send an opposing Life to the Trash."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-035",
@@ -28483,7 +28771,10 @@
    "Your counter +1. Also, including being in Soul State/pre-advent condition, if you control any \"Gundam\" Contract Spirit, put a core from the Void to any of your Spirits. Then, by returning a \"CB\" /\"Federation\" family card from your Trash to the deckbottom, put a core from the Void to another Spirit you control."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-036",
@@ -28524,7 +28815,10 @@
    "Your counter +1. Then, you can return a \"CB\"/\"Federation\" family card from your Trash to the deckbottom. When you've done so, draw two cards, then discard two cards from your Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-037",
@@ -28567,7 +28861,10 @@
    "You can return two \"CB\" /\"Federation\" family cards from your Trash to the deckbottom. When you've done so, your counters +2, and ignoring the cost of Braves, destroy an opposing Cost 6 or less Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-038",
@@ -28609,7 +28906,10 @@
    "(Can't Stack) During this turn, this Spirit gains every effect of a Cost 6 or less Spirit card in the opposing Trash, ignoring levels."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page).",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-039",
@@ -28657,7 +28957,10 @@
    "Once per turn, this Spirit can refresh."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-040",
@@ -28702,7 +29005,10 @@
    "Ignoring the cost of Braves, destroy one opposing Cost 6 or less Spirit. By returning two Cost 5 or more \"CB\"/\"Federation\" family cards from your Trash to the deckbottom, change the \"one\" written in this effect to \"every\"."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-041",
@@ -28748,7 +29054,10 @@
    "You can discard a card from your Hand. When you've done so, destroy an opposing Spirit with a cost equal or inferior to the discarded card's."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-042",
@@ -28795,7 +29104,10 @@
    "You can return up to two Cost 5 or more \"CB\"/\"Federation\" family cards from your Trash to the deckbottom. when you've done so, for each card returned, ignoring the cost of Braves, destroy an opposing Cost 7 or less Spirit. This destruction effect can't be prevented by \"Armor\"-named effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-043",
@@ -28844,7 +29156,10 @@
    "You can immediately end the battle."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-044",
@@ -28886,7 +29201,10 @@
    "If the opponent doesn't control any Spirit, you can return a \"MS\" family card from your Trash to the Hand. Or, if the opponent controls any Spirit, you can send two cores from any opposing Spirits to the Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-045",
@@ -28927,7 +29245,10 @@
    "While braved to \"Bael\", by sending a core from any opposing Spirit/Nexus to the Trash, this Spirit refreshes."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-046",
@@ -28970,7 +29291,10 @@
    "While there are six or more cards on the opposing Field, this Spirit is fixed as having three Green symbols."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-047",
@@ -29014,7 +29338,10 @@
    "You can activate this Brave's (When Summoned) effect."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-048",
@@ -29056,7 +29383,10 @@
    "While braved to \"Akatsuki［Shiranui Equipped］\", your Life can't become 0 due to opposing Cost 10 or less Spirits."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-049",
@@ -29099,7 +29429,10 @@
    "You can reveal a card from your decktop. Among them, add to Hand, or summon/deploy a \"Those Who Carry The SEED Factor\", or a \"ZAFT\"/\"FAITH\" family card. Return any remaining cards to the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-050",
@@ -29141,7 +29474,10 @@
    "You can return an opposing Brave to the deckbttom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-051",
@@ -29184,7 +29520,10 @@
    "You can refresh a \"School\" family Spirit you control. When you've done so, return an opposing LV1/LV2 Spirit to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-052",
@@ -29227,7 +29566,10 @@
    "Once per turn, you can refresh a \"Aerial\"/\"Lfrith\"/\"Gundnode\" for every three counters you have."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-053",
@@ -29269,7 +29611,10 @@
    "Draw a card from the deckbottom. Then, if you or the opponent control any \"Norea\", you can return up to two opposing non-braved Spirits to the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-054",
@@ -29313,7 +29658,10 @@
    "Once per turn, if the opponent controls any \"Suletta\"/\"Miorine\", this Spirit can refresh. At the end of battle, you can destroy an opposing Brave/Nexus."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-055",
@@ -29356,7 +29704,10 @@
    "You can target and attack an opposing Spirit. This effect can't be prevented by opposing effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-056",
@@ -29400,7 +29751,10 @@
    "Change the \"25 cards\" written on your Quantum Burst to \"20 cards\"."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-057",
@@ -29444,7 +29798,10 @@
    "Once per turn, by returning two Cost 5 or more \"CB\"/\"Federation\" family cards from your Trash to the deckbottom, put a core from the Void to any of your Spirits."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-058",
@@ -29488,7 +29845,10 @@
    "You can refresh an opposing Spirit. Also, opposing Spirits must block if possible."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-059",
@@ -29532,7 +29892,10 @@
    "(Once per Turn: Same Name) While braved to \"Qan［T］\", when this Spirit's effect destroys any opposing Spirits/Ultimates, you can send two opposing Lives to the Trash."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-060",
@@ -29575,7 +29938,10 @@
    "Increase the limit of this Spirit's \"Cost Destruction effect\" by +3. Also, once per turn, when opposing Spirits have remained on the Field via \"remain on Field\" effects, you can destroy every opposing Spirit with a cost equal or inferior to one of such Spirit's."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-061",
@@ -29612,7 +29978,10 @@
    "Your \"Nu Gundam\" can't be returned to the Hand/Deck via opposing effects. Also, (Once per Turn: Same Name) when opposing Spirits/Nexuses are destroyed by the effect of your \"Nu Gundam\" that is braved to \"Amuro\", you can send the (Soul Core) from your Trash to any of your Spirits."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-062",
@@ -29651,7 +30020,10 @@
    "While your Hand is five or less, your Hand is unaffected by opposing effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-063",
@@ -29690,7 +30062,10 @@
    "Once per turn, by exhausting a \"Mothership\" family Nexus you control, return an opposing Spirit to the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-064",
@@ -29728,7 +30103,10 @@
    "All your \"ZAFT\" family Spirits gain +3000 BP, and can block while exhausted."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-065",
@@ -29765,7 +30143,10 @@
    "When your \"Athrun Zala\" would leave the Field due to opposing effects, you can return it to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-066",
@@ -29802,7 +30183,10 @@
    "Once per turn, by exhausting a \"Mothership\" family Nexus you control, return an opposing Spirit to the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-067",
@@ -29836,7 +30220,10 @@
    "(Can't Stack) All your \"Aerial\"/\"Lfrith\"/\"Gundnode\" are treated as During Brave, and gain +5000 BP."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-068",
@@ -29873,7 +30260,10 @@
    "When your Life is reduced, you can summon/deploy a \"School\" family card from your Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-069",
@@ -29910,7 +30300,10 @@
    "While you control any \"Gundam\"/\"Ericht\", and you control five or more Spirits, every opposing Spirit/Nexus has its symbol fixed as zero, and can't activate its effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-070",
@@ -29944,7 +30337,10 @@
    "While your \"CB\"/\"Federation\" family Spirit is attacking, the opponent can't activate Burst effects of Spirit cards."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-071",
@@ -29981,7 +30377,10 @@
    "If you have nine counters or more, send the (Soul Core) from your Trash to any of your \"CB\" family Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-072",
@@ -30021,7 +30420,10 @@
    "(Send three cores from this Nexus to the Void) Reveal a card from your decktop. If you control any \"Banagher\", during this turn, opposing Spirits with costs equal or inferior to the card revealed via this effect can't block. Add the revealed card to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-073",
@@ -30051,7 +30453,10 @@
    "Summon up to one \"Hathaway\" from your Hand, without paying the cost. After this effect resolves, you can brave one of your \"Hathaway\" to a Spirit you control in the same condition as that Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-074",
@@ -30080,7 +30485,10 @@
    "Refresh a \"Gundam\" you control. Then, if you control any \"Pilot\" family Brave, you can send a core, besides (Soul Core), from your Trash to your Life."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-075",
@@ -30111,7 +30519,10 @@
    "Return an opposing Spirit to the Hand. If you control any \"Shinn Asuka\", instead, return an opposing Spirit to the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-076",
@@ -30145,7 +30556,10 @@
    "Return an opposing Nexus to the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-077",
@@ -30178,7 +30592,10 @@
    "You can brave one of your \"Pilot\" family Braves with a Spirit you control in the same condition as that Spirit. Then, during this turn, one of your Spirits that is braved to \"Elan\" can't be blocked."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-078",
@@ -30211,7 +30628,10 @@
    "During this turn, the symbol of an opposing Spirit is fixed as zero. Also, during this battle, if your Life is reduced, draw a card from the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-079",
@@ -30242,7 +30662,10 @@
    "Refresh a Spirit braved to \"Guel\"/\"Lauda\" you control."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-080",
@@ -30275,7 +30698,10 @@
    "During this turn, your Life can't be reduced by opposing refreshed Spirits/Ultimates. Also, including being in Soul State/pre-advent condition, if you control any \"Gundam\", during this turn, every opposing Spirit/Ultimate can't attack."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-081",
@@ -30306,7 +30732,10 @@
    "During this turn, every opposing Cost 4 or more Spirit can't attack. If you control any \"Qan［T］\", instead, during this turn, every opposing Spirit can't attack/block. Then, banish this card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-CX01",
@@ -30348,7 +30777,10 @@
    "(Once per Turn: Same Name) You can summon a \"School\" family Spirit card with a cost equal or inferior to your number of counters from your Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-CX02",
@@ -30395,7 +30827,10 @@
    "Your counters +2. Then, you can return a \"CB\"/\"Federation\" family card from your Hand/Trash to the deckbottom. When you've done so, you can destroy an opposing Spirit with a cost equal or inferior to that card's."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-X01",
@@ -30442,7 +30877,10 @@
    "By banishing six cards from your Trash, refresh this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-X02",
@@ -30491,7 +30929,10 @@
    "When you or the opponent pay costs, the opponent discards a card from their Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-X03",
@@ -30540,7 +30981,10 @@
    "When blocked, this Spirit refreshes."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-X04",
@@ -30588,7 +31032,10 @@
    "Either return two opposing Spirits to the deckbottom, or exhaust them."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-X05",
@@ -30635,7 +31082,10 @@
    "The opponent can't use Spirit cards/Magic cards with a cost equal or inferior to the number of Yellow \"Gundam\"/\"Gundnode\" you control."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-X06",
@@ -30678,7 +31128,10 @@
    "You can send one of your Life to this Spirit. When you've done so, you can send an opposing Life to the Trash."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-X07",
@@ -30726,7 +31179,10 @@
    "You can discard 25 cards from your decktop. When you've done so, return both players' Hand to the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-X08",
@@ -30787,7 +31243,10 @@
    "At the opposing End Step, or when this Spirit would leave the Field due to opposing effects, draw three cards, and banish this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-X09",
@@ -30832,7 +31291,10 @@
    "Unless the opponent returns a LV1 Spirit they control to the Hand, they can't block."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-XX01",
@@ -30881,7 +31343,10 @@
    "During this turn, this Spirit gains the symbols and all effects of a Blue-only \"MS\" family Spirit card in your Trash, ignoring LVs."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "XX"
+  "rcode": "XX",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB29-XX02",
@@ -30926,7 +31391,10 @@
    "When an opposing Spirit/Ultimate attacks, +1 core to this Nexus. Then, look at a card from your decktop, and return it to either the decktop or deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "XX"
+  "rcode": "XX",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CB30-001",
@@ -30968,7 +31436,10 @@
    "Add one \"Tridoron\" revealed from the deck by this Spirit's effect to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-002",
@@ -31011,7 +31482,10 @@
    "Your counter +1. Then, you can reveal three cards from your decktop. Add a \"Kamen\"/\"Bike\" family card among them to the Hand. Discard any remaining cards."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-003",
@@ -31058,7 +31532,10 @@
    "You can target and attack an opposing Spirit. This effect can only be prevented by Heavy Armor/Ultra Heavy Armor."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-004",
@@ -31106,7 +31583,10 @@
    "If you control any \"Cross-Z\"/\"Grease\"/\"Rogue\" Spirit, you can send a core, besides (Soul Core), from your Field to your Life."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-005",
@@ -31152,7 +31632,10 @@
    "Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-006",
@@ -31199,7 +31682,10 @@
    "Once per turn, when this Spirit would leave the Field due to opposing effects, by discarding a card from your Hand, it remains on the Field, exhausted."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-007",
@@ -31246,7 +31732,10 @@
    "Effects of the Spirits/Nexuses destroyed by your \"Agito\"/\"G3\"/\"Machine Tornador\" effects can't activate."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-008",
@@ -31294,7 +31783,10 @@
    "Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-009",
@@ -31342,7 +31834,10 @@
    "Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-010",
@@ -31397,7 +31892,10 @@
    "When your Spirits, or opposing Spirits are destroyed by your \"Kamen\"/\"Enemy\" family Spirits, send five cores from any opposing Grandwalker Nexuses to the Void."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-011",
@@ -31443,7 +31941,10 @@
    "All your \"Enemy\" family Contract Spirits, and \"Enemy\" family Spirits with Contract Advent can't be exhausted by opposing effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-012",
@@ -31486,7 +31987,10 @@
    "Destroy an opposing Spirit with one core or less on it."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-013",
@@ -31528,7 +32032,10 @@
    "Send two cores from an opposing Spirit to the Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-014",
@@ -31573,7 +32080,10 @@
    "During this battle, treat this Spirit's color as colorless. Then, send two cores from an opposing Spirit to the Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-015",
@@ -31621,7 +32131,10 @@
    "When you or the opponent controls any \"Kamen Rider Kenzan\", send two cores from the opposing Reserve to their Trash."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-016",
@@ -31670,7 +32183,10 @@
    "When this Spirit would leave the Field due to the opponent, by Contract Adventing an \"Evol\" from your Hand onto this Spirit, treating (Soul Core) as being sent to the Trash, it remains on the Field, exhausted."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-017",
@@ -31718,7 +32234,10 @@
    "Send two cores from any opposing Spirits to their Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-018",
@@ -31764,7 +32283,10 @@
    "When your \"Enemy\" family Spirits are destroyed, draw a card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-019",
@@ -31810,7 +32332,10 @@
    "Destroy an opposing Spirit with three cores or less on it."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-020",
@@ -31859,7 +32384,10 @@
    "Once per turn, when your \"Enemy\" family Spirit is destroyed, this Spirit can refresh."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-021",
@@ -31905,7 +32433,10 @@
    "While your \"Enemy\" family Spirit is attacking, the opponent can't end the Attack Step via effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-022",
@@ -31949,7 +32480,10 @@
    "You can attack with one \"Evil\" and one \"Live\" that are in \"Kamen\" & \"Beast Head\" families simultaneously. The opponent can block one of them, but the other can't be blocked (Both battles conclude at the same time)."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-023",
@@ -31996,7 +32530,10 @@
    "Destroy an opposing Spirit with three cores or less on it."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-024",
@@ -32042,7 +32579,10 @@
    "Destroy an opposing Spirit with five cores or more on it. The cores on the Spirit destroyed by this effect are sent to the Trash, not the Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-025",
@@ -32090,7 +32630,10 @@
    "Unless the opponent destroys an exhausted Spirit they control , they can't block."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-026",
@@ -32137,7 +32680,10 @@
    "Send two cores each from every opposing Spirit to the Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-027",
@@ -32187,7 +32733,10 @@
    "Once per turn, you can summon a \"Revi\" from your Trash, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-028",
@@ -32229,7 +32778,10 @@
    "When this Spirit would leave the Field due to the opponent, it can remain on the Field, exhausted."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-029",
@@ -32271,7 +32823,10 @@
    "While your \"Agito\"/\"G3\"/\"Gills\" is attacking, the opponent can't activate Burst effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-030",
@@ -32323,7 +32878,10 @@
    "While your \"Build\"/\"Cross-Z\"/\"Grease\"/\"Rogue\" is attacking, the opponent can't activate Burst effects, and the opponent can't move cores from their Grandwalker Nexuses."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-031",
@@ -32369,7 +32927,10 @@
    "Heavy exhaust an opposing Spirit. Then, once per turn, if you have eight counters or more, this Spirit can refresh."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-032",
@@ -32411,7 +32972,10 @@
    "Give this Spirit and all your \"Geats\": \"{{ha|Green}} This Spirit is unaffected by opposing Green Spirit/Brave/Nexus/Magic effects.\""
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-033",
@@ -32454,7 +33018,10 @@
    "When this Spirit would leave the Field due to opposing effects, you can activate this Spirit's (When Summoned) effect."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-034",
@@ -32496,7 +33063,10 @@
    "If you control any \"DGP\", return an opposing Spirit with a cost equal or inferior to your number of counters to the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-035",
@@ -32540,7 +33110,10 @@
    "Your counter +1, and put a core from the Void to this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-036",
@@ -32587,7 +33160,10 @@
    "Discard an opposing Burst. When this effect couldn't discard, you can return an opposing Spirit to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-037",
@@ -32629,7 +33205,10 @@
    "By returning this Spirit to the Hand, immediately end the battle."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-038",
@@ -32677,7 +33256,10 @@
    "This Spirit can block while exhausted."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-039",
@@ -32719,7 +33301,10 @@
    "Refresh all your Spirits."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-040",
@@ -32765,7 +33350,10 @@
    "If you control any \"DGP\", return an opposing Spirit to the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-041",
@@ -32812,7 +33400,10 @@
    "While you control any \"DGP\", this Spirit can't be blocked."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-042",
@@ -32860,7 +33451,10 @@
    "While you control any \"DGP\", effects of the Spirit/Nexus returned by your \"Kamen\" & \"Imp\" family Spirits' \"Hand/Deck returning\" effect can't activate."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-043",
@@ -32907,7 +33501,10 @@
    "Return an opposing Spirit/Ultimate to the deckbottom. Also, if you control any \"DGP\", and you have eight counters or more, during this battle, the opponent can't end the Attack Step via effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-044",
@@ -32959,7 +33556,10 @@
    "Put a core from the Void to your Life."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-045",
@@ -33001,7 +33601,10 @@
    "You can send up to three cores from any opposing Grandwalker Nexuses to the Void."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-046",
@@ -33044,7 +33647,10 @@
    "When your \"Kamen\" & \"Creator\" family Spirits would leave the Field due to opposing effects, by discarding a card from your Hand, one of those Spirits remains on the Field, exhausted."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-047",
@@ -33088,7 +33694,10 @@
    "You can add differently-named \"Chemy\" revealed from deck by this Spirit's effect, one of each, to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-048",
@@ -33130,7 +33739,10 @@
    "You can deploy a Nexus card from your Trash."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-049",
@@ -33177,7 +33789,10 @@
    "Unless the opponent sends a core from their Reserve to their Trash, they can't attack."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-050",
@@ -33225,7 +33840,10 @@
    "Destroy an opposing Cost 3 or less Spirit. For each card in your Hand, increase the limit of this \"Cost Destruction Effect\" by +1."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-051",
@@ -33273,7 +33891,10 @@
    "You can deploy a Nexus card from your Trash by paying one cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-052",
@@ -33316,7 +33937,10 @@
    "The opponent can't end the Attack Step via effects. Also, while you control any \"Evil\", all your \"Live\" and \"Evil\" gain an extra Blue symbol."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-053",
@@ -33368,7 +33992,10 @@
    "This Spirit can block every opposing \"can't be blocked\" Spirit. When you block, during this battle, this Spirit can't be destroyed."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-054",
@@ -33416,7 +34043,10 @@
    "(Once per Turn: Same Name) By discarding a card from your Hand, draw two cards. Then, discard a card from your Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-055",
@@ -33463,7 +34093,10 @@
    "While your \"Agito\"/\"G3\"/\"Gills\" is attacking, every Magic card in the opposing Hand becomes Cost 6."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-056",
@@ -33510,7 +34143,10 @@
    "While your Spirit is attacking, the opponent can't use any cards outside of Flash Timing."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-057",
@@ -33551,7 +34187,10 @@
    "You can destroy an opposing Spirit with a BP equal or inferior to this Spirit's. Also, while braved to \"Skebows\", draw two cards."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-058",
@@ -33594,7 +34233,10 @@
    "The opponent can't activate Burst effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-059",
@@ -33637,7 +34279,10 @@
    "Exhaust an opposing Spirit, and put a core from the Void to any of your Spirits. While braved to \"Wrestler G\", instead, heavy exhaust an opposing Spirit, and put two cores from the Void to any of your Spirits."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-060",
@@ -33678,7 +34323,10 @@
    "Return an opposing Spirit with a cost equal or inferior to this Spirit's to the Hand. Also, while braved to \"Apparebushido\", during this battle, this Spirit gains an extra Blue symbol."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-061",
@@ -33721,7 +34369,10 @@
    "Return an opposing Nexus to the deckbottom. Also, while braved to \"Hopper1\", send every core from one opposing Grandwalker Nexus to the Void."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-062",
@@ -33764,7 +34415,10 @@
    "You can destroy an opposing Spirit with the lowest cost. Also, while braved to \"Antrooper\", during this battle, this Spirit gains an extra Blue symbol."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-063",
@@ -33801,7 +34455,10 @@
    "All your \"Agito\"/\"G3\"/\"Gills\" can't be returned to the Hand/Deck due to opposing effects. Also, including being in pre-advent condition, while you control any \"Agito\" Contract Spirit, the opponent can't end the Attack Step via effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-064",
@@ -33837,7 +34494,10 @@
    "When opposing Spirits/Ultimates would leave the Field due to your effects, including being in Soul State/pre-advent condition, if you control any \"Enemy\" family Spirit, your counter +1."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-065",
@@ -33870,7 +34530,10 @@
    "When it becomes 7, you win the game."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page).",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-066",
@@ -33904,7 +34567,10 @@
    "You can summon one of your \"Geats\" Contract cards from Soul State/pre-advent condition by paying two costs. When you've done so, discard an opposing Burst."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-067",
@@ -33940,7 +34606,10 @@
    "During this turn, this Nexus doesn't activate its effect as a Nexus, and can be treated as a Spirit with: \"Cost 4/LV1 BP 6000/(When Attacks/Blocks) Put a core from the Void to any of your Spirits.\""
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-068",
@@ -33974,7 +34643,10 @@
    "Once per turn, when your \"Kamen\" & \"Creator\" family Spirit attacks, you can return a \"Chemy\" from your Trash to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-069",
@@ -34006,7 +34678,10 @@
    "You can summon one of your \"Agito\" Contract cards that is in Hand/Soul State/pre-advent condition, without paying the cost. Then, if you don't have a Mirage set, you can set this card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-070",
@@ -34035,7 +34710,10 @@
    "Destroy an opposing 15000 BP or less Spirit. When this effect destroys, if you control any \"Agito\" Contract Spirit, including being in Soul State/pre-advent condition, return a \"Machine Tornador\", or a \"Kamen\" family Spirit card from your Trash to your Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-071",
@@ -34066,7 +34744,10 @@
    "Destroy an opposing Spirit/Ultimate with two cores or less on it. Then, you can summon one of your \"Evolt\" Contract cards that is in Soul State/pre-advent condition, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-072",
@@ -34098,7 +34779,10 @@
    "(Once per Turn: Same Name) Refresh a White Spirit you control. Then, if you don't have a Mirage set, you can set this card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-073",
@@ -34125,7 +34809,10 @@
    "Return two opposing Spirits and two opposing Ultimates to the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-074",
@@ -34157,7 +34844,10 @@
    "Return differently-named \"Chemy\", one of each, from your Trash to the Hand. (Max. 3) Then, if you don't have a Mirage set, you can set this card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-075",
@@ -34186,7 +34876,10 @@
    "Destroy an opposing Spirit/Ultimate with a cost equal or inferior to the cost of a \"Gotchard\" you control."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-CP01",
@@ -34237,7 +34930,10 @@
    "When this Spirit's attack reduces the opposing Life, unless the opponent discards two cards from their Hand, send an opposing Life to the Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-CP02",
@@ -34289,7 +34985,10 @@
    "When your \"Kamen\" family Spirit depletes/destroys opposing Spirits, you can destroy an opposing Nexus."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-CP03",
@@ -34337,7 +35036,10 @@
    "While this Spirit, or your \"Faiz\" is attacking, when the opponent would use cards that have the same card name as the cards in their Trash, unless they send three cores from their Reserve to their Trash, they can't use it."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-CP04",
@@ -34373,7 +35075,10 @@
    "During this turn, your Life can only be reduced by one."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-CX01",
@@ -34415,7 +35120,10 @@
    "Your counter +2. Then, draw a card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-CX02",
@@ -34458,7 +35166,10 @@
    "Your counter +2. Then, destroy a Spirit/Ultimate you or the opponent controls with a number of cores equal or inferior to your number of counters, and when destroys, draw a card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-CX03",
@@ -34505,7 +35216,10 @@
    "Your counter +2. Then, if you control any \"DGP\", you can return an opposing Spirit to the Hand. If you don't, you can reveal eight cards from your decktop. Deploy one \"DGP\" among them, without paying the cost. Return any remaining cards to the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-CX04",
@@ -34550,7 +35264,10 @@
    "Your counter +2. Then, you can destroy an opposing Spirit with a cost equal or inferior to this Spirit's."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-X01",
@@ -34598,7 +35315,10 @@
    "At the end of battle, send two opposing Live to the Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-X02",
@@ -34648,7 +35368,10 @@
    "When your \"Enemy\" family Spirit is destroyed, you can send an opposing Life to the Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-X03",
@@ -34695,7 +35418,10 @@
    "This Spirit is unaffected by opposing Red/Purple/White Spirit/Brave/Nexus/Magic effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-X04",
@@ -34743,7 +35469,10 @@
    "Once per turn, at the end of the battle, send an opposing Life to the Reserve. Also, if you control any \"DGP\", by discarding nine cards from your decktop, this Spirit refreshes."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-X05",
@@ -34790,7 +35519,10 @@
    "When this Spirit or your Brave Spirit attacks, put a core from the Void to that Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-X06",
@@ -34838,7 +35570,10 @@
    "(Once per Turn: Same Name) During this turn, the opponent can't end the Attack Step via effects, and unless the opponent sends a core from their Reserve to the Trash for each two counters you have, they can't block."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB30-XX01",
@@ -34892,6 +35627,9 @@
    "This Spirit's symbol is fixed as being two Red symbols and two Blue symbols."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "XX"
+  "rcode": "XX",
+  "collab": [
+   "Kamen Rider"
+  ]
  }
 ]

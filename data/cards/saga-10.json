@@ -26422,7 +26422,9 @@
    }
   ],
   "families": [
-   "Idol, Diva, Stage Style"
+   "Idol",
+   "Diva",
+   "Stage Style"
   ],
   "text": "[LV1][LV2] When this Spirit would leave the field due to opposing effects, by putting one core from the Reserve to this Spirit, it remains on the field, exhausted.\n\n[LV2] Opposing effects can't return your \"Marching\"/\"Nijino Yume\"-named Spirits to the Hand/Deck.",
   "image": "BSC35-A002.png",
@@ -27689,7 +27691,10 @@
    "By returning this Spirit to the Hand, summon an exactly-named \"Kamen Rider Gatack Rider Form\" from your Hand, without paying the cost. When you've done so, destroy every opposing 5000 BP or less Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-002",
@@ -27730,7 +27735,10 @@
    "By returning this Spirit to your Hand, summon an exactly-named \"Kamen Rider Kabuto Rider Form\" from your Hand, without paying the cost. When you've done so, destroy every opposing 5000 BP or less Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-003",
@@ -27771,7 +27779,10 @@
    "When you are using the Change of a \"Kuuga\"-named card, this Spirit gains two extra Red symbols."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-004",
@@ -27812,7 +27823,10 @@
    "By sending (Soul Core) from this Spirit to your Reserve, this Spirit can only be blocked by opposing Spirits with \"Clock Up\"-named effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-005",
@@ -27853,7 +27867,10 @@
    "By returning this Spirit to the Hand, summon an exactly-named \"Kamen Rider TheBee Rider Form\" from your Hand, without paying the cost. When you've done so, destroy every opposing 5000 BP or less Spirit"
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-006",
@@ -27894,7 +27911,10 @@
    "When your Spirit would become a pre-Advent for a \"Zi-O\"/\"Geiz\"/\"Woz\"-named card, instead of (Soul Core), you can Advent by sending a core from that Spirit to your Trash."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-007",
@@ -27942,7 +27962,10 @@
    "Destroy an opposing 5000 BP or less Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-008",
@@ -27985,7 +28008,10 @@
    "You can reveal three cards from your decktop. Among them, add \"Decade\"-named cards and \"Diend\"-named cards, one of each, to the Hand. Discard any remaining cards."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-009",
@@ -28026,7 +28052,10 @@
    "When your Life is at three or less, this Spirit can change places with an exactly-named \"Kamen Rider Kabuto Hyper Form\" from your Hand in refreshed condition."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-010",
@@ -28067,7 +28096,10 @@
    "When your Spirit would become a pre-Advent for a \"Zi-O\"/\"Geiz\"/\"Woz\"-named card, instead of (Soul Core), you can Advent by sending a core from that Spirit to your Trash."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-011",
@@ -28112,7 +28144,10 @@
    "At the end of battle, draw two cards."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-012",
@@ -28152,7 +28187,10 @@
    "You can reveal four cards from your decktop. Among them, add \"Zi-O\"/\"Geiz\"/\"Woz\"-named Spirit cards, one of each, to the Hand. Return any remaining cards to the deckbottom in any order."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-013",
@@ -28193,7 +28231,10 @@
    "By sending (Soul Core) from this Spirit to your Reserve, this Spirit can only be blocked by opposing Spirits with \"Clock Up\"-named effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-014",
@@ -28239,7 +28280,10 @@
    "Draw a card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-015",
@@ -28284,7 +28328,10 @@
    "By sending (Soul Core) from this Spirit to your Reserve, this Spirit can only be blocked by opposing Spirits with \"Clock Up\"-named effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-016",
@@ -28331,7 +28378,10 @@
    "By sending (Soul Core) from this Spirit to your Reserve, this Spirit can only be blocked by opposing Spirits with \"Clock Up\"-named effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-017",
@@ -28378,7 +28428,10 @@
    "While you control any \"Baron\"/\"Duke\"-named Spirit, this Spirit gains an extra Red symbol."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-018",
@@ -28417,7 +28470,10 @@
    "Destroy an opposing 6000 BP or less Spirit. If you control any \"TheBee\"/\"Punch\"-named Spirit, activate this effect five times. After this effect resolves, either discard this card or replace one of your Cost 6 or less \"Kamen\" family Spirits with this card in refreshed state. If the Spirit is currently battling, continue the battle."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-019",
@@ -28457,7 +28513,10 @@
    "battling, continue the battle."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-020",
@@ -28504,7 +28563,10 @@
    "At the end of the battle of your Cost 6 or more \"Zi-O\"/\"Geiz\"/\"Woz\"-named Spirit, send an opposing Life to their Reserve. This effect doesn't stack."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-021",
@@ -28549,7 +28611,10 @@
    "This Spirit gains an extra Red symbol."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-022",
@@ -28596,7 +28661,10 @@
    "This Spirit can switch places with an exactly-named \"Kamen Rider Geiz Revive Shippuu\" from your Hand/Trash in refreshed condition. This effect can only be used once per turn."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-023",
@@ -28643,7 +28711,10 @@
    "This Spirit can switch places with an exactly-named \"Kamen Rider Geiz Revive Gouretsu\" from your Hand/Trash in refreshed condition. This effect can only be used once per turn."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-024",
@@ -28684,7 +28755,10 @@
    "At the end of battle, send an opposing Life to their Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-025",
@@ -28730,7 +28804,10 @@
    "By sending (Soul Core) from this Spirit to your Reserve, this Spirit can only be blocked by opposing Spirits with \"Clock Up\"-named effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-026",
@@ -28775,7 +28852,10 @@
    "At the end of battle, draw a card and, once per turn, refresh this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-027",
@@ -28820,7 +28900,10 @@
    "Destroy two opposing 10000 BP or less Spirits/Ultimates. After this effect resolves, if it's your Attack Step, you can Advent an exactly-named \"Kamen Rider Kuuga Ultimate Form\" from your Hand onto this Spirit, ignoring the condition and treating (Soul Core) as being sent to Trash."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-028",
@@ -28865,7 +28948,10 @@
    "Destroy an opposing Spirit with a BP equal or inferior to this Spirit's."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-029",
@@ -28911,7 +28997,10 @@
    "Destroy an opposing Spirit with the highest BP."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-030",
@@ -28959,7 +29048,10 @@
    "This Spirit's symbol becomes three Red symbols."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-031",
@@ -29006,7 +29098,10 @@
    "Treat every \"Decade\"/\"Diend\"-named Spirit you control as being on its highest level."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-032",
@@ -29048,7 +29143,10 @@
    "While you control any \"Gridon\"-named Spirit, this Spirit gains +5000 BP."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-033",
@@ -29090,7 +29188,10 @@
    "Draw a card. Then, banish this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-034",
@@ -29136,7 +29237,10 @@
    "By discarding a card from your Hand, this Spirit remains on the Field, exhausted."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-035",
@@ -29183,7 +29287,10 @@
    "During this battle, treat this Spirit's color and symbol as colorless and send two cores from an opposing Spirit to their Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-036",
@@ -29232,7 +29339,10 @@
    "When your other \"Zodiarts\"/\"Nova\"-named Spirits would leave the Field due to the opponent, draw a card. This effect doesn't stack."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-037",
@@ -29279,7 +29389,10 @@
    "The opponent destroys one of their Spirits."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-038",
@@ -29308,7 +29421,7 @@
   ],
   "families": [
    "Infernal Lord",
-   "Ultimate (Family)"
+   "Ultimate"
   ],
   "text": "When your exactly-named \"Kazari\" attacks, by returning that Spirit to the Hand, summon this card from your Hand without paying the cost.\n\n[LV1][LV2][LV3] (When Attacks)\nSend cores from opposing Spirits to their Reserve until every opposing Spirit only has one core on it.\n\n[LV2][LV3] (When Attacks)\nDestroy an opposing Spirit with two or less cores on it. When this effect destroys, this Spirit refreshes.",
   "image": "CB09-038.png",
@@ -29326,7 +29439,10 @@
    "Destroy an opposing Spirit with two or less cores on it. When this effect destroys, this Spirit refreshes."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-039",
@@ -29355,7 +29471,7 @@
   ],
   "families": [
    "Infernal Lord",
-   "Ultimate (Family)"
+   "Ultimate"
   ],
   "text": "When your exactly-named \"Mezool\" attacks, by returning that Spirit to the Hand, summon this card from your Hand without paying the cost.\n\n[LV1][LV2][LV3] (When Attacks)\nWhen this Spirit's attack reduces the opposing Life, discard a random card from the opposing Hand.\n\n[LV2][LV3] (When Attacks)\nThis Spirit can't be blocked by opposing Spirits/Ultimates with three or less cores on them.",
   "image": "CB09-039.png",
@@ -29373,7 +29489,10 @@
    "This Spirit can't be blocked by opposing Spirits/Ultimates with three or less cores on them."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-040",
@@ -29420,7 +29539,10 @@
    "You can Advent an exactly-named \"Sagittarius Nova\" onto this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-041",
@@ -29467,7 +29589,10 @@
    "You can target and attack an opposing exhausted Spirit/Ultimate. When blocked, destroy that Spirit/Ultimate and refresh this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-042",
@@ -29496,7 +29621,7 @@
   ],
   "families": [
    "Infernal Lord",
-   "Ultimate (Family)"
+   "Ultimate"
   ],
   "text": "When your exactly-named \"Uva\" attacks, by returning that Spirit to the Hand, summon this card from the Hand without paying the cost.\n\n[LV1][LV2][LV3] (When Attacks)\nDestroy an opposing Spirit with an equal number or less cores on it than the number of exactly-named \"Cell Medal\" on your Field.\n\n[LV2][LV3]\nBoth players' Spirits/Nexuses can also be included when counting the number of exactly-named \"Cell Medal\" on your Field.",
   "image": "CB09-042.png",
@@ -29514,7 +29639,10 @@
    "Both players' Spirits/Nexuses can also be included when counting the number of exactly-named \"Cell Medal\" on your Field."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-043",
@@ -29543,7 +29671,7 @@
   ],
   "families": [
    "Infernal Lord",
-   "Ultimate (Family)"
+   "Ultimate"
   ],
   "text": "When your exactly-named \"Gamel\" attacks, by returning that Spirit to the Hand, summon this card from your Hand without paying the cost.\n\n[LV1][LV2][LV3] (When Attacks)\nWhen opposing Spirit is destroyed, you can immediately activate the Main/Flash effect of an exactly-named \"Cell Medal\" in your Trash, without paying the cost.\n\n[LV2][LV3] (When Attacks)\nFor each exactly-named \"Cell Medal\" on your Field, this Spirit gains +3000 BP.",
   "image": "CB09-043.png",
@@ -29561,7 +29689,10 @@
    "For each exactly-named \"Cell Medal\" on your Field, this Spirit gains +3000 BP."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-044",
@@ -29603,7 +29734,10 @@
    "Opposing Burst can't activate. Also, this Spirit is unaffected by opposing Purple effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-045",
@@ -29649,7 +29783,10 @@
    "This Spirit can't be blocked by opposing Spirits with equal or inferior amount of core on them than this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-046",
@@ -29695,7 +29832,10 @@
    "When the opposing Life is reduced by this Spirit's attack, send an opposing Life to their Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-047",
@@ -29737,7 +29877,10 @@
    "When your \"Module\"-named Brave is summoned, put a core from the Void to this Spirit. This effect can only be used once per turn."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-048",
@@ -29780,7 +29923,10 @@
    "When this Spirit is destroyed by opposing effects, it remains on the Field, exhausted."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-049",
@@ -29826,7 +29972,10 @@
    "Return an opposing Spirit to the Hand. When this effect returns, put a core from the Void to this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-050",
@@ -29868,7 +30017,10 @@
    "While braved to an exactly-named \"Rocket Module\", this Spirit gains +10000 BP."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-051",
@@ -29914,7 +30066,10 @@
    "Once per turn, this Spirit refreshes. Also, while braved to two or more \"Module\"-named Braves, return an opposing Spirit to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-052",
@@ -29962,7 +30117,10 @@
    "You can return this Spirit to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-053",
@@ -30008,7 +30166,10 @@
    "This Spirit is unaffected by opposing Spirit/Nexus effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-054",
@@ -30056,7 +30217,10 @@
    "You can discard an opposing Burst. When you've done so, this Spirit gains an extra White symbol."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-055",
@@ -30102,7 +30266,10 @@
    "Every \"Fourze\"/\"Meteor\"-named Spirit you control gains an extra White symbol."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-056",
@@ -30144,7 +30311,10 @@
    "When this Spirit would leave the Field due to opposing effects, by sending a core from your Life to this Spirit, it remains on the Field, in the same condition. Bursts can't activate via this effect."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-057",
@@ -30190,7 +30360,10 @@
    "For each card in your Removed Zone, this Spirit gains +2000 BP."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-058",
@@ -30230,7 +30403,10 @@
    "If you control any \"Kurokage\"/\"Bravo\"-named Spirit, draw a card from the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-059",
@@ -30272,7 +30448,10 @@
    "During this turn, give every opposing Spirit -3000 BP. Return it to the Hand when its BP is brought to 0 by this effect."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-060",
@@ -30318,7 +30497,10 @@
    "Your \"Arms\"-named Spirits can't be blocked by opposing Spirits that aren't on their highest level."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-061",
@@ -30363,7 +30545,10 @@
    "During this turn, give every opposing Spirit/Ultimate -20000 BP. Return them to the deckbottom in any order when this effect brought their BP to 0. After this effect resolves, either discard this card or replace a \"Kamen\" & \"Magician\" family Spirit you control with this card in refreshed condition. If the Spirit is currently battling, continue the battle."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-062",
@@ -30405,7 +30590,10 @@
    "When blocked, look at the entire opposing Hand and discard a Magic card from it."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-063",
@@ -30447,7 +30635,10 @@
    "Destroy an opposing Spirit with a cost equal or inferior to this Spirit's."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-064",
@@ -30490,7 +30681,10 @@
    "Unless the opponent send their (Soul Core) to the Trash, they can't use cards from their Hand/Removed Zone."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-065",
@@ -30532,7 +30726,10 @@
    "By returning two \"Kamen\" family Spirit cards from your Trash to either only the decktop or deckbottom in any order, destroy an opposing 7000 BP or less Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-066",
@@ -30573,7 +30770,10 @@
    "Once per turn, by paying three costs, refresh this Spirit. While braved to an exactly-named \"Radar Module\", the cost to be paid with this effect becomes one."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-067",
@@ -30614,7 +30814,10 @@
    "Once per turn, when the opposing Hand is increased via an opposing effect, you can draw a card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-068",
@@ -30657,7 +30860,10 @@
    "While braved to four Braves, this Spirit gains: {{ha|White}}."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-069",
@@ -30698,7 +30904,10 @@
    "Return an opposing Spirit to the Hand. While braved to any exactly-named \"Rocket Module\", instead, return an opposing Spirit to the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-070",
@@ -30739,7 +30948,10 @@
    "This Spirit can't be blocked by opposing Cost 6 or less Spirits. While braved to any exactly-named \"Drill Module\", instead, this Spirit can't be blocked by opposing Spirits."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-071",
@@ -30780,7 +30992,10 @@
    "Return an opposing Spirit with the same color as this Spirit's to the deckbottom, and draw a card from your deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-072",
@@ -30821,7 +31036,10 @@
    "You can summon this card from the Removed Zone, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-073",
@@ -30855,7 +31073,10 @@
    "Your \"Kamen\" family Spirits can't be returned to the Hand/Deck by opposing effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-074",
@@ -30889,7 +31110,10 @@
    "Refresh all your Brave Spirits, and put one core from the Void each to every Spirit refreshed by this effect."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-075",
@@ -30923,7 +31147,10 @@
    "When your \"Arms\"-named Spirits would leave the Field due to opposing effects, you can send one core from this Nexus to each of those Spirits. Spirits which had cores sent to them by this effect remain on the Field, in the same condition."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-076",
@@ -30952,7 +31179,10 @@
    "Destroy an opposing 8000 BP or less Spirit. Also, if it's your Attack Step, you can send the (Soul Core) from your Reserve to your \"Rider Form\"/\"Hyper Form\"-named Spirit. When you've done so, during this battle, your attacking Spirit's symbol becomes two Red symbols."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-077",
@@ -30981,7 +31211,10 @@
    "Return an opposing Spirit/Ultimate to the Hand. If your \"Fourze\"/\"Nadeshiko\"-named Spirit is attacking, instead, negate the effects of all opposing Spirits/Ultimates, and return an opposing Spirit/Ultimate to the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-078",
@@ -31010,7 +31243,10 @@
    "During this turn, give an opposing Spirit -5000 BP. Destroy it when this effect brought its BP to 0. If your \"Gaim\"-named Spirit is attacking, instead, during this turn, give an opposing Spirit/Ultimate -15000 BP. Destroy it when this effect brought its BP to 0."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-CP01",
@@ -31062,7 +31298,10 @@
    "(Send three cores from this Nexus to the Void) During this battle, one of your Spirits' symbol becomes two Red symbols."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-CP02",
@@ -31114,7 +31353,10 @@
    "When your Brave Spirits would leave the Field due to the opponent, by sending three cores from this Nexus to the Void, return one of those Spirits to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-CP03",
@@ -31166,7 +31408,10 @@
    "(Send four cores from this Nexus to the Void) Summon a Cost 7 or less \"Arms\"-named card from your Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-CP04",
@@ -31216,7 +31461,10 @@
    "When you are summoning/using the Change of a \"Kamen\" family card, this Nexus' symbol is also treated as Purple/Green/White/Yellow/Blue."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-X01",
@@ -31261,7 +31509,10 @@
    "This Spirit can't be blocked. Also, when the opponent would use a Flash effect, unless they pay three extra costs, it can't be used."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-X02",
@@ -31308,7 +31559,10 @@
    "By paying one cost to summon one of this Spirit's pre-Advent cards, send an opposing Life to their Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-X03",
@@ -31356,7 +31610,10 @@
    "When your \"Zodiarts\"/\"Nova\"-named Spirit depletes/destroys any opposing Spirit/Ultimate, by paying one cost, send an opposing Life to their Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-X04",
@@ -31404,7 +31661,10 @@
    "For each \"Module\"-named Brave on this Spirit, this Spirit gains an extra White symbol."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-X05",
@@ -31452,7 +31712,10 @@
    "When your Spirit attacks, during this turn, give an opposing Spirit/Ultimate -10000 BP. Then, return an opposing 0 BP Spirit/Ultimate to the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-X06",
@@ -31512,7 +31775,10 @@
    "Destroy an opposing 5000 BP or less Spirit. Increase the limit of this \"BP Destruction Effect\" by +1000 for each \"Kamen\" family Spirit you control."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB09-XX01",
@@ -31567,7 +31833,10 @@
    "By paying two costs, refresh this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "XX"
+  "rcode": "XX",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-001",
@@ -31608,7 +31877,10 @@
    "Draw a card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-002",
@@ -31649,7 +31921,10 @@
    "By returning this Spirit to the Hand, summon an exactly-named \"Kamen Rider Drake Rider Form\" from your Hand, without paying the cost. When you've done so, destroy every opposing 5000 BP or less Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-003",
@@ -31690,7 +31965,10 @@
    "When you're adventing an exactly-named \"Kamen Rider Kabuto Hyper Form\", you can treat this Spirit as Cost 6."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-004",
@@ -31732,7 +32010,10 @@
    "Besides that of an exactly-named \"Kamen Rider Raia\"'s, activate one of the (When Attacks) effects of a \"Kamen\" & \"Mounted Warrior\" family Spirit you control as this Spirit's effect, ignoring levels."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-005",
@@ -31774,7 +32055,10 @@
    "Your \"Kamen\" & \"Mounted Warrior\" family Spirits can't be returned to the Hand/Deck due to opposing effects ."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-006",
@@ -31816,7 +32100,10 @@
    "Your \"Arms\"-named Spirits can't be returned to the Hand/Deck by opposing effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-007",
@@ -31859,7 +32146,10 @@
    "You can target and attack an opposing Spirit/Ultimate."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-008",
@@ -31901,7 +32191,10 @@
    "Destroy an opposing 8000 BP or less Spirit. When this effect couldn't destroy, and the opponent controls any Spirits, this Spirit can change places with an exactly-named \"Kamen Rider Ryuki Survive\" from your Hand in refreshed state."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-009",
@@ -31947,7 +32240,10 @@
    "This Spirit can't be blocked. Also, when the opponent would use a Flash effect, unless they pay three extra costs, it can't be used."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-010",
@@ -31995,7 +32291,10 @@
    "At the end of battle, send an opposing Life to their Reserve and, once per turn, refresh this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-011",
@@ -32042,7 +32341,10 @@
    "After this turn ends, your turn occurs. However, Core Step and Main Step don't occur in the extra turn. This effect can only be used once per game."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-012",
@@ -32087,7 +32389,10 @@
    "Every Cost 8 or more \"Kamen\" family Spirit you control gains an extra Red symbol."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-013",
@@ -32124,7 +32429,10 @@
    "You can reveal three cards from your decktop. Among them, add a \"Kamen\" & \"Evil Shadow\" family Spirit card to the Hand. Discard any reemaining cards. This effect can only be used once per turn."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-014",
@@ -32165,7 +32473,10 @@
    "This Spirit and all your exactly-named \"Kamen Rider Zonjis\"/\"Kamen Rider Barlckxs\" can't be destroyed by opposing effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-015",
@@ -32212,7 +32523,10 @@
    "When you're adventing an exactly-named \"Kamen Rider Knight Survive,\" you can treat this Spirit as Cost 5."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-016",
@@ -32253,7 +32567,10 @@
    "This Spirit can change places with a Cost 6 or less \"Ghost\"-named Spirit card in your Hand/Trash in the same condition."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-017",
@@ -32296,7 +32613,10 @@
    "When you're summoning a \"Zodiarts\"-named Spirit card, this Spirit gains an extra Purple symbol."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-018",
@@ -32339,7 +32659,10 @@
    "Send three cores from the opposing blocking Spirit to their Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-019",
@@ -32381,7 +32704,10 @@
    "When you are using the Change of a \"Kamen\" & \"Evil Shadow\" family card, this Spirit gains two extra Purple symbols."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-020",
@@ -32423,7 +32749,10 @@
    "You can return a \"Kamen\" & \"Evil Shadow\" family Spirit card from your Trash to the Hand. Or, you can discard a Purple card from your Hand. When you've done so, send two cores from an opposing Spirit to their Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-021",
@@ -32467,7 +32796,10 @@
    "By paying three costs, refresh this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-022",
@@ -32508,7 +32840,10 @@
    "This Spirit and all your exactly-named \"Kamen Rider Zamonas\"/\"Kamen Rider Barlckxs\" can't be exhausted by opposing effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-023",
@@ -32555,7 +32890,10 @@
    "Send a core from any opposing Spirits to their Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-024",
@@ -32598,7 +32936,10 @@
    "By destroying another \"Gemini\"-named Spirit you control, destroy an opposing Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-025",
@@ -32646,7 +32987,10 @@
    "Send one core each from two opposing Spirits to their Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-026",
@@ -32688,7 +33032,10 @@
    "This Spirit can't be blocked by opposing Spirits with two or less cores on them."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-027",
@@ -32731,7 +33078,10 @@
    "Destroy an opposing Spirit/Ultimate with two or less cores on it."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-028",
@@ -32778,7 +33128,10 @@
    "By destroying an opposing exhausted Cost 6 or less Spirit, draw a card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-029",
@@ -32825,7 +33178,10 @@
    "Destroy an opposing exhausted Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-030",
@@ -32870,7 +33226,10 @@
    "For each \"Fourze\"/\"Zodiarts\"-named Spirit you control, draw a card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-031",
@@ -32918,7 +33277,10 @@
    "Destroy an opposing Spirit with two or less cores on it."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-032",
@@ -32959,7 +33321,10 @@
    "Send two cores from an opposing Spirit to their Reserve. After this effect resolves, either discard this card or replace one of your Cost 6 or less \"Kamen\" family Spirits with this card in refreshed condition. If the Spirit is currently battling, continue the battle."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-033",
@@ -33005,7 +33370,10 @@
    "Send a core each from every opposing Spirit to their Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-034",
@@ -33054,7 +33422,10 @@
    "Send two cores from any opposing Spirits to their Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-035",
@@ -33100,7 +33471,10 @@
    "Once per turn, by returning a \"Kamen\" family Spirit card from your Trash to the Hand, this Spirit refreshes."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-036",
@@ -33142,7 +33516,10 @@
    "When the opposing Life is reduced, the Life core is sent to the Trash, not the Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-037",
@@ -33189,7 +33566,10 @@
    "The effects of opposing Cost 9 or less \"Kamen\" family Spirits/Ultimates can't activate."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-038",
@@ -33237,7 +33617,10 @@
    "When your Spirit depletes/destroys any opposing Spirits, send an opposing Life to their Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-039",
@@ -33284,7 +33667,10 @@
    "The \"Kamen\" family text written on this Spirit's effect is changed to: \"Kamen\"/ \"Infernal Lord\"/ \"Nightling\"/ \"Evil Deity\"."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-040",
@@ -33333,7 +33719,10 @@
    "Destroy an opposing Spirit with three or less cores on it."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-041",
@@ -33378,7 +33767,10 @@
    "Return an opposing exhausted Spirit to the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-042",
@@ -33416,7 +33808,10 @@
    "When this Spirit would leave the Field due to opposing effects, by putting a core from the Void to this Spirit, it remains on the Field, exhausted."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-043",
@@ -33457,7 +33852,10 @@
    "Put a core from the Void to your Trash."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-044",
@@ -33498,7 +33896,10 @@
    "At the end of battle, return an opposing exhausted Spirit to the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-045",
@@ -33540,7 +33941,10 @@
    "The number of cores on your \"Kamen\" family Spirits can't be brought to less than one by opposing effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-046",
@@ -33581,7 +33985,10 @@
    "Opposing Burst can't activate."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-047",
@@ -33627,7 +34034,10 @@
    "By returning an opposing exhausted Spirit to the Hand, this Spirit refreshes."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-048",
@@ -33671,7 +34081,10 @@
    "Put two cores from the Void to this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-049",
@@ -33716,7 +34129,10 @@
    "Return an opposing exhausted Spirit to the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-050",
@@ -33757,7 +34173,10 @@
    "When this Spirit's attack reduces the opposing Life, send an opposing Life to their Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-051",
@@ -33804,7 +34223,10 @@
    "By sending (Soul Core) from a \"Vulcan\"-named Spirit you control to this Spirit, use a Change from your Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-052",
@@ -33850,7 +34272,10 @@
    "By returning an opposing exhausted Spirit to the Hand, put a core from the Void to any of your Spirits."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-053",
@@ -33893,7 +34318,10 @@
    "By returning this Spirit to the Hand, summon a \"Module\"-named card from your Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-054",
@@ -33936,7 +34364,10 @@
    "Your Hand is unaffected by opposing effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-055",
@@ -33982,7 +34413,10 @@
    "[LV2][LV3] Give all your \"Kamen\" & \"Mounted Warrior\" family Spirits: \"{{ha|White/Yellow}} This Spirit is unaffected by opposing White/Yellow Spirit/Brave/Nexus/Magic effects.\""
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-056",
@@ -34029,7 +34463,10 @@
    "Discard an opposing Burst. When this effect couldn't discard, return an opposing Spirit to the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-057",
@@ -34075,7 +34512,10 @@
    "Until the end of the next opposing End Step, this Spirit is unaffected by opposing Spirit/Nexus effects. Also, when Advent onto an \"Arms\"-named Spirit, send the (Soul Core) from your Trash to this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-058",
@@ -34123,7 +34563,10 @@
    "This Spirit is unaffected by opposing Spirit/Nexus effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-059",
@@ -34169,7 +34612,10 @@
    "For each Brave on this Spirit, this Spirit gains an extra White symbol."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-060",
@@ -34208,7 +34654,10 @@
    "Draw a card from the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-061",
@@ -34254,7 +34703,10 @@
    "Your \"Arms\"-named spirits can't be destroyed by opposing effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-062",
@@ -34296,7 +34748,10 @@
    "During this turn, give an opposing Spirit -8000 BP. Destroy it when this effect brings its BP to 0."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-063",
@@ -34342,7 +34797,10 @@
    "You can immediately use the Change of an exactly-named \"Kamen Rider Gaim Kiwami Arms\" from your Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-064",
@@ -34389,7 +34847,10 @@
    "When your \"Kamen\" & \"Mounted Warrior\" family Spirit attacks, send two cores from any opposing Grandwalker Nexuses to the Void."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-065",
@@ -34434,7 +34895,10 @@
    "You can look at the contents of an opposing Burst. When you've done so, by discarding an \"Arms\"-named card with the same color as the revealed card, discard the Burst."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-066",
@@ -34471,7 +34935,10 @@
    "You can either send the (Soul Core) from your Reserve to any Spirit you control, or send two cores, besides (Soul Core), from your Trash to any Spirits you control. Also, while braved to a \"Kabuto\" Spirit, this Spirit gains an extra Red symbol."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-067",
@@ -34513,7 +34980,10 @@
    "Once per turn, by sending a core from an opposing Spirit to another opposing Spirit, draw a card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-068",
@@ -34554,7 +35024,10 @@
    "When only the opposing Spirit is destroyed by BP comparison, send an opposing Life to their Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-069",
@@ -34595,7 +35068,10 @@
    "This Spirit can Brave with up to four \"Module\"-named Braves."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-070",
@@ -34636,7 +35112,10 @@
    "At the end of battle, once per turn, this Spirit refreshes."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-071",
@@ -34671,7 +35150,10 @@
    "\"Kamen\" & \"Evil Shadow\" family cards in your Trash are unaffected by opposing effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-072",
@@ -34706,7 +35188,10 @@
    "While your Cost 5 or more \"Kamen\" family Spirit is attacking, the opposing Burst can't activate."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-073",
@@ -34753,7 +35238,10 @@
    "When your \"Kamen\" & \"Mounted Warrior\" family Spirit attacks, you can reveal a card from your decktop. If that card is a \"Vent\"-named Magic card, you can activate one of its Main/Flash effects without paying the cost. Add any remaining card to the Hand. This effect doesn't stack."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-074",
@@ -34781,7 +35269,10 @@
    "Destroy an opposing 8000 BP or less Spirit. Also, if you control any \"Kamen\" & \"Mounted Warrior\" family Spirit, draw a card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-075",
@@ -34811,7 +35302,10 @@
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "R",
-  "reductionAllColors": true
+  "reductionAllColors": true,
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-076",
@@ -34842,6 +35336,9 @@
   "rcode": "C",
   "reductionAlso": [
    "red"
+  ],
+  "collab": [
+   "Kamen Rider"
   ]
  },
  {
@@ -34871,7 +35368,10 @@
    "Destroy an opposing Spirit/Ultimate with three or less cores on it."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-078",
@@ -34900,7 +35400,10 @@
    "You can return an opposing exhausted Spirit/Ultimate to the deckbottom. Then, refresh a \"Zero-One\"-named Spirit you control."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-079",
@@ -34932,6 +35435,9 @@
   "rcode": "C",
   "reductionAlso": [
    "red"
+  ],
+  "collab": [
+   "Kamen Rider"
   ]
  },
  {
@@ -34978,7 +35484,10 @@
    "At the end of your \"Kamen\" family Spirit's battle, for each symbol that Spirit has, send an opposing Life to their Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-X02",
@@ -35032,7 +35541,10 @@
    "Destroy an opposing Spirit/Ultimate with the highest BP ."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-X03",
@@ -35080,7 +35592,10 @@
    "Once per turn, by discarding three cards from your decktop, this Spirit refreshes."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-X04",
@@ -35129,7 +35644,10 @@
    "When this Spirit would become the target of an opposing effect, by discarding two cards from your Hand, this Spirit is unaffected by that effect."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-X05",
@@ -35177,7 +35695,10 @@
    "Once per turn, return an opposing exhausted Spirit to the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-X06",
@@ -35222,7 +35743,10 @@
    "For each opposing exhausted Spirit/Ultimate, this Spirit gains an extra Green symbol."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB10-XX01",
@@ -35275,7 +35799,10 @@
    "By banishing 11 \"Kamen\" family cards from your Trash, the opponent sends their own cores to the Void until they have a total of four cores left on their Grandwalker Nexuses/Field/Reserve/Trash. Neither player's effects can prevent this effect."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "XX"
+  "rcode": "XX",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB11-001",
@@ -35323,7 +35850,10 @@
    "By returning this Spirit to the Hand, summon a Red/Purple \"Champion\" family Spirit card from the Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB11-002",
@@ -35366,7 +35896,10 @@
    "Give an exactly-named \"Garudamon\" to be summoned by this Spirit's Super Digivolution, during this turn, the effect: \"(Your Attack Step) This Spirit can't be destroyed by the opponent.\""
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB11-003",
@@ -35413,7 +35946,10 @@
    "When summoning any exactly-named \"MetalGreymon\" via this Spirit's Super Digivolution, return up to three Red/Purple \"Rookie\"/\"Mega\" family cards from your Trash to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB11-004",
@@ -35442,7 +35978,7 @@
    }
   ],
   "families": [
-   "Ultimate (Family)",
+   "Ultimate",
    "Terra Dragon",
    "Machine Dragon"
   ],
@@ -35463,7 +35999,10 @@
    "Once per turn, this Spirit refreshes."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB11-005",
@@ -35510,7 +36049,10 @@
    "By returning this Spirit to the Hand, summon a Red/Purple \"Champion\" family Spirit card from the Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB11-006",
@@ -35553,7 +36095,10 @@
    "When summoning any exactly-named \"WereGarurumon\" via this Spirit's Super Digivolution, treat this Spirit's color as colorless and send three cores from any opposing Spirits to their Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB11-007",
@@ -35582,7 +36127,7 @@
    }
   ],
   "families": [
-   "Ultimate (Family)",
+   "Ultimate",
    "Beast Head"
   ],
   "text": "[LV1][LV2][LV3] (When Summoned)\nDraw two cards. Then, for each two cards in your Hand, send a core from any opposing Spirits to their Reserve.\n\n[LV2][LV3] (When Attacks)\nBy returning a \"Gabumon\"/\"Garurumon\"-named card from your Trash to the Hand, refresh this Spirit.",
@@ -35600,7 +36145,10 @@
    "By returning a \"Gabumon\"/\"Garurumon\"-named card from your Trash to the Hand, refresh this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB11-008",
@@ -35647,7 +36195,10 @@
    "By returning this Spirit to the Hand, summon a Green/Blue \"Champion\" family Spirit card from the Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB11-009",
@@ -35689,7 +36240,10 @@
    "Give an exactly-named \"MegaKabuterimon\" to be summoned by this Spirit's Super Digivolution, during this turn, the effect: \"(Your Attack Step) When the opponent would use a Flash effect, unless they exhaust a Spirit they control, they can't use it."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB11-010",
@@ -35731,7 +36285,10 @@
    "When this Spirit's Super Digivolution would summon any exactly-named \"Lillymon\", during this turn, opposing exhausted Spirits can't activate their effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB11-011",
@@ -35777,7 +36334,10 @@
    "By returning this Spirit to the Hand, summon a Yellow \"Champion\" family Spirit card from the Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB11-012",
@@ -35824,7 +36384,10 @@
    "By returning this Spirit to the Hand, summon a Green/Blue \"Champion\" family Spirit card from the Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB11-013",
@@ -35866,7 +36429,10 @@
    "When this Spirit's Super Digivolution would summon any exactly-named \"Zudomon\", during this turn, all your Blue \"Ultimate\"/\"Mega\" family Spirits are treated as being on their highest levels."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB11-014",
@@ -35895,7 +36461,7 @@
    }
   ],
   "families": [
-   "Armor (Family)",
+   "Armor",
    "Dragon"
   ],
   "text": "Flash - {{ArmDigiv|Rookie}}\nBy returning a \"Rookie\" family Spirit you control to the Hand, pay one cost to summon this card from the Hand.\n\n[LV1][LV2][LV3] (When Summoned/Attacks)\nDestroy any number of opposing Spirits up to a total of 10000 BP. Or, destroy an opposing Nexus.\n\n[LV2][LV3] (Your Attack Step)\nWhen your \"Mega\"/\"Armor\" family Spirit attacks, draw a card.",
@@ -35919,7 +36485,10 @@
    "When your \"Mega\"/\"Armor\" family Spirit attacks, draw a card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB11-015",
@@ -35967,7 +36536,10 @@
    "You can reveal a card from your decktop. If that card is a Green/Blue \"Rookie\"/ \"Champion\"/ \"Ultimate\"/ \"Partner\" family card, you can pay one cost to summon/deploy it. Add any remaining card to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB11-016",
@@ -36027,7 +36599,10 @@
    "Every exactly-named \"Kuramon\"/ \"Armageddemon\"/\"Diaboromon\" Spirit you control is treated as being on its highest level."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB11-017",
@@ -36060,7 +36635,7 @@
    }
   ],
   "families": [
-   "Ultimate (Family)",
+   "Ultimate",
    "Beast Head"
   ],
   "text": "[LV1][LV2][LV3] (When Attacks)\nDraw a card.\n\n[LV2][LV3] (When Attacks)\nSend a core each from every opposing Grandwalker Nexus to the Void. When this effect sends at least one core, once per turn, discard a random card from the opposing Hand.\n\n[LV3] (When Attacks)\nBy paying three costs, refresh this Spirit.",
@@ -36088,7 +36663,10 @@
    "By paying three costs, refresh this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB11-018",
@@ -36121,7 +36699,7 @@
    }
   ],
   "families": [
-   "Ultimate (Family)",
+   "Ultimate",
    "Ruin Dragon",
    "Fusion Beast"
   ],
@@ -36149,7 +36727,10 @@
    "You can destroy an opposing Spirit with a BP equal or inferior to this Spirit's. Then, draw a card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB11-019",
@@ -36196,7 +36777,10 @@
    "When any opposing Spirit is depleted/destroyed, you can refresh a Red/Purple \"Mega\" family Spirit you control."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB11-020",
@@ -36243,7 +36827,10 @@
    "When your Red/Purple \"Mega\" family Spirit refreshes, you can send an opposing Life to their Reserve. This effect doesn't stack."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB11-021",
@@ -36290,7 +36877,10 @@
    "While your Green \"Ultimate\"/\"Mega\" family Spirits are attacking, the opponent can't activate Burst effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB11-022",
@@ -36337,7 +36927,10 @@
    "Your Blue \"Ultimate\"/\"Mega\" family Spirits are unaffected by opposing Nexus/Magic effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB11-X01",
@@ -36387,7 +36980,10 @@
    "When any opposing Spirit/Ultimate is depleted/destroyed, send an opposing Life to their Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB11-X02",
@@ -36437,7 +37033,10 @@
    "By discarding a card from your Hand, refresh this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB11-X03",
@@ -36488,7 +37087,10 @@
    "If you control both exactly-named \"Motomiya Daisuke\" and \"Ichijouji Ken\", this Spirit gains an extra Green symbol and an extra Blue symbol."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB12-001",
@@ -36529,7 +37131,10 @@
    "Your \"Kuuga\"-named Spirits/Ultimates can't be returned to the Hand/Deck by opposing effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB12-002",
@@ -36585,6 +37190,9 @@
      "oppTurn": false
     }
    }
+  ],
+  "collab": [
+   "Kamen Rider"
   ]
  },
  {
@@ -36627,7 +37235,10 @@
    "Put a core from the Void to your Trash."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB12-004",
@@ -36669,7 +37280,10 @@
    "Send two cores from any opposing Grandwalker Nexuses to the Void."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB12-005",
@@ -36715,7 +37329,10 @@
    "When this Spirit would leave the Field due to opposing effects, by discarding a card from your Hand, it remains on the Field, exhausted."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB12-006",
@@ -36761,7 +37378,10 @@
    "Destroy an opposing Spirit/Ultimate with two or less cores on it."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB12-007",
@@ -36807,7 +37427,10 @@
    "At the end of the battle, once per turn, this Spirit can refresh."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB12-008",
@@ -36848,7 +37471,10 @@
    "When your \"Nightling\" family Spirits are destroyed by the opponent, you can activate this Spirit's (When Summoned) effect."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB12-009",
@@ -36891,7 +37517,10 @@
    "When this Spirit is destroyed by an opposing Spirit effect, destroy an opposing Spirit which destroyed this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB12-010",
@@ -36932,7 +37561,10 @@
    "You can reveal three cards from your decktop. Among them, add an \"Orphnoch\"/\"Delta\"-named Spirit card to the Hand, and you can deploy an exactly-named \"Smart Brain, Inc.\", without paying the cost. Discard any remaining cards."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB12-011",
@@ -36977,7 +37609,10 @@
    "Target a card on the opposing Removed Zone. You can destroy an opposing Spirit/Ultimate with a cost equal or inferior to that card's."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB12-012",
@@ -37025,7 +37660,10 @@
    "Destroy an opposing Spirit with two or less cores on it."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB12-013",
@@ -37068,7 +37706,10 @@
    "You can pay two costs to summon a \"Horse Orphnoch\"-named Spirit card from your Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB12-014",
@@ -37121,7 +37762,10 @@
    "Destroy an opposing one-symbol Spirit. When this effect destroys, during this battle, this Spirit gains an extra Purple symbol."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB12-015",
@@ -37167,7 +37811,10 @@
    "You can pay one cost to summon a Cost 6 or less \"Nightling\" family Spirit card from your Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB12-016",
@@ -37221,7 +37868,10 @@
    "When opposing Spirits/Ultimates are depleted/destroyed by your effects, send an opposing Life to their Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB12-017",
@@ -37264,7 +37914,10 @@
    "Put a core from the Void to your Trash or to any of your \"Zero-One\"-named Spirit/Grandwalker Nexus."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB12-018",
@@ -37315,7 +37968,10 @@
    "While there are four or more cores in your Trash, the opponent can't activate Burst effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB12-019",
@@ -37368,7 +38024,10 @@
    "When this Spirit would leave the Field due to the opponent, put two cores from the Void to a \"Zero-One\"-named Spirit/Grandwalker Nexus you control."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB12-020",
@@ -37415,7 +38074,10 @@
    "You can put any number of cores from your Field/Reserve to this Spirit. When this effect puts five cores or more, refresh this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB12-021",
@@ -37463,7 +38125,10 @@
    "When your Spirit's attack reduces the opposing Life, send an opposing Life to the Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB12-022",
@@ -37504,7 +38169,10 @@
    "You can reveal three cards from your decktop. Among them, add a \"Den-O\"-named card to the Hand, and put a \"Clown\" family Brave card onto the Removed Zone. Return any remaining cards to the deckbottom in any order."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB12-023",
@@ -37551,7 +38219,10 @@
    "When this Spirit would become the target of an opposing effect, by paying one cost to exchange the Brave on this Spirit with a Brave card on the Removed Zone, this Spirit is unaffected by that effect."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB12-024",
@@ -37593,7 +38264,10 @@
    "By exhausting an opposing Spirit, put a core from the Void to your Trash."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB12-025",
@@ -37635,7 +38309,10 @@
    "This Spirit-condition Brave can't be destroyed by opposing effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB12-026",
@@ -37677,7 +38354,10 @@
    "You can Advent a \"Den-O\"-named card onto this Spirit-condition Brave, ignoring the condition. When you Advent onto this Brave, you can brave this pre-advent card to that Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB12-027",
@@ -37719,7 +38399,10 @@
    "This Spirit is unaffected by opposing Purple/White/Blue Spirit/Brave/Nexus/Magic effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB12-028",
@@ -37754,7 +38437,10 @@
    "By paying seven costs from this Nexus, send up to five opposing Lives to the Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB12-CP01",
@@ -37798,7 +38484,10 @@
    "All your Spirits/Ultimates gain +5000 BP and an extra Red symbol. This effect doesn't stack."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB12-CP02",
@@ -37849,7 +38538,10 @@
    "All your Spirits can target and attack opposing Spirits/Ultimates."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB12-CP03",
@@ -37894,7 +38586,10 @@
    "Other than (Soul Core), cores on opposing exhausted Spirits/Ultimates can't be removed."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB12-CP04",
@@ -37938,7 +38633,10 @@
    "When you're summoning a \"Kamen\"/\"Clown\" family card, this Nexus gains two extra White symbols."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB12-CP05",
@@ -37989,7 +38687,10 @@
    "When your \"Kamen\" family Spirit attacks, exhaust an opposing Spirit/Ultimate."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB12-X01",
@@ -38036,7 +38737,10 @@
    "During this battle, an opposing Spirit can't block and, at the end of this battle, destroy it."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB12-X02",
@@ -38084,7 +38788,10 @@
    "Send an opposing Life to the Reserve. Also, during this turn, the opponent can't end the Attack Step via effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB12-X03",
@@ -38135,7 +38842,10 @@
    "This Spirit refreshes and, during this turn, gains an extra Purple symbol. This effect can only be used once per turn."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB12-X04",
@@ -38180,7 +38890,10 @@
    "This Spirit can't be blocked by opposing Spirits/Ultimates with a number of cores equal or less than this Spirit's on them."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB12-XX01",
@@ -38224,6 +38937,9 @@
    "This Spirit can't be blocked."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "XX"
+  "rcode": "XX",
+  "collab": [
+   "Kamen Rider"
+  ]
  }
 ]

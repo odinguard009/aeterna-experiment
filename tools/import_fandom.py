@@ -182,7 +182,7 @@ def convert(r, image):
         'set': r['set'], 'cost': r.get('cost'),
         'reduction': reduction_of(r),
         'symbols': sum(sym.values()) if isinstance(sym, dict) else sym,
-        'levels': lv, 'families': r.get('families') or [], 'keyword': r.get('keyword'),
+        'levels': lv, 'families': [y.strip().removesuffix(' (Family)') for x in (r.get('families') or []) for y in x.split(', ') if y.strip()], 'keyword': r.get('keyword'),  # families: one name each, no wiki ' (Family)' suffix (PF9 item 8)
         'text': r.get('effect') or '', 'rarity': [r['rarity']] if r.get('rarity') else [],
         'flags': flags, 'image': image, 'block': block, 'saga': saga_of(r['set']),
         'source': r.get('source'), 'status': 'imported', 'stats_verified': False, 'fxComplete': False,

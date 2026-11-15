@@ -11229,7 +11229,8 @@
    }
   ],
   "families": [
-   "Blade Beast, Machine Beast"
+   "Blade Beast",
+   "Machine Beast"
   ],
   "text": "High Speed (Flash) This Brave card may be summoned from your hand during the Flash Step. In that case, the cost of this Brave and cores to be put on this Brave must be paid or moved from your reserve.\n\n [When Braved] (When Battles) When only the opposing Spirit is destroyed by comparing BP, send a core from the opposing life to the Reserve.",
   "image": "Kotetsu-Tiger.jpg",
@@ -13096,7 +13097,8 @@
    }
   ],
   "families": [
-   "Great General, Evil Shadow"
+   "Great General",
+   "Evil Shadow"
   ],
   "text": "Immortality: Cost 3 (Either Attack Step) - This Spirit card in your Trash can be summoned when your Cost 3 Spirit is destroyed.",
   "image": "The DarkKnight Palomides.jpg",

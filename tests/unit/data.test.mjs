@@ -90,3 +90,19 @@ test('D14 rules audit runs and every hand-set verdict is valid and matches an it
 test('D13 cards with "effects" data also carry the printed text they were wired from', () => {
   for (const c of cards.filter(x => x.effects)) assert.ok((c.text || '').length > 10, c.id);
 });
+test('D15 a family is one name: no "A, B" strings, which the engine (exact match) would never match (PF9 item 8)', () => {
+  const bad = cards.filter(c => (c.families || []).some(f => f.includes(', ') || f.endsWith(' (Family)'))).map(c => c.id);   // " (Family)" is the wiki's page suffix; the card prints "Ultimate" / "Armor"
+  assert.deepEqual(bad, []);
+  const pb = cards.find(c => c.id === 'PB13-02');
+  assert.ok(pb.families.includes('Machine Beast') && pb.families.includes('Armed Machine'), 'PB13-02 is both Armed Machine and Machine Beast');
+  assert.ok(!pb.families.includes('Armed Machine, Machine Beast'));
+  assert.ok(cards.find(c => c.id === 'CB02-007').families.includes('Ultimate'), 'CB02-007 is an "Ultimate" family Spirit, as CB02-003 text searches for');
+});
+test('D16 collaboration boosters and collab starters carry their collab name; original sets do not (tools/collab_sets.py, PF9 item 8)', () => {
+  const by = id => cards.find(c => c.id === id);
+  assert.deepEqual(by('CB13-001').collab, ['Gundam']);
+  assert.deepEqual(by('CB01-001').collab, ['Ultraman']);
+  assert.deepEqual(by('SD62-001').collab, ['Evangelion']);
+  assert.ok(!(by('BS01-001').collab || []).length, 'an original Battle Spirits card has no collab');
+  assert.ok(cards.filter(c => /^CBX?\d/.test(c.id)).every(c => (c.collab || []).length), 'every CB card has a collab name');
+});

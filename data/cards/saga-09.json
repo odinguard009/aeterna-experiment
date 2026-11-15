@@ -28517,7 +28517,10 @@
    "By returning this Spirit to the Hand, summon a Red \"Champion\" family Spirit card from the Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-002",
@@ -28560,7 +28563,10 @@
    "By returning this Spirit to your Hand, summon a Red/Purple \"Champion\" family Spirit card from your Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-003",
@@ -28608,7 +28614,10 @@
    "By returning this Spirit to the Hand, summon a Red \"Ultimate\" family Spirit card from your Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-004",
@@ -28654,7 +28663,10 @@
    "This exhausted Spirit is unaffected by opposing Spirit/Brave effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-005",
@@ -28679,7 +28691,7 @@
    }
   ],
   "families": [
-   "Armor (Family)",
+   "Armor",
    "Emperor Beast"
   ],
   "text": "Flash - {{ArmDigiv|Rookie}}\nBy returning a \"Rookie\" family Spirit you control to the Hand, pay one cost to summon this card from the Hand.\n\n[LV1][LV2] (When Summoned)\nDestroy an opposing Nexus. Also, when summoned via Armor Digivolution, draw one card.\n\n[LV2] (Your Attack Step)\nAll \"Ultimate\"/\"Mega\"/\"Armor\" family Spirits you control gain +3000 BP.",
@@ -28699,7 +28711,10 @@
    "All \"Ultimate\"/\"Mega\"/\"Armor\" family Spirits you control gain +3000 BP."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-006",
@@ -28724,7 +28739,7 @@
    }
   ],
   "families": [
-   "Armor (Family)",
+   "Armor",
    "Dragon"
   ],
   "text": "Flash - {{ArmDigiv|Rookie}}\nBy returning a \"Rookie\" family Spirit you control to the Hand, pay one cost to summon this card from the Hand.\n\n[LV1][LV2] (When Summoned/Attacks)\nDestroy an opposing 7000 BP or less Spirit. When any Spirit is destroyed by this effect, draw a card.\n\n[LV2] (Your Attack Step)\nWhen your Spirit with \"Digivolution\"-named effects attack, you can target and attack an opposing Spirit.",
@@ -28744,7 +28759,10 @@
    "When your Spirit with \"Digivolution\"-named effects attack, you can target and attack an opposing Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-007",
@@ -28792,7 +28810,10 @@
    "Destroy every opposing Spirit with a BP equal or inferior to this Spirit's. Effects of the Spirits destroyed by this effect can't activate."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-008",
@@ -28820,7 +28841,7 @@
    }
   ],
   "families": [
-   "Ultimate (Family)",
+   "Ultimate",
    "Terra Dragon"
   ],
   "text": "[LV1][LV2][LV3] (Your Attack Step)\nWhen your Spirit activates Digivolution/Super Digivolution, destroy an opposing 12000 BP or less Spirit.\n\n[LV2][LV3] (When Attacks)\nYou can target and attack an opposing Spirit.\n\n[LV3]\nThis exhausted Spirit is unaffected by opposing Spirit/Brave effects.",
@@ -28840,7 +28861,10 @@
    "This exhausted Spirit is unaffected by opposing Spirit/Brave effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-009",
@@ -28869,7 +28893,7 @@
    }
   ],
   "families": [
-   "Ultimate (Family)",
+   "Ultimate",
    "Beast Head"
   ],
   "text": "Flash - DNA Digivolution (Your Turn)\nBy returning two \"Champion\" family Spirits you control to the Hand, summon this card from the Hand, without paying the cost.\n\n[LV1][LV2][LV3] (When Summoned)\nDestroy an opposing 15000 BP or less Spirit. Also, when summoned via DNA Digivolution, the cores of the Spirit destroyed by this effect are sent to the Trash, not the Reserve.\n\n[LV2][LV3] (When Attacks)\nAt the end of the battle, put a core from the Void to your Life.",
@@ -28893,7 +28917,10 @@
    "At the end of the battle, put a core from the Void to your Life."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-010",
@@ -28936,7 +28963,10 @@
    "By returning this Spirit to the Hand, summon a Purple \"Champion\" family Spirit card from the Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-011",
@@ -28979,7 +29009,10 @@
    "By returning this Spirit to the Hand, summon a Red/Purple \"Champion\" family Spirit card from the Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-012",
@@ -29021,7 +29054,10 @@
    "Send three cores from any opposing Spirits to their Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-013",
@@ -29063,7 +29099,10 @@
    "By returning this Spirit to the Hand, summon a Purple \"Ultimate\" family Spirit card from the Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-014",
@@ -29091,7 +29130,7 @@
    }
   ],
   "families": [
-   "Ultimate (Family)",
+   "Ultimate",
    "Zombie"
   ],
   "text": "{{Burst|After your Spirit is destroyed by the Opponent}}\nSend five cores from an opposing \"Mega\" family Spirit to their Reserve. After this effect resolves, summon this card without paying the cost.\n\n[LV2][LV3] (When Attacks)\nSend two cores from an opposing Spirit to their Reserve.",
@@ -29109,7 +29148,10 @@
    "Send two cores from an opposing Spirit to their Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-015",
@@ -29134,7 +29176,7 @@
    }
   ],
   "families": [
-   "Ultimate (Family)",
+   "Ultimate",
    "Zombie"
   ],
   "text": "[LV1][LV2] (When Attacks)\nSend two cores from any opposing Spirits to their Reserve. Also, during this turn, opposing Spirits with one core or less on them can't block.\n\n[LV2]\nWhile you control any exactly-named \"Arukenimon\", this Spirit gains +5000 BP and an extra Purple symbol.",
@@ -29152,7 +29194,10 @@
    "While you control any exactly-named \"Arukenimon\", this Spirit gains +5000 BP and an extra Purple symbol."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-016",
@@ -29200,7 +29245,10 @@
    "You can summon a Purple \"Champion\"/\"Ultimate\" family Spirit card from your Trash, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-017",
@@ -29244,7 +29292,10 @@
    "When the opposing Life is reduced, the cores are sent to the Trash, not the Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-018",
@@ -29269,7 +29320,7 @@
    }
   ],
   "families": [
-   "Ultimate (Family)",
+   "Ultimate",
    "Darkling"
   ],
   "text": "[LV1][LV2] (When Summoned)\nDestroy an opposing 8000 BP or less Spirit. When any Spirit is destroyed by this effect, draw a card.\n\n[LV2] (When Destroyed by the Opponent)\nDiscard a random card from the opposing Hand.",
@@ -29291,7 +29342,10 @@
    "Discard a random card from the opposing Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-019",
@@ -29333,7 +29387,10 @@
    "By returning this Spirit to the Hand, summon a Green \"Champion\" family Spirit card from the Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-020",
@@ -29380,7 +29437,10 @@
    "By returning this Spirit to the Hand, summon a Green \"Champion\" family Spirit card from the Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-021",
@@ -29422,7 +29482,10 @@
    "By returning this Spirit to the Hand, summon a Green \"Ultimate\" family Spirit card from the Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-022",
@@ -29446,7 +29509,7 @@
    }
   ],
   "families": [
-   "Ultimate (Family)",
+   "Ultimate",
    "Drifting Spirit"
   ],
   "text": "[LV1][LV2] (When Summoned)\nExhaust an opposing Spirit, and put a core from the Void to your Trash.\n\n[LV2]\nWhen your Spirits are destroyed by the opponent, besides this Spirit, you can return all those destroyed Spirits to the Hand. When you've done so, return this Spirit to your deckbottom.",
@@ -29464,7 +29527,10 @@
    "When your Spirits are destroyed by the opponent, besides this Spirit, you can return all those destroyed Spirits to the Hand. When you've done so, return this Spirit to your deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-023",
@@ -29507,7 +29573,10 @@
    "By returning this Spirit to the Hand, summon a Purple/Green \"Ultimate\" family Spirit card from the Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-024",
@@ -29554,7 +29623,10 @@
    "By returning this Spirit to the Hand, summon a Green \"Ultimate\" family Spirit card from the Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-025",
@@ -29579,7 +29651,7 @@
    }
   ],
   "families": [
-   "Armor (Family)",
+   "Armor",
    "Ninja Gale"
   ],
   "text": "Flash - {{ArmDigiv|Rookie}}\nBy returning a \"Rookie\" family Spirit you control to the Hand, pay one cost to summon this card from the Hand.\n\n[LV1][LV2] (When Summoned)\nReturn an opposing exhausted Spirit to the Hand.\n\n[LV2]\nWhile your \"Ultimate\"/\"Mega\"/\"Armor\" family Spirit is attacking, the opposing Burst can't activate.",
@@ -29599,7 +29671,10 @@
    "While your \"Ultimate\"/\"Mega\"/\"Armor\" family Spirit is attacking, the opposing Burst can't activate."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-026",
@@ -29628,7 +29703,7 @@
    }
   ],
   "families": [
-   "Armor (Family)",
+   "Armor",
    "Blade Beast"
   ],
   "text": "Flash - {{ArmDigiv|Rookie}}\nBy returning a \"Rookie\" family Spirit you control to the Hand, pay one cost to summon this card from the Hand.\n\n[LV1][LV2][LV3] (When Summoned)\nPut two cores from the Void to your Trash.\n\n[LV2][LV3] (Your Attack Step)\nWhen your \"Ultimate\"/\"Mega\"/\"Armor\" family Spirit's attack reduces the opposing Life, send an opposing Life to their Reserve.",
@@ -29648,7 +29723,10 @@
    "When your \"Ultimate\"/\"Mega\"/\"Armor\" family Spirit's attack reduces the opposing Life, send an opposing Life to their Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-027",
@@ -29677,7 +29755,7 @@
    }
   ],
   "families": [
-   "Ultimate (Family)",
+   "Ultimate",
    "Parasite"
   ],
   "text": "[LV1][LV2][LV3] (When Attacks)\nDestroy an opposing exhausted Spirit, and put a core from the Void to this Spirit.\n\n[LV2][LV3] (When Attacks)\nIf you control any Green-only/Purple-only Nexus, you can reveal two cards from your decktop. You can summon one \"Ultimate\"/\"Mega\" family Spirit card among them, without paying the cost. Discard any remaining cards.",
@@ -29699,7 +29777,10 @@
    "If you control any Green-only/Purple-only Nexus, you can reveal two cards from your decktop. You can summon one \"Ultimate\"/\"Mega\" family Spirit card among them, without paying the cost. Discard any remaining cards."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-028",
@@ -29741,7 +29822,10 @@
    "By returning this Spirit to the Hand, summon a White \"Champion\" family Spirit card from the Hand, without paying the cost"
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-029",
@@ -29787,7 +29871,10 @@
    "When stacking a \"Mega\" family card via Advent onto this Spirit, put three cores from the Void to your Spirits."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-030",
@@ -29829,7 +29916,10 @@
    "When the opponent summons a Spirit without paying the cost, put two cores from the Void to any Spirits you control."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-031",
@@ -29871,7 +29961,10 @@
    "By returning this Spirit to the Hand, summon a White \"Ultimate\" family Spirit card from the Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-032",
@@ -29913,7 +30006,10 @@
    "By returning this Spirit to the Hand, summon a White \"Ultimate\" family Spirit card from the Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-033",
@@ -29941,7 +30037,7 @@
    }
   ],
   "families": [
-   "Ultimate (Family)",
+   "Ultimate",
    "Machine"
   ],
   "text": "[LV1][LV2][LV3] (When Summoned/Attacks)\nReturn an opposing Spirit/Ultimate to the Hand.\n\n[LV1][LV2][LV3] (When Destroyed by the Opponent)\nYou can put a core from the Void to this Spirit. When you've done so, this Spirit remains on the Field, exhausted.\n\n[LV2][LV3] (Your End Step)\nRefresh one of your Spirits.",
@@ -29961,7 +30057,10 @@
    "Refresh one of your Spirits."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-034",
@@ -29989,7 +30088,7 @@
    }
   ],
   "families": [
-   "Ultimate (Family)",
+   "Ultimate",
    "Android"
   ],
   "text": "{{Burst|After an opposing Spirit/Brave's (When Summoned) effect resolves}}\nSummon this card without paying the cost.\n\n[LV1][LV2][LV3] (When Summoned)\nReturn three opposing Cost 5 or less Spirits to the Hand.\n\n[LV2][LV3] (Opposing Attack Step)\nThis Spirit can block while exhausted.",
@@ -30009,7 +30108,10 @@
    "This Spirit can block while exhausted."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-035",
@@ -30051,7 +30153,10 @@
    "By returning this Spirit to the Hand, summon a Yellow \"Champion\" family Spirit card from the Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-036",
@@ -30097,7 +30202,10 @@
    "By returning this Spirit to the Hand, summon a Yellow \"Champion\" family Spirit card from the Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-037",
@@ -30143,7 +30251,10 @@
    "By returning this Spirit to the Hand, summon a Yellow \"Ultimate\" family Spirit card from the Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-038",
@@ -30185,7 +30296,10 @@
    "By returning this Spirit to the Hand, summon a Yellow \"Ultimate\" family Spirit card from the Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-039",
@@ -30209,7 +30323,7 @@
    }
   ],
   "families": [
-   "Armor (Family)",
+   "Armor",
    "Shellman"
   ],
   "text": "Flash - {{ArmDigiv|Rookie}}\nBy returning a \"Rookie\" family Spirit you control to the Hand, pay one cost to summon this card from the Hand.\n\n[LV1][LV2] (When Summoned/Attacks)\nTarget an opposing Spirit. During this turn, that Spirit can't block.\n\n[LV2] (Your Attack Step)\nYour \"Ultimate\"/\"Mega\"/\"Armor\" family Spirits can't be destroyed by opposing effects.",
@@ -30229,7 +30343,10 @@
    "Your \"Ultimate\"/\"Mega\"/\"Armor\" family Spirits can't be destroyed by opposing effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-040",
@@ -30253,7 +30370,7 @@
    }
   ],
   "families": [
-   "Armor (Family)",
+   "Armor",
    "Imaginary Beast"
   ],
   "text": "Flash - {{ArmDigiv|Rookie}}\nBy returning a \"Rookie\" family Spirit you control to the Hand, pay one cost to summon this card from the Hand.\n\n[LV1][LV2] (When Summoned)\nSend one core, besides (Soul Core), from your Trash to your Life.\n\n[LV2] (Your Attack Step)\nYour \"Ultimate\"/\"Mega\"/\"Armor\" family Spirits can't be blocked by opposing LV1/LV2 Spirits.",
@@ -30273,7 +30390,10 @@
    "Your \"Ultimate\"/\"Mega\"/\"Armor\" family Spirits can't be blocked by opposing LV1/LV2 Spirits."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-041",
@@ -30301,7 +30421,7 @@
    }
   ],
   "families": [
-   "Armor (Family)",
+   "Armor",
    "Imaginary Beast"
   ],
   "text": "Flash - {{ArmDigiv|Rookie}}\nBy returning a \"Rookie\" family Spirit you control to the Hand, pay one cost to summon this card from the Hand.\n\n[LV1][LV2][LV3] (When Summoned/Attacks)\nDuring this turn, give an opposing Spirit -3000 BP. Destroy any Spirit whose BP was brought to 0 by this effect.\n\n[LV2][LV3] (Your Attack Step)\nAll opposing Cost 6 or less Spirits are treated as LV1.",
@@ -30321,7 +30441,10 @@
    "All opposing Cost 6 or less Spirits are treated as LV1."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-042",
@@ -30349,7 +30472,7 @@
    }
   ],
   "families": [
-   "Ultimate (Family)",
+   "Ultimate",
    "Imaginary Beast"
   ],
   "text": "[LV1][LV2][LV3] (When Attacks)\nThis Spirit can't be blocked by opposing Spirits with two or less cores on them.\n\n[LV2][LV3] Holy Life (When Attacks)\nWhen this Spirit's attack reduces the opposing Life, put a core from the Void to your Life.",
@@ -30367,7 +30490,10 @@
    "When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-043",
@@ -30415,7 +30541,10 @@
    "By sending a core from this Spirit to another Spirit you control, refresh the Spirit that has core sent to it by this effect. This effect can only be used once per turn."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-044",
@@ -30443,7 +30572,7 @@
    }
   ],
   "families": [
-   "Ultimate (Family)",
+   "Ultimate",
    "Divine Spirit",
    "Machine"
   ],
@@ -30464,7 +30593,10 @@
    "Return an opposing LV2/LV3 Spirit to the hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-045",
@@ -30507,7 +30639,10 @@
    "By returning this Spirit to the Hand, summon a Green/Blue \"Champion\" family Spirit card from the Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-046",
@@ -30550,7 +30685,10 @@
    "By returning this Spirit to the Hand, summon a Blue \"Champion\" family Spirit card from the Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-047",
@@ -30597,7 +30735,10 @@
    "By returning this Spirit to the Hand, summon a Blue \"Ultimate\" family Spirit card from the Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-048",
@@ -30640,7 +30781,10 @@
    "Destroy two opposing Cost 3 or less Spirits."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-049",
@@ -30665,7 +30809,7 @@
    }
   ],
   "families": [
-   "Armor (Family)",
+   "Armor",
    "Artificial Soldier"
   ],
   "text": "Flash - {{ArmDigiv|Rookie}}\nBy returning a \"Rookie\" family Spirit you control to the Hand, pay one cost to summon this card from the Hand.\n\n[LV1][LV2] (When Summoned)\nDestroy an opposing Cost 4 or less Spirit.\n\n[LV2] (Your Attack Step)\nAll your \"Ultimate\"/\"Mega\"/\"Armor\" family Spirits are treated as being on their highest level.",
@@ -30685,7 +30829,10 @@
    "All your \"Ultimate\"/\"Mega\"/\"Armor\" family Spirits are treated as being on their highest level."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-050",
@@ -30709,7 +30856,7 @@
    }
   ],
   "families": [
-   "Ultimate (Family)",
+   "Ultimate",
    "Fusion Beast"
   ],
   "text": "{{Burst|After an opposing Spirit/Brave's (When Summoned) effect resolves}}\nSummon this card without paying the cost.\n\n[LV1][LV2] (When Summoned)\nDestroy an opposing Spirit with (When Summoned) effects.\n\n[LV2] (When Attacks)\nUnless the opponent sends two cores from their Reserve to the Trash, they can't block.",
@@ -30729,7 +30876,10 @@
    "Unless the opponent sends two cores from their Reserve to the Trash, they can't block."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-051",
@@ -30754,7 +30904,7 @@
    }
   ],
   "families": [
-   "Ultimate (Family)",
+   "Ultimate",
    "Ocean Emperor"
   ],
   "text": "[LV1][LV2] (When Summoned)\nIgnoring the cost of Braves, exhaust all opposing Cost 8 or less Spirits.\n\n[LV2] (When Attacks)\nDestroy an opposing Cost 8 or less Spirit.",
@@ -30776,7 +30926,10 @@
    "Destroy an opposing Cost 8 or less Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-052",
@@ -30823,7 +30976,10 @@
    "By paying one cost, during this turn, give all your Green/Blue Spirits: \"(When Attacks) The opponent can't activate their Bursts.\""
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-053",
@@ -30878,7 +31034,10 @@
    "When you would Advent an exactly-named \"Diaboromon\", you can change the condition to {{Adcon|\"Infermon\"/\"Kuramon\"}}."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-054",
@@ -30932,7 +31091,10 @@
    "While your Cost 10 or more Spirit is attacking, unless the opponent destroys an Spirit they control, they can't block."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-055",
@@ -30973,7 +31135,10 @@
    "This Nexus's color and symbol are also treated as Red."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-056",
@@ -31021,7 +31186,10 @@
    "When you use Armor Digivolution, by exhausting this Nexus, treat your Spirits as being returned to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page).",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-057",
@@ -31052,7 +31220,10 @@
    "Return an opposing exhausted Spirit to the Hand. If you control any \"Imperialdramon\"-named Spirit, instead, return all opposing exhausted Spirits to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-058",
@@ -31080,7 +31251,10 @@
    "During this turn, all opposing Spirits can't attack. Also, if you control any \"Armor\" family Spirit, during this turn, give an opposing Spirit -5000 BP."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-059",
@@ -31117,7 +31291,10 @@
    "Destroy an opposing Spirit with two cores or less on it. After this effect resolves, reveal three cards from your decktop. Add a Six-colored \"Infernal Lord\" family Spirit card among them to the Hand. Discard any remaining cards."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-X01",
@@ -31171,7 +31348,10 @@
    "You can target and attack an opposing Spirit. When blocked by an opposing Spirit with the highest BP via this effect, this Spirit refreshes."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-X02",
@@ -31222,7 +31402,10 @@
    "Discard an opposing burst, and this Spirit can't be blocked."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-X03",
@@ -31251,7 +31434,7 @@
    }
   ],
   "families": [
-   "Armor (Family)",
+   "Armor",
    "Mounted Warrior"
   ],
   "text": "Flash - {{ArmDigiv|Rookie}}\nBy returning a \"Rookie\" family Spirit you control to the Hand, pay one cost to summon this card from the Hand.\n\n[LV1][LV2][LV3] (When Summoned)\nDestroy an opposing Spirit with the lowest cost.\n\n[LV1][LV2][LV3]\nThis Spirit is unaffected by opposing Spirit/Brave effects.\n\n[LV2][LV3] (Opposing Attack Step)\nThis Spirit can block while exhausted.",
@@ -31277,7 +31460,10 @@
    "This Spirit can block while exhausted."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-X04",
@@ -31306,7 +31492,7 @@
    }
   ],
   "families": [
-   "Ultimate (Family)",
+   "Ultimate",
    "Dragon",
    "Fusion Beast"
   ],
@@ -31331,7 +31517,10 @@
    "Put two cores from the Void to a Spirit you control, and once per turn, this Spirit refreshes."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-X05",
@@ -31380,7 +31569,10 @@
    "Once per turn, when this Spirit's attack reduces the opposing Life, send two cores from the opposing Life to their Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-X06",
@@ -31441,7 +31633,10 @@
    "Send two cores from any opposing Spirits to their Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB05-XX01",
@@ -31492,7 +31687,10 @@
    "You can send every core from your Trash to this Spirit. When you've done so, exhaust every opposing Spirit. This effect can only be used once per turn."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "XX"
+  "rcode": "XX",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB06-001",
@@ -31534,7 +31732,10 @@
    "This Spirit's color and symbol are also treated as Purple."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-002",
@@ -31578,7 +31779,10 @@
    "This Spirit and your \"Kamen\"/\"Infernal Lord\" family Spirits can't be returned to the Hand/Deck by opposing effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-003",
@@ -31626,7 +31830,10 @@
    "Draw a card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-004",
@@ -31671,7 +31878,10 @@
    "When using the Change effect of a \"Kamen\" family card, treat all the reductions as being filled."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-005",
@@ -31718,7 +31928,10 @@
    "Destroy an opposing Spirit with BP equal or inferior to this Spirit's. When this effect destroys, draw a card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-006",
@@ -31764,7 +31977,10 @@
    "This Spirit can't be destroyed by opposing effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-007",
@@ -31806,7 +32022,10 @@
    "Destroy an opposing Brave."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-008",
@@ -31850,7 +32069,10 @@
    "Destroy any number of opposing Spirits up to a total of 10000 BP. Effects of Spirits destroyed by this effect can't activate. After this effect resolves, either discard this card or replace one of your Cost 6 or less \"Kamen\" family Spirits with this card in refreshed condition. If the Spirit is currently battling, continue the battle."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-009",
@@ -31896,7 +32118,10 @@
    "You can target and attack an opposing Spirit. When you've done so, draw a card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-010",
@@ -31942,7 +32167,10 @@
    "By paying one cost, this Spirit can't be blocked by opposing 20000 BP or less Spirits. When you've done so, at the end of battle, this Spirit returns to your Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-011",
@@ -31988,7 +32216,10 @@
    "Destroy an opposing 6000 BP or less Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-012",
@@ -32035,7 +32266,10 @@
    "Return an opposing Nexus to the deckbottom, and draw a card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-013",
@@ -32086,7 +32320,10 @@
    "You can target and attack an opposing Spirit. When you've done so, this Spirit gains +5000 BP."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-014",
@@ -32133,7 +32370,10 @@
    "When you're using Change, this Spirit's symbol becomes two Red symbols and two Blue symbols."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-015",
@@ -32182,7 +32422,10 @@
    "For each of this Spirit's pre-Advent cards, destroy an opposing 10000 BP or less Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-016",
@@ -32235,7 +32478,10 @@
    "You can discard an opposing Burst. When you've done so, return an opposing Spirit to the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-017",
@@ -32279,7 +32525,10 @@
    "By discarding one card from your Hand, this Spirit returns to your Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-018",
@@ -32319,7 +32568,10 @@
    "You can reveal three cards from your decktop. Among them, add a \"W\"/\"Accel\" Spirit card, and an exactly-named \"Prism Bicker\" to the Hand. Discard any remaining cards."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-019",
@@ -32366,7 +32618,10 @@
    "Twice per turn, this Spirit can remain on the Field in the same condition. When you've done so, during this turn, this Spirit is treated as being one Level higher."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-020",
@@ -32412,7 +32667,10 @@
    "Send two cores from an opposing Spirit to their Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-021",
@@ -32458,7 +32716,10 @@
    "When this Spirit's attack reduces the opposing Life, once per turn, refresh this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-022",
@@ -32504,7 +32765,10 @@
    "By discarding one card from your Hand, this Spirit remains on the Field, exhausted."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-023",
@@ -32547,7 +32811,10 @@
    "This Spirit's color and symbol are also treated as Red."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-024",
@@ -32590,7 +32857,10 @@
    "For each \"Centipede Orphnoch\"/\"Crocodile Orphnoch\"/\"Dragon Orphnoch\"-named Spirit you control, send a core from any opposing Spirits to the Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-025",
@@ -32635,7 +32905,10 @@
    "This Spirit can't be blocked."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-026",
@@ -32676,7 +32949,10 @@
    "Return a Purple Spirit card from your Trash to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-027",
@@ -32718,7 +32994,10 @@
    "By returning this Spirit to the Hand, summon a \"Dark Kiva\"-named Spirit card from your Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-028",
@@ -32759,7 +33038,10 @@
    "Destroy an opposing exhausted Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-029",
@@ -32802,7 +33084,10 @@
    "Opposing Spirits that refreshed can't attack during this turn."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-030",
@@ -32845,7 +33130,10 @@
    "You can pay one cost to summon a \"Faiz\"-named Spirit card from your Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-031",
@@ -32887,7 +33175,10 @@
    "This Spirit can't be blocked by opposing Spirits with three or less cores on them."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-032",
@@ -32934,7 +33225,10 @@
    "Destroy an opposing Spirit with two cores or less on it."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-033",
@@ -32984,7 +33278,10 @@
    "You can target and attack an opposing exhausted Spirit. If the battling Spirit is destroyed, besides (Soul Core), send all its core to the Void, instead of the Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-034",
@@ -33030,7 +33327,10 @@
    "Send two cores from any opposing Spirits to their Reserve. Also, when this Spirit's attack reduces the opposing Life, once per turn, refresh this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-035",
@@ -33076,7 +33376,10 @@
    "Send a core from any opposing Spirits to their Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-036",
@@ -33121,7 +33424,10 @@
    "You can send the (Soul Core) from this Spirit to your attacking Spirit. When you've done so, that Spirit gains an extra Purple symbol, and at the end of battle, destroy it."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-037",
@@ -33168,7 +33474,10 @@
    "Destroy an opposing Cost 6 or less Spirit that is battling this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-038",
@@ -33214,7 +33523,10 @@
    "Send three cores from one opposing Spirit/Ultimate to their Reserve. When this effect depletes, besides (Soul Core), you can send a core from your Trash to your Life."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-039",
@@ -33263,7 +33575,10 @@
    "Besides any exactly-named \"Arch Orphnoch\", the LV1 Cost of all your \"Orphnoch\"-named Spirits becomes 0."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-040",
@@ -33310,7 +33625,10 @@
    "You can destroy an opposing exhausted Spirit. When this effect destroys, refresh this Spirit. Effects of the Spirit destroyed by this effect can't activate."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-041",
@@ -33353,7 +33671,10 @@
    "Send all cores from one opposing Spirit to the Trash. Or, send every core from all opposing Spirits to their Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-042",
@@ -33400,7 +33721,10 @@
    "By returning this Spirit to your deckbottom, pay one cost to summon an exactly-named \"Horse Orphnoch Dash Form\" from your Hand/Trash."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-043",
@@ -33451,7 +33775,10 @@
    "Send two cores from one opposing Spirit/Ultimate to their Reserve. The Spirit/Ultimate depleted by this effect is banished, not sent to the Trash."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-044",
@@ -33496,7 +33823,10 @@
    "If it's the first attack of your Turn, this Spirit refreshes."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-045",
@@ -33543,7 +33873,10 @@
    "Once per turn, by heavy exhausting an opposing Spirit, refresh this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-046",
@@ -33584,7 +33917,10 @@
    "You can reveal two cards from your decktop. Add a \"Gamer\"-named Spirit card among them to the Hand. Discard any remaining cards."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-047",
@@ -33640,6 +33976,9 @@
      }
     ]
    }
+  ],
+  "collab": [
+   "Kamen Rider"
   ]
  },
  {
@@ -33709,6 +34048,9 @@
      }
     ]
    }
+  ],
+  "collab": [
+   "Kamen Rider"
   ]
  },
  {
@@ -33779,6 +34121,9 @@
      }
     ]
    }
+  ],
+  "collab": [
+   "Kamen Rider"
   ]
  },
  {
@@ -33820,7 +34165,10 @@
    "By exhausting this Spirit, refresh a \"Kamen\" family Spirit you control, other than any exactly-named \"Kamen Rider Lazer Bike Gamer Level 2\", and during this turn, give that Spirit +3000 BP."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-051",
@@ -33863,7 +34211,10 @@
    "All your \"Ex-Aid\"/\"Brave\"/\"Snipe\"/\"Lazer\"-named Spirits gain the following effect: (When Attacks/Blocks) This Spirit gains +3000 BP."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-052",
@@ -33910,7 +34261,10 @@
    "When an opposing Spirit attacks, put a core from the Void to this Spirit, and this Spirit refreshes."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-053",
@@ -33957,7 +34311,10 @@
    "Give every \"Ex-Aid\"/\"Brave\"/\"Snipe\"/\"Lazer\"-named Spirit you control the effect: \"(When Attacks) Return an opposing Spirit to the Hand.\""
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-054",
@@ -34000,7 +34357,10 @@
    "This Spirit is unaffected by opposing Purple/Green/Blue Spirit/Ultimate/Nexus/Magic effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-055",
@@ -34045,7 +34405,10 @@
    "Return an opposing Spirit to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-056",
@@ -34092,7 +34455,10 @@
    "Discard an opposing Burst and, during this battle, this Spirit is unaffected by opposing Spirit effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-057",
@@ -34135,7 +34501,10 @@
    "Return an opposing Spirit to the Hand. Also, if it's (Opposing Attack Step), when this battle ends, end the Attack Step."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-058",
@@ -34178,7 +34547,10 @@
    "At the end of battle, by returning this Spirit to the Hand, you can activate your exactly-named \"Kamen Rider Para-DX Fighter Gamer Level 50\" that is set, ignoring the Burst condition."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-059",
@@ -34225,7 +34597,10 @@
    "At the end of battle, by returning this Spirit to your Hand, you can activate your exactly-named \"Kamen Rider Para-DX Puzzle Gamer Level 50\" that is set, ignoring the Burst condition."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-060",
@@ -34272,7 +34647,10 @@
    "Return an opposing Spirit to the Hand, and put a core from the Void to this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-061",
@@ -34319,7 +34697,10 @@
    "Return an opposing Spirit to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-062",
@@ -34366,7 +34747,10 @@
    "While you have a Burst set, this Spirit can't be blocked."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-063",
@@ -34413,7 +34797,10 @@
    "For each Brave on this Spirit, return an opposing Spirit to either the decktop or deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-064",
@@ -34462,7 +34849,10 @@
    "Send cores from an opposing Spirit to the Reserve until the number of cores on it becomes the same as the level cost of one level below."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-065",
@@ -34514,7 +34904,10 @@
    "Destroy an opposing Cost 6 or less exhausted Spirit. After that effect resolves, either discard this card or replace one of your Cost 6 or less \"Kamen\" family Spirits with this card in refreshed condition. If the Spirit is currently battling, continue the battle."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-066",
@@ -34563,7 +34956,10 @@
    "Destroy an opposing Cost 5 or less Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-067",
@@ -34614,7 +35010,10 @@
    "At the end of the battle, send an opposing Life to their Trash."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-068",
@@ -34670,7 +35069,10 @@
    "By discarding a \"Grease\"-named pre-Advent card, during this battle, this Spirit can't be blocked."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-069",
@@ -34713,7 +35115,10 @@
    "When replacing with your Change, this Brave becomes Cost 0."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-070",
@@ -34756,7 +35161,10 @@
    "When opposing Spirits are returned to the Hand/Deck by this Spirit's effect, once per turn, this Spirit refreshes."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-071",
@@ -34790,7 +35198,10 @@
    "The Spirit to make the first attack on your Turn can target and attack an opposing Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-072",
@@ -34825,7 +35236,10 @@
    "This Nexus' color and symbol are also treated as Red."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-073",
@@ -34859,7 +35273,10 @@
    "During this turn, you can treat it as a \"Cost: 6/ Family: Ancient Dragon/LV1/10000 BP/No printed effects\"\" Spirit, with its Nexus effects unable to activate."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-074",
@@ -34894,7 +35311,10 @@
    "When you would Advent a \"Gamer\"-named card, increase the cost of all your Spirits by +2."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-075",
@@ -34941,7 +35361,10 @@
    "Draw three cards. Then, if it's (Opposing Turn), end the turn."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-076",
@@ -34971,7 +35394,10 @@
    "Target an opposing Spirit/Ultimate. If possible, that Spirit/Ultimate must block. If that blocking Spirit/Ultimate is destroyed, send two opposing Lives to their Trash."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-077",
@@ -35000,7 +35426,10 @@
    "Send two cores from any opposing Spirits to their Reserve, and when depletes, you can deploy an exactly-named \"Castle Doran\" from your Hand/Trash, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-078",
@@ -35034,7 +35463,10 @@
    "For each color of Spirit you control, destroy an opposing Cost 7 or less Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-CP01",
@@ -35090,7 +35522,10 @@
    "Destroy an opposing 6000 BP or less Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-CP02",
@@ -35142,7 +35577,10 @@
    "(Once per turn, send three cores from this Nexus to the Void) You can use a Change from your Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-X01",
@@ -35189,7 +35627,10 @@
    "This Spirit gains an extra Purple symbol. Also, if you control another Purple Spirit, this Spirit gains an extra Red symbol."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-X02",
@@ -35235,7 +35676,10 @@
    "Destroy an opposing Spirit/Ultimate with three cores or less on it, and when destroys, send an opposing Life to the Trash."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-X03",
@@ -35288,7 +35732,10 @@
    "Send two cores from any opposing Spirits/Ultimates to their Trash."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-X04",
@@ -35337,7 +35784,10 @@
    "Return an opposing Spirit/Ultimate to the deckbottom, and once per turn, this Spirit refreshes."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-X05",
@@ -35393,7 +35843,10 @@
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
   "rcode": "X",
-  "reductionAllColors": true
+  "reductionAllColors": true,
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-X06",
@@ -35454,7 +35907,10 @@
    "By returning one of this Spirit's pre-Advent cards that has Change to the deckbottom, activate one of its Change without paying the cost. However, that card can't move from your deck."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB06-XX01",
@@ -35508,7 +35964,10 @@
    "All your Spirits gain an extra God Symbol."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "XX"
+  "rcode": "XX",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB07-001",
@@ -35555,7 +36014,10 @@
    "By returning this Spirit to the Hand, summon a Red \"Champion\" family Spirit card from the Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-002",
@@ -35604,7 +36066,10 @@
    "By returning this Spirit to the Hand, summon a Red \"Ultimate\" family Spirit card from the Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-003",
@@ -35649,7 +36114,10 @@
    "By returning this Spirit to the Hand, summon a Red/Purple \"Ultimate\" family Spirit card from your Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-004",
@@ -35698,7 +36166,10 @@
    "By returning this Spirit to the Hand, summon a Red \"Ultimate\" family Spirit card from your Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-005",
@@ -35722,7 +36193,7 @@
    }
   ],
   "families": [
-   "Ultimate (Family)",
+   "Ultimate",
    "God-King",
    "Emperor Beast"
   ],
@@ -35741,7 +36212,10 @@
    "You can reveal a card from your decktop. If it's an \"Ultimate\"/\"Mega\" family Spirit card, destroy three opposing 6000 BP or less Spirits. Add that card to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-006",
@@ -35765,7 +36239,7 @@
    }
   ],
   "families": [
-   "Ultimate (Family)",
+   "Ultimate",
    "God-King",
    "Emperor Beast"
   ],
@@ -35784,7 +36258,10 @@
    "When an opposing 5000 BP or less Spirit attacks, destroy it."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-007",
@@ -35813,7 +36290,7 @@
    }
   ],
   "families": [
-   "Ultimate (Family)",
+   "Ultimate",
    "Ruin Dragon",
    "Machine Dragon"
   ],
@@ -35834,7 +36311,10 @@
    "You can destroy an opposing Spirit/Ultimate with one symbol."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-008",
@@ -35883,7 +36363,10 @@
    "For each \"Mega\"/\"God-King\" family Spirit you control, destroy an opposing 12000 BP or less Spirit/Ultimate."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-009",
@@ -35930,7 +36413,10 @@
    "Destroy an opposing Spirit with a BP equal or inferior to this Spirit's."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page).",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-010",
@@ -35973,7 +36459,10 @@
    "When this Spirit's attack reduces the opposing Life, besides (Soul Core), the core from Life is sent to the Void, not the Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-011",
@@ -36015,7 +36504,10 @@
    "By returning this Spirit to the Hand, summon a Purple \"Champion\" family Spirit card from the Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-012",
@@ -36057,7 +36549,10 @@
    "You can send a core from any opposing Spirit to their Trash. When this effect depletes, put a core from the Void to any Grandwalker Nexus you control."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-013",
@@ -36101,7 +36596,10 @@
    "By returning this Spirit to the Hand, summon a Red/Purple \"Ultimate\" family Spirit card from the Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-014",
@@ -36144,7 +36642,10 @@
    "By returning this Spirit to the Hand, summon a Purple \"Ultimate\" family Spirit card from the Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-015",
@@ -36172,7 +36673,7 @@
    }
   ],
   "families": [
-   "Ultimate (Family)",
+   "Ultimate",
    "God-King",
    "Dark Snake"
   ],
@@ -36191,7 +36692,10 @@
    "Send two cores from an opposing Spirit or an opposing Nexus to their Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-016",
@@ -36215,7 +36719,7 @@
    }
   ],
   "families": [
-   "Ultimate (Family)",
+   "Ultimate",
    "Ogre Wizard"
   ],
   "text": "[LV1][LV2] (When Summoned)\nYou can destroy an opposing exhausted Spirit.\n\n[LV2] (Either Attack Step)\nOpposing Spirits can't attack/block unless the opponent sends a core from them to their Trash. While there is any exactly-named \"Apocalymon\" in your Trash, besides (Soul Core), the cores to be sent to the Trash via this effect are sent to the Void instead.",
@@ -36233,7 +36737,10 @@
    "Opposing Spirits can't attack/block unless the opponent sends a core from them to their Trash. While there is any exactly-named \"Apocalymon\" in your Trash, besides (Soul Core), the cores to be sent to the Trash via this effect are sent to the Void instead."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-017",
@@ -36261,7 +36768,7 @@
    }
   ],
   "families": [
-   "Ultimate (Family)",
+   "Ultimate",
    "God-King",
    "Dark Snake"
   ],
@@ -36280,7 +36787,10 @@
    "When your \"Ultimate\"/\"Mega\" family Spirits are destroyed by the opponent, for each destroyed Spirit, send an opposing Life to their Reserve. This effect doesn't stack."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-018",
@@ -36324,7 +36834,10 @@
    "Send one core each from three opposing Spirits to their Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-019",
@@ -36348,7 +36861,7 @@
    }
   ],
   "families": [
-   "Ultimate (Family)",
+   "Ultimate",
    "God-King",
    "Winged Beast"
   ],
@@ -36369,7 +36882,10 @@
    "Once per turn, by paying three costs, this Spirit refreshes."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-020",
@@ -36419,7 +36935,10 @@
    "While you control four or more \"Mega\"/\"Plant Spirit\" family Spirits, the opponent can't remove cores from their Spirits."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-021",
@@ -36466,7 +36985,10 @@
    "By returning this Spirit to the Hand, summon a White \"Champion\" family Spirit card from the Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-022",
@@ -36514,7 +37036,10 @@
    "By returning this Spirit to the Hand, summon a White \"Ultimate\" family Spirit card from the Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-023",
@@ -36557,7 +37082,10 @@
    "Discard an opposing Burst. When this effect couldn't discard, put a core from the Void to this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-024",
@@ -36585,7 +37113,7 @@
    }
   ],
   "families": [
-   "Ultimate (Family)",
+   "Ultimate",
    "God-King",
    "Giant Beast"
   ],
@@ -36606,7 +37134,10 @@
    "All your \"Ultimate\" family Spirits can block while exhausted."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-025",
@@ -36635,7 +37166,7 @@
    }
   ],
   "families": [
-   "Armor (Family)",
+   "Armor",
    "Armored Dragon"
   ],
   "text": "Flash - {{ArmDigiv|Rookie/Champion}}\nBy returning a \"Rookie\"/\"Champion\" family Spirit you control to the Hand, pay one cost to summon this card from the Hand.\n\n[LV1][LV2][LV3] (When Summoned/Attacks)\nYou can discard a card from your decktop. By returning an opposing Spirit with a cost equal or inferior to the discarded card's to the Hand, add the discarded card to your Hand.\n\n[LV2][LV3] {{ha|Purple/White}}\nThis Spirit is unaffected by opposing Purple/White Spirit/Brave/Nexus/Magic effects.",
@@ -36655,7 +37186,10 @@
    "This Spirit is unaffected by opposing Purple/White Spirit/Brave/Nexus/Magic effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-026",
@@ -36679,7 +37213,7 @@
    }
   ],
   "families": [
-   "Ultimate (Family)",
+   "Ultimate",
    "God-King",
    "Giant Beast"
   ],
@@ -36700,7 +37234,10 @@
    "Your refreshed \"Ultimate\" family Spirits are unaffected by opposing Nexus/Magic effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-027",
@@ -36729,7 +37266,7 @@
    }
   ],
   "families": [
-   "Ultimate (Family)",
+   "Ultimate",
    "Drifting Spirit",
    "Android"
   ],
@@ -36750,7 +37287,10 @@
    "This Spirit can't be blocked by opposing Purple/Yellow/Blue Spirits/Ultimates."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-028",
@@ -36796,7 +37336,10 @@
    "You can target an opposing Spirit/Ultimate. During this turn, the targeted Spirit/Ultimate can't attack."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-029",
@@ -36846,7 +37389,10 @@
    "By returning this Spirit to the Hand, summon a White/Blue \"Ultimate\" family Spirit card from the Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-030",
@@ -36872,7 +37418,7 @@
    }
   ],
   "families": [
-   "Ultimate (Family)",
+   "Ultimate",
    "Armored Dragon"
   ],
   "text": "[LV1][LV2] {{ha|Purple/Green/Yellow}}\nThis Spirit is unaffected by opposing Purple/Green/Yellow Spirit/Brave/Nexus/Magic effects.\n\n[LV1][LV2] (Either Attack Step)\nIf possible, this Spirit must attack/block. At the end of your Attack Step, refresh this Spirit.\n\n[LV2] (Opposing End Step)\nIf this Spirit is in refreshed state, send an opposing Life to their Reserve. This effect doesn't stack.",
@@ -36896,7 +37442,10 @@
    "If this Spirit is in refreshed state, send an opposing Life to their Reserve. This effect doesn't stack."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-031",
@@ -36920,7 +37469,7 @@
    }
   ],
   "families": [
-   "Ultimate (Family)",
+   "Ultimate",
    "God-King",
    "Drifting Spirit"
   ],
@@ -36939,7 +37488,10 @@
    "When your \"God-King\" family Spirits or exactly-named \"Zhuqiaomon\" are destroyed by an opposing effect, all those Spirits can remain on the Field, exhausted."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-032",
@@ -36986,7 +37538,10 @@
    "By returning this Spirit to the Hand, summon a Yellow \"Champion\" family Spirit card from the Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-033",
@@ -37035,7 +37590,10 @@
    "By returning this Spirit to the Hand, summon a Yellow \"Ultimate\" family Spirit card from the Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-034",
@@ -37059,7 +37617,7 @@
    }
   ],
   "families": [
-   "Ultimate (Family)",
+   "Ultimate",
    "God-King",
    "Imaginary Beast"
   ],
@@ -37078,7 +37636,10 @@
    "By returning an exactly-named \"Culumon\" on any player's Field/Removed Zone to the deckbottom, summon an \"Ultimate\"/\"Mega\" family Spirit card from your Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-035",
@@ -37125,7 +37686,10 @@
    "By returning this Spirit to the Hand, summon a Yellow \"Ultimate\" family Spirit card from the Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-036",
@@ -37167,7 +37731,10 @@
    "By returning this Spirit to the Hand, summon a Yellow \"Ultimate\" family Spirit card from the Hand, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-037",
@@ -37196,7 +37763,7 @@
    }
   ],
   "families": [
-   "Ultimate (Family)",
+   "Ultimate",
    "Youkai",
    "Deity"
   ],
@@ -37215,7 +37782,10 @@
    "Give all your \"Youkai\"/\"Deity\" family Spirits: \"Holy Life (When Attacks) When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life.\""
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-038",
@@ -37269,7 +37839,10 @@
    "The (When Attacks) effects of opposing Spirits can't activate."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum).",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-039",
@@ -37299,7 +37872,7 @@
    }
   ],
   "families": [
-   "Ultimate (Family)",
+   "Ultimate",
    "God-King",
    "Imaginary Beast"
   ],
@@ -37322,7 +37895,10 @@
    "By returning an opposing LV1 Spirit to the Hand, refresh this Spirit. Then, once per turn, put a core from the Void to your Life."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-040",
@@ -37346,7 +37922,7 @@
    }
   ],
   "families": [
-   "Ultimate (Family)",
+   "Ultimate",
    "God-King",
    "Fusion Beast"
   ],
@@ -37365,7 +37941,10 @@
    "Once per turn, when the opposing Hand decreases, refresh an \"Ultimate\"/\"Mega\" family Spirit you control."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-041",
@@ -37389,7 +37968,7 @@
    }
   ],
   "families": [
-   "Ultimate (Family)",
+   "Ultimate",
    "God-King",
    "Roaring Azure"
   ],
@@ -37408,7 +37987,10 @@
    "When your \"Ultimate\"/\"Mega\" family Spirit is blocked, discard five cards from the opposing decktop."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-042",
@@ -37457,7 +38039,10 @@
    "You can deploy a Nexus card from your Trash, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-043",
@@ -37509,7 +38094,10 @@
    "Discard one card from the opposing decktop."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-044",
@@ -37562,7 +38150,10 @@
    "Discard five cards from the opposing decktop."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-045",
@@ -37611,7 +38202,10 @@
    "While your \"Reaper\"-named Spirit is attacking, the opponent can't activate their Burst."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-046",
@@ -37662,7 +38256,10 @@
    "When your \"Reaper\"-named Spirit's \"Opposing Deck Discarding\" effect discards any cards: If among them there is any Spirit card, put two cores from the Void to any of your Spirits; If there is any Brave card/Nexus card, exhaust three opposing Spirits; If there is any Magic card, then, destroy an opposing Cost 8 or less Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-047",
@@ -37714,7 +38311,10 @@
    "Your \"Reaper\"-named Spirits can't be destroyed by BP comparison, and are treated as being on their highest levels."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-048",
@@ -37759,7 +38359,10 @@
    "Reveal two cards from your decktop. Add every \"Rookie\"/\"Champion\"/\"Ultimate\"/\"Mega\" family card among them to the Hand. Discard any remaining cards. After this effect resolves, put this card face-up onto the Removed Zone."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-049",
@@ -37805,7 +38408,10 @@
    "Reveal five cards from your decktop. Add a \"Tamer\" family Nexus card and an exactly-named \"D-Ark\" among them to the Hand. Return any remaining cards to the deckbottom in any order. After this effect resolves, put this card face-up onto the Removed Zone."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-050",
@@ -37846,7 +38452,10 @@
    "Discard a card from the opposing decktop. Destroy an opposing Spirit that shares a family with the discarded card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-051",
@@ -37888,7 +38497,10 @@
    "Unless the opponent destroys a Spirit they control, opposing Spirit can't block."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-052",
@@ -37944,7 +38556,10 @@
    "This Spirit can block opposing Spirits with \"can't be blocked\" effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-053",
@@ -37983,7 +38598,10 @@
    "By exhausting this Nexus, return an opposing attacking 7000 BP or less Spirit to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-054",
@@ -38018,7 +38636,10 @@
    "When only the opposing Spirit is destroyed when comparing BP with your \"Rookie\"/\"Champion\"/\"Ultimate\"/\"Mega\" family Spirit, send an opposing Life to their Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-055",
@@ -38057,7 +38678,10 @@
    "(When Summoned) effects of Spirits/Braves can't activate. When an opposing Spirit with a (When Summoned) effect attacks, destroy this Nexus."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-056",
@@ -38102,7 +38726,10 @@
    "Discard one \"Rookie\"/\"Champion\"/\"Ultimate\"/\"Mega\" family Spirit card from your Hand. Destroy an opposing Spirit/Ultimate with BP equal or inferior to the LV1 BP of the discarded card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-057",
@@ -38135,7 +38762,10 @@
    "During this turn, give a Spirit +3000 BP."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-058",
@@ -38165,7 +38795,10 @@
    "Destroy an opposing one-symbol Spirit. When this effect destroys, until the next (Your Start Step), the opponent can't summon Cost 3/4/5 Spirit cards from their Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-059",
@@ -38194,7 +38827,10 @@
    "Destroy an opposing exhausted Spirit. Also, if you control any Purple \"Mega\" family Spirit, treat this Magic's color as colorless."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-060",
@@ -38222,7 +38858,10 @@
    "Return an opposing Spirit to the Hand. When this effect returns a Cost 4 or less Spirit to the Hand, you can return this card to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-061",
@@ -38250,7 +38889,10 @@
    "During this turn, give an opposing Spirit -3000 BP. Return the Spirit to the deckbottom when its BP is brought to 0 by this effect. When this effect doesn't bring its BP to 0, you can return this card to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-062",
@@ -38281,7 +38923,10 @@
    "You can reveal four cards from your decktop. Among them, you can pay one cost to summon a \"Champion\"/\"Ultimate\"/\"Mega\" family Spirit card, by returning to the deckbottom a Spirit you control with the exact same colors as that card. Return any remaining cards to the deckbottom in any order."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-CP01",
@@ -38325,7 +38970,10 @@
    "Once per turn, by sending five core from this Nexus to your attacking \"Gallantmon\"-named Spirit, send up to two opposing Lives to their Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-CP02",
@@ -38370,7 +39018,10 @@
    "When one of your \"MegaGargomon\"-named Spirits would leave the Field due to the opponent, by sending three core from this Nexus to that Spirit, it remains on the Field, refreshed."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-CP03",
@@ -38415,7 +39066,10 @@
    "By sending two cores from this Nexus to a \"Sakuyamon\"-named Spirit you control, return an opposing LV1 Spirit to the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-X01",
@@ -38465,7 +39119,10 @@
    "Once per turn, by returning a \"Ruin Dragon\" family Spirit card from your Trash to the Hand, refresh this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-X02",
@@ -38513,7 +39170,10 @@
    "For each \"Rookie\"/\"Champion\"/\"Ultimate\"/\"Mega\" family card in your Trash, increase the number of cores sent to the Reserve by this Spirit's effects by +1."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-X03",
@@ -38562,7 +39222,10 @@
    "This Spirit gains an extra Purple symbol."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-X04",
@@ -38612,7 +39275,10 @@
    "This Spirit is unaffected by opposing Spirit/Nexus effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-X05",
@@ -38665,7 +39331,10 @@
    "Once per turn, this Spirit refreshes."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-X06",
@@ -38715,7 +39384,10 @@
    "Once per turn, by discarding one card from your Hand, refresh one of your Spirits, and during this battle, that Spirit gains an extra Yellow symbol."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB07-XX01",
@@ -38763,7 +39435,10 @@
    "At the end of battle, for each three Spirit cards/Ultimate cards on the opposing Trash, send an opposing Life to their Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "XX"
+  "rcode": "XX",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "CB08-001",
@@ -38808,7 +39483,10 @@
    "Your Flash Timing occurs first."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-002",
@@ -38852,7 +39530,10 @@
    "battle."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-003",
@@ -38898,7 +39579,10 @@
    "By returning a \"Kamen\" family card from your Trash to the deckbottom, draw a card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-004",
@@ -38941,7 +39625,10 @@
    "When a \"Grease\"/\"Hard Smash\"-named Spirit you control attacks, draw a card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-005",
@@ -38985,7 +39672,10 @@
    "You can reveal four cards from your decktop. Among them, add a \"Geiz\"-named card, and a \"Time Mazine\"-named card to the Hand. Discard any remaining cards."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-006",
@@ -39031,7 +39721,10 @@
    "You can reveal three cards from your decktop. Add a \"Kamen\"/\"Lord\" family card among them to the Hand. Discard any remaining cards."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-007",
@@ -39076,7 +39769,10 @@
    "is currently battling, continue the battle."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-008",
@@ -39121,7 +39817,10 @@
    "Return a \"Kamen\" family card from your Trash to the decktop. Or, draw a card from your deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-009",
@@ -39168,7 +39867,10 @@
    "By returning a \"Kamen\" family card from your Trash to the deckbottom, destroy an opposing 12000 BP or less Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-010",
@@ -39213,7 +39915,10 @@
    "If there are 20 cards or more in your deck, you can destroy an opposing one-symbol Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-011",
@@ -39261,7 +39966,10 @@
    "You can destroy an opposing 12000 BP or more Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-012",
@@ -39307,7 +40015,10 @@
    "Once per turn, by returning five \"Kamen\" family cards from your Trash to the deckbottom in any order, send an opposing Life to their Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-013",
@@ -39353,7 +40064,10 @@
    "At the end of battle, send two opposing Lives to their Trash."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-014",
@@ -39399,7 +40113,10 @@
    "After any player's Change effect resolves, this Spirit can refresh."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-015",
@@ -39442,7 +40159,10 @@
    "Destroy an opposing exhausted \"Rider\"-named Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-016",
@@ -39483,7 +40203,10 @@
    "You can discard either a card from your Hand, or an exactly-named \"Cell Medal\" from your Field. When you've done so, destroy an opposing Spirit with two cores or less on it."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-017",
@@ -39525,7 +40248,10 @@
    "When you're summoning a \"Horse Orphnoch\"/\"Crane Orphnoch\"/\"Faiz\"-named Spirit, or using the Change of a \"Faiz\"-named card, this Spirit gains an extra Red symbol and an extra Purple symbol."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-018",
@@ -39568,7 +40294,10 @@
    "By sending a core from any opposing Spirits to their Reserve, draw a card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-019",
@@ -39609,7 +40338,10 @@
    "When this Spirit's attack reduces the opposing Life, draw a card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-020",
@@ -39652,7 +40384,10 @@
    "Destroy an opposing exhausted Cost 4 or less Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-021",
@@ -39699,7 +40434,10 @@
    "Draw a card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-022",
@@ -39746,7 +40484,10 @@
    "By discarding an exactly-named \"Cell Medal\" from your Field, destroy an opposing exhausted Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-023",
@@ -39793,7 +40534,10 @@
    "This Spirit gains an extra Purple symbol for each 10000 BP it has."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-024",
@@ -39840,7 +40584,10 @@
    "You can return an \"Infernal Lord\" family Spirit card from your Trash to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-025",
@@ -39887,7 +40634,10 @@
    "Destroy two opposing Spirits with one core or less on them."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-026",
@@ -39930,7 +40680,10 @@
    "When your \"Orphnoch\"-named Spirits are destroyed by an opposing effect, draw a card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-027",
@@ -39977,7 +40730,10 @@
    "By destroying an opposing exhausted Spirit, draw a card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-028",
@@ -40024,7 +40780,10 @@
    "Send a core from any opposing Spirits to their Reserve. For each exactly-named \"Cell Medal\" on your Field, this effect sends +1 core to the Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-029",
@@ -40072,7 +40831,10 @@
    "For each exactly-named \"Cell Medal\" on your Field, destroy an opposing Spirit with three cores or less on it."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-030",
@@ -40119,7 +40881,10 @@
    "By discarding three exactly-named \"Cell Medal\" from your Field, this Spirit's symbol becomes three Purple symbols."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-031",
@@ -40167,7 +40932,10 @@
    "Every \"Kiva\"/\"Ixa\"-named Spirit you control gains an extra Purple symbol."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-032",
@@ -40216,7 +40984,10 @@
    "When this Spirit would leave the Field due to the opponent, by adventing an exactly-named \"Super Gamedeus\" from your Hand onto this Spirit, it remains on the Field, in the same condition."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-033",
@@ -40264,7 +41035,10 @@
    "Every \"Cronus\"/\"Bugster\"/\"Parado\"/\"Poppy\"-named Spirit you control gains an extra Purple symbol."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-034",
@@ -40316,7 +41090,10 @@
    "While this Spirit, or your \"Evol\" Spirit is attacking, the opponent can't block unless they destroy a Spirit they control."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-035",
@@ -40366,7 +41143,10 @@
    "When any opposing Spirit is depleted/destroyed, discard a random card from the opposing Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-036",
@@ -40413,7 +41193,10 @@
    "By sending four cores from this Spirit to the Trash, return an opposing Spirit to the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-037",
@@ -40456,7 +41239,10 @@
    "Return an opposing 3000 BP or less Spirit to the Hand. Or, return an opposing \"Bugster\"/\"Gamedeus\"-named Spirit to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-038",
@@ -40499,7 +41285,10 @@
    "All your Spirits with \"Gamer\" in their card name gain +2000 BP."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text translated by hand from the Japanese official text (unofficial wording).",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-039",
@@ -40542,7 +41331,10 @@
    "By returning this Spirit to the Hand, summon exactly-named \"Kamen Rider Ex-Aid Double Action Gamer Level XX L\" and \"Kamen Rider Ex-Aid Double Action Gamer Level XX R\", one of each, from your Hand/Trash, without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-040",
@@ -40586,7 +41378,10 @@
    "\"Gamer\"/\"Bugster\"-named Spirits you control are unaffected by opposing Nexus effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-041",
@@ -40633,7 +41428,10 @@
    "Give all \"Gamer\"-named Spirits you control the effect: \"{{ua|Red/Green}} This Spirit is unaffected by opposing Red/Green Spirit/Ultimate/Nexus/Magic effects.\""
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-042",
@@ -40680,7 +41478,10 @@
    "Give all \"Gamer\"-named Spirits you control the effect: \"{{ua|Purple/White}} This Spirit is unaffected by opposing Purple/White Spirit/Ultimate/Nexus/Magic effects.\""
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-043",
@@ -40729,7 +41530,10 @@
    "Once per turn, return an opposing Spirit to the Hand, and this Spirit can refresh."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-044",
@@ -40781,7 +41585,10 @@
    "This Spirit's symbol is also treated as Purple/God."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-045",
@@ -40835,7 +41642,10 @@
    "You can pay two costs to summon a \"Gamer\"-named Spirit card from your Hand/Trash."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-046",
@@ -40883,7 +41693,10 @@
    "During this turn, give an opposing Spirit -10000 BP, and destroy it when it is brought to 0 BP."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-047",
@@ -40929,7 +41742,10 @@
    "During this turn, give an opposing Spirit -4000 BP, and destroy it when it is brought to 0 BP."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-048",
@@ -40974,7 +41790,10 @@
    "Instead of discarding a card with Change you used from your Hand, you can put it face-up onto the Removed Zone."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-049",
@@ -41017,7 +41836,10 @@
    "During this turn, for each differently-named \"Grease\"/\"Hard Smash\"-named Spirit you control, every opposing Spirit gets -1000 BP."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-050",
@@ -41063,7 +41885,10 @@
    "By returning an opposing LV2 Spirit to the Hand, this Spirit refreshes."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-051",
@@ -41109,7 +41934,10 @@
    "Ignoring the levels, you can activate one (When Attacks) effect of a \"Magician\" family Spirit card on your Removed Zone as this Spirit's effect."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-052",
@@ -41155,7 +41983,10 @@
    "During this turn, give an opposing Spirit -8000 BP. Destroy any Spirit whose BP was brought to 0 by this effect."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-053",
@@ -41202,7 +42033,10 @@
    "Opposing LV2/LV3 Spirits can't block."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-054",
@@ -41248,7 +42082,10 @@
    "Put a \"Magician\" family card from your Trash face-up onto the Removed Zone."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-055",
@@ -41294,7 +42131,10 @@
    "Once per turn, put a core from the Void to your Life."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-056",
@@ -41340,7 +42180,10 @@
    "By discarding a \"Magician\" family card from your Removed Zone, during this battle, this Spirit can't be blocked."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-057",
@@ -41382,7 +42225,10 @@
    "When your \"OOO\"/\"Ankh\"/\"Birth\"-named Spirits are destroyed by opposing effects, by discarding a card from your Hand, one of them remains on the Field, exhausted."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-058",
@@ -41423,7 +42269,10 @@
    "Once per turn, when any exactly-named \"Cell Medal\" is put on your Field, send a core from your Trash to this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-059",
@@ -41466,7 +42315,10 @@
    "Every \"Grease\"/\"Hard Smash\"-named Spirit you control is treated as being on its highest level."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-060",
@@ -41508,7 +42360,10 @@
    "Cards in the opposing Trash are unaffected by effects other than this one, and can't activate their own."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-061",
@@ -41551,7 +42406,10 @@
    "You can summon any amount of exactly-named \"Kamen Rider OOO Gatakiriba Combo\" from your Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-062",
@@ -41593,7 +42451,10 @@
    "You can choose a cost. During this turn, the opponent can't activate Burst effects of the chosen cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-063",
@@ -41637,7 +42498,10 @@
    "Ignoring the costs of Braves, destroy an opposing Cost 7 or less Spirit. After this effect resolves, either discard this card or replace one of your Cost 6 or less \"Kamen\" family Spirits with this card in refreshed condition. If the Spirit is currently battling, continue the battle."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-064",
@@ -41677,7 +42541,10 @@
    "Ignoring the cost of Braves, destroy two opposing Cost 6 or less Spirits/Ultimates. Or, by discarding six exactly-named \"Cell Medal\" from your Field, ignoring the cost of Braves, destroy every opposing Cost 9 or less Spirit/Ultimate. After this effect resolves, summon this card without paying the cost."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-065",
@@ -41723,7 +42590,10 @@
    "You can target and attack an opposing Spirit with the lowest cost. When you've done so, refresh this blocked Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-066",
@@ -41767,7 +42637,10 @@
    "This Spirit can't be destroyed by effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-067",
@@ -41819,7 +42692,10 @@
    "Besides (Soul Core), send a core from you Reserve to your Life. Then, if your have four or more Life, send two cores from an opposing Spirit/Ultimate to their Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-068",
@@ -41870,7 +42746,10 @@
    "Unless the opponent sends two cores from their Reserve to their Trash, they can't block."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-069",
@@ -41912,7 +42791,10 @@
    "At the end of a battle where this Spirit destroyed any opposing Spirit/Ultimate, send an opposing Life to their Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-070",
@@ -41954,7 +42836,10 @@
    "During this turn, give an opposing Spirit -5000 BP. Destroy a Spirit whose BP was brought to 0 by this effect. Ignoring levels, you can activate one of the (When Attacks) effects of the Spirit destroyed by this effect as this Spirit's effect."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-071",
@@ -42003,7 +42888,10 @@
    "Treat this Spirit as being on its highest level."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-072",
@@ -42037,7 +42925,10 @@
    "You can switch places with this Nexus that has one or more core on it via the Change of your \"Zi-O\"/\"Geiz\"/\"Woz\"-named cards."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-073",
@@ -42071,7 +42962,10 @@
    "When your \"Infernal Lord\" family Spirit depletes/destroys any opposing Spirit, draw a card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-074",
@@ -42105,7 +42999,10 @@
    "When your Spirit is battling, if you control a different refreshed Spirit, it gains +4000 BP."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page).",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-075",
@@ -42139,7 +43036,10 @@
    "By discarding an exactly-named \"Cell Medal\" from your Field, during this turn, an \"OOO\"/\"Birth\"-named Spirit you control gains an extra Blue symbol. This effect can only be used once per turn."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-076",
@@ -42168,7 +43068,10 @@
    "Destroy an opposing 6000 BP or less Spirit/Ultimate. If your \"Zi-O\"-named Spirit is attacking, increase the limit of this \"BP Destruction effect\" by one of such Spirit's BP."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-077",
@@ -42204,7 +43107,10 @@
    "Put this Magic card on your Field. Then, during this turn, give a Spirit +2000 BP."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-078",
@@ -42233,7 +43139,10 @@
    "During this turn, give every opposing Spirit/Ultimate -6000 BP. If you have both Cost 5 and Cost 6 cards in your Removed Zone, instead, give every opposing Spirit/Ultimate -12000 BP. Spirits/Ultimates whose BP are brought to 0 by these effects are destroyed."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-079",
@@ -42262,7 +43171,10 @@
    "Destroy an opposing Spirit with the lowest cost. When this effect destroys, return any amount of exactly-named \"Cell Medal\" from your Field to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-X01",
@@ -42307,7 +43219,10 @@
    "By exhausting this Spirit, during this turn, a non-\"Woz\"-named Cost 6 or more Spirit you control gains +10000 BP, and send an opposing Life to their Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-X02",
@@ -42354,7 +43269,10 @@
    "For every 10 cards in your deck, this Spirit gains an extra Red symbol."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-X03",
@@ -42402,7 +43320,10 @@
    "You can discard a card from your Removed Zone. When you've done so, this Spirit refreshes, and, during this turn, give an opposing Spirit -13000 BP. Then, destroy all opposing 0 BP Spirits."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-X04",
@@ -42448,7 +43369,10 @@
    "Besides this Spirit, destroy a Spirit with the highest cost. Send one core, other than (Soul Core), from the opposing Spirit destroyed by this effect to the Void."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-X05",
@@ -42496,7 +43420,10 @@
    "At the end of battle, by discarding one of this Spirit's pre-Advent cards, this Spirit refreshes."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-X06",
@@ -42555,7 +43482,10 @@
    "Destroy an opposing exhausted Spirit. You can activate one of the (When Attacks) effects of the destroyed Spirit, ignoring the Levels, as this Spirit's effect."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "CB08-XX01",
@@ -42614,6 +43544,9 @@
    "You can pay one cost to use the Change effect of a \"Kamen\" family Spirit card from your Hand. After that Change effect resolves, draw a card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "XX"
+  "rcode": "XX",
+  "collab": [
+   "Kamen Rider"
+  ]
  }
 ]

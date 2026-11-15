@@ -3244,7 +3244,10 @@
    "If you have any \"Compass\" family Brave/Nexus/Mirage, you can +1 counter."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CBX01-002",
@@ -3286,7 +3289,10 @@
    "By exhausting this Spirit, return an opposing Spirit to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CBX01-003",
@@ -3330,7 +3336,10 @@
    "This Spirit is unaffected by opposing originally Cost 5 or less effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CBX01-004",
@@ -3375,7 +3384,10 @@
    "By returning another \"Compass\" family Spirit/Brave you control to the deckbottom, draw a card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CBX01-005",
@@ -3417,7 +3429,10 @@
    "You can return an opposing Spirit to the Hand. Or, if there are two or more \"Compass\" family Spirit cards in your Trash, you can return an opposing Cost 6 or less Spirit to the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CBX01-006",
@@ -3463,7 +3478,10 @@
    "This Spirit is unaffected by opposing originally Cost 5 or less effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CBX01-007",
@@ -3509,7 +3527,10 @@
    "This Spirit is unaffected by opposing originally Cost 5 or less effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CBX01-008",
@@ -3559,7 +3580,10 @@
    "Once per turn, you can send the (Soul Core) from your Trash to the Reserve."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CBX01-009",
@@ -3606,7 +3630,10 @@
    "If the opposing Hand is five or more, discard a random card from the opposing Hand. During this battle, all your \"Foundation\" family Spirits are unaffected by opposing effects with a cost equal or inferior to the discarded card's."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CBX01-010",
@@ -3656,7 +3683,10 @@
    "When this Spirit would leave the Field due to the opponent, immediately end the Attack Step."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CBX01-011",
@@ -3706,7 +3736,10 @@
    "This Spirit can block while exhausted."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CBX01-012",
@@ -3750,7 +3783,10 @@
    "Once per turn, this Spirit refreshes."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CBX01-013",
@@ -3793,7 +3829,10 @@
    "Once per turn, by returning another \"Compass\" family Spirit/Brave you control to the deckbottom, this Spirit refreshes."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CBX01-014",
@@ -3834,7 +3873,10 @@
    "Put a core from the Void each to this Spirit and a Spirit braved to \"Shinn Asuka\" you control. Also, while this Spirit is Cost 7 or less, this Brave's symbol is fixed as zero."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CBX01-015",
@@ -3877,7 +3919,10 @@
    "You can return any number of opposing Spirits/Ultimates, up to a total of (this Spirit's BP) BP, to the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CBX01-016",
@@ -3919,7 +3964,10 @@
    "You can target and attack an opposing Spirit. Also, once per turn, when only the opposing Spirit is destroyed via BP comparison, this Spirit can refresh."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CBX01-017",
@@ -3963,7 +4011,10 @@
    "When your \"Compass\" family Spirit attacks, send three cores from an opposing Grandwalker Nexus to the Void, and during that battle, the opponent can't end the Attack Step via effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CBX01-018",
@@ -4006,7 +4057,10 @@
    "Once per turn, by exhausting a White-only Spirit you control, refresh this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CBX01-019",
@@ -4040,7 +4094,10 @@
    "All your braved \"Compass\" family Braves are unaffected by opposing effects."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CBX01-020",
@@ -4079,7 +4136,10 @@
    "(Can't Stack) When your \"Compass\" family Spirits would leave the Field due to the opponent, if the number of cards in your Hand is equal or inferior to the opponent's, you can draw a card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CBX01-021",
@@ -4114,7 +4174,10 @@
    "Including being in Soul State/pre-advent condition, if you control any \"Freedom\", during this turn, your Life can only be reduced by one."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CBX01-CX01",
@@ -4159,7 +4222,10 @@
    "Once per turn, when your other \"Compass\" family Spirit is exhausted, this Spirit can refresh."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "Contract X"
+  "rcode": "Contract X",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CBX01-X01",
@@ -4205,7 +4271,10 @@
    "By returning a facedown Spirit you control to the Hand, return an opposing Spirit to the deckbottom."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CBX01-X02",
@@ -4254,7 +4323,10 @@
    "Put two cores from the Void to your other \"Compass\" family Spirits/Nexuses."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CBX01-X03",
@@ -4304,7 +4376,10 @@
    "While braved to \"Kira Yamato\" and \"Lacus Clyne\", the opponent can't use cards from the Hand/Removed Zone."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "CP14-01",
@@ -26510,7 +26585,8 @@
    }
   ],
   "families": [
-   "Clown, Imp"
+   "Clown",
+   "Imp"
   ],
   "text": "[LV1][LV2][LV3] (When Summoned) By exhausting this Spirit, exhaust every opposing Cost 8 or more Spirit.",
   "image": "PB12-02.png",
@@ -26954,7 +27030,8 @@
    }
   ],
   "families": [
-   "Zombie, Toy Beast"
+   "Zombie",
+   "Toy Beast"
   ],
   "text": "[LV1][LV2] Curse (When Attacks) Destroy an opposing Spirit that blocked when the battle resolves at the end of battle.\n\n[LV2] (When Attacks) Destroy a Cost 4 or less Brave on an opposing Brave Spirit.\n{{Rush|Yellow}}\n(While you have a Yellow symbol, the following effect activates next.)\n(Yellow Core): When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life.",
   "image": "PB13-01.png",
@@ -26997,7 +27074,8 @@
    }
   ],
   "families": [
-   "Armed Machine, Machine Beast"
+   "Armed Machine",
+   "Machine Beast"
   ],
   "text": "[LV1][LV2][LV3] (When Summoned) By destroying any number of Spirits you control, for each Spirit destroyed, return an opposing Spirit to the Hand.\n\n[LV2][LV3] (Opposing Attack Step) This Spirit can block while exhausted.\n\n[LV3] Flash - (Either Attack Step) By destroying this Spirit and sending it to your Trash, destroy an opposing Spirit.",
   "image": "PB13-02.png",
@@ -27544,7 +27622,8 @@
    }
   ],
   "families": [
-   "Terra Dragon, Artificial Soldier"
+   "Terra Dragon",
+   "Artificial Soldier"
   ],
   "text": "When any Magic card is discarded by your \"opposing-deck-discarding\" effect, you can summon this Spirit card from your Hand, without paying the cost.\n\n[LV1][LV2][LV3] True-Clash (When Attacks) The opponent must block with Spirits/Ultimates if possible.\n\n[LV1][LV2][LV3] (When Attacks) When blocked by an opposing Spirit/Ultimate, for each cost of that blocking Spirit/Ultimate, discard a card from the opposing decktop.",
   "image": "PB15-03.png",
@@ -47030,7 +47109,8 @@
    }
   ],
   "families": [
-   "Supreme Hero, Armored Dragon"
+   "Supreme Hero",
+   "Armored Dragon"
   ],
   "text": "☼[ Burst: After your opponent activates a Spirit/Brave's (When Summoned) effect ]\nSummon this Spirit card.\n\n[LV1][LV2] This Spirit and Cost 2 or less Spirits cannot attack.\n\n[LV1][LV2][LV3] (Opposing Turn) Each opposing Spirit can only reduce your Life by one each turn.",
   "image": "SD06-010.png",
@@ -58898,7 +58978,8 @@
    }
   ],
   "families": [
-   "Ninja Gale, Imp"
+   "Ninja Gale",
+   "Imp"
   ],
   "text": "",
   "image": "SD31-004.png",
@@ -65048,6 +65129,9 @@
      2
     ]
    }
+  ],
+  "collab": [
+   "Kamen Rider"
   ]
  },
  {
@@ -65100,6 +65184,9 @@
      }
     ]
    }
+  ],
+  "collab": [
+   "Kamen Rider"
   ]
  },
  {
@@ -65166,6 +65253,9 @@
      }
     ]
    }
+  ],
+  "collab": [
+   "Kamen Rider"
   ]
  },
  {
@@ -65205,7 +65295,10 @@
    "Flash - {{Change|Cost 4 ((Red Core)(Red Core)(Red Core))}} Destroy an opposing 5000 BP or less Spirit. After this effect resolves, either discard this card or replace one of your Cost 6 or less \"Kamen\" family Spirit with this card in refreshed condition. If the Spirit is currently battling, continue the battle."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "SD42-005",
@@ -65241,7 +65334,10 @@
    "[LV2] (When Attacks) Draw a card."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "SD42-006",
@@ -65295,6 +65391,9 @@
      }
     ]
    }
+  ],
+  "collab": [
+   "Kamen Rider"
   ]
  },
  {
@@ -65336,7 +65435,10 @@
    "[LV1][LV2][LV3] This Spirit's color and symbol are also treated as White."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "SD42-008",
@@ -65376,7 +65478,10 @@
    "[LV2][LV3] (When Attacks) Draw a card, and destroy an opposing 5000 BP or less Spirit."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "SD42-009",
@@ -65413,7 +65518,10 @@
    "[LV2] (When Attacks/Blocks) When only the opposing Spirit is destroyed via comparing BP, send an opposing Life to their Reserve."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "SD42-010",
@@ -65453,7 +65561,10 @@
    "[LV2][LV3] (When Attacks) Destroy an opposing 5000 BP or less Spirit. For each \"Kamen\" family Spirit you control, increase the limit of this \"BP Destruction effect\" by +1000."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "SD42-011",
@@ -65491,7 +65602,10 @@
    "[LV2] (When Attacks) When the opposing Life is reduced, the core from the Life is sent to the Trash instead of the Reserve."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "SD42-012",
@@ -65527,7 +65641,10 @@
   "brave": {
    "bp": 2000,
    "costGe": 3
-  }
+  },
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "SD42-013",
@@ -65556,7 +65673,10 @@
    "[LV2] (Opposing Attack Step) When your Life is reduced by the opponent, destroy an opposing 7000 BP or less Spirit."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "SD42-014",
@@ -65581,7 +65701,10 @@
    "Main Draw two cards."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "SD42-015",
@@ -65606,7 +65729,10 @@
    "Flash Destroy an opposing 10000 BP or less Spirit. If you control any \"Kamen\" family Spirit, instead, destroy an opposing 15000 BP or less Spirit."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "SD42-CP01",
@@ -65644,7 +65770,10 @@
    "[LV2] When this Spirit is destroyed by an opposing effect, return it to the Hand."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "CP"
+  "rcode": "CP",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "SD42-CP02",
@@ -65686,7 +65815,10 @@
    "Destroy an opposing 6000 BP or less Spirit, and draw a card."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "SD42-CP03",
@@ -65729,7 +65861,10 @@
    "This Spirit gains +5000 BP, and when only the opposing Spirit is destroyed via comparing BP with this Spirit, draw two cards."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "SD42-CP04",
@@ -65772,7 +65907,10 @@
    "Return an opposing 10000 BP or less Spirit to the Hand."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "SD42-CP05",
@@ -65821,7 +65959,10 @@
    "Exhaust an opposing Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "SD42-CP06",
@@ -65868,7 +66009,10 @@
    "When your \"Kamen\" family Spirit attacks, destroy an opposing Spirit with a BP equal or inferior to the attacking Spirit's."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "SD42-CP07",
@@ -65915,7 +66059,10 @@
    "This Spirit gains an extra Red symbol."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "SD42-CP08",
@@ -65955,7 +66102,10 @@
    "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Add a \"Kamen\" family Spirit card among them to your Hand. Discard any remaining cards."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "CP"
+  "rcode": "CP",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "SD42-CP09",
@@ -66001,7 +66151,10 @@
    "While you control any \"Cyclone\"-named Spirit, this Spirit gains an extra Red symbol."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "SD42-CP10",
@@ -66047,7 +66200,10 @@
    "If you control any \"Joker\"-named Spirit, put two cores from the Void to this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "SD42-X01",
@@ -66088,7 +66244,10 @@
    "[LV2][LV3] All your \"Kamen\" family Spirits gain +5000 BP."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Kamen Rider"
+  ]
  },
  {
   "id": "SD43-001",
@@ -67683,7 +67842,10 @@
    "[LV2][LV3] {{digiv|Red/Purple}} (Start of Your Attack Step) By returning this Spirit to the Hand, summon a Red/Purple \"Champion\" family Spirit card from the Hand, without paying the cost."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "SD45-002",
@@ -67721,7 +67883,10 @@
    "[LV1][LV2] {{spdigiv|Red/Purple}} (When Attacks) By returning this Spirit to the Hand, summon a Red/Purple \"Ultimate\" family Spirit card from the Hand, without paying the cost."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "SD45-003",
@@ -67750,7 +67915,7 @@
    }
   ],
   "families": [
-   "Ultimate (Family)",
+   "Ultimate",
    "Terra Dragon",
    "Machine Dragon"
   ],
@@ -67764,7 +67929,10 @@
    "[LV2][LV3] Flash - (When Attacks) By returning this Spirit to the Hand, summon up to one \"WarGreymon\"-named Spirit card and one Cost 7 \"MetalGarurumon\"-named Spirit card from your Hand, without paying the cost."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "SD45-004",
@@ -67807,7 +67975,10 @@
    "[LV3] (When Destroyed by the Opponent) Destroy an opposing 10000 BP or less Spirit."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "SD45-005",
@@ -67850,7 +68021,10 @@
    "[LV2][LV3] (Your Attack Step) Your Spirits can't be returned to the Hand/Deck by opposing effects."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "SD45-006",
@@ -67893,7 +68067,10 @@
    "[LV2][LV3] Flash - (When Attacks) By discarding one of this Spirit's pre-Advent cards, destroy an opposing 12000 BP or less Spirit/Ultimate."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "SD45-007",
@@ -67934,7 +68111,10 @@
    "[LV2][LV3] {{digiv|Red/Purple}} (Start of Your Attack Step) By returning this Spirit to the Hand, summon a Red/Purple \"Champion\" family Spirit card from the Hand, without paying the cost."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "SD45-008",
@@ -67972,7 +68152,10 @@
    "[LV2] {{spdigiv|Red/Purple}} (When Attacks) By returning this Spirit to the Hand, summon a Red/Purple \"Ultimate\" family Spirit card from the Hand, without paying the cost."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "SD45-009",
@@ -68001,7 +68184,7 @@
    }
   ],
   "families": [
-   "Ultimate (Family)",
+   "Ultimate",
    "Beast Head"
   ],
   "text": "[LV1][LV2][LV3] (When Summoned)\nDraw a card.\n\n[LV2][LV3] Flash - (When Attacks)\nBy returning this Spirit to the Hand, summon up to one \"MetalGarurumon\"-named Spirit card and one Cost 7 \"WarGreymon\"-named Spirit card from your Hand, without paying the cost.",
@@ -68014,7 +68197,10 @@
    "[LV2][LV3] Flash - (When Attacks) By returning this Spirit to the Hand, summon up to one \"MetalGarurumon\"-named Spirit card and one Cost 7 \"WarGreymon\"-named Spirit card from your Hand, without paying the cost."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "SD45-010",
@@ -68056,7 +68242,10 @@
    "[LV2][LV3] When your Spirit effects deplete any opposing Spirits, draw a card."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "SD45-011",
@@ -68086,7 +68275,10 @@
    "[LV2] (Your Draw Step) Increase the amount of cards you draw by +1. After you draw, discard a card from your Hand. If you control any \"Greymon\"-named Spirit, this effect discards -1 card from your Hand. These effects don't stack."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "SD45-012",
@@ -68116,7 +68308,10 @@
    "[LV2] When your \"Ultimate\"/\"Mega\" family Spirits are destroyed, by discarding a card from your Hand, one of the destroyed Spirits remains on the Field, exhausted."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "SD45-013",
@@ -68173,7 +68368,10 @@
      "value": 3000
     }
    }
-  }
+  },
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "SD45-014",
@@ -68199,7 +68397,10 @@
    "Flash Send two cores from an opposing Spirit/Ultimate to their Reserve."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "SD45-CP01",
@@ -68245,7 +68446,10 @@
    "Destroy an opposing 10000 BP or less Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "SD45-CP02",
@@ -68289,7 +68493,10 @@
    "Send three cores from this Spirit to your Trash. When you've done so, exhaust an opposing Spirit, and refresh this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "SD45-CP03",
@@ -68337,7 +68544,10 @@
    "The opposing Burst can't activate."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "SD45-CP04",
@@ -68385,7 +68595,10 @@
    "This Spirit can't be blocked by opposing 10000 BP or less Spirits/Ultimates."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "SD45-CP05",
@@ -68434,7 +68647,10 @@
    "By sending one of your Lives to your Trash, this Spirit refreshes."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "SD45-CP06",
@@ -68478,7 +68694,10 @@
    "At the end of the battle, discard seven cards from the opposing decktop."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "CP"
+  "rcode": "CP",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "SD45-X01",
@@ -68521,7 +68740,10 @@
    "[LV2][LV3] Flash - (When Attacks) By discarding one of this Spirit's pre-Advent cards, this Spirit refreshes."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Digimon"
+  ]
  },
  {
   "id": "SD46-001",
@@ -70537,7 +70759,10 @@
    "[LV2] Aikatsu On Stage (When Attacks) You can put a \"Stage Style\" family \"Kiriya Aoi\" from your Hand face-up onto your Removed Zone. When you've done so, return this Spirit to your Hand, and summon the card you put onto your Removed Zone, without paying the cost."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Aikatsu!"
+  ]
  },
  {
   "id": "SD50-002",
@@ -70580,7 +70805,10 @@
    "[LV3] (When Attacks) You can refresh a \"Hoshimiya Ichigo\"/\"Shibuki Ran\" you control. When you've done so, draw a card."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Aikatsu!"
+  ]
  },
  {
   "id": "SD50-003",
@@ -70618,7 +70846,10 @@
    "[LV2] (When Attacks) You can summon an \"Idol\" & \"School Style\" family Spirit card from your Hand, without paying the cost."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Aikatsu!"
+  ]
  },
  {
   "id": "SD50-004",
@@ -70660,7 +70891,10 @@
    "[LV2][LV3] Appeal (When Attacks) By sending (Soul Core) from this Spirit to the Trash, put one core from the Void each to two \"Idol\" family Spirits you control."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Aikatsu!"
+  ]
  },
  {
   "id": "SD50-005",
@@ -70698,7 +70932,10 @@
    "[LV2] Aikatsu On Stage (When Attacks) You can put a \"Stage Style\" family \"Kitaouji Sakura\" from your Hand face-up onto your Removed Zone. When you've done so, return this Spirit to your Hand, and summon the card you put onto your Removed Zone, without paying the cost."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Aikatsu!"
+  ]
  },
  {
   "id": "SD50-006",
@@ -70740,7 +70977,10 @@
    "[LV2][LV3] (When Attacks) (Once per Turn: Same Name) You can send the (Soul Core) from your Trash to your \"Idol\" family Spirit."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Aikatsu!"
+  ]
  },
  {
   "id": "SD50-007",
@@ -70782,7 +71022,10 @@
    "[LV2][LV3] Aikatsu On Stage (When Attacks) You can put a \"Stage Style\" family \"Ichinose Kaede\" from your Hand face-up onto your Removed Zone. When you've done so, return this Spirit to your Hand, and summon the card you put onto your Removed Zone, without paying the cost."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Aikatsu!"
+  ]
  },
  {
   "id": "SD50-008",
@@ -70824,7 +71067,10 @@
    "[LV2][LV3] Appeal (When Attacks) By sending (Soul Core) from this Spirit to the Trash, return an \"Idol\" family Spirit card from your Trash to the Hand."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Aikatsu!"
+  ]
  },
  {
   "id": "SD50-009",
@@ -70862,7 +71108,10 @@
    "[LV2] Aikatsu On Stage (When Attacks) You can put a \"Stage Style\" family \"Shibuki Ran\" from your Hand face-up onto your Removed Zone. When you've done so, return this Spirit to your Hand, and summon the card you put onto your Removed Zone, without paying the cost."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Aikatsu!"
+  ]
  },
  {
   "id": "SD50-010",
@@ -70904,7 +71153,10 @@
    "[LV2][LV3] Appeal (When Attacks) By sending (Soul Core) from this Spirit to the Trash, send an opposing Life to the Reserve."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Aikatsu!"
+  ]
  },
  {
   "id": "SD50-011",
@@ -70946,7 +71198,10 @@
    "[LV2][LV3] Aikatsu On Stage (When Attacks) You can put a \"Stage Style\" family \"Hoshimiya Ichigo\" from your Hand face-up onto your Removed Zone. When you've done so, return this Spirit to your Hand, and summon the card you put onto your Removed Zone, without paying the cost."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Aikatsu!"
+  ]
  },
  {
   "id": "SD50-012",
@@ -70984,7 +71239,10 @@
    "[LV2] (When Attacks/Blocks) Send a core from any opposing Spirit to their Reserve."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Aikatsu!"
+  ]
  },
  {
   "id": "SD50-013",
@@ -71026,7 +71284,10 @@
    "[LV2][LV3] Appeal (When Attacks/Blocks) By sending (Soul Core) from this Spirit to the Trash, send two cores from an opposing Spirit to the Trash."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Aikatsu!"
+  ]
  },
  {
   "id": "SD50-014",
@@ -71068,7 +71329,10 @@
    "[LV3] Moon On The Stage (When Attacks) You can Advent a \"Kanzaki Mizuki\" from your Hand onto this Spirit. Or, you can put a \"Stage Style\" family \"Kanzaki Mizuki\" from your Hand face-up onto your Removed Zone. When you've done so, return this Spirit to your Hand, and summon the card you put onto your Removed Zone, without paying the cost."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Aikatsu!"
+  ]
  },
  {
   "id": "SD50-CP01",
@@ -71105,7 +71369,10 @@
    "{{gs|2}} [LV2] (Your Main Step) (Send two cores from this Nexus to the Void) During this turn, treat one \"Idol\" family Spirit you control as being one level higher."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "CP"
+  "rcode": "CP",
+  "collab": [
+   "Aikatsu!"
+  ]
  },
  {
   "id": "SD50-CP02",
@@ -71142,7 +71409,10 @@
    "{{gs|2}} [LV2] Flash - (Opposing Attack Step) (Send two cores from this Nexus to the Void) Refresh a \"Stage Style\" family Spirit you control."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "CP"
+  "rcode": "CP",
+  "collab": [
+   "Aikatsu!"
+  ]
  },
  {
   "id": "SD50-CP03",
@@ -71170,7 +71440,10 @@
    "Flash During this turn, give an \"Idol\" family Spirit you control +2000 BP."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "CP"
+  "rcode": "CP",
+  "collab": [
+   "Aikatsu!"
+  ]
  },
  {
   "id": "SD50-CP04",
@@ -71199,7 +71472,10 @@
    "Flash During this turn, give an opposing Spirit -7000 BP. When this effect brought its BP to 0, you can return it to the Hand."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "CP"
+  "rcode": "CP",
+  "collab": [
+   "Aikatsu!"
+  ]
  },
  {
   "id": "SD50-CP05",
@@ -71235,7 +71511,10 @@
      "do": "END_ATTACK_AFTER_BATTLE"
     }
    ]
-  }
+  },
+  "collab": [
+   "Aikatsu!"
+  ]
  },
  {
   "id": "SD50-X01",
@@ -71278,7 +71557,10 @@
    "[LV3] (Your Turn) Every \"Hoshimiya Ichigo\"/\"Kiriya Aoi\"/\"Shibuki Ran\" you control gains an extra Yellow symbol."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Aikatsu!"
+  ]
  },
  {
   "id": "SD50-X02",
@@ -71321,7 +71603,10 @@
    "During Advent [LV3] Appeal (When Attacks) By sending (Soul Core) from this Spirit to the Trash, during this turn, the opponent can't use cards from their Hand/Removed Zone."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Aikatsu!"
+  ]
  },
  {
   "id": "SD51-001",
@@ -71897,7 +72182,10 @@
    "[LV1][LV2] (When Summoned/Destroyed) Put a core from the Void to an \"MS\" family Spirit or a \"Mothership\" family Nexus you control."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD52-002",
@@ -71977,6 +72265,9 @@
      "costLe": 4
     }
    }
+  ],
+  "collab": [
+   "Gundam"
   ]
  },
  {
@@ -72019,7 +72310,10 @@
    "[LV3] (When Attacks) By paying two costs, this Spirit refreshes and can't be blocked."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD52-004",
@@ -72056,7 +72350,10 @@
    "[LV2] (Your Main Step) Add a White \"MS\" family Spirit card revealed from deck by this Spirit's effect to your Hand."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD52-005",
@@ -72106,7 +72403,10 @@
    "[LV2] Zero Rebirth",
    "When an opposing Spirit attacks/blocks, by paying one cost, flip this Spirit."
   ],
-  "note": "Reprint of CB13-027 (same name and stats), added v0.210.0 from the official product list."
+  "note": "Reprint of CB13-027 (same name and stats), added v0.210.0 from the official product list.",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD52-006",
@@ -72154,7 +72454,10 @@
    "By paying one cost during the Flash Timing of either Attack Step, flip this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD52-007",
@@ -72202,7 +72505,10 @@
    "During the Flash Timing of Either Attack Step, you can flip this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD52-008",
@@ -72240,7 +72546,10 @@
    "[LV2] {{PSa|Cost 4 or less}} This Spirit is unaffected by opposing Cost 4 or less effects."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD52-009",
@@ -72287,7 +72596,10 @@
    "[LV2] Cost 4 or less",
    "This Spirit is unaffected by opposing Cost 4 or less effects."
   ],
-  "note": "Reprint of CB13-029 (same name and stats), added v0.210.0 from the official product list."
+  "note": "Reprint of CB13-029 (same name and stats), added v0.210.0 from the official product list.",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD52-010",
@@ -72329,7 +72641,10 @@
    "[LV2][LV3] Flash - (Either Attack Step) By exhausting this Spirit, return up to two opposing Spirits with one core on them to the Hand."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD52-011",
@@ -72367,7 +72682,10 @@
   "brave": {
    "bp": 5000,
    "costGe": 3
-  }
+  },
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD52-012",
@@ -72405,7 +72723,10 @@
   "brave": {
    "bp": 5000,
    "costGe": 3
-  }
+  },
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD52-013",
@@ -72437,7 +72758,10 @@
    "[LV2] (Start of Your Attack Step) Besides (Soul Core), send up to three cores from your Trash to a Red \"MS\" family Spirit you control."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD52-014",
@@ -72473,7 +72797,10 @@
    "[LV2] (Either Attack Step) When your \"MS\" family Spirit attacks/blocks, put a core from the Void to any Spirit you control."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD52-015",
@@ -72498,7 +72825,10 @@
    "Flash Refresh a \"MS\" family Spirit you control."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD52-016",
@@ -72522,7 +72852,10 @@
    "Flash Return an opposing Spirit to the Hand. Then, if there is any \"MS\" family Spirit card in your Trash, during this turn, the attacks of opposing Cost 4 or more Spirits/Ultimates can't reduce your Life."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD52-X01",
@@ -72569,7 +72902,10 @@
    "By paying one cost during the Flash Timing of either Attack Step, flip this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD52-X02",
@@ -72617,7 +72953,10 @@
    "By paying one cost during the Flash Timing of either Attack Step, flip this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data.",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD53-001",
@@ -72655,7 +72994,10 @@
    "[LV1][LV2] Trans-Am (When Attacks) By returning this Spirit to your Hand, summon an exactly-named \"Gundam Kyrios (Trans-Am)\" from your Trash, without paying the cost."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD53-002",
@@ -72693,7 +73035,10 @@
    "[LV1][LV2] Trans-Am (When Attacks/Blocks) By returning this Spirit to your Hand, summon an exactly-named \"Gundam Virtue ［Trans-Am］\" from your Trash, without paying the cost."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD53-003",
@@ -72731,7 +73076,10 @@
    "[LV1][LV2] Trans-Am (When Attacks) By returning this Spirit to your Hand, summon an exactly-named \"Gundam Dynames ［Trans-Am］\" from your Trash, without paying the cost."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD53-004",
@@ -72764,7 +73112,10 @@
    "[LV1] (When Summoned) Refresh three \"CB\" family Spirits you control."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD53-005",
@@ -72806,7 +73157,10 @@
    "[LV1][LV2][LV3] (Your End Step) Send this Spirit to your Trash."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD53-006",
@@ -72848,7 +73202,10 @@
    "[LV1][LV2][LV3] (Your End Step) Send this Spirit to your Trash."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD53-007",
@@ -72890,7 +73247,10 @@
    "[LV1][LV2][LV3] (Your End Step) Send this Spirit to your Trash."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "R"
+  "rcode": "R",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD53-008",
@@ -72928,7 +73288,10 @@
   "brave": {
    "bp": 2000,
    "costGe": 3
-  }
+  },
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD53-009",
@@ -72966,7 +73329,10 @@
   "brave": {
    "bp": 3000,
    "costGe": 3
-  }
+  },
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD53-010",
@@ -73004,7 +73370,10 @@
   "brave": {
    "bp": 2000,
    "costGe": 3
-  }
+  },
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD53-011",
@@ -73042,7 +73411,10 @@
   "brave": {
    "bp": 3000,
    "costGe": 3
-  }
+  },
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD53-012",
@@ -73080,7 +73452,10 @@
   "brave": {
    "bp": 5000,
    "costGe": 3
-  }
+  },
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD53-013",
@@ -73112,7 +73487,10 @@
    "[LV2] (Start of Your Attack Step) Besides (Soul Core), send up to three cores from your Trash to a Red \"MS\" family Spirit you control."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD53-014",
@@ -73147,7 +73525,10 @@
    "[LV2] (Your Main Step) Once per turn, you can summon a \"Gundam Meister\" family Brave card from your Trash by paying one cost."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD53-015",
@@ -73172,7 +73553,10 @@
    "Flash During this turn, give a Spirit +3000 BP."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD53-016",
@@ -73197,7 +73581,10 @@
    "Flash Ignoring the cost of Braves, destroy any number of opposing Spirits/Ultimates up to a total cost of 7."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD53-X01",
@@ -73239,7 +73626,10 @@
    "[LV2][LV3] {{Assault|2}} (When Attacks) This Spirit can, up to twice per turn, be refreshed by exhausting one of your Nexuses."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD53-X02",
@@ -73282,7 +73672,10 @@
    "[LV2][LV3] (When Attacks) The opponent can't activate Burst effects of Spirit cards. Also, once per turn, this Spirit can refresh."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD54-001",
@@ -73323,7 +73716,10 @@
    "[LV1][LV2][LV3] When this Spirit would leave the Field due to opposing effects, destroy an opposing 3000 BP or less Spirit, and draw a card."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD54-002",
@@ -73360,7 +73756,10 @@
    "[LV2] (Your Main Step) Add an \"Unicorn Gundam\"-named card revealed by this Spirit's effect to the Hand."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD54-003",
@@ -73401,7 +73800,10 @@
    "[LV2][LV3] (Your Attack Step) When your \"Jegan\" Spirit attacks, you can draw a card."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD54-004",
@@ -73438,7 +73840,10 @@
    "[LV1][LV2] (When Attacks) Summon any number of \"Jegan\" Spirit cards from your Hand, without paying the cost."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD54-005",
@@ -73475,7 +73880,10 @@
    "[LV2] (When Attacks) Destroy an opposing 5000 BP or less Spirit."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD54-006",
@@ -73521,7 +73929,10 @@
    "When this Spirit attacks, you can flip this Spirit."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD54-007",
@@ -73561,7 +73972,10 @@
    "[LV1][LV2][LV3] Flash- NT-D When any player controls a Spirit with at least two symbols, this Spirit can change places with a \"Destroy Mode\" Spirit card from your Hand in refreshed state. When you do, destroy an opposing Spirit."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD54-008",
@@ -73608,7 +74022,10 @@
    "When any player controls a Spirit with at least two symbols, this Spirit can change places with a \"Destroy Mode\" Spirit card from your Hand in refreshed state. When you've done so, send three cores from any opposing Spirits to the Trash."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD54-009",
@@ -73650,7 +74067,10 @@
    "[LV1][LV2][LV3] Flash - (Your Attack Step) You can send three cores from this Spirit to the Trash. When you've done so, either destroy an opposing 12000 BP or less Spirit, or an opposing Nexus."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD54-010",
@@ -73688,7 +74108,10 @@
   "brave": {
    "bp": 5000,
    "costGe": 3
-  }
+  },
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD54-011",
@@ -73726,7 +74149,10 @@
   "brave": {
    "bp": 3000,
    "costGe": 3
-  }
+  },
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD54-012",
@@ -73758,7 +74184,10 @@
    "[LV2] (Start of Your Attack Step) Besides (Soul Core), send up to three cores from your Trash to a Red \"MS\" family Spirit you control."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD54-013",
@@ -73794,7 +74223,10 @@
    "[LV2] Flash - (Opposing Attack Step) By destroying this Nexus, during this battle, your Life can't be reduced by the opponent. This effect can only be used once per turn."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD54-014",
@@ -73830,7 +74262,10 @@
    "[LV2] (Your Main Step) By exhausting this Nexus, return an \"MS\" family Spirit card from the Trash to your Hand."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD54-015",
@@ -73855,7 +74290,10 @@
    "Main Draw two cards. Then put this card on your Field."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD54-016",
@@ -73880,7 +74318,10 @@
    "Flash Ignoring the \"BP+\" of Braves, destroy an opposing 15000 BP or less Spirit and two 3000 BP or less Spirits. Or, destroy an opposing Nexus and, ignoring the \"BP+\" of Braves, destroy two opposing 3000 BP or less Spirits."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD54-X01",
@@ -73921,7 +74362,10 @@
    "[LV2][LV3] (When Attacks) You can destroy an opposing Spirit with the highest BP. When this effect destroys, this Spirit refreshes. At the end of battle, send an opposing Life to the Reserve."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD54-X02",
@@ -73964,7 +74408,10 @@
    "[LV3] (When Attacks) Destroy an opposing Spirit with five cores or less on it."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Gundam"
+  ]
  },
  {
   "id": "SD55-001",
@@ -78881,7 +79328,10 @@
    "[LV3] (Either Attack Step) At the end of your \"Evangelion\"-named Spirit's battle, draw a card."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Evangelion"
+  ]
  },
  {
   "id": "SD62-002",
@@ -78924,7 +79374,10 @@
    "[LV1][LV2][LV3] (When Attacks) Draw a card."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Evangelion"
+  ]
  },
  {
   "id": "SD62-003",
@@ -78967,7 +79420,10 @@
    "[LV2][LV3] (When Attacks) Once per turn, either send two cores, besides (Soul Core), from your Trash to this Spirit, or refresh this Spirit."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Evangelion"
+  ]
  },
  {
   "id": "SD62-004",
@@ -79001,7 +79457,10 @@
    "[LV1] When you are summoning/deploying a \"NERV\" family card, this Spirit gains an extra Red symbol."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Evangelion"
+  ]
  },
  {
   "id": "SD62-005",
@@ -79044,7 +79503,10 @@
    "[LV2][LV3] (When Attacks) Return a Nexus card from the Trash to your Hand. Then, destroy an opposing Spirit with two cores or less on it."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Evangelion"
+  ]
  },
  {
   "id": "SD62-006",
@@ -79084,7 +79546,10 @@
    "[LV1][LV2] A.T. Field (When Attacks/Blocks) This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Evangelion"
+  ]
  },
  {
   "id": "SD62-007",
@@ -79115,7 +79580,10 @@
    "[LV1] When you are summoning/deploying a \"NERV\" family card, this Spirit's symbol is also treated as Red/Green."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Evangelion"
+  ]
  },
  {
   "id": "SD62-008",
@@ -79157,7 +79625,10 @@
    "[LV1][LV2][LV3] (Either Attack Step) When your other “Evangelion”-named Spirits become the target of an opposing Spirit effect, by destroying this Spirit, those Spirits you control are unaffected by that effect."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Evangelion"
+  ]
  },
  {
   "id": "SD62-009",
@@ -79200,7 +79671,10 @@
    "[LV1][LV2][LV3] A.T. Field (When Attacks/Blocks) This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "M"
+  "rcode": "M",
+  "collab": [
+   "Evangelion"
+  ]
  },
  {
   "id": "SD62-010",
@@ -79238,7 +79712,10 @@
   "brave": {
    "bp": 4000,
    "costGe": 3
-  }
+  },
+  "collab": [
+   "Evangelion"
+  ]
  },
  {
   "id": "SD62-011",
@@ -79277,7 +79754,10 @@
   "brave": {
    "bp": 5000,
    "costGe": 3
-  }
+  },
+  "collab": [
+   "Evangelion"
+  ]
  },
  {
   "id": "SD62-012",
@@ -79316,7 +79796,10 @@
   "brave": {
    "bp": 4000,
    "costGe": 3
-  }
+  },
+  "collab": [
+   "Evangelion"
+  ]
  },
  {
   "id": "SD62-013",
@@ -79354,7 +79837,10 @@
   "brave": {
    "bp": 3000,
    "costGe": 3
-  }
+  },
+  "collab": [
+   "Evangelion"
+  ]
  },
  {
   "id": "SD62-014",
@@ -79382,7 +79868,10 @@
    "[LV1] (When Deployed) You can summon/deploy a “Pilot” & “NERV” family card from your Hand/Trash, without paying the cost."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Evangelion"
+  ]
  },
  {
   "id": "SD62-015",
@@ -79459,7 +79948,10 @@
      ]
     }
    }
-  }
+  },
+  "collab": [
+   "Evangelion"
+  ]
  },
  {
   "id": "SD62-016",
@@ -79484,7 +79976,10 @@
    "Flash During this battle, an \"Evangelion\"-named Spirit you control can't be destroyed by comparing BP. Then, if it is the opposing Attack Step, when this battle ends, end the Attack Step."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "collab": [
+   "Evangelion"
+  ]
  },
  {
   "id": "SD62-CP01",
@@ -79523,7 +80018,10 @@
    "Grand Field [LV2] (Your Attack Step) When your “Evangelion\"-named Spirit destroys/depletes opposing Spirits, by sending five cores from this Nexus to the Void, send an opposing Live to the Reserve."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "CP"
+  "rcode": "CP",
+  "collab": [
+   "Evangelion"
+  ]
  },
  {
   "id": "SD62-X01",
@@ -79566,7 +80064,10 @@
    "[LV2][LV3] (When Attacks) Destroy an opposing Spirit with five cores or less on it. At the end of battle, once per turn, if braved to an \"Ikari Shinji\"-named Brave, send an opposing Life to the Reserve."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "collab": [
+   "Evangelion"
+  ]
  },
  {
   "id": "SD63-001",

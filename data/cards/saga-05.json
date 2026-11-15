@@ -31340,7 +31340,8 @@
    }
   ],
   "families": [
-   "Diva, Stage Style"
+   "Diva",
+   "Stage Style"
   ],
   "text": "[Team: Shiny Hearts]\n\n[LV1][LV2][LV3] (When Summoned) If this Spirit is summoned through On Stage, draw a card from your deck, and exhaust an opposing Spirit.\n\n[LV2][LV3] (When Destroyed by the Opponent) If you control three or more [Shiny Hearts] Spirits, destroy an opposing 5000 BP or less Spirit.",
   "image": "BSC16-002.png",
@@ -33865,7 +33866,8 @@
    }
   ],
   "families": [
-   "Diva, Stage Style"
+   "Diva",
+   "Stage Style"
   ],
   "text": "[Team: Shiny Hearts]\n\n[LV1][LV2] My Unit: 1 (When Attacks) By arranging one refreshed \"Diva\" Spirit you control on the right side of this Spirit, destroy an opposing 3000 BP or less Spirit.\n\n[LV2] (When Attacks) When \"Rabbey Darling\" is aligned by My Unit, this Spirit can't be blocked by opposing Ultimates.",
   "image": "BSC18-001.png",

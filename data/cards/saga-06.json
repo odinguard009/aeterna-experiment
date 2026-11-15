@@ -1180,7 +1180,8 @@
    }
   ],
   "families": [
-   "Ninja Gale, Blade Insect"
+   "Ninja Gale",
+   "Blade Insect"
   ],
   "text": "Flash - High Speed - This Spirit card in Hand can be summoned. Both the cost and the cores to be put onto this Spirit must be from the Reserve.\n\n[LV1][LV2] While there is (Soul Core) on this Spirit, this Spirit gets +3000 BP.",
   "image": "The ArmoredMothShinobi Hopper.jpg",
@@ -3419,7 +3420,8 @@
    }
   ],
   "families": [
-   "Ninja Gale, Plant Spirit"
+   "Ninja Gale",
+   "Plant Spirit"
   ],
   "text": "[LV1] (When Summoned) Put a core from the Void to your Reserve.\n\n[When Braved] (When Attacks) While there is (Soul Core) on this Spirit, the opponent cannot activate their set Burst.",
   "image": "Hagurugama.jpg",

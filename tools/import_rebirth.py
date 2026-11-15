@@ -270,7 +270,7 @@ def main():
         if typ == 'Spirit' and levels[0]['cores'] < 1:
             levels[0]['cores'] = 1                  # Fandom prints SD57-006 Lv1 as 0 cores; parseCard needs >= 1
         text = clean_text(f.get('effect', ''))
-        families = [f.get(k, '').strip() for k in ('family', 'family2', 'family3') if f.get(k, '').strip()]
+        families = [y.strip().removesuffix(' (Family)') for k in ('family', 'family2', 'family3') for y in f.get(k, '').split(', ') if y.strip()]  # one name per family, no wiki ' (Family)' suffix (PF9 item 8)
         keyword = f.get('keyword', '').strip()
         rec = {
             'id': cid,

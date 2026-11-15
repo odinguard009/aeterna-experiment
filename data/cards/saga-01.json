@@ -29082,7 +29082,8 @@
    }
   ],
   "families": [
-   "Fighting Beast, Fusion Beast"
+   "Fighting Beast",
+   "Fusion Beast"
   ],
   "text": "[LV1][LV2] (Permanent) While you control a \"Beast Head\" spirit, this spirit is treated as being at LV2.",
   "image": "The BattleBeast Zouuchi.jpg",
@@ -29564,7 +29565,8 @@
    }
   ],
   "families": [
-   "Fighting Spirit, Soldier"
+   "Fighting Spirit",
+   "Soldier"
   ],
   "text": "Jap Version = [LV1][LV2] (When Summoned) Destroy every Cost 3 or less Spirit.",
   "image": "The HugeGiant Eurytos.jpg",
