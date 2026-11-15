@@ -82,3 +82,23 @@ test('FS-03 phone: no empty slot between cards; arrival order kept', async () =>
   assert.deepEqual(order, [a, n, c], 'the others keep their order');
   await ctx.close();
 });
+
+for (const [name, vp] of [['PC', { viewport: { width: 1366, height: 768 } }], ['phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]]) {
+  test(`FS-09 ${name}: Field order "By cost" shows field cards cheapest first; "As played" keeps arrival order; the engine array is untouched (PF9 item 3)`, async () => {
+    const { ctx, page } = await board(vp);
+    const ids = await page.evaluate(() => { const s = Object.keys(BS.CARDS).filter(k => BS.CARDS[k].type === 'Spirit' && BS.CARDS[k].levels && BS.CARDS[k].levels.length && !BS.CARDS[k].token); const by = c => s.find(k => BS.CARDS[k].cost === c); return [by(6), by(1), by(3)]; });
+    const u = []; for (const id of ids) u.push(await add(page, id, 'spirits'));
+    const order = () => page.evaluate(() => { BS.render(); return [...document.querySelectorAll('#view-playmat .side-you .field-row .mag-btn[data-u]')].map(b => b.dataset.u); });
+    const asPlayed = await order();
+    await page.evaluate(() => { BS.SETTINGS.fieldSort = 'cost'; return 1; });
+    const sorted = await order();
+    const engine = await page.evaluate(() => BS.G.p.player.spirits.map(f => String(f.uid)));
+    await page.evaluate(() => { delete BS.SETTINGS.fieldSort; return 1; });
+    const back = await order();
+    assert.deepEqual(asPlayed.slice().sort(), u.slice().sort());     // PC as played: the newcomer takes the free slot nearest the centre (PF8 g)
+    assert.deepEqual(sorted, [u[1], u[2], u[0]]);
+    assert.deepEqual(engine, u);
+    assert.deepEqual(back, asPlayed, 'turning the sort off rebuilds the as-played slots');
+    await ctx.close();
+  });
+}

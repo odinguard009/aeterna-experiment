@@ -56,8 +56,8 @@ function symBadgeHTML(id, live) {      // live: the count a Field card has right
 }
 /* v0.216.0 (owner): optional display-only hand order (Settings > Hand order); cards are addressed by uid, so the game order is untouched */
 const HAND_TYPE_RANK = { Spirit: 0, Brave: 1, Ultimate: 2, Nexus: 3, Magic: 4 };
-function sortedHand(hand) {
-  const m = SETTINGS.handSort; if (!m || m === 'off') return hand;
+function sortedHand(hand, m = SETTINGS.handSort) {
+  if (!m || m === 'off') return hand;
   const cost = h => CARDS[h.id].cost, ty = h => { const t = CARDS[h.id].type; return t in HAND_TYPE_RANK ? HAND_TYPE_RANK[t] : 9; };
   const cmp = m === 'cost' ? (a, b) => cost(a) - cost(b) : m === 'type' ? (a, b) => ty(a) - ty(b) : (a, b) => cost(a) - cost(b) || ty(a) - ty(b);
   return hand.slice().sort(cmp);                       // stable, so equal cards keep their drawn order
@@ -122,6 +122,8 @@ const PILL_FULL = {LIFE:'Life',RES:'Reserve',HD:'Hand',DECK:'Deck',TR:'Trash',CN
 let SLOT_G = null, SLOT_MAP = {};
 function fieldSlots(key, list, min) {
   if (SLOT_G !== G) { SLOT_G = G; SLOT_MAP = {}; }
+  /* PF9 item 3 (owner 2026-11-15): optional display-only field order (Settings > Game > Field order), the hand sort's choices; a Brave is drawn inside its host's slot, so it stays with it. Revert: delete this line and the set-fieldsort row */
+  if (SETTINGS.fieldSort && SETTINGS.fieldSort !== 'off') { delete SLOT_MAP[key]; const a = sortedHand(list, SETTINGS.fieldSort); return a.concat(Array(Math.max(0, min - a.length)).fill(null)); }
   const s = SLOT_MAP[key] || (SLOT_MAP[key] = []), live = new Set(list.map(f => f.uid));
   for (const f of list) if (!s.includes(f.uid)) { const j = (f.under || []).map(u => s.indexOf(u.uid)).find(i => i >= 0); if (j != null) s[j] = f.uid; }   // Advent first, before the card under it is freed
   for (let i = 0; i < s.length; i++) if (s[i] != null && !live.has(s[i])) s[i] = null;
@@ -444,7 +446,7 @@ function switchView(id) {
   if (id === 'view-card') renderCardPage();
   if (id === 'view-recipe') renderRecipe();
 }
-function renderSettings() { $('set-hist').innerHTML = histHTML(); $('set-cpu').innerHTML = CPU_PROFILE_NAMES.map(n => `<option value="${n}">${cap(n)}</option>`).join(''); $('set-cpu').value = cpuProfileName(null); $('set-speed').value = SETTINGS.speed; $('set-sound').value = SETTINGS.sound ? 'on' : 'off'; $('set-anim').value = SETTINGS.anim || 'auto'; $('set-timer').value = String(SETTINGS.turnTimer || 0); $('set-altart').value = SETTINGS.altArt ? 'on' : 'off'; $('set-paypick').value = SETTINGS.payMode || PAY_DEFAULT; $('set-effpop').value = SETTINGS.effPop === 'off' ? 'off' : 'on'; $('set-handsort').value = SETTINGS.handSort || 'off'; $('set-lp').value = SETTINGS.longpress === 'off' ? 'off' : 'on'; $('set-cb').value = SETTINGS.cbShapes ? 'on' : 'off'; $('set-hc').value = SETTINGS.hiContrast ? 'on' : 'off'; $('set-ts').value = SETTINGS.textSize || 'normal';
+function renderSettings() { $('set-hist').innerHTML = histHTML(); $('set-cpu').innerHTML = CPU_PROFILE_NAMES.map(n => `<option value="${n}">${cap(n)}</option>`).join(''); $('set-cpu').value = cpuProfileName(null); $('set-speed').value = SETTINGS.speed; $('set-sound').value = SETTINGS.sound ? 'on' : 'off'; $('set-anim').value = SETTINGS.anim || 'auto'; $('set-timer').value = String(SETTINGS.turnTimer || 0); $('set-altart').value = SETTINGS.altArt ? 'on' : 'off'; $('set-paypick').value = SETTINGS.payMode || PAY_DEFAULT; $('set-effpop').value = SETTINGS.effPop === 'off' ? 'off' : 'on'; $('set-handsort').value = SETTINGS.handSort || 'off'; $('set-fieldsort').value = SETTINGS.fieldSort || 'off'; $('set-lp').value = SETTINGS.longpress === 'off' ? 'off' : 'on'; $('set-cb').value = SETTINGS.cbShapes ? 'on' : 'off'; $('set-hc').value = SETTINGS.hiContrast ? 'on' : 'off'; $('set-ts').value = SETTINGS.textSize || 'normal';
   renderSetPage(); $('set-back').hidden = !G || !!G.over; }   // v0.122.0 U14b: Options from a running match shows BACK TO MATCH; v0.68.0 U4: colour grid, Dark/Light, playmat and CPU colour rows (13d-pages.js)
 function renderLobby() {
   renderHome();

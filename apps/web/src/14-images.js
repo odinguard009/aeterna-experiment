@@ -284,6 +284,7 @@ document.addEventListener('change', async e => {
   else if (t.id === 'set-color') { setTheme('color', t.value); navTools(); if (G) render(); }
   else if (t.id === 'set-mode') { setTheme('mode', t.value); navTools(); if (G) render(); }
   else if (t.id === 'set-handsort') { if (t.value === 'off') delete SETTINGS.handSort; else SETTINGS.handSort = t.value; saveSettings(); }
+  else if (t.id === 'set-fieldsort') { if (t.value === 'off') delete SETTINGS.fieldSort; else SETTINGS.fieldSort = t.value; saveSettings(); if (typeof G !== 'undefined' && G && typeof render === 'function') render(); }
   else if (t.id === 'set-paypick') { SETTINGS.payMode = t.value === 'auto' ? 'auto' : 'manual'; saveSettings(); if (typeof G !== 'undefined' && G && !G.over && !G.sim && G.payMode) { G.payMode = SETTINGS.payMode; if (G.rec) G.rec.lossy = true; } }   // mid-match change: live, the replay of this match is marked lossy
   else if (t.id === 'set-effpop') { if (t.value === 'off') SETTINGS.effPop = 'off'; else delete SETTINGS.effPop; saveSettings(); }
   else if (t.id === 'set-altart') { if (t.value === 'on') SETTINGS.altArt = true; else delete SETTINGS.altArt; saveSettings(); LIBV.key = ''; refreshViews(); }
