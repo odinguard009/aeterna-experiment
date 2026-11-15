@@ -42,8 +42,10 @@ function cpuPlayScore(p, h, W = cpuW(p)) {
    (or passes) at its play, attack and block decisions, drawing from the seeded game rng, so a fuzzed match replays from its seed +
    the same FUZZ setting (tools/fuzz.mjs, tests/fuzz-cases). Off in normal play. */
 let FUZZ = {};
-/* owner 2026-11-15 (PF8 p): Easy no longer slips at random (it skipped lethal attacks and read as losing on purpose); Easy = the legacy CPU without the smart layer */
-function fuzzPick(p, opts) { if (!p || !opts.length || !FUZZ[p.key]) return undefined; const i = Math.floor(rng() * (opts.length + 1)); return i < opts.length ? opts[i] : null; }
+/* owner 2026-11-15 (PF8 p): Easy no longer slips at random (it skipped lethal attacks and read as losing on purpose); Easy = the legacy CPU without the smart layer.
+   G.slips is set only when a record made before this change replays (no easySlips field + Easy), so old Easy records replay as they were played. */
+const cpuSlips = p => !!(G && G.slips && G.lvl === 'easy' && p.cpu && p.key === 'opponent' && rng() < 0.3);
+function fuzzPick(p, opts) { if (!p || !opts.length || (!FUZZ[p.key] && !cpuSlips(p))) return undefined; const i = Math.floor(rng() * (opts.length + 1)); return i < opts.length ? opts[i] : null; }
 function cpuPlayChoice(p, opts) {
   const fz = fuzzPick(p, opts); if (fz !== undefined) return fz;
   let best = null;
