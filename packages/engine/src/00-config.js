@@ -101,6 +101,12 @@ const KEYWORD_GLOSSARY = {
   'WINDSTORM': 'Windstorm N (When Attacks): when this Spirit is blocked, the opponent exhausts N Spirits they control.',
   'MEALTIPLY': 'Mealtiply: Cost N or less (When Summoned): you can reveal the top two cards of your Deck and summon one Cost N or less "Drifting Spirit" family Spirit among them without paying the cost; the rest are discarded.',
   'POISON_BLADE': 'Poison Blade N (at the printed timing): put N cards from the opposing decktop face down under opposing Spirits/Ultimates; when such a card leaves the Field, the cards under it are discarded.',
+  'ARMED_INTERVENTION': 'Armed Intervention (Flash, during the opposing Attack Step): you can summon this card from your Hand for the cost and reduction printed in the keyword instead of its own; effects that change the card\'s own cost do not change this one.',
+  'ARMOR_DIGIVOLUTION': 'Armor Digivolution (at the printed timing): return one card named in the condition from your Field to your Hand and pay the printed cost to summon this card from your Hand.',
+  'LOAD': 'Load N (at the printed timing): you can put N cards from your decktop face down under your Steel Contract card, even while it is in Soul State or not yet advented.',
+  'DIVA_RUSH': 'Diva Rush N: the effect applies while you control N or more Spirits whose team names are all different.',
+  'FUNNEL': 'Funnel N (Flash, either Attack Step, once per turn): destroy any number of opposing Spirits whose BP adds up to N or less; paying one more cost adds the extra effect printed after it.',
+  'CAMOUFLAGE': 'Camouflage N: when the opponent would target this Spirit with a Spirit effect, they must pay N cost or they cannot target it.',
 };
 /* v0.205.1: printed rule words and timing tags that card text shows without explaining them. Own wording (reminders, not rule text);
    effect text marks each word as tappable (11-human.js fxMark) and the Learn glossary lists them. Aliases resolve in glossText (11-human.js). */
