@@ -78,3 +78,11 @@ test('I6 a human picks the side of the first host (cpuRev 5); the second host is
     BS.bindHost({ name: 'node-board', view() {}, log() {}, async decide(seat, d) { return BS.cpuAnswer(seat, JSON.parse(JSON.stringify(d))); } }); P.cpu = true; return out;`);
   assert.deepEqual(r, [[5, ['Left/Right (1 side effect)'], 'RL'], [4, [], 'LR']]);
 });
+test('I7 a real card (BS36-057): the Right host attacking draws, the Left host attacking puts a Void core on a Spirit; not the other way round', async () => {
+  const r = await ev(`G.cpuRev = 5; const a = sp('K-IS1'), c = sp('K-IS2'), b = sp('BS36-057', P, 0); BS.combineBrave(P, b, a, 'R'); BS.combineBrave(P, b, c);
+    P.deck = [BS.mkInst('K-IS1'), BS.mkInst('K-IS1')]; const out = [];
+    for (const x of [a, c]) { const h0 = P.hand.length, c0 = P.spirits.reduce((n, s) => n + s.cores, 0);
+      await BS.fireFxMulti([{ owner: P, trigger: 'ATTACKS', src: x, ctx: { attacker: x } }]); out.push([x.braveSide, P.hand.length - h0, P.spirits.reduce((n, s) => n + s.cores, 0) - c0]); }
+    return out;`);
+  assert.deepEqual(r, [['R', 1, 0], ['L', 0, 1]]);
+});

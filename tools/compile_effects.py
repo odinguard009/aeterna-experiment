@@ -336,6 +336,12 @@ def spirit_paragraph(p, card):
     return effects, flags
 
 BRAVED_PARA = re.compile(r'^(?:\[When Braved\]|When Braved|During (?:Spirit )?Brave)\s+(?!on\b)')
+# Imagine Brave (docs/mechanics/imagine-brave.md): the rules line the engine already plays (isImagine), and the side heads
+# "When Braved on (the) Left/Right", "During Left/Right Brave" -> braved + braveSide 'L'/'R' (both sides: no braveSide)
+IMAGINE_INTRO = re.compile(r"^this brave (?:doesn't|does not|can't) exhaust(?:, and|,? and,) (?:while|when) in spirit (?:condition|form), (?:can't|cannot) attack (?:or|nor) block\.$"
+                           r"|^this brave doesn't exhaust, and can't attack/block while in spirit condition\.$", re.I)
+SIDE_PARA = re.compile(r'^\[?(?:When Braved on (?:the )?(Left|Right)(/(?:Left|Right))?|During (Left|Right)(/(?:Left|Right))? Brave)\]?\s+')
+is_imagine = lambda c: c.get('type') == 'Brave' and 'Imagine' in (c.get('families') or [])
 
 
 # ---------- v0.70 step window heads ----------
@@ -429,6 +435,16 @@ def step_window(p, card, lv, rush):
 
 
 def spirit_paragraph_main(p, card, rush):
+    ms = SIDE_PARA.match(p)
+    if ms:      # Imagine Brave side head: one side -> braveSide; "Left/Right" -> both sides (a plain braved effect)
+        if not is_imagine(card): raise Review('side Brave head off an Imagine Brave')
+        side = None if (ms.group(2) or ms.group(4)) else (ms.group(1) or ms.group(3))[0]
+        e, f = spirit_paragraph_main('[When Braved] ' + p[ms.end():], card, rush)
+        for x in e:
+            if x['trigger'] == 'STATIC': raise Review('side Brave head on a static effect')
+            if side: x['braveSide'] = side
+            elif x.get('once'): raise Review('once on a two-sided Imagine effect (the limit is kept per host)')
+        return e, f
     mb = BRAVED_PARA.match(p)
     if mb:      # v0.60: [When Braved] / During (Spirit) Brave = while a Brave is combined with this Spirit (JP 合体時); effects get braved:true
         body = re.sub(r'\(When (?:This Spirit )?Brave Attacks?\)', '(When Attacks)', p[mb.end():].strip())
@@ -1164,6 +1180,16 @@ def compile_card(c):
         txt2 = TRUE_RELEASE.sub('[LV2] ', txt)       # the export also has "[LV2]' (True Release)" (26RBS01-032)
         if '(True Release)' in txt2: raise Review('True Release outside an [LV2] head')
         n['trueRelease'] = True; txt = txt2
+    if txt and is_imagine(c):      # the Imagine rules line is engine rules (cpuRev 4); side conditions are not built yet
+        lines = txt.strip().split('\n')
+        if not IMAGINE_INTRO.match(lines[0].strip()): raise Review('Imagine rules line wording: ' + lines[0][:60])
+        lines = lines[1:]
+        while lines and re.match(r'(?:Left|Right)(?:/(?:Left|Right))? Brave Condition:', lines[0]):      # a side condition equal to the Brave condition is that condition
+            m = re.fullmatch(r'(?:Left|Right)(?:/(?:Left|Right))? Brave Condition: Cost (\d+) or more', lines[0].strip())
+            if not m or int(m.group(1)) != (c.get('brave') or {}).get('costGe'): raise Review('Imagine side condition differs from the Brave condition: ' + lines[0][:50])
+            lines = lines[1:]
+        txt = '\n'.join(lines).strip()
+        if re.search(r'Brave Condition|braved (?:to|on) (?:both )?(?:the )?(?:left|right) and', txt, re.I): raise Review('Imagine side condition (not built)')
     txt = invoke_mark(txt)
     b, rest = burst_block(txt)
     if b:

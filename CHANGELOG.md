@@ -12,6 +12,7 @@ Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.m
 - Imagine Brave, slice 1 (rules revision cpuRev 4): one Imagine Brave can combine with two Spirits (left and right), stays combined while one side remains, cannot attack or block on its own and never becomes exhausted. Not done yet: choosing the side (the first side is always Left), Left/Right conditions and side-only effects, the online button. The 97 Imagine Braves stay partial. Rule note `docs/mechanics/imagine-brave.md`; tests I1-I4.
 - 35 more keyword chips have a rule note; every chip in card text now has one. Our own wording, not checked against the official manual one by one.
 - Checked: quick loop green on every commit, screenshots of phone and PC for the log and the pop-ups. Not checked on a real phone; the arrow may still shift slightly during the attack dash animation.
+- Correction (added after the release): the released game file was built from commit 12f7abc, which already includes the Imagine Brave slice 2 engine (rules revision cpuRev 5: a human picks Left or Right for the first host, the CPU picks the side with more side effects; side-only effects `braveSide`, schema v644; tests I5, I5n, I6). No card used side effects yet in that file. The GitHub Release text above was written before that commit and does not mention it.
 
 ## v0.237.3
 - **Owner UI revision (before PF8 S5 continues).** No card change: complete 3,213, playable 15,548 / 15,550.
