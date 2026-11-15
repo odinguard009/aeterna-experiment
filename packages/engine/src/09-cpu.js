@@ -144,11 +144,12 @@ async function cpuMain(p) {
 async function cpuBrave(p) {
   for (let g = 0; g < 6 && !G.over; g++) {
     const v = await portCpu(p.key, 'brave', []);                        // v0.105.0 (M6 step 4): the host's cpuAnswer re-derives {mode, uid, targetUid}
-    if (!v || (v.mode !== 'combine' && v.mode !== 'summon')) break;
-    const src = (v.mode === 'combine' ? p.spirits : p.hand).find(x => x.uid === v.uid);
+    if (!v || (v.mode !== 'combine' && v.mode !== 'summon' && v.mode !== 'combine2')) break;
+    const ih = v.mode === 'combine2' ? fieldList(p).find(x => x.uid === v.uid && imagineFree(p, x)) : null;
+    const src = ih ? ih.brave : (v.mode === 'combine' ? p.spirits : v.mode === 'summon' ? p.hand : []).find(x => x.uid === v.uid);
     const tg = src && v.targetUid != null ? braveTargets(p, src).find(x => x.uid === v.targetUid) : null;
     if (!src || !tg) break;
-    if (v.mode === 'combine') { combineBrave(p, src, tg); io.view({ type: 'board' }); await wait(400); }
+    if (v.mode !== 'summon') { combineBrave(p, src, tg); io.view({ type: 'board' }); await wait(400); }
     else { braveSummon(p, src, tg, null); io.view({ type: 'board' }); await braveSummonedFx(p, src); await wait(450); }
   }
 }

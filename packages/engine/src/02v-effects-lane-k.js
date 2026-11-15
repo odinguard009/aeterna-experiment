@@ -528,7 +528,7 @@ Object.assign(FX_ACTIONS, {
     run: async (c) => { const L = FX_ACTIONS.DESTROY_BRAVE.cands(c); if (!L.length) { c.ctx.did = false; return; }
       const t = c.p.cpu ? L.slice().sort((a, b) => bpOf(b) - bpOf(a))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap the opposing Brave Spirit whose Brave is destroyed (glowing).`);
       if (!t || !t.brave) { c.ctx.did = false; return; }
-      const b = t.brave; t.brave = null; c.opp.trash.push(b); log(`${_nm(c)}: ${poss(c.opp)} ${CARDS[b.id].name} is destroyed.`); checkDepletion(c.opp); } },
+      const b = t.brave; t.brave = null; for (const h of braveHosts(c.opp, b)) h.brave = null; c.opp.trash.push(b); log(`${_nm(c)}: ${poss(c.opp)} ${CARDS[b.id].name} is destroyed.`); checkDepletion(c.opp); } },
 });
 wrapImmunity(Object.values(FX_ACTIONS));   // the actions above are defined after 02k: LO01
 // v385/v386: attack an opposing Spirit instead of the Life (moved here from 02p, size cap)

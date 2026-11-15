@@ -115,12 +115,13 @@ async function intentBraveSummon(p, inst) {
 }
 async function intentBraveField(p, f, sep) {
   if (sep) { if (!f.brave || !canSeparate(p, f)) return false; separateBrave(p, f); boardView(); return true; }
+  const host = imagineFree(p, f) ? f : null; if (host) f = host.brave;      // an Imagine Brave's free side: tap its host Spirit, then the Spirit for the other side
   const card = CARDS[f.id];
-  if (card.type !== 'Brave' || !card.brave || !p.spirits.includes(f)) return false;
+  if (card.type !== 'Brave' || !card.brave || !(host || p.spirits.includes(f))) return false;
   const L = braveTargets(p, f); if (!L.length) return false;
   const uid = await pickFromField({ text: `🗡 <b>${esc(card.name)}</b><br>Tap the Spirit to combine with.`, uids: L.map(s => s.uid), buttons: [{ label: 'Cancel', cls: 'cancel', value: 'none' }] });
   const t = L.find(s => s.uid === uid);
-  const ok = !!t && seatCan(p.key) && isMainStep() && p.spirits.includes(f) && braveFits(f, t);
+  const ok = !!t && seatCan(p.key) && isMainStep() && (host ? host.brave === f && imagineFree(p, host) : p.spirits.includes(f)) && braveFits(f, t);
   if (ok) combineBrave(p, f, t);
   boardView(); return ok;
 }
@@ -282,6 +283,8 @@ function cpuAnswer(seat, d) {
         const strongest = L => L.slice().sort((a, b) => bpOf(b) - bpOf(a))[0];
         const fb = p.spirits.find(b => CARDS[b.id].brave && braveTargets(p, b).length);
         if (fb) return { mode: 'combine', uid: fb.uid, targetUid: strongest(braveTargets(p, fb)).uid };
+        const ih = fieldList(p).find(h => imagineFree(p, h) && braveTargets(p, h.brave).length);      // Imagine Brave: fill its free side
+        if (ih) return { mode: 'combine2', uid: ih.uid, targetUid: strongest(braveTargets(p, ih.brave)).uid };
         const hb = p.hand.find(h => CARDS[h.id].brave && h !== p.burst && braveTargets(p, h).length && cpuCanPlay(p, h));
         if (hb) return { mode: 'summon', uid: hb.uid, targetUid: strongest(braveTargets(p, hb)).uid };
         return null;

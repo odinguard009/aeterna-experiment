@@ -47,10 +47,11 @@ function bounceCard(owner, t, to) {                   // return a field card to 
    synchronous), so an effect that resolves in between sees the Brave on the Field; move it into the leave path if a card ever depends on that. */
 function shedBrave(p, s, zone) {
   const b = s.brave; if (!b) return; s.brave = null;
+  if (isImagine(b) && braveHosts(p, b).length) { log(`${CARDS[b.id].name} stays combined with the other side.`); return; }      // Imagine Brave Q14: it can't follow this side or take Spirit form
   const k = CARDS[b.id], need = k.levels && k.levels.length ? minCores(k) : -1;
   if (need >= 0 && CARDS[s.id].type === 'Spirit' && p.reserve.n >= need && G && !G.over) {
     p.reserve.n -= need; b.cores = need; b.soul = false; b.exhausted = false; p.spirits.push(b);
-    if (!(G.attacker === s && (k.families || []).includes('Imagine'))) { s.keptBrave = { b, n: G.battleNo }; if (G.attacker === s) G.attacker = b; if (G.blocker === s) G.blocker = b; }      // About Braves Q3: an Imagine Brave does not continue the attack
+    if (!((G.attacker === s && (k.families || []).includes('Imagine')) || (G.blocker === s && isImagine(b)))) { s.keptBrave = { b, n: G.battleNo }; if (G.attacker === s) G.attacker = b; if (G.blocker === s) G.blocker = b; }      // About Braves Q3: an Imagine Brave does not continue the attack
     log(`${k.name} stays on the Field as a Spirit (${need} core${need === 1 ? '' : 's'} from the Reserve).`);
     const zn = ['trash', 'hand', 'deck', 'removed', 'soulState'].find(n => p[n] === zone);
     if (!p.cpu && G.cpuRev >= 3 && G.evQ && zn) G.evQ.push({ type: 'BRAVE_STAY', key: p.key, inst: b, zone: zn });

@@ -3914,8 +3914,8 @@ const burstLocked = owner => { if (!G) return false; const opp = G.p[other(owner
       const subj = f => f && fxMatch(CARDS[f.id], e.match, f) && fieldList(opp).includes(f);
       if (subj(G.attacker) || (e.mode === 'battling' && subj(G.blocker))) return true; } }
   return false; };
-const cantAttack = (p, s) => (turnAllStamp(s), !!s.noAB) || (!!G && s.noAtkTurn === G.turnNo) || flagActive(p, 'CANT_ATTACK', s) || oppAttackLock(p, s) || lowAtkLocked(p, s);      // v214 LOW_ATK_ONCE      // v0.170: the printed "This Spirit can't attack." (STATIC flag CANT_ATTACK) besides the effect lock noAB
-const canBlockState = (p, s) => (turnAllStamp(s), !s.noAB) && !(s.noBlockB && s.noBlockB === G.battleNo) && !(s.noBlockT != null && s.noBlockT === G.turnNo) && !flagActive(p, 'CANT_BLOCK', s) && (!s.exhausted || flagActive(p, 'BLOCK_EXHAUSTED', s) || (s.blockExB != null && s.blockExB === G.battleNo) || (s.blockExT != null && s.blockExT === G.turnNo));      // v312 BLOCK_EXHAUSTED_TURN; v0.89 S1: BLOCK_EXHAUSTED_OPP (02p)
+const cantAttack = (p, s) => (turnAllStamp(s), !!s.noAB) || (!!G && s.noAtkTurn === G.turnNo) || flagActive(p, 'CANT_ATTACK', s) || oppAttackLock(p, s) || lowAtkLocked(p, s) || isImagine(s);   // v214 LOW_ATK_ONCE; v0.170: the printed "This Spirit can't attack." (STATIC flag CANT_ATTACK) besides the effect lock noAB
+const canBlockState = (p, s) => (turnAllStamp(s), !s.noAB) && !isImagine(s) && !(s.noBlockB && s.noBlockB === G.battleNo) && !(s.noBlockT != null && s.noBlockT === G.turnNo) && !flagActive(p, 'CANT_BLOCK', s) && (!s.exhausted || flagActive(p, 'BLOCK_EXHAUSTED', s) || (s.blockExB != null && s.blockExB === G.battleNo) || (s.blockExT != null && s.blockExT === G.turnNo));      // v312 BLOCK_EXHAUSTED_TURN; v0.89 S1: BLOCK_EXHAUSTED_OPP (02p)
 /* v351 NO_DRAW_OUTSIDE: "Neither player can draw outside Draw Step" (read by draw(): any active copy on either Field blocks draws unless G.step is the Draw Step) */
 const drawLocked = () => { if (!G || G.over) return false; if (removedDrawLocked()) return true; if (G.step === 2) return false;
   for (const q of [G.p.player, G.p.opponent]) for (const src of fieldList(q)) { const L = lvNo(src);
@@ -4317,10 +4317,11 @@ function bounceCard(owner, t, to) {                   // return a field card to 
    synchronous), so an effect that resolves in between sees the Brave on the Field; move it into the leave path if a card ever depends on that. */
 function shedBrave(p, s, zone) {
   const b = s.brave; if (!b) return; s.brave = null;
+  if (isImagine(b) && braveHosts(p, b).length) { log(`${CARDS[b.id].name} stays combined with the other side.`); return; }      // Imagine Brave Q14: it can't follow this side or take Spirit form
   const k = CARDS[b.id], need = k.levels && k.levels.length ? minCores(k) : -1;
   if (need >= 0 && CARDS[s.id].type === 'Spirit' && p.reserve.n >= need && G && !G.over) {
     p.reserve.n -= need; b.cores = need; b.soul = false; b.exhausted = false; p.spirits.push(b);
-    if (!(G.attacker === s && (k.families || []).includes('Imagine'))) { s.keptBrave = { b, n: G.battleNo }; if (G.attacker === s) G.attacker = b; if (G.blocker === s) G.blocker = b; }      // About Braves Q3: an Imagine Brave does not continue the attack
+    if (!((G.attacker === s && (k.families || []).includes('Imagine')) || (G.blocker === s && isImagine(b)))) { s.keptBrave = { b, n: G.battleNo }; if (G.attacker === s) G.attacker = b; if (G.blocker === s) G.blocker = b; }      // About Braves Q3: an Imagine Brave does not continue the attack
     log(`${k.name} stays on the Field as a Spirit (${need} core${need === 1 ? '' : 's'} from the Reserve).`);
     const zn = ['trash', 'hand', 'deck', 'removed', 'soulState'].find(n => p[n] === zone);
     if (!p.cpu && G.cpuRev >= 3 && G.evQ && zn) G.evQ.push({ type: 'BRAVE_STAY', key: p.key, inst: b, zone: zn });
@@ -9260,7 +9261,7 @@ Object.assign(FX_ACTIONS, {
     run: async (c) => { const L = FX_ACTIONS.DESTROY_BRAVE.cands(c); if (!L.length) { c.ctx.did = false; return; }
       const t = c.p.cpu ? L.slice().sort((a, b) => bpOf(b) - bpOf(a))[0] : await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap the opposing Brave Spirit whose Brave is destroyed (glowing).`);
       if (!t || !t.brave) { c.ctx.did = false; return; }
-      const b = t.brave; t.brave = null; c.opp.trash.push(b); log(`${_nm(c)}: ${poss(c.opp)} ${CARDS[b.id].name} is destroyed.`); checkDepletion(c.opp); } },
+      const b = t.brave; t.brave = null; for (const h of braveHosts(c.opp, b)) h.brave = null; c.opp.trash.push(b); log(`${_nm(c)}: ${poss(c.opp)} ${CARDS[b.id].name} is destroyed.`); checkDepletion(c.opp); } },
 });
 wrapImmunity(Object.values(FX_ACTIONS));   // the actions above are defined after 02k: LO01
 FX_ACTIONS.ATTACK_SPIRIT = { chk: a => (a.bpLe == null || (Number.isInteger(a.bpLe) && a.bpLe >= 1000)) && (a.state == null || a.state === 'refreshed' || a.state === 'exhausted') && (a.kind == null || a.kind === 'spirit') && (a.coresLe == null || Number.isInteger(a.coresLe)) && (a.coresGe == null || Number.isInteger(a.coresGe)) && (a.highest == null || a.highest === true) && Object.keys(a).every(k => ['do', 'bpLe', 'state', 'kind', 'coresLe', 'coresGe', 'highest', 'if'].includes(k)),
@@ -11638,7 +11639,12 @@ function log(t) { if (!G) return; G.last = t; G.history.push(t); if (!/^Effect �
  
   io.log(t); if (G.history.length > 800) G.history.shift(); }   // web host: sound per line (13e-host.js)
 
-function mkInst(id) { return { uid: ++UID, id, mirage: false, cores: 0, soul: false, exhausted: false, under: [], summonedTurn: 0, bpMod: 0, inSoulState: false }; }
+function mkInst(id) {
+  const i = { uid: ++UID, id, mirage: false, cores: 0, soul: false, exhausted: false, under: [], summonedTurn: 0, bpMod: 0, inSoulState: false };
+  const k = CARDS[id];
+  if (k && k.type === 'Brave' && (k.families || []).includes('Imagine')) { let ex = false; Object.defineProperty(i, 'exhausted', { enumerable: true, get: () => ex && !isImagine(i), set: v => { ex = !!v; } }); }      // an Imagine Brave never exhausts (cpuRev 4)
+  return i;
+}
 function newPlayer(key, name, cpu, counts) {
   const all = [];
   for (const [id, n] of Object.entries(counts)) for (let i = 0; i < n; i++) all.push(mkInst(id));
@@ -11675,7 +11681,7 @@ function cpuWantsRedraw(hand, p) {
 function newGame(deckA, deckB, format) {
   format = format || FORMAT;
   return {
-    format, cpuRev: 3, steps: format === 'standard' ? STEPS_STANDARD : STEPS,
+    format, cpuRev: 4, steps: format === 'standard' ? STEPS_STANDARD : STEPS,
     p: { player: newPlayer('player', SIM ? 'Sim A' : 'You', SIM && !SIM_HUMAN, deckA), opponent: newPlayer('opponent', SIM ? 'Sim B' : 'CPU', true, deckB) },
     step: 0, turnNo: 0, active: 'player', next: 'player', over: false, winner: null, busy: true,
     last: 'Match started.', history: [], turnResolver: null, burstQ: [], evQ: []
@@ -11966,12 +11972,13 @@ async function intentBraveSummon(p, inst) {
 }
 async function intentBraveField(p, f, sep) {
   if (sep) { if (!f.brave || !canSeparate(p, f)) return false; separateBrave(p, f); boardView(); return true; }
+  const host = imagineFree(p, f) ? f : null; if (host) f = host.brave;      // an Imagine Brave's free side: tap its host Spirit, then the Spirit for the other side
   const card = CARDS[f.id];
-  if (card.type !== 'Brave' || !card.brave || !p.spirits.includes(f)) return false;
+  if (card.type !== 'Brave' || !card.brave || !(host || p.spirits.includes(f))) return false;
   const L = braveTargets(p, f); if (!L.length) return false;
   const uid = await pickFromField({ text: `🗡 <b>${esc(card.name)}</b><br>Tap the Spirit to combine with.`, uids: L.map(s => s.uid), buttons: [{ label: 'Cancel', cls: 'cancel', value: 'none' }] });
   const t = L.find(s => s.uid === uid);
-  const ok = !!t && seatCan(p.key) && isMainStep() && p.spirits.includes(f) && braveFits(f, t);
+  const ok = !!t && seatCan(p.key) && isMainStep() && (host ? host.brave === f && imagineFree(p, host) : p.spirits.includes(f)) && braveFits(f, t);
   if (ok) combineBrave(p, f, t);
   boardView(); return ok;
 }
@@ -12133,6 +12140,8 @@ function cpuAnswer(seat, d) {
         const strongest = L => L.slice().sort((a, b) => bpOf(b) - bpOf(a))[0];
         const fb = p.spirits.find(b => CARDS[b.id].brave && braveTargets(p, b).length);
         if (fb) return { mode: 'combine', uid: fb.uid, targetUid: strongest(braveTargets(p, fb)).uid };
+        const ih = fieldList(p).find(h => imagineFree(p, h) && braveTargets(p, h.brave).length);      // Imagine Brave: fill its free side
+        if (ih) return { mode: 'combine2', uid: ih.uid, targetUid: strongest(braveTargets(p, ih.brave)).uid };
         const hb = p.hand.find(h => CARDS[h.id].brave && h !== p.burst && braveTargets(p, h).length && cpuCanPlay(p, h));
         if (hb) return { mode: 'summon', uid: hb.uid, targetUid: strongest(braveTargets(p, hb)).uid };
         return null;
@@ -12236,48 +12245,6 @@ function bpOf(i) { const k = lvIndex(i); if (k < 0) return 0; const b = i.asSpir
 const bpMods = i => turnAllStamp(i) + (i.bpMod || 0) + bpBattle(i) + staticBp(i) + braveBp(i) + (ocActive(i) ? CARDS[i.id].overCount.bp : 0);
 /* Over Count (Eternal manual p. 60): active while the owner's Count meets the card's OC condition, whatever the Spirit's Lv; adds its BP like a combined Brave */
 function ocActive(i) { const oc = CARDS[i.id] && CARDS[i.id].overCount; if (!oc || !G) return false; const o = ownerOf(i); return !!o && o.count >= oc.count; }
-/* Brave (manual p. 34-36): a combined Brave (inst.brave) adds its BP+ and symbol to the Spirit; one Brave per Spirit; no cost to combine or separate */
-const braveBp = i => (i.brave ? CARDS[i.brave.id].brave.bp : 0);
-/* Saga Brave (manual p. 38): a Brave with "brave.nexus" may also combine with a Grandwalker Nexus whose name matches; a Nexus treated as a Spirit cannot be braved (p. 69 Q1) */
-function braveFits(b, s) {
-  const bc = CARDS[b.id].brave, k = CARDS[s.id];
-  if (!bc || b === s || s.brave) return false;
-  if (k.type === 'Nexus') return !!bc.nexus && !(G && [G.p.player, G.p.opponent].some(q => q.spirits.includes(s))) && (k.families || []).includes('Grandwalker') && fxMatch(k, { name: bc.nexus.name });      // About Braves Q1 (p. 69): not while treated as a Spirit
-  if (k.type === 'Spirit' && (k.effects || []).some(e => e.trigger === 'STATIC' && e.flag === 'CANT_BRAVE' && (!e.lv || e.lv.includes(lvNo(s))))) return false;      // v554 "can't Brave"
-  return k.type === 'Spirit' && fxMatch(k, { name: bc.name, family: bc.family, costGe: bc.costGe, costLe: bc.costLe });
-}
-const braveTargets = (p, b) => p.spirits.concat(p.nexus).filter(s => braveFits(b, s));
-function combineBrave(p, b, s) {             // from the Field (Spirit form) or straight from the Hand (cost already paid); the Brave's cores move onto the Spirit
-  const nx = CARDS[s.id].type === 'Nexus';   // Saga Brave onto a Grandwalker Nexus: its cores go back to the Reserve first (p. 38)
-  if (removeFrom(p.spirits, b)) { if (nx) { p.reserve.n += b.cores; if (b.soul) p.reserve.soul = true; } else { s.cores += b.cores; if (b.soul) s.soul = true; if (b.exhausted) s.exhausted = true; } }
-  removeFrom(p.hand, b); removeFrom(p.soulState, b);
-  b.cores = 0; b.soul = false; b.exhausted = false; b.heavy = false; b.noAB = false; b.bpMod = 0; b.inSoulState = false; b.mirage = false;
-  s.brave = b;
-  log(`${CARDS[b.id].name} combines with ${poss(p)} ${CARDS[s.id].name} (${nx ? 'Nexus Brave' : 'Brave +' + CARDS[b.id].brave.bp + ' BP'}).`);
-}
-const canSeparate = (p, s) => !!s.brave && CARDS[s.brave.id].levels.length > 0 && reserveTotal(p) + fieldList(p).reduce((n, f) => n + Math.max(0, spare(f)), 0) >= minCores(CARDS[s.brave.id]);
-function separateBrave(p, s) {               // Main Step: the Brave becomes a Spirit again and needs cores for Lv1 (from the Reserve / Field as when summoning)
-  const b = s.brave; if (!b) return false;
-  s.brave = null; p.spirits.push(b);
-  const got = takeCores(p, minCores(CARDS[b.id]), b.uid); b.cores = got.n; b.soul = got.soul;
-  log(`${CARDS[b.id].name} separates from ${poss(p)} ${CARDS[s.id].name}.`);
-  checkDepletion(p);
-  return true;
-}
-const braveAfford = (p, b) => effCost(p, CARDS[b.id]) <= reserveTotal(p) + fieldList(p).reduce((n, f) => n + Math.max(0, spare(f)), 0);
-function braveSummon(p, b, s, plan) {        // Summon a Brave directly combined (manual p. 34): pay its cost, no cores go on the Brave; it is not a Spirit summon
-  const c = effCost(p, CARDS[b.id]);
-  removeFrom(p.hand, b); payCost(p, c, plan);
-  b.summonedTurn = G.turnNo;
-  log(`${who(p)} ${p.cpu ? 'summons' : 'summon'} ${CARDS[b.id].name} (paid ${c}).`);
-  combineBrave(p, b, s); checkDepletion(p);
-}
-function braveRecheck(p, s) {               // the combined Spirit no longer meets the Brave condition: it separates at once (manual p. 35); a Brave that cannot keep Lv1 goes to the Trash (not destroyed)
-  const b = s.brave; if (!b) return;
-  s.brave = null; const ok = braveFits(b, s); s.brave = b; if (ok) return;
-  if (canSeparate(p, s)) { separateBrave(p, s); return; }
-  s.brave = null; p.trash.push(b); log(`${CARDS[b.id].name} separates and goes to the Trash (no cores for Lv1).`);
-}
 /* Tokens (Eternal manual p. 56-57 + official "How to Use Token Cards" page): prepared outside the Deck before the game (no limit per kind,
    not refilled during the game); placed only by "send out" effects, without paying the cost but with cores for at least Lv1 from the
    Field or Reserve (not a summon); on the Field a Token Spirit is a Spirit; when it leaves the Field it returns to the Token supply. */
@@ -12802,6 +12769,62 @@ function returnSoul(p, f) {
   coreEv(p, 'soul', f.uid, 'reserve'); f.soul = false; p.reserve.soul = true; return 'ok';
 }
 
+/* ---------------------------------------------------------------------
+   BRAVE (manual p. 34-38): combine, separate, direct summon, the Brave condition re-check and the Imagine Brave (two sides).
+   Moved out of 06-rules.js on 2026-11-15 (60 KB part limit).
+   --------------------------------------------------------------------- */
+/* Brave (manual p. 34-36): a combined Brave (inst.brave) adds its BP+ and symbol to the Spirit; one Brave per Spirit; no cost to combine or separate */
+const braveBp = i => (i.brave ? CARDS[i.brave.id].brave.bp : 0);
+/* Imagine Brave (rules revision G.cpuRev 4; docs/mechanics/imagine-brave.md): one Brave instance combined with up to two Spirits, a Left and a Right host
+   (s.brave === b on both, s.braveSide 'L' / 'R'); each host is its own Braved Spirit (BP+ and symbol on each). Never exhausted; in Spirit form it can't attack or block.
+   It counts as Imagine by its printed card (an effect that adds or removes the family does not change that). */
+const isImagine = b => !!(b && G && G.cpuRev >= 4 && CARDS[b.id] && CARDS[b.id].type === 'Brave' && (CARDS[b.id].families || []).includes('Imagine'));
+const braveHosts = (p, b) => fieldList(p).filter(s => s.brave === b);
+const imagineFree = (p, s) => !!(s && s.brave && isImagine(s.brave) && braveHosts(p, s.brave).length === 1);      // a host whose Imagine Brave still has a free side
+/* Saga Brave (manual p. 38): a Brave with "brave.nexus" may also combine with a Grandwalker Nexus whose name matches; a Nexus treated as a Spirit cannot be braved (p. 69 Q1) */
+function braveFits(b, s) {
+  const bc = CARDS[b.id].brave, k = CARDS[s.id];
+  if (!bc || b === s || s.brave) return false;
+  if (k.type === 'Nexus') return !!bc.nexus && !(G && [G.p.player, G.p.opponent].some(q => q.spirits.includes(s))) && (k.families || []).includes('Grandwalker') && fxMatch(k, { name: bc.nexus.name });      // About Braves Q1 (p. 69): not while treated as a Spirit
+  if (k.type === 'Spirit' && (k.effects || []).some(e => e.trigger === 'STATIC' && e.flag === 'CANT_BRAVE' && (!e.lv || e.lv.includes(lvNo(s))))) return false;      // v554 "can't Brave"
+  return k.type === 'Spirit' && fxMatch(k, { name: bc.name, family: bc.family, costGe: bc.costGe, costLe: bc.costLe });
+}
+const braveTargets = (p, b) => p.spirits.concat(p.nexus).filter(s => braveFits(b, s));
+function combineBrave(p, b, s) {             // from the Field (Spirit form) or straight from the Hand (cost already paid); the Brave's cores move onto the Spirit
+  const nx = CARDS[s.id].type === 'Nexus';   // Saga Brave onto a Grandwalker Nexus: its cores go back to the Reserve first (p. 38)
+  if (removeFrom(p.spirits, b)) { if (nx) { p.reserve.n += b.cores; if (b.soul) p.reserve.soul = true; } else { s.cores += b.cores; if (b.soul) s.soul = true; if (b.exhausted) s.exhausted = true; } }
+  removeFrom(p.hand, b); removeFrom(p.soulState, b);
+  b.cores = 0; b.soul = false; b.exhausted = false; b.heavy = false; b.noAB = false; b.bpMod = 0; b.inSoulState = false; b.mirage = false;
+  const two = isImagine(b) ? braveHosts(p, b) : [];
+  s.brave = b; if (isImagine(b)) s.braveSide = two.length && two[0].braveSide === 'L' ? 'R' : 'L';      // shortcut: the first side is always Left (no side prompt yet); add the prompt with the side-gated effects (slice 2)
+  log(`${CARDS[b.id].name} combines with ${poss(p)} ${CARDS[s.id].name} (${nx ? 'Nexus Brave' : 'Brave +' + CARDS[b.id].brave.bp + ' BP'}).`);
+}
+const canSeparate = (p, s) => !!s.brave && (imagineTwo(p, s) || CARDS[s.brave.id].levels.length > 0 && reserveTotal(p) + fieldList(p).reduce((n, f) => n + Math.max(0, spare(f)), 0) >= minCores(CARDS[s.brave.id]));
+const imagineTwo = (p, s) => isImagine(s.brave) && braveHosts(p, s.brave).length > 1;      // the Imagine Brave stays combined with the other side: separating this side needs no cores
+function separateBrave(p, s) {               // Main Step: the Brave becomes a Spirit again and needs cores for Lv1 (from the Reserve / Field as when summoning)
+  const b = s.brave; if (!b) return false;
+  if (imagineTwo(p, s)) { s.brave = null; log(`${CARDS[b.id].name} separates from ${poss(p)} ${CARDS[s.id].name} and stays combined with the other side.`); return true; }
+  s.brave = null; p.spirits.push(b);
+  const got = takeCores(p, minCores(CARDS[b.id]), b.uid); b.cores = got.n; b.soul = got.soul;
+  log(`${CARDS[b.id].name} separates from ${poss(p)} ${CARDS[s.id].name}.`);
+  checkDepletion(p);
+  return true;
+}
+const braveAfford = (p, b) => effCost(p, CARDS[b.id]) <= reserveTotal(p) + fieldList(p).reduce((n, f) => n + Math.max(0, spare(f)), 0);
+function braveSummon(p, b, s, plan) {        // Summon a Brave directly combined (manual p. 34): pay its cost, no cores go on the Brave; it is not a Spirit summon
+  const c = effCost(p, CARDS[b.id]);
+  removeFrom(p.hand, b); payCost(p, c, plan);
+  b.summonedTurn = G.turnNo;
+  log(`${who(p)} ${p.cpu ? 'summons' : 'summon'} ${CARDS[b.id].name} (paid ${c}).`);
+  combineBrave(p, b, s); checkDepletion(p);
+}
+function braveRecheck(p, s) {               // the combined Spirit no longer meets the Brave condition: it separates at once (manual p. 35); a Brave that cannot keep Lv1 goes to the Trash (not destroyed)
+  const b = s.brave; if (!b) return;
+  s.brave = null; const ok = braveFits(b, s); s.brave = b; if (ok) return;
+  if (imagineTwo(p, s)) { separateBrave(p, s); return; }
+  if (canSeparate(p, s)) { separateBrave(p, s); return; }
+  s.brave = null; p.trash.push(b); log(`${CARDS[b.id].name} separates and goes to the Trash (no cores for Lv1).`);
+}
 /* ---------------------------------------------------------------------
    LEGACY (v0.69, moved out of 06-rules.js on 2026-11-08 to keep that part under 60 KB)
    legacyPlan: which EX-symbol Trash cards pay reduction slots for the lowest cost; p.legacyOff = the card id the human player
@@ -13366,11 +13389,12 @@ async function cpuMain(p) {
 async function cpuBrave(p) {
   for (let g = 0; g < 6 && !G.over; g++) {
     const v = await portCpu(p.key, 'brave', []);                        // v0.105.0 (M6 step 4): the host's cpuAnswer re-derives {mode, uid, targetUid}
-    if (!v || (v.mode !== 'combine' && v.mode !== 'summon')) break;
-    const src = (v.mode === 'combine' ? p.spirits : p.hand).find(x => x.uid === v.uid);
+    if (!v || (v.mode !== 'combine' && v.mode !== 'summon' && v.mode !== 'combine2')) break;
+    const ih = v.mode === 'combine2' ? fieldList(p).find(x => x.uid === v.uid && imagineFree(p, x)) : null;
+    const src = ih ? ih.brave : (v.mode === 'combine' ? p.spirits : v.mode === 'summon' ? p.hand : []).find(x => x.uid === v.uid);
     const tg = src && v.targetUid != null ? braveTargets(p, src).find(x => x.uid === v.targetUid) : null;
     if (!src || !tg) break;
-    if (v.mode === 'combine') { combineBrave(p, src, tg); io.view({ type: 'board' }); await wait(400); }
+    if (v.mode !== 'summon') { combineBrave(p, src, tg); io.view({ type: 'board' }); await wait(400); }
     else { braveSummon(p, src, tg, null); io.view({ type: 'board' }); await braveSummonedFx(p, src); await wait(450); }
   }
 }
@@ -13443,7 +13467,7 @@ function cpuPlayScore(p, h, W = cpuW(p)) {
    the same FUZZ setting (tools/fuzz.mjs, tests/fuzz-cases). Off in normal play. */
 let FUZZ = {};
 /* owner 2026-11-15 (PF8 p): Easy no longer slips at random (it skipped lethal attacks and read as losing on purpose); Easy = the legacy CPU without the smart layer.
-   G.cpuRev (rules revision, kept in records): 1 = before 2026-11-15 (Easy slips, legacy guard without lethal defence), 2 = v0.237.0, 3 = the human Brave stay prompt (BRAVE_STAY).
+   G.cpuRev (rules revision, kept in records): 1 = before 2026-11-15 (Easy slips, legacy guard without lethal defence), 2 = v0.237.0, 3 = the human Brave stay prompt (BRAVE_STAY), 4 = Imagine Brave rules (isImagine, 06-rules.js).
    A record without cpuRev replays as 1, so old records replay as they were played. */
 const cpuSlips = p => !!(G && G.cpuRev < 2 && G.lvl === 'easy' && p.cpu && p.key === 'opponent' && rng() < 0.3);
 function fuzzPick(p, opts) { if (!p || !opts.length || (!FUZZ[p.key] && !cpuSlips(p))) return undefined; const i = Math.floor(rng() * (opts.length + 1)); return i < opts.length ? opts[i] : null; }
@@ -14183,6 +14207,7 @@ async function openFieldModal(key, kind, uid) {
   if (mine && isMainStep()) {
     for (const { idx, e } of activatable(p, f, 'MAIN')) buttons.push({ label: `⚡ Activate: ${fxDescribe(e)}`.slice(0, 140), cls: 'primary', value: 'act:' + idx });
     if (card.type === 'Brave' && card.brave && p.spirits.includes(f)) buttons.push({ label: '🗡 Combine with a Spirit (Brave)…', cls: 'primary', value: 'bcombine', dis: !braveTargets(p, f).length });
+    if (imagineFree(p, f)) buttons.push({ label: `🗡 Combine ${CARDS[f.brave.id].name}'s other side…`, cls: 'primary', value: 'bcombine', dis: !braveTargets(p, f.brave).length });
     if (f.brave) buttons.push({ label: `🗡 Separate ${CARDS[f.brave.id].name}`, cls: 'blue', value: 'bseparate', dis: !canSeparate(p, f) });
     if (isGW(f)) buttons.push({ label: 'ℹ Grandwalker cores cannot be moved or used to pay costs', cls: 'blue', value: 'x', dis: true });
     else buttons.push({ label: '💎 + Core (from Reserve)', cls: 'primary', value: 'add', dis: p.reserve.n < 1 });
@@ -18545,7 +18570,7 @@ async function startNewGame(opts) {
   if (!v.ok && !SIM && !opts.deckA) { await info(`Your deck is not legal in ${fmtName(FORMAT)}`, esc(errSummary(v)) + (v.errors.length > 3 ? '<br>Open the Deck Builder to see all issues.' : '')); io.view({ type: 'screen', id: 'view-deckbuilder' }); return; }
   const my = SESSION;
   const deckB = opts.deckB || (SIM ? (SIM_DECK_B || PRESET_DECK) : cpuDeckFor(FORMAT));
-  G = newGame(deckA, deckB, FORMAT); G.lvl = lvl; G.cpuRev = opts.cpuRev != null ? opts.cpuRev : 3; G.smart = opts.smart != null ? !!opts.smart : (!SIM && lvl !== 'easy');   // 2026-11-09: smart CPU (09b-cpu-smart.js); a recorded game without the flag replays with the old CPU
+  G = newGame(deckA, deckB, FORMAT); G.lvl = lvl; G.cpuRev = opts.cpuRev != null ? opts.cpuRev : 4; G.smart = opts.smart != null ? !!opts.smart : (!SIM && lvl !== 'easy');   // 2026-11-09: smart CPU (09b-cpu-smart.js); a recorded game without the flag replays with the old CPU
   G.payMode = SIM || opts.watch ? 'auto' : (opts.payMode || (SETTINGS.payMode || PAY_DEFAULT));   // 2026-11-09: Manual = the payment dialog always opens for the human; recorded for replay
   G.payPick = !SIM && !opts.watch && (opts.payPick != null ? !!opts.payPick : !!SETTINGS.payPick);   // 2026-11-08: the player chooses which cores pay (the setting); recorded so a replay asks the same questions
   const prof = CPU_PROFILES[opts.prof] ? opts.prof : (!SIM && opts.prof !== null && SETTINGS.cpuRandom ? CPU_PROFILE_NAMES[seed % CPU_PROFILE_NAMES.length] : null);   // v0.137.0: CPU Style "Random" = one fixed style per match, from the seed
@@ -19005,7 +19030,7 @@ function testSetup() {            // dev hook: a quiet board with no match loop 
   switchView('view-playmat'); render(); return G;
 }
 const defBuiltin = o => { defCard(o); BUILTIN_IDS.add(o.id); };      // test fixtures register through this so their ids stay reserved
-window.BS = { showLoading, hideLoading, artPick, artPicked, artChoicesHTML, get CP_VIEW() { return CP_VIEW; }, artVEff, artAltCount, setArtOrig, ARTV, artVariants, setArtV, artVOf, variantUrl, timerTick, get TMR() { return TMR; }, GAUNTLET, gauntletLoad, gauntletStart, gauntletOver, gauntletHTML, get GAUNT() { return GAUNT; }, statsLoad, statsBump, statsFlag, deckColorOf, tagOverNext: () => tagNext(), tagCheck, tagToggle, tagStart, tagOver, get TAG() { return TAG; }, get TAG_SEL() { return TAG_SEL; }, tutStart, tutTick, get TUT() { return TUT; }, QUIZ_BANK, quizRound, openLogModal, whyFor, keyCut, playerFx, playerFxHTML, rebirthFlip, rebirthUnflip, rebirthSweep, rebirthTarget, fxMatch, rankOf, dailyMissions, setAvatar, get AVATAR() { return AVATAR; }, ACHIEVEMENTS, dayNo, bugURL, profileStats, cardOfDay, ART_ALT, setArt, cardPageHTML, DB_COLL, lore, loreSeries, renderLore, dbResetFilters, dbTap, dbRedo, dbSize, dbTestHand, get DB_SIZE() { return DB_SIZE; }, io, bindHost, removeCore, moveSoulTo, returnSoul, EMOTES, emoteLeft, emoteSend, setEmoteClock: f => { EMOTE_NOW = f; }, BAN_LIST_INFO, webPick, maxCopies, prebuiltLabel, fmtButton, defaultDeck, get CPU_DECK_NAME() { return CPU_DECK_NAME; }, SLEEVE_IMG, renderDecks, animMode, fxCueReset, aeQueueReset, aeRibbon, endOfBattle, MAT, matUse, setSection, navSync, renderHome, themePop, soulMagicOK, soulMagicHolder, soulMagicPick, THEME, THEME_COLS, setTheme, stepClick, stepTargets, get FX_STRICT() { return FX_STRICT; }, setFxStrict(v) { FX_STRICT = !!v; }, FX_WARNED, collectFx, setFuzz(o) { FUZZ = Object.assign({}, o || {}); }, get FUZZ() { return FUZZ; }, fuzzPick, ERR_LOG, errReport, onGameError, releaseStandby, leaveStandby, renderDeckBuilder, dbChange, dbUndo, dbSheet, DBF, dbSortCmp, get DB_UNDO() { return DB_UNDO.length; }, accelList, accelCost, accelOK, accelSources, useAccel, removedSummonable, summonFromRemoved, cpuAccelScore, cpuAccelMain, cpuAccelFlash, cpuSilverWheel, highSpeedOK, highSpeedSources, highSpeedSummon, cpuHighSpeed, isSealed, soulToLife, lifeTake, braveSummonedFx, abTaxOK, unblockableLow, activeLowAtk, fxValid, payBlockTax, payAtkTax, exhaustCostRelief, payAbTax, oppAttackHandFx, sentToTrashFx, magicFxAt, summonOK, lvNo, isUlt, noBlockActive, burstFlash, cpuBurstFlash, humanAttack, cpuAttack, attackStepOver, endAttackLocked, battleEndAttack, isGW, freeCores, moveCore, swapSoul, payCost, cpuCanPlay, coresAvailable, addCore, cpuKeepMagicOrPay, nameHTML, switchView, SET_KEY, dbFilterOK, cardColors, contractToDeck, redrawHand, cpuWantsRedraw, setHeavy, refreshOne, toRemoved, fxIf, burstLocked, drawPlusOf, costDestroyBonus, sendToken, canSendToken, tokenHome, attackSymbols, TOKEN_SUPPLY, isSpiritForm, ocActive, braveFits, braveTargets, combineBrave, braveSummon, separateBrave, canSeparate, braveRecheck, braveAfford, cpuBrave, handButtons, minCores, openFieldModal, cpuMain, VERSION, defBuiltin, beginTurn, endStep, newGame, takeFromVoid, checkDepletion, removeSpirit, lvIndex, mirageUsable, cpuCastMain, magicFx, magicText, costAltActive, flagActive, chargeAction, coresSent, startAttackFx, win, recordMatch, HISTORY: () => HISTORY, toggleLog, effectTextHTML, effectLines, titleCase, liveStatusHTML, openZoom, modal, closeModal, startPeek, SETTINGS, SLOTS: () => SLOTS, loadSlots, get ACTIVE_SLOT() { return ACTIVE_SLOT; }, switchSlot, loadPrebuilt, PREBUILT, cpuDeckFor, saveSettings, PACK_IDS, registerPack, clearImported, summonPaid, reviveTargets, doRevive, handUp, contractAdventTargets, doContractAdvent, manifestTargets, doManifest, soulCoreHolder, rng, seedRng, newSeed, runReplay, lastReplay, fireFxMulti, asResolving, replayOf, loadScenario, gameAct, matchSummary, get REPLAY() { return REPLAY; }, soulSource, soulToNexus, fxImmune, residualHTML, cardDetailHTML, setSimDeckB(d, key) { SIM_DECK_B = d; SIM_DECK_B_KEY = key || null; }, activatable, activateFx, cpuActivate, toSoulState, bounceCard, runActions, maybeBurst, flushBursts, summonFree, parseBurst, parseActionList, BURST_WHEN, fireFx, parseEffects, staticBp, FX_ACTIONS, removeNexus, magicUsable, magicTargets, castMagic, summonableOpts, flashTiming, cpuFlashChoice, setFormat, validateDeck, legalityOf, banStatus, get FORMAT() { return FORMAT; }, isPC, applyLayout, testSetup, mkInst, draw, keyOfDeck, pickKey, render, takeCores, IMG, cardImgSrc, imgCls, imgSty, importCards, importImages, textToDeck, deckToText, parseCard, loadImages, get PLAYER_DECK() { return PLAYER_DECK; }, get G() { return G; }, startNewGame, checkInvariants, CARDS, PRESET_DECK, humanCan, onNext, engineIdle, runPortRecord, viewerReplayOf, openViewer, replayFromRecord, portRecord, boardSnapshot, sendIntent, applyIntent, seatLoopOpen, cpuAnswer, INTENT_TYPES, cpuTurn, doBattle, summon, tributePay, effCost, effCostM, changeView, legacyPlan, legacyPay, canBlockState, blockedInferior, blockedByMark, canPlayCard, setBurst, fieldList, bpOf, setStep, get SESSION() { return SESSION; }, CPU_PROFILES, cpuProfileName, cpuEval, cpuPlayScore, cpuPlayChoice, cpuLethal, cpuAttackScore, cpuAttackChoice, cpuBlockScore, cpuChooseBlock, setCpuProfile, setSimProfiles(o) { CPU_SIM_PROFILES = Object.assign({}, o || {}); }, lifeValue, symbolAttrs, fieldSymbols, symbolsOn, reductionOf, extraReduction };
+window.BS = { showLoading, hideLoading, artPick, artPicked, artChoicesHTML, get CP_VIEW() { return CP_VIEW; }, artVEff, artAltCount, setArtOrig, ARTV, artVariants, setArtV, artVOf, variantUrl, timerTick, get TMR() { return TMR; }, GAUNTLET, gauntletLoad, gauntletStart, gauntletOver, gauntletHTML, get GAUNT() { return GAUNT; }, statsLoad, statsBump, statsFlag, deckColorOf, tagOverNext: () => tagNext(), tagCheck, tagToggle, tagStart, tagOver, get TAG() { return TAG; }, get TAG_SEL() { return TAG_SEL; }, tutStart, tutTick, get TUT() { return TUT; }, QUIZ_BANK, quizRound, openLogModal, whyFor, keyCut, playerFx, playerFxHTML, rebirthFlip, rebirthUnflip, rebirthSweep, rebirthTarget, fxMatch, rankOf, dailyMissions, setAvatar, get AVATAR() { return AVATAR; }, ACHIEVEMENTS, dayNo, bugURL, profileStats, cardOfDay, ART_ALT, setArt, cardPageHTML, DB_COLL, lore, loreSeries, renderLore, dbResetFilters, dbTap, dbRedo, dbSize, dbTestHand, get DB_SIZE() { return DB_SIZE; }, io, bindHost, removeCore, moveSoulTo, returnSoul, EMOTES, emoteLeft, emoteSend, setEmoteClock: f => { EMOTE_NOW = f; }, BAN_LIST_INFO, webPick, maxCopies, prebuiltLabel, fmtButton, defaultDeck, get CPU_DECK_NAME() { return CPU_DECK_NAME; }, SLEEVE_IMG, renderDecks, animMode, fxCueReset, aeQueueReset, aeRibbon, endOfBattle, MAT, matUse, setSection, navSync, renderHome, themePop, soulMagicOK, soulMagicHolder, soulMagicPick, THEME, THEME_COLS, setTheme, stepClick, stepTargets, get FX_STRICT() { return FX_STRICT; }, setFxStrict(v) { FX_STRICT = !!v; }, FX_WARNED, collectFx, setFuzz(o) { FUZZ = Object.assign({}, o || {}); }, get FUZZ() { return FUZZ; }, fuzzPick, ERR_LOG, errReport, onGameError, releaseStandby, leaveStandby, renderDeckBuilder, dbChange, dbUndo, dbSheet, DBF, dbSortCmp, get DB_UNDO() { return DB_UNDO.length; }, accelList, accelCost, accelOK, accelSources, useAccel, removedSummonable, summonFromRemoved, cpuAccelScore, cpuAccelMain, cpuAccelFlash, cpuSilverWheel, highSpeedOK, highSpeedSources, highSpeedSummon, cpuHighSpeed, isSealed, soulToLife, lifeTake, braveSummonedFx, abTaxOK, unblockableLow, activeLowAtk, fxValid, payBlockTax, payAtkTax, exhaustCostRelief, payAbTax, oppAttackHandFx, sentToTrashFx, magicFxAt, summonOK, lvNo, isUlt, noBlockActive, burstFlash, cpuBurstFlash, humanAttack, cpuAttack, attackStepOver, endAttackLocked, battleEndAttack, isGW, freeCores, moveCore, swapSoul, payCost, cpuCanPlay, coresAvailable, addCore, cpuKeepMagicOrPay, nameHTML, switchView, SET_KEY, dbFilterOK, cardColors, contractToDeck, redrawHand, cpuWantsRedraw, setHeavy, refreshOne, toRemoved, fxIf, burstLocked, drawPlusOf, costDestroyBonus, sendToken, canSendToken, tokenHome, attackSymbols, TOKEN_SUPPLY, isSpiritForm, ocActive, braveFits, braveTargets, isImagine, braveHosts, imagineFree, combineBrave, braveSummon, separateBrave, canSeparate, braveRecheck, braveAfford, cpuBrave, handButtons, minCores, openFieldModal, cpuMain, VERSION, defBuiltin, beginTurn, endStep, newGame, takeFromVoid, checkDepletion, removeSpirit, lvIndex, mirageUsable, cpuCastMain, magicFx, magicText, costAltActive, flagActive, chargeAction, coresSent, startAttackFx, win, recordMatch, HISTORY: () => HISTORY, toggleLog, effectTextHTML, effectLines, titleCase, liveStatusHTML, openZoom, modal, closeModal, startPeek, SETTINGS, SLOTS: () => SLOTS, loadSlots, get ACTIVE_SLOT() { return ACTIVE_SLOT; }, switchSlot, loadPrebuilt, PREBUILT, cpuDeckFor, saveSettings, PACK_IDS, registerPack, clearImported, summonPaid, reviveTargets, doRevive, handUp, contractAdventTargets, doContractAdvent, manifestTargets, doManifest, soulCoreHolder, rng, seedRng, newSeed, runReplay, lastReplay, fireFxMulti, asResolving, replayOf, loadScenario, gameAct, matchSummary, get REPLAY() { return REPLAY; }, soulSource, soulToNexus, fxImmune, residualHTML, cardDetailHTML, setSimDeckB(d, key) { SIM_DECK_B = d; SIM_DECK_B_KEY = key || null; }, activatable, activateFx, cpuActivate, toSoulState, bounceCard, runActions, maybeBurst, flushBursts, summonFree, parseBurst, parseActionList, BURST_WHEN, fireFx, parseEffects, staticBp, FX_ACTIONS, removeNexus, magicUsable, magicTargets, castMagic, summonableOpts, flashTiming, cpuFlashChoice, setFormat, validateDeck, legalityOf, banStatus, get FORMAT() { return FORMAT; }, isPC, applyLayout, testSetup, mkInst, draw, keyOfDeck, pickKey, render, takeCores, IMG, cardImgSrc, imgCls, imgSty, importCards, importImages, textToDeck, deckToText, parseCard, loadImages, get PLAYER_DECK() { return PLAYER_DECK; }, get G() { return G; }, startNewGame, checkInvariants, CARDS, PRESET_DECK, humanCan, onNext, engineIdle, runPortRecord, viewerReplayOf, openViewer, replayFromRecord, portRecord, boardSnapshot, sendIntent, applyIntent, seatLoopOpen, cpuAnswer, INTENT_TYPES, cpuTurn, doBattle, summon, tributePay, effCost, effCostM, changeView, legacyPlan, legacyPay, canBlockState, blockedInferior, blockedByMark, canPlayCard, setBurst, fieldList, bpOf, setStep, get SESSION() { return SESSION; }, CPU_PROFILES, cpuProfileName, cpuEval, cpuPlayScore, cpuPlayChoice, cpuLethal, cpuAttackScore, cpuAttackChoice, cpuBlockScore, cpuChooseBlock, setCpuProfile, setSimProfiles(o) { CPU_SIM_PROFILES = Object.assign({}, o || {}); }, lifeValue, symbolAttrs, fieldSymbols, symbolsOn, reductionOf, extraReduction };
 /* Owner 2026-11-15: one loading screen for every wait. showLoading(label) puts the opening screen (a copy kept at boot) over
    the page, hideLoading() fades it out; a lost wait never traps the page (auto-hide after LOADER_MAX_MS). */
 const BOOT_SPLASH_MS = 3000, LOADER_MAX_MS = 20000;

@@ -29,7 +29,12 @@ function log(t) { if (!G) return; G.last = t; G.history.push(t); if (!/^Effect Â
  
   io.log(t); if (G.history.length > 800) G.history.shift(); }   // web host: sound per line (13e-host.js)
 
-function mkInst(id) { return { uid: ++UID, id, mirage: false, cores: 0, soul: false, exhausted: false, under: [], summonedTurn: 0, bpMod: 0, inSoulState: false }; }
+function mkInst(id) {
+  const i = { uid: ++UID, id, mirage: false, cores: 0, soul: false, exhausted: false, under: [], summonedTurn: 0, bpMod: 0, inSoulState: false };
+  const k = CARDS[id];
+  if (k && k.type === 'Brave' && (k.families || []).includes('Imagine')) { let ex = false; Object.defineProperty(i, 'exhausted', { enumerable: true, get: () => ex && !isImagine(i), set: v => { ex = !!v; } }); }      // an Imagine Brave never exhausts (cpuRev 4)
+  return i;
+}
 function newPlayer(key, name, cpu, counts) {
   const all = [];
   for (const [id, n] of Object.entries(counts)) for (let i = 0; i < n; i++) all.push(mkInst(id));
@@ -66,7 +71,7 @@ function cpuWantsRedraw(hand, p) {
 function newGame(deckA, deckB, format) {
   format = format || FORMAT;
   return {
-    format, cpuRev: 3, steps: format === 'standard' ? STEPS_STANDARD : STEPS,
+    format, cpuRev: 4, steps: format === 'standard' ? STEPS_STANDARD : STEPS,
     p: { player: newPlayer('player', SIM ? 'Sim A' : 'You', SIM && !SIM_HUMAN, deckA), opponent: newPlayer('opponent', SIM ? 'Sim B' : 'CPU', true, deckB) },
     step: 0, turnNo: 0, active: 'player', next: 'player', over: false, winner: null, busy: true,
     last: 'Match started.', history: [], turnResolver: null, burstQ: [], evQ: []

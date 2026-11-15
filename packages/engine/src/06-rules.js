@@ -93,48 +93,6 @@ function bpOf(i) { const k = lvIndex(i); if (k < 0) return 0; const b = i.asSpir
 const bpMods = i => turnAllStamp(i) + (i.bpMod || 0) + bpBattle(i) + staticBp(i) + braveBp(i) + (ocActive(i) ? CARDS[i.id].overCount.bp : 0);
 /* Over Count (Eternal manual p. 60): active while the owner's Count meets the card's OC condition, whatever the Spirit's Lv; adds its BP like a combined Brave */
 function ocActive(i) { const oc = CARDS[i.id] && CARDS[i.id].overCount; if (!oc || !G) return false; const o = ownerOf(i); return !!o && o.count >= oc.count; }
-/* Brave (manual p. 34-36): a combined Brave (inst.brave) adds its BP+ and symbol to the Spirit; one Brave per Spirit; no cost to combine or separate */
-const braveBp = i => (i.brave ? CARDS[i.brave.id].brave.bp : 0);
-/* Saga Brave (manual p. 38): a Brave with "brave.nexus" may also combine with a Grandwalker Nexus whose name matches; a Nexus treated as a Spirit cannot be braved (p. 69 Q1) */
-function braveFits(b, s) {
-  const bc = CARDS[b.id].brave, k = CARDS[s.id];
-  if (!bc || b === s || s.brave) return false;
-  if (k.type === 'Nexus') return !!bc.nexus && !(G && [G.p.player, G.p.opponent].some(q => q.spirits.includes(s))) && (k.families || []).includes('Grandwalker') && fxMatch(k, { name: bc.nexus.name });      // About Braves Q1 (p. 69): not while treated as a Spirit
-  if (k.type === 'Spirit' && (k.effects || []).some(e => e.trigger === 'STATIC' && e.flag === 'CANT_BRAVE' && (!e.lv || e.lv.includes(lvNo(s))))) return false;      // v554 "can't Brave"
-  return k.type === 'Spirit' && fxMatch(k, { name: bc.name, family: bc.family, costGe: bc.costGe, costLe: bc.costLe });
-}
-const braveTargets = (p, b) => p.spirits.concat(p.nexus).filter(s => braveFits(b, s));
-function combineBrave(p, b, s) {             // from the Field (Spirit form) or straight from the Hand (cost already paid); the Brave's cores move onto the Spirit
-  const nx = CARDS[s.id].type === 'Nexus';   // Saga Brave onto a Grandwalker Nexus: its cores go back to the Reserve first (p. 38)
-  if (removeFrom(p.spirits, b)) { if (nx) { p.reserve.n += b.cores; if (b.soul) p.reserve.soul = true; } else { s.cores += b.cores; if (b.soul) s.soul = true; if (b.exhausted) s.exhausted = true; } }
-  removeFrom(p.hand, b); removeFrom(p.soulState, b);
-  b.cores = 0; b.soul = false; b.exhausted = false; b.heavy = false; b.noAB = false; b.bpMod = 0; b.inSoulState = false; b.mirage = false;
-  s.brave = b;
-  log(`${CARDS[b.id].name} combines with ${poss(p)} ${CARDS[s.id].name} (${nx ? 'Nexus Brave' : 'Brave +' + CARDS[b.id].brave.bp + ' BP'}).`);
-}
-const canSeparate = (p, s) => !!s.brave && CARDS[s.brave.id].levels.length > 0 && reserveTotal(p) + fieldList(p).reduce((n, f) => n + Math.max(0, spare(f)), 0) >= minCores(CARDS[s.brave.id]);
-function separateBrave(p, s) {               // Main Step: the Brave becomes a Spirit again and needs cores for Lv1 (from the Reserve / Field as when summoning)
-  const b = s.brave; if (!b) return false;
-  s.brave = null; p.spirits.push(b);
-  const got = takeCores(p, minCores(CARDS[b.id]), b.uid); b.cores = got.n; b.soul = got.soul;
-  log(`${CARDS[b.id].name} separates from ${poss(p)} ${CARDS[s.id].name}.`);
-  checkDepletion(p);
-  return true;
-}
-const braveAfford = (p, b) => effCost(p, CARDS[b.id]) <= reserveTotal(p) + fieldList(p).reduce((n, f) => n + Math.max(0, spare(f)), 0);
-function braveSummon(p, b, s, plan) {        // Summon a Brave directly combined (manual p. 34): pay its cost, no cores go on the Brave; it is not a Spirit summon
-  const c = effCost(p, CARDS[b.id]);
-  removeFrom(p.hand, b); payCost(p, c, plan);
-  b.summonedTurn = G.turnNo;
-  log(`${who(p)} ${p.cpu ? 'summons' : 'summon'} ${CARDS[b.id].name} (paid ${c}).`);
-  combineBrave(p, b, s); checkDepletion(p);
-}
-function braveRecheck(p, s) {               // the combined Spirit no longer meets the Brave condition: it separates at once (manual p. 35); a Brave that cannot keep Lv1 goes to the Trash (not destroyed)
-  const b = s.brave; if (!b) return;
-  s.brave = null; const ok = braveFits(b, s); s.brave = b; if (ok) return;
-  if (canSeparate(p, s)) { separateBrave(p, s); return; }
-  s.brave = null; p.trash.push(b); log(`${CARDS[b.id].name} separates and goes to the Trash (no cores for Lv1).`);
-}
 /* Tokens (Eternal manual p. 56-57 + official "How to Use Token Cards" page): prepared outside the Deck before the game (no limit per kind,
    not refilled during the game); placed only by "send out" effects, without paying the cost but with cores for at least Lv1 from the
    Field or Reserve (not a summon); on the Field a Token Spirit is a Spirit; when it leaves the Field it returns to the Token supply. */
