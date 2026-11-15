@@ -4,6 +4,19 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.236.0
+- **PF8 owner requests (S1-S4):** Lane K stays paused. No card change: complete 3,213, playable 15,548 / 15,550.
+- Home tile reads "Match"; the CPU deck option reads "Random legal deck"; the Library "Alt Art" chip is gone (alternative art stays in Settings).
+- Randomness: match seeds come from `crypto.getRandomValues`; the Key Card draw weight is 1.2 (a Key copy is 20% likelier than an ordinary card, was 2).
+- Block prompt: one fact per line and a shield silhouette instead of the emoji. Match over: three button sizes (Rematch; Change Deck + Main Menu; a quiet row of six extras), every action kept.
+- Field: the first card starts in the middle of its row (PC: the free slot nearest the centre; phone: the row stays centred); on phone the slide after a card leaves or arrives takes 520 ms (PC 320 ms).
+- Coin toss: black-and-white coin, white HEAD face with a dragon-head silhouette, black TAIL face with a dragon-tail silhouette (game-icons.net, Lorc, CC BY 3.0, `docs/CREDITS.md`), smoother turn, text "HEAD or TAIL".
+- Text: effect text, dialog text and glossary notes are justified with hyphenation; card detail headings put a soft hyphen at CamelCase joins ("Purgatory-Phoenix" at a line break only).
+- Keywords are never shortened: "Mani" reads "Manifest" (156 cards) and about 40 other wiki short names are spelled out from their Fandom Template pages; a number after a keyword ("Rumble 2", "Grand Skill 4") is part of its link.
+- Repo: issue digest workflow (every 3 days, one comment on issue #1), read-only tokens for the workflows that do not push, `SECURITY.md` with the admin-only settings the owner sets on GitHub (not set or verified from here).
+- Tests: new PF8 tests (block prompt, result buttons, field slots, Key Card, name breaks, keyword names, coin); the full quick set ran on the S1-S2 tree: 2 failures (OB-06 expected the old prompt text, fixed; B01 because the source changed during the run); the loop is green on the final tree. CI does not run while the repository is private (billing block), so CI did not check this release.
+- Open (PF8): about 90 keyword chips have no glossary note yet (not tappable); S5 (open PF rows, CPU skill) not started.
+
 ## v0.235.7
 - Lane: PF fix plan (owner order 2026-11-13; Lane K stays paused). No card change: complete 3,213, playable 15,548 / 15,550.
 - **Brave on a Nexus, Family:** a Nexus combined with a Saga Brave now counts as having the Brave's Family for match conditions (manual p. 38-39 as paraphrased in `docs/manual-notes.md`); a braved Spirit gains none (test K35). Other places that read a card's Family directly (52 reads, for example count queries) do not see it yet.
