@@ -132,6 +132,7 @@ html.has-lobbybg #view-lobby>.lob-bg .lob-logo{display:none}
 .lob-ctl{position:absolute;right:18px;bottom:14px;z-index:3;display:flex;gap:8px}
 html:not(.layout-pc) .lob-ctl{right:12px;bottom:8px}
 /* card page (mockup parity): art picker thumbnails, related cards */
+.cp-name{overflow-wrap:anywhere}      /* PF9 item 5: a joined name with no camel-case join (KF-10) still breaks at 300 px instead of overflowing. Revert: delete this line */
 .cp-h{display:block;font-size:.74em;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-bottom:8px}
 .cp-arts{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}
 .cp-art{display:flex;flex-direction:column;align-items:center;gap:4px;width:72px;padding:4px;border:0;background:none;color:inherit;font-size:.66em;cursor:pointer}

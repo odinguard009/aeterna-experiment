@@ -181,7 +181,7 @@ function cardArtSVG(card) {
 const phLong = n => (String(n).split(/\s+/).some(w => w.length >= 9) ? ' data-long="1"' : '');
 function cardFacePlaceholder(card, withCost, col, extra) {
   const bp = card.levels[0] && card.levels[0].bp != null ? card.levels[0].bp + ' BP' : card.brave ? 'Brave +' + card.brave.bp + ' BP' : '';
-  return `<div class="cface ph" style="--card-col:${col}${extra ? ';' + extra : ''}">${cardArtSVG(card)}<div class="ph-name"${phLong(card.name)}>${esc(card.name)}</div><div class="ph-sub">${esc(card.token ? 'Token Spirit' : card.type)} · ${esc(cap(card.symbol))}${withCost ? ' · Cost ' + card.cost : ''}</div><div class="ph-txt">${slashBreak(esc(descText(card.desc).replace(/[⟦⟧]/g, '')))}</div><div class="ph-bp">${bp}</div></div>`;
+  return `<div class="cface ph" style="--card-col:${col}${extra ? ';' + extra : ''}">${cardArtSVG(card)}<div class="ph-name"${phLong(card.name)}>${nameHTML(card.name)}</div><div class="ph-sub">${esc(card.token ? 'Token Spirit' : card.type)} · ${esc(cap(card.symbol))}${withCost ? ' · Cost ' + card.cost : ''}</div><div class="ph-txt">${slashBreak(esc(descText(card.desc).replace(/[⟦⟧]/g, '')))}</div><div class="ph-bp">${bp}</div></div>`;
 }
 function cardFaceHTML(card, withCost, own) {
   const col = `var(--color-${card.symbol})`;
