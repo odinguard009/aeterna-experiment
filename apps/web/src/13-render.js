@@ -22,7 +22,7 @@ function fitNxTags() {
 /* ---------- layout: PC (two field rows) or Phone (one swipeable row) ---------- */
 /* layout is always automatic: PC needs width >= 768px and height >= 620px; wide-but-short screens (landscape phones) use the phone layout */
 // Card names wrap at word and CamelCase boundaries ("Crimson / Dragon / Star"), never in the middle of a word.
-function nameHTML(n) { return esc(n).replace(/([a-z])(?=[A-Z])/g, '$1<wbr>'); }
+function nameHTML(n, hy) { return esc(n).replace(/([a-z])(?=[A-Z])/g, hy ? '$1\u00ad' : '$1<wbr>'); }   // owner 2026-11-15 (PF8 k): headings (hy) get a soft hyphen, a "-" shows only where the line breaks; tiny card faces keep <wbr> (the hyphen's width split short words there)
 const isPC = () => window.innerWidth >= 768 && window.innerHeight >= 480;
 function applyLayout() {
   const pc = isPC(), c = document.documentElement.classList;
@@ -126,7 +126,9 @@ function fieldSlots(key, list, min) {
   for (const f of list) if (!s.includes(f.uid)) { const j = (f.under || []).map(u => s.indexOf(u.uid)).find(i => i >= 0); if (j != null) s[j] = f.uid; }   // Advent first, before the card under it is freed
   for (let i = 0; i < s.length; i++) if (s[i] != null && !live.has(s[i])) s[i] = null;
   if (!isPC()) for (let i = s.length - 1; i >= 0; i--) if (s[i] == null || !live.has(s[i])) s.splice(i, 1);      // owner 2026-11-13 (PF7.2): the phone row closes the hole a card leaves; newcomers go to the end, so nobody else moves
-  for (const f of list) if (!s.includes(f.uid)) { const j = s.indexOf(null); if (j >= 0) s[j] = f.uid; else s.push(f.uid); }
+  if (isPC()) while (s.length < min) s.push(null);
+  const mid = (s.length - 1) / 2, free = () => s.reduce((b, v, i) => v == null && (b < 0 || Math.abs(i - mid) < Math.abs(b - mid)) ? i : b, -1);   // owner 2026-11-15 (PF8 g): the PC newcomer takes the free slot nearest the centre
+  for (const f of list) if (!s.includes(f.uid)) { const j = free(); if (j >= 0) s[j] = f.uid; else s.push(f.uid); }
   if (isPC()) while (s.length > min && s[s.length - 1] == null) s.pop();
   const by = new Map(list.map(f => [f.uid, f]));
   return Array.from({ length: Math.max(min, s.length) }, (_, i) => (s[i] != null && by.get(s[i])) || null);

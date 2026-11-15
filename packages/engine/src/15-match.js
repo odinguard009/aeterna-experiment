@@ -43,7 +43,7 @@ async function startNewGame(opts) {
     if (SIM || W) { first = rng() < 0.5 ? 'player' : 'opponent'; if (W) log('Watching: the CPU plays both sides.'); log(`${G.p[first].name} goes first.`); }
     else if (firstOpt !== 'coin') { first = firstOpt === 'me' ? 'player' : 'opponent'; log(first === 'player' ? 'You go first (set in the match setup).' : 'The CPU goes first (set in the match setup).'); }
     else {
-      const call = await ask({ title: '🪙 Coin Toss', html: '<div class="coin-wrap"><div class="coin-d coin-q" role="img" aria-label="Coin: red HEAD with a dragon head, blue TAIL with a dragon tail">?</div></div>Pick a side: HEAD (red, dragon head) or TAIL (blue, dragon tail). The winner chooses who goes first.', buttons: [{ label: 'HEAD', cls: 'primary', value: 'h' }, { label: 'TAIL', cls: 'primary', value: 't' }] });
+      const call = await ask({ title: '🪙 Coin Toss', html: '<div class="coin-wrap"><div class="coin-d coin-q" role="img" aria-label="Coin: HEAD shows a dragon head, TAIL a dragon tail"></div></div>Pick a side: HEAD or TAIL. The winner chooses who goes first.', buttons: [{ label: 'HEAD', cls: 'primary', value: 'h' }, { label: 'TAIL', cls: 'primary', value: 't' }] });
       const heads = rng() < 0.5, won = (call === 'h') === heads;
       if (won) {
         first = await ask({ title: `Coin: ${heads ? 'HEAD' : 'TAIL'} — you win!`, html: `<div class="coin-wrap"><div class="coin-d ${heads ? 'coin-h' : 'coin-t'}" role="img" aria-label="${heads ? 'HEAD' : 'TAIL'}"></div></div>Do you want to go first or second?`, buttons: [{ label: 'FIRST', cls: 'primary', value: 'player' }, { label: 'SECOND', cls: 'primary', value: 'opponent' }] });

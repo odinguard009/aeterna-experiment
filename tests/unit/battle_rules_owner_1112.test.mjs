@@ -86,7 +86,7 @@ test('OB-06 the block prompt names the symbols the attack takes (BS29-001 LV3: +
   })()`);
   assert.equal(r[0], 2);
   assert.equal(r[1], 3);
-  assert.match(r[2], /\(2 symbols\)/);
+  assert.match(r[2], /· 2 symbols ·/);   // PF8 e: the tidy prompt lists "BP · N symbols · Your Life"
 });
 
 test('OB-07 a braved Spirit takes its own symbols plus the Brave\'s (BS10-007 + BS10-068: 2 Life); unbraved it takes 1', async () => {

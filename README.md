@@ -73,3 +73,4 @@ This repository starts at v0.57.0 with one snapshot commit (2026-10-17); the ear
 
 ## Disclaimer
 Unofficial non-commercial fan project; card names, text and trademarks belong to their owners.
+Coin toss silhouettes: Lorc, game-icons.net (CC BY 3.0); see `docs/CREDITS.md`.

@@ -195,7 +195,7 @@ const LEARN_ANIM = [
       say(0); r.dataset.c = 'low'; r.textContent = '32'; await K.pop(r); await K.wait(600);
       say(1); r.dataset.c = 'ok'; r.textContent = '40'; await K.pop(r); await K.wait(600);
       say(2); r.dataset.c = 'bad'; r.textContent = '40'; await K.shake(r); await K.wait(700); r.remove(); } },
-  { steps: ['Coin toss: HEAD (red) or TAIL (blue)', 'The winner picks who goes first', 'Both players draw 4 cards', 'Turn 1 starts'],
+  { steps: ['Coin toss: HEAD or TAIL', 'The winner picks who goes first', 'Both players draw 4 cards', 'Turn 1 starts'],
     run: async (K, say) => {
       const coin = document.createElement('div'); coin.className = 'ls-coin coin-d coin-q'; K.q('.ls-fx').appendChild(coin);
       say(0); await K.wait(1400); coin.className = 'ls-coin coin-d coin-h'; await K.pop(coin);

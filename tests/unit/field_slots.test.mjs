@@ -46,34 +46,38 @@ for (const [name, vp] of [['PC', { viewport: { width: 1366, height: 768 } }]]) {
   });
 }
 
-test('FS-02 phone (PF3.3): a Nexus deployed after the Spirits and a later Spirit never move each other', async () => {
-  const { ctx, page } = await board({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
-  const sid = await spiritId(page), nid = await nexusId(page);
-  const a = await add(page, sid, 'spirits'), b = await add(page, sid, 'spirits'), c = await add(page, sid, 'spirits'), n = await add(page, nid, 'nexus');
-  const one = await xs(page);
-  const d = await add(page, sid, 'spirits'), two = await xs(page);
-  for (const u of [a, b, c, n]) assert.equal(two[u], one[u], `card ${u} moved after a Spirit arrived`);
-  const m = await add(page, nid, 'nexus'), three = await xs(page);
-  assert.ok(three[m] != null);
-  for (const u of [a, b, c, n, d]) assert.equal(three[u], two[u], `card ${u} moved after a Nexus arrived`);
-  await ctx.close();
-});
+// owner 2026-11-15 (PF8 g): the first card starts in the middle of its row on PC and phone; a render with no arrival or leave moves nobody.
+const rowMid = page => page.evaluate(() => { const r = document.querySelector('#view-playmat .field-row[data-scroll^="player"]').getBoundingClientRect(); return Math.round(r.x + r.width / 2); });
+for (const [name, vp, tol] of [['PC', { viewport: { width: 1366, height: 768 } }, 'slot'], ['phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, 2]]) {
+  test(`FS-02 ${name}: the first card starts in the middle of the row; re-rendering or exhausting a card moves nobody`, async () => {
+    const { ctx, page } = await board(vp);
+    const sid = await spiritId(page);
+    const a = await add(page, sid, 'spirits'), one = await xs(page), mid = await rowMid(page);
+    const w = await page.evaluate(() => Math.round(document.querySelector('#view-playmat .fslot').getBoundingClientRect().width));
+    assert.ok(Math.abs(one[a] - mid) <= (tol === 'slot' ? w : tol), `first card at ${one[a]}, row middle ${mid}`);
+    const b = await add(page, sid, 'spirits'), two = await xs(page);
+    await page.evaluate(() => { BS.G.p.player.spirits[0].exhausted = true; return 1; });
+    const same = await xs(page);
+    for (const u of [a, b]) assert.equal(same[u], two[u], `card ${u} moved without an arrival or a leave`);
+    assert.ok(two[a] < two[b], 'arrival order is kept left to right');
+    await ctx.close();
+  });
+}
 
 // owner 2026-11-13 (PF7.2): on the phone an empty slot no longer stays as a gap between cards: a card that leaves closes up,
-// a new card goes to the end and nobody else moves, starting from a single card.
-test('FS-03 phone: no empty slot between cards; an arrival never moves the others', async () => {
+// a new card goes to the end; the row is centred while it fits (PF8 g).
+test('FS-03 phone: no empty slot between cards; arrival order kept', async () => {
   const { ctx, page } = await board({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const sid = await spiritId(page), nid = await nexusId(page), gaps = () => page.evaluate(() => document.querySelectorAll('#view-playmat .fslot.fgap').length);
   const a = await add(page, sid, 'spirits'), one = await xs(page);
   assert.equal(await gaps(), 0, 'one card: no padding slot');
-  const b = await add(page, sid, 'spirits'), two = await xs(page);
-  assert.equal(two[a], one[a], 'the first card stays when a second arrives');
+  const b = await add(page, sid, 'spirits'), two = await xs(page), slotW = await page.evaluate(() => Math.round(document.querySelector('#view-playmat .fslot').getBoundingClientRect().width) + 8);
+  assert.ok(Math.abs(two[a] - one[a]) <= slotW / 2 + 1, 'while the row fits, an arrival shifts the first card by at most half a slot (centred row, PF8 g)');
   const n = await add(page, nid, 'nexus'); await xs(page); const c = await add(page, sid, 'spirits'), four = await xs(page);
-  for (const u of [a, b]) assert.equal(four[u], two[u], `card ${u} moved after cards arrived`);
+  assert.ok(four[a] < four[b], 'arrival order kept');
   await page.evaluate(() => { BS.G.p.player.spirits.splice(1, 1); return 1; });      // b leaves from the middle
   const left = await xs(page);
   assert.equal(await gaps(), 0, 'the hole closes');
-  assert.equal(left[a], four[a], 'a card before the hole stays');
   const order = Object.entries(left).sort((x, y) => x[1] - y[1]).map(x => x[0]);
   assert.deepEqual(order, [a, n, c], 'the others keep their order');
   await ctx.close();

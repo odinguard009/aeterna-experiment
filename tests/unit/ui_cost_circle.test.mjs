@@ -257,18 +257,18 @@ for (const [name, vp] of Object.entries(ZOOM_SCREENS)) {
     } finally { await ctx.close(); }
   });
 }
-test('Z02 effect lines and the placeholder card text are left-aligned (last line left)', async () => {
+test('Z02 effect lines are justified (last line left); the tiny placeholder card text stays left', async () => {
   const r = await ev(() => { BS.testSetup(); BS.openZoom('BS74-CX03'); const l = getComputedStyle(document.querySelector('#zoom-overlay .fx-line')), t = getComputedStyle(document.querySelector('#zoom-overlay .ph-txt'));
     return [l.textAlign, l.textAlignLast, t.textAlign]; });
-  assert.deepEqual(r, ['left', 'left', 'left']);      // 2026-11-09: left, justified lines left wide gaps on phone
+  assert.deepEqual(r, ['justify', 'left', 'left']);      // owner 2026-11-15 (PF8 j): justified with hyphenation; card-face text left (too narrow)
 });
 test('Z03 long "A/B/C" names get break points after each slash; tags stay intact', async () => {
   const r = await ev(() => { const h = document.querySelector('#zoom-overlay .fx-line').innerHTML; return [/Dragon\/<wbr>Devotee/.test(h), /<\/<wbr>/.test(h)]; });
   assert.deepEqual(r, [true, false]);
 });
-test('Z04 the card detail dialog uses the same left-aligned effect text', async () => {
+test('Z04 the card detail dialog uses the same justified effect text', async () => {
   const r = await ev(() => { const d = document.createElement('div'); d.innerHTML = BS.cardDetailHTML(BS.CARDS['BS74-CX03']); document.body.appendChild(d); const a = getComputedStyle(d.querySelector('.fx-line')).textAlign; d.remove(); return a; });
-  assert.equal(r, 'left');
+  assert.equal(r, 'justify');   // PF8 j
 });
 test('Z05 the enlarged view closes and no page errors', async () => {
   const r = await ev(() => { document.querySelector('#zoom-overlay .zc-close').click(); return document.getElementById('zoom-overlay').classList.contains('active'); });
