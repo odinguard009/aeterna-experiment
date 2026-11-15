@@ -9,6 +9,8 @@
 //   chump-block            blocked with a weaker Spirit although the hit was not lethal
 //   no-block-lethal        did not block a lethal hit although a blocker was ready
 //   idle-summon            Main Step ended with a payable Spirit in Hand and nothing played
+//                          known false positive (seed 5012, 2026-11-15): a second copy of a Spirit already summoned that turn,
+//                          payable at End Step only because battle freed cores; read the log before treating a flag as a bug
 //   idle-attack            ready attacker kept home with no opposing ready blocker, no guard needed
 //   lethal-swing-failed    the CPU attacked for lethal (cpuLethal) and the opponent was still alive at the end of that turn (2026-11-13: all 7 in 30 matches were opposing Flash/Burst defence after unblocked hits, not a CPU pick)
 //   attacker-lost-for-nothing  the attacker died without taking Life or a Spirit (2026-11-13: both in 30 matches were opposing Flash answers, seeds 5006 / 5010, not a CPU pick)
