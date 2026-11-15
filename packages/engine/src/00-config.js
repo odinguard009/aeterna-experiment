@@ -116,6 +116,20 @@ const KEYWORD_GLOSSARY = {
   'COUNT_BREAK': 'Count Break N (when this Spirit attacks): send N cores from your Counter Area to the Void to add the printed effect. Count Break can be used only once per game.',
   'EXCHANGE': 'Exchange: this card in your Hand can trade places, refreshed, with the named Spirit you control at the printed moment (one wording on attack/block once per turn, another as a Flash by putting a Void core on the named Spirit).',
   'ASSEMBLE': 'Assemble N (when summoned, once per turn): reveal N cards from your decktop, summon any number of the named family among them without paying the cost, and put the rest on the deck bottom.',
+  'FLAG_CONTRACT_ADVENT': 'Flag Contract Advent: an Advent that can also stack onto a Nexus meeting the condition (send your Soul Core to the Trash). A Flag Nexus that is not in Soul State needs at least one core on it. It also counts as Advent and Contract Advent.',
+  'SEAL_FLAG_CONTRACT_ADVENT': 'Seal Flag Contract Advent (once per turn per name): a Flag Contract Advent paid by sending your Soul Core to your Life instead of the Trash, so it also counts as Seal; effects that treat the Soul Core as sent to the Trash do not help it.',
+  'ULTRA_CONTRACT_ADVENT': 'Ultra Contract Advent (once per turn per name): stack this from your Hand onto the named target (Soul State or pre-advent included), then send your Soul Core from anywhere, the Trash included, onto it. Cannot target a Spirit that already holds the Soul Core.',
+  'REVERSE_CONTRACT_ADVENT': 'Reverse Contract Advent (once per turn per name): stack this from your Hand onto the named target (Soul State or pre-advent included) by sending your or the opposing Soul Core to the Trash, or by removing one opposing counter.',
+  'FINAL_CONTRACT_ADVENT': 'Final Contract Advent: stack this from your Hand onto your target Ultimate by removing your Soul Core from the game (from your Field or Reserve).',
+  'GRAND_ADVENT': 'Grand Advent: stack this from your Hand onto your target Spirit by sending your Soul Core to the Trash or by moving a core from your Grandwalker Nexus to a Spirit you control.',
+  'TENMA_ADVENT': 'Tenma Advent: a Grand Advent whose Grandwalker Nexus core must come from a Heavenly Demon King family Grandwalker Nexus.',
+  'ULTRA_ADVENT': 'Ultra Advent: stack this from your Hand onto your target Spirit by putting your Soul Core from your Reserve or Trash onto a Spirit of the named family you control.',
+  'ULTRA_THUNDER_ADVENT': 'Ultra Thunder Advent: an Ultra Advent whose Soul Core goes onto a Thunderive family Spirit.',
+  'NEO_CORE_CHARGE': 'Neo-Core Charge (Grandwalker Nexus): when your target Spirit is summoned, +1 core to this Nexus; and once per turn per name, when it is deployed, send three decktop cards to the Trash and +1 core for each target card among them. Advents do not charge it.',
+  'DOUBLE_ULTIMATE_TRIGGER': 'Double Ultimate Trigger: send two cards from the opposing decktop to the Trash; each one cheaper than this Ultimate is a hit. The effect applies per hit, and Double Hit adds more when both hit. One hit is not a guard.',
+  'OCTA_ULTIMATE_TRIGGER': 'Octa Ultimate Trigger: send eight cards from the opposing decktop to the Trash; each one cheaper than this Ultimate is a hit, and the effect applies once per hit.',
+  'BUDDY': 'Buddy: two Spirits can Contract Advent onto the same Contract Spirit, one on its left and one on its right.',
+  'ULTIMATE_UNSHEATHE': 'Ultimate Unsheathe (when summoned): summon any number of the named family Braves from your Hand up to the printed total cost; draw one card for each Brave summoned this way.',
 };
 /* v0.205.1: printed rule words and timing tags that card text shows without explaining them. Own wording (reminders, not rule text);
    effect text marks each word as tappable (11-human.js fxMark) and the Learn glossary lists them. Aliases resolve in glossText (11-human.js). */
