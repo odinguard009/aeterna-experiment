@@ -1,0 +1,23 @@
+# PF8 S5 2026-11-15: CPU level ladder, run by hand. Smart CPU (Normal / Hard) vs legacy CPU (Easy), tools/cpu_smart_bench.mjs,
+# 4 shards x 100 matches per format (disjoint seeds via --from); each shard prints one JSON line. Read the logs; nothing is pushed.
+name: CPU ladder
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ladder:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        format: ['standard', 'eternal']
+        from: ['0', '100', '200', '300']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Smart vs legacy, 100 matches
+        run: NODE_OPTIONS=--max-old-space-size=6144 node tools/cpu_smart_bench.mjs --format ${{ matrix.format }} --matches 100 --from ${{ matrix.from }}
