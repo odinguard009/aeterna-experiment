@@ -238,3 +238,21 @@ test('K35 a Nexus with a Saga Brave also has the Brave\'s Family (manual p. 38-3
     return [!!fam, before, BS.fxMatch(BS.CARDS[br.id], { family: [fam] }, br), BS.fxMatch(BS.CARDS[br.id], { familyAll: [fam] }, br), d.brave === b, BS.fxMatch(BS.CARDS['K-LOW'], { family: ['Creation'] }, d)];`);
   assert.deepEqual(r, [true, false, true, true, true, false]);
 });
+// PF8 S5 BRAVE-LEAVE (manual p. 36, "When a Brave Spirit Leaves the Field": moving the cores is the player's choice): a human is asked after the
+// leave whether to keep the Brave that stayed; "Let it go" sends it to the Spirit's zone with its cores back to the Reserve. The CPU and an
+// old record (rules revision 2) keep it without a prompt.
+test('K37 a human may let a Brave that stayed go with the destroyed Spirit; the CPU and an old record keep it', async () => {
+  const r = await ev(`const run = (cpu, rev, answer) => { P.spirits = []; P.trash = []; P.reserve.n = 10; G.evQ = []; G.burstQ = []; P.cpu = cpu; G.cpuRev = rev;
+      const s = sp('K-LOW'), b = sp('K-SW'); BS.combineBrave(P, b, s); BS.removeSpirit(P, s, 'destroyed', true);
+      const q = G.evQ.filter(e => e.type === 'BRAVE_STAY').length, asked = [];
+      BS.bindHost({ name: 'k37', view() {}, log() {}, async decide(seat, d) { if (d.title && d.title.includes('Token Edge')) { asked.push(d.buttons.map(x => x.label).join('/')); return answer; } return BS.cpuAnswer(seat, JSON.parse(JSON.stringify(d))); } });
+      return { q, asked, b, s }; };
+    const out = [];
+    for (const [cpu, rev, answer] of [[false, 3, false], [false, 3, true], [true, 3, false], [false, 2, false]]) {
+      const { q, asked, b } = run(cpu, rev, answer); const res0 = P.reserve.n; await BS.flushBursts();
+      out.push([q, asked.join(), P.spirits.includes(b), P.trash.includes(b), P.reserve.n - res0]);
+    }
+    BS.bindHost({ name: 'node-board', view() {}, log() {}, async decide(seat, d) { return BS.cpuAnswer(seat, JSON.parse(JSON.stringify(d))); } }); G.cpuRev = 3; P.cpu = true;
+    return out;`);
+  assert.deepEqual(r, [[1, 'Keep it/Let it go', false, true, 1], [1, 'Keep it/Let it go', true, false, 0], [0, '', true, false, 0], [0, '', true, false, 0]]);
+});

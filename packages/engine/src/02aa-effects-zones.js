@@ -41,16 +41,32 @@ function bounceCard(owner, t, to) {                   // return a field card to 
 }
 /* The Spirit leaves the Field: its Brave goes to the same place, or stays as a Spirit when cores for its Lv1 are moved onto it (manual p. 36, "When a Brave Spirit Leaves the Field").
    House reading (no prompt; every caller is synchronous): the Brave stays whenever the Reserve alone pays its Lv1 cores, for both players;
-   it stays refreshed, and in a battle it continues the attack/block (successor(), About Braves Q3, manual p. 69). shortcut: no "let it go" choice, add one with an async leave path. */
+   it stays refreshed, and in a battle it continues the attack/block (successor(), About Braves Q3, manual p. 69).
+   PF8 S5 (BRAVE-LEAVE, rules revision G.cpuRev 3): a human player is asked afterwards at the next event flush (BRAVE_STAY, braveStayOffer) whether to
+   keep it or let it go to the zone the Spirit went to; the CPU keeps it. shortcut: the choice comes after the leave, not inside it (every leave path is
+   synchronous), so an effect that resolves in between sees the Brave on the Field; move it into the leave path if a card ever depends on that. */
 function shedBrave(p, s, zone) {
   const b = s.brave; if (!b) return; s.brave = null;
   const k = CARDS[b.id], need = k.levels && k.levels.length ? minCores(k) : -1;
   if (need >= 0 && CARDS[s.id].type === 'Spirit' && p.reserve.n >= need && G && !G.over) {
     p.reserve.n -= need; b.cores = need; b.soul = false; b.exhausted = false; p.spirits.push(b);
     if (!(G.attacker === s && (k.families || []).includes('Imagine'))) { s.keptBrave = { b, n: G.battleNo }; if (G.attacker === s) G.attacker = b; if (G.blocker === s) G.blocker = b; }      // About Braves Q3: an Imagine Brave does not continue the attack
-    log(`${k.name} stays on the Field as a Spirit (${need} core${need === 1 ? '' : 's'} from the Reserve).`); return;
+    log(`${k.name} stays on the Field as a Spirit (${need} core${need === 1 ? '' : 's'} from the Reserve).`);
+    const zn = ['trash', 'hand', 'deck', 'removed', 'soulState'].find(n => p[n] === zone);
+    if (!p.cpu && G.cpuRev >= 3 && G.evQ && zn) G.evQ.push({ type: 'BRAVE_STAY', key: p.key, inst: b, zone: zn });
+    return;
   }
   zone.push(b); log(`${CARDS[b.id].name} leaves the Field with it.`);
+}
+/* BRAVE-LEAVE: the human keeps the Brave that stayed, or lets it go to the Spirit's zone (its cores back to the Reserve). Not while it fights. */
+async function braveStayOffer(p, b, zn) {
+  if (!G || G.over || !p.spirits.includes(b) || G.attacker === b || G.blocker === b) return;
+  const k = CARDS[b.id], where = zn === 'soulState' ? 'Soul State' : zn === 'deck' ? 'Deck' : zn[0].toUpperCase() + zn.slice(1);
+  const keep = await ask({ title: `⚔ ${k.name}`, peek: true, html: `${esc(k.name)} stayed on the Field as a Spirit with ${b.cores} core${b.cores === 1 ? '' : 's'} from your Reserve. Keep it, or let it go to the ${where} (its cores return to the Reserve)?`, cards: cardIds([b]),
+    buttons: [{ label: 'Keep it', cls: 'primary', value: true }, { label: 'Let it go', cls: 'cancel', value: false }] });
+  if (keep || !p.spirits.includes(b)) return;
+  removeFrom(p.spirits, b); p.reserve.n += b.cores; b.cores = 0; b.exhausted = false; p[zn].push(b);
+  log(`${k.name} leaves the Field (${where}).`); io.view({ type: 'board' });
 }
 /* PF5 match underName (02a fxMatch): the card has a card with one of these names under it (pre-advent / Advent Source) */
 const underHas = (inst, names) => !!inst && (inst.under || []).some(u => [].concat(names).some(n => CARDS[u.id].name.toLowerCase().includes(n.toLowerCase())));

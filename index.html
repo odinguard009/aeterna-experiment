@@ -4245,16 +4245,32 @@ function bounceCard(owner, t, to) {                   // return a field card to 
 }
 /* The Spirit leaves the Field: its Brave goes to the same place, or stays as a Spirit when cores for its Lv1 are moved onto it (manual p. 36, "When a Brave Spirit Leaves the Field").
    House reading (no prompt; every caller is synchronous): the Brave stays whenever the Reserve alone pays its Lv1 cores, for both players;
-   it stays refreshed, and in a battle it continues the attack/block (successor(), About Braves Q3, manual p. 69). shortcut: no "let it go" choice, add one with an async leave path. */
+   it stays refreshed, and in a battle it continues the attack/block (successor(), About Braves Q3, manual p. 69).
+   PF8 S5 (BRAVE-LEAVE, rules revision G.cpuRev 3): a human player is asked afterwards at the next event flush (BRAVE_STAY, braveStayOffer) whether to
+   keep it or let it go to the zone the Spirit went to; the CPU keeps it. shortcut: the choice comes after the leave, not inside it (every leave path is
+   synchronous), so an effect that resolves in between sees the Brave on the Field; move it into the leave path if a card ever depends on that. */
 function shedBrave(p, s, zone) {
   const b = s.brave; if (!b) return; s.brave = null;
   const k = CARDS[b.id], need = k.levels && k.levels.length ? minCores(k) : -1;
   if (need >= 0 && CARDS[s.id].type === 'Spirit' && p.reserve.n >= need && G && !G.over) {
     p.reserve.n -= need; b.cores = need; b.soul = false; b.exhausted = false; p.spirits.push(b);
     if (!(G.attacker === s && (k.families || []).includes('Imagine'))) { s.keptBrave = { b, n: G.battleNo }; if (G.attacker === s) G.attacker = b; if (G.blocker === s) G.blocker = b; }      // About Braves Q3: an Imagine Brave does not continue the attack
-    log(`${k.name} stays on the Field as a Spirit (${need} core${need === 1 ? '' : 's'} from the Reserve).`); return;
+    log(`${k.name} stays on the Field as a Spirit (${need} core${need === 1 ? '' : 's'} from the Reserve).`);
+    const zn = ['trash', 'hand', 'deck', 'removed', 'soulState'].find(n => p[n] === zone);
+    if (!p.cpu && G.cpuRev >= 3 && G.evQ && zn) G.evQ.push({ type: 'BRAVE_STAY', key: p.key, inst: b, zone: zn });
+    return;
   }
   zone.push(b); log(`${CARDS[b.id].name} leaves the Field with it.`);
+}
+/* BRAVE-LEAVE: the human keeps the Brave that stayed, or lets it go to the Spirit's zone (its cores back to the Reserve). Not while it fights. */
+async function braveStayOffer(p, b, zn) {
+  if (!G || G.over || !p.spirits.includes(b) || G.attacker === b || G.blocker === b) return;
+  const k = CARDS[b.id], where = zn === 'soulState' ? 'Soul State' : zn === 'deck' ? 'Deck' : zn[0].toUpperCase() + zn.slice(1);
+  const keep = await ask({ title: `⚔ ${k.name}`, peek: true, html: `${esc(k.name)} stayed on the Field as a Spirit with ${b.cores} core${b.cores === 1 ? '' : 's'} from your Reserve. Keep it, or let it go to the ${where} (its cores return to the Reserve)?`, cards: cardIds([b]),
+    buttons: [{ label: 'Keep it', cls: 'primary', value: true }, { label: 'Let it go', cls: 'cancel', value: false }] });
+  if (keep || !p.spirits.includes(b)) return;
+  removeFrom(p.spirits, b); p.reserve.n += b.cores; b.cores = 0; b.exhausted = false; p[zn].push(b);
+  log(`${k.name} leaves the Field (${where}).`); io.view({ type: 'board' });
 }
 /* PF5 match underName (02a fxMatch): the card has a card with one of these names under it (pre-advent / Advent Source) */
 const underHas = (inst, names) => !!inst && (inst.under || []).some(u => [].concat(names).some(n => CARDS[u.id].name.toLowerCase().includes(n.toLowerCase())));
@@ -11592,7 +11608,7 @@ function cpuWantsRedraw(hand, p) {
 function newGame(deckA, deckB, format) {
   format = format || FORMAT;
   return {
-    format, cpuRev: 2, steps: format === 'standard' ? STEPS_STANDARD : STEPS,
+    format, cpuRev: 3, steps: format === 'standard' ? STEPS_STANDARD : STEPS,
     p: { player: newPlayer('player', SIM ? 'Sim A' : 'You', SIM && !SIM_HUMAN, deckA), opponent: newPlayer('opponent', SIM ? 'Sim B' : 'CPU', true, deckB) },
     step: 0, turnNo: 0, active: 'player', next: 'player', over: false, winner: null, busy: true,
     last: 'Match started.', history: [], turnResolver: null, burstQ: [], evQ: []
@@ -13122,6 +13138,7 @@ async function flushBursts() {                         // queued Bursts and even
     else if (ev.type === 'SOUL_BURST') await soulBurstCheck(G.p[ev.key]);
     else if (ev.type === 'SOUL_DEPLOY') await soulDeployOffer(G.p[ev.key], ev.inst);
     else if (ev.type === 'LEAVE_SUMMON') await leaveSummonOffer(G.p[ev.key], ev.inst);
+    else if (ev.type === 'BRAVE_STAY') await braveStayOffer(G.p[ev.key], ev.inst, ev.zone);
     else if (ev.type === 'BED_SENT') await fireFx(G.p[ev.key], 'BED_SENT', ev.inst, { subject: ev.inst });
     else if (ev.type === 'ALLY_LEAVES') await fireFx(G.p[ev.key], 'ALLY_LEAVES', ev.inst, { subject: ev.inst, byOpp: true, byOppFx: true });
     else if (ev.type === 'REBORN') await rebirthAfter(G.p[ev.key], ev.inst);
@@ -13357,7 +13374,7 @@ function cpuPlayScore(p, h, W = cpuW(p)) {
    the same FUZZ setting (tools/fuzz.mjs, tests/fuzz-cases). Off in normal play. */
 let FUZZ = {};
 /* owner 2026-11-15 (PF8 p): Easy no longer slips at random (it skipped lethal attacks and read as losing on purpose); Easy = the legacy CPU without the smart layer.
-   G.cpuRev (CPU rules revision, kept in records): 1 = before 2026-11-15 (Easy slips, legacy guard without lethal defence), 2 = now.
+   G.cpuRev (rules revision, kept in records): 1 = before 2026-11-15 (Easy slips, legacy guard without lethal defence), 2 = v0.237.0, 3 = the human Brave stay prompt (BRAVE_STAY).
    A record without cpuRev replays as 1, so old records replay as they were played. */
 const cpuSlips = p => !!(G && G.cpuRev < 2 && G.lvl === 'easy' && p.cpu && p.key === 'opponent' && rng() < 0.3);
 function fuzzPick(p, opts) { if (!p || !opts.length || (!FUZZ[p.key] && !cpuSlips(p))) return undefined; const i = Math.floor(rng() * (opts.length + 1)); return i < opts.length ? opts[i] : null; }
@@ -18454,7 +18471,7 @@ async function startNewGame(opts) {
   if (!v.ok && !SIM && !opts.deckA) { await info(`Your deck is not legal in ${fmtName(FORMAT)}`, esc(errSummary(v)) + (v.errors.length > 3 ? '<br>Open the Deck Builder to see all issues.' : '')); io.view({ type: 'screen', id: 'view-deckbuilder' }); return; }
   const my = SESSION;
   const deckB = opts.deckB || (SIM ? (SIM_DECK_B || PRESET_DECK) : cpuDeckFor(FORMAT));
-  G = newGame(deckA, deckB, FORMAT); G.lvl = lvl; G.cpuRev = opts.cpuRev != null ? opts.cpuRev : 2; G.smart = opts.smart != null ? !!opts.smart : (!SIM && lvl !== 'easy');   // 2026-11-09: smart CPU (09b-cpu-smart.js); a recorded game without the flag replays with the old CPU
+  G = newGame(deckA, deckB, FORMAT); G.lvl = lvl; G.cpuRev = opts.cpuRev != null ? opts.cpuRev : 3; G.smart = opts.smart != null ? !!opts.smart : (!SIM && lvl !== 'easy');   // 2026-11-09: smart CPU (09b-cpu-smart.js); a recorded game without the flag replays with the old CPU
   G.payMode = SIM || opts.watch ? 'auto' : (opts.payMode || (SETTINGS.payMode || PAY_DEFAULT));   // 2026-11-09: Manual = the payment dialog always opens for the human; recorded for replay
   G.payPick = !SIM && !opts.watch && (opts.payPick != null ? !!opts.payPick : !!SETTINGS.payPick);   // 2026-11-08: the player chooses which cores pay (the setting); recorded so a replay asks the same questions
   const prof = CPU_PROFILES[opts.prof] ? opts.prof : (!SIM && opts.prof !== null && SETTINGS.cpuRandom ? CPU_PROFILE_NAMES[seed % CPU_PROFILE_NAMES.length] : null);   // v0.137.0: CPU Style "Random" = one fixed style per match, from the seed
