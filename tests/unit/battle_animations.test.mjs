@@ -191,3 +191,32 @@ test('PF9-1b the turn ribbon and the played-card reveal wait for the cue queue a
   assert.ok(t['+ae-magic'] >= t['-ae-rib'] - 30, `reveal ${Math.round(t['+ae-magic'])} ms, ribbon ends ${Math.round(t['-ae-rib'])} ms`);
   assert.deepEqual(r.late, []);
 });
+
+test('PF9-2a a queued card cue is dropped when its card leaves before the cue plays; a cue keeps following a card that stays', async () => {
+  const { page } = await open('pc');
+  await board(page);
+  const r = await page.evaluate(async () => {
+    BS.SETTINGS.anim = 'full'; BS.SETTINGS.speed = 'normal'; BS.render(); BS.aeQueueReset();
+    aeGroup('wait'); aeSlot(400);                                  // something else plays first
+    const f = BS.G.p.player.spirits[0], gone = BS.G.p.opponent.spirits[0];
+    aeGroup('cue'); aeFx('ae-a-lv', anc(gone.uid, { x: 1, y: 1, w: 50, h: 70 }), '', 300); aeFx('ae-a-bp', anc(f.uid, null), '+1', 300);
+    BS.G.p.opponent.spirits.pop(); BS.render();                   // the opponent's card leaves while its cue waits
+    await new Promise(res => setTimeout(res, 550));
+    const bp = document.querySelector('#ae-fx .ae-a-bp'), card = document.querySelector(`[data-a="field"][data-v$=":${f.uid}"]`).getBoundingClientRect();
+    return { lv: document.querySelectorAll('#ae-fx .ae-a-lv').length, bp: !!bp, onCard: bp && Math.abs(parseFloat(bp.style.left) - card.x) < 2 };
+  });
+  assert.deepEqual(r, { lv: 0, bp: true, onCard: true });
+});
+
+test('PF9-2b a core gem reads its start point when its turn comes, not when it was queued', async () => {
+  const { page } = await open('pc');
+  await board(page);
+  const r = await page.evaluate(async () => {
+    BS.SETTINGS.anim = 'full'; BS.SETTINGS.speed = 'normal'; BS.render(); BS.aeQueueReset();
+    let x = 100; aeGroup('wait'); aeSlot(300); setTimeout(() => { x = 400; }, 100);   // the start moves while the gem waits
+    aeGroup('gem'); flyGem(() => ({ x, y: 300, w: 40, h: 40 }), { x: 700, y: 300, w: 40, h: 40 }, 'player', false, 0);
+    await new Promise(res => setTimeout(res, 380));
+    const g = document.querySelector('#ae-fx .ae-a-fly'); return g && Math.round(parseFloat(g.style.left));
+  });
+  assert.equal(r, 400 + 20 - 10);
+});
