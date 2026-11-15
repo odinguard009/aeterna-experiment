@@ -11,8 +11,8 @@
   {
    "match": "=Draw game when both players lose at the same time (Standard CR 1-3-3, not read: the rules KB has no chunk for it and the manual download is refused)",
    "verdict": "open",
-   "source": "Standard Comprehensive Rules 1-3-3 (cited by the v0.22 row; text not read)",
-   "note": "PF5.6 2026-11-13: CR 1-3-3 is not in the rules KB and the manual text could not be fetched (proxy 403); unreachable in play (no card reduces both Lives)."
+   "source": "Standard Comprehensive Rules 1-3-3 (read 2026-11-15 through Firecrawl: when several players meet a victory condition at the same time the game is a draw)",
+   "note": "PF8 S5 2026-11-15: source read; the engine has no draw result yet. Unreachable in play (no card reduces both Lives), so it stays open as a not-built rule."
   },
   {
    "match": "Mandatory Soul Core use (17.0)",
@@ -408,7 +408,7 @@
    "match": "A replaced Mirage returns to the Hand; a replaced Burst goes to the Trash",
    "verdict": "open",
    "source": "ETR:burst-area (Eternal manual p. 49) covers the area only",
-   "note": "PF5.6 2026-11-13. Where a replaced Mirage or Burst goes is not in the manual notes; re-read p. 49."
+   "note": "PF8 S5 2026-11-15: Mirage half confirmed (Eternal manual VER.17.0, Mirage section: reveal the new Mirage, pay its Mirage Cost, return the previously set one to your Hand, set the new one; read through Firecrawl). Burst half still open: the same read found no text on a Burst set over another."
   },
   {
    "match": "(Flash) without a step restriction is usable in the Main Step too; \"(Either Attack Step)\" is Flash Timing only",
