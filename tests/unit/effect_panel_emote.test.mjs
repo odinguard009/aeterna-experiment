@@ -14,7 +14,7 @@ test('EF01 an effect record shows an info pop-up in every animation mode; Off in
   const fire = m => page.evaluate(m => { BS.SETTINGS.anim = m; const id = Object.keys(BS.CARDS)[0]; BS.io.view({ type: 'effect', side: 'player', id, text: 'Draw 1 card', trg: 'SUMMONED' }); return document.querySelectorAll('#ae-fx .ae-eff').length; }, m);
   assert.equal(await fire('full'), 1); await clear();
   assert.equal(await fire('off'), 1);                                   // info, not an animation: it shows even with animations Off
-  assert.equal(await page.locator('#ae-fx .ae-eff .ae-eff-h').innerText(), 'YOU · EFFECT · When Summoned');
+  assert.equal((await page.locator('#ae-fx .ae-eff .ae-eff-h').innerText()).replace(/\s+/g, ' '), 'YOU When Summoned');
   await page.click('#ae-fx .ae-eff-x');
   assert.equal(await page.locator('#ae-fx .ae-eff').count(), 0);        // the X closes it at once
   assert.equal(await fire('off'), 1);

@@ -15,5 +15,9 @@ test('LW-01 whyFor matches the engine log shapes and nothing else', async () => 
   assert.equal(await page.evaluate(() => document.querySelectorAll('.log-list .why').length) >= 1, true);
   await page.click('.log-list .why');
   assert.equal(await page.evaluate(() => !document.querySelector('.log-list .why p').hidden), true);
+  // owner 2026-11-15: the "?" uses the text font (the number font drew it slanted) and turn lines are headers
+  const st = await page.evaluate(() => { BS.G.history.push('— Turn 9: CPU —'); BS.openLogModal(); const i = document.querySelector('.log-list .why>i'), s = getComputedStyle(i);
+    return { orb: /Orbitron/i.test(s.fontFamily), style: s.fontStyle, turn: document.querySelectorAll('.log-list .log-turn').length }; });
+  assert.deepEqual(st, { orb: false, style: 'normal', turn: 1 });
   assert.deepEqual(errors, []); await ctx.close();
 });

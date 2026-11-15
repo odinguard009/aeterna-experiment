@@ -37,6 +37,6 @@ const LOG_WHY = [
 /** the explanation for one log line, or '' */
 function whyFor(t) { for (const [re, s] of LOG_WHY) if (re.test(t)) return s; return ''; }
 function logRowsHTML(lines) {
-  return lines.map(t => { const w = whyFor(t); return w ? `<div class="why" data-a="why" role="button" tabindex="0" aria-expanded="false">${esc(t)}<i aria-hidden="true">?</i><p hidden>${esc(w)}</p></div>` : `<div>${esc(t)}</div>`; }).join('');
+  return lines.map(t => { const w = whyFor(t), tc = /^— Turn /.test(t) ? ' log-turn' : ''; return w ? `<div class="why${tc}" data-a="why" role="button" tabindex="0" aria-expanded="false">${esc(t)}<i aria-hidden="true">?</i><p hidden>${esc(w)}</p></div>` : `<div${tc ? ' class="log-turn"' : ''}>${esc(t)}</div>`; }).join('');
 }
 function whyToggle(el) { const p = el && el.querySelector('p'); if (!p) return; p.hidden = !p.hidden; el.setAttribute('aria-expanded', String(!p.hidden)); }
