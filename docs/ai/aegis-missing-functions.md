@@ -53,7 +53,7 @@ report package (`reportPackage`).
 | U21 | Home cards: resume match, next match, decks, boosters, public replays | Hero and card of the day | M |
 | U22 | Account: avatar crop dialog, preferences synced to the account, deck history | Fixed avatar list, local profile | L |
 | U23 | Beta banner and browser support notice | None | L |
-| U24 | Skip "nothing to do" steps automatically | One auto-pass hit; behaviour not checked | M |
+| U24 | Skip "nothing to do" steps automatically | No auto-skip existed (checked 2026-11-29) | M | **Done, unreleased**: Attack Step only (`14h-autoskip.js`, setting Off by default)
 
 ## C. The plan (PvP paused; each phase ends with tests and one release)
 1. **Engine tools (E1-E4).** E1 draw odds first (pure, testable), then E2 rollback on the port record, E3 clock, E4
