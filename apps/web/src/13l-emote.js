@@ -65,3 +65,11 @@ function emoteSend(i) {
   L.appendChild(d); setTimeout(() => d.remove(), 2000);
   return true;
 }
+
+/** Take back the last board action (2026-11-29, Aegis function E2; engine: takeBack in 15b-replay.js). Offline match against the CPU only. */
+async function uiTakeBack() {
+  if (!G || G.over || !humanCan()) return;
+  const r = takeBack();
+  if (!r.ok) { await uiInfo('Take back', r.reason === 'nothing to take back' ? 'You have not made a move yet, so there is nothing to take back.' : 'You can take a move back while it is your turn.'); return; }
+  stepWarn('Move taken back', G.step || 0);
+}

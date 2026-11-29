@@ -4,6 +4,12 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.243.0
+- **Take back the last move (Aegis function E2).** New UNDO button in the toolbar (PC and phone): rewinds the match to just before your last board action, then hands control back at that decision. Engine part `takeBack()` in `packages/engine/src/15b-replay.js`: replays the port record from the seed up to (not including) your last 'action' answer, serving your answers from the record and the CPU's decisions through `cpuAnswer`; exported from `headless.mjs`. Offline match against the CPU only.
+- Tests: `tests/unit/take_back.test.mjs` (4 tests; deterministic replay checked on 4 seed/deck combinations).
+- Not done / not checked: the legacy `G.rec` input list is not rebuilt, so a match with a take-back is not stored through it; no Settings toggle yet (`SETTINGS.takeBack === false` hides the button); not tested end to end on a real phone or a long real match.
+- Revert: revert the commit.
+
 ## v0.242.0
 - **Draw odds in the Deck Builder (Aegis function E1): the exact chance to have seen your key cards.** Stats tab > Draw odds: tap up to 4 cards of the deck and read the chance of having seen at least one copy in the opening hand and by each of your turns 1-6, plus a row for all of them together; an option redraws a starting hand that has none of them (the engine's once-only redraw). Counts follow the engine: 4-card opening hand, one draw per turn from turn 1 (only the Core Step is skipped), no extra draws from effects. Pure engine part `packages/engine/src/05d-odds.js` (`deckOdds`, no RNG, no game state).
 - Tests: `tests/unit/draw_odds.test.mjs` (closed-form anchors, one copy = cards seen / deck size, the redraw formula, all-keys row, Monte-Carlo agreement within 1.2 points with and without redraw, bad input returns empty).

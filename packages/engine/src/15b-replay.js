@@ -107,6 +107,41 @@ async function runPortRecord(rec, opts) {
   }
   return res;
 }
+/** Take back (2026-11-29, Aegis function E2): undo the last board action of the human seat while a human decision is open.
+ *  The port record is replayed from the seed up to (not including) that action, every human answer served from the record and
+ *  every CPU decision re-derived, exactly as runPortRecord does; then the live host takes the match over at the very decision that
+ *  was open before the dropped action, so the state is identical to the one the player saw then (same log hash). Everything after the
+ *  dropped action (the action, the prompts it opened, the CPU's replies) is gone. Resolves { ok, reason?, dropped } and does not wait for
+ *  the match: the engine continues on its own. Limits: the match keeps its port record (`prec`) but not the legacy input list `rec`, so a
+ *  taken-back match cannot be stored in the replay history from `rec`; an online room is not taken back here. */
+function takeBack() {
+  const g = G, r = g && g.prec;
+  if (!g || g.over || !r || !r.wait) return { ok: false, reason: 'no open decision' };
+  const rec = portRecord(), human = rec.human || ['player'];
+  if (!human.includes(r.wait.s)) return { ok: false, reason: 'the open decision is not the human\'s' };
+  let idx = -1;
+  rec.answers.forEach((a, k) => { if (human.includes(a.s) && a.k === 'action') idx = k; });
+  if (idx < 0) return { ok: false, reason: 'nothing to take back' };
+  const prefix = rec.answers.slice(0, idx), dropped = rec.answers.length - idx, meta = g.meta, fast = REPLAY;
+  SESSION++; io.view({ type: 'reset' });                       // the live host drops its open prompt before the replay host takes over
+  let i = 0, live = null;
+  const handBack = () => { bindHost(live); REPLAY = fast; };
+  live = bindHost({
+    name: 'takeback', view() {}, log() {}, hold: () => null,
+    decide(seat, d) {
+      if (d && d.cpu) return Promise.resolve(cpuAnswer(seat, d));
+      while (i < prefix.length && !human.includes(prefix[i].s)) i++;
+      const a = prefix[i];
+      if (a && a.s === seat && a.k === d.kind) { i++; return Promise.resolve(a.v); }
+      handBack(); io.view({ type: 'board' });                  // the record is used up: the live host asks this decision itself
+      return live.decide(seat, d);
+    }
+  });
+  REPLAY = { fast: true, i: 0, port: true };
+  startNewGame({ seed: rec.seed, deckA: rec.deckA, deckB: rec.deckB, noHistory: true, humanB: human.includes('opponent'), watch: !!rec.watch, keyA: rec.keyA, keyB: rec.keyB, lvl: rec.lvl || 'normal', cpuRev: rec.cpuRev || 1, smart: !!rec.smart, payPick: !!rec.payPick, payMode: rec.payMode || 'auto', first: rec.first || 'coin', prof: rec.prof || null }).catch(e => { if (e !== ABORT) throw e; });
+  if (meta && G) G.meta = meta;                                // the history entry of the match stays the same one
+  return { ok: true, dropped };
+}
 /** Viewer replay (v 1) of a port record: board frames that play back in any later version without the engine. */
 async function viewerReplayOf(rec, opts) {
   const r = await runPortRecord(rec, Object.assign({}, opts, { viewer: true }));

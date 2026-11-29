@@ -88,6 +88,7 @@ document.addEventListener('click', e => {
   else if (a === 'go-play') switchView('view-play');
   else if (a === 'go-settings' || a === 'options') switchView('view-settings');
   else if (a === 'emote') emotePop();
+  else if (a === 'takeback') uiTakeBack();
   else if (a === 'emote-pick') emoteSend(Number(v));
   else if (a === 'options-back') { switchView('view-playmat'); if (G) render(); }
   else if (a === 'shortcuts') shortcutsDialog();
