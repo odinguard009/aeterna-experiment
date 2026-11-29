@@ -876,3 +876,9 @@ body.dp-active #view-playmat{overflow:visible}
 /* browser support notice (U23) */
 #support-bar{position:fixed;left:0;right:0;bottom:0;z-index:90;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 14px;background:#3a2a10;color:#ffe2a8;border-top:1px solid #8a6a2a;font:500 .85rem/1.3 system-ui,sans-serif}
 #support-bar button{background:none;border:0;color:inherit;font-size:1.3rem;line-height:1;cursor:pointer;padding:2px 8px}
+
+/* Learn practice bar (U18) */
+#practice-bar{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 46px);transform:translateX(-50%);z-index:80;max-width:min(94vw,640px);display:flex;gap:10px;align-items:center;padding:8px 12px;background:#0b1a22f2;border:1px solid #2f7a63;border-radius:6px;color:#dff3ea;font:500 .85rem/1.3 system-ui,sans-serif}
+#practice-bar.done{border-color:#3ddc97;background:#0d2a1ff2}
+#practice-bar button{flex:none;background:#1b3a30;border:1px solid #2f7a63;color:inherit;border-radius:4px;padding:4px 10px;cursor:pointer}
+@media (max-width:700px){#practice-bar{top:calc(env(safe-area-inset-top,0px) + 100px)}}

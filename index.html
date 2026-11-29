@@ -2968,6 +2968,10 @@ body.dp-active #view-playmat{overflow:visible}
 .gnt-em{font:700 .8rem/1 system-ui,sans-serif;color:#eaf3f8;border:1px solid #ffffff33}
 #support-bar{position:fixed;left:0;right:0;bottom:0;z-index:90;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 14px;background:#3a2a10;color:#ffe2a8;border-top:1px solid #8a6a2a;font:500 .85rem/1.3 system-ui,sans-serif}
 #support-bar button{background:none;border:0;color:inherit;font-size:1.3rem;line-height:1;cursor:pointer;padding:2px 8px}
+#practice-bar{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 46px);transform:translateX(-50%);z-index:80;max-width:min(94vw,640px);display:flex;gap:10px;align-items:center;padding:8px 12px;background:#0b1a22f2;border:1px solid #2f7a63;border-radius:6px;color:#dff3ea;font:500 .85rem/1.3 system-ui,sans-serif}
+#practice-bar.done{border-color:#3ddc97;background:#0d2a1ff2}
+#practice-bar button{flex:none;background:#1b3a30;border:1px solid #2f7a63;color:inherit;border-radius:4px;padding:4px 10px;cursor:pointer}
+@media (max-width:700px){#practice-bar{top:calc(env(safe-area-inset-top,0px) + 100px)}}
 </style>
 </head>
 <body>
@@ -17531,10 +17535,11 @@ async function learnOpen(i) {
   const go = () => setTimeout(() => learnAnimPlay(i), 30);
   const p = modal({ uiOnly: true, wide: true, title: `Chapter ${i + 1} of ${LEARN_CHAPS.length} · ${titleCase(c[0])}`, html: `<p>${esc(c[1])}</p>${learnAnimHTML(i)}`,
     onPress: v => { if (v === 'replay') { go(); return true; } return false; },
-    buttons: [{ label: 'Replay', cls: 'blue', value: 'replay' }, { label: 'Later', cls: 'cancel', value: null }, { label: done ? 'Read again' : 'Mark as done', cls: 'primary', value: 'done' }] });
+    buttons: [{ label: 'Replay', cls: 'blue', value: 'replay' }].concat(typeof practiceOf === 'function' && practiceOf(i) ? [{ label: 'Practice', cls: 'blue', value: 'practice' }] : [], [{ label: 'Later', cls: 'cancel', value: null }, { label: done ? 'Read again' : 'Mark as done', cls: 'primary', value: 'done' }]) });
   go();
   const r = await p; LS_RUN++;
   if (r === 'done' && !done) learnSave(learnDone().concat(i));
+  if (r === 'practice') { practiceStart(i); return; }
   renderLearn();
 }
 /* ---------------------------------------------------------------------
@@ -19100,6 +19105,49 @@ function supportNotice() {
 }
 setTimeout(() => { try { supportNotice(); } catch (e) { /* optional */ } }, 800);
 /* ---------------------------------------------------------------------
+   v0.244 (unreleased, Aegis function U18): PRACTICE BOARDS in Learn. A chapter with a practice (Summoning, Level up, Attacking) gets a "Practice" button: it
+   opens a small fixture board (loadScenario, 16-events.js) with one goal in a bar at the top; do it on the real board with the real buttons and the chapter is
+   marked as done. Exit leaves the board at any time. The board has no CPU turn: it only teaches the one action. Display + input only.
+   --------------------------------------------------------------------- */
+/** @type {Record<string, any>} */
+const PRACTICE = {
+  'Summoning': { goal: 'Tap the Spirit in your hand and choose Summon.', spec: { turn: 3, step: 4, players: { player: { life: 5, reserve: 3, hand: ['BS76-001'], cpu: false }, opponent: { life: 5, cpu: true } } }, done: () => G.p.player.spirits.length >= 1 },
+  'Level up': { goal: 'Move cores from your Reserve onto the Spirit until it reaches level 2.', spec: { turn: 3, step: 4, players: { player: { life: 5, reserve: 3, spirits: [{ id: 'BS76-001', cores: 1 }], cpu: false }, opponent: { life: 5, cpu: true } } }, done: () => G.p.player.spirits.some(s => lvNo(s) >= 2) },
+  'Attacking': { goal: 'Press Next to reach the Attack Step, then tap your Spirit and attack.', spec: { turn: 3, step: 4, players: { player: { life: 5, reserve: 3, spirits: [{ id: 'BS76-001', cores: 1 }], cpu: false }, opponent: { life: 5, cpu: true } } }, done: () => G.p.opponent.life < 5 },
+};
+/** @type {any} */
+let PRAC = null;      // { name, g, idx, finished }
+/** @param {number} i */
+const practiceOf = i => { const c = LEARN_CHAPS[i]; return c && PRACTICE[c[0]] ? c[0] : null; };
+/** @param {string} html @param {boolean} finished */
+function practiceBar(html, finished) {
+  /** @type {any} */ let b = $('practice-bar');
+  if (!b) { b = document.createElement('div'); b.id = 'practice-bar'; b.setAttribute('role', 'status'); document.body.appendChild(b); }
+  b.className = finished ? 'done' : ''; b.innerHTML = `<span>${html}</span><button type="button" data-a="practice-exit">${finished ? 'Back to Learn' : 'Exit'}</button>`;
+}
+/** @param {number} i */
+function practiceStart(i) {
+  const name = practiceOf(i); if (!name) return false;
+  if (G && !G.over) { uiInfo('Practice', 'Finish or leave the current match first.'); return false; }
+  const r = loadScenario(JSON.parse(JSON.stringify(PRACTICE[name].spec)));
+  if (!r || r.error) { uiInfo('Practice', esc(String((r && r.error) || 'could not start'))); return false; }
+  PRAC = { name, g: G, idx: i }; switchView('view-playmat'); render();
+  practiceBar(`<b>Practice · ${esc(name)}.</b> ${esc(PRACTICE[name].goal)}`, false); return true;
+}
+function practiceExit() {
+  const had = PRAC; PRAC = null; const b = $('practice-bar'); if (b) b.remove();
+  SESSION++; clearPick(); G = null; switchView('view-howto'); if (had && typeof renderLearn === 'function') renderLearn();
+}
+function practiceTick() {
+  if (!PRAC) return;
+  if (G !== PRAC.g || !G) { PRAC = null; const b = $('practice-bar'); if (b) b.remove(); return; }
+  let ok = false; try { ok = !!PRACTICE[PRAC.name].done(); } catch (e) { ok = false; }
+  if (!ok) return;
+  const d = learnDone(); if (!d.includes(PRAC.idx)) learnSave(d.concat(PRAC.idx));
+  practiceBar(`<b>Well done.</b> Chapter "${esc(PRAC.name)}" is marked as done.`, true); PRAC.g = G; PRAC.finished = true;
+}
+setInterval(() => { try { if (PRAC && !PRAC.finished) practiceTick(); } catch (e) { /* optional */ } }, 400);
+/* ---------------------------------------------------------------------
    MATCH START / END
    --------------------------------------------------------------------- */
 /** v0.105.0 (M6 server prep): drops the running match - pending waits, port decisions and seat loops throw ABORT (the
@@ -19420,6 +19468,7 @@ document.addEventListener('click', e => {
   else if (a === 'go-profile') switchView('view-profile');
   else if (a === 'pf-avatars') avatarDialog();
   else if (a === 'learn-open') learnOpen(Number(v));
+  else if (a === 'practice-exit') practiceExit();
   else if (a === 'quiz') quizPlay(Number(v));
   else if (a === 'tut-start') tutStart();
   else if (a === 'tut-skip') tutSkip();

@@ -224,7 +224,7 @@ BUG_REPO, BUG_LABEL, bugURL, bugOpen, bugSend, reportDevice, reportPicture, down
 ## apps/web/src/13q-progress.js (65 lines, ~2.4k tokens) — PROGRESS (v0.134.0, U15): rank, daily missions, achievements and avatars. Everything is derived from the saved match history on this
 RANKS, AVATARS, AVATAR_KEY, AVATAR, dayNo, MISSIONS, ACHIEVEMENTS, rankOf, dailyMissions, setAvatar, avatarDialog, historyDialog, renderProfilePage
 
-## apps/web/src/13r-learn.js (63 lines, ~2.7k tokens) — LEARN (v0.137.0, mockup parity): short chapters (25 since 2026-11-13) with saved progress, a Continue button and a searchable glossary.
+## apps/web/src/13r-learn.js (64 lines, ~2.7k tokens) — LEARN (v0.137.0, mockup parity): short chapters (25 since 2026-11-13) with saved progress, a Continue button and a searchable glossary.
 LEARN_KEY, LEARN_CHAPS, learnDone, learnSave, learnNext, renderLearn, learnOpen
 
 ## apps/web/src/13s-access.js (18 lines, ~0.5k tokens) — v0.138.0 ACCESSIBILITY (mockup "New features"): Text size (Normal / Large / Larger, menu screens) and the keyboard shortcuts list
@@ -287,11 +287,14 @@ KEEP_KEY, replayKeepLoad, replayKeepStore, replayKeepAdd, replayKeepRemove, repl
 ## apps/web/src/14k-comfort.js (62 lines, ~1.2k tokens) — v0.244 (unreleased, Aegis functions U7, U8, U9, U23): COMFORT. Display and input only; the rules and the port record are untouched.
 HAPTIC_PATTERN, hapticFor, WARNED, warnOnce, ATTN, attentionTick, PAD_MAP, PAD_DOWN, padAct, padTick, supportMissing, supportNotice
 
+## apps/web/src/14l-practice.js (43 lines, ~0.9k tokens) — v0.244 (unreleased, Aegis function U18): PRACTICE BOARDS in Learn. A chapter with a practice (Summoning, Level up, Attacking) gets a "Practice" button: it
+PRACTICE, PRAC, practiceOf, practiceBar, practiceStart, practiceExit, practiceTick
+
 ## packages/engine/src/15-match.js (77 lines, ~2k tokens) — MATCH START / END
 closeMatch, startNewGame, matchSummary
 
 ## packages/engine/src/15b-replay.js (151 lines, ~3.5k tokens) — REPLAY RECORDS (v0.85.0, phase F4 = monorepo step M4 part 1; docs/ai/monorepo-plan.md "Design" 2)
 newPortRecord, portRecord, boardSnapshot, reportPackage, runPortRecord, takeBack, viewerReplayOf
 
-## apps/web/src/16-events.js (393 lines, ~8.6k tokens) — EVENTS (delegation)
+## apps/web/src/16-events.js (394 lines, ~8.6k tokens) — EVENTS (delegation)
 hScrollable, HDRAG, GAME_ACTS, gameAct, replayOf, lastReplay, runReplay, loadScenario, testSetup, defBuiltin, BOOT_SPLASH_MS, LOADER_TPL, showLoading, hideLoading, toggleFullscreen, scenarioFromHash

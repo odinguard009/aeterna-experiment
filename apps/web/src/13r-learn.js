@@ -55,9 +55,10 @@ async function learnOpen(i) {
   const go = () => setTimeout(() => learnAnimPlay(i), 30);
   const p = modal({ uiOnly: true, wide: true, title: `Chapter ${i + 1} of ${LEARN_CHAPS.length} · ${titleCase(c[0])}`, html: `<p>${esc(c[1])}</p>${learnAnimHTML(i)}`,
     onPress: v => { if (v === 'replay') { go(); return true; } return false; },
-    buttons: [{ label: 'Replay', cls: 'blue', value: 'replay' }, { label: 'Later', cls: 'cancel', value: null }, { label: done ? 'Read again' : 'Mark as done', cls: 'primary', value: 'done' }] });
+    buttons: [{ label: 'Replay', cls: 'blue', value: 'replay' }].concat(typeof practiceOf === 'function' && practiceOf(i) ? [{ label: 'Practice', cls: 'blue', value: 'practice' }] : [], [{ label: 'Later', cls: 'cancel', value: null }, { label: done ? 'Read again' : 'Mark as done', cls: 'primary', value: 'done' }]) });
   go();
   const r = await p; LS_RUN++;
   if (r === 'done' && !done) learnSave(learnDone().concat(i));
+  if (r === 'practice') { practiceStart(i); return; }
   renderLearn();
 }

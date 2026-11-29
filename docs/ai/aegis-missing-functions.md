@@ -47,7 +47,7 @@ report package (`reportPackage`).
 | U15 | Notifications (bell, inbox, open target) | None | M |
 | U16 | Pack opening simulator with progress and best-pull | Dropped by the owner (2026-11-29): not planned | - |
 | U17 | Story battles with fixed decks and characters | Dropped by the owner (2026-11-29): not planned | - |
-| U18 | Lessons with a briefing, rule references and practice boards | 26 text chapters, quiz, guided match | M |
+| U18 | Lessons with a briefing, rule references and practice boards | 26 text chapters, quiz, guided match | M | **Part done, unreleased:** practice boards for Summoning, Level up, Attacking (`14l-practice.js`); no briefing or rule references.
 | U19 | 11 languages, card text per locale | Dropped by the owner (2026-11-29): not planned | - |
 | U20 | Device handoff by QR code (continue a match on the phone) | None | L |
 | U21 | Home cards: resume match, next match, decks, boosters, public replays | Hero and card of the day | M |
