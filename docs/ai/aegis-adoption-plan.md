@@ -11,7 +11,7 @@ stands in for it.
 Size (TypeScript files): `apps/api` 14,135 files / 2.06 M lines, `apps/web` 3,356 / 389 k, `packages/shared` 476 / 38 k.
 Most of the API is the Digimon card and rules engine (`api/src/cards` 4,790 files, `api/src/engine` 1,803), which
 Aeterna does not need. Read this session: AGENTS.md, ARCHITECTURE and API-CONTRACT (earlier), RANKED.md, ROLES.md,
-TESTING.md (first 60 lines), `MatchClock.ts` (header), and the file lists of `api/src/rooms`, `shared/src/protocol`,
+TESTING.md (first 60 lines), MatchClock.ts (header), and the file lists of `api/src/rooms`, `shared/src/protocol`,
 `web/src/net`, `web/src/screens`, `web/src/game`, `web/src/i18n`, plus subsystem file counts. **Not read:** the code
 bodies of rooms, ranked, tournaments, replays, social, i18n and the UI components. Everything below marked "design" is
 taken from file names and docs; the bodies must be read at the start of each phase.
@@ -20,9 +20,9 @@ taken from file names and docs; the bodies must be read at the start of each pha
 | Aegis (files) | What it does | Aeterna target | Size |
 | --- | --- | --- | --- |
 | `api/src/rooms` (27 src, 41 tests): `AegisRoom`, `MatchClock`, `RollbackHistory`, `QuickMatchPolicy`, `series/*` (rematch, casual series), `guestApproval`, `spectatorRoutes`, `privateRoomRoutes` | room lifecycle, clocks, rollback, rematch, spectators | `apps/server/src/rooms.mjs`, `host.mjs` | L |
-| `shared/src/protocol` (44): typed intents, messages, close codes, `gameMessageLimits.json`, `pacing`, `animationTimings` | wire contract | new `packages/protocol` or `docs/ai/protocol.md` + validators | M |
+| `shared/src/protocol` (44): typed intents, messages, close codes, gameMessageLimits.json, `pacing`, `animationTimings` | wire contract | new `packages/protocol` or docs/ai/protocol.md + validators | M |
 | `web/src/net` (22): `client`, `reconnectSession`, `resumeSeat`, `serverBatches`, `eventIdentity`, `presentedState`, `watchRoomLiveness` | client sync, reconnect, ordered batches | `apps/web/src/13i-online.js` | M |
-| `api/src/ranked` (36) + docs/RANKED.md | BO1 queue, Elo K=32 start 1000, widening search 100 -> 400 (+50 per 30 s), 56-day seasons, tiers, reports, judge review | server `ranked.mjs` + migration 0003 | L |
+| `api/src/ranked` (36) + docs/RANKED.md | BO1 queue, Elo K=32 start 1000, widening search 100 -> 400 (+50 per 30 s), 56-day seasons, tiers, reports, judge review | server ranked.mjs + migration 0003 | L |
 | `api/src/tournaments` (128), `web/src/tournaments` (88), docs/TOURNAMENT_* | brackets, clocks, standings, Discord, exports | later, P5 | XL |
 | `api/src/accounts`, `friends`, `social`, `community`, `messages`, `notifications` | accounts, friends, presence, DMs, community decks | server modules + lobby screens | L |
 | roles (docs/ROLES.md) | `admin`, `judge`, `organizer`; API checks capabilities, not names | `accounts.mjs` roles column | S |
@@ -53,21 +53,21 @@ test (positive + negative), one release. A task that fails twice is dropped and 
 
 - **P0 Engine gate (before any PvP).** Find the seed-6 "Negative core zone" failure (red vs mitra, both seats
   non-CPU). Add a headless test with both seats non-CPU across all deck pairs and seeds 1-20; it must be green.
-- **P1 Two human seats.** Read `AegisRoom.ts`, `QuickMatchPolicy.ts`, `privateRoomRoutes.ts`, `refuseJoin.ts`,
-  `net/reconnectSession.ts`, `resumeSeat.ts`. Build as in the parity plan P1. Add Aegis' room extras that cost little:
+- **P1 Two human seats.** Read AegisRoom.ts, QuickMatchPolicy.ts, privateRoomRoutes.ts, refuseJoin.ts,
+  net/reconnectSession.ts, resumeSeat.ts. Build as in the parity plan P1. Add Aegis' room extras that cost little:
   seat claim refusal reasons, seat transfer close code, spectator access revoke.
 - **P2 In-match UI (offline benefits too).** Read `BoardDecisionRail`, `TargetingSpotlight`, `InspectorActiveBadges`,
   `EffectFocus`, `NarrationStack`, `SidePanelStack`. Build in this order: legal-target spotlight, decision rail,
   active-effects badges in the inspector, match-log unread badge, zone side panels. One screenshot per layout each.
-- **P3 Match functions.** Read `MatchClock.ts` (bank per match, mulligan window, frozen when the opponent is
-  disconnected, backlog cap), `RollbackHistory.ts`, `series/*` (rematch modes), `chat.ts`, `gameMessageLimits.json`.
+- **P3 Match functions.** Read MatchClock.ts (bank per match, mulligan window, frozen when the opponent is
+  disconnected, backlog cap), RollbackHistory.ts, `series/*` (rematch modes), chat.ts, gameMessageLimits.json.
   Build: per-match clock (off by default), surrender, rematch (same decks / swap seats), optional rollback by room
   setting, text chat with the length limit and a mute switch.
-- **P4 Protocol hardening.** Read `protocol/intents.ts`, `isWellFormedIntent.ts`, `messages.ts`, `events.ts`,
-  `eventIdentity.ts`, `serverBatches.ts`. Build `docs/ai/protocol.md`, validators on both sides, ordered batches
+- **P4 Protocol hardening.** Read protocol/intents.ts, isWellFormedIntent.ts, messages.ts, events.ts,
+  eventIdentity.ts, serverBatches.ts. Build docs/ai/protocol.md, validators on both sides, ordered batches
   with `seq` and `stateVersion`, message size limits, `randomKey` shuffles.
-- **P5 Deck and library tools.** Read the deck screens listed above and `docs/DECK_EXPORT.md`,
-  `DECK_SIMULATION.md`. Build: colour/type breakdown, text and image export, famous decks, sleeve/cover picker,
+- **P5 Deck and library tools.** Read the deck screens listed above and docs/DECK_EXPORT.md,
+  DECK_SIMULATION.md. Build: colour/type breakdown, text and image export, famous decks, sleeve/cover picker,
   banlist tooltip, deck simulation (goldfish first, matchup second, using Aeterna's CPU sims).
 - **P6 Social and live.** Read `friends`, `social`, `spectatorRoutes`, `LiveMatchList`, `WatchScreen`, `notifications`.
   Build: friends and invites, presence, live match list, notifications.

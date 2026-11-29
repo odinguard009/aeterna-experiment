@@ -3,7 +3,7 @@
 Owner request, 2026-11-29: Aeterna should have every Aegis function, and for PvP the same architecture, procedures
 and functions. This plan is the order of work. It changes nothing in code by itself.
 
-Sources read this session: Aegis `README.md`, `docs/ARCHITECTURE.md`, `docs/API-CONTRACT.md` (repo
+Sources read this session: Aegis `README.md`, `docs/ARCHITECTURE.md`, docs/API-CONTRACT.md (repo
 vinicius3333/aegis-digimon-tcg, MIT licence, Copyright 2026 Vinícius Luiz). Aeterna: `apps/server/src/rooms.mjs`,
 `host.mjs`, `docs/aegis-study.md`, `docs/ai/monorepo-plan.md`. Not read: Aegis source code, Aegis tests.
 
@@ -52,8 +52,8 @@ Each phase ends with tests and one release. A task that fails twice is recorded 
 ### P2 - Protocol parity
 Typed intent union and typed decisions with `stateVersion`; event stream with `seq` / `batch` / `batchClosed`;
 errors that never reveal hidden identities; `randomKey` for keyed shuffles in new matches; input-record replay
-re-execution through the same path as live play. Write the contract once as `docs/ai/protocol.md`
-(Aeterna's counterpart of `API-CONTRACT.md`).
+re-execution through the same path as live play. Write the contract once as docs/ai/protocol.md
+(Aeterna's counterpart of API-CONTRACT.md).
 
 ### P3 - Match functions
 Surrender, rematch, per-match timer (optional, off by default), match chat (text only, length-limited), reconnect grace.

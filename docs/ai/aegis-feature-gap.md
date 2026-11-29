@@ -52,7 +52,7 @@ Skipped as Digimon-only: App Fusion, DNA digivolution, raising/egg area, memory 
 | 10 | Match timer in the room, set at room creation (`MatchTimer`, `MatchTimerSettings`) | Local turn timer only (`14f`) | M |
 | 11 | Rollback controls (take back a move, optional per room) (`RollbackControls`, `RollbackSettings`) | Not found | M |
 | 12 | Turn order setting, match format setting in the lobby (`TurnOrderSettings`, `MatchFormatSettings`) | `firstTurn`, format exist offline; not per online room | M |
-| 13 | Game animations kit (draw light, card shatter, flights between zones) with a skip setting (`game/ANIMATIONS.md`) | Light animations (`13g`); skip setting exists | L |
+| 13 | Game animations kit (draw light, card shatter, flights between zones) with a skip setting (game/ANIMATIONS.md) | Light animations (`13g`); skip setting exists | L |
 | 14 | One primary action button named for what it does, phase ribbon, coach tip | Study items 3, 5, 6 (2026-11-02); status after v0.239.0 not re-checked | H |
 | 15 | Phone layout as its own design with a bottom hand sheet and kebab menu | Phone layout exists; not re-compared | M |
 
@@ -63,7 +63,7 @@ Skipped as Digimon-only: App Fusion, DNA digivolution, raising/egg area, memory 
 | 17 | Deck export as text and as an image; import from text (`DeckExportModal`, `DeckTextModals`) | Import and an image export path found by grep, not tested | M |
 | 18 | Deck sleeve, cover and artwork pickers | `sleeve|cover` found in code, depth not checked | L |
 | 19 | Publish a deck to the community; famous / random decks; deck guides (`DeckPublishModal`, `community`) | Not found | M |
-| 20 | Deck simulation: matchups of a deck against others (`docs/DECK_SIMULATION.md`) | Not found; Aeterna has CPU sims in `tools/` | M |
+| 20 | Deck simulation: matchups of a deck against others (docs/DECK_SIMULATION.md) | Not found; Aeterna has CPU sims in `tools/` | M |
 | 21 | Banlist tooltip on cards, beta-card badge | Not verified | L |
 
 ### Online and social
@@ -73,9 +73,9 @@ Skipped as Digimon-only: App Fusion, DNA digivolution, raising/egg area, memory 
 | 23 | Live match list and watch screen, spectator code form (`LiveMatchList`, `WatchScreen`) | Spectators exist, no list | M |
 | 24 | Friends, friend invites, presence, direct messages (`friends`, `messages`, `social`) | Not found | M |
 | 25 | Notifications | Not found | L |
-| 26 | Ranked ladder with a profile section (`ranked`, `docs/RANKED.md`) | Local rank only | M |
+| 26 | Ranked ladder with a profile section (`ranked`, docs/RANKED.md) | Local rank only | M |
 | 27 | Tournaments with clocks, standings, result export (95 files) | Not found | L |
-| 28 | Guest approval, avatar moderation, roles (`GuestApprovalSettings`, `docs/ROLES.md`) | Not found; needed before public chat | M |
+| 28 | Guest approval, avatar moderation, roles (`GuestApprovalSettings`, docs/ROLES.md) | Not found; needed before public chat | M |
 | 29 | Match chat | Not found | M |
 
 ### Learning, collection, content
@@ -86,7 +86,7 @@ Skipped as Digimon-only: App Fusion, DNA digivolution, raising/egg area, memory 
 | 32 | Trophy cabinet shown on the profile (`achievements`) | Achievements exist locally | L |
 | 33 | Replay annotations and voice notes, replay library (`replays`, 58 files) | Replay viewer for the last 3 matches | M |
 | 34 | Pack opening / booster box simulator (57 files) | Not found | L |
-| 35 | Bug forum and feedback with the match replay attached (`bugs`, `docs/FEEDBACK.md`) | Bug report opens a GitHub issue form; no replay attached | M |
+| 35 | Bug forum and feedback with the match replay attached (`bugs`, docs/FEEDBACK.md) | Bug report opens a GitHub issue form; no replay attached | M |
 | 36 | **11 languages** with card names and card text per language (`i18n`, `docs/LOCALIZATION.*`) | Not found | M |
 | 37 | Email sign-in, account preferences synced to the account | Magic link and Discord exist; preference sync not verified | M |
 
