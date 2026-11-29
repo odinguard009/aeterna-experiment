@@ -32,10 +32,10 @@ report package (`reportPackage`).
 | --- | --- | --- | --- |
 | U1 | Take back a move (needs E2), shown as a button when enabled | None | H |
 | U2 | Drag a card to play it (`dragIntents`) | None (tap menus only) | H | **Done, unreleased** (`14g-drag.js`; mouse tested, real touch not)
-| U3 | Legal-target glow, decision rail, effect source marks and active-effect badges in the inspector | Only in Learning Hints / effect panel | H |
+| U3 | Legal-target glow, decision rail, effect source marks and active-effect badges in the inspector | CORRECTED 2026-11-29: mostly exists. `webPick` lights the legal targets (`.pickable`), dims the rest and shows a pick bar with the question; the card detail shows live state and marks (`liveStatusHTML`, `marksText`). Missing: a persistent bar for non-field prompts (they stay dialogs), effect source marks | L |
 | U4 | Card confirmation mode (never / only costly / always) | None | H | Note 2026-11-29: a hand tap already opens a menu with the card and its actions (`openHandModal`), so U4 only makes sense together with U2 (drag to play).
-| U5 | Card hover preview and zoom, press-and-hold gesture | None found | H |
-| U6 | Cost preview before paying (what stays in the Reserve) | Payment dialog only | M |
+| U5 | Card hover preview and zoom, press-and-hold gesture | CORRECTED 2026-11-29: exists on PC (card panel follows the pointer, `13k-cardpanel.js`; magnifier button and zoom on every card). Missing: press-and-hold on a phone (replaced by the magnifier on purpose, v0.31) | L |
+| U6 | Cost preview before paying (what stays in the Reserve) | PARTLY exists: the hand menu says "You pay N (after reduction)" and the Pay button shows the cost; missing: what stays in the Reserve after paying | L |
 | U7 | Keyboard and gamepad control of the arena with on-screen prompts | Keyboard shortcuts in a few screens only | M |
 | U8 | Haptics on a phone | None | L |
 | U9 | Music with a custom picker; low-time warning, turn-attention sound, decision ping | Sound effects only (`13e-host.js`) | M |
