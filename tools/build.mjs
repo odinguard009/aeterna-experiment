@@ -121,7 +121,11 @@ const README_RE = /^Current build: \*\*v[^*]+\*\*.*$/m;
 function readmeLine() {
   const v = rd('packages/engine/src/01-cards.js').match(/const VERSION = '([^']+)'/)[1];
   const { playable: n, total, complete: k } = cardCounts();      // v0.79.0 (A1): complete = every effect runs
-  return `Current build: **v${v}** (${n.toLocaleString('en-US')} of ${total.toLocaleString('en-US')} cards playable, ${k.toLocaleString('en-US')} complete). Download \`aeterna-v${v}.html\` from the [latest release](https://github.com/odinguard009/aeterna-experiment/releases/latest) and open it in Chrome or Edge; release notes are in [CHANGELOG.md](CHANGELOG.md).`;
+  // The newest CHANGELOG section states the complete count the release shipped with; cards finished since then are on main only (2026-11-29 audit).
+  const rel = (rd('CHANGELOG.md').split(/^## v/m)[1] || '').match(/[Cc]omplete ([\d,]+)\b(?! ->)/);
+  const shipped = rel ? Number(rel[1].replace(/,/g, '')) : k;
+  const done = shipped === k ? `${k.toLocaleString('en-US')} complete` : `${shipped.toLocaleString('en-US')} complete in the release, ${k.toLocaleString('en-US')} on main now`;
+  return `Current build: **v${v}** (${n.toLocaleString('en-US')} of ${total.toLocaleString('en-US')} cards playable, ${done}). Download \`aeterna-v${v}.html\` from the [latest release](https://github.com/odinguard009/aeterna-experiment/releases/latest) and open it in Chrome or Edge; release notes are in [CHANGELOG.md](CHANGELOG.md).`;
 }
 // v0.59.7 (C5): release notes live in CHANGELOG.md; its newest "## vX.Y.Z" heading must be the current VERSION.
 const changelogHead = () => (rd('CHANGELOG.md').match(/^## (v\d[\d.]*)\s*$/m) || [, null])[1];

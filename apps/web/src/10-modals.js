@@ -157,11 +157,12 @@ function clearPick() {
   const r = PICK.res; PICK = null; document.documentElement.classList.remove('picking'); $('pick-bar').classList.remove('active'); aeStrip(null); r(null);
 }
 /* the field pick of a 'pick' decision (05b-decide.js); decide() throws ABORT when the match changed meanwhile */
+const pickIcon = html => html.replace(/^(\S+) /, (m, e) => IC_D[e] ? icoSVG(e, 'pk-ic') + ' ' : m);   // owner 2026-11-15: a leading emoji shows as its silhouette (local and online pick bars)
 function webPick(cfg) {
   clearPick();
   return new Promise(res => {
     PICK = { uids: new Set(cfg.uids), mark: cfg.mark, buttons: cfg.buttons || [], res };
-    $('pick-text').innerHTML = String(cfg.text || '').replace(/^(\S+) /, (m, e) => IC_D[e] ? icoSVG(e, 'pk-ic') + ' ' : m);   // owner 2026-11-15: a leading emoji shows as its silhouette
+    $('pick-text').innerHTML = pickIcon(String(cfg.text || ''));
     $('pick-btns').innerHTML = PICK.buttons.map((b, i) => `<button class="modal-btn ${b.cls || ''}" data-pk="${i}">${esc(titleCase(b.label))}</button>`).join('');
     document.documentElement.classList.add('picking'); $('pick-bar').classList.add('active');
     render();

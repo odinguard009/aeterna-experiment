@@ -42,6 +42,7 @@ export async function serve({
 } = {}) {
   const port0 = Number(port) || 0;
   const origin0 = origin.replace(/\/+$/, '');
+  if (!mailer && !/^https?:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/.test(origin0)) console.warn('WARN: no mailer and a non-local ORIGIN (' + origin0 + '): email login hands the link to whoever asks; set a mailer, or ORIGIN to the public https address.');
   let store;
   if (databaseUrl) {
     const { pgStore } = await import('./store-pg.mjs');
