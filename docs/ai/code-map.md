@@ -281,8 +281,8 @@ ASK, autoSkipEmptyAttack, autoSkipTick
 ## apps/web/src/14i-history.js (27 lines, ~0.6k tokens) — v0.244 (unreleased, Aegis function U12): MATCH HISTORY TOOLS. Per-deck results (matches, wins, win rate, average turns) and an export of the whole
 histDeckStats, histCSV, histDeckStatsHTML, histExport
 
-## apps/web/src/14j-replay-keep.js (36 lines, ~0.8k tokens) — v0.244 (unreleased, Aegis function U13): REPLAY LIBRARY. The match history keeps the port record of only the last 3 matches; KEEP (Settings > History)
-KEEP_KEY, replayKeepLoad, replayKeepStore, replayKeepAdd, replayKeepRemove, replayKeepHTML, replayKeepAct
+## apps/web/src/14j-replay-keep.js (47 lines, ~1.1k tokens) — v0.244 (unreleased, Aegis function U13): REPLAY LIBRARY. The match history keeps the port record of only the last 3 matches; KEEP (Settings > History)
+KEEP_KEY, replayKeepLoad, replayKeepStore, replayKeepAdd, replayKeepSetNote, replayKeepRemove, replayKeepHTML, replayKeepAct
 
 ## apps/web/src/14k-comfort.js (73 lines, ~1.4k tokens) — v0.244 (unreleased, Aegis functions U7, U8, U9, U23): COMFORT. Display and input only; the rules and the port record are untouched.
 HAPTIC_PATTERN, hapticFor, WARNED, warnOnce, ATTN, attentionTick, PAD_MAP, PAD_DOWN, padAct, padTick, supportMissing, supportNotice, padHintTick

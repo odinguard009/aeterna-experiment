@@ -31,3 +31,12 @@ test('U13 Settings shows KEEP on a match with a record and lists the kept ones',
   const t = await run(`H.push(mk(1)); replayKeepAdd(0); return histHTML();`);
   assert.match(t, /data-a="rv-keep"/); assert.match(t, /Kept replays \(1\/30\)/); assert.match(t, /data-a="rvk-watch"/);
 });
+
+test('U13 notes: set, trimmed to 200 characters, cleared by an empty text, shown in the list; a bad index changes nothing', async () => {
+  const r = await run(`H.push(mk(1)); replayKeepAdd(0);
+    const a = replayKeepSetNote(0, '  good   opening  '), n1 = replayKeepLoad()[0].note;
+    replayKeepSetNote(0, 'x'.repeat(500)); const n2 = replayKeepLoad()[0].note.length; const html = histHTML();
+    replayKeepSetNote(0, ''); const n3 = replayKeepLoad()[0].note; const bad = replayKeepSetNote(5, 'no');
+    return { a, n1, n2, shown: /rv-note/.test(html), n3, bad };`);
+  assert.deepEqual(r, { a: true, n1: 'good opening', n2: 200, shown: true, n3: undefined, bad: false });
+});

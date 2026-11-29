@@ -884,3 +884,4 @@ body.dp-active #view-playmat{overflow:visible}
 @media (max-width:700px){#practice-bar{top:calc(env(safe-area-inset-top,0px) + 100px)}}
 
 #pad-hint{position:fixed;right:10px;bottom:10px;z-index:70;padding:4px 10px;border-radius:4px;background:#0b1217dd;border:1px solid #2a3b46;color:#cfe3ee;font:600 .72rem/1.2 system-ui,sans-serif;pointer-events:none}
+.rv-note{opacity:.8;font-size:.9em}

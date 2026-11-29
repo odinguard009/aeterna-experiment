@@ -128,7 +128,7 @@ document.addEventListener('click', e => {
   else if (a === 'rv-watch') replayWatch(Number(v));
   else if (a === 'rv-save') replaySave(Number(v));
   else if (a === 'hist-export') histExport();
-  else if (a === 'rv-keep' || a === 'rvk-watch' || a === 'rvk-save' || a === 'rvk-del') replayKeepAct(a, v);
+  else if (a === 'rv-keep' || a === 'rvk-watch' || a === 'rvk-save' || a === 'rvk-note' || a === 'rvk-del') replayKeepAct(a, v);
   else if (a === 'hist-clear') { HISTORY = []; try { localStorage.removeItem(HIST_KEY); } catch (e) { /* blocked */ } renderSettings(); }
   else if (a === 'set-dlimgs') {
     if (IMGDL) { IMGDL.stop = true; return; }
