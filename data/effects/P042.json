@@ -1,0 +1,16 @@
+[
+ {
+  "id": "P042",
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "Flash - High Speed",
+   "This Brave card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Brave must also be from the Reserve.",
+   "When Braved (When Battles)",
+   "When only the opposing Spirit is destroyed by comparing BP, refresh this Spirit."
+  ]
+ }
+]

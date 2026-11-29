@@ -1,0 +1,41 @@
+[
+ {
+  "id": "SD16-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_LOST",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "family": [
+      "Fighting Spirit"
+     ]
+    },
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "MILL_OPP",
+      "n": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD16-007",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) Put a core from the Void to any Nexus you control.",
+   "When Braved (When Brave Attacks) Destroy an opposing Cost 3 or less Spirit."
+  ],
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  }
+ }
+]

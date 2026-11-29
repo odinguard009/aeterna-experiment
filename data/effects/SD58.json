@@ -1,0 +1,25 @@
+[
+ {
+  "id": "SD58-004",
+  "fxComplete": false,
+  "residual": [
+   "[Team: Absolutes]",
+   "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add a “Vo”/“Gt”/“Key”/“Ba”-named card, or a “Producer”-named card to the Hand. Return any remaining cards to either the decktop or deckbottom only."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "yellow",
+    "lv": [
+     2
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ]
+ }
+]

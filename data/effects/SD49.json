@@ -1,0 +1,15 @@
+[
+ {
+  "id": "SD49-005",
+  "fxComplete": false,
+  "residual": [
+   "This card's reduction symbols are also treated as Red/Purple/Green/White/Yellow/Blue.",
+   "During Spirit Brave (When Attacks) When blocked, except via targeting effects, Flash Timing doesn't occur. Also, when only the opposing Spirit/Ultimate is destroyed via BP comparison, send an opposing Life to the Reserve.",
+   "During Nexus Brave Grand Field (Your End Step) Refresh all your \"Galaxian\" family Spirits."
+  ],
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  }
+ }
+]

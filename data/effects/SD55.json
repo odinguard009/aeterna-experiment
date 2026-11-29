@@ -1,0 +1,124 @@
+[
+ {
+  "id": "SD55-004",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "coresLe": 1,
+      "thenDraw": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "coresLe": 1,
+      "thenDraw": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD55-010",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "SD55-010B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] Rebirth3",
+   "When your Red \"Primal\" family Spirit attacks, you can flip this Nexus.",
+   "When you do, you can send a core from your Field/Reserve to this now-Reborn Spirit.",
+   "[LV1] (Your Draw Step)",
+   "Increase the amount of cards you draw by +1.",
+   "After you draw, discard a card from your Hand."
+  ]
+ },
+ {
+  "id": "SD55-011",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] Rebirth3",
+   "When either the opposing Life is reduced, or when this Nexus would leave the Field due to opposing effects, you can flip this Nexus, putting your onto it.",
+   "[LV1][LV2] (Your Main Step)",
+   "When you're summoning a \"Primal\" family Spirit card, this Nexus's symbol is also treated as Red/Purple/Green/White/Yellow/Blue.",
+   "[LV2]",
+   "While your originally Cost 4/5/6 \"Primal\" family Spirit is attacking, the opponent can't activate Burst effects."
+  ],
+  "rebirthTo": "SD55-011B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ },
+ {
+  "id": "SD55-013",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "DRAW_UNTIL",
+       "n": 4,
+       "if": {
+        "not": {
+         "counterGe": 2
+        }
+       }
+      },
+      {
+       "do": "DRAW",
+       "n": 3,
+       "if": {
+        "counterGe": 2
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 3000
+    }
+   }
+  }
+ },
+ {
+  "id": "SD55-TX01",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Attacks) Draw a card. Also, the opponent can't activate Burst effects.",
+   "[LV2][LV3] Rebirth5 When either the opposing Life is decreased or this Spirit would leave the field due to the opponent, you can flip this Spirit, putting your onto it."
+  ],
+  "rebirthTo": "SD55-TX01B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ }
+]

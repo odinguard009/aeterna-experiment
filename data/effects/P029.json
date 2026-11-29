@@ -1,0 +1,16 @@
+[
+ {
+  "id": "P029",
+  "brave": {
+   "bp": 2000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "Destroy an opposing Cost 3 or less Spirit.",
+   "When Braved (When Brave Attacks)",
+   "The opponent can only use Magic cards with the same color as symbols on their field."
+  ]
+ }
+]

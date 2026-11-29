@@ -1,0 +1,42 @@
+[
+ {
+  "id": "SD45-013",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "DRAW",
+       "n": 2
+      },
+      {
+       "do": "DESTROY",
+       "bpLe": 10000,
+       "if": {
+        "ctrlFamily": {
+         "any": [
+          "Mega"
+         ],
+         "is": true
+        }
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 3000
+    }
+   }
+  }
+ }
+]

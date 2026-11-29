@@ -1,0 +1,148 @@
+[
+ {
+  "id": "X13-04",
+  "mechanics": [
+   "Heavy Armor"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{ha|Purple/Green/White/Yellow}}",
+   "This Spirit is unaffected by opposing Purple/Green/White/Yellow Spirit/Brave/Nexus/Magic effects.",
+   "[LV1][LV2][LV3] (Opposing Attack Step)",
+   "When an opposing Spirit attacks, refresh a Spirit you control.",
+   "[LV2][LV3] (When Battles)",
+   "By exhausting a White Spirit you control, this Spirit gains +(BP of the exhausted Spirit) BP."
+  ]
+ },
+ {
+  "id": "X13-06",
+  "mechanics": [
+   "Assault"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{Assault|2}} (When Attacks)",
+   "This Spirit can, up to twice per turn, be refreshed by exhausting a Nexus you control.",
+   "[LV2] (When Attacks)",
+   "For each of your Blue symbols, discard a card from the opposing decktop."
+  ]
+ },
+ {
+  "id": "X13-07",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "Destroy any number of opposing Spirits up to a total of 5000 BP, and draw a card for each Spirit destroyed.",
+   "[LV1] (Your Attack Step)",
+   "All your Spirits with Charge gain +1000 BP.",
+   "When Braved (Your Attack Step)",
+   "All your Spirits with Charge gain +1000 BP."
+  ]
+ },
+ {
+  "id": "X13-08",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (Your Attack Step)",
+   "All your Spirits with Rush get +1000 BP.",
+   "When Braved (Your Attack Step)",
+   "All your Spirits with Rush get +1000 BP.",
+   "When Braved {{Assault|1}} (When Brave Attacks)",
+   "This Spirit can, up to once per turn, be refreshed by exhausting a Nexus you control."
+  ]
+ },
+ {
+  "id": "X13-09",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "type": "Magic"
+      },
+      "anyType": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "X13-10",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_DIED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Beach"
+     ]
+    },
+    "if": {
+     "byOpp": true,
+     "lifeLe": 5
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "X13-12",
+  "fxComplete": false,
+  "residual": [
+   "This Brave card can't be summoned unless you discard a Spirit card from your Hand."
+  ],
+  "brave": {
+   "bp": 10000,
+   "costGe": 8
+  }
+ },
+ {
+  "id": "X13-14",
+  "brave": {
+   "bp": 2000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When This Spirit Brave Attacks)",
+   "By destroying a Spirit you control, draw a card. However, you can't activate that Spirit's (When Destroyed) effects."
+  ]
+ },
+ {
+  "id": "X13-15",
+  "brave": {
+   "bp": 2000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When This Spirit Brave Attacks)",
+   "The opponent can send a core from their Reserve to their Life. When cores are sent to the opposing Life via this effect, you can send a core from your Reserve to your Life."
+  ]
+ }
+]

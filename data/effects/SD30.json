@@ -1,0 +1,28 @@
+[
+ {
+  "id": "SD30-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "selfSoul": true
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

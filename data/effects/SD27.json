@@ -1,0 +1,14 @@
+[
+ {
+  "id": "SD27-006",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) Destroy a Brave on an opposing Brave Spirit.",
+   "During Brave (When Attacks) By discarding an opposing Burst, put two cores from the Void to this Spirit/Ultimate."
+  ],
+  "brave": {
+   "bp": 5000,
+   "costGe": 3
+  }
+ }
+]

@@ -1,0 +1,614 @@
+[
+ {
+  "id": "26RSD01-001",
+  "effects": [
+   {
+    "trigger": "ALLY_BATTLE_END",
+    "self": true,
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "handLe": 5
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RSD01-002",
+  "trueRelease": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "self",
+    "attackingOnly": true,
+    "lv": [
+     2
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RSD01-003",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 3000,
+      "if": {
+       "ctrl": {
+        "n": 1,
+        "type": "Spirit",
+        "colors": [
+         "red"
+        ],
+        "exhausted": true
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RSD01-004",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 2,
+      "match": {
+       "family": [
+        "Windfang"
+       ]
+      },
+      "rest": "trash"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RSD01-006",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 2,
+      "toSelf": true
+     }
+    ]
+   },
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SOUL_TRASH_TO",
+      "match": {
+       "family": [
+        "Windfang"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Nexus"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RSD01-007",
+  "trueRelease": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "when": "duringAttack",
+    "once": true,
+    "lv": [
+     1,
+     2
+    ],
+    "cost": {
+     "discard": {
+      "match": {
+       "family": [
+        "Windfang"
+       ]
+      }
+     }
+    },
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 3000,
+      "to": "self",
+      "battle": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 3000
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RSD01-008",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "family": [
+        "Windfang"
+       ]
+      },
+      "diffName": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RSD01-009",
+  "trueRelease": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 5000,
+      "if": {
+       "ctrl": {
+        "n": 1,
+        "type": "Spirit",
+        "family": "Windfang",
+        "exhausted": true
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "self",
+    "attackingOnly": true,
+    "lv": [
+     2
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RSD01-010",
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "when": "yourAttack",
+    "once": false,
+    "lv": [
+     1,
+     2
+    ],
+    "cost": {
+     "exhaustSelf": true
+    },
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 2000,
+      "to": "pick",
+      "battle": true,
+      "attacking": true,
+      "match": {
+       "family": [
+        "Windfang"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "OPP_DESTROYED_FX",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "once": true,
+    "onceKey": "wc",
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 1,
+      "match": {
+       "type": "Spirit"
+      },
+      "onlyCards": true,
+      "one": true
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_DESTROYS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "once": true,
+    "onceKey": "wc",
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 1,
+      "match": {
+       "type": "Spirit"
+      },
+      "onlyCards": true,
+      "one": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RSD01-011",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "family": [
+        "Windfang"
+       ],
+       "costLe": 4
+      },
+      "if": {
+       "ctrl": {
+        "n": 1,
+        "type": "Spirit",
+        "colors": [
+         "red"
+        ],
+        "exhausted": true
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "own",
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "match": {
+     "keyword": "Legacy"
+    },
+    "lv": [
+     2
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RSD01-012",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "DESTROY",
+       "nexus": true,
+       "noTR": true
+      },
+      {
+       "do": "TRASH_CORES_TO",
+       "n": 1,
+       "toReserve": true,
+       "if": {
+        "prev": true,
+        "ctrl": {
+         "type": "Spirit",
+         "colors": [
+          "red"
+         ],
+         "exhausted": true
+        }
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "BP_TARGET",
+       "n": 3000,
+       "to": "pick"
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RSD01-013",
+  "mechanics": [
+   "Legacy"
+  ],
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "REVEAL_PICK",
+       "n": 3,
+       "max": 2,
+       "diffName": true,
+       "match": {
+        "family": [
+         "Windfang"
+        ]
+       },
+       "rest": "bottom"
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "BP_TARGET",
+       "n": 2000,
+       "to": "pick"
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RSD01-014",
+  "soulMagic": "red",
+  "mechanics": [
+   "Soul Magic"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "bpLe": 7000,
+     "if": {
+      "lifeReduced": false
+     }
+    },
+    {
+     "do": "DESTROY",
+     "bpLe": 10000,
+     "if": {
+      "lifeReduced": true
+     }
+    }
+   ]
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RSD01-X01",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 7000
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 2,
+      "match": {
+       "family": [
+        "Windfang"
+       ]
+      },
+      "onlyCards": true,
+      "one": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RSD01-X02",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "trueRelease": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "when": "duringAttack",
+    "once": true,
+    "lv": [
+     1,
+     2
+    ],
+    "cost": {
+     "discard": {
+      "match": {
+       "family": [
+        "Windfang"
+       ]
+      }
+     }
+    },
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 3000,
+      "to": "self",
+      "battle": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "Windfang"
+       ]
+      },
+      "rest": "trash"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ }
+]

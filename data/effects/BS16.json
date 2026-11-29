@@ -1,0 +1,999 @@
+[
+ {
+  "id": "BS16-001",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 3000,
+      "if": {
+       "burstSet": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS16-003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "ATTACK_SPIRIT",
+      "state": "refreshed",
+      "kind": "spirit"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS16-005",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After an opposing Spirit/Brave's (When Summoned) effect resolves}} If you control any \"Supreme Hero\"/\"Great General\" family Spirit, summon this Spirit card.",
+   "[LV2][LV3] Flash - (Your Attack Step) By discarding a Red card from your Hand, during this battle, the symbol of a \"Supreme Hero\"/\"Great General\" family Spirit you control becomes two Red symbols."
+  ]
+ },
+ {
+  "id": "BS16-006",
+  "mechanics": [
+   "Awaken"
+  ],
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "cpuSkip": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "AWAKEN"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2][LV3] Flash - (Either Attack Step) By sending two cores from this Spirit to your Trash, destroy an opposing 4000 BP or less Spirit."
+  ]
+ },
+ {
+  "id": "BS16-008",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "OWN_LIFE_TO_VOID",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 6000,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS16-011",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "name": "Kinkokaku"
+      },
+      "from": "trash"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS16-013",
+  "mechanics": [
+   "Immortality"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Immortality|Cost 4/5}} (Either Attack Step) You can summon this Spirit card from the Trash when your Cost 4/5 Spirit is destroyed.",
+   "[LV1][LV2] (When Summoned) When summoned via Immortality, destroy a Brave on an opposing Brave Spirit."
+  ]
+ },
+ {
+  "id": "BS16-015",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW_TO",
+      "n": 3
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Great General",
+        "Zombie"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS16-016",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "IMMORTALITY",
+    "to": "self",
+    "costIn": [
+     3,
+     4
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS16-017",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "perSource": "own",
+      "perMatch": {
+       "type": "Spirit",
+       "family": "Spiritual Beast"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS16-018",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Spirit is Destroyed by the Opponent}} Destroy an exhausted opposing Spirit. After this effect resolves, if this Burst activated when a Purple Spirit was destroyed, summon this Spirit card.",
+   "[LV1][LV2][LV3] Flash - (When Battles) By discarding a \"Supreme Hero\"/\"Great General\" family Spirit card from your Hand, destroy an opposing exhausted Cost 6 or less Spirit."
+  ]
+ },
+ {
+  "id": "BS16-019",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "coresLe": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS16-022",
+  "mechanics": [
+   "High Speed"
+  ],
+  "highSpeed": true,
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS16-023",
+  "mechanics": [
+   "High Speed"
+  ],
+  "highSpeed": true,
+  "effects": [
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     2,
+     3
+    ],
+    "attackingOnly": true,
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS16-024",
+  "effects": [
+   {
+    "trigger": "ALLY_BATTLE_WIN",
+    "lv": [
+     2
+    ],
+    "match": {
+     "family": [
+      "Supreme Hero",
+      "Great General"
+     ],
+     "noUlt": true
+    },
+    "attackingOnly": true,
+    "actions": [
+     {
+      "do": "REFRESH",
+      "to": "subject"
+     }
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "bp": 1000,
+    "to": "self",
+    "perCores": true,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS16-026",
+  "mechanics": [
+   "High Speed"
+  ],
+  "highSpeed": true,
+  "fxComplete": false,
+  "residual": [
+   "[LV2] (When Battles) When only the opposing Spirit is destroyed by comparing BP, by returning a Spirit you control with High Speed/Violent High Speed to your Hand, put two cores from the Void to your Reserve."
+  ]
+ },
+ {
+  "id": "BS16-027",
+  "mechanics": [
+   "Burst"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 10000
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Spirit is Destroyed by the Opponent}} If the opponent controls any \"Supreme Hero\"/\"Great General\" family Spirit, summon this Spirit card.",
+   "[LV2][LV3] (When Attacks) When an opposing Spirit is destroyed, exhaust all opposing Spirits in the same family as that Spirit."
+  ]
+ },
+ {
+  "id": "BS16-029",
+  "effects": [
+   {
+    "trigger": "ALLY_BATTLE_WIN",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "name": [
+      "Mibrock"
+     ],
+     "noUlt": true
+    },
+    "blockingOnly": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     }
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS16-030",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS16-031",
+  "mechanics": [
+   "Ice Wall"
+  ],
+  "effects": [
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     2
+    ],
+    "blockingOnly": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "MAGIC_WALL",
+    "to": "self",
+    "colors": [
+     "red",
+     "blue"
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS16-032",
+  "mechanics": [
+   "Ice Wall"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] {{iw|White/Yellow}} (Opposing Turn) When the opponent uses a White/Yellow Magic effect, by exhausting this Spirit, negate that effect.",
+   "[LV2] All your White Spirits get +1000 BP."
+  ]
+ },
+ {
+  "id": "BS16-033",
+  "mechanics": [
+   "Heavy Armor"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned) You can summon a Brave card from your Hand, without paying the cost.",
+   "When Braved [LV2][LV3] {{ha|Red/White/Yellow}} This Spirit is unaffected by opposing Red/White/Yellow Spirit/Brave/Nexus/Magic effects."
+  ]
+ },
+ {
+  "id": "BS16-036",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Life is reduced}}",
+   "Summon this Spirit card.",
+   "[LV1][LV2][LV3] {{iw|Red/Purple/Green/White}} (Opposing Turn)",
+   "When the opponent uses a Red/Purple/Green/White Magic effect, by exhausting this Spirit, negate that effect.",
+   "When Braved [LV2][LV3] (Your Attack Step)",
+   "When your Spirit with Ice Wall attacks, return to the Hand an opposing Spirit with the same color as that Spirit's Ice Wall."
+  ]
+ },
+ {
+  "id": "BS16-038",
+  "mechanics": [
+   "Brilliance"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] When your \"Magician\" family Spirit is destroyed by the opponent, draw a card.",
+   "[LV2] Brilliance (When Attacks) At the end of the battle, return all Magic card you used during this battle to the Hand."
+  ]
+ },
+ {
+  "id": "BS16-040",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "per": {
+       "family": "Magician",
+       "max": 4,
+       "type": "Spirit"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS16-042",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Life is reduced}} If you control any \"Divine Spirit\" family Spirit, summon this Spirit card.",
+   "[LV2][LV3] (Your Attack Step) When the opposing Life is reduced, return a Magic card from your Trash to the Hand.",
+   "[LV3] (When Attacks) By discarding one of your Bursts, during this battle, this Spirit can't be blocked."
+  ]
+ },
+ {
+  "id": "BS16-048",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 3
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS16-049",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 1000,
+      "per": {
+       "type": "Hand",
+       "side": "opp"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS16-051",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 4,
+      "match": {
+       "type": "Nexus"
+      },
+      "rest": "trash"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS16-052",
+  "mechanics": [
+   "Assault"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] {{Assault|1}} (When Attacks) This Spirit can, up to once per turn, be refreshed by exhausting one of your Nexuses.",
+   "[LV2] (When Attacks) When only the opposing Spirit is destroyed by comparing BP, destroy an opposing non-\"Supreme Hero\"/\"Great General\" family Spirit."
+  ]
+ },
+ {
+  "id": "BS16-054",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Life is reduced}} If your Life is three or less, summon this Spirit card.",
+   "[LV1][LV2][LV3] (When Summoned) Destroy an opposing \"Supreme Hero\" family Spirit.",
+   "[LV2][LV3] (Your Attack Step) When your \"Supreme Hero\"/\"Great General\" family Spirit attacks, the opponent can't block unless they send two cores from their Reserve to their Trash."
+  ]
+ },
+ {
+  "id": "BS16-055",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "[When Braved] (When this Brave Spirit Attacks) Return a Red Spirit card without a Burst effect from your Trash to the Hand, and destroy an opposing Nexus."
+  ]
+ },
+ {
+  "id": "BS16-056",
+  "brave": {
+   "bp": 5000,
+   "family": [
+    "Supreme Hero",
+    "Great General"
+   ]
+  },
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "allTargets": true,
+      "each": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "coresLe": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS16-057",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "highSpeed": true,
+  "effects": [
+   {
+    "trigger": "BATTLE_WIN",
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ],
+    "braved": true
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS16-058",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) During this turn, neither player can summon a Spirit through Burst effects.",
+   "[When Braved] Heavy Armor: Red/Green/White- This Spirit is unaffected by opposing Spirit/Brave/Nexus/Magic effects of the listed colors."
+  ]
+ },
+ {
+  "id": "BS16-059",
+  "brave": {
+   "bp": 4000,
+   "costGe": 5
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CANT_BLOCK_OPP"
+     }
+    ],
+    "braved": true
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS16-060",
+  "brave": {
+   "bp": 5000,
+   "family": [
+    "Supreme Hero",
+    "Great General"
+   ]
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) Discard five cards from your decktop. Then, you can deploy a Nexus card from your Trash, without paying the cost.",
+   "When Braved (When Brave Attacks) By destroying a Nexus you control, discard cards from the opposing decktop, equal to the cost of the destroyed Nexus."
+  ]
+ },
+ {
+  "id": "BS16-074",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After an opposing Spirit/Brave's (When Summoned) effect resolves}}",
+   "Draw a card, and destroy an opposing 6000 BP or less Spirit.",
+   "Then by paying the cost, activate this card's Flash effect.",
+   "Flash",
+   "During this turn, give a \"Supreme Hero\" family Spirit you control: \"(When Attacks) When only the opposing Spirit is destroyed by comparing BP, send cores from the opposing Life to their Reserve equal to the number of symbols on this Spirit.\""
+  ]
+ },
+ {
+  "id": "BS16-076",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Spirit is destroyed by the Opponent}}",
+   "Send cores from an opposing Spirit to their Reserve until one core remains.",
+   "Then by paying the cost, activate this card's Flash effect.",
+   "Flash",
+   "Destroy an opposing Brave Spirit.",
+   "Or, destroy a Brave on an opposing Brave Spirit."
+  ]
+ },
+ {
+  "id": "BS16-078",
+  "mechanics": [
+   "Burst"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BP_PLUS",
+     "n": 2000,
+     "to": "own"
+    }
+   ]
+  },
+  "fxComplete": true,
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "if": {
+    "lifeLe": 2
+   },
+   "actions": [
+    {
+     "do": "SUMMON_HAND",
+     "match": {
+      "type": "Spirit",
+      "color": "green"
+     },
+     "from": "hand"
+    }
+   ],
+   "thenFlash": true
+  }
+ },
+ {
+  "id": "BS16-079",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 3000
+  },
+  "fxComplete": false,
+  "residual": [
+   "Main Target a Spirit with Ice Wall you control. During this turn, the targeted Spirit can't be blocked by opposing Spirits with the same color as its Ice Wall."
+  ]
+ },
+ {
+  "id": "BS16-080",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Life is reduced}}",
+   "Return an opposing Spirit to the Hand.",
+   "Then, by paying the cost, activate this card's Flash effect.",
+   "Flash",
+   "Destroy an opposing Spirit that reduced your Life during this battle.",
+   "Or, destroy an opposing Spirit that reduced your Life when this Burst activates."
+  ]
+ },
+ {
+  "id": "BS16-081",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "DISCARD_ALL_HAND"
+      },
+      {
+       "do": "DRAW",
+       "n": 3
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 3000
+    }
+   }
+  },
+  "fxComplete": true,
+  "effects": null
+ },
+ {
+  "id": "BS16-082",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Life is reduced}}",
+   "Target a family.",
+   "Refresh all your Spirits in the targeted family.",
+   "Then by paying the cost, activate this card's Flash effect.",
+   "Flash",
+   "During this turn, when resolving battles, compare the levels instead of BP.",
+   "The Spirit with the lower level is destroyed.",
+   "If both Spirits have the same level, both are destroyed."
+  ]
+ },
+ {
+  "id": "BS16-083",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After Your Spirit is Destroyed by the Opponent}}",
+   "Destroy any number of opposing Spirits up to a total cost of the Spirit you control which was destroyed when this Burst activated.",
+   "Then, by paying the cost, activate this card's Flash effect.",
+   "Flash",
+   "During this turn, give all your \"Supreme Hero\"/\"Great General\" family Spirits +4000 BP."
+  ]
+ },
+ {
+  "id": "BS16-084",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "GRANT_FLAG",
+     "flag": "BLOCK_EXHAUSTED",
+     "match": {
+      "symbolsGe": 2
+     },
+     "all": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS16-X01",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Life is reduced}} Summon this card without paying the cost.",
+   "[LV2][LV3] (When Attacks) You can reveal one of your Bursts. If that card's Burst condition is {{Burst|con|After an opposing Spirit/Brave's (When Summoned) effect resolves}}, activate it. If it is of other conditions, return it to the deckbottom.",
+   "[LV3] (After Your Burst Activates) Refresh this Spirit."
+  ]
+ },
+ {
+  "id": "BS16-X03",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Life is reduced}} If your Life is at three or less, summon this Spirit card.",
+   "Flash- Violent High Speed (Either Attack Step) When there are five or more cores in your Trash, by putting all cores from your Trash to your Field/Reserve in any way you like, summon this Spirit card from your Hand, without paying the cost."
+  ]
+ },
+ {
+  "id": "BS16-X04",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[ Burst: After your Spirit is destroyed by the opponent ] If this Burst activated when a White Spirit is destroyed, summon this Spirit card.",
+   "[LV1][LV2][LV3] (Opposing Attack Step) At the end of the step, if the opponent did not attack at least once during this turn, send an opposing Life to the Reserve. This effect cannot bring the opposing Life to zero. This effect can only be used once per turn.",
+   "When Braved [LV2][LV3] (Opposing Attack Step) When the number of cards in the opposing Hand is increased, discard an opposing Burst."
+  ]
+ },
+ {
+  "id": "BS16-X06",
+  "mechanics": [
+   "Assault"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{Assault|8}} (When Attacks) This Spirit can, up to eight times per turn, be refreshed by exhausting one of your Nexuses.",
+   "[LV2][LV3] (When Attacks) At the end of battle, you can deploy a Nexus card from your Trash, without paying the cost.",
+   "[LV3] (When Attacks) The opponent can't use Magic cards."
+  ]
+ }
+]

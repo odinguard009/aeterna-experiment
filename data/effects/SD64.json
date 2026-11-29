@@ -1,0 +1,189 @@
+[
+ {
+  "id": "SD64-CP01",
+  "mechanics": [
+   "Double Ultimate Trigger"
+  ],
+  "summonIf": {
+   "ctrl": {
+    "n": 1,
+    "type": "Ultimate"
+   }
+  },
+  "fxComplete": false,
+  "residual": [
+   "Double Ultimate Trigger For each Ultimate Trigger hit, this Ultimate gains an extra Red symbol. Double Hit Also, when it hits twice, destroy every opposing 5000 BP or less Spirit. wutb",
+   "[LV4][LV5][LV6] Ultimate Energy (Your Attack Step) Besides \"Ultimate-Mugendragon\", every \"Incarnate\"/\"Next Generation\" family Ultimate you control gains an extra Red symbol."
+  ]
+ },
+ {
+  "id": "SD64-RV003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 3000
+     },
+     {
+      "do": "BP_PLUS",
+      "n": 3000,
+      "if": {
+       "ctrl": {
+        "n": 1,
+        "type": "Ultimate"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD64-RV004",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1
+    ],
+    "colors": [
+     "purple"
+    ],
+    "symbol": true,
+    "color": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "colors": [
+     "red"
+    ],
+    "symbol": true,
+    "color": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     3
+    ],
+    "colors": [
+     "white"
+    ],
+    "symbol": true,
+    "color": true
+   }
+  ]
+ },
+ {
+  "id": "SD64-RV005",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 3000
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "ctrl": {
+        "n": 1,
+        "type": "Ultimate"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD64-RV009",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "DRAW",
+       "n": 2
+      },
+      {
+       "do": "DRAW",
+       "n": 1,
+       "if": {
+        "ctrl": {
+         "n": 1,
+         "type": "Ultimate"
+        }
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 1000
+    }
+   }
+  }
+ },
+ {
+  "id": "SD64-RV010",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY_TOTAL",
+     "total": 5000
+    },
+    {
+     "do": "RETURN_TRASH",
+     "match": {
+      "type": "Spirit"
+     },
+     "if": {
+      "prev": true
+     }
+    }
+   ]
+  }
+ }
+]

@@ -27,3 +27,6 @@ assert not [i for i, n in ids.items() if n > 1], 'duplicate IDs'
 os.makedirs(os.path.join(root, '..', 'build'), exist_ok=True)
 json.dump(allc, open(os.path.join(root, '..', 'build', 'all-cards.json'), 'w', encoding='utf-8', newline=''), indent=1, ensure_ascii=False)
 print(len(allc), 'cards in', len(data), 'Saga files ->', 'build/all-cards.json')
+# S1: refresh the generated effect view (data/effects/<SET>.json) from the Saga files just written
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import subprocess; subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'effect_view.py')], check=True)

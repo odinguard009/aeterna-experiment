@@ -1,0 +1,15 @@
+[
+ {
+  "id": "P069",
+  "brave": {
+   "bp": 5000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "☼[ Burst: After Your Life is Decreased ]",
+   "Summon this Brave card.",
+   "[When Braved] (When This Spirit Brave Attacks) When this Spirit's attack reduced the opposing Life, send a core from the opposing Life to the Reserve."
+  ]
+ }
+]

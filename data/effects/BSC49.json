@@ -1,0 +1,345 @@
+[
+ {
+  "id": "BSC49-051",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1]",
+   "You can brave this Spirit condition Brave with a Brave you control.",
+   "During Brave (When Attacks)",
+   "You can activate one of the (When Attacks) effects written on one of your Braves as this Spirit's effect."
+  ]
+ },
+ {
+  "id": "BSC49-052",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "(Once per Turn: Same Name) When this card is sent to the Trash from deck by your Red effect, you can add it to the Hand.",
+   "During Brave (Your Attack Step)",
+   "Effects of all opposing Spirits destroyed by this Spirit's effect can't activate.",
+   "During Brave (When Attacks)",
+   "Destroy an opposing 6000 BP or less Spirit, and draw a card."
+  ]
+ },
+ {
+  "id": "BSC49-053",
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "When summoning this card, if there is any Magic card with Field on the opposing Field, this card becomes Cost 3.",
+   "[LV1] (When Summoned)",
+   "Destroy an opposing 10000 BP or less Spirit. Then, you can discard a Magic card on the opposing Field."
+  ]
+ },
+ {
+  "id": "BSC49-054",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "(Once per Turn: Same Name) When your \"Devotee\" & \"Galaxian\" family Spirits are summoned, you can summon this card from the Hand by paying Cost 5 ( (Six-Color Core) (Six-Color Core) (Six-Color Core) (Six-Color Core)).",
+   "During Brave (When Attacks)",
+   "When opposing 8000 BP or more Spirits/Ultimates are destroyed, for each target destroyed, you can send an opposing Life to the Reserve."
+  ]
+ },
+ {
+  "id": "BSC49-055",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "(Once per Turn: Same Name) When this card is revealed from the deck by your Red/White Spirit/Nexus effect, you can add it to the Hand. Or, you can summon it by paying 3 ( (Red Core) (Six-Color Core)).",
+   "[LV1] (When Summoned)",
+   "Ignoring the BP+ of Braves, destroy opposing 5000 BP or less Spirits and Nexuses, up to a total of two. This \"BP Destruction effect\" can't be prevented by opposing effects."
+  ]
+ },
+ {
+  "id": "BSC49-056",
+  "brave": {
+   "bp": 2000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "You can draw a card.",
+   "During Brave (When Attacks)",
+   "Destroy an opposing exhausted Spirit."
+  ]
+ },
+ {
+  "id": "BSC49-057",
+  "brave": {
+   "bp": 2000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "You can reveal two cards from your decktop. Among them, add a card to the Hand. Discard any remaining card. Then, you can send a core from any of your Grandwalker Nexus or opposing Grandwalker Nexus to the Void.",
+   "During Brave (When Attacks)",
+   "Return a Cost 6 or less Spirit card from your Trash to the Hand."
+  ]
+ },
+ {
+  "id": "BSC49-058",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "You can return an \"Astral Soul\"/\"Astral Deity\"/\"Galaxian\" family Spirit card from your Trash to the Hand.",
+   "During Brave True-Curse (Your Turn)",
+   "When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
+  ]
+ },
+ {
+  "id": "BSC49-059",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "(Once per Turn: Same name) When your \"Dark Snake\" family Spirits would leave the Field due to opposing effects, by discarding a card from your Hand, return this card from your Trash to the Hand.",
+   "[LV1] (When Summoned)",
+   "You can destroy a Spirit you control, and when destroys, the opponent destroys a Spirit they control. This effect can't be prevented by \"Armor\"-named effects."
+  ]
+ },
+ {
+  "id": "BSC49-060",
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "(Once per Game: Same Name) During your Main Step, by banishing a card from your Hand, summon this card from the Trash.",
+   "[LV1] (When Summoned)",
+   "You can send three cores from the opposing Field to the Reserve. When this effect depletes, you can draw two cards.",
+   "During Brave (When Attacks)",
+   "You can send two cores from the opposing Field to the Reserve. When this effect depletes, during this battle, this Spirit gains an extra Purple symbol."
+  ]
+ },
+ {
+  "id": "BSC49-061",
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "Flash - High Speed",
+   "This card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Brave must also be from the Reserve.",
+   "During Brave (When Attacks/Blocks)",
+   "When only the opposing Spirit/Ultimate is destroyed by comparing BP, refresh this Spirit."
+  ]
+ },
+ {
+  "id": "BSC49-062",
+  "brave": {
+   "bp": 2000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "You can discard your entire Hand (at least one card). When you've done so, draw a card for each card in the opposing Hand.",
+   "During Brave",
+   "Once per turn, when the opposing Hand increases, or cards are put onto the opposing Removed Zone, this Spirit can refresh."
+  ]
+ },
+ {
+  "id": "BSC49-063",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 2,
+      "oppChooses": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC49-064",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "You can summon a Green/White Spirit card from your Hand/Removed Zone, without paying the cost. However, any (When Summoned) effects of that Spirit don't activate.",
+   "During Brave (When Attack/Blocks)",
+   "While braved to a \"Concluser\"/\"Galaxian\" family Spirit, this Spirit gains an extra Green symbol. Also, for each symbol this Spirit has, heavy exhaust an opposing Spirit."
+  ]
+ },
+ {
+  "id": "BSC49-065",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After an opposing Spirit/Ultimate attacks}}",
+   "Summon this card without paying the cost.",
+   "[LV1] (When Summoned)",
+   "Until the next opposing Refresh Step, an opposing Spirit can't refresh.",
+   "During Brave",
+   "This Spirit is unaffected by opposing Brave/Nexus effects."
+  ]
+ },
+ {
+  "id": "BSC49-066",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "You can return an opposing Spirit to the Hand.",
+   "During Brave (Opposing Attack Step)",
+   "When an opposing Spirit/Ultimate attacks, this Spirit can refresh. When you've done so, you can put a core from the Void to this Spirit."
+  ]
+ },
+ {
+  "id": "BSC49-067",
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "During this turn, all your Brave Spirits can't be blocked.",
+   "During Brave {{ha|Purple/Yellow}}",
+   "This Spirit is unaffected by opposing Purple/Yellow Spirit/Brave/Nexus/Magic effects."
+  ]
+ },
+ {
+  "id": "BSC49-068",
+  "brave": {
+   "bp": 7000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1]",
+   "All your Spirits/Braves can't be destroyed by opposing effects.",
+   "During Brave",
+   "This \"Concluser\"/\"Galaxian\" family Spirit gains: \"{{ia|Red/Blue}} This Spirit can't be blocked, and is unaffected by opposing Red/Blue Spirit/Brave/Nexus/Magic effects.\""
+  ]
+ },
+ {
+  "id": "BSC49-069",
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Brave (When Attacks/Blocks)",
+   "Exhaust an opposing Nexus. Then, during this turn, effects of all opposing exhausted Nexuses can't activate.",
+   "During Brave Holy Life (When Attacks)",
+   "When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
+  ]
+ },
+ {
+  "id": "BSC49-070",
+  "brave": {
+   "bp": 5000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Accel|Cost 4 ( (Yellow Core) (Yellow Core) (Six-Color Core))}}",
+   "Return an opposing LV3 Spirit/Ultimate to the deckbottom. After this effect resolves, put this card onto the Removed Zone. Or, pay one cost to summon it.",
+   "During Brave Flash - (When Attacks)",
+   "Once per turn, you can discard five cards from your decktop. When you've done so, put a core from the Void to your Life, and during this turn, this Spirit can't be blocked by opposing LV2/LV3 Spirits."
+  ]
+ },
+ {
+  "id": "BSC49-071",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When this card would be discarded by an opposing \"deck discarding effect\", before sending it to the Trash, you can summon it. Also, during this turn, your deck can't be discarded from.",
+   "During Brave (When Attacks)",
+   "You can reveal a card from your decktop. If that's a Magic card/card with Accel, you can immediately use one of its Flash effects, without paying the cost. Add any remaining card to the Hand."
+  ]
+ },
+ {
+  "id": "BSC49-072",
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1]",
+   "This Spirit-condition Brave with one core on it can't attack/block.",
+   "During Brave",
+   "This Spirit is treated as a Spirit with no printed effects."
+  ]
+ },
+ {
+  "id": "BSC49-073",
+  "brave": {
+   "bp": 5000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "You can draw three cards. When you've done so, discard two cards from your Hand.",
+   "During Brave",
+   "When you draw via your \"Devotee\"/ \"Astral Soul\"/ \"Galaxian\" family effect, the opponent can't activate any \"when draw/when increase Hand\" effects."
+  ]
+ },
+ {
+  "id": "BSC49-074",
+  "brave": {
+   "bp": 6000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "(Once per Turn: Same Name) When your \"Devotee\" & \"Galaxian\" family Spirits are summoned, you can summon this card from the Hand by paying Cost 5 ( (Six-Color Core) (Six-Color Core) (Six-Color Core) (Six-Color Core)).",
+   "During Brave (When Attacks)",
+   "By discarding six cards from your decktop, this Spirit gains +6000 BP. When any \"Astral Deity\"/\"Galaxian\" family Spirit card is discarded via this effect, this Spirit refreshes."
+  ]
+ }
+]

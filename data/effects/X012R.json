@@ -1,0 +1,53 @@
+[
+ {
+  "id": "X012R",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SET_BURST"
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "self",
+    "lv": [
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false,
+     "burstSet": true
+    }
+   }
+  ],
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "mechanics": [
+   "Burst"
+  ]
+ }
+]

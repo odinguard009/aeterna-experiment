@@ -1,0 +1,3006 @@
+[
+ {
+  "id": "26RCB01-001",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "GAIM"
+       ],
+       "type": "Spirit"
+      },
+      "rest": "bottom",
+      "diffName": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-002",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 3000
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "when": "eitherAttack",
+    "once": true,
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 3000,
+      "to": "pick",
+      "battle": true,
+      "coreFromSelf": true,
+      "match": {
+       "name": [
+        "Kamen Rider Bravo"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-003",
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "when": "eitherAttack",
+    "once": true,
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 3000,
+      "to": "pick",
+      "battle": true,
+      "coreFromSelf": true,
+      "match": {
+       "name": [
+        "Kamen Rider Baron"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-004",
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "when": "eitherAttack",
+    "once": true,
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 3000,
+      "to": "pick",
+      "battle": true,
+      "coreFromSelf": true,
+      "match": {
+       "name": [
+        "Kamen Rider Gaim",
+        "Kamen Rider Zangetsu"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-005",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "self",
+    "attackingOnly": true,
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "ctrl": {
+        "n": 1,
+        "type": "Spirit",
+        "family": "GAIM",
+        "other": true,
+        "nexus": true
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-007",
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "when": "eitherAttack",
+    "once": true,
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 3000,
+      "to": "pick",
+      "battle": true,
+      "coreFromSelf": true,
+      "match": {
+       "name": [
+        "Kamen Rider Zangetsu"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "when": "eitherAttack",
+    "once": true,
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 3000,
+      "to": "pick",
+      "battle": true,
+      "coreFromSelf": true,
+      "match": {
+       "name": [
+        "Kamen Rider Baron"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-008",
+  "mechanics": [
+   "Form Change"
+  ],
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN"
+    ],
+    "once": true,
+    "sameName": true,
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "FORM_CHANGE",
+      "match": {
+       "name": [
+        "Gaim"
+       ]
+      },
+      "costIn": [
+       6
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "ctrl": {
+        "n": 1,
+        "type": "Spirit",
+        "family": "GAIM",
+        "other": true,
+        "nexus": true
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-009",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "familyAll": [
+        "GAIM",
+        "Kamen"
+       ]
+      },
+      "diffName": true,
+      "if": {
+       "ctrl": {
+        "type": "Spirit",
+        "family": "GAIM",
+        "exhausted": true
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RCB01-011",
+  "mechanics": [
+   "Form Change"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 3000,
+      "if": {
+       "not": {
+        "viaFormChange": true
+       }
+      }
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 6000,
+      "if": {
+       "viaFormChange": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN"
+    ],
+    "once": true,
+    "sameName": true,
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "FORM_CHANGE",
+      "match": {
+       "name": [
+        "Gaim"
+       ]
+      },
+      "costIn": [
+       8
+      ]
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-012",
+  "mechanics": [
+   "Clash"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "MUST_BLOCK",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-013",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "ctrl": {
+      "n": 1,
+      "type": "Both",
+      "family": "GAIM",
+      "other": true
+     }
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "n": 2,
+      "bpLe": 2000
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "when": "duringAttack",
+    "once": false,
+    "lv": [
+     2
+    ],
+    "cost": {
+     "exhaustOwn": {
+      "kind": "spirit",
+      "match": {
+       "name": [
+        "Kamen Rider Gaim",
+        "Kamen Rider Gridon"
+       ]
+      }
+     }
+    },
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 5000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RCB01-014",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "GAIM"
+       ],
+       "costLe": 6
+      },
+      "rest": "bottom"
+     }
+    ]
+   },
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SHOW_RETURN",
+      "max": 1,
+      "match": {
+       "family": [
+        "GAIM"
+       ],
+       "costLe": 6,
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "REFRESH",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-015",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 5000,
+      "if": {
+       "not": {
+        "ctrl": {
+         "n": 1,
+         "type": "Spirit",
+         "name": "Kamen Rider Gaim",
+         "exhausted": true
+        }
+       }
+      }
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 5000,
+      "if": {
+       "ctrl": {
+        "n": 1,
+        "type": "Spirit",
+        "name": "Kamen Rider Gaim",
+        "exhausted": true
+       }
+      }
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 5000,
+      "if": {
+       "ctrl": {
+        "n": 1,
+        "type": "Spirit",
+        "name": "Kamen Rider Gaim",
+        "exhausted": true
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-016",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "MUST_BLOCK",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     2
+    ],
+    "attackingOnly": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "ctrl": {
+        "n": 1,
+        "type": "Spirit",
+        "family": "GAIM",
+        "other": true
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-017",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 4000
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 4000
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-018",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 1,
+      "match": {
+       "family": [
+        "ZEZTZ"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-019",
+  "mechanics": [
+   "Form Change"
+  ],
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN"
+    ],
+    "once": true,
+    "sameName": true,
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "FORM_CHANGE",
+      "match": {
+       "name": [
+        "Nox"
+       ]
+      },
+      "costIn": [
+       5
+      ]
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-020",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SHOW_RETURN",
+      "max": 1,
+      "match": {
+       "family": [
+        "ZEZTZ"
+       ]
+      }
+     },
+     {
+      "do": "DESTROY",
+      "coresLe": 2,
+      "exhaustedOnly": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-021",
+  "mechanics": [
+   "Form Change"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "to": "self",
+    "attackingOnly": true,
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN"
+    ],
+    "once": true,
+    "sameName": true,
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "FORM_CHANGE",
+      "match": {
+       "name": [
+        "Nox"
+       ]
+      },
+      "costIn": [
+       6
+      ]
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-022",
+  "trueRelease": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 3,
+      "exhaustedOnly": true
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SHOW_RETURN",
+      "max": 1,
+      "match": {
+       "family": [
+        "ZEZTZ"
+       ]
+      },
+      "drawEach": true
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "viaFormChange": true,
+       "prev": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-023",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "upgrade": {
+       "when": "viaFC",
+       "soul": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SHOW_RETURN",
+      "max": 1,
+      "match": {
+       "family": [
+        "ZEZTZ"
+       ]
+      }
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 5,
+      "exhaustedOnly": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-024",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN"
+    ],
+    "once": true,
+    "sameName": true,
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "FORM_CHANGE",
+      "match": {
+       "name": [
+        "Zeztz"
+       ]
+      },
+      "costIn": [
+       7
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "untilOne": true,
+      "costLe": 5
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-025",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 2000,
+      "to": "pick"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-026",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "RYUKI"
+       ],
+       "type": "Spirit"
+      },
+      "rest": "bottom",
+      "diffName": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-027",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 1,
+      "if": {
+       "allHave": {
+        "family": "RYUKI"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-028",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "SUMMON_SYMBOL",
+    "color": "white",
+    "n": 1,
+    "match": {
+     "name": [
+      "Kamen Rider Ouja"
+     ]
+    },
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     1,
+     2
+    ],
+    "blockingOnly": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "bpLe": 3000,
+      "refreshedOnly": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-030",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SHOW_RETURN",
+      "max": 2,
+      "match": {
+       "family": [
+        "RYUKI"
+       ],
+       "color": "white"
+      },
+      "drawEach": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-031",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "allHave": {
+      "family": "RYUKI"
+     }
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    },
+    "match": {
+     "name": [
+      "Kamen Rider Ryuki"
+     ],
+     "noUlt": true
+    },
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 2000,
+      "to": "pick",
+      "battle": true,
+      "attacking": true
+     },
+     {
+      "do": "SYMBOL_TARGET",
+      "n": 2,
+      "color": "white",
+      "lock": true,
+      "picked": true,
+      "if": {
+       "prev": true,
+       "pickedCostIn": [
+        8
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-032",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "optional": true,
+    "match": {
+     "name": [
+      "Kamen Rider Knight"
+     ]
+    },
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 2000,
+      "to": "pick",
+      "battle": true
+     },
+     {
+      "do": "GRANT_WIN_BOUNCE",
+      "costIs": 8,
+      "bpLe": 5000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RCB01-034",
+  "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     1,
+     2
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "bpLe": 4000
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-035",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_START_ATTACK",
+    "lv": [
+     1,
+     2
+    ],
+    "noStack": true,
+    "optional": true,
+    "if": {
+     "allHave": {
+      "family": "RYUKI"
+     }
+    },
+    "actions": [
+     {
+      "do": "MUST_ATTACK_OPP"
+     }
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "USE_FLASH",
+      "match": {
+       "family": [
+        "RYUKI"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RCB01-036",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "if": {
+       "controlName": "Kamen Rider Zolda"
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-037",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "trueRelease": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "bpLe": 4000
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "self",
+    "blockingOnly": true,
+    "lv": [
+     2
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-038",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 4,
+      "match": {
+       "familyAll": [
+        "RYUKI",
+        "Kamen"
+       ],
+       "type": "Spirit",
+       "costLe": 8
+      },
+      "also": {
+       "family": [
+        "RYUKI"
+       ],
+       "type": "Magic"
+      },
+      "rest": "bottom"
+     }
+    ]
+   },
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "all": true,
+      "match": {
+       "family": [
+        "RYUKI"
+       ],
+       "type": "Spirit"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RCB01-039",
+  "mechanics": [
+   "Level Up"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "firstAttack": true
+    },
+    "actions": [
+     {
+      "do": "TREAT_LV2",
+      "self": true,
+      "battle": true
+     }
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "firstBlock": true
+    },
+    "actions": [
+     {
+      "do": "TREAT_LV2",
+      "self": true,
+      "battle": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RCB01-041",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "EX-AID"
+       ],
+       "type": "Spirit"
+      },
+      "rest": "bottom",
+      "diffName": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-042",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "own",
+    "fightingOnly": true,
+    "if": {
+     "attackStep": true
+    },
+    "match": {
+     "keyword": "Level Up"
+    },
+    "noStack": true,
+    "lv": [
+     1,
+     2
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-043",
+  "mechanics": [
+   "Level Up"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "firstAttack": true
+    },
+    "actions": [
+     {
+      "do": "TREAT_LV2",
+      "self": true,
+      "battle": true
+     }
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "firstBlock": true
+    },
+    "actions": [
+     {
+      "do": "TREAT_LV2",
+      "self": true,
+      "battle": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RCB01-045",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SHOW_RETURN",
+      "max": 1,
+      "match": {
+       "family": [
+        "EX-AID"
+       ]
+      }
+     },
+     {
+      "do": "SELF_TO_HAND",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RCB01-046",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "diffName": true,
+    "match": {
+     "family": [
+      "EX-AID"
+     ]
+    },
+    "actions": [
+     {
+      "do": "LOOT",
+      "draw": 2,
+      "discard": 1,
+      "to": "deckBottom"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RCB01-047",
+  "mechanics": [
+   "Level Up"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "firstAttack": true
+    },
+    "actions": [
+     {
+      "do": "TREAT_LV2",
+      "self": true,
+      "battle": true
+     }
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "firstBlock": true
+    },
+    "actions": [
+     {
+      "do": "TREAT_LV2",
+      "self": true,
+      "battle": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "if": {
+     "ctrl": {
+      "n": 1,
+      "type": "Spirit",
+      "family": "EX-AID",
+      "other": true
+     }
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     },
+     {
+      "do": "HAND_TO_BOTTOM",
+      "n": 2,
+      "forced": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RCB01-048",
+  "mechanics": [
+   "Form Change"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "LOOT",
+      "draw": 2,
+      "discard": 2,
+      "to": "deckBottom",
+      "if": {
+       "viaFormChange": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN"
+    ],
+    "once": true,
+    "sameName": true,
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "FORM_CHANGE",
+      "match": {
+       "name": [
+        "Para-DX"
+       ]
+      },
+      "costIn": [
+       5
+      ]
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-049",
+  "mechanics": [
+   "Form Change"
+  ],
+  "trueRelease": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 4,
+      "if": {
+       "viaFormChange": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN"
+    ],
+    "once": true,
+    "sameName": true,
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "FORM_CHANGE",
+      "match": {
+       "name": [
+        "Para-DX"
+       ]
+      },
+      "costIn": [
+       5
+      ]
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-050",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "EXHAUST_SELF"
+     },
+     {
+      "do": "UNBLOCKABLE_PICK",
+      "match": {
+       "family": [
+        "EX-AID"
+       ]
+      },
+      "costGe": 8,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BLOCK_TAX",
+      "kind": "reserve",
+      "toSubject": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RCB01-051",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "match": {
+     "family": [
+      "EX-AID"
+     ],
+     "type": "Spirit"
+    },
+    "actions": [
+     {
+      "do": "EXHAUST_SELF"
+     },
+     {
+      "do": "DESTROY",
+      "n": 2,
+      "costLe": 4,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "match": {
+     "family": [
+      "EX-AID"
+     ],
+     "type": "Spirit"
+    },
+    "actions": [
+     {
+      "do": "EXHAUST_SELF"
+     },
+     {
+      "do": "DESTROY",
+      "n": 2,
+      "costLe": 4,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RCB01-052",
+  "mechanics": [
+   "Form Change"
+  ],
+  "trueRelease": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN"
+    ],
+    "once": true,
+    "sameName": true,
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "FORM_CHANGE",
+      "match": {
+       "name": [
+        "Ex-Aid"
+       ]
+      },
+      "costIn": [
+       7
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 3,
+      "if": {
+       "ctrl": {
+        "n": 1,
+        "type": "Spirit",
+        "family": "EX-AID",
+        "other": true
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-053",
+  "mechanics": [
+   "Level Up"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "firstAttack": true
+    },
+    "actions": [
+     {
+      "do": "TREAT_LV2",
+      "self": true,
+      "battle": true
+     }
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "firstBlock": true
+    },
+    "actions": [
+     {
+      "do": "TREAT_LV2",
+      "self": true,
+      "battle": true
+     }
+    ]
+   },
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     2
+    ],
+    "attackingOnly": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 1,
+      "toLife": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RCB01-054",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 3
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "if": {
+     "allHave": {
+      "family": "EX-AID",
+      "spiritsOnly": true
+     }
+    },
+    "actions": [
+     {
+      "do": "SELF_TO_HAND"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RCB01-055",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "allHave": {
+      "family": "EX-AID",
+      "spiritsOnly": true
+     }
+    },
+    "actions": [
+     {
+      "do": "CANT_BLOCK_OPP",
+      "n": 3,
+      "costLe": 6
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_BATTLE_END",
+    "self": true,
+    "lv": [
+     2
+    ],
+    "if": {
+     "allHave": {
+      "family": "EX-AID",
+      "spiritsOnly": true
+     }
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 6
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RCB01-056",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "to": "own",
+    "attackingOnly": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "match": {
+     "family": [
+      "GAIM"
+     ]
+    },
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ALLY_BATTLE_WIN",
+    "lv": [
+     2
+    ],
+    "match": {
+     "family": [
+      "GAIM"
+     ],
+     "noUlt": true
+    },
+    "attackingOnly": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 5000
+     }
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-057",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "BP_REACHED",
+    "lv": [
+     1,
+     2
+    ],
+    "bpGe": 1000,
+    "match": {
+     "family": [
+      "GAIM"
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
+     "handLe": 4
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 2,
+      "toPick": true,
+      "match": {
+       "name": [
+        "Kamen Rider Gaim"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RCB01-058",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "to": "own",
+    "noStack": true,
+    "match": {
+     "family": [
+      "RYUKI"
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    },
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ALLY_BLOCKS",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "optional": true,
+    "if": {
+     "handLe": 4
+    },
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "RYUKI"
+       ],
+       "type": "Magic"
+      },
+      "rest": "bottom"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RCB01-059",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "to": "own",
+    "attackingOnly": true,
+    "match": {
+     "family": [
+      "EX-AID"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "noStack": true,
+    "optional": true,
+    "match": {
+     "keyword": "Level Up"
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_BLOCKS",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "noStack": true,
+    "optional": true,
+    "match": {
+     "keyword": "Level Up"
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RCB01-060",
+  "trueRelease": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SHOW_RETURN",
+      "max": 2,
+      "match": {
+       "family": [
+        "EX-AID"
+       ]
+      },
+      "drawEach": true
+     }
+    ]
+   },
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "family": [
+        "EX-AID"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-061",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BP_TARGET",
+     "n": 3000,
+     "to": "pick",
+     "match": {
+      "family": [
+       "GAIM"
+      ]
+     },
+     "alt": {
+      "name": "Kamen Rider Baron",
+      "n": 5000
+     }
+    }
+   ]
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-062",
+  "soulMagic": "red",
+  "mechanics": [
+   "Soul Magic"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "bpLe": 5000,
+     "if": {
+      "allHave": {
+       "family": "GAIM"
+      }
+     }
+    }
+   ]
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-063",
+  "legacy": true,
+  "mechanics": [
+   "Legacy"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "coresLe": 1
+    },
+    {
+     "do": "DESTROY",
+     "coresLe": 1,
+     "if": {
+      "allHave": {
+       "family": "ZEZTZ"
+      }
+     }
+    }
+   ]
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-064",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "REVEAL_PICK",
+       "n": 3,
+       "match": {
+        "family": [
+         "Mirror Monster"
+        ]
+       },
+       "also": {
+        "family": [
+         "RYUKI"
+        ],
+        "type": "Magic"
+       },
+       "rest": "bottom"
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "BP_TARGET",
+       "n": 2000,
+       "to": "pick",
+       "match": {
+        "family": [
+         "RYUKI"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-065",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "LIFE_SHIELD",
+     "n": 1,
+     "if": {
+      "allHave": {
+       "family": "RYUKI"
+      }
+     }
+    }
+   ]
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-066",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "kind": "spirit",
+     "to": "hand",
+     "bpLeOwnLv1": {
+      "familyAll": [
+       "RYUKI",
+       "Kamen"
+      ]
+     }
+    }
+   ]
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-067",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "kind": "spirit",
+     "to": "deckBottom",
+     "bpLe": 3000,
+     "if": {
+      "allHave": {
+       "family": "RYUKI"
+      }
+     }
+    }
+   ]
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-068",
+  "soulMagic": "white",
+  "mechanics": [
+   "Soul Magic"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BP_TARGET",
+     "n": 4000,
+     "to": "pick",
+     "battle": true,
+     "match": {
+      "familyAll": [
+       "RYUKI",
+       "Kamen"
+      ]
+     }
+    },
+    {
+     "do": "WIN_RIDER",
+     "draw": 1,
+     "battle": true
+    }
+   ]
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-069",
+  "legacy": true,
+  "mechanics": [
+   "Legacy"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REFRESH_SPIRIT",
+     "match": {
+      "familyAll": [
+       "RYUKI",
+       "Kamen"
+      ]
+     },
+     "if": {
+      "allHave": {
+       "family": "RYUKI"
+      }
+     }
+    }
+   ]
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-070",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY_OWN",
+     "match": {
+      "name": [
+       "Kamen Rider Genm"
+      ],
+      "costGe": 4
+     }
+    },
+    {
+     "do": "DESTROY",
+     "costLe": 5,
+     "if": {
+      "prev": true
+     }
+    }
+   ]
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-071",
+  "soulMagic": "blue",
+  "mechanics": [
+   "Soul Magic"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "costLe": 3,
+     "costPerOwn": true,
+     "if": {
+      "allHave": {
+       "family": "EX-AID"
+      }
+     }
+    }
+   ]
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-X01",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 5000
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "when": "yourAttack",
+    "once": true,
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 2000,
+      "to": "pick",
+      "battle": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-X02",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "trueRelease": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 5000,
+      "if": {
+       "not": {
+        "viaFormChange": true
+       }
+      }
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 10000,
+      "if": {
+       "viaFormChange": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "when": "eitherAttack",
+    "once": false,
+    "lv": [
+     2
+    ],
+    "cost": {
+     "exhaustOwn": {
+      "kind": "spirit",
+      "match": {
+       "family": [
+        "GAIM"
+       ]
+      }
+     }
+    },
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 5000
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-X03",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "coresLe": 3,
+      "exhaustedOnly": true,
+      "if": {
+       "viaFormChange": false
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "coresLe": 3,
+      "exhaustedOnly": true,
+      "n": 2,
+      "if": {
+       "viaFormChange": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "coresLe": 2,
+      "duringLv": [
+       2
+      ]
+     }
+    ]
+   }
+  ],
+  "trueRelease": true
+ },
+ {
+  "id": "26RCB01-X04",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     1,
+     2
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "when": "oppAttack",
+    "once": false,
+    "lv": [
+     2
+    ],
+    "cost": {
+     "discard": {
+      "match": {
+       "costIn": [
+        4,
+        5
+       ],
+       "color": "white",
+       "type": "Spirit"
+      }
+     }
+    },
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-X05",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "trueRelease": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "USE_FLASH",
+      "match": {
+       "family": [
+        "RYUKI"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "MAGIC_USED",
+    "lv": [
+     2
+    ],
+    "match": {
+     "type": "Magic"
+    },
+    "if": {
+     "selfAttacking": true
+    },
+    "once": true,
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "all": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RCB01-X06",
+  "mechanics": [
+   "Legacy"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "firstAttack": true
+    },
+    "actions": [
+     {
+      "do": "TREAT_LV2",
+      "self": true,
+      "battle": true
+     }
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "firstBlock": true
+    },
+    "actions": [
+     {
+      "do": "TREAT_LV2",
+      "self": true,
+      "battle": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 5
+     }
+    ]
+   }
+  ],
+  "fxComplete": true,
+  "costAlt": {
+   "cost": 5,
+   "if": {
+    "anyLifeLe": 3
+   }
+  }
+ },
+ {
+  "id": "26RCB01-X07",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "types": [
+      "Magic"
+     ]
+    },
+    "if": {
+     "allHave": {
+      "family": "EX-AID",
+      "spiritsOnly": true
+     }
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "EXHAUST_OWN",
+      "match": {
+       "family": [
+        "EX-AID"
+       ],
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "REFRESH",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "EXHAUST_OWN",
+      "match": {
+       "family": [
+        "EX-AID"
+       ],
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "REFRESH",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,1608 @@
+[
+ {
+  "id": "BS40-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "bp": 4000,
+    "to": "self",
+    "if": {
+     "selfSoul": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS40-003",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When your \"PyroxeneTwelveGem\"-named Spirit is summoned, you can return this Spirit card from your Trash to the Hand."
+  ]
+ },
+ {
+  "id": "BS40-005",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 10000
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When this Spirit card is revealed by an \"Bombardment\"-named effect, destroy an opposing braved Brave."
+  ]
+ },
+ {
+  "id": "BS40-008",
+  "mechanics": [
+   "Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Advent|Cost 3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from your Hand onto your target Spirit.",
+   "This Spirit card in Hand is unaffected by opposing \"can't use cards from Hand\" effects.",
+   "[LV1][LV2] (When Advents) Destroy an opposing braved Brave."
+  ]
+ },
+ {
+  "id": "BS40-009",
+  "mechanics": [
+   "Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Advent|Cost 4 or more|(Either Attack Step)}} By sending your to the Trash, stack this from your Hand onto your target Spirit.",
+   "[LV1][LV2][LV3] (When Advents) Destroy an opposing 7000 BP or less Spirit/Ultimate, and send every core, besides Soul Core, from your Trash to your Spirits in any way you like.",
+   "During Advent [LV2][LV3] All your During Advent Spirits can't be returned to the Hand/Deck due to opposing effects."
+  ]
+ },
+ {
+  "id": "BS40-010",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Life is reduced}} Destroy three opposing 10000 BP or less Spirits/Ultimates. If your Life is at three or less, also, summon up to two Red Cost 6 or less Spirit cards from your Hand, without paying the cost. After this effect resolves, summon this Spirit card without paying the cost.",
+   "[LV2][LV3] (When Attacks) During this turn, all your Red Cost 5 or more Spirits gain an extra Red symbol."
+  ]
+ },
+ {
+  "id": "BS40-011",
+  "mechanics": [
+   "Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Advent|Terra Dragon|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from your Hand onto your target Spirit."
+  ]
+ },
+ {
+  "id": "BS40-012",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS40-013",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "type": "Spirit"
+      },
+      "from": "trash",
+      "costLe": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS40-014",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS40-016",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_TRASH",
+      "total": 10
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS40-017",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "type": "Spirit",
+       "keyword": "Advent"
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS40-019",
+  "mechanics": [
+   "Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Advent|Purple & Cost 3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents) Draw two cards.",
+   "[LV2] (When Attacks) Send a core from any opposing Spirits to their Reserve. After this effect resolves, by discarding one of this Spirit's \"SevenShogun\"-named pre-advent cards, send two cores from any opposing Spirits/Ultimates to the Void."
+  ]
+ },
+ {
+  "id": "BS40-020",
+  "mechanics": [
+   "Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Advent|Dark Snake & Cost 3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from your Hand onto your target Spirit.",
+   "[LV1][LV2][LV3] (When Advents) You can summon up to three Cost 6 or less \"Dark Snake\" family Spirit cards/Brave cards from your Hand/Trash, without paying the cost.",
+   "[LV2][LV3] (When Attacks) During this turn, all your \"Dark Snake\" family Spirits can't be blocked."
+  ]
+ },
+ {
+  "id": "BS40-021",
+  "mechanics": [
+   "Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Advent|Cost 4 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "During Advent [LV1][LV2][LV3] This Spirit can't be destroyed by opposing effects.",
+   "[LV2][LV3] (When Attacks/Blocks) Send a core from any opposing Spirits/Ultimates to their Reserve."
+  ]
+ },
+ {
+  "id": "BS40-022",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "This set Burst is unaffected by opposing \"Can't activate Burst\" effects.",
+   "{{Burst|After your Life is reduced}} Destroy an opposing exhausted Spirit/Ultimate. After this effect resolves, summon this Spirit card without paying the cost.",
+   "[LV1][LV2][LV3] This Spirit can't be exhausted by opposing effects.",
+   "[LV2][LV3] (When Attacks) By destroying an opposing exhausted Spirit/Ultimate, refresh this Spirit."
+  ]
+ },
+ {
+  "id": "BS40-024",
+  "mechanics": [
+   "High Speed"
+  ],
+  "highSpeed": true,
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "EXHAUST_OPP",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "SELF_TO_HAND"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS40-025",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "alsoDepleted": true,
+    "actions": [
+     {
+      "do": "SELF_TO_HAND",
+      "if": {
+       "controlName": "PyroxeneTwelveGem"
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS40-028",
+  "mechanics": [
+   "Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Advent|Imp/Winged Beast|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from your Hand onto your target Spirit.",
+   "[LV1][LV2][LV3] (When Summoned/Advents) Put two cores from the Void to this Spirit.",
+   "[LV2][LV3] Flash - (When Attacks/Blocks) By discarding one of this Spirit's pre-Advent cards, return an opposing exhausted Spirit/Ultimate to the deckbottom."
+  ]
+ },
+ {
+  "id": "BS40-029",
+  "mechanics": [
+   "Whirlwind"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{ww|1}} (When Attacks) Heavy exhaust an opposing Spirit/Ultimate. heb",
+   "[LV2][LV3] (When Attacks) Heavy exhaust an opposing exhausted Spirit/Ultimate.",
+   "[LV3] (Your End Step) This Spirit refreshes."
+  ]
+ },
+ {
+  "id": "BS40-030",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     },
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     2
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS40-031",
+  "mechanics": [
+   "Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Advent|Cost 3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] {{ww|1}} (When Advents) Heavy exhaust an opposing Spirit/Ultimate. heb",
+   "[LV2] (When Destroyed) By discarding a pre-Advent card beneath this Spirit, this Spirit remains on the Field, refreshed."
+  ]
+ },
+ {
+  "id": "BS40-032",
+  "mechanics": [
+   "Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Advent|Cost 5 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents) This Spirit refreshes, and put a core from the Void to any of your Spirits.",
+   "[LV2] The cores on your Spirits with Advent can't be removed by opposing effects."
+  ]
+ },
+ {
+  "id": "BS40-033",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Spirit is depleted/destroyed by the Opponent}} Return four opposing exhausted Spirits to the Hand. After this effect resolves, summon this Spirit card without paying the cost.",
+   "[LV2] (When Attacks) During this turn, when the opposing Life is reduced by the attack of the Spirit that Advent onto this Spirit, send an opposing Life to their Reserve."
+  ]
+ },
+ {
+  "id": "BS40-034",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "from": {
+     "types": [
+      "Spirit",
+      "Ultimate"
+     ]
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] This Spirit can't attack.",
+   "[LV3] (Either Attack Step) When stacking a White card onto this Spirit via Advent, this Spirit can become Cost 5."
+  ]
+ },
+ {
+  "id": "BS40-035",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2
+    ],
+    "if": {
+     "controlName": "PyroxeneTwelveGem"
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS40-037",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_START_ATTACK",
+    "lv": [
+     1,
+     2
+    ],
+    "noStack": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "MUST_ATTACK_OPP"
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "if": {
+     "byOppFx": true
+    },
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "type": "Spirit",
+       "color": [
+        "white"
+       ],
+       "name": [
+        "PyroxeneTwelveGem"
+       ]
+      },
+      "from": "hand"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS40-038",
+  "mechanics": [
+   "Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Advent|Cost 3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents) During this turn, give all of your Spirits +5000 BP.",
+   "During Advent [LV2] (Opposing Attack Step) Your White Spirits can block while exhausted."
+  ]
+ },
+ {
+  "id": "BS40-039",
+  "mechanics": [
+   "Ultra Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "colors": [
+      "purple",
+      "green"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     2
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS40-040",
+  "mechanics": [
+   "Ultra Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "purple",
+      "green",
+      "white",
+      "yellow",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When the card which is During Advent over this card would leave the Field, you can summon this pre-Advent card, without paying the cost.",
+   "[LV2][LV3] (When Attacks/Blocks) You can return an opposing Spirit/Ultimate that is not during-advent to the Hand. When you've done so, send the (Soul Core) from your Trash to any of your Spirits."
+  ]
+ },
+ {
+  "id": "BS40-041",
+  "mechanics": [
+   "Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Advent|Cost 5 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents) Discard an opposing Burst.",
+   "[LV2] Give all your During Advent Spirits: \"{{ua|Red/Green}} This Spirit is unaffected by opposing Red/Green Spirit/Ultimate/Nexus/Magic effects.\""
+  ]
+ },
+ {
+  "id": "BS40-042",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After the opposing Hand increases via an opposing effect}} Summon this card without paying the cost. Then, during this turn, this Spirit is unaffected by opposing effects.",
+   "[LV1][LV2] (Your Turn) Your Core Step occurs twice in a row. This effect can only be used once per turn.",
+   "[LV2] (Your Core Step) Instead of increasing core, you can return an opposing Spirit/Ultimate to the Hand."
+  ]
+ },
+ {
+  "id": "BS40-043",
+  "mechanics": [
+   "Advent",
+   "Ultimate Heavy Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "red"
+     ]
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Advent|Armed Machine & Cost 6 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2][LV3] (When Advents) Return opposing Spirit/Ultimate/Nexus, one of each, to the decktop in any order.",
+   "[LV2][LV3] (When Attacks/Blocks) Once per turn, this Spirit refreshes."
+  ]
+ },
+ {
+  "id": "BS40-044",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_ATTACK",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS40-045",
+  "mechanics": [
+   "Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Advent|Cost 2 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2][LV3] (When Advents) Refresh another \"Drifting Spirit\" family Spirit you control.",
+   "During Advent [LV1][LV2][LV3] This Spirit gains the \"Ten Crown\" family."
+  ]
+ },
+ {
+  "id": "BS40-046",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Accel|Cost 3 ()}} During this turn, give an opposing Spirit -3000 BP. Destroy the Spirit whose BP was brought to 0 by this effect. After this effect resolves, put this card face-up onto the Removed Zone.",
+   "[LV1][LV2][LV3] (When Summoned/Attacks) During this turn, give an opposing Spirit -3000 BP. Destroy the Spirit whose BP was brought to 0 by this effect."
+  ]
+ },
+ {
+  "id": "BS40-050",
+  "mechanics": [
+   "Mealtiply"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 2,
+      "match": {
+       "family": [
+        "Drifting Spirit"
+       ],
+       "type": "Spirit",
+       "costLe": 6
+      },
+      "pay": false,
+      "rest": "trash"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2,
+     3
+    ],
+    "bp": 15000,
+    "to": "self",
+    "if": {
+     "ctrl": {
+      "n": 5,
+      "type": "Spirit",
+      "family": "Drifting Spirit"
+     }
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2,
+     3
+    ],
+    "flag": "EXTRA_SYMBOL",
+    "color": "yellow",
+    "n": 1,
+    "if": {
+     "ctrl": {
+      "n": 5,
+      "type": "Spirit",
+      "family": "Drifting Spirit"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS40-051",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Life is reduced}} Put a core from the Void to your Life. After this effect resolves, summon this Spirit card without paying the cost.",
+   "[LV2][LV3] (Opposing Attack Step) When you're stacking a White card via Advent, put a core from the Void each to a Spirit you control and your Life."
+  ]
+ },
+ {
+  "id": "BS40-053",
+  "mechanics": [
+   "Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Advent|Yellow & Cost 3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2][LV3] (When Advents) During this turn, opposing Spirits can't attack.",
+   "[LV3] Flash - (When Attacks/Blocks) You can discard a card from your Hand. When you've done so, during this turn, give an opposing Spirit -7000 BP. Destroy any Spirit whose BP was brought to 0 by this effect."
+  ]
+ },
+ {
+  "id": "BS40-054",
+  "mechanics": [
+   "Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Advent|Cost 5 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from Hand onto your target Spirit.",
+   "During Advent [LV1][LV2][LV3] (When Destroyed) This Spirit remains on the Field, in the same condition.",
+   "[LV3] (When Attacks) By discarding one of this Spirit's pre-Advent cards, this Spirit can't be blocked."
+  ]
+ },
+ {
+  "id": "BS40-058",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "MILL_OPP",
+      "perMatchSpirit": {
+       "family": [
+        "Roaring Azure"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS40-060",
+  "mechanics": [
+   "Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Advent|Fusion Beast/Blade Beast|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents) Ignoring the cost of Braves, destroy an opposing Cost 4 or less Spirit/Ultimate. If you control any Green Spirit, also, refresh this Spirit."
+  ]
+ },
+ {
+  "id": "BS40-063",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLeSelf": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned) If there are five or more cards in the opposing Hand, you can discard their entire Hand. When you've done so, the opponent draws two cards.",
+   "[LV3] (When Attacks) The opponent can't use Magic cards/Accel from their Hand."
+  ]
+ },
+ {
+  "id": "BS40-064",
+  "mechanics": [
+   "Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Advent|Cost 3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents) During this turn, the opponent can't use Accel from their Hand.",
+   "[LV2] Either player can only use Accel from the Hand once per turn."
+  ]
+ },
+ {
+  "id": "BS40-065",
+  "mechanics": [
+   "Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Advent|Blue & Cost 5 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2][LV3] (When Advents) Discard five cards from the opposing decktop. If any Magic card was discarded by this effect, send the (Soul Core) from your Trash to this Spirit.",
+   "[LV2][LV3] (When Destroyed by the Opponent) By discarding three cards from the opposing decktop, this Spirit remains on the Field, exhausted."
+  ]
+ },
+ {
+  "id": "BS40-072",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "HAND_UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2] Give all your During Advent Spirits: \"{{ua|Purple/Yellow}} This Spirit is unaffected by opposing Purple/Yellow Spirit/Ultimate/Nexus/Magic effects.\""
+  ]
+ },
+ {
+  "id": "BS40-076",
+  "effects": [
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "all": true,
+      "match": {
+       "family": [
+        "Fighting Spirit"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "match": {
+     "family": [
+      "Fighting Spirit"
+     ],
+     "noUlt": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS40-078",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 3000
+  },
+  "fxComplete": false,
+  "residual": [
+   "During (Your End Step), if you control any \"Terra Dragon\" family Spirit, return a [Dyna Power] from your Trash to the Hand. This effect can only be used once per turn.",
+   "Main During this turn, all your \"Terra Dragon\" family Spirits gain +3000 BP, and can target and attack an opposing Spirit/Ultimate when they attack."
+  ]
+ },
+ {
+  "id": "BS40-079",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 3000
+    },
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "DRAW",
+       "n": 2
+      },
+      {
+       "do": "DRAW",
+       "n": 1,
+       "if": {
+        "symbolsOnGe": {
+         "color": "red",
+         "n": 4
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS40-080",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY_BRAVE"
+    },
+    {
+     "do": "DESTROY_TOTAL",
+     "total": 10000
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS40-083",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Spirit is depleted/destroyed by the Opponent}}",
+   "If this Burst activated when a Purple Spirit was depleted/destroyed, the opponent sends three cores from their Spirits/Ultimates to their Trash.",
+   "Then, by paying the cost, activate this card's Flash effect.",
+   "Flash",
+   "Send a core from any opposing Spirit/Ultimate to their Trash."
+  ]
+ },
+ {
+  "id": "BS40-084",
+  "mechanics": [
+   "Whirlwind"
+  ],
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "HEAVY_EXHAUST_OPP",
+     "n": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS40-085",
+  "mechanics": [
+   "Rush"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash",
+   "Exhaust an opposing Spirit/Ultimate.",
+   "{{Rush|Red}}",
+   "(While you have Red symbols, the following effect activates next)",
+   ": During this turn, a During Advent Spirit you control gains an extra Green symbol."
+  ]
+ },
+ {
+  "id": "BS40-086",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REFRESH_SPIRIT",
+     "n": 2,
+     "match": {
+      "family": [
+       "Winged Beast"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS40-088",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Life is reduced}}",
+   "For each Life reduced when this Burst activates, put a core from the Void to your life.",
+   "Then, by paying the cost, activate this card's Flash effect.",
+   "Flash",
+   "When this battle ends, end the Attack Step."
+  ]
+ },
+ {
+  "id": "BS40-089",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 5000
+  },
+  "fxComplete": false,
+  "residual": [
+   "Main Reveal two cards from your dectop. Among them, summon any number of \"Armed Machine\" family Spirit cards, up to a total cost of 8, without paying the cost. Return any remaining cards to the deckbottom in any order."
+  ]
+ },
+ {
+  "id": "BS40-094",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Life is reduced}}",
+   "During this turn, all opposing Cost 4 or less Spirits can't attack.",
+   "Then, by paying the cost, activate this card's Flash effect.",
+   "Flash",
+   "Ignoring the cost of Braves, destroy an opposing Cost 4 or less Spirit."
+  ]
+ },
+ {
+  "id": "BS40-CP01",
+  "mechanics": [
+   "Twinkle Seal"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{Seal|Twinkle Seal}} (Your Attack Step) When stacking a card onto this Spirit via Advent, instead of sending your (Soul Core) to the Trash, you can send it to your Life.",
+   "[LV1][LV2][LV3] This Spirit can't be destroyed by effects, and when becoming a pre-Advent card, it can ignore the condition.",
+   "[LV1][LV2][LV3] Pyroxene Esoterica - Heaven (When Attacks) When your Field is Red symbols only & Three symbols or more, until the next (Opposing End Step), the opponent can't summon Cost 4 or less Spirit cards/Brave cards from their Hand."
+  ]
+ },
+ {
+  "id": "BS40-CP02",
+  "mechanics": [
+   "Twinkle Seal"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] {{Seal|Twinkle Seal}} (Your Attack Step) When stacking a card onto this Spirit via Advent, instead of sending your (Soul Core) to the Trash, you can send it to your Life.",
+   "[LV1][LV2] This Spirit can't be destroyed by effects, and when becoming a pre-Advent card, it can ignore the condition.",
+   "[LV1][LV2] Pyroxene Esoterica - Heaven (When Attacks) When your Field is Green symbols only & Three symbols or more, you can exhaust an opposing Spirit/Ultimate. When you've done so, the opponent discards a card from their Hand."
+  ]
+ },
+ {
+  "id": "BS40-CP03",
+  "mechanics": [
+   "Twinkle Seal"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{Seal|Twinkle Seal}} (Your Attack Step) When stacking a card onto this Spirit via Advent, instead of sending your (Soul Core) to the Trash, you can send it to your Life.",
+   "[LV1][LV2][LV3] This Spirit can't be destroyed by effects, and when becoming a pre-Advent card, it can ignore the condition.",
+   "[LV1][LV2][LV3] Pyroxene Esoterica - Heaven (When Attacks) When your Field is White symbols only & Three symbols or more, until the next (Opposing End Step), the opponent can't set Bursts."
+  ]
+ },
+ {
+  "id": "BS40-RV001",
+  "mechanics": [
+   "Rush"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 2000,
+      "per": {
+       "type": "Spirit",
+       "family": "Terra Dragon"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "REFRESH_SPIRIT",
+      "self": true,
+      "if": {
+       "hasSymbol": "green",
+       "firstAttack": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS40-RV003",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DISCARD_HAND",
+      "n": 1
+     },
+     {
+      "do": "SYMBOL_PLUS_TURN",
+      "color": "purple",
+      "self": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS40-RV004",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When this pre-Advent card is discarded by the effect of the During Advent Spirit on top of it, send a core from any opposing Spirit/Ultimate to the Void.",
+   "[LV2][LV3] (When Attacks/Blocks) Destroy all opposing LV2 Spirits. For each opposing Spirit destroyed by this effect, put a core from the Void to this Spirit."
+  ]
+ },
+ {
+  "id": "BS40-RV005",
+  "mechanics": [
+   "Rush"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Antman"
+       ]
+      },
+      "from": "hand"
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "hasSymbol": "red"
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS40-RV006",
+  "mechanics": [
+   "Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Advent|Cost 7 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from your Hand onto your target Spirit.",
+   "[LV1][LV2] (When Attacks) When only the opposing Spirit/Ultimate destroyed via BP comparison, send two opposing Lives to their Trash.",
+   "During Advent [LV2] While this Spirit is battling, the opponent can't remove cores from their battling Spirit/Ultimate."
+  ]
+ },
+ {
+  "id": "BS40-RV007",
+  "mechanics": [
+   "Ultra Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "green"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2] Flash - (Either Attack Step) By exhausting this Spirit, refresh an \"Armed Machine\" family Spirit you control, besides any exactly-named \"The Sacred Mjolnir\", and during this turn, give it +5000 BP."
+  ]
+ },
+ {
+  "id": "BS40-RV008",
+  "mechanics": [
+   "Burst",
+   "Ultra Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "red"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After an opposing Spirit/Ultimate attacks}} Summon this card without paying the cost. Then, during this turn, this Spirit gains +10000 BP.",
+   "[LV2][LV3] (When Attacks/Blocks) Once per turn, this Spirit refreshes."
+  ]
+ },
+ {
+  "id": "BS40-RV010",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Spirit is depleted/destroyed by the opponent}} During this turn, give an opposing Spirit/Ultimate -5000 BP. Also, you can activate this effect once and only once more. Destroy any Spirits/Ultimates which had their BP brought to zero by this effect. After this effect resolves, summon this card without paying the cost.",
+   "[LV3] (When Attacks/Blocks) During the Flash Timing, you can use one Accel from your Hand, without paying the cost. After the Accel effect resolves, you can activate the same effect once and only once more."
+  ]
+ },
+ {
+  "id": "BS40-RV012",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After an opposing Spirit/Ultimate attacks}} Summon this card without paying the cost. Then, if the Spirit/Ultimate that attacks when this Burst activates is Cost 8 or more, discard ten cards from the opposing decktop.",
+   "[LV2] (When Attacks) Destroy an opposing Cost 7 or less Spirit/Ultimate. For each cost of the Spirit/Ultimate destroyed by this effect, discard a card from the opposing decktop."
+  ]
+ },
+ {
+  "id": "BS40-X01",
+  "mechanics": [
+   "Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Advent|Cost 6 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this card from the Hand onto your target Spirit.",
+   "[LV1][LV2][LV3] (When Attacks) By discarding a pre-Advent card beneath this Spirit, this Spirit gains +10000 BP, and target and attacks an opposing Spirit.",
+   "During Advent [LV2][LV3] Flash - Twinkle Awaken (Your Attack Step) You can send the (Soul Core) from your Trash to this Spirit. When you've done so, destroy an opposing 20000 BP or less Spirit/Ultimate, and refresh this Spirit."
+  ]
+ },
+ {
+  "id": "BS40-X02",
+  "mechanics": [
+   "Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Advent|Purple & Cost 5 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2][LV3] (When Advents) You can discard any number of cards from your Hand. For each card discarded by this effect, send a core from any opposing Spirits/Ultimates to their Trash.",
+   "During Advent [LV2][LV3] When this Spirit would leave the Field due to opposing effects, you can summon all of this Spirit's pre-Advent cards, without paying the cost."
+  ]
+ },
+ {
+  "id": "BS40-X03",
+  "mechanics": [
+   "Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Advent|Green & Cost 5 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from your Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents) Summon up to three Spirit cards with Advent from your Hand, without paying the cost, and discard the remaining cards in your Hand. Then, draw a card for each card in the opposing Hand.",
+   "[LV2] While your Spirit with Advent is attacking, the opponent can't activate their Bursts."
+  ]
+ },
+ {
+  "id": "BS40-X04",
+  "mechanics": [
+   "Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Advent|Cost 5 or more|(Opposing Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "This Spirit card in Hand is unaffected by opposing effects.",
+   "[LV1][LV2] (When Advents) Return an opposing Spirit/Ultimate to the deckbottom.",
+   "[LV2] Flash - (When Attacks/Blocks) By discarding one of this Spirit's pre-Advent cards, return an opposing Spirit/Ultimate to the deckbottom."
+  ]
+ },
+ {
+  "id": "BS40-X05",
+  "mechanics": [
+   "Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Advent|Yellow & Cost 6 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2][LV3] (When Advents) By discarding two pre-Advent cards beneath this Spirit, return every opposing Spirit/Ultimate/Nexus to the deckbottom in any order.",
+   "During Advent [LV3] All your During Advent Spirits are unaffected by effects other than the effects of this Spirit and opposing Spirits with Advent."
+  ]
+ },
+ {
+  "id": "BS40-X06",
+  "mechanics": [
+   "Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Advent|Blue & Cost 8 or more|(Your Attack Step)}} By sending your (Soul Core) to the Trash, stack this from your Hand onto your target Spirit.",
+   "[LV1][LV2][LV3] (When Advents) You can discard up to three pre-Advent cards beneath this Spirit. For each card discarded by this effect, discard ten cards from the opposing decktop.",
+   "During Advent [LV2][LV3] (When Attacks) For each pre-Advent card beneath this Spirit, destroy an opposing Cost 9 or less Spirit/Ultimate."
+  ]
+ },
+ {
+  "id": "BS40-XX02",
+  "mechanics": [
+   "Advent"
+  ],
+  "summonIf": {
+   "ctrl": {
+    "n": 1,
+    "type": "Ultimate"
+   }
+  },
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Advent|Evil God & Cost 6 or more|(Either Attack Step)}} By banishing your (Soul Core), stack this card from your Hand onto your target Ultimate.",
+   "[LV3][LV4][LV5] (When Advents) Send three core from any opposing Spirits/Ultimates to the Void. When advented onto [The EvilGodKing Deathpeers], also, the opponent can't {{Seal|Seal}} for the rest of the game.",
+   "[LV4][LV5] Flash - (When Attacks) Three times per turn, by discarding a card from your Hand, send three cores from an opposing Spirit/Ultimate to their Reserve."
+  ]
+ }
+]

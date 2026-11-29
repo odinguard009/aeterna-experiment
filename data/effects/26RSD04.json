@@ -1,0 +1,535 @@
+[
+ {
+  "id": "26RSD04-001",
+  "trueRelease": true,
+  "effects": [
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyNexus",
+      "match": {
+       "family": [
+        "Mineroid"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RSD04-002",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 5000,
+    "to": "self",
+    "if": {
+     "symbolsOnGe": {
+      "color": "white",
+      "n": 3
+     }
+    },
+    "blockingOnly": true,
+    "lv": [
+     2
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RSD04-003",
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN"
+    ],
+    "once": false,
+    "lv": [
+     1,
+     2
+    ],
+    "cost": {
+     "exhaustSelf": true
+    },
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 2,
+      "match": {
+       "family": [
+        "Mineroid"
+       ],
+       "type": "Spirit",
+       "costGe": 6
+      },
+      "rest": "bottom"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RSD04-004",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_START_ATTACK",
+    "lv": [
+     1,
+     2
+    ],
+    "noStack": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "MUST_ATTACK_OPP"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_SYMBOL",
+    "to": "own",
+    "color": "white",
+    "match": {
+     "family": [
+      "Mineroid"
+     ],
+     "costGe": 6,
+     "type": "Spirit"
+    },
+    "lv": [
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RSD04-006",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "family": [
+        "Mineroid"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "self",
+    "blockingOnly": true,
+    "lv": [
+     2
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RSD04-007",
+  "trueRelease": true,
+  "effects": [
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "bpLe": 4000
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RSD04-008",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "bpLe": 6000
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RSD04-009",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_SYMBOL",
+    "to": "own",
+    "color": "white",
+    "match": {
+     "family": [
+      "Mineroid"
+     ],
+     "costGe": 6
+    },
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "family": [
+        "Mineroid"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RSD04-010",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "to": "own",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    },
+    "match": {
+     "family": [
+      "Mineroid"
+     ],
+     "costLe": 5
+    },
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ALLY_BATTLE_WIN",
+    "lv": [
+     2
+    ],
+    "match": {
+     "family": [
+      "Mineroid"
+     ],
+     "costGe": 6
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RSD04-011",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "SHOW_RETURN",
+      "max": 2,
+      "match": {
+       "family": [
+        "Mineroid"
+       ],
+       "color": "white"
+      },
+      "drawEach": true
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "when": "oppAttack",
+    "once": false,
+    "lv": [
+     2
+    ],
+    "cost": {
+     "exhaustSelf": true
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "bpLe": 3000,
+      "attackingOnly": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RSD04-012",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "SHOW_RETURN",
+       "max": 3,
+       "match": {
+        "family": [
+         "Mineroid"
+        ]
+       },
+       "drawEach": true
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "BP_TARGET",
+       "n": 3000,
+       "to": "pick"
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RSD04-013",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "to": "hand",
+     "kind": "spirit",
+     "bpLe": 5000
+    }
+   ]
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RSD04-014",
+  "soulMagic": "white",
+  "mechanics": [
+   "Soul Magic"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "LIFE_SHIELD",
+     "n": 1,
+     "if": {
+      "lifeReduced": false
+     }
+    },
+    {
+     "do": "LIFE_SHIELD",
+     "n": 2,
+     "if": {
+      "lifeReduced": true
+     }
+    }
+   ]
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RSD04-X01",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "trueRelease": true,
+  "effects": [
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "family": [
+        "Mineroid"
+       ]
+      },
+      "n": 2
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "costLe": 7,
+      "duringLv": [
+       2
+      ]
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RSD04-X02",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "if": {
+       "ctrl": {
+        "type": "Spirit",
+        "family": "Mineroid",
+        "exhausted": true
+       }
+      }
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "hand",
+      "if": {
+       "prev": false
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

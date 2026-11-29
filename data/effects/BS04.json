@@ -1,0 +1,1277 @@
+[
+ {
+  "id": "BS04-001",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 2000,
+      "if": {
+       "ctrl": {
+        "n": 1,
+        "type": "Spirit",
+        "keyword": "Evolution"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS04-002",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_BLOCK",
+    "to": "self",
+    "lv": [
+     1
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 1000
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS04-004",
+  "mechanics": [
+   "Awaken"
+  ],
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "cpuSkip": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "AWAKEN"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     3
+    ],
+    "attackingOnly": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "other": true,
+      "match": {
+       "keyword": "Awaken"
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS04-006",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "to": "own",
+    "match": {
+     "color": "purple"
+    },
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_ANY",
+      "kind": "spirit",
+      "exhaustedOnly": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS04-007",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 2000
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (Opposing Attack Step) The (When Attacks) effects of all \"Dragon\" family Spirits activate as (When Blocks) effects."
+  ]
+ },
+ {
+  "id": "BS04-008",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 5000
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_BATTLE_WIN",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Dragon",
+      "Ancient Dragon"
+     ],
+     "noUlt": true
+    },
+    "attackingOnly": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS04-010",
+  "mechanics": [
+   "Tribute"
+  ],
+  "fxComplete": true,
+  "tribute": {
+   "costGe": 5,
+   "to": "trash"
+  }
+ },
+ {
+  "id": "BS04-011",
+  "effects": [
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     3
+    ],
+    "attackingOnly": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 3
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Jap Version = [LV1][LV2][LV3] (When Summoned) Destroy every Nexus on the opposing Field.",
+   "[LV2][LV3] (When Attacks) Refresh a \"Winged Dragon\" family Spirit you control, other than \"The Tyrant Fuhjaus\"."
+  ]
+ },
+ {
+  "id": "BS04-013",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CURSE"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS04-014",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CURSE"
+     }
+    ],
+    "lv": [
+     2
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS04-018",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_START_STEP",
+    "lv": [
+     1
+    ],
+    "if": {
+     "handGe": 10
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit"
+     }
+    ]
+   },
+   {
+    "trigger": "OPP_START_STEP",
+    "lv": [
+     2
+    ],
+    "if": {
+     "handGe": 8
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit"
+     }
+    ]
+   },
+   {
+    "trigger": "OPP_START_STEP",
+    "lv": [
+     3
+    ],
+    "if": {
+     "handGe": 6
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS04-020",
+  "mechanics": [
+   "Tribute"
+  ],
+  "fxComplete": true,
+  "tribute": {
+   "costGe": 5,
+   "to": "trash"
+  }
+ },
+ {
+  "id": "BS04-021",
+  "effects": [
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     3
+    ],
+    "attackingOnly": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned) Send one core each from every opposing Cost 4 or less Spirit to their Trash.",
+   "[LV2][LV3] (When Attacks) This Spirit gains +1000 BP for each core in the opposing Trash."
+  ]
+ },
+ {
+  "id": "BS04-022",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2][LV3] (When Attacks) By discarding any number of cards from your Hand, send one core each from a number of opposing Spirits equal to the number of cards you discarded to their Trash."
+  ]
+ },
+ {
+  "id": "BS04-024",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "firstAttack": true
+    },
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 2000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS04-028",
+  "mechanics": [
+   "High Speed"
+  ],
+  "highSpeed": true,
+  "fxComplete": false,
+  "residual": [
+   "[LV2] When putting cores onto this Spirit via Spirit/Nexus/Magic effects, put +1 core."
+  ]
+ },
+ {
+  "id": "BS04-029",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 3000,
+      "to": "own",
+      "match": {
+       "family": [
+        "Shellman",
+        "Shell Insect"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS04-031",
+  "mechanics": [
+   "Tribute"
+  ],
+  "fxComplete": true,
+  "tribute": {
+   "costGe": 5,
+   "to": "trash"
+  }
+ },
+ {
+  "id": "BS04-032",
+  "effects": [
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS04-034",
+  "mechanics": [
+   "Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "colors": [
+      "purple"
+     ],
+     "types": [
+      "Spirit",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS04-041",
+  "mechanics": [
+   "Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "green"
+     ],
+     "types": [
+      "Spirit",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "sameLvBattle": true
+    },
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 3000
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS04-043",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "types": [
+      "Spirit",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "OWN_LIFE_HIT",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS04-044",
+  "mechanics": [
+   "Tribute"
+  ],
+  "fxComplete": true,
+  "tribute": {
+   "costGe": 5,
+   "to": "trash"
+  }
+ },
+ {
+  "id": "BS04-047",
+  "mechanics": [
+   "Brilliance"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BRILLIANCE"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS04-052",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "DRAW_PLUS",
+    "to": "self",
+    "n": 1,
+    "lv": [
+     3
+    ],
+    "if": {
+     "ctrl": {
+      "n": 3,
+      "type": "Spirit",
+      "name": [
+       "Pentan",
+       "Empereur"
+      ]
+     },
+     "step": "DRAW",
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS04-055",
+  "mechanics": [
+   "Tribute"
+  ],
+  "fxComplete": true,
+  "tribute": {
+   "costGe": 5,
+   "to": "trash"
+  }
+ },
+ {
+  "id": "BS04-058",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "TREAT_LV3",
+    "to": "self",
+    "if": {
+     "ctrl": {
+      "n": 1,
+      "type": "Spirit",
+      "family": "Fighting Beast"
+     }
+    },
+    "n": 2,
+    "lv": [
+     1,
+     2
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS04-059",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyNexus"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS04-063",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": "lv"
+     },
+     {
+      "do": "BP_PLUS",
+      "n": 1000,
+      "perCrushed": "spirit",
+      "if": {
+       "selfLvGe": 2
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS04-069",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "TREAT_LV2",
+      "highest": true,
+      "all": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS04-071",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": "lv"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2] (Permanent) Each time 1 or more cards are moved from the top of your opponent's Deck to their Trash due to the effects of this spirit's Crush, increase that number by 1.",
+   "[LV3] (Permanent) Each time 1 or more cards are moved from the top of your opponent's Deck to their Trash due to the effects of this spirit's Crush, increase that number by 2."
+  ]
+ },
+ {
+  "id": "BS04-073",
+  "mechanics": [
+   "Tribute"
+  ],
+  "fxComplete": true,
+  "tribute": {
+   "costGe": 5,
+   "to": "trash"
+  }
+ },
+ {
+  "id": "BS04-075",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": "lv"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2][LV3] (During Your Battle Phase) Each time 1 or more nexus cards are moved from the top of your opponent's Deck to their Trash due to the effect of this spirit's Crush, if this spirit is exhausted at End of Battle Step, refresh this spirit."
+  ]
+ },
+ {
+  "id": "BS04-089",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "TRASH_CORES_TO",
+     "n": 5,
+     "toPick": true,
+     "all": true,
+     "match": {
+      "type": "Spirit",
+      "keyword": "Awaken"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS04-091",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "DESTROY",
+       "bpLe": 7000,
+       "if": {
+        "ctrl": {
+         "n": 1,
+         "type": "Both",
+         "symbolsGe": 2
+        }
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "BP_PLUS_MATCH",
+     "value": 5000,
+     "match": {
+      "symbolsGe": 2
+     }
+    }
+   }
+  },
+  "effects": [],
+  "residual": []
+ },
+ {
+  "id": "BS04-092",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 3000
+  },
+  "fxComplete": false,
+  "residual": [
+   "Main During this turn, when only the opposing Spirit is destroyed by comparing BP with your \"Winged Dragon\"/\"Dragon\"/\"Ancient Dragon\" family Spirits, refresh that Spirit you control."
+  ]
+ },
+ {
+  "id": "BS04-094",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DISCARD_ANY_CORES"
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS04-095",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "OPP_CORES_TO_RESERVE",
+       "targets": 1,
+       "each": 1
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 1000
+    }
+   }
+  }
+ },
+ {
+  "id": "BS04-097",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "GRANT_FX",
+     "to": "all",
+     "until": "turn",
+     "match": {
+      "family": [
+       "Winged Beast",
+       "Plant Spirit"
+      ]
+     },
+     "fx": {
+      "trigger": "ATTACKS",
+      "actions": [
+       {
+        "do": "BP_PLUS",
+        "n": 3000
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS04-098",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 2000
+    },
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "VOID_TO_NEXUS_LV",
+       "lv": 2
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS04-102",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "SPIRITS_ALL_TO_HAND",
+     "costLe": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS04-103",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "by": {
+    "FLASH": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "REFRESH_SPIRIT",
+       "count": 3,
+       "match": {
+        "family": [
+         "Giant Beast",
+         "Armored Beast"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "BS04-105",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 2000
+    },
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "RETURN_TRASH",
+       "match": {
+        "type": "Spirit"
+       },
+       "n": 5,
+       "toBottom": true
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS04-106",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 2000
+  },
+  "fxComplete": false,
+  "residual": [
+   "Main - Target spirit you control gets Brilliance until end of turn.",
+   "[Any LV] Brilliance (During Your Battle Phase) While this spirit is battling, each time you play a spell card, at End of Battle Step, move that spell card from your Trash to your hand."
+  ]
+ },
+ {
+  "id": "BS04-107",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "TREAT_LV1",
+       "turn": true,
+       "all": true,
+       "if": {
+        "ctrl": {
+         "n": 1,
+         "type": "Both",
+         "symbolsGe": 2
+        }
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "BP_PLUS_MATCH",
+     "value": 5000,
+     "match": {
+      "symbolsGe": 2
+     }
+    }
+   }
+  },
+  "effects": [],
+  "residual": []
+ },
+ {
+  "id": "BS04-108",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "DESTROY_FAMILY_THEN_ALL",
+       "family": "Magician",
+       "n": 5
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 4000
+    }
+   }
+  },
+  "fxComplete": true,
+  "effects": [],
+  "residual": []
+ },
+ {
+  "id": "BS04-109",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 3000
+  },
+  "fxComplete": false,
+  "residual": [
+   "Jap Version = Main- During this turn, every \"Artificial Soldier\" family Spirit you control is also treated as Spirits with no printed effects."
+  ]
+ },
+ {
+  "id": "BS04-111",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 2000
+    },
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "MILL_OPP",
+       "perOppHand": true
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS04-113",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "DEPLOY_TRASH",
+       "match": {
+        "type": "Nexus"
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 3000
+    }
+   }
+  }
+ },
+ {
+  "id": "BS04-114",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "NEXUS_DESTROY_FOR_SPIRITS",
+       "if": {
+        "ctrl": {
+         "n": 1,
+         "type": "Both",
+         "symbolsGe": 2
+        }
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "BP_PLUS_MATCH",
+     "value": 5000,
+     "match": {
+      "symbolsGe": 2
+     }
+    }
+   }
+  },
+  "effects": [],
+  "residual": []
+ },
+ {
+  "id": "BS04-X13",
+  "mechanics": [
+   "Tribute"
+  ],
+  "effects": [
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     2,
+     3
+    ],
+    "attackingOnly": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Tribute|Cost 6 or more &rarr; Void}} After paying for the summoning cost, you must send all core from a Cost 6 or more Spirit you control to the Void.",
+   "[LV3] (When Attacks) Destroy every non-Red 4000 BP or less Spirit."
+  ]
+ },
+ {
+  "id": "BS04-X15",
+  "mechanics": [
+   "Tribute"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Tribute|Cost 6 or more &rarr; Void}} After paying for the summoning cost, you must send all cores from one of your Cost 6 or more Spirits to the Void.",
+   "[LV2] (When Attacks) When only the opposing Spirit is destroyed via BP comparison, by sending a core from your Reserve to the Void, send two opposing Lives to their Reserve."
+  ]
+ }
+]

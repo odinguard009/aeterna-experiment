@@ -1,0 +1,127 @@
+[
+ {
+  "id": "BSC45-004",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ULTRA_CLASH"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC45-030",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "alsoDepleted": true,
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC45-034",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_MATCHING",
+      "targets": 1,
+      "other": true,
+      "match": {
+       "family": [
+        "Devotee",
+        "Concluser"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC45-039",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_MATCHING",
+      "targets": 1,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_MATCHING",
+      "targets": 1,
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC45-094",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 3000
+  },
+  "fxComplete": false,
+  "residual": [
+   "Main (Once per Turn: Same Name) Draw two cards. Then, reveal a card from your decktop. If that's a Red card, after adding it to the Hand, if your Hand is five or less, return this card to the Hand. Return any remaining card to the decktop or deckbottom."
+  ]
+ }
+]

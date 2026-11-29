@@ -1,0 +1,14 @@
+[
+ {
+  "id": "P033",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Battles)",
+   "When you use a Magic effect, after its effect resolves, destroy an opposing Spirit with a cost equal or inferior to the Magic's."
+  ]
+ }
+]

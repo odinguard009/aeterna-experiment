@@ -1,0 +1,1946 @@
+[
+ {
+  "id": "BS03-002",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 1000
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS03-004",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "self",
+    "if": {
+     "ctrl": {
+      "n": 1,
+      "type": "Spirit",
+      "keyword": "Evolution"
+     }
+    },
+    "lv": [
+     1,
+     2
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS03-007",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_NEXUS_ALL",
+      "withCore": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS03-008",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "self": true,
+    "if": {
+     "sameLvBattle": true
+    },
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 3000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS03-010",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_EVERY",
+      "bpLe": 2000
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS03-011",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 2000
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "own",
+    "match": {
+     "coresGe": 1,
+     "coresLe": 1
+    },
+    "lv": [
+     2
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS03-014",
+  "mechanics": [
+   "Curse"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_BLOCK",
+    "to": "self",
+    "lv": [
+     1
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CURSE"
+     }
+    ],
+    "lv": [
+     2
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS03-015",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS03-017",
+  "mechanics": [
+   "Curse"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CURSE"
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "match": {
+       "coresGe": 2,
+       "coresLe": 2
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS03-022",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS03-023",
+  "mechanics": [
+   "Curse"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CURSE"
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     2
+    ],
+    "blockingOnly": true,
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS03-027",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_REDUCTION",
+    "lv": [
+     2
+    ],
+    "to": "own",
+    "match": {
+     "type": "Spirit",
+     "keyword": "High Speed"
+    },
+    "color": "green",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "id": "BS03-028",
+  "highSpeed": true,
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_DRAWS",
+    "lv": [
+     2
+    ],
+    "if": {
+     "selfExhausted": true
+    },
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS03-030",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "perNexus": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS03-031",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 1000,
+      "perReserve": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS03-032",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "lv": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS03-034",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Winged Beast"
+     ]
+    },
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS03-035",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "eachSpirit",
+      "match": {
+       "family": [
+        "Plant Spirit",
+        "Winged Beast"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS03-037",
+  "mechanics": [
+   "Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "colors": [
+      "red"
+     ],
+     "types": [
+      "Spirit",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS03-043",
+  "mechanics": [
+   "Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "purple"
+     ],
+     "types": [
+      "Spirit",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS03-044",
+  "mechanics": [
+   "Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "white"
+     ],
+     "types": [
+      "Spirit",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "purple",
+      "white"
+     ],
+     "types": [
+      "Spirit",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS03-045",
+  "effects": [
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 5000
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS03-046",
+  "effects": [
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 1000,
+      "per": {
+       "type": "Nexus"
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS03-049",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS03-050",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "MAGIC_USED",
+    "lv": [
+     2
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 1000,
+      "to": "self"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS03-053",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "colors": [
+     "white"
+    ],
+    "color": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     3
+    ],
+    "colors": [
+     "purple"
+    ],
+    "color": true
+   }
+  ]
+ },
+ {
+  "id": "BS03-054",
+  "mechanics": [
+   "Brilliance"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BRILLIANCE"
+     }
+    ],
+    "lv": [
+     2
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS03-056",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "if": {
+       "ctrl": {
+        "n": 1,
+        "type": "Spirit",
+        "colors": [
+         "green"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS03-057",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "ctrl": {
+        "n": 1,
+        "type": "Spirit",
+        "colors": [
+         "purple"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS03-059",
+  "mechanics": [
+   "Brilliance"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BRILLIANCE"
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "own",
+    "match": {
+     "name": [
+      "Arcana"
+     ]
+    },
+    "lv": [
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS03-061",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "keyword": "Brilliance"
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS03-065",
+  "effects": [
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "if": {
+       "nexusGe": {
+        "n": 1,
+        "colors": [
+         "green"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "if": {
+       "nexusGe": {
+        "n": 1,
+        "colors": [
+         "green"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS03-067",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 1000,
+      "per": {
+       "type": "Spirit",
+       "name": "Arcana"
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2][LV3] All Cost 3 Spirits you control are treated as \"Arcana\"-named."
+  ]
+ },
+ {
+  "id": "BS03-070",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "nexusGe": {
+        "n": 1,
+        "colors": [
+         "purple"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Brilliance (During Your Battle Phase) While this spirit is battling, each time you play a spell card, at the End of Battle Step, move that spell card from your Trash to your hand."
+  ]
+ },
+ {
+  "id": "BS03-073",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "MILL_OPP",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS03-074",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 1000
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS03-076",
+  "mechanics": [
+   "Crush"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": "lv"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS03-077",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "types": [
+       "Nexus"
+      ],
+      "match": {
+       "color": "blue"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS03-080",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": "lv"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS03-082",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_NEXUS_DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS03-084",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW_BOTH",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_DISCARD_RANDOM",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS03-087",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "MILL_OPP",
+      "perLostCores": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS03-088",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DISCARD_HAND",
+      "n": 1,
+      "match": {
+       "type": "Nexus"
+      }
+     },
+     {
+      "do": "BP_PLUS",
+      "n": 5000,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS03-092",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DISCARD_HAND",
+      "n": 1,
+      "match": {
+       "type": "Nexus"
+      }
+     },
+     {
+      "do": "BP_PLUS",
+      "n": 5000,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS03-093",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 2000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS03-096",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": "lv"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV3] (During Your Battle Phase) Each time 1 or more cards are moved from the top of your opponent's Deck to their Trash due to the effect of this spirit's Crush, move 1 core from target spirit your opponent controls to their Reserve for each of those cards."
+  ]
+ },
+ {
+  "id": "BS03-101",
+  "effects": [
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "attackingOnly": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "eachNexus",
+      "match": {
+       "color": "blue"
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS03-104",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_DIED",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "noText": true
+    },
+    "if": {
+     "step": "ATTACK"
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_BATTLE_WIN",
+    "lv": [
+     2
+    ],
+    "match": {
+     "noText": true
+    },
+    "if": {
+     "step": "ATTACK"
+    },
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS03-108",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_START_ATTACK",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "noText": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "OPP_START_ATTACK",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "all": true,
+      "match": {
+       "noText": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS03-118",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "DRAW_TO",
+       "n": 4
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 3000
+    }
+   }
+  },
+  "fxComplete": true,
+  "effects": null
+ },
+ {
+  "id": "BS03-119",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "DESTROY_NEXUS_ALL",
+       "lv": 1
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 3000
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS03-120",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY_ANY",
+     "kind": "spirit",
+     "bpLe": 5000
+    }
+   ]
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS03-122",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "NEXUS_CORES_ALL_TO_TRASH"
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 1000
+    }
+   }
+  }
+ },
+ {
+  "id": "BS03-123",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 2000
+    },
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "RETURN_TRASH",
+       "anyType": true,
+       "all": true,
+       "match": {
+        "type": "Spirit",
+        "family": [
+         "Zombie"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS03-124",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "RESERVE_TRASH_MIRROR"
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "RESERVE_TRASH_MIRROR"
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "BS03-125",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "SPIRIT_BUT_ONE_TO_RESERVE"
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 3000
+    }
+   }
+  }
+ },
+ {
+  "id": "BS03-126",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "VOID_TO_CARD",
+     "n": 1,
+     "to": "anySpirit"
+    }
+   ]
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS03-127",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "EXHAUST_ALL_OPP",
+       "bpLe": 2000
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 3000
+    }
+   }
+  },
+  "fxComplete": true,
+  "effects": null
+ },
+ {
+  "id": "BS03-128",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "VOID_TO_RESERVE",
+     "perSource": "own",
+     "perMatch": {
+      "type": "Spirit",
+      "state": "exhausted"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS03-130",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 2000
+  },
+  "fxComplete": false,
+  "residual": [
+   "Main Return a Nexus to its owner's Hand. If an opposing Nexus is returned to the Hand, put a core from the Void to your Trash."
+  ]
+ },
+ {
+  "id": "BS03-132",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 4000
+  },
+  "fxComplete": false,
+  "residual": [
+   "Main During this turn, when your Spirits with Armor is destroyed by opposing Spirits via BP comparison, they return to the Field, exhausted."
+  ]
+ },
+ {
+  "id": "BS03-133",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "once": true,
+   "actions": [
+    {
+     "do": "RESERVE_TO_LIFE",
+     "n": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS03-136",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 2000
+    },
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "DRAW",
+       "n": 1,
+       "per": {
+        "type": "Spirit",
+        "keyword": "Brilliance"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS03-137",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "TREAT_LV1",
+       "turn": true,
+       "all": true,
+       "if": {
+        "ctrl": {
+         "n": 4,
+         "type": "Both",
+         "family": "Magician"
+        }
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 2000
+    }
+   }
+  },
+  "fxComplete": true,
+  "effects": [],
+  "residual": []
+ },
+ {
+  "id": "BS03-139",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "by": {
+    "FLASH": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "EXHAUST_OPP_MATCH"
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "BS03-140",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 4000
+    },
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "RETURN_TRASH",
+       "anyType": true,
+       "match": {
+        "type": "Magic"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS03-141",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "LV_UP_TURN"
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS03-143",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "GRANT_FX",
+       "to": "all",
+       "until": "turn",
+       "match": {
+        "keyword": "Crush"
+       },
+       "fx": {
+        "trigger": "ATTACKS",
+        "actions": [
+         {
+          "do": "VOID_TO_TRASH",
+          "n": 1
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 3000
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS03-144",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "CRUSH",
+       "n": 5
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 3000
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS03-145",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 3000
+    },
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "BP_PLUS",
+       "n": 3000,
+       "to": "own",
+       "match": {
+        "family": [
+         "Fighting Spirit"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS03-146",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 3000
+    },
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "DISCARD_ANY_DRAW",
+       "match": {
+        "type": "Nexus"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS03-148",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 3000
+    },
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "DEPLOY_TRASH",
+       "all": true,
+       "match": {
+        "type": "Nexus",
+        "color": [
+         "red",
+         "green",
+         "blue"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS03-149",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "by": {
+    "FLASH": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "DESTROY",
+       "match": {
+        "type": "Spirit"
+       },
+       "if": {
+        "ctrl": {
+         "n": 3,
+         "type": "Spirit",
+         "family": "Fighting Spirit"
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "BS03-X09",
+  "mechanics": [
+   "High Speed"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] Flash - High Speed This Spirit card in Hand can be summoned during the Flash Timing. When you do, cores to be put on this Spirit and its cost must be paid from the Reserve.",
+   "[LV1][LV2] (When Summoned) Refresh all Spirits with High Speed."
+  ]
+ },
+ {
+  "id": "BS03-X11",
+  "mechanics": [
+   "Brilliance"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BRILLIANCE"
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned) Target a color between Green/Yellow. Return every Magic card with the targeted color from the Trash to your Hand."
+  ]
+ },
+ {
+  "id": "BS03-X12",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "MILL_OPP",
+      "n": 10
+     }
+    ]
+   },
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     2
+    ],
+    "attackingOnly": true,
+    "actions": [
+     {
+      "do": "MILL_OPP",
+      "n": 10
+     }
+    ]
+   }
+  ]
+ }
+]

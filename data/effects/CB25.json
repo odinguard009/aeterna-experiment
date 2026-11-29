@@ -1,0 +1,238 @@
+[
+ {
+  "id": "CB25-043",
+  "brave": {
+   "bp": 1000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "During Brave (When Attacks)",
+   "Destroy an opposing 2000 BP or less Spirit.",
+   "During Brave (When Blocks)",
+   "(Once per Game: Same Name) By destroying a \"Crew\" family Brave/Nexus you control, when this battle ends, end the Attack Step."
+  ]
+ },
+ {
+  "id": "CB25-044",
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "During Brave (Start of Your Attack Step)",
+   "Besides (Soul Core), you can send up to three cores from your Trash to your \"NZ\" family Spirits/Nexuses. When this effect sends any cores, send three cores from any opposing Grandwalker Nexuses to the Void.",
+   "During Brave (When Attacks)",
+   "While braved to an originally Cost 3 or less Spirit, this Brave's symbol is fixed as zero."
+  ]
+ },
+ {
+  "id": "CB25-045",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "(Once per Turn: Same Name) During either Attack Step, when Spirit is summoned via your \"NZ\" family effect, you can summon this card from the Hand, without paying the cost.",
+   "During Brave",
+   "The effects of opposing Spirits/Nexuses destroyed by the effects of your Spirits with Funnel can't activate."
+  ]
+ },
+ {
+  "id": "CB25-046",
+  "brave": {
+   "bp": 7000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "During Brave Flash - (Either Attack Step)",
+   "(Once per Turn: Same Name) Besides (Soul Core), send up to two cores from your Trash to this Spirit.",
+   "During Brave (Your Attack Step)",
+   "While brave to an originally Cost 7 or more, Red-only Spirit, when opposing Spirits are destroyed by this Spirit's effect, the effects of the destroyed Spirits can't activate, and you can send an opposing Life to the Reserve."
+  ]
+ },
+ {
+  "id": "CB25-047",
+  "brave": {
+   "bp": 7000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "During Brave (Your Attack Step)",
+   "(Can't Stack) While your \"NZ\" family Spirit is attacking, the opponent can't end the Attack Step via effects, and unless they send a core from their Life to the Reserve, they can't use Magic cards/Accel.",
+   "During Brave (Either Attack Step)",
+   "When either your Life or the opposing Life is reduced, you can +1 core to one of your \"Char\" Grandwalker Nexuses."
+  ]
+ },
+ {
+  "id": "CB25-048",
+  "brave": {
+   "bp": 2000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "{{Mirage|Cost 2 ( (Purple Core))}}",
+   "During Set Flash - (Your Attack Step)",
+   "Once per turn, you can summon/deploy a “Tekkadan” family card from your Hand.",
+   "During Brave (Your Attack Step)",
+   "When your Spirit attacks, you can discard a Magic card on the opposing Field."
+  ]
+ },
+ {
+  "id": "CB25-049",
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "(Can't Stack) When your \"Ryusei-Go\" is summoned, you can summon this card from the Hand, without paying the cost. When you've done so, destroy an opposing Spirit with two cores or less on it.",
+   "During Brave (When Attacks/Blocks)",
+   "Once per turn, by discarding a card from your Hand, draw two cards."
+  ]
+ },
+ {
+  "id": "CB25-050",
+  "brave": {
+   "bp": 1000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "One and only one copy of this card/Brave can brave to a Spirit you control that's braved to a \"Pilot\" family Brave, ignoring the number of Braves on it.",
+   "During Brave (When Attacks)",
+   "When blocked, this Spirit gains +3000 BP. Also, when only the opposing Spirit is destroyed via BP comparison, put a core from the Void to this Spirit."
+  ]
+ },
+ {
+  "id": "CB25-051",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "[LV1] (When Summoned)",
+   "You can pay one cost to summon a “Penelope” from your Hand. When you've done so, put two cores from the Void to your Reserve.",
+   "During Brave (When Attacks/Blocks)",
+   "Exhaust an opposing Spirit, and put a core from the Void to your Reserve."
+  ]
+ },
+ {
+  "id": "CB25-052",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "During Brave (When Attacks)",
+   "During this battle, besides (Soul Core), the opponent can't move cores from their Spirits/Grandwalker Nexuses with two cores or more on them. Also, once per turn, while braved to \"Xi Gundam\", this Spirit can refresh."
+  ]
+ },
+ {
+  "id": "CB25-053",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "During Brave (When Attacks)",
+   "If the opponent controls any exhausted Spirit, you can put a core from the Void to this Spirit.",
+   "During Brave (When Attacks)",
+   "While braved with a \"FAITH\" family Spirit, you can put a core from the Void to this Spirit."
+  ]
+ },
+ {
+  "id": "CB25-054",
+  "brave": {
+   "bp": 2000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "During Brave",
+   "While braved to \"Chuchu's\", while your Hand is five or less, your Hand is unaffected by opposing effects.",
+   "During Brave (Your Attack Step)",
+   "When your \"School\" family Spirit attacks, send three cores from any opposing Grandwalker Nexuses to the Void."
+  ]
+ },
+ {
+  "id": "CB25-055",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "[LV1] (When Summoned)",
+   "Draw a card from the deckbottom.",
+   "During Brave (When Attacks)",
+   "During this turn, you can give an opposing Spirit -4000 BP, and destroy it when its BP is brought to 0."
+  ]
+ },
+ {
+  "id": "CB25-056",
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "[LV1]",
+   "When your \"Aerial\" Contract Advent, you can immediately brave this Spirit-condition Brave to that Spirit in the same state as that Spirit.",
+   "During Brave",
+   "When opposing Spirits would leave the Field due to your \"School\" family Spirits, you can draw a card from the deckbottom. Also, (Once per Turn: Same Name), while braved to \"Aerial\", if it is your Attack Step, you can send your (Soul Core) to the Reserve."
+  ]
+ },
+ {
+  "id": "CB25-057",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "During Brave (When Attacks)",
+   "Draw a card from the deckbottom.",
+   "During Brave (When Attacks)",
+   "When comparing BP with an opposing 7000 BP or more Spirit, instead of comparing BP, you can treat the attack as not blocked. When you've done so, at the end of battle, return this Brave to the deckbottom."
+  ]
+ },
+ {
+  "id": "CB25-058",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "[LV1] (When Summoned)",
+   "You can summon a \"Michaelis\" and a Cost 3 or less \"School\" family Spirit card from your Hand, without paying the cost.",
+   "During Brave Flash - (Either Attack Step)",
+   "You can destroy every opposing 0 BP Spirit."
+  ]
+ }
+]

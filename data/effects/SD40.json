@@ -1,0 +1,87 @@
+[
+ {
+  "id": "SD40-006",
+  "mechanics": [
+   "High Speed"
+  ],
+  "highSpeed": true,
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "viaEffect": true
+      }
+     },
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "family": [
+        "Ninja Gale"
+       ]
+      },
+      "if": {
+       "viaEffect": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD40-007",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD40-008",
+  "fxComplete": false,
+  "residual": [
+   "Main - {{Accel|Cost 3 ((Red Core)(Green Core))}} Reveal two cards from your decktop. Add a \"Ninja Gale\" family Spirit card/Brave card among them to the Hand. Discard any remaining cards. After this effect resolves, put this card face-up onto the Removed Zone.",
+   "[LV1] (When Summoned) Destroy an opposing Spirit with Ultra Armor. Or, destroy an opposing Nexus."
+  ],
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "SD40-X01",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After an opposing Spirit/Ultimate's (When Summoned/Advents) effect resolves}} Summon this card without paying the cost. Then, return a \"Rekka\"/\"Ninja Gale\" family card from your Trash to the Hand.",
+   "[LV1][LV2][LV3] True Infinite Flame (Your Attack Step) When your Red/Green Spirit attacks, you can target and attack an opposing Spirit/Ultimate, and during this battle, the opponent can't activate Burst effects. When the specified target is depleted/destroyed, either refresh the attacking Spirit, or, for each symbol the attacking Spirit has, send an opposing Life to the Reserve."
+  ]
+ }
+]

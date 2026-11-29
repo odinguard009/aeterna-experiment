@@ -1,0 +1,26 @@
+[
+ {
+  "id": "EX002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Dragon",
+      "Winged Dragon"
+     ]
+    },
+    "lv": [
+     2
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ]
+ }
+]

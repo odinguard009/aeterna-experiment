@@ -1,0 +1,17 @@
+[
+ {
+  "id": "CB31-RV008",
+  "brave": {
+   "bp": 4000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "When your Green Spirit Advent, you can summon this Brave card from the Hand, without paying the cost.",
+   "During Brave (When Attacks)",
+   "Opposing Bursts can't activate. Also, while braved to an \"Xtreme\"-named Spirit, this Spirit gains an extra Green symbol.",
+   "During Brave (When Blocks)",
+   "This Spirit gains +5000 BP."
+  ]
+ }
+]

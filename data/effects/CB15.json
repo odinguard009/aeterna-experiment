@@ -1,0 +1,185 @@
+[
+ {
+  "id": "CB15-004",
+  "mechanics": [
+   "Zero Rebirth"
+  ],
+  "rebirthTo": "CB15-004B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] Zero Rebirth",
+   "When opposing Spirits/Nexuses are destroyed, you can flip this Spirit.",
+   "[LV1][LV2] (When Attacks)",
+   "Once per turn, by destroying an opposing Nexus, refresh this Spirit.",
+   "During Brave [LV2] (When Attacks)",
+   "Destroy an opposing one-symbol Spirit, and when destroys, draw two cards."
+  ]
+ },
+ {
+  "id": "CB15-019",
+  "mechanics": [
+   "Zero Rebirth"
+  ],
+  "rebirthTo": "CB15-019B",
+  "fxComplete": false,
+  "residual": [
+   "The symbol and reduction symbols of this card/Spirit are also treated as Red.",
+   "[LV1][LV2][LV3] (When Summoned)",
+   "Draw two cards.",
+   "[LV1][LV2][LV3] Zero Rebirth",
+   "When this Spirit attacks, by discarding a \"Vent\"-named Magic card from your Hand, flip this Spirit.",
+   "During Brave [LV2][LV3] (When Attacks)",
+   "Once per turn, by sending two cores from any opposing Spirit(s) to the Reserve, refresh this Spirit."
+  ]
+ },
+ {
+  "id": "CB15-033",
+  "mechanics": [
+   "Zero Rebirth"
+  ],
+  "rebirthTo": "CB15-033B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned)",
+   "Put a core from the Void to this Spirit.",
+   "[LV1][LV2] Zero Rebirth",
+   "When you use the Change of a \"Kamen\" family card, after that effect resolves, you can flip this Spirit.",
+   "[LV2] (When Attacks/Blocks)",
+   "Exhaust an opposing Spirit."
+  ]
+ },
+ {
+  "id": "CB15-034",
+  "mechanics": [
+   "Zero Rebirth"
+  ],
+  "rebirthTo": "CB15-034B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned)",
+   "You can reveal three cards from your decktop.",
+   "Among them, add a \"W\"/ \"Accel\"/ \"Skull\"-named card, and a \"W\"-named Rebirth card to your Hand.",
+   "Discard any remaining cards.",
+   "[LV2] Zero Rebirth",
+   "When an opposing Spirit is exhausted, you can flip this Spirit."
+  ]
+ },
+ {
+  "id": "CB15-039",
+  "mechanics": [
+   "Zero Rebirth"
+  ],
+  "rebirthTo": "CB15-039B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] Zero Rebirth",
+   "When an opposing Spirit is exhausted, this Spirit can be flipped.",
+   "[LV1][LV2] (When Attacks)",
+   "By exhausting an opposing Spirit, put a core from the Void to this Spirit."
+  ]
+ },
+ {
+  "id": "CB15-040",
+  "mechanics": [
+   "Zero Rebirth"
+  ],
+  "rebirthTo": "CB15-040B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned)",
+   "You can put a core from the Void to this Spirit.",
+   "Then, if the opponent has four or more cards in the Hand, you can reveal three cards from your decktop.",
+   "Among them, add all \"W\"-named cards to your Hand.",
+   "Discard any remaining cards.",
+   "This effect can only be used once per turn.",
+   "[LV2] Zero Rebirth",
+   "During the Flash Timing of either Attack Step, by paying one cost, flip this Spirit."
+  ]
+ },
+ {
+  "id": "CB15-042",
+  "mechanics": [
+   "Zero Rebirth"
+  ],
+  "rebirthTo": "CB15-042B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned)",
+   "Put two cores from the Void to this Spirit.",
+   "This effect can only be used once per turn.",
+   "[LV1][LV2] Zero Rebirth",
+   "When an opposing Spirit is exhausted, this Spirit can be flipped.",
+   "[LV2] (When Blocks)",
+   "During this battle, Flash Timing doesn't occur for either player."
+  ]
+ },
+ {
+  "id": "CB15-044",
+  "mechanics": [
+   "Zero Rebirth"
+  ],
+  "rebirthTo": "CB15-044B",
+  "fxComplete": false,
+  "residual": [
+   "Flash - (Either Attack Step)",
+   "If there is any \"W\"-named card in your Trash, you can summon this card from the Hand.",
+   "[LV1][LV2] (When Summoned)",
+   "Put a core from the Void to this Spirit, and exhaust an opposing Spirit.",
+   "[LV1][LV2] Zero Rebirth",
+   "When this Spirit attacks/blocks, it can be flipped."
+  ]
+ },
+ {
+  "id": "CB15-065",
+  "brave": {
+   "bp": 5000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When this card is revealed from the deck by your \"Kamen\" & \"Mounted Warrior\" family Spirit effect, or sent to Trash from deck by the effect of your exactly-named \"Henshin!! Kamen Rider Ryuki\", you can add it to your Hand.",
+   "During Brave (When Attacks)",
+   "You can target and attack an opposing Spirit. Also, when braved to a \"Survive\"-named Spirit, when this Spirit destroys an opposing Spirit, send an opposing Life to the Trash."
+  ]
+ },
+ {
+  "id": "CB15-066",
+  "brave": {
+   "bp": 3000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "The symbol and reduction symbols of this card/Brave are also treated as Red.",
+   "When this card is revealed from the deck by your \"Kamen\" & \"Mounted Warrior\" family Spirit effect, or sent to Trash from deck by the effect of your exactly-named \"Henshin!! Kamen Rider Ryuki\", you can add it to your Hand.",
+   "During Brave (When Attacks)",
+   "Once per turn, you can return a \"Vent\"-named card from the Trash to your Hand. Also, when braved to a \"Survive\"-named Spirit, send two cores from any opposing Spirit(s) to the Trash."
+  ]
+ },
+ {
+  "id": "CB15-067",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "(Once per Turn: Same Name) When your \"Kamen\" family \"W\" Spirit is summoned, you can return this card from the Trash to your Hand.",
+   "During Brave (When Attacks)",
+   "Exhaust an opposing Spirit. Also, if the opposing Life is three or more, put a core from the Void to any Spirit you control."
+  ]
+ },
+ {
+  "id": "CB15-068",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "When you use a \"Kamen\" & \"Dark Artes\" family Magic card, you can return this card from the Trash to your Hand. This effect can only be used once per turn.",
+   "During Brave Flash - (When Attacks)",
+   "You can pay one cost to use a Cost 6 or less \"Kamen\" & \"Dark Artes\" family Magic card from your Hand/Removed Zone."
+  ]
+ }
+]

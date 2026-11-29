@@ -1,0 +1,501 @@
+[
+ {
+  "id": "26RSD05-001",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 2000,
+      "zeroDestroy": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RSD05-002",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "Thunder Dragon"
+       ],
+       "type": "Magic"
+      },
+      "rest": "bottom"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RSD05-003",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 2000,
+      "zeroDestroy": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RSD05-004",
+  "trueRelease": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 2000,
+      "zeroDestroy": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RSD05-006",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 2000,
+      "zeroDestroy": true
+     }
+    ]
+   },
+   {
+    "trigger": "MAGIC_USED",
+    "lv": [
+     2
+    ],
+    "match": {
+     "type": "Magic",
+     "family": [
+      "Thunder Dragon"
+     ]
+    },
+    "if": {
+     "selfAttacking": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RSD05-007",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "Thunder Dragon"
+       ]
+      },
+      "rest": "bottom",
+      "diffName": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RSD05-008",
+  "trueRelease": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 2000,
+      "zeroDestroy": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 2000,
+      "zeroDestroy": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RSD05-009",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "family": [
+      "Thunder Dragon"
+     ]
+    },
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "toSubject": true,
+      "bpLe": 1000
+     }
+    ]
+   },
+   {
+    "trigger": "START_MAIN",
+    "lv": [
+     2
+    ],
+    "noStack": true,
+    "optional": true,
+    "if": {
+     "ctrl": {
+      "n": 1,
+      "type": "Spirit",
+      "family": "Thunder Dragon",
+      "exhausted": true
+     }
+    },
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 2000,
+      "zeroDestroy": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RSD05-010",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_START_ATTACK",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SYMBOLS_ZERO_OPP",
+      "pick": true,
+      "bpLe": 1000
+     }
+    ]
+   },
+   {
+    "trigger": "OPP_DESTROYED_FX",
+    "lv": [
+     2
+    ],
+    "zeroBp": true,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RSD05-011",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "DRAW",
+     "value": 1
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "BP_MINUS",
+       "n": 2000,
+       "zeroDestroy": true
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RSD05-012",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BP_MINUS",
+     "n": 2000,
+     "zeroDestroy": true
+    }
+   ]
+  },
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_DIED",
+    "zone": "trash",
+    "sameName": true,
+    "once": true,
+    "optional": true,
+    "match": {
+     "family": [
+      "Thunder Dragon"
+     ]
+    },
+    "actions": [
+     {
+      "do": "SELF_TO_HAND"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RSD05-013",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "SHOW_RETURN",
+       "max": 2,
+       "match": {
+        "family": [
+         "Thunder Dragon"
+        ]
+       },
+       "drawIf": {
+        "n": 2,
+        "draw": 3
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "BP_TARGET",
+       "n": 3000,
+       "to": "pick"
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RSD05-014",
+  "soulMagic": "yellow",
+  "mechanics": [
+   "Soul Magic"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BP_MINUS",
+     "n": 2000,
+     "zeroDestroy": true
+    },
+    {
+     "do": "BP_MINUS",
+     "n": 2000,
+     "zeroDestroy": true
+    },
+    {
+     "do": "BP_MINUS",
+     "n": 2000,
+     "zeroDestroy": true
+    }
+   ]
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RSD05-X01",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "bpLe": 4000
+     }
+    ]
+   },
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 2000,
+      "all": true,
+      "zeroDestroy": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RSD05-X02",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "trueRelease": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 4000,
+      "zeroDestroy": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 4000,
+      "zeroDestroy": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ }
+]

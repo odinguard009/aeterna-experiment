@@ -1,0 +1,60 @@
+[
+ {
+  "id": "CB27-014",
+  "brave": {
+   "bp": 6000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "When your \"Justice Gundam\" is summoned/advents, you can summon this card from the Hand, without paying the cost. When you've done so, (Once per Game: Same Name) put two cores from the Void to any of your Spirits/Nexuses.",
+   "During Brave (When Attacks/Blocks)",
+   "You can return an opposing Spirit with a BP equal or inferior to this Spirit's to the deckbottom. Or, you can send three cores from any opposing Grandwalker Nexuses to the Void."
+  ]
+ },
+ {
+  "id": "CB27-015",
+  "brave": {
+   "bp": 6000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "During Brave",
+   "Once per turn, when this Brave and this Spirit that has PS Armor/VPS Armor would leave the Field due to an opposing effect, they remain on the Field in the same condition.",
+   "During Brave",
+   "When opposing Spirits/Nexuses are returned to the Hand/Deck or exhausted by this Spirit's effect, this Spirit can refresh."
+  ]
+ },
+ {
+  "id": "CB27-016",
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "During Brave (Your Attack Step)",
+   "Every opposing 5000 BP or less Spirit can't block.",
+   "During Brave (When Attacks)",
+   "During this turn, give an opposing Spirit -3000 BP, and destroy it when it reaches 0 BP. Then, while braved to \"Gundam\", during this battle, this Spirit gains an extra Yellow symbol."
+  ]
+ },
+ {
+  "id": "CB27-017",
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "(Can't Stack) When your \"Suletta\"/\"Lfrith\" is summoned, you can immediately summon this card from the Hand by paying one cost.",
+   "During Brave (When Attacks)",
+   "This Spirit's \"BP- effect\"/\"0 BP destruction effect\" can only be prevented by Heavy Armor/Ultra Heavy Armor. Also, While braved to \"Gundam\", during this turn, give an opposing Spirit -10000 BP, and destroy it when it reaches 0 BP."
+  ]
+ }
+]

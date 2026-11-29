@@ -1,0 +1,128 @@
+[
+ {
+  "id": "SD42-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_SYMBOL",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "color": "red",
+    "n": 1,
+    "match": {
+     "family": [
+      "Kamen"
+     ],
+     "type": "Spirit"
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "own",
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "match": {
+     "family": [
+      "Kamen"
+     ]
+    },
+    "lv": [
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD42-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD42-003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 4000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD42-006",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "START_ATTACK",
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "family": [
+        "Kamen"
+       ],
+       "type": "Spirit"
+      },
+      "costLe": 4
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD42-012",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) Reveal three cards from your decktop. Among them, add a \"Kamen\" family Spirit card to the Hand. Discard any remaining cards.",
+   "During Brave When switching places via your Change, this Brave becomes Cost 0."
+  ],
+  "brave": {
+   "bp": 2000,
+   "costGe": 3
+  }
+ }
+]

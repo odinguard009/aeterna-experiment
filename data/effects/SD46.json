@@ -1,0 +1,27 @@
+[
+ {
+  "id": "SD46-002",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Accel|Cost 3 ((Red Core)(White Core))}} Destroy an opposing 5000 BP or less Spirit/Ultimate. After this effect resolves, put this card face-up onto the Removed Zone.",
+   "[LV1][LV2][LV3] This Spirit can't be destroyed by opposing effects."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "white",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ]
+ }
+]

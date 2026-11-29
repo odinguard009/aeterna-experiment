@@ -1,0 +1,45 @@
+[
+ {
+  "id": "SD09-X001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_DIED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "match": {
+     "name": [
+      "Sieg"
+     ]
+    },
+    "if": {
+     "byOppFx": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD09-X009",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "Destroy every 4000 BP or less Spirit. Or, destroy all Nexuses.",
+   "When Braved (When Brave Attacks)",
+   "You can target and attack an opposing Spirit."
+  ]
+ }
+]

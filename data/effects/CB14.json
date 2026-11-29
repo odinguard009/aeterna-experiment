@@ -1,0 +1,29 @@
+[
+ {
+  "id": "CB14-009",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned/Attacks)",
+   "You can draw a card.",
+   "[LV3] Constellation Appeal (When Attacks)",
+   "Once per turn, by sending (Soul Core) from this Spirit to the Trash, refresh all \"Kiriya Aoi\" you control, and during this turn, all your Cost 3/6 \"Kiriya Aoi\" can't be blocked."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "yellow",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ]
+ }
+]

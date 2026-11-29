@@ -1,0 +1,25 @@
+[
+ {
+  "id": "SJ15-20",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_SPIRITS_CORES_TRASH",
+      "spirits": 2,
+      "cores": 2,
+      "lifeIf": {
+       "symColorsGe": 3
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

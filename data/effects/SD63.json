@@ -1,0 +1,93 @@
+[
+ {
+  "id": "SD63-RV001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_ATTACKS",
+    "lv": [
+     2
+    ],
+    "match": {
+     "noUlt": true
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "family": [
+        "Machine Beast"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "OPP_HAND_UP",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "oppTurn": true
+    },
+    "actions": [
+     {
+      "do": "OPP_DISCARD",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD63-TCP01",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "SD63-TCP01B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Attacks)",
+   "When blocked, discard twelve cards from the opposing decktop.",
+   "If not blocked, when you reduce the opposing Life, discard seven cards from the opposing decktop, and the opponent can't activate Burst effects with the condition: Burst: con.",
+   "[LV2][LV3] Rebirth5",
+   "When this Spirit would leave the Field due to opposing effects, or the opposing Life is reduced during this Spirit's battle, if there is any card with Mirage effects in your Trash, you can flip this Spirit."
+  ]
+ },
+ {
+  "id": "SD63-TCP02",
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 3}}",
+   "During Set (Start of Opposing Attack Step)",
+   "By discarding a \"Proximate\"/\"Astroblazer\" family card from your Hand, during this turn, one of the (When Attacks) effects of an opposing Spirit can't activate.",
+   "During Set Rebirth5",
+   "When the opponent Rebirths, after that effect resolves, you can flip this Mirage onto the Field by putting any number of cores from your Field/Reserve onto it.",
+   "[LV1]",
+   "This Nexus’s symbol is also treated as Red/Purple/Green/Yellow/Blue. Also, this Nexus is unaffected by your effects, other than this Nexus’s own effects."
+  ],
+  "rebirthTo": "SD63-TCP02B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ },
+ {
+  "id": "SD63-TX01",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "SD63-TX01B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned)",
+   "Return an opposing Burst to the deckbottom.",
+   "Also, during this turn, this Spirit is unaffected by opposing Spirit/Ultimate effects.",
+   "[LV2][LV3] Rebirth5",
+   "When this Spirit attacks/blocks, if you control any Red-White Dual color Grandwalker Nexus, you can flip this Spirit.",
+   "[LV2][LV3] (When Attacks/Blocks)",
+   "Put a core from the Void to this Spirit.",
+   "Also, once per turn, this Spirit can refresh."
+  ]
+ }
+]

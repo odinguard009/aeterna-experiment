@@ -1,0 +1,60 @@
+[
+ {
+  "id": "SJ14-17",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Battles)",
+   "This Spirit gains +2000 BP. When battling with opposing Ultimate, also, this Spirit gains +3000 BP."
+  ]
+ },
+ {
+  "id": "SJ14-18",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved {{ua|Red}}",
+   "This Spirit is unaffected by opposing Red Spirit/Ultimate/Nexus/Magic effects."
+  ]
+ },
+ {
+  "id": "SJ14-28",
+  "brave": {
+   "bp": 2000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When this Spirit Brave Attacks)",
+   "Destroy an opposing Cost 4 or less Spirit.",
+   "When Braved (When this Ultimate Brave Attacks)",
+   "Exhaust an opposing non-braved Spirit."
+  ]
+ },
+ {
+  "id": "SJ14-29",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 12000
+     }
+    ]
+   }
+  ]
+ }
+]

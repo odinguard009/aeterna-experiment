@@ -1,0 +1,106 @@
+[
+ {
+  "id": "SD44-001",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Attacks) Draw a card.",
+   "[LV2] (When Destroyed by Opponent) Put a core from Void to any of your White-only Grandwalker Nexus."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "white",
+    "n": 2,
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "SD44-004",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "self": true
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "hasSymbol": "red"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD44-RV001",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 6000
+     }
+    ],
+    "braved": true
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (Your Attack Step) All your Red Spirits can't be returned to your Hand/deck due to opposing Magic effects."
+  ]
+ },
+ {
+  "id": "SD44-RV003",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) Destroy every opposing 3000 BP or less Spirit, and for each Spirit destroyed, draw a card.",
+   "[LV1] Charge Increase the limit of your non-Ultimate \"BP Destruction effects\" by +1000.",
+   "When Braved Charge Increase the limit of your non-Ultimate \"BP Destruction effects\" by +1000."
+  ],
+  "brave": {
+   "bp": 5000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "SD44-RV004",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "mechanics": [
+   "Heavy Armor"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When Braved {{ha|Green/White/Yellow/Blue}} This Spirit is unaffected by opposing Green/White/Yellow/Blue Spirit/Brave/Nexus/Magic effects.",
+   "When Braved This Spirit's Rush effects activate, ignoring the conditions."
+  ]
+ }
+]

@@ -1,0 +1,18 @@
+[
+ {
+  "id": "PB16-DD01",
+  "brave": {
+   "bp": 6000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block. It also can't be summoned unless you pay one or more cost.",
+   "[LV1] (When Summoned)",
+   "Discard your entire deck. Then, summon up to twelve \"God-Emperor\" family Spirit cards from your Trash without paying the cost. However, their (When Summoned) effects don't activate.",
+   "Left/Right Brave Condition: Cost 5 or more",
+   "During Left/Right Brave (When Attacks)",
+   "Double Drive While \"God-Emperor\" family Spirits are braved to both the left and right of this Brave, this Spirit adds up the BP of the Spirits braved to its left and right, and all your \"God-Emperor\" family Spirits gain these symbols."
+  ]
+ }
+]

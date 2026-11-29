@@ -1,0 +1,1156 @@
+[
+ {
+  "id": "BS34-004",
+  "mechanics": [
+   "Spirit Soul"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_SYMBOL",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "color": "red",
+    "n": 1,
+    "match": {
+     "type": "Ultimate"
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS34-005",
+  "mechanics": [
+   "Showdown"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] You can target the opposing Spirit for your Showdown.",
+   "[LV2][LV3] Showdown (Opposing Start Step) The opponent chooses a Spirit they control and compares BP with this Spirit. Destroy the Spirit(s) with equal or lower BP. When only the opposing Spirit is destroyed, activate the following effect: █ Draw two cards."
+  ]
+ },
+ {
+  "id": "BS34-006",
+  "mechanics": [
+   "Catalyze"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 10000,
+    "to": "own",
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "match": {
+     "family": [
+      "Lord"
+     ]
+    },
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] [LV2][LV3] {{Catl|Red/White/Blue}} (When Attacks) By sending (Soul Core) from this Spirit to your Trash, immediately activate one of your Red/White/Blue Soul Bursts. If the activated Burst is \"Souldragon\"-named, treat your Life as three."
+  ]
+ },
+ {
+  "id": "BS34-007",
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "cpuSkip": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "AWAKEN"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "color": "green",
+    "lv": [
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "selfSoul": true
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS34-008",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 8000
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS34-010",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "optional": true,
+    "actions": [
+     {
+      "do": "DISCARD_HAND",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When your [Back Ogre] is summoned, you can summon this Spirit card from the Trash."
+  ]
+ },
+ {
+  "id": "BS34-011",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 2
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS34-014",
+  "mechanics": [
+   "Catalyze"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2] {{catl|Purple}} (When Attacks) By sending (Soul Core) from this Spirit to your Trash, immediately activate one of your Purple Soul Bursts."
+  ]
+ },
+ {
+  "id": "BS34-016",
+  "mechanics": [
+   "Six Heaven Rush"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "match": {
+       "exhausted": true
+      },
+      "if": {
+       "symColorsGe": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS34-017",
+  "mechanics": [
+   "Catalyze"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{Catl|All Color}} (When Attacks) By sending (Soul Core) from this Spirit to your Trash, immediately activate one of your Soul Bursts. After that Burst activates, you can set a card with a Soul Burst effects from your Trash.",
+   "[LV2][LV3] (Your Attack Step) When your \"Lord\"/\"Vassal\" family Spirit attacks, send a core from any opposing Spirits/Ultimates to their Reserve."
+  ]
+ },
+ {
+  "id": "BS34-018",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 3
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS34-020",
+  "mechanics": [
+   "High Speed"
+  ],
+  "highSpeed": true,
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Attacks/Blocks) At the end of battle, by sending the (Soul Core) from this Spirit to your Trash, return this Spirit to your Hand."
+  ]
+ },
+ {
+  "id": "BS34-022",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Spirit/Ultimate is destroyed by the opponent}} Exhaust an opposing Spirit. Or, refresh a \"Blade Beast\" family Spirit/Ultimate you control. After this effect resolves, summon this Spirit card without paying the cost.",
+   "[LV2] (When Battles) Put a core from the Void to this Spirit."
+  ]
+ },
+ {
+  "id": "BS34-023",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "costLe": 3,
+      "if": {
+       "not": {
+        "soulPaid": true
+       }
+      }
+     },
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "if": {
+       "soulPaid": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS34-029",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Spirit/Ultimate is destroyed by the opponent}} Put a core from the Void to your Spirit. If this Burst was activated via Catalyze, also, during this turn, the opponent can't activate Bursts. After this effect resolves, summon this Spirit card without paying the cost.",
+   "[LV2] (When Attacks) The opponent can only block if they block with two Spirits or two Ultimates. When this Spirit is blocked, choose one of the two to battle against."
+  ]
+ },
+ {
+  "id": "BS34-031",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "per": {
+     "type": "Spirit",
+     "name": "Genji"
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS34-033",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "bp": 2000,
+    "to": "self",
+    "perSymbolColors": true
+   }
+  ]
+ },
+ {
+  "id": "BS34-034",
+  "mechanics": [
+   "Catalyze",
+   "Ultra Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "purple",
+      "green",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2][LV3] {{Catalyze|White}} (When Attacks) By sending (Soul Core) from this Spirit to the Trash, immediately activate one of your White Soul Bursts."
+  ]
+ },
+ {
+  "id": "BS34-035",
+  "mechanics": [
+   "Ultra Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "purple"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "purple"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    },
+    "match": {
+     "color": [
+      "green"
+     ]
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS34-036",
+  "mechanics": [
+   "Catalyze"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (Either Attack Step) The color and symbol of every Spirit/Ultimate/Nexus either player controls is treated as White.",
+   "[LV2][LV3] {{Catl|All Color}} (When Attacks) By sending (Soul Core) from this Spirit to your Trash, immediately activate one of your Soul Bursts. After that Burst activates, if the activated Burst was a White card, return an opposing Spirit/Ultimate to the deckbottom."
+  ]
+ },
+ {
+  "id": "BS34-037",
+  "effects": [
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 10000
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (Opposing End Step) During this turn, if your Life is not reduced, return an opposing Spirit, or an opposing Nexus to the Hand. If there is (Soul Core) on this Spirit, also, return an opposing Spirit, or an opposing Nexus to the Hand."
+  ]
+ },
+ {
+  "id": "BS34-038",
+  "mechanics": [
+   "Kagemusha"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Kagemusha When your Spirit with Soul Core on it becomes the target of an opposing effect, you can summon this Spirit card from your hand. Then, change the target of that effect to this Spirit only.",
+   "[LV2] (When Blocks) While this Spirit has (Soul Core) on it, when only the opposing Spirit/Ultimate is destroyed by comparing BP, send an opposing Life to their Trash."
+  ]
+ },
+ {
+  "id": "BS34-039",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "For each \"Genji\"-named Spirit you control, this Spirit card in your Hand gets -1 cost.",
+   "[LV2] While is on this Spirit, the LV and BP and symbol of all \"Genji\"-named Spirit you control become the same as this Spirit."
+  ]
+ },
+ {
+  "id": "BS34-042",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "alsoMagic": true,
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BP_MINUS",
+     "n": 3000,
+     "zeroDestroy": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS34-043",
+  "mechanics": [
+   "Brilliance"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Brilliance (When Attacks) At the end of the battle, return every Magic card you used during this battle from your Trash to the Hand.",
+   "[LV3] Flash - (When Attacks) By sending (Soul Core) from this Spirit to your Trash, use a Magic card from your Hand, without paying the cost."
+  ]
+ },
+ {
+  "id": "BS34-054",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 4
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2][LV3] (When Attacks) Look at the contents of an opposing Burst, and if it is a Spirit card/Magic card, discard that Burst.",
+   "[LV3] (When Attacks) You can activate the Burst effect of the Burst discarded via this Spirit's effect as your own effect. However, that card can't move from the Trash."
+  ]
+ },
+ {
+  "id": "BS34-055",
+  "mechanics": [
+   "Catalyze"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Cards in either player's Trash are unaffected by all effects except this one, and their own effects can't be used.",
+   "[LV2][LV3] {{Catalyze|All Color}} (When Attacks) By sending (Soul Core) from this Spirit to your Trash, immediately activate one of your Soul Bursts. After that Burst activates, if the opponent has five or more cards in their Hand, by discarding their entire Hand, the opponent draw two cards."
+  ]
+ },
+ {
+  "id": "BS34-056",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_BATTLE_WIN",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "attackingOnly": true,
+    "match": {
+     "family": [
+      "Fusion Beast",
+      "Beast Head"
+     ]
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLeSubj": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS34-057",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3
+    ],
+    "actions": [
+     {
+      "do": "MILL_OPP",
+      "n": 15
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS34-058",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "DESTROY",
+        "bpLe": 12000
+       }
+      ]
+     }
+    ],
+    "braved": true
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Life is reduced}} Destroy every opposing 6000 BP or less Spirit. Also, when activated via Catalyze, destroy every opposing Spirit with Ultra Armor. After this effect resolves, summon this Brave card without paying the cost."
+  ]
+ },
+ {
+  "id": "BS34-059",
+  "brave": {
+   "bp": 6000
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Attacks) If this Spirit has 10000 BP or more, destroy an opposing Spirit with a cost equal or inferior to this Spirit's. If this Spirit has 20000 BP or more, also, the opponent can only block with a Spirit with Soul Core on it."
+  ]
+ },
+ {
+  "id": "BS34-063",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_DRAWS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_BATTLE_WIN",
+    "lv": [
+     2
+    ],
+    "match": {
+     "family": [
+      "Blade Beast"
+     ]
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 2,
+      "to": "subject"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS34-064",
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "family": [
+      "Ninja Gale"
+     ],
+     "noUlt": true
+    },
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2] (Opposing Attack Step) When an opposing Spirit attacks, by sending the Soul Core from your Spirit/Reserve to the Trash, exhaust two opposing Spirits/Ultimates."
+  ]
+ },
+ {
+  "id": "BS34-069",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Life is reduced}} During this turn, the opponent can't use Magic cards. After this effect resolves, deploy this card without paying the cost.",
+   "[LV1][LV2] The opponent can't return cards from Trash to Hand.",
+   "[LV2] (Your Attack Step) Every \"Catalyst\" family Spirit you control is treated as being on its highest level."
+  ]
+ },
+ {
+  "id": "BS34-071",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "TREAT_HIGHEST",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "match": {
+     "name": [
+      "God-Sechs"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNBLOCKABLE_LOW",
+    "to": "own",
+    "notHighest": true,
+    "lv": [
+     2
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "match": {
+     "name": [
+      "God-Sechs"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS34-072",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "magic": {
+   "timing": [
+    "MAIN"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REVEAL_PICK",
+     "n": 5,
+     "match": {
+      "family": [
+       "War Dragon"
+      ],
+      "type": "Spirit"
+     },
+     "rest": "bottom"
+    }
+   ]
+  },
+  "fxComplete": true,
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "DESTROY",
+     "bpLe": 5000
+    },
+    {
+     "do": "DESTROY",
+     "nexus": true
+    }
+   ],
+   "thenMain": true
+  }
+ },
+ {
+  "id": "BS34-074",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After an opposing Spirit/Ultimate attacks}}",
+   "Send two cores from an opposing Spirit to their Reserve.",
+   "If this Burst was activated via Catalyze, also, treat this Magic card as colorless.",
+   "Then, by paying the cost, activate this card's Flash effect.",
+   "Flash",
+   "By destroying a Spirit you control, the opponent destroy a Spirit they control."
+  ]
+ },
+ {
+  "id": "BS34-075",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "RETURN_TRASH",
+     "anyType": true,
+     "match": {
+      "type": "Spirit",
+      "color": [
+       "purple",
+       "white"
+      ]
+     }
+    },
+    {
+     "do": "SUMMON_HAND",
+     "from": "hand",
+     "match": {
+      "type": "Spirit",
+      "name": [
+       "The HeavenlyDemonKing God-Sechs -Type Destroy-"
+      ]
+     },
+     "if": {
+      "trashGe": {
+       "n": 1,
+       "match": {
+        "name": [
+         "The HeavenlyDemonKing God-Sechs"
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS34-077",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BY",
+     "cost": {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     },
+     "then": [
+      {
+       "do": "REFRESH_SPIRIT",
+       "match": {
+        "family": [
+         "Ninja Gale"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "do": "VOID_TO_RESERVE",
+     "n": 1,
+     "if": {
+      "soulPaid": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS34-079",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After the opposing Hand increases via an opposing effect}}",
+   "Return an opposing Spirit to the decktop.",
+   "Then, by paying the cost, activate this card's Flash effect.",
+   "Flash",
+   "Return an opposing Spirit/Ultimate to the Hand.",
+   "If there are a total of eight or more \"Genji\"-named Spirits on either Field, instead, return all opposing Spirits/Ultimates/Nexuses/Burst to the deckbottom, in any order."
+  ]
+ },
+ {
+  "id": "BS34-CP01",
+  "mechanics": [
+   "Catalyze"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] {{Catl|Red}} (When Summoned) If (Soul Core) was used to pay the summon cost, immediately activate one of your Red Soul Bursts. After that Burst activates, draw a card.",
+   "[LV2] (When Battles) You can set a card with Burst effects from your Hand."
+  ]
+ },
+ {
+  "id": "BS34-CP02",
+  "mechanics": [
+   "Catalyze"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{Catl|Purple}} (When Summoned) If (Soul Core) was used to pay the summon cost, immediately activate one of your Purple Soul Bursts. After that Burst activates, draw a card.",
+   "[LV2][LV3] (When Battles) You can set a card with Burst effect from your Hand."
+  ]
+ },
+ {
+  "id": "BS34-CP03",
+  "mechanics": [
+   "Catalyze"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{Catl|Green}} (When Summoned) If (Soul Core) was used to pay the summon cost, immediately activate one of your Green Soul Bursts. After that Burst activates, draw a card.",
+   "[LV2][LV3] (When Battles) You can set a card with Burst effect from your Hand."
+  ]
+ },
+ {
+  "id": "BS34-CP04",
+  "mechanics": [
+   "Catalyze"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] {{Catl|White}} (When Summoned) If (Soul Core) was used to pay the summon cost, immediately activate one of your White Soul Bursts. After that Burst activates, draw a card.",
+   "[LV2] (When Battles) You can set a card with Burst effect from your Hand."
+  ]
+ },
+ {
+  "id": "BS34-CP05",
+  "mechanics": [
+   "Catalyze"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{Catl|Yellow}} (When Summoned) If (Soul Core) was used to pay the summon cost, immediately activate one of your Yellow Soul Bursts. After that Burst activates, draw a card.",
+   "[LV2][LV3] (When Battles) You can set a card with Burst effect from your Hand."
+  ]
+ },
+ {
+  "id": "BS34-CP06",
+  "mechanics": [
+   "Catalyze"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{Catl|Blue}} (When Summoned) If (Soul Core) was used to pay the summon cost, immediately activate one of your Blue Soul Bursts. After that Burst activates, draw a card.",
+   "[LV2][LV3] (When Battles) You can set a card with Burst effect from your Hand."
+  ]
+ },
+ {
+  "id": "BS34-CP07",
+  "mechanics": [
+   "Soul Drive"
+  ],
+  "summonIf": {
+   "lifeLe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV3][LV4][LV5] (When Attacks) Destroy an opposing 10000 BP or less Spirit. Soul Drive If you banish the (Soul Core) on this Ultimate from the game, Instead, destroy every opposing 20000 BP or less Spirit/Ultimate.",
+   "[LV4][LV5] (Your Attack Step) When this Ultimate destroys an opposing Spirit with Soul Core on it, send an opposing Life to their Reserve."
+  ]
+ },
+ {
+  "id": "BS34-X01",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Life is reduced}} If your Life is three or less, summon this card without paying the cost. Then, send all cores from your Trash to this Spirit.",
+   "[LV2][LV3][LV4] True-Consecutive Blade (When Attacks) By sending (Soul Core) from this Spirit to your Trash, target up to two opposing Spirits/Ultimates and battle them at once. When you've done so, for each battling opposing target that is depleted/destroyed during this battle, send an opposing Life to the Reserve."
+  ]
+ },
+ {
+  "id": "BS34-X04",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Life is reduced}} Discard an opposing Burst. After this effect resolves, summon this Spirit card without paying the cost.",
+   "[LV2][LV3] While the opponent doesn't have a Burst set, this Spirit can't be destroyed.",
+   "[LV3] (When Attacks) While you have only White symbols on your Field and the opponent doesn't have a Burst set, this Spirit can't be blocked."
+  ]
+ },
+ {
+  "id": "BS34-X06",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Spirit is depleted/destroyed by the opponent}} Destroy all Spirits without \"Lord\"/\"Beast Head\" family. After this effect resolves, summon this card without paying the cost.",
+   "[LV2][LV3] (When Attacks) If your Life is three or less, destroy an opposing Spirit/Ultimate with a cost equal or inferior to this Spirit's, and during this turn, for every symbol on the opposing Spirit/Ultimate destroyed by this effect, this Spirit gains an extra Blue symbol."
+  ]
+ },
+ {
+  "id": "BS34-XX01",
+  "mechanics": [
+   "Soul Drive"
+  ],
+  "summonIf": {
+   "lifeLe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV3][LV4][LV5] (Your Main Step) The cost of every \"SengokuSixGeneral\"-named Ultimate card in your Hand is the same as your life.",
+   "[LV4][LV5] (When Attacks) Soul Drive If you banish the (Soul Core) on this Ultimate from the game, activate the Soul Drive of Red/Yellow/White/Green/Purple/Blue Ultimates you control, other than \"SengokuDragonGod Tenkafubu,\" one of each color."
+  ]
+ },
+ {
+  "id": "BS34-XX02",
+  "mechanics": [
+   "Six Heaven Rush"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_BATTLE_END",
+    "zone": "hand",
+    "optional": true,
+    "match": {
+     "name": [
+      "The HeavenlyDemonKing God-Sechs"
+     ],
+     "notName": [
+      "-Type"
+     ]
+    },
+    "actions": [
+     {
+      "do": "SUMMON_SELF_BY_RETURN",
+      "match": {
+       "name": [
+        "The HeavenlyDemonKing God-Sechs"
+       ],
+       "notName": [
+        "-Type"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_BATTLE_END",
+    "zone": "trash",
+    "optional": true,
+    "match": {
+     "name": [
+      "The HeavenlyDemonKing God-Sechs"
+     ],
+     "notName": [
+      "-Type"
+     ]
+    },
+    "actions": [
+     {
+      "do": "SUMMON_SELF_BY_RETURN",
+      "match": {
+       "name": [
+        "The HeavenlyDemonKing God-Sechs"
+       ],
+       "notName": [
+        "-Type"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DISCARD_OPP_BURST"
+     },
+     {
+      "do": "DESTROY_PER_SYMBOL_COLOR",
+      "if": {
+       "symColorsGe": 4,
+       "selfSoul": true
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

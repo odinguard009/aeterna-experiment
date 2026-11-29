@@ -1,0 +1,27 @@
+[
+ {
+  "id": "P020",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false,
+     "ctrl": {
+      "n": 1,
+      "type": "Spirit",
+      "family": "Android"
+     }
+    }
+   }
+  ]
+ }
+]

@@ -1,0 +1,116 @@
+[
+ {
+  "id": "CB09-065",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This card has \"Kamen\" family.",
+   "During Brave",
+   "When switching places via your Change, this Brave's cost becomes 0.",
+   "During Brave (When Attacks)",
+   "By returning two \"Kamen\" family Spirit cards from your Trash to either only the decktop or deckbottom in any order, destroy an opposing 7000 BP or less Spirit."
+  ]
+ },
+ {
+  "id": "CB09-066",
+  "brave": {
+   "bp": 2000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Brave",
+   "This Spirit can Brave with up to four \"Module\"-named Braves.",
+   "During Brave (When Attacks/Blocks)",
+   "Once per turn, by paying three costs, refresh this Spirit. While braved to an exactly-named \"Radar Module\", the cost to be paid with this effect becomes one."
+  ]
+ },
+ {
+  "id": "CB09-067",
+  "brave": {
+   "bp": 2000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Brave",
+   "This Spirit can Brave with up to four \"Module\"-named Braves.",
+   "During Brave",
+   "Once per turn, when the opposing Hand is increased via an opposing effect, you can draw a card."
+  ]
+ },
+ {
+  "id": "CB09-068",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Brave",
+   "This Spirit can Brave with up to four \"Module\"-named Braves.",
+   "During Brave {{ha|Red/Purple}}",
+   "This Spirit is unaffected by opposing Red/Purple Spirit/Brave/Nexus/Magic effects.",
+   "During Brave",
+   "While braved to four Braves, this Spirit gains: {{ha|White}}."
+  ]
+ },
+ {
+  "id": "CB09-069",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Brave",
+   "This Spirit can Brave with up to four \"Module\"-named Braves.",
+   "During Brave (When Attacks)",
+   "Return an opposing Spirit to the Hand. While braved to any exactly-named \"Rocket Module\", instead, return an opposing Spirit to the deckbottom."
+  ]
+ },
+ {
+  "id": "CB09-070",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Brave",
+   "This Spirit can Brave with up to four \"Module\"-named Braves.",
+   "During Brave (When Attacks)",
+   "This Spirit can't be blocked by opposing Cost 6 or less Spirits. While braved to any exactly-named \"Drill Module\", instead, this Spirit can't be blocked by opposing Spirits."
+  ]
+ },
+ {
+  "id": "CB09-071",
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Brave",
+   "When switching places via your Change, this Brave's cost becomes 0.",
+   "During Brave (When Attacks)",
+   "Return an opposing Spirit with the same color as this Spirit's to the deckbottom, and draw a card from your deckbottom."
+  ]
+ },
+ {
+  "id": "CB09-072",
+  "brave": {
+   "bp": 6000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "You can brave one and only one copy of this card/Brave to your Spirit that is braved to any exactly-named \"The RousingSword Blay Rouzer\", ignoring the Brave Condition and Brave amount limit.",
+   "Flash - (Either Attack Step)",
+   "You can summon this card from the Removed Zone, without paying the cost."
+  ]
+ }
+]

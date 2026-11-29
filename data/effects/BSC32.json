@@ -1,0 +1,42 @@
+[
+ {
+  "id": "BSC32-038",
+  "fxComplete": true,
+  "trashUnaffected": true,
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_HAND",
+     "from": "handOrTrash",
+     "types": [
+      "Spirit"
+     ],
+     "match": {
+      "name": [
+       "God-Sechs"
+      ]
+     },
+     "pay": true,
+     "reduceAll": true
+    }
+   ],
+   "thenFlash": true
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "END_ATTACK_NOW"
+    }
+   ]
+  },
+  "mechanics": [
+   "Burst"
+  ]
+ }
+]

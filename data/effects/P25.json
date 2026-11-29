@@ -1,0 +1,185 @@
+[
+ {
+  "id": "P25-01",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLeBraves": {
+       "base": 3,
+       "family": [
+        "Scalostle"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "OWN_DISCARD",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "SUMMON_DISCARDED",
+      "match": {
+       "type": "Brave",
+       "family": [
+        "Scalostle",
+        "Spirit Armor"
+       ]
+      }
+     }
+    ],
+    "if": {
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "P25-04",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "alsoMagic": true,
+   "summonAfter": true,
+   "summonOnce": true,
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "to": "hand",
+     "kind": "spirit",
+     "lv": [
+      2,
+      4
+     ],
+     "ultLv": [
+      2,
+      4
+     ]
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "levels": [
+       1,
+       3
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "P25-05",
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": "Awakened Dragon",
+   "counterGe": 4,
+   "turn": "EITHER",
+   "soulTo": true
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "CHANGE_BOUNCE_OPP",
+      "to": "deckBottom",
+      "noNexus": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "orReserve": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "CHANGE_BOUNCE_OPP",
+      "to": "deckBottom",
+      "noNexus": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "orReserve": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_LEAVES",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "CHANGE_BOUNCE_OPP",
+      "to": "deckBottom",
+      "noNexus": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "orReserve": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "match": {
+     "family": [
+      "Awakened Dragon"
+     ]
+    }
+   }
+  ]
+ }
+]

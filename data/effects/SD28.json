@@ -1,0 +1,126 @@
+[
+ {
+  "id": "SD28-001",
+  "fxComplete": true,
+  "highSpeed": true
+ },
+ {
+  "id": "SD28-005",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Shellman",
+      "Blade Insect"
+     ]
+    },
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "step": "ATTACK"
+    }
+   }
+  ]
+ },
+ {
+  "id": "SD28-007",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "IGNORE_SUMMON_COND",
+    "match": {
+     "type": "Ultimate",
+     "color": [
+      "green"
+     ]
+    },
+    "lv": [
+     3,
+     4
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ULT_SYMBOL_AS",
+    "colors": [
+     "green"
+    ],
+    "lv": [
+     3,
+     4
+    ],
+    "match": {
+     "type": "Ultimate",
+     "family": [
+      "Shellman"
+     ]
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     4
+    ],
+    "actions": [
+     {
+      "do": "ULT_TRIGGER"
+     },
+     {
+      "do": "EXHAUST_OPP",
+      "n": 2,
+      "if": {
+       "utHit": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD28-010",
+  "fxComplete": false,
+  "residual": [
+   "Flash - High Speed This Brave card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Brave must also be from the Reserve.",
+   "When Braved (When Battles) This Ultimate gains +5000 BP."
+  ],
+  "brave": {
+   "bp": 2000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "SD28-011",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) Put a core from the Void to any Ultimate you control.",
+   "When Braved (When this Spirit Brave Attacks) This Spirit gains +5000 BP.",
+   "When Braved (When this Ultimate Brave Attacks) Exhaust an opposing Spirit."
+  ],
+  "brave": {
+   "bp": 2000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "SD28-X02",
+  "fxComplete": false,
+  "residual": [
+   "When your Ultimate is summoned, you can summon this card from the Hand by paying one cost.",
+   "During Brave",
+   "While braved to an Ultimate without Cross Ultimate Trigger, this Brave becomes Cost 0.",
+   "During Brave (When this Ultimate Attacks/Blocks)",
+   "The opposing Burst can't activate."
+  ],
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  }
+ }
+]

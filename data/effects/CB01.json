@@ -1,0 +1,84 @@
+[
+ {
+  "id": "CB01-003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CB01-006",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 10000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CB01-010",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 6000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CB01-026",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] {{Bunshin|1}} (When Summoned)",
+   "By putting one card from your decktop facedown onto the Field, and putting one or more cores from your Reserve onto it, during this game, that card becomes a \"Cost 0/Family: Bunshin/LV1 BP 3000/ (Green Core)\" Green Bunshin Spirit. (Bunshin Spirits can't be braved/advented onto/switched in place, and are discarded if returned to the Hand/Removed Zone/Deck.)"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "green",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ]
+ }
+]

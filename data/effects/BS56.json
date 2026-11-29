@@ -1,0 +1,1114 @@
+[
+ {
+  "id": "BS56-002",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "EXHAUST_SELF"
+      },
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 1
+       },
+       {
+        "do": "DESTROY",
+        "bpLe": 3000
+       },
+       {
+        "do": "REFRESH",
+        "if": {
+         "prev": true
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS56-003",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS56-003B",
+  "fxComplete": false,
+  "residual": [
+   "When your Red Grandstone Nexus is deployed, you can pay one cost to summon this card from the Hand.",
+   "When you've done so, destroy an opposing 3000 BP or less Spirit.",
+   "This effect can only be used once per turn.",
+   "[LV2] Rebirth3",
+   "When your Cost 5 or more \"Dragon\" family Spirit attacks, you can flip this Spirit."
+  ]
+ },
+ {
+  "id": "BS56-010",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLeSelf": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - (Either Attack Step) If you have a Red/White Mirage set, you can summon this card from your Hand as Cost 4 ().",
+   "[LV2][LV3] (Your Attack Step) While your \"Machine Dragon\" family Spirit is attacking, the opponent can't end the Attack Step via effects."
+  ]
+ },
+ {
+  "id": "BS56-011",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After an opposing Spirit/Ultimate's (When Summoned) effect activates}} Destroy three opposing 10000 BP or less Spirits/Ultimates. Then, while you have a Red Mirage set, draw two cards. After this effect resolves, summon this card without paying the cost.",
+   "[LV2][LV3] (When Attacks) Destroy an opposing 10000 BP or less Spirit. This effect can't be prevented by \"Armor\"-named effects."
+  ]
+ },
+ {
+  "id": "BS56-012",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DISCARD_HAND",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true,
+       "mirageColor": [
+        "blue"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS56-014",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS56-014B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Attacks)",
+   "You can send a core from any opposing Spirit/Ultimate to the Reserve.",
+   "While you have a card set, this effect sends +1 core to the Reserve.",
+   "[LV2][LV3] Rebirth3",
+   "When this Spirit attacks, if you have a Purple Mirage set, you can flip this Spirit."
+  ]
+ },
+ {
+  "id": "BS56-015",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 3
+     },
+     {
+      "do": "RETURN_TRASH",
+      "n": 1,
+      "match": {
+       "family": [
+        "Astroblazer"
+       ],
+       "color": [
+        "purple",
+        "blue"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS56-017",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS56-017B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Attacks)",
+   "Destroy an opposing Spirit with two cores or less on it.",
+   "Also, while you have a Blue Mirage set, you can deploy a Purple/Blue Cost 3/4/5 Nexus card from your Trash, without paying the cost.",
+   "[LV1][LV2][LV3] Rebirth3",
+   "When opposing Spirits/Ultimates are depleted/destroyed, you can flip this Spirit."
+  ]
+ },
+ {
+  "id": "BS56-018",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "drawPerDepleted": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "drawPerDepleted": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "match": {
+       "coresGe": 4
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS56-020",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Spirit is destroyed by the opponent}} Summon a Purple/Blue \"Astroblazer\" family Spirit card from your Trash, without paying the cost. After this effect resolves, summon this card without paying the cost.",
+   "[LV2][LV3] (When Attacks) Destroy an opposing Spirit/Ultimate with two cores or less on it. While you have a Purple/Blue Mirage set, this effect can only be prevented by \"Armor\"-named effects."
+  ]
+ },
+ {
+  "id": "BS56-022",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 2 ()}} During Set Neither player can draw with Purple/Blue Spirit effects. Also, while your “Blade Insect” family Spirit is attacking, the opponent can't end the Attack Step via effects.",
+   "[LV2] (When Depleted/Destroyed by the Opponent) You can return this Spirit to the Hand."
+  ]
+ },
+ {
+  "id": "BS56-024",
+  "mechanics": [
+   "High Speed"
+  ],
+  "highSpeed": true,
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "family": [
+        "Astroblazer",
+        "Blade Insect"
+       ]
+      },
+      "if": {
+       "step": "ATTACK"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS56-025",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 2 ()}} During Set Neither player can draw via Yellow/Blue Spirit/Brave effects.",
+   "[LV1][LV2] (When Summoned) You can destroy all opposing non-\"Primal\" family Grandwalker Nexuses. After this effect resolves, banish all Grandwalker Nexus cards from the opposing Trash."
+  ]
+ },
+ {
+  "id": "BS56-030",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When opposing Spirits/Ultimates are depleted, you can activate this set card, ignoring the Burst condition.",
+   "{{Burst|After your Spirit is depleted/destroyed by the opponent}} You can summon a “Yomi\"/\"Kamiumi\" Spirit card from the Hand. After this effect resolves, summon this card without paying the cost.",
+   "[LV2] (When Attacks/Blocks) Once per turn, refresh this Spirit."
+  ]
+ },
+ {
+  "id": "BS56-031",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS56-031B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Attacks)",
+   "You can put two cores from the Void to any \"Spiritual Beast\"/\"Plant Spirit\" family Spirits you control.",
+   "[LV2] Rebirth3",
+   "During either Attack Step, when cores are put from the Void onto this Spirit, you can flip it."
+  ]
+ },
+ {
+  "id": "BS56-032",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After an opposing Spirit's (When Summoned/Advent) effect resolves}} Exhaust two opposing Spirits/Ultimates. Then, while you have a Green/Yellow Mirage set, you can return an opposing exhausted Spirit and an opposing exhausted Ultimate to the deckbottom. After this effect resolves, summon this card without paying the cost.",
+   "[LV2] (When Attacks/Blocks) Refresh another \"Blade Insect\" family Spirit you control."
+  ]
+ },
+ {
+  "id": "BS56-033",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "lv": [
+     2
+    ],
+    "to": "self",
+    "from": {
+     "colors": [
+      "red"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "lv": [
+     2
+    ],
+    "to": "own",
+    "match": {
+     "familyAll": [
+      "Astroblazer",
+      "Machine Beast"
+     ]
+    },
+    "from": {
+     "colors": [
+      "red"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": true,
+  "residual": []
+ },
+ {
+  "id": "BS56-035",
+  "mechanics": [
+   "Heavy Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "purple",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit"
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "familyAll": [
+        "Proximate",
+        "Machine Beast"
+       ]
+      },
+      "if": {
+       "mirageSet": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS56-036",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS56-036B",
+  "fxComplete": false,
+  "residual": [
+   "(Once per Turn: Same Name) When your White Grandstone Nexus is deployed, you can summon this card from the Hand by paying one cost.",
+   "When you've done so, return an opposing Spirit/Ultimate to the Hand.",
+   "[LV2][LV3] Rebirth3",
+   "When opposing Spirits are returned to the Hand/deck, you can flip this Spirit."
+  ]
+ },
+ {
+  "id": "BS56-038",
+  "mechanics": [
+   "Heavy Armor"
+  ],
+  "rebirthTo": "BS56-038B",
+  "fxComplete": false,
+  "residual": [
+   "Flash - (Opposing Attack Step)",
+   "While an opposing Spirit/Ultimate is attacking, you can summon this card from the Hand.",
+   "[LV1][LV2][LV3] Purple/White",
+   "This Spirit is unaffected by opposing Purple/White Spirit/Brave/Nexus/Magic effects.",
+   "[LV2][LV3] Rebirth3",
+   "When this Spirit blocks, you can flip it."
+  ]
+ },
+ {
+  "id": "BS56-041",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After an opposing Spirit/Nexus's (When Summoned/Deployed) effect resolves}} Return an opposing Spirit/Ultimate/Nexus to the deckbottom. After this effect resolves, summon this card without paying the cost.",
+   "[LV2][LV3] (Start of Opposing Attack Step) You can reveal five cards from your decktop. Among them, add an exactly-named \"The ZeroRideEmpress Queen-Flawless\", or a White-only \"Rouse Emperor\" family Spirit card to the Hand. Return any remaining cards to the deckbottom."
+  ]
+ },
+ {
+  "id": "BS56-042",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{burst|After your Spirit is depleted/destroyed by the opponent}} Summon this card without paying the cost. Then, if it is the opposing turn, when this battle ends, end the Attack Step.",
+   "[LV2][LV3] (When Attacks) Return an opposing Spirit to the Hand. While you have any White Mirage set, this effect can only be prevented by \"Armor\"-named effects."
+  ]
+ },
+ {
+  "id": "BS56-045",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS56-045B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned)",
+   "Draw a card from the deckbottom.",
+   "[LV2][LV3]",
+   "The number of cores on each Yellow “Primal” family Spirit you control cannot become less than two due to opposing effects.",
+   "[LV2][LV3] Rebirth3",
+   "When your \"Primal\" family Spirit effect increases your Life, you can flip this Spirit."
+  ]
+ },
+ {
+  "id": "BS56-047",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS56-047B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Attacks)",
+   "During this turn, give an opposing Spirit/Ultimate -5000 BP, and destroy it when its BP reaches 0.",
+   "If your Mirage is a Magic card, this \"BP decrease\" effect -2000 BP more.",
+   "[LV3] Rebirth3",
+   "When the BP of opposing Spirits/Ultimates reach 0 and are destroyed, you can flip this Spirit."
+  ]
+ },
+ {
+  "id": "BS56-051",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After an opposing Spirit/Nexus's (When Summoned/Deployed) effect resolves}} During this turn, give every opposing Spirit -12000 BP, and destroy them when their BP are brought to 0. Or, while you have a Yellow Mirage set, during this turn, every Cost 5 or less card in the opposing Hand has their reduction symbols fixed at zero. After this effect resolves, summon this card without paying t …",
+   "[LV2][LV3] Flash - (When Blocks) By returning this Spirit to the Hand, immediately end the battle."
+  ]
+ },
+ {
+  "id": "BS56-056",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS56-056B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Attacks)",
+   "Destroy an opposing Cost 4 or less Spirit/Ultimate.",
+   "[LV2][LV3] (When Attacks)",
+   "This Spirit can't be blocked by opposing \"Primal\" family Spirits.",
+   "[LV2][LV3] Rebirth3",
+   "When your Life or the opposing Life is reduced, you can flip this Spirit."
+  ]
+ },
+ {
+  "id": "BS56-060",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{burst|After an opposing Spirit/Ultimate's (When Summoned) effect resolves}} Destroy an opposing Cost 8 or less Spirit/Ultimate, and when destroys, you can return a Blue \"Chrownos\" family card from your Trash to the Hand. After this effect resolves, summon this card without paying the cost.",
+   "[LV2][LV3] (When Attacks) Ignoring the costs of Braves, destroy an opposing Cost 5/6/7 Spirit, and when destroys, put two cores from the Void to any \"Chrownos\" family Spirits you control."
+  ]
+ },
+ {
+  "id": "BS56-062",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{burst|After the opposing Hand increases via an opposing effect}} Ignoring the costs of Braves, destroy two opposing Cost 7 or less Spirits/Ultimates. Then, put a core from the Void to any Nexus you control. After this effect resolves, summon this card without paying the cost.",
+   "[LV2] (When Attacks) You can refresh a Purple/Blue \"Astroblazer\" family Spirit you control. Then, if you have a Purple Mirage set, destroy an opposing Spirit with two cores on less on it."
+  ]
+ },
+ {
+  "id": "BS56-063",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS56-063B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (Your Turn)",
+   "Your \"Machine Dragon\" family Spirits' \"BP Destruction effects\" can only be prevented by \"Armor\"-named effects.",
+   "[LV1] Rebirth3",
+   "When your Cost 3 or more \"Machine Dragon\" family Spirit attacks, or this Nexus would leave the Field due to opposing effects, you can flip this Nexus.",
+   "When you do, you can put a core from your Field/Reserve to this now-Reborn Spirit."
+  ]
+ },
+ {
+  "id": "BS56-064",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 2 ()}} During Set Flash - (Your Turn) You can discard a Cost 4 or more \"Machine Dragon\" family card from your Hand. When you've done so, destroy an opposing Nexus/Grandwalker Nexus, and the effects of the destroyed Nexus can't activate.",
+   "[LV1] (Your Draw Step) Increase the number of cards you draw by +1. After you draw, discard a card from your Hand."
+  ]
+ },
+ {
+  "id": "BS56-066",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 2 ()}} During Set (Your Draw Step) By discarding a Purple/Blue \"Astroblazer\" family card from your Hand, increase the number of cards you draw by +2.",
+   "[LV1][LV2] (Opposing Turn) When opposing Spirits exhaust, draw a card.",
+   "[LV2] (Your Attack Step) When your Purple/Blue Cost 5 or more Spirit attacks, send two cores from any opposing Spirits/Ultimates to the Trash."
+  ]
+ },
+ {
+  "id": "BS56-067",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS56-067B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (Your Attack Step)",
+   "When the attack of your non-braved Cost 6/8 \"Blade Insect\" family Spirit reduces the opposing Life, send an opposing Life to the Trash.",
+   "This effect doesn't stack.",
+   "[LV1] Rebirth3",
+   "When opposing Spirits/Ultimates exhaust, or this Nexus would leave the Field due to opposing effects, you can flip this Nexus.",
+   "When it is, you can put a core from your Field/Reserve to this now-Reborn Spirit."
+  ]
+ },
+ {
+  "id": "BS56-068",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 3 ()}} During Set (Either Attack Step) Each Cost 4/6/8 \"Astroblazer\"/\"Blade Insect\" family Spirit you control gains +6000 BP, and when it attacks, heavy exhaust an opposing Spirit/Ultimate. heb",
+   "[LV1] When the opponent reduces your Life, either draw a card or destroy an opposing non-\"Primal\" family Grandwalker Nexus. This effect can't be prevented by Grandphosis."
+  ]
+ },
+ {
+  "id": "BS56-069",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 3 ()}} During Set When your White-only Spirit is summoned by paying the cost, return an opposing Spirit with a cost equal or inferior to that Spirit's to the deckbottom.",
+   "[LV1][LV2] (Either Main Step) When summoning/deploying Cost 3 or less cards, neither player can use reduction symbols to reduce the costs.",
+   "[LV2] (Opposing Attack Step) Every White-only Spirit you control gains +3000 BP."
+  ]
+ },
+ {
+  "id": "BS56-070",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 3 ()}} During Set (Either Attack Step) When you are using a Yellow-only Magic card, fulfill two of its reduction symbols. After that Magic effect resolves, if your Hand has four cards or less, draw a card.",
+   "[LV1][LV2] (When Deployed) You can reveal two cards from your decktop. Among them, add a Green/Yellow \"Astroblazer\" family card to the Hand. Discard any remaining cards.",
+   "[LV2] (Either Attack Step) Neither player can deploy Nexus cards."
+  ]
+ },
+ {
+  "id": "BS56-071",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 4 ()}} During Set (Your Attack Step) While your Purple/Blue \"Astroblazer\" family Spirit is attacking, the opponent can't block unless they discard a card from their Hand.",
+   "[LV1][LV2] While your Hand has five or less cards, your Hand is unaffected by opposing effects.",
+   "[LV2] (Your Attack Step) The opponent cannot use Magic cards/Accel from the Hand/Removed Zone unless they pay two extra costs."
+  ]
+ },
+ {
+  "id": "BS56-072",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS56-072B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1]",
+   "The (When Summoned) effects of Spirits/Ultimates and Core Charge of originally Cost 3 or less Grandwalker Nexuses can't activate.",
+   "[LV1] Rebirth3",
+   "When your or the opposing Life is reduced, or this Nexus would leave the Field due to opposing effects, you can flip this Nexus.",
+   "When you do, you can put a core from your Field/Reserve to this now-Reborn Spirit."
+  ]
+ },
+ {
+  "id": "BS56-073",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 3 ()}}",
+   "During Set (When Set)",
+   "Destroy an opposing 5000 BP or less Spirit.",
+   "Then, if you control any Red symbols, destroy an opposing Nexus.",
+   "Flash",
+   "Destroy an opposing 15000 BP or less Spirit/Ultimate.",
+   "Or, negate an opposing active White Magic/Accel effect, other than on-field effects."
+  ]
+ },
+ {
+  "id": "BS56-074",
+  "mechanics": [
+   "Mirage"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "OPP_CORES_TO_RESERVE",
+     "targets": 1,
+     "each": 2
+    }
+   ]
+  },
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 3 ()}} During Set (When Set) Draw a card.",
+   "During Set (Your Attack Step) While you control any \"The Death\"-named Spirit, when your effect depletes/destroys opposing Spirits, send an opposing Life to the Reserve."
+  ]
+ },
+ {
+  "id": "BS56-075",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 2 ()}}",
+   "During Set (Start of Opposing Attack Step)",
+   "You can heavy exhaust an opposing Cost 4 or less Spirit/Ultimate.",
+   "When you've done so, send three cores from any opposing Grandwalker Nexuses to the Void.",
+   "Flash",
+   "Heavy exhaust an opposing Spirit/Ultimate.",
+   "Or, refresh a \"Blade Insect\" family Spirit you control."
+  ]
+ },
+ {
+  "id": "BS56-076",
+  "mechanics": [
+   "Mirage"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "to": "hand",
+     "kind": "spirit"
+    }
+   ]
+  },
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 3 ()}} During Set (When Set) Put a core from the Void to your Trash. If you control any \"The Star\" Spirit, this effect puts +1 core to the Trash.",
+   "During Set Neither player's Life can be increased, and can only be reduced by one per turn. When your or the opposing originally Cost 7 or more Spirit/Ultimate is summoned by paying its original cost, and attacks in the same turn, discard this Mirage."
+  ]
+ },
+ {
+  "id": "BS56-077",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 2 ()}}",
+   "During Set",
+   "Once per turn, when your Green/Yellow \"Proximate\" family Spirit is summoned, you can draw a card.",
+   "If you control any \"The Empress\" Spirit, this effect draws +1 card.",
+   "During Set (Either Attack Step)",
+   "The symbol of every attacking LV1 Spirit is fixed as 0.",
+   "Flash",
+   "During this turn, an opposing Spirit/Ultimate can't attack/block."
+  ]
+ },
+ {
+  "id": "BS56-078",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 3 ()}}",
+   "During Set Flash - (Either Attack Step)",
+   "You can pay one cost.",
+   "When you've done so, destroy an opposing Cost 3 or less Spirit/Ultimate.",
+   "Also, if the opposing Hand has six cards or more, the opponent discards from their Hand until it has two left.",
+   "Flash",
+   "Destroy any number of opposing Spirits/Ultimates up to a total cost of 6, and when destroys, put a core from the Void to any \"Beast Head\" family Spirit you control."
+  ]
+ },
+ {
+  "id": "BS56-RV001",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 2 ()}}",
+   "During Set",
+   "For each of your set cards, increase the limit of your \"Machine Dragon\"/\"God-King\" family Spirits' \"BP destruction\" effects by +3000.",
+   "Main",
+   "Draw two cards.",
+   "Or, draw two cards from the deckbottom."
+  ]
+ },
+ {
+  "id": "BS56-RV002",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 2 ()}}",
+   "During Set (Opposing Attack Step)",
+   "Once per turn, when your Life would be reduced, by banishing two Purple \"Knight\"/\"Camelot\"-named cards from your Trash, the number of Lives would be reduced gets -1.",
+   "Flash",
+   "Send cores from an opposing Spirit/Ultimate to the Trash until only one core left on it."
+  ]
+ },
+ {
+  "id": "BS56-RV003",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 3 ()}}",
+   "During Set",
+   "When your Cost 4/6/8 \"Astroblazer\"/\"Blade Insect\" family Spirit is summoned from the Hand, you can reveal two cards from your decktop.",
+   "Among them, you can summon/deploy a \"Blade Insect\" family card, treating as all its  reduction symbols fulfilled.",
+   "Return any remaining cards to the deckbottom.",
+   "Main",
+   "By discarding all cards from your Hand (at least one card), draw three cards.",
+   "If you have a Green Mirage set, this effect draws +1 card."
+  ]
+ },
+ {
+  "id": "BS56-RV004",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 4 ()}}",
+   "During Set (Either Attack Step)",
+   "When your effect returns opposing Spirits to the Hand, discard a random card from the opposing Hand.",
+   "Flash",
+   "Return an opposing Nexus to the decktop.",
+   "Or, reveal two cards from your decktop.",
+   "Among them, you can summon/deploy a White \"Proximate\" family card.",
+   "Return any remaining cards to either only the decktop or only the deckbottom."
+  ]
+ },
+ {
+  "id": "BS56-RV005",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 4 ()}}",
+   "During Set (Your Turn)",
+   "All Nexuses can't activate their LV1 effects.",
+   "Main",
+   "Draw a card.",
+   "Then, reveal four cards from your decktop.",
+   "Among them, add a card with Mirage effect, besides any exactly-named \"Magical Draw\", to the Hand.",
+   "Return any remaining cards to the deckbottom."
+  ]
+ },
+ {
+  "id": "BS56-RV006",
+  "mechanics": [
+   "Mirage"
+  ],
+  "magic": {
+   "timing": [
+    "MAIN"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "LOOT",
+     "draw": 2,
+     "discard": 1
+    }
+   ]
+  },
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 3 ()}} During Set While your Life is at three or more, the (When Summoned) effects of Spirits/Ultimates and Core Charge of originally Cost 3 or less Grandwalker Nexuses can't activate."
+  ]
+ },
+ {
+  "id": "BS56-TCP01",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS56-TCP01B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "Destroy two opposing 7000 BP or less Spirits and an opposing Nexus, and effects of the destroyed Spirits/Nexus can't activate.",
+   "During Brave (When Attacks)",
+   "Effects of opposing Spirits destroyed by this Spirit can't activate.",
+   "During Brave Rebirth5",
+   "When this Spirit would leave the Field due to the opponent, you can separate and flip this Brave."
+  ]
+ },
+ {
+  "id": "BS56-TCP02",
+  "mechanics": [
+   "High Speed"
+  ],
+  "rebirthTo": "BS56-TCP02B",
+  "fxComplete": false,
+  "residual": [
+   "Flash - High Speed",
+   "This card in Hand can be summoned by paying the cost with cores in the Reserve.",
+   "In this case, cores to be put on this Brave must also be from the Reserve.",
+   "During Brave (When Attacks)",
+   "The opponent can't activate Burst effects.",
+   "During Brave Rebirth5",
+   "When this Spirit would leave the Field due to the opponent, this Brave can separate and flip."
+  ]
+ },
+ {
+  "id": "BS56-TCP03",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS56-TCP03B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "During this turn, every Spirit you control is treated as being on its highest level.",
+   "During Brave (When Attacks)",
+   "The opponent can only activate Burst effects/use Magic cards/Accel of the same colors as the symbol colors on their Field.",
+   "During Brave Rebirth5",
+   "When this Spirit would leave the Field due to the opponent, you can separate and flip this Brave."
+  ]
+ },
+ {
+  "id": "BS56-TX01",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3][LV4] Rebirth5 When this Spirit attacks, if there is any Red-only card in your Trash, you can flip this Spirit.",
+   "[LV1][LV2][LV3][LV4] Cores can't be removed from this Spirit.",
+   "[LV1][LV2][LV3][LV4] Flash - Ultra Awaken You can put any number of cores from your Spirits to this Spirit. When you've done so, refresh this Spirit."
+  ],
+  "rebirthTo": "BS56-TX01B",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "red",
+    "lv": [
+     3,
+     4
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS56-TX02",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Rebirth5",
+   "When your Cost 5 or more \"DragonKnight\"/\"DragonRideEmperor\"-named Spirit reduces the opposing Life, or this Spirit would leave the Field due to the opponent, you can flip this Spirit (Cores on it are sent to the Reserve).",
+   "[LV2][LV3] (Your Attack Step)",
+   "When your \"DragonKnight\"/\"DragonRideEmperor\"-named Spirit attacks, the opponent can't block unless they, for each counter you have, send a core from any of their Spirits to the Trash."
+  ],
+  "rebirthTo": "BS56-TX02B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ },
+ {
+  "id": "BS56-TX03",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Rebirth5 When this Spirit is blocked by an opposing Spirit with two cores or more on it, you can flip this Spirit.",
+   "[LV1][LV2][LV3] (When Attacks) You can target and attack an opposing Spirit with two cores or more on it.",
+   "[LV2][LV3] (When Attacks) If you have two counters or more, send two cores from any opposing Spirits to the Trash, and when depletes, send an opposing Life to the Trash."
+  ],
+  "rebirthTo": "BS56-TX03B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ },
+ {
+  "id": "BS56-X01",
+  "mechanics": [
+   "Mirage Boost"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Attacks) Destroy any number of opposing Spirits/Ultimates up to a total of 15000 BP, and for each Spirit/Ultimate destroyed, send an opposing Life to the Reserve (Max. 2).",
+   "[LV2][LV3] {{mb|Red/White}} (When Attacks) By discarding one of your Mirage, set a Red/White card with Mirage effect from your Hand without paying the cost. When you've done so, this Spirit refreshes, and you can send an opposing Life to the Reserve."
+  ]
+ },
+ {
+  "id": "BS56-X06",
+  "mechanics": [
+   "Count Break"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{cb|4}} (When Attacks) (Once per Game: Count Break) You can -4 counters. When you've done so, return every opposing Nexus to the decktop, and for each Nexus returned, send an opposing Life to the Reserve.",
+   "[LV2][LV3] (When Attacks) Return two opposing Spirits/Ultimates to the deckbottom. Or, discard an opposing Burst."
+  ]
+ },
+ {
+  "id": "BS56-X08",
+  "mechanics": [
+   "Mirage Trance"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{mt|Purple/Blue}} Besides (When Deployed) effects, your Purple/Blue Mirage also activates its LV1/LV2 Nexus effects.",
+   "[LV1][LV2][LV3] (Your Attack Step) At the end of your Purple/Blue \"Astroblazer\" family Spirit's battle, you can discard a random card from the opposing Hand.",
+   "[LV2][LV3] (When Attacks) You can destroy an opposing Spirit/Ultimate with the highest cost. Also, this Spirit gains an extra Blue symbol."
+  ]
+ },
+ {
+  "id": "BS56-X09",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When you set a Purple/Blue Mirage, you can activate this set card, ignoring the Burst condition. When activated via this effect, instead of summoning it, discard it, and after this Burst activates, you can set a Burst card from your Hand.",
+   "{{burst|After your Life is reduced}} Draw three cards, then discard a card from your Hand. After this effect resolves, summon this card without paying the cost.",
+   "[LV2][LV3] (When Attacks) Destroy three opposing Cost 7 or less Spirits/Ultimates."
+  ]
+ },
+ {
+  "id": "BS56-XX01",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "from": {
+     "types": [
+      "Spirit",
+      "Ultimate"
+     ]
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "While you have a White Mirage set, this card in your Hand is Cost 0.",
+   "[LV1][LV2] This Spirit can't brave. Also, White \"Proximate\"/\"Astroblazer\"/\"Future Deity\" family Spirits you control are unaffected by opposing Nexus effects."
+  ]
+ }
+]

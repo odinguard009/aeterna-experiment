@@ -1,0 +1,35 @@
+[
+ {
+  "id": "P034",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "DESTROY",
+         "bpLe": 4000
+        }
+       ],
+       [
+        {
+         "do": "DESTROY",
+         "nexus": true
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

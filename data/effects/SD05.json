@@ -1,0 +1,28 @@
+[
+ {
+  "id": "SD05-EX011",
+  "fxComplete": true,
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "braved": true,
+    "from": {
+     "colors": [
+      "white"
+     ],
+     "types": [
+      "Spirit",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ]
+ }
+]

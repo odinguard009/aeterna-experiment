@@ -1,0 +1,46 @@
+[
+ {
+  "id": "BSC44-RV005",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "You can reveal three cards from your decktop. Among them, add either an \"Artificial Soldier\" family Spirit card, or a Blue-only Nexus card to the Hand. Discard any remaining cards.",
+   "During Nexus Brave Grand Field (Either Attack Step)",
+   "When your \"Artificial Soldier\" family Spirits are destroyed by opposing effects, by exhausting one of your Grandwalker Nexuses, one of the destroyed Spirits remains on the Field, exhausted."
+  ]
+ },
+ {
+  "id": "BSC44-RV006",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This card/Brave is not counted towards how many Braves your Blue-only exactly-named \"Grandwalker Hephaestus\" can Brave to.",
+   "During Spirit Brave (Your Attack Step)",
+   "When cards are revealed from the deck via this Spirit's effect, you can destroy an opposing Spirit whose cost is equal or inferior to the combined cost of the revealed cards.",
+   "During Nexus Brave {{gs|2}} Flash - (Either Attack Step)",
+   "(Once per turn, send two cores from this Nexus to the Void) Destroy an opposing Spirit with a (When Summoned) effect."
+  ]
+ },
+ {
+  "id": "BSC44-RV007",
+  "brave": {
+   "bp": 5000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This card/Brave is not counted towards how many Braves your Blue-only exactly-named \"Grandwalker Hephaestus\" can brave to.",
+   "During Spirit Brave (Your Attack Step)",
+   "Treat this Spirit as being on its highest Level.",
+   "During Nexus Brave Grand Field (Your Attack Step)",
+   "While your \"Artificial Soldier\" family Spirit is attacking, unless the opponent pays one cost, they can't use cards from their Hand/Removed Zone."
+  ]
+ }
+]

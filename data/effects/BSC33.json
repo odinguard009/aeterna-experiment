@@ -1,0 +1,44 @@
+[
+ {
+  "id": "BSC33-049",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "Put a core from the Void to any \"Producer\"-named Grandwalker Nexus you control.",
+   "During Brave (When Attacks)",
+   "Once per turn, by sending two cores from any of your \"Producer\"-named Grandwalker Nexuses to the Void, this Spirit can't be blocked by opposing Spirits."
+  ]
+ },
+ {
+  "id": "BSC33-050",
+  "brave": {
+   "bp": 2000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "+1 core to one of your \"Producer\" Grandwalker Nexuses.",
+   "During Brave (When Attacks/Destroyed)",
+   "You can reveal a card from your decktop. If that is a Yellow-only card, add it to your Hand. Return any remaining card to the deckbottom."
+  ]
+ },
+ {
+  "id": "BSC33-051",
+  "brave": {
+   "bp": 5000,
+   "costGe": 1
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "Put a core from the Void to any \"Producer\"-named Grandwalker Nexus you control.",
+   "During Brave (When Attacks)",
+   "Return the blocking opposing Spirit to the deckbottom. When not blocked, once per turn, this Spirit refreshes."
+  ]
+ }
+]

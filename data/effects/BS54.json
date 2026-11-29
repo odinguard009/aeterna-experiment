@@ -1,0 +1,1788 @@
+[
+ {
+  "id": "BS54-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_SYMBOL",
+    "color": "blue",
+    "n": 1,
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "type": "Nexus",
+     "name": [
+      "Mega-Grandstone"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "color": "red",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "match": {
+     "type": "Nexus",
+     "family": [
+      "Grandstone"
+     ],
+     "color": [
+      "red"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS54-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "ATTACK_SPIRIT"
+     },
+     {
+      "do": "BP_PLUS",
+      "n": 3000,
+      "if": {
+       "counterGe": 1
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW_UNTIL",
+      "n": 4,
+      "if": {
+       "selfSoul": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS54-003",
+  "mechanics": [
+   "Pursuit"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned/Attacks) You can reveal two cards from your decktop. Among them, add a Red Grandstone Nexus card, or a \"Dragon\" family Spirit card, besides any exactly-named \"The MagicStoneReinforcementTrooper Dragno\", to the Hand. Discard any remaining cards.",
+   "[LV2] Pursuit (Your Attack Step) This exhausted Spirit can heavy exhaust to attack. heb"
+  ]
+ },
+ {
+  "id": "BS54-005",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 5000
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "ultimate": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS54-006",
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Dragon"
+     ],
+     "noUlt": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (Start of Your Attack Step) Put up to five cores, besides , from your Trash to any Spirits you control. When this effect puts two or more cores to any \"Dragno\"-named Spirits you control, besides any exactly-named \"The Legate Dragno\", draw two cards."
+  ]
+ },
+ {
+  "id": "BS54-007",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS54-007B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned)",
+   "You can put a core from the Void to any Red Grandstone Nexus you control.",
+   "[LV1][LV2][LV3] (When Attacks)",
+   "You can destroy three opposing 7000 BP or less Spirits, and you can draw a card for each Spirit destroyed.",
+   "[LV2][LV3] Rebirth3",
+   "When this Spirit attacks, if your Hand is five or more, you can flip this Spirit."
+  ]
+ },
+ {
+  "id": "BS54-009",
+  "mechanics": [
+   "Burst"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After an opposing Spirit/Nexus's (When Summoned/Deployed) effect resolves}} Destroy two opposing Nexuses. After this effect resolves, summon this card without paying the cost.",
+   "[LV1][LV2][LV3] (When Summoned) Put a core from the Void to any Red Grandstone Nexus you control. Then, destroy an opposing 10000 BP or less Spirit. Effects of the Spirit destroyed by this effect can't activate."
+  ]
+ },
+ {
+  "id": "BS54-011",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_SYMBOL",
+    "color": "yellow",
+    "n": 1,
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "type": "Nexus",
+     "name": [
+      "Mega-Grandstone"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "color": "purple",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "match": {
+     "type": "Nexus",
+     "family": [
+      "Grandstone"
+     ],
+     "color": [
+      "purple"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS54-012",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "coresLe": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "(Can't Stack) When this card in Trash would be returned to the Hand by your Purple effect, you can summon it without paying the cost instead."
+  ]
+ },
+ {
+  "id": "BS54-015",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "drawPerDepleted": true
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "if": {
+       "counterGe": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS54-016",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS54-016B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned)",
+   "Draw two cards.",
+   "[LV2][LV3] Rebirth3",
+   "When this Spirit attacks, if your Life is at four or more, or the opposing Life is four or less, you can flip this Spirit.",
+   "[LV2][LV3] (When Attacks)",
+   "Once per turn, you can put a core, besides , from your Trash to the Life."
+  ]
+ },
+ {
+  "id": "BS54-019",
+  "mechanics": [
+   "Burst"
+  ],
+  "burst": {
+   "when": "OPP_SUMMON_FX",
+   "actions": [
+    {
+     "do": "DRAW",
+     "n": 2
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "exhaustedOnly": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When this set card would be discarded by you, you can reveal and return it to the Hand."
+  ]
+ },
+ {
+  "id": "BS54-020",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 5000,
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "per": {
+     "type": "Spirit",
+     "name": "DragonKnight"
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "For each Purple-only Rebirth Nexus you control, this card in Hand gets -1 cost (Max. -3).",
+   "[LV1][LV2][LV3] (When Summoned) You can draw two cards. Then, you can send three cores from the opposing Field to the Reserve."
+  ]
+ },
+ {
+  "id": "BS54-021",
+  "mechanics": [
+   "High Speed"
+  ],
+  "highSpeed": true,
+  "fxComplete": true
+ },
+ {
+  "id": "BS54-022",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_SYMBOL",
+    "color": "white",
+    "n": 1,
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "type": "Nexus",
+     "name": [
+      "Mega-Grandstone"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "color": "green",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "match": {
+     "type": "Nexus",
+     "family": [
+      "Grandstone"
+     ],
+     "color": [
+      "green"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS54-024",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS54-024B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned)",
+   "Put a core from the Void to this Spirit.",
+   "Then, if you control any Green Grandstone Nexus, put a core from the Void to this Spirit.",
+   "[LV2] Rebirth3",
+   "Besides via this Spirit, when you gain cores from the Void via your Green-only \"Primal\" family Spirit/Brave, you can flip this Spirit."
+  ]
+ },
+ {
+  "id": "BS54-027",
+  "mechanics": [
+   "Whirlwind"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) You can put two cores from the Void to any Spirits you control. Then, you can put a core from the Void to any Green Grandstone Nexus you control.",
+   "[LV1][LV2] {{ww|1}} (When Attacks) Heavy exhaust an opposing Spirit/Ultimate. heb",
+   "[LV2] (When Attacks) Once per turn, this Spirit refreshes."
+  ]
+ },
+ {
+  "id": "BS54-028",
+  "mechanics": [
+   "Bunshin"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] {{Bunshin|1}} (When Summoned/Attacks) By placing one card from your decktop onto the Field facedown and putting at least one core from the Reserve onto it, until the end of the game, it is treated as a \"Cost 0/\"Bunshin\" family/LV1: 1 core, 3000 BP/\" Green Bunshin Spirit. (Bunshin Spirits can't be braved/advented onto/switched places with, and are discarded when sent to the Hand/Remove …",
+   "[LV2] (When Attacks) Flip one of your Bunshin Spirits face-up, and if it's a Green Spirit card, summon it without paying the cost. Discard any remaining card."
+  ]
+ },
+ {
+  "id": "BS54-030",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After an opposing Spirit/Ultimate's (When Summoned) effect resolves}} Summon this card without paying the cost. Then, if the opposing Hand is four or more, discard a random card from the opposing Hand. If you have three counters or more, this effect discards +1 card.",
+   "[LV2] (When Attacks/Blocks) Once per turn, this Spirit refreshes."
+  ]
+ },
+ {
+  "id": "BS54-031",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_SYMBOL",
+    "color": "green",
+    "n": 1,
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "type": "Nexus",
+     "name": [
+      "Mega-Grandstone"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "color": "white",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "match": {
+     "type": "Nexus",
+     "family": [
+      "Grandstone"
+     ],
+     "color": [
+      "white"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS54-032",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS54-032B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned/Blocks)",
+   "You can reveal four cards from your decktop.",
+   "Among them, add an exactly-named \"The ZeroRideEmpress Queen-Flawless\" to the Hand, and you can deploy a White Rebirth Nexus card without paying the cost.",
+   "Return any remaining cards to the deckbottom.",
+   "[LV2] Rebirth3",
+   "When your White-only Spirit blocks/refreshes by an effect, you can flip this Spirit."
+  ]
+ },
+ {
+  "id": "BS54-033",
+  "mechanics": [
+   "Heavy Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "rest": "trash",
+      "match": {
+       "type": "Nexus",
+       "family": [
+        "Grandstone"
+       ],
+       "color": "white"
+      },
+      "orMatch": {
+       "type": "Spirit",
+       "family": [
+        "Ice Princess"
+       ],
+       "notName": [
+        "The MagicStoneGuardian Renata"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "from": {
+     "colors": [
+      "white",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS54-034",
+  "effects": [
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "lv": [
+     1,
+     2
+    ],
+    "to": "self",
+    "if": {
+     "ctrl": {
+      "n": 1,
+      "type": "Both",
+      "nexus": true,
+      "family": "Grandstone"
+     }
+    },
+    "from": {
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus"
+     ]
+    }
+   }
+  ],
+  "fxComplete": true,
+  "residual": []
+ },
+ {
+  "id": "BS54-036",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "types": [
+      "Spirit",
+      "Nexus"
+     ]
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned) Put a core from the Void each to this Spirit and another \"Android\"/\"Ice Princess\" family Spirit you control.",
+   "[LV2][LV3] Flash - (Opposing Attack Step) Once per turn, you can refresh this Spirit."
+  ]
+ },
+ {
+  "id": "BS54-037",
+  "mechanics": [
+   "Heavy Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "purple",
+      "white"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "types": [
+      "Ultimate"
+     ]
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "SYMBOLS_SET",
+      "n": 2,
+      "self": true
+     },
+     {
+      "do": "REFRESH",
+      "if": {
+       "counterGe": 3
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS54-038",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After an opposing Spirit/Ultimate's (When Summoned) effect resolves}} During this turn, negate all effects of an opposing Spirit/Ultimate, and return that Spirit/Ultimate to the deckbottom. After this effect resolves, summon this card without paying the cost.",
+   "[LV2] (When Attacks/Blocks) Once per turn, this Spirit refreshes. Also, if you have one counter or more, put a core from the Void to any Spirit you control."
+  ]
+ },
+ {
+  "id": "BS54-039",
+  "mechanics": [
+   "Heavy Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "purple",
+      "yellow",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "CORE_GIVE_ANY",
+       "n": 1,
+       "match": {
+        "family": [
+         "Ice Princess",
+         "Rouse Emperor"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "REFRESH"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "CORE_GIVE_ANY",
+       "n": 1,
+       "match": {
+        "family": [
+         "Ice Princess",
+         "Rouse Emperor"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "REFRESH"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS54-040",
+  "mechanics": [
+   "Heavy Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 3,
+      "match": {
+       "family": [
+        "Ice Princess",
+        "Rouse Emperor"
+       ],
+       "type": "Spirit"
+      },
+      "pay": false,
+      "rest": "trash"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 3,
+      "match": {
+       "family": [
+        "Ice Princess",
+        "Rouse Emperor"
+       ],
+       "type": "Spirit"
+      },
+      "pay": false,
+      "rest": "trash"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "purple",
+      "white",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS54-043",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_SYMBOL",
+    "color": "purple",
+    "n": 1,
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "type": "Nexus",
+     "name": [
+      "Mega-Grandstone"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "color": "yellow",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "match": {
+     "type": "Nexus",
+     "family": [
+      "Grandstone"
+     ],
+     "color": [
+      "yellow"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS54-045",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "anyType": true,
+      "match": {
+       "type": "Nexus",
+       "color": "yellow",
+       "family": [
+        "Primal"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS54-046",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS54-046B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned)",
+   "Draw a card from the deckbottom.",
+   "[LV2][LV3] Rebirth3",
+   "When this Spirit attacks, if your Hand is four or more, you can flip this Spirit.",
+   "[LV3] (When Attacks)",
+   "Draw a card from the deckbottom."
+  ]
+ },
+ {
+  "id": "BS54-048",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 2
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] The number of cores on all your Yellow-only \"Primal\" family Spirits can't become less than one due to opposing effects.",
+   "[LV3] (Start of Your Attack Step) During this turn, give an opposing Spirit/Ultimate -10000 BP. Activate this effect for a number of times equal to the number of counters you have, and destroy if reaches 0 BP."
+  ]
+ },
+ {
+  "id": "BS54-049",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After an opposing Spirit/Nexus's (When Summoned/Deployed) effect resolves}} Return an opposing Spirit/Nexus to the deckbottom. After this effect resolves, summon this card without paying the cost.",
+   "[LV2][LV3] (When Attacks/Blocks) During this turn, give an opposing Spirit -5000 BP. This effect can repeat for a number of times equal to the number of counters you have, and destroy if reaches 0 BP."
+  ]
+ },
+ {
+  "id": "BS54-054",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "LOOT",
+      "draw": 1,
+      "discard": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "LOOT",
+      "draw": 1,
+      "discard": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When this card in Hand would be discarded by your \"WBS\"-named Spirit effect/exactly-named \"Grandwalker Lakshmi\"'s effect, instead of sending it to Trash, you can put it onto the Removed Zone.",
+   "[LV2] (Your Attack Step) All your \"WBS\"-named Spirits are treated as one level higher, and can't be destroyed by BP comparison."
+  ]
+ },
+ {
+  "id": "BS54-055",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS54-055B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Attacks)",
+   "Put a core from the Void to each this Spirit and a Nexus you control.",
+   "[LV2] Rebirth3",
+   "When this Spirit attacks, if you or the opponent controls any Nexus, you can flip this Spirit."
+  ]
+ },
+ {
+  "id": "BS54-056",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "LOOT",
+      "draw": 1,
+      "discard": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] When your \"WBS\"-named Spirits would leave the Field due to an opposing effect, you can pay one cost to summon a \"WBS\"-named Spirit card from your Removed Zone."
+  ]
+ },
+ {
+  "id": "BS54-059",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When any opposing Ultimate is summoned, you can activate this set card, ignoring the Burst condition.",
+   "{{Burst|After an opposing Spirit's (When Summoned) effect resolves}} During this turn, your Life can't be reduced by attacks. After this effect resolves, summon this card without paying the cost.",
+   "[LV2] (When Attacks) Ignoring the cost of Braves, destroy an opposing Cost 8 or less Spirit/Ultimate."
+  ]
+ },
+ {
+  "id": "BS54-061",
+  "mechanics": [
+   "Release"
+  ],
+  "rebirthTo": "BS54-061B",
+  "fxComplete": false,
+  "residual": [
+   "GSTrule",
+   "Release:",
+   "◆When the Release condition is fulfilled, you can put one core from the Void to this Nexus.",
+   "[LV1] Rebirth3",
+   "When the number of cores on this Nexus becomes three or more, this Nexus can be flipped (all cores on it are sent to the Void).",
+   "When it is, this now-Reborn Brave either brave to your Spirit, or stay in Spirit condition.",
+   "Grand Mystery [LV1] (Your Attack Step)",
+   "Your \"Dragno\"-named Spirits can't be returned to the Hand/Deck by opposing effects, and while they're attacking, the opponent can't end the Attack Step via effects."
+  ]
+ },
+ {
+  "id": "BS54-062",
+  "mechanics": [
+   "Release"
+  ],
+  "rebirthTo": "BS54-062B",
+  "fxComplete": false,
+  "residual": [
+   "GSTrule",
+   "Release:",
+   "◆When the Release condition is fulfilled, you can put one core from the Void to this Nexus.",
+   "[LV1] Rebirth3",
+   "When the number of cores on this Nexus becomes four or more, this Nexus can be flipped (all cores on it are sent to the Void).",
+   "When it is, this now-Reborn Brave either brave to your Spirit, or stay in Spirit condition.",
+   "Grand Mystery [LV1] (Either Attack Step)",
+   "When your \"DragonKnight\"-named Spirit would remove cores from opposing Spirits, the color of that Spirit you control is treated as colorless."
+  ]
+ },
+ {
+  "id": "BS54-063",
+  "mechanics": [
+   "Release"
+  ],
+  "rebirthTo": "BS54-063B",
+  "fxComplete": false,
+  "residual": [
+   "GSTrule",
+   "Release:",
+   "◆When the Release condition is fulfilled, you can put one core from the Void to this Nexus.",
+   "[LV1] Rebirth3",
+   "When the number of cores on this Nexus becomes four or more, this Nexus can be flipped (all cores on it are sent to the Void).",
+   "When it is, this now-Reborn Brave either brave to your Spirit, or stay in Spirit condition.",
+   "Grand Mystery [LV1] (Your Attack Step)",
+   "When your \"Plant Spirit\" family Spirit attacks, put a core from the Void to any Spirit you control.",
+   "This effect doesn't stack."
+  ]
+ },
+ {
+  "id": "BS54-064",
+  "mechanics": [
+   "Release"
+  ],
+  "rebirthTo": "BS54-064B",
+  "fxComplete": false,
+  "residual": [
+   "GSTrule",
+   "Release:",
+   "◆When the Release condition is fulfilled, you can put one core from the Void to this Nexus.",
+   "[LV1] Rebirth3",
+   "When the number of cores on this Nexus becomes four or more, this Nexus can be flipped (all cores on it are sent to the Void).",
+   "When it is, this now-Reborn Brave either brave to your Spirit, or stay in Spirit condition.",
+   "Grand Mystery [LV1] (Opposing Attack Step)",
+   "All your \"Ice Princess\" family Spirits gain +5000 BP.",
+   "Also, when you block for the first time this turn, refresh a Spirit you control."
+  ]
+ },
+ {
+  "id": "BS54-065",
+  "mechanics": [
+   "Release"
+  ],
+  "rebirthTo": "BS54-065B",
+  "fxComplete": false,
+  "residual": [
+   "GSTrule",
+   "Release:",
+   "◆When the Release condition is fulfilled, you can put one core from the Void to this Nexus.",
+   "[LV1] Rebirth3",
+   "When the number of cores on this Nexus becomes three or more, this Nexus can be flipped (all cores on it are sent to the Void).",
+   "When it is, this now-Reborn Brave either brave to your Spirit, or stay in Spirit condition.",
+   "Grand Mystery [LV1] (Start of Your Attack Step)",
+   "By discarding a \"Dark Artes\" family card from your Hand, return a Yellow-only \"Primal\" family Spirit card/Nexus card from your Trash to the Hand."
+  ]
+ },
+ {
+  "id": "BS54-066",
+  "mechanics": [
+   "Release"
+  ],
+  "rebirthTo": "BS54-066B",
+  "fxComplete": false,
+  "residual": [
+   "GSTrule",
+   "Release:",
+   "◆When the Release condition is fulfilled, you can put one core from the Void to this Nexus.",
+   "[LV1] Rebirth3",
+   "When the number of cores on this Nexus becomes three or more, this Nexus can be flipped (all cores on it are sent to the Void).",
+   "When it is, this now-Reborn Brave either brave to your Spirit, or stay in Spirit condition.",
+   "Grand Mystery [LV1]",
+   "When you draw via your Blue Spirit effects, the opponent can't activate effects which trigger upon draws/Hand increases."
+  ]
+ },
+ {
+  "id": "BS54-067",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "DRAW",
+       "n": 2
+      },
+      {
+       "do": "DRAW",
+       "n": 1,
+       "if": {
+        "counterGe": 2
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 3000
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS54-072",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "to": "deckBottom",
+     "kind": "spirit",
+     "n": 2,
+     "exhaustedOnly": true,
+     "ignoreImmune": true
+    }
+   ],
+   "lifeHand": {
+    "lifeLe": 3
+   }
+  }
+ },
+ {
+  "id": "BS54-074",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "to": "deckBottom",
+     "kind": "spirit"
+    }
+   ],
+   "lifeHand": {}
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS54-078",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "LOOT",
+       "draw": 3,
+       "discard": 2
+      },
+      {
+       "do": "DESTROY",
+       "costRank": "lowest",
+       "if": {
+        "counterGe": 2
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "BP_PLUS",
+       "n": 5000,
+       "to": "own",
+       "pick": 1,
+       "match": {
+        "family": [
+         "Fighting Spirit"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "BS54-RV001",
+  "mechanics": [
+   "Pursuit"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "UNBLOCKABLE_LOW",
+    "to": "self",
+    "coresLe": 1
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "UNBLOCKABLE_LOW",
+    "to": "self",
+    "coresLe": 3,
+    "if": {
+     "counterGe": 3
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "PURSUIT"
+   }
+  ]
+ },
+ {
+  "id": "BS54-RV002",
+  "mechanics": [
+   "Pursuit"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "PURSUIT"
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "own",
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "match": {
+     "name": [
+      "Dragno"
+     ]
+    },
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS54-RV003",
+  "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     2
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "alsoDepleted": true,
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 2
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS54-RV005",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 8000
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "braved": true,
+    "if": {
+     "selfAttacking": true
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS54-TCP01",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS54-TCP01B",
+  "fxComplete": false,
+  "residual": [
+   "This card is also treated as being exactly-named \"Grandwalker Hera\".",
+   "[LV1][LV2][LV3] (When Summoned)",
+   "Return a Purple Cost 6 or less Spirit card from your Trash to the Hand.",
+   "[LV2][LV3] Rebirth5",
+   "When either the opposing Life is reduced or when this Spirit would leave the Field due to the opponent, it can be flipped.",
+   "(Cores on it are sent to the Reserve.)"
+  ]
+ },
+ {
+  "id": "BS54-TCP02",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS54-TCP02B",
+  "fxComplete": false,
+  "residual": [
+   "This card is also treated as being exactly-named \"Grandwalkerr Ares\".",
+   "[LV1][LV2] (When Attacks)",
+   "By heavy exhausting an opposing Spirit, put a core from the Void to this Spirit.",
+   "heb",
+   "[LV2] Rebirth5",
+   "When either the opposing Life is reduced, or this Spirit would leave the Field due to the opponent, it can be flipped (Cores on it are sent to the Reserve)."
+  ]
+ },
+ {
+  "id": "BS54-TCP03",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS54-TCP03B",
+  "fxComplete": false,
+  "residual": [
+   "This card is also treated as being exactly-named \"Grandwalker Demeter\".",
+   "[LV1][LV2][LV3] Rebirth5",
+   "When either the opposing Life is reduced, or this Spirit would leave the Field due to the opponent, it can be flipped (Cores on it are sent to the Reserve).",
+   "[LV2][LV3] (When Attacks)",
+   "Draw a card from the deckbottom."
+  ]
+ },
+ {
+  "id": "BS54-TX01",
+  "mechanics": [
+   "Release"
+  ],
+  "rebirthTo": "BS54-TX01B",
+  "fxComplete": false,
+  "residual": [
+   "GSTrule",
+   "Release:",
+   "◆When the Release condition is fulfilled, you can put one core from the Void to this Nexus.",
+   "[LV1] Rebirth5",
+   "When the number of cores on this Nexus becomes four or more, this Nexus can be flipped (all but one cores on it are sent to the Void).",
+   "Grand Mystery [LV1]",
+   "When you're summoning/deploying a Red-only/Blue-only \"Primal\" family card, or deploying an exactly-named \"The HolyDragonEmperor's Mega-Grandstone\", fill two of its / reduction symbols.",
+   "This effect doesn't stack."
+  ]
+ },
+ {
+  "id": "BS54-TX02",
+  "mechanics": [
+   "Release"
+  ],
+  "rebirthTo": "BS54-TX02B",
+  "fxComplete": false,
+  "residual": [
+   "GSTrule",
+   "Release:",
+   "◆When the Release condition is fulfilled, you can put one core from the Void to this Nexus.",
+   "[LV1] Rebirth5",
+   "When the number of cores on this Nexus becomes three or more, this Nexus can be flipped (all but one cores on it are sent to the Void).",
+   "Grand Mystery [LV1]",
+   "Effects of Six-colored Spirits/Ultimates/Nexuses/Grandwalker Nexuses that are originally Cost 6 or less can't activate."
+  ]
+ },
+ {
+  "id": "BS54-TX03",
+  "mechanics": [
+   "Release"
+  ],
+  "rebirthTo": "BS54-TX03B",
+  "fxComplete": false,
+  "residual": [
+   "GSTrule",
+   "Release:",
+   "◆When the Release condition is fulfilled, you can put one core from the Void to this Nexus.",
+   "[LV1] Rebirth5",
+   "When the number of cores on this Nexus becomes three or more, this Nexus can be flipped (all but one cores on it are sent to the Void).",
+   "Grand Mystery [LV1] (Either Attack Step)",
+   "When your Green-only/White-only \"Primal\" family Spirit attacks/blocks, send two cores from an opposing Grandwalker Nexus to the Void."
+  ]
+ },
+ {
+  "id": "BS54-TX04",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS54-TX04B",
+  "fxComplete": false,
+  "residual": [
+   "Flash",
+   "During this turn, give an opposing Spirit/Ultimate -7000 BP, and destroy it if it reaches 0 BP.",
+   "Rebirth5",
+   "When this Magic effect destroys any opposing Spirit/Ultimate, you can flip this card.",
+   "When you do, this Reborn Brave can either brave to a Spirit you control, or remain in Spirit condition by putting a core from your Reserve/Spirit onto it."
+  ]
+ },
+ {
+  "id": "BS54-X01",
+  "mechanics": [
+   "Great Pursuit"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Great Pursuit This exhausted Spirit is unaffected by opposing effects, and can heavy exhaust to attack. heb",
+   "[LV2][LV3] (When Attacks) This Spirit gains +5000 BP for each \"Dragno\"-named Spirit you control. Also, destroy an opposing Spirit/Ultimate with a BP equal or inferior to this Spirit's."
+  ]
+ },
+ {
+  "id": "BS54-X03",
+  "mechanics": [
+   "Count Break"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "By discarding this card from your Hand during your Start Step, during this turn, when you draw via a Purple-only \"Primal\" family Spirit effect, only for once, you can draw +2 cards.",
+   "[LV1][LV2][LV3] (When Attacks) This Spirit can't be blocked, and can't be exhausted by opposing effects.",
+   "[LV2][LV3] {{cb|4}} (When Attacks) By -4 counters (send four cores from your Counter Area to the Void), send up to eight cores from the opposing Field/Reserve/Trash to the Void. Count Break can only be used once per game."
+  ]
+ },
+ {
+  "id": "BS54-X08",
+  "mechanics": [
+   "Double Drive"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "This brave does not exhaust, and while in Spirit condition, cannot attack nor block.",
+   "During Left/Right Brave (When Attacks)",
+   "Discard an opposing Burst.",
+   "Or, destroy two opposing 10000 BP or less Spirits/20000 BP or less Ultimates, and effects of the destroyed Spirits/Ultimates can't activate.",
+   "Double Drive If there are \"Primal\"/\"God-King\" family Spirits braved to the left and right of this Brave, and you have three counters or more, send an opposing Life to the Reserve."
+  ],
+  "brave": {
+   "bp": 6000,
+   "costGe": 4
+  }
+ },
+ {
+  "id": "BS54-X09",
+  "mechanics": [
+   "Zero Counter"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Zero Counter",
+   "When the opponent summons a Spirit/Ultimate/Brave without paying the cost, other than via Burst effects, you can immediately use the following effect of this card from the Hand without paying the cost:",
+   "█ Destroy an opposing Spirit/Ultimate.",
+   "After this effect resolves, by paying one cost, return this card to the Hand.",
+   "Flash",
+   "When this battle ends, end the Attack Step."
+  ]
+ },
+ {
+  "id": "BS54-XX01",
+  "mechanics": [
+   "Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Advent|Single color & Reborn|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from your Hand onto your target Spirit.",
+   "[LV1][LV2][LV3] (When Advents) Destroy two opposing 30000 BP or less Spirits/Ultimates. If you have three counters or more, cores on the opposing Spirits/Ultimates destroyed by this effect are sent to the Trash instead of Reserve.",
+   "[LV2][LV3] (When Attacks) For each counter you have, draw a card."
+  ]
+ },
+ {
+  "id": "BS54-XX02",
+  "mechanics": [
+   "Advent"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 12
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Advent|Single color & Reborn|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from your Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents) For each counter you have, you can reveal a card from your decktop. Among them, summon any number of \"Primal\" family Spirit cards, without paying the cost. Discard any remaining cards."
+  ]
+ },
+ {
+  "id": "BS54-XX03",
+  "mechanics": [
+   "Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Advent|Single color & Reborn|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from your Hand onto your target Spirit.",
+   "[LV1][LV2][LV3] (When Advents) For each counter you have, return an opposing Spirit/Ultimate to the decktop, and for each Spirit/Ultimate returned, put a core from the Void to your Life.",
+   "[LV3] (When Attacks/Blocks) Once per turn, this Spirit refreshes."
+  ]
+ }
+]

@@ -1,0 +1,15 @@
+[
+ {
+  "id": "PB41-RV002",
+  "fxComplete": false,
+  "residual": [
+   "When your exactly-named \"Ultraman Zett Delta Rise Claw\" advents, you can summon this card from the Hand/Trash.",
+   "During Brave (Start of Your Attack Step) While braved to an originally Cost 3 or less Spirit, draw a card and return this Brave to the Hand.",
+   "During Brave (When Attacks) Send all cores from an opposing Cost 3 or less Grandwalker Nexus to the Void, and for each core sent, send a core from a single opposing Spirit to the Reserve."
+  ],
+  "brave": {
+   "bp": 6000,
+   "costGe": 3
+  }
+ }
+]

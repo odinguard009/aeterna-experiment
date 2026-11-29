@@ -1,0 +1,78 @@
+[
+ {
+  "id": "P13-05",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CHARGE",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "kind": "bpMinus",
+    "n": 1000
+   }
+  ],
+  "mechanics": [
+   "Charge"
+  ]
+ },
+ {
+  "id": "P13-09",
+  "brave": {
+   "bp": 6000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "Send a core from your Field or the Trash to the Void.",
+   "{{Rush|Blue}}",
+   "(While you have a Blue symbol, the following effect activates next.)",
+   "(Blue Core): During this turn, opposing Spirit/Brave/Nexus/Magic's \"BP+\" effects can't activate."
+  ]
+ },
+ {
+  "id": "P13-12",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When This Spirit Brave Attacks)",
+   "When blocked by an opposing Cost 4 or less Spirit, refresh a Brave Spirit you control."
+  ]
+ },
+ {
+  "id": "P13-13",
+  "brave": {
+   "bp": 2000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When This Spirit Brave Attacks)",
+   "By discarding a card from your Hand, draw a card.",
+   "{{Rush|White}}",
+   "(While you have a White symbol, the following effect activates next)",
+   "(White Core): Return an opposing Cost 4 or less Spirit to the Hand."
+  ]
+ },
+ {
+  "id": "P13-17",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "《Brave Condition: Cost 4 or more》",
+   "During Brave (When Brave Attacks)",
+   "Draw a card from your deck and destroy an opposing 3000 BP or less Spirit."
+  ]
+ }
+]

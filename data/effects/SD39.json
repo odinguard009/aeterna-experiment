@@ -1,0 +1,98 @@
+[
+ {
+  "id": "SD39-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "yellow"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 5000,
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "SD39-004",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DISCARD_OPP_BURST"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD39-010",
+  "fxComplete": false,
+  "residual": [
+   "When this Brave card is discarded from your deck, you can summon it without paying the cost.",
+   "When Braved (Opposing Attack Step) This Spirit gains +5000 BP. Also, when braved with a \"Sheep\"-named Spirit, this Spirit is unaffected by opposing effects."
+  ],
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "SD39-011",
+  "fxComplete": false,
+  "residual": [
+   "This card/Brave doesn't count towards the total number of Braves that your \"Sieg\"-named Spirit can brave with.",
+   "[LV1] Reload You can Advent onto this Spirit-condition Brave. When you Advent onto this Brave, you can brave this pre-Advent card to that Spirit.",
+   "During Brave (When Attacks) While braved to a Spirit with Advent, this Spirit can't be blocked."
+  ],
+  "brave": {
+   "bp": 6000,
+   "costGe": 3
+  }
+ }
+]

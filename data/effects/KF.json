@@ -1,0 +1,181 @@
+[
+ {
+  "id": "KF-03",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 4
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "KF-04",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "KF-05",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 3000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "KF-06",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     1,
+     2
+    ],
+    "attackingOnly": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "KF-08",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "BLOCKS",
+    "braved": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "bpLe": 4000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "KF-09",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "KF-10",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "KF-11",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "KF-12",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "DESTROY_EVERY",
+       "bpLe": 4000
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 4000
+    }
+   }
+  }
+ }
+]

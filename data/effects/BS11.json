@@ -1,0 +1,1191 @@
+[
+ {
+  "id": "BS11-001",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 4000
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS11-002",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "to": "own",
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "match": {
+     "family": [
+      "Astral Dragon"
+     ]
+    },
+    "lv": [
+     1,
+     2
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS11-003",
+  "mechanics": [
+   "Clash"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 2000
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "MUST_BLOCK",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS11-004",
+  "mechanics": [
+   "Awaken"
+  ],
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "cpuSkip": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "AWAKEN"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When your \"Sun\"-named Spirit is summoned, you can summon this Spirit card from the Trash, without paying the cost."
+  ]
+ },
+ {
+  "id": "BS11-006",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 5000,
+      "thenDraw": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS11-008",
+  "mechanics": [
+   "Clash"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned) If both players control Spirits with 10000 BP or more, destroy every 10000 BP or more Spirit.",
+   "[LV2][LV3] Clash (When Attacks) The opponent must block if possible."
+  ]
+ },
+ {
+  "id": "BS11-009",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS11-010",
+  "mechanics": [
+   "Immortality"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "IMMORTALITY",
+    "to": "self",
+    "costIn": [
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS11-011",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 2,
+      "each": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS11-013",
+  "mechanics": [
+   "Immortality"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Immortality|Cost 5/6}} (Either Attack Step) You can summon this Spirit card from the Trash when your Cost 5/6 Spirit is destroyed.",
+   "[LV1][LV2] Give every Spirit card with Immortality in your Trash a reduction symbol."
+  ]
+ },
+ {
+  "id": "BS11-014",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_BRAVE"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS11-015",
+  "mechanics": [
+   "Immortality"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Immortality|Cost 4/5}} (Either Attack Step) This Spirit card in your Trash can be summoned when your Cost 4/5 Spirit is destroyed.",
+   "[LV1][LV2][LV3] (When Attacks) Separate an opposing Brave Spirit. However, the opponent moves the cores for the separation."
+  ]
+ },
+ {
+  "id": "BS11-017",
+  "mechanics": [
+   "High Speed"
+  ],
+  "highSpeed": true,
+  "fxComplete": false,
+  "residual": [
+   "[LV2][LV3] (Your Attack Step) This Spirit's cost gets +3."
+  ]
+ },
+ {
+  "id": "BS11-019",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_MATCHING",
+      "targets": 1,
+      "other": true,
+      "match": {
+       "family": [
+        "Astral Soul"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS11-020",
+  "mechanics": [
+   "High Speed"
+  ],
+  "highSpeed": true,
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) You can summon a Brave card from your Hand to directly brave it to this Spirit."
+  ]
+ },
+ {
+  "id": "BS11-021",
+  "mechanics": [
+   "High Speed"
+  ],
+  "highSpeed": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS11-023",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_DRAWS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS11-024",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "own",
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "match": {
+     "family": [
+      "Winged Beast"
+     ]
+    },
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "count": 2,
+      "match": {
+       "keyword": "High Speed"
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS11-026",
+  "mechanics": [
+   "Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_ATTACK",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "colors": [
+      "purple",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS11-028",
+  "mechanics": [
+   "Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "white"
+     ],
+     "types": [
+      "Spirit",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "MAGIC_WALL",
+    "to": "self",
+    "colors": [
+     "white"
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS11-031",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "types": [
+      "Spirit",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "OPP_ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "noUlt": true
+    },
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS11-032",
+  "mechanics": [
+   "Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "green",
+      "white",
+      "yellow"
+     ],
+     "types": [
+      "Spirit",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2][LV3] (When Attacks) Return an opposing Spirit to the Hand. When this effect returns a Cost 4 or less Spirit to the Hand, refresh a \"Galaxian\"/ \"Astral Deity\" family Spirit you control. This effect can only be used once per turn."
+  ]
+ },
+ {
+  "id": "BS11-033",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1
+    ],
+    "colors": [
+     "red"
+    ],
+    "color": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "colors": [
+     "purple"
+    ],
+    "color": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     3
+    ],
+    "colors": [
+     "white"
+    ],
+    "color": true
+   }
+  ]
+ },
+ {
+  "id": "BS11-037",
+  "mechanics": [
+   "Holy Life"
+  ],
+  "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2][LV3] (When Attacks) Unless the opponent sends a core from their Reserve to their Trash, they can't block."
+  ]
+ },
+ {
+  "id": "BS11-038",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 3
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Destroyed) You can discard cards from your decktop until a Cost 6/7 Spirit card appears (Max. 6 cards). Then, you can summon that Spirit card from the Trash, without paying the cost. However, any (When Summoned) effects can't activate."
+  ]
+ },
+ {
+  "id": "BS11-040",
+  "mechanics": [
+   "Brilliance"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BRILLIANCE"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "MAGIC_USED",
+    "lv": [
+     2,
+     3
+    ],
+    "braved": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS11-041",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "MILL_OPP",
+      "n": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS11-043",
+  "mechanics": [
+   "Crush"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": "lv"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true,
+     "attackerCostLe": 5
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS11-046",
+  "mechanics": [
+   "Assault"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] {{Assault|1}} (When Attacks) This Spirit can, up to once per turn, be refreshed by exhausting one of your Nexuses.",
+   "[LV1][LV2] Your End Step) Refresh all your Spirits with Crush."
+  ]
+ },
+ {
+  "id": "BS11-047",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "TREAT_HIGHEST",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "match": {
+     "costGe": 7
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "match": {
+     "costGe": 7
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS11-048",
+  "mechanics": [
+   "Crush"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": "lv"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": 3,
+      "perKeyword": "Crush"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS11-049",
+  "brave": {
+   "bp": 2000,
+   "costGe": 3
+  },
+  "mechanics": [
+   "Awaken"
+  ],
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "cpuSkip": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "AWAKEN"
+     }
+    ],
+    "braved": true
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) During this turn, every opposing Spirit is treated as not having Armor and they can't gain new ones."
+  ]
+ },
+ {
+  "id": "BS11-050",
+  "brave": {
+   "bp": 4000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Brave Attacks) When this Spirit is blocked, destroy an opposing Spirit with only three cores or less on it."
+  ]
+ },
+ {
+  "id": "BS11-051",
+  "brave": {
+   "bp": 2000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) Reveal two cards from your decktop. Add one of them to the Hand, and discard the other one.",
+   "When Braved (When Brave Attacks) Return a Cost 6 or less Spirit card from your Trash to the Hand."
+  ]
+ },
+ {
+  "id": "BS11-052",
+  "brave": {
+   "bp": 3000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Brave Attacks) For each symbol this Spirit has, send a core from any opposing Spirits to their Reserve."
+  ]
+ },
+ {
+  "id": "BS11-053",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "mechanics": [
+   "High Speed"
+  ],
+  "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "self": true,
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ],
+    "braved": true
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - High Speed This Brave card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Brave must also be from the Reserve."
+  ]
+ },
+ {
+  "id": "BS11-054",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (Your Attack Step) At the start of the step, choose a color. During this turn, when this Spirit is blocked by a Spirit with the selected color, refresh this Spirit."
+  ]
+ },
+ {
+  "id": "BS11-055",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "NO_REFRESH_OPP"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "from": {
+     "types": [
+      "Brave"
+     ]
+    },
+    "braved": true
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS11-056",
+  "brave": {
+   "bp": 6000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Blocks) When only the opposing Spirit is destroyed by comparing BP, return an opposing Spirit/Brave/Nexus to the Hand."
+  ]
+ },
+ {
+  "id": "BS11-057",
+  "brave": {
+   "bp": 2000,
+   "costGe": 3
+  },
+  "mechanics": [
+   "Brilliance"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) During this turn, opposing Cost 4/6/8 Spirits can't block.",
+   "When Braved Brilliance (When Brave Attacks) At the end of battle, return all Magic cards that you used this battle to the Hand."
+  ]
+ },
+ {
+  "id": "BS11-058",
+  "brave": {
+   "bp": 4000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Brave Attacks) You can reveal a card from your decktop. If it's a Magic card, you can use that card's Flash effect immediately without paying the cost. If you don't use it or, when it's not a Magic card, add it to the Hand."
+  ]
+ },
+ {
+  "id": "BS11-059",
+  "brave": {
+   "bp": 2000,
+   "costGe": 3
+  },
+  "mechanics": [
+   "Crush"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": 3
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": "lv"
+     }
+    ],
+    "braved": true
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS11-060",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Brave (When Attacks) Discard a card from the opposing decktop. Also, during this battle, cards from the opposing Hand that share the same color as the card discarded by this Spirit's effect can't be used by the opponent."
+  ]
+ },
+ {
+  "id": "BS11-061",
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "family": [
+      "Astral Deity",
+      "Galaxian",
+      "Astral Soul"
+     ],
+     "noUlt": true
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 3000
+     }
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Astral Deity",
+      "Galaxian",
+      "Astral Soul"
+     ]
+    },
+    "lv": [
+     2
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS11-074",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "DESTROY",
+       "keywords": [
+        "Clash",
+        "Immortality",
+        "Windstorm",
+        "Ice Wall",
+        "Holy Life",
+        "Assault"
+       ],
+       "all": true
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 6000
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS11-076",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 3000
+  },
+  "fxComplete": false,
+  "residual": [
+   "Main By destroying a Spirit you control, the opponent destroys any number of their Spirits until the total cost of destroyed Spirits are equal or more than the cost of your destroyed Spirit."
+  ]
+ },
+ {
+  "id": "BS11-081",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DRAW",
+     "n": 1
+    },
+    {
+     "do": "BP_PLUS",
+     "n": 1000,
+     "to": "own",
+     "match": {
+      "keywordAny": [
+       "Brilliance",
+       "Holy Life"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS11-X03",
+  "mechanics": [
+   "High Speed"
+  ],
+  "highSpeed": true,
+  "fxComplete": false,
+  "residual": [
+   "While your Life is at three or less, the cost of this Spirit card in Hand becomes Cost 4.",
+   "When Braved [LV2][LV3] When your Spirit with High Speed is summoned, this Spirit refreshes."
+  ]
+ },
+ {
+  "id": "BS11-X06",
+  "mechanics": [
+   "Crush"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": "lv"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV3] (When Attacks) When any Spirit card is discarded from the opposing deck by this Spirit's Crush, refresh this Spirit.",
+   "[LV3] (When Attacks) While this Spirit is in refreshed state, the opposing Life can't be reduced."
+  ]
+ }
+]

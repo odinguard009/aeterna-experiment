@@ -1,0 +1,1962 @@
+[
+ {
+  "id": "BS71-001",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Mani|\"Contractor Zeus\" & C2 or more|(Your Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand.",
+   "[LV1][LV2][LV3] (When Manifests) You can +1 core to one of your \"Zeus\" Grandwalker Nexuses.",
+   "[LV2][LV3] (Once per Turn: Same Name) When your \"Zeus\" Grandwalker Nexus is deployed, you can draw a card."
+  ]
+ },
+ {
+  "id": "BS71-005",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Mani|\"Contractor Zeus\" & C2 or more|(Your Turn)}}",
+   "By sending your  to the Trash, pay one cost from the target to summon this card from the Hand.",
+   "[LV1][LV2] (Your Attack Step)",
+   "Once per turn, when your \"Z\" attacks, if you only control \"Zeus\" as Nexuses, your counter +1.",
+   "When you've done so, you can reveal two cards from your decktop.",
+   "Among them, add a \"Devotee\"/\"Concluser\" & \"Emperor Beast\" family card to the Hand.",
+   "Discard any remaining cards."
+  ]
+ },
+ {
+  "id": "BS71-009",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Mani|\"Contractor Zeus\" & C4 or more|(Either Attack Step)}}",
+   "By sending your  to the Trash, pay one cost from the target to summon this card from the Hand.",
+   "[LV1][LV2][LV3] (When Manifests/Attacks)",
+   "You can destroy an opposing Spirit/Ultimate with one symbol, and effects of the destroyed target can't activate.",
+   "[LV2][LV3] (Your Attack Step)",
+   "(Can't Stack) At the end of battle of your Red Spirits with Mani, you can send an opposing Life to the Reserve."
+  ]
+ },
+ {
+  "id": "BS71-010",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When your \"Creation\" family Spirits would leave the Field due to opposing effects, you can immediately activate this set card.",
+   "{{Burst|After an opposing Spirit/Ultimate Attacks}}",
+   "Including being in Soul State, if you control any \"Contractor Brahma\", you can send out one of your \"Rig Avatar Dragon\" Tokens.",
+   "Then, for each Spirit you control, destroy an opposing 12000 BP or less Spirit/Ultimate.",
+   "After this effect resolves, summon this card without paying the cost.",
+   "[LV2][LV3] (When Attacks)",
+   "Draw two cards."
+  ]
+ },
+ {
+  "id": "BS71-011",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Including being in Soul State, while you control any \"Zeus\", this set card is unaffected by opposing effects.",
+   "{{Burst|After your Life is reduced}}",
+   "Destroy an opposing 15000 BP or less Spirit/Ultimate.",
+   "Then, if you control only \"Zeus\" as Nexuses, draw two cards.",
+   "After this effect resolves, summon this card without paying the cost.",
+   "[LV2] (Your Attack Step)",
+   "While this Spirit, or your Spirits with Mani is attacking, the opponent can't end the Attack Step via effects."
+  ]
+ },
+ {
+  "id": "BS71-012",
+  "mechanics": [
+   "True-Curse"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] While you have five or less counters, this Spirit's True-Curse can't activate.",
+   "[LV1][LV2] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
+  ]
+ },
+ {
+  "id": "BS71-013",
+  "mechanics": [
+   "True-Curse"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate.",
+   "[LV2] (Your Attack Step) When you activate \"Curse\"-named effects, if you control any \"Petit Bat\", including being in pre-advent condition, you can send two cores from one opposing Grandwalker Nexus to the Void."
+  ]
+ },
+ {
+  "id": "BS71-018",
+  "mechanics": [
+   "True-Curse"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate.",
+   "[LV2] (When Attacks) (Once per Turn: Same Name) You can pay one cost to summon from your Hand/Trash a Spirit card with True-Curse with a cost equal or inferior to your number of counters."
+  ]
+ },
+ {
+  "id": "BS71-019",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blood Contract/Spectral Contract & C2 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents) You can discard three cards from your decktop. This effect can't be prevented by opposing effects. Then, you can draw a card.",
+   "[LV1][LV2] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate.",
+   "During Advent [LV2] This Spirit is also treated as \"The PartnerKnight Bat\"."
+  ]
+ },
+ {
+  "id": "BS71-022",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After Your Spirit/Nexus is Destroyed by the Opponent}} Summon up to one \"BloodAllianceThirteenMarquess\" from your Trash, without paying the cost. If you have four counters or more, change the \"one\" written in this effect to \"two\". After this effect resolves, summon this card without paying the cost.",
+   "[LV1][LV2] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
+  ]
+ },
+ {
+  "id": "BS71-023",
+  "mechanics": [
+   "Mirage"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "MIRAGE_SET",
+    "once": true,
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 1000,
+      "to": "own",
+      "match": {
+       "family": [
+        "Weapon Insect"
+       ]
+      },
+      "per": {
+       "type": "Counter"
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS71-025",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 4 ()}} During Set (When Set) (Once per Turn: Same Name) By +1 core to one of your \"Contractor Ra-Harakhti\" Grandwalker Nexuses, put a core from the Void to your Spirits/Reserve.",
+   "[LV1][LV2] (When Summoned) Your counter +1. Then, you can put a core from the Void to any of your Spirits. If you have six counters or more, this effect puts +1 core."
+  ]
+ },
+ {
+  "id": "BS71-026",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 3 ()}}",
+   "During Set (When Set)",
+   "(Once per Turn: Same Name) You can reveal four cards from your decktop.",
+   "Among them, add either a \"Contractor Ra-Harakhti\", or a \"Concluser\" & \"Weapon Insect\" family card to the Hand.",
+   "Return any remaining cards to the deckbottom.",
+   "[LV1][LV2] (When Attacks)",
+   "Banish three cards from the opposing Trash."
+  ]
+ },
+ {
+  "id": "BS71-027",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 4 ()}} During Set (When Set) Exhaust two opposing Spirits/Ultimates.",
+   "[LV1][LV2] (When Summoned/Attacks) Your counter +1. Then, you can put a core from the Void to any of your Spirits."
+  ]
+ },
+ {
+  "id": "BS71-029",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When this card is revealed from the deck by your \"Weapon Insect\" family effect, you can pay one cost to summon/set it. When you set it, return your originally set Mirage to the Hand.",
+   "{{Mirage|Cost 5 ()}} During Set (When Set) Heavy exhaust an opposing Spirit/Ultimate.",
+   "[LV2][LV3] (When Attacks/Blocks) Put a core from the Void to any of your Spirits, or +1 core to one of your \"Contractor Ra-Harakhti\" Grandwalker Nexuses."
+  ]
+ },
+ {
+  "id": "BS71-030",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 3 ()}}",
+   "During Set (When Set)",
+   "(Once per Turn: Same Name) You can summon either a Cost 6 or less \"Weapon Insect\" family Spirit card from the Hand, or one of your set \"Weapon Insect\" family Mirage, without paying the cost.",
+   "[LV1][LV2] (When Attacks)",
+   "Your counter +1, and exhaust up to two opposing Spirits/Ultimates."
+  ]
+ },
+ {
+  "id": "BS71-031",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 3 ()}}",
+   "During Set (When Set)",
+   "During this turn, while your \"Weapon Insect\" family Spirit is attacking, the opponent can't activate Burst effects.",
+   "[LV1][LV2][LV3] (When Summoned/Attacks)",
+   "Put a core from the Void to any of your Spirit.",
+   "Then, heavy exhaust an opposing Spirit/Ultimate.",
+   "[LV2][LV3] (Your Attack Step)",
+   "While your \"Weapon Insect\" family Spirit is attacking, the opponent can't end the Attack Step via effects."
+  ]
+ },
+ {
+  "id": "BS71-032",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After the opposing Hand increases via an opposing effect}}",
+   "Summon this card without paying the cost.",
+   "Then, for each set card either player has, heavy exhaust an opposing Spirit/Ultimate.",
+   "[LV2] (When Attacks)",
+   "Return an opposing exhausted Spirit/Ultimate to the deckbottom, and when returned, put a core from the Void to this Spirit."
+  ]
+ },
+ {
+  "id": "BS71-033",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 3 ()}}",
+   "During Set (Either Attack Step)",
+   "When your \"Weapon Insect\" family Spirit attacks/blocks, you can send a core, besides , from your Field/Trash, to any \"Contractor Ra-Harakhti\" Grandwalker Nexus.",
+   "[LV1][LV2][LV3] (When Summoned/Attacks)",
+   "Once per turn, you can heavy exhaust an opposing Spirit.",
+   "[LV2][LV3] (When Attacks)",
+   "While you have four counters or more, this Spirit gains an extra Green symbol."
+  ]
+ },
+ {
+  "id": "BS71-034",
+  "mechanics": [
+   "Silver Wheel",
+   "Ultra Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "green"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] Flash - Silver Wheel You can exhaust this Spirit. When you've done so, if you control any \"Contractor Brigit\", send a core, besides , from your Trash to the Counter Area."
+  ]
+ },
+ {
+  "id": "BS71-035",
+  "mechanics": [
+   "Silver Wheel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Flash - Silver Wheel",
+   "You can exhaust this Spirit.",
+   "When you've done so, if you control any \"Contractor Brigit\", until your next Start Step, this Spirit can't attack, and is unaffected by opposing effects while in exhausted state.",
+   "[LV2][LV3]",
+   "You can reveal three cards with the Contract Field of your \"Contractor Brigit\" instead.",
+   "Also, (Once per Turn: Same Name) if your Hand is three or less, you can add a \"Frostling\" family card revealed by that Contract Field to the Hand."
+  ]
+ },
+ {
+  "id": "BS71-036",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "You can set this card from the Removed Zone.",
+   "{{Burst|After your Life is reduced}}",
+   "Summon this card without paying the cost.",
+   "Then, return up to two opposing Spirits/Ultimates to the Hand.",
+   "[LV1][LV2]",
+   "When the opposing Hand increases via an effect, if you control any \"Contractor Athena\", for each card increased, you can +1 counter."
+  ]
+ },
+ {
+  "id": "BS71-038",
+  "mechanics": [
+   "Excite"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Excite|3}} (Can't Stack: {{Excite|3}} ) When the opposing Life is reduced by your \"Zero Contract\" family Spirit, if you have three counters or more, you can return this card from your Trash to the Hand.",
+   "[LV1][LV2] (When Summoned) Return up to four cards from the opposing Trash to the deckbottom. Then, put a core from the Void to this Spirit."
+  ]
+ },
+ {
+  "id": "BS71-039",
+  "mechanics": [
+   "Silver Wheel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When you activate Silver Wheel, you can pay one cost to summon this card from the Hand.",
+   "When you've done so, you can deploy a \"Contractor Brigit\" from your Trash/Soul State, without paying the cost.",
+   "[LV1][LV2] Flash - Silver Wheel",
+   "You can exhaust this Spirit.",
+   "When you've done so, during this turn, all your \"Frostling\" family Spirits can block while exhausted."
+  ]
+ },
+ {
+  "id": "BS71-040",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 4 ()}} During Set (Your Attack Step) Once per turn, when your \"Silver Contract\" family Spirit attacks, you can activate a (When Attacks) effect of your \"The PartnerMachine Stark\", including those that are in pre-advent condition, ignoring \"once per game\".",
+   "[LV2][LV3] Give all your \"Stark\": \"{{uha|Purple}} This Spirit is unaffected by opposing Purple effects.\""
+  ]
+ },
+ {
+  "id": "BS71-041",
+  "mechanics": [
+   "Ultra Armor"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When your Life would be reduced by an opposing effect, you can pay one cost to summon this card from the Hand.",
+   "[LV1][LV2][LV3] (Opposing Attack Step)",
+   "Your Life can only be reduced by one per turn by opposing effects.",
+   "[LV2][LV3] {{ua|Red/White/Yellow}}",
+   "This Spirit is unaffected by opposing Red/White/Yellow Spirit/Ultimate/Nexus/Magic effects."
+  ]
+ },
+ {
+  "id": "BS71-042",
+  "mechanics": [
+   "Excite"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Excite|7}} (Can't Stack: {{Excite|7}} ) When the opposing Life is reduced by your \"Zero Contract\" family Spirit, if you have seven counters or more, you can return this card from your Trash to the Hand.",
+   "Instead of returning this card to the Hand via {{Excite|7}}, you can summon it by paying one cost.",
+   "[LV1][LV2] (When Attacks) You can pay one cost to summon a Spirit card with \"Excite\"-named effects from your Hand. When you've done so, this Spirit refreshes."
+  ]
+ },
+ {
+  "id": "BS71-043",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After the opposing Hand increases via an opposing effect}} Return up to two opposing Nexuses to the Hand, and put a core from the Void to your Reserve. After this effect resolves, summon this card without paying the cost.",
+   "[LV2] (Your Attack Step) All your originally Cost 8 or more \"Silver Contract\"/\"Machine Contract\" family Spirits gain an extra White symbol."
+  ]
+ },
+ {
+  "id": "BS71-044",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{burst|After an opposing Spirit/Ultimate attacks}} Reveal three cards from your decktop. Among them, add a \"Primordial\" family card to the Hand. Discard any remaining cards. After this effect resolves, summon this card without paying the cost.",
+   "[LV1][LV2] When this Spirit would leave the Field due to the opponent, by +1 core to one of your \"Contractor Uranus\" Grandwalker Nexuses, your counter +1."
+  ]
+ },
+ {
+  "id": "BS71-047",
+  "mechanics": [
+   "Ultra Holy Life"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned) If your Life is three or more, during this turn, you can give an opposing Spirit/Ultimate -5000 BP. When it is brought to 0 BP via this effect, return it to the deckbottom, and draw a card from the deckbottom.",
+   "[LV2][LV3] Ultra Holy Life (When Attacks) When blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life."
+  ]
+ },
+ {
+  "id": "BS71-048",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{burst|After your Life is reduced}}",
+   "Summon this card without paying the cost.",
+   "Then, if it's your turn, during this turn, one of your Spirits can't be blocked.",
+   "If it's the opposing turn, during this turn, an opposing Spirit/Ultimate can't attack.",
+   "[LV2][LV3] (When Attacks)",
+   "(Once per Turn: Same Name) When this Spirit's attack reduces the opposing Life, you can set this Spirit as a Burst."
+  ]
+ },
+ {
+  "id": "BS71-050",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Number Contract & C2 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents) (Once per Turn: Same Name) The opponent draws 2~4 cards from their deck. Then, you draw a card for each card the opponent draws. Neither player can activate \"When drawing/when draw/when increase Hand\" effects via these effects.",
+   "During OC & During Advent [LV1][LV2] (When Attacks) If the opposing Hand is eight or more, this Spirit can refresh."
+  ]
+ },
+ {
+  "id": "BS71-052",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{burst|After your Life is reduced}}",
+   "During this turn, all your \"Cloudbuilt\" family Spirits are treated as being on their highest LV.",
+   "Then, during this turn, give an opposing Spirit/Ultimate -15000 BP, and return it to the deckbottom when it is brought to 0 BP.",
+   "After this effect resolves, summon this card without paying the cost.",
+   "[LV2][LV3] (When Attacks)",
+   "Put a core from the Void to any of your Nexus."
+  ]
+ },
+ {
+  "id": "BS71-053",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "name": [
+        "Contractor Nuadha"
+       ]
+      }
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "family": [
+        "Scalostle"
+       ],
+       "hasBrave": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CORE_SAFE",
+    "lv": [
+     2
+    ],
+    "mode": "floor3",
+    "to": "own",
+    "match": {
+     "family": [
+      "Scalostle"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS71-054",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "trash",
+    "once": true,
+    "optional": true,
+    "match": {
+     "type": "Brave",
+     "family": [
+      "Saga"
+     ]
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "lv": [
+     2
+    ],
+    "to": "own",
+    "match": {
+     "name": [
+      "Contractor Nuadha"
+     ]
+    },
+    "from": {
+     "costLe": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS71-056",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "name": [
+        "Contractor Nuadha"
+       ]
+      }
+     },
+     {
+      "do": "LOOT",
+      "draw": 2,
+      "discard": 2,
+      "drawPlus": {
+       "n": 1,
+       "if": {
+        "nexusBraved": "Nuadha"
+       }
+      }
+     }
+    ],
+    "once": true,
+    "onceKey": "dsold"
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "name": [
+        "Contractor Nuadha"
+       ]
+      }
+     },
+     {
+      "do": "LOOT",
+      "draw": 2,
+      "discard": 2,
+      "drawPlus": {
+       "n": 1,
+       "if": {
+        "nexusBraved": "Nuadha"
+       }
+      }
+     }
+    ],
+    "once": true,
+    "onceKey": "dsold"
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 3
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS71-057",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 3,
+      "costBoost": {
+       "counterGe": 5,
+       "n": 5
+      }
+     }
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 3,
+      "costBoost": {
+       "counterGe": 5,
+       "n": 5
+      }
+     }
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "OPP_DESTROYED_FX",
+    "lv": [
+     2
+    ],
+    "braved": true,
+    "bySrc": {
+     "self": true
+    },
+    "actions": [
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "name": [
+        "Contractor Nuadha"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "OPP_DESTROYED_FX",
+    "lv": [
+     2
+    ],
+    "braved": true,
+    "bySrc": {
+     "self": true
+    },
+    "once": true,
+    "onceKey": "musk",
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "self": true
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_DESTROYS",
+    "lv": [
+     2
+    ],
+    "braved": true,
+    "self": true,
+    "actions": [
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "name": [
+        "Contractor Nuadha"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_DESTROYS",
+    "lv": [
+     2
+    ],
+    "braved": true,
+    "self": true,
+    "once": true,
+    "onceKey": "musk",
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "self": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS71-058",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": true,
+  "manifest": {
+   "name": "Contractor Nuadha",
+   "counterGe": 2,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "dian",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 4,
+      "match": {
+       "family": [
+        "Saga"
+       ]
+      },
+      "pay": false,
+      "allowBrave": true,
+      "rest": "either"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "dian",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 4,
+      "match": {
+       "family": [
+        "Saga"
+       ]
+      },
+      "pay": false,
+      "allowBrave": true,
+      "rest": "either"
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "subjBraved": "Scalostle",
+    "optional": true,
+    "actions": [
+     {
+      "do": "DISCARD_FIELD_MAGIC",
+      "costLe": 99
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS71-059",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": true,
+  "mirage": {
+   "cost": 3,
+   "noEnd": {
+    "family": [
+     "Scalostle"
+    ],
+    "hasBrave": true
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BURST_SPIRIT_PUNISH"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS71-060",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": true,
+  "manifest": {
+   "name": "Contractor Nuadha",
+   "counterGe": 4,
+   "turn": "EITHER_ATTACK"
+  },
+  "effects": [
+   {
+    "trigger": "MANIFEST",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLeSelf": true
+     },
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "allowBrave": true,
+      "match": {
+       "family": [
+        "Scalostle"
+       ],
+       "type": "Brave"
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLeSelf": true
+     },
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "allowBrave": true,
+      "match": {
+       "family": [
+        "Scalostle"
+       ],
+       "type": "Brave"
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS71-061",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": true,
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "DESTROY",
+     "costLe": 9
+    },
+    {
+     "do": "DESTROY",
+     "costLe": 9
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLeSelf": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS71-062",
+  "mechanics": [
+   "Ultra Armor"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "During Spirit Brave {{ua|Red/Purple/White}}",
+   "This Spirit is unaffected by opposing Red/Purple/White Spirit/Ultimate/Nexus/Magic effects.",
+   "During Nexus Brave Contract Field",
+   "While your Hand is five or less, your Hand is unaffected by opposing effects."
+  ],
+  "brave": {
+   "bp": 4000,
+   "costGe": 5
+  }
+ },
+ {
+  "id": "BS71-063",
+  "mechanics": [
+   "BRAVE",
+   "Contract Skill",
+   "Grandwalker Nexus"
+  ],
+  "fxComplete": true,
+  "brave": {
+   "bp": 3000,
+   "family": [
+    "Scalostle"
+   ],
+   "nexus": {
+    "name": [
+     "Contractor Nuadha"
+    ]
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "nexusBrave": true,
+    "once": false,
+    "timing": [
+     "FLASH"
+    ],
+    "if": {
+     "attackStep": true
+    },
+    "cost": {
+     "nexusToVoid": 5
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costRank": "highest"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "optional": true,
+    "once": true,
+    "if": {
+     "counterGe": 6
+    },
+    "actions": [
+     {
+      "do": "ASSAULT",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS71-064",
+  "mechanics": [
+   "BRAVE",
+   "Contract Skill",
+   "Grandwalker Nexus"
+  ],
+  "fxComplete": true,
+  "brave": {
+   "bp": 3000,
+   "costGe": 4,
+   "nexus": {
+    "name": [
+     "Contractor Nuadha"
+    ]
+   }
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "LOOT",
+      "draw": 1,
+      "discard": 1,
+      "famCostDestroy": "Scalostle"
+     },
+     {
+      "do": "DESTROY",
+      "costLeDiscarded": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "nexusBrave": true,
+    "once": false,
+    "timing": [
+     "FLASH"
+    ],
+    "if": {
+     "attackStep": true
+    },
+    "cost": {
+     "nexusToVoid": 2
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 5
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS71-069",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 4 ()}} During Set (Your Attack Step) When your \"Weapon Insect\" family Spirit attacks, exhaust an opposing Spirit/Ultimate. Then, once per turn, either +1 counter you have, or you can put a core from the Void to your Spirits.",
+   "[LV1] (When Deployed) +1 core to one of your \"Contractor Ra-Harakhti\" Grandwalker Nexuses."
+  ]
+ },
+ {
+  "id": "BS71-071",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After an opposing Spirit's (When Summoned/Advents) effect resolves}} During this turn, give an opposing Spirit/Ultimate -12000 BP. When it is brought to 0 BP by this effect, return it to the deckbottom, and refresh a \"Cloudbuilt\" family Spirit you control. After this effect resolves, deploy this card without paying the cost.",
+   "[LV1] (After Your Burst Activates) (Once per Turn: Same Name) If the activated Burst was a \"Primordial\"/\"Cloudbuilt\" family card, you can draw a card from the deckbottom."
+  ]
+ },
+ {
+  "id": "BS71-072",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "TRASH_LOCK",
+    "lv": [
+     1,
+     2
+    ],
+    "exceptFamily": [
+     "Celtica",
+     "Scalostle"
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "COST_DESTROY_PLUS",
+    "lv": [
+     2
+    ],
+    "n": 1,
+    "perSagaBrave": true,
+    "srcFamily": [
+     "Celtica",
+     "Scalostle"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS71-077",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 4 ()}}",
+   "During Set (When Set)",
+   "(Once per Turn: Same Name) You can discard your entire Hand.",
+   "When any \"Weapon Insect\" family card is discarded via this effect, draw a card for each card in the opposing Hand + Removed Zone.",
+   "Flash",
+   "You can set a \"Weapon Insect\" family Mirage card from your Hand, without paying the cost.",
+   "After this effect resolves, summon/deploy one of your set \"Weapon Insect\" family Mirage with a cost equal or inferior to your number of counters, without paying the cost."
+  ]
+ },
+ {
+  "id": "BS71-078",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When this card is sent to the Trash from deck by the effect of your \"Contractor Ra-Harakhti\", you can add it to the Hand.",
+   "{{Mirage|Cost 3 ()}}",
+   "During Set Flash - (Either Attack Step)",
+   "By discarding this Mirage, heavy exhaust an opposing Spirit/Ultimate.",
+   "Flash",
+   "Heavy exhaust an opposing Spirit/Ultimate."
+  ]
+ },
+ {
+  "id": "BS71-080",
+  "mechanics": [
+   "Type: Vision"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Type: Vision Flash - (It can be activated while on Field)",
+   "█ (Once per Turn: Same Name) By discarding this card, your counter +1.",
+   "Flash",
+   "Including being in Soul State/pre-advent condition, if you control any \"The Phantom Partner, Palm\", for each Nexus the opponent controls, return an opposing Spirit/Ultimate to the Hand.",
+   "Then, put this card onto your Field."
+  ]
+ },
+ {
+  "id": "BS71-081",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When your Spirit is blocked, you can immediately activate this set card.",
+   "{{Burst|After your Spirit is Destroyed by the Opponent}}",
+   "You can reveal two cards from your decktop.",
+   "Among them, add a \"Primordial\" family card to your Hand.",
+   "Discard any remaining cards.",
+   "Then, by paying the cost, activate the Flash effect of this card.",
+   "Flash",
+   "When the battle resolves, end the battle without comparing BP.",
+   "Then, refresh one of your attacking \"Cloudbuilt\" family Spirits."
+  ]
+ },
+ {
+  "id": "BS71-082",
+  "mechanics": [
+   "Type: Vision"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Type: Vision Flash - (It can be activated while on Field)",
+   "█ (Can't use in Your Turn) By discarding this card, summon without paying the cost, or Contract Advent a \"Phantom Contract\" family Spirit card from your Hand, or one of your \"The Phantom Partner, Palm\" from Soul State/pre-advent condition.",
+   "Flash",
+   "(Once per Turn: Same Name) Including being in Soul State/pre-advent condition, if you control any \"The Phantom Partner, Palm\", return a \"Golden Cloud\" family Spirit card from your Trash to the Hand.",
+   "Then, put this card onto your Field."
+  ]
+ },
+ {
+  "id": "BS71-083",
+  "magic": {
+   "timing": [
+    "MAIN"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "LOOT",
+     "draw": 3,
+     "discard": 3,
+     "discardLessPerName": "Contractor Nuadha"
+    }
+   ]
+  },
+  "burst": {
+   "when": "ALLY_LOST",
+   "actions": [
+    {
+     "do": "DESTROY_TOTAL",
+     "byCost": true,
+     "total": 6,
+     "boost": {
+      "counterGe": 5,
+      "n": 4
+     }
+    }
+   ],
+   "thenMain": true,
+   "also": {
+    "when": "BRAVE_SUMMONED",
+    "match": {
+     "family": [
+      "Scalostle"
+     ],
+     "type": "Brave"
+    },
+    "if": {
+     "counterGe": 5
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS71-084",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "SUMMON_HAND",
+     "from": "trash",
+     "match": {
+      "family": [
+       "Scalostle",
+       "Celtica"
+      ]
+     },
+     "allowBrave": true,
+     "types": [
+      "Brave",
+      "Nexus"
+     ]
+    }
+   ]
+  },
+  "fxComplete": true,
+  "trashTrigger": {
+   "from": [
+    "deck"
+   ],
+   "by": {
+    "name": [
+     "Contractor Nuadha"
+    ]
+   },
+   "add": true,
+   "gwCore": 1
+  }
+ },
+ {
+  "id": "BS71-CP01",
+  "fxComplete": false,
+  "residual": [
+   "During Spirit Brave (When Attacks) You can destroy one of your Nexuses, and for each cost of the destroyed target, send a core from any opposing Grandwalker Nexuses to the Void.",
+   "During Nexus Brave Contract Field This Nexus is unaffected by opposing effects. Also, (Once per Turn: Same Name) when your \"Primordial\" family Nexus is deployed, if the opponent controls any Spirit/Ultimate/Nexus with colors of that Nexus, you can draw a card."
+  ],
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "BS71-CP02",
+  "fxComplete": false,
+  "residual": [
+   "During Spirit Brave (Your Attack Step) When opposing Spirits/Ultimates are depleted by your effect, during this turn, the opponent can't end the Attack Step via effects.",
+   "During Nexus Brave Contract Field (Your Main Step) By banishing three \"Devotee\" & \"Infernal Lord\" family cards from your Trash, summon/deploy a Purple Cost 5 or less \"Sorcerer\" from your Trash."
+  ],
+  "brave": {
+   "bp": 6000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "BS71-CP03",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) If you have two or more counters, by discarding your entire Hand (at least one card), draw a card for each card in the opposing Hand + Removed Zone.",
+   "During Spirit Brave (Your Attack Step) When cards are put onto the opposing Removed Zone, during this battle, the opponent can't end the Attack Step via effects.",
+   "During Nexus Brave Contract Field This Nexus is unaffected by opposing effects."
+  ],
+  "brave": {
+   "bp": 5000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "BS71-CP04",
+  "fxComplete": false,
+  "residual": [
+   "When this card is sent to the Trash via your Core Charge, you can add it to the Hand.",
+   "Flash- {{Accel|Cost 3 ((White Core)(White Core))}} +2 cores to any of your \"Contractor Athena\" Grandwalker Nexuses. After this effect resolves, put this card onto the Removed Zone.",
+   "During Spirit Brave (Either Attack Step) This \"Devotee\"/\"Concluser\" family Spirit is unaffected by opposing Nexus/Magic effects.",
+   "During Nexus Brave Contract Field This Nexus is unaffected by opposing effects."
+  ],
+  "brave": {
+   "bp": 5000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "BS71-CP05",
+  "fxComplete": false,
+  "residual": [
+   "During Spirit Brave (When Attacks) While braved to a Spirit with \"Holy Life\"-named effects, you can draw two cards from the deckbottom. Then, if you have eight counters or more, you can immediately end the battle.",
+   "During Nexus Brave Contract Field This Nexus is unaffected by opposing effects. Also, once per turn, when your Life increases or decreases, if you have four counters or more, you can return an opposing LV2/LV4 Spirit/Ultimate to the Hand."
+  ],
+  "brave": {
+   "bp": 5000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "BS71-CP06",
+  "fxComplete": false,
+  "residual": [
+   "When this card is sent to the Trash via your Core Charge, you can add it to the Hand.",
+   "During Spirit Brave (When Attacks) The opponent can't activate Burst effects of Spirit cards/Ultimate cards.",
+   "During Nexus Brave Contract Field This Nexus is unaffected by opposing effects. Also, (Once per Turn: Same Name) after your Contract Skill resolves, if it is your turn, you can draw two cards. When you've done so, discard two cards from your Hand."
+  ],
+  "brave": {
+   "bp": 7000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "BS71-CX01",
+  "mechanics": [
+   "Contract Nexus",
+   "Neo-Core Charge",
+   "Revive",
+   "Contract Skill",
+   "Manifest",
+   "Flash"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[Neo-Core Charge: Emperor Beast/Devotee/Concluser & Cost 3 or more, \"Zeus\" & Nexus] When your target Spirit/Nexus is summoned/deployed, you can +1 core to this Nexus.",
+   "(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your deck to the Trash. For each target card among them, +1 core to this Nexus.",
+   "Revive [Main](Once per Turn: Same Name) You can deploy this card from Soul State.",
+   "[LV1][LV2] Contract Skill: 2/3/5 [Flash][Either Attack Step] (Once per Turn) Send two/three/five cores from this Nexus to the Void; your counters +2. Then, if you sent three, draw a card. If you sent five, destroy an opposing Spirit with one symbol.",
+   "[LV2] Contract Field (Either Attack Step) (Once per Turn: Same Name) When you would send any \"Z\" if all your Nexuses are \"Zeus\", you can treat it as being sent to the Trash."
+  ]
+ },
+ {
+  "id": "BS71-CX02",
+  "mechanics": [
+   "Neo-Core Charge"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Neo-Core Charge:",
+   "◆When your target Spirit/Nexus is summoned/deployed, you can +1 core to this Nexus.",
+   "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash.",
+   "For each target card among them, +1 core to this Nexus.",
+   "Revive Main - (Once per Turn: Same Name) You can deploy this card from Soul State.",
+   "Soul State/ Nexus Contract Field [LV1]",
+   "You can set up to two Mirages, but only those with \"Weapon Insect\" family.",
+   "{{cs|4}} [LV1] Flash - (Either Attack Step)",
+   "(Send four cores from this Nexus to the Void) Your counter +2.",
+   "Then, you can reveal three cards from your decktop.",
+   "Among them, you can set one \"Weapon Insect\" family Mirage card without paying the cost.",
+   "When you do, either summon your originally set Mirage without paying the cost, or return it to the Hand. Return any remaining cards to the deckbottom."
+  ]
+ },
+ {
+  "id": "BS71-CX03",
+  "mechanics": [
+   "Contract Nexus",
+   "Neo-Core Charge",
+   "Revive",
+   "Contract Field"
+  ],
+  "fxComplete": true,
+  "contract": true,
+  "revive": true,
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "match": {
+     "family": [
+      "Scalostle",
+      "Devotee",
+      "Concluser"
+     ],
+     "costGe": 3
+    },
+    "actions": [
+     {
+      "do": "CORE_OR_COUNTER",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "match": {
+     "family": [
+      "Scalostle"
+     ],
+     "type": "Brave"
+    },
+    "actions": [
+     {
+      "do": "CORE_OR_COUNTER",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "DECK_TO_TRASH_CORES",
+      "n": 3,
+      "match": {
+       "family": [
+        "Scalostle",
+        "Devotee",
+        "Concluser"
+       ],
+       "costGe": 3
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "match": {
+     "family": [
+      "Scalostle"
+     ],
+     "type": "Brave"
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_BRAVE_SPIRIT",
+      "family": "Scalostle"
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "subjBraved": "Scalostle",
+    "actions": [
+     {
+      "do": "NO_BURST_TYPE_BATTLE"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS71-NX02",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When this card is discarded from your Hand by your Green-only effect, you can set it without paying the cost. When you do, return your originally set Mirage to the Hand.",
+   "{{Mirage|Cost 5 ()}} During Set (When Set) (Once per Turn: Same Name) You can put two cores from the Void to any of your Green Spirits, besides any six-color Spirits.",
+   "During Set (Either Attack Step) When your Green Spirits, besides any six-color Spirits, would leave the Field due to opposing effects, you can summon this Mirage, without paying the cost. When you've done so, heavy exhaust two opposing Spirits/Ultimates."
+  ]
+ },
+ {
+  "id": "BS71-NX03",
+  "fxComplete": true,
+  "highSpeed": true,
+  "highSpeedCost": 1,
+  "highSpeedIf": {
+   "attackStep": true,
+   "coresOnGe": {
+    "n": 5,
+    "match": {
+     "color": [
+      "blue"
+     ],
+     "mono": true,
+     "name": [
+      "Contractor"
+     ]
+    }
+   }
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_EVERY",
+      "costLe": 7,
+      "opposing": true
+     },
+     {
+      "do": "OPP_HAND_DISCARD_LOOK",
+      "n": 2,
+      "if": {
+       "oppCtrlMatch": {
+        "type": "Spirit",
+        "costLe": 7
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_END_ATTACK",
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS71-RV003",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash -  {{Mani|\"Contractor Athena & C3 or more|(Either Attack Step)}}",
+   "By sending your  to the Trash, pay one cost from the target to summon this card from the Hand.",
+   "When this card is put onto the Removed Zone, you can summon it without paying the cost.",
+   "[LV1][LV2][LV3] (When Summoned/Attacks)",
+   "Once per turn, return an opposing Spirit/Ultimate/Burst to the deckbottom, and when you couldn't return, put a core from the Void to this Spirit.",
+   "[LV2][LV3] {{ua|Red/Purple/Green/Blue}}",
+   "This Spirit is unaffected by opposing Red/Purple/Green/Blue Spirit/Ultimate/Nexus/Magic effects."
+  ]
+ },
+ {
+  "id": "BS71-RV004",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 4,
+    "timing": [
+     "MAIN"
+    ],
+    "actions": [
+     {
+      "do": "LOOT",
+      "draw": 3,
+      "discard": 2
+     }
+    ],
+    "reduction": {
+     "blue": 3
+    }
+   }
+  ],
+  "residual": [
+   "LV1-3: when you draw via your \"Roaring Azure\" family effect, the opponent can't activate \"when draw/when increase Hand\" effects"
+  ]
+ },
+ {
+  "id": "BS71-RV005",
+  "fxComplete": false,
+  "residual": [
+   "When your \"Z\" manis, you can pay one cost to summon this card from the Hand.",
+   "[LV1] (When Summoned)",
+   "+1 core to one \"Olym\" family Grandwalker Nexus you control.",
+   "During Brave (When Attacks)",
+   "You can draw a card.",
+   "Then, once per turn, your counter +1."
+  ],
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  }
+ },
+ {
+  "id": "BS71-RV006",
+  "mechanics": [
+   "Holy Life"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "During Brave",
+   "Once per turn, when you use a Magic card, or activate a \"Holy Life\"-named effect, after that effect resolves, you can destroy an opposing Spirit/Ultimate with a cost equal or inferior to your number of counters.",
+   "During Brave Holy Life (When Attacks)",
+   "When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
+  ],
+  "brave": {
+   "bp": 3000
+  }
+ },
+ {
+  "id": "BS71-X01",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Mani|\"Contractor Zeus\" & C6 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand.",
+   "[LV1][LV2][LV3] (When Manifests/Attacks) You can destroy an opposing 15000 BP or less Spirit/Ultimate. If you only control \"Zeus\" as Nexuses, this \"BP Destruction effect\" can't be prevented by opposing effects, and its limit increases by +15000.",
+   "{{Unleash|3}} [LV2][LV3] (When Attacks) By sending three cores from any of your Red Grandwalker Nexuses to this Spirit, refresh a \"Z\" Spirit/Ultimate you control. When you've done so, during this turn, at the end of the battle of your \"Z\", you can send an opposing Life to the Reserve."
+  ]
+ },
+ {
+  "id": "BS71-X02",
+  "mechanics": [
+   "True-Curse"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "(Once per Turn: Same Name) When your Spirits with \"Curse\"-named effects would leave the Field due to opposing effects, you can summon this card from the Hand, without paying the cost.",
+   "[LV1][LV2][LV3] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate.",
+   "[LV2][LV3] (When Attacks) By destroying an opposing Spirit/Ultimate with eight cores or less on it, draw two cards. When this effect destroys a target with two cores or less on it, if it's your Attack Step, you can send an opposing Life to the Reserve."
+  ]
+ },
+ {
+  "id": "BS71-X03",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Mani|\"Contractor Hera\" & C5 or more|(Either Attack Step)}}",
+   "By sending your  to the Trash, pay one cost from the target to summon this card from the Hand.",
+   "When this card would be banished, instead of banishing it, you can summon/Mani it.",
+   "[LV1][LV2][LV3] (When Summoned/Destroyed)",
+   "You can destroy an opposing Spirit/Ultimate with three cores or less on it.",
+   "When you've done so, after this effect resolves, by banishing a card from your Trash, activate the same effect once more.",
+   "[LV2][LV3] (When Destroyed)",
+   "You can draw three cards."
+  ]
+ },
+ {
+  "id": "BS71-X04",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Mani|\"Contractor Ra-Harakhti\" & C6 or more|(Either Attack Step)}}",
+   "By sending your  to the Trash, pay one cost from the target to summon this card from the Hand.",
+   "{{Unleash|2}} [LV1][LV2][LV3] (When Manifests)",
+   "Either summon all your set Mirage without paying the cost, or return them to the Hand.",
+   "Then, you can send two cores from any of your Green Grandwalker Nexuses to this Spirit.",
+   "When you've done so, you can reveal five cards from your decktop.",
+   "Among them, you can set up to two \"Weapon Insect\" family Mirage cards, without paying the cost.",
+   "Return any remaining cards to the deckbottom.",
+   "[LV2][LV3] (When Attacks)",
+   "Once per turn, refresh all your Green Spirits."
+  ]
+ },
+ {
+  "id": "BS71-X05",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Silver Zero & C1 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "This card/Spirit gains the families: \"Silver Zero\"/\"Silver Contract\"/\"Steel Contract\". When this card is discarded by your Fast Draw, you can add it to the Hand.",
+   "[LV1][LV2] (When Advents/Attacks) You can set a Burst card from your Hand. Then, if this Spirit has any \"Stark\"/\"Vrick\" among its pre-advent cards, target a color. During this turn, every opposing Spirit/Ultimate loses one symbol of that color."
+  ]
+ },
+ {
+  "id": "BS71-X06",
+  "mechanics": [
+   "Silver Wheel"
+  ],
+  "fxComplete": false,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "onceKey": "sa",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit"
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "silverWheel": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "cost": {
+     "exhaustSelf": true
+    },
+    "once": true,
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "family": [
+        "Frostling"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "residual": [
+   "(Once per Turn: Same Name) after your Silver Wheel/Contract Skill resolves with six or more counters, pay one cost to summon this card from the Hand",
+   "When Summoned/Attacks: send two cores from your Contractor Brigit Grandwalker Nexuses to the Void so the return can't be prevented",
+   "Silver Wheel: the whole effect is once per turn in the engine (printed: only the refresh)"
+  ]
+ },
+ {
+  "id": "BS71-X07",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "This set card can't be discarded by the opponent.",
+   "{{Burst|After your Spirits have left the Field due to the Opponent}} During this turn, give an opposing Spirit/Ultimate -30000 BP, and if it reaches 0 BP, either return it to the deckbottom or destroy it. The opponent can't activate any Burst effects via this effect, and if you have eight counters or more, this effect can't be prevented by opposing effects. After this effect resolves, summon thi …",
+   "[LV2][LV3] (When Attacks/Blocks) You can summon a Yellow-only Cost 5 or less Spirit card from your Hand, without paying the cost."
+  ]
+ },
+ {
+  "id": "BS71-X08",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Mani|\"Contractor Uranus\" & C7 or more|(Either Attack Step)}}",
+   "By sending your  to the Trash, pay one cost from the target to summon this card from the Hand.",
+   "[LV1][LV2][LV3] (When Manifests/Attacks)",
+   "If you control any \"Contractor Uranus\", during this turn, two opposing Spirits/Ultimates/Nexuses can't activate their effects.",
+   "Then, you can immediately activate one of your set \"Primordial\"/\"Cloudbuilt\" family Bursts.",
+   "[LV2][LV3] (After Your Burst Activates)",
+   "Once per turn, you can draw a card.",
+   "Then, if the activated Burst was a \"Primordial\"/\"Cloudbuilt\" family card, you can send every core from one single opposing Grandwalker Nexus to the Void."
+  ]
+ },
+ {
+  "id": "BS71-X09",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": true,
+  "manifest": {
+   "name": "Contractor Nuadha",
+   "counterGe": 6,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "subjBraved": "Scalostle",
+    "optional": true,
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "NEXUS_CORES_TO_SELF",
+       "n": 3,
+       "name": "Nuadha"
+      },
+      "then": [
+       {
+        "do": "OPP_DISCARD_MAGIC_OR"
+       },
+       {
+        "do": "OPP_LIFE_TO_TRASH",
+        "perBraveNames": "Scalostle",
+        "if": {
+         "prev": true
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_DISCARD_MAGIC_OR"
+     },
+     {
+      "do": "OPP_NO_BLOCK",
+      "minLv": 2,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,140 @@
+[
+ {
+  "id": "SD24-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "type": "Nexus"
+      },
+      "rest": "top"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD24-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 3,
+      "if": {
+       "ctrl": {
+        "n": 1,
+        "type": "Ultimate"
+       }
+      }
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 2,
+      "if": {
+       "not": {
+        "ctrl": {
+         "n": 1,
+         "type": "Ultimate"
+        }
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD24-003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "type": "Ultimate",
+     "family": [
+      "Fighting Spirit"
+     ]
+    },
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD24-013",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After an opposing Spirit/Brave's (When Summoned) effect resolves}}",
+   "Draw three cards, then discard a card from your Hand.",
+   "Then by paying the cost, activate this card's Flash effect.",
+   "Flash",
+   "During this turn, all opposing Cost 4 or more Spirits can't attack."
+  ]
+ },
+ {
+  "id": "SD24-014",
+  "fxComplete": true,
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "DESTROY_TOTAL",
+     "byCost": true,
+     "total": 5
+    }
+   ],
+   "thenFlash": true
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BP_TARGET",
+     "n": 4000,
+     "to": "pick"
+    }
+   ]
+  }
+ }
+]

@@ -1,0 +1,5153 @@
+[
+ {
+  "id": "BS60-001",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "zone": "mirage",
+    "flag": "NO_RETURN",
+    "to": "own",
+    "match": {
+     "family": [
+      "Scarlet Flame"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true
+    }
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "nexus": true
+     },
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 2,
+      "spread": true,
+      "perCounter": true
+     }
+    ]
+   }
+  ],
+  "mirage": {
+   "cost": 2
+  }
+ },
+ {
+  "id": "BS60-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "FREE_REDUCTION",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Scarlet Flame"
+     ]
+    },
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "SRC_DRAW_PLUS",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "The PartnerDragon Glow"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS60-003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "if": {
+     "controlName": "The PartnerDragon Glow"
+    },
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "DESTROY",
+         "bpLe": 3000,
+         "match": {
+          "type": "Spirit"
+         },
+         "noFx": true
+        }
+       ],
+       [
+        {
+         "do": "DESTROY",
+         "nexus": true,
+         "noFx": true
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "if": {
+     "not": {
+      "controlName": "The PartnerDragon Glow"
+     }
+    },
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "DESTROY",
+         "bpLe": 3000,
+         "match": {
+          "type": "Spirit"
+         }
+        }
+       ],
+       [
+        {
+         "do": "DESTROY",
+         "nexus": true
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "if": {
+     "counterGe": 6
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "BANISH_SELF"
+      },
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 3
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS60-004",
+  "mechanics": [
+   "Astromulet"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 2,
+      "spread": true,
+      "perRemovedColors": {
+       "family": [
+        "Galaxian"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 1,
+      "toRemoved": true,
+      "may": true
+     },
+     {
+      "do": "DESTROY",
+      "match": {
+       "type": "Spirit",
+       "symbolsGe": 1,
+       "symbolsLe": 1
+      },
+      "if": {
+       "milledMatch": {
+        "family": [
+         "Proximate",
+         "Astroblazer"
+        ],
+        "familyAll": [
+         "Galaxian"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS60-005",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 7000,
+      "noFx": true,
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 7000,
+      "noFx": true,
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "oc": true,
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "once": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "under",
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ]
+   }
+  ],
+  "contractAdvent": {
+   "family": [
+    "Flame Contract"
+   ],
+   "turn": "EITHER"
+  },
+  "overCount": {
+   "count": 4
+  }
+ },
+ {
+  "id": "BS60-007",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 12000,
+      "timesPer": {
+       "per": {
+        "type": "Counter"
+       },
+       "n": 2
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 12000,
+      "timesPer": {
+       "per": {
+        "type": "Counter"
+       },
+       "n": 2
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_BATTLE_END",
+    "oc": true,
+    "lv": [
+     1,
+     2
+    ],
+    "noStack": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "match": {
+     "type": "Spirit",
+     "color": "red",
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "contractAdvent": {
+   "family": [
+    "Flame Contract"
+   ],
+   "counterGe": 1,
+   "turn": "EITHER"
+  },
+  "overCount": {
+   "count": 5
+  }
+ },
+ {
+  "id": "BS60-009",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When your \"The ThunderEmperorDragon Siegwurm X\" is summoned, you can pay one cost to summon this card from your Hand.",
+   "[LV2][LV3] (Your Attack Step) When your Spirit attacks, if the opponent doesn't control any Spirit in refreshed condition, by sending your (Soul Core) to the Trash, flip a \"The ThunderEmperorDragon Siegwurm X\" you control."
+  ]
+ },
+ {
+  "id": "BS60-010",
+  "mechanics": [
+   "Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Advent|War Dragon/Clever Machine & Cost 4 or more|(Either Attack Step)}} By either sending your (Soul Core) to the Trash, stack this from your Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks) Destroy an opposing Nexus.",
+   "During Advent [LV2] Flash - (Your Attack Step) By returning this Spirit to the deckbottom, refresh up to two \"Lord\" & \"Avatar\" family Spirits you control, and when this turn ends, an extra Attack Step and End Step occur for once and only once."
+  ]
+ },
+ {
+  "id": "BS60-011",
+  "mechanics": [
+   "Burst"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 2
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Including being in Soul State/pre-advent, if you control any Red Contract Spirit, this set card is unaffected by opposing effects.",
+   "{{Burst|After an opposing Spirit's (When Summoned/Reborn) effect resolves}} Destroy two opposing 15000 BP or less Spirits. If you have two counters or more, this effect can't be prevented by opposing White effects. After this effect resolves, summon this card without paying the cost."
+  ]
+ },
+ {
+  "id": "BS60-012",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 10000,
+      "n": 2,
+      "if": {
+       "not": {
+        "counterGe": 6
+       }
+      }
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 20000,
+      "n": 2,
+      "noFx": true,
+      "if": {
+       "counterGe": 6
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 2
+     },
+     {
+      "do": "SYMBOL_PLUS_TURN",
+      "color": "red",
+      "self": true,
+      "perMilled": {
+       "type": "Spirit"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS60-013",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "COUNTER_UP",
+    "zone": "hand",
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "if": {
+     "counterGe": 6,
+     "hasNameUnder": "The PartnerDragon Glow"
+    },
+    "actions": [
+     {
+      "do": "DEPLOY_SELF"
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "d1",
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY_ANY_SYMBOLS",
+      "symbolsGe": 1,
+      "symbolsLe": 1,
+      "noFx": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "d1",
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY_ANY_SYMBOLS",
+      "symbolsGe": 1,
+      "symbolsLe": 1,
+      "noFx": true
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_COUNTER",
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS60-014",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": true,
+  "mirage": {
+   "cost": 3
+  },
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "mirage",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 1,
+      "family": "Blood Crystal",
+      "cores": 2
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "ACTIVATE_MIRAGE_FX"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS60-015",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 3,
+      "may": true
+     },
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "family": [
+        "Blood Contract"
+       ]
+      },
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 1,
+      "may": true
+     },
+     {
+      "do": "MIRAGE_SET_TRASH",
+      "match": {
+       "family": [
+        "Blood Crystal"
+       ]
+      },
+      "may": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS60-016",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DISCARD_HAND",
+      "n": 1,
+      "match": {
+       "color": [
+        "purple",
+        "white"
+       ]
+      },
+      "may": true
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "if": {
+     "ctrl": {
+      "type": "Spirit",
+      "name": "Oracle"
+     }
+    },
+    "actions": [
+     {
+      "do": "DESTROY_SELF",
+      "may": true,
+      "if": {
+       "oppCtrlMatch": {
+        "type": "Nexus",
+        "costLe": 3,
+        "family": [
+         "Grandwalker"
+        ]
+       }
+      }
+     },
+     {
+      "do": "DESTROY",
+      "nexus": true,
+      "costLe": 3,
+      "match": {
+       "family": [
+        "Grandwalker"
+       ]
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS60-017",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blood Contract|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] When your “Blood Crystal” family Spirits would leave the Field due to opposing effects, you can discard a card from your decktop. Once per turn, if that's a “Blood Crystal” family card, one of those Spirits can remain on the Field, exhausted.",
+   "During OC [LV1][LV2] (Either Attack Step) Increase the LV costs of every opposing Nexus by +1"
+  ]
+ },
+ {
+  "id": "BS60-018",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true,
+       "milledFamily": "Blood Crystal"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 1,
+      "may": true
+     },
+     {
+      "do": "DESTROY",
+      "coresLe": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS60-019",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 2,
+      "may": true
+     },
+     {
+      "do": "DESTROY",
+      "nexus": true,
+      "may": true,
+      "match": {
+       "type": "Nexus",
+       "family": [
+        "Grandwalker"
+       ],
+       "costLe": 3
+      },
+      "timesPer": {
+       "per": {
+        "type": "NameAll",
+        "name": "The PartnerKnight Bat"
+       },
+       "n": 1
+      }
+     },
+     {
+      "do": "DESTROY",
+      "nexus": true,
+      "may": true,
+      "match": {
+       "type": "Nexus",
+       "family": [
+        "Grandwalker"
+       ],
+       "costLe": 3
+      },
+      "timesPer": {
+       "per": {
+        "type": "NameAll",
+        "name": "The PartnerKnight Bat"
+       },
+       "n": 1
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 2,
+      "may": true
+     },
+     {
+      "do": "SUMMON_HAND",
+      "from": "trash",
+      "pay": true,
+      "payN": 1,
+      "costLe": 4,
+      "may": true,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Blood Crystal"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS60-020",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blood Contract & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "(Once per turn: Same Name) If you have four counters or more, you can Contract Advent this card from your Hand, treating your (Soul Core) as being sent to the Trash.",
+   "[LV1][LV2] (When Summoned/Advents) Your counter +1. Then, treat this Spirit's color as colorless, and send three cores from an opposing Spirit/Nexus to the Reserve.",
+   "During OC [LV1][LV2] (Either Attack Step) Increase the LV costs of every opposing Nexus by +1."
+  ]
+ },
+ {
+  "id": "BS60-021",
+  "mechanics": [
+   "Burst"
+  ],
+  "effects": [
+   {
+    "trigger": "OPP_SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "subjViaEffect": true
+    },
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_TRASH",
+      "perSubjCost": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "exhaustedOnly": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": true,
+  "burst": {
+   "when": "OPP_SUMMON_FX",
+   "actions": [
+    {
+     "do": "DESTROY",
+     "coresLe": 3
+    },
+    {
+     "do": "DESTROY",
+     "coresLe": 3
+    },
+    {
+     "do": "DESTROY",
+     "coresLe": 3
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS60-022",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "MIRAGE_SET",
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "milledMatch": {
+        "color": "purple"
+       }
+      }
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "if": {
+       "milledMatch": {
+        "color": "white"
+       }
+      },
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "coresLe": 2
+     },
+     {
+      "do": "SYMBOL_PLUS_TURN",
+      "color": "white",
+      "self": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ],
+  "mirage": {
+   "cost": 3
+  }
+ },
+ {
+  "id": "BS60-023",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "mirage",
+    "timing": [
+     "FLASH"
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "once": true,
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 1
+     },
+     {
+      "do": "SUMMON_HAND",
+      "from": "trash",
+      "costLe": 4,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Blood Crystal"
+       ]
+      },
+      "may": true,
+      "if": {
+       "counterGe": 4
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "n": 2,
+      "coresLe": 5
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS60-025",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS60-026",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "byOppFx": true
+    },
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 2,
+      "match": {
+       "family": [
+        "Jade Thunder"
+       ],
+       "type": "Spirit"
+      },
+      "pay": false,
+      "rest": "trash"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS60-027",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "nexus": true,
+      "match": {
+       "anyOf": [
+        {
+         "family": [
+          "Grandwalker",
+          "Grandstone"
+         ],
+         "type": "Nexus",
+         "costLe": 3
+        },
+        {
+         "family": [
+          "Grandwalker",
+          "Grandstone"
+         ],
+         "type": "Nexus",
+         "symbolsGe": 2
+        }
+       ]
+      },
+      "if": {
+       "hasNameAny": "The PartnerWolf Lampo"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 2
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "any",
+      "exhaustedOnly": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS60-028",
+  "mechanics": [
+   "High Speed"
+  ],
+  "highSpeed": true,
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     },
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1,
+      "if": {
+       "counterGe": 4
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     },
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1,
+      "if": {
+       "counterGe": 4
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS60-029",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1,
+      "nexus": true
+     },
+     {
+      "do": "REMOVE_OPP_TRASH",
+      "n": 5
+     }
+    ]
+   },
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1,
+      "nexus": true
+     },
+     {
+      "do": "REMOVE_OPP_TRASH",
+      "n": 5
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "oc": true,
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "if": {
+     "attackStep": true
+    },
+    "once": true,
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "BOUNCE_OPP",
+       "kind": "any",
+       "to": "deckBottom",
+       "exhaustedOnly": true
+      },
+      "then": [
+       {
+        "do": "REFRESH"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "contractAdvent": {
+   "family": [
+    "Thunder Contract"
+   ],
+   "counterGe": 1,
+   "turn": "EITHER"
+  },
+  "overCount": {
+   "count": 5
+  }
+ },
+ {
+  "id": "BS60-030",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DISCARD_ALL_HAND",
+      "may": true
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "oppNoNexus": true,
+      "per": {
+       "type": "SpiritNexus",
+       "side": "opp"
+      },
+      "if": {
+       "discardedMatch": {
+        "family": [
+         "Jade Thunder"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2,
+     3
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "sameName": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "may": true,
+      "match": {
+       "family": [
+        "Jade Thunder"
+       ]
+      },
+      "if": {
+       "not": {
+        "counterGe": 8
+       }
+      }
+     },
+     {
+      "do": "REFRESH_SPIRIT",
+      "may": true,
+      "all": true,
+      "match": {
+       "family": [
+        "Jade Thunder"
+       ]
+      },
+      "if": {
+       "counterGe": 8
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS60-031",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1,
+      "nexus": true
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "any",
+      "to": "deckBottom",
+      "exhaustedOnly": true,
+      "may": true,
+      "if": {
+       "counterGe": 6
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1,
+      "nexus": true
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "any",
+      "to": "deckBottom",
+      "exhaustedOnly": true,
+      "may": true,
+      "if": {
+       "counterGe": 6
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "oc": true,
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "if": {
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "REFRESH"
+       },
+       {
+        "do": "VOID_TO_CARD",
+        "n": 2,
+        "to": "anySpirit"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "contractAdvent": {
+   "family": [
+    "Thunder Contract"
+   ],
+   "counterGe": 3,
+   "turn": "EITHER"
+  },
+  "overCount": {
+   "count": 4
+  }
+ },
+ {
+  "id": "BS60-032",
+  "mechanics": [
+   "Rush"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyNexus",
+      "match": {
+       "type": "Nexus",
+       "family": [
+        "Grandstone"
+       ],
+       "color": "red",
+       "colorsGe": 2,
+       "notColor": [
+        "purple",
+        "white",
+        "yellow",
+        "blue"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "noStack": true,
+    "actions": [
+     {
+      "do": "MIRAGE_SET_TRASH",
+      "from": "hand",
+      "may": true,
+      "match": {
+       "family": [
+        "Astral Dragon",
+        "Blade Beast"
+       ]
+      }
+     },
+     {
+      "do": "DESTROY",
+      "bpRank": "highest",
+      "if": {
+       "hasSymbol": "red"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS60-033",
+  "fxComplete": true,
+  "flashSummon": {
+   "nexus": {
+    "name": "Rin Jivre"
+   },
+   "voidCores": 2
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_OPP_BURST",
+    "lv": [
+     1,
+     2
+    ],
+    "mode": "attacking",
+    "match": {
+     "family": [
+      "Winged Beast",
+      "Hunter Beast"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS60-034",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BURST_ON_DISCARD",
+    "to": "self"
+   }
+  ],
+  "burst": {
+   "when": "ALLY_LOST",
+   "actions": [
+    {
+     "do": "REVEAL_SUMMON",
+     "n": 3,
+     "count": 3,
+     "match": {
+      "type": "Spirit",
+      "family": [
+       "Jade Thunder"
+      ]
+     },
+     "rest": "trash"
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS60-035",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1,
+      "nexus": true,
+      "timesPer": {
+       "per": {
+        "type": "Counter"
+       },
+       "n": 2
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 5000
+     },
+     {
+      "do": "SYMBOL_PLUS_TURN",
+      "color": "green",
+      "self": true,
+      "if": {
+       "counterGe": 6
+      }
+     }
+    ]
+   }
+  ],
+  "highSpeed": true,
+  "highSpeedIf": {
+   "attackStep": true,
+   "counterGe": 4,
+   "hasNameAny": "The PartnerWolf Lampo"
+  },
+  "highSpeedAsCost": 5
+ },
+ {
+  "id": "BS60-036",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "END_STEP",
+    "zone": "mirage",
+    "optional": true,
+    "if": {
+     "handLeOpp": true,
+     "counterGe": 1,
+     "counterGeOpp": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "OPP_END_STEP",
+    "zone": "mirage",
+    "optional": true,
+    "if": {
+     "handLeOpp": true,
+     "counterGe": 1,
+     "counterGeOpp": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "alsoDepleted": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "SELF_TO_HAND"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS60-037",
+  "mechanics": [
+   "Heavy Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "purple",
+      "white"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "OPP_START_ATTACK",
+    "lv": [
+     2
+    ],
+    "if": {
+     "hasNameAny": "The PartnerMachine Stark"
+    },
+    "optional": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "CANT_ATTACK_PICK",
+      "match": {
+       "costLe": 6
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS60-038",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "HAND_UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Silver Zero"
+     ]
+    },
+    "if": {
+     "handLe": 4
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Silver Zero"
+     ],
+     "type": "Spirit"
+    },
+    "from": {
+     "colors": [
+      "yellow",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS60-039",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SOUL_SWAP",
+      "n": 4,
+      "match": {
+       "family": [
+        "Silver Zero"
+       ]
+      },
+      "with": "hand"
+     }
+    ]
+   },
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SOUL_SWAP",
+      "n": 4,
+      "match": {
+       "family": [
+        "Silver Zero"
+       ]
+      },
+      "with": "hand"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "oc": true,
+    "lv": [
+     1,
+     2
+    ],
+    "bp": 5000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Silver Zero"
+     ]
+    }
+   }
+  ],
+  "contractAdvent": {
+   "family": [
+    "Silver Contract"
+   ],
+   "turn": "YOURS"
+  },
+  "overCount": {
+   "count": 3
+  }
+ },
+ {
+  "id": "BS60-040",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "family": [
+      "Silver Zero"
+     ],
+     "type": "Spirit"
+    },
+    "from": {
+     "colors": [
+      "red",
+      "white"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "END_ATTACK",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "may": true
+     },
+     {
+      "do": "EXTRA_DRAW_STEP",
+      "if": {
+       "prev": true,
+       "counterGe": 5
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS60-041",
+  "mechanics": [
+   "Heavy Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 2,
+      "to": "anySpirit"
+     },
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Proximate",
+        "Astroblazer"
+       ],
+       "familyAll": [
+        "Armed Machine"
+       ]
+      },
+      "if": {
+       "viaDeck": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "green"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS60-042",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BURST_ON_DISCARD",
+    "to": "self"
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "onceOpt": 1,
+      "options": [
+       [
+        {
+         "do": "BOUNCE_OPP",
+         "kind": "spirit",
+         "to": "hand"
+        }
+       ],
+       [
+        {
+         "do": "REFRESH_SPIRIT",
+         "match": {
+          "type": "Spirit",
+          "family": [
+           "Silver Zero"
+          ]
+         }
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "onceOpt": 1,
+      "options": [
+       [
+        {
+         "do": "BOUNCE_OPP",
+         "kind": "spirit",
+         "to": "hand"
+        }
+       ],
+       [
+        {
+         "do": "REFRESH_SPIRIT",
+         "match": {
+          "type": "Spirit",
+          "family": [
+           "Silver Zero"
+          ]
+         }
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "COUNTER",
+     "n": 1
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "kind": "any",
+     "to": "deckBottom"
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS60-043",
+  "mechanics": [
+   "Astromulet"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 1,
+      "toRemoved": true,
+      "may": true
+     },
+     {
+      "do": "DISCARD_OPP_BURST",
+      "if": {
+       "milledMatch": {
+        "family": [
+         "Proximate",
+         "Astroblazer"
+        ],
+        "familyAll": [
+         "Galaxian"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "from": {
+     "types": [
+      "Nexus"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "from": {
+     "types": [
+      "Spirit"
+     ]
+    },
+    "if": {
+     "removedMatchGe": {
+      "n": 4,
+      "match": {
+       "family": [
+        "Galaxian"
+       ]
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS60-045",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 2
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "any",
+      "to": "deckBottom",
+      "may": true,
+      "if": {
+       "not": {
+        "counterGe": 6
+       }
+      }
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "any",
+      "to": "deckBottom",
+      "n": 2,
+      "upTo": true,
+      "may": true,
+      "if": {
+       "counterGe": 6
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 2
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "any",
+      "to": "deckBottom",
+      "may": true,
+      "if": {
+       "not": {
+        "counterGe": 6
+       }
+      }
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "any",
+      "to": "deckBottom",
+      "n": 2,
+      "upTo": true,
+      "may": true,
+      "if": {
+       "counterGe": 6
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "oc": true,
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "white",
+      "yellow",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "contractAdvent": {
+   "family": [
+    "Silver Contract"
+   ],
+   "counterGe": 3,
+   "turn": "EITHER"
+  },
+  "overCount": {
+   "count": 4
+  }
+ },
+ {
+  "id": "BS60-046",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BURST_ON_DISCARD",
+    "to": "self"
+   },
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ],
+  "burst": {
+   "when": "OPP_SUMMON_ADV_FX",
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "kind": "spirit",
+     "to": "deckBottom"
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "kind": "spirit",
+     "to": "deckBottom"
+    },
+    {
+     "do": "COUNTER",
+     "n": 3,
+     "if": {
+      "hasNameAny": "The PartnerMachine Stark"
+     }
+    },
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "SUMMON_SELF"
+       }
+      ],
+      [
+       {
+        "do": "SET_BURST_HAND"
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS60-047",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "any",
+      "to": "deckBottom",
+      "may": true,
+      "timesPer": {
+       "per": {
+        "type": "Counter"
+       },
+       "n": 3
+      }
+     },
+     {
+      "do": "DISCARD_OPP_BURST",
+      "toHand": true,
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "any",
+      "to": "deckBottom",
+      "may": true,
+      "timesPer": {
+       "per": {
+        "type": "Counter"
+       },
+       "n": 3
+      }
+     },
+     {
+      "do": "DISCARD_OPP_BURST",
+      "toHand": true,
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "oc": true,
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "all": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "oc": true,
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "if": {
+     "underName": "The PartnerMachine Stark"
+    },
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ],
+  "contractAdvent": {
+   "family": [
+    "Silver Contract"
+   ],
+   "counterGe": 5,
+   "turn": "EITHER"
+  },
+  "overCount": {
+   "count": 6
+  }
+ },
+ {
+  "id": "BS60-048",
+  "mechanics": [
+   "Mirage"
+  ],
+  "effects": [
+   {
+    "trigger": "COUNTER_UP",
+    "zone": "mirage",
+    "match": {
+     "family": [
+      "Golden Cloud"
+     ],
+     "typeAny": [
+      "Spirit",
+      "Nexus"
+     ]
+    },
+    "actions": [
+     {
+      "do": "NEXUS_LOCK",
+      "lv1": true
+     }
+    ]
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true,
+  "mirage": {
+   "cost": 2
+  }
+ },
+ {
+  "id": "BS60-049",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "hasNameAny": "The PartnerBird Feaniel"
+    },
+    "actions": [
+     {
+      "do": "NEXUS_LOCK",
+      "costLe": 20
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "costLe": 4,
+      "pay": true,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Golden Cloud"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS60-050",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 2
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS60-052",
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "timing": [
+     "MAIN"
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_OPP_TOP_COUNTER",
+      "per": 3
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS60-053",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 3 ()}} During Set (Opposing Attack Step) Once per turn, when your Life would be reduced, you can send a card from your decktop to the Trash. If that is a \"Hunter Beast\" family card, or \"Grandwalker Parvati\", put a core from the Void to your Life.",
+   "[LV1][LV2][LV3] (Opposing Attack Step) When this Spirit would leave the Field due to opposing effects, it can remain on the Field, exhausted."
+  ]
+ },
+ {
+  "id": "BS60-054",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Cloud Contract|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents) You can summon up to three of your \"The PartnerBird Feaniel\" that are in Soul State/pre-advent condition, without paying the cost. Then, your counter +1.",
+   "During OC [LV1][LV2] (Your Turn) When your counter increases, during this turn, while your \"Golden Cloud\" family Spirit is attacking, the opponent can't end the Attack Step via effects."
+  ]
+ },
+ {
+  "id": "BS60-055",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 2
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 5000,
+      "zeroDestroy": true,
+      "againPer": {
+       "per": {
+        "type": "Counter"
+       },
+       "n": 3
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS60-056",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2][LV3] (Your Attack Step) (Once per Game: Same Name) When your “The HeavenlyKingBird Strelitzia” is reborn, you can put five cores from the Void to that reborn Spirit."
+  ]
+ },
+ {
+  "id": "BS60-057",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 7000,
+      "zeroBottom": true,
+      "againPer": {
+       "per": {
+        "type": "Counter"
+       },
+       "n": 3
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 7000,
+      "zeroBottom": true,
+      "againPer": {
+       "per": {
+        "type": "Counter"
+       },
+       "n": 3
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "oc": true,
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Golden Cloud"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "contractAdvent": {
+   "family": [
+    "Cloud Contract"
+   ],
+   "counterGe": 3,
+   "turn": "EITHER"
+  },
+  "overCount": {
+   "count": 6
+  }
+ },
+ {
+  "id": "BS60-058",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When this card is sent to the Trash by your Yellow Mirage effects, you can summon/set it without paying the cost.",
+   "{{Mirage|Cost 5 ()}} During Set (Your Attack Step) When your Cost 7 or more “Hunter Beast” family Spirit attacks, you can send a card from your decktop to the Trash. If that card's cost is equal or inferior to the attacking target's, send an opposing Life to the Trash."
+  ]
+ },
+ {
+  "id": "BS60-059",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When your \"Golden Cloud\" family Spirits have returned to the Hand/Deck due to effects, you can immediately activate this set card.",
+   "{{Burst|After your Spirit is destroyed by the opponent}} Summon this card without paying the cost. Then, you can summon two Cost 6 or less \"Golden Cloud\" family Spirit cards from your Hand, without paying the cost.",
+   "[LV2] (When Attacks/Blocks) By +1 opposing counter, set this Spirit as a Burst."
+  ]
+ },
+ {
+  "id": "BS60-060",
+  "mechanics": [
+   "Mirage"
+  ],
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyNexus"
+     }
+    ]
+   },
+   {
+    "trigger": "OWN_DISCARD",
+    "zone": "mirage",
+    "if": {
+     "discardedMatch": {
+      "family": [
+       "Azure Wave"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 1,
+      "spread": true,
+      "perCounter": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": true,
+  "mirage": {
+   "cost": 2
+  }
+ },
+ {
+  "id": "BS60-061",
+  "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "LOOT",
+      "draw": 2,
+      "discard": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS60-062",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "trash",
+      "match": {
+       "type": "Nexus"
+      },
+      "may": true,
+      "if": {
+       "counterGe": 5
+      }
+     },
+     {
+      "do": "RETURN_TRASH",
+      "anyType": true,
+      "match": {
+       "type": "Nexus"
+      },
+      "if": {
+       "prev": false
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS60-063",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 2 ()}} During Set When you draw via your \"Azure Wave\" family effect, the opponent can't activate \"when draw/when increase Hand\" effects.",
+   "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, draw two cards, then discard two cards from your Hand. If this effect discards any \"Azure Wave\" family cards, your counters +2."
+  ]
+ },
+ {
+  "id": "BS60-064",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyNexus",
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "onceKey": "soul",
+    "if": {
+     "underName": "The PartnerShark Shack",
+     "step": "MAIN",
+     "oppTurn": false
+    },
+    "optional": true,
+    "actions": [
+     {
+      "do": "SOUL_TRASH_TO",
+      "self": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyNexus",
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "onceKey": "soul",
+    "if": {
+     "underName": "The PartnerShark Shack",
+     "step": "MAIN",
+     "oppTurn": false
+    },
+    "optional": true,
+    "actions": [
+     {
+      "do": "SOUL_TRASH_TO",
+      "self": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "oc": true,
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ],
+  "contractAdvent": {
+   "family": [
+    "Azure Contract"
+   ],
+   "turn": "YOURS"
+  },
+  "overCount": {
+   "count": 4
+  }
+ },
+ {
+  "id": "BS60-065",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Azure Contract|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents) Draw two cards, then discard two cards from your Hand. Then, including being pre-advent, for each Blue Contract Spirit you control, destroy an opposing Grandwalker Nexus with two symbols originally.",
+   "During OC [LV1][LV2] (When Attacks) You can deploy an \"Azure Wave\" family Nexus card from your Trash, without paying the cost."
+  ]
+ },
+ {
+  "id": "BS60-066",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "MILL_OPP",
+      "n": 3,
+      "perCounterMax": 5
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "optional": true,
+    "if": {
+     "mirageSet": true
+    },
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS60-067",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 2,
+      "to": "anySpirit",
+      "match": {
+       "family": [
+        "Proximate"
+       ]
+      },
+      "if": {
+       "nexusGe": {
+        "n": 1,
+        "colors": [
+         "blue"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_MILL_OPP",
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS60-068",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 8,
+      "ignoreImmune": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 2,
+      "to": "anySpirit",
+      "match": {
+       "family": [
+        "Azure Wave"
+       ]
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 8,
+      "ignoreImmune": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 2,
+      "to": "anySpirit",
+      "match": {
+       "family": [
+        "Azure Wave"
+       ]
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "oc": true,
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "advented": true
+    },
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costRank": "highest"
+     }
+    ]
+   }
+  ],
+  "contractAdvent": {
+   "family": [
+    "Azure Contract"
+   ],
+   "counterGe": 3,
+   "turn": "EITHER"
+  },
+  "overCount": {
+   "count": 6
+  }
+ },
+ {
+  "id": "BS60-069",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 2,
+      "to": "anyCard",
+      "may": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "if": {
+       "prev": true
+      },
+      "timesPer": {
+       "per": {
+        "type": "NameAll",
+        "name": "The PartnerShark Shack",
+        "noSoul": true
+       },
+       "n": 1
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 5
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyCard",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS60-070",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 2 ()}} During Set (When Set) Destroy an opposing Cost 4 or less Spirit. During Set When you would return \"Chrownos\" family cards from your Trash to the deckbottom via your effect, by summoning this Mirage without paying the cost, and not returning one of the cards, treat as having returned up to three cards.",
+   "[LV2][LV3] (When Attacks) Discard three cards from your decktop."
+  ]
+ },
+ {
+  "id": "BS60-071",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "zone": "trash",
+    "noStack": true,
+    "match": {
+     "color": "blue",
+     "type": "Spirit"
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND",
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_OWN_NEXUS",
+      "noFx": true,
+      "may": true,
+      "if": {
+       "oppNexusGe": 1
+      }
+     },
+     {
+      "do": "DESTROY",
+      "nexus": true,
+      "noFx": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 8,
+      "n": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS60-072",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "While you control any Blue Contract Spirit, including in Soul State/pre-advent condition, this set card is unaffected by opposing effects.",
+   "{{Burst|After your Life is reduced}} Destroy three opposing Cost 6 or less Spirits, and for each Spirit destroyed, put a core from the Void to any of your Spirits/Nexuses. After this effect resolves, summon this card without paying the cost.",
+   "[LV2][LV3] (When Blocks) Once per turn, refresh a two-symbol Spirit you control."
+  ]
+ },
+ {
+  "id": "BS60-073",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "COUNTER_UP",
+    "zone": "mirage",
+    "match": {
+     "family": [
+      "Scarlet Flame"
+     ]
+    },
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CHARGE",
+    "to": "self",
+    "lv": [
+     1
+    ],
+    "kind": "bp",
+    "n": 5000,
+    "if": {
+     "attackStep": true,
+     "hasNameUnder": "The PartnerDragon Glow"
+    }
+   }
+  ],
+  "mirage": {
+   "cost": 3
+  }
+ },
+ {
+  "id": "BS60-074",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "oppCounterLe": 4
+    }
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 5000
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "DRAW_PLUS",
+    "to": "self",
+    "n": 1,
+    "lv": [
+     2
+    ],
+    "if": {
+     "step": "DRAW",
+     "oppTurn": false
+    },
+    "noStack": true
+   },
+   {
+    "trigger": "DRAW_STEP",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DISCARD_HAND",
+      "n": 1,
+      "if": {
+       "not": {
+        "counterGe": 5
+       }
+      }
+     }
+    ],
+    "noStack": true
+   }
+  ]
+ },
+ {
+  "id": "BS60-075",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "COUNTER_UP",
+    "zone": "mirage",
+    "match": {
+     "color": "purple"
+    },
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "if": {
+     "attackStep": true
+    },
+    "once": true,
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "coresLe": 1,
+      "if": {
+       "milledMatch": {
+        "color": "purple",
+        "mono": true
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "mirage": {
+   "cost": 2
+  }
+ },
+ {
+  "id": "BS60-076",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "oppCounterLe": 4
+    }
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 1,
+      "may": true
+     },
+     {
+      "do": "DRAW",
+      "n": 2,
+      "may": true,
+      "if": {
+       "milledFamily": "Blood Crystal"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_END_ATTACK",
+    "spiritFx": true,
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "if": {
+     "counterGe": 4,
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS60-077",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "oppCounterLe": 4
+    }
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1,
+      "if": {
+       "hasNameAny": "The PartnerWolf Lampo"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "OPP_HEAVY_LOCK",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "if": {
+     "counterGe": 6
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS60-078",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 3 ()}} During Set (Your Attack Step) While your \"Jade Thunder\" family Spirit is attacking, besides , cores on the opposing Reserve/Grandwalker Nexuses can't be moved.",
+   "[LV1] (Your Attack Step) (Can't Stack) When your \"Jade Thunder\" family Spirit attacks, either your counter +1, or put a core from the Void to any of your Spirits."
+  ]
+ },
+ {
+  "id": "BS60-079",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "oppCounterLe": 4
+    }
+   },
+   {
+    "trigger": "END_ATTACK",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "EXTRA_REFRESH_STEP",
+      "if": {
+       "counterGe": 1,
+       "counterGeOpp": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "OPP_START_ATTACK",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "CANT_ATTACK_PICK",
+      "may": true,
+      "match": {
+       "type": "Spirit",
+       "costLe": 6
+      },
+      "if": {
+       "hasNameAny": "The PartnerMachine Stark"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS60-080",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "END_STEP",
+    "zone": "mirage",
+    "optional": true,
+    "if": {
+     "handLeOpp": true,
+     "counterGe": 1,
+     "counterGeOpp": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "OPP_END_STEP",
+    "zone": "mirage",
+    "optional": true,
+    "if": {
+     "handLeOpp": true,
+     "counterGe": 1,
+     "counterGeOpp": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "OPP_START_ATTACK",
+    "lv": [
+     1
+    ],
+    "if": {
+     "counterGeOpp": true
+    },
+    "actions": [
+     {
+      "do": "LIFE_CAP_ALL"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS60-081",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "oppCounterLe": 4
+    }
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Golden Cloud"
+     ]
+    },
+    "once": true,
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "COUNTER",
+         "n": 1
+        }
+       ],
+       [
+        {
+         "do": "DRAW",
+         "n": 1
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_ATTACK",
+    "to": "opp",
+    "lv": [
+     2
+    ],
+    "match": {
+     "costIn": [
+      5,
+      7
+     ],
+     "noUlt": true
+    },
+    "if": {
+     "oppCounterLe": 4
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS60-082",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker"
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "perVoidSent": 2
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_LEAVES",
+    "lv": [
+     2
+    ],
+    "match": {
+     "color": "yellow",
+     "mono": true
+    },
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS60-084",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "oppCounterLe": 4
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "HAND_UNAFFECTED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "handLe": 5
+    }
+   },
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "handLe": 5
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "TREAT_HIGHEST",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Azure Wave"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS60-085",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "zone": "mirage",
+    "flag": "CHARGE",
+    "to": "self",
+    "kind": "bp",
+    "n": 1000,
+    "perCounter": true
+   }
+  ],
+  "mirage": {
+   "cost": 3
+  },
+  "magic": {
+   "timing": [
+    "MAIN"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DRAW",
+     "n": 2
+    },
+    {
+     "do": "DRAW",
+     "n": 1,
+     "timesPer": {
+      "per": {
+       "type": "Counter"
+      },
+      "n": 4
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS60-086",
+  "fxComplete": true,
+  "effects": [],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "OWN_LIFE_TO_VOID",
+     "n": 1,
+     "noBurst": true,
+     "may": true,
+     "if": {
+      "oppCtrlMatch": {
+       "symbolsGe": 2
+      }
+     }
+    },
+    {
+     "do": "DESTROY",
+     "match": {
+      "symbolsGe": 2
+     },
+     "if": {
+      "prev": true
+     }
+    },
+    {
+     "do": "DESTROY",
+     "match": {
+      "symbolsGe": 1,
+      "symbolsLe": 1
+     },
+     "if": {
+      "prev": false
+     }
+    }
+   ]
+  },
+  "handCost": {
+   "n": 2,
+   "if": {
+    "attackStep": true,
+    "lifeLe": 2
+   }
+  }
+ },
+ {
+  "id": "BS60-088",
+  "fxComplete": true,
+  "effects": [],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "SUMMON_HAND",
+     "from": "trash",
+     "match": {
+      "family": [
+       "Blood Crystal"
+      ],
+      "type": "Spirit"
+     },
+     "costLe": 3,
+     "costPerCounter": 3
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS60-089",
+  "fxComplete": true,
+  "effects": [],
+  "handCost": {
+   "n": 4,
+   "if": {
+    "counterGe": 5
+   }
+  },
+  "colorlessIf": {
+   "counterGe": 4
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "MILL",
+     "n": 4
+    },
+    {
+     "do": "OPP_CORES_TO_RESERVE",
+     "total": 1,
+     "timesPer": {
+      "per": {
+       "type": "Milled",
+       "family": "Blood Crystal"
+      },
+      "n": 1
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS60-090",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "zone": "mirage",
+    "flag": "OPP_HEAVY_LOCK",
+    "to": "self",
+    "if": {
+     "counterGe": 6
+    }
+   }
+  ],
+  "mirage": {
+   "cost": 2
+  },
+  "magic": {
+   "timing": [
+    "MAIN"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DISCARD_ALL_HAND"
+    },
+    {
+     "do": "DRAW",
+     "perOppHand": true,
+     "plusOppRemoved": true,
+     "oppNoNexus": true,
+     "if": {
+      "discardedMatch": {
+       "family": [
+        "Jade Thunder"
+       ]
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS60-091",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "END_STEP",
+    "zone": "trash",
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "DISCARD_HAND",
+      "n": 1,
+      "match": {
+       "family": [
+        "Jade Thunder"
+       ]
+      }
+     },
+     {
+      "do": "TRASH_SELF_TO_HAND",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "HEAVY_EXHAUST_OPP",
+     "n": 1
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "kind": "spirit",
+     "to": "deckBottom",
+     "exhaustedOnly": true,
+     "may": true,
+     "if": {
+      "counterGe": 6
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS60-092",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SET_UNAFFECTED",
+    "if": {
+     "hasNameAny": "The PartnerMachine Stark"
+    }
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "END_ATTACK_AFTER_BATTLE"
+    }
+   ]
+  },
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "COUNTER",
+     "n": 2,
+     "may": true
+    },
+    {
+     "do": "VOID_TO_LIFE",
+     "n": 1,
+     "may": true
+    }
+   ],
+   "thenFlash": true
+  }
+ },
+ {
+  "id": "BS60-093",
+  "mechanics": [
+   "Burst"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "to": "deckBottom",
+     "kind": "spirit"
+    }
+   ]
+  },
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After the opposing Hand increases via opposing effects}} If there are five or more cards in the opposing Hand, and it's the opposing turn, end this step, and including being in Soul State/pre-advent, if you control any “The PartnerMachine Stark”, you counter +2. Then, by paying the cost, activate this card's Flash effect."
+  ]
+ },
+ {
+  "id": "BS60-094",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": true,
+  "effects": [],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BP_MINUS",
+     "n": 7000
+    },
+    {
+     "do": "ADVENT_HAND",
+     "match": {
+      "family": [
+       "Golden Cloud"
+      ],
+      "type": "Spirit"
+     },
+     "may": true,
+     "if": {
+      "counterGe": 6
+     }
+    }
+   ]
+  },
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_HAND",
+     "from": "hand",
+     "match": {
+      "family": [
+       "Golden Cloud"
+      ],
+      "type": "Spirit"
+     },
+     "costLe": 8,
+     "may": true
+    },
+    {
+     "do": "VOID_TO_LIFE",
+     "n": 1,
+     "if": {
+      "prev": true
+     }
+    }
+   ],
+   "thenFlash": true
+  }
+ },
+ {
+  "id": "BS60-096",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "LOOT",
+       "draw": 3,
+       "discard": 2,
+       "famAny": "Azure Wave"
+      },
+      {
+       "do": "DESTROY",
+       "costLe": 3,
+       "costBoost": {
+        "counterGe": 5,
+        "n": 5
+       },
+       "if": {
+        "prev": true
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 3000
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS60-097",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "costLe": 6
+    },
+    {
+     "do": "LIFE_SYMBOL_SHIELD",
+     "printed": true,
+     "battle": true,
+     "if": {
+      "counterGe": 3
+     }
+    }
+   ]
+  },
+  "handCost": {
+   "n": 4,
+   "if": {
+    "lifeLe": 3
+   }
+  }
+ },
+ {
+  "id": "BS60-098",
+  "mechanics": [
+   "Mirage"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REFRESH_SPIRIT",
+     "match": {
+      "family": [
+       "Astroblazer"
+      ]
+     }
+    }
+   ]
+  },
+  "fxComplete": false,
+  "residual": [
+   "When this card is set by paying its original Mirage cost, you can put any number of cores from the Reserve onto your originally set \"World Mirage\" and flip it onto the Field.",
+   "{{mirage|Cost 5 ()}} During Set (When Set) During this turn, an \"Oracle\" Spirit you control is unaffected by opposing Ultimate/Magic effects."
+  ]
+ },
+ {
+  "id": "BS60-CP01",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DISCARD_ANY_CORES"
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS60-CP02",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REFRESH_SPIRIT",
+     "count": 3,
+     "sameFamily": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS60-CP03",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "LIFE_CAP_ALL"
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS60-CX03",
+  "fxComplete": true,
+  "contract": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_OPP_BURST",
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "mode": "attacking",
+    "match": {
+     "family": [
+      "Jade Thunder"
+     ]
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 2
+     },
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS60-CX04",
+  "fxComplete": true,
+  "contract": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "MAIN"
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "once": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "onceGame": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "HAND_TO_REMOVED",
+       "from": "handOrTrash",
+       "match": {
+        "family": [
+         "Silver Zero"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "ACTIVATE_SET_BURST",
+        "match": {
+         "family": [
+          "Silver Zero"
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS60-CX05",
+  "fxComplete": true,
+  "contract": true,
+  "effects": [
+   {
+    "trigger": "COUNTER_UP",
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "once": true,
+    "optional": true,
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "type": "Spirit",
+       "color": "yellow",
+       "mono": true
+      },
+      "costLe": 0,
+      "costPerCounter": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "MAIN"
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 1,
+      "match": {
+       "family": [
+        "Golden Cloud"
+       ]
+      },
+      "rest": "trash"
+     },
+     {
+      "do": "COUNTER",
+      "n": 2,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS60-CX06",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "DISCARD_RELIEF",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "if": {
+     "oppTurn": false
+    },
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Azure Wave"
+     ]
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "caSrc": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 2
+     },
+     {
+      "do": "DRAW",
+      "n": 2
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 2
+     },
+     {
+      "do": "NO_BURST_TYPE_BATTLE",
+      "type": "Spirit",
+      "if": {
+       "discardedMatch": {
+        "family": [
+         "Azure Wave"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "contract": true
+ },
+ {
+  "id": "BS60-X01",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Flame Contract & C6 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "During Advent [LV1][LV2] (When Attacks) Destroy an opposing 20000 BP or less Spirit/Ultimate. Then, by having your counters -3, this Spirit's Life reduction can't be prevented by opposing White effects.",
+   "During OC [LV1][LV2] (When Attacks) You can discard a pre-advent card under this Spirit. When you've done so, this Spirit refreshes, and send up to two opposing Lives to the Trash."
+  ]
+ },
+ {
+  "id": "BS60-X02",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blood Contract & C5 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "During Advent [LV1][LV2] (When Advents/Attacks) Once per turn, summon from your Trash any number of \"Blood Crystal\" family Spirit cards up to a total cost of your number of counters, without paying the cost. For each Spirit summoned by this effect, you can send a core from the opposing Field to the Reserve.",
+   "During OC [LV1][LV2] Flash - (When Attacks) Once per turn, send three cores from opposing Spirits/Reserve to the Trash."
+  ]
+ },
+ {
+  "id": "BS60-X03",
+  "mechanics": [
+   "Astromulet"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (Your Attack Step) When your \"Galaxian\" family Spirit attacks, the opponent can only block if they block with two Spirits, and you battle against only one of them. Also, the opponent can't activate Burst effects.",
+   "[LV2] {{Astmu|2}} (When Attacks) When this Spirit's attack reduces the opposing Life, you can put two cards from your decktop to the Removed Zone. For each \"Proximate\"/\"Astroblazer\" & “Galaxian” family card put to the Removed Zone by this effect, send an opposing Life to the Reserve."
+  ]
+ },
+ {
+  "id": "BS60-X04",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Thunder Contract & C7 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "During Advent [LV1][LV2] (When Attacks) Heavy exhaust two opposing Spirits/Nexuses. Then, you can return two opposing heavily exhausted Spirits/Nexuses to the deckbottom. For each Spirit returned by this effect, send an opposing Life to the Reserve.",
+   "During OC [LV1][LV2] Your \"Opposing Spirit/Nexus heavy-exhausting/deckbottom-returning\" effect can't be prevented by opposing effects."
+  ]
+ },
+ {
+  "id": "BS60-X05",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When this card is revealed from the deck by your \"Proximate\"/\"Astroblazer\" & \"Armed Machine\" family effect, you can immediately activate the following Burst.",
+   "{{Burst|After an opposing Spirit attacks}} Until your next Start Step, your \"Astroblazer\" & \"Armed Machine\"/\"Mounted Warrior\" family Spirits are unaffected by opposing effects. After this effect resolves, summon this card without paying the cost.",
+   "{{Unleash|2}} [LV2][LV3] (When Attacks) Return an opposing Spirit/Nexus to the deckbottom. Then, by sending two cores from any of your White-only Grandwalker Nexuses to this Spirit, this Spirit refreshes."
+  ]
+ },
+ {
+  "id": "BS60-X06",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "SYMBOL_PLUS_TURN",
+      "color": "white",
+      "all": true,
+      "match": {
+       "family": [
+        "Silver Zero"
+       ]
+      }
+     },
+     {
+      "do": "UNBLOCKABLE_PICK",
+      "all": true,
+      "match": {
+       "family": [
+        "Silver Zero"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "oc": true,
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "advented": true
+    },
+    "actions": [
+     {
+      "do": "OPP_HAND_DOWN_TO",
+      "n": 3,
+      "may": true
+     }
+    ]
+   }
+  ],
+  "contractAdvent": {
+   "family": [
+    "Silver Contract"
+   ],
+   "counterGe": 6,
+   "turn": "YOURS"
+  },
+  "overCount": {
+   "count": 8
+  }
+ },
+ {
+  "id": "BS60-X07",
+  "mechanics": [
+   "Unleash"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When this card is sent to the Trash by your Yellow Mirage effect, treat it as Cost 4, and you can add it to your Hand.",
+   "(Once per turn: same name) When your \"Astroblazer\" & \"Hunter Beast\" family Spirit attacks, or would leave the Field due to the opponent, you can summon this card from your Hand, without paying the cost.",
+   "{{Unleash|1~3}} [LV2][LV3] (When Attacks/Blocks) You can put 1~3 cores from any of your Purple/Yellow Grandwalker Nexuses to this Spirit. When you've done so, for each core put, send a core from the opposing Field to the Trash."
+  ]
+ },
+ {
+  "id": "BS60-X08",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 4
+     },
+     {
+      "do": "SUMMON_TRASH_TOTAL",
+      "from": "hand",
+      "totalLe": 99,
+      "match": {
+       "family": [
+        "Golden Cloud"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "oc": true,
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "USE_FLASH",
+      "pay": true,
+      "match": {
+       "type": "Magic",
+       "color": "yellow"
+      }
+     },
+     {
+      "do": "OPP_LIFE_TO_VOID",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ],
+  "contractAdvent": {
+   "family": [
+    "Cloud Contract"
+   ],
+   "counterGe": 6,
+   "turn": "YOURS"
+  },
+  "overCount": {
+   "count": 8
+  }
+ },
+ {
+  "id": "BS60-X09",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_TAX",
+    "lv": [
+     1,
+     2
+    ],
+    "perCounter": 2,
+    "match": {},
+    "if": {
+     "advented": true,
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "anyType": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "oc": true,
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_TOTAL",
+      "byCost": true,
+      "total": 15,
+      "ignoreImmune": true
+     }
+    ]
+   }
+  ],
+  "contractAdvent": {
+   "family": [
+    "Azure Contract"
+   ],
+   "counterGe": 7,
+   "turn": "YOURS"
+  },
+  "overCount": {
+   "count": 9
+  }
+ },
+ {
+  "id": "BS60-XX02",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 2}}",
+   "During Set",
+   "Your set Burst is unaffected by opposing effects.",
+   "Also, when your \"The Fool\" would leave the Field due to opposing effects, one of them can remain on the Field, exhausted.",
+   "Main",
+   "Put a core from the Void to your Reserve.",
+   "Then, if you have at least three more counters than the opponent, draw two cards."
+  ]
+ }
+]

@@ -1,0 +1,18 @@
+[
+ {
+  "id": "SD50-CP05",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "END_ATTACK_AFTER_BATTLE"
+    }
+   ]
+  }
+ }
+]

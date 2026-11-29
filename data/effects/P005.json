@@ -1,0 +1,28 @@
+[
+ {
+  "id": "P005",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 2000,
+      "if": {
+       "ctrl": {
+        "n": 1,
+        "type": "Spirit",
+        "family": "Song Bird"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

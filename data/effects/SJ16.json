@@ -1,0 +1,53 @@
+[
+ {
+  "id": "SJ16-03",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
+   "Right Brave Condition: Cost 4 or more",
+   "Left Brave Condition: Cost 4 or more",
+   "During Right Brave (When Attacks)",
+   "For each core on this Spirit, destroy an opposing 5000 BP or less Spirit.",
+   "During Left Brave (When Attacks)",
+   "Put one core from the Void to your Brave Spirit and exhaust an opposing Spirit."
+  ]
+ },
+ {
+  "id": "SJ16-11",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
+   "Right Brave Condition: Cost 3 or more",
+   "Left Brave Condition: Cost 3 or more",
+   "During Right Brave (When Attacks)",
+   "You can discard the top card of the opposing deck. When a Spirit card is discarded this way, this Spirit can't be blocked.",
+   "During Left Brave (When Attacks)",
+   "By returning an opposing 5000 BP or less Spirit to the decktop, draw a card from your deck."
+  ]
+ },
+ {
+  "id": "SJ16-12",
+  "brave": {
+   "bp": 4000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
+   "Right Brave Condition: Cost 5 or more",
+   "Left Brave Condition: Cost 5 or more",
+   "During Right Brave {{Assault|1}} (When Attacks)",
+   "This Spirit is refreshed up to once per turn by exhausting one of your Nexuses.",
+   "During Left Brave (When Attacks)",
+   "By putting one core from an opposing Spirit to the opposing Reserve, you can deploy one Nexus card from your Trash without paying the cost."
+  ]
+ }
+]

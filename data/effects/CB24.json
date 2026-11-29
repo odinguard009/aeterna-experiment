@@ -1,0 +1,116 @@
+[
+ {
+  "id": "CB24-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "ULTRA_CLASH"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CB24-003",
+  "fxComplete": false,
+  "residual": [
+   "When summoning this card, the symbols of every \"Build\"/\"Cross-Z\"/\"Grease\"/\"Rogue\" Spirit you control are also treated as Blue.",
+   "[LV1][LV2] (When Summoned)",
+   "Put a core from the Void each to this Spirit and a \"Cross-Z\"/\"Grease\"/\"Rogue\" Spirit you control."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "red",
+    "lv": [
+     2
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "CB24-066",
+  "brave": {
+   "bp": 6000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When your \"Kamen\" & \"Roaring Azure\" family Spirit is blocked, you can summon this card from the Hand without paying the cost to directly brave it to your Spirit.",
+   "During Brave",
+   "When replacing with your Change, treat this Brave as Cost 0.",
+   "During Brave (When Attacks)",
+   "Once per turn, at the end of battle, you can draw two cards."
+  ]
+ },
+ {
+  "id": "CB24-067",
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "(Once per Turn: Same Name) When your \"Kamen Rider Jeanne\"/\"Igarashi Sakura\" is summoned/deployed, you can return this card from the Trash to your Hand.",
+   "[LV1] (When Summoned)",
+   "Draw a card.",
+   "During Brave (When Attacks)",
+   "Send a core from any opposing Spirit to the Reserve. Also, while braved to an originally Cost 5 or more \"Kamen Rider Jeanne\", this Spirit gains an extra Purple symbol."
+  ]
+ },
+ {
+  "id": "CB24-068",
+  "brave": {
+   "bp": 5000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "When this card is revealed from deck by your \"Kamen\" & \"Ogre Wizard\" family, or \"Machine\" & \"Machine Beast\" family effect, you can add it to your Hand.",
+   "During Brave Flash - (When Attacks/Blocks)",
+   "Once per turn, you can use the Accel of a \"Machine\" & \"Machine Beast\" family card from your Hand, without paying the cost.",
+   "During Brave",
+   "While braved to \"Armed Hibiki\", this Spirit gains two Purple symbols."
+  ]
+ },
+ {
+  "id": "CB24-CP06",
+  "fxComplete": false,
+  "residual": [
+   "GPGWrule",
+   "{{tk|Core Charge:|(Kamen & Cost 4 or more, Kamen & Beast Head/War Princess)(\"Lovekov\" & Brave)}}",
+   "◆When you summon/advent a target Spirit/Brave, you can +1 core to this Nexus.",
+   "◆When this Nexus is deployed, if you don't control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus..",
+   "{{gp|4}} [LV1][LV2] (Start of Your Attack Step)",
+   "(Send four cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit that has \"(When Attacks) Look at the contents of an opposing Burst, and if it's a Spirit card, discard it.\" with [LV1][LV2] 1000 BP, and can only be destroyed by Grandwalker Nexuses."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "purple",
+    "lv": [
+     2
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ]
+ }
+]

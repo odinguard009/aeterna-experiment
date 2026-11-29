@@ -1,0 +1,4235 @@
+[
+ {
+  "id": "26RBS03-001",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_ATTACK",
+    "to": "self",
+    "lv": [
+     1
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 2000
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_BATTLE_END",
+    "self": true,
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 1,
+      "onlyCards": true,
+      "one": true,
+      "match": {
+       "family": [
+        "Red Cloud",
+        "Windflame",
+        "Dayspring"
+       ],
+       "type": "Spirit"
+      },
+      "if": {
+       "not": {
+        "selfBpGe": 10000
+       }
+      }
+     },
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 2,
+      "onlyCards": true,
+      "one": true,
+      "match": {
+       "family": [
+        "Red Cloud",
+        "Windflame",
+        "Dayspring"
+       ],
+       "type": "Spirit"
+      },
+      "if": {
+       "selfBpGe": 10000
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "per": {
+     "type": "Spirit",
+     "family": "Purgatory Wings"
+    },
+    "besides": true
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-004",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 4000,
+      "if": {
+       "soulPaid": true
+      }
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 3000,
+      "if": {
+       "prev": false
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-005",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 2000,
+      "to": "own",
+      "match": {
+       "family": [
+        "Red Cloud",
+        "Windflame",
+        "Dayspring"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_BATTLE_END",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "match": {
+     "bpGe": 10000
+    },
+    "actions": [
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 1,
+      "one": true,
+      "onlyCards": true,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Red Cloud",
+        "Windflame",
+        "Dayspring"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-006",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "MUST_BLOCK",
+    "to": "self",
+    "lv": [
+     2
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "TREAT_LV3",
+    "n": 2,
+    "to": "self",
+    "if": {
+     "selfAttacking": true,
+     "allHave": {
+      "familyAny": [
+       "Purgatory Wings",
+       "Bladessom"
+      ],
+      "spiritsOnly": true
+     }
+    },
+    "lv": [
+     1,
+     2
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-007",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 3000,
+      "to": "own",
+      "match": {
+       "family": [
+        "Red Cloud",
+        "Windflame",
+        "Dayspring"
+       ]
+      },
+      "if": {
+       "viaLegacy": true
+      }
+     },
+     {
+      "do": "BP_PLUS",
+      "n": 2000,
+      "to": "own",
+      "match": {
+       "family": [
+        "Red Cloud",
+        "Windflame",
+        "Dayspring"
+       ]
+      },
+      "if": {
+       "prev": false
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-008",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "other": true,
+    "match": {
+     "family": [
+      "Red Cloud",
+      "Windflame",
+      "Dayspring"
+     ]
+    },
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 5000,
+      "to": "self"
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_BATTLE_END",
+    "self": true,
+    "lv": [
+     2
+    ],
+    "match": {
+     "bpGe": 30000
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "PAY_COST",
+       "n": 2
+      },
+      "then": [
+       {
+        "do": "REFRESH"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-009",
+  "trueRelease": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 6,
+      "blockingSelf": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-010",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-011",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 2,
+      "keepOne": true,
+      "costLe": 5
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-012",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "untilOne": true,
+      "coresLe": 3
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-013",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "byOwnFx": {
+      "family": [
+       "Beastleptic",
+       "Phantasprite"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "SELF_TO_HAND"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-014",
+  "trueRelease": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "match": {
+     "family": [
+      "Dark Puce"
+     ],
+     "noUlt": true
+    },
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "keepOne": true,
+      "costLe": 6
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-015",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 4,
+      "match": {
+       "family": [
+        "Beastleptic",
+        "Phantasprite"
+       ]
+      },
+      "rest": "bottom",
+      "discard": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-016",
+  "trueRelease": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "exhaustedOnly": true,
+      "upgrade": {
+       "when": "oppReserveGe3",
+       "anyTarget": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "self",
+    "attackingOnly": true,
+    "lv": [
+     2
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-017",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "costLe": 3,
+      "if": {
+       "oppTurn": false
+      }
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 3,
+      "each": 1,
+      "costLe": 3,
+      "if": {
+       "oppTurn": true
+      }
+     }
+    ]
+   }
+  ],
+  "handCost": {
+   "n": 4,
+   "if": {
+    "oppCtrlMatch": {
+     "type": "Spirit",
+     "costLe": 3
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-018",
+  "mechanics": [
+   "Shamanism"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "FLASH"
+    ],
+    "when": "duringAttackBlock",
+    "once": true,
+    "lv": [
+     2
+    ],
+    "cost": {
+     "destroyOwn": {
+      "kind": "spirit",
+      "match": {
+       "family": [
+        "Beastleptic"
+       ]
+      }
+     }
+    },
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "costLe": 5
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DEPLOY_TRASH",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Beastleptic"
+       ],
+       "costLe": 4
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-019",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_DIED",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "family": [
+      "Dark Puce"
+     ]
+    },
+    "if": {
+     "step": "ATTACK"
+    },
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 2,
+      "each": 1,
+      "costLe": 4,
+      "drawPerDepleted": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-020",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "upgrade": {
+       "when": "oppReserveGe3",
+       "soul": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-022",
+  "fxComplete": true,
+  "reduceIf": {
+   "trashAllColor": "purple"
+  },
+  "reducePerOppReserve": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "oppReserveGe": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-023",
+  "trueRelease": true,
+  "effects": [
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     2
+    ],
+    "attackingOnly": true,
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 2
+     }
+    ]
+   }
+  ],
+  "fxComplete": true,
+  "costAlt": {
+   "cost": 6,
+   "if": {
+    "ownDestroyedTurn": true
+   },
+   "once": true
+  }
+ },
+ {
+  "id": "26RBS03-024",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "family": [
+        "Abyssen"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-026",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "own",
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "match": {
+     "name": [
+      "Swordish"
+     ]
+    },
+    "lv": [
+     1,
+     2
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-027",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     2
+    ],
+    "match": {
+     "family": [
+      "Primeval Floodragon"
+     ]
+    },
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "oppChooses": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-028",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "ctrl": {
+      "type": "Both",
+      "team": "Primeval Floodragon",
+      "costGe": 8
+     }
+    },
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "oppChooses": true,
+      "heavy": true
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "not": {
+      "ctrl": {
+       "type": "Both",
+       "team": "Primeval Floodragon",
+       "costGe": 8
+      }
+     }
+    },
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "oppChooses": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-029",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_BATTLE_END",
+    "self": true,
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "HAND_TO_BOTTOM",
+      "n": 1
+     },
+     {
+      "do": "SEND_TOKEN",
+      "token": "26RSD10-T001",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     2
+    ],
+    "if": {
+     "ctrl": {
+      "n": 1,
+      "type": "Spirit",
+      "name": "Swordish"
+     }
+    },
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-030",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "CORE_SAFE",
+    "mode": "floor",
+    "to": "self"
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "CORE_SAFE",
+    "mode": "floor",
+    "to": "own",
+    "match": {
+     "name": [
+      "Swordish"
+     ]
+    }
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "noStack": true,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    },
+    "match": {
+     "name": [
+      "Swordish"
+     ],
+     "noUlt": true
+    },
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "costLe": 4
+     }
+    ]
+   }
+  ],
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-031",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "if": {
+       "not": {
+        "ctrl": {
+         "n": 1,
+         "type": "Spirit",
+         "team": "Primeval Floodragon",
+         "costGe": 8
+        }
+       }
+      }
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 2,
+      "to": "self",
+      "if": {
+       "ctrl": {
+        "n": 1,
+        "type": "Spirit",
+        "team": "Primeval Floodragon",
+        "costGe": 8
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "when": "duringAttackBlock",
+    "once": false,
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-032",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "when": "yourAttack",
+    "once": true,
+    "lv": [
+     2
+    ],
+    "cost": {
+     "exhaustSelf": true
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "family": [
+        "Wollaguard"
+       ]
+      },
+      "noAttack": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-033",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "self": true
+     }
+    ]
+   },
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     2
+    ],
+    "blockingOnly": true,
+    "once": true,
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-034",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 1,
+      "if": {
+       "not": {
+        "ctrl": {
+         "n": 1,
+         "type": "Spirit",
+         "family": "Wollaguard",
+         "other": true,
+         "nexus": true
+        }
+       }
+      }
+     },
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1,
+      "if": {
+       "ctrl": {
+        "n": 1,
+        "type": "Spirit",
+        "family": "Wollaguard",
+        "other": true,
+        "nexus": true
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-035",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "bp": 2000,
+    "to": "self",
+    "targetRefreshed": true
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "optional": false,
+    "if": {
+     "attackerCostLe": 3
+    },
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-036",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "NO_BP_DESTROY"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-037",
+  "effects": [
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "bpLe": 3000
+     }
+    ]
+   }
+  ],
+  "fxComplete": true,
+  "costAlt": {
+   "cost": 4,
+   "if": {
+    "ctrl": {
+     "type": "Spirit",
+     "nLe": 0
+    }
+   }
+  }
+ },
+ {
+  "id": "26RBS03-038",
+  "effects": [
+   {
+    "trigger": "ALLY_BATTLE_END",
+    "lv": [
+     1,
+     2
+    ],
+    "self": true,
+    "optional": true,
+    "if": {
+     "selfExhausted": false,
+     "lifeLe": 2
+    },
+    "actions": [
+     {
+      "do": "RESERVE_TO_LIFE",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "LIFE_UP",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "noStack": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-039",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "REFRESHED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "costLe": 3,
+      "exhaustedOnly": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "self": true,
+      "noAttack": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-040",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "diffName": true,
+      "match": {
+       "family": [
+        "Wollaguard"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Nexus"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-041",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_BATTLE_END",
+    "lv": [
+     1,
+     2
+    ],
+    "self": true,
+    "once": true,
+    "optional": true,
+    "if": {
+     "selfExhausted": false
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "if": {
+     "ctrl": {
+      "type": "Both",
+      "family": "Wollaguard",
+      "nexus": true,
+      "n": 3
+     }
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "self": true,
+      "noAttack": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-042",
+  "effects": [
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-043",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CAMOU",
+    "n": 1,
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 4000,
+    "to": "self",
+    "blockingOnly": true,
+    "lv": [
+     2
+    ],
+    "if": {
+     "attackerRefreshed": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-044",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "GRANT_BLOCKS_AS_ATTACKS",
+      "match": {
+       "family": [
+        "Leucomyst"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2
+    ],
+    "if": {
+     "not": {
+      "blocksGe": 3
+     }
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "bpLe": 7000,
+      "kind": "spirit",
+      "to": "hand",
+      "notAttacking": true
+     }
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2
+    ],
+    "if": {
+     "blocksGe": 3
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "bpLe": 7000,
+      "kind": "spirit",
+      "to": "hand",
+      "notAttacking": true,
+      "n": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-045",
+  "trueRelease": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "costLe": 7,
+      "if": {
+       "onlySymbols": "white"
+      },
+      "duringLv": [
+       2
+      ]
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-046",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_ATTACK",
+    "to": "self",
+    "if": {
+     "ctrl": {
+      "type": "Spirit",
+      "family": "Wailwraith",
+      "nLe": 0
+     }
+    },
+    "lv": [
+     1,
+     2
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-047",
+  "trueRelease": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "self",
+    "attackingOnly": true,
+    "lv": [
+     2
+    ]
+   }
+  ],
+  "fxComplete": true,
+  "highSpeed": true,
+  "highSpeedIf": {
+   "lifeReduced": true,
+   "trashAllColor": "yellow"
+  }
+ },
+ {
+  "id": "26RBS03-048",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "attackingOnly": true,
+    "if": {
+     "not": {
+      "ctrl": {
+       "type": "Spirit",
+       "costIn": [
+        6,
+        8
+       ]
+      }
+     }
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 5000,
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "attackingOnly": true,
+    "if": {
+     "ctrl": {
+      "type": "Spirit",
+      "costIn": [
+       6,
+       8
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-049",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "allHave": {
+        "family": "Topaz",
+        "costIn": [
+         2,
+         4,
+         6,
+         8
+        ],
+        "spiritsOnly": true
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-050",
+  "trueRelease": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_ATTACK",
+    "to": "self",
+    "if": {
+     "ctrl": {
+      "type": "Spirit",
+      "colors": [
+       "yellow"
+      ],
+      "costGe": 8,
+      "costLe": 8,
+      "nLe": 0
+     }
+    },
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "self",
+    "if": {
+     "allHave": {
+      "family": "Topaz",
+      "costIn": [
+       2,
+       4,
+       6,
+       8
+      ],
+      "spiritsOnly": true
+     }
+    },
+    "lv": [
+     2
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-051",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_DESTROYED_FX",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "once": true,
+    "zeroBp": true,
+    "bySrc": {
+     "type": "Spirit",
+     "family": [
+      "Wailwraith",
+      "Hexcraft"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "costGe": 4
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-053",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "family": [
+        "Topaz"
+       ],
+       "costIn": [
+        6,
+        8
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-054",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "UNBLOCKABLE_PICK",
+      "other": true,
+      "bpLe": 8000
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "self": true,
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 2000,
+      "zeroDestroy": true,
+      "blockerOnly": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-055",
+  "trueRelease": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "self",
+    "if": {
+     "allHave": {
+      "family": "Topaz",
+      "costIn": [
+       2,
+       4,
+       6,
+       8
+      ],
+      "spiritsOnly": true
+     }
+    },
+    "lv": [
+     2
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-056",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 1,
+      "match": {
+       "costGe": 0
+      },
+      "rest": "bottom",
+      "peek": true
+     },
+     {
+      "do": "DESTROY_SELF",
+      "if": {
+       "pickedCostIn": [
+        1,
+        3,
+        5,
+        7
+       ]
+      }
+     },
+     {
+      "do": "BP_MINUS",
+      "n": 2000,
+      "zeroDestroy": true,
+      "if": {
+       "pickedCostIn": [
+        2,
+        4,
+        6,
+        8
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-057",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 2000,
+      "zeroDestroy": true
+     }
+    ]
+   },
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "if": {
+       "ctrl": {
+        "n": 3,
+        "type": "Spirit",
+        "family": [
+         "Wailwraith",
+         "Hexcraft"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-058",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_START_ATTACK",
+    "lv": [
+     1,
+     2
+    ],
+    "noStack": true,
+    "if": {
+     "allHave": {
+      "family": "Topaz",
+      "costIn": [
+       2,
+       4,
+       6,
+       8
+      ],
+      "spiritsOnly": true
+     }
+    },
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 3000,
+      "zeroDestroy": true
+     }
+    ]
+   },
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     2
+    ],
+    "noStack": true,
+    "if": {
+     "handLe": 4,
+     "allHave": {
+      "family": "Topaz",
+      "costIn": [
+       2,
+       4,
+       6,
+       8
+      ],
+      "spiritsOnly": true
+     }
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-059",
+  "effects": [
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     1,
+     2
+    ],
+    "self": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 3000,
+      "zeroDestroy": true
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_DIED",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "noStack": true,
+    "other": true,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    },
+    "match": {
+     "family": [
+      "Topaz"
+     ],
+     "costIn": [
+      6,
+      8
+     ],
+     "noUlt": true
+    },
+    "actions": [
+     {
+      "do": "RETURN_SUBJECT"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-060",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "if": {
+     "allHave": {
+      "family": "Topaz",
+      "costIn": [
+       2,
+       4,
+       6,
+       8
+      ],
+      "spiritsOnly": true
+     }
+    },
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 5000,
+      "zeroDestroy": true
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "UNBLOCKABLE_LOW",
+    "to": "own",
+    "bpLe": 3000,
+    "if": {
+     "allHave": {
+      "family": "Topaz",
+      "costIn": [
+       2,
+       4,
+       6,
+       8
+      ],
+      "spiritsOnly": true
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-062",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "Ambulantree"
+       ],
+       "type": "Nexus",
+       "color": "blue"
+      },
+      "rest": "bottom"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "self",
+    "if": {
+     "ctrl": {
+      "n": 1,
+      "type": "Spirit",
+      "noText": true,
+      "colors": [
+       "blue"
+      ]
+     }
+    },
+    "fightingOnly": true,
+    "lv": [
+     2
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-063",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "Venabeast",
+        "Sylvareign"
+       ],
+       "type": "Spirit"
+      },
+      "rest": "bottom",
+      "diffName": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-064",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 3,
+      "if": {
+       "not": {
+        "ctrl": {
+         "n": 1,
+         "type": "Spirit",
+         "noText": true,
+         "colors": [
+          "blue"
+         ]
+        }
+       }
+      }
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 5,
+      "if": {
+       "ctrl": {
+        "n": 1,
+        "type": "Spirit",
+        "noText": true,
+        "colors": [
+         "blue"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-067",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "match": {
+     "family": [
+      "Cyantree"
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false,
+     "allHave": {
+      "family": "Cyantree",
+      "nexusOnly": true
+     }
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "DESTROY_OWN_NEXUS"
+      },
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 2
+       },
+       {
+        "do": "HAND_TO_BOTTOM",
+        "n": 1,
+        "forced": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_NEXUS_DESTROYED",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "if": {
+     "byBattle": true
+    },
+    "actions": [
+     {
+      "do": "RETURN_SUBJECT"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-069",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "nexusGe": {
+      "family": "Cyantree"
+     }
+    },
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "when": "duringAttackBlock",
+    "once": true,
+    "lv": [
+     2
+    ],
+    "cost": {
+     "destroyOwn": {
+      "kind": "nexus",
+      "match": {
+       "family": [
+        "Cyantree"
+       ]
+      }
+     }
+    },
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 4000,
+      "to": "self",
+      "battle": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-070",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "type": "Spirit",
+       "color": "blue",
+       "noText": true
+      },
+      "rest": "bottom"
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "match": {
+     "noUlt": true,
+     "noText": true,
+     "color": "blue",
+     "costGe": 6
+    },
+    "once": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 5
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-073",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 4,
+      "costPerOwn": {
+       "color": "blue",
+       "noText": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "color": "blue",
+       "costGe": 6,
+       "noText": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-075",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "ctrl": {
+      "type": "Spirit",
+      "family": "Purgatory Wings",
+      "costGe": 4
+     }
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 4000
+     }
+    ]
+   },
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SOUL_TRASH_TO",
+      "match": {
+       "family": [
+        "Purgatory Wings"
+       ],
+       "costGe": 4,
+       "type": "Spirit"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-076",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "FLASH"
+    ],
+    "when": "oppAttack",
+    "lv": [
+     1,
+     2
+    ],
+    "cost": {
+     "destroySelf": true
+    },
+    "actions": [
+     {
+      "do": "LIFE_CORE_SHIELD",
+      "cores": 1,
+      "battle": true
+     }
+    ]
+   },
+   {
+    "trigger": "OWN_LIFE_HIT",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "EXHAUST_SELF"
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "untilOne": true,
+      "costLe": 6,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-077",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "color": "purple"
+    },
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "keepOne": true
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     2
+    ],
+    "noStack": true,
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "costLe": 6
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-078",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "costLe": 4
+     }
+    ]
+   },
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     2
+    ],
+    "if": {
+     "lifeLe": 2
+    },
+    "actions": [
+     {
+      "do": "HAND_TO_BOTTOM",
+      "n": 1
+     },
+     {
+      "do": "SEND_TOKEN",
+      "token": "26RSD10-T001",
+      "n": 2,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     2
+    ],
+    "if": {
+     "lifeGe": 3
+    },
+    "actions": [
+     {
+      "do": "HAND_TO_BOTTOM",
+      "n": 1
+     },
+     {
+      "do": "SEND_TOKEN",
+      "token": "26RSD10-T001",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-079",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "from": {
+     "types": [
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "FLASH"
+    ],
+    "when": "oppAttack",
+    "lv": [
+     2
+    ],
+    "cost": {
+     "exhaustSelf": true
+    },
+    "if": {
+     "allHave": {
+      "family": "Wollaguard"
+     }
+    },
+    "actions": [
+     {
+      "do": "LIFE_CAP_ONE",
+      "match": {
+       "costLe": 7
+      },
+      "symbols": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-080",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "to": "own",
+    "targetRefreshed": true,
+    "match": {
+     "family": [
+      "Wollaguard"
+     ]
+    },
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "when": "eitherAttack",
+    "lv": [
+     2
+    ],
+    "cost": {
+     "exhaustSelf": true
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "family": [
+        "Wollaguard"
+       ]
+      },
+      "noAttack": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-081",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_DIED",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "family": [
+      "Topaz"
+     ]
+    },
+    "if": {
+     "oppTurn": true,
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "REVEAL_BRANCH",
+      "add": {
+       "type": "Spirit",
+       "color": "yellow",
+       "costIn": [
+        2,
+        4,
+        6,
+        8
+       ]
+      },
+      "destroySelfIfCostIn": [
+       1,
+       3,
+       5,
+       7
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "OWN_LIFE_HIT",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "costIn": [
+        2,
+        4,
+        6,
+        8
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-082",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Topaz"
+     ],
+     "costIn": [
+      2,
+      4,
+      6,
+      8
+     ]
+    },
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_SYMBOL",
+    "to": "own",
+    "color": "yellow",
+    "perSpirit": {
+     "costIn": [
+      2
+     ]
+    },
+    "match": {
+     "family": [
+      "Topaz"
+     ],
+     "costIn": [
+      6,
+      8
+     ]
+    },
+    "lv": [
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-083",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_SYMBOL",
+    "to": "own",
+    "color": "blue",
+    "match": {
+     "type": "Spirit",
+     "color": "blue",
+     "costGe": 6,
+     "noText": true
+    },
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "FLASH"
+    ],
+    "when": "oppAttack",
+    "lv": [
+     2
+    ],
+    "cost": {
+     "exhaustSelf": true
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "color": "blue",
+       "noText": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-084",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "FLASH"
+    ],
+    "when": "oppAttack",
+    "once": false,
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "lifeReduced": true
+    },
+    "cost": {
+     "exhaustOwn": {
+      "kind": "nexus",
+      "match": {
+       "family": [
+        "Cyantree"
+       ]
+      },
+      "n": 2
+     }
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costIs": 2
+     },
+     {
+      "do": "DESTROY",
+      "costIs": 3
+     }
+    ]
+   },
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "family": [
+        "Venabeast",
+        "Sylvareign"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-085",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "to": "own",
+    "noStack": true,
+    "match": {
+     "color": "blue",
+     "noText": true
+    },
+    "if": {
+     "attackStep": true
+    },
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "match": {
+     "color": "blue",
+     "noText": true
+    },
+    "if": {
+     "handLe": 4
+    },
+    "actions": [
+     {
+      "do": "LOOT",
+      "draw": 2,
+      "discard": 1,
+      "to": "deckBottom"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-086",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "DRAW",
+       "n": 1
+      },
+      {
+       "do": "DESTROY",
+       "bpLe": 3000,
+       "if": {
+        "ctrl": {
+         "n": 1,
+         "type": "Spirit",
+         "family": "Purgatory Wings"
+        }
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "BP_TARGET",
+       "n": 3000,
+       "to": "pick",
+       "match": {
+        "family": [
+         "Purgatory Wings"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-087",
+  "soulMagic": "red",
+  "mechanics": [
+   "Soul Magic"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY_TOTAL",
+     "total": 7000,
+     "max": 3,
+     "if": {
+      "lifeReduced": false
+     }
+    },
+    {
+     "do": "DESTROY_TOTAL",
+     "total": 10000,
+     "max": 3,
+     "if": {
+      "lifeReduced": true
+     }
+    }
+   ]
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-088",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "SOUL_HOLDER_CORE"
+    }
+   ]
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-089",
+  "soulMagic": "purple",
+  "mechanics": [
+   "Soul Magic"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "coresLe": 1
+    },
+    {
+     "do": "DESTROY",
+     "coresLe": 1,
+     "if": {
+      "lifeReduced": true
+     }
+    }
+   ]
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-090",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "EXHAUST_OPP",
+     "n": 1,
+     "coresLe": 1
+    }
+   ]
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-091",
+  "soulMagic": "green",
+  "mechanics": [
+   "Soul Magic"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "EXHAUST_OPP",
+     "n": 1
+    },
+    {
+     "do": "EXHAUST_OPP",
+     "n": 1,
+     "costLe": 3,
+     "if": {
+      "oppTurn": true,
+      "attackStep": true
+     }
+    }
+   ]
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-092",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "kind": "spirit",
+     "to": "hand",
+     "bpLe": 5000,
+     "if": {
+      "lifeReduced": false
+     }
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "kind": "spirit",
+     "to": "hand",
+     "bpLe": 12000,
+     "if": {
+      "lifeReduced": true
+     }
+    }
+   ]
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-093",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "VOID_TO_LIFE",
+       "n": 1,
+       "if": {
+        "not": {
+         "magicUsed": {
+          "name": [
+           "Luminous Recovery"
+          ]
+         }
+        }
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "BP_TARGET",
+       "n": 3000,
+       "to": "pick"
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-094",
+  "mechanics": [
+   "Soul Magic"
+  ],
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "BOUNCE_OPP",
+       "kind": "nexus",
+       "to": "hand",
+       "costLe": 3,
+       "n": 3,
+       "upTo": true
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "BP_TARGET",
+       "n": 3000,
+       "to": "pick"
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-095",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "SYMBOL_LOSE_OPP",
+     "if": {
+      "allHave": {
+       "family": "Topaz",
+       "costIn": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "spiritsOnly": true
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "26RBS03-096",
+  "soulMagic": "yellow",
+  "mechanics": [
+   "Soul Magic"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REFRESH_SPIRIT",
+     "match": {
+      "costGe": 6
+     },
+     "if": {
+      "allHave": {
+       "family": "Topaz",
+       "costIn": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "spiritsOnly": true
+      }
+     }
+    }
+   ]
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-097",
+  "soulMagic": "blue",
+  "mechanics": [
+   "Soul Magic"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "costLe": 4,
+     "if": {
+      "lifeReduced": false
+     }
+    },
+    {
+     "do": "DESTROY",
+     "costLe": 7,
+     "if": {
+      "lifeReduced": true
+     }
+    }
+   ]
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-098",
+  "legacy": true,
+  "mechanics": [
+   "Legacy"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BP_PLUS",
+     "to": "own",
+     "n": 2000,
+     "match": {
+      "color": "blue",
+      "noText": true
+     }
+    },
+    {
+     "do": "SYMBOLS_SET",
+     "n": 2,
+     "match": {
+      "color": "blue",
+      "costGe": 6,
+      "noText": true,
+      "type": "Spirit"
+     }
+    }
+   ]
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-X01",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 4000,
+      "bpPerLegacy": {
+       "n": 2000,
+       "family": [
+        "Red Cloud",
+        "Purgatory Wings"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 1,
+      "toSelf": true
+     }
+    ]
+   }
+  ],
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-X02",
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "FLASH"
+    ],
+    "when": "eitherAttack",
+    "once": true,
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "CORE_ANY_FROM_ALLY"
+     },
+     {
+      "do": "BP_PLUS",
+      "n": 1000,
+      "to": "own",
+      "match": {
+       "family": [
+        "Red Cloud"
+       ]
+      },
+      "if": {
+       "prev": true,
+       "step": "ATTACK",
+       "oppTurn": false
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1,
+      "lifeLe": 3
+     }
+    ]
+   }
+  ],
+  "mechanics": [
+   "Re Awaken"
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-X03",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "once": true,
+    "actions": [
+     {
+      "do": "SOUL_AWAKEN"
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_BATTLE_END",
+    "lv": [
+     2
+    ],
+    "self": true,
+    "once": true,
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-X04",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "type": "Spirit"
+      },
+      "discard": true,
+      "rest": "bottom"
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "if": {
+       "pickedFamily": "Dark Puce"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN"
+    ],
+    "once": true,
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "EX_SYMBOL_TRASH",
+      "match": {
+       "type": "Spirit",
+       "color": "purple"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-X05",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "trash",
+      "match": {
+       "family": [
+        "Dark Puce"
+       ],
+       "type": "Spirit"
+      },
+      "costLe": 3
+     }
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "fighting": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-X06",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "CORES_ANY_TO_RESERVE",
+      "total": 3,
+      "excludeSelf": true,
+      "thenVoidCore": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "untilOne": true,
+      "costLe": 5
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-X07",
+  "mechanics": [
+   "Fish Troop"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "SEND_TOKEN",
+      "token": "26RSD10-T001",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "FLASH"
+    ],
+    "when": "yourAttack",
+    "lv": [
+     2
+    ],
+    "cost": {
+     "exhaustOwn": {
+      "kind": "spirit",
+      "match": {
+       "name": [
+        "Swordish"
+       ]
+      }
+     }
+    },
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-X08",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "SYMBOL_PLUS_TURN",
+      "color": "green",
+      "match": {
+       "family": [
+        "Primeval Floodragon"
+       ],
+       "costGe": 8
+      }
+     },
+     {
+      "do": "SYMBOL_PLUS_TURN",
+      "color": "green",
+      "match": {
+       "family": [
+        "Primeval Floodragon"
+       ],
+       "costGe": 8
+      },
+      "if": {
+       "legacyGe": 2
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "self": true,
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "EXHAUST_EITHER"
+     }
+    ],
+    "match": {
+     "type": "Spirit"
+    }
+   }
+  ],
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-X09",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "n": 2,
+      "upTo": true,
+      "costTotalLe": 3
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CAMOU",
+    "n": 1,
+    "to": "own",
+    "match": {
+     "color": "white",
+     "type": "Spirit"
+    },
+    "lv": [
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-X10",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "color": "white",
+       "costLe": 6,
+       "type": "Spirit"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "SHOW_RETURN",
+      "max": 1,
+      "match": {
+       "family": [
+        "Leucomyst",
+        "Wollaguard"
+       ]
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "dbl": 2,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "SHOW_RETURN",
+      "max": 1,
+      "match": {
+       "family": [
+        "Leucomyst",
+        "Wollaguard"
+       ]
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "dbl": 2,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-X11",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_BATTLE_END",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "color": "white"
+    },
+    "if": {
+     "attackerRefreshed": true
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "costLe": 4
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "if": {
+     "ctrl": {
+      "type": "Both",
+      "family": "Wollaguard",
+      "nexus": true,
+      "n": 3
+     }
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "self": true,
+      "noAttack": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-X12",
+  "effects": [
+   {
+    "trigger": "OPP_DIED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    },
+    "match": {
+     "bpLe": 2000,
+     "noUlt": true
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "self": true
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "match": {
+     "family": [
+      "Wailwraith",
+      "Hexcraft"
+     ],
+     "noUlt": true
+    },
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 4000,
+      "zeroDestroy": true,
+      "blockerOnly": true
+     }
+    ]
+   }
+  ],
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-X13",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 1,
+      "match": {
+       "costGe": 0
+      },
+      "rest": "bottom",
+      "peek": true
+     },
+     {
+      "do": "BP_MINUS",
+      "n": 2000,
+      "zeroDestroy": true,
+      "if": {
+       "pickedCostIn": [
+        2,
+        4,
+        6,
+        8
+       ]
+      }
+     },
+     {
+      "do": "REVEAL_PICK",
+      "n": 1,
+      "match": {
+       "costGe": 0
+      },
+      "rest": "bottom",
+      "peek": true
+     },
+     {
+      "do": "BP_MINUS",
+      "n": 2000,
+      "zeroDestroy": true,
+      "if": {
+       "pickedCostIn": [
+        2,
+        4,
+        6,
+        8
+       ]
+      }
+     },
+     {
+      "do": "REVEAL_PICK",
+      "n": 1,
+      "match": {
+       "costGe": 0
+      },
+      "rest": "bottom",
+      "peek": true
+     },
+     {
+      "do": "BP_MINUS",
+      "n": 2000,
+      "zeroDestroy": true,
+      "if": {
+       "pickedCostIn": [
+        2,
+        4,
+        6,
+        8
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "costIn": [
+        2,
+        4
+       ],
+       "color": "yellow",
+       "type": "Spirit"
+      },
+      "pay": true,
+      "if": {
+       "lifeGe": 4
+      }
+     },
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "costIn": [
+        2,
+        4
+       ],
+       "color": "yellow",
+       "type": "Spirit"
+      },
+      "if": {
+       "lifeLe": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RBS03-X14",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   },
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "TREAT_LV2",
+      "match": {
+       "family": [
+        "Cyantree"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RBS03-X15",
+  "effects": [
+   {
+    "trigger": "ALLY_NEXUS_DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "self": true
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "when": "eitherAttack",
+    "once": true,
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "NEXUS_AS_SPIRIT",
+      "match": {
+       "family": [
+        "Cyantree"
+       ],
+       "coresGe": 1
+      }
+     }
+    ]
+   }
+  ],
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "fxComplete": true
+ }
+]

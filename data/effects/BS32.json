@@ -1,0 +1,1046 @@
+[
+ {
+  "id": "BS32-003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 3000,
+      "thenDraw": 1
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 4000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Emperor Beast"
+     ]
+    },
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "srcSoul": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS32-004",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2][LV3] Catalyze: Red (When Attacks) By sending (Soul Core) from this Spirit to the Trash, immediately activate your set Red Soul Burst."
+  ]
+ },
+ {
+  "id": "BS32-005",
+  "mechanics": [
+   "Catalyze"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{Catl|All Color}} (When Attacks) By sending (Soul Core) from this Spirit to your Trash, immediately activate one of your Soul Bursts. After the Burst activates, you can set a card with Burst effect from your Hand.",
+   "[LV2][LV3] (When Attacks) You can target and attack an opposing Spirit."
+  ]
+ },
+ {
+  "id": "BS32-006",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 5000
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 5000,
+      "if": {
+       "soulPaid": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS32-007",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Spirit is Destroyed by the Opponent}} Destroy an opposing 5000 BP or less Spirit. After this effect resolves, summon this Spirit card without paying the cost.",
+   "[LV2][LV3] While (Soul Core) is on this Spirit, increase the limit of your Spirit's \"BP Destruction effects\" by +5000."
+  ]
+ },
+ {
+  "id": "BS32-008",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 10000
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] Catalyze: All Color (When Attacks) By sending (Soul Core) from this Spirit to your trash, immediately activate your set Soul Burst."
+  ]
+ },
+ {
+  "id": "BS32-009",
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "cpuSkip": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "AWAKEN"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Attacks) Destroy any number of opposing Spirits up to a total of 5000 BP.",
+   "[LV2][LV3] While there is (Soul Core) on this Spirit, increase the limit of your Spirit/Brave/Magic's \"BP destruction effects\" by +10000 BP."
+  ]
+ },
+ {
+  "id": "BS32-010",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "selfSoul": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS32-012",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DISCARD_HAND",
+      "n": 1,
+      "match": {
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS32-014",
+  "mechanics": [
+   "Catalyze"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 2
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] {{catl|All Color}} (When Attacks) By sending (Soul Core) from this Spirit to your trash, immediately activate one of your Soul Bursts."
+  ]
+ },
+ {
+  "id": "BS32-019",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1,
+      "if": {
+       "not": {
+        "selfSoul": true
+       }
+      }
+     },
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 2,
+      "if": {
+       "selfSoul": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS32-020",
+  "highSpeed": true,
+  "fxComplete": false,
+  "residual": [
+   "[LV1]{LV2] (When Summoned) You can move the (Soul Core) from a Spirit you control to another Spirit you control."
+  ]
+ },
+ {
+  "id": "BS32-021",
+  "mechanics": [
+   "High Speed"
+  ],
+  "highSpeed": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 3000
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS32-023",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After the opposing Hand increases via an opposing effect}} If the opposing Hand is five or more, the opponent discards two cards from their Hand. After this effect resolves, summon this Spirit card without paying the cost."
+  ]
+ },
+ {
+  "id": "BS32-024",
+  "mechanics": [
+   "Catalyze"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2][LV3] {{Catl|All Color}} (When Attacks) By sending (Soul Core) from this Spirit to your Trash, immediately activate one of your Soul Bursts."
+  ]
+ },
+ {
+  "id": "BS32-026",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After After an opposing Spirit's/Brave's (When Summoned) effect resolves}} Exhaust an opposing Spirit. If there are two or more colors of Spirits/Ultimates/Nexuses on the opposing Field, instead, exhaust every opposing Spirit/Ultimate. After this effect resolves, summon this Spirit card without paying the cost.",
+   "[LV2][LV3] Your Spirit with Soul Core on it gains +10000 BP."
+  ]
+ },
+ {
+  "id": "BS32-027",
+  "mechanics": [
+   "Catalyze"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{Catl|All Color}} (When Attacks) By sending (Soul Core) from this Spirit to your Trash, immediately activate one of your Soul Bursts. After that Burst activates, your can set one of your Spirits with Burst effects as a Burst.",
+   "[LV2][LV3] Flash - (Either Attack Step) By returning this Spirit to the Hand, refresh a Spirit you control."
+  ]
+ },
+ {
+  "id": "BS32-028",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DECK_DISCARD",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "if": {
+     "selfSoul": true
+    },
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS32-029",
+  "mechanics": [
+   "Ultra Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "purple",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] When any player draws two or more cards at once due to an effect, return all Spirits/Ultimates/Nexuses/Hand of the player that activated the effect to the deckbottom."
+  ]
+ },
+ {
+  "id": "BS32-031",
+  "mechanics": [
+   "Kagemusha"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Kagemusha When your Spirit with Soul Core on it becomes the target of an opposing effect, you can summon this Spirit card from your Hand. Then, change the target of that effect to this Spirit only."
+  ]
+ },
+ {
+  "id": "BS32-032",
+  "mechanics": [
+   "Kagemusha"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Kagemusha When your Spirit with Soul Core on it becomes the target of an opposing effect, you can summon this Spirit card from your hand. Then, change the target of that effect to this Spirit only.",
+   "[LV2] When your \"Genji\"-named Spirits are destroyed, return an opposing Spirit to the Hand."
+  ]
+ },
+ {
+  "id": "BS32-033",
+  "mechanics": [
+   "Kagemusha"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "types": [
+      "Spirit",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "bpLe": 15000
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Kagemusha When your Spirit with Soul Core on it becomes the target of an opposing effect, you can summon this Spirit card from your Hand. Then, change the target of that effect to this Spirit only."
+  ]
+ },
+ {
+  "id": "BS32-034",
+  "mechanics": [
+   "Ultra Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "green",
+      "white",
+      "yellow"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2][LV3] When the opponent would summon any originally Cost 3 or less Spirit card, they can't reduce the cost using reduction symbols."
+  ]
+ },
+ {
+  "id": "BS32-035",
+  "mechanics": [
+   "Catalyze"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{Catl|All Color}} (When Attacks) By sending (Soul Core) from this Spirit to your Trash, immediately activate one of your Soul Bursts. After that Burst activates, during this battle, this Spirit is unaffected by opposing Magic effects.",
+   "[LV2][LV3] (Your Attack Step) When your \"Genji\"-named Spirit attacks, return an opposing Spirit with a BP equal or inferior to that Spirit's to the Hand."
+  ]
+ },
+ {
+  "id": "BS32-036",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Spirit is destroyed by the Oopponent}} Summon this Spirit card without paying the cost.",
+   "[LV1] This Spirit can't attack.",
+   "[LV2] (Your Attack Step) When your \"Lord\"/\"Vassal\" family Spirit attacks, it can't be blocked by opposing Spirits with a BP equal or inferior to it."
+  ]
+ },
+ {
+  "id": "BS32-041",
+  "mechanics": [
+   "Holy Life"
+  ],
+  "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2][LV3] (Your Attack Step) All your Spirits with Holy Life can't be blocked by opposing Ultimates."
+  ]
+ },
+ {
+  "id": "BS32-042",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "alsoMagic": true,
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BP_MINUS",
+     "n": 4000,
+     "zeroDestroy": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS32-043",
+  "mechanics": [
+   "Catalyze"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{catl|All Color}} (When Attacks) By sending (Soul Core) from this Spirit to your trash, immediately activate one of your Soul Bursts.",
+   "[LV2][LV3] (When Attacks) You can set a card with Burst effects from your Removed Zone."
+  ]
+ },
+ {
+  "id": "BS32-045",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After an opposing Spirit/Ultimate attacks}} Put a core from the Void to your Life. Also, if this Burst was activated via Catalyze, return all Magic cards of a single color from your Trash to the Hand. After this effect resolves, summon this Spirit card without paying the cost.",
+   "[LV2][LV3] (Either Attack Step) When you use a Magic card, during this turn, give an opposing Spirit -10000 BP."
+  ]
+ },
+ {
+  "id": "BS32-049",
+  "mechanics": [
+   "Catalyze"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 2,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2][LV3] {{Catl|Blue}} (When Attacks) By sending (Soul Core) from this Spirit to your Trash, immediately activate one of your Blue Soul Bursts."
+  ]
+ },
+ {
+  "id": "BS32-051",
+  "mechanics": [
+   "Assault"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{Assault|2}} (When Attacks) This Spirit can, up to twice per turn, be refreshed by exhausting a Nexus you control.",
+   "[LV2][LV3] (Your Attack Step) When your Spirit activates Assault, by returning a Nexus card from your Trash to the Hand, treat as a Nexus you control having been exhausted."
+  ]
+ },
+ {
+  "id": "BS32-052",
+  "mechanics": [
+   "Catalyze"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{Catl|All Color}} (When Attacks) By sending (Soul Core) from this Spirit to your Trash, immediately activate one of your Soul Bursts.",
+   "[LV2][LV3] (Your Attack Step) The opponent can't activate Bursts with the same cost as your Nexuses, and can't use Magic cards with the same cost as your Nexuses."
+  ]
+ },
+ {
+  "id": "BS32-054",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Life is reduced}} You can deploy up to three Nexus cards from your Hand/Trash without paying the cost. After this effect activates, summon this Spirit card without paying the cost.",
+   "[LV2][LV3] {{Assault|3}} (When Attacks) This Spirit can, up to three times per turn, be refreshed by exhausting a Nexus you control."
+  ]
+ },
+ {
+  "id": "BS32-055",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 6000
+     }
+    ],
+    "braved": true
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After an opposing Spirit's/Brave's (When Summoned) effect resolves}} Destroy an opposing 5000 BP or less Spirit, or an opposing Nexus. After this effect resolves, summon this Brave card without paying the cost."
+  ]
+ },
+ {
+  "id": "BS32-056",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Life is reduced}} During this turn, give a Spirit you control +10000 BP. After this effect resolves, summon this card without paying the cost.",
+   "During Brave (When Attacks) At the end of battle, once per turn, by sending the (Soul Core) from your Trash to a Red-only Spirit you control, refresh a \"Lord\" family Spirit you control."
+  ]
+ },
+ {
+  "id": "BS32-057",
+  "mechanics": [
+   "Catalyze"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When Braved {{Catl|All Color}} (When Attacks)",
+   "By sending (Soul Core) from this Spirit to your trash, immediately activate one of your Soul Bursts."
+  ],
+  "brave": {
+   "bp": 3000
+  }
+ },
+ {
+  "id": "BS32-058",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Attacks) If this is the first attack of your turn, by sending (Soul Core) from this Spirit to another Spirit you control, this Spirit refreshes."
+  ]
+ },
+ {
+  "id": "BS32-059",
+  "brave": {
+   "bp": 10000,
+   "costGe": 4
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS32-060",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Attacks) Unless the opponent sends two cores from their Reserve to the Trash, they can't block. If (Soul Core) is on this Spirit, also, draw a card."
+  ]
+ },
+ {
+  "id": "BS32-061",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved Flash - (Opposing Attack Step) By exhausting a Nexus you control, refresh this Spirit."
+  ]
+ },
+ {
+  "id": "BS32-064",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Spiritual Beast"
+       ]
+      },
+      "from": "trash",
+      "costLe": 6
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "match": {
+     "family": [
+      "Spiritual Beast",
+      "Nightling"
+     ],
+     "noUlt": true
+    },
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS32-070",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After an opposing Spirit/Ultimate's (When Summoned) effect resolves}} Destroy an opposing Cost 4 or less Spirit. If this Burst was activated via Catalyze, also, put two cores from the Void to a Blue Spirit you control. After this effect resolves, deploy this Nexus card without paying the cost.",
+   "[LV1] Flash - (Opposing Attack Step) Once per turn, by discarding a Blue card from your Hand, draw two cards. Then, discard one card from your Hand."
+  ]
+ },
+ {
+  "id": "BS32-071",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Life is reduced}} Deploy this card without paying the cost.",
+   "[LV1] (Opposing Attack Step) When an opposing Spirit/Ultimate without (Soul Core) on it would attack, unless the opponent sends a core from their Reserve to the Trash, it can't attack. While (Soul Core) is on this Nexus, this effect sends +1 core to the Trash."
+  ]
+ },
+ {
+  "id": "BS32-072",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After an opposing Spirit/Ultimate attacks}}",
+   "Draw a card.",
+   "Also, if this Burst was activated via Catalyze, during this turn, all your Spirits gain an extra Red symbol.",
+   "Then, by paying the cost, activate this card's Flash effect.",
+   "Flash",
+   "Destroy an opposing Nexus.",
+   "Also, if  was used to pay the cost, destroy an opposing Spirit/Ultimate with two symbols or more."
+  ]
+ },
+ {
+  "id": "BS32-073",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY_EVERY",
+     "bpLe": 3000,
+     "opposing": true
+    },
+    {
+     "do": "DESTROY",
+     "bpLe": 10000,
+     "if": {
+      "soulPaid": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS32-074",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 2000
+  },
+  "fxComplete": false,
+  "residual": [
+   "Main By destroying any number of Spirits you control, for each of your Spirits destroyed, return a Spirit card from your Trash to the Hand."
+  ]
+ },
+ {
+  "id": "BS32-075",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Spirit/Ultimate is Destroyed by the Opponent}}",
+   "Destroy an opposing exhausted Spirit.",
+   "Then, by paying the cost, activate this card's Flash effect.",
+   "Flash",
+   "Send a core from any opposing Spirits to their Reserve.",
+   "When this effect depletes any Spirit, draw a card."
+  ]
+ },
+ {
+  "id": "BS32-077",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After the opposing Hand increases via an opposing effect}}",
+   "Reveal two cards from your decktop.",
+   "You can summon all Cost 5 or less Spirit cards among them, without paying the cost.",
+   "Discard any remaining cards.",
+   "Then, by paying the cost, activate this card's Flash effect.",
+   "Flash",
+   "During this turn, give a Spirit +3000 BP.",
+   "Then, if that Spirit has 10000 BP or more, refresh that Spirit."
+  ]
+ },
+ {
+  "id": "BS32-079",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Life is reduced}}",
+   "Return an opposing Spirit to the Hand.",
+   "If this Burst was activated via Catalyze, also, during this battle, your attacking Spirit can't be blocked.",
+   "Then, by paying the cost, activate this card's Flash effect.",
+   "Flash",
+   "Return all opposing Spirits/Ultimates with two or more symbols to the Hand."
+  ]
+ },
+ {
+  "id": "BS32-080",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Life is reduced}}",
+   "During this turn, give two opposing Spirits -5000 BP.",
+   "Destroy every Spirit that has its BP brought to 0 by this effect.",
+   "Then, by paying the cost, activate this card's Flash effect.",
+   "Flash",
+   "Draw a card, and during this turn, give a Spirit +2000 BP."
+  ]
+ },
+ {
+  "id": "BS32-082",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Spirit is destroyed by the Opponent}}",
+   "Destroy every opposing braved Braves.",
+   "After this effect resolves, destroy an opposing Cost 6 or less Spirit/Ultimate.",
+   "Then, by paying the cost, activate this card's Flash effect.",
+   "Flash",
+   "Refresh a \"Fighting Spirit\" family Spirit you control, and during this turn, treat that Spirit as being on its highest level."
+  ]
+ },
+ {
+  "id": "BS32-CP01",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Life is reduced}} Draw a card. After this effect resolves, summon this Spirit card without paying the cost.",
+   "[LV1][LV2][LV3] (When Summoned) Reveal five cards from your decktop. Among them, add a card with Soul Burst effects, and a \"Catalyst\" family Spirit card to your Hand. Discard any remaining cards."
+  ]
+ },
+ {
+  "id": "BS32-CP02",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Spirit is Destroyed by the Opponent}}",
+   "Summon a \"War Dragon\" family Spirit card that was destroyed when this Burst activated from your Trash, without paying the cost.",
+   "However, any (When Summoned) effects of the Spirit don't activate.",
+   "Then, by paying the cost, activate this card's Flash effect.",
+   "Flash",
+   "During this turn, give a \"War Dragon\" family Spirit you control +5000 BP."
+  ]
+ },
+ {
+  "id": "BS32-X01",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After an opposing Spirit/Brave's (When Summoned) effect resolves}} Destroy any number of opposing Spirits up to a total of 20000 BP. After this effect resolves, summon this card without paying the cost.",
+   "[LV2][LV3] (When Attacks) Destroy an opposing 15000 BP or less Spirit. Also, if (Soul Core) is on this Spirit, when any Spirit is destroyed by this effect, send an opposing Life to the Reserve."
+  ]
+ },
+ {
+  "id": "BS32-X03",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Life is reduced}} Exhaust two opposing Spirits/Ultimates. When this Burst is activated via Catalyze, then, return two opposing exhausted Spirits to the deckbottom. After this effect resolves, summon this Spirit card without paying the cost.",
+   "[LV2][LV3] Flash - (Either Attack Step) By sending two cores or the (Soul Core) on this Spirit to your Reserve, exhaust an opposing Spirit."
+  ]
+ },
+ {
+  "id": "BS32-X06",
+  "mechanics": [
+   "Catalyze"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{Catalyze|All Color}} (When Attacks) By sending the (Soul Core) from this Spirit to your Trash, immediately activate one of your Soul Bursts. After that Burst activates, destroy any number of opposing Spirits/Ultimates up to a total cost of 10.",
+   "[LV2][LV3] (Your Attack Step) For each Nexus you control, this Spirit gains an extra Blue symbol."
+  ]
+ }
+]

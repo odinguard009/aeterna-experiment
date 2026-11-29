@@ -1,0 +1,498 @@
+[
+ {
+  "id": "CB13-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "match": {
+     "family": [
+      "Sleeves"
+     ]
+    },
+    "if": {
+     "step": "ATTACK"
+    }
+   }
+  ]
+ },
+ {
+  "id": "CB13-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "ctrl": {
+        "n": 1,
+        "type": "Spirit",
+        "family": "Sleeves"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CB13-004",
+  "mechanics": [
+   "Zero Rebirth"
+  ],
+  "rebirthTo": "CB13-004B",
+  "fxComplete": false,
+  "residual": [
+   "This card is also treated as being exactly-named \"Kshatriya\".",
+   "[LV1][LV2][LV3] (When Summoned)",
+   "Return either a \"Sleeves\" family Spirit card, or a Red \"Pilot\" family Brave card from the Trash to your Hand.",
+   "[LV1][LV2][LV3] Zero Rebirth",
+   "When this Spirit would leave the Field due to the opponent, you can flip it.",
+   "When it is, you can put one core from your Field/Reserve to this now-Reborn Spirit."
+  ]
+ },
+ {
+  "id": "CB13-010",
+  "mechanics": [
+   "Zero Rebirth"
+  ],
+  "rebirthTo": "CB13-010B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned)",
+   "You can reveal four cards from your decktop.",
+   "Add a Red \"Pilot\" family Brave card among them to the Hand.",
+   "Return any remaining cards to the deckbottom.",
+   "[LV2][LV3] Zero Rebirth",
+   "During the Flash Timing of either Attack Step, if there is any Spirit with two symbols or more, you can flip this Spirit."
+  ]
+ },
+ {
+  "id": "CB13-014",
+  "mechanics": [
+   "Zero Rebirth"
+  ],
+  "rebirthTo": "CB13-014B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned)",
+   "You can summon a Red \"Pilot\" family Brave card from your Hand, without paying the cost.",
+   "When this effect summons a \"Riddhe\"-named Brave, you can summon a \"Mineva\"-named Brave card from your Hand, without paying the cost.",
+   "[LV2][LV3] Zero Rebirth",
+   "When this Spirit attacks, you can flip this Spirit."
+  ]
+ },
+ {
+  "id": "CB13-027",
+  "mechanics": [
+   "PS Armor"
+  ],
+  "rebirthTo": "CB13-027B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned)",
+   "You can reveal two cards from your decktop.",
+   "Add a White \"OMNI\"/\"Orb\"/\"Pilot\" family card among them to the Hand.",
+   "Return any remaining cards to the deckbottom.",
+   "[LV2] Cost 4 or less",
+   "This Spirit is unaffected by opposing Cost 4 or less effects.",
+   "[LV2] Zero Rebirth",
+   "When an opposing Spirit attacks/blocks, by paying one cost, flip this Spirit."
+  ]
+ },
+ {
+  "id": "CB13-028",
+  "mechanics": [
+   "Zero Rebirth"
+  ],
+  "rebirthTo": "CB13-028B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] Zero Rebirth",
+   "When this Spirit would leave the Field due to the opponent, you can flip it.",
+   "[LV1][LV2] (When Blocks)",
+   "Return an opposing 5000 BP or less Spirit to the Hand.",
+   "Also, during this turn, all your \"ZAFT\" family Spirits can block while exhausted.",
+   "[LV2] (Your End Step)",
+   "Refresh all your \"ZAFT\" family Spirits."
+  ]
+ },
+ {
+  "id": "CB13-029",
+  "mechanics": [
+   "Zero Rebirth"
+  ],
+  "rebirthTo": "CB13-029B",
+  "fxComplete": false,
+  "residual": [
+   "When this card is revealed from the Deck by your White \"ZAFT\"/\"Pilot\" family effect, you can summon it, without paying the cost.",
+   "[LV1][LV2] Zero Rebirth",
+   "By paying one cost during the Flash Timing of your Attack Step, flip this Spirit.",
+   "[LV2] Cost 4 or less",
+   "This Spirit is unaffected by opposing Cost 4 or less effects."
+  ]
+ },
+ {
+  "id": "CB13-030",
+  "mechanics": [
+   "Exchange"
+  ],
+  "rebirthTo": "CB13-030B",
+  "fxComplete": false,
+  "residual": [
+   "Striker Pack",
+   "When your \"Strike Gundam\"-named Spirit attacks/blocks, this card in your Hand can change places with it in refreshed condition.",
+   "Exchange can only be used once per turn.",
+   "[LV2] Cost 4 or less",
+   "This Spirit is unaffected by opposing Cost 4 or less effects.",
+   "[LV2] Zero Rebirth",
+   "By paying one cost during the Flash Timing of either Attack Step, flip this Spirit."
+  ]
+ },
+ {
+  "id": "CB13-031",
+  "mechanics": [
+   "PS Armor"
+  ],
+  "rebirthTo": "CB13-031B",
+  "fxComplete": false,
+  "residual": [
+   "Flash - (Either Attack Step)",
+   "By exhausting a White \"Mothership\" family Nexus you control, you can summon this card from the Hand, without paying the cost.",
+   "When you've done so, by discarding a card from your Hand, return an opposing Spirit to the Hand, and draw a card.",
+   "[LV2] Cost 4 or less",
+   "This Spirit is unaffected by opposing Cost 4 or less effects.",
+   "[LV2] Zero Rebirth",
+   "During the Flash Timing of Either Attack Step, you can flip this Spirit."
+  ]
+ },
+ {
+  "id": "CB13-038",
+  "mechanics": [
+   "PS Armor"
+  ],
+  "rebirthTo": "CB13-038B",
+  "fxComplete": false,
+  "residual": [
+   "When your \"Orb\"/\"OMNI\"/\"ZAFT\" family Spirit/Nexus is destroyed by the opponent, you can summon this card from the Hand by paying one cost.",
+   "[LV1][LV2] Cost 7 or less",
+   "This Spirit is unaffected by opposing Cost 7 or less effects.",
+   "[LV2] Zero Rebirth",
+   "By paying one cost during the Flash Timing of either Attack Step, flip this Spirit."
+  ]
+ },
+ {
+  "id": "CB13-039",
+  "mechanics": [
+   "PS Armor"
+  ],
+  "rebirthTo": "CB13-039B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned)",
+   "Put two cores from the Void to this Spirit.",
+   "[LV1][LV2] Cost 7 or less",
+   "This Spirit is unaffected by opposing Cost 7 or less effects.",
+   "[LV2] Zero Rebirth",
+   "By paying one cost during the Flash Timing of either Attack Step, flip this Spirit."
+  ]
+ },
+ {
+  "id": "CB13-046",
+  "mechanics": [
+   "Armed Intervention"
+  ],
+  "rebirthTo": "CB13-046B",
+  "fxComplete": false,
+  "residual": [
+   "Flash - Cost 5 () (Opposing Attack Step)",
+   "You can summon this card from the Hand at Cost 5 ().",
+   "[LV1][LV2][LV3] (When Attacks)",
+   "Put a core from the Void to your exactly-named \"Ptolemaios 2\".",
+   "[LV2][LV3] Zero Rebirth",
+   "When this Spirit attacks/blocks, it can be flipped."
+  ]
+ },
+ {
+  "id": "CB13-047",
+  "mechanics": [
+   "Armed Intervention"
+  ],
+  "rebirthTo": "CB13-047B",
+  "fxComplete": false,
+  "residual": [
+   "Flash - Cost 5 () (Opposing Attack Step)",
+   "You can summon this card from the Hand at Cost 5 ().",
+   "[LV1][LV2][LV3] (When Summoned/Attacks)",
+   "Ignoring the Cost of Braves, destroy an opposing Cost 4 or less Spirit.",
+   "[LV2][LV3] Zero Rebirth",
+   "When this Spirit attacks/blocks, it can be flipped."
+  ]
+ },
+ {
+  "id": "CB13-049",
+  "mechanics": [
+   "Zero Rebirth"
+  ],
+  "rebirthTo": "CB13-049B",
+  "fxComplete": false,
+  "residual": [
+   "While the opponent has four or more cards in Hand, this card in your Hand is Cost 3.",
+   "[LV1][LV2][LV3]",
+   "When your \"CB\" family Spirits are destroyed by opposing effects, they can remain on the Field, exhausted.",
+   "[LV2][LV3] Zero Rebirth",
+   "When this Spirit attacks/blocks, you can flip it."
+  ]
+ },
+ {
+  "id": "CB13-051",
+  "mechanics": [
+   "Zero Rebirth"
+  ],
+  "rebirthTo": "CB13-051B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Zero Rebirth",
+   "When either your Life is reduced, or when this Spirit would leave the Field due to the opponent, you can flip it.",
+   "When it is, you can put a core from your Field/Reserve to this now-Reborn Spirit.",
+   "[LV1][LV2][LV3] (Your Attack Step)",
+   "When your \"UNF\" family Spirit attacks, discard two cards from the opposing decktop.",
+   "When this effect discards any Spirit card, destroy an opposing Cost 5 or less Spirit."
+  ]
+ },
+ {
+  "id": "CB13-052",
+  "mechanics": [
+   "Armed Intervention"
+  ],
+  "rebirthTo": "CB13-052B",
+  "fxComplete": false,
+  "residual": [
+   "Flash - Cost 6 () (Opposing Attack Step)",
+   "You can summon this card from the Hand at Cost 6 ().",
+   "[LV1][LV2][LV3] (When Summoned/Attacks)",
+   "During this turn, all \"CB\" family Spirits you control are treated as being on their highest level.",
+   "[LV2][LV3] Zero Rebirth",
+   "When this Spirit attacks/blocks, you can flip it."
+  ]
+ },
+ {
+  "id": "CB13-055",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "[LV1] (When Summoned)",
+   "You can reveal five cards from your decktop. Summon a \"Full Frontal\"-named Brave card among them, without paying the cost. Return the remaining cards to the deckbottom."
+  ]
+ },
+ {
+  "id": "CB13-056",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "During Brave (When Attacks)",
+   "Destroy an opposing Nexus, or send two cores from any opposing Grandwalker Nexuses to the Void. Also, when this Brave is not braved to a \"Banshee\" Spirit, this Brave has zero symbols."
+  ]
+ },
+ {
+  "id": "CB13-057",
+  "brave": {
+   "bp": 6000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "[LV1] (When Summoned)",
+   "If the opponent doesn't destroy a Spirit they control, draw two cards.",
+   "During Brave (Your Attack Step)",
+   "All your \"Sleeves\" family Spirits gain +5000 BP.",
+   "During Brave (When Attacks)",
+   "Target and attack an opposing Spirit."
+  ]
+ },
+ {
+  "id": "CB13-058",
+  "brave": {
+   "bp": 2000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "During Brave (Either Attack Step)",
+   "This Brave has 0 symbols.",
+   "During Brave (When Attacks/Blocks)",
+   "You can reveal three cards from your decktop. Summon a \"Kira Yamato\"/\"Athrun Zala\"-named Brave card among them without paying the cost. Return any remaining cards to the deckbottom."
+  ]
+ },
+ {
+  "id": "CB13-059",
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "TThis Brave in Spirit condition can't attack/block.",
+   "During Brave (When Attacks)",
+   "Return an opposing 4000 BP or less Spirit to the Hand, and put a core from the Void to this Spirit.",
+   "During Brave (Opposing Attack Step)",
+   "When your Life would be reduced by the opponent, by returning this Spirit to the deckbottom, your Life isn't reduced. This effect can only be used once per game."
+  ]
+ },
+ {
+  "id": "CB13-060",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "[LV1] (When Summoned)",
+   "You can reveal three cards from your decktop. Among them, put a \"ZAFT\" family Spirit card onto the Removed Zone. Return any remaining cards to the deckbottom."
+  ]
+ },
+ {
+  "id": "CB13-061",
+  "brave": {
+   "bp": 6000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "When this card is revealed from the deck by your White effect, you can put this card onto the Removed Zone.",
+   "During Brave",
+   "When an opposing Spirit is summoned, this Spirit refreshes.",
+   "During Brave (When Attacks/Blocks)",
+   "You can put a \"ZAFT\" family card from your Hand to the Removed Zone. When you've done so, put a core from the Void to this Spirit."
+  ]
+ },
+ {
+  "id": "CB13-062",
+  "brave": {
+   "bp": 2000,
+   "costGe": 2
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "During your End Step, you can return this card from the Trash to your Hand. This effect can only be used once per turn.",
+   "During Brave (Your Attack Step)",
+   "Reduce the number of cards discarded from your Hand by your Blue \"MS\" family Spirit effects by -1."
+  ]
+ },
+ {
+  "id": "CB13-063",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "[LV1] (When Summoned)",
+   "You can draw a card. When you've done so, discard a card from your Hand. Then, you can summon a “Throne”-named Spirit card from your Hand by paying one cost.",
+   "During Brave (When Attacks)",
+   "Destroy an opposing Cost 3 or less Spirit."
+  ]
+ },
+ {
+  "id": "CB13-064",
+  "brave": {
+   "bp": 2000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "[LV1] (When Summoned)",
+   "Destroy an opposing non-“Pilot” family Brave, and send two cores from any opposing Grandlwalker Nexuses to the Void.",
+   "During Brave",
+   "When your “CB” family Spirits are destroyed by opposing effects, they remain on the Field, exhausted."
+  ]
+ },
+ {
+  "id": "CB13-065",
+  "brave": {
+   "bp": 2000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "This card in Trash is unaffected by any effect.",
+   "[LV1] (When Summoned)",
+   "You can summon three differently named \"Throne\"-named Spirit cards from your Trash, without paying the cost. However, their (When Summoned) effects can't activate.",
+   "During Brave (When Attacks)",
+   "For each \"Throne\"-named Spirit you control, increase the cost of every Magic card in the opposing Hand by +1."
+  ]
+ },
+ {
+  "id": "CB13-066",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "[LV1] (When Summoned)",
+   "You can draw two cards. When you've done so, discard a card from your Hand. Then, you can pay one cost to summon a Blue Cost 4 \"CB\" family Spirit card from your Hand.",
+   "During Brave (When Attacks)",
+   "Destroy any number of opposing Spirits up to a total cost of 4."
+  ]
+ },
+ {
+  "id": "CB13-067",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "[LV1] (When Summoned)",
+   "You can reveal three cards from your decktop. Add a Blue \"Mothership\" family Nexus card, and a Blue \"CB\" family Spirit card among them to the Hand. Discard any remaining cards.",
+   "During Brave (When Attacks)",
+   "While braved to a \"00\" Spirit, the effects of all opposing Spirits can't activate."
+  ]
+ },
+ {
+  "id": "CB13-068",
+  "brave": {
+   "bp": 7000,
+   "costGe": 6
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "[LV1] (When Summoned)",
+   "Destroy either an opposing Brave, or an opposing non-\"Primal\" family Grandwalker Nexus.",
+   "During Brave (When Attacks)",
+   "Once per turn, this Spirit can refresh. When this Spirit reduces the opposing Life, you can activate this Brave's (When Summoned) effect."
+  ]
+ }
+]

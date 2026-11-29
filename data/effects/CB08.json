@@ -1,0 +1,47 @@
+[
+ {
+  "id": "CB08-069",
+  "brave": {
+   "bp": 5000,
+   "costGe": 6
+  },
+  "fxComplete": false,
+  "residual": [
+   "When your Cost 6 or more Spirit switches into the Field from the Hand, you can pay one cost to summon this card from the Trash.",
+   "During Brave Flash - (When Attacks)",
+   "By banishing three cards from your decktop, this Spirit gains +3000 BP.",
+   "During Brave (When Attacks)",
+   "At the end of a battle where this Spirit destroyed any opposing Spirit/Ultimate, send an opposing Life to their Reserve."
+  ]
+ },
+ {
+  "id": "CB08-070",
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Brave",
+   "When switching with your Change, this Brave becomes Cost 0.",
+   "During Brave (When Attacks)",
+   "During this turn, give an opposing Spirit -5000 BP. Destroy a Spirit whose BP was brought to 0 by this effect. Ignoring levels, you can activate one of the (When Attacks) effects of the Spirit destroyed by this effect as this Spirit's effect."
+  ]
+ },
+ {
+  "id": "CB08-071",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "You can reveal two cards from your decktop. Add every \"OOO\"/\"Ankh\"/\"Cell Medal\"-named card among them to the Hand. Discard any remaining cards.",
+   "During Brave",
+   "When replacing with your Change, treat this Brave as Cost 0.",
+   "During Brave (When Attacks)",
+   "Treat this Spirit as being on its highest level."
+  ]
+ }
+]

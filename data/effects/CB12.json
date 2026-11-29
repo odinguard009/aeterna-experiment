@@ -1,0 +1,99 @@
+[
+ {
+  "id": "CB12-002",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned)",
+   "You can reveal three cards from your decktop. Among them, add a \"Faiz\"-named card, and a \"Kaixa\"/\"Delta\"/\"Orphnoch\"-named Spirit card to the Hand. Discard any remaining cards."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "purple",
+    "n": 2,
+    "lv": [
+     2
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "CB12-024",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "When this card is revealed from the deck by your \"Kamen\" family Spirit effect, or sent to the Trash by the effects of your Green Grandwalker Nexus, you can add it to the Hand.",
+   "During Brave",
+   "When replacing it via your Change, this Brave's cost becomes 0.",
+   "During Brave (When Attacks)",
+   "By exhausting an opposing Spirit, put a core from the Void to your Trash."
+  ]
+ },
+ {
+  "id": "CB12-025",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1]",
+   "You can Advent a \"Den-O\"-named card onto this Spirit-condition Brave, ignoring the condition. When you Advent onto this Brave, you can brave this pre-advent card to that Spirit.",
+   "[LV1]",
+   "This Spirit-condition Brave can't be destroyed by opposing effects."
+  ]
+ },
+ {
+  "id": "CB12-026",
+  "brave": {
+   "bp": 5000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "You can reveal four cards from your decktop. Among them, add a \"Den-O\"-named card to your Hand, and put every \"Ogre Wizard\" & \"Clown\" family card, other than exactly-named \"Urataros\", onto your Removed Zone. Return any remaining cards to the deckbottom in any order.",
+   "[LV1]",
+   "You can Advent a \"Den-O\"-named card onto this Spirit-condition Brave, ignoring the condition. When you Advent onto this Brave, you can brave this pre-advent card to that Spirit."
+  ]
+ },
+ {
+  "id": "CB12-027",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1]",
+   "You can Advent a \"Den-O\"-named card onto this Spirit-condition Brave, ignoring the condition. When you Advent onto this Brave, you can brave this pre-advent card to that Spirit.",
+   "During Brave {{ha|Purple/White/Blue}}",
+   "This Spirit is unaffected by opposing Purple/White/Blue Spirit/Brave/Nexus/Magic effects."
+  ]
+ },
+ {
+  "id": "CB12-XX01",
+  "brave": {
+   "bp": 6000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "Discard an opposing Burst.",
+   "[LV1]",
+   "You can Advent a \"Kamen\" family card onto this Spirit-condition Brave, ignoring the condition. When you Advent onto this Brave, you can brave this pre-advent card to that Spirit.",
+   "During Brave (When Attacks)",
+   "This Spirit can't be blocked."
+  ]
+ }
+]

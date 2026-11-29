@@ -1,0 +1,126 @@
+[
+ {
+  "id": "SJ13-01",
+  "brave": {
+   "bp": 2000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Brave Attacks)",
+   "Destroy two opposing 3000 BP or less Spirits."
+  ]
+ },
+ {
+  "id": "SJ13-03",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Brave Attacks)",
+   "Cores on opposing Spirits destroyed by comparing BP with this Spirit or the Life reduced by this Spirit's attack are sent to the opposing Trash instead of the Reserve."
+  ]
+ },
+ {
+  "id": "SJ13-04",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Brave Attacks)",
+   "Exhaust two opposing LV1 Spirits."
+  ]
+ },
+ {
+  "id": "SJ13-05",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (Opposing Attack Step)",
+   "When an opposing Cost 3 or less Spirits attacks, this Spirit refreshes. When an opposing Cost 6 or more Spirit attacks, during this battle, this Spirit gains +5000 BP."
+  ]
+ },
+ {
+  "id": "SJ13-06",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Brave Attacks)",
+   "During this turn, give an opposing Spirit -2000 BP. If that Spirit is brought to 0 BP for the first time this turn, draw a card."
+  ]
+ },
+ {
+  "id": "SJ13-07",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Brave Attacks)",
+   "When blocked by opposing Brave Spirits, this Spirit gains +5000 BP."
+  ]
+ },
+ {
+  "id": "SJ13-17",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SJ13-23",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "Return an opposing Cost 4 or less Spirit to the Hand. When this effect returns any Cost 4 Spirit to the Hand, put a core from the Void to your Reserve."
+  ]
+ },
+ {
+  "id": "SJ13-26",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   }
+  ]
+ }
+]

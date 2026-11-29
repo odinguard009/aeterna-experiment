@@ -1,0 +1,16 @@
+[
+ {
+  "id": "CB03-CP01",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] {{digiv|All}} (Start of Your Attack Step)",
+   "By returning this Spirit to the Hand, summon a \"Champion\" family Spirit card from your Hand, without paying the cost.",
+   "When Braved",
+   "When the braved Spirit activates Super Digivolution, this Brave enters refreshed condition, and can brave to the summoned Spirit."
+  ]
+ }
+]

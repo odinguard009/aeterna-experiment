@@ -1,0 +1,89 @@
+[
+ {
+  "id": "SD65-RV001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     3,
+     4
+    ],
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "DESTROY",
+         "bpLe": 5000
+        }
+       ],
+       [
+        {
+         "do": "VOID_TO_SELF",
+         "n": 1
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "summonIf": {
+   "lifeGe": 2
+  }
+ },
+ {
+  "id": "SD65-RV002",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "DRAW",
+       "n": 2
+      },
+      {
+       "do": "DESTROY_ANY",
+       "kind": "spirit",
+       "bpLe": 4000,
+       "oppOnly": true,
+       "if": {
+        "soulPaid": true
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 2000
+    }
+   }
+  }
+ },
+ {
+  "id": "SD65-RV003",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Life is reduced}}",
+   "Destroy two opposing one-symbol Spirits/Ultimates.",
+   "Then, by paying the cost, activate this card's Flash effect.",
+   "Flash",
+   "Destroy any number of opposing Spirits up to a total of 5000 BP.",
+   "If you control no Spirits, instead, destroy any number of opposing Spirits up to a total of 10000 BP."
+  ]
+ }
+]

@@ -1,0 +1,2655 @@
+[
+ {
+  "id": "26RDB01-001",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "self",
+    "if": {
+     "ctrl": {
+      "n": 2,
+      "type": "Spirit",
+      "team": "Red Stella",
+      "exhausted": true
+     }
+    },
+    "attackingOnly": true,
+    "lv": [
+     2
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RDB01-002",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "allHave": {
+      "team": "Red Stella"
+     }
+    },
+    "actions": [
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 1,
+      "toSelf": true
+     },
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 1,
+      "match": {
+       "team": "Red Stella",
+       "exhausted": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "team": "Red Stella"
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RDB01-003",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "allHave": {
+        "team": "Red Stella"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RDB01-005",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "EXHAUST_SELF"
+     },
+     {
+      "do": "BP_TARGET",
+      "n": 1000,
+      "to": "pick",
+      "match": {
+       "team": "Red Stella"
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RDB01-006",
+  "effects": [
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 3000,
+      "if": {
+       "allHave": {
+        "team": "Red Stella"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "own",
+    "if": {
+     "ctrl": {
+      "n": 2,
+      "type": "Spirit",
+      "team": "Red Stella",
+      "exhausted": true
+     }
+    },
+    "match": {
+     "name": [
+      "Noa Fleur",
+      "Diana Fleur"
+     ]
+    },
+    "lv": [
+     2
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RDB01-007",
+  "trueRelease": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "self",
+    "attackingOnly": true,
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 2,
+      "match": {
+       "type": "Spirit",
+       "team": "Red Stella"
+      },
+      "rest": "bottom",
+      "if": {
+       "allHave": {
+        "team": "Red Stella"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RDB01-008",
+  "effects": [
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 2000,
+      "to": "pick",
+      "match": {
+       "team": "Red Stella"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "match": {
+     "noUlt": true,
+     "team": "Red Stella"
+    },
+    "if": {
+     "firstAttack": true
+    },
+    "noStack": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 1,
+      "match": {
+       "team": "Red Stella"
+      },
+      "rest": "bottom"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RDB01-009",
+  "mechanics": [
+   "Clash"
+  ],
+  "trueRelease": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "MUST_BLOCK",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "own",
+    "if": {
+     "attackStep": true,
+     "oppTurn": false,
+     "allHave": {
+      "team": "Red Stella"
+     }
+    },
+    "lv": [
+     2
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RDB01-010",
+  "mechanics": [
+   "Clash"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "ctrl": {
+      "type": "Spirit",
+      "team": "Red Stella",
+      "exhausted": true,
+      "n": 2
+     }
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpEqSelf": true
+     }
+    ]
+   },
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "if": {
+     "ctrl": {
+      "type": "Spirit",
+      "team": "Red Stella",
+      "exhausted": true,
+      "n": 2
+     }
+    },
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RDB01-011",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "MUST_BLOCK_OPP",
+      "bpLe": 5000,
+      "state": "refreshed",
+      "if": {
+       "allHave": {
+        "team": "Red Stella"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RDB01-012",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_BATTLE_END",
+    "lv": [
+     1,
+     2
+    ],
+    "self": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "CORE_GIVE_ANY",
+      "match": {
+       "team": "Red Stella"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "if": {
+     "byOpp": true,
+     "allHave": {
+      "team": "Red Stella"
+     }
+    },
+    "actions": [
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 1,
+      "toLife": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RDB01-013",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "ctrl": {
+      "n": 2,
+      "type": "Spirit",
+      "team": "Red Stella",
+      "exhausted": true
+     }
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "n": 2,
+      "bpLe": 5000
+     },
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 1,
+      "toSelf": true,
+      "perDestroyed": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RDB01-014",
+  "mechanics": [
+   "Legacy"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "own",
+    "match": {
+     "team": "Red Stella",
+     "type": "Spirit"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "when": "duringAttack",
+    "once": true,
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "SHOW_RETURN",
+      "max": 2,
+      "min": 2,
+      "match": {
+       "team": "Red Stella"
+      }
+     },
+     {
+      "do": "REFRESH",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RDB01-015",
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN"
+    ],
+    "once": true,
+    "lv": [
+     1,
+     2
+    ],
+    "cost": {
+     "pay": 1
+    },
+    "if": {
+     "allHave": {
+      "team": "Green Wave"
+     }
+    },
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RDB01-016",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "when": "eitherAttack",
+    "once": true,
+    "lv": [
+     1,
+     2
+    ],
+    "cost": {
+     "pay": 1
+    },
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 2000,
+      "to": "pick",
+      "match": {
+       "team": "Green Wave",
+       "tr": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RDB01-018",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "to": "self",
+    "perCores": true,
+    "lv": [
+     2
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RDB01-019",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "self",
+    "blockingOnly": true,
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 3,
+      "match": {
+       "costLe": 3,
+       "team": "Green Wave"
+      },
+      "pay": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RDB01-020",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "self",
+    "attackingOnly": true,
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     2
+    ],
+    "match": {
+     "team": "Green Wave"
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "PAY_COST",
+       "n": 2
+      },
+      "then": [
+       {
+        "do": "EXHAUST_OPP",
+        "n": 1
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RDB01-021",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "if": {
+     "ctrl": {
+      "type": "Spirit",
+      "team": "Green Wave",
+      "exhausted": true
+     }
+    },
+    "actions": [
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 2,
+      "toSelf": true
+     }
+    ]
+   }
+  ],
+  "highSpeed": true,
+  "highSpeedIf": {
+   "step": "ATTACK",
+   "oppTurn": true
+  }
+ },
+ {
+  "id": "26RDB01-022",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1,
+      "exhaustedOnly": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RDB01-023",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "type": "Spirit",
+       "team": "Green Wave"
+      },
+      "rest": "bottom",
+      "diffName": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RDB01-024",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     1,
+     2
+    ],
+    "self": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 2
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     2
+    ],
+    "self": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "PAY_COST",
+       "n": 2
+      },
+      "then": [
+       {
+        "do": "OPP_HAND_TO_BOTTOM",
+        "n": 1
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RDB01-025",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "CORE_SAFE",
+    "mode": "move",
+    "to": "self"
+   },
+   {
+    "trigger": "OPP_START_ATTACK",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "if": {
+     "allHave": {
+      "team": "Green Wave"
+     }
+    },
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "costLe": 3
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RDB01-026",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     1,
+     2
+    ],
+    "attackingOnly": true,
+    "once": true,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "PAY_COST",
+       "n": 2
+      },
+      "then": [
+       {
+        "do": "REFRESH_SPIRIT",
+        "self": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RDB01-027",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1,
+      "if": {
+       "ctrl": {
+        "n": 2,
+        "type": "Spirit",
+        "team": "Green Wave"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN"
+    ],
+    "once": true,
+    "lv": [
+     2
+    ],
+    "cost": {
+     "pay": 2
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "team": "Green Wave"
+      }
+     },
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "team": "Green Wave"
+      }
+     },
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "team": "Green Wave"
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RDB01-028",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "legacyGe": 3
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 3,
+      "to": "self"
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "FLASH"
+    ],
+    "when": "duringAttack",
+    "lv": [
+     2
+    ],
+    "if": {
+     "allHave": {
+      "team": "Green Wave"
+     }
+    },
+    "cost": {
+     "pay": 3
+    },
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 3
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RDB01-029",
+  "mechanics": [
+   "Legacy"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     1,
+     2
+    ],
+    "attackingOnly": true,
+    "once": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "self": true
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "when": "duringAttack",
+    "once": false,
+    "lv": [
+     2
+    ],
+    "if": {
+     "allHave": {
+      "team": "Green Wave"
+     }
+    },
+    "cost": {
+     "pay": 2
+    },
+    "actions": [
+     {
+      "do": "SYMBOLS_SET",
+      "n": 2,
+      "self": true,
+      "battle": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RDB01-030",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_SYMBOL",
+    "to": "own",
+    "color": "yellow",
+    "match": {
+     "team": "Yellow Rise",
+     "costGe": 7,
+     "type": "Spirit"
+    },
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 2000,
+      "zeroDestroy": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RDB01-031",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "team": "Yellow Rise",
+       "typeAny": [
+        "Spirit",
+        "Magic"
+       ]
+      },
+      "rest": "bottom",
+      "diffName": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 5000,
+      "to": "pick",
+      "match": {
+       "name": [
+        "Rei-Ohba"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RDB01-032",
+  "mechanics": [
+   "Legacy"
+  ],
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "FLASH"
+    ],
+    "when": "oppAttack",
+    "once": true,
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 2000,
+      "zeroDestroy": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": true,
+  "highSpeed": true,
+  "highSpeedOnce": true,
+  "highSpeedIf": {
+   "trashGe": {
+    "n": 1,
+    "match": {
+     "family": [
+      "Sword Eye"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "26RDB01-034",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 1,
+      "if": {
+       "allHave": {
+        "team": "Blue Beat"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RDB01-035",
+  "trueRelease": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 2000,
+      "to": "pick",
+      "match": {
+       "team": "Blue Beat"
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RDB01-037",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "ctrl": {
+      "n": 4,
+      "team": "Blue Beat",
+      "type": "Spirit"
+     }
+    },
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 2000,
+      "to": "own",
+      "pick": 3
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RDB01-038",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "team": "Blue Beat",
+     "type": "Spirit"
+    },
+    "if": {
+     "soulInReserve": true
+    },
+    "optional": true,
+    "actions": [
+     {
+      "do": "CANT_BLOCK_OPP",
+      "lv": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RDB01-039",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "self",
+    "attackingOnly": true,
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "if": {
+     "soulInReserve": true
+    },
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_SUMMON",
+      "n": 2,
+      "count": 1,
+      "match": {
+       "team": "Blue Beat",
+       "costLe": 5
+      },
+      "diffName": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RDB01-040",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "self",
+    "if": {
+     "allHave": {
+      "team": "Blue Beat"
+     }
+    },
+    "lv": [
+     2
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RDB01-041",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_DIED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "optional": true,
+    "match": {
+     "costLe": 3
+    },
+    "if": {
+     "allHave": {
+      "team": "Blue Beat"
+     }
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "self": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "if": {
+     "soulInReserve": true
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 3
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RDB01-042",
+  "fxComplete": true,
+  "highSpeed": true,
+  "highSpeedOnce": true,
+  "highSpeedIf": {
+   "oppTurn": false,
+   "allHave": {
+    "team": "Blue Beat"
+   },
+   "soulInReserve": true
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "ctrl": {
+      "n": 4,
+      "type": "Spirit",
+      "team": "Blue Beat"
+     }
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RDB01-043",
+  "mechanics": [
+   "Ringing Charge"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     },
+     {
+      "do": "HAND_TO_BOTTOM",
+      "n": 2,
+      "forced": true,
+      "if": {
+       "not": {
+        "ctrl": {
+         "type": "Spirit",
+         "team": "Blue Beat",
+         "n": 4
+        }
+       }
+      }
+     },
+     {
+      "do": "HAND_TO_BOTTOM",
+      "n": 1,
+      "forced": true,
+      "if": {
+       "ctrl": {
+        "type": "Spirit",
+        "team": "Blue Beat",
+        "n": 4
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_BATTLE_END",
+    "lv": [
+     2
+    ],
+    "self": true,
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "name": [
+        "Gail Fenique"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RDB01-044",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 4000,
+    "to": "self",
+    "if": {
+     "allHave": {
+      "team": "Blue Beat"
+     }
+    },
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "when": "eitherAttack",
+    "once": false,
+    "lv": [
+     2
+    ],
+    "cost": {
+     "returnOwn": {
+      "kind": "nexus",
+      "match": {
+       "team": "Blue Beat"
+      }
+     }
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 3
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RDB01-045",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "allHave": {
+      "team": "Blue Beat"
+     }
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_BATTLE_END",
+    "lv": [
+     2
+    ],
+    "self": true,
+    "optional": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "name": [
+        "Formulia Execeeda"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "mechanics": [
+   "Ringing Charge"
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RDB01-046",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "attackingOnly": true,
+    "per": {
+     "type": "Spirit",
+     "team": "Blue Beat"
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RDB01-047",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_MATCHING",
+      "targets": 2,
+      "incNexus": true,
+      "exhausted": true,
+      "match": {
+       "team": "Blue Beat"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RDB01-048",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "EXHAUST_SELF"
+     },
+     {
+      "do": "BP_TARGET",
+      "n": 2000,
+      "to": "pick",
+      "match": {
+       "team": "Red Stella"
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_BATTLE_WIN",
+    "lv": [
+     2
+    ],
+    "match": {
+     "noUlt": true,
+     "team": "Red Stella"
+    },
+    "noStack": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RDB01-049",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "team": "Red Stella"
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "from": {
+     "types": [
+      "Magic"
+     ]
+    },
+    "match": {
+     "team": "Red Stella",
+     "exhausted": true
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "26RDB01-050",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "to": "own",
+    "attackingOnly": true,
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "match": {
+     "team": "Green Wave"
+    },
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "team": "Green Wave"
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RDB01-051",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "COST_RELIEF",
+    "to": "own",
+    "n": 1,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "bp": 3000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Diva"
+     ],
+     "name": [
+      "Saraswati"
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "26RDB01-052",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "when": "yourAttack",
+    "once": false,
+    "lv": [
+     1,
+     2
+    ],
+    "cost": {
+     "exhaustSelf": true
+    },
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 2000,
+      "to": "pick",
+      "battle": true,
+      "attacking": true,
+      "match": {
+       "team": "Blue Beat"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "per": {
+       "type": "Spirit",
+       "team": "Blue Beat"
+      },
+      "perN": 2,
+      "match": {
+       "team": "Blue Beat"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RDB01-053",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN"
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "cost": {
+     "exhaustSelf": true
+    },
+    "actions": [
+     {
+      "do": "TREAT_LV2",
+      "match": {
+       "team": "Blue Beat"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_TAX",
+    "lv": [
+     2
+    ],
+    "n": 1,
+    "match": {
+     "costLe": 3
+    },
+    "if": {
+     "oppTurn": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "26RDB01-054",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "REVEAL_PICK",
+       "n": 1,
+       "match": {
+        "team": "Red Stella"
+       },
+       "rest": "either",
+       "peek": true
+      },
+      {
+       "do": "BP_PLUS",
+       "n": 2000,
+       "to": "own",
+       "match": {
+        "team": "Red Stella"
+       },
+       "if": {
+        "prev": true
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "BP_TARGET",
+       "n": 2000,
+       "to": "pick"
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RDB01-055",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "DESTROY",
+       "costLe": 4,
+       "nexus": true,
+       "if": {
+        "ctrl": {
+         "n": 1,
+         "type": "Spirit",
+         "team": "Red Stella",
+         "exhausted": true
+        }
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "BP_TARGET",
+       "n": 3000,
+       "to": "pick"
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RDB01-056",
+  "soulMagic": "red",
+  "mechanics": [
+   "Soul Magic"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "bpLe": 6000,
+     "if": {
+      "allHave": {
+       "team": "Red Stella"
+      },
+      "ctrl": {
+       "type": "Spirit",
+       "exhausted": true,
+       "n": 2
+      }
+     }
+    },
+    {
+     "do": "DESTROY",
+     "bpLe": 4000,
+     "if": {
+      "allHave": {
+       "team": "Red Stella"
+      },
+      "prev": false
+     }
+    }
+   ]
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RDB01-057",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "HAND_RECYCLE",
+       "drawIfAll": {
+        "match": {
+         "team": "Green Wave"
+        },
+        "n": 3
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "BP_TARGET",
+       "n": 2000,
+       "to": "pick"
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RDB01-058",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "GRANT_FX",
+     "to": "all",
+     "until": "turn",
+     "match": {
+      "team": "Green Wave"
+     },
+     "fx": {
+      "trigger": "ALLY_BLOCKED",
+      "self": true,
+      "actions": [
+       {
+        "do": "EXHAUST_OPP",
+        "n": 1
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "26RDB01-059",
+  "soulMagic": "green",
+  "mechanics": [
+   "Soul Magic"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "EXHAUST_OPP",
+     "n": 1
+    },
+    {
+     "do": "BY",
+     "ask": true,
+     "if": {
+      "allHave": {
+       "team": "Green Wave"
+      }
+     },
+     "cost": {
+      "do": "PAY_COST",
+      "n": 1
+     },
+     "then": [
+      {
+       "do": "HEAVY_EXHAUST_OPP",
+       "n": 1,
+       "exhaustedOnly": true
+      }
+     ]
+    }
+   ]
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RDB01-060",
+  "mechanics": [
+   "Soul Magic"
+  ],
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "REVEAL_PICK",
+       "n": 4,
+       "match": {
+        "type": "Spirit",
+        "family": [
+         "Diva"
+        ]
+       },
+       "also": {
+        "type": "Magic",
+        "family": [
+         "Diva"
+        ]
+       },
+       "diffName": true,
+       "rest": "bottom"
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "BP_TARGET",
+       "n": 3000,
+       "to": "pick"
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true,
+  "soulMagic": "yellow"
+ },
+ {
+  "id": "26RDB01-061",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "RETURN_TRASH",
+       "match": {
+        "team": "Blue Beat",
+        "type": "Nexus"
+       },
+       "anyType": true,
+       "if": {
+        "soulInReserve": false
+       }
+      },
+      {
+       "do": "RETURN_TRASH",
+       "match": {
+        "team": "Blue Beat"
+       },
+       "anyType": true,
+       "if": {
+        "soulInReserve": true
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "BP_TARGET",
+       "n": 3000,
+       "to": "pick"
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RDB01-062",
+  "soulMagic": "blue",
+  "mechanics": [
+   "Soul Magic"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "costLe": 3,
+     "if": {
+      "allHave": {
+       "team": "Blue Beat"
+      }
+     }
+    },
+    {
+     "do": "DESTROY",
+     "costLe": 3,
+     "if": {
+      "allHave": {
+       "team": "Blue Beat"
+      },
+      "lifeReduced": true
+     }
+    },
+    {
+     "do": "DESTROY",
+     "costLe": 3,
+     "if": {
+      "allHave": {
+       "team": "Blue Beat"
+      },
+      "lifeReduced": true
+     }
+    }
+   ]
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RDB01-063",
+  "legacy": true,
+  "mechanics": [
+   "Legacy"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "costLe": 6,
+     "if": {
+      "allHave": {
+       "team": "Blue Beat"
+      },
+      "viaLegacy": true
+     }
+    },
+    {
+     "do": "DESTROY",
+     "costLe": 4,
+     "if": {
+      "allHave": {
+       "team": "Blue Beat"
+      },
+      "viaLegacy": false
+     }
+    }
+   ]
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RDB01-X01",
+  "mechanics": [
+   "Clash"
+  ],
+  "trueRelease": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "MUST_BLOCK",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     2
+    ],
+    "match": {
+     "noUlt": true,
+     "team": "Red Stella"
+    },
+    "if": {
+     "blockerBpLe": 5000
+    },
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "anyType": true,
+      "match": {
+       "team": "Red Stella"
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RDB01-X02",
+  "mechanics": [
+   "Legacy"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "legacyGe": 3
+    },
+    "actions": [
+     {
+      "do": "DESTROY_TOTAL",
+      "total": 10000
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "if": {
+     "ctrl": {
+      "type": "Spirit",
+      "team": "Red Stella",
+      "exhausted": true,
+      "n": 3
+     }
+    },
+    "actions": [
+     {
+      "do": "SYMBOL_PLUS_TURN",
+      "color": "red",
+      "self": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RDB01-X03",
+  "trueRelease": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "if": {
+       "allHave": {
+        "team": "Green Wave"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN"
+    ],
+    "once": true,
+    "lv": [
+     2
+    ],
+    "cost": {
+     "pay": 1
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "team": "Green Wave"
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RDB01-X04",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "allHave": {
+      "team": "Green Wave"
+     }
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "self": true,
+    "lv": [
+     2
+    ],
+    "once": true,
+    "if": {
+     "allHave": {
+      "team": "Green Wave"
+     }
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "PAY_COST",
+       "n": 2
+      },
+      "then": [
+       {
+        "do": "REFRESH_SPIRIT",
+        "self": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RDB01-X05",
+  "mechanics": [
+   "Legacy"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "DISCARD_HAND",
+       "n": 1,
+       "match": {
+        "type": "Magic",
+        "family": [
+         "Sword Eye"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "BP_MINUS",
+        "n": 7000,
+        "zeroDestroy": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "LIFE_HIT_PLUS",
+    "to": "self",
+    "n": 1,
+    "if": {
+     "step": "ATTACK",
+     "trashGe": {
+      "n": 2,
+      "match": {
+       "type": "Magic",
+       "family": [
+        "Sword Eye"
+       ]
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "26RDB01-X06",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "if": {
+     "soulInReserve": true
+    },
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 3,
+      "maxSummon": 2,
+      "match": {
+       "type": "Spirit",
+       "team": "Blue Beat",
+       "costLe": 5
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "BLOCK_TAX",
+    "to": "own",
+    "match": {
+     "team": "Blue Beat"
+    },
+    "pay": 2,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "26RDB01-X07",
+  "mechanics": [
+   "Legacy"
+  ],
+  "legacy": true,
+  "trueRelease": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 4,
+      "if": {
+       "not": {
+        "ctrl": {
+         "n": 4,
+         "type": "Spirit",
+         "team": "Blue Beat"
+        }
+       }
+      }
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 7,
+      "if": {
+       "ctrl": {
+        "n": 4,
+        "type": "Spirit",
+        "team": "Blue Beat"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "attackingOnly": true,
+    "per": {
+     "type": "Spirit",
+     "team": "Blue Beat"
+    }
+   }
+  ],
+  "fxComplete": true
+ }
+]

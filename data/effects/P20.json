@@ -1,0 +1,57 @@
+[
+ {
+  "id": "P20-02",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Brave (When Attacks)",
+   "You can activate the following effects once each. When this effect discards three cards, this Spirit gains an extra God symbol.",
+   "█ By discarding a Red/Purple card from your Hand, this Spirit gains +10000 BP.",
+   "█ By discarding a Green/White card from your Hand, this Spirit refreshes.",
+   "█ By discarding a Yellow/Blue card from your Hand, the opponent can't use Magic cards."
+  ]
+ },
+ {
+  "id": "P20-06",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] 《Rebirth: Your count is 3 or less (Rebirth effects can't be used simultaneously)》",
+   "When your \"Galaxian\" family Spirit refreshes by blocking/by an effect, you can flip this Spirit.",
+   "[LV1][LV2][LV3] Ultra Armor: Green/White/Yellow/Blue",
+   "This Spirit is unaffected by opposing Green/White/Yellow/Blue Spirit/Ultimate/Nexus/Magic effects.",
+   "[LV2][LV3] (When Attacks/Blocks)",
+   "Once per turn, refresh this Spirit."
+  ],
+  "rebirthTo": "P20-06B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ },
+ {
+  "id": "P20-08",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Dragon",
+      "Winged Dragon"
+     ]
+    },
+    "lv": [
+     2
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ]
+ }
+]

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "CB07-050",
+  "brave": {
+   "bp": 6000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "When your \"Ruin Dragon\" family Spirits would become the target of an opposing effect, by paying one cost to summon this card from your Hand, during this turn, one of such Spirits can't be destroyed or returned to the Hand/Deck by opposing effects.",
+   "During Brave (When Attacks)",
+   "Discard a card from the opposing decktop. Destroy an opposing Spirit that shares a family with the discarded card."
+  ]
+ },
+ {
+  "id": "CB07-051",
+  "brave": {
+   "bp": 6000,
+   "costGe": 6
+  },
+  "fxComplete": false,
+  "residual": [
+   "When your \"Mega\" family Purple-only Spirit is summoned, or switched into the Field, you can summon this card from the Trash, without paying the cost. This effect can only be used once per turn.",
+   "[LV1] (Your Attack Step)",
+   "This Spirit-condition Brave must attack if possible.",
+   "During Brave (When Attacks)",
+   "Unless the opponent destroys a Spirit they control, opposing Spirit can't block."
+  ]
+ },
+ {
+  "id": "CB07-052",
+  "brave": {
+   "bp": 2000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "Flash - High Speed",
+   "This card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Brave must also be from the Reserve.",
+   "During Brave (When Attacks)",
+   "This Spirit can't be blocked by opposing Spirits with a BP equal or inferior to it.",
+   "During Brave (Opposing Attack Step)",
+   "This Spirit can block opposing Spirits with \"can't be blocked\" effects."
+  ]
+ }
+]

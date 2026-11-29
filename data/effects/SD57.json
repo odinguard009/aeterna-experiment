@@ -1,0 +1,834 @@
+[
+ {
+  "id": "SD57-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "type": "Nexus",
+       "familyAll": [
+        "Grandwalker",
+        "Heavenly Demon King"
+       ]
+      },
+      "also": {
+       "type": "Spirit",
+       "family": [
+        "Heavenly Demon King",
+        "Evil Shadow",
+        "Clever Machine"
+       ],
+       "notName": [
+        "The Six Heaven Soldier"
+       ]
+      },
+      "rest": "trash"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "color": "red",
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "color": "white",
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "SD57-002",
+  "fxComplete": true,
+  "highSpeed": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "VOID_TO_MATCHING",
+         "targets": 2,
+         "match": {
+          "type": "Spirit",
+          "color": [
+           "purple"
+          ]
+         }
+        }
+       ],
+       [
+        {
+         "do": "VOID_TO_CARD",
+         "n": 2,
+         "to": "anyNexus",
+         "match": {
+          "family": [
+           "Grandwalker"
+          ],
+          "colorsGe": 2
+         }
+        }
+       ]
+      ]
+     }
+    ],
+    "sameName": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "colors": [
+     "purple"
+    ],
+    "symbol": true,
+    "color": true
+   }
+  ]
+ },
+ {
+  "id": "SD57-003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "HeavenlyDemon"
+       ],
+       "notName": [
+        "Owari"
+       ]
+      },
+      "also": {
+       "name": [
+        "The Owari World"
+       ]
+      },
+      "rest": "trash"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "colors": [
+     "red",
+     "green",
+     "white",
+     "yellow",
+     "blue"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "HAND_COST",
+    "lv": [
+     2
+    ],
+    "n": 6,
+    "match": {
+     "type": "Spirit",
+     "name": [
+      "God-Sechs"
+     ],
+     "notName": [
+      "-Type",
+      "Sechs X"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "SD57-004",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true,
+      "if": {
+       "hasSymbol": "red"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "hand",
+      "if": {
+       "hasSymbol": "white"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "colors": [
+     "red",
+     "white"
+    ],
+    "symbol": true
+   }
+  ]
+ },
+ {
+  "id": "SD57-005",
+  "fxComplete": true,
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "braved": true,
+    "colors": [
+     "red",
+     "purple",
+     "green",
+     "white",
+     "yellow",
+     "blue"
+    ],
+    "symbol": true,
+    "if": {
+     "selfNameHas": "God-Sechs"
+    }
+   }
+  ]
+ },
+ {
+  "id": "SD57-006",
+  "fxComplete": true,
+  "rebirthTo": "SD57-006B",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     1
+    ],
+    "match": {
+     "type": "Spirit",
+     "colorsGe": 2
+    },
+    "actions": [
+     {
+      "do": "REBIRTH_FLIP",
+      "ask": true
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REBIRTH_ON_LEAVE",
+    "to": "self",
+    "lv": [
+     1
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_SYMBOL",
+    "to": "own",
+    "lv": [
+     1
+    ],
+    "color": "red",
+    "n": 1,
+    "match": {
+     "name": [
+      "God-Sechs",
+      "Six Heaven"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_SYMBOL",
+    "to": "own",
+    "lv": [
+     1
+    ],
+    "color": "purple",
+    "n": 1,
+    "match": {
+     "name": [
+      "God-Sechs",
+      "Six Heaven"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_SYMBOL",
+    "to": "own",
+    "lv": [
+     1
+    ],
+    "color": "green",
+    "n": 1,
+    "match": {
+     "name": [
+      "God-Sechs",
+      "Six Heaven"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_SYMBOL",
+    "to": "own",
+    "lv": [
+     1
+    ],
+    "color": "white",
+    "n": 1,
+    "match": {
+     "name": [
+      "God-Sechs",
+      "Six Heaven"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_SYMBOL",
+    "to": "own",
+    "lv": [
+     1
+    ],
+    "color": "yellow",
+    "n": 1,
+    "match": {
+     "name": [
+      "God-Sechs",
+      "Six Heaven"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_SYMBOL",
+    "to": "own",
+    "lv": [
+     1
+    ],
+    "color": "blue",
+    "n": 1,
+    "match": {
+     "name": [
+      "God-Sechs",
+      "Six Heaven"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "TREAT_HIGHEST",
+    "to": "own",
+    "lv": [
+     1
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "match": {
+     "name": [
+      "God-Sechs"
+     ],
+     "type": "Spirit"
+    }
+   }
+  ]
+ },
+ {
+  "id": "SD57-CP01",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DECK_TO_TRASH_CORES",
+      "n": 3,
+      "match": {
+       "family": [
+        "Heavenly Demon King",
+        "Evil Shadow",
+        "Clever Machine",
+        "Machine Beast"
+       ],
+       "costGe": 3
+      },
+      "void": true,
+      "max": 15,
+      "fresh": true
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "match": {
+     "family": [
+      "Heavenly Demon King",
+      "Evil Shadow",
+      "Clever Machine",
+      "Machine Beast"
+     ],
+     "costGe": 3
+    },
+    "actions": [
+     {
+      "do": "ORACLE_CORE",
+      "n": 1,
+      "max": 15
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "red",
+     "purple",
+     "green",
+     "yellow",
+     "blue"
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "if": {
+     "attackStep": true
+    },
+    "once": true,
+    "cost": {
+     "nexusToVoid": 2
+    },
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "perSource": "ownSymColors"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "SIX_HEAVEN_COLOR",
+    "to": "self",
+    "lv": [
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD57-RV001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "match": {
+       "exhausted": true
+      },
+      "if": {
+       "symColorsGe": 2
+      }
+     }
+    ]
+   }
+  ],
+  "mechanics": [
+   "Six Heaven Rush"
+  ]
+ },
+ {
+  "id": "SD57-RV002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "bp": 2000,
+    "to": "self",
+    "perSymbolColors": true
+   }
+  ]
+ },
+ {
+  "id": "SD57-RV003",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "alsoMagic": true,
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BP_MINUS",
+     "n": 3000,
+     "zeroDestroy": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "SD57-RV004",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "RETURN_TRASH",
+     "match": {
+      "type": "Spirit",
+      "color": [
+       "purple",
+       "white"
+      ]
+     },
+     "n": 1
+    },
+    {
+     "do": "SUMMON_HAND",
+     "from": "hand",
+     "match": {
+      "name": [
+       "God-Sechs -Type Destroy-"
+      ]
+     },
+     "if": {
+      "trashGe": {
+       "n": 1,
+       "match": {
+        "name": [
+         "The HeavenlyDemonKing God-Sechs"
+        ],
+        "notName": [
+         "-Type",
+         "Sechs X"
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "SD57-RV005",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "kind": "spirit",
+     "to": "hand"
+    },
+    {
+     "do": "DRAW",
+     "n": 1,
+     "if": {
+      "ctrl": {
+       "type": "Spirit",
+       "colors": [
+        "red",
+        "purple"
+       ],
+       "soul": true
+      }
+     }
+    }
+   ]
+  },
+  "burst": {
+   "when": "OPP_ATTACK",
+   "actions": [
+    {
+     "do": "REFRESH_PER_SYMCOLOR"
+    }
+   ],
+   "thenFlash": true
+  }
+ },
+ {
+  "id": "SD57-TX01",
+  "mechanics": [
+   "Six Heaven Rebirth"
+  ],
+  "rebirthTo": "SD57-TX01B",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "types": [
+      "Spirit",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DISCARD_OPP_BURST"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "REBIRTH_FLIP",
+      "ask": true,
+      "lifeTrashSym": 5,
+      "countLe": 5
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD57-X02",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 2,
+      "if": {
+       "symColorsGe": 3
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 2,
+      "if": {
+       "symColorsGe": 3
+      }
+     }
+    ]
+   }
+  ],
+  "targetSummon": {
+   "family": "Heavenly Demon King"
+  }
+ }
+]

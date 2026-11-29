@@ -1,0 +1,246 @@
+[
+ {
+  "id": "CB21-005",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "CB21-005B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] A.T.",
+   "Field (When Attacks/Blocks)",
+   "This Spirit is unaffected by opposing effects, except those of the opposing Spirit with on it.",
+   "[LV1][LV2] (When Attacks)",
+   "This Spirit gains +3000 BP.",
+   "Also, you can target and attack an opposing Spirit.",
+   "[LV2] Rebirth3",
+   "When this Spirit is blocked, if this Spirit is braved to a \"Makinami\"-named Brave, you can refresh and flip this Spirit."
+  ]
+ },
+ {
+  "id": "CB21-008",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "CB21-008B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] A.T.",
+   "Field (When Attacks/Blocks)",
+   "This Spirit is unaffected by opposing effects, except those of the opposing Spirit with on it.",
+   "[LV1][LV2][LV3] Rebirth3",
+   "During either Attack Step, when either your Hand is discarded, or opposing Spirits have remained on the Field by \"remaining on Field\" effects, you can flip this Spirit.",
+   "[LV2][LV3] (When Attacks)",
+   "You can discard a card from your Hand.",
+   "When you've done so, send three cores each from three opposing Grandwalker Nexuses to the Void."
+  ]
+ },
+ {
+  "id": "CB21-013",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "CB21-013B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned)",
+   "By discarding a card from your Hand, draw a card.",
+   "[LV1][LV2][LV3] A.T.",
+   "Field (When Attacks/Blocks)",
+   "This Spirit is unaffected by opposing effects, except those of the opposing Spirit with on it.",
+   "[LV1][LV2][LV3] Rebirth3",
+   "When this Spirit would leave the Field due to the opponent, you can flip it."
+  ]
+ },
+ {
+  "id": "CB21-038",
+  "brave": {
+   "bp": 5000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "During either Attack Step, when this card would be discarded from Hand by your effect, instead of sending it to the Trash, you can pay one cost to summon it.",
+   "During Brave",
+   "Treat this Spirit as having (Soul Core) on it.",
+   "During Brave (Either Attack Step)",
+   "Increase the limit of your “Unit-02”-named Spirit's “BP Destruction effects\" by +5000."
+  ]
+ },
+ {
+  "id": "CB21-039",
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "[LV1] (When Summoned)",
+   "You can draw a card.",
+   "During Brave",
+   "When this Spirit has remained on the Field in exhausted state due to your effects, this Spirit refreshes.",
+   "During Brave",
+   "While this Spirit is Cost 7 or more, this Spirit gains an extra Purple symbol."
+  ]
+ },
+ {
+  "id": "CB21-040",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack or block.",
+   "During Brave (Start of Your Attack Step)",
+   "While braved to any \"Nagisa Kaworu\"-named Brave, you can summon up to two exactly-named \"The Spear of Longinus\" from your Hand/Trash and directly brave them to this Spirit by paying one cost each."
+  ]
+ },
+ {
+  "id": "CB21-041",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack or block.",
+   "During Brave (Your Attack Step)",
+   "While only braved to one exactly-named “Dummy System”, this Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it."
+  ]
+ },
+ {
+  "id": "CB21-042",
+  "brave": {
+   "bp": 7000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Brave (When Attacks)",
+   "During this battle, an opposing exhausted Spirit can't activate its effects, and you can destroy that Spirit. Also, while being braved to two exactly-named \"The Spear of Longinus\", this Spirit can't be blocked by opposing Spirits with four cores or less on them each."
+  ]
+ },
+ {
+  "id": "CB21-045",
+  "mechanics": [
+   "Sortie Rebirth"
+  ],
+  "rebirthTo": "CB21-045B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1]",
+   "Your \"Unit-02\"-named Spirits can't be returned to the Hand/Deck by opposing effects.",
+   "[LV1] Sortie Rebirth",
+   "When your \"Unit-02\"-named Spirit is summoned, you can flip this Nexus.",
+   "When you do, this now-Reborn Brave either brave to your Spirit, or stay in Spirit condition."
+  ]
+ },
+ {
+  "id": "CB21-047",
+  "mechanics": [
+   "Sortie Rebirth"
+  ],
+  "rebirthTo": "CB21-047B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Deployed)",
+   "You can discard three cards from your decktop.",
+   "When you've done so, return a \"NERV\" family Spirit card/Brave card from the Trash to your Hand.",
+   "[LV1] Sortie Rebirth",
+   "When your \"Mark.",
+   "06\"/\"Ikari Shinji\"-named Spirit/Brave/Nexus is summoned/deployed, you can flip this Nexus.",
+   "When you do, this now-Reborn Brave either brave to your Spirit, or stay in Spirit condition."
+  ]
+ },
+ {
+  "id": "CB21-049",
+  "mechanics": [
+   "Sortie Rebirth"
+  ],
+  "rebirthTo": "CB21-049B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (Either Attack Step)",
+   "When an opposing Spirit is exhausted, you can draw a card.",
+   "[LV1] Sortie Rebirth",
+   "When your \"Unit-01\"-named Spirit is summoned, you can flip this Nexus.",
+   "When you do, this now-Reborn Brave either brave to your Spirit, or stay in Spirit condition."
+  ]
+ },
+ {
+  "id": "CB21-050",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Deployed)",
+   "You can put a core from the Void to your Reserve. If you control any “Ikari Shinji”-named Brave, increase the number of cores to be put to your Reserve by +1.",
+   "[LV1] {{rb|Sortie Rebirth|5 Counters or less}}",
+   "When your \"Unit-02\"/\"Unit-05\"/\"Unit-08\"-named Spirit is summoned, you can flip this Nexus. When you do, this now-Reborn Brave either brave to your Spirit, or stay in Spirit condition."
+  ],
+  "rebirthTo": "CB21-050B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ },
+ {
+  "id": "CB21-051",
+  "mechanics": [
+   "Sortie Rebirth"
+  ],
+  "rebirthTo": "CB21-051B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (Either Attack Step)",
+   "When your “Evangelion”-named Spirit is destroyed by the opponent, draw a card.",
+   "[LV1] Sortie Rebirth",
+   "When your \"Unit-00\"-named Spirit is summoned, you can flip this Nexus.",
+   "When you do, this now-Reborn Brave either brave to your Spirit, or stay in Spirit condition."
+  ]
+ },
+ {
+  "id": "CB21-X04",
+  "brave": {
+   "bp": 6000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "[LV1] (Either Attack Step)",
+   "Once per turn, when your Red Spirit is summoned, you can brave this Spirit-condition Brave to that Spirit. When you've done so, send two cores from the Trash to this Spirit.",
+   "During Brave",
+   "Treat this Spirit as having (Soul Core) on it. Also, when your effects destroy opposing Spirits, this Spirit can refresh."
+  ]
+ },
+ {
+  "id": "CB21-X05",
+  "brave": {
+   "bp": 6000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "When your \"Ikari Shinji\"-named Brave is summoned, you can pay one cost to summon this card from the Trash. This effect can only be used once per turn.",
+   "During Brave",
+   "This Spirit can't be destroyed by opposing effects. Also, while braved to any \"Ikari Shinij\"-named Brave, this attacking Spirit is unaffected by opposing effects."
+  ]
+ },
+ {
+  "id": "CB21-X06",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "[LV1] (When Summoned)",
+   "Summon/deploy any number of “Pilot\" family cards from your Hand, without paying the cost.",
+   "During Brave",
+   "Treat this Spirit as having (Soul Core) on it. Also, while you control any exactly-named “Ikari Gendo”, this Spirit can block while exhausted."
+  ]
+ }
+]

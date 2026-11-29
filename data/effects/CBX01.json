@@ -1,0 +1,105 @@
+[
+ {
+  "id": "CBX01-012",
+  "brave": {
+   "bp": 2000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "One copy of this card/Brave can brave to a Spirit you control that's braved to a \"Kira Yamato\", ignoring the number of Braves on it.",
+   "[LV1]",
+   "Including being in Soul State/pre-advent condition, while you control any \"Freedom\", this Spirit-condition Brave is unaffected by opposing effects.",
+   "During Brave (When Attacks/Blocks)",
+   "Once per turn, this Spirit refreshes."
+  ]
+ },
+ {
+  "id": "CBX01-013",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "[LV1] (When Summoned)",
+   "You can summon one \"Kira Yamato\" from the Hand, without paying the cost.",
+   "During Brave (When Attacks)",
+   "Once per turn, by returning another \"Compass\" family Spirit/Brave you control to the deckbottom, this Spirit refreshes."
+  ]
+ },
+ {
+  "id": "CBX01-014",
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "During Brave (When Attacks)",
+   "Put a core from the Void each to this Spirit and a Spirit braved to \"Shinn Asuka\" you control. Also, while this Spirit is Cost 7 or less, this Brave's symbol is fixed as zero."
+  ]
+ },
+ {
+  "id": "CBX01-015",
+  "brave": {
+   "bp": 6000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "[LV1] (When Summoned)",
+   "You can reveal four cards from your decktop. Among them, add a \"Lacus Clyne\", and a \"Compass\" family card to the Hand. Return any remaining cards to the deckbottom.",
+   "During Brave (When Attacks)",
+   "You can return any number of opposing Spirits/Ultimates, up to a total of (this Spirit's BP) BP, to the deckbottom."
+  ]
+ },
+ {
+  "id": "CBX01-016",
+  "brave": {
+   "bp": 5000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "(Can't Stack) During either Attack Step, when your \"Compass\" family Spirit is summoned/Contract Advents, you can immediately summon this card from your Hand by paying one cost.",
+   "During Brave (When Attacks)",
+   "You can target and attack an opposing Spirit. Also, once per turn, when only the opposing Spirit is destroyed via BP comparison, this Spirit can refresh."
+  ]
+ },
+ {
+  "id": "CBX01-017",
+  "brave": {
+   "bp": 6000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "[LV1] (When Summoned)",
+   "(Once per Game: Same Name) If you have four counters or more, you can put a core from the Void to your Life.",
+   "During Brave (Your Attack Step)",
+   "When your \"Compass\" family Spirit attacks, send three cores from an opposing Grandwalker Nexus to the Void, and during that battle, the opponent can't end the Attack Step via effects."
+  ]
+ },
+ {
+  "id": "CBX01-018",
+  "brave": {
+   "bp": 6000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "[LV1] (When Summoned)",
+   "Besides \"Orphee Lam Tao\", put a core from the Void each to every \"Foundation\" family Spirit you control.",
+   "During Brave (When Attacks)",
+   "Once per turn, by exhausting a White-only Spirit you control, refresh this Spirit."
+  ]
+ }
+]

@@ -1,0 +1,260 @@
+[
+ {
+  "id": "BSC47-011",
+  "brave": {
+   "bp": 5000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Spirit Brave (When Attacks/Blocks)",
+   "During this turn, give an opposing Spirit -7000 BP, and destroy it when it is brought to 0 BP. When this effect destroys, draw two cards from the deckbottom, then return a card from your Hand to the decktop.",
+   "During Nexus Brave {{gp|4}} Flash - (Either Attack Step)",
+   "(Send four cores from this Nexus to the Void) During this turn, this Nexus is also treated as a \"Hunter Beast\" family Spirit with [LV1][LV2] 5000 BP, and can only be destroyed by Grandwalker Nexuses."
+  ]
+ },
+ {
+  "id": "BSC47-RV003",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned/Blocks)",
+   "You can reveal four cards from your decktop. Among them, add an exactly-named \"The ZeroRideEmpress Queen-Flawless\" to the Hand, and you can deploy a White Rebirth Nexus card without paying the cost. Return any remaining cards to the deckbottom.",
+   "[LV2] Rebirth3",
+   "When your White-only Spirit blocks/refreshes by an effect, you can flip this Spirit."
+  ],
+  "rebirthTo": "BSC47-RV003B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ },
+ {
+  "id": "BSC47-RV006",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC47-RV007",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3]",
+   "When your “Hunter Beast” family Spirits would leave the Field due to opposing effects, you can return them to your Hand.",
+   "[LV2][LV3] Rebirth3",
+   "When this Spirit would leave the Field due to the opponent, you can flip it."
+  ],
+  "rebirthTo": "BSC47-RV007B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ },
+ {
+  "id": "BSC47-RV009",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned)",
+   "You can deploy a \"Chrownos\" family Nexus card from your Trash, without paying the cost.",
+   "[LV1][LV2] Rebirth3",
+   "When this Spirit would leave the Field by the opponent, you can flip it.",
+   "[LV2] (When Attacks)",
+   "Discard three cards from your decktop, and destroy an opposing Cost 6 or less Spirit."
+  ],
+  "rebirthTo": "BSC47-RV009B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ },
+ {
+  "id": "BSC47-RV010",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned)",
+   "Put a core from the Void to each this Spirit and another \"Chrownos\" family Spirit you control.",
+   "[LV2] Rebirth3",
+   "When your \"Chrownos\" family Spirit reduces the opposing Life, or this Spirit would leave the Field due to the opponent, you can flip it."
+  ],
+  "rebirthTo": "BSC47-RV010B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ },
+ {
+  "id": "BSC47-RV012",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] Rebirth3",
+   "When this Nexus/your \"Chrownos\" family Spirit is destroyed by the opponent, you can flip this Nexus. When you do, you can put a core from your Field/Reserve to this Reborn Spirit.",
+   "[LV1] (Start of Opposing Attack Step)",
+   "When you control only \"Chrownos\" family Spirits/Nexuses, by returning three \"Chrownos\" family cards from your Trash to the deckbottom, during this turn, unless the opponent sends a core from their Reserve to the Trash, they can't attack."
+  ],
+  "rebirthTo": "BSC47-RV012B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ },
+ {
+  "id": "BSC47-RV013",
+  "fxComplete": false,
+  "residual": [
+   "GSTrule",
+   "{{tk|Release:|(Summon/Rebirth of your Cost 3 or more \"Ice Princess\" family Spirit)}}",
+   "◆When the Release condition is fulfilled, you can put one core from the Void to this Nexus.",
+   "[LV1] Rebirth3",
+   "When the number of cores on this Nexus becomes four or more, this Nexus can be flipped (all cores on it are sent to the Void). When it is, this now-Reborn Brave either brave to your Spirit, or stay in Spirit condition.",
+   "Grand Mystery [LV1] (Opposing Attack Step)",
+   "All your \"Ice Princess\" family Spirits gain +5000 BP. Also, when you block for the first time this turn, refresh a Spirit you control."
+  ],
+  "rebirthTo": "BSC47-RV013B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ },
+ {
+  "id": "BSC47-RV014",
+  "fxComplete": false,
+  "residual": [
+   "GSTrule",
+   "{{tk|Release:|(Summon/Rebirth of your Cost 3 or more \"Chrownos\" family Spirit)}}",
+   "◆When the Release condition is fulfilled, you can put one core from the Void to this Nexus.",
+   "[LV1] Rebirth3",
+   "When the number of cores on this Nexus becomes four or more, this Nexus can be flipped (all cores on it are sent to the Void). When it is, this Reborn Brave either brave to your Spirit, or stay in Spirit condition.",
+   "Grand Mystery [LV1]",
+   "Once per turn, when your \"Chrownos\" family Spirit is summoned, draw a card, then discard a card from your Hand."
+  ],
+  "rebirthTo": "BSC47-RV014B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ },
+ {
+  "id": "BSC47-RVTX01",
+  "fxComplete": false,
+  "residual": [
+   "This card has \"Primal\"/\"Supreme Hero\" family.",
+   "Supremacy",
+   "While this card is in your Hand, when an opposing Spirit/Ultimate attacks, you can use the following effect, without paying the cost. Supremacy can only be used once per turn.",
+   "█ Destroy an opposing Nexus, and effects of the destroyed Cost 3 or less Nexus can't activate. When it destroys, after this effect resolves, you can activate this card's Rebirth.",
+   "Rebirth5",
+   "By paying two costs, flip this card. When you do, put any number of cores from your Field/Reserve to this now-Reborn Spirit.",
+   "Flash",
+   "Destroy two opposing 10000 BP or less Spirits/Ultimates."
+  ],
+  "rebirthTo": "BSC47-RVTX01B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ },
+ {
+  "id": "BSC47-RVTX02",
+  "fxComplete": false,
+  "residual": [
+   "Supremacy",
+   "(Once per Turn: Supremacy) While this card is in your Hand, when your Life is reduced by the opponent, you can use the following effect, without paying the cost.",
+   "█ Send three cores from an opposing Spirit/Ultimate to the Reserve, and when depletes, after this effect resolves, you can activate this card's Rebirth.",
+   "Rebirth5",
+   "By paying two costs, flip this card. When you do, put any number of cores from your Field/Reserve to this now-Reborn Spirit.",
+   "Flash",
+   "Destroy two opposing Spirits/Ultimates with three cores or less on them."
+  ],
+  "rebirthTo": "BSC47-RVTX02B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ },
+ {
+  "id": "BSC47-RVTX03",
+  "fxComplete": false,
+  "residual": [
+   "Supremacy",
+   "(Once per Turn: Supremacy) While this card is in your Hand, when your Spirit is depleted/destroyed by the opponent, you can use the following effect, without paying the cost.",
+   "█ Heavy exhaust two opposing Spirits/Ultimates, and when heavily exhausted, after this effect resolves, you can activate this card's Rebirth.",
+   "Rebirth5",
+   "By paying two costs, flip this card. When you do, put any number of cores from your Field/Reserve to this now-Reborn Spirit.",
+   "Flash",
+   "Return an opposing exhausted Spirit/Ultimate to the deckbottom."
+  ],
+  "rebirthTo": "BSC47-RVTX03B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ },
+ {
+  "id": "BSC47-RVTX04",
+  "fxComplete": false,
+  "residual": [
+   "Supremacy",
+   "(Once per Turn: Supremacy) While this card is in your Hand, when your Life is reduced by the opponent, you can use the following effect, without paying the cost.",
+   "█ Return an opposing Spirit/Ultimate to the Hand, and when returned, after this effect resolves, you can activate this card's Rebirth.",
+   "Rebirth5",
+   "By paying two costs, flip this card. When you do, put any number of cores from your Field/Reserve to this now-Reborn Spirit.",
+   "Flash",
+   "During this battle, your Life can't be reduced."
+  ],
+  "rebirthTo": "BSC47-RVTX04B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ },
+ {
+  "id": "BSC47-RVTX05",
+  "fxComplete": false,
+  "residual": [
+   "This card's reduction symbols are also treated as Red/Purple/Green/White/Blue.",
+   "Flash",
+   "During this turn, give an opposing Spirit/Ultimate -7000 BP, and destroy it if it reaches 0 BP.",
+   "Rebirth5",
+   "When this Magic effect destroys any opposing Spirit/Ultimate, you can flip this card. When you do, this Reborn Brave can either brave to a Spirit you control, or remain in Spirit condition by putting a core from your Reserve/Spirit onto it."
+  ],
+  "rebirthTo": "BSC47-RVTX05B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ },
+ {
+  "id": "BSC47-RVTX06",
+  "fxComplete": false,
+  "residual": [
+   "This card has \"Primal\"/\"Supreme Hero\" family.",
+   "Supremacy",
+   "While this card is in your Hand, when your Life is reduced by the opponent, you can use the following effect, without paying the cost. Supremacy can only be used once per turn.",
+   "█ If your Life is seven or less, put a core from the Void to your Life, and if the Life increases, after this effect resolves, you can activate this card's Rebirth.",
+   "Rebirth5",
+   "By paying two costs, flip this card. When you do, put any number of cores from your Field/Reserve to this now-Reborn Spirit.",
+   "Flash",
+   "During this turn, two opposing Spirits/Ultimates can't attack/block."
+  ],
+  "rebirthTo": "BSC47-RVTX06B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ },
+ {
+  "id": "BSC47-RVTX07",
+  "fxComplete": false,
+  "residual": [
+   "This card has \"Primal\"/\"Supreme Hero\" family.",
+   "Supremacy",
+   "While this card is in your Hand, when an opposing Spirit's/Ultimate's (When Summoned) effect activates, you can use the following effect, without paying the cost. Supremacy can only be used once per turn.",
+   "█ Discard five cards from the opposing decktop, and if any Grandwalker Nexus card is discarded, after this effect resolves, you can activate this card's Rebirth.",
+   "Rebirth5",
+   "By paying two costs, flip this card. When you do, put any number of cores from your Field/Reserve to this now-Reborn Spirit.",
+   "Flash",
+   "Destroy an opposing Spirit/Ultimate with the highest cost."
+  ],
+  "rebirthTo": "BSC47-RVTX07B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ }
+]

@@ -1,0 +1,269 @@
+[
+ {
+  "id": "CB29-044",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "During Brave",
+   "While braved to \"Kimaris Vidar\", this Spirit gains an extra Purple symbol.",
+   "During Brave (When Attacks)",
+   "If the opponent doesn't control any Spirit, you can return a \"MS\" family card from your Trash to the Hand. Or, if the opponent controls any Spirit, you can send two cores from any opposing Spirits to the Reserve."
+  ]
+ },
+ {
+  "id": "CB29-045",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "(Can't Stack) When any Purple \"Gundam\" is summoned via an effect, you can summon this card from the Hand/Trash, without paying the cost.",
+   "During Brave (When Attacks)",
+   "While braved to \"Bael\", by sending a core from any opposing Spirit/Nexus to the Trash, this Spirit refreshes."
+  ]
+ },
+ {
+  "id": "CB29-046",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "This card/Brave is also treated as \"Hathaway\".",
+   "(Once per Turn: Same Name) By discarding your entire Hand (at least one card), draw until your Hand is the same as the opposing Hand. You can summon without paying the cost, or Contract Advent a “Xi Gundam” you discarded via this effect.",
+   "During Brave (When Attacks)",
+   "While there are six or more cards on the opposing Field, this Spirit is fixed as having three Green symbols."
+  ]
+ },
+ {
+  "id": "CB29-047",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "[LV1] (When Summoned)",
+   "Once per turn, you can reveal three cards from your decktop. Among them, add an \"Eternal\"/\"Waltfeld Custom\"/\"Lacus\" to the Hand. Return any remaining cards to only the decktop or deckbottom.",
+   "During Brave (When Attacks/Blocks)",
+   "You can activate this Brave's (When Summoned) effect."
+  ]
+ },
+ {
+  "id": "CB29-048",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "(Once per Game: Same Name) During your Main Step, you can summon this card from your Trash.",
+   "During Brave (Opposing Attack Step)",
+   "While braved to \"Akatsuki［Shiranui Equipped］\", your Life can't become 0 due to opposing Cost 10 or less Spirits."
+  ]
+ },
+ {
+  "id": "CB29-049",
+  "brave": {
+   "bp": 5000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "When this card is revealed from your deck, or sent to the Trash, via your \"ZAFT\" family effect, you can add it to the Hand.",
+   "During Brave (When Attacks/Blocks)",
+   "You can reveal a card from your decktop. Among them, add to Hand, or summon/deploy a \"Those Who Carry The SEED Factor\", or a \"ZAFT\"/\"FAITH\" family card. Return any remaining cards to the deckbottom."
+  ]
+ },
+ {
+  "id": "CB29-050",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "When your Spirits braved to \"Shinn Asuka\" would leave the Field due to the opponent, by banishing this card from the Trash, put a core from the Void to one of such Spirits. The Spirit that has cores put onto it via this effect remains on the Field, exhausted.",
+   "[LV1] (When Summoned)",
+   "You can return an opposing Brave to the deckbttom."
+  ]
+ },
+ {
+  "id": "CB29-051",
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "During Brave",
+   "All your exhausted \"School\" family Spirits gain +3000 BP.",
+   "During Brave (Either End Step)",
+   "You can refresh a \"School\" family Spirit you control. When you've done so, return an opposing LV1/LV2 Spirit to the Hand."
+  ]
+ },
+ {
+  "id": "CB29-052",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "[LV1] (When Summoned)",
+   "You can reveal three cards from the decktop. Among them, add \"Ericht\"/\"Suletta\"/\"Quiet Zero\"/\"If You Run, You Gain One\", one of each, to the Hand. Discard any remaining cards.",
+   "During Brave (When Attacks)",
+   "Once per turn, you can refresh a \"Aerial\"/\"Lfrith\"/\"Gundnode\" for every three counters you have."
+  ]
+ },
+ {
+  "id": "CB29-053",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "When this Brave would leave the Field due to effects, you can return it to the decktop or deckbottom.",
+   "During Brave (When Attacks)",
+   "Draw a card from the deckbottom. Then, if you or the opponent control any \"Norea\", you can return up to two opposing non-braved Spirits to the deckbottom."
+  ]
+ },
+ {
+  "id": "CB29-054",
+  "brave": {
+   "bp": 2000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "{{Mirage|Cost 3 ( (Yellow Core))}}",
+   "During Set (Your Attack Step)",
+   "All your Spirits braved to \"Guel\" gain an extra Yellow symbol.",
+   "During Brave (When Attacks)",
+   "Once per turn, if the opponent controls any \"Suletta\"/\"Miorine\", this Spirit can refresh. At the end of battle, you can destroy an opposing Brave/Nexus."
+  ]
+ },
+ {
+  "id": "CB29-055",
+  "brave": {
+   "bp": 6000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "[LV1] Flash - (Your Turn)",
+   "Once per turn, if this Brave is in Spirit condition, you can summon a \"Darilbalde\"/\"Dilanza\"/\"Desultor\"/\"Prodoros\" from your Hand, without paying the cost. When you've done so, during this turn, all your Spirits braved to \"Guel\" gain an extra Yellow symbol.",
+   "During Brave (When Attacks)",
+   "You can target and attack an opposing Spirit. This effect can't be prevented by opposing effects."
+  ]
+ },
+ {
+  "id": "CB29-056",
+  "brave": {
+   "bp": 1000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "When your \"Qan［T］\" is summoned/advents, you can summon this card from the Trash, without paying the cost.",
+   "One copy of this card/Brave can brave to a Spirit you control that's braved to \"Setsuna\", ignoring the number of Braves on it.",
+   "During Brave (Your Attack Step)",
+   "Change the \"25 cards\" written on your Quantum Burst to \"20 cards\"."
+  ]
+ },
+ {
+  "id": "CB29-057",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "During Brave",
+   "Once per turn, when opposing Spirits are destroyed by this Spirit, you can refresh this Spirit.",
+   "During Brave (When Attacks)",
+   "Once per turn, by returning two Cost 5 or more \"CB\"/\"Federation\" family cards from your Trash to the deckbottom, put a core from the Void to any of your Spirits."
+  ]
+ },
+ {
+  "id": "CB29-058",
+  "brave": {
+   "bp": 5000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "During Brave (When Attacks)",
+   "Draw two cards, then discard a card from your Hand.",
+   "During Brave (When Attacks)",
+   "You can refresh an opposing Spirit. Also, opposing Spirits must block if possible."
+  ]
+ },
+ {
+  "id": "CB29-059",
+  "brave": {
+   "bp": 6000,
+   "costGe": 6
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "[LV1] (When Summoned)",
+   "You can draw two cards. When you've done so, discard a card from your Hand. Then, including being in pre-advent condition, if you control any \"Gundam\" Contract Spirits, (Once per Turn: Same Name) your counters +2.",
+   "During Advent & During Brave (When Attacks)",
+   "(Once per Turn: Same Name) While braved to \"Qan［T］\", when this Spirit's effect destroys any opposing Spirits/Ultimates, you can send two opposing Lives to the Trash."
+  ]
+ },
+ {
+  "id": "CB29-060",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "(Can't Stack) When your \"Zabanya\" is summoned via an effect, you can immediately summon this card from the Hand/Trash, without paying the cost, directly braving to that Spirit.",
+   "During Brave (Either Attack Step)",
+   "Increase the limit of this Spirit's \"Cost Destruction effect\" by +3. Also, once per turn, when opposing Spirits have remained on the Field via \"remain on Field\" effects, you can destroy every opposing Spirit with a cost equal or inferior to one of such Spirit's."
+  ]
+ },
+ {
+  "id": "CB29-X09",
+  "brave": {
+   "bp": 6000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "[LV1] (When Summoned)",
+   "You can draw two cards from the deckbottom.",
+   "During Brave",
+   "While braved to a Yellow \"Gundam\" Spirit, when your Life is reduced, you can refresh this Spirit. Also, once per turn, besides the (Soul Core), you can send a core from this Spirit to the Life.",
+   "During Brave (When Attacks)",
+   "Unless the opponent returns a LV1 Spirit they control to the Hand, they can't block."
+  ]
+ }
+]

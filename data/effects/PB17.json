@@ -1,0 +1,87 @@
+[
+ {
+  "id": "PB17-X02",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "types": [
+      "Spirit",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "color": "yellow",
+    "n": 6,
+    "replace": true,
+    "if": {
+     "ctrl": {
+      "type": "Spirit",
+      "name": "Pentan",
+      "n": 6
+     }
+    }
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Pentan"
+     ]
+    },
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 6000,
+      "zeroDestroy": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "PB17-X04",
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust, and when in Spirit condition, can't attack or block.",
+   "When Braved on Left/Right (When Attacks) During this turn, give an opposing Spirit -5000 BP. Destroy the Spirit whose BP was brought to 0 by this effect. Also, when this Brave is braved with \"Pentan\"-named Spirits on both sides, this Spirit can't be blocked by opposing LV2/LV3 Spirits."
+  ],
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "PB17-X05",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] Reload You can Advent onto this Spirit-condition Brave. When Advent onto this Brave, you can Brave this pre-Advent card to that Spirit.",
+   "When Braved Flash - (When Attacks) By exhausting one \"Pentan\"-named Spirit you control, return an opposing Spirit to the Hand."
+  ],
+  "brave": {
+   "bp": 5000,
+   "costGe": 3
+  }
+ }
+]

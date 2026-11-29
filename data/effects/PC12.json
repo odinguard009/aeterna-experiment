@@ -1,0 +1,42 @@
+[
+ {
+  "id": "PC12-001",
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "(Once Per Turn: Same Name) During either Attack Step, when your \"Evangelion\" is summoned, this card in Hand can be summoned without paying the cost.",
+   "During Brave Treat this Spirit as having the (Soul Core) on it.",
+   "During Brave (When Attacks/Blocks) You can draw a card. Then, by discarding a card from your Hand, draw a card."
+  ],
+  "brave": {
+   "bp": 5000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "PC12-002",
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "{{Mirage|Cost 3 ((Purple Core)(Red Core))}} During Set Flash - (Opposing Attack Step) You can summon a \"NERV\" family card with reduction symbols of two or more colors from your Hand, treating all reduction symbols as fulfilled. When you've done so, after this effect resolves, summon this Mirage without paying the cost.",
+   "During Brave While this Spirit is Cost 7 or less, this Brave is fixed at zero symbols."
+  ],
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "PC12-003",
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "During Brave Treat this Spirit as having (Soul Core) on it.",
+   "During Brave (When Attacks/Blocks) Send every core from an opposing Cost 4 or less Grandwalker Nexus to the Void. Or, send two cores from an opposing Spirit to the Reserve. If this Spirit is Cost 10 or more, this effect sends +2 cores to the Reserve."
+  ],
+  "brave": {
+   "bp": 5000,
+   "costGe": 3
+  }
+ }
+]

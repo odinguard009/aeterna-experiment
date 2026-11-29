@@ -1,0 +1,111 @@
+[
+ {
+  "id": "SD37-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD37-003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "ATTACK_SPIRIT"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD37-004",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 5000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD37-012",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Life is reduced}}",
+   "Destroy any number of opposing Spirits/Ultimates up to a total of 7000 BP.",
+   "Then, by paying the cost, activate this card's Main effect.",
+   "Main",
+   "Draw two cards.",
+   "Then, you can reveal three cards from your decktop.",
+   "Among them, add a Spirit card with Advent to your Hand.",
+   "Discard any remaining cards."
+  ]
+ },
+ {
+  "id": "SD37-013",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY_BRAVE"
+    },
+    {
+     "do": "DESTROY",
+     "bpLe": 6000
+    }
+   ]
+  }
+ }
+]

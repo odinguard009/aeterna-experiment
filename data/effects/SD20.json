@@ -1,0 +1,217 @@
+[
+ {
+  "id": "SD20-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "colors": [
+     "white"
+    ],
+    "symbol": true,
+    "color": true
+   }
+  ]
+ },
+ {
+  "id": "SD20-003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 3000
+     },
+     {
+      "do": "BP_PLUS",
+      "n": 3000,
+      "if": {
+       "lifeLe": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD20-004",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "red"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "SD20-006",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "bpLe": 5000
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "bpLe": 5000,
+      "if": {
+       "lifeLe": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD20-007",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 4000,
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "lifeLe": 3
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DISCARD_OPP_BURST"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD20-013",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 3000
+  }
+ },
+ {
+  "id": "SD20-015",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "BOUNCE_OPP",
+        "to": "hand",
+        "kind": "spirit",
+        "costLe": 3,
+        "all": true
+       }
+      ],
+      [
+       {
+        "do": "BOUNCE_OPP",
+        "to": "hand",
+        "kind": "spirit",
+        "match": {
+         "noBrave": true
+        }
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "SD20-016",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "to": "hand",
+     "kind": "spirit"
+    },
+    {
+     "do": "REFRESH_SPIRIT"
+    }
+   ]
+  }
+ }
+]

@@ -1,0 +1,209 @@
+[
+ {
+  "id": "CB17-019",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "CB17-019B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned)",
+   "Draw a card.",
+   "Then, you can put a \"Machine\" & \"Machine Beast\" family Spirit card from your Trash onto the Removed Zone.",
+   "[LV2][LV3] Rebirth3",
+   "When this Spirit attacks, if there's any \"Machine\" & \"Machine Beast\" family Spirit card in your Removed Zone, you can flip this Spirit."
+  ]
+ },
+ {
+  "id": "CB17-045",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "CB17-045B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned/Attacks)",
+   "Once per turn, you can activate the Flash effect of a \"Dark Artes\" family Magic card from your Trash, without paying the cost.",
+   "When you've done so, return that card to the Hand.",
+   "[LV2][LV3] Rebirth3",
+   "When this Spirit attacks, by destroying another \"Dark Artes\" family Spirit, flip this Spirit."
+  ]
+ },
+ {
+  "id": "CB17-056",
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "Destroy an opposing Nexus. When summoned by an effect, the effects of the Nexus destroyed by this effect can't activate.",
+   "During Brave (When Attacks)",
+   "Destroy an opposing 7000 BP or less Spirit, and draw a card. Also, if braved to an originally Cost 6 or more Spirit, this Spirit gains an extra Red symbol."
+  ]
+ },
+ {
+  "id": "CB17-057",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "CB17-057B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "During this turn, every \"Kamen\" & \"Fencer\" family Spirit you control is treated as being on its highest level.",
+   "[LV1] Rebirth3",
+   "When your Red Cost 5 or more Spirit attacks, you can flip this Spirit-condition Brave.",
+   "During Brave Rebirth3",
+   "At the end of this Spirit's battle, you can separate and flip this Brave."
+  ]
+ },
+ {
+  "id": "CB17-058",
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "(Once per Turn: Same Name) When your \"Eternal\" Spirit is summoned, you can return this card from your Trash to the Hand.",
+   "During Brave (When Attacks)",
+   "The effects of every opposing Spirit/Ultimate can't activate, and either send two cores from an opposing Spirit/Ultimate to the Reserve, or send three cores, besides (Soul Core), from the opposing Reserve to the Trash."
+  ]
+ },
+ {
+  "id": "CB17-059",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "Send two cores from an opposing Spirit to the Reserve, and when depletes, draw a card. When summoned by an effect, instead, send three cores from an opposing Spirit to the Reserve, and when depletes, draw a card.",
+   "During Brave",
+   "This Spirit's symbols are also treated as Red."
+  ]
+ },
+ {
+  "id": "CB17-060",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Brave (When Attacks)",
+   "Send a core from any opposing Spirit to the Reserve, and destroy it when its number of cores becomes one. If braved to an originally Cost 6 or more Spirit, instead, send two cores from any opposing Spirits to the Reserve, and destroy them when the number of cores on each of them becomes two or less."
+  ]
+ },
+ {
+  "id": "CB17-061",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "One and only one copy of this card/Brave can brave to a \"Saber\"-named Spirit you control, ignoring the number of Braves on it.",
+   "During Brave",
+   "This Spirit's symbols are also treated as Red.",
+   "During Brave (When Attacks)",
+   "During this turn, this Spirit can't be blocked by opposing LV1 Spirits."
+  ]
+ },
+ {
+  "id": "CB17-062",
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "When your \"Core Medal\"-named pre-Rebirth Nexus is reborn, you can summon this card from the Trash without paying the cost to directly brave to that Reborn Spirit. This effect can only be used once per turn.",
+   "During Brave (When Attacks)",
+   "Put a core from the Void to this Spirit or a Nexus you control. Also, if braved to a \"Latoratar\"-named Spirit, destroy an opposing Cost 8 or less Spirit."
+  ]
+ },
+ {
+  "id": "CB17-066",
+  "mechanics": [
+   "Zero Rebirth"
+  ],
+  "rebirthTo": "CB17-066B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Deployed)",
+   "Put a core from the void to another “Core Medal”-named Nexus you control.",
+   "[LV1] Zero Rebirth",
+   "When this Nexus/your “OOO\"-named Spirit would leave the Field due to opposing effects, you can flip this Nexus.",
+   "When you do, you can put one core from your Field/Reserve to this now Reborn Spirit."
+  ]
+ },
+ {
+  "id": "CB17-067",
+  "mechanics": [
+   "Zero Rebirth"
+  ],
+  "rebirthTo": "CB17-067B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] Zero Rebirth",
+   "When your Life is reduced, or this Nexus would leave the Field due to opposing effects, you can flip this Nexus.",
+   "When you do, you can put one core from your Field/Reserve to this now Reborn Spirit.",
+   "[LV1]",
+   "While your \"OOO\"-named Spirit is attacking, the opponent can't activate the Burst effects of Spirit cards."
+  ]
+ },
+ {
+  "id": "CB17-068",
+  "mechanics": [
+   "Zero Rebirth"
+  ],
+  "rebirthTo": "CB17-068B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Deployed)",
+   "You can reveal two cards from your decktop.",
+   "Among them, add an \"OOO\"/\"Ankh\"/\"Medal\"-named card to the Hand.",
+   "Discard any remaining cards.",
+   "[LV1] Zero Rebirth",
+   "When your Life is reduced, or this Nexus would leave the Field due to opposing effects, it can be flipped.",
+   "When you do, you can put one core from your Field/Reserve to this Reborn Spirit."
+  ]
+ },
+ {
+  "id": "CB17-069",
+  "mechanics": [
+   "Zero Rebirth"
+  ],
+  "rebirthTo": "CB17-069B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] Zero Rebirth",
+   "When this Nexus/your “OOO\"-named Spirit would leave the Field due to opposing effects, you can flip this Nexus.",
+   "When you do, you can put one core from your Field/Reserve to this now Reborn Spirit.",
+   "[LV1]",
+   "Besides your exactly-named \"Sai, Gorilla, Zou Core Medal\", all \"Core Medal\"-named Nexuses and exactly-named \"Henshin!!",
+   "Kamen Rider OOO\" you control can't be destroyed by opposing effects."
+  ]
+ },
+ {
+  "id": "CB17-070",
+  "mechanics": [
+   "Zero Rebirth"
+  ],
+  "rebirthTo": "CB17-070B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] Zero Rebirth",
+   "When your \"OOO\"-named Spirit attacks, or this Nexus would leave the Field due to opposing effects, you can flip this Nexus.",
+   "When you do, you can put one core from your Field/Reserve to this now Reborn Spirit.",
+   "[LV1] Flash - (Either Attack Step)",
+   "By discarding a Blue card from your Hand, draw two cards.",
+   "Then, discard a card from your Hand.",
+   "This effect can only be used once per turn."
+  ]
+ }
+]

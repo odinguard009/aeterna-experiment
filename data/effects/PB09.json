@@ -1,0 +1,44 @@
+[
+ {
+  "id": "PB09-002",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] Rebirth5 When this Spirit attacks, or would leave the Field due to the opponent, you can flip it.",
+   "[LV2] This Spirit is unaffected by opposing Spirit/Nexus effects, and can block while exhausted."
+  ],
+  "rebirthTo": "PB09-002B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ },
+ {
+  "id": "PB09-003",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Rebirth5 During either Attack Step, when your Life is reduced, or any Spirit is summoned via your effects, this Spirit can be flipped.",
+   "[LV1][LV2][LV3] When you count the number of Spirits via your Spirit effects, this Spirit is treated as two Spirits.",
+   "[LV2][LV3] This Spirit is unaffected by opposing Spirit/Nexus effects."
+  ],
+  "rebirthTo": "PB09-003B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ },
+ {
+  "id": "PB09-004",
+  "fxComplete": false,
+  "residual": [
+   "This card/Nexus's reduction symbols are also treated as Red/Purple/Green/White/Blue, and its (When Deployed) effect is unaffected by opposing effects.",
+   "[LV1] Rebirth5",
+   "When your \"Magoichi\"/\"Agrs\"/\"Kirika\"-named Spirit attacks, or when this Nexus would leave the Field due to an opposing effect, you can flip this Nexus, putting your onto it.",
+   "[LV1] (When Deployed)",
+   "You can reveal four cards from your decktop. Among them, you can summon/deploy a \"Magoichi\"/\"Agrs\"/\"Kirika\"-named card without paying the cost. Return any remaining card(s) to the deckbottom. However, any (When Summoned/Deployed) effects of the Spirit/Nexus can't activate.",
+   "[LV1] (Your Main Step)",
+   "By paying two costs, activate this Nexus's (When Deployed) effect. This effect can only be used once per turn."
+  ],
+  "rebirthTo": "PB09-004B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ }
+]

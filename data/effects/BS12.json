@@ -1,0 +1,1077 @@
+[
+ {
+  "id": "BS12-001",
+  "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     2,
+     3
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS12-003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLeSelf": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS12-006",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 10000
+     }
+    ],
+    "braved": true
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (Your Attack Step) Every Spirit-condition Brave with no symbols you control and Brave Spirit with one symbol you control gains an extra Red symbol."
+  ]
+ },
+ {
+  "id": "BS12-007",
+  "mechanics": [
+   "Tribute"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Tribute|Astral Soul &rarr; Void}} After paying for the summoning cost, you must send all cores from an \"Astral Soul\" family Spirit you control to the Void.",
+   "[LV1][LV2][LV3] (When Summoned) Destroy two opposing Spirits with one symbol.",
+   "When Braved [LV2][LV3] (When Brave Attacks) Destroy an opposing Spirit with two symbols."
+  ]
+ },
+ {
+  "id": "BS12-008",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 3000,
+      "per": {
+       "type": "Spirit",
+       "family": "Ancient Dragon"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "ATTACK_SPIRIT",
+      "highest": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS12-013",
+  "mechanics": [
+   "Immortality"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Immortality|Cost 5/6}} (Either Attack Step) You can summon this Spirit card from the Trash when your Cost 5/6 Spirit is destroyed.",
+   "[LV1][LV2][LV3] Curse (When Attacks) Destroy an opposing Spirit that blocked this Spirit at the end of battle."
+  ]
+ },
+ {
+  "id": "BS12-015",
+  "mechanics": [
+   "Tribute"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Tribute|Astral Soul &rarr; Void}} After paying for the summoning cost, you must send all cores from an \"Astral Soul\" family Spirit you control to the Void.",
+   "[LV1][LV2][LV3] (When Summoned) By sending three cores from your Field to the Void, send four cores from the opposing Field to the Void.",
+   "When Braved [LV2][LV3] (When Destroyed) Each player targets one of their Spirits. Destroy all Spirits that aren't targeted."
+  ]
+ },
+ {
+  "id": "BS12-017",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Parasite",
+      "Shell Insect",
+      "Shellman"
+     ]
+    },
+    "lv": [
+     1,
+     2
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS12-019",
+  "mechanics": [
+   "High Speed"
+  ],
+  "highSpeed": true,
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) Separate a Brave from an opposing battling Brave Spirit, and only the Spirit would continue the battle. However, the opponent decides how to move the core when separates."
+  ]
+ },
+ {
+  "id": "BS12-021",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "perSource": "own",
+      "perMatch": {
+       "type": "Spirit",
+       "family": "Shellman"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Parasite",
+      "Shell Insect",
+      "Shellman"
+     ]
+    },
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS12-024",
+  "mechanics": [
+   "Tribute"
+  ],
+  "effects": [
+   {
+    "trigger": "ALLY_BATTLE_WIN",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Astral Deity",
+      "Astral Soul"
+     ],
+     "noUlt": true
+    },
+    "actions": [
+     {
+      "do": "REFRESH",
+      "to": "subject"
+     }
+    ],
+    "if": {
+     "step": "ATTACK"
+    },
+    "braved": true
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Tribute|Astral Soul &rarr; Void}} After paying for the summoning cost, you must send all cores from an \"Astral Soul\" family Spirit you control to the Void.",
+   "[LV1][LV2][LV3] (When Summoned) You can summon a Brave card and a Green Spirit card from your Hand, without paying the cost."
+  ]
+ },
+ {
+  "id": "BS12-025",
+  "mechanics": [
+   "Heavy Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "from": {
+     "colors": [
+      "red"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS12-027",
+  "mechanics": [
+   "Heavy Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "colors": [
+      "purple"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] Either player's Life can't be reduced by attacks of Cost 0/1/3 Spirits.",
+   "[LV2] (Opposing Turn) All your [The MoonlightDragonDeity Lunatech-Strikewurm] are also treated as Purple/Green Spirits."
+  ]
+ },
+ {
+  "id": "BS12-028",
+  "mechanics": [
+   "Heavy Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "colors": [
+      "white"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "match": {
+     "color": "white"
+    },
+    "if": {
+     "step": "MAIN",
+     "oppTurn": true
+    },
+    "from": {
+     "types": [
+      "Brave"
+     ]
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS12-029",
+  "mechanics": [
+   "Armor",
+   "Ice Wall"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "from": {
+     "colors": [
+      "purple",
+      "white"
+     ],
+     "types": [
+      "Spirit",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "MAGIC_WALL",
+    "to": "self",
+    "colors": [
+     "green",
+     "yellow"
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS12-030",
+  "mechanics": [
+   "Heavy Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "colors": [
+      "purple",
+      "green"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "own",
+    "match": {
+     "color": "white"
+    },
+    "lv": [
+     2
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    },
+    "braved": true
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS12-031",
+  "mechanics": [
+   "Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "colors": [
+      "green"
+     ],
+     "types": [
+      "Spirit",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When Braved [LV2] Give all your Spirits this Spirit's Armor."
+  ]
+ },
+ {
+  "id": "BS12-032",
+  "mechanics": [
+   "Ice Wall"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{iw|Purple/Green/White/Yellow}} (Opposing Turn) When the opponent uses a Purple/Green/White/Yellow Magic effect, by exhausting this Spirit, negate that effect.",
+   "[LV2][LV3] When you use this Spirit's Ice Wall effect, by sending a core from this Spirit to your Trash, refresh this Spirit."
+  ]
+ },
+ {
+  "id": "BS12-035",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "RESERVE_TO_LIFE",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS12-038",
+  "mechanics": [
+   "Holy Life"
+  ],
+  "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ],
+    "lv": [
+     3
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "CANT_BLOCK_PER",
+      "per": {
+       "family": [
+        "Divine Spirit"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS12-040",
+  "mechanics": [
+   "Tribute"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Tribute|Astral Soul &rarr; Void}} After paying for the summoning cost, you must send all cores from an \"Astral Soul\" family Spirit you control to the Void.",
+   "[LV1][LV2][LV3] When the opponent uses a Magic effect, return an opposing Spirit to the Hand.",
+   "When Braved [LV2][LV3] When opposing Spirits are returned to the Hand, for each Spirit returned, put one core from the Void to your Life."
+  ]
+ },
+ {
+  "id": "BS12-047",
+  "mechanics": [
+   "Tribute"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Tribute|Astral Soul &rarr; Void}} After paying for the summoning cost, you must send all cores from an \"Astral Soul\" family Spirit you control to the Void.",
+   "[LV1][LV2][LV3] (When Summoned) During the next (Opposing Refresh Step), the opponent can only return three cores from their Trash to their Reserve.",
+   "When Braved [LV2][LV3] When the opponent pays the cost for Magic cards, the cores can't be paid from their Field."
+  ]
+ },
+ {
+  "id": "BS12-048",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_EVERY",
+      "costLe": 11,
+      "opposing": true,
+      "match": {
+       "hasBrave": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS12-049",
+  "brave": {
+   "bp": 4000,
+   "family": [
+    "Astral Deity",
+    "Galaxian",
+    "Astral Soul"
+   ]
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) Destroy an opposing 6000 BP or less Spirit. Or, negate the effect of every opposing active \"Seal\"-named Magic."
+  ]
+ },
+ {
+  "id": "BS12-050",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "nexus": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When Braved Flash - By exhausting a Spirit you control, during this turn, this Spirit gains +3000 BP."
+  ]
+ },
+ {
+  "id": "BS12-051",
+  "brave": {
+   "bp": 3000,
+   "family": [
+    "Astral Deity",
+    "Galaxian",
+    "Astral Soul"
+   ]
+  },
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Astral Deity",
+        "Galaxian",
+        "Astral Soul"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS12-052",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) Destroy any number of Spirits you control, and draw a card for each Spirit destroyed. However, any (When Destroyed) effects of those Spirits can't activate.",
+   "When Braved (When Destroyed) By discarding a card from your Hand, this Spirit returns to the Field, exhausted."
+  ]
+ },
+ {
+  "id": "BS12-053",
+  "brave": {
+   "bp": 2000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) You can discard your entire Hand (at least one card). When you've done so, draw cards from your deck equal to the number of cards in the opposing Hand.",
+   "During Brave When the opponent draws, refresh this Spirit."
+  ]
+ },
+ {
+  "id": "BS12-054",
+  "brave": {
+   "bp": 3000,
+   "family": [
+    "Astral Deity",
+    "Galaxian",
+    "Astral Soul"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "type": "Spirit",
+       "color": [
+        "green",
+        "white"
+       ]
+      },
+      "from": "hand",
+      "noFx": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "oppChooses": true
+     }
+    ],
+    "braved": true
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS12-055",
+  "brave": {
+   "bp": 4000,
+   "family": [
+    "Astral Deity",
+    "Galaxian",
+    "Astral Soul"
+   ]
+  },
+  "mechanics": [
+   "Heavy Armor"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) During this turn, the Spirit braved with this Brave can't be blocked.",
+   "When Braved {{ha|Purple/Yellow}} This Spirit is unaffected by opposing Purple/Yellow Spirit/Brave/Nexus/Magic effects."
+  ]
+ },
+ {
+  "id": "BS12-056",
+  "brave": {
+   "bp": 4000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "When your Life is reduced by opposing Spirit, if your Life is three or less, you can summon this Brave card from the Hand, without paying the cost.",
+   "When Braved (When Blocks) Exhaust two opposing Spirits."
+  ]
+ },
+ {
+  "id": "BS12-057",
+  "brave": {
+   "bp": 2000,
+   "costGe": 2
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) Summon three Cost 2 Spirit cards from your Trash, without paying the cost.",
+   "When Braved When the number of cores on this Spirit is brought to zero by an opposing Spirit/Brave/Magic effect, this Spirit is treated as being destroyed at its highest level."
+  ]
+ },
+ {
+  "id": "BS12-058",
+  "brave": {
+   "bp": 3000,
+   "family": [
+    "Astral Deity",
+    "Galaxian",
+    "Astral Soul"
+   ]
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) Return a Magic card from your Trash to the Hand.",
+   "When Braved (When This Spirit Brave Attacks) When you use a Magic card, after the effect resolves, during this battle, the LV1/LV2/LV3 BP of the blocking opposing Spirits is treated as 2000."
+  ]
+ },
+ {
+  "id": "BS12-059",
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved Treat this Spirit as a Spirit with no printed effects."
+  ]
+ },
+ {
+  "id": "BS12-060",
+  "brave": {
+   "bp": 5000,
+   "family": [
+    "Astral Deity",
+    "Galaxian",
+    "Astral Soul"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 3
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 2,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS12-063",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "match": {
+     "family": [
+      "Zombie"
+     ],
+     "noUlt": true
+    },
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS12-074",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 2000
+    },
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "REVEAL_PICK",
+       "n": 3,
+       "match": {
+        "family": [
+         "Galaxian",
+         "Astral Soul",
+         "Astral Dragon"
+        ],
+        "typeAny": [
+         "Spirit",
+         "Brave"
+        ]
+       },
+       "rest": "trash",
+       "all": true
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS12-076",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "by": {
+    "FLASH": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "DESTROY_BRAVE"
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "BS12-077",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 2000
+    },
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "GRANT_FX",
+       "to": "all",
+       "until": "turn",
+       "match": {
+        "family": [
+         "Parasite",
+         "Shell Insect",
+         "Shellman"
+        ]
+       },
+       "fx": {
+        "trigger": "ATTACKS",
+        "actions": [
+         {
+          "do": "CHOOSE_ONE",
+          "options": [
+           [
+            {
+             "do": "VOID_TO_RESERVE",
+             "n": 1
+            }
+           ],
+           [
+            {
+             "do": "VOID_TO_SELF",
+             "n": 1
+            }
+           ]
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS12-078",
+  "trashUnaffected": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 3000
+  },
+  "fxComplete": false,
+  "residual": [
+   "Main Exhaust an opposing Spirit. Until (Your End Step) occurs five times, that Spirit can't refresh. After this effect resolves, put five cores from the Void beside your deck, and send one core to the Void on each of (Your End Step). Besides via this effect, these cores can't be used."
+  ]
+ },
+ {
+  "id": "BS12-082",
+  "trashUnaffected": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 5000
+  },
+  "fxComplete": false,
+  "residual": [
+   "Main Put cores from the Void to your Life until it reaches seven. This effect can only be used if you control seven or more \"Divine Spirit\" family Spirits."
+  ]
+ },
+ {
+  "id": "BS12-084",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "costRank": "lowest"
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS12-X01",
+  "mechanics": [
+   "Clash"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "MUST_BLOCK",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2][LV3] (When Attacks) When blocked, compare the symbols of the blocking opposing Spirit to this Spirit's, and for each symbol more on this Spirit, send an opposing Life to their Reserve.",
+   "[LV3] (When Attacks) When comparing symbols with this Spirit's effect, this Spirit gains an extra Red symbol for each \"Astral Deity\"/\"Galaxian\" family Spirit you control."
+  ]
+ },
+ {
+  "id": "BS12-X04",
+  "mechanics": [
+   "Heavy Armor"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{ha|Variable}} This Spirit is unaffected by opposing Spirit/Brave/Nexus/Magic effects of the color(s) this Spirit currently has.",
+   "[LV1][LV2][LV3] (Opposing Attack Step) When an opposing Spirit attacks, this Spirit refreshes.",
+   "During Brave [LV2][LV3] (When Attacks/Blocks) Return an opposing Spirit with BP equal or inferior to this Spirit's to the Hand."
+  ]
+ }
+]

@@ -1,0 +1,17 @@
+[
+ {
+  "id": "PB14-X01",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS54-TX04B",
+  "fxComplete": false,
+  "residual": [
+   "Flash",
+   "During this turn, give an opposing Spirit/Ultimate -7000 BP, and destroy it if it reaches 0 BP.",
+   "Rebirth5",
+   "When this Magic effect destroys any opposing Spirit/Ultimate, you can flip this card.",
+   "When you do, this Reborn Brave can either brave to a Spirit you control, or remain in Spirit condition by putting a core from your Reserve/Spirit onto it."
+  ]
+ }
+]

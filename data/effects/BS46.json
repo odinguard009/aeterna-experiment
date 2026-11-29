@@ -1,0 +1,1572 @@
+[
+ {
+  "id": "BS46-007",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "per": {
+     "type": "Spirit",
+     "family": "Emperor Beast"
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 5000
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Attacks) You can target and attack an opposing Spirit/Ultimate. This effect can't be prevented by \"Armor\"-named effects."
+  ]
+ },
+ {
+  "id": "BS46-013",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLeSelf": true
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 5000,
+    "to": "own",
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "match": {
+     "family": [
+      "Terra Dragon"
+     ]
+    },
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS46-014",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "While there is any \"Emperor Beast\" family Spirit card in your Trash, this set card is unaffected by opposing effects.",
+   "{{Burst|After your Spirit is Destroyed by the Opponent}}",
+   "Destroy an opposing Spirit/Ultimate with two symbols or less.",
+   "After this effect resolves, summon this card without paying the cost.",
+   "[LV2][LV3] (When Attacks)",
+   "You can reveal a card from your decktop.",
+   "If it's either a \"Z\"-named Spirit card, or a Magic card, this Spirit refreshes.",
+   "Add the revealed card to your Hand."
+  ]
+ },
+ {
+  "id": "BS46-016",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS46-027",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "While there is any \"Ogre Wizard\" family Spirit card in your Trash, this set card is unaffected by opposing effects.",
+   "{{Burst|After your Spirit is Destroyed by the Opponent}} You can summon up to two Cost 4/5 \"Ogre Wizard\" family Spirit cards from your Hand/Trash, paying one cost for each. After this effect resolves, summon this card without paying the cost.",
+   "[LV2][LV3] (When Attacks/Blocks) Send two cores from any opposing Spirits/Ultimates to their Reserve."
+  ]
+ },
+ {
+  "id": "BS46-029",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When this set card is discarded by the opponent, you can activate it, ignoring the Burst condition.",
+   "{{Burst|After your Spirit/Ultimate Is destroyed by the Opponent}}",
+   "You can summon up to two Cost 6/7/8 \"Dark Snake\" family Spirit cards/Ultimate cards from your Trash, paying one cost for each.",
+   "After this effect resolves, summon this card without paying the cost.",
+   "[LV2][LV3] (Your Attack Step)",
+   "When your \"Dark Snake\" family Spirit is summoned, you can draw a card."
+  ]
+ },
+ {
+  "id": "BS46-031",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Depleted/Destroyed by the Opponent) You can reveal the top card of your Deck. If it's a \"Winged Beast\" family Spirit/Ultimate/Brave card, you can pay one cost to summon it. Remaining cards are returned to either the top or bottom of your deck."
+  ]
+ },
+ {
+  "id": "BS46-032",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] When this Spirit is destroyed by opposing effects, by putting one core from the Void to this Spirit, it remains on the Field, exhausted.",
+   "[LV2] (Opposing Attack Step) When your Life is reduced by an opposing effect, put one core from the Void to either your Life or this Spirit."
+  ]
+ },
+ {
+  "id": "BS46-033",
+  "handUnaffected": true,
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_REMOVE_HAND_RANDOM",
+      "thenVoidSelf": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS46-037",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BURST_ON_DISCARD",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ],
+  "handUnaffected": true,
+  "burst": {
+   "when": "OPP_ATTACK",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "EXHAUST_OPP",
+     "n": 2
+    },
+    {
+     "do": "BP_PLUS",
+     "n": 10000,
+     "to": "own",
+     "match": {
+      "family": [
+       "Blade Beast"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS46-039",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "alsoDepleted": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS46-040",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "This card in Removed Zone is unaffected by opposing effects.",
+   "Flash - {{Accel|Cost 3 ()}} Put a core from the Void to your Trash. After this effect resolves, put this card onto the Removed Zone.",
+   "[LV1][LV2][LV3] (Either Attack Step) When the opponent uses a White/Yellow Magic card, before the effect activates, by exhausting another \"Android\" family Spirit you control, immediately negate that effect."
+  ]
+ },
+ {
+  "id": "BS46-043",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_DESTROY",
+    "lv": [
+     1,
+     2
+    ],
+    "to": "own",
+    "match": {
+     "family": [
+      "Investigator"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS46-045",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "per": {
+     "type": "Spirit",
+     "colors": [
+      "white"
+     ]
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "bpLeSelf": true,
+      "to": "hand",
+      "kind": "spirit"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS46-047",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash- {{Accel|Cost 4 ()}}",
+   "Return an opposing Spirit/Ultimate to the Hand.",
+   "After this effect resolves, put this card face-up onto the Removed Zone.",
+   "[LV1][LV2] (When Summoned)",
+   "Put two cores from the Void to your exactly-named \"Grandwalker Athena\".",
+   "Then, by sending a core from either your or an opposing White-only Grandwalker Nexus to the Void, put a core from the Void to an \"Android\" family Spirit you control."
+  ]
+ },
+ {
+  "id": "BS46-049",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Accel|Cost 2 ()}}",
+   "Reveal two cards from your decktop.",
+   "Among them, you can pay one cost to summon one \"Steel\" Spirit card/Brave card.",
+   "Return any remaining cards to either the decktop or deckbottom.",
+   "After this effect resolves, put this card onto the Removed Zone.",
+   "[LV2] (When Attacks)",
+   "You can return an opposing Spirit to the Hand.",
+   "When you've done so, once per turn, this Spirit refreshes."
+  ]
+ },
+ {
+  "id": "BS46-050",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "This card/Spirit on the Field/Trash/Removed Zone can't be returned to the Hand/Deck, nor switched in places by either player's effects.",
+   "Main- {{Accel|Cost 4 ()}}",
+   "When all your Spirits/Ultimates have the \"Android\" family, until the next opposing End Step, your Life can't be reduced.",
+   "After this effect resolves, put this card onto the Removed Zone.",
+   "[LV2][LV3] (When Attacks)",
+   "Return an opposing Spirit and an opposing Ultimate to the deckbottom."
+  ]
+ },
+ {
+  "id": "BS46-051",
+  "mechanics": [
+   "Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash -  {{Advent|Android & Cost 4 or more|(Either Attack Step)}}",
+   "By sending your  to the Trash, stack this from your Hand onto your target Spirit.",
+   "[LV1][LV2][LV3] (When Advents/Attacks)",
+   "Discard an opposing Burst.",
+   "Or, return an opposing Spirit/Ultimate to the deckbottom.",
+   "[LV2][LV3] {{ha|Red/Purple/Green/Blue}}",
+   "This Spirit is unaffected by opposing Red/Purple/Green/Blue Spirit/Brave/Nexus/Magic effects."
+  ]
+ },
+ {
+  "id": "BS46-052",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "While there is any \"Android\" family Spirit card in your Trash, this set card is unaffected by opposing effects.",
+   "{{Burst|After your Life is reduced}}",
+   "Put a core from the Void to your Life.",
+   "Also, return an opposing Nexus to the deckbottom.",
+   "After this effect resolves, summon this card without paying the cost.",
+   "[LV2] (When Attacks)",
+   "This Spirit can't be blocked."
+  ]
+ },
+ {
+  "id": "BS46-060",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Accel|Cost 3 ()}} During this battle, a Spirit you control with no effects other than Accel can't be blocked. After this effect resolves, put this card face-up onto the Removed Zone."
+  ]
+ },
+ {
+  "id": "BS46-061",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_ADD",
+      "n": 3,
+      "add": 1,
+      "match": {
+       "name": [
+        "Antarc"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "match": {
+     "family": [
+      "Investigator"
+     ]
+    },
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "sameName": true
+   }
+  ]
+ },
+ {
+  "id": "BS46-064",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When your Life would be reduced by opposing effects, by discarding this card from your Removed Zone, your Life isn't reduced.",
+   "Main- {{Accel|Cost 3 ()}}",
+   "Draw a card.",
+   "After this effect resolves, put this card face-up on your Removed Zone.",
+   "[LV2] (When Attacks)",
+   "By sending one core from any Grandwalker Nexus you or the opponent controls to the Void, during this turn, give an opposing Spirit -5000 BP.",
+   "Destroy the Spirit who is brought to 0 BP by this effect."
+  ]
+ },
+ {
+  "id": "BS46-065",
+  "mechanics": [
+   "Burst"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "per": {
+     "type": "Spirit",
+     "family": "Imaginary Beast"
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "While there is any \"Imaginary Beast\" family Spirit card in your Trash, this set card is unaffected by opposing effects.",
+   "{{Burst|After your Life is reduced}} You can summon up to three Cost 2/4/6 \"Imaginary Beast\" family Spirit cards from your Trash. After this effect resolves, summon this card without paying the cost."
+  ]
+ },
+ {
+  "id": "BS46-066",
+  "mechanics": [
+   "Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash -  {{Advent|Imaginary Beast & Cost 2/4|(Either Attack Step)}}",
+   "By sending your  to the Trash, stack this from your Hand onto your target Spirit.",
+   "[LV1][LV2][LV3] (When Advents)",
+   "You can summon up to three Cost 2/4 \"Imaginary Beast\" family Spirit cards from your Hand.",
+   "For each Spirit summoned via this effect, draw a card.",
+   "During Advent [LV3] (Your Attack Step)",
+   "While your \"Imaginary Beast\" family Spirit is attacking, the opponent can't end the Attack Step via effects."
+  ]
+ },
+ {
+  "id": "BS46-069",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_NO_MAGIC",
+      "color": "White"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_TAX",
+    "lv": [
+     2
+    ],
+    "match": {
+     "family": [
+      "Investigator"
+     ]
+    },
+    "pay": 1,
+    "if": {
+     "controlName": "Antarc",
+     "attackStep": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS46-074",
+  "mechanics": [
+   "Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash -  {{Advent|Blue & Cost 5 or more|(Either Attack Step)}}",
+   "By sending your  to the Trash, stack this from your Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents)",
+   "When this Spirit advents during (Your Attack Step), by sending four cores from any of your Blue-only Grandwalker Nexuses to the Void, discard ten cards from the opposing decktop.",
+   "[LV2] (When Attacks)",
+   "While you control any Blue-only Grandwalker Nexus with six or more cores on it, this Spirit can't be blocked."
+  ]
+ },
+ {
+  "id": "BS46-075",
+  "summonIf": {
+   "ctrl": {
+    "n": 1,
+    "type": "Spirit",
+    "colors": [
+     "green"
+    ]
+   }
+  },
+  "fxComplete": false,
+  "residual": [
+   "When summoning this revealed card, ignore its Summon Condition.",
+   "[LV3][LV4] (When Summoned) Put one core from the Void to any Spirit/Ultimate you control. When this effect puts a core on a Spirit, refresh a \"Winged Beast\" family Spirit/Ultimate you control.",
+   "[LV4] (When Attacks) Once per turn, by returning an opposing exhausted Spirit to the Hand, refresh this Ultimate."
+  ]
+ },
+ {
+  "id": "BS46-077",
+  "summonIf": {
+   "lifeLe": 6
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV3][LV4][LV5] When your \"Divine Spirit\" family Spirits/Ultimates are destroyed by opposing effects, return them to your Hand. When this Ultimate returns to your Hand via this effect, you can put a core from the Void to your Life."
+  ]
+ },
+ {
+  "id": "BS46-078",
+  "mechanics": [
+   "Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash -  {{Advent|Divine Spirit & Cost 2 or more|(Either Attack Step)}}",
+   "By sending your  to the Trash, stack this from your Hand onto your target Spirit.",
+   "{{Sumcon|Your Life is at six or less}}",
+   "[LV3][LV4][LV5] (When Advents/Attacks)",
+   "By sending either a core from your Life or two cores from any Yellow-only Grandwalker Nexuses you control to the Void, this Ultimate refreshes.",
+   "[LV4][LV5] (Your Attack Step)",
+   "When your Life increases, during this turn, this Ultimate can't be blocked."
+  ]
+ },
+ {
+  "id": "BS46-079",
+  "summonIf": {
+   "lifeGe": 2
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV3][LV4] (Your Main Step) When you're summoning a Cost 7 or more \"Sandsea\"-named Ultimate card, by exhausting a Spirit/Ultimate you control, treat up to three costs as being paid from your Reserve.",
+   "[LV4] (Your Attack Step) The effect of your exactly-named \"The SandseaStormGod Typhom\" sends +2 cards to the Trash."
+  ]
+ },
+ {
+  "id": "BS46-080",
+  "summonIf": {
+   "lifeGe": 2
+  },
+  "fxComplete": false,
+  "residual": [
+   "When this set card is discarded by the opponent, you can activate it ignoring the Burst condition.",
+   "{{Burst|After the Opposing Hand increases due to an Opposing effect}} For each two cards on the opposing Hand, destroy an opposing Cost 8 or less Spirit. After this effect resolves, summon this card without paying the cost.",
+   "[LV4][LV5] (Your End Step) Refresh all your \"Sandsea\"-named Spirits/Ultimates."
+  ]
+ },
+ {
+  "id": "BS46-081",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "Put a core from the Void to any \"Olym\" family Grandwalker Nexus you control.",
+   "During Brave (When Attacks)",
+   "When only the opposing battling Spirit/Ultimate is destroyed, effects of that Spirit/Ultimate can't activate.",
+   "During Brave (When Attacks)",
+   "Draw a card."
+  ],
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  }
+ },
+ {
+  "id": "BS46-082",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "Put a core from the Void to any \"Olym\" family Grandwalker Nexus you control.",
+   "During Brave (When Attacks)",
+   "Activate one of this Spirit's (When Destroyed) effects without destroying it."
+  ],
+  "brave": {
+   "bp": 3000
+  }
+ },
+ {
+  "id": "BS46-083",
+  "fxComplete": true,
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "effects": [
+   {
+    "trigger": "BATTLE_WIN",
+    "actions": [
+     {
+      "do": "OPP_LIFE_TO_TRASH",
+      "n": 1
+     }
+    ],
+    "braved": true,
+    "attackingOnly": true
+   }
+  ]
+ },
+ {
+  "id": "BS46-084",
+  "mechanics": [
+   "Ultra Armor"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1](When Summoned)",
+   "Put a core from the Void to any \"Olym\" family Grandwalker Nexus you control.",
+   "During Brave {{ua|Green/Yellow/Blue}}",
+   "This Spirit is unaffected by opposing Green/Yellow/Blue Spirit/Ultimate/Nexus/Magic effects."
+  ],
+  "brave": {
+   "bp": 5000,
+   "costGe": 4
+  }
+ },
+ {
+  "id": "BS46-085",
+  "brave": {
+   "bp": 3000,
+   "costGe": 2
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) Put a core from the Void to any \"Egyt\" family Grandwalker Nexus you control.",
+   "During Brave Treat this Spirit as Cost 4.",
+   "During Brave (When Attacks) Once per turn, refresh two Cost 2 Spirits you control."
+  ]
+ },
+ {
+  "id": "BS46-086",
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
+   "During Left/Right Brave",
+   "This Brave is treated as Cost 0.",
+   "During Left/Right Brave (When this Spirit/Ultimate Attacks)",
+   "Put one core from the Void to another \"Beast Head\" family Spirit/Ultimate you control."
+  ],
+  "brave": {
+   "bp": 5000,
+   "costGe": 4
+  }
+ },
+ {
+  "id": "BS46-10THX01",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "While there are four or more cores on one of your Grandwalker Nexuses, this set card is unaffected by opposing effects.",
+   "{{Burst|After your Life is reduced}}",
+   "{{Burst|After an opposing Spirit's (When Summoned/Advents) effect resolves}}",
+   "Destroy an opposing 15000 BP or less Spirit/Ultimate.",
+   "After this effect resolves, summon this card without paying the cost.",
+   "[LV2][LV3][LV4] (When Attacks)",
+   "By sending two cores from your Grandwalker Nexuses to the Void, refresh this Spirit."
+  ]
+ },
+ {
+  "id": "BS46-10THX02",
+  "mechanics": [
+   "Seal"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SEAL",
+      "from": "self"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "SOUL_TREATED",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "God-Sechs"
+     ]
+    },
+    "if": {
+     "sealed": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "God-Sechs"
+     ]
+    },
+    "from": {
+     "types": [
+      "Spirit",
+      "Magic"
+     ]
+    },
+    "if": {
+     "sealed": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit"
+     },
+     {
+      "do": "REFRESH_SPIRIT",
+      "all": true,
+      "match": {
+       "family": [
+        "Heavenly Demon King"
+       ]
+      },
+      "if": {
+       "sealed": true,
+       "symColorsGe": 4
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS46-10THX03",
+  "mechanics": [
+   "Soul Drive"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{sumcon|You control one or more Purple Grandwalker Nexus}}",
+   "When summoning this card, you can discard up to four cards from your Hand.",
+   "For each card discarded via this effect, this card's cost gets -1.",
+   "[LV3][LV4][LV5] (Either Attack Step)",
+   "When your \"Dark Snake\" family Spirits/Ultimates are destroyed by opposing effects, discard a random card from the opposing Hand.",
+   "[LV4][LV5] (When Attacks)",
+   "Soul Drive If you banish the  on this Ultimate from the game, send three cores each from every opposing Spirit to the Void."
+  ]
+ },
+ {
+  "id": "BS46-CP01",
+  "mechanics": [
+   "Core Charge"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "GWrule",
+   "Core Charge:",
+   "◆When you summon/advent a target Spirit, put one core from the void onto this Nexus.",
+   "◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same name, you can send three cards from your decktop to the trash.",
+   "For each target card among them, put one core from the Void onto this Nexus.",
+   "[LV1][LV2] (After Your Burst Activates)",
+   "Put a core from the Void to this Nexus.",
+   "{{gs|3}} [LV1][LV2] Flash - (Either Attack Step)",
+   "(Once per turn, send three core from this Nexus to the Void) By setting one Burst card from your Hand, draw a card.",
+   "Grand Field [LV2] (After Your Burst Activates)",
+   "Destroy an opposing 15000 BP or less Spirit/Ultimate."
+  ]
+ },
+ {
+  "id": "BS46-CP02",
+  "mechanics": [
+   "Core Charge"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "GWrule",
+   "Core Charge:",
+   "◆When you summon/advent a target Spirit, put one core from the Void onto this Nexus.",
+   "◆When this Nexus is deployed, if you don't control a Grandwalker Nexus with the same name, you can send three cards from your decktop to the Trash.",
+   "For each target card among them, put one core from the Void onto this Nexus.",
+   "[LV1][LV2] (After Your Soul Burst Activates)",
+   "Put two cores from the Void to this Nexus.",
+   "{{gs|4}} [LV1][LV2] Flash - (Either Attack Step)",
+   "(Once per turn, send four core from this Nexus to the void) By sending the  from your Trash to a \"War Dragon\" family Spirit you control, during this turn, that Spirit gains +10000 BP.",
+   "Grand Field [LV2] (Your Attack Step)",
+   "Once per turn, one \"Souldragon\"-named Spirit you control can attack without exhausting."
+  ]
+ },
+ {
+  "id": "BS46-RV001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Investigator"
+     ]
+    },
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 3000,
+      "to": "attacker"
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "handLe": 4
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_END_ATTACK",
+    "lv": [
+     2,
+     3
+    ],
+    "to": "own",
+    "match": {
+     "family": [
+      "Investigator"
+     ]
+    },
+    "if": {
+     "controlName": "Antarc"
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS46-RV002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_LOST",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Investigator"
+     ]
+    },
+    "if": {
+     "byOppFx": true
+    },
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "perSource": "own",
+      "perMatch": {
+       "type": "Spirit",
+       "family": [
+        "Investigator"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "controlName": "Antarc"
+    },
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS46-RV003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_OPP_BURST",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Investigator"
+     ]
+    },
+    "mode": "attacking"
+   },
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "all": true,
+      "match": {
+       "family": [
+        "Investigator"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS46-RV004",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "family": [
+      "Investigator"
+     ]
+    },
+    "from": {
+     "types": [
+      "Spirit",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Investigator"
+     ]
+    },
+    "lv": [
+     2
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS46-RV005",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_LOST",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Investigator"
+     ]
+    },
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "match": {
+       "family": [
+        "Investigator"
+       ]
+      },
+      "pay": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS46-RV006",
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "family": [
+      "Investigator"
+     ],
+     "noUlt": true
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLePer": {
+       "type": "Spirit",
+       "family": "Investigator"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "LV_PLUS",
+    "to": "own",
+    "match": {
+     "family": [
+      "Investigator"
+     ]
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS46-RV007",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyNexus",
+      "match": {
+       "color": [
+        "purple"
+       ],
+       "family": [
+        "Grandwalker"
+       ],
+       "mono": true
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "selfSoul": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS46-RV008",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS46-X01",
+  "mechanics": [
+   "Grand Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash -  {{Grand Advent|Emperor Beast & Cost 5 or more|(Your Turn)}}",
+   "By either sending your  to the Trash, or putting a core from your Grandwalker Nexus to a Spirit, stack this from your Hand onto your target Spirit.",
+   "[LV1][LV2][LV3] (When Attacks)",
+   "At the end of battle, by adding an \"Emperor Beast\" family card from your Hand to this Spirit as a pre-Advent card, this Spirit refreshes.",
+   "[LV2][LV3] (When Attacks)",
+   "When your Life is three or less, for each \"Z\" pre-Advent card beneath this Spirit, send an opposing Life to the Reserve."
+  ]
+ },
+ {
+  "id": "BS46-X02",
+  "mechanics": [
+   "Unleash"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When this card in your Hand is discarded by an effect, you can summon it.",
+   "[LV1][LV2][LV3] (When Summoned)",
+   "You can discard a card from your decktop.",
+   "When the discarded card is a \"Ogre Wizard\" family card, or a Nexus/Magic card, for each cost of the discarded card, send one core from any opposing Spirits/Ultimates to the Trash.",
+   "{{Unleash|2}} [LV2][LV3] (When Attacks/Destroyed)",
+   "The opponent destroys one of their Spirits/Ultimates.",
+   "Also, by sending two cores from any of your Purple Grandwalker Nexuses to this Spirit, return one Purple card from your Trash to the Hand."
+  ]
+ },
+ {
+  "id": "BS46-X03",
+  "mechanics": [
+   "Advent"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BLOCK_MIN",
+      "n": 3
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_GW_CORES_TO_VOID",
+      "n": 2
+     }
+    ]
+   }
+  ],
+  "contractAdvent": {
+   "family": "Blade Beast",
+   "costGe": 5,
+   "turn": "YOURS"
+  }
+ },
+ {
+  "id": "BS46-X04",
+  "mechanics": [
+   "Unleash"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When summoning this card, treat the symbols of \"Android\" family cards on your Removed Zone as being on the Field.",
+   "[LV1][LV2][LV3] (When Attacks)",
+   "Return two opposing Spirits/Ultimates to the deckbottom.",
+   "{{Unleash|2}} [LV2][LV3] (When Attacks)",
+   "This Spirit is unaffected by opposing Spirit/Magic effects.",
+   "Also, by sending two cores from any of your White Grandwalker Nexuses to this Spirit, during this turn, the opponent can't end the Attack Step via effects."
+  ]
+ },
+ {
+  "id": "BS46-X05",
+  "mechanics": [
+   "Grand Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash -  {{Grand Advent|Imaginary Beast & Cost 2/4/6/8|(Either Attack Step)}}",
+   "By either sending your  to the Trash, or putting a core from your Grandwalker Nexus to a Spirit you control, stack this from your Hand onto your target Spirit.",
+   "During Advent [LV1][LV2][LV3] (When Advents)",
+   "During this turn, give an opposing Spirit/Ultimate -10000 BP.",
+   "Activate this effect an amount of times equal to the cost of this Spirit's topmost pre-Advent card, and destroy every Spirit/Ultimate whose BP is brought to 0 by this effect.",
+   "[LV3] (Your Attack Step)",
+   "Send three cores from opposing Spirits/Ultimates that are destroyed by effects that change their BP to 0 to the Void, not the Reserve."
+  ]
+ },
+ {
+  "id": "BS46-X08",
+  "summonIf": {
+   "lifeGe": 2
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV3][LV4] When your \"Beast Head\" family Ultimates would leave the Field by opposing effects, draw a card. Then, discard a card from your Hand. If the discarded card is \"Sandsea\"-named, those Ultimates remain on the Field, exhausted.",
+   "[LV4] The LV2 cost and the number of cores sent to the Void via Grand Skill of every opposing Grandwalker Nexus get +3."
+  ]
+ },
+ {
+  "id": "BS46-X09",
+  "mechanics": [
+   "Core Charge"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Core Charge: ◆When you Summon/Advent/Deploy a target Spirit/Nexus, you can +1 core to this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+   "[LV1][LV2] The symbols of all your \"Olym\" family Grandwalker Nexuses are also treated as Red.",
+   "{{gs|3/5}} [LV1][LV2] Flash - (Either Attack Step) (Send three/five cores from this Nexus to the Void) When you send three, destroy an opposing Spirit/Ultimate with one symbol. When you send five, change the \"one symbol\" of this effect to \"two symbols\".",
+   "{{gs|6}} [LV2] (When Your \"Emperor Beast\" Family Spirit Attacks) (Send six cores from this Nexus to the Void) After this turn ends, your turn occurs. However, this extra turn has no Main Step."
+  ]
+ },
+ {
+  "id": "BS46-X10",
+  "mechanics": [
+   "Core Charge"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Core Charge: ◆When you Summon/Advent a target Spirit, you can +1 core to this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+   "[LV1][LV2] This Nexus's symbol is also treated as Purple.",
+   "{{gs|4}} [LV1][LV2] Flash - (Either Attack Step) (Send four core from this Nexus to the Void) Draw a card. Then, discard an \"Ogre Wizard\" family Spirit card from your Hand, and activate one of its (When Summoned) effects as this Nexus's colorless Grand Skill.",
+   "Grand Field [LV2] (Your End Step) The opponent discards a card from their Hand."
+  ]
+ },
+ {
+  "id": "BS46-X11",
+  "mechanics": [
+   "Core Charge"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Core Charge: ◆When you Summon/Advent a target Spirit, you can +1 core to this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+   "[LV1][LV2] This Nexus's symbol is also treated as White.",
+   "{{gs|4}} [LV1][LV2] Flash - (Either Attack Step) (Send four cores from this Nexus to the Void) Refresh an \"Android\" family Spirit you control. When you've done so, return an opposing Spirit/Ultimate to the Hand. Reduce the cores sent to the Void by this effect by one for each \"Android\" family card on your Removed Zone (Max. -3).",
+   "Grand Field [LV2] Flash - (Either Attack Step) You can summon an \"Android\" family card from your Removed Zone."
+  ]
+ },
+ {
+  "id": "BS46-X12",
+  "mechanics": [
+   "Core Charge"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "GWrule",
+   "Core Charge: ◆When you Summon/Advent/Deploy a target Spirit/Nexus, you can put a core from the Void onto this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void onto this Nexus.",
+   "[LV1][LV2] The symbols of every \"Egyt\" family Grandwalker Nexus you control are also treated as Yellow.",
+   "{{gs|3}} [LV1][LV2] (Your Main Step) (Once per turn, send three cores from this Nexus to the Void) Reveal three cards from your decktop. Among them, add any amount of \"Imaginary Beast\" family cards to your Hand, up to a total Cost of 8. Discard any remaining cards.",
+   "Grand Field [LV2] (Your Attack Step) All your Yellow Cost 2/8 Spirits can't be blocked."
+  ]
+ },
+ {
+  "id": "BS46-XX01",
+  "mechanics": [
+   "Unleash"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Sumcon|You control any \"Antarc\"-named Ultimate/Nexus}}",
+   "[LV3][LV4][LV5] (When Summoned)",
+   "For each differently colored one-colored Spirit you control, return an opposing Spirit/Ultimate to the deckbottom in any order.",
+   "{{Unleash|1}} [LV4][LV5] (Either Start Step)",
+   "By putting one core from any Grandwalker Nexus you control to this Ultimate, during this turn, the opponent can't use  to Advent."
+  ]
+ },
+ {
+  "id": "BS46-XX02",
+  "mechanics": [
+   "Core Charge",
+   "Grandwalker Skill"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DECK_TO_TRASH_CORES",
+      "n": 3,
+      "match": {
+       "anyOf": [
+        {
+         "family": [
+          "Investigator"
+         ]
+        },
+        {
+         "type": "Ultimate",
+         "costGe": 3
+        }
+       ]
+      },
+      "void": true,
+      "max": 6,
+      "fresh": true
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "match": {
+     "anyOf": [
+      {
+       "family": [
+        "Investigator"
+       ]
+      },
+      {
+       "type": "Ultimate",
+       "costGe": 3
+      }
+     ]
+    },
+    "actions": [
+     {
+      "do": "ORACLE_CORE",
+      "n": 1,
+      "max": 6
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "if": {
+     "attackStep": true
+    },
+    "cost": {
+     "nexusToVoid": 3
+    },
+    "actions": [
+     {
+      "do": "REFRESH_PUT_CORE",
+      "match": {
+       "anyOf": [
+        {
+         "type": "Ultimate",
+         "costLe": 7
+        },
+        {
+         "type": "Spirit",
+         "family": [
+          "Investigator"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "IGNORE_SUMMON_COND",
+    "match": {
+     "type": "Ultimate",
+     "costLe": 7
+    },
+    "lv": [
+     2
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "red",
+     "purple",
+     "green",
+     "white",
+     "yellow",
+     "blue",
+     "ultimate"
+    ]
+   }
+  ]
+ }
+]

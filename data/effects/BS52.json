@@ -1,0 +1,1231 @@
+[
+ {
+  "id": "BS52-001",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS52-007",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS52-007B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] Rebirth3",
+   "When this Spirit attacks, it can be flipped.",
+   "[LV1][LV2] Flash - (Either Attack Step)",
+   "Once per turn, besides , by sending a core from your Trash to this Spirit, destroy an opposing 7000 BP or less Spirit.",
+   "[LV2] (When Attacks)",
+   "Draw a card."
+  ]
+ },
+ {
+  "id": "BS52-008",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (Start of Your Attack Step) You can put up to five cores, other than , from your Trash to any of your Red \"Primal\" family Spirits/Nexuses.",
+   "[LV2][LV3] Your originally Cost 5 or more Spirit's \"Nexus Destruction\" effects can also target non-\"Primal\" family Grandwalker Nexuses."
+  ]
+ },
+ {
+  "id": "BS52-010",
+  "mechanics": [
+   "Burst"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When your counters increase to two or more, you can activate this set card, ignoring the Burst condition.",
+   "{{Burst|After an opposing Spirit/Brave's (When Summoned) effect resolves}} If there's any Red symbol on your Field, draw two cards. After this effect resolves, summon this card without paying the cost."
+  ]
+ },
+ {
+  "id": "BS52-013",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "LIFE_GUARD",
+    "zone": "trash",
+    "actions": [
+     {
+      "do": "LIFE_GUARD",
+      "mode": "minus1",
+      "pay": "banish"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS52-014",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "COUNTER_UP",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2,
+     3
+    ],
+    "flag": "NO_ATTACK_ONE_CORE"
+   }
+  ]
+ },
+ {
+  "id": "BS52-015",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS52-015B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned/Attacks)",
+   "Send a core from any opposing Spirit to the Reserve.",
+   "[LV1][LV2] Rebirth3",
+   "When any opposing Spirit is depleted/destroyed, you can flip this Spirit."
+  ]
+ },
+ {
+  "id": "BS52-019",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When your counter increases to one or more, you can activate this set card, ignoring the Burst condition.",
+   "{{Burst|After an opposing Spirit's (When Summoned/Advent) effect resolves}} Send two cores from any opposing Spirit(s) to the Trash. Also, if you have two counters or more, send two cores from any opposing Spirit(s) to the Trash. After that effect resolves, summon this card without paying the cost."
+  ]
+ },
+ {
+  "id": "BS52-020",
+  "mechanics": [
+   "Sound Speed"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When this card is revealed from the deck by your Green Spirit effect, if your Hand is five or less, you can add it to the Hand.",
+   "Flash - Sound Speed (Either Attack Step) You can summon this card from the Hand by paying the cost from either your Reserve or by paying from your Red/Green Grandwalker Nexuses and sending the cores to the Void."
+  ]
+ },
+ {
+  "id": "BS52-024",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "NO_BURST_BATTLE"
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "hand",
+      "exhaustedOnly": true,
+      "if": {
+       "counterGe": 1
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "if": {
+     "firstAttack": true
+    },
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS52-025",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS52-025B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned/Attacks)",
+   "Once per turn, put a core from the Void to this Spirit.",
+   "[LV1][LV2] Rebirth3",
+   "When an opposing Spirit is exhausted, you can flip this Spirit.",
+   "[LV2] (When Attacks)",
+   "Exhaust an opposing Spirit."
+  ]
+ },
+ {
+  "id": "BS52-027",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "types": [
+       "Brave"
+      ],
+      "match": {
+       "color": [
+        "green"
+       ]
+      },
+      "pay": false,
+      "allowBrave": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "braved": true,
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS52-028",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When your counters increase to one or more, you can activate this set card, ignoring the Burst condition.",
+   "{{Burst|After the opposing Hand increases via an opposing effect}} Heavy exhaust two opposing Spirits. heb After this effect resolves, summon this card without paying the cost.",
+   "[LV2] (When Attacks/Blocks) The opponent can't activate Burst effects."
+  ]
+ },
+ {
+  "id": "BS52-030",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2] Every Grandwalker Nexus has zero symbols."
+  ]
+ },
+ {
+  "id": "BS52-033",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "nexus"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_DESTROY",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_DESTROY",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "family": [
+      "Lord"
+     ]
+    }
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "FLASH"
+    ],
+    "when": "eitherAttack",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "cost": {
+     "pay": 2
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "hand",
+      "bpLe": 7000
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS52-034",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS52-034B",
+  "fxComplete": false,
+  "residual": [
+   "When an opposing Spirit attacks, you can summon this card from the Hand.",
+   "[LV1][LV2] Rebirth3",
+   "By paying one cost during the Flash Timing of either Attack Step, flip this Spirit.",
+   "[LV2] (When Attacks/Blocks)",
+   "Once per turn, this Spirit refreshes."
+  ]
+ },
+ {
+  "id": "BS52-035",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 2,
+      "to": "self"
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (Either Attack Step) When your \"Primal\" family Spirit attacks/blocks, once per turn, by paying one cost, refresh that Spirit.",
+   "[LV2][LV3] (Opposing Turn) This Spirit is unaffected by opposing effects."
+  ]
+ },
+ {
+  "id": "BS52-037",
+  "mechanics": [
+   "Heavy Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "purple",
+      "green"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "white",
+    "n": 1,
+    "lv": [
+     2
+    ],
+    "if": {
+     "counterGe": 3
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS52-038",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When your counters increase to one or more, you can activate this card, ignoring the Burst condition.",
+   "{{Burst|After the opposing Hand increases via opposing effects}} Return an opposing Spirit to the Hand. Also, if you have two counters or more, return two opposing Spirits to the deckbottom. After this effect resolves, summon this card without paying the cost.",
+   "[LV2] (When Attacks/Blocks) Once per turn, this Spirit refreshes."
+  ]
+ },
+ {
+  "id": "BS52-039",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "LIFE_GUARD",
+    "zone": "hand",
+    "actions": [
+     {
+      "do": "LIFE_GUARD",
+      "mode": "prevent",
+      "pay": "summon"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS52-044",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned) You can reveal three cards from your decktop. Summon a \"Clown\"/\"Dark Artes\" family Spirit card among them, without paying the cost. However, any (When Summoned) effects can't activate. Discard any remaining cards."
+  ]
+ },
+ {
+  "id": "BS52-046",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS52-046B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] Rebirth3",
+   "When this Spirit attacks, by banishing a \"Dark Artes\" family card from your Trash, flip this Spirit.",
+   "[LV2] (When Attacks)",
+   "If your Life is five or less, put a core from the Void to your Life."
+  ]
+ },
+ {
+  "id": "BS52-047",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When your counters increase to one or more, you can activate this set card, ignoring the Burst condition.",
+   "{{Burst|After an opposing Spirit's (When Summoned/Advents) effect resolves}} Return an opposing Spirit to the decktop. After this effect resolves, summon this card without paying the cost.",
+   "[LV2][LV3] (When Attacks/Blocks) During this turn, give an opposing Spirit -5000 BP, and destroy it when its BP becomes 0."
+  ]
+ },
+ {
+  "id": "BS52-049",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 3
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2] All your Spirits can block opposing \"can't be blocked\" Spirits. Also, while the opponent controls any Grandwalker Nexus, this Spirit is unaffected by opposing effects."
+  ]
+ },
+ {
+  "id": "BS52-052",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 4
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned/Attacks) Once per turn, draw two cards, then discard a card from your Hand.",
+   "[LV2] When you draw via your Blue-only Spirit effects, the opponent can't activate effects which trigger upon draws/Hand increases."
+  ]
+ },
+ {
+  "id": "BS52-057",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS52-057B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] Rebirth3",
+   "When this Spirit attacks, it can flip.",
+   "[LV1][LV2] (When Attacks)",
+   "Put a core from the Void each to this Spirit and to any of your Blue Nexus.",
+   "[LV2] 1 (When Attacks)",
+   "This Spirit can, up to once per turn, be refreshed by exhausting one of your Nexuses."
+  ]
+ },
+ {
+  "id": "BS52-059",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When your counters increase to two or more, you can activate this set card, ignoring the Burst condition.",
+   "{{Burst|After the opposing Hand increases via an opposing effect}} Deploy a Blue Nexus card from your Trash, without paying the cost. When you've done so, exhaust two opposing Spirits. After this effect resolves, summon this card without paying the cost.",
+   "[LV2][LV3] (When Blocks) Once per turn, refresh this Spirit."
+  ]
+ },
+ {
+  "id": "BS52-060",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS52-060B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] Rebirth3",
+   "When your Red Spirit destroys an opposing Spirit, this Nexus can be flipped.",
+   "When it is, you can put one core from your Field/Reserve to this now-Reborn Spirit.",
+   "[LV1] (Your Attack Step)",
+   "All your Red \"Primal\" family Spirits gain +3000 BP.",
+   "[LV1] (Your Attack Step)",
+   "Your Cost 3 or more Red \"Primal\" family Spirits can target and attack opposing Spirits."
+  ]
+ },
+ {
+  "id": "BS52-061",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS52-061B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] Rebirth3",
+   "When an opposing Spirit is depleted/destroyed, this Nexus can be flipped.",
+   "When it is, you can put one core from your Field/Reserve to this now-Reborn Spirit.",
+   "[LV1] (Either Attack Step)",
+   "When an opposing Spirit is exhausted, draw a card."
+  ]
+ },
+ {
+  "id": "BS52-062",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS52-062B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] Rebirth3",
+   "When either an opposing Spirit exhausts, or this Nexus would leave the Field due to opposing effects, it can be flipped.",
+   "When it is, put a core from the Void to this now-Reborn Spirit.",
+   "[LV1] (Opposing Attack Step)",
+   "Your Life can't be reduced by opposing effects, and when your Life is reduced by the opponent, draw a card."
+  ]
+ },
+ {
+  "id": "BS52-063",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS52-063B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] Rebirth3",
+   "When either your White \"Primal\" family Spirit blocks or is refreshed by an effect, this Nexus can be flipped.",
+   "When it is, you can put one core from your Field/Reserve to this now-Reborn Spirit.",
+   "[LV1] (Start of Your Attack Step)",
+   "(Can't Stack) Return an opposing Spirit to the Hand.",
+   "Or, put a core from the Void to any of your White \"Primal\" family Spirit/Nexus."
+  ]
+ },
+ {
+  "id": "BS52-064",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS52-064B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] Rebirth3",
+   "When the amount of Yellow \"Primal\" family cards on your Trash increases, or when this Nexus would leave the Field due to opposing effects, this Nexus can be flipped.",
+   "When it is, you can put a core from your Field/Reserve to this now-Reborn Spirit",
+   "[LV1] (Either Main Step)",
+   "When either player is summoning/deploying a Cost 3 or less non-\"Primal\" family card, they can't use reduction symbols to reduce the cost."
+  ]
+ },
+ {
+  "id": "BS52-065",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS52-065B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] Rebirth3",
+   "When either your Life or the opposing Life is reduced, you can flip this Nexus.",
+   "When it is, you can put one core from your Field/Reserve to this now-Reborn Spirit.",
+   "[LV1] (Either Attack Step)",
+   "(Can't Stack) When a non-Blue Spirit would attack, unless its owner sends a core from their Reserve to the Trash, it can't attack."
+  ]
+ },
+ {
+  "id": "BS52-066",
+  "mechanics": [
+   "Type: Field"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "This card has the \"Primal\" family.",
+   "Type: Field (While on the Field, the following effects are active)",
+   "█ Every Grandwalker Nexus is fixed as having zero symbols.",
+   "Main",
+   "Draw two cards.",
+   "Then, put this card onto your Field."
+  ]
+ },
+ {
+  "id": "BS52-068",
+  "mechanics": [
+   "Type: Field"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "This card has \"Primal\" family.",
+   "Type: Field (While on the field, the following effects are active)",
+   "█ Every Grandwalker Nexus has zero symbols.",
+   "Main",
+   "By discarding a Purple Spirit card from your Hand, draw three cards.",
+   "Then, put this card on your Field."
+  ]
+ },
+ {
+  "id": "BS52-070",
+  "mechanics": [
+   "Type: Field"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "This card has \"Primal\" family.",
+   "Type: Field (While on the field, the following effects are active)",
+   "█ Every Grandwalker Nexus has zero symbols.",
+   "Main",
+   "Put a core from the Void to your Trash.",
+   "Then, put this card on your Field."
+  ]
+ },
+ {
+  "id": "BS52-072",
+  "mechanics": [
+   "Type: Field"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "This card has \"Primal\" family.",
+   "Type: Field (While on the field, the following effects are active)",
+   "█ Every Grandwalker Nexus has zero symbols.",
+   "Main",
+   "Reveal three cards from your decktop.",
+   "Among them, either summon a White Cost 5 or less \"Primal\" family Spirit card, or deploy a White Nexus card, without paying the cost.",
+   "Return any remaining cards to only the decktop or the deckbottom.",
+   "Then, put this card on your Field."
+  ]
+ },
+ {
+  "id": "BS52-073",
+  "mechanics": [
+   "Type: Field"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "This card has \"Primal\" family.",
+   "Type: Field (While on the field, the following effects are active)",
+   "█ Every Grandwalker Nexus on the Field has zero symbols.",
+   "Main",
+   "Reveal two cards from your decktop.",
+   "Add a card among them to your Hand.",
+   "Discard the remaining card.",
+   "Then, put this card on your Field."
+  ]
+ },
+ {
+  "id": "BS52-075",
+  "mechanics": [
+   "Type: Field"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Type: Field (While on the field, the following effects are active)",
+   "█ Either player's Grandwalker Nexuses are fixed as having zero symbols.",
+   "Main",
+   "Draw two cards, then discard one card from your Hand.",
+   "Then, put this card on your Field."
+  ]
+ },
+ {
+  "id": "BS52-CP01",
+  "brave": {
+   "bp": 5000,
+   "costGe": 6
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Spirit Brave (When Attacks)",
+   "When only the opposing Spirit is destroyed by BP comparison, for each symbol on this Spirit, send an opposing Life to the Reserve.",
+   "During Nexus Brave Grand Field (Your Attack Step)",
+   "(At least four cores on this Nexus) Your Cost 4 or more \"Galaxian\"/\"Ancient Dragon\" family Spirits can target and attack opposing Spirits. This effect can't be prevented by \"Armor\"-named effects."
+  ]
+ },
+ {
+  "id": "BS52-CP02",
+  "brave": {
+   "bp": 4000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Spirit Brave (When Attacks)",
+   "Send one core each from every opposing Grandwalker Nexus to the Void.",
+   "During Nexus Brave Grand Field (Your Attack Step)",
+   "(At least four cores on this Nexus) When your Spirits are destroyed by the opponent, discard a random card from the opposing Hand."
+  ]
+ },
+ {
+  "id": "BS52-CP03",
+  "brave": {
+   "bp": 5000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Spirit Brave (When Attacks)",
+   "Treat this Spirit's color and symbol as colorless. Also, send two cores from an opposing Spirit to the Reserve, and when depletes, return a \"Galaxian\" family card from the Trash to your Hand.",
+   "During Nexus Brave Grand Field (Your Attack Step)",
+   "(At least five cores on this Nexus) The Lives which would be sent to the opposing Reserve by the attacks of your \"Galaxian\" family Spirits are sent to the Trash instead."
+  ]
+ },
+ {
+  "id": "BS52-CP04",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Spirit Brave (When Attacks)",
+   "By heavy exhausting an opposing Spirit/Ultimate, put a core from the Void to any Grandwalker Nexus you control.",
+   "heb",
+   "During Nexus Brave Grand Field (Your Attack Step)",
+   "(At least five cores on this Nexus) While your \"Galaxian\"/\"Imp\"/\"Grandwalker\" family Spirits are attacking, cores can't be removed from Spirits/Ultimates."
+  ]
+ },
+ {
+  "id": "BS52-CP05",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Spirit Brave (When Attacks)",
+   "Return an opposing non-braved Spirit/Ultimate to the deckbottom. Or, send three cores from an opposing non-braved Grandwalker Nexus to the Void.",
+   "During Nexus Brave Grand Field (Opposing Refresh Stepp)",
+   "(At least five cores on this Nexus) Opposing Spirits/Grandwalker Nexuses can't refresh."
+  ]
+ },
+ {
+  "id": "BS52-CP06",
+  "brave": {
+   "bp": 4000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Spirit Brave (When Attacks)",
+   "You can discard a \"Dark Artes\" family card from your Hand. When you've done so, return an opposing LV1/LV2 Spirit to the deckbottom.",
+   "During Nexus Brave Grand Field (Your Main Step)",
+   "Once per turn, when your Spirit is summoned, you can reveal a card from your decktop. If that's a \"Dark Artes\" family card, you can add it to the Hand. Discard any remaining cards."
+  ]
+ },
+ {
+  "id": "BS52-CP07",
+  "brave": {
+   "bp": 5000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Spirit Brave (When Attacks)",
+   "During this turn, give an opposing Cost 1/4/6/8/9/10/12 Spirit/Ultimate -10000 BP, and return it to the deckbottom if its BP was brought to 0.",
+   "During Nexus Brave Grand Field (Your Attack Step)",
+   "When your \"Galaxian\" family Spirits would leave the Field due to the opponent, by sending two cores from this Nexus to the Void, one of those Spirits returns to your Hand."
+  ]
+ },
+ {
+  "id": "BS52-CP08",
+  "fxComplete": false,
+  "residual": [
+   "During Spirit Brave (When Attacks) Discard a card from the opposing decktop, and if it's a Spirit card/Ultimate card, during this battle, the opponent can't use cards from their Hand.",
+   "During Nexus Brave Grand Field Cards on the opposing Trash are unaffected by effects other than this one, nor can they activate their effects."
+  ],
+  "brave": {
+   "bp": 5000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "BS52-RV001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_RETURN",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    },
+    "match": {
+     "family": [
+      "Primal"
+     ],
+     "color": "red"
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS52-RV004",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "types": [
+      "Spirit"
+     ]
+    },
+    "if": {
+     "counterGe": 2
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS52-RV007",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "This card while set/in Trash is unaffected by any effects.",
+   "{{Burst|After your Life is reduced}} Summon this card without paying the cost. Then, when this battle ends, end the Attack Step.",
+   "[LV1][LV2] This Spirit's symbol is also treated as Red/Purple/Green/Yellow/Blue.",
+   "[LV1][LV2] (Your Main Step) (Once per turn: Same Name) By exhausting this Spirit, either draw a card, or put a core from the Void to this Spirit."
+  ]
+ },
+ {
+  "id": "BS52-TCP01",
+  "fxComplete": false,
+  "residual": [
+   "This card is also treated as being exactly-named \"Grandwalker Dionysus\".",
+   "[LV1][LV2][LV3] (When Summoned)",
+   "Draw two cards.",
+   "[LV1][LV2][LV3] Rebirth5",
+   "When either the opposing Life is reduced or when this Spirit would leave the Field due to the opponent, it can be flipped. (Cores on it are sent to the Reserve.)"
+  ],
+  "rebirthTo": "BS52-TCP01B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ },
+ {
+  "id": "BS52-TCP02",
+  "fxComplete": false,
+  "residual": [
+   "This card is also treated as being exactly-named \"Grandwalker Hermes\".",
+   "[LV1][LV2] (When Summoned)",
+   "Put a core from the Void each to this Spirit and another Rebirth Spirit you control.",
+   "[LV2] Rebirth5",
+   "When either the opposing Life is reduced, or this Spirit would leave the Field due to the opponent, it can be flipped (Cores on it are sent to the Reserve)."
+  ],
+  "rebirthTo": "BS52-TCP02B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ },
+ {
+  "id": "BS52-TCP03",
+  "fxComplete": false,
+  "residual": [
+   "This card is also treated as being exactly-named \"Grandwalker Aphrodite\".",
+   "[LV1][LV2][LV3] (When Summoned)",
+   "If your Life is five or less, put a core from the Void to your Life.",
+   "[LV3] Rebirth5",
+   "When either the opposing Life is reduced, or this Spirit would leave the Field due to the opponent, it can be flipped (Cores on it are sent to the Reserve)."
+  ],
+  "rebirthTo": "BS52-TCP03B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ },
+ {
+  "id": "BS52-TX01",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS52-TX01B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] Rebirth5",
+   "When your Red Cost 5 or more Spirit attacks, or when this Nexus would leave the Field by opposing effects, you can flip this Nexus, putting your onto it.",
+   "[LV1] (When Deployed)",
+   "Destroy an opposing Spirit with the lowest BP.",
+   "[LV1] (Your Attack Step)",
+   "At the end of your Red-only, originally Cost 5 or more Spirit's battle, send an opposing Life to the Reserve.",
+   "This effect doesn't stack."
+  ]
+ },
+ {
+  "id": "BS52-TX02",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS52-TX02B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] Rebirth5",
+   "When either your White Spirit blocks/is refreshed by effects, or this Nexus would leave the Field by opposing effects, you can flip this Nexus, putting your onto it.",
+   "[LV1] (When Deployed)",
+   "Return an opposing Spirit with two or more symbols to the deckbottom.",
+   "[LV1]",
+   "When your Life is reduced, you can return an opposing Spirit to the Hand."
+  ]
+ },
+ {
+  "id": "BS52-TX03",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS52-TX03B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] Rebirth5",
+   "When either your or the opposing Life is reduced, or when this Nexus would leave the Field by opposing effects, you can flip this Nexus, putting your onto it.",
+   "[LV1] (When Deployed)",
+   "Send all cores from every opposing Grandwalker Nexus to the Void.",
+   "[LV1]",
+   "When an opposing Spirit would activate its (When Summoned/Advent/Reborn) effect, before the effect activates, by exhausting a Blue-only \"Primal\" family Spirit you control, immediately negate that effect."
+  ]
+ },
+ {
+  "id": "BS52-X03",
+  "mechanics": [
+   "Absolute Sound Speed"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - Absolute Sound Speed (Either Attack Step) You can summon this card from your Hand by including (Soul Core) when paying the cost.",
+   "[LV1][LV2][LV3] (When Attacks/Blocks) Heavy exhaust two opposing Spirits. At the end of battle, send an opposing Life to the Reserve. heb"
+  ]
+ },
+ {
+  "id": "BS52-X04",
+  "mechanics": [
+   "Ultimate Heavy Armor",
+   "Ultra Heavy Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "purple",
+      "green",
+      "white"
+     ]
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Attacks) Return an opposing Spirit to the deckbottom. Also, once per turn, this Spirit can refresh.",
+   "[LV2][LV3] (Your Attack Step) While you have three counters or more, your White \"Primal\" family Spirits can't be blocked and, once per turn per Spirit, at the end of the battle, they can refresh."
+  ]
+ },
+ {
+  "id": "BS52-X07",
+  "mechanics": [
+   "Core Charge"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "GWrule",
+   "Core Charge: ◆When you Summon/Advent/Deploy a target Spirit/Nexus, you can put a core from the Void onto this Nexus. ◆When this Nexus is deployed, if you don't control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void onto this Nexus.",
+   "[LV1][LV2] This Nexus' symbol is also treated as Yellow.",
+   "{{gs|3}} [LV1][LV2] (Your Main Step) (Once per turn, send three cores from this Nexus to the Void) By discarding two cards from your decktop, draw a card from the deckbottom.",
+   "Grand Field [LV2] (Your Attack Step) All your originally Cost 6/7/8 \"Dark Artes\" family Spirits have two Yellow symbols and can't be blocked."
+  ]
+ },
+ {
+  "id": "BS52-X08",
+  "mechanics": [
+   "Core Charge"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Core Charge: ◆When you summon/advent/deploy a target Spirit/Nexus, you can +1 core to this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+   "[LV1][LV2] Add one of the Rebirth cards sent to Trash by this Nexus' Core Charge to the Hand.",
+   "{{gs|4}} [LV1][LV2] Flash - (Either Attack Step) (Once per turn, send four cores from this Nexus to the Void) Refresh a \"Primal\" family Spirit you control.",
+   "Grand Field [LV2] (Can't Stack) When you're summoning/deploying/using a \"Primal\" family card, fill one of its reduction symbols."
+  ]
+ },
+ {
+  "id": "BS52-X09",
+  "mechanics": [
+   "Type: Field"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Type: Field (While on the Field, the following effects are active)",
+   "█ The symbols of either player's Grandwalker Nexuses are fixed as zero.",
+   "█ Neither player's deck can be discarded by non-\"Primal\" family Spirit/Ultimate effects.",
+   "Flash",
+   "Draw a card.",
+   "Also, destroy an opposing non-\"Primal\" family Grandwalker Nexus.",
+   "This effect can't be prevented by Grandphosis.",
+   "Then, put this card onto your Field."
+  ]
+ }
+]

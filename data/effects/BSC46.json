@@ -1,0 +1,14 @@
+[
+ {
+  "id": "BSC46-042",
+  "brave": {
+   "bp": 5000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Brave",
+   "This Spirit's effect that targets opposing Spirits/Nexuses can't be prevented by opposing effects."
+  ]
+ }
+]

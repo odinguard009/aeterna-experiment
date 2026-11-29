@@ -1,0 +1,164 @@
+[
+ {
+  "id": "BSC50-019",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "You can draw a card. Then, you can send three cores from any opposing Grandwalker Nexuses to the Void.",
+   "During Brave Flash -",
+   "By exhausting a Spirit you control, during this turn, this Spirit gains +3000 BP. When you've done so, (Once per Turn: Same Name) during this turn, this Brave gains an extra Red symbol."
+  ]
+ },
+ {
+  "id": "BSC50-020",
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Brave Flash - (When Attacks/Blocks)",
+   "Once per turn, by destroying this Spirit, draw up to two cards.",
+   "During Brave (When Destroyed)",
+   "By discarding a card from your Hand, this Spirit remains on the Field in the same condition. When you've done so, if this Spirit is \"MoonlightDragonDeity\", it refreshes, and during this battle, gains an extra Purple symbol."
+  ]
+ },
+ {
+  "id": "BSC50-021",
+  "brave": {
+   "bp": 2000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "(Once per Turn: Same Name) When your \"Astral Deity\" family Spirits are destroyed, by paying one cost to summon this card from the Hand in Spirit-condition, one of those targets remains on the Field, exhausted. When you've done so, you can brave this Brave to that target.",
+   "During Brave (Either Attack Step)",
+   "When this Spirit is destroyed by the opponent, you can send an opposing Life to the Reserve. Then, you can return this Spirit to the Hand."
+  ]
+ },
+ {
+  "id": "BSC50-022",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "You can put a core from the Void each to your Reserve and an \"Astral Deity\" family Spirit you control.",
+   "During Brave (When Attacks)",
+   "The opponent can't activate Burst effects. Also, when blocked, this Spirit can refresh."
+  ]
+ },
+ {
+  "id": "BSC50-023",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Brave (When Attacks)",
+   "When the opposing Spirit/Ultimate is destroyed via comparing BP, send two opposing Lives to the Reserve.",
+   "During Brave (When Attacks)",
+   "When your \"SunDragon\" is blocked, if you have six counters or more, Flash Timing doesn't occur for either player."
+  ]
+ },
+ {
+  "id": "BSC50-024",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This card in Hand is unaffected by opposing effects. Also, (Can't Stack) when your Life is reduced, you can summon this card from the Hand, without paying the cost.",
+   "[LV1] (When Summoned)",
+   "You can summon a \"MoonlightDragonDeity\" from the Hand, without paying the cost. Then, you can brave this Brave to that target.",
+   "During Brave (When Attacks/Blocks)",
+   "Exhaust two opposing Spirits/Ultimates."
+  ]
+ },
+ {
+  "id": "BSC50-025",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Brave {{Ua|Red/Green/White}}",
+   "This Spirit is unaffected by opposing Red/Green/White Spirit/Ultimate/Nexus/Magic effects.",
+   "During Brave",
+   "When this Spirit would leave the Field due to the opponent, during this turn, all your Spirit-condition Braves can't be blocked."
+  ]
+ },
+ {
+  "id": "BSC50-026",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "During this turn, all the (When Blocks) effects of your Spirits activate at (When Attacks).",
+   "During Brave (When Blocks)",
+   "At the end of battle, send an opposing Life to the Reserve. If this Spirit is \"MoonlightDragon\", this effect sends +1 core to the Reserve."
+  ]
+ },
+ {
+  "id": "BSC50-027",
+  "brave": {
+   "bp": 6000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "(Can't Stack) During either Attack Step, when your \"Apollo\" is summoned, you can summon this card from the Hand by paying one cost. When you've done so, you can discard an opposing Burst.",
+   "During Brave (Opposing Attack Step)",
+   "This Spirit can block all opposing \"can't be blocked\" Spirits. Also, when your Spirit destroys an opposing Spirit via comparing BP, you can return an opposing Spirit to the deckbottom."
+  ]
+ },
+ {
+  "id": "BSC50-028",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Brave (When Attacks)",
+   "You can draw two cards from the deckbottom. Also, when comparing BP with an opposing 6000 BP or less Spirit/Ultimate, by not comparing BP, treat as not being blocked."
+  ]
+ },
+ {
+  "id": "BSC50-029",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Brave (When Attacks)",
+   "You can discard five cards from your decktop. When you've done so, you can destroy an opposing Spirit with a cost equal or inferior to this Spirit's. Then, once per turn, if this Spirit is \"SunDragon\", this Spirit can refresh."
+  ]
+ },
+ {
+  "id": "BSC50-030",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "(Can't Stack) When your \"SunDragonDeity\" is summoned, you can return this card from the Trash to your Hand.",
+   "During Brave (When Attacks)",
+   "Discard two cards from the opposing decktop. Also, if this Spirit is \"SunDragonDeity\", during this battle, cards from the Hand/Removed Zone/Trash that share the same color as the discarded card can't be used by the opponent."
+  ]
+ }
+]

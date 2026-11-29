@@ -1,0 +1,1445 @@
+[
+ {
+  "id": "BS22-002",
+  "mechanics": [
+   "Clash"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2] Clash (When Attacks) The opponent must block if possible. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) : For each \"Terra Dragon\" family Spirit you control, this Spirit gains +1000 BP."
+  ]
+ },
+ {
+  "id": "BS22-004",
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "color": "yellow",
+     "noUlt": true
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 3000
+     }
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS22-005",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 3000
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS22-006",
+  "mechanics": [
+   "Rush"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "keywords": [
+       "Charge"
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "if": {
+       "hasSymbol": "green"
+      }
+     }
+    ],
+    "braved": true
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS22-007",
+  "mechanics": [
+   "Rush"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Attacks) For each \"Terra Dragon\" family Spirit you control, destroy an opposing 4000 BP or less Spirit. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) : Put a core from the Void to any Spirit you control."
+  ]
+ },
+ {
+  "id": "BS22-008",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 5000
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 5000
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 5000
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS22-009",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 7000
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When Braved [LV2][LV3] (When Brave Attacks) When the Brave of this Spirit activates a (When this Spirit Brave Attacks) effect, after that effect resolves, you can activate the same effect once more."
+  ]
+ },
+ {
+  "id": "BS22-010",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "EXTRA_SYMBOL",
+    "color": "white",
+    "n": 2,
+    "if": {
+     "step": "MAIN"
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS22-011",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "match": {
+       "type": "Brave",
+       "costLe": 12,
+       "exhausted": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS22-014",
+  "mechanics": [
+   "Charge"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Cards can't be discarded from either player's deck.",
+   "[LV1][LV2][LV3] When either player add cores from the Void via Green Spirit effects, send all those added cores back to the Void. Also, send all the cores from the Spirit who activated that effect to the Void.",
+   "[LV3] Charge Your \"core removal effects\" send +1 core to the Reserve."
+  ]
+ },
+ {
+  "id": "BS22-015",
+  "mechanics": [
+   "Rush"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) Draw a card. {{Rush|Blue}} (While you have a Blue symbol, the following effect activates next) : Look at the contents of an opposing Burst, and if the Burst condition is {{Burst|con|After your Life is reduced}}, during this turn, the opponent can't activate Bursts."
+  ]
+ },
+ {
+  "id": "BS22-016",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Every Spirit with (When Summoned) effects can't be returned from the Field to the Hand/Deck.",
+   "When Braved [LV2][LV3] (When Attacks) Destroy an opposing exhausted Spirit. When this effect destroys a Brave Spirit, the Brave can't remain on the Field."
+  ]
+ },
+ {
+  "id": "BS22-017",
+  "mechanics": [
+   "Rush"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2] (When Attacks) Send a core from any opposing Spirits to their Trash. {{Rush|Blue}} (While you have a Blue symbol, the following effect activates next) : Look at the contents of an opposing Burst, and if it is a Spirit card, discard it."
+  ]
+ },
+ {
+  "id": "BS22-019",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 2,
+      "oppChooses": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS22-020",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Cores on all your Cost 5 or less Spirits can't be sent to the Reserve by the opponent."
+  ]
+ },
+ {
+  "id": "BS22-021",
+  "mechanics": [
+   "Charge"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] The opponent can't remove cores from this Spirit.",
+   "[LV2] Charge Your \"opponent-targeting exhaustion effects\" exhausts +1 bodies."
+  ]
+ },
+ {
+  "id": "BS22-023",
+  "mechanics": [
+   "High Speed"
+  ],
+  "highSpeed": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "color": [
+        "red",
+        "white"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS22-024",
+  "mechanics": [
+   "Charge"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] Charge Your “opponent-targeting exhaustion effects“ exhausts +1 bodies.",
+   "[LV1][LV2] {{Bunshin|1}} (When Destroyed by the Opponent) By placing one card from your decktop onto the Field facedown and putting at least one core from the Reserve onto it, until the end of the game, it is treated as \"Cost 0/\"Bunshin\" family/LV1: 1 core, 3000 BP/\" Green Bunshin Spirit. (Bunshin Spirits can't be braved, and are discarded when returned to the Hand/Deck.)"
+  ]
+ },
+ {
+  "id": "BS22-025",
+  "mechanics": [
+   "Charge"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Charge Your “opponent-targeting exhaustion effects“ exhausts +1 bodies.",
+   "When Braved [LV2][LV3] (Your Attack Step) When only the opposing Spirits are destroyed by your \"Winged Beast\" family Spirits via BP comparison, send an opposing Life to their Reserve."
+  ]
+ },
+ {
+  "id": "BS22-026",
+  "mechanics": [
+   "Rush"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Attacks) When this Spirit's attack reduces the opposing Life, exhaust any number of opposing Spirits up to a total of Cost 8. {{Rush|Yellow}} (While you have a Yellow symbol, the following effect activates next.) : When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
+  ]
+ },
+ {
+  "id": "BS22-028",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_ATTACK",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "from": {
+     "types": [
+      "Spirit"
+     ]
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS22-029",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "match": {
+       "keyword": "Charge"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS22-030",
+  "mechanics": [
+   "Heavy Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "colors": [
+      "purple"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "from": {
+     "colors": [
+      "purple"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    },
+    "match": {
+     "family": [
+      "Fusion Beast"
+     ]
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS22-031",
+  "mechanics": [
+   "Heavy Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "green",
+      "white"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Either player's Life can only be reduced by one per Spirit with two or more symbols per turn.",
+   "[LV2][LV3] Give all your non-braved Spirits: {{ha|Red/Green/White}}."
+  ]
+ },
+ {
+  "id": "BS22-033",
+  "mechanics": [
+   "Rush"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit"
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "hasSymbol": "purple"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "HAND_UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS22-034",
+  "mechanics": [
+   "Heavy Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "colors": [
+      "purple",
+      "green",
+      "white"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "OPP_ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "noUlt": true
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "family": [
+        "Armed Machine"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2] (When Blocks) You can return a Brave from the attacking opposing Brave Spirit to the Hand."
+  ]
+ },
+ {
+  "id": "BS22-035",
+  "mechanics": [
+   "Heavy Armor",
+   "Rush"
+  ],
+  "effects": [
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 4000
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 5,
+      "exhaustedOnly": true,
+      "if": {
+       "hasSymbol": "purple"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "green",
+      "white"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS22-036",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Blocks) When blocking an opposing Brave Spirit, this Spirit gains +8000 BP.",
+   "When Braved [LV2] (When Brave Attacks) If the opponent has a Burst set, during this battle, this Spirit can't be blocked."
+  ]
+ },
+ {
+  "id": "BS22-039",
+  "mechanics": [
+   "Rush"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "count": 2,
+      "match": {
+       "family": [
+        "Imaginary Beast"
+       ]
+      }
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 4000,
+      "if": {
+       "hasSymbol": "red"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS22-040",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_ATTACK",
+    "to": "opp",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "costIn": [
+      3,
+      4
+     ],
+     "noUlt": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_ATTACK",
+    "to": "opp",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "costIn": [
+      7,
+      8
+     ],
+     "noUlt": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS22-041",
+  "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2][LV3] When your Spirits with Holy Life are destroyed by opposing effects, they remain on the Field, exhausted."
+  ]
+ },
+ {
+  "id": "BS22-042",
+  "mechanics": [
+   "Holy Life"
+  ],
+  "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "levels": [
+       2,
+       3
+      ]
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 3000,
+      "if": {
+       "hasSymbol": "red"
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS22-043",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 3000
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (Opposing Attack Step) When your Yellow Spirits block any opposing refreshed Spirit, destroy that opposing Spirit."
+  ]
+ },
+ {
+  "id": "BS22-044",
+  "mechanics": [
+   "Charge"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (Your Attack Step) When your \"Divine Spirit\" family Spirits would compare BP, instead of comparing BP, compare LV. The Spirit with the lower level is destroyed. When both have the same level, both Spirits are destroyed.",
+   "[LV2][LV3] Charge Your “BP- effect” decreases 1000 further.",
+   "When Braved [LV2][LV3] (When Battles) When any opposing Spirit is destroyed, draw a card."
+  ]
+ },
+ {
+  "id": "BS22-047",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "LV_PLUS",
+    "to": "own",
+    "if": {
+     "oppTurn": false
+    },
+    "match": {
+     "family": [
+      "Zombie"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS22-051",
+  "mechanics": [
+   "Rush"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_EVERY",
+      "costIs": 4,
+      "opposing": true
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "if": {
+       "hasSymbol": "white"
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS22-052",
+  "mechanics": [
+   "Rush"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (Your Attack Step) All your Cost 5 Spirits gain +4000 BP.",
+   "When Braved [LV2][LV3] (When Brave Attacks) Destroy an opposing Spirit with Burst effects. {{Rush|Green/White}} (While you have Green/White symbols, the following effect activate next) : The opponent can't activate their Bursts. : You can target a Nexus color. Return all opposing Nexuses of the targeted color to the Hand."
+  ]
+ },
+ {
+  "id": "BS22-053",
+  "mechanics": [
+   "Charge"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CHARGE",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "kind": "mill",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "id": "BS22-055",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Brave Attacks) Treat the \"BP+ When Braved\" of all opposing Brave Spirits as 0. Then, destroy an opposing 4000 BP or less Spirit."
+  ]
+ },
+ {
+  "id": "BS22-056",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Brave Attacks) When this Spirit is blocked by a Spirit with only one symbol, send a core from the opposing Life to their Reserve."
+  ]
+ },
+ {
+  "id": "BS22-057",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS22-058",
+  "brave": {
+   "bp": 3000,
+   "costGe": 5
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1
+     }
+    ],
+    "braved": true
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) During this turn, when your Spirit/Brave/Nexus/Magic effects sent cores from any opposing Spirits to the Reserve, exhaust all those opposing Spirits."
+  ]
+ },
+ {
+  "id": "BS22-059",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) Exhaust two opposing Cost 4 or less Spirits. Or, exhaust an opposing Brave Spirit."
+  ]
+ },
+ {
+  "id": "BS22-060",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "mechanics": [
+   "Rush"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Brave Attacks) When this Spirit's attack reduces the opposing Life, put a core from the Void to your Reserve. {{Rush|Yellow}} (While you have a Yellow symbol, the following effect activates next.) : When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
+  ]
+ },
+ {
+  "id": "BS22-061",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "HAND_UNAFFECTED",
+    "to": "self",
+    "braved": true
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS22-062",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) Return an opposing Spirit to the Hand. When this effect would return a Brave Spirit to the Hand, the Brave can't remain on the Field."
+  ]
+ },
+ {
+  "id": "BS22-063",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved When this Spirit is destroyed by the opponent, by exhausting a Yellow Spirit you control, this Spirit remains on the Field, exhausted."
+  ]
+ },
+ {
+  "id": "BS22-064",
+  "brave": {
+   "bp": 2000,
+   "costGe": 4
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 4000
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS22-065",
+  "brave": {
+   "bp": 0,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Battles) While battling with an opposing Brave Spirit, this Spirit gains +10000 BP."
+  ]
+ },
+ {
+  "id": "BS22-066",
+  "brave": {
+   "bp": 2000,
+   "costGe": 5
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costRank": "lowest"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS22-073",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 3000
+  },
+  "fxComplete": false,
+  "residual": [
+   "Main- Destroy all opposing 3000 BP or less Spirits. After this effect resolves, you can summon a Spirit card from your Hand, treated as one cost being paid for each Spirit destroyed by this effect."
+  ]
+ },
+ {
+  "id": "BS22-074",
+  "mechanics": [
+   "Rush"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "bpLe": 5000
+    },
+    {
+     "do": "DESTROY",
+     "bpLe": 5000
+    },
+    {
+     "do": "EXHAUST_OPP",
+     "n": 2,
+     "oppChooses": true,
+     "if": {
+      "hasSymbol": "green"
+     }
+    }
+   ]
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS22-075",
+  "mechanics": [
+   "Rush"
+  ],
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY_BRAVE"
+    },
+    {
+     "do": "DRAW",
+     "n": 1,
+     "if": {
+      "prev": true
+     }
+    },
+    {
+     "do": "DESTROY",
+     "costLe": 4,
+     "if": {
+      "hasSymbol": "blue"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS22-078",
+  "mechanics": [
+   "Rush"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash",
+   "Exhaust any number of opposing Spirits up to a total of Cost 8.",
+   "{{Rush|Yellow}}",
+   "(While you have a Yellow symbol, the following effect activates next.)",
+   ": Target an opposing Brave Spirit.",
+   "During this turn, the targeted Brave Spirit can't attack/block."
+  ]
+ },
+ {
+  "id": "BS22-079",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 2000
+  },
+  "fxComplete": false,
+  "residual": [
+   "Main Your Hand is unaffected by opposing effects, and the number of cores of your Spirits can't be brought to 0 by the opponent. This Magic card remains on your Field until your Life is reduced by the attacks of opposing Spirits, and during so, this effect remains active. When this effect is negated, discard this card."
+  ]
+ },
+ {
+  "id": "BS22-080",
+  "mechanics": [
+   "Rush"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash",
+   "During this turn, your Life can't be brought to zero by opposing Spirit effects and the attacks of opposing Cost 4 or more Spirits.",
+   "{{Rush|Purple}}",
+   "(While you have a Purple symbol, the following effect activates next)",
+   ": You can summon a Cost 8 or more Spirit card from your Trash."
+  ]
+ },
+ {
+  "id": "BS22-082",
+  "mechanics": [
+   "Rush"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 3000
+  },
+  "fxComplete": false,
+  "residual": [
+   "Main Put a core from the Void to your Life. This effect can only be used once per turn. {{Rush|Red}} (While you have a Red symbol, the following effect activates next) : Destroy any number of opposing Spirits up to a total of 5000 BP."
+  ]
+ },
+ {
+  "id": "BS22-083",
+  "mechanics": [
+   "Rush"
+  ],
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "costLe": 4
+    },
+    {
+     "do": "DISCARD_OPP_BURST",
+     "if": {
+      "hasSymbol": "white"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS22-X01",
+  "mechanics": [
+   "Clash"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 5000,
+      "per": {
+       "type": "Spirit",
+       "family": "Terra Dragon"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "MUST_BLOCK",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "all": true,
+      "match": {
+       "family": [
+        "Terra Dragon"
+       ]
+      },
+      "if": {
+       "hasSymbol": "green"
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS22-X03",
+  "mechanics": [
+   "Bunshin"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{Bunshin|2}} (When Summoned) By placing up to two cards from your decktop onto the Field facedown and putting at least one core from the Reserve onto them, until the end of the game, they are treated as \"Cost 0/\"Bunshin\" family/LV1: 1 core, 3000 BP/\" Green Bunshin Spirits. (Bunshin Spirits can't be braved, and are discarded when returned to the Hand/Deck.)",
+   "[LV2][LV3] Charge Your non-Ultimate “opponent-targeting exhaustion effects“ exhausts +1 bodies."
+  ]
+ },
+ {
+  "id": "BS22-X04",
+  "mechanics": [
+   "Rush"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned) Return up to two opposing Spirits to the Hand. {{Rush|Purple}} (While you have a Purple symbol, the following effect activates next) : Draw two cards.",
+   "During Brave [LV2][LV3] (When Attacks/Blocks) Once per turn, this Spirit refreshes. {{Rush|Purple}} (While you have a Purple symbol, the following effect activates next) : Send two cores from any opposing Spirits to their Trash."
+  ]
+ },
+ {
+  "id": "BS22-X05",
+  "mechanics": [
+   "Holy Life"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (Your Attack Step) Instead of increasing your Life via Holy Life, you can send an opposing life to their Trash.",
+   "[LV3] Holy Life (When Attacks) When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life. {{Rush|Red}} (While you have a Red symbol, the following effect activate next) : Return a Spirit card from your Trash to the Hand."
+  ]
+ },
+ {
+  "id": "BS22-X06",
+  "mechanics": [
+   "Great Crush"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Great Crush (When Attacks) or each LV this Spirit has, discard five cards from the opposing decktop. When a card with a Burst effect is discarded by this effect, destroy an opposing Spirit.",
+   "[LV1][LV2][LV3] Every \"Fighting Spirit\" family Spirit you control gets +5000 BP.",
+   "[LV2][LV3] Give Great Crush to every non-braved Cost 5 or more \"Fighting Spirit\" family Spirit you control."
+  ]
+ },
+ {
+  "id": "BS22-X07",
+  "brave": {
+   "bp": 5000,
+   "costGe": 6
+  },
+  "mechanics": [
+   "Charge"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1] Charge Increase the number of bodies to be exhausted by your non-Ultimate “opponent-targeting exhaustion effects“ by +1.",
+   "When Braved Charge Increase the number of bodies to be exhausted by your non-Ultimate “opponent-targeting exhaustion effects“ by +1.",
+   "When Braved (When Attacks) Exhaust an opposing Spirit. When this effect exhausts three or more opposing Spirits, refresh this Spirit."
+  ]
+ },
+ {
+  "id": "BS22-X08",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) If your Life is five or less, you can send a core, besides from your Reserve to your Life.",
+   "During Brave (When Attacks) When this Spirit is blocked by opposing Spirits, refresh this Spirit. If it isn't blocked, put a core from the Void to your Life."
+  ]
+ }
+]

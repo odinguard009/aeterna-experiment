@@ -1,0 +1,265 @@
+[
+ {
+  "id": "SD18-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "colors": [
+     "green"
+    ],
+    "color": true
+   }
+  ]
+ },
+ {
+  "id": "SD18-003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "MUST_BLOCK",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD18-004",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "if": {
+       "hasSymbol": "green"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD18-005",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "own",
+    "match": {
+     "family": [
+      "地竜",
+      "Terra Dragon"
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "SD18-006",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "MUST_BLOCK",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD18-007",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 3000
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "if": {
+       "hasSymbol": "green"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD18-008",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "MUST_BLOCK",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "self": true,
+      "if": {
+       "hasSymbol": "green",
+       "firstAttack": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD18-011",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) Return a Spirit card with Rush from your Trash to the Hand.",
+   "When Braved Clash (When Brave Attacks) The opponent must block if possible."
+  ],
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "SD18-014",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "bpLe": 3000
+    },
+    {
+     "do": "EXHAUST_OPP",
+     "n": 1,
+     "if": {
+      "hasSymbol": "green"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "SD18-016",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "DRAW",
+       "n": 2
+      },
+      {
+       "do": "REVEAL_PICK",
+       "n": 2,
+       "match": {
+        "typeAny": [
+         "Spirit",
+         "Brave"
+        ],
+        "keyword": "Rush"
+       },
+       "rest": "top"
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 3000
+    }
+   }
+  }
+ },
+ {
+  "id": "SD18-X02",
+  "mechanics": [
+   "Grand Field"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "During Spirit Brave (When Attacks)",
+   "If this Spirit doesn't have \"Grandwalker\" family, it gains +10000 BP, and can target and attack an opposing Spirit/Ultimate.",
+   "This effect can't be prevented by \"Armor\"-named effects.",
+   "During Nexus Brave Grand Field",
+   "(At least three cores on this Nexus) For each Red card in your Trash, increase the limit of your \"Terra Dragon\" family Spirits' \"BP Destruction effects\" by +1000."
+  ],
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  }
+ }
+]

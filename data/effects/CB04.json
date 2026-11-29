@@ -1,0 +1,144 @@
+[
+ {
+  "id": "CB04-056",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved",
+   "When switching via your Change, this Brave becomes Cost 0.",
+   "When Braved (When Destroyed by the Opponent)",
+   "By discarding a \"Kamen\" family Spirit card from your Hand, this Spirit remains on the Field, exhausted."
+  ]
+ },
+ {
+  "id": "CB04-057",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Attacks)",
+   "You can switch this Spirit with an exactly-named \"Kamen Rider Nega Den-O Nega Form\" from your Hand/Trash in the same condition."
+  ]
+ },
+ {
+  "id": "CB04-058",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "When your Green Spirit Advent, you can summon this Brave card from the Hand, without paying the cost.",
+   "During Brave (When Attacks)",
+   "Opposing Bursts can't activate. Also, while braved to an \"Xtreme\"-named Spirit, this Spirit gains an extra Green symbol.",
+   "During Brave (When Blocks)",
+   "This Spirit gains +5000 BP."
+  ]
+ },
+ {
+  "id": "CB04-059",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Spirit-condition Brave can be switched by the Change of your exactly-named \"Kamen Rider Den-O Ax Form\".",
+   "During Brave",
+   "When switching with your Change, this Brave becomes Cost 0.",
+   "During Brave {{ha|Purple/Yellow}}",
+   "This Spirit is unaffected by opposing Purple/Yellow Spirit/Brave/Nexus/Magic effects."
+  ]
+ },
+ {
+  "id": "CB04-060",
+  "brave": {
+   "bp": 5000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Spirit-condition Brave can be switched by the Change of your exactly-named \"Kamen Rider Den-O Gun Form\".",
+   "When Braved",
+   "When switching with your Change, this Brave becomes Cost 0."
+  ]
+ },
+ {
+  "id": "CB04-061",
+  "brave": {
+   "bp": 2000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Spirit-condition Brave can be switched by the Change of your exactly-named \"Kamen Rider Den-O Rod Form\".",
+   "When Braved",
+   "When switching with your Change, this Brave becomes Cost 0.",
+   "When Braved (When Attacks)",
+   "Return an opposing Spirit to the Hand."
+  ]
+ },
+ {
+  "id": "CB04-062",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Spirit-condition Brave can be switched by the Change of your exactly-named \"Kamen Rider Den-O Wing Form\".",
+   "When Braved",
+   "When switching with your Change, this Brave becomes Cost 0.",
+   "When Braved (When Blocks)",
+   "When only the opposing Spirit is destroyed by comparing BP, send an opposing Life to their Reserve."
+  ]
+ },
+ {
+  "id": "CB04-063",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "Return an opposing Spirit to the Hand, and put a core from the Void to any of your White Spirit.",
+   "During Brave",
+   "When switching with your Change, this Brave becomes Cost 0."
+  ]
+ },
+ {
+  "id": "CB04-064",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Spirit-condition Brave can be switched by the Change of your exactly-named \"Kamen Rider Den-O Sword Form\".",
+   "During Brave",
+   "When switching with your Change, this Brave becomes Cost 0.",
+   "During Brave (When Attacks/Blocks)",
+   "This Spirit gains +2000 BP, and put a core from the Void to this Spirit."
+  ]
+ },
+ {
+  "id": "CB04-065",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved",
+   "When switching via your Change, this Brave becomes Cost 0.",
+   "When Braved (When Attacks)",
+   "When braved to a \"Build\"-named Spirit, destroy an opposing Spirit with the same color as this Spirit."
+  ]
+ }
+]

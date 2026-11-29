@@ -1,0 +1,329 @@
+[
+ {
+  "id": "BS77-005",
+  "mechanics": [
+   "Flag Contract Advent"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_ADD",
+      "n": 3,
+      "add": 1,
+      "match": {
+       "family": [
+        "Bannerace"
+       ],
+       "color": "red"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_ADD",
+      "n": 3,
+      "add": 1,
+      "match": {
+       "family": [
+        "Bannerace"
+       ],
+       "color": "red"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "END_MAIN",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 3
+     }
+    ]
+   },
+   {
+    "trigger": "END_MAIN",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "cost": {
+     "pay": 2
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     }
+    ]
+   }
+  ],
+  "contractAdvent": {
+   "family": "Vermillion Contract",
+   "counterGe": 0,
+   "turn": "YOURS",
+   "nexus": true
+  }
+ },
+ {
+  "id": "BS77-010",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 2 ()}} During Set (When Set) (Once per Turn: Same Name) If you control two or more \"Amon\", you can send a core, besides , from your Reserve to your Life.",
+   "[LV1-2] (When Summoned/Attacks) (Once per Turn: Same Name) You can send a card from your decktop to the Trash. If that's a Purple \"Bannerace\" family card, draw a card."
+  ]
+ },
+ {
+  "id": "BS77-040",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 4,
+    "timing": [
+     "FLASH"
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "lv": [
+       1,
+       2
+      ]
+     }
+    ],
+    "reduction": {
+     "yellow": 2
+    }
+   }
+  ],
+  "residual": [
+   "Accel second clause: (Once per Turn: Same Name) return a \"Bannerace\" family Spirit card from your Removed Zone to the Hand",
+   "When your Life would be reduced by an opposing effect, discard this card from the Removed Zone so the Life is not reduced"
+  ]
+ },
+ {
+  "id": "BS77-048",
+  "mechanics": [
+   "Flag Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Flag Contract Advent|Blue-only & Bannerace & Cost 3 or more|(Either Attack Step)}} By sending your to the Trash, stack this from the Hand onto your target Spirit/Nexus.",
+   "[LV1-2-3] (When Advents/Attacks) You can destroy up to two opposing Cost 7 or less Spirits/Ultimates, and for each target destroyed, you can send three cores from any opposing Grandwalker Nexuses to the Void.",
+   "During Advent [LV2-3] (Once per Turn: Same Name) When your Blue \"Bannerace\" family \"Opposing Hand Discarding\" effect activates, if no cards are discarded, you can put two cores from the Void to this Spirit."
+  ]
+ },
+ {
+  "id": "BS77-050",
+  "brave": {
+   "bp": 2000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
+   "During Left/Right Brave (When Attacks)",
+   "Your counter +1, and draw a card.",
+   "Double Drive While this Brave is braved to \"Vermillion Contract\"/\"God-King\" family Spirits on the left and right, the opponent can't use Magic cards/Accel unless they send one of their Lives to the Reserve."
+  ]
+ },
+ {
+  "id": "BS77-052",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave does not exhaust, and while in Spirit condition, can't attack or block.",
+   "(Once per Turn: Same Name) When your \"Butler Contract\" family Spirit Flag Contract Advents, by summoning this card from the Trash to directly Brave it to that target, send a core from your Life to that target. You can't activate Burst effects/Rebirth via this effect.",
+   "During Left/Right Brave (When Attacks)",
+   "You can send a core from the opposing Field to the Reserve."
+  ]
+ },
+ {
+  "id": "BS77-055",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust and, while in Spirit condition, can't attack nor block.",
+   "Flash- {{Accel|Cost 2 ()}}",
+   "Send out up to one of your \"Platinum Bug\" Tokens.",
+   "After this effect resolves, put this card onto the Removed Zone.",
+   "During Left/Right Brave (When Attacks)",
+   "You can return an opposing Spirit with a cost equal or inferior to this Spirit's to the deckbottom."
+  ]
+ },
+ {
+  "id": "BS77-056",
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "(Once per Turn: Same Name) When you Flag Contract Advent onto your Flag Nexus, you can return this card from the Trash to the Hand.",
+   "During Brave {{ha|Purple/Blue}}",
+   "This Spirit is unaffected by opposing Purple/Blue Spirit/Brave/Nexus/Magic effects.",
+   "During Brave (When Attacks)",
+   "You can reveal two cards from your decktop. Swap any number of cards among them with cards in your Hand. Return the revealed cards to the deckbottom."
+  ]
+ },
+ {
+  "id": "BS77-058",
+  "brave": {
+   "bp": 5000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust and, while in Spirit condition, can't attack nor block.",
+   "Flash- {{Accel|Cost 5 ( (Yellow Core) (Yellow Core) (Yellow Core))}}",
+   "During this turn, all opposing Spirits can't attack. After this effect resolves, put this card onto the Removed Zone.",
+   "During Left/Right Brave (When Attacks)",
+   "During this battle, an opposing Spirit/Ultimate can't block."
+  ]
+ },
+ {
+  "id": "BS77-059",
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
+   "During Left/Right Brave (When Attacks)",
+   "The opponent discards a card from their Hand.",
+   "Double Drive Then, if this Brave is braved to \"Soldnerg\", or \"Sea Contract\"/\"God-King\" family Spirits on the left and right, you can destroy an opposing Cost 9 or less Spirit/Ultimate, ignoring the cost of Braves."
+  ]
+ },
+ {
+  "id": "BS77-CP04",
+  "mechanics": [
+   "Contract Nexus"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{tk|Neo-Core Charge:|(Death Dragon/Devotee/Concluser & Cost 3 or more) (\"Shiva\" & Nexus)}}",
+   "◆When your target Spirit/Nexus is summoned/deployed, you can +1 core to this Nexus.",
+   "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+   "Revive Main - (Once per Turn: Same Name) You can deploy this card from Soul State.",
+   "Contract Field [LV1]",
+   "For this Nexus, its symbols are unaffected by opposing effects, and its number of cores can't be brought to less than three by opposing effects. Also, once per turn, when your \"Death Dragon\" family \"Destruction Effect\"/ \"Core Removal Effect\" would activate, by discarding a facedown card from your Removed Zone, that effect can't be prevented by opposing effects.",
+   "{{cs|2}} [LV1] Flash",
+   "(Once per turn, send two cores from this Nexus to the Void) By putting a card from your Hand facedown onto the Removed Zone, draw a card. Then, during this turn, you can Advent/Mani your facedown \"Death Dragon\" family cards from the Removed Zone."
+  ]
+ },
+ {
+  "id": "BS77-CP05",
+  "mechanics": [
+   "Contract Nexus"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{tk|Neo-Core Charge:|(Imp/Devotee/Concluser & Cost 3 or more) (\"Saraswati\" & Nexus)}}",
+   "◆When your target Spirit/Nexus is summoned/deployed, you can +1 core to this Nexus.",
+   "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+   "Revive Main - (Once per Turn: Same Name) You can deploy this card from Soul State.",
+   "Contract Field [LV1]",
+   "For this Nexus, its symbols are unaffected by opposing effects, and its number of cores can't be brought to less than three by opposing effects. Also, (Can't Stack) when your \"Saraswati\", or your \"Imp\" family Spirit refreshes, if it's your Attack Step, by sending three cores from this Nexus to the Void, send an opposing Life to the Reserve.",
+   "{{gp|3}} [LV1] Flash - (Your Attack Step)",
+   "(Send three cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit with [LV1] 3000 BP, and can only be destroyed by Grandwalker Nexuses."
+  ]
+ },
+ {
+  "id": "BS77-CP06",
+  "mechanics": [
+   "Contract Nexus"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{tk|Neo-Core Charge:|(Armored Dragon/Devotee/Concluser & Cost 3 or more) (\"Vishnu\"/\"Krishna\" & Nexus)}}",
+   "◆When your target Spirit/Nexus is summoned/deployed, you can +1 core to this Nexus.",
+   "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+   "Revive Main - (Once per Turn: Same Name) You can deploy this card from Soul State.",
+   "Contract Field [LV1]",
+   "For this Nexus, its symbols are unaffected by opposing effects, and its number of cores can't be brought to less than three by opposing effects. Also, once per turn, when the number of cores on this Nexus is reduced, if the total number of cards in your Hand and Removed Zone is less than the opponent's, you can +1 core to this Nexus. Then, you can send one core from this Nexus",
+   "to your Reserve.",
+   "{{gp|3}} [LV1] Flash - (Either Attack Step)",
+   "(Send three cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit that can't be refreshed with [LV1] 3000 BP, and can only be destroyed by Grandwalker Nexuses."
+  ]
+ },
+ {
+  "id": "BS77-RV004",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Main - {{Accel|Cost 3 ()}} Reveal three cards from your decktop. Among them, add an Imagine Brave card, and a \"Bannerace\"/\"Devotee\"/\"Concluser\"/\"God-King\" family card to the Hand. Discard any remaining cards. After this effect resolves, put this card onto the Removed Zone.",
+   "[LV1-2] (When Summoned) When summoned from the Removed Zone, you can summon an Imagine Brave card from your Hand/Removed Zone, without paying the cost. When you've done so, you can draw a card."
+  ]
+ },
+ {
+  "id": "BS77-RV007",
+  "brave": {
+   "bp": 6000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Spirit Brave (When Attacks)",
+   "Send two cores from an opposing Spirit to their Reserve, and draw a card.",
+   "During Nexus Brave Grand Field (Your Attack Step)",
+   "(At least two cores on this Nexus) When you activate Grandphosis, once per turn, send two cores from any opposing Grandwalker Nexuses to the Void, and put a card from your decktop facedown on your Removed Zone."
+  ]
+ },
+ {
+  "id": "BS77-X03",
+  "mechanics": [
+   "Flag Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Flag Contract Advent|Butler Contract & C1 or more|(Either Attack Step)}} By sending your to the Trash, stack this from the Hand onto your target Spirit/Nexus.",
+   "This card/Spirit is also treated as being exactly named \"The DemonArmyFlagbearer Amon\".",
+   "During your Attack Step, when you would activate the \"Core Removal Effect\" of your \"The DemonArmyFlagbearer Amon\", by banishing this card from the Trash, that effect can't be prevented by opposing effects.",
+   "[LV1-2-3] (When Advents/Attacks) You can send three cards from your decktop to the Trash. Then, you can send one core from an opposing Spirit to the Reserve for each \"The DemonArmyFlagbearer Amon\" in your Trash."
+  ]
+ }
+]

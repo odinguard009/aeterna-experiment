@@ -1,0 +1,106 @@
+[
+ {
+  "id": "BSC39-008",
+  "fxComplete": false,
+  "residual": [
+   "[Team: Shiny Hearts]",
+   "[LV1][LV2][LV3] Rebirth5",
+   "When your Shiny Hearts Spirit would leave the Field due to the opponent, you can flip this Spirit, putting your (Soul Core) onto it.",
+   "[LV2][LV3] (Your Attack Step)",
+   "At the end of the battle of your originally Cost 6 or higher Shiny Hearts Spirit, send an opposing Life to the Reserve. This effect doesn't stack."
+  ],
+  "rebirthTo": "BSC39-008B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ },
+ {
+  "id": "BSC39-015",
+  "fxComplete": false,
+  "residual": [
+   "[Team: Absolutes]",
+   "[LV1][LV2][LV3] Rebirth5",
+   "When your Absolutes Spirit would leave the Field due to the opponent, you can flip this Spirit, putting your (Soul Core) onto it.",
+   "[LV2][LV3]",
+   "Besides \"Minarea-Aoki\", every Absolutes Spirit you control is unaffected by opposing Spirits' (When Summoned/Advents/Reborn) effects."
+  ],
+  "rebirthTo": "BSC39-015B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ },
+ {
+  "id": "BSC39-024",
+  "fxComplete": false,
+  "residual": [
+   "[Team: Twilight Gothic]",
+   "[LV1][LV2][LV3] Rebirth5",
+   "When your Twilight Gothic Spirit would leave the Field due to the opponent, you can flip this Spirit, putting your (Soul Core) onto it.",
+   "[LV2][LV3] (Opposing Attack Step)",
+   "While there is any Song Magic cards on your Field, when an opposing Spirit attacks, you can send a core from that Spirit to the Reserve. This effect doesn't stack."
+  ],
+  "rebirthTo": "BSC39-024B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ },
+ {
+  "id": "BSC39-029",
+  "fxComplete": false,
+  "residual": [
+   "[Team: Pretty Animals]",
+   "[LV1][LV2][LV3] Rebirth5",
+   "When your Pretty Animals Spirit would leave the Field due to the opponent, you can flip this Spirit, putting your (Soul Core) onto it.",
+   "[LV2][LV3]",
+   "When your Pretty Animals Spirits are summoned by an effect, put a core from the Void to any of your Spirits."
+  ],
+  "rebirthTo": "BSC39-029B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ },
+ {
+  "id": "BSC39-035",
+  "fxComplete": false,
+  "residual": [
+   "[Team: Grand Siesta]",
+   "[LV1][LV2] Rebirth5",
+   "When your Grand Siesta Spirit would leave the Field due to the opponent, you can flip this Spirit, putting your (Soul Core) onto it.",
+   "[LV2] (Opposing Attack Step)",
+   "When your Life is reduced, you can return an opposing Spirit to the Hand. This effect doesn't stack."
+  ],
+  "rebirthTo": "BSC39-035B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ },
+ {
+  "id": "BSC39-041",
+  "fxComplete": false,
+  "residual": [
+   "[Team: CoZ12]",
+   "[LV1][LV2][LV3] Rebirth5",
+   "When your CoZ12 Spirit would leave the Field due to the opponent, you can flip this Spirit, putting your (Soul Core) onto it.",
+   "[LV2][LV3] (Start of Opposing Attack Step)",
+   "You can exhaust an opposing Spirit. Also, during this turn, every opposing originally Cost 6 or less Spirit can't refresh."
+  ],
+  "rebirthTo": "BSC39-041B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ },
+ {
+  "id": "BSC39-051",
+  "brave": {
+   "bp": 2000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "You can set a \"Diva\" family Mirage card from your Hand, without paying the cost.",
+   "During Brave (When Attacks)",
+   "While you have a \"Diva\" family Mirage set, this Spirit can't be blocked."
+  ]
+ }
+]

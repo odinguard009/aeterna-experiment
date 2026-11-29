@@ -1,0 +1,108 @@
+[
+ {
+  "id": "SD23-003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 3000,
+      "battle": true,
+      "zeroDraw": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD23-004",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 3000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD23-005",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 3000,
+      "battle": true,
+      "zeroDestroy": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD23-012",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BP_MINUS",
+     "n": 2000
+    },
+    {
+     "do": "REFRESH_SPIRIT",
+     "match": {
+      "color": "yellow"
+     },
+     "if": {
+      "oppTurn": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "SD23-015",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BP_MINUS",
+     "n": 5000,
+     "zeroDestroy": true
+    }
+   ]
+  }
+ }
+]

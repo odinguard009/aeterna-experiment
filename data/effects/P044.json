@@ -1,0 +1,16 @@
+[
+ {
+  "id": "P044",
+  "brave": {
+   "bp": 5000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Brave Attacks)",
+   "Destroy an opposing 4000 BP or less Spirit.",
+   "When Braved",
+   "Treat this Spirit as having \"Siegwurm\" in name."
+  ]
+ }
+]

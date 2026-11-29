@@ -1,0 +1,22 @@
+[
+ {
+  "id": "P014",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 2,
+      "toReserve": true
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,131 @@
+[
+ {
+  "id": "SD62-010",
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "[LV1] (When Summoned) You can destroy an opposing Nexus.",
+   "During Brave (When Attacks) Draw a card."
+  ],
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "SD62-011",
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "During Brave Treat this Spirit as having (Soul Core) on it. Also, while this Spirit is Cost 7 or less, this Brave's symbol is fixed as zero.",
+   "During Brave (When Attacks) Destroy an opposing 5000 BP or less Spirit."
+  ],
+  "brave": {
+   "bp": 5000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "SD62-012",
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "[LV1] (When Summoned) You can draw a card.",
+   "During Brave Treat this Spirit as having (Soul Core) on it. Also, while this Spirit is Cost 7 or less, this Brave's symbol is fixed as zero."
+  ],
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "SD62-013",
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "[LV1] (When Summoned) You can draw a card.",
+   "During Brave (Opposing Turn) When this Spirit would leave the Field due to the opponent, by destroying this Brave, it remains on the Field, exhausted."
+  ],
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "SD62-015",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "CHOOSE_ONE",
+       "options": [
+        [
+         {
+          "do": "DRAW",
+          "n": 2
+         }
+        ],
+        [
+         {
+          "do": "RETURN_TRASH",
+          "anyType": true,
+          "match": {
+           "name": [
+            "Unit-01",
+            "Ikari Shinji"
+           ]
+          }
+         }
+        ]
+       ]
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "BP_TARGET",
+       "n": 3000,
+       "to": "pick",
+       "match": {
+        "name": [
+         "Evangelion"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "SD62-TX01",
+  "mechanics": [
+   "A.T. Field"
+  ],
+  "rebirthTo": "SD62-TX01B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] A.T.",
+   "Field (When Attacks/Blocks)",
+   "This Spirit is unaffected by opposing effects, except those of the opposing Spirit with on it.",
+   "[LV1][LV2][LV3] (When Attacks)",
+   "You can target and attack an opposing Spirit.",
+   "Also, during this turn, the opponent can't end the Attack Step via effects.",
+   "[LV2][LV3] Rebirth5",
+   "When this Spirit is blocked, by immediately ending the battle, put a core from the Void to this Spirit and flip it."
+  ]
+ }
+]

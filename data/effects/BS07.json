@@ -1,0 +1,1070 @@
+[
+ {
+  "id": "BS07-002",
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "cpuSkip": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "AWAKEN"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS07-003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 1000,
+      "to": "self",
+      "per": {
+       "type": "Spirit",
+       "side": "opp",
+       "costLe": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS07-004",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "MUST_BLOCK",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS07-005",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_ATTACK_LIFE",
+    "to": "self",
+    "costLe": 2,
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 2000
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS07-006",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "own",
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "match": {
+     "family": [
+      "Deified General"
+     ]
+    },
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "TREAT_HIGHEST",
+    "to": "own",
+    "lv": [
+     3
+    ],
+    "match": {
+     "family": [
+      "Vanity Deity",
+      "Deified General"
+     ]
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS07-008",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 1000,
+      "per": {
+       "type": "Spirit",
+       "family": "Soldier"
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2][LV3] (Your Attack Step) Give all \"Terra Dragon\" family Spirits you control the \"Soldier\" family."
+  ]
+ },
+ {
+  "id": "BS07-009",
+  "mechanics": [
+   "Tribute"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY_TOTAL",
+      "total": 6000
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "MUST_BLOCK",
+    "to": "self",
+    "lv": [
+     2
+    ]
+   }
+  ],
+  "fxComplete": true,
+  "tribute": {
+   "costGe": 3,
+   "to": "trash"
+  }
+ },
+ {
+  "id": "BS07-011",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CURSE"
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS07-012",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS07-013",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_HAND_TO_BOTTOM",
+      "n": 1,
+      "top": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS07-014",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_ATTACK_LIFE",
+    "to": "self",
+    "costLe": 2,
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS07-016",
+  "mechanics": [
+   "Curse"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CURSE"
+     }
+    ],
+    "lv": [
+     2
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Destroyed) Discard a card from your decktop. If that card is a Purple Spirit card, this Spirit remains on the Field, refreshed."
+  ]
+ },
+ {
+  "id": "BS07-017",
+  "mechanics": [
+   "Tribute"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Tribute|Cost 3 or more &rarr; Trash}} After paying for the summoning cost, you must send all cores from a Cost 3 or more Spirit you control to the Trash.",
+   "[LV1][LV2][LV3] (When Summoned) Send a core from any opposing Spirit to the Void.",
+   "[LV2][LV3] (When Destroyed) Send two cores from any opposing Spirits to the Void."
+  ]
+ },
+ {
+  "id": "BS07-023",
+  "effects": [
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     1,
+     2
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "oppChooses": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS07-027",
+  "mechanics": [
+   "Windstorm"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] {{ws|2}} (When Attacks) When this Spirit is blocked, the opponent exhausts the designated number of Spirits they control.",
+   "[LV2] (When Attacks) When this Spirit's attack reduces the opposing Life, refresh all your Spirits with {{ww|1}}."
+  ]
+ },
+ {
+  "id": "BS07-028",
+  "mechanics": [
+   "Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "colors": [
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS07-030",
+  "effects": [
+   {
+    "trigger": "ALLY_BATTLE_WIN",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "The Gigantic Thor",
+      "The ArmoredSacred Walhalance"
+     ],
+     "noUlt": true
+    },
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS07-031",
+  "mechanics": [
+   "Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_ATTACK_LIFE",
+    "to": "self",
+    "costLe": 2,
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "white"
+     ],
+     "types": [
+      "Spirit",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS07-032",
+  "effects": [
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 3000
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS07-034",
+  "mechanics": [
+   "Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "purple",
+      "green",
+      "white"
+     ],
+     "types": [
+      "Spirit",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "TREAT_HIGHEST",
+    "to": "own",
+    "lv": [
+     3
+    ],
+    "match": {
+     "family": [
+      "Vanity Deity",
+      "Deified General"
+     ]
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS07-035",
+  "mechanics": [
+   "Tribute"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Tribute|Cost 3 or more &rarr; Trash}} After paying for the summoning cost, you must send all cores from a Cost 3 or more Spirit you control to the Trash.",
+   "[LV1][LV2] (When Summoned) Return an opposing Spirit without Tribute to the Hand.",
+   "[LV2] (Your Attack Step) All your \"Flying Fish\" family Spirits can't be blocked by opposing 4000 BP or less Spirits."
+  ]
+ },
+ {
+  "id": "BS07-036",
+  "effects": [
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 3000
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (Your Attack Step) All the (When Blocks) effects of \"Machine Beast\"/\"Giant Beast\" family Spirits you control activate as (When Attacks) effects."
+  ]
+ },
+ {
+  "id": "BS07-038",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "FLASH"
+    ],
+    "when": "yourAttack",
+    "lv": [
+     1,
+     2
+    ],
+    "cost": {
+     "exhaustSelf": true
+    },
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 2000,
+      "to": "pick",
+      "attacking": true,
+      "battle": true,
+      "match": {
+       "keyword": "Holy Life"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS07-039",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "SELF_TO_HAND",
+      "if": {
+       "controlName": [
+        "The Kaiser Empereur",
+        "The Penpress"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS07-040",
+  "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS07-043",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "to": "self",
+    "lv": [
+     3
+    ],
+    "per": {
+     "type": "Spirit",
+     "name": "Pentan"
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (Your Attack Step) When your \"Pentan\"-named Spirit is destroyed, refresh this Spirit.",
+   "[LV2][LV3] All \"Pentan\"-named Spirit cards in your Hand become Cost 3."
+  ]
+ },
+ {
+  "id": "BS07-044",
+  "mechanics": [
+   "Tribute"
+  ],
+  "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ],
+    "lv": [
+     2
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Tribute|Cost 3 or more &rarr; Trash}} After paying for the summoning cost, you must send all cores from one of your Spirits with a designated cost to the designated area.",
+   "[LV1][LV2] (When Summoned) During this turn, this Spirit can't be blocked."
+  ]
+ },
+ {
+  "id": "BS07-045",
+  "mechanics": [
+   "Holy Life"
+  ],
+  "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned) You can summon an \"Imaginary Beast\" family Spirit card from your Hand, without paying the cost.",
+   "[LV3] (When Attacks) When blocked by an opposing Spirit that is not at its highest Level, refresh this Spirit."
+  ]
+ },
+ {
+  "id": "BS07-047",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_MAGIC_USED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS07-049",
+  "mechanics": [
+   "Crush"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": "lv"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_EVERY",
+      "costIs": 1,
+      "opposing": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS07-051",
+  "mechanics": [
+   "Assault"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_ATTACK_LIFE",
+    "to": "self",
+    "costLe": 2,
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "ASSAULT",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS07-052",
+  "mechanics": [
+   "Assault"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "ASSAULT",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS07-053",
+  "mechanics": [
+   "Tribute"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": "lv"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Tribute|Cost 3 or more &rarr; Trash}} After paying for the summoning cost, you must send all cores from a Spirit you control with a designated or higher cost to the targeted area.",
+   "[LV2][LV3] (Either Attack Step) When cards are discarded from the opposing deck due to Crush effect, it discards +3 cards."
+  ]
+ },
+ {
+  "id": "BS07-054",
+  "mechanics": [
+   "Assault"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned) You can deploy a Nexus card from your Hand, without paying the cost.",
+   "[LV2][LV3] When this Spirit refreshes, discard four cards from the opposing decktop.",
+   "[LV3] {{Assault|3}} (When Attacks) This Spirit can, up to three times per turn, be refreshed by exhausting one of your Nexuses."
+  ]
+ },
+ {
+  "id": "BS07-055",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "own",
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "match": {
+     "family": [
+      "Astral Dragon"
+     ]
+    },
+    "lv": [
+     2
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] Give all your \"Soldier\" family Spirits: \"Awaken During Flash Timing, you can send any number of cores from Spirits you control to this Spirit.\""
+  ]
+ },
+ {
+  "id": "BS07-068",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "DESTROY",
+       "all": true,
+       "bpLe": 2000
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "BP_PLUS",
+       "n": 5000,
+       "to": "own",
+       "pick": 1,
+       "match": {
+        "name": "Braver"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS07-069",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 1000
+  },
+  "fxComplete": false,
+  "residual": [
+   "Main Return a Spirit card from your Trash to the Hand. During this turn, give every \"Astral Dragon\" family Spirit card in your Hand an extra reduction symbol."
+  ]
+ },
+ {
+  "id": "BS07-070",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 1000
+  },
+  "fxComplete": false,
+  "residual": [
+   "Main During this turn, When your Spirits are destroyed by opposing Spirit/Nexus/Magic effects and activated their (When Destroyed) effects, return them to your Hand."
+  ]
+ },
+ {
+  "id": "BS07-073",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 2000
+  },
+  "fxComplete": false,
+  "residual": [
+   "Main - During this turn, the Spirit(s) that the opponent would exhaust due to Windstorm effect is targeted by you instead."
+  ]
+ },
+ {
+  "id": "BS07-076",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REFRESH_SPIRIT",
+     "match": {
+      "family": [
+       "Armed Machine"
+      ]
+     }
+    }
+   ]
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS07-082",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "by": {
+    "FLASH": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "BP_TARGET",
+       "n": 2000,
+       "to": "pick",
+       "match": {
+        "keyword": "Assault"
+       },
+       "per": {
+        "type": "Nexus",
+        "state": "exhausted"
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "BS07-X25",
+  "mechanics": [
+   "Clash"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "MUST_BLOCK",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2][LV3] (Your Attack Step) Give all your \"Soldier\" family Spirits: Clash.",
+   "[LV3] (Your Attack Step) When your Spirit with Clash attacks, you can target and attack an opposing Spirit."
+  ]
+ },
+ {
+  "id": "BS07-X26",
+  "mechanics": [
+   "Windstorm"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] {{ws|2}} (When Attacks) When this Spirit is blocked, the opponent exhausts two Spirits they control.",
+   "[LV2] (When Attacks) When this Spirit's attack reduces the opposing Life, by sending a core from your Reserve to your Trash, return two opposing Spirits without Tribute to the Hand."
+  ]
+ },
+ {
+  "id": "BS07-X27",
+  "mechanics": [
+   "Holy Life"
+  ],
+  "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Battles) You can use a Magic card without paying the cost, and after the Magic effect resolves, you can activate the same effect once and only once more."
+  ]
+ },
+ {
+  "id": "BS07-X28",
+  "mechanics": [
+   "Assault"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] {{Assault|2}} (When Attacks) This Spirit can, up to twice per turn, be refreshed by exhausting a Nexus you control.",
+   "[LV2] (When Attacks) Destroy an opposing Cost 4 or less Spirit, and discard a number of cards from the opposing decktop equal to the cost of the destroyed opposing Spirit."
+  ]
+ }
+]

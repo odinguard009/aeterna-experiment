@@ -1,0 +1,1666 @@
+[
+ {
+  "id": "BS35-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "sealed": true
+    },
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 15000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS35-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 5000,
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "ctrlFamily": {
+      "any": [
+       "War Dragon"
+      ],
+      "is": true,
+      "soul": true
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS35-003",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 3000
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS35-009",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Attacks) You can target and attack an opposing Spirit. At the end of a blocked battle, send an opposing Life to the Reserve."
+  ]
+ },
+ {
+  "id": "BS35-010",
+  "mechanics": [
+   "True-Clash"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (Your Attack Step) While (Soul Core) is on this Spirit, when your \"Terra Dragon\" family Spirits are blocked, send an opposing Life to the Reserve.",
+   "[LV2][LV3] True-Clash (When Attacks) Opposing Spirits/Ultimates must block if possible."
+  ]
+ },
+ {
+  "id": "BS35-011",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_TOTAL",
+      "total": 20000
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "self": true,
+    "lv": [
+     2
+    ],
+    "if": {
+     "sealed": true
+    },
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS35-012",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "alsoDepleted": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "coresLe": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS35-013",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "exhaustedOnly": true,
+      "if": {
+       "selfSoul": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS35-014",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "not": {
+        "soulPaid": true
+       }
+      }
+     },
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "type": "Brave",
+       "family": [
+        "Imagine"
+       ]
+      },
+      "anyType": true,
+      "if": {
+       "soulPaid": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS35-019",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 2,
+      "if": {
+       "soulPaid": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS35-022",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Life is reduced}} Summon this Spirit card without paying the cost.",
+   "[LV2][LV3] {{Catl|Purple/Yellow/Blue}} (When Attacks) By sending (Soul Core) from this Spirit to your Trash, immediately activate one of your Purple/Yellow/Blue Soul Bursts. After that Burst activates, return a Purple Magic card from the Trash to your Hand."
+  ]
+ },
+ {
+  "id": "BS35-023",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_DISCOUNT",
+    "n": 1,
+    "match": {
+     "family": [
+      "God-King"
+     ],
+     "color": "green"
+    },
+    "lv": [
+     1,
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS35-024",
+  "mechanics": [
+   "High Speed"
+  ],
+  "highSpeed": true,
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) Separate a Brave from an opposing Brave Spirit and leave it in Spirit condition. However, the moving of core upon separation is decided by the opponent."
+  ]
+ },
+ {
+  "id": "BS35-025",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "bpLe": 5000,
+      "if": {
+       "not": {
+        "soulPaid": true
+       }
+      }
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "if": {
+       "soulPaid": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS35-026",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "FX_SUMMON_EXHAUSTED",
+    "to": "opp",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "notColor": [
+      "green"
+     ]
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS35-028",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Destroyed by the Opponent) You can summon a \"Ninja Gale\" family Spirit card from your Hand, without paying the cost. When you've done so, this Spirit remains on the Field, refreshed.",
+   "When Braved [LV2][LV3] (When Attacks) Return all opposing exhausted Spirits to the Hand."
+  ]
+ },
+ {
+  "id": "BS35-031",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "During Seal [LV1][LV2] Give all your \"Winged Beast\" family Spirits the effect: \"(When Attacks) The opponent can't activate their Burst.\"",
+   "[LV1][LV2] (When Attacks/Blocks) At the end of battle, once per turn, this Spirit refreshes."
+  ]
+ },
+ {
+  "id": "BS35-035",
+  "effects": [
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 4000
+     }
+    ]
+   },
+   {
+    "trigger": "OPP_START_ATTACK",
+    "lv": [
+     2
+    ],
+    "noStack": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "MUST_ATTACK_OPP"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS35-037",
+  "mechanics": [
+   "Ultra Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 5000
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "from": {
+     "colors": [
+      "purple",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "OPP_ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "oppTurn": true
+    },
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS35-039",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit"
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "During Seal [LV1][LV2] This Spirit gains an extra White symbol.",
+   "[LV2] (When Destroyed by the Opponent) You can summon a [The SixthArtifact Ibericsen] from your Hand/Trash."
+  ]
+ },
+ {
+  "id": "BS35-040",
+  "mechanics": [
+   "Ultra Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "OPP_ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "noUlt": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "own",
+    "match": {
+     "family": [
+      "Android",
+      "Machine Beast"
+     ]
+    },
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     3
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "white",
+      "yellow"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS35-041",
+  "mechanics": [
+   "Six Heaven Rush"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "colors": [
+     "green",
+     "yellow"
+    ],
+    "symbol": true,
+    "color": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "REFRESH"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "UNBLOCKABLE_PICK",
+      "all": true,
+      "other": true,
+      "match": {
+       "name": [
+        "God-Sechs"
+       ]
+      },
+      "if": {
+       "symColorsGe": 5
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS35-042",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit"
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "if": {
+       "soulPaid": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS35-043",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Spirit is destroyed by the opponent}} If the Spirit destroyed when this Burst activates was a White Spirit, return three opposing Spirits/Ultimates to the Hand. After this effect resolves, summon this Spirit card without paying the cost.",
+   "[LV2] (Opposing End Step) If your life wasn't reduced this turn, put a core from the Void to any of your Spirits, and draw a card."
+  ]
+ },
+ {
+  "id": "BS35-044",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When this Spirit card is discarded from the deck by your [The SheepTwelveGodKing Glorious-Sheep]'s effect, you can return an opposing Spirit to the Hand. Then, you can summon this Spirit card without paying the cost.",
+   "{{Burst|s|After an opposing Spirit attacks}} Summon this Spirit card without paying the cost.",
+   "[LV3] (When Blocks) At the end of battle, send an opposing Life to the Reserve, and this Spirit refreshes."
+  ]
+ },
+ {
+  "id": "BS35-045",
+  "mechanics": [
+   "Mealtiply"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 2,
+      "match": {
+       "family": [
+        "Drifting Spirit"
+       ],
+       "type": "Spirit",
+       "costLe": 2
+      },
+      "pay": false,
+      "rest": "trash"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS35-046",
+  "mechanics": [
+   "Mealtiply"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 2,
+      "match": {
+       "family": [
+        "Drifting Spirit"
+       ],
+       "type": "Spirit",
+       "costLe": 3
+      },
+      "pay": false,
+      "rest": "trash"
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Drifting Spirit"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS35-047",
+  "mechanics": [
+   "Mealtiply"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 2,
+      "match": {
+       "family": [
+        "Drifting Spirit"
+       ],
+       "type": "Spirit",
+       "costLe": 4
+      },
+      "pay": false,
+      "rest": "trash"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS35-050",
+  "mechanics": [
+   "Mealtiply"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 2,
+      "match": {
+       "family": [
+        "Drifting Spirit"
+       ],
+       "type": "Spirit",
+       "costLe": 6
+      },
+      "pay": false,
+      "rest": "trash"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS35-052",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "per": {
+     "type": "Spirit",
+     "family": "Drifting Spirit"
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2][LV3] For each three \"Drifting Spirit\" family Spirits you control, this Spirit gains an extra Yellow Symbol."
+  ]
+ },
+ {
+  "id": "BS35-054",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Spirit is depleted/destroyed by the opponent}} Summon this Spirit card without paying the cost.",
+   "[LV1][LV2][LV3] (When Summoned) For each \"Drifting Spirit\"/ \"Fairy\" family Spirit you control, draw a card.",
+   "[LV2][LV3] (When Attacks/Blocks) By destroying a \"Drifting Spirit\" family Spirit you control, return an opposing Spirit/Ultimate to the Hand."
+  ]
+ },
+ {
+  "id": "BS35-055",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Life is reduced}} You can send a core from your Reserve/your Spirits to your Life. After this effect resolves, summon this Spirit card without paying the cost.",
+   "[LV2][LV3] (When Attacks) By returning a \"Drifting Spirit\" family Spirit you control to the Hand, this Spirit can't be blocked by opposing Spirits."
+  ]
+ },
+ {
+  "id": "BS35-056",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "alsoDepleted": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 3
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS35-057",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 2,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 5000,
+    "to": "self",
+    "if": {
+     "handLe": 3
+    },
+    "lv": [
+     1,
+     2
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS35-058",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "DISCARD_HAND",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "DESTROY",
+        "costLe": 4
+       }
+      ],
+      "ask": true
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 2,
+      "if": {
+       "prev": false
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS35-060",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_EVERY",
+      "costLe": 3,
+      "if": {
+       "not": {
+        "handLe": 0
+       }
+      }
+     },
+     {
+      "do": "DESTROY_EVERY",
+      "costLe": 10,
+      "opposing": true,
+      "if": {
+       "handLe": 0
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS35-063",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 2,
+      "to": "anyNexus"
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When Braved [LV3] (When Attacks) The opponent can only block with Brave Spirits."
+  ]
+ },
+ {
+  "id": "BS35-064",
+  "mechanics": [
+   "Assault"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) Destroy all opposing Cost 5 or less spirits. For each Spirit destroyed by this effect, discard a card from the opposing decktop.",
+   "When Braved [LV2] {{Assault|2}} (When Attacks) This Spirit can, up to twice per turn, be refreshed by exhausting one of your Nexuses."
+  ]
+ },
+ {
+  "id": "BS35-067",
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
+   "When Braved on the Right (When Attacks)",
+   "During this turn, give a \"War Dragon\" family Spirit you control +5000 BP.",
+   "If that Spirit is Cost 10 or more, also, give it an extra Red Symbol.",
+   "When Braved on the Left (When Attacks)",
+   "Once per turn, you can summon a \"War Dragon\" family Spirit card from your Trash, without paying the cost."
+  ],
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  }
+ },
+ {
+  "id": "BS35-068",
+  "brave": {
+   "bp": 6000,
+   "costGe": 4
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS35-069",
+  "fxComplete": true,
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Ninja Gale"
+       ]
+      },
+      "from": "hand"
+     }
+    ],
+    "braved": true,
+    "braveSide": "R",
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "DRAW",
+         "n": 1
+        }
+       ],
+       [
+        {
+         "do": "DESTROY",
+         "nexus": true
+        }
+       ]
+      ]
+     }
+    ],
+    "braved": true,
+    "braveSide": "L"
+   }
+  ]
+ },
+ {
+  "id": "BS35-070",
+  "mechanics": [
+   "Ultra Armor"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
+   "When Braved on Right (When Attacks/Blocks)",
+   "Draw a card.",
+   "If any Spirit with Ultra Armor you control is exhausted, also, destroy an opposing 5000 BP or less Spirit.",
+   "When Braved on Left {{ua|Purple/Yellow}}",
+   "This Spirit is unaffected by opposing Purple/Yellow Spirit/Ultimate/Nexus/Magic effects."
+  ],
+  "brave": {
+   "bp": 5000,
+   "costGe": 4
+  }
+ },
+ {
+  "id": "BS35-071",
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
+   "When Braved on Right (When Attacks)",
+   "When you use a Magic card, after its effect resolves, send two cores from any opposing Spirits to their Reserve.",
+   "When Braved on Left (When Attacks)",
+   "Return a Magic card with the same color as this Spirit's symbols from your Trash to the Hand."
+  ],
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  }
+ },
+ {
+  "id": "BS35-072",
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
+   "When Braved on Right (When Attacks)",
+   "By destroying an opposing Spirit with two or less cores on it, during this turn, the opponent can't use Cost 3 or less Magic cards from their Hand.",
+   "When Braved on Left (When Attacks)",
+   "Send a core from any opposing Spirits to the Reserve."
+  ],
+  "brave": {
+   "bp": 4000,
+   "costGe": 5
+  }
+ },
+ {
+  "id": "BS35-074",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_DISCOUNT",
+    "n": 1,
+    "match": {
+     "family": [
+      "War Dragon"
+     ]
+    },
+    "lv": [
+     1,
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS35-081",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Fairy"
+     ]
+    },
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "BURST_SET",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "once": true,
+    "if": {
+     "oppTurn": false,
+     "step": "MAIN"
+    },
+    "actions": [
+     {
+      "do": "RESERVE_TO_LIFE",
+      "n": 1
+     }
+    ],
+    "sameName": true
+   }
+  ]
+ },
+ {
+  "id": "BS35-085",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "DESTROY_EVERY",
+        "bpLe": 3000
+       }
+      ],
+      [
+       {
+        "do": "DESTROY_BRAVE"
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS35-086",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 3000
+    },
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "DRAW",
+       "n": 2
+      },
+      {
+       "do": "REVEAL_PICK",
+       "n": 2,
+       "match": {
+        "type": "Spirit",
+        "family": [
+         "Emperor Beast"
+        ]
+       },
+       "all": true,
+       "rest": "trash",
+       "if": {
+        "soulPaid": true
+       }
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS35-088",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 3000
+    },
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "SUMMON_HAND",
+       "match": {
+        "type": "Spirit"
+       },
+       "costLe": 4,
+       "from": "trash",
+       "if": {
+        "not": {
+         "soulPaid": true
+        }
+       }
+      },
+      {
+       "do": "SUMMON_HAND",
+       "match": {
+        "type": "Spirit"
+       },
+       "costLe": 6,
+       "from": "trash",
+       "if": {
+        "soulPaid": true
+       }
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS35-089",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "all": true,
+     "coresLe": 1
+    }
+   ]
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS35-091",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BP_PLUS",
+     "n": 3000,
+     "to": "own",
+     "if": {
+      "sealed": false
+     }
+    },
+    {
+     "do": "BP_PLUS",
+     "n": 10000,
+     "to": "own",
+     "if": {
+      "sealed": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS35-092",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "EXHAUST_OPP",
+        "n": 1
+       }
+      ],
+      [
+       {
+        "do": "EXHAUST_OPP",
+        "n": 3,
+        "costLe": 4
+       }
+      ]
+     ],
+     "if": {
+      "not": {
+       "soulPaid": true
+      }
+     }
+    },
+    {
+     "do": "EXHAUST_OPP",
+     "n": 1,
+     "if": {
+      "soulPaid": true
+     }
+    },
+    {
+     "do": "EXHAUST_OPP",
+     "n": 3,
+     "costLe": 4,
+     "if": {
+      "soulPaid": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS35-093",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "EXHAUST_OPP",
+     "n": 2
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "to": "hand",
+     "kind": "spirit",
+     "exhaustedOnly": true,
+     "all": true,
+     "if": {
+      "sealed": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS35-095",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Life is reduced}}",
+   "Return an opposing non-braved Spirit/Ultimate to the Hand.",
+   "Then, by paying the cost, activate this card's Flash effect.",
+   "Flash",
+   "When this battle ends, end the Attack Step."
+  ]
+ },
+ {
+  "id": "BS35-096",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "to": "hand",
+     "kind": "spirit"
+    },
+    {
+     "do": "REFRESH_SPIRIT",
+     "if": {
+      "sealed": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS35-100",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BP_TARGET",
+     "n": 3000,
+     "to": "pick"
+    },
+    {
+     "do": "LOOT",
+     "draw": 3,
+     "discard": 1,
+     "if": {
+      "handLe": 0
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS35-X03",
+  "mechanics": [
+   "Seal"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] {{Seal|Seal}} (When Attacks) You can send (Soul Core) from this Spirit to your Life.",
+   "{{Seal|During Seal}} [LV1][LV2] Soar (When Attacks) At the end of battle, by paying one cost, this Spirit refreshes. (The opponent can block with exhausted Spirits/Ultimates).",
+   "[LV2] (When Attacks) For each \"God-King\"/\"Ten Crown\" family Spirit you control, this Spirit gains +5000 BP."
+  ]
+ },
+ {
+  "id": "BS35-X04",
+  "mechanics": [
+   "Seal"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{Seal|Seal}} (When Attacks) You can send (Soul Core) from this Spirit to your Life.",
+   "[LV1][LV2][LV3] (Opposing Attack Step) When your Life would be reduced by the opponent, by discarding six cards from your decktop, your Life isn't reduced.",
+   "{{Seal|During Seal}} [LV1][LV2][LV3] (Opposing Attack Step) This Spirit is unaffected by opposing effects.",
+   "{{Seal|During Seal}} [LV2][LV3] (When Attacks) During this turn, one of your \"God-King\"/\"Ten Crown\" family Spirits can't be blocked."
+  ]
+ },
+ {
+  "id": "BS35-X06",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Life is reduced}} Summon this Spirit card without paying the cost.",
+   "[LV1][LV2][LV3] When either player's Hand becomes four or more, the player must discard until they have three or less cards on their Hand.",
+   "[LV2][LV3] (When Attacks) Destroy an opposing Spirit with the highest cost. If your Hand is two or less, also, this Spirit gains an extra Blue symbol."
+  ]
+ },
+ {
+  "id": "BS35-XX02",
+  "mechanics": [
+   "Six Heaven Rush"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 0,
+    "timing": [
+     "FLASH"
+    ],
+    "flashOnly": true,
+    "actions": [
+     {
+      "do": "SWAP_HAND_WITH_FIELD",
+      "match": {
+       "name": "God-Sechs"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     3
+    ],
+    "from": {
+     "types": [
+      "Spirit",
+      "Magic"
+     ]
+    },
+    "if": {
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "SYM_ALL_COLORS",
+    "to": "self",
+    "if": {
+     "symColorsGe": 6
+    }
+   }
+  ]
+ }
+]

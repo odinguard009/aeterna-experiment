@@ -1,0 +1,86 @@
+[
+ {
+  "id": "SD25-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "own",
+    "match": {
+     "family": [
+      "Astral Dragon"
+     ]
+    },
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DESTROY_OPP",
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD25-006",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "DESTROY_BP_LE",
+   "value": 4000
+  }
+ },
+ {
+  "id": "SD25-007",
+  "fxComplete": true,
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "DESTROY_TOTAL",
+     "total": 7000
+    }
+   ],
+   "thenFlash": true
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "BP_TARGET",
+        "n": 3000,
+        "to": "pick"
+       }
+      ],
+      [
+       {
+        "do": "DESTROY_BRAVE"
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ }
+]

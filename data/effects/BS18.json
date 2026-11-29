@@ -1,0 +1,1281 @@
+[
+ {
+  "id": "BS18-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DECK_DISCARD",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "TREAT_LV3",
+    "to": "self",
+    "if": {
+     "ctrl": {
+      "type": "Spirit",
+      "nLe": 1
+     }
+    },
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS18-003",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 3000
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Cards cannot be discarded from either player's deck.",
+   "[LV2][LV3] (When Attacks) You can target and attack an opposing Spirit with (When Summoned) effect."
+  ]
+ },
+ {
+  "id": "BS18-004",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "per": {
+     "type": "Spirit",
+     "family": "Emperor Beast"
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS18-005",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DECK_DISCARD",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "TREAT_LV3",
+    "to": "self",
+    "if": {
+     "ctrl": {
+      "type": "Spirit",
+      "nLe": 2
+     }
+    },
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS18-011",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "match": {
+       "family": [
+        "Ancient Dragon"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS18-015",
+  "mechanics": [
+   "Curse"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] Cards can't be discarded from either player's deck.",
+   "[LV1][LV2] Curse (When Attacks) Destroy an opposing Spirit that blocked this Spirit at the end of battle.",
+   "[LV2] (When Destroyed) If your Hand is five or more, this Spirit remains on the Field, exhausted."
+  ]
+ },
+ {
+  "id": "BS18-017",
+  "mechanics": [
+   "Immortality"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Immortality|Cost 3/4}} (Either Attack Step) You can summon this Spirit card form the Trash when your Cost 3/4 Spirit is destroyed.",
+   "[LV2] When your \"DarkKnight\"-named Spirits are destroyed by the opponent, exhaust an opposing Spirit."
+  ]
+ },
+ {
+  "id": "BS18-018",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Life is reduced}} By returning a Cost 5 or more Red/Purple Spirit you control to the deckbottom, summon this Spirit card.",
+   "[LV1][LV2][LV3] (When Summoned) When summoned via a Burst effect, besides this Spirit, send one core each from every Spirit to its owner's Reserve. For each Spirit that has the cores on it becomes 0 due to this effect, put a core from the Void to this Spirit."
+  ]
+ },
+ {
+  "id": "BS18-020",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 2,
+      "bpLe": 4000
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS18-021",
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "match": {
+     "family": [
+      "Great General"
+     ],
+     "noUlt": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS18-024",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "own",
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "match": {
+     "family": [
+      "Great General"
+     ]
+    },
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS18-025",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DECK_DISCARD",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS18-027",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After an opposing Spirit/Brave's (When Summoned) effect resolves}} By returning a Green/Blue Cost 5 or more Spirit you control to your deckbottom, summon this Spirit card.",
+   "[LV1][LV2] (When Summoned) When summoned via a Burst effect, exhaust three opposing Spirits. During this turn, Spirits exhausted by this effect can't refresh."
+  ]
+ },
+ {
+  "id": "BS18-030",
+  "effects": [
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     }
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 1000,
+      "per": {
+       "type": "Spirit",
+       "family": "Machine Beast"
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS18-031",
+  "mechanics": [
+   "Heavy Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "white"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] Cards can't be discarded from either player's deck.",
+   "[LV2] Give all your non-braved Spirits: {{ha|Red/White}}."
+  ]
+ },
+ {
+  "id": "BS18-032",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "colors": [
+     "red"
+    ],
+    "color": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 2000
+     }
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 2000
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS18-034",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Spirit is Destroyed by the Opponent}} If this Burst activates when a \"Machine Beast\" family Spirit was destroyed, summon this Spirit card.",
+   "[LV2] Flash - (When Blocks) By sending one core from this Spirit to your Trash, send one core from the opposing battling Spirit to their Reserve."
+  ]
+ },
+ {
+  "id": "BS18-036",
+  "effects": [
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit"
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS18-045",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Spirit is destroyed by the opponent}} If a Yellow/White Cost 5 or more Spirit is destroyed when this Burst activates, summon this Spirit card.",
+   "[LV1][LV2][LV3] (When Summoned) When summoned via a Burst effect, you can reveal five cards from your decktop. You can summon a Spirit card among them, without paying the cost. Return the non-summoned and the remaining cards to your deckbottom in any order."
+  ]
+ },
+ {
+  "id": "BS18-046",
+  "effects": [
+   {
+    "trigger": "ALLY_BATTLE_WIN",
+    "lv": [
+     2
+    ],
+    "match": {
+     "symbolsGe": 2,
+     "noUlt": true
+    },
+    "attackingOnly": true,
+    "actions": [
+     {
+      "do": "REFRESH",
+      "to": "subject"
+     }
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS18-048",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "per": {
+     "type": "Nexus"
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] Neither player can increase Hand via Spirit/Brave/Nexus/Magic effects."
+  ]
+ },
+ {
+  "id": "BS18-050",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_ATTACK",
+    "to": "self",
+    "lv": [
+     1
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DECK_DISCARD",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS18-051",
+  "mechanics": [
+   "Assault"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "ASSAULT",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS18-054",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Life is reduced}} If your Life is two or less, summon this Spirit card.",
+   "[LV1][LV2] {{Assault|1}} (When Attacks) This Spirit can, up to once per turn, be refreshed by exhausting one of your Nexuses.",
+   "[LV2] (When Attacks) When only the opposing Spirit is destroyed by comparing BP, (Opposing Main Step) on the next turn doesn't occur for the opponent."
+  ]
+ },
+ {
+  "id": "BS18-055",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "family": [
+        "Great General"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS18-056",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "Send three cores from any opposing Spirits to their Reserve.",
+   "This effect can't bring the number of cores on opposing Spirits to 0.",
+   "When Braved (When Brave Attacks)",
+   "You can target and attack an opposing exhausted Spirit."
+  ],
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  }
+ },
+ {
+  "id": "BS18-057",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "You can summon a Spirit card with two symbols from your Hand, without paying the cost.",
+   "However, that Spirit can't activate any (When Summoned) effects.",
+   "When Braved (When Battles)",
+   "Exhaust an opposing Cost 3 or less Spirit."
+  ],
+  "brave": {
+   "bp": 2000
+  }
+ },
+ {
+  "id": "BS18-058",
+  "brave": {
+   "bp": 3000,
+   "costGe": 6
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "nexus"
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When Braved (Opposing Attack Step) This Spirit can block opposing Spirits without Tribute while exhausted."
+  ]
+ },
+ {
+  "id": "BS18-059",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Brave Attacks) Treat all the reduction symbols of all Magic cards in your Hand as ."
+  ]
+ },
+ {
+  "id": "BS18-060",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Brave Attacks) The cost of cards in either player's Hand becomes Cost 8."
+  ]
+ },
+ {
+  "id": "BS18-061",
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "family": [
+      "Dragon Warrior"
+     ],
+     "noUlt": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_DIED",
+    "lv": [
+     2
+    ],
+    "match": {
+     "color": "red"
+    },
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 5000
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS18-065",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Supreme Hero",
+      "Great General"
+     ]
+    },
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "step": "ATTACK"
+    }
+   },
+   {
+    "trigger": "ALLY_BATTLE_WIN",
+    "lv": [
+     2
+    ],
+    "if": {
+     "step": "ATTACK"
+    },
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS18-073",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 2000
+  },
+  "fxComplete": false,
+  "residual": [
+   "Main During this turn, the cost of all \"Supreme Hero\" family Spirit cards in your Hand becomes the same as the number of your Life."
+  ]
+ },
+ {
+  "id": "BS18-074",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Life is reduced}}",
+   "Destroy any number of opposing Spirits up to a total of 6000 BP.",
+   "Then, by paying the cost, activate this card's Flash effect.",
+   "Flash",
+   "Draw a card.",
+   "Then, you can set a Burst card from your Hand."
+  ]
+ },
+ {
+  "id": "BS18-075",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Spirit is destroyed by the opponent}}",
+   "Draw a card, and send two cores from any opposing Spirits to their Trash.",
+   "Then, by paying the cost, activate this card's Flash effect.",
+   "Flash",
+   "Send a core each from every opposing Cost 5 or less Spirit to their Reserve."
+  ]
+ },
+ {
+  "id": "BS18-076",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "OPP_CORES_TO_TRASH",
+     "untilOne": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS18-077",
+  "mechanics": [
+   "Burst"
+  ],
+  "burst": {
+   "when": "OPP_SUMMON_FX",
+   "actions": [
+    {
+     "do": "REFRESH_SPIRIT"
+    }
+   ],
+   "thenFlash": true
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 2000
+  },
+  "fxComplete": false,
+  "residual": [
+   "During (Your End Step), return a [Boerte Salkhi] from your Trash to the Hand. This effect can only be used once per turn."
+  ]
+ },
+ {
+  "id": "BS18-079",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After an opposing Spirit/Brave's (When Summoned) effect resolves}}",
+   "Target an opposing Spirit.",
+   "During this turn, that Spirit must attack if possible.",
+   "Then, by paying the cost, activate this card's Flash effect.",
+   "Flash",
+   "Refresh a Spirit you control.",
+   "During this turn, that Spirit gains +2000 BP.",
+   "The Spirit refreshed by this effect can't attack."
+  ]
+ },
+ {
+  "id": "BS18-081",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After an opposing Spirit/Brave's (When Summoned) effect resolves}}",
+   "You can activate once and only once the same effect as the (When Summoned) effect of the Spirit/Brave that caused the activation of this Burst, treating as activated by your Spirit.",
+   "Then, by paying the cost, activate this card's Flash effect.",
+   "Flash",
+   "Target an opposing Spirit.",
+   "During this turn, the targeted Spirit can't attack/block."
+  ]
+ },
+ {
+  "id": "BS18-083",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY_ANY",
+     "kind": "spirit",
+     "costLeSymbol": "blue",
+     "oppOnly": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS18-084",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Life is reduced}}",
+   "Put two cores from the Void to a Nexus you control.",
+   "Then, by paying the cost, activate this card's Flash effect.",
+   "Flash",
+   "Reveal an opposing set Burst.",
+   "If that card is a Spirit card, discard it.",
+   "If not, return it to its original position.",
+   "This effect can't be used during the Main Step."
+  ]
+ },
+ {
+  "id": "BS18-X01",
+  "mechanics": [
+   "Burst Tribute"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|tribute|After your Life is reduced}} By sending all cores from a \"Supreme Hero\" family Spirit you control to the Void, summon this card without paying the cost. After this effect resolves, put any number of cores from your Field/Reserve to your Life, until you have at most five Lives.",
+   "[LV2][LV3] (When Attacks/Blocks) By sending one of your Lives to this Spirit, during this turn, every Spirit you control gains +5000 BP.",
+   "[LV3] (After Your Burst Activates) Refresh this Spirit."
+  ]
+ },
+ {
+  "id": "BS18-X012A",
+  "mechanics": [
+   "Burst"
+  ],
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SET_BURST"
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "self",
+    "lv": [
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false,
+     "burstSet": true
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS18-X012D",
+  "mechanics": [
+   "Burst"
+  ],
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SET_BURST"
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "self",
+    "lv": [
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false,
+     "burstSet": true
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS18-X012E",
+  "mechanics": [
+   "Burst"
+  ],
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SET_BURST"
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "self",
+    "lv": [
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false,
+     "burstSet": true
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS18-X012R",
+  "mechanics": [
+   "Burst"
+  ],
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SET_BURST"
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "self",
+    "lv": [
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false,
+     "burstSet": true
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS18-X012S",
+  "mechanics": [
+   "Burst"
+  ],
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SET_BURST"
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "self",
+    "lv": [
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false,
+     "burstSet": true
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS18-X012T",
+  "mechanics": [
+   "Burst"
+  ],
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SET_BURST"
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "self",
+    "lv": [
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false,
+     "burstSet": true
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS18-X021",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Life is reduced}} If your Life is three or less, summon this Spirit card.",
+   "[LV1][LV2][LV3] (When Summoned) Reveal five cards from your decktop. Summon any number of \"Lord-Dragon\"-named Spirit card among them, without paying the cost. Discard any remaining cards. This effect can only be used once per turn."
+  ]
+ },
+ {
+  "id": "BS18-X03",
+  "mechanics": [
+   "Burst"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "family": [
+        "Blade Beast"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     3
+    ],
+    "attackingOnly": true,
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     },
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true,
+  "burst": {
+   "when": "ALLY_DESTROYED",
+   "if": {
+    "lifeLe": 3
+   },
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS18-X04",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Life is reduced}} If you control any White Spirit, summon this Spirit card.",
+   "[LV1][LV2][LV3] {{ha|∞}} This Spirit is unaffected by opposing Spirit/Brave/Nexus/Magic effects with the same color(s) as the symbols on the opposing Field.",
+   "[LV2][LV3] (When Battles) When this Spirit destroys any opposing Spirit, return to the Hand all opposing Spirits with same family as the destroyed Spirit, except for the destroyed Spirit."
+  ]
+ }
+]

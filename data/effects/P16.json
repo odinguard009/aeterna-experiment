@@ -1,0 +1,77 @@
+[
+ {
+  "id": "P16-04",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{Seal|Seal}} (When Attacks)",
+   "You can send the (Soul Core)(Soul Core) from this Spirit to your Life.",
+   "{{Seal|When Sealed}} [LV1][LV2][LV3] (When Attacks)",
+   "You can destroy an opposing 12000 BP or less Spirit/Ultimate. When this effect destroys any Spirit/Ultimate, once per turn, this Spirit refreshes."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "red",
+    "lv": [
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "P16-16",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_ATTACK",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_BRAVE",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_OWN_ALL",
+      "besides": true,
+      "nexus": true
+     },
+     {
+      "do": "SUMMON_TRASH_TOTAL",
+      "match": {
+       "family": [
+        "Heavenly Demon King"
+       ]
+      },
+      "totalLe": 99,
+      "if": {
+       "symColorsGe": 6
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

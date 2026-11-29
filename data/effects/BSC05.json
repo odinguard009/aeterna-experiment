@@ -1,0 +1,84 @@
+[
+ {
+  "id": "BSC05-013",
+  "brave": {
+   "bp": 2000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Battles)",
+   "When this Spirit is destroyed by opposing Spirit via BP comparison, send an opposing Life to their Reserve. Then, the Brave of this Brave Spirit remains on the Field, and only the Spirit returns to the Hand."
+  ]
+ },
+ {
+  "id": "BSC05-014",
+  "brave": {
+   "bp": 3000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Attacks)",
+   "When only the opposing Spirit is destroyed by comparing BP, send two opposing Lives to their Reserve."
+  ]
+ },
+ {
+  "id": "BSC05-015",
+  "brave": {
+   "bp": 3000,
+   "costGe": 5
+  },
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "braved": true,
+    "from": {
+     "colors": [
+      "red",
+      "green",
+      "white"
+     ],
+     "types": [
+      "Spirit",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "BSC05-016",
+  "brave": {
+   "bp": 3000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Brave Attacks)",
+   "When this battle resolves, if the opposing blocking Spirit is 6000 BP or less, by not comparing BP, treat this Spirit as not being blocked."
+  ]
+ },
+ {
+  "id": "BSC05-024",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REFRESH_SPIRIT",
+     "count": 2,
+     "sameFamily": true
+    }
+   ]
+  }
+ }
+]

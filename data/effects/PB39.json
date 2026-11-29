@@ -1,0 +1,137 @@
+[
+ {
+  "id": "PB39-RV001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_START_STEP",
+    "lv": [
+     2
+    ],
+    "if": {
+     "allHave": {
+      "color": "yellow"
+     }
+    },
+    "actions": [
+     {
+      "do": "TRASH_TO_RESERVE",
+      "n": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "PB39-RV005",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Life is reduced}} If you control three or more Yellow Spirits, summon this Spirit card without paying the cost.",
+   "[LV2][LV3] (When Destroyed) Discard a card from your decktop. If the card discard via this effect is a Yellow Spirit card, this Spirit remains on the Field, refreshed. Also, if the discarded card is \"Pentan\"-named, add it to your Hand."
+  ]
+ },
+ {
+  "id": "PB39-RVX02",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "types": [
+      "Spirit",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "color": "yellow",
+    "n": 6,
+    "replace": true,
+    "if": {
+     "ctrl": {
+      "type": "Spirit",
+      "name": "Pentan",
+      "n": 6
+     }
+    }
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Pentan"
+     ]
+    },
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 6000,
+      "zeroDestroy": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "PB39-RVX04",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust, and when in Spirit condition, can't attack or block.",
+   "When Braved on Left/Right (When Attacks)",
+   "During this turn, give an opposing Spirit -5000 BP. Destroy the Spirit whose BP was brought to 0 by this effect. Also, when this Brave is braved with \"Pentan\"-named Spirits on both sides, this Spirit can't be blocked by opposing LV2/LV3 Spirits."
+  ]
+ },
+ {
+  "id": "PB39-RVX05",
+  "brave": {
+   "bp": 5000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] Reload",
+   "You can Advent onto this Spirit-condition Brave. When Advent onto this Brave, you can Brave this pre-Advent card to that Spirit.",
+   "When Braved Flash - (When Attacks)",
+   "By exhausting one \"Pentan\"-named Spirit you control, return an opposing Spirit to the Hand."
+  ]
+ },
+ {
+  "id": "PB39-X04",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) Including being in Soul State/pre-advent, if you control any \"The Partner Pentan\", your counter +1.",
+   "{{B Engage|Contract Advent Spirit with \"The Partner Pentan\" as pre-advent}} (Once per Game: Same Name) When braving with the target, you can activate the following effect: █ Put three cores from the Void to any of your \"Pentan\".",
+   "During Brave (When Attacks/Blocks) You can pay one cost to summon a \"Song Bird\" family card with a cost equal or inferior to your number of counters from your Hand/Removed Zone/Soul State. Also, if you have six counters or more, during this battle, this Spirit gains an extra Yellow symbol."
+  ],
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  }
+ }
+]

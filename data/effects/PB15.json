@@ -1,0 +1,14 @@
+[
+ {
+  "id": "PB15-04",
+  "brave": {
+   "bp": 2000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "[When Braved] When your Spirit/Ultimate deck destruction effects are activated on your opponent, if you cannot discard a single card due to the opponent's effects, during this turn, that Spirit/Ultimate cannot be blocked.",
+   "[When Braved] (When Attacks) All cards in every player's trash are unaffected by effects besides this card's, and their effects cannot be activated."
+  ]
+ }
+]

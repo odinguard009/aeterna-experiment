@@ -1,0 +1,1659 @@
+[
+ {
+  "id": "BSC48-009",
+  "fxComplete": true,
+  "burst": {
+   "when": "ALLY_LOST",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "x",
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY_ANY_SYMBOLS",
+      "symbolsLe": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "x",
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY_ANY_SYMBOLS",
+      "symbolsLe": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "symColorsGe": 3
+    },
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "family": [
+        "Heavenly Demon King",
+        "Vassal"
+       ],
+       "type": "Spirit"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC48-010",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "if": {
+     "controlLv2": "Dairokuten Maou"
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "colors": [
+     "white"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "match": {
+     "name": [
+      "God-Sechs"
+     ]
+    },
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "OPP_RESERVE_CORES_TO_TRASH",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC48-011",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DISCARD_DRAW_FAMILY",
+      "family": [
+       "Heavenly Demon King",
+       "Vassal"
+      ],
+      "draw": 2
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DISCARD_DRAW_FAMILY",
+      "family": [
+       "Heavenly Demon King",
+       "Vassal"
+      ],
+      "draw": 2
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "symColorsGe": 3
+    },
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 1,
+      "spread": true,
+      "perSymColor": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "symColorsGe": 3
+    },
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 1,
+      "spread": true,
+      "perSymColor": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC48-012",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "to": "self",
+    "if": {
+     "controlName": "Contractor Dairokuten Maou"
+    }
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     }
+    ]
+   }
+  ],
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_TRASH_TOTAL",
+     "match": {
+      "family": [
+       "Heavenly Demon King",
+       "Vassal"
+      ],
+      "notName": [
+       "The Necromancer Yakumo"
+      ]
+     },
+     "totalLe": 6
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
+ },
+ {
+  "id": "BSC48-013",
+  "fxComplete": true,
+  "highSpeed": true,
+  "mechanics": [
+   "High Speed"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "VOID_TO_MATCHING",
+         "targets": 2,
+         "match": {
+          "name": [
+           "God-Sechs"
+          ]
+         }
+        }
+       ],
+       [
+        {
+         "do": "VOID_TO_NEXUS_TOTAL",
+         "n": 2,
+         "match": {
+          "familyAll": [
+           "Heavenly Demon King",
+           "Grandwalker"
+          ],
+          "type": "Nexus"
+         }
+        }
+       ]
+      ]
+     }
+    ],
+    "onceKey": "x"
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "onceKey": "x",
+    "optional": true,
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "VOID_TO_MATCHING",
+         "targets": 2,
+         "match": {
+          "name": [
+           "God-Sechs"
+          ]
+         }
+        }
+       ],
+       [
+        {
+         "do": "VOID_TO_NEXUS_TOTAL",
+         "n": 2,
+         "match": {
+          "familyAll": [
+           "Heavenly Demon King",
+           "Grandwalker"
+          ],
+          "type": "Nexus"
+         }
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "colors": [
+     "purple"
+    ],
+    "symbol": true
+   }
+  ]
+ },
+ {
+  "id": "BSC48-014",
+  "fxComplete": true,
+  "deckSummon": true,
+  "handUnaffected": true,
+  "trashUnaffected": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DECK_DISCARD",
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "controlName": "Contractor Dairokuten Maou",
+     "oppTurn": true
+    },
+    "from": {
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Brave",
+      "Nexus"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "BSC48-016",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "colors": [
+     "red"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "HAND_COST",
+    "lv": [
+     1,
+     2
+    ],
+    "n": 6,
+    "match": {
+     "family": [
+      "Heavenly Demon King"
+     ],
+     "name": [
+      "God-Sechs"
+     ],
+     "costIn": [
+      8,
+      9
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "if": {
+     "controlName": "Contractor Dairokuten Maou"
+    },
+    "from": {
+     "colors": [
+      "red",
+      "white",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "if": {
+     "controlName": "Contractor Dairokuten Maou"
+    },
+    "from": {
+     "colors": [
+      "red",
+      "white",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    },
+    "match": {
+     "family": [
+      "Heavenly Demon King"
+     ],
+     "type": "Spirit"
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "if": {
+     "controlName": "Contractor Dairokuten Maou"
+    },
+    "from": {
+     "colors": [
+      "red",
+      "white",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    },
+    "match": {
+     "family": [
+      "Grandwalker"
+     ],
+     "type": "Nexus"
+    }
+   }
+  ]
+ },
+ {
+  "id": "BSC48-017",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "if": {
+     "controlLv2": "Dairokuten Maou"
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "to": "self",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "colors": [
+     "red"
+    ],
+    "symbol": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "colors": [
+     "yellow"
+    ],
+    "symbol": true
+   }
+  ]
+ },
+ {
+  "id": "BSC48-021",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "alsoMagic": true,
+   "summonAfter": true,
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BP_MINUS",
+     "n": 5000,
+     "zeroDestroy": true,
+     "drawN": 1,
+     "drawBottom": true
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "trash",
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "match": {
+     "name": [
+      "God-Sechs"
+     ]
+    },
+    "actions": [
+     {
+      "do": "SELF_TO_HAND"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC48-030",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Life is reduced}}",
+   "Destroy an opposing 10000 BP or less Spirit/Ultimate. Then, when this Burst was activated via a \"Catalyze\"-named effect, destroy an opposing 20000 BP or less Spirit/Ultimate. After this effect resolves, summon this card without paying the cost."
+  ]
+ },
+ {
+  "id": "BSC48-031",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Life is reduced}}",
+   "Summon this card without paying the cost. Then, by drawing two cards, during this turn, give every Spirit you control +10000 BP.",
+   "During Brave (When Attacks)",
+   "(Once per Turn: Same Name) At the end of battle, you can send your (Soul Core) to a Red-only Spirit. When you've done so, refresh a \"Concluser\"/\"Lord\"/\"War Dragon\" family Spirit you control."
+  ]
+ },
+ {
+  "id": "BSC48-032",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "When your Purple-only Spirits are returned to the Hand/Deck by opposing effects, you can immediately activate this set card.",
+   "{{Burst|s|After your Spirit is Depleted/Destroyed by the Opponent}}",
+   "Send three cores from an opposing Spirit/Ultimate to the Reserve, and when this effect depletes, draw two cards. After this effect resolves, summon this card without paying the cost.",
+   "During Brave (When Attacks)",
+   "By sending a core from the opposing Field/Reserve to another opposing Spirit, draw a card."
+  ]
+ },
+ {
+  "id": "BSC48-033",
+  "brave": {
+   "bp": 6000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After an opposing Spirit/Nexus' (When Summoned/Deployed) effect resolves}}",
+   "Ignoring the cost of Braves, heavy exhaust any number of opposing Spirits/ Ultimates/ Nexuses/ Grandwalker Nexuses up to a total of Cost 12. After this effect resolves, summon this card without paying the cost.",
+   "During Brave Flash - (Your Attack Step)",
+   "You can brave this Brave to another Spirit you control, in the same condition as that target."
+  ]
+ },
+ {
+  "id": "BSC48-034",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When the opponent activates any extra turn effects, including being in Soul State, if you control any White Grandwalker Nexus, by summoning this card from the Hand/Trash without paying the cost, the next extra turn doesn't occur.",
+   "During Brave (Opposing Attack Step)",
+   "This Spirit gains +3000 BP, and can block while exhausted. Also, opposing 10000 BP or less Spirits must target and attack this Spirit if possible."
+  ]
+ },
+ {
+  "id": "BSC48-035",
+  "brave": {
+   "bp": 6000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "While you control any White-only Grandwalker Nexus, this set card is unaffected by opposing effects.",
+   "{{Burst|s|After an opposing Spirit/Ultimate attacks}}",
+   "Return an opposing Spirit/Ultimate to the deckbottom. After this effect resolves, summon this card without paying the cost.",
+   "During Brave Flash - (When Attacks/Blocks)",
+   "Once per turn, you can send your (Soul Core) to this Spirit or your Reserve. When you've done so, you can return an opposing Spirit/Ultimate to the Hand."
+  ]
+ },
+ {
+  "id": "BSC48-036",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This card/Brave doesn't count towards the total number of Braves that your \"The SwordsSaintPrincess Tsuru X\" can brave with.",
+   "{{Burst|s|After your Life is reduced}}",
+   "Return a Yellow card from your Trash to the Hand. After this effect resolves, summon this card without paying the cost.",
+   "During Brave Flash - (When Attacks)",
+   "Once per turn, you can reveal a card from your decktop. If that's an \"Exalted Sword\" family card, you can summon it without paying the cost. Add any remaining card to the Hand."
+  ]
+ },
+ {
+  "id": "BSC48-037",
+  "brave": {
+   "bp": 6000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Spirit is depleted/destroyed by the Opponent}}",
+   "During this turn, the effects of every opposing Spirit/Nexus can't activates. After this effect resolves, summon this card without paying the cost.",
+   "During Brave (When Attacks/Blocks)",
+   "Once per turn, at the end of the battle, by setting a Burst card from your Hand, refresh this Spirit."
+  ]
+ },
+ {
+  "id": "BSC48-038",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "When cards are put onto the opposing Removed Zone via an opposing effect, after that effect resolves, you can immediately activate this set card.",
+   "{{Burst|s|After the opposing Hand increases via an opposing effect}}",
+   "Look at the entire opposing Hand/Removed Zone, and discard a Magic card/card with Accel among them. After this effect resolves, summon this card without paying the cost.",
+   "During Brave (Either Attack Step)",
+   "This Spirit is treated as being on its highest level."
+  ]
+ },
+ {
+  "id": "BSC48-039",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "purple"
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "DRAW_PLUS",
+    "to": "self",
+    "n": 1,
+    "lv": [
+     2
+    ],
+    "if": {
+     "step": "DRAW",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "DRAW_STEP",
+    "lv": [
+     2
+    ],
+    "if": {
+     "counterIn": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    "actions": [
+     {
+      "do": "DISCARD_HAND",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "DRAW_STEP",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "if": {
+     "counterGe": 6,
+     "handLe": 5
+    },
+    "actions": [
+     {
+      "do": "DISCARD_HAND",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC48-048",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "START_ATTACK",
+    "zone": "trash",
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "if": {
+     "ctrl": {
+      "type": "Both",
+      "name": [
+       "God-Sechs"
+      ],
+      "costGe": 8
+     }
+    },
+    "actions": [
+     {
+      "do": "DEPLOY_SELF",
+      "fromTrash": true
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_OPP_BURST",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "name": [
+      "God-Sechs"
+     ]
+    },
+    "mode": "attacking",
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNBLOCKABLE_LOW",
+    "to": "own",
+    "noSoul": true,
+    "lv": [
+     2
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "match": {
+     "name": [
+      "God-Sechs"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "BSC48-052",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "once": true,
+   "trashUse": {
+    "if": {
+     "hasName": "Contractor Dairokuten Maou"
+    }
+   },
+   "actions": [
+    {
+     "do": "TRASH_PICK_THREE",
+     "nameHas": "God-Sechs",
+     "costLe": 10
+    }
+   ]
+  }
+ },
+ {
+  "id": "BSC48-054",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "END_ATTACK_AFTER_BATTLE"
+    }
+   ]
+  },
+  "burst": {
+   "when": "ALLY_LOST",
+   "actions": [
+    {
+     "do": "VOID_TO_LIFE",
+     "n": 1
+    }
+   ],
+   "thenFlash": true
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SET_UNAFFECTED"
+   }
+  ],
+  "trashTrigger": {
+   "from": [
+    "deck"
+   ],
+   "by": {
+    "name": [
+     "Dairokuten Maou"
+    ]
+   },
+   "add": true
+  },
+  "lifeFlash": true
+ },
+ {
+  "id": "BSC48-055",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "to": "deckBottom",
+     "kind": "spirit"
+    },
+    {
+     "do": "CHOOSE_ONE",
+     "if": {
+      "controlLv2": "Contractor Dairokuten Maou",
+      "attackStep": true
+     },
+     "options": [
+      [
+       {
+        "do": "DRAW",
+        "n": 1
+       }
+      ],
+      [
+       {
+        "do": "VOID_TO_RESERVE",
+        "n": 1
+       }
+      ],
+      [
+       {
+        "do": "VOID_TO_CARD",
+        "n": 1,
+        "to": "anySpirit"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  "burst": {
+   "when": "OPP_ATTACK",
+   "actions": [
+    {
+     "do": "OPP_CORES_TO_RESERVE",
+     "perSource": "ownSymColors"
+    }
+   ],
+   "thenFlash": true
+  }
+ },
+ {
+  "id": "BSC48-056",
+  "fxComplete": true,
+  "trashUnaffected": true,
+  "costAlt": {
+   "cost": 4,
+   "if": {
+    "symColorsGe": 6,
+    "symColorsPlain": true
+   },
+   "exhaust": {
+    "match": {
+     "family": [
+      "Heavenly Demon King"
+     ]
+    }
+   }
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "END_ATTACK_NOW"
+    }
+   ]
+  },
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_HAND",
+     "from": "handOrTrash",
+     "match": {
+      "name": [
+       "God-Sechs"
+      ]
+     },
+     "costLe": 10
+    }
+   ],
+   "thenFlash": true
+  }
+ },
+ {
+  "id": "BSC48-CP03",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DECK_TO_TRASH_CORES",
+      "n": 3,
+      "match": {
+       "family": [
+        "Heavenly Demon King",
+        "Evil Shadow",
+        "Clever Machine",
+        "Machine Beast"
+       ],
+       "costGe": 3
+      },
+      "void": true,
+      "max": 15,
+      "fresh": true
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "match": {
+     "family": [
+      "Heavenly Demon King",
+      "Evil Shadow",
+      "Clever Machine",
+      "Machine Beast"
+     ],
+     "costGe": 3
+    },
+    "actions": [
+     {
+      "do": "ORACLE_CORE",
+      "n": 1,
+      "max": 15
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "red",
+     "purple",
+     "green",
+     "yellow",
+     "blue"
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "if": {
+     "attackStep": true
+    },
+    "once": true,
+    "cost": {
+     "nexusToVoid": 2
+    },
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "perSource": "ownSymColors"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "SIX_HEAVEN_COLOR",
+    "to": "self",
+    "lv": [
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC48-CX02",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "match": {
+     "anyOf": [
+      {
+       "family": [
+        "Heavenly Demon King",
+        "Evil Shadow",
+        "Clever Machine",
+        "Machine Beast",
+        "Vassal"
+       ],
+       "costGe": 2,
+       "type": "Spirit"
+      },
+      {
+       "family": [
+        "Heavenly Demon King",
+        "Evil Shadow",
+        "Clever Machine",
+        "Machine Beast",
+        "Vassal"
+       ],
+       "costGe": 2,
+       "type": "Ultimate"
+      }
+     ]
+    },
+    "actions": [
+     {
+      "do": "CORE_TO_SELF",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "DECK_TO_TRASH_CORES",
+      "n": 3,
+      "match": {
+       "anyOf": [
+        {
+         "family": [
+          "Heavenly Demon King",
+          "Evil Shadow",
+          "Clever Machine",
+          "Machine Beast",
+          "Vassal"
+         ],
+         "costGe": 2,
+         "type": "Spirit"
+        },
+        {
+         "family": [
+          "Heavenly Demon King",
+          "Evil Shadow",
+          "Clever Machine",
+          "Machine Beast",
+          "Vassal"
+         ],
+         "costGe": 2,
+         "type": "Ultimate"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "red",
+     "purple",
+     "green",
+     "white",
+     "yellow",
+     "blue"
+    ],
+    "if": {
+     "trashAllMatch": {
+      "anyOf": [
+       {
+        "name": [
+         "God-Sechs"
+        ]
+       },
+       {
+        "family": [
+         "Heavenly Demon King",
+         "Vassal"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "match": {
+     "keyword": "Six Heaven Rush",
+     "type": "Spirit"
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 3,
+      "max": 15
+     }
+    ]
+   },
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "cost": {
+     "nexusToVoid": 5
+    },
+    "actions": [
+     {
+      "do": "MAGIC_SOUL_TAX_TURN",
+      "match": {
+       "name": [
+        "God-Sechs"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "revive": true
+ },
+ {
+  "id": "BSC48-X08",
+  "fxComplete": true,
+  "manifest": {
+   "name": "Dairokuten Maou",
+   "counterGe": 3,
+   "turn": "EITHER_ATTACK"
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "types": [
+      "Spirit",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_REFRESH",
+    "to": "opp",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "anyOf": [
+      {
+       "type": "Spirit"
+      },
+      {
+       "type": "Ultimate"
+      },
+      {
+       "type": "Nexus",
+       "family": [
+        "Grandwalker"
+       ]
+      }
+     ]
+    },
+    "if": {
+     "symColorsGe": 3
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_TRASH",
+      "total": 2
+     }
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_TRASH",
+      "total": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC48-X09",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "alsoMagic": true,
+   "rtn": true,
+   "change": {
+    "cost": 6,
+    "reduction": {
+     "red": 1,
+     "purple": 1,
+     "white": 1
+    }
+   },
+   "actions": [
+    {
+     "do": "CHANGE_BOUNCE_OPP",
+     "to": "deckBottom"
+    },
+    {
+     "do": "CHANGE_REPLACE",
+     "family": "Heavenly Demon King",
+     "costLe": 9
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_BATTLE_END",
+    "zone": "hand",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "onceKey": "chg",
+    "match": {
+     "name": [
+      "God-Sechs"
+     ]
+    },
+    "actions": [
+     {
+      "do": "CHANGE_SELF",
+      "pay": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_BATTLE_END",
+    "zone": "trash",
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "onceKey": "chg",
+    "match": {
+     "name": [
+      "God-Sechs"
+     ]
+    },
+    "actions": [
+     {
+      "do": "CHANGE_SELF",
+      "pay": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "symColorsGe": 4,
+     "selfSoul": true
+    },
+    "actions": [
+     {
+      "do": "DESTROY_OPP_SPIRIT_AND_GW"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC48-X10",
+  "brave": {
+   "bp": 6000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Brave (Your Attack Step)",
+   "Once per turn, while braved to \"Tiger\"/\"LeonLancer\", when this Spirit/Ultimate's \"Destruction Effect\" activates, if the opponent controls no Spirits, this Spirit/Ultimate can refresh.",
+   "During Brave (When Attacks)",
+   "You can +2 cores to any of your \"Homura Toshiie\" Grandwalker Nexuses. Then, you can destroy an opposing Nexus, and an opposing Spirit/Ultimate with (Soul Core) on it."
+  ]
+ },
+ {
+  "id": "BSC48-XX01",
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": [
+    "Heavenly Demon King"
+   ],
+   "costIn": [
+    8,
+    9,
+    10
+   ],
+   "orNexus": "Heavenly Demon King",
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "RETURN_OPP_SUN",
+      "to": "deckBottom"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "RETURN_OPP_SUN",
+      "to": "deckBottom"
+     }
+    ],
+    "alsoBlocks": false
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     3
+    ],
+    "from": {
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    },
+    "if": {
+     "oppTurn": false,
+     "underFamily": "Heavenly Demon King"
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "SYM_ALL_COLORS",
+    "to": "self",
+    "if": {
+     "symColorsGe": 6
+    }
+   }
+  ]
+ }
+]

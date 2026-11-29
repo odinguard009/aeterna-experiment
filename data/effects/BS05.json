@@ -1,0 +1,785 @@
+[
+ {
+  "id": "BS05-001",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "coresLe": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS05-002",
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "cpuSkip": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "AWAKEN"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS05-008",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 3000
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 5000,
+      "to": "own",
+      "match": {
+       "symbolsGe": 2
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS05-011",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CURSE"
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS05-014",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "DRAW_PLUS",
+    "to": "self",
+    "n": 1,
+    "if": {
+     "ctrl": {
+      "n": 3,
+      "type": "Spirit",
+      "family": [
+       "Fairy",
+       "Imaginary Beast"
+      ]
+     },
+     "step": "DRAW",
+     "oppTurn": false
+    },
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS05-018",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "color": [
+       "Green"
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "color": [
+       "White",
+       "Blue"
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3
+    ],
+    "actions": [
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "color": [
+       "Red",
+       "Yellow"
+      ]
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS05-020",
+  "effects": [
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS05-022",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     2
+    ],
+    "attackingOnly": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "all": true,
+      "match": {
+       "color": "blue",
+       "keyword": "Crush"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS05-023",
+  "effects": [
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   },
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS05-025",
+  "highSpeed": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS05-028",
+  "mechanics": [
+   "Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "colors": [
+      "yellow"
+     ],
+     "types": [
+      "Spirit",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS05-030",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "HAND_COST",
+    "to": "self",
+    "n": 5,
+    "match": {
+     "family": [
+      "Ice Princess"
+     ]
+    },
+    "lv": [
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS05-032",
+  "mechanics": [
+   "Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "white"
+     ],
+     "types": [
+      "Spirit",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "white"
+     ],
+     "types": [
+      "Spirit",
+      "Nexus",
+      "Magic"
+     ]
+    },
+    "match": {
+     "color": [
+      "green"
+     ]
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS05-035",
+  "effects": [
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 3000
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV3] (When Attacks) When this Spirit's attack reduces the opposing Life, except [The EvilDeity Big-Loki], refresh a Spirit with two symbols or more you control."
+  ]
+ },
+ {
+  "id": "BS05-037",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_DIED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK"
+    },
+    "match": {
+     "costIn": [
+      2
+     ]
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS05-042",
+  "mechanics": [
+   "Brilliance"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Imaginary Beast"
+       ]
+      },
+      "from": "hand",
+      "noFx": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BRILLIANCE"
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS05-047",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": "lv"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (Permanent) Each time a nexus you control would be destroyed, you may move 1 core from this spirit to your Trash. In that case, the nexus remains on your Field instead."
+  ]
+ },
+ {
+  "id": "BS05-050",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_EVERY",
+      "costLe": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS05-058",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Evil Shadow"
+     ]
+    },
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "START_STEP",
+    "lv": [
+     2
+    ],
+    "if": {
+     "ctrlFamily": {
+      "any": [
+       "Evil Shadow"
+      ],
+      "is": true
+     }
+    },
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS05-067",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 3000
+  },
+  "fxComplete": false,
+  "residual": [
+   "Main During this turn, when your \"Winged Dragon\"/\"Flying Fang\" family Spirit attacks, the opponent must block with their 3000 BP or less Spirits if possible."
+  ]
+ },
+ {
+  "id": "BS05-068",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 3000
+  },
+  "fxComplete": false,
+  "residual": [
+   "Main During this turn, when your Spirit with Awaken attacks, it can target and attack an opposing 4000 BP or more Spirit."
+  ]
+ },
+ {
+  "id": "BS05-069",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 3000
+  },
+  "fxComplete": false,
+  "residual": [
+   "Main Reveal three cards from your decktop. If there are any Spirit cards with Tribute among them, you can summon one of them without paying the cost, and treat as having activated Tribute. Discard any remaining cards. Return the Spirit summoned via this effect to your deckbottom at your End Step."
+  ]
+ },
+ {
+  "id": "BS05-070",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 3000
+  },
+  "fxComplete": false,
+  "residual": [
+   "Main During this turn, when \"SevenShogun\"-named Spirits are summoned to your Field, destroy all exhausted Spirits."
+  ]
+ },
+ {
+  "id": "BS05-074",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "EXHAUST_OPP",
+     "n": 2,
+     "if": {
+      "symColorsGe": 2
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS05-077",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "VOID_TO_CARD",
+       "n": 1,
+       "to": "eachSpirit",
+       "match": {
+        "family": [
+         "Ice Princess"
+        ]
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 3000
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS05-078",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 3000
+  },
+  "fxComplete": false,
+  "residual": [
+   "Main During this turn, all your Spirits with Armor gain +1000 BP for each color targeted by its Armor."
+  ]
+ },
+ {
+  "id": "BS05-080",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 2000
+    },
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "RETURN_TRASH",
+       "anyType": true,
+       "n": 3,
+       "match": {
+        "type": "Spirit",
+        "family": [
+         "Song Bird"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS05-081",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 2000
+  },
+  "fxComplete": false,
+  "residual": [
+   "Jap Version = Main - If you control three or more \"Imaginary Beast\" family Spirits, during this turn, the effects of opposing Nexuses can't activate."
+  ]
+ },
+ {
+  "id": "BS05-X17",
+  "mechanics": [
+   "Tribute"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Tribute|Cost 6 or more &rarr; Void}} After paying for the summoning cost, you must send all cores from one of your Cost 6 or more Spirits to the Void.",
+   "[LV1][LV2][LV3] (When Summoned) For each Nexus the opponent controls, return an opposing Spirit to the Hand.",
+   "[LV3] (When Attacks) While you control three or more Cost 2 Spirits, this Spirit can't be blocked by Spirits with printed effects."
+  ]
+ },
+ {
+  "id": "BS05-X18",
+  "mechanics": [
+   "Tribute"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Tribute|Cost 6 or more &rarr; Void}} After paying for the summoning cost, you must send all cores from a Cost 6 or more Spirit you control to the Void.",
+   "[LV1][LV2][LV3] (When Summoned) For each different color of Magic cards in the opposing Trash, destroy an opposing Spirit.",
+   "[LV3] (When Attacks/Blocks) During this battle, the opponent can't use Magic cards during Flash timing."
+  ]
+ },
+ {
+  "id": "BS05-X19",
+  "mechanics": [
+   "Tribute"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{#tag: tabber| Post-Errata = {{Tribute|Cost 6 or more &rarr; Void}} After paying for the summoning cost, you must send all cores from a Cost 6 or more Spirit you control to the Void.",
+   "[LV1][LV2][LV3] (When Summoned) Destroy any number of opposing Spirits up to a total of cost 5. When the Tribute was [The DragonEmperor Siegfried]/[The ImpregnableFortress Odin], destroy up to a total of cost 8.",
+   "[LV3] (When Attacks) Destroy two opposing 7000 BP or less Spirits. {{!}}-{{!}} Pre-Errata = {{Tribute|Cost 6 or more &rarr; Void}} After paying for the summoning cost, you must send all cores from a Cost 6 or more Spirit you control to the Void.",
+   "[LV1][LV2][LV3] (When Summoned) You can destroy any number of opposing Spirits up to a total of cost 5. When the Tribute was [The DragonEmperor Siegfried]/[The ImpregnableFortress Odin], you can destroy up to a total of cost 8.",
+   "[LV3] (When Attacks) Destroy two opposing 7000 BP or less Spirits. }}"
+  ]
+ },
+ {
+  "id": "BS05-X20",
+  "mechanics": [
+   "Tribute"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Tribute|Cost 6 or more &rarr; Void}} After paying for the summoning cost, you must send all cores from a Cost 6 or more Spirit you control to the Void.",
+   "[LV1][LV2][LV3] (When Summoned) For each exhausted Spirit, put a core from the Void to this Spirit.",
+   "[LV3] (When Attacks) When only the opposing Spirit is destroyed by BP comparison, send two cores from any opposing Spirits to the Void."
+  ]
+ }
+]

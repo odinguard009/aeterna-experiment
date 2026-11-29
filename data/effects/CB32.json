@@ -1,0 +1,33 @@
+[
+ {
+  "id": "CB32-046",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "(Can't Stack) When this card is revealed from the deck by your Red/White \"Ultraman\" effect, you can add it to the Hand.",
+   "During Brave (When Attacks)",
+   "Destroy an opposing 5000 BP or less Spirit. For each counter you have, increase the limit of this \"BP Destruction effect\" by +1000.",
+   "During Brave (When Attacks)",
+   "This Spirit can't be blocked by opposing Spirits/Ultimates with a BP equal or inferior to this Spirit's."
+  ]
+ },
+ {
+  "id": "CB32-047",
+  "brave": {
+   "bp": 6000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "(Once per Turn: Same Name) If you control any \"Ultraman Zero\", draw three cards, then discard two cards from your Hand.",
+   "During Brave",
+   "Besides Blue \"Ultraman\", Spirit cards in either Trash are unaffected by effects other than this one, and their effects can't be used.",
+   "During Advent & During Brave (Your Attack Step)",
+   "This Spirit is unaffected by opposing Spirit/Ultimate/Nexus effects with a cost equal or inferior to your number of counters."
+  ]
+ }
+]

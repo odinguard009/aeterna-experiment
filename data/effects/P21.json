@@ -1,0 +1,30 @@
+[
+ {
+  "id": "P21-03",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Brave (When Attacks)",
+   "Destroy an opposing 5000 BP or less Spirit, or an opposing Nexus. If you have a Red/White Mirage set, effects of the Spirit/Nexus destroyed by this effect can't activate."
+  ]
+ },
+ {
+  "id": "P21-04",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned)",
+   "You can put two cores from the Void to this Spirit.",
+   "[LV1][LV2][LV3] Rebirth3",
+   "When opposing Spirits/Ultimates exhaust, you can flip this Spirit.",
+   "[LV2][LV3] {{ww|2}} (When Attacks)",
+   "Heavy exhaust two opposing Spirits/Ultimates."
+  ],
+  "rebirthTo": "P21-04B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ }
+]

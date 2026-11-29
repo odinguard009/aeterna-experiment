@@ -1,0 +1,67 @@
+[
+ {
+  "id": "SD53-008",
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "[LV1] (When Summoned) You can draw two cards. When you've done so, discard a card from your Hand. Then, you can pay one cost to summon a Cost 3 Blue \"CB\" family Spirit card from your Hand.",
+   "During Brave (When Attacks) This Spirit can't be blocked by opposing originally Cost 5 or less Spirits."
+  ],
+  "brave": {
+   "bp": 2000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "SD53-009",
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "[LV1] (When Summoned) You can draw two cards. When you've done so, discard a card from your Hand. Then, you can pay one cost to summon a Blue Cost 3 \"CB\" family Spirit card from your Hand.",
+   "During Brave While this Spirit is LV2 or higher, it gains an extra Blue symbol."
+  ],
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "SD53-010",
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "[LV1] (When Summoned) You can draw two cards. When you've done so, discard a card from your Hand. Then, you can pay one cost to summon a Blue Cost 3 \"CB\" family Spirit card from your Hand.",
+   "During Brave (Your Attack Step) (Can't Stack) While your \"CB\" family Spirit is attacking, increase the cost of every opposing Magic card/Accel by +3."
+  ],
+  "brave": {
+   "bp": 2000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "SD53-011",
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "[LV1] (When Summoned) You can draw two cards. When you've done so, discard a card from your Hand. Then, you can pay one cost to summon a Cost 3 Blue \"CB\" family Spirit card from your Hand.",
+   "During Brave Increase the limit of your \"Dynames\"-named Spirit's \"Cost Destruction effect\" by +3."
+  ],
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "SD53-012",
+  "fxComplete": false,
+  "residual": [
+   "When your \"Exia\"-named Spirit is summoned, you can return this card from the Trash to your Hand. This effect can only be used once per turn.",
+   "One and only copy of this card/Brave can be braved to a Spirit that is braved to a \"Pilot\" family Brave you control, ignoring the amount of Braves on it.",
+   "During Brave (When Attacks) Once per turn, refresh a Blue Nexus you control."
+  ],
+  "brave": {
+   "bp": 5000,
+   "costGe": 3
+  }
+ }
+]

@@ -1,0 +1,1390 @@
+[
+ {
+  "id": "BS08-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 3000,
+      "match": {
+       "hasTrigger": "SUMMONED"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS08-004",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "TREAT_LV3",
+    "to": "self",
+    "if": {
+     "ctrl": {
+      "type": "Spirit",
+      "nLe": 2
+     }
+    },
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS08-005",
+  "mechanics": [
+   "Clash"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 2,
+      "match": {
+       "family": [
+        "Vanity Deity",
+        "Deified General"
+       ],
+       "type": "Spirit"
+      },
+      "rest": "bottom"
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2][LV3] Clash (When Attacks) The opponent must block with their Spirits if possible. However, Ultimates don't have to block."
+  ]
+ },
+ {
+  "id": "BS08-007",
+  "mechanics": [
+   "Tribute"
+  ],
+  "fxComplete": true,
+  "tribute": {
+   "costGe": 1,
+   "to": "trash"
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "all": true,
+      "bpLe": 5000,
+      "match": {
+       "hasTrigger": "SUMMONED"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS08-008",
+  "mechanics": [
+   "Clash"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "MUST_BLOCK",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Astral Dragon"
+     ]
+    },
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "MUST_BLOCK",
+    "to": "own",
+    "match": {
+     "family": [
+      "Astral Dragon"
+     ]
+    },
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS08-009",
+  "mechanics": [
+   "Tribute"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "MUST_BLOCK",
+    "to": "self",
+    "lv": [
+     2
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Tribute|Cost 3 or more &rarr; Trash}} After paying for the summoning cost, you must send all cores from one of your Cost 3 or more Spirits to the Trash.",
+   "[LV1][LV2] (When Summoned) Destroy all Spirits with High Speed. When the Tribute was a \"Dragon\" family Spirit, also, look at the entire opposing Hand, and discard a Spirit card among them."
+  ]
+ },
+ {
+  "id": "BS08-010",
+  "mechanics": [
+   "Curse"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CURSE"
+     }
+    ],
+    "lv": [
+     2
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS08-013",
+  "effects": [
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Braver"
+       ]
+      },
+      "from": "trash",
+      "pay": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS08-016",
+  "mechanics": [
+   "Tribute"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Tribute|Cost 1 or more &rarr; Trash}} After paying for the summoning cost, you must send all cores from one of your Cost 1 or more Spirits to the Trash.",
+   "[LV1][LV2][LV3] (When Summoned) Draw a card. When an \"Infernal Lord\" family Spirit was used for Tribute, instead, draw three cards."
+  ]
+ },
+ {
+  "id": "BS08-018",
+  "mechanics": [
+   "Tribute"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Tribute|Cost 3 or more &rarr; Trash}} After paying for the summoning cost, you must send all cores from one of your Cost 3 or more Spirits to the Trash.",
+   "[LV1][LV2][LV3] (When Summoned) Return an \"Evil Shadow\" family Spirit card from your Trash to the Hand.",
+   "[LV2][LV3] (When Attacks) Destroy all opposing exhausted Cost 4 or less Spirits."
+  ]
+ },
+ {
+  "id": "BS08-019",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS08-021",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "TRIBUTE_SAFE",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "OPP_ATTACKS",
+    "lv": [
+     2
+    ],
+    "match": {
+     "noUlt": true,
+     "bpLe": 6000
+    },
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "oppChooses": true
+     }
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS08-022",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_DRAWS",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": true
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "n": 1,
+      "match": {
+       "family": [
+        "Blade Beast"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS08-023",
+  "mechanics": [
+   "Windstorm"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] {{ws|1}} (When Attacks) When this Spirit is blocked, the opponent exhausts one Spirit they control.",
+   "[LV2] Increase the number of targets specified by the Windstorm of your Spirits by +1."
+  ]
+ },
+ {
+  "id": "BS08-024",
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "MAIN"
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "type": "Spirit"
+      },
+      "pay": true,
+      "noFx": true,
+      "noTribute": true
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ALLY_BATTLE_WIN",
+    "lv": [
+     2
+    ],
+    "match": {
+     "family": [
+      "Dragon Emperor"
+     ],
+     "noUlt": true
+    },
+    "attackingOnly": true,
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS08-025",
+  "mechanics": [
+   "Tribute"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Tribute|Cost 1 or more &rarr; Trash}} After paying for the summoning cost, you must send all cores from a Cost 1 or more Spirit you control to the Trash.",
+   "[LV1][LV2] (When Summoned) Put two cores from the Void to your Reserve. If an \"Antman\"-named Spirit was the Tribute, put four cores instead."
+  ]
+ },
+ {
+  "id": "BS08-026",
+  "effects": [
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS08-027",
+  "mechanics": [
+   "Tribute"
+  ],
+  "effects": [
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     1,
+     2
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 2,
+      "oppChooses": true
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     2
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true,
+  "tribute": {
+   "costGe": 3,
+   "to": "trash"
+  }
+ },
+ {
+  "id": "BS08-029",
+  "mechanics": [
+   "Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "purple",
+      "white",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2][LV3] (Opposing Attack Step) This Spirit can block opposing Spirits without Tribute while exhausted."
+  ]
+ },
+ {
+  "id": "BS08-030",
+  "mechanics": [
+   "Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "green"
+     ],
+     "types": [
+      "Spirit",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Flash - By exhausting this Spirit, during this turn, give an \"Armed Machine\" family Spirit you control + (this Spirit's) BP."
+  ]
+ },
+ {
+  "id": "BS08-032",
+  "mechanics": [
+   "Ice Wall"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] {{iw|Red}} (Opposing Turn) When the opponent uses any Red Magic effect, by exhausting this Spirit, negate that effect.",
+   "[LV2] Give all your Spirits with Ice Wall: \"{{Armor|Purple/White}} This Spirit is unaffected by effects of opposing Purple/White Spirit/Nexus/Magic effects.\""
+  ]
+ },
+ {
+  "id": "BS08-033",
+  "mechanics": [
+   "Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "from": {
+     "colors": [
+      "purple",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_ATTACK_LIFE",
+    "to": "self",
+    "costIn": [
+     3,
+     4
+    ],
+    "noTribute": true,
+    "lv": [
+     1,
+     2
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS08-035",
+  "mechanics": [
+   "Tribute"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Tribute|Cost 3 or more &rarr; Trash}} After paying for the summoning cost, you must send all core from a Cost 3 or more Spirit you control to the Trash.",
+   "[LV1][LV2][LV3] (Opposing Attack Step) At the start of the step, you can target an opposing Spirit. That Spirit must attack at the start of the step if possible.",
+   "[LV2][LV3] (When Battles) Return an opposing Spirit without Tribute to the Hand."
+  ]
+ },
+ {
+  "id": "BS08-036",
+  "mechanics": [
+   "Ice Wall"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   },
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     3
+    ],
+    "blockingOnly": true,
+    "actions": [
+     {
+      "do": "OPP_LIFE_TO_TRASH",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "MAGIC_WALL",
+    "to": "self",
+    "colors": [
+     "purple",
+     "white",
+     "yellow",
+     "blue"
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS08-040",
+  "effects": [
+   {
+    "trigger": "TRIBUTED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS08-041",
+  "mechanics": [
+   "Holy Life"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Holy Life (When Attacks) When this Spirit's attack reduces the opposing Life, put one core from the Void to your Life.",
+   "[LV2][LV3] (Your Attack Step) All your Spirits with Holy Life can't be blocked by opposing LV2/LV3 Spirits."
+  ]
+ },
+ {
+  "id": "BS08-042",
+  "mechanics": [
+   "Holy Life"
+  ],
+  "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3
+    ],
+    "actions": [
+     {
+      "do": "BRILLIANCE"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS08-044",
+  "mechanics": [
+   "Tribute"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "per": {
+     "type": "Spirit",
+     "name": "Arcana"
+    }
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "n": 3,
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Arcana"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true,
+  "tribute": {
+   "costGe": 1,
+   "to": "trash"
+  }
+ },
+ {
+  "id": "BS08-045",
+  "mechanics": [
+   "Tribute"
+  ],
+  "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ],
+    "lv": [
+     3
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Tribute|Cost 3 or more &rarr; Trash}} After paying for the summoning cost, you must send all cores from one of your Cost 3 or more Spirits to the Trash.",
+   "[LV2][LV3] (When Attacks) By returning a \"Pentan\"-named Spirit you control to the decktop, this Spirit refreshes."
+  ]
+ },
+ {
+  "id": "BS08-047",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DRAW_OUTSIDE",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS08-048",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "TRIBUTE_SAFE",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true,
+     "oppHandGe": 5
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS08-049",
+  "effects": [
+   {
+    "trigger": "TRIBUTED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 3,
+      "to": "anyNexus"
+     }
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS08-050",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_DISCARD",
+      "downTo": 3,
+      "if": {
+       "oppHandGe": 6
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS08-051",
+  "mechanics": [
+   "Assault"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Attacks) You can reveal one card from your decktop for each Nexus you control. If there is any \"Vanity Deity\"/\"Deified General\" family Spirit card among them, add one to the Hand. Return any remaining cards to the deckbottom in any order.",
+   "[LV2] {{Assault|1}} (When Attacks) This Spirit can, up to once per turn, be refreshed by exhausting one of your Nexuses."
+  ]
+ },
+ {
+  "id": "BS08-053",
+  "mechanics": [
+   "Tribute"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Tribute|Cost 1 or more &rarr; Trash}} After paying for the summoning cost, you must send all cores from one of your Cost 1 or more Spirits to the Trash.",
+   "[LV1][LV2][LV3] (When Summoned) Return [The ApeMan Mongoku], [The PigMan Chohakkai] and [The SharkMan Sangojaw], one of each, from your Trash to the Hand.",
+   "[LV2][LV3] The opponent can only summon one Cost 4 or less Spirit each turn."
+  ]
+ },
+ {
+  "id": "BS08-054",
+  "mechanics": [
+   "Tribute"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Tribute|Cost 3 or more &rarr; Trash}} After paying for the summoning cost, you must send all cores from one of your Cost 3 or more Spirits to the Trash.",
+   "[LV1][LV2] (When Summoned) Destroy all Spirits without Tribute."
+  ]
+ },
+ {
+  "id": "BS08-060",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "noUlt": true,
+     "bpLe": 6000
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "family": [
+        "Shell Insect",
+        "Shellman"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "all": true,
+      "match": {
+       "family": [
+        "Shell Insect",
+        "Shellman"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS08-065",
+  "effects": [
+   {
+    "trigger": "OPP_ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "noUlt": true,
+     "costLe": 3
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "family": [
+        "Beast Head"
+       ]
+      }
+     }
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "TREAT_HIGHEST",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "if": {
+     "attackStep": true
+    },
+    "match": {
+     "family": [
+      "Beast Head"
+     ]
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS08-067",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 2000
+  },
+  "fxComplete": false,
+  "residual": [
+   "Main During this turn, when your \"Dragon Emperor\"/\"Dragon Knight\" family Spirit attacks, destroy every 3000 BP or less Spirit. Draw one card for each Spirit destroyed via this effect."
+  ]
+ },
+ {
+  "id": "BS08-069",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY_OPP_DOWN_TO_OWN"
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS08-070",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "RETURN_TRASH",
+       "n": 1,
+       "match": {
+        "type": "Spirit",
+        "keyword": "Tribute"
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 2000
+    }
+   }
+  }
+ },
+ {
+  "id": "BS08-072",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 3000
+    },
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "OWN_CORES_TO_TRASH",
+       "total": 5
+      },
+      {
+       "do": "OPP_SELF_CORES_TO_TRASH",
+       "total": 5,
+       "if": {
+        "prev": true
+       }
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS08-074",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 2000
+  },
+  "fxComplete": false,
+  "residual": [
+   "Main - During this turn, give all your Spirits with Windstorm +2000 BP for each specified number on that Spirit's Windstorm effect."
+  ]
+ },
+ {
+  "id": "BS08-075",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BP_PLUS",
+     "n": 2000,
+     "to": "own",
+     "match": {
+      "name": [
+       "Dark",
+       "Black"
+      ]
+     },
+     "per": {
+      "type": "Spirit",
+      "state": "exhausted"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS08-076",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "MUST_ATTACK_ALL_OPP",
+     "costLe": 3
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS08-077",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BLOCK_EXHAUSTED_TURN",
+     "to": "all",
+     "match": {
+      "family": [
+       "Machine Beast",
+       "Armed Machine"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS08-078",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "LIFE_HIT_DESTROY_TURN"
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS08-079",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "TREAT_LV1",
+       "turn": true
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 2000
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS08-081",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 4000
+  },
+  "fxComplete": false,
+  "residual": [
+   "Main If you control [Arcanaprince-Obero], [Arcanaprincess-Un], [ArcanaKing-Charle], [ArcanaQueen-Pallas] and [The LightDragonRider Arcanajoker], destroy all opposing Spirits/Nexuses."
+  ]
+ },
+ {
+  "id": "BS08-082",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 2000
+  },
+  "fxComplete": false,
+  "residual": [
+   "Main- During this turn, increase the cost of a Spirit you control by +3."
+  ]
+ },
+ {
+  "id": "BS08-083",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 3000
+  },
+  "fxComplete": false,
+  "residual": [
+   "Main During this turn, when your Spirit with Crush attacks, you can destroy an opposing Cost 3 or less Spirit."
+  ]
+ },
+ {
+  "id": "BS08-X003D",
+  "mechanics": [
+   "Tribute"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Tribute|Cost 3 or more &rarr; Trash}}",
+   "After paying for the summoning cost, you must send all cores from a Cost 3 or more Spirit you control to the Trash.",
+   "[LV1][LV2][LV3] (When Summoned)",
+   "Destroy every 3000 BP or less Spirit.",
+   "For each Spirit destroyed by this effect, put a core from the Void to this Spirit.",
+   "[LV3] (When Attacks)",
+   "This Spirit gains +5000 BP."
+  ]
+ },
+ {
+  "id": "BS08-X30",
+  "mechanics": [
+   "Tribute"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Tribute|Cost 6 or more &rarr; Void}} After paying for the summoning cost, you must send all cores from a Cost 6 or more Spirit you control to the Void.",
+   "[LV1][LV2][LV3] (When Summoned) Send two cores each from every opposing Spirit to their Reserve. When the Tribute was [The SevenShogun Destlord]/[The SevenShogun Beelzebeat], also, the opponent discards four cards from their Hand.",
+   "[LV3] (When Attacks) Send two cores from any opposing Spirits to the Void."
+  ]
+ },
+ {
+  "id": "BS08-X31",
+  "mechanics": [
+   "Tribute"
+  ],
+  "effects": [
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "attackingOnly": true,
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Tribute|Cost 3 or more &rarr; Void}} After paying for the summoning cost, you must send all cores from a Cost 3 or more Spirit you control to the Void.",
+   "[LV2][LV3] (When Attacks) When the opposing Life is reduced, by sending two cores from this Spirit to the Void, refresh this Spirit."
+  ]
+ },
+ {
+  "id": "BS08-X32",
+  "mechanics": [
+   "Tribute"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Tribute|Cost 5 or more &rarr; Void}} After paying for the summoning cost, you must send all core from a Cost 5 or more Spirits you control to the Void.",
+   "[LV1][LV2][LV3] {{iw|Red/Purple/Green/White/Yellow/Blue}} (Opposing Turn) When the opponent uses a Red/Purple/Green/White/Yellow/Blue Magic effect, by exhausting this Spirit, negate that effect.",
+   "[LV2][LV3] Besides [The WingDeity Grand-Woden], when your \"Armed Machine\" family Spirit is exhausted, refresh this Spirit."
+  ]
+ },
+ {
+  "id": "BS08-X34",
+  "mechanics": [
+   "Crush"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": "lv"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Attacks) For each Blue symbol on your Field, this Spirit's Crush discards +1 card.",
+   "[LV2][LV3] {{Assault|2}} (When Attacks) This Spirit can, up to twice per turn, be refreshed by exhausting one of your Nexuses."
+  ]
+ }
+]

@@ -1,0 +1,30 @@
+[
+ {
+  "id": "SD61-RV002",
+  "mechanics": [
+   "Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Advent|Purple/White & Cost 5 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from your Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks) You can reveal two cards from your decktop. Among them, you can summon an \"Armed Machine\"/\"Death Dragon\" family Spirit card, without paying the cost. Discard any remaining cards.",
+   "During Advent [LV2] (Opposing Attack Step) This Spirit can block while exhausted."
+  ]
+ },
+ {
+  "id": "SD61-TX01",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned)",
+   "Return every opposing Cost 5 or less Spirit to the deckbottom.",
+   "[LV1][LV2][LV3] Rebirth5",
+   "When this Spirit attacks, you can flip it.",
+   "[LV2][LV3]",
+   "Give all your White \"Proximate\"/\"Astroblazer\" family Spirits: \"Red/White This Spirit is unaffected by opposing Red/White Spirit/Brave/Nexus/Magic effects.\""
+  ],
+  "rebirthTo": "SD61-TX01B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ }
+]

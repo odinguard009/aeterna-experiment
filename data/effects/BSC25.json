@@ -1,0 +1,396 @@
+[
+ {
+  "id": "BSC25-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 5000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC25-005",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 6000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC25-007",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "braved": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "controlName": "Dragonoid-Fire"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC25-012",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Nightling",
+        "Spiritual Beast"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC25-015",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 1
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 2,
+      "if": {
+       "controlName": "The HolyDemon Esperanza"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC25-025",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_MATCHING",
+      "targets": 2,
+      "match": {
+       "family": [
+        "Winged Beast"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC25-026",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1,
+      "if": {
+       "controlName": "The AeroKnight Gold-Pheasant"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC25-031",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
+   "When Braved on the Right (When Attacks)",
+   "During the Flash Timing, you can use a Red Magic card from your Hand without paying the cost.",
+   "When Braved on the Left (When Attacks)",
+   "You can reveal three cards from your decktop. Add a Magic card among them to the Hand. Discard any remaining cards."
+  ]
+ },
+ {
+  "id": "BSC25-032",
+  "brave": {
+   "bp": 4000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
+   "When Braved on the Right (When Attacks)",
+   "For each of your Spirits at their highest levels, destroy an opposing 6000 BP or less Spirit.",
+   "When Braved on the Left (When Attacks)",
+   "During this turn, treat all your \"Dragon\"/\"Ocean Emperor\" family Spirits as being at their highest levels."
+  ]
+ },
+ {
+  "id": "BSC25-033",
+  "brave": {
+   "bp": 5000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
+   "When Braved on the Right (When Attacks)",
+   "If there are four or more cores on this Spirit, destroy an opposing 10000 BP or less Spirit.",
+   "When Braved on the Left (When Attacks)",
+   "Put two cores from the Void to a \"Terra Dragon\" family Spirit you control."
+  ]
+ },
+ {
+  "id": "BSC25-034",
+  "brave": {
+   "bp": 4000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
+   "When Braved on the Right (When Attacks)",
+   "For each \"Death Dragon\"/\"Ancient Dragon\" family Spirit you control, destroy an opposing 5000 BP or less Spirit.",
+   "When Braved on the Left (When Attacks)",
+   "For each \"Death Dragon\"/\"Ancient Dragon\" family Spirit you control, send cores from an opposing Spirit to their Reserve until only one core left on it."
+  ]
+ },
+ {
+  "id": "BSC25-035",
+  "brave": {
+   "bp": 5000,
+   "costGe": 4
+  },
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "OPP_DISCARD",
+      "n": 1
+     }
+    ],
+    "braved": true,
+    "braveSide": "R"
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "costLe": 6
+     }
+    ],
+    "braved": true,
+    "braveSide": "L"
+   }
+  ]
+ },
+ {
+  "id": "BSC25-036",
+  "brave": {
+   "bp": 5000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
+   "When Braved on the Right (When Attacks)",
+   "You can summon a Spirit card from your Trash with a cost equal or inferior to the number of your Lives, without paying the cost.",
+   "When Braved on the Left (When Attacks)",
+   "If your Life is at five or less, send a core from this Spirit to your Life."
+  ]
+ },
+ {
+  "id": "BSC25-037",
+  "brave": {
+   "bp": 5000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
+   "When Braved on the Right (When Attacks)",
+   "For each \"Zombie\" family Spirit card in your Trash, send a core from an opposing Spirit to their Reserve.",
+   "When Braved on the Left (When Attacks)",
+   "Draw a card. Then, discard a card from your Hand."
+  ]
+ },
+ {
+  "id": "BSC25-038",
+  "brave": {
+   "bp": 4000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
+   "When Braved on the Right (When Attacks)",
+   "This Spirit can't be blocked by opposing Cost 4 or less Spirits.",
+   "When Braved on the Left (When Attacks)",
+   "During this turn, the opponent can't activate Bursts."
+  ]
+ },
+ {
+  "id": "BSC25-039",
+  "brave": {
+   "bp": 5000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
+   "When Braved on the Right (When Attacks)",
+   "Send one core each from every opposing exhausted Spirit to their Reserve.",
+   "When Braved on the Left (When Attacks)",
+   "For each \"Blade Beast\"/\"Spiritual Beast\" family Spirit you control, exhaust an opposing Spirit."
+  ]
+ },
+ {
+  "id": "BSC25-040",
+  "brave": {
+   "bp": 5000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
+   "When Braved on the Right (When Attacks)",
+   "For each \"Winged Beast\" family Spirit you control, exhaust an opposing LV1 Spirit.",
+   "When Braved on the Left (When Attacks)",
+   "During this turn, all opposing Spirits are treated as being on LV1."
+  ]
+ },
+ {
+  "id": "BSC25-X04",
+  "brave": {
+   "bp": 5000,
+   "costGe": 4
+  },
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "braveSide": "R",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLeSelf": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "braveSide": "L",
+    "actions": [
+     {
+      "do": "DISCARD_OPP_BURST"
+     },
+     {
+      "do": "BP_PLUS",
+      "n": 5000,
+      "to": "own",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC25-X05",
+  "brave": {
+   "bp": 4000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
+   "When Braved on the Right (When Attacks)",
+   "The opponent can't block unless they block with two Spirits or two Ultimates. When this Spirit is blocked, choose one of them to battle against.",
+   "When Braved on the Left (When Attacks)",
+   "By destroying an opposing Cost 4 or less Spirit, the opponent can't use Magic cards of the same color as the destroyed Spirit."
+  ]
+ }
+]

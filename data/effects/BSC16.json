@@ -1,0 +1,46 @@
+[
+ {
+  "id": "BSC16-030",
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC16-031",
+  "brave": {
+   "bp": 5000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved",
+   "Give this Spirit Shiny Hearts and Absolutes."
+  ]
+ },
+ {
+  "id": "BSC16-032",
+  "brave": {
+   "bp": 2000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Brave Attacks)",
+   "Once per turn, by sending a core from this Spirit to your Reserve, refresh this Spirit, and this Spirit can't be blocked by opposing LV2 Spirits."
+  ]
+ }
+]

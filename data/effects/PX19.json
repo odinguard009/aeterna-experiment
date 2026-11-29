@@ -1,0 +1,139 @@
+[
+ {
+  "id": "PX19-01",
+  "fxComplete": false,
+  "residual": [
+   "GWrule",
+   "{{tk|Core Charge:|(Red) (Red & Ultimate) (Core Charge via Summon/Advent only once per turn)}}",
+   "◆When you Summon/Advent a target Spirit/Ultimate, you can put one core from the Void onto this Nexus.",
+   "◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void onto this Nexus.",
+   "{{gs|2}} [LV1][LV2] Flash - (Either Attack Step)",
+   "(Once per turn, send two cores from this Nexus to the Void) Target a Red Spirit/Ultimate you control. Destroy an opposing Spirit/Ultimate with a BP equal or inferior to it."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "red",
+    "lv": [
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "id": "PX19-02",
+  "fxComplete": false,
+  "residual": [
+   "GWrule",
+   "{{tk|Core Charge:|(White) (White & Ultimate) (Core Charge via Summon/Advent only once per turn)}}",
+   "◆When you Summon/Advent a target Spirit/Ultimate, you can put one core from the Void onto this Nexus.",
+   "◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void onto this Nexus.",
+   "{{gs|4}} [LV1][LV2] Flash - (Your Attack Step)",
+   "(Once per turn, send four cores from this Nexus to the Void) During this battle, a White-only Spirit/Ultimate you control can't be blocked by opposing originally Cost 6 or less Spirits/Ultimates."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "white",
+    "lv": [
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "id": "PX19-03",
+  "fxComplete": false,
+  "residual": [
+   "GWrule",
+   "{{tk|Core Charge:| (Green) (Green & Ultimate) (Core Charge via Summon/Advent only once per turn)}}",
+   "◆When you Summon/Advent a target Spirit/Ultimate, you can put one core from the Void onto this Nexus.",
+   "◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void onto this Nexus.",
+   "{{gs|4}} [LV1][LV2] Flash - (Either Attack Step)",
+   "(Once per turn, send four cores from this Nexus to the Void) Exhaust an opposing Spirit/Ultimate. Or, refresh a Green-only Spirit/Ultimate you control."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "green",
+    "lv": [
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "id": "PX19-04",
+  "fxComplete": false,
+  "residual": [
+   "{{tk|Core Charge:|(Purple) (Purple & Ultimate) (Core Charge via Summon/Advent only once per turn)}}",
+   "◆When you Summon/Advent a target Spirit/Ultimate, you can +1 core to this Nexus.",
+   "◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+   "{{gs|3}} [LV1][LV2] Flash - (Either Attack Step)",
+   "(Once per turn, send three cores from this Nexus to the Void) Summon a Cost 3 Purple-only Spirit card/Ultimate card from your Trash, without paying the cost. This effect doesn't trigger Core Charge."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "purple",
+    "lv": [
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "id": "PX19-05",
+  "fxComplete": false,
+  "residual": [
+   "GWrule",
+   "{{tk|Core Charge:|(Blue) (Blue & Ultimate) (Core Charge via Summon/Advent only once per turn)}}",
+   "◆When you Summon/Advent a target Spirit/Ultimate, you can put one core from the Void onto this Nexus.",
+   "◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void onto this Nexus.",
+   "{{gs|3}} [LV1][LV2] Flash - (Either Attack Step)",
+   "(Once per turn, send three cores from this Nexus to the Void) Destroy an opposing Cost 5 or less Spirit/Ultimate. When this effect destroys, put one core from the Void to a Blue-only Spirit/Ultimate/Nexus you control."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "blue",
+    "lv": [
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "id": "PX19-06",
+  "fxComplete": false,
+  "residual": [
+   "GWrule",
+   "{{tk|Core Charge:|(Yellow) (Yellow & Ultimate) (Core Charge via Summon/Advent only once per turn)}}",
+   "◆When you Summon/Advent a target Spirit/Ultimate, you can put one core from the Void onto this Nexus.",
+   "◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void onto this Nexus.",
+   "{{gs|1}} [LV1][LV2] Flash - (Either Attack Step)",
+   "(Send one core from this Nexus to the Void) During this turn, give an opposing Spirit/Ultimate -2000 BP. When this effect reduces its BP to 0, destroy it and draw a card."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "yellow",
+    "lv": [
+     2
+    ]
+   }
+  ]
+ }
+]

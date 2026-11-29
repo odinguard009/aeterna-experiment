@@ -1,0 +1,128 @@
+[
+ {
+  "id": "SD11-004",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 3000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD11-006",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "own",
+    "match": {
+     "color": [
+      "white"
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "SD11-011",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) Return an opposing Nexus to the Hand.",
+   "When Braved (Opposing Attack Step) When an opposing 4000 BP or more Spirit attacks, refresh this Spirit."
+  ],
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "SD11-014",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "END_ATTACK_AFTER_BATTLE"
+    },
+    {
+     "do": "EXHAUST_OPP",
+     "n": 1,
+     "if": {
+      "hasSymbol": "green"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "SD11-015",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "to": "hand",
+     "kind": "spirit"
+    },
+    {
+     "do": "REFRESH_SPIRIT",
+     "match": {
+      "color": "white"
+     },
+     "if": {
+      "hasSymbol": "green"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "SD11-X02",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "mechanics": [
+   "Heavy Armor"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When Braved {{ha|Green/White/Yellow/Blue}} This Spirit is unaffected by opposing Green/White/Yellow/Blue Spirit/Brave/Nexus/Magic effects.",
+   "When Braved This Spirit's Rush effects activate, ignoring the conditions."
+  ]
+ }
+]

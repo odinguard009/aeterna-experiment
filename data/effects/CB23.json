@@ -1,0 +1,143 @@
+[
+ {
+  "id": "CB23-031",
+  "brave": {
+   "bp": 5000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "(Can't Stack) When your \"New Unit-02\" is summoned, you can summon this card from your Hand to directly brave to that Spirit, without paying the cost. When you've done so, you can draw two cards.",
+   "During Brave",
+   "Treat this Spirit as having (Soul Core) on it.",
+   "During Brave (When Attacks)",
+   "By discarding three cards from your Hand, during this turn, this Spirit's \"BP Destruction effects\" can't be prevented by opposing effects."
+  ]
+ },
+ {
+  "id": "CB23-032",
+  "brave": {
+   "bp": 5000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "(Can't Stack) When your \"Shikinami\" is summoned, you can summon this card from your Hand, without paying the cost.",
+   "During Brave",
+   "Treat this Spirit as having (Soul Core) on it.",
+   "During Brave (Your Attack Step)",
+   "While your “Unit-02”/“Unit-05”/\"Unit-08\" is attacking, the opponent can't activate Burst effects."
+  ]
+ },
+ {
+  "id": "CB23-033",
+  "brave": {
+   "bp": 5000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "During Brave (Either Attack Step)",
+   "This Spirit's A.T. Field can't activate. Also, once per turn, when cards are discarded from your Hand, or from the opposing deck, this Spirit refreshes.",
+   "During Brave (When Attacks)",
+   "You can destroy this Brave and an opposing Spirit with (Soul Core) on it."
+  ]
+ },
+ {
+  "id": "CB23-034",
+  "brave": {
+   "bp": 0,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "[LV1] (When Summoned)",
+   "Draw a card. If you control any \"Village-3\" Nexus, this effect draws +1 card.",
+   "[LV1] (Your Main Step)",
+   "When your're summoning \"Unit-01\", fulfill one of its reduction symbols.",
+   "During Brave (When Attacks/Blocks)",
+   "This Spirit's symbol is fixed as zero."
+  ]
+ },
+ {
+  "id": "CB23-035",
+  "brave": {
+   "bp": 6000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "One copy of this card/Brave can brave to a Spirit that is braved to \"Ikari Shinji\" you control, ignoring the number of Braves on it.",
+   "During Brave (When Attacks)",
+   "If your Life is five or less, you can send a core, besides (Soul Core), from the Trash to your Life.",
+   "During Brave (When Attacks)",
+   "While braved to \"Unit-01\", during this battle, the opponent can't end the Attack Step via effects."
+  ]
+ },
+ {
+  "id": "CB23-036",
+  "brave": {
+   "bp": 6000,
+   "costGe": 6
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack or block.",
+   "During Brave",
+   "This Spirit can brave with one copy of exactly-named \"The Spear of Longinus\", ignoring the number of Braves on it, and can't be destroyed, nor has its cores brought down to less than one by opposing effects.",
+   "During Brave Flash - (Either Attack Step)",
+   "Once per turn, by destroying an opposing Spirit with three cores or less on it, this Spirit refreshes."
+  ]
+ },
+ {
+  "id": "CB23-037",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "During Brave",
+   "Treat this Spirit as having (Soul Core) on it.",
+   "During Brave (When Attacks)",
+   "Exhaust an opposing Spirit. Then, while braved to an “Evangelion\", put a core from the Void to this Spirit."
+  ]
+ },
+ {
+  "id": "CB23-X05",
+  "brave": {
+   "bp": 6000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "[LV1] (When Summoned)",
+   "You can draw two cards. Then, you can send six cores from any opposing Grandwalker Nexuses to the Void.",
+   "During Brave",
+   "Treat this Spirit as having (Soul Core) on it.",
+   "During Brave Flash - (When Attacks)",
+   "Once per turn, by banishing an “Evangelion” from your Hand, negate an opposing active Magic effect, besides on-Field effects."
+  ]
+ },
+ {
+  "id": "CB23-X06",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "[LV1] (Your Main Step)",
+   "(Once per game: Same Name) You can reveal eight cards from your decktop. Add a Brave card among them to the Hand. Return any remaining cards to the decktop. When \"Ikari Shinji\" is added to Hand by this effect, put two cores from the Void to any of your \"Unit-01\"/Trash.",
+   "During Brave",
+   "Treat this Spirit as having (Soul Core) on it, and being one LV higher."
+  ]
+ }
+]

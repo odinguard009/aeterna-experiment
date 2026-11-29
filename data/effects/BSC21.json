@@ -1,0 +1,134 @@
+[
+ {
+  "id": "BSC21-004",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Life is reduced}}",
+   "Destroy an opposing 7000 BP or less Spirit/Ultimate. If this Burst was activated via Catalyze, also, destroy an opposing 15000 BP or less Spirit/Ultimate. After this effect resolves, summon this Brave card without paying the cost."
+  ]
+ },
+ {
+  "id": "BSC21-005",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Spirit is Depleted/Destroyed by the Opponent}}",
+   "Send three cores from an opposing Spirit to their Reserve. After this effect resolves, summon this Brave card without paying the cost.",
+   "When Braved Flash - (When Attacks)",
+   "Once per turn, by sending a core from any opposing Spirit to another opposing Spirit, draw a card."
+  ]
+ },
+ {
+  "id": "BSC21-006",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved",
+   "While your \"Catalyst\"/ \"Fencer\"/\"Exalted Sword\" family Spirits/Ultimates are battling, the opponent can't activate their Bursts."
+  ]
+ },
+ {
+  "id": "BSC21-007",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After an opposing Spirit/Brave's (When Summoned) effect resolves}}",
+   "Exhaust any number of opposing Spirits/Ultimates up to a total of Cost 12. After this effect resolves, summon this Brave card without paying the cost.",
+   "When Braved Flash - (Your Attack Step)",
+   "You can brave this Brave to another Spirit you control."
+  ]
+ },
+ {
+  "id": "BSC21-008",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (Start of Opposing Attack Step)",
+   "You can target an opposing Spirit. That Spirit must attack this Spirit at the start of the step if possible."
+  ]
+ },
+ {
+  "id": "BSC21-009",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This card doesn't count towards the total number of Braves that your exactly-named \"The SwordsSaintPrincess Tsuru\" can brave with.",
+   "{{Burst|s|After your Life is reduced}}",
+   "Return a Yellow card from your Trash to the Hand. After this effect resolves, summon this Brave card without paying the cost."
+  ]
+ },
+ {
+  "id": "BSC21-010",
+  "brave": {
+   "bp": 4000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Spirit is depleted/destroyed by the Opponent}}",
+   "During this turn, every opposing Spirit/Nexus loses its effects, and can't gain new ones. After this effect resolves, summon this card without paying the cost.",
+   "During Brave (When Attacks/Blocks)",
+   "Once per turn, at the end of the battle, by setting a Burst card from your Hand, refresh this Spirit."
+  ]
+ },
+ {
+  "id": "BSC21-011",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When your Cost 8 Ultimate is summoned, return this Brave card from your Trash to the Hand.",
+   "When Braved",
+   "Treat this Brave as Cost 2."
+  ]
+ },
+ {
+  "id": "BSC21-012",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After the opposing Hand increases via an opposing effect}}",
+   "Look at the opposing entire Hand, and discard a Magic card among them. After this effect resolves, summon this card without paying the cost.",
+   "During Brave (Your Attack Step)",
+   "This Spirit is treated as being on its highest level."
+  ]
+ },
+ {
+  "id": "BSC21-X04",
+  "brave": {
+   "bp": 6000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After an opposing Spirit/Ultimate attacks}}",
+   "Return an opposing 15000 BP or less Spirit to the Hand. After this effect resolves, summon this Brave card without paying the cost.",
+   "When Braved Flash - (When Attacks)",
+   "Once per turn, send the (Soul Core)(Soul Core) from your Trash to this Spirit. When you've done so, return an opposing Spirit/Ultimate to the Hand."
+  ]
+ }
+]

@@ -1,0 +1,113 @@
+[
+ {
+  "id": "SD56-001",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned) Destroy an opposing Nexus. If you have any set Burst, the effects of the Nexus destroyed by this effect can't activate.",
+   "[LV1][LV2][LV3] Rebirth3 When your Red/White Cost 5 or more Spirit attacks, or after your Burst activates, this Spirit can be flipped.",
+   "[LV2][LV3] (When Attacks) Destroy an opposing 5000 BP or less Spirit, and draw a card."
+  ],
+  "rebirthTo": "SD56-001B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ },
+ {
+  "id": "SD56-003",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned)",
+   "Put a core from the Void each to two \"Supreme Hero\"/\"Great General\" family Spirits you control.",
+   "[LV1][LV2][LV3] Rebirth3",
+   "When this Spirit would leave the Field due to the opponent, it can be flipped.",
+   "[LV2][LV3] (Opposing Turn)",
+   "Your Hand is unaffected by opposing effects, and your Life can only be reduced by up to one per opposing Spirit per turn."
+  ],
+  "rebirthTo": "SD56-003B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ },
+ {
+  "id": "SD56-RV002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "own",
+    "match": {
+     "noBrave": true
+    },
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false,
+     "burstSet": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "SD56-RV008",
+  "fxComplete": true,
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "DESTROY",
+     "bpLe": 4000,
+     "n": 3
+    }
+   ],
+   "thenFlash": true
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "match": {
+      "type": "Brave"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "SD56-RV009",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "This card in Trash is unaffected by any effects.",
+   "This card in Hand is unaffected by opposing effects, and can be used without paying the cost when your Life is reduced by the opponent.",
+   "{{Burst|After your Life is reduced}}",
+   "Put a core from the Void to your Life.",
+   "Then by paying the cost, activate this card's Flash effect.",
+   "Flash",
+   "When this battle ends, end the Attack Step."
+  ]
+ },
+ {
+  "id": "SD56-TX01",
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Life is reduced}} Destroy an opposing 12000 BP or less Spirit/Ultimate. After this effect resolves, summon this card without paying the cost.",
+   "[LV1][LV2][LV3] Rebirth5 When this Spirit attacks, if you have a set Burst, you can flip this Spirit.",
+   "[LV2][LV3] (When Attacks) You can set down a card with Burst effect from your Hand. When you've done so, draw two cards."
+  ],
+  "rebirthTo": "SD56-TX01B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ }
+]

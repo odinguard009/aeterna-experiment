@@ -1,0 +1,1508 @@
+[
+ {
+  "id": "BS67-001",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 2 ()}} During Set Effects of opposing Nexuses destroyed by your \"Scarlet Flame\" family effect can't activate.",
+   "[LV1][LV2] (When Summoned) Destroy an opposing Nexus. When this effect destroys, by paying one cost, return this Spirit to the Hand."
+  ]
+ },
+ {
+  "id": "BS67-003",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Heat Contract & C1 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (Start of Your Attack Step) You can destroy an opposing Spirit/Ultimate with BP equal or inferior to this Spirit's. When you've done so, your counter +1. When this effect destroys any 7000 BP or more Spirit/Ultimate, your counter +1.",
+   "During OC & During Advent [LV1][LV2] Effects of opposing Spirits/Ultimates destroyed by your \"Scarlet Flame\" family effects can't activate."
+  ]
+ },
+ {
+  "id": "BS67-005",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 10000
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 10000
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "family": [
+      "Judgment"
+     ]
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "family": [
+      "Judgment"
+     ]
+    },
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS67-006",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When your \"Scarlet Flame\" family effect destroys any opposing Nexus, you can immediately activate this set card.",
+   "{{Burst|After an opposing Spirit/Ultimate's (When Summoned/Advents) effect resolves}} Destroy two opposing Nexuses, and when destroys, draw a card. After this effect resolves, summon this card without paying the cost.",
+   "[LV2][LV3] (Opposing End Step) If the opponent doesn't control any Nexus, you can draw a card."
+  ]
+ },
+ {
+  "id": "BS67-007",
+  "mechanics": [
+   "Curse"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CURSE"
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS67-008",
+  "mechanics": [
+   "True-Curse"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] While there is any cards with \"Curse\"-named effects in your Trash, every \"Blood Crystal\" family card in your Trash is unaffected by opposing effects.",
+   "[LV2] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
+  ]
+ },
+ {
+  "id": "BS67-009",
+  "mechanics": [
+   "True-Curse"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "(Can't Stack) When your Spirits with \"Curse\"-named effects are destroyed by the opponent, you can summon this card from the Hand by paying one cost.",
+   "[LV2] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
+  ]
+ },
+ {
+  "id": "BS67-010",
+  "mechanics": [
+   "True-Curse"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) You can discard three cards from your decktop. After this effect resolves, you can return a \"Spectral Contract\"/\"Engage\" family card from your Trash to the Hand.",
+   "[LV1][LV2] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate.",
+   "[LV2] (Opposing Turn) All your True-Curse also activate at (Opposing Turn)."
+  ]
+ },
+ {
+  "id": "BS67-012",
+  "mechanics": [
+   "True-Curse"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) Your counter +1. Then, draw a card. If there is any card with True-Curse in your Trash, this effect draws +1 card.",
+   "[LV2] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
+  ]
+ },
+ {
+  "id": "BS67-013",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Spectral Contract|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2][LV3] (When Advents/Attacks) (Once per Turn: Same Name) You can pay one cost to summon a card with \"Curse\"-named effects from your Trash that has a cost equal or inferior to your number of counters.",
+   "[LV1][LV2][LV3] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
+  ]
+ },
+ {
+  "id": "BS67-014",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 2 }} During Set (End of Your Attack Step) Once per turn, you can summon a Cost 5 or less Spirit card with \"Curse\"-named effects from your Trash, without paying the cost.",
+   "{{ii|Cost 3 or less}} (Either Attack Step) You can summon/set this card from the Trash when your Cost 3 or less Spirit is destroyed."
+  ]
+ },
+ {
+  "id": "BS67-015",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Spectral Contract & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks) You can send two cores from any opposing Spirits to the Reserve.",
+   "During OC [LV1][LV2] (Your Attack Step) When opposing Spirits/Ultimates are depleted/destroyed by your Spirits with \"Curse\"-named effects, this Spirit refreshes."
+  ]
+ },
+ {
+  "id": "BS67-016",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "coresLe": 3,
+      "thenDraw": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Besides \"The MagicSchoolTeacher Snake\", when your \"Blood Crystal\" family card is being put onto the Removed Zone, you can return this card from the Removed Zone to your Hand."
+  ]
+ },
+ {
+  "id": "BS67-017",
+  "mechanics": [
+   "True-Curse"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned/Attacks) Send cores from every opposing Spirit/Ultimate to the Reserve so that one core remains on each of them.",
+   "[LV1][LV2][LV3] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
+  ]
+ },
+ {
+  "id": "BS67-018",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When your \"Curse\"-named effect activates, you can immediately activate this set card.",
+   "{{Burst|After your Life is reduced}} Summon this card without paying the cost. Then, send three cores from the opposing Field to the Reserve.",
+   "[LV2][LV3] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
+  ]
+ },
+ {
+  "id": "BS67-020",
+  "mechanics": [
+   "High Speed"
+  ],
+  "highSpeed": true,
+  "fxComplete": false,
+  "residual": [
+   "When this card is revealed from the deck by your Green Spirit effect, if your Hand is at five or less, you can add it to the Hand."
+  ]
+ },
+ {
+  "id": "BS67-023",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Jade Contract & C3 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "During OC [LV1][LV2] (Your Attack Step) When you're summoning/deploying \"Jade Thunder\" family card via the effect of your pre-advent's \"Petit Lampo\", by paying one cost, change the \"one card\" written on that effect to \"two cards\"."
+  ]
+ },
+ {
+  "id": "BS67-025",
+  "effects": [
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 2
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] When this Spirit would leave the Field due to the opponent, including being in Soul State/pre-advent condition, if you control any \"Petit Stark\", you can reveal five cards from your decktop. Add a \"Silver Zero\" family card among them to the Hand. Return any remaining cards to the deckbottom."
+  ]
+ },
+ {
+  "id": "BS67-026",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 2 ()}} During Set (Start of Opposing Attack Step) Including being in Soul State/pre-advent condition, if you control any \"Petit Stark\", you can target an opposing Spirit/Ultimate. That Spirit/Ultimate must attack at the beginning of this step.",
+   "[LV1][LV2] (When Summoned/Attacks) Once per turn, your counter +1. Then, you can pay one cost to summon one of your \"Petit Stark\" in Hand/Soul State."
+  ]
+ },
+ {
+  "id": "BS67-027",
+  "mechanics": [
+   "Ultra Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "colors": [
+      "purple",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 2
+     },
+     {
+      "do": "BP_TARGET",
+      "n": 5000,
+      "to": "self",
+      "battle": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS67-028",
+  "mechanics": [
+   "Excite"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Excite|5}} (Can't Stack: {{Excite|5}} ) When the opposing Life is reduced by your \"Zero Contract\" family Spirit, if you have five counters or more, you can return this card from your Trash to the Hand.",
+   "Flash - (Once per Turn: Same Name) By banishing a card with \"Excite\"-named effects from your Hand/Trash, summon this card from the Hand by paying two costs.",
+   "[LV1][LV2] (When Summoned/Attacks) Once per turn, return an opposing Cost 3 or less Nexus to the deckbottom."
+  ]
+ },
+ {
+  "id": "BS67-029",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Machine Contract|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "When your \"Petit Stark\" would leave the Field due to the opponent, you can Contract Advent this card from your Hand onto that Spirit, treating (Soul Core) as being sent to the Trash. When you've done so, that Spirit remains on the Field, exhausted.",
+   "[LV1][LV2] (When Advents/Blocks) Return an opposing Nexus to the deckbottom."
+  ]
+ },
+ {
+  "id": "BS67-030",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Machine Contract|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Blocks) Your counter +1, and put a core from the Void to any Spirit you control.",
+   "During OC [LV1][LV2] {{ua|Purple/Green/Yellow}} This Spirit is unaffected by opposing Purple/Green/Yellow Spirit/Ultimate/Nexus/Magic effects."
+  ]
+ },
+ {
+  "id": "BS67-031",
+  "mechanics": [
+   "Ultra Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "purple",
+      "white",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When your \"Silver Zero\" family Spirits would leave the Field due to the opponent, including being in Soul State/pre-advent condition, if you control any \"Petit Stark\", you can pay one cost to summon this card from the Hand.",
+   "[LV1][LV2][LV3] (When Summoned/Attacks) Return an opposing Nexus to the deckbottom. Also, if it's the opposing Attack Step, return an opposing Spirit/Ultimate to the deckbottom."
+  ]
+ },
+ {
+  "id": "BS67-032",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Machine Contract & C1 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2][LV3] (Opposing Attack Step) This Spirit gains + 5000 BP, and is unaffected by opposing Spirit/Ultimate effects. Also, while braved to a Brave, this Spirit is unaffected by opposing Magic effects.",
+   "[LV2][LV3] (Start of Either Attack Step) (Can't Stack) You can pay one cost to summon a Brave card from your Hand. When you've done so, return an opposing Spirit/Ultimate to the deckbottom."
+  ]
+ },
+ {
+  "id": "BS67-033",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Machine Contract & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents) Your counter +1. Then, if you have four counters or more, return an opposing Spirit/Ultimate to the deckbottom.",
+   "During OC [LV1][LV2] (When Attacks/Blocks) During this battle, this Spirit gains +5000 BP. Also, once per turn, while braved to a Brave, this Spirit refreshes."
+  ]
+ },
+ {
+  "id": "BS67-034",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "(Once per Turn: Same Name) After your \"Silver Zero\" family Burst activates, you can immediately activate this card's Burst from the Hand.",
+   "{{Burst|After an opposing Spirit/Ultimate attacks}} Until your next End Step, every \"Silver Zero\" family Spirit you control is unaffected by opposing effects. After this effect resolves, summon this card without paying the cost.",
+   "[LV2][LV3] (Opposing Attack Step) When your Spirit blocks, your counter +1, and you can put a core from the Void to that Spirit."
+  ]
+ },
+ {
+  "id": "BS67-037",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "(Once per Turn: Same Name) When drawing this face-up card from your deck, you can draw a card from the deckbottom."
+  ]
+ },
+ {
+  "id": "BS67-039",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Heaven Contract|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents) Your counter +1, and draw a card. Then, you can return a card from your Hand to the decktop.",
+   "During OC [LV1][LV2] (When Attacks) During this turn, give an opposing Spirit/Ultimate -7000 BP, and destroy it when it reaches 0 BP."
+  ]
+ },
+ {
+  "id": "BS67-040",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 2
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned/Attacks) During this turn, you can give an opposing Spirit -7000 BP, and destroy it when its BP reaches 0. For each one cost of the face-up card in your deck, this “BP- effect” decreases 1000 further."
+  ]
+ },
+ {
+  "id": "BS67-041",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 2
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "nexus",
+      "if": {
+       "counterGe": 2
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "(Once per Turn: Same name) When drawing this face-up card from your deck, during this turn, an opposing Spirit/Ultimate can't attack/block.",
+   "[LV2][LV3] (Your Attack Step) While your \"Golden Cloud\" family Spirit is attacking, the opponent can't end the Attack Step via effects."
+  ]
+ },
+ {
+  "id": "BS67-042",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Heaven Contract & C2 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2][LV3] (When Advents) If the face-up card in your deck is a Spirit card/Brave card, you can summon that card, without paying the cost. When you've done so, during this turn, give an opposing Spirit/Ultimate -10000 BP, and destroy it when it is brought to 0 BP.",
+   "During Brave [LV2][LV3] (When Attacks) This Spirit can't be blocked by opposing Spirits/Ultimates that aren't on their highest levels."
+  ]
+ },
+ {
+  "id": "BS67-044",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When drawing this face-up card from your deck, instead of adding it to the Hand, you can immediately activate this card's Burst.",
+   "{{Burst|After an opposing Spirit/Nexus' (When Summoned/Deployed) effect resolves}} During this step, the effects of two opposing Spirits/Ultimates/Nexuses/Grandwalker Nexuses can't activate. After this effect resolves, summon this card without paying the cost.",
+   "[LV2][LV3] (When Attacks) During this turn, give an opposing Spirit -12000 BP, and destroy it when its BP reaches 0."
+  ]
+ },
+ {
+  "id": "BS67-046",
+  "mechanics": [
+   "AFO"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] AFO Give this Spirit and every \"The PartnerLion Raon\" you control, including those that are in pre-advent condition, the effect: \"Contract Pre-Advent/Spirit (Start of Your Attack Step) During this turn, the cost of an opposing Spirit/Ultimate is fixed at zero.\"",
+   "[LV2] (Your Attack Step) While this Spirit or your \"King Contract\" family Spirit is attacking, the opponent can't end the Attack Step via effects."
+  ]
+ },
+ {
+  "id": "BS67-047",
+  "mechanics": [
+   "Crush"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": "lv"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] When your Spirits would leave the Field due to the opponent, discard three cards from the opposing decktop."
+  ]
+ },
+ {
+  "id": "BS67-048",
+  "mechanics": [
+   "AFO"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) Draw two cards, then discard two cards from your Hand. The opponent can't activate Burst effects via this draw.",
+   "[LV1][LV2] AFO Give this Spirit and every \"The PartnerLion Raon\" you control, including those that are in pre-advent condition, the effect: \"Contract Pre-Advent/Spirit (When Attacks) Including being in Soul State/pre-advent condition, if you control any 'The PartnerLion Raon', by destroying a Nexus you control, destroy an opposing Nexus.\""
+  ]
+ },
+ {
+  "id": "BS67-049",
+  "mechanics": [
+   "AFO"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] AFO Give this Spirit and every \"The PartnerLion Raon\" you control, including those that are in pre-advent condition, the effect: \"Contract Pre-Advent/Spirit (When Attacks) Your counter +1. Then, you can destroy an opposing Spirit/Ultimate with a cost equal or inferior to this Spirit's.\"",
+   "[LV2] (Your Main Step) (Once per Turn: Same Name) Including being in pre-advent condition, you can activate one of the Flash effects of your \"The PartnerLion Raon\", ignoring the \"once per turn\"."
+  ]
+ },
+ {
+  "id": "BS67-050",
+  "mechanics": [
+   "AFO"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) You can summon one of your \"The PartnerLion Raon\" from Soul State, without paying the cost.",
+   "[LV1][LV2] AFO Give this Spirit and every \"The PartnerLion Raon\" you control, including those that are in pre-advent condition, the effect: \"Contract Pre-Advent/Spirit (When Attacks) Target a color among Red/Purple. During this turn, the opponent can't activate Burst effects of single-color Spirit cards in that color you targeted.\""
+  ]
+ },
+ {
+  "id": "BS67-052",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 2 ()}} During Set (Either Attack Step) Once per turn, when your \"Opposing Deck Discarding\" effect activates and no cards are discarded, put two cores from the Void to any Spirits you control.",
+   "[LV1][LV2][LV3] (When Summoned) Destroy an opposing Spirit/Ultimate with a cost equal or inferior to the number of cards in the opposing Trash."
+  ]
+ },
+ {
+  "id": "BS67-053",
+  "mechanics": [
+   "Crush"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Crush (When Attacks/Blocks) Discard a number of cards equal to this Spirit's level from opposing decktop.",
+   "[LV2][LV3] (Either Attack Step) Once per turn, when any Cost 6 or more card is discarded/banished via your \"Opposing Deck Discarding/Banishing\" effects, this Spirit can refresh."
+  ]
+ },
+ {
+  "id": "BS67-054",
+  "mechanics": [
+   "AFO"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "During your Main Step, by destroying an opposing Cost 2 or less Spirit, summon this card from the Hand as Cost 4.",
+   "[LV1][LV2] (When Summoned) You can deploy any number of differently-named Cost 4 \"Azure Wave\" family Nexus cards from your Trash, without paying the cost.",
+   "[LV1][LV2] AFO Give this Spirit and every \"The PartnerLion Raon\" you control, including those that are in pre-advent condition, the effect: \"Contract Pre-Advent/Spirit This Spirit gains an extra Blue symbol.\""
+  ]
+ },
+ {
+  "id": "BS67-055",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "LOOT",
+      "draw": 3,
+      "discard": 2
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "match": {
+     "family": [
+      "Judgment"
+     ],
+     "noUlt": true
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costRank": "lowest"
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When summoning this card from the Hand, if you control any \"Judgment\" family Spirit/Nexus/Mirage, this card becomes Cost 4."
+  ]
+ },
+ {
+  "id": "BS67-056",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": "lv"
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Wave Contract & C5 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "During OC [LV1][LV2] Great Crush (When Attacks) For each LV this Spirit has, discard five cards from the opposing decktop, and when any card with Burst effects is discarded, destroy an opposing Spirit."
+  ]
+ },
+ {
+  "id": "BS67-057",
+  "summonIf": {
+   "counterGe": 1
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV3][LV4][LV5] (When Summoned) Destroy three opposing Nexuses, and for each Nexus destroyed, send a core, besides , from your Trash to any of your Ultimates.",
+   "[LV4][LV5] (Your Attack Step) When your \"Evil God\" family Ultimate attacks, by sending a core from your Field/Reserve to the Trash, draw a card."
+  ]
+ },
+ {
+  "id": "BS67-058",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Sumcon|You control one or more “The PartnerDemonLord Javad”, including being in Soul State/pre-advent condition}}",
+   "When your \"Four Demon Lord\" is summoned, or attacks, you can immediately activate this set card.",
+   "{{Burst|After your Life is reduced}}",
+   "Summon this card without paying the cost.",
+   "[LV3][LV4][LV5] (When Summoned)",
+   "During this turn, increase the LV cost of one opposing Spirit by +1.",
+   "By sending a core from your Field/Reserve to the Trash, change the \"one\" written in this effect to \"two\"."
+  ]
+ },
+ {
+  "id": "BS67-059",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{sumcon|You control one or more “The Extreme Partner, Zetter”, including being in Soul State/pre-advent condition}}",
+   "{{Burst|After your Ultimate is depleted/destroyed by the Opponent}}",
+   "Reveal two cards from your decktop.",
+   "You can pay one cost to summon a \"Holies\" family card among them.",
+   "Discard any remaining cards.",
+   "After this effect resolves, summon this card without paying the cost.",
+   "Ultimate Trigger [LV3][LV4] (When Summoned/Attacks)",
+   "When Ultimate Trigger hits, heavy exhaust an opposing Spirit/Ultimate.",
+   "utb"
+  ]
+ },
+ {
+  "id": "BS67-060",
+  "mechanics": [
+   "Ultimate Trigger"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{sumcon|You control one or more “The Extreme Partner, Zetter”, including being in Soul State/pre-advent condition}}",
+   "[LV3][LV4] (When Summoned/Blocks)",
+   "Put one core from the Void to this Ultimate.",
+   "[LV3][LV4] (Your Main Step)",
+   "(Once per Turn: Same Name) By exhausting this Ultimate, activate the following Ultimate Trigger.",
+   "Ultimate Trigger When Ultimate Trigger hits, return an opposing Spirit/Ultimate to the Hand.",
+   "utb"
+  ]
+ },
+ {
+  "id": "BS67-062",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Extreme Contract & C3 or more|(Your Turn)}}",
+   "By sending your  to the Trash, stack this from the Hand onto your target Ultimate.",
+   "{{SuAdcon|You control one or more “The Extreme Partner, Zetter”, including being in Soul State/pre-advent condition}}",
+   "During Advent Ultimate Trigger",
+   "When Ultimate Trigger hits, destroy an opposing Spirit with the lowest cost.",
+   "utb",
+   "During OC [LV3][LV4] (Your Attack Step)",
+   "When your Ultimate Trigger hits, during this turn, increase the cost of every card in the opposing Hand by +1."
+  ]
+ },
+ {
+  "id": "BS67-063",
+  "fxComplete": false,
+  "residual": [
+   "(Once per Turn: Same Name) When your \"Incarnate\" family Ultimate Contract Advents, you can immediately summon this card from the Hand by paying one cost.",
+   "When you've done so, your counter +1.",
+   "During Brave",
+   "This Brave's cost becomes 0.",
+   "During Brave (When Attacks)",
+   "Your counter +1.",
+   "Also, when your Ultimate Trigger hits, you can destroy an opposing Nexus."
+  ],
+  "brave": {
+   "bp": 5000,
+   "costGe": 4
+  }
+ },
+ {
+  "id": "BS67-064",
+  "brave": {
+   "bp": 1000,
+   "family": [
+    "Blood Crystal"
+   ]
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) You can discard a card from your decktop. If that's a card with \"Curse\"-named effects, during this turn, the level costs of every opposing Nexus increase by +2.",
+   "During Brave (When Attacks) Your counter +1. Then, you can target and attack an opposing exhausted Spirit/Ultimate."
+  ]
+ },
+ {
+  "id": "BS67-065",
+  "brave": {
+   "bp": 3000,
+   "family": [
+    "Judgment"
+   ],
+   "costGe": 4
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS67-066",
+  "brave": {
+   "bp": 2000,
+   "family": [
+    "Silver Zero"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit"
+     }
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     }
+    ],
+    "braved": true
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS67-067",
+  "brave": {
+   "bp": 3000,
+   "family": [
+    "Silver Zero"
+   ]
+  },
+  "mechanics": [
+   "Excite"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Excite|5}} (Can't Stack: {{Excite|5}} ) When the opposing Life is reduced by your \"Zero Contract\" family Spirit, if you have five counters or more, you can return this card from your Trash to the Hand.",
+   "[LV1] (When Summoned) Your counter +1. Then, you can reveal two cards from your decktop. Switch any number of \"Silver Zero\" family cards among them with cards in your Hand. Discard the revealed cards."
+  ]
+ },
+ {
+  "id": "BS67-068",
+  "brave": {
+   "bp": 5000,
+   "family": [
+    "Golden Cloud"
+   ],
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When drawing this face-up card from the deck, during this turn, you can give an opposing Spirit -7000 BP, and destroy it if it reaches 0 BP.",
+   "During Brave (When Attacks) You can return one card from your decktop to the deckbottom."
+  ]
+ },
+ {
+  "id": "BS67-069",
+  "brave": {
+   "bp": 5000,
+   "costGe": 4
+  },
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After the opposing Hand increases via an opposing effect}} Destroy an opposing Spirit/Ultimate with the lowest cost. Then, put a core from the Void to your Reserve. After this effect resolves, summon this card without paying the cost.",
+   "During Brave (Your Attack Step) All your attacking \"Judgment\" family Spirits are treated as at their highest levels."
+  ]
+ },
+ {
+  "id": "BS67-070",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 2 ()}} During Set (When Set) You can summon one of your \"Mugen\" that is in Soul State/pre-advent condition. When you've done so, your counter +1.",
+   "[LV1] (Your Attack Step) (Once per Turn: Same Name) If the card hit by your Ultimate Trigger is Cost 8 or more, send an opposing Life to the Reserve."
+  ]
+ },
+ {
+  "id": "BS67-071",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 2 ()}} During Set Once per turn, when opposing Spirits/Ultimates exhaust, draw a card.",
+   "[LV1] Flash -(Either Attack Step) Once per turn, you can discard a card from your decktop. If that's a card with \"Curse\"-named effects, your counter +1, and send a core from the opposing Field to the Reserve."
+  ]
+ },
+ {
+  "id": "BS67-076",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 2 ()}} During Set Flash - Including being in Soul State/pre-advent condition, if you control any \"Petit Feaniel\", once per turn, draw a card, then discard a card from your Hand.",
+   "[LV1] (Opposing Attack Step) When your Spirits would leave the Field due to the opponent, you can summon/deploy/use a face-up \"Golden Cloud\" family card from your deck."
+  ]
+ },
+ {
+  "id": "BS67-079",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 2}}",
+   "During Set",
+   "While your \"Judgment\" family Spirit is attacking, the opponent can't end the Attack Step via effects.",
+   "Main",
+   "Draw a card.",
+   "Then, (Once per Turn: Same Name) reveal three cards from your decktop.",
+   "Besides \"Dead Flame\", add every \"Judgment\" family card among them to the Hand.",
+   "Discard any remaining cards.",
+   "When cards are added via this effect, you can destroy an opposing Spirit/Ultimate with the lowest BP."
+  ]
+ },
+ {
+  "id": "BS67-080",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "costLe": 3,
+     "exhaustedOnly": true
+    }
+   ]
+  },
+  "fxComplete": false,
+  "residual": [
+   "Main During this turn, give a \"Blood Crystal\" family Spirit you control: \"True-Curse (Your Attack Step) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate.\""
+  ]
+ },
+ {
+  "id": "BS67-085",
+  "mechanics": [
+   "Type: Vision"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "You can put up to 20 copies of this card in deck.",
+   "Type: Vision (The following effects are all active while on Field)",
+   "█ Every opposing Spirit/Ultimate gets -1000 BP.",
+   "█ By discarding this card during your Main Step, reveal a card from the opposing decktop.",
+   "Return the revealed card to the decktop.",
+   "Flash",
+   "Including being in Soul State/pre-advent condition, if you control any \"The Phantom Partner, Palm\", during this turn, give one of your Spirits +2000 BP.",
+   "Also, if it's the Opposing Turn, refresh a Yellow Spirit you control.",
+   "After this effect resolves, put this card onto your Field."
+  ]
+ },
+ {
+  "id": "BS67-087",
+  "mechanics": [
+   "Type: Vision"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Type: Vision Flash - (It can be activated while on Field)",
+   "█ By discarding this card, target an opposing Spirit/Ultimate.",
+   "During this turn, the BP of up to two opposing Spirits/Ultimates becomes the same as that Spirit/Ultimate you targeted.",
+   "Flash",
+   "Including being in Soul State/pre-advent condition, if you control any \"The Phantom Partner, Palm\", during this turn, an opposing Spirit/Ultimate's BP becomes 1000.",
+   "Then, put this card onto your Field."
+  ]
+ },
+ {
+  "id": "BS67-CX01",
+  "mechanics": [
+   "True-Curse"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "CArule",
+   "Soul State Contract Pre-Advent/Spirit [LV1][LV2] (Can't Stack) When your \"Blood Crystal\" family Spirit attacks, your counter +2 (Max. up to 10 counters). At the end of that Spirit's battle, you can draw a card.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
+  ]
+ },
+ {
+  "id": "BS67-RV001",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Extreme Contract & C6 or more|(Your Turn)}}",
+   "By sending your  to the Trash, stack this from the Hand onto your target Spirit/Ultimate.",
+   "{{SuAdcon|You control one or more Incarnate Spirits, including being in Soul State/pre-advent condition}}",
+   "Ultimate Trigger [LV3][LV4][LV5] (When Attacks)",
+   "When Ultimate Trigger hits, this Ultimate gains Red and White symbols, one of each.",
+   "Also, for each cost of the card sent to the Trash, destroy an opposing 20000 BP or less Spirit/Ultimate.",
+   "utb",
+   "During OC & During Advent [LV3][LV4] Flash - (Either Attack Step)",
+   "By discarding two Ultimate cards from your Hand, refresh this Ultimate."
+  ]
+ },
+ {
+  "id": "BS67-X02",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Spectral Contract & C6 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "During Advent [LV1][LV2] (When Attacks) You can send up to 13 cores from the opposing Reserve to their Trash. You can summon any number of \"Blood Crystal\" family Spirit cards from your Hand/Trash without paying the cost up to the number of cores you sent via this effect. (Max. 6)",
+   "[LV2] (Your Attack Step) The opponent can't end the Attack Step via effects. Also, when your Spirits with True-Curse would leave the Field due to the opponent, you can send an opposing Life to the Reserve."
+  ]
+ },
+ {
+  "id": "BS67-X03",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Jade Thunder & C2 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "This card/Spirit gains the families: \"Jade Thunder\"/\"Thunder Contract\"/\"Mystery Contract\".",
+   "[LV1][LV2] (When Advents/Attacks) Exhaust two opposing Spirits/Ultimates/Nexuses.",
+   "During OC [LV1][LV2] Flash - (Either Attack Step) Once per turn, return an opposing exhausted Spirit/Ultimate/Nexus to the deckbottom."
+  ]
+ },
+ {
+  "id": "BS67-X04",
+  "mechanics": [
+   "Burst"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "from": {
+     "types": [
+      "Spirit",
+      "Ultimate"
+     ]
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Including being in Soul State/pre-advent, if you control any White Contract Spirit, this set card is unaffected by opposing effects.",
+   "{{Burst|After your Spirit has left the Field due to the Opponent}} Return three opposing Spirits/Ultimates to the Hand. The opponent can't activate Burst effects via this effect. After this effect resolves, summon this card without paying the cost. Then, the opponent returns cards from their Hand to their deckbottom until their Hand is four."
+  ]
+ },
+ {
+  "id": "BS67-X05",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Machine Contract & C7 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "At the start of the opposing Attack Step, you can Contract Advent this card from your Hand.",
+   "[LV1][LV2] (When Advents/Blocks) You can return an opposing Spirit/Ultimate/Nexus to the deckbottom.",
+   "During Advent & During Brave [LV2] (Opposing End Step) (Can't Stack) If your Life wasn't reduced this turn, send two opposing Life to the Reserve."
+  ]
+ },
+ {
+  "id": "BS67-X06",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Heaven Contract & C6 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "During Advent [LV1][LV2] (When Attacks) If there is any face-up card in your deck, during this battle, this Spirit is unaffected by opposingng Spirit/Ultimate effects.",
+   "[LV2] (When Attacks) While there is any face-up card in your deck, this Spirit can't be blocked. Also, while braved to \"ContractStaff\", besides , you can send a core from this Spirit to your Life. When you've done so, once per turn, this Spirit refreshes."
+  ]
+ },
+ {
+  "id": "BS67-X07",
+  "mechanics": [
+   "Reverse Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Reverse Contract Advent|\"The PartnerLion Raon\" & C8 or more|(Your Turn)}} (Once per Turn: Same Name) By sending your (Soul Core) or the opposing (Soul Core) to the Trash, or by -1 opposing counter, stacking this card from your Hand onto its target, including those that are in Soul State/pre-advent condition.",
+   "During OC [LV1][LV2][LV3] (When Advents) If there are four or more cards with AFO in your Trash, you can put two cores from the Void to this Spirit. Then, you can summon any number of differently-named cards with AFO from your Hand/Trash, without paying the cost.",
+   "During OC [LV1][LV2][LV3] (When Attacks) If you control four or more Spirits than the opponent does, send two opposing Life to the Reserve."
+  ]
+ },
+ {
+  "id": "BS67-X08",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{sumcon|You control one or more Holies/Incarnate Spirit/Ultimate, including being in Soul State/pre-advent condition}}",
+   "When your Cost 6 or more Ultimates Contract Advents, you can immediately activate this set card.",
+   "{{Burst|After your Life is reduced}}",
+   "Summon this card without paying the cost.",
+   "Then, draw two cards from the deckbottom.",
+   "Ultimate Trigger [LV3][LV4][LV5] (When Summoned/Attacks)",
+   "When Ultimate Trigger hits, during this turn, give every opposing Spirit/Ultimate -15000 BP.",
+   "Destroy every Spirit/Ultimate that has its BP brought to 0 by this effect.",
+   "utb"
+  ]
+ },
+ {
+  "id": "BS67-X09",
+  "mechanics": [
+   "Ultimate Trigger"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Ultimate Trigger [LV3][LV4][LV5][LV6] (When Attacks) When Ultimate Trigger hits, destroy an opposing LV2/LV3/LV4 Spirit/Ultimate. After Ultimate-Trigger, also, if your Life is at three or less, proceed to Cross Ultimate-Trigger. Cross Ultimate Trigger When Cross Ultimate-Trigger hits, put a core from the Void to your Life. xutb",
+   "[LV5][LV6] (Your Attack Step) (Can't Stack) When your \"Holies\" family Ultimate attacks, you can activate this Ultimate's Ultimate Trigger."
+  ]
+ },
+ {
+  "id": "BS67-X10",
+  "brave": {
+   "bp": 3000,
+   "family": [
+    "Blood Crystal"
+   ]
+  },
+  "mechanics": [
+   "Brave Engage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "(Once per Turn: Same Name) When your \"Spectral Contract\" family Spirit Contract Advents, you can summon this card from the Trash.",
+   "{{B Engage|Contract Advent Spirit with \"Petit Bat\" as pre-advent}} (Once per Game: Same Name) When braving with the target, you can activate the following effect: █ During this turn, while your Spirit with True-Curse is attacking, neither player can use non-Purple Magic cards.",
+   "During Brave (When Attacks) You can activate this Spirit's True-Curse, treating this Spirit as leaving the Field due to the opponent. Also, if you have six counters or more, during this battle, this Spirit gains an extra Purple symbol."
+  ]
+ },
+ {
+  "id": "BS67-X11",
+  "brave": {
+   "bp": 7000,
+   "family": [
+    "Silver Zero"
+   ]
+  },
+  "mechanics": [
+   "Brave Engage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) Discard an opposing Burst, and when you couldn't discard, put a core from the Void to any of your Spirits.",
+   "{{B Engage|Contract Advent Spirit with \"Petit Stark\" as pre-advent}} (Once per Game: Same Name) When braving with the target, you can activate the following effect: █ Draw until your Hand is six.",
+   "During Brave While braved to a \"Machine Contract\" family Spirit, when this Spirit would leave the Field due to opposing effects, by sending two cores, besides , from your Trash to this Spirit, it remains on the Field, exhausted."
+  ]
+ },
+ {
+  "id": "BS67-X12",
+  "brave": {
+   "bp": 6000,
+   "family": [
+    "Golden Cloud"
+   ]
+  },
+  "mechanics": [
+   "Brave Engage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{B Engage|Contract Advent Spirit with \"Petit Feaniel\" as pre-advent}} (Once per Game: Same Name) When braving with the target, you can activate the following effect: █ Including being in Soul State/pre-advent condition, for each \"Petit Feaniel\" you control, put two cores from the Void to this Spirit.",
+   "During Brave (When Attacks) If there is any face-up card in your deck, draw a card. After this effect resolves, while braved to a \"Heaven Contract\" family Spirit, if the top card of your deck is face-down, flip it face-up. (If that card is no longer the topmost card, flip it facedown.) When you've done so, return an opposing Spirit/Ultimate to the deckbottom."
+  ]
+ },
+ {
+  "id": "BS67-XV01",
+  "mechanics": [
+   "True-Curse"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) Besides this Spirit, you can send one core each from any number of Spirits/Ultimates to its owner's Reserve. (Once per Turn: Same Name) For each Spirit/Ultimate depleted by this effect, put a core from the Void to any of your Spirits. Then, if you have six counters or more, you can send your (Soul Core) to any \"Spectral Contract\" family Spirit you control.",
+   "[LV1]LV2] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
+  ]
+ },
+ {
+  "id": "BS67-XV02",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When your Life is reduced to three or less, by sending a core, besides , from your Field/Reserve to the Void, immediately activate this set card.",
+   "{{Burst|After your Spirit is depleted/destroyed by the Opponent}} Put two cores from the Void to your Reserve. After this effect resolves, summon this card without paying the cost.",
+   "[LV1][LV2][LV3] (When Summoned/Attacks) You can destroy an opposing exhausted Spirit/Ultimate. This effect can't be prevented by opposing effects. Then, (Once per Turn: Same Name) if you have six counters or more, send a core, besides , from the opposing Trash to the Void."
+  ]
+ },
+ {
+  "id": "BS67-XV03",
+  "mechanics": [
+   "Ultimate Heavy Armor",
+   "Ultra Heavy Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "purple",
+      "green"
+     ]
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When your Life would be reduced by an opposing effect, if you control any \"Petit Stark\", including being in Soul State/pre-advent condition, you can summon this card from the Hand, treating all reduction symbols as fulfilled. When you've done so, your Life isn't reduced.",
+   "[LV2][LV3] Give this Spirit and every \"Machine Contract\" family Spirit you control: {{uha|Red/Purple/Green/Yellow/Blue}}."
+  ]
+ },
+ {
+  "id": "BS67-XV04",
+  "mechanics": [
+   "Heavenly Light"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "The cost of this face-up card in your deck becomes Cost 5.",
+   "[LV1][LV2][LV3] (When Summoned) (Once per Turn: Same Name) For every three counters you have, return a \"Golden Cloud\" family Magic card from your Trash to the Hand. Including being in Soul State/pre-advent condition, if you control any \"Petit Feaniel\", change the \"Magic card\" written on this effect to \"card\".",
+   "[LV2][LV3] Heavenly Light (Either Attack Step) (Can't Stack) At the end of the battle which you used any Magic card, return a \"Golden Cloud\" family Spirit card/Magic card from your Trash to the Hand."
+  ]
+ },
+ {
+  "id": "BS67-XV05",
+  "mechanics": [
+   "AFO"
+  ],
+  "fxComplete": false,
+  "effects": [
+   {
+    "trigger": "COUNTER_UP",
+    "zone": "trash",
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "match": {
+     "name": [
+      "The PartnerLion Raon"
+     ]
+    },
+    "actions": [
+     {
+      "do": "SELF_TO_HAND"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "flag": "OPP_HAND_FLASH_ONLY"
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3
+    ],
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "OPP_NO_HAND_MAGIC"
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     3
+    ],
+    "once": true,
+    "sameName": true,
+    "match": {
+     "anyOf": [
+      {
+       "name": [
+        "The PartnerLion Raon"
+       ]
+      },
+      {
+       "underName": [
+        "The PartnerLion Raon"
+       ]
+      }
+     ]
+    },
+    "actions": [
+     {
+      "do": "OPP_NO_HAND_MAGIC"
+     }
+    ]
+   }
+  ],
+  "residual": [
+   "[LV1][LV2][LV3] (Your Turn) The opponent can't use cards from Hand outside Flash Timing: Hand-zone triggers, Life Guard from the Hand and an effect's Contract Advent from the Hand are stopped (v633); a summon from the Hand by an effect of an opposing field card is not stopped (no ruling found on whether that counts as using a card from the Hand)."
+  ]
+ }
+]

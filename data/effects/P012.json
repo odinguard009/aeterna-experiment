@@ -1,0 +1,25 @@
+[
+ {
+  "id": "P012",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": "lv"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "mechanics": [
+   "Crush"
+  ]
+ }
+]

@@ -1,0 +1,68 @@
+[
+ {
+  "id": "PB12-01",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "family": [
+      "Machine Beast"
+     ]
+    },
+    "if": {
+     "oppTurn": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "PB12-EX017",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "Put two cores from the Void to a Nexus you control.",
+   "When Braved (When Brave Attacks)",
+   "Target either Cost 3 or 4. During this battle, Magic cards with the targeted cost can't be used by the opponent."
+  ]
+ },
+ {
+  "id": "PB12-X001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_DIED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "match": {
+     "name": [
+      "Sieg"
+     ]
+    },
+    "if": {
+     "byOppFx": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ }
+]

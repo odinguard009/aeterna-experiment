@@ -1,0 +1,285 @@
+[
+ {
+  "id": "SD29-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 6000,
+    "to": "self",
+    "lv": [
+     3
+    ],
+    "if": {
+     "selfSoul": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "SD29-003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_BLOCKED",
+    "self": true,
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 4000,
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "if": {
+     "selfSoul": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "SD29-007",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 4,
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "War Dragon"
+       ]
+      },
+      "rest": "trash"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD29-008",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 10000,
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false,
+     "selfSoul": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "SD29-009",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 8000,
+      "if": {
+       "selfSoul": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD29-013",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "bpLe": 3000,
+     "n": 2,
+     "match": {
+      "type": "Spirit"
+     }
+    },
+    {
+     "do": "DESTROY",
+     "nexus": true,
+     "if": {
+      "soulPaid": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "SD29-014",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "DRAW",
+       "n": 2
+      },
+      {
+       "do": "RETURN_TRASH",
+       "anyType": true,
+       "match": {
+        "type": "Spirit",
+        "family": [
+         "War Dragon"
+        ]
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 2000
+    }
+   }
+  }
+ },
+ {
+  "id": "SD29-015",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "bpLe": 8000,
+     "match": {
+      "type": "Spirit"
+     },
+     "if": {
+      "soulPaid": false
+     }
+    },
+    {
+     "do": "DESTROY",
+     "bpLe": 20000,
+     "ultimate": true,
+     "if": {
+      "soulPaid": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "SD29-CP01",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "selfSoul": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD29-CP02",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "BP_PLUS",
+      "n": 2000,
+      "if": {
+       "selfSoul": true
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

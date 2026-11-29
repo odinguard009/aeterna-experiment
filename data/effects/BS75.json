@@ -1,0 +1,3679 @@
+[
+ {
+  "id": "BS75-001",
+  "mechanics": [
+   "Forced block"
+  ],
+  "effects": [
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "name": [
+      "Wurm"
+     ],
+     "color": "red"
+    },
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     }
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "MUST_BLOCK",
+    "to": "own",
+    "match": {
+     "name": [
+      "Crimson",
+      "Wurm"
+     ]
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS75-002",
+  "mechanics": [
+   "Soul State",
+   "Summon from Hand"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "pay": true,
+      "match": {
+       "name": [
+        "Wurm"
+       ]
+      },
+      "from": "handOrSoul"
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Crimson",
+      "Wurm"
+     ]
+    },
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLeAttacker": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS75-003",
+  "mechanics": [
+   "Grandwalker Nexus"
+  ],
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "match": {
+     "name": [
+      "Crimson",
+      "Wurm"
+     ]
+    },
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 2,
+      "spread": true,
+      "orAllIfLifeLe": 3
+     }
+    ]
+   }
+  ],
+  "fxComplete": true,
+  "residual": []
+ },
+ {
+  "id": "BS75-004",
+  "mechanics": [
+   "Grandwalker Nexus",
+   "Soul Core"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "name": [
+        "Contractor Ometeotl"
+       ]
+      }
+     },
+     {
+      "do": "SOUL_TO_NEXUS",
+      "match": {
+       "name": [
+        "Contractor Ometeotl"
+       ]
+      },
+      "ask": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true,
+  "residual": []
+ },
+ {
+  "id": "BS75-005",
+  "mechanics": [
+   "Counter",
+   "Contract/Siegwurm"
+  ],
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Crimson",
+      "Wurm"
+     ]
+    },
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3](Can't Stack) When your Life, or the opposing Life is reduced, if you control any \"Siegwurm\" (incl. Soul State/pre-advent), you can +2 counter."
+  ]
+ },
+ {
+  "id": "BS75-006",
+  "mechanics": [
+   "Reveal",
+   "Counter",
+   "Conditional BP"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "onceKey": "reveal",
+    "optional": true,
+    "if": {
+     "hasName": "Siegwurm"
+    },
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Crimson",
+        "Wurm",
+        "Kushina"
+       ]
+      },
+      "rest": "trash"
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "onceKey": "reveal",
+    "optional": true,
+    "if": {
+     "hasName": "Siegwurm"
+    },
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Crimson",
+        "Wurm",
+        "Kushina"
+       ]
+      },
+      "rest": "trash"
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "if": {
+     "lifeLe": 3
+    },
+    "to": "own",
+    "match": {
+     "name": [
+      "Crimson",
+      "Wurm"
+     ]
+    },
+    "bp": 5000
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2](When Summoned/Attacks) (Once per Turn: Same Name) Including being in Soul State/pre-advent condition, if you control any \"Siegwurm\", you can reveal three cards from your decktop. Among them, add a \"Crimson\"/\"Wurm\"/\"Kushina\" to the Hand. Discard any remaining cards. When any card is added to Hand via this effect, your counter +1."
+  ]
+ },
+ {
+  "id": "BS75-007",
+  "mechanics": [
+   "MIRAGE(2)",
+   "Reveal trigger",
+   "Counter"
+  ],
+  "mirage": {
+   "cost": 2
+  },
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "actions": [
+     {
+      "do": "MIRAGE_SET"
+     }
+    ]
+   },
+   {
+    "trigger": "MIRAGE_OWN_LIFE",
+    "if": {
+     "hasName": "Siegwurm"
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 5000,
+      "lifeBoost": {
+       "le": 3,
+       "n": 10000
+      },
+      "thenDraw": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "During Set: When your Life is reduced, if you control any \"Siegwurm\" (incl. Soul State/pre-advent), your counter +1. When you've done so, you can destroy an opposing 5000 BP or less Spirit/Ultimate, and when it destroys, draw a card. If your Life is three or less, increase the limit of this \"BP Destruction effect\" by +10000."
+  ]
+ },
+ {
+  "id": "BS75-008",
+  "mechanics": [
+   "Flash on Spirit",
+   "Awaken",
+   "Core move"
+  ],
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "cpuSkip": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "AWAKEN"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "flag": "CORES_DRAW"
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Wurm"
+     ]
+    },
+    "optional": true,
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "name": [
+        "Crimson"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true,
+  "residual": []
+ },
+ {
+  "id": "BS75-009",
+  "mechanics": [
+   "Grandwalker Nexus",
+   "Soul Core",
+   "Counter"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 7000
+     },
+     {
+      "do": "SOUL_TO_NEXUS",
+      "match": {
+       "name": [
+        "Contractor Ometeotl"
+       ]
+      },
+      "ask": true
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 7000
+     },
+     {
+      "do": "SOUL_TO_NEXUS",
+      "match": {
+       "name": [
+        "Contractor Ometeotl"
+       ]
+      },
+      "ask": true
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "SOUL_PLACED",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "match": {
+     "name": [
+      "Contractor Ometeotl"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true,
+  "residual": []
+ },
+ {
+  "id": "BS75-010",
+  "mechanics": [
+   "Grandwalker Nexus",
+   "Soul Core",
+   "Reveal"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 5,
+      "match": {
+       "name": [
+        "Contractor Ometeotl"
+       ]
+      },
+      "pay": true,
+      "add": {
+       "match": {
+        "family": [
+         "Lava Fish"
+        ]
+       },
+       "lv": 2
+      }
+     },
+     {
+      "do": "SOUL_TO_NEXUS",
+      "match": {
+       "name": [
+        "Contractor Ometeotl"
+       ]
+      },
+      "ask": true
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 10000,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true,
+  "residual": []
+ },
+ {
+  "id": "BS75-011",
+  "mechanics": [
+   "Burst",
+   "Core move",
+   "Start of Attack Step trigger"
+  ],
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "BP_PLUS",
+     "to": "own",
+     "n": 10000,
+     "match": {
+      "name": [
+       "Crimson",
+       "Wurm"
+      ]
+     }
+    },
+    {
+     "do": "REFRESH_SPIRIT",
+     "if": {
+      "lifeLe": 3
+     }
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 5,
+      "match": {
+       "name": [
+        "Crimson",
+        "Wurm"
+       ]
+      },
+      "onlyCards": true,
+      "thenDestroyNexus": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS75-012",
+  "mechanics": [
+   "Grandwalker Nexus",
+   "Soul Core",
+   "Re-trigger summon"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 10000,
+      "thenDraw": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "match": {
+     "family": [
+      "Lava Fish"
+     ]
+    },
+    "if": {
+     "soulOn": "Contractor Ometeotl"
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 10000,
+      "thenDraw": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true,
+  "residual": []
+ },
+ {
+  "id": "BS75-013",
+  "mechanics": [
+   "MANIFEST",
+   "Flash on Spirit",
+   "Grandwalker Nexus",
+   "Banish"
+  ],
+  "manifest": {
+   "name": "Contractor Ometeotl",
+   "counterGe": 5,
+   "turn": "EITHER_ATTACK"
+  },
+  "effects": [
+   {
+    "trigger": "MANIFEST",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_TOTAL",
+      "total": 20000
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SOUL_TO_NEXUS",
+       "match": {
+        "name": [
+         "Contractor Ometeotl"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "BANISH_DESTROYED"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "SOUL_PLACED",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Contractor Ometeotl"
+     ]
+    },
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "family": [
+        "Lava Fish"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true,
+  "residual": []
+ },
+ {
+  "id": "BS75-014",
+  "mechanics": [
+   "Nether Immortality"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{N Im|Cost 8 or more}} (Either Attack Step) (Can't Stack: Nether Immortality) When your Cost 8 or more \"Nether\" is destroyed, you can summon this card from the Trash.",
+   "[LV1][LV2][LV3] (When Summoned) You can reveal four cards from your decktop. Among them, add a \"Dionysus\" to the Hand, and send a \"Zombie\" family card to the Trash. Return any remaining cards to the deckbottom. (Once per Turn: Same Name) If this Spirit is LV3, you can add a card sent to the Trash by this effect to the Hand."
+  ]
+ },
+ {
+  "id": "BS75-015",
+  "mechanics": [
+   "Mirage"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When your LV3 or more \"Nether\" is summoned, you can set this card from the Trash without paying the cost.",
+   "{{Mirage|Cost 2 ()}} During Set When the \"Core Removal Effect\" of your \"Nether\" would activate, by discarding this Mirage, that effect sends +1 core to the Reserve/Trash."
+  ]
+ },
+ {
+  "id": "BS75-016",
+  "mechanics": [
+   "Nether Immortality"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{N Im|Devotee/Concluser}} (Either Attack Step) (Can't Stack: Nether Immortality) When your \"Devotee\"/\"Concluser\" family \"Nether\" is destroyed, you can summon this card from the Trash.",
+   "[LV1][LV2][LV3] (When Summoned) During this turn, a Spirit/Ultimate you control can't be blocked. When this turn ends, destroy that target.",
+   "[LV2][LV3] When your \"Nether\" is destroyed, you can send a core from any opposing Spirit/Ultimate to the Reserve."
+  ]
+ },
+ {
+  "id": "BS75-017",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "(Once per Turn: Same Name) When the Burst condition of this card in Trash is fulfilled, by sending three cores from any of your \"Dionysus\" Grandwalker Nexuses to the Void, immedaitely activate this card's Burst.",
+   "{{Burst|After an opposing Spirit's (When Summoned/Reborn) effect resolves}} Summon this card without paying the cost. Then, during this turn, unless the opponent sends a core from their attacking Spirit/Ultimate to the Trash, it can't attack.",
+   "[LV1][LV2][LV3] (When Summoned) You can send two cores from an opposing Spirit/Ultimate to the Reserve. When this effect depletes, you can draw two cards."
+  ]
+ },
+ {
+  "id": "BS75-020",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 3 ()}} During Set (When Set) Exhaust an opposing Spirit/Ultimate.",
+   "[LV1][LV2] The number of cores on all your \"Contractor Ra-Harakhti\" Grandwalker Nexuses can't be brought to less than four by opposing effects.",
+   "[LV2] While you have two \"Weapon Insect\" family Mirage set, this Spirit can't attack, and is unaffected by opposing effects."
+  ]
+ },
+ {
+  "id": "BS75-021",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "You can put any number of this card in deck.",
+   "(Once per Turn: Same Name) When summoning this card, if you control any \"Contractor Ra-Harakhti\", this card can become Cost 1.",
+   "{{Mirage|Cost 2 ()}} During Set (When Set) +1 core to one of your \"Contractor Ra-Harakhti\" Grandwalker Nexuses. Then, by paying one cost, exhaust an opposing Spirit."
+  ]
+ },
+ {
+  "id": "BS75-022",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Mani|\"Contractor Houryokuin Kanetsugu\"|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand.",
+   "[LV1][LV2] (When Manifests) Heavy exhaust an opposing Spirit/Ultimate. For every four counters you have, this \"exhaustion effect\" exhausts +1 target.",
+   "[LV1][LV2] Flash - By exhausting this Spirit, reveal three cards from your decktop. You can deploy a \"Houryokuin Kanetsugu\" among them, without paying the cost. Return any remaining cards to the deckbottom."
+  ]
+ },
+ {
+  "id": "BS75-023",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "(Once per Turn: Same Name) When your Mirage is set, you can return this card from the Trash to your Hand.",
+   "Flash - (Either Attack Step)",
+   "If you control any \"Contractor Ra-Harakhti\", by paying one cost to discard this card from the Hand, exhaust an opposing Spirit.",
+   "{{Mirage|Cost 3 ()}}",
+   "During Set (When Set)",
+   "Put a core from the Void to any of your \"Weapon Insect\" family Spirit."
+  ]
+ },
+ {
+  "id": "BS75-024",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 5 ()}}",
+   "During Set (Your Attack Step)",
+   "While you control any \"Contractor Ra-Harakhti\", the opponent can't move cores from their exhausted Spirits/Ultimates.",
+   "[LV1][LV2][LV3] (When Attacks)",
+   "Heavy exhaust an opposing Spirit.",
+   "(Once per Turn: Same Name) At the end of battle, you can set this Spirit.",
+   "Summon your originally set Mirage without paying the cost, or discard it."
+  ]
+ },
+ {
+  "id": "BS75-025",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When this card is revealed from the deck by your Green effect, or sent to the Trash via your Core Charge, if you don't have a Mirage set, you can set it without paying the cost.",
+   "{{Mirage|Cost 4 ()}} During Set (Your Attack Step) Give all your Cost 4 or more \"Ninja Gale\" family Spirits: \"{{W Catl|Green}} (When Attacks) By sending your , or a core from any of your Grandwalker Nexus to the Trash, immediately activate one of your Green Soul Bursts.\""
+  ]
+ },
+ {
+  "id": "BS75-026",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Mani|\"Contractor Ra-Harakhti\" & C3 or more|(Either Attack Step)}}",
+   "By sending your  to the Trash, pay one cost from the target to summon this card from the Hand.",
+   "{{Mirage|Cost 3 ()}}",
+   "During Set",
+   "(Once per Turn: Same Name) While you have four counters or more, you can Mani this Mirage, treating your  as being sent to Trash.",
+   "[LV1][LV2] (When Summoned/Attacks)",
+   "You can heavy exhaust an opposing Spirit.",
+   "Then, you can return an opposing exhausted Spirit to the deckbottom."
+  ]
+ },
+ {
+  "id": "BS75-027",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Argent\" & C4 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "{{Burst|After your Life is reduced}} Either summon this card without paying the cost, or Contract Advent it, treating (Soul Core) as being sent to the Trash.",
+   "[LV1][LV2] (When Summoned/Advents) You can heavy exhaust three opposing Spirits/Ultimates.",
+   "[LV2] Flash - (Either Attack Step) Once per turn, by sending a core, besides , from your Field/Trash to the Void, refresh one of your \"Argent\"."
+  ]
+ },
+ {
+  "id": "BS75-028",
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "MAIN"
+    ],
+    "zone": "trash",
+    "sameName": true,
+    "if": {
+     "controlName": "Contractor Mitra"
+    },
+    "actions": [
+     {
+      "do": "SOUL_ENTER",
+      "src": "self"
+     },
+     {
+      "do": "TRASH_SAFE_TURN",
+      "family": "Awakened Dragon",
+      "if": {
+       "prev": true
+      }
+     },
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "name": [
+        "Contractor Mitra"
+       ]
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true,
+  "trashOpp": true
+ },
+ {
+  "id": "BS75-029",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 2 ()}} During Set (Opposing Turn) Once per step, when the opposing Hand increases via an opposing effect, including being in Soul State, if you control any \"Argent\", you can draw a card.",
+   "[LV2][LV3] (Once per Turn: Same Name) When this Spirit is exhausted by your effect, you can put a core from the Void to any of your Spirits. When you've done so, if you have six counters or more, you can refresh one of your \"Argent\"."
+  ]
+ },
+ {
+  "id": "BS75-030",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "CORE_TO_NEXUS",
+       "n": 1,
+       "match": {
+        "name": [
+         "Contractor Mitra"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "SOUL_SUMMON",
+        "pay": true,
+        "match": {
+         "family": [
+          "Awakened Dragon"
+         ]
+        },
+        "orReturn": true
+       }
+      ]
+     }
+    ],
+    "alsoAdvent": true,
+    "sameName": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SOUL_ENTER",
+      "src": "trashOrUnder",
+      "match": {
+       "family": [
+        "Awakened Dragon"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": "Awakened Dragon",
+   "counterGe": 0,
+   "turn": "YOURS"
+  }
+ },
+ {
+  "id": "BS75-032",
+  "mechanics": [
+   "Ultra Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "green"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "(Once per Turn: Same Name) When your Spirits are exhausted via an effect, you can return this card from your Trash to the Hand.",
+   "[LV2][LV3] (Once per Turn: Same Name) When this Spirit is exhausted by your effect, you can put one core from the Void each to this Spirit and a \"Knight Contract\" family Spirit you control."
+  ]
+ },
+ {
+  "id": "BS75-033",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "types": [
+      "Spirit",
+      "Nexus"
+     ]
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] When this Spirit is exhausted by your effect, you can return an opposing Spirit/Ultimate to the Hand.",
+   "[LV2] Flash - (Your Attack Step) By exhausting one of your \"Argent\", during this turn, one of your \"Knight Contract\" family Spirits can't be blocked."
+  ]
+ },
+ {
+  "id": "BS75-035",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "any",
+      "to": "hand"
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "oppHandGe": 6,
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "any",
+      "to": "hand"
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "oppHandGe": 6,
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "lv": [
+     2
+    ],
+    "to": "own",
+    "match": {
+     "family": [
+      "Awakened Dragon"
+     ]
+    },
+    "from": {
+     "types": [
+      "Spirit",
+      "Ultimate"
+     ],
+     "costLe": "counters"
+    }
+   }
+  ],
+  "fxComplete": true,
+  "residual": []
+ },
+ {
+  "id": "BS75-037",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom"
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 2,
+      "to": "anySpirit",
+      "if": {
+       "prev": false
+      }
+     }
+    ],
+    "alsoAdvent": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": "Awakened Dragon",
+   "counterGe": 4,
+   "turn": "EITHER",
+   "freeGe": 7
+  }
+ },
+ {
+  "id": "BS75-038",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Knight Contract & C2 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks) You can return an opposing Spirit/Ultimate to the deckbottom. If you have six counters or more, this effect can't be prevented by opposing effects.",
+   "[LV1][LV2] {{uha|∞}} This Spirit is unaffected by opposing effects with the same color as the symbols on their Field.",
+   "[LV2] (When Attacks/Blocks) During this battle, this Spirit can gain the BP and all symbols of another exhausted Spirit you control."
+  ]
+ },
+ {
+  "id": "BS75-039",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Argent\" & C3 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (Start of Opposing Attack Step) You can target an opposing Spirit/Ultimate. That target must attack at the start of this step if possible.",
+   "During OC [LV2] (When Attacks/Blocks) You can return an opposing Spirit/Ultimate to the Hand. After this effect resolves, if the number of cards in your Hand is equal or inferior to the opponent's, you can draw a card."
+  ]
+ },
+ {
+  "id": "BS75-040",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Argent\" & C2 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Blocks) You can discard your entire Hand. When any \"Argent\" is discarded via this effect, banish all cards in the opposing Trash, and you draw three cards.",
+   "During OC [LV2] You can pay one cost to summon a Cost 7 or less \"Argent\" discarded from the Hand via this Spirit's effect."
+  ]
+ },
+ {
+  "id": "BS75-041",
+  "fxComplete": true,
+  "manifest": {
+   "name": "Contractor Mitra",
+   "counterGe": 6
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Awakened Dragon"
+     ]
+    },
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "lv": [
+     2,
+     3
+    ],
+    "to": "self",
+    "from": {
+     "costLe": "self"
+    }
+   }
+  ],
+  "residual": []
+ },
+ {
+  "id": "BS75-042",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "match": {
+     "family": [
+      "Thunderive"
+     ]
+    },
+    "actions": [
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "name": [
+        "Contractor Indra"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "mirageNexus": {
+   "name": "Contractor Indra"
+  }
+ },
+ {
+  "id": "BS75-043",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "optional": true,
+    "other": true,
+    "match": {
+     "family": [
+      "Thunderive"
+     ]
+    },
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Thunderive"
+     ]
+    },
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "OWN_NEXUS_CORE_TO_VOID",
+       "n": 1,
+       "name": "Indra"
+      },
+      "then": [
+       {
+        "do": "NEXUS_LOCK",
+        "costLe": 4
+       }
+      ],
+      "ask": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS75-044",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "rev",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_ADD",
+      "n": 3,
+      "add": 1,
+      "match": {
+       "name": [
+        "Contractor Indra"
+       ],
+       "family": [
+        "Thunderive"
+       ]
+      },
+      "moreIf": {
+       "counterGe": 8
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "rev",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_ADD",
+      "n": 3,
+      "add": 1,
+      "match": {
+       "name": [
+        "Contractor Indra"
+       ],
+       "family": [
+        "Thunderive"
+       ]
+      },
+      "moreIf": {
+       "counterGe": 8
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_LIFE",
+    "to": "own",
+    "match": {
+     "family": [
+      "Thunderive"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS75-045",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": true,
+  "manifest": {
+   "name": "Contractor Indra",
+   "counterGe": 0
+  },
+  "effects": [
+   {
+    "trigger": "MANIFEST",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "match": {
+     "family": [
+      "Thunderive"
+     ]
+    },
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 3,
+      "spread": true
+     }
+    ]
+   }
+  ],
+  "residual": []
+ },
+ {
+  "id": "BS75-046",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_REDUCTION",
+    "lv": [
+     2,
+     3
+    ],
+    "to": "own",
+    "match": {
+     "family": [
+      "Thunderive"
+     ],
+     "costGe": 5
+    },
+    "color": "yellow",
+    "n": 1
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "SYM_FIXED_ON_SUMMON",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Thunderive"
+     ],
+     "costGe": 5
+    },
+    "color": "yellow",
+    "n": 2
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "OPP_TRASH_SUMMON_LOCK",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "controlName": "Contractor Indra"
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS75-047",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": true,
+  "burst": {
+   "when": "OPP_SUMMON_FX",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "kind": "spirit",
+     "to": "deckBottom",
+     "lv": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "anyType": true,
+      "match": {
+       "name": [
+        "Contractor Indra"
+       ],
+       "family": [
+        "Thunderive"
+       ]
+      }
+     },
+     {
+      "do": "RETURN_TRASH",
+      "anyType": true,
+      "match": {
+       "name": [
+        "Contractor Indra"
+       ],
+       "family": [
+        "Thunderive"
+       ]
+      },
+      "if": {
+       "oppNoAB": true
+      }
+     }
+    ]
+   }
+  ],
+  "residual": []
+ },
+ {
+  "id": "BS75-048",
+  "fxComplete": true,
+  "costAlt": {
+   "cost": 3,
+   "if": {
+    "controlName": "Contractor Indra",
+    "oppNexusGe": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "noStack": true,
+    "match": {
+     "family": [
+      "Thunderive"
+     ]
+    },
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "LIFE_TO_SELF",
+       "n": 1
+      },
+      "then": [
+       {
+        "do": "BOUNCE_OPP",
+        "kind": "nexus",
+        "to": "deckBottom",
+        "lv": [
+         1
+        ]
+       },
+       {
+        "do": "BOUNCE_OPP",
+        "kind": "nexus",
+        "to": "deckBottom",
+        "lv": [
+         2
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "residual": []
+ },
+ {
+  "id": "BS75-049",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "lv": [
+       1,
+       2
+      ],
+      "if": {
+       "controlName": "Contractor Indra"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "DISCARD_ALL_HAND"
+      },
+      "then": [
+       {
+        "do": "DRAW_BOTTOM",
+        "n": 4
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "leaveSummon": {
+   "family": "Thunderive"
+  },
+  "trashSymbols": true
+ },
+ {
+  "id": "BS75-050",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": true,
+  "manifest": {
+   "name": "Contractor Indra",
+   "counterGe": 4,
+   "turn": "EITHER_ATTACK"
+  },
+  "effects": [
+   {
+    "trigger": "MANIFEST",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "lv": [
+       2,
+       3
+      ]
+     },
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1,
+      "lifeLe": 3
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "lv": [
+       2,
+       3
+      ]
+     },
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1,
+      "lifeLe": 3
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "color": "yellow",
+    "to": "own",
+    "lv": [
+     3
+    ],
+    "match": {
+     "family": [
+      "Thunderive"
+     ],
+     "costGe": 6
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS75-051",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": true,
+  "burst": {
+   "when": "OPP_ATTACK",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "SYMBOLS_ZERO_OPP",
+     "force": true
+    }
+   ],
+   "also": {
+    "when": "ALLY_ATTACK",
+    "match": {
+     "family": [
+      "Thunderive"
+     ]
+    },
+    "if": {
+     "counterGe": 6
+    }
+   }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_END_ATTACK",
+    "lv": [
+     2,
+     3
+    ],
+    "to": "own",
+    "match": {
+     "family": [
+      "Thunderive"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS75-052",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 4 ()}} During Set (When Set) During this turn, while your \"Soldier\" family Spirit is attacking, the opponent can't use cards from Hand during Flash Timing.",
+   "[LV1][LV2] Cards can't be discarded from either player's deck, and neither player's Life can be reduced by effects."
+  ]
+ },
+ {
+  "id": "BS75-053",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 3 ()}}",
+   "During Set (When Set)",
+   "During this turn, unless the opponent sends a core from their Reserve to the Trash, they can't attack/block.",
+   "[LV1][LV2] (When Summoned)",
+   "(Once per Turn: Same name) You can reveal three cards from your decktop.",
+   "Among them, add a \"Khaos\", and a Blue \"Primordial\" family card, besides any \"Michelangelo\", to your Hand.",
+   "Discard any remaining cards."
+  ]
+ },
+ {
+  "id": "BS75-054",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Mani|\"Contractor Khaos\"|(Your Turn)}}",
+   "By sending your  to the Trash, pay one cost from the target to summon this card from the Hand.",
+   "[LV1][LV2] (When Manifests/Attacks)",
+   "You can draw two cards.",
+   "When you've done so, either discard two cards from your Hand, or one Mirage card from your Hand.",
+   "Once per turn, when you discarded a Mirage card via this effect, you can put a core from the Void to this Spirit.",
+   "[LV2] (When Attacks)",
+   "You can activate one of the (When Set) effects of your Blue Mirage.",
+   "After that effect resolves, your counter +1."
+  ]
+ },
+ {
+  "id": "BS75-055",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 2,
+      "match": {
+       "name": [
+        "Contractor Khaos"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 2
+     }
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS75-056",
+  "mechanics": [
+   "Mirage"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costRank": "lowest"
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 3 ()}} During Set (When Set) During this turn, unless the opponent sends a core from their Reserve to the Trash, they can't attack/block.",
+   "[LV1][LV2][LV3] When the opponent would increase cores from the Void via their effects, instead of increasing, send a core from the opposing Field to the Void."
+  ]
+ },
+ {
+  "id": "BS75-057",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 4 ()}}",
+   "During Set (When Set)",
+   "You can destroy opposing Red/Purple/White/Yellow Spirits or Ultimates, one of each.",
+   "This effect can't be prevented by opposing originally Cost 3 or less effects.",
+   "[LV2][LV3] (When Attacks/Blocks)",
+   "Once per turn, by exhausting one of your Nexuses/Grandwalker Nexuses, refresh this Spirit."
+  ]
+ },
+ {
+  "id": "BS75-058",
+  "mechanics": [
+   "Mirage"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 2,
+      "to": "anyNexus",
+      "match": {
+       "color": "blue"
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 3 ()}} During Set (When Set) You can summon/deploy/set a Blue \"Soldier\" family Mirage card from your Trash.",
+   "[LV2][LV3] (When Attacks) Your counter +1, and you can activate the (When Set) effect written on this Spirit."
+  ]
+ },
+ {
+  "id": "BS75-059",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 3 ()}}",
+   "During Set (When Set)",
+   "You can send three cores from any opposing Grandwalker Nexuses to the Void.",
+   "[LV1][LV2] (When Attacks)",
+   "During this turn, the opponent can't end the Attack Step via effects.",
+   "Also, once per turn, you can refresh a Spirit you control.",
+   "[LV2] (When Attacks)",
+   "For each Nexus with Mirage effects you control, you can send three cores from one opposing Spirit to the Reserve."
+  ]
+ },
+ {
+  "id": "BS75-060",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Mani|\"Contractor Khaos\" & C5 or more|(Either Attack Step)}}",
+   "By sending your  to the Trash, pay one cost from the target to summon this card from the Hand.",
+   "(Once per Turn: Same Name) At the start of your Attack Step, if you control three or more Nexuses/Mirage, you can Mani this card from the Hand, treating  as being sent to the Trash.",
+   "[LV1][LV2][LV3] (When Manifests/Attacks)",
+   "Draw three cards, then discard two cards from your Hand.",
+   "[LV2][LV3] (Either Attack Step)",
+   "When your Mirage is set, during this battle, the (When Summoned/Advents/Reborn) effects of opposing Spirits/Ultimates can't activate."
+  ]
+ },
+ {
+  "id": "BS75-061",
+  "mechanics": [
+   "Nexus",
+   "Reveal trigger",
+   "Counter",
+   "Soul State"
+  ],
+  "effects": [
+   {
+    "trigger": "REVEALED",
+    "optional": true,
+    "actions": [
+     {
+      "do": "DEPLOY_SELF"
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "name": [
+      "Crimson",
+      "Wurm"
+     ]
+    },
+    "optional": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "name": [
+      "Crimson",
+      "Wurm"
+     ]
+    },
+    "optional": true,
+    "once": true,
+    "if": {
+     "anyLifeLe": 3
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2](Your Main Step) Once per turn, you can pay one cost to summon one of your \"Siegwurm\" Contract cards in the Hand/Soul State/pre-advent condition."
+  ]
+ },
+ {
+  "id": "BS75-062",
+  "mechanics": [
+   "MIRAGE(2)",
+   "Nexus",
+   "Flash",
+   "Grandwalker Nexus"
+  ],
+  "mirage": {
+   "cost": 2
+  },
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "mirage",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "NEXUS_SOUL_TO_TRASH"
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 10000,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "SOUL_TO_NEXUS",
+      "match": {
+       "name": [
+        "Contractor Ometeotl"
+       ]
+      }
+     },
+     {
+      "do": "DECK_LOCK_TURN",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS75-063",
+  "mechanics": [
+   "Nexus",
+   "Contract/Crimson"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_END_ATTACK",
+    "lv": [
+     2
+    ],
+    "to": "own",
+    "match": {
+     "name": [
+      "Wurm"
+     ]
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When your \"Crimson Contract\" family Spirit enters, you can pay one cost to deploy this card from the Hand.",
+   "[LV1][LV2] Effects of opposing Spirits/Ultimates destroyed by your \"Crimson\"/\"Wurm\" effects can't activate."
+  ]
+ },
+ {
+  "id": "BS75-064",
+  "mechanics": [
+   "Nether Immortality"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{N Im|Devotee/Concluser}} (Either Attack Step) (Can't Stack: Nether Immortality) When your \"Devotee\"/\"Concluser\" family \"Nether\" is destroyed, you can deploy this card from the Trash.",
+   "[LV1] Flash - (Either Attack Step) By destroying this Nexus, send cores from an opposing Spirit/Ultimate to the Reserve until one core remains."
+  ]
+ },
+ {
+  "id": "BS75-065",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|S|After your Life is reduced}} Put a core from the Void to your Reserve. After this effect resolves, deploy this card without paying the cost.",
+   "[LV1][LV2] (Either Attack Step) Once per turn, when your \"Ninja Gale\" family Spirit is summoned, you can refresh this Nexus, or a Spirit you control.",
+   "[LV2] Flash - (Either Attack Step) By exhausting this Nexus, exhaust an opposing Spirit/Ultimate."
+  ]
+ },
+ {
+  "id": "BS75-067",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SOUL_ENTER",
+      "src": "reveal",
+      "n": 5,
+      "rest": "bottom",
+      "upTo": 3,
+      "match": {
+       "anyOf": [
+        {
+         "name": [
+          "Contractor Mitra"
+         ]
+        },
+        {
+         "family": [
+          "Awakened Dragon"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "cost": {
+     "exhaustSelf": true
+    },
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "SOUL_TO_DECKBOTTOM",
+      "n": 5,
+      "match": {
+       "family": [
+        "Awakened Dragon"
+       ]
+      }
+     },
+     {
+      "do": "REVEAL_SUMMON_PAY",
+      "n": 5,
+      "match": {
+       "family": [
+        "Awakened Dragon"
+       ]
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS75-068",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "optional": true,
+    "match": {
+     "family": [
+      "Thunderive"
+     ]
+    },
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "LEAVE_VOID_LIFE",
+    "lv": [
+     2
+    ],
+    "to": "own",
+    "match": {
+     "family": [
+      "Thunderive"
+     ]
+    }
+   }
+  ],
+  "trashHand": "Indra"
+ },
+ {
+  "id": "BS75-069",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "cost": {
+     "exhaustSelf": true
+    },
+    "actions": [
+     {
+      "do": "LIFE_SYMBOL_SHIELD",
+      "symbolsGe": 2,
+      "battle": true
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "TRASH_SYMBOLS",
+    "match": {
+     "family": [
+      "Thunderive"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS75-070",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When this card is sent to the Trash from deck by the effect of your \"Contractor Khaos\", you can add it to the Hand.",
+   "{{Mirage|Cost 3 ()}} During Set (When Set) You can destroy an opposing Spirit/Ultimate with a cost equal or inferior to your number of counters.",
+   "[LV1] Once per turn, when your Mirage is set, either put a core from the Void to this Nexus, or +2 cores to one of your \"Contractor Khaos\" Grandwalker Nexuses."
+  ]
+ },
+ {
+  "id": "BS75-071",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 3 ()}}",
+   "During Set (When Set)",
+   "Put a core from the Void to your Nexus, or +1 core to one of your \"Contractor Khaos\" Grandwalker Nexuses.",
+   "[LV1] Flash - (Either Attack Step)",
+   "Once per turn, by sending a core from any of your \"Contractor Khaos\" Grandwalker Nexus to the Void, draw two cards.",
+   "Then, discard two cards from your Hand."
+  ]
+ },
+ {
+  "id": "BS75-072",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 3 ()}} During Set (When Set) Target a card type. During this turn, the opponent can't activate Burst effects of the targeted card type.",
+   "[LV1][LV2] While you control any \"Contractor Khaos\", all the cards in the opposing Trash are unaffected by opposing effects, and their effects can't be used.",
+   "[LV2] All your \"Contractor Khaos\" Grandwalker Nexuses can't be destroyed, nor have their cores moved by opposing effects."
+  ]
+ },
+ {
+  "id": "BS75-073",
+  "mechanics": [
+   "Magic",
+   "Burst",
+   "Flash"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DISCARD_HAND",
+     "n": 1,
+     "match": {
+      "name": [
+       "Crimson",
+       "Wurm",
+       "Kushina"
+      ]
+     },
+     "cost": true
+    },
+    {
+     "do": "END_ATTACK_AFTER_BATTLE"
+    }
+   ]
+  },
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "RETURN_TRASH",
+     "anyType": true,
+     "match": {
+      "name": [
+       "Crimson",
+       "Wurm",
+       "Kushina"
+      ]
+     }
+    },
+    {
+     "do": "DESTROY",
+     "bpLeReturned": true
+    }
+   ],
+   "thenFlash": true
+  }
+ },
+ {
+  "id": "BS75-074",
+  "mechanics": [
+   "Magic",
+   "Soul State",
+   "Flash"
+  ],
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "REVEAL_ADD",
+     "value": 3,
+     "match": {
+      "name": [
+       "Crimson",
+       "Wurm",
+       "Kushina"
+      ]
+     },
+     "if": {
+      "hasName": "Siegwurm"
+     }
+    },
+    "FLASH": {
+     "effect": "BP_PLUS_MATCH",
+     "value": 5000,
+     "match": {
+      "name": [
+       "Wurm"
+      ]
+     }
+    }
+   }
+  },
+  "costAlt": {
+   "cost": 3,
+   "once": true,
+   "if": {
+    "hasName": "Wurm"
+   }
+  }
+ },
+ {
+  "id": "BS75-075",
+  "mechanics": [
+   "Magic",
+   "Flash",
+   "Reveal trigger"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0
+  }
+ },
+ {
+  "id": "BS75-076",
+  "mechanics": [
+   "Magic",
+   "Burst",
+   "Flash",
+   "Grandwalker Nexus"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "noMain": true,
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "SYMBOL_PLUS_TURN",
+     "color": "red",
+     "match": {
+      "family": [
+       "Lava Fish"
+      ]
+     }
+    },
+    {
+     "do": "SOUL_TO_NEXUS_THEN",
+     "match": {
+      "name": [
+       "Contractor Ometeotl"
+      ]
+     },
+     "then": [
+      {
+       "do": "SYMBOL_PLUS_TURN",
+       "color": "red",
+       "match": {
+        "family": [
+         "Lava Fish"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "burst": {
+   "when": "ALLY_DESTROYED",
+   "actions": [
+    {
+     "do": "SUMMON_HAND",
+     "match": {
+      "family": [
+       "Lava Fish"
+      ]
+     },
+     "costLe": 8
+    }
+   ],
+   "thenFlash": true
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS75-079",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Spirit is depleted/destroyed by the opponent}}",
+   "You can return a Spirit card in your Trash that was depleted/destroyed when this Burst activates to the Hand.",
+   "When you've done so, you can summon an \"Argent\" Spirit card from your Hand, without paying the cost.",
+   "Then by paying the cost, activate this card's Flash effect.",
+   "Flash",
+   "Refresh all your Spirits.",
+   "During this turn, the Spirits without \"Mounted Warrior\" family refreshed via this effect can't attack."
+  ]
+ },
+ {
+  "id": "BS75-080",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When this card is revealed from the deck by your \"Argent\" effect, you can set it without paying the cost.",
+   "Return your originally set Mirage to the Hand.",
+   "{{Mirage|Cost 3 ()}}",
+   "During Set (Either Attack Step)",
+   "(Once per Turn: Same Name) When your \"Argent\" is exhausted by your effects, if you have five counters or more, you can send the  from your Trash to any \"Knight Contract\" family Spirit.",
+   "Flash",
+   "Return an opposing Spirit/Ultimate/Nexus to the Hand."
+  ]
+ },
+ {
+  "id": "BS75-081",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "soulUse": true,
+   "actions": [
+    {
+     "do": "OPP_FX_LOCK_TURN"
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "to": "deckBottom",
+     "kind": "any"
+    },
+    {
+     "do": "BY",
+     "cost": {
+      "do": "OWN_NEXUS_CORE_TO_VOID",
+      "n": 2,
+      "name": "Contractor Mitra"
+     },
+     "then": [
+      {
+       "do": "BOUNCE_OPP",
+       "to": "deckBottom",
+       "kind": "nexus"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS75-082",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "CANT_ATTACK_BLOCK",
+     "n": 1,
+     "if": {
+      "hasName": "Contractor Indra"
+     }
+    }
+   ],
+   "oppAttackHand": {
+    "gwToVoid": 2,
+    "match": {
+     "name": [
+      "Contractor Indra"
+     ]
+    }
+   }
+  },
+  "fxComplete": true,
+  "trashTrigger": {
+   "from": [
+    "deck"
+   ],
+   "by": {
+    "name": [
+     "Contractor Indra"
+    ]
+   },
+   "add": true,
+   "gwCore": 1
+  }
+ },
+ {
+  "id": "BS75-083",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "SYMBOLS_ZERO_OPP",
+     "if": {
+      "hasName": "Contractor Indra"
+     }
+    }
+   ]
+  },
+  "fxComplete": true,
+  "trashSymbols": true,
+  "handUnaffected": true
+ },
+ {
+  "id": "BS75-084",
+  "magic": {
+   "timing": [
+    "MAIN"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "LOOT",
+     "draw": 2,
+     "discard": 1
+    }
+   ]
+  },
+  "fxComplete": false,
+  "residual": [
+   "(Once per Turn: Same Name) During your Attack Step, when your Mirage is set, and you control any \"Contractor Khaos\", by paying one cost, activate one of this card's Main/Flash effects from the Trash. After that effect resolves, banish this card.",
+   "Flash During this turn, give a \"Soldier\" family Spirit you control +5000 BP, and when opposing Spirits/Ultimates would leave the Field due to that target's effect, refresh that target."
+  ]
+ },
+ {
+  "id": "BS75-085",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 2 ()}}",
+   "During Set (When Set)",
+   "(Once per Turn: Same Name) If you control any \"Contractor Khaos\", your counter +1.",
+   "When you've done so, you can discard a card from your Hand, and when discarded, you can destroy an opposing Cost 4 or less Spirit/Ultimate.",
+   "Flash",
+   "Ignoring the cost of Braves, destroy opposing Cost 3 and 5 and 7 Spirits/Ultimates, one of each cost.",
+   "After this effect resolves, you can set this card.",
+   "Return your originally set Mirage to the Hand."
+  ]
+ },
+ {
+  "id": "BS75-AX01",
+  "mechanics": [
+   "Silver Awaken"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "from": {
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus"
+     ]
+    },
+    "if": {
+     "step": "ATTACK"
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When this card is revealed from the deck, you can add it to the Hand.",
+   "(Once per Turn: Same Name) When your Life or the opposing Life is reduced to three or less, if you control any originally Cost 6 Contract Spirit, including those in Soul State/pre-advent condition, you can summon this card from the Hand by paying one cost.",
+   "[LV1][LV2][LV3][LV4] Flash Silver Awaken (Either Attack Step) (Once per Turn: Same Name) Put a core from the Void and any number of cores from your Spirits to this Spirit, and when cores are put, you can return an opposing Spirit/Ultimate to the deckbottom."
+  ]
+ },
+ {
+  "id": "BS75-AX02",
+  "mechanics": [
+   "Ultra Thunder Advent"
+  ],
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": "Thunderive",
+   "counterGe": 8,
+   "soulTo": true,
+   "turn": "EITHER"
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     },
+     {
+      "do": "LIFE_TO_RESERVE_PER_CAB",
+      "if": {
+       "underCostGe": 6,
+       "attackStep": true,
+       "oppTurn": false
+      }
+     }
+    ],
+    "onceKey": "ref"
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     },
+     {
+      "do": "LIFE_TO_RESERVE_PER_CAB",
+      "if": {
+       "underCostGe": 6,
+       "attackStep": true,
+       "oppTurn": false
+      }
+     }
+    ],
+    "onceKey": "ref"
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "CANT_ATTACK_BLOCK",
+      "n": 5
+     }
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "CANT_ATTACK_BLOCK",
+      "n": 5
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS75-AX03",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "If you have six counters or more, instead of returning this card from the Field/Mirage to the Deck, you can summon it, without paying the cost.",
+   "{{Mirage|Cost 5 ()}}",
+   "During Set (When Set)",
+   "If you control any \"Contractor Khaos\", target a Cost.",
+   "During this turn, the opponent can't activate Hand/Field effects of the targeted cost.",
+   "[LV2][LV3] (When Attacks)",
+   "Destroy any number of opposing Spirits up to a total of Cost 8, and once per turn, this Spirit can refresh.",
+   "Then, once per game, you can send any number of cores from your \"Contractor Khaos\" Grandwalker Nexuses to your Life until it is five."
+  ]
+ },
+ {
+  "id": "BS75-CP01",
+  "mechanics": [
+   "ULTRA MANIFEST",
+   "Flash on Spirit",
+   "Brave",
+   "Reveal"
+  ]
+ },
+ {
+  "id": "BS75-CP03",
+  "fxComplete": true,
+  "manifest": {
+   "name": "Contractor Yum-Kaax",
+   "counterGe": 7,
+   "turn": "YOURS",
+   "ultra": true
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXHAUST_UNPREVENTABLE",
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "FLASH"
+    ],
+    "when": "eitherAttack",
+    "lv": [
+     2,
+     3
+    ],
+    "cost": {
+     "exhaustOwn": {
+      "kind": "nexus",
+      "n": 2,
+      "match": {
+       "name": [
+        "Fungal Bed"
+       ]
+      }
+     }
+    },
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "HEAVY_EXHAUST_OPP",
+         "n": 1
+        }
+       ],
+       [
+        {
+         "do": "REFRESH_SPIRIT"
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS75-CP05",
+  "fxComplete": true,
+  "manifest": {
+   "name": "Contractor Morrigan",
+   "counterGe": 8,
+   "turn": "YOURS",
+   "ultra": true
+  },
+  "effects": [
+   {
+    "trigger": "MANIFEST",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CARD_LOCK_TURN",
+      "notColor": "yellow"
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "FLASH"
+    ],
+    "when": "eitherAttack",
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "BP_SET",
+      "n": 1000
+     },
+     {
+      "do": "USE_TRASH_FLASH",
+      "match": {
+       "family": [
+        "Prismwing"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS75-CX01",
+  "mechanics": [
+   "CONTRACT SPIRIT",
+   "Pre-Advent",
+   "Soul State",
+   "Over Count",
+   "Counter",
+   "Life manipulation"
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  },
+  "residual": [
+   "Other effects: only the Over Count BP is implemented."
+  ]
+ },
+ {
+  "id": "BS75-CX02",
+  "mechanics": [
+   "Knight Armor"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "CArule",
+   "While you control no Spirits, this card becomes Cost 3.",
+   "Soul State Contract Pre-Advent/Spirit [LV1][LV2] Flash - You can exhaust one of your \"Argent\". When you've done so, return an opposing Spirit/Ultimate with a cost equal or inferior to the target exhausted by this effect to the deckbottom, and once per turn, your counters +2.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] {{Armor|Red/White/Yellow|Knight}} All your \"Argent\" Spirits are unaffected by opposing Red/White/Yellow effects, and can block while exhausted."
+  ]
+ },
+ {
+  "id": "BS75-CX03",
+  "mechanics": [
+   "Contract Nexus",
+   "Neo-Core Charge",
+   "Revive",
+   "Contract Skill",
+   "Contract Field"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "match": {
+     "family": [
+      "Thunderive",
+      "Devotee",
+      "Concluser"
+     ],
+     "costGe": 3,
+     "type": "Spirit"
+    },
+    "actions": [
+     {
+      "do": "CORE_TO_SELF",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "DECK_TO_TRASH_CORES",
+      "n": 3,
+      "match": {
+       "family": [
+        "Thunderive",
+        "Devotee",
+        "Concluser"
+       ],
+       "costGe": 3
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "noStack": true,
+    "match": {
+     "family": [
+      "Thunderive"
+     ],
+     "type": "Spirit"
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 2,
+      "max": 10
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_REDUCTION",
+    "lv": [
+     1,
+     2
+    ],
+    "to": "own",
+    "match": {
+     "family": [
+      "Thunderive"
+     ]
+    },
+    "color": "yellow",
+    "n": 1
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "cost": {
+     "nexusToVoid": 3
+    },
+    "actions": [
+     {
+      "do": "CANT_ATTACK_BLOCK",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "contract": true,
+  "revive": true
+ },
+ {
+  "id": "BS75-CX04",
+  "mechanics": [
+   "Neo-Core Charge"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Neo-Core Charge:",
+   "◆When your target Spirit/Nexus is summoned/deployed, you can +1 core to this Nexus.",
+   "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash.",
+   "For each target card among them, +1 core to this Nexus.",
+   "Revive Main - (Once per Turn: Same Name) You can deploy this card from Soul State.",
+   "Contract Field [LV1][LV2]",
+   "(Can't Stack) When any \"Primordial\" family Mirage card is discarded from your Hand via your \"Primordial\" family effect, by sending one core from this Nexus to the Void, set one of those cards without paying the cost.",
+   "Return your originally set Mirage to the decktop or deckbottom.",
+   "Then, (Once per Turn: Same Name) your counter +2.",
+   "{{cs|2}} [LV2] Flash- (Either Attack Step)",
+   "(Once per turn, send two cores from this Nexus to the Void) Draw a card, then discard a card from your Hand."
+  ]
+ },
+ {
+  "id": "BS75-RV001",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After an opposing Spirit/Ultimate's (When Summoned/Advents) effect resolves}} Summon this card without paying the cost. Then, return a \"Rekka\"/\"Ninja Gale\" family card from your Trash to the Hand.",
+   "[LV1][LV2][LV3] True Infinite Flame (Your Attack Step) When your Red/Green Spirit attacks, you can target and attack an opposing Spirit/Ultimate, and during this battle, the opponent can't activate Burst effects. When the specified target is depleted/destroyed, either refresh the attacking Spirit, or, for each symbol the attacking Spirit has, send an opposing Life to the Reserve."
+  ]
+ },
+ {
+  "id": "BS75-RV002",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|S|After the opposing Hand increases via an opposing effect}} Summon this card without paying the cost. Then, put a core from the Void to any of your Spirits for each exhausted opposing Spirit/Ultimate.",
+   "[LV1][LV2][LV3] (When Summoned) You can heavy exhaust three opposing Spirits/Ultimates."
+  ]
+ },
+ {
+  "id": "BS75-X01",
+  "mechanics": [
+   "CONTRACT ADVENT",
+   "Flash on Spirit",
+   "Over Count",
+   "Counter"
+  ],
+  "overCount": {
+   "count": 4,
+   "bp": 5000
+  },
+  "residual": [
+   "Other effects: only the Over Count BP is implemented."
+  ]
+ },
+ {
+  "id": "BS75-X02",
+  "mechanics": [
+   "Flash on Spirit",
+   "Soul Unleash",
+   "Grandwalker Nexus",
+   "Counter condition"
+  ],
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 0,
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "sameName": true,
+    "discard": true,
+    "cpuSkip": true,
+    "actions": [
+     {
+      "do": "SOUL_TO_NEXUS",
+      "match": {
+       "name": [
+        "Contractor Ometeotl"
+       ]
+      }
+     },
+     {
+      "do": "SUMMON_ACCEL_SELF",
+      "if": {
+       "prev": true,
+       "counterGe": 8
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 90000
+     },
+     {
+      "do": "SOUL_UNLEASH_SELF",
+      "match": {
+       "name": [
+        "Contractor Ometeotl"
+       ]
+      }
+     },
+     {
+      "do": "NEGATE_OPP_MAGIC",
+      "color": "white",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 90000
+     },
+     {
+      "do": "SOUL_UNLEASH_SELF",
+      "match": {
+       "name": [
+        "Contractor Ometeotl"
+       ]
+      }
+     },
+     {
+      "do": "NEGATE_OPP_MAGIC",
+      "color": "white",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS75-X03",
+  "mechanics": [
+   "CONTRACT ADVENT",
+   "Flash on Spirit",
+   "Over Count",
+   "Life increase",
+   "Void"
+  ],
+  "overCount": {
+   "count": 9,
+   "bp": 10000
+  },
+  "residual": [
+   "Other effects: only the Over Count BP is implemented."
+  ]
+ },
+ {
+  "id": "BS75-X06",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Life is reduced}}",
+   "Reveal three cards from your decktop.",
+   "Among them, you can summon a \"Catalyst\"/\"Ninja Gale\"/\"Shellman\" family card without paying the cost.",
+   "Return any remaining cards to the deckbottom.",
+   "When summoned via this effect, you can put three cores from the Void to any of your Spirits.",
+   "After this effect resolves, summon this card without paying the cost.",
+   "[LV1][LV2][LV3] (When Summoned/Attacks)",
+   "You can heavy exhaust an opposing Spirit/Ultimate.",
+   "[LV2][LV3] (When Attacks)",
+   "At the end of battle, by paying three costs, refresh this Spirit."
+  ]
+ },
+ {
+  "id": "BS75-X07",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Knight Contract & C6 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks) Either heavy exhaust up to three opposing Spirits/Ultimates, or once per turn, you can refresh up to three of your Spirits. Then, once per game, if there is any \"Yggdrasil\" among this Spirit's pre-advent cards, you can put six cores from the Void to this Spirit.",
+   "During Advent [LV2] (Your Turn) The opponent can't activate Burst effects. Also, when your Spirits are refreshed via an effect, during this turn, all those targets gain an extra Green symbol."
+  ]
+ },
+ {
+  "id": "BS75-X08",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "perDistinctSoul": true
+     },
+     {
+      "do": "SOUL_CORE_TO_TRASH",
+      "if": {
+       "putGe": 3,
+       "viaEffect": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "name": [
+        "Contractor Mitra"
+       ]
+      }
+     },
+     {
+      "do": "BY",
+      "cost": {
+       "do": "SOUL_RETURN",
+       "match": {
+        "family": [
+         "Awakened Dragon"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "REFRESH"
+       }
+      ]
+     }
+    ],
+    "alsoBlocks": true
+   }
+  ],
+  "fxComplete": true,
+  "manifest": {
+   "name": "Contractor Mitra",
+   "counterGe": 6
+  }
+ },
+ {
+  "id": "BS75-X09",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|\"Argent\" & C5 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "(Once per Turn: Same Name) When the opponent uses any Magic card during Flash Timing, before its effect resolves, you can Contract Advent this card from the Hand, treating (Soul Core) as being sent to the Trash. When you've done so, immediately negate that effect.",
+   "During Advent [LV2] When your other \"Argent\" Spirits are exhausted, you can refresh this Spirit. When you've done so, during this turn, the opponent can't end the Attack Step via effects."
+  ]
+ },
+ {
+  "id": "BS75-X10",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": true,
+  "manifest": {
+   "name": "Contractor Indra",
+   "counterGe": 3,
+   "turn": "EITHER_ATTACK"
+  },
+  "effects": [
+   {
+    "trigger": "MANIFEST",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "NEXUS_CORES_TO_SELF",
+       "n": 2,
+       "name": "Contractor Indra"
+      },
+      "then": [
+       {
+        "do": "CANT_AB_UNPREVENTABLE"
+       },
+       {
+        "do": "CANT_ATTACK_BLOCK",
+        "n": 2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "NEXUS_CORES_TO_SELF",
+       "n": 2,
+       "name": "Contractor Indra"
+      },
+      "then": [
+       {
+        "do": "CANT_AB_UNPREVENTABLE"
+       },
+       {
+        "do": "CANT_ATTACK_BLOCK",
+        "n": 2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_BATTLE_END",
+    "lv": [
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "pay": true,
+      "match": {
+       "family": [
+        "Thunderive",
+        "Hindida"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS75-X11",
+  "mechanics": [
+   "Chaos Unleash"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "(Once per turn : Same name) When this card discarded from the Hand by your effect, if you have six counters or more, you can summon it by paying one cost.",
+   "{{Unleash|2|Chaos}} [LV1][LV2][LV3] (When Summoned/Attacks)",
+   "You can send two cores from any of your \"Contractor Khaos\" Grandwalker Nexuses to this Spirit.",
+   "When you've done so, activate any number of (When Set) effect written on your Spirits/Nexuses/Mirage.",
+   "[LV2][LV3] (Your Turn)",
+   "When you activate the (When Set) effect of your Blue Mirage, during this turn, one of your Spirits' symbol is fixed as four Blue symbols."
+  ]
+ }
+]

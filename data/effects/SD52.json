@@ -1,0 +1,108 @@
+[
+ {
+  "id": "SD52-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 3000
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "from": {
+     "costLe": 4
+    }
+   }
+  ]
+ },
+ {
+  "id": "SD52-005",
+  "mechanics": [
+   "PS Armor"
+  ],
+  "rebirthTo": "CB13-027B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned)",
+   "You can reveal two cards from your decktop.",
+   "Add a White \"OMNI\"/\"Orb\"/\"Pilot\" family card among them to the Hand.",
+   "Return any remaining cards to the deckbottom.",
+   "[LV2] Cost 4 or less",
+   "This Spirit is unaffected by opposing Cost 4 or less effects.",
+   "[LV2] Zero Rebirth",
+   "When an opposing Spirit attacks/blocks, by paying one cost, flip this Spirit."
+  ]
+ },
+ {
+  "id": "SD52-009",
+  "mechanics": [
+   "Zero Rebirth"
+  ],
+  "rebirthTo": "CB13-029B",
+  "fxComplete": false,
+  "residual": [
+   "When this card is revealed from the Deck by your White \"ZAFT\"/\"Pilot\" family effect, you can summon it, without paying the cost.",
+   "[LV1][LV2] Zero Rebirth",
+   "By paying one cost during the Flash Timing of your Attack Step, flip this Spirit.",
+   "[LV2] Cost 4 or less",
+   "This Spirit is unaffected by opposing Cost 4 or less effects."
+  ]
+ },
+ {
+  "id": "SD52-011",
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "During Brave (When Attacks) When your Life is three or less, once per turn, refresh a White Spirit you control.",
+   "During Brave Flash - (When Attacks) By destroying this Spirit, destroy an opposing Spirit."
+  ],
+  "brave": {
+   "bp": 5000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "SD52-012",
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "During Brave (When Attacks/Blocks) An opposing Spirit destroyed by this Spirit returns to the deckbottom.",
+   "During Brave (When Attacks) You can return an opposing Spirit with a cost equal or inferior to this Spirit's to the Hand. When this effect returns, put a core from the Void to this Spirit."
+  ],
+  "brave": {
+   "bp": 5000,
+   "costGe": 3
+  }
+ }
+]

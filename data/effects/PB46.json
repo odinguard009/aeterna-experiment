@@ -1,0 +1,66 @@
+[
+ {
+  "id": "PB46-RV001",
+  "fxComplete": false,
+  "residual": [
+   "This Spirit-condition Brave can be switched by the Change of your exactly-named \"Kamen Rider Den-O Gun Form\".",
+   "When Braved When switching with your Change, this Brave becomes Cost 0."
+  ],
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "PB46-RV002",
+  "fxComplete": false,
+  "residual": [
+   "This Spirit-condition Brave can be switched by the Change of your exactly-named \"Kamen Rider Den-O Rod Form\".",
+   "When Braved When switching with your Change, this Brave becomes Cost 0.",
+   "When Braved (When Attacks) Return an opposing Spirit to the Hand."
+  ],
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "PB46-RV003",
+  "fxComplete": false,
+  "residual": [
+   "This Spirit-condition Brave can be switched by the Change of your exactly-named \"Kamen Rider Den-O Ax Form\".",
+   "During Brave When switching with your Change, this Brave becomes Cost 0.",
+   "During Brave {{ha|Purple/Yellow}} This Spirit is unaffected by opposing Purple/Yellow Spirit/Brave/Nexus/Magic effects."
+  ],
+  "brave": {
+   "bp": 5000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "PB46-RV004",
+  "fxComplete": false,
+  "residual": [
+   "This Spirit-condition Brave can be switched by the Change of your exactly-named \"Kamen Rider Den-O Sword Form\".",
+   "During Brave When switching with your Change, this Brave becomes Cost 0.",
+   "During Brave (When Attacks/Blocks) This Spirit gains +2000 BP, and put a core from the Void to this Spirit."
+  ],
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "PB46-RVXX01",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) Discard an opposing Burst.",
+   "[LV1] You can Advent a \"Kamen\" family card onto this Spirit-condition Brave, ignoring the condition. When you Advent onto this Brave, you can brave this pre-advent card to that Spirit.",
+   "During Brave (When Attacks) This Spirit can't be blocked."
+  ],
+  "brave": {
+   "bp": 6000,
+   "costGe": 3
+  }
+ }
+]

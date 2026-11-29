@@ -1,0 +1,778 @@
+[
+ {
+  "id": "BS13-003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_SYMBOL",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "color": "red",
+    "n": 2,
+    "match": {
+     "costGe": 7,
+     "type": "Spirit"
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS13-004",
+  "mechanics": [
+   "Clash"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "MUST_BLOCK",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV3] (When Attacks) At the end of battle, by destroying this Spirit and a Cost 3 or more Spirit you control, summon an \"Astral Deity\" family Spirit card from your Hand, without paying the cost."
+  ]
+ },
+ {
+  "id": "BS13-011",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CURSE"
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2] (When Attacks) Treat this Spirit's color as colorless."
+  ]
+ },
+ {
+  "id": "BS13-012",
+  "mechanics": [
+   "Immortality"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Immortality|Cost 7/8}} (Either Attack Step) You can summon this Spirit card from the Trash when your Cost 7/8 Spirit is destroyed.",
+   "[LV1][LV2][LV3] (When Destroyed) Send a core from any opposing Spirits to the Trash."
+  ]
+ },
+ {
+  "id": "BS13-013",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "allTargets": true,
+      "each": 1,
+      "costLe": 3
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS13-014",
+  "mechanics": [
+   "Immortality"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Immortality|Dark Snake}} (Either Attack Step) You can summon this Spirit card from the Trash when your \"Dark Snake\" family Spirit is destroyed.",
+   "[LV1][LV2][LV3] (When Summoned) When summoned via Immortality, you can summon a Cost 7 or more Spirit card from your Trash, without paying the cost. However, any (When Summoned) effects of the Spirit summoned via this effect can't activate."
+  ]
+ },
+ {
+  "id": "BS13-017",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 1000,
+      "per": {
+       "type": "Spirit",
+       "family": "Imp"
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS13-020",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 1000,
+      "to": "self",
+      "perCores": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS13-021",
+  "mechanics": [
+   "High Speed"
+  ],
+  "highSpeed": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS13-022",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "perLv": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS13-028",
+  "mechanics": [
+   "Ice Wall"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{iw|Red/Green/Yellow}} (Opposing Turn) When the opponent uses a Red/Green/Yellow Magic effect, by exhausting this Spirit, negate that effect.",
+   "[LV2][LV3] (Opposing Attack Step) At the start of the step, refresh all your Spirits with Ice Wall."
+  ]
+ },
+ {
+  "id": "BS13-030",
+  "mechanics": [
+   "Heavy Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "colors": [
+      "purple",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When Braved [LV2] (When Battles) Return opposing Spirits of the same colors as this Spirit's Heavy Armor, one of each, to the Hand."
+  ]
+ },
+ {
+  "id": "BS13-031",
+  "effects": [
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 2000,
+      "per": {
+       "type": "Spirit",
+       "family": "Armored Dragon"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "own",
+    "match": {
+     "family": [
+      "Armored Dragon"
+     ]
+    },
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS13-032",
+  "mechanics": [
+   "Tribute"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Tribute|Armed Machine &rarr; Void}} After paying for the summoning cost, you must send all core from one of your \"Armed Machine\" family Spirits to the Void.",
+   "[LV1][LV2][LV3] (When Summoned) Return all opposing Nexuses to the Hand.",
+   "When Braved [LV3] (When Brave Attacks) This Spirit can't be blocked by opposing 6000 BP or more Spirits."
+  ]
+ },
+ {
+  "id": "BS13-038",
+  "mechanics": [
+   "Brilliance"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] When your \"Dark Artes\" family Spirits are destroyed, discard any number of Spirit cards from your Hand. For each Spirit card discard, one of your destroyed \"Dark Artes\" family Spirits returns to your Field, exhausted.",
+   "[LV2] Brilliance (When Attacks) At the end of battle, return all Magic cards you used during this battle to your Hand."
+  ]
+ },
+ {
+  "id": "BS13-046",
+  "mechanics": [
+   "Assault"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) Destroy two opposing Cost 3 or less Spirits. Or, destroy an opposing Cost 6 Spirit.",
+   "[LV1][LV2] (Either Main Step) When either player uses a Magic effect, after that effect resolves, end the Main Step.",
+   "[LV2] {{Assault|1}} (When Attacks) This Spirit can, up to once per turn, be refreshed by exhausting one of your Nexuses."
+  ]
+ },
+ {
+  "id": "BS13-047",
+  "mechanics": [
+   "Tribute"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Tribute|Fusion Beast &rarr; Void}} After paying for the summoning cost, you must send all core from one of your \"Fusion Beast\" family Spirits to the Void.",
+   "[LV1][LV2][LV3] (When Summoned) During this turn, when this Spirit attacks, unless the opponent discards a Magic card from their Hand, they can't block.",
+   "[LV2][LV3] The symbols of every \"Fusion Beast\" family Spirit you control becomes two Blue symbols."
+  ]
+ },
+ {
+  "id": "BS13-049",
+  "brave": {
+   "bp": 2000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] While this Brave is in Spirit condition, you can brave this Spirit with a Brave you control.",
+   "When Braved (When Brave Attacks) You can activate the (When Brave Attacks) of a Spirit-condition Brave or a Brave on a Brave Spirit you control as this Spirit's effect."
+  ]
+ },
+ {
+  "id": "BS13-050",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Brave Attacks) When any opposing 8000 BP or more Spirit is destroyed, for each destroyed Spirit, send an opposing Life to their Reserve."
+  ]
+ },
+ {
+  "id": "BS13-051",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY_OWN",
+      "match": {
+       "type": "Spirit"
+      }
+     },
+     {
+      "do": "DESTROY_OPP_OWN",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS13-052",
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) Activate the (When Destroyed) effect of a Spirit you control without destroying it.",
+   "When Braved (When Brave Attacks) Treat this Spirit's color as colorless."
+  ]
+ },
+ {
+  "id": "BS13-053",
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (Either Attack Step) When your Spirit with High Speed is summoned, you can refresh this non-battling Spirit-condition Brave, and brave it with that Spirit.",
+   "When Braved (When Battles) When only the opposing Spirit is destroyed by comparing BP, by returning a Spirit with High Speed you control to your Hand, return an opposing Spirit to the Hand."
+  ]
+ },
+ {
+  "id": "BS13-054",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS13-055",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "mechanics": [
+   "Heavy Armor"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) Return an opposing Nexus to the decktop.",
+   "When Braved {{ha|Green/White/Yellow}} This Spirit is unaffected by opposing Green/White/Yellow Spirit/Brave/Nexus/Magic effects."
+  ]
+ },
+ {
+  "id": "BS13-056",
+  "brave": {
+   "bp": 3000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] While this Brave is in Spirit-condition, give all your Spirits: \"{{ha|Red}} This Spirit is unaffected by opposing Red Spirit/Brave/Nexus/Magic effects.\"",
+   "When Braved (When Blocks) This Spirit gains +5000 BP for each symbol the opposing battling Spirit has."
+  ]
+ },
+ {
+  "id": "BS13-057",
+  "brave": {
+   "bp": 2000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Destroyed) This Brave Spirit's Braves remain on the Field, refreshed, and only the Spirit returns to the Hand."
+  ]
+ },
+ {
+  "id": "BS13-058",
+  "brave": {
+   "bp": 5000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Attacks) Once per turn, by discarding five cards from your decktop, put a core from the Void to your Life, and this Spirit can't be blocked by opposing LV1/LV2 Spirits."
+  ]
+ },
+ {
+  "id": "BS13-059",
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) Deploy every Purple/Green/Blue Nexus cards from your Trash, without paying the cost.",
+   "When Braved (Either Attack Step) When the battle of an attacking Cost 4 or less Spirit ends, end the Attack Step."
+  ]
+ },
+ {
+  "id": "BS13-060",
+  "brave": {
+   "bp": 6000,
+   "family": [
+    "Galaxian"
+   ]
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Brave Attacks) By discarding six cards from your decktop, this Spirit gains +6000 BP. If one or more \"Galaxian\" family Spirit cards are sent to your Trash via this effect, refresh this Spirit."
+  ]
+ },
+ {
+  "id": "BS13-066",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_DIED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "OWN_LIFE_HIT",
+    "lv": [
+     2
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     },
+     {
+      "do": "REFRESH_SPIRIT"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS13-074",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "REVEAL_DEPLOY",
+       "n": 4,
+       "match": {
+        "family": [
+         "Galaxian"
+        ],
+        "type": "Spirit"
+       },
+       "pay": false,
+       "rest": "trash"
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 3000
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS13-075",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BP_TARGET",
+     "n": 2000,
+     "to": "pick"
+    }
+   ]
+  },
+  "fxComplete": false,
+  "residual": [
+   "Main During this turn, when your Spirits are destroyed, by sending a core from your Reserve to the Trash, summon a \"Dark Snake\" family Spirit card from your Trash, without paying the cost. However, (When Summoned) effects of that Spirit do not activate."
+  ]
+ },
+ {
+  "id": "BS13-077",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 3000
+  },
+  "fxComplete": false,
+  "residual": [
+   "During (Your End Step), return a [Breeze Ride] from your Trash to the Hand. This effect can only be used once per turn."
+  ]
+ },
+ {
+  "id": "BS13-079",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 2000
+  },
+  "fxComplete": false,
+  "residual": [
+   "Main During this turn, Spirits that would be returned to any player's Hand via your Spirit/Brave/Nexus/Magic effects are returned to the owner's decktop instead."
+  ]
+ },
+ {
+  "id": "BS13-080",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "to": "hand",
+     "kind": "spirit"
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "to": "hand",
+     "kind": "spirit",
+     "if": {
+      "controlName": "Strike"
+     }
+    }
+   ]
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS13-081",
+  "trashUnaffected": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 2000
+  },
+  "fxComplete": false,
+  "residual": [
+   "Main- Until (Your End Step) takes place three times, (When Summoned) effects of Spirits can't activate. After this effect resolves, take three cores from the Void and put beside your deck, and send one core to the Void every (Your End Step). These cores can only be used for this effect."
+  ]
+ },
+ {
+  "id": "BS13-082",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "END_BATTLE_NOW"
+    },
+    {
+     "do": "REFRESH_SPIRIT"
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS13-083",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "TREAT_HIGHEST_ALL"
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS13-084",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 4000
+  },
+  "fxComplete": false,
+  "residual": [
+   "Main Deploy every \"Ancient Battleship\"-named Nexus card from your Trash, without paying the cost. Then, if you control four different kinds of \"Ancient Battleship\"-named Nexuses, activate the (When Summoned) effect of a [The AncientBattleship Argo-Golem] you control."
+  ]
+ },
+ {
+  "id": "BS13-X04",
+  "mechanics": [
+   "Heavy Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "purple",
+      "green",
+      "white",
+      "yellow"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] When your other \"Galaxian\"/\"Astral Soul\" family Spirit is exhausted, refresh this Spirit.",
+   "During Brave [LV3] All your \"Galaxian\"/\"Astral Soul\" family Spirits gain an extra White symbol."
+  ]
+ },
+ {
+  "id": "BS13-X06",
+  "mechanics": [
+   "Assault"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 4
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) For each Nexus you control, destroy an opposing Spirit-condition Brave, or the Brave of an opposing Brave Spirit.",
+   "When Braved [LV2] {{Assault|3}} (When Attacks) This Spirit can, up to three times per turn, be refreshed by exhausting one of your Nexuses."
+  ]
+ }
+]

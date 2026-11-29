@@ -1,0 +1,13 @@
+[
+ {
+  "id": "EX021",
+  "fxComplete": false,
+  "residual": [
+   "<Union condition: Cost 4 or more> <When United> (When Union Attacks) Draw a card from your deck, and place 1 core from an opposing Spirit with cost 4 or less in the opposing Reserve."
+  ],
+  "brave": {
+   "bp": 2000,
+   "costGe": 3
+  }
+ }
+]

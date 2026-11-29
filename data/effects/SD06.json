@@ -1,0 +1,101 @@
+[
+ {
+  "id": "SD06-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD06-004",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "own",
+    "match": {
+     "noBrave": true
+    },
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false,
+     "burstSet": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "SD06-013",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN"
+   ],
+   "effect": "DRAW",
+   "value": 2
+  }
+ },
+ {
+  "id": "SD06-015",
+  "fxComplete": true,
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "DESTROY",
+     "bpLe": 4000,
+     "n": 3
+    }
+   ],
+   "thenFlash": true
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "match": {
+      "type": "Brave"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "SD06-016",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "This card in Trash is unaffected by any effects.",
+   "This card in Hand is unaffected by opposing effects, and can be used without paying the cost when your Life is reduced by the opponent.",
+   "{{Burst|After your Life is reduced}}",
+   "Put a core from the Void to your Life.",
+   "Then by paying the cost, activate this card's Flash effect.",
+   "Flash",
+   "When this battle ends, end the Attack Step."
+  ]
+ }
+]

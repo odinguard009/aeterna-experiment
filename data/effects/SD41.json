@@ -1,0 +1,54 @@
+[
+ {
+  "id": "SD41-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "IMMORTALITY",
+    "to": "self",
+    "costIn": [
+     0,
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD41-003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 3,
+    "timing": [
+     "FLASH"
+    ],
+    "actions": [
+     {
+      "do": "DEPLOY_TRASH",
+      "match": {
+       "type": "Spirit",
+       "color": [
+        "purple"
+       ],
+       "costLe": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD41-008",
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Spirit is Depleted/Destroyed by the Opponent}} Send two cores from an opposing Spirit to their Reserve. When any Spirit is depleted by this effect, draw a card. After this effect resolves, summon this Brave card without paying the cost.",
+   "[LV1] Reload You can Advent onto this Spirit-condition Brave. When you Advent onto this Brave, you can brave this pre-Advent card to that Spirit."
+  ],
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  }
+ }
+]

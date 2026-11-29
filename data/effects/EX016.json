@@ -1,0 +1,16 @@
+[
+ {
+  "id": "EX016",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "Exhaust an opposing spirit.",
+   "When Braved (When Brave Attacks)",
+   "If this is the first attack of your turn, refresh this Spirit."
+  ]
+ }
+]

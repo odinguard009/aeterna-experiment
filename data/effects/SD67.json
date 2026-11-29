@@ -1,0 +1,86 @@
+[
+ {
+  "id": "SD67-RV002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "highSpeed": true,
+  "mechanics": [
+   "High Speed"
+  ]
+ },
+ {
+  "id": "SD67-RV003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 3000
+     },
+     {
+      "do": "BP_PLUS",
+      "n": 3000,
+      "if": {
+       "lifeLe": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD67-RV006",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "DESTROY_ANY",
+        "kind": "spirit",
+        "bpLe": 8000,
+        "oppOnly": true
+       }
+      ],
+      [
+       {
+        "do": "DESTROY_EVERY",
+        "bpLe": 4000
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ }
+]

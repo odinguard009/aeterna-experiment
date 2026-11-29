@@ -1,0 +1,221 @@
+[
+ {
+  "id": "SD02-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "colors": [
+     "blue"
+    ],
+    "color": true
+   }
+  ]
+ },
+ {
+  "id": "SD02-005",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After Your Spirit is Depleted/Destroyed by the Opponent}} Summon this Spirit card without paying the cost.",
+   "[LV1][LV2][LV3] (When Summoned) For each Yellow symbol you control, you can reveal a card from your decktop. Among them, add a Spirit card/Magic card to the Hand. Discard any remaining cards.",
+   "[LV2][LV3] Brilliance (When Attacks) At the end of the battle, return every Magic card you used during this battle from your Trash to the Hand."
+  ]
+ },
+ {
+  "id": "SD02-006",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DEPLOY_TRASH",
+      "match": {
+       "type": "Nexus"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD02-010",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_EACH_COST",
+      "costs": [
+       1,
+       3,
+       5,
+       7,
+       9
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 5000,
+    "to": "own",
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "match": {
+     "family": [
+      "Beast Head"
+     ]
+    },
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "ASSAULT",
+      "n": 2
+     }
+    ]
+   }
+  ],
+  "mechanics": [
+   "Assault"
+  ]
+ },
+ {
+  "id": "SD02-017",
+  "mechanics": [
+   "Mirage"
+  ],
+  "magic": {
+   "timing": [
+    "MAIN"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "LOOT",
+     "draw": 3,
+     "discard": 2
+    }
+   ]
+  },
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 4 ()}} During Set (Your End Step) If you control three or more Blue-only Spirits, return a Blue-only Magic card from your Trash to the Hand."
+  ]
+ },
+ {
+  "id": "SD02-018",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "TRIBUTED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "n": 2,
+      "bpLe": 4000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD02-019",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "TRIBUTED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_TRASH",
+      "total": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD02-020",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "TRIBUTED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD02-021",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "TRIBUTED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckTop",
+      "kind": "spirit",
+      "bpLe": 5000
+     }
+    ]
+   }
+  ]
+ }
+]

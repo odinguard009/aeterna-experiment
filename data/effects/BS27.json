@@ -1,0 +1,1285 @@
+[
+ {
+  "id": "BS27-002",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] The number of cores on this Spirit can't be brought to zero due to any player's effect."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "green",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS27-004",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "if": {
+       "hasSymbol": "green"
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS27-005",
+  "mechanics": [
+   "Rush"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 3000
+     }
+    ],
+    "braved": true
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 5000,
+      "thenDraw": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 2,
+      "to": "self",
+      "if": {
+       "hasSymbol": "green"
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS27-008",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 6000,
+    "to": "own",
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "match": {
+     "family": [
+      "Astral Guardian"
+     ]
+    },
+    "lv": [
+     2,
+     3
+    ],
+    "braved": true
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 7,
+      "match": {
+       "family": [
+        "Astral Guardian"
+       ],
+       "type": "Spirit"
+      },
+      "rest": "trash"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS27-010",
+  "mechanics": [
+   "Poison Blade"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] {{pb|1}} (When Battles) Put one card from the opposing decktop under any opposing Spirits/Ultimates facedown. When those Spirits/Ultimates would leave the Field, the cards under them are discarded."
+  ]
+ },
+ {
+  "id": "BS27-011",
+  "mechanics": [
+   "Poison Blade"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{pb|1}} (When Battles) Put one card from the opposing decktop under any opposing Spirits/Ultimates facedown. When those Spirits/Ultimates would leave the Field, the cards under them are discarded.",
+   "[LV2][LV3] (When Attacks) If there are cards under any opposing Spirits/Ultimates, draw a card."
+  ]
+ },
+ {
+  "id": "BS27-014",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (Your Main Step) When you're summoning a \"Vanity Deity\" family Ultimate card from your Hand, treat it as Cost 5."
+  ]
+ },
+ {
+  "id": "BS27-015",
+  "mechanics": [
+   "Poison Blade"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{pb|2}} (When Battles) Put two cards from the opposing decktop under any opposing Spirits/Ultimates facedown. When those Spirits/Ultimates would leave the Field, the cards under them are discarded.",
+   "[LV2][LV3] (When Attacks) You can destroy an opposing Spirit/Ultimate with four or more cards under it."
+  ]
+ },
+ {
+  "id": "BS27-018",
+  "highSpeed": true,
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned) When summoned during (Either Attack Step), you can look at the contents of the top card of the opposing deck."
+  ]
+ },
+ {
+  "id": "BS27-021",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "HAND_UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_MATCHING",
+      "targets": 2,
+      "match": {
+       "color": [
+        "red"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "colors": [
+     "red"
+    ],
+    "symbol": true,
+    "color": true
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS27-024",
+  "mechanics": [
+   "Rush"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 3,
+      "to": "self"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 10000
+     },
+     {
+      "do": "DRAW",
+      "n": 2,
+      "if": {
+       "hasSymbol": "red"
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS27-027",
+  "mechanics": [
+   "Rush"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Blocks) Put two cores from the Void to this Spirit, and this Spirit gains +3000 BP. {{Rush|Blue}} (While you have a Blue symbol, the following effect activates next) : Once per turn, refresh all your Cost 10 or more Spirits."
+  ]
+ },
+ {
+  "id": "BS27-029",
+  "mechanics": [
+   "Ultra Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "nexus"
+     },
+     {
+      "do": "BP_PLUS",
+      "n": 5000
+     }
+    ],
+    "braved": true
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS27-031",
+  "mechanics": [
+   "Ultra Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "yellow",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (Either Attack Step) When your \"FatePrincessDeity\"-named Spirits are depleted/destroyed by the opponent, you can summon an \"Armed Machine\" family Ultimate card from your Hand, without paying the cost."
+  ]
+ },
+ {
+  "id": "BS27-033",
+  "mechanics": [
+   "Spirit Soul"
+  ],
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_SYMBOL",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "color": "yellow",
+    "n": 1,
+    "match": {
+     "type": "Ultimate"
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS27-036",
+  "mechanics": [
+   "Holy Life"
+  ],
+  "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV3] Give all of your Spirits with Spirit Soul: Holy Life."
+  ]
+ },
+ {
+  "id": "BS27-041",
+  "mechanics": [
+   "Summon Bolt"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] {{sb|Cost 3/4}} (When Battles) At the end of the battle, by destroying this Spirit, summon a Cost 3/4 Spirit card in the same family as this Spirit from your Hand, without paying the cost."
+  ]
+ },
+ {
+  "id": "BS27-043",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyNexus"
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyNexus"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS27-044",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "match": {
+       "hasBrave": true,
+       "costLe": 8
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 3000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS27-047",
+  "mechanics": [
+   "Summon Bolt"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 2,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] {{sb|Cost 2/6}} (When Battles) At the end of the battle, by destroying this Spirit, summon a Cost 2/6 Spirit card in the same family type as this Spirit from your Hand, without paying the cost."
+  ]
+ },
+ {
+  "id": "BS27-049",
+  "summonIf": {
+   "ctrl": {
+    "n": 1,
+    "type": "Spirit",
+    "costGe": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     4,
+     5
+    ],
+    "actions": [
+     {
+      "do": "ULT_TRIGGER"
+     },
+     {
+      "do": "DRAW",
+      "n": 2,
+      "if": {
+       "utHit": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV3][LV4][LV5] (Your Attack Step) When the opponent guards your Ultimate Trigger, return 1 cost 3 or below Red Spirit card from your Trash to your hand."
+  ]
+ },
+ {
+  "id": "BS27-050",
+  "mechanics": [
+   "Ultimate Trigger"
+  ],
+  "summonIf": {
+   "ctrl": {
+    "n": 1,
+    "type": "Spirit",
+    "colors": [
+     "red"
+    ]
+   }
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV3][LV4][LV5] (When Summoned) For each \"Ancient Dragon\" family Spirit/Ultimate you control, destroy an opposing 10000 BP or less Spirit.",
+   "Ultimate Trigger [LV4][LV5] (When Attacks) When Ultimate Trigger hits, when blocked by opposing Spirits/Ultimates, send an opposing Life to their Reserve. utb"
+  ]
+ },
+ {
+  "id": "BS27-051",
+  "mechanics": [
+   "Ultimate Trigger"
+  ],
+  "summonIf": {
+   "ctrl": {
+    "n": 1,
+    "type": "Spirit",
+    "costGe": 1
+   }
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV3][LV4][LV5] (Your Attack Step) When your Ultimate Trigger is guarded, return a Cost 3 or less Purple Spirit card from your Trash to the Hand.",
+   "Ultimate Trigger [LV4][LV5] (When Attacks) When Ultimate Trigger hits, return a Purple Spirit card/Ultimate card from your Trash to the Hand. utb"
+  ]
+ },
+ {
+  "id": "BS27-052",
+  "mechanics": [
+   "Ultimate Trigger"
+  ],
+  "summonIf": {
+   "ctrl": {
+    "n": 1,
+    "type": "Spirit",
+    "colors": [
+     "purple"
+    ]
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     4,
+     5
+    ],
+    "actions": [
+     {
+      "do": "ULT_TRIGGER"
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 3,
+      "if": {
+       "utHit": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV3][LV4][LV5] (When Summoned) During this turn, increase the LV cost of every opposing Spirit by +2."
+  ]
+ },
+ {
+  "id": "BS27-053",
+  "mechanics": [
+   "Ultimate Trigger"
+  ],
+  "summonIf": {
+   "ctrl": {
+    "n": 1,
+    "type": "Spirit",
+    "costGe": 1
+   }
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     4,
+     5
+    ],
+    "actions": [
+     {
+      "do": "ULT_TRIGGER"
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 2,
+      "to": "self",
+      "if": {
+       "utHit": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV3][LV4][LV5] (Your Attack Step) When your Ultimate Trigger is guarded, return a Cost 3 or less Green Spirit card from your Trash to the Hand."
+  ]
+ },
+ {
+  "id": "BS27-054",
+  "mechanics": [
+   "Ultimate Trigger"
+  ],
+  "summonIf": {
+   "ctrl": {
+    "n": 1,
+    "type": "Spirit",
+    "colors": [
+     "green"
+    ]
+   }
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV3][LV4] (When Summoned) Exhaust three opposing Spirits. During this turn, the opponent can't activate their Bursts.",
+   "Ultimate Trigger [LV4] (When Attacks) When Ultimate Trigger hits, exhaust an opposing Spirit, and the opponent can't activate their Bursts. utb"
+  ]
+ },
+ {
+  "id": "BS27-055",
+  "mechanics": [
+   "Ultimate Trigger"
+  ],
+  "summonIf": {
+   "ctrl": {
+    "n": 1,
+    "type": "Spirit",
+    "costGe": 1
+   }
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV3][LV4][LV5] (Either Attack Step) When your Ultimate Trigger is guarded, return a Cost 3 or less White Spirit card from your Trash to the Hand.",
+   "Ultimate Trigger [LV4][LV5] (When Attacks) When Ultimate Trigger hits, during this turn, all your \"Next Generation\" family Ultimates can't be blocked by opposing Spirits. utb"
+  ]
+ },
+ {
+  "id": "BS27-056",
+  "mechanics": [
+   "Ultimate Trigger"
+  ],
+  "summonIf": {
+   "ctrl": {
+    "n": 1,
+    "type": "Spirit",
+    "colors": [
+     "white"
+    ]
+   }
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     3,
+     4,
+     5
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit"
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Ultimate Trigger [LV4][LV5] (When Blocks) When Ultimate Trigger hits, when only the opposing Spirit/Ultimate is destroyed by comparing BP, send an opposing Life to their Reserve. utb"
+  ]
+ },
+ {
+  "id": "BS27-057",
+  "mechanics": [
+   "Ultimate Trigger"
+  ],
+  "summonIf": {
+   "ctrl": {
+    "n": 1,
+    "type": "Spirit",
+    "costGe": 1
+   }
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV3][LV4][LV5] (Your Attack Step) When your Ultimate Trigger is guarded, return a Cost 3 or less Yellow Spirit card from your Trash to the Hand.",
+   "Ultimate Trigger [LV4][LV5] (When Blocks) When Ultimate Trigger hits, draw a card, and put a core from the Void to your Reserve. utb"
+  ]
+ },
+ {
+  "id": "BS27-058",
+  "mechanics": [
+   "Ultimate Trigger"
+  ],
+  "summonIf": {
+   "ctrl": {
+    "n": 1,
+    "type": "Spirit",
+    "colors": [
+     "yellow"
+    ]
+   }
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV3][LV4][LV5] (When Summoned) You can summon a \"Vanity Deity\"/\"Imaginary Beast\" family Spirit card/Ultimate card from your Hand, without paying the cost.",
+   "Ultimate Trigger [LV4][LV5] (When Attacks) When Ultimate Trigger hits, return a Yellow card from your Trash to the Hand. utb"
+  ]
+ },
+ {
+  "id": "BS27-059",
+  "mechanics": [
+   "Ultimate Trigger"
+  ],
+  "summonIf": {
+   "ctrl": {
+    "n": 1,
+    "type": "Spirit",
+    "costGe": 1
+   }
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV3][LV4] (Your Attack Step) When your Ultimate Trigger is guarded, return a Cost 3 or less Blue Spirit card from your Trash to the Hand.",
+   "Ultimate Trigger [LV4] (When Attacks) When Ultimate Trigger hits, give one of your \"Next Generation\" family Ultimates that would attack next +2 cost. utb"
+  ]
+ },
+ {
+  "id": "BS27-060",
+  "mechanics": [
+   "Ultimate Trigger"
+  ],
+  "summonIf": {
+   "ctrl": {
+    "n": 1,
+    "type": "Spirit",
+    "colors": [
+     "blue"
+    ]
+   }
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV3][LV4][LV5] (When Summoned) Look at the contents of the entire opposing Hand, and discard a Magic card among them.",
+   "Ultimate Trigger [LV4][LV5] (When Attacks) When Ultimate Trigger hits, destroy an opposing Cost 11 or less Spirit. When this effect destroyed any Brave Spirit, send an opposing Life to their Reserve. utb"
+  ]
+ },
+ {
+  "id": "BS27-061",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "lifeLe": 2
+      }
+     }
+    ],
+    "braved": true
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS27-062",
+  "mechanics": [
+   "Trigger Counter"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Trigger Counter",
+   "When the opposing Ultimate Trigger hits, you can summon this Brave card from your Hand before the \"When hits\" effect activates.",
+   "Activate the following effect after being summoned.",
+   "█ Destroy an opposing battling Cost 5 or less Ultimate.",
+   "When Braved",
+   "This Spirit's Poison Blade puts +1 card."
+  ],
+  "brave": {
+   "bp": 5000
+  }
+ },
+ {
+  "id": "BS27-063",
+  "brave": {
+   "bp": 5000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Brave When opposing Spirits/Ultimates are depleted, draw a card.",
+   "During Brave (When Attacks) Send a core from an opposing Ultimate to their Reserve."
+  ]
+ },
+ {
+  "id": "BS27-064",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "mechanics": [
+   "Trigger Counter"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ],
+    "braved": true
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Trigger Counter When the opposing Ultimate Trigger hits, you can summon this Brave card from your Hand before the \"When hits\" effect activates. Activate the following effect after being summoned.",
+   "█ Refresh all your Spirits. Also, if the hit card is a Spirit card, treat it as a Guard."
+  ]
+ },
+ {
+  "id": "BS27-065",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Brave When the opponent would summon Ultimate cards, they are summoned in exhausted state.",
+   "During Brave (When Attacks/Blocks) The opposing Bursts can't activate."
+  ]
+ },
+ {
+  "id": "BS27-066",
+  "brave": {
+   "bp": 3000,
+   "family": [
+    "Astral Guardian",
+    "Astral Soul",
+    "Armed Machine"
+   ]
+  },
+  "mechanics": [
+   "Trigger Counter"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Trigger Counter When the opposing Ultimate Trigger hits, you can summon this Brave card from your Hand before the \"When hits\" effect activates. Activate the following effect after being summoned.",
+   "█ Send a core from your Trash to your Life. Also, if the Hit card is a White card, treat it as a Guard.",
+   "When Braved (When Blocks) Once per turn, refresh this Spirit."
+  ]
+ },
+ {
+  "id": "BS27-067",
+  "brave": {
+   "bp": 1000,
+   "costGe": 3
+  },
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 5000,
+      "battle": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS27-068",
+  "brave": {
+   "bp": 5000,
+   "costGe": 4
+  },
+  "effects": [
+   {
+    "trigger": "OWN_LIFE_HIT",
+    "match": {
+     "noUlt": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "braved": true
+   },
+   {
+    "trigger": "OWN_LIFE_HIT",
+    "match": {
+     "type": "Ultimate"
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     }
+    ],
+    "braved": true
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS27-069",
+  "brave": {
+   "bp": 2000,
+   "costGe": 4
+  },
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "DESTROY",
+       "costLe": 3
+      },
+      "then": [
+       {
+        "do": "VOID_TO_SELF",
+        "n": 1
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS27-077",
+  "mechanics": [
+   "Trigger Counter"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Trigger Counter",
+   "When an opposing Ultimate Trigger hits, if this Magic card is in your Hand, you can use the following effect before the \"When hits\" effect activates.",
+   "█ Add one of the Hit cards to the Hand.",
+   "Also, if that's a Red/Green card, treat it as a Guard.",
+   "Flash",
+   "Destroy any number of opposing Spirits up to a total of 5000 BP.",
+   "{{Rush|Green}}",
+   "(While you have Green symbols, the following effect activates next)",
+   ": Exhaust an opposing Spirit/Ultimate."
+  ]
+ },
+ {
+  "id": "BS27-078",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Spirit is destroyed by the opponent}}",
+   "Draw a card.",
+   "Then, by paying the cost, activate this card's Flash effect.",
+   "Flash",
+   "Destroy an opposing Spirit/Ultimate with three or more cards under it, and move all cards under that Spirit/Ultimate to another opposing Spirit/Ultimate."
+  ]
+ },
+ {
+  "id": "BS27-079",
+  "mechanics": [
+   "Rush"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REFRESH_SPIRIT",
+     "match": {
+      "color": "green"
+     }
+    },
+    {
+     "do": "DESTROY",
+     "bpLe": 4000,
+     "if": {
+      "hasSymbol": "red"
+     }
+    }
+   ]
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS27-081",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Life is reduced}}",
+   "Refresh three Spirits you control.",
+   "Also, if your Life is at two or less, put a core from your Trash to your Life.",
+   "Then, by paying the cost, activate this card's Flash effect.",
+   "Flash",
+   "Return an opposing Ultimate to their Hand."
+  ]
+ },
+ {
+  "id": "BS27-082",
+  "mechanics": [
+   "Trigger Counter"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Trigger Counter",
+   "When an opposing Ultimate-Trigger hits, if this Magic card is in your Hand, you can use the following effect before the \"When hits\" effect activates.",
+   "█ During this battle, give an opposing battling Ultimate -10000 BP.",
+   "Flash",
+   "During this turn, treat an opposing Spirit as LV1."
+  ]
+ },
+ {
+  "id": "BS27-083",
+  "mechanics": [
+   "Trigger Counter"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Trigger Counter",
+   "When an opposing Ultimate Trigger hits, if this Magic card is in your Hand, you can use the following effect before the \"When hits\" effect activates.",
+   "█ The opponent discards cards from their Hand until two cards left.",
+   "Also, if the Hit card is a Blue card, treat it as a Guard.",
+   "Flash",
+   "During this turn, all your Spirits are treated as being one level higher."
+  ]
+ },
+ {
+  "id": "BS27-X01",
+  "mechanics": [
+   "Poison Blade"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{pb|2}} (When Battles) Put two cards from the opposing decktop under any opposing Spirits/Ultimates facedown. When those Spirits/Ultimates would leave the Field, the cards under them are discarded.",
+   "[LV2][LV3] (When Attacks) When this Spirit is blocked, for every three cards under opposing Spirits/Ultimates, send an opposing Life to their Reserve."
+  ]
+ },
+ {
+  "id": "BS27-X03",
+  "mechanics": [
+   "Burst"
+  ],
+  "summonIf": {
+   "ctrl": {
+    "n": 1,
+    "type": "Spirit",
+    "colors": [
+     "red"
+    ]
+   }
+  },
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After an opposing Spirit/Ultimate attacks}} If your Life is three or less, send a core, besides , from your Reserve to your Life. After this effect resolves, summon this card without paying the cost.",
+   "Ultimate Trigger [LV4][LV5] (When Attacks/Blocks) When Ultimate Trigger hits, by setting a card with Burst effects from your Hand, refresh this Ultimate. utb"
+  ]
+ },
+ {
+  "id": "BS27-X04",
+  "mechanics": [
+   "Double Ultimate Trigger"
+  ],
+  "summonIf": {
+   "ctrl": {
+    "n": 1,
+    "type": "Spirit",
+    "costGe": 3
+   }
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV3][LV4][LV5] (Your Attack Step) When the Ultimate Trigger of your \"Next Generation\" family Ultimates is guarded, once per turn, send an opposing Life to their Reserve.",
+   "Double Ultimate Trigger For each Ultimate Trigger hit, exhaust an opposing Spirit. Double Hit When Ultimate Trigger hits twice, also, at the end of battle, send an opposing Life to the Void. wutb"
+  ]
+ },
+ {
+  "id": "BS27-X05",
+  "mechanics": [
+   "Double Ultimate Trigger"
+  ],
+  "summonIf": {
+   "ctrl": {
+    "n": 2,
+    "type": "Spirit",
+    "colors": [
+     "yellow"
+    ]
+   }
+  },
+  "fxComplete": false,
+  "residual": [
+   "Double Ultimate Trigger For each Trigger hit, target an opposing Spirit/Ultimate. The targeted Spirit/Ultimate can't block. Double Hit When it hits twice, also, during this turn, when your Ultimates are destroyed via BP comparison, they remain on the Field, refreshed. wutb"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "yellow",
+    "lv": [
+     5
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS27-X06",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Brave This Spirit can brave with up to two \"Galaxian\" family Braves.",
+   "During Brave (When Attacks) You can target and attack an opposing Ultimate."
+  ]
+ },
+ {
+  "id": "BS27-X07",
+  "mechanics": [
+   "Ultra Armor"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "This card/Brave can't be summoned without paying at least one cost, and can't have its Brave conditions ignored.",
+   "During Brave {{ua|Red/Green}}",
+   "This Spirit is unaffected by opposing Red/Green Spirit/Ultimate/Nexus/Magic effects.",
+   "During Brave (Your Attack Step)",
+   "When opposing LV3 or below Spirits/Ultimates are exhausted, refresh this Spirit."
+  ],
+  "brave": {
+   "bp": 5000
+  }
+ },
+ {
+  "id": "BS27-X08",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) You can deploy a Nexus card from your Hand/Trash, without paying its cost.",
+   "During Brave (When Attacks) Discard a card from the opposing decktop. When this effect discards any Spirit card/Ultimate card, refresh this Spirit."
+  ]
+ }
+]

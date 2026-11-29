@@ -1,0 +1,28 @@
+[
+ {
+  "id": "SD54-010",
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "During Brave When this Spirit would leave the Field due to an opposing effect, by discarding one \"MS\" family card from your Hand, it remains on the Field, exhausted.",
+   "During Brave (When Attacks) Draw a card."
+  ],
+  "brave": {
+   "bp": 5000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "SD54-011",
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "During Brave (When Attacks) You can put a core from the Trash to this Spirit. When you've done so, destroy an opposing 5000 BP or less Spirit.",
+   "During Brave (When Attacks) While this Spirit is Cost 8 or more, it gains an extra Red symbol."
+  ],
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  }
+ }
+]

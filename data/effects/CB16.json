@@ -1,0 +1,337 @@
+[
+ {
+  "id": "CB16-007",
+  "mechanics": [
+   "Zero Rebirth"
+  ],
+  "rebirthTo": "CB16-007B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] Zero Rebirth",
+   "During the Flash Timing of either Attack Step, by paying two costs, flip this Spirit.",
+   "[LV1][LV2] (When Attacks)",
+   "Besides , send three cores from your Trash to any \"Sleeves\" family Spirits you control.",
+   "This effect can only be used once per turn.",
+   "[LV2] (When Attacks)",
+   "By destroying an opposing 7000 BP or less Spirit, refresh this Spirit."
+  ]
+ },
+ {
+  "id": "CB16-022",
+  "mechanics": [
+   "Zero Rebirth"
+  ],
+  "rebirthTo": "CB16-022B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Zero Rebirth",
+   "When the opposing Life is reduced, or this Spirit would leave the Field due to the opponent, you can flip it.",
+   "[LV1][LV2][LV3] (Your Attack Step)",
+   "While your \"Tekkadan\" family Spirit is attacking, the opponent can't block unless they destroy a Spirit they control.",
+   "[LV2][LV3] (When Attacks)",
+   "Send a core from any opposing Spirit to the Reserve, and once per turn, refresh this Spirit."
+  ]
+ },
+ {
+  "id": "CB16-023",
+  "mechanics": [
+   "Zero Rebirth"
+  ],
+  "rebirthTo": "CB16-023B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned)",
+   "You can reveal two cards from your decktop.",
+   "Among them, besides an exactly-named \"Core Splendor\", add a \"ZAFT\"/\"FAITH\" family but non-\"Mothership\" family card to the Hand.",
+   "Return any remaining cards to the deckbottom.",
+   "[LV2] Zero Rebirth",
+   "During the Flash Timing of either Attack Step, if you control any \"ZAFT\" family Nexus, by paying one cost, flip this Spirit."
+  ]
+ },
+ {
+  "id": "CB16-028",
+  "mechanics": [
+   "VPS Armor"
+  ],
+  "rebirthTo": "CB16-028B",
+  "fxComplete": false,
+  "residual": [
+   "When this card is revealed from the deck by your \"ZAFT\"/\"FAITH\" family effect, you can put it onto the Removed Zone.",
+   "[LV2] Cost 6 or less",
+   "This Spirit is unaffected by opposing originally Cost 6 or less effects.",
+   "[LV2] Zero Rebirth",
+   "When this Spirit attacks/blocks, it can be flipped."
+  ]
+ },
+ {
+  "id": "CB16-033",
+  "mechanics": [
+   "VPS Armor"
+  ],
+  "rebirthTo": "CB16-033B",
+  "fxComplete": false,
+  "residual": [
+   "Flash - (Either Attack Step)",
+   "If you control any \"ZAFT\" family Nexus, you can summon this card from the Hand.",
+   "When you've done so, discard an opposing Burst.",
+   "This effect can only be used once per turn.",
+   "[LV2] Cost 5 or less",
+   "This Spirit is unaffected by opposing originally Cost 5 or less effects.",
+   "[LV2] Zero Rebirth",
+   "When this Spirit attacks/blocks, you can flip it."
+  ]
+ },
+ {
+  "id": "CB16-040",
+  "mechanics": [
+   "Zero Rebirth"
+  ],
+  "rebirthTo": "CB16-040B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned)",
+   "You can reveal three cards from your decktop.",
+   "Among them, add a Blue-only \"CB\" family card and a \"Throne\"/\"Trinity\"-named card to the Hand.",
+   "Discard any remaining cards.",
+   "[LV1][LV2] Zero Rebirth",
+   "When the opposing Life is reduced, you can flip this Spirit."
+  ]
+ },
+ {
+  "id": "CB16-050",
+  "mechanics": [
+   "Zero Rebirth"
+  ],
+  "rebirthTo": "CB16-050B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] Zero Rebirth",
+   "When this Spirit attacks, you can flip it.",
+   "[LV1][LV2] Bushido (Start of Your Attack Step)",
+   "You can compare the BP of this Spirit and an opposing Spirit.",
+   "Destroy the Spirits with the same or lower BP, and when only the opposing Spirit is destroyed, activate the following effect:",
+   "█ If the opposing Hand has five or more cards, the opponent discards from their Hand until there are three cards left."
+  ]
+ },
+ {
+  "id": "CB16-051",
+  "brave": {
+   "bp": 1000,
+   "costGe": 7
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "This card/Brave is also treated as being exactly-named \"Mineva Lao Zabi\", and one copy of it can brave to a Spirit you control that's braved to a \"Pilot\" family Brave, ignoring the number of Braves on it.",
+   "[LV1] (Start of Your Attack Step)",
+   "If there's any opposing Spirit, you can draw a card.",
+   "During Brave (When Attacks)",
+   "This unblocked Spirit is unaffected by opposing effects."
+  ]
+ },
+ {
+  "id": "CB16-052",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "[LV1] (When Summoned)",
+   "Send three cores from an opposing Grandwalker Nexus to the Void.",
+   "During Brave (Either Attack Step)",
+   "This refreshed Spirit is unaffected by opposing Spirit/Nexus effects. Also, while braved to an exactly-named \"Shamblo\", this Spirit gains an extra Red symbol."
+  ]
+ },
+ {
+  "id": "CB16-053",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "During Brave (Your Attack Step)",
+   "This unblocked Spirit can't be destroyed by the opponent.",
+   "During Brave (When Attacks)",
+   "Once per turn, refresh another \"Tekkadan\"/\"Teiwaz\" family Spirit you control."
+  ]
+ },
+ {
+  "id": "CB16-054",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "During Brave (When Attacks/Blocks)",
+   "Destroy an opposing Spirit with two cores or less on it, and this Spirit gains +3000 BP. Also, if you control another Purple-only \"Pilot\" family Brave, send three cores from any opposing Grandwalker Nexuses to the Void."
+  ]
+ },
+ {
+  "id": "CB16-055",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "[LV1] (When Summoned)",
+   "Send a core from any opposing Spirit to the Reserve. Also, if you control any exactly-named \"Naze Turbine\", draw a card.",
+   "During Brave (Your Turn)",
+   "When your \"Teiwaz\" family Spirits are destroyed by the opponent, they can be returned to the Hand."
+  ]
+ },
+ {
+  "id": "CB16-056",
+  "brave": {
+   "bp": 6000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "During Brave (When Attacks)",
+   "During this turn, increase the level cost of an opposing Spirit/Nexus by +1. After this effect resolves, while braved to a “Barbatos”-named Spirit, for each “Tekkadan” family Spirit you control, send one core from the opposing Reserve to the Trash."
+  ]
+ },
+ {
+  "id": "CB16-057",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "[LV1] (When Summoned)",
+   "You can summon a Cost 5 or less \"Buster\"/\"Dearka Use\" Spirit card from your Removed Zone/Trash, without paying the cost.",
+   "During Brave Flash - (Opposing Attack Step)",
+   "Once per turn, this Spirit can refresh."
+  ]
+ },
+ {
+  "id": "CB16-058",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "When revealed from the deck by your White effect, you can summon this card without paying the cost. When you've done so, put a core from the Void to any Grandwalker Nexus you control.",
+   "During Brave (When Attacks/Blocks)",
+   "This Spirit is treated as one level higher. Also, once per turn, if you control any \"Shinn Asuka\"-named Brave, refresh this Spirit."
+  ]
+ },
+ {
+  "id": "CB16-059",
+  "brave": {
+   "bp": 5000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "During Brave (When Attacks/Destroyed)",
+   "You can reveal a card from your decktop. If it's a \"ZAFT\"/\"FAITH\" family card, you can summon/deploy/use it. Return any remaining card to the deckbottom.",
+   "During Brave (When Attacks/Blocks)",
+   "You can destroy an opposing \"Orb\" family Spirit/Nexus."
+  ]
+ },
+ {
+  "id": "CB16-060",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block",
+   "During Brave",
+   "Your Hand/Removed Zone is unaffected by opposing effects.",
+   "During Brave (When Attacks/Blocks)",
+   "Put a core from the Void to your exactly-named \"Gilbert Durandal\", and send two cores from an opposing Grandwalker Nexus to the Void."
+  ]
+ },
+ {
+  "id": "CB16-061",
+  "brave": {
+   "bp": 6000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "When your \"Aegis\"/\"Justice\"/\"Saviour\"-named Spirits are summoned/ Advent/ reborn, you can pay one cost to summon this card from the Hand.",
+   "During Brave",
+   "When your \"ZAFT\"/\"Orb\" family Spirit would activate 0Rebirth, the number of your counters is treated as zero. Also, when an opposing Spirit attacks, you can refresh this Spirit."
+  ]
+ },
+ {
+  "id": "CB16-062",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This card/Brave doesn't count towards the number of Braves your \"MS\" family Spirits can brave to.",
+   "During Brave (When Attacks)",
+   "While braved to a \"Gundam\"-named Spirit, destroy an opposing Cost 7 or less Spirit.",
+   "During Brave (When Attacks)",
+   "While braved to a non-\"Gundam\"-named Spirit, this Spirit gains an extra Blue symbol. This effect doesn't stack."
+  ]
+ },
+ {
+  "id": "CB16-063",
+  "brave": {
+   "bp": 2000,
+   "costGe": 2
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "[LV1] (When Summoned)",
+   "You can put two cores from the Void to any \"Soma Peries\"/\"Tieren\"-named Spirits you control. This effect can only be used once per turn.",
+   "During Brave (Either Attack Step)",
+   "Every Blue \"MS\" family Spirit you control gains +3000 BP. Also, every \"UNF\" family Spirit you control is treated as being at its highest level."
+  ]
+ },
+ {
+  "id": "CB16-064",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "During Brave Flash - (Either Attack Step)",
+   "Once per turn, if you control any exactly-named \"Sergei Smirnov\"/\"Allelujah Haptism\", this Spirit can refresh.",
+   "During Brave (When Attacks)",
+   "Opposing Brave Spirits can't block."
+  ]
+ },
+ {
+  "id": "CB16-065",
+  "mechanics": [
+   "Zero Rebirth"
+  ],
+  "rebirthTo": "CB16-065B",
+  "fxComplete": false,
+  "residual": [
+   "This Brave in Spirit condition can't attack/block.",
+   "During Brave Zero Rebirth",
+   "During the opposing End Step, or when this Brave/Brave Spirit would leave the Field due to the opponent, by paying one cost, flip this Brave.",
+   "When you do, this Brave becomes Spirit condition.",
+   "During Brave (When Attacks)",
+   "Once per turn, you can refresh a \"Flag\"-named Spirit you control."
+  ]
+ }
+]

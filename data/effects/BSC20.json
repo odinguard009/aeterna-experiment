@@ -1,0 +1,54 @@
+[
+ {
+  "id": "BSC20-014",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "anyType": true,
+      "match": {
+       "type": "Magic"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC20-020",
+  "brave": {
+   "bp": 4000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Attacks)",
+   "The opponent destroys one of their 7000 BP or less Spirits/Ultimates without Soul Core on it."
+  ]
+ },
+ {
+  "id": "BSC20-021",
+  "brave": {
+   "bp": 3000,
+   "costGe": 6
+  },
+  "fxComplete": false,
+  "residual": [
+   "Flash - High Speed",
+   "This Brave card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Spirit must also be from the Reserve.",
+   "When Braved",
+   "While (Soul Core) (Soul Core) is on this Spirit, this Spirit gains an extra Green symbol."
+  ]
+ }
+]

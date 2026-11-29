@@ -1,0 +1,78 @@
+[
+ {
+  "id": "SD59-002",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "SD59-002B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Attacks)",
+   "Once per turn, you can discard three cards from your decktop.",
+   "Then, you can return a Purple-only card with Burst/Mirage effect from your Trash to the Hand, or set it.",
+   "[LV2][LV3] Rebirth3",
+   "When this Spirit attacks, if you have a set card, you can flip this Spirit."
+  ]
+ },
+ {
+  "id": "SD59-004",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "SD59-004B",
+  "fxComplete": false,
+  "residual": [
+   "During Brave (When Attacks)",
+   "Send a core from the opposing Field to the Reserve, and when any Spirit/Ultimate is depleted, draw a card.",
+   "During Brave Rebirth3",
+   "When this Spirit would leave the Field due to the opponent, you can separate and flip this Brave."
+  ]
+ },
+ {
+  "id": "SD59-RV001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "IMMORTALITY",
+    "to": "self",
+    "costIn": [
+     3
+    ]
+   }
+  ],
+  "mechanics": [
+   "Immortality"
+  ]
+ },
+ {
+  "id": "SD59-RV003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "IMMORTALITY",
+    "to": "self",
+    "costIn": [
+     5
+    ]
+   }
+  ],
+  "mechanics": [
+   "Immortality"
+  ]
+ },
+ {
+  "id": "SD59-TX01",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Rebirth5 When this Spirit is blocked by an opposing Spirit with two cores or more on it, you can flip this Spirit.",
+   "[LV1][LV2][LV3] (When Attacks) You can target and attack an opposing Spirit with two cores or more on it.",
+   "[LV2][LV3] (When Attacks) If you have two counters or more, send two cores from any opposing Spirits to the Trash, and when depletes, send an opposing Life to the Trash."
+  ],
+  "rebirthTo": "SD59-TX01B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ }
+]

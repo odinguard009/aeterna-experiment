@@ -1,0 +1,142 @@
+[
+ {
+  "id": "CB18-001",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "CB18-001B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2]",
+   "This Spirit's color and symbol are also treated as Purple.",
+   "[LV1][LV2] (When Attacks)",
+   "Draw a card.",
+   "[LV2] Rebirth3",
+   "When this Spirit attacks, if you have a Mirage set, you can flip this Spirit."
+  ]
+ },
+ {
+  "id": "CB18-012",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "CB18-012B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned/Attacks)",
+   "Once per turn, you can send two cores from any opposing Grandwalker Nexuses to the Void.",
+   "Also, if you control any \"Ultraman\"-named Nexus, you can draw a card.",
+   "[LV2] Rebirth3",
+   "When your \"New Generation\"-named Spirit attacks, you can flip this Spirit."
+  ]
+ },
+ {
+  "id": "CB18-013",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "CB18-013B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned)",
+   "Ignoring the \"BP+\" of Braves, destroy an opposing 7000 BP or less Spirit, and when destroys, send up to two cores, besides , from your Trash to this Spirit.",
+   "[LV2] Rebirth3",
+   "When your \"New Generation\"-named Spirit attacks, you can flip this Spirit."
+  ]
+ },
+ {
+  "id": "CB18-029",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "CB18-029B",
+  "fxComplete": false,
+  "residual": [
+   "When your “Kaiju”/“Seijin”-named Spirit is destroyed by the opponent, you can summon this card from the Trash.",
+   "[LV1][LV2][LV3] (When Summoned)",
+   "You can discard four cards from your decktop.",
+   "When you've done so, draw two cards.",
+   "This effect can only be used once per turn.",
+   "[LV2][LV3] Rebirth3",
+   "When this Spirit attacks, or would leave the Field due to the opponent, if you have 10 or more “Kaiju”/“Seijin”/“Belial”-named cards in your Trash, you can flip this Spirit."
+  ]
+ },
+ {
+  "id": "CB18-033",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "CB18-033B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3]",
+   "Besides Burst/Mirage effects, neither player can summon Spirit cards/Brave cards via originally Cost 3 or less effects.",
+   "[LV1][LV2][LV3] Rebirth3",
+   "When this Spirit blocks, or would leave the Field due to the opponent, you can flip it.",
+   "[LV2][LV3] (When Attacks)",
+   "Discard an opposing Burst."
+  ]
+ },
+ {
+  "id": "CB18-038",
+  "mechanics": [
+   "Absolute Rebirth"
+  ],
+  "rebirthTo": "CB18-038B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned)",
+   "You can draw two cards.",
+   "[LV1][LV2][LV3]",
+   "Cores on this Spirit can't be removed.",
+   "[LV1][LV2][LV3] Absolute Rebirth",
+   "When the opponent reduces your Life, or this Spirit would leave the Field due to the opponent, immediately flip this Spirit.",
+   "[LV2][LV3] (When Attacks)",
+   "Return an opposing Spirit and an opposing Nexus to the deckbottom."
+  ]
+ },
+ {
+  "id": "CB18-044",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned)",
+   "Put a core from the Void to this Spirit. Also, while you control another \"Tiga\"/Dyna\"/\"Gaia\"-named Spirit, put a core from the Void to your Trash.",
+   "[LV2] Rebirth3",
+   "When this Spirit with five cores or more on it attacks, you can flip it."
+  ],
+  "rebirthTo": "CB18-044B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ },
+ {
+  "id": "CB18-049",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "CB18-049B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned)",
+   "You can send three cores from an opposing Grandwalker Nexus to the Void.",
+   "When this effect sends any cores, you can put two cores from the Void to any \"Ultraman\"-named Grandwalker Nexuses you control.",
+   "[LV2] Rebirth3",
+   "When your \"Tiga\"/\"Dyna\"/\"Gaia\"-named Spirit attacks, you can flip this Spirit."
+  ]
+ },
+ {
+  "id": "CB18-051",
+  "brave": {
+   "bp": 6000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "When your exactly-named \"Ultraman Zett Delta Rise Claw\" advents, you can summon this card from the Hand/Trash.",
+   "During Brave (Start of Your Attack Step)",
+   "While braved to an originally Cost 3 or less Spirit, draw a card and return this Brave to the Hand.",
+   "During Brave (When Attacks)",
+   "Send all cores from an opposing Cost 3 or less Grandwalker Nexus to the Void, and for each core sent, send a core from a single opposing Spirit to the Reserve."
+  ]
+ }
+]

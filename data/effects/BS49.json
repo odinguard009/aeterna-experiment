@@ -1,0 +1,1301 @@
+[
+ {
+  "id": "BS49-002",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add an exactly-named \"Grandwalker Susanoo\" and a Red/Blue \"Celeste\"/\"Avatar\" family card to the Hand. Return any remaining cards to either the decktop or deckbottom only, in any order."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "blue",
+    "n": 2,
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS49-003",
+  "mechanics": [
+   "Rush"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "if": {
+       "hasSymbol": "blue"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DISCARD_OPP_REMOVED",
+      "n": 2,
+      "exact": true
+     },
+     {
+      "do": "REFRESH",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS49-006",
+  "mechanics": [
+   "Rush"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "NO_BURST_BATTLE",
+      "if": {
+       "hasSymbol": "blue"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Terra Dragon",
+      "Ocean Emperor"
+     ]
+    },
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS49-011",
+  "mechanics": [
+   "Rush"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     },
+     {
+      "do": "REFRESH",
+      "if": {
+       "hasSymbol": "blue",
+       "oppCtrlMatch": {
+        "type": "Ultimate"
+       }
+      }
+     },
+     {
+      "do": "BP_PLUS",
+      "n": 10000,
+      "if": {
+       "hasSymbol": "blue",
+       "oppCtrlMatch": {
+        "type": "Ultimate"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS49-012",
+  "mechanics": [
+   "Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash -  {{Advent|Cost 4 or more|(Either Attack Step)}}",
+   "By sending your  to the Trash, stack this from your hand onto your target spirit.",
+   "[LV1][LV2][LV3] (When Advents)",
+   "Destroy two opposing 10000 BP or less Spirits/Ultimates.",
+   "Also, when advented onto a Blue Spirit, put two cores from the Void to this Spirit.",
+   "[LV2][LV3]",
+   "Your \"Terra Dragon\"/\"Ocean Emperor\" family Spirits can't be returned to the Hand/Deck by opposing effects."
+  ]
+ },
+ {
+  "id": "BS49-014",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Life is reduced}} Destroy an opposing 17000 BP or less Spirit/Ultimate. This effect can only be prevented by Heavy Armor/Ultra Armor, and the effects of the destroyed Spirit/Ultimate can't activate. After this effect resolves, summon this card without paying the cost.",
+   "[LV2][LV3] This Spirit gains +10000 BP."
+  ]
+ },
+ {
+  "id": "BS49-023",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "If this card's Burst condition is met while it is facedown on your Removed Zone, you can activate this card's Burst.",
+   "This effect can only be used once per turn.",
+   "{{Burst|After your Spirit is Destroyed by the Opponent}}",
+   "Send three cores from the opposing Field to their Reserve.",
+   "Or, send three cores from any opposing Grandwalker Nexuses to the Void.",
+   "After this effect resolves, summon this card without paying the cost.",
+   "[LV2][LV3] (When Attacks/Blocks)",
+   "Once per turn, destroy an opposing exhausted Spirit/Ultimate."
+  ]
+ },
+ {
+  "id": "BS49-024",
+  "mechanics": [
+   "Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash -  {{Advent|Purple & Cost 6 or more|(Either Attack Step)}}",
+   "By sending your  to the Trash, stack this from your Hand onto your target Spirit.",
+   "[LV1][LV2][LV3] (When Advents)",
+   "You can summon up to two \"SevenShogun\"/\"MakaiDeity\"-named Spirit cards from your Trash, paying one cost for each.",
+   "This effect doesn't trigger opposing Bursts.",
+   "[LV2][LV3]",
+   "The (When Summoned) effects of the Spirits summoned by this Spirit's effect don't trigger opposing Bursts."
+  ]
+ },
+ {
+  "id": "BS49-027",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "VOID_TO_RESERVE",
+         "n": 1
+        }
+       ],
+       [
+        {
+         "do": "VOID_TO_CARD",
+         "n": 1,
+         "to": "anySpirit"
+        }
+       ],
+       [
+        {
+         "do": "VOID_TO_CARD",
+         "n": 1,
+         "to": "anyNexus",
+         "match": {
+          "family": [
+           "Grandwalker",
+           "Grandstone"
+          ],
+          "color": [
+           "green"
+          ]
+         }
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS49-031",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - (Either Attack Step)",
+   "You can summon this card from your Removed Zone.",
+   "When you've done so, send three cores from any opposing Grandwalker Nexuses to the Void.",
+   "Flash - {{Accel|Cost 3 ()}}",
+   "Target two opposing Grandwalker Nexuses.",
+   "Return every non-targeted Grandwalker Nexus to the deckbottom in any order.",
+   "After this effect resolves, put this card face-up onto the Removed Zone."
+  ]
+ },
+ {
+  "id": "BS49-033",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "REMOVED_LOCK",
+    "to": "self",
+    "gwColor": "green",
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SEND_REMOVED",
+      "n": 1,
+      "exhaustedOnly": true
+     },
+     {
+      "do": "VOID_SPLIT_SELF_GW",
+      "n": 2,
+      "color": "green",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ],
+  "handUnaffected": true
+ },
+ {
+  "id": "BS49-036",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "While there is any \"Shellman\" family Spirit card in your Trash, this set card is unaffected by opposing effects.",
+   "{{Burst|After your Life is reduced}}",
+   "Exhaust two opposing Spirits/Ultimates.",
+   "Then, return an opposing exhausted Spirit/Ultimate to the deckbottom.",
+   "These effects can only be prevented by \"remain on Field\" effects.",
+   "After this effect resolves, summon this card without paying the cost.",
+   "[LV2][LV3] (When Attacks/Blocks)",
+   "The opposing Burst can't activate."
+  ]
+ },
+ {
+  "id": "BS49-037",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SEND_REMOVED",
+      "n": 1,
+      "match": {
+       "costIn": [
+        6,
+        7,
+        8
+       ]
+      },
+      "armor": true
+     },
+     {
+      "do": "REFRESH",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "NO_BURST_BATTLE"
+     },
+     {
+      "do": "DISCARD_OPP_REMOVED",
+      "n": 1,
+      "match": {
+       "color": [
+        "red",
+        "white"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "handUnaffected": true
+ },
+ {
+  "id": "BS49-039",
+  "mechanics": [
+   "Heavy Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) For each three cards in the opposing Hand/Removed Zone combined, put a core from the Void to this Spirit."
+  ]
+ },
+ {
+  "id": "BS49-043",
+  "mechanics": [
+   "Heavy Armor"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned)",
+   "Discard an opposing Burst.",
+   "Also, return an opposing Nexus to the deckbottom.",
+   "[LV2][LV3] {{ha|Purple/White}}",
+   "This Spirit is unaffected by opposing Purple/White Spirit/Brave/Nexus/Magic effects."
+  ]
+ },
+ {
+  "id": "BS49-046",
+  "mechanics": [
+   "Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash -  {{Advent|Armored Dragon|(Either Attack Step)}}",
+   "By sending your  to the Trash, stack this from your Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents)",
+   "Discard an opposing Burst.",
+   "Also, return an opposing Spirit/Ultimate to either the Hand or the deckbottom.",
+   "[LV2] (Your Attack Step)",
+   "When an opposing blocking Spirit is returned to the Hand, once per turn, send an opposing Life to their Reserve."
+  ]
+ },
+ {
+  "id": "BS49-047",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "While there is any \"Armored Dragon\" family Spirit card in your Trash, this set card is unaffected by opposing effects.",
+   "{{Burst|After your Life is reduced}}",
+   "Return three opposing Spirits/Ultimates to the Hand.",
+   "Or, return an opposing Spirit/Ultimate to the deckbottom.",
+   "After this effect resolves, summon this card without paying the cost.",
+   "[LV2][LV3]",
+   "While you have the same amount or less cards in your Hand + Removed Zone than your opponent has in theirs, this Spirit is unaffected by opposing effects."
+  ]
+ },
+ {
+  "id": "BS49-061",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned) You can reveal three cards from your decktop. Among them, add an exactly-named \"Grandwalker Susanoo\" and a Red/Blue \"Celeste\"/\"Avatar\" family card to the Hand. Return any remaining cards to either the decktop or deckbottom only, in any order."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "red",
+    "n": 2,
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS49-065",
+  "mechanics": [
+   "Rush"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Attacks) Put a core from the Void to any Spirit you control. {{Rush|Red}} (While you have a Red symbol, the following effect activate next) : Destroy an opposing Brave.",
+   "[LV2][LV3] (Opposing Attack Step) All your \"Terra Dragon\"/\"Ocean Emperor\" family Spirits gain +3000 BP."
+  ]
+ },
+ {
+  "id": "BS49-066",
+  "mechanics": [
+   "Crush"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Crush (When Attacks)",
+   "Discard cards from the opposing decktop equal to this Spirit's level.",
+   "[LV1][LV2][LV3] (When Attacks)",
+   "This Spirit has zero symbols.",
+   "Also, this Spirit can't be destroyed by BP comparison.",
+   "[LV2][LV3] (When Attacks)",
+   "Put a core from the Void to any of your exactly-named \"Grandwalker Poseidon\"."
+  ]
+ },
+ {
+  "id": "BS49-069",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "While there is any \"Terra Dragon\"/\"Ocean Emperor\" family Spirit card in your Trash, this set card is unaffected by opposing effects.",
+   "{{Burst|After your Spirit is Depleted/Destroyed by the Opponent}} Destroy either an opposing Spirit/Ultimate with the highest cost, or an opposing Spirit/Ultimate with the lowest cost. After this effect resolves, summon this card without paying the cost.",
+   "[LV2] All your \"Terra Dragon\"/\"Ocean Emperor\" family Spirits gain +10000 BP."
+  ]
+ },
+ {
+  "id": "BS49-070",
+  "mechanics": [
+   "Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash -  {{Advent|Cost 4 or more|(Either Attack Step)}}",
+   "By sending your  to the Trash, stack this from your Hand onto your target Spirit.",
+   "[LV1][LV2][LV3] (When Advents)",
+   "Destroy two opposing Cost 8 or less Spirits/Ultimates.",
+   "Also, when advented onto a Red Spirit, destroy two opposing Nexuses.",
+   "Opposing Bursts can't activate via these effects.",
+   "[LV3]",
+   "Every \"Terra Dragon\"/\"Ocean Emperor\" family Spirit your control gains an extra Blue Symbol."
+  ]
+ },
+ {
+  "id": "BS49-072",
+  "summonIf": {
+   "lifeGe": 2
+  },
+  "fxComplete": false,
+  "residual": [
+   "When summoning this revealed card, ignore its Summon Condition.",
+   "[LV3][LV4] When cards are revealed from your deck by an effect, you can summon a \"Blade\"-named Saga Brave card among the revealed cards without paying the cost to directly brave it to a Green Grandwalker Nexus you control.",
+   "[LV4] (When Attacks/Blocks) You can banish a total of three cards from the opposing Trash + Removed Zone."
+  ]
+ },
+ {
+  "id": "BS49-073",
+  "summonIf": {
+   "ctrl": {
+    "n": 1,
+    "type": "Both",
+    "family": "Winged Beast"
+   }
+  },
+  "fxComplete": false,
+  "residual": [
+   "When summoning this revealed card, ignore its Summon Condition.",
+   "[LV3][LV4][LV5] While your \"Winged Beast\" family Ultimates are attacking, the opposing Burst can't activate, and the opponent can't send (Soul Core) to their Trash.",
+   "[LV4][LV5] (When Attacks/Blocks) Once per turn, you can refresh this Ultimate. When you've done so, exhaust an opposing Spirit."
+  ]
+ },
+ {
+  "id": "BS49-075",
+  "summonIf": {
+   "lifeLe": 6
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV3][LV4][LV5] If there are any cards on the opposing Removed Zone, this Ultimate is unaffected by opposing effects.",
+   "[LV4][LV5] (Opposing Attack Step) When an opposing Spirit/Ultimate is refreshed via an effect, discard a card from the opposing Removed Zone, and put a core from the Void to your Life."
+  ]
+ },
+ {
+  "id": "BS49-076",
+  "summonIf": {
+   "lifeLe": 6
+  },
+  "fxComplete": false,
+  "residual": [
+   "When your Life is reduced to three or less by the opponent, you can summon this card from the Hand.",
+   "[LV3][LV4][LV5] (When Summoned) You can send a core, besides , from your Reserve to your Life. Also, when summoned via an effect, during this turn, give an opposing Spirit -17000 BP. Destroy it if this effect brought its BP to 0."
+  ]
+ },
+ {
+  "id": "BS49-077",
+  "summonIf": {
+   "lifeGe": 2
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV3][LV4] (When Attacks) By discarding two face-up cards from the opposing Removed Zone, destroy an opposing Cost 8 or less Spirit. If you control a Saga Brave, this \"Cost Destruction effect\" can ignore the cost of Braves."
+  ]
+ },
+ {
+  "id": "BS49-079",
+  "mechanics": [
+   "Grand Field"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "During Spirit Brave (When Attacks)",
+   "This Spirit gains +3000 BP.",
+   "Also, draw a card.",
+   "During Nexus Brave Grand Field (Your Main Step)",
+   "When your Cost 3 or more Spirit is summoned, destroy an opposing Nexus.",
+   "This effect can only be used once per turn."
+  ],
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  }
+ },
+ {
+  "id": "BS49-080",
+  "mechanics": [
+   "Grand Field"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "During Spirit Brave (When Attacks)",
+   "While braved to a \"Doll\"-named Spirit, the cost of every White Magic card/Accel in the opposing Hand/Removed Zone gets +2.",
+   "During Nexus Brave Grand Field (Opposing Turn)",
+   "(At least three cores on this Nexus) Opposing Grandwalker Nexuses can't activate Grand Skill."
+  ],
+  "brave": {
+   "bp": 2000
+  }
+ },
+ {
+  "id": "BS49-081",
+  "mechanics": [
+   "Grand Field"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "During Spirit Brave (When Attacks)",
+   "Heavy exhaust an opposing Spirit/Ultimate.",
+   "Also, once per turn, if you control any Green-only Grandwalker Nexus, this Spirit refreshes.",
+   "During Nexus Brave Grand Field",
+   "Your Green Spirits are unaffected by opposing Purple Spirit/Ultimate effects."
+  ],
+  "brave": {
+   "bp": 4000,
+   "costGe": 5
+  }
+ },
+ {
+  "id": "BS49-082",
+  "mechanics": [
+   "Grand Field"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "During Spirit Brave (When Attacks)",
+   "This Spirit's \"exhausting effects\"/\"heavy exhausting effects\" can only be prevented by Heavy Armor/Ultra Armor.",
+   "During Nexus Brave Grand Field (Your Attack Step)",
+   "(At least 4 cores on this Nexus) Besides via \"Unleash\"-named effects, neither player can move cores from Spirits/Ultimates/Grandwalker Nexuses."
+  ],
+  "brave": {
+   "bp": 6000,
+   "costGe": 4
+  }
+ },
+ {
+  "id": "BS49-083",
+  "mechanics": [
+   "Grand Field"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "During Spirit Brave (When Attacks/Blocks)",
+   "Once per turn, return an opposing Spirit/Ultimate to the Hand.",
+   "Or, put a core from the Void to this Spirit.",
+   "During Nexus Brave Grand Field",
+   "The \"Return opposing Spirit/Ultimate to the Hand\" effects that this Nexus and \"Armored Dragon\" family Spirits you control activate can only be prevented by \"Remains on the Field\" effects."
+  ],
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  }
+ },
+ {
+  "id": "BS49-084",
+  "mechanics": [
+   "Grand Field"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "While braved, this Brave becomes Cost 0.",
+   "During Ultimate Brave (When Attacks)",
+   "If this Ultimate is Yellow-only, by sending one core from your Life to the Void, this Ultimate is unaffected by opposing effects.",
+   "During Nexus Brave Grand Field",
+   "The symbols of every opposing Grandwalker Nexus are treated as Yellow, and the symbol colors can't be changed by any other effects.",
+   "Also, those Symbols are treated as both players' symbols."
+  ],
+  "brave": {
+   "bp": 4000,
+   "costGe": 5
+  }
+ },
+ {
+  "id": "BS49-085",
+  "fxComplete": false,
+  "residual": [
+   "During Spirit Brave (When Attacks/Blocks)",
+   "While braved to a \"Terra Dragon\"/\"Ocean Emperor\" family Spirit, once per turn, by exhausting a Grandwalker Nexus you control, refresh this Spirit.",
+   "During Nexus Brave Grand Field (Opposing Attack Step)",
+   "When an opposing Spirit/Ultimate would attack, unless the opponent sends a core from their Reserve to the Trash, it can't attack.",
+   "This effect doesn't stack."
+  ],
+  "brave": {
+   "bp": 3000,
+   "costGe": 5
+  }
+ },
+ {
+  "id": "BS49-093",
+  "mechanics": [
+   "Type: Flower"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Type: Flower (While on the field, the following effect remains active)",
+   "█ Extra Turns/Steps don't occur for the opponent.",
+   "Flash",
+   "During this turn, give either an opposing Spirit -6000 BP, or an opposing Ultimate -12000 BP.",
+   "When the target is brought to 0 BP by this effect, return it to the deckbottom.",
+   "These effects can only be prevented by \"remain on field\" effects.",
+   "Then, put this card on your Field."
+  ]
+ },
+ {
+  "id": "BS49-095",
+  "mechanics": [
+   "Type: Flower"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Type: Flower (While on the Field, all the following effects remain active)",
+   "█ When you're summoning a \"Fairy\" family Spirit card, fulfill one of its  reduction symbols for each Flower Magic card on your Field.",
+   "█ Your Life can only be reduced by one per turn via opposing effects.",
+   "█ Cards can't be discarded from either deck.",
+   "Main",
+   "Draw a card.",
+   "Then, put this card onto your Field."
+  ]
+ },
+ {
+  "id": "BS49-10THX01",
+  "mechanics": [
+   "Astral Unleash"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "This card's reduction symbols are also treated as Red/Purple/Green/White/Yellow/Blue.",
+   "[LV1][LV2][LV3] (When Attacks)",
+   "Opposing Spirits/Ultimates must block if possible.",
+   "When blocked, compare symbols with the opposing blocking target, and for each Symbol this Spirit has more of, send an opposing Life to the Reserve.",
+   "{{Unleash|2|Astral}} [LV3] (When Attacks)",
+   "This Spirit can't be destroyed by BP comparison.",
+   "Also, by putting two cores from your six-colored Grandwalker Nexuses to any Spirits, this Spirit gains one symbol for each \"Galaxian\"/\"Avatar\" family Spirit you control (Max.",
+   "+3)."
+  ]
+ },
+ {
+  "id": "BS49-10THX02",
+  "mechanics": [
+   "Astral Unleash"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "This card's reduction symbols are also treated as Red/Purple/Green/White/Yellow/Blue.",
+   "[LV1][LV2] (Your Attack Step)",
+   "When your \"Galaxian\"/\"Avatar\" family Spirit attacks, the opponent must block with two Spirits, otherwise they can't block.",
+   "When that Spirit you control is blocked, choose one of the two to battle against.",
+   "{{Unleash|2|Astral}} [LV2] (When Attacks)",
+   "When the opposing Life is reduced by the attack, send an opposing Life to the Trash.",
+   "Also, by putting two cores from your six-colored Grandwalker Nexuses to any Spirits, once per turn, this Spirit refreshes."
+  ]
+ },
+ {
+  "id": "BS49-10THX03",
+  "mechanics": [
+   "Heavy Armor"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "This card's reduction symbols are also treated as Red/Purple/Green/White/Yellow/Blue.",
+   "[LV1][LV2][LV3] {{ha|Red/Purple/White/Blue}}",
+   "This Spirit is unaffected by opposing Red/Purple/White/Blue Spirit/Brave/Nexus/Magic effects.",
+   "{{Unleash|3|Astral}} [LV2][LV3] (Opposing Refresh Step)",
+   "Opposing Spirits/Ultimates can't refresh.",
+   "Also, by putting three cores from your six-colored Grandwalker Nexuses to any Spirits, opposing Grandwalker Nexuses can't refresh."
+  ]
+ },
+ {
+  "id": "BS49-CP02",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 2,
+      "to": "self"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "NO_BURST_BATTLE"
+     },
+     {
+      "do": "BP_PLUS",
+      "n": 15000
+     }
+    ]
+   },
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "all": true,
+      "match": {
+       "color": [
+        "green"
+       ],
+       "mono": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS49-RV004",
+  "mechanics": [
+   "Accel"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When this card is revealed from the Deck, it can be added to your Hand.",
+   "Flash - {{Accel|Cost 3 ()}} Exhaust an opposing Cost 4 or less Spirit. Then, return an opposing exhausted Cost 2 Spirit to the deckbottom. The effects of the Spirit returned by this effect can't activate. After this effect resolves, put this card face-up onto the Removed Zone."
+  ]
+ },
+ {
+  "id": "BS49-RV006",
+  "mechanics": [
+   "Ultra Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "green",
+      "white",
+      "yellow"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "While your Life is at three or less, this card becomes Cost 6.",
+   "[LV2][LV3] (When Attacks/Blocks) When only the opposing Spirit/Ultimate is destroyed by comparing BP, this Spirit can refresh, and if you control any White-only Grandwalker Nexus, send two opposing Lives to their Reserve."
+  ]
+ },
+ {
+  "id": "BS49-RV009",
+  "mechanics": [
+   "Type: Field"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When this card would be discarded/banished from the deck by an opposing effect, put it on your Field before it is put to the Trash/banished.",
+   "Type: Field",
+   "While on the Field, the following effects are active:",
+   "█ Cards can't be discarded from either deck.",
+   "Main",
+   "Draw until you have four cards in Hand.",
+   "Then, put this card on your field."
+  ]
+ },
+ {
+  "id": "BS49-RV010",
+  "mechanics": [
+   "Type: Field"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When this card would be discarded/banished from the deck by an opposing effect, put it on your Field before it is put to the Trash/banished.",
+   "Type: Field",
+   "While on the Field, the following effects are active:",
+   "█ Cards can't be discarded from either deck.",
+   "Flash",
+   "Send a core from any opposing Spirit to their Reserve.",
+   "Then, if the total number of cores in the opposing Life/Field/Reserve/Trash outnumber yours by at least three, send three cores from the opposing Field/Reserve/Trash to the Void.",
+   "Then, put this card on your Field."
+  ]
+ },
+ {
+  "id": "BS49-RV011",
+  "mechanics": [
+   "Type: Field"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When this card would be discarded/banished from the deck by an opposing effect, put it on your Field before it is put to the Trash/banished.",
+   "Type: Field",
+   "While on the Field, the following effects are active:",
+   "█ Cards can't be discarded from either deck.",
+   "Main",
+   "During this turn, when your \"Parasite\"/\"Shell Insect\"/\"Shellman\" family Spirit attacks, put a core from the Void to that Spirit, and during that battle, the opponent can't end the Attack Step via effects.",
+   "Then, put this card on your Field."
+  ]
+ },
+ {
+  "id": "BS49-RV012",
+  "mechanics": [
+   "Type: Field"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When this card would be discarded/banished from the deck by an opposing effect, put it onto your Field before it's discarded/banished.",
+   "Type: Field (While on the Field, the following effect activates)",
+   "█ Cards can't be discarded from either player's deck.",
+   "Flash",
+   "Return an opposing Spirit/Ultimate to the Hand.",
+   "Or, by returning an opposing Nexus to the deckbottom, put a core from the Void to your Trash.",
+   "Then, put this card onto your Field."
+  ]
+ },
+ {
+  "id": "BS49-RV013",
+  "mechanics": [
+   "Type: Field"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When this card would be discarded/banished from the deck by an opposing effect, put it on your Field before it is put to the Trash/banished.",
+   "Type: Field",
+   "While on the Field, the following effects are active:",
+   "█ Cards can't be discarded from either deck.",
+   "█ Your Life can only be reduced by up to one per turn by opposing Spirits/Ultimates with \"can't be blocked\" effects.",
+   "Flash",
+   "Destroy every opposing Spirit/Ultimate with \"can't be blocked\" effects.",
+   "Then, put this card onto your Field."
+  ]
+ },
+ {
+  "id": "BS49-X01",
+  "mechanics": [
+   "Celestial Unleash"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Unleash|2|Celestial}} [LV1][LV2][LV3] (When Attacks) You can send two cores from any of your Red/Blue Grandwalker Nexuses to this Spirit. When you've done so, destroy an opposing Spirit/Ultimate with BP equal or inferior to this Spirit's. Also, if you control any Blue symbols, send two cores from any opposing Grandwalker Nexuses to the Void, and once per turn, this Spirit can refresh.",
+   "[LV2][LV3] (When Attacks) When this Spirit destroys any opposing Spirit/Ultimate, send an opposing Life to their Reserve."
+  ]
+ },
+ {
+  "id": "BS49-X03",
+  "mechanics": [
+   "Unleash"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Unleash|2}} [LV1][LV2] (When Attacks)",
+   "Heavy exhaust up to two opposing Spirits/Ultimates.",
+   "Then, by sending two cores from your Green Grandwalker Nexuses to this Spirit, for each Spirit/Ultimate heavy exhausted by this effect, send an opposing Life to their Reserve.",
+   "heb",
+   "[LV2] (When Attacks)",
+   "The opposing Burst can't activate.",
+   "Also, all of your attacking Spirits gain +15000 BP."
+  ]
+ },
+ {
+  "id": "BS49-X04",
+  "mechanics": [
+   "Unleash"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Unleash|3}} [LV1][LV2][LV3] (When Attacks)",
+   "Return three opposing Spirits/Ultimates to the Hand.",
+   "Then, by sending three cores from your White Grandwalker Nexuses to this Spirit, during this battle, for each three cards on the opposing Hand + Removed Zone, this Spirit gains one White symbol (Max.",
+   "2).",
+   "[LV2][LV3] (When Attacks/Blocks)",
+   "Once per turn, you can put two cores from the Void to either this Spirit, or any \"Hindida\" family Grandwalker Nexuses you control.",
+   "When you've done so, this attacking Spirit can't be blocked."
+  ]
+ },
+ {
+  "id": "BS49-X06",
+  "mechanics": [
+   "Celestial Unleash"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Unleash|2|Celestial}} [LV1][LV2] (When Summoned/Attacks) You can send two cores from any of your Red/Blue Grandwalker Nexuses to this Spirit. When you've done so, destroy two opposing Spirits/Ultimates without the \"Terra Dragon\"/\"Ocean Emperor\" family. If you control any Red symbols, this effect can only be prevented by Heavy Armor/Ultra Armor.",
+   "[LV2] (Your Attack Step) While your \"Terra Dragon\"/\"Ocean Emperor\" family Spirit is attacking, the opponent can't use Magic cards/Accel from their Hand/Removed Zone."
+  ]
+ },
+ {
+  "id": "BS49-X07",
+  "mechanics": [
+   "Grand Field"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "During Spirit Brave {{Unleash|1}} (When Attacks)",
+   "By putting one core from any Grandwalker Nexus you control to this Spirit, discard an opposing Burst.",
+   "During Nexus Brave Grand Field (Your Attack Step)",
+   "(Can't Stack, at least four cores on this Nexus) Every originally Cost 5 or more \"Galaxian\" family Spirit you control gains +5000 BP and an extra Red Symbol."
+  ],
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  }
+ },
+ {
+  "id": "BS49-X08",
+  "mechanics": [
+   "Core Charge"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Core Charge: ◆When you Summon/Advent a target Spirit, you can +1 core to this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+   "[LV1][LV2] This Nexus's symbol is also treated as Green.",
+   "{{gs|3}} [LV1][LV2] Flash - (Either Attack Step) (Send three cores from this Nexus to the Void) Return an opposing exhausted Spirit/Ultimate to the Hand.",
+   "Grand Field [LV2] (Your Attack Step) You can attack simultaneously with two \"Shellman\" family Spirits, each with at most two symbols. The opponent can block one of them, but the other can't be blocked (Both battles conclude at the same time)."
+  ]
+ },
+ {
+  "id": "BS49-X09",
+  "mechanics": [
+   "Core Charge"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DECK_TO_TRASH_CORES",
+      "n": 3,
+      "match": {
+       "anyOf": [
+        {
+         "family": [
+          "Armored Dragon",
+          "Celeste",
+          "Avatar"
+         ],
+         "costGe": 3
+        },
+        {
+         "color": "white",
+         "type": "Brave"
+        }
+       ]
+      },
+      "void": true,
+      "max": 15,
+      "fresh": true
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "match": {
+     "anyOf": [
+      {
+       "family": [
+        "Armored Dragon",
+        "Celeste",
+        "Avatar"
+       ],
+       "costGe": 3
+      },
+      {
+       "color": "white",
+       "type": "Brave"
+      }
+     ]
+    },
+    "actions": [
+     {
+      "do": "ORACLE_CORE",
+      "n": 1,
+      "max": 15
+     }
+    ],
+    "once": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "white"
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": true
+    },
+    "cost": {
+     "nexusToVoid": 2
+    },
+    "actions": [
+     {
+      "do": "GRANDPHOSIS",
+      "bp": 3000
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "if": {
+     "attackStep": true
+    },
+    "cost": {
+     "nexusToVoid": 3
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SELF_OR",
+      "match": {
+       "family": [
+        "Armored Dragon"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS49-X10",
+  "mechanics": [
+   "Core Charge"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "GWrule",
+   "Core Charge: ◆When you Summon/Advent a target Spirit, you can put a core from the Void onto this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void to this Nexus.",
+   "[LV1][LV2] This Nexus' symbol is also treated as Red/Blue.",
+   "{{gs|3}} [LV1][LV2] Flash - (Either Attack Step) (Send three cores from this Nexus to the Void) Ignoring the cost of Braves, destroy an opposing Cost 6 or less Spirit/Ultimate.",
+   "Grand Field [LV2] (Your Attack Step) The opponent can't end the Attack Step via effects. Also, at the end of your \"Terra Dragon\"/\"Ocean Emperor\" family Spirit's blocked battle, send an opposing Life to the Reserve."
+  ]
+ },
+ {
+  "id": "BS49-XX01",
+  "mechanics": [
+   "Unleash"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Attacks)",
+   "You can separate a Brave from a Spirit/Grandwalker Nexus you control and brave it to this Spirit.",
+   "Then, destroy an opposing Spirit/Ultimate with a BP equal or inferior to this Spirit's.",
+   "This effect can only be prevented by Heavy Armor/Ultra Armor.",
+   "{{Unleash|2}} [LV2][LV3] (When Attacks)",
+   "By putting two cores from any of your Red Grandwalker Nexuses to this Spirit, for each Red-only Spirit you control, this Spirit gains +5000 BP."
+  ]
+ },
+ {
+  "id": "BS49-XX02",
+  "mechanics": [
+   "Core Charge"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "GWrule",
+   "Core Charge: ◆When you Summon/Advent a target Spirit/Brave, you can put a core from the Void onto this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same name as this Nexus, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void to this Nexus.",
+   "{{gs|3}} [LV1][LV2] Flash - (Either Attack Step) (Send three cores from this Nexus to the Void) Destroy an opposing 6000 BP or less Spirit/Ultimate. Or, destroy an opposing Nexus.",
+   "Grand Field [LV2] Flash - (Your Attack Step) While your \"Ancient Dragon\" family Spirit is attacking, by exhausting this Nexus, negate the effect of every opposing White Magic/Accel effect that is currently in effect, except for on-Field effects."
+  ]
+ }
+]

@@ -1,0 +1,770 @@
+[
+ {
+  "id": "BS33-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_SYMBOL",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "color": "red",
+    "n": 1,
+    "match": {
+     "name": [
+      "Samurai-Dragon",
+      "Souldragon"
+     ],
+     "type": "Spirit"
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS33-004",
+  "mechanics": [
+   "Showdown"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Showdown (Opposing Start Step) The opponent chooses a Spirit they control and compares BP with this Spirit. Destroy the Spirit(s) with equal or lower BP. When only the opposing Spirit is destroyed, activate the following effect: █ During this turn, the opponent can't summon Cost 4 or less Spirits/Ultimates/Braves."
+  ]
+ },
+ {
+  "id": "BS33-008",
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "cpuSkip": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "AWAKEN"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV3] (When Attacks) When (Soul Core) is put on this Spirit by Awaken, once per turn, destroy an opposing 20000 BP or less Spirit/Ultimate."
+  ]
+ },
+ {
+  "id": "BS33-014",
+  "mechanics": [
+   "Spirit Soul"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{SSoul|Purple}} When you're summoning an Ultimate card, this Spirit gains (an extra Purple Symbol).",
+   "[LV1][LV2][LV3] (Your End Step) Return an Ultimate card from your Trash to the Hand."
+  ]
+ },
+ {
+  "id": "BS33-015",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "ctrl": {
+        "n": 1,
+        "type": "Ultimate",
+        "colors": [
+         "purple"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS33-022",
+  "highSpeed": true,
+  "fxComplete": true
+ },
+ {
+  "id": "BS33-028",
+  "mechanics": [
+   "Bunshin"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] {{Bunshin|2}} (When Summoned) By placing up to two cards from your decktop onto the Field facedown and putting at least one core from the Reserve onto each of them, until the end of the game, they are treated as \"Cost 0/\"Bunshin\" family/LV1: 1 core, 3000 BP/\" Green Bunshin Spirits. (Bunshin Spirits can't be braved/advented onto/switched places with, and are discarded when sent to the …",
+   "[LV2] While is on this Spirit, all your destroyed Bunshin Spirits are added to your Hand."
+  ]
+ },
+ {
+  "id": "BS33-029",
+  "mechanics": [
+   "Soul Drive"
+  ],
+  "summonIf": {
+   "lifeLe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV3][LV4][LV5] (When Attacks) Soul Drive If you banish the (Soul Core) on this Ultimate from the game, put cores from the Void to your Spirits/Ultimates in any way you like, equal to the current total of cores in your Reserve and on your Spirits/Ultimates.",
+   "[LV4][LV5] (When Battles) Exhaust an opposing Spirit/Ultimate."
+  ]
+ },
+ {
+  "id": "BS33-030",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Life is reduced}} Summon this Spirit card without paying the cost.",
+   "[LV1][LV2] {{Bunshin|4}} (When Summoned) By placing up to four cards from your decktop onto the Field facedown and putting at least one core from the Reserve onto them, until the end of the game, they are treated as \"Cost 0/\"Bunshin\" family/LV1: 1 core, 3000 BP/\" Green Bunshin Spirits. (Bunshin Spirits can't be braved, and are discarded when sent to the Hand/Deck.)"
+  ]
+ },
+ {
+  "id": "BS33-034",
+  "mechanics": [
+   "Spirit Soul"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] {{SSoul|White}} When you're summoning an Ultimate card, this Spirit gains (an extra White Symbol).",
+   "[LV1][LV2] When this Spirit is destroyed by opposing effects, by showing an Ultimate card in your Hand to the opponent, put three cores from the Void to this Spirit."
+  ]
+ },
+ {
+  "id": "BS33-035",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit"
+     },
+     {
+      "do": "REVEAL_PICK",
+      "n": 4,
+      "match": {
+       "type": "Ultimate"
+      },
+      "rest": "bottom",
+      "all": true,
+      "if": {
+       "soulPaid": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS33-036",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "types": [
+      "Spirit",
+      "Brave"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 5000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Armored Dragon"
+     ]
+    },
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "srcSoul": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "types": [
+      "Spirit",
+      "Brave"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "colors": [
+     "blue"
+    ],
+    "symbol": true,
+    "color": true
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS33-039",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": true,
+  "burst": {
+   "when": "ALLY_DESTROYED",
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "to": "hand",
+     "kind": "nexus"
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 4000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Machine Beast"
+     ]
+    },
+    "lv": [
+     2
+    ],
+    "if": {
+     "srcSoul": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS33-040",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After an opposing Spirit/Ultimate attacks}} Summon this Spirit card without paying the cost.",
+   "[LV1][LV2][LV3] This Spirit is unaffected by all effects except those of \"Genji\"-named Spirits.",
+   "[LV2][LV3] (Opposing End Step) If your Life wasn't reduced during this turn, you can summon one \"Genji\"-named Spirit card from your Hand, without paying the cost."
+  ]
+ },
+ {
+  "id": "BS33-044",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "alsoMagic": true,
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "SYMBOLS_ZERO_OPP",
+     "pick": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS33-046",
+  "mechanics": [
+   "Catalyze"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Destroyed by the Opponent) By sending a core from your Life to this Spirit, this Spirit remains on the Field, exhausted. Your Bursts can't activate via this effect.",
+   "[LV2] {{catl|Yellow}} (When Attacks) By sending (Soul Core) from this Spirit to your Trash, immediately activate one of your Yellow Soul Bursts."
+  ]
+ },
+ {
+  "id": "BS33-048",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Spirit is depleted/destroyed by the Opponent}} Summon this Spirit card without paying the cost. Then, you can set a card with Burst effect from your Hand/Removed Zone.",
+   "[LV2][LV3] (After Your Burst Activates) By setting a card with a Burst effects from your Hand, send a core from your Trash to your Life."
+  ]
+ },
+ {
+  "id": "BS33-049",
+  "mechanics": [
+   "Soul Drive"
+  ],
+  "summonIf": {
+   "lifeLe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV3][LV4][LV5] (When Attacks) You can summon a Cost 6 or less Yellow Spirit card/Ultimate card from your Hand, without paying the cost. Soul Drive If you banish the (Soul Core) on this Ultimate from the game, also, put cores from the Void to your Life until your Life is six."
+  ]
+ },
+ {
+  "id": "BS33-052",
+  "mechanics": [
+   "Spirit Soul"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] {{SSoul|Blue}} When you're summoning an Ultimate card, this Spirit gains (an extra Blue Symbol).",
+   "[LV1][LV2] (Your Main Step) When your \"Beast Head\" family Spirit/Ultimate is summoned and (Soul Core) was used to pay the summon cost, put a core from the Void to this Spirit."
+  ]
+ },
+ {
+  "id": "BS33-053",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 3,
+      "if": {
+       "selfSoul": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS33-054",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 4
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (Your Attack Step) When your \"Beast Head\" family Spirit/Ultimate effect destroys any opposing Spirit/Ultimate, draw two cards. Then, discard one card from your Hand."
+  ]
+ },
+ {
+  "id": "BS33-058",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After an opposing Spirit's/Brave's (When Summoned) effect resolves}} Draw three cards. Then, discard a card from your Hand. After this effect resolves, summon this Spirit card without paying the cost.",
+   "[LV2][LV3] {{sb|Cost 2~8}} (When Battles) At the end of the battle, by destroying this Spirit, summon a Cost 2~8 Spirit card in the same family as this Spirit from your Hand, without paying the cost."
+  ]
+ },
+ {
+  "id": "BS33-061",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "own",
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "lv": [
+     1,
+     2
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Spirit is Depleted/Destroyed by the Opponent}} Destroy an opposing 10000 BP or less Spirit. After this effect resolves, deploy this Nexus card, without paying the cost.",
+   "[LV2] (Your Draw Step) Increase the number of cards you draw by +1."
+  ]
+ },
+ {
+  "id": "BS33-063",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Spirit is Depleted/Destroyed by the Opponent}} Destroy an opposing exhausted Spirit. After this effect resolves, deploy this Nexus card without paying the cost.",
+   "[LV1][LV2] (When Deployed) Draw a card.",
+   "[LV2] (Your End Step) Send a core from any opposing Spirits to their Reserve."
+  ]
+ },
+ {
+  "id": "BS33-065",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Life is reduced}} Put a core from the Void to your Reserve. After this effect resolves, deploy this Nexus card without paying the cost.",
+   "[LV1][LV2] (When Deployed) Exhaust two opposing Spirits.",
+   "[LV2] (Your End Step) Refresh two Spirits you control."
+  ]
+ },
+ {
+  "id": "BS33-067",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Life is reduced}} Return an opposing Spirit to the Hand. After this effect resolves, deploy this Nexus card without paying the cost.",
+   "[LV1][LV2] Neither player can put cores from the Void to their Life.",
+   "[LV2] (When Destroyed) Return this Nexus to the Hand."
+  ]
+ },
+ {
+  "id": "BS33-069",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After an opposing Spirit's/Brave's (When Summoned) effect resolves}} During this turn, a Spirit you control can't be destroyed. After this effect resolves, deploy this Nexus card without paying the cost.",
+   "[LV1][LV2] (When Deployed) During this turn, all opposing Spirits become LV1.",
+   "[LV2] (Either Attack Step) All battling opposing Spirits get -3000 BP."
+  ]
+ },
+ {
+  "id": "BS33-071",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|S|After the opposing Hand increases via an opposing effect}} Destroy an opposing Cost 8 or more Spirit. After this effect resolves, deploy this card without paying the cost.",
+   "[LV1][LV2] (When Deployed) Put a core from the Void to any of your Nexus.",
+   "[LV2] While your exactly-named \"The LotusMonarch Senju\" is attacking, count this Nexus as being three Nexuses."
+  ]
+ },
+ {
+  "id": "BS33-075",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Life is reduced}}",
+   "During this turn, unless they send one core from the attacking/blocking Spirit/Ultimate to the Void, they can't attack/block.",
+   "Then, by paying the cost, activate this card's Flash effect.",
+   "Flash",
+   "If  (Soul Core) was used to pay the cost, destroy an opposing exhausted Spirit/Ultimate."
+  ]
+ },
+ {
+  "id": "BS33-078",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BP_TARGET",
+     "n": 3000,
+     "to": "pick"
+    },
+    {
+     "do": "BLOCK_EXHAUSTED_TURN",
+     "to": "picked",
+     "if": {
+      "prev": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS33-082",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 3000
+    },
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "LOOT",
+       "draw": 2,
+       "discard": 1
+      },
+      {
+       "do": "DESTROY",
+       "keywords": [
+        "Rush"
+       ],
+       "if": {
+        "soulPaid": true
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "BS33-083",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY_EACH_COST",
+     "costs": [
+      0,
+      3,
+      5
+     ]
+    },
+    {
+     "do": "VOID_TO_RESERVE",
+     "perDestroyed": true,
+     "if": {
+      "prev": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS33-CP01",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Life is reduced}} Summon this card without paying the cost.",
+   "[LV1][LV2][LV3] (After Your Burst Activates) If you don't have a Burst set, you can set a card with Burst effect from your Hand.",
+   "[LV2][LV3] (Start of Opposing Attack Step) By returning a Spirit you control to the Hand, return to Hand any number of opposing Spirits with a total cost up to that of the Spirit returned."
+  ]
+ },
+ {
+  "id": "BS33-CP02",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Life is reduced}} If your Life is three or less, during this turn, give every opposing Spirit/Ultimate -10000 BP. Destroy all opposing Spirits/Ultimates that are brought to 0 BP by this effect. After this effect resolves, summon this Spirit card.",
+   "[LV2][LV3] When opposing Spirits/Ultimates are brought to 0 BP, destroy all those Spirits/Ultimates."
+  ]
+ },
+ {
+  "id": "BS33-CP03",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Spirit is destroyed by the Opponent}}",
+   "Draw two cards.",
+   "Then by paying the cost, activate this card's Flash effect.",
+   "Flash",
+   "Destroy a Brave on an opposing Brave Spirit.",
+   "Or, destroy an opposing Nexus."
+  ]
+ },
+ {
+  "id": "BS33-X01",
+  "mechanics": [
+   "Infinite Blade"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Infinite Blade (Your Attack Step) While there is (Soul Core) on this Spirit, this Spirit can target and attack an opposing Spirit/Ultimate. When you do, this Spirit doesn't exhaust.",
+   "[LV2][LV3] Give all your \"Lord\"/\"Vassal\" family Spirits: \"[Flash] Awaken You can move any number of cores from Spirits you control to this Spirit.\""
+  ]
+ },
+ {
+  "id": "BS33-X02",
+  "mechanics": [
+   "Soul Drive"
+  ],
+  "summonIf": {
+   "lifeLe": 3
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     4
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 3
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV3][LV4] (When Attacks) Soul Drive If you banish the (Soul Core) on this Ultimate from the game, for each level this Ultimate has, send two cores from any opposing Spirits/Ultimates/the opposing Trash to the Void.",
+   "[LV4] (When Attacks) This Ultimate's color and symbol are treated as colorless."
+  ]
+ },
+ {
+  "id": "BS33-X04",
+  "mechanics": [
+   "Ultra Armor"
+  ],
+  "summonIf": {
+   "lifeLe": 3
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     3,
+     4,
+     5
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "purple",
+      "white",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV4][LV5] (When Attacks) Return an opposing Cost 7 or less Spirit/Ultimate to the Hand. Soul Drive If you banish the (Soul Core) on this Ultimate from the game, instead, return all opposing Spirits/Ultimates to the decktop in any order."
+  ]
+ },
+ {
+  "id": "BS33-X05",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Life is reduced}} During this turn, give an opposing Spirit -10000 BP. Destroy the Spirit when this effect brought its BP to 0. After this effect resolves, summon this Spirit card without paying the cost.",
+   "[LV2][LV3] {{catl|Red/White/Yellow}} (When Attacks) By sending (Soul Core) from this Spirit to your Trash, immediately activate one of your Red/White/Yellow Soul Bursts. If the Burst effect activated by this effect only targets one body, change it to all."
+  ]
+ },
+ {
+  "id": "BS33-X06",
+  "mechanics": [
+   "Soul Drive"
+  ],
+  "summonIf": {
+   "lifeLe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV3][LV4] (When Attacks) Destroy an opposing Cost 7 or less Spirit. Soul Drive If you banish the (Soul Core) on this Ultimate from the game, also, the (Opposing Refresh Step) and (Opposing Main Step) do not occur for the opponent on the next turn.",
+   "[LV4] (When Attacks) Destroy an opposing Cost 7 or less Ultimate."
+  ]
+ }
+]

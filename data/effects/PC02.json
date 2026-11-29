@@ -1,0 +1,20 @@
+[
+ {
+  "id": "PC02-RV002",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BP_MINUS",
+     "n": 5000,
+     "zeroDestroy": true
+    }
+   ]
+  }
+ }
+]

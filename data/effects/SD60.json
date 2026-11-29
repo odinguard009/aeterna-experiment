@@ -1,0 +1,74 @@
+[
+ {
+  "id": "SD60-007",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] The color and symbol of this Brave in Spirit condition are also treated as White.",
+   "During Brave (When Attacks) Destroy an opposing Spirit with two cores or less on it. {{Rush|White}} (While you have a White symbol, the following effect activates next) (White Core): Put a core from the Void to any Purple/White \"Proximate\"/\"Astroblazer\" family Spirit you control."
+  ],
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "SD60-RV001",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2,
+      "if": {
+       "counterGe": 3
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "SD60-RV002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "EXTRA_SYMBOL",
+    "color": "white",
+    "n": 2,
+    "if": {
+     "step": "MAIN"
+    }
+   }
+  ]
+ },
+ {
+  "id": "SD60-TX01",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "SD60-TX01B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Attacks)",
+   "Send two cores from an opposing Spirit/Ultimate to the Trash.",
+   "Then, if you have one counter or more, draw a card.",
+   "[LV2][LV3] Rebirth5",
+   "When this Spirit attacks, if you have a Purple/White Mirage set, this Spirit can be flipped."
+  ]
+ }
+]

@@ -1,0 +1,14 @@
+[
+ {
+  "id": "P15-25",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Attacks)",
+   "Once per turn, by sending a core from your Life to your Trash, refresh this Spirit. Your Burst can't activate via this effect."
+  ]
+ }
+]

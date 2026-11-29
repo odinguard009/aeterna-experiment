@@ -1,0 +1,1640 @@
+[
+ {
+  "id": "BS10-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "TREAT_LV3",
+    "to": "self",
+    "if": {
+     "ctrl": {
+      "type": "Spirit",
+      "braved": true
+     }
+    },
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS10-003",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpEqSelf": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS10-005",
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "cpuSkip": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "AWAKEN"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "MUST_BLOCK",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS10-006",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "typeAny": [
+        "Spirit",
+        "Brave"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS10-008",
+  "mechanics": [
+   "Clash"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "MUST_BLOCK",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When Braved [LV2] At the end of your turn, refresh all your Spirits with Clash, and your Attack Step and End Step occur each once more in order. This effect can only be used once per turn."
+  ]
+ },
+ {
+  "id": "BS10-010",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "all": true,
+      "bpLe": 3000
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 5000
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS10-013",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS10-014",
+  "mechanics": [
+   "Immortality"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Immortality|Cost 4}} (Either Attack Step) When your Cost 4 Spirit is destroyed, you can summon this Spirit card from the Trash.",
+   "[LV2] When this Spirit is destroyed by opposing Spirit effects, send all cores from the Spirit who activated the effect to the opposing Trash."
+  ]
+ },
+ {
+  "id": "BS10-016",
+  "mechanics": [
+   "Curse"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "CURSE"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS10-018",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 3,
+      "nexus": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS10-020",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "perSource": "own",
+      "perMatch": {
+       "type": "Spirit",
+       "family": "Astral Soul"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS10-023",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS10-025",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS10-026",
+  "mechanics": [
+   "High Speed"
+  ],
+  "highSpeed": true,
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     1,
+     2
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "oppChooses": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS10-030",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "per": {
+     "type": "Spirit",
+     "family": "Shellman"
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS10-032",
+  "mechanics": [
+   "Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 3000
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "from": {
+     "colors": [
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS10-033",
+  "effects": [
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS10-034",
+  "mechanics": [
+   "Ice Wall"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] {{iw|Red/Purple}} (Opposing Turn) When the opponent uses any Red/Purple Magic effects, by exhausting this Spirit, negate that effect.",
+   "[LV1][LV2] (Opposing Attack Step) When your Life is reduced, this Spirit refreshes."
+  ]
+ },
+ {
+  "id": "BS10-035",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit"
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_LOST",
+    "lv": [
+     2
+    ],
+    "match": {
+     "family": [
+      "Astral Soul"
+     ]
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS10-037",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Nexus",
+      "Magic"
+     ]
+    },
+    "match": {
+     "family": [
+      "Machine Beast"
+     ]
+    }
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 5000
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS10-038",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "bpLe": 4000,
+      "all": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS10-040",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Flying Fish"
+     ]
+    },
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "bp": 1000,
+    "to": "self",
+    "per": {
+     "type": "Spirit",
+     "family": "Flying Fish"
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS10-041",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "DESTROY_SELF"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS10-042",
+  "mechanics": [
+   "Brilliance"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BRILLIANCE"
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "match": {
+       "keyword": "Assault"
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS10-043",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_DIED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "step": "ATTACK"
+    },
+    "match": {
+     "costIn": [
+      2
+     ]
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS10-049",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "type": "Magic"
+      },
+      "anyType": true
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "to": "self",
+    "perHand": true,
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS10-050",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "keyword": "Holy Life"
+    },
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS10-053",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NEXUS_SAFE_OPP",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "color": "blue"
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS10-054",
+  "mechanics": [
+   "Crush"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": "lv"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "ASSAULT",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS10-059",
+  "mechanics": [
+   "Assault"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "While you control any Nexus, this Spirit card in Hand becomes Cost 4.",
+   "[LV1][LV2] {{Assault|1}} (When Attacks) This Spirit can, up to once per turn, be refreshed by exhausting one of your Nexuses."
+  ]
+ },
+ {
+  "id": "BS10-060",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "MILL_OPP",
+      "n": 12
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS10-061",
+  "brave": {
+   "bp": 2000
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 2000,
+      "to": "own"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DESTROY_TOTAL",
+      "total": 3000
+     }
+    ],
+    "braved": true
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS10-062",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "mechanics": [
+   "Clash"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) Destroy two opposing 4000 BP or less Spirits. Or, destroy an opposing 4000 BP or less Spirit and an opposing Nexus.",
+   "When Braved Clash (When Attacks) The opponent must block with their Spirits if possible. However, Ultimates don't have to block."
+  ]
+ },
+ {
+  "id": "BS10-063",
+  "brave": {
+   "bp": 4000,
+   "costGe": 5
+  },
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "BATTLE_WIN",
+    "attackingOnly": true,
+    "actions": [
+     {
+      "do": "DESTROY_SAME_FAMILY"
+     }
+    ],
+    "braved": true
+   }
+  ]
+ },
+ {
+  "id": "BS10-064",
+  "brave": {
+   "bp": 2000
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "exhaustedOnly": true
+     }
+    ],
+    "braved": true
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS10-065",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Brave Attacks) When only the opposing Spirit is destroyed by comparing BP, send all cores on the destroyed Spirit to the Void."
+  ]
+ },
+ {
+  "id": "BS10-066",
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) Send two cores from an opposing Spirit to their Reserve. When the number of cores on that Spirit is brought to 0 by this effect, draw a card.",
+   "When Braved (When Attacks) Send a core from any opposing non-braved Spirit to their Reserve."
+  ]
+ },
+ {
+  "id": "BS10-067",
+  "brave": {
+   "bp": 2000
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "BATTLE_WIN",
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "braved": true
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS10-068",
+  "brave": {
+   "bp": 2000,
+   "costGe": 4
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ],
+    "braved": true
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS10-069",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "mechanics": [
+   "Whirlwind"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When Braved {{ww|2}} (When Attacks) When this Spirit is blocked, the opponent exhausts two Spirits they control."
+  ]
+ },
+ {
+  "id": "BS10-070",
+  "brave": {
+   "bp": 2000
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit"
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When Braved (Opposing Attack Step) When an opposing non-braved Spirit attacks, refresh this Spirit."
+  ]
+ },
+ {
+  "id": "BS10-071",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "braved": true,
+    "from": {
+     "colors": [
+      "red",
+      "purple"
+     ],
+     "types": [
+      "Spirit",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS10-072",
+  "brave": {
+   "bp": 3000,
+   "costGe": 5
+  },
+  "effects": [
+   {
+    "trigger": "BATTLE_WIN",
+    "blockingOnly": true,
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ],
+    "braved": true
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) During this turn, all the (When Blocks) effects of your Spirits now activate as (When Attacks)."
+  ]
+ },
+ {
+  "id": "BS10-073",
+  "brave": {
+   "bp": 2000
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) During this turn, all your Spirits can't be blocked by opposing LV2 Spirits.",
+   "[When Braved] (When this Spirit Brave Attacks) When the battle resolves, compare the LVs instead of the BPs. Spirit with the lower LV is destroyed. If the LVs are the same, both Spirits are destroyed."
+  ]
+ },
+ {
+  "id": "BS10-074",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Battles) Exhaust every opposing Nexus. Effects of all exhausted Nexuses can't activate."
+  ]
+ },
+ {
+  "id": "BS10-075",
+  "brave": {
+   "bp": 3000,
+   "costGe": 5
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ],
+    "braved": true
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS10-076",
+  "brave": {
+   "bp": 2000
+  },
+  "mechanics": [
+   "Assault"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) You can deploy a Blue Nexus card from your Hand, without paying the cost.",
+   "When Braved {{Assault|1}} (When Brave Attacks) This Spirit can, up to once per turn, be refreshed by exhausting a Nexus you control."
+  ]
+ },
+ {
+  "id": "BS10-077",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Battles) When the opponent would use a Magic effect, unless the opponent pay two extra costs, they can't use it."
+  ]
+ },
+ {
+  "id": "BS10-078",
+  "brave": {
+   "bp": 4000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (Your Attack Step) Treat this Spirit as being on its highest Level."
+  ]
+ },
+ {
+  "id": "BS10-088",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_BLOCKS",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "noText": true
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "subject"
+     }
+    ]
+   },
+   {
+    "trigger": "OPP_ATTACKS",
+    "lv": [
+     2
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "all": true,
+      "match": {
+       "noText": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS10-089",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "START_STEP",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "nexus"
+     }
+    ]
+   },
+   {
+    "trigger": "OPP_DRAWS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "if": {
+     "oppTurn": true,
+     "outsideDraw": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS10-097",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BP_PLUS",
+     "n": 1000,
+     "to": "own",
+     "battle": "attacking"
+    },
+    {
+     "do": "BP_PLUS",
+     "n": 3000,
+     "to": "own",
+     "battle": "attacking",
+     "match": {
+      "hasBrave": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS10-098",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 2000
+    },
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "CHOOSE_ONE",
+       "options": [
+        [
+         {
+          "do": "DRAW",
+          "n": 2
+         }
+        ],
+        [
+         {
+          "do": "RETURN_TRASH",
+          "anyType": true,
+          "match": {
+           "type": "Spirit"
+          }
+         }
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS10-099",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY_EVERY",
+     "bpLe": 4000
+    }
+   ]
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS10-100",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 1000
+    },
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "RETURN_TRASH",
+       "anyType": true,
+       "match": {
+        "type": "Brave"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS10-102",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "OPP_CORES_TO_RESERVE",
+     "targets": 1,
+     "each": 1,
+     "untilOne": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS10-104",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "EXHAUST_OPP",
+        "n": 1
+       }
+      ],
+      [
+       {
+        "do": "EXHAUST_OPP",
+        "n": 3,
+        "costLe": 4
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS10-105",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY_OWN",
+     "match": {
+      "type": "Spirit",
+      "costGe": 3
+     }
+    },
+    {
+     "do": "VOID_TO_RESERVE",
+     "n": 3,
+     "if": {
+      "prev": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS10-106",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BP_PLUS",
+     "n": 2000,
+     "to": "own",
+     "battle": "blocking"
+    },
+    {
+     "do": "BP_PLUS",
+     "n": 3000,
+     "to": "own",
+     "battle": "blocking",
+     "match": {
+      "hasBrave": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS10-108",
+  "trashUnaffected": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 3000
+  },
+  "fxComplete": false,
+  "residual": [
+   "Main Until (Your End Step) occurs for three times: cards can't be discarded from either decks; Attack Step doesn't occur for both players; and cores from the Void/Reserve can't be put to Life. After this effect resolves, put three cores from the Void next to your deck, and send one core to the Void on each of (Your End Step). Besides via this effect, these cores can't be used."
+  ]
+ },
+ {
+  "id": "BS10-109",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 2000
+    },
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "RETURN_TRASH",
+       "match": {
+        "type": "Spirit",
+        "keyword": "Holy Life"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS10-111",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 3000
+    },
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "BOTH_RESET_HAND",
+       "n": 4
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS10-112",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 3000
+    },
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "DEPLOY_TRASH",
+       "match": {
+        "type": "Nexus"
+       }
+      },
+      {
+       "do": "RETURN_TRASH",
+       "match": {
+        "type": "Nexus"
+       },
+       "n": 1
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS10-113",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "GRANT_FX",
+       "to": "all",
+       "until": "turn",
+       "match": {
+        "family": [
+         "Fighting Spirit",
+         "Astral Soul"
+        ]
+       },
+       "fx": {
+        "trigger": "ALLY_LIFE_HIT",
+        "self": true,
+        "actions": [
+         {
+          "do": "MILL_OPP",
+          "n": 10
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 3000
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS10-114",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 4000
+    },
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "DESTROY",
+       "match": {
+        "type": "Brave"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS10-X01",
+  "mechanics": [
+   "Ultra Awaken"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3][LV4] Neither player can remove cores from this Spirit.",
+   "[LV1][LV2][LV3][LV4] Flash - Ultra Awaken You can put any number of cores from your Spirits to this Spirit. When any core is put via this effect, refresh this Spirit.",
+   "[LV4] (When Attacks) During this battle, cores of all opposing destroyed Spirits are sent to the Void, not the Reserve."
+  ]
+ },
+ {
+  "id": "BS10-X04",
+  "effects": [
+   {
+    "trigger": "OPP_ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "noUlt": true
+    },
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2][LV3] (When Blocks) When only the opposing Spirit is destroyed via BP comparison, return all opposing Spirits with BP inferior to that Spirit's to the Hand.",
+   "When Braved [LV3] (Opposing Attack Step) At the start of the step, target an opposing non-brave Spirit. That Spirit must attack if possible."
+  ]
+ }
+]

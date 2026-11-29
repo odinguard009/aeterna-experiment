@@ -1,0 +1,85 @@
+[
+ {
+  "id": "PB08-001",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) You can destroy an opposing Nexus.",
+   "[LV2] This exhausted Spirit is unaffected by opposing Spirit/Magic effects."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "purple",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "PB08-008",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) Draw a card.",
+   "[LV1][LV2] When this Spirit would leave the Field due to an opposing effect, by discarding a \"Kaiju\"/\"Seijin\"/\"Zetton\"-named card from your Hand, it remains on the Field, exhausted."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "red",
+    "lv": [
+     2
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "PB08-012",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) You can pay two costs to summon a \"Kaiju\"-named Spirit card from your Hand/Trash.",
+   "[LV2] (When Attacks) Send two cores from any opposing Spirits to the Reserve."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "red",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "PB08-013",
+  "fxComplete": false,
+  "residual": [
+   "During Spirit Brave (When Attacks) Send two cores from an opposing Spirit to the Reserve, and when depletes, draw a card.",
+   "During Nexus Brave {{gs|3}} Flash - (Your Attack Step) (Once per Turn: Same Name, send three cores from this Nexus to the Void) Summon a \"Kaiju\"/\"Seijin\"/\"Zetton\" from your Trash, without paying the cost."
+  ],
+  "brave": {
+   "bp": 7000,
+   "costGe": 3
+  }
+ }
+]

@@ -1,0 +1,51 @@
+[
+ {
+  "id": "BSC23-041",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Destroyed by the Opponent)",
+   "Return a Magic card from your Trash to the Hand."
+  ]
+ },
+ {
+  "id": "BSC23-042",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Attacks)",
+   "By sending (Soul Core)(Soul Core) from this Spirit to your Trash, refresh another Spirit you control with the same team as this Spirit."
+  ]
+ },
+ {
+  "id": "BSC23-043",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When your Spirits On Stage, you can summon this card from the Hand, without paying the cost.",
+   "During Brave",
+   "This Spirit, and all Spirits you control with the same team as it, gain +3000 BP."
+  ]
+ },
+ {
+  "id": "BSC23-044",
+  "brave": {
+   "bp": 5000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Brave (When Attacks)",
+   "This Spirit gains +5000 BP. Also, while braved to a \"Diva\" family Spirit, return an opposing Nexus to the deckbottom."
+  ]
+ }
+]

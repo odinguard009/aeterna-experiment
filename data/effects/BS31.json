@@ -1,0 +1,1385 @@
+[
+ {
+  "id": "BS31-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 6000,
+      "if": {
+       "selfSoul": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS31-003",
+  "mechanics": [
+   "True-Clash"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] While there is (Soul Core) on this Spirit, every \"War Dragon\" family Spirit you control gets +4000 BP.",
+   "[LV2][LV3] True-Clash (When Attacks) Opposing Spirits/Ultimates must block if possible."
+  ]
+ },
+ {
+  "id": "BS31-004",
+  "mechanics": [
+   "True-Clash"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (Your Attack Step) When your Spirit activates True-Clash/ Consecutive Blade, you can choose the Spirits/Ultimates the opponent blocks with. When you do, you can also target opposing exhausted Spirits/Ultimates.",
+   "[LV2] True-Clash (When Attacks) The opponent must block with their Spirits/Ultimates if possible."
+  ]
+ },
+ {
+  "id": "BS31-005",
+  "mechanics": [
+   "True-Clash"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3 True-Clash (When Attacks) The opponent must block with Spirits/Ultimates if possible.",
+   "[LV2][LV3] (Your Attack Step) When your \"War Dragon\" family Spirit is blocked by opposing Ultimates, that Spirit gets +10000 BP."
+  ]
+ },
+ {
+  "id": "BS31-006",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 4000
+     },
+     {
+      "do": "DESTROY",
+      "nexus": true,
+      "if": {
+       "selfSoul": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS31-008",
+  "mechanics": [
+   "Awaken"
+  ],
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "cpuSkip": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "AWAKEN"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2][LV3] (Either Attack Step) When (Soul Core) is sent to this Spirit via Awaken, once per turn, this Spirit refreshes, and during this turn, it gains +5000 BP."
+  ]
+ },
+ {
+  "id": "BS31-011",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "all": true,
+      "bpLe": 5000
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "bp": 10000,
+    "to": "own",
+    "if": {
+     "selfSoul": true
+    },
+    "match": {
+     "family": [
+      "War Dragon"
+     ]
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS31-012",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 8000,
+      "n": 2
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "if": {
+     "selfSoul": true
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "match": {
+       "type": "Ultimate",
+       "bpLe": 20000
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS31-013",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "alsoDepleted": true,
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS31-014",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "if": {
+       "soulPaid": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS31-016",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1
+     },
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "type": "Spirit",
+       "color": "purple"
+      },
+      "if": {
+       "selfSoul": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS31-019",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2][LV3] (When Attacks) If there is (Soul Core) on this Spirit, you can discard four cards from your decktop. For each Spirit card among them, send a core from an opposing Spirit/Ultimate to their Reserve."
+  ]
+ },
+ {
+  "id": "BS31-021",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "alsoDepleted": true,
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "total": 3
+     },
+     {
+      "do": "DRAW",
+      "n": 3,
+      "if": {
+       "selfSoul": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS31-025",
+  "highSpeed": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "self",
+    "if": {
+     "selfSoul": true
+    },
+    "lv": [
+     1,
+     2
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS31-029",
+  "mechanics": [
+   "High Speed"
+  ],
+  "highSpeed": true,
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     },
+     {
+      "do": "CORE_TO_SELF",
+      "n": 1,
+      "if": {
+       "soulPaid": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS31-030",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "bp": 4000,
+    "to": "self",
+    "if": {
+     "soulInReserve": true
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS31-038",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit"
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "if": {
+       "selfSoul": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS31-039",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "bp": 5000,
+    "to": "self",
+    "if": {
+     "selfSoul": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS31-041",
+  "mechanics": [
+   "Ultra Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "colors": [
+      "purple",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "from": {
+     "colors": [
+      "purple",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    },
+    "match": {
+     "family": [
+      "Genji"
+     ]
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS31-042",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_HAND_UP",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "oppTurn": true
+    },
+    "actions": [
+     {
+      "do": "OPP_DISCARD",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS31-043",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (Opposing Turn) This Spirit gets +4000 BP.",
+   "[LV3] (When Attacks) By sending (Soul Core) from this Spirit to your Trash, this Spirit can't be blocked by opposing Spirits."
+  ]
+ },
+ {
+  "id": "BS31-049",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "family": [
+        "Youkai"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS31-053",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "type": "Magic",
+       "noBurst": true
+      },
+      "rest": "bottom",
+      "if": {
+       "soulPaid": false
+      }
+     },
+     {
+      "do": "REVEAL_PICK",
+      "n": 6,
+      "match": {
+       "type": "Magic",
+       "noBurst": true
+      },
+      "rest": "bottom",
+      "if": {
+       "soulPaid": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS31-054",
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "family": [
+      "Youkai"
+     ],
+     "noUlt": true
+    },
+    "if": {
+     "selfSoul": true,
+     "step": "MAIN",
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS31-058",
+  "mechanics": [
+   "Dispersion"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{Disp|2}} (When Battles) When you use a Magic card that targets one opposing Spirit/Ultimate, change the number of targets to two.",
+   "[LV2][LV3] (When Battles) When you use a Magic card, return an opposing Spirit/Ultimate with a cost equal or inferior to the original cost of that Magic card to the Hand."
+  ]
+ },
+ {
+  "id": "BS31-064",
+  "mechanics": [
+   "Crush"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": "lv"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS31-073",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 4000
+     }
+    ],
+    "braved": true
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS31-074",
+  "brave": {
+   "bp": 3000,
+   "costGe": 1
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) Destroy three opposing 4000 BP or less Spirits/Ultimates. If (Soul Core) was used to pay the summon cost, also, destroy an opposing braved Brave.",
+   "[When Braved] True-Clash (When Attacks) The opponent must block with their Spirit/Ultimate if possible."
+  ]
+ },
+ {
+  "id": "BS31-075",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave card in Trash is treated as Cost 2.",
+   "[When Braved] (When Attacks) You can target and attack an exhausted opposing Spirit. If there is (Soul Core) on this Spirit, also, destroy an opposing braved Brave."
+  ]
+ },
+ {
+  "id": "BS31-076",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) Send cores from an opposing Spirit to their Reserve until only one remains on it.",
+   "When Braved (When Battles) By discarding a card from your Hand, send a core from any opposing Spirit to their Reserve."
+  ]
+ },
+ {
+  "id": "BS31-077",
+  "brave": {
+   "bp": 2000,
+   "costGe": 3
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "NO_BURST_BATTLE",
+      "if": {
+       "selfSoul": true
+      }
+     }
+    ],
+    "braved": true
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS31-078",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Attacks) Exhaust an opposing Spirit. While there is (Soul Core) on this Spirit, also, when only the opposing Spirit is destroyed by comparing BP, refresh this Spirit."
+  ]
+ },
+ {
+  "id": "BS31-079",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "mechanics": [
+   "Ultra Armor"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When Braved {{ua|White/Yellow}} This Spirit is unaffected by opposing White/Yellow Spirit/Ultimate/Nexus/Magic effects.",
+   "When Braved While (Soul Core) is on this Spirit, this Spirit gains {{ua|Purple}}."
+  ]
+ },
+ {
+  "id": "BS31-080",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "mechanics": [
+   "Ultra Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "bpLe": 6000
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "braved": true,
+    "from": {
+     "colors": [
+      "green",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS31-081",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When your \"Youkai\" family Spirit is destroyed, you can summon this Brave card from the Hand, without paying the cost.",
+   "[LV1] (When Summoned) If (Soul Core) was used to pay the summon cost, draw a card."
+  ]
+ },
+ {
+  "id": "BS31-082",
+  "brave": {
+   "bp": 2000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) Return a \"War Princess\" family Spirit card, or a Yellow Magic card from your Trash to the Hand.",
+   "When Braved (When Attacks) When you use a Magic card, after its effect resolves, this Spirit's symbol becomes two Yellow symbols."
+  ]
+ },
+ {
+  "id": "BS31-083",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Attacks) Discard a card from the opposing decktop. When a Cost 6 or more card is discarded by this effect, refresh this Spirit."
+  ]
+ },
+ {
+  "id": "BS31-084",
+  "brave": {
+   "bp": 4000,
+   "costGe": 1
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) Draw two cards. Then, discard two cards from your Hand. If (Soul Core) was used to pay the summon cost, this effect draws +1 cards.",
+   "When Braved (When Battles) This Spirit gains +4000 BP."
+  ]
+ },
+ {
+  "id": "BS31-096",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Fighting Spirit"
+     ]
+    },
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "step": "ATTACK"
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2] (Your Attack Step) When cards are discarded from the opposing deck due to the (When Attacks) effect of your Spirit with on it, discard five cards from the opposing decktop."
+  ]
+ },
+ {
+  "id": "BS31-097",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BP_PLUS",
+     "n": 3000,
+     "to": "own"
+    },
+    {
+     "do": "BP_PLUS",
+     "n": 3000,
+     "to": "own",
+     "match": {
+      "hasSoul": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS31-098",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY_BRAVE"
+    },
+    {
+     "do": "DESTROY",
+     "bpLe": 7000,
+     "if": {
+      "soulPaid": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS31-099",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 4000
+    },
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "DRAW",
+       "n": 2
+      },
+      {
+       "do": "DRAW",
+       "n": 1,
+       "if": {
+        "soulPaid": true
+       }
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS31-102",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "OPP_CORES_TO_RESERVE",
+     "targets": 1,
+     "each": 1
+    },
+    {
+     "do": "OPP_CORES_TO_RESERVE",
+     "targets": 1,
+     "each": 1,
+     "if": {
+      "soulPaid": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS31-104",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "EXHAUST_OPP",
+     "n": 1,
+     "noSoul": true
+    },
+    {
+     "do": "BP_TARGET",
+     "n": 5000,
+     "to": "pick"
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS31-106",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "BOUNCE_OPP",
+       "to": "deckBottom",
+       "kind": "nexus"
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "REFRESH_SPIRIT",
+       "if": {
+        "soulPaid": true
+       }
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS31-108",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "to": "hand",
+     "kind": "spirit",
+     "match": {
+      "type": "Spirit"
+     },
+     "if": {
+      "soulPaid": false
+     }
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "to": "hand",
+     "kind": "spirit",
+     "if": {
+      "soulPaid": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS31-109",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "once": true,
+   "actions": [
+    {
+     "do": "REFRESH_SPIRIT",
+     "match": {
+      "color": "yellow"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS31-112",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 3000
+    },
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "DRAW",
+       "n": 3
+      },
+      {
+       "do": "DISCARD_HAND",
+       "n": 2,
+       "if": {
+        "not": {
+         "ctrl": {
+          "type": "Spirit",
+          "name": [
+           "WisdomKing",
+           "Douji"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "do": "DISCARD_HAND",
+       "n": 1,
+       "if": {
+        "ctrl": {
+         "type": "Spirit",
+         "name": [
+          "WisdomKing",
+          "Douji"
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS31-CP01",
+  "mechanics": [
+   "True-Clash"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (Your Attack Step) While (Soul Core) is on this Spirit, when your \"Lord\"/\"Vassal\" family Spirit is blocked by an opposing 5000 BP or less Spirit, or an opposing 15000 BP or less Ultimate, send an opposing Life to their Reserve.",
+   "[LV2] True-Clash (When Attacks) The opponent must block with their Spirits/Ultimates if possible."
+  ]
+ },
+ {
+  "id": "BS31-CP02",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "family": [
+        "Vassal"
+       ]
+      },
+      "from": "trash",
+      "costLe": 6,
+      "if": {
+       "soulPaid": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS31-CP05",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Vassal"
+       ]
+      },
+      "from": "hand",
+      "if": {
+       "selfSoul": true
+      },
+      "costLe": 6
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS31-CP06",
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "family": [
+      "Vassal"
+     ],
+     "noUlt": true
+    },
+    "if": {
+     "selfSoul": true,
+     "step": "MAIN",
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS31-X01",
+  "mechanics": [
+   "Consecutive Blade"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3][LV4] (When Summoned) Destroy all opposing 20000 BP or less Ultimates.",
+   "[LV1][LV2][LV3][LV4] Consecutive Blade (When Attacks) By sending (Soul Core) from this Spirit to your Trash, the opponent must block with two of their Spirits/Ultimates if possible, and simultaneously battle this Spirit.",
+   "[LV2][LV3][LV4] (When Attacks) For each opposing Spirit destroyed by comparing BP via Consecutive Blade, send an opposing Life to the Reserve."
+  ]
+ },
+ {
+  "id": "BS31-X03",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2][LV3] (When Attacks/Blocks) By sending the (Soul Core) from this Spirit to your Reserve, reveal three cards from your decktop. Among them, summon any number of \"Ninja Gale\" family Spirit cards/Brave cards, without paying the cost. Return any remaining cards to the deckbottom in any order."
+  ]
+ },
+ {
+  "id": "BS31-XX02",
+  "mechanics": [
+   "Ultra Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "purple",
+      "green",
+      "white",
+      "yellow",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "While you control any non-White Spirit, this card is Cost 8.",
+   "[LV2] While your Life is one, your White Spirits are unaffected by opposing effects."
+  ]
+ }
+]

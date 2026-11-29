@@ -1,0 +1,1765 @@
+[
+ {
+  "id": "BS39-001",
+  "fxComplete": false,
+  "residual": [
+   "[LV2] When you {{Seal|Seal}}, during this turn, a \"God-King\" family Spirit you control gains an extra Red symbol."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "white",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS39-004",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     }
+    ],
+    "braved": true
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Attacks) You can target and attack an opposing Spirit/Ultimate. When an Ultimate was targeted by this effect, this Spirit gains +10000 BP."
+  ]
+ },
+ {
+  "id": "BS39-005",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 6000
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned) You can reveal three cards from your decktop. Among them, add a \"God-King\" family Spirit card, or an \"Imagine\" family Brave card to the Hand. Discard any remaining cards."
+  ]
+ },
+ {
+  "id": "BS39-009",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After Spirits/Braves are summoned by an opposing effect}} Destroy every opposing Spirit/Brave summoned by the effect which activated this Burst. After this effect resolves, summon this card without paying the cost.",
+   "[LV2][LV3] (Your Attack Step) All your \"God-King\"/\"Ten Crown\" family Spirits gain an extra Red symbol."
+  ]
+ },
+ {
+  "id": "BS39-017",
+  "mechanics": [
+   "Spirit Soul"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] {{SSoul|Ultimate}} When you're summoning an Ultimate card, this Spirit gains (an extra Ultimate Symbol).",
+   "[LV2] While your Soul Core is banished, this Spirit gains +10000 BP and an extra Green symbol."
+  ]
+ },
+ {
+  "id": "BS39-018",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 2
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (Either Main Step) This Spirit gains an extra Blue symbol.",
+   "[LV1][LV2] Neither player can activate Main/Flash effects via the Burst effect of a Magic."
+  ]
+ },
+ {
+  "id": "BS39-019",
+  "mechanics": [
+   "High Speed"
+  ],
+  "highSpeed": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "self": true,
+    "lv": [
+     2
+    ],
+    "if": {
+     "sealed": true
+    },
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS39-020",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1,
+      "if": {
+       "sealed": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 5000,
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "braved": true
+   }
+  ]
+ },
+ {
+  "id": "BS39-021",
+  "mechanics": [
+   "High Speed"
+  ],
+  "highSpeed": true,
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] When your \"Winged Beast\"/\"Imp\" family Spirits are destroyed by the opponent, by paying one cost per destroyed Spirit, they remain on the Field, exhausted."
+  ]
+ },
+ {
+  "id": "BS39-022",
+  "mechanics": [
+   "Rush"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2][LV3] (When Attacks) Opposing Bursts can't activate. {{Rush|Blue}} (While you have a Blue symbol, the following effect activates next) : The opponent can't use Magic cards from their Hand."
+  ]
+ },
+ {
+  "id": "BS39-023",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 2
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (Either Attack Step) When you're summoning a Spirit card with a \"High Speed\"/\"Swift\"-named effect, exhaust an opposing Spirit. For each cost of the Spirit exhausted by this effect, the cost of the Spirit card being summoned gets -1."
+  ]
+ },
+ {
+  "id": "BS39-026",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned/Blocks) By putting a Brave card from your Hand face-up onto the Removed Zone, put a core from the Void to this Spirit."
+  ]
+ },
+ {
+  "id": "BS39-027",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "costLe": 3
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned/Attacks) You can reveal two cards from your decktop. Put any number of \"Imagine\" family Brave cards among them face-up onto the Removed Zone. Return any remaining cards to either the decktop or deckbottom only, in any order."
+  ]
+ },
+ {
+  "id": "BS39-029",
+  "mechanics": [
+   "Ultra Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "green"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "ALLY_BLOCKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Machine Beast"
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "subject": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS39-030",
+  "effects": [
+   {
+    "trigger": "OPP_ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "family": [
+        "Android"
+       ]
+      }
+     }
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned) You can reveal seven cards from your decktop. Among them, put every [The SixthArtifactKing Blion] and \"Imagine\" family Brave cards face-up onto the Removed Zone. Discard any reemaining cards."
+  ]
+ },
+ {
+  "id": "BS39-031",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit"
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When this Spirit card is discarded from deck by your [The SheepTwelveGodKing Glorious-Sheep]'s effect, you can summon it without paying the cost.",
+   "During Seal [LV2][LV3] (Opposing Attack Step) When cards are discarded from your deck, for each two Spirit cards discarded, return an opposing Spirit/Ultimate to the Hand."
+  ]
+ },
+ {
+  "id": "BS39-035",
+  "effects": [
+   {
+    "trigger": "OPP_ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "noUlt": true,
+     "costLe": 3
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] The number of cores on your Spirits can't become less than the LV1 cost due to the opponent."
+  ]
+ },
+ {
+  "id": "BS39-036",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash- {{Accel|Cost 3 ()}} During this turn, give an opposing Spirit -3000 BP. Destroy the Spirit whose BP was brought to 0 by this effect. After this effect resolves, put this card face-up onto the Removed Zone.",
+   "[LV1][LV2][LV3] (Your Main Step) While (Soul Core) is on this Spirit, when Spirits are summoned via your Mealtiply, put a core from the Void to the summoned Spirit."
+  ]
+ },
+ {
+  "id": "BS39-039",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Accel|Cost 4 ()}} Return a Spirit card from your Removed Zone to the Hand. When a Yellow Spirit card is returned by this effect, return an opposing Spirit to the Hand. After this effect resolves, put this card face-up on your Removed Zone.",
+   "During Seal [LV2][LV3] (Your Attack Step) After your Accel effect resolves, during this turn, this Spirit gains an extra Yellow symbol."
+  ]
+ },
+ {
+  "id": "BS39-043",
+  "mechanics": [
+   "Rush"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costIn": [
+       2,
+       4
+      ]
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "if": {
+       "prev": true
+      }
+     },
+     {
+      "do": "REFRESH_SPIRIT",
+      "self": true,
+      "if": {
+       "hasSymbol": "green",
+       "firstAttack": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS39-044",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": 3
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (Your Attack Step) When cards are discarded from the opposing deck due to your \"Roaring Azure\" family Spirit/Ultimate effects, for each three discarded cards, put a core from the Void to any of your Spirits."
+  ]
+ },
+ {
+  "id": "BS39-046",
+  "mechanics": [
+   "Rush"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 5
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "if": {
+       "hasSymbol": "green"
+      }
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "exhaustedOnly": true,
+      "if": {
+       "hasSymbol": "green"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 5
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "if": {
+       "hasSymbol": "green"
+      }
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "exhaustedOnly": true,
+      "if": {
+       "hasSymbol": "green"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "colors": [
+     "green"
+    ],
+    "symbol": true,
+    "color": true
+   }
+  ]
+ },
+ {
+  "id": "BS39-047",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Life is reduced}} Treat the cost of all opposing braved Braves as zero, and destroy all opposing Cost 6 or less Spirits/Ultimates. After this effect resolves, summon this Spirit card without paying the cost.",
+   "During Seal [LV2][LV3] (Your Attack Step) While your \"God-King\"/\"Ten Crown\" family Spirit is attacking, the opponent can't use Magic cards from their Hand."
+  ]
+ },
+ {
+  "id": "BS39-048",
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
+   "[LV1] (When Summoned)",
+   "Destroy every Spirit/Ultimate with Armor/Ultra Armor.",
+   "Or, destroy an opposing 5000 BP or less Spirit."
+  ],
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  }
+ },
+ {
+  "id": "BS39-049",
+  "fxComplete": true,
+  "brave": {
+   "bp": 6000,
+   "costGe": 6
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_BRAVE"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "braved": true
+   }
+  ]
+ },
+ {
+  "id": "BS39-050",
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
+   "When your \"God-King\" family Spirit is summoned, you can return this Brave card from your Trash to the Hand."
+  ],
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  }
+ },
+ {
+  "id": "BS39-051",
+  "fxComplete": true,
+  "brave": {
+   "bp": 6000,
+   "costGe": 6
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "exhaustedOnly": true
+     }
+    ],
+    "braved": true
+   }
+  ]
+ },
+ {
+  "id": "BS39-052",
+  "fxComplete": true,
+  "brave": {
+   "bp": 6000,
+   "costGe": 6
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "exhaustedOnly": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ],
+    "braved": true
+   }
+  ]
+ },
+ {
+  "id": "BS39-053",
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
+   "[LV1] (When Summoned)",
+   "Exhaust two opposing Spirits/Ultimates.",
+   "When Braved on the Left/Right (When Attacks)",
+   "When there are \"Winged Beast\"/\"Imp\" family Spirits braved to the Left and Right of this Brave, by destroying an opposing exhausted Spirit/Ultimate, send an opposing Life to their Reserve."
+  ],
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  }
+ },
+ {
+  "id": "BS39-054",
+  "mechanics": [
+   "Ultra Armor"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust and, while in Spirit form, can't attack nor block.",
+   "During Right Brave {{ua|Green/White/Yellow}}",
+   "This Spirit is unaffected by opposing Green/White/Yellow Spirit/Ultimate/Nexus/Magic effects.",
+   "During Left Brave {{ua|Red/Purple/Blue}}",
+   "This Spirit is unaffected by opposing Red/Purple/Blue Spirit/Ultimate/Nexus/Magic effects."
+  ],
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  }
+ },
+ {
+  "id": "BS39-055",
+  "fxComplete": true,
+  "brave": {
+   "bp": 6000,
+   "costGe": 6
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "nexus"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "match": {
+       "noBrave": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS39-056",
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
+   "When Braved on Right (When Attacks)",
+   "This Spirit gains an extra Yellow symbol, and can't be blocked by opposing LV1/LV2 Spirits and opposing LV3/LV4 Ultimates.",
+   "When Braved on Left (When Attacks)",
+   "By exhausting an opposing Spirit, put a core from the Void to any of your Spirits."
+  ],
+  "brave": {
+   "bp": 3000,
+   "costGe": 8
+  }
+ },
+ {
+  "id": "BS39-057",
+  "fxComplete": true,
+  "brave": {
+   "bp": 6000,
+   "costGe": 6
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "CANT_ATTACK_BLOCK",
+      "n": 1,
+      "turn": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "type": "Magic",
+       "color": [
+        "yellow"
+       ]
+      },
+      "anyType": true
+     }
+    ],
+    "braved": true
+   }
+  ]
+ },
+ {
+  "id": "BS39-058",
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
+   "During Left/Right Brave (When Attacks)",
+   "Treat this Spirit as being on its highest level.",
+   "Also, when there are \"Fusion Beast\"/\"Blade Beast\" family Spirits braved to both the left and right of this Brave, look at the entire opposing Hand, and discard a Spirit card among them."
+  ],
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  }
+ },
+ {
+  "id": "BS39-059",
+  "fxComplete": true,
+  "brave": {
+   "bp": 6000,
+   "costGe": 6
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 3
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 3
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 2,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "braved": true
+   }
+  ]
+ },
+ {
+  "id": "BS39-060",
+  "effects": [
+   {
+    "trigger": "OWN_LIFE_HIT",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 1,
+      "match": {
+       "family": [
+        "God-King",
+        "Ten Crown"
+       ],
+       "type": "Spirit",
+       "color": "red"
+      },
+      "pay": false,
+      "rest": "trash"
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     2
+    ],
+    "match": {
+     "noUlt": true
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS39-066",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 3000
+  },
+  "fxComplete": false,
+  "residual": [
+   "Main During this turn, the cost of all \"TwelveGodKing\"-named Spirit cards in your Hand become the same number as your Lives."
+  ]
+ },
+ {
+  "id": "BS39-070",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "EXHAUST_OPP",
+   "value": 0
+  },
+  "fxComplete": false,
+  "residual": [
+   "(Once per Turn: Same Name) During your End Step, return an exactly-named \"Chase Ride\" from your Trash to the Hand."
+  ]
+ },
+ {
+  "id": "BS39-071",
+  "mechanics": [
+   "Burst"
+  ],
+  "burst": {
+   "when": "OPP_ATTACK",
+   "actions": [
+    {
+     "do": "EXHAUST_OPP",
+     "n": 1
+    },
+    {
+     "do": "REFRESH_SPIRIT",
+     "if": {
+      "prev": true
+     }
+    }
+   ],
+   "thenFlash": true
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "EXHAUST_OPP",
+     "n": 3
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "to": "deckBottom",
+     "kind": "spirit",
+     "exhaustedOnly": true,
+     "if": {
+      "controlName": "Gale-Phoenix"
+     }
+    }
+   ]
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "BS39-072",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BLOCK_EXHAUSTED_TURN",
+     "to": "pick",
+     "battle": true
+    },
+    {
+     "do": "WIN_RIDER",
+     "draw": 2,
+     "battle": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS39-073",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "to": "hand",
+     "kind": "spirit"
+    }
+   ]
+  },
+  "fxComplete": false,
+  "residual": [
+   "During (Your End Step), by returning this Magic card from your Trash to the Hand, put a Brave card from your Hand face-up onto the Removed Zone."
+  ]
+ },
+ {
+  "id": "BS39-075",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REFRESH_SPIRIT",
+     "all": true,
+     "drawGe": 3,
+     "match": {
+      "costIn": [
+       2
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS39-RV001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 5000
+     },
+     {
+      "do": "DESTROY_BRAVE",
+      "if": {
+       "sealed": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "ATTACK_SPIRIT"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS39-RV004",
+  "mechanics": [
+   "Immortality"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "IMMORTALITY",
+    "to": "self",
+    "costIn": [
+     3,
+     5,
+     6
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS39-RV005",
+  "mechanics": [
+   "Immortality"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Immortality|Cost 7/8}} (Either Attack Step) You can summon this Spirit card from the Trash when your Cost 7/8 Spirit is destroyed.",
+   "[LV1][LV2][LV3] (When Destroyed) Send a core from any opposing Spirits to the Trash."
+  ]
+ },
+ {
+  "id": "BS39-RV006",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "During Seal This set card can't be discarded by the opponent.",
+   "{{Burst|After your Spirit is destroyed by the opponent}} If your Life is two or less, besides , send every core from an opposing Spirit/Ultimate to the Void. After this effect resolves, summon this card without paying the cost.",
+   "[LV2][LV3] (Your Attack Step) When your \"God-King\"/\"Dark Snake\" family Spirits are destroyed by BP comparison, they can remain on the Field, refreshed."
+  ]
+ },
+ {
+  "id": "BS39-RV007",
+  "mechanics": [
+   "Accel"
+  ],
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 4,
+    "timing": [
+     "FLASH"
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS39-RV009",
+  "mechanics": [
+   "High Speed"
+  ],
+  "highSpeed": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "braved": true,
+    "actions": [
+     {
+      "do": "NO_BURST_BATTLE"
+     }
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2
+    ],
+    "braved": true,
+    "actions": [
+     {
+      "do": "NO_BURST_BATTLE"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS39-RV011",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "from": {
+     "types": [
+      "Spirit",
+      "Ultimate"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "family": [
+      "God-King",
+      "Ten Crown"
+     ]
+    },
+    "if": {
+     "step": "MAIN",
+     "oppTurn": true
+    },
+    "from": {
+     "types": [
+      "Brave"
+     ]
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS39-RV012",
+  "mechanics": [
+   "Ultra Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "OPP_START_ATTACK",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "CANT_ATTACK_PICK",
+      "match": {
+       "hasBrave": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "from": {
+     "colors": [
+      "green",
+      "white"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS39-RV013",
+  "mechanics": [
+   "Ultra Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "purple",
+      "green"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (Either Attack Step) For both players, Spirits/Ultimates with two or more symbols can only attack once per turn."
+  ]
+ },
+ {
+  "id": "BS39-RV017",
+  "mechanics": [
+   "Trigger Counter"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Trigger Counter When an opposing Ultimate Trigger hits, if this card is in the Hand, you can summon it before the \"When hits\" effect activates. Activate the following effect after the summon.",
+   "█ If the hit card is a Yellow card, treat it as a Guard. When guarded, return a Yellow card from your Trash to the Hand.",
+   "Flash- {{Accel|Cost 4 ()}} Return a Yellow card from your Trash to the Hand. After this effect resolves, put this card onto the Removed Zone."
+  ]
+ },
+ {
+  "id": "BS39-RV018",
+  "mechanics": [
+   "Accel"
+  ],
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 7,
+    "timing": [
+     "FLASH"
+    ],
+    "actions": [
+     {
+      "do": "CANT_ATTACK_BLOCK_ALL",
+      "opp": true
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS39-RV020",
+  "mechanics": [
+   "Trigger Counter"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Trigger Counter When an opposing Ultimate Trigger hits, if this Spirit card is in the Hand, you can summon it before the \"When hits\" effect activates. Activate the following effect after the summon.",
+   "█ If the hit card is a Blue card, treat it as a Guard. When you've guarded, for each cost of the Ultimate which activated the Ultimate Trigger, discard one card from the opposing decktop."
+  ]
+ },
+ {
+  "id": "BS39-RV021",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "The symbol of this card in your Removed Zone is also treated as a symbol on the Field.",
+   "Flash- {{Accel|Cost 5 ()}} Destroy up to three opposing Cost 3 or less Spirit/Ultimates. For each Spirit/Ultimate destroyed by this effect, discard three cards from the opposing decktop. After this effect resolves, put this card face-up onto the Removed Zone."
+  ]
+ },
+ {
+  "id": "BS39-RV024",
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) Send two cores from an opposing Spirit to their Reserve. When the number of cores on that Spirit is brought to 0 by this effect, draw a card.",
+   "When Braved (When Attacks) Send a core from any opposing non-braved Spirit to their Reserve."
+  ]
+ },
+ {
+  "id": "BS39-RV025",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
+   "During Right Brave (When Attacks) When only the opposing Ultimate is destroyed by comparing BP, send two opposing Lives to their Reserve.",
+   "During Left Brave (When Attacks) When only the opposing Spirit is destroyed by comparing BP, send two opposing Lives to their Reserve."
+  ]
+ },
+ {
+  "id": "BS39-RV026",
+  "brave": {
+   "bp": 6000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
+   "When Braved on Right (When Blocks) When only the opposing Spirit/Ultimate is destroyed via BP comparison, send two opposing Lives to their Reserve.",
+   "When Braved on Left (Start of Opposing Attack Step) You can target an opposing Spirit/Ultimate. That Spirit/Ultimate must attack at the start of the step if possible."
+  ]
+ },
+ {
+  "id": "BS39-RV027",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "mechanics": [
+   "Crush"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": 3
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": "lv"
+     }
+    ],
+    "braved": true
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS39-RV033",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "HAND_UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "During Seal [LV2] All your Spirits with \"Armor\"-named effects are unaffected by opposing Brave effects of the same colors stated in that effect."
+  ]
+ },
+ {
+  "id": "BS39-RV038",
+  "mechanics": [
+   "Trigger Counter"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Trigger Counter",
+   "When an opposing Ultimate Trigger hits, if this card is in your Hand, you can use the following effect before the \"When hits\" effect activates.",
+   "█ If the hit card is Red/White, treat the hit as a Guard.",
+   "Flash",
+   "Destroy any number of opposing Spirits/Ultimates up to a total of 7000 BP.",
+   "Or, destroy an opposing Nexus."
+  ]
+ },
+ {
+  "id": "BS39-RV039",
+  "mechanics": [
+   "Trigger Counter"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Trigger Counter",
+   "When an opposing Ultimate-Trigger hits, if this Magic card is in your Hand, you can use the following effect before the \"When hits\" effect activates.",
+   "█ If the hit card is Purple, treat the hit as a Guard.",
+   "Flash",
+   "By using the cores on your Reserve to pay for the summon cost and put on the Spirit for the summon, summon a Purple \"Ten Crown\" family Spirit card from your Trash."
+  ]
+ },
+ {
+  "id": "BS39-RV040",
+  "mechanics": [
+   "Trigger Counter"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Trigger Counter",
+   "When an opposing Ultimate Trigger hits, if this Magic card is in your Hand, you can use the following effect before the \"When hits\" effect activates.",
+   "█ If the hit card is Green, treat the hit as a Guard.",
+   "Flash",
+   "Exhaust an opposing Spirit/Ultimate.",
+   "Or, exhaust three opposing Cost 3 or less Spirits/Ultimates."
+  ]
+ },
+ {
+  "id": "BS39-RV041",
+  "mechanics": [
+   "Trigger Counter"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Trigger Counter",
+   "When an opposing Ultimate Trigger hits, if this Magic card is in your Hand, you can use the following effect before the \"When hits\" effect activates.",
+   "█ If the hit card is White, treat the hit as a Guard.",
+   "Flash",
+   "Target a symbol.",
+   "During this turn, every opposing Spirit/Ultimate loses one of that symbol.",
+   "This effect can't be used during (Your Turn)."
+  ]
+ },
+ {
+  "id": "BS39-RVX01",
+  "mechanics": [
+   "True-Clash"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] True-Clash (When Attacks) Opposing Spirits/Ultimates must block if possible.",
+   "[LV2][LV3] (When Attacks) When blocked, compare the number of symbols on the blocking opposing Spirit/Ultimate with this Spirit's, and for every symbol more on this Spirit, send an opposing Life to their Trash.",
+   "During Seal [LV3] (When Attacks) For each \"Galaxian\"/\"Astral Soul\" family Spirit you control, this Spirit gains an extra Red Symbol."
+  ]
+ },
+ {
+  "id": "BS39-X01",
+  "mechanics": [
+   "Super Seal"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3][LV4] {{Seal|Super Seal}} (When Attacks) By sending (Soul Core) from this Spirit to your Life, during this turn, this Spirit is treated as being on its highest level.",
+   "{{Seal|During Seal}} [LV2][LV3][LV4] Pyro Drive (When Attacks) Destroy any number of opposing Spirits/Ultimates with a BP equal or inferior to this Spirit's up to the number of \"God-King\"/\"Ten Crown\" family Spirits you control, and you can target attack an opposing Spirit/Ultimate. When you've done so, at the end of a blocked battle, for each Spirit/Ultimate destroyed in this battle, send an opp …"
+  ]
+ },
+ {
+  "id": "BS39-X02",
+  "mechanics": [
+   "Seal"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{Seal|Seal}} (When Attacks) You can send the (Soul Core) from this Spirit to your Life.",
+   "{{Seal|During Seal}} [LV1][LV2][LV3] God Strike (Your Attack Step) While your \"God-King\" family Spirit is attacking, the opponent can't block unless they send a core from their Life to the Void.",
+   "{{Seal|During Seal}} [LV2][LV3] God-Army (When Attacks) You can summon \"God-King\" family Spirit cards from your Hand and Trash, one from each, without paying the cost."
+  ]
+ },
+ {
+  "id": "BS39-X03",
+  "mechanics": [
+   "Thunder Swift"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Seal|When Sealed}} Flash Thunder Swift (Either Attack Step) You can summon this Spirit card from the Hand as Cost 4.",
+   "[LV1][LV2] {{Seal|Seal}} (When Attacks/Blocks) You can send the (Soul Core) from this Spirit to your Life.",
+   "{{Seal|When Sealed}} [LV2] Flash Thundering Soar (When Attacks) By paying one cost, refresh a \"God-King\" family Spirit you control, and this Spirit can't be blocked by opposing Spirits/Ultimates with a number of cores on them equal or inferior to this Spirit's."
+  ]
+ },
+ {
+  "id": "BS39-X04",
+  "mechanics": [
+   "Ultra Armor"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{ua|Variable}} This Spirit is unaffected opposing Spirit/Ultimate/Nexus/Magic effects with the same color as itself.",
+   "[LV1][LV2][LV3] This Spirit gains the colors of every Brave card on your Removed Zone.",
+   "When Braved [LV2][LV3] (When Attacks) This Spirit gains all the symbols and either all the When Braved on the Right effects, or all the When Braved on the Left effects of \"Imagine\" family Brave cards on your Removed Zone."
+  ]
+ },
+ {
+  "id": "BS39-X05",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash- {{Accel|Cost 8 ()}} During this turn, give every opposing Spirit/Ultimate -13000 BP. Spirits/Ultimates which had their BPs reduced to 0 by this effect are destroyed, and for each Spirit destroyed, draw a card. After this effect resolves, put this card face-up onto the Removed Zone.",
+   "[LV2] (Either Attack Step) You can use Magic cards/Accel from your Hand without paying the cost."
+  ]
+ },
+ {
+  "id": "BS39-X06",
+  "mechanics": [
+   "Seal"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{Seal|Seal}} (When Attacks) You can send (Soul Core) from this Spirit to your Life.",
+   "{{Seal|When Sealed}} [LV1][LV2][LV3] Plunder (When Attacks/Blocks) Look at the entire opposing Hand, and discard a Magic card among them. You can immediately activate the discarded Magic card's Main/Flash effect without paying the cost.",
+   "[LV3] (Either Attack Step) Up to three times per turn, when the opposing Hand decreases, refresh one of your \"God-King\"/\"Ten Crown\" family Spirits."
+  ]
+ },
+ {
+  "id": "BS39-XX01",
+  "mechanics": [
+   "Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Advent|Ten Crown & Cost 5 or more|(Either Attack Step)}} By sending (Soul Core) to your Trash, stack this card from your Hand onto your Spirit in the same condition.",
+   "[LV1][LV2][LV3] (When Advents) By destroying an opposing Ultimate, send an opposing Life to the Reserve.",
+   "[LV2][LV3] Flash - (Either Attack Step) By discarding one pre-Advent card beneath this Spirit, destroy an opposing Spirit."
+  ]
+ },
+ {
+  "id": "BS39-XX02",
+  "mechanics": [
+   "Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Advent|Galaxian & Cost 5 or more|(Either Attack Step)}} By sending (Soul Core) to your Trash, stack this from your Hand onto your target Spirit.",
+   "[LV1][LV2][LV3] (When Attacks) By discarding a pre-Advent card beneath this Spirit, this Spirit refreshes, and can't be blocked.",
+   "During Advent [LV2][LV3] This Spirit is unaffected by opposing effects."
+  ]
+ }
+]

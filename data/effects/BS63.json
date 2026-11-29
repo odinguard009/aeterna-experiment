@@ -1,0 +1,1031 @@
+[
+ {
+  "id": "BS63-002",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blade Contract|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents) Your counter +1. Then, you can summon a Cost 3 or less “Scarlet Flame” family Spirit card from your Hand.",
+   "During OC [LV1][LV2] (When Attacks) Draw a card. Then, destroy an opposing 5000 BP or less Spirit."
+  ]
+ },
+ {
+  "id": "BS63-006",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 3 ()}} During Set Flash - (Either Attack Step) Once per turn, by banishing a “Scarlet Flame” family card from your Trash, summon a Cost 3 or less “Scarlet Flame” family Spirit card from your Hand.",
+   "[LV1][LV2] (When Summoned) Return a \"Blade Contract\" family Spirit card from your Trash to the Hand."
+  ]
+ },
+ {
+  "id": "BS63-008",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 2 ()}} During Set (Either Attack Step) Once per turn, when your “Scarlet Flame” family Spirit is summoned, you can Contract Advent a \"Blade Contract\" family Spirit card from your Hand, treating your (Soul Core) as being sent to the Trash.",
+   "[LV1][LV2][LV3] (When Summoned/ Attacks) Destroy an opposing 2000 BP or less Spirit. For each Spirit you control, increase the limit of this \"BP Destruction effect\" by +1000."
+  ]
+ },
+ {
+  "id": "BS63-010",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blade Contract|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents) Your counter +1. Then, destroy an opposing Nexus, and the effects of the destroyed Nexus can't activate.",
+   "During OC [LV1][LV2] (When Attacks) Destroy an opposing 7000 BP or less Spirit. Then, if there is any \"Bladra\" among this Spirit's pre-advent cards, draw two cards."
+  ]
+ },
+ {
+  "id": "BS63-011",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 2}} During Set All your “Judgment” family Spirits gain an extra Red symbol that is also treated as Purple/Green/White/Yellow/Blue.",
+   "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, return a Spirit card with Contract Advent, or a “Judgment” family card, besides “The JudgmentDragon Exodusk”, from your Trash to the Hand."
+  ]
+ },
+ {
+  "id": "BS63-012",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Sky Contract & C2 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Attacks) Besides , you can send a core from your Trash to this Spirit. When you've done so, you can target and attack an opposing Spirit.",
+   "During OC [LV1][LV2] (Your Attack Step) Your \"target attacks\" can't be prevented by opposing effects. Also, when this Spirit is blocked, draw two cards."
+  ]
+ },
+ {
+  "id": "BS63-013",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Blade Contract & C1 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks) Your counter +1. Then, destroy an opposing 10000 BP or less Spirit/Ultimate.",
+   "During OC [LV1][LV2] (Your Attack Step) Once per turn, when your other \"Scarlet Flame\" Spirits are summoned/Advent, this Spirit refreshes."
+  ]
+ },
+ {
+  "id": "BS63-015",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Sky Contract & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents) Besides , send up to two cores from your Trash to your “Scarlet Flame” family Spirits. Then, you can destroy an opposing 15000 BP or less Spirit.",
+   "During OC & During Advent [LV1][LV2] Flash - (When Attacks) You can summon one of this Spirit's “The PartnerWingedDragon Terad” pre-advent card. When you've done so, send the (Soul Core) from your Trash to the Reserve."
+  ]
+ },
+ {
+  "id": "BS63-016",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY_TOTAL",
+      "total": 10000,
+      "boost": {
+       "perCounter": 1000
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2,
+     3
+    ],
+    "flag": "NO_RETURN",
+    "to": "own",
+    "match": {
+     "family": [
+      "Lava Fish"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS63-017",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "While you have six counters or more, this card in Hand is Cost 3.",
+   "{{Burst|After your Spirit is destroyed by the Opponent}} Summon this card without paying the cost.",
+   "[LV1][LV2][LV3] (When Summoned/Attacks) You can destroy an opposing 10000 BP or less Spirit. Then, once per turn, if you have six counters or more, this Spirit can refresh."
+  ]
+ },
+ {
+  "id": "BS63-018",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 4 ()}} During Set (Your Main Step) Once per turn, by discarding a \"Glow\" from your Hand, draw two cards.",
+   "[LV1][LV2][LV3] (When Summoned) You can return every \"Glow\" Spirit card from your Trash to the Hand. For each card returned by this effect, destroy an opposing 20000 BP or less Spirit/Ultimate."
+  ]
+ },
+ {
+  "id": "BS63-021",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DISCARD_HAND",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 2
+     },
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "name": [
+        "The PartnerMusha Oboro"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS63-024",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 4 ()}}",
+   "During Set Flash - (Opposing Attack Step)",
+   "If  is in your Counter Area, by banishing this Mirage, summon a Cost 7 \"Dark Snake\" family Spirit card from your Hand, without paying the cost.",
+   "[LV1][LV2][LV3] (When Summoned)",
+   "Draw a card.",
+   "Then, send a core from any opposing Spirit to the Reserve."
+  ]
+ },
+ {
+  "id": "BS63-027",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Contract Advent|Blood Contract & C3 or more|(Start of Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents) By banishing four cards from your Trash, return a \"Blood Crystal\" family card from your Trash to the decktop.",
+   "During OC [LV1][LV2] (Opposing End Step) (Once per turn: Same Name) You can return a \"Blood Crystal\" family card from your Trash to the deckbottom."
+  ]
+ },
+ {
+  "id": "BS63-028",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Curse Contract & C3 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Destroyed) You can return this Spirit to the Hand. Also, when destroyed by the opponent, send an opposing Life to the Reserve.",
+   "During OC [LV1][LV2] (Your Attack Step) While your \"Blood Crystal\" family Spirit is attacking, unless the opponent destroys a Spirit with three cores or more they control, they can't block."
+  ]
+ },
+ {
+  "id": "BS63-033",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1,
+      "if": {
+       "counterGe": 5
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) (Once per Turn: Same Name) You can put a core from the Void to any of your Spirit. Or, if you have three cards or less in Hand, you can reveal four cards from your decktop. Add a \"Lampo\" among them to your Hand. Return any remaining cards to the deckbottom."
+  ]
+ },
+ {
+  "id": "BS63-034",
+  "mechanics": [
+   "High Speed"
+  ],
+  "highSpeed": true,
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "x",
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "x",
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS63-035",
+  "mechanics": [
+   "High Speed"
+  ],
+  "highSpeed": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "exhaustedOnly": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 4 ()}} During Set Once per turn, when your Spirits with High Speed would leave the Field due to opposing effects, you can return one of those Spirits to the Hand."
+  ]
+ },
+ {
+  "id": "BS63-036",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "costLe": 3,
+      "exhaustedOnly": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2][LV3] When you activates the (When Summoned/Advents) effect of a \"Jade Thunder\" family Spirit, the opponent can't activate Burst effects due to that effect."
+  ]
+ },
+ {
+  "id": "BS63-037",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "any",
+      "exhaustedOnly": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2][LV3] (Your Attack Step) While your “Jade Thunder” family Spirit is attacking, when the opponent uses the Flash effect of a card from the Hand, before that effect resolves, put two cores from the Void to this Spirit."
+  ]
+ },
+ {
+  "id": "BS63-038",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Mystery Contract & C4 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks) Once per turn, the opponent discards a card from their Hand, and if can't discard, put three cores from the Void to your Reserve.",
+   "During OC [LV1][LV2] Flash - (Either Attack Step) Once per turn, you can summon a \"Jade Thunder\" family Spirit card from your Hand. When you've done so, return an opposing exhausted Spirit to the deckbottom."
+  ]
+ },
+ {
+  "id": "BS63-041",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 2 ()}} During Set {{Load|1}} (When Set) Your counter +1. Then, you can put a card from your decktop facedown under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition.",
+   "[LV1][LV2] (When Summoned/Attacks) Once per turn, your counter can +1. Then, you can summon one of your \"The PartnerBurai Vrick\" in Hand/Soul State, without paying the cost."
+  ]
+ },
+ {
+  "id": "BS63-042",
+  "mechanics": [
+   "Load"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "costLe": 3
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] {{Load|1}} (When Summoned) Your counter +1. Then, you can put a card from your decktop facedown under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition."
+  ]
+ },
+ {
+  "id": "BS63-043",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 3 ()}} During Set (When Set) You can reveal three cards from your decktop. Among them, you can summon/deploy a White Contract Spirit card and a \"Silver Zero\" family Nexus card, without paying the cost. Return any remaining cards to either the decktop or deckbottom.",
+   "[LV1][LV2] (When Summoned/Destroyed) You can immediately activate one of your \"Ryutia\" set Burst."
+  ]
+ },
+ {
+  "id": "BS63-044",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 2 ()}}",
+   "During Set",
+   "While you control only \"Tezcatlipoca\" as Nexuses, all your \"Grandwalker Tezcatlipoca\" are unaffected by opposing Cost 4 or less effects.",
+   "[LV1][LV2][LV3] (When Summoned)",
+   "You can put an \"Armored Beast\" family card from your Hand onto the Removed Zone.",
+   "When you've done so, put a core from the Void to this Spirit."
+  ]
+ },
+ {
+  "id": "BS63-045",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Steel Contract|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Attacks) Your counter +1, and put a core from the Void to this Spirit. Also, if you have five counters or less, your counter +1.",
+   "During OC [LV1][LV2] Flash - {{Fast Draw|1}} (Either Attack Step) Once per turn, by discarding a facedown card under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition, return an opposing Spirit/Nexus to the Hand."
+  ]
+ },
+ {
+  "id": "BS63-046",
+  "mechanics": [
+   "Fast Draw"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{Fast Draw|1}} (When Summoned/Attacks) Your counter +1, and discard an opposing Burst. Then, by discarding one facedown card under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition, put a core from the Void to this Spirit.",
+   "[LV2][LV3] Give every Spirit with Load/Fast Draw you control: \"{{ua|Purple/Green/Blue}} This Spirit is unaffected by opposing Purple/Green/Blue Spirit/Ultimate/Nexus/Magic effects.\""
+  ]
+ },
+ {
+  "id": "BS63-047",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Silver Contract|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks) Once per turn, you can reveal four cards from your decktop. Among them, add a “Stark” to your Hand. Return the remaining cards to the deckbottom. Or, you can return an opposing Spirit to the Hand.",
+   "During OC & During Advent [LV1][LV2] (Your Main Step) (Once per Turn: Same Name) When you would advent a “Stark” onto this Spirit, you can advent it treating your (Soul Core) as being sent to the Trash."
+  ]
+ },
+ {
+  "id": "BS63-048",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Silver Contract|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks) Once per turn, you can reveal four cards from your decktop. Among them, add a “Stark” to your Hand. Return the remaining cards to the deckbottom. Or, you can return an opposing Nexus to the Hand.",
+   "During OC & During Advent [LV1][LV2] (Your Main Step) (Once per Turn: Same Name) When you would advent a “Stark” onto this Spirit, you can advent it treating your (Soul Core) as being sent to the Trash."
+  ]
+ },
+ {
+  "id": "BS63-049",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After an opposing Spirit's (When Summoned/Advents) effect resolves}} {{Fast Draw|1}} Summon this card without paying the cost. Then, by discarding a facedown card under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition, return up to three opposing originally Cost 6 or less Spirits to the deckbottom.",
+   "[LV2][LV3] (Opposing Attack Step) This Spirit is unaffected by opposing Magic effects, and can block while exhausted."
+  ]
+ },
+ {
+  "id": "BS63-050",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 2 ()}} During Set (Opposing Attack Step) All your Spirits with Load/Fast Draw can block while exhausted.",
+   "During Set Flash - {{Fast Draw|2}} (Opposing Attack Step) By discarding two facedown cards under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition, summon this Mirage without paying the cost. When you've done so, return an opposing Spirit/Ultimate to the Hand."
+  ]
+ },
+ {
+  "id": "BS63-051",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "(Once per turn: Same Name) When this card is discarded by your Fast Draw, you can immediately activate the following Burst.",
+   "{{Burst|After the opposing Hand increases via an opposing effect}} {{Load|2}} Return an opposing Spirit/Ultimate/Nexus to the deckbottom. Then, you can put two cards from your decktop facedown under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition. After this effect resolves, summon this card without paying the cost.",
+   "[LV2][LV3] {{Fast Draw|2}} (When Attacks) By discarding two facedown cards under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition, this Spirit refreshes."
+  ]
+ },
+ {
+  "id": "BS63-052",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "handUnaffected": true,
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Steel Contract & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents) During this turn, this Spirit is unaffected by opposing effects.",
+   "During OC [LV1][LV2] Flash - {{Fast Draw|3}} (Either Attack Step) By discarding three facedown cards under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition, return an opposing Spirit/Ultimate to the deckbottom."
+  ]
+ },
+ {
+  "id": "BS63-053",
+  "mechanics": [
+   "Fast Draw"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Fast Draw|1}} (Opposing Attack Step) By discarding a facedown card under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition, summon this card from the Hand, without paying the cost.",
+   "[LV1][LV2][LV3] {{Fast Draw|2}} (When Summoned/Attacks) Return an opposing Spirit to the Hand. By discarding two facedown cards under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition, instead, return an opposing Spirit/Ultimate to the deckbottom."
+  ]
+ },
+ {
+  "id": "BS63-055",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Silver Zero/Astral Deity & Cost 6 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Attacks) Once per turn, by adding a \"Moonlight\" card from your Hand to underneath this Spirit as pre-advent card, this Spirit refreshes.",
+   "During OC & During Advent [LV1][LV2] (Your Attack Step) For each \"Moonlight\" pre-advent card this Spirit has, this Spirit gains an extra White symbol."
+  ]
+ },
+ {
+  "id": "BS63-057",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 2 ()}} During Set When your “Golden Cloud” family Spirits would leave the Field due to opposing effects, if you control any “The PartnerCat Fermat”, you can draw a card from the deckbottom.",
+   "[LV1][LV2][LV3] (When Summoned) Including being in Soul State/pre-advent condition, if you control any “The PartnerCat Fermat”, your counter +1."
+  ]
+ },
+ {
+  "id": "BS63-061",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Number Contract|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Attacks) Your counter +1. Then, during this turn, you can give an opposing Spirit -6000 BP, and return it to the deckbottom when it is brought to 0 BP.",
+   "During OC [LV1][LV2] (Your Turn) Including being in Soul State/pre-advent condition, while you control any “The PartnerCat Fermat”, all Magic cards in the opposing Hand/Removed Zone become Cost 6."
+  ]
+ },
+ {
+  "id": "BS63-064",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 2 ()}} During Set Including being in Soul State/pre-advent condition, if you control any “The PartnerCat Fermat”, when you're summoning/deploying/using a “Golden Cloud” family card, you can also use symbols of cards in your Trash to reduce the cost.",
+   "[LV1][LV2][LV3] (Your Turn) Including being in Soul State/pre-advent condition, if you control any “The PartnerCat Fermat”, the cost of every Spirit card in the opposing Hand/Removed Zone is changed to 6."
+  ]
+ },
+ {
+  "id": "BS63-065",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Number Contract & C2 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "During Advent [LV1][LV2] (When Advents/Attacks) You can draw a card from the deckbottom. Then, if you've summoned for two times or more during this turn, you can return an opposing LV1 Spirit to the deckbottom.",
+   "During OC & During Advent [LV1][LV2] Flash - (Your Attack Step) If your \"Golden Cloud\" family Spirit is attacking, you can immediately end the battle."
+  ]
+ },
+ {
+  "id": "BS63-067",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Number Contract & C4 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "(Once per turn: Same Name) If you have five counters or more, you can Contract Advent this card from your Hand, treating your (Soul Core) as being sent to the Trash.",
+   "[LV1][LV2] (When Advents) During this turn, every opposing Spirit can't attack.",
+   "During OC [LV1][LV2] Flash - (Your Turn) By returning one of your “The PartnerCat Fermat” pre-advent card to the Hand, return this Spirit to the deckbottom."
+  ]
+ },
+ {
+  "id": "BS63-070",
+  "mechanics": [
+   "AFO"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) You can deploy/set an exactly-named \"The Leozard Kingdom\" from your Trash, without paying the cost.",
+   "[LV1][LV2] AFO Give this Spirit and every \"The PartnerLion Raon\" you control, including those that are in pre-advent condition, the effect: \"Contract Pre-Advent/Spirit (When Attacks) Put a core from the Void to any of your Blue Spirit/Nexus.\""
+  ]
+ },
+ {
+  "id": "BS63-071",
+  "mechanics": [
+   "AFO"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) Draw two cards, then discard two cards from your Hand. The opponent can't activate Nexus effects via this draw.",
+   "[LV1][LV2] AFO Give this Spirit and every \"The PartnerLion Raon\" you control, including those that are in pre-advent condition, the effect: \"Contract Pre-Advent/Spirit (When Attacks) Destroy an opposing Cost 3 or less Spirit. If you have seven counters or more, instead, destroy an opposing Spirit with the lowest cost.\""
+  ]
+ },
+ {
+  "id": "BS63-072",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 2 (}}} During Set When you draw via your \"Azure Wave\" family effect, the opponent can't activate \"when draw/when increase Hand\" effects.",
+   "[LV1][LV2] (When Summoned) (Once per Turn: Same Name) Including being in Soul State/pre-advent condition, if you control any \"The PartnerShark Shack\", draw three cards, then discard three cards from your Hand. When this effect discards any \"Azure Wave\" family Nexus card, you can deploy one of those cards without paying the cost."
+  ]
+ },
+ {
+  "id": "BS63-073",
+  "mechanics": [
+   "AFO"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] AFO Give this Spirit and every \"The PartnerLion Raon\" you control, including those that are in pre-advent condition, the effect: \"Contract Pre-Advent/Spirit (Opposing Attack Step) This Spirit can block while exhausted.\"",
+   "[LV1][LV2][LV3] Flash - (Your Turn) By exhausting this Spirit, summon one of your \"The PartnerLion Raon\" that is in Soul State/pre-advent condition, without paying the cost."
+  ]
+ },
+ {
+  "id": "BS63-074",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 2
+     },
+     {
+      "do": "DESTROY",
+      "costRank": "lowest",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|King Contract & C1 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "During OC [LV1][LV2] Flash - (Your Turn) (Once per Turn: Same Name) Including being pre-advent, if you control any \"The PartnerLion Raon\", you can summon a Cost 5 or less \"Azure Wave\" family Spirit card from your Trash, without paying the cost."
+  ]
+ },
+ {
+  "id": "BS63-079",
+  "mechanics": [
+   "Load"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] {{Load|1}} (When Deployed) You can summon one of your “The PartnerBurai Vrick” that is in Soul State/Hand, without paying the cost. Then, you can put a card from your decktop facedown under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition. When you've done so, your counter +1.",
+   "[LV2] (Your Main Step) You can summon one of your “The PartnerBurai Vrick” that is in Soul State by paying two costs. When you've done so, your counter +1."
+  ]
+ },
+ {
+  "id": "BS63-082",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When your counter increases to three or more, if you control any \"Bladra\", you can immediately activate this set card.",
+   "{{Burst|After your Life is reduced}}",
+   "Destroy two opposing 12000 or less Spirits.",
+   "Then, by paying the cost, activate this card's Main effect.",
+   "Main",
+   "Draw two cards.",
+   "Or, including being in Soul State/pre-advent condition, if you control any \"Wanderer Dan's Bladra\", draw cards until you have four cards in Hand."
+  ]
+ },
+ {
+  "id": "BS63-083",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 3 ()}}",
+   "During Set",
+   "Including in pre-advent condition, while you control any \"The PartnerWingedDragon Terad\", all your Red-only Spirits gain the effect: \"(When Attacks) You can target and attack an opposing Spirit.\"",
+   "Flash",
+   "Destroy an opposing 15000 BP or less Spirit/Ultimate.",
+   "If you have six counters or more, increase the limit of this \"BP destruction effect\" by +10000, and this \"BP destruction effect\" can only be prevented by \"Armor\"-named effects."
+  ]
+ },
+ {
+  "id": "BS63-084",
+  "mechanics": [
+   "Mirage"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "DRAW",
+   "value": 1
+  },
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 3 ()}} During Set (When Set) Send a core from any opposing Spirit to the Reserve. If you control any “The Devil”, this effect sends +2 cores to the Reserve.",
+   "During Set Flash - (Either Attack Step) Once per turn, you can discard a card from your decktop. If that's a “Blood Crystal” family card, send cores from an opposing Spirit/Ultimate to the Reserve until only one core remains."
+  ]
+ },
+ {
+  "id": "BS63-085",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 2 ()}}",
+   "During Set (Your Main Step)",
+   "(Once per Turn: Same Name) By discarding this Mirage, discard a “Jade Thunder” family card from your Hand.",
+   "When you've done so, draw a card, and the opponent discards a card from their Hand.",
+   "Flash",
+   "Exhaust an opposing Spirit.",
+   "Then, return a Spirit you control with “High Speed”/“Swift”-named effect to the Hand."
+  ]
+ },
+ {
+  "id": "BS63-086",
+  "mechanics": [
+   "Fast Draw"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When this card is discarded by your Fast Draw, you can add it to your Hand.",
+   "Flash {{Fast Draw|1}}",
+   "Return an opposing Spirit to the deckbottom.",
+   "Then, by discarding one facedown card under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition, during this turn, your Life can only be reduced by one."
+  ]
+ },
+ {
+  "id": "BS63-088",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 3 ()}}",
+   "During Set (When Set)",
+   "Look at the contents of an opposing Burst, and if it's a Magic card, discard that Burst.",
+   "During Set",
+   "While your “Azure Wave” family Spirit is attacking, you choose the steps of your Enchain.",
+   "Flash",
+   "Ignoring the cost of Braves, destroy an opposing Cost 6 or less Spirit/Ultimate."
+  ]
+ },
+ {
+  "id": "BS63-090",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "This card in Trash is unaffected by any effect.",
+   "When using this card from the Hand, including being in Soul State/pre-advent condition, if you control any \"Terad\"/\"Oboro\"/\"Gataru\"/\"Vrick\"/\"Fermat\"/\"Raon\", this card is Cost 4.",
+   "{{mirage|Cost 4}}",
+   "During Set (Your Attack Step)",
+   "At the end of battle of your Spirit with \"Terad\"/\"Oboro\"/\"Gataru\"/\"Vrick\"/\"Fermat\"/\"Raon\" as a pre-advent card, send an opposing Life to the Reserve.",
+   "Flash",
+   "Immediately end the battle.",
+   "Also, during this turn, your Life can only be reduced by one."
+  ]
+ },
+ {
+  "id": "BS63-CP10",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "DESTROY_NEXUS_ALL",
+       "lv": 1
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 3000
+    }
+   }
+  }
+ },
+ {
+  "id": "BS63-CP11",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 4 ()}}",
+   "During Set (Your Turn)",
+   "When your Yellow-only Spirit with (When Summoned/Advents) effects would leave the Field due to opposing effects, by discarding this Mirage, activate one of that target's (When Summoned/Advents) effects.",
+   "Main",
+   "Activate a (When Summoned) effect of any Spirit you control."
+  ]
+ },
+ {
+  "id": "BS63-CP12",
+  "mechanics": [
+   "Mirage"
+  ],
+  "magic": {
+   "timing": [
+    "MAIN"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "LOOT",
+     "draw": 3,
+     "discard": 2
+    }
+   ]
+  },
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 4 ()}} During Set (Your End Step) If you control three or more Blue-only Spirits, return a Blue-only Magic card from your Trash to the Hand."
+  ]
+ },
+ {
+  "id": "BS63-CX01",
+  "mechanics": [
+   "Load"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "While this card is in Soul State, you can Contract Advent onto it. When you do, you can put any number of cores from your Field/Reserve to the advent card.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] You can add a card with Load/Fast Draw discarded by your Fast Draw to your Hand. Also, this Spirit is unaffected by opposing Mirage effects.",
+   "Contract Pre-Advent/Spirit [LV1][LV2] {{Load|2}} (When Attacks/Blocks) Your counters +2. Then, you can put up to two cards from your decktop facedown under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition. (The cards beneath are discarded when that card/Spirit has left the Field.)"
+  ]
+ },
+ {
+  "id": "BS63-X01",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Scarlet Flame & C2 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "This card/Spirit gains the families: \"Flame Contract\"/\"Sky Contract\"/\"Blade Contract\".",
+   "[LV1][LV2] (When Advents/Attacks) (Once per Turn: Same Name) You can destroy two opposing Nexuses. Then, you can destroy an opposing 12000 BP or less Spirit/Ultimate.",
+   "During OC [LV1][LV2] (When Attacks) Draw two cards."
+  ]
+ },
+ {
+  "id": "BS63-X04",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Including being in Soul State/pre-advent, if you control any Green Contract Spirit, this set card is unaffected by opposing effects.",
+   "{{Burst|After your Spirit has left the Field due to the Opponent}} Heavy exhaust two opposing Spirits. Then, if you have six counters or more, return up to two opposing exhausted Spirits to the deckbottom. The opponent can't activate Burst effects via this effect. After this effect resolves, summon this card without paying the cost.",
+   "[LV2][LV3] (When Attacks) By banishing three cards from your Trash or the opposing Trash, this Spirit refreshes."
+  ]
+ },
+ {
+  "id": "BS63-X05",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After an opposing Spirit/Ultimate attacks}} Return an opposing Spirit/Ultimate to the decktop. Also, including being in pre-advent condition, if you control any White Contract Spirit, your counters +3. After this effect resolves, summon this card without paying the cost.",
+   "[LV2] (When Attacks/Blocks) You can reveal three cards from your decktop. You can swap any number of White-only Spirit cards among them with your Hand. Return the revealed cards to either only the decktop or the deckbottom."
+  ]
+ },
+ {
+  "id": "BS63-X06",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Steel Contract & C6 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "When this card is discarded by your Fast Draw, you can Contract Advent it, treating your (Soul Core) as being sent to the Trash.",
+   "During Advent [LV1][LV2] (When Advents/Attacks) You can return two opposing Spirits/Ultimates, or an opposing Burst to the decktop. This effect can't be prevented by opposing effects.",
+   "During OC & During Advent [LV1][LV2] Flash - {{Fast Draw|2}} (Your Attack Step) By discarding two facedown cards under your \"The PartnerBurai Vrick\", including those that are in Soul State/pre-advent condition, send an opposing Life to the Reserve."
+  ]
+ },
+ {
+  "id": "BS63-X07",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Number Contract & C6 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "During Advent [LV1][LV2] (Start of Your Attack Step) If you've summoned for four times or more this turn, during this turn, this Spirit gains four Yellow symbols. Also, if you have 10 counters or more, during this turn, the opponent can't use cards with an even number cost from the Hand/Removed Zone.",
+   "During OC [LV1][LV2] (When Attacks) While the opponent hasn't used any Magic card this turn, this Spirit can't be blocked."
+  ]
+ },
+ {
+  "id": "BS63-X08",
+  "mechanics": [
+   "Enchain"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Enchain (When Attacks) The opponent chooses one among the following: Core Step/Draw Step/Main Step/Attack Step. On the next turn, the chosen step doesn't occur for the opponent. Each step of your Enchain can only be chosen once per game.",
+   "[LV2][LV3] (Your Attack Step) (Can't Stack) When your Blue-only \"Astroblazer\"/\"Azure Contract\"/\"King Contract\" family Spirit attacks, activate this Spirit's Enchain."
+  ]
+ },
+ {
+  "id": "BS63-XX01",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Silver Zero & C4 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "During OC [LV1][LV2] (When Advents/Attacks) Return two opposing Spirits/Ultimates to the deckbottom. Or, once per turn, discard a random card from the opposing Hand.",
+   "During OC [LV1][LV2] (Opposing Attack Step) When your Life would be reduced, by banishing four cards from your decktop, your Life won't be brought to zero."
+  ]
+ },
+ {
+  "id": "BS63-XX02",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Golden Cloud & C4 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "During OC [LV1][LV2] (When Advents) (Once per Turn: Same Name) Besides , you can send two cores from the opposing Field to their Life. When you've done so, put two cores from the Void to your Life.",
+   "During OC [LV1][LV2] (When Advents/Attacks) During this turn, give all opposing Spirits/Ultimates -10000 BP, and destroy them when their BP reaches 0."
+  ]
+ }
+]

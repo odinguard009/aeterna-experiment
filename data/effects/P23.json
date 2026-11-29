@@ -1,0 +1,41 @@
+[
+ {
+  "id": "P23-01",
+  "brave": {
+   "bp": 3000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "Including being in pre-advent condition, if you control any White Contract Spirit, you can reveal two cards from your decktop. Add a Spirit card with Contract Advent among them to the Hand. Return any remaining cards to the decktop or deckbottom only. If you have four counters or more, this effect reveals +1 card."
+  ]
+ },
+ {
+  "id": "P23-04",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "(Can't Stack) When your Life is reduced by the opponent, you can return this card from your Trash to the Hand.",
+   "During Brave (When Attacks)",
+   "Return an opposing exhausted Spirit to the decktop."
+  ]
+ },
+ {
+  "id": "P23-06",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "When summoned from the Removed Zone, send two cores from any opposing Spirits to the Reserve, and when depletes, draw a card.",
+   "During Brave (When Attacks)",
+   "Destroy an opposing Spirit with one core or less on it."
+  ]
+ }
+]

@@ -1,0 +1,162 @@
+[
+ {
+  "id": "SD66-006",
+  "fxComplete": true,
+  "burst": {
+   "when": "ALLY_LOST",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpRank": "lowest"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "nexus": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD66-CP01",
+  "fxComplete": false,
+  "residual": [
+   "{{B Engage|Contract Advent Spirit with \"Top Buddy, Aibou\" as pre-advent}} (Once per Game: Same Name) When braving with the target, you can activate the following effect: █ You can send any number of cores from your Trash to your Spirits.",
+   "During Brave (When Attacks) You can draw a card. Then, you can destroy an opposing Spirit/Ultimate with a BP equal or inferior to this Spirit's.",
+   "During Advent & During Brave While you have six counters or more, this Spirit gains an extra Red symbol."
+  ],
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "SD66-RV003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "cpuSkip": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "AWAKEN"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     3
+    ],
+    "attackingOnly": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "other": true,
+      "match": {
+       "keyword": "Awaken"
+      }
+     }
+    ]
+   }
+  ],
+  "mechanics": [
+   "Awaken"
+  ]
+ },
+ {
+  "id": "SD66-RV004",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 1000
+    },
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "BOTH_DESTROY_NEXUS"
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "SD66-RV005",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 3000
+    },
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "OWN_SPIRIT_CORES_TO_VOID",
+       "bpGe": 7000
+      },
+      {
+       "do": "OPP_CORES_TO_RESERVE",
+       "total": 7,
+       "if": {
+        "prev": true
+       }
+      }
+     ]
+    }
+   }
+  },
+  "fxComplete": true
+ }
+]

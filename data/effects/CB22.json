@@ -1,0 +1,29 @@
+[
+ {
+  "id": "CB22-050",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Brave (When Attacks)",
+   "While braved with a \"Multi\"-named Spirit, draw a card. While braved with a \"Sky\"-named Spirit, this Spirit can't be blocked by opposing Spirits with BP equal or inferior to this Spirit's. While braved with a \"Power\"-named Spirit, this Spirit gains +5000 BP, and the opponent can't activate the Burst effects of Magic cards."
+  ]
+ },
+ {
+  "id": "CB22-051",
+  "brave": {
+   "bp": 6000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "When this card is sent to the Trash by the Core Charge of your Grandwalker Nexus, put a core from the Void to any of your exactly-named \"Ultra Brothers' Father Ultraman Ken\".",
+   "During Brave {{ha|Purple/Green/Blue}}",
+   "This Spirit is unaffected by opposing Purple/Green/Blue Spirit/Brave/Nexus/Magic effects.",
+   "During Brave (When Attacks)",
+   "Return an opposing Spirit to the deckbottom."
+  ]
+ }
+]

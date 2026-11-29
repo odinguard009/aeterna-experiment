@@ -1,0 +1,212 @@
+[
+ {
+  "id": "SD43-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 5000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Astral Soul",
+      "Astral Deity",
+      "Galaxian"
+     ]
+    },
+    "lv": [
+     1,
+     2
+    ],
+    "braved": true
+   }
+  ]
+ },
+ {
+  "id": "SD43-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 5000,
+      "thenDraw": 1
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "colors": [
+     "white"
+    ],
+    "symbol": true,
+    "color": true
+   }
+  ]
+ },
+ {
+  "id": "SD43-004",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "purple",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "SD43-006",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) Destroy an opposing exhausted Spirit.",
+   "During Brave (When Attacks) Send a core from any opposing Spirit to their Reserve. When this effect depletes a Spirit, draw a card."
+  ],
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "SD43-007",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) Return two opposing Spirits/Ultimates to the Hand. Or, return an opposing Spirit/Ultimate to the deckbottom.",
+   "During Brave {{ha|Purple/White}} This Spirit is unaffected by opposing Purple/White Spirit/Brave/Nexus/Magic effects."
+  ],
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "SD43-008",
+  "fxComplete": false,
+  "residual": [
+   "During Brave (When Attacks) You can discard three cards from your Hand. When you've done so, this Spirit refreshes."
+  ],
+  "brave": {
+   "bp": 5000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "SD43-CP01",
+  "mechanics": [
+   "Core Charge"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "GWrule",
+   "Core Charge:",
+   "◆When you summon/advent a target Spirit/Brave, you can put one core from the Void onto this Nexus.",
+   "◆When this Nexus is deployed, if you do not control a Grnadwalker Nexus with the same card name, you can send three cards from your decktop to the Trash.",
+   "For each target card among them, put one core from the Void onto this Nexus.",
+   "{{gs|2}} [LV1][LV2] Flash -",
+   "(Send two core from this Nexus to the Void) Destroy an opposing 4000 BP or less Spirit.",
+   "Or, destroy an opposing Nexus.",
+   "Grand Field [LV2] (Your Attack Step)",
+   "At the end of your Brave Spirit's battle, send an opposing Life to their Reserve."
+  ]
+ },
+ {
+  "id": "SD43-CP02",
+  "mechanics": [
+   "Core Charge"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "GWrule",
+   "Core Charge:",
+   "◆When you summon/advent a target Spirit/Brave, you can put one core from the Void onto this Nexus.",
+   "◆When this Nexus is deployed, if you do not control a Grnadwalker Nexus with the same card name, you can send three cards from your decktop to the Trash.",
+   "For each target card among them, put one core from the Void onto this Nexus.",
+   "{{gs|2}} [LV1][LV2] Flash - (Either Attack Step)",
+   "(Once per turn, send two core from this Nexus to the Void) Refresh an \"Armed Machine\"/\"Astral Soul\"/\"Astral Deity\"/\"Galaxian\" family Spirit you control.",
+   "Grand Field [LV2] (Your Attack Step)",
+   "When your \"Armed Machine\"/\"Astral Soul\"/\"Astral Deity\"/\"Galaxian\" family Spirit is blocked, refresh that Spirit."
+  ]
+ },
+ {
+  "id": "SD43-RV004",
+  "fxComplete": true,
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 4000
+     }
+    ],
+    "braved": true
+   }
+  ]
+ }
+]

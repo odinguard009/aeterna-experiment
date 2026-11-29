@@ -1,0 +1,96 @@
+[
+ {
+  "id": "P14-01",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 3000,
+      "if": {
+       "not": {
+        "ctrl": {
+         "n": 1,
+         "type": "Ultimate"
+        }
+       }
+      }
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 5000,
+      "if": {
+       "ctrl": {
+        "n": 1,
+        "type": "Ultimate"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "P14-31",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Diva",
+      "Imp",
+      "Blade Beast"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "P14-41",
+  "brave": {
+   "bp": 2000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "Destroy a Brave on an opposing Brave Spirit. If your Life is at three or less, instead, destroy a Brave on an opposing Brave Spirit/Brave Ultimate.",
+   "When Braved (When this Spirit/Ultimate Brave Attacks)",
+   "For each of your Brave Spirits/Brave Ultimates, this Spirit/Ultimate gains +2000 BP."
+  ]
+ },
+ {
+  "id": "P14-43",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 10000
+     }
+    ]
+   }
+  ]
+ }
+]

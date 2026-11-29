@@ -1,0 +1,28 @@
+[
+ {
+  "id": "P030",
+  "brave": {
+   "bp": 2000,
+   "costGe": 4
+  },
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "costLe": 4
+     }
+    ]
+   }
+  ]
+ }
+]

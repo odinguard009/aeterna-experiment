@@ -1,0 +1,52 @@
+[
+ {
+  "id": "PC01-CP01",
+  "mechanics": [
+   "Double Ultimate Trigger"
+  ],
+  "summonIf": {
+   "ctrl": {
+    "n": 1,
+    "type": "Ultimate"
+   }
+  },
+  "fxComplete": false,
+  "residual": [
+   "Double Ultimate Trigger For each Ultimate Trigger hit, treat this Ultimate as being one LV higher. Double Hit If it hits twice, also, refresh this Ultimate. wutb",
+   "[LV6] (Your Attack Step) Besides [Ultimate-Drian], every Ultimate you control is treated as being on its highest LV."
+  ]
+ },
+ {
+  "id": "PC01-RV002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1
+    ],
+    "colors": [
+     "blue"
+    ],
+    "symbol": true,
+    "color": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "colors": [
+     "red"
+    ],
+    "symbol": true,
+    "color": true
+   }
+  ]
+ }
+]

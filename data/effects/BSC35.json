@@ -1,0 +1,40 @@
+[
+ {
+  "id": "BSC35-033",
+  "brave": {
+   "bp": 1000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "You can reveal a card from your decktop. If that card is Yellow-only, add it to your Hand. Return any remaining card to the deckbottom.",
+   "During Brave (When Attacks)",
+   "This Spirit can't be blocked by opposing Cost 5 or less Spirits."
+  ]
+ },
+ {
+  "id": "BSC35-034",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Brave Flash - (Either Attack Step)",
+   "Once per turn, by exhausting this Spirit, during this battle, your battling Spirit gains +5000 BP. At the end of that battle, this Spirit can refresh."
+  ]
+ },
+ {
+  "id": "BSC35-A017",
+  "brave": {
+   "bp": 2000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Brave (When Attacks)",
+   "You can reveal a card from your decktop. If that card is Cost 5 or less, this Spirit gains +3000 BP. If it is Cost 6 or more, send the (Soul Core) from your Trash to any \"Idol\" family Spirit you control. Add the revealed card to your Hand."
+  ]
+ }
+]

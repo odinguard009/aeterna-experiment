@@ -1,0 +1,1558 @@
+[
+ {
+  "id": "BS59-001",
+  "mechanics": [
+   "Ultra Clash"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ULTRA_CLASH"
+     },
+     {
+      "do": "BP_PLUS",
+      "n": 5000,
+      "if": {
+       "hasSymbol": [
+        "red",
+        "green"
+       ]
+      }
+     },
+     {
+      "do": "REFRESH",
+      "if": {
+       "hasSymbol": [
+        "red",
+        "green"
+       ],
+       "firstBattle": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS59-002",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 4 ()}} During Set (Your Attack Step) Every Spirit you control with Pursuit/Great Pursuit gains +3000 BP. Also, at the end of the battle of your heavily exhausted Spirit with Great Pursuit, send an opposing Life to the Reserve.",
+   "[LV2][LV3] (Your Attack Step) Every Spirit you control with Pursuit/Great Pursuit gains +3000 BP."
+  ]
+ },
+ {
+  "id": "BS59-003",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS59-003B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Attacks)",
+   "You can draw a card.",
+   "If you have a Red/Green Mirage set, increase the number of cards this effect draws by +1.",
+   "[LV2] Rebirth3",
+   "At the end of this Spirit's attack, or when this Spirit would leave the Field due to opposing effects, you can flip this Spirit.",
+   "When you do, this Reborn Brave can either refresh and brave to a Spirit you control, or stay in Spirit condition by putting a core from your Reserve/Field onto it."
+  ]
+ },
+ {
+  "id": "BS59-004",
+  "mechanics": [
+   "Astromulet"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{Astmu|1}} (When Summoned) You can put a card from your decktop to the Removed Zone. When this effect puts any \"Proximate\"/\"Astroblazer\" & “Galaxian” family card, destroy an opposing Nexus, and the effects of the destroyed Nexus can't activate.",
+   "[LV2][LV3] Ultra Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
+  ]
+ },
+ {
+  "id": "BS59-005",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS59-005B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Attacks)",
+   "You can destroy an opposing 10000 BP or less Spirit/Ultimate, and when destroys, once per turn, this Spirit can refresh.",
+   "[LV1][LV2][LV3] Rebirth3",
+   "At the end of this Spirit's attack, or when this Spirit would leave the Field due to opposing effects, you can flip this Spirit.",
+   "When you do, this Reborn Brave can either refresh and brave to a Spirit you control, or stay in Spirit condition by putting a core from your Reserve/Field onto it."
+  ]
+ },
+ {
+  "id": "BS59-006",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Accel|Cost 5 ()}} Destroy an opposing 12000 BP or less Spirit/Ultimate. After this effect resolves, put this card face-up onto the Removed Zone.",
+   "[LV1][LV2][LV3] (Your Attack Step) Your attacking Red/Green “Proximate”/“Astroblazer” family Spirit can't be returned to the Hand/Deck by opposing effects. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) : The cores on your attacking Spirit can't be moved by opposing effects."
+  ]
+ },
+ {
+  "id": "BS59-007",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "While this card is in your Removed Zone, when you are summoning an \"Astroblazer\" family card, fulfill one of its reduction symbols.",
+   "Main - {{Accel|Cost 4 ()}} Draw two cards. After this effect resolves, put this card face-up onto your Removed Zone.",
+   "[LV2][LV3] Ultra Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
+  ]
+ },
+ {
+  "id": "BS59-008",
+  "mechanics": [
+   "Great Pursuit"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Attacks) Ignoring the \"BP+\" of Braves, destroy an opposing 10000 BP or less Spirit, and draw a card.",
+   "[LV2][LV3] Great Pursuit This exhausted Spirit is unaffected by opposing effects, and can heavy exhaust to attack. heb"
+  ]
+ },
+ {
+  "id": "BS59-009",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Main - {{Accel|Cost 3 ()}} Return a \"Machine Dragon\"/\"Exalted Sword\" family Brave card from the Trash to your Hand. After this effect resolves, put this card face-up onto your Removed Zone.",
+   "[LV1][LV2] (Your Attack Step) Spirits braved to \"Exalted Sword\" family Braves you control are unaffected by opposing Nexus/Magic effects."
+  ]
+ },
+ {
+  "id": "BS59-011",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Accel|Cost 5 ()}} Send two core from an opposing Spirit/Ultiamte to the Reserve, and when depletes, draw a card. After this effect resolves, put this card face-up onto your Removed Zone.",
+   "[LV1][LV2] (When Attacks) You can target and attack an opposing exhausted Spirit. When blocked, you can set a Purple/White Mirage card from your Hand, without paying the cost."
+  ]
+ },
+ {
+  "id": "BS59-012",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS59-012B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned)",
+   "By discarding a card from your Hand, draw two cards.",
+   "[LV2] Rebirth3",
+   "At the end of this Spirit's attack, or when this Spirit would leave the Field due to opposing effects, you can flip this Spirit.",
+   "When you do, this Reborn Brave can either refresh and brave to a Spirit you control, or remain in Spirit condition by putting a core from your Reserve/Spirit onto it."
+  ]
+ },
+ {
+  "id": "BS59-013",
+  "mechanics": [
+   "Rush"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Attacks) For each \"Oracle\"/\"Hermit\"-named Spirit you control, send a core from a single opposing Spirit to the Reserve. {{Rush|White}} (While you have White symbols, the following effect activates next) : Refresh an \"Oracle\"/\"PanzerBuild\"-named Spirit you control. : Put a core from the Void to any Spirit you control."
+  ]
+ },
+ {
+  "id": "BS59-014",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Attacks)",
+   "Destroy an opposing Spirit/Ultimate with two cores or less on it, and when destroys, draw a card.",
+   "[LV2] Rebirth3",
+   "Either by paying one cost during the Flash Timing of Either Attack Step, or when this Spirit would leave the Field due to opposing effects, you can flip it. When you do, this Reborn Brave can either refresh and brave to a Spirit you control, or remain in Spirit condition by putting a core from your Reserve/Spirit onto it."
+  ],
+  "rebirthTo": "BS59-014B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ },
+ {
+  "id": "BS59-015",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After an opposing Spirit/Nexus's (When Summoned/Deployed) effect activates}} {{Astmu|1}} You can put a card from your decktop to the Removed Zone. When this effect puts any \"Proximate\"/\"Astroblazer\" & “Galaxian” family card, send four cores from any opposing Spirits to the Reserve. After this effect resolves, summon this card without paying the cost.",
+   "[LV2] (When Attacks) You can return a “Galaxian” family card from the Removed Zone/Trash to your Hand."
+  ]
+ },
+ {
+  "id": "BS59-016",
+  "mechanics": [
+   "Accel"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "exhaustedOnly": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Accel|Cost 5 ()}} Treat this card as colorless, and send two cores from an opposing Spirit/Ultimate to the Reserve. After this effect resolves, put this card face-up onto your Removed Zone.",
+   "[LV1][LV2] (When Summoned) Destroy three opposing Spirits/Ultimates with two cores or less on them each. Also, if the opposing (Soul Core) isn't in the Reserve, draw two cards."
+  ]
+ },
+ {
+  "id": "BS59-017",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Accel|Cost 5 ()}} Summon a Purple/White Cost 6 or less “Proximate”/“Astroblazer” family Spirit card from the Trash, without paying the cost. After this effect resolves, put this card face-up onto your Removed Zone.",
+   "[LV2][LV3] (Your Attack Step) When your Purple/White “Astroblazer” family Spirit attacks, if you have a Purple/White Mirage set, send three cores from the opposing Reserve to the Trash."
+  ]
+ },
+ {
+  "id": "BS59-018",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Accel|Cost 3 ()}} Refresh an opposing Spirit. When you've done so, you can refresh a Spirit you control. After this effect resolves, put this card face-up onto your Removed Zone.",
+   "[LV2] (Your Main Step) By exhausting this Spirit, set a Red-only/Green-only Mirage card from your Hand, without paying the cost."
+  ]
+ },
+ {
+  "id": "BS59-019",
+  "mechanics": [
+   "Astromulet"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) You can put a core from the Void to this Spirit. If there is any “Galaxian” family card on your Removed Zone, instead, you can put two cores from the Void to any \"Proximate\"/\"Astroblazer\" & “Galaxian” family Spirits you control.",
+   "[LV2] {{Astmu|1}} (When Attacks) You can put a card from your decktop to the Remozed Zone. When this effect puts any \"Proximate\"/\"Astroblazer\" & “Galaxian” family card, exhaust an opposing Spirit."
+  ]
+ },
+ {
+  "id": "BS59-020",
+  "mechanics": [
+   "High Speed"
+  ],
+  "rebirthTo": "BS59-020B",
+  "fxComplete": false,
+  "residual": [
+   "Flash - High Speed",
+   "This card in Hand can be summoned by paying the cost with cores in the Reserve.",
+   "In this case, cores to be put on this Spirit must also be from the Reserve.",
+   "[LV1][LV2] Rebirth3",
+   "At the end of this Spirit's attack, or when this Spirit would leave the Field due to the opponent, you can flip this Spirit.",
+   "When you do, this Reborn Brave can either refresh and brave to a Spirit you control, or stay in Spirit condition by putting a core from your Reserve/Field onto it."
+  ]
+ },
+ {
+  "id": "BS59-021",
+  "mechanics": [
+   "High Speed"
+  ],
+  "highSpeed": true,
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 4 ()}} During Set Flash - (Either Attack Step) Once per turn, by paying two costs, exhaust an opposing Spirit, and return a Spirit with \"High Speed\"/\"Swift\"-named effects you control to the Hand."
+  ]
+ },
+ {
+  "id": "BS59-022",
+  "mechanics": [
+   "Rush"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     },
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1,
+      "if": {
+       "hasSymbol": "yellow"
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS59-023",
+  "mechanics": [
+   "Astromulet"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{Astmu|1}} (When Summoned) You can put a card from your decktop to the Removed Zone. When this effect puts any \"Proximate\"/\"Astroblazer\" & “Galaxian” family card, put two cores from the Void to this Spirit.",
+   "[LV1][LV2][LV3] When either player would summon a Cost 5 or less Spirit card/Ultimate card without “Galaxian”/“Imp” family, it is summoned in exhausted state."
+  ]
+ },
+ {
+  "id": "BS59-024",
+  "mechanics": [
+   "Accel"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 2,
+      "to": "self"
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Accel|Cost 4 ()}} During this turn, cores on opposing Spirits can't become less than one due to the opponent. After this effect resolves, put this card face-up onto your Removed Zone.",
+   "[LV2][LV3] (Your Main Step) When you activate a Red/Green \"Proximate\"/\"Astroblazer\" family Spirit's (When Summoned) effect, the opponent can't activate any Burst effects with the condition: After an opposing Spirit's (When Summoned) effect resolves due to that effect."
+  ]
+ },
+ {
+  "id": "BS59-025",
+  "mechanics": [
+   "Rush"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3][LV4] (When Summoned) Put two cores from the Void to any Spirits/exactly-named \"Rin Jivre\" you control.",
+   "[LV2][LV3][LV4] (When Attacks) The opponent can't activate Burst effects. {{Rush|Green/Yellow}} (While you have Green/Yellow symbols, the following effect activate next) : Once per turn, draw a card from the deckbottom, and this Spirit refreshes."
+  ]
+ },
+ {
+  "id": "BS59-026",
+  "mechanics": [
+   "Accel"
+  ],
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 3,
+    "timing": [
+     "MAIN"
+    ],
+    "reduction": {
+     "green": 1
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "exhaustedOnly": true
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "exhaustedOnly": true
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 12000,
+      "if": {
+       "hasSymbol": "red"
+      }
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 12000,
+      "if": {
+       "hasSymbol": "red"
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS59-027",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Spirit is Depleted/Destroyed by the Opponent}} {{ww|2}} Heavy exhaust two opposing Spirits/Ultimates. heb After this effect resolves, summon this card without paying the cost.",
+   "[LV2][LV3][LV4] (When Attacks) Once per turn, by returning an opposing exhausted Spirit to the deckbottom, this Spirit refreshes."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "yellow",
+    "lv": [
+     4
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS59-028",
+  "mechanics": [
+   "Heavy Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2] Give every “Proximate”/“Astroblazer” & “Galaxian” family Spirit you control the Heavy Armor of the same colors as the single-color cards on your Removed Zone."
+  ]
+ },
+ {
+  "id": "BS59-030",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Accel|Cost 4 ()}} Refresh a Purple/White “Astroblazer” family Spirit you control. After this effect resolves, put this card face-up onto your Removed Zone.",
+   "[LV2] This Spirit can't be destroyed by opposing effects. Also, while you have a Mirage set, this Spirit gains +3000 BP."
+  ]
+ },
+ {
+  "id": "BS59-031",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Accel|Cost 5 ()}} During this turn, your Life won't be reduced by the attacks of opposing Cost 4 or more Spirits/Ultimates. After this effect resolves, put this card face-up onto your Removed Zone.",
+   "{{Mirage|Cost 2 ()}} During Set (Oppoding Attack Step) Every White Spirit you control gains +3000 BP.",
+   "[LV1][LV2][LV3] (When Summoned/Blocks) Put a core from the Void to any Spirit you control."
+  ]
+ },
+ {
+  "id": "BS59-032",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Accel|Cost 5 ()}} Return two opposing 10000 BP or less Spirits to the deckbottom. After this effect resolves, put this card face-up onto your Removed Zone.",
+   "{{Mirage|Cost 7 ()}} During Set Flash - (Either Attack Step) Once per turn, refresh a \"Machine Beast\" family Spirit you control, and during this turn, that Spirit gains an extra White symbol."
+  ]
+ },
+ {
+  "id": "BS59-033",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When this card is revealed from the deck by your \"Proximate\"/\"Astroblazer\" & \"Armed Machine\" family Spirit effect, if you don't have a Mirage set, you can set it without paying the cost.",
+   "{{Mirage|Cost 4 ()}} During Set (Your Attack Step) Every \"Astroblazer\" & \"Armed Machine\"/\"Mounted Warrior family Spirit you control can't be blocked by opposing Spirits with costs equal or inferior to that Spirit's.",
+   "[LV2][LV3] (When Attacks/Blocks) Once per turn, this Spirit refreshes."
+  ]
+ },
+ {
+  "id": "BS59-034",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS59-034B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] Rebirth3",
+   "Either by paying one cost during the Flash Timing of Either Attack Step, or when this Spirit would leave the Field due to opposing effects, it can be flipped.",
+   "When you do, this Reborn Brave can either refresh and brave to a Spirit you control, or stay in Spirit condition by putting a core from your Reserve/Field onto it.",
+   "[LV2] Flash - (Either Attack Step)",
+   "Once per turn, refresh a \"Machine Beast\" family Spirit you control, and put a core from the Void to that Spirit."
+  ]
+ },
+ {
+  "id": "BS59-035",
+  "mechanics": [
+   "Accel"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit"
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Accel|Cost 5 ()}} Return an opposing Spirit to the Hand. Or, during this battle, your Life won't be reduced. After this effect resolves, put this card face-up onto your Removed Zone.",
+   "[LV1][LV2][LV3] (When Summoned) If the opponent has four or less cards in Hand, put two cores from the Void to this Spirit. If the opponent has five or more cards in Hand, draw two cards."
+  ]
+ },
+ {
+  "id": "BS59-036",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Mirage|Cost 4 ()}} During Set (When Set) You can reveal four cards from your decktop. Swap any number of cards in your Hand with \"Machine Beast\" family cards, or White cards with Mirage effect among them. Return the revealed cards to the deckbottom. This effect can only be used once per turn.",
+   "[LV1][LV2][LV3] (End of Your Attack Step) After the Step ends, an additional Draw Step or Refresh Step occurs only once."
+  ]
+ },
+ {
+  "id": "BS59-037",
+  "mechanics": [
+   "Rush"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When summoning this card from the Hand, by returning an opposing Spirit to the Hand, this card becomes Cost 4.",
+   "[LV1][LV2][LV3] (When Summoned) If it is your Main Step, you can set a Purple/White Mirage card from your Hand, without paying the cost. {{Rush|Purple}} (While you have Purple symbols, the following effect activates next) : By discarding three cards from your Hand, draw five cards."
+  ]
+ },
+ {
+  "id": "BS59-038",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 3 ()}} During Set (Your Turn) While you control any Green/Yellow “Oracle”-named Spirit, you can increase the number of cards drawn by your effects by +1."
+  ]
+ },
+ {
+  "id": "BS59-039",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "if": {
+     "byOpp": true
+    },
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "family": [
+        "Winged Beast"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS59-040",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 3 ()}} During Set (Your Attack Step) When your Cost 4 or more “Hunter Beast” family Spirit attacks, you can put a card from your decktop to the Trash. If that card's cost is equal or inferior to the attacking Spirit's, send a core from the opposing Life to the Reserve.",
+   "[LV1][LV2][LV3] (When Summoned) Return an exactly-named \"Grandwalker Parvati\" from your Trash to the Hand."
+  ]
+ },
+ {
+  "id": "BS59-041",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Accel|Cost 5 ()}} When this battle resolves, end the battle without comparing BP. Then, refresh a \"Hunter Beast\" family Spirit you control. After this effect resolves, put this card face-up onto the Removed Zone.",
+   "[LV2] (Your Attack Step) When cards are sent to the Trash by your Yellow Mirage effects, reduce the cost of each of those cards by -1."
+  ]
+ },
+ {
+  "id": "BS59-042",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When an opposing effect would reduce your Life, by discarding this card from the Removed Zone, your Life is not reduced.",
+   "Main- {{Accel|Cost 6 ()}} Activaet a (When Summoned) effect of any Yellow-only \"Astroblazer\" family Spirit you control. After this effect resolves, put this card face-up onto your Removed Zone."
+  ]
+ },
+ {
+  "id": "BS59-043",
+  "mechanics": [
+   "Astromulet"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{Astmu|1}} (When Summoned) You can put a card from your decktop to the Removed Zone. When this effect puts any \"Proximate\"/\"Astroblazer\" & “Galaxian” family card, during this turn, give an opposing Spirit -5000 BP, and destroy it when its BP is brought to 0.",
+   "[LV2][LV3] (Your Main Step) You can return a card from your Removed Zone to your Hand. When you've done so, put a card from your Hand to the Removed Zone. This effect can only be used once per turn."
+  ]
+ },
+ {
+  "id": "BS59-044",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When you use a Yellow-only Magic card with Mirage effects, after that effect resolves, by discarding this card from your Removed Zone, instead of sending that card to the Trash, set it without paying the cost.",
+   "Main- {{Accel|Cost 5 ()}} Draw two cards from your deckbottom. After this effect resolves, put this card face-up onto your Removed Zone.",
+   "[LV2][LV3] Give every opposing Spirit/Ultimate -2000 BP."
+  ]
+ },
+ {
+  "id": "BS59-045",
+  "mechanics": [
+   "Rush"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 3000,
+      "zeroDestroy": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "if": {
+       "hasSymbol": "green"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 3000,
+      "zeroDestroy": true
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "if": {
+       "hasSymbol": "green"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS59-047",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 3 ()}} During Set (Your Attack Step) When your Cost 4 or more “Hunter Beast” family Spirit attacks, you can put a card from your decktop to the Trash. If that card's cost is equal or inferior to the attacking Spirit's, send a core from the opposing Life to the Reserve.",
+   "[LV1][LV2][LV3] (When Summoned/Attacks) You can return a non-Cost 6 \"Hunter Beast\" family Spirit card from your Trash to the Hand."
+  ]
+ },
+ {
+  "id": "BS59-049",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 4
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When returning this card from the Trash to the deckbottom by your effect, if you have a Mirage set, you can also count this card as two cards.",
+   "[LV1][LV2] (When Summoned) Discard two cards from your decktop, and put a core from the Void to this Spirit."
+  ]
+ },
+ {
+  "id": "BS59-052",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Main- {{Accel|Cost 4 ()}} Destroy an opposing Cost 5 or less Spirit, and when destroys, discard three cards from the opposing decktop. After this effect resolves, put this card face-up onto your Removed Zone.",
+   "[LV2] (Your Turn) When your \"Proximate\"/\"Astroblazer\" family effect discards cards from the opposing deck, for every two cards discarded, put a core from the Void to this Spirit. This effect can only be used once per turn."
+  ]
+ },
+ {
+  "id": "BS59-053",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS59-053B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned)",
+   "You can deploy a \"Chrownos\" family Nexus card from your Trash, without paying the cost.",
+   "[LV1][LV2] Rebirth3",
+   "When this Spirit would leave the Field by the opponent, you can flip it.",
+   "[LV2] (When Attacks)",
+   "Discard three cards from your decktop, and destroy an opposing Cost 6 or less Spirit."
+  ]
+ },
+ {
+  "id": "BS59-054",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS59-054B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Attacks)",
+   "Destroy an opposing Cost 4 or less Spirit, and when you can't destroy, send two cores from any opposing Spirits to the Reserve.",
+   "[LV1][LV2] Rebirth3",
+   "At the end of this Spirit's attack, or when this Spirit would leave the Field due to opposing effects, you can flip this Spirit.",
+   "When you do, this Reborn Brave can either refresh and brave to a Spirit you control, or stay in Spirit condition by putting a core from your Reserve/Field onto it."
+  ]
+ },
+ {
+  "id": "BS59-055",
+  "mechanics": [
+   "Astromulet"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned/Attacks) You can destroy an opposing Spirit with the lowest cost, and when destroys, put a core from the Void to any Spirit you control.",
+   "[LV2] {{Astmu|1}} (When Attacks) You can put a card from your decktop to the Removed Zone. When this effect puts any \"Proximate\"/\"Astroblazer\" & “Galaxian” family card, during this battle, the opponent can't use Magic cards with the same colors as the single-colored cards on your Removed Zone."
+  ]
+ },
+ {
+  "id": "BS59-056",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Accel|Cost 5 ()}} By returning a \"Chrownos\" family card from your Trash to the deckbottom, destroy an opposing Spirit/Ultimate with the highest cost. After this effect resolves, put this card onto the Removed Zone.",
+   "[LV2] (Your Attack Step) When your \"Chrownos\" family Spirit attacks, by returning two \"Chrownos\" family cards from your Trash to the deckbottom, during this battle, that target can't be blocked."
+  ]
+ },
+ {
+  "id": "BS59-057",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - Accel: Cost 5",
+   "You can deploy a Purple/Blue Nexus card with either the \"Proximate\" family or Mirage effects from the Trash, without paying the cost.",
+   "After this effect resolves, put this card face-up onto your Removed Zone.",
+   "[LV1][LV2][LV3] Mirage Trance: Purple/Blue",
+   "Besides (When Deployed) effects, your Purple/Blue Mirage also activates its [LV1]/[LV2] Nexus effects.",
+   "[LV2][LV3] (Your Attack Step)",
+   "When your Spirit with Mirage Trance attacks, you can destroy an opposing Spirit with the lowest cost."
+  ]
+ },
+ {
+  "id": "BS59-059",
+  "mechanics": [
+   "Burst"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costRank": "lowest"
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "While there is any “Galaxian” family card in your Removed Zone, this set card is unaffected by opposing effects.",
+   "{{Burst|After your Life is reduced}} During this turn, for each color of cards on your Removed Zone, unless the opponent sends an equal amount of cores from their Reserve to the Trash, they can't attack. After this effect resolves, summon this card, without paying the cost."
+  ]
+ },
+ {
+  "id": "BS59-060",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 4 ()}} During Set Once per turn, when cards are returned from the Trash to your deck by your “Chrownos” family effect, you can put a core from the Void to any Spirit/Nexus you control.",
+   "[LV2] (Your Attack Step) At the end of your “Chrownos” family Spirit's battle, by returning three cards from the Trash to your deckbottom, send an opposing Life to the Reserve."
+  ]
+ },
+ {
+  "id": "BS59-061",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 3 ()}} During Set (Your Main Step) When your Red-only/Green-only \"Oracle\"-named Spirit is summoned, destroy an opposing Cost 3 or less Grandwalker Nexus.",
+   "[LV2] (Your Attack Step) Once per turn, when your Red/Green \"Proximate\"/\"Astroblazer\" family Spirit is blocked, that Spirit can refresh."
+  ]
+ },
+ {
+  "id": "BS59-062",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 3 ()}} During Set (Your Attack Step) When your Purple/White \"Astroblazer\" family Spirit attacks, you can put a core from the Void to that Spirit.",
+   "[LV2] When your Purple/White \"Proximate\"/\"Astroblazer\" family Spirits are destroyed by the opponent, you can draw a card."
+  ]
+ },
+ {
+  "id": "BS59-063",
+  "mechanics": [
+   "Rush"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Deployed) Put a core from the Void to any of your Nexuses, or +1 core to an exactly-named \"Rin Jivre\" you control. {{Rush|Yellow}} (While you have a Yellow symbol, the following effect activates next) : Draw a card from the deckbottom.",
+   "[LV2] (Opposing Attack Step) When your Life is reduced, put a core from the Void to any Spirit you control, and draw a card from the deckbottom."
+  ]
+ },
+ {
+  "id": "BS59-065",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 3 ()}} During Set Flash - (Opposing Attack Step) By returning a \"Winged Beast\"/\"Hunter Beast\" family card from your Hand to the deckbottom, during this turn, the symbols of every opposing LV1 Spirits are fixed as zero.",
+   "[LV1] (Start of Either Attack Step) By exhausting a Green/Yellow \"Proximate\"/\"Astroblazer\" family Spirit you control, draw a card from the deckbottom. This effect doesn't stack."
+  ]
+ },
+ {
+  "id": "BS59-066",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 4 ()}} During Set Once per turn, when cards are returned from your Trash to the deck by your “Chrownos” family effect, you can put a core from the Void to any Spirit/Nexus you control.",
+   "[LV2] (Either Attack Step) Treat every “Chrownos” family Spirit you control as being one LV higher."
+  ]
+ },
+ {
+  "id": "BS59-067",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] Rebirth3",
+   "When this Nexus/your \"Chrownos\" family Spirit is destroyed by the opponent, you can flip this Nexus. When you do, you can put a core from your Field/Reserve to this Reborn Spirit.",
+   "[LV1] (Start of Opposing Attack Step)",
+   "When you control only \"Chrownos\" family Spirits/Nexuses, by returning three \"Chrownos\" family cards from your Trash to the deckbottom, during this turn, unless the opponent sends a core from their Reserve to the Trash, they can't attack."
+  ],
+  "rebirthTo": "BS59-067B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ },
+ {
+  "id": "BS59-068",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 4()}} During Set (Your Attack Step) Once per turn, when the \"opposing-deck-discarding effect\" of your originally Cost 5 or more Spirit discards any Cost 5 or less card, you can send an opposing Life to the Reserve.",
+   "[LV1] When your Spirits are destroyed by opposing effects, put a core from the Void to your Reserve."
+  ]
+ },
+ {
+  "id": "BS59-069",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 1}} During Set When you would activate Astral Unleash, you can also move cores from your exactly-named “Grandwalker Bashin Dan”.",
+   "[LV1] When your “Proximate”/“Astroblazer” & “Galaxian” family Spirit is summoned, you can put a card from the decktop to your Removed Zone. This effect can only be used once per turn."
+  ]
+ },
+ {
+  "id": "BS59-070",
+  "mechanics": [
+   "Release"
+  ],
+  "rebirthTo": "BS59-070B",
+  "fxComplete": false,
+  "residual": [
+   "GSTrule",
+   "Release:",
+   "◆When the Release condition is fulfilled, you can put one core from the Void to this Nexus.",
+   "[LV1] Rebirth3",
+   "When the number of cores on this Nexus becomes five or more, this Nexus can be flipped (all cores on it are sent to the Void).",
+   "When it is, this Reborn Brave either brave to your Spirit, or stay in Spirit condition.",
+   "Grand Mystery [LV1] (Your Main Step)",
+   "When you are summoning a Cost 6 or less \"Proximate\"/\"Astroblazer\" & \"Armed Machine\" family Spirit card, this Nexus gains an extra White symbol."
+  ]
+ },
+ {
+  "id": "BS59-071",
+  "mechanics": [
+   "Release"
+  ],
+  "rebirthTo": "BS59-071B",
+  "fxComplete": false,
+  "residual": [
+   "GSTrule",
+   "Release:",
+   "◆When the Release condition is fulfilled, you can put one core from the Void to this Nexus.",
+   "[LV1] Rebirth3",
+   "When the number of cores on this Nexus becomes four or more, this Nexus can be flipped (all cores on it are sent to the Void).",
+   "When it is, this Reborn Brave either brave to your Spirit, or stay in Spirit condition.",
+   "Grand Mystery [LV1]",
+   "Once per turn, when your \"Chrownos\" family Spirit is summoned, draw a card, then discard a card from your Hand."
+  ]
+ },
+ {
+  "id": "BS59-072",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 4 ()}}",
+   "During Set (Start of Your Attack Step)",
+   "If the opponent controls any Spirit, you can draw a card.",
+   "When you control any \"The Sun\"-named Spirit, increase the number of cards drawn by this effect by +1.",
+   "During Set (Opposing End Step)",
+   "When the opponent didn't summon any Spirit/Ultimate during this turn, if their Life is two or more, you can send an opposing Life to the Reserve.",
+   "Flash",
+   "Destroy an opposing Spirit with two symbols or more."
+  ]
+ },
+ {
+  "id": "BS59-073",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 4 ()}}",
+   "During Set (Start of Your Attack Step)",
+   "You can send a core from the opposing Field to the Reserve.",
+   "During Set (Start of Opposing Attack Step)",
+   "The opponent sends cores from a Spirit/Ultimate they control to the Reserve until only one core remains.",
+   "If you control any \"The Hermit\"-named Spirit, the cores to be sent to Reserve by this effect are sent to the Trash instead.",
+   "Flash",
+   "Destroy an opposing Spirit/Ultimate with three cores or more on it."
+  ]
+ },
+ {
+  "id": "BS59-074",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "GRANT_FX",
+     "to": "all",
+     "until": "turn",
+     "match": {
+      "family": [
+       "Winged Beast",
+       "Hunter Beast"
+      ]
+     },
+     "fx": {
+      "trigger": "ATTACKS",
+      "actions": [
+       {
+        "do": "NO_BURST_BATTLE"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS59-076",
+  "fxComplete": false,
+  "residual": [
+   "Flash",
+   "Return two opposing LV2 Spirits to the Hand, and draw a card from the deckbottom. After this effect resolves, you can activate this card's Rebirth.",
+   "Rebirth3",
+   "If you have a Yellow Mirage set, this card can be flipped. When it is, this Reborn Brave can either brave to a Spirit you control, or stay in Spirit condition by putting a core from your Spirit/Reserve onto it."
+  ],
+  "rebirthTo": "BS59-076B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ },
+ {
+  "id": "BS59-077",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "This card in Trash has the \"Chrownos\" family.",
+   "{{Burst|After your Spirit is depleted/destroyed by the Opponent}}",
+   "Summon a Cost 9 or less \"Chrownos\" family Spirit card from your Trash that was depleted/destroyed when this Burst activates, without paying the cost.",
+   "Then, by paying the cost, activate this card's Main effect.",
+   "Main",
+   "Draw three cards.",
+   "Then, discard three cards from your Hand.",
+   "Before you discard, by returning three \"Chrownos\" family cards from your Trash to the deckbottom, reduce the number cards to be discarded by this effect by -1."
+  ]
+ },
+ {
+  "id": "BS59-078",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "This card has \"Proximate\"/\"Galaxian\" family.",
+   "{{mirage|Cost 2}}",
+   "During Set (When Set)",
+   "If you control any \"The Wheel Of Fortune\"-named Spirit, put two cards from your decktop to the Removed Zone.",
+   "Flash",
+   "When this battle ends, end the Attack Step.",
+   "Also, if there are three or more \"Proximate\"/\"Astroblazer\" & Galaxian\" family cards on your Removed Zone, during this turn, when the opponent would reduce your Life by two or more at once, your Life won't be reduced."
+  ]
+ },
+ {
+  "id": "BS59-CP02",
+  "mechanics": [
+   "Charge"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned) Send three cores from any opposing Spirits to the Reserve. For each Spirit that has its number of core brought to 0 by this effect, put a core from the Void to your Reserve.",
+   "[LV2][LV3] (When Attacks) Send a core from the opposing Field to the Reserve.",
+   "[LV3] Charge Your non-Ultimate \"core removal effects\" send +1 core to the Reserve."
+  ]
+ },
+ {
+  "id": "BS59-CP03",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 2,
+      "if": {
+       "hasSymbol": "blue"
+      }
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 2,
+      "if": {
+       "hasSymbol": "blue"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     2
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     2
+    ],
+    "match": {
+     "keyword": "High Speed"
+    },
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "mechanics": [
+   "Rush"
+  ]
+ },
+ {
+  "id": "BS59-RV001",
+  "mechanics": [
+   "Unsheathe"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When your \"Shining-Dragon\"-named Spirit is summoned, you can return this card from the Trash to your Hand. This effect doesn't stack.",
+   "[LV1][LV2][LV3] Unsheathe (When Summoned) You can summon an \"Exalted Sword\" family Brave card that can brave with this Spirit from your Hand, without paying the cost.",
+   "[LV2][LV3] When your \"Exalted Sword\" family Brave is summoned, you can draw a card. This effect doesn't stack."
+  ]
+ },
+ {
+  "id": "BS59-RV002",
+  "mechanics": [
+   "Accel"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Main- {{Accel|Cost 6 ()}} Destroy an opposing exhausted Spirit. After this effect resolves, put this card face-up onto your Removed Zone.",
+   "[LV1][LV2][LV3] Every Spirit with (When Summoned/When Reborn) effects can't be returned from the Field to the Hand/Deck."
+  ]
+ },
+ {
+  "id": "BS59-RV003",
+  "mechanics": [
+   "High Speed"
+  ],
+  "highSpeed": true,
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 3,
+      "if": {
+       "mirageSet": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 3,
+      "if": {
+       "mirageSet": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS59-RV004",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Accel|Cost 4 ()}} If you have a Mirage set, and you have five or less Counters, flip a \"Yggdrasil\"-named pre-Rebirth Spirit you control. After this effect resolves, put this card face-up onto your Removed Zone.",
+   "[LV1][LV2][LV3] Flash - (Either Attack Step) By exhausting this Spirit, during this turn, give another Spirit you control +5000 BP. Then, you can return this Spirit to the Hand."
+  ]
+ },
+ {
+  "id": "BS59-RV005",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Main - {{Accel|Cost 3 ()}} Draw two cards, then either return two cards from your Hand to the decktop, or discard an \"Artificial Soldier\" family Spirit card from your Hand. After this effect resolves, put this card onto your Removed Zone.",
+   "[LV2][LV3] (Opposing Attack Step) This Spirit can block while exhausted, and when blocks, discard three cards from the opposing decktop."
+  ]
+ },
+ {
+  "id": "BS59-RV006",
+  "brave": {
+   "bp": 5000,
+   "costGe": 4
+  },
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Accel|Cost 4 ()}} During this turn, a Spirit you control can't be blocked by opposing LV1 Spirits. After this effect resolves, put this card face-up onto your Removed Zone.",
+   "During Brave (When Attacks) Once per turn, by discarding five cards from your decktop, put a core from the Void to your Life/this Spirit, and this Spirit can't be blocked by opposing LV2/LV3 Spirits."
+  ]
+ },
+ {
+  "id": "BS59-TCP01",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "You can destroy an opposing Nexus, and the effects of the Nexus destroyed can't activate. When this effect destroys, draw two cards.",
+   "During Brave (When Attacks)",
+   "You can target and attack an opposing Spirit/Ultimate.",
+   "During Brave Rebirth5",
+   "When this Spirit would leave the Field due to the opponent, you can separate and flip this Brave."
+  ],
+  "rebirthTo": "BS59-TCP01B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ },
+ {
+  "id": "BS59-TCP02",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "You can exhaust an opposing Spirit/Ultimate, and when exhausts, put two cores from the Void to your Reserve.",
+   "During Brave (When Attacks)",
+   "Once per turn, by exhausting an opposing Spirit/Ultimate, this Spirit refreshes.",
+   "During Brave Rebirth5",
+   "When this Spirit would leave the Field due to the opponent, this Brave can separate and flip."
+  ],
+  "rebirthTo": "BS59-TCP02B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ },
+ {
+  "id": "BS59-TCP03",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "During this turn, you can increase the number of cards to be discarded by the \"opposing-deck-discarding effects\" of your Spirits by +1.",
+   "During Brave {{Assault|2}} (When Attacks)",
+   "This Spirit can, up to twice per turn, be refreshed by exhausting a Nexus you control.",
+   "During Brave Rebirth5",
+   "When this Spirit would leave the Field due to the opponent, this Brave can separate and flip."
+  ],
+  "rebirthTo": "BS59-TCP03B",
+  "mechanics": [
+   "Rebirth"
+  ]
+ },
+ {
+  "id": "BS59-TX01",
+  "mechanics": [
+   "Rebirth"
+  ],
+  "rebirthTo": "BS59-TX01B",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned)",
+   "You can draw two cards from the deckbottom.",
+   "[LV1][LV2][LV3] Rebirth5",
+   "When this Spirit attacks, if your Hand is five or more, it can be flipped.",
+   "[LV2][LV3] (When Attacks)",
+   "You can reveal two cards from your decktop.",
+   "Among them, add a \"Winged Beast\"/\"Hunter Beast\" family card to the Hand.",
+   "Return any remaining cards to either only the decktop or only the deckbottom."
+  ]
+ },
+ {
+  "id": "BS59-TX02",
+  "mechanics": [
+   "Mirage"
+  ],
+  "rebirthTo": "BS59-TX02B",
+  "fxComplete": false,
+  "residual": [
+   "Cost 4 ()",
+   "During Set Illusive Rebirth",
+   "When your Red/Green \"Proximate\"/\"Astroblazer\" family Spirit destroys opposing Spirits/Ultimates, if it is your Attack Step, you can send an opposing Life to the Reserve.",
+   "When you've done so, if that Spirit you control is Cost 6 or more, you can put any number of cores from your Reserve onto this Mirage and flip it onto your Field.",
+   "[LV1]",
+   "Every Red/Green Spirit you control gains +5000 BP."
+  ]
+ },
+ {
+  "id": "BS59-TX03",
+  "mechanics": [
+   "Mirage"
+  ],
+  "rebirthTo": "BS59-TX03B",
+  "fxComplete": false,
+  "residual": [
+   "You can set this card from the Removed Zone.",
+   "Cost 2",
+   "During Set Illusive Rebirth",
+   "When either your Life or the opposing Life is reduced, you can put a card from your decktop onto the Removed Zone.",
+   "Then, if your Removed Zone has four or more \"Galaxian\" family cards, you can put any number of cores from your Reserve onto this Mirage and flip it onto your Field.",
+   "[LV1]",
+   "Your Removed Zone is unaffected by opposing effects, and can't be counted by opposing effects."
+  ]
+ },
+ {
+  "id": "BS59-X01",
+  "mechanics": [
+   "Rush"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Attacks) You can destroy an opposing single-symbol Spirit/Nexus, and the effects of the destroyed Spirit/Nexus can't activate. {{Rush|Red/Green}} (While you have Red/Green symbols, the following effect activate next) : Put two cores from the Void to any Spirits you control. : Until the next opposing End Step, the opponent can't pay costs from the Field. : At the end of batt …"
+  ]
+ },
+ {
+  "id": "BS59-X02",
+  "mechanics": [
+   "Astromulet"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{Astmu|2}} (When Summoned) You can put two cards from your decktop to the Removed Zone. For each \"Proximate\"/\"Astroblazer\" & “Galaxian” family card you put by this effect, destroy an opposing 20000 BP or less Spirit/Ultimate, and the effects of the destroyed Spirits/Ultimates can't activate.",
+   "[LV2][LV3] (When Attacks) For every three “Proximate”/“Astroblazer” & “Galaxian” family cards in your Removed Zone, send an opposing Life to the Trash (Max. 3)."
+  ]
+ },
+ {
+  "id": "BS59-X04",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - (Either Attack Step) You can summon this card from the Removed Zone. When you've done so, refresh a Red/Green \"Proximate\"/\"Astroblazer\" family Spirit you control.",
+   "Flash - {{Accel|Cost 6 ()}} Exhaust two opposing Spirits/Ultimates. Then, return an opposing exhausted Spirit/Ultimate to the deckbottom. After this effect resolves, put this card face-up onto your Removed Zone.",
+   "[LV2][LV3] (Your End Step) Refresh every Spirit you control."
+  ]
+ },
+ {
+  "id": "BS59-X05",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When this card is revealed from the deck by your \"Proximate\"/\"Astroblazer\" & \"Armed Machine\" family Spirit effect, you can add it to the Hand.",
+   "Flash - {{Accel|Cost 4 ()}} You can reveal two cards from your decktop. Among them, you can summon/deploy a \"Proximate\"/\"Astroblazer\" & \"Armed Machine\" family, or \"Grandstone\" family card, without paying the cost. Discard any remaining cards. After this effect resolves, put this card face-up onto your Removed Zone.",
+   "[LV2][LV3] (When Attacks) Discard an opposing Burst, and once per turn, this Spirit refreshes."
+  ]
+ },
+ {
+  "id": "BS59-X07",
+  "mechanics": [
+   "Chrono-Count Break"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Attacks) Once per turn, destroy an opposing Cost 8 or less Spirit. Then, return up to six \"Chrownos\" family cards from the Trash to your deckbottom, and for every three cards returned, increase your counters by +1. (Put a core from the Void to your Counter Area)",
+   "[LV2][LV3] {{C Count Break|3/6}} (When Attacks) By -3/-6 counters (send three/six cores from your Counter Area to the Void), when three cores are sent, return three cards from the opposing Trash to the opposing decktop; when six cores are sent, next turn doesn't occur for the opponent. This counter -6 can only be used once per game."
+  ]
+ },
+ {
+  "id": "BS59-X09",
+  "mechanics": [
+   "Core Charge"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Core Charge: ◆When you summon/advent/deploy a target Spirit/Nexus, you can +1 core to this Nexus. ◆When this Nexus is deployed, if you don't control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+   "[LV1][LV2] This Nexus can't be destroyed by opposing effects.",
+   "{{gs|3}} [LV1][LV2] Flash - (Either Attack Step) (Once per turn, send three cores from this Nexus to the Void) Flip a Blue-only pre-Rebirth Spirit/pre-Rebirth Nexus you control.",
+   "Grand Field [LV2] Flash - (Either Attack Step) Once per turn, by returning three \"Chrownos\" family cards from the Trash to the deckbottom, destroy an opposing Spirit with the lowest cost."
+  ]
+ },
+ {
+  "id": "BS59-XX01",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 4 ()}} During Set (Your Attack Step) Once per turn, when your Spirit's attack reduces the opposing Life, you can put two cores from the Void to your Reserve.",
+   "[LV2] When your Spirits with Mirage effects would leave the Field due to opposing effects, you can set one of those Spirits without paying the cost. When you do, you can summon/deploy the Mirage that is originally set without paying the cost, or return it to the Hand."
+  ]
+ }
+]

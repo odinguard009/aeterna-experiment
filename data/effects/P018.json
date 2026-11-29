@@ -1,0 +1,24 @@
+[
+ {
+  "id": "P018",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_MATCHING",
+      "targets": 1,
+      "match": {
+       "keyword": "Windstorm"
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

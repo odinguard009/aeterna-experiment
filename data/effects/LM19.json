@@ -1,0 +1,14 @@
+[
+ {
+  "id": "LM19-01",
+  "fxComplete": false,
+  "residual": [
+   "During Spirit Brave Twinkle Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. When blocked, you can Advent a card from your Hand onto this Spirit, without sending (Soul Core) to the Trash.",
+   "During Nexus Brave Grand Field Flash - (Your Attack Step) You can exhaust this Nexus. When you've done so, send the (Soul Core) from your Trash to any of your \"Superstar\" family Spirit and, during this turn, all your Spirits with (Soul Core) on it gain +5000 BP."
+  ],
+  "brave": {
+   "bp": 5000,
+   "costGe": 3
+  }
+ }
+]

@@ -1,0 +1,72 @@
+[
+ {
+  "id": "P17-02",
+  "brave": {
+   "bp": 5000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
+   "Left/Right Brave Condition: Cost 4 or more",
+   "During Left/Right Brave (When Attacks)",
+   "By exhausting an opposing Spirit/Ultimate, draw a card from your deck.",
+   "Double Drive After that, while \"God-Emperor\" family Spirits are braved to both the left and right of this Brave, by destroying an exhausted opposing Spirit/Ultimate, refresh this Spirit."
+  ]
+ },
+ {
+  "id": "P17-15",
+  "brave": {
+   "bp": 3000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] Reload",
+   "You can Advent onto this Spirit-condition Brave. When you Advent onto this Brave, you can brave this pre-Advent card to that Spirit.",
+   "[LV1]",
+   "This Spirit-condition Brave can't be destroyed by effects, and becomes Cost 5.",
+   "During Brave (When Attacks)",
+   "Draw a card."
+  ]
+ },
+ {
+  "id": "P17-16",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "《Brave Condition: Cost 4 or more》",
+   "During Brave (At the Start of Your Attack Step)",
+   "You can summon one Cost 4 or less Spirit card from your Hand/Trash without paying the cost. However, its (When Summoned) effect doesn't activate."
+  ]
+ },
+ {
+  "id": "P17-19",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Advent|Yellow & Cost 5 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[Team: Shiny Hearts]",
+   "During Advent [LV1][LV2][LV3] (Either Attack Step)",
+   "Opposing 10000 BP or less Spirits can't attack/block."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "yellow",
+    "lv": [
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ]
+ }
+]

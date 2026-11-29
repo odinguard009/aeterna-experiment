@@ -1,0 +1,4094 @@
+[
+ {
+  "id": "BS74-001",
+  "fxComplete": true,
+  "highSpeed": true,
+  "highSpeedOnce": true,
+  "highSpeedIf": {
+   "oppTurn": true
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "optional": true,
+    "if": {
+     "viaHS": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "soulOrTrash",
+      "types": [
+       "Nexus"
+      ],
+      "match": {
+       "name": [
+        "Contractor Ometeotl"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SOUL_TO_NEXUS",
+       "match": {
+        "name": [
+         "Contractor Ometeotl"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "CORE_TO_NEXUS",
+        "n": 1,
+        "match": {
+         "family": [
+          "Grandwalker"
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS74-002",
+  "fxComplete": true,
+  "residual": null,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "SOUL_TO_NEXUS",
+      "match": {
+       "name": [
+        "Contractor Ometeotl"
+       ]
+      },
+      "ask": true
+     },
+     {
+      "do": "REVEAL_ADD",
+      "n": 3,
+      "add": 1,
+      "match": {
+       "name": [
+        "Contractor Ometeotl"
+       ],
+       "family": [
+        "Lava Fish"
+       ]
+      },
+      "moreIf": {
+       "prev": true
+      }
+     }
+    ],
+    "onceKey": "rv",
+    "sameName": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "SOUL_TO_NEXUS",
+      "match": {
+       "name": [
+        "Contractor Ometeotl"
+       ]
+      },
+      "ask": true
+     },
+     {
+      "do": "REVEAL_ADD",
+      "n": 3,
+      "add": 1,
+      "match": {
+       "name": [
+        "Contractor Ometeotl"
+       ],
+       "family": [
+        "Lava Fish"
+       ]
+      },
+      "moreIf": {
+       "prev": true
+      }
+     }
+    ],
+    "onceKey": "rv",
+    "sameName": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 5000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS74-004",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 7000
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "optional": true,
+    "sameName": true,
+    "onceKey": "sc",
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SOUL_TO_NEXUS",
+       "match": {
+        "name": [
+         "Contractor Ometeotl"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "match": {
+     "family": [
+      "Lava Fish"
+     ]
+    },
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 3,
+      "ignoreImmune": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS74-005",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": true,
+  "residual": null,
+  "manifest": {
+   "name": "Contractor Ometeotl",
+   "counterGe": 2,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "name": [
+        "Contractor Ometeotl"
+       ],
+       "family": [
+        "Lava Fish"
+       ]
+      },
+      "anyType": true,
+      "n": 1
+     },
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "name": [
+        "Contractor Ometeotl"
+       ],
+       "family": [
+        "Lava Fish"
+       ]
+      },
+      "anyType": true,
+      "n": 1,
+      "if": {
+       "counterGe": 6
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "SOUL_TO_NEXUS",
+       "match": {
+        "name": [
+         "Contractor Ometeotl"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "CORE_TO_NEXUS",
+        "n": 1,
+        "match": {
+         "family": [
+          "Grandwalker"
+         ]
+        }
+       }
+      ],
+      "ask": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS74-006",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "SOUL_TO_NEXUS",
+      "match": {
+       "name": [
+        "Contractor Ometeotl"
+       ]
+      },
+      "ask": true
+     },
+     {
+      "do": "SOUL_NO_PREVENT",
+      "if": {
+       "prev": true
+      }
+     },
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "DESTROY",
+         "nexus": true
+        }
+       ],
+       [
+        {
+         "do": "NEXUS_CORES_TO_VOID",
+         "family": "Grandwalker",
+         "n": 3
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "ATTACK_SPIRIT"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2,
+      "if": {
+       "soulOn": "Contractor Ometeotl"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS74-007",
+  "mechanics": [
+   "Catalyze"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{Catl|All Color}} (When Summoned/Attacks)",
+   "By sending  from this Spirit to your Trash, immediately activate one of your Soul Bursts.",
+   "When you do, activate it treating your Life as three.",
+   "[LV2][LV3] (After Your Soul Burst Activates)",
+   "Including being in Soul State, if you control any \"Rekka Yukimura\", you can summon a Cost 4 or less Spirit card in the opposing Trash, without paying the cost, by putting a core from the opposing Reserve/Trash, besides , onto it.",
+   "However, (When Summoned) effects don’t activate."
+  ]
+ },
+ {
+  "id": "BS74-008",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "zone": "mirage",
+    "optional": true,
+    "match": {
+     "family": [
+      "Lava Fish"
+     ]
+    },
+    "actions": [
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 2,
+      "toAttacker": true
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "zone": "mirage",
+    "timing": [
+     "FLASH"
+    ],
+    "if": {
+     "oppTurn": true
+    },
+    "actions": [
+     {
+      "do": "SOUL_TO_NEXUS",
+      "match": {
+       "name": [
+        "Contractor Ometeotl"
+       ]
+      }
+     },
+     {
+      "do": "SUMMON_MIRAGE_SELF",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS74-009",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": true,
+  "manifest": {
+   "name": "Contractor Ometeotl",
+   "counterGe": 2,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "MANIFEST",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "bpRank": "lowest",
+      "thenDraw": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "bpRank": "lowest",
+      "thenDraw": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SOUL_TO_NEXUS",
+       "match": {
+        "name": [
+         "Contractor Ometeotl"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "REFRESH"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS74-010",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": true,
+  "burst": {
+   "when": "OPP_SUMMON_ADV_FX",
+   "also": {
+    "when": "SOUL_PLACED",
+    "match": {
+     "name": [
+      "Contractor Ometeotl"
+     ]
+    }
+   },
+   "actions": [
+    {
+     "do": "DESTROY",
+     "all": true,
+     "bpLe": 12000,
+     "thenDraw": 2
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_END_ATTACK",
+    "lv": [
+     2,
+     3
+    ],
+    "to": "own",
+    "if": {
+     "controlName": "Contractor Ometeotl"
+    },
+    "match": {
+     "type": "Spirit"
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS74-011",
+  "fxComplete": true,
+  "residual": null,
+  "costAlt": {
+   "cost": 4,
+   "if": {
+    "soulOn": "Contractor Ometeotl"
+   }
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 12000
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "soulOn": "Contractor Ometeotl"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 12000
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "soulOn": "Contractor Ometeotl"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 5,
+      "match": {
+       "family": [
+        "Lava Fish"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS74-012",
+  "fxComplete": true,
+  "flashSummon": {
+   "counterGe": 5,
+   "nexus": {
+    "name": [
+     "Contractor Ometeotl"
+    ]
+   }
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "n": 3,
+      "bpLe": 7000,
+      "bpCounter": 1000
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "notorf",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH",
+      "if": {
+       "counterGe": 7
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS74-013",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Mani|\"Contractor Rekka Yukimura\" & C6 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand.",
+   "[LV1][LV2][LV3] (When Manifests/Attacks) Once per turn, you can reveal four cards from your decktop. Among them, you can immediately activate a \"Souldragon\" Burst. When you do, activate it treating your Life as three. Return any remaining cards to the deckbotom.",
+   "[LV2][LV3] You can either Mani, or summon without paying the cost a \"Souldragon\" revealed from deck by this Spirit's effect."
+  ]
+ },
+ {
+  "id": "BS74-015",
+  "mechanics": [
+   "Mirage"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 3 ()}} During Set Once per turn, when your LV3 or higher \"Nether\" would leave the Field due to the opponent, you can send the (Soul Core) from your Trash to the Reserve.",
+   "During Set (Opposing Main Step) Once per turn, when the opponent increases cores from the Void via opposing effects, if you control any \"Contractor Dionysus\", for each core increased, you can put a core from the Void to your Trash."
+  ]
+ },
+ {
+  "id": "BS74-016",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Mani|\"Contractor Dionysus\" & C2 or more|(Your Turn)}}",
+   "By sending your  to the Trash, pay one cost from the target to summon this card from the Hand.",
+   "[LV1][LV2][LV3] (When Summoned/Destroyed)",
+   "You can discard three cards from your decktop, and when any \"Nether\" is discarded, your counter +1.",
+   "Then, once per turn, besides any \"NetherThespian Jadis\", you can summon/deploy/set a Cost 5 or less \"Dionysus\"/\"Nether\" from your Trash.",
+   "(Once per Turn: Same Name) If this Spirit is at LV3, you can summon/deploy/set that card by paying one cost instead."
+  ]
+ },
+ {
+  "id": "BS74-017",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Mani|\"Contractor Dionysus\" & C2 or more|(Either Attack Step)}}",
+   "By sending your  to the Trash, pay one cost from the target to summon this card from the Hand.",
+   "[LV1][LV2][LV3] (When Destroyed)",
+   "Draw a card, and the opponent destroys a Spirit/Nexus they control.",
+   "If this Spirit is at LV3, this \"Destruction Effect\" can't be prevented by opposing effects."
+  ]
+ },
+ {
+  "id": "BS74-019",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "During your Main Step, including being in Soul State, if you control any \"Dionysus\", you can set this card from the Trash.",
+   "{{Mirage|Cost 3 ()}}",
+   "During Set",
+   "Once per turn, when your \"Nether\" is summoned from your Trash, you can draw a card.",
+   "[LV1][LV2][LV3] (When Summoned/Destroyed)",
+   "For each LV this Spirit has, you can send a core from the opposing Field to the Reserve."
+  ]
+ },
+ {
+  "id": "BS74-020",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Main - {{Mani|\"Contractor Nyx\"|(Your Main Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand.",
+   "[LV1][LV2] (When Summoned) (Once per Turn: Same Name) By destroying one of your \"Moirai\", send a core, besides , from your Trash to your Life.",
+   "[LV2] (Your Main Step) By destroying this Spirit, return up to three differently-named \"Moirai\" from your Trash to the Hand."
+  ]
+ },
+ {
+  "id": "BS74-021",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Mani|\"Contractor Dionysus\" & C3 or more|(Either Attack Step)}}",
+   "By sending your  to the Trash, pay one cost from the target to summon this card from the Hand.",
+   "[LV1][LV2][LV3] (When Summoned/Destroyed)",
+   "(Once per Turn: Same Name) If you control any \"Contractor Dionysus\", you can draw a card for each LV this Spirit has.",
+   "[LV2][LV3] (When Destroyed)",
+   "You can discard a card from your Hand, and you can destroy an opposing Spirit/Ultimate with a number of cores equal or inferior to the cost of the card discarded."
+  ]
+ },
+ {
+  "id": "BS74-023",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Mani|\"Contractor Dionysus\" & C4 or more|(Your Turn)}}",
+   "By sending your  to the Trash, pay one cost from the target to summon this card from the Hand.",
+   "Including being in Soul State, while you control any \"Contractor Dionysus\", this card in Trash is unaffected by opposing effects.",
+   "[LV1][LV2][LV3] (When Summoned/Destroyed)",
+   "You can destroy an opposing Spirit with three cores or less on it, and when destroys, you can draw two cards.",
+   "This \"Destruction Effect\" can't be prevented by opposing Green effects.",
+   "Then, you can send a core from any opposing Grandwalker Nexuses to the Void for each card in your Hand."
+  ]
+ },
+ {
+  "id": "BS74-024",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "(Once per Turn: Same Name) When your LV3 or higher \"Nether\" would leave the Field due to an effect, you can set this card from the Trash.",
+   "{{Burst|After your Life is reduced}}",
+   "Summon this card without paying the cost.",
+   "Then, destroy three opposing Spirits with three cores or less on them, and when destroys, draw a card.",
+   "[LV1][LV2][LV3] (When Summoned/Destroyed)",
+   "(Once per Turn: Same Name) If you control any \"Contractor Dionysus\", the opponent sends a core from their Field to the Trash for each LV this Spirit has."
+  ]
+ },
+ {
+  "id": "BS74-026",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_NEXUS_DESTROYED",
+    "zone": "trash",
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "match": {
+     "family": [
+      "Grandwalker"
+     ],
+     "type": "Nexus"
+    },
+    "if": {
+     "byOppFx": true
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ]
+   },
+   {
+    "trigger": "NEXUS_SOUL",
+    "zone": "hand",
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "match": {
+     "family": [
+      "Grandwalker"
+     ],
+     "type": "Nexus"
+    },
+    "if": {
+     "byOppFx": true
+    },
+    "actions": [
+     {
+      "do": "DEPLOY_SELF"
+     },
+     {
+      "do": "DEPLOY_NAMED_TRASH_SOUL",
+      "family": "Grandwalker",
+      "soulOnly": true,
+      "if": {
+       "prev": true
+      }
+     },
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "alsoDepleted": true,
+    "if": {
+     "byOpp": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS74-027",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "mirage",
+    "once": true,
+    "match": {
+     "anyOf": [
+      {
+       "family": [
+        "Fungal Tree"
+       ],
+       "type": "Spirit"
+      },
+      {
+       "family": [
+        "Fungal Tree"
+       ],
+       "type": "Nexus"
+      }
+     ]
+    },
+    "actions": [
+     {
+      "do": "COUNTER_OR_CORE_NAMED",
+      "name": "Contractor Yum-Kaax"
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   }
+  ],
+  "mirage": {
+   "cost": 3
+  },
+  "trashTrigger": {
+   "from": [
+    "deck"
+   ],
+   "by": {
+    "name": [
+     "Contractor Yum-Kaax"
+    ]
+   },
+   "add": true
+  }
+ },
+ {
+  "id": "BS74-028",
+  "mechanics": [
+   "High Speed"
+  ],
+  "highSpeed": true,
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) Your counter +1. Then, you can put a core from the Void to any of your \"Ninja Gale\" family Spirits. When core is put onto another Spirit via this effect, exhaust an opposing Spirit/Ultimate. Then, if it's your Attack Step, +1 core to one of your Grandwalker Nexuses."
+  ]
+ },
+ {
+  "id": "BS74-029",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After the opposing Hand increases via an opposing effect}} Heavy exhaust an opposing Spirit/Ultimate. After this effect resolves, summon this card without paying the cost.",
+   "[LV2] Including when being summoned, your \"Ninja Gale\" family Spirits' level costs can't be changed, and can't have their number of cores brought to less than three due to opposing effects."
+  ]
+ },
+ {
+  "id": "BS74-031",
+  "mechanics": [
+   "War Catalyze"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned)",
+   "Your counter +1.",
+   "Then, you can reveal three cards from your decktop.",
+   "Among them, add a \"Houryokuin Kanetsugu\", and a Green Soul Burst card or \"Shellman\" family card to the Hand.",
+   "Discard any remaining cards.",
+   "[LV2] {{W Catl|Green}} (When Attacks)",
+   "By sending your , or a core from your Grandwalker Nexus to the Trash, immediately activate one of your Green Soul Bursts."
+  ]
+ },
+ {
+  "id": "BS74-032",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Mani|\"Contractor Houryokuin Kanetsugu\" & C4 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand.",
+   "[LV1][LV2] (When Summoned/Destroyed) You can summon a \"Ninja Gale\" family Spirit card from your Hand by paying one cost.",
+   "[LV2] {{W Catl|Green}} (When Attacks) By sending your , or a core from your Grandwalker Nexus to the Trash, immediately activate one of your Green Soul Bursts."
+  ]
+ },
+ {
+  "id": "BS74-033",
+  "mechanics": [
+   "War Catalyze"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned/Attacks) You can exhaust an opposing Spirit. Then, you can put a core from the Void to this Spirit. Then, when summoned from the deck, you can activate this Spirit's War Catalyze.",
+   "[LV2][LV3] {{W Catl|All Color}} (When Attacks) By sending your , or a core from your Grandwalker Nexus to the Trash, immediately activate one of your Soul Bursts."
+  ]
+ },
+ {
+  "id": "BS74-034",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "if": {
+     "hasName": "Contractor Yum-Kaax"
+    },
+    "actions": [
+     {
+      "do": "SEND_TOKEN",
+      "token": "BS73-T001",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_BEDS",
+      "n": 3
+     }
+    ]
+   }
+  ],
+  "handUnaffected": true,
+  "burst": {
+   "when": "OPP_HAND_UP",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "HEAVY_EXHAUST_OPP",
+     "n": 2
+    },
+    {
+     "do": "DEPLOY_NAMED_TRASH_SOUL",
+     "name": "Contractor Yum-Kaax"
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS74-035",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SEND_TOKEN",
+      "token": "BS73-T001",
+      "n": 1,
+      "ask": true
+     }
+    ],
+    "if": {
+     "controlName": "Contractor Yum-Kaax"
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SEND_TOKEN",
+      "token": "BS73-T001",
+      "n": 1,
+      "ask": true
+     }
+    ],
+    "if": {
+     "controlName": "Contractor Yum-Kaax"
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 2,
+      "to": "anySpirit"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "once": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT"
+     }
+    ]
+   }
+  ],
+  "manifest": {
+   "name": "Contractor Yum-Kaax",
+   "counterGe": 3,
+   "turn": "EITHER_ATTACK"
+  }
+ },
+ {
+  "id": "BS74-036",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Mani|\"Contractor Houryokuin Kanetsugu\" & C4 or more|(Your Turn)}}",
+   "By sending your  to the Trash, pay one cost from the target to summon this card from the Hand.",
+   "{{Burst|s|After an opposing Spirit's (When Summoned/Reborn) effect resolves}}",
+   "Summon this card without paying the cost.",
+   "Then, put two cores from the Void to any Spirits you control.",
+   "Also, if you have four counters or more, and you control any \"Houryokuin Kanetsugu\", during this turn, the opponent can't end the Attack Step via effects.",
+   "[LV1][LV2]",
+   "Once per turn, when your \"Ninja Gale\" family Spirits would leave the Field due to opposing effects, one of those targets can remain on the Field, exhausted."
+  ]
+ },
+ {
+  "id": "BS74-037",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "LIFE_BED_SAVE",
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "OPP_START_ATTACK",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 3,
+      "to": "anySpirit"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS74-038",
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "MAIN"
+    ],
+    "sameName": true,
+    "if": {
+     "controlName": "Contractor Mitra"
+    },
+    "actions": [
+     {
+      "do": "SOUL_ENTER",
+      "src": "self"
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     },
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS74-040",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_LOST",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Awakened Dragon"
+     ]
+    },
+    "actions": [
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 3,
+      "match": {
+       "family": [
+        "Awakened Dragon"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "trashSoul": true
+ },
+ {
+  "id": "BS74-041",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SOUL_ENTER",
+      "src": "reveal",
+      "n": 1,
+      "match": {
+       "name": [
+        "Contractor Mitra"
+       ],
+       "family": [
+        "Awakened Dragon"
+       ]
+      },
+      "rest": "bottom"
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "alsoBlocks": true
+   }
+  ],
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": "Awakened Dragon",
+   "counterGe": 0,
+   "turn": "YOURS"
+  }
+ },
+ {
+  "id": "BS74-042",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SOUL_ENTER",
+      "src": "reveal",
+      "n": 3,
+      "match": {
+       "family": [
+        "Awakened Dragon"
+       ]
+      },
+      "extra": {
+       "lv": 2,
+       "match": {
+        "name": [
+         "Contractor Mitra"
+        ],
+        "family": [
+         "Awakened Dragon"
+        ]
+       },
+       "sameName": true
+      },
+      "rest": "trash"
+     }
+    ],
+    "alsoAdvent": true
+   }
+  ],
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": "Awakened Dragon",
+   "counterGe": 2,
+   "turn": "EITHER"
+  }
+ },
+ {
+  "id": "BS74-043",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "SOUL_RETURN",
+       "match": {
+        "family": [
+         "Awakened Dragon"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "CORE_TO_NEXUS",
+        "n": 1,
+        "match": {
+         "name": [
+          "Contractor Mitra"
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "match": {
+     "family": [
+      "Awakened Dragon"
+     ]
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "any",
+      "to": "hand",
+      "costLeSubject": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS74-045",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DISCARD_OPP_BURST"
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "if": {
+       "prev": false
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "to": "own",
+    "match": {
+     "family": [
+      "Awakened Dragon"
+     ]
+    },
+    "from": {
+     "colors": [
+      "purple",
+      "white",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": true,
+  "residual": []
+ },
+ {
+  "id": "BS74-046",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Mani|\"Contractor Artemis\" & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand.",
+   "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, you can reveal three cards from the decktop. Among them, you can pay one cost to summon a White Cost 5 or less \"Machine Beast\"/\"Imagine\" family card. Return any remaining cards to the decktop or deckbottom only.",
+   "[LV2][LV3] When your \"Machine Beast\" family Spirits are destroyed by the opponent, put a core from the Void to this Spirit."
+  ]
+ },
+ {
+  "id": "BS74-047",
+  "mirage": {
+   "cost": 2
+  },
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SOUL_SUMMON",
+      "pay": true,
+      "match": {
+       "family": [
+        "Awakened Dragon",
+        "Hindida"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "mirageNexus": {
+   "name": "Contractor Mitra",
+   "onlyOne": true,
+   "soul": true
+  }
+ },
+ {
+  "id": "BS74-048",
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker"
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "any",
+      "to": "deckBottom",
+      "if": {
+       "soulGe": 3
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker"
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "any",
+      "to": "deckBottom",
+      "if": {
+       "soulGe": 3
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "alsoBlocks": true
+   }
+  ],
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": "Awakened Dragon",
+   "counterGe": 3,
+   "turn": "EITHER"
+  }
+ },
+ {
+  "id": "BS74-049",
+  "fxComplete": true,
+  "burst": {
+   "when": "OPP_HAND_UP",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "if": {
+     "hasName": "Contractor Mitra"
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 5,
+      "to": "anySpirit",
+      "perOppHandPairs": true
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "any",
+      "to": "deckBottom",
+      "if": {
+       "putGe": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS74-050",
+  "soulReduce": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom"
+     },
+     {
+      "do": "REFRESH",
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "alsoBlocks": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_END_ATTACK",
+    "lv": [
+     3
+    ],
+    "to": "own",
+    "match": {
+     "family": [
+      "Awakened Dragon"
+     ]
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS74-052",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "alsoMagic": true,
+   "summonAfter": true,
+   "summonOnce": true,
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REVEAL_ADD",
+     "n": 2,
+     "add": 1,
+     "match": {
+      "family": [
+       "Prismwing",
+       "Celtica"
+      ]
+     },
+     "if": {
+      "controlName": "Contractor Morrigan"
+     }
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_END_ATTACK",
+    "lv": [
+     2,
+     3
+    ],
+    "to": "own",
+    "if": {
+     "controlName": "Contractor Morrigan"
+    },
+    "match": {
+     "type": "Spirit"
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS74-053",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": true,
+  "manifest": {
+   "name": "Contractor Morrigan",
+   "counterGe": 1,
+   "turn": "YOURS"
+  },
+  "effects": [
+   {
+    "trigger": "MANIFEST",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_ADD",
+      "n": 1,
+      "perMatch": {
+       "family": [
+        "Prismwing",
+        "Celtica"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Nexus"
+       ]
+      },
+      "add": 1,
+      "match": {
+       "type": "Magic",
+       "color": "yellow"
+      },
+      "rest": "bottom"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_ADD",
+      "n": 1,
+      "perMatch": {
+       "family": [
+        "Prismwing",
+        "Celtica"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Nexus"
+       ]
+      },
+      "add": 1,
+      "match": {
+       "type": "Magic",
+       "color": "yellow"
+      },
+      "rest": "bottom"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2,
+     3
+    ],
+    "flag": "NO_OPP_HANDUP"
+   }
+  ]
+ },
+ {
+  "id": "BS74-054",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 3 ()}}",
+   "During Set (Your Attack Step)",
+   "When your Cost 5 or more \"Hunter Beast\" family Spirit attacks, you can send a card from your decktop to the Trash.",
+   "If that card is a Yellow-only \"Hunter Beast\"/\"Grandwalker\" family card with a cost equal or inferior to the attacking target's, you can summon/deploy it without paying the cost.",
+   "[LV1][LV2] (When Summoned/Attacks)",
+   "Once per turn, you can +1 counter.",
+   "When you've done so, draw a card from the deckbottom."
+  ]
+ },
+ {
+  "id": "BS74-055",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "alsoMagic": true,
+   "summonAfter": true,
+   "summonOnce": true,
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "kind": "spirit",
+     "to": "deckBottom",
+     "lvTop": "notMax"
+    }
+   ],
+   "trashReturnFlash": true
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "lvTop": "max"
+     }
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "lvTop": "max"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS74-056",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": true,
+  "burst": {
+   "when": "OPP_ATTACK",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "REVEAL_FLASH",
+     "n": 3,
+     "match": {
+      "family": [
+       "Prismwing"
+      ],
+      "type": "Magic"
+     },
+     "rest": "bottom",
+     "free": true,
+     "max": 3
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "to": "self",
+    "soulToo": true,
+    "if": {
+     "controlName": "Contractor Morrigan"
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CORE_SAFE",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "mode": "floor3",
+    "to": "own",
+    "match": {
+     "family": [
+      "Prismwing"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS74-057",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When this card is sent to the Trash by your Yellow Mirage effect, if you control any \"Contractor Parvati\", treat this card as Cost 4, and you can activate its Burst effect.",
+   "{{Burst|After your Spirit/Nexus is destroyed by the Opponent}}",
+   "Summon/deploy up to one \"Parvati\" and one \"Hunter Beast\" family card from your Hand/Trash, without paying the cost.",
+   "After this effect resolves, summon this card without paying the cost.",
+   "[LV2][LV3] (Your Attack Step)",
+   "When any card is sent from the deck to the Trash via your Mirage effects, its cost gets -1."
+  ]
+ },
+ {
+  "id": "BS74-059",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "handOrTrash",
+      "types": [
+       "Nexus"
+      ],
+      "match": {
+       "family": [
+        "Heavenly Demon King",
+        "Vassal"
+       ],
+       "costLe": 4
+      }
+     },
+     {
+      "do": "LOOT",
+      "draw": 2,
+      "discard": 2
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     2
+    ],
+    "match": {
+     "type": "Nexus"
+    },
+    "if": {
+     "controlName": "Contractor Dairokuten Maou"
+    },
+    "actions": [
+     {
+      "do": "DESTROY_PIERCE_ARMOR",
+      "costLe": 4
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS74-061",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": true,
+  "manifest": {
+   "name": "Contractor Yamato Takeru",
+   "counterGe": 3,
+   "turn": "EITHER_ATTACK"
+  },
+  "effects": [
+   {
+    "trigger": "MANIFEST",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 3,
+      "n": 3
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 3,
+      "n": 3
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "name": [
+        "BirdBeastForceFighter NumberTen Mez"
+       ]
+      },
+      "from": "hand",
+      "pay": true
+     },
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "name": [
+        "BirdBeastForceFighter NumberTen Mez"
+       ]
+      },
+      "from": "trash",
+      "pay": true,
+      "if": {
+       "not": {
+        "prev": true
+       }
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "name": [
+        "BirdBeastForceFighter NumberTen Mez"
+       ]
+      },
+      "from": "hand",
+      "pay": true
+     },
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "name": [
+        "BirdBeastForceFighter NumberTen Mez"
+       ]
+      },
+      "from": "trash",
+      "pay": true,
+      "if": {
+       "not": {
+        "prev": true
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS74-062",
+  "mechanics": [
+   "Catalyze"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - (Either Attack Step) If there are four or more cores on one of your \"Gunjou Souun\", you can pay one cost to summon this card from the Hand.",
+   "[LV1][LV2] {{Catl|All Color}} (When Summoned) When (Soul Core) was used to pay for the summon cost, you can immediately activate one of your Soul Bursts. After that Burst activates, you can return a Blue-only \"Concluser\" family card from your Trash to the Hand."
+  ]
+ },
+ {
+  "id": "BS74-064",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "zone": "mirage",
+    "flag": "DESTROY_UNPREVENTABLE",
+    "to": "own",
+    "costLe": 4
+   }
+  ],
+  "mirage": {
+   "cost": 5
+  },
+  "mirageNexus": {
+   "name": "Contractor Nuadha",
+   "shieldOnly": true
+  },
+  "trashTrigger": {
+   "from": [
+    "hand",
+    "deck"
+   ],
+   "by": {
+    "name": [
+     "Contractor Nuadha"
+    ]
+   },
+   "byFrom": {
+    "hand": {
+     "family": [
+      "Scalostle"
+     ]
+    },
+    "deck": {
+     "name": [
+      "Contractor Nuadha"
+     ]
+    }
+   },
+   "mirageSet": true
+  }
+ },
+ {
+  "id": "BS74-065",
+  "mechanics": [
+   "Burst"
+  ],
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costRank": "highest"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costRank": "highest"
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "This set card can't be discarded by the opponent.",
+   "[LV2][LV3] When opposing Spirits/Ultimates are destroyed, you can return one of the targets to the deckbottom. When you've done so, you can put a core from the Void to any of your Spirits/Nexuses."
+  ]
+ },
+ {
+  "id": "BS74-066",
+  "mechanics": [
+   "Contract Field"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "One and only one copy of this card/Brave can brave to your \"Contractor Lugh\", ignoring the number of Braves on it.",
+   "During Spirit Brave (When Attacks)",
+   "This Spirit gains +7000 BP, and the opponent can't end the Attack Step via effects.",
+   "During Nexus Brave Contract Field (Your Turn)",
+   "The effects of opposing Spirits/Ultimates/Nexuses destroyed by you can't activate."
+  ],
+  "brave": {
+   "bp": 3000
+  }
+ },
+ {
+  "id": "BS74-067",
+  "mechanics": [
+   "BRAVE",
+   "Contract Field",
+   "Grandwalker Nexus"
+  ],
+  "fxComplete": true,
+  "brave": {
+   "bp": 2000,
+   "family": [
+    "Scalostle"
+   ],
+   "costGe": 4,
+   "nexus": {
+    "name": [
+     "Contractor Nuadha"
+    ]
+   }
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "Scalostle",
+        "Celtica"
+       ]
+      },
+      "rest": "either"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "COST_DESTROY_PLUS",
+    "n": 1,
+    "nexusBrave": true
+   }
+  ]
+ },
+ {
+  "id": "BS74-068",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SOUL_TO_NEXUS",
+       "match": {
+        "name": [
+         "Contractor Ometeotl"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "OPP_START_ATTACK",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "SOUL_TO_NEXUS",
+       "match": {
+        "name": [
+         "Contractor Ometeotl"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "NO_RETURN",
+    "to": "own",
+    "match": {
+     "family": [
+      "Lava Fish"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "OPP_DESTROY_NO_FX",
+    "to": "opp",
+    "if": {
+     "soulOn": "Contractor Ometeotl"
+    },
+    "match": {
+     "type": "Spirit"
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS74-071",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_HAND_UP",
+    "lv": [
+     1
+    ],
+    "optional": true,
+    "if": {
+     "oppTurn": true
+    },
+    "actions": [
+     {
+      "do": "DESTROY_SELF_NEXUS"
+     },
+     {
+      "do": "OPP_HAND_BOTTOM_PER_UP",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS74-072",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_HAND_UP",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "if": {
+     "oppTurn": true,
+     "soulLe": 5
+    },
+    "actions": [
+     {
+      "do": "SOUL_ENTER",
+      "src": "reveal",
+      "n": 1,
+      "match": {
+       "name": [
+        "Contractor Mitra"
+       ],
+       "family": [
+        "Awakened Dragon"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ],
+    "noStack": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "OPP_RETURN_FX_LOCK",
+    "lv": [
+     2
+    ],
+    "match": {
+     "family": [
+      "Awakened Dragon"
+     ]
+    }
+   }
+  ],
+  "soulDeploy": true
+ },
+ {
+  "id": "BS74-074",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "MAGIC_USED",
+    "zone": "trash",
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "match": {
+     "family": [
+      "Prismwing"
+     ],
+     "type": "Magic"
+    },
+    "actions": [
+     {
+      "do": "DEPLOY_NAMED_TRASH_SOUL",
+      "name": "Jewel Garden"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DECK_DISCARD",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NEXUS_SAFE_OPP",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "name": [
+      "Contractor Morrigan"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "MAGIC_COST_EXHAUST",
+    "lv": [
+     2
+    ],
+    "n": 2,
+    "match": {
+     "family": [
+      "Prismwing"
+     ]
+    }
+   },
+   {
+    "trigger": "MAGIC_USED",
+    "lv": [
+     2
+    ],
+    "match": {
+     "family": [
+      "Prismwing"
+     ],
+     "type": "Magic"
+    },
+    "actions": [
+     {
+      "do": "MAGIC_RELIEF_EXHAUST"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS74-075",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Life is reduced}} During this turn, unless the opponent sends a core from their Reserve to the Trash, they can't attack/block. When this Burst was activated via a \"Catalyze\"-named effect, this effect sends +2 cores to the Trash. After this effect resolves, deploy this card paying the cost.",
+   "[LV2] (Your Attack Step) While your \"LotusMonarch\"/\"WisdomKing\" is attacking, the opponent can't end the Attack Step via effects."
+  ]
+ },
+ {
+  "id": "BS74-076",
+  "fxComplete": true,
+  "trashHand": "Contractor Ometeotl",
+  "trashCore": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "DRAW",
+       "n": 2
+      },
+      {
+       "do": "BY",
+       "ask": true,
+       "cost": {
+        "do": "SOUL_TO_NEXUS",
+        "match": {
+         "name": [
+          "Contractor Ometeotl"
+         ]
+        }
+       },
+       "then": [
+        {
+         "do": "OPP_REACT_LOCK",
+         "color": "white"
+        }
+       ]
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "BY",
+       "cost": {
+        "do": "SOUL_TO_NEXUS",
+        "match": {
+         "name": [
+          "Contractor Ometeotl"
+         ]
+        }
+       },
+       "then": [
+        {
+         "do": "DESTROY",
+         "bpLe": 12000
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "effects": []
+ },
+ {
+  "id": "BS74-077",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "noMain": true,
+   "effect": "ACTIONS",
+   "value": 0,
+   "nsf": {
+    "match": {
+     "name": [
+      "Contractor Ometeotl"
+     ]
+    }
+   },
+   "actions": [
+    {
+     "do": "DESTROY",
+     "symbolsLe": 1,
+     "banishOpt": true
+    },
+    {
+     "do": "DESTROY",
+     "bpRank": "highest",
+     "banishOpt": true,
+     "if": {
+      "counterGe": 6
+     }
+    },
+    {
+     "do": "BANISH_POOL"
+    }
+   ]
+  },
+  "effects": []
+ },
+ {
+  "id": "BS74-080",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Spirit is depleted/destroyed by the opponent}}",
+   "Reveal three cards from your decktop.",
+   "Among them, you can summon a \"Ninja Gale\" family card, without paying the cost.",
+   "Discard the remaining cards.",
+   "Then, by paying the cost, activate this card's Flash effect.",
+   "Flash",
+   "Exhaust two opposing Spirits/Ultimates.",
+   "Then, if you have eight counters or more, refresh all your \"Ninja Gale\" family Spirits."
+  ]
+ },
+ {
+  "id": "BS74-081",
+  "fxComplete": true,
+  "effects": [],
+  "costAlt": {
+   "cost": 4,
+   "bed": true
+  },
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "EXHAUST_OPP",
+     "n": 2
+    },
+    {
+     "do": "REMOVE_OPP_TRASH_PER_EXH"
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "to": "deckBottom",
+     "kind": "spirit",
+     "exhaustedOnly": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS74-082",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "soulUse": true,
+   "actions": [
+    {
+     "do": "SOUL_SWAP",
+     "n": 3,
+     "match": {
+      "anyOf": [
+       {
+        "name": [
+         "Contractor Mitra"
+        ]
+       },
+       {
+        "family": [
+         "Awakened Dragon"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "do": "SOUL_SUMMON",
+     "match": {
+      "anyOf": [
+       {
+        "name": [
+         "Contractor Mitra"
+        ]
+       },
+       {
+        "family": [
+         "Awakened Dragon"
+        ],
+        "costLe": 5
+       }
+      ]
+     },
+     "pay": false,
+     "once": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS74-083",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "soulUse": true,
+   "actions": [
+    {
+     "do": "REFRESH_SPIRIT",
+     "match": {
+      "family": [
+       "Awakened Dragon"
+      ]
+     }
+    },
+    {
+     "do": "BY",
+     "cost": {
+      "do": "SOUL_TO_DECKBOTTOM",
+      "match": {
+       "family": [
+        "Awakened Dragon"
+       ]
+      }
+     },
+     "then": [
+      {
+       "do": "LIFE_COST_SHIELD",
+       "costGe": 4
+      }
+     ]
+    },
+    {
+     "do": "MAGIC_BOTTOM",
+     "oppTurn": true
+    }
+   ]
+  },
+  "trashTrigger": {
+   "from": [
+    "deck"
+   ],
+   "by": {
+    "name": [
+     "Contractor Mitra"
+    ]
+   },
+   "add": true,
+   "gwCore": 1
+  }
+ },
+ {
+  "id": "BS74-084",
+  "mechanics": [
+   "Type: Field"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "zone": "field",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "sameName": true,
+    "cost": {
+     "discardSelf": true
+    },
+    "actions": [
+     {
+      "do": "CONTRACT_SKILL_RUN",
+      "name": "Contractor Morrigan"
+     }
+    ]
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BP_MINUS",
+     "n": 5000,
+     "zeroDestroy": true,
+     "ignoreImmune": true,
+     "if": {
+      "hasName": "Contractor Morrigan"
+     }
+    },
+    {
+     "do": "BP_MINUS",
+     "n": 5000,
+     "zeroDestroy": true,
+     "if": {
+      "not": {
+       "hasName": "Contractor Morrigan"
+      }
+     }
+    },
+    {
+     "do": "PUT_SELF_ONTO_FIELD"
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS74-AX01",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "n": 3,
+      "bpLe": 90000,
+      "noFx": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     4
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "n": 4,
+      "bpLe": 90000,
+      "noFx": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     5
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "n": 3,
+      "bpLe": 90000,
+      "noFx": true
+     },
+     {
+      "do": "DESTROY",
+      "n": 2,
+      "bpLe": 90000,
+      "noFx": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     4,
+     5
+    ],
+    "actions": [
+     {
+      "do": "SOUL_DRIVE_VOID",
+      "match": {
+       "name": [
+        "Contractor Ometeotl"
+       ]
+      },
+      "n": 2
+     }
+    ]
+   }
+  ],
+  "manifest": {
+   "name": "Contractor Ometeotl",
+   "counterGe": 6,
+   "turn": "YOURS"
+  },
+  "summonIf": {
+   "lifeLe": 3,
+   "controlName": "Contractor Ometeotl",
+   "counterGe": 6
+  }
+ },
+ {
+  "id": "BS74-AX03",
+  "fxComplete": true,
+  "summonIf": {
+   "nexusGe": {
+    "n": 1,
+    "colors": [
+     "white"
+    ],
+    "family": "Grandwalker",
+    "mono": true
+   }
+  },
+  "costPer": {
+   "soulState": true,
+   "n": 2,
+   "max": 10
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     3,
+     4,
+     5
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_ALL_OTHERS"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CANT_BRAVE",
+    "lv": [
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "exceptOwn": true,
+    "lv": [
+     3,
+     4,
+     5
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS74-CX01",
+  "mechanics": [
+   "Contract Field",
+   "Contract Nexus",
+   "Flash",
+   "Manifest",
+   "Neo-Core Charge",
+   "Revive"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED_SOUL",
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "SOUL_PLACED",
+    "lv": [
+     1,
+     2
+    ],
+    "self": true,
+    "once": true,
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 2
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "match": {
+     "anyOf": [
+      {
+       "family": [
+        "Lava Fish",
+        "Devotee",
+        "Concluser"
+       ],
+       "costGe": 3,
+       "type": "Spirit"
+      },
+      {
+       "family": [
+        "Devotee",
+        "Concluser"
+       ],
+       "type": "Ultimate"
+      },
+      {
+       "family": [
+        "Vulrica"
+       ],
+       "type": "Nexus"
+      }
+     ]
+    },
+    "actions": [
+     {
+      "do": "CORE_TO_SELF",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "DECK_TO_TRASH_CORES",
+      "n": 3,
+      "match": {
+       "anyOf": [
+        {
+         "family": [
+          "Lava Fish",
+          "Devotee",
+          "Concluser"
+         ],
+         "costGe": 3,
+         "type": "Spirit"
+        },
+        {
+         "family": [
+          "Devotee",
+          "Concluser"
+         ],
+         "type": "Ultimate"
+        },
+        {
+         "family": [
+          "Vulrica"
+         ],
+         "type": "Nexus"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "cost": {
+     "nexusToVoid": 5
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "symbolsLe": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "actions": [
+     {
+      "do": "SOUL_CORE_TO_TRASH",
+      "if": {
+       "soulOn": "Contractor Ometeotl"
+      }
+     },
+     {
+      "do": "DESTROY",
+      "symbolsLe": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ],
+  "revive": true,
+  "contract": true
+ },
+ {
+  "id": "BS74-CX02",
+  "mechanics": [
+   "Neo-Core Charge"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Neo-Core Charge:",
+   "◆When your target Spirit/Ultimate is summoned, you can +1 core to this Nexus.",
+   "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash.",
+   "For each target card among them, +1 core to this Nexus.",
+   "Revive Main - (Once per Turn: Same Name) You can deploy this card from Soul State.",
+   "Contract Field [LV1]",
+   "The LV cost of all your \"Nether\" gets -1, and is unaffected by \"LV Cost Increase/Decrease Effects\", besides those from your \"Contractor Dionysus\".",
+   "Also, you can only return \"Nether\" cards from your Trash to the Hand.",
+   "{{cs|1}} [LV1] Flash -",
+   "(Once per turn, send one core from this Nexus to the Void) Your counter +1.",
+   "Then, by destroying a \"Nether\" Spirit/Ultimate you control, your counter +1."
+  ]
+ },
+ {
+  "id": "BS74-CX03",
+  "contract": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "DECK_TO_TRASH_CORES",
+      "n": 3,
+      "match": {
+       "anyOf": [
+        {
+         "family": [
+          "Awakened Dragon",
+          "Devotee",
+          "Concluser"
+         ],
+         "costGe": 3,
+         "type": "Spirit"
+        },
+        {
+         "family": [
+          "Awakened Dragon",
+          "Devotee",
+          "Concluser"
+         ],
+         "costGe": 3,
+         "type": "Ultimate"
+        },
+        {
+         "family": [
+          "Devotee",
+          "Concluser"
+         ],
+         "type": "Ultimate"
+        }
+       ]
+      }
+     }
+    ],
+    "sameName": true
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "match": {
+     "anyOf": [
+      {
+       "family": [
+        "Awakened Dragon",
+        "Devotee",
+        "Concluser"
+       ],
+       "costGe": 3,
+       "type": "Spirit"
+      },
+      {
+       "family": [
+        "Awakened Dragon",
+        "Devotee",
+        "Concluser"
+       ],
+       "costGe": 3,
+       "type": "Ultimate"
+      },
+      {
+       "family": [
+        "Devotee",
+        "Concluser"
+       ],
+       "type": "Ultimate"
+      }
+     ]
+    },
+    "actions": [
+     {
+      "do": "CORE_TO_SELF",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "sameName": true,
+    "actions": [
+     {
+      "do": "SOUL_ENTER",
+      "src": "handOrTrash",
+      "match": {
+       "name": [
+        "Contractor Mitra"
+       ],
+       "family": [
+        "Awakened Dragon"
+       ]
+      }
+     },
+     {
+      "do": "COUNTER",
+      "n": 2,
+      "max": 10,
+      "if": {
+       "prev": true
+      }
+     },
+     {
+      "do": "CONTRACT_FIELD_ADVENT"
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "cost": {
+     "nexusToVoid": 3
+    },
+    "actions": [
+     {
+      "do": "SOUL_SUMMON",
+      "pay": true,
+      "match": {
+       "family": [
+        "Awakened Dragon"
+       ]
+      },
+      "orReturn": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": true,
+  "revive": true
+ },
+ {
+  "id": "BS74-RV001",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Life is reduced}} Destroy opposing Braves/Nexuses, one of each. Then, destroy two opposing 15000 BP or less Spirits/Ultimates. Effects of the targets destroyed by these effects can't activate. After this effect resolves, summon this card without paying the cost.",
+   "[LV2][LV3] (When Attacks/Blocks) Once per turn, you can reveal two cards from your decktop. From among them, summon any number of \"Ninja Gale\" family cards without paying the cost. Add any remaining cards to the Hand."
+  ]
+ },
+ {
+  "id": "BS74-RV002",
+  "mechanics": [
+   "High Speed"
+  ],
+  "highSpeed": true,
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "viaEffect": true
+      }
+     },
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "family": [
+        "Ninja Gale"
+       ]
+      },
+      "if": {
+       "viaEffect": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS74-X01",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "During either Attack Step, when your counters increases to six or more, you can immediately activate this set card.",
+   "{{Burst|s|After your Life or the opposing Life is reduced}}",
+   "Destroy an opposing Spirit/Ultimate.",
+   "Then, (Once per Turn: Same Name) you can send a core from any of your Grandwalker Nexus to the Reserve.",
+   "When you've done so, you can destroy up to two opposing Nexuses/Grandwalker Nexuses.",
+   "After this effect resolves, summon this card without paying the cost.",
+   "[LV2][LV3][LV4] (When Attacks)",
+   "You can target and attack and opposing Spirit.",
+   "When blocked by the designated target, send an opposing Life to the Reserve."
+  ]
+ },
+ {
+  "id": "BS74-X02",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Spirits/Ultimates have left the Field due to the Opponent}} You can send a core from any of your Grandwalker Nexus to the Reserve. Then, return up to six Purple-only cards from your Trash to either the decktop or deckbottom only. Then, (Once per Turn: Same Name) by sending a core from the opposing Field to the Trash, draw two cards. After this effect resolves, summon this ca …",
+   "[LV3] Spell Blight (When Destroyed by the Opponent) By sending an opposing Life to their Trash, this Spirit remains on the Field, refreshed."
+  ]
+ },
+ {
+  "id": "BS74-X03",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash -",
+   "(Once per Turn: Same Name) You can summon this set card/this card from the Hand.",
+   "{{Burst|s|After your Spirit/Nexus has left the Field due to the Opponent}}",
+   "You can send a core from any of your Grandwalker Nexus to the Reserve.",
+   "Then, banish an opposing Spirit/Ultimate, and a card in the opposing Removed Zone/Trash.",
+   "After this effect resolves, summon this card without paying the cost.",
+   "[LV2][LV3] (When Attacks/Blocks)",
+   "At the end of battle, you can refresh a Spirit you control.",
+   "When you've done so, either return this Spirit to the Hand, or set it as a Burst if you have seven counters or more."
+  ]
+ },
+ {
+  "id": "BS74-X04",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "During your End Step, by discarding a Green-only card from your Hand, set this card from your Trash.",
+   "{{Burst|s|After your Spirit/Ultimate is depleted/destroyed by the Opponent}}",
+   "Heavy exhaust an opposing Spirit/Ultimate, and refresh a Spirit you control.",
+   "Then, you can discard your entire Hand.",
+   "When this effect discards any Green-only card, draw a card for each card in the opposing Hand + Removed Zone.",
+   "After this effect resolves, summon this card without paying the cost.",
+   "[LV2] (Your Attack Step)",
+   "All your Spirits with Soul Burst effects gain an extra Green symbol."
+  ]
+ },
+ {
+  "id": "BS74-X05",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "START_MAIN",
+    "zone": "hand",
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "BED_REMOVED_REDRAW",
+      "n": 3
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "OPP_CORE_MOVE_LOCK",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Fungal Tree"
+     ]
+    }
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Fungal Tree"
+     ]
+    },
+    "if": {
+     "counterGe": 10
+    },
+    "actions": [
+     {
+      "do": "SYMBOL_ATTACKER_PLUS",
+      "color": "green"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS74-X06",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": true,
+  "burst": {
+   "when": "LIFE_ANY",
+   "soulAt": 5,
+   "actions": [
+    {
+     "do": "NEXUS_CORE_TO_RESERVE",
+     "family": "Grandwalker"
+    },
+    {
+     "do": "SUMMON_SELF",
+     "if": {
+      "prev": true
+     }
+    }
+   ]
+  },
+  "soulBurst": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "RETURN_OPP_SNB",
+      "to": "deckBottom"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "RETURN_OPP_SNB",
+      "to": "deckBottom"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "to": "self",
+    "from": {
+     "oppField": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS74-X07",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "alsoMagic": true,
+   "summonAfter": true,
+   "summonOnce": true,
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "TRASH_SUMMON_PAY",
+     "costN": 1,
+     "match": {
+      "family": [
+       "Prismwing",
+       "Celtica"
+      ]
+     }
+    },
+    {
+     "do": "RETURN_TRASH",
+     "n": 1,
+     "match": {
+      "family": [
+       "Prismwing",
+       "Celtica"
+      ]
+     }
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "USE_SELF_FLASH"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS74-X08",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "This card in Trash is unaffected by either player's effect.",
+   "{{Burst|s|After your Spirit/Nexus has left the Field due to the Opponent}} You can send a core from any of your Grandwalker Nexus to the Reserve. Then, return a card from your Trash to the Hand or decktop. When you've done so, during this turn, every opposing Spirit/Ultimate can't attack/block. Also, if it's a Yellow-only card, put a core from the Void to your Life. After this effect resolves, s …",
+   "[LV2][LV3] Flash - (Either Attack Step) Once per turn, during this turn, you can make an opposing Spirit/Ultimate 1000 BP."
+  ]
+ },
+ {
+  "id": "BS74-X09",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Mani|\"Contractor Yamato Takeru\" & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand.",
+   "[LV1][LV2][LV3] (When Manifests) You can draw two cards. When you've done so, unless you summon/deploy a \"Machine\"/\"Force Fighter\" family card with a cost equal or inferior to your number of counters from your Hand, return two cards from your Hand to the deckbottom.",
+   "[LV2][LV3] (Your Attack Step) Unless the opponent returns three cards from their Trash to the deckbottom, they can't activate Burst effects."
+  ]
+ },
+ {
+  "id": "BS74-X10",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After an opposing Spirit/Nexus' (When Summoned/Deployed) effect resolves}} You can send a core from any of your Grandwalker Nexus to the Reserve. Then, discard five cards from either your decktop, or opposing decktop. When this effect discards any Spirit card, deploy up to three Nexus cards from your Hand, without paying the cost. When any Burst card is discarded, after this effect res …",
+   "[LV1][LV2][LV3] Great Crush (When Attacks) For each LV this Spirit has, discard five cards from the opposing decktop, and when a card with Burst effects is discarded, destroy an opposing Spirit."
+  ]
+ },
+ {
+  "id": "BS74-X11",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After an opposing Spirit/Nexus' (When Summoned/Deployed) effect resolves}} Draw two cards, and summon this card without paying the cost. Then, during this turn, when your \"Rekka\" family Spirits become the target of opposing effects, by discarding a card from your Hand, all those targets are unaffected by opposing effects.",
+   "[LV1][LV2][LV3][LV4] (When Attacks) You can target up to two opposing Spirits and attack them at once.",
+   "[LV2][LV3][LV4] (Your Attack Step) When your \"Souldragon\" destroys opposing Spirits/Ultimates, refresh that Spirit you control, and during this turn, that target gains an extra Red symbol."
+  ]
+ },
+ {
+  "id": "BS74-X12",
+  "mechanics": [
+   "Soul Drive"
+  ],
+  "fxComplete": false,
+  "summonIf": {
+   "controlName": "Contractor Homura Toshiie"
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     3,
+     4,
+     5
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 30000
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3,
+     4,
+     5
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 30000
+     }
+    ]
+   }
+  ],
+  "residual": [
+   "\"This effect can't be prevented by opposing effects\" (prevention is not in the engine)",
+   "Soul Drive: banish the Soul Core to destroy every opposing Spirit/Ultimate and send Lives to the Reserve",
+   "Contractor Homura Toshiie is not in the card data, so the summon condition cannot be met yet"
+  ]
+ },
+ {
+  "id": "BS74-X13",
+  "mechanics": [
+   "Soul Unleash"
+  ],
+  "fxComplete": true,
+  "summonIf": {
+   "controlName": "Contractor Ometeotl",
+   "counterGe": 6
+  },
+  "flashSummon": {
+   "counterGe": 0,
+   "nexus": {
+    "name": [
+     "Contractor Ometeotl"
+    ]
+   },
+   "fromNexus": true
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     3,
+     4,
+     5
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY_SYMBOLS",
+      "n": 2,
+      "symbols": 3
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3,
+     4,
+     5
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY_SYMBOLS",
+      "n": 2,
+      "symbols": 3
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "color": "red",
+    "to": "own",
+    "lv": [
+     4,
+     5
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "match": {
+     "family": [
+      "Lava Fish"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS74-X14",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": false,
+  "summonIf": {
+   "controlName": "Contractor Dionysus"
+  },
+  "manifest": {
+   "name": "Contractor Dionysus",
+   "counterGe": 7,
+   "turn": "EITHER_ATTACK"
+  },
+  "residual": [
+   "[LV3-5] (When Summoned/Destroyed) summon a Cost 8 or less \"Nether\" from the Trash without paying the cost",
+   "Core Unleash 1 [LV4-5] Flash: activate the (When Summoned) effect of a \"Nether\" Ultimate",
+   "Contractor Dionysus is not in the card data, so the summon condition and Manifest cannot be met yet"
+  ]
+ },
+ {
+  "id": "BS74-X15",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": true,
+  "contractAdvent": {
+   "family": "Awakened Dragon",
+   "counterGe": 3,
+   "turn": "EITHER"
+  },
+  "summonIf": {
+   "controlName": "Contractor Mitra"
+  },
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     3,
+     4,
+     5
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "RETURN_OPP_SNB",
+      "to": "deckBottom",
+      "unleash": {
+       "family": "Grandwalker",
+       "color": "white"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3,
+     4,
+     5
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "RETURN_OPP_SNB",
+      "to": "deckBottom",
+      "unleash": {
+       "family": "Grandwalker",
+       "color": "white"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     4,
+     5
+    ],
+    "alsoBlocks": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "SOUL_ENTER",
+      "src": "reveal",
+      "n": 2,
+      "rest": "bottom",
+      "match": {
+       "name": [
+        "Contractor Mitra"
+       ],
+       "family": [
+        "Awakened Dragon"
+       ]
+      },
+      "upTo": 2
+     }
+    ]
+   }
+  ]
+ }
+]

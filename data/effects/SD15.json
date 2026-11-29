@@ -1,0 +1,31 @@
+[
+ {
+  "id": "SD15-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CHARGE",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "kind": "bpMinus",
+    "n": 1000
+   }
+  ]
+ },
+ {
+  "id": "SD15-006",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) Summon three Cost 3 or less \"Divine Spirit\" family Spirit cards from your Trash, without paying the cost.",
+   "When Braved (When Brave Attacks) Target an opposing Spirit. During this turn, that Spirit can't block."
+  ],
+  "brave": {
+   "bp": 2000,
+   "costGe": 3
+  }
+ }
+]

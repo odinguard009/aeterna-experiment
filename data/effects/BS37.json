@@ -1,0 +1,1195 @@
+[
+ {
+  "id": "BS37-003",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "During Seal [LV2][LV3] (Your Attack Step) Make your Bombardment reveals three cards."
+  ]
+ },
+ {
+  "id": "BS37-004",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 4,
+    "timing": [
+     "FLASH"
+    ],
+    "reduction": {
+     "red": 2
+    },
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 5000,
+      "to": "own"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS37-005",
+  "mechanics": [
+   "Accel"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     }
+    ]
+   },
+   {
+    "trigger": "ACCEL",
+    "cost": 5,
+    "timing": [
+     "FLASH"
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "DESTROY",
+       "bpLe": 6000
+      },
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 1
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS37-006",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "LIFE_TO_RESERVE",
+        "n": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "ATTACK_SPIRIT"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS37-009",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Life is reduced}} Destroy an opposing 12000 BP or less Spirit. After this effect resolves, summon this Spirit card without paying the cost.",
+   "[LV2][LV3] (When Attacks) You can destroy two opposing 6000 BP or less Spirits. For each Spirit destroyed by this effect, this Spirit gains an extra Red symbol."
+  ]
+ },
+ {
+  "id": "BS37-010",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash- {{Accel|Cost 4 ()}} You can destroy an opposing 5000 BP or less Spirit. When you've done so, refresh a \"God-King\"/\"Ten Crown\" family Spirit you control. After this effect resolves, put this card face-up onto the Removed Zone.",
+   "When Braved [LV2] (When Attacks/Blocks) By destroying an opposing 10000 BP or less Spirit, once per turn, refresh this Spirit."
+  ]
+ },
+ {
+  "id": "BS37-011",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 12000
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When Braved [LV2] (When Attacks) By sending (Soul Core) from this Spirit to your Trash, destroy an opposing 20000 BP or less Spirit/Ultimate."
+  ]
+ },
+ {
+  "id": "BS37-012",
+  "mechanics": [
+   "Accel"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 15000
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Main - {{Accel|Cost 4()}} Draw two cards. After this effect resolves, put this card face-up onto the Removed Zone.",
+   "[LV1][LV2] (When Summoned) You can summon any number of Spirit cards with Accel from your Removed Zone , without paying the cost."
+  ]
+ },
+ {
+  "id": "BS37-013",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 4,
+    "timing": [
+     "FLASH"
+    ],
+    "reduction": {
+     "purple": 2
+    },
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS37-015",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash- {{Accel|Cost 3 () }} Draw a card. After this effect resolves, put this card face-up onto the Removed Zone.",
+   "[LV1][LV2] (When Summoned) For each Spirit card with Accel in your Removed Zone, draw a card."
+  ]
+ },
+ {
+  "id": "BS37-017",
+  "mechanics": [
+   "Accel"
+  ],
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 5,
+    "timing": [
+     "FLASH"
+    ],
+    "reduction": {
+     "purple": 3
+    },
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "family": [
+        "Death Dragon"
+       ]
+      },
+      "from": "trash"
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS37-020",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash- {{Accel|Cost 3 ()}} The opponent destroys a Spirit they control. Then, you destroy a Spirit you control. After this effect resolves, put this card face-up on the Removed Zone.",
+   "[LV1][LV2] (When Summoned) For each Spirit card with Accel in your Removed Zone, send a core from any opposing Spirits to the Reserve."
+  ]
+ },
+ {
+  "id": "BS37-022",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "allTargets": true,
+      "each": 1,
+      "untilOne": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS37-023",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When summoning this card from your Removed Zone, you can discard up to three cards from your decktop. For each card discarded, this card's cost gets -1.",
+   "Flash- {{Accel|Cost 6 ()}} Destroy all opposing Spirits/Ultimates with three cores or less on them. After this effect resolves, put this card face-up onto the Removed Zone."
+  ]
+ },
+ {
+  "id": "BS37-025",
+  "mechanics": [
+   "High Speed"
+  ],
+  "highSpeed": true,
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 5000,
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "sealed": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS37-026",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - (Either Attack Step) You can summon this Spirit card from your Removed Zone by paying the summon cost and putting cores on it from your Reserve.",
+   "Flash- {{Accel|Cost 3 ()}} Exhaust an opposing Spirit. After this effect resolves, put this card face-up onto the Removed Zone."
+  ]
+ },
+ {
+  "id": "BS37-027",
+  "mechanics": [
+   "High Speed"
+  ],
+  "highSpeed": true,
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) You can summon a Green Spirit card with Accel from your Removed Zone, without paying the cost. When you've done so, put two cores from the Void to any of your Spirits."
+  ]
+ },
+ {
+  "id": "BS37-028",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - (Either Attack Step) You can summon this Spirit card from your Removed Zone by paying the summon cost and putting cores on it from your Reserve.",
+   "Flash- {{Accel|Cost 2 ()}} During this turn, give one of your Spirits +5000 BP. After this effect resolves, put this card face-up onto the Removed Zone."
+  ]
+ },
+ {
+  "id": "BS37-029",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash- {{Accel|Cost 3 ()}} During this turn, give one of your Spirits: \"(When Attacks) When only the opposing Spirit/Ultimate is destroyed by BP Comparison, send an opposing Life to the Trash.\" After this effect resolves, put this card face-up onto the Removed Zone.",
+   "[LV2] (When Attacks/Blocks) You can return this Spirit to the Hand. When you've done so, refresh one of your Spirits."
+  ]
+ },
+ {
+  "id": "BS37-030",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV2][LV3] After your Accel effect resolves, this Spirit refreshes."
+  ]
+ },
+ {
+  "id": "BS37-031",
+  "mechanics": [
+   "High Speed"
+  ],
+  "highSpeed": true,
+  "fxComplete": true
+ },
+ {
+  "id": "BS37-032",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 2,
+      "to": "anySpirit"
+     }
+    ],
+    "braved": true
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Spirit is destroyed by the Opponent}} You can summon a Brave card and a \"Winged Beast\" family Spirit card from your Hand, without paying the cost. After this effect resolves, summon this Spirit card without paying the cost."
+  ]
+ },
+ {
+  "id": "BS37-033",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash- {{Accel|Cost 4 ()}} Exhaust two opposing Spirits. After this effect resolves, put this card face-up onto the Removed Zone.",
+   "[LV1][LV2] (When Summoned) Put three cores from the Void to any Spirits you control. Or, return three opposing exhausted Spirits to the Hand.",
+   "[LV2] (When Attacks) Once per turn, this Spirit refreshes."
+  ]
+ },
+ {
+  "id": "BS37-034",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_SELF",
+      "n": 3
+     },
+     {
+      "do": "VOID_TO_SELF",
+      "n": 2,
+      "if": {
+       "sealed": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS37-035",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 5,
+    "timing": [
+     "FLASH"
+    ],
+    "reduction": {
+     "green": 3
+    },
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 3
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS37-036",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 2,
+    "timing": [
+     "FLASH"
+    ],
+    "reduction": {
+     "white": 1,
+     "red": 1
+    },
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 3000,
+      "to": "own"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS37-037",
+  "mechanics": [
+   "Ultra Armor"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "color": "red",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "if": {
+     "sealed": true
+    },
+    "from": {
+     "colors": [
+      "purple",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS37-039",
+  "mechanics": [
+   "Accel"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "from": {
+     "types": [
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Main- {{Accel|Cost 4 ()}} Reveal two cards from your decktop. Among them, summon an \"Android\" family Spirit/Ultimate card, without paying the cost. Return any remaining cards to the deckbottom in any order. After this effect resolves, put this card face-up onto the Removed Zone."
+  ]
+ },
+ {
+  "id": "BS37-040",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 4,
+    "timing": [
+     "FLASH"
+    ],
+    "reduction": {
+     "white": 2
+    },
+    "actions": [
+     {
+      "do": "END_ATTACK_AFTER_BATTLE"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS37-041",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash- {{Accel|Cost 5 ()}} During this turn, your Life can't be reduced by the attacks of opposing Cost 4 or more Spirits/Ultimates. After this effect resolves, put this card face-up onto the Removed Zone."
+  ]
+ },
+ {
+  "id": "BS37-042",
+  "mechanics": [
+   "Ultra Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "OPP_ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "noUlt": true
+    },
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "purple",
+      "green",
+      "white"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS37-043",
+  "mechanics": [
+   "Ultra Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "purple",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     2
+    ],
+    "match": {
+     "keyword": "Accel",
+     "noUlt": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS37-044",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash- {{Accel|Cost 5 ()}} Return an opposing Spirit/Ultimate to the Hand. After this effect resolves, put this card face-up onto the Removed Zone.",
+   "[LV1][LV2][LV3] (When Summoned) You can reveal five cards from your decktop. Among them, add a Brave card and a \"God-King\" family Spirit card to the Hand. Discard any remaining cards."
+  ]
+ },
+ {
+  "id": "BS37-046",
+  "mechanics": [
+   "Ultra Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "purple",
+      "white",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "END_BATTLE",
+      "then": [
+       {
+        "do": "BOUNCE_OPP",
+        "to": "hand",
+        "kind": "spirit"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS37-049",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "After Errata = When your Life would be reduced by an opposing effect, by discarding this card from the Removed Zone, your Life is not reduced.",
+   "Flash - {{Accel|Cost 4 ()}} During this turn, an opposing Spirit/Ultimate's symbol is fixed at zero. After this effect resolves, put this card face-up onto the Removed Zone."
+  ]
+ },
+ {
+  "id": "BS37-050",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash- {{Accel|Cost 3 ()}} When resolving the battle, destroy the Spirit/Ultimate with the higher BP, instead of the Spirit/Ultimate with the lower BP. When they're equal, destroy both players' Spirits/Ultimates. After this effect resolves, put this card face-up onto the Removed Zone.",
+   "[LV2][LV3] (When Attacks/Blocks) During this turn, give an opposing Spirit -5000 BP. Destroy the Spirit that is brought to 0 BP by this effect."
+  ]
+ },
+ {
+  "id": "BS37-052",
+  "mechanics": [
+   "Mealtiply"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] {{Meal|Cost 4 or less}} (When Summoned) You can reveal two cards from your decktop. Among them, you can summon one Cost 4 or less \"Drifting Spirit\" family Spirit card, without paying the cost. Discard any unsummoned or remaining cards.",
+   "[LV2] When your Mealtiply summons no Spirits, you can activate that Spirit's Mealtiply once and only once more. This effect doesn't stack."
+  ]
+ },
+ {
+  "id": "BS37-055",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When your Life would be reduced by an opposing effect, by discarding this card from your Removed Zone, your Life isn't decreased.",
+   "Flash- {{Accel|Cost 8 ()}} During this turn, give all your Yellow Spirits an extra Yellow symbol. After this effect resolves, put this card face-up on the Removed Zone."
+  ]
+ },
+ {
+  "id": "BS37-056",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash- {{Accel|Cost 4 ()}} During this turn, give an opposing Spirit -4000 BP. If that Spirit is brought to 0 BP by this effect, destroy it and draw a card. After this effect resolves, put this card face-up on the Removed Zone.",
+   "[LV1][LV2][LV3] (When Summoned) You can reveal five cards from your decktop. Among them, add a Brave card and a \"God-King\" family Spirit card to the Hand. Discard any remaining cards."
+  ]
+ },
+ {
+  "id": "BS37-057",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Life is reduced}} Put a core from the Void to your Life. After this effect resolves, summon this Spirit card without paying the cost."
+  ]
+ },
+ {
+  "id": "BS37-059",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash- {{Accel|Cost 3 ()}} During this turn, when your \"Imaginary Beast\"/\"Fighting Spirit\" family Spirits are destroyed by the opponent, they can remain on the Field, refreshed. After this effect resolves, put this card face-up on the Removed Zone.",
+   "During Seal [LV2][LV3] (When Attacks) Once per turn, by putting a core from the Void to your Life, this Spirit refreshes."
+  ]
+ },
+ {
+  "id": "BS37-060",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "The symbol of this card on your Removed Zone is also treated as a symbol on the Field.",
+   "Main- {{Accel|Cost 3 ()}} Draw two cards, then discard two cards from your Hand. After this effect resolves, put this card face-up on the Removed Zone."
+  ]
+ },
+ {
+  "id": "BS37-061",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "The symbol of this card on your Removed Zone is also treated as a symbol on the field.",
+   "Flash- {{Accel|Cost 3 ()}} Destroy an opposing Cost 4 or less Spirit. After this effect resolves, put this card face-up on the Removed Zone."
+  ]
+ },
+ {
+  "id": "BS37-063",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 4,
+    "timing": [
+     "MAIN"
+    ],
+    "reduction": {
+     "blue": 3
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 3
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 2,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS37-069",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash- {{Accel|Cost 6 (}} Destroy an opposing Spirit/Ultimate with the highest cost. After this effect resolves, put this card face-up onto the Removed Zone.",
+   "[LV2][LV3] (Your Attack Step) While your \"Fighting Spirit\" family Spirits are attacking, opposing Cost 4 or less Spirits/Ultimates can't block."
+  ]
+ },
+ {
+  "id": "BS37-070",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash- {{Accel|Cost 5 ()}} Destroy an opposing Cost 5 or less Spirit. After this effect resolves, put this card face-up onto the Removed Zone.",
+   "[LV1][LV2] (When Summoned) For each Spirit card with Accel in your Removed Zone, destroy an opposing Cost 6 or less Spirit."
+  ]
+ },
+ {
+  "id": "BS37-072",
+  "mechanics": [
+   "True-Clash"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
+   "When Braved on Right  True-Clash (When Attacks)",
+   "Opposing Spirits/Ultimates must block if possible.",
+   "When Braved on Left (When Attacks)",
+   "Return an opposing 5000 BP or less Spirit to the Hand, and put a core from the Void to any of your Spirits."
+  ],
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  }
+ },
+ {
+  "id": "BS37-073",
+  "fxComplete": true,
+  "brave": {
+   "bp": 4000,
+   "costGe": 5
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "type": "Spirit"
+      },
+      "from": "hand",
+      "costLe": 4
+     }
+    ],
+    "braved": true,
+    "braveSide": "R",
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "braved": true,
+    "braveSide": "L"
+   }
+  ]
+ },
+ {
+  "id": "BS37-074",
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
+   "During Right Brave (When Attacks)",
+   "This Spirit gains +5000 BP, and you draw a card.",
+   "During Left Brave (When Attacks)",
+   "During this turn, while your Brave Spirit is attacking, opposing Bursts can't activate."
+  ],
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  }
+ },
+ {
+  "id": "BS37-075",
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
+   "When Braved on Right (When Attacks)",
+   "By destroying an opposing Cost 6 or less Spirit/Ultimate, put a core from the Void to any of your Spirits.",
+   "When Braved on Left (When Attacks)",
+   "By returning an opposing Cost 7 or more Spirit/Ultimate to the Hand, put a core from the Void to any of your Spirits."
+  ],
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  }
+ },
+ {
+  "id": "BS37-076",
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
+   "When Braved on Right (When Attacks)",
+   "Return a Green/Yellow/Blue Spirit card with Accel from your Trash to the Hand.",
+   "When Braved on Left (When Attacks)",
+   "Treat the cost of every opposing braved Brave as 0, and destroy an opposing Cost 4 or less Spirit."
+  ],
+  "brave": {
+   "bp": 4000,
+   "costGe": 5
+  }
+ },
+ {
+  "id": "BS37-077",
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
+   "When Braved on Right (When Attacks)",
+   "Destroy an opposing Cost 4 or less Spirit.",
+   "For each Spirit card with Accel in your Removed Zone, increase the cost limit of this destroy effect by +1.",
+   "When Braved on Left (When Attacks)",
+   "The cost of Accel in your Hand gets -1."
+  ],
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  }
+ },
+ {
+  "id": "BS37-CP01",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Main- {{Accel|Cost 3 ()}} You can reveal three cards from your decktop. Add every card with Accel among them to the Hand. Return any remaining cards to the deckbottom in any order. After this effect resolves, put this card face-up onto the Removed Zone.",
+   "[LV2][LV3] (When Attacks) For each differently-named \"AccelHero\"-named Spirit, draw a card."
+  ]
+ },
+ {
+  "id": "BS37-CP02",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Main- {{Accel|Cost 3 ()}} You can reveal three cards from your decktop. Add every card with Accel among them to the Hand. Return any remaining cards to the deckbottom in any order. After this effect resolves, put this card face-up onto the Removed Zone.",
+   "[LV1][LV2] (When Summoned) For each differently-named \"Accel Hero\"-named Spirit, put a core from the Void to this Spirit."
+  ]
+ },
+ {
+  "id": "BS37-CP03",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When your Life would be reduced by an opposing effect, by discarding this Spirit card from your Removed Zone, your Life won't be reduced.",
+   "Main- {{Accel|Cost 3 ()}} You can reveal three cards from your decktop. Add every card with Accel among them to the Hand. Return any remaining cards to the deckbottom in any order. After this effect resolves, put this card face-up onto the Removed Zone."
+  ]
+ },
+ {
+  "id": "BS37-X01",
+  "mechanics": [
+   "Seal"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{Seal|Seal}} (When Attacks) You can send the (Soul Core) from this Spirit to your Life.",
+   "{{Seal|During Seal}} [LV1][LV2][LV3] Bombardment (When Attacks) You can reveal two cards from your decktop. For each \"God-King\"/\"Ten Crown\" family Spirit card among them, send an opposing Life to their Reserve. Add the revealed cards to your Hand.",
+   "{{Seal|During Seal}} [LV2][LV3] When your Bombardment doesn't reduce the opposing life, during this turn, all your Red Spirits gain +10000 BP."
+  ]
+ },
+ {
+  "id": "BS37-X03",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "During your Attack Step, when the opponent uses a Magic card, before that effect activates, you can use the following Accel of this card from your Hand.",
+   "{{Accel|Cost 5 ()}} Immediately negate that Magic effect. After this effect resolves, put this card face-up onto the Removed Zone.",
+   "[LV1][LV2] (When Summoned) Exhaust two opposing Spirits/Ultimates."
+  ]
+ },
+ {
+  "id": "BS37-X04",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash- {{Accel|Cost 6 ()}} Return an opposing Spirit/Ultimate to the decktop or deckbottom. After this effect resolves, put this card face-up onto the Removed Zone.",
+   "[LV2][LV3] (Your Attack Step) When your \"God-King\"/\"Ten Crown\" family Spirit attacks, return an opposing Spirit to the decktop."
+  ]
+ },
+ {
+  "id": "BS37-X05",
+  "mechanics": [
+   "Seal"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{Seal|Seal}} (When Summoned) You can send the (Soul Core) from your Reserve to your Life.",
+   "[LV1][LV2][LV3] (Either Attack Step) You can use Accel from your Hand without paying the cost. When you've done so, instead of putting them onto the Removed Zone, you can summon them without paying the cost.",
+   "{{Seal|During Seal}} [LV3] (Your Attack Step) While your \"God-King\"/\"Ten Crown\" family Spirit is attacking, opposing LV1/LV2 Spirits can't block."
+  ]
+ },
+ {
+  "id": "BS37-X06",
+  "mechanics": [
+   "Soul Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After an opposing Spirit's (When Summoned) effect resolves}} Summon this Spirit card without paying the cost. Then, if it is the (Opposing Turn), end that turn.",
+   "[LV1][LV2] Neither player can use Magic cards with a cost equal or inferior to the amount of Spirit cards with Accel in your Removed Zone.",
+   "[LV2] (When Attacks/Blocks) By returning a Blue Spirit card with Accel from your Removed Zone to the Hand, this Spirit refreshes."
+  ]
+ }
+]

@@ -1,0 +1,95 @@
+[
+ {
+  "id": "SD04-X001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_DIED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "match": {
+     "name": [
+      "Sieg"
+     ]
+    },
+    "if": {
+     "byOppFx": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD04-X003A",
+  "mechanics": [
+   "Tribute"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Tribute|Cost 3 or more → Trash}}",
+   "After paying for the summoning cost, you must send all cores from a Cost 3 or more Spirit you control to the Trash.",
+   "[LV1][LV2][LV3] (When Summoned)",
+   "Destroy every 3000 BP or less Spirit.",
+   "For each Spirit destroyed by this effect, put a core from the Void to this Spirit.",
+   "[LV3] (When Attacks)",
+   "This Spirit gains +5000 BP."
+  ]
+ },
+ {
+  "id": "SD04-X003E",
+  "mechanics": [
+   "Tribute"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Tribute|Cost 3 or more → Trash}}",
+   "After paying for the summoning cost, you must send all cores from a Cost 3 or more Spirit you control to the Trash.",
+   "[LV1][LV2][LV3] (When Summoned)",
+   "Destroy every 3000 BP or less Spirit.",
+   "For each Spirit destroyed by this effect, put a core from the Void to this Spirit.",
+   "[LV3] (When Attacks)",
+   "This Spirit gains +5000 BP."
+  ]
+ },
+ {
+  "id": "SD04-X003S",
+  "mechanics": [
+   "Tribute"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Tribute|Cost 3 or more → Trash}}",
+   "After paying for the summoning cost, you must send all cores from a Cost 3 or more Spirit you control to the Trash.",
+   "[LV1][LV2][LV3] (When Summoned)",
+   "Destroy every 3000 BP or less Spirit.",
+   "For each Spirit destroyed by this effect, put a core from the Void to this Spirit.",
+   "[LV3] (When Attacks)",
+   "This Spirit gains +5000 BP."
+  ]
+ },
+ {
+  "id": "SD04-X003T",
+  "mechanics": [
+   "Tribute"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Tribute|Cost 3 or more → Trash}}",
+   "After paying for the summoning cost, you must send all cores from a Cost 3 or more Spirit you control to the Trash.",
+   "[LV1][LV2][LV3] (When Summoned)",
+   "Destroy every 3000 BP or less Spirit.",
+   "For each Spirit destroyed by this effect, put a core from the Void to this Spirit.",
+   "[LV3] (When Attacks)",
+   "This Spirit gains +5000 BP."
+  ]
+ }
+]

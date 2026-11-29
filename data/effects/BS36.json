@@ -1,0 +1,850 @@
+[
+ {
+  "id": "BS36-001",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 5000
+     }
+    ],
+    "braved": true
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (Your Attack Step) All your Brave Spirits that are braved to symbolless Braves gain +3000 BP."
+  ]
+ },
+ {
+  "id": "BS36-002",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 5,
+      "match": {
+       "name": "The FiveGoodDragonEmperors"
+      },
+      "rest": "trash"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS36-003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_RETURN",
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "God-King",
+      "Ten Crown"
+     ]
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "sealed": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS36-005",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 8000
+     }
+    ],
+    "braved": true
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (Your Attack Step) All your Brave Spirits that are braved to symbolless braves gain an extra Red symbol."
+  ]
+ },
+ {
+  "id": "BS36-013",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "perSource": "own",
+      "perMatch": {
+       "type": "Spirit",
+       "family": [
+        "God-King",
+        "Ten Crown"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS36-014",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 2
+     }
+    ],
+    "braved": true
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS36-017",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 2
+     },
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Death Dragon",
+        "Zombie"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS36-018",
+  "mechanics": [
+   "Burst"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 5000
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When this set card is discarded by the opponent, you can activate it, ignoring the Burst condition.",
+   "{{Burst|After your Spirit is depleted/destroyed by the opponent}} Destroy an opposing exhausted Spirit/Ultimate and an opposing braved Brave. After this effect resolves, summon this card without paying the cost."
+  ]
+ },
+ {
+  "id": "BS36-020",
+  "mechanics": [
+   "High Speed"
+  ],
+  "highSpeed": true,
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) You can brave this Spirit to a Brave on your Field. Or, this Spirit can exchange with a braved Spirit."
+  ]
+ },
+ {
+  "id": "BS36-021",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When Braved [LV2] (When Attacks) When braved to a symbolless Brave, exhaust two opposing Spirits."
+  ]
+ },
+ {
+  "id": "BS36-026",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Spirit is depleted/destroyed by the opponent}} Exhaust an opposing Spirit, and you can summon a \"God-King\" family Spirit card that was depleted/destroyed when this Burst activates from your Trash, without paying the cost. After this effect resolves, summon this Spirit card without paying the cost.",
+   "[LV2] (When Attacks/Blocks) At the end of battle, by setting this Spirit as a Burst, put a core from the Void to your Reserve."
+  ]
+ },
+ {
+  "id": "BS36-030",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "costLe": 5
+     }
+    ],
+    "braved": true
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS36-031",
+  "mechanics": [
+   "Heavy Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "yellow"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "OPP_START_ATTACK",
+    "lv": [
+     2,
+     3
+    ],
+    "noStack": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "MUST_ATTACK_OPP"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS36-038",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "braved": true,
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 5000,
+      "zeroDestroy": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS36-044",
+  "mechanics": [
+   "Mealtiply"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 2,
+      "match": {
+       "family": [
+        "Drifting Spirit"
+       ],
+       "type": "Spirit",
+       "costLe": 5
+      },
+      "pay": false,
+      "rest": "trash"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS36-045",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Life is reduced}} Reveal five cards from your decktop. Among them, add every symbolless Brave card to the Hand. Discard any remaining cards. After this effect resolves, summon this Spirit card without paying the cost.",
+   "[LV2][LV3] When your symbolless Brave is summoned, you can activate one of your Spirits' Mealtiply."
+  ]
+ },
+ {
+  "id": "BS36-046",
+  "mechanics": [
+   "Mealtiply"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{Meal|Cost 6 or less}} (When Summoned) You can reveal two cards from your decktop. Among them, you can summon one Cost 6 or less \"Drifting Spirit\" family Spirit card, without paying the cost. Discard any unsummoned or remaining cards.",
+   "[LV1][LV2][LV3] (When Depleted/Destroyed by the Opponent) You can activate this Spirit's Mealtiply."
+  ]
+ },
+ {
+  "id": "BS36-050",
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "family": [
+      "God-King",
+      "Ten Crown"
+     ],
+     "noUlt": true
+    },
+    "once": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ],
+    "if": {
+     "step": "MAIN",
+     "oppTurn": false
+    },
+    "sameName": true
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS36-057",
+  "brave": {
+   "bp": 4000,
+   "costLe": 3
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "braved": true,
+    "braveSide": "R"
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     }
+    ],
+    "braved": true,
+    "braveSide": "L"
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS36-058",
+  "fxComplete": true,
+  "brave": {
+   "bp": 2000,
+   "costLe": 4
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1
+     }
+    ],
+    "braved": true,
+    "braveSide": "R"
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 5000,
+      "zeroDestroy": true
+     }
+    ],
+    "braved": true,
+    "braveSide": "L"
+   }
+  ]
+ },
+ {
+  "id": "BS36-059",
+  "fxComplete": true,
+  "brave": {
+   "bp": 2000,
+   "costLe": 3
+  },
+  "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ],
+    "braved": true,
+    "braveSide": "R",
+    "self": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 5000
+     }
+    ],
+    "braved": true,
+    "braveSide": "L"
+   }
+  ]
+ },
+ {
+  "id": "BS36-060",
+  "brave": {
+   "bp": 3000,
+   "costLe": 4
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 5000
+     }
+    ],
+    "braved": true,
+    "braveSide": "R"
+   },
+   {
+    "trigger": "BLOCKS",
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 5000
+     }
+    ],
+    "braved": true,
+    "braveSide": "L"
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS36-061",
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
+   "When Braved on Right (When Attacks)",
+   "This Spirit can't be blocked by opposing non-braved Spirits.",
+   "When Braved on Left (When Attacks)",
+   "This Spirit can't be blocked by opposing LV1/LV2 Spirits."
+  ],
+  "brave": {
+   "bp": 5000,
+   "costGe": 4
+  }
+ },
+ {
+  "id": "BS36-062",
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
+   "When Braved on Right (When Attacks)",
+   "You can summon a Cost 3 or less Spirit card from your Hand/Trash, without paying the cost.",
+   "When Braved on Left (When Attacks)",
+   "During this turn, all your Cost 7 or less Spirits gain +5000 BP."
+  ],
+  "brave": {
+   "bp": 2000,
+   "costLe": 4
+  }
+ },
+ {
+  "id": "BS36-063",
+  "fxComplete": true,
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 6000
+     },
+     {
+      "do": "DESTROY",
+      "nexus": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "braved": true,
+    "braveSide": "R"
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 4000
+     }
+    ],
+    "braved": true,
+    "braveSide": "L"
+   }
+  ]
+ },
+ {
+  "id": "BS36-064",
+  "fxComplete": true,
+  "brave": {
+   "bp": 3000,
+   "costLe": 4
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 2,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "braved": true,
+    "braveSide": "R"
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CANT_ATTACK_BLOCK",
+      "n": 1,
+      "turn": true
+     }
+    ],
+    "braved": true,
+    "braveSide": "L"
+   }
+  ]
+ },
+ {
+  "id": "BS36-065",
+  "fxComplete": true,
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": 3
+     }
+    ],
+    "braved": true,
+    "braveSide": "R"
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckTop",
+      "kind": "spirit",
+      "costLe": 4
+     }
+    ],
+    "braved": true,
+    "braveSide": "L"
+   }
+  ]
+ },
+ {
+  "id": "BS36-069",
+  "effects": [
+   {
+    "trigger": "OPP_ATTACKS",
+    "lv": [
+     2
+    ],
+    "match": {
+     "noUlt": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "family": [
+        "Android"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Deployed) Reveal four cards from your decktop. Among them, add a Brave card to the Hand. If (Soul Core) was used to pay for the deploy cost, also, add an \"Android\" family Spirit card to the Hand. Then, discard the remaining cards."
+  ]
+ },
+ {
+  "id": "BS36-076",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After your Spirit is depleted/destroyed by the opponent}}",
+   "Return two \"Drifting Spirit\"/\"Fairy\"/\"Song Bird\" family Spirit cards from your Trash to the Hand.",
+   "Then, by paying the cost, activate this card's Flash effect.",
+   "Flash",
+   "During this turn, give an opposing Spirit -6000 BP.",
+   "Destroy it when it is brought to 0 BP by this effect."
+  ]
+ },
+ {
+  "id": "BS36-X02",
+  "mechanics": [
+   "Seal"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{Seal|Seal}} (When Summoned) You can send the (Soul Core) from your Reserve to your Life.",
+   "{{Seal|During Seal}} [LV1][LV2][LV3] Spellbind (Opposing Turn) At the start of each opposing step, you can send a core from the opposing Reserve/any opposing Spirit to their Trash.",
+   "[LV2][LV3] (Your Turn) When your \"God-King\"/\"Ten Crown\" family Spirits are depleted/destroyed by the opponent, for each depleted/destroyed Spirit, send an opposing Life to the Void."
+  ]
+ },
+ {
+  "id": "BS36-X03",
+  "mechanics": [
+   "High Speed"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - High Speed",
+   "This card in Hand can be summoned by paying the cost with cores in the Reserve.",
+   "In this case, cores to be put on this Spirit must also be from the Reserve.",
+   "[LV1][LV2][LV3] (When Summoned)",
+   "Target a type of card.",
+   "Banish every card of that type on both player's Trash.",
+   "[LV2][LV3] (When Attacks/Blocks)",
+   "Put a core from the Void to this Spirit.",
+   "At the end of battle, you can return this Spirit to the Hand."
+  ]
+ },
+ {
+  "id": "BS36-X04",
+  "mechanics": [
+   "Ultimate Heavy Armor",
+   "Ultra Heavy Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     3
+    ],
+    "from": {
+     "colors": [
+      "purple"
+     ]
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned) For each card on the opposing Hand, put a core from the Void to this Spirit.",
+   "During Brave [LV2][LV3] (When Attacks) When braved to an \"Imagine\" family Brave, by returning an opposing Spirit to the Hand, this Spirit refreshes."
+  ]
+ },
+ {
+  "id": "BS36-X06",
+  "mechanics": [
+   "Seal"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] {{Seal|Seal}} (When Attacks) You can send (Soul Core) from this Spirit to your Life.",
+   "{{Seal|When Sealed}} [LV1][LV2] Stampede (When Attacks) Target and attack the opposing Spirit with the lowest cost. When the blocking Spirit is destroyed, target the next opposing Spirit with lowest cost and make it block.",
+   "[LV2] (Your Attack Step) When an opposing Spirit that blocked your \"God-King\"/ \"Ten Crown\" family Spirit is depleted/destroyed, discard eight cards from the opposing decktop."
+  ]
+ }
+]

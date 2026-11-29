@@ -1,0 +1,26 @@
+[
+ {
+  "id": "BSC18-036",
+  "brave": {
+   "bp": 2000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (Your Attack Step)",
+   "If the Spirit it braved to is originally in the \"Stage Style\" family, this Spirit gains an extra Yellow symbol. If the Spirit it braved to is originally in the \"Private Wear\" family, this Spirit gains the \"Stage Style\" family."
+  ]
+ },
+ {
+  "id": "BSC18-037",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Brave Attacks)",
+   "Draw a card, and target one opposing 6000 BP or less Spirit/Ultimate. During this turn, the targeted Spirit/Ultimate can't block."
+  ]
+ }
+]

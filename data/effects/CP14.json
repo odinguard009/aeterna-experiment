@@ -1,0 +1,217 @@
+[
+ {
+  "id": "CP14-02",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Brave Attacks)",
+   "Target an Ultimate you control, and this Spirit can gain + (targeted Ultimate's BP) BP. If you control any Ultimate, once per turn, by discarding seven cards from your decktop, refresh this Spirit."
+  ]
+ },
+ {
+  "id": "CP14-X02R",
+  "mechanics": [
+   "Ultimate Trigger"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Sumcon|You control one or more Red Spirit}}",
+   "Ultimate Trigger [LV3][LV4][LV5] (When Attacks)",
+   "When Ultimate Trigger hits, when this Ultimate is blocked by opposing Spirit, send an opposing Life to their Reserve.",
+   "utb",
+   "[LV4][LV5] (When Attacks)",
+   "When this Ultimate's attack reduces the opposing Life, destroy an opposing Brave Spirit.",
+   "Or, destroy a Brave on any opposing Brave Spirit."
+  ]
+ },
+ {
+  "id": "CP14-X04",
+  "mechanics": [
+   "Spirit Soul"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned)",
+   "You can reveal four cards from your decktop.",
+   "Add an Ultimate card among them to your Hand.",
+   "Return the remaining cards to the deckbottom in any order.",
+   "[LV1][LV2][LV3] {{SSoul|Purple}}",
+   "When you're summoning an Ultimate card, this Spirit gains  (an extra Purple Symbol)."
+  ]
+ },
+ {
+  "id": "CP14-X05",
+  "mechanics": [
+   "Spirit Soul"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned)",
+   "You can reveal four cards from your decktop.",
+   "Add an Ultimate card among them to the Hand.",
+   "Return any remaining cards to the deckbottom in any order.",
+   "[LV1][LV2] {{SSoul|Green}}",
+   "When you're summoning an Ultimate card, this Spirit gains  (an extra Green Symbol)."
+  ]
+ },
+ {
+  "id": "CP14-X10",
+  "mechanics": [
+   "True-Clash"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "During Brave True-Clash (When Attacks)",
+   "Opposing Spirits/Ultimates must block if possible.",
+   "During Brave (When Attacks)",
+   "When blocked, compare the number of symbols on this Spirit with the blocking opposing Spirit/Ultimate, and for each extra symbol this Spirit has, send an opposing Life to their Reserve."
+  ],
+  "brave": {
+   "bp": 3000
+  }
+ },
+ {
+  "id": "CP14-X11",
+  "mechanics": [
+   "Double Ultimate Trigger"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Sumcon|You control one or more Red Spirit}}",
+   "[LV3][LV4][LV5] (When Attacks)",
+   "You can target and attack an opposing refreshed Spirit.",
+   "Double Ultimate Trigger",
+   "For each Ultimate Trigger hit, destroy an opposing 9000 BP or less Spirit.",
+   "Double Hit When it hits twice, also, send an opposing Life to their Reserve.",
+   "wutb"
+  ]
+ },
+ {
+  "id": "CP14-X12",
+  "mechanics": [
+   "Double Ultimate Trigger"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Sumcon|You control one or more White Spirit}}",
+   "[LV3][LV4][LV5] (Opposing Attack Step)",
+   "When opposing Ultimates attack, refresh this Ultimate.",
+   "Double Ultimate Trigger",
+   "For each Ultimate Trigger hit, return an opposing non-battling Spirit to the Hand.",
+   "Double Hit When it hits twice, also, discard an opposing Burst.",
+   "wutb"
+  ]
+ },
+ {
+  "id": "CP14-X13",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Sumcon|You control one or more Red Spirits}}",
+   "{{Burst|After your Life is reduced}}",
+   "If your Life is at three or less, destroy an opposing 20000 BP or less Ultimate.",
+   "After this effect resolves, summon this Ultimate card.",
+   "Ultimate Trigger [LV4][LV5][LV6] (When Attacks)",
+   "When Ultimate Trigger hits, during this turn, when your Ultimates are blocked by opposing Spirits, send an opposing Life to their Reserve.",
+   "utb"
+  ]
+ },
+ {
+  "id": "CP14-X14R",
+  "mechanics": [
+   "Ultimate Unsheathe"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Sumcon|You control one or more Cost 3 or higher Spirit}}",
+   "Ultimate Unsheathe",
+   "You can summon any number of \"Exalted Sword\" family Brave cards from your Hand, up to a total cost of 7.",
+   "When a Brave is summoned via this effect, draw a card.",
+   "When Braved [LV4][LV5] (When Brave Attacks)",
+   "During this turn, all your Brave Ultimates gain +3000 BP."
+  ]
+ },
+ {
+  "id": "CP14-X15",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] Ignore the summoning conditions of all your Ultimate cards with cost 7 or less.",
+   "[When Braved] All of your Ultimate symbols are also treated as Red symbols.",
+   "[When Braved] (When this Ultimate Brave Attacks) Destroy one opposing Ultimate with 5000 BP or less."
+  ],
+  "brave": {
+   "bp": 2000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "CP14-X16",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] Ignore the summoning conditions of all your Ultimate cards with cost 7 or less.",
+   "[When Braved] All of your Ultimate symbols are also treated as Purple symbols.",
+   "[When Braved] (When this Ultimate Brave Attacks) Return 1 Purple Spirit/Ultimate card from your trash to your hand."
+  ],
+  "brave": {
+   "bp": 2000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "CP14-X17",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] Ignore the summoning conditions of all your Ultimate cards with cost 7 or less.",
+   "[When Braved] All of your Ultimate symbols are also treated as Green symbols.",
+   "[When Braved] (When this Ultimate Battles) Your opponent must exhaust 1 of their spirits."
+  ],
+  "brave": {
+   "bp": 2000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "CP14-X18",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] Ignore the summoning conditions of all your Ultimate cards with cost 7 or less.",
+   "[When Braved] All of your Ultimate symbols are also treated as White symbols.",
+   "[When Braved] (When this Ultimate Blocks) You may return one opposing Ultimate with 7000 BP or less to the hand."
+  ],
+  "brave": {
+   "bp": 2000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "CP14-X19",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] Ignore the summoning conditions of all your Ultimate cards with cost 7 or less.",
+   "[When Braved] All of your Ultimate symbols are also treated as Yellow symbols.",
+   "[When Braved] (When this Ultimate Brave Attacks) This Ultimate cannot be blocked by opposing LV3 spirits or LV5 Ultimates."
+  ],
+  "brave": {
+   "bp": 2000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "CP14-X20",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] Ignore the summoning conditions of all your Ultimate cards with cost 7 or less.",
+   "[When Braved] All of your Ultimate symbols are also treated as Blue symbols.",
+   "[When Braved] (When this Ultimate Brave Attacks) Destroy 1 opposing Spirit with a cost of 3 or less."
+  ],
+  "brave": {
+   "bp": 2000,
+   "costGe": 3
+  }
+ }
+]

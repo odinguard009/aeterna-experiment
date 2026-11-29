@@ -1,0 +1,1162 @@
+[
+ {
+  "id": "BS23-001",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 4000
+     },
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "if": {
+       "hasSymbol": "green"
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS23-002",
+  "mechanics": [
+   "Unsheathe"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Unsheathe (When Attacks) When only the opposing Spirit is destroyed by comparing BP, you can summon an \"Exalted Sword\" family Brave card that can brave with this Spirit from your Hand, without paying the cost.",
+   "When Braved [LV2][LV3] (Your Attack Step) When your \"Fencer\"/\"Terra Dragon\" family Spirit attacks, draw a card."
+  ]
+ },
+ {
+  "id": "BS23-003",
+  "mechanics": [
+   "Charge"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned) During this turn, treat the cost of a \"Shining-Dragon\"-named Spirit card in your Hand the same as your Life.",
+   "[LV1][LV2][LV3] Charge Increase the limit of your \"BP Destruction effects\" by +1000."
+  ]
+ },
+ {
+  "id": "BS23-005",
+  "mechanics": [
+   "Unsheathe"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When your \"Shining-Dragon\"-named Spirit is summoned, return this Spirit card from the Trash to your Hand.",
+   "[LV1][LV2][LV3] Unsheathe (When Summoned) You can summon an \"Exalted Sword\" family Brave card that can brave with this Spirit from your Hand, without paying the cost.",
+   "When Braved [LV2][LV3] (When Battles) Destroy an opposing 4000 BP or less Spirit."
+  ]
+ },
+ {
+  "id": "BS23-007",
+  "mechanics": [
+   "Charge"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CHARGE",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "kind": "bp",
+    "n": 1000
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CHARGE",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "kind": "bp",
+    "n": 1000
+   }
+  ]
+ },
+ {
+  "id": "BS23-008",
+  "mechanics": [
+   "Charge"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned) By destroying an opposing 6000 BP or less Spirit, draw a card for each Spirit with Charge you control.",
+   "[LV1][LV2][LV3] Charge Increase the limit of your \"BP Destruction effects\" by +1000.",
+   "[LV2][LV3] (Your Turn) Treat the \"When Braved BP+\" of all opposing Brave Spirits as 0."
+  ]
+ },
+ {
+  "id": "BS23-009",
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Parasite"
+     ],
+     "noUlt": true
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 5000
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Terra Dragon"
+     ],
+     "noUlt": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "attacker"
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS23-011",
+  "mechanics": [
+   "Charge"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CHARGE",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "kind": "cores",
+    "n": 1
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS23-012",
+  "mechanics": [
+   "Rush"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "costLe": 4,
+      "if": {
+       "hasSymbol": "white"
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS23-014",
+  "mechanics": [
+   "Rush"
+  ],
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "type": "Spirit",
+       "family": [
+        "Fencer"
+       ]
+      },
+      "from": "trash",
+      "pay": true
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "hasSymbol": "red"
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS23-015",
+  "mechanics": [
+   "Charge"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CHARGE",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "kind": "cores",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "id": "BS23-016",
+  "mechanics": [
+   "Unsheathe"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Unsheathe (When Summoned) You can summon an \"Exalted Sword\" family Brave card that can brave with this Spirit from your Hand, without paying the cost.",
+   "[LV1][LV2][LV3] (When Attacks) You can summon a Cost 0/3 Purple Spirit card from your Trash, without paying the cost.",
+   "When Braved [LV2][LV3] (When Attacks) Destroy a Brave on an opposing Brave Spirit."
+  ]
+ },
+ {
+  "id": "BS23-017",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "exhaustedOnly": true,
+      "thenDraw": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS23-020",
+  "highSpeed": true,
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "costLe": 4,
+      "if": {
+       "hasSymbol": "white",
+       "viaHS": true
+      }
+     },
+     {
+      "do": "BP_PLUS",
+      "n": 3000,
+      "to": "self",
+      "if": {
+       "hasSymbol": "blue",
+       "viaHS": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS23-021",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 4000,
+      "if": {
+       "hasSymbol": [
+        "red",
+        "white"
+       ]
+      }
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "nexus",
+      "if": {
+       "hasSymbol": [
+        "red",
+        "white"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS23-022",
+  "mechanics": [
+   "Bunshin"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] {{Bunshin|1}} (When Summoned) By placing one cards from your decktop onto the Field facedown and putting at least one core from the Reserve onto it, until the end of the game, it is treated as \"Cost 0/\"Bunshin\" family/LV1: 1 core, 3000 BP/\" Green Bunshin Spirits. (Bunshin Spirits can't be braved, and are discarded when sent to the Hand/Deck.)",
+   "[LV2][LV3] (Your Main Step) When your \"Exalted Sword\" family Brave is summoned, activate the Bunshin of one of your Spirits."
+  ]
+ },
+ {
+  "id": "BS23-024",
+  "mechanics": [
+   "Unsheathe"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ],
+    "braved": true
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (Either Attack Step) When your effects exhaust any opposing Spirits, put a core from the Void to your Reserve.",
+   "[LV1][LV2] Unsheathe (When Attacks) When only the opposing Spirit is destroyed by comparing BP, you can summon an \"Exalted Sword\" family Brave card that can brave with this Spirit from your Hand, without paying the cost."
+  ]
+ },
+ {
+  "id": "BS23-025",
+  "mechanics": [
+   "Bunshin"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] {{Bunshin|1}} (When Summoned) By placing one cards from your decktop onto the Field facedown and putting at least one core from the Reserve onto it, until the end of the game, it is treated as \"Cost 0/\"Bunshin\" family/LV1: 1 core, 3000 BP/\" Green Bunshin Spirits. (Bunshin Spirits can't be braved, and are discarded when sent to the Hand/Deck.)"
+  ]
+ },
+ {
+  "id": "BS23-026",
+  "mechanics": [
+   "Unsheathe"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Unsheathe (When Summoned) You can summon an \"Exalted Sword\" family Brave card that can brave with this Spirit from your Hand, without paying the cost.",
+   "[LV1][LV2][LV3] (When Summoned) Activate one of your Spirits' Bunshin.",
+   "When Braved [LV2][LV3] (When Brave Attacks) For each Bunshin Spirit you control, this Spirit gains +3000 BP."
+  ]
+ },
+ {
+  "id": "BS23-028",
+  "effects": [
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 3000
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "hasSymbol": [
+        "purple",
+        "green"
+       ]
+      }
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "if": {
+       "hasSymbol": [
+        "purple",
+        "green"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS23-031",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (Either Attack Step) All the \"Exalted Sword\" family Braves on your Brave Spirits can't be destroyed by the opponent.",
+   "When Braved [LV3] (Your Attack Step) All your Cost 5 or more non-braved \"Armed Machine\" family Spirits gain all the (When Brave Attacks) effects of this Spirit's Braves."
+  ]
+ },
+ {
+  "id": "BS23-033",
+  "mechanics": [
+   "Unsheathe"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "bpLe": 6000
+     }
+    ],
+    "braved": true
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] Unsheathe (When Summoned) You can summon an \"Exalted Sword\" family Brave card that can brave with this Spirit from your Hand, without paying the cost.",
+   "[LV1][LV2] When you draw cards via a Rush effect, draw one card."
+  ]
+ },
+ {
+  "id": "BS23-034",
+  "mechanics": [
+   "Rush"
+  ],
+  "effects": [
+   {
+    "trigger": "OPP_ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "noUlt": true
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "color": "purple"
+      }
+     },
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned) Return three opposing Nexuses to the Hand. {{Rush|Purple}} (While you have a Purple symbol, the following effect activates next) : Draw a card.",
+   "[LV2][LV3] This Spirit's color and symbol are also treated as Purple."
+  ]
+ },
+ {
+  "id": "BS23-035",
+  "effects": [
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 5000
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (Opposing Attack Step) At the start of the step, you can target an opposing Spirit. That Spirit must attack first during this step if possible.",
+   "[LV1][LV2][LV3] (When Blocks) When this the first time of blocking during this turn, refresh this Spirit."
+  ]
+ },
+ {
+  "id": "BS23-036",
+  "mechanics": [
+   "Charge"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned) For each \"ImperialMachine\"-named Spirit you control, return an opposing Spirit to the Hand.",
+   "[LV1][LV2][LV3] Charge Your \"Spirit-refreshing effect\" refreshes +1 bodies.",
+   "[LV2][LV3] Besides [The GreatImperialMachine ISS], treat the LV1/LV2/LV3 BP of all your \"ImperialMachine\"-named Spirits the same as this Spirit's BP."
+  ]
+ },
+ {
+  "id": "BS23-045",
+  "effects": [
+   {
+    "trigger": "ALLY_BATTLE_WIN",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Imaginary Beast",
+      "Terra Dragon"
+     ],
+     "noUlt": true
+    },
+    "attackingOnly": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 5000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Imaginary Beast",
+      "Terra Dragon"
+     ]
+    },
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS23-046",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SUMMON_DISCOUNT",
+    "n": 1,
+    "match": {
+     "name": [
+      "The SeaEmperorGiant Duranzam"
+     ]
+    },
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS23-048",
+  "mechanics": [
+   "Rush"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Blocks) When blocking an opposing Spirit with two symbols or more, this Spirit gains +7000 BP. {{Rush|Purple}} (While you have a Purple symbol, the following effect activates next) : Draw a card."
+  ]
+ },
+ {
+  "id": "BS23-049",
+  "mechanics": [
+   "Rush"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "LV_UP_TURN",
+      "self": true
+     },
+     {
+      "do": "VOID_TO_SELF",
+      "n": 1,
+      "if": {
+       "hasSymbol": "green"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS23-050",
+  "mechanics": [
+   "Unsheathe"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Unsheathe (When Attacks) When only the opposing Spirit is destroyed by comparing BP, you can summon an \"Exalted Sword\" family Brave card that can brave with this Spirit from your Hand, without paying the cost.",
+   "When Braved [LV2][LV3] (Your Attack Step) When your \"Fencer\"/\"Fusion Beast\" family Spirit attacks, put a core from the Void to this Spirit."
+  ]
+ },
+ {
+  "id": "BS23-052",
+  "mechanics": [
+   "Unsheathe"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     },
+     {
+      "do": "DISCARD_HAND",
+      "n": 2,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Unsheathe (When Summoned) You can summon an \"Exalted Sword\" family Brave card that can brave with this Spirit from your Hand, without paying the cost.",
+   "When Braved [LV2][LV3] (When Attacks) You can destroy an opposing Spirit with a cost equal or inferior to this Spirit's. After this effect resolves, destroy a Brave on this Spirit."
+  ]
+ },
+ {
+  "id": "BS23-053",
+  "mechanics": [
+   "Rush"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) Destroy every opposing Cost 3 or less Spirit. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) : Put a core from the Void to any of your Spirits.",
+   "[LV2] (Your Main Step) Treat all your [The Warning Sky Shrine] as having five cores on them."
+  ]
+ },
+ {
+  "id": "BS23-055",
+  "brave": {
+   "bp": 3000,
+   "family": [
+    "Fencer"
+   ]
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) When it is directed Braved to your Spirit when summoned, destroy an opposing 6000 BP or less Spirit.",
+   "[When Braved] (When Brave Attacks) Draw a card from your deck, and return a \"The BlazeMoonBlade Scarlet-Moon\" from the Trash to your Hand."
+  ]
+ },
+ {
+  "id": "BS23-056",
+  "brave": {
+   "bp": 4000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "This card can be Brave Fused with your Brave Spirit with \"The SunBlade Cardinal-Sun\" as its Brave, ignoring the Brave condition and the number of Braves, allowing it to only have one extra Brave.",
+   "[When Braved] (When Brave Attacks) Destroy an opposing 5000 BP or less Spirit. If you have \"The SunBlade Cardinal-Sun\" Brave Fused with this Spirit, also, destroy a Brave on an opposing Brave Spirit."
+  ]
+ },
+ {
+  "id": "BS23-057",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "mechanics": [
+   "Rush"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Attacks) You can target and attack an opposing exhausted Spirit. {{Rush|White}} (While you have a White symbol, the following effect activates next) : Put a core from the Void to one of your \"Machine Beast\" family Spirit."
+  ]
+ },
+ {
+  "id": "BS23-058",
+  "brave": {
+   "bp": 2000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave card in Trash is unaffected by any effects.",
+   "[LV1] (When Summoned) Reveal cards from your decktop until a \"Darkness\"-named Spirit card is revealed (Max. 6). Add a \"Darkness\"-named Spirit card among them to your Hand. Remaining cards are discarded."
+  ]
+ },
+ {
+  "id": "BS23-059",
+  "brave": {
+   "bp": 3000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "[When Braved] (When Braved Attacks) You can send any number of cores from this Spirit to the Trash. For each core sent, this Spirit gains +3000 BP. {{Rush|Blue}} (While you have a Blue symbol, the following effect activates next) : Destroy an opposing Cost 2 or less Spirit."
+  ]
+ },
+ {
+  "id": "BS23-060",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Attacks) The opponent can't activate Bursts.",
+   "When Braved (When Attacks) Activate this Spirit's Bunshin."
+  ]
+ },
+ {
+  "id": "BS23-061",
+  "brave": {
+   "bp": 2000,
+   "family": [
+    "Armed Machine"
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 3000
+     }
+    ],
+    "braved": true
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) During this turn, all your \"Armed Machine\" family Spirits are unaffected by opposing Magic effects."
+  ]
+ },
+ {
+  "id": "BS23-062",
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) If you control three or less Spirits, you can summon a Spirit card with Unsheathe from your Hand, without paying the cost. However, it can't activate any (When Summoned) effects.",
+   "When Braved (When Brave Attacks) Return an opposing 5000 BP or less Spirit to the Hand. If this Spirit has the \"Fencer\" family, instead, return an opposing 10000 BP or more Spirit to the Hand."
+  ]
+ },
+ {
+  "id": "BS23-063",
+  "brave": {
+   "bp": 2000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) If you control three or less Spirits, you can summon a Spirit card with Unsheathe from your Hand, without paying the cost. However, that Spirit can't activate its (When Summoned) effects."
+  ]
+ },
+ {
+  "id": "BS23-064",
+  "brave": {
+   "bp": 8000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Brave Attacks) During this turn, give an opposing Spirit -5000 BP. Also, if this Spirit is [The ArcAngelia Avrielle], this Spirit gains an extra Yellow Symbol, and can't be blocked by opposing LV1/LV2 Spirits."
+  ]
+ },
+ {
+  "id": "BS23-065",
+  "brave": {
+   "bp": 4000,
+   "family": [
+    "Fencer"
+   ]
+  },
+  "fxComplete": false,
+  "residual": [
+   "[When Braved] (When This Spirit Brave Attacks) Look at the contents of an opposing Burst, and if it's a Magic card, discard that Burst, and during this battle, the effects of all opposing Spirits/Braves/Nexuses can't activate."
+  ]
+ },
+ {
+  "id": "BS23-066",
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) For each core in the opposing Life, destroy an opposing Cost 3 or less Spirit.",
+   "When Braved If your Hand is three or less, this Spirit gains an extra Blue symbol."
+  ]
+ },
+ {
+  "id": "BS23-073",
+  "mechanics": [
+   "Rush"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 2000
+  },
+  "fxComplete": false,
+  "residual": [
+   "Main Return up to two \"Fencer\"/\"Terra Dragon\" family Spirit cards from the Trash to your Hand. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) : The opponent exhausts two Spirits they control."
+  ]
+ },
+ {
+  "id": "BS23-074",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 3000
+  },
+  "fxComplete": false,
+  "residual": [
+   "Main Reveal three cards from your decktop. Among them, add every Spirit card with Unsheathe/ every Brave card with \"Exalted Sword\" family to the Hand. Discard any remaining cards. For each Spirit with Unsheathe you control, this Magic effect reveals +1 card."
+  ]
+ },
+ {
+  "id": "BS23-076",
+  "mechanics": [
+   "Rush"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash",
+   "Send a core from any opposing Spirit to their Reserve.",
+   "If the opponent controls any Green Spirits, the cores that this effect would send to the Reserve are sent to the Void instead.",
+   "{{Rush|White}}",
+   "(While you have a White symbol, the following effect activates next)",
+   ": Put a core from the Void to any of your White Spirits."
+  ]
+ },
+ {
+  "id": "BS23-080",
+  "mechanics": [
+   "Rush"
+  ],
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "to": "hand",
+     "kind": "spirit"
+    },
+    {
+     "do": "DESTROY",
+     "costLe": 7,
+     "exhaustedOnly": true,
+     "if": {
+      "hasSymbol": [
+       "purple",
+       "green"
+      ]
+     }
+    },
+    {
+     "do": "NO_BURST_BATTLE",
+     "if": {
+      "hasSymbol": [
+       "purple",
+       "green"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS23-084",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "BP_PLUS",
+   "value": 1000
+  },
+  "fxComplete": false,
+  "residual": [
+   "Main During this turn, when you are summoning a Spirit card/Brave card, by exhausting any number of your Nexuses, for each Nexus exhausted by this effect, treat one cost as being paid."
+  ]
+ },
+ {
+  "id": "BS23-X01",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 10000
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "This card is treated as having Charge.",
+   "[LV1][LV2][LV3] Every \"Fencer\" family Spirit you control can brave with up to two Braves.",
+   "[LV1][LV2][LV3] (When Attacks) For each symbol on this Spirit, destroy an opposing 5000 BP or less Spirit.",
+   "[LV3] Give every Red Spirit you control the effect: \"Charge Increase the limit of your non-Ultimate \"BP Destruction effects\" by +1000.\""
+  ]
+ },
+ {
+  "id": "BS23-X02",
+  "mechanics": [
+   "Charge"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned) Send three cores from any opposing Spirits to the Reserve. For each Spirit that has its number of core brought to 0 by this effect, put a core from the Void to your Reserve.",
+   "[LV2][LV3] (When Attacks) Send a core from the opposing Field to the Reserve.",
+   "[LV3] Charge Your non-Ultimate \"core removal effects\" send +1 core to the Reserve."
+  ]
+ },
+ {
+  "id": "BS23-X03",
+  "mechanics": [
+   "Rush"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) Summon any number of Cost 8/9 Spirit cards from your Hand/Removed Zone, without paying the cost. However, any (When Summoned) effects of the Spirits can't activate. {{Rush|Red/White}} (While you have Red/White symbols, the following effects activate next) : Destroy an opposing 10000 BP or less Spirit. : For each Cost 8/9 Spirit you control, return an opposing Spirit to …"
+  ]
+ },
+ {
+  "id": "BS23-X04",
+  "mechanics": [
+   "Heavy Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "green",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Brave",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Flash - (Opposing Attack Step) By exhausting an \"Armed Machine\" family Spirit you control, destroy an opposing Spirit with \"can't be blocked\" effect.",
+   "[LV2][LV3] (When Attacks) By discarding an opposing Burst, refresh a Spirit you control."
+  ]
+ },
+ {
+  "id": "BS23-X07",
+  "brave": {
+   "bp": 6000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave card can't be summoned without paying at least one cost.",
+   "[LV1] (When Summoned) Summon any number of \"Fencer\" family Spirit cards/\"Exalted Sword\" family Brave cards from your Hand, without paying the cost. However, any (When Summoned) effects can't activate.",
+   "When Braved (When Attacks) By discarding an opposing Burst, destroy an opposing Spirit."
+  ]
+ },
+ {
+  "id": "BS23-X08",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "mechanics": [
+   "Charge"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When Braved Charge Your non-Ultimate \"core removal effects\" send +1 core to the Reserve.",
+   "When Braved (When Attacks) Treat this Spirit's color as colorless."
+  ]
+ }
+]

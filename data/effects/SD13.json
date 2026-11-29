@@ -1,0 +1,115 @@
+[
+ {
+  "id": "SD13-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 3,
+      "exhaustedOnly": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD13-003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_ANY",
+      "kind": "spirit",
+      "exhaustedOnly": true,
+      "oppOnly": true
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "hasSymbol": "yellow"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD13-006",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "exhaustedOnly": true,
+      "costLe": 6
+     },
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "levels": [
+       2,
+       3
+      ],
+      "if": {
+       "hasSymbol": "yellow"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD13-007",
+  "fxComplete": true,
+  "brave": {
+   "bp": 2000,
+   "costGe": 3
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "exhaustedOnly": true,
+      "match": {
+       "noBrave": true
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

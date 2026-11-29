@@ -1,0 +1,14 @@
+[
+ {
+  "id": "P18-07",
+  "fxComplete": false,
+  "residual": [
+   "During Brave Neither player can gain cores from the Void though effects.",
+   "During Brave (When Attacks) You can destroy an opposing Spirit/Ultimate with BP equal or inferior to this Spirit's, and effects of the destroyed Spirit/Ultimate cannot activate."
+  ],
+  "brave": {
+   "bp": 5000,
+   "costGe": 3
+  }
+ }
+]

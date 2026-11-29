@@ -1,0 +1,127 @@
+[
+ {
+  "id": "SD14-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 1000,
+      "perReserve": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD14-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "family": [
+        "Parasite"
+       ]
+      }
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 2,
+      "if": {
+       "hasSymbol": "blue"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD14-004",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 3,
+      "if": {
+       "hasSymbol": "blue",
+       "viaHS": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD14-007",
+  "fxComplete": false,
+  "residual": [
+   "Flash - High Speed This Brave card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Brave must also be from the Reserve.",
+   "When Braved (When Battles) At the end of battle, put a core from the Void to any of your Spirits."
+  ],
+  "brave": {
+   "bp": 2000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "SD14-008",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REFRESH_SPIRIT",
+     "count": 3,
+     "match": {
+      "family": "Parasite"
+     }
+    },
+    {
+     "do": "DESTROY",
+     "costLe": 3,
+     "if": {
+      "hasSymbol": "blue"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "SD14-EX032",
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "Flash - High Speed",
+   "This Brave card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Brave must also be from the Reserve.",
+   "When Braved (When Battles)",
+   "When only the opposing Spirit is destroyed by comparing BP, refresh this Spirit."
+  ]
+ }
+]

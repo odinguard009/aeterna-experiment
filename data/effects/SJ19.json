@@ -1,0 +1,19 @@
+[
+ {
+  "id": "SJ19-04",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Brave (When Attacks)",
+   "█ When this Spirit originally was Red-only, at the end of a blocked battle, send an opposing Life to the Reserve.",
+   "█ When this Spirit originally was Purple-only, send two cores from one opposing Spirit/Ultimate to the Reserve.",
+   "█ When this Spirit originally was Green-only, exhaust two opposing Spirits/Ultimates.",
+   "█ When this Spirit originally was White-only, return an opposing Spirit/Ultimate to the Hand.",
+   "█ When this Spirit originally was Yellow-only, during Flash Timing, you can use a Cost 5 or less Magic card from your hand, without paying the cost.",
+   "█ When this Spirit originally was Blue-only, destroy an opposing Cost 6 or less Spirit/Ultimate."
+  ]
+ }
+]

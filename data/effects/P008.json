@@ -1,0 +1,25 @@
+[
+ {
+  "id": "P008",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "family": [
+        "Winged Beast"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

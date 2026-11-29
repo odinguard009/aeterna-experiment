@@ -1,0 +1,69 @@
+[
+ {
+  "id": "BSC43-027",
+  "fxComplete": false,
+  "residual": [
+   "[Team: Twilight Gothic]",
+   "[LV1][LV2][LV3][LV4]",
+   "The number of cores on this Spirit can't become less than one.",
+   "[LV1][LV2][LV3][LV4] Flash - (When Attacks)",
+   "By -1 your counter, this Spirit refreshes."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "to": "self",
+    "color": "yellow",
+    "lv": [
+     3,
+     4
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC43-070",
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "You can return a \"Rei-Ohba\" from your Trash to the Hand. When you've done so, you can return an opposing Spirit to the Hand.",
+   "During Brave (Your Attack Step)",
+   "This Spirit's \"BP Decrease\" effect decreases 2000 further.",
+   "During Advent & During Brave Flash - (Your Attack Step)",
+   "Once per turn, this Spirit can refresh."
+  ]
+ },
+ {
+  "id": "BSC43-071",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "(Once per Turn: Same Name) When your \"Stage Style\" family \"Rei-Ohba\" advents, you can return this card from your Trash to the Hand.",
+   "During Brave (Your Attack Step)",
+   "This Spirit can't be returned to the Hand/Deck by opposing effects. Also, while braved to \"10th Diva\", this Spirit can't be blocked by opposing Spirits with the same LV as this Spirit."
+  ]
+ },
+ {
+  "id": "BSC43-072",
+  "brave": {
+   "bp": 5000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "This Brave doesn't exhaust, and while in Spirit condition, can't attack or block.",
+   "During Right Brave (When Attacks)",
+   "Draw a card. Also, while braved to an originally Cost 3 or less Spirit, this Spirit's symbol is fixed as one Yellow symbol.",
+   "During Left Brave (Your Attack Step)",
+   "This Spirit becomes Cost 3."
+  ]
+ }
+]

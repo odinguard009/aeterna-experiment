@@ -1,0 +1,106 @@
+[
+ {
+  "id": "SD31-001",
+  "fxComplete": true,
+  "highSpeed": true
+ },
+ {
+  "id": "SD31-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     },
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "if": {
+       "selfSoul": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD31-006",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 4000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Ninja Gale"
+     ]
+    },
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "srcSoul": true
+    }
+   },
+   {
+    "trigger": "OPP_DRAWS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD31-007",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     },
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "if": {
+       "selfSoul": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD31-012",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) By discarding your entire Hand (at least one card), draw cards from your deck equal to the number of cards in the opposing Hand."
+  ],
+  "brave": {
+   "bp": 2000,
+   "costGe": 3
+  }
+ }
+]

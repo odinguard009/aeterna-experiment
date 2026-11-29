@@ -1,0 +1,45 @@
+[
+ {
+  "id": "CB20-027",
+  "brave": {
+   "bp": 8000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "Destroy an opposing 7000 BP or less Spirit. Also, when summoned by your “Fencer” family Spirit effect, draw two cards.",
+   "During Brave (When Attacks)",
+   "You can activate a (When Summoned)/During Spirit Brave (When Attacks) effect written on an “Exalted Sword” family Brave you control as this Spirit's effect."
+  ]
+ },
+ {
+  "id": "CB20-028",
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "One copy of this card/Brave can brave to a \"Kiva\"-named Spirit you control, ignoring the number of Braves on it.",
+   "[LV1] (When Summoned)",
+   "You can return a \"Kiva\"-named card from the Trash to your Hand.",
+   "During Brave",
+   "When switching places with your Change, this Brave is treated as Cost 0. Also, while braved to an \"Emperor\"/\"Flight Style\"-named Spirit, this Spirit gains an extra Purple symbol."
+  ]
+ },
+ {
+  "id": "CB20-029",
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "Target a cost. During this turn, the opponent can't activate Burst effects of that cost.",
+   "During Brave (When Attacks)",
+   "While braved to an originally Cost 6 or more Spirit, this Spirit gains an extra Red symbol."
+  ]
+ }
+]

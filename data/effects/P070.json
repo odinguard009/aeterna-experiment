@@ -1,0 +1,15 @@
+[
+ {
+  "id": "P070",
+  "brave": {
+   "bp": 0,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "☼[ Burst: After Your Life is Decreased ]",
+   "Summon this Brave card.",
+   "[When Braved] (When Battles) When the battle resolves, instead of the Spirit with the lower BP, the Spirit with the higher BP is destroyed. If both Spirits have the same BP, both Spirits are destroyed."
+  ]
+ }
+]

@@ -1,0 +1,592 @@
+[
+ {
+  "id": "26RSD08-001",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "type": "Spirit",
+       "team": "Yellow Rise"
+      },
+      "rest": "bottom",
+      "diffName": true
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RSD08-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "if": {
+     "ctrl": {
+      "type": "Spirit",
+      "team": "Yellow Rise",
+      "exhausted": true
+     }
+    },
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "type": "Magic",
+       "family": [
+        "Sword Eye"
+       ]
+      },
+      "anyType": true
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     2
+    ],
+    "self": true,
+    "optional": true,
+    "if": {
+     "lifeLe": 2
+    },
+    "actions": [
+     {
+      "do": "RESERVE_TO_LIFE",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RSD08-004",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "USE_FLASH",
+      "match": {
+       "family": [
+        "Sword Eye"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RSD08-006",
+  "trueRelease": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 2000,
+      "zeroDestroy": true
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "when": "duringAttack",
+    "once": true,
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "USE_FLASH",
+      "match": {
+       "family": [
+        "Sword Eye"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "26RSD08-007",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DISCARD_HAND",
+      "n": 1,
+      "match": {
+       "family": [
+        "Sword Eye"
+       ],
+       "notName": [
+        "Rei-Ohba"
+       ]
+      }
+     },
+     {
+      "do": "BP_PLUS",
+      "n": 3000,
+      "to": "own",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "own",
+    "match": {
+     "name": [
+      "Rei-Ohba"
+     ]
+    },
+    "lv": [
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RSD08-008",
+  "mechanics": [
+   "Legacy"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "bpLe": 4000
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true,
+       "ctrl": {
+        "type": "Spirit",
+        "team": "Yellow Rise",
+        "hasEx": true
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RSD08-009",
+  "mechanics": [
+   "Legacy"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 2000,
+    "to": "own",
+    "match": {
+     "team": "Yellow Rise",
+     "type": "Spirit"
+    },
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     2
+    ],
+    "attackingOnly": true,
+    "once": true,
+    "if": {
+     "trashGe": {
+      "n": 2,
+      "match": {
+       "family": [
+        "Sword Eye"
+       ],
+       "type": "Magic"
+      }
+     }
+    },
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RSD08-010",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "EXTRA_SYMBOL",
+    "color": "yellow",
+    "if": {
+     "magicUsed": {
+      "team": "Yellow Rise"
+     },
+     "step": "MAIN",
+     "oppTurn": false
+    },
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "if": {
+     "magicUsed": {
+      "team": "Yellow Rise"
+     }
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "family": [
+        "Diva"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RSD08-011",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "to": "own",
+    "attackingOnly": true,
+    "match": {
+     "family": [
+      "Sword Eye"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "lv": [
+     1,
+     2
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "when": "eitherAttack",
+    "once": false,
+    "lv": [
+     2
+    ],
+    "if": {
+     "magicUsed": {
+      "family": [
+       "Sword Eye"
+      ],
+      "type": "Magic"
+     }
+    },
+    "cost": {
+     "exhaustSelf": true
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "bpLe": 4000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RSD08-012",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BP_MINUS",
+     "n": 2000,
+     "zeroDestroy": true
+    },
+    {
+     "do": "REFRESH_SPIRIT",
+     "match": {
+      "family": [
+       "Sword Eye"
+      ],
+      "costGe": 5,
+      "type": "Spirit"
+     },
+     "if": {
+      "trashGe": {
+       "n": 2,
+       "match": {
+        "family": [
+         "Sword Eye"
+        ],
+        "type": "Magic"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RSD08-013",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "GRANT_FX",
+     "to": "pick",
+     "until": "battle",
+     "match": {
+      "team": "Yellow Rise"
+     },
+     "fx": {
+      "trigger": "ALLY_LIFE_HIT",
+      "self": true,
+      "if": {
+       "lifeLe": 3
+      },
+      "actions": [
+       {
+        "do": "VOID_TO_LIFE",
+        "n": 1
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "26RSD08-014",
+  "soulMagic": "yellow",
+  "mechanics": [
+   "Soul Magic"
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BP_MINUS",
+     "n": 3000,
+     "nPer": {
+      "team": "Yellow Rise",
+      "n": 1000
+     },
+     "zeroDestroy": true,
+     "if": {
+      "allHave": {
+       "team": "Yellow Rise"
+      }
+     }
+    }
+   ]
+  },
+  "fxComplete": true
+ },
+ {
+  "id": "26RSD08-X01",
+  "mechanics": [
+   "Legacy"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "team": "Yellow Rise",
+       "type": "Magic"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "when": "yourAttack",
+    "once": true,
+    "lv": [
+     2
+    ],
+    "if": {
+     "magicUsed": {
+      "team": "Yellow Rise",
+      "type": "Magic"
+     }
+    },
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 2000,
+      "zeroDestroy": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RSD08-X02",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "USE_FLASH",
+      "match": {
+       "family": [
+        "Sword Eye"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "FLASH"
+    ],
+    "when": "duringAttack",
+    "once": true,
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 3000,
+      "zeroDestroy": true,
+      "perTrash": {
+       "n": 1000,
+       "match": {
+        "type": "Magic",
+        "family": [
+         "Sword Eye"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "mechanics": [
+   "Legacy"
+  ],
+  "fxComplete": true
+ }
+]

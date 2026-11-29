@@ -1,0 +1,2825 @@
+[
+ {
+  "id": "BS69-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "NO_RETURN",
+    "to": "own",
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    },
+    "match": {
+     "family": [
+      "Primordial",
+      "Reptile Beast"
+     ]
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "name": [
+        "Contractor Gaia"
+       ]
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS69-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_ADD",
+      "n": 3,
+      "add": 1,
+      "match": {
+       "anyOf": [
+        {
+         "type": "Nexus",
+         "family": [
+          "Primordial"
+         ]
+        },
+        {
+         "type": "Spirit",
+         "familyAll": [
+          "Primordial",
+          "Concluser"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "match": {
+     "family": [
+      "Primordial",
+      "Reptile Beast"
+     ]
+    },
+    "if": {
+     "nexusGe": {
+      "n": 1,
+      "family": "Primordial"
+     }
+    },
+    "actions": [
+     {
+      "do": "ATTACK_SPIRIT_ALLY"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS69-004",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY_ANY",
+      "kind": "nexus",
+      "drawIfDone": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "if": {
+     "nexusGe": {
+      "n": 1,
+      "family": "Primordial"
+     }
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 7000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS69-005",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "geo5",
+    "optional": true,
+    "if": {
+     "nexusGe": {
+      "n": 1,
+      "family": "Primordial"
+     }
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 5000,
+      "noFx": true
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "geo5",
+    "optional": true,
+    "if": {
+     "not": {
+      "nexusGe": {
+       "n": 1,
+       "family": "Primordial"
+      }
+     }
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 5000
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "geo5",
+    "optional": true,
+    "if": {
+     "nexusGe": {
+      "n": 1,
+      "family": "Primordial"
+     }
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 5000,
+      "noFx": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "geo5",
+    "optional": true,
+    "if": {
+     "not": {
+      "nexusGe": {
+       "n": 1,
+       "family": "Primordial"
+      }
+     }
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 5000
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS69-006",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "noStack": true,
+    "match": {
+     "family": [
+      "Primordial"
+     ]
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLeAttacker": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS69-007",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "RETURN_TRASH_DISTINCT",
+      "n": 3,
+      "match": {
+       "type": "Nexus",
+       "family": [
+        "Primordial"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "NO_END_ATTACK",
+    "to": "own",
+    "match": {
+     "family": [
+      "Primordial"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS69-008",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "MANIFEST",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "geo8",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 4,
+      "match": {
+       "family": [
+        "Primordial"
+       ],
+       "type": "Nexus"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "geo8",
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 4,
+      "match": {
+       "family": [
+        "Primordial"
+       ],
+       "type": "Nexus"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "TRASH_CORES_PER_NEXUS",
+      "n": 2,
+      "family": "Primordial"
+     }
+    ]
+   }
+  ],
+  "manifest": {
+   "name": "Contractor Gaia",
+   "counterGe": 3,
+   "turn": "EITHER_ATTACK"
+  }
+ },
+ {
+  "id": "BS69-009",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "types": [
+       "Nexus"
+      ],
+      "match": {
+       "family": [
+        "Primordial"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "burst": {
+   "when": "ALLY_DESTROYED",
+   "actions": [
+    {
+     "do": "DESTROY",
+     "bpRank": "lowest"
+    },
+    {
+     "do": "DRAW",
+     "n": 1
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS69-010",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "(Once per Turn: Same Name) When opposing Spirits/Ultimates/Nexuses are destroyed by your Red effects, if you control any \"Contractor Apollon\", you can return this card from your Trash to the Hand.",
+   "{{mirage|Cost 3 ()}}",
+   "During Set",
+   "For each counter you have, increase the limit of your \"BP Destruction effects\" by +1000.",
+   "[LV1][LV2] (When Attacks)",
+   "You can draw two cards."
+  ]
+ },
+ {
+  "id": "BS69-011",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "zone": "mirage",
+    "match": {
+     "family": [
+      "Primordial"
+     ]
+    },
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 5000,
+      "to": "attacker"
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "zone": "mirage",
+    "timing": [
+     "FLASH"
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_OWN_NEXUS_FAMILY",
+      "family": "Primordial"
+     },
+     {
+      "do": "SUMMON_MIRAGE_SELF_PAID",
+      "if": {
+       "prev": true
+      }
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 10000,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS69-014",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "anyType": true,
+      "match": {
+       "name": [
+        "DragonKnight",
+        "Camelot"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS69-016",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 3 ()}} During Set When opposing Spirit/Ultimate would become the target of your \"Seize Glory\", during this turn, the target becomes 7000 BP.",
+   "[LV1][LV2] (When Summoned) (Once per turn: Same Name) You can flip one of your exactly-named \"DragonKnight Grandstone\". (All cores on it are sent to the Void.)"
+  ]
+ },
+ {
+  "id": "BS69-020",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Mani|\"Contractor Hades\" & C3 or more|(Your Turn)}}",
+   "By sending your  to the Trash, pay one cost from the target to summon this card from the Hand.",
+   "[LV1][LV2][LV3] (When Manifests/Attacks)",
+   "You can send a core from a single opposing Spirit to the Reserve for each Purple \"Hades\"/\"Sorcerer\" in your Trash.",
+   "When this effect depletes, draw a card.",
+   "[LV2][LV3] (Your Attack Step)",
+   "Once per turn, when opposing Spirits/Ultimates are depleted, you can refresh a \"Sorcerer\" you control."
+  ]
+ },
+ {
+  "id": "BS69-022",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When your Cost 4 or more \"DragonKnight\" attacks, you can immediately activate this set card.",
+   "{{Burst|After your Life is reduced}} Summon up to three \"DragonKnight\" from your Trash, without paying the cost. However, any (When Summoned) effects of the Spirits can't activate. After this effect resolves, summon this card without paying the cost.",
+   "[LV1][LV2][LV3] (When Summoned/Destroyed) By banishing two Purple-only cards from your Trash, flip a \"Swordius-Dragoon\"/\"Ambrose\" pre-Rebirth Spirit you control."
+  ]
+ },
+ {
+  "id": "BS69-023",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_MATCHING",
+      "targets": 2,
+      "match": {
+       "family": [
+        "Devotee",
+        "Concluser"
+       ],
+       "color": "green"
+      },
+      "counterIfFamily": "Blade Beast"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS69-024",
+  "mechanics": [
+   "High Speed"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "handOrSoul",
+      "match": {
+       "name": [
+        "Contractor Hermes"
+       ]
+      }
+     },
+     {
+      "do": "DISCARD_FIELD_MAGIC",
+      "costLe": 4,
+      "if": {
+       "controlName": "Contractor Hermes"
+      }
+     }
+    ]
+   }
+  ],
+  "highSpeed": true
+ },
+ {
+  "id": "BS69-025",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "eury",
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 1,
+      "match": {
+       "family": [
+        "Blade Beast",
+        "Olym"
+       ],
+       "type": "Nexus"
+      },
+      "add": {
+       "match": {
+        "family": [
+         "Devotee",
+         "Concluser"
+        ]
+       },
+       "lv": 1
+      },
+      "if": {
+       "controlName": "Contractor Hermes"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "eury",
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 1,
+      "match": {
+       "family": [
+        "Blade Beast",
+        "Olym"
+       ],
+       "type": "Nexus"
+      },
+      "add": {
+       "match": {
+        "family": [
+         "Devotee",
+         "Concluser"
+        ]
+       },
+       "lv": 1
+      },
+      "if": {
+       "controlName": "Contractor Hermes"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2,
+     3
+    ],
+    "flag": "CORE_SAFE",
+    "mode": "floor3",
+    "to": "own",
+    "match": {
+     "type": "Spirit",
+     "color": "green",
+     "family": [
+      "Devotee",
+      "Concluser"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS69-026",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "zone": "hand",
+    "optional": true,
+    "if": {
+     "attackStep": true
+    },
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Blade Beast"
+     ]
+    },
+    "actions": [
+     {
+      "do": "DEPLOY_SELF_PAID",
+      "costN": 1
+     },
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "pria",
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "pria",
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS69-027",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OPP_REMOVED",
+    "zone": "mirage",
+    "once": true,
+    "optional": true,
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "color": "green",
+       "costGe": 5,
+       "family": [
+        "Blade Beast"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SEND_REMOVED",
+      "n": 1,
+      "exhaustedOnly": true
+     },
+     {
+      "do": "CORE_SELF_OR_NEXUS",
+      "match": {
+       "mono": true,
+       "color": "green",
+       "grandwalker": true
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS69-028",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 2,
+      "to": "anySpirit",
+      "if": {
+       "controlName": "Contractor Hermes"
+      }
+     },
+     {
+      "do": "REMOVE_OPP_TRASH",
+      "all": true
+     },
+     {
+      "do": "OPP_CHOOSES_REMOVE_HAND",
+      "n": 1,
+      "if": {
+       "removedGe": 4
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "OPP_REMOVED",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS69-029",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 2,
+      "to": "self"
+     },
+     {
+      "do": "OPP_CHOOSES_REMOVE_HAND",
+      "n": 1,
+      "counterIfCostLe": {
+       "cost": 3,
+       "n": 2
+      },
+      "if": {
+       "controlName": "Contractor Hermes"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "once": true,
+    "onceKey": "calc",
+    "if": {
+     "oppRemovedSpirit": true
+    },
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS69-030",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "actions": [
+     {
+      "do": "VOID_TO_MATCHING",
+      "targets": 5,
+      "match": {
+       "family": [
+        "Blade Beast"
+       ]
+      },
+      "incNexus": true
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "match": {
+     "family": [
+      "Devotee",
+      "Concluser"
+     ],
+     "color": "green"
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "exhaustedOnly": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS69-031",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "PAY_COST",
+         "n": 7
+        },
+        {
+         "do": "SEND_REMOVED",
+         "n": 10
+        }
+       ],
+       [
+        {
+         "do": "SEND_REMOVED",
+         "n": 1
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "PAY_COST",
+         "n": 7
+        },
+        {
+         "do": "SEND_REMOVED",
+         "n": 10
+        }
+       ],
+       [
+        {
+         "do": "SEND_REMOVED",
+         "n": 1
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "RETURN_OPP_REMOVED",
+      "voidIfCostGe": 7,
+      "voidN": 2
+     }
+    ]
+   }
+  ],
+  "manifest": {
+   "name": "Contractor Hermes",
+   "counterGe": 4,
+   "turn": "EITHER_ATTACK"
+  }
+ },
+ {
+  "id": "BS69-032",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 2,
+      "match": {
+       "family": [
+        "Primordial",
+        "Gaudy Trooper"
+       ]
+      },
+      "pay": false,
+      "rest": "trash"
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Primordial",
+      "Gaudy Trooper"
+     ],
+     "type": "Spirit"
+    },
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "highSpeed": true,
+  "highSpeedOnce": true,
+  "highSpeedIf": {
+   "step": "ATTACK",
+   "ctrlFamily": {
+    "any": [
+     "Primordial",
+     "Gaudy Trooper"
+    ],
+    "is": true,
+    "withNexus": true
+   }
+  }
+ },
+ {
+  "id": "BS69-033",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": true,
+  "burst": {
+   "when": "OPP_SUMMON_FX",
+   "also": {
+    "when": "OPP_REMOVED"
+   },
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "HEAVY_EXHAUST_OPP",
+     "n": 2
+    }
+   ]
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "exhaustedOnly": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "exhaustedOnly": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS69-034",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{mirage|Cost 3 ()}} During Set (Opposing Attack Step) When an opposing Spirit/Ultimate attacks, you can put a core from the Void to any \"Silver Zero\" family Spirit you control. When you've done so, your counter +1.",
+   "[LV1][LV2] (Opposing Turn) When your \"Silver Zero\" family Spirits would leave the Field due to the opponent, you can reveal a card from the decktop. If that's a \"Silver Zero\" family card, add it to the Hand. Return any remaining card to the decktop."
+  ]
+ },
+ {
+  "id": "BS69-035",
+  "mechanics": [
+   "Ultra Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "purple"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) Put a core from the Void to your Trash. Also, including being in Soul State/pre-advent condition, if you control any \"Petit Stark\", your counter +1.",
+   "[LV2] (Opposing Attack Step) The number of cores on opposing Spirits/Ultimates can't be brought to less than one by the opponent."
+  ]
+ },
+ {
+  "id": "BS69-036",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Accel|Cost 2 ()}} (Once per Turn: Same Name) Put a \"Steel\" from your Hand onto the Removed Zone, and when put, put a core from the Void to your Trash. If this effect put a \"Devotee\"/\"Concluser\" family card, your counter +1. After this effect resolves, put this card onto your Removed Zone.",
+   "[LV1][LV2][LV3] (When Summoned) Look at the top three cards of your deck, and return them to the decktop or deckbottom one by one."
+  ]
+ },
+ {
+  "id": "BS69-037",
+  "mechanics": [
+   "Ultra Armor"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] {{ua|Purple/Green}}",
+   "This Spirit is unaffected by opposing Purple/Green Spirit/Ultimate/Nexus/Magic effects.",
+   "[LV2]",
+   "When you're summoning a White-only \"Devotee\"/\"Concluser\" family Spirit card, fulfill two of its reduction symbols."
+  ]
+ },
+ {
+  "id": "BS69-038",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Machine Contract|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "During Advent [LV1][LV2] (When Blocks) Your counter +2. Then, you can put a core from the Void to this Spirit.",
+   "During OC [LV1][LV2] (When Blocks) Return an opposing Nexus to the deckbottom. Then, you can put a core from the Void to your Trash."
+  ]
+ },
+ {
+  "id": "BS69-039",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Accel|Cost 3 ()}}",
+   "During this turn, give one of your Spirits +3000 BP.",
+   "Also, if it's the opposing Attack Step, refresh all your White-only \"Devotee\"/\"Concluser\" family Spirits.",
+   "After this effect resolves, put this card onto your Removed Zone.",
+   "[LV1][LV2][LV3] (Either Attack Step)",
+   "(Can't Stack) When your \"Steel\" exhausts, you can put a core from the Void to this Spirit."
+  ]
+ },
+ {
+  "id": "BS69-040",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When any card is put onto your Removed Zone, if you have four counters or more, you can pay one cost to summon this card from the Removed Zone.",
+   "Flash - {{Accel|Cost 2 ()}} Target an opposing Spirit/Ultimate. During this turn, your Life can't be reduced by that target. After this effect resolves, put this card onto your Removed Zone.",
+   "[LV1][LV2][LV3] (Opposing Attack Step) Every \"Steel\" Spirit you control can block while exhausted."
+  ]
+ },
+ {
+  "id": "BS69-041",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Silver Contract/Machine Contract & C2 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents) Your counter +1. Then, you can reveal three cards from your decktop. Among them, add either a White Brave card, or a Cost 5 or more \"Silver Zero\" family card to the Hand. Return any remaining cards to the deckbottom.",
+   "During OC [LV1][LV2] (Opposing Turn) This Spirit is unaffected by opposing Magic effects. Also, while you have six counters or more, this Spirit is unaffected by opposing Spirit/Ultimate effects."
+  ]
+ },
+ {
+  "id": "BS69-042",
+  "mechanics": [
+   "Ultra Armor"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "from": {
+     "colors": [
+      "red",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "match": {
+     "family": [
+      "Primordial"
+     ],
+     "type": "Nexus"
+    },
+    "from": {
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ],
+     "costLe": 5
+    }
+   }
+  ],
+  "fxComplete": true,
+  "handCost": {
+   "n": 4,
+   "if": {
+    "ctrl": {
+     "n": 3,
+     "nexus": true,
+     "family": [
+      "Primordial"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "BS69-043",
+  "mechanics": [
+   "Accel"
+  ],
+  "fxComplete": false,
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 4,
+    "timing": [
+     "FLASH"
+    ],
+    "actions": [
+     {
+      "do": "END_ATTACK_AFTER_BATTLE"
+     }
+    ],
+    "reduction": {
+     "white": 2
+    }
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit"
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit"
+     }
+    ]
+   }
+  ],
+  "residual": [
+   "While in the Removed Zone: your White-only Devotee/Concluser cards in the Removed Zone are unaffected by opposing effects"
+  ]
+ },
+ {
+  "id": "BS69-046",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Mani|\"Contractor Kinich-Ahau\" & C4 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand.",
+   "[LV1][LV2][LV3] (When Summoned) You can draw a card from the deckbottom. When it manis, this effect draws +1 card.",
+   "[LV2][LV3] Ultra Holy Life (When Attacks) When blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life."
+  ]
+ },
+ {
+  "id": "BS69-047",
+  "mechanics": [
+   "Holy Life"
+  ],
+  "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "self": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ],
+    "lv": [
+     2,
+     3
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] When this Spirit would leave the Field due to the opponent, during this turn, an opposing Spirit/Ultimate is treated as being on its lowest level."
+  ]
+ },
+ {
+  "id": "BS69-049",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 5000,
+      "zeroBottom": true
+     },
+     {
+      "do": "BP_MINUS",
+      "n": 5000,
+      "zeroBottom": true,
+      "if": {
+       "counterGe": 4
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "byOppFx": true,
+     "nexusGe": {
+      "n": 1,
+      "family": "Primordial"
+     }
+    },
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS69-050",
+  "mechanics": [
+   "Ultra Holy Life"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Attacks)",
+   "Your counter +1.",
+   "Then, (Once per Turn: Same Name) if the opposing Life is at two/three, and you control any \"Contractor Kinich-Ahau\", during this battle, this Spirit is unaffected by opposing effects.",
+   "[LV2][LV3] Ultra Holy Life (When Attacks)",
+   "When blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life."
+  ]
+ },
+ {
+  "id": "BS69-051",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Contract Advent|Cloud Contract/Heaven Contract & C2 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Summoned/Advents) Draw a card. Then, during this turn, give an opposing Spirit/Ultimate -10000 BP, and return it to the deckbottom when it reaches 0 BP.",
+   "During OC [LV1][LV2] (When Attacks) (Once per Turn: Same Name) Send a core, besides , from your Trash to your Life."
+  ]
+ },
+ {
+  "id": "BS69-052",
+  "mechanics": [
+   "Holy Life"
+  ],
+  "fxComplete": false,
+  "effects": [
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "self": true,
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_LIFE",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "residual": [
+   "LV2-3 Ultra Holy Life (When Attacks): when blocked draw from the deckbottom; when not blocked put a Void core on your Life"
+  ]
+ },
+ {
+  "id": "BS69-054",
+  "mechanics": [
+   "Ultra Holy Life"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] Ultra Holy Life (When Attacks)",
+   "When blocked, draw a card from the deckbottom; when not blocked, put a core from the Void to your Life.",
+   "[LV2][LV3] (Either Attack Step)",
+   "(Once per Turn: Same Name) When your \"Devotee\" family Spirit attacks/blocks, you can summon a \"Puppet Beast\" family card from your Hand, treating all reduction symbols as fulfilled."
+  ]
+ },
+ {
+  "id": "BS69-058",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "LOOT",
+      "draw": 1,
+      "discard": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "LOOT",
+      "draw": 1,
+      "discard": 1
+     }
+    ]
+   },
+   {
+    "trigger": "EXHAUSTED_FX",
+    "lv": [
+     2
+    ],
+    "exSide": "own",
+    "self": true,
+    "heavyOnly": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 3000,
+      "to": "own",
+      "match": {
+       "family": [
+        "Roaring Azure"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS69-061",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "LOOT",
+      "draw": 2,
+      "discard": 2
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (Can't Stack) When your \"Devotee\"/\"Concluser\" family Spirit heavily exhausts, you can put a core from the Void to any of your \"Roaring Azure\" family Spirits."
+  ]
+ },
+ {
+  "id": "BS69-062",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 2 ()}} During Set When Spirits/Ultimates you or the opponent controls heavily exhaust, if you control any \"Contractor Huracan\", you can draw a card. When you've done so, discard a card from your Hand. You can Mani a \"Devotee\"/\"Concluser\" family card discarded via this effect.",
+   "[LV1][LV2] (When Attacks) You can, ignoring the cost of Braves, destroy an opposing Cost 5 or less Spirit/Ultimate."
+  ]
+ },
+ {
+  "id": "BS69-063",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "SET_UNAFFECTED",
+    "if": {
+     "nexusGe": {
+      "n": 1,
+      "family": "Primordial"
+     }
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "if": {
+     "nexusGe": {
+      "n": 1,
+      "family": "Primordial"
+     }
+    },
+    "actions": [
+     {
+      "do": "LOOT",
+      "draw": 2,
+      "discard": 1,
+      "famCostDestroy": "Primordial"
+     },
+     {
+      "do": "DEPLOY_LAST_DISCARDED",
+      "match": {
+       "family": [
+        "Primordial"
+       ],
+       "type": "Nexus"
+      }
+     }
+    ]
+   }
+  ],
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "DESTROY",
+     "costLe": 7,
+     "n": 4
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
+ },
+ {
+  "id": "BS69-064",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Mani|\"Contractor Huracan\" & C3 or more|(Either Attack Step)}}",
+   "By sending your  to the Trash, pay one cost from the target to summon this card from the Hand.",
+   "[LV1][LV2][LV3] (When Summoned)",
+   "You can draw two cards.",
+   "When you've done so, discard two cards from your Hand, and if any \"Roaring Azure\" family card is discarded, you can destroy an opposing Cost 8 or less Spirit.",
+   "[LV2][LV3]",
+   "When this Spirit heavily exhausts, you can destroy an opposing Spirit/Ultimate with the lowest cost."
+  ]
+ },
+ {
+  "id": "BS69-066",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "This set card can't be discarded by the opponent.",
+   "{{Burst|After the opposing Hand increases via an opposing effect}} Summon this card without paying the cost. Then, if the opposing Hand is six or more, the opponent discards card from the Hand until their Hand is three.",
+   "[LV1][LV2] (When Summoned/Attacks) You can destroy an opposing Cost 6 or less Spirit/Ultimate. For each heavily exhausted Spirit/Ultimate either player controls, this effect can activate for one extra time."
+  ]
+ },
+ {
+  "id": "BS69-067",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "gc",
+    "match": {
+     "family": [
+      "Primordial",
+      "Reptile Beast"
+     ]
+    },
+    "if": {
+     "not": {
+      "counterGe": 5
+     }
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "onceKey": "gc",
+    "match": {
+     "family": [
+      "Primordial",
+      "Reptile Beast"
+     ]
+    },
+    "if": {
+     "counterGe": 5
+    },
+    "actions": [
+     {
+      "do": "CORE_TO_NEXUS",
+      "n": 1,
+      "match": {
+       "name": [
+        "Contractor Gaia"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "if": {
+     "controlName": "Contractor Gaia"
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 15000,
+      "thenDraw": 1
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "if": {
+     "controlName": "Contractor Gaia",
+     "counterGe": 8
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 15000,
+      "thenDraw": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS69-068",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_ADD",
+      "n": 2,
+      "add": 1,
+      "match": {
+       "family": [
+        "Primordial"
+       ],
+       "notName": [
+        "The Sealed Lands: Volcano"
+       ]
+      },
+      "rest": "bottom",
+      "moreIf": {
+       "counterGe": 6
+      },
+      "moreRevealOnly": true
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_ADD",
+      "n": 2,
+      "add": 1,
+      "match": {
+       "family": [
+        "Primordial"
+       ],
+       "notName": [
+        "The Sealed Lands: Volcano"
+       ]
+      },
+      "rest": "bottom",
+      "moreIf": {
+       "counterGe": 6
+      },
+      "moreRevealOnly": true
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "FREE_REDUCTION",
+    "lv": [
+     1
+    ],
+    "match": {
+     "family": [
+      "Primordial"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "BS69-071",
+  "fxComplete": false,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "if": {
+     "attackStep": true
+    },
+    "cost": {
+     "exhaustSelf": true
+    },
+    "actions": [
+     {
+      "do": "SEND_REMOVED",
+      "n": 1,
+      "costLe": 3,
+      "exhaustedOnly": true
+     }
+    ]
+   },
+   {
+    "trigger": "OPP_REMOVED",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 1,
+      "match": {
+       "family": [
+        "Devotee",
+        "Concluser",
+        "Grandwalker"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ]
+   }
+  ],
+  "residual": [
+   "When sent from the Deck to the Trash by Hermes: add to Hand (not wired)",
+   "The reveal only adds Devotee/Concluser/Grandwalker cards; the Green colour is not checked"
+  ]
+ },
+ {
+  "id": "BS69-072",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     },
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "if": {
+       "counterGe": 8
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     },
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "if": {
+       "counterGe": 8
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "FREE_REDUCTION",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "family": [
+      "Primordial"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_OPP_BURST",
+    "lv": [
+     2
+    ],
+    "match": {
+     "family": [
+      "Primordial"
+     ],
+     "costGe": 5
+    },
+    "mode": "attacking"
+   }
+  ]
+ },
+ {
+  "id": "BS69-078",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "FREE_REDUCTION",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "family": [
+      "Primordial"
+     ]
+    }
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costRank": "lowest"
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "ATK_TAX",
+    "to": "own",
+    "costLe": 3,
+    "pay": 1,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   }
+  ],
+  "fxComplete": true
+ },
+ {
+  "id": "BS69-085",
+  "mechanics": [
+   "Mirage"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When this card is sent from the deck to the Trash by your White-only Grandwalker Nexus effect, you can set it without paying the cost.",
+   "When you do, return your originally set Mirage to the Hand.",
+   "{{mirage|Cost 2 ()}}",
+   "During Set (Your End Step)",
+   "You can +1 core to a White-only Grandwalker Nexus you control.",
+   "Flash",
+   "Return an opposing Spirit/Ultimate to the Hand."
+  ]
+ },
+ {
+  "id": "BS69-CP01",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 1000,
+      "if": {
+       "ctrl": {
+        "n": 2,
+        "type": "Both",
+        "family": "Winged Dragon"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS69-CX01",
+  "mechanics": [
+   "Neo-Core Charge"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "match": {
+     "anyOf": [
+      {
+       "family": [
+        "Reptile Beast",
+        "Primordial",
+        "Concluser"
+       ],
+       "costGe": 3,
+       "type": "Spirit"
+      },
+      {
+       "family": [
+        "Reptile Beast",
+        "Primordial",
+        "Concluser"
+       ],
+       "costGe": 3,
+       "type": "Ultimate"
+      },
+      {
+       "family": [
+        "Primordial"
+       ],
+       "type": "Nexus"
+      }
+     ]
+    },
+    "actions": [
+     {
+      "do": "CORE_TO_SELF",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "DECK_TO_TRASH_CORES",
+      "n": 3,
+      "match": {
+       "anyOf": [
+        {
+         "family": [
+          "Reptile Beast",
+          "Primordial",
+          "Concluser"
+         ],
+         "costGe": 3,
+         "type": "Spirit"
+        },
+        {
+         "family": [
+          "Reptile Beast",
+          "Primordial",
+          "Concluser"
+         ],
+         "costGe": 3,
+         "type": "Ultimate"
+        },
+        {
+         "family": [
+          "Primordial"
+         ],
+         "type": "Nexus"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "other": true,
+    "match": {
+     "family": [
+      "Primordial"
+     ],
+     "type": "Nexus"
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1,
+      "max": 8
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "other": true,
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "match": {
+     "family": [
+      "Primordial"
+     ],
+     "type": "Nexus"
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "cost": {
+     "nexusToVoid": 4
+    },
+    "actions": [
+     {
+      "do": "DESTROY_ANY",
+      "kind": "nexus"
+     },
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "family": [
+        "Primordial"
+       ]
+      },
+      "if": {
+       "prev": true,
+       "counterGe": 6
+      }
+     }
+    ]
+   }
+  ],
+  "revive": true,
+  "contract": true
+ },
+ {
+  "id": "BS69-CX02",
+  "mechanics": [
+   "Contract Nexus",
+   "Neo-Core Charge",
+   "Revive",
+   "Contract Skill",
+   "Contract Field"
+  ],
+  "fxComplete": false,
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "match": {
+     "family": [
+      "Blade Beast",
+      "Devotee",
+      "Concluser"
+     ],
+     "costGe": 3,
+     "type": "Spirit"
+    },
+    "actions": [
+     {
+      "do": "CORE_TO_SELF",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "DECK_TO_TRASH_CORES",
+      "n": 3,
+      "match": {
+       "family": [
+        "Blade Beast",
+        "Devotee",
+        "Concluser"
+       ],
+       "costGe": 3
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "FLASH"
+    ],
+    "cost": {
+     "nexusToVoid": 2
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 2
+     },
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "costLe": 7
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "NO_BURST_BATTLE"
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "match": {
+     "family": [
+      "Devotee",
+      "Concluser"
+     ]
+    },
+    "actions": [
+     {
+      "do": "REMOVE_OPP_HAND",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "residual": [
+   "Neo-Core Charge from a Blade Beast/Devotee/Concluser Nexus (e.g. Spiral Way) is not counted (the deploy trigger only reads Spirits and the Deck-to-Trash reveal)"
+  ],
+  "contract": true,
+  "revive": true
+ },
+ {
+  "id": "BS69-CX03",
+  "mechanics": [
+   "Neo-Core Charge"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Neo-Core Charge:",
+   "◆When your target Spirit is summoned, you can +1 core to this Nexus.",
+   "◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash.",
+   "For each target card among them, +1 core to this Nexus.",
+   "Revive Main - (Once per Turn: Same Name) You can deploy this card from Soul State.",
+   "{{cs|2}} [LV1][LV2] Flash",
+   "(Once per turn, send two cores from this Nexus to the Void) Your counters +2.",
+   "Then, destroy an opposing Spirit/Ultimate with a cost equal or inferior to your number of counters.",
+   "Contract Field [LV2]",
+   "While every card in your Trash is in \"Devotee\"/\"Roaring Azure\"/\"Grandwalker\" families, for both players, instead of exhausting Spirits/Ultimates to attack/block, heavy exhaust them."
+  ]
+ },
+ {
+  "id": "BS69-NX01",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY_NEXUS_FOR_OPP",
+      "unpreventableCounterGe": 8
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_MAGIC_ACCEL_UNLESS_DESTROY"
+     }
+    ]
+   }
+  ],
+  "costPer": {
+   "nexusTrash": true,
+   "n": 2,
+   "max": 12
+  }
+ },
+ {
+  "id": "BS69-NX02",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash- (Once per Turn: Same Name) If your counter is five or more, by paying the cost, treating all reduction symbols as fulfilled, activate the Burst effect of this card from the Hand/Removed Zone.",
+   "{{Burst|After an opposing Spirit/Ultimate attacks}} Summon this card without paying the cost. Then, send an opposing Spirit/Ultimate to the Removed Zone.",
+   "[LV1][LV2][LV3] (When Attacks) Put a core from the Void to this Spirit. Then, exhaust any number of opposing Spirits/Ultimates with BP up to a total of this Spirit's BP. Banish one of the targets exhausted by this effect."
+  ]
+ },
+ {
+  "id": "BS69-NX03",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costRank": "highest"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costRank": "lowest"
+     }
+    ]
+   }
+  ],
+  "fxComplete": false,
+  "residual": [
+   "When this card in Hand would be discarded by an effect, if you control any Blue-only Grandwalker Nexus, instead of sending it to the Trash, you can pay one cost to summon it. When you've done so, (Once per Game: Same Name) if your have five or more counters, Core Step and Draw Step don't occur for the opponent next turn."
+  ]
+ },
+ {
+  "id": "BS69-X01",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "MANIFEST",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "family": [
+        "Primordial"
+       ]
+      },
+      "types": [
+       "Nexus"
+      ]
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "NEXUS_CORES_TO_SELF",
+       "n": 2,
+       "match": {
+        "familyAll": [
+         "Primordial",
+         "Grandwalker"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "DESTROY",
+        "symbolsLe": 2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "family": [
+        "Primordial"
+       ]
+      },
+      "types": [
+       "Nexus"
+      ]
+     },
+     {
+      "do": "BY",
+      "ask": true,
+      "cost": {
+       "do": "NEXUS_CORES_TO_SELF",
+       "n": 2,
+       "match": {
+        "familyAll": [
+         "Primordial",
+         "Grandwalker"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "DESTROY",
+        "symbolsLe": 2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_NEXUS_DESTROYED",
+    "lv": [
+     2,
+     3
+    ],
+    "if": {
+     "step": "ATTACK",
+     "not": {
+      "oppTurn": true
+     }
+    },
+    "actions": [
+     {
+      "do": "SYMBOL_PLUS_TURN",
+      "color": "red",
+      "match": {
+       "family": [
+        "Primordial"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "manifest": {
+   "name": "",
+   "nexusFamily": [
+    "Primordial",
+    "Grandwalker"
+   ],
+   "counterGe": 6,
+   "turn": "EITHER_ATTACK"
+  }
+ },
+ {
+  "id": "BS69-X02",
+  "mechanics": [
+   "Burst"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "This set card can't be discarded by the opponent.",
+   "{{Burst|After your Spirits have left the Field due to the Opponent}} Send three cores from an opposing Spirit/Ultimate to the Reserve. For every three counters you have, activate this effect for one extra time, and the opponent can't activate Burst effects via this effect. After this effect resolves, summon this card without paying the cost.",
+   "[LV2][LV3] (When Attacks) You can destroy a Spirit with four cores or less you or the opponent controls. When you've done so, return a Purple-only \"Blood Crystal\"/\"Infernal Lord\" family card from your Trash to the Hand."
+  ]
+ },
+ {
+  "id": "BS69-X04",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Mani|\"Contractor Hermes\" & C7 or more|(Your Turn)}}",
+   "By sending your  to the Trash, pay one cost from the target to summon this card from the Hand.",
+   "{{Unleash|1}} [LV1][LV2][LV3] (When Attacks)",
+   "Send up to three opposing Spirits/Ultimates to the Removed Zone.",
+   "After this effect resolves, by sending a core from any of your Green Grandwalker Nexus to this Spirit, during this battle, the opponent can't use cards with the same cost as the cards on their Removed Zone.",
+   "[LV2][LV3] (When Attacks)",
+   "You can return a card from the opposing Removed Zone to the deckbottom.",
+   "Then, once per turn, this Spirit can refresh."
+  ]
+ },
+ {
+  "id": "BS69-X05",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Mani|\"Contractor Athena\" & C3 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand.",
+   "This card can Mani from the Removed Zone.",
+   "[LV1][LV2][LV3] (When Manifests/Attacks) You can return an opposing Spirit/Nexus to the deckbottom. Then, you can put a card from your Hand, or your decktop to the Removed Zone. If this effect puts any \"Devotee\"/\"Concluser\"/\"Grandwalker\" family card, your counter +1.",
+   "[LV2][LV3] When your Life would be reduced by the opponent, by returning a \"Steel\" card from your Removed Zone to the Hand, one less Life is reduced."
+  ]
+ },
+ {
+  "id": "BS69-X06",
+  "mechanics": [
+   "Contract Advent"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "{{Contract Advent|Machine Contract & C5 or more|(Start of Opposing Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+   "[LV1][LV2] (When Advents/Blocks) Look at the entire opposing Hand, and summon a Cost 5 or more Spirit card/Ultimate card among them, without paying the cost. However, any (When Summoned) effects of the Spirit/Ultimate can't activate, and the opponent decides the cores to be put onto the target. That target must attack next if possible.",
+   "[LV2] (When Blocks) Send the (Soul Core) from your Trash to this Spirit."
+  ]
+ },
+ {
+  "id": "BS69-X07",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Mani|\"Contractor Kinich-Ahau\" & C5 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand.",
+   "[LV1][LV2][LV3] (When Manifests/Attacks) During this turn, an opposing Spirit/Ultimate can't attack/block. Then, (Once per Turn: Same Name) during this turn, when your Life or the opposing Life is increased or reduced, activate the same effect once more.",
+   "[LV2][LV3] Divine Holy Life (When Attacks) Put a core from the Void to your Life. Then, if your Life is at three or less, once per turn, refresh this Spirit."
+  ]
+ },
+ {
+  "id": "BS69-X09",
+  "mechanics": [
+   "Manifest"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Mani|\"Contractor Huracan\" & C7 or more|(Your Turn)}}",
+   "By sending your  to the Trash, pay one cost from the target to summon this card from the Hand.",
+   "{{Unleash|2}} [LV1][LV2][LV3] (When Manifests/Attacks)",
+   "You can destroy all opposing refreshed Spirits/Ultimates.",
+   "Then, by sending two cores from any of your Blue Grandwalker Nexuses to this Spirit, during this turn, all your \"Roaring Azure\" family Spirits gain an extra Blue symbol.",
+   "[LV2][LV3] (Your Turn)",
+   "While you control any exhausted Spirits, the opponent can't use Magic cards with a cost equal or inferior to your number of counters."
+  ]
+ }
+]

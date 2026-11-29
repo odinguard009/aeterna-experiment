@@ -1,0 +1,72 @@
+[
+ {
+  "id": "CB10-066",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "When this card is revealed from the deck by your \"Kabuto\" Spirit effect, you can add it to the Hand.",
+   "During Brave (When Attacks)",
+   "You can either send the (Soul Core) from your Reserve to any Spirit you control, or send two cores, besides (Soul Core), from your Trash to any Spirits you control. Also, while braved to a \"Kabuto\" Spirit, this Spirit gains an extra Red symbol."
+  ]
+ },
+ {
+  "id": "CB10-067",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "While your \"Ghost\"-named Spirit is attacking/blocking, during the Flash Timing, you can summon this card from the Trash.",
+   "During Brave",
+   "When replacing with your Change, this Brave becomes Cost 0.",
+   "During Brave (When Attacks)",
+   "Once per turn, by sending a core from an opposing Spirit to another opposing Spirit, draw a card."
+  ]
+ },
+ {
+  "id": "CB10-068",
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Brave",
+   "This Spirit can Brave with up to four \"Module\"-named Braves.",
+   "During Brave (When Blocks)",
+   "When only the opposing Spirit is destroyed by BP comparison, send an opposing Life to their Reserve."
+  ]
+ },
+ {
+  "id": "CB10-069",
+  "brave": {
+   "bp": 5000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "Return an opposing Spirit to the Hand, and put a core from the Void to your Reserve.",
+   "During Brave",
+   "This Spirit can Brave with up to four \"Module\"-named Braves."
+  ]
+ },
+ {
+  "id": "CB10-070",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Brave",
+   "This Spirit can Brave with up to four \"Module\"-named Braves.",
+   "During Brave (When Attacks/Blocks)",
+   "At the end of battle, once per turn, this Spirit refreshes."
+  ]
+ }
+]

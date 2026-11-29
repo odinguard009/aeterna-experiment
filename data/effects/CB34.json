@@ -1,0 +1,49 @@
+[
+ {
+  "id": "CB34-055",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "(Once per Turn: Same Name) Your counter +1. Then, put one core from the Void each to two \"Gotchard\"/\"Chemy\" Spirits/Nexuses you control.",
+   "During Brave (Your Attack Step)",
+   "The opponent can't activate Burst effects.",
+   "During Brave (When Attacks)",
+   "During this battle, the opponent can't use cards outside Flash Timing. Also, while braved to \"Tenliner\", heavy exhaust an opposing Spirit."
+  ]
+ },
+ {
+  "id": "CB34-056",
+  "brave": {
+   "bp": 7000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "You can return an opposing Spirit/Nexus to the deckbottom.",
+   "During Brave {{ha|Red/Purple/White/Blue}}",
+   "This Spirit is unaffected by opposing Red/Purple/White/Blue Spirit/Brave/Nexus/Magic effects.",
+   "During Brave (When Attacks)",
+   "You can return an opposing Spirit/Ultimate to the deckbottom. Also, while braved to \"Crosshopper\", send every core from an opposing Grandwalker Nexus to the Void."
+  ]
+ },
+ {
+  "id": "CB34-057",
+  "brave": {
+   "bp": 10000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "One and only one copy of this card/Brave can brave to your \"Rainbow Gotchard\", ignoring the number of Braves on it.",
+   "During Brave (Your Attack Step)",
+   "While braved to \"Rainbow Gotchard\", all your Spirit-condition \"Chemy\" Braves are unaffected by opposing effects of colors that those targets own.",
+   "During Brave (Your Attack Step)",
+   "When this Spirit, or your Spirit-condition \"Chemy\" Brave attacks, you can destroy an opposing Spirit with colors owned by that target."
+  ]
+ }
+]

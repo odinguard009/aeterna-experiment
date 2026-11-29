@@ -1,0 +1,41 @@
+[
+ {
+  "id": "BSC15-P069",
+  "brave": {
+   "bp": 5000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "☼[ Burst: After Your Life is Decreased ]",
+   "Summon this Brave card.",
+   "[When Braved] (When This Spirit Brave Attacks) When this Spirit's attack reduced the opposing Life, send a core from the opposing Life to the Reserve."
+  ]
+ },
+ {
+  "id": "BSC15-P070",
+  "brave": {
+   "bp": 0,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "☼[ Burst: After Your Life is Decreased ]",
+   "Summon this Brave card.",
+   "[When Braved] (When Battles) When the battle resolves, instead of the Spirit with the lower BP, the Spirit with the higher BP is destroyed. If both Spirits have the same BP, both Spirits are destroyed."
+  ]
+ },
+ {
+  "id": "BSC15-P071",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "☼[ Burst: After Your Life is Decreased ]",
+   "Summon this Brave card.",
+   "[When Braved] (When This Spirit Brave Attacks) Discard two cards from the opposing decktop, and when a card with Burst effect is discarded, put a core from the Void to any Spirit you control."
+  ]
+ }
+]

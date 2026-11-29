@@ -1,0 +1,48 @@
+[
+ {
+  "id": "SD48-011",
+  "fxComplete": true,
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 5000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD48-012",
+  "fxComplete": false,
+  "residual": [
+   "During Spirit Brave (Opposing Attack Step) When an opposing Spirit attacks, refresh this Spirit.",
+   "During Nexus Brave {{gs|2}} Flash - (Opposing Attack Step) (Send two cores from this Nexus to the Void) Refresh one of your Spirits."
+  ],
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "SD48-X02",
+  "fxComplete": false,
+  "residual": [
+   "During Spirit Brave (When Attacks) Destroy an opposing 10000 BP or less Spirit/Ultimate, and draw a card.",
+   "During Nexus Brave Grand Field This Nexus' symbols are also treated as Red/Purple/Green/White/Yellow/Blue."
+  ],
+  "brave": {
+   "bp": 5000,
+   "costGe": 3
+  }
+ }
+]

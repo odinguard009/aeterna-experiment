@@ -1,0 +1,98 @@
+[
+ {
+  "id": "CB28-RV002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 4000
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "selfSoul": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CB28-RV016",
+  "brave": {
+   "bp": 7000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "While you control any \"MechaGodzilla\"-named Spirit, when summoning this Brave card from the Hand, treat it as Cost 3.",
+   "When Braved (When Blocks)",
+   "This Spirit gains +3000 BP, and put a core from the Void to this Spirit."
+  ]
+ },
+ {
+  "id": "CB28-RV021",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "bpLe": 10000
+    },
+    {
+     "do": "RETURN_TRASH",
+     "all": true,
+     "match": {
+      "name": [
+       "Destoroyah"
+      ],
+      "type": "Spirit"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "CB28-RV022",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REFRESH_SPIRIT",
+     "match": {
+      "color": "white"
+     }
+    },
+    {
+     "do": "REFRESH_SPIRIT",
+     "all": true,
+     "match": {
+      "name": [
+       "Type-3 Kiryu",
+       "MechaGodzilla"
+      ]
+     }
+    }
+   ]
+  }
+ }
+]

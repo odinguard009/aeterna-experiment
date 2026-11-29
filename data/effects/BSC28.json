@@ -1,0 +1,40 @@
+[
+ {
+  "id": "BSC28-048",
+  "brave": {
+   "bp": 2000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "When this Brave card is revealed by your Friend, you can add it to the Hand.",
+   "When Braved (When Attacks)",
+   "When destroyed via BP comparison, this Spirit can remain on the Field in the same condition."
+  ]
+ },
+ {
+  "id": "BSC28-049",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When this Brave card is revealed by your Friend, you can add it to the Hand.",
+   "When Braved (When Attacks)",
+   "Return an opposing Nexus to the Hand."
+  ]
+ },
+ {
+  "id": "BSC28-050",
+  "brave": {
+   "bp": 2000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Attacks)",
+   "You can return an opposing Spirit with a BP equal or inferior to this Spirit's to the Hand. If this Spirit has \"Diva\" family, also, you can return a card from your Hand to the decktop."
+  ]
+ }
+]

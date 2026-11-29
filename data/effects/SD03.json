@@ -1,0 +1,233 @@
+[
+ {
+  "id": "SD03-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "TREAT_LV3",
+    "to": "self",
+    "if": {
+     "ctrl": {
+      "type": "Spirit",
+      "nLe": 2
+     }
+    },
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD03-003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 2000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD03-008",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyNexus"
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 2,
+      "to": "anyNexus"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD03-010",
+  "fxComplete": true,
+  "brave": {
+   "bp": 2000,
+   "costGe": 3
+  },
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "bpLe": 4000
+     }
+    ],
+    "braved": true
+   }
+  ]
+ },
+ {
+  "id": "SD03-011",
+  "fxComplete": true,
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     }
+    ],
+    "braved": true
+   }
+  ]
+ },
+ {
+  "id": "SD03-012",
+  "fxComplete": false,
+  "residual": [
+   "When Braved (When Attacks) Once per turn, by discarding five cards from your decktop, refresh this Spirit."
+  ],
+  "brave": {
+   "bp": 5000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "SD03-015",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "DRAW",
+       "n": 2
+      },
+      {
+       "do": "REVEAL_PICK",
+       "n": 3,
+       "match": {
+        "family": [
+         "Saga"
+        ],
+        "type": "Brave"
+       },
+       "rest": "either",
+       "if": {
+        "prev": true
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 2000
+    }
+   }
+  }
+ },
+ {
+  "id": "SD03-016",
+  "mechanics": [
+   "Trigger Counter"
+  ],
+  "fxComplete": false,
+  "residual": [
+   "Trigger Counter",
+   "When an opposing Ultimate Trigger hits, if this card is in your Hand, you can use the following effect before the \"When hits\" effect activates.",
+   "█ If the hit card is Red/White, treat the hit as a Guard.",
+   "Flash",
+   "Destroy any number of opposing Spirits/Ultimates up to a total of 7000 BP.",
+   "Or, destroy an opposing Nexus."
+  ]
+ },
+ {
+  "id": "SD03-017",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "DESTROY",
+        "costLe": 3
+       }
+      ],
+      [
+       {
+        "do": "RETURN_TRASH",
+        "anyType": true,
+        "match": {
+         "type": "Nexus"
+        }
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ }
+]

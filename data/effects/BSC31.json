@@ -1,0 +1,49 @@
+[
+ {
+  "id": "BSC31-048",
+  "brave": {
+   "bp": 1000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "Draw a card.",
+   "When Braved",
+   "This Brave is treated as Cost 0.",
+   "When Braved (When Attacks)",
+   "Once per turn, this Spirit refreshes."
+  ]
+ },
+ {
+  "id": "BSC31-049",
+  "brave": {
+   "bp": 2000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When this card is revealed by your Friend, you can it to the Hand.",
+   "During Brave",
+   "This Brave is treated as Cost 0.",
+   "During Brave (When Attacks)",
+   "Draw a card, and exhaust an opposing Spirit."
+  ]
+ },
+ {
+  "id": "BSC31-050",
+  "brave": {
+   "bp": 1000,
+   "costGe": 1
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "Return an opposing Spirit/Ultimate to the Hand.",
+   "When Braved",
+   "This Brave is treated as Cost 0.",
+   "When Braved (When Attacks/Blocks)",
+   "During this turn, give an opposing Spirit -3000 BP. Destroy the Spirit whose BP is brought to 0 by this effect."
+  ]
+ }
+]

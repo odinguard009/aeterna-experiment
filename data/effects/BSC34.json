@@ -1,0 +1,110 @@
+[
+ {
+  "id": "BSC34-014",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "family": [
+      "Galaxian"
+     ]
+    },
+    "if": {
+     "oppTurn": false,
+     "srcSoul": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "BSC34-019",
+  "brave": {
+   "bp": 5000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Spirit Brave (When Attacks)",
+   "Once per turn, at the end of a battle where an opposing 6000 BP or less Spirit/Ultimate was destroyed, send an opposing Life to the Reserve.",
+   "During Nexus Brave {{gs|4}} Flash - (Your Attack Step)",
+   "(Send four cores from this Nexus to the Void) Destroy an opposing 12000 BP or more Spirit/Ultimate."
+  ]
+ },
+ {
+  "id": "BSC34-020",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Spirit Brave (When Attacks)",
+   "Send two cores from an opposing Spirit to their Reserve.",
+   "During Nexus Brave Grand Field (Your Attack Step)",
+   "(At least six cores on this Nexus) When cores would be sent to the opposing Reserve via your \"Dark Snake\" family Spirit effects, send them to the Trash instead."
+  ]
+ },
+ {
+  "id": "BSC34-021",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Spirit Brave (When Attacks)",
+   "Exhaust an opposing Spirit, and put one core from the Void to this Spirit.",
+   "During Nexus Brave {{gs|3}} Flash - (Either Attack Step)",
+   "(Send three cores from this Nexus to the Void) Exhaust an opposing Spirit. Or, heavy exhaust an opposing exhausted Spirit/Ultimate.",
+   "heb"
+  ]
+ },
+ {
+  "id": "BSC34-022",
+  "brave": {
+   "bp": 3000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "While Braved, this Brave becomes Cost 0.",
+   "During Spirit/Ultimate Brave {{ha|Purple/Blue}}",
+   "This Spirit/Ultimate is unaffected by opposing Purple/Blue Spirit/Brave/Nexus/Magic effects.",
+   "During Nexus Brave {{gs|1}} Flash - (Opposing Attack Step)",
+   "(Once per turn, send one core from this Nexus to the Void) Refresh one of your Spirits/Ultimates."
+  ]
+ },
+ {
+  "id": "BSC34-023",
+  "brave": {
+   "bp": 4000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Spirit Brave (When Attacks)",
+   "Target an opposing Spirit. During this turn, it can't block.",
+   "During Nexus Brave {{gs|2}} Flash - (Either Attack Step)",
+   "(Send two cores from this Nexus to the Void) During this turn, give an opposing Spirit/Ultimate -6000 BP. Destroy it when it is brought to 0 BP by this effect."
+  ]
+ },
+ {
+  "id": "BSC34-024",
+  "brave": {
+   "bp": 4000,
+   "costGe": 6
+  },
+  "fxComplete": false,
+  "residual": [
+   "[During Spirit Brave] (When Attacks) By destroying an opposing Cost 7 or less Spirit/Ultimate, put one core from the Void to this Spirit.",
+   "[During Nexus Brave] Grand Field (At least three cores on this Nexus) The (When Summoned) effects of Cost 6 or less Spirits/Ultimates do not activate."
+  ]
+ }
+]

@@ -1,0 +1,156 @@
+[
+ {
+  "id": "SD69-005",
+  "fxComplete": false,
+  "residual": [
+   "During Spirit Brave (When Attacks) Destroy an opposing Nexus, and draw a card.",
+   "During Nexus Brave Contract Field This Nexus is unaffected by opposing Spirit effects. Also, while you have four counters or more, this Nexus is unaffected by opposing Magic effects."
+  ],
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "SD69-CX01",
+  "mechanics": [
+   "Contract Nexus",
+   "Neo-Core Charge",
+   "Revive",
+   "Contract Skill",
+   "Flash",
+   "Token"
+  ],
+  "fxComplete": false,
+  "contract": true,
+  "revive": true,
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "match": {
+     "family": [
+      "Ancient Dragon",
+      "Devotee",
+      "Concluser"
+     ],
+     "costGe": 3
+    },
+    "actions": [
+     {
+      "do": "CORE_TO_SELF",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "DECK_TO_TRASH_CORES",
+      "n": 3,
+      "match": {
+       "family": [
+        "Ancient Dragon",
+        "Devotee",
+        "Concluser",
+        "Saga"
+       ],
+       "costGe": 3
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     1,
+     2
+    ],
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "cost": {
+     "nexusToVoid": 2
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 2
+     },
+     {
+      "do": "SEND_TOKEN",
+      "token": "SD69-TOKEN-RAD",
+      "n": 1,
+      "ask": true
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "match": {
+     "family": [
+      "Ancient Dragon"
+     ]
+    },
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 5000,
+      "to": "attacker"
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "residual": [
+   "Neo-Core Charge: a Saga Brave summoned straight onto a Nexus/Spirit does not charge (a Brave summon is not a Spirit summon in the engine)",
+   "Contract Field: the +5000 BP lasts until the end of the turn instead of only this battle; [Can't Stack] on the draw is not enforced"
+  ]
+ },
+ {
+  "id": "SD69-RVX02",
+  "brave": {
+   "bp": 6000,
+   "costGe": 5
+  },
+  "fxComplete": false,
+  "residual": [
+   "During Spirit Brave (When Attacks)",
+   "When blocked, send an opposing Life to the Reserve. While braved to an \"Avatar\"/\"Creation\" family Spirit, this effect sends +1 core to the Reserve.",
+   "During Nexus Brave Grand Field (Your Attack Step)",
+   "(At least three cores on this Nexus) Decrease the amount of cores designated on this Nexus' Grand Skill by -1 (It can't become 0)."
+  ]
+ },
+ {
+  "id": "SD69-X02",
+  "fxComplete": false,
+  "residual": [
+   "During Spirit Brave (When Attacks) You can destroy an opposing Spirit/Ultimate with a BP equal or inferior to this Spirit's. By destroying one of your \"Creation\" family Spirits, this effect can't be prevented by opposing effects.",
+   "During Nexus Brave {{gp|3}} Flash - (Your Attack Step) (Send three cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit with [LV1][LV2] 10000 BP, and can only be destroyed by Grandwalker Nexuses."
+  ],
+  "brave": {
+   "bp": 5000,
+   "costGe": 3
+  }
+ }
+]

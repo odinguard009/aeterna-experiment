@@ -1,0 +1,147 @@
+[
+ {
+  "id": "SD26-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 3000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD26-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "name": [
+      "Ryuuman"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "SD26-004",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLeSelf": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD26-009",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (Your Main Step) While this Brave is in Spirit condition, this Spirit gains an extra Red symbol.",
+   "When Braved (Your Main Step) This Ultimate gains an extra Red symbol."
+  ],
+  "brave": {
+   "bp": 1000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "SD26-010",
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned) Return a Red Cost 5 or less Ultimate card from your Trash to the Hand.",
+   "When Braved (When this Spirit/Ultimate Brave Attacks) Destroy an opposing Nexus.",
+   "When Braved (When this Ultimate Brave Attacks) When Ultimate Trigger hits, this Ultimate gains +7000 BP."
+  ],
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  }
+ },
+ {
+  "id": "SD26-013",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "DRAW",
+       "n": 2
+      },
+      {
+       "do": "DRAW",
+       "n": 1,
+       "if": {
+        "lifeLe": 2
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "BP_PLUS",
+     "value": 2000
+    }
+   }
+  }
+ },
+ {
+  "id": "SD26-X02",
+  "fxComplete": false,
+  "residual": [
+   "When Braved Treat this Brave as Cost 0.",
+   "When Braved (When this Ultimate Brave Attacks) Destroy an opposing 4000 BP or less Spirit.",
+   "When Braved (When this Ultimate Brave Attacks) When Ultimate Trigger hits, if the hit card is an Ultimate card, destroy an opposing non-braved Ultimate."
+  ],
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  }
+ }
+]

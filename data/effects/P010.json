@@ -1,0 +1,28 @@
+[
+ {
+  "id": "P010",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 1000,
+      "if": {
+       "ctrl": {
+        "n": 2,
+        "type": "Both",
+        "family": "Winged Dragon"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

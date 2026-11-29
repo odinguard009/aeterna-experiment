@@ -1,0 +1,94 @@
+[
+ {
+  "id": "CB30-057",
+  "brave": {
+   "bp": 6000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After an opposing Spirit/Nexus' (When Summoned/Deployed) effect resolves}}",
+   "Destroy an opposing Spirit/Nexus with one symbol or less. After this effect resolves, summon this card without paying the cost.",
+   "During Brave (When Attacks)",
+   "You can destroy an opposing Spirit with a BP equal or inferior to this Spirit's. Also, while braved to \"Skebows\", draw two cards."
+  ]
+ },
+ {
+  "id": "CB30-058",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "Your counter +1. Then, you can summon one of your \"Gotchard\" Contract Cards that is in Hand/Soul State/pre-advent condition, treating all its reduction symbols as fulfilled.",
+   "During Brave (When Attacks)",
+   "While braved to \"Steamliner\", this Spirit gains an extra Blue symbol. While braved to an originally Cost 7 \"Gotchard\", this effect adds +1 symbol.",
+   "During Brave (When Attacks)",
+   "The opponent can't activate Burst effects."
+  ]
+ },
+ {
+  "id": "CB30-059",
+  "brave": {
+   "bp": 5000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "Flash - High Speed",
+   "This card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Brave must also be from the Reserve.",
+   "[LV1] (When Summoned)",
+   "Exhaust an opposing Spirit.",
+   "During Brave (When Attacks)",
+   "Exhaust an opposing Spirit, and put a core from the Void to any of your Spirits. While braved to \"Wrestler G\", instead, heavy exhaust an opposing Spirit, and put two cores from the Void to any of your Spirits."
+  ]
+ },
+ {
+  "id": "CB30-060",
+  "brave": {
+   "bp": 4000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "Put a core from the Void to either your \"Gotchard\" Spirit, or your Trash.",
+   "During Brave (When Attacks)",
+   "Return an opposing Spirit with a cost equal or inferior to this Spirit's to the Hand. Also, while braved to \"Apparebushido\", during this battle, this Spirit gains an extra Blue symbol."
+  ]
+ },
+ {
+  "id": "CB30-061",
+  "brave": {
+   "bp": 7000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1]",
+   "When this Spirit-condition Brave attacks, return an opposing Nexus to the deckbottom.",
+   "During Brave {{ha|Red/Purple/White}}",
+   "This Spirit is unaffected by opposing Red/Purple/White Spirit/Brave/Nexus/Magic effects.",
+   "During Brave (When Attacks)",
+   "Return an opposing Nexus to the deckbottom. Also, while braved to \"Hopper1\", send every core from one opposing Grandwalker Nexus to the Void."
+  ]
+ },
+ {
+  "id": "CB30-062",
+  "brave": {
+   "bp": 5000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "You can destroy an opposing Spirit with the lowest cost.",
+   "[LV1]",
+   "When this Spirit-condition Brave attacks, you can destroy an opposing Spirit with the lowest cost.",
+   "During Brave (When Attacks)",
+   "You can destroy an opposing Spirit with the lowest cost. Also, while braved to \"Antrooper\", during this battle, this Spirit gains an extra Blue symbol."
+  ]
+ }
+]

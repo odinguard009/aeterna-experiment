@@ -1,0 +1,124 @@
+[
+ {
+  "id": "CB06-047",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CB06-048",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "VOID_TO_MATCHING",
+         "targets": 1,
+         "match": {
+          "name": [
+           "Ex-Aid"
+          ]
+         }
+        }
+       ],
+       [
+        {
+         "do": "VOID_TO_TRASH",
+         "n": 1
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CB06-049",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "nexus",
+      "if": {
+       "not": {
+        "controlName": "Ex-Aid"
+       }
+      }
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "nexus",
+      "if": {
+       "controlName": "Ex-Aid"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CB06-069",
+  "brave": {
+   "bp": 3000,
+   "costGe": 3
+  },
+  "fxComplete": false,
+  "residual": [
+   "[LV1] (When Summoned)",
+   "You can reveal the three cards from your decktop. Add a \"Kiva\"-named card from among them to your Hand. Remaining cards are discarded.",
+   "[LV1]",
+   "This Spirit-form Brave can be replaced by the Change of your \"Kiva\"-named card. When you've done so, you can brave this Brave to the Spirit that replaced it instead of returning it to the Hand.",
+   "During Brave",
+   "When replacing with your Change, this Brave becomes Cost 0."
+  ]
+ },
+ {
+  "id": "CB06-070",
+  "brave": {
+   "bp": 5000,
+   "costGe": 4
+  },
+  "fxComplete": false,
+  "residual": [
+   "When your \"Den-O\"-named Spirit is summoned/advents, you can pay one cost to summon this card from your Hand/Removed Zone",
+   "During Brave",
+   "When switching with your Change, this Brave becomes Cost 0.",
+   "During Brave (When Attacks)",
+   "When opposing Spirits are returned to the Hand/Deck by this Spirit's effect, once per turn, this Spirit refreshes."
+  ]
+ }
+]
