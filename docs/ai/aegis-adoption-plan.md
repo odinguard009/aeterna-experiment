@@ -4,6 +4,8 @@ Owner request, 2026-11-29: study all of Aegis, list everything that can be imita
 handles licence and copyright questions; this plan does not discuss them. Builds on `aegis-parity-plan.md` (phases,
 hosting) and `aegis-feature-gap.md` (37-item list, engine spike).
 
+**2026-11-29 update: PvP, social, ranked and tournaments are paused after v0.241.0. Engine functions and player facilities come first; the order is in `aegis-missing-functions.md`.**
+
 ## What was read (and what was not)
 Source: clone of vinicius3333/aegis-digimon-tcg at `2c42498d` (develop, 2026-11-28; package.json 1.85.1-beta; the tag
 `v1.85.1-BETA` is one commit older). The owner's laptop folder could not be read (no machine attached), so the clone
