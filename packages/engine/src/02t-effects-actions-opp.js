@@ -75,7 +75,7 @@ Object.assign(FX_ACTIONS, {
       const D = FX_ACTIONS.DESTROY, two = D.cands(c, { do: 'DESTROY', bpLe: a.two }).length >= 2, one = D.cands(c, { do: 'DESTROY', bpLe: a.one }).length > 0;
       if (!two && !one) { c.ctx.did = false; return; }
       let both = two;
-      if (two && one && !c.p.cpu) both = await ask({ title: `✨ ${esc(_nm(c))}`, html: `Destroy two opposing ${a.two} BP or less Spirits, or one ${a.one} BP or less Spirit?`, buttons: [{ label: 'Two', cls: 'primary', value: true }, { label: 'One', cls: 'blue', value: false }] });
+      if (two && one && !c.p.cpu) both = await ask({ title: `✨ ${esc(_nm(c))}`, html: `Destroy two opposing ${a.two} BP or less Spirits, or one ${a.one} BP or less Spirit?`, buttons: [{ label: 'Two', cls: 'primary', value: true }, { label: 'One', cls: 'blue', value: false }] }, c.p.key);
       for (let i = 0; i < (both ? 2 : 1); i++) await D.run(c, { do: 'DESTROY', bpLe: both ? a.two : a.one });
     } },
   /* v0.196 TREAT_LV2 {match} "Target one of your <match> Spirits. During this turn, treat it as LV2" (inst.lv2Turn, read by lvIndex, cleared at the end of the turn) */
@@ -225,7 +225,7 @@ Object.assign(FX_ACTIONS, {
         const nAmt = Math.min(a.n, a.spread ? total : most);
         if (c.p.cpu) all = most > nAmt;
         else all = (await ask({ title: `✨ ${nm}`, peek: true, html: `Your Life is ${c.p.life}. Choose which cores go to the opposing Void.`,
-          buttons: [{ label: `${a.n} core${a.n === 1 ? '' : 's'} from ${a.spread ? 'any Nexuses' : 'one Nexus'}`, cls: 'primary', value: false }, { label: 'All cores from one Nexus', cls: 'purple', value: true }] })) === true;
+          buttons: [{ label: `${a.n} core${a.n === 1 ? '' : 's'} from ${a.spread ? 'any Nexuses' : 'one Nexus'}`, cls: 'primary', value: false }, { label: 'All cores from one Nexus', cls: 'purple', value: true }] }, c.p.key)) === true;
       }
       let k = 0;
       const pick = async (lst, what) => fxPickTarget(c, lst.slice().sort((x, y) => y.cores - x.cores), `✨ <b>${esc(nm)}</b><br>Tap the opposing Nexus ${what} (glowing).`);
@@ -251,7 +251,7 @@ Object.assign(FX_ACTIONS, {
         if (c.p.cpu) t = L.slice().sort((x, y) => (val(y) - val(x)) || (y.cores - x.cores))[0];
         else {
           const v = await ask({ title: `✨ ${CARDS[c.src.id].name}`, peek: true, html: `Choose opposing Spirits to destroy. ${a.byCost ? 'Cost' : 'BP'} left: ${budget}.`,
-            buttons: L.slice(0, 8).map(x => ({ label: `${CARDS[x.id].name} (${a.byCost ? 'cost ' + val(x) : val(x) + ' BP'})`, cls: 'primary', value: x.uid })).concat([{ label: picked.length ? 'Done' : 'Destroy none', cls: 'cancel', value: null }]) });
+            buttons: L.slice(0, 8).map(x => ({ label: `${CARDS[x.id].name} (${a.byCost ? 'cost ' + val(x) : val(x) + ' BP'})`, cls: 'primary', value: x.uid })).concat([{ label: picked.length ? 'Done' : 'Destroy none', cls: 'cancel', value: null }]) }, c.p.key);
           t = L.find(x => x.uid === v);
         }
         if (!t) break;
@@ -286,7 +286,7 @@ Object.assign(FX_ACTIONS, {
       const ok = a.options.map((o, k) => !(a.onceOpt === k && c.src.chOnce === G.turnNo) && (!FX_ACTIONS[o[0].do].can || FX_ACTIONS[o[0].do].can(c, o[0]))), cap = t => t.charAt(0).toUpperCase() + t.slice(1);
       if (!ok.some(Boolean)) { c.ctx.did = false; return; }
       let i = ok.indexOf(true);
-      if (ok.filter(Boolean).length > 1 && !c.p.cpu) { const v = await ask({ title: `✨ ${esc(_nm(c))}`, peek: true, html: 'Choose one effect.', buttons: a.options.map((o, k) => ok[k] ? { label: cap(FX_ACTIONS.CHOOSE_ONE.txt({ options: [o] })), cls: k ? 'blue' : 'primary', value: k } : null).filter(Boolean) }); i = Number.isInteger(v) ? v : i; }
+      if (ok.filter(Boolean).length > 1 && !c.p.cpu) { const v = await ask({ title: `✨ ${esc(_nm(c))}`, peek: true, html: 'Choose one effect.', buttons: a.options.map((o, k) => ok[k] ? { label: cap(FX_ACTIONS.CHOOSE_ONE.txt({ options: [o] })), cls: k ? 'blue' : 'primary', value: k } : null).filter(Boolean) }, c.p.key); i = Number.isInteger(v) ? v : i; }
       c.ctx.did = true; if (i === a.onceOpt) c.src.chOnce = G.turnNo;
       for (const x of a.options[i]) { if (G.over) return; await FX_ACTIONS[x.do].run(c, x); }
     } },
@@ -296,7 +296,7 @@ Object.assign(FX_ACTIONS, {
     run: async (c, a) => {
       const nm = CARDS[c.src.id].name;
       if (!FX_ACTIONS.BY.can(c, a)) { c.ctx.did = false; return; }
-      if (a.ask && !c.p.cpu && !(await ask({ title: `✨ ${nm}`, peek: true, html: `You can ${esc(FX_ACTIONS.BY.txt(Object.assign({}, a, { ask: false })))}.`, buttons: [{ label: 'Do it', cls: 'primary', value: true }, { label: 'Skip', cls: 'cancel', value: false }] }))) { c.ctx.did = false; return; }
+      if (a.ask && !c.p.cpu && !(await ask({ title: `✨ ${nm}`, peek: true, html: `You can ${esc(FX_ACTIONS.BY.txt(Object.assign({}, a, { ask: false })))}.`, buttons: [{ label: 'Do it', cls: 'primary', value: true }, { label: 'Skip', cls: 'cancel', value: false }] }, c.p.key))) { c.ctx.did = false; return; }
       c.ctx.did = true; await FX_ACTIONS[a.cost.do].run(c, a.cost);
       if (c.ctx.did === false || G.over) { c.ctx.did = false; return; }
       let last = true;                                    // v0.45: {"prev":true} inside "then" tests the previous "then" action
@@ -324,7 +324,7 @@ async function lifeGuardFx(D, m) {
     if (z === 'hand' && handFlashLocked(D)) continue;      // v633 OPP_HAND_FLASH_ONLY
     const a = g.actions[0], nm = CARDS[h.id].name;
     if (a.pay === 'summon' && !canPlacePaid(D, h)) continue;
-    if (!D.cpu && !(await ask({ title: `🛡 ${esc(nm)}`, peek: true, wide: true, html: `Your Life would be reduced by an opposing effect. ${a.pay === 'summon' ? 'Pay the cost to summon' : 'Banish'} ${esc(nm)}${a.pay === 'summon' ? '' : ' from the Trash'} to ${a.mode === 'prevent' ? 'stop the reduction' : 'reduce 1 less Life'}?`, cards: cardIds([h]), buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }))) continue;
+    if (!D.cpu && !(await ask({ title: `🛡 ${esc(nm)}`, peek: true, wide: true, html: `Your Life would be reduced by an opposing effect. ${a.pay === 'summon' ? 'Pay the cost to summon' : 'Banish'} ${esc(nm)}${a.pay === 'summon' ? '' : ' from the Trash'} to ${a.mode === 'prevent' ? 'stop the reduction' : 'reduce 1 less Life'}?`, cards: cardIds([h]), buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, D.key))) continue;
     if (a.pay === 'summon') { if (!(await summonPaid(D, h))) continue; }
     else { D[z].splice(D[z].indexOf(h), 1); toRemoved(D, h); }
     m = a.mode === 'prevent' ? 0 : m - 1; log(`${who(D)} ${D.cpu ? 'uses' : 'use'} ${nm}: ${a.mode === 'prevent' ? 'the Life reduction is prevented' : 'the effect reduces 1 less Life'}.`); io.view({ type: 'board' });

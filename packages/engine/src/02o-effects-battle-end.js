@@ -171,8 +171,8 @@ Object.assign(FX_ACTIONS, {
       const att = c.ctx && c.ctx.attacker; c.ctx.did = false; if (!att) return;
       let pay = null;
       if (!c.opp.cpu && c.opp.spirits.length) {
-        const v = await ask({ title: `✨ ${_nm(c)}`, html: "Return one of your Spirits to the deckbottom to keep the right to block?", buttons: [{ label: 'Return a Spirit', value: 'y' }, { label: "Can't block", value: 'n' }] });
-        if (v === 'y') { const u = await ask({ title: `✨ ${_nm(c)}`, html: 'Choose a Spirit to return to the deckbottom.', buttons: c.opp.spirits.map(x => ({ label: CARDS[x.id].name, value: x.uid })) }); pay = c.opp.spirits.find(x => x.uid === u) || c.opp.spirits[0]; }
+        const v = await ask({ title: `✨ ${_nm(c)}`, html: "Return one of your Spirits to the deckbottom to keep the right to block?", buttons: [{ label: 'Return a Spirit', value: 'y' }, { label: "Can't block", value: 'n' }] }, c.opp.key);
+        if (v === 'y') { const u = await ask({ title: `✨ ${_nm(c)}`, html: 'Choose a Spirit to return to the deckbottom.', buttons: c.opp.spirits.map(x => ({ label: CARDS[x.id].name, value: x.uid })) }, c.opp.key); pay = c.opp.spirits.find(x => x.uid === u) || c.opp.spirits[0]; }
       }
       if (pay) { bounceCard(c.opp, pay, 'deckBottom'); checkDepletion(c.opp); log(`${poss(c.opp)} ${CARDS[pay.id].name} returns to the deckbottom.`); return; }
       att.noBlockTurn = G.turnNo; c.ctx.did = true; log(`${CARDS[att.id].name} can't be blocked.`); io.view({ type: 'board' }); } } });
@@ -191,7 +191,7 @@ Object.assign(FX_ACTIONS, {
         if (c.p.cpu) t = L.slice().sort((x, y) => CARDS[y.id].cost - CARDS[x.id].cost)[0];
         else {
           const ids = Array.from(new Set(L.map(x => x.id))).slice(0, 8);
-          const id = await ask({ title: `✨ ${esc(_pn(c))}`, peek: true, wide: true, html: `Summon a card from the ${a.from ? 'Hand' : 'Trash'}${a.totalLe < 99 ? ` (total cost left: ${left})` : ''}.`, cards: cardIds(ids), buttons: ids.map(i => ({ label: CARDS[i].name, cls: 'primary', value: i })).concat([{ label: 'Stop', cls: 'cancel', value: null }]) });
+          const id = await ask({ title: `✨ ${esc(_pn(c))}`, peek: true, wide: true, html: `Summon a card from the ${a.from ? 'Hand' : 'Trash'}${a.totalLe < 99 ? ` (total cost left: ${left})` : ''}.`, cards: cardIds(ids), buttons: ids.map(i => ({ label: CARDS[i].name, cls: 'primary', value: i })).concat([{ label: 'Stop', cls: 'cancel', value: null }]) }, c.p.key);
           if (!id) break; t = L.find(x => x.id === id) || L[0];
         }
         left -= CARDS[t.id].cost; await summonBy(c.p, t, false, {}); c.ctx.did = true;
@@ -236,7 +236,7 @@ Object.assign(FX_ACTIONS, {
       await sentToTrashFx(c, [d], 'hand');
       const k = 'ddf:' + CARDS[c.src.id].name; c.p.onceUsed = c.p.onceUsed || {};
       if ((CARDS[d.id].families || []).some(f => a.family.includes(f)) && c.p.onceUsed[k] !== G.turnNo) {
-        const go = c.p.cpu || await ask({ title: `✨ ${esc(_pn(c))}`, html: `Draw ${a.draw} card${a.draw === 1 ? '' : 's'}?`, buttons: [{ label: 'Draw', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] });
+        const go = c.p.cpu || await ask({ title: `✨ ${esc(_pn(c))}`, html: `Draw ${a.draw} card${a.draw === 1 ? '' : 's'}?`, buttons: [{ label: 'Draw', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, c.p.key);
         if (go) { c.p.onceUsed[k] = G.turnNo; const n = draw(c.p, a.draw); log(`${who(c.p)} ${c.p.cpu ? 'draws' : 'draw'} ${n} card${n === 1 ? '' : 's'}.`); handUp(c.p, n); }
       }
       io.view({ type: 'board' }); } },

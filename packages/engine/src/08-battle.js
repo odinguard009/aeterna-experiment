@@ -119,7 +119,7 @@ async function lifeFlashDiscard(owner) {
   if (!magicUsable(owner, b, 'flash', true)) return false;
   const card = CARDS[b.id];
   const use = owner.cpu ? true : await ask({ title: '💥 ' + esc(card.name), peek: true, wide: true, html: `Discard ${esc(card.name)} to activate its (Flash) effect without paying the cost: ${esc(magicText(card))}`, cards: cardIds([b]),
-    buttons: [{ label: 'Discard and activate', cls: 'primary', value: true }, { label: 'Keep it set', cls: 'cancel', value: false }] });
+    buttons: [{ label: 'Discard and activate', cls: 'primary', value: true }, { label: 'Keep it set', cls: 'cancel', value: false }] }, owner.key);
   if (!use || owner.burst !== b) return false;
   owner.burst = null; owner.limbo = b;
   log(`${who(owner)} ${owner.cpu ? 'discards' : 'discard'} the set card ${card.name}: its Flash effect activates without paying the cost.`);
@@ -147,7 +147,7 @@ async function maybeBurst1(owner, trigger, ctx) {
   const use = owner.cpu ? true : (await ask({
     title: '💥 Burst', peek: true, wide: true, html: `${esc(CARDS[b.id].name)} can be activated (${esc(BURST_WHEN[def.when])}): ${esc(fxDescribe(def))}.`, cards: cardIds([b]),
     buttons: [{ label: 'Activate Burst', cls: 'primary', value: true }, { label: 'Keep it set', cls: 'cancel', value: false }]
-  }));
+  }, owner.key));
   if (!use || (owner.burst !== b && !(ctx && ctx.fromSoul === b && owner.soulState.includes(b)))) return false;
   io.view({ type: 'burst', side: owner.key, id: b.id });   // v0.126.0 U14d3: display only, before the card leaves the Burst Area
   if (ctx && ctx.fromSoul === b) { removeFrom(owner.soulState, b); b.inSoulState = false; } else owner.burst = null; owner.limbo = b;                // the card is flipped and leaves the Burst Area while its effect resolves
@@ -185,7 +185,7 @@ async function burstFlash(p, inst, ctx) {            // v0.47: ctx 'main' = "act
   if (p.cpu) { if (!cpuBurstFlash(p, inst, ctx)) { log(`${who(p)} ${p.cpu ? 'does' : 'do'} not pay for the ${lbl} effect of ${card.name}.`); return false; } ch = { inst, target: null, plan: null, ctx }; }
   else {
     const go = await ask({ title: `💥 Burst: ${lbl} effect`, peek: true, wide: true, html: `Pay ${effCost(p, card)} to activate the ${lbl} effect of ${esc(card.name)}: ${esc(magicText(card))}`, cards: cardIds([inst]),
-      buttons: [{ label: `Pay ${effCost(p, card)}`, cls: 'primary', value: true }, { label: 'Do not pay', cls: 'cancel', value: false }] });
+      buttons: [{ label: `Pay ${effCost(p, card)}`, cls: 'primary', value: true }, { label: 'Do not pay', cls: 'cancel', value: false }] }, p.key);
     if (!go) return false;
     ch = await prepareHumanMagic(p, inst, ctx); if (!ch) return false;
   }

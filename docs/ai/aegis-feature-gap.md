@@ -22,10 +22,14 @@ decision answered through the port, the engine's own `cpuAnswer` used as the scr
   deployed a card from Soul State (`soulDeployOffer` -> `summonPaid`), the plan came from the player's Reserve and was
   applied to the opponent's, whose Reserve went to -1. `askPayment` now takes the paying player (7 callers), and
   `chooseCard` asks its own seat. Test: `tests/unit/two_human_seats.test.mjs` (fails without the fix, passes with it).
-- **Still open, same family:** `ask()`, `info()` and `pickFromField()` default to `'player'` when the caller names no
-  seat: 107 `ask(` calls name none. Each is a place where a second human would be asked about the wrong seat's
-  cards. P0 continues: route each by its acting player and add a guard test that fails when a decision names a seat
-  that is not the acting one.
+- **Same family, fixed in v0.240.0:** `ask()`, `info()` and `pickFromField()` defaulted to `'player'`; 97 call sites
+  now pass the seat of the player they concern (taken from the `p.cpu` guard next to each call), 6 more were set by
+  hand. 8 call sites still fall back to `'player'` and are the shrink-only baseline of
+  `tests/unit/engine_prompt_seats.test.mjs`: the Contract Advent / Manifest human entry points (`02d-effects-resolve.js`)
+  and the pre-game prompts (`15-match.js`: deck legality, coin toss, contract card, Starting Hand). Both need a seat
+  argument from the host (P1).
+- After the fix, 80 of 80 matches (red / mitra, all four pairings, seeds 1-20) finish with both seats non-CPU and no
+  error. The scripted answerer is the engine's own CPU policy; a human's choices are not covered.
 - Not tested: real human timing, disconnect in the middle of a decision, hidden-information leaks between the two
   seat frames (`views.mjs` filters per seat today, written for one human), the board flipped for seat 2.
 

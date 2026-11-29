@@ -21,7 +21,7 @@
     const b = base(a), spiritOk = vCan(c, b);
     let toSpirit = spiritOk;
     if (spiritOk && !c.p.cpu) toSpirit = (await ask({ title: `✨ ${esc(CARDS[c.src.id].name)}`, html: `Put ${a.n} core${a.n === 1 ? '' : 's'} from the Void on ${a.to === 'self' ? 'this Spirit' : 'one of your Spirits'} or in your Reserve?`,
-      buttons: [{ label: a.to === 'self' ? 'This Spirit' : 'A Spirit', cls: 'primary', value: true }, { label: 'Reserve', cls: 'blue', value: false }] })) === true;
+      buttons: [{ label: a.to === 'self' ? 'This Spirit' : 'A Spirit', cls: 'primary', value: true }, { label: 'Reserve', cls: 'blue', value: false }] }, c.p.key)) === true;
     if (toSpirit) return vRun(c, b);
     const m = takeFromVoid(c.p, a.n); c.p.reserve.n += m; c.ctx.put = m; if (!m) { c.ctx.did = false; return; }
     log(`${CARDS[c.src.id].name}: ${m} core${m === 1 ? '' : 's'} move from the Void to the Reserve.`);

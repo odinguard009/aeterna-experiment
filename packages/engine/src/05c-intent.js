@@ -104,7 +104,7 @@ async function intentMirage(p, inst) {
 async function intentBraveSummon(p, inst) {
   const card = CARDS[inst.id];
   if (!card.brave || !braveAfford(p, inst) || !braveTargets(p, inst).length) return false;
-  const uid = await pickFromField({ text: `🗡 <b>${esc(card.name)}</b><br>Tap the Spirit to combine with.`, uids: braveTargets(p, inst).map(s => s.uid), buttons: [{ label: 'Cancel', cls: 'cancel', value: 'none' }] });
+  const uid = await pickFromField({ text: `🗡 <b>${esc(card.name)}</b><br>Tap the Spirit to combine with.`, uids: braveTargets(p, inst).map(s => s.uid), buttons: [{ label: 'Cancel', cls: 'cancel', value: 'none' }] }, p.key);
   const t = fieldList(p).find(s => s.uid === uid);
   if (!t || !seatCan(p.key) || !p.hand.includes(inst) || !braveFits(inst, t)) { boardView(); return false; }
   const c = effCost(p, card); let plan = null;
@@ -120,7 +120,7 @@ async function intentBraveField(p, f, sep) {
   const card = CARDS[f.id];
   if (card.type !== 'Brave' || !card.brave || !(host || p.spirits.includes(f))) return false;
   const L = braveTargets(p, f); if (!L.length) return false;
-  const uid = await pickFromField({ text: `🗡 <b>${esc(card.name)}</b><br>Tap the Spirit to combine with.`, uids: L.map(s => s.uid), buttons: [{ label: 'Cancel', cls: 'cancel', value: 'none' }] });
+  const uid = await pickFromField({ text: `🗡 <b>${esc(card.name)}</b><br>Tap the Spirit to combine with.`, uids: L.map(s => s.uid), buttons: [{ label: 'Cancel', cls: 'cancel', value: 'none' }] }, p.key);
   const t = L.find(s => s.uid === uid), side = t && !host ? await askBraveSide(p, f) : undefined;
   const ok = !!t && seatCan(p.key) && isMainStep() && (host ? host.brave === f && imagineFree(p, host) : p.spirits.includes(f)) && braveFits(f, t);
   if (ok) combineBrave(p, f, t, side);

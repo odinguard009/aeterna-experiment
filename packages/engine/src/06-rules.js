@@ -533,7 +533,7 @@ async function magicWallNegate(p, opp, inst) {
   if (!walls.length) return false;
   let w = walls[0];
   if (!opp.cpu) {
-    const v = await ask({ title: '🧊 ' + esc(k.name), html: `The opponent used ${esc(k.name)}. Exhaust a Spirit to negate its effect?`, buttons: walls.map(s => ({ label: 'Exhaust ' + CARDS[s.id].name, cls: 'primary', value: s.uid })).concat([{ label: 'No', cls: 'blue', value: null }]) });
+    const v = await ask({ title: '🧊 ' + esc(k.name), html: `The opponent used ${esc(k.name)}. Exhaust a Spirit to negate its effect?`, buttons: walls.map(s => ({ label: 'Exhaust ' + CARDS[s.id].name, cls: 'primary', value: s.uid })).concat([{ label: 'No', cls: 'blue', value: null }]) }, opp.key);
     w = v == null ? null : walls.find(s => s.uid === v) || walls[0];
   }
   if (!w) return false;
@@ -571,7 +571,7 @@ async function castMagic(p, ch) {                         // ch = { inst, target
   if (fromTrash && !card.magic.rtn) { toRemoved(p, inst); log(`${card.name} is banished (used from the Trash).`); }
   else if (!fromBurst) {
     const sa = card.magic && card.magic.summonAfter && !G.over && canPlaceFree(p, inst) && !(card.magic.summonOnce && p.onceUsed && p.onceUsed['sumafter:' + card.name] === G.turnNo);      // v373 alsoMagic: may be summoned free instead of going to the Trash
-    if (sa && (p.cpu || await ask({ title: '✨ ' + esc(card.name), html: 'Summon this card without paying the cost?', buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'blue', value: false }] }))) {
+    if (sa && (p.cpu || await ask({ title: '✨ ' + esc(card.name), html: 'Summon this card without paying the cost?', buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'blue', value: false }] }, p.key))) {
       if (card.magic.summonOnce) { p.onceUsed = p.onceUsed || {}; p.onceUsed['sumafter:' + card.name] = G.turnNo; }
       await summonFree(p, inst);
     } else if (inst.toBottom || inst.toField || inst.chg) magicRest(p, inst); else magicToTrash(p, inst);

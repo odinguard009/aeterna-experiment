@@ -45,7 +45,7 @@ Object.assign(FX_ACTIONS, {
       if (a.rest === 'trash') { for (const x of rest) c.p.trash.push(x); if (rest.length) log(`${nm}: ${rest.length} card${rest.length === 1 ? '' : 's'} discarded.`); }
       else {
         let top = a.rest === 'top';      // v0.75: "either the decktop or the deckbottom": the owner chooses (CPU: bottom)
-        if (a.rest === 'either' && rest.length && !c.p.cpu) top = (await ask({ title: `✨ ${nm}`, peek: true, wide: true, html: 'Return the remaining revealed card(s) to the top or the bottom of your Deck?', cards: cardIds(rest), buttons: [{ label: 'Decktop', cls: 'primary', value: true }, { label: 'Deckbottom', cls: 'blue', value: false }] })) === true;
+        if (a.rest === 'either' && rest.length && !c.p.cpu) top = (await ask({ title: `✨ ${nm}`, peek: true, wide: true, html: 'Return the remaining revealed card(s) to the top or the bottom of your Deck?', cards: cardIds(rest), buttons: [{ label: 'Decktop', cls: 'primary', value: true }, { label: 'Deckbottom', cls: 'blue', value: false }] }, c.p.key)) === true;
         if (top) c.p.deck.unshift(...rest); else for (const x of rest) c.p.deck.push(x);
       }
       c.ctx.did = !!t;
@@ -70,7 +70,7 @@ Object.assign(FX_ACTIONS, {
         if (t) { removeFrom(c.p.revealed, t); c.p.hand.push(t); handUp(c.p, 1); log(`${nm}: ${CARDS[t.id].name} is added to the Hand.`); k++; }
       }
       const rest = c.p.revealed.splice(0); let toTop = a.rest === 'top';      // v248 rest 'either': the owner picks the decktop or the deckbottom for all of them (CPU: bottom)
-      if (a.rest === 'either' && rest.length && !c.p.cpu) toTop = (await ask({ title: `✨ ${nm}`, peek: true, wide: true, html: 'Return the remaining revealed card(s) to the top or the bottom of your Deck?', cards: cardIds(rest), buttons: [{ label: 'Decktop', cls: 'primary', value: true }, { label: 'Deckbottom', cls: 'blue', value: false }] })) === true;
+      if (a.rest === 'either' && rest.length && !c.p.cpu) toTop = (await ask({ title: `✨ ${nm}`, peek: true, wide: true, html: 'Return the remaining revealed card(s) to the top or the bottom of your Deck?', cards: cardIds(rest), buttons: [{ label: 'Decktop', cls: 'primary', value: true }, { label: 'Deckbottom', cls: 'blue', value: false }] }, c.p.key)) === true;
       if (toTop) c.p.deck.unshift(...rest); else for (const x of rest) (a.rest === 'trash' ? c.p.trash : c.p.deck).push(x);      // v0.184 rest 'trash': "Discard the remaining cards"; 'top': back on the decktop
       if (rest.length) log(`${nm}: ${rest.length} card${rest.length === 1 ? '' : 's'} ${a.rest === 'trash' ? 'discarded' : toTop ? 'return to the top of the Deck' : 'return to the bottom of the Deck'}.`);
       c.ctx.did = k > 0;
@@ -89,7 +89,7 @@ Object.assign(FX_ACTIONS, {
         let d;
         if (c.p.cpu) d = c.p.hand.slice().sort((x, y) => (CARDS[x.id].cost - CARDS[y.id].cost) || (+(CARDS[x.id].type === 'Nexus') - +(CARDS[y.id].type === 'Nexus')))[0];
         else {
-          const v = await ask({ title: `✨ ${nm}`, peek: true, html: `${a.to === 'deckBottom' ? 'Return a card from your Hand to the deckbottom' : 'Discard a card from your Hand'} (${m - j} left).`, buttons: c.p.hand.slice(0, 12).map(x => ({ label: `${CARDS[x.id].name} (cost ${CARDS[x.id].cost})`, cls: 'primary', value: x.uid })) });
+          const v = await ask({ title: `✨ ${nm}`, peek: true, html: `${a.to === 'deckBottom' ? 'Return a card from your Hand to the deckbottom' : 'Discard a card from your Hand'} (${m - j} left).`, buttons: c.p.hand.slice(0, 12).map(x => ({ label: `${CARDS[x.id].name} (cost ${CARDS[x.id].cost})`, cls: 'primary', value: x.uid })) }, c.p.key);
           d = c.p.hand.find(x => x.uid === v) || c.p.hand[0];
         }
         removeFrom(c.p.hand, d); (a.to === 'deckBottom' ? c.p.deck : c.p.trash).push(d); last = d; if (a.famAny && (CARDS[d.id].families || []).includes(a.famAny)) hitAny = true;
@@ -114,7 +114,7 @@ Object.assign(FX_ACTIONS, {
         let d;
         if (c.p.cpu) d = L.slice().sort((x, y) => CARDS[x.id].cost - CARDS[y.id].cost)[0];
         else {
-          const v = await ask({ title: `✨ ${nm}`, peek: true, html: `Show a card from your Hand and return it to the deckbottom (${a.max - j} left).`, buttons: L.slice(0, 12).map(x => ({ label: `${CARDS[x.id].name} (cost ${CARDS[x.id].cost})`, cls: 'primary', value: x.uid })).concat(k >= (a.min || 1) ? [{ label: 'Done', cls: '', value: 'done' }] : []) });
+          const v = await ask({ title: `✨ ${nm}`, peek: true, html: `Show a card from your Hand and return it to the deckbottom (${a.max - j} left).`, buttons: L.slice(0, 12).map(x => ({ label: `${CARDS[x.id].name} (cost ${CARDS[x.id].cost})`, cls: 'primary', value: x.uid })).concat(k >= (a.min || 1) ? [{ label: 'Done', cls: '', value: 'done' }] : []) }, c.p.key);
           d = c.p.hand.find(x => x.uid === v); if (!d) break;
         }
         removeFrom(c.p.hand, d); c.p.deck.push(d); k++;
@@ -136,7 +136,7 @@ Object.assign(FX_ACTIONS, {
     run: async c => {
       let counter;
       if (c.p.cpu) counter = c.p.count < 5;
-      else { const v = await ask({ title: `✨ ${CARDS[c.src.id].name}`, html: 'Neo-Core Charge: choose what you get.', buttons: [{ label: '+1 core to this Nexus', cls: 'primary', value: 'core' }, { label: '+1 counter', cls: 'primary', value: 'counter' }] }); counter = v === 'counter'; }
+      else { const v = await ask({ title: `✨ ${CARDS[c.src.id].name}`, html: 'Neo-Core Charge: choose what you get.', buttons: [{ label: '+1 core to this Nexus', cls: 'primary', value: 'core' }, { label: '+1 counter', cls: 'primary', value: 'counter' }] }, c.p.key); counter = v === 'counter'; }
       if (counter) await FX_ACTIONS.COUNTER.run(c, { n: 1 }); else await FX_ACTIONS.CORE_TO_SELF.run(c, { n: 1 });
     } }
 });

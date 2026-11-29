@@ -19,7 +19,7 @@ async function runActions0(c, e, trg) {
     const tp = a.timesPer ? Math.min(10, Math.floor(perCount(c.p, a.timesPer.per, c.opp, c.ctx) / a.timesPer.n)) : 1;      // v592 timesPer: "for every N <per>, <action>" (count read before the first activation)
     if (!tp) { last = false; continue; }
     if (a.may && !c.p.cpu && FX_ACTIONS[a.do].can && !FX_ACTIONS[a.do].can(c, a)) { last = false; continue; }      // v587 may: nothing to do, nothing to ask
-    if (a.may && !c.p.cpu && !(await ask({ title: `✨ ${c.src && CARDS[c.src.id] ? CARDS[c.src.id].name : 'Effect'}`, html: `<span class="fx-tag fxt-opt">Optional</span> You can ${esc(FX_ACTIONS[a.do].txt(a))}.`, buttons: [{ label: 'Yes · Use', cls: 'primary', value: true }, { label: 'No · Skip', cls: 'cancel', value: false }] }))) { last = false; continue; }      // v587 "Then, you can <action>"
+    if (a.may && !c.p.cpu && !(await ask({ title: `✨ ${c.src && CARDS[c.src.id] ? CARDS[c.src.id].name : 'Effect'}`, html: `<span class="fx-tag fxt-opt">Optional</span> You can ${esc(FX_ACTIONS[a.do].txt(a))}.`, buttons: [{ label: 'Yes · Use', cls: 'primary', value: true }, { label: 'No · Skip', cls: 'cancel', value: false }] }, c.p.key))) { last = false; continue; }      // v587 "Then, you can <action>"
     c.ctx.did = true;
     const by = G.fxBy, bySrc = G.fxSrc, un = G.fxUnprev; G.fxBy = c.p.key; G.fxSrc = c.src; G.fxUnprev = a.ignoreImmune === true;      // v0.73: whose effect is resolving (LEAVES / byOppFx: "due to opposing effects", depletion and returns included); v640 fxUnprev: can't be prevented
     const cw = coreWatchBegin(), hs = c.p.hand.slice();
@@ -157,7 +157,7 @@ async function resolvePool(pending) {
       const items = cands.map(x => fxItem(x, turnP));
       const v = await ask({ title: '⚡ Order Pending Effects', peek: true, order: items, wide: true,
         html: 'Several effects trigger at the same time. As the turn player you choose the order: tap the effects in the order they resolve.',
-        buttons: [{ label: 'Resolve In Shown Order', cls: 'primary', value: 'default' }].concat(cands.map((x, i) => ({ label: `${x.owner === turnP ? '' : 'CPU · '}${CARDS[x.f.id].name}: [${FX_TRIGGER_TEXT[x.trg]}] ${fxDescribe(x.e)}`.slice(0, 120), value: i, hidden: true }))) });
+        buttons: [{ label: 'Resolve In Shown Order', cls: 'primary', value: 'default' }].concat(cands.map((x, i) => ({ label: `${x.owner === turnP ? '' : 'CPU · '}${CARDS[x.f.id].name}: [${FX_TRIGGER_TEXT[x.trg]}] ${fxDescribe(x.e)}`.slice(0, 120), value: i, hidden: true }))) }, turnP.key);
       let ord = cands.slice();
       if (v && typeof v === 'object' && Array.isArray(v.order)) {
         ord = v.order.map(i => cands[i]).filter(Boolean); cands.forEach(x => { if (!ord.includes(x)) ord.push(x); });
@@ -172,12 +172,12 @@ async function resolvePool(pending) {
     else if (e.optional && !owner.cpu) {
       const yes = await ask({ title: `✨ ${card.name}`, peek: true, cards: [f.id], confirmFx: { optional: true, trg: FX_TRIGGER_TEXT[trg], zone: zoneOfInst(owner, f) },
         html: `<span class="fx-tag fxt-opt">Optional</span> [${FX_TRIGGER_TEXT[trg]}] You can ${esc(fxDescribe(e))}.`,
-        buttons: [{ label: 'Yes · Use Effect', cls: 'primary', value: true }, { label: 'No · Skip', cls: 'cancel', value: false }] });
+        buttons: [{ label: 'Yes · Use Effect', cls: 'primary', value: true }, { label: 'No · Skip', cls: 'cancel', value: false }] }, owner.key);
       if (!yes) continue;
     } else if (!owner.cpu && confirmEffects()) {
       await ask({ title: `✨ ${card.name}`, peek: true, cards: [f.id], confirmFx: { optional: false, trg: FX_TRIGGER_TEXT[trg], zone: zoneOfInst(owner, f) },
         html: `<span class="fx-tag fxt-mand">Mandatory</span> [${FX_TRIGGER_TEXT[trg]}] ${esc(fxDescribe(e))}.`,
-        buttons: [{ label: 'Resolve', cls: 'primary', value: true }] });
+        buttons: [{ label: 'Resolve', cls: 'primary', value: true }] }, owner.key);
     }
     if (e.once) markUsed(owner, f, idx, e);
     log(`${card.name}: [${trigger === 'ADVENT' && trg === 'SUMMONED' ? 'When Advents' : FX_TRIGGER_TEXT[trg]}] ${fxDescribe(e)}.`);
@@ -288,7 +288,7 @@ async function doContractAdvent(p, adv, src, where) {
     let k = Math.min(p.reserve.n, 2);
     if (!p.cpu) {
       const mx = Math.min(p.reserve.n, 6), opts = [0, 1, 2, 3, mx].filter((v, i, a) => v <= mx && a.indexOf(v) === i);
-      const v = await ask({ title: `✨ ${CARDS[adv.id].name}`, peek: true, html: 'Contract Field: put how many cores from your Reserve onto the adventing card?', buttons: opts.map(n => ({ label: n === mx && mx > 3 ? `All (${n})` : String(n), cls: n ? 'primary' : 'cancel', value: n })) });
+      const v = await ask({ title: `✨ ${CARDS[adv.id].name}`, peek: true, html: 'Contract Field: put how many cores from your Reserve onto the adventing card?', buttons: opts.map(n => ({ label: n === mx && mx > 3 ? `All (${n})` : String(n), cls: n ? 'primary' : 'cancel', value: n })) }, p.key);
       k = Number.isInteger(v) ? Math.min(v, p.reserve.n) : 0;
     }
     if (k > 0) { p.reserve.n -= k; adv.cores += k; log(`${CARDS[adv.id].name}: ${k} core${k === 1 ? '' : 's'} from the Reserve.`); }
@@ -303,7 +303,7 @@ async function adventFieldCores(p, adv) {
   const spare = x => Math.min(x.cores, totalCores(x) - (CARDS[x.id].type === 'Nexus' ? 0 : minCores(CARDS[x.id])));      // normal cores only (the Soul Core is not in .cores), never below Lv1
   const pool = fieldList(p).filter(x => x !== adv && spare(x) > 0), tot = pool.reduce((a, x) => a + spare(x), 0); if (!tot) return;
   const mx = Math.min(tot, 6), opts = [0, 1, 2, mx].filter((v, i, a) => v <= mx && a.indexOf(v) === i);
-  const v = await ask({ title: `✨ ${CARDS[adv.id].name}`, peek: true, html: 'Contract Field: put how many cores from your other Field cards onto the adventing card?', buttons: opts.map(n => ({ label: n === mx && mx > 2 ? `All (${n})` : String(n), cls: n ? 'primary' : 'cancel', value: n })) });
+  const v = await ask({ title: `✨ ${CARDS[adv.id].name}`, peek: true, html: 'Contract Field: put how many cores from your other Field cards onto the adventing card?', buttons: opts.map(n => ({ label: n === mx && mx > 2 ? `All (${n})` : String(n), cls: n ? 'primary' : 'cancel', value: n })) }, p.key);
   let k = Number.isInteger(v) ? Math.min(v, tot) : 0, moved = 0;
   for (const x of pool.sort((a, b) => spare(b) - spare(a))) while (moved < k && spare(x) > 0) { coreEv(p, 'core', x.uid, adv.uid, moved); x.cores--; adv.cores++; moved++; }
   if (moved) log(`${CARDS[adv.id].name}: ${moved} core${moved === 1 ? '' : 's'} from the Field.`);
@@ -330,7 +330,7 @@ async function doManifest(p, inst, target, where) {
   }
   if (maniAlt(p, inst)) {
     const f = CARDS[inst.id].manifest.altReturn, L = p.trash.filter(t => (CARDS[t.id].families || []).includes(f)); let t = L.slice().sort((x, y) => CARDS[y.id].cost - CARDS[x.id].cost)[0];
-    if (!p.cpu && L.length > 1) { const ids = Array.from(new Set(L.map(x => x.id))).slice(0, 8); const id = await ask({ title: `✨ ${CARDS[inst.id].name}`, peek: true, wide: true, html: `Choose a "${f}" card from your Trash to return to the Hand.`, cards: cardIds(ids), buttons: ids.map(i => ({ label: CARDS[i].name, value: i })) }); t = L.find(x => x.id === id) || t; }
+    if (!p.cpu && L.length > 1) { const ids = Array.from(new Set(L.map(x => x.id))).slice(0, 8); const id = await ask({ title: `✨ ${CARDS[inst.id].name}`, peek: true, wide: true, html: `Choose a "${f}" card from your Trash to return to the Hand.`, cards: cardIds(ids), buttons: ids.map(i => ({ label: CARDS[i].name, value: i })) }, p.key); t = L.find(x => x.id === id) || t; }
     removeFrom(p.trash, t); p.hand.push(t); handUp(p, 1); p.onceUsed = p.onceUsed || {}; p.onceUsed['maniAlt:' + CARDS[inst.id].name] = G.turnNo; log(`${who(p)} return${p.cpu ? 's' : ''} ${CARDS[t.id].name} from the Trash to the Hand (the Soul Core is treated as sent to the Trash).`); }
   else if (CARDS[inst.id].manifest.seal) soulToLife(p, soulCoreHolder(p, null));        // v0.48 Seal Manifest: Soul Core from the Field/Reserve to the Life
   else soulToTrash(p, soulCoreHolder(p, null));
@@ -340,7 +340,7 @@ async function doManifest(p, inst, target, where) {
   return true;
 }
 async function humanContractAdvent(inst, where) {
-  const p = G.p.player, T = contractAdventTargets(p, inst, where); if (!T.length) { await info('Contract Advent not possible', 'You need a matching Spirit, enough counters and a Soul Core that can be sent to the Trash.'); return false; }
+  const p = G.p.player, T = contractAdventTargets(p, inst, where); if (!T.length) { await info('Contract Advent not possible', 'You need a matching Spirit, enough counters and a Soul Core that can be sent to the Trash.', p.key); return false; }
   const v = await ask({ title: `✨ ${CARDS[inst.id].name}`, peek: true, html: 'Contract Advent: your Soul Core goes to the Trash and this card stacks on the target. Choose the target.',
     buttons: T.map(t => ({ label: `${CARDS[t.id].name} (${bpOf(t)} BP)`, cls: 'purple', value: t.uid })).concat([{ label: 'Cancel', cls: 'cancel', value: null }]) });
   const t = T.find(x => x.uid === v); if (!t) return false;
@@ -398,7 +398,7 @@ async function revealedFx(p) {
       if (!fxIf(p, c.opp, e.if, c.ctx) || !fxCan(c, e)) continue;
       if (e.optional && !p.cpu) {
         const yes = await ask({ title: `✨ ${card.name}`, peek: true, html: `[${FX_TRIGGER_TEXT.REVEALED}] You can ${esc(fxDescribe(e))}.`,
-          buttons: [{ label: 'Use effect', cls: 'primary', value: true }, { label: 'Skip', cls: 'cancel', value: false }] });
+          buttons: [{ label: 'Use effect', cls: 'primary', value: true }, { label: 'Skip', cls: 'cancel', value: false }] }, p.key);
         if (!yes) continue;
       }
       log(`${card.name}: [${FX_TRIGGER_TEXT.REVEALED}] ${fxDescribe(e)}.`);

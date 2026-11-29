@@ -36,7 +36,7 @@ async function leaveSummonOffer(p, s) {
   if (!G || G.over) return;
   for (const h of p.hand.slice()) {
     const k = CARDS[h.id]; if (!k.leaveSummon || !(CARDS[s.id].families || []).includes(k.leaveSummon.family) || !p.hand.includes(h) || !summonOK(p, k) || !canPlacePaid(p, h)) continue;
-    if (!p.cpu && !await ask({ title: `✨ ${k.name}`, peek: true, html: `${esc(CARDS[s.id].name)} would leave the Field due to an opposing effect. Summon ${esc(k.name)} from your Hand (paying its cost, Trash symbols can reduce it)?`, cards: cardIds([h]), buttons: [{ label: 'Summon', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] })) continue;
+    if (!p.cpu && !await ask({ title: `✨ ${k.name}`, peek: true, html: `${esc(CARDS[s.id].name)} would leave the Field due to an opposing effect. Summon ${esc(k.name)} from your Hand (paying its cost, Trash symbols can reduce it)?`, cards: cardIds([h]), buttons: [{ label: 'Summon', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, p.key)) continue;
     log(`${k.name}: summoned from the Hand as ${CARDS[s.id].name} would leave the Field.`);
     await summonPaid(p, h); return;
   }
@@ -54,7 +54,7 @@ function bounceLocked(owner) {
 }
 async function soulDeployOffer(p, inst) {
   if (!G || G.over || !p.soulState.includes(inst) || !canPlaceBy(p, inst, true)) return;
-  if (!p.cpu && !await ask({ title: `✨ ${CARDS[inst.id].name}`, peek: true, html: `${esc(CARDS[inst.id].name)} entered Soul State. Deploy it (paying its cost)?`, cards: cardIds([inst]), buttons: [{ label: 'Deploy', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] })) return;
+  if (!p.cpu && !await ask({ title: `✨ ${CARDS[inst.id].name}`, peek: true, html: `${esc(CARDS[inst.id].name)} entered Soul State. Deploy it (paying its cost)?`, cards: cardIds([inst]), buttons: [{ label: 'Deploy', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, p.key)) return;
   if (await summonPaid(p, inst)) log(`${CARDS[inst.id].name}: deployed from Soul State.`);
 }
 function soulEnterHook(p, inst) {
@@ -85,7 +85,7 @@ function nexusVoided(p, uid) {
 }
 async function mirageSummonOffer(p) {
   const m = p.mirage; if (!G || G.over || !m || !CARDS[m.id].mirageNexus) return;
-  if (!p.cpu && !await ask({ title: `✨ ${CARDS[m.id].name}`, peek: true, html: `${CARDS[m.id].mirageNexus.soul ? `Your ${esc(CARDS[m.id].mirageNexus.name)} entered Soul State.` : `Cores on your ${esc(CARDS[m.id].mirageNexus.name)} were sent to the Void.`} Summon the set Mirage ${esc(CARDS[m.id].name)} (paying its cost)?`, cards: cardIds([m]), buttons: [{ label: 'Summon', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] })) return;
+  if (!p.cpu && !await ask({ title: `✨ ${CARDS[m.id].name}`, peek: true, html: `${CARDS[m.id].mirageNexus.soul ? `Your ${esc(CARDS[m.id].mirageNexus.name)} entered Soul State.` : `Cores on your ${esc(CARDS[m.id].mirageNexus.name)} were sent to the Void.`} Summon the set Mirage ${esc(CARDS[m.id].name)} (paying its cost)?`, cards: cardIds([m]), buttons: [{ label: 'Summon', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, p.key)) return;
   p.mirage = null; m.mirage = false; p.hand.push(m);
   if (await summonPaid(p, m)) { log(`${CARDS[m.id].name}: the set Mirage is summoned.`); return; }
   removeFrom(p.hand, m); m.mirage = true; p.mirage = m;      // could not be paid: it stays set
@@ -211,7 +211,7 @@ Object.assign(FX_ACTIONS, {
       if (!L.length) return;
       const t = c.p.cpu || L.length === 1 ? L[0] : await chooseCard(c, L, `✨ ${_pn(c)}`, 'Choose the discarded card to summon instead.', false);
       if (!t) return;
-      if (!c.p.cpu && !(await ask({ title: `✨ ${_pn(c)}`, peek: true, html: `Summon ${esc(CARDS[t.id].name)} instead of leaving it in the Trash?`, buttons: [{ label: 'Summon', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }))) return;
+      if (!c.p.cpu && !(await ask({ title: `✨ ${_pn(c)}`, peek: true, html: `Summon ${esc(CARDS[t.id].name)} instead of leaving it in the Trash?`, buttons: [{ label: 'Summon', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, c.p.key))) return;
       if (await summonFree(c.p, t)) c.ctx.did = true;
     } } });
 
@@ -237,7 +237,7 @@ FX_ACTIONS.REBIRTH_FLIP = { chk: a => (a.ask == null || a.ask === true) && (a.li
   run: async (c, a) => {
     if (!FX_ACTIONS.REBIRTH_FLIP.can(c, a)) { c.ctx.did = false; return; }
     if (a.ask && !c.p.cpu) {
-      const yes = await ask({ title: `✨ ${CARDS[c.src.id].name}`, peek: true, html: `Flip this card (Rebirth) to ${esc(CARDS[CARDS[c.src.id].rebirthTo].name)}?`, buttons: [{ label: 'Flip', cls: 'primary', value: 1 }, { label: 'Skip', cls: 'cancel', value: 0 }] });
+      const yes = await ask({ title: `✨ ${CARDS[c.src.id].name}`, peek: true, html: `Flip this card (Rebirth) to ${esc(CARDS[CARDS[c.src.id].rebirthTo].name)}?`, buttons: [{ label: 'Flip', cls: 'primary', value: 1 }, { label: 'Skip', cls: 'cancel', value: 0 }] }, c.p.key);
       if (!yes) { c.ctx.did = false; return; }
     }
     const src = c.src; if (!rebirthFlip(c.p, src)) { c.ctx.did = false; return; }
@@ -267,7 +267,7 @@ async function fxPickRaw(c, cands, text) {
   if (!cands.length) return null;
   if (c.p.cpu) return cands.slice().sort((a, b) => (bpOf(b) - bpOf(a)) || (b.cores - a.cores))[0];
   if (cands.length === 1) return cands[0];
-  const uid = await pickFromField({ text, uids: cands.map(t => t.uid) });
+  const uid = await pickFromField({ text, uids: cands.map(t => t.uid) }, c.p.key);
   return cands.find(t => t.uid === uid) || cands[0];
 }
 async function tenmaRedirect(c, t) {
@@ -276,17 +276,17 @@ async function tenmaRedirect(c, t) {
   const fams = CARDS[t.id].families || [];
   for (const h of owner.hand.slice()) {
     const k = CARDS[h.id]; if (!k.targetSummon || !fams.includes(k.targetSummon.family) || !summonOK(owner, k) || !canPlacePaid(owner, h)) continue;
-    if (!owner.cpu && !await ask({ title: `✨ ${k.name}`, peek: true, html: `${esc(CARDS[t.id].name)} is targeted by an opposing effect. Summon ${esc(k.name)} from your Hand (paying its cost)?`, cards: cardIds([h]), buttons: [{ label: 'Summon', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] })) continue;
+    if (!owner.cpu && !await ask({ title: `✨ ${k.name}`, peek: true, html: `${esc(CARDS[t.id].name)} is targeted by an opposing effect. Summon ${esc(k.name)} from your Hand (paying its cost)?`, cards: cardIds([h]), buttons: [{ label: 'Summon', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, owner.key)) continue;
     c.ctx.tenmaDone = true;
     log(`${k.name}: summoned from the Hand as ${CARDS[t.id].name} is targeted.`);
     await summonPaid(owner, h);
     if (!owner.spirits.includes(h)) return t;
-    const mode = owner.cpu ? 'target' : await ask({ title: `✨ ${k.name}`, html: 'Choose how the effect changes.', buttons: [{ label: 'Target this Spirit only', cls: 'primary', value: 'target' }, { label: 'Opposing becomes yours (you choose)', value: 'you' }] });
+    const mode = owner.cpu ? 'target' : await ask({ title: `✨ ${k.name}`, html: 'Choose how the effect changes.', buttons: [{ label: 'Target this Spirit only', cls: 'primary', value: 'target' }, { label: 'Opposing becomes yours (you choose)', value: 'you' }] }, owner.key);
     if (mode !== 'you' || !c.p.spirits.length) { log(`${k.name}: the effect now targets ${k.name} only.`); return h; }
     c.opp = c.p; const own = c.p.spirits.slice();
     log(`${k.name}: the effect now affects ${poss(c.p)} own Spirits, ${poss(owner)} chooses.`);
     if (owner.cpu) return own.sort((a, b) => bpOf(b) - bpOf(a))[0];
-    const uid = await pickFromField({ text: `✨ <b>${esc(k.name)}</b><br>Choose the target among the effect user's Spirits.`, uids: own.map(x => x.uid) });
+    const uid = await pickFromField({ text: `✨ <b>${esc(k.name)}</b><br>Choose the target among the effect user's Spirits.`, uids: own.map(x => x.uid) }, owner.key);
     return own.find(x => x.uid === uid) || own[0];
   }
   return t;
@@ -312,7 +312,7 @@ FX_ACTIONS.NO_BURST_TYPE_BATTLE = { chk: a => Object.keys(a).every(k => ['do', '
   run: async (c, a) => {
     let ty = a.type;
     if (ty) { /* printed */ } else if (c.p.cpu) { const n = {}; for (const b of c.opp.hand.concat(c.opp.burst ? [c.opp.burst] : [])) { const t = CARDS[b.id].type; n[t] = (n[t] || 0) + 1; } ty = c.opp.burst ? CARDS[c.opp.burst.id].type : (BURST_TYPES.slice().sort((x, y) => (n[y] || 0) - (n[x] || 0))[0]); }
-    else ty = await ask({ title: `✨ ${CARDS[c.src.id].name}`, html: "Choose a card type: the opponent can't activate Burst effects of that type this battle.", buttons: BURST_TYPES.map(t => ({ label: t, cls: 'primary', value: t })) });
+    else ty = await ask({ title: `✨ ${CARDS[c.src.id].name}`, html: "Choose a card type: the opponent can't activate Burst effects of that type this battle.", buttons: BURST_TYPES.map(t => ({ label: t, cls: 'primary', value: t })) }, c.p.key);
     if (!ty) return; G.noBurstType = { key: c.opp.key, type: ty }; log(`${CARDS[c.src.id].name}: ${poss(c.opp)} ${ty} Burst effects cannot be activated during this battle.`);
   } };
 

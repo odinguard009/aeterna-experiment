@@ -35,9 +35,9 @@ FX_ACTIONS.ADVENT_HAND = { chk: a => hasMatch(a.match) && Object.keys(a).every(k
   run: async (c, a) => {
     const L = advHandCands(c, a); if (!L.length) { c.ctx.did = false; return; }
     let h = L.slice().sort((x, y) => CARDS[y.id].cost - CARDS[x.id].cost)[0];
-    if (!c.p.cpu && L.length > 1) { const ids = Array.from(new Set(L.map(x => x.id))).slice(0, 8); const id = await ask({ title: `✨ ${CARDS[c.src.id].name}`, peek: true, wide: true, html: 'Choose a card to Contract Advent.', cards: cardIds(ids), buttons: ids.map(i => ({ label: CARDS[i].name, value: i })) }); h = L.find(x => x.id === id) || h; }
+    if (!c.p.cpu && L.length > 1) { const ids = Array.from(new Set(L.map(x => x.id))).slice(0, 8); const id = await ask({ title: `✨ ${CARDS[c.src.id].name}`, peek: true, wide: true, html: 'Choose a card to Contract Advent.', cards: cardIds(ids), buttons: ids.map(i => ({ label: CARDS[i].name, value: i })) }, c.p.key); h = L.find(x => x.id === id) || h; }
     const T = contractAdventTargets(c.p, h, 'fx'); let t = T.slice().sort((x, y) => bpOf(y) - bpOf(x))[0];
-    if (!c.p.cpu && T.length > 1) { const v = await ask({ title: `✨ ${CARDS[h.id].name}`, peek: true, html: 'Contract Advent: choose the target.', buttons: T.map(x => ({ label: `${CARDS[x.id].name} (${bpOf(x)} BP)`, cls: 'purple', value: x.uid })) }); t = T.find(x => x.uid === v) || t; }
+    if (!c.p.cpu && T.length > 1) { const v = await ask({ title: `✨ ${CARDS[h.id].name}`, peek: true, html: 'Contract Advent: choose the target.', buttons: T.map(x => ({ label: `${CARDS[x.id].name} (${bpOf(x)} BP)`, cls: 'purple', value: x.uid })) }, c.p.key); t = T.find(x => x.uid === v) || t; }
     if (!(await doContractAdvent(c.p, h, t, 'fx'))) c.ctx.did = false;
   } };
 /* v608 DESTROY_OWN_NEXUS.noFx ("by destroying a Nexus you control ..., and the effects of those Nexuses can't activate"): the chosen Nexus is marked noFx before it goes */

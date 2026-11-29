@@ -4,6 +4,13 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.240.0
+- **Two human seats (Aegis parity P0): every prompt goes to the seat it concerns.** Found by running red vs mitra seed 6 with both seats non-CPU: the payment of the opponent's Soul State deploy was asked of the `player` seat, so a plan built from the player's Reserve was applied to the opponent's and its Reserve went to -1 ("Negative core zone"). `askPayment` now takes the paying player and `chooseCard` asks its own seat.
+- 103 more call sites of `ask()`, `info()` and `pickFromField()` now pass the player they concern. 8 sites keep the `player` fallback (Contract Advent and Manifest entry points, and the pre-game prompts: deck legality, coin toss, contract card, Starting Hand); they are the shrink-only baseline of `tests/unit/engine_prompt_seats.test.mjs`.
+- Tests: `tests/unit/two_human_seats.test.mjs` (seed 6 fails without the fix) and the seat guard above. Measured: 80 of 80 both-non-CPU matches (red / mitra, all pairings, seeds 1-20) finish with no error. One-human play is unchanged (the seat is `player` there).
+- Docs: `docs/ai/aegis-parity-plan.md`, `aegis-feature-gap.md`, `aegis-adoption-plan.md` (what to copy from Aegis, phases P0-P10).
+- Not checked: a real second human (the answers in these runs are the engine's CPU policy); the seats of the 8 baseline prompts; the full test set locally (CI runs it); a browser run.
+
 ## v0.239.0
 - **PF9 UI fixes from the owner's phone screenshots: one animation at a time, cues that stay on their card, Field order, readable effect text, family and collab filters, contrast, Learn Formats chapter.** No card marked complete: complete 3,234, playable 15,548 / 15,550.
 - Animations, one at a time (measured first in a watched match at 410 px): the large played-card picture, the turn / step ribbon and the summon light used to play over other cues. They now wait their turn in the same queue as every other cue; the played-card picture follows the Speed setting. Only cues of one movement play together (the gems of one core move, the shards of one Life hit). Tests PF9-1a/1b. The game waits for the played-card picture too, so a turn with many played cards takes longer at Normal speed.

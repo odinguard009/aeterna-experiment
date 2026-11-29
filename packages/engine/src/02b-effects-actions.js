@@ -19,7 +19,7 @@ const FX_ACTIONS = {
       }
       for (let j = 0; j < (a.n || 1); j++) {
         const rest = FX_ACTIONS.BOUNCE_OPP.cands(c, a).filter(x => !got.includes(x));
-        if (a.upTo && (!rest.length || (c.p.cpu === false && j > 0 && !await ask({ title: `✨ ${esc(CARDS[c.src.id].name)}`, html: 'Return another one?', buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'blue', value: false }] })))) break;
+        if (a.upTo && (!rest.length || (c.p.cpu === false && j > 0 && !await ask({ title: `✨ ${esc(CARDS[c.src.id].name)}`, html: 'Return another one?', buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'blue', value: false }] }, c.p.key)))) break;
         const t = await fxPickTarget(c, rest, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the opposing card to return${a.n ? ` (${j + 1}/${a.n})` : ''} (glowing).`);
         if (!t) { c.ctx.did = false; return; }
         got.push(t);
@@ -112,7 +112,7 @@ const FX_ACTIONS = {
       if (c.p.cpu) t = L.slice().sort((x, y) => CARDS[y.id].cost - CARDS[x.id].cost)[0];
       else {
         const ids = Array.from(new Set(L.map(x => x.id))).slice(0, 8);
-        const id = await ask({ title: `✨ ${CARDS[c.src.id].name}`, peek: true, wide: true, html: (a.pay ? 'Choose a card to summon/deploy (you pay its cost).' : 'Choose a card to summon/deploy without paying the cost.'), cards: cardIds(ids), buttons: ids.map(i => ({ label: CARDS[i].name, value: i })) });
+        const id = await ask({ title: `✨ ${CARDS[c.src.id].name}`, peek: true, wide: true, html: (a.pay ? 'Choose a card to summon/deploy (you pay its cost).' : 'Choose a card to summon/deploy without paying the cost.'), cards: cardIds(ids), buttons: ids.map(i => ({ label: CARDS[i].name, value: i })) }, c.p.key);
         t = L.find(x => x.id === id) || L[0];
       }
       if (a.from === 'under') removeFrom(c.src.under, t);      // v596 the pre-advent card leaves the stack

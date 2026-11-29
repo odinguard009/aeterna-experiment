@@ -53,7 +53,7 @@ async function lifeBedSave(D, A, att) {
     for (const { e } of fxEntries(f)) {
       if (e.trigger !== 'STATIC' || e.flag !== 'LIFE_BED_SAVE' || (e.lv && !e.lv.includes(L)) || f.bedSaveTurn === G.turnNo) continue;
       const beds = fungalBeds(D); if (!beds.length) continue;
-      if (!D.cpu && !await ask({ title: `✨ ${CARDS[f.id].name}`, html: `Destroy one of your "Fungal Bed" so your Life isn't reduced by ${esc(CARDS[att.id].name)}?`, buttons: [{ label: 'Destroy a Bed', cls: 'primary', value: true }, { label: 'Skip', cls: 'cancel', value: false }] })) continue;
+      if (!D.cpu && !await ask({ title: `✨ ${CARDS[f.id].name}`, html: `Destroy one of your "Fungal Bed" so your Life isn't reduced by ${esc(CARDS[att.id].name)}?`, buttons: [{ label: 'Destroy a Bed', cls: 'primary', value: true }, { label: 'Skip', cls: 'cancel', value: false }] }, D.key)) continue;
       const bed = D.cpu ? beds.sort((x, y) => x.cores - y.cores)[0] : (await fxPickTarget({ p: D, opp: A, src: f, ctx: {} }, beds, `✨ <b>${esc(CARDS[f.id].name)}</b><br>Tap the "Fungal Bed" to destroy.`)) || beds[0];
       f.bedSaveTurn = G.turnNo; removeNexus(D, bed, 'destroyed'); log(`${CARDS[f.id].name}: ${poss(D)} ${CARDS[bed.id].name} is destroyed, ${poss(D)} Life isn't reduced.`); return true;
     }
@@ -179,7 +179,7 @@ FX_ACTIONS.CHANGE_REPLACE = { chk: a => typeof a.family === 'string' && Number.i
     c.ctx.did = false; if (!FX_ACTIONS.CHANGE_REPLACE.can(c, a)) return;
     const L = _chgCands(c.p, a); let t;
     if (c.p.cpu) t = L.slice().sort((x, y) => bpOf(x) - bpOf(y))[0];
-    else { const uid = await pickFromField({ text: `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Replace one of your Spirits with this card (Change), or discard it.`, uids: L.map(x => x.uid), buttons: [{ label: 'Discard this card', cls: 'cancel', value: 'none' }] }); t = L.find(x => x.uid === uid); }
+    else { const uid = await pickFromField({ text: `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Replace one of your Spirits with this card (Change), or discard it.`, uids: L.map(x => x.uid), buttons: [{ label: 'Discard this card', cls: 'cancel', value: 'none' }] }, c.p.key); t = L.find(x => x.uid === uid); }
     if (t) { c.src.chg = t; c.ctx.did = true; } } };
 FX_ACTIONS.CHANGE_BOUNCE_OPP = { chk: a => a.to === 'deckBottom' && (a.noNexus == null || a.noNexus === true) && Object.keys(a).every(k => ['do', 'if', 'to', 'noNexus'].includes(k)),
   txt: () => 'return an opposing Spirit/Nexus/Burst to the deckbottom',
@@ -190,7 +190,7 @@ FX_ACTIONS.CHANGE_BOUNCE_OPP = { chk: a => a.to === 'deckBottom' && (a.noNexus =
     if (!L.length && !b) return;
     let t = null;
     if (L.length) {
-      if (b && !c.p.cpu) { const uid = await pickFromField({ text: `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap an opposing card to return, or the Burst.`, uids: L.map(x => x.uid), buttons: [{ label: 'Return the Burst', cls: 'primary', value: 'burst' }] }); t = uid === 'burst' ? null : L.find(x => x.uid === uid) || L[0]; }
+      if (b && !c.p.cpu) { const uid = await pickFromField({ text: `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap an opposing card to return, or the Burst.`, uids: L.map(x => x.uid), buttons: [{ label: 'Return the Burst', cls: 'primary', value: 'burst' }] }, c.p.key); t = uid === 'burst' ? null : L.find(x => x.uid === uid) || L[0]; }
       else t = await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the opposing card to return (glowing).`);
     }
     if (t) { bounceCard(c.opp, t, 'deckBottom'); checkDepletion(c.opp); log(`${CARDS[c.src.id].name}: ${CARDS[t.id].name} returns to the deckbottom.`); }
@@ -208,7 +208,7 @@ FX_ACTIONS.RETURN_OPP_SUN = { chk: a => a.to === 'deckBottom' && Object.keys(a).
       const L = FX_ACTIONS.RETURN_OPP_SUN.cls(c).find(x => x[0] === n)[1]; if (!L.length) continue;
       let t;
       if (c.p.cpu) t = L.slice().sort((x, y) => bpOf(y) - bpOf(x))[0];
-      else { const uid = await pickFromField({ text: `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap an opposing ${n} to return to the deckbottom, or skip.`, uids: L.map(x => x.uid), buttons: [{ label: 'Skip', cls: 'cancel', value: 'none' }] }); t = L.find(x => x.uid === uid); }
+      else { const uid = await pickFromField({ text: `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap an opposing ${n} to return to the deckbottom, or skip.`, uids: L.map(x => x.uid), buttons: [{ label: 'Skip', cls: 'cancel', value: 'none' }] }, c.p.key); t = L.find(x => x.uid === uid); }
       if (!t) continue;
       bounceCard(c.opp, t, 'deckBottom'); checkDepletion(c.opp); log(`${CARDS[c.src.id].name}: ${CARDS[t.id].name} returns to the deckbottom.`); c.ctx.did = true;
     }
@@ -264,7 +264,7 @@ FX_ACTIONS.TRASH_PICK_THREE = { chk: a => typeof a.nameHas === 'string' && Numbe
     const k = CARDS[t.id], canS = canPlaceFree(c.p, t), canC = !!(k.magic && k.magic.change) && FX_ACTIONS.CHANGE_BOUNCE_OPP.can(c);
     let m = 'hand';
     if (c.p.cpu) m = canS ? 'summon' : 'hand';
-    else { const v = await ask({ title: `✨ ${esc(k.name)}`, html: 'Return it to the Hand, summon it free, or use its Change free?', buttons: [{ label: 'Return to the Hand', cls: 'blue', value: 'hand' }].concat(canS ? [{ label: 'Summon free', cls: 'primary', value: 'summon' }] : [], canC ? [{ label: 'Use its Change', cls: 'primary', value: 'change' }] : []) }); m = v || 'hand'; }
+    else { const v = await ask({ title: `✨ ${esc(k.name)}`, html: 'Return it to the Hand, summon it free, or use its Change free?', buttons: [{ label: 'Return to the Hand', cls: 'blue', value: 'hand' }].concat(canS ? [{ label: 'Summon free', cls: 'primary', value: 'summon' }] : [], canC ? [{ label: 'Use its Change', cls: 'primary', value: 'change' }] : []) }, c.p.key); m = v || 'hand'; }
     c.ctx.did = true;
     if (m === 'summon' && canS) { await summonFree(c.p, t); return; }
     if (m === 'change' && canC) { await castMagic(c.p, { inst: t, target: null, plan: null, ctx: 'flash', free: true }); io.view({ type: 'board' }); return; }

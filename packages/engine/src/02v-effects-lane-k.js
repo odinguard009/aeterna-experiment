@@ -124,7 +124,7 @@ Object.assign(FX_ACTIONS, {      // v278 "Send a core from your Field or your Tr
       const p = c.p, nm = CARDS[c.src.id].name, T = p.trashCores.n > 0, R = p.reserve.n > 0; c.ctx.did = false;
       if (!T && !R) return;
       let fromTrash = T;
-      if (T && R && !p.cpu) fromTrash = (await ask({ title: `✨ ${nm}`, peek: true, html: 'Send a core to the Void from:', buttons: [{ label: 'Trash', cls: 'primary', value: true }, { label: 'Reserve', cls: 'purple', value: false }] })) !== false;
+      if (T && R && !p.cpu) fromTrash = (await ask({ title: `✨ ${nm}`, peek: true, html: 'Send a core to the Void from:', buttons: [{ label: 'Trash', cls: 'primary', value: true }, { label: 'Reserve', cls: 'purple', value: false }] }, p.key)) !== false;
       if (fromTrash) { coreEvN(p, 'trash', 'void', 1, false); p.trashCores.n--; } else { coreEvN(p, 'reserve', 'void', 1, false); p.reserve.n--; }
       p.void += 1; c.ctx.did = true; log(`${nm}: a core from ${poss(p)} ${fromTrash ? 'Trash' : 'Reserve'} goes to the Void.`); io.view({ type: 'board' });
     } },
@@ -457,7 +457,7 @@ FX_ACTIONS.RESERVE_TRASH_MIRROR = {
   run: async c => {
     const cap = Math.min(5, c.p.reserve.n); let n = 0;
     if (c.p.cpu) n = Math.min(2, cap);
-    else { const btn = []; for (let j = 0; j <= cap; j++) btn.push({ label: String(j), cls: j ? 'primary' : 'blue', value: j }); n = await ask({ title: `✨ ${esc(_nm(c))}`, html: 'How many cores from your Reserve to your Trash?', buttons: btn }) || 0; }
+    else { const btn = []; for (let j = 0; j <= cap; j++) btn.push({ label: String(j), cls: j ? 'primary' : 'blue', value: j }); n = await ask({ title: `✨ ${esc(_nm(c))}`, html: 'How many cores from your Reserve to your Trash?', buttons: btn }, c.p.key) || 0; }
     if (n <= 0) { c.ctx.did = false; return; }
     c.p.reserve.n -= n; c.p.trashCores.n += n;
     const m = Math.min(n, c.opp.reserve.n); c.opp.reserve.n -= m; c.opp.trashCores.n += m;
@@ -483,7 +483,7 @@ FX_ACTIONS.NEXUS_DESTROY_FOR_SPIRITS = {
   run: async c => {
     const L = c.p.nexus.filter(n => !n.noFx).sort((x, y) => x.cores - y.cores); const cap = Math.min(L.length, 5); let n = 0;
     if (c.p.cpu) n = Math.min(cap, c.opp.spirits.length);
-    else { const btn = []; for (let j = 0; j <= cap; j++) btn.push({ label: String(j), cls: j ? 'primary' : 'blue', value: j }); n = await ask({ title: `✨ ${esc(_nm(c))}`, html: 'How many of your Nexuses to destroy?', buttons: btn }) || 0; }
+    else { const btn = []; for (let j = 0; j <= cap; j++) btn.push({ label: String(j), cls: j ? 'primary' : 'blue', value: j }); n = await ask({ title: `✨ ${esc(_nm(c))}`, html: 'How many of your Nexuses to destroy?', buttons: btn }, c.p.key) || 0; }
     if (n <= 0) { c.ctx.did = false; return; }
     for (const t of L.slice(0, n)) { log(`${_nm(c)}: ${CARDS[t.id].name} is destroyed.`); removeNexus(c.p, t, 'destroyed'); }
     for (let i = 0; i < n; i++) { const V = c.opp.spirits.filter(x => !fxImmune(c.opp, x)).sort((x, y) => bpOf(x) - bpOf(y)); if (!V.length) break; log(`${CARDS[V[0].id].name} is destroyed.`); removeSpirit(c.opp, V[0], 'destroyed', true); }

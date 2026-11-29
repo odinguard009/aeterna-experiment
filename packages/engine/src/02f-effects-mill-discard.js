@@ -1,7 +1,7 @@
 const deckSummonOffer = async (p, pool, from) => {      // v544 deckSummon cards (BSC48-014): summon (free) before the discard resolves; `from` = the discarded list to remove it from
   for (const x of pool.filter(h => CARDS[h.id].deckSummon && canPlaceFree(p, h))) {
     if (!canPlaceFree(p, x)) continue;
-    const go = p.cpu || await ask({ title: `✨ ${esc(CARDS[x.id].name)}`, peek: true, html: 'Summon this card without paying the cost?', buttons: [{ label: 'Summon', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] });
+    const go = p.cpu || await ask({ title: `✨ ${esc(CARDS[x.id].name)}`, peek: true, html: 'Summon this card without paying the cost?', buttons: [{ label: 'Summon', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, p.key);
     if (!go) continue;
     if (from) { removeFrom(from, x); p.deckSum = x; } else { removeFrom(p.hand, x); removeFrom(p.trash, x); }
     await summonFree(p, x);

@@ -68,7 +68,7 @@ async function askLegacy(p, card, L) {
   const names = lp.cards.map(t => CARDS[t.id].name).join(', ');
   const v = await ask({ title: `✨ ${card.name}: Legacy`, peek: true, cards: [card.id], confirmFx: { optional: true, trg: 'Legacy', zone: 'Hand' },
     html: `<span class="fx-tag fxt-opt">Optional</span> [Legacy] Banish ${lp.n} EX-symbol card${lp.n === 1 ? '' : 's'} from your Trash (${esc(names)}) to pay ${withL} instead of ${without}.`,
-    buttons: [{ label: 'Yes · Use Legacy', cls: 'primary', value: 'yes' }, { label: `No · Pay ${without}`, value: 'no', dis: without + (L || 0) > coresAvailable(p) }, { label: 'Cancel', cls: 'cancel', value: null }] });
+    buttons: [{ label: 'Yes · Use Legacy', cls: 'primary', value: 'yes' }, { label: `No · Pay ${without}`, value: 'no', dis: without + (L || 0) > coresAvailable(p) }, { label: 'Cancel', cls: 'cancel', value: null }] }, p.key);
   if (v == null) return false;
   if (v === 'no') p.legacyOff = card.id;
   return true;
@@ -117,17 +117,17 @@ async function prepareHumanMagic0(p, inst, ctx, free) {
   let target = null;
   const tg = magicTargets(p, inst, ctx);
   if (tg && tg.length) {
-    const uid = await pickFromField({ text: `✨ <b>${esc(card.name)}</b><br>${esc(MAGIC_FX[m.effect].text(m.value, m))}<br>Tap a glowing Spirit.`, uids: tg.map(t => t.uid), buttons: [{ label: 'Cancel', cls: 'cancel', value: 'none' }] });
+    const uid = await pickFromField({ text: `✨ <b>${esc(card.name)}</b><br>${esc(MAGIC_FX[m.effect].text(m.value, m))}<br>Tap a glowing Spirit.`, uids: tg.map(t => t.uid), buttons: [{ label: 'Cancel', cls: 'cancel', value: 'none' }] }, p.key);
     target = tg.find(t => t.uid === uid) || null;
     if (!target) return null;
   }
   let plan = null, soulMagic = false;
-  if (!free && nsfOK(p, card) && (c > coresAvailable(p) || (await ask({ title: `✨ ${esc(card.name)}`, html: 'Send the Soul Core from your Nexus to the Trash to use this card without paying the cost?', buttons: [{ label: 'Send the Soul Core', cls: 'purple', value: true }, { label: `Pay ${c}`, cls: 'primary', value: false }, { label: 'Cancel', cls: 'cancel', value: null }] })) === true)) { nsfPay(p, card); return { inst, target, plan: null, ctx, soulMagic: false, free: true }; }      // v464 magic.nsf
+  if (!free && nsfOK(p, card) && (c > coresAvailable(p) || (await ask({ title: `✨ ${esc(card.name)}`, html: 'Send the Soul Core from your Nexus to the Trash to use this card without paying the cost?', buttons: [{ label: 'Send the Soul Core', cls: 'purple', value: true }, { label: `Pay ${c}`, cls: 'primary', value: false }, { label: 'Cancel', cls: 'cancel', value: null }] }, p.key)) === true)) { nsfPay(p, card); return { inst, target, plan: null, ctx, soulMagic: false, free: true }; }      // v464 magic.nsf
   if (!free && soulMagicOK(p, card)) {                              // v0.64 Soul Magic: pay the whole cost with the Soul Core, or pay normally
     if (c > coresAvailable(p)) soulMagic = true;
     else {
       const v = await ask({ title: `✨ ${esc(card.name)}: Soul Magic`, html: `Pay the whole cost with just your Soul Core (it goes to the Trash), or pay ${c} core${c === 1 ? '' : 's'} as usual?`,
-        buttons: [{ label: '◆ Pay the Soul Core', cls: 'purple', value: 'soul' }, { label: `Pay ${c}`, cls: 'primary', value: 'normal' }, { label: 'Cancel', cls: 'cancel', value: null }] });
+        buttons: [{ label: '◆ Pay the Soul Core', cls: 'purple', value: 'soul' }, { label: `Pay ${c}`, cls: 'primary', value: 'normal' }, { label: 'Cancel', cls: 'cancel', value: null }] }, p.key);
       if (!v) return null;
       soulMagic = v === 'soul';
     }
@@ -152,7 +152,7 @@ async function humanFlashChoice(p, attKey, att, blk) {
         .concat(hsp.map(h => ({ label: `⚡ High Speed: summon ${CARDS[h.id].name} (Pay ${effCost(p, CARDS[h.id])} from the Reserve)`, cls: 'primary', value: 'h:' + h.uid, card: h.id, zone: 'Hand' })))
         .concat(acc.map(x => ({ label: accelLabel(p, x), cls: 'primary', value: `x:${x.inst.uid}:${x.idx}`, card: x.inst.id, zone: 'Hand' })))
         .concat(acts.map(x => ({ label: `⚡ ${CARDS[x.f.id].name}: ${fxDescribe(x.e)}`.slice(0, 140), cls: 'primary', value: `a:${x.f.uid}:${x.idx}`, card: x.f.id, zone: zoneOfInst(p, x.f) || 'Field', trg: 'Flash', trgN: fxEntries(x.f).slice(0, x.idx).filter(o => o.e && o.e.trigger === 'ACTIVATE' && (o.e.timing || []).includes('FLASH')).length })))
-        .concat([{ label: 'Pass', cls: 'cancel', value: null }]) });
+        .concat([{ label: 'Pass', cls: 'cancel', value: null }]) }, p.key);
     if (v == null) return null;
     if (typeof v === 'string' && v.startsWith('c:')) { const h = cadv.find(x => x.uid === Number(v.slice(2))); if (h) return { cadv: h }; return null; }
     if (typeof v === 'string' && v.startsWith('h:')) { const h = hsp.find(x => x.uid === Number(v.slice(2))); if (h) return { hs: h }; return null; }

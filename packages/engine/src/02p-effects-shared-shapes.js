@@ -207,7 +207,7 @@ Object.assign(FX_ACTIONS, {
     run: async (c, a) => {
       const N = FX_ACTIONS.OPP_CORE_TO_TRASH_NR.cands(c), nm = CARDS[c.src.id].name; let t = null, res = c.opp.reserve.n > 0;
       if (c.p.cpu) { if (N.length) { t = N.slice().sort((x, y) => y.cores - x.cores)[0]; res = false; } }
-      else if (N.length && res) { const v = await ask({ title: `✨ ${nm}`, html: 'Take a core from an opposing Nexus or from the opposing Reserve?', buttons: [{ label: 'Opposing Reserve', value: 'R' }, ...N.map((x, i) => ({ label: CARDS[x.id].name, value: String(i) }))] }); if (v !== 'R') { t = N[Number(v)] || N[0]; res = false; } }
+      else if (N.length && res) { const v = await ask({ title: `✨ ${nm}`, html: 'Take a core from an opposing Nexus or from the opposing Reserve?', buttons: [{ label: 'Opposing Reserve', value: 'R' }, ...N.map((x, i) => ({ label: CARDS[x.id].name, value: String(i) }))] }, c.p.key); if (v !== 'R') { t = N[Number(v)] || N[0]; res = false; } }
       else if (N.length) { t = await fxPickTarget(c, N, `✨ <b>${esc(nm)}</b><br>Tap an opposing Nexus to take a core from.`); res = false; }
       if (t) { const m = Math.min(1, t.cores, coreTakeCap(c.opp, t, 1)); if (!m) { c.ctx.did = false; return; } coreEvN(c.opp, t.uid, 'trash', m, false); t.cores -= m; c.opp.trashCores.n += m; log(`${nm}: ${m} core from ${poss(c.opp)} ${CARDS[t.id].name} goes to the Trash.`); }
       else if (res) { c.opp.reserve.n -= 1; c.opp.trashCores.n += 1; log(`${nm}: 1 core from ${poss(c.opp)} Reserve goes to the Trash.`); }
@@ -499,7 +499,7 @@ async function payBlockTax(D, att, s) {                // true = the Spirit may 
   }
   if (!q) return true;
   const verb = q.kind === 'reserve' ? 'send a core from your Reserve to the Trash' : 'exhaust another Spirit';
-  const go = D.cpu ? true : await ask({ title: '🛡 Block cost', html: `${esc(CARDS[s.id].name)} can only block if you ${verb}. Pay?`, buttons: [{ label: 'Pay and block', cls: 'primary', value: true }, { label: 'Cancel', cls: 'cancel', value: false }] });
+  const go = D.cpu ? true : await ask({ title: '🛡 Block cost', html: `${esc(CARDS[s.id].name)} can only block if you ${verb}. Pay?`, buttons: [{ label: 'Pay and block', cls: 'primary', value: true }, { label: 'Cancel', cls: 'cancel', value: false }] }, D.key);
   if (!go) return false;
   if (q.kind === 'reserve') { const n = Math.min(q.pay || 1, D.reserve.n); D.reserve.n -= n; D.trashCores.n += n; return n > 0; }
   else D.spirits.filter(x => x !== s && !x.exhausted).sort((x, y) => bpOf(x) - bpOf(y))[0].exhausted = true;      // shortcut: the weakest other Spirit is exhausted automatically, offer a pick if a card needs it

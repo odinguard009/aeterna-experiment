@@ -73,7 +73,7 @@
     const got = []; let sum = 0;
     for (let j = 0; j < 2; j++) {
       const rest = B.cands(c, a).filter(x => !got.includes(x) && sum + ccost(CARDS[x.id], x) <= a.costTotalLe);
-      if (!rest.length || (j > 0 && c.p.cpu === false && !await ask({ title: `✨ ${esc(CARDS[c.src.id].name)}`, html: 'Return another one?', buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'blue', value: false }] }))) break;
+      if (!rest.length || (j > 0 && c.p.cpu === false && !await ask({ title: `✨ ${esc(CARDS[c.src.id].name)}`, html: 'Return another one?', buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'blue', value: false }] }, c.p.key))) break;
       const t = await fxPickTarget(c, rest, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the opposing Spirit to return (${j + 1}/2, total cost ${a.costTotalLe} or less).`);
       if (!t) break;
       got.push(t); sum += CARDS[t.id].cost;

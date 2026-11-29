@@ -51,7 +51,7 @@ Object.assign(FX_ACTIONS, {
       const t = await chooseCard(c, FX_ACTIONS.SOUL_SUMMON.cands(c, a), `✨ ${CARDS[c.src.id].name}`, 'Choose a card in Soul State.', true);
       if (!t) { c.ctx.did = false; return; }
       let summon = canPlaceBy(c.p, t, a.pay);
-      if (summon && a.orReturn && !c.p.cpu) summon = (await ask({ title: `✨ ${CARDS[t.id].name}`, peek: true, wide: true, html: 'Summon/deploy it, or return it to your Hand?', cards: cardIds([t]), buttons: [{ label: 'Summon / deploy', cls: 'primary', value: true }, { label: 'Return to Hand', cls: 'blue', value: false }] })) !== false;
+      if (summon && a.orReturn && !c.p.cpu) summon = (await ask({ title: `✨ ${CARDS[t.id].name}`, peek: true, wide: true, html: 'Summon/deploy it, or return it to your Hand?', cards: cardIds([t]), buttons: [{ label: 'Summon / deploy', cls: 'primary', value: true }, { label: 'Return to Hand', cls: 'blue', value: false }] }, c.p.key)) !== false;
       if (summon) { if (!(await summonBy(c.p, t, a.pay, a.reduceAll ? { costN: Math.max(0, CARDS[t.id].cost - Object.values(CARDS[t.id].reduction || {}).reduce((x, y) => x + y, 0)) } : undefined))) { c.ctx.did = false; return; } if (a.once) { c.p.onceUsed = c.p.onceUsed || {}; c.p.onceUsed['ssum:' + CARDS[c.src.id].name] = G.turnNo; } }
       else { removeFrom(c.p.soulState, t); t.inSoulState = false; c.p.hand.push(t); handUp(c.p, 1); log(`${CARDS[c.src.id].name}: ${CARDS[t.id].name} returns from Soul State to the Hand.`); }
     } },
@@ -79,7 +79,7 @@ Object.assign(FX_ACTIONS, {
     run: async (c, a) => {
       const L = FX_ACTIONS.SOUL_TO_NEXUS.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
       const nm = CARDS[c.src.id].name;
-      if (a.ask && !c.p.cpu && !(await ask({ title: `✨ ${nm}`, peek: true, html: 'Send your Soul Core to your ' + esc(CARDS[L[0].id].name) + '?', buttons: [{ label: 'Send the Soul Core', cls: 'purple', value: true }, { label: 'Skip', cls: 'cancel', value: false }] }))) { c.ctx.did = false; return; }
+      if (a.ask && !c.p.cpu && !(await ask({ title: `✨ ${nm}`, peek: true, html: 'Send your Soul Core to your ' + esc(CARDS[L[0].id].name) + '?', buttons: [{ label: 'Send the Soul Core', cls: 'purple', value: true }, { label: 'Skip', cls: 'cancel', value: false }] }, c.p.key))) { c.ctx.did = false; return; }
       const t = await fxPickTarget(c, L, `✨ <b>${esc(nm)}</b><br>Tap the Nexus that receives your Soul Core (glowing).`);
       if (!t || !(await soulToNexus(c.p, t))) { c.ctx.did = false; return; }
     } },
@@ -99,7 +99,7 @@ Object.assign(FX_ACTIONS, {
       if (!t) { c.ctx.did = false; return; }
       let n = spare(t);
       if (!c.p.cpu && n > 1) {
-        const v = await ask({ title: `✨ ${CARDS[c.src.id].name}`, peek: true, html: `Put how many cores from ${CARDS[t.id].name} to this Spirit?`, buttons: [1, 2, 3, n].filter((x, i, arr) => x <= n && arr.indexOf(x) === i).map(k => ({ label: k === n ? `All (${k})` : String(k), cls: 'primary', value: k })).concat([{ label: 'None', cls: 'cancel', value: 0 }]) });
+        const v = await ask({ title: `✨ ${CARDS[c.src.id].name}`, peek: true, html: `Put how many cores from ${CARDS[t.id].name} to this Spirit?`, buttons: [1, 2, 3, n].filter((x, i, arr) => x <= n && arr.indexOf(x) === i).map(k => ({ label: k === n ? `All (${k})` : String(k), cls: 'primary', value: k })).concat([{ label: 'None', cls: 'cancel', value: 0 }]) }, c.p.key);
         n = Number.isInteger(v) ? v : 0;
       }
       let moved = 0;
@@ -116,7 +116,7 @@ Object.assign(FX_ACTIONS, {
       let n = max;
       if (!c.p.cpu) {
         const opts = [1, 2, 3, max].filter((v, i, arr) => v <= max && arr.indexOf(v) === i);
-        const v = await ask({ title: `✨ ${CARDS[c.src.id].name}`, peek: true, html: 'Awaken: send how many cores from your other Spirits to this Spirit?', buttons: opts.map(k => ({ label: k === max && max > 3 ? `All (${k})` : String(k), cls: 'primary', value: k })).concat([{ label: 'None', cls: 'cancel', value: 0 }]) });
+        const v = await ask({ title: `✨ ${CARDS[c.src.id].name}`, peek: true, html: 'Awaken: send how many cores from your other Spirits to this Spirit?', buttons: opts.map(k => ({ label: k === max && max > 3 ? `All (${k})` : String(k), cls: 'primary', value: k })).concat([{ label: 'None', cls: 'cancel', value: 0 }]) }, c.p.key);
         n = Number.isInteger(v) ? v : 0;
       }
       let moved = 0;
@@ -136,13 +136,13 @@ Object.assign(FX_ACTIONS, {
       for (const x of top) { c.p.trash.push(x); if (fxMatch(CARDS[x.id], a.match)) k++; }
       log(`${CARDS[c.src.id].name}: ${top.length} card${top.length === 1 ? '' : 's'} from the Deck go to the Trash.`);
       for (const x of top.filter(y => CARDS[y.id].trashSoul && c.p.trash.includes(y))) {      // e.g. Do: "when sent to the Trash from the Deck by Contractor Mitra, you can let it enter Soul State"
-        const yes = c.p.cpu ? true : (await ask({ title: `✨ ${CARDS[x.id].name}`, peek: true, wide: true, html: 'It was sent to the Trash from your Deck. Let it enter Soul State?', cards: cardIds([x]), buttons: [{ label: 'Enter Soul State', cls: 'primary', value: true }, { label: 'Keep in Trash', cls: 'cancel', value: false }] }));
+        const yes = c.p.cpu ? true : (await ask({ title: `✨ ${CARDS[x.id].name}`, peek: true, wide: true, html: 'It was sent to the Trash from your Deck. Let it enter Soul State?', cards: cardIds([x]), buttons: [{ label: 'Enter Soul State', cls: 'primary', value: true }, { label: 'Keep in Trash', cls: 'cancel', value: false }] }, c.p.key));
         if (yes) toSoulState(c.p, x);
       }
       const sn = CARDS[c.src.id], gw = sn.type === 'Nexus' && (sn.families || []).includes('Grandwalker');
       for (const x of top.filter(y => CARDS[y.id].trashHand && gw && sn.name.toLowerCase().includes(CARDS[y.id].trashHand.toLowerCase()) && c.p.trash.includes(y))) {   // e.g. Yaj-Veda: "(Once per Turn: Same Name) when sent to the Trash from the deck by your "Brahma" Grandwalker Nexus, you can add it to the Hand"
         const key = 'trashHand:' + CARDS[x.id].name; if (c.p.onceUsed && c.p.onceUsed[key] === G.turnNo) continue;
-        const yes = c.p.cpu ? true : (await ask({ title: `✨ ${CARDS[x.id].name}`, peek: true, wide: true, html: 'It was sent to the Trash from your Deck. Add it to your Hand?', cards: cardIds([x]), buttons: [{ label: 'Add to Hand', cls: 'primary', value: true }, { label: 'Keep in Trash', cls: 'cancel', value: false }] }));
+        const yes = c.p.cpu ? true : (await ask({ title: `✨ ${CARDS[x.id].name}`, peek: true, wide: true, html: 'It was sent to the Trash from your Deck. Add it to your Hand?', cards: cardIds([x]), buttons: [{ label: 'Add to Hand', cls: 'primary', value: true }, { label: 'Keep in Trash', cls: 'cancel', value: false }] }, c.p.key));
         if (!yes) continue;
         c.p.onceUsed = c.p.onceUsed || {}; c.p.onceUsed[key] = G.turnNo;
         removeFrom(c.p.trash, x); c.p.hand.push(x); log(`${CARDS[x.id].name} is added to the Hand (${who(c.p)}).`); handUp(c.p, 1);
@@ -155,7 +155,7 @@ Object.assign(FX_ACTIONS, {
         const L = top.filter(y => c.p.trash.includes(y)); if (!L.length) return;
         let h = null;
         if (c.p.cpu) h = L.slice().sort((x, y) => CARDS[y.id].cost - CARDS[x.id].cost)[0];
-        else { const id = await ask({ title: `✨ ${CARDS[c.src.id].name}`, peek: true, wide: true, html: 'You can add one of the cards sent to the Trash to your Hand.', cards: cardIds(L), buttons: Array.from(new Set(L.map(x => x.id))).map(i => ({ label: CARDS[i].name, cls: 'primary', value: i })).concat([{ label: 'No', cls: 'cancel', value: null }]) }); h = L.find(x => x.id === id) || null; }
+        else { const id = await ask({ title: `✨ ${CARDS[c.src.id].name}`, peek: true, wide: true, html: 'You can add one of the cards sent to the Trash to your Hand.', cards: cardIds(L), buttons: Array.from(new Set(L.map(x => x.id))).map(i => ({ label: CARDS[i].name, cls: 'primary', value: i })).concat([{ label: 'No', cls: 'cancel', value: null }]) }, c.p.key); h = L.find(x => x.id === id) || null; }
         if (h) { removeFrom(c.p.trash, h); c.p.hand.push(h); log(`${CARDS[h.id].name} is added to the Hand (${who(c.p)}).`); handUp(c.p, 1); c.ctx.did = true; }
       }
     } },
@@ -191,7 +191,7 @@ Object.assign(FX_ACTIONS, {
         else if (a.onlyCards && L.length === 1) t = L[0];
         else {
           const v = await ask({ title: `✨ ${CARDS[c.src.id].name}`, peek: true, html: `Core ${j + 1} of up to ${a.n} from your Trash: where does it go?`,
-            buttons: L.slice(0, 6).map(x => ({ label: `${CARDS[x.id].name} (${x.cores} cores)`, cls: 'primary', value: x.uid })).concat(a.onlyCards ? [] : [{ label: 'Reserve', cls: 'blue', value: 'res' }]).concat([{ label: 'Stop', cls: 'cancel', value: null }]) });
+            buttons: L.slice(0, 6).map(x => ({ label: `${CARDS[x.id].name} (${x.cores} cores)`, cls: 'primary', value: x.uid })).concat(a.onlyCards ? [] : [{ label: 'Reserve', cls: 'blue', value: 'res' }]).concat([{ label: 'Stop', cls: 'cancel', value: null }]) }, c.p.key);
           if (v == null) break;
           t = L.find(x => x.uid === v) || null;
         }
