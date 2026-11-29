@@ -42,3 +42,16 @@ test('U2 Settings > Drag to play = Off: the drag does nothing; a tap still opens
   await g.page.click('.hand-area [data-a="hand"]'); await g.page.waitForTimeout(300);
   assert.equal((await state()).menu, true);
 });
+
+test('U6 the hand menu shows what the Reserve would be after paying (only when the Reserve can pay)', async () => {
+  await setup(5, 'off', 'BS75-X02');                       // 9000 BP card: cost is above 0
+  const cost = await g.page.evaluate(() => BS.effCost(BS.G.p.player, BS.CARDS['BS75-X02']));
+  await g.page.evaluate(() => { BS.G.p.player.reserve.n = 20; BS.render(); });
+  await g.page.click('.hand-area [data-a="hand"]'); await g.page.waitForTimeout(300);
+  const t = await g.page.evaluate(() => document.querySelector('#action-modal .fx-pay')?.textContent || '');
+  assert.match(t, new RegExp(`You pay ${cost} .*Reserve 20 → ${20 - cost} if paid from it`));
+  await g.page.evaluate(() => { closeModal(null); BS.G.p.player.reserve.n = 0; BS.render(); });
+  await g.page.click('.hand-area [data-a="hand"]'); await g.page.waitForTimeout(300);
+  const t2 = await g.page.evaluate(() => document.querySelector('#action-modal .fx-pay')?.textContent || '');
+  assert.ok(!/Reserve \d+ →/.test(t2), 'no preview when the Reserve is short: ' + t2);
+});
