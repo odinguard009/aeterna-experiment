@@ -62,6 +62,7 @@ Generated reports live in `reports/` (first line names the tool).
 - `ai/roadmap-open.md` (hand): open items and the session order.
 - `ai/monorepo-plan.md` (hand): plan. Finished plans are archived in `ai/roadmap-archive.md`.
 - `ai/aegis-parity-plan.md` (hand): plan to match Aegis functions and PvP architecture, plus hosting prices (2026-11-29).
+- `ai/aegis-feature-gap.md` (hand): engine PvP readiness (measured), Aeterna player facilities and the Aegis function list to apply, UI and UX included (2026-11-29).
 - `ai/compiler-v2-plan.md` (hand): clause-level effect compiler (target + action sentences), block A import, evidence and sessions.
 - `ai/next-session-prompt.md` (hand): auto-mode rules and the scheduled prompt.
 - `ai/owner-review-2026-11-08b.md` (hand): paste-ready master prompt for the owner's second review of 2026-11-08 (effect order and confirm dialogs, status markers, Brave stack, reveal view, result screen, missing "Soul Core" text, phone lobby).
