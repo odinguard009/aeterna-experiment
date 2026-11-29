@@ -65,6 +65,7 @@ Generated reports live in `reports/` (first line names the tool).
 - `ai/aegis-feature-gap.md` (hand): engine PvP readiness (measured), Aeterna player facilities and the Aegis function list to apply, UI and UX included (2026-11-29).
 - `ai/aegis-adoption-plan.md` (hand): subsystem-by-subsystem map of Aegis (v1.85.1-BETA clone) to Aeterna targets and the phase order P0-P10 (2026-11-29).
 - `ai/aegis-missing-functions.md` (hand): verified list of Aegis functions Aeterna lacks (engine tools and user facilities, PvP excluded) and the phase plan (2026-11-29).
+- `ai/aegis-structure-compare.md` (hand): Aegis vs Aeterna code and card-effect data structure, gaps, and the staged plan S1-S6 to make Aeterna as tidy (2026-11-29).
 - `ai/compiler-v2-plan.md` (hand): clause-level effect compiler (target + action sentences), block A import, evidence and sessions.
 - `ai/next-session-prompt.md` (hand): auto-mode rules and the scheduled prompt.
 - `ai/owner-review-2026-11-08b.md` (hand): paste-ready master prompt for the owner's second review of 2026-11-08 (effect order and confirm dialogs, status markers, Brave stack, reveal view, result screen, missing "Soul Core" text, phone lobby).
