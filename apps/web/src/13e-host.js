@@ -9,7 +9,7 @@ function sfx(kind) {                                   // tiny synthesized sound
   if (!SETTINGS.sound || SIM) return;
   try {
     AUDIO = AUDIO || new (window.AudioContext || (/** @type {any} */ (window)).webkitAudioContext)();
-    const tones = { attack: [330, 0.09, 'square'], hit: [150, 0.14, 'sawtooth'], destroy: [90, 0.2, 'sawtooth'], summon: [520, 0.1, 'triangle'], card: [700, 0.04, 'sine'], win: [880, 0.35, 'triangle'], lose: [110, 0.4, 'sine'] }[kind];
+    const tones = { attack: [330, 0.09, 'square'], hit: [150, 0.14, 'sawtooth'], destroy: [90, 0.2, 'sawtooth'], summon: [520, 0.1, 'triangle'], card: [700, 0.04, 'sine'], win: [880, 0.35, 'triangle'], lose: [110, 0.4, 'sine'], warn: [440, 0.16, 'square'], turn: [660, 0.25, 'triangle'] }[kind];
     if (!tones) return;
     const o = AUDIO.createOscillator(), g = AUDIO.createGain(); o.type = tones[2]; o.frequency.value = tones[0];
     g.gain.setValueAtTime(0.06, AUDIO.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, AUDIO.currentTime + tones[1]);
@@ -82,4 +82,4 @@ function webDecide(seat, d) {
     default: return Promise.reject(new Error('unknown decision record: ' + JSON.stringify(d)));
   }
 }
-bindHost({ name: 'web', view: webView, decide: webDecide, hold: k => (k === 'reveal' ? revealHold() : k === 'anim' ? animIdle() : null), log(t) { if (SETTINGS.sound) sfx(sfxOf(t)); } });
+bindHost({ name: 'web', view: webView, decide: webDecide, hold: k => (k === 'reveal' ? revealHold() : k === 'anim' ? animIdle() : null), log(t) { const k = sfxOf(t); if (k) hapticFor(k); if (SETTINGS.sound) sfx(k); } });

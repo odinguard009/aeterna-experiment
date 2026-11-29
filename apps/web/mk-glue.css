@@ -872,3 +872,7 @@ body.dp-active #view-playmat{overflow:visible}
 /* Gauntlet portrait slot (E5) */
 .gnt-pt{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;margin-right:8px;vertical-align:middle;object-fit:cover;flex:none}
 .gnt-em{font:700 .8rem/1 system-ui,sans-serif;color:#eaf3f8;border:1px solid #ffffff33}
+
+/* browser support notice (U23) */
+#support-bar{position:fixed;left:0;right:0;bottom:0;z-index:90;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 14px;background:#3a2a10;color:#ffe2a8;border-top:1px solid #8a6a2a;font:500 .85rem/1.3 system-ui,sans-serif}
+#support-bar button{background:none;border:0;color:inherit;font-size:1.3rem;line-height:1;cursor:pointer;padding:2px 8px}

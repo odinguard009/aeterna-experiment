@@ -14,7 +14,7 @@ function timerTick(reset) {
   const paused = PICK || PEEK || (typeof MODAL !== 'undefined' && MODAL);
   if (paused) { TMR.at = now; } else { TMR.left -= (now - TMR.at) / 1000; TMR.at = now; }
   /** @type {any} */ let c = chip; if (!c) { c = document.createElement('div'); c.id = 'tmr-chip'; c.setAttribute('role', 'timer'); document.body.appendChild(c); }
-  const s = Math.max(0, Math.ceil(TMR.left)); c.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; c.className = s <= 15 ? 'low' : '';
+  const s = Math.max(0, Math.ceil(TMR.left)); c.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; c.className = s <= 15 ? 'low' : ''; if (s <= 15 && s > 0 && !paused) warnOnce('t' + G.turnNo, 'warn');
   if (TMR.left <= 0 && !paused) { const b = /** @type {HTMLButtonElement|null} */ (dq('.inline-next-btn')); if (b && !b.disabled) b.click(); }
 }
 setInterval(() => { try { timerTick(false); } catch (e) { /* the timer is optional */ } }, 500);
@@ -36,7 +36,7 @@ function mclkTick() {
   if (c.on) { if (mine && !open) { if (c.paused) clockResume(c, now); } else if (!c.paused) clockPause(c, now); }
   const left = Math.ceil(clockLeft(c, 'player', now));
   /** @type {any} */ let el = chip; if (!el) { el = document.createElement('div'); el.id = 'mclk-chip'; el.setAttribute('role', 'timer'); el.setAttribute('aria-label', 'Match clock'); document.body.appendChild(el); }
-  el.textContent = `\u23F1 ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`; el.className = left <= 60 ? 'low' : '';
+  el.textContent = `\u23F1 ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`; el.className = left <= 60 ? 'low' : ''; if (left <= 60 && left > 0 && !MCLK.warned) { MCLK.warned = true; if (SETTINGS.sound) sfx('warn'); hapticFor('warn'); }
   if (clockExpired(c, now) === 'player') {
     MCLK = { g: null, c: null, was: false }; if (el) el.remove();
     modal({ uiOnly: true, title: 'Out of time', html: 'Your match clock ran out. The match is lost on time.', buttons: [{ label: 'Back to the lobby', cls: 'primary', value: true }] })

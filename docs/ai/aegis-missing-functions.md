@@ -36,10 +36,10 @@ report package (`reportPackage`).
 | U4 | Card confirmation mode (never / only costly / always) | None | H | Note 2026-11-29: a hand tap already opens a menu with the card and its actions (`openHandModal`), so U4 only makes sense together with U2 (drag to play).
 | U5 | Card hover preview and zoom, press-and-hold gesture | CORRECTED 2026-11-29: exists on PC (card panel follows the pointer, `13k-cardpanel.js`; magnifier button and zoom on every card). Missing: press-and-hold on a phone (replaced by the magnifier on purpose, v0.31) | L |
 | U6 | Cost preview before paying (what stays in the Reserve) | PARTLY exists: the hand menu says "You pay N (after reduction)" and the Pay button shows the cost; missing: what stays in the Reserve after paying | L |
-| U7 | Keyboard and gamepad control of the arena with on-screen prompts | Keyboard shortcuts in a few screens only | M |
-| U8 | Haptics on a phone | None | L |
-| U9 | Music with a custom picker; low-time warning, turn-attention sound, decision ping | Sound effects only (`13e-host.js`) | M |
-| U10 | Arena look settings (environment, floating shapes, cursor particles), 3D arena | None | L |
+| U7 | Keyboard and gamepad control of the arena with on-screen prompts | Keyboard shortcuts in a few screens only | M | **Part done, unreleased:** gamepad (A/B/X/Y/Start); no on-screen prompts, no arena keyboard focus.
+| U8 | Haptics on a phone | None | L | **Done, unreleased** (`14k-comfort.js`).
+| U9 | Music with a custom picker; low-time warning, turn-attention sound, decision ping | Sound effects only (`13e-host.js`) | M | **Part done, unreleased:** low-time warning tone and hidden-tab chime; no music picker.
+| U10 | Arena look settings (environment, floating shapes, cursor particles), 3D arena | None | L | **Not planned (2026-11-29):** decoration; conflicts with the no-redesign rule.
 | U11 | Draw-odds panel (E1) | None | H |
 | U12 | Famous decks list with cache; deck history stats per deck (rate, windows); export match history | Prebuilt decks only; stats per colour | M | **Part done, unreleased:** per-deck stats and CSV export (`14i-history.js`); famous decks not done (no data in the repo).
 | U13 | Replay library: share link, timeline of events, annotations, voice notes, video recording | Replay viewer of the last 3 matches | M | **Part done, unreleased:** kept-replay library (`14j-replay-keep.js`); no annotations, voice, video or share link.
@@ -52,7 +52,7 @@ report package (`reportPackage`).
 | U20 | Device handoff by QR code (continue a match on the phone) | None | L |
 | U21 | Home cards: resume match, next match, decks, boosters, public replays | Hero and card of the day | M |
 | U22 | Account: avatar crop dialog, preferences synced to the account, deck history | Fixed avatar list, local profile | L |
-| U23 | Beta banner and browser support notice | None | L |
+| U23 | Beta banner and browser support notice | None | L | **Part done, unreleased:** browser support bar; no beta banner.
 | U24 | Skip "nothing to do" steps automatically | No auto-skip existed (checked 2026-11-29) | M | **Done, unreleased**: Attack Step only (`14h-autoskip.js`, setting Off by default)
 
 ## C. The plan (PvP paused; each phase ends with tests and one release)
