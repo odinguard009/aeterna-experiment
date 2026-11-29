@@ -5,6 +5,11 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
 ## Unreleased (owner ordered no push and no release until he says so, 2026-11-29)
+- **CPU decision audit (Aegis function E4).** A debug switch that records why the CPU chose what it chose: `cpuAuditOn(true)` starts a log, `cpuAuditLog()` returns it (also on `window.BS`). Each play, attack and block choice pushes `{k, seat, turn, pick, slip, cands}` with up to 5 scored candidates, best first (`slip` = the choice came from the CPU's deliberate mistake roll, so the pick need not be the best). Read-only: no random number is drawn and no answer changes. Code in `packages/engine/src/09a-cpu-eval.js`.
+- Tests: `tests/unit/cpu_audit.test.mjs` (record shape and ordering over a whole match; identical hash, winner and turn with and without the audit on 2 seeds; off by default).
+- Not done / not checked: the audit covers play, attack and block only (not payments, Burst/Flash choices or the smart CPU's extra look-ahead); no screen to read the log yet (console / headless only); not wired into `cpu_bench`.
+- Revert: revert the commit.
+
 - **Match clock (Aegis function E3).** Settings > Game > Match clock: Off / 10 / 20 / 30 minutes, a time bank for your whole side, +10 s each time you end a turn. The chip (stopwatch icon, top right) runs only on your own turn while no question or dialog is open; at zero the match is lost on time (same exit as Concede). Off by default. Pure engine part `packages/engine/src/05e-clock.js` (`clockNew/Start/EndTurn/Pause/Resume/Left/Expired`, time passed in, no timers).
 - Tests: `tests/unit/match_clock.test.mjs` (5 tests: running seat only, bonus and cap, pause/resume, expiry and no negative bank, empty bank gets no bonus). Screenshots checked on PC and phone (the chip sits where the turn timer chip sits; on phone it covers the Trash cell, and moves left of the turn timer when both are on).
 - Not done / not checked: only your seat is clocked (the CPU answers instantly); a timeout is not stored in History (Concede is not either); not tested in a long real match or on a real phone; the pause rule for a hidden browser tab is not handled (the bank keeps counting while the tab is open and the clock is running on your turn).

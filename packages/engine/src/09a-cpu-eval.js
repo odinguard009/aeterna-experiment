@@ -46,11 +46,23 @@ let FUZZ = {};
    G.cpuRev (rules revision, kept in records): 1 = before 2026-11-15 (Easy slips, legacy guard without lethal defence), 2 = v0.237.0, 3 = the human Brave stay prompt (BRAVE_STAY), 4 = Imagine Brave rules (isImagine, 06b-brave.js), 5 = Imagine side choice (askBraveSide), 6 = both players' triggers of one moment in one pool (fireFxBoth).
    A record without cpuRev replays as 1, so old records replay as they were played. */
 const cpuSlips = p => !!(G && G.cpuRev < 2 && G.lvl === 'easy' && p.cpu && p.key === 'opponent' && rng() < 0.3);
+/* DECISION AUDIT (2026-11-29, Aegis function E4): a debug switch that records why the CPU chose what it chose. cpuAuditOn(true) starts a log;
+   every play / attack / block choice then pushes {k, seat, turn, pick, slip, cands: [{n, sc}]} (candidates best first, at most 5). Read-only: it
+   draws no random number and changes no answer, so a match plays out the same with or without it. */
+let CPU_AUDIT = null;
+function cpuAuditOn(on) { CPU_AUDIT = on ? [] : null; return CPU_AUDIT; }
+function cpuAuditLog() { return CPU_AUDIT; }
+function auditPush(k, p, pick, slip, scored) {
+  if (!CPU_AUDIT) return;
+  const nm = x => (x && (x.name || (CARDS[x.id] || {}).name)) || String((x && x.id) || '?');
+  CPU_AUDIT.push({ k, seat: p.key, turn: (typeof G !== 'undefined' && G) ? G.turnNo : 0, pick: pick ? nm(pick) : null, slip, cands: scored.slice().sort((a, b) => b.sc - a.sc).slice(0, 5).map(e => ({ n: nm(e.x), sc: Math.round(e.sc * 1000) / 1000 })) });
+}
 function fuzzPick(p, opts) { if (!p || !opts.length || (!FUZZ[p.key] && !cpuSlips(p))) return undefined; const i = Math.floor(rng() * (opts.length + 1)); return i < opts.length ? opts[i] : null; }
 function cpuPlayChoice(p, opts) {
-  const fz = fuzzPick(p, opts); if (fz !== undefined) return fz;
-  let best = null;
-  for (const h of opts) { const sc = cpuPlayScore(p, h); if (sc > 0 && (!best || sc > best.sc)) best = { h, sc }; }
+  const fz = fuzzPick(p, opts); if (fz !== undefined) { if (CPU_AUDIT) auditPush('play', p, fz, true, opts.map(h => ({ x: h, sc: cpuPlayScore(p, h) }))); return fz; }
+  let best = null; const aud = CPU_AUDIT ? [] : null;
+  for (const h of opts) { const sc = cpuPlayScore(p, h); if (aud) aud.push({ x: h, sc }); if (sc > 0 && (!best || sc > best.sc)) best = { h, sc }; }
+  if (aud) auditPush('play', p, best && best.h, false, aud);
   return best ? best.h : null;
 }
 /* lethal check: even if every ready blocker stops one of the attackers with the most symbols, the rest finish the opponent */
@@ -111,12 +123,13 @@ function legacyAttackScore(p, a, W) {
 function cpuAttackChoice(p) {
   const ready = p.spirits.filter(s => !s.exhausted && !cantAttack(p, s) && abTaxOK(p, s)).sort((a, b) => bpOf(b) - bpOf(a));
   if (!ready.length) return null;
-  const fz = fuzzPick(p, ready); if (fz !== undefined) return fz;
+  const fz = fuzzPick(p, ready); if (fz !== undefined) { if (CPU_AUDIT) auditPush('attack', p, fz, true, ready.map(a => ({ x: a, sc: cpuAttackScore(p, a) }))); return fz; }
   if (cpuLethal(p)) return ready.slice().sort((a, b) => symOf(b) - symOf(a) || bpOf(b) - bpOf(a))[0];
   const W = cpuW(p), keep = guardNeed(p, W);
   if (ready.length <= keep) return null;
-  let best = null;
-  for (const a of ready) { const sc = cpuAttackScore(p, a, W); if (sc > 0 && (!best || sc > best.sc)) best = { a, sc }; }
+  let best = null; const aud = CPU_AUDIT ? [] : null;
+  for (const a of ready) { const sc = cpuAttackScore(p, a, W); if (aud) aud.push({ x: a, sc }); if (sc > 0 && (!best || sc > best.sc)) best = { a, sc }; }
+  if (aud) auditPush('attack', p, best && best.a, false, aud);
   return best ? best.a : null;
 }
 /* Block: compare taking the hit with each blocker; returns the best blocker or null (take the hit) */
@@ -129,15 +142,17 @@ function cpuBlockScore(d, att, b, W = cpuW(d)) {
 function cpuChooseBlock(d, att) {
   const blockers = d.spirits.filter(s => canBlockState(d, s));
   if (!blockers.length) return null;
-  const fz = fuzzPick(d, blockers); if (fz !== undefined) return fz;
+  const fz = fuzzPick(d, blockers); if (fz !== undefined) { if (CPU_AUDIT) auditPush('block', d, fz, true, blockers.map(b => ({ x: b, sc: cpuBlockScore(d, att, b) }))); return fz; }
   const W = cpuW(d), lethalHit = symOf(att) >= d.life;
-  let best = null;
+  let best = null; const aud = CPU_AUDIT ? [] : null;
   for (const b of blockers) {
     let sc = cpuSmart(d) ? smartBlockScore(d, att, b, W) : cpuBlockScore(d, att, b, W);
     if (lethalHit) sc += 1000;                            // must block; the scores still prefer a winner, else the cheapest body
     else sc -= 0.01 * bpOf(b) / 1000;                     // equal value: block with the weaker one
+    if (aud) aud.push({ x: b, sc });
     if (!best || sc > best.sc) best = { b, sc };
   }
+  if (aud) auditPush('block', d, best && best.sc > 0 ? best.b : null, false, aud);
   return best && best.sc > 0 ? best.b : null;
 }
 function setCpuProfile(name, side) {
