@@ -21,3 +21,15 @@ for (const [view, btn, tb] of [['view-library', '#lib-min', '#lib-tbar'], ['view
     await ctx.close();
   });
 }
+
+test('Library remembers Hide filters across a reload, like the Deck Builder', async () => {
+  const ctx = await (await getBrowser()).newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const page = await ctx.newPage();
+  await page.goto(GAME_URL); await page.waitForFunction(() => !!window.BS);
+  await page.evaluate(async () => { BS.switchView('view-library'); await new Promise(r => requestAnimationFrame(() => setTimeout(r))); });
+  await page.click('#lib-min');
+  await page.reload(); await page.waitForFunction(() => !!window.BS);
+  await page.evaluate(async () => { BS.switchView('view-library'); await new Promise(r => requestAnimationFrame(() => setTimeout(r, 200))); });
+  assert.equal(await page.evaluate(() => document.getElementById('view-library').classList.contains('lib-min')), true);
+  await ctx.close();
+});

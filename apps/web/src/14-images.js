@@ -122,6 +122,7 @@ const LIBV = { list: [], from: -1, to: -1, cols: 0, rowH: 0, raf: 0, timer: 0, k
 const LIB_GAP = 16, LIB_BUF = 2;
 const libSetOf = id => String(id).replace(/-.*$/, '');
 const LIBF = { colors: new Set(), costs: new Set(), types: new Set(), groups: new Set(), bps: new Set(), cores: new Set(), fams: new Set(), icons: new Set(), rars: new Set(), collabs: new Set(), cmode: false, ffall: false, fq: '', family: '', complete: true, partly: false, alt: false, fmt: '', dd: '', sort: 'set', sortDir: 'asc', size: 'm', tab: 'cards', min: false };   // mockup toolbar state (v0.137.0)
+try { LIBF.min = localStorage.getItem('bse.libmin') === '1'; } catch (e) {}   // same memory as the Deck Builder's 'bse.dbmin'
 const LIB_SIZES = [['s', 'S', 8], ['m', 'M', 6], ['l', 'L', 4]];
 function libActive() { return LIBF.colors.size + LIBF.costs.size + LIBF.types.size + LIBF.groups.size + LIBF.bps.size + LIBF.cores.size + LIBF.fams.size + LIBF.icons.size + LIBF.rars.size + LIBF.collabs.size + (LIBF.family ? 1 : 0) + (LIBF.fmt ? 1 : 0) + ((($('lib-set') || {}).value) ? 1 : 0) + (($('lib-search') || {}).value ? 1 : 0); }
 function libFilter() {
@@ -182,7 +183,7 @@ function libTool(a, v) {
   else if (a === 'lib-ddclear') { ddPick(LIBF, v, true); LIBF.dd = ''; }
   else if (a === 'lib-f') { const [g, x] = v.split(':'), s = LIBF[g]; if (s) { if (s.has(x)) s.delete(x); else s.add(x); } }
   else if (a === 'lib-size') LIBF.size = v;
-  else if (a === 'lib-min') LIBF.min = !LIBF.min;
+  else if (a === 'lib-min') { LIBF.min = !LIBF.min; try { localStorage.setItem('bse.libmin', LIBF.min ? '1' : '0'); } catch (e) {} }
   else if (a === 'lib-tab') LIBF.tab = v === 'lore' ? 'lore' : 'cards';
   else if (a === 'lib-complete') { LIBF.complete = !LIBF.complete; if (LIBF.complete) LIBF.partly = false; }
   else if (a === 'lib-partly') { LIBF.partly = !LIBF.partly; if (LIBF.partly) LIBF.complete = false; }
