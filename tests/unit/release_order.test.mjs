@@ -48,8 +48,10 @@ test('RO06 the committed release-order files match the data (--check)', { skip }
   assert.equal(r.status, 0, r.stderr + r.stdout);
 });
 
-test('RO07 k_sweep --scope s0528 (default) lists only the active wave; --scope all is the old behaviour; a bad value exits', { skip }, () => {
-  const a = spawnSync('python3', ['tools/k_sweep.py', 'list', '--n', '400', '--chars', '9999', '--clauses', '99'], { encoding: 'utf8' });
+test('RO07 k_sweep default is s0528all (every post-BS60 wave); --scope s0528 lists only the active wave; --scope all is the old behaviour; a bad value exits', { skip }, () => {
+  const d0 = spawnSync('python3', ['tools/k_sweep.py', 'list', '--n', '0'], { encoding: 'utf8' });
+  assert.equal(d0.status, 0, d0.stderr); assert.match(d0.stderr, /scope s0528all: every wave/);
+  const a = spawnSync('python3', ['tools/k_sweep.py', 'list', '--scope', 's0528', '--n', '400', '--chars', '9999', '--clauses', '99'], { encoding: 'utf8' });
   assert.equal(a.status, 0, a.stderr); assert.match(a.stderr, /scope s0528: \S+ wave/);
   const active = py(`print(json.dumps(R.build()['activeWave']))`);
   const ids = [...a.stdout.matchAll(/^## (\S+)/gm)].map(m => m[1]);
