@@ -170,7 +170,7 @@ humanCan, legalityHTML, FX_KW_START, FX_LINE_STOP, TPL_NAMES, descVersions, desc
 ## apps/web/src/12-zones.js (138 lines, ~3.1k tokens) — ZONES, LOG, RULES COVERAGE
 openZoneModal, fieldFxRows, fxCondText, openFieldFx, openLogModal, showRules
 
-## apps/web/src/13-render.js (465 lines, ~12.1k tokens) — RENDERING
+## apps/web/src/13-render.js (465 lines, ~12.2k tokens) — RENDERING
 fitHand, fitNxTags, nameHTML, isPC, applyLayout, _rz, colorVar, cardColors, isMulti, colorSty, symSlices, symCount, isUltimate, cardCls, rebMark, symBadgeHTML, HAND_TYPE_RANK, sortedHand, handCardHTML, gemsHTML, coreTagHTML, fieldCardHTML, rowHTML, burstAreaHTML, soulAreaHTML, PILL_FULL, SLOT_G, fieldSlots, fieldAreaHTML, zoneBox, pv, zoneChip, trashBox, pileHTML, lifePlate, resPlate, STEP_WARN, stepTargets, stepWarn, stepClick, SLEEVE_TINTS, SLEEVE_MUL, sleeveMul, CORE_LOOKS, SOUL_GLOW, deckLook, coreVars, SLEEVE_IMG, CARD_BACK_URL, loadCardBack, sleeveSrc, cssUrl, sleeveImgCss, applyLook, hintText, SHOW_SIDE, sideFmtStd, sideHidden, renderBoard, fitGems, render, CUE, fxCueReset, aeRibbon, aeStrip, fxCues, LOG_OPEN, updateLogDrawer, toggleFullscreen, toggleLog, magBtnHTML, liveStatusHTML, HIST_KEY, HISTORY, recordMatch, histHTML, lifeTxt, switchView, renderSettings, renderLobby
 
 ## apps/web/src/13a-deckbuilder.js (573 lines, ~14.3k tokens) — DECK BUILDER (v0.53.0 redesign; list performance from v0.52.1)
@@ -251,7 +251,7 @@ ALIVE_ANIMS, aliveRun, fieldEl, aliveBurst, animAlive, aliveIdle
 ## apps/web/src/13z-why.js (42 lines, ~1.3k tokens) — v0.228.0 (CrossOver gap plan, D3/D6): "why did that happen?" for the game log.
 LOG_WHY, whyFor, logRowsHTML, whyToggle
 
-## apps/web/src/14-images.js (345 lines, ~7.6k tokens) — CARD IMAGES
+## apps/web/src/14-images.js (346 lines, ~7.7k tokens) — CARD IMAGES
 IMG, IDB, normKey, idbOpen, idbTx, setImg, loadImages, shrinkImage, stripExt, findCardByFile, fileCandidates, cardsByKey, ambiguousMsg, findCardByKey, importImages, clearImages, IMG_BAD, ART_REV, cardImgSrc, imgCls, imgSty, refreshViews, libMsg, renderLibrary, LIBV, LIB_GAP, libSetOf, LIBF, LIB_SIZES, libActive, libFilter, libBar, libMenu, libTool, altBadgeHTML, libCardHTML, libWindow, renderLibraryGrid, libScroll, libSearchInput, deckToText, textToDeck, downloadText, readFileText, libAction
 
 ## apps/web/src/14a-quiz.js (99 lines, ~4.2k tokens) — v0.228.0 (CrossOver gap plan, D4): RULES QUIZ on the Learn page. 63 multiple-choice questions in three levels, written in our own words from
@@ -271,6 +271,9 @@ GAUNTLET_KEY, GAUNTLET, GAUNT, gauntletLoad, gauntletSave, gauntletDecks, gauntl
 
 ## apps/web/src/14f-timer.js (46 lines, ~1k tokens) — v0.228.0 (CrossOver gap plan, D12): TURN TIMER (Settings > Turn timer: Off / 60 / 120 / 180 s). It counts down your own turn in a small chip in the
 TMR, timerOn, timerTick, MCLK_BONUS, MCLK, mclkTick
+
+## apps/web/src/14g-drag.js (41 lines, ~0.8k tokens) — v0.244 (unreleased, Aegis function U2): DRAG TO PLAY. Press a card in your hand and drag it up (about 70 px, more upward than sideways); when you let go
+DRAGP, DRAGP_PX, dragPlayAction, dragPlayEnd
 
 ## packages/engine/src/15-match.js (77 lines, ~2k tokens) — MATCH START / END
 closeMatch, startNewGame, matchSummary

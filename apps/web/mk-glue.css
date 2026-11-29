@@ -860,3 +860,11 @@ html.layout-mobile #view-playmat .burst-area .ba-title,html.layout-mobile #view-
 .mk .drow .n{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.1;text-align:left}}
 @media (max-width:340px){html:not(.layout-pc) #db-dk-list .drow .thumb{display:none}}   /* the name opens the same card info */
 @media (max-width:340px){.mk .btool .r2 .chip{font-size:.84em!important;padding-left:6px!important;padding-right:6px!important}}
+
+/* drag to play (U2): vertical drags stay with the page script, sideways ones scroll the hand */
+#view-playmat .hand-area [data-a="hand"]{touch-action:pan-x}
+#view-playmat .hand-area .tcg-card.dp-on{transition:none!important;position:relative;box-shadow:0 8px 24px #000a;opacity:.95}
+#view-playmat .hand-area .tcg-card.dp-ready{outline:2px solid #3ddc97;box-shadow:0 0 18px #3ddc97aa}
+body.dp-active{cursor:grabbing;user-select:none}
+body.dp-active .hand-area, body.dp-active .hand-area *{overflow:visible!important}
+body.dp-active #view-playmat{overflow:visible}

@@ -31,7 +31,7 @@ report package (`reportPackage`).
 | # | Aegis function | Aeterna today | Pri |
 | --- | --- | --- | --- |
 | U1 | Take back a move (needs E2), shown as a button when enabled | None | H |
-| U2 | Drag a card to play it (`dragIntents`) | None (tap menus only) | H |
+| U2 | Drag a card to play it (`dragIntents`) | None (tap menus only) | H | **Done, unreleased** (`14g-drag.js`; mouse tested, real touch not)
 | U3 | Legal-target glow, decision rail, effect source marks and active-effect badges in the inspector | Only in Learning Hints / effect panel | H |
 | U4 | Card confirmation mode (never / only costly / always) | None | H | Note 2026-11-29: a hand tap already opens a menu with the card and its actions (`openHandModal`), so U4 only makes sense together with U2 (drag to play).
 | U5 | Card hover preview and zoom, press-and-hold gesture | None found | H |
