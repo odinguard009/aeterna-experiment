@@ -90257,6 +90257,12 @@
   "K_BRAVE",
   "K_BURST"
  ],
+ "SD06-013": [
+  "A_DRAW",
+  "K_BRAVE",
+  "K_BURST",
+  "T_SUMMONED"
+ ],
  "SD06-014": [
   "A_RETURN_TRASH",
   "A_TRASH_TO_RESERVE",
@@ -90884,6 +90890,10 @@
   "T_ALLY_SUMMONED",
   "T_MIRAGE_LIFE"
  ],
+ "SD22-016": [
+  "A_EXHAUST",
+  "K_BURST"
+ ],
  "SD22-X01": [
   "A_BP_PLUS",
   "A_EXHAUST",
@@ -91080,6 +91090,10 @@
   "S_MUST_BLOCK",
   "T_ATTACKS",
   "T_SUMMONED"
+ ],
+ "SD25-006": [
+  "A_DRAW",
+  "K_BURST"
  ],
  "SD25-X01": [
   "A_DESTROY_BP",
@@ -91524,10 +91538,19 @@
   "T_ATTACKS",
   "T_SUMMONED"
  ],
+ "SD33-010": [
+  "A_DESTROY_BP",
+  "C_LEVEL"
+ ],
  "SD33-011": [
   "A_SUMMON_FREE",
   "C_LEVEL",
   "M_OPTIONAL"
+ ],
+ "SD33-014": [
+  "A_DESTROY_BP",
+  "K_BURST",
+  "K_ULTIMATE"
  ],
  "SD33-X01": [
   "A_DESTROY_BP",
