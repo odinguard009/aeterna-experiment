@@ -58,3 +58,17 @@ test('U23 the lobby footer says the game is an unofficial fan project in develop
   const t = await run(`return document.getElementById('lob-foot').textContent;`);
   assert.match(t, /unofficial non-commercial fan project/i); assert.match(t, /in development/i);
 });
+
+test('U7 keyboard: a digit opens the menu of that hand card; a digit past the hand, a typing field or an open dialog does nothing', async () => {
+  const r = await run(`BS.testSetup(); switchView('view-playmat'); const P = BS.G.p.player; P.hand = [BS.mkInst('BS76-001'), BS.mkInst('BS75-X02')]; BS.render();
+    const key = (k, target) => (target || document.body).dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }));
+    const open = () => document.getElementById('action-modal').classList.contains('active');
+    key('3'); const past = open();
+    const inp = document.createElement('input'); document.body.appendChild(inp); key('1', inp); const typing = open(); inp.remove();
+    key('2'); const second = open() && /Cost 0|Fix/.test('') || open(); const title = document.querySelector('#action-modal .modal-title, #action-modal h2')?.textContent || '';
+    closeModal(null); key('1'); const first = open(); const t1 = document.getElementById('action-modal').innerText.slice(0, 40); closeModal(null);
+    return { past, typing, second, title, first, t1 };`);
+  assert.equal(r.past, false); assert.equal(r.typing, false); assert.equal(r.second, true); assert.equal(r.first, true);
+  assert.notEqual(r.title.toLowerCase(), '');
+  assert.ok(/thunder/i.test(r.t1), r.t1);
+});

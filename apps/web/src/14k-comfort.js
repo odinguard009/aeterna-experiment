@@ -4,6 +4,7 @@
       browser has navigator.vibrate (Android Chrome; iOS Safari has none, so nothing happens there).
    U9 WARNINGS: a short warning tone when your turn timer or match clock reaches its last seconds (plays only with Sound on) and a chime when it becomes
       your turn while the tab is hidden.
+   U7 KEYBOARD: the keys 1-9 open the menu of the nth hand card.
    U7 GAMEPAD: a connected gamepad drives the match: A = Next, B = close a dialog, X = take back, Y = game log, Start = Settings (standard mapping).
    U23 SUPPORT NOTICE: a dismissible bar when the browser lacks something the game needs (localStorage, IndexedDB, Promise, fetch, AudioContext is optional);
       the lobby footer also says the game is an unofficial fan project still in development (static text, not an overlay).
@@ -71,3 +72,15 @@ function padHintTick() {
   return true;
 }
 setInterval(() => { try { padHintTick(); } catch (e) { /* optional */ } }, 1000);
+
+/* U7 keyboard: in a match, the keys 1-9 open the menu of the nth card in your hand (the same menu a tap opens; a drag-free way to play from the keyboard) */
+function handKeyOpen(n) {
+  if (!G || G.over || G.watch || SIM || !$('view-playmat').classList.contains('active') || $('action-modal').classList.contains('active') || PICK || PEEK) return false;
+  const inst = G.p.player.hand[n - 1]; if (!inst) return false;
+  openHandModal(inst.uid); return true;
+}
+document.addEventListener('keydown', e => {
+  const t = /** @type {HTMLElement} */ (e.target), tag = t && t.tagName;
+  if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (/^[1-9]$/.test(e.key) && handKeyOpen(Number(e.key))) e.preventDefault();
+});
