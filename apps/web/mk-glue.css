@@ -840,6 +840,8 @@ html.layout-pc #view-playmat .nx-tag{left:auto;right:12px}
 .mk #db-colbtn,.mk #lib-colbtn,.mk #db-groups,.mk #lib-groups,.mk #db-sortbtn,.mk #lib-sortbtn,.mk #db-clear-f,.mk #lib-clear-f{display:contents}
 .mk .btool .r2 .chip{width:100%;min-width:0;justify-content:safe center;overflow:hidden;white-space:nowrap}
 .mk .btool .r2:last-child{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* Owner 2026-11-29: "Hide filters" must win over the !important grid above. Revert: delete this line. */
+#view-library.lib-min #lib-tbar .r2,#bld.db-min #db-tbar .r2{display:none!important}
 }
 /* Owner 2026-11-15 (phone): a long card name in the Deck Builder / Library grid hyphenates inside the card instead of running past its
    edge (a long word sets it smaller), and keeps clear of the status icon in the top-right corner. Revert: delete these two lines. */
