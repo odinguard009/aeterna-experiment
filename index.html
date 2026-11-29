@@ -4342,7 +4342,7 @@ async function chooseCard(c, L, title, text, optional) {
   /** @type {AskButton[]} */
   const buttons = ids.map(i => ({ label: CARDS[i].name, value: i }));
   if (optional) buttons.push({ label: 'Skip', cls: 'cancel', value: null });
-  const id = await ask({ title, peek: true, wide: true, html: text, cards: cardIds(ids), buttons });
+  const id = await ask({ title, peek: true, wide: true, html: text, cards: cardIds(ids), buttons }, c.p.key);
   if (id == null) return optional ? null : L[0];
   return L.find(x => x.id === id) || L[0];
 }
@@ -4578,7 +4578,7 @@ async function summonPaid(p, inst, opts) {                  // official: "summon
   const card = CARDS[inst.id]; let c = opts && opts.costN != null ? opts.costN : effCost(p, card); const L = minCores(card);
   if (opts && opts.viaShaman) { inst.viaShamanTurn = G.turnNo; if (card.shamanReduction) c = Math.max(0, c - (Object.values(card.reduction || {}).reduce((a, b) => a + b, 0))); }      // v201 Shamanism: fulfill all reduction symbols
   let plan = null;
-  if (wantPayChoice(p, c, L)) { plan = await askPayment(card, c, L); if (!plan) return false; }
+  if (wantPayChoice(p, c, L)) { plan = await askPayment(p, card, c, L); if (!plan) return false; }
   if (p.limbo === inst) p.limbo = null; trashSummonLock(p, inst); inst.viaDeck = p.deckSum === inst; p.deckSum = null;
   summon(p, inst, plan, opts); if (!(opts && opts.noTribute)) await tributePay(p, inst); io.view({ type: 'board' }); await wait(350);
   if (!G.over && fieldList(p).includes(inst)) await fireFx(p, 'SUMMONED', inst, opts && opts.noFx ? { noSelfFx: true } : undefined);
@@ -6327,7 +6327,7 @@ async function humanAccel(inst, idx, timing) {
   const p = G.p.player, x = { inst, idx, e: CARDS[inst.id].effects[idx] };
   if (!accelOK(p, inst, idx, timing)) return null;
   const c = accelCost(p, x.e); let plan = null;
-  if (wantPayChoice(p, c, 0)) { plan = await askPayment(CARDS[inst.id], c, 0); if (!plan) return null; }
+  if (wantPayChoice(p, c, 0)) { plan = await askPayment(p, CARDS[inst.id], c, 0); if (!plan) return null; }
   return { inst, idx, plan };
 }
 /* CPU: score an Accel effect for the current board (0 = not worth it) */
@@ -10141,7 +10141,7 @@ FX_ACTIONS.REVEAL_FLASH = {
         const u = await chooseCard(c, L, `✨ ${nm}`, `Use the Flash effect of a revealed card${a.free ? ' (no cost)' : ' (pay one cost)'}?`, true); if (!u) break;
         ch = await prepareHumanMagic(c.p, u, 'flash', true); if (!ch) break;
       }
-      if (a.pay1) { payCost(c.p, 1, wantPayChoice(c.p, 1, 0) ? await askPayment(CARDS[ch.inst.id], 1, 0) : null); }
+      if (a.pay1) { payCost(c.p, 1, wantPayChoice(c.p, 1, 0) ? await askPayment(c.p, CARDS[ch.inst.id], 1, 0) : null); }
       removeFrom(c.p.revealed, ch.inst); used++;
       await castMagic(c.p, ch); io.view({ type: 'board' });
     }
@@ -11847,10 +11847,10 @@ function validPlace(p, plan, L) {
   if (q.fsoul && (plan.fsoul === q.fsoul || !fieldList(p).some(f => f.uid === q.fsoul && f.soul && !isGW(f)))) return false;
   return n >= (L || 0);
 }
-async function askPayment(card, c, L) {
-  let plan = await decide('player', { kind: 'payment', card: card.id, cost: c, L: L || 0 });
-  if (plan && !validPayPlan(G.p.player, c, plan)) return cpuPaymentPlan(G.p.player, c, L || 0);
-  if (plan && plan.place && !validPlace(G.p.player, plan, L)) { plan = Object.assign({}, plan); delete plan.place; }
+async function askPayment(p, card, c, L) {      // the decision goes to the seat that pays (2026-11-29: it was always 'player', so a second human seat paid from the wrong Reserve)
+  let plan = await decide(p.key, { kind: 'payment', card: card.id, cost: c, L: L || 0 });
+  if (plan && !validPayPlan(p, c, plan)) return cpuPaymentPlan(p, c, L || 0);
+  if (plan && plan.place && !validPlace(p, plan, L)) { plan = Object.assign({}, plan); delete plan.place; }
   return plan;
 }
 const uniqById = L => { const seen = new Set(); return L.filter(x => (seen.has(x.id) ? false : (seen.add(x.id), true))); };
@@ -11880,7 +11880,7 @@ async function prepareHumanMagic0(p, inst, ctx, free) {
       soulMagic = v === 'soul';
     }
   }
-  if (!soulMagic && wantPayChoice(p, c, 0)) { plan = await askPayment(card, c, 0); if (!plan) return null; }
+  if (!soulMagic && wantPayChoice(p, c, 0)) { plan = await askPayment(p, card, c, 0); if (!plan) return null; }
   return { inst, target, plan, ctx, soulMagic, free };
 }
 async function humanFlashChoice(p, attKey, att, blk) {
@@ -11989,7 +11989,7 @@ async function intentSummon(p, inst) {
   const c = effCost(p, card), L = minCores(card);
   let plan = null;
   let hs = !!card.highSpeed && reserveTotal(p) >= c + L;   // paid from the Reserve only = a High Speed summon (official Q&A)
-  if (wantPayChoice(p, c, L)) { plan = await askPayment(card, c, L); if (!plan) return false; if (plan.fsoul || Object.keys(plan.by).length) hs = false; }
+  if (wantPayChoice(p, c, L)) { plan = await askPayment(p, card, c, L); if (!plan) return false; if (plan.fsoul || Object.keys(plan.by).length) hs = false; }
   if (!seatCan(p.key) || !p.hand.includes(inst)) return false;
   summon(p, inst, plan); inst.viaHS = hs; await tributePay(p, inst); boardView();
   await fireFx(p, 'SUMMONED', inst);
@@ -12008,7 +12008,7 @@ async function intentMirage(p, inst) {
   const c = card.mirage.cost; let plan = null;
   const zone = () => p.hand.includes(inst) ? p.hand : card.mirageNexus && card.mirageNexus.soul && p.soulState.includes(inst) ? p.soulState : null;      // v433 Sat: set from Soul State
   if (!zone()) return false;
-  if (wantPayChoice(p, c, 0)) { plan = await askPayment(card, c, 0); if (!plan) return false; }
+  if (wantPayChoice(p, c, 0)) { plan = await askPayment(p, card, c, 0); if (!plan) return false; }
   if (!seatCan(p.key) || !isMainStep() || !zone() || p.mirageSetThisTurn) return false;
   removeFrom(zone(), inst); inst.inSoulState = false; payCost(p, c, plan); checkDepletion(p);
   setBurst(p, inst, true); boardView();
@@ -12023,7 +12023,7 @@ async function intentBraveSummon(p, inst) {
   const t = fieldList(p).find(s => s.uid === uid);
   if (!t || !seatCan(p.key) || !p.hand.includes(inst) || !braveFits(inst, t)) { boardView(); return false; }
   const c = effCost(p, card); let plan = null;
-  if (wantPayChoice(p, c, 0)) { plan = await askPayment(card, c, 0); if (!plan) { boardView(); return false; } }
+  if (wantPayChoice(p, c, 0)) { plan = await askPayment(p, card, c, 0); if (!plan) { boardView(); return false; } }
   const side = await askBraveSide(p, inst);
   if (!seatCan(p.key) || !p.hand.includes(inst) || !braveFits(inst, t)) return false;
   braveSummon(p, inst, t, plan, side); boardView(); await braveSummonedFx(p, inst);

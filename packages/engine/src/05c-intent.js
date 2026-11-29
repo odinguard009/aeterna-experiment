@@ -74,7 +74,7 @@ async function intentSummon(p, inst) {
   const c = effCost(p, card), L = minCores(card);
   let plan = null;
   let hs = !!card.highSpeed && reserveTotal(p) >= c + L;   // paid from the Reserve only = a High Speed summon (official Q&A)
-  if (wantPayChoice(p, c, L)) { plan = await askPayment(card, c, L); if (!plan) return false; if (plan.fsoul || Object.keys(plan.by).length) hs = false; }
+  if (wantPayChoice(p, c, L)) { plan = await askPayment(p, card, c, L); if (!plan) return false; if (plan.fsoul || Object.keys(plan.by).length) hs = false; }
   if (!seatCan(p.key) || !p.hand.includes(inst)) return false;
   summon(p, inst, plan); inst.viaHS = hs; await tributePay(p, inst); boardView();
   await fireFx(p, 'SUMMONED', inst);
@@ -93,7 +93,7 @@ async function intentMirage(p, inst) {
   const c = card.mirage.cost; let plan = null;
   const zone = () => p.hand.includes(inst) ? p.hand : card.mirageNexus && card.mirageNexus.soul && p.soulState.includes(inst) ? p.soulState : null;      // v433 Sat: set from Soul State
   if (!zone()) return false;
-  if (wantPayChoice(p, c, 0)) { plan = await askPayment(card, c, 0); if (!plan) return false; }
+  if (wantPayChoice(p, c, 0)) { plan = await askPayment(p, card, c, 0); if (!plan) return false; }
   if (!seatCan(p.key) || !isMainStep() || !zone() || p.mirageSetThisTurn) return false;
   removeFrom(zone(), inst); inst.inSoulState = false; payCost(p, c, plan); checkDepletion(p);
   setBurst(p, inst, true); boardView();
@@ -108,7 +108,7 @@ async function intentBraveSummon(p, inst) {
   const t = fieldList(p).find(s => s.uid === uid);
   if (!t || !seatCan(p.key) || !p.hand.includes(inst) || !braveFits(inst, t)) { boardView(); return false; }
   const c = effCost(p, card); let plan = null;
-  if (wantPayChoice(p, c, 0)) { plan = await askPayment(card, c, 0); if (!plan) { boardView(); return false; } }
+  if (wantPayChoice(p, c, 0)) { plan = await askPayment(p, card, c, 0); if (!plan) { boardView(); return false; } }
   const side = await askBraveSide(p, inst);
   if (!seatCan(p.key) || !p.hand.includes(inst) || !braveFits(inst, t)) return false;
   braveSummon(p, inst, t, plan, side); boardView(); await braveSummonedFx(p, inst);

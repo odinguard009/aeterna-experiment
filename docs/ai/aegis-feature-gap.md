@@ -17,10 +17,15 @@ decision answered through the port, the engine's own `cpuAnswer` used as the scr
   through `io.decide(seat, ...)`. So a human opponent is a flag plus a host that answers for that seat.
 - With the flag flipped: 17 of 18 matches finished with 0 errors (decks red / mitra / red, seeds 1-6), and the
   opponent seat received human-flagged decisions in every one.
-- **1 of 18 failed** (red vs mitra, seed 6): `invariant: Negative core zone for Sim B`, while the same seed finished
-  clean with both seats CPU and with only the first seat human. Cause **not found**: it is either a real engine path
-  that treats `.cpu` as "auto-resolve" (there are 306 `p.cpu` and 55 `p.player` references), or an artefact of the
-  fallback answerer. P1 of the parity plan starts by finding out; PvP is not safe to build on before that.
+- **1 of 18 failed** (red vs mitra, seed 6): `invariant: Negative core zone for Sim B`. **Cause found and fixed
+  (2026-11-29, P0):** `askPayment` always sent the payment decision to the `'player'` seat. When the opponent
+  deployed a card from Soul State (`soulDeployOffer` -> `summonPaid`), the plan came from the player's Reserve and was
+  applied to the opponent's, whose Reserve went to -1. `askPayment` now takes the paying player (7 callers), and
+  `chooseCard` asks its own seat. Test: `tests/unit/two_human_seats.test.mjs` (fails without the fix, passes with it).
+- **Still open, same family:** `ask()`, `info()` and `pickFromField()` default to `'player'` when the caller names no
+  seat: 107 `ask(` calls name none. Each is a place where a second human would be asked about the wrong seat's
+  cards. P0 continues: route each by its acting player and add a guard test that fails when a decision names a seat
+  that is not the acting one.
 - Not tested: real human timing, disconnect in the middle of a decision, hidden-information leaks between the two
   seat frames (`views.mjs` filters per seat today, written for one human), the board flipped for seat 2.
 

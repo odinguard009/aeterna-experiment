@@ -99,10 +99,10 @@ function validPlace(p, plan, L) {
   if (q.fsoul && (plan.fsoul === q.fsoul || !fieldList(p).some(f => f.uid === q.fsoul && f.soul && !isGW(f)))) return false;
   return n >= (L || 0);
 }
-async function askPayment(card, c, L) {
-  let plan = await decide('player', { kind: 'payment', card: card.id, cost: c, L: L || 0 });
-  if (plan && !validPayPlan(G.p.player, c, plan)) return cpuPaymentPlan(G.p.player, c, L || 0);
-  if (plan && plan.place && !validPlace(G.p.player, plan, L)) { plan = Object.assign({}, plan); delete plan.place; }
+async function askPayment(p, card, c, L) {      // the decision goes to the seat that pays (2026-11-29: it was always 'player', so a second human seat paid from the wrong Reserve)
+  let plan = await decide(p.key, { kind: 'payment', card: card.id, cost: c, L: L || 0 });
+  if (plan && !validPayPlan(p, c, plan)) return cpuPaymentPlan(p, c, L || 0);
+  if (plan && plan.place && !validPlace(p, plan, L)) { plan = Object.assign({}, plan); delete plan.place; }
   return plan;
 }
 const uniqById = L => { const seen = new Set(); return L.filter(x => (seen.has(x.id) ? false : (seen.add(x.id), true))); };
@@ -132,7 +132,7 @@ async function prepareHumanMagic0(p, inst, ctx, free) {
       soulMagic = v === 'soul';
     }
   }
-  if (!soulMagic && wantPayChoice(p, c, 0)) { plan = await askPayment(card, c, 0); if (!plan) return null; }
+  if (!soulMagic && wantPayChoice(p, c, 0)) { plan = await askPayment(p, card, c, 0); if (!plan) return null; }
   return { inst, target, plan, ctx, soulMagic, free };
 }
 async function humanFlashChoice(p, attKey, att, blk) {

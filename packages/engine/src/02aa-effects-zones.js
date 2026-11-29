@@ -20,7 +20,7 @@ async function chooseCard(c, L, title, text, optional) {
   /** @type {AskButton[]} */
   const buttons = ids.map(i => ({ label: CARDS[i].name, value: i }));
   if (optional) buttons.push({ label: 'Skip', cls: 'cancel', value: null });
-  const id = await ask({ title, peek: true, wide: true, html: text, cards: cardIds(ids), buttons });
+  const id = await ask({ title, peek: true, wide: true, html: text, cards: cardIds(ids), buttons }, c.p.key);
   if (id == null) return optional ? null : L[0];
   return L.find(x => x.id === id) || L[0];
 }
