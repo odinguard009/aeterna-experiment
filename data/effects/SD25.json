@@ -34,14 +34,17 @@
  },
  {
   "id": "SD25-006",
-  "fxComplete": true,
+  "fxComplete": false,
   "magic": {
    "timing": [
     "FLASH"
    ],
    "effect": "DESTROY_BP_LE",
    "value": 4000
-  }
+  },
+  "residual": [
+   "Burst (after your Spirit is destroyed by the Opponent): draw two cards, then pay the cost to activate the Flash effect"
+  ]
  },
  {
   "id": "SD25-007",

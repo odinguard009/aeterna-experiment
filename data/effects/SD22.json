@@ -134,7 +134,7 @@
  },
  {
   "id": "SD22-016",
-  "fxComplete": true,
+  "fxComplete": false,
   "magic": {
    "timing": [
     "FLASH"
@@ -147,6 +147,9 @@
      "n": 1
     }
    ]
-  }
+  },
+  "residual": [
+   "Burst (after your Life is reduced): exhaust an opposing Spirit, then pay the cost to activate the Flash effect"
+  ]
  }
 ]

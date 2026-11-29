@@ -43,14 +43,17 @@
  },
  {
   "id": "SD06-013",
-  "fxComplete": true,
+  "fxComplete": false,
   "magic": {
    "timing": [
     "MAIN"
    ],
    "effect": "DRAW",
    "value": 2
-  }
+  },
+  "residual": [
+   "Burst (after an opposing Spirit/Brave's When Summoned effect resolves): draw two cards, then pay the cost to activate the Main effect"
+  ]
  },
  {
   "id": "SD06-015",

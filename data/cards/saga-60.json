@@ -47222,7 +47222,7 @@
   "image": "SD06-013.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "magic": {
@@ -47231,7 +47231,10 @@
    ],
    "effect": "DRAW",
    "value": 2
-  }
+  },
+  "residual": [
+   "Burst (after an opposing Spirit/Brave's When Summoned effect resolves): draw two cards, then pay the cost to activate the Main effect"
+  ]
  },
  {
   "id": "SD06-014",
@@ -54439,7 +54442,7 @@
   "image": "SD22-016.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "U",
   "magic": {
@@ -54454,7 +54457,10 @@
      "n": 1
     }
    ]
-  }
+  },
+  "residual": [
+   "Burst (after your Life is reduced): exhaust an opposing Spirit, then pay the cost to activate the Flash effect"
+  ]
  },
  {
   "id": "SD22-X01",
@@ -56058,7 +56064,7 @@
   "image": "SD25-006.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "R",
   "magic": {
@@ -56067,7 +56073,10 @@
    ],
    "effect": "DESTROY_BP_LE",
    "value": 4000
-  }
+  },
+  "residual": [
+   "Burst (after your Spirit is destroyed by the Opponent): draw two cards, then pay the cost to activate the Flash effect"
+  ]
  },
  {
   "id": "SD25-007",

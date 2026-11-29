@@ -52,6 +52,9 @@ def audit():
         t = re.sub(r'\{\{[^}]*\}\}', '', re.sub(r'\([^)]*\)', '', c.get('text', ''))).strip()
         if len(t) > 15 and re.search(r"\[LV|When |Flash|Burst|Main|Destroy|Draw|Discard|BP|core|Soul|can't|unaffected", t, re.I) and not re.search(r'also treated as|as well as', t):
             bad.setdefault(c['id'], ['no effect data'])
+    for c in cards:   # class C: the text prints a Burst but the card has no burst data
+        if c.get('fxComplete') is not False and re.search(r'\{\{Burst\|', c.get('text', '')) and not c.get('burst'):
+            bad.setdefault(c['id'], ['burst'])
     return n, bad
 
 if __name__ == '__main__':
