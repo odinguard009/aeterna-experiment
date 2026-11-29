@@ -9,9 +9,9 @@ after(async () => { await g.page.close(); await closeBrowser(); });
 const run = body => g.page.evaluate(`(async () => { ${body} })()`);
 const idx = name => `LEARN_CHAPS.findIndex(c => c[0] === '${name}')`;
 
-test('U18 the three practice chapters have a Practice button, the others do not', async () => {
+test('U18 the four practice chapters have a Practice button, the others do not', async () => {
   const r = await run(`return LEARN_CHAPS.map((c, i) => [c[0], !!practiceOf(i)]).filter(x => x[1]).map(x => x[0]);`);
-  assert.deepEqual(r, ['Summoning', 'Level up', 'Attacking']);
+  assert.deepEqual(r, ['Summoning', 'Level up', 'Attacking', 'Magic']);
 });
 test('U18 Summoning: the board opens, the goal is open until the Spirit is summoned, then the chapter is marked done', async () => {
   const r = await run(`localStorage.removeItem(LEARN_KEY); const i = ${idx('Summoning')}; const started = practiceStart(i);
@@ -40,4 +40,19 @@ test('U18 Exit leaves the board, removes the bar and keeps the chapter open', as
   const r = await run(`localStorage.removeItem(LEARN_KEY); const i = ${idx('Summoning')}; practiceStart(i); practiceExit();
     return { bar: !!document.getElementById('practice-bar'), g: BS.G === null || BS.G === undefined, done: learnDone().includes(i), learn: document.getElementById('view-howto').classList.contains('active') };`);
   assert.deepEqual(r, { bar: false, g: true, done: false, learn: true });
+});
+
+test('U18 Magic: casting the Magic card from the hand meets the goal', async () => {
+  const r = await run(`practiceExit(); localStorage.removeItem(LEARN_KEY); const i = ${idx('Magic')}; practiceStart(i);
+    const P = BS.G.p.player, inst = P.hand[0]; practiceTick(); const early = learnDone().includes(i);
+    BS.sendIntent({ type: 'cast', uid: inst.uid }); await new Promise(r => setTimeout(r, 1200)); practiceTick();
+    return { early, left: !P.hand.some(h => h.id === 'BS01-132'), done: learnDone().includes(i) };`);
+  assert.deepEqual(r, { early: false, left: true, done: true });
+});
+test('U18 the Why? button opens the briefing and the chapter text; a finished practice has no Why? button', async () => {
+  const r = await run(`practiceExit(); practiceStart(${idx('Summoning')}); const has = !!document.querySelector('#practice-bar [data-a="practice-read"]'); practiceRead();
+    const t = document.getElementById('action-modal').innerText; closeModal(null);
+    const P = BS.G.p.player; await BS.sendIntent({ type: 'summon', uid: P.hand[0].uid }); practiceTick();
+    return { has, brief: /Summoning puts a Spirit/.test(t), chapter: /Chapter 5/.test(t), after: !!document.querySelector('#practice-bar [data-a="practice-read"]') };`);
+  assert.deepEqual(r, { has: true, brief: true, chapter: true, after: false });
 });

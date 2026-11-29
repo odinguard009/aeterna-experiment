@@ -102,6 +102,7 @@ document.addEventListener('click', e => {
   else if (a === 'pf-avatars') avatarDialog();
   else if (a === 'learn-open') learnOpen(Number(v));
   else if (a === 'practice-exit') practiceExit();
+  else if (a === 'practice-read') practiceRead();
   else if (a === 'quiz') quizPlay(Number(v));
   else if (a === 'tut-start') tutStart();
   else if (a === 'tut-skip') tutSkip();

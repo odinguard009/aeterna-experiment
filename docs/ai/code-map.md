@@ -287,8 +287,8 @@ KEEP_KEY, replayKeepLoad, replayKeepStore, replayKeepAdd, replayKeepSetNote, rep
 ## apps/web/src/14k-comfort.js (73 lines, ~1.4k tokens) — v0.244 (unreleased, Aegis functions U7, U8, U9, U23): COMFORT. Display and input only; the rules and the port record are untouched.
 HAPTIC_PATTERN, hapticFor, WARNED, warnOnce, ATTN, attentionTick, PAD_MAP, PAD_DOWN, padAct, padTick, supportMissing, supportNotice, padHintTick
 
-## apps/web/src/14l-practice.js (43 lines, ~0.9k tokens) — v0.244 (unreleased, Aegis function U18): PRACTICE BOARDS in Learn. A chapter with a practice (Summoning, Level up, Attacking) gets a "Practice" button: it
-PRACTICE, PRAC, practiceOf, practiceBar, practiceStart, practiceExit, practiceTick
+## apps/web/src/14l-practice.js (48 lines, ~1.2k tokens) — v0.244 (unreleased, Aegis function U18): PRACTICE BOARDS in Learn. A chapter with a practice (Summoning, Level up, Attacking, Magic) gets a "Practice" button: it
+PRACTICE, PRAC, practiceOf, practiceBar, practiceStart, practiceRead, practiceExit, practiceTick
 
 ## apps/web/src/14m-resume.js (31 lines, ~0.7k tokens) — v0.244 (unreleased, Aegis function U21): RESUME AN UNFINISHED MATCH. After every board action of a plain offline match against the CPU the match's port
 RESUME_KEY, resumeSaveable, resumeSave, resumeClear, resumeLoad, resumeGo, resumeHomeHTML
@@ -302,5 +302,5 @@ closeMatch, startNewGame, matchSummary
 ## packages/engine/src/15b-replay.js (164 lines, ~3.7k tokens) — REPLAY RECORDS (v0.85.0, phase F4 = monorepo step M4 part 1; docs/ai/monorepo-plan.md "Design" 2)
 newPortRecord, portRecord, boardSnapshot, reportPackage, runPortRecord, takeBack, resumeMatch, replayInto, viewerReplayOf
 
-## apps/web/src/16-events.js (396 lines, ~8.7k tokens) — EVENTS (delegation)
+## apps/web/src/16-events.js (397 lines, ~8.7k tokens) — EVENTS (delegation)
 hScrollable, HDRAG, GAME_ACTS, gameAct, replayOf, lastReplay, runReplay, loadScenario, testSetup, defBuiltin, BOOT_SPLASH_MS, LOADER_TPL, showLoading, hideLoading, toggleFullscreen, scenarioFromHash
