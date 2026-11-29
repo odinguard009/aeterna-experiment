@@ -45,10 +45,10 @@ report package (`reportPackage`).
 | U13 | Replay library: share link, timeline of events, annotations, voice notes, video recording | Replay viewer of the last 3 matches | M |
 | U14 | Bug forum and in-app feedback with the replay attached; "My feedback" | Report form (GitHub issue) with the report package | M |
 | U15 | Notifications (bell, inbox, open target) | None | M |
-| U16 | Pack opening simulator with progress and best-pull | None | L |
-| U17 | Story battles with fixed decks and characters | Gauntlet (8 opponents) | L |
+| U16 | Pack opening simulator with progress and best-pull | Dropped by the owner (2026-11-29): not planned | - |
+| U17 | Story battles with fixed decks and characters | Dropped by the owner (2026-11-29): not planned | - |
 | U18 | Lessons with a briefing, rule references and practice boards | 26 text chapters, quiz, guided match | M |
-| U19 | 11 languages, card text per locale | English only | M |
+| U19 | 11 languages, card text per locale | Dropped by the owner (2026-11-29): not planned | - |
 | U20 | Device handoff by QR code (continue a match on the phone) | None | L |
 | U21 | Home cards: resume match, next match, decks, boosters, public replays | Hero and card of the day | M |
 | U22 | Account: avatar crop dialog, preferences synced to the account, deck history | Fixed avatar list, local profile | L |
@@ -64,8 +64,8 @@ report package (`reportPackage`).
 4. **Feedback and replays (U13, U14, E7).** Replay library and timeline, share file, report with the replay; the
    server sink stays optional.
 5. **Comfort (U7, U8, U9, U10, U23).** Keyboard and gamepad, haptics, music and warnings, arena look.
-6. **Content (U16, U17, U18, E5).** Pack opening, story on the Gauntlet, lessons with practice boards, portraits.
-7. **Reach (U19, U15, U20, U21, U22).** Languages with Indonesian first, notifications, handoff, home cards, account.
+6. **Content (U18, E5).** Lessons with practice boards, portraits. (Pack opening U16 and story battles U17 are dropped by the owner, 2026-11-29.)
+7. **Reach (U15, U20, U21, U22).** Notifications, handoff, home cards, account. (Languages U19 is dropped by the owner, 2026-11-29; the UI stays English.)
 Order inside a phase follows value and dependency; any item that needs the server waits for hosting (owner decision).
 
 ## D. Open

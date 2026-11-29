@@ -4,6 +4,8 @@ Owner request, 2026-11-29: study all of Aegis, list everything that can be imita
 handles licence and copyright questions; this plan does not discuss them. Builds on `aegis-parity-plan.md` (phases,
 hosting) and `aegis-feature-gap.md` (37-item list, engine spike).
 
+**2026-11-29 (owner): pack opening, story battles on the Gauntlet and languages are dropped from the plan (map rows and phases P8 and the pack/story part of P9 below are not planned).**
+
 **2026-11-29 update: PvP, social, ranked and tournaments are paused after v0.241.0. Engine functions and player facilities come first; the order is in `aegis-missing-functions.md`.**
 
 ## What was read (and what was not)
@@ -76,9 +78,9 @@ test (positive + negative), one release. A task that fails twice is dropped and 
 - **P7 Competitive.** Read `api/src/ranked` fully and docs/RANKED.md. Build: ranked BO1 queue with Aegis' numbers
   (Elo K=32, start 1000, widening window), seasons of 56 days, tiers, loss reports with judge review, roles
   (`admin`, `judge`). Tournaments only after this works.
-- **P8 Languages.** Read `i18n/I18nProvider.tsx` and the namespace layout. Build the locale layer with Indonesian and
+- **P8 Languages.** Dropped by the owner (2026-11-29); the UI stays English.
   English first; card text per locale follows the card-data order in CLAUDE.md.
-- **P9 Content and learning.** Pack opening simulator, story battles on the Gauntlet, practice boards in Learn,
+- **P9 Content and learning.** (Pack opening and story battles dropped, 2026-11-29.) Practice boards in Learn,
   replay library with annotations, bug forum with the replay attached, achievements per locale.
 - **P10 Operations.** Single process until load shows otherwise (hosting decision in the parity plan).
 
