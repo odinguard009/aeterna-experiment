@@ -140,3 +140,15 @@ test('API09 /api/config reports the ws endpoint and whether Discord sign-in is o
     await new Promise((res) => srv.close(res));
   }
 });
+
+test('login link is never handed back on an https origin without a mailer (and no account is created)', async () => {
+  const st = memoryStore(), sv = createApi({ accounts: accounts({ store: st, origin: 'https://play.example', linkPath: '/api/login?t=' }), store: st, origin: 'https://play.example' });
+  await new Promise((res) => sv.listen(0, '127.0.0.1', res));
+  try {
+    const r = await fetch(`http://127.0.0.1:${sv.address().port}/api/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: 'victim@example.com' }) });
+    const text = await r.text();
+    assert.equal(r.status, 501);
+    assert.equal(text.includes('t='), false);
+    assert.equal(await st.accounts.byLogin({ email: 'victim@example.com' }), null);
+  } finally { await new Promise((res) => sv.close(res)); }
+});

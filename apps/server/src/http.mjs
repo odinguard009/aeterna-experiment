@@ -78,6 +78,8 @@ export function createApi({ accounts, store = null, origin = 'http://localhost:8
       if (p === '/api/login' && m === 'POST') {
         const body = await readBody(req);
         if (body.__parseError) return send(res, 400, { error: 'bad json: ' + body.__parseError });
+        // Handing the link back to whoever typed the address is an account takeover on a public (https) origin: refuse there.
+        if (!mailer && origin.startsWith('https://')) return send(res, 501, { error: 'email login needs a mailer on this server' });
         const out = await accounts.requestLogin({ email: body.email, displayName: body.displayName });
         // A mailer means the link left the process; otherwise it comes back so a local run can follow it.
         return send(res, mailer ? 202 : 200, { ok: true, ...(mailer ? {} : { url: out.url }) });
