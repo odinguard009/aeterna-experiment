@@ -96,7 +96,7 @@
  },
  {
   "id": "SD33-010",
-  "fxComplete": true,
+  "fxComplete": false,
   "effects": [
    {
     "trigger": "STATIC",
@@ -110,6 +110,9 @@
      2
     ]
    }
+  ],
+  "residual": [
+   "[LV2] (Opposing Attack Step): when your Life is reduced by the opponent, destroy an opposing 7000 BP or less Spirit"
   ]
  },
  {
@@ -174,13 +177,16 @@
  },
  {
   "id": "SD33-014",
-  "fxComplete": true,
+  "fxComplete": false,
   "magic": {
    "timing": [
     "MAIN"
    ],
    "effect": "DRAW",
    "value": 2
-  }
+  },
+  "residual": [
+   "Burst (after your Life is reduced): destroy an opposing 10000 BP or less Spirit/Ultimate, then pay the cost to activate the Main effect"
+  ]
  }
 ]

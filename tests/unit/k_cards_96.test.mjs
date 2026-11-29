@@ -78,7 +78,7 @@ test('K-1181 SUMMON_DISCOUNT (SD33-001, BS35-023): matching Spirit cards cost 1 
     P.spirits = []; const g0 = BS.effCost(P, gk), o0 = BS.effCost(P, other);
     const a = BS.mkInst('SD33-001'); a.cores = 3; P.spirits = [a]; const g1 = BS.effCost(P, gk), o1 = BS.effCost(P, other);
     const b = BS.mkInst('BS35-023'); b.cores = 2; P.spirits = [b]; const g2 = BS.effCost(P, gk), o2 = BS.effCost(P, other);
-    return { d1: g0 - g1, d0: o0 - o1, d2: (g0 - g2) - (o0 - o2), ok: ['SD33-001', 'BS35-023', 'BS35-074', 'SD33-010', 'BS23-046', 'BS24-014'].every(k => BS.CARDS[k].fxComplete !== false) }; })()`);
+    return { d1: g0 - g1, d0: o0 - o1, d2: (g0 - g2) - (o0 - o2), ok: ['SD33-001', 'BS35-023', 'BS35-074', 'BS23-046', 'BS24-014'].every(k => BS.CARDS[k].fxComplete !== false) }; })()`);
   assert.equal(r.ok, true, JSON.stringify(r)); assert.equal(r.d1, 1, JSON.stringify(r)); assert.equal(r.d0, 0, JSON.stringify(r)); assert.equal(r.d2, 1, JSON.stringify(r));
 });
 

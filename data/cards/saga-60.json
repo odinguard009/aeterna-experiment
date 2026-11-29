@@ -60588,7 +60588,7 @@
   "image": "SD33-010.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "effects": [
@@ -60604,6 +60604,9 @@
      2
     ]
    }
+  ],
+  "residual": [
+   "[LV2] (Opposing Attack Step): when your Life is reduced by the opponent, destroy an opposing 7000 BP or less Spirit"
   ]
  },
  {
@@ -60746,7 +60749,7 @@
   "image": "SD33-014.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "magic": {
@@ -60755,7 +60758,10 @@
    ],
    "effect": "DRAW",
    "value": 2
-  }
+  },
+  "residual": [
+   "Burst (after your Life is reduced): destroy an opposing 10000 BP or less Spirit/Ultimate, then pay the cost to activate the Main effect"
+  ]
  },
  {
   "id": "SD33-X01",
