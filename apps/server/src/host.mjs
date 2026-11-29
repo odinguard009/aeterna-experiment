@@ -107,7 +107,7 @@ export function newRoomHost(E, opts) {
     const B = cfg.deckB == null ? null : deckOf(E, cfg.deckB);
     if (!B) return { ok: false, reason: 'deckB is required and must be a known deck id (got ' + JSON.stringify(cfg.deckB) + ')' };
     H.started = { deck: JSON.parse(JSON.stringify(A)), deckB: (typeof cfg.deckB === 'string' ? cfg.deckB : null), seed: cfg.seed != null ? ((cfg.seed >>> 0) || 1) : undefined, at: now() };
-    E.startNewGame({ seed: cfg.seed != null ? ((cfg.seed >>> 0) || 1) : undefined, deckA: A, deckB: B, noHistory: true, payMode: 'auto', keyA: cfg.keyA != null ? cfg.keyA : null, keyB: cfg.keyB != null ? cfg.keyB : null }).catch(e => {
+    E.startNewGame({ seed: cfg.seed != null ? ((cfg.seed >>> 0) || 1) : undefined, deckA: A, deckB: B, noHistory: true, humanB: !!cfg.humanB, nameB: cfg.nameB, payMode: 'auto', keyA: cfg.keyA != null ? cfg.keyA : null, keyB: cfg.keyB != null ? cfg.keyB : null }).catch(e => {
       if (e === E.ABORT || H.over) return;                     // H.stop aborts the match on purpose: not a room error
       H.error = 'match threw: ' + (e && e.message ? e.message : String(e));
       broadcast({ t: 'error', message: H.error });

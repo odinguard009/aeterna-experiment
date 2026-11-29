@@ -266,10 +266,10 @@ GAUNTLET_KEY, GAUNTLET, GAUNT, gauntletLoad, gauntletSave, gauntletDecks, gauntl
 ## apps/web/src/14f-timer.js (20 lines, ~0.5k tokens) — v0.228.0 (CrossOver gap plan, D12): TURN TIMER (Settings > Turn timer: Off / 60 / 120 / 180 s). It counts down your own turn in a small chip in the
 TMR, timerOn, timerTick
 
-## packages/engine/src/15-match.js (76 lines, ~1.9k tokens) — MATCH START / END
+## packages/engine/src/15-match.js (77 lines, ~2k tokens) — MATCH START / END
 closeMatch, startNewGame, matchSummary
 
-## packages/engine/src/15b-replay.js (116 lines, ~2.7k tokens) — REPLAY RECORDS (v0.85.0, phase F4 = monorepo step M4 part 1; docs/ai/monorepo-plan.md "Design" 2)
+## packages/engine/src/15b-replay.js (116 lines, ~2.8k tokens) — REPLAY RECORDS (v0.85.0, phase F4 = monorepo step M4 part 1; docs/ai/monorepo-plan.md "Design" 2)
 newPortRecord, portRecord, boardSnapshot, reportPackage, runPortRecord, viewerReplayOf
 
 ## apps/web/src/16-events.js (372 lines, ~8.1k tokens) — EVENTS (delegation)

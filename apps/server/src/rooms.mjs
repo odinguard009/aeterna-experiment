@@ -26,15 +26,19 @@ export function roomOf(reg, id) {
   if (!room) {
     // bot: the room's bot deck (a prebuilt id) - always concrete. The engine's own CPU pick (cpuDeckFor) can eat the
     // seed when the settings deck is illegal in the room format; the host demands deckB so the run replays it (M6-22).
-    room = { id, seq: ++reg.seq, seats: { player: null }, bot: msg.bot != null ? String(msg.bot).slice(0, 80) : 'std03', seed: msg.seed != null ? (Number(msg.seed) >>> 0) || undefined : undefined };
+    const pvp = msg.mode === 'pvp';      // 2026-11-29 (Aegis parity P1): a pvp room has two claimable human seats and no bot
+    room = { id, seq: ++reg.seq, mode: pvp ? 'pvp' : 'bot', seats: pvp ? { player: null, opponent: null } : { player: null }, bot: msg.bot != null ? String(msg.bot).slice(0, 80) : 'std03', seed: msg.seed != null ? (Number(msg.seed) >>> 0) || undefined : undefined };
     reg.rooms.set(id, room);
   }
-  if (msg.seat && msg.seat !== 'player') return { ok: false, reason: 'the opponent seat is the server bot; join a spectator with no seat' };
-  if (msg.seat === 'player') {
-    if (room.seats.player) {
-      if (room.seats.player.token === msg.token) return { ok: true, room, seat: 'player', viewerKey: 'player', token: msg.token, again: true, seats: { player: true } };
+  const seatsOf = () => (room.mode === 'pvp' ? { player: !!room.seats.player, opponent: !!room.seats.opponent } : { player: !!room.seats.player });
+  if (msg.seat && msg.seat !== 'player' && !(room.mode === 'pvp' && msg.seat === 'opponent')) return { ok: false, reason: room.mode === 'pvp' ? 'unknown seat; join as player, opponent or a spectator with no seat' : 'the opponent seat is the server bot; join a spectator with no seat' };
+  if (msg.seat === 'player' || msg.seat === 'opponent') {
+    const seat = msg.seat;
+    if (room.seats[seat]) {
+      if (room.seats[seat].token === msg.token) return { ok: true, room, seat, viewerKey: seat, token: msg.token, again: true, seats: seatsOf() };
       return { ok: false, reason: 'seat taken (wrong token)' };
     }
+    if (room.mode === 'pvp' && Object.values(room.seats).some(x => x && x.accountId && msg.accountId && x.accountId === msg.accountId)) return { ok: false, reason: 'this account already holds the other seat' };
     // v0.108.0 (M8 online client): the deck may be a prebuilt id (string) or the player's own card map
     // ({cardId: count}); an object is kept as-is so a custom deck plays through the room (host.mjs deckOf
     // passes objects to the engine unchanged). A card map is capped at 120 entries and 4 copies per card.
@@ -50,19 +54,19 @@ export function roomOf(reg, id) {
     }
     if (!deck) {
       if (created) reg.rooms.delete(id);                     // a fresh room that never claimed its seat does not linger
-      return { ok: false, reason: 'the player seat needs a deck (a prebuilt deck id or a card map)' };
+      return { ok: false, reason: 'the ' + seat + ' seat needs a deck (a prebuilt deck id or a card map)' };
     }
     const token = 'r' + room.seq + '-' + Math.random().toString(36).slice(2, 12);
     // accountId/displayName are optional and only ever resolved server-side (run.mjs passes them from the
     // session cookie, never from the wire): a guest seat keeps both null and records with a "Player" name.
-    room.seats.player = {
+    room.seats[seat] = {
       token,
       deck,
       key: msg.key != null ? String(msg.key).slice(0, 80) : null,
       accountId: msg.accountId != null ? String(msg.accountId).slice(0, 64) : null,
       displayName: msg.displayName != null ? String(msg.displayName).slice(0, 40) : null,
     };
-    return { ok: true, room, seat: 'player', viewerKey: 'player', token, again: false, seats: { player: true } };
+    return { ok: true, room, seat, viewerKey: seat, token, again: false, seats: seatsOf() };
   }
-  return { ok: true, room, seat: null, viewerKey: null, token: null, again: false, seats: { player: !!room.seats.player } };
+  return { ok: true, room, seat: null, viewerKey: null, token: null, again: false, seats: seatsOf() };
 }

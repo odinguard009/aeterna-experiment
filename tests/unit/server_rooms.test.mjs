@@ -132,3 +132,65 @@ test('M6-25 one engine context per room: the load cost into memory and time is p
   console.log(`[M6-25] 5 fresh engines: ${ms} ms, heap +${kib} KiB (a room limit waits for a real fleet measurement)`);
   for (const E of engines) assert.ok(!E.G, 'each room engine starts without a match');
 });
+
+// 2026-11-29 (Aegis parity P1): a pvp room has two human seats; the bot room keeps one.
+test('P1 rooms: a pvp room lets two players claim a seat each, refuses a third, a wrong token and the same account twice', () => {
+  const reg = newRegistry();
+  const a = joinRoom(reg, { room: 'V1', mode: 'pvp', seat: 'player', deck: 'std01', accountId: 'acc-a' });
+  assert.equal(a.ok, true); assert.deepEqual(a.seats, { player: true, opponent: false });
+  const b = joinRoom(reg, { room: 'V1', seat: 'opponent', deck: 'std02', accountId: 'acc-b' });
+  assert.equal(b.ok, true); assert.equal(b.viewerKey, 'opponent'); assert.deepEqual(b.seats, { player: true, opponent: true });
+  assert.notEqual(a.token, b.token);
+  assert.equal(joinRoom(reg, { room: 'V1', seat: 'opponent', deck: 'std03', token: 'nope' }).ok, false, 'a taken seat needs its token');
+  assert.equal(joinRoom(reg, { room: 'V1', seat: 'opponent', token: b.token }).again, true, 'the owner reconnects with the token');
+  assert.equal(joinRoom(reg, { room: 'V1', seat: 'player', token: b.token }).ok, false, "one seat's token does not open the other seat");
+  const c = joinRoom(reg, { room: 'V2', mode: 'pvp', seat: 'player', deck: 'std01', accountId: 'acc-a' });
+  assert.equal(c.ok, true);
+  assert.equal(joinRoom(reg, { room: 'V2', seat: 'opponent', deck: 'std02', accountId: 'acc-a' }).ok, false, 'one account cannot hold both seats');
+  assert.equal(joinRoom(reg, { room: 'V1' }).seat, null, 'a spectator still joins with no seat');
+});
+
+test('P1 rooms: a bot room still refuses the opponent seat', () => {
+  const reg = newRegistry();
+  assert.equal(joinRoom(reg, { room: 'B1', seat: 'player', deck: 'std01' }).ok, true);
+  assert.equal(joinRoom(reg, { room: 'B1', seat: 'opponent', deck: 'std02' }).ok, false);
+  assert.deepEqual(joinRoom(reg, { room: 'B1' }).seats, { player: true });
+});
+
+test('P1 room host: two human seats play to the end, each decision reaches only its seat, no frame leaks, the record replays', async () => {
+  const E = roomEngine();
+  const sent = [];
+  const H = newRoomHost(E, { send: (msg, key) => sent.push({ key, msg }) });
+  H.register('player'); H.register('opponent'); H.register(null);
+  assert.deepEqual(H.start({ seed: 3, deck: 'std01', deckB: 'std03', humanB: true }), { ok: true });
+  await scriptToOver(H);
+  assert.equal(H.error, null, 'no room error: ' + H.error);
+  assert.ok(H.summary && H.summary.winner, 'the summary names a winner');
+  const decides = sent.filter(x => x.msg.t === 'decide');
+  assert.ok(decides.some(x => x.key === 'player') && decides.some(x => x.key === 'opponent'), 'both seats were asked');
+  assert.ok(decides.every(x => x.key === 'player' || x.key === 'opponent'), 'a decision never reaches a spectator');
+  for (const k of ['player', 'opponent', null]) {
+    const fr = sent.filter(x => x.msg.t === 'view' && x.key === k);
+    assert.ok(fr.length > 10, 'frames reached ' + k);
+    for (const x of fr) assert.deepEqual(leaks(x.msg.frame, k), [], 'no leak to ' + k);
+  }
+  const ownHand = sent.find(x => x.msg.t === 'view' && x.key === 'opponent' && Array.isArray(x.msg.frame.p.opponent.hand));
+  assert.ok(ownHand, 'the opponent seat sees its own hand ids');
+  assert.ok(sent.filter(x => x.msg.t === 'view' && x.key === 'opponent').every(x => !Array.isArray(x.msg.frame.p.player.hand)), "the opponent seat never sees the player's hand ids");
+  assert.equal(JSON.stringify(H.record.human), '["player","opponent"]', 'the port record lists both human seats');
+  const rp = await replayPort(H.record);
+  assert.equal(rp.ok, true, rp.reason);
+  assert.equal(rp.same, true, 'the two-human record replays to the same log hash');
+});
+
+test('P1 room host: a timeout answers for the seat that owns the decision only', async () => {
+  const E = roomEngine();
+  const notes = [];
+  const H = newRoomHost(E, { send: (msg, key) => { if (msg.t === 'note') notes.push({ key, msg }); }, decideTimeoutMs: 15 });
+  H.register('player'); H.register('opponent');
+  assert.equal(H.start({ seed: 3, deck: 'std01', deckB: 'std03', humanB: true }).ok, true);
+  let guard = 4000; while (!H.over && guard-- > 0) await sleep(10);
+  assert.ok(H.over && H.timedOut >= 1, 'unanswered decisions time out and the match ends');
+  assert.ok(notes.every(n => n.key === n.msg.who), 'each timeout note goes to the seat it concerns');
+  assert.equal(H.error, null, H.error);
+});

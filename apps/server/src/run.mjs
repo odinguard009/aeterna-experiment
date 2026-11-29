@@ -47,7 +47,7 @@ export async function startServer({ port = 0, registry = null, decideTimeoutMs =
     if (!store || !store.matches) return Promise.resolve(null);
     const rec = h.record, sum = h.summary;
     if (!rec || !sum) return Promise.resolve(null);
-    const s = room.seats.player || {};
+    const s = room.seats.player || {}, o = room.mode === 'pvp' ? (room.seats.opponent || {}) : null;
     const bot = (h.E && Array.isArray(h.E.PREBUILT) && h.E.PREBUILT.find(x => x.id === room.bot)) || null;
     const match = {
       id: randomUUID(),
@@ -63,21 +63,23 @@ export async function startServer({ port = 0, registry = null, decideTimeoutMs =
       turns: sum.turn != null ? sum.turn : null,
       seats: [
         { seat: 'player', accountId: s.accountId || null, displayName: s.displayName || 'Player', isBot: false },
-        { seat: 'opponent', accountId: null, displayName: ((bot && bot.name) || room.bot).slice(0, 40), isBot: true },
+        o ? { seat: 'opponent', accountId: o.accountId || null, displayName: o.displayName || 'Player', isBot: false }
+          : { seat: 'opponent', accountId: null, displayName: ((bot && bot.name) || room.bot).slice(0, 40), isBot: true },
       ],
       replay: { record: rec, logHash: String(sum.hash).padStart(8, '0') },
     };
     return store.matches.record(match);
   };
   const ensureStarted = room => {
-    if (!room.seats.player) return null;
+    if (!room.seats.player || (room.mode === 'pvp' && !room.seats.opponent)) return null;      // a pvp match starts when both seats are claimed
     let h = hosts.get(room.id);
     if (!h) {
       h = newRoomHost(loadEngine({ sim: false, format }), { send: route(room), decideTimeoutMs, onOver: hh => recordMatch(room, hh) });
       hosts.set(room.id, h);
       for (const c of subsIn(room.id)) h.register(c.key);      // everyone watching gets the first frame
       const s = room.seats.player;
-      h.start({ deck: s.deck, deckB: room.bot, keyA: s.key, seed: room.seed });
+      const o = room.mode === 'pvp' ? room.seats.opponent : null;
+      h.start(o ? { deck: s.deck, deckB: o.deck, humanB: true, nameB: o.displayName, keyA: s.key, keyB: o.key, seed: room.seed } : { deck: s.deck, deckB: room.bot, keyA: s.key, seed: room.seed });
     }
     return h;
   };

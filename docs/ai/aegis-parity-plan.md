@@ -39,6 +39,13 @@ vinicius3333/aegis-digimon-tcg, MIT licence, Copyright 2026 Vinícius Luiz). Aet
 Each phase ends with tests and one release. A task that fails twice is recorded as blocked.
 
 ### P1 - Two human seats (the PvP core)
+**Status 2026-11-29:** steps 1-4 server side and 6 are done: engine option `humanB` (opponent seat human, recorded in the
+port record's `human` list so a replay asks the same questions), `rooms.mjs` pvp rooms (`mode: 'pvp'`, seats `player` and
+`opponent`, token reconnect, one account cannot hold both seats), `host.mjs` start with `humanB`, `run.mjs` starts a pvp
+match when both seats are claimed and records both humans. Tests: `tests/unit/server_rooms.test.mjs` (P1 cases),
+`tests/unit/server_pvp.test.mjs` (two sockets, no leak, third claim refused, rejoin re-delivers the decision, record
+replays). Open: client board flip for seat 2 (`13i-online.js`), lobby "play a friend" and human queue (`13j`), the 8
+seatless prompts (`engine_prompt_seats.test.mjs` baseline).
 1. **Spike first (half a day):** can the engine run with both seats non-CPU? The flag is per player (`p.cpu`, 306
    references) and per decision (`d.cpu`); watch mode already sets it on both. Run `packages/engine/headless.mjs`
    with two scripted non-CPU answerers and see what breaks. Record the result before building on it.
