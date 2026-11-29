@@ -161,11 +161,28 @@ async function onlineDecide(d) {
   else if (d.kind === 'payment') await onlinePayment(d);
   // kind 'action': the board is live - NEXT, step chips, hand and field taps answer with intents.
 }
+/* The server's pick text is engine markup (<b>, <br>, <span class>): keep only those tags and their class, drop everything else. */
+function safePickHtml(html) {
+  const t = document.createElement('template'); t.innerHTML = String(html || '');
+  const ok = new Set(['B', 'BR', 'SPAN', 'I', 'EM', 'STRONG']);
+  /** @param {any} n */
+  const walk = n => {
+    for (const c of Array.from(n.childNodes)) {
+      if (c.nodeType === 1) {
+        if (!ok.has(c.tagName)) { c.remove(); continue; }
+        for (const a of Array.from(c.attributes)) if (a.name !== 'class') c.removeAttribute(a.name);
+        walk(c);
+      } else if (c.nodeType !== 3) c.remove();
+    }
+  };
+  walk(t.content);
+  return t.innerHTML;
+}
 function onlinePick(d) {
   clearOnlinePick();
   return new Promise(res => {
     ON.pick = { uids: new Set(d.uids || []), mark: d.mark, buttons: d.buttons || [], res };
-    $('pick-text').innerHTML = d.text || '';
+    $('pick-text').innerHTML = safePickHtml(d.text);
     $('pick-btns').innerHTML = (d.buttons || []).map((b, i) => `<button class="modal-btn ${b.cls || ''}" data-a="opk" data-v="${i}">${esc(titleCase(b.label))}</button>`).join('');
     document.documentElement.classList.add('picking'); $('pick-bar').classList.add('active');
     renderOnline();
