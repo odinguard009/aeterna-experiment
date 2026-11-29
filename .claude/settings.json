@@ -2,7 +2,7 @@
   "advisorModel": "opus",
   "modelSettings": {
     "claude-sonnet-5-5": {
-      "autoCompactWindow": 200000
+      "autoCompactWindow": 500000
     }
   },
   "hooks": {

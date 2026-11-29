@@ -1,8 +1,4 @@
 {
-  "env": {
-    "MCP_TIMEOUT": "120000"
-  },
-  "model": "auto/coding",
   "hooks": {
     "PreToolUse": [
       {
@@ -10,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "C:/Users/guardino.fahmi.EMTEKGROUP/AppData/Local/Programs/codebase-memory-mcp/codebase-memory-mcp.exe",
+            "command": "/root/.local/bin/codebase-memory-mcp",
             "args": [
               "hook-augment"
             ],
@@ -25,7 +21,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "C:/Users/guardino.fahmi.EMTEKGROUP/AppData/Local/Programs/codebase-memory-mcp/codebase-memory-mcp.exe",
+            "command": "/root/.local/bin/codebase-memory-mcp",
             "args": [
               "hook-augment"
             ],
@@ -40,7 +36,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "C:/Users/guardino.fahmi.EMTEKGROUP/AppData/Local/Programs/codebase-memory-mcp/codebase-memory-mcp.exe",
+            "command": "/root/.local/bin/codebase-memory-mcp",
             "args": [
               "hook-augment"
             ],
@@ -53,7 +49,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "C:/Users/guardino.fahmi.EMTEKGROUP/AppData/Local/Programs/codebase-memory-mcp/codebase-memory-mcp.exe",
+            "command": "/root/.local/bin/codebase-memory-mcp",
             "args": [
               "hook-augment"
             ],
@@ -66,7 +62,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "C:/Users/guardino.fahmi.EMTEKGROUP/AppData/Local/Programs/codebase-memory-mcp/codebase-memory-mcp.exe",
+            "command": "/root/.local/bin/codebase-memory-mcp",
             "args": [
               "hook-augment"
             ],
@@ -79,7 +75,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "C:/Users/guardino.fahmi.EMTEKGROUP/AppData/Local/Programs/codebase-memory-mcp/codebase-memory-mcp.exe",
+            "command": "/root/.local/bin/codebase-memory-mcp",
             "args": [
               "hook-augment"
             ],
@@ -94,7 +90,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "C:/Users/guardino.fahmi.EMTEKGROUP/AppData/Local/Programs/codebase-memory-mcp/codebase-memory-mcp.exe",
+            "command": "/root/.local/bin/codebase-memory-mcp",
             "args": [
               "hook-augment"
             ],
@@ -104,32 +100,13 @@
       }
     ]
   },
-  "enabledPlugins": {
-    "ui-ux-pro-max@ui-ux-pro-max-skill": true,
-    "tinyfish@anthropic-plugin-directory": true,
-    "superpowers@superpowers-marketplace": true
-  },
-  "extraKnownMarketplaces": {
-    "ui-ux-pro-max-skill": {
-      "source": {
-        "source": "github",
-        "repo": "nextlevelbuilder/ui-ux-pro-max-skill"
-      }
-    },
-    "superpowers-marketplace": {
-      "source": {
-        "source": "github",
-        "repo": "obra/superpowers-marketplace"
-      }
-    }
-  },
   "modelSettings": {
     "claude-sonnet-5-5": {
+      "autoCompactWindow": 500000
+    },
+    "claude-opus-5-5": {
       "autoCompactWindow": 300000
     }
   },
-  "advisorModel": "opus",
-  "autoUpdatesChannel": "latest",
-  "theme": "dark",
-  "agentPushNotifEnabled": true
+  "advisorModel": "opus"
 }
