@@ -868,3 +868,7 @@ html.layout-mobile #view-playmat .burst-area .ba-title,html.layout-mobile #view-
 body.dp-active{cursor:grabbing;user-select:none}
 body.dp-active .hand-area, body.dp-active .hand-area *{overflow:visible!important}
 body.dp-active #view-playmat{overflow:visible}
+
+/* Gauntlet portrait slot (E5) */
+.gnt-pt{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;margin-right:8px;vertical-align:middle;object-fit:cover;flex:none}
+.gnt-em{font:700 .8rem/1 system-ui,sans-serif;color:#eaf3f8;border:1px solid #ffffff33}

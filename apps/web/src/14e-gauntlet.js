@@ -42,7 +42,15 @@ function gauntletOver() {
     else resultBtn(true);
   });
 }
+/* v0.244 (unreleased, Aegis function E5): a portrait slot per opponent. `portrait` (an image URL or data URI, optional) is the owner's choice of art; without
+   it the opponent gets an emblem: its initials on a colour taken from its name, so the same opponent always looks the same. */
+function gauntletPortrait(o) {
+  if (o.portrait && /^(https?:|data:image\/|\.?\.?\/)/i.test(o.portrait)) return `<img class="gnt-pt" src="${esc(o.portrait)}" alt="" width="36" height="36" loading="lazy">`;
+  let h = 0; for (const ch of o.n) h = (h * 31 + ch.charCodeAt(0)) % 360;
+  const ini = o.n.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+  return `<span class="gnt-pt gnt-em" style="background:hsl(${h} 45% 32%)" aria-hidden="true">${esc(ini)}</span>`;
+}
 function gauntletHTML() {
   const st = gauntletLoad();
-  return GAUNTLET.map((o, i) => `<div class="drow${i === st.next ? ' on' : ''}" style="opacity:${i > st.next ? .45 : 1}"><b>${i + 1}. ${esc(o.n)}</b> <span class="mut">${cap(o.lv)} · ${esc(o.say)}${i < st.next ? ' · ✓' : ''}</span></div>`).join('') + (st.clears ? `<div class="mut" style="margin-top:6px">Cleared ${st.clears} time${st.clears === 1 ? '' : 's'}.</div>` : '');
+  return GAUNTLET.map((o, i) => `<div class="drow${i === st.next ? ' on' : ''}" style="opacity:${i > st.next ? .45 : 1}">${gauntletPortrait(o)}<b>${i + 1}. ${esc(o.n)}</b> <span class="mut">${cap(o.lv)} · ${esc(o.say)}${i < st.next ? ' · ✓' : ''}</span></div>`).join('') + (st.clears ? `<div class="mut" style="margin-top:6px">Cleared ${st.clears} time${st.clears === 1 ? '' : 's'}.</div>` : '');
 }
