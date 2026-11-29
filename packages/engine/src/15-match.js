@@ -13,6 +13,7 @@ function closeMatch() {
 async function startNewGame(opts) {
   opts = opts || {};
   SESSION++; io.view({ type: 'reset' });
+  THINK = opts.think > 0 ? Math.min(2, Math.max(0.3, Number(opts.think))) : 1;      // E5: per-opponent pause scale (Gauntlet); every other match runs at 1
   const seed = opts.seed != null ? ((opts.seed >>> 0) || 1) : newSeed();
   seedRng(seed); UID = 0;
   const lvl = SIM && !opts.lvl ? 'normal' : (['easy', 'normal', 'hard'].includes(opts.lvl) ? opts.lvl : ['easy', 'normal', 'hard'].includes(SETTINGS.cpuLevel) ? SETTINGS.cpuLevel : 'normal');   // v0.137.0: CPU strength

@@ -49,7 +49,7 @@ report package (`reportPackage`).
 | U17 | Story battles with fixed decks and characters | Dropped by the owner (2026-11-29): not planned | - |
 | U18 | Lessons with a briefing, rule references and practice boards | 26 text chapters, quiz, guided match | M | **Part done, unreleased:** practice boards for Summoning, Level up, Attacking (`14l-practice.js`); no briefing or rule references.
 | U19 | 11 languages, card text per locale | Dropped by the owner (2026-11-29): not planned | - |
-| U20 | Device handoff by QR code (continue a match on the phone) | None | L | **Not built:** decks already travel as a deck code (copy / paste); no QR or match handoff.
+| U20 | Device handoff by QR code (continue a match on the phone) | None | L | **Not built:** decks already travel as a deck code (copy / paste); no QR or match handoff. UPDATE: deck share link built (`14o-deck-link.js`); no QR or match handoff.
 | U21 | Home cards: resume match, next match, decks, boosters, public replays | Hero and card of the day | M | **Part done, unreleased:** resume an unfinished match (`14m-resume.js`, `resumeMatch`); no next-match or boosters cards.
 | U22 | Account: avatar crop dialog, preferences synced to the account, deck history | Fixed avatar list, local profile | L | **Part done, unreleased:** local backup / restore (`14n-backup.js`); account sync and avatar crop not done.
 | U23 | Beta banner and browser support notice | None | L | **Part done, unreleased:** browser support bar; no beta banner.

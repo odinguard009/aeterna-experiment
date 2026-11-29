@@ -17,7 +17,9 @@ let SIM_DECK_B = null;   // test hook (?sim=1 only): the second CPU deck
 let SIM_DECK_B_KEY = null;   // test hook (?sim=1 only): the second CPU deck's Key Card (v0.103.0)
 let SIM_HUMAN = false;   // test hook (?sim=1 only, v0.83.0): the first seat is a human whose prompts go through io.decide (headless scripted answers)
 let DELAYS = 0;          // v0.87.0 (F5): engine pauses still running; engineIdle() lets tests wait on the state instead of a fixed time
-const delay = ms => new Promise(r => { DELAYS++; setTimeout(() => { DELAYS--; r(); }, SIM || (REPLAY && REPLAY.fast) ? 0 : Math.round(ms * (SPEEDS[SETTINGS.speed] || 1))); });
+/* 2026-11-29 (Aegis function E5): THINK scales every pause of one match (a Gauntlet opponent may be quick or slow); 1 for every other match; startNewGame sets it. */
+let THINK = 1;
+const delay = ms => new Promise(r => { DELAYS++; setTimeout(() => { DELAYS--; r(); }, SIM || (REPLAY && REPLAY.fast) ? 0 : Math.round(ms * (SPEEDS[SETTINGS.speed] || 1) * THINK)); });
 /** The engine waits for nobody but a host: a prompt is open, or no engine pause is running. */
 const engineIdle = () => !!MODAL || DELAYS === 0;
 async function wait(ms) {

@@ -5,14 +5,14 @@
    --------------------------------------------------------------------- */
 const GAUNTLET_KEY = 'aeterna.gauntlet.v1';
 const GAUNTLET = [
-  { n: 'Ember Scout', lv: 'easy', prof: 'aggressive', say: 'Fast and careless. A good first test.' },
-  { n: 'Quiet Tide', lv: 'easy', prof: 'defensive', say: 'Waits, blocks and counts your cores.' },
-  { n: 'Iron Warden', lv: 'normal', prof: 'balanced', say: 'Plays a bit of everything.' },
-  { n: 'Gale Raider', lv: 'normal', prof: 'aggressive', say: 'Attacks every turn it can.' },
-  { n: 'Moss Keeper', lv: 'normal', prof: 'defensive', say: 'Hard to break, slow to win.' },
-  { n: 'Dusk Strategist', lv: 'hard', prof: 'balanced', say: 'Weighs every trade.' },
-  { n: 'Storm Duelist', lv: 'hard', prof: 'aggressive', say: 'Pressure from the first turn.' },
-  { n: 'Aeterna Sovereign', lv: 'hard', prof: 'balanced', say: 'The last opponent.' },
+  { n: 'Ember Scout', think: 0.7, lv: 'easy', prof: 'aggressive', say: 'Fast and careless. A good first test.' },
+  { n: 'Quiet Tide', think: 1.4, lv: 'easy', prof: 'defensive', say: 'Waits, blocks and counts your cores.' },
+  { n: 'Iron Warden', think: 1, lv: 'normal', prof: 'balanced', say: 'Plays a bit of everything.' },
+  { n: 'Gale Raider', think: 0.7, lv: 'normal', prof: 'aggressive', say: 'Attacks every turn it can.' },
+  { n: 'Moss Keeper', think: 1.4, lv: 'normal', prof: 'defensive', say: 'Hard to break, slow to win.' },
+  { n: 'Dusk Strategist', think: 1.2, lv: 'hard', prof: 'balanced', say: 'Weighs every trade.' },
+  { n: 'Storm Duelist', think: 0.7, lv: 'hard', prof: 'aggressive', say: 'Pressure from the first turn.' },
+  { n: 'Aeterna Sovereign', think: 1, lv: 'hard', prof: 'balanced', say: 'The last opponent.' },
 ];
 /** @type {any} */
 let GAUNT = null;      // the running gauntlet match: { i, g, counted }
@@ -24,7 +24,7 @@ function gauntletStart() {
   const st = gauntletLoad(), i = st.next >= GAUNTLET.length ? 0 : st.next, o = GAUNTLET[i], decks = gauntletDecks();
   if (!decks.length) return info('Gauntlet', 'No ready-made CPU deck is legal in this format.');
   const d = decks[(i * 3) % decks.length]; CPU_KEY = keyOfDeck(d.cards, d.key) || null; CPU_DECK_NAME = d.name;
-  const run = startNewGame({ deckB: Object.assign({}, d.cards), keyB: CPU_KEY, lvl: o.lv, prof: o.prof, first: SETTINGS.firstTurn || 'coin' });
+  const run = startNewGame({ deckB: Object.assign({}, d.cards), keyB: CPU_KEY, lvl: o.lv, prof: o.prof, think: o.think, first: SETTINGS.firstTurn || 'coin' });
   GAUNT = { i, g: G, counted: null };
   if (G && G.meta) G.meta.cpu = `${o.n} · ${d.name}`;
   run.catch(() => { /* the match was closed */ });
