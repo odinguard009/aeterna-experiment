@@ -445,6 +445,30 @@ function dbChips(v) {                 // the validation chips under the deck nam
   if (cols > 2) a.push(['warn', `${cols} colours`]);
   return a.map(([c, t, tt]) => `<span class="vc ${c}"${tt ? ` title="${esc(tt)}"` : ''}>${esc(t)}</span>`).join('');
 }
+/* ---------- draw odds (2026-11-29, Aegis function E1: deckOdds in packages/engine/src/05d-odds.js) ---------- */
+const DB_ODDS = { keys: [], redraw: false };      // key cards (up to 4) and the redraw policy; this session only
+function dbOddsPct(x) { return x >= 0.9995 ? '100%' : (x * 100).toFixed(x >= 0.1 ? 0 : 1) + '%'; }
+function dbOddsHTML() {
+  const ids = Object.keys(PLAYER_DECK).filter(id => CARDS[id] && PLAYER_DECK[id]).sort((a, b) => DB_COLL.compare(CARDS[a].name, CARDS[b].name));
+  DB_ODDS.keys = DB_ODDS.keys.filter(id => ids.includes(id));      // a card taken out of the deck leaves the key list
+  const size = ids.reduce((s, id) => s + PLAYER_DECK[id], 0);
+  const chips = ids.map(id => `<button class="chip${DB_ODDS.keys.includes(id) ? ' on' : ''}" data-a="db-odds-key" data-v="${id}" aria-pressed="${DB_ODDS.keys.includes(id)}" title="${esc(CARDS[id].name)}">${esc(CARDS[id].name)} ×${PLAYER_DECK[id]}</button>`).join('');
+  const redraw = `<label class="db-odds-rd"><input type="checkbox" data-a="db-odds-redraw"${DB_ODDS.redraw ? ' checked' : ''}> Redraw a starting hand that misses</label>`;
+  let table = '<div class="mut" style="font-size:.8em">Tap up to 4 cards above to see the chance of having seen one by each turn.</div>';
+  if (DB_ODDS.keys.length) {
+    const r = deckOdds({ deckSize: size, copies: DB_ODDS.keys.map(id => PLAYER_DECK[id]), turns: 6, redraw: DB_ODDS.redraw });
+    if (r.rows.length) {
+      const row = (label, vals) => `<tr><th scope="row">${label}</th>${vals.map(x => `<td>${dbOddsPct(x)}</td>`).join('')}</tr>`;
+      table = `<div class="db-odds-wrap"><table class="db-odds"><thead><tr><th></th><th>Hand</th>${[1, 2, 3, 4, 5, 6].map(t => `<th>T${t}</th>`).join('')}</tr></thead><tbody>${
+        DB_ODDS.keys.map((id, i) => row(esc(CARDS[id].name), r.rows[i])).join('')}${DB_ODDS.keys.length > 1 ? row('All of them', r.all) : ''}</tbody></table></div>
+        <div class="mut" style="font-size:.74em;margin-top:4px">Chance to have seen the card by your own turn N, counting the opening hand (4 cards) and one draw per turn. Extra draws from effects are not counted.</div>`;
+    }
+  }
+  return `<div class="dgrp"><span>Draw odds</span></div>${table}${redraw}<div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px">${chips || '<span class="mut" style="font-size:.8em">Add cards to the deck first.</span>'}</div>`;
+}
+function dbOddsRefresh() { const el = $('db-dk-odds'); if (el) el.innerHTML = dbOddsHTML(); }
+function dbOddsKey(id) { const i = DB_ODDS.keys.indexOf(id); if (i >= 0) DB_ODDS.keys.splice(i, 1); else if (DB_ODDS.keys.length < 4 && PLAYER_DECK[id]) DB_ODDS.keys.push(id); dbOddsRefresh(); }
+function dbOddsRedraw(on) { DB_ODDS.redraw = !!on; dbOddsRefresh(); }
 function dbStatsHTML(v) {
   const bins = Array(8).fill(0), cols = {}, types = {}; let sum = 0, soul = 0;
   for (const [id, n] of Object.entries(PLAYER_DECK)) {
@@ -464,7 +488,8 @@ function dbStatsHTML(v) {
     <div class="dgrp"><span>Card types</span></div>
     <div class="kpi" style="grid-template-columns:repeat(${DB_TYPES.length},1fr);gap:6px">${DB_TYPES.map(t => `<div class="card flat" style="padding:8px 10px"><b style="font-size:1.4em">${types[t] || 0}</b><span class="mut" style="font-size:.74em">${t}s</span></div>`).join('')}</div>
     <div class="dgrp"><span>Checks</span></div><div style="display:flex;flex-direction:column;gap:6px;font-size:.84em">
-      <span>Soul Core users: <b>${soul}</b></span><span>★ Key Card: <b>${keyC ? esc(keyC.name) : 'none'}</b></span><span>! Partly implemented: <b>${parts}</b></span></div>`;
+      <span>Soul Core users: <b>${soul}</b></span><span>★ Key Card: <b>${keyC ? esc(keyC.name) : 'none'}</b></span><span>! Partly implemented: <b>${parts}</b></span></div>
+    <div id="db-dk-odds" class="db-odds-box">${dbOddsHTML()}</div>`;
 }
 function dbRowsHTML() {
   const ids = Object.keys(PLAYER_DECK).filter(id => CARDS[id] && PLAYER_DECK[id]);

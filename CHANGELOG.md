@@ -4,6 +4,12 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.242.0
+- **Draw odds in the Deck Builder (Aegis function E1): the exact chance to have seen your key cards.** Stats tab > Draw odds: tap up to 4 cards of the deck and read the chance of having seen at least one copy in the opening hand and by each of your turns 1-6, plus a row for all of them together; an option redraws a starting hand that has none of them (the engine's once-only redraw). Counts follow the engine: 4-card opening hand, one draw per turn from turn 1 (only the Core Step is skipped), no extra draws from effects. Pure engine part `packages/engine/src/05d-odds.js` (`deckOdds`, no RNG, no game state).
+- Tests: `tests/unit/draw_odds.test.mjs` (closed-form anchors, one copy = cards seen / deck size, the redraw formula, all-keys row, Monte-Carlo agreement within 1.2 points with and without redraw, bad input returns empty).
+- Not done / not checked: Contract cards in the opening hand and searching are not modelled; the key list is not saved between sessions; a real phone.
+- Revert: revert the commit (the CSS is the `db-odds` rules in `apps/web/styles.css`).
+
 ## v0.241.0
 - **Play a friend: two human players in one online room (Aegis parity P1).** The lobby has a PLAY A FRIEND card: CREATE makes a room code to send, JOIN takes a friend's code. The match starts when both seats are claimed; each player sees their own side at the bottom and only a count for the other hand. The server (`rooms.mjs`, `host.mjs`, `run.mjs`) runs `pvp` rooms with a seat per player, token reconnect (the open decision comes back), one account cannot hold both seats, a third claim is refused, and the match record lists both seats as human and replays to the same log hash. Engine option `humanB` (opponent seat human, also read back by replays).
 - Online board: the frame carried no Void count, so the Void showed "undefined"; fixed (display only). The status screen (connecting, waiting for a friend with the room code) is centred and readable. An "Illegal move" notice only shows to the seat that made the move.

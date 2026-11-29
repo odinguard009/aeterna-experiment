@@ -51,6 +51,14 @@ html[data-ts="small"]{--t:.9;--tb:.92}html[data-ts="large"]{--t:1.15;--tb:1.12}h
   .sel option { background: #101e2c; color: #fff; }
   .db-tools { flex-wrap: wrap; }
   .lobby-deck.bad { color: #eb5757; }
+  /* 2026-11-29 (E1): draw odds table in the deck builder stats tab; revert: delete these rules */
+  .db-odds-wrap { overflow-x: auto; margin-top: 8px; }
+  .db-odds { border-collapse: collapse; width: 100%; font-size: calc(12px*var(--t)); }
+  .db-odds th, .db-odds td { padding: 4px 6px; text-align: right; white-space: nowrap; }
+  .db-odds th:first-child { text-align: left; max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
+  .db-odds tbody tr:nth-child(odd) { background: rgba(255,255,255,.04); }
+  .db-odds-rd { display: flex; gap: 6px; align-items: center; margin-top: 8px; font-size: calc(12px*var(--t)); }
+  .db-odds-box .chip { max-width: 100%; }
   /* 2026-11-29 (P1): the online status screen (connecting / waiting for a friend) is centred and readable; revert: delete these two rules */
   .online-status { min-height: 60vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
   .online-status .os-box { max-width: 520px; text-align: center; font-size: calc(18px*var(--t)); line-height: 1.5; color: var(--ae-text, #e8ecf1); overflow-wrap: anywhere; }

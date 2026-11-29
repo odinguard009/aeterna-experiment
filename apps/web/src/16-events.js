@@ -77,6 +77,8 @@ document.addEventListener('click', e => {
   else if (a === 'play-hints') playSet('hints');
   else if (a === 'go-deck') switchView('view-deckbuilder');
   else if (a === 'db-tab') dbTab(v);
+  else if (a === 'db-odds-key') dbOddsKey(v);
+  else if (a === 'db-odds-redraw') dbOddsRedraw(/** @type {HTMLInputElement} */ (el).checked);
   else if (a === 'db-look') dbLook(v);
   else if (a === 'db-sl-clear') dbSleeveClear();
   else if (a === 'db-save') dbSave();                                                                              // v0.119.0: explicit Save (auto-save stays)
