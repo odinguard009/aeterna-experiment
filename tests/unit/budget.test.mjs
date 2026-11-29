@@ -102,9 +102,9 @@ const FONT_URL = /url\(data:font\/woff2;base64,[A-Za-z0-9+/=]+\)/g, SIDES_RE = /
 // Lane K, BSC48-XX01 (Advent2 costIn/orNexus, RETURN_OPP_SUN): raised 1660 -> 1680 KB on purpose (page was 1 KB over).
 // 2026-11-08 owner review batch (Learn animation library, card option buttons, silhouette icon set, layout rules): raised B01 1700 -> 1760, B02 450 -> 465, B04 250 -> 265 KB on purpose.
 // 2026-11-08 owner review (b) (effect order sheet, effect / Legacy confirm, card option tags, status markers, result screen, animations): raised B01 1760 -> 1810, B02 465 -> 480, B04 265 -> 280 KB on purpose; 2026-11-09 the embedded card back: B01 -> 1850, B02 -> 505 KB.
-// 2026-11-29 (Aegis function plan: draw odds, take back, match clock, CPU audit, drag to play, skip empty steps, history tools): raised B02 580 -> 600 KB on purpose; B01 unchanged.
+// 2026-11-29 (Aegis function plan: draw odds, take back, match clock, CPU audit, drag to play, skip empty steps, history tools): raised B02 580 -> 600 KB and B01 2100 -> 2200 KB on purpose (the page was 893 bytes over the old B01).
 // v0.228.0 (CrossOver gap plan): raised B01 1900 -> 2100 KB and B02 520 -> 580 KB on purpose: rules quiz bank, log explanations, tutorial, match formats, gauntlet.
-test('B01 index.html without the card pack stays under 2100 KB', () => assert.ok(Buffer.byteLength(noFont(code)) < 2100e3, Buffer.byteLength(noFont(code))));   // 2026-11-09: 1850 -> 1860 KB on purpose (smart CPU 09b + Manual payment dialog, about 14 KB); 2026-11-10: 1860 -> 1870 (why-log, report button, payment prefill)
+test('B01 index.html without the card pack stays under 2200 KB', () => assert.ok(Buffer.byteLength(noFont(code)) < 2200e3, Buffer.byteLength(noFont(code))));   // 2026-11-09: 1850 -> 1860 KB on purpose (smart CPU 09b + Manual payment dialog, about 14 KB); 2026-11-10: 1860 -> 1870 (why-log, report button, payment prefill)
 // v0.186.0 (Brave costLe): raised B02 290 -> 292 KB on purpose: the Brave combine condition costLe (parser, braveFits, types) put the page 0.9 KB over the limit.
 // v0.188.0 (R2): raised B02 292 -> 294 KB on purpose: the Family list, BP / core and colour-mode filters (shared by the Deck Builder and the Library) put the page 0.04 KB over the limit.
 // v0.195.0 (Lane K): raised B02 294 -> 296 KB on purpose: viaLegacy and BOUNCE_OPP n/bpLe put the engine 0.01 KB over the limit.

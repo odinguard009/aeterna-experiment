@@ -42,8 +42,8 @@ report package (`reportPackage`).
 | U10 | Arena look settings (environment, floating shapes, cursor particles), 3D arena | None | L |
 | U11 | Draw-odds panel (E1) | None | H |
 | U12 | Famous decks list with cache; deck history stats per deck (rate, windows); export match history | Prebuilt decks only; stats per colour | M | **Part done, unreleased:** per-deck stats and CSV export (`14i-history.js`); famous decks not done (no data in the repo).
-| U13 | Replay library: share link, timeline of events, annotations, voice notes, video recording | Replay viewer of the last 3 matches | M |
-| U14 | Bug forum and in-app feedback with the replay attached; "My feedback" | Report form (GitHub issue) with the report package | M |
+| U13 | Replay library: share link, timeline of events, annotations, voice notes, video recording | Replay viewer of the last 3 matches | M | **Part done, unreleased:** kept-replay library (`14j-replay-keep.js`); no annotations, voice, video or share link.
+| U14 | Bug forum and in-app feedback with the replay attached; "My feedback" | Report form (GitHub issue) with the report package | M | CORRECTED 2026-11-29: the report package already carries the replay record; "My feedback" list not done (needs a server).
 | U15 | Notifications (bell, inbox, open target) | None | M |
 | U16 | Pack opening simulator with progress and best-pull | Dropped by the owner (2026-11-29): not planned | - |
 | U17 | Story battles with fixed decks and characters | Dropped by the owner (2026-11-29): not planned | - |

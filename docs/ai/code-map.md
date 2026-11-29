@@ -281,11 +281,14 @@ ASK, autoSkipEmptyAttack, autoSkipTick
 ## apps/web/src/14i-history.js (27 lines, ~0.6k tokens) — v0.244 (unreleased, Aegis function U12): MATCH HISTORY TOOLS. Per-deck results (matches, wins, win rate, average turns) and an export of the whole
 histDeckStats, histCSV, histDeckStatsHTML, histExport
 
+## apps/web/src/14j-replay-keep.js (36 lines, ~0.8k tokens) — v0.244 (unreleased, Aegis function U13): REPLAY LIBRARY. The match history keeps the port record of only the last 3 matches; KEEP (Settings > History)
+KEEP_KEY, replayKeepLoad, replayKeepStore, replayKeepAdd, replayKeepRemove, replayKeepHTML, replayKeepAct
+
 ## packages/engine/src/15-match.js (77 lines, ~2k tokens) — MATCH START / END
 closeMatch, startNewGame, matchSummary
 
 ## packages/engine/src/15b-replay.js (151 lines, ~3.5k tokens) — REPLAY RECORDS (v0.85.0, phase F4 = monorepo step M4 part 1; docs/ai/monorepo-plan.md "Design" 2)
 newPortRecord, portRecord, boardSnapshot, reportPackage, runPortRecord, takeBack, viewerReplayOf
 
-## apps/web/src/16-events.js (378 lines, ~8.2k tokens) — EVENTS (delegation)
+## apps/web/src/16-events.js (379 lines, ~8.3k tokens) — EVENTS (delegation)
 hScrollable, HDRAG, GAME_ACTS, gameAct, replayOf, lastReplay, runReplay, loadScenario, testSetup, defBuiltin, BOOT_SPLASH_MS, LOADER_TPL, showLoading, hideLoading, toggleFullscreen

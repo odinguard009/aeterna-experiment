@@ -425,9 +425,9 @@ function histHTML() {
   const w = HISTORY.filter(h => h.won).length, n = HISTORY.length;
   const rows = HISTORY.slice(-10).reverse().map(h => `<tr><td>${new Date(h.t).toLocaleDateString()}</td><td class="${h.won ? 'hist-win' : 'hist-loss'}">${h.won ? 'Win' : 'Loss'}</td><td>${esc(h.you)}</td><td>${esc(h.cpu)}</td><td>${esc(String(h.fmt || '').toUpperCase())}</td><td>${h.turns}</td></tr>`).join('');
   // v0.86.0: Watch / Save the port record of the last matches (13f-replay.js); a list above the table, so phones need no sideways scroll
-  const rv = HISTORY.map((h, k) => (h.port ? `<div class="rv-item"><span>${new Date(h.t).toLocaleDateString()} · ${h.won ? 'Win' : 'Loss'} · ${esc(h.you)} vs ${esc(h.cpu)}</span><button class="ae-ghost rv-btn" data-a="rv-watch" data-v="${k}">▶ WATCH</button><button class="ae-ghost rv-btn" data-a="rv-save" data-v="${k}" title="Save the match record (JSON)">SAVE</button></div>` : '')).reverse().join('');
+  const rv = HISTORY.map((h, k) => (h.port ? `<div class="rv-item"><span>${new Date(h.t).toLocaleDateString()} · ${h.won ? 'Win' : 'Loss'} · ${esc(h.you)} vs ${esc(h.cpu)}</span><button class="ae-ghost rv-btn" data-a="rv-watch" data-v="${k}">▶ WATCH</button><button class="ae-ghost rv-btn" data-a="rv-save" data-v="${k}" title="Save the match record (JSON)">SAVE</button><button class="ae-ghost rv-btn" data-a="rv-keep" data-v="${k}" title="Keep this replay in the replay library">KEEP</button></div>` : '')).reverse().join('');
   return `<div>Total: <b>${w}</b> wins, <b>${n - w}</b> losses (${Math.round(100 * w / n)}%) over ${n} match${n === 1 ? '' : 'es'}.</div>${rv ? `<div class="rv-list">${rv}</div>` : ''}
-    <table class="hist-table"><tr><th>Date</th><th>Result</th><th>Your deck</th><th>CPU deck</th><th>Format</th><th>Turn</th></tr>${rows}</table>${typeof histDeckStatsHTML === 'function' ? histDeckStatsHTML() : ''}`;
+    <table class="hist-table"><tr><th>Date</th><th>Result</th><th>Your deck</th><th>CPU deck</th><th>Format</th><th>Turn</th></tr>${rows}</table>${typeof replayKeepHTML === 'function' ? replayKeepHTML() : ''}${typeof histDeckStatsHTML === 'function' ? histDeckStatsHTML() : ''}`;
 }
 
 const lifeTxt = p => p.lifeSoul ? `${p.life - 1}+S` : String(p.life);   // v0.48: the Soul Core in Life (Sealed) shows as +S, like the Reserve
