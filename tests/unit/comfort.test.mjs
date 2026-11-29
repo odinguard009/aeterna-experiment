@@ -45,3 +45,16 @@ test('U23 support notice: nothing missing here; a window without IndexedDB or fe
     const shown = supportNotice(); return { ok, bad, shown };`);
   assert.deepEqual(r.ok, []); assert.deepEqual(r.bad, ['IndexedDB', 'fetch']); assert.equal(r.shown, false);
 });
+
+test('U7 the button hint shows only with a connected gamepad in a match', async () => {
+  const r = await run(`BS.testSetup(); switchView('view-playmat'); BS.render();
+    navigator.getGamepads = () => []; padHintTick(); const none = !!document.getElementById('pad-hint');
+    navigator.getGamepads = () => [{ connected: true, index: 0, buttons: [] }]; padHintTick(); const withPad = !!document.getElementById('pad-hint');
+    navigator.getGamepads = () => []; padHintTick(); const gone = !document.getElementById('pad-hint');
+    return { none, withPad, gone };`);
+  assert.deepEqual(r, { none: false, withPad: true, gone: true });
+});
+test('U23 the lobby footer says the game is an unofficial fan project in development', async () => {
+  const t = await run(`return document.getElementById('lob-foot').textContent;`);
+  assert.match(t, /unofficial non-commercial fan project/i); assert.match(t, /in development/i);
+});

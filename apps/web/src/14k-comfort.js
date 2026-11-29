@@ -5,7 +5,8 @@
    U9 WARNINGS: a short warning tone when your turn timer or match clock reaches its last seconds (plays only with Sound on) and a chime when it becomes
       your turn while the tab is hidden.
    U7 GAMEPAD: a connected gamepad drives the match: A = Next, B = close a dialog, X = take back, Y = game log, Start = Settings (standard mapping).
-   U23 SUPPORT NOTICE: a dismissible bar when the browser lacks something the game needs (localStorage, IndexedDB, Promise, fetch, AudioContext is optional).
+   U23 SUPPORT NOTICE: a dismissible bar when the browser lacks something the game needs (localStorage, IndexedDB, Promise, fetch, AudioContext is optional);
+      the lobby footer also says the game is an unofficial fan project still in development (static text, not an overlay).
    --------------------------------------------------------------------- */
 const HAPTIC_PATTERN = { hit: 30, destroy: [40, 30, 40], win: [60, 40, 60, 40, 120], lose: [200], warn: [30, 60, 30], turn: 50 };
 function hapticFor(kind) {
@@ -60,3 +61,13 @@ function supportNotice() {
   document.body.appendChild(bar); return true;
 }
 setTimeout(() => { try { supportNotice(); } catch (e) { /* optional */ } }, 800);
+
+/* U7 on-screen prompts: while a gamepad is connected and a match is open, a small chip shows what the buttons do */
+function padHintTick() {
+  const pads = navigator.getGamepads ? navigator.getGamepads() : [], on = Array.from(pads || []).some(p => p && p.connected) && !!G && !G.over && $('view-playmat').classList.contains('active');
+  /** @type {any} */ let el = $('pad-hint');
+  if (!on) { if (el) el.remove(); return false; }
+  if (!el) { el = document.createElement('div'); el.id = 'pad-hint'; el.setAttribute('aria-hidden', 'true'); el.textContent = 'A Next · B Close · X Undo · Y Log · Start Settings'; document.body.appendChild(el); }
+  return true;
+}
+setInterval(() => { try { padHintTick(); } catch (e) { /* optional */ } }, 1000);
