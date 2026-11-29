@@ -66,3 +66,13 @@ from the working tree at v0.244.0.
 
 ## 7. Order of work
 S1 first (data only, no engine risk, the base for S2 and S3), then S3, S4, S2, S5, S6. S1 starts after the v0.244.0 release is confirmed.
+
+## 8. Status (2026-11-29, unreleased)
+| Step | State | What was done and what was not |
+| --- | --- | --- |
+| S3 | done | `packages/engine/types/fx.d.ts` generated (`tools/fx_types.mjs`), probe over 3,497 cards, tests FT01-FT02. Names only; values are not typed. |
+| S1 | partly | generated per-set effect view `data/effects/<SET>.json` (`tools/effect_view.py`, tests EV01-EV02). The source split was NOT done: 31 tools write the Saga files and Lane K sessions share `main`. |
+| S4 | done | engine parts in `core, effects, state, rules, cpu, match` folders; order by file name unchanged; readers made recursive. |
+| S2 | partly | text-versus-effect audit with a shrinking baseline (`tools/card_text_audit.py`, CA01-CA02); found 2 false-complete cards. Per-card fixtures for all complete cards NOT done. |
+| S5 | changed | action index `docs/reports/action-index.md` instead of 348 files. |
+| S6 | changed | `docs/reports/mechanics-index.md` instead of stub notes. |
