@@ -191,11 +191,11 @@ spdF, animMode, ANIM, rectOf, visEl, AE_END, aeGroup, aeSlot, aeQueueReset, anim
 ## apps/web/src/13h-decks.js (199 lines, ~5.6k tokens) — v0.93.0 U6 MY DECKS (docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html "My decks PC / phone")
 DK_MENU, dkCards, dkUsed, dkCap, dkGrow, dkFree, dkListed, dkFullMsg, dkStatus, dkColors, dkKeyNexus, dkCover, dkFront, dkFan, dkStats, dkAgo, dkTile, renderDecks, dkMenu, dkNewSlot, dkAct, RC_ID, openRecipe, RC_TYPES, renderRecipe
 
-## apps/web/src/13i-online.js (461 lines, ~8.3k tokens) — ONLINE CLIENT (v0.108.0, roadmap M8 part 1; docs/ai/monorepo-plan.md M8)
-ONL_DEF, ON, ONL_AUTO, onlineWsBase, onlineAvailable, onlineLifeTxt, onlineLifePlate, onlineResPlate, onlineFieldCard, onlineHandCard, onlineRow, onlineFieldArea, renderOnlineStatus, renderOnline, onlineSend, onlineIntent, onlineDecide, safePickHtml, onlinePick, clearOnlinePick, onlinePickButton, onlinePayment, onlinePayButton, onlineHandMenu, onlineFieldTap, onlineFieldMenu, onlineZoneMenu, onlineLog, onlineDisconnect, onlineFail, onlineOver, onlineMsg, connectOnline, onlineOrigin, onlineRoomCode, onlineStart, IMGDL, downloadAllImages
+## apps/web/src/13i-online.js (470 lines, ~8.6k tokens) — ONLINE CLIENT (v0.108.0, roadmap M8 part 1; docs/ai/monorepo-plan.md M8)
+ONL_DEF, onlineViewFrame, onlineMe, ON, ONL_AUTO, onlineWsBase, onlineAvailable, onlineLifeTxt, onlineLifePlate, onlineResPlate, onlineFieldCard, onlineHandCard, onlineRow, onlineFieldArea, renderOnlineStatus, renderOnline, onlineSend, onlineIntent, onlineDecide, safePickHtml, onlinePick, clearOnlinePick, onlinePickButton, onlinePayment, onlinePayButton, onlineHandMenu, onlineFieldTap, onlineFieldMenu, onlineZoneMenu, onlineLog, onlineDisconnect, onlineFail, onlineOver, onlineMsg, connectOnline, onlineOrigin, onlineRoomCode, onlineStart, IMGDL, downloadAllImages
 
-## apps/web/src/13j-online-lobby.js (104 lines, ~1.7k tokens) — ONLINE LOBBY + ACCOUNT (v0.109.0, roadmap M8 part 2; docs/ai/monorepo-plan.md M8)
-ONL_CFG, ONL_ACCOUNT, onlConfig, onlAccount, onlAccountHTML, renderOnlineLobby, onlQuick, onlJoin, onlLogin, onlLogout, onlDiscord
+## apps/web/src/13j-online-lobby.js (111 lines, ~1.8k tokens) — ONLINE LOBBY + ACCOUNT (v0.109.0, roadmap M8 part 2; docs/ai/monorepo-plan.md M8)
+ONL_CFG, ONL_ACCOUNT, onlConfig, onlAccount, onlAccountHTML, renderOnlineLobby, onlQuick, onlFriendNew, onlFriendJoin, onlJoin, onlLogin, onlLogout, onlDiscord
 
 ## apps/web/src/13k-cardpanel.js (33 lines, ~0.7k tokens) — CARD PANEL (v0.122.0, U14b battle PC; docs/design/mockup-v14.html)
 PANEL_ID, CP_MIN, cpMinToggle, cardPanelHTML, panelCardOf
@@ -272,5 +272,5 @@ closeMatch, startNewGame, matchSummary
 ## packages/engine/src/15b-replay.js (116 lines, ~2.8k tokens) — REPLAY RECORDS (v0.85.0, phase F4 = monorepo step M4 part 1; docs/ai/monorepo-plan.md "Design" 2)
 newPortRecord, portRecord, boardSnapshot, reportPackage, runPortRecord, viewerReplayOf
 
-## apps/web/src/16-events.js (372 lines, ~8.1k tokens) — EVENTS (delegation)
+## apps/web/src/16-events.js (374 lines, ~8.2k tokens) — EVENTS (delegation)
 hScrollable, HDRAG, GAME_ACTS, gameAct, replayOf, lastReplay, runReplay, loadScenario, testSetup, defBuiltin, BOOT_SPLASH_MS, LOADER_TPL, showLoading, hideLoading, toggleFullscreen

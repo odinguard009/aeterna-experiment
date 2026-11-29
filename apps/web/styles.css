@@ -51,6 +51,9 @@ html[data-ts="small"]{--t:.9;--tb:.92}html[data-ts="large"]{--t:1.15;--tb:1.12}h
   .sel option { background: #101e2c; color: #fff; }
   .db-tools { flex-wrap: wrap; }
   .lobby-deck.bad { color: #eb5757; }
+  /* 2026-11-29 (P1): the online status screen (connecting / waiting for a friend) is centred and readable; revert: delete these two rules */
+  .online-status { min-height: 60vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
+  .online-status .os-box { max-width: 520px; text-align: center; font-size: calc(18px*var(--t)); line-height: 1.5; color: var(--ae-text, #e8ecf1); overflow-wrap: anywhere; }
 
   /* 2. DECK BUILDER VIEW */
   #view-deckbuilder { padding: 10px; gap: 8px; }

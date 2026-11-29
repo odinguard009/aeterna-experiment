@@ -179,6 +179,8 @@ document.addEventListener('click', e => {
   else if (a === 'online') { switchView('view-online'); renderOnlineLobby(); }   // v0.109.0 M8 part 2: the online lobby (13j-online-lobby.js)
   else if (a === 'onl-quick') onlQuick();
   else if (a === 'onl-join') onlJoin();
+  else if (a === 'onl-friend-new') onlFriendNew();
+  else if (a === 'onl-friend-join') onlFriendJoin();
   else if (a === 'onl-login') onlLogin();
   else if (a === 'onl-logout') onlLogout();
   else if (a === 'onl-discord') onlDiscord();

@@ -110,3 +110,37 @@ test('M8-42 browser: the online lobby renders account state and a private room c
     await s.close();
   }
 });
+
+test('P1 browser: two served clients play a friend room to the end; seat 2 sees itself at the bottom', { skip: SKIP }, async () => {
+  const { serve } = await import('../../apps/server/src/serve.mjs');
+  const { getBrowser, closeBrowser } = await import('./lib/game.mjs');
+  const s = await serve({ port: 0, wsPort: 0 });
+  let a = null, b = null;
+  try {
+    const br = await getBrowser();
+    a = await br.newPage(); b = await br.newPage();
+    const errors = [];
+    for (const p of [a, b]) p.on('pageerror', e => errors.push(e.message.slice(0, 200)));
+    for (const p of [a, b]) { await p.goto(`http://127.0.0.1:${s.httpPort}/`); await p.waitForFunction(() => !!window.BS && typeof BS.onlineStart === 'function'); }
+    const code = 'FRIEND-T1';
+    await a.evaluate(c => { BS.onlineAuto(true); BS.onlineStart(c, { pvp: true, seat: 'player' }); return 1; }, code);
+    await a.waitForFunction(() => { const o = BS.online(); return o && o.seat === 'player' && !o.frame; }, { timeout: 15000 });
+    const waiting = await a.evaluate(() => document.getElementById('app').textContent);
+    assert.match(waiting, /Waiting for the other player/, 'seat 1 waits and shows the room code');
+    assert.match(waiting, /FRIEND-T1/);
+    await b.evaluate(c => { BS.onlineAuto(true); BS.onlineStart(c, { pvp: true, seat: 'opponent' }); return 1; }, code);
+    await b.waitForFunction(() => { const o = BS.online(); return o && o.seat === 'opponent' && !!o.frame; }, { timeout: 30000 });
+    const early = await b.evaluate(() => { const o = BS.online(); return { seat: o.seat, me: o.frame.p.player.name, them: o.frame.p.opponent.name, hand: Array.isArray(o.frame.p.player.hand), voidType: typeof o.frame.p.player.void, theirs: typeof o.frame.p.opponent.hand }; });
+    assert.equal(early.me, 'You'); assert.equal(early.them, 'Opponent');
+    assert.equal(early.voidType, 'number', 'the frame carries the Void count (the board showed "undefined" before)');
+    assert.equal(early.hand, true, 'seat 2 reads its own hand as the bottom side');
+    assert.equal(early.theirs, 'number', "seat 2 sees only a count for the other player's hand");
+    for (const p of [a, b]) await p.waitForFunction(() => { const o = BS.online(); return o && o.over; }, { timeout: 90000 });
+    assert.deepEqual(errors, [], 'no page errors');
+  } finally {
+    if (a) await a.close();
+    if (b) await b.close();
+    await closeBrowser();
+    await s.close();
+  }
+});

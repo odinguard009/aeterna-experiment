@@ -67,6 +67,13 @@ async function renderOnlineLobby() {
 
 /* ---------- lobby actions (16-events.js) ---------- */
 async function onlQuick() { await onlineStart(); }
+/** Play a friend (Aegis parity P1): create a pvp room and wait as seat 1, or join a friend's room code as seat 2. */
+async function onlFriendNew() { await onlineStart(onlineRoomCode().toUpperCase().replace(/[^A-Z0-9-]/g, ''), { pvp: true, seat: 'player' }); }
+async function onlFriendJoin() {
+  const code = String(($('onl-friend-code') || {}).value || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 24);
+  if (!code) { await uiInfo('Online', "Enter your friend's room code first."); return; }
+  await onlineStart(code, { pvp: true, seat: 'opponent' });
+}
 async function onlJoin() {
   const code = String(($('onl-code') || {}).value || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 16);
   if (!code) { await uiInfo('Online', 'Enter a room code first (letters and numbers, up to 16 characters).'); return; }

@@ -14,7 +14,16 @@
      add/remove on the field. Accel, Contract Advent, Manifest and effect activations are the M8 follow-ups (the
      server would accept them too; they are only absent from this menu).
    --------------------------------------------------------------------- */
-const ONL_DEF = { sock: null, room: null, token: null, seat: null, frame: null, over: false, myTurn: false, decision: null, pick: null, connecting: false };
+const ONL_DEF = { sock: null, room: null, token: null, seat: null, want: 'player', pvp: false, frame: null, over: false, myTurn: false, decision: null, pick: null, connecting: false };
+/** 2026-11-29 (Aegis parity P1): the board always draws "me" at the bottom as the `player` side. A seat-2 frame arrives from the engine's own point of view
+ *  (me = `opponent`), so it is mirrored here once: the sides swap, `a` (active seat) and `w` (winner) follow. The seat-1 view is returned unchanged. */
+function onlineViewFrame(fr, seat) {
+  if (!fr || seat !== 'opponent') return fr;
+  const flip = k => (k === 'player' ? 'opponent' : k === 'opponent' ? 'player' : k);
+  const me = Object.assign({}, fr.p.opponent, { name: 'You' }), them = Object.assign({}, fr.p.player, { name: 'Opponent' });
+  return Object.assign({}, fr, { a: flip(fr.a), w: flip(fr.w), p: { player: me, opponent: them } });
+}
+const onlineMe = () => ON.seat || 'player';
 let ON = Object.assign({}, ONL_DEF);
 let ONL_AUTO = false;                       // the test/automation flag survives connectOnline's ON reset
 
@@ -66,14 +75,14 @@ function onlineFieldArea(p, isPlayer) {
     const spiritRow = onlineRow('SPIRITS', k + '-spirits', k, sp, 'No Spirits');
     rows = isPlayer ? spiritRow + nexusRow : nexusRow + spiritRow;
   } else {
-    rows = onlineRow(isPlayer ? 'YOUR FIELD ↔' : 'CPU FIELD ↔', k + '-field', k, sp.concat(nx), 'Empty field');
+    rows = onlineRow(isPlayer ? 'YOUR FIELD ↔' : ON.pvp ? 'OPPONENT FIELD ↔' : 'CPU FIELD ↔', k + '-field', k, sp.concat(nx), 'Empty field');
   }
   const pill = (label, val, z, pre) => `<div class="stat-pill${z === 'life' || z === 'reserve' ? ' hl' : ''}" data-a="ozone" data-v="${k}:${z}">${label}: ${pre || ''}<b>${val}</b></div>`;
   const lifeGems = `<span class="gems sm">${gemsHTML(p.life - (p.ls ? 1 : 0), !!p.ls, 10)}</span>`;
   const pills = [pill('LIFE', onlineLifeTxt(p), 'life', lifeGems), pill('RES', p.res + (p.rs ? '+S' : ''), 'reserve', p.rs ? '<i class="g-soul" aria-hidden="true"></i>' : ''), pill('HD', typeof p.hand === 'number' ? p.hand : p.hand.length, 'hand'), pill('DECK', p.deck, 'deck', '<span class="sleeve mini" aria-hidden="true"></span>'),
     pill('TR', p.trash.length, 'trash'), pill('CNT', p.count, 'count'), pill('VD', p.void, 'void'), pill('BAN', p.removed.length, 'removed')];
   const stats = `<div class="mobile-stats-bar ${isPlayer ? 'side-you' : 'side-cpu'}">${(isPlayer ? pills : pills.slice().reverse()).join('')}</div>`;
-  const oppHand = !isPlayer && isPC() ? `<div class="opp-hand-pill" data-a="ozone" data-v="${k}:hand" title="Cards in the CPU's Hand">HAND <b>${typeof p.hand === 'number' ? p.hand : p.hand.length}</b></div>` : '';
+  const oppHand = !isPlayer && isPC() ? `<div class="opp-hand-pill" data-a="ozone" data-v="${k}:hand" title="Cards in the ${ON.pvp ? "opponent's" : "CPU's"} Hand">HAND <b>${typeof p.hand === 'number' ? p.hand : p.hand.length}</b></div>` : '';
   const burst = p.burst ? (p.burst === 'set' ? 'SET' : 'SET') : null;
   const baTitle = p.mirage ? (p.burst ? 'MIRAGE+BURST' : 'MIRAGE') : p.burst ? 'BURST' : 'BURST·MIR';
   const baCard = p.mirage ? `<div class="ba-card set-mirage" style="--card-col:${colorVar(CARDS[p.mirage].symbol)}">${cardFaceHTML(CARDS[p.mirage], false)}</div>` : (p.burst ? '<div class="ba-card set-burst"><span class="sleeve fill" aria-hidden="true"></span><span class="btag">BURST SET</span></div>' : '<div class="ba-card"></div>');
@@ -90,7 +99,7 @@ function renderOnlineStatus(text) {
 }
 function renderOnline() {
   const app = $('app'); if (!app) return;
-  if (!ON.frame) { renderOnlineStatus(ON.connecting ? 'Connecting to the server…' : 'Waiting for the match…'); return; }
+  if (!ON.frame) { renderOnlineStatus(ON.connecting ? 'Connecting to the server…' : ON.pvp ? `Waiting for the other player. Room code: ${ON.room}` : 'Waiting for the match…'); return; }
   const f = ON.frame, P = f.p.player, O = f.p.opponent;
   const cpuTurn = f.a !== 'player';
   const nextOff = !ON.myTurn || f.over;
@@ -327,7 +336,7 @@ function onlineZoneMenu(vStr) {
   else if (zone === 'deck') html = `<div>${side.deck} card${side.deck === 1 ? '' : 's'} in the deck.</div>`;
   else if (zone === 'burst') html = `<div>${side.burst === 'set' ? 'A Burst is set face down.' : side.mirage ? 'Mirage set.' : 'Empty.'}</div>`;
   else html = `<div>${esc(zone)}: ${side[zone] != null ? esc(String(side[zone])) : ''}</div>`;
-  modal({ uiOnly: true, title: `${key === 'player' ? 'Your' : "CPU's"} ${zone}`, html, buttons: [{ label: 'Close', cls: 'cancel', value: null }] });
+  modal({ uiOnly: true, title: `${key === 'player' ? 'Your' : ON.pvp ? "Opponent's" : "CPU's"} ${zone}`, html, buttons: [{ label: 'Close', cls: 'cancel', value: null }] });
 }
 /** v0.110.0 (M8 part 3): the game log — the recent entries the frame carries (15b-replay.js boardSnapshot `log`), newest first. */
 function onlineLog() {
@@ -349,7 +358,7 @@ async function onlineFail(msg) {
   await uiInfo('Online', `The online match ended: ${esc(msg)}`);
 }
 function onlineOver(summary) {
-  const youWon = summary && summary.winner === 'player';
+  const youWon = summary && summary.winner === onlineMe();
   const turns = summary && summary.turn != null ? ` in ${summary.turn} turn${summary.turn === 1 ? '' : 's'}` : '';
   modal({ uiOnly: true, title: youWon ? '🏆 VICTORY' : '💀 DEFEAT', html: `The match ended${turns}.`, buttons: [
     { label: 'Rematch', cls: 'primary', value: 'again' }, { label: 'Back to Lobby', cls: 'cancel', value: 'lobby' }]
@@ -362,25 +371,25 @@ function onlineOver(summary) {
 }
 function onlineMsg(m) {
   switch (m && m.t) {
-    case 'welcome': ON.token = m.token; ON.seat = m.seat; break;
-    case 'view': ON.frame = m.frame; ON.connecting = false; renderOnline(); break;
+    case 'welcome': ON.token = m.token; ON.seat = m.seat; if (ON.pvp && !ON.frame) { ON.connecting = false; renderOnline(); } break;      // a friend room waits for the second seat: no frame yet, so show the room code
+    case 'view': ON.frame = onlineViewFrame(m.frame, ON.seat); ON.connecting = false; renderOnline(); break;
     case 'decide': onlineDecide(m.d); break;
-    case 'acted': if (!m.ok && !ON.over) { stepWarn('Illegal move', (ON.frame || {}).st || 0); renderOnline(); } break;
+    case 'acted': if (!m.ok && !ON.over && m.seat === onlineMe()) { stepWarn('Illegal move', (ON.frame || {}).st || 0); renderOnline(); } break;
     case 'over': ON.over = true; ON.myTurn = false; onlineOver(m.summary); break;
     case 'note': break;                                          // a decision timed out and the bot answered it; nothing to show
     case 'error': onlineFail(m.message || 'server error'); break;
   }
 }
-function connectOnline(base, roomId) {
+function connectOnline(base, roomId, o) {
   onlineDisconnect();
-  ON = Object.assign({}, ONL_DEF, { room: roomId, connecting: true });
+  ON = Object.assign({}, ONL_DEF, { room: roomId, connecting: true, pvp: !!(o && o.pvp), want: (o && o.seat) || 'player' });
   showLoading('Connecting');                                   // onlineDisconnect above hid it; hideLoading on open or fail
   switchView('view-playmat');
   renderOnlineStatus('Connecting to the server…');
   let sock;
   try { sock = new WebSocket(base); } catch (e) { onlineFail('WebSocket is not available: ' + e.message); return; }
   ON.sock = sock;
-  sock.onopen = () => { hideLoading(); sock.send(JSON.stringify({ t: 'join', room: ON.room, seat: 'player', deck: PLAYER_DECK, key: (SLOTS[ACTIVE_SLOT] && SLOTS[ACTIVE_SLOT].key) || null })); };
+  sock.onopen = () => { hideLoading(); sock.send(JSON.stringify({ t: 'join', room: ON.room, seat: ON.want, mode: ON.pvp ? 'pvp' : undefined, deck: PLAYER_DECK, key: (SLOTS[ACTIVE_SLOT] && SLOTS[ACTIVE_SLOT].key) || null })); };
   sock.onmessage = ev => { let m = null; try { m = JSON.parse(String(ev.data)); } catch (e) { return; } onlineMsg(m); };
   sock.onerror = () => { /* the onclose follows */ };
   sock.onclose = () => { if (ON.sock === sock && !ON.over && !ON.connecting) onlineFail('the connection closed'); else if (ON.sock === sock && ON.connecting) onlineFail('the server is unreachable'); };
@@ -397,7 +406,7 @@ function onlineRoomCode() {
   try { if (window.crypto && crypto.getRandomValues) n = crypto.getRandomValues(new Uint32Array(1))[0] >>> 0; } catch (e) { /* keep the clock */ }
   return 'local-' + n.toString(36).slice(0, 6);
 }
-async function onlineStart(code) {
+async function onlineStart(code, o) {
   const origin = onlineOrigin();
   if (!origin) {
     await uiInfo('Online', 'Online play needs the page served over http. Run the server (node apps/server/src/serve.mjs) and open http://localhost:8080 — or set an online server URL in Settings.');
@@ -415,7 +424,7 @@ async function onlineStart(code) {
     if (r.ok) { const j = await r.json(); if (j && j.wsUrl) base = j.wsUrl; }
   } catch (e) { /* offline or blocked: keep the derived endpoint */ }
   SESSION++; clearPick(); closeModal(null); G = null;
-  connectOnline(base, code || onlineRoomCode());
+  connectOnline(base, code || onlineRoomCode(), o);
 }
 /* expose hooks for the tests and the console. 16-events.js reassigns window.BS after this module loads (this part
    sorts before it), so the hooks attach on a microtask, once the whole script has finished running. */
