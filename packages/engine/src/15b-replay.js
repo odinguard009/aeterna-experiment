@@ -122,7 +122,21 @@ function takeBack() {
   let idx = -1;
   rec.answers.forEach((a, k) => { if (human.includes(a.s) && a.k === 'action') idx = k; });
   if (idx < 0) return { ok: false, reason: 'nothing to take back' };
-  const prefix = rec.answers.slice(0, idx), dropped = rec.answers.length - idx, meta = g.meta, fast = REPLAY;
+  const dropped = rec.answers.length - idx;
+  replayInto(rec, rec.answers.slice(0, idx), g.meta, human);
+  return { ok: true, dropped };
+}
+/** Resume a saved match (2026-11-29, Aegis function U21): replays a whole port record, every human answer served from it, and hands the live host
+ *  the decision that was open when it was saved. `meta` is the history entry data of the match ({fmt, you, cpu}). The record must be a complete
+ *  port record of an unfinished match (no `final`). Resolves { ok, reason? }; the engine continues on its own. */
+function resumeMatch(rec, meta) {
+  if (G && !G.over) return { ok: false, reason: 'a match is open' };
+  if (!rec || rec.v !== 2 || !Array.isArray(rec.answers) || rec.seed == null || !rec.deckA || !rec.deckB || rec.final) return { ok: false, reason: 'not an unfinished match record' };
+  replayInto(rec, rec.answers.slice(), meta, rec.human || ['player']);
+  return { ok: true };
+}
+function replayInto(rec, prefix, meta, human) {
+  const fast = REPLAY;
   SESSION++; io.view({ type: 'reset' });                       // the live host drops its open prompt before the replay host takes over
   let i = 0, live = null;
   const handBack = () => { bindHost(live); REPLAY = fast; };
@@ -140,7 +154,6 @@ function takeBack() {
   REPLAY = { fast: true, i: 0, port: true };
   startNewGame({ seed: rec.seed, deckA: rec.deckA, deckB: rec.deckB, noHistory: true, humanB: human.includes('opponent'), watch: !!rec.watch, keyA: rec.keyA, keyB: rec.keyB, lvl: rec.lvl || 'normal', cpuRev: rec.cpuRev || 1, smart: !!rec.smart, payPick: !!rec.payPick, payMode: rec.payMode || 'auto', first: rec.first || 'coin', prof: rec.prof || null }).catch(e => { if (e !== ABORT) throw e; });
   if (meta && G) G.meta = meta;                                // the history entry of the match stays the same one
-  return { ok: true, dropped };
 }
 /** Viewer replay (v 1) of a port record: board frames that play back in any later version without the engine. */
 async function viewerReplayOf(rec, opts) {

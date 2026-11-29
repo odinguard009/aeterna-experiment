@@ -47,14 +47,14 @@ function webView(ev) {
     case 'decks': renderLobby(); renderDeckBuilder(); break;
     case 'screen': switchView(ev.id); break;
     case 'reset': actFlush(); clearPick(); closeModal(null); break;
-    case 'matchEnd': actFlush(); if (!SIM) { recordMatch(ev.winner); showGameOver(); } break;
+    case 'matchEnd': actFlush(); if (!SIM) { resumeClear(); recordMatch(ev.winner); showGameOver(); } break;
     case 'effect': effectPanel(ev); if (ev.uid != null && !SIM && cpuSide(ev.side)) focusNew(ev.uid); if (ev.magic) playedReveal(ev, 'MAGIC'); break;
     case 'played': playedReveal(ev, 'SUMMON'); break;
     case 'core': coreFly(ev); break;
     case 'draw': drawFly(ev); break;
     case 'burst': burstFlip(ev); break;
     case 'reveal': revealView(ev); break;
-    case 'acted': { const d = ACT_DONE; ACT_DONE = null; if (d) d(ev.ok); break; }
+    case 'acted': { const d = ACT_DONE; ACT_DONE = null; if (d) d(ev.ok); resumeSave(); break; }
     default: throw new Error('unknown view record: ' + JSON.stringify(ev));
   }
 }

@@ -216,10 +216,11 @@ function gameAct(a, v) {
   else if (a === 'field') { const [k, kind, u] = v.split(':'); openFieldModal(k, kind, Number(u)); }
   else if (a === 'zone') { const [k, z] = v.split(':'); openZoneModal(k, z); }
   else if (a === 'next') onNext();
+  else if (a === 'resume-go') resumeGo();
   else if (a === 'leave' && G && G.over) { SESSION++; clearPick(); G = null; switchView('view-lobby'); }   // v0.216 UI: after the game ended the button reads Lobby and leaves without asking
   else if (a === 'leave') {
     modal({ uiOnly: true, title: 'Concede the match?', html: 'It counts as a loss. You can replay it from History.', buttons: [{ label: 'Keep Playing', cls: 'primary', value: false }, { label: 'Concede', cls: 'danger', value: true }] })
-      .then(r => { if (r) { SESSION++; clearPick(); G = null; switchView('view-lobby'); } });
+      .then(r => { if (r) { resumeClear(); SESSION++; clearPick(); G = null; switchView('view-lobby'); } });
   }
 }
 
