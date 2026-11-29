@@ -20,10 +20,10 @@ provider decks (external Digimon deck sites).
 | E2 | Take-back / rollback of a move (RollbackHistory + state fingerprint) | None in a match (undo exists only in the deck builder) | Replay the port record minus the last human action (the record and `runPortRecord` exist); setting on/off; test: state hash equals the earlier state | **Done in v0.243.0** (`takeBack`, UNDO button; offline only).
 | E3 | Match clock with banks, mulligan window, frozen while the opponent is away | Turn timer only (14f) | Pure clock module, optional per match, off by default | **Done, unreleased** (`05e-clock.js`, Settings > Match clock; only the human seat is clocked, no mulligan window).
 | E4 | Decision audit of the bot (why each choice) | None; CPU has levels and styles | Log the top candidates per CPU decision behind a debug switch; use in cpu_bench | **Done, unreleased** (`cpuAuditOn/cpuAuditLog`; play/attack/block only, not wired into cpu_bench).
-| E5 | Bot think range and persona portraits | CPU levels and styles, no portraits | Name and portrait per Gauntlet opponent (art stays the owner's choice) |
-| E6 | Scenario fixture opened on demand in the browser (`scenario open <behavior>`) | `tests/scenarios` and `sharedBoard()` in Node only | A tool that loads a fixture into the page for manual checks |
+| E5 | Bot think range and persona portraits | CPU levels and styles, no portraits | Name and portrait per Gauntlet opponent (art stays the owner's choice) | **Part done, unreleased:** portrait slot with emblem fallback; no art added; think range not done.
+| E6 | Scenario fixture opened on demand in the browser (`scenario open <behavior>`) | `tests/scenarios` and `sharedBoard()` in Node only | A tool that loads a fixture into the page for manual checks | **Done, unreleased** (`tools/scenario_url.mjs`, `#scenario=` link).
 | E7 | Client error reports to a server with a signature to dedupe | Local notice with Copy report (`00b-errors.js`) | Optional sink in `apps/server`, off in the offline file |
-| E8 | Presentation timeline separated from state (pending fate, cue trace, telemetry) | Animation queue (PF9), no trace | Cue trace in debug mode only |
+| E8 | Presentation timeline separated from state (pending fate, cue trace, telemetry) | Animation queue (PF9), no trace | Cue trace in debug mode only | **Done, unreleased** (`cueTraceOn/cueTraceLog`; no telemetry).
 Already equal: fuzz and referee fuzz (`tools/fuzz.mjs`, `referee_fuzz.mjs`), CPU benchmark, port record with replay,
 report package (`reportPackage`).
 

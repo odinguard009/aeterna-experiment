@@ -23,6 +23,11 @@ const visEl = sel => [...document.querySelectorAll(sel)].find(e => e.getBounding
    aeGroup(key) picks the group for the cues that follow in this tick; AE_END is when the last queued group ends; the engine
    waits for it after each pause (io.hold('anim'), 13e-host.js), so the game never runs ahead of its animations. */
 let AE_END = 0, AE_GRP = null, AE_TICK = null, AE_SEQ = 0;
+/* 2026-11-29 (Aegis function E8): a debug cue trace. cueTraceOn(true) starts recording every booked animation slot ({g group, start ms, dur ms, wait ms until it
+   starts}, at most 500), cueTraceLog() returns the list; off by default and it never changes a cue, so the order and timing are the ones the queue gives. */
+let CUE_TRACE = null;
+function cueTraceOn(on) { CUE_TRACE = on ? [] : null; return CUE_TRACE; }
+function cueTraceLog() { return CUE_TRACE; }
 function aeGroup(key) {
   if (!AE_TICK) { AE_TICK = new Map(); Promise.resolve().then(() => { AE_TICK = null; AE_GRP = null; }); }
   if (!AE_TICK.has(key)) AE_TICK.set(key, Math.max(performance.now(), AE_END));
@@ -32,6 +37,7 @@ function aeGroup(key) {
 function aeSlot(dur) {
   if (!AE_GRP || !AE_TICK || !AE_TICK.has(AE_GRP)) aeGroup('g' + (++AE_SEQ));
   const start = AE_TICK.get(AE_GRP); AE_END = Math.max(AE_END, start + dur);
+  if (CUE_TRACE && CUE_TRACE.length < 500) CUE_TRACE.push({ g: AE_GRP, start: Math.round(start), dur: Math.round(dur), wait: Math.max(0, Math.round(start - performance.now())) });
   return Math.max(0, start - performance.now());
 }
 /** tests: drop the queue so the next cue starts at once (each test step checks its own cue) */
