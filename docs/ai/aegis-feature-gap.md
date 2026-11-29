@@ -1,5 +1,7 @@
 # Aegis feature list for Aeterna (player-facing, engine readiness)
 
+> **Status note (2026-11-29):** this file is an earlier snapshot. The plan in force is `aegis-missing-functions.md`. Since this was written the owner dropped pack opening, story battles and languages, and PvP/social/ranked/tournaments are paused; U3, U5 and U6 turned out to exist already (card panel, target glow, cost line).
+
 Owner request, 2026-11-29: check engine readiness and every player facility, not only PvP, and list what Aegis has
 that Aeterna can apply, UI and UX included. Companion of `docs/ai/aegis-parity-plan.md` (phases) and
 `docs/aegis-study.md` (earlier UI study, 2026-11-02).

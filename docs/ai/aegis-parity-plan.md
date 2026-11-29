@@ -1,5 +1,7 @@
 # Aegis parity plan (PvP first)
 
+> **Status note (2026-11-29):** this file is an earlier snapshot. The plan in force is `aegis-missing-functions.md`. Since this was written the owner dropped pack opening, story battles and languages, and PvP/social/ranked/tournaments are paused; U3, U5 and U6 turned out to exist already (card panel, target glow, cost line).
+
 Owner request, 2026-11-29: Aeterna should have every Aegis function, and for PvP the same architecture, procedures
 and functions. This plan is the order of work. It changes nothing in code by itself.
 
