@@ -293,11 +293,14 @@ PRACTICE, PRAC, practiceOf, practiceBar, practiceStart, practiceExit, practiceTi
 ## apps/web/src/14m-resume.js (31 lines, ~0.7k tokens) — v0.244 (unreleased, Aegis function U21): RESUME AN UNFINISHED MATCH. After every board action of a plain offline match against the CPU the match's port
 RESUME_KEY, resumeSaveable, resumeSave, resumeClear, resumeLoad, resumeGo, resumeHomeHTML
 
+## apps/web/src/14n-backup.js (39 lines, ~0.8k tokens) — v0.244 (unreleased, Aegis function U22, local part): BACK UP AND RESTORE MY DATA. Settings > Back up: "Save backup" downloads one JSON file with this
+BACKUP_SKIP, BACKUP_KEY, BACKUP_MAX, backupBuild, backupApply, backupSave, backupRestoreFile
+
 ## packages/engine/src/15-match.js (77 lines, ~2k tokens) — MATCH START / END
 closeMatch, startNewGame, matchSummary
 
 ## packages/engine/src/15b-replay.js (164 lines, ~3.7k tokens) — REPLAY RECORDS (v0.85.0, phase F4 = monorepo step M4 part 1; docs/ai/monorepo-plan.md "Design" 2)
 newPortRecord, portRecord, boardSnapshot, reportPackage, runPortRecord, takeBack, resumeMatch, replayInto, viewerReplayOf
 
-## apps/web/src/16-events.js (395 lines, ~8.6k tokens) — EVENTS (delegation)
+## apps/web/src/16-events.js (396 lines, ~8.7k tokens) — EVENTS (delegation)
 hScrollable, HDRAG, GAME_ACTS, gameAct, replayOf, lastReplay, runReplay, loadScenario, testSetup, defBuiltin, BOOT_SPLASH_MS, LOADER_TPL, showLoading, hideLoading, toggleFullscreen, scenarioFromHash

@@ -217,6 +217,7 @@ function gameAct(a, v) {
   else if (a === 'zone') { const [k, z] = v.split(':'); openZoneModal(k, z); }
   else if (a === 'next') onNext();
   else if (a === 'resume-go') resumeGo();
+  else if (a === 'backup-save') { const n = backupSave(); uiInfo('Backup', `Saved ${n} item${n === 1 ? '' : 's'}. Keep the file somewhere safe.`); }
   else if (a === 'leave' && G && G.over) { SESSION++; clearPick(); G = null; switchView('view-lobby'); }   // v0.216 UI: after the game ended the button reads Lobby and leaves without asking
   else if (a === 'leave') {
     modal({ uiOnly: true, title: 'Concede the match?', html: 'It counts as a loss. You can replay it from History.', buttons: [{ label: 'Keep Playing', cls: 'primary', value: false }, { label: 'Concede', cls: 'danger', value: true }] })
