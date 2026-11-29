@@ -4,6 +4,12 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## Unreleased (owner ordered no push and no release until he says so, 2026-11-29)
+- **Match clock (Aegis function E3).** Settings > Game > Match clock: Off / 10 / 20 / 30 minutes, a time bank for your whole side, +10 s each time you end a turn. The chip (stopwatch icon, top right) runs only on your own turn while no question or dialog is open; at zero the match is lost on time (same exit as Concede). Off by default. Pure engine part `packages/engine/src/05e-clock.js` (`clockNew/Start/EndTurn/Pause/Resume/Left/Expired`, time passed in, no timers).
+- Tests: `tests/unit/match_clock.test.mjs` (5 tests: running seat only, bonus and cap, pause/resume, expiry and no negative bank, empty bank gets no bonus). Screenshots checked on PC and phone (the chip sits where the turn timer chip sits; on phone it covers the Trash cell, and moves left of the turn timer when both are on).
+- Not done / not checked: only your seat is clocked (the CPU answers instantly); a timeout is not stored in History (Concede is not either); not tested in a long real match or on a real phone; the pause rule for a hidden browser tab is not handled (the bank keeps counting while the tab is open and the clock is running on your turn).
+- Revert: revert the commit.
+
 ## v0.243.0
 - **Take back the last move (Aegis function E2).** New UNDO button in the toolbar (PC and phone): rewinds the match to just before your last board action, then hands control back at that decision. Engine part `takeBack()` in `packages/engine/src/15b-replay.js`: replays the port record from the seed up to (not including) your last 'action' answer, serving your answers from the record and the CPU's decisions through `cpuAnswer`; exported from `headless.mjs`. Offline match against the CPU only.
 - Tests: `tests/unit/take_back.test.mjs` (4 tests; deterministic replay checked on 4 seed/deck combinations).

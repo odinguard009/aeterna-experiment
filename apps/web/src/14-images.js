@@ -290,6 +290,7 @@ document.addEventListener('change', async e => {
   else if (t.id === 'set-effpop') { if (t.value === 'off') SETTINGS.effPop = 'off'; else delete SETTINGS.effPop; saveSettings(); }
   else if (t.id === 'set-altart') { if (t.value === 'on') SETTINGS.altArt = true; else delete SETTINGS.altArt; saveSettings(); LIBV.key = ''; refreshViews(); }
   else if (t.id === 'set-timer') { const n = Number(t.value); if (n > 0) SETTINGS.turnTimer = n; else delete SETTINGS.turnTimer; saveSettings(); timerTick(true); }
+  else if (t.id === 'set-mclock') { const n = Number(t.value); if (n > 0) SETTINGS.matchClock = n; else delete SETTINGS.matchClock; saveSettings(); mclkTick(); }
   else if (t.id === 'set-anim') { if (['full', 'reduced', 'off'].includes(t.value)) SETTINGS.anim = t.value; else delete SETTINGS.anim; saveSettings(); }
   else if (t.id === 'set-ts') { if (TEXT_SIZES.includes(t.value) && t.value !== 'normal') SETTINGS.textSize = t.value; else delete SETTINGS.textSize; saveSettings(); applyTextSize(); }
   else if (t.id === 'set-cb' || t.id === 'set-hc') { const k = t.id === 'set-cb' ? 'cbShapes' : 'hiContrast'; if (t.value === 'on') SETTINGS[k] = true; else delete SETTINGS[k]; saveSettings(); applyAccess(); }
