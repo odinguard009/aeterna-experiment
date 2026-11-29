@@ -16,10 +16,10 @@ provider decks (external Digimon deck sites).
 ## A. Engine and tooling functions Aeterna lacks
 | # | Aegis function | Aeterna today | Plan |
 | --- | --- | --- | --- |
-| E1 | Exact draw-odds calculator (hypergeometric, per turn, mulligan option, "one more copy" comparison; DECK_SIMULATION) | None (only a sample hand in the deck builder) | Pure module `packages/engine` (no RNG), panel in the deck builder; test against hand-computed values |
-| E2 | Take-back / rollback of a move (RollbackHistory + state fingerprint) | None in a match (undo exists only in the deck builder) | Replay the port record minus the last human action (the record and `runPortRecord` exist); setting on/off; test: state hash equals the earlier state |
-| E3 | Match clock with banks, mulligan window, frozen while the opponent is away | Turn timer only (14f) | Pure clock module, optional per match, off by default |
-| E4 | Decision audit of the bot (why each choice) | None; CPU has levels and styles | Log the top candidates per CPU decision behind a debug switch; use in cpu_bench |
+| E1 | Exact draw-odds calculator (hypergeometric, per turn, mulligan option, "one more copy" comparison; DECK_SIMULATION) | None (only a sample hand in the deck builder) | Pure module `packages/engine` (no RNG), panel in the deck builder; test against hand-computed values | **Done in v0.242.0.**
+| E2 | Take-back / rollback of a move (RollbackHistory + state fingerprint) | None in a match (undo exists only in the deck builder) | Replay the port record minus the last human action (the record and `runPortRecord` exist); setting on/off; test: state hash equals the earlier state | **Done in v0.243.0** (`takeBack`, UNDO button; offline only).
+| E3 | Match clock with banks, mulligan window, frozen while the opponent is away | Turn timer only (14f) | Pure clock module, optional per match, off by default | **Done, unreleased** (`05e-clock.js`, Settings > Match clock; only the human seat is clocked, no mulligan window).
+| E4 | Decision audit of the bot (why each choice) | None; CPU has levels and styles | Log the top candidates per CPU decision behind a debug switch; use in cpu_bench | **Done, unreleased** (`cpuAuditOn/cpuAuditLog`; play/attack/block only, not wired into cpu_bench).
 | E5 | Bot think range and persona portraits | CPU levels and styles, no portraits | Name and portrait per Gauntlet opponent (art stays the owner's choice) |
 | E6 | Scenario fixture opened on demand in the browser (`scenario open <behavior>`) | `tests/scenarios` and `sharedBoard()` in Node only | A tool that loads a fixture into the page for manual checks |
 | E7 | Client error reports to a server with a signature to dedupe | Local notice with Copy report (`00b-errors.js`) | Optional sink in `apps/server`, off in the offline file |
@@ -33,7 +33,7 @@ report package (`reportPackage`).
 | U1 | Take back a move (needs E2), shown as a button when enabled | None | H |
 | U2 | Drag a card to play it (`dragIntents`) | None (tap menus only) | H |
 | U3 | Legal-target glow, decision rail, effect source marks and active-effect badges in the inspector | Only in Learning Hints / effect panel | H |
-| U4 | Card confirmation mode (never / only costly / always) | None | H |
+| U4 | Card confirmation mode (never / only costly / always) | None | H | Note 2026-11-29: a hand tap already opens a menu with the card and its actions (`openHandModal`), so U4 only makes sense together with U2 (drag to play).
 | U5 | Card hover preview and zoom, press-and-hold gesture | None found | H |
 | U6 | Cost preview before paying (what stays in the Reserve) | Payment dialog only | M |
 | U7 | Keyboard and gamepad control of the arena with on-screen prompts | Keyboard shortcuts in a few screens only | M |
