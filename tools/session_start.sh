@@ -112,6 +112,11 @@ else echo "[session_start] open issues: gh not available here, use the GitHub to
 if command -v gh >/dev/null 2>&1; then
   gh api "repos/odinguard009/aeterna-experiment/actions/workflows/regression.yml/runs?per_page=1" --jq '.workflow_runs[0] | "[session_start] last Regression: \(.status) \(.conclusion // "-") on \(.head_sha[0:7]) run \(.id)"' 2>/dev/null || echo "[session_start] last Regression: unknown (gh failed)"
 fi
+# 2026-11-29 audit: CI on main was red for days unnoticed (Release and Deploy Pages only run after a green CI). Say it loudly.
+if command -v gh >/dev/null 2>&1; then
+  CI=$(gh api "repos/odinguard009/aeterna-experiment/actions/workflows/ci.yml/runs?branch=main&per_page=1" --jq '.workflow_runs[0] | "\(.status) \(.conclusion // "-") on \(.head_sha[0:7]) run \(.id)"' 2>/dev/null || echo "unknown (gh failed)")
+  case "$CI" in *" failure "*|*" cancelled "*|*" startup_failure "*) echo "[session_start] CI on main: $CI - RED: no Release or Pages deploy until it is green; a run that fails in 1-2 s with no steps is an account/billing/Actions problem for the owner (say so, do not retry)";; *) echo "[session_start] CI on main: $CI";; esac
+fi
 # v0.69.3 (P0 B3): chain-stop state and the newest handoff, so the skill's start steps 2 and 4 are one call
 if [ -f docs/ai/chain-stop.md ]; then echo "[session_start] CHAIN-STOP: docs/ai/chain-stop.md exists - stop unless the owner is present and has answered (then delete it)"; else echo "[session_start] chain-stop: none"; fi
 if command -v gh >/dev/null 2>&1; then
