@@ -79,7 +79,6 @@ test (positive + negative), one release. A task that fails twice is dropped and 
   (Elo K=32, start 1000, widening window), seasons of 56 days, tiers, loss reports with judge review, roles
   (`admin`, `judge`). Tournaments only after this works.
 - **P8 Languages.** Dropped by the owner (2026-11-29); the UI stays English.
-  English first; card text per locale follows the card-data order in CLAUDE.md.
 - **P9 Content and learning.** (Pack opening and story battles dropped, 2026-11-29.) Practice boards in Learn,
   replay library with annotations, bug forum with the replay attached, achievements per locale.
 - **P10 Operations.** Single process until load shows otherwise (hosting decision in the parity plan).
