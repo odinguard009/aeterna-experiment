@@ -1,5 +1,5 @@
 // v0.105.0 (M6 step 1; docs/ai/monorepo-plan.md Design 1): CPU seats answer the port too.
-// The hosts reply to cpu-marked records with cpuAnswer() (packages/protocol/src/00p-protocol.js, packages/engine/src/05b-decide.js portAsk).
+// The hosts reply to cpu-marked records with cpuAnswer() (packages/protocol/src/00p-protocol.js, packages/engine/src/state/05b-decide.js portAsk).
 // The block decision of a CPU defender (08-battle.js askBlock) is the first converted decision: hosts answer it with the
 // same cpuChooseBlock policy, so the records of the routed match are bit-identical to the inline CPU (hashes below were
 // measured on the pre-change build 93bf8b7; seed 11 re-measured at v0.182.0 after card promotions changed a log line, winner and pick counts unchanged).

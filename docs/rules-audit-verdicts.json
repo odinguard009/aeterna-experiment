@@ -269,7 +269,7 @@
   {
    "match": "Banned/restricted enforcement (76 banned, 81 limit-1, 1 limit-20; effective 2026-09-01)",
    "verdict": "confirmed",
-   "source": "official limited list battlespirits.com/rule/limited.php (packages/engine/src/00-config.js BAN_LIST_INFO, checked 2026-11-13)",
+   "source": "official limited list battlespirits.com/rule/limited.php (packages/engine/src/core/00-config.js BAN_LIST_INFO, checked 2026-11-13)",
    "note": "PF5.6 2026-11-13. The counts in the row text are not re-counted here."
   },
   {

@@ -57,10 +57,10 @@ if git merge-base --is-ancestor origin/main HEAD; then echo "[release] origin/ma
 node - "$next" <<'NODE'
 const fs = require('fs');
 const v = process.argv[2];
-const f = 'packages/engine/src/01-cards.js';
+const f = 'packages/engine/src/core/01-cards.js';
 const s = fs.readFileSync(f, 'utf8');
 const t = s.replace(/const VERSION = '[^']+'/, `const VERSION = '${v}'`);
-if (t === s) throw new Error('VERSION line not found in packages/engine/src/01-cards.js');
+if (t === s) throw new Error('VERSION line not found in packages/engine/src/core/01-cards.js');
 fs.writeFileSync(f, t);
 const p = 'package.json';
 const j = JSON.parse(fs.readFileSync(p, 'utf8'));

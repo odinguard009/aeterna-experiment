@@ -1,6 +1,6 @@
 /* ---------------------------------------------------------------------
    WEB HOST (v0.82.0, phase F2 = M2): the browser answers the engine's port (packages/protocol/src/00p-protocol.js).
-   Views redraw the page, log lines play sounds, decisions (v0.83.0, F3 = M3 part 1; records in packages/engine/src/05b-decide.js)
+   Views redraw the page, log lines play sounds, decisions (v0.83.0, F3 = M3 part 1; records in packages/engine/src/state/05b-decide.js)
    open the modal, the field pick or the payment dialog of 10-modals.js; the action decision waits for the human's next intent.
    --------------------------------------------------------------------- */
 document.title = 'Aeterna - Engine v' + VERSION;

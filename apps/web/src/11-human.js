@@ -1,6 +1,6 @@
 /* ---------------------------------------------------------------------
    HUMAN ACTIONS: the dialogs of the human seat. Board actions are intent records (v0.84.0, F3 = M3 rest):
-   the buttons send them with sendIntent (13e-host.js); the engine checks and runs them (packages/engine/src/05c-intent.js).
+   the buttons send them with sendIntent (13e-host.js); the engine checks and runs them (packages/engine/src/state/05c-intent.js).
    --------------------------------------------------------------------- */
 const humanCan = () => seatCan('player');
 

@@ -9,7 +9,7 @@ It has no Rush or Accel section. It only fixes how reduction symbols work (2-3):
 - A printed `Cost X` followed by coloured core icons: X is the full cost, each icon is one reduction symbol of that colour.
 - The Fandom export keeps `{{Accel|Cost X ()}}` but drops the icons. They survive on the wiki page as core images.
 - `tools/accel_reductions.py` reads saved API answers and writes only derived facts (card name -> cost + reduction colours) to `data/sources/accel-reductions.json` (127 of 134 library Accel cards; 9 rows have no icon). `tools/compile_v2.py` (`compile_accel`) uses it; a card without a row stays in review. `tools/accel_apply.mjs` adds the reduction to the Accel effects written by hand earlier.
-- Engine behaviour (reduction, Removed Zone, Flash also in Main) is unchanged: `packages/engine/src/02j-effects-accel.js`.
+- Engine behaviour (reduction, Removed Zone, Flash also in Main) is unchanged: `packages/engine/src/effects/02j-effects-accel.js`.
 
 ## Rush
 - Single colour: `{{Rush|Red}}` - while you have a symbol of that colour, the effects listed after it also activate (after the main body). Already supported (`hasSymbol`).

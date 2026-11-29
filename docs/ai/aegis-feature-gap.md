@@ -14,7 +14,7 @@ no Aegis source logic read, no Aegis test run, the live site not opened. Aeterna
 ## 1. Engine readiness for two human players (measured)
 Script run in this session (scratch, not committed): `playHeadless` with the opponent seat flagged non-CPU, every
 decision answered through the port, the engine's own `cpuAnswer` used as the scripted answerer.
-- Seats are the fixed names `'player'` and `'opponent'`. `newGame` (`packages/engine/src/05-state.js:75`) hard-codes
+- Seats are the fixed names `'player'` and `'opponent'`. `newGame` (`packages/engine/src/state/05-state.js:75`) hard-codes
   `opponent` as CPU. The turn loop (`07-turn.js:77`) runs `cpuTurn(p)` when `p.cpu`, otherwise waits for decisions
   through `io.decide(seat, ...)`. So a human opponent is a flag plus a host that answers for that seat.
 - With the flag flipped: 17 of 18 matches finished with 0 errors (decks red / mitra / red, seeds 1-6), and the

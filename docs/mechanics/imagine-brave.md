@@ -15,7 +15,7 @@ Brave FAQ A4-A6 (targeted query, see roadmap-open PF). Paraphrased in our own wo
 
 ## Decision (slice 1, rules revision `cpuRev` 4)
 - One shared instance: both hosts point at the same Brave (`s.brave === b`), the side on the host (`s.braveSide`). Readers that look at one Spirit's Brave need no change.
-- `isImagine`, `braveHosts`, `imagineFree` in `packages/engine/src/06-rules.js`; never-exhaust via the instance getter in `mkInst` (05-state.js).
+- `isImagine`, `braveHosts`, `imagineFree` in `packages/engine/src/rules/06-rules.js`; never-exhaust via the instance getter in `mkInst` (05-state.js).
 - A free side is offered on the host Spirit (field dialog "Combine ...'s other side") and by the CPU (`combine2`).
 - Old records (`cpuRev` 3 or less) keep the plain Brave behaviour.
 

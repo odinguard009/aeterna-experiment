@@ -1,5 +1,5 @@
 // v0.84.0 (phase F3 part 2 = monorepo step M3 rest): the human seat's board actions are intent records, answers to the
-// action decision through io.decide (packages/engine/src/05c-intent.js); the CPU can answer any record through the port
+// action decision through io.decide (packages/engine/src/state/05c-intent.js); the CPU can answer any record through the port
 // (cpuAnswer). Hosts: apps/web/src/13e-host.js (sendIntent) and packages/engine/headless.mjs (scripted intents).
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';

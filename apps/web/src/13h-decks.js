@@ -1,6 +1,6 @@
 /* ---------------------------------------------------------------------
    v0.93.0 U6 MY DECKS (docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html "My decks PC / phone")
-   A page on top of the deck slots (10, growing by 10) of packages/engine/src/04-decks.js: PC tiles / phone rows with sleeve, colours, status and
+   A page on top of the deck slots (10, growing by 10) of packages/engine/src/core/04-decks.js: PC tiles / phone rows with sleeve, colours, status and
    the ACTIVE badge; Edit, Play (disabled while the deck is not ready) and a more menu (PC) / action sheet (phone): Set active,
    Rename, Duplicate, Deck look, Copy deck code, Delete (asks first). Import code and New deck use the first free slot.
    The read-only ready-made decks are two lists (v0.201.0): STARTER DECKS (the ten official 26RSD starters) and OFFICIAL READY

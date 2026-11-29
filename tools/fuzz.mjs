@@ -1,5 +1,5 @@
 // v0.59.6 match fuzzer (Q1 quality bundle, Aegis idea): CPU-vs-CPU matches where both CPUs pick random legal options
-// (BS.setFuzz, packages/engine/src/09a-cpu-eval.js), many seeds, headless Playwright. Any crash (page error, console error, error notice),
+// (BS.setFuzz, packages/engine/src/cpu/09a-cpu-eval.js), many seeds, headless Playwright. Any crash (page error, console error, error notice),
 // invariant break or match that does not end in time is saved as a regression case in tests/fuzz-cases/<mode>-<seed>.json
 // (seed + mode + fuzz setting replay it exactly; v0.85.0: `port` = the port record, `node packages/engine/headless.mjs --replay <case>` re-runs it without a browser); tests/unit/match_fuzzer.test.mjs replays every saved case.
 //   node tools/fuzz.mjs [--runs 20] [--seed 1] [--timeout 90000] [--modes white,mirror,...] [--no-save]

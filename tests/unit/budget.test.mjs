@@ -16,7 +16,7 @@ let g;
 before(async () => { g = await openGame(''); });
 after(async () => { await closeBrowser(); });
 
-// v0.51.0: the pack is compressed (packages/engine/src/01a-card-pack.js) and grows with every promoted card, so the code budget
+// v0.51.0: the pack is compressed (packages/engine/src/core/01a-card-pack.js) and grows with every promoted card, so the code budget
 // (B01/B02) is measured without it and the pack has its own budget (B03, B13: all cards, 8,709 since v0.62.0).
 const packLen = between('/*PACK_START*/', '/*PACK_END*/'), code = html.slice(0, html.indexOf('/*PACK_START*/')) + html.slice(html.indexOf('/*PACK_END*/'));
 // v0.108.0 (M8 online client): raised 700 -> 725 KB (B01) and 200 -> 208 KB (B02) on purpose: the online client is a

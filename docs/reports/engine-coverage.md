@@ -6,31 +6,31 @@ Top-level names of `packages/protocol` + `packages/engine` that the smoke flows 
 
 | Part | Named | Reached | Share | Never reached |
 |---|---|---|---|---|
-| `packages/engine/src/00-config.js` | 11 | 14 | 79% | maxCopies, titleCase, newSeed |
-| `packages/engine/src/01-cards.js` | 1 | 1 | 100% | - |
-| `packages/engine/src/01a-card-pack.js` | 5 | 6 | 83% | packCards |
-| `packages/engine/src/02a-effects-base.js` | 21 | 25 | 84% | FX_STRICT, fxUnknown, ctrlCount, spiritCount |
-| `packages/engine/src/02c-effects-parse.js` | 12 | 12 | 100% | - |
-| `packages/engine/src/02d-effects-resolve.js` | 29 | 39 | 74% | soulToTrash, isSealed, soulToLife, soulToNexus, doContractAdvent, doManifest, humanContractAdvent, humanManifest, reviveKey, doRevive |
-| `packages/engine/src/02e-effects-removed.js` | 7 | 8 | 88% | setHeavy |
-| `packages/engine/src/02f-effects-mill-discard.js` | 1 | 1 | 100% | - |
-| `packages/engine/src/02h-effects-magic.js` | 8 | 10 | 80% | _matchTxt, gwCorePlus |
-| `packages/engine/src/02i-effects-keywords.js` | 3 | 5 | 60% | highSpeedSummon, _nmK |
-| `packages/engine/src/02j-effects-accel.js` | 7 | 14 | 50% | accelCost, accelOK, accelLabel, useAccel, summonFromRemoved, humanAccel, cpuAccelScore |
-| `packages/engine/src/02k-effects-immunity.js` | 2 | 2 | 100% | - |
-| `packages/engine/src/02l-effects-invoke.js` | 8 | 14 | 57% | exhaustOwnCands, payInvokeCost, usedThisBattle, markUsedBattle, addBattleBp, cpuInvokeOK |
-| `packages/engine/src/02o-effects-battle-end.js` | 0 | 1 | 0% | endOfBattle |
-| `packages/engine/src/02p-effects-shared-shapes.js` | 3 | 3 | 100% | - |
-| `packages/engine/src/03-imported-cards.js` | 6 | 9 | 67% | saveImported, importCards, clearImported |
-| `packages/engine/src/04-decks.js` | 7 | 19 | 37% | pickKey, fmtName, fmtButton, setFormat, errSummary, prebuiltFmt, prebuiltOrder, prebuiltLabel, saveDeck, switchSlot, loadPrebuilt, cpuDeckFor |
-| `packages/engine/src/05-state.js` | 9 | 13 | 69% | saveSettings, recIn, engineIdle, contractToDeck |
-| `packages/engine/src/05b-decide.js` | 12 | 13 | 92% | info |
-| `packages/engine/src/05c-intent.js` | 13 | 19 | 68% | seatLoopOpen, intentCast, intentMirage, intentBraveSummon, intentBraveField, intentCore |
-| `packages/engine/src/06-rules.js` | 64 | 84 | 76% | isUlt, canSeparate, separateBrave, braveAfford, braveSummon, braveRecheck, tokenCoreRoom, canSendToken, sendToken, tokenHome, symAttrs, symbolsOn, keyDrawActive, drawKeyFirst, mirageUsable, removeCore, moveSoulTo, moveCore, swapSoul, returnSoul |
-| `packages/engine/src/07-turn.js` | 7 | 7 | 100% | - |
-| `packages/engine/src/08-battle.js` | 9 | 9 | 100% | - |
-| `packages/engine/src/09-cpu.js` | 11 | 11 | 100% | - |
-| `packages/engine/src/09a-cpu-eval.js` | 15 | 18 | 83% | cpuEval, cpuKeepMagicOrPay, setCpuProfile |
-| `packages/engine/src/15-match.js` | 2 | 3 | 67% | closeMatch |
-| `packages/engine/src/15b-replay.js` | 4 | 5 | 80% | viewerReplayOf |
+| `packages/engine/src/core/00-config.js` | 11 | 14 | 79% | maxCopies, titleCase, newSeed |
+| `packages/engine/src/core/01-cards.js` | 1 | 1 | 100% | - |
+| `packages/engine/src/core/01a-card-pack.js` | 5 | 6 | 83% | packCards |
+| `packages/engine/src/effects/02a-effects-base.js` | 21 | 25 | 84% | FX_STRICT, fxUnknown, ctrlCount, spiritCount |
+| `packages/engine/src/effects/02c-effects-parse.js` | 12 | 12 | 100% | - |
+| `packages/engine/src/effects/02d-effects-resolve.js` | 29 | 39 | 74% | soulToTrash, isSealed, soulToLife, soulToNexus, doContractAdvent, doManifest, humanContractAdvent, humanManifest, reviveKey, doRevive |
+| `packages/engine/src/effects/02e-effects-removed.js` | 7 | 8 | 88% | setHeavy |
+| `packages/engine/src/effects/02f-effects-mill-discard.js` | 1 | 1 | 100% | - |
+| `packages/engine/src/effects/02h-effects-magic.js` | 8 | 10 | 80% | _matchTxt, gwCorePlus |
+| `packages/engine/src/effects/02i-effects-keywords.js` | 3 | 5 | 60% | highSpeedSummon, _nmK |
+| `packages/engine/src/effects/02j-effects-accel.js` | 7 | 14 | 50% | accelCost, accelOK, accelLabel, useAccel, summonFromRemoved, humanAccel, cpuAccelScore |
+| `packages/engine/src/effects/02k-effects-immunity.js` | 2 | 2 | 100% | - |
+| `packages/engine/src/effects/02l-effects-invoke.js` | 8 | 14 | 57% | exhaustOwnCands, payInvokeCost, usedThisBattle, markUsedBattle, addBattleBp, cpuInvokeOK |
+| `packages/engine/src/effects/02o-effects-battle-end.js` | 0 | 1 | 0% | endOfBattle |
+| `packages/engine/src/effects/02p-effects-shared-shapes.js` | 3 | 3 | 100% | - |
+| `packages/engine/src/core/03-imported-cards.js` | 6 | 9 | 67% | saveImported, importCards, clearImported |
+| `packages/engine/src/core/04-decks.js` | 7 | 19 | 37% | pickKey, fmtName, fmtButton, setFormat, errSummary, prebuiltFmt, prebuiltOrder, prebuiltLabel, saveDeck, switchSlot, loadPrebuilt, cpuDeckFor |
+| `packages/engine/src/state/05-state.js` | 9 | 13 | 69% | saveSettings, recIn, engineIdle, contractToDeck |
+| `packages/engine/src/state/05b-decide.js` | 12 | 13 | 92% | info |
+| `packages/engine/src/state/05c-intent.js` | 13 | 19 | 68% | seatLoopOpen, intentCast, intentMirage, intentBraveSummon, intentBraveField, intentCore |
+| `packages/engine/src/rules/06-rules.js` | 64 | 84 | 76% | isUlt, canSeparate, separateBrave, braveAfford, braveSummon, braveRecheck, tokenCoreRoom, canSendToken, sendToken, tokenHome, symAttrs, symbolsOn, keyDrawActive, drawKeyFirst, mirageUsable, removeCore, moveSoulTo, moveCore, swapSoul, returnSoul |
+| `packages/engine/src/rules/07-turn.js` | 7 | 7 | 100% | - |
+| `packages/engine/src/rules/08-battle.js` | 9 | 9 | 100% | - |
+| `packages/engine/src/cpu/09-cpu.js` | 11 | 11 | 100% | - |
+| `packages/engine/src/cpu/09a-cpu-eval.js` | 15 | 18 | 83% | cpuEval, cpuKeepMagicOrPay, setCpuProfile |
+| `packages/engine/src/match/15-match.js` | 2 | 3 | 67% | closeMatch |
+| `packages/engine/src/match/15b-replay.js` | 4 | 5 | 80% | viewerReplayOf |
 | `packages/protocol/src/00p-protocol.js` | 1 | 1 | 100% | - |

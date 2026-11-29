@@ -7,6 +7,7 @@
 // It is read by tools/fx_validate.mjs; docs/ai/effect-format.md explains it. A change to the effect format = bump SCHEMA_VERSION.
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
+import { listJs } from './src_parts.mjs';
 import { fileURLToPath } from 'node:url';
 
 export const SCHEMA_VERSION = 644;
@@ -100,7 +101,7 @@ function topChunks(s) {
 }
 
 export function buildSchema() {
-  const files = readdirSync(SRC).filter((f) => f.endsWith('.js')).sort();
+  const files = listJs(SRC).sort((a, b) => { const x = a.split('/').pop(), y = b.split('/').pop(); return x < y ? -1 : x > y ? 1 : 0; });   // build order: by part name, folders only group
   const texts = files.map((f) => readFileSync(join(SRC, f), 'utf8')), all = texts.join('\n');
   // 1. action blocks: `const FX_ACTIONS = {`, every `Object.assign(FX_ACTIONS, {` and `FX_ACTIONS.NAME = {`
   const actions = {}, rest = [];

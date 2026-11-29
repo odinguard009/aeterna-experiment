@@ -1,5 +1,5 @@
 // v0.85.0 (phase F4 = monorepo step M4 part 1): every match keeps a host-independent port input record (G.prec,
-// packages/engine/src/15b-replay.js); headless replayPort() re-runs it without a browser and viewerReplay() exports
+// packages/engine/src/match/15b-replay.js); headless replayPort() re-runs it without a browser and viewerReplay() exports
 // board frames. Records from the web game, the headless runner and the fuzzer replay the same way.
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';

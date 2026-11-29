@@ -18,10 +18,10 @@ import glob, os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 TEST_FILES = [f for f in glob.glob('tests/**/*', recursive=True) if f.endswith(('.py', '.mjs', '.js')) and '/fixtures/' not in f]
-SRC = '\n'.join(open(f, encoding='utf8').read() for f in sorted(glob.glob('packages/engine/src/*.js') + glob.glob('apps/web/src/*.js')))
+SRC = '\n'.join(open(f, encoding='utf8').read() for f in sorted(glob.glob('packages/engine/src/**/*.js', recursive=True) + glob.glob('apps/web/src/*.js')))
 TESTS = {f: open(f, encoding='utf8').read() for f in TEST_FILES}
 
-# same rule as titleCase() in packages/engine/src/00-config.js
+# same rule as titleCase() in packages/engine/src/core/00-config.js
 MINOR = set('a an the and or nor but of to in on at by for from with as per vs via into'.split())
 def title_case(s):
     out, first = [], True

@@ -28,8 +28,8 @@ const ARGS = process.argv.slice(2);
 const has = (f) => ARGS.includes(f);
 
 const HISTORY = new Set(['CHANGELOG.md', 'CHANGELOG-archive.md', 'docs/ai/roadmap-archive.md', 'docs/ai/deleted-branches.md']);
-// Folders a bare basename may resolve into (the docs write `06-rules.js`, meaning packages/engine/src/06-rules.js).
-const HOMES = ['packages/protocol/src', 'packages/engine/src', 'apps/web/src', 'apps/server/src', 'apps/web', 'tools', 'tests/unit', 'tests/unit/lib',
+// Folders a bare basename may resolve into (the docs write `06-rules.js`, meaning packages/engine/src/rules/06-rules.js).
+const HOMES = ['packages/protocol/src', 'packages/engine/src', ...['core', 'effects', 'state', 'rules', 'cpu', 'match'].map((a) => 'packages/engine/src/' + a), 'apps/web/src', 'apps/server/src', 'apps/web', 'tools', 'tests/unit', 'tests/unit/lib',
   'tests/suites', 'tests/legacy', 'tests/scenarios', 'data/cards', 'data/glossary', 'data/decks', 'data/kb', 'docs', 'docs/ai', 'docs/reports',
   'docs/rules', 'docs/mechanics', 'docs/design', 'docs/audits', '.github/workflows', '.githooks', 'packages/engine'];
 const EXT = /\.(?:md|json|mjs|js|ts|py|sh|yml|yaml|html|css|txt)$/;

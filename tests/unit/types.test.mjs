@@ -5,6 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { listJs } from '../../tools/src_parts.mjs';
 
 const base = JSON.parse(readFileSync('tools/type-baseline.json', 'utf8'));
 const dts = readFileSync('packages/engine/types.d.ts', 'utf8');
@@ -21,7 +22,7 @@ test('T101-2 every custom type named in engine JSDoc is declared in types.d.ts o
   const builtin = new Set(['Promise', 'Record', 'Array', 'Object', 'string', 'number', 'boolean', 'any']);
   const names = new Set(), typedefs = new Set();
   for (const dir of ['packages/engine/src', 'packages/protocol/src']) {
-    for (const f of readdirSync(dir).filter((x) => x.endsWith('.js'))) {
+    for (const f of listJs(dir)) {
       const src = readFileSync(join(dir, f), 'utf8');
       for (const m of src.matchAll(/@typedef\s*\{.*\}\s*([A-Z]\w*)/g)) typedefs.add(m[1]);
       for (const m of src.matchAll(/@(?:type|returns|param)\s*\{([^}]*)\}/g)) {

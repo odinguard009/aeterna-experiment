@@ -2,7 +2,7 @@
 """v0.79.0 (A1, owner 2026-10-20): the two card counts.
   playable = in data/cards (in the library, can be put in a deck and played; "!" partial cards included)
   complete = every printed effect runs: the same rule as the engine's `implemented` flag (registerImported in
-             packages/engine/src/03-imported-cards.js); test PA05 keeps the two in step.
+             packages/engine/src/core/03-imported-cards.js); test PA05 keeps the two in step.
 Progress, pack measurements ("+N cards") and the v1.0 target use complete."""
 import json, os, re
 import allcards      # build/all-cards.json is generated (not in git): allcards.load() writes it when missing or stale

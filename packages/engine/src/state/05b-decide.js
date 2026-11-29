@@ -7,7 +7,7 @@
      pick    {text, uids:[uid], mark?: uid, buttons?:[{label, value, cls?}]} -> a uid from uids or a button value
      payment {card: id, cost, L} -> {reserve, by:{uid: n}, rsoul?, fsoul?: uid} or null (cancelled)
      info    {title, html} -> null
-     action  {step, turn} -> an intent record (v0.84.0, packages/engine/src/05c-intent.js): the seat's next board action
+     action  {step, turn} -> an intent record (v0.84.0, packages/engine/src/state/05c-intent.js): the seat's next board action
    Web host: apps/web/src/13e-host.js (modals, field picks, the payment dialog). Headless host: packages/engine/headless.mjs
    (scripted answers). A match that changed while a decision was open (SESSION moved on) throws ABORT, as the web prompts did.
    Board actions (v0.84.0, M3 rest): the action decision and its intent records, 05c-intent.js; cpuAnswer() there answers

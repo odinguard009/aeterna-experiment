@@ -2,7 +2,7 @@
    ONLINE CLIENT (v0.108.0, roadmap M8 part 1; docs/ai/monorepo-plan.md M8)
    The "play through the server" mode: the match runs on the authoritative server (apps/server), and this page is a
    thin terminal - it connects over WebSocket, renders the seat-filtered frames the server streams (boardSnapshot in
-   packages/engine/src/15b-replay.js), and answers the server's decision records. The offline single-file game is
+   packages/engine/src/match/15b-replay.js), and answers the server's decision records. The offline single-file game is
    untouched (its host is 13e-host.js; this module only runs when the player starts an ONLINE match).
 
    - Online rooms play Standard (the server's room format); the player's active deck must be Standard-legal.

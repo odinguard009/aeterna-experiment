@@ -7,11 +7,11 @@
 //   const r = await playHeadless({ seed: 7, deckA: 'red', deckB: 'mitra' });   // { over, winner, turn, hash, views, ... }
 //
 // WEB_GAPS: web functions the engine still calls directly; empty since v0.83.0 (F3 = M3 part 1: every human prompt
-// is a decision record through io.decide, packages/engine/src/05b-decide.js). Test H82-02 keeps it empty.
+// is a decision record through io.decide, packages/engine/src/state/05b-decide.js). Test H82-02 keeps it empty.
 //
 // Human seat (v0.83.0): playHeadless({ human: true, answer }) makes the first seat a human whose decisions are
 // answered by answer(seat, record) (default firstAnswer). v0.84.0 (F3 = M3 rest): its board actions are answers too:
-// the action decision {kind: 'action', step, turn} takes an intent record (packages/engine/src/05c-intent.js). An answer
+// the action decision {kind: 'action', step, turn} takes an intent record (packages/engine/src/state/05c-intent.js). An answer
 // of undefined lets the engine's port answerer cpuAnswer() decide (firstAnswer does so for actions and payments), so the
 // CPU plays that seat through the port; human: 'pass' ends every turn of that seat at once.
 import vm from 'node:vm';
@@ -115,7 +115,7 @@ export async function playHeadless({ seed = 1, deckA = 'red', deckB = 'mitra', t
   return { seed, over, errors, views, logs, decisions, acted, port: G ? JSON.parse(JSON.stringify(E.portRecord())) : null, ms: Date.now() - t0, build: E.VERSION, ...(over ? E.matchSummary() : {}), lives: G ? [G.p.player.life, G.p.opponent.life] : null };
 }
 
-// Port replay (v0.85.0, F4 = M4 part 1; record format: packages/engine/src/15b-replay.js). Re-runs a port input record
+// Port replay (v0.85.0, F4 = M4 part 1; record format: packages/engine/src/match/15b-replay.js). Re-runs a port input record
 // (from G.prec / portRecord() of any host, or the `port` of a fuzz case) without a browser: every decision is answered
 // from the record in order and must be asked by the same seat with the same kind. Resolves
 // { ok, reason, at, total, over, final, same, cut, sameCut, frames? }: `same` = the recorded final result and log hash,
@@ -133,7 +133,7 @@ export async function replayPort(rec, { timeoutMs = 60000, viewer = false } = {}
   } finally { process.off('unhandledRejection', onRej); }
 }
 
-/** Viewer replay (v 1) of a port record (engine viewerReplayOf, packages/engine/src/15b-replay.js). */
+/** Viewer replay (v 1) of a port record (engine viewerReplayOf, packages/engine/src/match/15b-replay.js). */
 export async function viewerReplay(rec, opts = {}) {
   const r = await replayPort(rec, Object.assign({}, opts, { viewer: true }));
   if (!r.ok) return { ok: false, reason: r.reason };

@@ -29,9 +29,9 @@ function cssShrink(css) {
   return css.split(/("[^"\n]*"|'[^'\n]*')/).map((p, i) => i % 2 ? p : p.replace(/[ \t]*([{};])[ \t]*/g, '$1').replace(/([:,])[ \t]+/g, '$1')).join('');
 }
 
-// v0.51.0: the pack codec lives in packages/engine/src/01a-card-pack.js and is shared with the game (one implementation)
+// v0.51.0: the pack codec lives in packages/engine/src/core/01a-card-pack.js and is shared with the game (one implementation)
 export function codec() {
-  return new Function(rd('packages/engine/src/01a-card-pack.js') + '\nreturn { packCards, unpackCards, packBlockOf, inflateRaw, packBytes, loadPack };')();
+  return new Function(rd('packages/engine/src/core/01a-card-pack.js') + '\nreturn { packCards, unpackCards, packBlockOf, inflateRaw, packBytes, loadPack };')();
 }
 // the pack JSON before compression (compact format); --check compares this, not the compressed bytes,
 // so a different zlib build on CI cannot fail the check
@@ -57,7 +57,7 @@ function joinScript(parts, cards) {
   const tokens = JSON.parse(rd('data/cards/tokens.json'));
   if (js.split('/*TOKENS_START*//*TOKENS_END*/').length !== 2) throw new Error('expected exactly one empty token marker in the script parts');
   js = js.replace('/*TOKENS_START*//*TOKENS_END*/', () => '/*TOKENS_START*/const BUILTIN_TOKENS = ' + packBlob(tokens) + ';/*TOKENS_END*/');
-  // v572 Rebirth back faces that run (data/cards/rebirth-b.json): non-enumerable CARDS entries, registered by packages/engine/src/03b-rebirth.js
+  // v572 Rebirth back faces that run (data/cards/rebirth-b.json): non-enumerable CARDS entries, registered by packages/engine/src/core/03b-rebirth.js
   if (js.split('/*REBB_START*//*REBB_END*/').length !== 2) throw new Error('expected exactly one empty rebirth-side marker in the script parts');
   js = js.replace('/*REBB_START*//*REBB_END*/', () => '/*REBB_START*/const BUILTIN_REBB = ' + packBlob(JSON.parse(rd('data/cards/rebirth-b.json'))) + ';/*REBB_END*/');
   // v0.131.0 U14g: English flavor text per card id (data/index/flavor.json, tools/fetch_flavor.py), a compressed blob for the Lore tab;
@@ -116,10 +116,10 @@ function cardCounts() {
   if (!(j.total > 0) || !(j.complete >= 0) || j.playable !== n) throw new Error(`docs/reports/card-counts.json is out of date (playable ${j.playable}, data/cards has ${n}): run python3 tools/unlock_report.py`);
   return j;
 }
-// README "Current build" line follows packages/engine/src/01-cards.js VERSION and the playable card count (it went stale at v0.41.5).
+// README "Current build" line follows packages/engine/src/core/01-cards.js VERSION and the playable card count (it went stale at v0.41.5).
 const README_RE = /^Current build: \*\*v[^*]+\*\*.*$/m;
 function readmeLine() {
-  const v = rd('packages/engine/src/01-cards.js').match(/const VERSION = '([^']+)'/)[1];
+  const v = rd('packages/engine/src/core/01-cards.js').match(/const VERSION = '([^']+)'/)[1];
   const { playable: n, total, complete: k } = cardCounts();      // v0.79.0 (A1): complete = every effect runs
   // The newest CHANGELOG section states the complete count the release shipped with; cards finished since then are on main only (2026-11-29 audit).
   const rel = (rd('CHANGELOG.md').split(/^## v/m)[1] || '').match(/[Cc]omplete ([\d,]+)\b(?! ->)/);
@@ -129,7 +129,7 @@ function readmeLine() {
 }
 // v0.59.7 (C5): release notes live in CHANGELOG.md; its newest "## vX.Y.Z" heading must be the current VERSION.
 const changelogHead = () => (rd('CHANGELOG.md').match(/^## (v\d[\d.]*)\s*$/m) || [, null])[1];
-const changelogStale = () => changelogHead() !== 'v' + rd('packages/engine/src/01-cards.js').match(/const VERSION = '([^']+)'/)[1];
+const changelogStale = () => changelogHead() !== 'v' + rd('packages/engine/src/core/01-cards.js').match(/const VERSION = '([^']+)'/)[1];
 const readmeStale = () => { const r = rd('README.md'); return README_RE.test(r) && r.match(README_RE)[0] !== readmeLine(); };
 const writeReadme = () => { const r = rd('README.md'); if (README_RE.test(r)) writeFileSync(join(ROOT, 'README.md'), r.replace(README_RE, readmeLine())); };
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

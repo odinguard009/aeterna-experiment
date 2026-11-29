@@ -1,6 +1,6 @@
 /* ---------------------------------------------------------------------
    M6 VIEWS (docs/ai/monorepo-plan.md "hidden cards never leave the server", v0.105.0): everything a room viewer
-   receives goes through seat-filtered frames of the engine's boardSnapshot(viewerKey) (packages/engine/src/15b-replay.js):
+   receives goes through seat-filtered frames of the engine's boardSnapshot(viewerKey) (packages/engine/src/match/15b-replay.js):
    the viewer's own hand ids, every other hand as a count, the opponent's face-down Burst as "set", decks as lengths.
    Pure: no engine import, no packages - the engine facade is injected, tests feed it directly.
    --------------------------------------------------------------------- */

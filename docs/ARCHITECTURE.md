@@ -76,7 +76,7 @@ build/all-cards.json                       generated copy of the Saga files (not
         |  python3 tools/tag_effects.py -> data/glossary/card-tags.json, docs/reports/effect-coverage.md
         |  node tools/build.mjs
         v
-pack embedded in index.html                (codec: packages/engine/src/01a-card-pack.js; size: node tools/pack_size.mjs)
+pack embedded in index.html                (codec: packages/engine/src/core/01a-card-pack.js; size: node tools/pack_size.mjs)
 ```
 Staging keeps every card; playable is the promoted subset, so the stages are not duplicates. Card data order of trust: the Fandom export in the repo, then the official list, then other sites, images last (`docs/ai/cards-and-rules.md`). Prebuilt decks: `data/decks/*.txt`. Card images are never shipped: players import their own (Library; matched by the `image` field, card ID or name, kept in IndexedDB). Saga placement (e.g. BS75 in Saga 16): `docs/saga-map.md`. New card: run `python3 tools/tag_effects.py`, wire the missing glossary pieces once in the engine, then express the card as data. Rule obligations (page, status, proving test): `data/kb/rule-obligations.json`.
 

@@ -1,6 +1,6 @@
 // v0.83.0 (phase F3 = monorepo step M3 part 1): every human prompt is a decision record through io.decide.
 // v0.105.0 (M6 step 1): CPU seats are asked as well - their picks (block, only one routed so far) carry the cpu flag.
-// Records and answers: packages/engine/src/05b-decide.js. Hosts: apps/web/src/13e-host.js (modals) and
+// Records and answers: packages/engine/src/state/05b-decide.js. Hosts: apps/web/src/13e-host.js (modals) and
 // packages/engine/headless.mjs (scripted answers, human seat).
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';

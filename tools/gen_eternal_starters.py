@@ -1,8 +1,8 @@
-"""Writes the Eternal starter-deck recipes (one per printed SDnn set) into packages/engine/src/04-decks.js between the
+"""Writes the Eternal starter-deck recipes (one per printed SDnn set) into packages/engine/src/core/04-decks.js between the
 ETERNAL-STARTERS markers. Official copy counts are not in the repo, so each recipe is the set's own cards at 3 copies
 (X cards 1), trimmed to exactly 40 by lowering the most expensive cards first. Sets with fewer than 14 unique cards are skipped."""
 import json, glob, re, collections
-cfg = open('packages/engine/src/00-config.js', encoding='utf8').read()
+cfg = open('packages/engine/src/core/00-config.js', encoding='utf8').read()
 ids = lambda name: set(re.findall(r'"([^"]+)"', re.search(r'const ' + name + r' = new Set\(\[(.*?)\]\)', cfg, re.S).group(1)))
 BANNED, LIMITED1 = ids('BANNED'), ids('LIMITED1')
 sets = collections.defaultdict(list)
@@ -33,7 +33,7 @@ for sd in sorted(sets):
     key = min((c['id'] for c in sp if n.get(c['id'], 0) > 0), key=lambda i: (-n[i], i))
     rec = ', '.join(f"'{k}': {v}" for k, v in sorted(n.items()))
     lines.append(f"  eternalDeck('{sd.lower()}', '{CN.get(col, col)}: Starter Deck {sd}', {{{rec}}}, '{key}'),")
-p = 'packages/engine/src/04-decks.js'
+p = 'packages/engine/src/core/04-decks.js'
 s = open(p, encoding='utf8').read()
 a, b = '  /* ETERNAL-STARTERS begin (tools/gen_eternal_starters.py) */\n', '  /* ETERNAL-STARTERS end */\n'
 blk = a + '\n'.join(lines) + '\n' + b

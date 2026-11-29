@@ -57,7 +57,7 @@
   "engine": "ADVENT",
   "status": "wired",
   "example": "",
-  "rule": "Eternal Rule Manual p. 58 (ETR:effects.simultaneous): Advent is not a summon (keyword glossary in packages/engine/src/00-config.js; docs/manual-notes.md \"Costs and summons\"), and the (When Advents) trigger is card text that resolves as a timed effect."
+  "rule": "Eternal Rule Manual p. 58 (ETR:effects.simultaneous): Advent is not a summon (keyword glossary in packages/engine/src/core/00-config.js; docs/manual-notes.md \"Costs and summons\"), and the (When Advents) trigger is card text that resolves as a timed effect."
  },
  {
   "id": "T_START_ATTACK",

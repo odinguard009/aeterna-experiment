@@ -445,7 +445,7 @@ function dbChips(v) {                 // the validation chips under the deck nam
   if (cols > 2) a.push(['warn', `${cols} colours`]);
   return a.map(([c, t, tt]) => `<span class="vc ${c}"${tt ? ` title="${esc(tt)}"` : ''}>${esc(t)}</span>`).join('');
 }
-/* ---------- draw odds (2026-11-29, Aegis function E1: deckOdds in packages/engine/src/05d-odds.js) ---------- */
+/* ---------- draw odds (2026-11-29, Aegis function E1: deckOdds in packages/engine/src/state/05d-odds.js) ---------- */
 const DB_ODDS = { keys: [], redraw: false };      // key cards (up to 4) and the redraw policy; this session only
 function dbOddsPct(x) { return x >= 0.9995 ? '100%' : (x * 100).toFixed(x >= 0.1 ? 0 : 1) + '%'; }
 function dbOddsHTML() {

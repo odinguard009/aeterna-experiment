@@ -1,6 +1,6 @@
 // PF6 (owner 2026-11-13): each pro-player bug is a class, and each class gets a screen over every card, not one fix per card.
 // The screens read the printed text (BS.CARDS[id].desc) against the effect data and the engine limits; a hit is a card whose data
-// disagrees with its own text. Engine side: packages/engine/src/06m-text-screen.js (textDataScreen).
+// disagrees with its own text. Engine side: packages/engine/src/rules/06m-text-screen.js (textDataScreen).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { sharedBoard } from './lib/node_board.mjs';

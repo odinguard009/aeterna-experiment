@@ -1,10 +1,10 @@
 -- 0001_init.sql - accounts, decks, matches and the replay records (roadmap M7 step 1).
 --
 -- Shape follows what the game already produces, so nothing has to be invented:
---   * a deck slot is what packages/engine/src/04-decks.js stores locally (name, format, the
+--   * a deck slot is what packages/engine/src/core/04-decks.js stores locally (name, format, the
 --     card-id -> count map, the Key Spirit, the sleeve picture);
 --   * a match is what apps/server/src/host.mjs runs (a room, a format, a seed, both decks);
---   * a replay is a port record v2 (packages/engine/src/15b-replay.js): the seed, the decks and
+--   * a replay is a port record v2 (packages/engine/src/match/15b-replay.js): the seed, the decks and
 --     every answered decision, which replays to the same log hash.
 --
 -- Accounts are optional on purpose (monorepo plan: guests may play), so a seat can carry a

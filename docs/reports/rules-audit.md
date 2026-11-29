@@ -209,7 +209,7 @@ Auto verdicts trust the citation written next to the rule; a cited English VER.1
 | coverage | B. Eternal-specific | Manifest | ETR:manifest (Eternal manual p. 56) | PF5.6 2026-11-13. |
 | coverage | B. Eternal-specific | Over Count, Counter | effects (manual p. 61). | auto: source cited |
 | coverage | B. Eternal-specific | Keyword effects (renamed in 17.0; multiple keywords per card... | JP 17.0 revision notice item 9 (keyword effects, several per card) | Engine keeps keywords as a list per card. |
-| coverage | B. Eternal-specific | Banned/restricted enforcement (76 banned, 81 limit-1, 1 limi... | official limited list battlespirits.com/rule/limited.php (packages/engine/src/00-config.js... | PF5.6 2026-11-13. The counts in the row text are not re-counted here. |
+| coverage | B. Eternal-specific | Banned/restricted enforcement (76 banned, 81 limit-1, 1 limi... | official limited list battlespirits.com/rule/limited.php (packages/engine/src/core/00-config.js... | PF5.6 2026-11-13. The counts in the row text are not re-counted here. |
 | coverage | B. Eternal-specific | Standard-card text treated in Eternal (omitted "this Spirit'... | JP 17.0 revision notice item 8 (Standard trigger wording) | Abbreviated Standard timings count as the full 'this Spirit's' wording; 'while attacking' is not 'When Attacks'. |
 | coverage | C. Standard-specific (format not offered... | Format selector (Eternal / Standard) | SJP:formats (Standard JP manual p. 2) | PF5.6 2026-11-13. |
 | coverage | C. Standard-specific (format not offered... | Second Main Step | SJP:turn (Standard JP manual p. 5) | PF5.6 2026-11-13. |

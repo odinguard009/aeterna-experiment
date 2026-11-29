@@ -28,7 +28,7 @@
 
 ## Glossary rule (owner, 2026-11-04; lightened 2026-11-05; every Lane K session):
 
-- **Glossary rule (owner, 2026-11-04; lightened 2026-11-05; every Lane K session):** (1) a keyword or term the player can tap that is not yet in `KEYWORD_GLOSSARY` / `TERM_GLOSSARY` (`packages/engine/src/00-config.js`, English only) is added in the same commit that wires the card; (2) the entries in `data/glossary/effects.json` (pattern, engine, status, `rule` note in own words) and `data/glossary/mechanics.json` (keyword rows; status stays honest: partial/missing until it runs) for the new words of a bundle are collected and written ONCE per bundle (before the bundle's last commit or at the release, never later), and `python3 tools/residual_tags.py` (plus P10) runs once per bundle, not per commit. Revert note: restore "in the same commit" for all three places and delete this bullet's lightening.
+- **Glossary rule (owner, 2026-11-04; lightened 2026-11-05; every Lane K session):** (1) a keyword or term the player can tap that is not yet in `KEYWORD_GLOSSARY` / `TERM_GLOSSARY` (`packages/engine/src/core/00-config.js`, English only) is added in the same commit that wires the card; (2) the entries in `data/glossary/effects.json` (pattern, engine, status, `rule` note in own words) and `data/glossary/mechanics.json` (keyword rows; status stays honest: partial/missing until it runs) for the new words of a bundle are collected and written ONCE per bundle (before the bundle's last commit or at the release, never later), and `python3 tools/residual_tags.py` (plus P10) runs once per bundle, not per commit. Revert note: restore "in the same commit" for all three places and delete this bullet's lightening.
 
 ## Lane order (updated 2026-10-28):
 

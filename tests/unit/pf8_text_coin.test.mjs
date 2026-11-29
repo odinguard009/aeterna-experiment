@@ -43,7 +43,7 @@ test('PF8-m5 template chips with a rule note are tappable (Grand Skill, Whirlwin
   assert.deepEqual(r, ['Grand Skill', 'Whirlwind', 'Core Charge', '', 'Ice Wall']);
 });
 test('PF8-i1 coin text says HEAD or TAIL with no bracketed words', () => {
-  const s = readFileSync(join(ROOT, 'packages/engine/src/15-match.js'), 'utf8'), m = s.match(/Pick a side:[^<'`]*/);
+  const s = readFileSync(join(ROOT, 'packages/engine/src/match/15-match.js'), 'utf8'), m = s.match(/Pick a side:[^<'`]*/);
   assert.ok(m && /HEAD or TAIL/.test(m[0]) && !/[()]/.test(m[0]), m && m[0]);
 });
 test('PF8-i2 the coin has a white HEAD face and a black TAIL face, each with a silhouette picture', async () => {

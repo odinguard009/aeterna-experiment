@@ -3664,7 +3664,7 @@ const CARD_BACK_DATA = 'data:image/webp;base64,UklGRp5JAABXRUJQVlA4IJJJAAAQ4ACdA
      io.view(ev)            the board or a screen changed; the host draws (web) or ignores it (headless)
      io.log(text)           one game log line was written (G.history keeps the text; hosts may react, e.g. sounds)
      io.decide(seat, d)     v0.83.0 (M3 part 1): every prompt of a seat as a decision record (kinds and answers:
-                            packages/engine/src/05b-decide.js); resolves the answer; v0.84.0: board actions too (action -> intent records, packages/engine/src/05c-intent.js)
+                            packages/engine/src/state/05b-decide.js); resolves the answer; v0.84.0: board actions too (action -> intent records, packages/engine/src/state/05c-intent.js)
    View records (`type`):
      board                  redraw the playmat from G
      decks                  the format or the deck list changed (lobby + deck builder)
@@ -11791,7 +11791,7 @@ function newGame(deckA, deckB, format) {
      pick    {text, uids:[uid], mark?: uid, buttons?:[{label, value, cls?}]} -> a uid from uids or a button value
      payment {card: id, cost, L} -> {reserve, by:{uid: n}, rsoul?, fsoul?: uid} or null (cancelled)
      info    {title, html} -> null
-     action  {step, turn} -> an intent record (v0.84.0, packages/engine/src/05c-intent.js): the seat's next board action
+     action  {step, turn} -> an intent record (v0.84.0, packages/engine/src/state/05c-intent.js): the seat's next board action
    Web host: apps/web/src/13e-host.js (modals, field picks, the payment dialog). Headless host: packages/engine/headless.mjs
    (scripted answers). A match that changed while a decision was open (SESSION moved on) throws ABORT, as the web prompts did.
    Board actions (v0.84.0, M3 rest): the action decision and its intent records, 05c-intent.js; cpuAnswer() there answers
@@ -14132,7 +14132,7 @@ async function webPlace(card, plan, L) {
 
 /* ---------------------------------------------------------------------
    HUMAN ACTIONS: the dialogs of the human seat. Board actions are intent records (v0.84.0, F3 = M3 rest):
-   the buttons send them with sendIntent (13e-host.js); the engine checks and runs them (packages/engine/src/05c-intent.js).
+   the buttons send them with sendIntent (13e-host.js); the engine checks and runs them (packages/engine/src/state/05c-intent.js).
    --------------------------------------------------------------------- */
 const humanCan = () => seatCan('player');
 
@@ -15532,7 +15532,7 @@ function dbChips(v) {                 // the validation chips under the deck nam
   if (cols > 2) a.push(['warn', `${cols} colours`]);
   return a.map(([c, t, tt]) => `<span class="vc ${c}"${tt ? ` title="${esc(tt)}"` : ''}>${esc(t)}</span>`).join('');
 }
-/* ---------- draw odds (2026-11-29, Aegis function E1: deckOdds in packages/engine/src/05d-odds.js) ---------- */
+/* ---------- draw odds (2026-11-29, Aegis function E1: deckOdds in packages/engine/src/state/05d-odds.js) ---------- */
 const DB_ODDS = { keys: [], redraw: false };      // key cards (up to 4) and the redraw policy; this session only
 function dbOddsPct(x) { return x >= 0.9995 ? '100%' : (x * 100).toFixed(x >= 0.1 ? 0 : 1) + '%'; }
 function dbOddsHTML() {
@@ -15895,7 +15895,7 @@ function renderSetPage() {
 }
 /* ---------------------------------------------------------------------
    WEB HOST (v0.82.0, phase F2 = M2): the browser answers the engine's port (packages/protocol/src/00p-protocol.js).
-   Views redraw the page, log lines play sounds, decisions (v0.83.0, F3 = M3 part 1; records in packages/engine/src/05b-decide.js)
+   Views redraw the page, log lines play sounds, decisions (v0.83.0, F3 = M3 part 1; records in packages/engine/src/state/05b-decide.js)
    open the modal, the field pick or the payment dialog of 10-modals.js; the action decision waits for the human's next intent.
    --------------------------------------------------------------------- */
 document.title = 'Aeterna - Engine v' + VERSION;
@@ -15979,7 +15979,7 @@ function webDecide(seat, d) {
 }
 bindHost({ name: 'web', view: webView, decide: webDecide, hold: k => (k === 'reveal' ? revealHold() : k === 'anim' ? animIdle() : null), log(t) { const k = sfxOf(t); if (k) hapticFor(k); if (SETTINGS.sound) sfx(k); } });
 /* ---------------------------------------------------------------------
-   REPLAY VIEWER (v0.86.0, phase F4 part 2 = monorepo step M4 rest; formats: packages/engine/src/15b-replay.js)
+   REPLAY VIEWER (v0.86.0, phase F4 part 2 = monorepo step M4 rest; formats: packages/engine/src/match/15b-replay.js)
    The last 3 finished matches keep their port record in the match history (Settings). "Watch" re-runs the record in
    this page's engine (runPortRecord, no match may be open) and shows its viewer replay frame by frame; the viewer
    itself needs no engine, so a saved viewer file plays back in any later version. "Open a replay file" takes a port
@@ -16279,7 +16279,7 @@ function animCues() {
 }
 /* ---------------------------------------------------------------------
    v0.93.0 U6 MY DECKS (docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html "My decks PC / phone")
-   A page on top of the deck slots (10, growing by 10) of packages/engine/src/04-decks.js: PC tiles / phone rows with sleeve, colours, status and
+   A page on top of the deck slots (10, growing by 10) of packages/engine/src/core/04-decks.js: PC tiles / phone rows with sleeve, colours, status and
    the ACTIVE badge; Edit, Play (disabled while the deck is not ready) and a more menu (PC) / action sheet (phone): Set active,
    Rename, Duplicate, Deck look, Copy deck code, Delete (asks first). Import code and New deck use the first free slot.
    The read-only ready-made decks are two lists (v0.201.0): STARTER DECKS (the ten official 26RSD starters) and OFFICIAL READY
@@ -16480,7 +16480,7 @@ function renderRecipe() {
    ONLINE CLIENT (v0.108.0, roadmap M8 part 1; docs/ai/monorepo-plan.md M8)
    The "play through the server" mode: the match runs on the authoritative server (apps/server), and this page is a
    thin terminal - it connects over WebSocket, renders the seat-filtered frames the server streams (boardSnapshot in
-   packages/engine/src/15b-replay.js), and answers the server's decision records. The offline single-file game is
+   packages/engine/src/match/15b-replay.js), and answers the server's decision records. The offline single-file game is
    untouched (its host is 13e-host.js; this module only runs when the player starts an ONLINE match).
 
    - Online rooms play Standard (the server's room format); the player's active deck must be Standard-legal.

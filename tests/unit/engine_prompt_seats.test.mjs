@@ -4,6 +4,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { listJs } from '../../tools/src_parts.mjs';
 
 const DIR = new URL('../../packages/engine/src/', import.meta.url);
 const CALL = /(?<![\w.$])(ask|pickFromField|info)\(/g;
@@ -33,7 +35,7 @@ function hasTopComma(inner) {
 }
 function seatless() {
   const out = [];
-  for (const f of readdirSync(DIR).filter(n => n.endsWith('.js')).sort()) {
+  for (const f of listJs(fileURLToPath(DIR))) {
     const s = readFileSync(new URL(f, DIR), 'utf8');
     for (const m of s.matchAll(CALL)) {
       const ls = s.lastIndexOf('\n', m.index) + 1, pre = s.slice(ls, m.index);
@@ -42,7 +44,7 @@ function seatless() {
       if (end < 0) continue;
       const commas = hasTopComma(s.slice(open + 1, end));
       const needs = m[1] === 'info' ? 2 : 1;      // info(title, html, seat); ask(cfg, seat); pickFromField(cfg, seat)
-      if (commas < needs) out.push(`${f}: ${s.slice(m.index, m.index + 48).replace(/\s+/g, ' ')}`);
+      if (commas < needs) out.push(`${f.split("/").pop()}: ${s.slice(m.index, m.index + 48).replace(/\s+/g, ' ')}`);
     }
   }
   return out;

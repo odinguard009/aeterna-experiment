@@ -74,7 +74,7 @@ a drag handle, a numbered badge 1, 2, 3 on the card in the chosen order), with b
 list scrolls, a board-view button and a large "Resolve next effect" button. A single pending effect shows a "Confirm targets"
 sheet with the card picture, the effect text, "0 selected of 0-1", "Hide effect", "Confirm", "Pass" and "Select on board".
 
-Aeterna already has an order prompt (`packages/engine/src/02d-effects-resolve.js`, around "Order of triggered effects": the turn
+Aeterna already has an order prompt (`packages/engine/src/effects/02d-effects-resolve.js`, around "Order of triggered effects": the turn
 player picks the next effect one at a time). Replace its UI with an ordering sheet in Aeterna style: every pending effect is one
 fixed-size row (effect text left, scrolls past three lines; card picture right, tap = card info; zone label; "Mandatory" or
 "Optional" tag), tap or drag to set the order (numbered badges), Yes to all / No to all for the optional ones, Reset, "Mandatory

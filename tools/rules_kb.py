@@ -191,7 +191,7 @@ def engine_citations(engine_dir, named=()):
     """[{key, file, line}] for every rule reference in the engine comments. Page cites belong to the Eternal manual
     unless 'Standard' is the nearest source word before them on the line."""
     out = []
-    for fn in sorted(os.listdir(engine_dir)):
+    for fn in sorted(os.path.relpath(os.path.join(r, n), engine_dir) for r, _, ns in os.walk(engine_dir) for n in ns):
         if not fn.endswith('.js'):
             continue
         rel = os.path.relpath(os.path.join(engine_dir, fn), ROOT)

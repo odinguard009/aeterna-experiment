@@ -13,14 +13,14 @@ from the working tree at v0.244.0.
 ## 1. Aegis structure (what makes it tidy)
 | Layer | Where | Shape |
 | --- | --- | --- |
-| Printed card data | `packages/shared/src/cards/data/cards.json` (+ arts, regional arts) | one JSON of printed facts; no behavior |
-| Effect data (IR) | `packages/shared/src/effects/effects.json` (generated) + `apps/api/src/cards/<SET>/<id>.ts` | **one module per card** (4,790 files, 103 set folders): `compiled: CompiledCard = { effects, keywords, coverage, residual, ...requirements }`, registered with `registerIrCard(id, compiled)`; `tools/sync-effects-from-card-modules.mjs` builds `effects.json` from the modules |
-| Per-card tests | `<id>.test.ts` next to each card (5,032 test files in `cards/`) and range audits (`BT1-010-074.audit.test.ts`) | a card cannot ship without its own test |
+| Printed card data | packages/shared/src/cards/data/cards.json (+ arts, regional arts) | one JSON of printed facts; no behavior |
+| Effect data (IR) | packages/shared/src/effects/effects.json (generated) + `apps/api/src/cards/<SET>/<id>.ts` | **one module per card** (4,790 files, 103 set folders): `compiled: CompiledCard = { effects, keywords, coverage, residual, ...requirements }`, registered with `registerIrCard(id, compiled)`; tools/sync-effects-from-card-modules.mjs builds `effects.json` from the modules |
+| Per-card tests | `<id>.test.ts` next to each card (5,032 test files in `cards/`) and range audits (BT1-010-074.audit.test.ts) | a card cannot ship without its own test |
 | IR vocabulary | `packages/shared/src/effects/ir/` | closed TypeScript unions: `EffectTrigger` (about 40 tags), `Action` (19 files by domain: board, combat, digivolve, play, removal, replacement, reveal, security, statics ...), `Condition`, `Cost`, `Filter` (7 files), `Keyword`, `Duration`, requirements; a bad card is a compile error |
 | Interpreter | `apps/api/src/engine/effects/interpreter/` (52 action files, matching, targeting, cost, replacements, subtriggers) | the runtime that executes IR; separate from the data |
 | Engine core | `apps/api/src/engine/` (1,803 source files, 183,000 lines, 1,422 test files) | folders by responsibility: `turns`, `combat`, `decisions`, `state`, `snapshot`, `security`, `memory`, `gameEngine/{intents,timing,...}`, `random`, `scenario`, `testkit`, `conformance` |
 | Mechanism notes | `docs/engine/*.md` (112 notes, one per cross-set mechanism) | rule sources, edge cases, evidence |
-| House rules | `AGENTS.md` | one exported helper per file named after it; no `index` barrels; aliases (`#api/`, `#shared/`); tests, types and enums colocated; regression fixtures named after behavior and opened on demand (`pnpm scenario open <behavior>`) |
+| House rules | AGENTS.md | one exported helper per file named after it; no `index` barrels; aliases (`#api/`, `#shared/`); tests, types and enums colocated; regression fixtures named after behavior and opened on demand (`pnpm scenario open <behavior>`) |
 
 ## 2. Aeterna structure today (v0.244.0)
 | Layer | Where | Shape |
