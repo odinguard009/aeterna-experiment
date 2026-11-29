@@ -15039,7 +15039,7 @@ function histHTML() {
   const rows = HISTORY.slice(-10).reverse().map(h => `<tr><td>${new Date(h.t).toLocaleDateString()}</td><td class="${h.won ? 'hist-win' : 'hist-loss'}">${h.won ? 'Win' : 'Loss'}</td><td>${esc(h.you)}</td><td>${esc(h.cpu)}</td><td>${esc(String(h.fmt || '').toUpperCase())}</td><td>${h.turns}</td></tr>`).join('');
   const rv = HISTORY.map((h, k) => (h.port ? `<div class="rv-item"><span>${new Date(h.t).toLocaleDateString()} · ${h.won ? 'Win' : 'Loss'} · ${esc(h.you)} vs ${esc(h.cpu)}</span><button class="ae-ghost rv-btn" data-a="rv-watch" data-v="${k}">▶ WATCH</button><button class="ae-ghost rv-btn" data-a="rv-save" data-v="${k}" title="Save the match record (JSON)">SAVE</button></div>` : '')).reverse().join('');
   return `<div>Total: <b>${w}</b> wins, <b>${n - w}</b> losses (${Math.round(100 * w / n)}%) over ${n} match${n === 1 ? '' : 'es'}.</div>${rv ? `<div class="rv-list">${rv}</div>` : ''}
-    <table class="hist-table"><tr><th>Date</th><th>Result</th><th>Your deck</th><th>CPU deck</th><th>Format</th><th>Turn</th></tr>${rows}</table>`;
+    <table class="hist-table"><tr><th>Date</th><th>Result</th><th>Your deck</th><th>CPU deck</th><th>Format</th><th>Turn</th></tr>${rows}</table>${typeof histDeckStatsHTML === 'function' ? histDeckStatsHTML() : ''}`;
 }
 
 const lifeTxt = p => p.lifeSoul ? `${p.life - 1}+S` : String(p.life);   // v0.48: the Soul Core in Life (Sealed) shows as +S, like the Reserve
@@ -18956,6 +18956,33 @@ function autoSkipTick() {
 }
 setInterval(() => { try { autoSkipTick(); } catch (e) { /* optional */ } }, 500);
 /* ---------------------------------------------------------------------
+   v0.244 (unreleased, Aegis function U12): MATCH HISTORY TOOLS. Per-deck results (matches, wins, win rate, average turns) and an export of the whole
+   history as CSV. Pure functions on the HISTORY list (`{t, fmt, you, cpu, won, turns}`; the last 100 matches), so a test can call them without a match.
+   Display + download only; nothing here touches the rules or the stored history.
+   --------------------------------------------------------------------- */
+/** @param {{you?:string, won?:boolean, turns?:number}[]} hist @returns {{deck:string, n:number, won:number, rate:number, turns:number}[]} most played first */
+function histDeckStats(hist) {
+  const by = new Map();
+  for (const h of hist || []) {
+    const k = String(h.you || '?'), r = by.get(k) || { deck: k, n: 0, won: 0, t: 0 };
+    r.n++; if (h.won) r.won++; r.t += Number(h.turns) || 0; by.set(k, r);
+  }
+  return [...by.values()].sort((a, b) => b.n - a.n || a.deck.localeCompare(b.deck)).map(r => ({ deck: r.deck, n: r.n, won: r.won, rate: Math.round(100 * r.won / r.n), turns: Math.round(r.t / r.n * 10) / 10 }));
+}
+/** CSV text of the history, oldest first; a cell starting with = + - @ gets a leading apostrophe (spreadsheet formula guard). */
+function histCSV(hist) {
+  const cell = v => { let s = String(v == null ? '' : v); if (/^[=+\-@]/.test(s)) s = "'" + s; return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const rows = [['date', 'format', 'your deck', 'opponent deck', 'result', 'turns']];
+  for (const h of hist || []) rows.push([new Date(h.t).toISOString(), h.fmt, h.you, h.cpu, h.won ? 'win' : 'loss', h.turns]);
+  return rows.map(r => r.map(cell).join(',')).join('\n') + '\n';
+}
+function histDeckStatsHTML() {
+  const rows = histDeckStats(HISTORY); if (rows.length < 1) return '';
+  return `<table class="hist-table hist-decks"><tr><th>Your deck</th><th>Matches</th><th>Wins</th><th>Win rate</th><th>Avg turns</th></tr>${rows.slice(0, 12).map(r => `<tr><td>${esc(r.deck)}</td><td>${r.n}</td><td>${r.won}</td><td>${r.rate}%</td><td>${r.turns}</td></tr>`).join('')}</table>`
+    + `<div class="hist-tools"><button class="ae-ghost rv-btn" data-a="hist-export" title="Save the whole match history as a CSV file">EXPORT CSV</button></div>`;
+}
+function histExport() { downloadText(`aeterna-history-${new Date().toISOString().slice(0, 10)}.csv`, histCSV(HISTORY)); }
+/* ---------------------------------------------------------------------
    MATCH START / END
    --------------------------------------------------------------------- */
 /** v0.105.0 (M6 server prep): drops the running match - pending waits, port decisions and seat loops throw ABORT (the
@@ -19301,6 +19328,7 @@ document.addEventListener('click', e => {
   else if (a === 'step') stepClick(v);
   else if (a === 'rv-watch') replayWatch(Number(v));
   else if (a === 'rv-save') replaySave(Number(v));
+  else if (a === 'hist-export') histExport();
   else if (a === 'hist-clear') { HISTORY = []; try { localStorage.removeItem(HIST_KEY); } catch (e) { /* blocked */ } renderSettings(); }
   else if (a === 'set-dlimgs') {
     if (IMGDL) { IMGDL.stop = true; return; }

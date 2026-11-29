@@ -41,7 +41,7 @@ report package (`reportPackage`).
 | U9 | Music with a custom picker; low-time warning, turn-attention sound, decision ping | Sound effects only (`13e-host.js`) | M |
 | U10 | Arena look settings (environment, floating shapes, cursor particles), 3D arena | None | L |
 | U11 | Draw-odds panel (E1) | None | H |
-| U12 | Famous decks list with cache; deck history stats per deck (rate, windows); export match history | Prebuilt decks only; stats per colour | M |
+| U12 | Famous decks list with cache; deck history stats per deck (rate, windows); export match history | Prebuilt decks only; stats per colour | M | **Part done, unreleased:** per-deck stats and CSV export (`14i-history.js`); famous decks not done (no data in the repo).
 | U13 | Replay library: share link, timeline of events, annotations, voice notes, video recording | Replay viewer of the last 3 matches | M |
 | U14 | Bug forum and in-app feedback with the replay attached; "My feedback" | Report form (GitHub issue) with the report package | M |
 | U15 | Notifications (bell, inbox, open target) | None | M |
