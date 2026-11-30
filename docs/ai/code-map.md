@@ -14,7 +14,7 @@ THEME_KEY, THEME_COLS, THEME, applyTheme, setTheme
 ## apps/web/src/00d-cardback.js (2 lines, ~6.4k tokens)
 CARD_BACK_DATA
 
-## packages/protocol/src/00p-protocol.js (41 lines, ~0.9k tokens) — HOST PORT (v0.82.0, phase F2 = monorepo step M2; docs/ai/monorepo-plan.md "Design" 1)
+## packages/protocol/src/00p-protocol.js (41 lines, ~1k tokens) — HOST PORT (v0.82.0, phase F2 = monorepo step M2; docs/ai/monorepo-plan.md "Design" 1)
 VIEW_TYPES, HOST_NONE, io, bindHost
 
 ## packages/engine/src/core/01-cards.js (34 lines, ~0.7k tokens) — CARD DATABASE (Training cards + the built-in pack is registered further below)
@@ -133,6 +133,9 @@ ODDS_HAND0, oddsChoose, oddsMiss, oddsAll, deckOdds
 
 ## packages/engine/src/state/05e-clock.js (35 lines, ~0.6k tokens) — MATCH CLOCK (2026-11-29, Aegis function E3; docs/ai/aegis-missing-functions.md): a chess-style time bank per seat. Pure
 clockNew, clockSettle, clockStart, clockEndTurn, clockPause, clockResume, clockLeft, clockExpired
+
+## packages/engine/src/state/05f-refusal.js (47 lines, ~0.7k tokens) — C3: why an intent was refused. applyIntent (05c-intent.js) still answers true / false; when it says false, refusalOf names the
+REFUSALS, MAIN_INTENTS, refusalOf
 
 ## packages/engine/src/rules/06-rules.js (619 lines, ~14.1k tokens) — RULES HELPERS
 fieldList, isGW, freeCores, freeTotal, totalCores, reserveTotal, minCores, isSpiritForm, isUlt, lvBase, lvNo, summonOK, cardUseLocked, ignoreSumCond, alsoTreated, alsoSyms, ultSymbolExtra, spare, coresAvailable, isCountLv, _tl3, treatLv3, TH_IDS, thIds, _th, treatHighest, _lp, lvPlusStatic, lvIndex, bpOf, bpMods, ocActive, TOKEN_SUPPLY, tokenIdsOf, prepareTokens, tokenCoreRoom, canSendToken, sendToken, tokenHome, symTurnCols, symZeroAllOn, symSetOn, attackSymbols, symAttrs, symbolAttrs, extraSymbolsOf, fieldSymbols, symbolsOn, reductionOf, noBlockActive, extraReduction, summonSymbols, hasExSym, handCostSet, summonTaxOf, summonDiscountOf, trashSymsOn, effCost, tributeList, canPlayCard, takeCores, payCost, checkDepletion, leaveEvent, removeSpirit, trashHears, allyDiedHears, oppDiedHears, lostHeard, leaveStandby, releaseStandby, poss, who, keyDrawActive, drawKeyFirst, draw, handUp, summon, setBurst, fireBurstSet, mirageUsable, magicFx, magicFromTrash, magicFxAt, magicTrashOK, magicSources, magicTargets, soulMagicHolder, soulMagicOK, soulMagicPick, magicUsable, magicText, magicWallNegate, castMagic, coreEv, coreEvN, addCore, removeCore, moveSoulTo, moveCore, swapSoul, returnSoul

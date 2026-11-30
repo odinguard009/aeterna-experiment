@@ -54,7 +54,7 @@ function webView(ev) {
     case 'draw': drawFly(ev); break;
     case 'burst': burstFlip(ev); break;
     case 'reveal': revealView(ev); break;
-    case 'acted': { const d = ACT_DONE; ACT_DONE = null; if (d) d(ev.ok); resumeSave(); break; }
+    case 'acted': { const d = ACT_DONE; ACT_DONE = null; if (d) d(ev.ok); if (!ev.ok && ev.why && ev.why !== 'NOT_ALLOWED' && !SIM && humanCan()) stepWarn(REFUSALS[ev.why] || '', G.step); resumeSave(); break; }
     default: throw new Error('unknown view record: ' + JSON.stringify(ev));
   }
 }

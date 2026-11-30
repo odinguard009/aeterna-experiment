@@ -374,7 +374,7 @@ function onlineMsg(m) {
     case 'welcome': ON.token = m.token; ON.seat = m.seat; if (ON.pvp && !ON.frame) { ON.connecting = false; renderOnline(); } break;      // a friend room waits for the second seat: no frame yet, so show the room code
     case 'view': ON.frame = onlineViewFrame(m.frame, ON.seat); ON.connecting = false; renderOnline(); break;
     case 'decide': onlineDecide(m.d); break;
-    case 'acted': if (!m.ok && !ON.over && m.seat === onlineMe()) { stepWarn('Illegal move', (ON.frame || {}).st || 0); renderOnline(); } break;
+    case 'acted': if (!m.ok && !ON.over && m.seat === onlineMe()) { stepWarn(REFUSALS[m.why] || 'Illegal move', (ON.frame || {}).st || 0); renderOnline(); } break;
     case 'over': ON.over = true; ON.myTurn = false; onlineOver(m.summary); break;
     case 'note': break;                                          // a decision timed out and the bot answered it; nothing to show
     case 'error': onlineFail(m.message || 'server error'); break;

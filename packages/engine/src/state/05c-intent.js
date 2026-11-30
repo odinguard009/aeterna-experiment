@@ -40,7 +40,7 @@ async function seatTurn(key) {
       if (ended || G.over) break;
       const ok = await applyIntent(key, it);
       if (SESSION !== my) throw ABORT;
-      io.view({ type: 'acted', seat: key, ok: !!ok });
+      io.view(ok ? { type: 'acted', seat: key, ok: true } : { type: 'acted', seat: key, ok: false, why: refusalOf(key, it) });      // C3: a refusal carries a code (REFUSALS in 05f-refusal.js)
       if (++n >= INTENT_MAX && !ended && !G.over) { log(`${who(G.p[key])}: too many actions in one turn, the turn ends.`); G.busy = false; await applyIntent(key, { type: 'end' }); ended = true; }
     }
   } finally { if (SEAT_LOOP && SEAT_LOOP.s === my) SEAT_LOOP = null; if (SESSION === my && G) G.turnResolver = null; }

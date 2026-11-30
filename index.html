@@ -3676,7 +3676,7 @@ const CARD_BACK_DATA = 'data:image/webp;base64,UklGRp5JAABXRUJQVlA4IJJJAAAQ4ACdA
      draw {side}            v0.138.0: the Draw Step of `side` is about to add a card (a host may fly one from the deck); display only
      burst {side, id}       v0.126.0 (U14d3): the set Burst of `side` is flipped to resolve; display only
      played {side, id}      2026-11-08: a card of `side` was played (summoned); display only (the centre preview queue), hosts may ignore it
-     acted {seat, ok}       v0.84.0: the seat's intent (answer to an action decision) was applied (ok) or refused
+     acted {seat, ok, why?} v0.84.0: the seat's intent (answer to an action decision) was applied (ok) or refused; why (C3) = a refusal code, REFUSALS in engine state/05f-refusal.js
      reveal {side, ids, src} 2026-11-08: cards an effect reveals (src = the effect's card name); display only
    io.hold(kind)            2026-11-08: a promise the engine awaits after a display record ('reveal': until the player has seen it), or null (no wait)
    --------------------------------------------------------------------- */
@@ -3704,7 +3704,7 @@ function bindHost(h) {
    reduction: {color: n}         levels: [{cores, bp}]  (Nexus levels have no bp)
    --------------------------------------------------------------------- */
 const VERSION = '0.244.0';
-const ENGINE_FP = 'abaab9c84b45';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
+const ENGINE_FP = '2792b4014584';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
 const CARDS = {};
 function defCard(o) {
   CARDS[o.id] = Object.assign({ type: 'Spirit', reduction: {}, symbols: 1, families: [], keywords: [], implemented: true, desc: 'Vanilla test card (no effect).', block: 'A' }, o);
@@ -11992,7 +11992,7 @@ async function seatTurn(key) {
       if (ended || G.over) break;
       const ok = await applyIntent(key, it);
       if (SESSION !== my) throw ABORT;
-      io.view({ type: 'acted', seat: key, ok: !!ok });
+      io.view(ok ? { type: 'acted', seat: key, ok: true } : { type: 'acted', seat: key, ok: false, why: refusalOf(key, it) });      // C3: a refusal carries a code (REFUSALS in 05f-refusal.js)
       if (++n >= INTENT_MAX && !ended && !G.over) { log(`${who(G.p[key])}: too many actions in one turn, the turn ends.`); G.busy = false; await applyIntent(key, { type: 'end' }); ended = true; }
     }
   } finally { if (SEAT_LOOP && SEAT_LOOP.s === my) SEAT_LOOP = null; if (SESSION === my && G) G.turnResolver = null; }
@@ -12343,6 +12343,53 @@ function clockLeft(c, seat, now) {
 }
 /** The seat whose bank is empty at `now`, or null. */
 function clockExpired(c, now) { return clockLeft(c, 'player', now) <= 0 ? 'player' : clockLeft(c, 'opponent', now) <= 0 ? 'opponent' : null; }
+/* ---------------------------------------------------------------------
+   C3: why an intent was refused. applyIntent (05c-intent.js) still answers true / false; when it says false, refusalOf names the
+   most likely cause as a code the host can show (REFUSALS[code] is the player-facing text). It only reads the state and is
+   called after a refusal, never to decide one, so it cannot change a rule. A refusal with no matching case is NOT_ALLOWED
+   (this also covers a player who cancelled a payment or a choice).
+   --------------------------------------------------------------------- */
+const REFUSALS = {
+  NOT_YOUR_TURN: 'It is not your turn to act.',
+  BAD_INTENT: 'That action is not recognised.',
+  NOT_MAIN_STEP: 'You can only do that in the Main Step.',
+  CARD_NOT_FOUND: 'That card is not where the action needs it.',
+  NOT_ENOUGH_CORES: 'Not enough cores to pay for that card.',
+  CANNOT_PLAY: 'That card cannot be played right now.',
+  ATTACK_WRONG_STEP: 'You can only attack in the Attack Step, and not on the first turn.',
+  ATTACK_EXHAUSTED: 'That Spirit is exhausted and cannot attack.',
+  ATTACK_FORBIDDEN: 'An effect stops that Spirit from attacking.',
+  BURST_ALREADY_SET: 'You already set a Burst this turn.',
+  NO_BURST: 'That card has no Burst.',
+  NOT_ALLOWED: 'That action is not allowed now.'
+};
+const MAIN_INTENTS = ['summon', 'cast', 'burst', 'mirage', 'brave', 'manifest', 'cadvent', 'accel', 'summonRemoved', 'act', 'bcombine', 'bseparate', 'core'];
+/** The code of the most likely reason the intent `it` of seat `key` was refused (a key of REFUSALS). Read-only. */
+function refusalOf(key, it) {
+  if (!it || typeof it !== 'object' || !INTENT_TYPES.includes(it.type)) return 'BAD_INTENT';
+  if (!seatCan(key)) return 'NOT_YOUR_TURN';
+  const p = G.p[key], uid = Number(it.uid);
+  if (it.type === 'attack') {
+    const f = fieldOf(p, uid);
+    if (!f) return 'CARD_NOT_FOUND';
+    if (G.step !== 5 || G.turnNo === 1) return 'ATTACK_WRONG_STEP';
+    if (f.exhausted && !canPursuit(p, f)) return 'ATTACK_EXHAUSTED';
+    if (cantAttack(p, f)) return 'ATTACK_FORBIDDEN';
+    return 'NOT_ALLOWED';
+  }
+  if (MAIN_INTENTS.includes(it.type)) {
+    if (!isMainStep()) return 'NOT_MAIN_STEP';
+    const inst = handOf(p, uid);
+    if (['summon', 'cast', 'burst', 'brave', 'manifest', 'accel'].includes(it.type) && !inst) return 'CARD_NOT_FOUND';
+    if (inst && (it.type === 'summon' || it.type === 'cast')) {
+      const c = CARDS[inst.id];
+      if (!summonOK(p, c)) return 'CANNOT_PLAY';
+      if (!canPlayCard(p, inst)) return 'NOT_ENOUGH_CORES';
+    }
+    if (inst && it.type === 'burst') return !CARDS[inst.id].burst ? 'NO_BURST' : p.burstSetThisTurn ? 'BURST_ALREADY_SET' : 'NOT_ALLOWED';
+  }
+  return 'NOT_ALLOWED';
+}
 /* ---------------------------------------------------------------------
    RULES HELPERS
    --------------------------------------------------------------------- */
@@ -15950,7 +15997,7 @@ function webView(ev) {
     case 'draw': drawFly(ev); break;
     case 'burst': burstFlip(ev); break;
     case 'reveal': revealView(ev); break;
-    case 'acted': { const d = ACT_DONE; ACT_DONE = null; if (d) d(ev.ok); resumeSave(); break; }
+    case 'acted': { const d = ACT_DONE; ACT_DONE = null; if (d) d(ev.ok); if (!ev.ok && ev.why && ev.why !== 'NOT_ALLOWED' && !SIM && humanCan()) stepWarn(REFUSALS[ev.why] || '', G.step); resumeSave(); break; }
     default: throw new Error('unknown view record: ' + JSON.stringify(ev));
   }
 }
@@ -16850,7 +16897,7 @@ function onlineMsg(m) {
     case 'welcome': ON.token = m.token; ON.seat = m.seat; if (ON.pvp && !ON.frame) { ON.connecting = false; renderOnline(); } break;      // a friend room waits for the second seat: no frame yet, so show the room code
     case 'view': ON.frame = onlineViewFrame(m.frame, ON.seat); ON.connecting = false; renderOnline(); break;
     case 'decide': onlineDecide(m.d); break;
-    case 'acted': if (!m.ok && !ON.over && m.seat === onlineMe()) { stepWarn('Illegal move', (ON.frame || {}).st || 0); renderOnline(); } break;
+    case 'acted': if (!m.ok && !ON.over && m.seat === onlineMe()) { stepWarn(REFUSALS[m.why] || 'Illegal move', (ON.frame || {}).st || 0); renderOnline(); } break;
     case 'over': ON.over = true; ON.myTurn = false; onlineOver(m.summary); break;
     case 'note': break;                                          // a decision timed out and the bot answered it; nothing to show
     case 'error': onlineFail(m.message || 'server error'); break;
