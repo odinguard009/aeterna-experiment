@@ -11,17 +11,14 @@ one card per line in data/import).
 rarity (stored as `rcode`; the Fandom `rarity` word list stays): C U R M X ... (full-width Ｃ/Ｕ/Ｒ normalised). collab: official collaboration names. bicon: official block icon numbers ("A" or "4"); only set
 when the official page shows one (older cards have none, so absent means no icon)."""
 import argparse, glob, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cardstore      # D1: the one way to write the card files
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 COLORS = ('red', 'purple', 'green', 'white', 'yellow', 'blue')
 FIELDS = ('cost', 'reduction', 'levels', 'colors', 'brave', 'rarity', 'collab', 'bicon')
 FULLWIDTH = {'Ｃ': 'C', 'Ｕ': 'U', 'Ｒ': 'R'}
 
-
-def dump(d, style):
-    if style == 'indent':
-        return json.dumps(d, ensure_ascii=False, indent=1)
-    return '[\n' + ',\n'.join(json.dumps(c, ensure_ascii=False) for c in d) + '\n]'
 
 
 def sound(lv):
@@ -95,8 +92,7 @@ def main():
         for path in sorted(glob.glob(os.path.join(ROOT, d, 'saga-[0-9][0-9].json'))):
             s = open(path, encoding='utf-8').read()
             cards = json.loads(s)
-            style = 'indent' if dump(cards, 'indent') == s.rstrip('\n') else 'line'
-            assert dump(cards, style) == s.rstrip('\n'), path + ': layout not reproducible'
+            assert cardstore.dumps(cards, s.endswith('\n'), cardstore.style_of(s)) == s, path + ': layout not reproducible'
             dirty = False
             for c in cards:
                 o = off.get(c['id'])
@@ -115,7 +111,7 @@ def main():
                             c[k] = v
                         dirty = True
             if dirty:
-                open(path, 'w', encoding='utf-8').write(dump(cards, style) + ('\n' if s.endswith('\n') else ''))
+                cardstore.save(path, cards)
     for f, n in total.items():
         print('%-10s %5d cards %s' % (f, n, 'changed' if a.apply else 'would change'))
 

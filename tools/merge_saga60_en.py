@@ -6,6 +6,8 @@ Layers, first hit wins: (1) Fandom (data/sources/fandom-saga60-en.json, tools/fe
 Families fall back to a Japanese->English table learned from the cards that have both. Residual = the English clauses (paragraphs).
   python3 tools/merge_saga60_en.py [--dry]"""
 import glob, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cardstore      # D1: the one way to write data/cards
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 JP = re.compile(r'[぀-ヿ㐀-鿿]')
@@ -122,7 +124,7 @@ def main():
     print({k: v for k, v in stat.items()}, 'left', len(left))
     json.dump(left, open(os.path.join(ROOT, 'build/saga60-left.json'), 'w'), ensure_ascii=False)
     if not dry:
-        json.dump(cards, open(path, 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+        cardstore.save(path, cards)
 
 
 if __name__ == '__main__':

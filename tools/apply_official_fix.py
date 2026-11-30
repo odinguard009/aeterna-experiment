@@ -16,6 +16,8 @@ import json
 import os
 import re
 import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cardstore      # D1: the one way to write the card files
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 OFFICIAL = os.path.join(ROOT, 'data/sources/official-fields.json')
@@ -23,11 +25,6 @@ COLORS = ('red', 'purple', 'green', 'white', 'yellow', 'blue')
 SPECIAL = {'神': 'god', '極': 'ultimate'}
 TEXT_FIX = {'BS18-014', 'BS18-042', 'BS20-048', 'BS36-X03', 'BS43-012'}   # missing ']' after [LVn
 
-
-def dump(cards, style):
-    if style == 'indent':
-        return json.dumps(cards, ensure_ascii=False, indent=1)
-    return '[\n' + ',\n'.join(json.dumps(c, ensure_ascii=False) for c in cards) + '\n]'
 
 
 def clean_levels(levels):
@@ -115,8 +112,7 @@ def main():
         for path in sorted(glob.glob(os.path.join(ROOT, d, 'saga-[0-9][0-9].json'))):
             raw = open(path, encoding='utf-8').read()
             cards = json.loads(raw)
-            style = 'indent' if dump(cards, 'indent') == raw.rstrip('\n') else 'line'
-            if dump(cards, style) != raw.rstrip('\n'):
+            if cardstore.dumps(cards, raw.endswith('\n'), cardstore.style_of(raw)) != raw:
                 sys.exit(path + ': layout not reproducible')
             dirty = False
             for c in cards:
@@ -133,7 +129,7 @@ def main():
                         c[key] = value
                         dirty = True
             if dirty and a.apply:
-                open(path, 'w', encoding='utf-8', newline='').write(dump(cards, style) + ('\n' if raw.endswith('\n') else ''))
+                cardstore.save(path, cards)
     for key, n in sorted(total.items()):
         print('%-10s %5d cards %s' % (key, n, 'changed' if a.apply else 'would change'))
 

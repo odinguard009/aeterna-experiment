@@ -9,6 +9,8 @@ promos) hold both collab and original cards and are left alone: absent means "no
   python3 tools/collab_sets.py           dry run: cards per set
   python3 tools/collab_sets.py --apply   write data/cards (idempotent; a card that already has `collab` is kept)"""
 import glob, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cardstore      # D1: the one way to write data/cards
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SLUG = [('rider', 'Kamen Rider'), ('digimon', 'Digimon'), ('gundam', 'Gundam'), ('ultraman', 'Ultraman'), ('evangelion', 'Evangelion'),
         ('aikatsu', 'Aikatsu!'), ('tigerandbunny', 'Tiger & Bunny'), ('godzilla', 'Godzilla'), ('persona', 'Persona')]
@@ -30,11 +32,11 @@ def sets():
 if __name__ == '__main__':
     S, n, per = sets(), 0, {}
     for f in sorted(glob.glob(os.path.join(ROOT, 'data/cards/saga-*.json'))):
-        d, ch = json.load(open(f, encoding='utf-8')), False
+        d, ch = cardstore.load(f), False
         for c in d:
             name = S.get(c['id'].split('-')[0])
             if name and not c.get('collab'):
                 c['collab'] = [name]; ch = True; n += 1; per[name] = per.get(name, 0) + 1
         if ch and '--apply' in sys.argv:
-            json.dump(d, open(f, 'w', encoding='utf-8', newline=''), indent=1, ensure_ascii=False)
+            cardstore.save(f, d)
     print(len(S), 'sets;', n, 'cards', 'written' if '--apply' in sys.argv else '(dry run)', per)

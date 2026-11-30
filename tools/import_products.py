@@ -5,7 +5,9 @@ library cards (`fxComplete: false`, `residual`), from the official-site detail d
 Reprints of a card already in the library are clones of it (new id, same stats and effects). New cards carry the
 Japanese name until an English name is added to `names` in the source file. Symbols are not on the official page: 1 for
 Spirits/Ultimates, 0 otherwise (note says so)."""
-import json, glob, os, re, unicodedata
+import json, glob, os, re, sys, unicodedata
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cardstore      # D1: the one way to write data/cards
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SRC = json.load(open(os.path.join(ROOT, 'data/sources/official-extra.json'), encoding='utf-8'))
 base = {}
@@ -56,5 +58,5 @@ for cid, r in sorted(SRC['cards'].items()):
         c['brave'] = {'bp': r['braveBp'], 'costGe': 3}
     out.append(c)
 for d in ('data/cards',):                                          # no staging copy: the staging tests expect the Fandom intake format
-    json.dump(out, open(os.path.join(ROOT, d, 'saga-60.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    cardstore.save(os.path.join(ROOT, d, 'saga-60.json'), out)
 print(len(out), 'cards')

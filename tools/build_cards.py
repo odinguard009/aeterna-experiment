@@ -5,6 +5,8 @@ Source of truth: data/cards/saga-NN.json (one file per Saga, sorted by ID).
   python3 tools/build_cards.py --update F.json  -> merges the cards of F.json into the Saga files (by ID, using each card's "saga"), then rebuilds
 Checks: duplicate IDs, missing "saga", ID/block mismatch."""
 import json, glob, os, sys, collections
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cardstore      # D1: the one way to write data/cards
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'cards')
 def load(): 
     d = {}
@@ -21,7 +23,7 @@ if '--update' in sys.argv:
 allc = []
 for s, cards in sorted(data.items()):
     L = sorted(cards.values(), key=lambda c: (c['id'].split('-')[0], c['id']))
-    json.dump(L, open(os.path.join(root, f'saga-{s:02d}.json'), 'w', encoding='utf-8', newline=''), indent=1, ensure_ascii=False); allc += L   # newline='': no CRLF churn on Windows
+    cardstore.save(os.path.join(root, f'saga-{s:02d}.json'), L); allc += L
 ids = collections.Counter(c['id'] for c in allc)
 assert not [i for i, n in ids.items() if n > 1], 'duplicate IDs'
 os.makedirs(os.path.join(root, '..', 'build'), exist_ok=True)

@@ -5,6 +5,10 @@ import glob
 import json
 import os
 import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cardstore      # D1: the one way to write the card files
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 ICON = '(Soul Core)'
@@ -47,9 +51,7 @@ def main():
                 hit = True
                 n += 1
         if hit:
-            style = 'indent' if json.dumps(json.loads(raw), ensure_ascii=False, indent=1) == raw.rstrip('\n') else 'line'
-            body = json.dumps(cards, ensure_ascii=False, indent=1) if style == 'indent' else '[\n' + ',\n'.join(json.dumps(c, ensure_ascii=False) for c in cards) + '\n]'
-            open(path, 'w', encoding='utf-8', newline='\n').write(body + ('\n' if raw.endswith('\n') else ''))
+            cardstore.save(path, cards)
     print('fixed', n)
 
 
