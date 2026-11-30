@@ -9,6 +9,7 @@ node tools/fx_types.mjs             # packages/engine/types/fx.d.ts
 node tools/action_index.mjs         # docs/reports/action-index.md
 node tools/mechanics_index.mjs      # docs/reports/mechanics-index.md
 node tools/test_tags.mjs --write      # docs/reports/test-coverage.md
+python3 tools/rule_coverage.py --write   # docs/reports/rule-coverage.md
 python3 tools/unlock_report.py        # docs/reports/card-counts.json (complete count)
 python3 tools/residual_tags.py      # data/glossary/residual-tags.json, docs/reports/residual-blockers.md
 node tools/build.mjs                # index.html, docs/ai/code-map.md, docs/progress.html
