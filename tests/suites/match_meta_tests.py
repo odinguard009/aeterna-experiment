@@ -75,7 +75,7 @@ with sync_playwright() as p:
     pg.locator('[data-a=go-settings]:visible').first.click(); pg.click('#set-menu [data-v=history]')   # v0.68.0: History is a Settings section
     settle(pg)
     txt=pg.inner_text('#set-hist')
-    chk('settings: history summary + table rows', '50 wins' in txt and '50 losses' in txt and pg.locator('#set-hist tr').count()==11, txt[:120])
+    chk('settings: history summary + table rows', '50 wins' in txt and '50 losses' in txt and pg.locator('#set-hist table').first.locator('tr').count()==11, txt[:120])
     pg.click('[data-a=hist-clear]'); settle(pg)
     chk('settings: clear history works + empty note', 'No finished matches' in pg.inner_text('#set-hist') and pg.evaluate("localStorage.getItem('bse.history.v1')")is None)
     pg.evaluate("localStorage.setItem('bse.history.v1','garbage{')"); pg.reload(); ready(pg)

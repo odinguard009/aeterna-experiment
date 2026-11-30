@@ -70,7 +70,7 @@ with sync_playwright() as p:
     def _read(p): return open(p, encoding='utf-8').read()
     engine_net = []
     for d in ('packages/protocol/src', 'packages/engine/src'):
-        for f in sorted(os.path.relpath(os.path.join(r, n), d) for r, _, ns in _os_c.walk(d) for n in ns):
+        for f in sorted(_os_c.path.relpath(_os_c.path.join(r, n), d) for r, _, ns in _os_c.walk(d) for n in ns):
             if f.endswith('.js') and NET.search(_read(_os_c.path.join(d, f))): engine_net.append(d + '/' + f)
     chk('D2a the engine and protocol never touch the network or eval', not engine_net, engine_net[:3])
     web = {f: len(NET.findall(_read(_os_c.path.join('apps/web/src', f)))) for f in sorted(_os_c.listdir('apps/web/src')) if f.endswith('.js')}
