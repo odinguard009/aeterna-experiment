@@ -25,3 +25,10 @@ test('FT02 a known trigger and action type-check; an unknown trigger, action and
   assert.match(tsc(`export const a: FxCard = { effects: [{ trigger: 'SUMMONED', actions: [{ do: 'NOPE' }] }] };`), /NOPE/);
   assert.match(tsc(`export const a: FxCard = { effects: [{ trigger: 'SUMMONED', actions: [{ do: 'DRAW', bogusField: 1 }] }] };`), /bogusField/);
 });
+
+test('FT03 (D3) a wrong kind of value in a known field fails the type check; the right kind passes', () => {
+  assert.equal(tsc(`export const a: FxCard = { effects: [{ trigger: 'SUMMONED', actions: [{ do: 'DESTROY', n: 1, match: { bpLe: 5000, color: ['red'] } }] }] };`), '');
+  assert.match(tsc(`export const a: FxCard = { effects: [{ trigger: 'SUMMONED', actions: [{ do: 'DRAW', n: 'two' }] }] };`), /string/);
+  assert.match(tsc(`export const a: FxCard = { effects: [{ trigger: 'SUMMONED', actions: [{ do: 'DESTROY', match: { bpLe: 'high' } }] }] };`), /string/);
+  assert.match(tsc(`export const a: FxCard = { effects: [{ trigger: 'SUMMONED', if: { lifeLe: 'low' }, actions: [] }] };`), /string/);
+});

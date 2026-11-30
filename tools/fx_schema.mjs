@@ -10,7 +10,7 @@ import { join, dirname } from 'node:path';
 import { listJs } from './src_parts.mjs';
 import { fileURLToPath } from 'node:url';
 
-export const SCHEMA_VERSION = 644;
+export const SCHEMA_VERSION = 645;
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'packages/engine/src');
 export const SCHEMA_PATH = join(ROOT, 'packages/engine/fx-schema.json');
@@ -155,7 +155,7 @@ export function buildSchema() {
   const pc = [fnBody(all, 'parseCard'), fnBody(all, 'parseMagicOf'), fnBody(all, 'parseLevels')].join('\n');
   const cardFields = uniq(fieldsIn(pc, 'o').concat(fieldsIn(pc, 'c')).filter((x) => !['length', 'some', 'map', 'trim'].includes(x)));
   const magicFields = uniq(fieldsIn(pc, 'm'));
-  const matchFields = uniq(fieldsIn(fnBody(all, 'fxMatch'), 'm'));
+  const matchFields = uniq([...fieldsIn(fnBody(all, 'fxMatch'), 'm'), 'tr']);      // 'tr' (True Release) is read by ownTargetCands (02l), not by fxMatch
   const actionFields = uniq(fieldsIn(fnBody(all, 'runActions0')));      // every action (runActions0 = the body; runActions wraps it for the Burst Q4 hold): do, if, cost ("by <action>" stops the rest when unpaid)
   return {
     schemaVersion: SCHEMA_VERSION,

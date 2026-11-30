@@ -12,7 +12,7 @@
     "player": {
       "reserve": 3,
       "void": 8,
-      "trash": ["26RBS01-092", "BS44-X08", "26RBS01-004"],
+      "trash": ["CB26-068", "CB33-063", "26RBS01-092", "BS44-X08", "SJ19-03", "26RBS01-004"],
       "spirits": [
         { "id": "BS13-022", "cores": 3, "as": "levelCores" }
       ],
