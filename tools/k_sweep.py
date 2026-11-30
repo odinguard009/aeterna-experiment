@@ -80,7 +80,9 @@ def cmd_apply(path):
             if 'add' in q: c['effects'] = (c.get('effects') or []) + q['add']
             for k in ('magic', 'burst'):
                 if k in q: c[k] = q[k]
-            for k, v in (q.get('fields') or {}).items(): c[k] = v
+            for k, v in (q.get('fields') or {}).items():
+                if cardstore.group_of(k) == 'printed': sys.exit(f'{c["id"]}: the sweep never changes a printed field ({k}); fix it through the data import')
+                c[k] = v
             c['fxComplete'] = True; c.pop('residual', None)
             c['note'] = (c.get('note') or '').split(' Partial card (')[0].rstrip() + ' Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.'
             done.append(c['id']); dirty = True

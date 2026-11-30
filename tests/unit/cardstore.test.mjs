@@ -54,3 +54,16 @@ test('CS05 tools do not write data/cards by hand: no tool does (the list of exce
   assert.deepEqual(now.filter((f) => !baseline.includes(f)), [], 'a tool writes next to data/cards without cardstore');
   assert.deepEqual(baseline.filter((f) => !now.includes(f)), [], 'baseline must stay empty');
 });
+
+test('CS06 every card field is in exactly one group, and split/join keeps a card whole (D2)', () => {
+  const r = py(`g = S.groups()
+allf = [f for k in g for f in g[k]]
+seen = set()
+for c in S.all_cards(): seen |= set(c)
+cards = S.all_cards()
+bad_join = [c['id'] for c in cards if S.join(S.split(c)) != c][:5]
+try: S.group_of('zz_not_a_field'); neg = 'no error'
+except KeyError: neg = 'KeyError'
+print(json.dumps({'missing': sorted(seen - set(allf)), 'dups': sorted({f for f in allf if allf.count(f) > 1}), 'unused': sorted(set(allf) - seen), 'badJoin': bad_join, 'neg': neg}))`);
+  assert.deepEqual(r, { missing: [], dups: [], unused: [], badJoin: [], neg: 'KeyError' });
+});

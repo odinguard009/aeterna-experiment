@@ -6,6 +6,9 @@
   cardstore.save(path, cards)           -> writes the file in the layout it already has (data/cards: indent 1; data/import staging: one
                                            card per line), UTF-8, no CRLF churn, and keeps the file's own trailing newline
   cardstore.dumps(cards, final_newline) -> the text save() writes
+  cardstore.split(card)                 -> {'printed': {...}, 'effect': {...}, 'meta': {...}} by data/kb/card-field-groups.json (D2)
+  cardstore.join(parts)                 -> the card again (same fields; key order follows the groups)
+  cardstore.group_of(field)             -> 'printed' | 'effect' | 'meta' (KeyError for a field no group names)
 Every file in data/cards uses this one format (checked by tests/unit/cardstore.test.mjs); a tool that writes there by hand can drift."""
 import glob, json, os
 
@@ -20,6 +23,39 @@ def dumps(cards, final_newline=False, style='indent'):
     else:
         body = json.dumps(cards, indent=1, ensure_ascii=False)
     return body + ('\n' if final_newline else '')
+
+
+_GROUPS = None
+
+
+def groups():
+    global _GROUPS
+    if _GROUPS is None:
+        with open(os.path.join(ROOT, 'data', 'kb', 'card-field-groups.json'), encoding='utf-8') as f:
+            j = json.load(f)
+        _GROUPS = {g: j[g] for g in ('printed', 'effect', 'meta')}
+    return _GROUPS
+
+
+def group_of(field):
+    for g, fields in groups().items():
+        if field in fields:
+            return g
+    raise KeyError('card field in no group (data/kb/card-field-groups.json): ' + field)
+
+
+def split(card):
+    out = {g: {} for g in groups()}
+    for k, v in card.items():
+        out[group_of(k)][k] = v
+    return out
+
+
+def join(parts):
+    card = {}
+    for g in ('printed', 'effect', 'meta'):
+        card.update(parts.get(g) or {})
+    return card
 
 
 def style_of(raw):
