@@ -1,3 +1,4 @@
+// @rule ETR:brave.basics, ETR:brave.combine
 // v0.60.0 Brave completion:
 //   - Brave combine data (condition + braved BP) comes from data/sources/fandom-brave-combine.tsv (Fandom page fields; the
 //     export drops them), parsed by tools/import_fandom.py brave_of(); conditions the engine cannot check stay without data.

@@ -1,3 +1,4 @@
+// @rule ETR:cores.soul-core, ETR:faq.soul-core
 // Soul Core on a Grandwalker Nexus (Eternal manual, Grandwalker Nexus features + "Cores and the Soul Core"): nothing is moved
 // onto or off a Grandwalker Nexus except by effects that target one; its cores, the Soul Core included, never pay costs; the
 // Soul Core still counts as a core on that card, so it counts toward the Nexus' Lv.

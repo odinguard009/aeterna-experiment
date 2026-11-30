@@ -1,3 +1,4 @@
+// @rule ETR:deck
 // 2026-11-29 (Aegis function U20, deck part): a deck share link round-trips and imports into a free slot without touching other decks.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';

@@ -1,3 +1,4 @@
+// @rule ETR:battle.block, ETR:battle.resolution
 // Owner report 2026-11-12: "double/triple symbol only takes 1 Life", "reduction not active", "exhausted Spirits can block".
 // These lock the rules on the seat path the human uses (applyIntent attack -> doBattle) and in effCost / canBlockState.
 import { test } from 'node:test';

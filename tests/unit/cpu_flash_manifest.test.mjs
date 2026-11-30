@@ -1,3 +1,5 @@
+// @rule ETR:manifest
+// @kw MANIFEST, FLASH
 // v0.42 check of the open note "CPU never manifests or uses Flash outside Main": the CPU must Manifest in the Flash Timing of an opposing attack
 // (scenario sphinott-manifest-either-attack-step, but the Manifest owner is the CPU).
 import { test, before, after } from 'node:test';

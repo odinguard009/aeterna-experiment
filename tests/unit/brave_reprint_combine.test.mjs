@@ -1,3 +1,4 @@
+// @rule ETR:brave.combine
 // v0.185: reprint Braves carry their own printed combine data (checked against the official card images).
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';

@@ -1,3 +1,5 @@
+// @rule ETR:burst, ETR:burst-area
+// @kw BURST
 // v0.71.0 Burst forms (plan W pack "Burst forms"; Fandom Burst page + Comprehensive Rules / Categories of Effects
 // "Burst Activation"; docs/mechanics/burst-forms.md): the Burst paragraph may stand anywhere in the text, export spelling
 // variants of the four known conditions, two new conditions (OPP_ATTACK "After an opposing Spirit attacks",

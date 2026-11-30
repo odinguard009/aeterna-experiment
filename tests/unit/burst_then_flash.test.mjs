@@ -1,3 +1,5 @@
+// @rule ETR:burst, ETR:faq.burst
+// @kw BURST, FLASH
 // v0.44 K_FLASH_BURST_FOLLOWUP: "Then by paying the cost, activate this card's (Flash) effect" (burst.thenFlash) for BS75-073 Crimson Meteor Defense and BS75-076 Magma Call,
 // plus Magma Call's Flash effect: SYMBOL_PLUS_TURN (extra Red symbol this turn on a Lava Fish), SOUL_TO_NEXUS_THEN (Soul Core to Contractor Ometeotl, once more), magic.noMain.
 import { test, before, after } from 'node:test';

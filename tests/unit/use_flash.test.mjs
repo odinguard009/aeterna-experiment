@@ -1,3 +1,4 @@
+// @kw FLASH
 // v0.184.0: USE_FLASH "use the Flash effect of a Magic card from your Hand, without paying the cost" (Lane K)
 // rules: ETR:effects.conditions@none
 import { test, before, after } from 'node:test';
