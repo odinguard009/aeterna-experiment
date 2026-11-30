@@ -20,3 +20,4 @@ Usage example:
     python3 tests/suites/cleanup_review_tests.py        # no fixtures
 
 Legacy notes: `legacy/*.py` load `/mnt/user-data/outputs/aeterna-v0.11.1.html`; copy the build there to run them. (the two legacy helper scripts `imp` and `sizes` were removed on 2026-10-19: one needed files outside the repo, the other only printed sizes; card import is covered by `suites/import_all.py`.)
+- `replays/` frozen port records (B3): `node tools/replay_scaffold.mjs <record.json> --name <slug>` writes one with the result it must keep; `tests/unit/replays.test.mjs` replays every file. Shrink a failing case first with `tools/fuzz_min.mjs`.
