@@ -119,7 +119,7 @@ COLORS, BUILTIN_IDS, CARDS_KEY, IMPORTED, CARDS_VER, parseLevels, parseMagicOf, 
 ## packages/engine/src/core/03b-rebirth.js (55 lines, ~1.1k tokens)
 REBIRTH_B_IDS, registerRebirthB, rebirthTarget, rebirthFlip, rebirthUnflip, rebirthLeave, rebirthSweep
 
-## packages/engine/src/core/04-decks.js (209 lines, ~10k tokens) — DECK STORAGE AND VALIDATION
+## packages/engine/src/core/04-decks.js (211 lines, ~10.2k tokens) — DECK STORAGE AND VALIDATION
 deckTotal, cleanDeck, validateDeck, keyOfDeck, pickKey, fmtName, fmtButton, setFormat, errSummary, prebuiltDeck, stdDeck, eternalDeck, readyDeck, prebuiltFmt, prebuiltOrder, prebuiltLabel, PREBUILT, defaultDeck, SLOT_KEY, SLOTS, ACTIVE_SLOT, loadSlots, PLAYER_DECK, saveDeck, switchSlot, loadPrebuilt, CPU_DECK_NAME, cpuDeckFor
 
 ## packages/engine/src/state/05-state.js (82 lines, ~1.6k tokens) — GAME STATE

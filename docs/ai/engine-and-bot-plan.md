@@ -1,0 +1,51 @@
+# Engine growth and CPU: plan, with the Aegis bot compared (2026-11-30)
+
+Sources: read in the Aegis clone (read-only) `apps/api/src/bot/` (policy, evaluate, profiles, levels, search, evolution/README), `docs/tcg-bot-training-comparison.md`; read in this repo `packages/engine/src/cpu/` (3 parts, about 400 lines), `docs/reports/cpu-smart-bench.md`, `docs/reports/cpu-audit-2026-11b.md`. **Nothing here was measured by running the Aegis bot**: it is TypeScript for another game on another engine and cannot be started against Aeterna. All "better" statements below are reasoning from the files, not benchmark results.
+
+## 1. What each side has
+
+| | Aeterna CPU (now) | Aegis bot |
+| --- | --- | --- |
+| Decision core | a weighted evaluation (`cpuEval`, `cpuPlayScore`, `cpuPlayChoice` in `09a-cpu-eval.js`; 11 weights per profile in `CPU_PROFILES`: life, oppLife, unit, bp, symbol, cost, spirit, nexus, coreUse, risk, guard; 3 profiles) plus a "smart" layer of 6 rules (guard, attack, block, keep, burst, redraw) | `BotPolicy` interface; evaluation policy that lists every legal action, scores it with shared weights per profile (balanced / aggressive / defensive), picks by temperature and top-K, forced and lethal picks first |
+| Search | none | information-set MCTS in worker threads, fed by an engine snapshot (`snapshotGameEngine`), with a decision deadline and fallback to the heuristic when a search fails |
+| Hidden information | none (the CPU does not model the opponent's hand or deck) | determinization from seen opponent cards and deck archetypes |
+| Strength levels | Easy / profile names | levels as weakened weights and temperature, calibrated in `level-calibration.json` |
+| Tuning | by hand, 200-match benches (about +-3.5% noise) | GEPA heuristic evolution against a frozen 128-simulation MCTS reference, paired seeds, held-out final blocks, fingerprints on engine and campaign |
+| Deck knowledge | none | pilot programs per deck on top of the generic policy |
+| Proof it works | smart vs legacy: 54% Standard, 58.5% Eternal (200 matches each); the 60% target was not reached | the repo documents the method and gates; I did not see a published win rate against humans, so I make no claim about its strength |
+
+The key difference is the **state clone**. Aegis can copy the match state and play candidate lines on the copy. Aeterna cannot yet: state `G` holds closures and async effect handlers (`docs/reports/cpu-audit-2026-11b.md`). That single gap blocks lookahead, which is where most of the strength difference would come from.
+
+## 2. Which is better for Aeterna
+
+- **The Aegis bot itself cannot be used.** Different game, different rules engine, different language. No code can be reused; only its design can.
+- **Our current CPU is the right fallback and stays**, as the baseline every new version must beat and as the cheap path on phones.
+- **Adopt the Aegis design in steps**, because the parts are independent and each has its own measurable gate. The expected order of value (an inference, not a measurement): (1) a clone that lets us look ahead, (2) a fuller scored candidate list (we already score plays; attacks, blocks and decisions are still rule-driven, to be confirmed in P3), (3) tuning by self-play, (4) opponent modelling, (5) deck pilots.
+
+## 3. Plan
+
+Every step is released only when its gate passes; a gate that fails is reported and the step is dropped or redone (project rule: a task that fails twice is blocked).
+
+| Step | Work | Gate |
+| --- | --- | --- |
+| P0 | Benchmark you can trust: paired seats, fixed seeds, both formats, 1,000+ matches on GitHub Actions, a confidence interval in the report, errors and timeouts counted | the same build run twice gives results within the stated interval |
+| P1 | `CpuPolicy` interface in the engine (breeding, main, block, burst, decision answers) and move the 3 profiles behind it; no behaviour change | P0 bench equal to before, replays unchanged |
+| P2 | State clone. Option A: clone by replaying seed plus recorded inputs (the replay path exists: `runReplay`, `replayOf`); measure cost per clone on the phone profile. Option B: make the match state plain data so it can be copied (larger, but also helps online play, reconnect and saves) | clone test: after cloning, the same actions give the same state hash on 500 random positions; clone cost reported in ms |
+| P3 | Extend the scoring that already exists (`cpuPlayScore` with the 11 profile weights): score every legal Main Step action the same way, add temperature and top-K selection, lethal first; the old rules stay as the fallback. First read what `cpuPlayChoice` already enumerates, so nothing is rebuilt | beats the current smart CPU in P0 bench with the interval clear of 50% |
+| P4 | Shallow time-bounded lookahead over summon, cast and attack orders on clones (about 300 ms on a phone), best-so-far fallback | beats P3 in the bench; no more than the time budget; errors 0 |
+| P5 | Tuning by self-play in Actions: evolve the weights of P3 against a frozen reference, separate held-out decks and seeds | held-out win rate improves; results versioned with the engine fingerprint (`ENGINE_FP`) |
+| P6 | Hidden information: model the opponent hand from seen cards and deck lists before searching | beats P4 in the bench on decks it did not train on |
+| P7 | Levels for players (Easy to Hard) by weakening weights and temperature, calibrated against P0 | each level's win rate against the next is inside a declared band |
+| P8 | Deck pilots for the official starter decks | only kept where held-out results improve |
+
+Engine growth that these steps need or help (separate from CPU strength):
+1. **Plain-data match state** (P2 option B): the one change that unlocks clone, saves, reconnect and server-side matches together. Do it behind the existing replay tests so behaviour is provably unchanged.
+2. **Keep the safety nets growing with each step**: typed effect shapes, rule coverage and cardstore are in; add a CPU "never throws, never loops" fuzz run (the fuzz job exists) to every new policy.
+3. **Card completeness stays Lane K's job**; this plan does not change it. A CPU that searches also finds false-complete cards faster, so log any illegal-looking result as a card issue.
+4. **PvP hosting** (paused) will want the plain-data state for rooms; the order stays P0, P1, P2.
+
+## 4. Risks stated plainly
+- A clone by replay may be too slow on a phone; P2 measures it before anything is built on it.
+- Search on a phone competes with the UI; the time budget and a "no search on Easy" rule are part of P4.
+- Win-rate gains below the noise of the bench are not gains; P0 must come first.
+- Strength against real people was never measured for either bot; only CPU-vs-CPU numbers exist.
