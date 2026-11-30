@@ -14,6 +14,8 @@ Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.m
   - S6 (changed): `docs/reports/mechanics-index.md` lists the 165 mechanics with status, notes and obligations; 123 not-done mechanics have no note. No empty stub notes were generated.
   - `bash tools/regen_generated.sh` regenerates all generated files in order.
   - A1: every effect that can be tied to a printed clause carries it as `raw` (`tools/effect_raw.py`, run by `build_cards.py`; 2,717 of 4,609 effects, 59%; statics, compound and ambiguous clauses stay untied on purpose). The game pack drops `raw` like `note`, so `index.html` does not grow. The tie is a heuristic (trigger head, levels, shared numbers); the engine never reads it.
+  - B1: `tools/lib/minimize.mjs` (delta debugging) and `tools/fuzz_min.mjs` shrink a failing fuzz case or port record by removing recorded answers while the replay still fails the same way. No fuzz case was failing, so it was tested with a synthetic failure only.
+  - B2: every port record carries `fp`, a hash of the protocol and engine parts (injected by the build, so a UI change keeps it); a replay that diverges under another fingerprint says "the engine code changed since this record" instead of looking like a new bug.
   - A2/A3: the text audit now uses the progress definition of complete, checks the numbers per tied clause, and was reviewed by hand (`docs/ai/card-audit-review.md`): SD19-001 set partial (its data had no effect); BS08-069 and the other flagged cards needed no change. The idea of flagging a printed paragraph that no effect covers was tried and dropped (1,225 mostly false alarms).
 
 ## v0.244.0

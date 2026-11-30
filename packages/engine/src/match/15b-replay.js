@@ -15,7 +15,7 @@
    --------------------------------------------------------------------- */
 function newPortRecord(seed, deckA, deckB, watch, keyA, keyB) {
   const human = ['player', 'opponent'].filter(k => G.p[k] && !G.p[k].cpu);
-  return { v: 2, build: VERSION, s: SESSION, seed, format: FORMAT, sim: SIM, watch: !!watch, deckA: Object.assign({}, deckA), deckB: Object.assign({}, deckB), human, lvl: G.lvl, cpuRev: G.cpuRev, smart: !!G.smart, payPick: !!G.payPick, payMode: G.payMode, first: G.rec.first, prof: G.rec.prof, keyA: keyA || null, keyB: keyB || null, keyW: KEY_WEIGHT,
+  return { v: 2, build: VERSION, fp: ENGINE_FP, s: SESSION, seed, format: FORMAT, sim: SIM, watch: !!watch, deckA: Object.assign({}, deckA), deckB: Object.assign({}, deckB), human, lvl: G.lvl, cpuRev: G.cpuRev, smart: !!G.smart, payPick: !!G.payPick, payMode: G.payMode, first: G.rec.first, prof: G.rec.prof, keyA: keyA || null, keyB: keyB || null, keyW: KEY_WEIGHT,
     cpu: SIM ? { profiles: Object.assign({}, CPU_SIM_PROFILES), fuzz: Object.assign({}, FUZZ), legacy: Object.assign({}, CPU_LEGACY) } : null, answers: [], wait: null };
 }
 /** A copy of the current match's port record; `cut` when a decision is open now (the match waits for a host). */
@@ -98,7 +98,8 @@ async function runPortRecord(rec, opts) {
     const sameCut = !!(rec.cut && cut && stop === 'end' && rec.cut.log === cut.log && rec.cut.hash === cut.hash);
     const humanN = rec.human ? rec.answers.filter(x => rec.human.includes(x.s)).length : rec.answers.length;      // v0.105.0 (M6 step 1): only the human answers are consumed; a CPU witness may stay over
     const reason = errors.length ? 'error: ' + errors[0] : stop && stop !== 'end' ? stop : !over && !stop ? 'time limit' : over && i < humanN ? `${humanN - i} answers are left after the end of the match` : '';
-    res = { ok: !reason, reason, at: i, total: rec.answers.length, over, final, same, cut, sameCut, build: VERSION, recBuild: rec.build };
+    res = { ok: !reason, reason, at: i, total: rec.answers.length, over, final, same, cut, sameCut, build: VERSION, recBuild: rec.build, fp: ENGINE_FP, recFp: rec.fp || null };
+    if (!res.ok && rec.fp && rec.fp !== ENGINE_FP) res.reason = `the engine code changed since this record (${rec.fp} -> ${ENGINE_FP}): ${res.reason}`;      // B2: a divergence of an older engine is named, not mistaken for a new bug
     if (opts.viewer) res.frames = frames;
   } finally {
     io.host = prev; REPLAY = fast; if (FORMAT !== fmt) setFormat(fmt);

@@ -55,6 +55,10 @@ function joinScript(parts, cards) {
   // v0.50: the data-source "note" of each card is for maintainers (data/cards); the game never reads it, so it is not embedded
   const pack = '/*PACK_START*/const BUILTIN_PACK = ' + packExpr(cards.map(shipCard)) + ';/*PACK_END*/';
   let js = parts.map(p => rd(p.rel)).join('');
+  // B2: the engine code fingerprint (protocol + engine parts only, so a UI change keeps it) replaces the placeholder in 01-cards.js
+  const fp = createHash('sha256').update(parts.filter(p => !p.rel.startsWith('apps/')).map(p => rd(p.rel)).join('')).digest('hex').slice(0, 12);
+  if (js.split("'@@ENGINE_FP@@'").length !== 2) throw new Error('expected exactly one ENGINE_FP placeholder');
+  js = js.replace("'@@ENGINE_FP@@'", () => `'${fp}'`);
   const n = js.split('/*PACK_START*//*PACK_END*/').length - 1;
   if (n !== 1) throw new Error(`expected exactly one empty pack marker in the script parts, found ${n}`);
   js = js.replace('/*PACK_START*//*PACK_END*/', () => pack);

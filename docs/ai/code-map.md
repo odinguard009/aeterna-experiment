@@ -17,8 +17,8 @@ CARD_BACK_DATA
 ## packages/protocol/src/00p-protocol.js (41 lines, ~0.9k tokens) — HOST PORT (v0.82.0, phase F2 = monorepo step M2; docs/ai/monorepo-plan.md "Design" 1)
 VIEW_TYPES, HOST_NONE, io, bindHost
 
-## packages/engine/src/core/01-cards.js (33 lines, ~0.7k tokens) — CARD DATABASE (Training cards + the built-in pack is registered further below)
-VERSION, CARDS, defCard, TRAIN, PRESET_DECK
+## packages/engine/src/core/01-cards.js (34 lines, ~0.7k tokens) — CARD DATABASE (Training cards + the built-in pack is registered further below)
+VERSION, ENGINE_FP, CARDS, defCard, TRAIN, PRESET_DECK
 
 ## packages/engine/src/core/01a-card-pack.js (167 lines, ~2.4k tokens) — CARD PACK CODEC (v0.51.0; this part must load before 03-imported-cards.js: its consts are used at load): compact, synchronous format of the built-in card pack
 packBlockOf, packCards, unpackCards, INF_LBASE, INF_LEXT, INF_DBASE, INF_DEXT, INF_ORDER, inflateRaw, packBytes, loadFlavor, loadPack
@@ -302,7 +302,7 @@ DECK_LINK_MAX, deckShareLink, deckFromHash, deckLinkImport
 ## packages/engine/src/match/15-match.js (78 lines, ~2k tokens) — MATCH START / END
 closeMatch, startNewGame, matchSummary
 
-## packages/engine/src/match/15b-replay.js (164 lines, ~3.7k tokens) — REPLAY RECORDS (v0.85.0, phase F4 = monorepo step M4 part 1; docs/ai/monorepo-plan.md "Design" 2)
+## packages/engine/src/match/15b-replay.js (165 lines, ~3.8k tokens) — REPLAY RECORDS (v0.85.0, phase F4 = monorepo step M4 part 1; docs/ai/monorepo-plan.md "Design" 2)
 newPortRecord, portRecord, boardSnapshot, reportPackage, runPortRecord, takeBack, resumeMatch, replayInto, viewerReplayOf
 
 ## apps/web/src/16-events.js (397 lines, ~8.7k tokens) — EVENTS (delegation)

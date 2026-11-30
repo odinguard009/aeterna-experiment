@@ -35,7 +35,7 @@ interface DeckSlot { name: string; cards: any /* card id -> copies; typed with t
 /** Result of `runPortRecord` (input record replay through the port). */
 interface PortRunResult {
   ok: boolean; reason: string; at?: number; total?: number; over?: boolean; final?: any; same?: boolean; cut?: any;
-  sameCut?: boolean; build?: string; recBuild?: string; frames?: any[];
+  sameCut?: boolean; build?: string; recBuild?: string; fp?: string; recFp?: string | null; frames?: any[];
 }
 /* Web-only globals written by apps/web (never the engine): the test-hook object `window.BS` (16-events.js) and the
    dev board refs `window.SC` the same part expose, and `window.__cpuDecideLog` (13e-host.js, v0.105.0 M6 step 1:
