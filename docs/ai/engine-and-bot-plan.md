@@ -1,6 +1,6 @@
 # Engine growth and CPU: plan, with the Aegis bot compared (2026-11-30)
 
-Sources: read in the Aegis clone (read-only) `apps/api/src/bot/` (policy, evaluate, profiles, levels, search, evolution/README), `docs/tcg-bot-training-comparison.md`; read in this repo `packages/engine/src/cpu/` (3 parts, about 400 lines), `docs/reports/cpu-smart-bench.md`, `docs/reports/cpu-audit-2026-11b.md`. **Nothing here was measured by running the Aegis bot**: it is TypeScript for another game on another engine and cannot be started against Aeterna. All "better" statements below are reasoning from the files, not benchmark results.
+Sources: read in the Aegis clone (read-only) `apps/api/src/bot/` (policy, evaluate, profiles, levels, search, evolution/README), docs/tcg-bot-training-comparison.md (in the Aegis clone); read in this repo `packages/engine/src/cpu/` (3 parts, about 400 lines), `docs/reports/cpu-smart-bench.md`, `docs/reports/cpu-audit-2026-11b.md`. **Nothing here was measured by running the Aegis bot**: it is TypeScript for another game on another engine and cannot be started against Aeterna. All "better" statements below are reasoning from the files, not benchmark results.
 
 ## 1. What each side has
 
@@ -9,7 +9,7 @@ Sources: read in the Aegis clone (read-only) `apps/api/src/bot/` (policy, evalua
 | Decision core | a weighted evaluation (`cpuEval`, `cpuPlayScore`, `cpuPlayChoice` in `09a-cpu-eval.js`; 11 weights per profile in `CPU_PROFILES`: life, oppLife, unit, bp, symbol, cost, spirit, nexus, coreUse, risk, guard; 3 profiles) plus a "smart" layer of 6 rules (guard, attack, block, keep, burst, redraw) | `BotPolicy` interface; evaluation policy that lists every legal action, scores it with shared weights per profile (balanced / aggressive / defensive), picks by temperature and top-K, forced and lethal picks first |
 | Search | none | information-set MCTS in worker threads, fed by an engine snapshot (`snapshotGameEngine`), with a decision deadline and fallback to the heuristic when a search fails |
 | Hidden information | none (the CPU does not model the opponent's hand or deck) | determinization from seen opponent cards and deck archetypes |
-| Strength levels | Easy / profile names | levels as weakened weights and temperature, calibrated in `level-calibration.json` |
+| Strength levels | Easy / profile names | levels as weakened weights and temperature, calibrated in level-calibration.json (Aegis clone) |
 | Tuning | by hand, 200-match benches (about +-3.5% noise) | GEPA heuristic evolution against a frozen 128-simulation MCTS reference, paired seeds, held-out final blocks, fingerprints on engine and campaign |
 | Deck knowledge | none | pilot programs per deck on top of the generic policy |
 | Proof it works | smart vs legacy: 54% Standard, 58.5% Eternal (200 matches each); the 60% target was not reached | the repo documents the method and gates; I did not see a published win rate against humans, so I make no claim about its strength |
