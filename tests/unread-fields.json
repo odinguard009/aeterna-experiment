@@ -1,0 +1,18 @@
+{
+ "note": "Candidates found by tools/unread_fields.mjs; may only shrink. Reviewed 2026-11-30: all are marker fields the validator accepts with one value only (n 1, to deckBottom, flags set to true), so ignoring them changes nothing; no defect.",
+ "fields": [
+  "CHANGE_BOUNCE_OPP.to",
+  "CORE_OR_COUNTER.n",
+  "CORE_TO_ALLY.upto",
+  "DESTROY_OWN_ALL.besides",
+  "DESTROY_OWN_ALL.nexus",
+  "EXHAUST_FUNGAL_BEDS.coresPer",
+  "FLOOR_EXH_TARGETS.n",
+  "HAND_TO_REMOVED.any",
+  "MAGIC_BOTTOM.oppTurn",
+  "ORACLE_CORE.n",
+  "RETURN_OPP_SNB.to",
+  "RETURN_OPP_SUN.to",
+  "REVEAL_FLASH.rest"
+ ]
+}

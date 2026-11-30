@@ -100,7 +100,26 @@ function topChunks(s) {
   return out;
 }
 
-export function buildSchema() {
+/** The text of an action definition without its `chk:` validator (what is left is the code that runs it). */
+export function stripChk(text) {
+  let out = '', i = 0;
+  for (const m of text.matchAll(/\bchk:\s*/g)) {
+    if (m.index < i) continue;
+    out += text.slice(i, m.index);
+    let j = m.index + m[0].length;
+    while (j < text.length && text[j] !== ',' && text[j] !== '}') {
+      const ch = text[j];
+      if ('{(['.includes(ch)) j = closeOf(text, j);
+      else if (ch === '`') j = skipTemplate(text, j);
+      else if (ch === '"' || ch === "'") { j++; while (j < text.length && text[j] !== ch) j += text[j] === '\\' ? 2 : 1; j++; }
+      else j++;
+    }
+    i = j;
+  }
+  return out + text.slice(i);
+}
+
+export function buildSchema(opts = {}) {
   const files = listJs(SRC).sort((a, b) => { const x = a.split('/').pop(), y = b.split('/').pop(); return x < y ? -1 : x > y ? 1 : 0; });   // build order: by part name, folders only group
   const texts = files.map((f) => readFileSync(join(SRC, f), 'utf8')), all = texts.join('\n');
   // 1. action blocks: `const FX_ACTIONS = {`, every `Object.assign(FX_ACTIONS, {` and `FX_ACTIONS.NAME = {`
@@ -121,6 +140,13 @@ export function buildSchema() {
   for (const m of all.matchAll(/function (\w+)\s*\(\s*(?:c\s*,\s*)?a\b[^)]*\)\s*\{/g)) {
     const b = m.index + m[0].length - 1; helpers[m[1]] = all.slice(b, closeOf(all, b));
   }
+  // 2b. (exec scan only) arrow helpers that take the action object: const f = (c, a) => ... / const f = a => ...
+  const arrowH = {};
+  if (opts.exec) for (const m of all.matchAll(/(?:const|let) (\w+) = (?:async )?\(([^)=\n]*\ba\b[^)=\n]*)\)\s*=>\s*/g)) {
+    const b = m.index + m[0].length;
+    arrowH[m[1]] = all[b] === '{' ? all.slice(b, closeOf(all, b)) : all.slice(b, (() => { const r = all.slice(b).search(/\n(?:const|let|function|FX_|\/\*|async function)/); return r < 0 ? all.length : b + r; })());
+  }
+  if (opts.exec) for (const m of all.matchAll(/function (\w+)\s*\([^)\n]*\ba\b[^)\n]*\)\s*\{/g)) if (!helpers[m[1]]) { const b = m.index + m[0].length - 1; arrowH[m[1]] = all.slice(b, closeOf(all, b)); }
   // 3. top-level code that wraps or extends an action (const D = FX_ACTIONS.NAME, ...): its fields count for that action
   //    An IIFE `(() => { ... })();` is split into its statements; `const D = FX_ACTIONS.NAME` aliases and the local helpers
   //    an attributed statement uses (`const okNew = a => ...`, `const NEW = [...]`) count for NAME too.
@@ -146,6 +172,12 @@ export function buildSchema() {
     const visit = (t) => { for (const [h, body] of Object.entries(helpers)) if (!seen.has(h) && new RegExp(`\\b${h}\\(`).test(t)) { seen.add(h); f = f.concat(fieldsIn(body)); visit(body); } };
     visit(text);
     out[name] = { fields: uniq(f.filter((x) => !['do', 'length'].includes(x))) };
+    if (opts.exec) {      // fields read outside the validator (same helper walk); not part of the schema file
+      const rt = stripChk(text); let g = fieldsIn(rt); const seen2 = new Set();
+      const visit2 = (t) => { for (const [h, body] of Object.entries({ ...helpers, ...arrowH })) if (!seen2.has(h) && new RegExp(`\\b${h}\\(`).test(t)) { seen2.add(h); g = g.concat(fieldsIn(stripChk(body))); visit2(body); } };
+      visit2(rt);
+      out[name].exec = uniq(g.filter((x) => !['do', 'length'].includes(x)));
+    }
   }
   // 4. effect, Burst and card fields read by the parsers
   const effectFields = uniq(fieldsIn(fnBody(all, 'parseEffects'), 'e').concat(fieldsIn(fnBody(all, 'invokeParse'), 'e')));
