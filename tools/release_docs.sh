@@ -50,3 +50,4 @@ python3 tools/pack_plan.py --measure --steps 60 | tail -1
 base=$(git rev-parse --verify -q origin/main || echo HEAD~1)
 if ! git diff --quiet "$base" -- data/glossary/mechanics.json data/import; then python3 tools/mechanic_inventory.py | tail -1; fi
 node tools/gen_roadmap.mjs | tail -1
+node tools/action_index.mjs >/dev/null; node tools/mechanics_index.mjs >/dev/null   # tests AI01 and MI01 compare these reports with the code and docs/mechanics
