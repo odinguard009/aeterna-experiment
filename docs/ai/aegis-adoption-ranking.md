@@ -31,7 +31,7 @@ the web app (3,097 files), the server rooms, and the live site. Statements about
 | 5 | minimizeSequence (delta-debugging a failing action list) and state invariants | A fuzz failure shrinks to a short replay; Aeterna already has `checkInvariants` | Very low (28 lines) | **Take** |
 | 6 | Battle fuzzer over a deck matrix with seeds and a presentation oracle (events that would confuse the UI) | Finds UI-visible event bugs, not only rule bugs | Medium | **Take later** |
 | 7 | Bot evaluation protocol: holdout deck pool, calibration rounds, fixed seeds | Makes CPU changes measurable (Aeterna has a ladder workflow and benches) | Low-medium | **Take the protocol** |
-| 8 | Typed per-field IR (Target, Filter, Scaling ...) | Catches wrong-shape values, not wrong numbers; today `fx.d.ts` types names only | High (348 actions, ad hoc shapes) | **Take for the 15 shared shapes only** (match, if, n/per) |
+| 8 | Typed per-field IR (Target, Filter, Scaling ...) | Catches wrong-shape values, not wrong numbers; today the generated fx.d.ts types names only | High (348 actions, ad hoc shapes) | **Take for the 15 shared shapes only** (match, if, n/per) |
 | 9 | Scenario fixtures with aliases and `scenario open <behavior>` | Aeterna has `sharedBoard()` and scenario URL; the alias DSL is nicer | Low gain | Optional |
 | 10 | Catalog vs vocabulary gate test | Same as `fx_validate` and schema tests | None | **Already have** |
 | 11 | Trigger vocabulary of 32 instead of 71 | Cleaner format | High, risks 3,248 complete cards | **Skip** |
@@ -44,7 +44,7 @@ the web app (3,097 files), the server rooms, and the live site. Statements about
 ## Second pass: more of Aegis read (same day)
 Read in addition: ARCHITECTURE.md (cards and effects, state, trigger sequencing, recompute skipping), the engine notes index (112 notes) and
 two notes (replay regression compatibility, mechanism inventory), the conformance file list (87 files), TESTING.md, the replay guide, package
-scripts, the CI workflow, the effect runner (`effect.ts` outline and comments), `errors.ts`, interpreter folder listings (matching, targeting,
+scripts, the CI workflow, the effect runner (effect.ts (Aegis) outline and comments), errors.ts (Aegis), interpreter folder listings (matching, targeting,
 replacements, subtriggers, cost, registration, snapshot), the gameEngine folder, the reject-reason mapping, the shared protocol (21 intents,
 about 46 event kinds, a field-by-field intent validator), the bot folder (evaluate, levels, search, evolution, training, experiment), the
 web app folder sizes, the dev labs, the animation notes, and 4,872 of 5,032 card tests by grep.
@@ -65,7 +65,7 @@ the server rooms, i18n (378 files), tournaments, story and tutorial data, and th
 - CI has two tiers: fast pull-request checks, and a weekly deep run (1,000 fuzz cases, rules-source freshness against the official PDF,
   conformance, full API tests). Aeterna has no check that the official rules source changed.
 - Performance idea documented there: skip a continuous-effect recompute when its inputs did not change (about 40% of bot rollout CPU).
-- Every server event is assigned to presentation families by one exhaustive catalog (`animationCatalog.ts`); a new event without an entry
+- Every server event is assigned to presentation families by one exhaustive catalog (animationCatalog.ts (Aegis)); a new event without an entry
   fails the type check. Dev labs exist for effect prompts (gallery), animations (inventory), pacing, mobile components and a live motion
   recorder that writes a JSON frame report. About 35 browser probe scripts produce motion evidence.
 - Typed `RejectReason` codes map every refusal of an intent to a client-readable reason; Aeterna shows ad hoc strings.
