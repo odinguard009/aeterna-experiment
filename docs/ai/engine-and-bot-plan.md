@@ -44,6 +44,19 @@ Engine growth that these steps need or help (separate from CPU strength):
 3. **Card completeness stays Lane K's job**; this plan does not change it. A CPU that searches also finds false-complete cards faster, so log any illegal-looking result as a card issue.
 4. **PvP hosting** (paused) will want the plain-data state for rooms; the order stays P0, P1, P2.
 
+## 3b. Card-effect input: faster and still correct (proposal, 2026-11-30)
+Facts from the repo today: about 12,270 of 15,548 cards are partial; 11,565 of them carry no effect data at all (only printed text); the largest blockers by card count are Ultimate 3,455, Brave 2,152, Grandwalker 1,328, Unaffected 1,056, Removed Zone 899 (`docs/reports/residual-blockers.md`); the clause compiler v2 added +10 cards on its prototype because the blockers are paragraph heads (Burst, step timing, Mirage, Contract, Accel), not verbs (`docs/ai/compiler-v2-plan.md`); the manual way gives about +100 complete cards per release. None of the gains below is measured yet.
+
+| Step | Work | Gate |
+| --- | --- | --- |
+| I0 | Measure the baseline: complete cards per session and per blocker kind, time per card | numbers written down before anything else |
+| I1 | Heads first: build one mechanic in the engine, then compile every card with that head at once; rank mechanics by cards unlocked | unlock count measured before building, and again after |
+| I2 | Template reuse: copy an effect from a complete card whose printed sentence is the same apart from numbers, colours and names (`k_sweep twins` handles only identical text) | no wrong copy in a re-read sample |
+| I3 | A short authoring form: one line per clause, compiled to JSON and checked by `fx_validate` | time per card lower than the I0 baseline |
+| I4 | Round trip: word the effect JSON back into text and compare with the printed text; a difference marks a false-complete card | the existing clause-audit baseline does not grow; found cases are fixed or set partial |
+| I5 | Tests generated from the printed clause for newly completed cards (A4 of the older plan) | tests come from the text, not from recorded behaviour |
+Rule kept: a card marked complete that does not do what its text says is worse than a partial one, so I4 and I5 run before I1 to I3 are sped up. Start with I0 (measure only).
+
 ## 4. Risks stated plainly
 - A clone by replay may be too slow on a phone; P2 measures it before anything is built on it.
 - Search on a phone competes with the UI; the time budget and a "no search on Easy" rule are part of P4.

@@ -2,6 +2,15 @@
 
 Read the lines for the colour or mechanic you touch before starting. Newest first. When an item is finished, delete it here.
 
+## Current focus (owner order 2026-11-30): engine and card-effect input
+Owner: ignore real-device checks, PvP hosting and Lane K until told to touch them. Plans: `docs/ai/engine-and-bot-plan.md` (CPU steps P0-P8 and card-input steps I0-I5, each with a gate). Start order: I0 and P0 (measure only, no risk), RA-PENDING-REF (small rule check), then P2 (state clone) and I1 (mechanic-first batches); I4 (round-trip check) before any speed-up of input.
+Disposition of the older open items (checked against this file 2026-11-30):
+- Done, delete when the PF lines below are next edited: BRAVE-LEAVE human choice (2026-11-15, `cpuRev` 3, test K37); Family direct reads (v0.237.0 part 1).
+- Do now: RA-PENDING-REF (4 cards would count themselves in "for each X Spirit you control": BS16-040, BS02-071, BS40-058, 26RBS01-028; counts and conditions were left unchanged on purpose; re-read manual FAQ Q2 pp. 66-67, decide, add a positive and a negative test).
+- Merged into other plans: the 73 open Imagine Braves (engine design, needs new conditions such as "cores on this Spirit >= N"; belongs to input step I1 and Lane K when it resumes); the smart CPU's missing edge in Standard (54% / 58.5%, inside the +-3.5% noise of a 200-match bench; belongs to P0-P4).
+- Parked: the 4 open audit rows with named blockers (re-check them with the clause audit and the unread-field audit first); the 35 chip kinds without a glossary note (write a note only when that mechanic is touched).
+- Paused by the owner, not touched: real phone and gamepad checks, PvP hosting (`docs/ai/online-hosting.md`), Lane K.
+
 ## PF: Fix plan (owner order 2026-11-13) - released in v0.235.0 to v0.235.2; what is left
 Done (CHANGELOG has the detail): PF0.2, PF1.1-1.4, PF2.1-2.3, PF3.1 (URL escape; not checked on a real device), PF3.2, PF3.3 (phone 0 moves in 4 CPU matches, was 4/1/0/2), PF4 (audit fixed, no CPU rule bug found), PF5.1, PF5.3, PF5.4 (match underName; XV05 stays partial), PF6.1-6.6, Text Changes Q5 (ledger BY-DOING-X) and Q8 (When Summoned/Destroyed read only the card's own effects; 0 complete effects with a match).
 Still open, in this order; Lane K stays paused until these are done or recorded blocked (owner 2026-11-13: "Jangan mengerjakan lane k jika belum beres"):
