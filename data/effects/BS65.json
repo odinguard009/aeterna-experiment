@@ -122,7 +122,8 @@
       "do": "COUNTER",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Your counter +1."
    }
   ],
   "fxComplete": false,
@@ -160,7 +161,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can summon one of your \"The Infernal Partner, Camus\" that is in Soul State/pre-advent condition, treating all reduction symbols as fulfilled. When you've done so, send a core from any opposing Spirit to the Reserve."
    },
    {
     "trigger": "ATTACKS",
@@ -177,7 +179,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) You can set a \"Blood Crystal\" family Mirage card from your Trash, without paying the cost."
    }
   ]
  },
@@ -209,7 +212,8 @@
       "do": "DRAW",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw two cards."
    }
   ],
   "fxComplete": false,
@@ -331,7 +335,8 @@
       "kind": "spirit",
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Return an opposing exhausted Spirit/Ultimate to the deckbottom."
    }
   ],
   "fxComplete": false,
@@ -480,7 +485,8 @@
       "do": "DISCARD_HAND",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Your counter +1. Then, draw a card, and discard a card from your Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -500,7 +506,8 @@
        "oppTrashGe": 5
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) You can discard three cards from the opposing decktop. Then, if there are five or more cards in the opposing Trash, destroy an opposing Spirit with the lowest cost."
    }
   ],
   "fxComplete": true
@@ -556,7 +563,8 @@
       "do": "CRUSH",
       "n": 3
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Discard three cards from the opposing decktop."
    }
   ],
   "fxComplete": false,
@@ -739,7 +747,8 @@
        "hasNameAny": "The Infernal Partner, Camus"
       }
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Your counter +1. Also, including being in Soul State/pre-advent condition, if you control any \"The Infernal Partner, Camus\", draw a card."
    }
   ],
   "fxComplete": true
@@ -1082,7 +1091,8 @@
       "to": "deckBottom",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can return an opposing Spirit/Ultimate to the deckbottom."
    }
   ],
   "fxComplete": false,

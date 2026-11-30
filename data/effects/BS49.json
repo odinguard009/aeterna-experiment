@@ -48,7 +48,8 @@
        "hasSymbol": "blue"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Destroy an opposing Nexus. {{Rush|Blue}} (While you have a Blue symbol, the following effect activates next) : Put a core from the Void to this Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -68,7 +69,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) By discarding two cards from the opposing Removed Zone, this Spirit refreshes."
    }
   ],
   "fxComplete": true
@@ -97,7 +99,8 @@
        "hasSymbol": "blue"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Draw a card. {{Rush|Blue}} (While you have a Blue symbol, the following effect activates next) : The opponent can't activate Burst effects."
    },
    {
     "trigger": "STATIC",
@@ -171,7 +174,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing Nexus. {{Rush|Blue}} (While you have a Blue symbol, the following effect activates next) : If the opponent controls any Ultimate, this Spirit refreshes, and during this turn, gains +10000 BP."
    }
   ],
   "fxComplete": true
@@ -281,7 +285,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put one core from the Void to any of your Spirit/Green Grandwalker Nexus/your Reserve."
    }
   ]
  },
@@ -337,7 +342,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) You can send an opposing exhausted Spirit/Ultimate to the Removed Zone. When you've done so, take two cores from the Void, and in anyway you like, either put them to this Spirit or + cores to one Green-only Grandwalker Nexus you control."
    }
   ],
   "handUnaffected": true
@@ -389,7 +395,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) You can send an opposing originally Cost 6/7/8 Spirit/Ultimate to the Removed Zone. When you've done so, this Spirit refreshes. This effect can only be prevented by Heavy Armor/Ultra Armor."
    },
    {
     "trigger": "ATTACKS",
@@ -410,7 +417,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) The opposing Bursts can't activate. Also, you can banish a Red/White/facedown card from the opposing Removed Zone."
    }
   ],
   "handUnaffected": true
@@ -852,7 +860,8 @@
       "n": 2,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put two cores from the Void to this Spirit. If you control any Green Grandwalker Nexus, the opposing Burst can't activate via this effect."
    },
    {
     "trigger": "ATTACKS",
@@ -868,7 +877,8 @@
       "do": "BP_PLUS",
       "n": 15000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) The opposing Burst can't activate. Also, this Spirit gains +15000 BP."
    },
    {
     "trigger": "END_STEP",
@@ -887,7 +897,8 @@
        "mono": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (Your End Step) You can refresh all your Green-only Spirits."
    }
   ]
  },
@@ -909,7 +920,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to this Spirit."
    }
   ],
   "fxComplete": false,
@@ -1159,7 +1171,8 @@
       "max": 15,
       "fresh": true
      }
-    ]
+    ],
+    "raw": "{{gs|3}} [LV2] Flash - (Either Attack Step) (Send three cores from this Nexus to the Void) Refresh either this Nexus, or an \"Armored Dragon\" family Spirit you control."
    },
    {
     "trigger": "ALLY_SUMMONED",
@@ -1227,7 +1240,8 @@
       "do": "GRANDPHOSIS",
       "bp": 3000
      }
-    ]
+    ],
+    "raw": "{{gs|3}} [LV2] Flash - (Either Attack Step) (Send three cores from this Nexus to the Void) Refresh either this Nexus, or an \"Armored Dragon\" family Spirit you control."
    },
    {
     "trigger": "ACTIVATE",
@@ -1252,7 +1266,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "{{gs|3}} [LV2] Flash - (Either Attack Step) (Send three cores from this Nexus to the Void) Refresh either this Nexus, or an \"Armored Dragon\" family Spirit you control."
    }
   ]
  },

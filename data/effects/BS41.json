@@ -13,7 +13,8 @@
       "do": "BP_PLUS",
       "n": 4000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) This Spirit gains +4000 BP."
    },
    {
     "trigger": "STATIC",
@@ -54,7 +55,8 @@
       "do": "DESTROY",
       "bpLe": 3000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Draw a card, and destroy an opposing 3000 BP or less Spirit."
    }
   ],
   "fxComplete": true
@@ -92,7 +94,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) You can destroy an opposing 5000 BP or less Spirit. When you've done so, draw a card."
    }
   ],
   "fxComplete": true
@@ -231,7 +234,8 @@
        "viaEffect": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Send a core from any opposing Spirits to their Reserve. Also, if this Spirit is summoned via an effect, draw a card."
    }
   ],
   "fxComplete": true
@@ -249,7 +253,8 @@
       "do": "DESTROY",
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV3] (When Attacks) Destroy an opposing exhausted Spirit."
    }
   ],
   "fxComplete": false,
@@ -343,7 +348,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to this Spirit."
    },
    {
     "trigger": "DESTROYED",
@@ -360,7 +366,8 @@
      {
       "do": "SELF_TO_HAND"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed by the Opponent) If the opponent controls two or more Spirits, return this Spirit to the Hand."
    }
   ],
   "fxComplete": true
@@ -379,7 +386,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to your Reserve."
    }
   ],
   "fxComplete": false,
@@ -475,7 +483,8 @@
       "n": 3,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put three cores from the Void to this Spirit."
    }
   ],
   "fxComplete": false,
@@ -498,7 +507,8 @@
       "do": "BP_PLUS",
       "n": 7000
      }
-    ]
+    ],
+    "raw": "[LV2] (When Blocks) This Spirit gains +7000 BP."
    }
   ],
   "fxComplete": true
@@ -575,7 +585,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Opposing Turn) When the opponent draws cards outside of the Draw Step, you can draw a card."
    }
   ],
   "fxComplete": true
@@ -615,7 +626,8 @@
        "hasSymbol": "purple"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can summon a Cost 5 Purple/White Spirit card from your Hand, without paying the cost. {{Rush|Purple}} (While you have a Purple symbol, the following effect activates next) : Draw a card."
    }
   ],
   "fxComplete": true
@@ -653,7 +665,8 @@
        "color": "purple"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put two cores from the Void to a Purple Spirit you control."
    },
    {
     "trigger": "STATIC",
@@ -832,7 +845,8 @@
       },
       "rest": "trash"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed) You can reveal a card from your decktop. If that card is a Yellow card, add it to the Hand. Discard any remaining cards."
    }
   ],
   "fxComplete": true
@@ -862,7 +876,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) By putting a Magic card from your Hand face-up onto the Removed Zone, draw a card."
    }
   ]
  },
@@ -896,7 +911,8 @@
        "fewerSpirits": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) If you control fewer Spirits than the opponent, return an opposing Spirit to the Hand."
    }
   ],
   "fxComplete": true
@@ -1059,7 +1075,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) When your \"Astral Dragon\" family Spirit attacks, draw a card."
    }
   ],
   "fxComplete": false,
@@ -1081,7 +1098,8 @@
       "n": 2,
       "to": "anySpirit"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed) Put two cores from the Void to any of your Spirits."
    }
   ],
   "fxComplete": false,
@@ -1127,7 +1145,8 @@
        "costLe": 6
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Deployed) You can summon a Cost 6 or less \"Pirate\"-named Spirit card from your Hand, without paying the cost."
    }
   ]
  },
@@ -1367,7 +1386,8 @@
       "do": "DESTROY",
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy an opposing exhausted Spirit/Ultimate."
    }
   ],
   "fxComplete": false,
@@ -1406,7 +1426,8 @@
      {
       "do": "NO_BURST_BATTLE"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks/Blocks) The opponent can't activate their Bursts. {{Rush|Red}} (While you have Red symbols, the following effects activate next) : Destroy an opposing Spirit with a BP equal or inferior to this Spirit's. : This Spirit gains +10000 BP."
    },
    {
     "trigger": "BLOCKS",
@@ -1439,7 +1460,8 @@
       "n": 10000,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks/Blocks) The opponent can't activate their Bursts. {{Rush|Red}} (While you have Red symbols, the following effects activate next) : Destroy an opposing Spirit with a BP equal or inferior to this Spirit's. : This Spirit gains +10000 BP."
    },
    {
     "trigger": "BLOCKS",
@@ -1492,7 +1514,8 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can return an opposing Spirit to the Hand."
    }
   ],
   "fxComplete": false,

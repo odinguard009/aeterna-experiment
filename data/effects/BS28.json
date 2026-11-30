@@ -29,7 +29,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Draw 1 card from your deck."
    }
   ],
   "fxComplete": false,
@@ -52,7 +53,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Draw 1 card from your deck."
    }
   ],
   "fxComplete": false,
@@ -89,7 +91,8 @@
       "do": "DESTROY",
       "bpLe": 4000
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing 4000 BP or less Spirit."
    }
   ],
   "fxComplete": false,
@@ -124,7 +127,8 @@
       "do": "DESTROY",
       "bpLe": 15000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy an opposing 15000 BP or less Spirit/Ultimate."
    },
    {
     "trigger": "ATTACKS",
@@ -145,7 +149,8 @@
        "burstSet": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy all opposing 3000 BP or less Spirits. If you have a Burst set, also, destroy an opposing Nexus."
    }
   ],
   "fxComplete": true
@@ -179,7 +184,8 @@
        "burstSet": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed by the Opponent) Exhaust an opposing Spirit. If you have a Burst set, instead, exhaust an opposing Spirit/Ultimate."
    }
   ],
   "fxComplete": true
@@ -201,7 +207,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Draw a card."
    }
   ],
   "fxComplete": false,
@@ -234,7 +241,8 @@
        "hasBurst": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed by the opponent) Return 1 Purple card with Burst effect from your trash to your hand."
    }
   ]
  },
@@ -320,7 +328,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to this Spirit."
    }
   ],
   "fxComplete": false,
@@ -363,7 +372,8 @@
        "hasSymbol": "red"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to any Red Spirit you control. {{Rush|Red}} (While you have a Red symbol, the following effect activates next) : Destroy an opposing Nexus. : Destroy an opposing 4000 BP or less Spirit."
    }
   ],
   "fxComplete": true
@@ -389,7 +399,8 @@
        "burstSet": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from Void to your Reserve. If you have a set Burst, also, exhaust an opposing Spirit."
    }
   ],
   "fxComplete": true
@@ -511,7 +522,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (Your End Step) Refresh all your \"Machine Beast\" family Spirits/Ultimates."
    }
   ],
   "fxComplete": true
@@ -535,7 +547,8 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Return an opposing Spirit to their Hand."
    },
    {
     "trigger": "STATIC",
@@ -659,7 +672,8 @@
       "draw": 2,
       "discard": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Draw 2 cards from your deck. After that, discard 2 cards from your hand."
    }
   ]
  },
@@ -734,7 +748,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV3][LV4][LV5] (When Summoned) Draw a card."
    }
   ],
   "fxComplete": false,
@@ -806,7 +821,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV3][LV4] (When Summoned) Put two cores from the Void to your Reserve."
    }
   ],
   "fxComplete": false,
@@ -856,7 +872,8 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV4][LV5] (When Blocks) Return an opposing Spirit to the Hand."
    }
   ],
   "fxComplete": false,
@@ -932,7 +949,8 @@
        "utHit": true
       }
      }
-    ]
+    ],
+    "raw": "Ultimate Trigger [LV4] (When Attacks) When Ultimate Trigger hits, destroy an opposing Cost 7 or less Spirit."
    },
    {
     "trigger": "STATIC",
@@ -983,7 +1001,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV4][LV5] (When Attacks) Draw two cards. Then, discard two cards from your Hand."
    }
   ],
   "fxComplete": false,

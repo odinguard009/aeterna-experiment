@@ -104,7 +104,8 @@
        "hasNameAny": "Wanderer Dan's Bladra"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Your counter +1. Then, including being in Soul State/pre-advent condition, if you control any \"Wanderer Dan's Bladra\", you can summon a Cost 3 or less \"Scarlet Flame\" family Spirit card from your Hand."
    }
   ],
   "highSpeed": true,
@@ -242,7 +243,8 @@
       "do": "DESTROY",
       "bpLe": 5000
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Destroy an opposing 5000 BP or less Spirit."
    },
    {
     "trigger": "ALLY_SUMMONED",
@@ -638,7 +640,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "Flash - (Either Attack Step) By banishing this card from the Trash, deploy one of your \"Contractor Hades\" from Soul State, without paying the cost."
    },
    {
     "trigger": "ATTACKS",
@@ -779,7 +782,8 @@
       "counter": 1,
       "draw": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Including being in Soul State, if you control any \"Contractor Hades\", you can send two cards from your decktop to the Trash. If there is any \"Infernal Lord\" family card among them, your counter +1, and draw a card."
    }
   ],
   "residual": [
@@ -845,7 +849,8 @@
        "counterGe": 6
       }
      }
-    ]
+    ],
+    "raw": "Flash - (Either Attack Step) By banishing this card from the Trash, deploy one of your \"Contractor Hades\" from Soul State, without paying the cost."
    },
    {
     "trigger": "DESTROYED",
@@ -930,7 +935,8 @@
       },
       "anyType": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can send two cards from your decktop to the Trash. Then, you can return a \"Contractor Hades\" from your Trash to the Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -949,7 +955,8 @@
        "controlName": "Contractor Hades"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Destroy an opposing Spirit/Ultimate with two cores or less on it. Also, if you control any \"Contractor Hades\", draw a card."
    }
   ],
   "bicon": [
@@ -1020,7 +1027,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "{{Mirage|Cost 3 }} During Set (Either Attack Step) Once per turn, when your Hand is discarded, you can destroy an opposing Spirit/Ultimate with two cores or less on it."
    },
    {
     "trigger": "ATTACKS",
@@ -1112,7 +1120,8 @@
       "do": "DRAW",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) (Once per Turn: Same Name) You can draw two cards. Then, by paying one cost to summon from your Trash a Purple \"Devotee\" family Spirit card, besides any \"The SorcererDuchess Phenlese\", with a cost equal or inferior to your number of counters, discard a card from your Hand."
    }
   ],
   "residual": [
@@ -1173,7 +1182,8 @@
       "coresLe": 3,
       "thenDraw": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) By destroying an opposing Spirit/Ultimate with three cores or less on it, draw two cards."
    },
    {
     "trigger": "ATTACKS",
@@ -1188,7 +1198,8 @@
       "do": "SYMBOL_PLUS",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) If the opponent doesn't control any Spirit, during this battle, this Spirit gains an extra Purple symbol."
    }
   ],
   "residual": [
@@ -1287,7 +1298,8 @@
       "targets": 1,
       "each": 3
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Send three cores from an opposing Spirit to the Reserve."
    }
   ],
   "residual": [
@@ -1351,7 +1363,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Once per turn, if the opponent doesn't control any Spirit, this Spirit refreshes."
    }
   ],
   "burst": {
@@ -1424,7 +1437,8 @@
       "each": 2,
       "drawPerDepleted": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Send two cores each from two opposing Spirits/Ultimates to the Reserve, and for each depleted target, draw a card."
    }
   ],
   "residual": [
@@ -1956,7 +1970,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV2] (Opposing Attack Step) When an opposing Spirit/Ultimate attacks, this Spirit refreshes."
    }
   ]
  },
@@ -2016,7 +2031,8 @@
     ],
     "reduction": {
      "white": 2
-    }
+    },
+    "raw": "Flash - {{Accel|Cost 4 ( (White Core) (White Core))}} Discard an opposing Burst, and when you couldn't discard, return an opposing Spirits/Ultimates to the Hand. After this effect resolves, put this card onto your Removed Zone."
    }
   ],
   "residual": [
@@ -2134,7 +2150,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "Flash - {{Accel|Cost 8 ( (White Core) (White Core) (White Core) (White Core))}} Return three opposing Spirits/Ultimates to the deckbottom, and put two cores from the Void to any \"Concluser\" family Spirits you control. After this effect resolves, put this card onto your Removed Zone."
    },
    {
     "trigger": "SUMMONED",
@@ -2148,7 +2165,8 @@
       "do": "VOID_TO_TRASH",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can put a core from the Void to your Trash."
    }
   ],
   "fxComplete": true,
@@ -2544,7 +2562,8 @@
     ],
     "reduction": {
      "white": 2
-    }
+    },
+    "raw": "Flash - {{Accel|Cost 4 ( (White Core) (White Core) (God Core))}} Return an opposing Spirits/Ultimates to the Hand. After this effect resolves, put this card onto your Removed Zone."
    }
   ],
   "residual": [
@@ -2689,7 +2708,8 @@
       "do": "VOID_TO_LIFE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] Holy Life (When Attacks) When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
    },
    {
     "trigger": "ATTACKS",
@@ -2775,7 +2795,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Holy Life (When Attacks) When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
    }
   ],
   "fxComplete": false,
@@ -2928,7 +2949,8 @@
       "do": "DRAW_BOTTOM",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can draw a card from the deckbottom."
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -2942,7 +2964,8 @@
     "lv": [
      2,
      3
-    ]
+    ],
+    "raw": "[LV2][LV3] Holy Life (When Attacks) When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
    }
   ],
   "fxComplete": false,
@@ -3280,7 +3303,8 @@
       "do": "CRUSH",
       "n": "lv"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] Crush (When Attacks) Discard a number of cards equal to this Spirit's level from opposing decktop."
    }
   ],
   "residual": [
@@ -3433,7 +3457,8 @@
       "do": "CRUSH",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Discard two cards from the opposing decktop."
    }
   ],
   "fxComplete": false,
@@ -3809,7 +3834,8 @@
       "do": "COUNTER",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Deployed) Your counter +1. Then, (Once per Turn: Same Name) you can reveal three cards from your decktop. Add a Purple \"Sorcerer\" among them to your Hand. Discard any remaining cards."
    },
    {
     "trigger": "SUMMONED",
@@ -3832,7 +3858,8 @@
       },
       "rest": "trash"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Deployed) Your counter +1. Then, (Once per Turn: Same Name) you can reveal three cards from your decktop. Add a Purple \"Sorcerer\" among them to your Hand. Discard any remaining cards."
    }
   ],
   "residual": [
@@ -4401,7 +4428,8 @@
        "costGe": 3
       }
      }
-    ]
+    ],
+    "raw": "{{cs|2}} [LV1][LV2] Flash - (Either Attack Step) (Send two cores from this Nexus to the Void) By discarding a Purple card from your Hand, send up to two cores from an opposing Spirit/Ultimate to the Reserve. Then, once per turn, your counter +2."
    },
    {
     "trigger": "ACTIVATE",
@@ -4438,7 +4466,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "{{cs|2}} [LV1][LV2] Flash - (Either Attack Step) (Send two cores from this Nexus to the Void) By discarding a Purple card from your Hand, send up to two cores from an opposing Spirit/Ultimate to the Reserve. Then, once per turn, your counter +2."
    }
   ],
   "residual": [
@@ -4624,7 +4653,8 @@
        3
       ]
      }
-    ]
+    ],
+    "raw": "Contract Field [LV2] (Your Attack Step) While your \"Puppet Beast\" family Spirit is attacking, the opponent can't end the Attack Step via effects. Also, (Can't Stack) when your Life increases via \"Holy Life\"-named effects, you can send an opposing Life to the Reserve."
    },
    {
     "trigger": "STATIC",
@@ -4710,7 +4740,8 @@
       "do": "OPP_CORES_TO_RESERVE",
       "total": 3
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Send three cores from any opposing Spirits/Ultimates to the Reserve. When summoned from the Trash, instead, treat this Spirit's color as colorless, and send five cores from the opposing Field to the Reserve."
    }
   ],
   "residual": [
@@ -5209,7 +5240,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard a number of cards equal to this Spirit's level from opposing decktop."
    }
   ],
   "fxComplete": false,
@@ -5338,7 +5370,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) +1 core to one of your \"Contractor Gaia\" Grandwalker Nexuses, and draw a card."
    }
   ]
  },
@@ -5408,7 +5441,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) You can reveal three cards from your decktop. Among them, add a “Primordial” family Nexus card, or a “Primordial” & “Concluser” family Spirit card to the Hand. Discard any remaining cards."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -5432,7 +5466,8 @@
      {
       "do": "ATTACK_SPIRIT_ALLY"
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) While you control a “Primordial” family Nexus, each of your “Primordial”/“Reptile Beast” family Spirits can target and attack an opposing Spirit/Ultimate."
    }
   ]
  },
@@ -5529,7 +5564,8 @@
       "kind": "nexus",
       "drawIfDone": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can destroy a Nexus you or the opponent controls, and when destroyed, draw a card."
    },
    {
     "trigger": "ATTACKS",
@@ -5547,7 +5583,8 @@
       "do": "DESTROY",
       "bpLe": 7000
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) If you control any \"Primordial\" family Nexus, destroy an opposing 7000 BP or less Spirit/Ultimate."
    }
   ]
  },
@@ -5658,7 +5695,8 @@
       "bpLe": 5000,
       "noFx": true
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Draw a card."
    },
    {
     "trigger": "ATTACKS",
@@ -5683,7 +5721,8 @@
       "do": "DESTROY",
       "bpLe": 5000
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Draw a card."
    },
    {
     "trigger": "ATTACKS",
@@ -5696,7 +5735,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Draw a card."
    }
   ]
  },
@@ -5755,7 +5795,8 @@
       "do": "DESTROY",
       "bpLeAttacker": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (Your Attack Step) (Can't stack) When your \"Primordial\" family Spirit attacks, destroy an opposing Spirit/Ultimate with a BP equal or inferior to that Spirit's."
    },
    {
     "trigger": "ATTACKS",
@@ -5768,7 +5809,8 @@
       "do": "DRAW",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Draw two cards."
    }
   ]
  },
@@ -5825,7 +5867,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) (Once per Turn: Same Name) You can return up to three differently-named \"Primordial\" family Nexus cards from your Trash to the Hand."
    },
    {
     "trigger": "STATIC",
@@ -5948,7 +5991,8 @@
       "n": 2,
       "family": "Primordial"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (Start of Your Attack Step) For each \"Primordial\" family Nexus you control, you can send two cores, besides (Soul Core), from your Trash to any of your Spirits/Nexuses."
    }
   ],
   "manifest": {
@@ -6011,7 +6055,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) You can deploy a \"Primordial\" family Nexus card from your Hand without paying the cost."
    }
   ],
   "burst": {
@@ -6129,7 +6174,8 @@
       "n": 5000,
       "to": "attacker"
      }
-    ]
+    ],
+    "raw": "{{mirage|Cost 2 ( (Red Core))}} During Set (Your Attack Step) All your \"Primordial\" family Spirits gain +5000 BP."
    },
    {
     "trigger": "ACTIVATE",
@@ -6155,7 +6201,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "During Set Flash - (Either Attack Step) By destroying one of your \"Primordial\" family Nexuses, pay one cost to summon this Mirage. When you've done so, destroy an opposing 10000 BP or less Spirit/Ultimate."
    }
   ]
  },
@@ -6293,7 +6340,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) (Once per turn: Same Name) You can return a \"DragonKnight\"/\"Camelot\" from your Trash to the Hand."
    }
   ],
   "fxComplete": true,
@@ -6702,7 +6750,8 @@
       },
       "counterIfFamily": "Blade Beast"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void each to two Green \"Devotee\"/\"Concluser\" family Spirits you control. When this effect puts any core to another \"Blade Beast\" family Spirit you control, your counter +1."
    },
    {
     "trigger": "ATTACKS",
@@ -6714,7 +6763,8 @@
       "do": "HEAVY_EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Heavy exhaust an opposing Spirit/Ultimate."
    }
   ],
   "bicon": [
@@ -6786,7 +6836,8 @@
        "controlName": "Contractor Hermes"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can deploy a \"Hermes\" from your Hand/Soul State, without paying the cost. Then, if you control any \"Contractor Hermes\", you can discard a Cost 4 or less Magic card from the opposing Field."
    }
   ],
   "highSpeed": true,
@@ -7011,7 +7062,8 @@
       "n": 1,
       "to": "anySpirit"
      }
-    ]
+    ],
+    "raw": "When your \"Blade Beast\" family Spirit is summoned during either Attack Step, you can pay one cost to summon this card from the Hand. When you've done so, your counter +1."
    },
    {
     "trigger": "ATTACKS",
@@ -7127,7 +7179,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) You can send an opposing exhausted Spirit/Ultimate to the Removed Zone. When you've done so, put a core from the Void onto this Spirit, or +1 core to a Green-only Grandwalker Nexus you control."
    }
   ]
  },
@@ -7191,7 +7244,8 @@
        "removedGe": 4
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) If you control any \"Contractor Hermes\", you can put two cores from the Void to any of your Spirits. Then, you can banish every card in the opposing Trash. When this effect banishes four or more cards, the opponent puts a card from their Hand to their Removed Zone."
    },
    {
     "trigger": "OPP_REMOVED",
@@ -7276,7 +7330,8 @@
        "controlName": "Contractor Hermes"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) You can put two cores from the Void to this Spirit. Then, if you control any \"Contractor Hermes\", the opponent puts a card from their Hand to their Removed Zone. If that's a Cost 3 or less card, your counter +2."
    },
    {
     "trigger": "ATTACKS",
@@ -7293,7 +7348,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) You can put two cores from the Void to this Spirit. Then, if you control any \"Contractor Hermes\", the opponent puts a card from their Hand to their Removed Zone. If that's a Cost 3 or less card, your counter +2."
    }
   ],
   "bicon": [
@@ -7353,7 +7409,8 @@
       },
       "incNexus": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) (Once per Turn: Same Name) Put a core from the Void each to five \"Blade Beast\" family Spirits/Nexuses you control."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -7375,7 +7432,8 @@
       "kind": "spirit",
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) When your Green \"Devotee\"/\"Concluser\" family Spirit attacks, you can return an opposing exhausted Spirit/Ultimate to the deckbottom."
    }
   ],
   "bicon": [
@@ -7452,7 +7510,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "raw": "Flash - {{Mani|\"Contractor Hermes\" & C4 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -7484,7 +7543,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) You can return a card from the opposing Removed Zone to the deckbottom. When this effect returns a Cost 7 or more card, put two cores from the Void to your Spirits."
    },
    {
     "trigger": "ATTACKS",
@@ -7499,7 +7559,8 @@
       "voidIfCostGe": 7,
       "voidN": 2
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) You can return a card from the opposing Removed Zone to the deckbottom. When this effect returns a Cost 7 or more card, put two cores from the Void to your Spirits."
    }
   ],
   "manifest": {
@@ -7573,7 +7634,8 @@
       "pay": false,
       "rest": "trash"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can reveal two cards from your decktop. Among them, you can summon/deploy any number of \"Primordial\"/\"Gaudy Trooper\" family Spirit cards/Nexus cards, without paying the cost. Discard any remaining cards."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -7593,7 +7655,8 @@
       "do": "HEAVY_EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (Your Attack Step) When your \"Primordial\"/\"Gaudy Trooper\" family Spirit attacks, heavy exhaust an opposing Spirit/Ultimate."
    }
   ],
   "highSpeed": true,
@@ -7680,7 +7743,8 @@
       "kind": "spirit",
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "{{Burst|After an opposing Spirit/Ultimate's (When Summoned) effect resolves}} Summon this card without paying the cost. Then, heavy exhaust two opposing Spirits/Ultimates."
    },
    {
     "trigger": "ATTACKS",
@@ -8162,7 +8226,8 @@
       "Magic"
      ],
      "costLe": 5
-    }
+    },
+    "raw": "[LV2] All your \"Primordial\" family Grandwalker Nexuses are unaffected by opposing Cost 5 or less effects."
    }
   ],
   "fxComplete": true,
@@ -8236,7 +8301,8 @@
     ],
     "reduction": {
      "white": 2
-    }
+    },
+    "raw": "Flash - {{Accel|Cost 4 ( (White Core) (White Core))}} When this battle ends, end the Attack Step. After this effect resolves, put this card onto your Removed Zone."
    },
    {
     "trigger": "SUMMONED",
@@ -8257,7 +8323,8 @@
       "to": "deckBottom",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can return two opposing Spirits/Ultimates to the deckbottom."
    }
   ],
   "residual": [
@@ -8449,7 +8516,8 @@
     "lv": [
      2,
      3
-    ]
+    ],
+    "raw": "[LV2][LV3] Holy Life (When Attacks) When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
    }
   ],
   "fxComplete": false,
@@ -8560,7 +8628,8 @@
        "counterGe": 4
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) During this turn, give an opposing Spirit/Ultimate -5000 BP, and return it to the deckbottom when it is brought to 0 BP. If you have four counters or more, this effect can activate for an extra time."
    },
    {
     "trigger": "LEAVES",
@@ -8727,7 +8796,8 @@
       "do": "VOID_TO_LIFE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Holy Life (When Attacks) When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
    }
   ],
   "residual": [
@@ -9160,7 +9230,8 @@
       "draw": 2,
       "discard": 2
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Draw two cards, then discard two cards from your Hand."
    }
   ],
   "fxComplete": false,
@@ -9287,7 +9358,8 @@
        "type": "Nexus"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Once per turn, if you control any \"Primordial\" family Grandwalker Nexus, draw two cards, then discard a card from your Hand. When this effect discards any \"Primordial\" family Nexus card, you can deploy that card without paying the cost."
    }
   ],
   "burst": {
@@ -9493,7 +9565,8 @@
       "do": "COUNTER",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your Attack Step) Once per turn, when your \"Primordial\"/\"Reptile Beast\" family Spirit attacks, if you have four counters or less, your counter +1. If you have five counters or more, +1 core to one of your \"Contractor Gaia\" Grandwalker Nexuses."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -9522,7 +9595,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your Attack Step) Once per turn, when your \"Primordial\"/\"Reptile Beast\" family Spirit attacks, if you have four counters or less, your counter +1. If you have five counters or more, +1 core to one of your \"Contractor Gaia\" Grandwalker Nexuses."
    },
    {
     "trigger": "DESTROYED",
@@ -9538,7 +9612,8 @@
       "bpLe": 15000,
       "thenDraw": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed) If you control any \"Contractor Gaia\", destroy an opposing 15000 BP or less Spirit/Ultimate, and draw a card. After this effect resolves, if you have eight counters or more, activate this effect once and only once more."
    },
    {
     "trigger": "DESTROYED",
@@ -9555,7 +9630,8 @@
       "bpLe": 15000,
       "thenDraw": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed) If you control any \"Contractor Gaia\", destroy an opposing 15000 BP or less Spirit/Ultimate, and draw a card. After this effect resolves, if you have eight counters or more, activate this effect once and only once more."
    }
   ]
  },
@@ -9779,7 +9855,8 @@
       "costLe": 3,
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] Flash - (Either Attack Step) By exhausting this Nexus, send an opposing exhausted Cost 3 or less Spirit/Ultimate to the Removed Zone."
    },
    {
     "trigger": "OPP_REMOVED",
@@ -10147,7 +10224,8 @@
       "do": "DESTROY",
       "costRank": "lowest"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Destroy an opposing Spirit/Ultimate with the lowest cost."
    },
    {
     "trigger": "STATIC",
@@ -10638,7 +10716,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "{{cs|4}} [LV2] Flash - (Either Attack Step) (Send four cores from this Nexus to the Void) Destroy a Nexus you or the opponent controls, and when destroys, if your counter is six or more, you can refresh a \"Primordial\" family Spirit you control."
    },
    {
     "trigger": "ALLY_SUMMONED",
@@ -10712,7 +10791,8 @@
        "counterGe": 6
       }
      }
-    ]
+    ],
+    "raw": "{{cs|4}} [LV2] Flash - (Either Attack Step) (Send four cores from this Nexus to the Void) Destroy a Nexus you or the opponent controls, and when destroys, if your counter is six or more, you can refresh a \"Primordial\" family Spirit you control."
    }
   ],
   "revive": true,
@@ -10824,7 +10904,8 @@
       "n": 1,
       "costLe": 7
      }
-    ]
+    ],
+    "raw": "Contract Field [LV2] (Your Attack Step) (Can't Stack) When your Spirit attacks, during this battle, the opponent can't activate Burst effects. Also, if that Spirit has \"Devotee\"/\"Concluser\" family, put a random card from the opposing Hand onto their Removed Zone."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -10835,7 +10916,8 @@
      {
       "do": "NO_BURST_BATTLE"
      }
-    ]
+    ],
+    "raw": "Contract Field [LV2] (Your Attack Step) (Can't Stack) When your Spirit attacks, during this battle, the opponent can't activate Burst effects. Also, if that Spirit has \"Devotee\"/\"Concluser\" family, put a random card from the opposing Hand onto their Removed Zone."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -10853,7 +10935,8 @@
       "do": "REMOVE_OPP_HAND",
       "n": 1
      }
-    ]
+    ],
+    "raw": "Contract Field [LV2] (Your Attack Step) (Can't Stack) When your Spirit attacks, during this battle, the opponent can't activate Burst effects. Also, if that Spirit has \"Devotee\"/\"Concluser\" family, put a random card from the opposing Hand onto their Removed Zone."
    }
   ],
   "residual": [
@@ -11071,7 +11154,8 @@
       "do": "DESTROY",
       "costRank": "highest"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can destroy an opposing Spirit/Ultimate with the highest cost."
    },
    {
     "trigger": "ATTACKS",
@@ -11085,7 +11169,8 @@
       "do": "DESTROY",
       "costRank": "lowest"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) You can destroy an opposing Spirit/Ultimate with the lowest cost."
    }
   ],
   "fxComplete": false,
@@ -11677,7 +11762,8 @@
       "do": "DESTROY",
       "nexus": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can destroy an opposing Nexus."
    },
    {
     "trigger": "ATTACKS",
@@ -11696,7 +11782,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Your counter +1. Then, draw a card."
    },
    {
     "trigger": "ALLY_NEXUS_DESTROYED",
@@ -11792,7 +11879,8 @@
       "costLe": 3,
       "noFx": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Destroy two opposing Cost 3 or less Nexuses. Including being pre-advent, if you control any \"Glow\", effects of the Nexuses destroyed by this effect can't activate."
    },
    {
     "trigger": "SUMMONED",
@@ -11816,7 +11904,8 @@
       "nexus": true,
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Destroy two opposing Cost 3 or less Nexuses. Including being pre-advent, if you control any \"Glow\", effects of the Nexuses destroyed by this effect can't activate."
    }
   ]
  },
@@ -11880,7 +11969,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Your counter +1. Then, draw a card."
    }
   ],
   "fxComplete": true,
@@ -11948,7 +12038,8 @@
       },
       "moreRevealOnly": true
      }
-    ]
+    ],
+    "raw": "[LV2] (Either Attack Step) When your Nexuses would leave the Field, you can draw a card."
    },
    {
     "trigger": "ATTACKS",
@@ -12040,7 +12131,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] For each counter you have, this Spirit gains +1000 BP."
    },
    {
     "trigger": "START_ATTACK",
@@ -12425,7 +12517,8 @@
       "targets": 1,
       "each": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed by the Opponent) Send a core from any opposing Spirit/Ultimate to the Reserve."
    }
   ],
   "fxComplete": false,
@@ -12825,7 +12918,8 @@
       "from": "trash",
       "costLe": 8
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) (Once per Turn: Same Name) You can summon a Cost 8 or less \"Ogre Wizard\" family Spirit card from your Trash, without paying the cost."
    },
    {
     "trigger": "ATTACKS",
@@ -12839,7 +12933,8 @@
       "do": "DESTROY",
       "coresLe": 3
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) You can destroy an opposing Spirit/Ultimate with three cores or less on it."
    }
   ],
   "fxComplete": true,
@@ -13008,7 +13103,8 @@
       "do": "OPP_DISCARD_RANDOM",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Depleted/Destroyed by the Opponent) Discard a random card from the opposing Hand."
    }
   ]
  },
@@ -13052,7 +13148,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to this Spirit."
    }
   ],
   "fxComplete": false,
@@ -13107,7 +13204,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks/Blocks) Exhaust an opposing Spirit/Ultimate."
    }
   ],
   "fxComplete": false,
@@ -13174,7 +13272,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) You can put a card from the opposing Trash to their Removed Zone. When you've done so, heavy exhaust an opposing Spirit/Ultimate."
    }
   ],
   "residual": [
@@ -13516,7 +13615,8 @@
        "oppHandGe": 6
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can put two cores from the Void to this Spirit. Then, if you control any \"Contractor Hermes\", and the opposing Hand is six or more, you can put random cards from the opposing Hand to their Removed Zone so that their Hand becomes three."
    },
    {
     "trigger": "STATIC",
@@ -13587,7 +13687,8 @@
       "do": "HEAVY_EXHAUST_OPP",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) You can heavy exhaust two opposing Spirits/Ultimates."
    }
   ],
   "bicon": [
@@ -13654,7 +13755,8 @@
        "controlName": "Contractor Brigit"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] Flash - Silver Wheel You can exhaust this Spirit. When you've done so, if you control any \"Contractor Brigit\", put a core from the Void to this Spirit."
    },
    {
     "trigger": "STATIC",
@@ -13741,7 +13843,8 @@
        "controlName": "Contractor Brigit"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] Flash - Silver Wheel You can exhaust this Spirit. When you've done so, if you control any \"Contractor Brigit\", return an opposing Cost 3 or less Spirit/Ultimate to the deckbottom."
    }
   ],
   "residual": [
@@ -13864,7 +13967,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Flash - Silver Wheel You can exhaust this Spirit. When you've done so, you can put a core from the Void each to this Spirit and another \"Frostling\" family Spirit you control."
    }
   ],
   "residual": [
@@ -14182,7 +14286,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] Flash - Silver Wheel You can exhaust this Spirit. When you've done so, put a core from the Void to this Spirit."
    }
   ],
   "residual": [
@@ -14343,7 +14448,8 @@
       },
       "rest": "top"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Your counter +1. Then, you can reveal a card from your decktop. If that's a Burst card, add it to the Hand. Return any remaining cards to the decktop."
    }
   ],
   "burst": {
@@ -14920,7 +15026,8 @@
       "draw": 2,
       "discard": 2
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Draw two cards, then discard two cards from your Hand."
    }
   ],
   "fxComplete": false,
@@ -15408,7 +15515,8 @@
       "targets": 1,
       "each": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) When your \"Primordial\" family Spirit attacks, send a core from any opposing Spirit/Ultimate to the Reserve."
    }
   ],
   "fxComplete": false,
@@ -15468,7 +15576,8 @@
       "do": "OPP_CHOOSES_REMOVE_HAND",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Opposing Turn) Once per turn, when the opposing Hand increases via an opposing effect, if you control any \"Contractor Hermes\", the opponent puts a card from their Hand to the Removed Zone."
    },
    {
     "trigger": "OPP_REMOVED",
@@ -16534,7 +16643,8 @@
       "do": "SEND_REMOVED",
       "n": 1
      }
-    ]
+    ],
+    "raw": "Flash - {{Mani|\"Contractor Hermes\" & C5 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -16549,7 +16659,8 @@
       "do": "SEND_REMOVED",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) If there is any Cost 4 or more card in the opposing Removed Zone, you can send an opposing Life to the Reserve."
    }
   ],
   "residual": [
@@ -16990,7 +17101,8 @@
       "kind": "spirit",
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] Flash - (Either Attack Step) By sending a core, besides (Soul Core), from your Reserve to the Void, refresh a Spirit you control."
    },
    {
     "trigger": "ATTACKS",
@@ -17007,7 +17119,8 @@
       "kind": "spirit",
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] Flash - (Either Attack Step) By sending a core, besides (Soul Core), from your Reserve to the Void, refresh a Spirit you control."
    }
   ],
   "fxComplete": false,
@@ -18058,7 +18171,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Your counter +1, and exhaust an opposing Spirit/Ultimate."
    },
    {
     "trigger": "MIRAGE_SET",
@@ -19454,7 +19568,8 @@
        "hasBrave": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) +1 core to one of your \"Contractor Nuadha\" Grandwalker Nexuses. Then, put one core from the Void each to this Spirit and a \"Scalostle\" family Brave Spirit you control."
    },
    {
     "trigger": "STATIC",
@@ -19526,7 +19641,8 @@
      {
       "do": "TRASH_SELF_TO_HAND"
      }
-    ]
+    ],
+    "raw": "(Once per Turn: Same Name) When your Saga Brave is summoned, you can return this card from your Trash to the Hand."
    },
    {
     "trigger": "STATIC",
@@ -19542,7 +19658,8 @@
     },
     "from": {
      "costLe": 3
-    }
+    },
+    "raw": "[LV2] All your \"Contractor Nuadha\" Grandwalker Nexuses are unaffected by opposing Cost 3 or less effects."
    }
   ]
  },
@@ -19677,7 +19794,8 @@
      }
     ],
     "once": true,
-    "onceKey": "dsold"
+    "onceKey": "dsold",
+    "raw": "[LV2] (When Attacks) Destroy an opposing Cost 3 or less Spirit/Ultimate."
    },
    {
     "trigger": "ATTACKS",
@@ -19689,7 +19807,8 @@
       "do": "DESTROY",
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Destroy an opposing Cost 3 or less Spirit/Ultimate."
    }
   ],
   "bicon": [
@@ -19745,7 +19864,8 @@
       }
      }
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV1][LV2] (When Summoned/Attacks) You can destroy an opposing Cost 3 or less Spirit/Ultimate. If you have five counters or more, the limit of this \"Cost Destruction effect\" increases by +5."
    },
    {
     "trigger": "ATTACKS",
@@ -19763,7 +19883,8 @@
       }
      }
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV1][LV2] (When Summoned/Attacks) You can destroy an opposing Cost 3 or less Spirit/Ultimate. If you have five counters or more, the limit of this \"Cost Destruction effect\" increases by +5."
    },
    {
     "trigger": "OPP_DESTROYED_FX",
@@ -19913,7 +20034,8 @@
       "allowBrave": true,
       "rest": "either"
      }
-    ]
+    ],
+    "raw": "Flash - {{Mani|\"Contractor Nuadha\" & C2 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -19938,7 +20060,8 @@
       "allowBrave": true,
       "rest": "either"
      }
-    ]
+    ],
+    "raw": "Flash - {{Mani|\"Contractor Nuadha\" & C2 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -19953,7 +20076,8 @@
       "do": "DISCARD_FIELD_MAGIC",
       "costLe": 99
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (Your Attack Step) When your \"Scalostle\" family Brave Spirit attacks, you can discard a Magic card on the opposing Field."
    }
   ],
   "bicon": [
@@ -20020,7 +20144,8 @@
      {
       "do": "BURST_SPIRIT_PUNISH"
      }
-    ]
+    ],
+    "raw": "During Brave [LV2][LV3] (When Attacks) Look at the contents of an opposing Burst, and if it's a Spirit card, discard it, and send an opposing Life to the Reserve."
    }
   ]
  },
@@ -20189,7 +20314,8 @@
       "do": "DESTROY",
       "costLeSelf": true
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Destroy an opposing Spirit/Ultimate with a cost equal or inferior to this Spirit's."
    }
   ],
   "bicon": [
@@ -20303,7 +20429,8 @@
       "do": "DESTROY",
       "costRank": "highest"
      }
-    ]
+    ],
+    "raw": "During Nexus Brave {{cs|5}} Flash - (Either Attack Step) (Send five cores from this Nexus to the Void) Destroy an opposing Spirit/Ultimate with the highest cost."
    },
    {
     "trigger": "ATTACKS",
@@ -20318,7 +20445,8 @@
       "do": "ASSAULT",
       "n": 1
      }
-    ]
+    ],
+    "raw": "During Spirit Brave (When Attacks) Once per turn, if you have six or more counters, by exhausting one of your Nexuses/Grandwalker Nexuses, refresh this Spirit."
    }
   ],
   "bicon": [
@@ -20389,7 +20517,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Draw a card, then discard a card from your Hand. When this effect discards any \"Scalostle\" family card, destroy an opposing Spirit/Ultimate with a cost equal or inferior to the discarded card."
    },
    {
     "trigger": "ACTIVATE",
@@ -20409,7 +20538,8 @@
       "do": "DESTROY",
       "costLe": 5
      }
-    ]
+    ],
+    "raw": "During Nexus Brave {{cs|2}} Flash - (Either Attack Step) (Send two cores from this Nexus to the Void) Ignoring the cost of Braves, destroy an opposing Cost 5 or less Spirit/Ultimate."
    }
   ],
   "bicon": [
@@ -21485,7 +21615,8 @@
      {
       "do": "NO_BURST_TYPE_BATTLE"
      }
-    ]
+    ],
+    "raw": "Contract Field [LV2] (Your Attack Step) When your \"Scalostle\" family Brave Spirit attacks, you can target a card type. During this battle, the opponent can't activate Burst effects of that card type."
    }
   ],
   "icons_verified": "symbols: the Contract Grandwalker has one symbol like BS74-CX03/SD69-CX01 (the Fandom export lists none)",
@@ -21664,7 +21795,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Ignoring the cost of Braves, destroy every opposing Cost 7 or less Spirit/Ultimate. After this effect resolves, ignoring the cost of Braves, if the opponent controls any Cost 7 or less Spirit/Ultimate, look at the entire opposing Hand, and discard two cards from among them."
    },
    {
     "trigger": "STATIC",
@@ -21863,7 +21995,8 @@
     ],
     "reduction": {
      "blue": 3
-    }
+    },
+    "raw": "Main- {{Accel|Cost 4 ( (Blue Core) (Blue Core) (Blue Core))}} Draw three cards, then discard two cards from your Hand. After this effect resolves, put this card onto the Removed Zone."
    }
   ],
   "residual": [
@@ -22270,7 +22403,8 @@
       "to": "deckBottom",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] Flash - Silver Wheel You can exhaust this Spirit. When you've done so, once per turn, you can refresh a \"Frostling\" family Spirit you control."
    },
    {
     "trigger": "ACTIVATE",
@@ -22297,7 +22431,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] Flash - Silver Wheel You can exhaust this Spirit. When you've done so, once per turn, you can refresh a \"Frostling\" family Spirit you control."
    }
   ],
   "residual": [
@@ -22486,7 +22621,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (Your Attack Step) Unless the opponent discards a Magic card from their Hand, they can't block."
    },
    {
     "trigger": "START_ATTACK",
@@ -29158,7 +29294,8 @@
      {
       "do": "ULTRA_CLASH"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Ultra Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
    }
   ]
  },
@@ -30379,7 +30516,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Depleted/Destroyed by the Opponent) Put two cores from the Void to your Reserve."
    }
   ]
  },
@@ -30574,7 +30712,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Put a core from the Void each to this Spirit and another \"Devotee\"/\"Concluser\" family Spirit you control."
    }
   ]
  },

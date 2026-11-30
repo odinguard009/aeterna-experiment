@@ -27,7 +27,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": false
-    }
+    },
+    "raw": "[LV1][LV2](Your Attack Step) When your Red \"Wurm\" is blocked, you can draw two cards. [LV2](Your Attack Step) While your \"Crimson\"/\"Wurm\" is attacking, opposing Spirits/Ultimates must block if possible."
    },
    {
     "trigger": "STATIC",
@@ -73,7 +74,8 @@
       },
       "from": "handOrSoul"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3](When Attacks) Once per turn, you can summon one of your \"Wurm\" from Hand/Soul State. [LV2][LV3](Your Attack Step) When your \"Crimson\"/\"Wurm\" attacks, you can destroy an opposing Spirit/Ultimate with a BP equal or inferior to the target's."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -125,7 +127,8 @@
       "spread": true,
       "orAllIfLifeLe": 3
      }
-    ]
+    ],
+    "raw": "[LV1][LV2](Your Attack Step) When your \"Crimson\"/\"Wurm\" attacks, you can send two cores from any opposing Grandwalker Nexuses to the Void. Or, if your Life is three or less, you can send all cores from an opposing Grandwalker Nexus to the Void."
    }
   ],
   "fxComplete": true,
@@ -164,7 +167,8 @@
       },
       "ask": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2](When Attacks) You can +1 core to one of your \"Contractor Ometeotl\" Grandwalker Nexuses. Then, you can send your Soul Core to any \"Contractor Ometeotl\" Grandwalker Nexus. [LV2](When Attacks) You can draw a card."
    },
    {
     "trigger": "ATTACKS",
@@ -177,7 +181,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2](When Attacks) You can +1 core to one of your \"Contractor Ometeotl\" Grandwalker Nexuses. Then, you can send your Soul Core to any \"Contractor Ometeotl\" Grandwalker Nexus. [LV2](When Attacks) You can draw a card."
    }
   ],
   "fxComplete": true,
@@ -208,7 +213,8 @@
       "do": "DESTROY",
       "nexus": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3](Can't Stack) When your Life, or the opposing Life is reduced, if you control any \"Siegwurm\" (incl. Soul State/pre-advent), you can +2 counter. [LV2][LV3](Your Attack Step) When your \"Crimson\"/\"Wurm\" attacks, you can destroy an opposing Nexus."
    }
   ],
   "fxComplete": false,
@@ -576,7 +582,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3](When Summoned) You can reveal five cards from your decktop. You can deploy a \"Contractor Ometeotl\" among them. Return any remaining cards to the deckbottom. After this effect resolves, you can send your Soul Core to any \"Contractor Ometeotl\" Grandwalker Nexus. When you've done so, destroy an opposing 10000 BP or less Spirit. [LV2][LV3] You can add a \"Lava Fish\" family card revealed from the deck by this Spirit's effect to the Hand."
    }
   ],
   "fxComplete": true,
@@ -662,7 +669,8 @@
       "bpLe": 10000,
       "thenDraw": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3](When Summoned) You can destroy an opposing 10000 BP or less Spirit, and when it destroys, you can draw a card. [LV2][LV3](Your Attack Step) While there is a Soul Core on your \"Contractor Ometeotl\", when your \"Lava Fish\" family Spirit attacks, you can activate this Spirit's (When Summoned) effect."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -1061,7 +1069,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "(Flash) Contract Advent: Awakened Dragon (Your Turn) By sending your Soul Core to the Trash, stack this from your Hand onto your target Spirit. [LV1][LV2][LV3] (When Summoned/Advents) (Once per Turn: Same Name) By +1 core to one of your \"Contractor Mitra\" Grandwalker Nexuses, summon or return to the Hand one of your \"Awakened Dragon\" family cards in Soul State. [LV2][LV3] (When Attacks) You can let an \"Awakened Dragon\" family card from your Trash or this Spirit's pre-advent cards enter Soul State."
    }
   ],
   "fxComplete": true,
@@ -1229,7 +1238,8 @@
       }
      }
     ],
-    "alsoAdvent": true
+    "alsoAdvent": true,
+    "raw": "(Flash) Contract Advent: Awakened Dragon & C4 or more (Either Attack Step) By sending your Soul Core to the Trash, stack this from your Hand onto your target Spirit. (Once per Turn: Same Name) If you have seven or more counters, you can Contract Advent this card from the Hand, treating your Soul Core as being sent to the Trash. [LV1][LV2] (When Summons/Advents) Return an opposing Spirit/Ultimate to the deckbottom, and when you could not return, put two cores from the Void to any of your Spirits. [LV2] (When Attacks) Once per turn, this Spirit can refresh."
    },
    {
     "trigger": "ATTACKS",
@@ -1241,7 +1251,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "(Flash) Contract Advent: Awakened Dragon & C4 or more (Either Attack Step) By sending your Soul Core to the Trash, stack this from your Hand onto your target Spirit. (Once per Turn: Same Name) If you have seven or more counters, you can Contract Advent this card from the Hand, treating your Soul Core as being sent to the Trash. [LV1][LV2] (When Summons/Advents) Return an opposing Spirit/Ultimate to the deckbottom, and when you could not return, put two cores from the Void to any of your Spirits. [LV2] (When Attacks) Once per turn, this Spirit can refresh."
    }
   ],
   "fxComplete": true,
@@ -1360,7 +1371,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (Your Attack Step) (Once per Turn: Same Name) When your \"Thunderive\" family Spirit attacks, you can +1 core to one of your \"Contractor Indra\" Grandwalker Nexuses."
    }
   ],
   "mirageNexus": {
@@ -1421,7 +1433,8 @@
       ],
       "ask": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (Your Attack Step) When your \"Thunderive\" family Spirit attacks, by sending a core from any of your \"Contractor Indra\" Grandwalker Nexus to the Void, until your next Start Step, effects of every opposing Cost 4 or less Nexus can't activate."
    }
   ]
  },
@@ -1538,7 +1551,8 @@
       "do": "DRAW_BOTTOM",
       "n": 1
      }
-    ]
+    ],
+    "raw": "Flash - {{Mani|\"Contractor Indra\"|(Your Turn)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -1559,7 +1573,8 @@
       "n": 3,
       "spread": true
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (Your Attack Step) When your \"Thunderive\" family Spirit attacks, you can send three cores from any opposing Grandwalker Nexuses to the Void."
    }
   ],
   "residual": []
@@ -1583,7 +1598,8 @@
      "costGe": 5
     },
     "color": "yellow",
-    "n": 1
+    "n": 1,
+    "raw": "[LV2][LV3] Give all your Cost 5 or more \"Thunderive\" family cards an extra reduction symbol. Also, when you're summoning/deploying/using any Cost 5 or more \"Thunderive\" family card, this Spirit's symbol is fixed as two Yellow symbols."
    },
    {
     "trigger": "STATIC",
@@ -1599,7 +1615,8 @@
      "costGe": 5
     },
     "color": "yellow",
-    "n": 2
+    "n": 2,
+    "raw": "[LV2][LV3] Give all your Cost 5 or more \"Thunderive\" family cards an extra reduction symbol. Also, when you're summoning/deploying/using any Cost 5 or more \"Thunderive\" family card, this Spirit's symbol is fixed as two Yellow symbols."
    },
    {
     "trigger": "STATIC",
@@ -1677,7 +1694,8 @@
        "oppNoAB": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) (Once per Turn: Same Name) You can return a total of one \"Contractor Indra\" and \"Thunderive\" family card from your Trash to the Hand. If there is any opposing Spirits under the effect of \"can't attack/block\", you can return +1 card to Hand via this effect."
    }
   ],
   "residual": []
@@ -1712,7 +1730,8 @@
       "do": "DRAW_BOTTOM",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (Your Attack Step) (Can't Stack) When your \"Thunderive\" family Spirit attacks, you can draw a card from the deckbottom."
    },
    {
     "trigger": "ATTACKS",
@@ -1777,7 +1796,8 @@
        "controlName": "Contractor Indra"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) If you control any \"Contractor Indra\", you can return an opposing LV1/LV2 Spirit to the deckbottom. Then, (Once per Turn: Same Name) you can discard your entire Hand (at least one card). When you've done so, draw four cards from the deckbottom."
    },
    {
     "trigger": "SUMMONED",
@@ -1803,7 +1823,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) If you control any \"Contractor Indra\", you can return an opposing LV1/LV2 Spirit to the deckbottom. Then, (Once per Turn: Same Name) you can discard your entire Hand (at least one card). When you've done so, draw four cards from the deckbottom."
    }
   ],
   "leaveSummon": {
@@ -1886,7 +1907,8 @@
       "Thunderive"
      ],
      "costGe": 6
-    }
+    },
+    "raw": "[LV3] (Can't Stack) All your Cost 6 or more \"Thunderive\" family Spirits gain an extra Yellow symbol."
    }
   ]
  },
@@ -2005,7 +2027,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Your counter +1, and +2 cores to one of your \"Contractor Khaos\" Grandwalker Nexuses."
    },
    {
     "trigger": "ATTACKS",
@@ -2021,7 +2044,8 @@
       "do": "DISCARD_HAND",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks/Blocks) Draw two cards, then discard two cards from your Hand."
    },
    {
     "trigger": "BLOCKS",
@@ -2059,7 +2083,8 @@
       "do": "DESTROY",
       "costRank": "lowest"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) You can destroy an opposing Spirit with the lowest cost."
    }
   ],
   "fxComplete": false,
@@ -2106,7 +2131,8 @@
        "color": "blue"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can put two cores from the Void to any of your Blue Nexuses."
    }
   ],
   "fxComplete": false,
@@ -2184,7 +2210,8 @@
       "do": "COUNTER",
       "n": 1
      }
-    ]
+    ],
+    "raw": "When this card is revealed from the deck by your effect, you can deploy it. [LV1][LV2](Your Attack Step) When your \"Crimson\"/\"Wurm\" attacks, you can +1 counter. Then, once per turn, if your Life or the opposing Life is at three or less, you can draw a card. [LV2](Your Main Step) Once per turn, you can pay one cost to summon one of your \"Siegwurm\" Contract cards in the Hand/Soul State/pre-advent condition."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -2208,7 +2235,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "When this card is revealed from the deck by your effect, you can deploy it. [LV1][LV2](Your Attack Step) When your \"Crimson\"/\"Wurm\" attacks, you can +1 counter. Then, once per turn, if your Life or the opposing Life is at three or less, you can draw a card. [LV2](Your Main Step) Once per turn, you can pay one cost to summon one of your \"Siegwurm\" Contract cards in the Hand/Soul State/pre-advent condition."
    }
   ],
   "fxComplete": false,
@@ -2246,7 +2274,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[Mirage COST 2] During Set (Flash)(Either Attack Step): once per turn, by sending your Soul Core from your Nexus to the Trash, destroy an opposing 10000 BP or less Spirit. [LV1] When the opponent would activate any Deck-discarding effect, by sending your Soul Core to any \"Contractor Ometeotl\" Grandwalker Nexus, during this turn, cards can't be discarded from either player's deck."
    },
    {
     "trigger": "ACTIVATE",
@@ -2398,7 +2427,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] Flash - (Either Attack Step) By exhausting this Nexus, return five of your \"Awakened Dragon\" family cards in Soul State to the deckbottom. When you've done so, reveal five cards from your decktop. You can pay one cost to summon an \"Awakened Dragon\" family card from among them by paying one cost. Return any remaining cards to the deckbottom."
    }
   ]
  },
@@ -2424,7 +2454,8 @@
       "do": "DRAW_BOTTOM",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your Attack Step) Once per turn, when your \"Thunderive\" family Spirit attacks, you can draw a card from the deckbottom."
    },
    {
     "trigger": "STATIC",
@@ -2961,7 +2992,8 @@
       }
      }
     ],
-    "onceKey": "ref"
+    "onceKey": "ref",
+    "raw": "[LV2][LV3] (When Attacks/Blocks) During this game, five opposing Spirits/Ultimates can't attack/block."
    },
    {
     "trigger": "ATTACKS",
@@ -2974,7 +3006,8 @@
       "do": "CANT_ATTACK_BLOCK",
       "n": 5
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks/Blocks) During this game, five opposing Spirits/Ultimates can't attack/block."
    },
    {
     "trigger": "BLOCKS",
@@ -3075,7 +3108,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] Flash - (Either Attack Step) By exhausting two \"Fungal Bed\" you control, either heavy exhaust an opposing Spirit/Ultimate, or refresh one of your Spirits/Ultimates."
    }
   ]
  },
@@ -3128,7 +3162,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] Flash - (Either Attack Step) Once per turn, during this turn, an opposing Spirit/Ultimate becomes 1000 BP. Then, you can immediately use one of the Flash effects of a \"Prismwing\" family Magic card from your Trash, without paying the cost."
    }
   ]
  },
@@ -3405,7 +3440,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "(Flash)(Either Attack Step)(Once per Turn: Same Name) By discarding this card from the Hand, send your Soul Core to any \"Contractor Ometeotl\" Grandwalker Nexus. When you've done so, if you have eight counters or more, you can summon this discarded card, treating all summon costs as paid. Soul Unleash: 1+ Soul Core [LV1][LV2][LV3](When Summoned/Attacks) Once per turn, you can destroy an opposing Spirit/Ultimate. Then, you can send the Soul Core and one core from your \"Contractor Ometeotl\" Grandwalker Nexus to this Spirit. When you've done so, negate an opposing active White Magic effect, besides any on-field effects."
    },
    {
     "trigger": "ATTACKS",
@@ -3435,7 +3471,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "(Flash)(Either Attack Step)(Once per Turn: Same Name) By discarding this card from the Hand, send your Soul Core to any \"Contractor Ometeotl\" Grandwalker Nexus. When you've done so, if you have eight counters or more, you can summon this discarded card, treating all summon costs as paid. Soul Unleash: 1+ Soul Core [LV1][LV2][LV3](When Summoned/Attacks) Once per turn, you can destroy an opposing Spirit/Ultimate. Then, you can send the Soul Core and one core from your \"Contractor Ometeotl\" Grandwalker Nexus to this Spirit. When you've done so, negate an opposing active White Magic effect, besides any on-field effects."
    }
   ],
   "fxComplete": true
@@ -3550,7 +3587,8 @@
       ]
      }
     ],
-    "alsoBlocks": true
+    "alsoBlocks": true,
+    "raw": "(Flash) Manifest: \"Contractor Mitra\" & C6 or more (Your Turn) By sending your Soul Core to the Trash, pay one cost from the target to summon this card from the Hand. [LV1][LV2][LV3] (When Summoned) (Once per Turn: Same Name) For each of your differently-named cards in Soul State, you can put a core from the Void to any of your Spirits. When three or more cores are put via this effect, and it is summoned via an effect, you can send your Soul Core to the Trash. [LV2][LV3] (When Attacks/Blocks) You can +1 core to one of your \"Contractor Mitra\" Grandwalker Nexuses. Then, by returning one of your \"Awakened Dragon\" family cards in Soul State to the Hand, refresh this Spirit."
    }
   ],
   "fxComplete": true,

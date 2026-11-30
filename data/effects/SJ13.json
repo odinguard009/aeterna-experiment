@@ -87,7 +87,8 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Return an opposing Spirit to the Hand."
    }
   ]
  },
@@ -119,7 +120,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to this Spirit."
    }
   ]
  }

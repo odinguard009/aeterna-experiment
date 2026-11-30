@@ -15,7 +15,8 @@
       "costLe": 3,
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Destroy an opposing exhausted Cost 3 or less Spirit."
    }
   ]
  },
@@ -43,7 +44,8 @@
        "hasSymbol": "yellow"
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Destroyed) Destroy an opposing exhausted Spirit. {{Rush|Yellow}} (While you have a Yellow symbol, the following effect activates next.) (Yellow Core): Draw a card."
    }
   ]
  },
@@ -73,7 +75,8 @@
        "hasSymbol": "yellow"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Destroy an opposing exhausted Cost 6 or less Spirit. {{Rush|Yellow}} (While you have a Yellow symbol, the following effect activates next.) (Yellow Core): This Spirit can't be blocked by opposing LV2/LV3 Spirits."
    }
   ]
  },
@@ -95,7 +98,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Draw a card."
    },
    {
     "trigger": "ATTACKS",
@@ -108,7 +112,8 @@
        "noBrave": true
       }
      }
-    ]
+    ],
+    "raw": "When Braved (When Brave Attacks) Destroy an opposing exhausted non-braved Spirit."
    }
   ]
  }

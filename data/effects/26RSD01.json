@@ -16,7 +16,8 @@
        "handLe": 5
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (During Attack) At the end of battle, if your Hand is five or less, draw a card."
    }
   ],
   "fxComplete": true
@@ -61,7 +62,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) If you control any exhausted Red Spirit, target an opposing 3000 BP or less Spirit. Destroy it."
    }
   ],
   "fxComplete": true
@@ -85,7 +87,8 @@
       },
       "rest": "trash"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Reveal two cards from your decktop. Among them, add a \"Windfang\" family card to the Hand. Discard any remaining cards."
    }
   ],
   "fxComplete": true
@@ -106,7 +109,8 @@
       "n": 2,
       "toSelf": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Send up to two cores, besides (Soul Core), from your Trash to this Spirit."
    },
    {
     "trigger": "END_STEP",
@@ -127,7 +131,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (Your End Step) You can target one of your \"Windfang\" family Spirits/Nexuses. Send the (Soul Core) from your Trash to it."
    }
   ]
  },
@@ -176,7 +181,8 @@
       "do": "DESTROY",
       "bpLe": 3000
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) Target an opposing 3000 BP or less Spirit. Destroy it."
    }
   ],
   "fxComplete": true
@@ -205,7 +211,8 @@
       },
       "diffName": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) You can target a \"Windfang\" family Spirit card, besides \"Sertarius\", in your Trash. Return it to the Hand."
    }
   ]
  },
@@ -232,7 +239,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) If you control any exhausted \"Windfang\" family Spirit, target an opposing 5000 BP or less Spirit. Destroy it."
    },
    {
     "trigger": "STATIC",
@@ -278,7 +286,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Your Attack Step) {{Invoke|Flash}} Exhaust this Nexus ▶ Target one of your attacking \"Windfang\" family Spirits. During this battle, it gains +2000 BP."
    },
    {
     "trigger": "OPP_DESTROYED_FX",
@@ -360,7 +369,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Deployed) If you control any exhausted Red Spirit, target a Cost 4 or less \"Windfang\" family Spirit card in your Trash. Return it to the Hand."
    },
    {
     "trigger": "STATIC",
@@ -526,7 +536,8 @@
       "do": "DESTROY",
       "bpLe": 7000
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target an opposing 7000 BP or less Spirit. Destroy it."
    },
    {
     "trigger": "ATTACKS",
@@ -546,7 +557,8 @@
       "onlyCards": true,
       "one": true
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) You can target a \"Windfang\" family Spirit you control. Put up to two cores, besides (Soul Core), from your Trash to it."
    }
   ],
   "fxComplete": true
@@ -588,7 +600,8 @@
       "to": "self",
       "battle": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (During Attack){{Invoke|Flash}} (Once Per Turn) Discard a \"Windfang\" family card from your Hand ▶ During this battle, this Spirit gains +3000 BP."
    },
    {
     "trigger": "ATTACKS",
@@ -606,7 +619,8 @@
       },
       "rest": "trash"
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) Reveal three cards from your decktop. Among them, add a \"Windfang\" family card to the Hand. Discard any remaining cards."
    }
   ],
   "fxComplete": true

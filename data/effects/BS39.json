@@ -37,7 +37,8 @@
       "n": 2
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "[LV1][LV2][LV3] (When Attacks) You can target and attack an opposing Spirit/Ultimate. When an Ultimate was targeted by this effect, this Spirit gains +10000 BP."
    }
   ],
   "fxComplete": false,
@@ -59,7 +60,8 @@
       "do": "DESTROY",
       "bpLe": 6000
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing 6000 BP or less Spirit."
    }
   ],
   "fxComplete": false,
@@ -105,7 +107,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed by the Opponent) Put two cores from the Void to your Reserve."
    }
   ],
   "fxComplete": false,
@@ -132,7 +135,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to your Reserve."
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -148,7 +152,8 @@
       "do": "LIFE_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "During Seal [LV2] (When Attacks) When this Spirit's attack reduces the opposing Life, send an opposing Life to their Reserve."
    }
   ],
   "fxComplete": true
@@ -175,7 +180,8 @@
        "sealed": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to this Spirit. During Seal Also, put a core from the Void to this Spirit."
    },
    {
     "trigger": "STATIC",
@@ -240,7 +246,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Put two cores from the Void to your Reserve."
    }
   ],
   "fxComplete": false,
@@ -286,7 +293,8 @@
       "kind": "spirit",
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks/Blocks) Return an opposing Cost 3 or less Spirit to the Hand."
    }
   ],
   "fxComplete": false,
@@ -342,7 +350,8 @@
       "do": "REFRESH_SPIRIT",
       "subject": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (Opposing Attack Step) When your \"Machine Beast\" family Spirit blocks, refresh that Spirit."
    }
   ],
   "fxComplete": true
@@ -369,7 +378,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    }
+    },
+    "raw": "[LV2][LV3] (Opposing Attack Step) When an opposing Spirit/Ultimate attacks, refresh an \"Android\" family Spirit you control."
    }
   ],
   "fxComplete": false,
@@ -440,7 +450,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    }
+    },
+    "raw": "[LV1][LV2][LV3] (Opposing Attack Step) When an opposing Cost 3 or less Spirit attacks, put a core from the Void to your Life."
    }
   ],
   "fxComplete": false,
@@ -508,7 +519,8 @@
        "firstAttack": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) By destroying an opposing Cost 2/4 Spirit, put a core from the Void to this Spirit. {{Rush|Green}} (While you have Green symbols, the following effect activates next) : If this was the first attack of your turn, this Spirit refreshes."
    }
   ]
  },
@@ -525,7 +537,8 @@
       "do": "CRUSH",
       "n": 3
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Discard three cards from the opposing decktop."
    }
   ],
   "fxComplete": false,
@@ -569,7 +582,8 @@
        "hasSymbol": "green"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Destroy an opposing Cost 5 or less Spirit. {{Rush|Green}} (While you have Green symbols, the following effects activate next) : Put a core from the Void to this Spirit. : Return an opposing exhausted Spirit to the deckbottom."
    },
    {
     "trigger": "ATTACKS",
@@ -660,7 +674,8 @@
      {
       "do": "DESTROY_BRAVE"
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Destroy an opposing braved Brave."
    },
    {
     "trigger": "ATTACKS",
@@ -670,7 +685,8 @@
       "n": 1
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "During Left/Right Brave (When Attacks) Draw a card."
    }
   ]
  },
@@ -705,7 +721,8 @@
       "targets": 1,
       "each": 1
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Send a core from any opposing Spirit/Ultimate to the Reserve."
    },
    {
     "trigger": "ATTACKS",
@@ -715,7 +732,8 @@
       "exhaustedOnly": true
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "During Left/Right Brave (When Attacks) Destroy an opposing exhausted Spirit."
    }
   ]
  },
@@ -739,7 +757,8 @@
       "kind": "spirit",
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Return an opposing exhausted Spirit to the Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -750,7 +769,8 @@
       "to": "self"
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "During Left/Right Brave (When Attacks) Put a core from the Void to this Spirit."
    }
   ]
  },
@@ -806,7 +826,8 @@
       "to": "deckBottom",
       "kind": "nexus"
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Return an opposing Nexus to the deckbottom."
    },
    {
     "trigger": "ATTACKS",
@@ -820,7 +841,8 @@
        "noBrave": true
       }
      }
-    ]
+    ],
+    "raw": "During Left/Right Brave (When Attacks) Return an opposing non-Braved Spirit/Ultimate to the Hand."
    }
   ]
  },
@@ -858,7 +880,8 @@
       "n": 1,
       "turn": true
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) During this turn, an opposing Spirit can't attack/block."
    },
    {
     "trigger": "ATTACKS",
@@ -874,7 +897,8 @@
       "anyType": true
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "During Left/Right Brave (When Attacks) Return a Yellow Magic card from your Trash to the Hand."
    }
   ]
  },
@@ -914,7 +938,8 @@
       "do": "DESTROY",
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Destroy two opposing Cost 3 or less Spirits."
    },
    {
     "trigger": "ATTACKS",
@@ -931,7 +956,8 @@
       }
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "During Left/Right Brave (When Attacks) Draw two cards. Then, discard two cards from your Hand."
    }
   ]
  },
@@ -960,7 +986,8 @@
       "pay": false,
       "rest": "trash"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Opposing Attack Step) When your Life is reduced by the opponent, you can reveal a card from your decktop. If that card is a Red \"God-King\"/\"Ten Crown\" family Spirit card, you can summon it without paying the cost. Discard any remaining cards."
    },
    {
     "trigger": "ALLY_BLOCKED",
@@ -1146,7 +1173,8 @@
        "sealed": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) This Spirit gains +5000 BP. During Seal Also, destroy an opposing braved Brave."
    },
    {
     "trigger": "ATTACKS",
@@ -1248,7 +1276,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "Flash- {{Accel|Cost 4 ( (Green Core) (Green Core))}} Exhaust an opposing Spirit/Ultimate. After this effect resolves, put this card face-up onto the Removed Zone."
    },
    {
     "trigger": "SUMMONED",
@@ -1261,7 +1290,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to your Reserve."
    }
   ],
   "fxComplete": true
@@ -1284,7 +1314,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to your Reserve."
    },
    {
     "trigger": "ATTACKS",
@@ -1296,7 +1327,8 @@
      {
       "do": "NO_BURST_BATTLE"
      }
-    ]
+    ],
+    "raw": "When Braved [LV2] (When Attacks/Blocks) The opponent can't activate their Burst."
    },
    {
     "trigger": "BLOCKS",
@@ -1377,7 +1409,8 @@
        "hasBrave": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Start of Opposing Attack Step) You can target an opposing Brave Spirit/Brave Ultimate. During this turn, the targeted Spirit/Ultimate can't attack."
    },
    {
     "trigger": "STATIC",
@@ -1464,7 +1497,8 @@
       "do": "CANT_ATTACK_BLOCK_ALL",
       "opp": true
      }
-    ]
+    ],
+    "raw": "Flash {{Accel|Cost 7 ( (Yellow Core) (Yellow Core))}} During this turn, every opposing Spirit/Ultimate can't attack/block. After this effect resolves, put this card face-up onto the Removed Zone."
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -1478,7 +1512,8 @@
     "lv": [
      2,
      3
-    ]
+    ],
+    "raw": "[LV2][LV3] Holy Life (When Attacks) When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
    }
   ],
   "fxComplete": true
@@ -1563,7 +1598,8 @@
       "do": "CRUSH",
       "n": 3
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Discard three cards from the opposing decktop."
    },
    {
     "trigger": "ATTACKS",
@@ -1573,7 +1609,8 @@
       "n": "lv"
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "When Braved on the Left/Right Crush (When Attacks) Discard a number of cards from the opposing decktop equal to this Spirit's level."
    }
   ],
   "fxComplete": true

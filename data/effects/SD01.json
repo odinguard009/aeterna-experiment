@@ -25,7 +25,8 @@
       "do": "BP_PLUS",
       "n": 2000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) This Spirit gains +2000 BP."
    }
   ]
  },
@@ -85,7 +86,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Curse (When Attacks) Destroy an opposing Spirit that blocked at the end of battle."
    }
   ]
  },
@@ -104,7 +106,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Draw a card."
    },
    {
     "trigger": "BATTLE_WIN",
@@ -141,7 +144,8 @@
       "n": 1,
       "to": "anySpirit"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Put a core from the Void to any of your Spirits."
    },
    {
     "trigger": "SUMMONED",
@@ -155,7 +159,8 @@
       "costLe": 3,
       "both": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Exhaust every Cost 3 or less Spirit."
    }
   ],
   "fxComplete": true
@@ -250,7 +255,8 @@
       "do": "BP_PLUS",
       "n": 2000
      }
-    ]
+    ],
+    "raw": "[LV2] (When Blocks) This Spirit gains +2000 BP."
    }
   ]
  },
@@ -272,7 +278,8 @@
       "costLe": 1,
       "all": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Return every opposing Cost 1 or less Spirit to the Hand."
    }
   ]
  },
@@ -292,7 +299,8 @@
      "color": [
       "white"
      ]
-    }
+    },
+    "raw": "[LV2][LV3] All your White Spirits gain +1000 BP."
    }
   ]
  },
@@ -328,7 +336,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Once per turn, this Spirit refreshes."
    },
    {
     "trigger": "STATIC",
@@ -359,7 +368,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Once per turn, this Spirit refreshes."
    }
   ]
  },

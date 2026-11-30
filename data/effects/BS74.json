@@ -27,7 +27,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Draw a card. Then, by sending your (Soul Core) to any \"Contractor Ometeotl\" Grandwalker Nexus, +1 core to one of your Grandwalker Nexuses."
    },
    {
     "trigger": "ATTACKS",
@@ -62,7 +63,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Draw a card. Then, by sending your (Soul Core) to any \"Contractor Ometeotl\" Grandwalker Nexus, +1 core to one of your Grandwalker Nexuses."
    }
   ]
  },
@@ -145,7 +147,8 @@
      }
     ],
     "onceKey": "rv",
-    "sameName": true
+    "sameName": true,
+    "raw": "[LV2] (When Attacks) Destroy an opposing 5000 BP or less Spirit. If you control any \"Contractor Ometeotl\", this effect can't be prevented by opposing effects."
    },
    {
     "trigger": "ATTACKS",
@@ -157,7 +160,8 @@
       "do": "DESTROY",
       "bpLe": 5000
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Destroy an opposing 5000 BP or less Spirit. If you control any \"Contractor Ometeotl\", this effect can't be prevented by opposing effects."
    }
   ]
  },
@@ -180,7 +184,8 @@
       "do": "DESTROY",
       "bpLe": 7000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Your counter +1, and destroy an opposing 7000 BP or less Spirit. Then, (Once per Turn: Same Name) by sending your (Soul Core) to any \"Contractor Ometeotl\" Grandwalker Nexus, draw two cards."
    },
    {
     "trigger": "ATTACKS",
@@ -211,7 +216,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Your counter +1, and destroy an opposing 7000 BP or less Spirit. Then, (Once per Turn: Same Name) by sending your (Soul Core) to any \"Contractor Ometeotl\" Grandwalker Nexus, draw two cards."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -231,7 +237,8 @@
       "n": 3,
       "ignoreImmune": true
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) When your \"Lava Fish\" family Spirit/Ultimate attacks, you can send three cores from an opposing Grandwalker Nexus to the Void. This effect can't be prevented by opposing effects."
    }
   ]
  },
@@ -317,7 +324,8 @@
       ],
       "ask": true
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) By sending your (Soul Core) to any \"Contractor Ometeotl\" Grandwalker Nexus, +1 core to one of your Grandwalker Nexuses."
    }
   ]
  },
@@ -370,7 +378,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Your counter +1. Then, either destroy an opposing Nexus, or send three cores from an opposing Grandwalker Nexus to the Void. By sending your (Soul Core) to any \"Contractor Ometeotl\" Grandwalker Nexus, this \"Destruction Effect\"/\"Core Removal Effect\" can't be prevented by opposing effects."
    },
    {
     "trigger": "ATTACKS",
@@ -383,7 +392,8 @@
      {
       "do": "ATTACK_SPIRIT"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) You can target and attack an opposing Spirit/Ultimate. Also, if there is (Soul Core) on your \"Contractor Ometeotl\", draw two cards."
    },
    {
     "trigger": "ATTACKS",
@@ -399,7 +409,8 @@
        "soulOn": "Contractor Ometeotl"
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) You can target and attack an opposing Spirit/Ultimate. Also, if there is (Soul Core) on your \"Contractor Ometeotl\", draw two cards."
    }
   ]
  },
@@ -440,7 +451,8 @@
       "n": 2,
       "toAttacker": true
      }
-    ]
+    ],
+    "raw": "{{mirage|Cost 2 ( (Red Core))}} During Set (Your Attack Step) When your \"Lava Fish\" family Spirit/Ultimate attacks, you can send two cores, besides (Soul Core), from your Trash to that target."
    },
    {
     "trigger": "ACTIVATE",
@@ -466,7 +478,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "{{mirage|Cost 2 ( (Red Core))}} During Set (Your Attack Step) When your \"Lava Fish\" family Spirit/Ultimate attacks, you can send two cores, besides (Soul Core), from your Trash to that target."
    }
   ]
  },
@@ -518,7 +531,8 @@
       "bpRank": "lowest",
       "thenDraw": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Once per turn, by sending your (Soul Core) to any \"Contractor Ometeotl\" Grandwalker Nexus, this Spirit refreshes."
    },
    {
     "trigger": "ATTACKS",
@@ -546,7 +560,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Once per turn, by sending your (Soul Core) to any \"Contractor Ometeotl\" Grandwalker Nexus, this Spirit refreshes."
    }
   ]
  },
@@ -627,7 +642,8 @@
        "soulOn": "Contractor Ometeotl"
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (Start of Your Attack Step) Besides (Soul Core), send up to five cores from your Trash to any \"Lava Fish\" family Spirits/ Ultimates/ Nexuses."
    },
    {
     "trigger": "ATTACKS",
@@ -649,7 +665,8 @@
        "soulOn": "Contractor Ometeotl"
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (Start of Your Attack Step) Besides (Soul Core), send up to five cores from your Trash to any \"Lava Fish\" family Spirits/ Ultimates/ Nexuses."
    },
    {
     "trigger": "START_ATTACK",
@@ -668,7 +685,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (Start of Your Attack Step) Besides (Soul Core), send up to five cores from your Trash to any \"Lava Fish\" family Spirits/ Ultimates/ Nexuses."
    }
   ]
  },
@@ -699,7 +717,8 @@
       "bpLe": 7000,
       "bpCounter": 1000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can destroy up to three opposing 7000 BP or less Spirit. For each counter you have, increase the limit of this \"BP Destruction effect\" by +1000."
    },
    {
     "trigger": "ATTACKS",
@@ -712,7 +731,8 @@
       "do": "DRAW",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Draw two cards. Then, once per turn, if you have seven counters or more, this Spirit can refresh."
    },
    {
     "trigger": "ATTACKS",
@@ -730,7 +750,8 @@
        "counterGe": 7
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Draw two cards. Then, once per turn, if you have seven counters or more, this Spirit can refresh."
    }
   ]
  },
@@ -967,7 +988,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Depleted/Destroyed by the Opponent) Put a core from the Void to your Reserve."
    }
   ]
  },
@@ -1083,7 +1105,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks/Blocks) Put a core from the Void to this Spirit."
    }
   ],
   "fxComplete": false,
@@ -1154,7 +1177,8 @@
       "token": "BS73-T001",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Including being in Soul State, if you control any \"Contractor Yum-Kaax\", you can send out one of your \"Fungal Bed\" Tokens. Then, (Once per Turn: Same Name) you can put one core from the Void each to three of your \"Fungal Bed\"."
    },
    {
     "trigger": "SUMMONED",
@@ -1170,7 +1194,8 @@
       "do": "VOID_TO_BEDS",
       "n": 3
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Including being in Soul State, if you control any \"Contractor Yum-Kaax\", you can send out one of your \"Fungal Bed\" Tokens. Then, (Once per Turn: Same Name) you can put one core from the Void each to three of your \"Fungal Bed\"."
    }
   ],
   "handUnaffected": true,
@@ -1210,7 +1235,8 @@
       "do": "HEAVY_EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "Flash - {{Mani|\"Contractor Yum-Kaax\" & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
    },
    {
     "trigger": "SUMMONED",
@@ -1229,7 +1255,8 @@
     ],
     "if": {
      "controlName": "Contractor Yum-Kaax"
-    }
+    },
+    "raw": "Flash - {{Mani|\"Contractor Yum-Kaax\" & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -1243,7 +1270,8 @@
       "do": "HEAVY_EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) You can put two cores from the Void to any of your Spirits. Then, once per turn, you can refresh one of your Spirits."
    },
    {
     "trigger": "ATTACKS",
@@ -1262,7 +1290,8 @@
     ],
     "if": {
      "controlName": "Contractor Yum-Kaax"
-    }
+    },
+    "raw": "[LV2] (When Attacks) You can put two cores from the Void to any of your Spirits. Then, once per turn, you can refresh one of your Spirits."
    },
    {
     "trigger": "ATTACKS",
@@ -1276,7 +1305,8 @@
       "n": 2,
       "to": "anySpirit"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) You can put two cores from the Void to any of your Spirits. Then, once per turn, you can refresh one of your Spirits."
    },
    {
     "trigger": "ATTACKS",
@@ -1289,7 +1319,8 @@
      {
       "do": "REFRESH_SPIRIT"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) You can put two cores from the Void to any of your Spirits. Then, once per turn, you can refresh one of your Spirits."
    }
   ],
   "manifest": {
@@ -1369,7 +1400,8 @@
       "n": 3,
       "to": "anySpirit"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks/Blocks) You can put three cores from the Void to one of your Spirits."
    }
   ],
   "fxComplete": true
@@ -1479,7 +1511,8 @@
       }
      }
     ],
-    "alsoBlocks": true
+    "alsoBlocks": true,
+    "raw": "(Flash) Contract Advent: Awakened Dragon (Your Turn) By sending your Soul Core to the Trash, stack this from your Hand onto your target Spirit. [LV1][LV2] (When Attacks/Blocks) You can reveal a card from your decktop. If that is \"Contractor Mitra\", or an \"Awakened Dragon\" family card, you can let it enter Soul State. Return any remaining cards to the deckbottom. When you let cards enter Soul State via this effect, you can put a core from the Void to this Spirit."
    }
   ],
   "fxComplete": true,
@@ -1524,7 +1557,8 @@
       "rest": "trash"
      }
     ],
-    "alsoAdvent": true
+    "alsoAdvent": true,
+    "raw": "(Flash) Contract Advent: Awakened Dragon & C2 or more (Either Attack Step) By sending your Soul Core to the Trash, stack this from your Hand onto your target Spirit. [LV1][LV2] (When Summoned/Advents) You can reveal three cards from your decktop. Among them, you can let one of the \"Awakened Dragon\" family cards enter Soul State. Discard any remaining cards. [LV2] (Once per Turn: Same Name) You can let an \"Awakened Dragon\" family card, or a \"Contractor Mitra\" revealed from deck by this Spirit's effect enter Soul State."
    }
   ],
   "fxComplete": true,
@@ -1567,7 +1601,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) By returning one of your \"Awakened Dragon\" family cards that is in Soul State to your Hand, +1 core to one of your \"Contractor Mitra\" Grandwalker Nexuses. [LV2] (Your Attack Step) When your \"Awakened Dragon\" family Spirit/Ultimate attacks, you can return an opposing Spirit/Nexus with a cost equal or inferior to that target's to the Hand."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -1684,7 +1719,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "During your Main Step, you can set this card from Soul State. Mirage COST 2 (you can set this card from your Hand). During Set: When your \"Contractor Mitra\" enters Soul State, you can pay one cost to summon this Mirage. Also, while you control only one \"Contractor Mitra\" Grandwalker Nexus, that target can not be destroyed nor have its cores moved by opposing effects. [LV1][LV2] (When Summoned) You can pay one cost to summon/deploy one of your \"Awakened Dragon\"/\"Hindida\" family cards from Soul State."
    }
   ],
   "mirageNexus": {
@@ -1740,7 +1776,8 @@
        "soulGe": 3
       }
      }
-    ]
+    ],
+    "raw": "(Flash) Contract Advent: Awakened Dragon & C3 or more (Either Attack Step) By sending your Soul Core to the Trash, stack this from your Hand onto your target Spirit. [LV1][LV2][LV3] (When Advents/Attacks) You can send all cores from an opposing Grandwalker Nexus to the Void. Then, if you have three or more cards in Soul State, you can return an opposing Spirit/Nexus to the deckbottom. [LV3] (When Attacks/Blocks) Once per turn, this Spirit refreshes."
    },
    {
     "trigger": "ATTACKS",
@@ -1753,7 +1790,8 @@
       "do": "REFRESH"
      }
     ],
-    "alsoBlocks": true
+    "alsoBlocks": true,
+    "raw": "(Flash) Contract Advent: Awakened Dragon & C3 or more (Either Attack Step) By sending your Soul Core to the Trash, stack this from your Hand onto your target Spirit. [LV1][LV2][LV3] (When Advents/Attacks) You can send all cores from an opposing Grandwalker Nexus to the Void. Then, if you have three or more cards in Soul State, you can return an opposing Spirit/Nexus to the deckbottom. [LV3] (When Attacks/Blocks) Once per turn, this Spirit refreshes."
    }
   ],
   "fxComplete": true,
@@ -1830,7 +1868,8 @@
       }
      }
     ],
-    "alsoBlocks": true
+    "alsoBlocks": true,
+    "raw": "When summoning this card, you can also reduce the cost with symbols of your cards in Soul State. [LV2][LV3] (When Attacks/Blocks) Return an opposing Spirit/Ultimate to the deckbottom. When this effect returns, this Spirit can refresh. [LV3] (Your Attack Step) While your \"Awakened Dragon\" family Spirit/Ultimate is attacking, the opponent can not end the Attack Step via effects."
    },
    {
     "trigger": "STATIC",
@@ -1967,7 +2006,8 @@
       },
       "rest": "bottom"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (Your Turn) Besides drawing, when your Hand increases via your effects, the opponent can't activate any \"when Hand increases\" effects."
    },
    {
     "trigger": "STATIC",
@@ -2032,7 +2072,8 @@
       "to": "deckBottom",
       "lvTop": "max"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks/Blocks) You can return an opposing Spirit/Ultimate with the highest level to the deckbottom."
    },
    {
     "trigger": "BLOCKS",
@@ -2158,7 +2199,8 @@
       "draw": 2,
       "discard": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can deploy up to one Cost 4 or less \"Heavenly Demon King\"/\"Vassal\" family Nexus card from your Hand/Trash, without paying the cost. After this effect resolves, you can draw two cards. When you've done so, discard two cards from your Hand."
    },
    {
     "trigger": "ALLY_SUMMONED",
@@ -2176,7 +2218,8 @@
       "do": "DESTROY_PIERCE_ARMOR",
       "costLe": 4
      }
-    ]
+    ],
+    "raw": "[LV2] When your Nexus is deployed, if you control any \"Contractor Dairokuten Maou\", destroy an opposing Cost 4 or less Spirit. This effect can only be prevented by \"Armor\"-named effects."
    }
   ]
  },
@@ -2236,7 +2279,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks/Blocks) You can summon a \"BirdBeastForceFighter NumberTen Mez\" from your Hand/Trash by paying one cost."
    },
    {
     "trigger": "ATTACKS",
@@ -2270,7 +2314,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks/Blocks) You can summon a \"BirdBeastForceFighter NumberTen Mez\" from your Hand/Trash by paying one cost."
    },
    {
     "trigger": "BLOCKS",
@@ -2473,7 +2518,8 @@
       },
       "rest": "either"
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) You can reveal three cards from your decktop. Among them, add a \"Scalostle\"/\"Celtica\" family card to the Hand. Return any remaining cards to either the decktop or deckbottom."
    },
    {
     "trigger": "STATIC",
@@ -2595,7 +2641,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1] (Opposing Turn) (Can't Stack) When the opposing Hand increases via an opposing effect, you can destroy this Nexus. When you've done so, for each card increased, the opponent shows and returns a card from their Hand to the deckbottom."
    }
   ]
  },
@@ -2630,7 +2677,8 @@
       "rest": "bottom"
      }
     ],
-    "noStack": true
+    "noStack": true,
+    "raw": "(Can't Stack) When this card enters Soul State, you can deploy it. [LV1][LV2] (Opposing Turn) When the opposing Hand increases via an opposing effect, if you have five or less cards in Soul State, you can reveal a card from your decktop. If that's \"Contractor Mitra\", or an \"Awakened Dragon\" family card, you can let it enter Soul State. Return any remaining card to the deckbottom. [LV2] The effects of opposing Spirits/Ultimates returned to the Hand/Deck via your \"Awakened Dragon\" family \"Hand/Deck Returning\" effects can't activate."
    },
    {
     "trigger": "STATIC",
@@ -3017,7 +3065,8 @@
       "do": "CONTRACT_SKILL_RUN",
       "name": "Contractor Morrigan"
      }
-    ]
+    ],
+    "raw": "Type: Field Flash - (It can be activated while on Field) █ (Once per Turn: Same Name, can't use in Main Step) By discarding this card, immediately activate a Contract Skill written on a \"Contractor Morrigan\" Grandwalker Nexus you control, ignoring \"once per turn\", and treating the cores as being sent to the Void."
    }
   ],
   "magic": {
@@ -3068,7 +3117,8 @@
       "bpLe": 90000,
       "noFx": true
      }
-    ]
+    ],
+    "raw": "[LV3][LV4][LV5] (When Attacks) For each LV this Ultimate has, destroy an opposing Spirit/Ultimate, and the effects of the destroyed targets can't activate."
    },
    {
     "trigger": "ATTACKS",
@@ -3167,7 +3217,8 @@
      {
       "do": "BOUNCE_ALL_OTHERS"
      }
-    ]
+    ],
+    "raw": "[LV3][LV4][LV5] (When Summoned) (Once per Turn: Same Name) You can return all other Spirits/Ultimates to the deckbottom."
    },
    {
     "trigger": "STATIC",
@@ -3580,7 +3631,8 @@
        "viaEffect": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to any of your Spirits. Also, when summoned via an effect, your counter +1, and refresh a \"Ninja Gale\" family Spirit you control."
    }
   ]
  },
@@ -3699,7 +3751,8 @@
       "do": "SYMBOL_ATTACKER_PLUS",
       "color": "green"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (Your Attack Step) While your \"Fungal Tree\" family Spirit is attacking, besides (Soul Core), the opponent can't move cores from their Field/Grandwalker Nexuses. Also, if you have ten counters or more, that Spirit gains an extra Green symbol."
    }
   ]
  },
@@ -3819,7 +3872,8 @@
      {
       "do": "USE_SELF_FLASH"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) You can activate the Flash effect written on this Spirit, without paying the cost."
    }
   ]
  },
@@ -3893,7 +3947,8 @@
       "do": "DESTROY",
       "bpLe": 30000
      }
-    ]
+    ],
+    "raw": "[LV3][LV4][LV5] (When Summoned/Attacks) You can destroy an opposing 30000 BP or less Spirit/Ultimate. This effect can't be prevented by opposing effects. Soul Drive If you banish the Soul Core on this Ultimate from the game, instead, destroy every opposing Spirit/Ultimate, and if it's your Attack Step, for each target destroyed, send an opposing Life to the Reserve. (Max. 3) This \"Destruction Effect\" can't be prevented by opposing effects."
    },
    {
     "trigger": "ATTACKS",
@@ -3908,7 +3963,8 @@
       "do": "DESTROY",
       "bpLe": 30000
      }
-    ]
+    ],
+    "raw": "[LV3][LV4][LV5] (When Summoned/Attacks) You can destroy an opposing 30000 BP or less Spirit/Ultimate. This effect can't be prevented by opposing effects. Soul Drive If you banish the Soul Core on this Ultimate from the game, instead, destroy every opposing Spirit/Ultimate, and if it's your Attack Step, for each target destroyed, send an opposing Life to the Reserve. (Max. 3) This \"Destruction Effect\" can't be prevented by opposing effects."
    }
   ],
   "residual": [
@@ -3951,7 +4007,8 @@
       "n": 2,
       "symbols": 3
      }
-    ]
+    ],
+    "raw": "S Un Flash - (Either Attack Step) (Once per Turn: Same Name) By putting your Soul Core from your \"Contractor Ometeotl\" Grandwalker Nexus to this card, summon this card from the Hand, treating all summon costs as being paid."
    },
    {
     "trigger": "ATTACKS",
@@ -4061,7 +4118,8 @@
        "color": "white"
       }
      }
-    ]
+    ],
+    "raw": "[LV4][LV5] (When Attacks/Blocks) You can reveal two cards from your decktop. Among them, you can let up to a total of two \"Contractor Mitra\" and \"Awakened Dragon\" family cards enter Soul State. Return any remaining cards to the deckbottom."
    },
    {
     "trigger": "ATTACKS",
@@ -4087,7 +4145,8 @@
       },
       "upTo": 2
      }
-    ]
+    ],
+    "raw": "[LV4][LV5] (When Attacks/Blocks) You can reveal two cards from your decktop. Among them, you can let up to a total of two \"Contractor Mitra\" and \"Awakened Dragon\" family cards enter Soul State. Return any remaining cards to the deckbottom."
    }
   ]
  }

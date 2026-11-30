@@ -14,7 +14,8 @@
      {
       "do": "ULTRA_CLASH"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Ultra Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
    }
   ]
  },
@@ -37,7 +38,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Depleted/Destroyed by the Opponent) Put two cores from the Void to your Reserve."
    }
   ]
  },
@@ -68,7 +70,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Put a core from the Void each to this Spirit and another \"Devotee\"/\"Concluser\" family Spirit you control."
    }
   ]
  },

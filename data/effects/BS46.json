@@ -14,7 +14,8 @@
     "per": {
      "type": "Spirit",
      "family": "Emperor Beast"
-    }
+    },
+    "raw": "[LV1][LV2][LV3] For each \"Emperor Beast\" family Spirit you control, this Spirit gains +2000 BP."
    },
    {
     "trigger": "ATTACKS",
@@ -28,7 +29,8 @@
       "do": "DESTROY",
       "bpLe": 5000
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) You can destroy an opposing 5000 BP or less Spirit."
    }
   ],
   "fxComplete": false,
@@ -51,7 +53,8 @@
       "do": "DESTROY",
       "bpLeSelf": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing Spirit/Ultimate with BP equal or inferior to this Spirit's."
    },
    {
     "trigger": "STATIC",
@@ -108,7 +111,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed by the Opponent) Exhaust an opposing Spirit."
    }
   ],
   "fxComplete": true
@@ -155,7 +159,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put one core from the Void to this Spirit."
    }
   ],
   "fxComplete": false,
@@ -178,7 +183,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put one core from the Void to this Spirit."
    }
   ],
   "fxComplete": false,
@@ -203,7 +209,8 @@
       "do": "OPP_REMOVE_HAND_RANDOM",
       "thenVoidSelf": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a random card from the opposing Hand onto their Removed Zone, and when any Spirit card/Ultimate card is put, put two cores from the Void to this Spirit."
    }
   ]
  },
@@ -275,7 +282,8 @@
       "do": "REFRESH_SPIRIT",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed/Depleted by the Opponent) Refresh a Spirit you control."
    }
   ]
  },
@@ -327,7 +335,8 @@
      "colors": [
       "white"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] For each White Spirit you control, this Spirit gains +1000 BP."
    },
    {
     "trigger": "ATTACKS",
@@ -342,7 +351,8 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks/Blocks) Return an opposing Spirit with BP equal or inferior to this Spirit's to the Hand."
    }
   ],
   "fxComplete": true
@@ -460,7 +470,8 @@
       },
       "rest": "bottom"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can reveal three cards from your decktop. Add an \"Antarc\"-named card among them to the Hand. Return any remaining cards to the deckbottom in any order."
    },
    {
     "trigger": "ALLY_SUMMONED",
@@ -484,7 +495,8 @@
       "n": 1
      }
     ],
-    "sameName": true
+    "sameName": true,
+    "raw": "[LV2][LV3] (Your Main Step) When your \"Investigator\" family Spirit is summoned, draw a card. This effect can only be used once per turn."
    }
   ]
  },
@@ -520,7 +532,8 @@
     "per": {
      "type": "Spirit",
      "family": "Imaginary Beast"
-    }
+    },
+    "raw": "[LV2] For each \"Imaginary Beast\" family Spirit you control, this Spirit gains +3000 BP."
    }
   ],
   "fxComplete": false,
@@ -560,7 +573,8 @@
       "do": "OPP_NO_MAGIC",
       "color": "White"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) The opponent can't use White Magic cards."
    },
    {
     "trigger": "STATIC",
@@ -1020,7 +1034,8 @@
       "targets": 1,
       "each": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) If you control any \"Antarc\"-named Ultimate/Nexus, send a core from any opposing Spirit to their Reserve."
    }
   ]
  },
@@ -1059,7 +1074,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (Your End Step) Refresh all your \"Investigator\" family Spirits."
    }
   ]
  },
@@ -1180,7 +1196,8 @@
        "family": "Investigator"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your Attack Step) When your \"Investigator\" family Spirit attacks, destroy an opposing Spirit with a cost equal or inferior to the number of \"Investigator\" family Spirits you control."
    },
    {
     "trigger": "STATIC",
@@ -1234,7 +1251,8 @@
        "selfSoul": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed by the Opponent) Put a core from the Void to any of your Purple-only Grandwalker Nexus. Also, if (Soul Core) is on this Spirit, draw a card."
    }
   ]
  },
@@ -1253,7 +1271,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can draw a card."
    }
   ],
   "fxComplete": true
@@ -1473,7 +1492,8 @@
       "max": 6,
       "fresh": true
      }
-    ]
+    ],
+    "raw": "{{gs|3}} [LV1][LV2] Flash - (Either Attack Step) (Send three cores from this Nexus to the Void) Refresh either a Cost 7 or less Ultimate you control, or an \"Investigator\" family Spirit you control, and put a core from the Void to the refreshed Ultimate/Spirit."
    },
    {
     "trigger": "ALLY_SUMMONED",
@@ -1536,7 +1556,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "{{gs|3}} [LV1][LV2] Flash - (Either Attack Step) (Send three cores from this Nexus to the Void) Refresh either a Cost 7 or less Ultimate you control, or an \"Investigator\" family Spirit you control, and put a core from the Void to the refreshed Ultimate/Spirit."
    },
    {
     "trigger": "STATIC",

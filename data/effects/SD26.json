@@ -13,7 +13,8 @@
       "do": "BP_PLUS",
       "n": 3000
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) This Spirit gains +3000 BP."
    }
   ]
  },
@@ -33,7 +34,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Draw a card."
    },
    {
     "trigger": "STATIC",
@@ -47,7 +49,8 @@
      "name": [
       "Ryuuman"
      ]
-    }
+    },
+    "raw": "[LV2][LV3] All your \"Ryuuman\"-named Spirits/Ultimates gain +1000 BP."
    }
   ]
  },
@@ -67,7 +70,8 @@
       "do": "DESTROY",
       "bpLeSelf": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing Spirit with a BP equal or inferior to this Spirit's."
    }
   ]
  },

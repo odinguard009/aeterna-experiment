@@ -112,7 +112,8 @@
        "perCounter": 1000
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can destroy any number of opposing Spirits up to a total of 10000 BP. For each counter you have, increase the limit of this \"BP Destruction effect\" by +1000."
    },
    {
     "trigger": "STATIC",
@@ -175,7 +176,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) By discarding a card from your Hand, draw a card."
    },
    {
     "trigger": "DESTROYED",
@@ -197,7 +199,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) (Once per Turn: Same Name) Your counters +2. Then, you can return a \"The PartnerMusha Oboro\" from your Trash to the Hand."
    }
   ],
   "fxComplete": true
@@ -257,7 +260,8 @@
        "counterGe": 5
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) If you have five counters or more, heavy exhaust an opposing Spirit."
    }
   ],
   "fxComplete": false,
@@ -326,7 +330,8 @@
       "kind": "spirit",
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Return an opposing exhausted Spirit to the deckbottom."
    }
   ],
   "fxComplete": false,
@@ -354,7 +359,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Exhaust an opposing Spirit, and put a core from the Void to this Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -371,7 +377,8 @@
       "costLe": 3,
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Return an opposing exhausted Cost 3 or less Spirit to the deckbottom."
    }
   ],
   "fxComplete": false,
@@ -396,7 +403,8 @@
       "kind": "any",
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Return an opposing exhausted Spirit/Nexus to the deckbottom."
    }
   ],
   "fxComplete": false,
@@ -445,7 +453,8 @@
       "kind": "spirit",
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Return an opposing Cost 3 or less Spirit to the Hand."
    }
   ],
   "fxComplete": false,
@@ -723,7 +732,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Your counter +2. Then, destroy an opposing Spirit/Ultimate with the lowest cost."
    }
   ],
   "fxComplete": false,

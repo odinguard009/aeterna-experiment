@@ -19,7 +19,8 @@
       "do": "VOID_TO_TRASH",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to your Trash."
    }
   ],
   "fxComplete": true
@@ -41,7 +42,8 @@
       "n": 1,
       "costLe": 4
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can target an opposing Cost 4 or less Spirits. Exhaust it."
    },
    {
     "trigger": "STATIC",
@@ -88,7 +90,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Besides this Spirit, you can target an \"Armored Fish\" family Spirit you control. Put a core from the Void to it. Then, if you control any exhausted \"Armored Fish\" family Spirit, you can target one of your Spirits. Refresh it."
    }
   ]
  },
@@ -151,7 +154,8 @@
       "n": 1,
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) You can target an opposing Cost 3 or less Spirit. Exhaust it."
    }
   ],
   "fxComplete": true
@@ -177,7 +181,8 @@
       },
       "pay": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Reveal three cards from your decktop. Among them, you can summon/deploy a Cost 3 or less \"Armored Fish\" family card. Return any remaining cards to the deckbottom in any order."
    },
    {
     "trigger": "BLOCKS",
@@ -190,7 +195,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Blocks) You can target an opposing Spirit. Exhaust it."
    }
   ],
   "fxComplete": true
@@ -240,7 +246,8 @@
       },
       "drawEach": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release){{Invoke|Main}} (Once Per Turn) Show a Cost 4 or less \"Armored Fish\" family card from your Hand to the opponent. Return it to the deckbottom ▶ Draw a card."
    }
   ]
  },
@@ -260,7 +267,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Deployed) You can target an opposing Spirit. Exhaust it."
    },
    {
     "trigger": "START_MAIN",
@@ -374,7 +382,8 @@
       "n": 1,
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) You can target an opposing exhausted Spirit. Heavy exhaust it."
    },
    {
     "trigger": "ALLY_BATTLE_END",
@@ -388,7 +397,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV2] (During Attack) (Once Per Turn)"
    }
   ]
  },
@@ -418,7 +428,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target up to two \"Armored Fish\" family Spirits you control. During this turn, they gain +3000 BP."
    },
    {
     "trigger": "ACTIVATE",
@@ -442,7 +453,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Your Attack Step) {{Invoke|Flash}} (Once Per Turn) Besides this Spirit, target an \"Armored Fish\" family Spirit you control. Refresh it."
    }
   ]
  }

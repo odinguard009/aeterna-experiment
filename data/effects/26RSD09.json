@@ -38,7 +38,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) If you control any \"Purgatory Wings\" family Spirit, draw a card."
    }
   ],
   "fxComplete": true
@@ -70,7 +71,8 @@
        "handLe": 5
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) If your Hand is five or less, draw a card."
    }
   ],
   "fxComplete": true
@@ -102,7 +104,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) If (soul core) was used to pay for the summon cost, target one of your \"Purgatory Wings\" family Spirits. During this turn, give it +2000 BP."
    },
    {
     "trigger": "STATIC",
@@ -136,7 +139,8 @@
        "costLe": 4
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) You can target a Cost 4 or less \"Red Cloud\" family Spirit card in your Trash. Return it to your Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -158,7 +162,8 @@
        "soulInTrash": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Target an opposing 3000 BP or less Spirit. Destroy it. If the (Soul Core) is in your Trash, the targeting BP becomes 4000 or less instead."
    }
   ]
  },
@@ -193,7 +198,8 @@
        "prev": false
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target an opposing 3000 BP or less Spirit. Destroy it. If you control any \"Purgatory Wings\" family Spirit, target two Spirits instead."
    }
   ]
  },
@@ -227,7 +233,8 @@
        "soulInTrash": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) If the (Soul Core) is in your Trash, target an opposing 5000 BP or less Spirit. Destroy it."
    }
   ],
   "fxComplete": true
@@ -269,7 +276,8 @@
       "n": 3000,
       "to": "pick"
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) {{Invoke|Flash}} Send your (Soul Core) to the Trash ▶ Target one of your Spirits. During this turn, give it +3000 BP."
    }
   ]
  },
@@ -303,7 +311,8 @@
       "do": "DESTROY",
       "bpLe": 5000
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed) Target an opposing 5000 BP or less Spirit. Destroy it."
    }
   ],
   "fxComplete": true
@@ -452,7 +461,8 @@
        "soulPaid": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target an opposing 6000 BP or less Spirit. Destroy it. If (soul core) was used to pay for the summon cost, target two Spirits instead."
    },
    {
     "trigger": "ALLY_BATTLE_END",
@@ -472,7 +482,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (During Attack) At the end of battle, you can target another \"Purgatory Wings\" family Spirit you control. Send up to two cores from this Spirit to it."
    }
   ],
   "mechanics": [

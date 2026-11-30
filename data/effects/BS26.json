@@ -13,7 +13,8 @@
       "do": "DESTROY",
       "bpLe": 6000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Blocks) Destroy an opposing 6000 BP or less Spirit."
    }
   ],
   "fxComplete": false,
@@ -36,7 +37,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Draw a card."
    }
   ],
   "fxComplete": false,
@@ -58,7 +60,8 @@
       "do": "DESTROY",
       "bpLe": 4000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Destroy an opposing 4000 BP or less Spirit."
    }
   ],
   "fxComplete": false,
@@ -81,7 +84,8 @@
       "bpLeSelf": true
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "When Braved [LV2][LV3] (When Brave Attacks) Destroy an opposing Spirit with BP equal or inferior to this Spirit's."
    }
   ],
   "fxComplete": false,
@@ -103,7 +107,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Draw 1 card from your deck."
    },
    {
     "trigger": "ATTACKS",
@@ -117,7 +122,8 @@
       "n": 1
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "[When Braved] [LV2] (When Battles) Draw 1 card from your deck."
    }
   ],
   "fxComplete": true
@@ -144,7 +150,8 @@
        "hasSymbol": "white"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) The opponent can't activate their Burst. {{Rush|White}} (While you have a White symbol, the following effect activates next) : Return an opposing Cost 3 or less Spirit to the Hand."
    }
   ],
   "fxComplete": true
@@ -183,7 +190,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Exhaust an opposing Spirit."
    }
   ],
   "fxComplete": false,
@@ -231,7 +239,8 @@
       "costLe": 4
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "When Braved [LV2] (When Brave Attacks) Return an opposing Cost 4 or less Spirit to the Hand."
    }
   ],
   "fxComplete": true
@@ -295,7 +304,8 @@
       "do": "DRAW",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When destroyed by the opponent) If you control a \"Diva\" family Spirit, draw two cards."
    }
   ]
  },
@@ -351,7 +361,8 @@
        "utHit": true
       }
      }
-    ]
+    ],
+    "raw": "Ultimate Trigger [LV4][LV5] (When Attacks) When Ultimate Trigger hits, draw two cards."
    },
    {
     "trigger": "STATIC",
@@ -364,7 +375,8 @@
      3,
      4,
      5
-    ]
+    ],
+    "raw": "[LV3][LV4][LV5] Ignore the summon conditions of all your originally Cost 7 or less Ultimate cards. All your Ultimate symbols are also treated as Red symbols."
    },
    {
     "trigger": "STATIC",
@@ -428,7 +440,8 @@
        "utHit": true
       }
      }
-    ]
+    ],
+    "raw": "Ultimate Trigger [LV4] (When Attacks) When Ultimate Trigger hits, put two cores from the Void to your Reserve."
    },
    {
     "trigger": "STATIC",
@@ -440,7 +453,8 @@
     "lv": [
      3,
      4
-    ]
+    ],
+    "raw": "[LV3][LV4] Ignore the summon conditions of all your originally Cost 7 or less Ultimate cards. All your Ultimate symbols are also treated as Green symbols."
    },
    {
     "trigger": "STATIC",
@@ -481,7 +495,8 @@
      3,
      4,
      5
-    ]
+    ],
+    "raw": "[LV3][LV4][LV5] Ignore the summon conditions of all your originally Cost 7 or less Ultimate cards. All your Ultimate symbols are also treated as White symbols."
    },
    {
     "trigger": "STATIC",
@@ -518,7 +533,8 @@
        "utHit": true
       }
      }
-    ]
+    ],
+    "raw": "Ultimate Trigger [LV4][LV5] (When Blocks) When Ultimate Trigger hits, put a core from the Void to this Ultimate, and refresh this Ultimate. utb"
    }
   ]
  },
@@ -552,7 +568,8 @@
        "utHit": true
       }
      }
-    ]
+    ],
+    "raw": "Ultimate Trigger [LV4][LV5] (When Attacks) When Ultimate Trigger hits, put a core from the Void to your Life."
    },
    {
     "trigger": "STATIC",
@@ -565,7 +582,8 @@
      3,
      4,
      5
-    ]
+    ],
+    "raw": "[LV3][LV4][LV5] Ignore the summon conditions of all your originally Cost 7 or less Ultimate cards. All your Ultimate symbols are also treated as Yellow symbols."
    },
    {
     "trigger": "STATIC",
@@ -607,7 +625,8 @@
      3,
      4,
      5
-    ]
+    ],
+    "raw": "[LV3][LV4][LV5] Ignore the summon conditions of all your originally Cost 7 or less Ultimate cards. All your Ultimate symbols are also treated as Blue symbols."
    },
    {
     "trigger": "STATIC",
@@ -647,7 +666,8 @@
        "utHit": true
       }
      }
-    ]
+    ],
+    "raw": "Ultimate Trigger [LV4][LV5] (When Attacks) When Ultimate Trigger hits, by destroying an opposing Cost 5 or less Spirit, put a core from Void to your Reserve."
    }
   ]
  },
@@ -666,7 +686,8 @@
       "n": 5000
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "[When Braved] (When Brave Attacks) This Spirit gains +5000 BP."
    }
   ],
   "fxComplete": false,
@@ -720,7 +741,8 @@
       "each": 1,
       "costLe": 6
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Send a core from an opposing Cost 6 or less Spirit/Ultimate to their Reserve."
    }
   ]
  },

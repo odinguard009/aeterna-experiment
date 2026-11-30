@@ -15,7 +15,8 @@
       "n": 3000,
       "to": "pick"
      }
-    ]
+    ],
+    "raw": "Flash - {{Accel|Cost 1}} During this turn, give a Spirit +3000 BP. After this effect resolves, put this card face-up onto the Removed Zone."
    }
   ]
  },
@@ -58,7 +59,8 @@
       "do": "DESTROY_ANY",
       "kind": "nexus"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can destroy a Nexus."
    }
   ]
  },
@@ -78,7 +80,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can draw a card."
    }
   ]
  },
@@ -132,7 +135,8 @@
       "n": 3000,
       "to": "pick"
      }
-    ]
+    ],
+    "raw": "Flash - {{Accel|Cost 1}} During this turn, give a Spirit +3000 BP. After this effect resolves, put this card face-up onto the Removed Zone."
    }
   ]
  },
@@ -187,7 +191,8 @@
       "do": "OPP_DISCARD",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) The opponent discards a card from their Hand."
    }
   ]
  },
@@ -210,7 +215,8 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "Flash - {{Accel|Cost 4 ( (White Core) (White Core))}} Return an opposing Spirit to the Hand. After this effect resolves, put this card face-up onto the Removed Zone."
    }
   ]
  },
@@ -230,7 +236,8 @@
       "n": 3000,
       "to": "pick"
      }
-    ]
+    ],
+    "raw": "Flash - {{Accel|Cost 1}} During this turn, give a Spirit +3000 BP. After this effect resolves, put this card face-up onto the Removed Zone."
    }
   ]
  }

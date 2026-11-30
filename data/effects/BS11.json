@@ -13,7 +13,8 @@
       "do": "DESTROY",
       "bpLe": 4000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Destroy an opposing 4000 BP or less Spirit."
    }
   ],
   "fxComplete": true
@@ -60,7 +61,8 @@
       "do": "BP_PLUS",
       "n": 2000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) This Spirit gains +2000 BP."
    },
    {
     "trigger": "STATIC",
@@ -98,7 +100,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "When your \"Sun\"-named Spirit is summoned, you can summon this Spirit card from the Trash, without paying the cost."
    }
   ],
   "fxComplete": false,
@@ -121,7 +124,8 @@
       "bpLe": 5000,
       "thenDraw": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Destroy an opposing 5000 BP or less Spirit. When this effect destroys any opposing Spirit, draw a card."
    }
   ],
   "fxComplete": true
@@ -151,7 +155,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Draw a card."
    }
   ],
   "fxComplete": true
@@ -188,7 +193,8 @@
       "targets": 2,
       "each": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed) Send one core each from two opposing Spirits to their Reserve."
    }
   ]
  },
@@ -219,7 +225,8 @@
       "targets": 1,
       "each": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Send one core from any opposing Spirits to their Reserve."
    },
    {
     "trigger": "DESTROYED",
@@ -231,7 +238,8 @@
      {
       "do": "DESTROY_BRAVE"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Destroyed) Destroy a Brave on an opposing Brave Spirit."
    }
   ],
   "fxComplete": true
@@ -283,7 +291,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to your Reserve. Also, put a core from the Void to another \"Astral Soul\" family Spirit you control."
    }
   ]
  },
@@ -316,7 +325,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to your Reserve."
    }
   ],
   "fxComplete": true
@@ -336,7 +346,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] When your opponent draws a card from their deck, refresh this spirit."
    }
   ]
  },
@@ -374,7 +385,8 @@
        "keyword": "High Speed"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Refresh two of your Spirits with High Speed."
    }
   ],
   "fxComplete": true
@@ -492,7 +504,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (Opposing Attack Step) When an opposing Spirit attacks, exhaust an opposing Spirit."
    }
   ],
   "fxComplete": true
@@ -592,7 +605,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Holy Life (When Attacks) When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
    }
   ],
   "fxComplete": false,
@@ -613,7 +627,8 @@
       "do": "DRAW",
       "n": 3
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed) Draw three cards."
    }
   ],
   "fxComplete": false,
@@ -638,7 +653,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Brilliance (When Attacks) At the end of battle, return every Magic card you used during this battle to your Hand."
    },
    {
     "trigger": "MAGIC_USED",
@@ -675,7 +691,8 @@
       "do": "MILL_OPP",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Discard two cards from the opposing decktop."
    }
   ]
  },
@@ -697,7 +714,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard a number of cards equal to this Spirit's level from opposing decktop."
    },
    {
     "trigger": "STATIC",
@@ -782,7 +800,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard a number of cards from the opposing decktop equal to this Spirit's level."
    },
    {
     "trigger": "SUMMONED",
@@ -797,7 +816,8 @@
       "n": 3,
       "perKeyword": "Crush"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) For each of your Spirits with Crush, discard three cards from the opposing decktop."
    }
   ],
   "fxComplete": true
@@ -887,7 +907,8 @@
       "n": 1
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "When Braved (When Brave Attacks) When this Spirit's attack reduces the opposing Life, send an opposing Life to their Reserve."
    }
   ],
   "fxComplete": false,
@@ -922,7 +943,8 @@
      {
       "do": "NO_REFRESH_OPP"
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Target an opposing exhausted Spirit. The targeted Spirit can't refresh on the next (Opposing Refresh Step)."
    },
    {
     "trigger": "STATIC",
@@ -995,7 +1017,8 @@
       "do": "CRUSH",
       "n": 3
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Discard three cards from the opposing decktop."
    },
    {
     "trigger": "ATTACKS",
@@ -1005,7 +1028,8 @@
       "n": "lv"
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "When Braved Crush (When Brave Attacks) Discard a number of cards from the opposing decktop equal to this Spirit's level."
    }
   ],
   "fxComplete": true
@@ -1047,7 +1071,8 @@
     "if": {
      "step": "MAIN",
      "oppTurn": false
-    }
+    },
+    "raw": "[LV1][LV2] (Your Main Step) When your \"Astral Deity\"/ \"Galaxian\"/ \"Astral Soul\" family Spirit is summoned, destroy an opposing 3000 BP or less Spirit."
    },
    {
     "trigger": "STATIC",

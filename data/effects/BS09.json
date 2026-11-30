@@ -21,7 +21,8 @@
     "if": {
      "step": "MAIN",
      "oppTurn": false
-    }
+    },
+    "raw": "[LV1][LV2] (Your Main Step) When your Blue Spirit is summoned, destroy an opposing 2000 BP or less Spirit."
    }
   ],
   "fxComplete": true
@@ -40,7 +41,8 @@
       "do": "BP_PLUS",
       "n": 2000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) This Spirit gains +2000 BP."
    },
    {
     "trigger": "STATIC",
@@ -116,7 +118,8 @@
     "if": {
      "step": "MAIN",
      "oppTurn": false
-    }
+    },
+    "raw": "[LV2] (Your Main Step) When your Blue Spirit is summoned, destroy an opposing 3000 BP or less Spirit."
    }
   ],
   "fxComplete": true
@@ -141,7 +144,8 @@
       "onlyCards": true,
       "one": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Send two cores from your Trash to one of your Spirits."
    }
   ],
   "fxComplete": true
@@ -177,7 +181,8 @@
       "do": "DESTROY",
       "nexus": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing 3000 BP or less Spirit, and two opposing Nexuses."
    }
   ]
  },
@@ -204,7 +209,8 @@
       "targets": 1,
       "each": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (Opposing Attack Step) When your Red Spirit is destroyed, send a core from any opposing Spirit to their Reserve."
    }
   ]
  },
@@ -223,7 +229,8 @@
       "do": "OPP_CORES_TO_TRASH",
       "untilOne": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Send all but one of the Cores on one of your opponent's Spirits to his/her Trash."
    }
   ]
  },
@@ -291,7 +298,8 @@
       "do": "OPP_CORES_TO_RESERVE",
       "perSource": "srcLv"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Send a number of cores from any opposing Spirits to their Reserve, equal to this Spirit's level."
    }
   ]
  },
@@ -313,7 +321,8 @@
        "color": "white"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to any of your White Spirits."
    }
   ],
   "fxComplete": true
@@ -337,7 +346,8 @@
       "n": 1,
       "oppChooses": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) When this Spirit is blocked, the opponent exhausts one Spirit they control."
    },
    {
     "trigger": "STATIC",
@@ -377,7 +387,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void each to two White Spirits you control."
    },
    {
     "trigger": "STATIC",
@@ -415,7 +426,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Add one Core from the Void to this Spirit for every \"Blade Beast\" and \"Giant Beast\" Attribute Spirit on your Field."
    }
   ]
  },
@@ -461,7 +473,8 @@
        "color": "yellow"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Opposing Attack Step) When your Life is reduced by opposing Spirits, refresh a Yellow Spirit you control."
    }
   ],
   "fxComplete": true
@@ -541,7 +554,8 @@
       },
       "count": 3
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Opposing Attack Step) When your Life is reduced by an opposing Spirit, refresh three of your Yellow Spirits."
    }
   ]
  },
@@ -597,7 +611,8 @@
       "n": 2,
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Blocks) Exhaust two opposing Cost 3 or less Spirits."
    },
    {
     "trigger": "STATIC",
@@ -627,7 +642,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Blocks) Draw a card."
    }
   ],
   "fxComplete": true
@@ -651,7 +667,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Holy Life (When Attacks) When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
    },
    {
     "trigger": "ATTACKS",
@@ -687,7 +704,8 @@
        "keyword": "Assault"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy all opposing Spirits with Assault."
    },
    {
     "trigger": "DESTROYED",
@@ -706,7 +724,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV3] (When Destroyed) Return a Purple/Yellow Magic card from the Trash to your Hand."
    }
   ]
  },
@@ -745,7 +764,8 @@
       "do": "DESTROY",
       "costLe": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) When you have a Green Spirit on your Field, destroy one opposing Spirit with a Core Cost of 2 or less."
    }
   ]
  },
@@ -766,7 +786,8 @@
       "do": "CORE_TO_SELF",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] When your Nexus is deployed, put a core from the Void onto this Spirit."
    }
   ]
  },
@@ -829,7 +850,8 @@
       "do": "ASSAULT",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] {{Assault|1}} (When Attacks) This Spirit can, once per turn, be refreshed by exhausting one of your Nexuses."
    }
   ]
  },
@@ -877,7 +899,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (Your End Step) Refresh every \"Giant Beast\"/\"Hunter Beast\" family Spirits you control."
    }
   ]
  },
@@ -1164,7 +1187,8 @@
       "costLe": 4,
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Destroy an opposing exhausted Cost 4 or less Spirit."
    }
   ],
   "fxComplete": true

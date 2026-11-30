@@ -14,7 +14,8 @@
       "n": 1,
       "to": "anyNexus"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Target a Nexus you control. Put a core from the Void to it."
    }
   ],
   "fxComplete": true
@@ -41,7 +42,8 @@
       },
       "rest": "bottom"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add a \"Ferobeast\" family Nexus card to the Hand. Return any remaining cards to the deckbottom in any order."
    }
   ],
   "fxComplete": true
@@ -60,7 +62,8 @@
       "do": "DESTROY",
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Destroyed) Target an opposing Cost 3 or less Spirit. Destroy it."
    }
   ],
   "fxComplete": true
@@ -98,7 +101,8 @@
       "to": "self",
       "battle": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (During Block) {{Invoke|Flash}} (Once Per Turn) Exhaust one of your \"Ferobeast\" family Nexuses ▶ During this battle, this Spirit gains +3000 BP."
    },
    {
     "trigger": "ACTIVATE",
@@ -148,7 +152,8 @@
       "discard": 2,
       "to": "deckBottom"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Draw two cards, then return two cards from your Hand to the deckbottom in any order."
    }
   ],
   "fxComplete": true
@@ -186,7 +191,8 @@
       "to": "self",
       "battle": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (During Block) {{Invoke|Flash}} (Once Per Turn) Exhaust one of your \"Ferobeast\" family Nexuses ▶ During this battle, this Spirit gains +3000 BP."
    }
   ],
   "fxComplete": true
@@ -212,7 +218,8 @@
        "type": "Nexus"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) For each Nexus you control, during this turn, this Spirit gains +1000 BP."
    }
   ],
   "fxComplete": true
@@ -259,7 +266,8 @@
       },
       "perN": 2
      }
-    ]
+    ],
+    "raw": "[LV2] (Your End Step) (Can't Stack) For every two Nexuses you control, you can target one \"Ferobeast\" family Spirit you control. Refresh them."
    }
   ]
  },
@@ -305,7 +313,8 @@
       },
       "sameCostAttacker": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Opposing Attack Step) When an opposing Spirit attacks, you can target one of your \"Ferobeast\" family Spirits with the same cost as that Spirit. Refresh it."
    }
   ],
   "fxComplete": true
@@ -325,7 +334,8 @@
       "do": "DESTROY",
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Deployed) Target an opposing Cost 3 or less Spirit. Destroy it."
    },
    {
     "trigger": "STATIC",
@@ -478,7 +488,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target an opposing Cost 4 or less Spirit. Destroy it. If you control three or more Nexuses, the targeting Cost becomes 6 or less instead."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -530,7 +541,8 @@
       "do": "DESTROY",
       "costLe": 7
      }
-    ]
+    ],
+    "raw": "[LV1-2] (During Attack){{Invoke|Flash}} (Once Per Turn) Exhaust one of your \"Ferobeast\" family Nexuses ▶ Target an opposing Cost 7 or less Spirit. Destroy it."
    },
    {
     "trigger": "STATIC",

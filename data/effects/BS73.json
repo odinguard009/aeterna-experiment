@@ -41,7 +41,8 @@
       "do": "COUNTER",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Your counter +1. Then, you can target and attack an opposing Spirit.."
    },
    {
     "trigger": "ATTACKS",
@@ -54,7 +55,8 @@
      {
       "do": "ATTACK_SPIRIT"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Your counter +1. Then, you can target and attack an opposing Spirit.."
    },
    {
     "trigger": "ALLY_DESTROYS",
@@ -282,7 +284,8 @@
       "n": 2,
       "family": "Fungal Tree"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can put a core from the Void each to two other \"Fungal Tree\" family Spirits/Nexuses you control. Then, you can banish a card from the opposing Trash."
    },
    {
     "trigger": "SUMMONED",
@@ -296,7 +299,8 @@
       "do": "REMOVE_OPP_TRASH",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can put a core from the Void each to two other \"Fungal Tree\" family Spirits/Nexuses you control. Then, you can banish a card from the opposing Trash."
    }
   ]
  },
@@ -329,7 +333,8 @@
       },
       "rest": "bottom"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add either a \"Contractor Yum-Kaax\" or a Green-only Rebirth card to the Hand. Return any remaining cards to the deckbottom."
    },
    {
     "trigger": "STATIC",
@@ -374,7 +379,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Put a core from the Void to this Spirit. Then, you can exhaust an opposing Spirit/Ultimate."
    },
    {
     "trigger": "SUMMONED",
@@ -389,7 +395,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Put a core from the Void to this Spirit. Then, you can exhaust an opposing Spirit/Ultimate."
    },
    {
     "trigger": "OPP_START_ATTACK",
@@ -425,7 +432,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV2] Flash - (Either Attack Step) By sending your (Soul Core) to the Trash, flip this Spirit."
    },
    {
     "trigger": "SUMMONED",
@@ -440,7 +448,8 @@
       "do": "COUNTER",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] Flash - (Either Attack Step) By sending your (Soul Core) to the Trash, flip this Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -454,7 +463,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV2] Flash - (Either Attack Step) By sending your (Soul Core) to the Trash, flip this Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -469,7 +479,8 @@
       "do": "COUNTER",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] Flash - (Either Attack Step) By sending your (Soul Core) to the Trash, flip this Spirit."
    },
    {
     "trigger": "ALLY_NEXUS_DESTROYED",
@@ -521,7 +532,8 @@
      {
       "do": "REBIRTH_FLIP"
      }
-    ]
+    ],
+    "raw": "[LV2] Flash - (Either Attack Step) By sending your (Soul Core) to the Trash, flip this Spirit."
    }
   ]
  },
@@ -544,7 +556,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "Flash - {{Mani|\"Contractor Yum-Kaax\" & C2 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -559,7 +572,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks/Blocks) You can heavy exhaust an opposing Spirit. Then, you can banish up to three cards from the opposing Trash. When this effect banished any Cost 8 or more card, you can send out up to two of your \"Fungal Bed\" Tokens."
    },
    {
     "trigger": "ATTACKS",
@@ -574,7 +588,8 @@
       "do": "HEAVY_EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks/Blocks) You can heavy exhaust an opposing Spirit. Then, you can banish up to three cards from the opposing Trash. When this effect banished any Cost 8 or more card, you can send out up to two of your \"Fungal Bed\" Tokens."
    },
    {
     "trigger": "ATTACKS",
@@ -598,7 +613,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks/Blocks) You can heavy exhaust an opposing Spirit. Then, you can banish up to three cards from the opposing Trash. When this effect banished any Cost 8 or more card, you can send out up to two of your \"Fungal Bed\" Tokens."
    }
   ],
   "fxComplete": true,
@@ -708,7 +724,8 @@
       },
       "n": 3
      }
-    ]
+    ],
+    "raw": "Flash - (Either Attack Step) You can summon this card from the Hand. When summoning via this effect, by destroying any number of your \"Fungal Bed\", for each target destroyed, treat as up to one cost being paid from your Reserve."
    },
    {
     "trigger": "ATTACKS",
@@ -784,7 +801,8 @@
       "kind": "spirit",
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks/Blocks) You can return an opposing exhausted Spirit/Ultimate to the deckbottom. Then, once per turn, you can refresh a Spirit you control."
    },
    {
     "trigger": "ATTACKS",
@@ -799,7 +817,8 @@
      {
       "do": "REFRESH_SPIRIT"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks/Blocks) You can return an opposing exhausted Spirit/Ultimate to the deckbottom. Then, once per turn, you can refresh a Spirit you control."
    }
   ],
   "manifest": {
@@ -827,7 +846,8 @@
      {
       "do": "BOUNCE_EXHAUSTED_CORES"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can return any number of opposing exhausted Spirits/Ultimates to the Hand. For each target returned via this effect, put a core from the Void to this Spirit."
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -924,7 +944,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks/Blocks) You can put a core from the Void to this Spirit. Then, once per turn, if you have six or more counters, refresh a Cost 5 or less \"Machine Beast\" family Spirit you control."
    },
    {
     "trigger": "ATTACKS",
@@ -946,7 +967,8 @@
        "costLe": 5
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks/Blocks) You can put a core from the Void to this Spirit. Then, once per turn, if you have six or more counters, refresh a Cost 5 or less \"Machine Beast\" family Spirit you control."
    },
    {
     "trigger": "BLOCKS",
@@ -1173,7 +1195,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can reveal three cards from your decktop. Among them, add either a \"Devotee\" family Yellow Rebirth card, or a \"Prismwing\" family Spirit card with Mani to the Hand. Discard any remaining cards."
    },
    {
     "trigger": "SUMMONED",
@@ -1216,7 +1239,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can reveal three cards from your decktop. Among them, add either a \"Devotee\" family Yellow Rebirth card, or a \"Prismwing\" family Spirit card with Mani to the Hand. Discard any remaining cards."
    }
   ]
  },
@@ -1283,7 +1307,8 @@
      {
       "do": "FIRE_MANIFEST"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] Flash - (Your Attack Step) Once per turn, by discarding a \"Prismwing\" family card from your Hand, activate this Spirit's (When Manifests) effect."
    }
   ]
  },
@@ -1345,7 +1370,8 @@
       "do": "CANT_BLOCK_OPP_ALL",
       "costLe": 30
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) +1 core to one of your Yellow Grandwalker Nexuses. Then, during this turn, an opposing Spirit/Ultimate can't block."
    }
   ]
  },
@@ -1450,7 +1476,8 @@
       "zeroDestroy": true,
       "drawN": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks/Blocks) During this turn, give an opposing Spirit/Ultimate -10000 BP. When it is brought to 0 BP via this effect, destroy it, and draw two cards."
    },
    {
     "trigger": "BLOCKS",
@@ -2070,7 +2097,8 @@
       "do": "BEDS_RETURN_SELF",
       "beds": 2
      }
-    ]
+    ],
+    "raw": "At the start of your Main Step, by destroying two \"Fungal Bed\" you control, return this card from your Trash to the Hand."
    }
   ],
   "magic": {
@@ -2166,7 +2194,8 @@
       "do": "DEPLOY_NAMED_TRASH_SOUL",
       "name": "Contractor Morrigan"
      }
-    ]
+    ],
+    "raw": "Type: Field Flash - (It can be activated while on Field) █ By discarding this card, deploy a \"Contractor Morrigan\" from your Trash/Soul State, without paying the cost."
    }
   ],
   "trashTrigger": {
@@ -2358,7 +2387,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] Flash - (Either Attack Step) Once per turn, this Spirit can refresh."
    }
   ]
  },
@@ -2387,7 +2417,8 @@
       "pay": 1,
       "thenCore": true
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (Your Attack Step) Unless the opponent returns a Spirit they control to the deckbottom, they can't block. {{Six Heaven Rush|2}} (Activate if you have two or more symbol colors) Your attacking \"Heavenly Demon King\"/ \"Machine\"/ \"Force Fighter\" family Spirits gain an extra White symbol."
    },
    {
     "trigger": "ALLY_BLOCKS",
@@ -2419,7 +2450,8 @@
      {
       "do": "OPP_BOUNCE_OR_NOBLOCK"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (Your Attack Step) Unless the opponent returns a Spirit they control to the deckbottom, they can't block. {{Six Heaven Rush|2}} (Activate if you have two or more symbol colors) Your attacking \"Heavenly Demon King\"/ \"Machine\"/ \"Force Fighter\" family Spirits gain an extra White symbol."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -2442,7 +2474,8 @@
        "symColorsGe": 2
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (Your Attack Step) Unless the opponent returns a Spirit they control to the deckbottom, they can't block. {{Six Heaven Rush|2}} (Activate if you have two or more symbol colors) Your attacking \"Heavenly Demon King\"/ \"Machine\"/ \"Force Fighter\" family Spirits gain an extra White symbol."
    }
   ]
  },
@@ -2496,7 +2529,8 @@
       "do": "CORE_TO_SELF",
       "n": 1
      }
-    ]
+    ],
+    "raw": "{{cs|2}} [LV1][LV2] (Your Main Step) (Once per turn, send two cores from this Nexus to the Void) Your counters +2. Then, you can send out one of your \"Fungal Bed\" Tokens."
    },
    {
     "trigger": "SUMMONED",
@@ -2688,7 +2722,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "{{cs|2}} [LV1][LV2] Flash - (Either Attack Step) (Once per turn, send two cores from this Nexus to the Void) Your counters +2. Then, by returning one of your non-battling Yellow-only Spirits to the Hand, summon/deploy from your Hand a \"Prismwing\" family card with a cost inferior to the returned target, without paying the cost."
    },
    {
     "trigger": "ACTIVATE",
@@ -2717,7 +2752,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "{{cs|2}} [LV1][LV2] Flash - (Either Attack Step) (Once per turn, send two cores from this Nexus to the Void) Your counters +2. Then, by returning one of your non-battling Yellow-only Spirits to the Hand, summon/deploy from your Hand a \"Prismwing\" family card with a cost inferior to the returned target, without paying the cost."
    },
    {
     "trigger": "OWN_RETURNED",
@@ -2915,7 +2951,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) (Once per Turn: Same Name) You can put three cores from the Void to this Spirit. Then, you can put one core from the Void each to two \"Fungal Bed\" you control."
    },
    {
     "trigger": "BED_SENT",
@@ -2969,7 +3006,8 @@
       "do": "HEAVY_EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) (Can't Stack) When your \"Concluser\"/\"Fungal Tree\" family Spirit attacks, you can send out one of your \"Fungal Bed\" Tokens. Then, you can heavy exhaust an opposing Spirit/Ultimate."
    }
   ]
  },
@@ -3015,7 +3053,8 @@
       "coresGe": 4,
       "trimLv1": true
      }
-    ]
+    ],
+    "raw": "Release: ◆When the Release condition is fulfilled, you can +1 core to this Nexus."
    },
    {
     "trigger": "STATIC",
@@ -3109,7 +3148,8 @@
       "do": "BOUNCE_DECKBOTTOM_PIERCE",
       "pierceName": "Dairokuten Maou"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can return an opposing Spirit/Nexus to the deckbottom. If you control any LV2 \"Dairokuten Maou\", this effect can only be prevented by Heavy Armor/Ultra Heavy Armor."
    }
   ]
  },

@@ -24,7 +24,8 @@
        "mono": true
       }
      }
-    ]
+    ],
+    "raw": "[LV3] (When Attacks/Blocks) Put a core from the Void to any Red-only Grandwalker Nexus you control."
    }
   ]
  },
@@ -52,7 +53,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Destroyed by the Opponent) Destroy an opposing 6000 BP or less Spirit, and draw a card."
    }
   ],
   "fxComplete": false,
@@ -231,7 +233,8 @@
       "rest": "bottom",
       "all": true
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) The opposing Burst can't activate."
    },
    {
     "trigger": "ATTACKS",
@@ -242,7 +245,8 @@
      {
       "do": "NO_BURST_BATTLE"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) The opposing Burst can't activate."
    }
   ],
   "fxComplete": true
@@ -264,7 +268,8 @@
       "kind": "spirit",
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Return an opposing exhausted Spirit/Ultimate to the deckbottom."
    }
   ],
   "fxComplete": false,
@@ -326,7 +331,8 @@
       "kind": "spirit",
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) The opposing Burst can't activate."
    },
    {
     "trigger": "STATIC",
@@ -368,7 +374,8 @@
      {
       "do": "NO_BURST_BATTLE"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) The opposing Burst can't activate."
    }
   ],
   "handUnaffected": true
@@ -618,7 +625,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard cards from the opposing decktop equal to this Spirit's level."
    },
    {
     "trigger": "SUMMONED",
@@ -639,7 +647,8 @@
       "do": "DISCARD_HAND",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) If the opposing Life is five or more, draw two cards. Then, discard one card from your Hand."
    }
   ],
   "fxComplete": true
@@ -746,7 +755,8 @@
       "do": "CRUSH",
       "n": 4
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Discard four cards from the opposing decktop."
    }
   ],
   "fxComplete": false,
@@ -773,7 +783,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV3][LV4] (When Summoned) Put one core from the Void to this Ultimate."
    }
   ],
   "fxComplete": false,
@@ -966,7 +977,8 @@
       "do": "DESTROY",
       "costLe": 5
      }
-    ]
+    ],
+    "raw": "[LV3][LV4][LV5] (When Summoned) Destroy an opposing Cost 5 or less Spirit."
    },
    {
     "trigger": "STATIC",
@@ -1036,7 +1048,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Draw a card."
    }
   ],
   "fxComplete": true
@@ -1536,7 +1549,8 @@
       "n": 1,
       "max": 15
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] When you set a Burst, put a core from the Void to this Nexus."
    },
    {
     "trigger": "ACTIVATE",
@@ -1610,7 +1624,8 @@
       "max": 15,
       "fresh": true
      }
-    ]
+    ],
+    "raw": "{{gs|3}} [LV1][LV2] Flash - (Either Attack Step) (Send three cores from this Nexus to the Void) Immediately activate one of your set Bursts. After that Burst activates, you can set a Burst card from your Hand."
    },
    {
     "trigger": "ALLY_SUMMONED",
@@ -1630,7 +1645,8 @@
       "max": 15
      }
     ],
-    "once": true
+    "once": true,
+    "raw": "Grand Field [LV2] (Your Main Step) This Nexus's symbol is also treated as Red/Purple/Green/White/Yellow/Blue."
    },
    {
     "trigger": "ACTIVATE",
@@ -1652,7 +1668,8 @@
       "do": "ACTIVATE_SET_BURST",
       "thenSet": true
      }
-    ]
+    ],
+    "raw": "{{gs|3}} [LV1][LV2] Flash - (Either Attack Step) (Send three cores from this Nexus to the Void) Immediately activate one of your set Bursts. After that Burst activates, you can set a Burst card from your Hand."
    },
    {
     "trigger": "STATIC",

@@ -42,7 +42,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) This Spirit gains +3000 BP. While you control any Ultimate, also, this Spirit gains +3000 BP."
    }
   ]
  },
@@ -118,7 +119,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Battles) Destroy an opposing 3000 BP or less Spirit. If you control any Ultimate, also, draw a card."
    }
   ]
  },

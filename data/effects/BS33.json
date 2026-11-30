@@ -54,7 +54,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV3] (When Attacks) When (Soul Core) is put on this Spirit by Awaken, once per turn, destroy an opposing 20000 BP or less Spirit/Ultimate."
    }
   ],
   "fxComplete": false,
@@ -102,7 +103,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Send a core from any opposing Spirit to their Reserve. If you control any Purple Ultimate, also, draw a card."
    }
   ],
   "fxComplete": true
@@ -187,7 +189,8 @@
        "soulPaid": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Return an opposing Spirit to the Hand. If (Soul Core) is used to pay the summon cost, also, you can reveal four cards from your decktop. Among them, add every Ultimate card to the Hand. Return any remaining cards to the deckbottom in any order."
    }
   ]
  },
@@ -399,7 +402,8 @@
        "selfSoul": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Draw a card. Then, discard a card from your Hand. If (Soul Core) is on this Spirit, also, destroy an opposing Cost 3 or less Spirit."
    }
   ],
   "fxComplete": true
@@ -418,7 +422,8 @@
       "do": "DESTROY",
       "costLe": 4
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing Cost 4 or less Spirit."
    }
   ],
   "fxComplete": false,

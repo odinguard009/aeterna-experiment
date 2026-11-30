@@ -19,7 +19,8 @@
       "do": "DESTROY",
       "nexus": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Depleted/Destroyed by the Opponent) Destroy an opposing Nexus."
    }
   ]
  },
@@ -42,7 +43,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Depleted/Destroyed by the Opponent) Exhaust an opposing Spirit/Ultimate."
    }
   ]
  },
@@ -61,7 +63,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Draw a card."
    },
    {
     "trigger": "DESTROYED",
@@ -78,7 +81,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Depleted/Destroyed by the Opponent) Exhaust an opposing Spirit/Ultimate."
    }
   ]
  },

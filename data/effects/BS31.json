@@ -18,7 +18,8 @@
        "selfSoul": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed) If (Soul Core) is on this Spirit, destroy an opposing 6000 BP or less Spirit/Ultimate."
    }
   ]
  },
@@ -93,7 +94,8 @@
        "selfSoul": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Destroy an opposing 4000 BP or less Spirit. Also, if (Soul Core) is on this Spirit, destroy an opposing Nexus."
    }
   ]
  },
@@ -121,7 +123,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV2][LV3] (Either Attack Step) When (Soul Core) is sent to this Spirit via Awaken, once per turn, this Spirit refreshes, and during this turn, it gains +5000 BP."
    }
   ],
   "fxComplete": false,
@@ -143,7 +146,8 @@
       "all": true,
       "bpLe": 5000
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Destroy every opposing 5000 BP or less Spirit/Ultimate."
    },
    {
     "trigger": "STATIC",
@@ -181,7 +185,8 @@
       "bpLe": 8000,
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Destroy two opposing 8000 BP or less Spirits."
    },
    {
     "trigger": "ATTACKS",
@@ -199,7 +204,8 @@
        "bpLe": 20000
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) If there is (Soul Core) on this Spirit, destroy an opposing 20000 BP or less Ultimate."
    }
   ]
  },
@@ -221,7 +227,8 @@
       "do": "OPP_CORES_TO_RESERVE",
       "total": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Depleted/Destroyed by the Opponent) Send a core from any opposing Spirits/Ultimates to their Reserve."
    }
   ],
   "fxComplete": true
@@ -248,7 +255,8 @@
        "soulPaid": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Draw a card. If (Soul Core) was used to pay the summon cost, also, send a core from any opposing Spirit to their Reserve."
    }
   ],
   "fxComplete": true
@@ -279,7 +287,8 @@
        "selfSoul": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Send a core from any opposing Spirits to their Reserve. If there is (Soul Core) on this Spirit, also, return a Purple Spirit card from your Trash to the Hand."
    }
   ]
  },
@@ -332,7 +341,8 @@
        "selfSoul": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Depleted/Destroyed by the Opponent) Send three cores from any opposing Spirits/Ultimates to their Reserve. If there is (Soul Core) on this Spirit, also, draw three cards."
    }
   ],
   "fxComplete": true
@@ -382,7 +392,8 @@
        "soulPaid": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Exhaust an opposing Spirit. Also, if (Soul Core) was used to pay for the summon cost, put a core from the Void to this Spirit."
    }
   ]
  },
@@ -402,7 +413,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks/Blocks) Put a core from the Void to this Spirit."
    },
    {
     "trigger": "STATIC",
@@ -444,7 +456,8 @@
        "selfSoul": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed by the Opponent) Return an opposing Spirit to the Hand. If there is (Soul Core) on this Spirit, also, return an opposing Spirit to the Hand."
    }
   ],
   "fxComplete": true
@@ -540,7 +553,8 @@
       "do": "OPP_DISCARD",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Opposing Turn) When the opposing Hand is increased due to an opposing effect, for each card increased, the opponent discards a card from their Hand."
    }
   ]
  },
@@ -586,7 +600,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Refresh a \"Youkai\" family Spirit you control."
    }
   ],
   "fxComplete": true
@@ -627,7 +642,8 @@
        "soulPaid": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add a Magic card without Burst effects to the Hand. Return any remaining cards to the deckbottom in any order. If (Soul Core) was used to pay for the summon cost, the number of cards revealed by this effect becomes six."
    }
   ]
  },
@@ -656,7 +672,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your Main Step) While (Soul Core) is on this Spirit, when your \"Youkai\" family Spirit is summoned, draw a card."
    }
   ],
   "fxComplete": true
@@ -690,7 +707,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard a number of cards from the opposing decktop equal to this Spirit's Lv."
    }
   ],
   "fxComplete": true
@@ -711,7 +729,8 @@
       "n": 4000
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "[When Braved] (When Battles) This Spirit gets +4000 BP."
    }
   ],
   "fxComplete": true
@@ -769,7 +788,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Put a core from the Void to your Reserve."
    },
    {
     "trigger": "ATTACKS",
@@ -781,7 +801,8 @@
       }
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "[When Braved] (When Attacks) While there is (Soul Core) on this Spirit, the opponent cannot activate their set Burst."
    }
   ],
   "fxComplete": true
@@ -834,7 +855,8 @@
       "kind": "spirit",
       "bpLe": 6000
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Return an opposing 6000 BP or less Spirit/Ultimate to the deckbottom."
    },
    {
     "trigger": "STATIC",
@@ -1236,7 +1258,8 @@
        "soulPaid": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) If (Soul Core) was used to pay the summon cost, you can summon a Cost 6 or less \"Vassal\" family Spirit card from your Trash, without paying the cost."
    }
   ],
   "fxComplete": true
@@ -1273,7 +1296,8 @@
       },
       "costLe": 6
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed by the Opponent) Draw a card. If (Soul Core) is on this Spirit, also, you can summon a Cost 6 or less \"Vassal\" family Spirit card from your Hand, without paying the cost."
    }
   ]
  },
@@ -1303,7 +1327,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your Main Step) While (Soul Core) is on this Spirit, when your \"Vassal\" family Spirit is summoned, put a core from the Void to this Spirit."
    }
   ],
   "fxComplete": true

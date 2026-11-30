@@ -15,7 +15,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Draw a card."
    }
   ]
  },
@@ -67,7 +68,8 @@
       "do": "DESTROY",
       "bpLe": 5000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Destroy an opposing 5000 BP or less Spirit/Ultimate."
    }
   ]
  },

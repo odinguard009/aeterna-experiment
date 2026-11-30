@@ -36,7 +36,8 @@
        "firstBattle": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] Ultra Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects. {{Rush|Red/Green}} (While you have Red/Green symbols, the following effect activates next) : This Spirit gains +5000 BP. : If this is the first attack of your turn, this Spirit refreshes."
    }
   ]
  },
@@ -215,7 +216,8 @@
       "do": "DESTROY",
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Destroy an opposing exhausted Spirit/Ultimate."
    }
   ],
   "fxComplete": false,
@@ -310,7 +312,8 @@
        "hasSymbol": "yellow"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Put a core from the Void to this Spirit. {{Rush|Yellow}} (While you have a Yellow symbol, the following effect activates next) : Draw a card from the deckbottom."
    }
   ],
   "fxComplete": true
@@ -345,7 +348,8 @@
       "n": 2,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Put two cores from the Void to this Spirit."
    }
   ],
   "fxComplete": false,
@@ -385,7 +389,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "Main - {{Accel|Cost 3 ( (Green Core))}} Put a core from the Void to your Reserve. After this effect resolves, put this card face-up onto your Removed Zone."
    },
    {
     "trigger": "ATTACKS",
@@ -421,7 +426,8 @@
        "hasSymbol": "red"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Return two opposing exhausted Spirits to the deckbottom. {{Rush|Red}} (While you have a Red symbol, the following effect activates next) : Destroy two opposing 12000 BP or less Spirits."
    }
   ],
   "fxComplete": true
@@ -466,7 +472,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to this Spirit."
    },
    {
     "trigger": "STATIC",
@@ -574,7 +581,8 @@
       "to": "deckBottom",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Return an opposing Spirit/Ultimate to the deckbottom."
    }
   ],
   "fxComplete": false,
@@ -797,7 +805,8 @@
       "do": "DESTROY",
       "costLe": 4
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Destroy an opposing Cost 4 or less Spirit."
    }
   ],
   "fxComplete": false,
@@ -902,7 +911,8 @@
       "do": "DESTROY",
       "costRank": "lowest"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Destroy an opposing Spirit with the lowest cost."
    }
   ],
   "fxComplete": false,
@@ -1203,7 +1213,8 @@
        "hasSymbol": "blue"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Exhaust an opposing Spirit. {{Rush|Blue}} (While you have a Blue symbol, the following effect activates next) : Draw two cards. Then, discard two cards from your Hand."
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -1268,7 +1279,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card."
    }
   ],
   "fxComplete": false,

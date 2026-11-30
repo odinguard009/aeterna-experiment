@@ -232,7 +232,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1-2](When Attacks) You can draw a card. Also, when this Spirit's attack would reduce the opposing Life, if you control any \"Contractor Zeus\", you can draw a card instead of reducing the opposing Life. [LV2](Your Attack Step) When your \"Z\"/\"GodKing\" attacks, you can +1 core to one of your \"Contractor Zeus\" Grandwalker Nexuses."
    }
   ],
   "fxComplete": false,
@@ -364,7 +365,8 @@
       "bpLe": 5000,
       "noFx": true
      }
-    ]
+    ],
+    "raw": "(Flash) MANIFEST \"Contractor Brahma\" (Either Attack Step). [LV1-2-3](When Manifests/Attacks) Your counter +1. Then, you can destroy an opposing 5000 BP or less Spirit, and the effects of the destroyed target can't activate. [LV2-3](When Attacks) Including being in Soul State, if you control any \"Contractor Brahma\", you can send out one of your \"Rig Avatar Dragon\" Tokens."
    },
    {
     "trigger": "ATTACKS",
@@ -378,7 +380,8 @@
       "do": "COUNTER",
       "n": 1
      }
-    ]
+    ],
+    "raw": "(Flash) MANIFEST \"Contractor Brahma\" (Either Attack Step). [LV1-2-3](When Manifests/Attacks) Your counter +1. Then, you can destroy an opposing 5000 BP or less Spirit, and the effects of the destroyed target can't activate. [LV2-3](When Attacks) Including being in Soul State, if you control any \"Contractor Brahma\", you can send out one of your \"Rig Avatar Dragon\" Tokens."
    },
    {
     "trigger": "ATTACKS",
@@ -394,7 +397,8 @@
       "bpLe": 5000,
       "noFx": true
      }
-    ]
+    ],
+    "raw": "(Flash) MANIFEST \"Contractor Brahma\" (Either Attack Step). [LV1-2-3](When Manifests/Attacks) Your counter +1. Then, you can destroy an opposing 5000 BP or less Spirit, and the effects of the destroyed target can't activate. [LV2-3](When Attacks) Including being in Soul State, if you control any \"Contractor Brahma\", you can send out one of your \"Rig Avatar Dragon\" Tokens."
    },
    {
     "trigger": "ATTACKS",
@@ -412,7 +416,8 @@
       "n": 1,
       "ask": true
      }
-    ]
+    ],
+    "raw": "(Flash) MANIFEST \"Contractor Brahma\" (Either Attack Step). [LV1-2-3](When Manifests/Attacks) Your counter +1. Then, you can destroy an opposing 5000 BP or less Spirit, and the effects of the destroyed target can't activate. [LV2-3](When Attacks) Including being in Soul State, if you control any \"Contractor Brahma\", you can send out one of your \"Rig Avatar Dragon\" Tokens."
    }
   ],
   "fxComplete": true,
@@ -947,7 +952,8 @@
       "do": "COUNTER",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2-3] (When Attacks) Your counter +1."
    }
   ],
   "fxComplete": false,
@@ -1997,7 +2003,8 @@
       },
       "rest": "bottom"
      }
-    ]
+    ],
+    "raw": "(Once per Turn: Same Name) When summoning this card, by destroying one of your \"Platinum Bug\", this card becomes Cost 3."
    }
   ],
   "fxComplete": false,
@@ -2153,7 +2160,8 @@
       "to": "deckBottom",
       "kind": "any"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks/Blocks) You can return an opposing Spirit/Nexus to the deckbottom."
    }
   ],
   "fxComplete": false,
@@ -2398,7 +2406,8 @@
      {
       "do": "SELF_TO_HAND"
      }
-    ]
+    ],
+    "raw": "[LV2-3] (When Attacks) When this Spirit's attack reduces the opposing Life, you can return this Spirit to the Hand."
    },
    {
     "trigger": "SUMMONED",
@@ -2501,7 +2510,8 @@
        "oppNoAB": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2-3] (When Summoned) You can return an opposing LV1 Spirit to the deckbottom. Then, if there is any opposing Spirit under \"can't attack/block\" effects, you can return an opposing LV2 Spirit to the deckbottom."
    }
   ],
   "bicon": [
@@ -2621,7 +2631,8 @@
       "n": 6,
       "spread": true
      }
-    ]
+    ],
+    "raw": "[LV1-2-3] (When Summoned) You can send six cores from any opposing Grandwalker Nexuses to the Void."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -2644,7 +2655,8 @@
        "cantAB": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2-3] (Your Attack Step) When your \"Thunderive\" family Spirit attacks, you can return an opposing Spirit/Ultimate under \"can't attack/block\" effects to the deckbottom."
    }
   ]
  },
@@ -2778,7 +2790,8 @@
       "do": "DESTROY",
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) You can destroy an opposing Cost 3 or less Spirit/Ultimate."
    }
   ],
   "fxComplete": false,
@@ -4602,7 +4615,8 @@
       "n": 2,
       "ask": true
      }
-    ]
+    ],
+    "raw": "(Flash) ULTRA MANIFEST \"Contractor Brahma\" & C7 or more (Your Turn). (Once per Turn: Same Name) By putting your Soul Core on top, +1 core to one of the targets, and summon this card from the Hand, treating all summon costs as paid. [LV1-2-3](When Manifests/Attacks) Once per turn, you can return up to two \"Generator\"/\"HermitDragon\" from your Trash to the Hand. Then, you can send out up to two of your \"Rig Avatar Dragon\" Tokens. [LV2-3](Flash)(Your Attack Step) By destroying one of your \"Creation\" family Spirits, send an opposing Life to the Trash."
    }
   ],
   "fxComplete": false,
@@ -5077,7 +5091,8 @@
        "GodKing"
       ]
      }
-    ]
+    ],
+    "raw": "(Flash) SEAL MANIFEST \"Contractor Zeus\" & C6 or more (Your Turn): by sending your Soul Core from the Field/Reserve to the Life, pay one cost from the target to summon this card from the Hand. This card/Spirit is also treated as \"Z\". [During Seal][LV1-2-3] Thunder God Bombardment (When Attacks): you can reveal two cards from your decktop; among them, for each \"Zeus\"/\"Z\"/\"GodKing\", send an opposing Life to the Reserve. Add the revealed cards to the Hand. [LV2-3] Once per turn, when your Thunder God Bombardment doesn't reduce the opposing Life, you can refresh this Spirit."
    }
   ],
   "fxComplete": false,
@@ -5568,7 +5583,8 @@
        "oppAllCantAB": true
       }
      }
-    ]
+    ],
+    "raw": "When summoning this card, if there are no opposing Spirits that can attack/block, this card becomes Cost 4."
    },
    {
     "trigger": "STATIC",
@@ -7028,7 +7044,8 @@
     ],
     "reduction": {
      "yellow": 2
-    }
+    },
+    "raw": "Flash - {{Accel|Cost 4 ( (Yellow Core) (Yellow Core))}} Return an opposing LV1/LV2 Spirit to the Hand. Then, (Once per Turn: Same Name) you can return a \"Bannerace\" family Spirit card from your Removed Zone to the Hand. After this effect resolves, put this card onto the Removed Zone."
    }
   ],
   "residual": [

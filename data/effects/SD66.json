@@ -24,7 +24,8 @@
       "do": "DESTROY",
       "bpRank": "lowest"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can destroy an opposing Spirit/Ultimate with the lowest BP."
    },
    {
     "trigger": "ATTACKS",
@@ -41,7 +42,8 @@
       "do": "DESTROY",
       "nexus": true
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Your counter +1. Then, destroy an opposing Nexus."
    }
   ]
  },

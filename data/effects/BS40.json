@@ -33,7 +33,8 @@
       "do": "DESTROY",
       "nexus": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy an opposing Nexus."
    }
   ],
   "fxComplete": false,
@@ -55,7 +56,8 @@
       "do": "DESTROY",
       "bpLe": 10000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Destroy an opposing 10000 BP or less Spirit/Ultimate."
    }
   ],
   "fxComplete": false,
@@ -125,7 +127,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed by the Opponent) Draw a card."
    }
   ],
   "fxComplete": true
@@ -152,7 +155,8 @@
       "from": "trash",
       "costLe": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed by the Opponent) You can summon a Cost 1 or less Spirit card from your Trash, without paying the cost."
    }
   ],
   "fxComplete": true
@@ -207,7 +211,8 @@
       "do": "OPP_CORES_TO_TRASH",
       "total": 10
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed by the Opponent) Send 10 cores from an opposing Spirit to their Trash."
    }
   ]
  },
@@ -227,7 +232,8 @@
       "targets": 1,
       "each": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Send a core from any opposing Spirit to their Reserve."
    },
    {
     "trigger": "ATTACKS",
@@ -243,7 +249,8 @@
        "keyword": "Advent"
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Return a Spirit card with Advent from your Trash to the Hand."
    }
   ],
   "fxComplete": true
@@ -323,7 +330,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed) By exhausting an opposing Spirit, return this Spirit to the Hand."
    }
   ]
  },
@@ -342,7 +350,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to this Spirit."
    },
    {
     "trigger": "DESTROYED",
@@ -361,7 +370,8 @@
        "controlName": "PyroxeneTwelveGem"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Depleted/Destroyed by the Opponent) If you control any \"PyroxeneTwelveGem\"-named Spirit, return this Spirit to the Hand."
    }
   ],
   "fxComplete": true
@@ -408,7 +418,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to your Reserve, and exhaust an opposing Spirit/Ultimate."
    },
    {
     "trigger": "ADVENT",
@@ -533,7 +544,8 @@
       "n": 1,
       "to": "anySpirit"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Blocks) If you control any \"PyroxeneTwelveGem\"-named Spirit, put a core from the Void to any of your Spirits."
    }
   ]
  },
@@ -553,7 +565,8 @@
      {
       "do": "MUST_ATTACK_OPP"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Start of Opposing Attack Step) You can target an opposing Spirit. That Spirit must attack at the start of the step if possible."
    },
    {
     "trigger": "DESTROYED",
@@ -578,7 +591,8 @@
       },
       "from": "hand"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed by the Opponent) You can summon a White \"PyroxeneTwelveGem\"-named Spirit card from your Hand, without paying the cost."
    }
   ]
  },
@@ -612,7 +626,8 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Return an opposing Spirit/Ultimate to the Hand."
    },
    {
     "trigger": "STATIC",
@@ -772,7 +787,8 @@
       "do": "VOID_TO_LIFE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed by the Opponent) Put a core from the Void to your Life."
    }
   ],
   "fxComplete": true
@@ -829,7 +845,8 @@
       "pay": false,
       "rest": "trash"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] {{Meal|Cost 6 or less}} (When Summoned) You can reveal two cards from your decktop. Among them, you can summon one Cost 6 or less \"Drifting Spirit\" family Spirit card, without paying the cost. Discard any remaining cards."
    },
    {
     "trigger": "STATIC",
@@ -845,7 +862,8 @@
       "type": "Spirit",
       "family": "Drifting Spirit"
      }
-    }
+    },
+    "raw": "[LV2][LV3] While you control five or more \"Drifting Spirit\" family Spirits, this Spirit gains +15000 BP and an extra Yellow symbol."
    },
    {
     "trigger": "STATIC",
@@ -923,7 +941,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed by the Opponent) For each \"Roaring Azure\" family Spirit you control, discard a card from the opposing decktop."
    }
   ]
  },
@@ -1023,7 +1042,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your End Step) Refresh all your \"Fighting Spirit\" family Spirits."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -1042,7 +1062,8 @@
       "n": 1,
       "to": "anySpirit"
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) When your \"Fighting Spirit\" family Spirit attacks, put a core from the Void to any of your Spirits."
    }
   ],
   "fxComplete": true
@@ -1285,7 +1306,8 @@
        "family": "Terra Dragon"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) For each \"Terra Dragon\" family Spirit you control, this Spirit gains +2000 BP."
    },
    {
     "trigger": "ATTACKS",
@@ -1367,7 +1389,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card."
    }
   ],
   "fxComplete": false,
@@ -1407,7 +1430,8 @@
        "hasSymbol": "red"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) You can summon an \"Antman\"-named Spirit card from your Hand, without paying the cost. {{Rush|Red}} (While you have a Red symbol, the following effect activates next) : Draw a card."
    }
   ],
   "fxComplete": true

@@ -257,7 +257,8 @@
       "do": "DESTROY",
       "bpLe": 6000
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Destroy an opposing 6000 BP or less Spirit."
    }
   ]
  },
@@ -899,7 +900,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Draw a card."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -925,7 +927,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your Attack Step) When your \"Death Dragon\" family Spirit attacks, you can discard a Green/White/Blue card from the opposing Removed Zone."
    }
   ],
   "fxComplete": true,
@@ -1072,7 +1075,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) By discarding a \"Dark Snake\" family card from your Hand, draw two cards."
    },
    {
     "trigger": "ATTACKS",
@@ -1085,7 +1089,8 @@
       "targets": 1,
       "each": 2
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Send two cores from an opposing Spirit/Ultimate to the Reserve."
    }
   ],
   "fxComplete": true,
@@ -1742,7 +1747,8 @@
      {
       "do": "NO_BURST_BATTLE"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Exhaust two opposing Spirits/Ultimates. Also, during this battle, the opposing Burst can't activate."
    },
    {
     "trigger": "ATTACKS",
@@ -1766,7 +1772,8 @@
       ],
       "ask": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Exhaust two opposing Spirits/Ultimates. Also, during this battle, the opposing Burst can't activate."
    }
   ],
   "handUnaffected": true
@@ -1972,7 +1979,8 @@
       "do": "BP_PLUS",
       "n": 5000
      }
-    ]
+    ],
+    "raw": "[LV2] (When Blocks) This Spirit gains +5000 BP."
    }
   ],
   "fxComplete": false,
@@ -5321,7 +5329,8 @@
       "max": 15,
       "fresh": true
      }
-    ]
+    ],
+    "raw": "{{gs|2}} [LV2] Flash - (Either Attack Step) (Send two cores from this Nexus to the Void) Summon a \"Creation\" family card from your Hand/Removed Zone."
    },
    {
     "trigger": "ALLY_SUMMONED",
@@ -5389,7 +5398,8 @@
       "do": "GRANDPHOSIS",
       "bp": 3000
      }
-    ]
+    ],
+    "raw": "{{gp|2}} [LV1][LV2] Flash - (Your Attack Step) (Send two cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit with [LV1][LV2] 3000 BP, and can only be destroyed by Grandwalker Nexuses."
    },
    {
     "trigger": "ACTIVATE",
@@ -5486,7 +5496,8 @@
       "max": 15,
       "fresh": true
      }
-    ]
+    ],
+    "raw": "Grand Field [LV2] Flash - (Either Attack Step) Once per turn, by putting a card from your Hand face-down onto the Removed Zone, destroy an opposing Spirit/Ultimate with three or less cores on it."
    },
    {
     "trigger": "ALLY_SUMMONED",
@@ -5554,7 +5565,8 @@
       "do": "GRANDPHOSIS",
       "bp": 3000
      }
-    ]
+    ],
+    "raw": "{{gp|2}} [LV1][LV2] Flash - (Your Attack Step) (Send two cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit with [LV1][LV2] 3000 BP, and can only be destroyed by Grandwalker Nexuses."
    },
    {
     "trigger": "ACTIVATE",
@@ -5870,7 +5882,8 @@
        "hasSymbol": "blue"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Destroy an opposing Nexus. {{Rush|Blue}} (While you have a Blue symbol, the following effect activates next) : Put a core from the Void to this Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -5890,7 +5903,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) By discarding two cards from the opposing Removed Zone, this Spirit refreshes."
    }
   ],
   "fxComplete": true,
@@ -6041,7 +6055,8 @@
        "hasSymbol": "blue"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Draw a card. {{Rush|Blue}} (While you have a Blue symbol, the following effect activates next) : The opponent can't activate Burst effects."
    },
    {
     "trigger": "STATIC",
@@ -6318,7 +6333,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing Nexus. {{Rush|Blue}} (While you have a Blue symbol, the following effect activates next) : If the opponent controls any Ultimate, this Spirit refreshes, and during this turn, gains +10000 BP."
    }
   ],
   "fxComplete": true,
@@ -7047,7 +7063,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put one core from the Void to any of your Spirit/Green Grandwalker Nexus/your Reserve."
    }
   ]
  },
@@ -7330,7 +7347,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) You can send an opposing exhausted Spirit/Ultimate to the Removed Zone. When you've done so, take two cores from the Void, and in anyway you like, either put them to this Spirit or + cores to one Green-only Grandwalker Nexus you control."
    }
   ],
   "handUnaffected": true
@@ -7531,7 +7549,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) You can send an opposing originally Cost 6/7/8 Spirit/Ultimate to the Removed Zone. When you've done so, this Spirit refreshes. This effect can only be prevented by Heavy Armor/Ultra Armor."
    },
    {
     "trigger": "ATTACKS",
@@ -7552,7 +7571,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) The opposing Bursts can't activate. Also, you can banish a Red/White/facedown card from the opposing Removed Zone."
    }
   ],
   "handUnaffected": true
@@ -10315,7 +10335,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to this Spirit."
    }
   ],
   "fxComplete": false,
@@ -11114,7 +11135,8 @@
       "max": 15,
       "fresh": true
      }
-    ]
+    ],
+    "raw": "{{gs|3}} [LV2] Flash - (Either Attack Step) (Send three cores from this Nexus to the Void) Refresh either this Nexus, or an \"Armored Dragon\" family Spirit you control."
    },
    {
     "trigger": "ALLY_SUMMONED",
@@ -11182,7 +11204,8 @@
       "do": "GRANDPHOSIS",
       "bp": 3000
      }
-    ]
+    ],
+    "raw": "{{gs|3}} [LV2] Flash - (Either Attack Step) (Send three cores from this Nexus to the Void) Refresh either this Nexus, or an \"Armored Dragon\" family Spirit you control."
    },
    {
     "trigger": "ACTIVATE",
@@ -11207,7 +11230,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "{{gs|3}} [LV2] Flash - (Either Attack Step) (Send three cores from this Nexus to the Void) Refresh either this Nexus, or an \"Armored Dragon\" family Spirit you control."
    }
   ]
  },
@@ -12000,7 +12024,8 @@
       "do": "OPP_CORES_TO_TRASH",
       "total": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) If (Soul Core) is on this Spirit, send a core from any opposing Spirit to the Trash."
    }
   ]
  },
@@ -12624,7 +12649,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Exhaust an opposing Spirit."
    }
   ],
   "fxComplete": false,
@@ -12907,7 +12933,8 @@
      {
       "do": "OPP_REMOVE_HAND_RANDOM"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your Attack Step) When your \"Blade Beast\" family Spirit attacks, put a random card from the opposing Hand face-up onto the Removed Zone. This effect doesn't stack."
    },
    {
     "trigger": "ATTACKS",
@@ -12925,7 +12952,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) You can reveal one card from your decktop for each card on the opposing Removed Zone. You can summon any amount of \"HeroBeast\"-named Spirit cards from among them, paying one cost for each of them. Discard any remaining cards."
    }
   ]
  },
@@ -13096,7 +13124,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Opposing Attack Step) When your Life is reduced, exhaust an opposing Spirit."
    }
   ],
   "fxComplete": true,
@@ -13212,7 +13241,8 @@
       "do": "BP_PLUS",
       "n": 5000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Blocks) This Spirit gains +5000 BP."
    },
    {
     "trigger": "STATIC",
@@ -13333,7 +13363,8 @@
       "pay": true,
       "rest": "trash"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) You can reveal a card from your decktop. If it's an \"Armed Machine\" family Spirit/Ultimate card, you can pay one cost to summon it. Discard any remaining cards."
    }
   ]
  },
@@ -14713,7 +14744,8 @@
       "do": "DESTROY",
       "costLe": 7
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing Cost 7 or less Spirit/Ultimate."
    }
   ],
   "fxComplete": false,
@@ -15733,7 +15765,8 @@
       "do": "GRANDPHOSIS",
       "bp": 3000
      }
-    ]
+    ],
+    "raw": "{{gp|3}} [LV1][LV2] Flash - (Your Attack Step) (Send three cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit with [LV1][LV2] 3000 BP, and can only be destroyed by Grandwalker Nexuses."
    },
    {
     "trigger": "ACTIVATE",
@@ -16120,7 +16153,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard cards from the opposing decktop equal to this Spirit's LV."
    }
   ],
   "fxComplete": false,
@@ -16892,7 +16926,8 @@
       "max": 15,
       "fresh": true
      }
-    ]
+    ],
+    "raw": "{{gp|3}} [LV1][LV2] Flash - (Either Attack Step) (Send three cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit with LV1/LV2 3000 BP that can't be refreshed, and can only be destroyed by Grandwalker Nexuses."
    },
    {
     "trigger": "ALLY_SUMMONED",
@@ -16960,7 +16995,8 @@
       "bp": 3000,
       "noRefresh": true
      }
-    ]
+    ],
+    "raw": "{{gp|3}} [LV1][LV2] Flash - (Either Attack Step) (Send three cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit with LV1/LV2 3000 BP that can't be refreshed, and can only be destroyed by Grandwalker Nexuses."
    },
    {
     "trigger": "STATIC",
@@ -17470,7 +17506,8 @@
       "do": "DESTROY",
       "bpLe": 5000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Draw a card. Then, destroy an opposing 5000 BP or less Spirit. {{Rush|White}} (While you have a White symbol, the following effect activates next) : Once per turn, refresh this Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -17488,7 +17525,8 @@
        "hasSymbol": "white"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Draw a card. Then, destroy an opposing 5000 BP or less Spirit. {{Rush|White}} (While you have a White symbol, the following effect activates next) : Once per turn, refresh this Spirit."
    }
   ]
  },
@@ -18588,7 +18626,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Exhaust an opposing Spirit."
    }
   ],
   "fxComplete": false,
@@ -18644,7 +18683,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put one core from the Void to this Spirit."
    }
   ],
   "fxComplete": false,
@@ -19459,7 +19499,8 @@
        "selfSoul": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks/Blocks) Put one core from the Void to this Spirit. Also, if (Soul Core) is on this Spirit, return an opposing Spirit to the Hand."
    },
    {
     "trigger": "BLOCKS",
@@ -20485,7 +20526,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Put a core from the Void to any \"Terra Dragon\" family Spirit you control."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -20511,7 +20553,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (Your Attack Step) When your \"Terra Dragon\" family Spirit attacks, put a core from the Void to any \"Terra Dragon\"/\"Ocean Emperor\" family Spirit you control."
    }
   ],
   "fxComplete": true,
@@ -20696,7 +20739,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can put two cores from the Void to any \"Terra Dragon\" family Spirits you control."
    }
   ],
   "fxComplete": false,
@@ -21219,7 +21263,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Deployed) You can reveal four cards from your decktop. Among them, add a \"Hindida\" family Red/Green Grandwalker Nexus card, and a Red/Green Saga Brave card to the Hand. Return any remaining cards to the deckbottom in any order."
    },
    {
     "trigger": "STATIC",
@@ -22664,7 +22709,8 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3][LV4] (When Attacks/Blocks) You can return an opposing Spirit/Ultimate to the Hand."
    }
   ],
   "fxComplete": false,
@@ -23131,7 +23177,8 @@
       "max": 15
      }
     ],
-    "once": true
+    "once": true,
+    "raw": "{{gs|3}} [LV1][LV2] (Your Main Step) (Once per turn, send three cores from this Nexus to the Void) If you control two or less Grandwalker Nexuses, deploy a Grandwalker Nexus card from your Trash, without paying the cost."
    },
    {
     "trigger": "ACTIVATE",

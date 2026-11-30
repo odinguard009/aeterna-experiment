@@ -90722,6 +90722,12 @@
   "S_CANT_PREVENT",
   "T_ATTACKS"
  ],
+ "SD19-001": [
+  "A_BP_PLUS",
+  "C_LEVEL",
+  "K_ULTIMATE",
+  "T_MIRAGE_LIFE"
+ ],
  "SD19-008": [
   "A_LIFE_TO_RESERVE",
   "C_LEVEL",

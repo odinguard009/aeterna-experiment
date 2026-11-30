@@ -14,7 +14,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Draw a card."
    }
   ]
  },
@@ -33,7 +34,8 @@
       "do": "DESTROY",
       "bpLe": 4000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Destroy an opposing Spirit with 4000 BP or less."
    }
   ]
  },
@@ -63,7 +65,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) This Spirit gains +3000 BP. While you control any Ultimate, also, this Spirit gains +3000 BP."
    }
   ]
  },
@@ -88,7 +91,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) If you have an Ultimate, destroy an opposing Nexus."
    },
    {
     "trigger": "ATTACKS",
@@ -101,7 +105,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Draw a card from your deck."
    }
   ]
  },
@@ -132,7 +137,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Battles) Destroy an opposing 3000 BP or less Spirit. If you control any Ultimate, also, draw a card."
    }
   ]
  },

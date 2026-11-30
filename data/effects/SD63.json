@@ -20,7 +20,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (Opposing Attack Step) When an opposing Spirit attacks, refresh a \"Machine Beast\" family Spirit you control."
    },
    {
     "trigger": "OPP_HAND_UP",
@@ -36,7 +37,8 @@
       "do": "OPP_DISCARD",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Opposing Turn) When the opposing Hand increases via an opposing effect, for each card increased, the opponent discards a card from their Hand."
    }
   ]
  },

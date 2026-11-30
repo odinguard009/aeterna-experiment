@@ -17,7 +17,8 @@
        "hasTrigger": "SUMMONED"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Destroy one opposing 3000BP-or-less Spirit with \"When Summoned\" effects."
    }
   ]
  },
@@ -104,7 +105,8 @@
        "hasTrigger": "SUMMONED"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Destroy every opposing 5000 BP or less Spirits with (When Summoned) effects."
    }
   ]
  },
@@ -199,7 +201,8 @@
     ],
     "lv": [
      2
-    ]
+    ],
+    "raw": "[LV2] Curse (When Attacks) Destroy an opposing Spirit that blocked when the battle resolves at the end of battle."
    }
   ],
   "fxComplete": true
@@ -226,7 +229,8 @@
       "from": "trash",
       "pay": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your End Step) You can summon a \"Braver\"-named Spirit card from your Trash."
    }
   ],
   "fxComplete": true
@@ -268,7 +272,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Put a core from the Void to your Reserve."
    }
   ],
   "fxComplete": true
@@ -308,7 +313,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    }
+    },
+    "raw": "[LV2] (Opposing Attack Step) When an opposing 6000 BP or less Spirit attacks, the opponent exhausts a Spirit they control."
    }
   ],
   "fxComplete": true
@@ -337,7 +343,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Opposing Main Step) For each card the opponent draws, refresh a \"Blade Beast\" family Spirit you control."
    }
   ]
  },
@@ -376,7 +383,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) When only the opposing Spirit is destroyed by comparing BP with your \"Dragon Emperor\" family Spirit, send a core from the opposing Life to their Reserve."
    },
    {
     "trigger": "ALLY_BATTLE_WIN",
@@ -465,7 +473,8 @@
       "n": 2,
       "oppChooses": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] {{ws|2}} (When Attacks) When this Spirit is blocked, the opponent exhausts two Spirits they control."
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -478,7 +487,8 @@
       "do": "LIFE_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) When this Spirit's attack reduces the opposing Life, send a core from the opposing Life to their Reserve."
    }
   ],
   "fxComplete": true,
@@ -602,7 +612,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] Neither player's Life can be reduced by the attacks of Cost 3/4 Spirits without Tribute."
    }
   ],
   "fxComplete": true
@@ -689,7 +700,8 @@
     "if": {
      "step": "MAIN",
      "oppTurn": false
-    }
+    },
+    "raw": "[LV1][LV2][LV3] (Your Main Step) When this Spirit becomes the target of Tribute, put a core from the Void to your Life."
    }
   ],
   "fxComplete": true
@@ -724,7 +736,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Holy Life (When Attacks) When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
    },
    {
     "trigger": "ATTACKS",
@@ -756,7 +769,8 @@
     "per": {
      "type": "Spirit",
      "name": "Arcana"
-    }
+    },
+    "raw": "[LV2] For each \"Arcana\"-named Spirit you control, this Spirit gains +1000 BP."
    },
    {
     "trigger": "SUMMONED",
@@ -775,7 +789,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Return three \"Arcana\"-named Spirit cards from your Trash to the Hand."
    }
   ],
   "fxComplete": true,
@@ -801,7 +816,8 @@
     ],
     "lv": [
      3
-    ]
+    ],
+    "raw": "[LV3] Holy Life (When Attacks) When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
    }
   ],
   "fxComplete": false,
@@ -873,7 +889,8 @@
     "if": {
      "step": "MAIN",
      "oppTurn": false
-    }
+    },
+    "raw": "[LV1][LV2] (Your Main Step) When this Spirit becomes the target of Tribute, put three cores from the Void to one of your Nexuses."
    }
   ],
   "fxComplete": true
@@ -897,7 +914,8 @@
        "oppHandGe": 6
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) When your opponent has 6 or more cards in his/her hand, he/she must discard those cards until he/she has only three remaining."
    }
   ]
  },
@@ -965,7 +983,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Opposing Attack Step) When an opposing 6000 BP or less Spirit attacks, put a core from the Void to a \"Shell Insect\"/\"Shellman\" family Spirit you control."
    },
    {
     "trigger": "END_STEP",
@@ -983,7 +1002,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (Your End Step) Refresh every \"Shell Insect\"/\"Shellman\" family Spirit you control."
    }
   ]
  },
@@ -1015,7 +1035,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    }
+    },
+    "raw": "[LV1][LV2] (Opposing Attack Step) When an opposing Cost 3 or less Spirit attacks, put a core from the Void to a \"Beast Head\" family Spirit you control."
    },
    {
     "trigger": "STATIC",

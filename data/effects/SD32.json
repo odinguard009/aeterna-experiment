@@ -14,7 +14,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Draw a card."
    }
   ]
  },
@@ -53,7 +54,8 @@
       "-Type",
       "Sechs X"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] Treat all the exactly-named \"The HeavenlyDemonKing God-Sechs\" in your Hand as Cost 6."
    },
    {
     "trigger": "STATIC",
@@ -108,7 +110,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Return an opposing Spirit to the Hand. When a Soul Core is on a Red Spirit of yours other than this Spirit, additionally draw a card from your deck."
    },
    {
     "trigger": "STATIC",
@@ -207,7 +210,8 @@
        "hasSoul": true
       }
      }
-    ]
+    ],
+    "raw": "When Braved (When Attacks) Send a core from any opposing Spirits to their Reserve. Then, put a core from the Void to your White Spirit with Soul Core on it."
    }
   ]
  },
@@ -252,7 +256,8 @@
       "do": "DISCARD_HAND",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Draw Step) Increase the number of cards you draw by +1. After you draw, discard a card from your Hand."
    }
   ]
  },
@@ -313,7 +318,8 @@
       "do": "BOUNCE_PER_SYMCOLOR",
       "trashCoresIf": "soulPaid"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) For each color of your symbols, return 1 opposing Spirit/Ultimate to the Hand. If a {soulcore} (Soul Core) was used for the summon cost, all cores on the opposing Spirits/Ultimates returned to the hand by this effect are placed in the Trash instead of the opposing Reserve."
    },
    {
     "trigger": "ATTACKS",
@@ -331,7 +337,8 @@
       "do": "REFRESH_SPIRIT",
       "self": true
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Once per turn, destroy an Exhausted opposing Spirit, and this Spirit Refreshes."
    }
   ]
  },
@@ -395,7 +402,8 @@
       "do": "OPP_CORES_TO_TRASH",
       "total": 2
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (Your Attack Step) While (Soul Core) is on this Spirit, when your Spirit with two or more colors attacks, send two cores from any opposing Spirits/Ultimates to the Trash."
    }
   ]
  }

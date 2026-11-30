@@ -17,7 +17,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) When summoned during (Either Attack Step), put a core from the Void to your Reserve."
    }
   ],
   "highSpeed": true,
@@ -47,7 +48,8 @@
        "lifeLe": 3
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Blocks) This Spirit gains +3000 BP. Also, if your Life is at three or less, this Spirit gains +3000 BP."
    }
   ]
  },

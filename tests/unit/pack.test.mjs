@@ -6,12 +6,12 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { deflateRawSync, inflateRawSync } from 'node:zlib';
 import { randomBytes, randomInt } from 'node:crypto';
-import { codec, packExpr, packJson, PACK_RE, buildParts } from '../../tools/build.mjs';
+import { codec, packExpr, packJson, PACK_RE, buildParts, shipCard } from '../../tools/build.mjs';
 import { projectedCards, measure } from '../../tools/pack_size.mjs';
 import { ROOT } from './lib/game.mjs';
 
 const C = codec();
-const live = JSON.parse(readFileSync(join(ROOT, 'build/all-cards.json'), 'utf8')).map(({ note, ...c }) => c);
+const live = JSON.parse(readFileSync(join(ROOT, 'build/all-cards.json'), 'utf8')).map(shipCard);
 const norm = L => L.map(c => Object.fromEntries(Object.keys(c).filter(k => c[k] != null).sort().map(k => [k, c[k]])));
 const fromExpr = e => C.loadPack(e.match(/^loadPack\("([A-Za-z0-9+/=]*)"\)$/)[1]);
 const staged = existsSync(join(ROOT, 'data/import/saga-01.json'));

@@ -14,7 +14,8 @@
       "do": "DESTROY",
       "nexus": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can destroy an opposing Nexus."
    },
    {
     "trigger": "ATTACKS",
@@ -33,7 +34,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Your counter +1. Then, draw a card."
    },
    {
     "trigger": "ALLY_NEXUS_DESTROYED",
@@ -94,7 +96,8 @@
       "costLe": 3,
       "noFx": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Destroy two opposing Cost 3 or less Nexuses. Including being pre-advent, if you control any \"Glow\", effects of the Nexuses destroyed by this effect can't activate."
    },
    {
     "trigger": "SUMMONED",
@@ -118,7 +121,8 @@
       "nexus": true,
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Destroy two opposing Cost 3 or less Nexuses. Including being pre-advent, if you control any \"Glow\", effects of the Nexuses destroyed by this effect can't activate."
    }
   ]
  },
@@ -155,7 +159,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Your counter +1. Then, draw a card."
    }
   ],
   "fxComplete": true
@@ -188,7 +193,8 @@
       },
       "moreRevealOnly": true
      }
-    ]
+    ],
+    "raw": "[LV2] (Either Attack Step) When your Nexuses would leave the Field, you can draw a card."
    },
    {
     "trigger": "ATTACKS",
@@ -244,7 +250,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] For each counter you have, this Spirit gains +1000 BP."
    },
    {
     "trigger": "START_ATTACK",
@@ -367,7 +374,8 @@
       "targets": 1,
       "each": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed by the Opponent) Send a core from any opposing Spirit/Ultimate to the Reserve."
    }
   ],
   "fxComplete": false,
@@ -414,7 +422,8 @@
       "from": "trash",
       "costLe": 8
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) (Once per Turn: Same Name) You can summon a Cost 8 or less \"Ogre Wizard\" family Spirit card from your Trash, without paying the cost."
    },
    {
     "trigger": "ATTACKS",
@@ -428,7 +437,8 @@
       "do": "DESTROY",
       "coresLe": 3
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) You can destroy an opposing Spirit/Ultimate with three cores or less on it."
    }
   ],
   "fxComplete": true
@@ -486,7 +496,8 @@
       "do": "OPP_DISCARD_RANDOM",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Depleted/Destroyed by the Opponent) Discard a random card from the opposing Hand."
    }
   ]
  },
@@ -505,7 +516,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to this Spirit."
    }
   ],
   "fxComplete": false,
@@ -528,7 +540,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks/Blocks) Exhaust an opposing Spirit/Ultimate."
    }
   ],
   "fxComplete": false,
@@ -561,7 +574,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) You can put a card from the opposing Trash to their Removed Zone. When you've done so, heavy exhaust an opposing Spirit/Ultimate."
    }
   ],
   "residual": [
@@ -684,7 +698,8 @@
        "oppHandGe": 6
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can put two cores from the Void to this Spirit. Then, if you control any \"Contractor Hermes\", and the opposing Hand is six or more, you can put random cards from the opposing Hand to their Removed Zone so that their Hand becomes three."
    },
    {
     "trigger": "STATIC",
@@ -722,7 +737,8 @@
       "do": "HEAVY_EXHAUST_OPP",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) You can heavy exhaust two opposing Spirits/Ultimates."
    }
   ]
  },
@@ -757,7 +773,8 @@
        "controlName": "Contractor Brigit"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] Flash - Silver Wheel You can exhaust this Spirit. When you've done so, if you control any \"Contractor Brigit\", put a core from the Void to this Spirit."
    },
    {
     "trigger": "STATIC",
@@ -813,7 +830,8 @@
        "controlName": "Contractor Brigit"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] Flash - Silver Wheel You can exhaust this Spirit. When you've done so, if you control any \"Contractor Brigit\", return an opposing Cost 3 or less Spirit/Ultimate to the deckbottom."
    }
   ],
   "residual": [
@@ -869,7 +887,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Flash - Silver Wheel You can exhaust this Spirit. When you've done so, you can put a core from the Void each to this Spirit and another \"Frostling\" family Spirit you control."
    }
   ],
   "residual": [
@@ -989,7 +1008,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] Flash - Silver Wheel You can exhaust this Spirit. When you've done so, put a core from the Void to this Spirit."
    }
   ],
   "residual": [
@@ -1036,7 +1056,8 @@
       },
       "rest": "top"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Your counter +1. Then, you can reveal a card from your decktop. If that's a Burst card, add it to the Hand. Return any remaining cards to the decktop."
    }
   ],
   "burst": {
@@ -1178,7 +1199,8 @@
       "draw": 2,
       "discard": 2
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Draw two cards, then discard two cards from your Hand."
    }
   ],
   "fxComplete": false,
@@ -1284,7 +1306,8 @@
       "targets": 1,
       "each": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) When your \"Primordial\" family Spirit attacks, send a core from any opposing Spirit/Ultimate to the Reserve."
    }
   ],
   "fxComplete": false,
@@ -1313,7 +1336,8 @@
       "do": "OPP_CHOOSES_REMOVE_HAND",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Opposing Turn) Once per turn, when the opposing Hand increases via an opposing effect, if you control any \"Contractor Hermes\", the opponent puts a card from their Hand to the Removed Zone."
    },
    {
     "trigger": "OPP_REMOVED",
@@ -1553,7 +1577,8 @@
       "do": "SEND_REMOVED",
       "n": 1
      }
-    ]
+    ],
+    "raw": "Flash - {{Mani|\"Contractor Hermes\" & C5 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -1568,7 +1593,8 @@
       "do": "SEND_REMOVED",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) If there is any Cost 4 or more card in the opposing Removed Zone, you can send an opposing Life to the Reserve."
    }
   ],
   "residual": [
@@ -1700,7 +1726,8 @@
       "kind": "spirit",
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] Flash - (Either Attack Step) By sending a core, besides (Soul Core), from your Reserve to the Void, refresh a Spirit you control."
    },
    {
     "trigger": "ATTACKS",
@@ -1717,7 +1744,8 @@
       "kind": "spirit",
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] Flash - (Either Attack Step) By sending a core, besides (Soul Core), from your Reserve to the Void, refresh a Spirit you control."
    }
   ],
   "fxComplete": false,

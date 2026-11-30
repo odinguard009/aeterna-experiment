@@ -20,7 +20,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) If you control a spirit with Evolution, this spirit gets +2000 BP until end of turn."
    }
   ],
   "fxComplete": true
@@ -46,7 +47,8 @@
       "do": "BP_PLUS",
       "n": 1000
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) This Spirit gains +1000 BP."
    }
   ],
   "fxComplete": true
@@ -127,7 +129,8 @@
       "kind": "spirit",
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV3] (When Attacks) Destroy an exhausted Spirit."
    }
   ],
   "fxComplete": true
@@ -145,7 +148,8 @@
       "do": "BP_PLUS",
       "n": 2000
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) This Spirit gains +2000 BP."
    }
   ],
   "fxComplete": false,
@@ -168,7 +172,8 @@
       "do": "BP_PLUS",
       "n": 5000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) This Spirit gains +5000 BP."
    },
    {
     "trigger": "ALLY_BATTLE_WIN",
@@ -246,7 +251,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Curse (When Attacks) Destroy an opposing Spirit that blocked when the battle resolves at the end of battle."
    }
   ],
   "fxComplete": true
@@ -265,7 +271,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Draw a card."
    },
    {
     "trigger": "ATTACKS",
@@ -276,7 +283,8 @@
     ],
     "lv": [
      2
-    ]
+    ],
+    "raw": "[LV2] Curse (When Attacks) Destroy an opposing Spirit that blocked when the battle resolves at the end of battle."
    }
   ],
   "fxComplete": true
@@ -384,7 +392,8 @@
       "do": "DRAW",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw two cards."
    }
   ],
   "fxComplete": false,
@@ -410,7 +419,8 @@
       "do": "BP_PLUS",
       "n": 2000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) If this is the first attack this turn, this spirit gets +2000BP until end of turn."
    }
   ]
  },
@@ -447,7 +457,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) During this turn, every \"Shellman\"/\"Shell Insect\" family Spirit you control gains +3000 BP."
    }
   ]
  },
@@ -474,7 +485,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Battles) When only the opposing Spirit is destroyed by BP comparison, refresh this Spirit."
    }
   ],
   "fxComplete": true
@@ -548,7 +560,8 @@
       "do": "BP_PLUS",
       "n": 3000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Blocks) When blocking a Spirit at the same Lv, this Spirit gains +3000 BP."
    }
   ],
   "fxComplete": true
@@ -580,7 +593,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV2] When your Life is reduced, refresh this Spirit."
    }
   ],
   "fxComplete": true
@@ -612,7 +626,8 @@
      {
       "do": "BRILLIANCE"
      }
-    ]
+    ],
+    "raw": "[LV2] Brilliance (When Attacks) At the end of battle, return every Magic card you used in this battle to the Hand."
    }
   ]
  },
@@ -692,7 +707,8 @@
       "n": 1,
       "to": "anyNexus"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Gain 1 core on target nexus you control."
    }
   ],
   "fxComplete": true
@@ -720,7 +736,8 @@
        "selfLvGe": 2
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) For each Spirit card discarded by this Spirit's Crush effect, this Spirit gains +1000 BP."
    }
   ],
   "fxComplete": true
@@ -741,7 +758,8 @@
       "highest": true,
       "all": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Each spirit you control is treated as being at the highest LV it has until end of turn."
    }
   ]
  },
@@ -760,7 +778,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Crush (When Attacks) Move cards from the top of your opponent's Deck to their Trash equal to this spirit's LV."
    }
   ],
   "fxComplete": false,

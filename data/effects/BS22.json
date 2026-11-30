@@ -32,7 +32,8 @@
     "if": {
      "step": "MAIN",
      "oppTurn": false
-    }
+    },
+    "raw": "[LV1][LV2][LV3] (Your Main Step) When your Yellow Spirit is summoned, destroy an opposing 3000 BP or less Spirit."
    }
   ],
   "fxComplete": true
@@ -52,7 +53,8 @@
       "do": "DESTROY",
       "bpLe": 3000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Battles) Destroy an opposing 3000 BP or less Spirit."
    }
   ],
   "fxComplete": true
@@ -77,7 +79,8 @@
        "Charge"
       ]
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy an opposing Spirit with Charge."
    },
    {
     "trigger": "ATTACKS",
@@ -98,7 +101,8 @@
       }
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "When Braved [LV2][LV3] (When Brave Attacks) Draw a card. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) : Exhaust an opposing Spirit."
    }
   ],
   "fxComplete": true
@@ -135,7 +139,8 @@
       "do": "DESTROY",
       "bpLe": 5000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Destroy three opposing 5000 BP or less Spirits."
    }
   ],
   "fxComplete": true
@@ -155,7 +160,8 @@
       "do": "DESTROY",
       "bpLe": 7000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing 7000 BP or less Spirit."
    }
   ],
   "fxComplete": false,
@@ -201,7 +207,8 @@
        "exhausted": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Destroy an opposing exhausted Cost 12 or less Brave Spirit."
    }
   ]
  },
@@ -276,7 +283,8 @@
       "n": 2,
       "oppChooses": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) The opponent exhausts two Spirits they control."
    }
   ],
   "fxComplete": true
@@ -296,7 +304,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed) Put a core from the Void to your Reserve."
    }
   ],
   "fxComplete": false,
@@ -341,7 +350,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Put a core from the Void to any Red/White Spirit you control."
    }
   ],
   "fxComplete": true
@@ -425,7 +435,8 @@
        "keyword": "Charge"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Blocks) Return an opposing Spirit with Charge to the Hand."
    }
   ]
  },
@@ -543,7 +554,8 @@
        "hasSymbol": "purple"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Return an opposing Spirit to the Hand. {{Rush|Purple}} (While you have a Purple symbol, the following effect activates next) : Draw a card."
    },
    {
     "trigger": "STATIC",
@@ -602,7 +614,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Opposing Attack Step) When an opposing Spirit attacks, refresh an \"Armed Machine\" family Spirit you control."
    }
   ],
   "fxComplete": false,
@@ -636,7 +649,8 @@
        "hasSymbol": "purple"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Blocks) This Spirit gains +4000 BP. {{Rush|Purple}} (While you have a Purple symbol, the following effect activates next) : Destroy an opposing exhausted Cost 5 or less Spirit."
    },
    {
     "trigger": "STATIC",
@@ -715,7 +729,8 @@
        "hasSymbol": "red"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Refresh two \"Imaginary Beast\" family Spirits you control. {{Rush|Red}} (While you have a Red symbol, the following effect activates next) : Destroy an opposing 4000 BP or less Spirit."
    }
   ]
  },
@@ -774,7 +789,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Holy Life (When Attacks) When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
    }
   ],
   "fxComplete": false,
@@ -801,7 +817,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Holy Life (When Attacks) When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
    },
    {
     "trigger": "ATTACKS",
@@ -824,7 +841,8 @@
        "hasSymbol": "red"
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) This Spirit can't be blocked by opposing LV2/LV3 Spirits. {{Rush|Red}} (While you have a Red symbol, the following effect activates next) : Destroy an opposing 3000 BP or less Spirit."
    }
   ],
   "fxComplete": true
@@ -843,7 +861,8 @@
       "do": "BP_MINUS",
       "n": 3000
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) During this turn, give an opposing Spirit -3000 BP."
    }
   ],
   "fxComplete": false,
@@ -912,7 +931,8 @@
        "hasSymbol": "white"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Destroy all opposing Cost 4 Spirits. {{Rush|White}} (While you have a White symbol, the following effect activates next) : Return an opposing Spirit to the Hand."
    }
   ],
   "fxComplete": true
@@ -987,7 +1007,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Draw a card from your deck."
    }
   ],
   "fxComplete": true
@@ -1008,7 +1029,8 @@
       "each": 1
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "[When Braved] (When Brave Attacks) Send a core from any opposing Spirits to the Reserve."
    }
   ],
   "fxComplete": false,
@@ -1096,7 +1118,8 @@
       "do": "BP_MINUS",
       "n": 4000
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) During this turn, give an opposing Spirit -4000 BP."
    }
   ],
   "fxComplete": true
@@ -1129,7 +1152,8 @@
       "do": "DESTROY",
       "costRank": "lowest"
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Destroy an opposing Spirit with the lowest cost."
    }
   ],
   "fxComplete": true
@@ -1319,7 +1343,8 @@
        "family": "Terra Dragon"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) For each \"Terra Dragon\" family Spirit you control, this Spirit gains +5000 BP."
    },
    {
     "trigger": "STATIC",
@@ -1371,7 +1396,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV3] (When Attacks) Exhaust an opposing Spirit."
    }
   ],
   "fxComplete": false,

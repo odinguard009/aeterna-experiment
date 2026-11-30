@@ -27,7 +27,8 @@
       "all": true,
       "bpLe": 6000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy every opposing 6000 BP or less Spirit."
    }
   ],
   "fxComplete": false,
@@ -64,7 +65,8 @@
       "targets": 1,
       "each": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks/Blocks) Send one core from any opposing Spirit to the Reserve."
    }
   ],
   "fxComplete": false,
@@ -101,7 +103,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed by the Opponent) Put one core from the Void to your Reserve. Also, if your Life is at four or more, you can return this Spirit to the Hand."
    },
    {
     "trigger": "DESTROYED",
@@ -118,7 +121,8 @@
      {
       "do": "SELF_TO_HAND"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed by the Opponent) Put one core from the Void to your Reserve. Also, if your Life is at four or more, you can return this Spirit to the Hand."
    }
   ]
  },
@@ -152,7 +156,8 @@
       "do": "VOID_TO_TRASH",
       "n": 1
      }
-    ]
+    ],
+    "raw": "Main - {{Accel|Cost 3 ( (Green Core) (Green Core))}} Put a core from the Void to your Trash. After this effect resolves, put this card face-up onto the Removed Zone."
    },
    {
     "trigger": "ATTACKS",
@@ -164,7 +169,8 @@
      {
       "do": "NO_BURST_BATTLE"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) The opposing Burst can't activate."
    }
   ]
  },
@@ -229,7 +235,8 @@
       "do": "OPP_LIFE_TO_TRASH",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) When this Spirit's attack reduces the opposing Life, send an opposing Life to the Trash."
    }
   ],
   "fxComplete": true
@@ -248,7 +255,8 @@
       "do": "BP_PLUS",
       "n": 5000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) During this turn, this Spirit gains +5000 BP."
    }
   ],
   "fxComplete": false,
@@ -333,7 +341,8 @@
      {
       "do": "SELF_TO_HAND"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed by the Opponent) Return an opposing Spirit to the deckbottom, and return this Spirit to your Hand."
    }
   ],
   "fxComplete": true
@@ -423,7 +432,8 @@
       },
       "anyType": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Return a \"Egyt\" family Grandwalker Nexus card from your Trash to your Hand."
    }
   ]
  },
@@ -446,7 +456,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV3] (When Destroyed by the Opponent) Draw a card."
    }
   ],
   "fxComplete": false,
@@ -517,7 +528,8 @@
       "n": 1,
       "to": "anyNexus"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks/Blocks) Put one core from the Void to your Nexus."
    }
   ],
   "fxComplete": false,
@@ -591,7 +603,8 @@
       "do": "DRAW_BOTTOM",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV3][LV4][LV5] (When Summoned) Draw a card from the deckbottom."
    },
    {
     "trigger": "STATIC",
@@ -665,7 +678,8 @@
       "do": "DESTROY",
       "costLe": 4
      }
-    ]
+    ],
+    "raw": "[LV3][LV4][LV5] (When Summoned) Destroy an opposing Cost 4 or less Spirit."
    },
    {
     "trigger": "STATIC",
@@ -731,7 +745,8 @@
       "do": "DESTROY",
       "symbolsGe": 2
      }
-    ]
+    ],
+    "raw": "During Left Brave/During Right Brave (When Attacks) Destroy an opposing Spirit/Ultimate with two symbols or more."
    }
   ]
  },
@@ -752,7 +767,8 @@
       "each": 1
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "[When Braved on Right/Left] (When Attacks) Send a core from any opposing Spirit to the Reserve."
    }
   ]
  },
@@ -1038,7 +1054,8 @@
      {
       "do": "OPP_REMOVED_LOCK"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) For each two cards in the opposing Removed Zone, this Spirit gains an extra Green symbol."
    },
    {
     "trigger": "ATTACKS",
@@ -1052,7 +1069,8 @@
       "color": "green",
       "per": 2
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) For each two cards in the opposing Removed Zone, this Spirit gains an extra Green symbol."
    }
   ],
   "handUnaffected": true
@@ -1178,7 +1196,8 @@
       "max": 15,
       "fresh": true
      }
-    ]
+    ],
+    "raw": "{{gs|2}} [LV1][LV2] Flash - (Either Attack Step) (Once per turn, send two cores from this Nexus to the Void) By adding a card from your Hand as a pre-Advent card underneath a Spirit with Advent you control, refresh that Spirit."
    },
    {
     "trigger": "ALLY_SUMMONED",
@@ -1237,7 +1256,8 @@
      {
       "do": "PREADVENT_REFRESH"
      }
-    ]
+    ],
+    "raw": "{{gs|2}} [LV1][LV2] Flash - (Either Attack Step) (Once per turn, send two cores from this Nexus to the Void) By adding a card from your Hand as a pre-Advent card underneath a Spirit with Advent you control, refresh that Spirit."
    },
    {
     "trigger": "STATIC",

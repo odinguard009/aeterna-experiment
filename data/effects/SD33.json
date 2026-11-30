@@ -38,7 +38,8 @@
        "selfSoul": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) If (Soul Core) (Soul Core) is on this Spirit, draw a card."
    }
   ]
  },
@@ -70,7 +71,8 @@
        "selfSoul": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing 3000 BP or less Spirit. If (Soul Core)(Soul Core) is on this Spirit, instead, draw a card."
    }
   ]
  },
@@ -90,7 +92,8 @@
       "do": "DESTROY",
       "bpLe": 4000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing 4000 BP or less Spirit."
    }
   ]
  },

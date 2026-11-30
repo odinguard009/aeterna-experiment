@@ -13,7 +13,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Draw a card."
    }
   ],
   "fxComplete": true
@@ -76,7 +77,8 @@
       "do": "DESTROY",
       "nexus": true
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing Nexus."
    }
   ],
   "fxComplete": false,
@@ -98,7 +100,8 @@
       "mode": "minus1",
       "pay": "banish"
      }
-    ]
+    ],
+    "raw": "When your Life would be reduced by an opposing effect, by banishing this card from the Trash, the effect reduces -1 Life."
    }
   ]
  },
@@ -249,7 +252,8 @@
       "pay": false,
       "allowBrave": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can summon a Green Brave card from your Hand, without paying the cost."
    },
    {
     "trigger": "ATTACKS",
@@ -261,7 +265,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Put a core from the Void to your Reserve. Also, while braved to a Brave, put a core from the Void to your Reserve."
    },
    {
     "trigger": "ATTACKS",
@@ -274,7 +279,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Put a core from the Void to your Reserve. Also, while braved to a Brave, put a core from the Void to your Reserve."
    }
   ]
  },
@@ -305,7 +311,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to this Spirit."
    }
   ],
   "fxComplete": false,
@@ -375,7 +382,8 @@
       "to": "hand",
       "bpLe": 7000
      }
-    ]
+    ],
+    "raw": "[LV2] Flash - (Either Attack Step) Once per turn, by paying two costs, return an opposing 7000 BP or less Spirit to the Hand."
    }
   ],
   "fxComplete": true
@@ -460,7 +468,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Once per turn, this Spirit can refresh."
    },
    {
     "trigger": "STATIC",
@@ -504,7 +513,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV3] (When Attacks/Blocks) Draw a card."
    },
    {
     "trigger": "LIFE_GUARD",
@@ -535,7 +545,8 @@
       "do": "DRAW_BOTTOM",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks/Blocks) Draw a card from the deckbottom."
    }
   ],
   "fxComplete": false,
@@ -587,7 +598,8 @@
       "do": "DESTROY",
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed by the Opponent) You can destroy an opposing Cost 3 or less Spirit."
    }
   ],
   "fxComplete": false,
@@ -609,7 +621,8 @@
       "do": "DESTROY",
       "costLe": 4
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Destroy an opposing Cost 4 or less Spirit."
    }
   ],
   "fxComplete": false,
@@ -999,7 +1012,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Once per turn, this Spirit refreshes."
    },
    {
     "trigger": "STATIC",
@@ -1030,7 +1044,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Once per turn, this Spirit refreshes."
    }
   ],
   "fxComplete": true

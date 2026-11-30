@@ -14,7 +14,8 @@
       "n": 2000,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed) You can target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
    }
   ],
   "fxComplete": true
@@ -41,7 +42,8 @@
       },
       "rest": "bottom"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add a \"Thunder Dragon\" family Magic card to the Hand. Return any remaining cards to the deckbottom in any order."
    }
   ],
   "fxComplete": true
@@ -62,7 +64,8 @@
       "n": 2000,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) You can target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
    }
   ],
   "fxComplete": true
@@ -82,7 +85,8 @@
       "n": 2000,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) Target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
    }
   ],
   "fxComplete": true
@@ -102,7 +106,8 @@
       "n": 2000,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Attacks) Target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
    },
    {
     "trigger": "MAGIC_USED",
@@ -151,7 +156,8 @@
       "rest": "bottom",
       "diffName": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) You can reveal three cards from your decktop. Among them, add a \"Thunder Dragon\" family card, besides any \"The SearchingThunder Pelborg\", to the Hand. Return any remaining cards to the deckbottom."
    }
   ]
  },
@@ -172,7 +178,8 @@
       "n": 2000,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
    },
    {
     "trigger": "ATTACKS",
@@ -186,7 +193,8 @@
       "n": 2000,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) You can target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
    }
   ],
   "fxComplete": true
@@ -212,7 +220,8 @@
       "toSubject": true,
       "bpLe": 1000
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Your Attack Step) All your \"Thunder Dragon\" family Spirits can't be blocked by opposing 1000 BP or less Spirits."
    },
    {
     "trigger": "START_MAIN",
@@ -256,7 +265,8 @@
       "pick": true,
       "bpLe": 1000
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Start of Opposing Attack Step) You can target a color. During this step, every opposing 1000 BP or less Spirit loses a symbol of that color."
    },
    {
     "trigger": "OPP_DESTROYED_FX",
@@ -456,7 +466,8 @@
       "all": true,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV2] (Start of Your Attack Step) During this turn, give every opposing Spirit -2000 BP. Then, if they have 0 BP, destroy them."
    }
   ]
  },
@@ -480,7 +491,8 @@
       "n": 4000,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Target an opposing Spirit. During this turn, give it -4000 BP. Then, if it has 0 BP, destroy it."
    },
    {
     "trigger": "ATTACKS",
@@ -493,7 +505,8 @@
       "n": 4000,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) Target an opposing Spirit. During this turn, give it -4000 BP. Then, if it has 0 BP, destroy it."
    }
   ],
   "fxComplete": true

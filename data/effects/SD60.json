@@ -32,7 +32,8 @@
        "counterGe": 3
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed by the Opponent) If you have three counters or more, draw two cards."
    }
   ],
   "fxComplete": true

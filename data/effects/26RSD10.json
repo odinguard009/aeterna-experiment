@@ -22,7 +22,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed) You can return a card from your Hand to the deckbottom. If returned, you can send out one of your \"Swordish\" Tokens."
    }
   ],
   "fxComplete": true
@@ -43,7 +44,8 @@
       "to": "self",
       "orReserve": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to this Spirit, or your Reserve."
    }
   ],
   "fxComplete": true
@@ -79,7 +81,8 @@
       "n": 1,
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) You can target an opposing Cost 3 or less Spirit. Exhaust it."
    }
   ],
   "fxComplete": true
@@ -100,7 +103,8 @@
       "n": 1,
       "costLe": 5
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can target an opposing Cost 5 or less Spirit. Exhaust it."
    }
   ],
   "fxComplete": true
@@ -125,7 +129,8 @@
       "n": 1,
       "to": "anySpirit"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Target one of your Spirits. Put a core from the Void to it."
    },
    {
     "trigger": "ATTACKS",
@@ -139,7 +144,8 @@
       "n": 1,
       "costLe": 4
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) You can target an opposing Cost 4 or less Spirit. Exhaust it."
    }
   ],
   "fxComplete": true
@@ -232,7 +238,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed) You can target an opposing Spirit. Exhaust it."
    }
   ],
   "fxComplete": true
@@ -327,7 +334,8 @@
       "n": 1,
       "costLe": 4
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can target an opposing Cost 4 or less Spirit. Exhaust it."
    },
    {
     "trigger": "DESTROYED",
@@ -349,7 +357,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Destroyed) You can return a card from your Hand to the deckbottom. If returned, you can send out one of your \"Swordish\" Tokens."
    }
   ],
   "fxComplete": true
@@ -404,7 +413,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) (Once Per Turn) You can send out one of your \"Swordish\" Tokens. When sending out the Token, you can return two cards from your Hand to the deckbottom. If two cards are returned, send out up to two Tokens instead."
    }
   ]
  }

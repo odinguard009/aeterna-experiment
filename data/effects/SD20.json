@@ -42,7 +42,8 @@
        "lifeLe": 3
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Blocks) This Spirit gains +3000 BP. Also, if your Life is at three or less, this Spirit gains +3000 BP."
    }
   ]
  },
@@ -112,7 +113,8 @@
        "lifeLe": 3
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Return an opposing 5000 BP or less Spirit to the Hand. Also, if your Life is at three or less, return an opposing 5000 BP or less Spirit to the Hand."
    }
   ]
  },
@@ -141,7 +143,8 @@
      {
       "do": "DISCARD_OPP_BURST"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Discard an opposing Burst."
    }
   ]
  },

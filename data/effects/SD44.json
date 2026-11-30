@@ -48,7 +48,8 @@
        "hasSymbol": "red"
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks/Blocks) Once per turn, this Spirit refreshes. {{Rush|Red}} (While you have a Red symbol, the following effect activates next) (Red Core): Draw a card."
    }
   ]
  },
@@ -67,7 +68,8 @@
       "bpLe": 6000
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "When Braved [LV2][LV3] (When This Spirit Brave Attacks) Destroy an opposing 6000 BP or less Spirit."
    }
   ],
   "fxComplete": false,

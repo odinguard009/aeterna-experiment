@@ -27,7 +27,8 @@
      {
       "do": "SELF_TO_HAND"
      }
-    ]
+    ],
+    "raw": "[LV3] (When Destroyed) Return this Spirit to your Hand."
    }
   ]
  }

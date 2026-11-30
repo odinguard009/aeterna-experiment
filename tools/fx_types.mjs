@@ -39,7 +39,7 @@ export function typesText(S) {
   for (const a of acts) L.push(`export interface Fx_${a} extends FxActionBase { do: ${q(a)}; ${props(S.actions[a].fields)} }`);
   L.push('', '/** Every action, discriminated by `do`. */', `export type FxAction =\n  | ${acts.map((a) => 'Fx_' + a).join('\n  | ')};`, '',
     '/** One entry of a card\'s `effects` list. */',
-    `export interface FxEffect { trigger: FxTrigger; flag?: FxStaticFlag; if?: FxIf; match?: FxMatch; actions?: FxAction[]; ${props(S.effectFields.filter((f) => !['trigger', 'flag', 'if', 'match', 'actions'].includes(f)))} }`, '',
+    `export interface FxEffect { trigger: FxTrigger; flag?: FxStaticFlag; if?: FxIf; match?: FxMatch; actions?: FxAction[]; raw?: string; ${props(S.effectFields.filter((f) => !['trigger', 'flag', 'if', 'match', 'actions', 'raw'].includes(f)))} }`, '',
     `export interface FxBurst { when: FxBurstWhen; if?: FxIf; ${props(S.burstFields.filter((f) => !['when', 'if'].includes(f)))} }`, '',
     `export interface FxMagic { timing?: FxMagicTiming[]; effect?: FxMagicEffect | null; ${props(S.magicFields.filter((f) => !['timing', 'effect'].includes(f)))} }`, '',
     `export interface FxCard { effects?: FxEffect[]; burst?: FxBurst; magic?: FxMagic; ${props([...S.cardFields, ...S.metaFields].filter((f) => !['effects', 'burst', 'magic'].includes(f)))} }`, '');

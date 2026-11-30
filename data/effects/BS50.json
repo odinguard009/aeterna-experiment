@@ -132,7 +132,8 @@
       "do": "OPP_CORES_TO_TRASH",
       "total": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) If (Soul Core) is on this Spirit, send a core from any opposing Spirit to the Trash."
    }
   ]
  },
@@ -185,7 +186,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Exhaust an opposing Spirit."
    }
   ],
   "fxComplete": false,
@@ -252,7 +254,8 @@
      {
       "do": "OPP_REMOVE_HAND_RANDOM"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your Attack Step) When your \"Blade Beast\" family Spirit attacks, put a random card from the opposing Hand face-up onto the Removed Zone. This effect doesn't stack."
    },
    {
     "trigger": "ATTACKS",
@@ -270,7 +273,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) You can reveal one card from your decktop for each card on the opposing Removed Zone. You can summon any amount of \"HeroBeast\"-named Spirit cards from among them, paying one cost for each of them. Discard any remaining cards."
    }
   ]
  },
@@ -345,7 +349,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Opposing Attack Step) When your Life is reduced, exhaust an opposing Spirit."
    }
   ],
   "fxComplete": true
@@ -397,7 +402,8 @@
       "do": "BP_PLUS",
       "n": 5000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Blocks) This Spirit gains +5000 BP."
    },
    {
     "trigger": "STATIC",
@@ -445,7 +451,8 @@
       "pay": true,
       "rest": "trash"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) You can reveal a card from your decktop. If it's an \"Armed Machine\" family Spirit/Ultimate card, you can pay one cost to summon it. Discard any remaining cards."
    }
   ]
  },
@@ -643,7 +650,8 @@
       "do": "DESTROY",
       "costLe": 7
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing Cost 7 or less Spirit/Ultimate."
    }
   ],
   "fxComplete": false,
@@ -946,7 +954,8 @@
       "do": "GRANDPHOSIS",
       "bp": 3000
      }
-    ]
+    ],
+    "raw": "{{gp|3}} [LV1][LV2] Flash - (Your Attack Step) (Send three cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit with [LV1][LV2] 3000 BP, and can only be destroyed by Grandwalker Nexuses."
    },
    {
     "trigger": "ACTIVATE",
@@ -1029,7 +1038,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard cards from the opposing decktop equal to this Spirit's LV."
    }
   ],
   "fxComplete": false,
@@ -1282,7 +1292,8 @@
       "max": 15,
       "fresh": true
      }
-    ]
+    ],
+    "raw": "{{gp|3}} [LV1][LV2] Flash - (Either Attack Step) (Send three cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit with LV1/LV2 3000 BP that can't be refreshed, and can only be destroyed by Grandwalker Nexuses."
    },
    {
     "trigger": "ALLY_SUMMONED",
@@ -1350,7 +1361,8 @@
       "bp": 3000,
       "noRefresh": true
      }
-    ]
+    ],
+    "raw": "{{gp|3}} [LV1][LV2] Flash - (Either Attack Step) (Send three cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit with LV1/LV2 3000 BP that can't be refreshed, and can only be destroyed by Grandwalker Nexuses."
    },
    {
     "trigger": "STATIC",

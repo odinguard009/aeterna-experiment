@@ -45,10 +45,15 @@ export function packBlob(cards) {
   return JSON.stringify(cards).replace(/<\//g, '<\\/');
 }
 
+// What the game ships of a card: maintainer-only fields are dropped (`note`, and `raw` on each effect: tools/effect_raw.py).
+export function shipCard({ note, ...c }) {
+  return c.effects && c.effects.some((e) => 'raw' in e) ? { ...c, effects: c.effects.map(({ raw, ...e }) => e) } : c;
+}
+
 // The joined game script of the given parts, with the card pack and the token cards filled in.
 function joinScript(parts, cards) {
   // v0.50: the data-source "note" of each card is for maintainers (data/cards); the game never reads it, so it is not embedded
-  const pack = '/*PACK_START*/const BUILTIN_PACK = ' + packExpr(cards.map(({ note, ...c }) => c)) + ';/*PACK_END*/';
+  const pack = '/*PACK_START*/const BUILTIN_PACK = ' + packExpr(cards.map(shipCard)) + ';/*PACK_END*/';
   let js = parts.map(p => rd(p.rel)).join('');
   const n = js.split('/*PACK_START*//*PACK_END*/').length - 1;
   if (n !== 1) throw new Error(`expected exactly one empty pack marker in the script parts, found ${n}`);
@@ -136,7 +141,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const { html, js, files, cards } = buildParts();
   if (process.argv.includes('--check')) {
     const cur = rd('index.html'), strip = h => h.replace(PACK_RE, '/*PACK*/'), m = cur.match(PACK_RE);
-    const packOk = m && new TextDecoder().decode(codec().inflateRaw(Buffer.from(m[1], 'base64'))) === packJson(allCards().map(({ note, ...c }) => c));
+    const packOk = m && new TextDecoder().decode(codec().inflateRaw(Buffer.from(m[1], 'base64'))) === packJson(allCards().map(shipCard));
     if (strip(cur) !== strip(html) || !packOk) { console.error('index.html is out of date: run  node tools/build.mjs'); process.exit(1); }
     if (rd('docs/ai/code-map.md') !== codeMap()) { console.error('docs/ai/code-map.md is out of date: run  node tools/build.mjs'); process.exit(1); }
     if (mindmapStale()) { console.error('docs/roadmap.html is out of date: run  node tools/build.mjs (edit docs/roadmap-data.json, not the HTML)'); process.exit(1); }

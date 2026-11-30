@@ -57,7 +57,8 @@
        "hasSymbol": "green"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Destroy an opposing Nexus. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) (Green Core): Put a core from the Void to this Spirit."
    }
   ]
  },
@@ -132,7 +133,8 @@
        "hasSymbol": "green"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) This Spirit gains +3000 BP. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) (Green Core): Put a core from the Void to this Spirit."
    }
   ]
  },
@@ -164,7 +166,8 @@
        "firstAttack": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] Clash (When Attacks) The opponent must block if possible. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) (Green Core): If this is the first attack of your turn, refresh this Spirit."
    }
   ]
  },

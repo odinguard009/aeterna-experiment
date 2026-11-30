@@ -61,7 +61,8 @@
       "do": "DRAW",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Draw two cards."
    }
   ],
   "fxComplete": true,
@@ -108,7 +109,8 @@
       "do": "DESTROY",
       "bpLe": 12000
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing 12000 BP or less Spirit."
    }
   ],
   "fxComplete": false,
@@ -131,7 +133,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Draw a card."
    }
   ],
   "fxComplete": false,
@@ -227,7 +230,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) If it's the Attack Step, exhaust an opposing Spirit/Ultimate. If you have two counters or more, instead of exhaust, heavy exhaust. heb"
    }
   ]
  },
@@ -261,7 +265,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to this Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -292,7 +297,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks/Blocks) Once per turn, by banishing two cards from the opposing Trash, refresh this Spirit."
    },
    {
     "trigger": "BLOCKS",
@@ -373,7 +379,8 @@
       },
       "rest": "bottom"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) The opponent can't activate any Burst effects. Also, if you have one counter or more, put a core from the Void to this Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -392,7 +399,8 @@
        "counterGe": 1
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) The opponent can't activate any Burst effects. Also, if you have one counter or more, put a core from the Void to this Spirit."
    }
   ],
   "fxComplete": true
@@ -429,7 +437,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Exhaust an opposing Spirit/Ultimate."
    },
    {
     "trigger": "ALLY_SUMMONED",
@@ -482,7 +491,8 @@
       "do": "VOID_TO_TRASH",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to your Trash."
    },
    {
     "trigger": "STATIC",
@@ -674,7 +684,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    }
+    },
+    "raw": "[LV2][LV3] (Opposing Attack Step) When an opposing Spirit/Ultimate attacks, put a core from the Void to this Spirit, and refresh this Spirit."
    }
   ],
   "fxComplete": true
@@ -730,7 +741,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can draw a card."
    }
   ],
   "fxComplete": false,
@@ -784,7 +796,8 @@
       "to": "self"
      }
     ],
-    "sameName": true
+    "sameName": true,
+    "raw": "[LV1][LV2] When your Blue Brave is summoned, put a core from the Void to this Spirit. This effect can only be used once per turn."
    },
    {
     "trigger": "STATIC",
@@ -820,7 +833,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed by the Opponent) Put a core from the Void to your Reserve."
    },
    {
     "trigger": "SUMMONED",
@@ -892,7 +906,8 @@
       "draw": 2,
       "discard": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Draw two cards, then discard a card from your Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -985,7 +1000,8 @@
       "do": "DESTROY",
       "costLe": 6
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy an opposing Cost 6 or less Spirit/Ultimate."
    }
   ],
   "fxComplete": false,
@@ -1025,7 +1041,8 @@
       "do": "DESTROY",
       "costLe": 6
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy a Nexus, and once per turn, this Spirit can refresh. Effects of the Nexus destroyed by this effect can't activate."
    },
    {
     "trigger": "STATIC",
@@ -1065,7 +1082,8 @@
       "do": "DESTROY",
       "costRank": "lowest"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Destroy an opposing Spirit with the lowest cost."
    }
   ],
   "fxComplete": false,
@@ -1250,7 +1268,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] While you control any Purple Grandstone Nexus, this Spirit's color and symbol are also treated as Yellow, and when this Spirit would leave the Field due to the opponent, draw a card."
    }
   ]
  },
@@ -1320,7 +1339,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] While you control any Green Grandstone Nexus, this Spirit's color and symbol are also treated as White, and when this Spirit would leave the Field due to the opponent, put a core from the Void to your Reserve."
    }
   ]
  },
@@ -1399,7 +1419,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks/Blocks) Once per turn, this Spirit refreshes."
    }
   ]
  },
@@ -1419,7 +1440,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Put a core from the Void to this Spirit."
    }
   ],
   "fxComplete": false,

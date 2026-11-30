@@ -151,7 +151,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Your counter +1, and exhaust an opposing Spirit/Ultimate."
    },
    {
     "trigger": "MIRAGE_SET",
@@ -522,7 +523,8 @@
        "hasBrave": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) +1 core to one of your \"Contractor Nuadha\" Grandwalker Nexuses. Then, put one core from the Void each to this Spirit and a \"Scalostle\" family Brave Spirit you control."
    },
    {
     "trigger": "STATIC",
@@ -559,7 +561,8 @@
      {
       "do": "TRASH_SELF_TO_HAND"
      }
-    ]
+    ],
+    "raw": "(Once per Turn: Same Name) When your Saga Brave is summoned, you can return this card from your Trash to the Hand."
    },
    {
     "trigger": "STATIC",
@@ -575,7 +578,8 @@
     },
     "from": {
      "costLe": 3
-    }
+    },
+    "raw": "[LV2] All your \"Contractor Nuadha\" Grandwalker Nexuses are unaffected by opposing Cost 3 or less effects."
    }
   ]
  },
@@ -643,7 +647,8 @@
      }
     ],
     "once": true,
-    "onceKey": "dsold"
+    "onceKey": "dsold",
+    "raw": "[LV2] (When Attacks) Destroy an opposing Cost 3 or less Spirit/Ultimate."
    },
    {
     "trigger": "ATTACKS",
@@ -655,7 +660,8 @@
       "do": "DESTROY",
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Destroy an opposing Cost 3 or less Spirit/Ultimate."
    }
   ]
  },
@@ -679,7 +685,8 @@
       }
      }
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV1][LV2] (When Summoned/Attacks) You can destroy an opposing Cost 3 or less Spirit/Ultimate. If you have five counters or more, the limit of this \"Cost Destruction effect\" increases by +5."
    },
    {
     "trigger": "ATTACKS",
@@ -697,7 +704,8 @@
       }
      }
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV1][LV2] (When Summoned/Attacks) You can destroy an opposing Cost 3 or less Spirit/Ultimate. If you have five counters or more, the limit of this \"Cost Destruction effect\" increases by +5."
    },
    {
     "trigger": "OPP_DESTROYED_FX",
@@ -810,7 +818,8 @@
       "allowBrave": true,
       "rest": "either"
      }
-    ]
+    ],
+    "raw": "Flash - {{Mani|\"Contractor Nuadha\" & C2 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -835,7 +844,8 @@
       "allowBrave": true,
       "rest": "either"
      }
-    ]
+    ],
+    "raw": "Flash - {{Mani|\"Contractor Nuadha\" & C2 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -850,7 +860,8 @@
       "do": "DISCARD_FIELD_MAGIC",
       "costLe": 99
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (Your Attack Step) When your \"Scalostle\" family Brave Spirit attacks, you can discard a Magic card on the opposing Field."
    }
   ]
  },
@@ -881,7 +892,8 @@
      {
       "do": "BURST_SPIRIT_PUNISH"
      }
-    ]
+    ],
+    "raw": "During Brave [LV2][LV3] (When Attacks) Look at the contents of an opposing Burst, and if it's a Spirit card, discard it, and send an opposing Life to the Reserve."
    }
   ]
  },
@@ -988,7 +1000,8 @@
       "do": "DESTROY",
       "costLeSelf": true
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Destroy an opposing Spirit/Ultimate with a cost equal or inferior to this Spirit's."
    }
   ]
  },
@@ -1047,7 +1060,8 @@
       "do": "DESTROY",
       "costRank": "highest"
      }
-    ]
+    ],
+    "raw": "During Nexus Brave {{cs|5}} Flash - (Either Attack Step) (Send five cores from this Nexus to the Void) Destroy an opposing Spirit/Ultimate with the highest cost."
    },
    {
     "trigger": "ATTACKS",
@@ -1062,7 +1076,8 @@
       "do": "ASSAULT",
       "n": 1
      }
-    ]
+    ],
+    "raw": "During Spirit Brave (When Attacks) Once per turn, if you have six or more counters, by exhausting one of your Nexuses/Grandwalker Nexuses, refresh this Spirit."
    }
   ]
  },
@@ -1103,7 +1118,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Draw a card, then discard a card from your Hand. When this effect discards any \"Scalostle\" family card, destroy an opposing Spirit/Ultimate with a cost equal or inferior to the discarded card."
    },
    {
     "trigger": "ACTIVATE",
@@ -1123,7 +1139,8 @@
       "do": "DESTROY",
       "costLe": 5
      }
-    ]
+    ],
+    "raw": "During Nexus Brave {{cs|2}} Flash - (Either Attack Step) (Send two cores from this Nexus to the Void) Ignoring the cost of Braves, destroy an opposing Cost 5 or less Spirit/Ultimate."
    }
   ]
  },
@@ -1570,7 +1587,8 @@
      {
       "do": "NO_BURST_TYPE_BATTLE"
      }
-    ]
+    ],
+    "raw": "Contract Field [LV2] (Your Attack Step) When your \"Scalostle\" family Brave Spirit attacks, you can target a card type. During this battle, the opponent can't activate Burst effects of that card type."
    }
   ]
  },
@@ -1630,7 +1648,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Ignoring the cost of Braves, destroy every opposing Cost 7 or less Spirit/Ultimate. After this effect resolves, ignoring the cost of Braves, if the opponent controls any Cost 7 or less Spirit/Ultimate, look at the entire opposing Hand, and discard two cards from among them."
    },
    {
     "trigger": "STATIC",
@@ -1680,7 +1699,8 @@
     ],
     "reduction": {
      "blue": 3
-    }
+    },
+    "raw": "Main- {{Accel|Cost 4 ( (Blue Core) (Blue Core) (Blue Core))}} Draw three cards, then discard two cards from your Hand. After this effect resolves, put this card onto the Removed Zone."
    }
   ],
   "residual": [
@@ -1829,7 +1849,8 @@
       "to": "deckBottom",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] Flash - Silver Wheel You can exhaust this Spirit. When you've done so, once per turn, you can refresh a \"Frostling\" family Spirit you control."
    },
    {
     "trigger": "ACTIVATE",
@@ -1856,7 +1877,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] Flash - Silver Wheel You can exhaust this Spirit. When you've done so, once per turn, you can refresh a \"Frostling\" family Spirit you control."
    }
   ],
   "residual": [
@@ -1936,7 +1958,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (Your Attack Step) Unless the opponent discards a Magic card from their Hand, they can't block."
    },
    {
     "trigger": "START_ATTACK",

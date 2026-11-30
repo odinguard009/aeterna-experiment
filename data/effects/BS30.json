@@ -21,7 +21,8 @@
       "n": 3000,
       "to": "attacker"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (Your Attack Step) When your \"Investigator\" family Spirit attacks, that Spirit gains +3000 BP. Then, if you Hand is four or less, draw a card."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -43,7 +44,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (Your Attack Step) When your \"Investigator\" family Spirit attacks, that Spirit gains +3000 BP. Then, if you Hand is four or less, draw a card."
    }
   ]
  },
@@ -73,7 +75,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Draw a card. While you control any \"War Dragon\" family Spirit, also, this Spirit gains +5000 BP."
    }
   ],
   "fxComplete": true
@@ -93,7 +96,8 @@
       "bpLe": 7000
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "When Braved [LV2][LV3] (When Brave Attacks) Destroy an opposing 7000 BP or less Spirit."
    }
   ],
   "fxComplete": false,
@@ -121,7 +125,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Discard 3 cards from the top of your deck, and draw 1 card from your deck."
    }
   ]
  },
@@ -143,7 +148,8 @@
        "family": "Infernal Lord"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) For each of your \"Infernal Lord\" family Spirit/Ultimate, send a core from an opposing Spirit to their Reserve."
    }
   ]
  },
@@ -165,7 +171,8 @@
       "each": 1,
       "drawPerDepleted": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Send 1 core from 1 opposing Spirit/Ultimate to the Reserve. If this effect depleted a Spirit/Ultimate, draw 1 card from your deck."
    }
   ]
  },
@@ -199,7 +206,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed by the Opponent) Put two cores from the Void to your Reserve."
    },
    {
     "trigger": "STATIC",
@@ -253,7 +261,8 @@
        "oppBurstSet": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to this Spirit. If the opponent has a Burst set, also, put a core from the Void each to two other Green Spirits/Ultimates you control."
    }
   ]
  },
@@ -343,7 +352,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) By exhausting an opposing Spirit, put 1 core from the Void to any Spirit/Ultimate you control."
    }
   ]
  },
@@ -382,7 +392,8 @@
        "hasSymbol": "blue"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks/Blocks) Return an opposing 5000 BP or less Spirit to the Hand. {{Rush|Blue}} (While you have a Blue symbol, the following effect activates next) : Draw two cards. Then, discard a card from your Hand."
    },
    {
     "trigger": "STATIC",
@@ -416,7 +427,8 @@
       "do": "BP_PLUS",
       "n": 5000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks/Blocks) This Spirit gains +5000 BP."
    },
    {
     "trigger": "ATTACKS",
@@ -433,7 +445,8 @@
        "type": "Ultimate"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks/Blocks) This Spirit gains +5000 BP."
    }
   ],
   "fxComplete": true
@@ -546,7 +559,8 @@
       }
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "[LV1][LV2][LV3] Flash - Exhaust this Spirit. When you've done so, destroy an opposing Cost 4 or less Spirit. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) : When this Spirit is exhausted by this effect, put a core from the Void to your Reserve."
    }
   ],
   "fxComplete": false,
@@ -716,7 +730,8 @@
        "color": "white"
       }
      }
-    ]
+    ],
+    "raw": "[LV3][LV4] (When Summoned) Put a core from Void to any White Spirits you control."
    }
   ],
   "fxComplete": false,
@@ -850,7 +865,8 @@
        "utHit": true
       }
      }
-    ]
+    ],
+    "raw": "Ultimate Trigger [LV4][LV5] (When Attacks) When Ultimate Trigger hits, return two Nexus cards from your Trash to the Hand."
    }
   ]
  },
@@ -917,7 +933,8 @@
        "utHit": true
       }
      }
-    ]
+    ],
+    "raw": "Ultimate Trigger [LV3][LV4][LV5][LV6] (When Attacks) When Ultimate Trigger hits, destroy an opposing 10000 BP or less Spirit, and put a core from the Void to this Ultimate. utb"
    }
   ],
   "fxComplete": false,

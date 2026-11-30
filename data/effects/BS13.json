@@ -92,7 +92,8 @@
       "each": 1,
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Send one core each from every opposing Cost 3 or less Spirit to their Reserve."
    }
   ]
  },
@@ -124,7 +125,8 @@
        "family": "Imp"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) For each \"Imp\" family Spirit you control, this Spirit gains +1000 BP."
    }
   ],
   "fxComplete": true
@@ -145,7 +147,8 @@
       "to": "self",
       "perCores": true
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) For each core on this Spirit, this Spirit gains +1000 BP."
    }
   ]
  },
@@ -166,7 +169,8 @@
      {
       "do": "REFRESH_SPIRIT"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Refresh a Spirit you control."
    }
   ],
   "fxComplete": true
@@ -187,7 +191,8 @@
       "do": "VOID_TO_RESERVE",
       "perLv": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed) Put a number of cores equal to this Spirit's LV from the Void to your Reserve."
    }
   ]
  },
@@ -252,7 +257,8 @@
        "family": "Armored Dragon"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Blocks) For each \"Armored Dragon\" family Spirit you control, this Spirit gains +2000 BP."
    },
    {
     "trigger": "STATIC",
@@ -372,7 +378,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) By destroying a Spirit you control, the opponent destroys a Spirit they control."
    }
   ]
  },
@@ -418,7 +425,8 @@
       "do": "EXHAUST_OPP",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) The opponent exhaust two Spirits they control."
    }
   ]
  },
@@ -533,7 +541,8 @@
      {
       "do": "REFRESH_SPIRIT"
      }
-    ]
+    ],
+    "raw": "[LV2] (Opposing Attack Step) When an opposing Spirit's attack reduces your life, put a core from the Void to your Reserve, and refresh a Spirit you control."
    }
   ]
  },
@@ -766,7 +775,8 @@
       "do": "DESTROY",
       "costLe": 4
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Destroy an opposing Cost 4 or less Spirit."
    }
   ],
   "fxComplete": false,

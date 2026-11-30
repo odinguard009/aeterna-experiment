@@ -35,9 +35,9 @@ Basis: `aegis-adoption-ranking.md` (what was taken from Aegis and why) and `aegi
 ## Phase D: structure follow-ups (only when no Lane K session is running)
 | Step | What | Done when |
 | --- | --- | --- |
-| D1 | `tools/cardstore.py` as the single way to read and write Saga files | the 31 tools use it, `build/all-cards.json` byte-identical |
+| D1 | the planned cardstore tool as the single way to read and write Saga files | the 31 tools use it, `build/all-cards.json` byte-identical |
 | D2 | Split printed data from effect data at the source (S1 source split) | hash of `build/all-cards.json` unchanged, loop green |
-| D3 | Typed vocabulary for the 15 shared shapes (match filter, `if`, n/per) in `fx.d.ts` | the probe rejects a wrong-shape value |
+| D3 | Typed vocabulary for the 15 shared shapes (match filter, `if`, n/per) in the generated type file | the probe rejects a wrong-shape value |
 
 ## Phase E: dev pages (later)
 Effect prompt gallery, animation inventory, mechanic notes written as mechanics are touched.

@@ -15,7 +15,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing Cost 3 or less Spirit/Ultimate. For each of your \"Scalostle\" family Braves, increase this \"Cost Destruction effect\" limit by +1."
    },
    {
     "trigger": "OWN_DISCARD",
@@ -87,7 +88,8 @@
        3
       ]
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) This Spirit can't be blocked by opposing Lv1/Lv3 Spirits/Ultimates."
    }
   ]
  },
@@ -149,7 +151,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Advents/Attacks) You can return an opposing Spirit/Burst to the deckbottom. When you've done so, you can put a core from the Void to your Spirits/Reserve."
    },
    {
     "trigger": "ALLY_LEAVES",

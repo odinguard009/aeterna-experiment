@@ -13,7 +13,8 @@
       "bpLe": 5000
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "When Braved [LV2] (When Attacks) Destroy an opposing 5000 BP or less Spirit."
    }
   ],
   "fxComplete": false,
@@ -34,7 +35,8 @@
       "do": "DESTROY",
       "nexus": true
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Destroy an opposing Nexus."
    },
    {
     "trigger": "SUMMONED",
@@ -52,7 +54,8 @@
       },
       "rest": "trash"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal five cards from the your decktop. Add a \"The FiveGoodDragonEmperors\"-named Spirit card among them to the Hand. Discard any remaining cards."
    }
   ],
   "fxComplete": true
@@ -95,7 +98,8 @@
        "sealed": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Draw a card. During Seal Also, draw a card."
    }
   ]
  },
@@ -113,7 +117,8 @@
       "bpLe": 8000
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "When Braved [LV2] (When Attacks) Destroy an opposing 8000 BP or less Spirit."
    }
   ],
   "fxComplete": false,
@@ -135,7 +140,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Draw a card."
    },
    {
     "trigger": "ATTACKS",
@@ -154,7 +160,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) For each \"God-King\"/\"Ten Crown\" family Spirit you control, send a core from an opposing Spirit to the Reserve."
    }
   ],
   "fxComplete": true
@@ -175,7 +182,8 @@
       "each": 2
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "When Braved [LV1][LV2] (When Attacks) Send two cores from an opposing Spirit to the Reserve."
    }
   ],
   "fxComplete": true
@@ -206,7 +214,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Send two cores from an opposing Spirit to the Reserve, and return a \"Death Dragon\"/\"Zombie\" family Spirit card from your Trash to the Hand."
    }
   ]
  },
@@ -228,7 +237,8 @@
       "do": "BP_PLUS",
       "n": 5000
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks/Blocks) This Spirit gains +5000 BP."
    }
   ],
   "fxComplete": false,
@@ -263,7 +273,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to this Spirit."
    }
   ],
   "fxComplete": false,
@@ -299,7 +310,8 @@
       "costLe": 5
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "When Braved [LV1][LV2] (When Attacks) Return an opposing Cost 5 or less Spirit to the Hand."
    }
   ],
   "fxComplete": true
@@ -344,7 +356,8 @@
      {
       "do": "MUST_ATTACK_OPP"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (Start of Opposing Attack Step) You can target an opposing Spirit. That Spirit must attack at the beginning of the step if possible."
    }
   ],
   "fxComplete": true
@@ -367,7 +380,8 @@
       "n": 5000,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "When Braved [LV1][LV2][LV3] (When Attacks) During this turn, give an opposing Spirit -5000 BP. Destroy the Spirit that is brought to 0 BP by this effect."
    }
   ]
  },
@@ -399,7 +413,8 @@
       "pay": false,
       "rest": "trash"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] {{Meal|Cost 5 or less}} (When Summoned) You can reveal two cards from your decktop. Among them, you can summon one Cost 5 or less \"Drifting Spirit\" family Spirit card, without paying the cost. Discard any unsummoned or remaining cards."
    }
   ]
  },
@@ -453,7 +468,8 @@
      "step": "MAIN",
      "oppTurn": false
     },
-    "sameName": true
+    "sameName": true,
+    "raw": "[LV1][LV2] (Your Main Step) When your \"God-King\"/\"Ten Crown\" family Spirit is summoned, put a core from the Void to this Spirit. This effect can only be used once per turn."
    }
   ],
   "fxComplete": true
@@ -521,7 +537,8 @@
      }
     ],
     "braved": true,
-    "braveSide": "L"
+    "braveSide": "L",
+    "raw": "When Braved on Left (When Attacks) During this turn, give an opposing Spirit -5000 BP. Destroy the Spirit that is brought to 0 BP by this effect."
    }
   ]
  },
@@ -543,7 +560,8 @@
     ],
     "braved": true,
     "braveSide": "R",
-    "self": true
+    "self": true,
+    "raw": "When Braved on Right (When Attacks) When this Spirit's attack reduces the opposing Life, send an opposing Life to the Reserve."
    },
    {
     "trigger": "ATTACKS",
@@ -554,7 +572,8 @@
      }
     ],
     "braved": true,
-    "braveSide": "L"
+    "braveSide": "L",
+    "raw": "When Braved on Left (When Attacks) Destroy an opposing 5000 BP or less Spirit."
    }
   ]
  },
@@ -574,7 +593,8 @@
      }
     ],
     "braved": true,
-    "braveSide": "R"
+    "braveSide": "R",
+    "raw": "When Braved on Right (When Attacks) This Spirit gains +5000 BP."
    },
    {
     "trigger": "BLOCKS",
@@ -585,7 +605,8 @@
      }
     ],
     "braved": true,
-    "braveSide": "L"
+    "braveSide": "L",
+    "raw": "When Braved on Left (When Blocks) This Spirit gains +5000 BP."
    }
   ],
   "fxComplete": true
@@ -644,7 +665,8 @@
      }
     ],
     "braved": true,
-    "braveSide": "R"
+    "braveSide": "R",
+    "raw": "When Braved on Right (When Attacks) Destroy an opposing 6000 BP or less Spirit. When you've done so, destroy an opposing Nexus."
    },
    {
     "trigger": "ATTACKS",
@@ -655,7 +677,8 @@
      }
     ],
     "braved": true,
-    "braveSide": "L"
+    "braveSide": "L",
+    "raw": "When Braved on Left (When Attacks) During this turn, give an opposing Spirit -4000 BP."
    }
   ]
  },
@@ -729,7 +752,8 @@
      }
     ],
     "braved": true,
-    "braveSide": "L"
+    "braveSide": "L",
+    "raw": "When Braved on Left (When Attacks) Return an opposing Cost 4 or less Spirit to the decktop."
    }
   ]
  },
@@ -755,7 +779,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (Opposing Attack Step) When an opposing Spirit attacks, put a core from the Void to any of your \"Android\" family Spirits."
    }
   ],
   "fxComplete": false,

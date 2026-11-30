@@ -17,7 +17,8 @@
       "do": "BP_PLUS",
       "n": 15000
      }
-    ]
+    ],
+    "raw": "During Seal [LV1][LV2] (When Attacks) This Spirit gains +15000 BP."
    }
   ]
  },
@@ -42,7 +43,8 @@
       "is": true,
       "soul": true
      }
-    }
+    },
+    "raw": "[LV1][LV2][LV3] While there's Soul Core on your \"War Dragon\" family Spirits, this Spirit gains +5000 BP."
    }
   ]
  },
@@ -72,7 +74,8 @@
       "do": "DESTROY",
       "bpLe": 3000
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Destroy an opposing 3000 BP or less Spirit."
    }
   ],
   "fxComplete": true
@@ -125,7 +128,8 @@
       "do": "DESTROY_TOTAL",
       "total": 20000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Destroy any number of opposing Spirits/Ultimates up to a total of 20000 BP."
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -162,7 +166,8 @@
       "do": "DESTROY",
       "coresLe": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Depleted/Destroyed by the Opponent) Destroy an opposing Spirit with one core on it."
    }
   ],
   "fxComplete": true
@@ -187,7 +192,8 @@
        "selfSoul": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed by the Opponent) If (Soul Core) is on this Spirit, destroy an opposing exhausted Spirit."
    }
   ],
   "fxComplete": true
@@ -226,7 +232,8 @@
        "soulPaid": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card. If (Soul Core) was used to pay the summon cost, instead, return an \"Imagine\" family Brave card from your Trash to the Hand."
    }
   ]
  },
@@ -251,7 +258,8 @@
        "soulPaid": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Draw a card. When (Soul Core) was used to pay for the summon cost, also, send two cores from any opposing Spirits/Ultimates to the Reserve."
    }
   ],
   "fxComplete": true
@@ -327,7 +335,8 @@
        "soulPaid": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Exhaust an opposing 5000 BP or less Spirit. If (Soul Core) was used to pay the summon cost, instead, put a core from the Void to this Spirit."
    }
   ],
   "fxComplete": true
@@ -348,7 +357,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks/Blocks) Put a core from the Void to this Spirit."
    },
    {
     "trigger": "STATIC",
@@ -381,7 +391,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Exhaust an opposing Spirit."
    }
   ],
   "fxComplete": false,
@@ -427,7 +438,8 @@
       "do": "BP_PLUS",
       "n": 4000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Blocks) This Spirit gains +4000 BP."
    },
    {
     "trigger": "OPP_START_ATTACK",
@@ -440,7 +452,8 @@
      {
       "do": "MUST_ATTACK_OPP"
      }
-    ]
+    ],
+    "raw": "[LV2] (Start of Opposing Attack Step) You can target an opposing Spirit. That Spirit must attack if possible at the beginning of this step."
    }
   ],
   "fxComplete": true
@@ -462,7 +475,8 @@
       "do": "BP_PLUS",
       "n": 5000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Blocks) This Spirit gains +5000 BP."
    },
    {
     "trigger": "STATIC",
@@ -497,7 +511,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Opposing Attack Step) When an opposing Spirit attacks, this Spirit refreshes."
    }
   ],
   "fxComplete": true
@@ -517,7 +532,8 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Return an opposing Spirit to the Hand."
    }
   ],
   "fxComplete": false,
@@ -633,7 +649,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks/Blocks) At the end of battle, once per turn, refresh this Spirit. {{Six Heaven Rush|5}} If you have five or more symbol colors, during this turn, besides this Spirit, all your \"God-Sechs\"-named Spirits can't be blocked."
    },
    {
     "trigger": "ATTACKS",
@@ -656,7 +673,8 @@
        "symColorsGe": 5
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks/Blocks) At the end of battle, once per turn, refresh this Spirit. {{Six Heaven Rush|5}} If you have five or more symbol colors, during this turn, besides this Spirit, all your \"God-Sechs\"-named Spirits can't be blocked."
    }
   ]
  },
@@ -683,7 +701,8 @@
        "soulPaid": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Return an opposing Spirit/Ultimate to the Hand. If (Soul Core) was used to pay for the summon cost, also, return an opposing Spirit/Ultimate to the Hand."
    }
   ],
   "fxComplete": true
@@ -739,7 +758,8 @@
       "pay": false,
       "rest": "trash"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] {{Meal|Cost 2 or less}} (When Summoned) You can reveal two cards from your decktop. Among them, you can summon one Cost 2 or less \"Drifting Spirit\" family Spirit card, without paying the cost. Discard any unsummoned or remaining cards."
    }
   ]
  },
@@ -771,7 +791,8 @@
       "pay": false,
       "rest": "trash"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] {{Meal|Cost 3 or less}} (When Summoned) You can reveal two cards from your decktop. Among them, you can summon one Cost 3 or less \"Drifting Spirit\" family Spirit card, without paying the cost. Discard any unsummoned or remaining cards."
    },
    {
     "trigger": "DESTROYED",
@@ -789,7 +810,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Return one \"Drifting Spirit\" family Spirit card from your Trash to the Hand."
    }
   ]
  },
@@ -821,7 +843,8 @@
       "pay": false,
       "rest": "trash"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] {{Meal|Cost 4 or less}} (When Summoned) You can reveal two cards from your decktop. Among them, you can summon one Cost 4 or less \"Drifting Spirit\" family Spirit card, without paying the cost. Discard any unsummoned or remaining cards."
    }
   ]
  },
@@ -853,7 +876,8 @@
       "pay": false,
       "rest": "trash"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] {{Meal|Cost 6 or less}} (When Summoned) You can reveal two cards from your decktop. Among them, you can summon one Cost 6 or less \"Drifting Spirit\" family Spirit card, without paying the cost. Discard any unsummoned or remaining cards."
    }
   ]
  },
@@ -872,7 +896,8 @@
     "per": {
      "type": "Spirit",
      "family": "Drifting Spirit"
-    }
+    },
+    "raw": "[LV1][LV2][LV3] For each \"Drifting Spirit\" family Spirit you control, this Spirit gains +2000 BP."
    }
   ],
   "fxComplete": false,
@@ -921,7 +946,8 @@
       "do": "DESTROY",
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Depleted/Destroyed by the Opponent) Destroy an opposing Cost 3 or less Spirit."
    }
   ],
   "fxComplete": true
@@ -947,7 +973,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Draw two cards. Then, discard two cards from your Hand."
    },
    {
     "trigger": "STATIC",
@@ -997,7 +1024,8 @@
        "prev": false
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing Cost 2 or less Spirit. By discarding a card from your Hand, instead, destroy an opposing Cost 4 or less Spirit."
    }
   ]
  },
@@ -1030,7 +1058,8 @@
        "handLe": 0
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy all Cost 3 or less Spirits. If you have zero cards in Hand, instead, destroy all opposing Cost 10 or less Spirits."
    }
   ]
  },
@@ -1056,7 +1085,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw two cards. Then, discard a card from your Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -1070,7 +1100,8 @@
       "n": 2,
       "to": "anyNexus"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Put two cores from the Void to any of your Nexuses."
    }
   ],
   "fxComplete": false,
@@ -1250,7 +1281,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] All your \"Fairy\" family Spirits gain +2000 BP."
    },
    {
     "trigger": "BURST_SET",
@@ -1269,7 +1301,8 @@
       "n": 1
      }
     ],
-    "sameName": true
+    "sameName": true,
+    "raw": "[LV2] (Your Main Step) When you set a Burst, you can send a core from your Reserve to your life. This effect can only be used once per turn."
    }
   ]
  },

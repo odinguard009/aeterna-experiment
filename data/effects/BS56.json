@@ -12,7 +12,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Draw a card."
    },
    {
     "trigger": "START_ATTACK",
@@ -43,7 +44,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Start of Your Attack Step) You can exhaust this Spirit. When you have done so, draw a card and destroy an opposing 3000 BP or less Spirit. When this effect destroys, refresh this Spirit. This effect doesn't stack."
    }
   ],
   "fxComplete": true
@@ -79,7 +81,8 @@
       "do": "DESTROY",
       "bpLeSelf": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can destroy an opposing Spirit with BP equal or inferior to this Spirit's."
    }
   ],
   "fxComplete": false,
@@ -132,7 +135,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) By discarding a card from your Hand, draw a card. While you have a Blue Mirage set, increase the number of cards you draw by this effect by +1."
    }
   ]
  },
@@ -180,7 +184,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can discard three cards from your decktop. Then, you can return a Purple/Blue \"Astroblazer\" family Spirit card from your Trash to the Hand."
    }
   ]
  },
@@ -231,7 +236,8 @@
       "each": 1,
       "drawPerDepleted": true
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Destroy an opposing Spirit with four cores or more on it."
    },
    {
     "trigger": "ATTACKS",
@@ -245,7 +251,8 @@
        "coresGe": 4
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Destroy an opposing Spirit with four cores or more on it."
    }
   ]
  },
@@ -298,7 +305,8 @@
        "step": "ATTACK"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) If it is the Attack Step, refresh an \"Astroblazer\"/\"Blade Insect\" family Spirit you control."
    }
   ]
  },
@@ -364,7 +372,8 @@
       "do": "VOID_TO_TRASH",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to your Trash."
    },
    {
     "trigger": "STATIC",
@@ -468,7 +477,8 @@
        "mirageSet": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Return an opposing Spirit to the Hand. Also, while you have a Mirage set, put a core from the Void to any \"Proximate\" & \"Machine Beast\" family Spirit you control."
    }
   ],
   "fxComplete": true

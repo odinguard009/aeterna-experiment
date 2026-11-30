@@ -32,7 +32,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) When this Spirit is blocked, draw one card."
    },
    {
     "trigger": "STATIC",
@@ -70,7 +71,8 @@
       },
       "rest": "trash"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Reveal four cards from your decktop. Among them, add one \"War Dragon\" family Spirit card to the Hand. Discard any remaining cards."
    }
   ]
  },
@@ -133,7 +135,8 @@
        "selfSoul": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing Nexus. If this Spirit has (Soul Core)(Soul Core) on it, also, destroy an opposing 8000 BP or less Spirit/Ultimate."
    }
   ]
  },
@@ -252,7 +255,8 @@
        "selfSoul": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) If this Spirit has (Soul Core)(Soul Core) on it, draw a card."
    }
   ]
  },
@@ -278,7 +282,8 @@
        "selfSoul": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Draw a card. Also, while (Soul Core)(Soul Core) is on this Spirit, it gains +2000 BP."
    }
   ]
  }

@@ -13,6 +13,8 @@ Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.m
   - S5 (changed): no one-file-per-action split (shared helpers, aliases and load order make it unsafe); instead `docs/reports/action-index.md` lists all 348 actions with defining part, line, fields and wrapping parts.
   - S6 (changed): `docs/reports/mechanics-index.md` lists the 165 mechanics with status, notes and obligations; 123 not-done mechanics have no note. No empty stub notes were generated.
   - `bash tools/regen_generated.sh` regenerates all generated files in order.
+  - A1: every effect that can be tied to a printed clause carries it as `raw` (`tools/effect_raw.py`, run by `build_cards.py`; 2,717 of 4,609 effects, 59%; statics, compound and ambiguous clauses stay untied on purpose). The game pack drops `raw` like `note`, so `index.html` does not grow. The tie is a heuristic (trigger head, levels, shared numbers); the engine never reads it.
+  - A2/A3: the text audit now uses the progress definition of complete, checks the numbers per tied clause, and was reviewed by hand (`docs/ai/card-audit-review.md`): SD19-001 set partial (its data had no effect); BS08-069 and the other flagged cards needed no change. The idea of flagging a printed paragraph that no effect covers was tried and dropped (1,225 mostly false alarms).
 
 ## v0.244.0
 - **Aegis function plan, engine tools and player facilities: match clock, CPU audit, drag to play, resume, practice boards and more.** Everything below is new since v0.243.0; PvP, social and ranked stay paused. Items that need a server, art or music assets are listed as not done in each bullet and in `docs/ai/aegis-missing-functions.md`.

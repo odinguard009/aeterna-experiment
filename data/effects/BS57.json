@@ -36,7 +36,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Draw a card."
    }
   ],
   "fxComplete": false,
@@ -94,7 +95,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Draw a card."
    }
   ],
   "fxComplete": false,
@@ -121,7 +123,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks/Blocks) Draw a card."
    }
   ],
   "fxComplete": false,
@@ -149,7 +152,8 @@
       "do": "DRAW",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) You can draw two cards."
    }
   ],
   "fxComplete": false,
@@ -260,7 +264,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks/Blocks) Put a core from the Void to this Spirit."
    }
   ],
   "fxComplete": false,
@@ -415,7 +420,8 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Discard an opposing Burst."
    }
   ],
   "fxComplete": false,
@@ -580,7 +586,8 @@
       "do": "DESTROY",
       "costLe": 8
      }
-    ]
+    ],
+    "raw": "[LV3] (When Attacks) Destroy an opposing Cost 8 or less Spirit/Ultimate."
    }
   ],
   "fxComplete": false,
@@ -623,7 +630,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV3][LV4] (When Summoned) Exhaust an opposing Spirit."
    }
   ],
   "fxComplete": false,

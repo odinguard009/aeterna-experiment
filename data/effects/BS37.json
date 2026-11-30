@@ -15,7 +15,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks/Blocks) Draw a card."
    }
   ],
   "fxComplete": false,
@@ -45,7 +46,8 @@
       "n": 5000,
       "to": "own"
      }
-    ]
+    ],
+    "raw": "Flash - {{Accel|Cost 4 ( (Red Core) (Red Core))}} During this turn, give all your Spirits +5000 BP. After this effect resolves, put this card face-up onto the Removed Zone."
    }
   ]
  },
@@ -67,7 +69,8 @@
       "do": "DESTROY",
       "nexus": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy an opposing Nexus."
    },
    {
     "trigger": "ACCEL",
@@ -89,7 +92,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "Flash- {{Accel|Cost 5 ( (Red Core) (Red Core) (White Core) (White Core))}} By destroying an opposing 6000 BP or less Spirit, draw a card. After this effect resolves, put this card face-up on the Removed Zone."
    }
   ],
   "fxComplete": true
@@ -168,7 +172,8 @@
       "do": "DESTROY",
       "bpLe": 12000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Destroy an opposing 12000 BP or less Spirit/Ultimate."
    }
   ],
   "fxComplete": false,
@@ -192,7 +197,8 @@
       "do": "DESTROY",
       "bpLe": 15000
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Destroy an opposing 15000 BP or less Spirit."
    }
   ],
   "fxComplete": false,
@@ -223,7 +229,8 @@
       "targets": 1,
       "each": 2
      }
-    ]
+    ],
+    "raw": "Flash- {{Accel|Cost 4 ( (Purple Core) (Purple Core))}} Send two cores from an opposing Spirit to the Reserve. After this effect resolves, put this card face-up on the Removed Zone."
    }
   ]
  },
@@ -263,7 +270,8 @@
       },
       "from": "trash"
      }
-    ]
+    ],
+    "raw": "Flash- {{Accel|Cost 5 ( (Purple Core) (Purple Core) (Purple Core))}} Summon a \"Death Dragon\" family Spirit card from your Trash, without paying the cost. After this effect resolves, put this card face-up onto the Removed Zone."
    },
    {
     "trigger": "SUMMONED",
@@ -278,7 +286,8 @@
       "targets": 1,
       "each": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Send a core from any opposing Spirit to the Reserve."
    }
   ],
   "fxComplete": true
@@ -312,7 +321,8 @@
       "each": 1,
       "untilOne": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Send cores from all opposing Spirits/Ultimates to the Reserve until only one core left on each of them."
    }
   ]
  },
@@ -409,7 +419,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Put a core from the Void to this Spirit."
    }
   ],
   "fxComplete": false,
@@ -444,7 +455,8 @@
       "to": "anySpirit"
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "When Braved [LV2] (When Attacks/Blocks) Put two cores from the Void to any of your Spirits."
    }
   ],
   "fxComplete": false,
@@ -487,7 +499,8 @@
        "sealed": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Put three cores from the Void to this Spirit. During Seal Also, put two cores from the Void to this Spirit."
    }
   ]
  },
@@ -512,7 +525,8 @@
       "do": "EXHAUST_OPP",
       "n": 3
      }
-    ]
+    ],
+    "raw": "Flash- {{Accel|Cost 5 ( (Green Core) (Green Core) (Green Core))}} Exhaust three opposing Spirits. After this effect resolves, put this card face-up onto the Removed Zone."
    }
   ]
  },
@@ -539,7 +553,8 @@
       "n": 3000,
       "to": "own"
      }
-    ]
+    ],
+    "raw": "Flash- {{Accel|Cost 2 ( (White Core) (Red Core))}} During this turn, give all your Spirits +3000 BP. After this effect resolves, put this card face-up onto the Removed Zone."
    }
   ]
  },
@@ -634,7 +649,8 @@
      {
       "do": "END_ATTACK_AFTER_BATTLE"
      }
-    ]
+    ],
+    "raw": "Flash- {{Accel|Cost 4 ( (White Core) (White Core))}} When this battle ends, end the Attack Step. After this effect resolves, put this card face-up onto the Removed Zone."
    }
   ]
  },
@@ -669,7 +685,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (Opposing Attack Step) When an opposing Spirit attacks, this Spirit can refresh."
    },
    {
     "trigger": "STATIC",
@@ -744,7 +761,8 @@
     "if": {
      "step": "MAIN",
      "oppTurn": false
-    }
+    },
+    "raw": "[LV2] (Your Main Step) When your Spirit with Accel is summoned, put a core from the Void to this Spirit."
    }
   ],
   "fxComplete": true
@@ -822,7 +840,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks/Blocks) At the end of the battle, return an opposing Spirit to the Hand."
    }
   ],
   "fxComplete": true
@@ -953,7 +972,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "Main- {{Accel|Cost 4 ( (Blue Core) (Blue Core) (Blue Core))}} Draw three cards. Then, discard two cards from your Hand. After this effect resolves, put this card face-up on the Removed Zone."
    }
   ]
  },
@@ -1019,7 +1039,8 @@
     ],
     "braved": true,
     "braveSide": "R",
-    "optional": true
+    "optional": true,
+    "raw": "When Braved on Right (When Attacks) You can summon a Cost 4 or less Spirit card from your Hand, without paying the cost."
    },
    {
     "trigger": "ATTACKS",

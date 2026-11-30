@@ -15,7 +15,8 @@
       "bpLe": 3000,
       "thenDraw": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Destroy an opposing 3000 BP or less Spirit. When a Spirit is destroyed by this effect, draw a card from your deck."
    },
    {
     "trigger": "STATIC",
@@ -92,7 +93,8 @@
        "soulPaid": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy an opposing 5000 BP or less Spirit. When (Soul Core) is used to pay the summon cost, also, destroy an opposing 5000 BP or less Spirit."
    }
   ],
   "fxComplete": true
@@ -121,7 +123,8 @@
       "do": "DESTROY",
       "bpLe": 10000
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Destroy an opposing 10000 BP or less Spirit."
    }
   ],
   "fxComplete": false,
@@ -178,7 +181,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed) If (Soul Core) on this Spirit, draw a card."
    }
   ]
  },
@@ -207,7 +211,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) By discarding a Spirit card from your Hand, draw a card from your deck."
    }
   ],
   "fxComplete": true
@@ -264,7 +269,8 @@
        "selfSoul": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Put a core from the void to the Reserve. If there is (Soul Core) on this Spirit, instead, put two cores from the void to the Reserve."
    }
   ],
   "fxComplete": true
@@ -296,7 +302,8 @@
       "do": "BP_PLUS",
       "n": 3000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks/Blocks) This Spirit gains +3000 BP."
    }
   ],
   "fxComplete": true
@@ -487,7 +494,8 @@
       "kind": "spirit",
       "bpLe": 15000
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Blocks) Return an opposing 15000 BP or less Spirit to the Hand."
    }
   ],
   "fxComplete": false,
@@ -522,7 +530,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2][LV3] When the opponent would summon any originally Cost 3 or less Spirit card, they can't reduce the cost using reduction symbols."
    }
   ],
   "fxComplete": false,
@@ -572,7 +581,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Holy Life (When Attacks) When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
    }
   ],
   "fxComplete": false,
@@ -705,7 +715,8 @@
       "bpLe": 6000
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "When Braved (When Attacks) Destroy an opposing 6000 BP or less Spirit/Ultimate."
    }
   ],
   "fxComplete": false,
@@ -805,7 +816,8 @@
       "from": "trash",
       "costLe": 6
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Deployed) You can summon a Cost 6 or less \"Spiritual Beast\" family Spirit card from your Trash, without paying the cost."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -825,7 +837,8 @@
       "targets": 1,
       "each": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) When your \"Spiritual Beast\"/\"Nightling\" family Spirit attacks, send a core from any opposing Spirit to their Reserve."
    }
   ],
   "fxComplete": true

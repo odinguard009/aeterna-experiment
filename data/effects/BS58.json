@@ -16,7 +16,8 @@
       "nexus": true,
       "thenDraw": 1
      }
-    ]
+    ],
+    "raw": "{{Mirage|Cost 4 ( (Red Core) (Red Core) (Green Core))}} During Set (When Set) Destroy an opposing Nexus, and when destroys, draw a card."
    }
   ],
   "fxComplete": true
@@ -48,7 +49,8 @@
        "hasSymbol": "green"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy an opposing 5000 BP or less Spirit/Ultimates, and effects of the destroyed Spirit/Ultimate can't activate. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) : Put a core from the Void to any of your Spirits."
    }
   ],
   "fxComplete": true
@@ -121,7 +123,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] Flash - (Either Attack Step) By discarding a card from the opposing Removed Zone, this Spirit refreshes. {{Rush|White}} (While you have a White symbol, the following effect activates next) : During this battle, this Spirit can't be blocked by opposing Cost 4 or less Spirits/Ultimates."
    },
    {
     "trigger": "DESTROYED",
@@ -212,7 +215,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Draw a card. {{Rush|White}} (While you have White symbols, the following effect activates next) : For each two cards in the opposing Hand, put a core from the Void to this Spirit. This Rush can only be used once per turn."
    },
    {
     "trigger": "SUMMONED",
@@ -231,7 +235,8 @@
        "hasSymbol": "white"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Draw a card. {{Rush|White}} (While you have White symbols, the following effect activates next) : For each two cards in the opposing Hand, put a core from the Void to this Spirit. This Rush can only be used once per turn."
    },
    {
     "trigger": "ATTACKS",
@@ -243,7 +248,8 @@
       "do": "DESTROY",
       "coresLe": 2
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Destroy an opposing Spirit with two cores or less on it."
    }
   ],
   "fxComplete": true
@@ -378,7 +384,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void each to your Reserve and a Red/Green \"Astroblazer\" family Spirit you control."
    }
   ]
  },
@@ -429,7 +436,8 @@
        "hasSymbol": "red"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Banish up to five cards from your Trash or the opposing Trash. {{Rush|Red}} (While you have a Red symbol, the following effect activate next) : Draw a card. : Destroy an opposing Nexus."
    }
   ]
  },
@@ -526,7 +534,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] {{ww|2}} (When Attacks) Heavy exhaust two opposing Spirits/Ultimates. heb"
    },
    {
     "trigger": "ATTACKS",
@@ -538,7 +547,8 @@
       "do": "HEAVY_EXHAUST_OPP",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV2] {{ww|2}} (When Attacks) Heavy exhaust two opposing Spirits/Ultimates. heb"
    }
   ],
   "fxComplete": true
@@ -562,7 +572,8 @@
       "kind": "spirit",
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) You can return an opposing exhausted Spirit to the deckbottom."
    }
   ],
   "fxComplete": true,
@@ -610,7 +621,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to this Spirit."
    }
   ],
   "fxComplete": false,
@@ -648,7 +660,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks/Blocks) Put a core from the Void to this Spirit."
    }
   ],
   "fxComplete": false,
@@ -746,7 +759,8 @@
        "hasSymbol": "purple"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can put a core from the Void to this Spirit. {{Rush|Purple}} (While you have a Purple symbol, the following effect activate next) : Draw a card."
    },
    {
     "trigger": "STATIC",
@@ -847,7 +861,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks/Blocks) Put a core from the Void to this Spirit. Also, if you have a Purple/White Mirage set, send a core from any opposing Spirit to the Reserve."
    },
    {
     "trigger": "BLOCKS",
@@ -936,7 +951,8 @@
       "do": "DRAW_BOTTOM",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Draw a card from the deckbottom."
    }
   ],
   "fxComplete": true
@@ -1003,7 +1019,8 @@
       "n": 1,
       "to": "anyNexus"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Blocks) Put a core from the Void to any Nexus you control."
    }
   ],
   "fxComplete": false,
@@ -1031,7 +1048,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Destroyed) Put a core from the Void to any \"Artificial Soldier\" family Spirit you control."
    },
    {
     "trigger": "SUMMONED",
@@ -1046,7 +1064,8 @@
       "n": 1,
       "to": "anyNexus"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Put a core from the Void to any Nexus/Grandstone Nexus you control."
    }
   ],
   "fxComplete": true
@@ -1116,7 +1135,8 @@
       "do": "CRUSH",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Discard two cards from the opposing decktop."
    }
   ],
   "fxComplete": false,
@@ -1706,7 +1726,8 @@
       "n": 5,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can put five cores from the Void to this Spirit."
    }
   ],
   "fxComplete": false,

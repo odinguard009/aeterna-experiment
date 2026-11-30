@@ -61,7 +61,8 @@
        "counterGe": 1
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) You can target and attack an opposing Spirit. Also, if you have one counter or more, this Spirit gains +3000 BP."
    },
    {
     "trigger": "ATTACKS",
@@ -105,7 +106,8 @@
       "do": "DESTROY",
       "bpLe": 5000
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing 5000 BP or less Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -131,7 +133,8 @@
       "do": "DESTROY",
       "ultimate": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy an opposing Ultimate."
    }
   ],
   "fxComplete": true
@@ -156,7 +159,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (Your Attack Step) When your \"Dragon\" family Spirit attacks, draw a card."
    }
   ],
   "fxComplete": false,
@@ -197,7 +201,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Draw a card."
    }
   ],
   "fxComplete": false,
@@ -261,7 +266,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card."
    },
    {
     "trigger": "ATTACKS",
@@ -274,7 +280,8 @@
       "do": "DESTROY",
       "coresLe": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing Spirit with one core on it."
    }
   ],
   "fxComplete": false,
@@ -308,7 +315,8 @@
        "counterGe": 2
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Send a core from any opposing Spirits to the Reserve, and when depletes, draw a card."
    }
   ]
  },
@@ -358,7 +366,8 @@
       "do": "DESTROY",
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks/Blocks) Destroy an opposing exhausted Spirit."
    }
   ],
   "fxComplete": false,
@@ -380,7 +389,8 @@
     "per": {
      "type": "Spirit",
      "name": "DragonKnight"
-    }
+    },
+    "raw": "[LV2][LV3] For each \"DragonKnight\"-named Spirit you control, this Spirit gains +5000 BP."
    }
   ],
   "fxComplete": false,
@@ -577,7 +587,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add a White Grandstone Nexus card, or an \"Ice Princess\" family Spirit card, except any exactly-named \"The MagicStoneGuardian Renata\", to the Hand. Discard any remaining cards."
    },
    {
     "trigger": "STATIC",
@@ -616,7 +627,8 @@
       "n": 1,
       "to": "anySpirit"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Blocks) Put a core from the Void to any of your Spirits."
    },
    {
     "trigger": "STATIC",
@@ -745,7 +757,8 @@
        "counterGe": 3
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) This Spirit's symbol becomes two White symbols. Also, if you have three counters or more, once per turn, refresh this Spirit."
    }
   ],
   "fxComplete": true
@@ -1010,7 +1023,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed by the Opponent) Return a Yellow \"Primal\" family Nexus card from your Trash to the Hand."
    }
   ]
  },
@@ -1046,7 +1060,8 @@
       "do": "DRAW_BOTTOM",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can draw two cards from the deckbottom."
    }
   ],
   "fxComplete": false,
@@ -1133,7 +1148,8 @@
       "draw": 1,
       "discard": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Draw a card, then discard a card from your Hand."
    }
   ],
   "fxComplete": false,
@@ -1467,7 +1483,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Draw a card."
    }
   ],
   "fxComplete": true
@@ -1486,7 +1503,8 @@
       "do": "HEAVY_EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) When this Spirit's attack reduces the opposing Life, heavy exhaust an opposing Spirit."
    },
    {
     "trigger": "DESTROYED",
@@ -1503,7 +1521,8 @@
       "do": "HEAVY_EXHAUST_OPP",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Depleted/Destroyed by the Opponent) Heavy exhaust two opposing Spirits. heb"
    }
   ],
   "fxComplete": true
@@ -1536,7 +1555,8 @@
       "do": "BP_PLUS",
       "n": 8000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks/Blocks) This Spirit gains +8000 BP."
    },
    {
     "trigger": "ATTACKS",
@@ -1764,7 +1784,8 @@
       "do": "DESTROY",
       "costLe": 12
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Destroy an opposing Cost 12 or less Spirit/Ultimate."
    }
   ],
   "fxComplete": false,

@@ -13,7 +13,8 @@
       "do": "DESTROY",
       "costLe": 4
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Destroy an opposing Cost 4 or less Spirit."
    }
   ]
  },
@@ -33,7 +34,8 @@
       "do": "OPP_CORES_TO_RESERVE",
       "total": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Send a core from any opposing Spirits to their Reserve."
    }
   ]
  },
@@ -51,7 +53,8 @@
       "do": "BP_PLUS",
       "n": 3000
      }
-    ]
+    ],
+    "raw": "[LV2] (When Blocks) This Spirit gains +3000 BP."
    }
   ]
  },
@@ -92,7 +95,8 @@
       "kind": "spirit",
       "bpLe": 4000
      }
-    ]
+    ],
+    "raw": "[When Braved] (When Blocks) Return an opposing 4000 BP or less Spirit to the Hand."
    }
   ]
  },
@@ -110,7 +114,8 @@
      {
       "do": "REFRESH_SPIRIT"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Destroyed) Refresh a Spirit you control."
    }
   ]
  },
@@ -129,7 +134,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to your Reserve."
    }
   ]
  },
@@ -148,7 +154,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Draw a card."
    }
   ]
  },

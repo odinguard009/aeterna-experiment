@@ -40,7 +40,8 @@
       "do": "DESTROY",
       "bpLe": 4000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Target an opposing 4000 BP or less Spirit. Destroy it."
    }
   ],
   "fxComplete": true,
@@ -181,7 +182,8 @@
        "keyword": "Clash"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Target a Spirit card with Clash in your Trash. Return it to the Hand."
    }
   ],
   "fxComplete": true,
@@ -294,7 +296,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Draw a card."
    }
   ],
   "fxComplete": true,
@@ -357,7 +360,8 @@
       "do": "DESTROY",
       "bpEqSelf": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Destroyed) Target an opposing Spirit with the same BP as this Spirit. Destroy it."
    }
   ],
   "fxComplete": true,
@@ -418,7 +422,8 @@
        "n": 1000
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target an opposing 3000 BP or less Spirit. Destroy it. For each Spirit with Clash you control, the targeting BP gets +1000."
    }
   ]
  },
@@ -545,7 +550,8 @@
        "prev": false
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target an opposing 3000 BP or less Spirit. Destroy it. If you control any exhausted \"Windfang\" family Spirit, change the targeting BP to 5000 or less instead."
    }
   ],
   "bicon": [
@@ -594,7 +600,8 @@
       "do": "DESTROY",
       "nexus": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Target an opposing Nexus. Destroy it"
    }
   ],
   "fxComplete": true,
@@ -666,7 +673,8 @@
       "to": "self",
       "battle": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (During Attack) {{Invoke|Flash}} (Once Per Turn) Discard a \"Windfang\" family card from your Hand ▶ During this battle, this Spirit gains +3000 BP."
    }
   ],
   "fxComplete": true,
@@ -793,7 +801,8 @@
        "color": "red"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Target a Cost 5 or less Red Spirit card in your Trash. Return it to the Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -805,7 +814,8 @@
       "do": "DESTROY",
       "bpLe": 3000
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Target an opposing 3000 BP or less Spirit. Destroy it."
    }
   ],
   "fxComplete": true,
@@ -907,7 +917,8 @@
       "costLe": 3,
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed) Target an opposing Cost 3 or less exhausted Spirit. Destroy it."
    }
   ],
   "fxComplete": true,
@@ -964,7 +975,8 @@
        "keyword": "Shamanism"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Target one of your Spirits with Shamanism. During this turn, give it +3000 BP."
    }
   ],
   "fxComplete": true,
@@ -1031,7 +1043,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed) Draw a card."
    }
   ],
   "fxComplete": true,
@@ -1181,7 +1194,8 @@
       "costLe": 2,
       "pay": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can summon a Cost 2 or less \"Dark Puce\" family Spirit card from your Trash."
    },
    {
     "trigger": "STATIC",
@@ -1298,7 +1312,8 @@
       "untilOne": true,
       "costLe": 5
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Target an opposing Cost 5 or less Spirit. Send cores from it to the Reserve until one core remains. (The opponent chooses which cores to send)"
    }
   ],
   "fxComplete": true,
@@ -1361,7 +1376,8 @@
       "costLe": 3,
       "pay": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can summon a Cost 3 or less \"Dark Puce\" family Spirit card from your Trash."
    },
    {
     "trigger": "ATTACKS",
@@ -1374,7 +1390,8 @@
       "costLe": 3,
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Target an opposing Cost 3 or less exhausted Spirit. Destroy it."
    }
   ],
   "fxComplete": true,
@@ -1437,7 +1454,8 @@
       "costLe": 3,
       "pay": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can summon a Cost 3 or less \"Dark Puce\" family Spirit card from your Trash."
    },
    {
     "trigger": "DESTROYED",
@@ -1450,7 +1468,8 @@
       "targets": 1,
       "each": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed) Target an opposing Spirit. Send a core, besides (Soul Core), from it to the Reserve."
    }
   ],
   "fxComplete": true,
@@ -1517,7 +1536,8 @@
        "oppLostByFx": false
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Draw a card. If any opposing Spirit was depleted/destroyed by your Spirit/Magic effect this turn, draw two cards instead."
    }
   ]
  },
@@ -1636,7 +1656,8 @@
        "keyword": "Shamanism"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Target an opposing Spirit. Send a core, besides (Soul Core), from it to the Reserve. For each Spirit with Shamanism you control, send +1 core."
    },
    {
     "trigger": "DESTROYED",
@@ -1701,7 +1722,8 @@
       "targets": 1,
       "each": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Target an opposing Spirit. Send one core from it to the Reserve. (The opponent chooses which core to send.)"
    }
   ],
   "fxComplete": true,
@@ -1765,7 +1787,8 @@
       "costLe": 7,
       "pay": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can summon a Cost 7 or less \"Dark Puce\" family Spirit card from your Trash."
    }
   ],
   "fxComplete": true,
@@ -1909,7 +1932,8 @@
       "n": 1,
       "costLe": 5
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) You can target an opposing Cost 5 or less Spirit. Exhaust it."
    }
   ],
   "fxComplete": true,
@@ -1982,7 +2006,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to your Trash. If you control any Spirit with Current, put the core to this Spirit instead."
    }
   ],
   "fxComplete": true,
@@ -2053,7 +2078,8 @@
        "costGe": 8
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) {{Current|Oceanic Green & Cost 8 or more}} (Your Attack Step) {{Invoke|Flash}} Exhaust this Spirit ▶ Target one of your Cost 8 or more \"Oceanic Green\" family Spirits. During this battle, it gains an extra Green symbol."
    }
   ],
   "fxComplete": true,
@@ -2105,7 +2131,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (During Attack) When only the opposing Spirit is destroyed by BP comparison, you can target an opposing Spirit. Exhaust it."
    }
   ],
   "fxComplete": true,
@@ -2170,7 +2197,8 @@
        "keyword": "Current"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Your End Step) You can target one of your Spirits with Current. Refresh it."
    }
   ],
   "fxComplete": true,
@@ -2242,7 +2270,8 @@
        "costGe": 8
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] {{Current|Oceanic Green & Cost 8 or more}} (Your Attack Step) {{Invoke|Flash}} Exhaust this Spirit ▶ Target one of your Cost 8 or more \"Oceanic Green\" family Spirits. During this battle, it gains an extra Green symbol."
    },
    {
     "trigger": "STATIC",
@@ -2308,7 +2337,8 @@
       "n": 1,
       "noSoul": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) You can target an opposing Spirit without (Soul Core) on it. Exhaust it."
    }
   ]
  },
@@ -2373,7 +2403,8 @@
        "costGe": 8
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] {{Current|Oceanic Green & Cost 8 or more}} (Your Attack Step) {{Invoke|Flash}} Exhaust this Spirit ▶ Target one of your Cost 8 or more \"Oceanic Green\" family Spirits. During this battle, it gains an extra Green symbol."
    }
   ],
   "fxComplete": true,
@@ -2445,7 +2476,8 @@
        "costGe": 8
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] {{Current|Oceanic Green & Cost 8 or more}} (Your Attack Step) {{Invoke|Flash}} Exhaust this Spirit ▶ Target one of your Cost 8 or more \"Oceanic Green\" family Spirits. During this battle, it gains an extra Green symbol."
    },
    {
     "trigger": "BLOCKS",
@@ -2458,7 +2490,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Blocks) (Once Per Turn) You can refresh this Spirit."
    }
   ],
   "fxComplete": true,
@@ -2516,7 +2549,8 @@
        "keyword": "Current"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Target up to two Spirits with Current you control. Put a core from the Void to each of them."
    },
    {
     "trigger": "END_STEP",
@@ -2531,7 +2565,8 @@
        "color": "green"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (Your End Step) You can target one of your Green Spirits. Refresh it."
    }
   ],
   "fxComplete": true,
@@ -2587,7 +2622,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) You can target an opposing Spirit. Exhaust it."
    },
    {
     "trigger": "BATTLE_WIN",
@@ -2602,7 +2638,8 @@
       "n": 1,
       "to": "anySpirit"
      }
-    ]
+    ],
+    "raw": "[LV2] (During Attack) When only the opposing Spirit is destroyed via BP comparison, you can target one of your Spirits. Put a core from the Void to it."
    }
   ],
   "fxComplete": true,
@@ -2665,7 +2702,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) If you control any Spirit with Current, you can target an opposing Spirit. Heavy exhaust it."
    }
   ],
   "fxComplete": true,
@@ -2757,7 +2795,8 @@
       "kind": "spirit",
       "bpLe": 5000
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed) Target an opposing 5000 BP or less Spirit. Return it to the Hand."
    }
   ],
   "fxComplete": true,
@@ -2820,7 +2859,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Destroyed) If it's the opposing Attack Step, you can target one of your \"Mineroid\" family Spirits. Refresh it."
    }
   ],
   "bicon": [
@@ -2908,7 +2948,8 @@
        "family": "Leucomyst"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release){{Amplify|Leucomyst +1000}} (During Attack/Block){{Invoke|Flash}} (Once Per Battle) Pay one cost ▶ For each \"Leucomyst\" family Spirit you control, during this battle, this Spirit gains +1000 BP."
    }
   ],
   "keywords": [
@@ -2966,7 +3007,8 @@
       },
       "rest": "bottom"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Reveal three cards from your decktop. Among them, add a Spirit card with Amplify to your Hand. Return any remaining cards to the deckbottom in any order."
    }
   ],
   "fxComplete": true,
@@ -3043,7 +3085,8 @@
        "family": "Leucomyst"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release){{Amplify|Leucomyst +1000}} (During Attack/Block){{Invoke|Flash}} (Once Per Battle) Pay one cost ▶ For each \"Leucomyst\" family Spirit you control, during this battle, this Spirit gains +1000 BP."
    }
   ],
   "trueRelease": true,
@@ -3100,7 +3143,8 @@
       "n": 1,
       "to": "anySpirit"
      }
-    ]
+    ],
+    "raw": "[LV2] (During Attack) When only the opposing Spirit is destroyed by comparing BP, target one of your Spirits. Put a core from the Void to it."
    },
    {
     "trigger": "ACTIVATE",
@@ -3130,7 +3174,8 @@
        "family": "Leucomyst"
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] {{Amplify|Leucomyst +1000}} (During Attack/Block){{Invoke|Flash}} (Once Per Battle) Pay one cost ▶ For each \"Leucomyst\" family Spirit you control, during this battle, this Spirit gains +1000 BP."
    }
   ],
   "keywords": [
@@ -3182,7 +3227,8 @@
       "n": 1,
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV2] (When Blocks) You can target an opposing Cost 3 or less Spirit. Exhaust it."
    }
   ],
   "fxComplete": true,
@@ -3239,7 +3285,8 @@
       },
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV2] (Your End Step) You can target up to two \"Leucomyst\" family Spirits you control. Refresh them."
    }
   ],
   "fxComplete": true,
@@ -3311,7 +3358,8 @@
        "family": "Leucomyst"
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] {{Amplify|Leucomyst +1000}} (During Attack/Block){{Invoke|Flash}} (Once Per Battle) Pay one cost ▶For each \"Leucomyst\" family Spirit you control, during this battle, this Spirit gains +1000 BP."
    },
    {
     "trigger": "END_STEP",
@@ -3323,7 +3371,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV2] (Your End Step) This Spirit can refresh."
    }
   ],
   "fxComplete": true,
@@ -3476,7 +3525,8 @@
        "family": "Leucomyst"
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] {{Amplify|Leucomyst +1000}} (During Attack/Block){{Invoke|Flash}} (Once Per Battle) Pay one cost ▶For each \"Leucomyst\" family Spirit you control, during this battle, this Spirit gains +1000 BP."
    }
   ],
   "bicon": [
@@ -3546,7 +3596,8 @@
        "family": "Leucomyst"
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] {{Amplify|Leucomyst +1000}} (During Attack/Block){{Invoke|Flash}} (Once Per Battle) Pay one cost ▶For each \"Leucomyst\" family Spirit you control, during this battle, this Spirit gains +1000 BP."
    },
    {
     "trigger": "END_STEP",
@@ -3558,7 +3609,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Your End Step) This Spirit can refresh."
    }
   ],
   "fxComplete": true,
@@ -3623,7 +3675,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your End Step) If you control three or more White symbols, you can draw until your Hand is three."
    }
   ],
   "fxComplete": true,
@@ -3680,7 +3733,8 @@
       "kind": "spirit",
       "bpLe": 8000
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target an opposing 8000 BP or less Spirit. Return it to the Hand."
    },
    {
     "trigger": "ACTIVATE",
@@ -3709,7 +3763,8 @@
        "family": "Leucomyst"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release){{Amplify|Leucomyst +1000}} (During Attack/Block){{Invoke|Flash}} (Once Per Battle) Pay one cost ▶For each \"Leucomyst\" family Spirit you control, during this battle, this Spirit gains +1000 BP."
    }
   ],
   "fxComplete": true,
@@ -3772,7 +3827,8 @@
       "n": 1,
       "to": "anySpirit"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Target one of your Spirits. Put a core from the Void to it."
    },
    {
     "trigger": "ACTIVATE",
@@ -3802,7 +3858,8 @@
        "family": "Leucomyst"
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] {{Amplify|Leucomyst +1000}} (During Attack/Block){{Invoke|Flash}} (Once Per Battle) Pay one cost ▶For each \"Leucomyst\" family Spirit you control, during this battle, this Spirit gains +1000 BP."
    }
   ],
   "keywords": [
@@ -3869,7 +3926,8 @@
       "n": 2000,
       "battle": true
      }
-    ]
+    ],
+    "raw": "[LV2] (Opposing Attack Step) When you use a \"Topaz\" family Magic card, during this battle, this Spirit gains +2000 BP."
    }
   ],
   "bicon": [
@@ -3933,7 +3991,8 @@
       "n": 2000,
       "battle": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Opposing Attack Step) When you use a \"Topaz\" family Magic card, during this battle, this Spirit gains +2000 BP."
    }
   ],
   "trueRelease": true,
@@ -4104,7 +4163,8 @@
       "n": 2000,
       "battle": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Opposing Attack Step) When you use a \"Topaz\" family Magic card, during this battle, this Spirit gains +2000 BP."
    }
   ],
   "bicon": [
@@ -4153,7 +4213,8 @@
       "n": 2000,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Attacks) Target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
    },
    {
     "trigger": "END_STEP",
@@ -4174,7 +4235,8 @@
       "do": "REFRESH_SPIRIT",
       "self": true
      }
-    ]
+    ],
+    "raw": "[LV2] (Your End Step) If you used any \"Thunder Dragon\" family Magic card this turn, this Spirit can refresh."
    }
   ],
   "fxComplete": true,
@@ -4239,7 +4301,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Opposing Attack Step) When you use any \"Topaz\" family Magic card, this Spirit can refresh."
    }
   ],
   "bicon": [
@@ -4298,7 +4361,8 @@
       "do": "DRAW",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) If you used any \"Topaz\" family Magic card this turn, draw two cards."
    },
    {
     "trigger": "MAGIC_USED",
@@ -4322,7 +4386,8 @@
       "n": 2000,
       "battle": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Opposing Attack Step) When you use any \"Topaz\" family Magic card, during this battle, this Spirit gains +2000 BP."
    }
   ],
   "trueRelease": true,
@@ -4372,7 +4437,8 @@
       "n": 2000,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
    },
    {
     "trigger": "STATIC",
@@ -4454,7 +4520,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Destroyed by the Opponent) You can target a \"Topaz\" family Spirit you control. Activate one of its When Summoned effects."
    }
   ]
  },
@@ -4507,7 +4574,8 @@
        "type": "Magic"
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target an \"Echochant\" family Magic card in your Trash. Return it to the Hand."
    }
   ],
   "bicon": [
@@ -4571,7 +4639,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (During Attack) {{Invoke|Flash}} (Once Per Battle) You can use the Flash effect of a \"Topaz\" family Magic card from your Hand, without paying the cost."
    }
   ],
   "fxComplete": true,
@@ -4630,7 +4699,8 @@
        "lifeLe": 2
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) If your Life is two or less, put a core from the Void to your Life."
    },
    {
     "trigger": "ACTIVATE",
@@ -4654,7 +4724,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (During Attack) {{Invoke|Flash}} (Once Per Battle) You can use the Flash effect of a \"Topaz\" family Magic card from your Hand, without paying the cost."
    }
   ],
   "fxComplete": true,
@@ -4710,7 +4781,8 @@
       },
       "rest": "bottom"
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Reveal four cards from your decktop. Among them, add a Yellow Magic card to the Hand. Return any remaining cards to the deckbottom in any order."
    },
    {
     "trigger": "MAGIC_USED",
@@ -4800,7 +4872,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (During Attack) {{Invoke|Flash}} (Once Per Battle) You can use the Flash effect of a \"Topaz\" family Magic card from your Hand, without paying the cost."
    }
   ],
   "fxComplete": true,
@@ -4855,7 +4928,8 @@
        "keyword": "Rumble"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Target a Spirit with Rumble you control. Put a core from the Void to it."
    }
   ],
   "fxComplete": true,
@@ -4910,7 +4984,8 @@
       "do": "RUMBLE",
       "n": 3
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Rumble 3."
    },
    {
     "trigger": "END_STEP",
@@ -4922,7 +4997,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Your End Step) This Spirit can refresh."
    }
   ],
   "fxComplete": true,
@@ -5017,7 +5093,8 @@
       "do": "RUMBLE",
       "n": 3
      }
-    ]
+    ],
+    "raw": "[LV1-2] {{Rumble|3}} During Attack At the end of battle, discard three cards from the opposing decktop. For each cost of the Spirit card that blocked in the opposing Trash, it discards -1 card."
    }
   ],
   "keywords": [
@@ -5085,7 +5162,8 @@
      {
       "do": "REFRESH_NEXUS"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) You can target one of your Nexuses. Refresh it."
    }
   ],
   "bicon": [
@@ -5138,7 +5216,8 @@
       "do": "RUMBLE",
       "n": 4
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Rumble 4."
    },
    {
     "trigger": "STATIC",
@@ -5207,7 +5286,8 @@
       "do": "RUMBLE",
       "n": 4
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Rumble 4."
    },
    {
     "trigger": "ATTACKS",
@@ -5333,7 +5413,8 @@
       "do": "DESTROY",
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target an opposing Cost 3 or less Spirit. Destroy it."
    },
    {
     "trigger": "ATTACKS",
@@ -5345,7 +5426,8 @@
       "do": "RUMBLE",
       "n": 5
      }
-    ]
+    ],
+    "raw": "[LV2] {{Rumble|5}} During Attack At the end of battle, discard five cards from the opposing decktop. For each cost of the Spirit card that blocked in the opposing Trash, it discards -1 card."
    }
   ],
   "fxComplete": true,
@@ -5408,7 +5490,8 @@
       },
       "rest": "bottom"
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) You can reveal three cards from your decktop. Among them, add a \"Ferobeast\" family Nexus card to the Hand. Return any remaining cards to the deckbottom in any order."
    },
    {
     "trigger": "STATIC",
@@ -5425,7 +5508,8 @@
        "blue"
       ]
      }
-    }
+    },
+    "raw": "[LV1-2] If you control three or more Blue Nexuses, this Spirit gains +3000 BP."
    }
   ],
   "fxComplete": true,
@@ -5536,7 +5620,8 @@
       "do": "RUMBLE",
       "n": 6
      }
-    ]
+    ],
+    "raw": "[LV1-2] {{Rumble|6}} During Attack At the end of battle, discard six cards from the opposing decktop. For each cost of the Spirit card that blocked in the opposing Trash, it discards -1 card."
    }
   ],
   "keywords": [
@@ -5660,7 +5745,8 @@
       "do": "RUMBLE",
       "n": 7
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Rumble 7."
    },
    {
     "trigger": "STATIC",
@@ -5746,7 +5832,8 @@
       "do": "DESTROY",
       "costLe": 4
      }
-    ]
+    ],
+    "raw": "[LV2] (During Attack) {{Invoke|Flash}} (Once Per Turn) Exhaust one of your \"Cyantree\" family Nexuses ▶ Target an opposing Cost 4 or less Spirit. Destroy it."
    }
   ],
   "fxComplete": true,
@@ -5872,7 +5959,8 @@
       "do": "DESTROY",
       "bpLe": 2000
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Deployed) Target an opposing 2000 BP or less Spirit. Destroy it."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -5896,7 +5984,8 @@
        "color": "red"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) When your Red Spirits make the first attack of the turn, target one of those Spirits that attacked. During this battle, it gains +2000 BP."
    }
   ],
   "bicon": [
@@ -5961,7 +6050,8 @@
        "keyword": "Clash"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) {{Invoke|Flash}} Exhaust this Nexus ▶ Target one of your attacking Spirits with Clash. During this battle, give it +3000 BP."
    },
    {
     "trigger": "DRAW_STEP",
@@ -5980,7 +6070,8 @@
       "n": 1,
       "forced": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Your Draw Step) (Can't Stack) You draw +1 card. After you draw, return a card from your Hand to the deckbottom."
    }
   ]
  },
@@ -6110,7 +6201,8 @@
       "each": 1,
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV1-2] {{Invoke|Main}} (Once Per Turn) Destroy one of your Purple Spirits ▶ Target an opposing Cost 3 or less Spirit. Send a core, besides (Soul Core), from it to the Reserve."
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -6132,7 +6224,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) (CSOPT) When the opposing Life is reduced by your Spirit with Shamanism, you can draw a card."
    }
   ]
  },
@@ -6274,7 +6367,8 @@
       "n": 1,
       "costLe": 4
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Your Attack Step) (Once Per Turn) When your Cost 7 or more \"Oceanic Green\" family Spirit attacks, you can target an opposing Cost 4 or less Spirit. Exhaust it."
    },
    {
     "trigger": "STATIC",
@@ -6360,7 +6454,8 @@
        "keyword": "Current"
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Either Attack Step) {{Invoke|Flash}} Exhaust this Nexus ▶ Target one of your Spirits with Current. During this battle, it gains +2000 BP."
    },
    {
     "trigger": "ALLY_SUMMONED",
@@ -6430,7 +6525,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed by the Opponent) Put a core from the Void to your Reserve."
    },
    {
     "trigger": "OWN_LIFE_HIT",
@@ -6450,7 +6546,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (Opposing Attack Step) (Can't Stack) When your Life is reduced by the opponent, you can target an \"Armored Fish\" family Spirit you control. Put a core from the Void to it."
    }
   ],
   "fxComplete": true,
@@ -6522,7 +6619,8 @@
        "keyword": "Amplify"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (Opposing Attack Step) {{Invoke|Flash}} (Once Per Turn) Target one of your Spirits with Amplify. Refresh it."
    }
   ],
   "fxComplete": true,
@@ -6579,7 +6677,8 @@
       },
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed by the Opponent) You can target up to two of your \"Mineroid\" family Spirits. Refresh them."
    },
    {
     "trigger": "STATIC",
@@ -6655,7 +6754,8 @@
       "toSubject": true,
       "costLe": 2
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Your Attack Step) All your Spirits with Amplify can't be blocked by opposing Cost 2 or less Spirits."
    },
    {
     "trigger": "ALLY_BATTLE_END",
@@ -6747,7 +6847,8 @@
       "do": "TREAT_LV1",
       "attacking": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Opposing Attack Step){{Invoke|Flash}} If your Spirit with Magirrate is blocking, exhaust this Nexus ▶ Target an opposing attacking Spirit. During this battle, treat it as LV1."
    }
   ],
   "bicon": [
@@ -6813,7 +6914,8 @@
       "to": "pick",
       "battle": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Opposing Attack Step) (CSOPT) When you use a Magic card, you can target one of your Spirits. During this battle, give it +2000 BP."
    },
    {
     "trigger": "MAGIC_USED",
@@ -7054,7 +7156,8 @@
        "keyword": "Rumble"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (Your End Step) You can target one of your Spirits with Rumble. Refresh it."
    }
   ],
   "fxComplete": true,
@@ -7108,7 +7211,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Destroyed) Target one of your \"Ferobeast\" family Spirits. During this turn, give it +3000 BP."
    },
    {
     "trigger": "DESTROYED",
@@ -7127,7 +7231,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Destroyed) Target one of your \"Ferobeast\" family Spirits. During this turn, give it +3000 BP."
    },
    {
     "trigger": "NEXUS_EXHAUST",
@@ -8104,7 +8209,8 @@
       },
       "rest": "bottom"
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Reveal three cards from your decktop. Among them, add a Spirit card with Clash to your Hand. Return any remaining cards to the deckbottom in any order."
    },
    {
     "trigger": "ACTIVATE",
@@ -8126,7 +8232,8 @@
      {
       "do": "BLOCK_EXHAUSTED_OPP"
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Your Attack Step) {{Invoke|Flash}} If your Spirit with Clash is attacking, exhaust this Spirit ▶ Target an opposing Spirit. During this battle, it can block even in exhausted state."
    }
   ]
  },
@@ -8178,7 +8285,8 @@
       "two": 3000,
       "one": 5000
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target either two opposing 3000 BP or less Spiris or an opposing 5000 BP or less Spirit. Destroy those."
    }
   ]
  },
@@ -8295,7 +8403,8 @@
       "discard": true,
       "rest": "bottom"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Reveal three cards from your decktop. Discard a Purple card among them. Return any remaining cards to the deckbottom."
    },
    {
     "trigger": "ATTACKS",
@@ -8309,7 +8418,8 @@
        "keyword": "Shamanism"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) You can target one of your Spirits with Shamanism. Activate its Shamanism."
    }
   ],
   "bicon": [
@@ -8369,7 +8479,8 @@
       "costLe": 5,
       "pay": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] {{Shaman|Dark Puce & Cost 5 or less}} (When Summoned) You can target a Cost 5 or less \"Dark Puce\" family Spirit card in your Trash. Summon it."
    },
    {
     "trigger": "ATTACKS",
@@ -8387,7 +8498,8 @@
       },
       "costLe": 5
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) Target an opposing Cost 5 or less Spirit. For each Spirit with Shamanism you control, send a core from it to the Reserve. (The opponent chooses which cores to send)"
    }
   ],
   "mechanics": [
@@ -8452,7 +8564,8 @@
       "targets": 3,
       "each": 1
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target up to three opposing Spirits. Send one core from each of them to the Reserve. (The opponent chooses which cores to send.)"
    },
    {
     "trigger": "ATTACKS",
@@ -8513,7 +8626,8 @@
       "n": 3,
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can target up to three opposing Cost 3 or less Spirits. Exhaust them."
    },
    {
     "trigger": "STATIC",
@@ -8586,7 +8700,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to this Spirit."
    },
    {
     "trigger": "ACTIVATE",
@@ -8614,7 +8729,8 @@
        "costGe": 8
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) {{Current|Oceanic Green & Cost 8 or more}} (Your Attack Step) {{Invoke|Flash}} Exhaust this Spirit ▶ Target one of your Cost 8 or more \"Oceanic Green\" family Spirits. During this battle, it gains an extra Green symbol."
    }
   ],
   "fxComplete": true,
@@ -8670,7 +8786,8 @@
        "keyword": "Current"
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) You can target an opposing Spirit for each Spirit with Current you control. Heavy exhaust them."
    },
    {
     "trigger": "ACTIVATE",
@@ -8692,7 +8809,8 @@
       },
       "noAttack": true
      }
-    ]
+    ],
+    "raw": "[LV2] (During Attack) {{Invoke|Flash}} (Once Per Turn) Target a Spirit with Current you control. Refresh it. Then, during this turn, it can't attack."
    }
   ],
   "mechanics": [
@@ -8759,7 +8877,8 @@
       "do": "DRAW_UNTIL",
       "n": 3
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) If you control any Spirit with Amplify, draw cards until your Hand is three."
    },
    {
     "trigger": "BP_REACHED",
@@ -8782,7 +8901,8 @@
       "kind": "spirit",
       "bpLe": 3000
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Your Attack Step) (Once Per Turn) When the BP of your Spirit with Amplify becomes 6000 or more, target an opposing 3000 BP or less Spirit. Return it to the Hand."
    }
   ]
  },
@@ -8852,7 +8972,8 @@
        "family": "Leucomyst"
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] {{Amplify|Leucomyst +1000}} (During Attack/Block){{Invoke|Flash}} (Once Per Battle) Pay one cost ▶For each \"Leucomyst\" family Spirit you control, during this battle, this Spirit gains +1000 BP."
    },
    {
     "trigger": "BP_REACHED",
@@ -8934,7 +9055,8 @@
       "spiritCore": true,
       "nexusSymbol": "white"
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Attacks) (Once Per Turn) Target an opposing 6000 BP or less Spirit, or an opposing Nexus. Return it to the Hand. If a Spirit is returned, put a core from the Void to this Spirit. If a Nexus is returned, during this battle, this Spirit gains an extra White symbol."
    }
   ]
  },
@@ -8995,7 +9117,8 @@
       },
       "rest": "bottom"
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Your Attack Step) (Once Per Turn) When you use a Yellow Magic card, you can target an \"Echochant\" family Spirit you control. During this turn, it can't be blocked."
    },
    {
     "trigger": "MAGIC_USED",
@@ -9071,7 +9194,8 @@
       "targets": 2,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target up to two opposing Spirits. During this turn, give them -2000 BP. Then, if they have 0 BP, destroy them."
    },
    {
     "trigger": "MAGIC_USED",
@@ -9184,7 +9308,8 @@
       "do": "SYMBOL_PLUS",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (During Attack) (Once Per Turn) When you use a \"Topaz\" family Magic card, during this battle, this Spirit gains an extra Yellow symbol."
    }
   ],
   "fxComplete": true,
@@ -9247,7 +9372,8 @@
       },
       "rest": "bottom"
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) You can reveal three cards from your decktop. Among them, add a Spirit card with Rumble to your Hand. Return any remaining cards to the deckbottom in any order."
    },
    {
     "trigger": "STATIC",
@@ -9312,7 +9438,8 @@
        "color": "blue"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Target up to two Blue Nexuses you control. Put one core from the Void to each of them."
    }
   ],
   "fxComplete": true,
@@ -9368,7 +9495,8 @@
       "do": "RUMBLE",
       "n": 7
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Rumble 7."
    },
    {
     "trigger": "RUMBLE_DISCARD",
@@ -9477,7 +9605,8 @@
       "do": "DESTROY",
       "bpLe": 7000
      }
-    ]
+    ],
+    "raw": "[LV2] (During Attack) When this Spirit reduces the opposing Life, if this Spirit has 10000 BP or more, target an opposing 7000 BP or less Spirit. Destroy it."
    }
   ]
  },
@@ -9628,7 +9757,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) If you control any exhausted Red Spirit, target a Cost 6 or more \"Windfang\" family Spirit card in your Trash. Return it to the Hand."
    }
   ],
   "fxComplete": true,
@@ -9689,7 +9819,8 @@
        "color": "red"
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target one of your Red Spirits. During this turn, give it: \"Clash (During Attack) Opposing Spirits must block if possible.\""
    },
    {
     "trigger": "ALLY_BATTLE_WIN",
@@ -9774,7 +9905,8 @@
        "selfBlocked": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Target an opposing 3000 BP or less Spirit. Destroy it. If this Spirit is being blocked, target two instead."
    },
    {
     "trigger": "STATIC",
@@ -9976,7 +10108,8 @@
        "n": 2000
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target one of your Spirits with Clash. Refresh it, and during this turn, give it +2000 BP."
    }
   ],
   "fxComplete": true,
@@ -10042,7 +10175,8 @@
        "keyword": "Clash"
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Start of Your Attack Step) (Can't Stack) Target one of your Spirits with Clash. During this turn, when only the opposing Spirit is destroyed by comparing BP with it, draw a card."
    }
   ],
   "fxComplete": true,
@@ -10117,7 +10251,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Target an opposing 3000 BP or less Spirit. Destroy it. If you control any Spirit with 10000 BP or more, change the targeting BP to 5000 or less instead."
    }
   ],
   "fxComplete": true,
@@ -10172,7 +10307,8 @@
       "pick": 1,
       "pickPerLegacy": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target one of your Spirits. During this turn, give it +3000 BP. For each EX Symbol banished via this Legacy, target +1 Spirits."
    },
    {
     "trigger": "ALLY_BATTLE_END",
@@ -10189,7 +10325,8 @@
       },
       "perBp": 10000
      }
-    ]
+    ],
+    "raw": "[LV2] (During Attack) (Once Per Turn) At the end of battle, for every 10000 BP this Spirit has, you can target a Cost 6 or less Spirit you control. Refresh them."
    }
   ],
   "mechanics": [
@@ -10259,7 +10396,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (During Attack/Block) This Spirit gains +3000 BP. At the end of battle, destroy this Spirit."
    }
   ],
   "fxComplete": true,
@@ -10318,7 +10456,8 @@
        "ownLostSpirit": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) If your Spirit is destroyed this turn, target an opposing Spirit. Send a core, besides (Soul Core), from it to the Reserve."
    }
   ]
  },
@@ -10365,7 +10504,8 @@
       "each": 1,
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Target an opposing exhausted Spirit. Send a core, besides (Soul Core), from it to the Reserve."
    }
   ],
   "fxComplete": true,
@@ -10425,7 +10565,8 @@
       "costLe": 4,
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) {{Invoke|Flash}} Destroy this Spirit ▶ Target an opposing Cost 4 or less exhausted Spirit. Destroy it."
    },
    {
     "trigger": "DESTROYED",
@@ -10448,7 +10589,8 @@
       "anyType": true,
       "milled": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Destroyed) Discard two cards from your decktop. Then, target a \"Beastleptic\" family card discarded. Return it to the Hand."
    }
   ],
   "fxComplete": true,
@@ -10503,7 +10645,8 @@
       ],
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Target an opposing Cost 1/2 exhausted Spirit. Destroy it."
    },
    {
     "trigger": "DESTROYED",
@@ -10519,7 +10662,8 @@
       ],
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed) Target an opposing Cost 3/4 exhausted Spirit. Destroy it."
    }
   ],
   "fxComplete": true,
@@ -10592,7 +10736,8 @@
       "rest": "bottom",
       "discard": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) For each EX Symbol banished via this Legacy, you can reveal a card from your decktop. Discard a card among them. Return any remaining cards to the deckbottom in any order."
    }
   ]
  },
@@ -10654,7 +10799,8 @@
       "each": 2,
       "fighting": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (During Attack/Block) {{Invoke|Flash}} Destroy this Spirit ▶ Target an opposing attacking/blocking Spirit. Send two cores, besides (Soul Core), from it to the Reserve."
    }
   ]
  },
@@ -10737,7 +10883,8 @@
       "each": 1,
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed) Target two opposing exhausted Spirits. Send a core, besides (Soul Core), from each of them to the Reserve."
    }
   ],
   "shamanReduction": true,
@@ -10803,7 +10950,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can target another Spirit you control. Destroy it. If you've done so, draw a card."
    }
   ],
   "fxComplete": true,
@@ -10872,7 +11020,8 @@
       "costLe": 4,
       "pay": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] {{Shaman|Dark Puce & Cost 4 or less}} (When Summoned) You can target a Cost 4 or less \"Dark Puce\" family Spirit card in your Trash. Summon it."
    },
    {
     "trigger": "DESTROYED",
@@ -10893,7 +11042,8 @@
       "costLe": 4,
       "pay": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Destroyed) You can activate this Spirit's Shamanism."
    }
   ]
  },
@@ -10938,7 +11088,8 @@
       "do": "DESTROY",
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (During Attack) When this Spirit's attack reduces the opposing Life, target an opposing exhausted Spirit. Destroy it."
    }
   ],
   "fxComplete": true,
@@ -11023,7 +11174,8 @@
       "do": "VOID_TO_TRASH",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Put a core from the Void to your Trash."
    }
   ],
   "fxComplete": true,
@@ -11076,7 +11228,8 @@
       "costLe": 3,
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Target an opposing Cost 3 or less exhausted Spirit. Return it to the deckbottom."
    },
    {
     "trigger": "STATIC",
@@ -11157,7 +11310,8 @@
        "costGe": 8
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] {{Current|Oceanic Green & Cost 8 or more}} (Your Attack Step) {{Invoke|Flash}} Exhaust this Spirit ▶ Target one of your Cost 8 or more \"Oceanic Green\" family Spirits. During this battle, it gains an extra Green symbol."
    },
    {
     "trigger": "DESTROYED",
@@ -11170,7 +11324,8 @@
       "n": 1,
       "oppChooses": true
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed) The opponent targets a refreshed Spirit they control. Exhaust it."
    }
   ],
   "fxComplete": true,
@@ -11228,7 +11383,8 @@
       "exhaustedOnly": true,
       "costLe": 4
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target an opposing exhausted Cost 4 or less Spirit. Heavy exhaust it."
    }
   ],
   "highSpeed": true
@@ -11289,7 +11445,8 @@
       "costLe": 3,
       "oppChooses": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Opposing Attack Step) When an opposing Spirit attacks, the opponent targets a Cost 3 or less refreshed Spirit they control. Exhaust it."
    }
   ]
  },
@@ -11334,7 +11491,8 @@
       "do": "VOID_TO_TRASH",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Put a core from the Void to your Trash."
    }
   ],
   "fxComplete": true,
@@ -11412,7 +11570,8 @@
       "n": 1,
       "oppChooses": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) The opponent targets a refreshed Spirit they control. Exhaust it."
    }
   ]
  },
@@ -11456,7 +11615,8 @@
      {
       "do": "EXHAUST_EITHER"
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target an opposing Spirit. If it is refreshed, exhaust it; if it's exhausted, heavy exhaust it."
    },
    {
     "trigger": "END_STEP",
@@ -11473,7 +11633,8 @@
       "oppChooses": true,
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Your End Step) If the opponent controls one or less refreshed Spirit, the opponent targets one of their exhausted Spirits that aren't heavily exhausted. Heavy exhaust it."
    }
   ],
   "bicon": [
@@ -11528,7 +11689,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to this Spirit."
    },
    {
     "trigger": "DESTROYED",
@@ -11541,7 +11703,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed) You can target an opposing Spirit. Exhaust it."
    }
   ],
   "fxComplete": true,
@@ -11673,7 +11836,8 @@
        "viaLegacy": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) If summoned using Legacy, you can target an opposing Spirit. Exhaust it."
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -11693,7 +11857,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (During Attack) When the opposing Life is reduced, you can discard your entire Hand. When one or more card is discarded, draw three cards."
    }
   ]
  },
@@ -11807,7 +11972,8 @@
       "bpLe": 2000,
       "notAttacking": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Blocks) Target an opposing non-attacking 2000 BP or less Spirit. Return it to the deckbottom."
    }
   ],
   "fxComplete": true,
@@ -11863,7 +12029,8 @@
       "n": 2000,
       "to": "pick"
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Blocks) Target one of your Spirits. During this turn, give it +2000 BP."
    },
    {
     "trigger": "STATIC",
@@ -11950,7 +12117,8 @@
        "family": "Leucomyst"
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] {{Amplify|Leucomyst +1000}} (During Attack/Block){{Invoke|Flash}} (Once Per Battle) Pay one cost ▶For each \"Leucomyst\" family Spirit you control, during this battle, this Spirit gains +1000 BP."
    },
    {
     "trigger": "STATIC",
@@ -12006,7 +12174,8 @@
       "kind": "spirit",
       "bpLe": 3000
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target an opposing 3000 BP or less Spirit. Return it to the Hand."
    },
    {
     "trigger": "SUMMONED",
@@ -12021,7 +12190,8 @@
       "kind": "spirit",
       "bpLe": 3000
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target an opposing 3000 BP or less Spirit. Return it to the Hand."
    },
    {
     "trigger": "AMPLIFY",
@@ -12095,7 +12265,8 @@
       },
       "rest": "bottom"
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Reveal three cards from your decktop. Among them, add a card with When Blocks effect to the Hand. Return any remaining cards to the deckbottom in any order."
    },
    {
     "trigger": "STATIC",
@@ -12200,7 +12371,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Attacks) If you control any Spirit with When Blocks effect, put a core from the Void to your Trash."
    },
    {
     "trigger": "BLOCKS",
@@ -12214,7 +12386,8 @@
       "n": 1,
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV2] (When Blocks) You can target an opposing Cost 3 or less Spirit. Exhaust it."
    }
   ],
   "fxComplete": true,
@@ -12279,7 +12452,8 @@
       "to": "hand",
       "bpLe": 5000
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target an opposing 5000 BP or less Spirit. Return it to the Hand. If summoned using Legacy, the targeting BP becomes 5000 or less or 8000 or more instead."
    },
    {
     "trigger": "SUMMONED",
@@ -12298,7 +12472,8 @@
       "bpLe": 5000,
       "bpOrGe": 8000
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target an opposing 5000 BP or less Spirit. Return it to the Hand. If summoned using Legacy, the targeting BP becomes 5000 or less or 8000 or more instead."
    },
    {
     "trigger": "STATIC",
@@ -12355,7 +12530,8 @@
       "do": "VOID_TO_TRASH",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Blocks) Put a core from the Void to your Trash."
    },
    {
     "trigger": "SUMMONED",
@@ -12384,7 +12560,8 @@
        "prev": false
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target two opposing 3000 BP or less Spirits. Return them to the Hand. If summoned using Legacy, return them to the deckbottom in any order instead."
    }
   ],
   "fxComplete": true,
@@ -12442,7 +12619,8 @@
       "kind": "spirit",
       "bpLe": 8000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Blocks) You can target an opposing 8000 BP or less Spirit. Return it to the Hand."
    },
    {
     "trigger": "END_STEP",
@@ -12454,7 +12632,8 @@
      {
       "do": "REFRESH_SPIRIT"
      }
-    ]
+    ],
+    "raw": "[LV2] (Your End Step) You can target a Spirit you control. Refresh it."
    }
   ],
   "fxComplete": true,
@@ -12518,7 +12697,8 @@
        "costLe": 5
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Blocks) (Once Per Turn) Target one of your Cost 5 or less Spirits. Refresh it."
    },
    {
     "trigger": "STATIC",
@@ -12572,7 +12752,8 @@
       "to": "hand",
       "kind": "nexus"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Target an opposing Nexus. Return it to the Hand."
    }
   ],
   "fxComplete": true,
@@ -12636,7 +12817,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] When this Spirit is exhausted by an opposing effect, target an exhausted \"Wailwraith\"/ \"Hexcraft\" family Spirit you control. Refresh it."
    }
   ]
  },
@@ -12753,7 +12935,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Your Main Step) When your Spirit is summoned, this Spirit refreshes."
    }
   ]
  },
@@ -12809,7 +12992,8 @@
       "zeroDestroy": true,
       "nLegacy": 1000
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it. For each EX Symbol banished via this Legacy, this BP- decreases 1000 further."
    }
   ]
  },
@@ -12880,7 +13064,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Your End Step) (Can't Stack) If this Spirit is in exhausted state, you can target one of your \"Topaz\" family Spirits. Refresh it."
    }
   ]
  },
@@ -12925,7 +13110,8 @@
       "n": 2000,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Attacks) Target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
    },
    {
     "trigger": "OPP_DESTROYED_FX",
@@ -13017,7 +13203,8 @@
       },
       "rest": "bottom"
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) You can reveal three cards from your decktop. Among them, add a \"Wailwraith\"/\"Hexcraft\" family card to the Hand. Return any remaining cards to the deckbottom in any order. If you've made two or more attacks this turn, reveal five cards instead."
    },
    {
     "trigger": "SUMMONED",
@@ -13041,7 +13228,8 @@
       },
       "rest": "bottom"
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) You can reveal three cards from your decktop. Among them, add a \"Wailwraith\"/\"Hexcraft\" family card to the Hand. Return any remaining cards to the deckbottom in any order. If you've made two or more attacks this turn, reveal five cards instead."
    }
   ]
  },
@@ -13088,7 +13276,8 @@
       "n": 2000,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Attacks) Target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
    },
    {
     "trigger": "ATTACKS",
@@ -13103,7 +13292,8 @@
        2
       ]
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Attacks) Target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
    }
   ],
   "fxComplete": true,
@@ -13154,7 +13344,8 @@
       "n": 6000,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Target an opposing Spirit. During this turn, give it -6000 BP. Then, if it has 0 BP, destroy it."
    }
   ],
   "fxComplete": true,
@@ -13219,7 +13410,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) If you control any \"Wailwraith\"/\"Hexcraft\" family Spirit, besides this Spirit, target an opposing Spirit. During this turn, give it -4000 BP. Then, if it has 0 BP, destroy it."
    }
   ],
   "trashSymbolsIf": {
@@ -13280,7 +13472,8 @@
       },
       "rest": "bottom"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Reveal four cards from your decktop. Among them, add a \"Topaz\" family Magic card to the Hand. Return any remaining cards to the deckbottom in any order."
    },
    {
     "trigger": "ACTIVATE",
@@ -13304,7 +13497,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (During Block) {{Invoke|Flash}} (Once Per Battle) Use the Flash effect of a \"Topaz\" family Magic card from your Hand, without paying the cost."
    }
   ],
   "fxComplete": true,
@@ -13381,7 +13575,8 @@
       "do": "VOID_TO_LIFE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (During Attack) When this Spirit's attack reduces the opposing Life, if it's the second or subsequent attack of the turn, you can put a core from the Void to your Life."
    }
   ]
  },
@@ -13439,7 +13634,8 @@
       "n": 2000,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your Attack Step) (Once Per Turn) When your \"Wailwraith\"/\"Hexcraft\" family Spirit attacks, target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
    }
   ],
   "fxComplete": true,
@@ -13496,7 +13692,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Target one of your \"Cyantree\" family Nexuses. Put a core from the Void to it."
    }
   ],
   "fxComplete": true,
@@ -13554,7 +13751,8 @@
       },
       "pay": false
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Reveal three cards from your decktop. Among them, deploy a \"Ferobeast\" family Nexus card, without paying the cost. Return any remaining cards to the deckbottom in any order."
    }
   ],
   "fxComplete": true,
@@ -13610,7 +13808,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Target a \"Cyantree\" family Nexus card in your Trash. Deploy it without paying the cost."
    }
   ],
   "fxComplete": true,
@@ -13674,7 +13873,8 @@
       },
       "sendCore": "reserve"
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Destroyed) You can target one of your \"Cyantree\" family Nexuses. Send one or more cores from your Field/Reserve to it, and during this step, it doesn't activate its Nexus effects, and is treated as a Spirit with \"LV1 5000 BP, LV2 7000 BP.\""
    }
   ]
  },
@@ -13725,7 +13925,8 @@
       "do": "RUMBLE",
       "n": 4
      }
-    ]
+    ],
+    "raw": "[LV1-2] {{Rumble|4}} During Attack At the end of battle, discard four cards from the opposing decktop. For each cost of the Spirit card that blocked in the opposing Trash, it discards -1 card."
    }
   ],
   "keywords": [
@@ -13803,7 +14004,8 @@
       },
       "sendCore": "reserve"
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Either Attack Step) {{Invoke|Flash}} (Once Per Turn) If all your Nexuses have the \"Cyantree\" family, exhaust this Spirit ▶ Target one of your Nexuses. Send one or more cores from your Field/Reserve to it, and during this step, it doesn't activate its Nexus effects, and is treated as a Spirit with \"LV1 5000 BP, LV2 7000 BP.\""
    }
   ]
  },
@@ -13849,7 +14051,8 @@
       "do": "DESTROY",
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Attacks) Target an opposing Cost 3 or less Spirit. Destroy it."
    },
    {
     "trigger": "ACTIVATE",
@@ -13872,7 +14075,8 @@
       },
       "sendCore": "src"
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Opposing Attack Step) {{Invoke|Flash}} (Once Per Turn) Send one core from this Spirit to a Nexus you control ▶ During this step, it doesn't activate its Nexus effects, and is treated as a Spirit with \"LV1 5000 BP, LV2 7000 BP.\""
    }
   ],
   "fxComplete": true,
@@ -13929,7 +14133,8 @@
       "do": "RUMBLE",
       "n": 6
      }
-    ]
+    ],
+    "raw": "[LV1-2] {{Rumble|6}} During Attack At the end of battle, discard six cards from the opposing decktop. For each cost of the Spirit card that blocked in the opposing Trash, it discards -1 card."
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -14080,7 +14285,8 @@
       "to": "anyNexus",
       "perLegacy": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) For each EX Symbol banished via this Legacy, you can target one of your Nexuses. Put one core from the Void to each of them."
    }
   ],
   "fxComplete": true,
@@ -14141,7 +14347,8 @@
       "do": "EXHAUST_NEXUS_DESTROY",
       "costLe": 4
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Attacks) Target any number of Nexuses you control. Exhaust them. For each Nexus exhausted via this effect, target an opposing Cost 4 or less Spirit. Destroy them."
    },
    {
     "trigger": "START_ATTACK",
@@ -14218,7 +14425,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Start of Your Attack Step) Target one of your \"Red Cloud\" family Spirits. During this turn, give it +2000 BP."
    },
    {
     "trigger": "ALLY_BATTLE_END",
@@ -14290,7 +14498,8 @@
       "do": "GRANT_FLAG",
       "flag": "MUST_BLOCK"
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Deployed) Target one of your Spirits. During this turn, give it: \"Clash (During Attack) Opposing Spirits must block if possible.\""
    },
    {
     "trigger": "ALLY_BATTLE_WIN",
@@ -14360,7 +14569,8 @@
       "do": "MILL",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Deployed) If there are no EX Symbols in your Trash, discard two cards from your decktop."
    },
    {
     "trigger": "END_STEP",
@@ -14381,7 +14591,8 @@
       "each": 1,
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV2] (Your End Step) (Can't Stack) If you destroyed any Spirit with When Destroyed effects you control via your effects this turn, target an opposing exhausted Spirit. Send a core, besides (Soul Core), from it to the Reserve."
    }
   ]
  },
@@ -14419,7 +14630,8 @@
      2
     ],
     "flag": "BP_VIA_SHAMAN",
-    "n": 2000
+    "n": 2000,
+    "raw": "[LV1-2] All your Spirits summoned via Shamanism this turn gain +2000 BP."
    },
    {
     "trigger": "STATIC",
@@ -14491,7 +14703,8 @@
       "exhaustedOnly": true,
       "costLe": 5
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Your Attack Step) (CSOPT) When your Green \"Primeval Floodragon\" family Spirit reduces the opposing Life, target an opposing Cost 5 or less exhausted Spirit. Heavy exhaust it."
    },
    {
     "trigger": "EXHAUSTED_FX",
@@ -14642,7 +14855,8 @@
        "type": "Spirit"
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Start of Opposing Attack Step) Target one of your \"Leucomyst\" family Spirits. During this turn, give it +2000 BP."
    },
    {
     "trigger": "STATIC",
@@ -14723,7 +14937,8 @@
        "hasTrigger": "BLOCKS"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Your End Step) You can target a Spirit with When Blocks effect you control. Refresh it."
    }
   ]
  },
@@ -14798,7 +15013,8 @@
        "costLe": 4
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Your Attack Step) (CSOPT) When you make the second or subsequent attack of the turn, and the Spirit that attacks has the \"Wailwraith\"/\"Hexcraft\" family, target a Cost 4 or less Spirit card in your Trash. Return it to the Hand."
    }
   ]
  },
@@ -14932,7 +15148,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Either Attack Step) {{Invoke|Flash}} Exhaust this Nexus ▶ Target one of your \"Cyantree\" family Spirits. During this battle, give it +2000 BP."
    },
    {
     "trigger": "OWN_LIFE_HIT",
@@ -14944,7 +15161,8 @@
       "do": "DESTROY",
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV2] (Opposing Attack Step) When your Life is reduced, target an opposing Cost 3 or less Spirit. Destroy it."
    }
   ],
   "fxComplete": true,
@@ -15028,7 +15246,8 @@
       "n": 1,
       "forced": true
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) (Once Per Turn) When your Spirit that is originally Nexus attacks, draw a card, then return a card from your Hand to the deckbottom."
    }
   ]
  },
@@ -15082,7 +15301,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Deployed) Target one of your \"Cyantree\" family Spirits. Put a core from the Void to it."
    },
    {
     "trigger": "ACTIVATE",
@@ -15102,7 +15322,8 @@
       "do": "NEXUS_AS_SPIRIT",
       "self": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Opposing Attack Step) {{Invoke|Flash}} Pay one cost ▶ During this step, this Nexus doesn't activate its Nexus effects, and is treated as a Spirit with \"LV1 5000 BP, LV2 7000 BP.\""
    }
   ]
  },
@@ -15595,7 +15816,8 @@
        "type": "Spirit"
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Start of Your Attack Step) Target one of your Red Spirits. During this turn, give it +3000 BP."
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -15670,7 +15892,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) During this turn, all your \"Red Cloud\" family Spirits gain +3000 BP."
    },
    {
     "trigger": "ACTIVATE",
@@ -15699,7 +15922,8 @@
        "bpGe": 10000
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Your Attack Step) {{Invoke|Flash}} Pay two costs ▶ If the opposing Life wasn't reduced this turn, target a 10000 BP or more Spirit you control. During this battle, it has two Red symbols. The number of symbols can't increase except via this effect."
    }
   ],
   "bicon": [
@@ -15774,7 +15998,8 @@
        "prev": false
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target an opposing 7000 BP or less Spirit. Destroy it. When summoned using Legacy, effects of the destroyed target can't activate."
    }
   ],
   "fxComplete": true,
@@ -15833,7 +16058,8 @@
       "each": 1,
       "untilOne": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Destroyed) Target an opposing Spirit. Send cores from it to the Reserve until one core remains. (The opponent choses which cores to send)"
    },
    {
     "trigger": "ALLY_BLOCKED",
@@ -15908,7 +16134,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) You can target one of your Spirits with When Destroyed effects. Destroy it. If you've done so, target an opposing Spirit. Send a core from it to the Reserve. (The opponent chooses which cores to send)"
    },
    {
     "trigger": "END_STEP",
@@ -15927,7 +16154,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Your End Step) (Can't Stack) If your Purple Spirits were destroyed by your effects this turn, draw a card."
    }
   ]
  },
@@ -15993,7 +16221,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) You can target one of your Spirits. Destroy it. If you've done so, target an opposing Spirit. Send a core from it to the Reserve. For each EX symbol banished via this Legacy, send +1 core. (The opponent chooses which cores to send)"
    },
    {
     "trigger": "STATIC",
@@ -16073,7 +16302,8 @@
       "n": 1,
       "oppChooses": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Your Turn) {{Invoke|Flash}} (Once Per Turn) Exhaust one of your Spirits ▶ The opponent targets one of their refreshed Spirits. Exhaust it."
    },
    {
     "trigger": "EXHAUSTED_FX",
@@ -16308,7 +16538,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Blocks) If your Hand is four or less, you can draw a card."
    },
    {
     "trigger": "STATIC",
@@ -16407,7 +16638,8 @@
        "family": "Leucomyst"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] {{Amplify|Leucomyst +1000}} (During Attack/Block){{Invoke|Flash}} (Once Per Battle) Pay one cost ▶For each \"Leucomyst\" family Spirit you control, during this battle, this Spirit gains +1000 BP."
    }
   ],
   "mechanics": [
@@ -16477,7 +16709,8 @@
        "keyword": "When Blocks"
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Attacks) Target an opposing 4000 BP or less Spirit. Return it to the deckbottom. For each of your Spirits with When Blocks effects, the targeting BP gets +1000."
    },
    {
     "trigger": "BLOCKS",
@@ -16489,7 +16722,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Blocks) (Once Per Turn) Refresh this Spirit."
    }
   ]
  },
@@ -16543,7 +16777,8 @@
        "costLe": 6
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Start of Your Attack Step) Target one of your Cost 6 or less Spirits. During this turn, it can't be destroyed by BP comparison."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -16566,7 +16801,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Your Attack Step) (Once Per Turn) When you make the second or subsequent attack of the turn, if the Spirit that attacks has the \"Wailwraith\"/ \"Hexcraft\" family, you can draw a card."
    }
   ]
  },
@@ -16631,7 +16867,8 @@
       "n": 4000,
       "zeroBottom": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Your Attack Step) When you make the second or subsequent attack of the turn, if the Spirit that attacks has the \"Wailwraith\"/\"Hexcraft\" family, target an opposing Spirit. During this turn, give it -4000 BP. Then, if it has 0 BP, return it to the deckbottom."
    },
    {
     "trigger": "ACTIVATE",
@@ -16660,7 +16897,8 @@
       "color": "yellow",
       "self": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (During Attack) {{Invoke|Flash}} (Once Per Turn) Return one of your Cost 6 or less Spirits to the Hand ▶ During this turn, this Spirit gains an extra Yellow symbol."
    }
   ]
  },
@@ -16724,7 +16962,8 @@
       },
       "anyType": true
      }
-    ]
+    ],
+    "raw": "[LV2] (During Attack) When this Spirit's attack reduces the opposing Life, target a \"Topaz\" family Magic card in your Trash. Return it to the Hand."
    }
   ]
  },
@@ -16864,7 +17103,8 @@
       "discard": 1,
       "perLegacy": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Draw a card. Then, for each card you draw, discard a card from your Hand. For each EX Symbol banished via this Legacy, draw +1 card."
    },
    {
     "trigger": "ATTACKS",
@@ -16879,7 +17119,8 @@
       },
       "highest": true
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Target one of your Spirits. During this turn, it is treated as being on its highest level."
    }
   ]
  },
@@ -16970,7 +17211,8 @@
       "sendCore": "reserve",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) Target up to two of your \"Cyantree\" family Nexuses. Send one or more cores from your Field/Reserve to them, and during this step, they don't activate their Nexus effects, and are treated as Spirits with \"LV1 5000 BP, LV2 7000 BP.\""
    }
   ]
  },
@@ -17019,7 +17261,8 @@
       "do": "DESTROY",
       "bpLe": 2000
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed) Target an opposing 2000 BP or less Spirit. Destroy it."
    }
   ],
   "fxComplete": true,
@@ -17109,7 +17352,8 @@
        "selfBpGe": 10000
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (During Attack) At the end of battle, target one of your \"Red Cloud\"/ \"Windflame\"/ \"Dayspring\" family Spirits. Send a core, besides (Soul Core), from your Trash to it. If this Spirit has 10000 BP or more, send two cores instead."
    }
   ]
  },
@@ -17162,7 +17406,8 @@
      "type": "Spirit",
      "family": "Purgatory Wings"
     },
-    "besides": true
+    "besides": true,
+    "raw": "[LV1-2] Besides this Spirit, for each \"Purgatory Wings\" family Spirit you control, this Spirit gains +1000 BP."
    }
   ]
  },
@@ -17224,7 +17469,8 @@
        "prev": false
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target an opposing 3000 BP or less Spirit. Destroy it. If (soul core) was used to pay for the summon cost, the targeting BP becomes 4000 or less instead."
    }
   ]
  },
@@ -17284,7 +17530,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Start of Your Attack Step) During this turn, all your \"Red Cloud\"/ \"Windflame\"/ \"Dayspring\" family Spirits gain +2000 BP."
    },
    {
     "trigger": "ALLY_BATTLE_END",
@@ -17460,7 +17707,8 @@
        "prev": false
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) During this turn, give all your \"Red Cloud\"/ \"Windflame\"/ \"Dayspring\" family Spirits +2000 BP. If summoned using Legacy, give +3000 BP instead."
    }
   ]
  },
@@ -17524,7 +17772,8 @@
       "n": 5000,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Your Attack Step) When your other \"Red Cloud\"/ \"Windflame\"/ \"Dayspring\" family Spirit attacks, during this turn, this Spirit gains +5000 BP."
    },
    {
     "trigger": "ALLY_BATTLE_END",
@@ -17549,7 +17798,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (During Attack) At the end of battle, if this Spirit has 30000 BP or more, and you pay two costs, refresh this Spirit."
    }
   ]
  },
@@ -17596,7 +17846,8 @@
       "costLe": 6,
       "blockingSelf": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Destroyed) Target an opposing Cost 6 or less Spirit that is blocking this Spirit. Destroy it."
    }
   ],
   "fxComplete": true,
@@ -17645,7 +17896,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Draw a card."
    }
   ],
   "fxComplete": true,
@@ -17699,7 +17951,8 @@
       "keepOne": true,
       "costLe": 5
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Target an opposing Cost 5 or less Spirit. Send two cores, besides (Soul Core), from it to the Reserve. Its number of cores can't be brought to less than one."
    }
   ],
   "fxComplete": true,
@@ -17753,7 +18006,8 @@
       "untilOne": true,
       "coresLe": 3
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Target an opposing Spirit with three cores or less on it. Send cores from it to the Reserve until one core remains. (The opponent chooses which cores to send)"
    }
   ],
   "fxComplete": true,
@@ -17817,7 +18071,8 @@
      {
       "do": "SELF_TO_HAND"
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Destroyed) If this Spirit was destroyed by your \"Beastleptic\"/ \"Phantasprite\" family effect, return this Spirit to your Hand."
    }
   ]
  },
@@ -17884,7 +18139,8 @@
       "keepOne": true,
       "costLe": 6
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Your Attack Step) When your \"Dark Puce\" family Spirit attacks, target an opposing Cost 6 or less Spirit. Send a core from it to the Reserve. Its number of cores can't be brought to less than one. (The opponent chooses which core to send)"
    }
   ],
   "fxComplete": true,
@@ -17949,7 +18205,8 @@
       "rest": "bottom",
       "discard": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Destroyed) You can reveal four cards from your decktop. Among them, discard a \"Beastleptic\"/ \"Phantasprite\" family card. Return any remaining cards to the deckbottom in any order."
    }
   ]
  },
@@ -18002,7 +18259,8 @@
        "anyTarget": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Target an opposing exhausted Spirit. Send a core, besides (Soul Core), from it to the Reserve. If there are three or more cores in the opposing Reserve, the target becomes any opposing Spirit instead."
    },
    {
     "trigger": "STATIC",
@@ -18075,7 +18333,8 @@
        "oppTurn": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Destroyed) Target an opposing Cost 3 or less Spirit. Send a core each from it to the Reserve. If it's the opposing turn, target three Spirits instead. (The opponent chooses which cores to send)"
    }
   ],
   "handCost": {
@@ -18161,7 +18420,8 @@
       "each": 1,
       "costLe": 5
      }
-    ]
+    ],
+    "raw": "[LV2] (During Attack/Block) {{Invoke|Flash}} (Once Per Turn) Destroy one of your \"Beastleptic\" family Spirits ▶ Target an opposing Cost 5 or less Spirit. Send a core, besides (Soul Core), from it to the Reserve."
    },
    {
     "trigger": "DESTROYED",
@@ -18181,7 +18441,8 @@
        "costLe": 4
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] {{Shaman|Beastleptic & Cost 4 or less}} (When Destroyed) You can target a Cost 4 or less \"Beastleptic\" family Spirit card in your Trash. Summon it."
    }
   ]
  },
@@ -18255,7 +18516,8 @@
       "costLe": 4,
       "drawPerDepleted": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) Target up to two opposing Cost 4 or less Spirits. Send a total of two cores, besides (Soul Core), from them to the Reserve. If it depletes, draw a card."
    }
   ]
  },
@@ -18308,7 +18570,8 @@
        "soul": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Target an opposing Spirit. Send a core, besides (Soul Core), from it to the Reserve. If there are three or more cores in the opposing Reserve, send one core from it to the Reserve instead. (The opponent chooses which core to send)"
    }
   ],
   "fxComplete": true,
@@ -18414,7 +18677,8 @@
        "oppReserveGe": 3
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Attacks) Target an opposing Spirit. Send a core from it to the Reserve. (The opponent chooses which core to send) Then, if there are three or more cores in the opposing Reserve, draw a card."
    }
   ]
  },
@@ -18460,7 +18724,8 @@
       "targets": 1,
       "each": 2
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (During Attack) When only the opposing Spirit is destroyed by BP comparison, target an opposing Spirit. Send two cores, besides (Soul Core), from it to the Reserve."
    }
   ],
   "fxComplete": true,
@@ -18524,7 +18789,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Target one of your \"Abyssen\" family Spirits. Put a core from the Void to it."
    }
   ],
   "fxComplete": true,
@@ -18739,7 +19005,8 @@
       "oppChooses": true,
       "heavy": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) The opponent targets a refreshed Spirit they control. Exhaust it. If you control any Cost 8 or more \"Primeval Floodragon\" family Spirit, heavy exhaust it instead."
    },
    {
     "trigger": "SUMMONED",
@@ -18762,7 +19029,8 @@
       "n": 1,
       "oppChooses": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) The opponent targets a refreshed Spirit they control. Exhaust it. If you control any Cost 8 or more \"Primeval Floodragon\" family Spirit, heavy exhaust it instead."
    }
   ]
  },
@@ -18825,7 +19093,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (During Attack) (Once Per Turn) At the end of battle, you can return a card from your Hand to the deckbottom. If returned, you can send out one of your \"Swordish\" Tokens."
    },
    {
     "trigger": "END_STEP",
@@ -18843,7 +19112,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Your End Step) If you control any \"Swordish\", refresh this Spirit."
    }
   ]
  },
@@ -18925,7 +19195,8 @@
       "n": 1,
       "costLe": 4
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Your Attack Step) (Can't Stack) When your \"Swordish\" attacks, you can target an opposing Cost 4 or less Spirit. Exhaust it."
    }
   ],
   "mechanics": [
@@ -19009,7 +19280,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Put a core from the Void to this Spirit. If you control any Cost 8 or more \"Primeval Floodragon\" family Spirit, put two cores instead."
    },
    {
     "trigger": "ACTIVATE",
@@ -19028,7 +19300,8 @@
       "do": "HEAVY_EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (During Attack/Block) {{Invoke|Flash}} Target an opposing attacking/blocking Spirit. Heavy exhaust it."
    }
   ]
  },
@@ -19094,7 +19367,8 @@
       },
       "noAttack": true
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) {{Invoke|Flash}} (Once Per Turn) Exhaust this Spirit ▶ Target one of your \"Wollaguard\" family Spirits. Refresh it. Then, during this turn, it can't attack."
    }
   ]
  },
@@ -19230,7 +19504,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to your Trash. If you control any \"Wollaguard\" family Spirit/Nexus, besides this one, put a core from the Void to your Reserve instead."
    }
   ],
   "fxComplete": true,
@@ -19285,7 +19560,8 @@
     ],
     "bp": 2000,
     "to": "self",
-    "targetRefreshed": true
+    "targetRefreshed": true,
+    "raw": "[LV1][LV2] If this Spirit is in refreshed state, it gains +2000 BP."
    },
    {
     "trigger": "BLOCKS",
@@ -19301,7 +19577,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Blocks) (Once Per Turn) When this Spirit blocks an opposing Cost 3 or less Spirit, refresh this Spirit."
    }
   ]
  },
@@ -19351,7 +19628,8 @@
      {
       "do": "NO_BP_DESTROY"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Blocks) During this battle, this Spirit can't be destroyed by BP comparison."
    }
   ]
  },
@@ -19398,7 +19676,8 @@
       "kind": "spirit",
       "bpLe": 3000
      }
-    ]
+    ],
+    "raw": "[LV2] (When Blocks) Target an opposing 3000 BP or less Spirit. Return it to the Hand."
    }
   ],
   "fxComplete": true,
@@ -19464,7 +19743,8 @@
       "do": "RESERVE_TO_LIFE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1-2] (During Attack) At the end of battle, if this Spirit is in refreshed state, and your Life is at two or less, you can send a core, besides (Soul Core), from your Reserve to your Life."
    },
    {
     "trigger": "LIFE_UP",
@@ -19554,7 +19834,8 @@
       "self": true,
       "noAttack": true
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) This Spirit can refresh. If refreshed, during this turn, this Spirit can't attack."
    }
   ]
  },
@@ -19617,7 +19898,8 @@
       },
       "rest": "bottom"
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) You can reveal three cards from your decktop. Among them, add a \"Wollaguard\" family Spirit card/Nexus card with a name different from this Spirit's to the Hand. Return any remaining cards to the deckbottom in any order."
    }
   ]
  },
@@ -19674,7 +19956,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1-2] (During Attack) (Once Per Turn) At the end of battle, if this Spirit is in refreshed state, draw a card."
    },
    {
     "trigger": "ATTACKS",
@@ -19696,7 +19979,8 @@
       "self": true,
       "noAttack": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) If you control three or more \"Wollaguard\" family Spirits/Nexuses, this Spirit can refresh. If refreshed, during this turn, this Spirit can't attack."
    }
   ]
  },
@@ -19742,7 +20026,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Blocks) (Once Per Turn) This Spirit can refresh."
    }
   ],
   "fxComplete": true,
@@ -19871,7 +20156,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) During this turn, give all your \"Leucomyst\" family Spirits: \" (When Attacks) Activate one of this Spirit's When Blocks effects.\""
    },
    {
     "trigger": "BLOCKS",
@@ -19891,7 +20177,8 @@
       "to": "hand",
       "notAttacking": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Blocks) Target an opposing non-attacking 7000 BP or less Spirit. Return it to the Hand. If you control three or more Spirits with When Blocks effects, target two Spirits instead."
    },
    {
     "trigger": "BLOCKS",
@@ -19910,7 +20197,8 @@
       "notAttacking": true,
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Blocks) Target an opposing non-attacking 7000 BP or less Spirit. Return it to the Hand. If you control three or more Spirits with When Blocks effects, target two Spirits instead."
    }
   ]
  },
@@ -19958,7 +20246,8 @@
        2
       ]
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (During Attack) If there is only White symbols on your Field, this Spirit can't be blocked by opposing Cost 7 or less Spirits."
    }
   ],
   "fxComplete": true,
@@ -20124,7 +20413,8 @@
        ]
       }
      }
-    }
+    },
+    "raw": "[LV1-2] (During Attack) This Spirit gains +2000 BP. If you control any Cost 6/8 Spirit, gains +5000 BP instead."
    },
    {
     "trigger": "STATIC",
@@ -20143,7 +20433,8 @@
        8
       ]
      }
-    }
+    },
+    "raw": "[LV1-2] (During Attack) This Spirit gains +2000 BP. If you control any Cost 6/8 Spirit, gains +5000 BP instead."
    }
   ]
  },
@@ -20199,7 +20490,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed) If all your Spirits are Cost 2/4/6/8 with the \"Topaz\" family, draw a card."
    }
   ],
   "fxComplete": true,
@@ -20258,7 +20550,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] If you control no Cost 8 Yellow Spirits, this Spirit can't attack."
    },
    {
     "trigger": "STATIC",
@@ -20278,7 +20571,8 @@
     },
     "lv": [
      2
-    ]
+    ],
+    "raw": "[LV2] (True Release) If all your Spirits are Cost 2/4/6/8 with the \"Topaz\" family, this Spirit gains +3000 BP."
    }
   ],
   "fxComplete": true,
@@ -20443,7 +20737,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can target one of your Cost 6/8 Spirits with the \"Topaz\" family. Refresh it."
    }
   ],
   "fxComplete": true,
@@ -20501,7 +20796,8 @@
       "other": true,
       "bpLe": 8000
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Besides this Spirit, target one of your Spirits. During this turn, it can't be blocked by opposing 8000 BP or less Spirit."
    },
    {
     "trigger": "ALLY_BLOCKED",
@@ -20570,7 +20866,8 @@
     },
     "lv": [
      2
-    ]
+    ],
+    "raw": "[LV2] (True Release) If all your Spirits are Cost 2/4/6/8 with the \"Topaz\" family, this Spirit gains +3000 BP."
    }
   ],
   "fxComplete": true,
@@ -20658,7 +20955,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) You can reveal a card from your decktop. If that's Cost 2/4/6/8, target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it. If it's Cost 1/3/5/7, destroy this Spirit. Return the revealed card to the deckbottom."
    }
   ]
  },
@@ -20705,7 +21003,8 @@
       "n": 2000,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
    },
    {
     "trigger": "END_STEP",
@@ -20727,7 +21026,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (Your End Step) If you control three or more \"Wailwraith\"/\"Hexcraft\" family Spirits, you can target one of your Spirits. Refresh it."
    }
   ],
   "fxComplete": true,
@@ -20802,7 +21102,8 @@
       "n": 3000,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Start of Opposing Attack Step) (Can't Stack) If all your Spirits are Cost 2/4/6/8 with the \"Topaz\" family, target an opposing Spirit. During this turn, give it -3000 BP. Then, if it has 0 BP, destroy it."
    },
    {
     "trigger": "END_STEP",
@@ -20828,7 +21129,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Your End Step) (Can't Stack) If your Hand is four or less, and all your Spirits are Cost 2/4/6/8 with the \"Topaz\" family, draw a card."
    }
   ]
  },
@@ -20904,7 +21206,8 @@
      {
       "do": "RETURN_SUBJECT"
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Opposing Attack Step) (CSOPT) Besides this Spirit, when your Cost 6/8 \"Topaz\" family Spirits are destroyed, you can target one of the destroyed Spirits. Return it to the Hand."
    }
   ],
   "bicon": [
@@ -20979,7 +21282,8 @@
       "n": 5000,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Attacks) (Once Per Turn) If all your Spirits are Cost 2/4/6/8 with the \"Topaz\" family, target an opposing Spirit. During this turn, give it -5000 BP. Then, if it has 0 BP, destroy it."
    },
    {
     "trigger": "STATIC",
@@ -21000,7 +21304,8 @@
       ],
       "spiritsOnly": true
      }
-    }
+    },
+    "raw": "[LV2] (Your Attack Step) If all your Spirits are Cost 2/4/6/8 with the \"Topaz\" family, all your Spirits can't be blocked by opposing 3000 BP or less Spirits."
    }
   ]
  },
@@ -21090,7 +21395,8 @@
       },
       "rest": "bottom"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add a Blue \"Ambulantree\" family Nexus card to the Hand. Return any remaining cards to the deckbottom in any order."
    },
    {
     "trigger": "STATIC",
@@ -21170,7 +21476,8 @@
       "rest": "bottom",
       "diffName": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) You can reveal three cards from your decktop. Among them, add a \"Venabeast\"/\"Sylvareign\" family Spirit card with a card name different from this Spirit's to the Hand. Return any remaining cards to the deckbottom."
    }
   ],
   "fxComplete": true,
@@ -21246,7 +21553,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Target an opposing Cost 3 or less Spirit. Destroy it. If you control any Blue Spirit with no printed effects, the targeting cost becomes 5 or less instead."
    }
   ],
   "fxComplete": true,
@@ -21404,7 +21712,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Your Attack Step) (Once Per Turn) When your \"Cyantree\" family Spirit attacks, if all your Nexuses have the \"Cyantree\" family, you can destroy one of your Nexuses. If destroyed, draw two cards, then return a card from your Hand to the deckbottom."
    },
    {
     "trigger": "ALLY_NEXUS_DESTROYED",
@@ -21511,7 +21820,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Your End Step) If you control any \"Cyantree\" family Nexus, refresh this Spirit."
    },
    {
     "trigger": "ACTIVATE",
@@ -21542,7 +21852,8 @@
       "to": "self",
       "battle": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Either Attack Step) {{Invoke|Flash}} (Once Per Turn) Destroy one of your \"Cyantree\" family Nexuses ▶ During this battle, this Spirit gains +4000 BP."
    }
   ]
  },
@@ -21597,7 +21908,8 @@
       },
       "rest": "bottom"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add a Blue Spirit card with no printed effects to the Hand. Return any remaining cards to the deckbottom in any order."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -21616,7 +21928,8 @@
       "do": "DESTROY",
       "costLe": 5
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) (Once Per Turn) When your Cost 6 or more Blue Spirit with no printed effects attacks, target an opposing Cost 5 or less Spirit. Destroy it."
    }
   ],
   "fxComplete": true,
@@ -21752,7 +22065,8 @@
        "noText": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target an opposing Cost 4 or less Spirit. Destroy it. For each Blue Spirit with no printed effects you control, the targeting cost gets +1."
    },
    {
     "trigger": "ATTACKS",
@@ -21769,7 +22083,8 @@
        "noText": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) (Once Per Turn) Target one of your Cost 6 or more Blue Spirits with no printed effects. Refresh it."
    }
   ]
  },
@@ -21860,7 +22175,8 @@
       "do": "DESTROY",
       "bpLe": 4000
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Deployed) If you control any Cost 4 or more \"Purgatory Wings\" family Spirit, target an opposing 4000 BP or less Spirit. Destroy it."
    },
    {
     "trigger": "END_STEP",
@@ -21879,7 +22195,8 @@
        "type": "Spirit"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (Your End Step) You can target a Cost 4 or more \"Purgatory Wings\" family Spirit you control. Send the (Soul Core) from your Trash to it."
    }
   ]
  },
@@ -21936,7 +22253,8 @@
       "cores": 1,
       "battle": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Opposing Attack Step) When your Life is reduced, you can exhaust this Nexus. If exhausted, target an opposing Cost 6 or less Spirit. Send cores from it to the Reserve until one core remains on it. (The opponent chooses which cores to send)"
    },
    {
     "trigger": "OWN_LIFE_HIT",
@@ -21958,7 +22276,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Opposing Attack Step) When your Life is reduced, you can exhaust this Nexus. If exhausted, target an opposing Cost 6 or less Spirit. Send cores from it to the Reserve until one core remains on it. (The opponent chooses which cores to send)"
    }
   ]
  },
@@ -22076,7 +22395,8 @@
       "n": 1,
       "costLe": 4
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Deployed) You can target an opposing Cost 4 or less Spirit. Exhaust it."
    },
    {
     "trigger": "END_STEP",
@@ -22099,7 +22419,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (Your End Step) You can return a card from your Hand to the deckbottom. If returned, you can send out one of your \"Swordish\" Tokens. If your Life is at two or less, send out up to two Tokens instead."
    },
    {
     "trigger": "END_STEP",
@@ -22122,7 +22443,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (Your End Step) You can return a card from your Hand to the deckbottom. If returned, you can send out one of your \"Swordish\" Tokens. If your Life is at two or less, send out up to two Tokens instead."
    }
   ]
  },
@@ -22249,7 +22571,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1-2] All your \"Wollaguard\" family Spirits in refreshed state gain +1000 BP."
    },
    {
     "trigger": "ACTIVATE",
@@ -22275,7 +22598,8 @@
       },
       "noAttack": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Either Attack Step) {{Invoke|Flash}} Exhaust this Nexus ▶ Target a \"Wollaguard\" family Spirit you control. Refresh it. Then, during this turn, it can't attack."
    }
   ]
  },
@@ -22347,7 +22671,8 @@
        7
       ]
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Opposing Turn) (CSOPT) When your \"Topaz\" family Spirits are destroyed by an opposing effect, reveal a card from your decktop. If that's a Cost 2/4/6/8 Yellow Spirit card, add it to the Hand; if it's a Cost 1/3/5/7 card, destroy this Nexus. Return any remaining card to the deckbottom."
    },
    {
     "trigger": "OWN_LIFE_HIT",
@@ -22371,7 +22696,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Opposing Attack Step) (CSOPT) When your Life is reduced, you can target one of your Cost 2/4/6/8 Spirits. Refresh it."
    }
   ]
  },
@@ -22426,7 +22752,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1-2] All your Cost 2/4/6/8 \"Topaz\" family Spirits gain +1000 BP."
    },
    {
     "trigger": "STATIC",
@@ -22449,7 +22776,8 @@
     },
     "lv": [
      2
-    ]
+    ],
+    "raw": "[LV1-2] All your Cost 2/4/6/8 \"Topaz\" family Spirits gain +1000 BP."
    }
   ]
  },
@@ -22523,7 +22851,8 @@
        "noText": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Opposing Attack Step) {{Invoke|Flash}} Exhaust this Nexus ▶ Target one of your Blue Spirits with no printed effects. Refresh it."
    }
   ]
  },
@@ -22597,7 +22926,8 @@
       "do": "DESTROY",
       "costIs": 3
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Your End Step) You can target one of your \"Venabeast\"/\"Sylvareign\" family Spirits. Refresh it."
    },
    {
     "trigger": "END_STEP",
@@ -22615,7 +22945,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Your End Step) You can target one of your \"Venabeast\"/\"Sylvareign\" family Spirits. Refresh it."
    }
   ]
  },
@@ -22689,7 +23020,8 @@
       "discard": 1,
       "to": "deckBottom"
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) (CSOPT) When your Blue Spirits with no printed effects reduce the opposing Life, if your Hand is four or less, draw two cards, then return a card from your Hand to the deckbottom."
    }
   ]
  },
@@ -23448,7 +23780,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target an opposing 4000 BP or less Spirit. Destroy it. For each EX Symbol of \"Red Cloud\"/\"Purgatory Wings\" family cards banished via this Legacy, the targeting BP gets +2000."
    },
    {
     "trigger": "END_STEP",
@@ -23462,7 +23795,8 @@
       "n": 1,
       "toSelf": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Your End Step) You can send a core, besides (Soul Core), from your Trash to this Spirit."
    }
   ],
   "mechanics": [
@@ -23537,7 +23871,8 @@
        "oppTurn": false
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] Re Awaken (Either Attack Step) {{Invoke|Flash}} (Once Per Turn) Target one of your Spirits. Put any number of cores from it to this Spirit. If core is put during Your Attack Step, during this turn, give all your \"Red Cloud\" family Spirits +1000 BP."
    },
    {
     "trigger": "DESTROYED",
@@ -23550,7 +23885,8 @@
       "n": 1,
       "lifeLe": 3
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Destroyed) If your Life is at three or less, put a core from the Void to your Life."
    }
   ],
   "ex_symbols": 1,
@@ -23629,7 +23965,8 @@
       "do": "LIFE_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (During Attack) At the end of battle, send an opposing Life to Reserve. You can only use this effect of the same card name once per turn."
    }
   ]
  },
@@ -23694,7 +24031,8 @@
        "pickedFamily": "Dark Puce"
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) You can reveal three cards from your decktop. Discard a Spirit card among them. Return any remaining cards to the deckbottom in any order. Then, if the discarded card has the \"Dark Puce\" family, target an opposing Spirit. Send a core from it to the Reserve. (The opponent chooses which cores to send)"
    },
    {
     "trigger": "ACTIVATE",
@@ -23714,7 +24052,8 @@
        "color": "purple"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) {{Invoke|Main}} (Once Per Turn) Target a Purple Spirit card in your Trash. During this step, one of its Purple symbols is treated as a Purple EX symbol."
    }
   ]
  },
@@ -23777,7 +24116,8 @@
       },
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) You can target a Cost 3 or less \"Dark Puce\" family Spirit card in your Trash. Summon it without paying the cost."
    },
    {
     "trigger": "BLOCKS",
@@ -23791,7 +24131,8 @@
       "each": 1,
       "fighting": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Blocks) Target an opposing attacking Spirit. Send a core, besides (Soul Core), from it to the Reserve."
    }
   ]
  },
@@ -23850,7 +24191,8 @@
       "excludeSelf": true,
       "thenVoidCore": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Besides this Spirit, target a total of three Spirits you or the opponent controls. Send one core from each of them to the Reserve. (The owner chooses which core to send) If depletes, put a core from the Void to this Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -23864,7 +24206,8 @@
       "untilOne": true,
       "costLe": 5
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) Target an opposing Cost 5 or less Spirit. Send cores from it to the Reserve until one core, besides (Soul Core), remains."
    }
   ]
  },
@@ -23921,7 +24264,8 @@
       "token": "26RSD10-T001",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1-2] {{FT|1}} (When Summoned) You can send out one of your \"Swordish\" Tokens. You can only use this effect of the same card name once per turn."
    },
    {
     "trigger": "ACTIVATE",
@@ -23947,7 +24291,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Your Attack Step){{Invoke|Flash}} Exhaust one of your \"Swordish\" Tokens ▶ Refresh this Spirit."
    }
   ]
  },
@@ -24010,7 +24355,8 @@
        "legacyGe": 2
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target one of your Cost 8 or more \"Primeval Floodragon\" family Spirits. During this turn, give it an extra Green symbol. When two or more cards were banished via this Legacy, target two Spirits instead."
    },
    {
     "trigger": "ALLY_BLOCKED",
@@ -24093,7 +24439,8 @@
       "upTo": true,
       "costTotalLe": 3
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target up to two opposing Spirits with a total cost up to 3. Return them to the deckbottom in any order."
    },
    {
     "trigger": "STATIC",
@@ -24167,7 +24514,8 @@
        "type": "Spirit"
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Your End Step) You can target one of your Cost 6 or less White Spirits. Refresh it."
    },
    {
     "trigger": "ATTACKS",
@@ -24195,7 +24543,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks/Blocks) (Once Per Turn) You can show a \"Leucomyst\"/ \"Wollaguard\" family card from your Hand to the opponent and return it to the deckbottom. If returned, draw a card. When you draw, if your Hand is two or less, draw two cards instead."
    },
    {
     "trigger": "BLOCKS",
@@ -24223,7 +24572,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks/Blocks) (Once Per Turn) You can show a \"Leucomyst\"/ \"Wollaguard\" family card from your Hand to the opponent and return it to the deckbottom. If returned, draw a card. When you draw, if your Hand is two or less, draw two cards instead."
    }
   ]
  },
@@ -24308,7 +24658,8 @@
       "self": true,
       "noAttack": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) If you control three or more \"Wollaguard\" family Spirits/Nexuses, this Spirit can refresh. If this Spirit refreshes, during this turn, it can't attack."
    }
   ]
  },
@@ -24512,7 +24863,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) You can reveal a card from your decktop. If it's Cost 2/4/6/8, target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it. Return the revealed card to the deckbottom. These happen three times."
    },
    {
     "trigger": "ATTACKS",
@@ -24551,7 +24903,8 @@
        "lifeLe": 3
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) (Once Per Turn) You can summon a Cost 2/4 Yellow Spirit card from your Hand. If your Life is at three or less, you can summon it without paying the cost."
    }
   ]
  },
@@ -24596,7 +24949,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Put a core from the Void to this Spirit."
    },
    {
     "trigger": "START_ATTACK",
@@ -24613,7 +24967,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Start of Your Attack Step) You can target one of your \"Cyantree\" family Spirits. During this turn, treat it as LV2."
    }
   ],
   "fxComplete": true,
@@ -24691,7 +25046,8 @@
        "coresGe": 1
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Either Attack Step) When your Nexuses, or your Spirits that are originally Nexuses are destroyed, refresh this Spirit."
    }
   ],
   "mechanics": [
@@ -24754,7 +25110,8 @@
       "rest": "bottom",
       "diffName": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Reveal three cards from your decktop. Among them, add a \"GAIM\" family Spirit card with a name different to this Spirit's to the Hand. Return any remaining cards to the deckbottom in any order."
    }
   ],
   "fxComplete": true,
@@ -24808,7 +25165,8 @@
       "do": "DESTROY",
       "bpLe": 3000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Target an opposing 3000 BP or less Spirit. Destroy it."
    },
    {
     "trigger": "ACTIVATE",
@@ -24835,7 +25193,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (Either Attack Step) {{Invoke|Flash}} (Once Per Turn) Target one of your \"Kamen Rider Bravo\". Send a core, besides (Soul Core), from this Spirit to it, and during this battle, it gains +3000 BP."
    }
   ],
   "fxComplete": true,
@@ -24905,7 +25264,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Either Attack Step) {{Invoke|Flash}} (Once Per Turn) Target one of your \"Kamen Rider Baron\". Send a core, besides (Soul Core), from this Spirit to it, and during this battle, it gains +3000 BP."
    }
   ],
   "fxComplete": true,
@@ -24976,7 +25336,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Either Attack Step) {{Invoke|Flash}} (Once Per Turn) Target one of your \"Kamen Rider Gaim\"/\"Kamen Rider Zangetsu\". Send a core, besides (Soul Core), from this Spirit to it, and during this battle, it gains +3000 BP."
    }
   ],
   "fxComplete": true,
@@ -25048,7 +25409,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Besides this Spirit, if you control any \"GAIM\" family Spirit/Nexus, draw a card."
    }
   ],
   "fxComplete": true,
@@ -25275,7 +25637,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) If you control any \"GAIM\" family Spirit/Nexus, besides this Spirit, draw a card."
    }
   ],
   "fxComplete": true,
@@ -25351,7 +25714,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) If you control any exhausted \"GAIM\" family Spirit, you can target a \"GAIM\" & \"Kamen\" family Spirit card with a different name to this Spirit's in your Trash. Return it to the Hand."
    }
   ]
  },
@@ -25451,7 +25815,8 @@
        "viaFormChange": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Target an opposing 3000 BP or less Spirit. Destroy it. If summoned via Form Change, the targeting BP becomes 6000 or less instead."
    },
    {
     "trigger": "ACTIVATE",
@@ -25601,7 +25966,8 @@
       "n": 2,
       "bpLe": 2000
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Besides this Spirit, if you control any \"GAIM\" family Spirit/Nexus, target two opposing 2000 BP or less Spirits. Destroy them."
    },
    {
     "trigger": "ACTIVATE",
@@ -25631,7 +25997,8 @@
       "do": "BP_PLUS",
       "n": 5000
      }
-    ]
+    ],
+    "raw": "[LV2] (During Attack) {{Invoke|Flash}} Exhaust one of your \"Kamen Rider Gaim\"/\"Kamen Rider Gridon\" ▶ During this turn, this Spirit gains +5000 BP."
    }
   ]
  },
@@ -25687,7 +26054,8 @@
       },
       "rest": "bottom"
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Reveal three cards from your decktop. Add a Cost 6 or less \"GAIM\" family card among them to the Hand. Return any remaining cards to the deckbottom in any order."
    },
    {
     "trigger": "END_STEP",
@@ -25713,7 +26081,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Your End Step) You can show a Cost 6 or less \"GAIM\" family Spirit card from your Hand to the opponent and return it to the deckbottom. If returned, refresh this Spirit."
    }
   ],
   "fxComplete": true,
@@ -25805,7 +26174,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Target an opposing 5000 BP or less Spirit. Destroy it. If you control any exhausted \"Kamen Rider Gaim\", target two instead."
    }
   ],
   "fxComplete": true,
@@ -25938,7 +26308,8 @@
       "do": "DESTROY",
       "bpLe": 4000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Target two opposing 4000 BP or less Spirits. Destroy them."
    }
   ],
   "fxComplete": true,
@@ -25997,7 +26368,8 @@
       },
       "rest": "bottom"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed) You can reveal a card from your decktop. If that's a \"ZEZTZ\" family card, add it to the Hand. Return any remaining card to the deckbottom."
    }
   ],
   "fxComplete": true,
@@ -26136,7 +26508,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can show a \"ZEZTZ\" family card from the Hand to the opponent and return it to the deckbottom. If returned, target an opposing exhausted Spirit with two cores or less on it. Destroy it."
    }
   ],
   "fxComplete": true,
@@ -26215,7 +26588,8 @@
        6
       ]
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (During Attack) This Spirit gains +1000 BP."
    }
   ],
   "fxComplete": true,
@@ -26270,7 +26644,8 @@
       "costLe": 3,
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) Target an opposing Cost 3 or less exhausted Spirit. Destroy it."
    },
    {
     "trigger": "SUMMONED",
@@ -26298,7 +26673,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) You can show a \"ZEZTZ\" family card from your Hand to the opponent, and return it to the deckbottom. If returned, draw a card. If summoned via Form Change, draw two cards instead."
    }
   ],
   "fxComplete": true,
@@ -26357,7 +26733,8 @@
        "soul": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Target an opposing Spirit. Send a core, besides (Soul Core), from it to the Reserve. If summoned via Form Change, send a core from it to the Reserve instead. (The opponent chooses which cores to send)"
    },
    {
     "trigger": "ATTACKS",
@@ -26383,7 +26760,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) You can show a \"ZEZTZ\" family card from your Hand to the opponent and return it to the deckbottom. If returned, target an opposing Cost 5 or less exhausted Spirit. Destroy it."
    }
   ],
   "fxComplete": true,
@@ -26469,7 +26847,8 @@
       "untilOne": true,
       "costLe": 5
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Target an opposing Cost 5 or less Spirit. Send cores from it to the Reserve until one core remains. (The opponent chooses which cores to send)"
    }
   ],
   "fxComplete": true,
@@ -26524,7 +26903,8 @@
       "n": 2000,
       "to": "pick"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Target one of your Spirits. During this turn, give it +2000 BP."
    }
   ],
   "fxComplete": true,
@@ -26587,7 +26967,8 @@
       "rest": "bottom",
       "diffName": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Reveal three cards from your decktop. Among them, add a \"RYUKI\" family Spirit card with a name different to this Spirit's to the Hand. Return any remaining cards to the deckbottom in any order."
    }
   ],
   "fxComplete": true,
@@ -26646,7 +27027,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) If all your Spirits/Nexuses have the \"RYUKI\" family, put a core from the Void to your Trash."
    }
   ],
   "fxComplete": true,
@@ -26828,7 +27210,8 @@
       },
       "drawEach": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can show up to two \"RYUKI\" family White cards from your Hand to the opponent. Return them to the deckbottom in any order. For each card returned, draw a card."
    }
   ],
   "fxComplete": true,
@@ -26887,7 +27270,8 @@
       "do": "VOID_TO_TRASH",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) If all your Spirits/Nexuses have the \"RYUKI\" family, put a core from the Void to your Trash."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -26926,7 +27310,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) (Once Per Turn) When your \"Kamen Rider Ryuki\" attacks, you can target one of your attacking Spirits. During this battle, it gains +2000 BP. Then, if it's Cost 8, during this battle, it has two White symbols. Its symbols can't be increased except via this effect."
    }
   ],
   "collab": [
@@ -27004,7 +27389,8 @@
       "costIs": 8,
       "bpLe": 5000
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Opposing Attack Step) (Once Per Turn) When your \"Kamen Rider Knight\" blocks, you can target one of your blocking Spirits. During this battle, it gains +2000 BP. Then, if it's Cost 8, during this battle, when only the opposing Spirit is destroyed by comparing BP with it, target an opposing 5000 BP or less Spirit. Return it to the Hand."
    }
   ]
  },
@@ -27091,7 +27477,8 @@
       "kind": "spirit",
       "bpLe": 4000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (During Attack) When this Spirit's attack reduces the opposing Life, target an opposing 4000 BP or less Spirit. Return it to the Hand."
    }
   ],
   "fxComplete": true,
@@ -27160,7 +27547,8 @@
      {
       "do": "MUST_ATTACK_OPP"
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Start of Opposing Attack Step) (Can't Stack) If all your Spirits/Nexuses have the \"RYUKI\" family, you can target an opposing Spirit. It must attack at the start of this step if possible."
    },
    {
     "trigger": "BLOCKS",
@@ -27177,7 +27565,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Blocks) You can use the Flash effect of a \"RYUKI\" family Magic card from your Hand, without paying the cost."
    }
   ]
  },
@@ -27226,7 +27615,8 @@
        "controlName": "Kamen Rider Zolda"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) If you control any \"Kamen Rider Zolda\", target an opposing Spirit. Return it to the Hand."
    }
   ],
   "fxComplete": true,
@@ -27287,7 +27677,8 @@
       "kind": "spirit",
       "bpLe": 4000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Target an opposing 4000 BP or less Spirit. Return it to the deckbottom."
    },
    {
     "trigger": "STATIC",
@@ -27378,7 +27769,8 @@
       },
       "rest": "bottom"
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Reveal four cards from your decktop. Among them, add a Cost 8 or less \"RYUKI\" & \"Kamen\" family Spirit card, and a \"RYUKI\" family Magic card to the Hand. Return any remaining cards to the deckbottom in any order."
    },
    {
     "trigger": "END_STEP",
@@ -27396,7 +27788,8 @@
        "type": "Spirit"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (Your End Step) Refresh all your \"RYUKI\" family Spirits."
    }
   ]
  },
@@ -27458,7 +27851,8 @@
       "self": true,
       "battle": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] Level Up (When Attacks/Blocks) If this is the first attack/block of the turn, during this battle, this Spirit is treated as LV2."
    },
    {
     "trigger": "BLOCKS",
@@ -27568,7 +27962,8 @@
       "rest": "bottom",
       "diffName": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Reveal three cards from your decktop. Among them, add an \"EX-AID\" family Spirit card with a name different to this Spirit's to the Hand. Return any remaining cards to the deckbottom in any order."
    }
   ],
   "fxComplete": true,
@@ -27697,7 +28092,8 @@
       "self": true,
       "battle": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] Level Up (When Attacks/Blocks) If this is the first attack/block of the turn, during this battle, this Spirit is treated as LV2."
    },
    {
     "trigger": "BLOCKS",
@@ -27820,7 +28216,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Destroyed) You can show an \"EX-AID\" family card from the Hand to the opponent and return it to the deckbottom. If returned, you can return this Spirit to the Hand."
    }
   ]
  },
@@ -27884,7 +28281,8 @@
       "discard": 1,
       "to": "deckBottom"
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Your Attack Step) (CSOPT) When the opposing Life is reduced by the attack of your \"EX-AID\" family Spirit with a different name from this Spirit's, draw two cards, then return one card from your Hand to the deckbottom."
    }
   ]
  },
@@ -28040,7 +28438,8 @@
        "viaFormChange": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) If summoned via Form Change, draw two cards, then return two cards from your Hand to the deckbottom in any order."
    },
    {
     "trigger": "ACTIVATE",
@@ -28126,7 +28525,8 @@
        "viaFormChange": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) If summoned via Form Change, target an opposing Cost 4 or less Spirit. Destroy it."
    },
    {
     "trigger": "ACTIVATE",
@@ -28151,7 +28551,8 @@
        5
       ]
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) {{F Change|\"Parado\" & Cost 5}} {{Invoke|Main}} Return this exhausted Spirit to the Hand, and you must summon a Cost 5 \"Parado\" with a different name from your Hand, without paying the cost. You can only use this effect of the same card name once per turn."
    }
   ],
   "fxComplete": true,
@@ -28226,7 +28627,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Start of Your Attack Step) You can exhaust this Spirit. If you've done so, target one of your \"EX-AID\" family Spirits. During this turn, it can't be blocked by opposing Cost 8 or more Spirits."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -28396,7 +28798,8 @@
        7
       ]
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) If you control any \"EX-AID\" family Spirit, besides this Spirit, target an opposing Cost 3 or less Spirit. Destroy it."
    },
    {
     "trigger": "ATTACKS",
@@ -28416,7 +28819,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) If you control any \"EX-AID\" family Spirit, besides this Spirit, target an opposing Cost 3 or less Spirit. Destroy it."
    }
   ],
   "fxComplete": true,
@@ -28486,7 +28890,8 @@
       "self": true,
       "battle": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] Level Up (When Attacks/Blocks) If this is the first attack/block of the turn, during this battle, this Spirit is treated as LV2."
    },
    {
     "trigger": "BLOCKS",
@@ -28518,7 +28923,8 @@
       "n": 1,
       "toLife": true
      }
-    ]
+    ],
+    "raw": "[LV2] (During Attack) When only the opposing Spirit is destroyed by comparing BP, you can send a core, besides (Soul Core), from your Trash to your Life."
    }
   ]
  },
@@ -28576,7 +28982,8 @@
       "do": "DESTROY",
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Destroyed) Target an opposing Cost 3 or less Spirit. Destroy it. Then, if all your Spirits have the \"EX-AID\" family, you can return this Spirit to the Hand."
    },
    {
     "trigger": "DESTROYED",
@@ -28595,7 +29002,8 @@
      {
       "do": "SELF_TO_HAND"
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Destroyed) Target an opposing Cost 3 or less Spirit. Destroy it. Then, if all your Spirits have the \"EX-AID\" family, you can return this Spirit to the Hand."
    }
   ]
  },
@@ -28679,7 +29087,8 @@
       "do": "DESTROY",
       "costLe": 6
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (During Attack) At the end of battle, if all your Spirits have the \"EX-AID\" family, target an opposing Cost 6 or less Spirit. Destroy it."
    }
   ]
  },
@@ -28841,7 +29250,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Your End Step) You can target one of your \"Kamen Rider Gaim\". Send up to two cores, besides (Soul Core), from your Trash to it."
    }
   ]
  },
@@ -28998,7 +29408,8 @@
       "do": "VOID_TO_TRASH",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Your Attack Step) All your attacking \"EX-AID\" family Spirits gain +1000 BP."
    },
    {
     "trigger": "ALLY_BLOCKS",
@@ -29066,7 +29477,8 @@
       },
       "drawEach": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Deployed) You can show up to two \"EX-AID\" family cards from your Hand to the opponent. Return them to the deckbottom in any order. For each card returned, draw a card."
    },
    {
     "trigger": "END_STEP",
@@ -29083,7 +29495,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Your End Step) You can target one of your \"EX-AID\" family Spirits. Refresh it."
    }
   ],
   "fxComplete": true,
@@ -29748,7 +30161,8 @@
       "do": "DESTROY",
       "bpLe": 5000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks/Blocks) Target an opposing 5000 BP or less Spirit, destroy it."
    },
    {
     "trigger": "ACTIVATE",
@@ -29769,7 +30183,8 @@
       "to": "pick",
       "battle": true
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) {{Invoke|Flash}} (Once Per Turn) Target one of your Spirits. During this battle, it gains +2000 BP."
    }
   ],
   "fxComplete": true,
@@ -29840,7 +30255,8 @@
        "viaFormChange": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Target an opposing 5000 BP or less Spirit, destroy it. If summoned via Form Change, the targeting BP becomes 10000 or less instead."
    },
    {
     "trigger": "ACTIVATE",
@@ -29869,7 +30285,8 @@
       "do": "BP_PLUS",
       "n": 5000
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Either Attack Step) {{Invoke|Flash}} Exhaust one of your \"GAIM\" family Spirits ▶ During this turn, this Spirit gains +5000 BP."
    }
   ],
   "fxComplete": true,
@@ -29940,7 +30357,8 @@
        "viaFormChange": false
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target an opposing exhausted Spirit with three cores or less on it. Destroy it. If summoned via Form Change, target two Spirits instead."
    },
    {
     "trigger": "SUMMONED",
@@ -29958,7 +30376,8 @@
        "viaFormChange": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target an opposing exhausted Spirit with three cores or less on it. Destroy it. If summoned via Form Change, target two Spirits instead."
    },
    {
     "trigger": "ATTACKS",
@@ -29970,7 +30389,8 @@
        2
       ]
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (During Attack) This Spirit can't be blocked by opposing Spirits with two cores or less on them."
    }
   ],
   "trueRelease": true
@@ -30022,7 +30442,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (During Attack) When this Spirit's attack reduces the opposing Life, put a core from the Void to this Spirit."
    },
    {
     "trigger": "ACTIVATE",
@@ -30052,7 +30473,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (During Attack) When this Spirit's attack reduces the opposing Life, put a core from the Void to this Spirit."
    }
   ],
   "fxComplete": true,
@@ -30226,7 +30648,8 @@
       "do": "DESTROY",
       "costLe": 5
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Target an opposing Cost 5 or less Spirit. Destroy it."
    }
   ],
   "fxComplete": true,
@@ -30330,7 +30753,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks/Block) You can target one of your \"EX-AID\" family Spirits. Exhaust it. If you've done so, refresh this Spirit."
    },
    {
     "trigger": "BLOCKS",
@@ -30471,7 +30895,8 @@
        "exhausted": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) If all your Spirits/Nexuses have Red Stella, send a core, besides (Soul Core), from your Trash to this Spirit. Then, target one of your exhausted Red Stella Spirits. Send a core, besides (Soul Core), from your Trash to it."
    },
    {
     "trigger": "END_STEP",
@@ -30486,7 +30911,8 @@
        "team": "Red Stella"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (Your End Step) You can target one of your Red Stella Spirits. Refresh it."
    }
   ],
   "collab": [
@@ -30545,7 +30971,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) If all your Spirits/Nexuses have Red Stella, draw a card."
    }
   ],
   "fxComplete": true,
@@ -30660,7 +31087,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Start of Your Attack Step) You can exhaust this Spirit. If you've done so, target one of your Red Stella Spirits. During this turn, give it +1000 BP."
    }
   ]
  },
@@ -30711,7 +31139,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Blocks) If all your Spirits/Nexuses have Red Stella, target an opposing 3000 BP or less Spirit. Destroy it."
    },
    {
     "trigger": "STATIC",
@@ -30733,7 +31162,8 @@
     },
     "lv": [
      2
-    ]
+    ],
+    "raw": "[LV2] If you control two or more exhausted Red Stella Spirits, all your \"Noa Fleur\"/\"Diana Fleur\" gain +2000 BP."
    }
   ],
   "fxComplete": true,
@@ -30808,7 +31238,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) If all your Spirits/Nexuses have Red Stella, you can reveal two cards from your decktop. Add a Red Stella Spirit card among them to the Hand. Return any remaining cards to the deckbottom in any order."
    }
   ],
   "fxComplete": true,
@@ -30866,7 +31297,8 @@
        "team": "Red Stella"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Start of Your Attack Step) Target one of your Red Stella Spirits. During this turn, give it +2000 BP."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -30891,7 +31323,8 @@
       },
       "rest": "bottom"
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) (Can't Stack) When your Red Stella Spirit makes the first attack of the turn, you can reveal a card from your decktop. If that's a Red Stella card, add it to the Hand. Return any remaining card to the deckbottom."
    }
   ],
   "fxComplete": true,
@@ -31054,7 +31487,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Your End Step) If you control two or more exhausted Red Stella Spirits, refresh this Spirit."
    }
   ]
  },
@@ -31109,7 +31543,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) If all your Spirits/Nexuses have Red Stella, target an opposing 5000 BP or less Spirit that is in refreshed state. During this battle, it must block if possible even while exhausted."
    }
   ],
   "fxComplete": true,
@@ -31177,7 +31612,8 @@
        "team": "Red Stella"
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (During Attack) At the end of battle, you can target one of your Red Stella Spirits. Send any number of cores from this Spirit to it."
    },
    {
     "trigger": "DESTROYED",
@@ -31197,7 +31633,8 @@
       "n": 1,
       "toLife": true
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed by the Opponent) If all your Spirits/Nexuses have Red Stella, send a core, besides (Soul Core), from your Trash to your Life."
    }
   ]
  },
@@ -31266,7 +31703,8 @@
       "toSelf": true,
       "perDestroyed": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) If you control two or more exhausted Red Stella Spirits, target up to two opposing 5000 BP or less Spirits. Destroy them. For each Spirit destroyed, send a core, besides (Soul Core), from your Trash to this Spirit."
    }
   ]
  },
@@ -31413,7 +31851,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] {{Invoke|Main}} (Once Per Turn) If all your Spirits/Nexuses have Green Wave, pay one cost ▶ Refresh this Spirit."
    }
   ],
   "fxComplete": true,
@@ -31492,7 +31931,8 @@
        "tr": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Either Attack Step) {{Invoke|Flash}} (Once Per Turn) Pay one cost ▶ Target one of your Green Wave Spirits that is in True Release state. During this turn, give it +2000 BP."
    }
   ]
  },
@@ -31648,7 +32088,8 @@
       },
       "pay": true
      }
-    ]
+    ],
+    "raw": "[LV2] (When Blocks) You can reveal three cards from your decktop. Among them, you can summon/deploy a Cost 3 or less Green Wave card. Return any remaining cards to the deckbottom in any order."
    }
   ],
   "fxComplete": true,
@@ -31724,7 +32165,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV1-2] (During Attack) This Spirit gains +2000 BP."
    }
   ],
   "fxComplete": true,
@@ -31796,7 +32238,8 @@
       "n": 2,
       "toSelf": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) If you control any exhausted Green Wave Spirit, send up to two cores, besides (Soul Core), from your Trash to this Spirit."
    }
   ],
   "highSpeed": true,
@@ -31858,7 +32301,8 @@
       "n": 1,
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Destroyed) You can target an opposing exhausted Spirit. Heavy exhaust it."
    }
   ]
  },
@@ -31911,7 +32355,8 @@
       "rest": "bottom",
       "diffName": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add to Hand a Green Wave Spirit card with a card name different from this Spirit's. Return any remaining cards to the deckbottom in any order."
    }
   ],
   "fxComplete": true,
@@ -32060,7 +32505,8 @@
       "n": 1,
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Start of Opposing Attack Step) If all your Spirits/Nexuses have Green Wave, you can target an opposing Cost 3 or less Spirit. Exhaust it."
    }
   ],
   "collab": [
@@ -32135,7 +32581,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV1-2] (During Attack) (Once Per Turn) When only the opposing Spirit is destroyed by comparing BP, if you pay two costs, refresh this Spirit."
    }
   ]
  },
@@ -32192,7 +32639,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) If you control two or more Green Wave Spirits, you can target an opposing Spirit. Heavy exhaust it."
    },
    {
     "trigger": "ACTIVATE",
@@ -32226,7 +32674,8 @@
        "team": "Green Wave"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] {{Invoke|Main}} (Once Per Turn) Pay two costs ▶ Target three Green Wave Spirits you control. Refresh them."
    }
   ],
   "fxComplete": true,
@@ -32297,7 +32746,8 @@
       "n": 3,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) If three or more Green Wave cards are banished via this Legacy, put three cores from the Void to this Spirit."
    },
    {
     "trigger": "ACTIVATE",
@@ -32322,7 +32772,8 @@
       "do": "EXHAUST_OPP",
       "n": 3
      }
-    ]
+    ],
+    "raw": "[LV2] (During Attack) {{Invoke|Flash}} If all your Spirits/Nexuses have Green Wave, pay three costs ▶ Target three opposing Spirits. Exhaust them."
    }
   ]
  },
@@ -32480,7 +32931,8 @@
       "n": 2000,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Blocks) Target an opposing attacking Spirit. During this battle, give it -2000 BP. Then, if it has 0 BP, destroy it."
    }
   ]
  },
@@ -32545,7 +32997,8 @@
       "rest": "bottom",
       "diffName": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) You can reveal three cards from your decktop. Among them, add a Yellow Rise Spirit card/Magic card with a card name different from this Spirit's to the Hand. Return any remaining cards to the deckbottom in any order."
    },
    {
     "trigger": "ATTACKS",
@@ -32563,7 +33016,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) Target one of your \"Rei-Ohba\". During this turn, give it +5000 BP."
    }
   ]
  },
@@ -32618,7 +33072,8 @@
       "n": 2000,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV2] (Opposing Attack Step) {{Invoke|Flash}} (Once Per Turn) Target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
    }
   ],
   "fxComplete": true,
@@ -32729,7 +33184,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) If all your Spirits/Nexuses have Blue Beat, put a core from the Void to your Trash."
    }
   ],
   "fxComplete": true,
@@ -32788,7 +33244,8 @@
        "team": "Blue Beat"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Destroyed) Target one of your Blue Beat Spirits. During this turn, give it +2000 BP."
    }
   ],
   "fxComplete": true,
@@ -32901,7 +33358,8 @@
       "to": "own",
       "pick": 3
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Start of Your Attack Step) If you control four or more Blue Beat Spirits, target up to three Spirits you control. During this turn, give them +2000 BP."
    }
   ]
  },
@@ -32963,7 +33421,8 @@
       "do": "CANT_BLOCK_OPP",
       "lv": 1
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Your Attack Step) When your Blue Beat Spirit attacks, if (Soul Core) is in your Reserve, you can target an opposing LV1 Spirit. During this battle, it can't block."
    }
   ]
  },
@@ -33027,7 +33486,8 @@
       },
       "diffName": true
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) If (Soul Core) is in your Reserve, you can reveal two cards from your decktop. Among them, you can summon one Cost 5 or less Blue Beat Spirit card with a card name different from this Spirit's. Return any remaining cards to the deckbottom in any order."
    }
   ],
   "fxComplete": true,
@@ -33082,7 +33542,8 @@
     },
     "lv": [
      2
-    ]
+    ],
+    "raw": "[LV2] If all your Spirits/Nexuses have Blue Beat, this Spirit gains +2000 BP."
    }
   ],
   "fxComplete": true,
@@ -33171,7 +33632,8 @@
       "do": "DESTROY",
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) If the (Soul Core) is in your Reserve, target an opposing Cost 3 or less Spirit. Destroy it."
    }
   ]
  },
@@ -33241,7 +33703,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) If you control four or more Blue Beat Spirits, put a core from the Void to this Spirit."
    }
   ],
   "note": ""
@@ -33325,7 +33788,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Draw two cards, then return two cards from your Hand to the deckbottom in any order. If you control four or more Blue Beat Spirits, return -1 card to the deck."
    },
    {
     "trigger": "ALLY_BATTLE_END",
@@ -33344,7 +33808,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) {{RC|\"Gail Fenique\"}} (During Attack) At the end of battle, you can target one of your \"Gail Fenique\". Refresh it. You can only use Ringing Charge once per turn."
    }
   ]
  },
@@ -33390,7 +33855,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] If all your Spirits/Nexuses have Blue Beat, this Spirit gains +4000 BP."
    },
    {
     "trigger": "ACTIVATE",
@@ -33417,7 +33883,8 @@
       "do": "DESTROY",
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV2] (Either Attack Step) {{Invoke|Flash}} Return one of your Blue Beat Nexuses to the deckbottom ▶ Target an opposing Cost 3 or less Spirit. Destroy it."
    }
   ],
   "fxComplete": true,
@@ -33495,7 +33962,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) {{RC|\"Formulia Execeeda\"}} (During Attack) At the end of battle, you can target one of your \"Formulia Execeeda\". Refresh it. You can only use Ringing Charge once per turn."
    }
   ],
   "mechanics": [
@@ -33625,7 +34093,8 @@
        "team": "Blue Beat"
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target two of your exhausted Blue Beat Spirits/Nexuses. Put one core from the Void to each of them."
    }
   ]
  },
@@ -33687,7 +34156,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Start of Your Attack Step) You can exhaust this Nexus. If you've done so, target one of your Red Stella Spirits. During this turn, give it +2000 BP."
    },
    {
     "trigger": "ALLY_BATTLE_WIN",
@@ -33840,7 +34310,8 @@
        "team": "Green Wave"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (Your End Step) You can target one of your Green Wave Spirits. Refresh it."
    }
   ],
   "fxComplete": true,
@@ -33988,7 +34459,8 @@
        "team": "Blue Beat"
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Your Attack Step) {{Invoke|Flash}} Exhaust this Nexus ▶ Target one of your attacking Blue Beat Spirits. During this turn, give it +2000 BP."
    },
    {
     "trigger": "END_STEP",
@@ -34007,7 +34479,8 @@
        "team": "Blue Beat"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (Your End Step) You can target one of your Blue Beat Spirits for every two Blue Beat Spirits you control. Refresh them."
    }
   ]
  },
@@ -34067,7 +34540,8 @@
        "team": "Blue Beat"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Opposing Main Step) When the opponent would summon any Cost 3 or less Spirit card, they can't summon it unless they pay one extra cost."
    },
    {
     "trigger": "STATIC",
@@ -34901,7 +35375,8 @@
       "do": "DESTROY_TOTAL",
       "total": 10000
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) If three or more Red Stella cards are banished via this Legacy, target any number of opposing Spirits up to a total of 10000 BP. Destroy them."
    },
    {
     "trigger": "ATTACKS",
@@ -34922,7 +35397,8 @@
       "color": "red",
       "self": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) If you control three or more exhausted Red Stella Spirits, during this battle, this Spirit gains an extra Red symbol."
    }
   ]
  },
@@ -34974,7 +35450,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) If all your Spirits/Nexuses have Green Wave, put a core from the Void to this Spirit."
    },
    {
     "trigger": "ACTIVATE",
@@ -34996,7 +35473,8 @@
        "team": "Green Wave"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) {{Invoke|Main}} (Once Per Turn) Pay one cost ▶ Target one of your Green Wave Spirits. Refresh it."
    }
   ],
   "fxComplete": true,
@@ -35069,7 +35547,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) If all your Spirits/Nexuses have Green Wave, put a core from the Void to this Spirit."
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -35098,7 +35577,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (During Attack) (Once Per Turn) When this Spirit's attack reduces the opposing Life, if all your Spirits/Nexuses have Green Wave, and you pay two costs, refresh this Spirit."
    }
   ]
  },
@@ -35173,7 +35653,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) You can discard a \"Sword Eye\" family Magic card from your Hand. If discarded, target an opposing Spirit. During this turn, give it -7000 BP. Then, if it has 0 BP, destroy it."
    },
    {
     "trigger": "STATIC",
@@ -35262,7 +35743,8 @@
        "costLe": 5
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Attacks) If (Soul Core) is in your Reserve, you can reveal three cards from your decktop. Among them, summon up to two Cost 5 or less Blue Beat Spirit cards. Return any remaining cards to the deckbottom in any order."
    },
    {
     "trigger": "STATIC",
@@ -35348,7 +35830,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Target an opposing Cost 4 or less Spirit. Destroy it. If you control four or more Blue Beat Spirits, the targeting cost becomes 7 or less instead."
    },
    {
     "trigger": "STATIC",
@@ -35417,7 +35900,8 @@
        "handLe": 5
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (During Attack) At the end of battle, if your Hand is five or less, draw a card."
    }
   ],
   "fxComplete": true,
@@ -35528,7 +36012,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) If you control any exhausted Red Spirit, target an opposing 3000 BP or less Spirit. Destroy it."
    }
   ],
   "fxComplete": true,
@@ -35583,7 +36068,8 @@
       },
       "rest": "trash"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Reveal two cards from your decktop. Among them, add a \"Windfang\" family card to the Hand. Discard any remaining cards."
    }
   ],
   "fxComplete": true,
@@ -35677,7 +36163,8 @@
       "n": 2,
       "toSelf": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Send up to two cores, besides (Soul Core), from your Trash to this Spirit."
    },
    {
     "trigger": "END_STEP",
@@ -35698,7 +36185,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (Your End Step) You can target one of your \"Windfang\" family Spirits/Nexuses. Send the (Soul Core) from your Trash to it."
    }
   ]
  },
@@ -35773,7 +36261,8 @@
       "do": "DESTROY",
       "bpLe": 3000
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) Target an opposing 3000 BP or less Spirit. Destroy it."
    }
   ],
   "fxComplete": true,
@@ -35839,7 +36328,8 @@
       },
       "diffName": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) You can target a \"Windfang\" family Spirit card, besides \"Sertarius\", in your Trash. Return it to the Hand."
    }
   ]
  },
@@ -35893,7 +36383,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) If you control any exhausted \"Windfang\" family Spirit, target an opposing 5000 BP or less Spirit. Destroy it."
    },
    {
     "trigger": "STATIC",
@@ -35968,7 +36459,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Your Attack Step) {{Invoke|Flash}} Exhaust this Nexus ▶ Target one of your attacking \"Windfang\" family Spirits. During this battle, it gains +2000 BP."
    },
    {
     "trigger": "OPP_DESTROYED_FX",
@@ -36079,7 +36571,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Deployed) If you control any exhausted Red Spirit, target a Cost 4 or less \"Windfang\" family Spirit card in your Trash. Return it to the Hand."
    },
    {
     "trigger": "STATIC",
@@ -36344,7 +36837,8 @@
       "do": "DESTROY",
       "bpLe": 7000
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target an opposing 7000 BP or less Spirit. Destroy it."
    },
    {
     "trigger": "ATTACKS",
@@ -36364,7 +36858,8 @@
       "onlyCards": true,
       "one": true
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) You can target a \"Windfang\" family Spirit you control. Put up to two cores, besides (Soul Core), from your Trash to it."
    }
   ],
   "fxComplete": true,
@@ -36437,7 +36932,8 @@
       "to": "self",
       "battle": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (During Attack){{Invoke|Flash}} (Once Per Turn) Discard a \"Windfang\" family card from your Hand ▶ During this battle, this Spirit gains +3000 BP."
    },
    {
     "trigger": "ATTACKS",
@@ -36455,7 +36951,8 @@
       },
       "rest": "trash"
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) Reveal three cards from your decktop. Among them, add a \"Windfang\" family card to the Hand. Discard any remaining cards."
    }
   ],
   "fxComplete": true,
@@ -36506,7 +37003,8 @@
       "targets": 1,
       "each": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed) Target an opposing Spirit. Send a core, besides (Soul Core), from it to the Reserve."
    }
   ],
   "fxComplete": true,
@@ -36557,7 +37055,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Draw a card."
    }
   ],
   "fxComplete": true,
@@ -36658,7 +37157,8 @@
       "each": 1,
       "costLe": 4
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) Target an opposing Cost 4 or less Spirit. Send a core, besides (Soul Core) from it to the Reserve."
    }
   ],
   "fxComplete": true,
@@ -36746,7 +37246,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Draw a card."
    }
   ],
   "fxComplete": true,
@@ -36806,7 +37307,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) If you control any exhausted \"Bloodrouse\" family Spirit, target an opposing Spirit. Send a core, besides (Soul Core), from it to the Reserve."
    },
    {
     "trigger": "STATIC",
@@ -36865,7 +37367,8 @@
       "targets": 1,
       "each": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Target an opposing Spirit. Send a core, besides (Soul Core), from it to the Reserve."
    }
   ],
   "fxComplete": true,
@@ -36931,7 +37434,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Your Attack Step) {{Invoke|Flash}} Exhaust this Nexus ▶ Target one of your attacking \"Bloodrouse\" family Spirits. During this battle, it gains +2000 BP."
    },
    {
     "trigger": "STATIC",
@@ -36997,7 +37501,8 @@
       "targets": 1,
       "each": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Deployed) Target an opposing Spirit. Send a core, besides (Soul Core), from it to the Reserve."
    },
    {
     "trigger": "ACTIVATE",
@@ -37297,7 +37802,8 @@
       "each": 1,
       "drawPerDepleted": true
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Target an opposing Spirit. Send a core, besides (Soul Core), from it to the Reserve. If it depletes, draw a card."
    }
   ],
   "fxComplete": true,
@@ -37372,7 +37878,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target an opposing Spirit. Send a total of two cores from it to the Reserve. If you control any exhausted \"Bloodrouse\" family Spirit, target up to two Spirits instead. (The opponent chooses which cores to send.)"
    },
    {
     "trigger": "ATTACKS",
@@ -37387,7 +37894,8 @@
       "do": "CANT_BE_BLOCKED_BY",
       "costLe": 4
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (During Attacks) If any opposing Spirit is depleted by your effects this turn, this Spirit can't be blocked by opposing Cost 4 or less Spirits."
    }
   ],
   "mechanics": [
@@ -37478,7 +37986,8 @@
       "do": "VOID_TO_TRASH",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to your Trash."
    }
   ],
   "fxComplete": true,
@@ -37532,7 +38041,8 @@
       "n": 1,
       "costLe": 4
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can target an opposing Cost 4 or less Spirits. Exhaust it."
    },
    {
     "trigger": "STATIC",
@@ -37690,7 +38200,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Besides this Spirit, you can target an \"Armored Fish\" family Spirit you control. Put a core from the Void to it. Then, if you control any exhausted \"Armored Fish\" family Spirit, you can target one of your Spirits. Refresh it."
    }
   ]
  },
@@ -37810,7 +38321,8 @@
       "n": 1,
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) You can target an opposing Cost 3 or less Spirit. Exhaust it."
    }
   ],
   "fxComplete": true,
@@ -37867,7 +38379,8 @@
       },
       "pay": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Reveal three cards from your decktop. Among them, you can summon/deploy a Cost 3 or less \"Armored Fish\" family card. Return any remaining cards to the deckbottom in any order."
    },
    {
     "trigger": "BLOCKS",
@@ -37880,7 +38393,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Blocks) You can target an opposing Spirit. Exhaust it."
    }
   ],
   "fxComplete": true,
@@ -37964,7 +38478,8 @@
       },
       "drawEach": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release){{Invoke|Main}} (Once Per Turn) Show a Cost 4 or less \"Armored Fish\" family card from your Hand to the opponent. Return it to the deckbottom ▶ Draw a card."
    }
   ]
  },
@@ -38013,7 +38528,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Deployed) You can target an opposing Spirit. Exhaust it."
    },
    {
     "trigger": "START_MAIN",
@@ -38227,7 +38743,8 @@
       "n": 1,
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) You can target an opposing exhausted Spirit. Heavy exhaust it."
    },
    {
     "trigger": "ALLY_BATTLE_END",
@@ -38241,7 +38758,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV2] (During Attack) (Once Per Turn)"
    }
   ]
  },
@@ -38302,7 +38820,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target up to two \"Armored Fish\" family Spirits you control. During this turn, they gain +3000 BP."
    },
    {
     "trigger": "ACTIVATE",
@@ -38326,7 +38845,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Your Attack Step) {{Invoke|Flash}} (Once Per Turn) Besides this Spirit, target an \"Armored Fish\" family Spirit you control. Refresh it."
    }
   ]
  },
@@ -38377,7 +38897,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Blocks) Target an \"Mineroid\" family Nexus you control. Put a core from the Void to it."
    }
   ],
   "fxComplete": true,
@@ -38427,7 +38948,8 @@
       "do": "VOID_TO_TRASH",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to your Trash."
    },
    {
     "trigger": "STATIC",
@@ -38566,7 +39088,8 @@
      {
       "do": "MUST_ATTACK_OPP"
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Start of Opposing Attack Step) (Can't Stack) You can target an opposing Spirit. It must attack at the start of the step if possible."
    },
    {
     "trigger": "STATIC",
@@ -38582,7 +39105,8 @@
     },
     "lv": [
      2
-    ]
+    ],
+    "raw": "[LV2] When you're summoning any Cost 6 or more \"Mineroid\" family Spirit card, this Spirit gains an extra White symbol."
    }
   ]
  },
@@ -38669,7 +39193,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Target a \"Mineroid\" family Spirit you control. Put a core from the Void to it."
    },
    {
     "trigger": "STATIC",
@@ -38731,7 +39256,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your End Step) This Spirit can refresh."
    },
    {
     "trigger": "ATTACKS",
@@ -38745,7 +39271,8 @@
       "kind": "spirit",
       "bpLe": 4000
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) Target an opposing 4000 BP or less Spirit. Return it to the Hand."
    }
   ],
   "fxComplete": true,
@@ -38802,7 +39329,8 @@
       "kind": "spirit",
       "bpLe": 6000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Target an opposing 6000 BP or less Spirit. Return it to the Hand."
    }
   ],
   "fxComplete": true,
@@ -38876,7 +39404,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (Your End Step) You can target one of your \"Mineroid\" family Spirits. Refresh it."
    }
   ]
  },
@@ -38998,7 +39527,8 @@
       },
       "drawEach": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Deployed) Show up to two White \"Mineroid\" family cards from your Hand to the opponent. Return them to the deckbottom in any order. For each card returned, draw a card."
    },
    {
     "trigger": "ACTIVATE",
@@ -39247,7 +39777,8 @@
       },
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your End Step) You can target up to two \"Mineroid\" family Spirits you control. Refresh them."
    },
    {
     "trigger": "ATTACKS",
@@ -39259,7 +39790,8 @@
        2
       ]
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (During Attack) This Spirit can't be blocked by opposing Cost 7 or less Spirits."
    }
   ],
   "fxComplete": true,
@@ -39335,7 +39867,8 @@
        "prev": false
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target an opposing Spirit. Return it to the Hand. If you control any exhausted \"Mineroid\" family Spirit, you can return it to the deckbottom instead."
    }
   ]
  },
@@ -39381,7 +39914,8 @@
       "n": 2000,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed) You can target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
    }
   ],
   "fxComplete": true,
@@ -39440,7 +39974,8 @@
       },
       "rest": "bottom"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add a \"Thunder Dragon\" family Magic card to the Hand. Return any remaining cards to the deckbottom in any order."
    }
   ],
   "fxComplete": true,
@@ -39493,7 +40028,8 @@
       "n": 2000,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) You can target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
    }
   ],
   "fxComplete": true,
@@ -39544,7 +40080,8 @@
       "n": 2000,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) Target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
    }
   ],
   "fxComplete": true,
@@ -39633,7 +40170,8 @@
       "n": 2000,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Attacks) Target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
    },
    {
     "trigger": "MAGIC_USED",
@@ -39718,7 +40256,8 @@
       "rest": "bottom",
       "diffName": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) You can reveal three cards from your decktop. Among them, add a \"Thunder Dragon\" family card, besides any \"The SearchingThunder Pelborg\", to the Hand. Return any remaining cards to the deckbottom."
    }
   ]
  },
@@ -39765,7 +40304,8 @@
       "n": 2000,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
    },
    {
     "trigger": "ATTACKS",
@@ -39779,7 +40319,8 @@
       "n": 2000,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) You can target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
    }
   ],
   "fxComplete": true,
@@ -39839,7 +40380,8 @@
       "toSubject": true,
       "bpLe": 1000
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Your Attack Step) All your \"Thunder Dragon\" family Spirits can't be blocked by opposing 1000 BP or less Spirits."
    },
    {
     "trigger": "START_MAIN",
@@ -39912,7 +40454,8 @@
       "pick": true,
       "bpLe": 1000
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Start of Opposing Attack Step) You can target a color. During this step, every opposing 1000 BP or less Spirit loses a symbol of that color."
    },
    {
     "trigger": "OPP_DESTROYED_FX",
@@ -40233,7 +40776,8 @@
       "all": true,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV2] (Start of Your Attack Step) During this turn, give every opposing Spirit -2000 BP. Then, if they have 0 BP, destroy them."
    }
   ]
  },
@@ -40283,7 +40827,8 @@
       "n": 4000,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Target an opposing Spirit. During this turn, give it -4000 BP. Then, if it has 0 BP, destroy it."
    },
    {
     "trigger": "ATTACKS",
@@ -40296,7 +40841,8 @@
       "n": 4000,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) Target an opposing Spirit. During this turn, give it -4000 BP. Then, if it has 0 BP, destroy it."
    }
   ],
   "fxComplete": true,
@@ -40348,7 +40894,8 @@
       "n": 1,
       "to": "anyNexus"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Target a Nexus you control. Put a core from the Void to it."
    }
   ],
   "fxComplete": true,
@@ -40406,7 +40953,8 @@
       },
       "rest": "bottom"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add a \"Ferobeast\" family Nexus card to the Hand. Return any remaining cards to the deckbottom in any order."
    }
   ],
   "fxComplete": true,
@@ -40456,7 +41004,8 @@
       "do": "DESTROY",
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Destroyed) Target an opposing Cost 3 or less Spirit. Destroy it."
    }
   ],
   "fxComplete": true,
@@ -40527,7 +41076,8 @@
       "to": "self",
       "battle": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (During Block) {{Invoke|Flash}} (Once Per Turn) Exhaust one of your \"Ferobeast\" family Nexuses ▶ During this battle, this Spirit gains +3000 BP."
    },
    {
     "trigger": "ACTIVATE",
@@ -40645,7 +41195,8 @@
       "discard": 2,
       "to": "deckBottom"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Draw two cards, then return two cards from your Hand to the deckbottom in any order."
    }
   ],
   "fxComplete": true,
@@ -40715,7 +41266,8 @@
       "to": "self",
       "battle": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (During Block) {{Invoke|Flash}} (Once Per Turn) Exhaust one of your \"Ferobeast\" family Nexuses ▶ During this battle, this Spirit gains +3000 BP."
    }
   ],
   "fxComplete": true,
@@ -40772,7 +41324,8 @@
        "type": "Nexus"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) For each Nexus you control, during this turn, this Spirit gains +1000 BP."
    }
   ],
   "fxComplete": true,
@@ -40853,7 +41406,8 @@
       },
       "perN": 2
      }
-    ]
+    ],
+    "raw": "[LV2] (Your End Step) (Can't Stack) For every two Nexuses you control, you can target one \"Ferobeast\" family Spirit you control. Refresh them."
    }
   ]
  },
@@ -40923,7 +41477,8 @@
       },
       "sameCostAttacker": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Opposing Attack Step) When an opposing Spirit attacks, you can target one of your \"Ferobeast\" family Spirits with the same cost as that Spirit. Refresh it."
    }
   ],
   "bicon": [
@@ -40977,7 +41532,8 @@
       "do": "DESTROY",
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Deployed) Target an opposing Cost 3 or less Spirit. Destroy it."
    },
    {
     "trigger": "STATIC",
@@ -41229,7 +41785,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target an opposing Cost 4 or less Spirit. Destroy it. If you control three or more Nexuses, the targeting Cost becomes 6 or less instead."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -41307,7 +41864,8 @@
       "do": "DESTROY",
       "costLe": 7
      }
-    ]
+    ],
+    "raw": "[LV1-2] (During Attack){{Invoke|Flash}} (Once Per Turn) Exhaust one of your \"Ferobeast\" family Nexuses ▶ Target an opposing Cost 7 or less Spirit. Destroy it."
    },
    {
     "trigger": "STATIC",
@@ -41438,7 +41996,8 @@
       "rest": "bottom",
       "diffName": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Reveal three cards from your decktop. Among them, add a \"ZEZTZ\" family Spirit card with a name different to this Spirit's to the Hand. Return any remaining cards to the deckbottom in any order."
    }
   ],
   "fxComplete": true,
@@ -41619,7 +42178,8 @@
        4
       ]
      }
-    ]
+    ],
+    "raw": "[LV2] (During Attack) This Spirit gains +2000 BP."
    },
    {
     "trigger": "STATIC",
@@ -41806,7 +42366,8 @@
        "viaFormChange": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) If summoned via Form Change, target two opposing Spirits. Send a core, besides (Soul Core), from each of them to the Reserve."
    }
   ]
  },
@@ -41861,7 +42422,8 @@
        "viaFormChange": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Draw a card. If summoned via Form Change, draw two cards instead."
    }
   ],
   "fxComplete": true,
@@ -41958,7 +42520,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) You can show a \"ZEZTZ\" family card from the Hand to the opponent and return it to the deckbottom. If returned, target an opposing Cost 5 or less Spirit. Send a core, besides (Soul Core), from it to the Reserve."
    }
   ],
   "fxComplete": true,
@@ -42320,7 +42883,8 @@
        "prev": false
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target an opposing Spirit with one core on it. Destroy it. When summoned via Form Change, the targeting number of cores become two or less instead."
    }
   ],
   "fxComplete": true,
@@ -42393,7 +42957,8 @@
        9
       ]
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) Target an opposing Spirit. Send a core, besides (Soul Core), from it to the Reserve."
    },
    {
     "trigger": "ATTACKS",
@@ -42406,7 +42971,8 @@
       "targets": 1,
       "each": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) Target an opposing Spirit. Send a core, besides (Soul Core), from it to the Reserve."
    }
   ],
   "fxComplete": true,
@@ -42467,7 +43033,8 @@
       "rest": "bottom",
       "diffName": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add to the Hand a Yellow Rise Spirit card with a card name different from this Spirit's. Return any remaining cards to the deckbottom in any order."
    }
   ],
   "fxComplete": true,
@@ -42545,7 +43112,8 @@
       },
       "anyType": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) If you control any exhausted Yellow Rise Spirit, target a \"Sword Eye\" family Magic card in your Trash. Return it to your Hand."
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -42562,7 +43130,8 @@
       "do": "RESERVE_TO_LIFE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (During Attack) When this Spirit's attack reduces the opposing Life, if your Life is at two or less, send a core, besides (Soul Core), from your Reserve to the Life."
    }
   ]
  },
@@ -42653,7 +43222,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can use the Flash effect of a \"Sword Eye\" family Magic card from your Hand, without paying the cost."
    }
   ],
   "fxComplete": true,
@@ -42750,7 +43320,8 @@
       "n": 2000,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
    },
    {
     "trigger": "ACTIVATE",
@@ -42773,7 +43344,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (During Attack) {{Invoke|Flash}} (Once Per Turn) Use the Flash effect of a \"Sword Eye\" family Magic card from your Hand, without paying the cost."
    }
   ],
   "fxComplete": true,
@@ -42855,7 +43427,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Attacks) Besides \"Rei-Ohba\", you can discard a \"Sword Eye\" family card from your Hand. If you discarded, during this turn, give all your Spirits +3000 BP."
    },
    {
     "trigger": "STATIC",
@@ -42868,7 +43441,8 @@
     },
     "lv": [
      2
-    ]
+    ],
+    "raw": "[LV2] Give all your \"Rei-Ohba\" +3000 BP."
    }
   ]
  },
@@ -42940,7 +43514,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target an opposing 4000 BP or less Spirit. Return it to the Hand. Then, if you control any Yellow Rise Spirit with Yellow EX symbol, draw a card."
    }
   ]
  },
@@ -43027,7 +43602,8 @@
       "do": "LIFE_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (During Attack) (Once Per Turn) When only the opposing Spirit is destroyed via BP comparison, if there are two or more \"Sword Eye\" family Magic cards in your Trash, send an opposing Life to the Reserve."
    }
   ]
  },
@@ -43103,7 +43679,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (Your End Step) If you used any Yellow Rise Magic card this turn, you can target a \"Diva\" family Spirit you control. Refresh it."
    }
   ]
  },
@@ -43193,7 +43770,8 @@
       "kind": "spirit",
       "bpLe": 4000
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Either Attack Step) {{Invoke|Flash}} If you used any \"Sword Eye\" family Magic card this turn, exhaust this Nexus ▶ Target an opposing 4000 BP or less Spirit. Return it to the Hand."
    }
   ]
  },
@@ -43428,7 +44006,8 @@
        "type": "Magic"
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target a Yellow Rise Magic card in your Trash. Return it to the Hand."
    },
    {
     "trigger": "ACTIVATE",
@@ -43454,7 +44033,8 @@
       "n": 2000,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Your Attack Step) {{Invoke|Flash}} (Once Per Turn) If you used any Yellow Rise Magic card this turn, target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
    }
   ]
  },
@@ -43504,7 +44084,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Attacks) You can use the Flash effect of a \"Sword Eye\" family Magic card from your Hand, without paying the cost."
    },
    {
     "trigger": "ACTIVATE",
@@ -43532,7 +44113,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (During Attack) {{Invoke|Flash}} (Once Per Turn) Target an opposing Spirit. During this turn, give it -3000 BP. Then, if it has 0 BP, destroy it. For each \"Sword Eye\" family Magic card in your Trash, this BP- decreases 1000 further."
    }
   ],
   "mechanics": [
@@ -43678,7 +44260,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) If you control any \"Purgatory Wings\" family Spirit, draw a card."
    }
   ],
   "fxComplete": true,
@@ -43742,7 +44325,8 @@
        "handLe": 5
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) If your Hand is five or less, draw a card."
    }
   ],
   "fxComplete": true,
@@ -43849,7 +44433,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) If (soul core) was used to pay for the summon cost, target one of your \"Purgatory Wings\" family Spirits. During this turn, give it +2000 BP."
    },
    {
     "trigger": "STATIC",
@@ -43915,7 +44500,8 @@
        "costLe": 4
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) You can target a Cost 4 or less \"Red Cloud\" family Spirit card in your Trash. Return it to your Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -43937,7 +44523,8 @@
        "soulInTrash": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Target an opposing 3000 BP or less Spirit. Destroy it. If the (Soul Core) is in your Trash, the targeting BP becomes 4000 or less instead."
    }
   ]
  },
@@ -44004,7 +44591,8 @@
        "prev": false
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target an opposing 3000 BP or less Spirit. Destroy it. If you control any \"Purgatory Wings\" family Spirit, target two Spirits instead."
    }
   ]
  },
@@ -44065,7 +44653,8 @@
        "soulInTrash": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) If the (Soul Core) is in your Trash, target an opposing 5000 BP or less Spirit. Destroy it."
    }
   ],
   "fxComplete": true,
@@ -44141,7 +44730,8 @@
       "n": 3000,
       "to": "pick"
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) {{Invoke|Flash}} Send your (Soul Core) to the Trash ▶ Target one of your Spirits. During this turn, give it +3000 BP."
    }
   ]
  },
@@ -44199,7 +44789,8 @@
       "do": "DESTROY",
       "bpLe": 5000
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed) Target an opposing 5000 BP or less Spirit. Destroy it."
    }
   ],
   "fxComplete": true,
@@ -44451,7 +45042,8 @@
        "soulPaid": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target an opposing 6000 BP or less Spirit. Destroy it. If (soul core) was used to pay for the summon cost, target two Spirits instead."
    },
    {
     "trigger": "ALLY_BATTLE_END",
@@ -44471,7 +45063,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (During Attack) At the end of battle, you can target another \"Purgatory Wings\" family Spirit you control. Send up to two cores from this Spirit to it."
    }
   ],
   "mechanics": [
@@ -44571,7 +45164,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed) You can return a card from your Hand to the deckbottom. If returned, you can send out one of your \"Swordish\" Tokens."
    }
   ],
   "fxComplete": true,
@@ -44621,7 +45215,8 @@
       "to": "self",
       "orReserve": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to this Spirit, or your Reserve."
    }
   ],
   "fxComplete": true,
@@ -44722,7 +45317,8 @@
       "n": 1,
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) You can target an opposing Cost 3 or less Spirit. Exhaust it."
    }
   ],
   "fxComplete": true,
@@ -44812,7 +45408,8 @@
       "n": 1,
       "costLe": 5
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can target an opposing Cost 5 or less Spirit. Exhaust it."
    }
   ],
   "fxComplete": true,
@@ -44870,7 +45467,8 @@
       "n": 1,
       "to": "anySpirit"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Target one of your Spirits. Put a core from the Void to it."
    },
    {
     "trigger": "ATTACKS",
@@ -44884,7 +45482,8 @@
       "n": 1,
       "costLe": 4
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) You can target an opposing Cost 4 or less Spirit. Exhaust it."
    }
   ],
   "fxComplete": true,
@@ -45064,7 +45663,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed) You can target an opposing Spirit. Exhaust it."
    }
   ],
   "fxComplete": true,
@@ -45236,7 +45836,8 @@
       "n": 1,
       "costLe": 4
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can target an opposing Cost 4 or less Spirit. Exhaust it."
    },
    {
     "trigger": "DESTROYED",
@@ -45258,7 +45859,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Destroyed) You can return a card from your Hand to the deckbottom. If returned, you can send out one of your \"Swordish\" Tokens."
    }
   ],
   "fxComplete": true,
@@ -45349,7 +45951,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) (Once Per Turn) You can send out one of your \"Swordish\" Tokens. When sending out the Token, you can return two cards from your Hand to the deckbottom. If two cards are returned, send out up to two Tokens instead."
    }
   ]
  }

@@ -41,7 +41,8 @@ export function cardErrors(card, S) {
     const p = `effects[${i}]`;
     if (!isObj(e)) { err.push(`${p}: not an object`); return; }
     if (!S.triggers.includes(e.trigger)) err.push(`${p}: unknown trigger "${e.trigger}"`);
-    keys(e, new Set(S.effectFields), p);
+    keys(e, new Set([...S.effectFields, 'raw']), p);   // `raw`: the printed clause (tools/effect_raw.py), read by tools only
+    if (e.raw != null && typeof e.raw !== 'string') err.push(`${p}: raw must be a string`);
     if (e.flag != null && !S.staticFlags.includes(e.flag)) err.push(`${p}: unknown STATIC flag "${e.flag}"`);
     if (e.if != null) cond(e.if, `${p}.if`);
     if (e.match != null) match(e.match, `${p}.match`);

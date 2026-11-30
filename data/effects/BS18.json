@@ -46,7 +46,8 @@
       "do": "BP_PLUS",
       "n": 3000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) This Spirit gains +3000 BP."
    }
   ],
   "fxComplete": false,
@@ -131,7 +132,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed) Destroy an opposing \"Ancient Dragon\" family Spirit."
    }
   ]
  },
@@ -184,7 +186,8 @@
       "n": 2,
       "bpLe": 4000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Exhaust two opposing 4000 BP or less Spirits."
    }
   ],
   "fxComplete": true
@@ -208,7 +211,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) When your \"Great General\" family Spirit attacks, put a core from the Void to your Reserve."
    }
   ],
   "fxComplete": true
@@ -262,7 +266,8 @@
       "n": 1,
       "to": "anySpirit"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Put a core from the Void to any Spirit you control."
    }
   ],
   "fxComplete": true
@@ -309,7 +314,8 @@
        "family": "Machine Beast"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Blocks) For each \"Machine Beast\" family Spirit you control, this Spirit gains +1000 BP."
    }
   ],
   "fxComplete": true
@@ -374,7 +380,8 @@
       "do": "BP_PLUS",
       "n": 2000
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) This Spirit gains +2000 BP."
    },
    {
     "trigger": "BLOCKS",
@@ -386,7 +393,8 @@
       "do": "BP_PLUS",
       "n": 2000
      }
-    ]
+    ],
+    "raw": "[LV3] (When Blocks) This Spirit gains +2000 BP."
    }
   ],
   "fxComplete": true
@@ -422,7 +430,8 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Blocks) Return two opposing Spirits to the Hand."
    }
   ],
   "fxComplete": true
@@ -478,7 +487,8 @@
     ],
     "per": {
      "type": "Nexus"
-    }
+    },
+    "raw": "[LV1][LV2] For each Nexus you control, this Spirit gains +1000 BP."
    }
   ],
   "fxComplete": false,
@@ -527,7 +537,8 @@
       "do": "ASSAULT",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) You can refresh this Spirit by exhausting a Nexus, up to 1 times per turn."
    }
   ],
   "fxComplete": true
@@ -565,7 +576,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Return a \"Great General\" family Spirit card from your Trash to the Hand."
    }
   ],
   "fxComplete": true
@@ -617,7 +629,8 @@
       "to": "hand",
       "kind": "nexus"
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Return an opposing Nexus to the Hand."
    }
   ],
   "fxComplete": false,
@@ -667,7 +680,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your Attack Step) When your \"Dragon Warrior\" family Spirit attacks, draw 1 card from your deck."
    },
    {
     "trigger": "ALLY_DIED",
@@ -928,7 +942,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) By setting a card with Burst effect from your Hand, draw a card."
    },
    {
     "trigger": "STATIC",
@@ -979,7 +994,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) By setting a card with Burst effect from your Hand, draw a card."
    },
    {
     "trigger": "STATIC",
@@ -1030,7 +1046,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) By setting a card with Burst effect from your Hand, draw a card."
    },
    {
     "trigger": "STATIC",
@@ -1081,7 +1098,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) By setting a card with Burst effect from your Hand, draw a card."
    },
    {
     "trigger": "STATIC",
@@ -1132,7 +1150,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) By setting a card with Burst effect from your Hand, draw a card."
    },
    {
     "trigger": "STATIC",
@@ -1183,7 +1202,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) By setting a card with Burst effect from your Hand, draw a card."
    },
    {
     "trigger": "STATIC",
@@ -1234,7 +1254,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Refresh a \"Blade Beast\" family Spirit you control."
    },
    {
     "trigger": "BATTLE_WIN",

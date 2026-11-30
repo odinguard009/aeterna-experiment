@@ -150,7 +150,8 @@
       "do": "DRAW",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw two cards."
    }
   ],
   "fxComplete": false,
@@ -383,7 +384,8 @@
       "do": "BP_MINUS",
       "n": 5000
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed by the Opponent) During this turn, give an opposing Spirit -5000 BP."
    },
    {
     "trigger": "STATIC",
@@ -442,7 +444,8 @@
     "lv": [
      2,
      3
-    ]
+    ],
+    "raw": "[LV2][LV3] Holy Life (When Attacks) When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
    }
   ],
   "fxComplete": true,
@@ -476,7 +479,8 @@
       "n": 1,
       "to": "anyNexus"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] When your \"Fencer\" family Spirit/Ultimate attacks, put a core from the Void to your Nexus."
    }
   ]
  },
@@ -503,7 +507,8 @@
        "family": "Investigator"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your Attack Step) When your \"Investigator\" family Spirit attacks, destroy an opposing Spirit with a cost equal or inferior to the number of \"Investigator\" family Spirits you control."
    }
   ],
   "fxComplete": true
@@ -555,7 +560,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV3][LV4][LV5] (When Attacks) Draw a card."
    }
   ],
   "fxComplete": false,
@@ -597,7 +603,8 @@
        "utHit": true
       }
      }
-    ]
+    ],
+    "raw": "Ultimate Trigger [LV3][LV4][LV5] (When Attacks) When Ultimate Trigger hits, destroy an opposing Spirit with BP equal or inferior to this Ultimate's. utb"
    }
   ],
   "fxComplete": false,
@@ -809,7 +816,8 @@
        "utHit": true
       }
      }
-    ]
+    ],
+    "raw": "Ultimate Trigger [LV3][LV4][LV5] (When Attacks) When Ultimate Trigger hits, destroy an opposing Cost 7 or less Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -824,7 +832,8 @@
       "n": 2,
       "to": "anyNexus"
      }
-    ]
+    ],
+    "raw": "Ultimate Trigger [LV3][LV4][LV5] (When Attacks) When Ultimate Trigger hits, destroy an opposing Cost 7 or less Spirit."
    }
   ],
   "fxComplete": true
@@ -872,7 +881,8 @@
       "do": "DESTROY",
       "costLe": 5
      }
-    ]
+    ],
+    "raw": "[LV4][LV5] (When Attacks) Destroy an opposing Cost 5 or less Spirit."
    }
   ],
   "fxComplete": false,
@@ -1296,7 +1306,8 @@
       "to": "deckBottom",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV3][LV4][LV5] (When Summoned) Return an opposing Spirit to the deckbottom."
    },
    {
     "trigger": "ATTACKS",
@@ -1316,7 +1327,8 @@
        "utHit": true
       }
      }
-    ]
+    ],
+    "raw": "Ultimate Trigger [LV4][LV5] (When Attacks) When Ultimate Trigger hits, send a core from an opposing Spirit/Ultimate to their Reserve. utb"
    }
   ],
   "fxComplete": false,

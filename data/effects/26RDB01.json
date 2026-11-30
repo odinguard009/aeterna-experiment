@@ -50,7 +50,8 @@
        "exhausted": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) If all your Spirits/Nexuses have Red Stella, send a core, besides (Soul Core), from your Trash to this Spirit. Then, target one of your exhausted Red Stella Spirits. Send a core, besides (Soul Core), from your Trash to it."
    },
    {
     "trigger": "END_STEP",
@@ -65,7 +66,8 @@
        "team": "Red Stella"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (Your End Step) You can target one of your Red Stella Spirits. Refresh it."
    }
   ],
   "fxComplete": true
@@ -89,7 +91,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) If all your Spirits/Nexuses have Red Stella, draw a card."
    }
   ],
   "fxComplete": true
@@ -120,7 +123,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Start of Your Attack Step) You can exhaust this Spirit. If you've done so, target one of your Red Stella Spirits. During this turn, give it +1000 BP."
    }
   ]
  },
@@ -143,7 +147,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Blocks) If all your Spirits/Nexuses have Red Stella, target an opposing 3000 BP or less Spirit. Destroy it."
    },
    {
     "trigger": "STATIC",
@@ -165,7 +170,8 @@
     },
     "lv": [
      2
-    ]
+    ],
+    "raw": "[LV2] If you control two or more exhausted Red Stella Spirits, all your \"Noa Fleur\"/\"Diana Fleur\" gain +2000 BP."
    }
   ],
   "fxComplete": true
@@ -205,7 +211,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) If all your Spirits/Nexuses have Red Stella, you can reveal two cards from your decktop. Add a Red Stella Spirit card among them to the Hand. Return any remaining cards to the deckbottom in any order."
    }
   ],
   "fxComplete": true
@@ -228,7 +235,8 @@
        "team": "Red Stella"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Start of Your Attack Step) Target one of your Red Stella Spirits. During this turn, give it +2000 BP."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -253,7 +261,8 @@
       },
       "rest": "bottom"
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) (Can't Stack) When your Red Stella Spirit makes the first attack of the turn, you can reveal a card from your decktop. If that's a Red Stella card, add it to the Hand. Return any remaining card to the deckbottom."
    }
   ],
   "fxComplete": true
@@ -338,7 +347,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Your End Step) If you control two or more exhausted Red Stella Spirits, refresh this Spirit."
    }
   ]
  },
@@ -366,7 +376,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) If all your Spirits/Nexuses have Red Stella, target an opposing 5000 BP or less Spirit that is in refreshed state. During this battle, it must block if possible even while exhausted."
    }
   ],
   "fxComplete": true
@@ -390,7 +401,8 @@
        "team": "Red Stella"
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (During Attack) At the end of battle, you can target one of your Red Stella Spirits. Send any number of cores from this Spirit to it."
    },
    {
     "trigger": "DESTROYED",
@@ -410,7 +422,8 @@
       "n": 1,
       "toLife": true
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed by the Opponent) If all your Spirits/Nexuses have Red Stella, send a core, besides (Soul Core), from your Trash to your Life."
    }
   ]
  },
@@ -444,7 +457,8 @@
       "toSelf": true,
       "perDestroyed": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) If you control two or more exhausted Red Stella Spirits, target up to two opposing 5000 BP or less Spirits. Destroy them. For each Spirit destroyed, send a core, besides (Soul Core), from your Trash to this Spirit."
    }
   ]
  },
@@ -529,7 +543,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] {{Invoke|Main}} (Once Per Turn) If all your Spirits/Nexuses have Green Wave, pay one cost ▶ Refresh this Spirit."
    }
   ],
   "fxComplete": true
@@ -564,7 +579,8 @@
        "tr": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Either Attack Step) {{Invoke|Flash}} (Once Per Turn) Pay one cost ▶ Target one of your Green Wave Spirits that is in True Release state. During this turn, give it +2000 BP."
    }
   ]
  },
@@ -616,7 +632,8 @@
       },
       "pay": true
      }
-    ]
+    ],
+    "raw": "[LV2] (When Blocks) You can reveal three cards from your decktop. Among them, you can summon/deploy a Cost 3 or less Green Wave card. Return any remaining cards to the deckbottom in any order."
    }
   ],
   "fxComplete": true
@@ -657,7 +674,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV1-2] (During Attack) This Spirit gains +2000 BP."
    }
   ],
   "fxComplete": true
@@ -686,7 +704,8 @@
       "n": 2,
       "toSelf": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) If you control any exhausted Green Wave Spirit, send up to two cores, besides (Soul Core), from your Trash to this Spirit."
    }
   ],
   "highSpeed": true,
@@ -712,7 +731,8 @@
       "n": 1,
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Destroyed) You can target an opposing exhausted Spirit. Heavy exhaust it."
    }
   ]
  },
@@ -737,7 +757,8 @@
       "rest": "bottom",
       "diffName": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add to Hand a Green Wave Spirit card with a card name different from this Spirit's. Return any remaining cards to the deckbottom in any order."
    }
   ],
   "fxComplete": true
@@ -816,7 +837,8 @@
       "n": 1,
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Start of Opposing Attack Step) If all your Spirits/Nexuses have Green Wave, you can target an opposing Cost 3 or less Spirit. Exhaust it."
    }
   ],
   "fxComplete": true
@@ -848,7 +870,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV1-2] (During Attack) (Once Per Turn) When only the opposing Spirit is destroyed by comparing BP, if you pay two costs, refresh this Spirit."
    }
   ]
  },
@@ -878,7 +901,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) If you control two or more Green Wave Spirits, you can target an opposing Spirit. Heavy exhaust it."
    },
    {
     "trigger": "ACTIVATE",
@@ -912,7 +936,8 @@
        "team": "Green Wave"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] {{Invoke|Main}} (Once Per Turn) Pay two costs ▶ Target three Green Wave Spirits you control. Refresh them."
    }
   ],
   "fxComplete": true
@@ -940,7 +965,8 @@
       "n": 3,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) If three or more Green Wave cards are banished via this Legacy, put three cores from the Void to this Spirit."
    },
    {
     "trigger": "ACTIVATE",
@@ -965,7 +991,8 @@
       "do": "EXHAUST_OPP",
       "n": 3
      }
-    ]
+    ],
+    "raw": "[LV2] (During Attack) {{Invoke|Flash}} If all your Spirits/Nexuses have Green Wave, pay three costs ▶ Target three opposing Spirits. Exhaust them."
    }
   ]
  },
@@ -1052,7 +1079,8 @@
       "n": 2000,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Blocks) Target an opposing attacking Spirit. During this battle, give it -2000 BP. Then, if it has 0 BP, destroy it."
    }
   ]
  },
@@ -1081,7 +1109,8 @@
       "rest": "bottom",
       "diffName": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) You can reveal three cards from your decktop. Among them, add a Yellow Rise Spirit card/Magic card with a card name different from this Spirit's to the Hand. Return any remaining cards to the deckbottom in any order."
    },
    {
     "trigger": "ATTACKS",
@@ -1099,7 +1128,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) Target one of your \"Rei-Ohba\". During this turn, give it +5000 BP."
    }
   ]
  },
@@ -1126,7 +1156,8 @@
       "n": 2000,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV2] (Opposing Attack Step) {{Invoke|Flash}} (Once Per Turn) Target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
    }
   ],
   "fxComplete": true,
@@ -1162,7 +1193,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) If all your Spirits/Nexuses have Blue Beat, put a core from the Void to your Trash."
    }
   ],
   "fxComplete": true
@@ -1185,7 +1217,8 @@
        "team": "Blue Beat"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Destroyed) Target one of your Blue Beat Spirits. During this turn, give it +2000 BP."
    }
   ],
   "fxComplete": true
@@ -1214,7 +1247,8 @@
       "to": "own",
       "pick": 3
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Start of Your Attack Step) If you control four or more Blue Beat Spirits, target up to three Spirits you control. During this turn, give them +2000 BP."
    }
   ]
  },
@@ -1241,7 +1275,8 @@
       "do": "CANT_BLOCK_OPP",
       "lv": 1
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Your Attack Step) When your Blue Beat Spirit attacks, if (Soul Core) is in your Reserve, you can target an opposing LV1 Spirit. During this battle, it can't block."
    }
   ]
  },
@@ -1278,7 +1313,8 @@
       },
       "diffName": true
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) If (Soul Core) is in your Reserve, you can reveal two cards from your decktop. Among them, you can summon one Cost 5 or less Blue Beat Spirit card with a card name different from this Spirit's. Return any remaining cards to the deckbottom in any order."
    }
   ],
   "fxComplete": true
@@ -1297,7 +1333,8 @@
     },
     "lv": [
      2
-    ]
+    ],
+    "raw": "[LV2] If all your Spirits/Nexuses have Blue Beat, this Spirit gains +2000 BP."
    }
   ],
   "fxComplete": true
@@ -1343,7 +1380,8 @@
       "do": "DESTROY",
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) If the (Soul Core) is in your Reserve, target an opposing Cost 3 or less Spirit. Destroy it."
    }
   ]
  },
@@ -1379,7 +1417,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) If you control four or more Blue Beat Spirits, put a core from the Void to this Spirit."
    }
   ]
  },
@@ -1427,7 +1466,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Draw two cards, then return two cards from your Hand to the deckbottom in any order. If you control four or more Blue Beat Spirits, return -1 card to the deck."
    },
    {
     "trigger": "ALLY_BATTLE_END",
@@ -1446,7 +1486,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) {{RC|\"Gail Fenique\"}} (During Attack) At the end of battle, you can target one of your \"Gail Fenique\". Refresh it. You can only use Ringing Charge once per turn."
    }
   ]
  },
@@ -1465,7 +1506,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] If all your Spirits/Nexuses have Blue Beat, this Spirit gains +4000 BP."
    },
    {
     "trigger": "ACTIVATE",
@@ -1492,7 +1534,8 @@
       "do": "DESTROY",
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV2] (Either Attack Step) {{Invoke|Flash}} Return one of your Blue Beat Nexuses to the deckbottom ▶ Target an opposing Cost 3 or less Spirit. Destroy it."
    }
   ],
   "fxComplete": true
@@ -1535,7 +1578,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) {{RC|\"Formulia Execeeda\"}} (During Attack) At the end of battle, you can target one of your \"Formulia Execeeda\". Refresh it. You can only use Ringing Charge once per turn."
    }
   ],
   "mechanics": [
@@ -1587,7 +1631,8 @@
        "team": "Blue Beat"
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target two of your exhausted Blue Beat Spirits/Nexuses. Put one core from the Void to each of them."
    }
   ]
  },
@@ -1617,7 +1662,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Start of Your Attack Step) You can exhaust this Nexus. If you've done so, target one of your Red Stella Spirits. During this turn, give it +2000 BP."
    },
    {
     "trigger": "ALLY_BATTLE_WIN",
@@ -1714,7 +1760,8 @@
        "team": "Green Wave"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (Your End Step) You can target one of your Green Wave Spirits. Refresh it."
    }
   ],
   "fxComplete": true
@@ -1790,7 +1837,8 @@
        "team": "Blue Beat"
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Your Attack Step) {{Invoke|Flash}} Exhaust this Nexus ▶ Target one of your attacking Blue Beat Spirits. During this turn, give it +2000 BP."
    },
    {
     "trigger": "END_STEP",
@@ -1809,7 +1857,8 @@
        "team": "Blue Beat"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (Your End Step) You can target one of your Blue Beat Spirits for every two Blue Beat Spirits you control. Refresh them."
    }
   ]
  },
@@ -1837,7 +1886,8 @@
        "team": "Blue Beat"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Opposing Main Step) When the opponent would summon any Cost 3 or less Spirit card, they can't summon it unless they pay one extra cost."
    },
    {
     "trigger": "STATIC",
@@ -2355,7 +2405,8 @@
       "do": "DESTROY_TOTAL",
       "total": 10000
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) If three or more Red Stella cards are banished via this Legacy, target any number of opposing Spirits up to a total of 10000 BP. Destroy them."
    },
    {
     "trigger": "ATTACKS",
@@ -2376,7 +2427,8 @@
       "color": "red",
       "self": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) If you control three or more exhausted Red Stella Spirits, during this battle, this Spirit gains an extra Red symbol."
    }
   ]
  },
@@ -2401,7 +2453,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) If all your Spirits/Nexuses have Green Wave, put a core from the Void to this Spirit."
    },
    {
     "trigger": "ACTIVATE",
@@ -2423,7 +2476,8 @@
        "team": "Green Wave"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) {{Invoke|Main}} (Once Per Turn) Pay one cost ▶ Target one of your Green Wave Spirits. Refresh it."
    }
   ],
   "fxComplete": true
@@ -2453,7 +2507,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) If all your Spirits/Nexuses have Green Wave, put a core from the Void to this Spirit."
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -2482,7 +2537,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (During Attack) (Once Per Turn) When this Spirit's attack reduces the opposing Life, if all your Spirits/Nexuses have Green Wave, and you pay two costs, refresh this Spirit."
    }
   ]
  },
@@ -2521,7 +2577,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) You can discard a \"Sword Eye\" family Magic card from your Hand. If discarded, target an opposing Spirit. During this turn, give it -7000 BP. Then, if it has 0 BP, destroy it."
    },
    {
     "trigger": "STATIC",
@@ -2575,7 +2632,8 @@
        "costLe": 5
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Attacks) If (Soul Core) is in your Reserve, you can reveal three cards from your decktop. Among them, summon up to two Cost 5 or less Blue Beat Spirit cards. Return any remaining cards to the deckbottom in any order."
    },
    {
     "trigger": "STATIC",
@@ -2634,7 +2692,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Target an opposing Cost 4 or less Spirit. Destroy it. If you control four or more Blue Beat Spirits, the targeting cost becomes 7 or less instead."
    },
    {
     "trigger": "STATIC",

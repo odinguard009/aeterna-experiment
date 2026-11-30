@@ -26,7 +26,8 @@
        "selfSoul": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Exhaust an opposing Spirit. If (Soul Core)(Soul Core) is on this Spirit, also, exhaust an opposing Spirit."
    }
   ]
  },
@@ -88,7 +89,8 @@
        "selfSoul": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Put a core from the Void to your Reserve. Also , if (Soul Core) is on this Spirit, exhaust an opposing Spirit."
    }
   ]
  },

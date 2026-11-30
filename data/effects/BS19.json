@@ -13,7 +13,8 @@
       "do": "BP_PLUS",
       "n": 3000
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) This Spirit gains +3000 BP."
    }
   ],
   "fxComplete": false,
@@ -38,7 +39,8 @@
        "type": "Spirit"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Return a Spirit card from your Trash to the Hand."
    },
    {
     "trigger": "STATIC",
@@ -79,7 +81,8 @@
        "hasSymbol": "purple"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Destroy an opposing Spirit with (When Summoned) effects. {{Rush|Purple}} (While you have a Purple symbol, the following effect activates next) : Draw a card."
    }
   ]
  },
@@ -107,7 +110,8 @@
       "do": "DESTROY",
       "bpLe": 4000
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing 4000 BP or less Spirit."
    }
   ],
   "fxComplete": true
@@ -143,7 +147,8 @@
        "hasSymbol": "purple"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) This Spirit gains +5000 BP. {{Rush|Purple}} (While you have a Purple symbol, the following effect activates next) : Destroy an opposing \"Shellman\" family Spirit."
    }
   ]
  },
@@ -194,7 +199,8 @@
       "do": "DESTROY",
       "bpLe": 7000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy an opposing 7000 BP or less Spirit."
    }
   ],
   "fxComplete": false,
@@ -223,7 +229,8 @@
        "hasSymbol": "yellow"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Destroy an opposing exhausted Cost 4 or less Spirit. {{Rush|Yellow}} (While you have a Yellow symbol, the following effect activates next) : Refresh a Spirit you control."
    }
   ],
   "fxComplete": true
@@ -254,7 +261,8 @@
       "each": 1,
       "drawPerDepleted": true
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Send a core from any opposing Spirit to the Reserve. When this effect brought the number of cores on that Spirit to 0, draw a card."
    }
   ],
   "fxComplete": true
@@ -295,7 +303,8 @@
       "targets": 1,
       "each": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Send a core from any opposing Spirits to their Reserve."
    },
    {
     "trigger": "STATIC",
@@ -325,7 +334,8 @@
       "do": "DESTROY",
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy an opposing exhausted Spirit."
    },
    {
     "trigger": "ALLY_SUMMONED",
@@ -346,7 +356,8 @@
     "if": {
      "step": "MAIN",
      "oppTurn": false
-    }
+    },
+    "raw": "[LV2][LV3] (Your Main Step) When your Spirits with Rush are summoned, destroy an opposing exhausted Spirit."
    }
   ],
   "fxComplete": true
@@ -453,7 +464,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Refresh a \"Parasite\" family Spirit you control."
    }
   ],
   "fxComplete": true
@@ -510,7 +522,8 @@
       "from": "hand",
       "noFx": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can summon a \"Gaudy Trooper\"/\"Winged Beast\" family Spirit card from your Hand, without paying the cost. However, that Spirit's (When Summoned) effect can't activate."
    }
   ],
   "fxComplete": true
@@ -623,7 +636,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    }
+    },
+    "raw": "[LV2][LV3] (Opposing Attack Step) When an opposing 6000 BP or less Spirit attacks, refresh a Spirit you control."
    }
   ],
   "fxComplete": true
@@ -684,7 +698,8 @@
        "hasSymbol": "green"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Return an opposing 4000 BP or less Spirit to the Hand. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) : Put a core from the Void to this Spirit."
    }
   ],
   "fxComplete": true
@@ -748,7 +763,8 @@
       },
       "rest": "trash"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal a card from your decktop. If that card is an \"Imaginary Beast\" family Spirit card, add it to the Hand. If not, discard it."
    }
   ],
   "fxComplete": true
@@ -768,7 +784,8 @@
       "do": "BP_MINUS",
       "n": 2000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) During this turn, give an opposing Spirit -2000 BP."
    }
   ],
   "fxComplete": true
@@ -801,7 +818,8 @@
        "hasSymbol": "white"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) During this turn, treat every opposing Spirit as being on LV1. {{Rush|White}} (While you have a White symbol, the following effect activates next) : Return an opposing Spirit to the Hand."
    }
   ]
  },
@@ -829,7 +847,8 @@
      3
     ],
     "kind": "bpMinus",
-    "n": 1000
+    "n": 1000,
+    "raw": "[LV1][LV2][LV3] Charge - Your “BP- effect” decreases 1000 further."
    }
   ]
  },
@@ -876,7 +895,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Holy Life (When Attacks) When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
    }
   ],
   "fxComplete": false,
@@ -941,7 +961,8 @@
      {
       "do": "NO_BURST_BATTLE"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) The opponent can't activate their White Burst. {{Rush|Red}} (While you have a Red symbol, the following effect activates next) : Draw a card."
    },
    {
     "trigger": "ATTACKS",
@@ -957,7 +978,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) The opponent can't activate their White Burst. {{Rush|Red}} (While you have a Red symbol, the following effect activates next) : Draw a card."
    }
   ]
  },
@@ -1033,7 +1055,8 @@
       "do": "CRUSH",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Discard two cards from the opposing decktop."
    },
    {
     "trigger": "ATTACKS",
@@ -1046,7 +1069,8 @@
       "costLeSelf": true
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "[LV1][LV2][LV3] (When Attacks) Discard two cards from the opposing decktop."
    }
   ],
   "fxComplete": false,
@@ -1080,7 +1104,8 @@
        "hasSymbol": "red"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Destroy an opposing Cost 5 or less Spirit. {{Rush|Red}} (While you have a Red symbol, the following effect activates next) : Return a Spirit card from your Trash to the Hand."
    }
   ],
   "fxComplete": true
@@ -1115,7 +1140,8 @@
       "nexus": true
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "When Braved (When Brave Attacks) Draw a card, and destroy an opposing Nexus."
    }
   ],
   "fxComplete": true
@@ -1176,7 +1202,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Exhaust an opposing Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -1186,7 +1213,8 @@
       "n": 1
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "[When Braved] (When Brave Attacks) Exhaust an opposing Spirit."
    }
   ],
   "fxComplete": true
@@ -1212,7 +1240,8 @@
        "keyword": "Rush"
       }
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Put a core from the Void each to every Spirit with Rush you control."
    }
   ]
  },
@@ -1233,7 +1262,8 @@
       "bpLe": 5000
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "When Braved (When Brave Attacks) Return an opposing 5000 BP or less Spirit to the Hand."
    }
   ],
   "fxComplete": true
@@ -1267,7 +1297,8 @@
       "do": "CANT_BLOCK_OPP_ALL",
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) During this turn, every opposing Cost 3 or less Spirit can't block."
    }
   ]
  },
@@ -1329,7 +1360,8 @@
       "targets": 1,
       "each": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) When your \"Dark Snake\" family Spirit attacks, send a core from any opposing Spirits to their Reserve."
    }
   ],
   "fxComplete": false,
@@ -1354,7 +1386,8 @@
        "color": "green"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your End Step) Refresh all your Green Spirits."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -1372,7 +1405,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) When your \"Winged Beast\" family Spirit attacks, exhaust an opposing spirit."
    }
   ],
   "fxComplete": true
@@ -1673,7 +1707,8 @@
       "do": "BP_PLUS",
       "n": 5000
      }
-    ]
+    ],
+    "raw": "[LV2][LV3][LV4] (When Attacks) This Spirit gains +5000 BP."
    }
   ],
   "fxComplete": false,
@@ -1713,7 +1748,8 @@
        "hasSymbol": "blue"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Exhaust an opposing Spirit. {{Rush|Blue}} (While you have a Blue symbol, the following effect activates next) : Draw two cards. Then, discard two cards from your Hand."
    },
    {
     "trigger": "ALLY_LIFE_HIT",

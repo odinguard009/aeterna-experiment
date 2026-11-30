@@ -53,7 +53,8 @@
       "do": "DESTROY",
       "bpLe": 12000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing 12000 BP or less Spirit/Ultimate."
    }
   ]
  }

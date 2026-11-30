@@ -17,7 +17,8 @@
       "do": "DESTROY",
       "bpLe": 5000
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Destroy an opposing 5000 BP or less Spirit."
    }
   ]
  },

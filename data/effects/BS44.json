@@ -62,7 +62,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Return a Grandwalker Nexus card from your Trash to your Hand."
    }
   ]
  },
@@ -81,7 +82,8 @@
       "do": "DESTROY",
       "bpLe": 15000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy an opposing 15000 BP or less Spirit."
    }
   ],
   "fxComplete": false,
@@ -129,7 +131,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed by the Opponent) Put one core from the Void to any of your \"Egyt\" family Grandwalker Nexus."
    }
   ]
  },
@@ -161,7 +164,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed by the Opponent) This Spirit returns to your hand. Also, if you control a Nexus, send one core from any opposing Spirit(s) to the Reserve."
    }
   ]
  },
@@ -179,7 +183,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2](When Summoned) Draw one card."
    },
    {
     "trigger": "ATTACKS",
@@ -196,7 +201,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) While you control any Nexus, draw one card."
    }
   ],
   "fxComplete": true
@@ -226,7 +232,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) The opponent sends a core from any of their Spirits to the Reserve. Also, if you control any Nexus, draw a card."
    }
   ]
  },
@@ -248,7 +255,8 @@
       "each": 1,
       "eachPerNexus": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Send a core from one opposing Spirit to their Reserve. For each Nexus you control, this effect sends +1 core to the Reserve."
    }
   ]
  },
@@ -270,7 +278,8 @@
       "targets": 1,
       "each": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks/Blocks) Send a core from any opposing Spirits to their Reserve."
    }
   ],
   "fxComplete": false,
@@ -316,7 +325,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Put a core from the Void to this Spirit."
    }
   ],
   "fxComplete": false,
@@ -359,7 +369,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Exhaust an opposing Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -382,7 +393,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) You can banish a card from the opposing Trash. When you've done so, return an opposing exhausted Spirit to the Hand."
    }
   ]
  },
@@ -402,7 +414,8 @@
       "do": "VOID_TO_SELF",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can put two cores from the Void to this Spirit. Also, banish all cards in the opposing Trash, and for each three cards banished, heavy exhaust an opposing Spirit."
    },
    {
     "trigger": "SUMMONED",
@@ -423,7 +436,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can put two cores from the Void to this Spirit. Also, banish all cards in the opposing Trash, and for each three cards banished, heavy exhaust an opposing Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -446,7 +460,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Once per turn, by paying one cost, this Spirit refreshes."
    }
   ]
  },
@@ -486,7 +501,8 @@
       "kind": "spirit",
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Return an opposing exhausted Spirit to the deckbottom."
    },
    {
     "trigger": "ATTACKS",
@@ -498,7 +514,8 @@
      {
       "do": "NO_BURST_BATTLE"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) The opposing Burst can't activate."
    }
   ],
   "fxComplete": true,
@@ -576,7 +593,8 @@
       "pay": true,
       "rest": "either"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Summon one Cost 5 or less \"Machine Beast\" family Spirit card among them by paying one cost. Return any remaining cards to either the decktop or deckbottom, in any order."
    }
   ]
  },
@@ -595,7 +613,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks/Blocks) Put one core from the Void to this Spirit."
    }
   ],
   "fxComplete": false,
@@ -671,7 +690,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (Either Attack Step) When you add core from the Void via Core Charge or an effect, once per turn, this Spirit can refresh."
    },
    {
     "trigger": "ATTACKS",
@@ -691,7 +711,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV3] (When Attacks) You can return an opposing Cost 6 or more Spirit to the decktop. When you've done so, this Spirit refreshes."
    }
   ],
   "fxComplete": false,
@@ -783,7 +804,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) By sending one core from any opposing Grandwalker Nexus to the Void, draw one card."
    }
   ]
  },
@@ -818,7 +840,8 @@
       "n": 1,
       "to": "anyNexus"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed by the Opponent) Put one core from the Void to one Nexus/Grandwalker Nexus you control."
    }
   ]
  },
@@ -1054,7 +1077,8 @@
       "max": 15
      }
     ],
-    "once": true
+    "once": true,
+    "raw": "{{gs|3}} [LV1][LV2] (Your Main Step) (Once per turn, send three cores from this Nexus to the Void) Put a core from the Void to your Reserve."
    },
    {
     "trigger": "ACTIVATE",
@@ -1229,7 +1253,8 @@
     ],
     "lv": [
      2
-    ]
+    ],
+    "raw": "[LV2] Holy Life (When Attacks) When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
    },
    {
     "trigger": "STATIC",
@@ -1277,7 +1302,8 @@
        9
       ]
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Ignoring the cost of Braves, destroy opposing Cost 1/3/5/7/9 Spirits, one of each."
    },
    {
     "trigger": "STATIC",
@@ -1467,7 +1493,8 @@
       ],
       "ask": true
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) By heavy exhausting an opposing Spirit, this Spirit refreshes. heb"
    }
   ],
   "contractAdvent": {

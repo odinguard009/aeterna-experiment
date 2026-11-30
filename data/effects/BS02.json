@@ -37,7 +37,8 @@
       "state": "refreshed",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) This Spirit can target and attack an opposing refreshed Spirit."
    }
   ]
  },
@@ -63,7 +64,8 @@
       "do": "BP_PLUS",
       "n": 2000
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) This Spirit gains +2000 BP."
    }
   ],
   "fxComplete": true
@@ -85,7 +87,8 @@
       "do": "DESTROY",
       "bpEqSelf": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) You may destroy target spirit with the same BP as this spirit's BP."
    }
   ]
  },
@@ -132,7 +135,8 @@
       "do": "BP_PLUS",
       "n": 1000
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) This Spirit gains +1000 BP."
    }
   ],
   "fxComplete": true
@@ -150,7 +154,8 @@
       "do": "BP_PLUS",
       "n": 4000
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) This spirit gets +4000BP until end of turn."
    }
   ],
   "fxComplete": false,
@@ -176,7 +181,8 @@
       "each": 1,
       "blockerOnly": true
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) If this spirit is blocked, you may move 1 core from the blocking spirit to its owner's reserve."
    }
   ]
  },
@@ -195,7 +201,8 @@
     ],
     "lv": [
      2
-    ]
+    ],
+    "raw": "[LV2] Curse (When Attacks) Destroy an opposing Spirit that blocked when the battle resolves at the end of battle."
    }
   ],
   "fxComplete": true
@@ -216,7 +223,8 @@
       "targets": 1,
       "each": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Move 1 core from target spirit your opponent controls to its owner's Reserve."
    }
   ]
  },
@@ -235,7 +243,8 @@
        3
       ]
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) This Spirit can't be blocked by LV3 Spirits."
    },
    {
     "trigger": "ATTACKS",
@@ -250,7 +259,8 @@
        3
       ]
      }
-    ]
+    ],
+    "raw": "[LV3] (When Attacks) This Spirit can't be blocked by LV2/LV3 Spirits."
    }
   ],
   "fxComplete": true
@@ -270,7 +280,8 @@
        1
       ]
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) This Spirit can't be blocked by LV1 Spirits."
    },
    {
     "trigger": "ATTACKS",
@@ -285,7 +296,8 @@
        2
       ]
      }
-    ]
+    ],
+    "raw": "[LV3] (When Attacks) This Spirit can't be blocked by LV1/LV2 Spirits."
    }
   ],
   "fxComplete": true
@@ -306,7 +318,8 @@
     "lv": [
      2,
      3
-    ]
+    ],
+    "raw": "[LV2][LV3] Curse (When Attacks) Destroy an opposing Spirit that blocked when the battle resolves at the end of battle."
    },
    {
     "trigger": "DESTROYED",
@@ -317,7 +330,8 @@
      {
       "do": "SELF_TO_HAND"
      }
-    ]
+    ],
+    "raw": "[LV3] (When Destroyed) Return this Spirit to your Hand."
    }
   ],
   "fxComplete": true
@@ -346,7 +360,8 @@
        "state": "refreshed"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) This spirit gets +1000 BP for each unexhausted spirit your opponent controls until end of turn."
    }
   ]
  },
@@ -365,7 +380,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Gain 1 core on this spirit."
    }
   ],
   "fxComplete": true
@@ -404,7 +420,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You may deploy target white or green nexus card from your Trash without paying its cost."
    }
   ]
  },
@@ -422,7 +439,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Put two cores from the Void to your Reserve."
    }
   ],
   "fxComplete": true
@@ -449,7 +467,8 @@
       "from": "hand",
       "noFx": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can summon a Green Spirit card from your Hand, without paying the cost. However, any (When Summoned) effects of the Spirit summoned by this effect do not activate."
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -462,7 +481,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) When this Spirit's attack reduces the opposing Life, put a core from the Void to your Reserve."
    }
   ],
   "fxComplete": true
@@ -482,7 +502,8 @@
      {
       "do": "VOID_TO_RESERVE_LOST"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed) Gain cores in your Reserve equal to the number of cores that were on this spirit when it was destroyed."
    }
   ]
  },
@@ -526,7 +547,8 @@
       "do": "BP_PLUS",
       "n": 2000
      }
-    ]
+    ],
+    "raw": "[LV2] (When Blocks) This spirit gains +2000BP until end of turn."
    }
   ],
   "fxComplete": true
@@ -577,7 +599,8 @@
       "do": "REFRESH_SPIRIT",
       "self": true
      }
-    ]
+    ],
+    "raw": "[LV2] (During Opponent's Battle Phase) Each time this spirit defeats a spirit, if this spirit is exhausted, refresh this spirit."
    }
   ]
  },
@@ -637,7 +660,8 @@
       "do": "BP_PLUS",
       "n": 2000
      }
-    ]
+    ],
+    "raw": "[LV2] (When Blocks) This Spirit gains +2000 BP."
    }
   ],
   "fxComplete": true
@@ -705,7 +729,8 @@
       "n": 1,
       "to": "eachNexus"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Put a core from the Void each to every Nexus you control."
    }
   ],
   "fxComplete": false,
@@ -732,7 +757,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Battles) At the end of battle, destroy this Spirit."
    }
   ],
   "fxComplete": true
@@ -754,7 +780,8 @@
       "n": 2,
       "toSelf": true
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (Opponent's Battle Phase) At start of the Phase, you may move 2 cores from your Trash to this spirit."
    }
   ]
  },
@@ -775,7 +802,8 @@
        "color": "yellow"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Refresh a Yellow Spirit you control."
    }
   ],
   "fxComplete": true
@@ -795,7 +823,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can exhaust an opposing Spirit."
    }
   ],
   "fxComplete": true
@@ -843,7 +872,8 @@
        "color": "white"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can deploy a White Nexus card from your Hand, without paying the cost."
    }
   ]
  },
@@ -869,7 +899,8 @@
        "color": "purple"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can deploy a Purple Nexus card from your Hand, without paying the cost."
    }
   ]
  },
@@ -892,7 +923,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": false
-    }
+    },
+    "raw": "[LV2][LV3] All your Cost 2 Spirits are treated as \"Arcana\"-named."
    }
   ],
   "fxComplete": false,
@@ -958,7 +990,8 @@
       },
       "anyType": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Return a Magic card from your Trash to the Hand."
    }
   ],
   "fxComplete": true
@@ -979,7 +1012,8 @@
        "keyword": "Awaken"
       }
      }
-    ]
+    ],
+    "raw": "[LV1] (Opposing Start Step) Refresh a Spirit with Awaken you control."
    },
    {
     "trigger": "OPP_START_STEP",
@@ -994,7 +1028,8 @@
        "keyword": "Awaken"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (Opposing Start Step) Refresh every Spirit with Awaken you control."
    }
   ]
  },

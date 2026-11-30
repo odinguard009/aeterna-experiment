@@ -13,7 +13,8 @@
       "do": "DESTROY",
       "coresLe": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Destroy an opposing Spirit with one core on it."
    }
   ],
   "fxComplete": true
@@ -58,7 +59,8 @@
       "do": "BP_PLUS",
       "n": 3000
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) This spirit gets +3000BP until end of turn."
    },
    {
     "trigger": "DESTROYED",
@@ -76,7 +78,8 @@
        "symbolsGe": 2
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed) Your spirits with 2 or more gems get +5000BP until end of turn."
    }
   ],
   "fxComplete": true
@@ -94,7 +97,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] Curse (During Your Battle Phase) Each time this spirit is blocked, destroy the spirit that blocked this spirit at End of Battle Step."
    }
   ],
   "fxComplete": true
@@ -142,7 +146,8 @@
        "Green"
       ]
      }
-    ]
+    ],
+    "raw": "[LV1] (When Attacks) This Spirit can't be blocked by Green Spirits."
    },
    {
     "trigger": "ATTACKS",
@@ -157,7 +162,8 @@
        "Blue"
       ]
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) This Spirit can't be blocked by White/Blue Spirits."
    },
    {
     "trigger": "ATTACKS",
@@ -172,7 +178,8 @@
        "Yellow"
       ]
      }
-    ]
+    ],
+    "raw": "[LV3] (When Attacks) This Spirit can't be blocked by Red/Yellow Spirits."
    }
   ],
   "fxComplete": true
@@ -190,7 +197,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Battles) When only the opposing Spirit is destroyed, put a core from the Void to your Reserve."
    }
   ],
   "fxComplete": true
@@ -386,7 +394,8 @@
       "do": "BP_PLUS",
       "n": 3000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Blocks) This Spirit gains +3000 BP."
    }
   ],
   "fxComplete": false,
@@ -418,7 +427,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (Either Attack Step) when your Cost 2 Spirits are destroyed, draw a card."
    }
   ]
  },
@@ -448,7 +458,8 @@
       "from": "hand",
       "noFx": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can summon an \"Imaginary Beast\" family Spirit card from your Hand, without paying the cost. However, any (When Summoned) effects of the Spirit summoned by this effect can't activate."
    },
    {
     "trigger": "ATTACKS",
@@ -460,7 +471,8 @@
     "lv": [
      2,
      3
-    ]
+    ],
+    "raw": "[LV2][LV3] Brilliance (When Attacks) At the end of the battle, return every Magic card you used during this battle to your Hand."
    }
   ],
   "fxComplete": true
@@ -480,7 +492,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Crush (When Attacks) Move cards from the top of your opponent's Deck to their Trash equal to this spirits LV."
    }
   ],
   "fxComplete": false,
@@ -501,7 +514,8 @@
       "do": "DESTROY",
       "costLe": 1
      }
-    ]
+    ],
+    "raw": "[LV1] (When Attacks) Destroy an opposing Cost 1 or less Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -513,7 +527,8 @@
       "do": "DESTROY_EVERY",
       "costLe": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Destroy every Cost 1 or less Spirit."
    }
   ],
   "fxComplete": true
@@ -558,7 +573,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Start Step) If you control an \"Evil Shadow\" spirit, exhaust target unexhausted spirit your opponent controls."
    }
   ]
  },

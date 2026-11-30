@@ -56,7 +56,8 @@
       "n": 6000,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (Your Attack Step) When your \"Pentan\"-named Spirit attacks, during this turn, give an opposing Spirit -6000 BP. Destroy the Spirits whose BP are brought to 0 by this effect."
    }
   ]
  },

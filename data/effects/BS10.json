@@ -36,7 +36,8 @@
       "do": "DESTROY",
       "bpEqSelf": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing Spirit with the same BP as this Spirit."
    }
   ],
   "fxComplete": true
@@ -97,7 +98,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Return a Spirit card/Brave card from your Trash to the Hand."
    }
   ]
  },
@@ -137,7 +139,8 @@
       "all": true,
       "bpLe": 3000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Destroy all opposing Spirits with 3000BP or less."
    },
    {
     "trigger": "ATTACKS",
@@ -149,7 +152,8 @@
       "do": "DESTROY",
       "bpLe": 5000
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Destroy an opposing Spirit with 5000BP or less."
    }
   ],
   "fxComplete": true
@@ -169,7 +173,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card."
    }
   ],
   "fxComplete": true
@@ -234,7 +239,8 @@
       "n": 3,
       "nexus": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Exhaust up to a total of three opposing Spirits/Nexuses."
    }
   ]
  },
@@ -257,7 +263,8 @@
        "family": "Astral Soul"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) For each \"Astral Soul\" family Spirit you control, send a core from any opposing Spirit to their Reserve."
    }
   ]
  },
@@ -277,7 +284,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Battles) Put a core from the Void to this Spirit."
    }
   ],
   "fxComplete": true
@@ -296,7 +304,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Exhaust an opposing Spirit."
    }
   ],
   "fxComplete": true
@@ -322,7 +331,8 @@
       "n": 1,
       "oppChooses": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] {{ww|1}} (When Attacks) When this Spirit is blocked, the opponent exhausts a Spirit they control."
    }
   ]
  },
@@ -340,7 +350,8 @@
     "per": {
      "type": "Spirit",
      "family": "Shellman"
-    }
+    },
+    "raw": "[LV1][LV2] For each \"Shellman\" family Spirit you control, this Spirit gains +2000 BP."
    }
   ],
   "fxComplete": true
@@ -362,7 +373,8 @@
       "do": "BP_PLUS",
       "n": 3000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Blocks) This Spirit gains +3000 BP."
    },
    {
     "trigger": "STATIC",
@@ -400,7 +412,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Blocks) Put a core from the Void to this Spirit."
    }
   ],
   "fxComplete": true
@@ -431,7 +444,8 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Return one opposing Spirit to the Hand."
    },
    {
     "trigger": "ALLY_LOST",
@@ -491,7 +505,8 @@
       "do": "BP_PLUS",
       "n": 5000
      }
-    ]
+    ],
+    "raw": "[LV2] (When Blocks) This Spirit gains +5000 BP."
    }
   ],
   "fxComplete": true
@@ -515,7 +530,8 @@
       "bpLe": 4000,
       "all": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Return every 4000 BP or less Spirit to the Hand."
    }
   ]
  },
@@ -552,7 +568,8 @@
     "per": {
      "type": "Spirit",
      "family": "Flying Fish"
-    }
+    },
+    "raw": "[LV1][LV2][LV3] This Spirit gains +1000 BP for every \"Flying Fish\" family Spirit you control."
    }
   ],
   "fxComplete": true
@@ -576,7 +593,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Battles) At the end of battle, destroy this Spirit."
    }
   ],
   "fxComplete": true
@@ -597,7 +615,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] Brilliance (When Attacks) At the end of battle, return every Magic card you used during this battle to your Hand."
    },
    {
     "trigger": "DESTROYED",
@@ -613,7 +632,8 @@
        "keyword": "Assault"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed) Return one opposing Spirit with Assault to the deckbottom."
    }
   ],
   "fxComplete": true
@@ -641,7 +661,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Either Attack Step) When your Cost 2 Spirits are destroyed, draw a card."
    }
   ]
  },
@@ -663,7 +684,8 @@
       },
       "anyType": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Return a Magic card from your Trash to the Hand."
    },
    {
     "trigger": "STATIC",
@@ -674,7 +696,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] This Spirit gains +1000 BP for each card in your Hand."
    }
   ],
   "fxComplete": true
@@ -782,7 +805,8 @@
       "do": "MILL_OPP",
       "n": 12
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Discard 12 cards from the opposing decktop."
    }
   ]
  },
@@ -803,7 +827,8 @@
       "n": 2000,
       "to": "own"
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) During this turn, give all your Spirits +2000 BP."
    },
    {
     "trigger": "ATTACKS",
@@ -813,7 +838,8 @@
       "total": 3000
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "[When Braved] (When This Spirit Brave Attacks) Destroy any number of opposing Spirits up to a total of 3000 BP."
    }
   ],
   "fxComplete": true
@@ -869,7 +895,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Draw a card."
    },
    {
     "trigger": "ATTACKS",
@@ -879,7 +906,8 @@
       "exhaustedOnly": true
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "When Braved (When Attacks) Destroy an opposing exhausted Spirit."
    }
   ],
   "fxComplete": true
@@ -923,7 +951,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Put a core from the Void to your Reserve."
    },
    {
     "trigger": "BATTLE_WIN",
@@ -932,7 +961,8 @@
       "do": "REFRESH"
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "When Braved (When Battles) When only the opposing Spirit is destroyed by comparing BP, refresh this Spirit."
    }
   ],
   "fxComplete": true
@@ -952,7 +982,8 @@
       "n": 1
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "When Braved (When Brave Attacks) Exhaust an opposing Spirit."
    }
   ],
   "fxComplete": true
@@ -988,7 +1019,8 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Return an opposing Spirit to the Hand."
    }
   ],
   "fxComplete": false,
@@ -1085,7 +1117,8 @@
       "n": 1
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "When Braved Holy Life (When Brave Attacks) When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
    }
   ],
   "fxComplete": true
@@ -1188,7 +1221,8 @@
       "to": "hand",
       "kind": "nexus"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your Start Step) Return an opposing Nexus to the Hand."
    },
    {
     "trigger": "OPP_DRAWS",
@@ -1205,7 +1239,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Opposing Turn) When the opponent draws cards outside of Draw Step, you can draw a card."
    }
   ]
  },
@@ -1628,7 +1663,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (Opposing Attack Step) When an opposing Spirit attacks, refresh this Spirit."
    }
   ],
   "fxComplete": false,

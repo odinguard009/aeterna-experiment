@@ -22,7 +22,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) By setting a card with Burst effect from your Hand, draw a card."
    },
    {
     "trigger": "STATIC",

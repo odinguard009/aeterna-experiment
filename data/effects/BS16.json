@@ -16,7 +16,8 @@
        "burstSet": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) When you have a Burst set, destroy an opposing 3000 BP or less Spirit."
    }
   ],
   "fxComplete": true
@@ -38,7 +39,8 @@
       "state": "refreshed",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) You can target and attack an opposing refreshed Spirit."
    }
   ]
  },
@@ -77,7 +79,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV2][LV3] Flash - (Either Attack Step) By sending two cores from this Spirit to your Trash, destroy an opposing 4000 BP or less Spirit."
    }
   ],
   "fxComplete": false,
@@ -109,7 +112,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) By sending a core from your Life to the Void, destroy an opposing 6000 BP or less Spirit."
    }
   ]
  },
@@ -133,7 +137,8 @@
       },
       "from": "trash"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can summon a \"Kinkokaku\" from your Trash, without paying the cost."
    }
   ]
  },
@@ -163,7 +168,8 @@
       "do": "DRAW_TO",
       "n": 3
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Draw until your Hand has three cards."
    },
    {
     "trigger": "DESTROYED",
@@ -181,7 +187,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed) Return a \"Great General\"/\"Zombie\" family Spirit card from your Trash to your Hand."
    }
   ]
  },
@@ -208,7 +215,8 @@
       "do": "DRAW",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Draw 2 cards from your deck."
    }
   ],
   "fxComplete": true
@@ -233,7 +241,8 @@
        "family": "Spiritual Beast"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) For each \"Spiritual Beast\" family Spirit you control, send a core from one opposing Spirit to the Reserve."
    }
   ]
  },
@@ -263,7 +272,8 @@
       "n": 1,
       "coresLe": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Exhaust an opposing Spirit with 1 core on it."
    }
   ]
  },
@@ -289,7 +299,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) When summoned during (Either Attack Step), put a core from the Void to your Reserve."
    }
   ]
  },
@@ -390,7 +401,8 @@
       "do": "BP_PLUS",
       "n": 10000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) This Spirit gains +10000 BP."
    }
   ],
   "fxComplete": false,
@@ -445,7 +457,8 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Return an opposing Spirit to the Hand."
    }
   ],
   "fxComplete": true
@@ -551,7 +564,8 @@
        "type": "Spirit"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed) For each \"Magician\" family Spirit you control, draw a card. (Max.4)"
    }
   ]
  },
@@ -580,7 +594,8 @@
       "do": "DESTROY",
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Destroy an opposing Cost 3 or less Spirit."
    }
   ],
   "fxComplete": true
@@ -604,7 +619,8 @@
        "side": "opp"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) For each card in the opposing Hand, this Spirit gets +1000 BP."
    }
   ]
  },
@@ -627,7 +643,8 @@
       },
       "rest": "trash"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal four cards from your decktop. Among them, add a Nexus card to your Hand. Discard the remaining cards."
    }
   ],
   "fxComplete": true
@@ -688,7 +705,8 @@
       "allTargets": true,
       "each": 1
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Send 1 core each from all opposing Spirits to the Reserve."
    },
    {
     "trigger": "ATTACKS",
@@ -698,7 +716,8 @@
       "do": "DESTROY",
       "coresLe": 2
      }
-    ]
+    ],
+    "raw": "[When Braved] (When This Spirit Brave Attacks) Destroy an opposing Spirit with 2 or less cores on it."
    }
   ]
  },
@@ -718,7 +737,8 @@
       "n": 1
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "[When Braved] (When Battles) When only the opposing Spirit is destroyed by comparing BP, send a core from the opposing life to the Reserve."
    }
   ],
   "fxComplete": true
@@ -749,7 +769,8 @@
       "do": "CANT_BLOCK_OPP"
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "[When Braved] (When This Spirit Brave Attacks) Target an opposing Spirit. During this battle, that Spirit can't block."
    }
   ],
   "fxComplete": true

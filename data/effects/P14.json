@@ -32,7 +32,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Destroy an opposing 3000 BP or less Spirit. If you control any Ultimate, instead, destroy an opposing 5000 BP or less Spirit."
    }
   ]
  },
@@ -55,7 +56,8 @@
       "Imp",
       "Blade Beast"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] All your \"Diva\"/\"Imp\"/\"Blade Beast\" family Spirits get +1000 BP."
    }
   ]
  },
@@ -89,7 +91,8 @@
       "do": "BP_PLUS",
       "n": 10000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) This Spirit gains +10000 BP."
    }
   ]
  }

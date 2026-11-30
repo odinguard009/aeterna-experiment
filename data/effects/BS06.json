@@ -20,7 +20,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) During this turn, every \"Terra Dragon\" family Spirit you control gains +1000 BP."
    }
   ]
  },
@@ -84,7 +85,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV2][LV3] (Your Attack Step) All your Spirits with Clash gain +1000 BP"
    },
    {
     "trigger": "STATIC",
@@ -142,7 +144,8 @@
        "family": "Terra Dragon"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) For each \"Terra Dragon\" family Spirit you control, this Spirit gains +1000 BP."
    }
   ],
   "fxComplete": true
@@ -161,7 +164,8 @@
       "do": "BP_PLUS",
       "n": 4000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) This Spirit gains +4000 BP."
    }
   ],
   "fxComplete": true
@@ -190,7 +194,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV2][LV3] (Your Attack Step) When only the opposing Spirit is destroyed by your Spirit with Clash via BP comparison, refresh this Spirit."
    }
   ],
   "fxComplete": false,
@@ -226,7 +231,8 @@
       "do": "DESTROY",
       "bpLe": 4000
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing 4000 BP or less Spirit."
    }
   ],
   "fxComplete": true
@@ -248,7 +254,8 @@
       "each": 1,
       "keepOne": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Send a core from any opposing Spirits to the Reserve. This effect cannot bring the cores on the opposing Spirit to 0."
    }
   ]
  },
@@ -268,7 +275,8 @@
     "lv": [
      2,
      3
-    ]
+    ],
+    "raw": "[LV2][LV3] Curse (When Attacks) Destroy an opposing Spirit that blocked when the battle resolves at the end of battle."
    }
   ],
   "fxComplete": true
@@ -288,7 +296,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card."
    }
   ],
   "fxComplete": true
@@ -310,7 +319,8 @@
       "each": 1,
       "untilOne": true
      }
-    ]
+    ],
+    "raw": "[LV1] [LV2] (When Summoned) Move all but 1 core from target spirit your opponent controls to it's owner's reserve."
    }
   ]
  },
@@ -330,7 +340,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Battles) Draw a card."
    }
   ],
   "fxComplete": true
@@ -351,7 +362,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] The cost of all \"Vanity Deity\" family Spirit cards in your Hand becomes 6."
    },
    {
     "trigger": "ATTACKS",
@@ -368,7 +380,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Return a \"Zombie\" family Spirit card from your Trash to the Hand."
    },
    {
     "trigger": "STATIC",
@@ -380,7 +393,8 @@
     "per": {
      "type": "Spirit",
      "family": "Zombie"
-    }
+    },
+    "raw": "[LV2] For each \"Zombie\" family Spirit you control, this Spirit gains +1000 BP."
    }
   ],
   "fxComplete": true
@@ -400,7 +414,8 @@
       "do": "DESTROY",
       "coresLe": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing Spirit with two cores or less on it."
    }
   ],
   "fxComplete": false,
@@ -428,7 +443,8 @@
       "n": 1000,
       "to": "own"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Destroyed) During this turn, give all your Spirits +1000 BP."
    }
   ],
   "fxComplete": true
@@ -453,7 +469,8 @@
       "n": 1,
       "oppChooses": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] Windstorm: 1 (When Attacks) When this Spirit is blocked, the opponent exhausts one Spirit they control."
    }
   ]
  },
@@ -473,7 +490,8 @@
       "n": 1,
       "to": "anySpirit"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Put a core from the Void to any of your Spirit."
    }
   ],
   "fxComplete": true
@@ -491,7 +509,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Put a core from the Void to your Reserve."
    }
   ],
   "fxComplete": true
@@ -511,7 +530,8 @@
       "n": 1,
       "to": "anySpirit"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to any Spirit you control."
    }
   ],
   "fxComplete": true
@@ -535,7 +555,8 @@
       "n": 1,
       "oppChooses": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) When this Spirit is blocked, the opponent exhausts one Spirit they control."
    },
    {
     "trigger": "ATTACKS",
@@ -551,7 +572,8 @@
        "family": "Plant Spirit"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) This Spirit gains +1000 BP for each \"Plant Spirit\" family Spirit you control."
    }
   ],
   "fxComplete": true
@@ -571,7 +593,8 @@
       "do": "OPP_DISCARD",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Your opponent discards 1 card."
    }
   ],
   "fxComplete": true
@@ -596,7 +619,8 @@
       "n": 2,
       "oppChooses": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) When this Spirit is blocked, the opponent exhausts two Spirits they control."
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -609,7 +633,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV3] (When Attacks) When this Spirit's attack reduces the opposing Life, exhaust an opposing Spirit."
    }
   ],
   "fxComplete": true
@@ -657,7 +682,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Blocks) Put a core from the Void onto this Spirit."
    }
   ],
   "fxComplete": true
@@ -710,7 +736,8 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV2] (Either Attack Step) When the opponent uses a Cost 4/5 Magic effect, return an opposing Spirit to the Hand."
    }
   ],
   "fxComplete": true
@@ -734,7 +761,8 @@
        "state": "exhausted"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Blocks) For each exhausted Spirit you control, this Spirit gains +1000 BP."
    }
   ]
  },
@@ -780,7 +808,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Blocks) Return an opposing \"Flying Fang\" family Spirit that this Spirit blocks to the Hand."
    }
   ],
   "fxComplete": true
@@ -800,7 +829,8 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Return an opposing Spirit to the Hand."
    }
   ],
   "fxComplete": false,
@@ -838,7 +868,8 @@
       "do": "BP_PLUS",
       "n": 4000
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Blocks) This Spirit gains +4000 BP."
    }
   ],
   "fxComplete": true
@@ -860,7 +891,8 @@
        "keyword": "Brilliance"
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Destroyed) Refresh target exhausted spirit you control with Brilliance."
    }
   ]
  },
@@ -889,7 +921,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) By putting a Magic card from your Hand face-up onto the Removed Zone, draw a card."
    }
   ]
  },
@@ -912,7 +945,8 @@
        "name": "Arcana"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV2] (When Attacks) For each \"Arcana\"-named Spirit you control, this Spirit gains +1000 BP."
    },
    {
     "trigger": "ATTACKS",
@@ -923,7 +957,8 @@
     ],
     "lv": [
      3
-    ]
+    ],
+    "raw": "[LV3] Brilliance (When Attacks) At the end of the battle, return every Magic card you used during this battle to your Hand."
    }
   ],
   "fxComplete": true
@@ -954,7 +989,8 @@
      {
       "do": "EXHAUST_SELF"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Exhaust this Spirit."
    },
    {
     "trigger": "STATIC",
@@ -1011,7 +1047,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] Give all your \"Artificial Soldier\" family Spirits +1000 BP."
    },
    {
     "trigger": "ALLY_BATTLE_WIN",
@@ -1050,7 +1087,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard cards from the opposing decktop equal to this Spirit's level."
    }
   ],
   "fxComplete": true
@@ -1081,7 +1119,8 @@
        "selfLvGe": 2
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) When this Spirit's Crush discards any Spirit card, destroy an opposing Cost 3 or less Spirit."
    }
   ],
   "fxComplete": true
@@ -1102,7 +1141,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] The cost of all \"Vanity Deity\" family Spirit cards in your Hand becomes 6."
    },
    {
     "trigger": "SUMMONED",
@@ -1116,7 +1156,8 @@
       "costIs": 4,
       "opposing": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Destroy every opposing Cost 4 Spirit."
    },
    {
     "trigger": "STATIC",
@@ -1128,7 +1169,8 @@
     "per": {
      "type": "Spirit",
      "family": "Fighting Spirit"
-    }
+    },
+    "raw": "[LV2] This Spirit gains +1000 BP for each \"Fighting Spirit\" family Spirit you control."
    }
   ],
   "fxComplete": true
@@ -1147,7 +1189,8 @@
       "do": "DESTROY_EVERY",
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Destroy every Cost 3 or less Spirit."
    }
   ],
   "fxComplete": true
@@ -1171,7 +1214,8 @@
       "do": "DISCARD_HAND",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your Draw Step) Increase the amount of cards you draw by +1. After you draw, discard a card from your Hand."
    },
    {
     "trigger": "STATIC",
@@ -1204,7 +1248,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] When your Life is reduced by opposing Spirits, put a core from the Void to your Reserve."
    },
    {
     "trigger": "END_STEP",
@@ -1216,7 +1261,8 @@
       "do": "REFRESH_SPIRIT",
       "all": true
      }
-    ]
+    ],
+    "raw": "[LV2] (Your End Step) Refresh all your Spirits."
    }
   ],
   "fxComplete": true
@@ -1235,7 +1281,8 @@
      {
       "do": "TRASH_TO_RESERVE"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Opposing Start Step) Send all cores from your Trash to your Reserve."
    },
    {
     "trigger": "START_STEP",
@@ -1248,7 +1295,8 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Start Step) Return an opposing Spirit to the Hand."
    }
   ]
  },

@@ -50,7 +50,8 @@
       "rest": "bottom",
       "diffName": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Reveal three cards from your decktop. Among them, add a \"ZEZTZ\" family Spirit card with a name different to this Spirit's to the Hand. Return any remaining cards to the deckbottom in any order."
    }
   ],
   "fxComplete": true
@@ -120,7 +121,8 @@
        4
       ]
      }
-    ]
+    ],
+    "raw": "[LV2] (During Attack) This Spirit gains +2000 BP."
    },
    {
     "trigger": "STATIC",
@@ -188,7 +190,8 @@
        "viaFormChange": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) If summoned via Form Change, target two opposing Spirits. Send a core, besides (Soul Core), from each of them to the Reserve."
    }
   ]
  },
@@ -216,7 +219,8 @@
        "viaFormChange": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Draw a card. If summoned via Form Change, draw two cards instead."
    }
   ],
   "fxComplete": true
@@ -278,7 +282,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) You can show a \"ZEZTZ\" family card from the Hand to the opponent and return it to the deckbottom. If returned, target an opposing Cost 5 or less Spirit. Send a core, besides (Soul Core), from it to the Reserve."
    }
   ],
   "fxComplete": true
@@ -489,7 +494,8 @@
        "prev": false
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target an opposing Spirit with one core on it. Destroy it. When summoned via Form Change, the targeting number of cores become two or less instead."
    }
   ],
   "fxComplete": true
@@ -527,7 +533,8 @@
        9
       ]
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) Target an opposing Spirit. Send a core, besides (Soul Core), from it to the Reserve."
    },
    {
     "trigger": "ATTACKS",
@@ -540,7 +547,8 @@
       "targets": 1,
       "each": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) Target an opposing Spirit. Send a core, besides (Soul Core), from it to the Reserve."
    }
   ],
   "fxComplete": true

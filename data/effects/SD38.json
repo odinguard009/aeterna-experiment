@@ -15,7 +15,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Put a core from the Void to your Reserve."
    },
    {
     "trigger": "DESTROYED",
@@ -31,7 +32,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Destroyed by the Opponent) Exhaust an opposing Spirit/Ultimate."
    }
   ]
  }

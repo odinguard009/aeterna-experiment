@@ -43,7 +43,8 @@
       "do": "DESTROY_ANY_SYMBOLS",
       "symbolsLe": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) You can draw two cards. {{Six Heaven Rush|3}} (Activate if you have three or more symbol colors) You can return a \"Heavenly Demon King\"/\"Vassal\" family Spirit card from your Trash to the Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -57,7 +58,8 @@
       "do": "DRAW",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) You can draw two cards. {{Six Heaven Rush|3}} (Activate if you have three or more symbol colors) You can return a \"Heavenly Demon King\"/\"Vassal\" family Spirit card from your Trash to the Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -80,7 +82,8 @@
        "type": "Spirit"
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) You can draw two cards. {{Six Heaven Rush|3}} (Activate if you have three or more symbol colors) You can return a \"Heavenly Demon King\"/\"Vassal\" family Spirit card from your Trash to the Hand."
    }
   ]
  },
@@ -100,7 +103,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can draw a card. Then, (Once per Turn: Same Name), if you control any LV2 \"Contracter Dairokuten Maou\", you can draw a card."
    },
    {
     "trigger": "SUMMONED",
@@ -119,7 +123,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can draw a card. Then, (Once per Turn: Same Name), if you control any LV2 \"Contracter Dairokuten Maou\", you can draw a card."
    },
    {
     "trigger": "STATIC",
@@ -153,7 +158,8 @@
       "do": "OPP_RESERVE_CORES_TO_TRASH",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) When your \"God-Sechs\" attacks, you can send a core from the opposing Reserve to the Trash."
    }
   ]
  },
@@ -273,7 +279,8 @@
       "do": "DRAW",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can draw two cards."
    }
   ],
   "burst": {
@@ -480,7 +487,8 @@
       8,
       9
      ]
-    }
+    },
+    "raw": "[LV1][LV2] Every originally Cost 8/9 \"HeavenlyDemonKing God-Sechs\" in your Hand/Trash becomes Cost 6."
    },
    {
     "trigger": "STATIC",
@@ -584,7 +592,8 @@
       "do": "VOID_TO_TRASH",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can put a core from the Void to your Trash. Then, (Once per Turn: Same Name), if you control any LV2 \"Contracter Dairokuten Maou\", you can put a core from the Void to this Spirit."
    },
    {
     "trigger": "SUMMONED",
@@ -604,7 +613,8 @@
       "to": "self",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can put a core from the Void to your Trash. Then, (Once per Turn: Same Name), if you control any LV2 \"Contracter Dairokuten Maou\", you can put a core from the Void to this Spirit."
    },
    {
     "trigger": "STATIC",
@@ -851,7 +861,8 @@
       "do": "DISCARD_HAND",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Draw Step) You draw +1 card. After you draw, discard a card from your Hand. If you have six counters or more, and your Hand is five or less, you can discard -1 card for this effect."
    },
    {
     "trigger": "DRAW_STEP",
@@ -868,7 +879,8 @@
       "do": "DISCARD_HAND",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Draw Step) You draw +1 card. After you draw, discard a card from your Hand. If you have six counters or more, and your Hand is five or less, you can discard -1 card for this effect."
    }
   ]
  },
@@ -1135,7 +1147,8 @@
       "max": 15,
       "fresh": true
      }
-    ]
+    ],
+    "raw": "{{gs|2}} [LV1][LV2] Flash - (Either Attack Step) (Once per turn, send two cores from this Nexus to the Void) For each symbol color you have, send a core from an opposing Spirit to the Reserve."
    },
    {
     "trigger": "ALLY_SUMMONED",
@@ -1199,7 +1212,8 @@
       "do": "OPP_CORES_TO_RESERVE",
       "perSource": "ownSymColors"
      }
-    ]
+    ],
+    "raw": "{{gs|2}} [LV1][LV2] Flash - (Either Attack Step) (Once per turn, send two cores from this Nexus to the Void) For each symbol color you have, send a core from an opposing Spirit to the Reserve."
    },
    {
     "trigger": "STATIC",
@@ -1442,7 +1456,8 @@
       "do": "OPP_CORES_TO_TRASH",
       "total": 2
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks/Blocks) You can send two cores from the opposing Field to the Trash."
    },
    {
     "trigger": "BLOCKS",
@@ -1543,7 +1558,8 @@
       "do": "DRAW",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) You can draw two cards. {{Six Heaven Rush|4}} (Activate while you have four or more symbol colors) If there is (Soul Core) on this Spirit, you can destroy opposing Spirits/Grandwalker Nexuses, one of each."
    },
    {
     "trigger": "ATTACKS",
@@ -1561,7 +1577,8 @@
      {
       "do": "DESTROY_OPP_SPIRIT_AND_GW"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) You can draw two cards. {{Six Heaven Rush|4}} (Activate while you have four or more symbol colors) If there is (Soul Core) on this Spirit, you can destroy opposing Spirits/Grandwalker Nexuses, one of each."
    }
   ]
  },
@@ -1624,7 +1641,8 @@
       "to": "deckBottom"
      }
     ],
-    "alsoBlocks": false
+    "alsoBlocks": false,
+    "raw": "During Advent [LV3] (Your Turn) Every Spirit you control is unaffected by opposing Spirit/Nexus/Magic effects. {{Six Heaven Rush|6}} (Activate if you have six symbol colors) The symbols of your attacking Spirit are fixed as (Red Core) (Purple Core) (Green Core) (White Core) (Yellow Core) (Blue Core) (Red/Purple/Green/White/Yellow/Blue, one of each)."
    },
    {
     "trigger": "STATIC",

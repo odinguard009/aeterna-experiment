@@ -20,7 +20,8 @@
       "rest": "bottom",
       "diffName": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add to the Hand a Yellow Rise Spirit card with a card name different from this Spirit's. Return any remaining cards to the deckbottom in any order."
    }
   ],
   "fxComplete": true
@@ -54,7 +55,8 @@
       },
       "anyType": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) If you control any exhausted Yellow Rise Spirit, target a \"Sword Eye\" family Magic card in your Trash. Return it to your Hand."
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -71,7 +73,8 @@
       "do": "RESERVE_TO_LIFE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (During Attack) When this Spirit's attack reduces the opposing Life, if your Life is at two or less, send a core, besides (Soul Core), from your Reserve to the Life."
    }
   ]
  },
@@ -94,7 +97,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can use the Flash effect of a \"Sword Eye\" family Magic card from your Hand, without paying the cost."
    }
   ],
   "fxComplete": true
@@ -115,7 +119,8 @@
       "n": 2000,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
    },
    {
     "trigger": "ACTIVATE",
@@ -138,7 +143,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (During Attack) {{Invoke|Flash}} (Once Per Turn) Use the Flash effect of a \"Sword Eye\" family Magic card from your Hand, without paying the cost."
    }
   ],
   "fxComplete": true
@@ -175,7 +181,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Attacks) Besides \"Rei-Ohba\", you can discard a \"Sword Eye\" family card from your Hand. If you discarded, during this turn, give all your Spirits +3000 BP."
    },
    {
     "trigger": "STATIC",
@@ -188,7 +195,8 @@
     },
     "lv": [
      2
-    ]
+    ],
+    "raw": "[LV2] Give all your \"Rei-Ohba\" +3000 BP."
    }
   ]
  },
@@ -224,7 +232,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target an opposing 4000 BP or less Spirit. Return it to the Hand. Then, if you control any Yellow Rise Spirit with Yellow EX symbol, draw a card."
    }
   ]
  },
@@ -275,7 +284,8 @@
       "do": "LIFE_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (During Attack) (Once Per Turn) When only the opposing Spirit is destroyed via BP comparison, if there are two or more \"Sword Eye\" family Magic cards in your Trash, send an opposing Life to the Reserve."
    }
   ]
  },
@@ -319,7 +329,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (Your End Step) If you used any Yellow Rise Magic card this turn, you can target a \"Diva\" family Spirit you control. Refresh it."
    }
   ]
  },
@@ -376,7 +387,8 @@
       "kind": "spirit",
       "bpLe": 4000
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Either Attack Step) {{Invoke|Flash}} If you used any \"Sword Eye\" family Magic card this turn, exhaust this Nexus ▶ Target an opposing 4000 BP or less Spirit. Return it to the Hand."
    }
   ]
  },
@@ -505,7 +517,8 @@
        "type": "Magic"
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Summoned) Target a Yellow Rise Magic card in your Trash. Return it to the Hand."
    },
    {
     "trigger": "ACTIVATE",
@@ -531,7 +544,8 @@
       "n": 2000,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Your Attack Step) {{Invoke|Flash}} (Once Per Turn) If you used any Yellow Rise Magic card this turn, target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
    }
   ]
  },
@@ -553,7 +567,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Attacks) You can use the Flash effect of a \"Sword Eye\" family Magic card from your Hand, without paying the cost."
    },
    {
     "trigger": "ACTIVATE",
@@ -581,7 +596,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (During Attack) {{Invoke|Flash}} (Once Per Turn) Target an opposing Spirit. During this turn, give it -3000 BP. Then, if it has 0 BP, destroy it. For each \"Sword Eye\" family Magic card in your Trash, this BP- decreases 1000 further."
    }
   ],
   "mechanics": [

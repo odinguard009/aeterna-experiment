@@ -121,7 +121,8 @@
       "do": "DESTROY",
       "bpLeSelf": true
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing Spirit with BP equal or inferior to this Spirit's."
    },
    {
     "trigger": "SUMMONED",
@@ -161,7 +162,8 @@
        "type": "NexusBrave"
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing Spirit with BP equal or inferior to this Spirit's."
    }
   ],
   "fxComplete": true
@@ -304,7 +306,8 @@
       "targets": 1,
       "each": 2
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) By sending one core from any of your \"Contractor Nyx\" Grandwalker Nexus to the Void, during this turn, increase the LV cost of every opposing Cost 4 or less six-color Spirit/Nexus by +3."
    },
    {
     "trigger": "ATTACKS",
@@ -332,7 +335,8 @@
       ],
       "ask": true
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) By sending one core from any of your \"Contractor Nyx\" Grandwalker Nexus to the Void, during this turn, increase the LV cost of every opposing Cost 4 or less six-color Spirit/Nexus by +3."
    }
   ]
  },
@@ -381,7 +385,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "Flash - {{Mani|\"Contractor Nyx\" & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -415,7 +420,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned/Attacks) You can +1 core to a \"Contractor Nyx\" Grandwalker Nexus you control. When you've done so, you can discard two cards from the opposing Removed Zone, and when discards, you can draw a card. If the opposing Removed Zone has three or more colors, this \"Discard Removed Zone Effect\" can't be prevented by opposing effects."
    }
   ]
  },
@@ -458,7 +464,8 @@
       "do": "TURN_SUMMON_TAX",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) During this turn, increase the LV cost of every opposing Spirit/Ultimate by +1."
    },
    {
     "trigger": "OPP_START_ATTACK",
@@ -769,7 +776,8 @@
       "pay": false,
       "rest": "either"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Ignoring the cost of Braves, destroy an opposing Spirit/Ultimate with a cost equal or inferior to this Spirit's."
    },
    {
     "trigger": "ATTACKS",
@@ -782,7 +790,8 @@
       "do": "DESTROY",
       "costLeSelf": true
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Ignoring the cost of Braves, destroy an opposing Spirit/Ultimate with a cost equal or inferior to this Spirit's."
    }
   ],
   "residual": []
@@ -810,7 +819,8 @@
       "draw": 2,
       "discard": 2
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Main Step) (Once per Turn: Same Name) You can exhaust one of your \"Contractor Nuadha\" Grandwalker Nexuses. When you've done so, you can summon from your Trash a \"Scalostle\" family Brave card with a cost equal or inferior to your number of counters without paying the cost, directly braving it to your Spirit/Grandwalker Nexus."
    },
    {
     "trigger": "ACTIVATE",
@@ -832,7 +842,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Main Step) (Once per Turn: Same Name) You can exhaust one of your \"Contractor Nuadha\" Grandwalker Nexuses. When you've done so, you can summon from your Trash a \"Scalostle\" family Brave card with a cost equal or inferior to your number of counters without paying the cost, directly braving it to your Spirit/Grandwalker Nexus."
    }
   ]
  },
@@ -879,7 +890,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "Flash - {{Mani|\"Contractor Nuadha\" & C4 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -901,7 +913,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "During Brave [LV2][LV3] (When Attacks) Unless the opponent discards a Magic card from their Hand, once per turn, this Spirit refreshes."
    },
    {
     "trigger": "ATTACKS",
@@ -922,7 +935,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "During Brave [LV2][LV3] (When Attacks) Unless the opponent discards a Magic card from their Hand, once per turn, this Spirit refreshes."
    }
   ]
  },
@@ -1009,7 +1023,8 @@
       ],
       "ask": true
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) By +1 core to one of your \"Contractor Nyx\" Grandwalker Nexuses, draw a card."
    },
    {
     "trigger": "START_ATTACK",
@@ -1031,7 +1046,8 @@
       ],
       "ask": true
      }
-    ]
+    ],
+    "raw": "During Nexus Brave {{cs|1}} (Start of Your Attack Step) (Send one core from this Nexus to the Void) Send a core from any opposing Spirit to the Reserve."
    }
   ]
  },
@@ -1236,7 +1252,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Destroy an opposing Spirit/Ultimate with the lowest cost, and for each cost on the destroyed target, +1 core to any of your \"Contractor Nuadha\" Grandwalker Nexuses (Max. 5)."
    },
    {
     "trigger": "ACTIVATE",
@@ -1257,7 +1274,8 @@
       "total": 6,
       "byCost": true
      }
-    ]
+    ],
+    "raw": "During Nexus Brave {{cs|3}} Flash - (Either Attack Step) (Send three cores from this Nexus to the Void) Destroy any number of opposing Spirits/Ultimates up to a total cost of 6."
    }
   ]
  },
@@ -1296,7 +1314,8 @@
       "do": "DISCARD_DOWN_TO",
       "n": 3
      }
-    ]
+    ],
+    "raw": "[LV2] (Your End Step) (Once per Turn: Same Name) If you control any \"Contractor Nuadha\", you can draw two cards. When you've done so, discard cards from your Hand until your Hand is three or less."
    }
   ]
  },
@@ -1798,7 +1817,8 @@
       "geTotal": 5,
       "leaveTotal": 3
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) If the opposing Hand + Removed Zone has a total of five or more cards, the opponent must discard cards from their Hand + Removed Zone until three or less cards remain in total."
    }
   ]
  },

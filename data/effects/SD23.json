@@ -16,7 +16,8 @@
       "battle": true,
       "zeroDraw": true
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) During this battle, give an opposing Spirit -3000 BP. If that opposing Spirit's BP is brought to 0 for the first time that turn, draw a card."
    }
   ]
  },
@@ -35,7 +36,8 @@
       "do": "BP_MINUS",
       "n": 3000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) During this turn, give an opposing Spirit -3000 BP."
    }
   ]
  },
@@ -57,7 +59,8 @@
       "battle": true,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) During this battle, give an opposing Spirit -3000 BP. If that opposing Spirit's BP is brought to 0, destroy that Spirit."
    }
   ]
  },

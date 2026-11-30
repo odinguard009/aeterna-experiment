@@ -41,7 +41,8 @@
       "do": "DRAW_BOTTOM",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Draw a card from the deckbottom."
    }
   ]
  },

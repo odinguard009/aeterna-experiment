@@ -29,7 +29,8 @@
        "hasNameAny": "Wanderer Dan's Bladra"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Your counter +1. Then, including being in Soul State/pre-advent condition, if you control any \"Wanderer Dan's Bladra\", you can summon a Cost 3 or less \"Scarlet Flame\" family Spirit card from your Hand."
    }
   ],
   "highSpeed": true,
@@ -76,7 +77,8 @@
       "do": "DESTROY",
       "bpLe": 5000
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Destroy an opposing 5000 BP or less Spirit."
    },
    {
     "trigger": "ALLY_SUMMONED",
@@ -182,7 +184,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "Flash - (Either Attack Step) By banishing this card from the Trash, deploy one of your \"Contractor Hades\" from Soul State, without paying the cost."
    },
    {
     "trigger": "ATTACKS",
@@ -257,7 +260,8 @@
       "counter": 1,
       "draw": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Including being in Soul State, if you control any \"Contractor Hades\", you can send two cards from your decktop to the Trash. If there is any \"Infernal Lord\" family card among them, your counter +1, and draw a card."
    }
   ],
   "residual": [
@@ -288,7 +292,8 @@
        "counterGe": 6
       }
      }
-    ]
+    ],
+    "raw": "Flash - (Either Attack Step) By banishing this card from the Trash, deploy one of your \"Contractor Hades\" from Soul State, without paying the cost."
    },
    {
     "trigger": "DESTROYED",
@@ -341,7 +346,8 @@
       },
       "anyType": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can send two cards from your decktop to the Trash. Then, you can return a \"Contractor Hades\" from your Trash to the Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -360,7 +366,8 @@
        "controlName": "Contractor Hades"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Destroy an opposing Spirit/Ultimate with two cores or less on it. Also, if you control any \"Contractor Hades\", draw a card."
    }
   ]
  },
@@ -395,7 +402,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "{{Mirage|Cost 3 }} During Set (Either Attack Step) Once per turn, when your Hand is discarded, you can destroy an opposing Spirit/Ultimate with two cores or less on it."
    },
    {
     "trigger": "ATTACKS",
@@ -450,7 +458,8 @@
       "do": "DRAW",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) (Once per Turn: Same Name) You can draw two cards. Then, by paying one cost to summon from your Trash a Purple \"Devotee\" family Spirit card, besides any \"The SorcererDuchess Phenlese\", with a cost equal or inferior to your number of counters, discard a card from your Hand."
    }
   ],
   "residual": [
@@ -479,7 +488,8 @@
       "coresLe": 3,
       "thenDraw": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) By destroying an opposing Spirit/Ultimate with three cores or less on it, draw two cards."
    },
    {
     "trigger": "ATTACKS",
@@ -494,7 +504,8 @@
       "do": "SYMBOL_PLUS",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) If the opponent doesn't control any Spirit, during this battle, this Spirit gains an extra Purple symbol."
    }
   ],
   "residual": [
@@ -517,7 +528,8 @@
       "targets": 1,
       "each": 3
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Send three cores from an opposing Spirit to the Reserve."
    }
   ],
   "residual": [
@@ -545,7 +557,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Once per turn, if the opponent doesn't control any Spirit, this Spirit refreshes."
    }
   ],
   "burst": {
@@ -586,7 +599,8 @@
       "each": 2,
       "drawPerDepleted": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Send two cores each from two opposing Spirits/Ultimates to the Reserve, and for each depleted target, draw a card."
    }
   ],
   "residual": [
@@ -723,7 +737,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV2] (Opposing Attack Step) When an opposing Spirit/Ultimate attacks, this Spirit refreshes."
    }
   ]
  },
@@ -755,7 +770,8 @@
     ],
     "reduction": {
      "white": 2
-    }
+    },
+    "raw": "Flash - {{Accel|Cost 4 ( (White Core) (White Core))}} Discard an opposing Burst, and when you couldn't discard, return an opposing Spirits/Ultimates to the Hand. After this effect resolves, put this card onto your Removed Zone."
    }
   ],
   "residual": [
@@ -803,7 +819,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "Flash - {{Accel|Cost 8 ( (White Core) (White Core) (White Core) (White Core))}} Return three opposing Spirits/Ultimates to the deckbottom, and put two cores from the Void to any \"Concluser\" family Spirits you control. After this effect resolves, put this card onto your Removed Zone."
    },
    {
     "trigger": "SUMMONED",
@@ -817,7 +834,8 @@
       "do": "VOID_TO_TRASH",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can put a core from the Void to your Trash."
    }
   ],
   "fxComplete": true
@@ -932,7 +950,8 @@
     ],
     "reduction": {
      "white": 2
-    }
+    },
+    "raw": "Flash - {{Accel|Cost 4 ( (White Core) (White Core) (God Core))}} Return an opposing Spirits/Ultimates to the Hand. After this effect resolves, put this card onto your Removed Zone."
    }
   ],
   "residual": [
@@ -970,7 +989,8 @@
       "do": "VOID_TO_LIFE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] Holy Life (When Attacks) When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
    },
    {
     "trigger": "ATTACKS",
@@ -1021,7 +1041,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Holy Life (When Attacks) When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
    }
   ],
   "fxComplete": false,
@@ -1078,7 +1099,8 @@
       "do": "DRAW_BOTTOM",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can draw a card from the deckbottom."
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -1092,7 +1114,8 @@
     "lv": [
      2,
      3
-    ]
+    ],
+    "raw": "[LV2][LV3] Holy Life (When Attacks) When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
    }
   ],
   "fxComplete": false,
@@ -1186,7 +1209,8 @@
       "do": "CRUSH",
       "n": "lv"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] Crush (When Attacks) Discard a number of cards equal to this Spirit's level from opposing decktop."
    }
   ],
   "residual": [
@@ -1235,7 +1259,8 @@
       "do": "CRUSH",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Discard two cards from the opposing decktop."
    }
   ],
   "fxComplete": false,
@@ -1331,7 +1356,8 @@
       "do": "COUNTER",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Deployed) Your counter +1. Then, (Once per Turn: Same Name) you can reveal three cards from your decktop. Add a Purple \"Sorcerer\" among them to your Hand. Discard any remaining cards."
    },
    {
     "trigger": "SUMMONED",
@@ -1354,7 +1380,8 @@
       },
       "rest": "trash"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Deployed) Your counter +1. Then, (Once per Turn: Same Name) you can reveal three cards from your decktop. Add a Purple \"Sorcerer\" among them to your Hand. Discard any remaining cards."
    }
   ],
   "residual": [
@@ -1518,7 +1545,8 @@
        "costGe": 3
       }
      }
-    ]
+    ],
+    "raw": "{{cs|2}} [LV1][LV2] Flash - (Either Attack Step) (Send two cores from this Nexus to the Void) By discarding a Purple card from your Hand, send up to two cores from an opposing Spirit/Ultimate to the Reserve. Then, once per turn, your counter +2."
    },
    {
     "trigger": "ACTIVATE",
@@ -1555,7 +1583,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "{{cs|2}} [LV1][LV2] Flash - (Either Attack Step) (Send two cores from this Nexus to the Void) By discarding a Purple card from your Hand, send up to two cores from an opposing Spirit/Ultimate to the Reserve. Then, once per turn, your counter +2."
    }
   ],
   "residual": [
@@ -1692,7 +1721,8 @@
        3
       ]
      }
-    ]
+    ],
+    "raw": "Contract Field [LV2] (Your Attack Step) While your \"Puppet Beast\" family Spirit is attacking, the opponent can't end the Attack Step via effects. Also, (Can't Stack) when your Life increases via \"Holy Life\"-named effects, you can send an opposing Life to the Reserve."
    },
    {
     "trigger": "STATIC",
@@ -1745,7 +1775,8 @@
       "do": "OPP_CORES_TO_RESERVE",
       "total": 3
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Send three cores from any opposing Spirits/Ultimates to the Reserve. When summoned from the Trash, instead, treat this Spirit's color as colorless, and send five cores from the opposing Field to the Reserve."
    }
   ],
   "residual": [
@@ -1889,7 +1920,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard a number of cards equal to this Spirit's level from opposing decktop."
    }
   ],
   "fxComplete": false,

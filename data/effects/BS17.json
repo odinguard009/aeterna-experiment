@@ -20,7 +20,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) At the end of battle, during this turn, give a Spirit you control +3000 BP."
    }
   ],
   "fxComplete": true
@@ -51,7 +52,8 @@
        "burstSet": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) While you have a Burst set, this Spirit gets +2000 BP."
    }
   ],
   "fxComplete": true
@@ -122,7 +124,8 @@
       "do": "BP_PLUS",
       "n": 3000
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) When only the opposing Spirit is destroyed by comparing BP, for each 3000 BP this Spirit has more than the destroyed Spirit, send a core from the opposing Life to their Reserve. (Max. 3)"
    }
   ],
   "fxComplete": false,
@@ -179,7 +182,8 @@
       "do": "DESTROY",
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] When your Cost 3 Spirits are destroyed by the opponent, you can destroy a Cost 3 or less Spirit."
    }
   ]
  },
@@ -215,7 +219,8 @@
       "costLe": 5,
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Destroy an opposing exhausted Cost 5 or less Spirit."
    }
   ],
   "fxComplete": false,
@@ -244,7 +249,8 @@
       "do": "OPP_CORES_TO_TRASH",
       "total": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (Your Main Step) When you set a Burst, send a core from any opposing Spirit to their Trash."
    }
   ]
  },
@@ -264,7 +270,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] Curse (When Attacks) Destroy an opposing Spirit that blocked when the battle resolves at the end of battle."
    }
   ],
   "fxComplete": true
@@ -284,7 +291,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Your opponent exhaust a Spirit they control."
    }
   ]
  },
@@ -321,7 +329,8 @@
       "pay": false,
       "rest": "trash"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) You can reveal a card from your decktop. If that card is a Cost 3 or less Spirit card, you can summon it without paying the cost. If you don't summon it, or it's a different card, discard it."
    }
   ],
   "fxComplete": true
@@ -341,7 +350,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Put a core from the Void to this Spirit."
    },
    {
     "trigger": "END_STEP",
@@ -353,7 +363,8 @@
      {
       "do": "SELF_CORE_REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV2] (Your End Step) By sending 1 core from this Spirit to your Trash, refresh this Spirit."
    }
   ],
   "fxComplete": true
@@ -391,7 +402,8 @@
       "do": "BP_PLUS",
       "n": 4000
      }
-    ]
+    ],
+    "raw": "[LV2] (When Blocks) This Spirit gets +4000 BP."
    }
   ],
   "fxComplete": true
@@ -502,7 +514,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Refresh a Spirit with Brilliance/Evil Light you control."
    }
   ]
  },
@@ -522,7 +535,8 @@
       "n": 2000,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] When you use a Magic card, after its effect resolves, during this turn, this Spirit gains +2000 BP."
    }
   ]
  },
@@ -566,7 +580,8 @@
      {
       "do": "BRILLIANCE"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Brilliance (When Attacks) At the end of battle, return all Magic cards you used during this battle to the Hand."
    }
   ]
  },
@@ -623,7 +638,8 @@
       "n": 1,
       "to": "anyCard"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] When the opponent sets a Burst, put a core from the Void to a Spirit/Nexus you control."
    }
   ]
  },
@@ -645,7 +661,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard cards from the opposing decktop equal to this Spirit's LV."
    }
   ],
   "fxComplete": true
@@ -683,7 +700,8 @@
        "controlName": "The SwordHero Sieg-Susano-Fried"
       }
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Destroy any number of opposing Spirits up to a total of 4000 BP. If you control any [The SwordHero Sieg-Susano-Fried], instead, destroy any number of opposing Spirits up to a total of 7000 BP."
    }
   ],
   "fxComplete": true
@@ -707,7 +725,8 @@
       "exhaustedOnly": true
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "When Braved (When Brave Attacks) Destroy an opposing exhausted Spirit."
    }
   ],
   "fxComplete": false,
@@ -750,7 +769,8 @@
       "n": 1
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "When Braved (Opposing Attack Step) When an opposing Spirit attacks, exhaust an opposing Spirit."
    }
   ],
   "fxComplete": false,
@@ -781,7 +801,8 @@
       "turn": true,
       "all": true
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) During this turn, treat all opposing Spirits as LV1."
    }
   ]
  },
@@ -944,7 +965,8 @@
       "do": "BP_PLUS",
       "n": 10000
      }
-    ]
+    ],
+    "raw": "[LV2][LV3][LV4] (When Attacks) This Spirit gains +10000 BP."
    }
   ],
   "fxComplete": false,

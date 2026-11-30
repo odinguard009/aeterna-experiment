@@ -30,7 +30,8 @@
       "do": "BP_PLUS",
       "n": 3000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks/Blocks) This Spirit gains +3000 BP."
    },
    {
     "trigger": "STATIC",
@@ -42,7 +43,8 @@
     ],
     "from": {
      "costLe": 4
-    }
+    },
+    "raw": "[LV2][LV3] {{PSa|Cost 4 or less}} This Spirit is unaffected by opposing Cost 4 or less effects."
    }
   ]
  },

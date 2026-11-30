@@ -57,7 +57,8 @@
       "do": "DESTROY",
       "bpLeSelf": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Destroy an opposing Spirit/Ultimate with BP equal or inferior to this Spirit's."
    }
   ],
   "fxComplete": true
@@ -90,7 +91,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed by the Opponent) Send a core from any opposing Spirits to the Reserve. If you control any Ultimate, also, draw a card."
    }
   ],
   "fxComplete": true
@@ -122,7 +124,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) You can discard a card from your Hand. When you've done so, destroy an opposing Spirit with one or less core on it."
    }
   ]
  },
@@ -143,7 +146,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Draw a card."
    },
    {
     "trigger": "STATIC",
@@ -196,7 +200,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Send a core from any opposing Spirits to the Reserve. If you control any Ultimate, instead, send three cores from an opposing Spirit to their Reserve."
    }
   ],
   "fxComplete": true
@@ -278,7 +283,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to this Spirit."
    },
    {
     "trigger": "STATIC",
@@ -319,7 +325,8 @@
       "do": "EXHAUST_ALL_OPP",
       "bpLe": 100000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) When summoned during (Either Attack Step), exhaust all opposing Spirits."
    }
   ]
  },
@@ -375,7 +382,8 @@
        "burstSet": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks/Blocks) If you have a Burst set, put a core from the Void to this Spirit."
    },
    {
     "trigger": "BLOCKS",
@@ -391,7 +399,8 @@
       "n": 5000,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Blocks) This Spirit refreshes, and gains +5000 BP."
    }
   ],
   "fxComplete": true
@@ -534,7 +543,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks/Blocks) At the end of battle, destroy this Spirit."
    },
    {
     "trigger": "DESTROYED",
@@ -551,7 +561,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Destroyed) Return a \"God-King\" family Spirit card from your Trash to the Hand."
    }
   ],
   "fxComplete": true
@@ -588,7 +599,8 @@
       "pay": false,
       "rest": "trash"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] {{Meal|Cost 2/4/6}} (When Summoned) You can reveal two cards from your decktop. Among them, you can summon one Cost 2/4/6 \"Drifting Spirit\" family Spirit card, without paying the cost. Discard any unsummoned or remaining cards."
    }
   ]
  },
@@ -622,7 +634,8 @@
        "burstSet": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) If you have a Burst set, put a core from the Void to this Spirit."
    }
   ],
   "fxComplete": true
@@ -651,7 +664,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Draw a card. Then, discard a card from your Hand."
    },
    {
     "trigger": "STATIC",
@@ -1183,7 +1197,8 @@
       "targets": 2,
       "each": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Send one core each from two opposing Spirits/Ultimates to their Reserve."
    }
   ]
  },
@@ -1265,7 +1280,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Blocks) You can put a core from the Void to this Spirit. When you've done so, once per turn, this Spirit refreshes."
    }
   ],
   "fxComplete": true
@@ -1630,7 +1646,8 @@
       "to": "deckBottom",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Return an opposing Spirit/Ultimate to the deckbottom."
    }
   ],
   "fxComplete": false,

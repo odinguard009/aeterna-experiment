@@ -14,7 +14,8 @@
       "n": 1000,
       "perReserve": true
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) For each core in your Reserve, this Spirit gains +1000 BP."
    }
   ]
  },
@@ -44,7 +45,8 @@
        "hasSymbol": "blue"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Refresh a \"Parasite\" family Spirit you control. {{Rush|Blue}} (While you have a Blue symbol, the following effect activates next) (Blue Core): Destroy an opposing Cost 2 or less Spirit."
    }
   ]
  },

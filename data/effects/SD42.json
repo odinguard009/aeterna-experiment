@@ -54,7 +54,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Draw a card."
    }
   ]
  },
@@ -74,7 +75,8 @@
       "do": "DESTROY",
       "nexus": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy an opposing Nexus."
    },
    {
     "trigger": "ATTACKS",
@@ -87,7 +89,8 @@
       "do": "BP_PLUS",
       "n": 4000
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) This Spirit gains +4000 BP."
    }
   ]
  },
@@ -109,7 +112,8 @@
       },
       "costLe": 4
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (Start of Your Attack Step) You can summon a Cost 4 to less \"Kamen\" family Spirit card from your Hand without paying the cost."
    }
   ]
  },

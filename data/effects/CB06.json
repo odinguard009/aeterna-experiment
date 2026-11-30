@@ -15,7 +15,8 @@
       "do": "VOID_TO_TRASH",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Put a core from the Void to your Trash."
    }
   ]
  },
@@ -52,7 +53,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Put a core from the Void to any of your \"Ex-Aid\"-named Spirit, or to your Trash."
    }
   ]
  },
@@ -86,7 +88,8 @@
        "controlName": "Ex-Aid"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Return an opposing Nexus to the Hand. If you control any \"Ex-Aid\"-named Spirit, instead, return an opposing Nexus to the deckbottom."
    }
   ]
  },

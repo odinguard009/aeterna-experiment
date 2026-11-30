@@ -14,7 +14,8 @@
       "do": "BP_PLUS",
       "n": 5000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) This Spirit gains +5000 BP."
    }
   ]
  },
@@ -35,7 +36,8 @@
       "targets": 1,
       "each": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Send two cores from an opposing Spirit to their Reserve."
    }
   ]
  },
@@ -66,7 +68,8 @@
        "soulPaid": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Return an opposing Spirit to the Hand. If (Soul Core)(Soul Core) was used to pay the summon cost, also, put a core from the Void to another Spirit you control."
    }
   ]
  },
@@ -85,7 +88,8 @@
       "do": "DESTROY",
       "costLe": 3
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Destroy an opposing Cost 3 or less Spirit."
    }
   ]
  }

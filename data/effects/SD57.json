@@ -34,7 +34,8 @@
       },
       "rest": "trash"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add a \"HeavenlyDemon\" Grandwalker Nexus card, and a \"Heavenly Demon King\"/\"Evil Shadow\"/\"Clever Machine\" family Spirit card, except \"The Six Heaven Soldier\", to the Hand. Discard any remaining card(s)."
    },
    {
     "trigger": "STATIC",
@@ -108,7 +109,8 @@
       ]
      }
     ],
-    "sameName": true
+    "sameName": true,
+    "raw": "[LV1][LV2] (When Summoned) Either put a core from the Void each to two Purple Spirits you control, or put two cores from the Void to a Grandwalker Nexus with two colors or more you control. This effect can only be used once per turn."
    },
    {
     "trigger": "STATIC",
@@ -155,7 +157,8 @@
       },
       "rest": "trash"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add a \"HeavenlyDemon\" and an exactly-named \"The Owari World\" to the Hand. Discard any remaining cards."
    },
    {
     "trigger": "STATIC",
@@ -190,7 +193,8 @@
       "-Type",
       "Sechs X"
      ]
-    }
+    },
+    "raw": "[LV2] All exactly-named \"The HeavenlyDemonKing God-Sechs\" in your Hand become Cost 6."
    }
   ]
  },
@@ -210,7 +214,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card. {{Rush|Red/White}} (While you have a Red/White symbol, the following effects activate next) (Red Core): You can destroy an opposing Nexus. (White Core): Return an opposing Spirit to the Hand."
    },
    {
     "trigger": "SUMMONED",
@@ -228,7 +233,8 @@
        "hasSymbol": "red"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card. {{Rush|Red/White}} (While you have a Red/White symbol, the following effects activate next) (Red Core): You can destroy an opposing Nexus. (White Core): Return an opposing Spirit to the Hand."
    },
    {
     "trigger": "SUMMONED",
@@ -246,7 +252,8 @@
        "hasSymbol": "white"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card. {{Rush|Red/White}} (While you have a Red/White symbol, the following effects activate next) (Red Core): You can destroy an opposing Nexus. (White Core): Return an opposing Spirit to the Hand."
    },
    {
     "trigger": "STATIC",
@@ -282,7 +289,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Draw a card."
    },
    {
     "trigger": "STATIC",
@@ -326,7 +334,8 @@
       "do": "REBIRTH_FLIP",
       "ask": true
      }
-    ]
+    ],
+    "raw": "[LV1] (Your Attack Step) Every \"God-Sechs\"-named Spirit you control is treated as being on its highest level."
    },
    {
     "trigger": "STATIC",
@@ -480,7 +489,8 @@
       "max": 15,
       "fresh": true
      }
-    ]
+    ],
+    "raw": "{{gs|2}} [LV1][LV2] Flash - (Either Attack Step) (Once per turn, send two cores from this Nexus to the Void) For each symbol color you have, send a core from an opposing Spirit to the Reserve."
    },
    {
     "trigger": "ALLY_SUMMONED",
@@ -544,7 +554,8 @@
       "do": "OPP_CORES_TO_RESERVE",
       "perSource": "ownSymColors"
      }
-    ]
+    ],
+    "raw": "{{gs|2}} [LV1][LV2] Flash - (Either Attack Step) (Once per turn, send two cores from this Nexus to the Void) For each symbol color you have, send a core from an opposing Spirit to the Reserve."
    },
    {
     "trigger": "STATIC",
@@ -581,7 +592,8 @@
        "symColorsGe": 2
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card. {{Six Heaven Rush|2}} If you have two or more symbol colors, destroy an opposing exhausted Spirit."
    }
   ],
   "mechanics": [
@@ -601,7 +613,8 @@
     ],
     "bp": 2000,
     "to": "self",
-    "perSymbolColors": true
+    "perSymbolColors": true,
+    "raw": "[LV1][LV2][LV3] For each symbol color you have, this Spirit gains +2000 BP."
    }
   ]
  },
@@ -747,7 +760,8 @@
      {
       "do": "DISCARD_OPP_BURST"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Discard an opposing Burst, and once per turn, refresh this Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -761,7 +775,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Discard an opposing Burst, and once per turn, refresh this Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -776,7 +791,8 @@
       "lifeTrashSym": 5,
       "countLe": 5
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Discard an opposing Burst, and once per turn, refresh this Spirit."
    }
   ]
  },
@@ -803,7 +819,8 @@
        "symColorsGe": 3
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks/Blocks) Send a core from any opposing Spirit to the Reserve. {{Six Heaven Rush|3}} (Activate if you have three or more symbol colors) Draw two cards."
    },
    {
     "trigger": "BLOCKS",

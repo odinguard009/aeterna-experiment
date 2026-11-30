@@ -65,7 +65,8 @@
       "do": "DESTROY",
       "bpLe": 5000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Draw a card. Then, destroy an opposing 5000 BP or less Spirit. {{Rush|White}} (While you have a White symbol, the following effect activates next) : Once per turn, refresh this Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -83,7 +84,8 @@
        "hasSymbol": "white"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Draw a card. Then, destroy an opposing 5000 BP or less Spirit. {{Rush|White}} (While you have a White symbol, the following effect activates next) : Once per turn, refresh this Spirit."
    }
   ]
  },
@@ -226,7 +228,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Exhaust an opposing Spirit."
    }
   ],
   "fxComplete": false,
@@ -250,7 +253,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put one core from the Void to this Spirit."
    }
   ],
   "fxComplete": false,
@@ -385,7 +389,8 @@
        "selfSoul": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks/Blocks) Put one core from the Void to this Spirit. Also, if (Soul Core) is on this Spirit, return an opposing Spirit to the Hand."
    },
    {
     "trigger": "BLOCKS",
@@ -575,7 +580,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Put a core from the Void to any \"Terra Dragon\" family Spirit you control."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -601,7 +607,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (Your Attack Step) When your \"Terra Dragon\" family Spirit attacks, put a core from the Void to any \"Terra Dragon\"/\"Ocean Emperor\" family Spirit you control."
    }
   ],
   "fxComplete": true
@@ -628,7 +635,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can put two cores from the Void to any \"Terra Dragon\" family Spirits you control."
    }
   ],
   "fxComplete": false,
@@ -826,7 +834,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Deployed) You can reveal four cards from your decktop. Among them, add a \"Hindida\" family Red/Green Grandwalker Nexus card, and a Red/Green Saga Brave card to the Hand. Return any remaining cards to the deckbottom in any order."
    },
    {
     "trigger": "STATIC",
@@ -1265,7 +1274,8 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3][LV4] (When Attacks/Blocks) You can return an opposing Spirit/Ultimate to the Hand."
    }
   ],
   "fxComplete": false,
@@ -1414,7 +1424,8 @@
       "max": 15
      }
     ],
-    "once": true
+    "once": true,
+    "raw": "{{gs|3}} [LV1][LV2] (Your Main Step) (Once per turn, send three cores from this Nexus to the Void) If you control two or less Grandwalker Nexuses, deploy a Grandwalker Nexus card from your Trash, without paying the cost."
    },
    {
     "trigger": "ACTIVATE",

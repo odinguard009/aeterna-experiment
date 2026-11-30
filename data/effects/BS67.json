@@ -69,7 +69,8 @@
       "do": "COUNTER",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your Attack Step) When your \"Judgment\" family Spirit attacks, your counter +1. Then, you can draw a card."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -88,7 +89,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your Attack Step) When your \"Judgment\" family Spirit attacks, your counter +1. Then, you can draw a card."
    }
   ],
   "fxComplete": true
@@ -121,7 +123,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] Curse (When Attacks) Destroy an opposing Spirit that blocked when the battle resolves at the end of battle."
    }
   ],
   "fxComplete": true
@@ -154,7 +157,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Draw a card."
    }
   ],
   "fxComplete": false,
@@ -236,7 +240,8 @@
       "do": "DRAW",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw two cards."
    },
    {
     "trigger": "ATTACKS",
@@ -250,7 +255,8 @@
       "coresLe": 3,
       "thenDraw": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing Spirit/Ultimate with three cores or less on it, and when destroys, draw a card."
    }
   ],
   "fxComplete": false,
@@ -314,7 +320,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Your counter +1, and put a core from the Void to this Spirit."
    }
   ],
   "fxComplete": false,
@@ -337,7 +344,8 @@
       "do": "COUNTER",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Blocks) Your counter +2."
    }
   ],
   "fxComplete": false,
@@ -403,7 +411,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Blocks) Your counter +2. Then, during this battle, this Spirit gains +5000 BP."
    },
    {
     "trigger": "STATIC",
@@ -541,7 +550,8 @@
       "do": "DRAW_BOTTOM",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Draw a card from the deckbottom."
    },
    {
     "trigger": "LEAVES",
@@ -594,7 +604,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Your counters +2. Then, draw a card."
    }
   ],
   "fxComplete": false,
@@ -625,7 +636,8 @@
        "counterGe": 2
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw two cards from your deckbottom. Then, if you have two counters or more, return an opposing Nexus to the deckbottom."
    }
   ],
   "fxComplete": false,
@@ -687,7 +699,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard a number of cards equal to this Spirit's level from opposing decktop."
    }
   ],
   "fxComplete": false,
@@ -777,7 +790,8 @@
       "draw": 3,
       "discard": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Draw three cards, then discard two cards from your Hand."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -795,7 +809,8 @@
       "do": "DESTROY",
       "costRank": "lowest"
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) When your \"Judgment\" family Spirit attacks, destroy an opposing Spirit/Ultimate with the lowest cost."
    }
   ],
   "fxComplete": false,
@@ -820,7 +835,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] Crush (When Attacks) Discard a number of cards equal to this Spirit's level from opposing decktop."
    }
   ],
   "fxComplete": false,
@@ -962,7 +978,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Exhaust an opposing Spirit/Ultimate, and put a core from the Void to your Reserve."
    }
   ],
   "fxComplete": true
@@ -987,7 +1004,8 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Return an opposing Spirit/Ultimate to the Hand."
    },
    {
     "trigger": "BLOCKS",
@@ -1002,7 +1020,8 @@
       "to": "anySpirit"
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "During Brave (When Blocks) Your counter +1, and put a core from the Void to any Spirit you control."
    }
   ],
   "fxComplete": true
@@ -1471,7 +1490,8 @@
      {
       "do": "OPP_NO_HAND_MAGIC"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (Your Turn) The opponent can't use cards from Hand outside Flash Timing."
    },
    {
     "trigger": "ALLY_ATTACKS",

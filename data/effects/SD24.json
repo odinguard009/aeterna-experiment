@@ -23,7 +23,8 @@
       },
       "rest": "top"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When this Spirit is destroyed by an opponent) You may open the top 3 cards of your deck. Add 1 Nexus card among them to your hand. Return the rest to the top of your deck in any order."
    }
   ]
  },
@@ -60,7 +61,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Destroy an opposing Spirit with cost 2 or less. If you have an Ultimate, destroy an opposing Spirit with cost 3 or less instead."
    }
   ]
  },
@@ -90,7 +92,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your Main Step) When your Ultimate with the \"Fighting Spirit\" family is summoned, place 1 core from the Void on this Spirit."
    }
   ]
  },

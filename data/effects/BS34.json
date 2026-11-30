@@ -84,7 +84,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV3] (When Attacks) While there is (Soul Core) on this Spirit, this Spirit gains an extra Green symbol."
    },
    {
     "trigger": "STATIC",
@@ -116,7 +117,8 @@
       "do": "DESTROY",
       "bpLe": 8000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy an opposing 8000 BP or less Spirit."
    }
   ],
   "fxComplete": true
@@ -147,7 +149,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed by the Opponent) By discarding a card from your Hand, draw a card."
    }
   ],
   "fxComplete": false,
@@ -170,7 +173,8 @@
       "targets": 1,
       "each": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Send two cores from an opposing Spirit to their Reserve."
    }
   ],
   "fxComplete": true
@@ -228,7 +232,8 @@
        "symColorsGe": 2
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card. {{Six Heaven Rush|2}} If you have two or more symbol colors, destroy an opposing exhausted Spirit."
    }
   ]
  },
@@ -258,7 +263,8 @@
       "do": "DRAW",
       "n": 3
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw three cards."
    }
   ],
   "fxComplete": true
@@ -311,7 +317,8 @@
        "soulPaid": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Exhaust an opposing Cost 3 or less Spirit. If (Soul Core) was used to pay the summon cost, instead, exhaust an opposing Spirit."
    }
   ],
   "fxComplete": true
@@ -342,7 +349,8 @@
     "per": {
      "type": "Spirit",
      "name": "Genji"
-    }
+    },
+    "raw": "[LV1][LV2][LV3] For each \"Genji\"-named Spirit you control, this Spirit gains +3000 BP."
    }
   ],
   "fxComplete": true
@@ -360,7 +368,8 @@
     ],
     "bp": 2000,
     "to": "self",
-    "perSymbolColors": true
+    "perSymbolColors": true,
+    "raw": "[LV1][LV2][LV3] For each symbol color you have, this Spirit gains +2000 BP."
    }
   ]
  },
@@ -480,7 +489,8 @@
       "do": "BP_PLUS",
       "n": 10000
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Blocks) This Spirit gains +10000 BP."
    }
   ],
   "fxComplete": false,
@@ -567,7 +577,8 @@
       "do": "DESTROY",
       "costLe": 4
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing Cost 4 or less Spirit."
    }
   ],
   "fxComplete": false,
@@ -628,7 +639,8 @@
       "do": "MILL_OPP",
       "n": 15
      }
-    ]
+    ],
+    "raw": "[LV3] (When Attacks) Discard 15 cards from the opposing decktop."
    }
   ]
  },
@@ -655,7 +667,8 @@
       ]
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "When Braved (When Attacks) At the end of battle, destroy an opposing 12000 BP or less Spirit."
    }
   ],
   "fxComplete": false,
@@ -730,7 +743,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your Attack Step) When your \"Ninja Gale\" family Spirit attacks, exhaust an opposing Spirit."
    }
   ],
   "fxComplete": false,
@@ -1149,7 +1163,8 @@
        "selfSoul": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Discard an opposing Burst. {{Six Heaven Rush|4}} While you have four or more symbol colors, and (Soul Core) is on this Spirit, destroy opposing Spirits/Ultimates with the same colors as your symbols, one of each color."
    }
   ]
  }

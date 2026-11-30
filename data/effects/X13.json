@@ -76,7 +76,8 @@
       },
       "anyType": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Return a Magic card from your Trash to the Hand."
    }
   ],
   "fxComplete": true

@@ -46,7 +46,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) This Spirit gains +5000 BP. Also, if you control any Red Brave, destroy an opposing Nexus, and effects of the destroyed Nexus can't activate."
    }
   ],
   "fxComplete": true
@@ -75,7 +76,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Your counters +2. Then, destroy an opposing 7000 BP or less Spirit."
    }
   ],
   "fxComplete": false,
@@ -150,7 +152,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks/Blocks) Draw a card."
    }
   ],
   "fxComplete": false,
@@ -189,7 +192,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Your counter +1, and draw a card."
    }
   ],
   "fxComplete": false,
@@ -254,7 +258,8 @@
       "kind": "spirit",
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can return an opposing exhausted Spirit to the Hand."
    }
   ],
   "fxComplete": false,
@@ -284,7 +289,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "During your Main Step, by showing a \"The Flower Partner, Frau\" from your Hand to the opponent, summon this card from the Hand, treating all reduction symbols as filled."
    },
    {
     "trigger": "ATTACKS",
@@ -564,7 +570,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard a number of cards equal to this Spirit's level from opposing decktop."
    }
   ],
   "fxComplete": false,
@@ -651,7 +658,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks/Blocks) Your counters +2, and put a core from the Void to this Spirit."
    }
   ],
   "fxComplete": false,
@@ -689,7 +697,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard a number of cards equal to this Spirit's level from opposing decktop."
    }
   ],
   "fxComplete": false,
@@ -881,7 +890,8 @@
       "do": "CRUSH",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Discard a card from the opposing decktop."
    },
    {
     "trigger": "ATTACKS",
@@ -894,7 +904,8 @@
       "do": "CRUSH",
       "n": 1
      }
-    ]
+    ],
+    "raw": "During Brave Crush (When Attacks/Blocks) Discard a number of cards from the opposing decktop equal to this Spirit's LV."
    },
    {
     "trigger": "BLOCKS",
@@ -1157,7 +1168,8 @@
       "do": "VOID_TO_LIFE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] When your \"Sieg\" are destroyed by opposing effects, you can put a core from the Void to your Life."
    }
   ]
  },
@@ -1385,7 +1397,8 @@
        "oppRemovedGe": 1
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] XV Crush (When Summoned) (Once per Turn: Same Name) You can discard ten cards from the opposing decktop. Then, if there is any opposing cards being banished, destroy any number of opposing Spirits/Ultimates up to a total cost of 15."
    },
    {
     "trigger": "ALLY_LIFE_HIT",

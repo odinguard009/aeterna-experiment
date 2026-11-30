@@ -67,7 +67,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Your counters +2. Then, destroy an opposing 10000 BP or less Spirit."
    }
   ],
   "fxComplete": false,
@@ -105,7 +106,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Draw a card."
    }
   ],
   "fxComplete": false,
@@ -146,7 +148,8 @@
        "counterGe": 5
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed) Your counters +2. Then, you can draw a card."
    }
   ],
   "fxComplete": false,
@@ -291,7 +294,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Your counter +1. Then, put a core from the Void to any \"Silver Zero\" family Spirit you control."
    }
   ],
   "fxComplete": false,
@@ -476,7 +480,8 @@
       "do": "DRAW_BOTTOM",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Blocks) Draw a card from the deckbottom."
    }
   ],
   "fxComplete": false,
@@ -678,7 +683,8 @@
        "step": "ATTACK"
       }
      }
-    ]
+    ],
+    "raw": "[LV3][LV4] (When Summoned) Put a core from the Void to this Ultimate. Also, if it's your Attack Step, exhaust an opposing Spirit."
    }
   ]
  },
@@ -725,7 +731,8 @@
       "bpLe": 10000
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "During Brave (When Attacks) Destroy an opposing 10000 BP or less Spirit/Ultimate."
    }
   ],
   "fxComplete": false,
@@ -797,7 +804,8 @@
       }
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "During Brave (When Attacks) Your counter +1. Then, heavy exhaust an opposing Spirit/Ultimate."
    }
   ],
   "fxComplete": false,
@@ -927,7 +935,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Opposing Attack Step) When an opposing Spirit attacks, exhaust an opposing Spirit."
    },
    {
     "trigger": "SUMMONED",
@@ -944,7 +953,8 @@
       "do": "CORE_TO_SELF",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Deployed) Your counter +1. Then, put a core from the Void to this Nexus."
    }
   ],
   "fxComplete": true

@@ -129,7 +129,8 @@
     ],
     "reduction": {
      "yellow": 2
-    }
+    },
+    "raw": "Flash - {{Accel|Cost 4 ( (Yellow Core) (Yellow Core))}} Return an opposing LV1/LV2 Spirit to the Hand. Then, (Once per Turn: Same Name) you can return a \"Bannerace\" family Spirit card from your Removed Zone to the Hand. After this effect resolves, put this card onto the Removed Zone."
    }
   ],
   "residual": [

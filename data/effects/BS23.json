@@ -20,7 +20,8 @@
        "hasSymbol": "green"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Destroy an opposing 4000 BP or less Spirit. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) : Exhaust an opposing Spirit."
    }
   ],
   "fxComplete": true
@@ -124,7 +125,8 @@
       "do": "DESTROY",
       "bpLe": 5000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (Your Attack Step) When your \"Parasite\" family Spirit attacks, destroy an opposing 5000 BP or less Spirit."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -166,7 +168,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Draw a card."
    },
    {
     "trigger": "STATIC",
@@ -207,7 +210,8 @@
        "hasSymbol": "white"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Draw a card. {{Rush|White}} (While you have a White symbol, the following effect activates next) : Return an opposing Cost 4 or less Spirit to the Hand."
    }
   ],
   "fxComplete": true
@@ -244,7 +248,8 @@
        "hasSymbol": "red"
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Destroyed) You can summon a \"Fencer\" family Spirit card from your Trash. {{Rush|Red}} (While you have a Red symbol, the following effect activates next) : Draw a card."
    }
   ],
   "fxComplete": true
@@ -298,7 +303,8 @@
       "exhaustedOnly": true,
       "thenDraw": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy an opposing exhausted Spirit. When this effect destroys any Spirit, draw a card."
    }
   ],
   "fxComplete": true
@@ -374,7 +380,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Put a core from the Void to this Spirit. {{Rush|Red/White}} (While you have Red/White symbols, the following effects activate next) : Destroy an opposing 4000 BP or less Spirit. : Return an opposing Nexus to the Hand."
    }
   ]
  },
@@ -406,7 +413,8 @@
       "n": 1
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "[LV1][LV2] Unsheathe (When Attacks) When only the opposing Spirit is destroyed by comparing BP, you can summon an \"Exalted Sword\" family Brave card that can brave with this Spirit from your Hand, without paying the cost."
    }
   ],
   "fxComplete": false,
@@ -473,7 +481,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Blocks) This Spirit gains +3000 BP. {{Rush|Purple/Green}} (While you have a Purple/Green symbol, the following effect activates next) : Draw a card from your deck. : Put a core from the Void to this Spirit."
    }
   ],
   "fxComplete": true
@@ -520,7 +529,8 @@
       "bpLe": 6000
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "When Braved [LV2] (When Attacks) Return an opposing 6000 BP or less Spirit to the Hand."
    }
   ],
   "fxComplete": false,
@@ -557,7 +567,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (Opposing Attack Step) When an opposing Spirit attacks, put a core from the Void to any of your Purple Spirits, and refresh this Spirit."
    }
   ],
   "fxComplete": false,
@@ -580,7 +591,8 @@
       "do": "BP_PLUS",
       "n": 5000
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Blocks) This Spirit gains +5000 BP."
    }
   ],
   "fxComplete": false,
@@ -709,7 +721,8 @@
        "hasSymbol": "green"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) This Spirit is treated as being one Level higher. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) : Put a core from the Void to this Spirit."
    }
   ]
  },
@@ -861,7 +874,8 @@
       "n": 3000
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "When Braved (When Brave Attacks) This Spirit gains +3000 BP."
    }
   ],
   "fxComplete": false,
@@ -1043,7 +1057,8 @@
       "do": "DESTROY",
       "bpLe": 10000
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing 10000 BP or less Spirit."
    }
   ],
   "fxComplete": false,
@@ -1150,7 +1165,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Send a core from any opposing Spirits to their Reserve, and draw a card."
    }
   ],
   "fxComplete": false,

@@ -24,7 +24,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Draw a card."
    },
    {
     "trigger": "STATIC",
@@ -63,7 +64,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Draw a card."
    }
   ],
   "fxComplete": false,
@@ -175,7 +177,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Depleted/Destroyed by the Opponent) Return a \"Makai\"-named Spirit card from your Trash to the Hand."
    }
   ],
   "fxComplete": true
@@ -196,7 +199,8 @@
       "do": "DRAW",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed by the Opponent) Draw two cards."
    },
    {
     "trigger": "STATIC",
@@ -239,7 +243,8 @@
       "do": "DESTROY",
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "Flash - {{Accel|Cost 6 ( (Purple Core) (Purple Core) (Purple Core))}} Destroy an opposing exhausted Spirit. After this effect resolves, put this card face-up onto the Removed Zone."
    },
    {
     "trigger": "SUMMONED",
@@ -252,7 +257,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Draw a card."
    }
   ],
   "fxComplete": true
@@ -275,7 +281,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed) Draw a card."
    },
    {
     "trigger": "ACCEL",
@@ -289,7 +296,8 @@
       "n": 1,
       "toLife": true
      }
-    ]
+    ],
+    "raw": "Flash - {{Accel|Cost 5 ( (Purple Core) (Purple Core) (Purple Core))}} Send a core, other than Soul Core, from your Trash to your Life. After this effect resolves, put this card face-up onto the Removed Zone."
    }
   ],
   "fxComplete": true
@@ -376,7 +384,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to this Spirit."
    },
    {
     "trigger": "OPP_HAND_UP",
@@ -392,7 +401,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Opposing Turn) When the opposing Hand increases via an opposing effect, for each increased card, you can put a core from the Void to your Reserve."
    }
   ],
   "fxComplete": true
@@ -421,7 +431,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) You can put a core from the Void to this Spirit. When you've done so, exhaust an opposing Spirit."
    }
   ]
  },
@@ -569,7 +580,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks/Blocks) Put a core from the Void to any \"Machine Beast\" family Spirit you control."
    },
    {
     "trigger": "ADVENT",
@@ -639,7 +651,8 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Return an opposing Spirit to the Hand."
    },
    {
     "trigger": "BLOCKS",
@@ -656,7 +669,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Blocks) Put a core from the Void to this Spirit, and refresh it."
    }
   ],
   "fxComplete": true
@@ -820,7 +834,8 @@
        "pickedFamily": "Birthgem Deity"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Reveal three cards from your decktop. Among them, add a \"Divine Spirit\"/\"Birthgem Deity\" family Spirit card to the Hand. Discard any remaining cards. If any \"Birthgem Deity\" family Spirit card is added to the Hand via this effect, draw a card."
    }
   ]
  },
@@ -866,7 +881,8 @@
       "all": true,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "Flash - {{Accel|Cost 6 ( (Yellow Core) (Yellow Core) (Yellow Core))}} During this turn, give every opposing Spirit -6000 BP. Destroy every Spirit whose BP is brought to 0 by this effect. After this effect resolves, put this card face-up onto the Removed Zone."
    }
   ]
  },
@@ -950,7 +966,8 @@
        "costLe": 4
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can deploy a Cost 4 or less Nexus card from your Hand, without paying the cost."
    }
   ]
  },
@@ -978,7 +995,8 @@
        "hasSymbol": "green"
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing Spirit with the lowest cost. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) : Exhaust an opposing Spirit."
    }
   ],
   "fxComplete": false,
@@ -1009,7 +1027,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) If you control any \"Birthgem Deity\" family Spirit, discard five cards from the opposing decktop."
    }
   ],
   "fxComplete": false,
@@ -1035,7 +1054,8 @@
       "n": 1
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "When Braved [LV2] (When Attacks) When this Spirit's attack reduces the opposing Life, send an opposing Life to their Reserve."
    }
   ],
   "fxComplete": false,
@@ -1061,7 +1081,8 @@
        "color": "blue"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put two cores from the Void to a Blue Nexus you control."
    }
   ],
   "fxComplete": false,
@@ -1563,7 +1584,8 @@
       "do": "VOID_TO_LIFE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Depleted/Destroyed by the Opponent) Put a core from the Void to your Life."
    }
   ],
   "fxComplete": true
@@ -1588,7 +1610,8 @@
       "n": 1
      }
     ],
-    "sameName": true
+    "sameName": true,
+    "raw": "[LV1][LV2] When your Nexus is deployed, put a core from the Void to this Spirit. This effect can only be used once per turn."
    }
   ]
  },
@@ -1611,7 +1634,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing 15000 BP or less Spirit/Ultimate, and draw a card."
    }
   ],
   "fxComplete": false,

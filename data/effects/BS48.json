@@ -31,7 +31,8 @@
       "do": "DESTROY",
       "bpLe": 6000
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Destroy an opposing 6000 BP or less Spirit."
    }
   ]
  },
@@ -92,7 +93,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Draw a card."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -118,7 +120,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your Attack Step) When your \"Death Dragon\" family Spirit attacks, you can discard a Green/White/Blue card from the opposing Removed Zone."
    }
   ],
   "fxComplete": true
@@ -150,7 +153,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) By discarding a \"Dark Snake\" family card from your Hand, draw two cards."
    },
    {
     "trigger": "ATTACKS",
@@ -163,7 +167,8 @@
       "targets": 1,
       "each": 2
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Send two cores from an opposing Spirit/Ultimate to the Reserve."
    }
   ],
   "fxComplete": true
@@ -267,7 +272,8 @@
      {
       "do": "NO_BURST_BATTLE"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Exhaust two opposing Spirits/Ultimates. Also, during this battle, the opposing Burst can't activate."
    },
    {
     "trigger": "ATTACKS",
@@ -291,7 +297,8 @@
       ],
       "ask": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Exhaust two opposing Spirits/Ultimates. Also, during this battle, the opposing Burst can't activate."
    }
   ],
   "handUnaffected": true
@@ -355,7 +362,8 @@
       "do": "BP_PLUS",
       "n": 5000
      }
-    ]
+    ],
+    "raw": "[LV2] (When Blocks) This Spirit gains +5000 BP."
    }
   ],
   "fxComplete": false,
@@ -1239,7 +1247,8 @@
       "max": 15,
       "fresh": true
      }
-    ]
+    ],
+    "raw": "{{gs|2}} [LV2] Flash - (Either Attack Step) (Send two cores from this Nexus to the Void) Summon a \"Creation\" family card from your Hand/Removed Zone."
    },
    {
     "trigger": "ALLY_SUMMONED",
@@ -1307,7 +1316,8 @@
       "do": "GRANDPHOSIS",
       "bp": 3000
      }
-    ]
+    ],
+    "raw": "{{gp|2}} [LV1][LV2] Flash - (Your Attack Step) (Send two cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit with [LV1][LV2] 3000 BP, and can only be destroyed by Grandwalker Nexuses."
    },
    {
     "trigger": "ACTIVATE",
@@ -1374,7 +1384,8 @@
       "max": 15,
       "fresh": true
      }
-    ]
+    ],
+    "raw": "Grand Field [LV2] Flash - (Either Attack Step) Once per turn, by putting a card from your Hand face-down onto the Removed Zone, destroy an opposing Spirit/Ultimate with three or less cores on it."
    },
    {
     "trigger": "ALLY_SUMMONED",
@@ -1442,7 +1453,8 @@
       "do": "GRANDPHOSIS",
       "bp": 3000
      }
-    ]
+    ],
+    "raw": "{{gp|2}} [LV1][LV2] Flash - (Your Attack Step) (Send two cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit with [LV1][LV2] 3000 BP, and can only be destroyed by Grandwalker Nexuses."
    },
    {
     "trigger": "ACTIVATE",

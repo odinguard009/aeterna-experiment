@@ -14,7 +14,8 @@
       "do": "BP_PLUS",
       "n": 3000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) During this turn, this Spirit gains +3000 BP."
    }
   ]
  },
@@ -33,7 +34,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (Your End Step) This Spirit refreshes."
    },
    {
     "trigger": "DESTROYED",
@@ -51,7 +53,8 @@
       "kind": "spirit",
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Destroyed by the Opponent) Return an opposing exhausted Spirit to the deckbottom."
    }
   ]
  },

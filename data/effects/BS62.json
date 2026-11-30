@@ -16,7 +16,8 @@
       "n": 1,
       "toSelf": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Besides (Soul Core), send a core from your Trash to this Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -120,7 +121,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Advents/Attacks) Destroy an opposing 12000 BP or less Spirit. By discarding a \"Lava Fish\" family pre-advent card underneath this Spirit, instead, destroy three opposing 15000 BP or less Spirits."
    },
    {
     "trigger": "ATTACKS",
@@ -151,7 +153,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Advents/Attacks) Destroy an opposing 12000 BP or less Spirit. By discarding a \"Lava Fish\" family pre-advent card underneath this Spirit, instead, destroy three opposing 15000 BP or less Spirits."
    },
    {
     "trigger": "ACTIVATE",
@@ -226,7 +229,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Your counters +1. Then, destroy an opposing exhausted Cost 4 or less Spirit."
    },
    {
     "trigger": "SUMMONED",
@@ -252,7 +256,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can summon a \"The PartnerMusha Oboro\" from your Hand. When you've done so, destroy this Spirit."
    }
   ],
   "fxComplete": true
@@ -370,7 +375,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Including being in Soul State/pre-advent, if you control any \"The PartnerBug Gataru\", exhaust an opposing Spirit."
    }
   ]
  },
@@ -393,7 +399,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Your counter +1, and put a core from the Void to your Reserve."
    }
   ],
   "fxComplete": false,
@@ -517,7 +524,8 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks/Blocks) You can return an opposing Spirit to the Hand."
    }
   ],
   "fxComplete": false,
@@ -564,7 +572,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] When this Spirit is destroyed by an opposing effect, refresh another \"Golden Cloud\" family Spirit you control."
    }
   ]
  },
@@ -820,7 +829,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Deployed) Draw a card."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -839,7 +849,8 @@
       "targets": 1,
       "each": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) When your \"Zombie\" family Spirit attacks, send a core from any opposing Spirits to the Reserve."
    }
   ]
  },

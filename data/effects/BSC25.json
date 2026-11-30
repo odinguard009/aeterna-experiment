@@ -15,7 +15,8 @@
       "do": "DESTROY",
       "bpLe": 5000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing 5000 BP or less Spirit."
    }
   ]
  },
@@ -35,7 +36,8 @@
       "do": "DESTROY",
       "bpLe": 6000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy an opposing 6000 BP or less Spirit."
    }
   ]
  },
@@ -63,7 +65,8 @@
        "controlName": "Dragonoid-Fire"
       }
      }
-    ]
+    ],
+    "raw": "When Braved [LV1][LV2][LV3] (When Attacks) Draw a card. If you control any [Dragonoid-Fire], also, draw a card."
    }
   ]
  },
@@ -88,7 +91,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your End Step) Return a \"Nightling\"/\"Spiritual Beast\" family Spirit card from your Trash to the Hand."
    }
   ]
  },
@@ -115,7 +119,8 @@
        "controlName": "The HolyDemon Esperanza"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Send a core from any opposing Spirit to their Reserve. If you control any [The HolyDemon Esperanza], also, send two cores from any opposing Spirits to their Reserve."
    }
   ]
  },
@@ -140,7 +145,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Put a core from the Void each to two \"Winged Beast\" family Spirits you control."
    }
   ]
  },
@@ -166,7 +172,8 @@
        "controlName": "The AeroKnight Gold-Pheasant"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Exhaust an opposing Spirit. If you control any [The AeroKnight Gold-Pheasant], also, put a core from the Void to this Spirit."
    }
   ]
  },
@@ -260,7 +267,8 @@
      }
     ],
     "braved": true,
-    "braveSide": "L"
+    "braveSide": "L",
+    "raw": "When Braved on the Left (When Attacks) Return an opposing Cost 6 or less Spirit to the Hand."
    }
   ]
  },
@@ -374,7 +382,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "During Left Brave (When Attacks) By discarding an opposing Burst, during this turn, all your Spirits gain +5000 BP."
    }
   ]
  },

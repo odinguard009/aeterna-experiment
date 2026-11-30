@@ -14,7 +14,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Draw a card."
    },
    {
     "trigger": "STATIC",
@@ -52,7 +53,8 @@
       "bpLe": 5000,
       "thenDraw": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) By destroying an opposing 5000 BP or less Spirit, draw one card."
    },
    {
     "trigger": "STATIC",
@@ -205,7 +207,8 @@
       "bpLe": 4000
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "When Braved (When Attacks) Draw a card, and destroy an opposing 4000 BP or less Spirit."
    }
   ]
  }

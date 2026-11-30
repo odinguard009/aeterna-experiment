@@ -20,7 +20,8 @@
       "n": 2000,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) While you control only Red Spirits/Nexuses, this Spirit gets +2000 BP."
    }
   ]
  },
@@ -89,7 +90,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Destroy an opposing 5000 BP or less Spirit. By discarding a card from your Hand, also, destroy an opposing 10000 BP or more Spirit."
    }
   ]
  },
@@ -131,7 +133,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed) Draw a card."
    }
   ],
   "fxComplete": true
@@ -151,7 +154,8 @@
       "do": "OPP_CORES_TO_RESERVE",
       "perSource": "oppColors"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) For each color of Spirit/Nexus on the opposing field, send one core from any opposing Spirits to the Reserve."
    }
   ]
  },
@@ -192,7 +196,8 @@
     "per": {
      "type": "Spirit",
      "family": "Spiritual Beast"
-    }
+    },
+    "raw": "[LV2] For each \"Spiritual Beast\" family Spirit you control, this Spirit gets +1000 BP."
    }
   ],
   "fxComplete": false,
@@ -216,7 +221,8 @@
       "n": 1,
       "oppChooses": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) When this Spirit is blocked, the opponent exhausts one Spirit they control."
    }
   ],
   "fxComplete": true
@@ -399,7 +405,8 @@
       "do": "TRASH_TO_RESERVE",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV2] (Opposing Start Step) If you control only Yellow Spirits/Nexuses, send two cores from your Trash to your Reserve."
    }
   ]
  },
@@ -425,7 +432,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) By discarding a card from your hand, draw a card from your deck."
    }
   ],
   "fxComplete": true
@@ -495,7 +503,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard cards from the opposing decktop equal to this Spirit's LV."
    }
   ],
   "fxComplete": false,
@@ -547,7 +556,8 @@
       "targets": 1,
       "each": 1
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Send one core from any opposing Spirit to the Reserve."
    }
   ],
   "fxComplete": true
@@ -652,7 +662,8 @@
       "do": "DESTROY",
       "bpLe": 3000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your Main Step) When you set a Burst, destroy an opposing 3000 BP or less Spirit."
    }
   ],
   "fxComplete": true
@@ -689,7 +700,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Start Step) When the opponent has a Burst set, exhaust an opposing Spirit."
    }
   ]
  },
@@ -880,7 +892,8 @@
       "do": "LIFE_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV3] (When Attacks) When this Spirit's attack reduces the opposing Life, send an opposing Life to the Reserve."
    }
   ],
   "fxComplete": false,
@@ -923,7 +936,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 3
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] When this Spirit is destroyed by the opponent, draw 3 cards from your deck, and put 3 cores from the void to your Reserve."
    }
   ],
   "fxComplete": false,

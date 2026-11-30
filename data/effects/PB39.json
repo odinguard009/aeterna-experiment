@@ -18,7 +18,8 @@
       "do": "TRASH_TO_RESERVE",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV2] (Opposing Start Step) If you control only Yellow Spirits/Nexuses, send two cores from your Trash to your Reserve."
    }
   ]
  },
@@ -90,7 +91,8 @@
       "n": 6000,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (Your Attack Step) When your \"Pentan\"-named Spirit attacks, during this turn, give an opposing Spirit -6000 BP. Destroy the Spirits whose BP are brought to 0 by this effect."
    }
   ]
  },

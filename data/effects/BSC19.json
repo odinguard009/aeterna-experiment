@@ -15,7 +15,8 @@
       "do": "DESTROY",
       "bpLe": 3000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing 3000 BP or less Spirit."
    }
   ]
  },
@@ -35,7 +36,8 @@
       "bpLe": 3000,
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy two opposing 3000 BP or less Spirits."
    }
   ]
  },
@@ -55,7 +57,8 @@
       "do": "DESTROY",
       "bpLe": 5000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing 5000 BP or less Spirit."
    },
    {
     "trigger": "DESTROYED",
@@ -77,7 +80,8 @@
       },
       "from": "trash"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed) You can summon a Red \"Godzilla\"-named Spirit card from your Trash without paying the cost."
    }
   ]
  },
@@ -97,7 +101,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to this Spirit."
    }
   ]
  },
@@ -117,7 +122,8 @@
       "to": "hand",
       "kind": "nexus"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Return an opposing Nexus to the Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -133,7 +139,8 @@
        "color": "red"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Return an opposing Red Spirit to the Hand."
    }
   ]
  },
@@ -155,7 +162,8 @@
       "n": 2,
       "bpLe": 5000
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Return two opposing 5000 BP or less Spirits to the Hand."
    }
   ]
  },
@@ -177,7 +185,8 @@
       "kind": "spirit",
       "n": 3
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Return three opposing Spirits to the Hand."
    }
   ]
  },

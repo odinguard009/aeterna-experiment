@@ -442,7 +442,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Your counters +2. Then, destroy an opposing 10000 BP or less Spirit."
    }
   ],
   "fxComplete": false,
@@ -549,7 +550,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Draw a card."
    }
   ],
   "fxComplete": false,
@@ -701,7 +703,8 @@
        "counterGe": 5
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed) Your counters +2. Then, you can draw a card."
    }
   ],
   "fxComplete": false,
@@ -1504,7 +1507,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Your counter +1. Then, put a core from the Void to any \"Silver Zero\" family Spirit you control."
    }
   ],
   "fxComplete": false,
@@ -2160,7 +2164,8 @@
       "do": "DRAW_BOTTOM",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Blocks) Draw a card from the deckbottom."
    }
   ],
   "fxComplete": false,
@@ -2859,7 +2864,8 @@
        "step": "ATTACK"
       }
      }
-    ]
+    ],
+    "raw": "[LV3][LV4] (When Summoned) Put a core from the Void to this Ultimate. Also, if it's your Attack Step, exhaust an opposing Spirit."
    }
   ]
  },
@@ -2990,7 +2996,8 @@
       "bpLe": 10000
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "During Brave (When Attacks) Destroy an opposing 10000 BP or less Spirit/Ultimate."
    }
   ],
   "fxComplete": false,
@@ -3174,7 +3181,8 @@
       }
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "During Brave (When Attacks) Your counter +1. Then, heavy exhaust an opposing Spirit/Ultimate."
    }
   ],
   "fxComplete": false,
@@ -3582,7 +3590,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Opposing Attack Step) When an opposing Spirit attacks, exhaust an opposing Spirit."
    },
    {
     "trigger": "SUMMONED",
@@ -3599,7 +3608,8 @@
       "do": "CORE_TO_SELF",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Deployed) Your counter +1. Then, put a core from the Void to this Nexus."
    }
   ],
   "fxComplete": true,
@@ -5285,7 +5295,8 @@
       "do": "COUNTER",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Your counter +1."
    }
   ],
   "fxComplete": false,
@@ -5444,7 +5455,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can summon one of your \"The Infernal Partner, Camus\" that is in Soul State/pre-advent condition, treating all reduction symbols as fulfilled. When you've done so, send a core from any opposing Spirit to the Reserve."
    },
    {
     "trigger": "ATTACKS",
@@ -5461,7 +5473,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) You can set a \"Blood Crystal\" family Mirage card from your Trash, without paying the cost."
    }
   ]
  },
@@ -5597,7 +5610,8 @@
       "do": "DRAW",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw two cards."
    }
   ],
   "fxComplete": false,
@@ -6144,7 +6158,8 @@
       "kind": "spirit",
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Return an opposing exhausted Spirit/Ultimate to the deckbottom."
    }
   ],
   "fxComplete": false,
@@ -6691,7 +6706,8 @@
       "do": "DISCARD_HAND",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Your counter +1. Then, draw a card, and discard a card from your Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -6711,7 +6727,8 @@
        "oppTrashGe": 5
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) You can discard three cards from the opposing decktop. Then, if there are five or more cards in the opposing Trash, destroy an opposing Spirit with the lowest cost."
    }
   ],
   "fxComplete": true,
@@ -6989,7 +7006,8 @@
       "do": "CRUSH",
       "n": 3
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Discard three cards from the opposing decktop."
    }
   ],
   "fxComplete": false,
@@ -7682,7 +7700,8 @@
        "hasNameAny": "The Infernal Partner, Camus"
       }
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Your counter +1. Also, including being in Soul State/pre-advent condition, if you control any \"The Infernal Partner, Camus\", draw a card."
    }
   ],
   "fxComplete": true,
@@ -9173,7 +9192,8 @@
       "to": "deckBottom",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can return an opposing Spirit/Ultimate to the deckbottom."
    }
   ],
   "fxComplete": false,
@@ -9724,7 +9744,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) This Spirit gains +5000 BP. Also, if you control any Red Brave, destroy an opposing Nexus, and effects of the destroyed Nexus can't activate."
    }
   ],
   "fxComplete": true,
@@ -9831,7 +9852,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Your counters +2. Then, destroy an opposing 7000 BP or less Spirit."
    }
   ],
   "fxComplete": false,
@@ -10162,7 +10184,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks/Blocks) Draw a card."
    }
   ],
   "fxComplete": false,
@@ -10270,7 +10293,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Your counter +1, and draw a card."
    }
   ],
   "fxComplete": false,
@@ -10676,7 +10700,8 @@
       "kind": "spirit",
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can return an opposing exhausted Spirit to the Hand."
    }
   ],
   "fxComplete": false,
@@ -10738,7 +10763,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "During your Main Step, by showing a \"The Flower Partner, Frau\" from your Hand to the opponent, summon this card from the Hand, treating all reduction symbols as filled."
    },
    {
     "trigger": "ATTACKS",
@@ -11677,7 +11703,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard a number of cards equal to this Spirit's level from opposing decktop."
    }
   ],
   "fxComplete": false,
@@ -12131,7 +12158,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks/Blocks) Your counters +2, and put a core from the Void to this Spirit."
    }
   ],
   "fxComplete": false,
@@ -12285,7 +12313,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard a number of cards equal to this Spirit's level from opposing decktop."
    }
   ],
   "fxComplete": false,
@@ -12809,7 +12838,8 @@
       "do": "CRUSH",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Discard a card from the opposing decktop."
    },
    {
     "trigger": "ATTACKS",
@@ -12822,7 +12852,8 @@
       "do": "CRUSH",
       "n": 1
      }
-    ]
+    ],
+    "raw": "During Brave Crush (When Attacks/Blocks) Discard a number of cards from the opposing decktop equal to this Spirit's LV."
    },
    {
     "trigger": "BLOCKS",
@@ -14044,7 +14075,8 @@
       "do": "VOID_TO_LIFE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] When your \"Sieg\" are destroyed by opposing effects, you can put a core from the Void to your Life."
    }
   ]
  },
@@ -14935,7 +14967,8 @@
        "oppRemovedGe": 1
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] XV Crush (When Summoned) (Once per Turn: Same Name) You can discard ten cards from the opposing decktop. Then, if there is any opposing cards being banished, destroy any number of opposing Spirits/Ultimates up to a total cost of 15."
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -15204,7 +15237,8 @@
       "do": "COUNTER",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your Attack Step) When your \"Judgment\" family Spirit attacks, your counter +1. Then, you can draw a card."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -15223,7 +15257,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your Attack Step) When your \"Judgment\" family Spirit attacks, your counter +1. Then, you can draw a card."
    }
   ],
   "fxComplete": true,
@@ -15322,7 +15357,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] Curse (When Attacks) Destroy an opposing Spirit that blocked when the battle resolves at the end of battle."
    }
   ],
   "fxComplete": true,
@@ -15419,7 +15455,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Draw a card."
    }
   ],
   "fxComplete": false,
@@ -15743,7 +15780,8 @@
       "do": "DRAW",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw two cards."
    },
    {
     "trigger": "ATTACKS",
@@ -15757,7 +15795,8 @@
       "coresLe": 3,
       "thenDraw": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing Spirit/Ultimate with three cores or less on it, and when destroys, draw a card."
    }
   ],
   "fxComplete": false,
@@ -16076,7 +16115,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Your counter +1, and put a core from the Void to this Spirit."
    }
   ],
   "fxComplete": false,
@@ -16175,7 +16215,8 @@
       "do": "COUNTER",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Blocks) Your counter +2."
    }
   ],
   "fxComplete": false,
@@ -16305,7 +16346,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Blocks) Your counter +2. Then, during this battle, this Spirit gains +5000 BP."
    },
    {
     "trigger": "STATIC",
@@ -16797,7 +16839,8 @@
       "do": "DRAW_BOTTOM",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Draw a card from the deckbottom."
    },
    {
     "trigger": "LEAVES",
@@ -16959,7 +17002,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Your counters +2. Then, draw a card."
    }
   ],
   "fxComplete": false,
@@ -17026,7 +17070,8 @@
        "counterGe": 2
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw two cards from your deckbottom. Then, if you have two counters or more, return an opposing Nexus to the deckbottom."
    }
   ],
   "fxComplete": false,
@@ -17314,7 +17359,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard a number of cards equal to this Spirit's level from opposing decktop."
    }
   ],
   "fxComplete": false,
@@ -17675,7 +17721,8 @@
       "draw": 3,
       "discard": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Draw three cards, then discard two cards from your Hand."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -17693,7 +17740,8 @@
       "do": "DESTROY",
       "costRank": "lowest"
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) When your \"Judgment\" family Spirit attacks, destroy an opposing Spirit/Ultimate with the lowest cost."
    }
   ],
   "fxComplete": false,
@@ -17751,7 +17799,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] Crush (When Attacks) Discard a number of cards equal to this Spirit's level from opposing decktop."
    }
   ],
   "fxComplete": false,
@@ -18171,7 +18220,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Exhaust an opposing Spirit/Ultimate, and put a core from the Void to your Reserve."
    }
   ],
   "fxComplete": true,
@@ -18224,7 +18274,8 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Return an opposing Spirit/Ultimate to the Hand."
    },
    {
     "trigger": "BLOCKS",
@@ -18239,7 +18290,8 @@
       "to": "anySpirit"
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "During Brave (When Blocks) Your counter +1, and put a core from the Void to any Spirit you control."
    }
   ],
   "fxComplete": true,
@@ -20091,7 +20143,8 @@
      {
       "do": "OPP_NO_HAND_MAGIC"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (Your Turn) The opponent can't use cards from Hand outside Flash Timing."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -20172,7 +20225,8 @@
       "n": 3000,
       "to": "pick"
      }
-    ]
+    ],
+    "raw": "Flash - {{Accel|Cost 1}} During this turn, give a Spirit +3000 BP. After this effect resolves, put this card face-up onto the Removed Zone."
    }
   ]
  },
@@ -20418,7 +20472,8 @@
       "do": "DESTROY_ANY",
       "kind": "nexus"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can destroy a Nexus."
    }
   ]
  },
@@ -20902,7 +20957,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can draw a card."
    }
   ]
  },
@@ -21285,7 +21341,8 @@
       "n": 3000,
       "to": "pick"
      }
-    ]
+    ],
+    "raw": "Flash - {{Accel|Cost 1}} During this turn, give a Spirit +3000 BP. After this effect resolves, put this card face-up onto the Removed Zone."
    }
   ]
  },
@@ -21441,7 +21498,8 @@
       "do": "OPP_DISCARD",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) The opponent discards a card from their Hand."
    }
   ]
  },
@@ -21877,7 +21935,8 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "Flash - {{Accel|Cost 4 ( (White Core) (White Core))}} Return an opposing Spirit to the Hand. After this effect resolves, put this card face-up onto the Removed Zone."
    }
   ]
  },
@@ -22015,7 +22074,8 @@
       "n": 3000,
       "to": "pick"
      }
-    ]
+    ],
+    "raw": "Flash - {{Accel|Cost 1}} During this turn, give a Spirit +3000 BP. After this effect resolves, put this card face-up onto the Removed Zone."
    }
   ]
  },
@@ -25934,7 +25994,8 @@
        "selfSoul": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing 4000 BP or less Spirit. If (Soul Core)(Soul Core) is on this Spirit, also, draw a card."
    }
   ],
   "collab": [

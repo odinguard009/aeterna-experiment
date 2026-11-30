@@ -56,7 +56,8 @@
       },
       "rest": "trash"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) You can reveal three cards from your decktop. Among them, add an \"Astral Dragon\" family Spirit card to the Hand. Discard any remaining cards."
    }
   ],
   "fxComplete": false,
@@ -166,7 +167,8 @@
        "hasSymbol": "white"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Send a core from an opposing Spirit to their Reserve. When this effect depletes any Spirit, draw a card. {{Rush|White}} (While you have a White symbol, the following effect activates next) : Return an opposing Nexus to the Hand."
    }
   ],
   "fxComplete": true
@@ -291,7 +293,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Put a core from the Void to this Spirit."
    }
   ],
   "fxComplete": true
@@ -347,7 +350,8 @@
        "hasSymbol": "red"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Exhaust an opposing Spirit, and put a core from the Void to this Spirit. {{Rush|Red}} (While you have a Red symbol, the following effect activates next) : Draw a card."
    }
   ],
   "fxComplete": true
@@ -367,7 +371,8 @@
       "n": 2,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put two cores from the Void to this Spirit."
    }
   ],
   "fxComplete": false,
@@ -567,7 +572,8 @@
       "Armed Machine",
       "Machine Beast"
      ]
-    }
+    },
+    "raw": "[LV3] For each \"Armed Machine\" / \"Machine Beast\" family Spirit you control, this Spirit gains +3000 BP."
    }
   ],
   "fxComplete": true
@@ -781,7 +787,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "Flash - {{Accel|Cost 3 ( (Yellow Core) (Yellow Core))}} During this turn, give an opposing Spirit -2000 BP, and draw a card. After this effect resolves, put this card face-up onto the Removed Zone."
    },
    {
     "trigger": "DESTROYED",
@@ -805,7 +812,8 @@
      {
       "do": "SELF_TO_HAND"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Depleted/Destroyed by the Opponent) Return a \"Magician\" family Spirit card from your Trash to the Hand, and return this Spirit to the Hand."
    }
   ],
   "fxComplete": true
@@ -881,7 +889,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Draw a card. Then, discard a card from your Hand."
    },
    {
     "trigger": "ACCEL",
@@ -900,7 +909,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "Flash - {{Accel|Cost 2 ( (Blue Core))}} During this turn, all your \"Pirate\" -named Spirits gain +3000 BP. After this effect resolves, put this card face-up onto the Removed Zone."
    }
   ],
   "fxComplete": true
@@ -1075,7 +1085,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1] (When Summoned) Destroy an opposing exhausted Spirit, and draw a card."
    }
   ],
   "fxComplete": false,
@@ -1134,7 +1145,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (Opposing Attack Step) When an opposing Spirit attacks, refresh a \"Machine Beast\" family Spirit you control."
    },
    {
     "trigger": "OPP_HAND_UP",
@@ -1150,7 +1162,8 @@
       "do": "OPP_DISCARD",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Opposing Turn) When the opposing Hand increases via an opposing effect, for each card increased, the opponent discards a card from their Hand."
    }
   ],
   "fxComplete": true
@@ -1176,7 +1189,8 @@
       "n": 5000,
       "to": "attacker"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your Attack Step) When your \"Roaring Azure\" family Spirit attacks, that Spirit gains +5000 BP."
    }
   ],
   "fxComplete": false,
@@ -1309,7 +1323,8 @@
       "do": "DESTROY",
       "bpLe": 5000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing 5000 BP or less Spirit."
    }
   ],
   "fxComplete": false,
@@ -1333,7 +1348,8 @@
       "bpLe": 12000,
       "thenDraw": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Destroy an opposing 12000 BP or less Spirit/Ultimate. When this effect destroys any Spirit/Ultimate, draw a card."
    },
    {
     "trigger": "STATIC",
@@ -1461,7 +1477,8 @@
       "do": "OPP_DISCARD_RANDOM",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) When this Spirit's attack reduces the opposing Life, discard a random card from the opposing Hand."
    }
   ],
   "fxComplete": true
@@ -1502,7 +1519,8 @@
        "hasSymbol": "red"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Exhaust an opposing Spirit. {{Rush|Red}} (While you have a Red symbol, the following effect activates next) : Destroy an opposing braved Brave."
    }
   ]
  },
@@ -1521,7 +1539,8 @@
       "n": 1,
       "to": "anySpirit"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Put a core from the Void to any of your Spirits."
    },
    {
     "trigger": "SUMMONED",
@@ -1535,7 +1554,8 @@
       "costLe": 3,
       "both": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Exhaust every Cost 3 or less Spirit."
    }
   ],
   "fxComplete": true
@@ -1581,7 +1601,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void each to two White Spirits you control."
    },
    {
     "trigger": "STATIC",
@@ -1629,7 +1650,8 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV3] (When Attacks/Blocks) You can return an opposing Spirit to the Hand."
    }
   ],
   "fxComplete": false,
@@ -1912,7 +1934,8 @@
       "do": "SELF_TO_HAND"
      }
     ],
-    "sameName": true
+    "sameName": true,
+    "raw": "[LV1][LV2] (When Depleted/Destroyed by the Opponent) Return this Spirit to the Hand. This effect can only be used once per turn."
    }
   ]
  },

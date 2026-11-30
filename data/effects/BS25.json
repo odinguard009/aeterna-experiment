@@ -76,7 +76,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] Curse (When Attacks) Destroy an opposing Spirit that blocked when the battle resolves at the end of battle."
    }
   ],
   "fxComplete": false,
@@ -107,7 +108,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) By discarding a card from your Hand, draw two cards."
    }
   ],
   "fxComplete": false,
@@ -140,7 +142,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card. If you control any Ultimate, also, destroy an opposing exhausted Spirit."
    }
   ],
   "fxComplete": true
@@ -204,7 +207,8 @@
       "do": "EXHAUST_OPP",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) When summoned on (Opposing Attack Step), exhaust two opposing Spirits."
    }
   ]
  },
@@ -233,7 +237,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put two cores from the Void to your Reserve."
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -297,7 +302,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) This Spirit gains +5000 BP {{Rush|Red/Yellow}} (While you have a Red/Yellow symbol, the following effect activates next) : Destroy an opposing Nexus. : This Spirit can't be blocked by opposing LV1 Spirits."
    }
   ],
   "fxComplete": true
@@ -334,7 +340,8 @@
        "hasSymbol": "blue"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Blocks) This Spirit gains +2000 BP. {{Rush|Blue}} (While you have a Blue symbol, the following effect activates next) : Draw two cards. Then, discard two cards from your Hand."
    },
    {
     "trigger": "STATIC",
@@ -412,7 +419,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to an \"Artificial Soldier\" family Spirit you control other than this Spirit."
    },
    {
     "trigger": "STATIC",
@@ -500,7 +508,8 @@
      "step": "MAIN",
      "oppTurn": false
     },
-    "sameName": true
+    "sameName": true,
+    "raw": "[LV1][LV2] (Your Main Step) When your Yellow Ultimate is summoned, draw a card. This effect can only be used once per turn."
    },
    {
     "trigger": "DESTROYED",
@@ -515,7 +524,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed by the Opponent) Draw a card."
    }
   ],
   "fxComplete": true
@@ -539,7 +549,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Holy Life (When Attacks) When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
    },
    {
     "trigger": "DESTROYED",
@@ -562,7 +573,8 @@
        "hasSymbol": "green"
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Destroyed by the Opponent) Draw a card. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) : Put two cores from the Void to your Reserve."
    }
   ],
   "fxComplete": true
@@ -623,7 +635,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed) Draw a card. Then, discard a card from your Hand."
    }
   ],
   "fxComplete": false,
@@ -786,7 +799,8 @@
       "targets": 1,
       "each": 1
      }
-    ]
+    ],
+    "raw": "[LV5] (When Attacks) Send a core from an opposing Spirit to their Reserve."
    }
   ],
   "fxComplete": false,
@@ -847,7 +861,8 @@
        "utHit": true
       }
      }
-    ]
+    ],
+    "raw": "Ultimate Trigger [LV4] (When Blocks) When Ultimate Trigger hits, refresh this Ultimate. utb"
    }
   ]
  },
@@ -916,7 +931,8 @@
        "utHit": true
       }
      }
-    ]
+    ],
+    "raw": "Ultimate Trigger [LV4] (When Blocks) When Ultimate Trigger hits, return an opposing Spirit to the Hand. utb"
    }
   ],
   "fxComplete": true
@@ -955,7 +971,8 @@
        "utHit": true
       }
      }
-    ]
+    ],
+    "raw": "[LV4][LV5] (When Attacks) While the opponent controls no Spirits, this Ultimate can't be blocked."
    }
   ],
   "fxComplete": false,
@@ -1035,7 +1052,8 @@
        "utHit": true
       }
      }
-    ]
+    ],
+    "raw": "Ultimate Trigger [LV3][LV4][LV5] (When Attacks) When Ultimate Trigger hits, discard five cards from the opposing decktop."
    }
   ],
   "fxComplete": false,

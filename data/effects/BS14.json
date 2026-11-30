@@ -18,7 +18,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2](When Attacks) This Spirit gets +1000 BP for each Red Spirit you control."
    }
   ],
   "fxComplete": true
@@ -59,7 +60,8 @@
        "burstSet": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) While you have a set Burst, destroy one opposing Nexus."
    }
   ],
   "fxComplete": true
@@ -91,7 +93,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Return a Cost 4 or less Spirit card, or a Spirit card with Burst effect from your Trash to the Hand."
    }
   ]
  },
@@ -146,7 +149,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV2][LV3] (Your Attack Step) While you have a set Burst, this Spirit gains +4000 BP."
    },
    {
     "trigger": "STATIC",
@@ -191,7 +195,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Exhaust an opposing Spirit."
    }
   ],
   "fxComplete": true
@@ -210,7 +215,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Draw a card."
    }
   ],
   "fxComplete": true
@@ -228,7 +234,8 @@
       "do": "DRAW",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed) Draw 2 cards from your deck."
    }
   ],
   "fxComplete": true
@@ -274,7 +281,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your End Step) When you only have Green cards in your Trash, refresh this Spirit."
    }
   ]
  },
@@ -294,7 +302,8 @@
       "n": 1000,
       "to": "own"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) During this turn, all your Spirits get +1000 BP."
    }
   ],
   "fxComplete": true
@@ -316,7 +325,8 @@
       "to": "self",
       "perLv": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a number of cores from the Void to this Spirit equal to the level of this Spirit."
    }
   ]
  },
@@ -336,7 +346,8 @@
       "costLe": 3,
       "both": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Exhaust all Cost 3 or less Spirits."
    }
   ]
  },
@@ -369,7 +380,8 @@
        "burstSet": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) If you have a Burst set, put two cores from the Void to your Reserve."
    },
    {
     "trigger": "SUMMONED",
@@ -385,7 +397,8 @@
        "burstSet": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) If you have a Burst set, put two cores from the Void to your Reserve."
    },
    {
     "trigger": "STATIC",
@@ -487,7 +500,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (Opposing Attack Step) When an opposing Spirit attacks, refresh this Spirit."
    },
    {
     "trigger": "BLOCKS",
@@ -505,7 +519,8 @@
        "burstSet": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Blocks) If you have a set Burst, put a core from the Void to this Spirit."
    }
   ],
   "fxComplete": true
@@ -580,7 +595,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Blocks) For each White Spirit you control, this Spirit gains +2000 BP."
    }
   ],
   "fxComplete": false,
@@ -646,7 +662,8 @@
      {
       "do": "DESTROY_SELF"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Battles) When only the opposing Spirit is destroyed via BP comparison, destroy this Spirit."
    },
    {
     "trigger": "DESTROYED",
@@ -658,7 +675,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV3] (When Destroyed) Draw a card."
    }
   ],
   "fxComplete": true
@@ -682,7 +700,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Holy Life (When Attacks) When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
    }
   ],
   "fxComplete": false,
@@ -726,7 +745,8 @@
        "burstSet": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Discard a card from the opposing decktop. While you have a burst set, also, put 1 core from the void to this Spirit."
    }
   ],
   "fxComplete": true
@@ -760,7 +780,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard a number of cards from the opposing decktop equal to the level of this Spirit."
    },
    {
     "trigger": "STATIC",
@@ -815,7 +836,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard a number of cards from the opposing decktop equal to this Spirit's LV."
    }
   ],
   "fxComplete": false,
@@ -911,7 +933,8 @@
       "n": 5000
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "[When Braved] (When Blocks) This Spirit gets +5000 BP."
    }
   ],
   "fxComplete": false,
@@ -945,7 +968,8 @@
       "costLe": 3
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "[When Braved] (When Brave Attacks) Destroy an opposing Cost 3 or less Spirit."
    }
   ],
   "fxComplete": true
@@ -968,7 +992,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1] (Your Attack Step) When opposing Spirits are destroyed, draw a card for each Spirit destroyed."
    }
   ]
  },
@@ -1009,7 +1034,8 @@
        "color": "green"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (Your End Step) Refresh all your Green Spirits."
    }
   ]
  },
@@ -1033,7 +1059,8 @@
       "pay": true,
       "rest": "top"
      }
-    ]
+    ],
+    "raw": "[LV1] (Your End Step) You can reveal a card from your decktop. If that card is a Green Spirit card, you can summon it. If you're not summoning it, or it's some other card, return it to the decktop."
    }
   ],
   "fxComplete": true
@@ -1065,7 +1092,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Opposing Turn) When the opponent draws outside of Draw Step, you can draw a card."
    }
   ]
  },
