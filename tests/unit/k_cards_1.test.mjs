@@ -280,8 +280,9 @@ test('K-115 26RBS02-082: LV1 -1000 BP + destroy at 0 when an ally is blocked; LV
     const n = BS.mkInst('26RBS02-082'); n.cores = BS.CARDS['26RBS02-082'].levels[1].cores; O.nexus.push(n);
     const a = BS.mkInst('26RBS01-061'); a.cores = 1; O.spirits.push(a);
     const t = BS.mkInst('26RBS01-001'); t.cores = 1; P.spirits.push(t); t.bpMod = -(BS.bpOf(t) - 1000);
+    G.attacker = a;      // 2026-11-30: the -1000 BP is now battle-scoped (battle:true, as printed), which needs the attacking Spirit of a real battle
     await BS.fireFx(O, 'ALLY_BLOCKED', a, { attacker: a, blocker: t });
-    const killed = !P.spirits.includes(t);
+    const killed = !P.spirits.includes(t); G.attacker = null;
     const c = BS.mkInst('26RBS01-001'); O.trash.push(c); O.attacksThisTurn = 1;
     await BS.fireFx(O, 'ALLY_ATTACKS', a, { attacker: a }); const first = O.hand.includes(c);
     O.attacksThisTurn = 2; await BS.fireFx(O, 'ALLY_ATTACKS', a, { attacker: a }); const second = O.hand.includes(c);
