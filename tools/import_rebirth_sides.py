@@ -13,6 +13,8 @@ import json
 import os
 import re
 import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cardstore
 
 import import_rebirth as R
 
@@ -37,10 +39,9 @@ def members():
 def main():
     dry = '--dry-run' in sys.argv[1:]
     fronts = {}
-    for f in glob.glob(os.path.join(ROOT, 'data/cards/saga-*.json')):
-        for c in json.load(open(f, encoding='utf-8')):
-            if c.get('rebirthTo'):
-                fronts[c['rebirthTo']] = c
+    for c in cardstore.all_cards():
+        if c.get('rebirthTo'):
+            fronts[c['rebirthTo']] = c
     titles = members()
     pm = R.pages(titles)
     out, skipped, taken = {}, [], set()

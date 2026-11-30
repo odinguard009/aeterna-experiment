@@ -7,6 +7,8 @@ Reads the Fandom wiki (battle-spirits.fandom.com) through the MediaWiki API, rea
 Writes data/sources/fandom-saga60-en.json = { id: { name, kanji, families, effect } } (raw wikitext effect, cleaned at merge time).
   python3 tools/fetch_saga60_en.py [--offline]     (cache: build/saga60-en-cache.json)"""
 import json, os, re, sys, time, urllib.parse, urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cardstore
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 OUT = os.path.join(ROOT, 'data/sources/fandom-saga60-en.json')
@@ -77,7 +79,7 @@ def param(text, name):
 
 def main():
     cache = json.load(open(CACHE, encoding='utf8')) if os.path.exists(CACHE) else {}
-    cards = [c for c in json.load(open(os.path.join(ROOT, 'data/cards/saga-60.json'), encoding='utf8')) if JP.search(json.dumps(c, ensure_ascii=False))]
+    cards = [c for c in cardstore.load(os.path.join(ROOT, 'data/cards/saga-60.json')) if JP.search(json.dumps(c, ensure_ascii=False))]
     ids = [c['id'] for c in cards]
     prefixes = sorted({i.split('-')[0] for i in ids})
     print(len(ids), 'cards,', len(prefixes), 'set pages', flush=True)

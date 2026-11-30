@@ -19,6 +19,9 @@ import sys
 import urllib.parse
 import urllib.request
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cardstore
+
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 API = 'https://battle-spirits.fandom.com/api.php'
 UA = 'aeterna-rebirth-import/1.0 (read-only)'
@@ -234,8 +237,8 @@ def main():
     pages_map = pages(titles)
     sagas = saga_map()
     existing = {}
-    for f in glob.glob(os.path.join(ROOT, 'data/cards/saga-*.json')):
-        for c in json.load(open(f, encoding='utf-8')):
+    for cards in cardstore.load_sagas().values():
+        for c in cards:
             existing[c['id']] = c
     records, skipped = [], []
     for title in titles:
@@ -308,17 +311,11 @@ def main():
         by_saga.setdefault(r['saga'], []).append(r)
     for saga, rows in by_saga.items():
         path = os.path.join(ROOT, 'data/cards', f'saga-{saga:02d}.json')
-        raw = open(path, encoding='utf-8').read() if os.path.exists(path) else '[]\n'
-        arr = json.loads(raw)
-        style = 'indent' if json.dumps(arr, ensure_ascii=False, indent=1) == raw.rstrip('\n') else 'line'
+        arr = cardstore.load(path) if os.path.exists(path) else []
         ids = {c['id'] for c in arr}
         arr += [r for r in rows if r['id'] not in ids]
         arr.sort(key=lambda c: c['id'])
-        if style == 'indent':
-            body = json.dumps(arr, ensure_ascii=False, indent=1)
-        else:
-            body = '[\n' + ',\n'.join(json.dumps(c, ensure_ascii=False) for c in arr) + '\n]'
-        open(path, 'w', encoding='utf-8', newline='').write(body + '\n')
+        cardstore.save(path, arr)
         print(f'  saga {saga}: {len(rows)} cards -> {path}')
     return 0
 

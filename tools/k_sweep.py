@@ -21,13 +21,12 @@ Every card is read in full against its printed text by the session before it is 
 then shows how the engine parses and words each patched card. The format of the data files is kept (indent 1, no final newline)."""
 import sys, json, glob, re, os, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cardstore
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 LEDGER = os.path.join(ROOT, 'data/kb/k-sweep.json')
 
 def load():
-    files = {}
-    for p in sorted(glob.glob(os.path.join(ROOT, 'data/cards/saga-*.json'))): files[p] = json.load(open(p, encoding='utf-8'))
-    return files
+    return cardstore.load_sagas()
 def ledger():
     try: return json.load(open(LEDGER, encoding='utf-8'))
     except FileNotFoundError: return {'skip': {}, 'done': []}
@@ -85,7 +84,7 @@ def cmd_apply(path):
             c['fxComplete'] = True; c.pop('residual', None)
             c['note'] = (c.get('note') or '').split(' Partial card (')[0].rstrip() + ' Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.'
             done.append(c['id']); dirty = True
-        if dirty: open(p, 'w', encoding='utf-8', newline='').write(json.dumps(cards, indent=1, ensure_ascii=False))      # the Saga files end without a newline
+        if dirty: cardstore.save(p, cards)      # the Saga files end without a newline
     if missing: sys.exit('unknown ids: ' + ' '.join(sorted(missing)))
     L['done'] = sorted(set(L['done']) | set(done)); save_ledger(L)
     print(f"completed {len(done)}: {' '.join(done)}"); print(f"skipped {sum(1 for q in patch.values() if 'skip' in q)}")
@@ -118,7 +117,7 @@ def cmd_twins(apply):
             c['fxComplete'] = True; c.pop('residual', None)
             c['note'] = (c.get('note') or '').split(' Partial card (')[0].rstrip() + f" Completed in the Lane K sweep (2026-11): same printed text as {t['id']}, effects copied from it."
             dirty = True
-        if dirty: open(p, 'w', encoding='utf-8', newline='').write(json.dumps(cards, indent=1, ensure_ascii=False))
+        if dirty: cardstore.save(p, cards)
     if apply: L['done'] = sorted(set(L['done']) | {a for a, _ in done}); save_ledger(L)
     print(('completed ' if apply else 'would complete ') + str(len(done)) + ': ' + ' '.join(f'{a}<={b}' for a, b in done))
     for a, why in held: print('held', a, why)

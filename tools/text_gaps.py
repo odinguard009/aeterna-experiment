@@ -10,7 +10,9 @@ export and the 26R fetch removed the images, which left gaps such as "Send your 
     after the same words on the card's wiki page.
 Usage: python3 tools/text_gaps.py [--fix] [--check] [--names]   (--check exits 1 on any gap; it runs in pre_release_check.sh)
 """
-import glob, json, re, sys, html
+import glob, json, re, sys, html, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cardstore
 ROOT = __file__.rsplit('/tools/', 1)[0]
 ARTICLE_GAP = re.compile(r"\b(?:(?:[Yy]our|[Tt]he|[Ii]ts|[Tt]heir|having the|with the)(?: \u00a0|\u00a0| {2,}| (?=(?:to|onto|from|on|as)\b(?!-)))|(?:any|a|of)(?: \u00a0|\u00a0| {2,}))(?!one to|\s*$)")
 EMPTY = re.compile(r"\(\s*\)")
@@ -20,7 +22,7 @@ ICON = {'soulcore': 'Soul Core', 'red': 'Red Core', 'blue': 'Blue Core', 'green'
 def load_cards():
     out = {}
     for f in sorted(glob.glob(f'{ROOT}/data/cards/*.json')):
-        for c in json.load(open(f, encoding='utf-8')):
+        for c in cardstore.load(f):
             out[c['id']] = (f, c)
     return out
 
@@ -137,7 +139,7 @@ def main():
     if fix:
         for f in files:
             data = [cards[k][1] for k in cards if cards[k][0] == f]
-            json.dump(data, open(f, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); open(f, 'a', encoding='utf-8').write('\n')
+            cardstore.save(f, data)
         print(f'text_gaps: fixed {fixed} card(s)')
     if names:
         print('|'.join(sorted({n for _, n, _ in left})))

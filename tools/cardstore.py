@@ -43,11 +43,14 @@ def all_cards():
     return [c for cards in load_sagas().values() for c in cards]
 
 
-def save(path, cards):
-    final_newline, style = False, 'indent'
+def save(path, cards, style=None, final_newline=None):
+    """style / final_newline default to what the file already has; pass them to override (a file that was just regenerated)."""
+    keep_nl, keep_style = False, 'indent'
     if os.path.exists(path):
         with open(path, encoding='utf-8', newline='') as f:
             raw = f.read()
-        final_newline, style = raw.endswith('\n'), style_of(raw)
+        keep_nl, keep_style = raw.endswith('\n'), style_of(raw)
+    style = style or keep_style
+    final_newline = keep_nl if final_newline is None else final_newline
     with open(path, 'w', encoding='utf-8', newline='') as f:   # newline='': no CRLF churn on Windows
         f.write(dumps(cards, final_newline, style))

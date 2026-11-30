@@ -13,6 +13,8 @@ never fetched again. A page lists one `setN` per printing with `enflavorN` / `fl
 the set prefix of our card id is used (same-name cards of different sets differ), else the first printing that has the field.
 Flavor text is card text, so it stays data (data/index), never code. Nothing is invented: a field the page does not have stays empty."""
 import json, os, re, sys, time, urllib.parse, urllib.request, glob
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cardstore
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 OUT = os.path.join(ROOT, 'data/index/flavor.json')
@@ -95,10 +97,7 @@ def pick(pr, prefix):
 
 
 def our_cards():
-    cards = []
-    for f in sorted(glob.glob(os.path.join(ROOT, 'data/cards/saga-*.json'))):
-        d = json.load(open(f, encoding='utf8'))
-        cards += d if isinstance(d, list) else d.get('cards', [])
+    cards = cardstore.all_cards()
     return [(c['id'], c['name']) for c in cards if not c.get('token')]
 
 

@@ -13,13 +13,14 @@ Rules:
   those are rebuilt from the master record (the old clone copied stats that differ from the official data).
 Afterwards run: python3 tools/build_cards.py && python3 tools/tag_effects.py && node tools/build.mjs"""
 import json, gzip, glob, os, re, sys, collections, subprocess
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cardstore
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 DRY = '--dry-run' in sys.argv
 FIX = '--no-fix-clones' not in sys.argv
 M = json.load(gzip.open(os.path.join(ROOT, 'data/master/cards.json.gz')))
 lib, files = {}, {}
-for f in sorted(glob.glob(os.path.join(ROOT, 'data/cards/saga-[0-9][0-9].json'))):
-    for c in json.load(open(f, encoding='utf-8')): lib[c['id']] = c
+for c in cardstore.all_cards(): lib[c['id']] = c
 by_jp = {}
 for c in lib.values():
     if c.get('name_jp') and c['name'] != c['name_jp'] and not c.get('note', '').startswith('Reprint of') and 'pending' not in c.get('note', ''): by_jp.setdefault((c['name_jp'], c['type']), c)

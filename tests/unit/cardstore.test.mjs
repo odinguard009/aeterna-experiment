@@ -45,12 +45,12 @@ print(json.dumps([S.style_of(line), S.style_of(ind), line.count('\\n'), S.dumps(
   assert.deepEqual(r, ['line', 'indent', 4, true]);
 });
 
-test('CS05 tools do not write data/cards by hand: the list of tools that still do may only shrink', () => {
-  const baseline = ['allcards.py', 'fetch_art_variants.py', 'fetch_flavor.py', 'fetch_saga60_en.py', 'gen_eternal_starters.py', 'grandwalker_data.py', 'import_master.py', 'import_rebirth.py', 'import_rebirth_sides.py', 'k_sweep.py', 'official_check.py', 'promote_import.py', 'promote_playable_bulk.py', 'staging_sync.py', 'text_gaps.py'];
+test('CS05 tools do not write data/cards by hand: no tool does (the list of exceptions is empty and stays empty)', () => {
+  const baseline = [];
   const now = readdirSync(join(ROOT, 'tools')).filter((f) => f.endsWith('.py')).filter((f) => {
     const t = readFileSync(join(ROOT, 'tools', f), 'utf8');
     return /data\/cards/.test(t) && /open\([^)]*'w'/.test(t) && !/import cardstore/.test(t);
   });
   assert.deepEqual(now.filter((f) => !baseline.includes(f)), [], 'a tool writes next to data/cards without cardstore');
-  assert.deepEqual(baseline.filter((f) => !now.includes(f)), [], 'a tool was migrated: remove it from the baseline');
+  assert.deepEqual(baseline.filter((f) => !now.includes(f)), [], 'baseline must stay empty');
 });

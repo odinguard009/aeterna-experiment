@@ -5,6 +5,8 @@ Never overwrites a card that already exists in data/cards (hand-verified data wi
 Stats come from the owner's Fandom export (owner decision 2026-10-14); each promoted card says so in "note".
 Afterwards run: python3 tools/build_cards.py && python3 tools/tag_effects.py && node tools/build.mjs"""
 import json, glob, os, sys, subprocess
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cardstore
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 ids = []
 a = sys.argv[1:]
@@ -17,8 +19,8 @@ while a:
     else: ids.append(x)
 staged = {}
 for f in sorted(glob.glob(os.path.join(root, 'data/import/saga-[0-9][0-9].json'))):
-    for c in json.load(open(f, encoding='utf-8')): staged[c['id']] = c
-have = {c['id'] for f in glob.glob(os.path.join(root, 'data/cards/saga-[0-9][0-9].json')) for c in json.load(open(f, encoding='utf-8'))}
+    for c in cardstore.load(f): staged[c['id']] = c
+have = {c['id'] for c in cardstore.all_cards()}
 out, skipped, missing = [], [], []
 for i in ids:
     if i in have: skipped.append(i); continue

@@ -13,6 +13,8 @@ English names/families come from the Fandom export (data/sources/fandom-cards-bs
 matching a card to a family always uses the official Japanese family names.
 """
 import glob, json, os, re, sys, collections
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cardstore
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 OFF = os.path.join(ROOT, 'data/sources/official-fields.json')
@@ -28,9 +30,7 @@ ORACLE = re.compile(r'《(真・神託|新神託|神託)》((?:〔[^〕]*〕)+)'
 
 def load_cards():
     out = {}
-    for f in sorted(glob.glob(os.path.join(ROOT, 'data/cards/saga-*.json'))):
-        j = json.load(open(f)); a = j if isinstance(j, list) else j.get('cards', j)
-        for c in (a if isinstance(a, list) else a.values()): out[c['id']] = c
+    for c in cardstore.all_cards(): out[c['id']] = c
     return out
 
 

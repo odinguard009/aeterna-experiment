@@ -3765,7 +3765,6 @@
     "BS64-XV01",
     "BS65-007",
     "BS65-XV01",
-    "SD65-RV001",
     "SD65-X01",
     "BS66-009",
     "BS66-010",
@@ -3855,7 +3854,6 @@
     "BS64-XV01",
     "BS65-007",
     "BS65-XV01",
-    "SD65-RV001",
     "SD65-X01",
     "BS66-009",
     "BS66-010",
@@ -17140,7 +17138,6 @@
     "BS64-XV01",
     "BS65-007",
     "BS65-XV01",
-    "SD65-RV001",
     "SD65-X01",
     "BS66-009",
     "BS66-010",
@@ -17461,7 +17458,6 @@
     "BS45-003",
     "BS45-008",
     "BS45-069",
-    "BS45-079",
     "BS45-X01",
     "BS46-004",
     "BS46-010",
@@ -17633,7 +17629,6 @@
     "BS45-002",
     "BS45-003",
     "BS45-069",
-    "BS45-079",
     "BS46-004",
     "BS46-010",
     "BS46-10THX01",
@@ -18861,7 +18856,6 @@
     "BS64-XV01",
     "BS65-007",
     "BS65-XV01",
-    "SD65-RV001",
     "SD65-X01",
     "BS66-009",
     "BS66-010",
@@ -20644,7 +20638,6 @@
     "BS45-007",
     "BS45-008",
     "BS45-069",
-    "BS45-079",
     "BS45-X01",
     "SD45-001",
     "SD45-002",
@@ -20779,7 +20772,6 @@
     "BS61-007",
     "BS61-CP02",
     "BS62-001",
-    "BS62-002",
     "BS62-004",
     "BS62-007",
     "BS62-008",
@@ -20806,7 +20798,6 @@
     "BS65-004",
     "BS65-007",
     "BS65-XV01",
-    "SD65-RV001",
     "SD65-X01",
     "BS66-001",
     "BS66-004",
@@ -20912,7 +20903,6 @@
     "BS61-002",
     "BS61-005",
     "BS62-001",
-    "BS62-002",
     "BS62-007",
     "BS62-008",
     "BS63-001",
@@ -21151,7 +21141,6 @@
     "BS62-034",
     "BS63-039",
     "BS65-023",
-    "SD65-RV001",
     "BS66-022",
     "BS66-030",
     "BS66-057",
@@ -23454,7 +23443,6 @@
     "BS64-XV01",
     "BS65-007",
     "BS65-XV01",
-    "SD65-RV001",
     "SD65-X01",
     "BS66-009",
     "BS66-010",
@@ -24996,7 +24984,6 @@
     "BS45-003",
     "BS45-008",
     "BS45-069",
-    "BS45-079",
     "BS45-X01",
     "BS46-004",
     "BS46-010",
@@ -27348,7 +27335,7 @@
    "name": "Birgoyle",
    "type": "Ultimate",
    "families_jp": [],
-   "complete": false
+   "complete": true
   },
   {
    "id": "SD65-RV002",
@@ -37721,7 +37708,7 @@
     "name": "Birgoyle",
     "type": "Ultimate",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "SD65-X01",
@@ -49023,7 +49010,7 @@
     "name": "The MagicBayonet Hajar-Azraq",
     "type": "Brave",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS65-062",
@@ -56123,7 +56110,7 @@
     "name": "Astral Dragon Demon-God",
     "type": "Brave",
     "cost": 5,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS45-X01",
@@ -58853,7 +58840,7 @@
     "name": "The AirborneDragon Tomcat-Dragon",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS62-007",
@@ -59506,7 +59493,7 @@
     "name": "Birgoyle",
     "type": "Ultimate",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS66-022",

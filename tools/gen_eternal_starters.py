@@ -1,16 +1,16 @@
 """Writes the Eternal starter-deck recipes (one per printed SDnn set) into packages/engine/src/core/04-decks.js between the
 ETERNAL-STARTERS markers. Official copy counts are not in the repo, so each recipe is the set's own cards at 3 copies
 (X cards 1), trimmed to exactly 40 by lowering the most expensive cards first. Sets with fewer than 14 unique cards are skipped."""
-import json, glob, re, collections
+import json, glob, re, collections, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cardstore
 cfg = open('packages/engine/src/core/00-config.js', encoding='utf8').read()
 ids = lambda name: set(re.findall(r'"([^"]+)"', re.search(r'const ' + name + r' = new Set\(\[(.*?)\]\)', cfg, re.S).group(1)))
 BANNED, LIMITED1 = ids('BANNED'), ids('LIMITED1')
 sets = collections.defaultdict(list)
-for f in sorted(glob.glob('data/cards/saga-*.json')):
-    d = json.load(open(f, encoding='utf8'))
-    for x in (d if isinstance(d, list) else d.get('cards', d)):
-        m = re.match(r'(SD\d+)-', x['id'])
-        if m and not x.get('token'): sets[m.group(1)].append(x)
+for x in cardstore.all_cards():
+    m = re.match(r'(SD\d+)-', x['id'])
+    if m and not x.get('token'): sets[m.group(1)].append(x)
 CN = {'red': 'Red', 'purple': 'Purple', 'green': 'Green', 'white': 'White', 'yellow': 'Yellow', 'blue': 'Blue'}
 lines = []
 for sd in sorted(sets):

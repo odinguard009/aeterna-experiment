@@ -8,6 +8,9 @@ Only what the page lists is stored; nothing is invented. A file belongs to a car
 name) when the file name or caption names the card's set prefix; any other file is counted as unmatched and left out rather than guessed.
 Picture URL (client side): https://battle-spirits.fandom.com/wiki/Special:FilePath/<file>   Source page: https://battle-spirits.fandom.com/wiki/<card name>"""
 import json, os, re, glob, collections, urllib.parse
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cardstore
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 CACHE = os.path.join(ROOT, 'build/flavor-cache.json')
@@ -38,9 +41,8 @@ def gallery(wt):
 def main():
     cache = json.load(open(CACHE, encoding='utf8'))
     byname = collections.defaultdict(list)
-    for g in sorted(glob.glob(os.path.join(ROOT, 'data/cards/saga-*.json'))):
-        d = json.load(open(g, encoding='utf8'))
-        for c in (d if isinstance(d, list) else d.get('cards', [])):
+    for d in cardstore.load_sagas().values():
+        for c in d:
             if not c.get('token'): byname[c['name']].append(c['id'])
     index, st = {}, collections.Counter()
     for name, ids in byname.items():

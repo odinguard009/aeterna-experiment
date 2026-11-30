@@ -17,6 +17,8 @@ import os
 import re
 import subprocess
 import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cardstore
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 KNOWN_GAPS = {
@@ -39,7 +41,7 @@ BAD_TEXT = set()
 def load(pattern):
     out = []
     for f in sorted(glob.glob(os.path.join(ROOT, pattern))):
-        out += json.load(open(f, encoding='utf-8'))
+        out += cardstore.load(f)
     return out
 
 

@@ -7,6 +7,8 @@ Page: https://www.battlespirits.com/cardlist/detail_iframe.php?card_no=<ID>&card
 Raw pages are cached under --cache (default: the OS temp dir) and never committed; only the field differences are printed.
 Stops at the first HTTP 403/429 (no workaround). Compared: type, colours, cost, reduction size, level BP/cores, Brave BP and combine cost."""
 import argparse, glob, json, os, random, re, sys, tempfile, time, urllib.request, urllib.error
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cardstore
 from html import unescape
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -19,8 +21,7 @@ def load_cards():
     cards = {}
     for d in ('data/import', 'data/cards'):                      # data/cards wins over staging
         for f in sorted(glob.glob(os.path.join(ROOT, d, 'saga-[0-9][0-9].json'))):
-            j = json.load(open(f, encoding='utf-8'))
-            for c in (j if isinstance(j, list) else j.get('cards', [])):
+            for c in cardstore.load(f):
                 cards[c['id']] = c
     return cards
 
@@ -134,9 +135,7 @@ def compare(c, o):
 
 def write_report(path, cards, ids, out, stat):
     lib = set()
-    for f in glob.glob(os.path.join(ROOT, 'data/cards', 'saga-[0-9][0-9].json')):
-        j = json.load(open(f, encoding='utf-8'))
-        lib.update(c['id'] for c in (j if isinstance(j, list) else j.get('cards', [])))
+    lib.update(c['id'] for c in cardstore.all_cards())
     group = lambda cid: 'complete' if cards[cid].get('fxComplete') else ('partial' if cid in lib else 'staged')
     fields = ['type', 'colors', 'cost', 'reduction', 'levels', 'braveBp', 'combine']
     tot = {g: [0, 0, 0] for g in ('complete', 'partial', 'staged')}        # cards, no page, with a difference

@@ -7,25 +7,22 @@ records (official reductions, Ultimate icons ...; the 2026-11-02 CI failure of v
 report, then puts the previous record back for every id that is still staged: only the pruned ids change, new ids come from the importer.
 A Partial card (v0.79.0 note) keeps its staging record, like the importer."""
 import glob, json, os, subprocess, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
+import cardstore
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 os.chdir(ROOT)
 CHECK = '--check' in sys.argv
 
 
-def dump(d, style):
-    return json.dumps(d, ensure_ascii=False, indent=1) if style == 'indent' else '[\n' + ',\n'.join(json.dumps(c, ensure_ascii=False) for c in d) + '\n]'
-
-
 def load(path):
     s = open(path, encoding='utf-8', newline=None).read()
-    d = json.loads(s)
-    return d, ('indent' if dump(d, 'indent') == s.rstrip('\n') else 'line')
+    return json.loads(s), cardstore.style_of(s)
 
 
 have = set()
-for f in glob.glob('data/cards/saga-[0-9][0-9].json'):
-    for c in json.load(open(f, encoding='utf-8')):
+for f, cards in cardstore.load_sagas().items():
+    for c in cards:
         if not (c.get('residual') and 'Partial card (v0.79.0' in (c.get('note') or '')):
             have.add(c['id'])
 old = {}
@@ -50,7 +47,7 @@ for f, (d, style) in old.items():
     merged = [prev.get(c['id'], c) for c in new_d]
     seen = {c['id'] for c in merged}
     merged += [c for c in keep if c['id'] not in seen and False]      # never resurrect an id the importer no longer stages
-    open(f, 'w', encoding='utf-8', newline='\n').write(dump(merged, style) + '\n')
+    cardstore.save(f, merged, style=style, final_newline=True)
 rep = json.load(open(report_path, encoding='utf-8'))
 for k, v in old_report.items():                                       # keys the importer does not write (level_problems ...) travel on
     rep.setdefault(k, [x for x in v if not (isinstance(x, dict) and x.get('id') in have)] if k == 'level_problems' else v)
