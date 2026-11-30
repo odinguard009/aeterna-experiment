@@ -95,7 +95,8 @@
       }
      }
     ],
-    "raw": "[LV2] (When Attacks) You can destroy an opposing 5000 BP or less Spirit. When you've done so, draw a card."
+    "raw": "[LV2] (When Attacks) You can destroy an opposing 5000 BP or less Spirit. When you've done so, draw a card.",
+    "optional": true
    }
   ],
   "fxComplete": true

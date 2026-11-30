@@ -568,7 +568,8 @@
       }
      }
     ],
-    "raw": "[LV1-2] (When Attacks) You can use the Flash effect of a \"Sword Eye\" family Magic card from your Hand, without paying the cost."
+    "raw": "[LV1-2] (When Attacks) You can use the Flash effect of a \"Sword Eye\" family Magic card from your Hand, without paying the cost.",
+    "optional": true
    },
    {
     "trigger": "ACTIVATE",

@@ -10,7 +10,7 @@ import { join, dirname } from 'node:path';
 import { listJs } from './src_parts.mjs';
 import { fileURLToPath } from 'node:url';
 
-export const SCHEMA_VERSION = 645;
+export const SCHEMA_VERSION = 646;
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'packages/engine/src');
 export const SCHEMA_PATH = join(ROOT, 'packages/engine/fx-schema.json');

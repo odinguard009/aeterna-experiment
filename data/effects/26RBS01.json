@@ -4468,7 +4468,8 @@
       }
      }
     ],
-    "raw": "[LV2] (True Release) (When Attacks) You can target one of your Spirits with Shamanism. Activate its Shamanism."
+    "raw": "[LV2] (True Release) (When Attacks) You can target one of your Spirits with Shamanism. Activate its Shamanism.",
+    "optional": true
    }
   ],
   "fxComplete": true

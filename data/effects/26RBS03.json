@@ -4303,7 +4303,8 @@
       }
      }
     ],
-    "raw": "[LV1-2] (Start of Your Attack Step) You can target one of your \"Cyantree\" family Spirits. During this turn, treat it as LV2."
+    "raw": "[LV1-2] (Start of Your Attack Step) You can target one of your \"Cyantree\" family Spirits. During this turn, treat it as LV2.",
+    "optional": true
    }
   ],
   "fxComplete": true

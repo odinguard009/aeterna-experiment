@@ -1107,7 +1107,8 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) You can destroy a Spirit with High Speed."
+    "raw": "[LV1][LV2] (When Summoned) You can destroy a Spirit with High Speed.",
+    "optional": true
    }
   ]
  },

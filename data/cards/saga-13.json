@@ -392,7 +392,8 @@
       }
      }
     ],
-    "raw": "[LV2] {{Astmu|1}} (When Attacks) You can put a card from your decktop to the Removed Zone. When this effect puts any \"Proximate\"/\"Astroblazer\" & “Galaxian” family card, destroy an opposing one-symbol Spirit."
+    "raw": "[LV2] {{Astmu|1}} (When Attacks) You can put a card from your decktop to the Removed Zone. When this effect puts any \"Proximate\"/\"Astroblazer\" & “Galaxian” family card, destroy an opposing one-symbol Spirit.",
+    "optional": true
    }
   ],
   "reductionAllColors": true
@@ -1221,7 +1222,8 @@
       "may": true
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) You can discard three cards from your decktop. After this effect resolves, you can return a \"Blood Contract\" family Spirit card from the Trash to your Hand."
+    "raw": "[LV1][LV2] (When Summoned) You can discard three cards from your decktop. After this effect resolves, you can return a \"Blood Contract\" family Spirit card from the Trash to your Hand.",
+    "optional": true
    },
    {
     "trigger": "ATTACKS",
@@ -1244,7 +1246,8 @@
       "may": true
      }
     ],
-    "raw": "[LV2] (When Attacks) You can discard a card from your decktop. After this effect resolves, if you don't have a Mirage set, you can set a \"Blood Crystal\" family Mirage card from your Trash, without paying the cost."
+    "raw": "[LV2] (When Attacks) You can discard a card from your decktop. After this effect resolves, if you don't have a Mirage set, you can set a \"Blood Crystal\" family Mirage card from your Trash, without paying the cost.",
+    "optional": true
    }
   ]
  },
@@ -1486,7 +1489,8 @@
       "coresLe": 2
      }
     ],
-    "raw": "[LV2] (When Attacks) You can discard a card from your decktop. After this effect resolves, destroy an opposing Spirit with two cores or less on it."
+    "raw": "[LV2] (When Attacks) You can discard a card from your decktop. After this effect resolves, destroy an opposing Spirit with two cores or less on it.",
+    "optional": true
    }
   ]
  },
@@ -1611,7 +1615,8 @@
       }
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) You can discard two cards from your decktop. After this effect resolves, you can pay one cost to summon a Cost 4 or less \"Blood Crystal\" family Spirit card from your Trash."
+    "raw": "[LV2][LV3] (When Attacks) You can discard two cards from your decktop. After this effect resolves, you can pay one cost to summon a Cost 4 or less \"Blood Crystal\" family Spirit card from your Trash.",
+    "optional": true
    }
   ]
  },
@@ -2547,7 +2552,8 @@
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) You can discard your entire Hand. When this effect discards any \"Jade Thunder\" family cards, draw a card for each Spirit/Nexus the opponent controls. The opponent can't activate Nexus effects via this draw."
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can discard your entire Hand. When this effect discards any \"Jade Thunder\" family cards, draw a card for each Spirit/Nexus the opponent controls. The opponent can't activate Nexus effects via this draw.",
+    "optional": true
    },
    {
     "trigger": "ACTIVATE",
@@ -3830,7 +3836,8 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] {{Astmu|1}} (When Summoned) You can put a card from your decktop to the Removed Zone. When this effect puts any \"Proximate\"/\"Astroblazer\" & “Galaxian” family card, discard an opposing Burst."
+    "raw": "[LV1][LV2] {{Astmu|1}} (When Summoned) You can put a card from your decktop to the Removed Zone. When this effect puts any \"Proximate\"/\"Astroblazer\" & “Galaxian” family card, discard an opposing Burst.",
+    "optional": true
    },
    {
     "trigger": "STATIC",
@@ -5910,7 +5917,8 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) You can put two cores from the Void to any of your Spirits/Nexuses. For each \"The PartnerShark Shack\" you control, including those being pre-advents, this effect puts +1 core."
+    "raw": "[LV1][LV2] (When Summoned) You can put two cores from the Void to any of your Spirits/Nexuses. For each \"The PartnerShark Shack\" you control, including those being pre-advents, this effect puts +1 core.",
+    "optional": true
    },
    {
     "trigger": "ATTACKS",
@@ -6443,7 +6451,8 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Deployed) (Once per turn: Same Name) You can discard a card from your decktop. If that's a \"Blood Crystal\" family card, you can draw two cards."
+    "raw": "[LV1][LV2] (When Deployed) (Once per turn: Same Name) You can discard a card from your decktop. If that's a \"Blood Crystal\" family card, you can draw two cards.",
+    "optional": true
    },
    {
     "trigger": "STATIC",

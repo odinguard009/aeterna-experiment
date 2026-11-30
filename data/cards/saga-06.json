@@ -20584,7 +20584,8 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) You can destroy a Spirit with High Speed."
+    "raw": "[LV1][LV2] (When Summoned) You can destroy a Spirit with High Speed.",
+    "optional": true
    }
   ]
  },
@@ -27198,11 +27199,8 @@
   "image": "BSC23-036.png",
   "block": "P",
   "saga": 6,
-  "fxComplete": false,
-  "residual": [
-   "[Teams: Hyakka Ryouran/Pretty Animals]"
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed 2026-11-30: the whole printed text is a Teams line, which the engine reads from the text (cardTeams); same as its complete twins 26RDB01-004 / -017 / -033 / -036.",
   "rcode": "C"
  },
  {

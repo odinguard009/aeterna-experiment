@@ -1078,7 +1078,9 @@
      {
       "do": "BP_MINUS",
       "n": 2000,
-      "zeroDestroy": true
+      "zeroDestroy": true,
+      "battle": true,
+      "attackingOnly": true
      }
     ],
     "raw": "[LV2] (True Release) (When Blocks) Target an opposing attacking Spirit. During this battle, give it -2000 BP. Then, if it has 0 BP, destroy it."
@@ -1862,7 +1864,8 @@
       }
      }
     ],
-    "raw": "[LV2] (Your End Step) You can target one of your Blue Beat Spirits for every two Blue Beat Spirits you control. Refresh them."
+    "raw": "[LV2] (Your End Step) You can target one of your Blue Beat Spirits for every two Blue Beat Spirits you control. Refresh them.",
+    "optional": true
    }
   ]
  },

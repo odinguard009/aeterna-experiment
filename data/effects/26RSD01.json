@@ -213,7 +213,8 @@
       "diffName": true
      }
     ],
-    "raw": "[LV1-2] (When Summoned) You can target a \"Windfang\" family Spirit card, besides \"Sertarius\", in your Trash. Return it to the Hand."
+    "raw": "[LV1-2] (When Summoned) You can target a \"Windfang\" family Spirit card, besides \"Sertarius\", in your Trash. Return it to the Hand.",
+    "optional": true
    }
   ]
  },

@@ -41,7 +41,7 @@ canPlaceFree, canPlaceBraveFree, trashSummonLock, freeSummonLocked, summonFree, 
 ## packages/engine/src/effects/02d-effects-resolve.js (532 lines, ~13.1k tokens)
 fxCan, FX_NOW, runActions, runActions0, fireFx, fireFxBoth, collectFx, handFlashLocked, fxValid, fireFxMulti, asResolving, flushDerived, confirmEffects, fxItem, zoneOfInst, resolvePool, soulCoreHolder, soulToTrash, isSealed, soulToLife, lifeTake, lifeTakeAsk, soulSource, soulToNexus, cadvFree, advTiming, soulAdventOK, cadvSources, contractAdventTargets, advNexus, caEntries, doContractAdvent, adventFieldCores, manifestTargets, maniAlt, doManifest, humanContractAdvent, humanManifest, cpuAdvents, onceKey, usedThisTurn, markUsed, revealedFx, handDiscardedFx, NB_IDX, actList, effAt, activatable, bpReachedCheck, FX_ACTIVE_BP, activateFx, cpuActivate, reviveKey, reviveTargets, doRevive, cpuRevive
 
-## packages/engine/src/effects/02e-effects-removed.js (218 lines, ~5.8k tokens) — v0.38 GREEN (Contractor Hermes / Lionheart): Heavy Exhaust, the Removed Zone, exhaust effects, "the opponent can't activate Burst effects".
+## packages/engine/src/effects/02e-effects-removed.js (218 lines, ~5.9k tokens) — v0.38 GREEN (Contractor Hermes / Lionheart): Heavy Exhaust, the Removed Zone, exhaust effects, "the opponent can't activate Burst effects".
 setHeavy, refreshOne, toRemoved, fromHandRemoved, _nm, handSafe, handLocked, pickOppSpirits, turnAll, turnAllStamp, turnAllSide, rumbleNOf
 
 ## packages/engine/src/effects/02f-effects-mill-discard.js (177 lines, ~5k tokens)
@@ -152,7 +152,7 @@ legacyPlan, legacyPay
 ## packages/engine/src/rules/06m-text-screen.js (28 lines, ~0.7k tokens)
 burstWhenOf, NUM_WORD, textDataScreen
 
-## packages/engine/src/rules/07-turn.js (109 lines, ~2.3k tokens) — TURN FLOW
+## packages/engine/src/rules/07-turn.js (109 lines, ~2.4k tokens) — TURN FLOW
 isMainStep, revertNexusSpirits, setStep, beginTurn, refreshStep, drawStep, endAttackFx, endMainHas, endMainFx, endStep, win, matchLoop, checkInvariants
 
 ## packages/engine/src/rules/08-battle.js (250 lines, ~6.7k tokens) — BATTLE

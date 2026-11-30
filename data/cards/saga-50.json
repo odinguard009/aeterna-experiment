@@ -8429,7 +8429,8 @@
       }
      }
     ],
-    "raw": "[LV2] (True Release) (When Attacks) You can target one of your Spirits with Shamanism. Activate its Shamanism."
+    "raw": "[LV2] (True Release) (When Attacks) You can target one of your Spirits with Shamanism. Activate its Shamanism.",
+    "optional": true
    }
   ],
   "bicon": [
@@ -10967,7 +10968,8 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) You can target another Spirit you control. Destroy it. If you've done so, draw a card."
+    "raw": "[LV1][LV2] (When Summoned) You can target another Spirit you control. Destroy it. If you've done so, draw a card.",
+    "optional": true
    }
   ],
   "fxComplete": true,
@@ -15013,7 +15015,8 @@
      {
       "do": "BP_MINUS",
       "n": 1000,
-      "zeroDestroy": true
+      "zeroDestroy": true,
+      "battle": true
      }
     ],
     "raw": "[LV1-2] (Your Attack Step) When your Spirit is blocked, target an opposing Spirit. During this battle, give it -1000 BP. Then, if it has 0 BP, destroy it."
@@ -25012,7 +25015,8 @@
       }
      }
     ],
-    "raw": "[LV1-2] (Start of Your Attack Step) You can target one of your \"Cyantree\" family Spirits. During this turn, treat it as LV2."
+    "raw": "[LV1-2] (Start of Your Attack Step) You can target one of your \"Cyantree\" family Spirits. During this turn, treat it as LV2.",
+    "optional": true
    }
   ],
   "fxComplete": true,
@@ -32980,7 +32984,9 @@
      {
       "do": "BP_MINUS",
       "n": 2000,
-      "zeroDestroy": true
+      "zeroDestroy": true,
+      "battle": true,
+      "attackingOnly": true
      }
     ],
     "raw": "[LV2] (True Release) (When Blocks) Target an opposing attacking Spirit. During this battle, give it -2000 BP. Then, if it has 0 BP, destroy it."
@@ -34534,7 +34540,8 @@
       }
      }
     ],
-    "raw": "[LV2] (Your End Step) You can target one of your Blue Beat Spirits for every two Blue Beat Spirits you control. Refresh them."
+    "raw": "[LV2] (Your End Step) You can target one of your Blue Beat Spirits for every two Blue Beat Spirits you control. Refresh them.",
+    "optional": true
    }
   ]
  },
@@ -36384,7 +36391,8 @@
       "diffName": true
      }
     ],
-    "raw": "[LV1-2] (When Summoned) You can target a \"Windfang\" family Spirit card, besides \"Sertarius\", in your Trash. Return it to the Hand."
+    "raw": "[LV1-2] (When Summoned) You can target a \"Windfang\" family Spirit card, besides \"Sertarius\", in your Trash. Return it to the Hand.",
+    "optional": true
    }
   ]
  },
@@ -44149,7 +44157,8 @@
       }
      }
     ],
-    "raw": "[LV1-2] (When Attacks) You can use the Flash effect of a \"Sword Eye\" family Magic card from your Hand, without paying the cost."
+    "raw": "[LV1-2] (When Attacks) You can use the Flash effect of a \"Sword Eye\" family Magic card from your Hand, without paying the cost.",
+    "optional": true
    },
    {
     "trigger": "ACTIVATE",

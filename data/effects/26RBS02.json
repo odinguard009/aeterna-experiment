@@ -720,7 +720,8 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) You can target another Spirit you control. Destroy it. If you've done so, draw a card."
+    "raw": "[LV1][LV2] (When Summoned) You can target another Spirit you control. Destroy it. If you've done so, draw a card.",
+    "optional": true
    }
   ],
   "fxComplete": true
@@ -2851,7 +2852,8 @@
      {
       "do": "BP_MINUS",
       "n": 1000,
-      "zeroDestroy": true
+      "zeroDestroy": true,
+      "battle": true
      }
     ],
     "raw": "[LV1-2] (Your Attack Step) When your Spirit is blocked, target an opposing Spirit. During this battle, give it -1000 BP. Then, if it has 0 BP, destroy it."

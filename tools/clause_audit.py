@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""Clause audit (2026-11-30): looks for complete cards whose executable data disagrees with the clause printed on the effect (`raw`).
+  python3 tools/clause_audit.py                 report: counts per check, provenance, first findings
+  python3 tools/clause_audit.py --write         rewrite tests/clause-audit.json (shrink-only baseline: flagged card ids per check)
+  python3 tools/clause_audit.py --check         exit 1 when a card is flagged that is not in the baseline
+Checks (both use the effect's own `raw`; a `raw` tied to the wrong effect would give a false flag, so read before fixing)
+  BATTLE     a BP_MINUS / BP_PLUS / BP_TARGET effect whose own `raw` says "During this battle" but has no `battle:true` (the BP change then lasts the turn)
+  OPTIONAL   an effect whose own `raw` says "You can ..." (or "..., you can ...") but is not optional, so a human cannot decline it
+Tried and NOT shipped: a text-verb check (a printed verb no action can perform, an action family no printed word mentions). On a sample of 12 of
+its 240 flags none was a real defect (verbs inside trigger text such as "is destroyed", "Curse", "Return any remaining cards", state words such
+as "exhausted"), so it would only add noise. Findings are leads for `bs-card-verify`, not verdicts: read the card, then fix the data or set the
+card partial with the clause as its residual.
+Provenance (from the card note): compiler = compiled by tools/compile_effects.py / compile_v2.py, hand = completed in a Lane K sweep, other."""
+import json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cardstore
+from card_counts import complete as is_complete
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+BASE = os.path.join(ROOT, 'tests', 'clause-audit.json')
+
+PAREN = re.compile(r'\([^)]*\)')
+TEMPL = re.compile(r'\{\{[^}]*\}\}')
+
+def provenance(c):
+    n = c.get('note') or ''
+    if 'Lane K sweep' in n or 'Completed by hand' in n or 'by hand' in n: return 'hand'
+    if 'compile_effects' in n or 'compile_v2' in n: return 'compiler'
+    return 'other'
+
+def audit_card(c):
+    """-> list of (check, detail)"""
+    out = []
+    for e in c.get('effects') or []:
+        if not isinstance(e, dict) or not e.get('raw'): continue
+        raw = re.sub(r'\s+', ' ', PAREN.sub(' ', TEMPL.sub(' ', e['raw'])))
+        body = re.sub(r'\[LV[\d\-]+\]', '', raw).strip()
+        bp_acts = [x for x in e.get('actions') or [] if isinstance(x, dict) and x.get('do') in ('BP_MINUS', 'BP_PLUS', 'BP_TARGET')]
+        if bp_acts and re.search(r'During this battle', body) and not any(x.get('battle') for x in bp_acts):      # only the BP actions have a `battle` option; CANT_BLOCK_OPP is battle-scoped by its own mark (noBlockB / G.battleNo); other actions were not checked
+            out.append(('BATTLE', e.get('trigger')))
+        if (e.get('trigger') not in ('STATIC', 'ACTIVATE') and not e.get('invoke') and not e.get('optional')
+                and re.match(r'(?:If [^.]*?, )?[Yy]ou can\b', body)):
+            out.append(('OPTIONAL', e.get('trigger')))
+    return out
+
+def run():
+    found = {}
+    prov = {}
+    for c in cardstore.all_cards():
+        if not is_complete(c): continue
+        for chk, d in audit_card(c):
+            found.setdefault(chk, {}).setdefault(c['id'], []).append(d)
+            prov.setdefault(chk, {}).setdefault(provenance(c), set()).add(c['id'])
+    return found, prov
+
+if __name__ == '__main__':
+    found, prov = run()
+    base = json.load(open(BASE, encoding='utf-8')) if os.path.exists(BASE) else {}
+    if '--write' in sys.argv:
+        out = {chk: sorted(ids) for chk, ids in sorted(found.items())}
+        with open(BASE, 'w', encoding='utf-8', newline='') as f: f.write(json.dumps(out, indent=1) + '\n')
+        print('baseline written:', {k: len(v) for k, v in out.items()}); sys.exit(0)
+    new = {chk: sorted(set(ids) - set(base.get(chk, []))) for chk, ids in found.items()}
+    new = {k: v for k, v in new.items() if v}
+    if '--check' in sys.argv:
+        if new: print('clause audit: new flagged cards', json.dumps(new)); sys.exit(1)
+        print('clause audit: no new flags'); sys.exit(0)
+    for chk, ids in sorted(found.items()):
+        pv = {p: len(s) for p, s in prov[chk].items()}
+        print(f'{chk}: {len(ids)} cards (provenance {pv})', ' '.join(sorted(ids)[:10]))
