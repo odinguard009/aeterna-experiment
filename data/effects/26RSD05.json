@@ -128,7 +128,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release)During Attack (Can't Stack) When you use a \"Thunder Dragon\" family Magic card, draw a card."
    }
   ],
   "fxComplete": true
@@ -244,7 +245,8 @@
       "n": 2000,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV2] (Start of Your Main Step) (Can't Stack) If you control any exhausted \"Thunder Dragon\" family Spirit, you can target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
    }
   ]
  },
@@ -283,7 +285,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Your Attack Step) (CSOPT) When you destroy any opposing 0 BP Spirit via your Spirit effects, draw a card."
    }
   ]
  },
@@ -349,7 +352,8 @@
      {
       "do": "SELF_TO_HAND"
      }
-    ]
+    ],
+    "raw": "Flash Target an opposing Spirit. During this turn, give it -2000 BP. Then, destroy it if it has 0 BP."
    }
   ]
  },
@@ -452,7 +456,8 @@
       "do": "CANT_BE_BLOCKED_BY",
       "bpLe": 4000
      }
-    ]
+    ],
+    "raw": "[LV1-2] (During Attack) This Spirit can't be blocked by opposing 4000 BP or less Spirit."
    },
    {
     "trigger": "START_ATTACK",

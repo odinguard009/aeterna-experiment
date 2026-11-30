@@ -23,7 +23,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV3] (When Attacks) This Spirit's symbol becomes two Red symbols."
    },
    {
     "trigger": "STATIC",
@@ -34,7 +35,8 @@
     ],
     "if": {
      "step": "ATTACK"
-    }
+    },
+    "raw": "[LV1][LV2][LV3] Flash - Awaken You can put any number of cores from Spirits you control to this Spirit."
    }
   ],
   "fxComplete": true
@@ -62,7 +64,8 @@
     "lv": [
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy any number of opposing Ultimates up to a total of 13000 BP. For each Ultimate destroyed by this effect, send a core from your Trash to this Spirit."
    }
   ],
   "fxComplete": false,
@@ -185,7 +188,8 @@
      "blue"
     ],
     "symbol": true,
-    "color": true
+    "color": true,
+    "raw": "[LV1] The color and symbol of this Spirit is also treated as Blue."
    },
    {
     "trigger": "STATIC",
@@ -198,7 +202,8 @@
      "red"
     ],
     "symbol": true,
-    "color": true
+    "color": true,
+    "raw": "[LV2] The color and symbol of this Spirit is also treated as Red."
    }
   ]
  },
@@ -301,7 +306,8 @@
       "Spirit",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] All your \"Investigator\" family Spirits are unaffected by opposing Spirit/Magic effects."
    }
   ],
   "fxComplete": true
@@ -330,7 +336,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2][LV3] {{ua|Red}} This Spirit is unaffected by opposing Red Spirit/Ultimate/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,

@@ -65,7 +65,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": false
-    }
+    },
+    "raw": "[Team: Shiny Hearts]"
    }
   ]
  }

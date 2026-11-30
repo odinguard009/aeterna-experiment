@@ -175,7 +175,8 @@
      "yellow",
      "blue"
     ],
-    "symbol": true
+    "symbol": true,
+    "raw": "[LV1][LV2] The Spirit's symbol is also treated as Red/Green/White/Yellow/Blue."
    },
    {
     "trigger": "STATIC",
@@ -267,7 +268,8 @@
      "red",
      "white"
     ],
-    "symbol": true
+    "symbol": true,
+    "raw": "[LV2][LV3] This Spirit's symbol is also treated as Red/White."
    }
   ]
  },
@@ -514,7 +516,8 @@
       "n": 1,
       "max": 15
      }
-    ]
+    ],
+    "raw": "Core Charge: (Heavenly Demon King/Evil Shadow/Clever Machine/Machine Beast & Cost 3 or more) ◆When you Summon/Advent a target Spirit, you can put a core from the Void to this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void to this Nexus."
    },
    {
     "trigger": "STATIC",
@@ -531,7 +534,8 @@
      "green",
      "yellow",
      "blue"
-    ]
+    ],
+    "raw": "[LV1][LV2] This Nexus's symbol is also treated as Red/Purple/Green/Yellow/Blue."
    },
    {
     "trigger": "ACTIVATE",
@@ -563,7 +567,8 @@
     "to": "self",
     "lv": [
      2
-    ]
+    ],
+    "raw": "Grand Field [LV2] Fulfill one symbol color for the conditions of your Six Heaven Rush/Six Heaven Rebirth."
    }
   ]
  },

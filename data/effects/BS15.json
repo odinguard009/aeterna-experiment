@@ -276,7 +276,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "Flash - High Speed This Spirit card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Spirit must also be from the Reserve."
    }
   ],
   "fxComplete": true
@@ -331,7 +332,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2][LV3] {{ha|Red/Yellow}} This Spirit is unaffected by opposing Red/Yellow Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -364,7 +366,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2] Heavy Armor: Red/Purple/Blue - This Spirit is unaffected by opposing Red/Purple/Blue Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -600,7 +603,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "When Braved {{ha|Green/Yellow}} This Spirit is unaffected by opposing Green/Yellow Spirit/Brave/Nexus/Magic effects."
    }
   ]
  },
@@ -685,7 +689,8 @@
      "keyword": "Windstorm"
     },
     "color": "green",
-    "n": 1
+    "n": 1,
+    "raw": "[LV1][LV2] All Spirit cards in your Hand with Windstorm gain 1 extra Green reduction symbol."
    },
    {
     "trigger": "START_STEP",

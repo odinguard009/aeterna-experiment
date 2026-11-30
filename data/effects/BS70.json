@@ -48,7 +48,8 @@
       "do": "DEPLOY_SELF_PAID",
       "costN": 1
      }
-    ]
+    ],
+    "raw": "(Once per Turn: Same Name) When your Nexus is destroyed, you can pay one cost to summon this card from the Hand."
    }
   ],
   "fxComplete": true
@@ -140,7 +141,8 @@
      "family": [
       "Primordial"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] When your \"Primordial\" family Nexuses are destroyed by your effect, by destroying this Spirit, one of those Nexuses remains on the Field, in the same condition."
    },
    {
     "trigger": "ATTACKS",
@@ -269,7 +271,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV3] (Your Attack Step) Give all your \"Glow\" Spirits an extra Red symbol."
    }
   ]
  },
@@ -794,7 +797,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2] {{ua|Red/Purple}} This Spirit is unaffected by opposing Red/Purple Spirit/Ultimate/Nexus/Magic effects."
    }
   ]
  },

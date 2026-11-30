@@ -761,7 +761,8 @@
        "keyword": "Shamanism"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (When Destroyed) For each Spirit with Shamanism you control, draw a card."
    }
   ]
  },
@@ -832,7 +833,8 @@
     "to": "self",
     "lv": [
      1
-    ]
+    ],
+    "raw": "[LV1] This Spirit can't attack."
    }
   ],
   "fxComplete": true
@@ -1369,7 +1371,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1-2] (During Attack/Block) When only the opposing Spirit is destroyed by comparing BP, if you control any \"Meztaurus\", you can draw a card."
    },
    {
     "trigger": "ACTIVATE",
@@ -2410,7 +2413,8 @@
       "to": "self",
       "n": 2000
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) When you use any Yellow Magic card, during this turn, give this Spirit +2000 BP."
    }
   ],
   "fxComplete": true,
@@ -2644,7 +2648,8 @@
       "discard": 2,
       "to": "deckBottom"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Draw two cards, then return two cards from your Hand to the deckbottom in any order."
    }
   ],
   "fxComplete": true
@@ -3329,7 +3334,8 @@
       },
       "rest": "bottom"
      }
-    ]
+    ],
+    "raw": "[LV2] (Once Per Turn) When your Spirit with Current is summoned, you can reveal a card from your decktop. If that's a Cost 7 or more \"Oceanic Green\" family card, add it to the Hand. Return any remaining card to the deckbottom."
    }
   ]
  },
@@ -3505,7 +3511,8 @@
       "n": 1,
       "toAttacker": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Your Attack Step) (CSOPT) At the end of battle of your Spirit with Amplify, target one of your attacking Spirits. Send a core, besides (Soul Core), from your Trash to it."
    }
   ]
  },
@@ -3532,7 +3539,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Opposing Attack Step) (CSOPT) When you use a Magic card, you can target a \"Topaz\" family Spirit you control. Refresh it."
    },
    {
     "trigger": "ACTIVATE",
@@ -3614,7 +3622,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Turn) (CSOPT) When you use a \"Topaz\" family Magic card, if your Hand is five or less, draw a card."
    }
   ]
  },
@@ -3734,7 +3743,8 @@
      "oppTurn": false
     },
     "once": true,
-    "sameName": true
+    "sameName": true,
+    "raw": "[LV1][LV2] (Your Attack Step) (CSOPT) When cards with EX Symbols are discarded by your Rumble, if your Hand is four or less, you can draw a card."
    },
    {
     "trigger": "END_STEP",
@@ -3813,7 +3823,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) When this Nexus exhausts, if your Hand is four or less, draw a card."
    }
   ],
   "fxComplete": true
@@ -4551,7 +4562,8 @@
       "do": "SYMBOL_PLUS",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (During Attacks) When this Spirit's attack would reduce the opposing Life, if any opposing Spirit is depleted by your effects this turn, reduce +1 core."
    }
   ]
  },
@@ -4807,7 +4819,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (During Attack) (Once Per Turn) When this Spirit's BP becomes 12000 or more, this Spirit can refresh."
    }
   ],
   "trueRelease": true
@@ -4940,7 +4953,8 @@
      {
       "do": "RETURN_SUBJECT"
      }
-    ]
+    ],
+    "raw": "[LV2] (During Attack) (Once Per Turn) When you use a \"Thunder Dragon\" family Magic card, after its effect resolves, you can return that card to the Hand."
    }
   ],
   "fxComplete": true
@@ -4976,7 +4990,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (During Attack) {{Invoke|Flash}} (Once Per Battle) You can use the Flash effect of a \"Topaz\" family Magic card from your Hand, without paying the cost."
    },
    {
     "trigger": "MAGIC_USED",
@@ -5108,7 +5123,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": false
-    }
+    },
+    "raw": "[LV2] (True Release) (Your Attack Step) (Once Per Turn) When cards are discarded from the opposing deck by your Rumble, besides this Spirit's, this Spirit can refresh."
    }
   ],
   "fxComplete": true

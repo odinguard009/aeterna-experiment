@@ -217,7 +217,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned/Attacks) Once per turn, you can send a core from any opposing Spirit/Ultimate to the Reserve. Then, by discarding a card from your Hand, send a core from any opposing Spirit/Ultimate to the Reserve."
    }
   ],
   "residual": [
@@ -314,7 +315,8 @@
        "counterGe": 6
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned/Destroyed) Draw a card. Then, if you have six counters or more, destroy an opposing Spirit/Ultimate with three cores or less on it."
    }
   ],
   "residual": [
@@ -429,7 +431,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, by discarding a card from your Hand, draw two cards."
    }
   ],
   "residual": [
@@ -865,7 +868,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] {{ha|Purple/White}} This Spirit is unaffected by opposing Purple/White Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -1739,7 +1743,8 @@
     "if": {
      "attackStep": true,
      "oppTurn": false
-    }
+    },
+    "raw": "Revive Main - (Once per Turn: Same Name) You can deploy this card from Soul State."
    },
    {
     "trigger": "LIFE_UP",

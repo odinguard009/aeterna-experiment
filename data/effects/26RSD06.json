@@ -131,7 +131,8 @@
       "do": "VOID_TO_TRASH",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (During Attack) {{Invoke|Flash}} (Once Per Turn) Exhaust one of your \"Ferobeast\" family Nexuses ▶ Put a core from the Void to your Trash."
    }
   ],
   "fxComplete": true
@@ -502,7 +503,8 @@
       "kind": "exhaust",
       "toSubject": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (During Attack) When the opponent would block, unless they exhaust a Spirit they control other than the blocking Spirit, they can't block."
    }
   ]
  },

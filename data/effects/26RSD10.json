@@ -178,7 +178,8 @@
       "do": "VOID_TO_TRASH",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Deployed) If the opponent controls three or more exhausted Spirits, put a core from the Void to your Trash."
    },
    {
     "trigger": "ALLY_DIED",
@@ -203,7 +204,8 @@
       },
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Either Attack Step) When your \"Abyssen\" family Spirits are destroyed, you can exhaust this Nexus. If exhausted, you can target an opposing Cost 4 or less Spirit. Exhaust it."
    }
   ]
  },

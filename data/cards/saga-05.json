@@ -400,7 +400,8 @@
     "fightingOnly": true,
     "if": {
      "firstBattle": true
-    }
+    },
+    "raw": "[LV1][LV2][LV3] Flash - Awaken You can put any number of cores from Spirits you control to this Spirit."
    }
   ],
   "fxComplete": true,
@@ -1776,7 +1777,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    }
+    },
+    "raw": "[LV1][LV2][LV3] This Spirit's color and symbol are also treated as Red."
    },
    {
     "trigger": "STATIC",
@@ -1799,7 +1801,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2][LV3] {{ha|Red/Purple/White/Blue}} This Spirit is unaffected by opposing Red/Purple/White/Blue Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": true,
@@ -3491,7 +3494,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    }
+    },
+    "raw": "[Summon Condition: You control one or more White Spirits]"
    }
   ]
  },
@@ -6170,7 +6174,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] While you control any Ultimate, when the opponent resolves a Magic effect with \"end the Attack Step\", the opponent discards two cards from their Hand."
    }
   ],
   "fxComplete": false,
@@ -6534,7 +6539,8 @@
     "n": 1,
     "match": {
      "type": "Ultimate"
-    }
+    },
+    "raw": "Flash - High Speed This Spirit card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Spirit must also be from the Reserve."
    }
   ]
  },
@@ -6812,7 +6818,8 @@
       "do": "LIFE_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) When the attacks of your \"Byak-Garo\"-named Ultimate reduce the opposing Life, send an opposing Life to their Reserve."
    }
   ],
   "fxComplete": true,
@@ -7050,7 +7057,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] This Spirit can't be destroyed by opposing effects."
    }
   ],
   "fxComplete": true,
@@ -7105,7 +7113,8 @@
      "blue"
     ],
     "symbol": true,
-    "color": true
+    "color": true,
+    "raw": "[LV1] This Spirit's color and symbol are also treated as Blue."
    },
    {
     "trigger": "STATIC",
@@ -7119,7 +7128,8 @@
      "red"
     ],
     "symbol": true,
-    "color": true
+    "color": true,
+    "raw": "[LV2][LV3] This Spirit's color and symbol are also treated as Red."
    }
   ]
  },
@@ -7272,7 +7282,8 @@
      "blue"
     ],
     "symbol": true,
-    "color": true
+    "color": true,
+    "raw": "[LV1][LV2] The color and Symbol of this Spirit is also treated as Blue."
    }
   ]
  },
@@ -7333,7 +7344,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] {{ua|Red/Purple}} This Spirit is unaffected by opposing Red/Purple Spirit/Ultimate/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -11081,7 +11093,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] {{ua|Red}} This Spirit is unaffected by opposing Red Spirit/Ultimate/Nexus/Magic effects."
    },
    {
     "trigger": "ATTACKS",
@@ -11200,7 +11213,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] {{ua|Green/White}} This Spirit is unaffected by opposing Green/White Spirit/Ultimate/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -12056,7 +12070,8 @@
      3,
      4,
      5
-    ]
+    ],
+    "raw": "[Summon Condition: You control one or more Cost 1 or higher Spirits]"
    }
   ],
   "fxComplete": true,
@@ -12190,7 +12205,8 @@
     "lv": [
      3,
      4
-    ]
+    ],
+    "raw": "[Summon Condition: You control one or more Cost 1 or higher Spirits]"
    }
   ],
   "fxComplete": true,
@@ -12384,7 +12400,8 @@
      3,
      4,
      5
-    ]
+    ],
+    "raw": "[Summon Condition: You control one or more Cost 1 or higher Spirits]"
    }
   ],
   "fxComplete": true,
@@ -12460,7 +12477,8 @@
      3,
      4,
      5
-    ]
+    ],
+    "raw": "[Summon Condition: You control one or more Cost 1 or higher Spirits]"
    },
    {
     "trigger": "ATTACKS",
@@ -14051,7 +14069,8 @@
     "if": {
      "step": "MAIN",
      "oppTurn": false
-    }
+    },
+    "raw": "[LV1][LV2] The number of cores on this Spirit can't be brought to zero due to any player's effect."
    }
   ]
  },
@@ -14913,7 +14932,8 @@
     "to": "self",
     "lv": [
      2
-    ]
+    ],
+    "raw": "[LV2] This Spirit's color and symbol are also treated as Red."
    },
    {
     "trigger": "SUMMONED",
@@ -14945,7 +14965,8 @@
      "red"
     ],
     "symbol": true,
-    "color": true
+    "color": true,
+    "raw": "[LV2] Your Hand is unaffected by opposing effects."
    }
   ],
   "fxComplete": true,
@@ -15081,7 +15102,8 @@
       "n": 3,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Put three cores from the Void to this Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -15315,7 +15337,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] {{ua|Blue}} This Spirit is unaffected by opposing Blue Spirit/Ultimate/Nexus/Magic effects."
    },
    {
     "trigger": "ATTACKS",
@@ -15440,7 +15463,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2][LV3] {{ua|Yellow/Blue}} This Spirit is unaffected by opposing Yellow/Blue Spirit/Ultimate/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -17300,7 +17324,8 @@
       "n": 1
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "During Brave (Opposing Attack Step) When your Life is reduced by the attack of opposing Spirits, draw a card."
    },
    {
     "trigger": "OWN_LIFE_HIT",
@@ -17313,7 +17338,8 @@
       "n": 2
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "During Brave (Opposing Attack Step) When your Life is reduced by the attack of opposing Ultimates, draw two cards."
    }
   ],
   "fxComplete": true,
@@ -18247,7 +18273,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] This Spirit cannot be destroyed by opposing effects."
    }
   ]
  },
@@ -19001,7 +19028,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV3] Spell Blight (When Destroyed by the Opponent) By sending an opposing Life core to their Trash, this Spirit remains on the Field, refreshed."
    }
   ],
   "fxComplete": false,
@@ -19356,7 +19384,8 @@
     },
     "lv": [
      2
-    ]
+    ],
+    "raw": "Flash - High Speed This Spirit card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Spirit must also be from the Reserve."
    }
   ]
  },
@@ -19661,7 +19690,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] {{ua|Red/Purple/Blue}} This Spirit is unaffected by opposing Red/Purple/Blue Spirit/Ultimate/Nexus/Magic effects."
    },
    {
     "trigger": "END_STEP",
@@ -19829,7 +19859,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2] {{ua|Red}} This Spirit is unaffected by opposing Red Spirit/Ultimate/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -21257,7 +21288,8 @@
     ],
     "if": {
      "step": "MAIN"
-    }
+    },
+    "raw": "[Summon Condition: You control one or more Red/Blue Spirits]"
    }
   ],
   "fxComplete": true,
@@ -21581,7 +21613,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] Your Hand is unaffected by opposing effects."
    }
   ],
   "fxComplete": false,
@@ -22412,7 +22445,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV3] (When Attacks) This Spirit's symbol becomes two Red symbols."
    },
    {
     "trigger": "STATIC",
@@ -22423,7 +22457,8 @@
     ],
     "if": {
      "step": "ATTACK"
-    }
+    },
+    "raw": "[LV1][LV2][LV3] Flash - Awaken You can put any number of cores from Spirits you control to this Spirit."
    }
   ],
   "fxComplete": true,
@@ -22641,7 +22676,8 @@
     "lv": [
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy any number of opposing Ultimates up to a total of 13000 BP. For each Ultimate destroyed by this effect, send a core from your Trash to this Spirit."
    }
   ],
   "fxComplete": false,
@@ -23101,7 +23137,8 @@
      "blue"
     ],
     "symbol": true,
-    "color": true
+    "color": true,
+    "raw": "[LV1] The color and symbol of this Spirit is also treated as Blue."
    },
    {
     "trigger": "STATIC",
@@ -23114,7 +23151,8 @@
      "red"
     ],
     "symbol": true,
-    "color": true
+    "color": true,
+    "raw": "[LV2] The color and symbol of this Spirit is also treated as Red."
    }
   ]
  },
@@ -23447,7 +23485,8 @@
       "Spirit",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] All your \"Investigator\" family Spirits are unaffected by opposing Spirit/Magic effects."
    }
   ],
   "fxComplete": true,
@@ -23629,7 +23668,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2][LV3] {{ua|Red}} This Spirit is unaffected by opposing Red Spirit/Ultimate/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -27459,7 +27499,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "Flash - High Speed This card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Spirit must also be from the Reserve."
    },
    {
     "trigger": "STATIC",
@@ -27468,7 +27509,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] Cards can't be discarded from either player's deck, and this Spirit can't be destroyed by opposing effects."
    }
   ]
  },
@@ -27986,7 +28028,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Give all your \"Investigator\" family Spirits: \"(When Destroyed by the Opponent) Draw a card.\""
    }
   ]
  },
@@ -29115,7 +29158,8 @@
      3,
      4,
      5
-    ]
+    ],
+    "raw": "[Summon Condition: You control one or more Cost 1 or higher Spirits]"
    },
    {
     "trigger": "STATIC",
@@ -29133,7 +29177,8 @@
      "color": [
       "blue"
      ]
-    }
+    },
+    "raw": "[LV3][LV4][LV5] Ignore the summon conditions of all your \"Fusion Beast\" family Ultimate cards. The Ultimate symbols of all your Blue Ultimates are also treated as Blue symbols."
    },
    {
     "trigger": "ATTACKS",

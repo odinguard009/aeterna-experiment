@@ -19,7 +19,8 @@
     "if": {
      "step": "MAIN",
      "oppTurn": false
-    }
+    },
+    "raw": "[LV2] This exhausted Spirit is unaffected by opposing Spirit/Magic effects."
    }
   ]
  },
@@ -42,7 +43,8 @@
     "if": {
      "step": "MAIN",
      "oppTurn": false
-    }
+    },
+    "raw": "[LV1][LV2] When this Spirit would leave the Field due to an opposing effect, by discarding a \"Kaiju\"/\"Seijin\"/\"Zetton\"-named card from your Hand, it remains on the Field, exhausted."
    }
   ]
  },

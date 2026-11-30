@@ -1106,7 +1106,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] {{ua|Red/Green}} This Spirit is unaffected by opposing Red/Green Spirit/Ultimate/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -1131,7 +1132,8 @@
       "Spirit",
       "Nexus"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] This Spirit is unaffected by opposing Spirit/Nexus effects."
    }
   ],
   "fxComplete": false,
@@ -1325,7 +1327,8 @@
       "do": "LIFE_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "(Flash) Manifest: \"Contractor Mitra\" & C6 or more (Your Turn) By sending your Soul Core to the Trash, pay one cost from the target to summon this card from the Hand. [LV1][LV2][LV3] (Your Attack Step) When the attack of your \"Awakened Dragon\" family Spirit/Ultimate reduces the Life, send an opposing Life to the Reserve. [LV2][LV3] This Spirit is unaffected by opposing effects with a cost equal or inferior to this Spirit's."
    },
    {
     "trigger": "STATIC",
@@ -1508,7 +1511,8 @@
      "family": [
       "Thunderive"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] When your \"Thunderive\" family Spirits would leave the Field due to opposing effects, you can send any number of cores from Life to those targets. Targets that have cores sent to them by this effect remain on the Field, in the same condition."
    }
   ]
  },
@@ -1536,7 +1540,8 @@
       "do": "DRAW_BOTTOM",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Manifests/Attacks) You can draw a card from the deckbottom."
    },
    {
     "trigger": "ATTACKS",
@@ -1867,7 +1872,8 @@
       "n": 1,
       "lifeLe": 3
      }
-    ]
+    ],
+    "raw": "Flash - {{Mani|\"Contractor Indra\" & C4 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -1892,7 +1898,8 @@
       "n": 1,
       "lifeLe": 3
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Manifests/Attacks) You can return an opposing LV2/LV3 Spirit/Ultimate to the deckbottom. Then, if your Life is at three or less, you can put a core from the Void to your Life."
    },
    {
     "trigger": "STATIC",
@@ -2389,7 +2396,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Deployed) You can reveal five cards from your decktop. Among them, you can let up to a total of three \"Contractor Mitra\" and \"Awakened Dragon\" family cards enter Soul State. Return any remaining cards to the deckbottom."
    },
    {
     "trigger": "ACTIVATE",
@@ -2468,7 +2476,8 @@
      "family": [
       "Thunderive"
      ]
-    }
+    },
+    "raw": "When this card is sent to the Trash from deck by the effect of your \"Contractor Indra\", you can add it to the Hand."
    }
   ],
   "trashHand": "Indra"
@@ -2923,7 +2932,8 @@
     },
     "if": {
      "step": "ATTACK"
-    }
+    },
+    "raw": "(Once per Turn: Same Name) When your Life or the opposing Life is reduced to three or less, if you control any originally Cost 6 Contract Spirit, including those in Soul State/pre-advent condition, you can summon this card from the Hand by paying one cost."
    }
   ],
   "fxComplete": false,
@@ -2968,7 +2978,8 @@
       }
      }
     ],
-    "onceKey": "ref"
+    "onceKey": "ref",
+    "raw": "Flash - {{UTadvent|Thunderive & C8 or more|(Either Attack Step)}} By sending the (Soul Core) from your Reserve/Trash to a \"Thunderive\" family Spirit, stack this from your Hand onto your target Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -3020,7 +3031,8 @@
       "do": "CANT_ATTACK_BLOCK",
       "n": 5
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Advents/Attacks) Once per turn, this Spirit can refresh. Then, if there is any Cost 6 or more card among this Spirit's pre-Advent cards, and it's your Attack Step, for each opposing Spirit/Ultimate under \"can't attack/block\" effects, you can send an opposing Life to the Reserve."
    }
   ]
  },
@@ -3067,7 +3079,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] The \"exhaustion effects\" of your \"Fungal Tree\" family Spirits/Nexuses and your \"Contractor Yum-Kaax\" can't be prevented by opposing effects."
    },
    {
     "trigger": "ACTIVATE",
@@ -3647,7 +3660,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "Flash - {{Mani|\"Contractor Indra\" & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -3675,7 +3689,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "{{Unleash|2|Thunder}} [LV1][LV2][LV3] (When Manifests/Attacks) By sending two cores from your \"Contractor Indra\" Grandwalker Nexuses to this Spirit, during this turn, all your \"Can't Attack/Block\" effect can't be prevented by opposing effects. When you've done so, during this game, two opposing Spirits/Ultimates can't attack/block."
    },
    {
     "trigger": "ALLY_BATTLE_END",
@@ -3695,7 +3710,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV3] (Your Attack Step) At the end of every battle, you can summon/deploy a \"Thunderive\"/\"Hindida\" family card from your Hand."
    }
   ]
  },

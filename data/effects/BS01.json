@@ -411,7 +411,8 @@
     "flag": "MUST_ATTACK",
     "lv": [
      1
-    ]
+    ],
+    "raw": "[LV1] If this Spirit can attack, it must attack."
    }
   ]
  },
@@ -488,7 +489,8 @@
     "lv": [
      2,
      3
-    ]
+    ],
+    "raw": "[LV2][LV3] If this Spirit can attack, it must attack."
    }
   ]
  },
@@ -1512,7 +1514,8 @@
      {
       "do": "OPP_RESERVE_TO_TRASH"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your Start Step) Send all cores from the opposing Reserve to their Trash."
    },
    {
     "trigger": "START_STEP",
@@ -1524,7 +1527,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Start Step) Exhaust an opposing Spirit."
    }
   ]
  },
@@ -1575,7 +1579,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] When your Life is reduced by the opponent, draw a card."
    },
    {
     "trigger": "OWN_LIFE_HIT",
@@ -1587,7 +1592,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] When your Life is reduced by the opponent, put a core from the void to your Reserve."
    }
   ],
   "fxComplete": true
@@ -1611,7 +1617,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    }
+    },
+    "raw": "[LV1][LV2] (Opposing Attack Step) When only the opposing attacking Spirit is destroyed by comparing BP during battle, refresh the blocking Spirit you control."
    },
    {
     "trigger": "ALLY_BATTLE_WIN",
@@ -1628,7 +1635,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": false
-    }
+    },
+    "raw": "[LV2] (Your Attack Step) When only the opposing blocking Spirit is destroyed by comparing BP, refresh the attacking Spirit you control."
    }
   ],
   "fxComplete": true
@@ -1684,7 +1692,8 @@
       "to": "hand",
       "kind": "nexus"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your Start Step) Return an opposing Nexus to the Hand."
    },
    {
     "trigger": "START_STEP",
@@ -1697,7 +1706,8 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Start Step) Return a Spirit to its owner's Hand."
    }
   ]
  },
@@ -1715,7 +1725,8 @@
      {
       "do": "TRASH_TO_RESERVE"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Opposing Attack Step) At the start of the step, send all cores from the Trash to your Reserve."
    },
    {
     "trigger": "ALLY_DIED",
@@ -1731,7 +1742,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Opposing Attack Step) When your Spirit is destroyed, put a core from the Void to your Reserve."
    }
   ]
  },
@@ -2423,7 +2435,8 @@
       "do": "LIFE_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) When only the opposing Spirit is destroyed via BP comparison, send an opposing Life to their Reserve."
    },
    {
     "trigger": "SUMMONED",

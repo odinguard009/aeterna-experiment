@@ -190,7 +190,8 @@
     "lv": [
      2
     ],
-    "braved": true
+    "braved": true,
+    "raw": "When Braved [LV2] This Spirit gains +5000 BP."
    }
   ]
  },
@@ -327,7 +328,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2][LV3] {{ua|Red/Green}} This Spirit is unaffected by opposing Red/Green Spirit/Ultimate/Nexus/Magic effects."
    },
    {
     "trigger": "ALLY_BLOCKS",
@@ -403,7 +405,8 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Return an opposing Spirit to the Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -418,7 +421,8 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "During Seal [LV2][LV3] (Opposing Attack Step) When cards are discarded from your deck, for each two Spirit cards discarded, return an opposing Spirit/Ultimate to the Hand."
    }
   ],
   "fxComplete": false,
@@ -628,7 +632,8 @@
      "green"
     ],
     "symbol": true,
-    "color": true
+    "color": true,
+    "raw": "[LV2][LV3] This Spirit's color and symbol are also treated as Green."
    }
   ]
  },
@@ -1006,7 +1011,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": false
-    }
+    },
+    "raw": "[LV2] (Your Attack Step) When your Spirit is blocked, draw a card."
    }
   ],
   "fxComplete": true
@@ -1187,7 +1193,8 @@
      {
       "do": "ATTACK_SPIRIT"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) You can target and attack an opposing Spirit/Ultimate."
    }
   ]
  },
@@ -1430,7 +1437,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2] {{ua|Green/White}} This Spirit is unaffected by opposing Green/White Spirit/Ultimate/Nexus/Magic effects."
    }
   ],
   "fxComplete": true
@@ -1460,7 +1468,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2][LV3] {{ua|Purple/Green}} This Spirit is unaffected by opposing Purple/Green Spirit/Ultimate/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,

@@ -18,7 +18,8 @@
     "if": {
      "step": "MAIN",
      "oppTurn": false
-    }
+    },
+    "raw": "[LV1][LV2] The number of cores on this Spirit can't be brought to zero due to any player's effect."
    }
   ]
  },
@@ -216,7 +217,8 @@
     "to": "self",
     "lv": [
      2
-    ]
+    ],
+    "raw": "[LV2] This Spirit's color and symbol are also treated as Red."
    },
    {
     "trigger": "SUMMONED",
@@ -248,7 +250,8 @@
      "red"
     ],
     "symbol": true,
-    "color": true
+    "color": true,
+    "raw": "[LV2] Your Hand is unaffected by opposing effects."
    }
   ],
   "fxComplete": true
@@ -272,7 +275,8 @@
       "n": 3,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Put three cores from the Void to this Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -333,7 +337,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] {{ua|Blue}} This Spirit is unaffected by opposing Blue Spirit/Ultimate/Nexus/Magic effects."
    },
    {
     "trigger": "ATTACKS",
@@ -384,7 +389,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2][LV3] {{ua|Yellow/Blue}} This Spirit is unaffected by opposing Yellow/Blue Spirit/Ultimate/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -1031,7 +1037,8 @@
       "n": 1
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "During Brave (Opposing Attack Step) When your Life is reduced by the attack of opposing Spirits, draw a card."
    },
    {
     "trigger": "OWN_LIFE_HIT",
@@ -1044,7 +1051,8 @@
       "n": 2
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "During Brave (Opposing Attack Step) When your Life is reduced by the attack of opposing Ultimates, draw two cards."
    }
   ],
   "fxComplete": true

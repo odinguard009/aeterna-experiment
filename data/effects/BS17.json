@@ -36,7 +36,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] This Spirit can't block."
    },
    {
     "trigger": "ATTACKS",
@@ -487,7 +488,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] {{ha|Red/Purple}} This Spirit is unaffected by opposing Red/Purple Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": true

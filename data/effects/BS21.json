@@ -258,7 +258,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Either Attack Step) When your Spirits with Curse are destroyed by the opponent, draw a card."
    }
   ]
  },
@@ -386,7 +387,8 @@
      3
     ],
     "kind": "refresh",
-    "n": 1
+    "n": 1,
+    "raw": "[LV3] Charge Your “Spirit-refreshing effects” refresh +1 bodies."
    }
   ]
  },
@@ -415,7 +417,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] {{Ha|Red/Green}} This Spirit is unaffected by opposing Red/Green Spirit/Brave/Nexus/Magic effects."
    },
    {
     "trigger": "STATIC",
@@ -441,7 +444,8 @@
       "purple"
      ],
      "keyword": "Rush"
-    }
+    },
+    "raw": "[LV2] Give all your Purple Spirits with Rush: {{Ha|Red/Green}}."
    }
   ],
   "fxComplete": true
@@ -505,7 +509,8 @@
      2
     ],
     "kind": "refresh",
-    "n": 1
+    "n": 1,
+    "raw": "[LV2] Charge Your \"Spirit-refreshing effect\" refreshes +1 bodies."
    }
   ]
  },
@@ -556,7 +561,8 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Blocks) When only the opposing Spirit is destroyed by comparing BP, return an opposing Spirit to the Hand."
    },
    {
     "trigger": "STATIC",
@@ -568,7 +574,8 @@
      3
     ],
     "kind": "refresh",
-    "n": 1
+    "n": 1,
+    "raw": "[LV1][LV2][LV3] Charge Your “Spirit-refreshing effects” refresh +1 bodies."
    }
   ],
   "fxComplete": true

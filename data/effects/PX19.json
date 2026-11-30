@@ -18,7 +18,8 @@
     "color": "red",
     "lv": [
      2
-    ]
+    ],
+    "raw": "Grand Field [LV2] This Nexus gains an extra Red Symbol."
    }
   ]
  },
@@ -41,7 +42,8 @@
     "color": "white",
     "lv": [
      2
-    ]
+    ],
+    "raw": "Grand Field [LV2] This Nexus gains an extra White Symbol."
    }
   ]
  },
@@ -64,7 +66,8 @@
     "color": "green",
     "lv": [
      2
-    ]
+    ],
+    "raw": "Grand Field [LV2] This Nexus gains an extra Green Symbol."
    }
   ]
  },
@@ -86,7 +89,8 @@
     "color": "purple",
     "lv": [
      2
-    ]
+    ],
+    "raw": "Grand Field [LV2] This Nexus gains an extra Purple Symbol."
    }
   ]
  },
@@ -109,7 +113,8 @@
     "color": "blue",
     "lv": [
      2
-    ]
+    ],
+    "raw": "Grand Field [LV2] This Nexus gains an extra Blue Symbol."
    }
   ]
  },
@@ -132,7 +137,8 @@
     "color": "yellow",
     "lv": [
      2
-    ]
+    ],
+    "raw": "Grand Field [LV2] This Nexus gains an extra Yellow Symbol."
    }
   ]
  }

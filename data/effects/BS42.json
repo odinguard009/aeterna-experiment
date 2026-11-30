@@ -42,7 +42,8 @@
       "Spirit",
       "Brave"
      ]
-    }
+    },
+    "raw": "[LV2] This exhausted Spirit is unaffected by opposing Spirit/Brave effects."
    }
   ],
   "fxComplete": true
@@ -596,7 +597,8 @@
      {
       "do": "DISCARD_OPP_BURST"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (Either Attack Step) When stacking a card onto this Spirit via Advent, discard an opposing Burst."
    }
   ],
   "fxComplete": true
@@ -626,7 +628,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] {{ha|Purple/White}} This Spirit is unaffected by opposing Purple/White Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -763,7 +766,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2] {{ha|Purple/Blue}} This Spirit is unaffected by opposing Purple/Blue Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -940,7 +944,8 @@
     "if": {
      "step": "MAIN",
      "oppTurn": false
-    }
+    },
+    "raw": "[LV1][LV2] The cores on this Spirit can't be removed by the opponent."
    }
   ]
  },
@@ -1410,7 +1415,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2][LV3] {{ha|Purple/White/Yellow}} This Spirit is unaffected by opposing Purple/White/Yellow Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -1534,7 +1540,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    }
+    },
+    "raw": "[LV1][LV2][LV3] {{ha|∞}} This Spirit is unaffected by opposing Spirit/Brave/Nexus/Magic effects of the same color as the symbols on the opposing Field."
    }
   ],
   "fxComplete": false,
@@ -1566,7 +1573,8 @@
       "n": 1
      }
     ],
-    "sameName": true
+    "sameName": true,
+    "raw": "[LV1][LV2][LV3] When your \"ArcAngelia\"-named Spirit is summoned, put a core from the Void to your Life. This effect can only be used once per turn."
    },
    {
     "trigger": "DESTROYED",

@@ -5734,7 +5734,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "When Braved {{Armor|White}} This Spirit is unaffected by opposing White Spirit/Nexus/Magic effects."
    }
   ]
  },
@@ -7155,7 +7156,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "When Braved {{ha|Red/Purple}} This Spirit is unaffected by opposing Red/Purple Spirit/Brave/Nexus/Magic effects."
    }
   ]
  },
@@ -7469,7 +7471,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) When only the opposing Spirit is destroyed by comparing BP, refresh this Spirit."
    }
   ]
  },
@@ -10104,7 +10107,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "When Braved {{Armor|White}} This Spirit is unaffected by opposing White Spirit/Nexus/Magic effects."
    }
   ]
  },
@@ -10669,7 +10673,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "When Braved {{ha|Red/Purple}} This Spirit is unaffected by opposing Red/Purple Spirit/Brave/Nexus/Magic effects."
    }
   ]
  },
@@ -18912,7 +18917,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": false
-    }
+    },
+    "raw": "[Team: Shiny Hearts]"
    }
   ]
  },
@@ -24506,7 +24512,8 @@
     ],
     "if": {
      "oppTurn": false
-    }
+    },
+    "raw": "[LV2][LV3] (Your Turn) (Once per turn: same name) When one of your \"Spirit Armor\" and \"Scalostle\" family Brave cards in your Hand would be discarded by your effect, you can summon it instead of putting it in the Trash."
    }
   ]
  },
@@ -25675,7 +25682,8 @@
     "if": {
      "step": "MAIN",
      "oppTurn": false
-    }
+    },
+    "raw": "[LV2] This exhausted Spirit is unaffected by opposing Spirit/Magic effects."
    }
   ]
  },
@@ -25967,7 +25975,8 @@
     "if": {
      "step": "MAIN",
      "oppTurn": false
-    }
+    },
+    "raw": "[LV1][LV2] When this Spirit would leave the Field due to an opposing effect, by discarding a \"Kaiju\"/\"Seijin\"/\"Zetton\"-named card from your Hand, it remains on the Field, exhausted."
    }
   ]
  },
@@ -27312,7 +27321,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "When Braved {{ha|Red/Purple}} This Spirit is unaffected by opposing Red/Purple Spirit/Brave/Nexus/Magic effects."
    }
   ]
  },
@@ -34604,7 +34614,8 @@
      "blue"
     ],
     "symbol": true,
-    "color": true
+    "color": true,
+    "raw": "[LV1] This Spirit's color and symbol are also treated as Blue."
    },
    {
     "trigger": "STATIC",
@@ -34618,7 +34629,8 @@
      "red"
     ],
     "symbol": true,
-    "color": true
+    "color": true,
+    "raw": "[LV2][LV3] This Spirit's color and symbol are also treated as Red."
    }
   ]
  },
@@ -40165,7 +40177,8 @@
     "color": "red",
     "lv": [
      2
-    ]
+    ],
+    "raw": "Grand Field [LV2] This Nexus gains an extra Red Symbol."
    }
   ]
  },
@@ -40218,7 +40231,8 @@
     "color": "white",
     "lv": [
      2
-    ]
+    ],
+    "raw": "Grand Field [LV2] This Nexus gains an extra White Symbol."
    }
   ]
  },
@@ -40271,7 +40285,8 @@
     "color": "green",
     "lv": [
      2
-    ]
+    ],
+    "raw": "Grand Field [LV2] This Nexus gains an extra Green Symbol."
    }
   ]
  },
@@ -40323,7 +40338,8 @@
     "color": "purple",
     "lv": [
      2
-    ]
+    ],
+    "raw": "Grand Field [LV2] This Nexus gains an extra Purple Symbol."
    }
   ]
  },
@@ -40376,7 +40392,8 @@
     "color": "blue",
     "lv": [
      2
-    ]
+    ],
+    "raw": "Grand Field [LV2] This Nexus gains an extra Blue Symbol."
    }
   ]
  },
@@ -40429,7 +40446,8 @@
     "color": "yellow",
     "lv": [
      2
-    ]
+    ],
+    "raw": "Grand Field [LV2] This Nexus gains an extra Yellow Symbol."
    }
   ]
  },
@@ -43332,7 +43350,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] This Spirit can't be returned to the Hand from your Field by opposing Spirit/Nexus/Magic effects."
    }
   ]
  },
@@ -43652,7 +43671,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) When only the opposing Spirit is destroyed by BP comparison, draw a card."
    }
   ]
  },
@@ -43905,7 +43925,8 @@
       "n": 1,
       "to": "anySpirit"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) If your Life is three or more, once per turn, this Spirit refreshes."
    },
    {
     "trigger": "ATTACKS",
@@ -43922,7 +43943,8 @@
        "lifeGe": 3
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) If your Life is three or less, return an opposing exhausted Spirit to the deckbottom."
    },
    {
     "trigger": "ATTACKS",
@@ -43941,7 +43963,8 @@
        "lifeLe": 3
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks/Blocks) Put one core from the Void to any Spirit you control."
    }
   ]
  },
@@ -44026,7 +44049,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] {{Armor|Red}} This Spirit is unaffected by opposing Spirit/Nexus/Magic effects of the stated color."
    },
    {
     "trigger": "BLOCKS",
@@ -44848,7 +44872,8 @@
     "colors": [
      "blue"
     ],
-    "color": true
+    "color": true,
+    "raw": "[LV2][LV3] This Spirit is also treated as a Blue Spirit."
    }
   ]
  },
@@ -46792,7 +46817,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "When Braved {{Armor|White}} This Spirit is unaffected by opposing White Spirit/Nexus/Magic effects."
    }
   ]
  },
@@ -48739,7 +48765,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] This Spirit can block while Exhausted."
    },
    {
     "trigger": "BLOCKS",
@@ -50882,7 +50909,8 @@
     "colors": [
      "green"
     ],
-    "color": true
+    "color": true,
+    "raw": "[LV2][LV3] This Spirit is also treated as a Green Spirit."
    }
   ]
  },
@@ -51096,7 +51124,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] Clash (When Attacks) The opponent must block if possible."
    }
   ]
  },
@@ -51677,7 +51706,8 @@
     "colors": [
      "green"
     ],
-    "color": true
+    "color": true,
+    "raw": "[LV2][LV3] This Spirit is also treated as a Green Spirit."
    }
   ]
  },
@@ -51887,7 +51917,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] Clash (When Attacks) The opponent must block if possible."
    }
   ]
  },
@@ -53234,7 +53265,8 @@
      "white"
     ],
     "symbol": true,
-    "color": true
+    "color": true,
+    "raw": "[LV1][LV2][LV3] This Spirit's color and symbol are also treated as White."
    }
   ]
  },
@@ -54180,7 +54212,8 @@
      "purple"
     ],
     "symbol": true,
-    "color": true
+    "color": true,
+    "raw": "[LV1] This Spirit's color and symbol are also treated as Purple."
    },
    {
     "trigger": "STATIC",
@@ -54193,7 +54226,8 @@
      "red"
     ],
     "symbol": true,
-    "color": true
+    "color": true,
+    "raw": "[LV2] This Spirit's color and symbol are also treated as Red."
    },
    {
     "trigger": "STATIC",
@@ -54206,7 +54240,8 @@
      "white"
     ],
     "symbol": true,
-    "color": true
+    "color": true,
+    "raw": "[LV3] This Spirit's color and symbol are also treated as White."
    }
   ]
  },
@@ -56020,7 +56055,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    }
+    },
+    "raw": "[LV1][LV2][LV3] This Spirit's color and symbol are also treated as White."
    },
    {
     "trigger": "STATIC",
@@ -56028,7 +56064,8 @@
     "lv": [
      2,
      3
-    ]
+    ],
+    "raw": "[LV2][LV3] This Spirit can't be destroyed by opposing effects."
    }
   ]
  },
@@ -59722,7 +59759,8 @@
      "red"
     ],
     "symbol": true,
-    "color": true
+    "color": true,
+    "raw": "[LV1][LV2] This Spirit's color and symbol are also treated as Red."
    },
    {
     "trigger": "STATIC",
@@ -59763,7 +59801,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2] {{ua|Red/White/Blue}} This Spirit is unaffected by opposing Red/White/Blue Spirit/Ultimate/Nexus/Magic effects."
    }
   ]
  },
@@ -59842,7 +59881,8 @@
      "red"
     ],
     "symbol": true,
-    "color": true
+    "color": true,
+    "raw": "[LV1][LV2] This Spirit's color and symbol are also treated as Red."
    }
   ]
  },
@@ -59912,7 +59952,8 @@
      "purple"
     ],
     "symbol": true,
-    "color": true
+    "color": true,
+    "raw": "S Burst: After your Spirit is removed/destroyed by an opponent Return an opposing Spirit to the Hand. After this effect, summon this Spirit card without paying its cost."
    },
    {
     "trigger": "STATIC",
@@ -59927,7 +59968,8 @@
     ],
     "if": {
      "srcSoul": true
-    }
+    },
+    "raw": "[LV1][LV2][LV3] This Spirit's color and symbol are also treated as Red/Purple."
    }
   ]
  },
@@ -61581,7 +61623,8 @@
     ],
     "braved": true,
     "braveSide": "R",
-    "optional": true
+    "optional": true,
+    "raw": "When Braved on Right (When Attacks) By destroying an opposing exhausted Spirit, put a core from the Void to this Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -61600,7 +61643,8 @@
     ],
     "braved": true,
     "braveSide": "L",
-    "optional": true
+    "optional": true,
+    "raw": "When Braved on Left (When Attacks) By exhausting an opposing Spirit, draw a card."
    }
   ]
  },
@@ -66517,7 +66561,8 @@
      1,
      2
     ],
-    "braved": true
+    "braved": true,
+    "raw": "During Brave [LV1][LV2] All your \"Astral Soul\"/ \"Astral Deity\"/ \"Galaxian\" family Spirits get +5000 BP."
    }
   ]
  },
@@ -66588,7 +66633,8 @@
      "white"
     ],
     "symbol": true,
-    "color": true
+    "color": true,
+    "raw": "[LV1][LV2][LV3] This Spirit's color and symbol are also treated as White."
    }
   ]
  },
@@ -66693,7 +66739,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] This Spirit's color and symbol are also treated as Red."
    },
    {
     "trigger": "STATIC",
@@ -66706,7 +66753,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    }
+    },
+    "raw": "[LV1][LV2][LV3] {{ha|Red/Purple/Blue}} This Spirit is unaffected by opposing Red/Purple/Blue Spirit/Brave/Nexus/Magic effects."
    }
   ]
  },
@@ -69047,7 +69095,8 @@
     "if": {
      "step": "MAIN",
      "oppTurn": false
-    }
+    },
+    "raw": "[LV1][LV2][LV3] This Spirit can't be destroyed by opposing effects."
    }
   ]
  },
@@ -76179,7 +76228,8 @@
      "yellow",
      "blue"
     ],
-    "symbol": true
+    "symbol": true,
+    "raw": "[LV1][LV2] The Spirit's symbol is also treated as Red/Green/White/Yellow/Blue."
    },
    {
     "trigger": "STATIC",
@@ -76305,7 +76355,8 @@
      "red",
      "white"
     ],
-    "symbol": true
+    "symbol": true,
+    "raw": "[LV2][LV3] This Spirit's symbol is also treated as Red/White."
    }
   ]
  },
@@ -76639,7 +76690,8 @@
       "n": 1,
       "max": 15
      }
-    ]
+    ],
+    "raw": "Core Charge: (Heavenly Demon King/Evil Shadow/Clever Machine/Machine Beast & Cost 3 or more) ◆When you Summon/Advent a target Spirit, you can put a core from the Void to this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void to this Nexus."
    },
    {
     "trigger": "STATIC",
@@ -76656,7 +76708,8 @@
      "green",
      "yellow",
      "blue"
-    ]
+    ],
+    "raw": "[LV1][LV2] This Nexus's symbol is also treated as Red/Purple/Green/Yellow/Blue."
    },
    {
     "trigger": "ACTIVATE",
@@ -76688,7 +76741,8 @@
     "to": "self",
     "lv": [
      2
-    ]
+    ],
+    "raw": "Grand Field [LV2] Fulfill one symbol color for the conditions of your Six Heaven Rush/Six Heaven Rebirth."
    }
   ]
  },
@@ -77289,7 +77343,8 @@
     "if": {
      "step": "MAIN",
      "oppTurn": false
-    }
+    },
+    "raw": "[Team: Absolutes]"
    }
   ]
  },
@@ -81044,7 +81099,8 @@
      "purple"
     ],
     "symbol": true,
-    "color": true
+    "color": true,
+    "raw": "[LV1] This Spirit's color and symbol are also treated as Purple."
    },
    {
     "trigger": "STATIC",
@@ -81057,7 +81113,8 @@
      "red"
     ],
     "symbol": true,
-    "color": true
+    "color": true,
+    "raw": "[LV2] This Spirit's color and symbol are also treated as Red."
    },
    {
     "trigger": "STATIC",
@@ -81070,7 +81127,8 @@
      "white"
     ],
     "symbol": true,
-    "color": true
+    "color": true,
+    "raw": "[LV3] This Spirit's color and symbol are also treated as White."
    }
   ]
  },

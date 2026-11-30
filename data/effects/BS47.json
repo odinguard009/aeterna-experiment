@@ -212,7 +212,8 @@
       "rest": "bottom",
       "all": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned/Attacks) You can reveal three cards from your decktop. Add every exactly-named \"Grandwalker Hermes\" among them to the Hand. Return any remaining cards to the deckbottom in any order."
    },
    {
     "trigger": "ATTACKS",
@@ -313,7 +314,8 @@
       "kind": "spirit",
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned/Attacks) Put a random card from the opposing Hand onto their Removed Zone. Also, return an opposing exhausted Spirit to the deckbottom."
    },
    {
     "trigger": "ATTACKS",
@@ -346,7 +348,8 @@
      "types": [
       "Nexus"
      ]
-    }
+    },
+    "raw": "This card in Hand is unaffected by opposing effects."
    },
    {
     "trigger": "STATIC",
@@ -363,7 +366,8 @@
      "types": [
       "Spirit"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] This Spirit is unaffected by opposing Nexus/Purple Spirit effects."
    },
    {
     "trigger": "ATTACKS",
@@ -435,7 +439,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2] {{ha|Red/Purple}} This Spirit is unaffected by opposing Red/Purple Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -470,7 +475,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] {{ha|Red/Purple/White}} This Spirit is unaffected by opposing Red/Purple/White Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,

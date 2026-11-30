@@ -361,7 +361,8 @@
       "bpLe": 3000,
       "attackingOnly": true
      }
-    ]
+    ],
+    "raw": "[LV2] (Opposing Attack Step){{Invoke|Flash}} Exhaust this Nexus ▶ Target an opposing attacking 3000 BP or less Spirit. Return it to the Hand."
    }
   ],
   "fxComplete": true

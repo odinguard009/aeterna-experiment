@@ -1518,7 +1518,8 @@
       "do": "DRAW",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) When you're stacking a Red card via Advent, draw two cards."
    }
   ],
   "fxComplete": true,
@@ -2035,7 +2036,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] {{ua|Purple/Green}} This Spirit is unaffected by opposing Purple/Green Spirit/Ultimate/Nexus/Magic effects."
    },
    {
     "trigger": "ADVENT",
@@ -2051,7 +2053,8 @@
       "do": "DRAW",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) When you're stacking a Purple card via Advent, draw two cards."
    }
   ],
   "fxComplete": true,
@@ -2120,7 +2123,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] {{ua|Purple/Green/White/Yellow/Blue}} This Spirit is unaffected by opposing Purple/Green/White/Yellow/Blue Spirit/Ultimate/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -2272,7 +2276,8 @@
      "colors": [
       "red"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] {{uha|Red}} This Spirit is unaffected by opposing Red effects."
    }
   ],
   "fxComplete": false,
@@ -2323,7 +2328,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] This Spirit can't attack."
    },
    {
     "trigger": "DESTROYED",
@@ -3604,7 +3610,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] Your Hand is unaffected by opposing effects."
    }
   ],
   "fxComplete": false,
@@ -4874,7 +4881,8 @@
        "firstAttack": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Draw a card. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) : If this is the first attack of the turn, this Spirit refreshes."
    }
   ],
   "fxComplete": true,
@@ -4969,7 +4977,8 @@
       "targets": 1,
       "each": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Send a core from any opposing Spirits to their Reserve."
    },
    {
     "trigger": "ATTACKS",
@@ -4990,7 +4999,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) By discarding a card from your Hand, this Spirit gains an extra Purple symbol."
    }
   ],
   "fxComplete": true,
@@ -5226,7 +5236,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] {{ua|Red/Green}} This Spirit is unaffected by opposing Red/Green Spirit/Ultimate/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -5296,7 +5307,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] {{ua|Red}} This Spirit is unaffected by opposing Red Spirit/Ultimate/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -5951,7 +5963,8 @@
     },
     "if": {
      "selfExhausted": true
-    }
+    },
+    "raw": "[LV2] This exhausted Spirit is unaffected by opposing Spirit/Brave effects."
    }
   ],
   "fxComplete": true,
@@ -7271,7 +7284,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] While your \"Birthgem Deity\"/\"Shinekind\" family Spirits are battling, the opponent can't activate Bursts."
    }
   ]
  },
@@ -7807,7 +7821,8 @@
      "types": [
       "Brave"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] This Spirit is unaffected by opposing Brave effects."
    },
    {
     "trigger": "OPP_DRAWS",
@@ -8168,7 +8183,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2] {{ua|Purple/Yellow}} This Spirit is unaffected by opposing Purple/Yellow Spirit/Ultimate/Nexus/Magic effects."
    }
   ],
   "fxComplete": true,
@@ -8285,7 +8301,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV3] {{ua|Red/Purple/Green/Yellow}} This Spirit is unaffected by opposing Red/Purple/Green/Yellow Spirit/Ultimate/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -9124,7 +9141,8 @@
       "n": 1,
       "to": "anyNexus"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Put a core from the Void to your Nexus."
    },
    {
     "trigger": "ATTACKS",
@@ -9137,7 +9155,8 @@
       "do": "ASSAULT",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) You can refresh this Spirit by exhausting a Nexus, up to 1 times per turn."
    }
   ],
   "fxComplete": true,
@@ -9908,7 +9927,8 @@
      "name": [
       "Pirate"
      ]
-    }
+    },
+    "raw": "[LV2] Treat the LV of all your \"Pirate\"-named Spirits as being one Lv higher."
    },
    {
     "trigger": "SUMMONED",
@@ -11833,7 +11853,8 @@
       "Spirit",
       "Brave"
      ]
-    }
+    },
+    "raw": "[LV2] This exhausted Spirit is unaffected by opposing Spirit/Brave effects."
    }
   ],
   "fxComplete": true,
@@ -13666,7 +13687,8 @@
      {
       "do": "DISCARD_OPP_BURST"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (Either Attack Step) When stacking a card onto this Spirit via Advent, discard an opposing Burst."
    }
   ],
   "fxComplete": true,
@@ -13729,7 +13751,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] {{ha|Purple/White}} This Spirit is unaffected by opposing Purple/White Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -14066,7 +14089,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2] {{ha|Purple/Blue}} This Spirit is unaffected by opposing Purple/Blue Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -14833,7 +14857,8 @@
     "if": {
      "step": "MAIN",
      "oppTurn": false
-    }
+    },
+    "raw": "[LV1][LV2] The cores on this Spirit can't be removed by the opponent."
    }
   ]
  },
@@ -16581,7 +16606,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2][LV3] {{ha|Purple/White/Yellow}} This Spirit is unaffected by opposing Purple/White/Yellow Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -17079,7 +17105,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    }
+    },
+    "raw": "[LV1][LV2][LV3] {{ha|∞}} This Spirit is unaffected by opposing Spirit/Brave/Nexus/Magic effects of the same color as the symbols on the opposing Field."
    }
   ],
   "fxComplete": false,
@@ -17146,7 +17173,8 @@
       "n": 1
      }
     ],
-    "sameName": true
+    "sameName": true,
+    "raw": "[LV1][LV2][LV3] When your \"ArcAngelia\"-named Spirit is summoned, put a core from the Void to your Life. This effect can only be used once per turn."
    },
    {
     "trigger": "DESTROYED",
@@ -18803,7 +18831,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] Cards can't be discarded from either player's deck."
    },
    {
     "trigger": "ATTACKS",
@@ -19416,7 +19445,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] {{ha|Purple/Blue}} This Spirit is unaffected by opposing Purple/Blue Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -19801,7 +19831,8 @@
       "Shinekind",
       "Armed Machine"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] Give all your \"Birthgem Deity\"/ \"Shinekind\"/ \"Armed Machine\" family Spirits: \"{{ha|Purple}} This Spirit is unaffected by opposing Purple Spirit/Brave/Nexus/Magic effects.\""
    }
   ],
   "fxComplete": true,
@@ -19994,7 +20025,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    }
+    },
+    "raw": "While you control any \"Birthgem Deity\"/ \"Shinekind\" family Spirit, this Spirit card in Hand becomes Cost 4."
    },
    {
     "trigger": "STATIC",
@@ -20015,7 +20047,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2] {{ha|Purple/White/Blue}} This Spirit is unaffected by opposing Purple/White/Blue Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": true,
@@ -23074,7 +23107,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2] This Spirit's color and symbol are also treated as White."
    },
    {
     "trigger": "SUMMONED",
@@ -23106,7 +23140,8 @@
      "white"
     ],
     "symbol": true,
-    "color": true
+    "color": true,
+    "raw": "[LV2] {{ha|Red}} This Spirit is unaffected by opposing Red Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": true,
@@ -23415,7 +23450,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV3] {{ha|Red/Purple/Green/White/Yellow/Blue}} This Spirit is unaffected by opposing Red/Purple/Green/White/Yellow/Blue Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,

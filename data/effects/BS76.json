@@ -67,7 +67,8 @@
       "Wurm",
       "Kushina"
      ]
-    }
+    },
+    "raw": "[LV1-2] All your \"Crimson\"/\"Wurm\"/\"Kushina\" can't be returned from Field to Hand/Deck by opposing Spirit/Nexus/Magic effects. [LV2](Your Attack Step) (Can't Stack) When your \"Crimson\"/\"Wurm\"/\"Kushina\" attacks, you can send two cores, besides Soul Core, from your Trash to that target."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -764,7 +765,8 @@
       "to": "deckBottom",
       "notColor": "yellow"
      }
-    ]
+    ],
+    "raw": "When summoning this card, if this card has four or more reduction symbols, you can summon it, treating all reduction symbols as fulfilled. When you've done so, you can return an opposing non-Yellow Spirit/Ultimate to the deckbottom."
    }
   ],
   "reduceAllSlotsGe": 4

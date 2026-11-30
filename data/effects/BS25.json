@@ -51,7 +51,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] While you control any Ultimate, when the opponent resolves a Magic effect with \"end the Attack Step\", the opponent discards two cards from their Hand."
    }
   ],
   "fxComplete": false,
@@ -169,7 +170,8 @@
     "n": 1,
     "match": {
      "type": "Ultimate"
-    }
+    },
+    "raw": "Flash - High Speed This Spirit card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Spirit must also be from the Reserve."
    }
   ]
  },
@@ -256,7 +258,8 @@
       "do": "LIFE_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) When the attacks of your \"Byak-Garo\"-named Ultimate reduce the opposing Life, send an opposing Life to their Reserve."
    }
   ],
   "fxComplete": true
@@ -350,7 +353,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] This Spirit can't be destroyed by opposing effects."
    }
   ],
   "fxComplete": true
@@ -370,7 +374,8 @@
      "blue"
     ],
     "symbol": true,
-    "color": true
+    "color": true,
+    "raw": "[LV1] This Spirit's color and symbol are also treated as Blue."
    },
    {
     "trigger": "STATIC",
@@ -384,7 +389,8 @@
      "red"
     ],
     "symbol": true,
-    "color": true
+    "color": true,
+    "raw": "[LV2][LV3] This Spirit's color and symbol are also treated as Red."
    }
   ]
  },
@@ -434,7 +440,8 @@
      "blue"
     ],
     "symbol": true,
-    "color": true
+    "color": true,
+    "raw": "[LV1][LV2] The color and Symbol of this Spirit is also treated as Blue."
    }
   ]
  },
@@ -464,7 +471,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] {{ua|Red/Purple}} This Spirit is unaffected by opposing Red/Purple Spirit/Ultimate/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,

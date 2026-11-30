@@ -78,7 +78,8 @@
       "God-King",
       "Ten Crown"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] All your \"God-King\"/\"Ten Crown\" family Spirits can't be returned to the Hand/Deck by opposing effects."
    },
    {
     "trigger": "ATTACKS",
@@ -342,7 +343,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] {{ha|Red/Yellow}} This Spirit is unaffected by opposing Red/Yellow Spirit/Brave/Nexus/Magic effects."
    },
    {
     "trigger": "OPP_START_ATTACK",
@@ -490,7 +492,8 @@
      }
     ],
     "braved": true,
-    "braveSide": "R"
+    "braveSide": "R",
+    "raw": "When Braved on Right (When Attacks) Draw a card."
    },
    {
     "trigger": "ATTACKS",
@@ -502,7 +505,8 @@
      }
     ],
     "braved": true,
-    "braveSide": "L"
+    "braveSide": "L",
+    "raw": "When Braved on Left (When Attacks) Put a core from the Void to any of your Spirits."
    }
   ],
   "fxComplete": true
@@ -525,7 +529,8 @@
      }
     ],
     "braved": true,
-    "braveSide": "R"
+    "braveSide": "R",
+    "raw": "When Braved on Right (When Attacks) Send a core from any opposing Spirits to the Reserve."
    },
    {
     "trigger": "ATTACKS",
@@ -706,7 +711,8 @@
      }
     ],
     "braved": true,
-    "braveSide": "R"
+    "braveSide": "R",
+    "raw": "When Braved on Right (When Attacks) Draw two cards. Then, discard two cards from your Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -718,7 +724,8 @@
      }
     ],
     "braved": true,
-    "braveSide": "L"
+    "braveSide": "L",
+    "raw": "When Braved on Left (When Attacks) Target an opposing Spirit. During this turn, that Spirit can't block."
    }
   ]
  },
@@ -739,7 +746,8 @@
      }
     ],
     "braved": true,
-    "braveSide": "R"
+    "braveSide": "R",
+    "raw": "When Braved on Right (When Attacks) Discard three cards from the opposing decktop."
    },
    {
     "trigger": "ATTACKS",
@@ -851,7 +859,8 @@
      "colors": [
       "purple"
      ]
-    }
+    },
+    "raw": "[LV3] {{uha|Purple}} This Spirit is unaffected by opposing Purple effects."
    }
   ],
   "fxComplete": false,

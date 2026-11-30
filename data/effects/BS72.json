@@ -142,7 +142,8 @@
        "type": "NexusBrave"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, during this turn, for each Brave on all your Grandwalker Nexuses, this Spirit gets +5000 BP."
    },
    {
     "trigger": "ATTACKS",

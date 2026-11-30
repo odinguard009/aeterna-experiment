@@ -386,7 +386,8 @@
        "type": "Nexus"
       }
      }
-    ]
+    ],
+    "raw": "Flash - {{Mani|\"Contractor Gaia\" & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -409,7 +410,8 @@
        "type": "Nexus"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Manifests/Attacks) Once per turn, you can reveal four cards from your decktop. Among them, you can deploy a \"Primordial\" family Nexus card, without paying the cost. Return any remaining cards to the deckbottom."
    },
    {
     "trigger": "START_ATTACK",
@@ -795,7 +797,8 @@
       "Devotee",
       "Concluser"
      ]
-    }
+    },
+    "raw": "[LV2][LV3] The number of cores on all your Green \"Devotee\"/\"Concluser\" family Spirits can't be brought to less than three by opposing effects."
    }
   ]
  },
@@ -899,7 +902,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "{{Mirage|Cost 3 ( (Green Core))}} During Set (Your Attack Step) Once per turn, when cards are put onto the opposing Removed Zone, you can refresh a Green Cost 5 or more \"Blade Beast\" family Spirit you control."
    },
    {
     "trigger": "ATTACKS",
@@ -1339,7 +1343,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] {{ua|Red/Purple}} This Spirit is unaffected by opposing Red/Purple Spirit/Ultimate/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -1448,7 +1453,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] {{ua|Red/Blue}} This Spirit is unaffected by opposing Red/Blue Spirit/Ultimate/Nexus/Magic effects."
    },
    {
     "trigger": "STATIC",
@@ -1625,7 +1631,8 @@
       "do": "VOID_TO_LIFE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) When this Spirit would leave the Field due to the opponent, if you control any \"Primordial\" family Grandwalker Nexus, including being in Soul State, you can put a core from the Void to your Life."
    }
   ]
  },
@@ -2041,7 +2048,8 @@
      "family": [
       "Primordial"
      ]
-    }
+    },
+    "raw": "[LV1] When you're summoning/deploying a \"Primordial\" family Spirit card/Nexus card, fulfill one of its / reduction symbols."
    }
   ]
  },
@@ -2124,7 +2132,8 @@
        "counterGe": 8
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Deployed/Destroyed) Exhaust an opposing Spirit/Ultimate. If you have eight counters or more, this \"exhaustion effect\" exhausts +1 Spirit/Ultimate."
    },
    {
     "trigger": "DESTROYED",
@@ -2144,7 +2153,8 @@
        "counterGe": 8
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) While your Cost 5 or more \"Primordial\" family Spirit is attacking, the opponent can't activate Burst effects."
    },
    {
     "trigger": "STATIC",
@@ -2470,7 +2480,8 @@
       "do": "CORE_TO_SELF",
       "n": 1
      }
-    ]
+    ],
+    "raw": "Neo-Core Charge: ◆When your target Spirit is summoned, you can +1 core to this Nexus. ◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus."
    },
    {
     "trigger": "SUMMONED",
@@ -2494,7 +2505,8 @@
        "costGe": 3
       }
      }
-    ]
+    ],
+    "raw": "{{cs|2}} [LV1][LV2] Flash (Once per turn, send two cores from this Nexus to the Void) Your counters +2. Then, exhaust an opposing Cost 7 or less Spirit/Ultimate."
    },
    {
     "trigger": "ACTIVATE",
@@ -2595,7 +2607,8 @@
       "do": "DESTROY_NEXUS_FOR_OPP",
       "unpreventableCounterGe": 8
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) You can destroy any number of Nexuses you control. For each Nexus destroyed via this effect, destroy an opposing Spirit/Ultimate. If you have eight counters or more, this effect can't be prevented by opposing effects."
    },
    {
     "trigger": "ATTACKS",
@@ -2607,7 +2620,8 @@
      {
       "do": "OPP_MAGIC_ACCEL_UNLESS_DESTROY"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Unless the opponent destroys a Spirit/Ultimate they control, they can't use Magic cards/Accel."
    }
   ],
   "costPer": {
@@ -2715,7 +2729,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "Flash - {{Mani|Primordial & Grandwalker & C6 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -2757,7 +2772,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "{{Unleash|2|Primordial}} [LV1][LV2][LV3] (When Manifests/Attacks) You can deploy a \"Primordial\" family Nexus card from your Hand, without paying the cost. Then, you can send two cores from any of your \"Primordial\" family Grandwalker Nexuses to this Spirit. When you've done so, destroy an opposing Spirit/Ultimate with two or less symbols."
    },
    {
     "trigger": "ALLY_NEXUS_DESTROYED",
@@ -2781,7 +2797,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (Your Attack Step) When your Nexus is destroyed, during this battle, a \"Primordial\" family Spirit you control gains an extra Red symbol."
    }
   ],
   "manifest": {

@@ -221,7 +221,8 @@
       "each": 1,
       "drawPerDepleted": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned/Attacks) Send a core from any opposing Spirit to the Reserve, and when depletes, draw a card."
    },
    {
     "trigger": "ATTACKS",
@@ -448,7 +449,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2][LV3] {{ha|Purple/Blue}} This Spirit is unaffected by opposing Purple/Blue Spirit/Brave/Nexus/Magic effects."
    },
    {
     "trigger": "SUMMONED",

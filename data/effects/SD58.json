@@ -18,7 +18,8 @@
     "if": {
      "step": "MAIN",
      "oppTurn": false
-    }
+    },
+    "raw": "[Team: Absolutes]"
    }
   ]
  }

@@ -15,6 +15,7 @@ from compile_effects import paragraphs
 
 VERSION = re.compile(r'(?m)^\s*(Original \(Jap Version\)|Original|Jap Version|Japanese Ver\.|After Errata|Before Errata|Standard|Eng Version|Eternal)\s*=\s*')
 THRESHOLD = 2.0
+POSITIONAL = True      # the in-order fallback in map_card
 
 def norm(t): return VERSION.sub('', (t or '').replace('\r', '')).strip()
 
@@ -96,6 +97,16 @@ def map_card(c, ok):
         top = [j for j, v in enumerate(row) if v >= THRESHOLD and v >= best - 0.5]
         if len(top) == 1:                         # a clause tied to an effect only when no other paragraph fits about as well
             pairs[i] = top[0]; taken.add(top[0])
+    # positional fallback: the compiler writes effects in paragraph order, so when the effects and the game-text paragraphs left over
+    # are equally many (separately for timed effects and for statics) they pair up in order, unless the level markers disagree
+    for static in ((False, True) if POSITIONAL else ()):
+        ue = [i for i, e in enumerate(es) if i not in pairs and (e.get('trigger') == 'STATIC') == static]
+        up = [j for j, p in enumerate(ps) if j not in taken and game_text(p) and bool(p['heads']) != static and not re.match(r'^\{\{Burst', p['body'])]
+        if ue and len(ue) == len(up):
+            for i, j in zip(ue, up):
+                lv = set(es[i].get('lv') or [])
+                if lv and ps[j]['lv'] and not (lv & ps[j]['lv']): continue
+                pairs[i] = j; taken.add(j)
     return ps, pairs, taken
 
 REMINDER = re.compile(r'^\(.*\)$')

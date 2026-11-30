@@ -152,7 +152,8 @@
     ],
     "braved": true,
     "braveSide": "R",
-    "optional": true
+    "optional": true,
+    "raw": "When Braved on Right (When Attacks) By destroying an opposing exhausted Spirit, put a core from the Void to this Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -171,7 +172,8 @@
     ],
     "braved": true,
     "braveSide": "L",
-    "optional": true
+    "optional": true,
+    "raw": "When Braved on Left (When Attacks) By exhausting an opposing Spirit, draw a card."
    }
   ]
  }

@@ -288,7 +288,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Start of Your Main Step) If you control two or more exhausted \"Armored Fish\" family Spirits, put a core from the Void to your Reserve."
    }
   ]
  },

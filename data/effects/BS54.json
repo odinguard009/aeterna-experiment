@@ -17,7 +17,8 @@
      "name": [
       "Mega-Grandstone"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] When you are deploying a \"Mega-Grandstone\"-named Nexus card, this Spirit gains an extra Blue symbol."
    },
    {
     "trigger": "STATIC",
@@ -35,7 +36,8 @@
      "color": [
       "red"
      ]
-    }
+    },
+    "raw": "[LV2] All your Red Grandstone Nexuses gain an extra Red symbol."
    }
   ]
  },
@@ -77,7 +79,8 @@
        "selfSoul": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) If (Soul Core) is on this Spirit, draw cards until you have four cards in Hand."
    }
   ]
  },
@@ -229,7 +232,8 @@
      "name": [
       "Mega-Grandstone"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] When you're deploying a \"Mega-Grandstone\"-named Nexus card, this Spirit gains an extra Yellow symbol."
    },
    {
     "trigger": "STATIC",
@@ -247,7 +251,8 @@
      "color": [
       "purple"
      ]
-    }
+    },
+    "raw": "[LV2] All your Purple Grandstone Nexuses gain an extra Purple symbol."
    }
   ]
  },
@@ -425,7 +430,8 @@
      "name": [
       "Mega-Grandstone"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] When you're deploying a \"Mega-Grandstone\"-named Nexus card, this Spirit gains an extra White symbol."
    },
    {
     "trigger": "STATIC",
@@ -443,7 +449,8 @@
      "color": [
       "green"
      ]
-    }
+    },
+    "raw": "[LV2] All your Green Grandstone Nexuses gain an extra Green symbol."
    }
   ]
  },
@@ -514,7 +521,8 @@
      "name": [
       "Mega-Grandstone"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] When you're deploying a \"Mega-Grandstone\"-named Nexus card, this Spirit gains an extra Green symbol."
    },
    {
     "trigger": "STATIC",
@@ -532,7 +540,8 @@
      "color": [
       "white"
      ]
-    }
+    },
+    "raw": "[LV2] All your White Grandstone Nexuses gain an extra White symbol."
    }
   ]
  },
@@ -608,7 +617,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2] {{ha|White/Blue}} This Spirit is unaffected by opposing White/Blue Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": true
@@ -688,7 +698,8 @@
       "Spirit",
       "Nexus"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] This Spirit is unaffected by opposing Spirit/Nexus effects."
    }
   ],
   "fxComplete": false,
@@ -723,7 +734,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] {{ha|Red/Purple/White}} This Spirit is unaffected by opposing Red/Purple/White Spirit/Brave/Nexus/Magic effects."
    },
    {
     "trigger": "STATIC",
@@ -737,7 +749,8 @@
      "types": [
       "Ultimate"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] This Spirit is unaffected by opposing Ultimate effects."
    },
    {
     "trigger": "ATTACKS",
@@ -801,7 +814,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] {{ha|Purple/Yellow/Blue}} This Spirit is unaffected by opposing Purple/Yellow/Blue Spirit/Brave/Nexus/Magic effects."
    },
    {
     "trigger": "ATTACKS",
@@ -952,7 +966,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2] {{ha|Red/Purple/White/Blue}} This Spirit is unaffected by opposing Red/Purple/White/Blue Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": true
@@ -975,7 +990,8 @@
      "name": [
       "Mega-Grandstone"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] When you're deploying a \"Mega-Grandstone\"-named Nexus card, this Spirit gains an extra Purple symbol."
    },
    {
     "trigger": "STATIC",
@@ -993,7 +1009,8 @@
      "color": [
       "yellow"
      ]
-    }
+    },
+    "raw": "[LV2] All your Yellow Grandstone Nexuses gain an extra Yellow symbol."
    }
   ]
  },
@@ -1096,7 +1113,8 @@
       "draw": 1,
       "discard": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned/Attacks) Draw a card, then discard a card from your Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -1110,7 +1128,8 @@
       "draw": 1,
       "discard": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) All your \"WBS\"-named Spirits are treated as one level higher, and can't be destroyed by BP comparison."
    }
   ],
   "fxComplete": false,

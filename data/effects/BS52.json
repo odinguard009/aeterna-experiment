@@ -193,7 +193,8 @@
        "counterGe": 1
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) The opponent can't activate Burst effects. Also, if you have one counter or more, return an opposing exhausted Spirit to the Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -207,7 +208,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) If this is the first attack of your turn, this Spirit refreshes."
    }
   ]
  },
@@ -336,7 +338,8 @@
       "to": "deckBottom",
       "kind": "nexus"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can return an opposing Nexus to the deckbottom."
    },
    {
     "trigger": "STATIC",
@@ -525,7 +528,8 @@
       "mode": "prevent",
       "pay": "summon"
      }
-    ]
+    ],
+    "raw": "When your Life would be reduced by opposing effects, by paying one cost to summon this card from your Hand, your Life won't be reduced."
    }
   ],
   "fxComplete": true
@@ -1190,7 +1194,8 @@
       "green",
       "white"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] {{uha|Purple/Green/White}} This Spirit is unaffected by opposing Purple/Green/White effects."
    }
   ],
   "fxComplete": false,

@@ -265,7 +265,8 @@
      "types": [
       "Nexus"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] This Spirit is unaffected by opposing Nexus effects."
    }
   ],
   "fxComplete": false,
@@ -528,7 +529,8 @@
        "counterGe": 2
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Heavy exhaust an opposing Spirit. Then, if you have two/three counters, return an opposing exhausted Spirit to the deckbottom. heb"
    }
   ],
   "fxComplete": true
@@ -669,7 +671,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] {{ha|Green/White/Blue}} This Spirit is unaffected by opposing Green/White/Blue Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,

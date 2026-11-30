@@ -400,7 +400,8 @@
     "colors": [
      "white"
     ],
-    "color": true
+    "color": true,
+    "raw": "[LV2] This Spirit is also treated as a White Spirit."
    }
   ]
  },
@@ -503,7 +504,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] {{Armor|Purple/Blue}} This Spirit is unaffected by opposing Purple/Blue Spirit/Nexus/Magic effects."
    },
    {
     "trigger": "STATIC",
@@ -527,7 +529,8 @@
      "family": [
       "Ice Princess"
      ]
-    }
+    },
+    "raw": "[LV2] Give all your \"Ice Princess\" family Spirits: {{Armor|Purple/Blue}}."
    }
   ],
   "fxComplete": true
@@ -624,7 +627,8 @@
     "colors": [
      "purple"
     ],
-    "color": true
+    "color": true,
+    "raw": "[LV2] This Spirit is also treated as a Purple Spirit."
    }
   ]
  },
@@ -680,7 +684,8 @@
      {
       "do": "CANT_BLOCK_OPP"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Target an opposing Spirit. During this battle, that Spirit can't block."
    }
   ],
   "fxComplete": true
@@ -881,7 +886,8 @@
       "n": 1,
       "to": "subject"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Opposing Attack Step) When \"Giant Beast\"/\"Hunter Beast\" family Spirit blocks an opposing Spirit, put a core from the Void to that Spirit."
    },
    {
     "trigger": "END_STEP",
@@ -1150,7 +1156,8 @@
     "to": "self",
     "lv": [
      3
-    ]
+    ],
+    "raw": "{{Tribute|Cost 6 or more &rarr; Void}} After paying for the summoning cost, you must send all cores from a Cost 6 or more Spirit you control to the Void."
    }
   ],
   "fxComplete": false,
@@ -1232,7 +1239,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV3] {{Armor|Red/Purple/Green/White/Yellow/Blue}} This Spirit is unaffected by opposing Red/Purple/Green/White/Yellow/Blue Spirit/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,

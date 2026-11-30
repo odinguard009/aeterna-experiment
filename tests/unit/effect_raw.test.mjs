@@ -34,3 +34,16 @@ c={'id':'X','text':'[LV1] (When Summoned) Draw 2 cards.\\n\\n[LV2] (When Attacks
 ps,pairs,taken=R.map_card(c,{'(When Summoned)':{'SUMMONED'},'(When Attacks)':{'ATTACKS'}}); print(pairs)`], { cwd: ROOT, encoding: 'utf8' });
   assert.equal(out.trim(), '{}');
 });
+
+const py = (code) => JSON.parse(execFileSync('python3', ['-c', 'import sys, json; sys.path.insert(0, "tools")\nimport effect_raw as R\n' + code], { cwd: ROOT, encoding: 'utf8' }));
+const twoClause = `{'id':'T','text':'[LV1] (When Summoned) Draw a card.\\n\\n[LV2] This Spirit gets +2000 BP.','effects':[{'trigger':'SUMMONED','lv':[1],'actions':[{'do':'DRAW','n':1}]},{'trigger':'STATIC','lv':@@,'flag':'BP_PLUS'}]}`;
+
+test('ER04 an effect no heading identifies is tied by position when effects and clauses are equally many', () => {
+  const r = py(`c = ${twoClause.replace('@@', '[2]')}\nps, pairs, taken = R.map_card(c, {'(When Summoned)': {'SUMMONED'}})\nprint(json.dumps(sorted(pairs.items())))`);
+  assert.deepEqual(r, [[0, 0], [1, 1]]);
+});
+
+test('ER05 the positional tie is refused when the level markers disagree (negative case)', () => {
+  const r = py(`c = ${twoClause.replace('@@', '[1]')}\nR.POSITIONAL = True\nps, pairs, taken = R.map_card(c, {'(When Summoned)': {'SUMMONED'}})\nprint(json.dumps(sorted(pairs.items())))`);
+  assert.equal(r.some(([i]) => i === 1), false);
+});

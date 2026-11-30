@@ -563,7 +563,8 @@
       "do": "VOID_TO_LIFE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "(Once per Turn: Same Name) When drawing this face-up card from your deck, you can draw a card from the deckbottom."
    }
   ],
   "fxComplete": false,

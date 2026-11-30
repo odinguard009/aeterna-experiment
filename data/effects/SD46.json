@@ -20,7 +20,8 @@
     "if": {
      "step": "MAIN",
      "oppTurn": false
-    }
+    },
+    "raw": "[LV1][LV2][LV3] This Spirit can't be destroyed by opposing effects."
    }
   ]
  }

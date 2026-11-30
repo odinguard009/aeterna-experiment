@@ -254,7 +254,8 @@
      }
     ],
     "braved": true,
-    "braveSide": "R"
+    "braveSide": "R",
+    "raw": "When Braved on the Right (When Attacks) The opponent discards a card from their Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -364,7 +365,8 @@
       "do": "DESTROY",
       "bpLeSelf": true
      }
-    ]
+    ],
+    "raw": "During Right Brave (When Attacks) Destroy an opposing Spirit/Ultimate with a BP equal or inferior to this Spirit's."
    },
    {
     "trigger": "ATTACKS",

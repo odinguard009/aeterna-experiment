@@ -213,7 +213,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Either Attack Step) {{Invoke|Flash}} (Once Per Turn) Target one of your \"Kamen Rider Zangetsu\". Send a core, besides (Soul Core), from this Spirit to it, and during this battle, it gains +3000 BP."
    },
    {
     "trigger": "ACTIVATE",
@@ -240,7 +241,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (Either Attack Step) {{Invoke|Flash}} (Once Per Turn) Target one of your \"Kamen Rider Baron\". Send a core, besides (Soul Core), from this Spirit to it, and during this battle, it gains +3000 BP."
    }
   ],
   "fxComplete": true
@@ -762,7 +764,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV2] {{F Change|\"Nox\" & Cost 6}} {{Invoke|Main}} Return this exhausted Spirit to the Hand, and you must summon a Cost 6 \"Nox\" with a different name from your Hand, without paying the cost. You can only use this effect of the same card name once per turn."
    },
    {
     "trigger": "ACTIVATE",
@@ -1792,7 +1795,8 @@
       "kind": "reserve",
       "toSubject": true
      }
-    ]
+    ],
+    "raw": "[LV2] (During Attack) When the opponent would block, unless they send a core from their Reserve to the Trash, they can't block."
    }
   ]
  },
@@ -2044,7 +2048,8 @@
       "n": 3,
       "costLe": 6
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Attacks) If all your Spirits have the \"EX-AID\" family, target three opposing Cost 6 or less Spirits. During this battle, they can't block."
    },
    {
     "trigger": "ALLY_BATTLE_END",
@@ -2142,7 +2147,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Your Attack Step) (CSOPT) When the BP of your \"GAIM\" family Spirit is increased due to your \"BP+\" Flash effects, if your Hand is four or less, you can draw a card."
    },
    {
     "trigger": "END_STEP",
@@ -2273,7 +2279,8 @@
       "do": "VOID_TO_TRASH",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Either Attack Step) (CSOPT) When your Spirit with Level Up attacks/blocks, you can put a core from the Void to your Trash."
    }
   ]
  },
@@ -2906,7 +2913,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks/Blocks) You can use the Flash effect of a \"RYUKI\" family Magic card from your Hand, without paying the cost."
    },
    {
     "trigger": "MAGIC_USED",
@@ -2925,7 +2933,8 @@
       "do": "CANT_BE_BLOCKED_BY",
       "all": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (During Attack) (Once Per Turn) When you use a Magic card, during this battle, this Spirit can't be blocked."
    }
   ],
   "fxComplete": true
@@ -2951,7 +2960,8 @@
       "self": true,
       "battle": true
      }
-    ]
+    ],
+    "raw": "(Legacy) When you would activate Form Change, if your Life or the opposing Life is three or less, this card in Hand can become Cost 5."
    },
    {
     "trigger": "BLOCKS",
@@ -2968,7 +2978,8 @@
       "self": true,
       "battle": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] Level Up (When Attacks/Blocks) If this is the first attack/block of the turn, during this battle, this Spirit is treated as LV2."
    },
    {
     "trigger": "ATTACKS",
@@ -3067,7 +3078,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Either Attack Step) If all your Spirits have the \"EX-AID\" family, this Spirit can't be targeted by opposing Magic effects."
    }
   ]
  }

@@ -41,7 +41,8 @@
     ],
     "if": {
      "oppTurn": false
-    }
+    },
+    "raw": "[LV2][LV3] (Your Turn) (Once per turn: same name) When one of your \"Spirit Armor\" and \"Scalostle\" family Brave cards in your Hand would be discarded by your effect, you can summon it instead of putting it in the Trash."
    }
   ]
  },

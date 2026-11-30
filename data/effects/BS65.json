@@ -869,7 +869,8 @@
     "if": {
      "step": "MAIN",
      "oppTurn": false
-    }
+    },
+    "raw": "[LV1][LV2] The number of cores on your \"Holies\"/\"Incarnate\" family Ultimates can't be brought to less than three due to opposing effects."
    }
   ]
  },

@@ -81,7 +81,8 @@
       "do": "BP_PLUS",
       "n": 3000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) When this Spirit is blocked by a Spirit with the same LV, this Spirit gains +3000 BP."
    }
   ]
  },
@@ -279,7 +280,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Blocks) When only the opposing Spirit is destroyed via BP comparison, exhaust an opposing Spirit."
    }
   ],
   "fxComplete": true
@@ -457,7 +459,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] Armor : Red - This Spirit is unaffected by opposing Spirit/Nexus/Magic effects of the stated color."
    }
   ],
   "fxComplete": true
@@ -486,7 +489,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] Armor : Red/Purple - This Spirit is unaffected by opposing Spirit/Nexus/Magic effects of the stated colors."
    }
   ],
   "fxComplete": true
@@ -514,7 +518,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1] Armor : Red/White - This Spirit is unaffected by opposing Spirit/Nexus/Magic effects of the stated colors."
    },
    {
     "trigger": "STATIC",
@@ -534,7 +539,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2] Armor : Red/Purple/White - This Spirit is unaffected by opposing Spirit/Nexus/Magic effects of the stated colors."
    }
   ],
   "fxComplete": true
@@ -639,7 +645,8 @@
     "colors": [
      "white"
     ],
-    "color": true
+    "color": true,
+    "raw": "[LV2] This Spirit is also treated as a White Spirit."
    },
    {
     "trigger": "STATIC",
@@ -651,7 +658,8 @@
     "colors": [
      "purple"
     ],
-    "color": true
+    "color": true,
+    "raw": "[LV3] This Spirit is also treated as a Purple Spirit."
    }
   ]
  },
@@ -1216,7 +1224,8 @@
        "color": "blue"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) When only the opposing Spirit is destroyed via BP comparison, put a core from the Void each to every Blue Nexus you control."
    }
   ],
   "fxComplete": true
@@ -1242,7 +1251,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (During the Battle Phase) Each time a spirit you control with no printed effects is defeated, draw 1 card."
    },
    {
     "trigger": "ALLY_BATTLE_WIN",
@@ -1260,7 +1270,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (During the Battle Phase) Each time a spirit you control with no printed effects defeats a spirit, exhaust target unexhuasted spirit."
    }
   ]
  },
@@ -1981,7 +1992,8 @@
       "do": "MILL_OPP",
       "n": 10
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) When only the opposing Spirit is destroyed by BP comparison, discard ten cards from the opposing decktop."
    }
   ]
  }

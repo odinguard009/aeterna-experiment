@@ -323,7 +323,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Cards can't be discarded from either deck."
    },
    {
     "trigger": "ATTACKS",
@@ -820,7 +821,8 @@
      3
     ],
     "kind": "cores",
-    "n": 1
+    "n": 1,
+    "raw": "[LV2][LV3] Charge Your \"core removal effects\" send +1 core to the Reserve."
    }
   ]
  },
@@ -881,7 +883,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Cards can't be discarded from either deck."
    }
   ],
   "fxComplete": true,
@@ -1285,7 +1288,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Put a core from the Void to your Reserve."
    },
    {
     "trigger": "ATTACKS",
@@ -1299,7 +1303,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) If this is the first attack of your turn, refresh this Spirit."
    }
   ],
   "fxComplete": true,
@@ -1404,7 +1409,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] Cards can't be discarded from either deck."
    },
    {
     "trigger": "STATIC",
@@ -1414,7 +1420,8 @@
      2
     ],
     "kind": "exhaust",
-    "n": 1
+    "n": 1,
+    "raw": "[LV2] Charge Your “opponent-targeting exhaustion effects“ exhausts +1 bodies."
    }
   ]
  },
@@ -1752,7 +1759,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] {{ha|White/Blue}} This Spirit is unaffected by opposing White/Blue Spirit/Brave/Nexus/Magic effects."
    },
    {
     "trigger": "OPP_ATTACKS",
@@ -1859,7 +1867,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] Cards can't be discarded from either deck."
    },
    {
     "trigger": "STATIC",
@@ -1870,7 +1879,8 @@
      2
     ],
     "kind": "refresh",
-    "n": 1
+    "n": 1,
+    "raw": "[LV1][LV2] Charge Your “Spirit-refreshing effects” refresh +1 bodies."
    }
   ]
  },
@@ -2201,7 +2211,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Cards can't be discarded from either deck."
    }
   ],
   "fxComplete": true,
@@ -2497,7 +2508,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Cards can't be discarded from either deck."
    },
    {
     "trigger": "STATIC",
@@ -2748,7 +2760,8 @@
     ],
     "kind": "mill",
     "n": 1,
-    "noUlt": true
+    "noUlt": true,
+    "raw": "[LV1][LV2] Charge Your non-Ultimate \"opposing-deck-discarding effects\" discard +1 card."
    }
   ]
  },
@@ -2834,7 +2847,8 @@
     ],
     "kind": "mill",
     "n": 1,
-    "noUlt": true
+    "noUlt": true,
+    "raw": "[LV1][LV2][LV3] Charge Your non-Ultimate \"opposing-deck-discarding effects\" discard +1 card."
    }
   ]
  },
@@ -2946,7 +2960,8 @@
      2
     ],
     "kind": "mill",
-    "n": 1
+    "n": 1,
+    "raw": "[LV1][LV2] Charge Your \"opposing-deck-discarding effects\" discard +1 card."
    }
   ]
  },
@@ -2998,7 +3013,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard a number of cards from the opposing decktop equal to this Spirit's LV."
    },
    {
     "trigger": "ATTACKS",
@@ -3012,7 +3028,8 @@
       "do": "ASSAULT",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) You can refresh this Spirit by exhausting a Nexus, up to 1 times per turn."
    }
   ],
   "fxComplete": true,
@@ -5224,7 +5241,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] {{Ha|Red/Purple/White}} This Spirit is unaffected by opposing Red/Purple/White Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -5532,7 +5550,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] This Spirit can't block."
    },
    {
     "trigger": "ATTACKS",
@@ -6280,7 +6299,8 @@
      2
     ],
     "kind": "cores",
-    "n": 1
+    "n": 1,
+    "raw": "[LV1][LV2] Charge Your \"core removal effects\" send +1 core to the Reserve."
    }
   ],
   "fxComplete": true,
@@ -6357,7 +6377,8 @@
      2
     ],
     "kind": "exhaust",
-    "n": 1
+    "n": 1,
+    "raw": "[LV2] Charge - Increase the number of bodies to be exhausted by your “opponent-targeting exhaustion effects“ by +1."
    }
   ]
  },
@@ -6774,7 +6795,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] Cards can't be discarded from either deck."
    },
    {
     "trigger": "STATIC",
@@ -6794,7 +6816,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2] Heavy Armor: Purple/Blue - This Spirit is unaffected by opposing Purple/Blue Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": true,
@@ -7139,7 +7162,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] {{ha|Purple/Green/White/Yellow}} This Spirit is unaffected by opposing Purple/Green/White/Yellow Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": true,
@@ -7440,7 +7464,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Cards can't be discarded from either deck."
    },
    {
     "trigger": "ATTACKS",
@@ -10384,7 +10409,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Either Attack Step) When your Spirits with Curse are destroyed by the opponent, draw a card."
    }
   ]
  },
@@ -10866,7 +10892,8 @@
      3
     ],
     "kind": "refresh",
-    "n": 1
+    "n": 1,
+    "raw": "[LV3] Charge Your “Spirit-refreshing effects” refresh +1 bodies."
    }
   ]
  },
@@ -10921,7 +10948,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] {{Ha|Red/Green}} This Spirit is unaffected by opposing Red/Green Spirit/Brave/Nexus/Magic effects."
    },
    {
     "trigger": "STATIC",
@@ -10947,7 +10975,8 @@
       "purple"
      ],
      "keyword": "Rush"
-    }
+    },
+    "raw": "[LV2] Give all your Purple Spirits with Rush: {{Ha|Red/Green}}."
    }
   ],
   "fxComplete": true,
@@ -11073,7 +11102,8 @@
      2
     ],
     "kind": "refresh",
-    "n": 1
+    "n": 1,
+    "raw": "[LV2] Charge Your \"Spirit-refreshing effect\" refreshes +1 bodies."
    }
   ]
  },
@@ -11187,7 +11217,8 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Blocks) When only the opposing Spirit is destroyed by comparing BP, return an opposing Spirit to the Hand."
    },
    {
     "trigger": "STATIC",
@@ -11199,7 +11230,8 @@
      3
     ],
     "kind": "refresh",
-    "n": 1
+    "n": 1,
+    "raw": "[LV1][LV2][LV3] Charge Your “Spirit-refreshing effects” refresh +1 bodies."
    }
   ],
   "fxComplete": true,
@@ -15129,7 +15161,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] This Spirit can't attack."
    },
    {
     "trigger": "STATIC",
@@ -15142,7 +15175,8 @@
      "types": [
       "Spirit"
      ]
-    }
+    },
+    "raw": "[LV2] This Spirit is unaffected by opposing Spirit effects."
    }
   ],
   "fxComplete": true,
@@ -15251,7 +15285,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] Heavy Armor: Purple - This Spirit is unaffected by opposing Purple Spirit/Brave/Nexus/Magic effects."
    },
    {
     "trigger": "STATIC",
@@ -15275,7 +15310,8 @@
      "family": [
       "Fusion Beast"
      ]
-    }
+    },
+    "raw": "[LV2] Give all your \"Fusion Beast\" family Spirits: Heavy Armor: Purple."
    }
   ],
   "fxComplete": true,
@@ -15451,7 +15487,8 @@
     "to": "self",
     "lv": [
      2
-    ]
+    ],
+    "raw": "[LV2] Your Hand is unaffected by opposing effects."
    }
   ],
   "fxComplete": true,
@@ -15513,7 +15550,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] {{ha|Purple/Green/White}} This Spirit is unaffected by opposing Purple/Green/White Spirit/Brave/Nexus/Magic effects."
    },
    {
     "trigger": "OPP_ATTACKS",
@@ -15618,7 +15656,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2] {{ha|Red/Green/White}} This Spirit is unaffected by opposing Red/Green/White Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": true,
@@ -16505,7 +16544,8 @@
      2
     ],
     "kind": "mill",
-    "n": 1
+    "n": 1,
+    "raw": "[LV1][LV2] Charge Your \"opposing-deck-discarding effects\" discard +1 card."
    }
   ]
  },
@@ -16825,7 +16865,8 @@
     "trigger": "STATIC",
     "flag": "HAND_UNAFFECTED",
     "to": "self",
-    "braved": true
+    "braved": true,
+    "raw": "When Braved Your Hand is unaffected by opposing effects."
    }
   ],
   "fxComplete": true,
@@ -17710,7 +17751,8 @@
        "hasSymbol": "green"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] Clash (When Attacks) The opponent must block if possible. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) : Once per turn, refresh all \"Terra Dragon\" family Spirits you control."
    }
   ],
   "fxComplete": true,
@@ -18340,7 +18382,8 @@
      3
     ],
     "kind": "bp",
-    "n": 1000
+    "n": 1000,
+    "raw": "[LV1][LV2][LV3] Charge Increase the limit of your \"BP Destruction effects\" by +1000."
    },
    {
     "trigger": "STATIC",
@@ -18351,7 +18394,8 @@
      3
     ],
     "kind": "bp",
-    "n": 1000
+    "n": 1000,
+    "raw": "[LV2][LV3] Charge Increase the limit of your \"BP Destruction effects\" by +1000."
    }
   ]
  },
@@ -18474,7 +18518,8 @@
       "n": 1,
       "to": "attacker"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (Your Attack Step) When your \"Terra Dragon\" family Spirit attacks, put a core from the Void to that Spirit."
    }
   ],
   "fxComplete": true,
@@ -18570,7 +18615,8 @@
      2
     ],
     "kind": "cores",
-    "n": 1
+    "n": 1,
+    "raw": "[LV2] Charge Your \"core removal effects\" send +1 core to the Reserve."
    }
   ],
   "fxComplete": true,
@@ -18798,7 +18844,8 @@
      3
     ],
     "kind": "cores",
-    "n": 1
+    "n": 1,
+    "raw": "[LV1][LV2][LV3] Charge Your \"core removal effects\" send +1 core to the Reserve."
    }
   ]
  },
@@ -21874,7 +21921,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] {{Ha|Red/Green/Blue}} This Spirit is unaffected by opposing Red/Green/Blue Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,

@@ -387,7 +387,8 @@
     "flag": "MUST_ATTACK",
     "lv": [
      1
-    ]
+    ],
+    "raw": "[LV1] If this Spirit can attack, it must attack."
    }
   ]
  },
@@ -464,7 +465,8 @@
     "lv": [
      2,
      3
-    ]
+    ],
+    "raw": "[LV2][LV3] If this Spirit can attack, it must attack."
    }
   ]
  },
@@ -1576,7 +1578,8 @@
       "do": "LIFE_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) When only the opposing Spirit is destroyed via BP comparison, send an opposing Life to their Reserve."
    },
    {
     "trigger": "SUMMONED",

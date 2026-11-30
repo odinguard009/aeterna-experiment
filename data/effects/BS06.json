@@ -57,7 +57,8 @@
      "family": [
       "Terra Dragon"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] Your \"Terra Dragon\" family Spirits can't be returned to the Hand by opposing Spirit/Nexus/Magic effects."
    }
   ]
  },
@@ -102,7 +103,8 @@
     "lv": [
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Flash - Awaken You can send any number of cores from your Spirits to this Spirit."
    }
   ],
   "fxComplete": true
@@ -128,7 +130,8 @@
       },
       "rest": "top"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Reveal a card from your decktop. If that card is a \"Terra Dragon\" family Spirit card, add it to the Hand. If not, return it to the decktop."
    },
    {
     "trigger": "ATTACKS",
@@ -662,7 +665,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] Armor : Green - This Spirit is unaffected by opposing Spirit/Nexus/Magic effects of the stated color."
    }
   ],
   "fxComplete": true
@@ -713,7 +717,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] Armor : Red/Purple/White - This Spirit is unaffected by opposing Spirit/Nexus/Magic effects of the stated colors."
    },
    {
     "trigger": "OPP_MAGIC_USED",
@@ -789,7 +794,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] {{Armor|Red}} This Spirit is unaffected by opposing Spirit/Nexus/Magic effects of the stated color."
    },
    {
     "trigger": "BLOCKS",
@@ -855,7 +861,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Blocks) Put a core from the Void to this Spirit."
    },
    {
     "trigger": "BLOCKS",

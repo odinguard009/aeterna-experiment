@@ -450,7 +450,8 @@
     "color": "yellow",
     "lv": [
      4
-    ]
+    ],
+    "raw": "[LV4] This Spirit gains an extra Yellow symbol."
    }
   ]
  },
@@ -641,7 +642,8 @@
       "do": "DRAW_BOTTOM",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Destroyed by the Opponent) You can draw a card from the deckbottom."
    },
    {
     "trigger": "DESTROYED",
@@ -663,7 +665,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed by the Opponent) You can put a core from the Void to any \"Winged Beast\" family Spirit you control."
    }
   ],
   "fxComplete": true

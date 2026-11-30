@@ -1232,7 +1232,8 @@
     "flag": "MUST_ATTACK",
     "lv": [
      1
-    ]
+    ],
+    "raw": "[LV1] If this Spirit can attack, it must attack."
    }
   ]
  },
@@ -1489,7 +1490,8 @@
     "lv": [
      2,
      3
-    ]
+    ],
+    "raw": "[LV2][LV3] If this Spirit can attack, it must attack."
    }
   ]
  },
@@ -4568,7 +4570,8 @@
      {
       "do": "OPP_RESERVE_TO_TRASH"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your Start Step) Send all cores from the opposing Reserve to their Trash."
    },
    {
     "trigger": "START_STEP",
@@ -4580,7 +4583,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Start Step) Exhaust an opposing Spirit."
    }
   ]
  },
@@ -4741,7 +4745,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] When your Life is reduced by the opponent, draw a card."
    },
    {
     "trigger": "OWN_LIFE_HIT",
@@ -4753,7 +4758,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] When your Life is reduced by the opponent, put a core from the void to your Reserve."
    }
   ],
   "fxComplete": true,
@@ -4801,7 +4807,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    }
+    },
+    "raw": "[LV1][LV2] (Opposing Attack Step) When only the opposing attacking Spirit is destroyed by comparing BP during battle, refresh the blocking Spirit you control."
    },
    {
     "trigger": "ALLY_BATTLE_WIN",
@@ -4818,7 +4825,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": false
-    }
+    },
+    "raw": "[LV2] (Your Attack Step) When only the opposing blocking Spirit is destroyed by comparing BP, refresh the attacking Spirit you control."
    }
   ],
   "fxComplete": true,
@@ -4981,7 +4989,8 @@
       "to": "hand",
       "kind": "nexus"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your Start Step) Return an opposing Nexus to the Hand."
    },
    {
     "trigger": "START_STEP",
@@ -4994,7 +5003,8 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Start Step) Return a Spirit to its owner's Hand."
    }
   ]
  },
@@ -5036,7 +5046,8 @@
      {
       "do": "TRASH_TO_RESERVE"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Opposing Attack Step) At the start of the step, send all cores from the Trash to your Reserve."
    },
    {
     "trigger": "ALLY_DIED",
@@ -5052,7 +5063,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Opposing Attack Step) When your Spirit is destroyed, put a core from the Void to your Reserve."
    }
   ]
  },
@@ -6505,7 +6517,8 @@
       "do": "LIFE_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) When only the opposing Spirit is destroyed via BP comparison, send an opposing Life to their Reserve."
    },
    {
     "trigger": "SUMMONED",
@@ -8431,7 +8444,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] {{Armor|Red}} This Spirit is unaffected by opposing Spirit/Nexus/Magic effects of the specified color."
    }
   ],
   "fxComplete": true,
@@ -8626,7 +8640,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] Armor : Red - This Spirit is unaffected by opposing Spirit/Nexus/Magic effects of the stated color."
    },
    {
     "trigger": "BLOCKS",
@@ -8695,7 +8710,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1] Armor : Purple - This Spirit is unaffected by opposing Spirit/Nexus/Magic effects of the stated color."
    },
    {
     "trigger": "STATIC",
@@ -8715,7 +8731,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2] Armor : Red/Purple/Green - This Spirit is unaffected by opposing Spirit/Nexus/Magic effects of the stated colors."
    }
   ],
   "fxComplete": true,
@@ -9621,7 +9638,8 @@
      "color": "yellow"
     },
     "color": "yellow",
-    "n": 1
+    "n": 1,
+    "raw": "[LV2][LV3] Give all your Yellow Spirit cards in Hand an extra reduction symbol."
    }
   ]
  },
@@ -9847,7 +9865,8 @@
        "family": "Imaginary Beast"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Destroyed) Gain 1 core in your Reserve for each \"Imaginary Beast\" spirit you control."
    },
    {
     "trigger": "DESTROYED",
@@ -9864,7 +9883,8 @@
        "type": "Spirit"
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Destroyed) Draw 1 card for each \"Imaginary Beast\" spirit you control."
    }
   ]
  },
@@ -10390,7 +10410,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Either Attack Step) When your Yellow Spirits are destroyed, put a core from the Void to your Reserve."
    },
    {
     "trigger": "ALLY_DIED",
@@ -10408,7 +10429,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Either Attack Step) When your Yellow Spirits are destroyed, draw a card."
    }
   ]
  },
@@ -11856,7 +11878,8 @@
       "do": "BP_PLUS",
       "n": 3000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) When this Spirit is blocked by a Spirit with the same LV, this Spirit gains +3000 BP."
    }
   ]
  },
@@ -12546,7 +12569,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Blocks) When only the opposing Spirit is destroyed via BP comparison, exhaust an opposing Spirit."
    }
   ],
   "fxComplete": true,
@@ -13158,7 +13182,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] Armor : Red - This Spirit is unaffected by opposing Spirit/Nexus/Magic effects of the stated color."
    }
   ],
   "fxComplete": true,
@@ -13388,7 +13413,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] Armor : Red/Purple - This Spirit is unaffected by opposing Spirit/Nexus/Magic effects of the stated colors."
    }
   ],
   "fxComplete": true,
@@ -13444,7 +13470,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1] Armor : Red/White - This Spirit is unaffected by opposing Spirit/Nexus/Magic effects of the stated colors."
    },
    {
     "trigger": "STATIC",
@@ -13464,7 +13491,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2] Armor : Red/Purple/White - This Spirit is unaffected by opposing Spirit/Nexus/Magic effects of the stated colors."
    }
   ],
   "fxComplete": true,
@@ -13861,7 +13889,8 @@
     "colors": [
      "white"
     ],
-    "color": true
+    "color": true,
+    "raw": "[LV2] This Spirit is also treated as a White Spirit."
    },
    {
     "trigger": "STATIC",
@@ -13873,7 +13902,8 @@
     "colors": [
      "purple"
     ],
-    "color": true
+    "color": true,
+    "raw": "[LV3] This Spirit is also treated as a Purple Spirit."
    }
   ]
  },
@@ -15956,7 +15986,8 @@
        "color": "blue"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) When only the opposing Spirit is destroyed via BP comparison, put a core from the Void each to every Blue Nexus you control."
    }
   ],
   "fxComplete": true,
@@ -16072,7 +16103,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (During the Battle Phase) Each time a spirit you control with no printed effects is defeated, draw 1 card."
    },
    {
     "trigger": "ALLY_BATTLE_WIN",
@@ -16090,7 +16122,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (During the Battle Phase) Each time a spirit you control with no printed effects defeats a spirit, exhaust target unexhuasted spirit."
    }
   ]
  },
@@ -17943,7 +17976,8 @@
       "do": "MILL_OPP",
       "n": 10
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) When only the opposing Spirit is destroyed by BP comparison, discard ten cards from the opposing decktop."
    }
   ]
  },
@@ -18394,7 +18428,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": false
-    }
+    },
+    "raw": "[LV2][LV3] (Your Attack Step) When only the opposing Spirit is destroyed via BP comparison with your \"Dragon\"/\"Ancient Dragon\" family Spirits, draw a card."
    }
   ],
   "fxComplete": true,
@@ -18848,7 +18883,8 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV1] (Opponent's Start Step) If you have 10 or more cards in your hand, move target spirit your opponent controls to its owner's hand."
    },
    {
     "trigger": "OPP_START_STEP",
@@ -18864,7 +18900,8 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV2] (Opponent's Start Step) If you have 8 or more cards in your hand, move target spirit your opponent controls to its owner's hand."
    },
    {
     "trigger": "OPP_START_STEP",
@@ -18880,7 +18917,8 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV3] (Opponent's Start Step) If you have 6 or more cards in your hand, move target spirit your opponent controls to its owner's hand."
    }
   ]
  },
@@ -19569,7 +19607,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] Armor : Purple - This Spirit is unaffected by opposing Spirit/Nexus/Magic effects of the stated color."
    }
   ],
   "fxComplete": true,
@@ -19844,7 +19883,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2][LV3] Armor:Red/Green - This Spirit is unaffected by opposing Spirit/Nexus/Magic effects of the stated colors."
    },
    {
     "trigger": "BLOCKS",
@@ -19951,7 +19991,8 @@
       "Spirit",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] This Spirit is unaffected by opposing Spirit/Magic effects."
    },
    {
     "trigger": "OWN_LIFE_HIT",
@@ -23747,7 +23788,8 @@
        "keyword": "Crush"
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) When only the opposing Spirit is destroyed by comparing BP, refresh all you Blue Spirits with Crush."
    }
   ]
  },
@@ -23792,7 +23834,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Battles) When only the opposing Spirit is destroyed by comparing BP, put a core from the Void to this Spirit."
    },
    {
     "trigger": "BATTLE_WIN",
@@ -23804,7 +23847,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Battles) When only the opposing Spirit is destroyed by comparing BP, exhaust an opposing Spirit."
    }
   ],
   "fxComplete": true,
@@ -24012,7 +24056,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] Armor : Yellow - This Spirit is unaffected by opposing Spirit/Nexus/Magic effects of the stated color."
    }
   ],
   "fxComplete": true,
@@ -24190,7 +24235,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] {{armor|Red/White}} This Spirit is unaffected by opposing Red/White Spirit/Nexus/Magic effects."
    },
    {
     "trigger": "STATIC",
@@ -24214,7 +24260,8 @@
      "color": [
       "green"
      ]
-    }
+    },
+    "raw": "[LV2] Give all your Green Spirits: {{armor|Red/White}}."
    }
   ],
   "fxComplete": true,
@@ -26507,7 +26554,8 @@
      "family": [
       "Terra Dragon"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] Your \"Terra Dragon\" family Spirits can't be returned to the Hand by opposing Spirit/Nexus/Magic effects."
    }
   ]
  },
@@ -26582,7 +26630,8 @@
     "lv": [
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Flash - Awaken You can send any number of cores from your Spirits to this Spirit."
    }
   ],
   "fxComplete": true,
@@ -26636,7 +26685,8 @@
       },
       "rest": "top"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Reveal a card from your decktop. If that card is a \"Terra Dragon\" family Spirit card, add it to the Hand. If not, return it to the decktop."
    },
    {
     "trigger": "ATTACKS",
@@ -28128,7 +28178,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] Armor : Green - This Spirit is unaffected by opposing Spirit/Nexus/Magic effects of the stated color."
    }
   ],
   "fxComplete": true,
@@ -28340,7 +28391,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] Armor : Red/Purple/White - This Spirit is unaffected by opposing Spirit/Nexus/Magic effects of the stated colors."
    },
    {
     "trigger": "OPP_MAGIC_USED",
@@ -28472,7 +28524,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] {{Armor|Red}} This Spirit is unaffected by opposing Spirit/Nexus/Magic effects of the stated color."
    },
    {
     "trigger": "BLOCKS",
@@ -28635,7 +28688,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Blocks) Put a core from the Void to this Spirit."
    },
    {
     "trigger": "BLOCKS",
@@ -31928,7 +31982,8 @@
     "to": "self",
     "lv": [
      2
-    ]
+    ],
+    "raw": "{{Tribute|Cost 3 or more &rarr; Trash}} After paying for the summoning cost, you must send all cores from one of your Spirits with a designated cost to the designated area."
    }
   ],
   "fxComplete": true,
@@ -32747,7 +32802,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] Armor:Blue -This Spirit is unaffected by opposing Blue Spirit/Nexus/Magic effects."
    }
   ],
   "fxComplete": true,
@@ -33063,7 +33119,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] {{Armor|Purple/Green/White}} This Spirit is unaffected by opposing Purple/Green/White Spirit/Nexus/Magic effects."
    },
    {
     "trigger": "STATIC",
@@ -33077,7 +33134,8 @@
       "Vanity Deity",
       "Deified General"
      ]
-    }
+    },
+    "raw": "[LV3] All your \"Vanity Deity\"/\"Deified General\" family Spirits are treated as being on their highest Levels."
    }
   ],
   "fxComplete": true,
@@ -33795,7 +33853,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard a number of cards from the opposing decktop equal to this Spirit's LV."
    },
    {
     "trigger": "ATTACKS",
@@ -33809,7 +33868,8 @@
       "costIs": 1,
       "opposing": true
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy every opposing Cost 1 Spirit."
    }
   ],
   "fxComplete": true,
@@ -35653,7 +35713,8 @@
     "to": "self",
     "lv": [
      2
-    ]
+    ],
+    "raw": "{{Tribute|Cost 3 or more &rarr; Trash}} After paying for the summoning cost, you must send all cores from one of your Cost 3 or more Spirits to the Trash."
    }
   ],
   "fxComplete": false,
@@ -36370,7 +36431,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": false
-    }
+    },
+    "raw": "[LV1][LV2] (Your Main Step) Once per turn, you can summon a Spirit card with Tribute from your Hand without using Tribute. However, any (When Summoned) effects of the Spirit can't activate."
    }
   ],
   "fxComplete": true,
@@ -36456,7 +36518,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Battles) When only the opposing Spirit is destroyed via BP comparison, refresh this Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -36469,7 +36532,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Battles) Put a core from the Void to your Reserve."
    }
   ],
   "fxComplete": true,
@@ -36633,7 +36697,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] {{Armor|Purple/White/Blue}} This Spirit is unaffected by opposing Purple/White/Blue Spirit/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -36837,7 +36902,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2] {{Armor|Purple/Blue}} This Spirit is unaffected by opposing Purple/Blue Spirit/Nexus/Magic effects."
    },
    {
     "trigger": "STATIC",
@@ -37297,7 +37363,8 @@
      {
       "do": "BRILLIANCE"
      }
-    ]
+    ],
+    "raw": "[LV3] Brilliance (When Attacks) At the end of battle, return all Magic cards you used during this battle to your Hand."
    }
   ],
   "fxComplete": true,
@@ -37560,7 +37627,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Neither player can draw outside Draw Step."
    }
   ]
  },
@@ -40457,7 +40525,8 @@
     "colors": [
      "white"
     ],
-    "color": true
+    "color": true,
+    "raw": "[LV2] This Spirit is also treated as a White Spirit."
    }
   ]
  },
@@ -40779,7 +40848,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] {{Armor|Purple/Blue}} This Spirit is unaffected by opposing Purple/Blue Spirit/Nexus/Magic effects."
    },
    {
     "trigger": "STATIC",
@@ -40803,7 +40873,8 @@
      "family": [
       "Ice Princess"
      ]
-    }
+    },
+    "raw": "[LV2] Give all your \"Ice Princess\" family Spirits: {{Armor|Purple/Blue}}."
    }
   ],
   "fxComplete": true,
@@ -41260,7 +41331,8 @@
     "colors": [
      "purple"
     ],
-    "color": true
+    "color": true,
+    "raw": "[LV2] This Spirit is also treated as a Purple Spirit."
    }
   ]
  },
@@ -41377,7 +41449,8 @@
      {
       "do": "CANT_BLOCK_OPP"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Target an opposing Spirit. During this battle, that Spirit can't block."
    }
   ],
   "fxComplete": true,
@@ -42199,7 +42272,8 @@
       "n": 1,
       "to": "subject"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Opposing Attack Step) When \"Giant Beast\"/\"Hunter Beast\" family Spirit blocks an opposing Spirit, put a core from the Void to that Spirit."
    },
    {
     "trigger": "END_STEP",
@@ -43013,7 +43087,8 @@
     "to": "self",
     "lv": [
      3
-    ]
+    ],
+    "raw": "{{Tribute|Cost 6 or more &rarr; Void}} After paying for the summoning cost, you must send all cores from a Cost 6 or more Spirit you control to the Void."
    }
   ],
   "fxComplete": false,
@@ -43194,7 +43269,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV3] {{Armor|Red/Purple/Green/White/Yellow/Blue}} This Spirit is unaffected by opposing Red/Purple/Green/White/Yellow/Blue Spirit/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,

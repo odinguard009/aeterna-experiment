@@ -314,7 +314,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "Flash - High Speed This card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Spirit must also be from the Reserve."
    },
    {
     "trigger": "STATIC",
@@ -323,7 +324,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] Cards can't be discarded from either player's deck, and this Spirit can't be destroyed by opposing effects."
    }
   ]
  },
@@ -486,7 +488,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Give all your \"Investigator\" family Spirits: \"(When Destroyed by the Opponent) Draw a card.\""
    }
   ]
  },
@@ -824,7 +827,8 @@
      3,
      4,
      5
-    ]
+    ],
+    "raw": "[Summon Condition: You control one or more Cost 1 or higher Spirits]"
    },
    {
     "trigger": "STATIC",
@@ -842,7 +846,8 @@
      "color": [
       "blue"
      ]
-    }
+    },
+    "raw": "[LV3][LV4][LV5] Ignore the summon conditions of all your \"Fusion Beast\" family Ultimate cards. The Ultimate symbols of all your Blue Ultimates are also treated as Blue symbols."
    },
    {
     "trigger": "ATTACKS",

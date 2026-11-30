@@ -198,7 +198,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": false
-    }
+    },
+    "raw": "[LV2][LV3] (Your Attack Step) When only the opposing Spirit is destroyed via BP comparison with your \"Dragon\"/\"Ancient Dragon\" family Spirits, draw a card."
    }
   ],
   "fxComplete": true
@@ -307,7 +308,8 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV1] (Opponent's Start Step) If you have 10 or more cards in your hand, move target spirit your opponent controls to its owner's hand."
    },
    {
     "trigger": "OPP_START_STEP",
@@ -323,7 +325,8 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV2] (Opponent's Start Step) If you have 8 or more cards in your hand, move target spirit your opponent controls to its owner's hand."
    },
    {
     "trigger": "OPP_START_STEP",
@@ -339,7 +342,8 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV3] (Opponent's Start Step) If you have 6 or more cards in your hand, move target spirit your opponent controls to its owner's hand."
    }
   ]
  },
@@ -514,7 +518,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] Armor : Purple - This Spirit is unaffected by opposing Spirit/Nexus/Magic effects of the stated color."
    }
   ],
   "fxComplete": true
@@ -543,7 +548,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2][LV3] Armor:Red/Green - This Spirit is unaffected by opposing Spirit/Nexus/Magic effects of the stated colors."
    },
    {
     "trigger": "BLOCKS",
@@ -582,7 +588,8 @@
       "Spirit",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] This Spirit is unaffected by opposing Spirit/Magic effects."
    },
    {
     "trigger": "OWN_LIFE_HIT",

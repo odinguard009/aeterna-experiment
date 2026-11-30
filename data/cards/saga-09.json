@@ -1743,7 +1743,8 @@
        "type": "Spirit"
       }
      }
-    }
+    },
+    "raw": "While there is any \"Blade Beast\" family Spirit card in your Trash, this set card is unaffected by opposing effects."
    },
    {
     "trigger": "SUMMONED",
@@ -2148,7 +2149,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] {{ha|Red/White}} This Spirit is unaffected by opposing Red/White Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -4493,7 +4495,8 @@
       "max": 15,
       "fresh": true
      }
-    ]
+    ],
+    "raw": "Core Charge: ◆When you Summon/Advent a target Spirit, you can put a core from the Void onto this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void onto this Nexus."
    },
    {
     "trigger": "ALLY_SUMMONED",
@@ -4533,7 +4536,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "Grand Field [LV2] While your Hand has five or less cards, your Hand is unaffected by opposing effects."
    },
    {
     "trigger": "STATIC",
@@ -4680,7 +4684,8 @@
       "do": "DRAW",
       "n": 3
      }
-    ]
+    ],
+    "raw": "Flash - {{Advent|Cost 5 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from your Hand onto your target Spirit."
    },
    {
     "trigger": "ADVENT",
@@ -4699,7 +4704,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Advents) Draw a card. When advented onto a \"Dark Snake\" family Spirit, instead, draw three cards."
    }
   ]
  },
@@ -4749,7 +4755,8 @@
       "n": 1,
       "to": "anySpirit"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) If your Life is three or more, once per turn, this Spirit refreshes."
    },
    {
     "trigger": "ATTACKS",
@@ -4766,7 +4773,8 @@
        "lifeGe": 3
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) If your Life is three or less, return an opposing exhausted Spirit to the deckbottom."
    },
    {
     "trigger": "ATTACKS",
@@ -4785,7 +4793,8 @@
        "lifeLe": 3
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks/Blocks) Put one core from the Void to any Spirit you control."
    }
   ],
   "fxComplete": true,
@@ -5349,7 +5358,8 @@
       "Ultimate",
       "Nexus"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] This Spirit is unaffected by opposing Spirit/Ultimate/Nexus effects."
    },
    {
     "trigger": "ATTACKS",
@@ -5762,7 +5772,8 @@
       "max": 15,
       "fresh": true
      }
-    ]
+    ],
+    "raw": "Core Charge: ◆When you Summon/Advent a target Spirit, you can put a core from the Void onto this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void onto this Nexus."
    },
    {
     "trigger": "ALLY_SUMMONED",
@@ -5781,7 +5792,8 @@
       "max": 15
      }
     ],
-    "once": true
+    "once": true,
+    "raw": "{{gs|3}} (Your Main Step) (Once per turn, send three cores from this Nexus to the Void) Draw a card. Or, put a core from the Void to your Reserve."
    },
    {
     "trigger": "ACTIVATE",
@@ -5814,7 +5826,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "raw": "Grand Field [LV2] (Your Main Step) This Nexus's symbol is also treated as Red/Purple/Green/White/Yellow/Blue."
    },
    {
     "trigger": "STATIC",
@@ -7724,7 +7737,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] {{ha|Red/Purple/White}} This Spirit is unaffected by opposing Red/Purple/White Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -9241,7 +9255,8 @@
     "if": {
      "step": "MAIN",
      "oppTurn": false
-    }
+    },
+    "raw": "[Summon Condition: Your Life is at six or less]"
    }
   ],
   "fxComplete": true,
@@ -13140,7 +13155,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "This card in Hand is unaffected by opposing effects, and when this set card is discarded by the opponent, you can activate it, ignoring the Burst condition."
    },
    {
     "trigger": "BATTLE_WIN",
@@ -13151,7 +13167,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks/Blocks) When only the opposing Spirit/Ultimate is destroyed by BP comparison, this Spirit refreshes."
    }
   ],
   "handUnaffected": true,
@@ -15298,7 +15315,8 @@
      }
     ],
     "braved": true,
-    "attackingOnly": true
+    "attackingOnly": true,
+    "raw": "During Left/Right Brave (When Attacks) When only the opposing Spirit/Ultimate is destroyed by BP comparison, send an opposing Life to their Trash."
    }
   ]
  },
@@ -15841,7 +15859,8 @@
       "do": "SEAL",
       "from": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] {{Seal|Seal}} (When Attacks) You can send the (Soul Core) from this Spirit to your Life."
    },
    {
     "trigger": "STATIC",
@@ -15910,7 +15929,8 @@
        "symColorsGe": 4
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Return an opposing Spirit/Ultimate to the deckbottom. {{Seal|During Seal}} {{Six Heaven Rush|4}} If you have four or more symbol colors, refresh every \"Heavenly Demon King\" family Spirit you control."
    }
   ]
  },
@@ -16467,7 +16487,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Give all your \"Investigator\" family Spirits: \"(When Destroyed by the Opponent) Draw a card.\""
    },
    {
     "trigger": "DESTROYED",
@@ -16490,7 +16511,8 @@
       },
       "pay": true
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Destroyed by the Opponent) You can pay one cost to summon one \"Investigator\" family Spirit card from your Hand."
    }
   ]
  },
@@ -16563,7 +16585,8 @@
      "family": [
       "Investigator"
      ]
-    }
+    },
+    "raw": "[LV2] Treat all your \"Investigator\" family Spirits as being one level higher."
    }
   ],
   "fxComplete": true,
@@ -17518,7 +17541,8 @@
       "n": 1,
       "max": 6
      }
-    ]
+    ],
+    "raw": "Core Charge: ◆When you Summon/Advent a target Spirit/Ultimate, you can +1 core to this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus."
    },
    {
     "trigger": "ACTIVATE",
@@ -18894,7 +18918,8 @@
       "rest": "bottom",
       "all": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned/Attacks) You can reveal three cards from your decktop. Add every exactly-named \"Grandwalker Hermes\" among them to the Hand. Return any remaining cards to the deckbottom in any order."
    },
    {
     "trigger": "ATTACKS",
@@ -19259,7 +19284,8 @@
       "kind": "spirit",
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned/Attacks) Put a random card from the opposing Hand onto their Removed Zone. Also, return an opposing exhausted Spirit to the deckbottom."
    },
    {
     "trigger": "ATTACKS",
@@ -19292,7 +19318,8 @@
      "types": [
       "Nexus"
      ]
-    }
+    },
+    "raw": "This card in Hand is unaffected by opposing effects."
    },
    {
     "trigger": "STATIC",
@@ -19309,7 +19336,8 @@
      "types": [
       "Spirit"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] This Spirit is unaffected by opposing Nexus/Purple Spirit effects."
    },
    {
     "trigger": "ATTACKS",
@@ -19682,7 +19710,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2] {{ha|Red/Purple}} This Spirit is unaffected by opposing Red/Purple Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -19749,7 +19778,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] {{ha|Red/Purple/White}} This Spirit is unaffected by opposing Red/Purple/White Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,

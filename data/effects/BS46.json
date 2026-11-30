@@ -228,7 +228,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "This card in Hand is unaffected by opposing effects, and when this set card is discarded by the opponent, you can activate it, ignoring the Burst condition."
    },
    {
     "trigger": "BATTLE_WIN",
@@ -239,7 +240,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks/Blocks) When only the opposing Spirit/Ultimate is destroyed by BP comparison, this Spirit refreshes."
    }
   ],
   "handUnaffected": true,
@@ -723,7 +725,8 @@
      }
     ],
     "braved": true,
-    "attackingOnly": true
+    "attackingOnly": true,
+    "raw": "During Left/Right Brave (When Attacks) When only the opposing Spirit/Ultimate is destroyed by BP comparison, send an opposing Life to their Trash."
    }
   ]
  },
@@ -808,7 +811,8 @@
       "do": "SEAL",
       "from": "self"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] {{Seal|Seal}} (When Attacks) You can send the (Soul Core) from this Spirit to your Life."
    },
    {
     "trigger": "STATIC",
@@ -877,7 +881,8 @@
        "symColorsGe": 4
       }
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Return an opposing Spirit/Ultimate to the deckbottom. {{Seal|During Seal}} {{Six Heaven Rush|4}} If you have four or more symbol colors, refresh every \"Heavenly Demon King\" family Spirit you control."
    }
   ]
  },
@@ -1146,7 +1151,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Give all your \"Investigator\" family Spirits: \"(When Destroyed by the Opponent) Draw a card.\""
    },
    {
     "trigger": "DESTROYED",
@@ -1169,7 +1175,8 @@
       },
       "pay": true
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Destroyed by the Opponent) You can pay one cost to summon one \"Investigator\" family Spirit card from your Hand."
    }
   ]
  },
@@ -1210,7 +1217,8 @@
      "family": [
       "Investigator"
      ]
-    }
+    },
+    "raw": "[LV2] Treat all your \"Investigator\" family Spirits as being one level higher."
    }
   ],
   "fxComplete": true
@@ -1521,7 +1529,8 @@
       "n": 1,
       "max": 6
      }
-    ]
+    ],
+    "raw": "Core Charge: ◆When you Summon/Advent a target Spirit/Ultimate, you can +1 core to this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus."
    },
    {
     "trigger": "ACTIVATE",

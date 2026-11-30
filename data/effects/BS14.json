@@ -115,7 +115,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] Clash (When Attacks) Opposing Spirits must block if possible."
    },
    {
     "trigger": "STATIC",
@@ -164,7 +165,8 @@
      "step": "ATTACK",
      "oppTurn": false,
      "burstSet": true
-    }
+    },
+    "raw": "[LV1][LV2][LV3] Flash- Awaken - You can put any number of cores from Spirits you control to this Spirit."
    }
   ],
   "fxComplete": true
@@ -478,7 +480,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2] Heavy Armor: White - This Spirit is unaffected by opposing White Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": true
@@ -629,7 +632,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] {{ha|Green/Blue}} This Spirit is unaffected by opposing Green/Blue Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -913,7 +917,8 @@
       "to": "self"
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "[When Braved] (When Brave Attacks) When only the opposing Spirit is destroyed by comparing BP, put a core from the void to this Spirit."
    }
   ],
   "fxComplete": true
@@ -1075,7 +1080,8 @@
      1,
      2
     ],
-    "flag": "HAND_UNAFFECTED"
+    "flag": "HAND_UNAFFECTED",
+    "raw": "[LV1][LV2] Your Hand is unaffected by opposing Spirit/Brave/Nexus/Magic effects."
    },
    {
     "trigger": "OPP_DRAWS",

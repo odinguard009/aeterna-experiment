@@ -1209,7 +1209,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "Flash - High Speed - This Spirit card in Hand can be summoned. Both the cost and the cores to be put onto this Spirit must be from the Reserve."
    }
   ],
   "fxComplete": true,
@@ -1924,7 +1925,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] {{ua|Purple/Blue}} This Spirit is unaffected by opposing Purple/Blue Spirit/Ultimate/Nexus/Magic effects."
    },
    {
     "trigger": "STATIC",
@@ -1949,7 +1951,8 @@
      "family": [
       "Genji"
      ]
-    }
+    },
+    "raw": "[LV2] Give every \"Genji\"-named Spirit you control: {{ua|Purple/Blue}}."
    }
   ],
   "fxComplete": true,
@@ -3620,7 +3623,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "When Braved {{ua|Green/Blue}} This Spirit is unaffected by opposing Green/Blue Spirit/Ultimate/Nexus/Magic effects."
    }
   ],
   "fxComplete": true,
@@ -5514,7 +5518,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] {{ua|Red/Purple/Green/White/Yellow/Blue}} This Spirit is unaffected by opposing Red/Purple/Green/White/Yellow/Blue Spirit/Ultimate/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -13705,7 +13710,8 @@
     "if": {
      "step": "ATTACK",
      "selfSoul": true
-    }
+    },
+    "raw": "[LV1][LV2][LV3] Flash- Awaken - You can put any number of cores from Spirits you control to this Spirit."
    }
   ],
   "fxComplete": true,
@@ -14039,7 +14045,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] {{catl|Purple}} (When Attacks) By sending (Soul Core) from this Spirit to your Trash, immediately activate one of your Purple Soul Bursts."
    }
   ],
   "fxComplete": false,
@@ -14954,7 +14961,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] {{ua|Purple/Green/Blue}} This Spirit is unaffected by opposing Purple/Green/Blue Spirit/Ultimate/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -15018,7 +15026,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] {{ua|Red/Purple}} This Spirit is unaffected by opposing Red/Purple Spirit/Ultimate/Nexus/Magic effects."
    },
    {
     "trigger": "STATIC",
@@ -15043,7 +15052,8 @@
      "color": [
       "green"
      ]
-    }
+    },
+    "raw": "[LV2] Give all your Green Spirits: {{ua|Red/Purple}}."
    }
   ],
   "fxComplete": true,
@@ -15235,7 +15245,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    }
+    },
+    "raw": "For each \"Genji\"-named Spirit you control, this Spirit card in your Hand gets -1 cost."
    }
   ],
   "fxComplete": false,
@@ -15954,7 +15965,8 @@
       "do": "DESTROY",
       "costLeSubj": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (Your Attack Step) When only the opposing Spirit is destroyed via BP comparison with your \"Fusion Beast\"/\"Beast Head\" family Spirit, destroy an opposing Spirit with a cost equal or inferior to that of your battling Spirit."
    }
   ]
  },
@@ -20693,7 +20705,8 @@
     "flag": "MUST_ATTACK",
     "lv": [
      1
-    ]
+    ],
+    "raw": "[LV1] If this Spirit can attack, it must attack."
    }
   ]
  },
@@ -20950,7 +20963,8 @@
     "lv": [
      2,
      3
-    ]
+    ],
+    "raw": "[LV2][LV3] If this Spirit can attack, it must attack."
    }
   ]
  },
@@ -25624,7 +25638,8 @@
       "do": "LIFE_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) When only the opposing Spirit is destroyed via BP comparison, send an opposing Life to their Reserve."
    },
    {
     "trigger": "SUMMONED",

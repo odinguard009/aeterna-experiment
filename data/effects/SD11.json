@@ -11,7 +11,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] This Spirit can block while Exhausted."
    },
    {
     "trigger": "BLOCKS",

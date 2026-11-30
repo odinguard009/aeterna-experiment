@@ -8,7 +8,8 @@
     "to": "self",
     "lv": [
      1
-    ]
+    ],
+    "raw": "[LV1] This Spirit can't attack."
    },
    {
     "trigger": "DESTROYED",
@@ -179,7 +180,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Your Attack Step) (Once Per Turn) At the end of the battle of your 10000 BP or more Spirit, target one of your \"Red Cloud\"/ \"Windflame\"/ \"Dayspring\" family Spirits. Send a core, besides (Soul Core), from your Trash to it."
    }
   ]
  },
@@ -678,7 +680,8 @@
       "targets": 1,
       "each": 1
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Your Attack Step) (CSOPT) When your \"Dark Puce\" family Spirit is destroyed, target an opposing Spirit. Send a core, besides (Soul Core), from it to the Reserve."
    },
    {
     "trigger": "ATTACKS",
@@ -858,7 +861,8 @@
       "n": 1,
       "oppChooses": true
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) When your \"Primeval Floodragon\" family Spirit is blocked, the opponent targets a refreshed Spirit they control. Exhaust it."
    }
   ]
  },
@@ -1141,7 +1145,8 @@
       "do": "REFRESH_SPIRIT",
       "self": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (When Blocks) (Once Per Turn) This Spirit can refresh."
    },
    {
     "trigger": "BATTLE_WIN",
@@ -1155,7 +1160,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (During Block) (Once Per Turn) When only the opposing Spirit is destroyed via BP comparison, put a core from the Void to your Reserve."
    }
   ]
  },
@@ -1321,7 +1327,8 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Can't Stack) When your Life increases, you can target an opposing Spirit. Return it to the Hand."
    }
   ],
   "fxComplete": true
@@ -1344,7 +1351,8 @@
       "costLe": 3,
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (During Attack) When this Spirit refreshes, target an opposing Cost 3 or less exhausted Spirit. Return it to the deckbottom."
    },
    {
     "trigger": "ATTACKS",
@@ -1606,7 +1614,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] If you control no \"Wailwraith\" family Spirits, this Spirit can't attack."
    }
   ],
   "fxComplete": true
@@ -1790,7 +1799,8 @@
        "costGe": 4
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) (Once Per Turn) When opposing 0 BP Spirits are destroyed by your \"Wailwraith\"/\"Hexcraft\" family Spirit effect, you can target one of your Cost 4 or more Spirits. Refresh it."
    }
   ]
  },
@@ -1855,7 +1865,8 @@
       "zeroDestroy": true,
       "blockerOnly": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (During Attack) When blocked, target an opposing blocking Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
    }
   ]
  },
@@ -2063,7 +2074,8 @@
       "n": 3000,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (During Attack) When blocked, target an opposing Spirit. During this turn, give it -3000 BP. Then, if it has 0 BP, destroy it."
    },
    {
     "trigger": "ALLY_DIED",
@@ -2339,7 +2351,8 @@
      {
       "do": "RETURN_SUBJECT"
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Either Attack Step) (Once Per Turn) When your Spirits that are originally Nexuses are destroyed via BP comparison, target one of such destroyed Spirits. Return it to the Hand."
    }
   ]
  },
@@ -2719,7 +2732,8 @@
      "types": [
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1-2] This Nexus can't be targeted by opposing Magic effects."
    },
    {
     "trigger": "ACTIVATE",
@@ -2747,7 +2761,8 @@
       },
       "symbols": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Opposing Attack Step) {{Invoke|Flash}} If all your Spirits/ Nexuses have the \"Wollaguard\" family, exhaust this Nexus ▶ Target an opposing Cost 7 or less Spirit with one symbol. During this turn, your Life can only be reduced by one by that."
    }
   ],
   "fxComplete": true
@@ -3622,7 +3637,8 @@
      {
       "do": "SOUL_AWAKEN"
      }
-    ]
+    ],
+    "raw": "[LV1-2] Soul Awaken (When Attacks) You can send the (Soul Core) from your Field/Trash to this Spirit. If you've done so, refresh this Spirit. You can only use Soul Awaken once per turn."
    },
    {
     "trigger": "ALLY_BATTLE_END",
@@ -3889,7 +3905,8 @@
     ],
     "match": {
      "type": "Spirit"
-    }
+    },
+    "raw": "[LV2] (True Release) (During Attack) When blocked, you can target an opposing Spirit. If it is refreshed, exhaust it; if it's exhausted, heavy exhaust it."
    }
   ],
   "mechanics": [
@@ -3931,7 +3948,8 @@
     },
     "lv": [
      2
-    ]
+    ],
+    "raw": "[LV2] Give all your White Spirits: \"{{Camou|1}} When the opponent would target this Spirit with a Spirit effect, unless they pay one cost, they can't target it.\""
    }
   ]
  },
@@ -4049,7 +4067,8 @@
       "to": "deckBottom",
       "costLe": 4
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Your Attack Step) (CSOPT) At the end of the battle of your refreshed White Spirit, target an opposing Cost 4 or less Spirit. Return it to the deckbottom."
    },
    {
     "trigger": "ATTACKS",
@@ -4099,7 +4118,8 @@
       "do": "REFRESH_SPIRIT",
       "self": true
      }
-    ]
+    ],
+    "raw": "[LV1-2] (Your Attack Step) (Once Per Turn) When opposing 2000 BP or less Spirits are destroyed, refresh this Spirit."
    },
    {
     "trigger": "ALLY_BLOCKED",
@@ -4121,7 +4141,8 @@
       "zeroDestroy": true,
       "blockerOnly": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Your Attack Step) When your \"Wailwraith\"/\"Hexcraft\" family Spirit is blocked, target an opposing blocking Spirit. During this turn, give it -4000 BP. Then, if it has 0 BP, destroy it."
    }
   ],
   "mechanics": [
@@ -4312,7 +4333,8 @@
       "do": "REFRESH_SPIRIT",
       "self": true
      }
-    ]
+    ],
+    "raw": "[LV2] (True Release) (Either Attack Step) {{Invoke|Flash}} (Once Per Turn) Target one of your \"Cyantree\" family Nexuses with one or more core on it. During this step, it doesn't activate its Nexus effects, and is treated as a Spirit with \"LV1 5000 BP, LV2 7000 BP.\""
    },
    {
     "trigger": "ACTIVATE",

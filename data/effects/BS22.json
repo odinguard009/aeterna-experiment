@@ -398,7 +398,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] This Spirit can't attack."
    },
    {
     "trigger": "STATIC",
@@ -411,7 +412,8 @@
      "types": [
       "Spirit"
      ]
-    }
+    },
+    "raw": "[LV2] This Spirit is unaffected by opposing Spirit effects."
    }
   ],
   "fxComplete": true
@@ -464,7 +466,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] Heavy Armor: Purple - This Spirit is unaffected by opposing Purple Spirit/Brave/Nexus/Magic effects."
    },
    {
     "trigger": "STATIC",
@@ -488,7 +491,8 @@
      "family": [
       "Fusion Beast"
      ]
-    }
+    },
+    "raw": "[LV2] Give all your \"Fusion Beast\" family Spirits: Heavy Armor: Purple."
    }
   ],
   "fxComplete": true
@@ -563,7 +567,8 @@
     "to": "self",
     "lv": [
      2
-    ]
+    ],
+    "raw": "[LV2] Your Hand is unaffected by opposing effects."
    }
   ],
   "fxComplete": true
@@ -594,7 +599,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] {{ha|Purple/Green/White}} This Spirit is unaffected by opposing Purple/Green/White Spirit/Brave/Nexus/Magic effects."
    },
    {
     "trigger": "OPP_ATTACKS",
@@ -671,7 +677,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2] {{ha|Red/Green/White}} This Spirit is unaffected by opposing Red/Green/White Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": true
@@ -964,7 +971,8 @@
      2
     ],
     "kind": "mill",
-    "n": 1
+    "n": 1,
+    "raw": "[LV1][LV2] Charge Your \"opposing-deck-discarding effects\" discard +1 card."
    }
   ]
  },
@@ -1074,7 +1082,8 @@
     "trigger": "STATIC",
     "flag": "HAND_UNAFFECTED",
     "to": "self",
-    "braved": true
+    "braved": true,
+    "raw": "When Braved Your Hand is unaffected by opposing effects."
    }
   ],
   "fxComplete": true
@@ -1375,7 +1384,8 @@
        "hasSymbol": "green"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] Clash (When Attacks) The opponent must block if possible. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) : Once per turn, refresh all \"Terra Dragon\" family Spirits you control."
    }
   ],
   "fxComplete": true

@@ -404,7 +404,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] This Spirit can't attack."
    },
    {
     "trigger": "STATIC",
@@ -424,7 +425,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] {{Armor|Purple/Blue}} This Spirit is unaffected by opposing Purple/Blue Spirit/Nexus/Magic effects."
    }
   ],
   "fxComplete": true
@@ -488,7 +490,8 @@
       "Spirit",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] This Spirit is unaffected by opposing Spirit/Magic effects."
    },
    {
     "trigger": "OPP_ATTACKS",
@@ -536,7 +539,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] {{Armor|Green/White/Yellow}} This Spirit is unaffected by opposing Green/White/Yellow Spirit/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -558,7 +562,8 @@
     "colors": [
      "red"
     ],
-    "color": true
+    "color": true,
+    "raw": "[LV1] This Spirit is also treated as a Red Spirit."
    },
    {
     "trigger": "STATIC",
@@ -570,7 +575,8 @@
     "colors": [
      "purple"
     ],
-    "color": true
+    "color": true,
+    "raw": "[LV2] This Spirit is also treated as a Purple Spirit."
    },
    {
     "trigger": "STATIC",
@@ -582,7 +588,8 @@
     "colors": [
      "white"
     ],
-    "color": true
+    "color": true,
+    "raw": "[LV3] This Spirit is also treated as a White Spirit."
    }
   ]
  },
@@ -671,7 +678,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "When Braved [LV2][LV3] (When Brave Attacks) When you use a Magic effect, refresh this Spirit."
    }
   ],
   "fxComplete": true
@@ -846,7 +854,8 @@
       "do": "AWAKEN"
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "[LV1] (When Summoned) During this turn, every opposing Spirit is treated as not having Armor and they can't gain new ones."
    }
   ],
   "fxComplete": false,
@@ -955,7 +964,8 @@
       "Brave"
      ]
     },
-    "braved": true
+    "braved": true,
+    "raw": "When Braved This Spirit is unaffected by opposing Brave effects."
    }
   ],
   "fxComplete": true

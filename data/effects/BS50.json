@@ -91,7 +91,8 @@
       "do": "DESTROY",
       "bpLeSelf": true
      }
-    ]
+    ],
+    "raw": "Flash - (Opposing Attack Step) If there are three or more \"Terra Dragon\" family cards in your Trash, you can pay one cost to summon this card from the Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -105,7 +106,8 @@
       "do": "DESTROY",
       "bpLeSelf": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Destroy an opposing Spirit/Ultimate with BP equal or inferior to this Spirit's."
    }
   ],
   "fxComplete": false,
@@ -336,7 +338,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] {{ha|Yellow/Blue}} This Spirit is unaffected by opposing Yellow/Blue Spirit/Brave/Nexus/Magic effects."
    },
    {
     "trigger": "OWN_LIFE_HIT",
@@ -481,7 +484,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2] {{ha|Purple/Yellow/Blue}} This Spirit is unaffected by opposing Purple/Yellow/Blue Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -797,7 +801,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] Your Hand is unaffected by opposing effects."
    }
   ],
   "fxComplete": false,

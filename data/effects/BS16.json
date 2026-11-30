@@ -323,7 +323,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) When only the opposing Spirit is destroyed by comparing BP, exhaust an opposing Spirit."
    }
   ],
   "fxComplete": true
@@ -437,7 +438,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    }
+    },
+    "raw": "[LV1][LV2] (Opposing Attack Step) When only the opposing Spirit is destroyed by comparing BP with your \"Mibrock\"-named Spirit, put a core from the Void to any of your Spirits."
    }
   ],
   "fxComplete": true

@@ -252,7 +252,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] Cards can't be discarded from either player's deck."
    },
    {
     "trigger": "ATTACKS",
@@ -298,7 +299,8 @@
       "n": 1,
       "to": "anySpirit"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Blocks) Put a core from the Void to any Spirit you control."
    },
    {
     "trigger": "BLOCKS",
@@ -368,7 +370,8 @@
     "colors": [
      "red"
     ],
-    "color": true
+    "color": true,
+    "raw": "[LV1][LV2][LV3] This Spirit is also treated as a Red Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -469,7 +472,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": false
-    }
+    },
+    "raw": "[LV2] (Your Attack Step) When only the opposing Spirit is destroyed by comparing BP with your Spirit with two or more symbols, refresh that Spirit you control."
    }
   ],
   "fxComplete": true
@@ -699,7 +703,8 @@
       "do": "DESTROY",
       "bpLe": 5000
      }
-    ]
+    ],
+    "raw": "[LV2] When your Red Spirit(s) is destroyed by the opponent, destroy an opposing 5000 BP or less Spirit."
    }
   ],
   "fxComplete": true
@@ -1271,7 +1276,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV3] (When Attacks) When only the opposing Spirit is destroyed by comparing BP, send an opposing Life to their Reserve, and refresh this Spirit."
    }
   ],
   "fxComplete": true,

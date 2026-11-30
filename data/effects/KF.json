@@ -73,7 +73,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) When only the opposing Spirit is destroyed by comparing BP, refresh this Spirit."
    }
   ]
  },

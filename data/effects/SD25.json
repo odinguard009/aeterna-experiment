@@ -20,7 +20,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    }
+    },
+    "raw": "[LV1][LV2][LV3] This Spirit's color and symbol are also treated as White."
    },
    {
     "trigger": "STATIC",
@@ -28,7 +29,8 @@
     "lv": [
      2,
      3
-    ]
+    ],
+    "raw": "[LV2][LV3] This Spirit can't be destroyed by opposing effects."
    }
   ]
  },

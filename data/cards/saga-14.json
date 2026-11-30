@@ -1656,7 +1656,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2] {{ua|Purple/White}} This Spirit is unaffected by opposing Purple/White Spirit/Ultimate/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -8086,7 +8087,8 @@
     "if": {
      "step": "MAIN",
      "oppTurn": false
-    }
+    },
+    "raw": "[LV1][LV2] The number of cores on your \"Holies\"/\"Incarnate\" family Ultimates can't be brought to less than three due to opposing effects."
    }
   ]
  },
@@ -9718,7 +9720,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Your counter +1. Then, draw a card."
    },
    {
     "trigger": "ATTACKS",
@@ -10784,7 +10787,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned/Attacks) Your counter +1. Then, exhaust an opposing Spirit."
    }
   ],
   "fxComplete": false,
@@ -11413,7 +11417,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] {{ua|Red/Purple/Yellow}} This Spirit is unaffected by opposing Red/Purple/Yellow Spirit/Ultimate/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -13247,7 +13252,8 @@
     "if": {
      "step": "MAIN",
      "oppTurn": false
-    }
+    },
+    "raw": "[LV1][LV2] Including being in Soul State/pre-advent condition, while you control any \"The Extreme Partner, Zetter\", (When Summoned) effects of Spirits can't activate."
    }
   ]
  },
@@ -14984,7 +14990,8 @@
      {
       "do": "REFRESH_ATTACKER_ONCE"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (Your Attack Step) When your Spirits with \"Crush\"-named effects aren't blocked, they can refresh once per turn per Spirit."
    }
   ]
  },
@@ -16852,7 +16859,8 @@
       "do": "VOID_TO_LIFE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "(Once per Turn: Same Name) When drawing this face-up card from your deck, you can draw a card from the deckbottom."
    }
   ],
   "fxComplete": false,

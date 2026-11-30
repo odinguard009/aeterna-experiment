@@ -5375,7 +5375,8 @@
     "symbol": true,
     "colors": [
      "red"
-    ]
+    ],
+    "raw": "[LV1][LV2] This Nexus' symbol is also treated as Red."
    },
    {
     "trigger": "ACTIVATE",
@@ -5542,7 +5543,8 @@
     "symbol": true,
     "colors": [
      "purple"
-    ]
+    ],
+    "raw": "[LV1][LV2] This Nexus' symbol is also treated as Purple."
    },
    {
     "trigger": "ACTIVATE",
@@ -7324,7 +7326,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "This card in Hand is unaffected by opposing effects."
    },
    {
     "trigger": "ATTACKS",
@@ -7671,7 +7674,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2] {{ha|Red/Blue}} This Spirit is unaffected by opposing Red/Blue Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -10452,7 +10456,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] {{ua|Red/Green/White/Yellow}} This Spirit is unaffected by opposing Red/Green/White/Yellow Spirit/Ultimate/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -11181,7 +11186,8 @@
     "symbol": true,
     "colors": [
      "white"
-    ]
+    ],
+    "raw": "[LV1][LV2] This Nexus' symbol is also treated as White."
    },
    {
     "trigger": "ACTIVATE",
@@ -11949,7 +11955,8 @@
       "do": "DESTROY",
       "bpLeSelf": true
      }
-    ]
+    ],
+    "raw": "Flash - (Opposing Attack Step) If there are three or more \"Terra Dragon\" family cards in your Trash, you can pay one cost to summon this card from the Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -11963,7 +11970,8 @@
       "do": "DESTROY",
       "bpLeSelf": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Destroy an opposing Spirit/Ultimate with BP equal or inferior to this Spirit's."
    }
   ],
   "fxComplete": false,
@@ -13111,7 +13119,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] {{ha|Yellow/Blue}} This Spirit is unaffected by opposing Yellow/Blue Spirit/Brave/Nexus/Magic effects."
    },
    {
     "trigger": "OWN_LIFE_HIT",
@@ -13420,7 +13429,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2] {{ha|Purple/Yellow/Blue}} This Spirit is unaffected by opposing Purple/Yellow/Blue Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -15205,7 +15215,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] Your Hand is unaffected by opposing effects."
    }
   ],
   "fxComplete": false,
@@ -17930,7 +17941,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] While (Soul Core) is on this Spirit, every exactly-named \"Grandwalker Dionysus\" you control is unaffected by opposing Nexus effects."
    },
    {
     "trigger": "DESTROYED",
@@ -17943,7 +17955,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] While (Soul Core) is on this Spirit, this Spirit can't attack and is unaffected by opposing effects."
    }
   ],
   "fxComplete": false,
@@ -19478,7 +19491,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2] Heavy Armor: Red/Purple - This Spirit is unaffected by opposing Red/Purple Spirit/Brave/Nexus/Magic effects."
    },
    {
     "trigger": "ATTACKS",
@@ -19583,7 +19597,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] Heavy Armor: Purple/White - This Spirit is unaffected by opposing Purple/White Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -19663,7 +19678,8 @@
       "War Dragon",
       "Clever Machine"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] This Spirit's color and symbol are also treated as Red."
    },
    {
     "trigger": "STATIC",
@@ -19682,7 +19698,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    }
+    },
+    "raw": "[LV1][LV2][LV3] Give all your \"War Dragon\"/\"Clever Machine\" family Spirits: \"{{ha|Purple/White/Blue}} - This Spirit is unaffected by opposing Purple/White/Blue Spirit/Brave/Nexus/Magic effects.\""
    }
   ],
   "fxComplete": true,
@@ -19784,7 +19801,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] Heavy Armor: Purple/Yellow - This Spirit is unaffected by opposing Purple/Yellow Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -21282,7 +21300,8 @@
     "if": {
      "attackStep": true,
      "oppTurn": false
-    }
+    },
+    "raw": "This card has \"Celeste\" family."
    }
   ]
  },

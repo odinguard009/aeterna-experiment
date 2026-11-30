@@ -474,7 +474,8 @@
       "noFx": true,
       "may": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned/Advents) Your counter +1. Then, you can destroy an opposing 7000 BP or less Spirit, and effects of the destroyed Spirit can't activate."
    },
    {
     "trigger": "ATTACKS",
@@ -612,7 +613,8 @@
        "n": 2
       }
      }
-    ]
+    ],
+    "raw": "Flash - {{Contract Advent|Flame Contract & C1 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -635,7 +637,8 @@
        "n": 2
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Advents/Attacks) Your counter +1. Then, for each two counters you have, destroy an opposing 12000 BP or less Spirit."
    },
    {
     "trigger": "ALLY_BATTLE_END",
@@ -659,7 +662,8 @@
       "do": "LIFE_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "During OC [LV1][LV2] (Your Attack Step) (Can't Stack) At the end of the battle of your Red During Advent Spirits, send an opposing Life to the Reserve."
    }
   ],
   "contractAdvent": {
@@ -1087,7 +1091,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] When this Spirit would leave the Field due to opposing effects, by -1 your counters, it remains on the field, exhausted."
    }
   ]
  },
@@ -1712,7 +1717,8 @@
       "do": "OPP_CORES_TO_TRASH",
       "perSubjCost": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] When opposing Spirits are summoned by an effect, send a number of cores from the opposing Field to the Trash equal to the cost of one of those Spirits."
    },
    {
     "trigger": "ATTACKS",
@@ -2409,7 +2415,8 @@
       "do": "REMOVE_OPP_TRASH",
       "n": 5
      }
-    ]
+    ],
+    "raw": "Flash - {{Contract Advent|Thunder Contract & C1 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit."
    },
    {
     "trigger": "ADVENT",
@@ -2431,7 +2438,8 @@
       "do": "REMOVE_OPP_TRASH",
       "n": 5
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned/Advents) Your counter +1, and heavy exhaust an opposing Spirit/Nexus. Then, banish up to five cards from the opposing Trash."
    },
    {
     "trigger": "ACTIVATE",
@@ -2462,7 +2470,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "During OC [LV1][LV2] Flash - (Either Attack Step) Once per turn, by returning an opposing exhausted Spirit/Nexus to the deckbottom, this Spirit refreshes."
    }
   ],
   "contractAdvent": {
@@ -3214,7 +3223,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] {{ha|Red/Purple/White}} This Spirit is unaffected by opposing Red/Purple/White Spirit/Brave/Nexus/Magic effects."
    },
    {
     "trigger": "OPP_START_ATTACK",
@@ -3416,7 +3426,8 @@
       },
       "with": "hand"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned/Advents) You can reveal four cards from your decktop. Swap any number of \"Silver Zero\" family cards among them with cards from your Hand. Return the revealed cards to the deckbottom."
    },
    {
     "trigger": "STATIC",
@@ -3431,7 +3442,8 @@
      "family": [
       "Silver Zero"
      ]
-    }
+    },
+    "raw": "During OC [LV1][LV2] All your \"Silver Zero\" family Spirits gain +5000 BP."
    }
   ],
   "contractAdvent": {
@@ -3505,7 +3517,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] Give all your \"Silver Zero\" family Spirits the effect: \"{{ha|Red/White}} This Spirit is unaffected by opposing Red/White Spirit/Brave/Nexus/Magic effects\"."
    },
    {
     "trigger": "END_ATTACK",
@@ -3613,7 +3626,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2] {{ha|Red/Green}} This Spirit is unaffected by opposing Red/Green Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": true,
@@ -3704,7 +3718,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "raw": "When this set card is discarded by the opponent, you can activate it immediately."
    },
    {
     "trigger": "ATTACKS",
@@ -3739,7 +3754,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) You can return an opposing Spirit to the Hand. Or, once per turn, you can refresh a \"Silver Zero\" family Spirit you control."
    }
   ],
   "burst": {
@@ -3840,7 +3856,8 @@
      "types": [
       "Nexus"
      ]
-    }
+    },
+    "raw": "This card's reduction symbols are also treated as Red/Purple/Green/Yellow/Blue."
    },
    {
     "trigger": "STATIC",
@@ -3863,7 +3880,8 @@
        ]
       }
      }
-    }
+    },
+    "raw": "[LV2] This Spirit is unaffected by opposing Nexus effects. Also, while there are four or more \"Galaxian\" family cards on your Removed Zone, this Spirit is unaffected by opposing Spirit effects."
    }
   ],
   "reductionAllColors": true
@@ -3983,7 +4001,8 @@
        "counterGe": 6
       }
      }
-    ]
+    ],
+    "raw": "Flash - {{Contract Advent|Silver Contract & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -4018,7 +4037,8 @@
        "counterGe": 6
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Advents/Attacks) Your counter +2. Then, you can return an opposing Spirit/Ultimate/Nexus to the deckbottom. If you have six or more counters, increase the number of targets to be returned to deck by +1."
    },
    {
     "trigger": "STATIC",
@@ -4042,7 +4062,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "During OC [LV1][LV2] {{ha|Red/White/Yellow/Blue}} This Spirit is unaffected by opposing Red/White/Yellow/Blue Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "contractAdvent": {
@@ -4249,7 +4270,8 @@
       "toHand": true,
       "may": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned/Advents) For each three counters you have, you can return an opposing Spirit/Nexus to the deckbottom. Then, you can return an opposing Burst to the Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -4617,7 +4639,8 @@
       "do": "REVEAL_OPP_TOP_COUNTER",
       "per": 3
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (Your Main Step) Once per turn, you can reveal a card from the opposing decktop. For every 3 cost that card has, your Counter +1. Return the revealed card to the deckbottom."
    },
    {
     "trigger": "ATTACKS",
@@ -4808,7 +4831,8 @@
        "n": 3
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) During this turn, give an opposing Spirit -5000 BP. For each three counters you have, this effect activates once more, and destroy any targets whose BP are brought to 0."
    }
   ],
   "fxComplete": true,
@@ -4865,7 +4889,8 @@
       "do": "DRAW_BOTTOM",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Draw a card from the deckbottom."
    },
    {
     "trigger": "ATTACKS",
@@ -4879,7 +4904,8 @@
       "do": "DRAW_BOTTOM",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (Your Attack Step) (Once per Game: Same Name) When your “The HeavenlyKingBird Strelitzia” is reborn, you can put five cores from the Void to that reborn Spirit."
    }
   ],
   "fxComplete": false,
@@ -5626,7 +5652,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Once per turn, if you have a Mirage set, this Spirit can refresh."
    }
   ]
  },
@@ -5700,7 +5727,8 @@
     "lv": [
      2,
      3
-    ]
+    ],
+    "raw": "[LV2][LV3] Once per turn, when this Spirit would leave the Field due to opposing effects, by discarding a card from the opposing decktop, it remains on the Field, exhausted."
    }
   ],
   "fxComplete": true,
@@ -5803,7 +5831,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned/Advents) Destroy an opposing Cost 8 or less Spirit/Ultimate. This effect can't be prevented by opposing effects. When this effect destroys, put two cores from the Void to any of your \"Azure Wave\" family Spirits."
    },
    {
     "trigger": "ATTACKS",
@@ -6023,7 +6052,8 @@
       "do": "TRASH_SELF_TO_HAND",
       "may": true
      }
-    ]
+    ],
+    "raw": "(Can't Stack) When your Blue Spirit Advent, you can return this card from the Trash to your Hand."
    },
    {
     "trigger": "SUMMONED",
@@ -6328,7 +6358,8 @@
       "do": "OPP_CORES_TO_RESERVE",
       "total": 1
      }
-    ]
+    ],
+    "raw": "{{mirage|Cost 2 ( (Purple Core))}} During Set When your counter increases via your Purple effect, send a core from any opposing Spirit/Ultimate to the Reserve."
    },
    {
     "trigger": "ACTIVATE",
@@ -6886,7 +6917,8 @@
       "n": 1,
       "perVoidSent": 2
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Deployed) Your counters +1. Then, send all cores from an opposing Grandwalker Nexus to the Void, and for every two cores sent, your counter +1."
    },
    {
     "trigger": "ALLY_LEAVES",
@@ -6905,7 +6937,8 @@
       "do": "VOID_TO_LIFE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Either Attack Step) When your Yellow-only Spirits would leave the Field due to opposing effects, put a core from the Void to your Life."
    }
   ]
  },
@@ -7070,7 +7103,8 @@
     "to": "self",
     "kind": "bp",
     "n": 1000,
-    "perCounter": true
+    "perCounter": true,
+    "raw": "Main Draw two cards. For every four counters you have, this effect draws +1 card."
    }
   ],
   "mirage": {
@@ -7328,7 +7362,8 @@
     "to": "self",
     "if": {
      "counterGe": 6
-    }
+    },
+    "raw": "Main Discard your entire Hand. When this effect discards any “Jade Thunder” family cards, draw a card for each card in the opposing Hand/Removed Zone. The opponent can't activate Nexus effects via this effect."
    }
   ],
   "mirage": {
@@ -7462,7 +7497,8 @@
     "flag": "SET_UNAFFECTED",
     "if": {
      "hasNameAny": "The PartnerMachine Stark"
-    }
+    },
+    "raw": "Including being in Soul State/pre-advent condition, if you control any “The PartnerMachine Stark”, this set card is unaffected by opposing effects."
    }
   ],
   "magic": {
@@ -8019,7 +8055,8 @@
       "do": "VOID_TO_TRASH",
       "n": 1
      }
-    ]
+    ],
+    "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (Your Main Step) Once per turn, by +1 your counter, put a core from the Void to your Trash."
    },
    {
     "trigger": "ATTACKS",
@@ -8118,7 +8155,8 @@
       "costLe": 0,
       "costPerCounter": 1
      }
-    ]
+    ],
+    "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (Your Turn) Once per turn, when your counter increases, you can summon from your Hand a Yellow-only Spirit card with a cost equal or inferior to your number of counters, without paying the cost."
    },
    {
     "trigger": "ACTIVATE",
@@ -8150,7 +8188,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "Contract Pre-Advent/Spirit [LV1][LV2] (Your Main Step) (Once per turn: Same Name) You can reveal a card from your decktop. If that is a \"Golden Cloud\" family card, your counter +2, and add that card to your Hand. Discard any remaining card."
    }
   ]
  },
@@ -8927,7 +8966,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your Turn) (Can't Stack) When your \"Scarlet Flame\" family Spirit Contract Advent, your counter can +1."
    }
   ],
   "fxComplete": false,
@@ -9293,7 +9333,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] Besides via Burst effects, when either player would summon a Spirit card without paying the original cost, unless the original cost is paid, it can't be summoned."
    },
    {
     "trigger": "DESTROYED",
@@ -10071,7 +10112,8 @@
       "do": "HEAVY_EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV3] (When Attacks) Heavy exhaust an opposing Spirit/Ultimate."
    },
    {
     "trigger": "SUMMONED",
@@ -10283,7 +10325,8 @@
       "n": 1,
       "to": "anySpirit"
      }
-    ]
+    ],
+    "raw": "(Once per Turn: Same Name) During your Attack Step, when the opponent uses any Magic card, including being pre-advent, if you control any Green Contract Spirit, before that effect resolves, by summoning this card from Hand via High Speed, immediately negate that effect."
    },
    {
     "trigger": "ATTACKS",
@@ -10298,7 +10341,8 @@
       "n": 1,
       "to": "anySpirit"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned/Attacks) You can put a core from the Void to any of your Spirits."
    }
   ],
   "fxComplete": false,
@@ -11043,7 +11087,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2][LV3] {{ha|Purple/White/Yellow}} This Spirit is unaffected by opposing Purple/White/Yellow Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -12526,7 +12571,8 @@
      1,
      2
     ],
-    "flag": "HAND_UNAFFECTED"
+    "flag": "HAND_UNAFFECTED",
+    "raw": "[LV1][LV2] Your Hand is unaffected by opposing Spirit/Brave/Nexus/Magic effects."
    },
    {
     "trigger": "OPP_DRAWS",
@@ -12900,7 +12946,8 @@
       "yellow",
       "blue"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] {{uha|Red/Purple/Yellow/Blue}} This Spirit is unaffected by opposing Red/Purple/Yellow/Blue effects."
    }
   ],
   "fxComplete": false,
@@ -13306,7 +13353,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Draw a card. Then, by paying one cost, draw a card."
    }
   ]
  },
@@ -18151,7 +18199,8 @@
      "family": [
       "Lava Fish"
      ]
-    }
+    },
+    "raw": "[LV2][LV3] All your \"Lava Fish\" family Spirits can't be returned to the Hand/Deck by opposing effects."
    }
   ]
  },

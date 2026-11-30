@@ -170,7 +170,8 @@
     "fightingOnly": true,
     "if": {
      "firstBattle": true
-    }
+    },
+    "raw": "[LV1][LV2][LV3] Flash - Awaken You can put any number of cores from Spirits you control to this Spirit."
    }
   ],
   "fxComplete": true
@@ -630,7 +631,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    }
+    },
+    "raw": "[LV1][LV2][LV3] This Spirit's color and symbol are also treated as Red."
    },
    {
     "trigger": "STATIC",
@@ -653,7 +655,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2][LV3] {{ha|Red/Purple/White/Blue}} This Spirit is unaffected by opposing Red/Purple/White/Blue Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": true
@@ -1175,7 +1178,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    }
+    },
+    "raw": "[Summon Condition: You control one or more White Spirits]"
    }
   ]
  },

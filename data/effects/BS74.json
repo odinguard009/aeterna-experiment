@@ -109,7 +109,8 @@
      }
     ],
     "onceKey": "rv",
-    "sameName": true
+    "sameName": true,
+    "raw": "[LV1][LV2] (When Summoned/Attacks) (Once per Turn: Same Name) You can reveal three cards from your decktop. Among them, add a total of one \"Contractor Ometeotl\" and \"Lava Fish\" family card to the Hand. Discard any remaining cards. By sending your (Soul Core) to any \"Contractor Ometeotl\" Grandwalker Nexus, this effect reveals +1 card and adds +1 card to Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -1370,7 +1371,8 @@
       "do": "HEAVY_EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (Opposing Attack Step) Once per turn, when your Life would be reduced by the opponent, by destroying one of your \"Fungal Bed\", your Life won't be reduced."
    },
    {
     "trigger": "OPP_START_ATTACK",
@@ -1384,7 +1386,8 @@
       "do": "HEAVY_EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (Start of Either Attack Step) You can heavy exhaust an opposing Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -1441,7 +1444,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your Main Step) (Once per Turn: Same Name) If you control any \"Contractor Mitra\", by letting this Spirit enter Soul State, your counter +1, and put a core from the Void to your Reserve."
    }
   ],
   "fxComplete": true
@@ -1676,7 +1680,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] Give all your \"Awakened Dragon\" family Spirits/Ultimates: \"Heavy Armor: Purple/White/Blue\" This Spirit/Ultimate is unaffected by opposing Purple/White/Blue Spirit/Brave/Nexus/Magic effects. [LV2][LV3] (When Attacks) Discard an opposing Burst, and when you could not discard, put a core from the Void to this Spirit."
    }
   ],
   "fxComplete": true,
@@ -1930,7 +1935,8 @@
     },
     "match": {
      "type": "Spirit"
-    }
+    },
+    "raw": "This card is also treated as a Magic card."
    }
   ]
  },
@@ -2089,7 +2095,8 @@
       "to": "deckBottom",
       "lvTop": "max"
      }
-    ]
+    ],
+    "raw": "Flash (You can't use this effect while it's on Field) Return an opposing Spirit/Ultimate that is not on its highest level to the deckbottom. After this effect resolves, (Once per Turn: Same Name) you can summon this card without paying the cost."
    }
   ]
  },
@@ -2133,7 +2140,8 @@
     "soulToo": true,
     "if": {
      "controlName": "Contractor Morrigan"
-    }
+    },
+    "raw": "Including being in Soul State, while you control any \"Contractor Morrigan\", this set card is unaffected by opposing effects."
    },
    {
     "trigger": "STATIC",
@@ -2149,7 +2157,8 @@
      "family": [
       "Prismwing"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] The number of cores on your \"Prismwing\" family Spirits can't be brought to less than three by opposing effects."
    }
   ]
  },
@@ -2256,7 +2265,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "Flash - {{Mani|\"Contractor Yamato Takeru\" & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -2349,7 +2359,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Manifests/Attacks) You can destroy up to three opposing Cost 3 or less Spirits, and when destroys, you can put a core from the Void to this Spirit."
    }
   ]
  },
@@ -2376,7 +2387,8 @@
     "zone": "mirage",
     "flag": "DESTROY_UNPREVENTABLE",
     "to": "own",
-    "costLe": 4
+    "costLe": 4,
+    "raw": "(Once per Turn: Same Name) When this card is discarded from the Hand by your \"Scalostle\" family effect, or sent to the Trash from deck by the effect of your \"Contractor Nuadha\", you can set it without paying the cost. When you do, return your originally set Mirage to the Hand."
    }
   ],
   "mirage": {
@@ -2438,7 +2450,8 @@
       "do": "DESTROY",
       "costRank": "highest"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) You can destroy an opposing Spirit/Ultimate with the highest cost."
    },
    {
     "trigger": "ATTACKS",
@@ -2453,7 +2466,8 @@
       "do": "DESTROY",
       "costRank": "highest"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] When opposing Spirits/Ultimates are destroyed, you can return one of the targets to the deckbottom. When you've done so, you can put a core from the Void to any of your Spirits/Nexuses."
    }
   ],
   "fxComplete": false,
@@ -2716,7 +2730,8 @@
       "do": "DEPLOY_NAMED_TRASH_SOUL",
       "name": "Jewel Garden"
      }
-    ]
+    ],
+    "raw": "(Once per Turn: Same Name) When you use a \"Prismwing\" family Magic card, after its effect resolves, you can deploy this card from the Trash, without paying the cost."
    },
    {
     "trigger": "STATIC",
@@ -2768,7 +2783,8 @@
      {
       "do": "MAGIC_RELIEF_EXHAUST"
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Turn) When you would use any \"Prismwing\" family Magic card, by exhausting this Nexus, treat as up to two costs being paid from your Reserve."
    }
   ]
  },
@@ -3259,7 +3275,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[Neo-Core Charge: Lava Fish/Devotee/Concluser & Cost 3 or more; Devotee/Concluser & Ultimate; Vulrica & Nexus] When your target Spirit/Ultimate/Nexus is summoned/deployed, you can +1 core to this Nexus. (Once per Turn: Same Name) When this Nexus is deployed, you can send the top three cards of your deck to the Trash. For each target card among them, +1 core to this Nexus. Revive [Main] (Once per Turn: Same Name) You can deploy this card from Soul State. [LV1][LV2] Contract Field: This Nexus with a Soul Core on it is unaffected by opposing effects, and once per turn, when a Soul Core is placed on this Nexus, your counters +2. Also, (Once per Turn: Same Name) when you Manifest, you can also send the Soul Core from this Nexus to the Trash. [LV2] Contract Field [Flash][Either Attack Step] Either send five cores from this Nexus to the Void except its Soul Core, or once per turn, send this Nexus's Soul Core to the Trash. When you do, you can destroy an opposing Spirit/Ultimate with one symbol or less."
    },
    {
     "trigger": "SOUL_PLACED",
@@ -3715,7 +3732,8 @@
       "do": "BED_REMOVED_REDRAW",
       "n": 3
      }
-    ]
+    ],
+    "raw": "(Once per Turn: Same Name) During your Main Step, by destroying one of your \"Fungal Bed\", put this card from the Hand onto the Removed Zone. When you've done so, discard all your Hand, and draw three cards. Then, return this card from the Removed Zone to your decktop."
    },
    {
     "trigger": "STATIC",
@@ -3793,7 +3811,8 @@
       "do": "RETURN_OPP_SNB",
       "to": "deckBottom"
      }
-    ]
+    ],
+    "raw": "(Once per Turn: Same Name) When your cards enter Soul State, and there are five or more cards in Soul State, you can immediately activate the Soul Burst of this set card/this card in Soul State."
    },
    {
     "trigger": "ATTACKS",
@@ -3808,7 +3827,8 @@
       "do": "RETURN_OPP_SNB",
       "to": "deckBottom"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) You can return an opposing Spirit/Nexus/Burst to the deckbottom."
    },
    {
     "trigger": "STATIC",
@@ -3821,7 +3841,8 @@
     "to": "self",
     "from": {
      "oppField": true
-    }
+    },
+    "raw": "[LV1][LV2][LV3] {{uha|∞}} This Spirit is unaffected by opposing effects with the same color(s) as the symbols on the opposing Field."
    }
   ]
  },
@@ -4043,7 +4064,8 @@
      "family": [
       "Lava Fish"
      ]
-    }
+    },
+    "raw": "[Summon Condition] You control one or more \"Contractor Ometeotl\" & C6 or more."
    }
   ]
  },

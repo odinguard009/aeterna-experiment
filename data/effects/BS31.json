@@ -361,7 +361,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "Flash - High Speed - This Spirit card in Hand can be summoned. Both the cost and the cores to be put onto this Spirit must be from the Reserve."
    }
   ],
   "fxComplete": true
@@ -505,7 +506,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] {{ua|Purple/Blue}} This Spirit is unaffected by opposing Purple/Blue Spirit/Ultimate/Nexus/Magic effects."
    },
    {
     "trigger": "STATIC",
@@ -530,7 +532,8 @@
      "family": [
       "Genji"
      ]
-    }
+    },
+    "raw": "[LV2] Give every \"Genji\"-named Spirit you control: {{ua|Purple/Blue}}."
    }
   ],
   "fxComplete": true
@@ -874,7 +877,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "When Braved {{ua|Green/Blue}} This Spirit is unaffected by opposing Green/Blue Spirit/Ultimate/Nexus/Magic effects."
    }
   ],
   "fxComplete": true
@@ -1398,7 +1402,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] {{ua|Red/Purple/Green/White/Yellow/Blue}} This Spirit is unaffected by opposing Red/Purple/Green/White/Yellow/Blue Spirit/Ultimate/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,

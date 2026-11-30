@@ -319,7 +319,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "This card in Hand is unaffected by opposing effects."
    },
    {
     "trigger": "ATTACKS",
@@ -447,7 +448,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2] {{ha|Red/Blue}} This Spirit is unaffected by opposing Red/Blue Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -958,7 +960,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] {{ua|Red/Green/White/Yellow}} This Spirit is unaffected by opposing Red/Green/White/Yellow Spirit/Ultimate/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -1217,7 +1220,8 @@
     "symbol": true,
     "colors": [
      "white"
-    ]
+    ],
+    "raw": "[LV1][LV2] This Nexus' symbol is also treated as White."
    },
    {
     "trigger": "ACTIVATE",

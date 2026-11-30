@@ -677,7 +677,8 @@
        "type": "NexusBrave"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, during this turn, for each Brave on all your Grandwalker Nexuses, this Spirit gets +5000 BP."
    },
    {
     "trigger": "ATTACKS",
@@ -5431,7 +5432,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Attack Step) (Can't Stack) When your \"Rekka\" family Spirit destroys any opposing Spirits, you can draw a card."
    }
   ]
  },
@@ -6363,7 +6365,8 @@
       "Fungal Tree"
      ],
      "color": "green"
-    }
+    },
+    "raw": "[LV2] Including when being summoned, your Green \"Devotee\"/\"Fungal Tree\" family Spirits' level costs can't be changed, and can't have their number of cores brought to less than three due to opposing effects."
    }
   ]
  },
@@ -6800,7 +6803,8 @@
        "bedsGe": 3
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] Rebirth4m When this Spirit attacks, or would leave the Field due to opposing effects, including being in Soul State, if you control any \"Contractor Yum-Kaax\", you can flip this Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -6813,7 +6817,8 @@
       "do": "REFRESH_SPIRIT",
       "self": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Once per turn, if you control any \"Contractor Yum-Kaax\", you can put two cores from the Void to this Spirit. Then, if you control three or more \"Fungal Bed\", you can heavy exhaust an opposing Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -6829,7 +6834,8 @@
       "do": "REBIRTH_FLIP",
       "ask": true
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Once per turn, this Spirit can refresh."
    },
    {
     "trigger": "STATIC",
@@ -6918,7 +6924,8 @@
       },
       "n": 3
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned/Attacks) You can exhaust an opposing Spirit. During this turn, the target exhausted by this effect can't have its core brought to less than three by the opponent."
    },
    {
     "trigger": "OPP_START_STEP",
@@ -6930,7 +6937,8 @@
      {
       "do": "NO_REFRESH_PER_BED"
      }
-    ]
+    ],
+    "raw": "[LV2] (Opposing Refresh Step) By destroying any number of your \"Fungal Bed\", for each target destroyed, an opposing exhausted Spirit can't refresh."
    }
   ],
   "highSpeed": true,
@@ -7101,7 +7109,8 @@
       "do": "LIFE_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (Your Attack Step) When the attack of your \"Fungal Tree\" family Spirit reduces the opposing Life, send an opposing Life to the Reserve."
    }
   ],
   "burst": {
@@ -7291,7 +7300,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2] {{ha|Red/White/Blue}} This Spirit is unaffected by opposing Red/White/Blue Spirit/Brave/Nexus/Magic effects."
    },
    {
     "trigger": "ATTACKS",
@@ -7779,7 +7789,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) If you control any \"Contractor Morrigan\", your counter +1, and draw a card."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -7799,7 +7810,8 @@
       "do": "REBIRTH_FLIP",
       "ask": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Rebirth2m When your other \"Prismwing\" family Spirit attacks, or this Spirit would leave the Field due to opposing effects, you can flip this Spirit."
    },
    {
     "trigger": "STATIC",
@@ -7828,7 +7840,8 @@
       "n": 2,
       "spread": true
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (Either Attack Step) When opposing Spirits are brought to 0 BP, you can send two cores from any opposing Grandwalker Nexuses to the Void."
    }
   ]
  },
@@ -8278,7 +8291,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "Burst: After your Spirit is destroyed by the Opponent Besides \"The GarnetWanderwelFairy Garneta\", return a \"Prismwing\"/\"Celtica\" family card from your Trash to the Hand. After this effect resolves, summon this card without paying the cost."
    }
   ]
  },
@@ -8367,7 +8381,8 @@
       "zeroDestroy": true,
       "drawN": 2
      }
-    ]
+    ],
+    "raw": "Flash (You can't use this effect while it's on Field) During this turn, give up to three opposing Spirits/Ultimates -7000 BP. Then, return every 0 BP target to the deckbottom. After this effect resolves, (Once per Turn: Same Name) you can summon this card without paying the cost."
    }
   ]
  },
@@ -8436,7 +8451,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "Flash - {{Mani|\"Contractor Morrigan\" & C4 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -8455,7 +8471,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Manifests/Attacks) You can immediately activate one of the Flash effects of a \"Prismwing\" family Magic card in your Trash, without paying the cost."
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -8469,7 +8486,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (Your Attack Step) When your other Spirit isn't blocked, this Spirit can refresh."
    }
   ]
  },
@@ -8530,7 +8548,8 @@
       "do": "REBIRTH_FLIP",
       "ask": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Rebirth4m When your Spirit attacks, or this Spirit would leave the Field due to opposing effects, you can flip this Spirit."
    },
    {
     "trigger": "STATIC",
@@ -8564,7 +8583,8 @@
        "color": "yellow"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Your counter +1, and +1 core to one of your Yellow Grandwalker Nexuses."
    },
    {
     "trigger": "ATTACKS",
@@ -8580,7 +8600,8 @@
       "do": "NEXUS_LOCK",
       "costLe": 20
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) If you control any \"Contractor Morrigan\", during this turn, effects of every opposing Nexus/Grandwalker Nexus can't activate."
    }
   ]
  },
@@ -9293,7 +9314,8 @@
       "do": "DEPLOY_SELF_TRASH",
       "costN": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] When opposing Spirits/Ultimates are exhausted, you can draw a card."
    },
    {
     "trigger": "EXHAUSTED_FX",
@@ -9308,7 +9330,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (Either Main Step) Besides via summon, exhaust every Spirit that has cores being put onto it."
    },
    {
     "trigger": "STATIC",
@@ -9316,7 +9339,8 @@
     "to": "all",
     "lv": [
      2
-    ]
+    ],
+    "raw": "(Once per Turn: Same Name) When the number of cores on your \"Contractor Nyx\" is reduced, you can deploy this card from the Trash by paying one cost."
    }
   ]
  },
@@ -9372,7 +9396,8 @@
       "do": "REBIRTH_FLIP",
       "ask": true
      }
-    ]
+    ],
+    "raw": "[LV1] Rebirth2m When your \"Fungal Bed\" is destroyed, or this Nexus would leave the Field due to opposing effects, including being in Soul State, if you control any \"Contractor Yum-Kaax\", you can flip this Nexus. When you do, put a core from the Void to this Reborn Spirit."
    },
    {
     "trigger": "STATIC",
@@ -9404,7 +9429,8 @@
       "token": "BS73-T001",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1] (Opposing End Step) (Can't Stack) Including being in Soul State, if you control any \"Contractor Yum-Kaax\", and you control four or less \"Fungal Bed\", you can send out one of your \"Fungal Bed\" Tokens."
    }
   ]
  },
@@ -10173,7 +10199,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "Flash - You can summon this card from the Hand. When summoning via this effect, by exhausting any number of your \"Fungal Bed\", for each target exhausted, treat as up to one cost being paid from your Reserve."
    },
    {
     "trigger": "ATTACKS",
@@ -10196,7 +10223,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) You can banish up to a total of ten cards from your Trash and the opposing Trash, and effects of the banished cards can't activate. For every two cards banished via this effect, heavy exhaust an opposing Spirit/Ultimate."
    },
    {
     "trigger": "STATIC",
@@ -10209,7 +10237,8 @@
     "to": "own",
     "match": {
      "exhausted": true
-    }
+    },
+    "raw": "[LV2][LV3] The number of cores on exhausted Spirits/Ultimates can't be brought to less than three by the opponent."
    }
   ],
   "highSpeed": true,
@@ -10768,7 +10797,8 @@
       "do": "CORE_TO_SELF",
       "n": 1
      }
-    ]
+    ],
+    "raw": "Neo-Core Charge: ◆When your target Spirit/Nexus is summoned/deployed, you can +1 core to this Nexus. ◆(Once per Turn: Same Name) When this Nexus is deployed, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus."
    },
    {
     "trigger": "SUMMONED",
@@ -10851,7 +10881,8 @@
       "n": 3,
       "battle": true
      }
-    ]
+    ],
+    "raw": "Contract Field [LV2] (Your Attack Step) When your Spirit is returned to the Hand, during this battle, the symbols of one of your Spirits can be fixed as three Yellow symbols."
    }
   ]
  },
@@ -11304,7 +11335,8 @@
       "do": "REBIRTH_FLIP",
       "ask": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] Rebirth6m When your \"Fungal Bed\" Token is sent out, or this Spirit would leave the Field due to opposing effects, including being in Soul State, if you control any \"Contractor Yum-Kaax\", you can flip this Spirit."
    },
    {
     "trigger": "STATIC",
@@ -11463,7 +11495,8 @@
     "to": "self",
     "lv": [
      1
-    ]
+    ],
+    "raw": "[LV1] Rebirth4m When the number of cores on this Nexus becomes four or more, this Nexus can be flipped. (Send the cores on it to the Void such that the number of cores becomes the same as the LV1 cost of the Reborn Spirit.)"
    },
    {
     "trigger": "STATIC",
@@ -11477,7 +11510,8 @@
     },
     "lv": [
      1
-    ]
+    ],
+    "raw": "Grand Mystery [LV1] (Can't Stack) When you're summoning/deploying/using any \"Prismwing\" family card, fulfill one of its reduction symbols. If it's the opposing Attack Step, instead, fulfill three of its reduction symbols."
    }
   ]
  },
@@ -11953,7 +11987,8 @@
      }
     ],
     "onceKey": "rv",
-    "sameName": true
+    "sameName": true,
+    "raw": "[LV1][LV2] (When Summoned/Attacks) (Once per Turn: Same Name) You can reveal three cards from your decktop. Among them, add a total of one \"Contractor Ometeotl\" and \"Lava Fish\" family card to the Hand. Discard any remaining cards. By sending your (Soul Core) to any \"Contractor Ometeotl\" Grandwalker Nexus, this effect reveals +1 card and adds +1 card to Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -14394,7 +14429,8 @@
       "do": "HEAVY_EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (Opposing Attack Step) Once per turn, when your Life would be reduced by the opponent, by destroying one of your \"Fungal Bed\", your Life won't be reduced."
    },
    {
     "trigger": "OPP_START_ATTACK",
@@ -14408,7 +14444,8 @@
       "do": "HEAVY_EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (Start of Either Attack Step) You can heavy exhaust an opposing Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -14494,7 +14531,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Your Main Step) (Once per Turn: Same Name) If you control any \"Contractor Mitra\", by letting this Spirit enter Soul State, your counter +1, and put a core from the Void to your Reserve."
    }
   ],
   "fxComplete": true,
@@ -14967,7 +15005,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] Give all your \"Awakened Dragon\" family Spirits/Ultimates: \"Heavy Armor: Purple/White/Blue\" This Spirit/Ultimate is unaffected by opposing Purple/White/Blue Spirit/Brave/Nexus/Magic effects. [LV2][LV3] (When Attacks) Discard an opposing Burst, and when you could not discard, put a core from the Void to this Spirit."
    }
   ],
   "fxComplete": true,
@@ -15472,7 +15511,8 @@
     },
     "match": {
      "type": "Spirit"
-    }
+    },
+    "raw": "This card is also treated as a Magic card."
    }
   ]
  },
@@ -15725,7 +15765,8 @@
       "to": "deckBottom",
       "lvTop": "max"
      }
-    ]
+    ],
+    "raw": "Flash (You can't use this effect while it's on Field) Return an opposing Spirit/Ultimate that is not on its highest level to the deckbottom. After this effect resolves, (Once per Turn: Same Name) you can summon this card without paying the cost."
    }
   ]
  },
@@ -15805,7 +15846,8 @@
     "soulToo": true,
     "if": {
      "controlName": "Contractor Morrigan"
-    }
+    },
+    "raw": "Including being in Soul State, while you control any \"Contractor Morrigan\", this set card is unaffected by opposing effects."
    },
    {
     "trigger": "STATIC",
@@ -15821,7 +15863,8 @@
      "family": [
       "Prismwing"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] The number of cores on your \"Prismwing\" family Spirits can't be brought to less than three by opposing effects."
    }
   ]
  },
@@ -16113,7 +16156,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "raw": "Flash - {{Mani|\"Contractor Yamato Takeru\" & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -16206,7 +16250,8 @@
        }
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Manifests/Attacks) You can destroy up to three opposing Cost 3 or less Spirits, and when destroys, you can put a core from the Void to this Spirit."
    }
   ]
  },
@@ -16336,7 +16381,8 @@
     "zone": "mirage",
     "flag": "DESTROY_UNPREVENTABLE",
     "to": "own",
-    "costLe": 4
+    "costLe": 4,
+    "raw": "(Once per Turn: Same Name) When this card is discarded from the Hand by your \"Scalostle\" family effect, or sent to the Trash from deck by the effect of your \"Contractor Nuadha\", you can set it without paying the cost. When you do, return your originally set Mirage to the Hand."
    }
   ],
   "mirage": {
@@ -16429,7 +16475,8 @@
       "do": "DESTROY",
       "costRank": "highest"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) You can destroy an opposing Spirit/Ultimate with the highest cost."
    },
    {
     "trigger": "ATTACKS",
@@ -16444,7 +16491,8 @@
       "do": "DESTROY",
       "costRank": "highest"
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] When opposing Spirits/Ultimates are destroyed, you can return one of the targets to the deckbottom. When you've done so, you can put a core from the Void to any of your Spirits/Nexuses."
    }
   ],
   "fxComplete": false,
@@ -16985,7 +17033,8 @@
       "do": "DEPLOY_NAMED_TRASH_SOUL",
       "name": "Jewel Garden"
      }
-    ]
+    ],
+    "raw": "(Once per Turn: Same Name) When you use a \"Prismwing\" family Magic card, after its effect resolves, you can deploy this card from the Trash, without paying the cost."
    },
    {
     "trigger": "STATIC",
@@ -17037,7 +17086,8 @@
      {
       "do": "MAGIC_RELIEF_EXHAUST"
      }
-    ]
+    ],
+    "raw": "[LV2] (Your Turn) When you would use any \"Prismwing\" family Magic card, by exhausting this Nexus, treat as up to two costs being paid from your Reserve."
    }
   ]
  },
@@ -17731,7 +17781,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[Neo-Core Charge: Lava Fish/Devotee/Concluser & Cost 3 or more; Devotee/Concluser & Ultimate; Vulrica & Nexus] When your target Spirit/Ultimate/Nexus is summoned/deployed, you can +1 core to this Nexus. (Once per Turn: Same Name) When this Nexus is deployed, you can send the top three cards of your deck to the Trash. For each target card among them, +1 core to this Nexus. Revive [Main] (Once per Turn: Same Name) You can deploy this card from Soul State. [LV1][LV2] Contract Field: This Nexus with a Soul Core on it is unaffected by opposing effects, and once per turn, when a Soul Core is placed on this Nexus, your counters +2. Also, (Once per Turn: Same Name) when you Manifest, you can also send the Soul Core from this Nexus to the Trash. [LV2] Contract Field [Flash][Either Attack Step] Either send five cores from this Nexus to the Void except its Soul Core, or once per turn, send this Nexus's Soul Core to the Trash. When you do, you can destroy an opposing Spirit/Ultimate with one symbol or less."
    },
    {
     "trigger": "SOUL_PLACED",
@@ -18564,7 +18615,8 @@
       "do": "BED_REMOVED_REDRAW",
       "n": 3
      }
-    ]
+    ],
+    "raw": "(Once per Turn: Same Name) During your Main Step, by destroying one of your \"Fungal Bed\", put this card from the Hand onto the Removed Zone. When you've done so, discard all your Hand, and draw three cards. Then, return this card from the Removed Zone to your decktop."
    },
    {
     "trigger": "STATIC",
@@ -18679,7 +18731,8 @@
       "do": "RETURN_OPP_SNB",
       "to": "deckBottom"
      }
-    ]
+    ],
+    "raw": "(Once per Turn: Same Name) When your cards enter Soul State, and there are five or more cards in Soul State, you can immediately activate the Soul Burst of this set card/this card in Soul State."
    },
    {
     "trigger": "ATTACKS",
@@ -18694,7 +18747,8 @@
       "do": "RETURN_OPP_SNB",
       "to": "deckBottom"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) You can return an opposing Spirit/Nexus/Burst to the deckbottom."
    },
    {
     "trigger": "STATIC",
@@ -18707,7 +18761,8 @@
     "to": "self",
     "from": {
      "oppField": true
-    }
+    },
+    "raw": "[LV1][LV2][LV3] {{uha|∞}} This Spirit is unaffected by opposing effects with the same color(s) as the symbols on the opposing Field."
    }
   ]
  },
@@ -19190,7 +19245,8 @@
      "family": [
       "Lava Fish"
      ]
-    }
+    },
+    "raw": "[Summon Condition] You control one or more \"Contractor Ometeotl\" & C6 or more."
    }
   ]
  },
@@ -21555,7 +21611,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] {{ua|Red/Green}} This Spirit is unaffected by opposing Red/Green Spirit/Ultimate/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -21611,7 +21668,8 @@
       "Spirit",
       "Nexus"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] This Spirit is unaffected by opposing Spirit/Nexus effects."
    }
   ],
   "fxComplete": false,
@@ -22089,7 +22147,8 @@
       "do": "LIFE_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "(Flash) Manifest: \"Contractor Mitra\" & C6 or more (Your Turn) By sending your Soul Core to the Trash, pay one cost from the target to summon this card from the Hand. [LV1][LV2][LV3] (Your Attack Step) When the attack of your \"Awakened Dragon\" family Spirit/Ultimate reduces the Life, send an opposing Life to the Reserve. [LV2][LV3] This Spirit is unaffected by opposing effects with a cost equal or inferior to this Spirit's."
    },
    {
     "trigger": "STATIC",
@@ -22376,7 +22435,8 @@
      "family": [
       "Thunderive"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] When your \"Thunderive\" family Spirits would leave the Field due to opposing effects, you can send any number of cores from Life to those targets. Targets that have cores sent to them by this effect remain on the Field, in the same condition."
    }
   ],
   "bicon": [
@@ -22439,7 +22499,8 @@
       "do": "DRAW_BOTTOM",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Manifests/Attacks) You can draw a card from the deckbottom."
    },
    {
     "trigger": "ATTACKS",
@@ -22946,7 +23007,8 @@
       "n": 1,
       "lifeLe": 3
      }
-    ]
+    ],
+    "raw": "Flash - {{Mani|\"Contractor Indra\" & C4 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -22971,7 +23033,8 @@
       "n": 1,
       "lifeLe": 3
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Manifests/Attacks) You can return an opposing LV2/LV3 Spirit/Ultimate to the deckbottom. Then, if your Life is at three or less, you can put a core from the Void to your Life."
    },
    {
     "trigger": "STATIC",
@@ -24003,7 +24066,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Deployed) You can reveal five cards from your decktop. Among them, you can let up to a total of three \"Contractor Mitra\" and \"Awakened Dragon\" family cards enter Soul State. Return any remaining cards to the deckbottom."
    },
    {
     "trigger": "ACTIVATE",
@@ -24107,7 +24171,8 @@
      "family": [
       "Thunderive"
      ]
-    }
+    },
+    "raw": "When this card is sent to the Trash from deck by the effect of your \"Contractor Indra\", you can add it to the Hand."
    }
   ],
   "bicon": [
@@ -25029,7 +25094,8 @@
     },
     "if": {
      "step": "ATTACK"
-    }
+    },
+    "raw": "(Once per Turn: Same Name) When your Life or the opposing Life is reduced to three or less, if you control any originally Cost 6 Contract Spirit, including those in Soul State/pre-advent condition, you can summon this card from the Hand by paying one cost."
    }
   ],
   "fxComplete": false,
@@ -25115,7 +25181,8 @@
       }
      }
     ],
-    "onceKey": "ref"
+    "onceKey": "ref",
+    "raw": "Flash - {{UTadvent|Thunderive & C8 or more|(Either Attack Step)}} By sending the (Soul Core) from your Reserve/Trash to a \"Thunderive\" family Spirit, stack this from your Hand onto your target Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -25167,7 +25234,8 @@
       "do": "CANT_ATTACK_BLOCK",
       "n": 5
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Advents/Attacks) Once per turn, this Spirit can refresh. Then, if there is any Cost 6 or more card among this Spirit's pre-Advent cards, and it's your Attack Step, for each opposing Spirit/Ultimate under \"can't attack/block\" effects, you can send an opposing Life to the Reserve."
    }
   ]
  },
@@ -25370,7 +25438,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] The \"exhaustion effects\" of your \"Fungal Tree\" family Spirits/Nexuses and your \"Contractor Yum-Kaax\" can't be prevented by opposing effects."
    },
    {
     "trigger": "ACTIVATE",
@@ -26722,7 +26791,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "Flash - {{Mani|\"Contractor Indra\" & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
    },
    {
     "trigger": "ATTACKS",
@@ -26750,7 +26820,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "{{Unleash|2|Thunder}} [LV1][LV2][LV3] (When Manifests/Attacks) By sending two cores from your \"Contractor Indra\" Grandwalker Nexuses to this Spirit, during this turn, all your \"Can't Attack/Block\" effect can't be prevented by opposing effects. When you've done so, during this game, two opposing Spirits/Ultimates can't attack/block."
    },
    {
     "trigger": "ALLY_BATTLE_END",
@@ -26770,7 +26841,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV3] (Your Attack Step) At the end of every battle, you can summon/deploy a \"Thunderive\"/\"Hindida\" family card from your Hand."
    }
   ],
   "bicon": [
@@ -29322,7 +29394,8 @@
       "do": "DESTROY_ANY_SYMBOLS",
       "symbolsLe": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, you can destroy an opposing Spirit/Nexus with one symbol or less."
    },
    {
     "trigger": "ATTACKS",
@@ -29465,7 +29538,8 @@
     "colors": [
      "white"
     ],
-    "symbol": true
+    "symbol": true,
+    "raw": "[LV1][LV2] This Spirit's symbol is also treated as White."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -30214,7 +30288,8 @@
     "colors": [
      "red"
     ],
-    "symbol": true
+    "symbol": true,
+    "raw": "[LV1][LV2] This Spirit's symbol is also treated as Red."
    },
    {
     "trigger": "STATIC",
@@ -30226,7 +30301,8 @@
     "colors": [
      "yellow"
     ],
-    "symbol": true
+    "symbol": true,
+    "raw": "[LV2] This Spirit's symbol is also treated as Yellow."
    }
   ]
  },
@@ -32438,7 +32514,8 @@
       "n": 1,
       "max": 15
      }
-    ]
+    ],
+    "raw": "{{tk|Core Charge:|(Heavenly Demon King/Evil Shadow/Clever Machine/Machine Beast & Cost 3 or more)}} ◆When you Summon/Advent a target Spirit, you can put a core from the Void to this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void to this Nexus."
    },
    {
     "trigger": "STATIC",
@@ -32455,7 +32532,8 @@
      "green",
      "yellow",
      "blue"
-    ]
+    ],
+    "raw": "[LV1][LV2] This Nexus's symbol is also treated as Red/Purple/Green/Yellow/Blue."
    },
    {
     "trigger": "ACTIVATE",
@@ -32487,7 +32565,8 @@
     "to": "self",
     "lv": [
      2
-    ]
+    ],
+    "raw": "Grand Field [LV2] Fulfill one symbol color for the conditions of your Six Heaven Rush/Six Heaven Rebirth."
    }
   ]
  },
@@ -33234,7 +33313,8 @@
       "do": "OPP_CORES_TO_TRASH",
       "total": 2
      }
-    ]
+    ],
+    "raw": "Flash - {{Mani|\"Contractor Dairokuten Maou\" & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
    }
   ]
  },
@@ -33332,7 +33412,8 @@
       "do": "CHANGE_SELF",
       "pay": 1
      }
-    ]
+    ],
+    "raw": "(Once per Turn: Same Name) At the end of the attack of your \"God-Sechs\", you can pay one cost to use the following Change of this card from the Hand/Trash."
    },
    {
     "trigger": "ALLY_BATTLE_END",
@@ -33351,7 +33432,8 @@
       "do": "CHANGE_SELF",
       "pay": 1
      }
-    ]
+    ],
+    "raw": "Flash - {{Change|Cost 6 ( (Red Core) (Purple Core) (White Core))}} Return an opposing Spirit/Nexus/Burst to the deckbottom. After this effect resolves, either discard this card, or replace one of your Cost 9 or less \"Heavenly Demon King\" family Spirits with this card in refreshed state."
    },
    {
     "trigger": "ATTACKS",
@@ -33503,7 +33585,8 @@
       "do": "RETURN_OPP_SUN",
       "to": "deckBottom"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Advents/Attacks) You can return opposing Spirit/Ultimate/Nexus, one of each, to the deckbottom."
    },
    {
     "trigger": "ATTACKS",

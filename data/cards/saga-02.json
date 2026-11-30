@@ -234,7 +234,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Clash (When Attacks) The opponent must block if possible."
    },
    {
     "trigger": "STATIC",
@@ -244,7 +245,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Flash Awaken - You can put any number of cores from Spirits you control to this Spirit."
    }
   ],
   "fxComplete": true,
@@ -1437,7 +1439,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV2] {{Armor|Blue}} This Spirit is unaffected by opposing Blue Spirit/Nexus/Magic effects."
    }
   ],
   "fxComplete": true,
@@ -1593,7 +1596,8 @@
       "do": "VOID_TO_LIFE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] When your \"Astral Soul\" family Spirits are destroyed, put a core from the Void to your Life."
    }
   ],
   "fxComplete": true,
@@ -1689,7 +1693,8 @@
      "family": [
       "Machine Beast"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] Give all your \"Machine Beast\" family Spirits: \"{{Armor|Red/Blue}} This Spirit is unaffected by opposing Red/Blue Spirit/Nexus/Magic effects.\""
    },
    {
     "trigger": "BLOCKS",
@@ -2352,7 +2357,8 @@
       "do": "LIFE_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (Your Attack Step) When the attack of your Spirit with Holy Life reduces the opposing Life, send a core from the opposing Life to their Reserve."
    }
   ]
  },
@@ -2468,7 +2474,8 @@
     ],
     "match": {
      "color": "blue"
-    }
+    },
+    "raw": "[LV1][LV2] Your Blue Nexuses can't be destroyed by opposing Spirit/Brave/Nexus/Magic effects."
    }
   ]
  },
@@ -2520,7 +2527,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard a number of cards from the opposing decktop equal to this Spirit's LV."
    },
    {
     "trigger": "ATTACKS",
@@ -2534,7 +2542,8 @@
       "do": "ASSAULT",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) You can refresh this Spirit by exhausting a Nexus, up to 1 times per turn."
    }
   ],
   "fxComplete": true,
@@ -2916,7 +2925,8 @@
       "do": "DESTROY_SAME_FAMILY"
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "When Braved (When Brave Attacks) When only the opposing Spirit is destroyed by comparing BP, destroy every opposing Spirit with the same family as that destroyed Spirit."
    }
   ]
  },
@@ -3894,7 +3904,8 @@
       "n": 1,
       "to": "subject"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (Opposing Attack Step) When your Spirit with no printed effects blocks, put a core from the Void to that Spirit."
    },
    {
     "trigger": "OPP_ATTACKS",
@@ -3913,7 +3924,8 @@
        "noText": true
       }
      }
-    ]
+    ],
+    "raw": "[LV2] (Opposing Attack Step) When an opposing Spirit attacks, refresh every Spirit with no printed effects you control."
    }
   ]
  },
@@ -6411,7 +6423,8 @@
     "lv": [
      1,
      2
-    ]
+    ],
+    "raw": "[LV1][LV2] This Spirit can't attack."
    },
    {
     "trigger": "STATIC",
@@ -6431,7 +6444,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] {{Armor|Purple/Blue}} This Spirit is unaffected by opposing Purple/Blue Spirit/Nexus/Magic effects."
    }
   ],
   "fxComplete": true,
@@ -6668,7 +6682,8 @@
       "Spirit",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] This Spirit is unaffected by opposing Spirit/Magic effects."
    },
    {
     "trigger": "OPP_ATTACKS",
@@ -6749,7 +6764,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] {{Armor|Green/White/Yellow}} This Spirit is unaffected by opposing Green/White/Yellow Spirit/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -6803,7 +6819,8 @@
     "colors": [
      "red"
     ],
-    "color": true
+    "color": true,
+    "raw": "[LV1] This Spirit is also treated as a Red Spirit."
    },
    {
     "trigger": "STATIC",
@@ -6815,7 +6832,8 @@
     "colors": [
      "purple"
     ],
-    "color": true
+    "color": true,
+    "raw": "[LV2] This Spirit is also treated as a Purple Spirit."
    },
    {
     "trigger": "STATIC",
@@ -6827,7 +6845,8 @@
     "colors": [
      "white"
     ],
-    "color": true
+    "color": true,
+    "raw": "[LV3] This Spirit is also treated as a White Spirit."
    }
   ]
  },
@@ -7156,7 +7175,8 @@
      {
       "do": "REFRESH"
      }
-    ]
+    ],
+    "raw": "When Braved [LV2][LV3] (When Brave Attacks) When you use a Magic effect, refresh this Spirit."
    }
   ],
   "fxComplete": true,
@@ -7613,7 +7633,8 @@
       "do": "AWAKEN"
      }
     ],
-    "braved": true
+    "braved": true,
+    "raw": "[LV1] (When Summoned) During this turn, every opposing Spirit is treated as not having Armor and they can't gain new ones."
    }
   ],
   "fxComplete": false,
@@ -7871,7 +7892,8 @@
       "Brave"
      ]
     },
-    "braved": true
+    "braved": true,
+    "raw": "When Braved This Spirit is unaffected by opposing Brave effects."
    }
   ],
   "fxComplete": true,
@@ -9517,7 +9539,8 @@
       "do": "ATTACK_SPIRIT",
       "highest": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) You can target and attack a Spirit with the highest BP on the opposing Field."
    }
   ],
   "fxComplete": true,
@@ -14303,7 +14326,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "[LV1][LV2] {{ha|Purple/Blue}} This Spirit is unaffected by opposing Purple/Blue Spirit/Brave/Nexus/Magic effects."
    }
   ],
   "fxComplete": false,
@@ -15720,7 +15744,8 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] When your Spirit is destroyed by the opponent, put a core from the Void to your Reserve."
    },
    {
     "trigger": "OWN_LIFE_HIT",
@@ -17496,7 +17521,8 @@
       "Nexus",
       "Magic"
      ]
-    }
+    },
+    "raw": "During Brave {{Armor|Red/Green/White}} This Spirit is unaffected by opposing Red/Green/White Spirit/Nexus/Magic effects."
    }
   ]
  },

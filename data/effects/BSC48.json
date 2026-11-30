@@ -26,7 +26,8 @@
       "do": "DESTROY_ANY_SYMBOLS",
       "symbolsLe": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Once per turn, you can destroy an opposing Spirit/Nexus with one symbol or less."
    },
    {
     "trigger": "ATTACKS",
@@ -137,7 +138,8 @@
     "colors": [
      "white"
     ],
-    "symbol": true
+    "symbol": true,
+    "raw": "[LV1][LV2] This Spirit's symbol is also treated as White."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -627,7 +629,8 @@
     "colors": [
      "red"
     ],
-    "symbol": true
+    "symbol": true,
+    "raw": "[LV1][LV2] This Spirit's symbol is also treated as Red."
    },
    {
     "trigger": "STATIC",
@@ -639,7 +642,8 @@
     "colors": [
      "yellow"
     ],
-    "symbol": true
+    "symbol": true,
+    "raw": "[LV2] This Spirit's symbol is also treated as Yellow."
    }
   ]
  },
@@ -1172,7 +1176,8 @@
       "n": 1,
       "max": 15
      }
-    ]
+    ],
+    "raw": "{{tk|Core Charge:|(Heavenly Demon King/Evil Shadow/Clever Machine/Machine Beast & Cost 3 or more)}} ◆When you Summon/Advent a target Spirit, you can put a core from the Void to this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, put a core from the Void to this Nexus."
    },
    {
     "trigger": "STATIC",
@@ -1189,7 +1194,8 @@
      "green",
      "yellow",
      "blue"
-    ]
+    ],
+    "raw": "[LV1][LV2] This Nexus's symbol is also treated as Red/Purple/Green/Yellow/Blue."
    },
    {
     "trigger": "ACTIVATE",
@@ -1221,7 +1227,8 @@
     "to": "self",
     "lv": [
      2
-    ]
+    ],
+    "raw": "Grand Field [LV2] Fulfill one symbol color for the conditions of your Six Heaven Rush/Six Heaven Rebirth."
    }
   ]
  },
@@ -1471,7 +1478,8 @@
       "do": "OPP_CORES_TO_TRASH",
       "total": 2
      }
-    ]
+    ],
+    "raw": "Flash - {{Mani|\"Contractor Dairokuten Maou\" & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
    }
   ]
  },
@@ -1524,7 +1532,8 @@
       "do": "CHANGE_SELF",
       "pay": 1
      }
-    ]
+    ],
+    "raw": "(Once per Turn: Same Name) At the end of the attack of your \"God-Sechs\", you can pay one cost to use the following Change of this card from the Hand/Trash."
    },
    {
     "trigger": "ALLY_BATTLE_END",
@@ -1543,7 +1552,8 @@
       "do": "CHANGE_SELF",
       "pay": 1
      }
-    ]
+    ],
+    "raw": "Flash - {{Change|Cost 6 ( (Red Core) (Purple Core) (White Core))}} Return an opposing Spirit/Nexus/Burst to the deckbottom. After this effect resolves, either discard this card, or replace one of your Cost 9 or less \"Heavenly Demon King\" family Spirits with this card in refreshed state."
    },
    {
     "trigger": "ATTACKS",
@@ -1625,7 +1635,8 @@
       "do": "RETURN_OPP_SUN",
       "to": "deckBottom"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Advents/Attacks) You can return opposing Spirit/Ultimate/Nexus, one of each, to the deckbottom."
    },
    {
     "trigger": "ATTACKS",

@@ -14,7 +14,8 @@
     "colors": [
      "green"
     ],
-    "color": true
+    "color": true,
+    "raw": "[LV2][LV3] This Spirit is also treated as a Green Spirit."
    }
   ]
  },
@@ -106,7 +107,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] Clash (When Attacks) The opponent must block if possible."
    }
   ]
  },

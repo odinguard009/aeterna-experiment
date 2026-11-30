@@ -75,7 +75,8 @@
      "purple"
     ],
     "symbol": true,
-    "color": true
+    "color": true,
+    "raw": "[LV1] This Spirit's color and symbol are also treated as Purple."
    },
    {
     "trigger": "STATIC",
@@ -88,7 +89,8 @@
      "red"
     ],
     "symbol": true,
-    "color": true
+    "color": true,
+    "raw": "[LV2] This Spirit's color and symbol are also treated as Red."
    },
    {
     "trigger": "STATIC",
@@ -101,7 +103,8 @@
      "white"
     ],
     "symbol": true,
-    "color": true
+    "color": true,
+    "raw": "[LV3] This Spirit's color and symbol are also treated as White."
    }
   ]
  },

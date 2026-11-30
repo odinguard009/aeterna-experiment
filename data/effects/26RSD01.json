@@ -169,7 +169,8 @@
       "to": "self",
       "battle": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (During Attack) {{Invoke|Flash}} (Once Per Turn) Discard a \"Windfang\" family card from your Hand ▶ During this battle, this Spirit gains +3000 BP."
    },
    {
     "trigger": "ATTACKS",
