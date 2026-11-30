@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""C4: which official rule sections (docs/rules/kb.json chunks) have an obligation or a tagged test, and which are a gap.
+"""C4: which official rule sections (docs/rules/kb.json chunks) have an obligation or a test that names the chunk, and which are a gap.
 
   python3 tools/rule_coverage.py            print the counts
   python3 tools/rule_coverage.py --write    also write docs/reports/rule-coverage.md
@@ -45,12 +45,24 @@ def link(chunk, ob):
 
 
 def tagged_chunks():
+    """Chunk ids named by a test: `// @rule ID, ID` (B4) or the older `// rules: ID@fingerprint, ...` header, in tests/unit and the
+    `rules` list of tests/scenarios/*.json."""
     d = os.path.join(ROOT, 'tests', 'unit')
     seen = set()
     for f in os.listdir(d):
         if f.endswith('.test.mjs'):
-            for m in re.finditer(r'^//\s*@rule\s+(.+)$', open(os.path.join(d, f), encoding='utf8').read(), re.M):
+            t = open(os.path.join(d, f), encoding='utf8').read()
+            for m in re.finditer(r'^//\s*@rule\s+(.+)$', t, re.M):
                 seen.update(x.strip() for x in m.group(1).split(','))
+            for m in re.finditer(r'^\s*//\s*rules:\s*(.+)$', t, re.M):
+                seen.update(x.strip().split('@')[0] for x in m.group(1).split(',') if x.strip())
+    sd = os.path.join(ROOT, 'tests', 'scenarios')
+    for f in os.listdir(sd):
+        if f.endswith('.json'):
+            try:
+                seen.update(x.split('@')[0] for x in json.load(open(os.path.join(sd, f), encoding='utf8')).get('rules', []))
+            except Exception:
+                pass
     return seen
 
 

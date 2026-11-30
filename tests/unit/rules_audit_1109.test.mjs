@@ -1,3 +1,4 @@
+// @rule ETR:turn.core-step, SJP:turn, SJP:flash, SJP:win
 // 2026-11-09 owner order: gameplay audit against the current official manuals (Eternal Rule Manual Ver.17.0 EN PDF, Standard
 // Comprehensive Rules Ver.1.0 JP PDF; rule numbers in docs/rules-conformance.md "Audit 2026-11-09"). Headless engine, no browser.
 import { test } from 'node:test';
