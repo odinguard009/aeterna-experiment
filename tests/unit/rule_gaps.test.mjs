@@ -64,6 +64,14 @@ test('RG05 a big BP minus leaves 0 BP, not a negative number', async () => {
   assert.equal(r.now, 0);
 });
 
+// STD 1-4-6 has an exception: "except when the effect adds or subtracts from that value". So a BP minus may take the running value below zero
+// and a later BP plus counts from there; the clamp to 0 applies when the BP is read.
+test('RG05b a BP minus below zero followed by a plus is not clamped in between (running value -P-5000+7000 = +2000 BP)', async () => {
+  const r = await run(`${spirit} const f = BS.mkInst(sid); f.cores = 1; P.spirits.push(f); const printed = BS.bpOf(f); f.bpMod = -printed - 5000 + 7000; const a = BS.bpOf(f); f.bpMod = -printed - 5000 + 4000; return { a, b: BS.bpOf(f) };`);
+  assert.equal(r.a, 2000);
+  assert.equal(r.b, 0);
+});
+
 // SJP:deck: at least 40 cards, at most 3 per card name.
 test('RG06 validateDeck: 40 cards pass, 39 fail, a fourth copy of one name fails', async () => {
   const r = await run(`${spirit} const ids = Object.keys(BS.CARDS).filter(k => BS.CARDS[k].type === 'Spirit' && !BS.CARDS[k].contract && !BS.CARDS[k].token);
