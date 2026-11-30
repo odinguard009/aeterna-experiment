@@ -1,0 +1,21 @@
+# C1: weekly check that the official rule manuals still match docs/rules/kb.json (tools/rules_source_check.py).
+# Read-only: the job fails (red) when a PDF hash changed or a source cannot be reached; the log names the manual.
+name: Rules source check
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools
+            docs/rules
+      - name: Compare the manuals with the knowledge base
+        run: python3 -I tools/rules_source_check.py
