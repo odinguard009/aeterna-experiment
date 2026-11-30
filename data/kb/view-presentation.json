@@ -1,0 +1,81 @@
+{
+  "about": "C2: every engine view record type (VIEW_TYPES in packages/protocol/src/00p-protocol.js) and how a host must present it. tests/unit/view_catalog.test.mjs fails when a type has no entry, an entry names no real type, a web handler is missing, or the engine never sends the type. policy: state = redraw from the board; control = changes the screen or the match flow; cue = display only, a host may ignore it (animation, panel, preview); answer = result of a player intent. web = the function webView (apps/web/src/13e-host.js) calls; server = what the online host does; engineWaits = the engine calls io.hold(<same name>) right after this record. holds = every io.hold kind; a kind with no record of the same name (anim) is listed there only. Log lines (io.log text) are not records: their sound cue is chosen from the text by sfxOf in 13e-host.js and is not catalogued here.",
+  "types": {
+    "board": {
+      "policy": "state",
+      "web": "render",
+      "server": "schedule a state broadcast",
+      "engineWaits": false
+    },
+    "decks": {
+      "policy": "state",
+      "web": "renderLobby",
+      "server": "schedule",
+      "engineWaits": false
+    },
+    "screen": {
+      "policy": "control",
+      "web": "switchView",
+      "server": "schedule",
+      "engineWaits": false
+    },
+    "reset": {
+      "policy": "control",
+      "web": "actFlush",
+      "server": "schedule",
+      "engineWaits": false
+    },
+    "matchEnd": {
+      "policy": "control",
+      "web": "showGameOver",
+      "server": "schedule",
+      "engineWaits": false
+    },
+    "acted": {
+      "policy": "answer",
+      "web": "ACT_DONE",
+      "server": "broadcast acted {seat, ok}",
+      "engineWaits": false
+    },
+    "effect": {
+      "policy": "cue",
+      "web": "effectPanel",
+      "server": "schedule",
+      "engineWaits": false
+    },
+    "core": {
+      "policy": "cue",
+      "web": "coreFly",
+      "server": "schedule",
+      "engineWaits": false
+    },
+    "draw": {
+      "policy": "cue",
+      "web": "drawFly",
+      "server": "schedule",
+      "engineWaits": false
+    },
+    "burst": {
+      "policy": "cue",
+      "web": "burstFlip",
+      "server": "schedule",
+      "engineWaits": false
+    },
+    "played": {
+      "policy": "cue",
+      "web": "playedReveal",
+      "server": "schedule",
+      "engineWaits": false
+    },
+    "reveal": {
+      "policy": "cue",
+      "web": "revealView",
+      "server": "schedule",
+      "engineWaits": true
+    }
+  },
+  "holds": {
+    "reveal": "the host shows the revealed cards; the engine goes on when the player has seen them",
+    "anim": "the host's animations play out before the engine moves on (web: animIdle)"
+  }
+}
