@@ -146,8 +146,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[LV1][LV2] Besides via Burst effects, when either player would summon a Spirit card without paying the original cost, unless the original cost is paid, it can't be summoned."
+    ]
    },
    {
     "trigger": "DESTROYED",
@@ -461,8 +460,7 @@
       "n": 1,
       "to": "anySpirit"
      }
-    ],
-    "raw": "(Once per Turn: Same Name) During your Attack Step, when the opponent uses any Magic card, including being pre-advent, if you control any Green Contract Spirit, before that effect resolves, by summoning this card from Hand via High Speed, immediately negate that effect."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -477,8 +475,7 @@
       "n": 1,
       "to": "anySpirit"
      }
-    ],
-    "raw": "[LV1][LV2] (When Summoned/Attacks) You can put a core from the Void to any of your Spirits."
+    ]
    }
   ],
   "fxComplete": false,
@@ -643,8 +640,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV2][LV3] {{ha|Purple/White/Yellow}} This Spirit is unaffected by opposing Purple/White/Yellow Spirit/Brave/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": false,
@@ -968,8 +964,7 @@
      1,
      2
     ],
-    "flag": "HAND_UNAFFECTED",
-    "raw": "[LV1][LV2] Your Hand is unaffected by opposing Spirit/Brave/Nexus/Magic effects."
+    "flag": "HAND_UNAFFECTED"
    },
    {
     "trigger": "OPP_DRAWS",
@@ -1049,8 +1044,7 @@
       "yellow",
       "blue"
      ]
-    },
-    "raw": "[LV1][LV2][LV3] {{uha|Red/Purple/Yellow/Blue}} This Spirit is unaffected by opposing Red/Purple/Yellow/Blue effects."
+    }
    }
   ],
   "fxComplete": false,

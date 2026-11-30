@@ -177,8 +177,7 @@
     "to": "self",
     "lv": [
      2
-    ],
-    "raw": "{{Tribute|Cost 3 or more &rarr; Trash}} After paying for the summoning cost, you must send all cores from one of your Cost 3 or more Spirits to the Trash."
+    ]
    }
   ],
   "fxComplete": false,
@@ -438,8 +437,7 @@
      {
       "do": "REFRESH"
      }
-    ],
-    "raw": "[LV1][LV2] (When Battles) When only the opposing Spirit is destroyed via BP comparison, refresh this Spirit."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -452,8 +450,7 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ],
-    "raw": "[LV2] (When Battles) Put a core from the Void to your Reserve."
+    ]
    }
   ],
   "fxComplete": true
@@ -527,8 +524,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2][LV3] {{Armor|Purple/White/Blue}} This Spirit is unaffected by opposing Purple/White/Blue Spirit/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": false,
@@ -603,8 +599,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV2] {{Armor|Purple/Blue}} This Spirit is unaffected by opposing Purple/Blue Spirit/Nexus/Magic effects."
+    }
    },
    {
     "trigger": "STATIC",
@@ -845,8 +840,7 @@
      1,
      2,
      3
-    ],
-    "raw": "[LV1][LV2][LV3] Neither player can draw outside Draw Step."
+    ]
    }
   ]
  },

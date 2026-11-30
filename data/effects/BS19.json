@@ -97,8 +97,7 @@
      1,
      2,
      3
-    ],
-    "raw": "[LV1][LV2][LV3] Cards can't be discarded from either deck."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -284,8 +283,7 @@
      3
     ],
     "kind": "cores",
-    "n": 1,
-    "raw": "[LV2][LV3] Charge Your \"core removal effects\" send +1 core to the Reserve."
+    "n": 1
    }
   ]
  },
@@ -316,8 +314,7 @@
      1,
      2,
      3
-    ],
-    "raw": "[LV1][LV2][LV3] Cards can't be discarded from either deck."
+    ]
    }
   ],
   "fxComplete": true
@@ -426,8 +423,7 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ],
-    "raw": "[LV1][LV2] (When Attacks) Put a core from the Void to your Reserve."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -441,8 +437,7 @@
      {
       "do": "REFRESH"
      }
-    ],
-    "raw": "[LV2] (When Attacks) If this is the first attack of your turn, refresh this Spirit."
+    ]
    }
   ],
   "fxComplete": true
@@ -489,8 +484,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[LV1][LV2] Cards can't be discarded from either deck."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -500,8 +494,7 @@
      2
     ],
     "kind": "exhaust",
-    "n": 1,
-    "raw": "[LV2] Charge Your “opponent-targeting exhaustion effects“ exhausts +1 bodies."
+    "n": 1
    }
   ]
  },
@@ -623,8 +616,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2][LV3] {{ha|White/Blue}} This Spirit is unaffected by opposing White/Blue Spirit/Brave/Nexus/Magic effects."
+    }
    },
    {
     "trigger": "OPP_ATTACKS",
@@ -664,8 +656,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[LV1][LV2] Cards can't be discarded from either deck."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -676,8 +667,7 @@
      2
     ],
     "kind": "refresh",
-    "n": 1,
-    "raw": "[LV1][LV2] Charge Your “Spirit-refreshing effects” refresh +1 bodies."
+    "n": 1
    }
   ]
  },
@@ -746,8 +736,7 @@
      1,
      2,
      3
-    ],
-    "raw": "[LV1][LV2][LV3] Cards can't be discarded from either deck."
+    ]
    }
   ],
   "fxComplete": true
@@ -846,8 +835,7 @@
      1,
      2,
      3
-    ],
-    "raw": "[LV1][LV2][LV3] Cards can't be discarded from either deck."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -933,8 +921,7 @@
     ],
     "kind": "mill",
     "n": 1,
-    "noUlt": true,
-    "raw": "[LV1][LV2] Charge Your non-Ultimate \"opposing-deck-discarding effects\" discard +1 card."
+    "noUlt": true
    }
   ]
  },
@@ -956,8 +943,7 @@
     ],
     "kind": "mill",
     "n": 1,
-    "noUlt": true,
-    "raw": "[LV1][LV2][LV3] Charge Your non-Ultimate \"opposing-deck-discarding effects\" discard +1 card."
+    "noUlt": true
    }
   ]
  },
@@ -1013,8 +999,7 @@
      2
     ],
     "kind": "mill",
-    "n": 1,
-    "raw": "[LV1][LV2] Charge Your \"opposing-deck-discarding effects\" discard +1 card."
+    "n": 1
    }
   ]
  },
@@ -1036,8 +1021,7 @@
      1,
      2,
      3
-    ],
-    "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard a number of cards from the opposing decktop equal to this Spirit's LV."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -1051,8 +1035,7 @@
       "do": "ASSAULT",
       "n": 1
      }
-    ],
-    "raw": "[LV2][LV3] (When Attacks) You can refresh this Spirit by exhausting a Nexus, up to 1 times per turn."
+    ]
    }
   ],
   "fxComplete": true
@@ -1826,8 +1809,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2][LV3] {{Ha|Red/Purple/White}} This Spirit is unaffected by opposing Red/Purple/White Spirit/Brave/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": false,

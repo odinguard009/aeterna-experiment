@@ -67,8 +67,7 @@
       "Wurm",
       "Kushina"
      ]
-    },
-    "raw": "[LV1-2] All your \"Crimson\"/\"Wurm\"/\"Kushina\" can't be returned from Field to Hand/Deck by opposing Spirit/Nexus/Magic effects. [LV2](Your Attack Step) (Can't Stack) When your \"Crimson\"/\"Wurm\"/\"Kushina\" attacks, you can send two cores, besides Soul Core, from your Trash to that target."
+    }
    },
    {
     "trigger": "ALLY_ATTACKS",

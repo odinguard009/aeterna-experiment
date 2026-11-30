@@ -1133,8 +1133,7 @@
        "counterGe": 1
       }
      }
-    ],
-    "raw": "[LV1][LV2] (When Attacks) The opponent can't activate Burst effects. Also, if you have one counter or more, return an opposing exhausted Spirit to the Hand."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -1148,8 +1147,7 @@
      {
       "do": "REFRESH"
      }
-    ],
-    "raw": "[LV2] (When Attacks) If this is the first attack of your turn, this Spirit refreshes."
+    ]
    }
   ]
  },
@@ -4857,8 +4855,7 @@
       "green",
       "white"
      ]
-    },
-    "raw": "[LV1][LV2][LV3] {{uha|Purple/Green/White}} This Spirit is unaffected by opposing Purple/Green/White effects."
+    }
    }
   ],
   "fxComplete": false,
@@ -6164,8 +6161,7 @@
      "types": [
       "Nexus"
      ]
-    },
-    "raw": "[LV1][LV2][LV3] This Spirit is unaffected by opposing Nexus effects."
+    }
    }
   ],
   "fxComplete": false,
@@ -7364,8 +7360,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2][LV3] {{ha|Green/White/Blue}} This Spirit is unaffected by opposing Green/White/Blue Spirit/Brave/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": false,
@@ -10195,8 +10190,7 @@
      "name": [
       "Mega-Grandstone"
      ]
-    },
-    "raw": "[LV1][LV2] When you are deploying a \"Mega-Grandstone\"-named Nexus card, this Spirit gains an extra Blue symbol."
+    }
    },
    {
     "trigger": "STATIC",
@@ -10214,8 +10208,7 @@
      "color": [
       "red"
      ]
-    },
-    "raw": "[LV2] All your Red Grandstone Nexuses gain an extra Red symbol."
+    }
    }
   ]
  },
@@ -10778,8 +10771,7 @@
      "name": [
       "Mega-Grandstone"
      ]
-    },
-    "raw": "[LV1][LV2] When you're deploying a \"Mega-Grandstone\"-named Nexus card, this Spirit gains an extra Yellow symbol."
+    }
    },
    {
     "trigger": "STATIC",
@@ -10797,8 +10789,7 @@
      "color": [
       "purple"
      ]
-    },
-    "raw": "[LV2] All your Purple Grandstone Nexuses gain an extra Purple symbol."
+    }
    }
   ]
  },
@@ -11394,8 +11385,7 @@
      "name": [
       "Mega-Grandstone"
      ]
-    },
-    "raw": "[LV1][LV2] When you're deploying a \"Mega-Grandstone\"-named Nexus card, this Spirit gains an extra White symbol."
+    }
    },
    {
     "trigger": "STATIC",
@@ -11413,8 +11403,7 @@
      "color": [
       "green"
      ]
-    },
-    "raw": "[LV2] All your Green Grandstone Nexuses gain an extra Green symbol."
+    }
    }
   ]
  },
@@ -11812,8 +11801,7 @@
      "name": [
       "Mega-Grandstone"
      ]
-    },
-    "raw": "[LV1][LV2] When you're deploying a \"Mega-Grandstone\"-named Nexus card, this Spirit gains an extra Green symbol."
+    }
    },
    {
     "trigger": "STATIC",
@@ -11831,8 +11819,7 @@
      "color": [
       "white"
      ]
-    },
-    "raw": "[LV2] All your White Grandstone Nexuses gain an extra White symbol."
+    }
    }
   ]
  },
@@ -11967,8 +11954,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV2] {{ha|White/Blue}} This Spirit is unaffected by opposing White/Blue Spirit/Brave/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": true,
@@ -12157,8 +12143,7 @@
       "Spirit",
       "Nexus"
      ]
-    },
-    "raw": "[LV1][LV2][LV3] This Spirit is unaffected by opposing Spirit/Nexus effects."
+    }
    }
   ],
   "fxComplete": false,
@@ -12225,8 +12210,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2] {{ha|Red/Purple/White}} This Spirit is unaffected by opposing Red/Purple/White Spirit/Brave/Nexus/Magic effects."
+    }
    },
    {
     "trigger": "STATIC",
@@ -12240,8 +12224,7 @@
      "types": [
       "Ultimate"
      ]
-    },
-    "raw": "[LV1][LV2] This Spirit is unaffected by opposing Ultimate effects."
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -12373,8 +12356,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2][LV3] {{ha|Purple/Yellow/Blue}} This Spirit is unaffected by opposing Purple/Yellow/Blue Spirit/Brave/Nexus/Magic effects."
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -12558,8 +12540,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV2] {{ha|Red/Purple/White/Blue}} This Spirit is unaffected by opposing Red/Purple/White/Blue Spirit/Brave/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": true,
@@ -12700,8 +12681,7 @@
      "name": [
       "Mega-Grandstone"
      ]
-    },
-    "raw": "[LV1][LV2] When you're deploying a \"Mega-Grandstone\"-named Nexus card, this Spirit gains an extra Purple symbol."
+    }
    },
    {
     "trigger": "STATIC",
@@ -12719,8 +12699,7 @@
      "color": [
       "yellow"
      ]
-    },
-    "raw": "[LV2] All your Yellow Grandstone Nexuses gain an extra Yellow symbol."
+    }
    }
   ]
  },
@@ -13246,8 +13225,7 @@
       "draw": 1,
       "discard": 1
      }
-    ],
-    "raw": "[LV1][LV2] (When Summoned/Attacks) Draw a card, then discard a card from your Hand."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -13261,8 +13239,7 @@
       "draw": 1,
       "discard": 1
      }
-    ],
-    "raw": "[LV2] (Your Attack Step) All your \"WBS\"-named Spirits are treated as one level higher, and can't be destroyed by BP comparison."
+    ]
    }
   ],
   "fxComplete": false,
@@ -17758,8 +17735,7 @@
      "types": [
       "Ultimate"
      ]
-    },
-    "raw": "[LV1][LV2][LV3] Give every Spirit you control the effect: {{ha|Red}} - This Spirit is unaffected by opposing Red Spirit/Brave/Nexus/Magic effects."
+    }
    },
    {
     "trigger": "STATIC",
@@ -17780,8 +17756,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV2][LV3] This Spirit is unaffected by opposing Ultimate effects."
+    }
    }
   ],
   "fxComplete": true,
@@ -17888,8 +17863,7 @@
       "Spirit",
       "Nexus"
      ]
-    },
-    "raw": "[LV1][LV2][LV3] This Spirit is unaffected by opposing Spirit/Nexus effects."
+    }
    }
   ],
   "fxComplete": false,
@@ -17962,8 +17936,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2][LV3] {{ha|Purple/White/Blue}} This Spirit is unaffected by opposing Purple/White/Blue Spirit/Brave/Nexus/Magic effects."
+    }
    },
    {
     "trigger": "OPP_ATTACKS",
@@ -19020,8 +18993,7 @@
      "types": [
       "Nexus"
      ]
-    },
-    "raw": "[LV1][LV2][LV3] This Spirit is unaffected by opposing Nexus effects."
+    }
    }
   ],
   "fxComplete": false,
@@ -20545,8 +20517,7 @@
      "types": [
       "Nexus"
      ]
-    },
-    "raw": "[LV1][LV2][LV3] This Spirit is unaffected by opposing Nexus effects."
+    }
    }
   ],
   "fxComplete": false,

@@ -868,8 +868,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2] {{ha|Purple/White}} This Spirit is unaffected by opposing Purple/White Spirit/Brave/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": false,
@@ -1743,8 +1742,7 @@
     "if": {
      "attackStep": true,
      "oppTurn": false
-    },
-    "raw": "Revive Main - (Once per Turn: Same Name) You can deploy this card from Soul State."
+    }
    },
    {
     "trigger": "LIFE_UP",

@@ -141,8 +141,7 @@
      "family": [
       "Primordial"
      ]
-    },
-    "raw": "[LV1][LV2] When your \"Primordial\" family Nexuses are destroyed by your effect, by destroying this Spirit, one of those Nexuses remains on the Field, in the same condition."
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -797,8 +796,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV2] {{ua|Red/Purple}} This Spirit is unaffected by opposing Red/Purple Spirit/Ultimate/Nexus/Magic effects."
+    }
    }
   ]
  },

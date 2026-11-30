@@ -242,8 +242,7 @@
       "n": 1,
       "to": "self"
      }
-    ],
-    "raw": "[LV1][LV2] (When Battles) When only the opposing Spirit is destroyed by comparing BP, put a core from the Void to this Spirit."
+    ]
    },
    {
     "trigger": "BATTLE_WIN",
@@ -255,8 +254,7 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ],
-    "raw": "[LV2] (When Battles) When only the opposing Spirit is destroyed by comparing BP, exhaust an opposing Spirit."
+    ]
    }
   ],
   "fxComplete": true
@@ -304,8 +302,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2] Armor : Yellow - This Spirit is unaffected by opposing Spirit/Nexus/Magic effects of the stated color."
+    }
    }
   ],
   "fxComplete": true
@@ -354,8 +351,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2] {{armor|Red/White}} This Spirit is unaffected by opposing Red/White Spirit/Nexus/Magic effects."
+    }
    },
    {
     "trigger": "STATIC",
@@ -379,8 +375,7 @@
      "color": [
       "green"
      ]
-    },
-    "raw": "[LV2] Give all your Green Spirits: {{armor|Red/White}}."
+    }
    }
   ],
   "fxComplete": true

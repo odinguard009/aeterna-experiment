@@ -42,8 +42,7 @@
       "Spirit",
       "Brave"
      ]
-    },
-    "raw": "[LV2] This exhausted Spirit is unaffected by opposing Spirit/Brave effects."
+    }
    }
   ],
   "fxComplete": true
@@ -628,8 +627,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2] {{ha|Purple/White}} This Spirit is unaffected by opposing Purple/White Spirit/Brave/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": false,
@@ -766,8 +764,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV2] {{ha|Purple/Blue}} This Spirit is unaffected by opposing Purple/Blue Spirit/Brave/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": false,
@@ -944,8 +941,7 @@
     "if": {
      "step": "MAIN",
      "oppTurn": false
-    },
-    "raw": "[LV1][LV2] The cores on this Spirit can't be removed by the opponent."
+    }
    }
   ]
  },
@@ -1415,8 +1411,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV2][LV3] {{ha|Purple/White/Yellow}} This Spirit is unaffected by opposing Purple/White/Yellow Spirit/Brave/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": false,
@@ -1540,8 +1535,7 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    },
-    "raw": "[LV1][LV2][LV3] {{ha|∞}} This Spirit is unaffected by opposing Spirit/Brave/Nexus/Magic effects of the same color as the symbols on the opposing Field."
+    }
    }
   ],
   "fxComplete": false,

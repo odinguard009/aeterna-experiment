@@ -31,8 +31,7 @@
      "blue"
     ],
     "symbol": true,
-    "color": true,
-    "raw": "[LV1] This Spirit's color and symbol are also treated as Blue."
+    "color": true
    },
    {
     "trigger": "STATIC",
@@ -46,8 +45,7 @@
      "red"
     ],
     "symbol": true,
-    "color": true,
-    "raw": "[LV2][LV3] This Spirit's color and symbol are also treated as Red."
+    "color": true
    }
   ]
  }

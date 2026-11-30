@@ -1833,8 +1833,7 @@
     "to": "self",
     "lv": [
      1
-    ],
-    "raw": "[LV1] This Spirit can't attack."
+    ]
    }
   ],
   "fxComplete": true,
@@ -11780,8 +11779,7 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ],
-    "raw": "[LV1-2] (During Attack) When the opposing Life is reduced, you can target an opposing Spirit. Exhaust it."
+    ]
    },
    {
     "trigger": "ALLY_BATTLE_END",
@@ -11797,8 +11795,7 @@
       "kind": "spirit",
       "exhaustedOnly": true
      }
-    ],
-    "raw": "[LV2] (During Attack) At the end of battle, you can target an opposing exhausted Spirit. Return it to the Hand."
+    ]
    }
   ]
  },
@@ -11930,8 +11927,7 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ],
-    "raw": "[LV1-2] (Your Attack Step) When your Spirit is blocked, you can target an opposing Spirit. Exhaust it."
+    ]
    },
    {
     "trigger": "EXHAUSTED_FX",
@@ -11944,8 +11940,7 @@
       "n": 2000,
       "to": "pick"
      }
-    ],
-    "raw": "[LV2] (Your Attack Step) When your Spirit or the opposing Spirit is exhausted by your effect, target one of your Spirits. During this battle, it gains +2000 BP."
+    ]
    }
   ]
  },
@@ -12149,8 +12144,7 @@
     "to": "self",
     "lv": [
      2
-    ],
-    "raw": "[LV2] {{Camou|1}} When the opponent would target this Spirit with a Spirit effect, unless they pay one cost, they can't target it."
+    ]
    }
   ]
  },
@@ -12506,8 +12500,7 @@
     "to": "self",
     "lv": [
      2
-    ],
-    "raw": "[LV2] {{Camou|1}} When the opponent would target this Spirit with a Spirit effect, unless they pay one cost, they can't target it."
+    ]
    }
   ]
  },
@@ -14816,8 +14809,7 @@
       "n": 1,
       "to": "anySpirit"
      }
-    ],
-    "raw": "[LV1-2] (Opposing Turn) When your Green Spirits are depleted by an opposing effect, besides the depleted Spirits, target one of your Spirits. Put a core from the Void to it."
+    ]
    },
    {
     "trigger": "ALLY_SUMMONED",
@@ -14834,8 +14826,7 @@
       "do": "VOID_TO_TRASH",
       "n": 1
      }
-    ],
-    "raw": "[LV2] (Your Turn) (Once Per Turn) When your Spirits are summoned using Legacy, put a core from the Void to your Trash."
+    ]
    }
   ]
  },
@@ -16428,8 +16419,7 @@
       "do": "SYMBOL_PLUS",
       "n": 1
      }
-    ],
-    "raw": "[LV1-2] (During Attack) {{Invoke|Flash}} (Once Per Turn) Exhaust one of your Spirits with Current ▶ During this battle, this Spirit gains an extra Green symbol."
+    ]
    },
    {
     "trigger": "ALLY_BLOCKED",
@@ -16449,8 +16439,7 @@
        "costLe": 5
       }
      }
-    ],
-    "raw": "[LV2] (True Release) (Your Attack Step) (Once Per Turn) When your Spirit with two or more symbols is blocked, you can refresh all your Cost 5 or less Spirits."
+    ]
    }
   ]
  },
@@ -16509,8 +16498,7 @@
      {
       "do": "REFRESH_SPIRIT"
      }
-    ],
-    "raw": "[LV1-2] (When Attacks) (Once Per Turn) You can target an opposing Spirit. Exhaust it. Then, you can target one of your Spirits. Refresh it."
+    ]
    },
    {
     "trigger": "EXHAUSTED_FX",
@@ -16525,8 +16513,7 @@
       "n": 1,
       "exhaustedOnly": true
      }
-    ],
-    "raw": "[LV2] (Your Turn) (Once Per Turn) When Spirits you or the opponent controls are exhausted by your effect, you can target an opposing exhausted Spirit. Heavy exhaust it."
+    ]
    }
   ]
  },
@@ -17067,8 +17054,7 @@
       },
       "rest": "bottom"
      }
-    ],
-    "raw": "[LV1-2] (When Summoned) You can reveal three cards from your decktop. Among them, add every \"Cyantree\" family Nexus card to the Hand. Return any remaining cards to the deckbottom in any order."
+    ]
    },
    {
     "trigger": "EXHAUSTED_FX",
@@ -17092,8 +17078,7 @@
       "do": "DESTROY",
       "costLeSubj": true
      }
-    ],
-    "raw": "[LV2] (True Release) (Either Attack Step) (Once Per Turn) When your \"Cyantree\" family Spirit that is originally Nexus exhausts, you can target an opposing Spirit with a cost equal or inferior to that Spirit's. Destroy it."
+    ]
    }
   ]
  },
@@ -17295,8 +17280,7 @@
     "to": "self",
     "lv": [
      1
-    ],
-    "raw": "[LV1] This Spirit can't attack."
+    ]
    },
    {
     "trigger": "DESTROYED",
@@ -19471,8 +19455,7 @@
       "do": "REFRESH_SPIRIT",
       "self": true
      }
-    ],
-    "raw": "[LV1-2] (When Blocks) (Once Per Turn) This Spirit can refresh."
+    ]
    },
    {
     "trigger": "BATTLE_WIN",
@@ -19486,8 +19469,7 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ],
-    "raw": "[LV2] (True Release) (During Block) (Once Per Turn) When only the opposing Spirit is destroyed via BP comparison, put a core from the Void to your Reserve."
+    ]
    }
   ]
  },
@@ -20352,8 +20334,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[LV1][LV2] If you control no \"Wailwraith\" family Spirits, this Spirit can't attack."
+    ]
    }
   ],
   "fxComplete": true,
@@ -22546,8 +22527,7 @@
      "types": [
       "Magic"
      ]
-    },
-    "raw": "[LV1-2] This Nexus can't be targeted by opposing Magic effects."
+    }
    },
    {
     "trigger": "ACTIVATE",
@@ -24516,8 +24496,7 @@
     },
     "lv": [
      2
-    ],
-    "raw": "[LV2] Give all your White Spirits: \"{{Camou|1}} When the opponent would target this Spirit with a Spirit effect, unless they pay one cost, they can't target it.\""
+    ]
    }
   ]
  },
@@ -24778,8 +24757,7 @@
       "do": "REFRESH_SPIRIT",
       "self": true
      }
-    ],
-    "raw": "[LV1-2] (Your Attack Step) (Once Per Turn) When opposing 2000 BP or less Spirits are destroyed, refresh this Spirit."
+    ]
    },
    {
     "trigger": "ALLY_BLOCKED",
@@ -24801,8 +24779,7 @@
       "zeroDestroy": true,
       "blockerOnly": true
      }
-    ],
-    "raw": "[LV2] (True Release) (Your Attack Step) When your \"Wailwraith\"/\"Hexcraft\" family Spirit is blocked, target an opposing blocking Spirit. During this turn, give it -4000 BP. Then, if it has 0 BP, destroy it."
+    ]
    }
   ],
   "mechanics": [
@@ -25587,8 +25564,7 @@
        ]
       }
      }
-    ],
-    "raw": "[LV1][LV2] (Either Attack Step) {{Invoke|Flash}} (Once Per Turn) Target one of your \"Kamen Rider Zangetsu\". Send a core, besides (Soul Core), from this Spirit to it, and during this battle, it gains +3000 BP."
+    ]
    },
    {
     "trigger": "ACTIVATE",
@@ -25615,8 +25591,7 @@
        ]
       }
      }
-    ],
-    "raw": "[LV2] (Either Attack Step) {{Invoke|Flash}} (Once Per Turn) Target one of your \"Kamen Rider Baron\". Send a core, besides (Soul Core), from this Spirit to it, and during this battle, it gains +3000 BP."
+    ]
    }
   ],
   "fxComplete": true,
@@ -26633,8 +26608,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[LV2] {{F Change|\"Nox\" & Cost 6}} {{Invoke|Main}} Return this exhausted Spirit to the Hand, and you must summon a Cost 6 \"Nox\" with a different name from your Hand, without paying the cost. You can only use this effect of the same card name once per turn."
+    ]
    },
    {
     "trigger": "ACTIVATE",
@@ -30614,8 +30588,7 @@
        ]
       }
      }
-    ],
-    "raw": "[LV1][LV2] (When Attacks/Blocks) You can use the Flash effect of a \"RYUKI\" family Magic card from your Hand, without paying the cost."
+    ]
    },
    {
     "trigger": "MAGIC_USED",
@@ -30634,8 +30607,7 @@
       "do": "CANT_BE_BLOCKED_BY",
       "all": true
      }
-    ],
-    "raw": "[LV2] (True Release) (During Attack) (Once Per Turn) When you use a Magic card, during this battle, this Spirit can't be blocked."
+    ]
    }
   ],
   "fxComplete": true,
@@ -30696,8 +30668,7 @@
       "self": true,
       "battle": true
      }
-    ],
-    "raw": "(Legacy) When you would activate Form Change, if your Life or the opposing Life is three or less, this card in Hand can become Cost 5."
+    ]
    },
    {
     "trigger": "BLOCKS",
@@ -30714,8 +30685,7 @@
       "self": true,
       "battle": true
      }
-    ],
-    "raw": "[LV1-2] Level Up (When Attacks/Blocks) If this is the first attack/block of the turn, during this battle, this Spirit is treated as LV2."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -30907,8 +30877,7 @@
     "attackingOnly": true,
     "lv": [
      2
-    ],
-    "raw": "[Team: Red Stella]"
+    ]
    }
   ],
   "fxComplete": true,
@@ -31296,8 +31265,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[Team: Red Stella]"
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -32102,8 +32070,7 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": false
-    },
-    "raw": "[Team: Green Wave]"
+    }
    }
   ],
   "fxComplete": true,
@@ -32154,8 +32121,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[Team: Green Wave]"
+    ]
    },
    {
     "trigger": "BLOCKS",
@@ -32225,8 +32191,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[Teams: Green Wave/Twilight Gothic]"
+    ]
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -32507,8 +32472,7 @@
       "do": "EXHAUST_OPP",
       "n": 2
      }
-    ],
-    "raw": "[LV1-2] (During Attack) When blocked, you can target two opposing Spirits. Exhaust them."
+    ]
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -32531,8 +32495,7 @@
        }
       ]
      }
-    ],
-    "raw": "[LV2] (During Attack) When this Spirit's attack reduces the opposing Life, if you pay two costs, the opponent returns a card from their Hand to the deckbottom."
+    ]
    }
   ]
  },
@@ -33006,8 +32969,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[Team: Yellow Rise]"
+    ]
    },
    {
     "trigger": "BLOCKS",
@@ -33553,8 +33515,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[Teams: Blue Beat/Pretty Animals]"
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -34113,8 +34074,7 @@
     "per": {
      "type": "Spirit",
      "team": "Blue Beat"
-    },
-    "raw": "[Team: Blue Beat]"
+    }
    }
   ],
   "fxComplete": true,
@@ -34389,8 +34349,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[Team: Green Wave]"
+    ]
    },
    {
     "trigger": "END_STEP",
@@ -34650,8 +34609,7 @@
     },
     "if": {
      "oppTurn": true
-    },
-    "raw": "[Team: Blue Beat]"
+    }
    }
   ]
  },
@@ -35378,8 +35336,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[Team: Red Stella]"
+    ]
    },
    {
     "trigger": "ALLY_BLOCKED",
@@ -35857,8 +35814,7 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": false
-    },
-    "raw": "[Team: Blue Beat]"
+    }
    }
   ]
  },
@@ -35942,8 +35898,7 @@
     "per": {
      "type": "Spirit",
      "team": "Blue Beat"
-    },
-    "raw": "[Team: Blue Beat]"
+    }
    }
   ],
   "fxComplete": true,
@@ -42297,8 +42252,7 @@
     "attackingOnly": true,
     "lv": [
      2
-    ],
-    "raw": "[LV1][LV2] {{F Change|\"Zeztz\" & Cost 4}} {{Invoke|Main}} Return this exhausted Spirit to the Hand, and you must summon a Cost 4 \"Zeztz\" with a different name from your Hand, without paying the cost. You can only use this effect of the same card name once per turn."
+    ]
    }
   ],
   "fxComplete": true,
@@ -43767,8 +43721,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[Team: Yellow Rise]"
+    ]
    },
    {
     "trigger": "END_STEP",
@@ -43849,8 +43802,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[Team: Yellow Rise]"
+    ]
    },
    {
     "trigger": "ACTIVATE",
@@ -45691,8 +45643,7 @@
       "do": "VOID_TO_TRASH",
       "n": 1
      }
-    ],
-    "raw": "[LV1-2] (When Deployed) If the opponent controls three or more exhausted Spirits, put a core from the Void to your Trash."
+    ]
    },
    {
     "trigger": "ALLY_DIED",
@@ -45717,8 +45668,7 @@
       },
       "n": 1
      }
-    ],
-    "raw": "[LV2] (Either Attack Step) When your \"Abyssen\" family Spirits are destroyed, you can exhaust this Nexus. If exhausted, you can target an opposing Cost 4 or less Spirit. Exhaust it."
+    ]
    }
   ]
  },

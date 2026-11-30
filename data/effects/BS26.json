@@ -224,8 +224,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2] {{ua|Red}} This Spirit is unaffected by opposing Red Spirit/Ultimate/Nexus/Magic effects."
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -272,8 +271,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2][LV3] {{ua|Green/White}} This Spirit is unaffected by opposing Green/White Spirit/Ultimate/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": false,
@@ -390,8 +388,7 @@
      3,
      4,
      5
-    ],
-    "raw": "[Summon Condition: You control one or more Cost 1 or higher Spirits]"
+    ]
    }
   ],
   "fxComplete": true
@@ -468,8 +465,7 @@
     "lv": [
      3,
      4
-    ],
-    "raw": "[Summon Condition: You control one or more Cost 1 or higher Spirits]"
+    ]
    }
   ],
   "fxComplete": true
@@ -599,8 +595,7 @@
      3,
      4,
      5
-    ],
-    "raw": "[Summon Condition: You control one or more Cost 1 or higher Spirits]"
+    ]
    }
   ],
   "fxComplete": true
@@ -643,8 +638,7 @@
      3,
      4,
      5
-    ],
-    "raw": "[Summon Condition: You control one or more Cost 1 or higher Spirits]"
+    ]
    },
    {
     "trigger": "ATTACKS",

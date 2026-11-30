@@ -1293,8 +1293,7 @@
     "symbol": true,
     "colors": [
      "red"
-    ],
-    "raw": "[LV1][LV2] This Nexus' symbol is also treated as Red."
+    ]
    },
    {
     "trigger": "ACTIVATE",
@@ -1431,8 +1430,7 @@
     "symbol": true,
     "colors": [
      "purple"
-    ],
-    "raw": "[LV1][LV2] This Nexus' symbol is also treated as Purple."
+    ]
    },
    {
     "trigger": "ACTIVATE",

@@ -117,8 +117,7 @@
        }
       ]
      }
-    ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) You can target and attack an opposing Spirit/Ultimate."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -132,8 +131,7 @@
      {
       "do": "ATTACK_SPIRIT"
      }
-    ],
-    "raw": "[LV2][LV3] (When Attacks) At the end of battle, send an opposing Life to the Reserve."
+    ]
    }
   ],
   "fxComplete": true
@@ -623,8 +621,7 @@
      "types": [
       "Magic"
      ]
-    },
-    "raw": "[LV2] This Spirit is unaffected by opposing Magic effects."
+    }
    }
   ],
   "fxComplete": false,
@@ -743,8 +740,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2] {{ua|Red/Purple/Blue}} This Spirit is unaffected by opposing Red/Purple/Blue Spirit/Ultimate/Nexus/Magic effects."
+    }
    },
    {
     "trigger": "ALLY_SUMMONED",

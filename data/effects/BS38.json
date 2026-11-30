@@ -223,8 +223,7 @@
      1,
      2,
      3
-    ],
-    "raw": "[LV1][LV2][LV3] Curse (When Attacks) Destroy an opposing Spirit that blocked when the battle resolves at the end of battle."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -239,8 +238,7 @@
       "state": "exhausted",
       "kind": "spirit"
      }
-    ],
-    "raw": "[LV2][LV3] (When Attacks) This Spirit can target and attack an opposing exhausted Spirit."
+    ]
    }
   ],
   "fxComplete": true
@@ -435,8 +433,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2][LV3] {{ua|Purple/White/Yellow/Blue}} This Spirit is unaffected by opposing Purple/White/Yellow/Blue Spirit/Ultimate/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": false,
@@ -469,8 +466,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2] {{ua|Purple/Yellow}} This Spirit is unaffected by opposing Purple/Yellow Spirit/Ultimate/Nexus/Magic effects."
+    }
    },
    {
     "trigger": "STATIC",
@@ -487,8 +483,7 @@
     ],
     "if": {
      "sealed": true
-    },
-    "raw": "During Seal [LV2] Give all your \"God-King\"/\"Ten Crown\" family Spirits +5000 BP."
+    }
    }
   ],
   "fxComplete": true
@@ -847,8 +842,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV3][LV4] {{ua|Red/Green/White}} This Ultimate is unaffected by opposing Red/Green/White Spirit/Ultimate/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": false,
@@ -1264,8 +1258,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV2] {{ua|Purple}} This Spirit is unaffected by opposing Purple Spirit/Ultimate/Nexus/Magic effects."
+    }
    },
    {
     "trigger": "BLOCKS",

@@ -175,8 +175,7 @@
      "yellow",
      "blue"
     ],
-    "symbol": true,
-    "raw": "[LV1][LV2] The Spirit's symbol is also treated as Red/Green/White/Yellow/Blue."
+    "symbol": true
    },
    {
     "trigger": "STATIC",
@@ -268,8 +267,7 @@
      "red",
      "white"
     ],
-    "symbol": true,
-    "raw": "[LV2][LV3] This Spirit's symbol is also treated as Red/White."
+    "symbol": true
    }
   ]
  },
@@ -534,8 +532,7 @@
      "green",
      "yellow",
      "blue"
-    ],
-    "raw": "[LV1][LV2] This Nexus's symbol is also treated as Red/Purple/Green/Yellow/Blue."
+    ]
    },
    {
     "trigger": "ACTIVATE",
@@ -567,8 +564,7 @@
     "to": "self",
     "lv": [
      2
-    ],
-    "raw": "Grand Field [LV2] Fulfill one symbol color for the conditions of your Six Heaven Rush/Six Heaven Rebirth."
+    ]
    }
   ]
  },

@@ -576,8 +576,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2] {{Armor|Red}} This Spirit is unaffected by opposing Spirit/Nexus/Magic effects of the specified color."
+    }
    }
   ],
   "fxComplete": true
@@ -649,8 +648,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2] Armor : Red - This Spirit is unaffected by opposing Spirit/Nexus/Magic effects of the stated color."
+    }
    },
    {
     "trigger": "BLOCKS",
@@ -690,8 +688,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1] Armor : Purple - This Spirit is unaffected by opposing Spirit/Nexus/Magic effects of the stated color."
+    }
    },
    {
     "trigger": "STATIC",
@@ -711,8 +708,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV2] Armor : Red/Purple/Green - This Spirit is unaffected by opposing Spirit/Nexus/Magic effects of the stated colors."
+    }
    }
   ],
   "fxComplete": true
@@ -850,8 +846,7 @@
      "color": "yellow"
     },
     "color": "yellow",
-    "n": 1,
-    "raw": "[LV2][LV3] Give all your Yellow Spirit cards in Hand an extra reduction symbol."
+    "n": 1
    }
   ]
  },
@@ -957,8 +952,7 @@
        "family": "Imaginary Beast"
       }
      }
-    ],
-    "raw": "[LV1][LV2][LV3] (When Destroyed) Gain 1 core in your Reserve for each \"Imaginary Beast\" spirit you control."
+    ]
    },
    {
     "trigger": "DESTROYED",
@@ -975,8 +969,7 @@
        "type": "Spirit"
       }
      }
-    ],
-    "raw": "[LV2][LV3] (When Destroyed) Draw 1 card for each \"Imaginary Beast\" spirit you control."
+    ]
    }
   ]
  },
@@ -1098,8 +1091,7 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ],
-    "raw": "[LV1][LV2] (Either Attack Step) When your Yellow Spirits are destroyed, put a core from the Void to your Reserve."
+    ]
    },
    {
     "trigger": "ALLY_DIED",
@@ -1117,8 +1109,7 @@
       "do": "DRAW",
       "n": 1
      }
-    ],
-    "raw": "[LV2] (Either Attack Step) When your Yellow Spirits are destroyed, draw a card."
+    ]
    }
   ]
  },

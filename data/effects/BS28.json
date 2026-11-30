@@ -10,8 +10,7 @@
      1,
      2,
      3
-    ],
-    "raw": "[LV1][LV2][LV3] This Spirit cannot be destroyed by opposing effects."
+    ]
    }
   ]
  },
@@ -427,8 +426,7 @@
     },
     "lv": [
      2
-    ],
-    "raw": "Flash - High Speed This Spirit card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Spirit must also be from the Reserve."
+    ]
    }
   ]
  },
@@ -508,8 +506,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2] {{ua|Red/Purple/Blue}} This Spirit is unaffected by opposing Red/Purple/Blue Spirit/Ultimate/Nexus/Magic effects."
+    }
    },
    {
     "trigger": "END_STEP",
@@ -571,8 +568,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV2] {{ua|Red}} This Spirit is unaffected by opposing Red Spirit/Ultimate/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": false,
@@ -970,8 +966,7 @@
     ],
     "if": {
      "step": "MAIN"
-    },
-    "raw": "[Summon Condition: You control one or more Red/Blue Spirits]"
+    }
    }
   ],
   "fxComplete": true
@@ -1046,8 +1041,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[LV1][LV2] Your Hand is unaffected by opposing effects."
+    ]
    }
   ],
   "fxComplete": false,

@@ -74,8 +74,7 @@
      1,
      2,
      3
-    ],
-    "raw": "[LV1][LV2][LV3] Flash Awaken - You can put any number of cores from Spirits you control to this Spirit."
+    ]
    }
   ],
   "fxComplete": true
@@ -394,8 +393,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV2] {{Armor|Blue}} This Spirit is unaffected by opposing Blue Spirit/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": true
@@ -497,8 +495,7 @@
      "family": [
       "Machine Beast"
      ]
-    },
-    "raw": "[LV1][LV2] Give all your \"Machine Beast\" family Spirits: \"{{Armor|Red/Blue}} This Spirit is unaffected by opposing Red/Blue Spirit/Nexus/Magic effects.\""
+    }
    },
    {
     "trigger": "BLOCKS",
@@ -744,8 +741,7 @@
     ],
     "match": {
      "color": "blue"
-    },
-    "raw": "[LV1][LV2] Your Blue Nexuses can't be destroyed by opposing Spirit/Brave/Nexus/Magic effects."
+    }
    }
   ]
  },
@@ -767,8 +763,7 @@
      1,
      2,
      3
-    ],
-    "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard a number of cards from the opposing decktop equal to this Spirit's LV."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -782,8 +777,7 @@
       "do": "ASSAULT",
       "n": 1
      }
-    ],
-    "raw": "[LV2][LV3] (When Attacks) You can refresh this Spirit by exhausting a Nexus, up to 1 times per turn."
+    ]
    }
   ],
   "fxComplete": true
@@ -1192,8 +1186,7 @@
       "n": 1,
       "to": "subject"
      }
-    ],
-    "raw": "[LV1][LV2] (Opposing Attack Step) When your Spirit with no printed effects blocks, put a core from the Void to that Spirit."
+    ]
    },
    {
     "trigger": "OPP_ATTACKS",
@@ -1212,8 +1205,7 @@
        "noText": true
       }
      }
-    ],
-    "raw": "[LV2] (Opposing Attack Step) When an opposing Spirit attacks, refresh every Spirit with no printed effects you control."
+    ]
    }
   ]
  },

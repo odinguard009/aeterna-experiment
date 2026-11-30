@@ -31,8 +31,7 @@
     },
     "if": {
      "selfExhausted": true
-    },
-    "raw": "[LV2] This exhausted Spirit is unaffected by opposing Spirit/Brave effects."
+    }
    }
   ],
   "fxComplete": true
@@ -414,8 +413,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[LV1][LV2] While your \"Birthgem Deity\"/\"Shinekind\" family Spirits are battling, the opponent can't activate Bursts."
+    ]
    }
   ]
  },
@@ -570,8 +568,7 @@
      "types": [
       "Brave"
      ]
-    },
-    "raw": "[LV1][LV2] This Spirit is unaffected by opposing Brave effects."
+    }
    },
    {
     "trigger": "OPP_DRAWS",
@@ -763,8 +760,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV2] {{ua|Purple/Yellow}} This Spirit is unaffected by opposing Purple/Yellow Spirit/Ultimate/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": true
@@ -808,8 +804,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV3] {{ua|Red/Purple/Green/Yellow}} This Spirit is unaffected by opposing Red/Purple/Green/Yellow Spirit/Ultimate/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": false,
@@ -997,8 +992,7 @@
       "n": 1,
       "to": "anyNexus"
      }
-    ],
-    "raw": "[LV1][LV2] (When Attacks) Put a core from the Void to your Nexus."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -1011,8 +1005,7 @@
       "do": "ASSAULT",
       "n": 1
      }
-    ],
-    "raw": "[LV2] (When Attacks) You can refresh this Spirit by exhausting a Nexus, up to 1 times per turn."
+    ]
    }
   ],
   "fxComplete": true
@@ -1129,8 +1122,7 @@
      "name": [
       "Pirate"
      ]
-    },
-    "raw": "[LV2] Treat the LV of all your \"Pirate\"-named Spirits as being one Lv higher."
+    }
    },
    {
     "trigger": "SUMMONED",

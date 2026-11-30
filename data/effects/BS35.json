@@ -294,8 +294,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[LV1][LV2] When you're summoning a Green “God-King” family Spirit card from your Hand, that card gets -1 cost."
+    ]
    }
   ]
  },
@@ -375,8 +374,7 @@
      "notColor": [
       "green"
      ]
-    },
-    "raw": "[LV1][LV2] When the opponent would summon any non-Green Spirit card via effects, it is summoned in exhausted condition."
+    }
    }
   ],
   "fxComplete": true
@@ -500,8 +498,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV2] {{ua|Purple/Blue}} This Spirit is unaffected by opposing Purple/Blue Spirit/Ultimate/Nexus/Magic effects."
+    }
    },
    {
     "trigger": "OPP_ATTACKS",
@@ -635,8 +632,7 @@
      "yellow"
     ],
     "symbol": true,
-    "color": true,
-    "raw": "[LV1][LV2][LV3] This Spirit's color and symbol are also treated as Green/Yellow."
+    "color": true
    },
    {
     "trigger": "ATTACKS",
@@ -1174,8 +1170,7 @@
     ],
     "braved": true,
     "braveSide": "R",
-    "optional": true,
-    "raw": "When Braved on Right (When Attacks) You can summon a \"Ninja Gale\" family Spirit card from your Hand, without paying the cost."
+    "optional": true
    },
    {
     "trigger": "ATTACKS",
@@ -1199,8 +1194,7 @@
      }
     ],
     "braved": true,
-    "braveSide": "L",
-    "raw": "When Braved on Left (When Attacks) Draw a card. Or, destroy an opposing Nexus."
+    "braveSide": "L"
    }
   ]
  },

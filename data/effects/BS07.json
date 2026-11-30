@@ -192,8 +192,7 @@
     "to": "self",
     "lv": [
      2
-    ],
-    "raw": "{{Tribute|Cost 3 or more &rarr; Trash}} After paying for the summoning cost, you must send all cores from one of your Spirits with a designated cost to the designated area."
+    ]
    }
   ],
   "fxComplete": true,
@@ -385,8 +384,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2] Armor:Blue -This Spirit is unaffected by opposing Blue Spirit/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": true
@@ -504,8 +502,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2][LV3] {{Armor|Purple/Green/White}} This Spirit is unaffected by opposing Purple/Green/White Spirit/Nexus/Magic effects."
+    }
    },
    {
     "trigger": "STATIC",
@@ -519,8 +516,7 @@
       "Vanity Deity",
       "Deified General"
      ]
-    },
-    "raw": "[LV3] All your \"Vanity Deity\"/\"Deified General\" family Spirits are treated as being on their highest Levels."
+    }
    }
   ],
   "fxComplete": true
@@ -755,8 +751,7 @@
      1,
      2,
      3
-    ],
-    "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard a number of cards from the opposing decktop equal to this Spirit's LV."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -770,8 +765,7 @@
       "costIs": 1,
       "opposing": true
      }
-    ],
-    "raw": "[LV2][LV3] (When Attacks) Destroy every opposing Cost 1 Spirit."
+    ]
    }
   ],
   "fxComplete": true

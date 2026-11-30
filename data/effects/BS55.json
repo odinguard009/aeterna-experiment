@@ -568,8 +568,7 @@
      "types": [
       "Ultimate"
      ]
-    },
-    "raw": "[LV1][LV2][LV3] Give every Spirit you control the effect: {{ha|Red}} - This Spirit is unaffected by opposing Red Spirit/Brave/Nexus/Magic effects."
+    }
    },
    {
     "trigger": "STATIC",
@@ -590,8 +589,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV2][LV3] This Spirit is unaffected by opposing Ultimate effects."
+    }
    }
   ],
   "fxComplete": true,
@@ -630,8 +628,7 @@
       "Spirit",
       "Nexus"
      ]
-    },
-    "raw": "[LV1][LV2][LV3] This Spirit is unaffected by opposing Spirit/Nexus effects."
+    }
    }
   ],
   "fxComplete": false,
@@ -667,8 +664,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2][LV3] {{ha|Purple/White/Blue}} This Spirit is unaffected by opposing Purple/White/Blue Spirit/Brave/Nexus/Magic effects."
+    }
    },
    {
     "trigger": "OPP_ATTACKS",
@@ -1062,8 +1058,7 @@
      "types": [
       "Nexus"
      ]
-    },
-    "raw": "[LV1][LV2][LV3] This Spirit is unaffected by opposing Nexus effects."
+    }
    }
   ],
   "fxComplete": false,
@@ -1706,8 +1701,7 @@
      "types": [
       "Nexus"
      ]
-    },
-    "raw": "[LV1][LV2][LV3] This Spirit is unaffected by opposing Nexus effects."
+    }
    }
   ],
   "fxComplete": false,

@@ -32,8 +32,7 @@
      1,
      2
     ],
-    "braved": true,
-    "raw": "During Brave [LV1][LV2] All your \"Astral Soul\"/ \"Astral Deity\"/ \"Galaxian\" family Spirits get +5000 BP."
+    "braved": true
    }
   ]
  },
@@ -70,8 +69,7 @@
      "white"
     ],
     "symbol": true,
-    "color": true,
-    "raw": "[LV1][LV2][LV3] This Spirit's color and symbol are also treated as White."
+    "color": true
    }
   ]
  },
@@ -100,8 +98,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2][LV3] This Spirit's color and symbol are also treated as Red."
+    }
    },
    {
     "trigger": "STATIC",
@@ -114,8 +111,7 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    },
-    "raw": "[LV1][LV2][LV3] {{ha|Red/Purple/Blue}} This Spirit is unaffected by opposing Red/Purple/Blue Spirit/Brave/Nexus/Magic effects."
+    }
    }
   ]
  },

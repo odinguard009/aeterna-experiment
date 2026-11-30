@@ -313,8 +313,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV2] {{ua|Red/Green}} This Spirit is unaffected by opposing Red/Green Spirit/Ultimate/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": false,
@@ -540,8 +539,7 @@
      "family": [
       "Scalostle"
      ]
-    },
-    "raw": "[LV2] The number of cores on your \"Scalostle\" family Spirits can't be brought to less than three by opposing effects."
+    }
    }
   ]
  },
@@ -939,8 +937,7 @@
        "prev": true
       }
      }
-    ],
-    "raw": "Flash - {{Mani|\"Contractor Nuadha\" & C4 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -968,8 +965,7 @@
        "prev": true
       }
      }
-    ],
-    "raw": "[LV1][LV2] (When Manifests/Attacks) You can destroy an opposing Spirit/Ultimate with a cost equal or inferior to this Spirit's, and when destroys, you can summon a \"Scalostle\" family Brave card from your Hand, without paying the cost."
+    ]
    }
   ]
  },
@@ -1186,8 +1182,7 @@
     "exceptFamily": [
      "Celtica",
      "Scalostle"
-    ],
-    "raw": "[LV1][LV2] Cards without \"Celtica\"/\"Scalostle\" family in either player's Trash are unaffected by effects other than this one, and their effects can't be used."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -1200,8 +1195,7 @@
     "srcFamily": [
      "Celtica",
      "Scalostle"
-    ],
-    "raw": "[LV2] For each Saga Brave you control, increase the limit of your \"Celtica\"/\"Scalostle\" family \"Cost Destruction effect\" by +1."
+    ]
    }
   ]
  },

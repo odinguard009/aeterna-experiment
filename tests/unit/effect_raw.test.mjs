@@ -36,14 +36,18 @@ ps,pairs,taken=R.map_card(c,{'(When Summoned)':{'SUMMONED'},'(When Attacks)':{'A
 });
 
 const py = (code) => JSON.parse(execFileSync('python3', ['-c', 'import sys, json; sys.path.insert(0, "tools")\nimport effect_raw as R\n' + code], { cwd: ROOT, encoding: 'utf8' }));
-const twoClause = `{'id':'T','text':'[LV1] (When Summoned) Draw a card.\\n\\n[LV2] This Spirit gets +2000 BP.','effects':[{'trigger':'SUMMONED','lv':[1],'actions':[{'do':'DRAW','n':1}]},{'trigger':'STATIC','lv':@@,'flag':'BP_PLUS'}]}`;
+const one = (lv, clauseLv) => `{'id':'T','text':'[LV${clauseLv}] (Odd Head) Draw a card from your deck.','effects':[{'trigger':'SUMMONED','lv':[${lv}],'actions':[{'do':'DRAW','n':1}]}]}`;
+const two = `{'id':'T','text':'[LV1] (Odd Head) Draw a card from your deck.\\n\\n[LV1] (Other Odd Head) Draw two cards from your deck.','effects':[{'trigger':'SUMMONED','lv':[1],'actions':[{'do':'DRAW','n':1}]},{'trigger':'ATTACKS','lv':[1],'actions':[{'do':'DRAW','n':2}]}]}`;
+const pairs = (card) => py(`c = ${card}\nps, pairs, taken = R.map_card(c, {})\nprint(json.dumps(sorted(pairs.items())))`);
 
-test('ER04 an effect no heading identifies is tied by position when effects and clauses are equally many', () => {
-  const r = py(`c = ${twoClause.replace('@@', '[2]')}\nps, pairs, taken = R.map_card(c, {'(When Summoned)': {'SUMMONED'}})\nprint(json.dumps(sorted(pairs.items())))`);
-  assert.deepEqual(r, [[0, 0], [1, 1]]);
+test('ER04 the one timed effect and the one clause nothing else claims are tied by position', () => {
+  assert.deepEqual(pairs(one(1, 1)), [[0, 0]]);
 });
 
 test('ER05 the positional tie is refused when the level markers disagree (negative case)', () => {
-  const r = py(`c = ${twoClause.replace('@@', '[1]')}\nR.POSITIONAL = True\nps, pairs, taken = R.map_card(c, {'(When Summoned)': {'SUMMONED'}})\nprint(json.dumps(sorted(pairs.items())))`);
-  assert.equal(r.some(([i]) => i === 1), false);
+  assert.deepEqual(pairs(one(1, 2)), []);
+});
+
+test('ER06 with two leftover effects and two clauses nothing is tied by position (a wrong order would pair the wrong ones)', () => {
+  assert.deepEqual(pairs(two), []);
 });

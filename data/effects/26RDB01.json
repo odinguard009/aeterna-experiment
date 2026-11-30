@@ -17,8 +17,7 @@
     "attackingOnly": true,
     "lv": [
      2
-    ],
-    "raw": "[Team: Red Stella]"
+    ]
    }
   ],
   "fxComplete": true
@@ -189,8 +188,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[Team: Red Stella]"
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -601,8 +599,7 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": false
-    },
-    "raw": "[Team: Green Wave]"
+    }
    }
   ],
   "fxComplete": true
@@ -618,8 +615,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[Team: Green Wave]"
+    ]
    },
    {
     "trigger": "BLOCKS",
@@ -654,8 +650,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[Teams: Green Wave/Twilight Gothic]"
+    ]
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -786,8 +781,7 @@
       "do": "EXHAUST_OPP",
       "n": 2
      }
-    ],
-    "raw": "[LV1-2] (During Attack) When blocked, you can target two opposing Spirits. Exhaust them."
+    ]
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -810,8 +804,7 @@
        }
       ]
      }
-    ],
-    "raw": "[LV2] (During Attack) When this Spirit's attack reduces the opposing Life, if you pay two costs, the opponent returns a card from their Hand to the deckbottom."
+    ]
    }
   ]
  },
@@ -1074,8 +1067,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[Team: Yellow Rise]"
+    ]
    },
    {
     "trigger": "BLOCKS",
@@ -1300,8 +1292,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[Teams: Blue Beat/Pretty Animals]"
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -1614,8 +1605,7 @@
     "per": {
      "type": "Spirit",
      "team": "Blue Beat"
-    },
-    "raw": "[Team: Blue Beat]"
+    }
    }
   ],
   "fxComplete": true
@@ -1759,8 +1749,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[Team: Green Wave]"
+    ]
    },
    {
     "trigger": "END_STEP",
@@ -1916,8 +1905,7 @@
     },
     "if": {
      "oppTurn": true
-    },
-    "raw": "[Team: Blue Beat]"
+    }
    }
   ]
  },
@@ -2371,8 +2359,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[Team: Red Stella]"
+    ]
    },
    {
     "trigger": "ALLY_BLOCKED",
@@ -2666,8 +2653,7 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": false
-    },
-    "raw": "[Team: Blue Beat]"
+    }
    }
   ]
  },
@@ -2724,8 +2710,7 @@
     "per": {
      "type": "Spirit",
      "team": "Blue Beat"
-    },
-    "raw": "[Team: Blue Beat]"
+    }
    }
   ],
   "fxComplete": true

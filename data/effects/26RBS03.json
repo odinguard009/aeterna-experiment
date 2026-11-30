@@ -8,8 +8,7 @@
     "to": "self",
     "lv": [
      1
-    ],
-    "raw": "[LV1] This Spirit can't attack."
+    ]
    },
    {
     "trigger": "DESTROYED",
@@ -1145,8 +1144,7 @@
       "do": "REFRESH_SPIRIT",
       "self": true
      }
-    ],
-    "raw": "[LV1-2] (When Blocks) (Once Per Turn) This Spirit can refresh."
+    ]
    },
    {
     "trigger": "BATTLE_WIN",
@@ -1160,8 +1158,7 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ],
-    "raw": "[LV2] (True Release) (During Block) (Once Per Turn) When only the opposing Spirit is destroyed via BP comparison, put a core from the Void to your Reserve."
+    ]
    }
   ]
  },
@@ -1614,8 +1611,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[LV1][LV2] If you control no \"Wailwraith\" family Spirits, this Spirit can't attack."
+    ]
    }
   ],
   "fxComplete": true
@@ -2732,8 +2728,7 @@
      "types": [
       "Magic"
      ]
-    },
-    "raw": "[LV1-2] This Nexus can't be targeted by opposing Magic effects."
+    }
    },
    {
     "trigger": "ACTIVATE",
@@ -3948,8 +3943,7 @@
     },
     "lv": [
      2
-    ],
-    "raw": "[LV2] Give all your White Spirits: \"{{Camou|1}} When the opponent would target this Spirit with a Spirit effect, unless they pay one cost, they can't target it.\""
+    ]
    }
   ]
  },
@@ -4118,8 +4112,7 @@
       "do": "REFRESH_SPIRIT",
       "self": true
      }
-    ],
-    "raw": "[LV1-2] (Your Attack Step) (Once Per Turn) When opposing 2000 BP or less Spirits are destroyed, refresh this Spirit."
+    ]
    },
    {
     "trigger": "ALLY_BLOCKED",
@@ -4141,8 +4134,7 @@
       "zeroDestroy": true,
       "blockerOnly": true
      }
-    ],
-    "raw": "[LV2] (True Release) (Your Attack Step) When your \"Wailwraith\"/\"Hexcraft\" family Spirit is blocked, target an opposing blocking Spirit. During this turn, give it -4000 BP. Then, if it has 0 BP, destroy it."
+    ]
    }
   ],
   "mechanics": [

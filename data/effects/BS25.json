@@ -170,8 +170,7 @@
     "n": 1,
     "match": {
      "type": "Ultimate"
-    },
-    "raw": "Flash - High Speed This Spirit card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Spirit must also be from the Reserve."
+    }
    }
   ]
  },
@@ -353,8 +352,7 @@
      1,
      2,
      3
-    ],
-    "raw": "[LV1][LV2][LV3] This Spirit can't be destroyed by opposing effects."
+    ]
    }
   ],
   "fxComplete": true
@@ -374,8 +372,7 @@
      "blue"
     ],
     "symbol": true,
-    "color": true,
-    "raw": "[LV1] This Spirit's color and symbol are also treated as Blue."
+    "color": true
    },
    {
     "trigger": "STATIC",
@@ -389,8 +386,7 @@
      "red"
     ],
     "symbol": true,
-    "color": true,
-    "raw": "[LV2][LV3] This Spirit's color and symbol are also treated as Red."
+    "color": true
    }
   ]
  },
@@ -440,8 +436,7 @@
      "blue"
     ],
     "symbol": true,
-    "color": true,
-    "raw": "[LV1][LV2] The color and Symbol of this Spirit is also treated as Blue."
+    "color": true
    }
   ]
  },
@@ -471,8 +466,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2][LV3] {{ua|Red/Purple}} This Spirit is unaffected by opposing Red/Purple Spirit/Ultimate/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": false,

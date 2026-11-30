@@ -471,8 +471,7 @@
        "hasSymbol": "red"
       }
      }
-    ],
-    "raw": "[LV1][LV2] (When Attacks) Put two cores from the Void to any Spirits you control. {{Rush|Red}} (While you have a Red symbol, the following effect activate next) : Ultra Clash Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
+    ]
    },
    {
     "trigger": "BATTLE_WIN",
@@ -485,8 +484,7 @@
       "do": "LIFE_TO_RESERVE",
       "n": 1
      }
-    ],
-    "raw": "[LV2] (When Attacks) When only the opposing Spirit is destroyed by comparing BP, send an opposing Life to the Reserve."
+    ]
    }
   ],
   "fxComplete": true
@@ -716,8 +714,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2][LV3] {{ha|Red/Yellow}} This Spirit is unaffected by opposing Red/Yellow Spirit/Brave/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": false,
@@ -795,8 +792,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV2] Give every Purple/White \"Proximate\"/\"Astroblazer\" family Spirit you control the effect: {{ha|Red/Purple}} This Spirit is unaffected by opposing Red/Purple Spirit/Brave/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": true,
@@ -1193,8 +1189,7 @@
     "n": 1,
     "if": {
      "oppTurn": false
-    },
-    "raw": "[LV2] All \"Astroblazer\" & \"Astral Dragon\"/\"Blade Beast\" family Spirits you control can't be returned to the hand/deck by opposing effects."
+    }
    }
   ]
  },

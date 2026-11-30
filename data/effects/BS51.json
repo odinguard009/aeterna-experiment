@@ -142,8 +142,7 @@
       "do": "DRAW",
       "n": 1
      }
-    ],
-    "raw": "[LV1][LV2] While (Soul Core) is on this Spirit, every exactly-named \"Grandwalker Dionysus\" you control is unaffected by opposing Nexus effects."
+    ]
    },
    {
     "trigger": "DESTROYED",
@@ -156,8 +155,7 @@
       "do": "DRAW",
       "n": 1
      }
-    ],
-    "raw": "[LV2] While (Soul Core) is on this Spirit, this Spirit can't attack and is unaffected by opposing effects."
+    ]
    }
   ],
   "fxComplete": false,
@@ -370,8 +368,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV2] Heavy Armor: Red/Purple - This Spirit is unaffected by opposing Red/Purple Spirit/Brave/Nexus/Magic effects."
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -444,8 +441,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2] Heavy Armor: Purple/White - This Spirit is unaffected by opposing Purple/White Spirit/Brave/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": false,
@@ -483,8 +479,7 @@
       "War Dragon",
       "Clever Machine"
      ]
-    },
-    "raw": "[LV1][LV2][LV3] This Spirit's color and symbol are also treated as Red."
+    }
    },
    {
     "trigger": "STATIC",
@@ -503,8 +498,7 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    },
-    "raw": "[LV1][LV2][LV3] Give all your \"War Dragon\"/\"Clever Machine\" family Spirits: \"{{ha|Purple/White/Blue}} - This Spirit is unaffected by opposing Purple/White/Blue Spirit/Brave/Nexus/Magic effects.\""
+    }
    }
   ],
   "fxComplete": true
@@ -534,8 +528,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2] Heavy Armor: Purple/Yellow - This Spirit is unaffected by opposing Purple/Yellow Spirit/Brave/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": false,
@@ -860,8 +853,7 @@
     "if": {
      "attackStep": true,
      "oppTurn": false
-    },
-    "raw": "This card has \"Celeste\" family."
+    }
    }
   ]
  },

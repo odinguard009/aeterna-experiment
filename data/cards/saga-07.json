@@ -1088,8 +1088,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[LV1][LV2] When you're summoning a Green “God-King” family Spirit card from your Hand, that card gets -1 cost."
+    ]
    }
   ]
  },
@@ -1254,8 +1253,7 @@
      "notColor": [
       "green"
      ]
-    },
-    "raw": "[LV1][LV2] When the opponent would summon any non-Green Spirit card via effects, it is summoned in exhausted condition."
+    }
    }
   ],
   "fxComplete": true,
@@ -1761,8 +1759,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV2] {{ua|Purple/Blue}} This Spirit is unaffected by opposing Purple/Blue Spirit/Ultimate/Nexus/Magic effects."
+    }
    },
    {
     "trigger": "OPP_ATTACKS",
@@ -2031,8 +2028,7 @@
      "yellow"
     ],
     "symbol": true,
-    "color": true,
-    "raw": "[LV1][LV2][LV3] This Spirit's color and symbol are also treated as Green/Yellow."
+    "color": true
    },
    {
     "trigger": "ATTACKS",
@@ -3452,8 +3448,7 @@
     ],
     "braved": true,
     "braveSide": "R",
-    "optional": true,
-    "raw": "When Braved on Right (When Attacks) You can summon a \"Ninja Gale\" family Spirit card from your Hand, without paying the cost."
+    "optional": true
    },
    {
     "trigger": "ATTACKS",
@@ -3477,8 +3472,7 @@
      }
     ],
     "braved": true,
-    "braveSide": "L",
-    "raw": "When Braved on Left (When Attacks) Draw a card. Or, destroy an opposing Nexus."
+    "braveSide": "L"
    }
   ]
  },
@@ -5574,8 +5568,7 @@
       "God-King",
       "Ten Crown"
      ]
-    },
-    "raw": "[LV1][LV2][LV3] All your \"God-King\"/\"Ten Crown\" family Spirits can't be returned to the Hand/Deck by opposing effects."
+    }
    },
    {
     "trigger": "ATTACKS",
@@ -6819,8 +6812,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2][LV3] {{ha|Red/Yellow}} This Spirit is unaffected by opposing Red/Yellow Spirit/Brave/Nexus/Magic effects."
+    }
    },
    {
     "trigger": "OPP_START_ATTACK",
@@ -7901,8 +7893,7 @@
      }
     ],
     "braved": true,
-    "braveSide": "R",
-    "raw": "When Braved on Right (When Attacks) Draw a card."
+    "braveSide": "R"
    },
    {
     "trigger": "ATTACKS",
@@ -7914,8 +7905,7 @@
      }
     ],
     "braved": true,
-    "braveSide": "L",
-    "raw": "When Braved on Left (When Attacks) Put a core from the Void to any of your Spirits."
+    "braveSide": "L"
    }
   ],
   "fxComplete": true,
@@ -8296,8 +8286,7 @@
      }
     ],
     "braved": true,
-    "braveSide": "R",
-    "raw": "When Braved on Right (When Attacks) Draw two cards. Then, discard two cards from your Hand."
+    "braveSide": "R"
    },
    {
     "trigger": "ATTACKS",
@@ -8309,8 +8298,7 @@
      }
     ],
     "braved": true,
-    "braveSide": "L",
-    "raw": "When Braved on Left (When Attacks) Target an opposing Spirit. During this turn, that Spirit can't block."
+    "braveSide": "L"
    }
   ]
  },
@@ -9016,8 +9004,7 @@
      "colors": [
       "purple"
      ]
-    },
-    "raw": "[LV3] {{uha|Purple}} This Spirit is unaffected by opposing Purple effects."
+    }
    }
   ],
   "fxComplete": false,
@@ -9536,8 +9523,7 @@
        }
       ]
      }
-    ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) You can target and attack an opposing Spirit/Ultimate."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -9551,8 +9537,7 @@
      {
       "do": "ATTACK_SPIRIT"
      }
-    ],
-    "raw": "[LV2][LV3] (When Attacks) At the end of battle, send an opposing Life to the Reserve."
+    ]
    }
   ],
   "fxComplete": true,
@@ -11107,8 +11092,7 @@
      "types": [
       "Magic"
      ]
-    },
-    "raw": "[LV2] This Spirit is unaffected by opposing Magic effects."
+    }
    }
   ],
   "fxComplete": false,
@@ -11370,8 +11354,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2] {{ua|Red/Purple/Blue}} This Spirit is unaffected by opposing Red/Purple/Blue Spirit/Ultimate/Nexus/Magic effects."
+    }
    },
    {
     "trigger": "ALLY_SUMMONED",
@@ -14043,8 +14026,7 @@
      1,
      2,
      3
-    ],
-    "raw": "[LV1][LV2][LV3] Curse (When Attacks) Destroy an opposing Spirit that blocked when the battle resolves at the end of battle."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -14059,8 +14041,7 @@
       "state": "exhausted",
       "kind": "spirit"
      }
-    ],
-    "raw": "[LV2][LV3] (When Attacks) This Spirit can target and attack an opposing exhausted Spirit."
+    ]
    }
   ],
   "fxComplete": true,
@@ -14648,8 +14629,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2][LV3] {{ua|Purple/White/Yellow/Blue}} This Spirit is unaffected by opposing Purple/White/Yellow/Blue Spirit/Ultimate/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": false,
@@ -14749,8 +14729,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2] {{ua|Purple/Yellow}} This Spirit is unaffected by opposing Purple/Yellow Spirit/Ultimate/Nexus/Magic effects."
+    }
    },
    {
     "trigger": "STATIC",
@@ -14767,8 +14746,7 @@
     ],
     "if": {
      "sealed": true
-    },
-    "raw": "During Seal [LV2] Give all your \"God-King\"/\"Ten Crown\" family Spirits +5000 BP."
+    }
    }
   ],
   "fxComplete": true,
@@ -16043,8 +16021,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV3][LV4] {{ua|Red/Green/White}} This Ultimate is unaffected by opposing Red/Green/White Spirit/Ultimate/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": false,
@@ -17767,8 +17744,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV2] {{ua|Purple}} This Spirit is unaffected by opposing Purple Spirit/Ultimate/Nexus/Magic effects."
+    }
    },
    {
     "trigger": "BLOCKS",
@@ -20464,8 +20440,7 @@
     "lv": [
      2
     ],
-    "braved": true,
-    "raw": "When Braved [LV2] This Spirit gains +5000 BP."
+    "braved": true
    }
   ]
  },
@@ -20913,8 +20888,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV2][LV3] {{ua|Red/Green}} This Spirit is unaffected by opposing Red/Green Spirit/Ultimate/Nexus/Magic effects."
+    }
    },
    {
     "trigger": "ALLY_BLOCKS",
@@ -21055,8 +21029,7 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ],
-    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Return an opposing Spirit to the Hand."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -21071,8 +21044,7 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ],
-    "raw": "During Seal [LV2][LV3] (Opposing Attack Step) When cards are discarded from your deck, for each two Spirit cards discarded, return an opposing Spirit/Ultimate to the Hand."
+    ]
    }
   ],
   "fxComplete": false,
@@ -21834,8 +21806,7 @@
      "green"
     ],
     "symbol": true,
-    "color": true,
-    "raw": "[LV2][LV3] This Spirit's color and symbol are also treated as Green."
+    "color": true
    }
   ]
  },
@@ -23831,8 +23802,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV2] {{ua|Green/White}} This Spirit is unaffected by opposing Green/White Spirit/Ultimate/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": true,
@@ -23896,8 +23866,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV2][LV3] {{ua|Purple/Green}} This Spirit is unaffected by opposing Purple/Green Spirit/Ultimate/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": false,

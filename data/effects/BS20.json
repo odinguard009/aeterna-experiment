@@ -37,8 +37,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[LV1][LV2] This Spirit can't block."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -310,8 +309,7 @@
      2
     ],
     "kind": "cores",
-    "n": 1,
-    "raw": "[LV1][LV2] Charge Your \"core removal effects\" send +1 core to the Reserve."
+    "n": 1
    }
   ],
   "fxComplete": true
@@ -328,8 +326,7 @@
      2
     ],
     "kind": "exhaust",
-    "n": 1,
-    "raw": "[LV2] Charge - Increase the number of bodies to be exhausted by your “opponent-targeting exhaustion effects“ by +1."
+    "n": 1
    }
   ]
  },
@@ -455,8 +452,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[LV1][LV2] Cards can't be discarded from either deck."
+    ]
    },
    {
     "trigger": "STATIC",
@@ -476,8 +472,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV2] Heavy Armor: Purple/Blue - This Spirit is unaffected by opposing Purple/Blue Spirit/Brave/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": true
@@ -630,8 +625,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2][LV3] {{ha|Purple/Green/White/Yellow}} This Spirit is unaffected by opposing Purple/Green/White/Yellow Spirit/Brave/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": true
@@ -698,8 +692,7 @@
      1,
      2,
      3
-    ],
-    "raw": "[LV1][LV2][LV3] Cards can't be discarded from either deck."
+    ]
    },
    {
     "trigger": "ATTACKS",

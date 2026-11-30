@@ -35,8 +35,7 @@
      "red"
     ],
     "symbol": true,
-    "color": true,
-    "raw": "[LV1][LV2] This Spirit's color and symbol are also treated as Red."
+    "color": true
    },
    {
     "trigger": "STATIC",
@@ -77,8 +76,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV2] {{ua|Red/White/Blue}} This Spirit is unaffected by opposing Red/White/Blue Spirit/Ultimate/Nexus/Magic effects."
+    }
    }
   ]
  },
@@ -127,8 +125,7 @@
      "red"
     ],
     "symbol": true,
-    "color": true,
-    "raw": "[LV1][LV2] This Spirit's color and symbol are also treated as Red."
+    "color": true
    }
   ]
  },
@@ -163,8 +160,7 @@
      "purple"
     ],
     "symbol": true,
-    "color": true,
-    "raw": "S Burst: After your Spirit is removed/destroyed by an opponent Return an opposing Spirit to the Hand. After this effect, summon this Spirit card without paying its cost."
+    "color": true
    },
    {
     "trigger": "STATIC",
@@ -179,8 +175,7 @@
     ],
     "if": {
      "srcSoul": true
-    },
-    "raw": "[LV1][LV2][LV3] This Spirit's color and symbol are also treated as Red/Purple."
+    }
    }
   ]
  },

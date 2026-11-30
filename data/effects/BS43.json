@@ -279,8 +279,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[LV1][LV2] Cards can't be discarded from either player's deck."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -486,8 +485,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2] {{ha|Purple/Blue}} This Spirit is unaffected by opposing Purple/Blue Spirit/Brave/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": false,
@@ -632,8 +630,7 @@
       "Shinekind",
       "Armed Machine"
      ]
-    },
-    "raw": "[LV1][LV2] Give all your \"Birthgem Deity\"/ \"Shinekind\"/ \"Armed Machine\" family Spirits: \"{{ha|Purple}} This Spirit is unaffected by opposing Purple Spirit/Brave/Nexus/Magic effects.\""
+    }
    }
   ],
   "fxComplete": true
@@ -676,8 +673,7 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": true
-    },
-    "raw": "While you control any \"Birthgem Deity\"/ \"Shinekind\" family Spirit, this Spirit card in Hand becomes Cost 4."
+    }
    },
    {
     "trigger": "STATIC",
@@ -698,8 +694,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV2] {{ha|Purple/White/Blue}} This Spirit is unaffected by opposing Purple/White/Blue Spirit/Brave/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": true,
@@ -1588,8 +1583,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV2] This Spirit's color and symbol are also treated as White."
+    }
    },
    {
     "trigger": "SUMMONED",
@@ -1621,8 +1615,7 @@
      "white"
     ],
     "symbol": true,
-    "color": true,
-    "raw": "[LV2] {{ha|Red}} This Spirit is unaffected by opposing Red Spirit/Brave/Nexus/Magic effects."
+    "color": true
    }
   ],
   "fxComplete": true
@@ -1697,8 +1690,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV3] {{ha|Red/Purple/Green/White/Yellow/Blue}} This Spirit is unaffected by opposing Red/Purple/Green/White/Yellow/Blue Spirit/Brave/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": false,

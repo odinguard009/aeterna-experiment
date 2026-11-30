@@ -374,8 +374,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2][LV3] {{ha|Red/Purple/White}} This Spirit is unaffected by opposing Red/Purple/White Spirit/Brave/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": false,
@@ -619,8 +618,7 @@
     "if": {
      "step": "MAIN",
      "oppTurn": false
-    },
-    "raw": "[Summon Condition: Your Life is at six or less]"
+    }
    }
   ],
   "fxComplete": true

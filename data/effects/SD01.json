@@ -41,8 +41,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[LV1][LV2] This Spirit can't be returned to the Hand from your Field by opposing Spirit/Nexus/Magic effects."
+    ]
    }
   ]
  },
@@ -184,8 +183,7 @@
       "n": 1,
       "to": "anySpirit"
      }
-    ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) If your Life is three or more, once per turn, this Spirit refreshes."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -202,8 +200,7 @@
        "lifeGe": 3
       }
      }
-    ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) If your Life is three or less, return an opposing exhausted Spirit to the deckbottom."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -222,8 +219,7 @@
        "lifeLe": 3
       }
      }
-    ],
-    "raw": "[LV2][LV3] (When Attacks/Blocks) Put one core from the Void to any Spirit you control."
+    ]
    }
   ]
  },
@@ -248,8 +244,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2] {{Armor|Red}} This Spirit is unaffected by opposing Spirit/Nexus/Magic effects of the stated color."
+    }
    },
    {
     "trigger": "BLOCKS",

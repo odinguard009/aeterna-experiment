@@ -442,8 +442,7 @@
      "step": "ATTACK",
      "oppTurn": false,
      "burstSet": true
-    },
-    "raw": "[LV1][LV2][LV3] Flash- Awaken - You can put any number of cores from Spirits you control to this Spirit."
+    }
    }
   ],
   "fxComplete": true,
@@ -1599,8 +1598,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV2] Heavy Armor: White - This Spirit is unaffected by opposing White Spirit/Brave/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": true,
@@ -1964,8 +1962,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2] {{ha|Green/Blue}} This Spirit is unaffected by opposing Green/Blue Spirit/Brave/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": false,
@@ -3644,8 +3641,7 @@
      1,
      2
     ],
-    "flag": "HAND_UNAFFECTED",
-    "raw": "[LV1][LV2] Your Hand is unaffected by opposing Spirit/Brave/Nexus/Magic effects."
+    "flag": "HAND_UNAFFECTED"
    },
    {
     "trigger": "OPP_DRAWS",
@@ -6115,8 +6111,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "Flash - High Speed This Spirit card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Spirit must also be from the Reserve."
+    ]
    }
   ],
   "fxComplete": true,
@@ -6372,8 +6367,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV2][LV3] {{ha|Red/Yellow}} This Spirit is unaffected by opposing Red/Yellow Spirit/Brave/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": false,
@@ -6548,8 +6542,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV2] Heavy Armor: Red/Purple/Blue - This Spirit is unaffected by opposing Red/Purple/Blue Spirit/Brave/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": false,
@@ -7537,8 +7530,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "When Braved {{ha|Green/Yellow}} This Spirit is unaffected by opposing Green/Yellow Spirit/Brave/Nexus/Magic effects."
+    }
    }
   ]
  },
@@ -7807,8 +7799,7 @@
      "keyword": "Windstorm"
     },
     "color": "green",
-    "n": 1,
-    "raw": "[LV1][LV2] All Spirit cards in your Hand with Windstorm gain 1 extra Green reduction symbol."
+    "n": 1
    },
    {
     "trigger": "START_STEP",
@@ -12596,8 +12587,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[LV1][LV2] This Spirit can't block."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -14115,8 +14105,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2] {{ha|Red/Purple}} This Spirit is unaffected by opposing Red/Purple Spirit/Brave/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": true,
@@ -17365,8 +17354,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[LV1][LV2] Cards can't be discarded from either player's deck."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -17724,8 +17712,7 @@
     "colors": [
      "red"
     ],
-    "color": true,
-    "raw": "[LV1][LV2][LV3] This Spirit is also treated as a Red Spirit."
+    "color": true
    },
    {
     "trigger": "ATTACKS",

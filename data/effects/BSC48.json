@@ -138,8 +138,7 @@
     "colors": [
      "white"
     ],
-    "symbol": true,
-    "raw": "[LV1][LV2] This Spirit's symbol is also treated as White."
+    "symbol": true
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -629,8 +628,7 @@
     "colors": [
      "red"
     ],
-    "symbol": true,
-    "raw": "[LV1][LV2] This Spirit's symbol is also treated as Red."
+    "symbol": true
    },
    {
     "trigger": "STATIC",
@@ -642,8 +640,7 @@
     "colors": [
      "yellow"
     ],
-    "symbol": true,
-    "raw": "[LV2] This Spirit's symbol is also treated as Yellow."
+    "symbol": true
    }
   ]
  },
@@ -1194,8 +1191,7 @@
      "green",
      "yellow",
      "blue"
-    ],
-    "raw": "[LV1][LV2] This Nexus's symbol is also treated as Red/Purple/Green/Yellow/Blue."
+    ]
    },
    {
     "trigger": "ACTIVATE",
@@ -1227,8 +1223,7 @@
     "to": "self",
     "lv": [
      2
-    ],
-    "raw": "Grand Field [LV2] Fulfill one symbol color for the conditions of your Six Heaven Rush/Six Heaven Rebirth."
+    ]
    }
   ]
  },
@@ -1532,8 +1527,7 @@
       "do": "CHANGE_SELF",
       "pay": 1
      }
-    ],
-    "raw": "(Once per Turn: Same Name) At the end of the attack of your \"God-Sechs\", you can pay one cost to use the following Change of this card from the Hand/Trash."
+    ]
    },
    {
     "trigger": "ALLY_BATTLE_END",
@@ -1552,8 +1546,7 @@
       "do": "CHANGE_SELF",
       "pay": 1
      }
-    ],
-    "raw": "Flash - {{Change|Cost 6 ( (Red Core) (Purple Core) (White Core))}} Return an opposing Spirit/Nexus/Burst to the deckbottom. After this effect resolves, either discard this card, or replace one of your Cost 9 or less \"Heavenly Demon King\" family Spirits with this card in refreshed state."
+    ]
    },
    {
     "trigger": "ATTACKS",

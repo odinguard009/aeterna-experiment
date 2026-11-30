@@ -495,8 +495,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2] {{ua|Red/Purple/Yellow}} This Spirit is unaffected by opposing Red/Purple/Yellow Spirit/Ultimate/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": false,
@@ -1019,8 +1018,7 @@
     "if": {
      "step": "MAIN",
      "oppTurn": false
-    },
-    "raw": "[LV1][LV2] Including being in Soul State/pre-advent condition, while you control any \"The Extreme Partner, Zetter\", (When Summoned) effects of Spirits can't activate."
+    }
    }
   ]
  },

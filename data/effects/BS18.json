@@ -252,8 +252,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[LV1][LV2] Cards can't be discarded from either player's deck."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -370,8 +369,7 @@
     "colors": [
      "red"
     ],
-    "color": true,
-    "raw": "[LV1][LV2][LV3] This Spirit is also treated as a Red Spirit."
+    "color": true
    },
    {
     "trigger": "ATTACKS",

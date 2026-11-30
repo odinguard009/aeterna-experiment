@@ -96,11 +96,11 @@ def map_card(c, ok):
         if len(top) == 1:                         # a clause tied to an effect only when no other paragraph fits about as well
             pairs[i] = top[0]; taken.add(top[0])
     # positional fallback: the compiler writes effects in paragraph order, so when the effects and the game-text paragraphs left over
-    # are equally many (separately for timed effects and for statics) they pair up in order, unless the level markers disagree
-    for static in ((False, True) if POSITIONAL else ()):
+    # are exactly one each (timed effects only) they pair up, unless the level markers disagree
+    for static in ((False,) if POSITIONAL else ()):      # timed effects only: a static paired by position took keyword clauses such as F Change
         ue = [i for i, e in enumerate(es) if i not in pairs and (e.get('trigger') == 'STATIC') == static]
         up = [j for j, p in enumerate(ps) if j not in taken and game_text(p) and bool(p['heads']) != static and not re.match(r'^\{\{Burst', p['body'])]
-        if ue and len(ue) == len(up):
+        if len(ue) == 1 and len(up) == 1:      # exactly one of each: with more, a wrong order would pair the wrong clauses (seen: statics paired with trigger clauses)
             for i, j in zip(ue, up):
                 lv = set(es[i].get('lv') or [])
                 if lv and ps[j]['lv'] and not (lv & ps[j]['lv']): continue

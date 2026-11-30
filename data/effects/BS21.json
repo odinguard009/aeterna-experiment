@@ -387,8 +387,7 @@
      3
     ],
     "kind": "refresh",
-    "n": 1,
-    "raw": "[LV3] Charge Your “Spirit-refreshing effects” refresh +1 bodies."
+    "n": 1
    }
   ]
  },
@@ -417,8 +416,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2] {{Ha|Red/Green}} This Spirit is unaffected by opposing Red/Green Spirit/Brave/Nexus/Magic effects."
+    }
    },
    {
     "trigger": "STATIC",
@@ -444,8 +442,7 @@
       "purple"
      ],
      "keyword": "Rush"
-    },
-    "raw": "[LV2] Give all your Purple Spirits with Rush: {{Ha|Red/Green}}."
+    }
    }
   ],
   "fxComplete": true
@@ -509,8 +506,7 @@
      2
     ],
     "kind": "refresh",
-    "n": 1,
-    "raw": "[LV2] Charge Your \"Spirit-refreshing effect\" refreshes +1 bodies."
+    "n": 1
    }
   ]
  },
@@ -574,8 +570,7 @@
      3
     ],
     "kind": "refresh",
-    "n": 1,
-    "raw": "[LV1][LV2][LV3] Charge Your “Spirit-refreshing effects” refresh +1 bodies."
+    "n": 1
    }
   ],
   "fxComplete": true

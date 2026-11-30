@@ -400,8 +400,7 @@
     "colors": [
      "white"
     ],
-    "color": true,
-    "raw": "[LV2] This Spirit is also treated as a White Spirit."
+    "color": true
    }
   ]
  },
@@ -504,8 +503,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2] {{Armor|Purple/Blue}} This Spirit is unaffected by opposing Purple/Blue Spirit/Nexus/Magic effects."
+    }
    },
    {
     "trigger": "STATIC",
@@ -529,8 +527,7 @@
      "family": [
       "Ice Princess"
      ]
-    },
-    "raw": "[LV2] Give all your \"Ice Princess\" family Spirits: {{Armor|Purple/Blue}}."
+    }
    }
   ],
   "fxComplete": true
@@ -627,8 +624,7 @@
     "colors": [
      "purple"
     ],
-    "color": true,
-    "raw": "[LV2] This Spirit is also treated as a Purple Spirit."
+    "color": true
    }
   ]
  },
@@ -1156,8 +1152,7 @@
     "to": "self",
     "lv": [
      3
-    ],
-    "raw": "{{Tribute|Cost 6 or more &rarr; Void}} After paying for the summoning cost, you must send all cores from a Cost 6 or more Spirit you control to the Void."
+    ]
    }
   ],
   "fxComplete": false,
@@ -1239,8 +1234,7 @@
       "Nexus",
       "Magic"
      ]
-    },
-    "raw": "[LV3] {{Armor|Red/Purple/Green/White/Yellow/Blue}} This Spirit is unaffected by opposing Red/Purple/Green/White/Yellow/Blue Spirit/Nexus/Magic effects."
+    }
    }
   ],
   "fxComplete": false,

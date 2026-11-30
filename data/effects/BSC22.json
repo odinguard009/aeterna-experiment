@@ -387,8 +387,7 @@
     "flag": "MUST_ATTACK",
     "lv": [
      1
-    ],
-    "raw": "[LV1] If this Spirit can attack, it must attack."
+    ]
    }
   ]
  },
@@ -465,8 +464,7 @@
     "lv": [
      2,
      3
-    ],
-    "raw": "[LV2][LV3] If this Spirit can attack, it must attack."
+    ]
    }
   ]
  },

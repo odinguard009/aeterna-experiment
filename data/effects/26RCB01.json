@@ -213,8 +213,7 @@
        ]
       }
      }
-    ],
-    "raw": "[LV1][LV2] (Either Attack Step) {{Invoke|Flash}} (Once Per Turn) Target one of your \"Kamen Rider Zangetsu\". Send a core, besides (Soul Core), from this Spirit to it, and during this battle, it gains +3000 BP."
+    ]
    },
    {
     "trigger": "ACTIVATE",
@@ -241,8 +240,7 @@
        ]
       }
      }
-    ],
-    "raw": "[LV2] (Either Attack Step) {{Invoke|Flash}} (Once Per Turn) Target one of your \"Kamen Rider Baron\". Send a core, besides (Soul Core), from this Spirit to it, and during this battle, it gains +3000 BP."
+    ]
    }
   ],
   "fxComplete": true
@@ -764,8 +762,7 @@
     "lv": [
      1,
      2
-    ],
-    "raw": "[LV2] {{F Change|\"Nox\" & Cost 6}} {{Invoke|Main}} Return this exhausted Spirit to the Hand, and you must summon a Cost 6 \"Nox\" with a different name from your Hand, without paying the cost. You can only use this effect of the same card name once per turn."
+    ]
    },
    {
     "trigger": "ACTIVATE",
@@ -2913,8 +2910,7 @@
        ]
       }
      }
-    ],
-    "raw": "[LV1][LV2] (When Attacks/Blocks) You can use the Flash effect of a \"RYUKI\" family Magic card from your Hand, without paying the cost."
+    ]
    },
    {
     "trigger": "MAGIC_USED",
@@ -2933,8 +2929,7 @@
       "do": "CANT_BE_BLOCKED_BY",
       "all": true
      }
-    ],
-    "raw": "[LV2] (True Release) (During Attack) (Once Per Turn) When you use a Magic card, during this battle, this Spirit can't be blocked."
+    ]
    }
   ],
   "fxComplete": true
@@ -2960,8 +2955,7 @@
       "self": true,
       "battle": true
      }
-    ],
-    "raw": "(Legacy) When you would activate Form Change, if your Life or the opposing Life is three or less, this card in Hand can become Cost 5."
+    ]
    },
    {
     "trigger": "BLOCKS",
@@ -2978,8 +2972,7 @@
       "self": true,
       "battle": true
      }
-    ],
-    "raw": "[LV1-2] Level Up (When Attacks/Blocks) If this is the first attack/block of the turn, during this battle, this Spirit is treated as LV2."
+    ]
    },
    {
     "trigger": "ATTACKS",

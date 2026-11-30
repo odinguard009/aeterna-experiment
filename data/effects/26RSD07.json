@@ -131,8 +131,7 @@
     "attackingOnly": true,
     "lv": [
      2
-    ],
-    "raw": "[LV1][LV2] {{F Change|\"Zeztz\" & Cost 4}} {{Invoke|Main}} Return this exhausted Spirit to the Hand, and you must summon a Cost 4 \"Zeztz\" with a different name from your Hand, without paying the cost. You can only use this effect of the same card name once per turn."
+    ]
    }
   ],
   "fxComplete": true
