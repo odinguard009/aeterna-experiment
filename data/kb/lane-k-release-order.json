@@ -3,9 +3,9 @@
  "cutoff": "2022-05-28",
  "scope": {
   "total": 4652,
-  "complete": 1092,
+  "complete": 1093,
   "blocked": 1,
-  "open": 3559,
+  "open": 3558,
   "waves": 85,
   "outOfScope": 10612,
   "undatedCards": 284
@@ -1133,7 +1133,7 @@
    "code": "BSC42",
    "date": "2023-07-29",
    "total": 96,
-   "complete": 16,
+   "complete": 17,
    "blocked": [],
    "open": [
     "BSC42-004",
@@ -1145,7 +1145,6 @@
     "BSC42-011",
     "BSC42-012",
     "BSC42-014",
-    "BSC42-015",
     "BSC42-016",
     "BSC42-018",
     "BSC42-020",
