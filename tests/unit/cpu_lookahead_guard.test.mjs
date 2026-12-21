@@ -32,3 +32,20 @@ for (const g of GAMES) {
     assert.equal(r.hash, base.hash, 'the game result changed');
   });
 }
+
+test('P4-H1 during a discarded lookahead io.view is silent and the host is restored afterwards', async () => {
+  let res = null;
+  await playHeadless({ ...GAMES[0],
+    onBoard: E => {
+      if (res) return;
+      res = E.__eval(`(function(){
+        const p = G.p.player; const host = io.host; let views = 0;
+        io.host = Object.assign({}, host, { view() { views++; } });
+        try { cpuPlayPickEval(p, summonableOpts(p)); } finally { io.host = host; }
+        return { views, restored: io.host === host };
+      })()`);
+    } });
+  assert.ok(res, 'probe ran');
+  assert.equal(res.views, 0, 'io.view leaked during the lookahead');
+  assert.equal(res.restored, true, 'io.host not restored');
+});
