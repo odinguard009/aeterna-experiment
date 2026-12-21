@@ -4,6 +4,13 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.251.0
+- Lane: U/I (owner goal 2026-12-21: highest-quality option for P2)
+- **Match snapshot and in-place restore: the P2 gate passes**
+- New `packages/engine/src/match/15c-match-snapshot.js`: `matchSnapshot()` saves G (plain data, shared references kept, functions and class instances refused), RNG_STATE and UID; `matchRestore()` refills the live objects in place, so flows that hold references stay valid. The earlier `G` swap failure (6 of 6 games changed) is explained in the report: replacing the object broke those references.
+- Checks: restore to its own snapshot at every board view (374 views, 3 games) and mutate-then-restore (253 cycles, 4 games): 0 snapshot changes, final hashes equal the baseline. Snapshot 0.78 ms and restore 0.75 ms on average. Tests `tests/unit/match_snapshot.test.mjs` (4). Reproduce with `node tools/match_restore_check.mjs`.
+- Not built: the CPU policy split (P1) and search (P4). Report: `docs/reports/cpu-p0-p2-2026-12.md`.
+
 ## v0.250.2
 - Lane: U/I (docs; owner goal 2026-12-21)
 - **P2 restore test failed: a copied match state does not replace the live one**

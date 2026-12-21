@@ -17,7 +17,7 @@ A fan-made, single-file web simulator for a trading card game. You play against 
 Card images are not included; you can import your own in the game (Library).
 
 ## Status
-Current build: **v0.250.2** (15,548 of 15,550 cards playable, 3,248 complete). Download `aeterna-v0.250.2.html` from the [latest release](https://github.com/odinguard009/aeterna-experiment/releases/latest) and open it in Chrome or Edge; release notes are in [CHANGELOG.md](CHANGELOG.md).
+Current build: **v0.251.0** (15,548 of 15,550 cards playable, 3,248 complete). Download `aeterna-v0.251.0.html` from the [latest release](https://github.com/odinguard009/aeterna-experiment/releases/latest) and open it in Chrome or Edge; release notes are in [CHANGELOG.md](CHANGELOG.md).
 
 Next: card sessions that add the mechanics unlocking the most cards, alternating with the move to a TypeScript workspace (server and online play later). Open items: [`docs/ai/roadmap-open.md`](docs/ai/roadmap-open.md); progress page: [`docs/progress.html`](docs/progress.html); mind map: [`docs/roadmap.html`](docs/roadmap.html).
 
@@ -28,6 +28,7 @@ Full notes: [CHANGELOG.md](CHANGELOG.md) (older: [CHANGELOG-archive.md](CHANGELO
 
 | Version | Date | Headline |
 |---|---|---|
+| v0.251.0 | 2026-12-21 | Match snapshot and in-place restore (CPU plan P2): restore at every board view leaves results unchanged; clone cost about 1.5 ms |
 | v0.250.2 | 2026-12-21 | P2 restore test failed: swapping the match state for a copy changes the result in 6 of 6 games; plan blocked on an engine change |
 | v0.250.1 | 2026-12-21 | CPU P0 paired bench full run: smart CPU 51.6% Standard and 49.6% Eternal with seats swapped (both intervals include 50%); earlier 59.4% Eternal not reproduced |
 | v0.250.0 | 2026-12-21 | CPU plan P0 paired-seat bench (Actions workflow), I0 baseline, P2 clone cost measured, RA-PENDING-REF blocked on a rule source |
