@@ -167,8 +167,8 @@ CPU_PROFILES, CPU_PROFILE_NAMES, CPU_SIM_PROFILES, cpuProfileName, cpuW, lifeVal
 ## packages/engine/src/cpu/09b-cpu-smart.js (60 lines, ~1.1k tokens) — SMART CPU (2026-11-09, roadmap A): rational play from public information only.
 CPU_LEGACY, cpuSmart, smartGuardNeed, smartAttackScore, smartBlockScore, smartFlashKeep, cpuBurstPick, smartWantsRedraw, smartLevelFlip
 
-## packages/engine/src/cpu/09c-cpu-policy.js (67 lines, ~1k tokens) — CpuPolicy (2026-12-21, CPU plan P1): the decisions that differ between the legacy profile and the smart CPU, behind one
-cpuPlayPickBest, cpuPlayPickTopK, CPU_CANDIDATE_SEAT, CPU_POLICY_LEGACY, CPU_POLICY_SMART, CPU_POLICY_CANDIDATE, cpuPolicy
+## packages/engine/src/cpu/09c-cpu-policy.js (80 lines, ~1.2k tokens) — CpuPolicy (2026-12-21, CPU plan P1): the decisions that differ between the legacy profile and the smart CPU, behind one
+cpuPlayPickBest, cpuPlayPickEval, CPU_CANDIDATE_SEAT, CPU_POLICY_LEGACY, CPU_POLICY_SMART, CPU_POLICY_CANDIDATE, cpuPolicy
 
 ## apps/web/src/10-modals.js (284 lines, ~6.3k tokens) — MODALS (promise based)
 modalKind, modalBtns, MAG_D, SWORD_D, IC_D, icoSVG, IC_RE, iconize, paintModal, cbNorm, plainFx, cbMore, cardOfBtn, uiInfo, modal, PEEK, endPeek, paintPeek, startPeek, peekRefresh, closeModal, modalPress, PICK, clearPick, pickIcon, webPick, PAY_LAST, webPayment, webPlace
@@ -314,7 +314,7 @@ closeMatch, startNewGame, matchSummary
 ## packages/engine/src/match/15b-replay.js (165 lines, ~3.8k tokens) — REPLAY RECORDS (v0.85.0, phase F4 = monorepo step M4 part 1; docs/ai/monorepo-plan.md "Design" 2)
 newPortRecord, portRecord, boardSnapshot, reportPackage, runPortRecord, takeBack, resumeMatch, replayInto, viewerReplayOf
 
-## packages/engine/src/match/15c-match-snapshot.js (58 lines, ~0.9k tokens) — MATCH SNAPSHOT (2026-12-21, CPU plan P2): a faithful copy of the live match state, and an in-place restore of it.
+## packages/engine/src/match/15c-match-snapshot.js (62 lines, ~1k tokens) — MATCH SNAPSHOT (2026-12-21, CPU plan P2): a faithful copy of the live match state, and an in-place restore of it.
 matchSnapshot, matchRestore
 
 ## apps/web/src/16-events.js (397 lines, ~8.7k tokens) — EVENTS (delegation)

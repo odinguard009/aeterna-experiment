@@ -4,6 +4,11 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.252.2
+- Lane: U/I (owner goal 2026-12-21: CPU plan P2 fix and P3 candidate 2)
+- **P2 fix:** `matchRestore` moved cards onto other objects (restore by position). A card moved between zones is now restored with its identity (test P2-05 fails on the old code). Replay hashes and restore check unchanged.
+- **P3 candidate 2 (result-based play pick, opt-in):** Eternal 43.85% (41.7 to 46.0), Standard 53.25% (51.1 to 55.4); 1,000 pairs per format. Not a gate pass in Eternal, so not released as the default. P3 recorded as blocked (two strikes). Summary: `docs/reports/cpu-p3-candidate2-2026-12.json`.
+
 ## v0.252.1
 - Lane: U/I (owner goal 2026-12-21: CPU plan P3)
 - **P3 candidate tested: not better than the smart CPU (no gate pass)**

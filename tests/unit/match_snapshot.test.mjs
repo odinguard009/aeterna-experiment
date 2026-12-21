@@ -56,3 +56,26 @@ test('P2-04 a value the snapshot cannot copy (a class instance) is refused, not 
     } });
   assert.match(msg, /class instance Map/);
 });
+
+test('P2-05 a card moved between zones and restored keeps its object identity, and the board stays valid', async () => {
+  // regression: restore used to refill live objects by position, so a moved card was orphaned (hand 4 -> 4 with other objects)
+  let out = null;
+  await playHeadless({ ...GAME,
+    onBoard: E => {
+      if (out) return;
+      out = E.__eval(`(function(){
+        const p = G.p.player; if (p.hand.length < 2) return { skip: true };
+        const before = p.hand.slice(), bs = p.spirits.slice();
+        const snap = matchSnapshot();
+        const moved = p.hand[1]; p.hand.splice(1, 1); p.spirits.push(moved);
+        matchRestore(snap);
+        let inv = 'ok'; try { checkInvariants(); } catch (e) { inv = e.message; }
+        return { handSame: p.hand.length === before.length && p.hand.every((x, i) => x === before[i]),
+                 spSame: p.spirits.length === bs.length && p.spirits.every((x, i) => x === bs[i]), inv };
+      })()`);
+    } });
+  assert.ok(out && !out.skip, 'a board with two hand cards was needed');
+  assert.equal(out.handSame, true, 'hand objects keep their identity after restore');
+  assert.equal(out.spSame, true, 'spirit objects keep their identity after restore');
+  assert.equal(out.inv, 'ok');
+});

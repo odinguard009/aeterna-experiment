@@ -10,7 +10,7 @@
    --------------------------------------------------------------------- */
 function matchSnapshot() {
   if (!G) return null;
-  const nodes = [], ids = new Map();
+  const nodes = [], ids = new Map(), refs = [];
   const enc = v => {
     if (v === undefined) return { $u: 1 };
     if (v === null || typeof v === 'boolean' || typeof v === 'string') return v;
@@ -19,12 +19,15 @@ function matchSnapshot() {
     if (ids.has(v)) return { $r: ids.get(v) };
     const proto = Object.getPrototypeOf(v);
     if (!Array.isArray(v) && proto !== Object.prototype && proto !== null) throw new Error('matchSnapshot: class instance ' + (v.constructor && v.constructor.name));
-    const id = nodes.length; ids.set(v, id); nodes.push(null);
+    const id = nodes.length; ids.set(v, id); nodes.push(null); refs[id] = v;
     nodes[id] = Array.isArray(v) ? v.map(enc) : Object.fromEntries(Object.keys(v).map(k => [k, enc(v[k])]));
     return { $o: id };
   };
   const root = enc(G);
-  return { v: 1, root, nodes, rng: RNG_STATE, uid: UID };
+  const snap = { v: 1, root, nodes, rng: RNG_STATE, uid: UID };
+  // the live object of each node: a restore refills THIS object, so a card moved between zones keeps its identity (cause: P2 restored by position)
+  Object.defineProperty(snap, 'refs', { value: refs, enumerable: false });
+  return snap;
 }
 
 /** Restores a snapshot made by matchSnapshot() into the live G, in place. Returns the number of containers refilled. */
@@ -39,7 +42,8 @@ function matchRestore(snap) {
     if ('$r' in spec) { if (!made.has(spec.$r)) throw new Error('matchRestore: forward reference ' + spec.$r); return made.get(spec.$r); }
     const id = spec.$o, node = snap.nodes[id], isArr = Array.isArray(node);
     if (made.has(id)) return made.get(id);
-    const obj = live && typeof live === 'object' && Array.isArray(live) === isArr ? live : (isArr ? [] : {});
+    const known = snap.refs && snap.refs[id];
+    const obj = known && Array.isArray(known) === isArr ? known : (live && typeof live === 'object' && Array.isArray(live) === isArr ? live : (isArr ? [] : {}));
     made.set(id, obj); count++;
     if (isArr) {
       const old = obj.slice();                       // elements keep their identity where the place matches
