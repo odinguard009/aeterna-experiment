@@ -3703,8 +3703,8 @@ function bindHost(h) {
    type: 'Spirit' | 'Nexus' | 'Magic'      symbol: card color     symbols: number of symbols
    reduction: {color: n}         levels: [{cores, bp}]  (Nexus levels have no bp)
    --------------------------------------------------------------------- */
-const VERSION = '0.252.0';
-const ENGINE_FP = 'f9bf7f3463c6';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
+const VERSION = '0.252.1';
+const ENGINE_FP = '5a5d4c489688';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
 const CARDS = {};
 function defCard(o) {
   CARDS[o.id] = Object.assign({ type: 'Spirit', reduction: {}, symbols: 1, families: [], keywords: [], implemented: true, desc: 'Vanilla test card (no effect).', block: 'A' }, o);
@@ -13744,10 +13744,9 @@ function auditPush(k, p, pick, slip, scored) {
 function fuzzPick(p, opts) { if (!p || !opts.length || (!FUZZ[p.key] && !cpuSlips(p))) return undefined; const i = Math.floor(rng() * (opts.length + 1)); return i < opts.length ? opts[i] : null; }
 function cpuPlayChoice(p, opts) {
   const fz = fuzzPick(p, opts); if (fz !== undefined) { if (CPU_AUDIT) auditPush('play', p, fz, true, opts.map(h => ({ x: h, sc: cpuPlayScore(p, h) }))); return fz; }
-  let best = null; const aud = CPU_AUDIT ? [] : null;
-  for (const h of opts) { const sc = cpuPlayScore(p, h); if (aud) aud.push({ x: h, sc }); if (sc > 0 && (!best || sc > best.sc)) best = { h, sc }; }
-  if (aud) auditPush('play', p, best && best.h, false, aud);
-  return best ? best.h : null;
+  const pick = cpuPolicy(p).playChoice(p, opts);      // CpuPolicy (09c): the pick; the legacy and smart policies keep the old rule
+  if (CPU_AUDIT) auditPush('play', p, pick, false, opts.map(h => ({ x: h, sc: cpuPlayScore(p, h) })));
+  return pick;
 }
 /* lethal check: even if every ready blocker stops one of the attackers with the most symbols, the rest finish the opponent */
 /* v0.42 "Unless the opponent discards a Magic card" (OPP_DISCARD_MAGIC_OR): the CPU pays with its cheapest Magic card when it holds two or more
@@ -13914,9 +13913,30 @@ function smartLevelFlip(p, f, gain) {
      blockScore(d, att, b, W)  block score of blocker b against att (the defender d)
      burstPick(p, bs)       the Burst card to set from the Burst candidates bs
      wantsRedraw(hand)      setup redraw of a hand
+     playChoice(p, opts)    the Main Step summon pick among the legal options (null = none)
    --------------------------------------------------------------------- */
+/* the play rule both profiles had before P3: highest positive cpuPlayScore, the first one on a tie */
+const cpuPlayPickBest = (p, opts) => {
+  let best = null;
+  for (const h of opts) { const sc = cpuPlayScore(p, h); if (sc > 0 && (!best || sc > best.sc)) best = { h, sc }; }
+  return best ? best.h : null;
+};
+/* P3 candidate (2026-12-21): the top three positive scores, one picked by a softmax (temperature 1) over those scores, and
+   the best one whenever the CPU has a lethal attack. rng() draws keep the match reproducible from its seed. Opt-in only. */
+const cpuPlayPickTopK = (p, opts) => {
+  const top = opts.map(h => ({ h, sc: cpuPlayScore(p, h) })).filter(e => e.sc > 0).sort((a, b) => b.sc - a.sc).slice(0, 3);
+  if (!top.length) return null;
+  if (cpuLethal(p)) return top[0].h;
+  const w = top.map(e => Math.exp(e.sc - top[0].sc)), total = w.reduce((a, b) => a + b, 0);
+  let r = rng() * total;
+  for (let i = 0; i < top.length; i++) { r -= w[i]; if (r <= 0) return top[i].h; }
+  return top[0].h;
+};
+/* the seat the bench makes a candidate (null = none); a candidate only plays a smart CPU seat */
+let CPU_CANDIDATE_SEAT = null;
 const CPU_POLICY_LEGACY = {
   name: 'legacy',
+  playChoice: cpuPlayPickBest,
   flashKeep: () => 0,
   levelFlip: () => 0,
   burstBeforeSummons: true,
@@ -13931,6 +13951,7 @@ const CPU_POLICY_LEGACY = {
 };
 const CPU_POLICY_SMART = {
   name: 'smart',
+  playChoice: cpuPlayPickBest,
   flashKeep: p => smartFlashKeep(p),
   levelFlip: (p, f, gain) => smartLevelFlip(p, f, gain),
   burstBeforeSummons: false,
@@ -13940,8 +13961,12 @@ const CPU_POLICY_SMART = {
   burstPick: (p, bs) => (SMART_OFF.burst ? bs[0] || null : bs.find(h => !(isSpiritForm(CARDS[h.id]) && p.spirits.length < 6 && cpuCanPlay(p, h))) || null),
   wantsRedraw: hand => smartWantsRedraw(hand),
 };
-/** The policy of a seat: smart when the smart CPU plays it (cpuSmart), legacy otherwise. */
-function cpuPolicy(p) { return cpuSmart(p) ? CPU_POLICY_SMART : CPU_POLICY_LEGACY; }
+const CPU_POLICY_CANDIDATE = { ...CPU_POLICY_SMART, name: 'candidate', playChoice: cpuPlayPickTopK };
+/** The policy of a seat: legacy when the legacy profile plays it, the candidate for the bench's candidate seat, else smart. */
+function cpuPolicy(p) {
+  if (!cpuSmart(p)) return CPU_POLICY_LEGACY;
+  return CPU_CANDIDATE_SEAT === p.key ? CPU_POLICY_CANDIDATE : CPU_POLICY_SMART;
+}
 /* ---------------------------------------------------------------------
    MODALS (promise based)
    --------------------------------------------------------------------- */

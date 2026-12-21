@@ -60,10 +60,9 @@ function auditPush(k, p, pick, slip, scored) {
 function fuzzPick(p, opts) { if (!p || !opts.length || (!FUZZ[p.key] && !cpuSlips(p))) return undefined; const i = Math.floor(rng() * (opts.length + 1)); return i < opts.length ? opts[i] : null; }
 function cpuPlayChoice(p, opts) {
   const fz = fuzzPick(p, opts); if (fz !== undefined) { if (CPU_AUDIT) auditPush('play', p, fz, true, opts.map(h => ({ x: h, sc: cpuPlayScore(p, h) }))); return fz; }
-  let best = null; const aud = CPU_AUDIT ? [] : null;
-  for (const h of opts) { const sc = cpuPlayScore(p, h); if (aud) aud.push({ x: h, sc }); if (sc > 0 && (!best || sc > best.sc)) best = { h, sc }; }
-  if (aud) auditPush('play', p, best && best.h, false, aud);
-  return best ? best.h : null;
+  const pick = cpuPolicy(p).playChoice(p, opts);      // CpuPolicy (09c): the pick; the legacy and smart policies keep the old rule
+  if (CPU_AUDIT) auditPush('play', p, pick, false, opts.map(h => ({ x: h, sc: cpuPlayScore(p, h) })));
+  return pick;
 }
 /* lethal check: even if every ready blocker stops one of the attackers with the most symbols, the rest finish the opponent */
 /* v0.42 "Unless the opponent discards a Magic card" (OPP_DISCARD_MAGIC_OR): the CPU pays with its cheapest Magic card when it holds two or more

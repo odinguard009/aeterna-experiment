@@ -11,9 +11,30 @@
      blockScore(d, att, b, W)  block score of blocker b against att (the defender d)
      burstPick(p, bs)       the Burst card to set from the Burst candidates bs
      wantsRedraw(hand)      setup redraw of a hand
+     playChoice(p, opts)    the Main Step summon pick among the legal options (null = none)
    --------------------------------------------------------------------- */
+/* the play rule both profiles had before P3: highest positive cpuPlayScore, the first one on a tie */
+const cpuPlayPickBest = (p, opts) => {
+  let best = null;
+  for (const h of opts) { const sc = cpuPlayScore(p, h); if (sc > 0 && (!best || sc > best.sc)) best = { h, sc }; }
+  return best ? best.h : null;
+};
+/* P3 candidate (2026-12-21): the top three positive scores, one picked by a softmax (temperature 1) over those scores, and
+   the best one whenever the CPU has a lethal attack. rng() draws keep the match reproducible from its seed. Opt-in only. */
+const cpuPlayPickTopK = (p, opts) => {
+  const top = opts.map(h => ({ h, sc: cpuPlayScore(p, h) })).filter(e => e.sc > 0).sort((a, b) => b.sc - a.sc).slice(0, 3);
+  if (!top.length) return null;
+  if (cpuLethal(p)) return top[0].h;
+  const w = top.map(e => Math.exp(e.sc - top[0].sc)), total = w.reduce((a, b) => a + b, 0);
+  let r = rng() * total;
+  for (let i = 0; i < top.length; i++) { r -= w[i]; if (r <= 0) return top[i].h; }
+  return top[0].h;
+};
+/* the seat the bench makes a candidate (null = none); a candidate only plays a smart CPU seat */
+let CPU_CANDIDATE_SEAT = null;
 const CPU_POLICY_LEGACY = {
   name: 'legacy',
+  playChoice: cpuPlayPickBest,
   flashKeep: () => 0,
   levelFlip: () => 0,
   burstBeforeSummons: true,
@@ -28,6 +49,7 @@ const CPU_POLICY_LEGACY = {
 };
 const CPU_POLICY_SMART = {
   name: 'smart',
+  playChoice: cpuPlayPickBest,
   flashKeep: p => smartFlashKeep(p),
   levelFlip: (p, f, gain) => smartLevelFlip(p, f, gain),
   burstBeforeSummons: false,
@@ -37,5 +59,9 @@ const CPU_POLICY_SMART = {
   burstPick: (p, bs) => (SMART_OFF.burst ? bs[0] || null : bs.find(h => !(isSpiritForm(CARDS[h.id]) && p.spirits.length < 6 && cpuCanPlay(p, h))) || null),
   wantsRedraw: hand => smartWantsRedraw(hand),
 };
-/** The policy of a seat: smart when the smart CPU plays it (cpuSmart), legacy otherwise. */
-function cpuPolicy(p) { return cpuSmart(p) ? CPU_POLICY_SMART : CPU_POLICY_LEGACY; }
+const CPU_POLICY_CANDIDATE = { ...CPU_POLICY_SMART, name: 'candidate', playChoice: cpuPlayPickTopK };
+/** The policy of a seat: legacy when the legacy profile plays it, the candidate for the bench's candidate seat, else smart. */
+function cpuPolicy(p) {
+  if (!cpuSmart(p)) return CPU_POLICY_LEGACY;
+  return CPU_CANDIDATE_SEAT === p.key ? CPU_POLICY_CANDIDATE : CPU_POLICY_SMART;
+}
