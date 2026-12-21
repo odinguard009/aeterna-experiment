@@ -34,7 +34,6 @@ Full notes: [CHANGELOG.md](CHANGELOG.md) (older: [CHANGELOG-archive.md](CHANGELO
 | v0.251.0 | 2026-12-21 | Match snapshot and in-place restore (CPU plan P2): restore at every board view leaves results unchanged; clone cost about 1.5 ms |
 | v0.250.2 | 2026-12-21 | P2 restore test failed: swapping the match state for a copy changes the result in 6 of 6 games; plan blocked on an engine change |
 | v0.250.1 | 2026-12-21 | CPU P0 paired bench full run: smart CPU 51.6% Standard and 49.6% Eternal with seats swapped (both intervals include 50%); earlier 59.4% Eternal not reproduced |
-| v0.250.0 | 2026-12-21 | CPU plan P0 paired-seat bench (Actions workflow), I0 baseline, P2 clone cost measured, RA-PENDING-REF blocked on a rule source |
 | v0.249.0 | 2026-11-30 | Effects that did not match the printed card: a clause audit, 20 data fixes, one new field (BP_MINUS attackingOnly, schema 646) and the cause of the we... |
 | v0.248.0 | 2026-11-30 | Emulated phone and gamepad checks, the Eternal starter-deck block regenerated (40 to 42 decks), a plan for engine growth and CPU strength, and a clean... |
 | v0.247.0 | 2026-11-30 | Cleanup release, no game change: the last 15 card-file tools use cardstore, card fields are grouped printed / effect / meta, a prompt gallery and two... |
