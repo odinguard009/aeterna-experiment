@@ -4,6 +4,12 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.252.1
+- Lane: U/I (owner goal 2026-12-21: CPU plan P3)
+- **P3 candidate tested: not better than the smart CPU (no gate pass)**
+- Play pick moved behind CpuPolicy (`playChoice`); legacy and smart unchanged (20 replay hashes identical). A candidate (top-3 softmax, lethal-first) is opt-in and selected only by the paired bench (`--vs candidate`, workflow input `vs`).
+- Full run: eternal 49.75% (47.6 to 51.9), standard 50.35% (48.2 to 52.5). Neither clear of 50%. Summary: `docs/reports/cpu-p3-candidate-2026-12.json`.
+
 ## v0.252.0
 - Lane: U/I (owner goal 2026-12-21: CPU plan P1)
 - **CpuPolicy: the smart and legacy CPU decisions behind one interface, no behaviour change**
