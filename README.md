@@ -17,7 +17,7 @@ A fan-made, single-file web simulator for a trading card game. You play against 
 Card images are not included; you can import your own in the game (Library).
 
 ## Status
-Current build: **v0.249.0** (15,548 of 15,550 cards playable, 3,248 complete). Download `aeterna-v0.249.0.html` from the [latest release](https://github.com/odinguard009/aeterna-experiment/releases/latest) and open it in Chrome or Edge; release notes are in [CHANGELOG.md](CHANGELOG.md).
+Current build: **v0.250.0** (15,548 of 15,550 cards playable, 3,248 complete). Download `aeterna-v0.250.0.html` from the [latest release](https://github.com/odinguard009/aeterna-experiment/releases/latest) and open it in Chrome or Edge; release notes are in [CHANGELOG.md](CHANGELOG.md).
 
 Next: card sessions that add the mechanics unlocking the most cards, alternating with the move to a TypeScript workspace (server and online play later). Open items: [`docs/ai/roadmap-open.md`](docs/ai/roadmap-open.md); progress page: [`docs/progress.html`](docs/progress.html); mind map: [`docs/roadmap.html`](docs/roadmap.html).
 
@@ -28,6 +28,43 @@ Full notes: [CHANGELOG.md](CHANGELOG.md) (older: [CHANGELOG-archive.md](CHANGELO
 
 | Version | Date | Headline |
 |---|---|---|
+| v0.250.0 | 2026-12-21 | CPU plan P0 paired-seat bench (Actions workflow), I0 baseline, P2 clone cost measured, RA-PENDING-REF blocked on a rule source |
+| v0.249.0 | 2026-11-30 | Effects that did not match the printed card: a clause audit, 20 data fixes, one new field (BP_MINUS attackingOnly, schema 646) and the cause of the we... |
+| v0.248.0 | 2026-11-30 | Emulated phone and gamepad checks, the Eternal starter-deck block regenerated (40 to 42 decks), a plan for engine growth and CPU strength, and a clean... |
+| v0.247.0 | 2026-11-30 | Cleanup release, no game change: the last 15 card-file tools use cardstore, card fields are grouped printed / effect / meta, a prompt gallery and two... |
+| v0.246.0 | 2026-11-30 | Follow-up to v0.245.0: more safety nets (unread-field audit, 82 of 83 rule sections tested, raw ties 63%, one reader/writer for the card files) and tw... |
+| v0.245.0 | 2026-11-30 | Structure and safety nets after the Aegis comparison (docs/ai/aegis-structure-compare.md, plan docs/ai/next-update-plan.md): typed effect vocabulary,... |
+| v0.244.0 | 2026-11-29 | Aegis function plan, engine tools and player facilities: match clock, CPU audit, drag to play, resume, practice boards and more. Everything below is n... |
+| v0.243.0 | 2026-11-29 | Take back the last move (Aegis function E2). New UNDO button in the toolbar (PC and phone): rewinds the match to just before your last board action, t... |
+| v0.242.0 | 2026-11-29 | Draw odds in the Deck Builder (Aegis function E1): the exact chance to have seen your key cards. Stats tab > Draw odds: tap up to 4 cards of the deck... |
+| v0.241.0 | 2026-11-29 | Play a friend: two human players in one online room (Aegis parity P1). The lobby has a PLAY A FRIEND card: CREATE makes a room code to send, JOIN take... |
+| v0.240.0 | 2026-11-29 | Two human seats (Aegis parity P0): every prompt goes to the seat it concerns. Found by running red vs mitra seed 6 with both seats non-CPU: the paymen... |
+| v0.239.0 | 2026-11-15 | PF9 UI fixes from the owner's phone screenshots: one animation at a time, cues that stay on their card, Field order, readable effect text, family and... |
+| v0.238.0 | 2026-11-15 | Rules audit rows, one trigger pool for both players, 21 Imagine Braves complete. Complete 3,213 -> 3,234 (+21), playable 15,548 / 15,550. |
+| v0.237.4 | 2026-11-15 | Owner fixes before PF8 S5 continues, plus Imagine Brave slice 1 and the last chip notes. No card marked complete: complete 3,213, playable 15,548 / 15... |
+| v0.237.3 | 2026-11-15 | Owner UI revision (before PF8 S5 continues). No card change: complete 3,213, playable 15,548 / 15,550. |
+| v0.237.2 | 2026-11-15 | PF8 S5, part 3: glossary notes. No card change: complete 3,213, playable 15,548 / 15,550. |
+| v0.237.1 | 2026-11-15 | PF8 S5, part 2. No card change: complete 3,213, playable 15,548 / 15,550. |
+| v0.237.0 | 2026-11-15 | PF8 S5, part 1. No card change: complete 3,213, playable 15,548 / 15,550. |
+| v0.236.1 | 2026-11-15 | PF8 follow-up patch. No card change: complete 3,213, playable 15,548 / 15,550. |
+| v0.236.0 | 2026-11-15 | PF8 owner requests (S1-S4): Lane K stays paused. No card change: complete 3,213, playable 15,548 / 15,550. |
+| v0.235.7 | 2026-11-13 | Lane: PF fix plan (owner order 2026-11-13; Lane K stays paused). No card change: complete 3,213, playable 15,548 / 15,550. |
+| v0.235.6 | 2026-11-13 | Lane: PF fix plan (owner order 2026-11-13; Lane K stays paused). No card change: complete 3,213, playable 15,548 / 15,550. |
+| v0.235.5 | 2026-11-13 | Lane: PF7, owner requests of 2026-11-13 (phone and Play page). No card change: complete 3,213, playable 15,548 / 15,550. |
+| v0.235.4 | 2026-11-13 | Lane: PF fix plan, leftovers (owner order 2026-11-13; Lane K stays paused). No card change: complete 3,213, playable 15,548 / 15,550. |
+| v0.235.3 | 2026-11-13 | Lane: PF fix plan, leftovers (owner order 2026-11-13; Lane K stays paused). No card change: complete 3,213, playable 15,548 / 15,550. |
+| v0.235.2 | 2026-11-13 | Lane: PF fix plan, leftovers (owner order 2026-11-13; Lane K stays paused). No card change: complete 3,213, playable 15,548 / 15,550. |
+| v0.235.1 | 2026-11-13 | Lane: PF fix plan, second part (owner order 2026-11-13). No card change: complete 3,213, playable 15,548 / 15,550. |
+| v0.235.0 | 2026-11-13 | Lane: PF fix plan (owner order 2026-11-13: pro-player report of 2026-11-12, owner reports, rules audit carry-over; Lane K paused). Complete cards 3,20... |
+| v0.234.0 | 2026-11-12 | Lane: rules audit (owner request 2026-11-12: finish the rules audit and fix the battle-field card positions before Lane K). Complete cards 3,206 -> 3,... |
+| v0.233.3 | 2026-11-12 | Lane: U (owner request 2026-11-12: alt art in the deck and battle only, the Learn Burst chapter, card type tutorials); no card change. |
+| v0.233.2 | 2026-11-12 | Lane: rules audit (owner request 2026-11-12, "audit engine and effects against the Battle Spirits rules"); no card change. |
+| v0.233.1 | 2026-11-12 | Lane: U (owner report 2026-11-12, three requests; no card change) |
+| v0.233.0 | 2026-11-12 | Lane: K (BS60 wave) + owner bug report 2026-11-12 (symbols, reduction, exhausted block). Early release at 67/100: card work is paused by the owner, an... |
+| v0.232.1 | 2026-11-11 | Lane: U/I (start-up time; no card change) |
+| v0.232.0 | 2026-11-11 | Lane: K (sweep batches 7-9; no UI change) |
+| v0.231.0 | 2026-11-11 | Lane: K (the sweep continues; no UI change) |
+| v0.230.0 | 2026-11-11 | Lane: K + U/I (owner order 2026-11-11: backup first, then a broad upgrade run in one session; subagents were tried, used up the usage limit within min... |
 | v0.229.0 | 2026-11-11 | Alternative art everywhere: Settings option to use alt art as the main picture (Library, Deck Builder, matches), "Alt art" Library filter, ALT badges, keep-original marker per card, alt-art audit tool + report, Regression test hardening |
 | v0.228.0 | 2026-11-11 | Battle Spirits CrossOver gap plan: player effect chips, Key Card banner, log "why", Rules Quiz, guided first match, Tag Battle, Gauntlet, achievements, turn timer |
 | v0.227.2 | 2026-11-10 | Probe: adaptive rounds + boost, weekly CI workflow, DISCARD_ANY_CORES crash fix |

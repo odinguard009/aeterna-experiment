@@ -4,6 +4,16 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.250.0
+- Lane: U/I (owner goal 2026-12-21: finish the CPU and card-input plan; measure what can be measured now and record the rest with its reason)
+- **CPU plan P0 bench, I0 baseline and the P2 clone measurement; RA-PENDING-REF blocked on a rule source**
+- New `tools/cpu_paired_bench.mjs`: every deck pair played twice with the seats swapped; Wilson and paired 95% intervals; timeouts and errors counted; a determinism check replays games and compares log hashes. Workflow `.github/workflows/cpu-paired.yml` (manual) runs 2 formats x 8 shards x 125 pairs and merges them. Tests `tests/unit/cpu_paired_bench.test.mjs` (4).
+- New `tools/i0_baseline.py` lists complete counts per release from the notes. Measured: 2,936 complete at v0.227.0, 3,248 at v0.249.0 (+312 in about 20 days). Time per card is not recorded anywhere in the repo.
+- P2 measured, not built: a clone by replaying the recorded answers costs about one full match (1.8 to 2.7 s; `replayPort` cannot stop early). `structuredClone(G)` costs 0.48 ms on average (25 ms max), about 22 KB, and matched `G` in 374 of 374 board views. Restoring a clone and the 500-position hash test are still open.
+- RA-PENDING-REF: no decision. The Standard and Eternal rule pages on the wiki (fan translations of the official manuals) do not say whether "for each Spirit you control" counts its own source Spirit. The four cards are unchanged.
+- README: version rows v0.230.0 to v0.249.0 were missing and are added (dates from the GitHub Releases).
+- Not started: P1 (CpuPolicy), P3-P8, I1-I5. Reasons in `docs/reports/cpu-p0-p2-2026-12.md`.
+
 ## v0.249.0
 - **Effects that did not match the printed card: a clause audit, 20 data fixes, one new field (`BP_MINUS attackingOnly`, schema 646) and the cause of the weekly probe failure.** Method and numbers: `docs/ai/card-correction.md`. The sample was small (30 cards read by hand), so the real mismatch rate is not known.
   - `tools/clause_audit.py` (tests CL01-CL04, baseline `tests/clause-audit.json`, shrink-only): finds effects whose own printed clause says "During this battle" on a BP effect without `battle:true`, or "You can ..." without `optional`. A text-verb check was tried and not shipped (none of 12 sampled flags was real).
