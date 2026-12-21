@@ -1,0 +1,51 @@
+# P0 paired-seat CPU benchmark (docs/ai/engine-and-bot-plan.md): 1,000 deck pairs per format, each played twice with the seats
+# swapped (2,000 games per format), split into 8 shards that run in parallel, then merged into one summary with a Wilson and a
+# paired 95% interval. Manual run: "Run workflow". Never waited for in a session; read the summary artifact with gh.
+name: CPU paired bench
+on:
+  workflow_dispatch:
+    inputs:
+      pairs_per_shard:
+        description: Deck pairs per shard (8 shards per format)
+        default: '125'
+jobs:
+  shard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        format: [standard, eternal]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Play the shard
+        env:
+          PAIRS: ${{ inputs.pairs_per_shard || '125' }}
+        run: |
+          node tools/cpu_paired_bench.mjs run --format ${{ matrix.format }} --from $(( ${{ matrix.shard }} * PAIRS )) --pairs $PAIRS --check 3 --out games-${{ matrix.format }}-${{ matrix.shard }}.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: games-${{ matrix.format }}-${{ matrix.shard }}
+          path: games-${{ matrix.format }}-${{ matrix.shard }}.jsonl
+  summary:
+    needs: shard
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: games-*
+          merge-multiple: true
+      - name: Summarize
+        run: node tools/cpu_paired_bench.mjs summary games-*.jsonl --out cpu-paired-summary.json && cat cpu-paired-summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cpu-paired-summary
+          path: cpu-paired-summary.json
