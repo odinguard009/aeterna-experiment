@@ -55,5 +55,5 @@ const CPU_POLICY_HARD = { ...CPU_POLICY_SMART, name: 'hard', planAttack: p => cp
  *  smart. Inside a play-out every seat is plain smart, so a lookahead never starts another one. */
 function cpuPolicy(p) {
   if (!cpuSmart(p)) return CPU_POLICY_LEGACY;
-  return !CPU_LOOKING && (CPU_CANDIDATE_SEAT === p.key || (G.lvl === 'hard' && G.cpuRev >= 7)) ? CPU_POLICY_HARD : CPU_POLICY_SMART;
+  return !CPU_LOOKING && (CPU_CANDIDATE_SEAT === p.key || CPU_CANDIDATE_SEAT === 'both' || (G.lvl === 'hard' && G.cpuRev >= 7)) ? CPU_POLICY_HARD : CPU_POLICY_SMART;
 }

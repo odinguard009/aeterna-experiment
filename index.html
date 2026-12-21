@@ -3704,7 +3704,7 @@ function bindHost(h) {
    reduction: {color: n}         levels: [{cores, bp}]  (Nexus levels have no bp)
    --------------------------------------------------------------------- */
 const VERSION = '0.252.2';
-const ENGINE_FP = '6575ce31c8cc';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
+const ENGINE_FP = 'b5e0d252f93e';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
 const CARDS = {};
 function defCard(o) {
   CARDS[o.id] = Object.assign({ type: 'Spirit', reduction: {}, symbols: 1, families: [], keywords: [], implemented: true, desc: 'Vanilla test card (no effect).', block: 'A' }, o);
@@ -13962,7 +13962,7 @@ const CPU_POLICY_HARD = { ...CPU_POLICY_SMART, name: 'hard', planAttack: p => cp
  *  smart. Inside a play-out every seat is plain smart, so a lookahead never starts another one. */
 function cpuPolicy(p) {
   if (!cpuSmart(p)) return CPU_POLICY_LEGACY;
-  return !CPU_LOOKING && (CPU_CANDIDATE_SEAT === p.key || (G.lvl === 'hard' && G.cpuRev >= 7)) ? CPU_POLICY_HARD : CPU_POLICY_SMART;
+  return !CPU_LOOKING && (CPU_CANDIDATE_SEAT === p.key || CPU_CANDIDATE_SEAT === 'both' || (G.lvl === 'hard' && G.cpuRev >= 7)) ? CPU_POLICY_HARD : CPU_POLICY_SMART;
 }
 /* ---------------------------------------------------------------------
    CPU LOOKAHEAD (2026-12-22, CPU plan P4): the attack decision by its result. Every option (each ready attacker, or stop) is
