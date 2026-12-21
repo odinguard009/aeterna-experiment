@@ -4,6 +4,13 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.250.1
+- Lane: U/I (P0 full run, owner goal 2026-12-21)
+- **CPU paired benchmark run: the smart CPU is not measurably stronger than the legacy CPU**
+- Full P0 run on Actions (run 50753694858): 1,000 deck pairs per format, seats swapped, 4,000 games, 0 timeouts, 0 error games, 0 determinism mismatches in 96 replayed games. Smart CPU wins 51.6% in Standard (Wilson 95%: 49.4 to 53.8) and 49.6% in Eternal (47.4 to 51.7). Both intervals include 50%. Summary: `docs/reports/cpu-paired-p0-2026-12.json`.
+- The 59.4% Eternal claim of v0.227.1 (and the 54% / 58.5% of v0.225.0) was measured without paired seats and is not reproduced; do not quote it. Report: `docs/reports/cpu-p0-p2-2026-12.md`.
+- Fix: `tools/cpu_paired_bench.mjs summary` read the `--out` file as an input, so the workflow's summary job failed after all shards passed.
+
 ## v0.250.0
 - Lane: U/I (owner goal 2026-12-21: finish the CPU and card-input plan; measure what can be measured now and record the rest with its reason)
 - **CPU plan P0 bench, I0 baseline and the P2 clone measurement; RA-PENDING-REF blocked on a rule source**

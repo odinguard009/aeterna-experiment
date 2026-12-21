@@ -107,7 +107,8 @@ async function runMode() {
 }
 
 function summaryMode() {
-  const files = process.argv.slice(3).filter(f => !f.startsWith('--'));
+  const argv = process.argv.slice(3), oi = argv.indexOf('--out');   // the file after --out is the output, not an input
+  const files = argv.filter((f, i) => !f.startsWith('--') && i !== oi + 1);
   const games = files.flatMap(f => readFileSync(f, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)));
   const formats = [...new Set(games.map(g => g.format))];
   const res = Object.fromEntries(formats.map(f => [f, summarize(games.filter(g => g.format === f))]));
