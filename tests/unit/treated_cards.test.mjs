@@ -19,3 +19,10 @@ test('"treated as a Red Spirit" gives the colour, not the symbol; SJ13-16 only a
   assert.deepEqual(treated('SJ13-16', 1, 'color'), []);
   assert.deepEqual(treated('SJ13-16', 3, 'color'), ['yellow']);
 });
+
+test('KF-01 "(When Attacks) this Spirit gains +3000 BP": the attack effect raises its BP by 3000', async () => {
+  E.testSetup();
+  const d = JSON.parse(await E.__eval(`(async function(){ const s = mkInst('KF-01'); s.cores = 1; G.p.player.spirits.push(s); const a = bpOf(s);
+    await fireFx(G.p.player, 'ATTACKS', s, {}); return JSON.stringify([a, bpOf(s)]); })()`));
+  assert.equal(d[1] - d[0], 3000);
+});

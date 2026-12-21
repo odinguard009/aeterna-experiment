@@ -62233,13 +62233,6 @@
   "T_ATTACKS",
   "T_DESTROYED"
  ],
- "BSC42-015": [
-  "A_BP_PLUS",
-  "A_REMOVED_ZONE",
-  "C_LEVEL",
-  "K_ACCEL",
-  "T_ATTACKS"
- ],
  "BSC42-016": [
   "A_EXHAUST",
   "C_LEVEL",

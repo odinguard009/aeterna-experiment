@@ -20861,15 +20861,39 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Accel|Cost 1}}",
-   "During this turn, give a Spirit +3000 BP. After this effect resolves, put this card face-up onto the Removed Zone.",
-   "[LV1][LV2] Curse (When Attacks)",
-   "Destroy an opposing Spirit that blocked when the battle resolves at the end of battle."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 3000,
+      "to": "pick"
+     }
+    ],
+    "cost": 1,
+    "timing": [
+     "FLASH"
+    ],
+    "trigger": "ACCEL",
+    "raw": "Flash - {{Accel|Cost 1}} During this turn, give a Spirit +3000 BP. After this effect resolves, put this card face-up onto the Removed Zone."
+   },
+   {
+    "actions": [
+     {
+      "do": "CURSE"
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "trigger": "ATTACKS",
+    "raw": "[LV1][LV2] Curse (When Attacks) Destroy an opposing Spirit that blocked when the battle resolves at the end of battle."
+   }
+  ]
  },
  {
   "id": "BSC42-016",
