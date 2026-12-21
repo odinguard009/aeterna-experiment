@@ -120,6 +120,8 @@ function cpuAttackChoice(p) {
   const ready = p.spirits.filter(s => !s.exhausted && !cantAttack(p, s) && abTaxOK(p, s)).sort((a, b) => bpOf(b) - bpOf(a));
   if (!ready.length) return null;
   const fz = fuzzPick(p, ready); if (fz !== undefined) { if (CPU_AUDIT) auditPush('attack', p, fz, true, ready.map(a => ({ x: a, sc: cpuAttackScore(p, a) }))); return fz; }
+  const plan = CPU_ATTACK_PLAN; CPU_ATTACK_PLAN = undefined;      // CPU plan P4: the lookahead's choice
+  if (plan !== undefined) return ready.find(s => s.uid === plan) || null;
   if (cpuLethal(p)) return ready.slice().sort((a, b) => symOf(b) - symOf(a) || bpOf(b) - bpOf(a))[0];
   const W = cpuW(p), keep = guardNeed(p, W);
   if (ready.length <= keep) return null;

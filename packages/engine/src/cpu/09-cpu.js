@@ -155,6 +155,8 @@ async function cpuBrave(p) {
 }
 async function cpuAttack(p) {
   for (let g = 0; g < 14 && !G.over; g++) {
+    const plan = cpuPolicy(p).planAttack;
+    if (plan) CPU_ATTACK_PLAN = await plan(p);                          // CPU plan P4 (09d)
     const v = await portCpu(p.key, 'attack', []);                       // v0.105.0 (M6 step 4): the host's cpuAnswer re-derives the attacker uid
     const choice = v ? p.spirits.find(s => s.uid === v) : null;
     if (!choice) break;
