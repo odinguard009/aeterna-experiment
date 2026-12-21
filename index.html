@@ -3704,7 +3704,7 @@ function bindHost(h) {
    reduction: {color: n}         levels: [{cores, bp}]  (Nexus levels have no bp)
    --------------------------------------------------------------------- */
 const VERSION = '0.252.1';
-const ENGINE_FP = '5a5d4c489688';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
+const ENGINE_FP = 'a64d298412be';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
 const CARDS = {};
 function defCard(o) {
   CARDS[o.id] = Object.assign({ type: 'Spirit', reduction: {}, symbols: 1, families: [], keywords: [], implemented: true, desc: 'Vanilla test card (no effect).', block: 'A' }, o);
@@ -13921,16 +13921,28 @@ const cpuPlayPickBest = (p, opts) => {
   for (const h of opts) { const sc = cpuPlayScore(p, h); if (sc > 0 && (!best || sc > best.sc)) best = { h, sc }; }
   return best ? best.h : null;
 };
-/* P3 candidate (2026-12-21): the top three positive scores, one picked by a softmax (temperature 1) over those scores, and
-   the best one whenever the CPU has a lethal attack. rng() draws keep the match reproducible from its seed. Opt-in only. */
-const cpuPlayPickTopK = (p, opts) => {
-  const top = opts.map(h => ({ h, sc: cpuPlayScore(p, h) })).filter(e => e.sc > 0).sort((a, b) => b.sc - a.sc).slice(0, 3);
-  if (!top.length) return null;
-  if (cpuLethal(p)) return top[0].h;
-  const w = top.map(e => Math.exp(e.sc - top[0].sc)), total = w.reduce((a, b) => a + b, 0);
-  let r = rng() * total;
-  for (let i = 0; i < top.length; i++) { r -= w[i]; if (r <= 0) return top[i].h; }
-  return top[0].h;
+/* P3 candidate 2 (2026-12-21): the Main Step summon pick by its result. Each legal option (rule score above 0) is summoned in a
+   snapshot, the board is valued with cpuEval, and the state is restored, so the option with the best value is picked. No random
+   draw is used, so the pairs of a bench still share their draws. The restore refills the live Hand in place: options are matched
+   by uid, never by object. */
+const cpuPlayPickEval = (p, opts) => {
+  const cands = opts.filter(h => cpuPlayScore(p, h) > 0);
+  if (!cands.length) return null;
+  const snap = matchSnapshot(), host = io.host;
+  io.host = { name: 'sim', view() {}, log() {}, decide() { throw new Error('sim: no decisions'); }, hold() { return null; } };
+  let best = null;
+  try {
+    for (const h of cands) {
+      matchRestore(snap);
+      const cur = p.hand.find(x => x.uid === h.uid);
+      if (!cur) continue;
+      try { summon(p, cur, null); } catch (e) { continue; }   // an option the engine refuses is not a choice
+      const v = cpuEval(p);
+      if (!best || v > best.v) best = { uid: h.uid, v };
+    }
+  } finally { matchRestore(snap); io.host = host; }
+  if (!best) return null;
+  return p.hand.find(x => x.uid === best.uid) || null;
 };
 /* the seat the bench makes a candidate (null = none); a candidate only plays a smart CPU seat */
 let CPU_CANDIDATE_SEAT = null;
@@ -13961,7 +13973,7 @@ const CPU_POLICY_SMART = {
   burstPick: (p, bs) => (SMART_OFF.burst ? bs[0] || null : bs.find(h => !(isSpiritForm(CARDS[h.id]) && p.spirits.length < 6 && cpuCanPlay(p, h))) || null),
   wantsRedraw: hand => smartWantsRedraw(hand),
 };
-const CPU_POLICY_CANDIDATE = { ...CPU_POLICY_SMART, name: 'candidate', playChoice: cpuPlayPickTopK };
+const CPU_POLICY_CANDIDATE = { ...CPU_POLICY_SMART, name: 'candidate', playChoice: cpuPlayPickEval };
 /** The policy of a seat: legacy when the legacy profile plays it, the candidate for the bench's candidate seat, else smart. */
 function cpuPolicy(p) {
   if (!cpuSmart(p)) return CPU_POLICY_LEGACY;
@@ -19663,7 +19675,7 @@ async function viewerReplayOf(rec, opts) {
    --------------------------------------------------------------------- */
 function matchSnapshot() {
   if (!G) return null;
-  const nodes = [], ids = new Map();
+  const nodes = [], ids = new Map(), refs = [];
   const enc = v => {
     if (v === undefined) return { $u: 1 };
     if (v === null || typeof v === 'boolean' || typeof v === 'string') return v;
@@ -19672,12 +19684,14 @@ function matchSnapshot() {
     if (ids.has(v)) return { $r: ids.get(v) };
     const proto = Object.getPrototypeOf(v);
     if (!Array.isArray(v) && proto !== Object.prototype && proto !== null) throw new Error('matchSnapshot: class instance ' + (v.constructor && v.constructor.name));
-    const id = nodes.length; ids.set(v, id); nodes.push(null);
+    const id = nodes.length; ids.set(v, id); nodes.push(null); refs[id] = v;
     nodes[id] = Array.isArray(v) ? v.map(enc) : Object.fromEntries(Object.keys(v).map(k => [k, enc(v[k])]));
     return { $o: id };
   };
   const root = enc(G);
-  return { v: 1, root, nodes, rng: RNG_STATE, uid: UID };
+  const snap = { v: 1, root, nodes, rng: RNG_STATE, uid: UID };
+  Object.defineProperty(snap, 'refs', { value: refs, enumerable: false });
+  return snap;
 }
 
 /** Restores a snapshot made by matchSnapshot() into the live G, in place. Returns the number of containers refilled. */
@@ -19692,7 +19706,8 @@ function matchRestore(snap) {
     if ('$r' in spec) { if (!made.has(spec.$r)) throw new Error('matchRestore: forward reference ' + spec.$r); return made.get(spec.$r); }
     const id = spec.$o, node = snap.nodes[id], isArr = Array.isArray(node);
     if (made.has(id)) return made.get(id);
-    const obj = live && typeof live === 'object' && Array.isArray(live) === isArr ? live : (isArr ? [] : {});
+    const known = snap.refs && snap.refs[id];
+    const obj = known && Array.isArray(known) === isArr ? known : (live && typeof live === 'object' && Array.isArray(live) === isArr ? live : (isArr ? [] : {}));
     made.set(id, obj); count++;
     if (isArr) {
       const old = obj.slice();                       // elements keep their identity where the place matches
