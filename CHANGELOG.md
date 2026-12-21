@@ -4,6 +4,13 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.252.0
+- Lane: U/I (owner goal 2026-12-21: CPU plan P1)
+- **CpuPolicy: the smart and legacy CPU decisions behind one interface, no behaviour change**
+- New `packages/engine/src/cpu/09c-cpu-policy.js`: `CPU_POLICY_LEGACY`, `CPU_POLICY_SMART` and `cpuPolicy(p)`, with the eight decisions that differed (flash keep, level-up flip, Burst timing, guard need, attack score, block score, Burst pick, redraw). Seven `cpuSmart(p) ? ... : ...` branches now call the policy.
+- Gate: `tools/cpu_policy_check.mjs` plays 20 CPU matches (both formats, smart and legacy seats). The final log hashes are identical before and after the change. Test `tests/unit/cpu_policy.test.mjs`.
+- Not done: the search (P4) that the policy should host, and P3 scoring. Report: `docs/reports/cpu-p0-p2-2026-12.md`.
+
 ## v0.251.0
 - Lane: U/I (owner goal 2026-12-21: highest-quality option for P2)
 - **Match snapshot and in-place restore: the P2 gate passes**

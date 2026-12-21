@@ -43,7 +43,7 @@ function smartFlashKeep(p) {
 /* (e) Main Step: the Burst card is set last and is never a Spirit I can still pay for */
 function cpuBurstPick(p) {
   const bs = p.hand.filter(h => CARDS[h.id].burst);
-  return cpuSmart(p) && !SMART_OFF.burst ? bs.find(h => !(isSpiritForm(CARDS[h.id]) && p.spirits.length < 6 && cpuCanPlay(p, h))) || null : bs[0] || null;
+  return cpuPolicy(p).burstPick(p, bs);
 }
 /* (h) mulligan: keep a hand with a Spirit I can play on the first turns and one more cheap card */
 function smartWantsRedraw(hand) {
