@@ -202,5 +202,61 @@
    "When Braved (When Blocks)",
    "This Spirit gains +3000 BP, and put a core from the Void to this Spirit."
   ]
+ },
+ {
+  "id": "BSC19-047",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "bpLe": 10000
+    },
+    {
+     "do": "RETURN_TRASH",
+     "all": true,
+     "match": {
+      "name": [
+       "Destoroyah"
+      ],
+      "type": "Spirit"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "BSC19-052",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REFRESH_SPIRIT",
+     "match": {
+      "color": "white"
+     }
+    },
+    {
+     "do": "REFRESH_SPIRIT",
+     "all": true,
+     "match": {
+      "name": [
+       "Type-3 Kiryu",
+       "MechaGodzilla"
+      ]
+     }
+    }
+   ]
+  }
  }
 ]

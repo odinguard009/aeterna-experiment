@@ -167,10 +167,10 @@ CPU_PROFILES, CPU_PROFILE_NAMES, CPU_SIM_PROFILES, cpuProfileName, cpuW, lifeVal
 ## packages/engine/src/cpu/09b-cpu-smart.js (60 lines, ~1.1k tokens) — SMART CPU (2026-11-09, roadmap A): rational play from public information only.
 CPU_LEGACY, cpuSmart, smartGuardNeed, smartAttackScore, smartBlockScore, smartFlashKeep, cpuBurstPick, smartWantsRedraw, smartLevelFlip
 
-## packages/engine/src/cpu/09c-cpu-policy.js (57 lines, ~0.9k tokens) — CpuPolicy (2026-12-21, CPU plan P1): the decisions that differ between the legacy profile and the smart CPU, behind one
-cpuPlayPickBest, CPU_CANDIDATE_SEAT, CPU_POLICY_LEGACY, CPU_POLICY_SMART, CPU_POLICY_CANDIDATE, cpuPolicy
+## packages/engine/src/cpu/09c-cpu-policy.js (59 lines, ~0.9k tokens) — CpuPolicy (2026-12-21, CPU plan P1): the decisions that differ between the legacy profile and the smart CPU, behind one
+cpuPlayPickBest, CPU_CANDIDATE_SEAT, CPU_POLICY_LEGACY, CPU_POLICY_SMART, CPU_POLICY_HARD, cpuPolicy
 
-## packages/engine/src/cpu/09d-cpu-lookahead.js (58 lines, ~0.9k tokens) — CPU LOOKAHEAD (2026-12-22, CPU plan P4): the attack decision by its result. Every option (each ready attacker, or stop) is
+## packages/engine/src/cpu/09d-cpu-lookahead.js (59 lines, ~0.9k tokens) — CPU LOOKAHEAD (2026-12-22, CPU plan P4): the attack decision by its result. Every option (each ready attacker, or stop) is
 CPU_ATTACK_PLAN, CPU_LOOK, lookHost, lookDeal, lookPlayOut, cpuLookAttack
 
 ## apps/web/src/10-modals.js (284 lines, ~6.3k tokens) — MODALS (promise based)

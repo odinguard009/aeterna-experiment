@@ -2,7 +2,7 @@
 // the host and the module globals exactly as they were, and it must not crash a play-out.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { playHeadless } from '../../packages/engine/headless.mjs';
+import { playHeadless, loadEngine } from '../../packages/engine/headless.mjs';
 
 const GAMES = [
   { seed: 5, deckA: 'red', deckB: 'mitra', format: 'eternal', timeoutMs: 90000, smart: true },
@@ -39,3 +39,14 @@ for (const g of GAMES) {
     assert.equal(a.r.hash, b.r.hash, 'the same seed gave another game');
   });
 }
+
+test('P7-01 the Hard level looks ahead; Normal, an old record and a play-out do not', () => {
+  const E = loadEngine({ fixtures: true });
+  E.testSetup();
+  const name = set => E.__eval(`(function(){ const p = G.p.opponent; p.cpu = true; G.smart = true; CPU_LOOKING = false; ${set}; return cpuPolicy(p).name; })()`);
+  assert.equal(name(`G.lvl = 'hard'; G.cpuRev = 7`), 'hard');
+  assert.equal(name(`G.lvl = 'normal'; G.cpuRev = 7`), 'smart');
+  assert.equal(name(`G.lvl = 'hard'; G.cpuRev = 6`), 'smart');
+  assert.equal(name(`G.lvl = 'hard'; G.cpuRev = 7; CPU_LOOKING = true`), 'smart');
+  assert.equal(name(`G.lvl = 'easy'; G.smart = false; CPU_LOOKING = false`), 'legacy');
+});

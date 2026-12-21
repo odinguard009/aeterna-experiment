@@ -1,5 +1,25 @@
 [
  {
+  "id": "BSC26-003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "colors": [
+     "green"
+    ],
+    "symbol": true,
+    "color": true
+   }
+  ]
+ },
+ {
   "id": "BSC26-008",
   "fxComplete": true,
   "effects": [

@@ -16933,13 +16933,25 @@
   "bicon": [
    "4"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2]",
-   "This Spirit's color and symbol are also treated as Red."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "colors": [
+     "red"
+    ],
+    "symbol": true,
+    "color": true
+   }
+  ]
  },
  {
   "id": "BSC05-002",
@@ -17053,13 +17065,25 @@
   "image": "BSC05-004.png",
   "block": "P",
   "saga": 2,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2]",
-   "This Spirit's color and symbol are also treated as Red."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "colors": [
+     "red"
+    ],
+    "symbol": true,
+    "color": true
+   }
+  ]
  },
  {
   "id": "BSC05-005",
@@ -17168,13 +17192,25 @@
   "image": "BSC05-007.png",
   "block": "P",
   "saga": 2,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2]",
-   "This Spirit's color and symbol are also treated as Red."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "colors": [
+     "red"
+    ],
+    "symbol": true,
+    "color": true
+   }
+  ]
  },
  {
   "id": "BSC05-008",
@@ -17294,7 +17330,23 @@
   "saga": 2,
   "fxComplete": true,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Completed in the Lane K sweep (2026-11): same printed text as SD06-008, effects copied from it.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "colors": [
+     "red"
+    ],
+    "color": true
+   }
+  ]
  },
  {
   "id": "BSC05-011",

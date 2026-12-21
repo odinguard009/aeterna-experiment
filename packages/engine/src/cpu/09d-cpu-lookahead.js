@@ -6,7 +6,7 @@
    are compared on equal terms. Nothing of it stays: state, random stream, host and record are restored.
    --------------------------------------------------------------------- */
 let CPU_ATTACK_PLAN;                                   // the uid (null = stop) the lookahead chose; cpuAttackChoice consumes it
-let CPU_LOOK = { samples: 2, budgetMs: 300, errors: 0, runs: 0 };
+let CPU_LOOK = { samples: 2, wide: 5, errors: 0, runs: 0 };   // more than `wide` options: one sample (a count, never a clock: a match must replay)
 const lookHost = { name: 'look', view() {}, log() {}, hold() { return null; }, async decide(seat, d) { return d.kind === 'info' ? null : cpuAnswer(seat, d); } };
 
 /* deal the hidden cards again: xorshift on a seed of its own, never the match stream */
@@ -37,10 +37,11 @@ async function cpuLookAttack(p) {
   const ready = p.spirits.filter(s => !s.exhausted && !cantAttack(p, s) && abTaxOK(p, s));
   if (!ready.length || cpuLethal(p)) return undefined;
   const key = p.key, opts = ready.map(s => s.uid).concat([null]), sum = opts.map(() => 0), num = opts.map(() => 0);
-  const snap = matchSnapshot(), host = io.host, seat = CPU_CANDIDATE_SEAT, audit = CPU_AUDIT, fxNow = FX_NOW, start = Date.now();
+  const snap = matchSnapshot(), host = io.host, seat = CPU_CANDIDATE_SEAT, audit = CPU_AUDIT, fxNow = FX_NOW;
+  const samples = opts.length > CPU_LOOK.wide ? 1 : CPU_LOOK.samples;
   io.host = lookHost; CPU_CANDIDATE_SEAT = null; CPU_AUDIT = null; CPU_LOOKING = true;
   try {
-    for (let k = 0; k < CPU_LOOK.samples && !(k && Date.now() - start > CPU_LOOK.budgetMs); k++) {
+    for (let k = 0; k < samples; k++) {
       for (let i = 0; i < opts.length; i++) {
         matchRestore(snap);
         lookDeal(G.p[key], snap.rng ^ Math.imul(k + 1, 2654435761));

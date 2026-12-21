@@ -60,6 +60,20 @@
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to any of your Spirits."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "colors": [
+     "red"
+    ],
+    "symbol": true,
+    "color": true
    }
   ]
  },

@@ -16,6 +16,20 @@
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) Draw a card."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "colors": [
+     "white"
+    ],
+    "symbol": true,
+    "color": true
    }
   ]
  },

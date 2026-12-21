@@ -40,3 +40,8 @@ test('CL05 NUMBER flags a BP number the card never prints; printed values, bound
 print(json.dumps([A.audit_card(mk(7000)), A.audit_card(mk(5000)), A.audit_card(mk(5001)), A.audit_card(mk(100000))]))`);
   assert.deepEqual(r, [[['NUMBER', 'SUMMONED']], [], [], []]);
 });
+test('CL06 TREATED flags a colour the text grants and the data does not', () => {
+  const r = py(`mk = lambda **k: dict({'color': 'purple', 'text': "This Spirit's color and symbol are also treated as Red."}, **k)
+print(json.dumps([A.treated_missing(mk()), A.treated_missing(mk(colors=['purple', 'red'])), A.treated_missing(mk(effects=[{'flag': 'ALSO_TREATED', 'colors': ['red']}]))]))`);
+  assert.deepEqual(r, [[['TREATED', 'red']], [], []]);
+});

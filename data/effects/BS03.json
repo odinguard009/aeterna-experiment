@@ -1560,6 +1560,24 @@
   }
  },
  {
+  "id": "BS03-129",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REFRESH_SPIRIT",
+     "count": 3,
+     "sameFamily": true
+    }
+   ]
+  }
+ },
+ {
   "id": "BS03-130",
   "magic": {
    "timing": [

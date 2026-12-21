@@ -1,0 +1,44 @@
+{
+ "eternal": {
+  "games": 2000,
+  "pairs": 1000,
+  "smartWins": 1135,
+  "legacyWins": 865,
+  "draws": 0,
+  "timeouts": 0,
+  "errorGames": 0,
+  "winRatePct": 56.75,
+  "wilson95Pct": [
+   54.57,
+   58.91
+  ],
+  "pairedMeanPct": 56.75,
+  "pairedSePct": 0.73,
+  "pairedCi95Pct": [
+   55.31,
+   58.19
+  ],
+  "clearOf50": "above"
+ },
+ "standard": {
+  "games": 2000,
+  "pairs": 1000,
+  "smartWins": 1172,
+  "legacyWins": 825,
+  "draws": 0,
+  "timeouts": 3,
+  "errorGames": 0,
+  "winRatePct": 58.69,
+  "wilson95Pct": [
+   56.51,
+   60.83
+  ],
+  "pairedMeanPct": 58.67,
+  "pairedSePct": 0.93,
+  "pairedCi95Pct": [
+   56.86,
+   60.49
+  ],
+  "clearOf50": "above"
+ }
+}

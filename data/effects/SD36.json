@@ -1,0 +1,35 @@
+[
+ {
+  "id": "SD36-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     3,
+     4
+    ],
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "DESTROY",
+         "bpLe": 5000
+        }
+       ],
+       [
+        {
+         "do": "VOID_TO_SELF",
+         "n": 1
+        }
+       ]
+      ]
+     }
+    ],
+    "raw": "[LV3][LV4] (When Summoned) Destroy an opposing 5000 BP or less Spirit. Or, put a core from the Void to this Ultimate."
+   }
+  ]
+ }
+]

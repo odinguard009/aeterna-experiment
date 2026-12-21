@@ -72,6 +72,24 @@
   ]
  },
  {
+  "id": "SJ13-16",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "colors": [
+     "yellow"
+    ],
+    "color": true
+   }
+  ]
+ },
+ {
   "id": "SJ13-17",
   "fxComplete": true,
   "effects": [

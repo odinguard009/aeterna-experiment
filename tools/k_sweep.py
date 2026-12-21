@@ -110,6 +110,7 @@ def cmd_twins(apply):
             if not T: continue
             if len({json.dumps({k: t.get(k) for k in TWIN_FIELDS}, sort_keys=True) for t in T}) > 1: held.append((c['id'], 'twins disagree')); continue
             t = T[0]
+            if t.get('colors') and c.get('colors') != t['colors'] and 'treated as' in norm_text(c['text']): held.append((c['id'], f"{t['id']} treats colours through its own colors field")); continue
             if len(c.get('levels') or []) != len(t.get('levels') or []): held.append((c['id'], f"levels differ from {t['id']}")); continue
             done.append((c['id'], t['id']))
             if not apply: continue

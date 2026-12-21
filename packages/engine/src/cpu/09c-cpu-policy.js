@@ -49,9 +49,11 @@ const CPU_POLICY_SMART = {
   burstPick: (p, bs) => (SMART_OFF.burst ? bs[0] || null : bs.find(h => !(isSpiritForm(CARDS[h.id]) && p.spirits.length < 6 && cpuCanPlay(p, h))) || null),
   wantsRedraw: hand => smartWantsRedraw(hand),
 };
-const CPU_POLICY_CANDIDATE = { ...CPU_POLICY_SMART, name: 'candidate', planAttack: p => cpuLookAttack(p) };
-/** The policy of a seat: legacy when the legacy profile plays it, the candidate for the bench's candidate seat, else smart. */
+/* the Hard level (P7): smart plus the attack lookahead (P4, 09d); G.cpuRev 7 so an older recording replays with the old choice */
+const CPU_POLICY_HARD = { ...CPU_POLICY_SMART, name: 'hard', planAttack: p => cpuLookAttack(p) };
+/** The policy of a seat: legacy when the legacy profile plays it; hard on the Hard level or for the bench's candidate seat; else
+ *  smart. Inside a play-out every seat is plain smart, so a lookahead never starts another one. */
 function cpuPolicy(p) {
   if (!cpuSmart(p)) return CPU_POLICY_LEGACY;
-  return CPU_CANDIDATE_SEAT === p.key ? CPU_POLICY_CANDIDATE : CPU_POLICY_SMART;
+  return !CPU_LOOKING && (CPU_CANDIDATE_SEAT === p.key || (G.lvl === 'hard' && G.cpuRev >= 7)) ? CPU_POLICY_HARD : CPU_POLICY_SMART;
 }
