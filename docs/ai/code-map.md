@@ -161,14 +161,14 @@ successor, FLASH_PLAY_CAP, flashTiming, battleEndAttack, attackStepOver, doBattl
 ## packages/engine/src/cpu/09-cpu.js (179 lines, ~3.2k tokens) — CPU
 cpuCanPlay, cpuLevelUp, cpuBurstFlash, cpuFlashChoice, summonableOpts, cpuCastMain, cpuMain, cpuBrave, cpuAttack, startAttackFx, cpuTurn
 
-## packages/engine/src/cpu/09a-cpu-eval.js (159 lines, ~2.8k tokens) — CPU EVALUATION POLICY (v0.32, Aegis study point 7)
+## packages/engine/src/cpu/09a-cpu-eval.js (158 lines, ~2.8k tokens) — CPU EVALUATION POLICY (v0.32, Aegis study point 7)
 CPU_PROFILES, CPU_PROFILE_NAMES, CPU_SIM_PROFILES, cpuProfileName, cpuW, lifeValue, lifeLoss, symOf, unitValue, cpuEval, cpuPlayScore, FUZZ, cpuSlips, CPU_AUDIT, cpuAuditOn, cpuAuditLog, auditPush, fuzzPick, cpuPlayChoice, cpuKeepMagicOrPay, cpuLethal, guardNeed, lethalGuard, legacyGuardNeed, cpuFlashThreat, cpuAttackScore, legacyAttackScore, cpuAttackChoice, cpuBlockScore, cpuChooseBlock, setCpuProfile
 
 ## packages/engine/src/cpu/09b-cpu-smart.js (60 lines, ~1.1k tokens) — SMART CPU (2026-11-09, roadmap A): rational play from public information only.
 CPU_LEGACY, cpuSmart, smartGuardNeed, smartAttackScore, smartBlockScore, smartFlashKeep, cpuBurstPick, smartWantsRedraw, smartLevelFlip
 
-## packages/engine/src/cpu/09c-cpu-policy.js (41 lines, ~0.6k tokens) — CpuPolicy (2026-12-21, CPU plan P1): the decisions that differ between the legacy profile and the smart CPU, behind one
-CPU_POLICY_LEGACY, CPU_POLICY_SMART, cpuPolicy
+## packages/engine/src/cpu/09c-cpu-policy.js (67 lines, ~1k tokens) — CpuPolicy (2026-12-21, CPU plan P1): the decisions that differ between the legacy profile and the smart CPU, behind one
+cpuPlayPickBest, cpuPlayPickTopK, CPU_CANDIDATE_SEAT, CPU_POLICY_LEGACY, CPU_POLICY_SMART, CPU_POLICY_CANDIDATE, cpuPolicy
 
 ## apps/web/src/10-modals.js (284 lines, ~6.3k tokens) — MODALS (promise based)
 modalKind, modalBtns, MAG_D, SWORD_D, IC_D, icoSVG, IC_RE, iconize, paintModal, cbNorm, plainFx, cbMore, cardOfBtn, uiInfo, modal, PEEK, endPeek, paintPeek, startPeek, peekRefresh, closeModal, modalPress, PICK, clearPick, pickIcon, webPick, PAY_LAST, webPayment, webPlace

@@ -27,20 +27,22 @@ export function pairAt(pool, i) {
   return { a: pool[i % pool.length], b: pool[(i * 3 + 1 + Math.floor(i / pool.length)) % pool.length], seed: 9000 + i };
 }
 
-/** one game: the smart CPU sits in `smartSeat`, the legacy CPU in the other seat */
-export async function playGame({ format, pool, i, smartSeat, timeoutMs = 90000 }) {
+/** one game. vs 'legacy' (default): the smart CPU sits in `smartSeat`, the legacy CPU in the other seat.
+    vs 'candidate': the candidate CPU policy (CPU_CANDIDATE_SEAT, engine 09c) sits in `smartSeat`, the plain smart CPU in the other seat. */
+export async function playGame({ format, pool, i, smartSeat, vs = 'legacy', timeoutMs = 90000 }) {
   const { a, b, seed } = pairAt(pool, i);
-  const legacySeat = smartSeat === 'player' ? 'opponent' : 'player';
+  const otherSeat = smartSeat === 'player' ? 'opponent' : 'player';
+  const setup = vs === 'candidate' ? `CPU_CANDIDATE_SEAT = '${smartSeat}';` : `CPU_LEGACY['${otherSeat}'] = true;`;
   const r = await playHeadless({
     seed, deckA: a, deckB: b, format, timeoutMs, smart: true,
     keyA: format === 'standard' ? KEYS[a] : null, keyB: format === 'standard' ? KEYS[b] : null,
-    onEngine: E => { E.__eval(`CPU_LEGACY['${legacySeat}'] = true;`); },
+    onEngine: E => { E.__eval(setup); },
   });
   let winner = 'draw';
   if (!r.over) winner = 'timeout';
   else if (r.winner === smartSeat) winner = 'smart';
-  else if (r.winner === legacySeat) winner = 'legacy';
-  return { pair: i, seed, a, b, smartSeat, winner, turn: r.turn ?? null, hash: r.hash ?? null, errors: r.errors.length, firstError: r.errors[0] ? String(r.errors[0]).slice(0, 160) : null };
+  else if (r.winner === otherSeat) winner = 'legacy';
+  return { pair: i, seed, a, b, smartSeat, vs, winner, turn: r.turn ?? null, hash: r.hash ?? null, errors: r.errors.length, firstError: r.errors[0] ? String(r.errors[0]).slice(0, 160) : null };
 }
 
 /** points for the smart CPU in one pair: 1 win, 0.5 draw-ish, 0 loss; a timeout counts as 0.5 and is reported */
@@ -87,16 +89,16 @@ export function summarize(games) {
 async function runMode() {
   const format = arg('--format', 'standard'), from = Number(arg('--from', 0)), pairs = Number(arg('--pairs', 10));
   const check = Number(arg('--check', 0)), out = arg('--out', null);
-  const pool = poolFor(format);
+  const pool = poolFor(format), vs = arg('--vs', 'legacy');
   const rows = [];
   for (let i = from; i < from + pairs; i++) {
-    for (const smartSeat of ['player', 'opponent']) rows.push(await playGame({ format, pool, i, smartSeat }));
+    for (const smartSeat of ['player', 'opponent']) rows.push(await playGame({ format, pool, i, smartSeat, vs }));
   }
   // determinism: replay the first `check` pairs and compare the log hash of every game
   let mismatches = 0;
   for (let i = from; i < from + Math.min(check, pairs); i++) {
     for (const smartSeat of ['player', 'opponent']) {
-      const again = await playGame({ format, pool, i, smartSeat });
+      const again = await playGame({ format, pool, i, smartSeat, vs });
       const first = rows.find(g => g.pair === i && g.smartSeat === smartSeat);
       if (again.hash !== first.hash || again.winner !== first.winner) mismatches++;
     }
