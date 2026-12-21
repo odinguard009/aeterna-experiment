@@ -4,6 +4,11 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.250.2
+- Lane: U/I (docs; owner goal 2026-12-21)
+- **P2 restore test failed: a copied match state does not replace the live one**
+- Swapping `G` for a `structuredClone` every 5th board view changed the final hash in 6 of 6 games (no errors). Copying is faithful; restoring mid-match is not, because async flows keep references to the old objects. P2 is blocked on an engine change (plain-data state or early-stop replay). Report: `docs/reports/cpu-p0-p2-2026-12.md`.
+
 ## v0.250.1
 - Lane: U/I (P0 full run, owner goal 2026-12-21)
 - **CPU paired benchmark run: the smart CPU is not measurably stronger than the legacy CPU**
