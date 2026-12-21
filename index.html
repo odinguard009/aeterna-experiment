@@ -3703,8 +3703,8 @@ function bindHost(h) {
    type: 'Spirit' | 'Nexus' | 'Magic'      symbol: card color     symbols: number of symbols
    reduction: {color: n}         levels: [{cores, bp}]  (Nexus levels have no bp)
    --------------------------------------------------------------------- */
-const VERSION = '0.251.0';
-const ENGINE_FP = '65c69211e2b9';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
+const VERSION = '0.252.0';
+const ENGINE_FP = 'f9bf7f3463c6';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
 const CARDS = {};
 function defCard(o) {
   CARDS[o.id] = Object.assign({ type: 'Spirit', reduction: {}, symbols: 1, families: [], keywords: [], implemented: true, desc: 'Vanilla test card (no effect).', block: 'A' }, o);
@@ -11782,11 +11782,7 @@ function contractToDeck(p) {                // setup choice (manual pp. 11, 54):
 function redrawHand(p) {                    // setup redraw (Eternal manual p.11 step 7, JP 17.1 game setup): the whole Hand, a Contract card too, goes back to the Deck; shuffle; draw 4; a Contract card cannot be added again
   p.deck.push(...p.hand.splice(0)); shuffle(p.deck); p.hand = p.deck.splice(0, 4);
 }
-function cpuWantsRedraw(hand, p) {
-  if (cpuSmart(p)) return smartWantsRedraw(hand);             // CPU: redraw only a hand of cost 4+ cards, and never give up its Contract card (it would be lost for the game)
-  if (hand.some(h => CARDS[h.id].contract)) return false;
-  return hand.every(h => CARDS[h.id].cost > 3);
-}
+function cpuWantsRedraw(hand, p) { return cpuPolicy(p).wantsRedraw(hand); }   // CpuPolicy (09c): the smart CPU redraws only a hand of cost 4+ cards and never gives up its Contract card
 function newGame(deckA, deckB, format) {
   format = format || FORMAT;
   return {
@@ -13518,7 +13514,7 @@ function cpuCanPlay(p, inst) {
   return summonOK(p, c) && effCost(p, c) + minCores(c) <= free;
 }
 function cpuLevelUp(p) {
-  const keep = cpuSmart(p) ? smartFlashKeep(p) : 0;
+  const keep = cpuPolicy(p).flashKeep(p);
   for (let g = 0; g < 30 && p.reserve.n > keep; g++) {
     let best = null;
     for (const f of p.spirits) {
@@ -13526,7 +13522,7 @@ function cpuLevelUp(p) {
       if (!L[k] || k + 1 >= L.length) continue;
       const need = L[k + 1].cores - totalCores(f);
       if (need <= 0 || need > p.reserve.n - keep) continue;
-      const ratio = (L[k + 1].bp - L[k].bp) / need + (cpuSmart(p) ? smartLevelFlip(p, f, L[k + 1].bp - L[k].bp) : 0);
+      const ratio = (L[k + 1].bp - L[k].bp) / need + cpuPolicy(p).levelFlip(p, f, L[k + 1].bp - L[k].bp);
       if (!best || ratio > best.ratio) best = { f, need, ratio };
     }
     if (!best) break;
@@ -13635,7 +13631,7 @@ async function cpuMain(p) {
     if (mh) { removeFrom(p.hand, mh); payCost(p, CARDS[mh.id].mirage.cost, null); checkDepletion(p); setBurst(p, mh, true); await fireFx(p, 'MIRAGE_SET', mh, {}); io.view({ type: 'board' }); await wait(400); }
   }
   const setBurstCard = async () => { if (!p.burstSetThisTurn && !p.burst) { const b = cpuBurstPick(p); if (b) { setBurst(p, b); io.view({ type: 'board' }); await fireBurstSet(p); await wait(400); } } };
-  if (!cpuSmart(p)) await setBurstCard();
+  if (cpuPolicy(p).burstBeforeSummons) await setBurstCard();
   for (let g = 0; g < 14 && !G.over; g++) {
     const opts = summonableOpts(p);                                       // v0.105.0 (M6 step 2): shared with the cpuAnswer summon route
     if (!opts.length) break;
@@ -13646,7 +13642,7 @@ async function cpuMain(p) {
     await cpuActivate(p);
   }
   await cpuBrave(p);
-  if (cpuSmart(p)) await setBurstCard();
+  if (!cpuPolicy(p).burstBeforeSummons) await setBurstCard();
   cpuLevelUp(p); io.view({ type: 'board' }); await wait(350);
 }
 /* Brave: combine a Brave from the Hand (direct summon) or from the Field with the strongest fitting Spirit (manual p. 34-35) */
@@ -13769,10 +13765,7 @@ function cpuLethal(p) {
   return att.length > 0 && through >= o.life;
 }
 /* how many of my Spirits should stay ready to block: enough when the opponent's next attack could take most of my Life */
-function guardNeed(p, W) {
-  if (cpuSmart(p)) return smartGuardNeed(p);
-  return G.cpuRev >= 2 ? Math.max(legacyGuardNeed(p, W), lethalGuard(p)) : legacyGuardNeed(p, W);   // PF8 p: lethal defence at every level
-}
+function guardNeed(p, W) { return cpuPolicy(p).guardNeed(p, W); }   // CpuPolicy (09c): smart or legacy
 /* the fewest ready blockers that keep the opponent's ready attackers (largest symbols first) below my Life */
 function lethalGuard(p) {
   const o = G.p[other(p.key)], sy = o.spirits.filter(s => !cantAttack(o, s)).map(symOf).filter(n => n > 0).sort((a, b) => b - a);
@@ -13793,7 +13786,7 @@ function cpuFlashThreat(o) {
 }
 /* Attack Step: score attacking with a; 0 or less = keep it home */
 function cpuAttackScore(p, a, W = cpuW(p)) {
-  return cpuSmart(p) ? smartAttackScore(p, a, W) : legacyAttackScore(p, a, W);
+  return cpuPolicy(p).attackScore(p, a, W);
 }
 function legacyAttackScore(p, a, W) {
   const o = G.p[other(p.key)], oppB = o.spirits.filter(s => !s.exhausted && !s.noAB), sym = symOf(a), abp = bpOf(a);
@@ -13834,7 +13827,7 @@ function cpuChooseBlock(d, att) {
   const W = cpuW(d), lethalHit = symOf(att) >= d.life;
   let best = null; const aud = CPU_AUDIT ? [] : null;
   for (const b of blockers) {
-    let sc = cpuSmart(d) ? smartBlockScore(d, att, b, W) : cpuBlockScore(d, att, b, W);
+    let sc = cpuPolicy(d).blockScore(d, att, b, W);
     if (lethalHit) sc += 1000;                            // must block; the scores still prefer a winner, else the cheapest body
     else sc -= 0.01 * bpOf(b) / 1000;                     // equal value: block with the weaker one
     if (aud) aud.push({ x: b, sc });
@@ -13893,7 +13886,7 @@ function smartFlashKeep(p) {
 /* (e) Main Step: the Burst card is set last and is never a Spirit I can still pay for */
 function cpuBurstPick(p) {
   const bs = p.hand.filter(h => CARDS[h.id].burst);
-  return cpuSmart(p) && !SMART_OFF.burst ? bs.find(h => !(isSpiritForm(CARDS[h.id]) && p.spirits.length < 6 && cpuCanPlay(p, h))) || null : bs[0] || null;
+  return cpuPolicy(p).burstPick(p, bs);
 }
 /* (h) mulligan: keep a hand with a Spirit I can play on the first turns and one more cheap card */
 function smartWantsRedraw(hand) {
@@ -13908,6 +13901,47 @@ function smartLevelFlip(p, f, gain) {
   const o = G.p[other(p.key)], top = o.spirits.reduce((m, x) => Math.max(m, bpOf(x)), 0), now = bpOf(f);
   return top > 0 && now <= top && now + gain > top ? 4000 : 0;
 }
+/* ---------------------------------------------------------------------
+   CpuPolicy (2026-12-21, CPU plan P1): the decisions that differ between the legacy profile and the smart CPU, behind one
+   interface. Each policy has the same keys; cpuPolicy(p) picks the policy of a CPU seat (cpuSmart decides). The two policies
+   reproduce exactly the code that used to sit at each `cpuSmart(p) ? smart... : legacy...` branch, so the replays are the
+   same (tools/cpu_policy_check.mjs). Keys:
+     flashKeep(p)           Reserve kept for a Flash in Level-up (0 = none)
+     levelFlip(p, f, gain)  extra Level-up ratio for a Spirit that can flip a fight
+     burstBeforeSummons     true = the Burst card is set before the summon loop (legacy), false = after (smart)
+     guardNeed(p, W)        how many ready Spirits stay home to block
+     attackScore(p, a, W)   Attack Step score of attacking with a (0 or less = keep home)
+     blockScore(d, att, b, W)  block score of blocker b against att (the defender d)
+     burstPick(p, bs)       the Burst card to set from the Burst candidates bs
+     wantsRedraw(hand)      setup redraw of a hand
+   --------------------------------------------------------------------- */
+const CPU_POLICY_LEGACY = {
+  name: 'legacy',
+  flashKeep: () => 0,
+  levelFlip: () => 0,
+  burstBeforeSummons: true,
+  guardNeed: (p, W) => (G.cpuRev >= 2 ? Math.max(legacyGuardNeed(p, W), lethalGuard(p)) : legacyGuardNeed(p, W)),   // PF8 p: lethal defence at every level
+  attackScore: (p, a, W) => legacyAttackScore(p, a, W),
+  blockScore: (d, att, b, W) => cpuBlockScore(d, att, b, W),
+  burstPick: (p, bs) => bs[0] || null,
+  wantsRedraw: (hand) => {
+    if (hand.some(h => CARDS[h.id].contract)) return false;
+    return hand.every(h => CARDS[h.id].cost > 3);
+  },
+};
+const CPU_POLICY_SMART = {
+  name: 'smart',
+  flashKeep: p => smartFlashKeep(p),
+  levelFlip: (p, f, gain) => smartLevelFlip(p, f, gain),
+  burstBeforeSummons: false,
+  guardNeed: p => smartGuardNeed(p),
+  attackScore: (p, a, W) => smartAttackScore(p, a, W),
+  blockScore: (d, att, b, W) => smartBlockScore(d, att, b, W),
+  burstPick: (p, bs) => (SMART_OFF.burst ? bs[0] || null : bs.find(h => !(isSpiritForm(CARDS[h.id]) && p.spirits.length < 6 && cpuCanPlay(p, h))) || null),
+  wantsRedraw: hand => smartWantsRedraw(hand),
+};
+/** The policy of a seat: smart when the smart CPU plays it (cpuSmart), legacy otherwise. */
+function cpuPolicy(p) { return cpuSmart(p) ? CPU_POLICY_SMART : CPU_POLICY_LEGACY; }
 /* ---------------------------------------------------------------------
    MODALS (promise based)
    --------------------------------------------------------------------- */
