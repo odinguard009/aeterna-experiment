@@ -32710,14 +32710,6 @@
   "M_OPTIONAL",
   "T_REVEALED"
  ],
- "BS49-002": [
-  "A_REVEAL_ADD",
-  "A_REVEAL_DECK",
-  "C_LEVEL",
-  "K_GRANDWALKER",
-  "M_OPTIONAL",
-  "T_SUMMONED"
- ],
  "BS49-004": [
   "A_EXHAUST",
   "A_REFRESH",
@@ -33156,14 +33148,6 @@
   "M_IF_YOU_DO",
   "M_OPTIONAL",
   "T_ATTACKS"
- ],
- "BS49-061": [
-  "A_REVEAL_ADD",
-  "A_REVEAL_DECK",
-  "C_LEVEL",
-  "K_GRANDWALKER",
-  "M_OPTIONAL",
-  "T_SUMMONED"
  ],
  "BS49-062": [
   "A_EXHAUST",
@@ -34702,13 +34686,6 @@
   "S_UNAFFECTED",
   "T_REVEALED"
  ],
- "BS51-002": [
-  "A_REVEAL_DECK",
-  "C_LEVEL",
-  "K_GRANDWALKER",
-  "M_OPTIONAL",
-  "T_SUMMONED"
- ],
  "BS51-003": [
   "A_DISCARD_HAND",
   "A_VOID",
@@ -35041,13 +35018,6 @@
   "K_BURST",
   "K_GRANDWALKER",
   "T_ATTACKS"
- ],
- "BS51-047": [
-  "A_REVEAL_DECK",
-  "C_LEVEL",
-  "K_GRANDWALKER",
-  "M_OPTIONAL",
-  "T_SUMMONED"
  ],
  "BS51-048": [
   "A_VOID",
@@ -56825,13 +56795,6 @@
   "M_OPTIONAL",
   "T_SUMMONED"
  ],
- "CB26-006": [
-  "A_REVEAL_ADD",
-  "A_REVEAL_DECK",
-  "C_LEVEL",
-  "M_OPTIONAL",
-  "T_SUMMONED"
- ],
  "CB26-007": [
   "A_DESTROY_BP",
   "C_LEVEL",
@@ -56868,13 +56831,6 @@
   "C_ONCE",
   "M_OPTIONAL",
   "S_NO_RETURN",
-  "T_SUMMONED"
- ],
- "CB26-011": [
-  "A_REVEAL_ADD",
-  "A_REVEAL_DECK",
-  "C_LEVEL",
-  "M_OPTIONAL",
   "T_SUMMONED"
  ],
  "CB26-012": [
@@ -56958,13 +56914,6 @@
   "K_BURST",
   "T_ATTACKS",
   "T_OPP_HAND_UP",
-  "T_SUMMONED"
- ],
- "CB26-021": [
-  "A_REVEAL_ADD",
-  "A_REVEAL_DECK",
-  "C_LEVEL",
-  "M_OPTIONAL",
   "T_SUMMONED"
  ],
  "CB26-022": [
@@ -83855,9 +83804,6 @@
   "K_BURST",
   "K_CRUSH"
  ],
- "P066": [
-  "C_LEVEL"
- ],
  "P068": [
   "A_EXHAUST",
   "A_VOID",
@@ -91192,9 +91138,6 @@
   "T_ATTACKS",
   "T_DURING_BRAVE",
   "T_SUMMONED"
- ],
- "SD27-P066": [
-  "C_LEVEL"
  ],
  "SD27-X01": [
   "A_DESTROY_BP",

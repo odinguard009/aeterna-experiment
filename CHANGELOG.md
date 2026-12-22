@@ -4,6 +4,11 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.253.2
+- Lane: U/I (owner goal 2026-12-22: card input)
+- **9 cards completed with existing actions:** CB26-006, CB26-011, CB26-021, BS49-002, BS49-061, BS51-002, BS51-047, P066, SD27-P066.
+- Decided RA-PENDING-REF: a destroyed card waiting for its own effect does not count itself in "for each X you control" (tests).
+
 ## v0.253.1
 - Lane: U/I (owner goal 2026-12-22: card input, step I1)
 - **Constellation Seal Nexuses work:** BS38-RV027, BS38-RV029 and BS38-RV030 are complete. The Seal action can now take the Soul Core from a Spirit of a named family.

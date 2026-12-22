@@ -1,11 +1,7 @@
 [
  {
   "id": "CB26-006",
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned)",
-   "You can reveal three cards from your decktop. Add a \"WILD TIGER\"/\"BARNABY BROOKS Jr.\"/\"Double Chaser\" among them to your Hand. Discard any remaining cards."
-  ],
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "STATIC",
@@ -19,16 +15,35 @@
      "step": "MAIN",
      "oppTurn": false
     }
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "WILD TIGER",
+        "BARNABY BROOKS Jr.",
+        "Double Chaser"
+       ]
+      },
+      "rest": "trash"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Add a \"WILD TIGER\"/\"BARNABY BROOKS Jr.\"/\"Double Chaser\" among them to your Hand. Discard any remaining cards."
    }
   ]
  },
  {
   "id": "CB26-011",
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned)",
-   "You can reveal three cards from your decktop. Add a \"BLUE ROSE\"/\"GOLDEN RYAN\"/\"Blue Rose's Bike\" among them to your Hand. Discard any remaining cards."
-  ],
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "STATIC",
@@ -42,16 +57,35 @@
      "step": "MAIN",
      "oppTurn": false
     }
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "BLUE ROSE",
+        "GOLDEN RYAN",
+        "Blue Rose's Bike"
+       ]
+      },
+      "rest": "trash"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Add a \"BLUE ROSE\"/\"GOLDEN RYAN\"/\"Blue Rose's Bike\" among them to your Hand. Discard any remaining cards."
    }
   ]
  },
  {
   "id": "CB26-021",
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned)",
-   "You can reveal three cards from your decktop. Add a \"FIRE EMBLEM\"/\"SKY HIGH\"/\"Fire Emblem Car\" among them to your Hand. Discard any remaining cards."
-  ],
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "STATIC",
@@ -65,6 +99,29 @@
      "step": "MAIN",
      "oppTurn": false
     }
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "FIRE EMBLEM",
+        "SKY HIGH",
+        "Fire Emblem Car"
+       ]
+      },
+      "rest": "trash"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Add a \"FIRE EMBLEM\"/\"SKY HIGH\"/\"Fire Emblem Car\" among them to your Hand. Discard any remaining cards."
    }
   ]
  }

@@ -5803,11 +5803,8 @@
   "image": "Godseeker Parasa-no-Kannagi.png",
   "block": "49",
   "saga": 10,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add an exactly-named \"Grandwalker Susanoo\" and a Red/Blue \"Celeste\"/\"Avatar\" family card to the Hand. Return any remaining cards to either the decktop or deckbottom only, in any order."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "6"
   ],
@@ -5827,6 +5824,37 @@
      "step": "MAIN",
      "oppTurn": false
     }
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Grandwalker Susanoo"
+       ]
+      },
+      "also": {
+       "color": [
+        "red",
+        "blue"
+       ],
+       "family": [
+        "Celeste",
+        "Avatar"
+       ]
+      },
+      "rest": "either"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add an exactly-named \"Grandwalker Susanoo\" and a Red/Blue \"Celeste\"/\"Avatar\" family card to the Hand. Return any remaining cards to either the decktop or deckbottom only, in any order."
    }
   ]
  },
@@ -8608,11 +8636,8 @@
   "image": "Godseeker Kamimusubi-Hydra.png",
   "block": "49",
   "saga": 10,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned) You can reveal three cards from your decktop. Among them, add an exactly-named \"Grandwalker Susanoo\" and a Red/Blue \"Celeste\"/\"Avatar\" family card to the Hand. Return any remaining cards to either the decktop or deckbottom only, in any order."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "6"
   ],
@@ -8633,6 +8658,38 @@
      "step": "MAIN",
      "oppTurn": false
     }
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Grandwalker Susanoo"
+       ]
+      },
+      "also": {
+       "color": [
+        "red",
+        "blue"
+       ],
+       "family": [
+        "Celeste",
+        "Avatar"
+       ]
+      },
+      "rest": "either"
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can reveal three cards from your decktop. Among them, add an exactly-named \"Grandwalker Susanoo\" and a Red/Blue \"Celeste\"/\"Avatar\" family card to the Hand. Return any remaining cards to either the decktop or deckbottom only, in any order."
    }
   ]
  },
@@ -17230,11 +17287,8 @@
   "image": "Godseeker DragonMiko Uzume.png",
   "block": "51",
   "saga": 10,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned) You can reveal four cards from your decktop. Among them, add an exactly-named \"Grandwalker Amaterasu\" and a Red/White \"Celeste\"/\"Avatar\" family card to the Hand. Return any remaining cards to the deckbottom."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "8"
   ],
@@ -17253,6 +17307,37 @@
      "step": "MAIN",
      "oppTurn": false
     }
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 4,
+      "match": {
+       "name": [
+        "Grandwalker Amaterasu"
+       ]
+      },
+      "also": {
+       "color": [
+        "red",
+        "white"
+       ],
+       "family": [
+        "Celeste",
+        "Avatar"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal four cards from your decktop. Among them, add an exactly-named \"Grandwalker Amaterasu\" and a Red/White \"Celeste\"/\"Avatar\" family card to the Hand. Return any remaining cards to the deckbottom."
    }
   ]
  },
@@ -19322,11 +19407,8 @@
   "image": "Godseeker CleverMachineMiko Sarume.png",
   "block": "51",
   "saga": 10,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned) You can reveal four cards from your decktop. Among them, add an exactly-named \"Grandwalker Amaterasu\" and a Red/White \"Celeste\"/\"Avatar\" family card to the Hand. Return any remaining cards to the deckbottom."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "8"
   ],
@@ -19345,6 +19427,37 @@
      "step": "MAIN",
      "oppTurn": false
     }
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 4,
+      "match": {
+       "name": [
+        "Grandwalker Amaterasu"
+       ]
+      },
+      "also": {
+       "color": [
+        "red",
+        "white"
+       ],
+       "family": [
+        "Celeste",
+        "Avatar"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal four cards from your decktop. Among them, add an exactly-named \"Grandwalker Amaterasu\" and a Red/White \"Celeste\"/\"Avatar\" family card to the Hand. Return any remaining cards to the deckbottom."
    }
   ]
  },

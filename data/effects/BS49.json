@@ -1,10 +1,7 @@
 [
  {
   "id": "BS49-002",
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add an exactly-named \"Grandwalker Susanoo\" and a Red/Blue \"Celeste\"/\"Avatar\" family card to the Hand. Return any remaining cards to either the decktop or deckbottom only, in any order."
-  ],
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "STATIC",
@@ -20,6 +17,37 @@
      "step": "MAIN",
      "oppTurn": false
     }
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Grandwalker Susanoo"
+       ]
+      },
+      "also": {
+       "color": [
+        "red",
+        "blue"
+       ],
+       "family": [
+        "Celeste",
+        "Avatar"
+       ]
+      },
+      "rest": "either"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add an exactly-named \"Grandwalker Susanoo\" and a Red/Blue \"Celeste\"/\"Avatar\" family card to the Hand. Return any remaining cards to either the decktop or deckbottom only, in any order."
    }
   ]
  },
@@ -503,10 +531,7 @@
  },
  {
   "id": "BS49-061",
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned) You can reveal three cards from your decktop. Among them, add an exactly-named \"Grandwalker Susanoo\" and a Red/Blue \"Celeste\"/\"Avatar\" family card to the Hand. Return any remaining cards to either the decktop or deckbottom only, in any order."
-  ],
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "STATIC",
@@ -523,6 +548,38 @@
      "step": "MAIN",
      "oppTurn": false
     }
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Grandwalker Susanoo"
+       ]
+      },
+      "also": {
+       "color": [
+        "red",
+        "blue"
+       ],
+       "family": [
+        "Celeste",
+        "Avatar"
+       ]
+      },
+      "rest": "either"
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can reveal three cards from your decktop. Among them, add an exactly-named \"Grandwalker Susanoo\" and a Red/Blue \"Celeste\"/\"Avatar\" family card to the Hand. Return any remaining cards to either the decktop or deckbottom only, in any order."
    }
   ]
  },
