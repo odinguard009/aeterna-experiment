@@ -3703,8 +3703,8 @@ function bindHost(h) {
    type: 'Spirit' | 'Nexus' | 'Magic'      symbol: card color     symbols: number of symbols
    reduction: {color: n}         levels: [{cores, bp}]  (Nexus levels have no bp)
    --------------------------------------------------------------------- */
-const VERSION = '0.253.4';
-const ENGINE_FP = 'b4ca00bc3d4f';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
+const VERSION = '0.253.5';
+const ENGINE_FP = '21da46ff72f2';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
 const CARDS = {};
 function defCard(o) {
   CARDS[o.id] = Object.assign({ type: 'Spirit', reduction: {}, symbols: 1, families: [], keywords: [], implemented: true, desc: 'Vanilla test card (no effect).', block: 'A' }, o);
@@ -3923,7 +3923,7 @@ function fxEntries(f) {
   if (f.brave && card.type !== 'Nexus' && CARDS[f.brave.id]) (CARDS[f.brave.id].effects || []).forEach((e, j) => { if (e.braved && !e.nexusBrave && (!e.braveSide || e.braveSide === f.braveSide)) out.push({ e, idx: BR_IDX + j, fromBrave: true }); });
   if (f.caSrc && (f.under || []).includes(f.caSrc)) caEntries(f.caSrc).forEach((e, j) => { if (e) out.push({ e, idx: CA_IDX + j }); });
   if (f.grantFx) f.grantFx.forEach((g, j) => { if (G && (g.until === 'battle' ? g.battleNo === G.battleNo : g.turnNo === G.turnNo)) out.push({ e: g.e, idx: GRANT_IDX + j }); });      // v0.205 GRANT_FX: a temporarily granted effect (this turn / this battle)
-  return G && (trashLocked(f) || heavyLocked(f)) ? [] : G && !fxLockBusy && (card.type === 'Spirit' || card.type === 'Ultimate') && fxLocked(f) ? out.filter(({ e }) => e.trigger === 'STATIC') : G && card.type === 'Nexus' && [G.p.player, G.p.opponent].some(p => p.nexus.includes(f) && G.p[other(p.key)].nexusLockLv1) ? out.filter(({ e }) => !(e.lv && e.lv.includes(1))) : out;      // v617 NEXUS_LOCK lv1
+  return G && (trashLocked(f) || heavyLocked(f)) ? [] : G && !fxLockBusy && (card.type === 'Spirit' || card.type === 'Ultimate') && fxLocked(f) ? out.filter(({ e }) => e.trigger === 'STATIC') : G && card.type === 'Nexus' && [G.p.player, G.p.opponent].some(p => p.nexus.includes(f) && G.p[other(p.key)].nexusLockLe != null && card.cost <= G.p[other(p.key)].nexusLockLe) ? [] : G && card.type === 'Nexus' && [G.p.player, G.p.opponent].some(p => p.nexus.includes(f) && G.p[other(p.key)].nexusLockLv1) ? out.filter(({ e }) => !(e.lv && e.lv.includes(1))) : out;      // v617 NEXUS_LOCK lv1
 }
 /* v189 "When your Nexuses, or your Spirits that are originally Nexuses are destroyed": only queue the event while a card on the Field hears it */
 const nexusDeathHears = p => !!G && !!G.evQ && fieldList(p).concat(p.hand, p.trash).some(f => fxEntries(f).some(({ e }) => e.trigger === 'ALLY_NEXUS_DESTROYED'));
@@ -9401,7 +9401,7 @@ FX_ACTIONS.OWN_NEXUS_CORE_TO_VOID = {
     log(`${CARDS[c.src.id].name}: ${k} core${k === 1 ? '' : 's'} from ${CARDS[t.id].name} are sent to the Void.`);
   } };
 
-/* v330+ NEXUS_LOCK {costLe}: "until your next Start Step, the effects of every opposing Cost N or less Nexus can't activate" (flag on the locking player, cleared in beginTurn of that player; read by `activatable`). */
+/* v330+ NEXUS_LOCK {costLe}: "until your next Start Step, the effects of every opposing Cost N or less Nexus can't activate" (flag on the locking player, cleared in beginTurn of that player; read by `activatable` and `fxEntries`). */
 FX_ACTIONS.NEXUS_LOCK = {
   chk: a => Object.keys(a).every(k => ['do', 'if', 'costLe', 'lv1'].includes(k)) && (a.lv1 === true ? a.costLe == null : Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 20),      // v617 lv1: only the [LV1] effects
   txt: a => `until your next Start Step, the ${a.lv1 ? 'LV1 effects of every opposing' : `effects of every opposing Cost ${a.costLe} or less`} Nexus can't activate`,

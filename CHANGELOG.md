@@ -4,6 +4,11 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.253.5
+- Lane: U/I (card audit)
+- **Fixed:** "until your next Start Step, the effects of every opposing Nexus can't activate" only stopped the opposing Nexus's activated abilities; its other effects kept working. All of them now stop (BS60-049, BS75-043, and the soul magic lock).
+- Checked duration, target-count and own/opposing wording against the data: no other defect found.
+
 ## v0.253.4
 - Lane: U/I (card audit)
 - **Fixed:** 7 cards counted a "(Once per Turn: Same Name)" limit per copy, so two copies could both use it: BS63-021, BS68-004, BS71-023, BS71-054, BS73-TX02, BS74-005, BS75-X08.
