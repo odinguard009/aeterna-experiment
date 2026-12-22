@@ -11665,12 +11665,29 @@
   "bicon": [
    "6"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] This Spirit's color and symbol are also treated as Red/Purple/White/Yellow/Blue."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum).",
-  "rcode": "P"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum). Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "P",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "colors": [
+     "red",
+     "purple",
+     "white",
+     "yellow",
+     "blue"
+    ],
+    "symbol": true,
+    "color": true
+   }
+  ]
  },
  {
   "id": "P067",
@@ -57299,11 +57316,28 @@
   "bicon": [
    "6"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] This Spirit's color and symbol are also treated as Red/Purple/White/Yellow/Blue."
-  ],
-  "note": "Reprint of P066 (same name on the Fandom set page); added by tools/master/resolve_stubs.py."
+  "fxComplete": true,
+  "note": "Reprint of P066 (same name on the Fandom set page); added by tools/master/resolve_stubs.py. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "colors": [
+     "red",
+     "purple",
+     "white",
+     "yellow",
+     "blue"
+    ],
+    "symbol": true,
+    "color": true
+   }
+  ]
  },
  {
   "id": "SD27-X01",

@@ -1,10 +1,7 @@
 [
  {
   "id": "BS51-002",
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned) You can reveal four cards from your decktop. Among them, add an exactly-named \"Grandwalker Amaterasu\" and a Red/White \"Celeste\"/\"Avatar\" family card to the Hand. Return any remaining cards to the deckbottom."
-  ],
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "STATIC",
@@ -19,6 +16,37 @@
      "step": "MAIN",
      "oppTurn": false
     }
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 4,
+      "match": {
+       "name": [
+        "Grandwalker Amaterasu"
+       ]
+      },
+      "also": {
+       "color": [
+        "red",
+        "white"
+       ],
+       "family": [
+        "Celeste",
+        "Avatar"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal four cards from your decktop. Among them, add an exactly-named \"Grandwalker Amaterasu\" and a Red/White \"Celeste\"/\"Avatar\" family card to the Hand. Return any remaining cards to the deckbottom."
    }
   ]
  },
@@ -323,10 +351,7 @@
  },
  {
   "id": "BS51-047",
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned) You can reveal four cards from your decktop. Among them, add an exactly-named \"Grandwalker Amaterasu\" and a Red/White \"Celeste\"/\"Avatar\" family card to the Hand. Return any remaining cards to the deckbottom."
-  ],
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "STATIC",
@@ -341,6 +366,37 @@
      "step": "MAIN",
      "oppTurn": false
     }
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 4,
+      "match": {
+       "name": [
+        "Grandwalker Amaterasu"
+       ]
+      },
+      "also": {
+       "color": [
+        "red",
+        "white"
+       ],
+       "family": [
+        "Celeste",
+        "Avatar"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal four cards from your decktop. Among them, add an exactly-named \"Grandwalker Amaterasu\" and a Red/White \"Celeste\"/\"Avatar\" family card to the Hand. Return any remaining cards to the deckbottom."
    }
   ]
  },

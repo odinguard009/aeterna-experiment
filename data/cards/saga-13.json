@@ -37278,12 +37278,8 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned)",
-   "You can reveal three cards from your decktop. Add a \"WILD TIGER\"/\"BARNABY BROOKS Jr.\"/\"Double Chaser\" among them to your Hand. Discard any remaining cards."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "R",
   "effects": [
    {
@@ -37298,6 +37294,29 @@
      "step": "MAIN",
      "oppTurn": false
     }
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "WILD TIGER",
+        "BARNABY BROOKS Jr.",
+        "Double Chaser"
+       ]
+      },
+      "rest": "trash"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Add a \"WILD TIGER\"/\"BARNABY BROOKS Jr.\"/\"Double Chaser\" among them to your Hand. Discard any remaining cards."
    }
   ],
   "collab": [
@@ -37547,12 +37566,8 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned)",
-   "You can reveal three cards from your decktop. Add a \"BLUE ROSE\"/\"GOLDEN RYAN\"/\"Blue Rose's Bike\" among them to your Hand. Discard any remaining cards."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "R",
   "effects": [
    {
@@ -37567,6 +37582,29 @@
      "step": "MAIN",
      "oppTurn": false
     }
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "BLUE ROSE",
+        "GOLDEN RYAN",
+        "Blue Rose's Bike"
+       ]
+      },
+      "rest": "trash"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Add a \"BLUE ROSE\"/\"GOLDEN RYAN\"/\"Blue Rose's Bike\" among them to your Hand. Discard any remaining cards."
    }
   ],
   "collab": [
@@ -38059,12 +38097,8 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned)",
-   "You can reveal three cards from your decktop. Add a \"FIRE EMBLEM\"/\"SKY HIGH\"/\"Fire Emblem Car\" among them to your Hand. Discard any remaining cards."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "R",
   "effects": [
    {
@@ -38079,6 +38113,29 @@
      "step": "MAIN",
      "oppTurn": false
     }
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "FIRE EMBLEM",
+        "SKY HIGH",
+        "Fire Emblem Car"
+       ]
+      },
+      "rest": "trash"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Add a \"FIRE EMBLEM\"/\"SKY HIGH\"/\"Fire Emblem Car\" among them to your Hand. Discard any remaining cards."
    }
   ],
   "collab": [

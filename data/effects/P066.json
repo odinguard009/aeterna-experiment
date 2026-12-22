@@ -1,0 +1,26 @@
+[
+ {
+  "id": "P066",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "colors": [
+     "red",
+     "purple",
+     "white",
+     "yellow",
+     "blue"
+    ],
+    "symbol": true,
+    "color": true
+   }
+  ]
+ }
+]
