@@ -83,8 +83,8 @@ voidCore
 ## packages/engine/src/effects/02r-effects-actions-deck.js (147 lines, ~5.3k tokens)
 
 
-## packages/engine/src/effects/02s-effects-actions-soul.js (250 lines, ~7k tokens)
-leaveHook
+## packages/engine/src/effects/02s-effects-actions-soul.js (257 lines, ~7.1k tokens)
+leaveHook, sealHolder
 
 ## packages/engine/src/effects/02t-effects-actions-opp.js (336 lines, ~9.3k tokens)
 dtBoost, lifeGuardFx

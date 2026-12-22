@@ -201,19 +201,19 @@
 
 | Action | Line | Fields | Also in |
 |---|---|---|---|
-| AWAKEN | 111 |  |  |
-| CONTRACT_FIELD_ADVENT | 128 |  |  |
-| CORE_ANY_FROM_ALLY | 93 |  |  |
-| DECK_TO_TRASH_CORES | 131 | fresh, match, max, n, pickToHand, void |  |
-| SEAL | 87 | from |  |
+| AWAKEN | 112 |  |  |
+| CONTRACT_FIELD_ADVENT | 129 |  |  |
+| CORE_ANY_FROM_ALLY | 94 |  |  |
+| DECK_TO_TRASH_CORES | 132 | fresh, match, max, n, pickToHand, void |  |
+| SEAL | 87 | family, from |  |
 | SOUL_AWAKEN | 59 |  |  |
 | SOUL_ENTER | 8 | extra, match, n, rest, src, upTo |  |
 | SOUL_RETURN | 38 | match |  |
 | SOUL_SUMMON | 46 | match, once, orReturn, pay, reduceAll |  |
 | SOUL_TO_NEXUS | 76 | ask, match |  |
-| SOUL_TRASH_TO | 208 | match, self |  |
-| TRASH_CORES_TO | 164 | all, match, n, notAttacker, one, onlyCards, perDestroyed, thenDestroyNexus (+5) |  |
-| TRASH_SAFE_TURN | 243 | family |  |
+| SOUL_TRASH_TO | 209 | match, self |  |
+| TRASH_CORES_TO | 165 | all, match, n, notAttacker, one, onlyCards, perDestroyed, thenDestroyNexus (+5) |  |
+| TRASH_SAFE_TURN | 244 | family |  |
 
 ## effects/02t-effects-actions-opp.js (23)
 

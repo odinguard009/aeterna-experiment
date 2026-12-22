@@ -295,7 +295,7 @@ export interface Fx_REVEAL_SUMMON_PAY extends FxActionBase { do: "REVEAL_SUMMON_
 export interface Fx_REVEAL_SUMMON_PAY_ANY extends FxActionBase { do: "REVEAL_SUMMON_PAY_ANY"; match?: FxMatch; pay?: number; }
 export interface Fx_RUMBLE extends FxActionBase { do: "RUMBLE"; n?: number; }
 export interface Fx_SACRIFICE_RUMBLE extends FxActionBase { do: "SACRIFICE_RUMBLE";  }
-export interface Fx_SEAL extends FxActionBase { do: "SEAL"; from?: string; }
+export interface Fx_SEAL extends FxActionBase { do: "SEAL"; family?: string[]; from?: string; }
 export interface Fx_SELF_CORE_REFRESH extends FxActionBase { do: "SELF_CORE_REFRESH";  }
 export interface Fx_SELF_TO_HAND extends FxActionBase { do: "SELF_TO_HAND";  }
 export interface Fx_SELF_UNAFFECTED_TURN extends FxActionBase { do: "SELF_UNAFFECTED_TURN";  }

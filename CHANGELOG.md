@@ -4,6 +4,10 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.253.1
+- Lane: U/I (owner goal 2026-12-22: card input, step I1)
+- **Constellation Seal Nexuses work:** BS38-RV027, BS38-RV029 and BS38-RV030 are complete. The Seal action can now take the Soul Core from a Spirit of a named family.
+
 ## v0.253.0
 - Lane: U/I (owner goal 2026-12-22: finish the CPU and card-input plan)
 - **Hard CPU now looks ahead before it attacks.** Each possible attacker (or stopping) is played out on a copy of the match: the rest of the turn and the opponent's turn, hidden cards dealt again from a separate random stream. Normal and Easy are unchanged. Old recordings replay as before (rules revision 7).
