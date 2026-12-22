@@ -69,3 +69,10 @@ test('BSC42-015 When Attacks is wired to Curse (wiring only; CURSE itself is tes
   const r = await run(`const s = put(P, 'BSC42-015', 1); return JSON.stringify((CARDS[s.id].effects.find(e => e.trigger === 'ATTACKS') || {}).actions.map(a => a.do));`);
   assert.deepEqual(r, ['CURSE']);
 });
+test('BS34-023 (When Summoned) works at Lv1 and Lv2', async () => {
+  for (const cores of [1, 3]) {
+    const r = await run(`const t = any(c => c.type === 'Spirit' && c.cost <= 3 && c.levels.length); const o = put(O, t, 1); const s = put(P, 'BS34-023', ${cores});
+      await fireFx(P, 'SUMMONED', s, {}); return JSON.stringify(o.exhausted);`);
+    assert.equal(r, true, 'cores ' + cores);
+  }
+});

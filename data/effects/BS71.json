@@ -172,7 +172,8 @@
       }
      }
     ],
-    "raw": "{{Mirage|Cost 2 (}} During Set (When Set) (Once per Turn: Same Name) During this turn, every \"Weapon Insect\" family Spirit you control gains +1000 BP for each counter you have."
+    "raw": "{{Mirage|Cost 2 (}} During Set (When Set) (Once per Turn: Same Name) During this turn, every \"Weapon Insect\" family Spirit you control gains +1000 BP for each counter you have.",
+    "sameName": true
    }
   ],
   "fxComplete": true
@@ -563,7 +564,8 @@
       "do": "TRASH_SELF_TO_HAND"
      }
     ],
-    "raw": "(Once per Turn: Same Name) When your Saga Brave is summoned, you can return this card from your Trash to the Hand."
+    "raw": "(Once per Turn: Same Name) When your Saga Brave is summoned, you can return this card from your Trash to the Hand.",
+    "sameName": true
    },
    {
     "trigger": "STATIC",

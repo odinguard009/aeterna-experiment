@@ -294,7 +294,8 @@
        "counterGe": 6
       }
      }
-    ]
+    ],
+    "sameName": true
    },
    {
     "trigger": "ATTACKS",
