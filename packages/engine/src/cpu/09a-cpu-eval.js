@@ -43,7 +43,7 @@ function cpuPlayScore(p, h, W = cpuW(p)) {
    the same FUZZ setting (tools/fuzz.mjs, tests/fuzz-cases). Off in normal play. */
 let FUZZ = {};
 /* owner 2026-11-15 (PF8 p): Easy no longer slips at random (it skipped lethal attacks and read as losing on purpose); Easy = the legacy CPU without the smart layer.
-   G.cpuRev (rules revision, kept in records): 1 = before 2026-11-15 (Easy slips, legacy guard without lethal defence), 2 = v0.237.0, 3 = the human Brave stay prompt (BRAVE_STAY), 4 = Imagine Brave rules (isImagine, 06b-brave.js), 5 = Imagine side choice (askBraveSide), 6 = both players' triggers of one moment in one pool (fireFxBoth).
+   G.cpuRev (rules revision, kept in records): 1 = before 2026-11-15 (Easy slips, legacy guard without lethal defence), 2 = v0.237.0, 3 = the human Brave stay prompt (BRAVE_STAY), 4 = Imagine Brave rules (isImagine, 06b-brave.js), 5 = Imagine side choice (askBraveSide), 6 = both players' triggers of one moment in one pool (fireFxBoth), 7 = the Hard level looks ahead before it attacks (09d).
    A record without cpuRev replays as 1, so old records replay as they were played. */
 const cpuSlips = p => !!(G && G.cpuRev < 2 && G.lvl === 'easy' && p.cpu && p.key === 'opponent' && rng() < 0.3);
 /* DECISION AUDIT (2026-11-29, Aegis function E4): a debug switch that records why the CPU chose what it chose. cpuAuditOn(true) starts a log;
@@ -120,6 +120,8 @@ function cpuAttackChoice(p) {
   const ready = p.spirits.filter(s => !s.exhausted && !cantAttack(p, s) && abTaxOK(p, s)).sort((a, b) => bpOf(b) - bpOf(a));
   if (!ready.length) return null;
   const fz = fuzzPick(p, ready); if (fz !== undefined) { if (CPU_AUDIT) auditPush('attack', p, fz, true, ready.map(a => ({ x: a, sc: cpuAttackScore(p, a) }))); return fz; }
+  const plan = CPU_ATTACK_PLAN; CPU_ATTACK_PLAN = undefined;      // CPU plan P4: the lookahead's choice
+  if (plan !== undefined) return ready.find(s => s.uid === plan) || null;
   if (cpuLethal(p)) return ready.slice().sort((a, b) => symOf(b) - symOf(a) || bpOf(b) - bpOf(a))[0];
   const W = cpuW(p), keep = guardNeed(p, W);
   if (ready.length <= keep) return null;

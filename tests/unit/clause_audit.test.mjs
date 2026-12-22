@@ -35,3 +35,13 @@ test('CL04 BP_MINUS attackingOnly offers the attacking Spirit only; without the 
     return { only: cand({ n: 2000, attackingOnly: true }), all: cand({ n: 2000 }), chk: BS.FX_ACTIONS.BP_MINUS.chk({ n: 2000, battle: true, attackingOnly: true }), bad: BS.FX_ACTIONS.BP_MINUS.chk({ n: 2000, attackingOnly: 'x' }) }; })()`);
   assert.deepEqual(r, { only: 1, all: 2, chk: true, bad: false });
 });
+test('CL05 NUMBER flags a BP number the card never prints; printed values, boundaries and "no limit" pass', () => {
+  const r = py(`mk = lambda v: {'text': 'Destroy an opposing 5,000 BP or less Spirit.', 'effects': [{'trigger': 'SUMMONED', 'actions': [{'do': 'DESTROY', 'bpLe': v}]}]}
+print(json.dumps([A.audit_card(mk(7000)), A.audit_card(mk(5000)), A.audit_card(mk(5001)), A.audit_card(mk(100000))]))`);
+  assert.deepEqual(r, [[['NUMBER', 'SUMMONED']], [], [], []]);
+});
+test('CL06 TREATED flags a colour the text grants and the data does not', () => {
+  const r = py(`mk = lambda **k: dict({'color': 'purple', 'text': "This Spirit's color and symbol are also treated as Red."}, **k)
+print(json.dumps([A.treated_missing(mk()), A.treated_missing(mk(colors=['purple', 'red'])), A.treated_missing(mk(effects=[{'flag': 'ALSO_TREATED', 'colors': ['red']}]))]))`);
+  assert.deepEqual(r, [[['TREATED', 'red']], [], []]);
+});

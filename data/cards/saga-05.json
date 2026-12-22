@@ -37862,13 +37862,32 @@
   "image": "BSC19-047.png",
   "block": "P",
   "saga": 5,
-  "fxComplete": false,
-  "residual": [
-   "Flash",
-   "Destroy an opposing 10000 BP or less Spirit/Ultimate. After this effect resolves, return any number of \"Destoroyah\"-named Spirit cards from your Trash to the Hand."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as CB28-RV021, effects copied from it.",
+  "rcode": "R",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "bpLe": 10000
+    },
+    {
+     "do": "RETURN_TRASH",
+     "all": true,
+     "match": {
+      "name": [
+       "Destoroyah"
+      ],
+      "type": "Spirit"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "BSC19-048",
@@ -37991,13 +38010,34 @@
   "image": "BSC19-052.png",
   "block": "P",
   "saga": 5,
-  "fxComplete": false,
-  "residual": [
-   "Flash",
-   "Refresh one of your White Spirits. Then, refresh all \"Type-3 Kiryu\"/\"MechaGodzilla\"-named Spirits you control."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed in the Lane K sweep (2026-11): same printed text as CB28-RV022, effects copied from it.",
+  "rcode": "R",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REFRESH_SPIRIT",
+     "match": {
+      "color": "white"
+     }
+    },
+    {
+     "do": "REFRESH_SPIRIT",
+     "all": true,
+     "match": {
+      "name": [
+       "Type-3 Kiryu",
+       "MechaGodzilla"
+      ]
+     }
+    }
+   ]
+  }
  },
  {
   "id": "BSC19-X01",

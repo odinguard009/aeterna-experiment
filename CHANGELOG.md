@@ -4,6 +4,14 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.253.0
+- Lane: U/I (owner goal 2026-12-22: finish the CPU and card-input plan)
+- **Hard CPU now looks ahead before it attacks.** Each possible attacker (or stopping) is played out on a copy of the match: the rest of the turn and the opponent's turn, hidden cards dealt again from a separate random stream. Normal and Easy are unchanged. Old recordings replay as before (rules revision 7).
+- Bench against the Normal CPU, 1,000 pairs per format: see `docs/reports/cpu-p4-lookahead-2026-12.json`. The Hard CPU knows which cards are in your deck (not their order or which are in your Hand).
+- **7 cards that said "also treated as <colour>" did not apply it** (BSC24-015, BSC05-010, SD32-001, SD40-007, SD43-004, SD57-RV002, SD57-RV003); fixed. New audit checks TREATED and NUMBER compare card text with the effect data.
+- Cards completed from template twins: BSC05-001, BSC05-004, BSC05-007, BSC26-003, SJ13-16, KF-01, BS03-129, BSC19-047, BSC19-052, SD36-001, BSC42-015.
+- Paired bench can tune CPU weights (`vs=weights`, held-out `offset`).
+
 ## v0.252.2
 - Lane: U/I (owner goal 2026-12-21: CPU plan P2 fix and P3 candidate 2)
 - **P2 fix:** `matchRestore` moved cards onto other objects (restore by position). A card moved between zones is now restored with its identity (test P2-05 fails on the old code). Replay hashes and restore check unchanged.

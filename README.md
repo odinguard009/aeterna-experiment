@@ -17,7 +17,7 @@ A fan-made, single-file web simulator for a trading card game. You play against 
 Card images are not included; you can import your own in the game (Library).
 
 ## Status
-Current build: **v0.252.2** (15,548 of 15,550 cards playable, 3,248 complete). Download `aeterna-v0.252.2.html` from the [latest release](https://github.com/odinguard009/aeterna-experiment/releases/latest) and open it in Chrome or Edge; release notes are in [CHANGELOG.md](CHANGELOG.md).
+Current build: **v0.253.0** (15,548 of 15,550 cards playable, 3,262 complete). Download `aeterna-v0.253.0.html` from the [latest release](https://github.com/odinguard009/aeterna-experiment/releases/latest) and open it in Chrome or Edge; release notes are in [CHANGELOG.md](CHANGELOG.md).
 
 Next: card sessions that add the mechanics unlocking the most cards, alternating with the move to a TypeScript workspace (server and online play later). Open items: [`docs/ai/roadmap-open.md`](docs/ai/roadmap-open.md); progress page: [`docs/progress.html`](docs/progress.html); mind map: [`docs/roadmap.html`](docs/roadmap.html).
 
@@ -28,6 +28,7 @@ Full notes: [CHANGELOG.md](CHANGELOG.md) (older: [CHANGELOG-archive.md](CHANGELO
 
 | Version | Date | Headline |
 |---|---|---|
+| v0.253.0 | 2026-12-22 | Hard CPU looks ahead before attacking; 7 colour-treated card fixes; 11 cards completed |
 | v0.252.2 | 2026-12-21 | P2 restore keeps object identity (fix); P3 candidate 2 mixed: standard 53.25%, eternal 43.85%, not released; P3 blocked |
 | v0.252.1 | 2026-12-21 | CPU P3 candidate (top-3 softmax play pick) tested on 4,000 games: not better than smart (eternal 49.75%, standard 50.35%); engine unchanged by default |
 | v0.252.0 | 2026-12-21 | CpuPolicy (CPU plan P1): the smart and legacy CPU decisions behind one interface; 20 replays identical |
@@ -89,7 +90,6 @@ Full notes: [CHANGELOG.md](CHANGELOG.md) (older: [CHANGELOG-archive.md](CHANGELO
 | v0.218.0 | 2026-11-04 | Master database import: 15,548 cards playable, flavor text in the Lore tab |
 | v0.217.0 | 2026-11-04 | Lane K: +78 complete cards; lobby and Light-mode UI fixes, random CPU decks |
 | v0.215.0 | 2026-11-04 | Lane K: +55 complete cards; Grandwalker decks Mitra, Indra, Antarc |
-| v0.214.0 | 2026-11-03 | Lane K: +100 complete cards (2,547 -> 2,647) |
 
 ## Architecture
 ```mermaid

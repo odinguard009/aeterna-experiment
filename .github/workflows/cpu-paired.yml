@@ -11,6 +11,12 @@ on:
       vs:
         description: 'legacy (smart vs legacy profile) or candidate (candidate policy vs smart; engine 09c)'
         default: 'legacy'
+      offset:
+        description: First deck pair (a held-out block starts past the tuning block)
+        default: '0'
+      weights:
+        description: "vs=weights only: JSON of weights over the balanced profile, e.g. {\"risk\":0.5}"
+        default: '{}'
 jobs:
   shard:
     runs-on: ubuntu-24.04
@@ -28,8 +34,10 @@ jobs:
       - name: Play the shard
         env:
           PAIRS: ${{ inputs.pairs_per_shard || '125' }}
+          OFFSET: ${{ inputs.offset || '0' }}
+          CPU_WEIGHTS: ${{ inputs.weights || '{}' }}
         run: |
-          node tools/cpu_paired_bench.mjs run --format ${{ matrix.format }} --from $(( ${{ matrix.shard }} * PAIRS )) --pairs $PAIRS --vs ${{ inputs.vs || 'legacy' }} --check 3 --out games-${{ matrix.format }}-${{ matrix.shard }}.jsonl
+          node tools/cpu_paired_bench.mjs run --format ${{ matrix.format }} --from $(( OFFSET + ${{ matrix.shard }} * PAIRS )) --pairs $PAIRS --vs ${{ inputs.vs || 'legacy' }} --check 3 --out games-${{ matrix.format }}-${{ matrix.shard }}.jsonl
       - uses: actions/upload-artifact@v4
         with:
           name: games-${{ matrix.format }}-${{ matrix.shard }}

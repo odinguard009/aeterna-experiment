@@ -534,9 +534,6 @@
  "BS03-121": [
   "A_SYMBOL"
  ],
- "BS03-129": [
-  "A_REFRESH"
- ],
  "BS03-130": [
   "A_VOID"
  ],
@@ -3475,9 +3472,6 @@
   "T_ATTACKS",
   "T_SUMMONED"
  ],
- "BSC05-001": [
-  "C_LEVEL"
- ],
  "BSC05-002": [
   "C_LEVEL",
   "T_ATTACKS",
@@ -3487,9 +3481,6 @@
   "A_EXHAUST",
   "C_LEVEL",
   "T_SUMMONED"
- ],
- "BSC05-004": [
-  "C_LEVEL"
  ],
  "BSC05-005": [
   "A_REFRESH",
@@ -3502,9 +3493,6 @@
   "A_REFRESH",
   "C_LEVEL",
   "T_ATTACKS"
- ],
- "BSC05-007": [
-  "C_LEVEL"
  ],
  "BSC05-008": [
   "C_LEVEL",
@@ -11700,11 +11688,6 @@
   "M_UP_TO",
   "T_SUMMONED"
  ],
- "BSC19-047": [
-  "A_RETURN_TRASH",
-  "A_TRASH_TO_RESERVE",
-  "K_ULTIMATE"
- ],
  "BSC19-048": [
   "A_EXHAUST",
   "A_SUMMON_FREE",
@@ -11728,10 +11711,6 @@
   "A_BOUNCE",
   "K_ULTIMATE",
   "M_REPLACEMENT"
- ],
- "BSC19-052": [
-  "A_REFRESH",
-  "M_THEN"
  ],
  "BSC19-X01": [
   "A_EXHAUST",
@@ -18313,9 +18292,6 @@
   "C_LEVEL",
   "M_OPTIONAL",
   "T_SUMMONED"
- ],
- "BSC26-003": [
-  "C_LEVEL"
  ],
  "BSC26-004": [
   "C_LEVEL",
@@ -62257,13 +62233,6 @@
   "T_ATTACKS",
   "T_DESTROYED"
  ],
- "BSC42-015": [
-  "A_BP_PLUS",
-  "A_REMOVED_ZONE",
-  "C_LEVEL",
-  "K_ACCEL",
-  "T_ATTACKS"
- ],
  "BSC42-016": [
   "A_EXHAUST",
   "C_LEVEL",
@@ -83404,12 +83373,6 @@
   "T_ALLY_BLOCKED",
   "T_ATTACKS"
  ],
- "KF-01": [
-  "A_BP_PLUS",
-  "C_LEVEL",
-  "S_MUST_BLOCK",
-  "T_ATTACKS"
- ],
  "KF-02": [
   "A_BP_PLUS",
   "C_LEVEL"
@@ -91726,12 +91689,6 @@
   "M_THEN",
   "T_ATTACKS"
  ],
- "SD36-001": [
-  "A_VOID",
-  "C_LEVEL",
-  "K_ULTIMATE",
-  "T_SUMMONED"
- ],
  "SD36-002": [
   "A_SYMBOL",
   "A_SYMBOL_PLUS",
@@ -95794,9 +95751,6 @@
   "K_ARMOR",
   "K_BRAVE",
   "S_UNAFFECTED"
- ],
- "SJ13-16": [
-  "C_LEVEL"
  ],
  "SJ13-18": [
   "C_LEVEL"

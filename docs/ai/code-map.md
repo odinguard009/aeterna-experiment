@@ -122,8 +122,8 @@ REBIRTH_B_IDS, registerRebirthB, rebirthTarget, rebirthFlip, rebirthUnflip, rebi
 ## packages/engine/src/core/04-decks.js (211 lines, ~10.2k tokens) — DECK STORAGE AND VALIDATION
 deckTotal, cleanDeck, validateDeck, keyOfDeck, pickKey, fmtName, fmtButton, setFormat, errSummary, prebuiltDeck, stdDeck, eternalDeck, readyDeck, prebuiltFmt, prebuiltOrder, prebuiltLabel, PREBUILT, defaultDeck, SLOT_KEY, SLOTS, ACTIVE_SLOT, loadSlots, PLAYER_DECK, saveDeck, switchSlot, loadPrebuilt, CPU_DECK_NAME, cpuDeckFor
 
-## packages/engine/src/state/05-state.js (78 lines, ~1.6k tokens) — GAME STATE
-SET_KEY, PAY_DEFAULT, SETTINGS, SPEEDS, saveSettings, G, fnv, recIn, SIM_DECK_B, SIM_DECK_B_KEY, SIM_HUMAN, DELAYS, THINK, delay, engineIdle, wait, log, mkInst, newPlayer, contractToDeck, redrawHand, cpuWantsRedraw, newGame
+## packages/engine/src/state/05-state.js (79 lines, ~1.6k tokens) — GAME STATE
+SET_KEY, PAY_DEFAULT, SETTINGS, SPEEDS, saveSettings, G, fnv, recIn, SIM_DECK_B, SIM_DECK_B_KEY, SIM_HUMAN, DELAYS, THINK, CPU_LOOKING, delay, engineIdle, wait, log, mkInst, newPlayer, contractToDeck, redrawHand, cpuWantsRedraw, newGame
 
 ## packages/engine/src/state/05b-decide.js (167 lines, ~3.8k tokens) — DECISIONS (v0.83.0, phase F3 = monorepo step M3 part 1; docs/ai/monorepo-plan.md "Design" 1)
 DECISION_KINDS, cardIds, portAsk, decide, ask, info, pickFromField, portPick, portCpu, askBlock, askLegacy, wantPayChoice, validPayPlan, validPlace, askPayment, uniqById, prepareHumanMagic, prepareHumanMagic0, humanFlashChoice
@@ -158,17 +158,20 @@ isMainStep, revertNexusSpirits, setStep, beginTurn, refreshStep, drawStep, endAt
 ## packages/engine/src/rules/08-battle.js (250 lines, ~6.7k tokens) — BATTLE
 successor, FLASH_PLAY_CAP, flashTiming, battleEndAttack, attackStepOver, doBattle, doBattleInner, maybeBurst, lifeFlashDiscard, maybeBurst1, burstFlash, flushBursts
 
-## packages/engine/src/cpu/09-cpu.js (179 lines, ~3.2k tokens) — CPU
+## packages/engine/src/cpu/09-cpu.js (181 lines, ~3.2k tokens) — CPU
 cpuCanPlay, cpuLevelUp, cpuBurstFlash, cpuFlashChoice, summonableOpts, cpuCastMain, cpuMain, cpuBrave, cpuAttack, startAttackFx, cpuTurn
 
-## packages/engine/src/cpu/09a-cpu-eval.js (158 lines, ~2.8k tokens) — CPU EVALUATION POLICY (v0.32, Aegis study point 7)
+## packages/engine/src/cpu/09a-cpu-eval.js (160 lines, ~2.9k tokens) — CPU EVALUATION POLICY (v0.32, Aegis study point 7)
 CPU_PROFILES, CPU_PROFILE_NAMES, CPU_SIM_PROFILES, cpuProfileName, cpuW, lifeValue, lifeLoss, symOf, unitValue, cpuEval, cpuPlayScore, FUZZ, cpuSlips, CPU_AUDIT, cpuAuditOn, cpuAuditLog, auditPush, fuzzPick, cpuPlayChoice, cpuKeepMagicOrPay, cpuLethal, guardNeed, lethalGuard, legacyGuardNeed, cpuFlashThreat, cpuAttackScore, legacyAttackScore, cpuAttackChoice, cpuBlockScore, cpuChooseBlock, setCpuProfile
 
 ## packages/engine/src/cpu/09b-cpu-smart.js (60 lines, ~1.1k tokens) — SMART CPU (2026-11-09, roadmap A): rational play from public information only.
 CPU_LEGACY, cpuSmart, smartGuardNeed, smartAttackScore, smartBlockScore, smartFlashKeep, cpuBurstPick, smartWantsRedraw, smartLevelFlip
 
-## packages/engine/src/cpu/09c-cpu-policy.js (80 lines, ~1.2k tokens) — CpuPolicy (2026-12-21, CPU plan P1): the decisions that differ between the legacy profile and the smart CPU, behind one
-cpuPlayPickBest, cpuPlayPickEval, CPU_CANDIDATE_SEAT, CPU_POLICY_LEGACY, CPU_POLICY_SMART, CPU_POLICY_CANDIDATE, cpuPolicy
+## packages/engine/src/cpu/09c-cpu-policy.js (59 lines, ~0.9k tokens) — CpuPolicy (2026-12-21, CPU plan P1): the decisions that differ between the legacy profile and the smart CPU, behind one
+cpuPlayPickBest, CPU_CANDIDATE_SEAT, CPU_POLICY_LEGACY, CPU_POLICY_SMART, CPU_POLICY_HARD, cpuPolicy
+
+## packages/engine/src/cpu/09d-cpu-lookahead.js (59 lines, ~0.9k tokens) — CPU LOOKAHEAD (2026-12-22, CPU plan P4): the attack decision by its result. Every option (each ready attacker, or stop) is
+CPU_ATTACK_PLAN, CPU_LOOK, lookHost, lookDeal, lookPlayOut, cpuLookAttack
 
 ## apps/web/src/10-modals.js (284 lines, ~6.3k tokens) — MODALS (promise based)
 modalKind, modalBtns, MAG_D, SWORD_D, IC_D, icoSVG, IC_RE, iconize, paintModal, cbNorm, plainFx, cbMore, cardOfBtn, uiInfo, modal, PEEK, endPeek, paintPeek, startPeek, peekRefresh, closeModal, modalPress, PICK, clearPick, pickIcon, webPick, PAY_LAST, webPayment, webPlace

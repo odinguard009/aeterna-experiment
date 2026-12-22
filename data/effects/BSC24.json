@@ -20,6 +20,27 @@
   ]
  },
  {
+  "id": "BSC24-015",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "colors": [
+     "red"
+    ],
+    "symbol": true,
+    "color": true
+   }
+  ]
+ },
+ {
   "id": "BSC24-022",
   "fxComplete": true,
   "effects": [

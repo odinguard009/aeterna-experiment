@@ -6,6 +6,10 @@
 Checks (both use the effect's own `raw`; a `raw` tied to the wrong effect would give a false flag, so read before fixing)
   BATTLE     a BP_MINUS / BP_PLUS / BP_TARGET effect whose own `raw` says "During this battle" but has no `battle:true` (the BP change then lasts the turn)
   OPTIONAL   an effect whose own `raw` says "You can ..." (or "..., you can ...") but is not optional, so a human cannot decline it
+  NUMBER     a BP-sized number (1000 or more) in an effect that is printed nowhere on the card (round trip, plan step I4). Values of 90000 and
+             up mean "no limit", and one above or below a printed number is a >/>= boundary; both are accepted.
+  TREATED    the card says it is also treated as a colour but neither `colors` nor an ALSO_TREATED effect gives it (checked on every card
+             not marked partial, because such a card can lack all effect data).
 Tried and NOT shipped: a text-verb check (a printed verb no action can perform, an action family no printed word mentions). On a sample of 12 of
 its 240 flags none was a real defect (verbs inside trigger text such as "is destroyed", "Curse", "Return any remaining cards", state words such
 as "exhausted"), so it would only add noise. Findings are leads for `bs-card-verify`, not verdicts: read the card, then fix the data or set the
@@ -28,10 +32,29 @@ def provenance(c):
     if 'compile_effects' in n or 'compile_v2' in n: return 'compiler'
     return 'other'
 
+TREATED = re.compile(r"This (?:Spirit|Ultimate|Nexus|Brave|card)(?:'s colou?r(?: and symbols?)? (?:is|are)| is) (?:also )?treated as (?:a )?(red|purple|green|white|yellow|blue)", re.I)
+
+def treated_missing(c):
+    have = set(c.get('colors') or [c.get('color')])
+    for e in c.get('effects') or []:
+        if isinstance(e, dict) and e.get('flag') == 'ALSO_TREATED': have |= set(e.get('colors') or [])
+    return [('TREATED', x.lower()) for x in TREATED.findall(c.get('text') or '') if x.lower() not in have]
+
+def numbers(x):
+    if isinstance(x, dict):
+        for k, v in x.items():
+            if k != 'raw': yield from numbers(v)
+    elif isinstance(x, list):
+        for v in x: yield from numbers(v)
+    elif isinstance(x, int) and not isinstance(x, bool): yield x
+
 def audit_card(c):
     """-> list of (check, detail)"""
     out = []
+    printed = json.dumps([c.get(k) for k in ('text', 'magic', 'brave', 'burst')], ensure_ascii=False).replace(',', '')
+    known = {int(n) for n in re.findall(r'\d{3,}', printed)}
     for e in c.get('effects') or []:
+        if c.get('text') and isinstance(e, dict) and any(1000 <= v < 90000 and not {v, v - 1, v + 1} & known for v in numbers(e)): out.append(('NUMBER', e.get('trigger')))
         if not isinstance(e, dict) or not e.get('raw'): continue
         raw = re.sub(r'\s+', ' ', PAREN.sub(' ', TEMPL.sub(' ', e['raw'])))
         body = re.sub(r'\[LV[\d\-]+\]', '', raw).strip()
@@ -47,8 +70,8 @@ def run():
     found = {}
     prov = {}
     for c in cardstore.all_cards():
-        if not is_complete(c): continue
-        for chk, d in audit_card(c):
+        if c.get('fxComplete') is False: continue
+        for chk, d in (audit_card(c) if is_complete(c) else []) + treated_missing(c):
             found.setdefault(chk, {}).setdefault(c['id'], []).append(d)
             prov.setdefault(chk, {}).setdefault(provenance(c), set()).add(c['id'])
     return found, prov

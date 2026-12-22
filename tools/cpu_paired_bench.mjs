@@ -28,13 +28,17 @@ export function pairAt(pool, i) {
 }
 
 /** one game. vs 'legacy' (default): the smart CPU sits in `smartSeat`, the legacy CPU in the other seat.
-    vs 'candidate': the candidate CPU policy (CPU_CANDIDATE_SEAT, engine 09c) sits in `smartSeat`, the plain smart CPU in the other seat. */
+    vs 'candidate': the candidate CPU policy (CPU_CANDIDATE_SEAT, engine 09c) sits in `smartSeat`, the plain smart CPU in the other seat.
+    vs 'weights' (plan step P5): both seats play the lookahead policy; `smartSeat` uses the weights of env CPU_WEIGHTS (JSON, over
+    'balanced'), the other seat 'balanced'. */
 export async function playGame({ format, pool, i, smartSeat, vs = 'legacy', timeoutMs = 90000 }) {
   const { a, b, seed } = pairAt(pool, i);
   const otherSeat = smartSeat === 'player' ? 'opponent' : 'player';
-  const setup = vs === 'candidate' ? `CPU_CANDIDATE_SEAT = '${smartSeat}';` : `CPU_LEGACY['${otherSeat}'] = true;`;
+  const tune = vs === 'weights' ? JSON.parse(process.env.CPU_WEIGHTS || '{}') : null;
+  const setup = vs === 'candidate' ? `CPU_CANDIDATE_SEAT = '${smartSeat}';`
+    : tune ? `CPU_CANDIDATE_SEAT = 'both'; CPU_PROFILES.tune = Object.assign({}, CPU_PROFILES.balanced, ${JSON.stringify(tune)});` : `CPU_LEGACY['${otherSeat}'] = true;`;
   const r = await playHeadless({
-    seed, deckA: a, deckB: b, format, timeoutMs, smart: true,
+    seed, deckA: a, deckB: b, format, timeoutMs, smart: true, profiles: tune ? { [smartSeat]: 'tune', [otherSeat]: 'balanced' } : null,
     keyA: format === 'standard' ? KEYS[a] : null, keyB: format === 'standard' ? KEYS[b] : null,
     onEngine: E => { E.__eval(setup); },
   });

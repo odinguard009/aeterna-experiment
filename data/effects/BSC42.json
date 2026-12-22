@@ -65,6 +65,40 @@
   ]
  },
  {
+  "id": "BSC42-015",
+  "fxComplete": true,
+  "effects": [
+   {
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 3000,
+      "to": "pick"
+     }
+    ],
+    "cost": 1,
+    "timing": [
+     "FLASH"
+    ],
+    "trigger": "ACCEL",
+    "raw": "Flash - {{Accel|Cost 1}} During this turn, give a Spirit +3000 BP. After this effect resolves, put this card face-up onto the Removed Zone."
+   },
+   {
+    "actions": [
+     {
+      "do": "CURSE"
+     }
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "trigger": "ATTACKS",
+    "raw": "[LV1][LV2] Curse (When Attacks) Destroy an opposing Spirit that blocked when the battle resolves at the end of battle."
+   }
+  ]
+ },
+ {
   "id": "BSC42-017",
   "fxComplete": true,
   "effects": [
