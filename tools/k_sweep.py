@@ -8,6 +8,8 @@
                      "skip": "why it needs engine work" } }
       A card with add/set/magic/burst becomes complete (fxComplete true, residual removed); a card with "skip" goes to the
       ledger data/kb/k-sweep.json so it is not listed again and its reason counts as demand for a mechanic.
+  python3 tools/k_sweep.py apply PATCH.fx      (short form, card-input I3) one line per clause, lines of one card are appended:
+      ID TRIGGER [lv=1,2] [once] [optional] : ACTION key=value ... [; ACTION ...]      # values are JSON, or a plain word
   python3 tools/k_sweep.py demand      the skip reasons by count (what to build next)
   --scope s0528 (list / twins / demand): only the active wave of the release-date order (tools/release_order.py);
   --scope s0528all (default): every post-BS60 wave at once (owner 2026-11-15: post-BS60 cards first, easiest first across waves);
@@ -19,7 +21,7 @@
 
 Every card is read in full against its printed text by the session before it is patched; `node tools/k_sweep_check.mjs ID...`
 then shows how the engine parses and words each patched card. The format of the data files is kept (indent 1, no final newline)."""
-import sys, json, glob, re, os, collections
+import sys, json, glob, re, os, collections, shlex, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cardstore
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -66,8 +68,47 @@ def cmd_list():
             print('  LEFT ' + ' // '.join(r))
     print(f'-- listed {out} of {total} open candidates (chars<={chars}, clauses<={cl})')
 
+def short_value(v):
+    try: return json.loads(v)
+    except ValueError: return v
+
+def short_words(text):
+    out = {}
+    for w in shlex.split(text, posix=False):      # posix=False keeps the quotes of a JSON value
+        k, eq, v = w.partition('=')
+        out[k] = short_value(v) if eq else True
+    return out
+
+def parse_short(text):
+    patch = {}
+    for n, line in enumerate(text.splitlines(), 1):
+        if not line.strip() or line.lstrip().startswith('#'): continue
+        head, sep, body = line.partition(' : ')
+        h = head.split(None, 2)
+        if not sep or len(h) < 2: sys.exit(f'line {n}: expected "ID TRIGGER [fields] : ACTION ..."')
+        e = {'trigger': h[1], **short_words(h[2] if len(h) > 2 else '')}
+        if 'lv' in e: e['lv'] = [int(x) for x in str(e['lv']).strip('[]').split(',')]
+        e['actions'] = []
+        for part in body.split(' ; '):
+            do, _, rest = part.strip().partition(' ')
+            e['actions'].append({'do': do, **short_words(rest)})
+        patch.setdefault(h[0], {'add': []})['add'].append(e)
+    return patch
+
+def schema_errors(patch):
+    js = ("import('./tools/fx_validate.mjs').then(async v=>{const s=(await import('./tools/fx_schema.mjs')).buildSchema();"
+          "const p=JSON.parse(require('fs').readFileSync(0,'utf8'));"
+          "console.log(JSON.stringify(Object.entries(p).flatMap(([id,q])=>v.cardErrors({effects:q.add},s).map(e=>id+' '+e))))})")
+    r = subprocess.run(['node', '-e', js], input=json.dumps(patch), capture_output=True, text=True, encoding='utf-8', cwd=ROOT, check=True)
+    return json.loads(r.stdout.strip().splitlines()[-1])
+
 def cmd_apply(path):
-    patch = json.load(open(path, encoding='utf-8')); L = ledger(); files = load(); done = []; missing = set(patch)
+    raw = open(path, encoding='utf-8').read()
+    if path.endswith('.json'): patch = json.loads(raw)
+    else:
+        patch = parse_short(raw); bad = schema_errors(patch)
+        if bad: sys.exit('\n'.join(bad))
+    L = ledger(); files = load(); done = []; missing = set(patch)
     for p, cards in files.items():
         dirty = False
         for c in cards:
