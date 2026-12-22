@@ -8,7 +8,8 @@ Checks (both use the effect's own `raw`; a `raw` tied to the wrong effect would 
   OPTIONAL   an effect whose own `raw` says "You can ..." (or "..., you can ...") but is not optional, so a human cannot decline it
   NUMBER     a BP-sized number (1000 or more) in an effect that is printed nowhere on the card (round trip, plan step I4). Values of 90000 and
              up mean "no limit", and one above or below a printed number is a >/>= boundary; both are accepted.
-  ONCE       an effect whose own `raw` says "Once per turn" but has no `once` (the effect can repeat, e.g. refresh after every battle)
+  ONCE       the text says "once per turn" but no limit is in the card data (the baseline cards were checked: their engine handler limits them)
+  SAMENAME   the printed limit is by card name but the data limits each copy separately
   TREATED    the card says it is also treated as a colour but neither `colors` nor an ALSO_TREATED effect gives it (checked on every card
              not marked partial, because such a card can lack all effect data).
 Tried and NOT shipped: a text-verb check (a printed verb no action can perform, an action family no printed word mentions). On a sample of 12 of
@@ -65,10 +66,21 @@ def audit_card(c):
         if (e.get('trigger') not in ('STATIC', 'ACTIVATE') and not e.get('invoke') and not e.get('optional')
                 and re.match(r'(?:If [^.]*?, )?[Yy]ou can\b', body)):
             out.append(('OPTIONAL', e.get('trigger')))
-        if (e.get('trigger') not in ('STATIC', 'ACTIVATE') and not e.get('invoke') and not e.get('once')      # ACTIVATE is once by default
-                and re.search(r'\bonce per turn\b', e['raw'], re.I)):
-            out.append(('ONCE', e.get('trigger')))
+    out += once_missing(c)
     return out
+
+ONCE_TEXT = re.compile(r'once per turn|same card name once per turn', re.I)
+def once_missing(c):
+    """card level, because an effect's `raw` often carries the whole paragraph: ONCE = no limit anywhere in the data; SAMENAME = every printed
+    limit is by name but a limited effect counts per card (two copies could both use it)"""
+    text = c.get('text') or ''
+    n = len(ONCE_TEXT.findall(text))
+    if not n: return []
+    data = [{k: v for k, v in e.items() if k != 'raw'} for e in c.get('effects') or []]
+    blob = json.dumps([data, {k: v for k, v in c.items() if k not in ('text', 'effects', 'note')}])      # card keys such as highSpeedOnce count
+    by_name = len(re.findall(r'once per turn\s*:\s*same name|same card name once per turn', text, re.I))
+    if by_name == n and any(e.get('once') and not e.get('sameName') for e in data): return [('SAMENAME', 'once')]
+    return [] if re.search(r'once"|"once|Once"', blob) or any(e.get('trigger') == 'ACTIVATE' for e in data) else [('ONCE', 'card')]
 
 def run():
     found = {}

@@ -15,3 +15,12 @@ for (const id of ['26RBS02-012', '26RDB01-045'])
       for (let i = 0; i < 2; i++) { t.exhausted = true; await fireFx(P, 'ALLY_BATTLE_END', s, { subject: s }); } })()`);
     assert.equal(asked, 1);
   });
+
+// "(Once per Turn: Same Name)": the limit is shared by every copy, not one per card.
+for (const id of ['BS63-021', 'BS68-004', 'BS71-023', 'BS71-054', 'BS73-TX02', 'BS74-005', 'BS75-X08'])
+  test(`${id}: the once-per-turn limit is shared by name`, () => {
+    E.testSetup();
+    const r = JSON.parse(E.__eval(`(function(){ const es = (CARDS['${id}'].effects || []).filter(e => e.once); const P = G.p.player, a = mkInst('${id}'), b = mkInst('${id}');
+      return JSON.stringify(es.map(e => { markUsed(P, a, 0, e); return usedThisTurn(P, b, 0, e); })); })()`));
+    assert.ok(r.length && r.every(Boolean), JSON.stringify(r));
+  });

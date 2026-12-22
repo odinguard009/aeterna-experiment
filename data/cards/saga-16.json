@@ -11292,7 +11292,8 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) (Once per Turn: Same Name) You can put three cores from the Void to this Spirit. Then, you can put one core from the Void each to two \"Fungal Bed\" you control."
+    "raw": "[LV1][LV2] (When Summoned) (Once per Turn: Same Name) You can put three cores from the Void to this Spirit. Then, you can put one core from the Void each to two \"Fungal Bed\" you control.",
+    "sameName": true
    },
    {
     "trigger": "BED_SENT",
@@ -12243,7 +12244,8 @@
        "counterGe": 6
       }
      }
-    ]
+    ],
+    "sameName": true
    },
    {
     "trigger": "ATTACKS",
@@ -26566,7 +26568,8 @@
        "viaEffect": true
       }
      }
-    ]
+    ],
+    "sameName": true
    },
    {
     "trigger": "ATTACKS",

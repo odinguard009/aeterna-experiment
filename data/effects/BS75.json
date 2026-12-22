@@ -3554,7 +3554,8 @@
        "viaEffect": true
       }
      }
-    ]
+    ],
+    "sameName": true
    },
    {
     "trigger": "ATTACKS",

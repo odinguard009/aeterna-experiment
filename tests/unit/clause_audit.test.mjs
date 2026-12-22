@@ -45,3 +45,9 @@ test('CL06 TREATED flags a colour the text grants and the data does not', () => 
 print(json.dumps([A.treated_missing(mk()), A.treated_missing(mk(colors=['purple', 'red'])), A.treated_missing(mk(effects=[{'flag': 'ALSO_TREATED', 'colors': ['red']}]))]))`);
   assert.deepEqual(r, [[['TREATED', 'red']], [], []]);
 });
+test('CL07 ONCE flags a printed limit with no data; SAMENAME flags a by-name limit counted per card', () => {
+  const r = py(`t = '(Once per Turn: Same Name) You can draw a card.'
+mk = lambda **e: {'text': t, 'effects': [dict({'trigger': 'SUMMONED', 'actions': []}, **e)]}
+print(json.dumps([A.once_missing(mk()), A.once_missing(mk(once=True)), A.once_missing(mk(once=True, sameName=True)), A.once_missing(dict(mk(), highSpeedOnce=True))]))`);
+  assert.deepEqual(r, [[['ONCE', 'card']], [['SAMENAME', 'once']], [], []]);
+});

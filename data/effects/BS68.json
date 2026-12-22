@@ -105,7 +105,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "sameName": true
    }
   ],
   "fxComplete": true
