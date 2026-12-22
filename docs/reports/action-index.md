@@ -12,7 +12,7 @@
 | EXHAUST_SELF | 92 |  |  |
 | REFRESH | 89 | to | 02o-effects-battle-end.js |
 | SUMMON_HAND | 104 | allowBrave, costLe, costPerCounter, from, match, noFx, noTribute, pay (+3) | 02p-effects-shared-shapes.js |
-| VOID_TO_CARD | 122 | match, n, orReserve, perCrushed, perDistinctSoul, perLegacy, perLv, perMatchSpirit (+4) | 02n-effects-void-destinations.js, 02y-effects-khaos.js |
+| VOID_TO_CARD | 123 | match, n, orReserve, perCrushed, perDistinctSoul, perLegacy, perLv, perMatchSpirit (+4) | 02n-effects-void-destinations.js, 02y-effects-khaos.js |
 
 ## effects/02e-effects-removed.js (12)
 

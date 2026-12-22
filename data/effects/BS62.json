@@ -402,12 +402,30 @@
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Summoned) Your counter +1, and put a core from the Void to your Reserve."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     },
+     {
+      "do": "COUNTER",
+      "n": 2,
+      "if": {
+       "hasNameAny": "The PartnerWolf Lampo"
+      }
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Put a core from the Void to your Reserve. Also, including being in Soul State/pre-advent condition, if you control any \"The PartnerWolf Lampo\", your counters +2."
    }
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV2][LV3] (When Attacks) Put a core from the Void to your Reserve. Also, including being in Soul State/pre-advent condition, if you control any \"The PartnerWolf Lampo\", your counters +2."
-  ]
+  "fxComplete": true
  },
  {
   "id": "BS62-032",
