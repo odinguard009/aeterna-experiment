@@ -51568,21 +51568,6 @@
   "M_THEN",
   "T_SUMMONED"
  ],
- "BS61-021": [
-  "A_VOID",
-  "C_LEVEL",
-  "M_OPTIONAL",
-  "M_REPLACEMENT",
-  "T_SUMMONED"
- ],
- "BS61-022": [
-  "A_VOID",
-  "C_CONTROL",
-  "C_LEVEL",
-  "M_OPTIONAL",
-  "M_THEN",
-  "T_SUMMONED"
- ],
  "BS61-024": [
   "A_DISCARD_ALL_HAND",
   "A_REMOVED_ZONE",
@@ -52438,13 +52423,6 @@
   "T_DESTROYED",
   "T_SUMMONED"
  ],
- "BS62-030": [
-  "A_SOUL_STATE",
-  "A_VOID",
-  "C_CONTROL",
-  "C_LEVEL",
-  "T_ATTACKS"
- ],
  "BS62-031": [
   "A_EXHAUST",
   "A_LIFE_TO_RESERVE",
@@ -53234,15 +53212,6 @@
   "T_MIRAGE_LIFE",
   "T_SUMMONED"
  ],
- "BS63-019": [
-  "A_COUNTER",
-  "A_SOUL_STATE",
-  "C_CONTROL",
-  "C_LEVEL",
-  "M_OPTIONAL",
-  "M_THEN",
-  "T_DESTROYED"
- ],
  "BS63-020": [
   "C_LEVEL",
   "M_OPTIONAL",
@@ -53312,14 +53281,6 @@
   "S_OPP_NO_BLOCK",
   "T_ALLY_LOST",
   "T_DESTROYED"
- ],
- "BS63-029": [
-  "A_DRAW",
-  "C_LEVEL",
-  "C_ONCE",
-  "M_IF_YOU_DO",
-  "M_OPTIONAL",
-  "T_SUMMONED"
  ],
  "BS63-030": [
   "C_LEVEL",
@@ -57972,14 +57933,6 @@
   "M_BY_DOING",
   "M_OPTIONAL",
   "T_ATTACKS"
- ],
- "BS64-010": [
-  "A_BRAVE_AS_SPIRIT",
-  "A_SUMMON_FREE",
-  "C_LEVEL",
-  "K_BRAVE",
-  "M_OPTIONAL",
-  "T_SUMMONED"
  ],
  "BS64-011": [
   "A_DESTROY_TOTAL",

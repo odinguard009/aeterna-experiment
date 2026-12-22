@@ -69,12 +69,37 @@
      }
     ],
     "raw": "[LV2][LV3] (When Attacks) Your counters +2. Then, destroy an opposing 10000 BP or less Spirit."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "allowBrave": true,
+      "match": {
+       "type": "Brave"
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true,
+       "pickedFamily": "Scarlet Flame"
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can summon a Brave card from your Hand, without paying the cost. When this effect summons any \"Scarlet Flame\" family Brave, draw a card."
    }
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned) You can summon a Brave card from your Hand, without paying the cost. When this effect summons any \"Scarlet Flame\" family Brave, draw a card."
-  ]
+  "fxComplete": true
  },
  {
   "id": "BS64-011",

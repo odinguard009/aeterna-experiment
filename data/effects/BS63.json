@@ -155,6 +155,33 @@
   ]
  },
  {
+  "id": "BS63-019",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "hasNameAny": "The PartnerMusha Oboro"
+    },
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "coresLe": 1
+     }
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) Including being in Soul State/pre-advent condition, if you control any \"The PartnerMusha Oboro\", your counter +1. Then, you can destroy an opposing Spirit with one core or less on it."
+   }
+  ]
+ },
+ {
   "id": "BS63-021",
   "effects": [
    {
@@ -243,6 +270,46 @@
    "Flash - {{Contract Advent|Curse Contract & C3 or more|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
    "[LV1][LV2] (When Destroyed) You can return this Spirit to the Hand. Also, when destroyed by the opponent, send an opposing Life to the Reserve.",
    "During OC [LV1][LV2] (Your Attack Step) While your \"Blood Crystal\" family Spirit is attacking, unless the opponent destroys a Spirit with three cores or more they control, they can't block."
+  ]
+ },
+ {
+  "id": "BS63-029",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 1
+     },
+     {
+      "do": "DRAW",
+      "n": 2,
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "may": true,
+      "if": {
+       "prev": true,
+       "milledFamily": "Blood Crystal"
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) (Once per Turn: Same Name) You can discard a card from your decktop. When you've done so, you can draw two cards. When this effect discards any \"Blood Crystal\" family card, this effect can draw +1 card."
+   }
   ]
  },
  {

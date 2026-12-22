@@ -32,7 +32,7 @@ toSoulState, chooseCard, bounceCard, shedBrave, braveStayOffer, underHas
 ## packages/engine/src/effects/02ab-effects-match-extra.js (20 lines, ~0.4k tokens)
 fxMatchExtra, FX_STRICT, FX_WARNED, fxUnknown
 
-## packages/engine/src/effects/02b-effects-actions.js (147 lines, ~6.7k tokens)
+## packages/engine/src/effects/02b-effects-actions.js (148 lines, ~6.7k tokens)
 FX_ACTIONS
 
 ## packages/engine/src/effects/02c-effects-parse.js (378 lines, ~13.8k tokens)
