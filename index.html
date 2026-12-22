@@ -3704,7 +3704,7 @@ function bindHost(h) {
    reduction: {color: n}         levels: [{cores, bp}]  (Nexus levels have no bp)
    --------------------------------------------------------------------- */
 const VERSION = '0.253.5';
-const ENGINE_FP = '21da46ff72f2';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
+const ENGINE_FP = 'e3d783a62b6a';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
 const CARDS = {};
 function defCard(o) {
   CARDS[o.id] = Object.assign({ type: 'Spirit', reduction: {}, symbols: 1, families: [], keywords: [], implemented: true, desc: 'Vanilla test card (no effect).', block: 'A' }, o);
@@ -3923,7 +3923,7 @@ function fxEntries(f) {
   if (f.brave && card.type !== 'Nexus' && CARDS[f.brave.id]) (CARDS[f.brave.id].effects || []).forEach((e, j) => { if (e.braved && !e.nexusBrave && (!e.braveSide || e.braveSide === f.braveSide)) out.push({ e, idx: BR_IDX + j, fromBrave: true }); });
   if (f.caSrc && (f.under || []).includes(f.caSrc)) caEntries(f.caSrc).forEach((e, j) => { if (e) out.push({ e, idx: CA_IDX + j }); });
   if (f.grantFx) f.grantFx.forEach((g, j) => { if (G && (g.until === 'battle' ? g.battleNo === G.battleNo : g.turnNo === G.turnNo)) out.push({ e: g.e, idx: GRANT_IDX + j }); });      // v0.205 GRANT_FX: a temporarily granted effect (this turn / this battle)
-  return G && (trashLocked(f) || heavyLocked(f)) ? [] : G && !fxLockBusy && (card.type === 'Spirit' || card.type === 'Ultimate') && fxLocked(f) ? out.filter(({ e }) => e.trigger === 'STATIC') : G && card.type === 'Nexus' && [G.p.player, G.p.opponent].some(p => p.nexus.includes(f) && G.p[other(p.key)].nexusLockLe != null && card.cost <= G.p[other(p.key)].nexusLockLe) ? [] : G && card.type === 'Nexus' && [G.p.player, G.p.opponent].some(p => p.nexus.includes(f) && G.p[other(p.key)].nexusLockLv1) ? out.filter(({ e }) => !(e.lv && e.lv.includes(1))) : out;      // v617 NEXUS_LOCK lv1
+  return G && (trashLocked(f) || heavyLocked(f)) ? [] : G && !fxLockBusy && (card.type === 'Spirit' || card.type === 'Ultimate') && fxLocked(f) ? out.filter(({ e }) => e.trigger === 'STATIC') : G && card.type === 'Nexus' && [G.p.player, G.p.opponent].some(p => p.nexus.includes(f) && (G.p[other(p.key)].fxLockTurn === G.turnNo || (G.p[other(p.key)].nexusLockLe != null && card.cost <= G.p[other(p.key)].nexusLockLe))) ? [] : G && card.type === 'Nexus' && [G.p.player, G.p.opponent].some(p => p.nexus.includes(f) && G.p[other(p.key)].nexusLockLv1) ? out.filter(({ e }) => !(e.lv && e.lv.includes(1))) : out;      // v617 NEXUS_LOCK lv1
 }
 /* v189 "When your Nexuses, or your Spirits that are originally Nexuses are destroyed": only queue the event while a card on the Field hears it */
 const nexusDeathHears = p => !!G && !!G.evQ && fieldList(p).concat(p.hand, p.trash).some(f => fxEntries(f).some(({ e }) => e.trigger === 'ALLY_NEXUS_DESTROYED'));
@@ -9857,8 +9857,8 @@ FX_ACTIONS.MAGIC_BOTTOM = { chk: a => Object.keys(a).every(k => ['do', 'if', 'op
   txt: () => "if it's the opposing turn, return this card to the bottom of the Deck", can: () => true,
   run: async c => { c.ctx.did = G.active !== c.p.key; if (c.ctx.did) c.src.toBottom = true; } };      // castMagic puts the card on the deckbottom instead of the Trash
 FX_ACTIONS.OPP_FX_LOCK_TURN = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)),
-  txt: () => "the effects of every opposing Spirit/Nexus can't activate (this turn; Nexus until your next Start Step)", can: () => true,
-  run: async c => { c.p.fxLockTurn = G.turnNo; c.p.nexusLockLe = 99; c.ctx.did = true; log(`${CARDS[c.src.id].name}: the effects of every opposing Spirit/Nexus can't activate.`); } };
+  txt: () => "the effects of every opposing Spirit/Nexus can't activate (this turn)", can: () => true,
+  run: async c => { c.p.fxLockTurn = G.turnNo; c.ctx.did = true; log(`${CARDS[c.src.id].name}: the effects of every opposing Spirit/Nexus can't activate.`); } };
 
 /* v430 SOUL_CORE_TO_TRASH: "you can send your Soul Core to the Trash" as an effect step (BS75-X08; the Soul Core must be in a place it can leave without depleting a Spirit). */
 FX_ACTIONS.SOUL_CORE_TO_TRASH = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)),
