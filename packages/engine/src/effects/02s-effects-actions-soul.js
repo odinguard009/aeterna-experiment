@@ -84,9 +84,10 @@ Object.assign(FX_ACTIONS, {
       if (!t || !(await soulToNexus(c.p, t))) { c.ctx.did = false; return; }
     } },
   /* reveal n cards, summon/deploy one matching card among them (pay:true = paying its cost), from Lv add.lv add one card matching add.match to the Hand, the rest go to the bottom of the Deck */
-  SEAL: { chk: a => Object.keys(a).every(k => ['do', 'if', 'from'].includes(k)) && (a.from == null || a.from === 'self'), txt: a => a && a.from === 'self' ? 'Seal: send the Soul Core from this Spirit to your Life' : 'Seal: send your Soul Core to your Life',
-    can: (c, a) => !isSealed(c.p) && (a && a.from === 'self' ? !!c.src.soul && c.p.spirits.includes(c.src) && spare(c.src) >= 1 : soulSource(c.p) !== null),      // v535 from:'self' = "from this Spirit" (BS46-10THX02)
-    run: async (c, a) => { const h = a && a.from === 'self' ? (c.src.soul && c.p.spirits.includes(c.src) && spare(c.src) >= 1 ? c.src : null) : soulSource(c.p); c.ctx.did = soulToLife(c.p, h); io.view({ type: 'board' }); } },
+  SEAL: { chk: a => Object.keys(a).every(k => ['do', 'if', 'from', 'family'].includes(k)) && (a.from == null || a.from === 'self') && (a.family == null || (Array.isArray(a.family) && a.family.length > 0 && a.family.every(x => typeof x === 'string'))),
+    txt: a => a && a.from === 'self' ? 'Seal: send the Soul Core from this Spirit to your Life' : a && a.family ? `Seal: send the Soul Core from your ${a.family.join('/')} family Spirit to your Life` : 'Seal: send your Soul Core to your Life',
+    can: (c, a) => !isSealed(c.p) && sealHolder(c, a) !== null,      // v535 from:'self'; v0.254 family (Constellation Seal)
+    run: async (c, a) => { c.ctx.did = soulToLife(c.p, sealHolder(c, a)); io.view({ type: 'board' }); } },
   /* v0.48 "Thunder God Bombardment" (BS76-X02): reveal n from the decktop; per card whose name contains one of names (case-sensitive,
      so "Z" is the capital letter of "Z"-named cards), send an opposing Life to the Reserve; the revealed cards go to the Hand */
   /* v196 "Target one of your Spirits. Put any number of cores from it to this Spirit" (Re Awaken); any number = every spare core of that one Spirit */
@@ -248,3 +249,9 @@ FX_ACTIONS.TRASH_SAFE_TURN = { chk: a => typeof a.family === 'string' && !!a.fam
    filter (trash-safe cards, opposing cards unaffected by this effect). Run it again so the entries
    defined here get the same wrapper; it is idempotent. */
 wrapImmunity(Object.values(FX_ACTIONS));
+/* the card the Seal takes the Soul Core from: this Spirit, a Spirit of a family, or wherever it is (null = none) */
+function sealHolder(c, a) {
+  if (a && a.from === 'self') return c.src.soul && c.p.spirits.includes(c.src) && spare(c.src) >= 1 ? c.src : null;
+  if (a && a.family) return c.p.spirits.find(x => x.soul && spare(x) >= 1 && cfam(CARDS[x.id], x).some(y => a.family.includes(y))) || null;
+  return soulSource(c.p);
+}

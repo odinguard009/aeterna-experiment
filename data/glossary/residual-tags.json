@@ -17017,33 +17017,10 @@
   "K_ULTIMATE",
   "T_ALLY_SUMMONED"
  ],
- "BS38-RV027": [
-  "A_BP_PLUS",
-  "A_SEAL",
-  "C_LEVEL",
-  "K_SEAL",
-  "M_OPTIONAL"
- ],
  "BS38-RV028": [
   "C_LEVEL",
   "K_ULTIMATE",
   "M_BY_DOING"
- ],
- "BS38-RV029": [
-  "A_EXHAUST",
-  "A_SEAL",
-  "C_LEVEL",
-  "K_SEAL",
-  "K_ULTIMATE",
-  "M_OPTIONAL",
-  "T_ALLY_SUMMONED"
- ],
- "BS38-RV030": [
-  "A_REFRESH",
-  "A_SEAL",
-  "C_LEVEL",
-  "K_SEAL",
-  "M_OPTIONAL"
  ],
  "BS38-RV031": [
   "A_LIFE_TO_TRASH",
