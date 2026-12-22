@@ -5,10 +5,11 @@
 // compares with `expect`. Default expect = the replay today: ok, same result and log hash, the final result. With --expect-error
 // the file records a bug that is still open: the test then requires that error to keep showing up (flip it to a normal
 // replay with `--update` once the bug is fixed). A record from another build that diverges is refused, not written.
+import { fileURLToPath } from 'node:url';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { replayPort } from '../packages/engine/headless.mjs';
 
-export const REPLAY_DIR = new URL('../tests/replays/', import.meta.url).pathname;
+export const REPLAY_DIR = fileURLToPath(new URL('../tests/replays/', import.meta.url));
 
 export function expectOf(r, errorRx) {
   if (errorRx) return { error: errorRx };

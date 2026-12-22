@@ -418,7 +418,8 @@
       "perBp": 10000
      }
     ],
-    "raw": "[LV2] (During Attack) (Once Per Turn) At the end of battle, for every 10000 BP this Spirit has, you can target a Cost 6 or less Spirit you control. Refresh them."
+    "raw": "[LV2] (During Attack) (Once Per Turn) At the end of battle, for every 10000 BP this Spirit has, you can target a Cost 6 or less Spirit you control. Refresh them.",
+    "once": true
    }
   ],
   "mechanics": [
