@@ -67,7 +67,7 @@ Rule chunks with a tagged test: 33 of 83. Obligations: 0 of 99. Keywords: 3 of 1
 | STD:12-2-1-2 | 0 |  |
 | STD:12-2-1-12 | 0 |  |
 | SJP:formats | 1 | rule_gaps |
-| SJP:win | 2 | rules_audit_1109, rule_gaps |
+| SJP:win | 2 | rule_gaps, rules_audit_1109 |
 | SJP:deck | 1 | rule_gaps |
 | SJP:setup | 0 |  |
 | SJP:card-layout | 1 | rule_gaps |

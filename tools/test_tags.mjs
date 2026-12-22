@@ -29,7 +29,7 @@ export function tagsOf(text) {
 
 export function scan(dir = UNIT) {
   const files = {};
-  for (const f of readdirSync(dir).filter((x) => x.endsWith('.test.mjs'))) {
+  for (const f of readdirSync(dir).filter((x) => x.endsWith('.test.mjs')).sort()) {      // sorted: NTFS and ext4 list in different orders
     const t = tagsOf(readFileSync(dir + f, 'utf8'));
     if (t.rule.length || t.kw.length) files[f] = t;
   }
