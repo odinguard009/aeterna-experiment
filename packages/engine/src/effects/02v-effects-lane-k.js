@@ -557,7 +557,7 @@ FX_ACTIONS.OWN_NEXUS_CORE_TO_VOID = {
     log(`${CARDS[c.src.id].name}: ${k} core${k === 1 ? '' : 's'} from ${CARDS[t.id].name} are sent to the Void.`);
   } };
 
-/* v330+ NEXUS_LOCK {costLe}: "until your next Start Step, the effects of every opposing Cost N or less Nexus can't activate" (flag on the locking player, cleared in beginTurn of that player; read by `activatable`). */
+/* v330+ NEXUS_LOCK {costLe}: "until your next Start Step, the effects of every opposing Cost N or less Nexus can't activate" (flag on the locking player, cleared in beginTurn of that player; read by `activatable` and `fxEntries`). */
 FX_ACTIONS.NEXUS_LOCK = {
   chk: a => Object.keys(a).every(k => ['do', 'if', 'costLe', 'lv1'].includes(k)) && (a.lv1 === true ? a.costLe == null : Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 20),      // v617 lv1: only the [LV1] effects
   txt: a => `until your next Start Step, the ${a.lv1 ? 'LV1 effects of every opposing' : `effects of every opposing Cost ${a.costLe} or less`} Nexus can't activate`,
