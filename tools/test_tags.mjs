@@ -5,9 +5,10 @@
 //   @kw names must be keys of KEYWORD_GLOSSARY (packages/engine/src/core/00-config.js).
 //   node tools/test_tags.mjs           print problems, exit 1 on an unknown tag
 //   node tools/test_tags.mjs --write   also write docs/reports/test-coverage.md
+import { fileURLToPath } from 'node:url';
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 
-const root = new URL('../', import.meta.url).pathname;
+const root = fileURLToPath(new URL('../', import.meta.url));      // .pathname is '/C:/...' on Windows
 const UNIT = root + 'tests/unit/';
 
 export function knownIds() {

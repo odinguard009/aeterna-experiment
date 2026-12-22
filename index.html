@@ -15911,10 +15911,12 @@ function renderHome() {
   $('home-tiles').innerHTML = MK_TILES.map(x => `<button class="card tile2" data-a="${x[2]}"><span class="ic">${TILE_IC[x[0]] || icoSVG(x[0]) || esc(x[0])}</span><span><b>${x[1]}</b><span>${esc(x[3]())}</span></span></button>`).join('');
   $('home-ver').textContent = 'Aeterna v' + VERSION;
   if ($('home-ver2')) $('home-ver2').textContent = 'Aeterna v' + VERSION;
-  renderHomeMore();
+  if (homeMoreReady) renderHomeMore();                  // the first Card of the Day waits for the first paint: it inflates the flavor index
+  else requestAnimationFrame(() => setTimeout(() => { homeMoreReady = true; renderHomeMore(); }));
 }
+let homeMoreReady = false;
 function cardOfDay(d = new Date()) {
-  const ids = Object.keys(CARDS).filter(id => !TOKEN_IDS.has(id) && !id.startsWith('TRAIN-')).sort(DB_COLL.compare);      // TOKEN_IDS, not CARDS[id].token: reading every card would parse the whole lazy pack at start-up
+  const ids = Object.keys(CARDS).filter(id => !TOKEN_IDS.has(id) && !id.startsWith('TRAIN-')).sort();      // code-unit order: a collator over 15k ids cost about 0.4 s on a phone at start-up      // TOKEN_IDS, not CARDS[id].token: reading every card would parse the whole lazy pack at start-up
   return ids.length ? ids[(Math.floor(d.getTime() / 864e5) * 7919) % ids.length] : '';
 }
 const MK_COL = { red: ['r', '#e5484d'], purple: ['p', '#9b5de5'], green: ['g', '#2fbf71'], white: ['w', '#dfe6ee'], yellow: ['y', '#ffd447'], blue: ['b', '#3aa0ff'] };
