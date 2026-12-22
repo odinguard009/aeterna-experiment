@@ -10,6 +10,7 @@ Checks (both use the effect's own `raw`; a `raw` tied to the wrong effect would 
              up mean "no limit", and one above or below a printed number is a >/>= boundary; both are accepted.
   ONCE       the text says "once per turn" but no limit is in the card data (the baseline cards were checked: their engine handler limits them)
   SAMENAME   the printed limit is by card name but the data limits each copy separately
+  LEVEL      an effect's `lv` matches no level heading of the card text
   TREATED    the card says it is also treated as a colour but neither `colors` nor an ALSO_TREATED effect gives it (checked on every card
              not marked partial, because such a card can lack all effect data).
 Tried and NOT shipped: a text-verb check (a printed verb no action can perform, an action family no printed word mentions). On a sample of 12 of
@@ -66,7 +67,7 @@ def audit_card(c):
         if (e.get('trigger') not in ('STATIC', 'ACTIVATE') and not e.get('invoke') and not e.get('optional')
                 and re.match(r'(?:If [^.]*?, )?[Yy]ou can\b', body)):
             out.append(('OPTIONAL', e.get('trigger')))
-    out += once_missing(c)
+    out += once_missing(c) + level_unheaded(c)
     return out
 
 ONCE_TEXT = re.compile(r'once per turn|same card name once per turn', re.I)
@@ -81,6 +82,21 @@ def once_missing(c):
     by_name = len(re.findall(r'once per turn\s*:\s*same name|same card name once per turn', text, re.I))
     if by_name == n and any(e.get('once') and not e.get('sameName') for e in data): return [('SAMENAME', 'once')]
     return [] if re.search(r'once"|"once|Once"', blob) or any(e.get('trigger') == 'ACTIVATE' for e in data) else [('ONCE', 'card')]
+
+def level_set(s):
+    out = set()
+    for tok in re.findall(r'\[LV([\d\-]+)\]', s):
+        n = [int(x) for x in tok.split('-') if x]
+        out |= set(range(n[0], n[-1] + 1))
+    return out
+
+def level_unheaded(c):
+    """LEVEL: an effect works at a set of levels that no level heading of the card text gives (compared with the text, not with `raw`)."""
+    heads = {frozenset(level_set(h)) for h in re.findall(r'(?:\[LV[\d\-]+\])+', c.get('text') or '')}
+    if not heads: return []
+    allowed, effects = heads | {a | b for a in heads for b in heads}, c.get('effects') or []
+    split = lambda e, s: len(s) == 1 and any(s <= h for h in heads) and sum(f.get('trigger') == e.get('trigger') for f in effects) > 1      # "cores equal to this Spirit's LV": one effect per level
+    return [('LEVEL', e.get('trigger')) for e in effects if e.get('lv') and e.get('trigger') != 'BRAVE' and frozenset(e['lv']) not in allowed and not split(e, frozenset(e['lv']))]
 
 def run():
     found = {}

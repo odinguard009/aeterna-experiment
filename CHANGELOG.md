@@ -8,6 +8,9 @@ Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.m
 - Lane: U/I (card audit)
 - **Fixed:** 7 cards counted a "(Once per Turn: Same Name)" limit per copy, so two copies could both use it: BS63-021, BS68-004, BS71-023, BS71-054, BS73-TX02, BS74-005, BS75-X08.
 - The `ONCE` audit check now works per card; the 36 earlier leads were all false alarms. New check `SAMENAME`. The 14 cards left in the `ONCE` baseline are limited by their engine handler.
+- **Fixed:** BS34-023 lost its "When Summoned" effect at Lv2.
+- New check `LEVEL` (effect levels against the text headings). Its 6 baseline cards were read: no defect found (mirage or hand statics, header-less clauses, one card with three headings and two levels).
+- Checked cost, core-count and turn wording against the data: no defect found.
 
 ## v0.253.3
 - Lane: U/I

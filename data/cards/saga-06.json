@@ -14454,7 +14454,8 @@
    {
     "trigger": "SUMMONED",
     "lv": [
-     1
+     1,
+     2
     ],
     "actions": [
      {

@@ -51,3 +51,9 @@ mk = lambda **e: {'text': t, 'effects': [dict({'trigger': 'SUMMONED', 'actions':
 print(json.dumps([A.once_missing(mk()), A.once_missing(mk(once=True)), A.once_missing(mk(once=True, sameName=True)), A.once_missing(dict(mk(), highSpeedOnce=True))]))`);
   assert.deepEqual(r, [[['ONCE', 'card']], [['SAMENAME', 'once']], [], []]);
 });
+test('CL08 LEVEL flags an effect that misses a level its heading gives; a per-level split passes', () => {
+  const r = py(`t = '[LV1][LV2] (When Summoned) Draw a card.'
+mk = lambda *lv: {'text': t, 'effects': [{'trigger': 'SUMMONED', 'lv': x, 'actions': []} for x in lv]}
+print(json.dumps([A.level_unheaded(mk([1])), A.level_unheaded(mk([1, 2])), A.level_unheaded(mk([1], [2]))]))`);
+  assert.deepEqual(r, [[['LEVEL', 'SUMMONED']], [], []]);
+});
