@@ -4,6 +4,13 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.253.3
+- Lane: U/I
+- **Fixed:** 26RBS02-012 and 26RDB01-045 could refresh after every battle ("once per turn" was missing), which allowed endless attacks.
+- **New audit check `ONCE`** (clause says "once per turn", effect has no limit). 36 other flagged cards are in the baseline as unverified leads: several are handled by a keyword or sit on the wrong effect text.
+- Startup: the Card of the Day is drawn after the first paint. Median time to ready at 390 px on this laptop 1.5 s to 1.3 s (9 runs each); no measurable change with a 4x slower CPU. The daily pick now sorts ids by code unit, so today's card changes once.
+- Tooling: ignored `waitForFunction` timeouts in the online test (cause of a CI failure); two Windows path bugs (`tools/regen_generated.sh` now runs here).
+
 ## v0.253.2
 - Lane: U/I (owner goal 2026-12-22: card input)
 - **9 cards completed with existing actions:** CB26-006, CB26-011, CB26-021, BS49-002, BS49-061, BS51-002, BS51-047, P066, SD27-P066.

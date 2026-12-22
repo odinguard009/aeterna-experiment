@@ -8,6 +8,7 @@ Checks (both use the effect's own `raw`; a `raw` tied to the wrong effect would 
   OPTIONAL   an effect whose own `raw` says "You can ..." (or "..., you can ...") but is not optional, so a human cannot decline it
   NUMBER     a BP-sized number (1000 or more) in an effect that is printed nowhere on the card (round trip, plan step I4). Values of 90000 and
              up mean "no limit", and one above or below a printed number is a >/>= boundary; both are accepted.
+  ONCE       an effect whose own `raw` says "Once per turn" but has no `once` (the effect can repeat, e.g. refresh after every battle)
   TREATED    the card says it is also treated as a colour but neither `colors` nor an ALSO_TREATED effect gives it (checked on every card
              not marked partial, because such a card can lack all effect data).
 Tried and NOT shipped: a text-verb check (a printed verb no action can perform, an action family no printed word mentions). On a sample of 12 of
@@ -64,6 +65,9 @@ def audit_card(c):
         if (e.get('trigger') not in ('STATIC', 'ACTIVATE') and not e.get('invoke') and not e.get('optional')
                 and re.match(r'(?:If [^.]*?, )?[Yy]ou can\b', body)):
             out.append(('OPTIONAL', e.get('trigger')))
+        if (e.get('trigger') not in ('STATIC', 'ACTIVATE') and not e.get('invoke') and not e.get('once')      # ACTIVATE is once by default
+                and re.search(r'\bonce per turn\b', e['raw'], re.I)):
+            out.append(('ONCE', e.get('trigger')))
     return out
 
 def run():

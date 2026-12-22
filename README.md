@@ -17,7 +17,7 @@ A fan-made, single-file web simulator for a trading card game. You play against 
 Card images are not included; you can import your own in the game (Library).
 
 ## Status
-Current build: **v0.253.2** (15,548 of 15,550 cards playable, 3,274 complete). Download `aeterna-v0.253.2.html` from the [latest release](https://github.com/odinguard009/aeterna-experiment/releases/latest) and open it in Chrome or Edge; release notes are in [CHANGELOG.md](CHANGELOG.md).
+Current build: **v0.253.3** (15,548 of 15,550 cards playable, 3,274 complete). Download `aeterna-v0.253.3.html` from the [latest release](https://github.com/odinguard009/aeterna-experiment/releases/latest) and open it in Chrome or Edge; release notes are in [CHANGELOG.md](CHANGELOG.md).
 
 Next: card sessions that add the mechanics unlocking the most cards, alternating with the move to a TypeScript workspace (server and online play later). Open items: [`docs/ai/roadmap-open.md`](docs/ai/roadmap-open.md); progress page: [`docs/progress.html`](docs/progress.html); mind map: [`docs/roadmap.html`](docs/roadmap.html).
 
@@ -28,6 +28,7 @@ Full notes: [CHANGELOG.md](CHANGELOG.md) (older: [CHANGELOG-archive.md](CHANGELO
 
 | Version | Date | Headline |
 |---|---|---|
+| v0.253.3 | 2026-12-22 | Two endless-refresh cards fixed; once-per-turn audit; faster start on PC |
 | v0.253.2 | 2026-12-22 | 9 more cards complete; destroyed cards do not count themselves (decided) |
 | v0.253.1 | 2026-12-22 | Three Constellation Seal Nexuses complete |
 | v0.253.0 | 2026-12-22 | Hard CPU looks ahead before attacking; 7 colour-treated card fixes; 11 cards completed |
@@ -89,7 +90,6 @@ Full notes: [CHANGELOG.md](CHANGELOG.md) (older: [CHANGELOG-archive.md](CHANGELO
 | v0.220.0 | 2026-11-08 | Lore data by card number, battle UI (preview queue, effect timer, core payment, SVG icons, coin), alternative art per card, official ban list incl. the 2026-11-21 revision, rules conformance matrix |
 | v0.219.0 | 2026-11-05 | Lane K: +145 complete cards (2,780 -> 2,925); priority list finished; Rebirth and other new engine mechanics |
 | v0.218.1 | 2026-11-04 | English-only card data completed |
-| v0.218.0 | 2026-11-04 | Master database import: 15,548 cards playable, flavor text in the Lore tab |
 
 ## Architecture
 ```mermaid
