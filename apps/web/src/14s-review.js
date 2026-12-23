@@ -15,7 +15,8 @@ function reviewFacts(L) {
   let prev = L[0] && L[0].t === 1 ? 5 : L[0] ? L[0].me : 0, worst = null;
   for (const s of L) { const lost = prev - s.me; if (lost > 0 && (!worst || lost > worst.lost)) worst = { t: s.t, lost }; prev = s.me; }
   const mine = L.filter(s => s.mine);
-  return { from: L.length ? L[0].t : 0, worst, idle: mine.filter(s => s.t > 1 && !s.atk && s.ready > 0).map(s => s.t), spare: mine.filter(s => s.cores >= 3).map(s => s.t) };
+  const back = worst ? mine.filter(s => s.t < worst.t).pop() : null;      // your last turn before the biggest hit
+  return { from: L.length ? L[0].t : 0, worst, retry: back ? back.t : 0, idle: mine.filter(s => s.t > 1 && !s.atk && s.ready > 0).map(s => s.t), spare: mine.filter(s => s.cores >= 3).map(s => s.t) };
 }
 function reviewHTML(L) {
   const f = reviewFacts(L), turns = a => (a.length ? 'turn ' + a.join(', ') : 'none');
@@ -31,7 +32,12 @@ async function reviewShow() {
   const f = reviewFacts(G.turnStats), h = HISTORY[HISTORY.length - 1], midSeries = typeof TAG !== 'undefined' && !!TAG && TAG.g === G && !TAG.over,      // watching would drop the running series
     port = !midSeries && G.meta && G.meta.done && h && h.port;      // only this match's record, never an older one
   const v = await modal({ uiOnly: true, wide: true, title: 'Review', html: reviewHTML(G.turnStats),
-    buttons: [{ label: 'Back', cls: 'primary', value: 'back' }, ...(port && f.worst ? [{ label: `Watch turn ${f.worst.t}`, value: 'watch' }] : [])] });
+    buttons: [{ label: 'Back', cls: 'primary', value: 'back' }, ...(port && f.worst ? [{ label: `Watch turn ${f.worst.t}`, value: 'watch' }] : []), ...(port && f.retry ? [{ label: `Practice from turn ${f.retry}`, value: 'retry' }] : [])] });
+  if (v === 'retry') {
+    SESSION++; clearPick(); G = null; resultBtn(false);
+    if (port.format && port.format !== FORMAT) setFormat(port.format);
+    retryMatch(port, f.retry); return;
+  }
   if (v !== 'watch') { showGameOver(); return; }
   SESSION++; clearPick(); G = null; resultBtn(false); switchView('view-lobby');
   await replayFromRecord(port, f.worst.t);

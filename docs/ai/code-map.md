@@ -320,14 +320,14 @@ PUZZLES
 ## apps/web/src/14r-puzzle.js (34 lines, ~0.6k tokens) — DAILY PUZZLE (v0.262): "win this turn". The board and the turn loop are in the engine (15d-puzzle.js), the boards in
 PUZZLE_KEY, puzzleDay, puzzleToday, puzzleLoad, puzzleSave, PUZZLE_DAY, puzzleStart, puzzleOver, puzzleHTML
 
-## apps/web/src/14s-review.js (38 lines, ~0.8k tokens) — AFTER A LOSS (v0.262): facts of the match, turn by turn, noted from the board views. It states what happened and never
+## apps/web/src/14s-review.js (44 lines, ~0.9k tokens) — AFTER A LOSS (v0.262): facts of the match, turn by turn, noted from the board views. It states what happened and never
 reviewNote, reviewFacts, reviewHTML, reviewButtons, reviewShow
 
 ## packages/engine/src/match/15-match.js (82 lines, ~2.2k tokens) — MATCH START / END
 closeMatch, startNewGame, matchSummary
 
-## packages/engine/src/match/15b-replay.js (165 lines, ~3.8k tokens) — REPLAY RECORDS (v0.85.0, phase F4 = monorepo step M4 part 1; docs/ai/monorepo-plan.md "Design" 2)
-newPortRecord, portRecord, boardSnapshot, reportPackage, runPortRecord, takeBack, resumeMatch, replayInto, viewerReplayOf
+## packages/engine/src/match/15b-replay.js (174 lines, ~4k tokens) — REPLAY RECORDS (v0.85.0, phase F4 = monorepo step M4 part 1; docs/ai/monorepo-plan.md "Design" 2)
+newPortRecord, portRecord, boardSnapshot, reportPackage, runPortRecord, takeBack, resumeMatch, retryMatch, replayInto, viewerReplayOf
 
 ## packages/engine/src/match/15c-match-snapshot.js (62 lines, ~1k tokens) — MATCH SNAPSHOT (2026-12-21, CPU plan P2): a faithful copy of the live match state, and an in-place restore of it.
 matchSnapshot, matchRestore

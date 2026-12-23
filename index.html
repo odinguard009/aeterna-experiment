@@ -3704,7 +3704,7 @@ function bindHost(h) {
    reduction: {color: n}         levels: [{cores, bp}]  (Nexus levels have no bp)
    --------------------------------------------------------------------- */
 const VERSION = '0.264.0';
-const ENGINE_FP = 'ad85ae3250cc';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
+const ENGINE_FP = 'bdce95ca9c28';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
 const CARDS = {};
 function defCard(o) {
   CARDS[o.id] = Object.assign({ type: 'Spirit', reduction: {}, symbols: 1, families: [], keywords: [], implemented: true, desc: 'Vanilla test card (no effect).', block: 'A' }, o);
@@ -19757,7 +19757,8 @@ function reviewFacts(L) {
   let prev = L[0] && L[0].t === 1 ? 5 : L[0] ? L[0].me : 0, worst = null;
   for (const s of L) { const lost = prev - s.me; if (lost > 0 && (!worst || lost > worst.lost)) worst = { t: s.t, lost }; prev = s.me; }
   const mine = L.filter(s => s.mine);
-  return { from: L.length ? L[0].t : 0, worst, idle: mine.filter(s => s.t > 1 && !s.atk && s.ready > 0).map(s => s.t), spare: mine.filter(s => s.cores >= 3).map(s => s.t) };
+  const back = worst ? mine.filter(s => s.t < worst.t).pop() : null;      // your last turn before the biggest hit
+  return { from: L.length ? L[0].t : 0, worst, retry: back ? back.t : 0, idle: mine.filter(s => s.t > 1 && !s.atk && s.ready > 0).map(s => s.t), spare: mine.filter(s => s.cores >= 3).map(s => s.t) };
 }
 function reviewHTML(L) {
   const f = reviewFacts(L), turns = a => (a.length ? 'turn ' + a.join(', ') : 'none');
@@ -19773,7 +19774,12 @@ async function reviewShow() {
   const f = reviewFacts(G.turnStats), h = HISTORY[HISTORY.length - 1], midSeries = typeof TAG !== 'undefined' && !!TAG && TAG.g === G && !TAG.over,      // watching would drop the running series
     port = !midSeries && G.meta && G.meta.done && h && h.port;      // only this match's record, never an older one
   const v = await modal({ uiOnly: true, wide: true, title: 'Review', html: reviewHTML(G.turnStats),
-    buttons: [{ label: 'Back', cls: 'primary', value: 'back' }, ...(port && f.worst ? [{ label: `Watch turn ${f.worst.t}`, value: 'watch' }] : [])] });
+    buttons: [{ label: 'Back', cls: 'primary', value: 'back' }, ...(port && f.worst ? [{ label: `Watch turn ${f.worst.t}`, value: 'watch' }] : []), ...(port && f.retry ? [{ label: `Practice from turn ${f.retry}`, value: 'retry' }] : [])] });
+  if (v === 'retry') {
+    SESSION++; clearPick(); G = null; resultBtn(false);
+    if (port.format && port.format !== FORMAT) setFormat(port.format);
+    retryMatch(port, f.retry); return;
+  }
   if (v !== 'watch') { showGameOver(); return; }
   SESSION++; clearPick(); G = null; resultBtn(false); switchView('view-lobby');
   await replayFromRecord(port, f.worst.t);
@@ -19987,7 +19993,15 @@ function resumeMatch(rec, meta) {
   replayInto(rec, rec.answers.slice(), meta, rec.human || ['player']);
   return { ok: true };
 }
-function replayInto(rec, prefix, meta, human) {
+/** v0.264 Practice from a turn of a finished match: the record is replayed up to the player's first action of turn `turn` (or later), then the
+ *  live host takes over. No history entry, no statistics: it is not the same match any more. */
+function retryMatch(rec, turn) {
+  if (G && !G.over) return { ok: false, reason: 'a match is open' };
+  if (!rec || rec.v !== 2 || !Array.isArray(rec.answers) || rec.seed == null || !rec.deckA || !rec.deckB || !(turn > 0)) return { ok: false, reason: 'no match record' };
+  replayInto(rec, rec.answers.slice(), null, rec.human || ['player'], turn);
+  return { ok: true };
+}
+function replayInto(rec, prefix, meta, human, stopTurn) {
   const fast = REPLAY;
   SESSION++; io.view({ type: 'reset' });                       // the live host drops its open prompt before the replay host takes over
   let i = 0, live = null;
@@ -19996,6 +20010,7 @@ function replayInto(rec, prefix, meta, human) {
     name: 'takeback', view() {}, log() {}, hold: () => null,
     decide(seat, d) {
       if (d && d.cpu) return Promise.resolve(cpuAnswer(seat, d));
+      if (stopTurn && d.kind === 'action' && d.turn >= stopTurn && human.includes(seat)) { handBack(); io.view({ type: 'board' }); return live.decide(seat, d); }
       while (i < prefix.length && !human.includes(prefix[i].s)) i++;
       const a = prefix[i];
       if (a && a.s === seat && a.k === d.kind) { i++; return Promise.resolve(a.v); }

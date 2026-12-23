@@ -136,7 +136,15 @@ function resumeMatch(rec, meta) {
   replayInto(rec, rec.answers.slice(), meta, rec.human || ['player']);
   return { ok: true };
 }
-function replayInto(rec, prefix, meta, human) {
+/** v0.264 Practice from a turn of a finished match: the record is replayed up to the player's first action of turn `turn` (or later), then the
+ *  live host takes over. No history entry, no statistics: it is not the same match any more. */
+function retryMatch(rec, turn) {
+  if (G && !G.over) return { ok: false, reason: 'a match is open' };
+  if (!rec || rec.v !== 2 || !Array.isArray(rec.answers) || rec.seed == null || !rec.deckA || !rec.deckB || !(turn > 0)) return { ok: false, reason: 'no match record' };
+  replayInto(rec, rec.answers.slice(), null, rec.human || ['player'], turn);
+  return { ok: true };
+}
+function replayInto(rec, prefix, meta, human, stopTurn) {
   const fast = REPLAY;
   SESSION++; io.view({ type: 'reset' });                       // the live host drops its open prompt before the replay host takes over
   let i = 0, live = null;
@@ -145,6 +153,7 @@ function replayInto(rec, prefix, meta, human) {
     name: 'takeback', view() {}, log() {}, hold: () => null,
     decide(seat, d) {
       if (d && d.cpu) return Promise.resolve(cpuAnswer(seat, d));
+      if (stopTurn && d.kind === 'action' && d.turn >= stopTurn && human.includes(seat)) { handBack(); io.view({ type: 'board' }); return live.decide(seat, d); }
       while (i < prefix.length && !human.includes(prefix[i].s)) i++;
       const a = prefix[i];
       if (a && a.s === seat && a.k === d.kind) { i++; return Promise.resolve(a.v); }

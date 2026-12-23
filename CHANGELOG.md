@@ -6,6 +6,7 @@ Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.m
 
 ## v0.264.0
 - Lane: UI
+- **New (Practice from turn):** Review can replay your match up to your last turn before the biggest hit and let you play on from there. It is practice: no history entry and no statistics.
 - **New:** the Review button after a lost game is now also on the Gauntlet, Run and Tag Battle result dialogs. While a Tag series is still open it has no Watch button (watching would drop the series).
 - Animation lag: a second experiment (catch-up per card group) on the same seeded match did not lower it (p90 2.8 s vs 2.7 s on a desktop) and was not kept.
 
