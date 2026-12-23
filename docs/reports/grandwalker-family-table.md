@@ -40,7 +40,7 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | BS72-CX03 The MoonlightContractor Artemis | Contract | 機獣 | Machine Beast |  | 110 | 110 | 11 | 10% | 297 | 87 |
 | BS72-CX03 The MoonlightContractor Artemis | Contract | 眷属 | Devotee | yes | 287 | 287 | 75 | 26% | 290 | 75 |
 | BS72-CX03 The MoonlightContractor Artemis | Contract | 締皇 | Concluser | yes | 62 | 62 | 13 | 21% | 62 | 13 |
-| BS71-CX01 The ThunderboltContractor Zeus | Contract | 皇獣 | Emperor Beast |  | 84 | 84 | 4 | 5% | 205 | 46 |
+| BS71-CX01 The ThunderboltContractor Zeus | Contract | 皇獣 | Emperor Beast |  | 84 | 84 | 5 | 6% | 205 | 47 |
 | BS71-CX01 The ThunderboltContractor Zeus | Contract | 眷属 | Devotee | yes | 287 | 287 | 75 | 26% | 290 | 75 |
 | BS71-CX01 The ThunderboltContractor Zeus | Contract | 締皇 | Concluser | yes | 62 | 62 | 13 | 21% | 62 | 13 |
 | BS71-CX02 The SkyContractor Ra-Harakhti | Contract | 兵虫 | Weapon Insect |  | 31 | 31 | 1 | 3% | 31 | 1 |
@@ -49,7 +49,7 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | BS71-CX03 The SilverArmContractor Nuadha | Contract | 鱗徒 | Scalostle |  | 26 | 26 | 26 | 100% | 26 | 26 |
 | BS71-CX03 The SilverArmContractor Nuadha | Contract | 眷属 | Devotee | yes | 287 | 287 | 75 | 26% | 290 | 75 |
 | BS71-CX03 The SilverArmContractor Nuadha | Contract | 締皇 | Concluser | yes | 62 | 62 | 13 | 21% | 62 | 13 |
-| BS70-CX01 The CurseConsortContractor Hera | Contract | 呪鬼 | Ogre Wizard |  | 79 | 79 | 6 | 8% | 152 | 35 |
+| BS70-CX01 The CurseConsortContractor Hera | Contract | 呪鬼 | Ogre Wizard |  | 79 | 79 | 7 | 9% | 152 | 36 |
 | BS70-CX01 The CurseConsortContractor Hera | Contract | 眷属 | Devotee | yes | 287 | 287 | 75 | 26% | 290 | 75 |
 | BS70-CX01 The CurseConsortContractor Hera | Contract | 締皇 | Concluser | yes | 62 | 62 | 13 | 21% | 62 | 13 |
 | BS70-CX02 The SilverWheelContractor Brigit | Contract | 霜精 | Frostling |  | 26 | 26 | 1 | 4% | 26 | 1 |
@@ -64,7 +64,7 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | BS69-CX01 The AstralMaterContractor Gaia | Contract | 爬獣 | Reptile Beast |  | 35 | 35 | 22 | 63% | 62 | 43 |
 | BS69-CX01 The AstralMaterContractor Gaia | Contract | 原初 | Primordial |  | 106 | 106 | 31 | 29% | 106 | 31 |
 | BS69-CX01 The AstralMaterContractor Gaia | Contract | 締皇 | Concluser | yes | 62 | 62 | 13 | 21% | 62 | 13 |
-| BS69-CX02 The SwiftContractor Hermes | Contract | 剣獣 | Blade Beast |  | 123 | 123 | 43 | 35% | 255 | 82 |
+| BS69-CX02 The SwiftContractor Hermes | Contract | 剣獣 | Blade Beast |  | 123 | 123 | 45 | 37% | 255 | 84 |
 | BS69-CX02 The SwiftContractor Hermes | Contract | 眷属 | Devotee | yes | 287 | 287 | 75 | 26% | 290 | 75 |
 | BS69-CX02 The SwiftContractor Hermes | Contract | 締皇 | Concluser | yes | 62 | 62 | 13 | 21% | 62 | 13 |
 | BS69-CX03 The RagingGaleContractor Huracan | Contract | 爆蒼 | Roaring Azure |  | 38 | 38 | 1 | 3% | 60 | 7 |
@@ -92,8 +92,8 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | BS52-X07 Grandwalker Demeter | Grandwalker | 導魔 | Dark Artes |  | 33 | 33 | 1 | 3% | 58 | 5 |
 | BS52-X07 Grandwalker Demeter | Grandwalker | 起幻 | Primal |  | 275 | 275 | 46 | 17% | 275 | 46 |
 | BS52-X08 The GuideGirl Vina | Grandwalker | 起幻 | Primal |  | 275 | 275 | 46 | 17% | 275 | 46 |
-| BS51-X08 Grandwalker Amaterasu | Grandwalker | 武竜 | War Dragon |  | 26 | 26 | 2 | 8% | 66 | 7 |
-| BS51-X08 Grandwalker Amaterasu | Grandwalker | 機巧 | Clever Machine |  | 16 | 16 | 6 | 38% | 59 | 18 |
+| BS51-X08 Grandwalker Amaterasu | Grandwalker | 武竜 | War Dragon |  | 26 | 26 | 3 | 12% | 66 | 8 |
+| BS51-X08 Grandwalker Amaterasu | Grandwalker | 機巧 | Clever Machine |  | 16 | 16 | 7 | 44% | 59 | 19 |
 | BS51-X08 Grandwalker Amaterasu | Grandwalker | 家臣 | Vassal |  | 21 | 21 | 7 | 33% | 109 | 21 |
 | BS51-X08 Grandwalker Amaterasu | Grandwalker | 主君 | Lord |  | 12 | 12 | 0 | 0% | 22 | 0 |
 | BS51-X08 Grandwalker Amaterasu | Grandwalker | 天渡 | Celeste |  | 177 | 177 | 10 | 6% | 177 | 10 |
@@ -106,10 +106,10 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | BS51-X10 Grandwalker Saraswati | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |
 | BS51-XX03 Grandwalker Alex-Lolo | Grandwalker | (cost only) | - | | - | - | - | - | - | - |
 | BS50-CP01 Soaring Grandwalker Alex | Grandwalker | (cost only) | - | | - | - | - | - | - | - |
-| BS50-X10 Grandwalker Anubis | Grandwalker | 地竜 | Terra Dragon |  | 49 | 49 | 9 | 18% | 153 | 65 |
+| BS50-X10 Grandwalker Anubis | Grandwalker | 地竜 | Terra Dragon |  | 49 | 49 | 10 | 20% | 153 | 66 |
 | BS50-X10 Grandwalker Anubis | Grandwalker | 天渡 | Celeste |  | 177 | 177 | 10 | 6% | 177 | 10 |
 | BS50-X10 Grandwalker Anubis | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |
-| BS50-X11 Grandwalker Tsukuyomi | Grandwalker | 魔影 | Evil Shadow |  | 90 | 90 | 7 | 8% | 173 | 29 |
+| BS50-X11 Grandwalker Tsukuyomi | Grandwalker | 魔影 | Evil Shadow |  | 90 | 90 | 9 | 10% | 173 | 31 |
 | BS50-X11 Grandwalker Tsukuyomi | Grandwalker | 妖戒 | Youkai |  | 21 | 21 | 3 | 14% | 55 | 17 |
 | BS50-X11 Grandwalker Tsukuyomi | Grandwalker | 天渡 | Celeste |  | 177 | 177 | 10 | 6% | 177 | 10 |
 | BS50-X11 Grandwalker Tsukuyomi | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |
@@ -128,8 +128,8 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | BS49-X09 Grandwalker Krishna | Grandwalker | 甲竜 | Armored Dragon |  | 48 | 48 | 7 | 15% | 85 | 19 |
 | BS49-X09 Grandwalker Krishna | Grandwalker | 天渡 | Celeste |  | 177 | 177 | 10 | 6% | 177 | 10 |
 | BS49-X09 Grandwalker Krishna | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |
-| BS49-X10 Grandwalker Susanoo | Grandwalker | 地竜 | Terra Dragon |  | 49 | 49 | 9 | 18% | 153 | 65 |
-| BS49-X10 Grandwalker Susanoo | Grandwalker | 海首 | Ocean Emperor |  | 35 | 35 | 1 | 3% | 53 | 4 |
+| BS49-X10 Grandwalker Susanoo | Grandwalker | 地竜 | Terra Dragon |  | 49 | 49 | 10 | 20% | 153 | 66 |
+| BS49-X10 Grandwalker Susanoo | Grandwalker | 海首 | Ocean Emperor |  | 35 | 35 | 2 | 6% | 53 | 5 |
 | BS49-X10 Grandwalker Susanoo | Grandwalker | 天渡 | Celeste |  | 177 | 177 | 10 | 6% | 177 | 10 |
 | BS49-X10 Grandwalker Susanoo | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |
 | BS49-XX02 Grandwalker Guren | Grandwalker | 古竜 | Ancient Dragon |  | 56 | 56 | 3 | 5% | 124 | 20 |
@@ -158,11 +158,11 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | BS48-XX02 Grandwalker Lilia | Grandwalker | 光導 | Galaxian |  | 35 | 35 | 2 | 6% | 63 | 3 |
 | BS48-XX02 Grandwalker Lilia | Grandwalker | 星魂 | Astral Soul |  | 1 | 1 | 0 | 0% | 136 | 39 |
 | BS47-CP07 Clash King Dan | Grandwalker | 爬獣 | Reptile Beast |  | 35 | 35 | 22 | 63% | 62 | 43 |
-| BS47-CP07 Clash King Dan | Grandwalker | 地竜 | Terra Dragon |  | 49 | 49 | 9 | 18% | 153 | 65 |
+| BS47-CP07 Clash King Dan | Grandwalker | 地竜 | Terra Dragon |  | 49 | 49 | 10 | 20% | 153 | 66 |
 | BS47-CP07 Clash King Dan | Grandwalker | 翼竜 | Winged Dragon |  | 29 | 29 | 5 | 17% | 60 | 20 |
 | BS47-CP07 Clash King Dan | Grandwalker | 古竜 | Ancient Dragon |  | 56 | 56 | 3 | 5% | 124 | 20 |
 | BS47-CP07 Clash King Dan | Grandwalker | 星竜 | Astral Dragon |  | 65 | 65 | 6 | 9% | 156 | 29 |
-| BS47-X07 Grandwalker Horus | Grandwalker | 爪鳥 | Winged Beast |  | 71 | 71 | 14 | 20% | 218 | 66 |
+| BS47-X07 Grandwalker Horus | Grandwalker | 爪鳥 | Winged Beast |  | 71 | 71 | 15 | 21% | 218 | 67 |
 | BS47-X07 Grandwalker Horus | Grandwalker | 界渡 | Worldswalker | yes | 200 | 200 | 15 | 8% | 200 | 15 |
 | BS47-X07 Grandwalker Horus | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |
 | BS47-X08 Grandwalker Thoth | Grandwalker | 武装 | Armed Machine |  | 89 | 89 | 8 | 9% | 262 | 59 |
@@ -177,15 +177,15 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | BS46-CP01 Hinobori Hajime | Grandwalker | 覇皇 | Supreme Hero |  | 23 | 23 | 2 | 9% | 70 | 4 |
 | BS46-CP01 Hinobori Hajime | Grandwalker | 界渡 | Worldswalker | yes | 200 | 200 | 15 | 8% | 200 | 15 |
 | BS46-CP01 Hinobori Hajime | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |
-| BS46-CP02 Rekka Yukimura | Grandwalker | 武竜 | War Dragon |  | 26 | 26 | 2 | 8% | 66 | 7 |
+| BS46-CP02 Rekka Yukimura | Grandwalker | 武竜 | War Dragon |  | 26 | 26 | 3 | 12% | 66 | 8 |
 | BS46-CP02 Rekka Yukimura | Grandwalker | 家臣 | Vassal |  | 21 | 21 | 7 | 33% | 109 | 21 |
 | BS46-CP02 Rekka Yukimura | Grandwalker | 主君 | Lord |  | 12 | 12 | 0 | 0% | 22 | 0 |
 | BS46-CP02 Rekka Yukimura | Grandwalker | 界渡 | Worldswalker | yes | 200 | 200 | 15 | 8% | 200 | 15 |
 | BS46-CP02 Rekka Yukimura | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |
-| BS46-X09 Grandwalker Zeus | Grandwalker | 皇獣 | Emperor Beast |  | 84 | 84 | 4 | 5% | 205 | 46 |
+| BS46-X09 Grandwalker Zeus | Grandwalker | 皇獣 | Emperor Beast |  | 84 | 84 | 5 | 6% | 205 | 47 |
 | BS46-X09 Grandwalker Zeus | Grandwalker | 界渡 | Worldswalker | yes | 200 | 200 | 15 | 8% | 200 | 15 |
 | BS46-X09 Grandwalker Zeus | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |
-| BS46-X10 Grandwalker Hera | Grandwalker | 呪鬼 | Ogre Wizard |  | 79 | 79 | 6 | 8% | 152 | 35 |
+| BS46-X10 Grandwalker Hera | Grandwalker | 呪鬼 | Ogre Wizard |  | 79 | 79 | 7 | 9% | 152 | 36 |
 | BS46-X10 Grandwalker Hera | Grandwalker | 界渡 | Worldswalker | yes | 200 | 200 | 15 | 8% | 200 | 15 |
 | BS46-X10 Grandwalker Hera | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |
 | BS46-X11 Grandwalker Athena | Grandwalker | 機人 | Android |  | 74 | 74 | 7 | 9% | 144 | 33 |
@@ -200,7 +200,7 @@ Counts are card numbers (ids) in `data/sources/official-fields.json`: every prin
 | BS45-CP01 Bashin Toppa | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |
 | BS45-CP02 Rei the Number One Star | Grandwalker | 新生 | Incarnate |  | 13 | 13 | 0 | 0% | 99 | 9 |
 | BS45-CP02 Rei the Number One Star | Grandwalker | 竜人 | Dragon |  | 40 | 40 | 6 | 15% | 111 | 31 |
-| BS45-X07 Grandwalker Hermes | Grandwalker | 剣獣 | Blade Beast |  | 123 | 123 | 43 | 35% | 255 | 82 |
+| BS45-X07 Grandwalker Hermes | Grandwalker | 剣獣 | Blade Beast |  | 123 | 123 | 45 | 37% | 255 | 84 |
 | BS45-X07 Grandwalker Hermes | Grandwalker | 界渡 | Worldswalker | yes | 200 | 200 | 15 | 8% | 200 | 15 |
 | BS45-X07 Grandwalker Hermes | Grandwalker | 化神 | Avatar | yes | 51 | 51 | 1 | 2% | 51 | 1 |
 | BS45-X08 Grandwalker Isis | Grandwalker | 天霊 | Divine Spirit |  | 81 | 81 | 5 | 6% | 207 | 34 |

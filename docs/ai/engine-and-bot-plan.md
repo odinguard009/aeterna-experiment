@@ -76,6 +76,11 @@ Steps, each with a gate (no cards-per-day figure before C3 has produced one):
 | C3 | Timed pilot on 30 random in-scope cards, two ways: compiler + full read, and model-drafted JSON + `fx_validate` + independent full read | minutes per correct card and wrong cards written down; adopt only a way with 0 wrong cards that is faster than hand work |
 | C4 | Resume Lane K with the adopted way, 30-50 cards per PR, release at +100; hand tests only for new mechanics | +100 complete per release |
 
+**Pilot result (2026-12-23, 30 random open s0528all cards, two Haiku drafters, one packet each):** 2 drafted, 28 skipped.
+- One of the 2 drafts was wrong and passed the first review (BSC48-004: `"Lord" & "Emperor Beast"` read as "or"); the parser also dropped its `typeAny` filter. Review must compare the printed text with the parsed effects, never with the draft. The dropped-key class is now a test (`tests/unit/match_keys.test.mjs`); it also found BS53-015 and BS60-048.
+- The 28 skips do not measure missing mechanics: the drafters were not allowed to set card-level head fields (13 skips) and many others say "not verified". Nothing from the skips was written to the ledger.
+- Next: parse the heads (`contractAdvent` first, then `burst`, `manifest`, `summonIf`) with code, gated on an exact match with the field on every complete card that has it; then rerun the same 28 cards with those heads in the packet, about 5 cards per agent, skips limited to "mechanic: <what>, nearest action checked" or "unsure".
+
 ## 4. Risks stated plainly
 - A clone by replay may be too slow on a phone; P2 measures it before anything is built on it.
 - Search on a phone competes with the UI; the time budget and a "no search on Easy" rule are part of P4.

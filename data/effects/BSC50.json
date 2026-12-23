@@ -1,5 +1,93 @@
 [
  {
+  "id": "BSC50-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "handLe": 5,
+     "controlName": "Contractor Bashin Dan"
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "match": {
+     "family": [
+      "Astral Deity"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "handLe": 5,
+     "controlName": "Contractor Bashin Dan"
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 2,
+      "spread": true
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "match": {
+     "family": [
+      "Astral Deity"
+     ],
+     "type": "Spirit"
+    },
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 2,
+      "spread": true
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BSC50-019",
   "brave": {
    "bp": 3000,

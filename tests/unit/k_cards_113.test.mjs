@@ -202,7 +202,7 @@ test('K-1209 P25-05: Contract Advent data (Awakened Dragon, 4 counters, either s
     const nx = BS.mkInst(Object.keys(BS.CARDS).find(x => BS.CARDS[x].type === 'Nexus')); O.nexus = [nx]; O.spirits = [];
     const cands = BS.FX_ACTIONS.CHANGE_BOUNCE_OPP.cands({ p: P, opp: O, src: me, ctx: {} }, { noNexus: true }).length;
     return { fc: K.partial === false, ca: K.contractAdvent, queued, cands, eff: K.effects.map(e => e.trigger).join() }; })()`);
-  assert.equal(r.fc, true, JSON.stringify(r)); assert.equal(r.ca.counterGe, 4, JSON.stringify(r)); assert.equal(r.ca.soulTo, true, JSON.stringify(r)); assert.equal(r.queued, true, JSON.stringify(r)); assert.equal(r.cands, 0, JSON.stringify(r));
+  assert.equal(r.fc, true, JSON.stringify(r)); assert.equal(r.ca.counterGe, 4, JSON.stringify(r)); assert.equal(r.ca.soulTo, undefined, 'printed: the Soul Core goes to the Trash (official text, 2026-12-23)'); assert.equal(r.queued, true, JSON.stringify(r)); assert.equal(r.cands, 0, JSON.stringify(r));
 });
 
 test('K-1210 BSC48-XX01: RETURN_OPP_SUN returns one Spirit, one Ultimate and one Nexus; Advent LV3 makes own Spirits unaffected', async () => {

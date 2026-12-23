@@ -20,6 +20,50 @@
   ]
  },
  {
+  "id": "BSC45-016",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     2
+    ],
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 90000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC45-017",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 90000
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BSC45-030",
   "fxComplete": true,
   "effects": [
@@ -107,6 +151,28 @@
       "targets": 1,
       "match": {
        "type": "Spirit"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BSC45-073",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DEPLOY_TRASH",
+      "match": {
+       "type": "Nexus"
       }
      }
     ]

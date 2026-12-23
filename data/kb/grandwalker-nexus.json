@@ -2429,7 +2429,6 @@
     "BS63-014",
     "BS64-002",
     "BS64-009",
-    "BS64-010",
     "BS64-012",
     "BS64-058",
     "BS66-007",
@@ -2530,7 +2529,6 @@
     "BS63-014",
     "BS64-002",
     "BS64-009",
-    "BS64-010",
     "BS64-012",
     "BS64-058",
     "BS66-007",
@@ -3017,7 +3015,6 @@
     "BS61-015",
     "BS61-X02",
     "BS62-016",
-    "BS63-019",
     "BS63-031",
     "BS64-019",
     "BS64-XV02",
@@ -3095,7 +3092,6 @@
     "BS61-015",
     "BS61-X02",
     "BS62-016",
-    "BS63-019",
     "BS63-031",
     "BS64-019",
     "BS64-XV02",
@@ -4434,8 +4430,6 @@
     "BS60-X04",
     "BS61-025",
     "BS61-030",
-    "BS62-030",
-    "BS62-031",
     "BS63-036",
     "BS63-CP06",
     "BS64-021",
@@ -4529,8 +4523,6 @@
     "BS60-X04",
     "BS61-025",
     "BS61-030",
-    "BS62-030",
-    "BS62-031",
     "BS63-036",
     "BS63-CP06",
     "BS64-021",
@@ -9804,7 +9796,6 @@
     "BS50-X07",
     "BS50-X08",
     "BS50-X09",
-    "BS51-002",
     "BS51-003",
     "BS51-005",
     "BS51-006",
@@ -9829,7 +9820,6 @@
     "BS51-043",
     "BS51-045",
     "BS51-046",
-    "BS51-047",
     "BS51-048",
     "BS51-051",
     "BS51-055",
@@ -10014,7 +10004,6 @@
     "BS50-X07",
     "BS50-X08",
     "BS50-X09",
-    "BS51-002",
     "BS51-003",
     "BS51-005",
     "BS51-006",
@@ -10032,7 +10021,6 @@
     "BS51-043",
     "BS51-045",
     "BS51-046",
-    "BS51-047",
     "BS51-048",
     "BS51-051",
     "BS51-055",
@@ -11717,7 +11705,6 @@
     "BS48-RV001",
     "BS48-RV002",
     "BS48-RV005",
-    "BS49-002",
     "BS49-004",
     "BS49-005",
     "BS49-009",
@@ -11921,7 +11908,6 @@
     "BS46-001",
     "BS47-007",
     "BS47-010",
-    "BS49-002",
     "BS49-010",
     "BS49-012",
     "BS49-X01",
@@ -12602,8 +12588,6 @@
     "SD60-X01",
     "BS61-019",
     "BS61-XX01",
-    "BS63-020",
-    "BS63-029",
     "SD63-001",
     "SD63-002",
     "SD63-003",
@@ -12691,8 +12675,6 @@
     "SD60-X01",
     "BS61-019",
     "BS61-XX01",
-    "BS63-020",
-    "BS63-029",
     "BS64-016",
     "BS65-012",
     "BS65-014",
@@ -15290,8 +15272,7 @@
     "BS77-025",
     "BS77-RV007",
     "P035",
-    "P051",
-    "P066"
+    "P051"
    ],
    "order_cards": [
     "BS49-X08",
@@ -15360,8 +15341,7 @@
     "BS75-X07",
     "BS77-025",
     "P035",
-    "P051",
-    "P066"
+    "P051"
    ]
   },
   {
@@ -16304,7 +16284,6 @@
     "BS48-RV001",
     "BS48-RV002",
     "BS48-RV005",
-    "BS49-002",
     "BS49-004",
     "BS49-005",
     "BS49-009",
@@ -16326,7 +16305,6 @@
     "BS49-054",
     "BS49-059",
     "BS49-060",
-    "BS49-061",
     "BS49-062",
     "BS49-065",
     "BS49-067",
@@ -16529,7 +16507,6 @@
     "BS45-067",
     "BS47-070",
     "BS49-060",
-    "BS49-061",
     "BS49-065",
     "BS49-067",
     "BS49-CP04",
@@ -20683,7 +20660,6 @@
     "SD48-010",
     "SD48-X01",
     "BS49-001",
-    "BS49-002",
     "BS49-004",
     "BS49-005",
     "BS49-007",
@@ -21136,7 +21112,6 @@
     "BS59-027",
     "BS59-038",
     "BS59-TX01",
-    "BS61-022",
     "BS61-028",
     "BS62-034",
     "BS63-039",
@@ -21178,7 +21153,6 @@
     "BS50-029",
     "BS59-025",
     "BS59-027",
-    "BS61-022",
     "BS61-028",
     "BS62-034",
     "BS63-039",
@@ -22156,7 +22130,6 @@
    "deck_incomplete": [
     "BS46-10THX03",
     "BS50-RV007",
-    "BS51-002",
     "BS51-003",
     "BS51-005",
     "BS51-006",
@@ -22442,7 +22415,6 @@
     "BS63-014",
     "BS64-002",
     "BS64-009",
-    "BS64-010",
     "BS64-012",
     "BS64-058",
     "BS66-007",
@@ -22669,7 +22641,6 @@
     "BS61-015",
     "BS61-X02",
     "BS62-016",
-    "BS63-019",
     "BS63-031",
     "BS64-019",
     "BS64-XV02",
@@ -24011,8 +23982,6 @@
     "BS60-X04",
     "BS61-025",
     "BS61-030",
-    "BS62-030",
-    "BS62-031",
     "BS63-036",
     "BS63-CP06",
     "BS64-021",
@@ -35480,7 +35449,7 @@
     "name": "The Moa Kelenkein",
     "type": "Spirit",
     "cost": 6,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS64-012",
@@ -36615,7 +36584,7 @@
     "name": "The ArmoredOgre Gashin",
     "type": "Spirit",
     "cost": 0,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS63-031",
@@ -38783,14 +38752,14 @@
     "name": "The LoyalDog Mameshi",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS62-031",
     "name": "Eclair-Cub",
     "type": "Spirit",
     "cost": 4,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS63-034",
@@ -46639,7 +46608,7 @@
     "name": "Godseeker DragonMiko Uzume",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS51-003",
@@ -46872,7 +46841,7 @@
     "name": "Godseeker CleverMachineMiko Sarume",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS51-048",
@@ -49863,7 +49832,7 @@
     "name": "Godseeker Parasa-no-Kannagi",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS49-003",
@@ -50852,14 +50821,14 @@
     "name": "The Fallen Sacred Armor",
     "type": "Spirit",
     "cost": 2,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS63-029",
     "name": "The God-Ripper Agabel",
     "type": "Spirit",
     "cost": 7,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS64-016",
@@ -54436,7 +54405,7 @@
     "name": "Prismorpho",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    }
   ],
   "殻人": [
@@ -55112,7 +55081,7 @@
     "name": "Godseeker Kamimusubi-Hydra",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS49-062",
@@ -59458,7 +59427,7 @@
     "name": "The Grün∴Baum Monkara",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS61-028",

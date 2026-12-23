@@ -6,7 +6,7 @@
    are compared on equal terms. Nothing of it stays: state, random stream, host and record are restored.
    --------------------------------------------------------------------- */
 let CPU_ATTACK_PLAN;                                   // the uid (null = stop) the lookahead chose; cpuAttackChoice consumes it
-let CPU_LOOK = { samples: 2, wide: 5, errors: 0, runs: 0 };   // more than `wide` options: one sample (a count, never a clock: a match must replay)
+let CPU_LOOK = { samples: 2, wide: 5, errors: 0, runs: 0, slice: 40, yields: 0, yield: null };   // more than `wide` options: one sample (a count, never a clock: a match must replay)
 const lookHost = { name: 'look', view() {}, log() {}, hold() { return null; }, async decide(seat, d) { return d.kind === 'info' ? null : cpuAnswer(seat, d); } };
 
 /* deal the hidden cards again: xorshift on a seed of its own, never the match stream */
@@ -40,9 +40,22 @@ async function cpuLookAttack(p) {
   const snap = matchSnapshot(), host = io.host, seat = CPU_CANDIDATE_SEAT, audit = CPU_AUDIT, fxNow = FX_NOW;
   const samples = opts.length > CPU_LOOK.wide ? 1 : CPU_LOOK.samples;
   io.host = lookHost; CPU_CANDIDATE_SEAT = null; CPU_AUDIT = null; CPU_LOOKING = true;
+  const my = SESSION;
+  let since = Date.now(), gone = false;
+  /* 2026-12-23: let the page breathe between play-outs (it froze up to 448 ms). Only between options, with the real match restored;
+     a match left meanwhile is not touched again. */
+  const breathe = async () => {
+    if (!(CPU_LOOK.yield ?? (typeof document !== 'undefined' && !SIM)) || Date.now() - since < CPU_LOOK.slice) return;
+    matchRestore(snap); io.host = host; CPU_CANDIDATE_SEAT = seat; CPU_AUDIT = audit; FX_NOW = fxNow; CPU_LOOKING = false;
+    await new Promise(r => setTimeout(r, 0));
+    since = Date.now(); CPU_LOOK.yields++;
+    if (SESSION !== my) { gone = true; throw ABORT; }
+    io.host = lookHost; CPU_CANDIDATE_SEAT = null; CPU_AUDIT = null; CPU_LOOKING = true;
+  };
   try {
     for (let k = 0; k < samples; k++) {
       for (let i = 0; i < opts.length; i++) {
+        await breathe();
         matchRestore(snap);
         lookDeal(G.p[key], snap.rng ^ Math.imul(k + 1, 2654435761));
         RNG_STATE = (snap.rng ^ Math.imul(k + 1, 40503)) >>> 0;
@@ -52,7 +65,7 @@ async function cpuLookAttack(p) {
         num[i]++;
       }
     }
-  } finally { matchRestore(snap); io.host = host; CPU_CANDIDATE_SEAT = seat; CPU_AUDIT = audit; FX_NOW = fxNow; CPU_LOOKING = false; }
+  } finally { if (!gone) { matchRestore(snap); io.host = host; CPU_CANDIDATE_SEAT = seat; CPU_AUDIT = audit; FX_NOW = fxNow; CPU_LOOKING = false; } }
   let best = -1;
   for (let i = 0; i < opts.length; i++) if (num[i] && (best < 0 || sum[i] / num[i] > sum[best] / num[best])) best = i;
   return best < 0 ? undefined : opts[best];
