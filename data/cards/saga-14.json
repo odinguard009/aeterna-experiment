@@ -25068,17 +25068,68 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Attacks)",
-   "Your counter +1. Then, you can reveal three cards from your decktop. Add a \"Godzilla\" among them to the Hand. Return any remaining cards to the deckbottom.",
-   "[LV2] (When Attacks)",
-   "Put a core from the Void to this Spirit. Then, once per turn, if you have four counters or more, this Spirit can refresh."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "R",
   "collab": [
    "Godzilla"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Godzilla"
+       ]
+      },
+      "rest": "bottom",
+      "may": true
+     }
+    ],
+    "raw": "Your counter +1. Then, you can reveal three cards from your decktop. Add a \"Godzilla\" among them to the Hand. Return any remaining cards to the deckbottom."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ],
+    "raw": "Put a core from the Void to this Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "raw": "Then, once per turn, if you have four counters or more, this Spirit can refresh.",
+    "once": true,
+    "if": {
+     "counterGe": 4
+    }
+   }
   ]
  },
  {
@@ -27483,17 +27534,58 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Deployed)",
-   "You can reveal four cards from your decktop. Add a \"MechaGodzilla\"/\"Type-3 Kiryu\"-named Spirit card among them to the Hand. Return any remaining cards to the deckbottom in any order.",
-   "[LV2] (Opposing Attack Step)",
-   "When your White Spirit blocks, put a core from the Void to any of your Spirits."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Godzilla"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 4,
+      "match": {
+       "name": [
+        "MechaGodzilla",
+        "Type-3 Kiryu"
+       ],
+       "type": "Spirit"
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "You can reveal four cards from your decktop. Add a \"MechaGodzilla\"/\"Type-3 Kiryu\"-named Spirit card among them to the Hand. Return any remaining cards to the deckbottom in any order.",
+    "optional": true
+   },
+   {
+    "trigger": "ALLY_BLOCKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     }
+    ],
+    "raw": "When your White Spirit blocks, put a core from the Void to any of your Spirits.",
+    "match": {
+     "color": [
+      "white"
+     ]
+    },
+    "if": {
+     "oppTurn": true
+    }
+   }
   ]
  },
  {

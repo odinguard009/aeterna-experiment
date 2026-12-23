@@ -20,6 +20,50 @@
   ]
  },
  {
+  "id": "BSC45-005",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     }
+    ],
+    "raw": "Destroy an opposing Nexus.",
+    "cost": 4,
+    "timing": [
+     "FLASH"
+    ],
+    "reduction": {
+     "red": 3
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [],
+    "raw": "Your Red \"Devotee\"/\"Concluser\"/\"Terra Dragon\" family Spirits can't be returned to the Hand/Deck due to opposing effects.",
+    "flag": "NO_RETURN",
+    "to": "own",
+    "match": {
+     "color": [
+      "red"
+     ],
+     "family": [
+      "Devotee",
+      "Concluser",
+      "Terra Dragon"
+     ]
+    }
+   }
+  ]
+ },
+ {
   "id": "BSC45-015",
   "fxComplete": true,
   "effects": [
@@ -165,6 +209,48 @@
      }
     ],
     "raw": "[LV1][LV2] (When Depleted/Destroyed by the Opponent) Put two cores from the Void to your Reserve."
+   }
+  ]
+ },
+ {
+  "id": "BSC45-031",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "VOID_TO_TRASH",
+         "n": 1
+        }
+       ],
+       [
+        {
+         "do": "VOID_TO_MATCHING",
+         "targets": 1,
+         "incNexus": true,
+         "match": {
+          "type": "Nexus",
+          "color": [
+           "green"
+          ],
+          "family": [
+           "Grandwalker"
+          ]
+         }
+        }
+       ]
+      ]
+     }
+    ],
+    "raw": "Put a core from the Void to your Trash. Or, +1 core to a Green Grandwalker Nexus you control."
    }
   ]
  },
@@ -316,6 +402,124 @@
     ]
    }
   ]
+ },
+ {
+  "id": "BSC45-046",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit"
+     }
+    ],
+    "raw": "Return an opposing Spirit/Ultimate to the Hand.",
+    "cost": 4,
+    "timing": [
+     "FLASH"
+    ],
+    "reduction": {
+     "white": 2
+    }
+   },
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     },
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "raw": "When only the opposing Spirit/Ultimate is destroyed via BP comparison, put a core from the Void to this Spirit. Then, this Spirit can refresh.",
+    "if": {
+     "step": "ATTACK"
+    }
+   }
+  ]
+ },
+ {
+  "id": "BSC45-047",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [],
+    "raw": "This Spirit is unaffected by opposing Purple/White/Blue Spirit/Ultimate/Nexus/Magic effects.",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "from": {
+     "colors": [
+      "purple",
+      "white",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [],
+    "raw": "This Spirit can block while exhausted.",
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "self",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ],
+    "raw": "Also, when this Spirit blocks, put a core from the Void to this Spirit.",
+    "if": {
+     "oppTurn": true
+    }
+   }
+  ],
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  },
  {
   "id": "BSC45-052",
