@@ -4,6 +4,10 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.264.1
+- Lane: rules
+- **Fix:** effects that give BP to one of your Spirits could still pick your own Ultimate. Spirit-only wording now applies there too; BS31-104 and SD45-013 are flagged for it (they name Ultimates in another part of their text).
+
 ## v0.264.0
 - Lane: UI
 - **New (Practice from turn):** Review can replay your match up to your last turn before the biggest hit and let you play on from there. It is practice: no history entry and no statistics.

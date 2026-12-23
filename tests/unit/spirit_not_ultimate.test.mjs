@@ -103,3 +103,11 @@ test('actions that walk the field themselves skip an Ultimate under the Spirit-o
     assert.deepEqual(await run(`const u = put(O, ult, 1); await runActions({ p: P, opp: O, src: mkInst('${id}'), ctx: {} }, { actions: [${JSON.stringify(a)}] }); return JSON.stringify([O.spirits.includes(u), u.cores]);`), [true, 1], a.do);
   }
 });
+
+// v0.264.1: "give a Spirit ... BP" on a card that names Ultimates elsewhere does not pick your own Ultimate.
+test('BS31-104 and SD45-013 give their BP to a Spirit, never to your Ultimate', async () => {
+  for (const [id, pick] of [['BS31-104', c => `{ actions: [${c}.magic.actions[1]], spiritOnly: ${c}.magic.spiritOnly.includes(1) }`], ['SD45-013', c => `${c}.magic.by.FLASH`]]) {
+    const e = pick(`CARDS['${id}']`);
+    assert.deepEqual(await run(`const u = put(P, ult, 1); const e = ${e}; await runActions({ p: P, opp: O, src: mkInst('${id}'), ctx: {} }, e); const alone = u.bpMod || 0; const tid = Object.keys(CARDS).find(k => CARDS[k].type === 'Spirit' && !(CARDS[k].effects || []).length && !CARDS[k].brave && !CARDS[k].token), s = put(P, tid, 1); await runActions({ p: P, opp: O, src: mkInst('${id}'), ctx: {} }, e); return JSON.stringify([alone, u.bpMod || 0, (s.bpMod || 0) > 0]);`), [0, 0, true], id);
+  }
+});
