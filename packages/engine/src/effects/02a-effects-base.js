@@ -31,7 +31,7 @@ const nexusDeathHears = p => !!G && !!G.evQ && fieldList(p).concat(p.hand, p.tra
 function fxMatch(card, m, inst) {
   if (m && m.anyOf) return m.anyOf.some(x => fxMatch(card, x, inst));      // v420 OR of match objects
   if (!m || (!m.name && !m.underName && !m.notName && !m.notColor && !m.bpBoosted && !m.family && !m.familyAll && !m.keyword && !m.keywordAny && !m.notKeyword && !m.noText && !m.hasTrigger && m.costGe == null && m.costLe == null && !m.costIn && !m.type && !m.color && !m.noUlt && !m.team && m.symbolsGe == null && m.symbolsLe == null && m.redColorsGe == null && m.colorsGe == null && !m.hasBrave && !m.noBrave && !m.hasBurst && !m.noBurst && m.bpLe == null && m.bpGe == null && m.exhausted == null && m.cantAB == null && m.hasSoul == null && m.advented == null && m.coresGe == null && m.coresLe == null && !m.originalNexus && !m.colors && !m.grandwalker)) return true;      // v214 originalNexus is not an empty match
-  if (m.notName && m.notName.some(n => card.name.toLowerCase().includes(n.toLowerCase()))) return false;
+  if (m.notName && [].concat(m.notName).some(n => card.name.toLowerCase().includes(n.toLowerCase()))) return false;
   if (m.bpBoosted && !(inst && lvIndex(inst) >= 0 && bpOf(inst) > (card.levels[lvIndex(inst)].bp || 0))) return false;
   if (m.noUlt && card.type === 'Ultimate') return false;
   if ((m.colors || m.grandwalker) && !fxMatchExtra(card, m)) return false;      // D3: 02ab

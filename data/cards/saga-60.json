@@ -3333,20 +3333,82 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Contract Advent|Compass|(Your Turn)}}",
-   "By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
-   "[LV1][LV2] (When Summoned/Advents)",
-   "You can reveal three cards from your decktop. Among them, besides \"Immortal Justice Gundam\", add a \"Compass\" family card to the Hand. Return any remaining cards to the deckbottom.",
-   "[LV2] {{VPSa|Cost 5 or less}}",
-   "This Spirit is unaffected by opposing originally Cost 5 or less effects."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "R",
   "collab": [
    "Gundam"
-  ]
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_ADD",
+      "n": 3,
+      "add": 1,
+      "match": {
+       "family": [
+        "Compass"
+       ],
+       "notName": [
+        "Immortal Justice Gundam"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned/Advents) You can reveal three cards from your decktop. Among them, besides \"Immortal Justice Gundam\", add a \"Compass\" family card to the Hand. Return any remaining cards to the deckbottom."
+   },
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_ADD",
+      "n": 3,
+      "add": 1,
+      "match": {
+       "family": [
+        "Compass"
+       ],
+       "notName": [
+        "Immortal Justice Gundam"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned/Advents) You can reveal three cards from your decktop. Among them, besides \"Immortal Justice Gundam\", add a \"Compass\" family card to the Hand. Return any remaining cards to the deckbottom."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "from": {
+     "costLe": 5
+    },
+    "raw": "[LV2] {{VPSa|Cost 5 or less}} This Spirit is unaffected by opposing originally Cost 5 or less effects."
+   }
+  ],
+  "contractAdvent": {
+   "family": [
+    "Compass"
+   ],
+   "turn": "YOURS"
+  }
  },
  {
   "id": "CBX01-004",
@@ -83497,13 +83559,41 @@
   "image": "SD67-RV005.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned) Draw a card. Then, discard a card from your Hand.",
-   "[LV1][LV2][LV3] While you control any Ultimate, treat this Spirit as being on its highest level."
-  ],
-  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified; Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "LOOT",
+      "draw": 1,
+      "discard": 1
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "TREAT_HIGHEST",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "ctrl": {
+      "type": "Ultimate"
+     }
+    }
+   }
+  ]
  },
  {
   "id": "SD67-RV006",
@@ -84719,12 +84809,33 @@
   "image": "SD70-002.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add to the Hand a \"S.E.E.S.\"/\"Persona\" family card with a card name different to this Spirit's. Discard any remaining cards."
-  ],
-  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified; Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "S.E.E.S.",
+        "Persona"
+       ]
+      },
+      "rest": "trash",
+      "diffName": true
+     }
+    ],
+    "optional": true
+   }
+  ]
  },
  {
   "id": "SD70-003",
@@ -84878,13 +84989,45 @@
   "image": "SD70-006.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (Your Attack Step) All your \"S.E.E.S.\"/\"Persona\" family Spirits gain +3000 BP.",
-   "[LV2][LV3] All your \"Persona\" family Spirits are treated as being one LV higher."
-  ],
-  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified; Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "S.E.E.S.",
+      "Persona"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "LV_PLUS",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Persona"
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "SD70-007",

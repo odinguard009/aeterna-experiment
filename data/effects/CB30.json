@@ -1,5 +1,68 @@
 [
  {
+  "id": "CB30-013",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "name": [
+        "El of the Wind",
+        "El of the Ground"
+       ]
+      },
+      "from": "handOrTrash",
+      "pay": true,
+      "payN": 1
+     }
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "name": [
+        "El of the Wind",
+        "El of the Ground"
+       ]
+      },
+      "from": "handOrTrash",
+      "pay": true,
+      "payN": 1
+     }
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "CB30-057",
   "brave": {
    "bp": 6000,

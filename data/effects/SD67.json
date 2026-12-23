@@ -54,6 +54,42 @@
   ]
  },
  {
+  "id": "SD67-RV005",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "LOOT",
+      "draw": 1,
+      "discard": 1
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "TREAT_HIGHEST",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "ctrl": {
+      "type": "Ultimate"
+     }
+    }
+   }
+  ]
+ },
+ {
   "id": "SD67-RV006",
   "fxComplete": true,
   "magic": {

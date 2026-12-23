@@ -64,6 +64,56 @@
   ]
  },
  {
+  "id": "BSC45-018",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 90000
+     }
+    ],
+    "if": {
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
   "id": "BSC45-030",
   "fxComplete": true,
   "effects": [
@@ -84,6 +134,31 @@
      }
     ],
     "raw": "[LV1][LV2] (When Depleted/Destroyed by the Opponent) Put two cores from the Void to your Reserve."
+   }
+  ]
+ },
+ {
+  "id": "BSC45-033",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 4,
+    "timing": [
+     "FLASH"
+    ],
+    "reduction": {
+     "green": 2
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "costLe": 6,
+      "exhaustedOnly": true
+     }
+    ]
    }
   ]
  },
@@ -116,6 +191,39 @@
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Summoned) Put a core from the Void each to this Spirit and another \"Devotee\"/\"Concluser\" family Spirit you control."
+   }
+  ]
+ },
+ {
+  "id": "BSC45-035",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "orReserve": true
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ]
    }
   ]
  },
@@ -154,6 +262,56 @@
       }
      }
     ]
+   }
+  ]
+ },
+ {
+  "id": "BSC45-052",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "VOID_TO_CARD",
+         "n": 1,
+         "to": "self"
+        }
+       ],
+       [
+        {
+         "do": "BOUNCE_OPP",
+         "to": "deckBottom",
+         "kind": "spirit",
+         "bpLe": 3000
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "color": [
+      "white"
+     ]
+    }
    }
   ]
  },

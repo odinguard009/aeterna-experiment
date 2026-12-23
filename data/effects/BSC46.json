@@ -10,5 +10,51 @@
    "During Brave",
    "This Spirit's effect that targets opposing Spirits/Nexuses can't be prevented by opposing effects."
   ]
+ },
+ {
+  "id": "BSC46-RV004",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "oppTurn": false
+    },
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Stage Style"
+     ],
+     "costGe": 8
+    },
+    "noStack": true,
+    "actions": [
+     {
+      "do": "VOID_TO_SELF",
+      "n": 3
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DESTROY_OPP",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "match": {
+     "name": [
+      "Rose Berry"
+     ]
+    },
+    "if": {
+     "selfSoul": true
+    }
+   }
+  ]
  }
 ]
