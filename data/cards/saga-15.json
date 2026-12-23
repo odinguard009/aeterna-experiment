@@ -36561,16 +36561,51 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Team: Absolutes]",
-   "[LV1][LV2] (Your Turn)",
-   "When your Cost 8 or more \"Stage Style\" family Spirit is summoned, put three cores from the Void to this Spirit. This effect doesn't stack.",
-   "[LV2] Solo Part",
-   "If (Soul Core) is on this Spirit, all your \"Rose Berry\" can't be destroyed by opposing effects."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "M",
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "oppTurn": false
+    },
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Stage Style"
+     ],
+     "costGe": 8
+    },
+    "noStack": true,
+    "actions": [
+     {
+      "do": "VOID_TO_SELF",
+      "n": 3
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DESTROY_OPP",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "match": {
+     "name": [
+      "Rose Berry"
+     ]
+    },
+    "if": {
+     "selfSoul": true
+    }
+   }
+  ]
  },
  {
   "id": "BSC46-RV005",

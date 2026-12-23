@@ -1,5 +1,79 @@
 [
  {
+  "id": "CBX01-003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_ADD",
+      "n": 3,
+      "add": 1,
+      "match": {
+       "family": [
+        "Compass"
+       ],
+       "notName": [
+        "Immortal Justice Gundam"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned/Advents) You can reveal three cards from your decktop. Among them, besides \"Immortal Justice Gundam\", add a \"Compass\" family card to the Hand. Return any remaining cards to the deckbottom."
+   },
+   {
+    "trigger": "ADVENT",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_ADD",
+      "n": 3,
+      "add": 1,
+      "match": {
+       "family": [
+        "Compass"
+       ],
+       "notName": [
+        "Immortal Justice Gundam"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned/Advents) You can reveal three cards from your decktop. Among them, besides \"Immortal Justice Gundam\", add a \"Compass\" family card to the Hand. Return any remaining cards to the deckbottom."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "from": {
+     "costLe": 5
+    },
+    "raw": "[LV2] {{VPSa|Cost 5 or less}} This Spirit is unaffected by opposing originally Cost 5 or less effects."
+   }
+  ],
+  "contractAdvent": {
+   "family": [
+    "Compass"
+   ],
+   "turn": "YOURS"
+  }
+ },
+ {
   "id": "CBX01-012",
   "brave": {
    "bp": 2000,

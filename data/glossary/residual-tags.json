@@ -70959,12 +70959,6 @@
   "T_ATTACKS",
   "T_SUMMONED"
  ],
- "BSC46-RV004": [
-  "A_VOID",
-  "C_LEVEL",
-  "C_OPP_TURN",
-  "T_ALLY_SUMMONED"
- ],
  "BSC46-RV005": [
   "A_EXHAUST",
   "A_SUMMON_FREE",
@@ -82552,17 +82546,6 @@
   "A_VOID_TO_MATCHING",
   "C_LEVEL",
   "F_OTHER_NOSTACK",
-  "T_SUMMONED"
- ],
- "CBX01-003": [
-  "A_REVEAL_ADD",
-  "A_REVEAL_DECK",
-  "C_LEVEL",
-  "C_OPP_TURN",
-  "K_ADVENT",
-  "M_BY_DOING",
-  "M_OPTIONAL",
-  "S_UNAFFECTED",
   "T_SUMMONED"
  ],
  "CBX01-004": [
