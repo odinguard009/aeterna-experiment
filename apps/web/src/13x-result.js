@@ -32,6 +32,7 @@ function deckOfMatchHTML(p) {
 }
 function showGameOver() {
   if (!G) return;
+  if (G.puzzle) return puzzleOver();
   if (typeof runOver === 'function') { const t = runOver(); if (t) return t; }      // a stage of a Run
   if (typeof tagOver === 'function') { const t = tagOver(); if (t) return t; }
   if (typeof gauntletOver === 'function') { const t = gauntletOver(); if (t) return t; }      // a game of a Tag Battle: score and next game
