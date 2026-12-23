@@ -28,6 +28,9 @@ async function startNewGame(opts) {
   G.payPick = !SIM && !opts.watch && (opts.payPick != null ? !!opts.payPick : !!SETTINGS.payPick);   // 2026-11-08: the player chooses which cores pay (the setting); recorded so a replay asks the same questions
   const prof = CPU_PROFILES[opts.prof] ? opts.prof : (!SIM && opts.prof !== null && SETTINGS.cpuRandom ? CPU_PROFILE_NAMES[seed % CPU_PROFILE_NAMES.length] : null);   // v0.137.0: CPU Style "Random" = one fixed style per match, from the seed
   if (prof) G.p.opponent.cpuProfile = prof;
+  // v0.260 boss start (Gauntlet): extra Life / Reserve cores for the opponent seat, at match start only; recorded so a replay matches
+  const boss = opts.boss ? { life: Math.max(0, Math.min(3, opts.boss.life | 0)), core: Math.max(0, Math.min(3, opts.boss.core | 0)) } : null;
+  if (boss) { const o = G.p.opponent; o.life += boss.life; o.reserve.n += boss.core; o.made += boss.life + boss.core; }
   // Key Card (Aeterna house rule, v0.103.0): a recorded key wins (replay/port); else the deck's marked key — the CPU seat's key is already resolved by cpuDeckFor/setSimDeckB
   const keyA = opts.keyA != null ? keyOfDeck(deckA, opts.keyA) : (!SIM && !opts.deckA ? keyOfDeck(PLAYER_DECK, SLOTS[ACTIVE_SLOT].key) : null);
   const keyB = opts.keyB != null ? keyOfDeck(deckB, opts.keyB) : keyOfDeck(deckB, SIM ? SIM_DECK_B_KEY : CPU_KEY);
@@ -36,6 +39,7 @@ async function startNewGame(opts) {
   const W = !SIM && !!opts.watch;   // U3 "Watch CPU vs CPU": the CPU plays your deck too, at the chosen speed, no history entry
   if (W) { G.watch = true; G.p.player.cpu = true; G.p.player.name = 'Your deck'; }
   G.rec = { v: 1, build: VERSION, seed, format: FORMAT, sim: SIM, deckA: Object.assign({}, deckA), deckB: Object.assign({}, deckB), inputs: [], lvl, smart: G.smart, cpuRev: G.cpuRev, payPick: G.payPick, payMode: G.payMode, first: firstOpt, prof, keyA: keyA || null, keyB: keyB || null, keyW: KEY_WEIGHT };
+  if (boss) G.rec.boss = boss;
   G.prec = newPortRecord(seed, deckA, deckB, W, keyA || null, keyB || null);         // v0.85.0 (F4 = M4): the host-independent input record, 15b-replay.js
   if (!SIM && !W && !opts.noHistory) G.meta = { fmt: FORMAT, you: opts.deckA ? 'Replay' : SLOTS[ACTIVE_SLOT].name, cpu: opts.deckB ? 'Replay' : CPU_DECK_NAME, done: false };
   io.view({ type: 'screen', id: 'view-playmat' });

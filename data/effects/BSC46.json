@@ -70,7 +70,8 @@
        "prev": false
       }
      }
-    ]
+    ],
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -92,7 +93,8 @@
        "prev": false
       }
      }
-    ]
+    ],
+    "spiritOnly": true
    }
   ],
   "burst": {
@@ -180,7 +182,8 @@
       "targets": 1,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -196,7 +199,8 @@
       "targets": 1,
       "zeroDestroy": true
      }
-    ]
+    ],
+    "spiritOnly": true
    }
   ],
   "burst": {

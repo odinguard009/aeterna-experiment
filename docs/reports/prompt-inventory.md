@@ -167,10 +167,10 @@ Decision kinds the engine asks a host: 'choice', 'pick', 'payment', 'info', 'act
 
 ## packages/engine/src/match/15-match.js
 
-- 48: 🪙 Coin Toss
-- 51: Coin: …
-- 58: 📜 Contract card
-- 67: 🎴 Starting Hand
+- 52: 🪙 Coin Toss
+- 55: Coin: …
+- 62: 📜 Contract card
+- 71: 🎴 Starting Hand
 
 ## packages/engine/src/rules/06-rules.js
 

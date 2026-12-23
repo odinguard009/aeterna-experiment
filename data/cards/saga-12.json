@@ -10607,7 +10607,8 @@
        "hasSymbol": "red"
       }
      }
-    ]
+    ],
+    "spiritOnly": true
    },
    {
     "trigger": "BATTLE_WIN",

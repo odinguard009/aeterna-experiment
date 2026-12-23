@@ -18,7 +18,7 @@
     chk: a => Array.isArray(a.then) && a.then.length >= 1 && a.then.length <= 3 && a.then.every(x => x && x.do !== 'END_BATTLE' && x.do !== 'CURSE' && x.do !== 'BRILLIANCE') && !parseActionList(a.then).error,
     txt: a => 'at the end of this battle, ' + a.then.map(x => FX_ACTIONS[x.do].txt(x)).join(', then '),
     can: () => inBattle(),
-    run: async (c, a) => { queue(c, { then: a.then }); if (c.ctx.did !== false) log(`${CARDS[c.src.id].name}: an effect waits for the end of this battle.`); }
+    run: async (c, a) => { queue(c, { then: a.then, spiritOnly: c.spiritOnly }); if (c.ctx.did !== false) log(`${CARDS[c.src.id].name}: an effect waits for the end of this battle.`); }
   };
   // v0.208 END_BATTLE_NOW: "Immediately end the current battle." / "end the battle without comparing BP": no comparison and no Life damage (08-battle checks G.battleCut after each Flash window)
   FX_ACTIONS.END_BATTLE_NOW = { chk: () => true, txt: () => 'immediately end the current battle', can: () => !!(G && G.attacker),
@@ -80,7 +80,7 @@ async function endOfBattle() {
       await fireFx(q.p, 'RUMBLE_DISCARD', q.src, { subject: q.src, exCount: top.filter(x => CARDS[x.id].exSymbols > 0).length });      // v0.185 "When cards are discarded by your Rumble"
       continue;
     }
-    await asResolving(() => runActions({ p: q.p, opp: q.opp, src: q.src, ctx: q.ctx }, { actions: q.then }, 'END_BATTLE'));
+    await asResolving(() => runActions({ p: q.p, opp: q.opp, src: q.src, ctx: q.ctx }, { actions: q.then, spiritOnly: q.spiritOnly }, 'END_BATTLE'));
     io.view({ type: 'board' });
   }
   await flushDerived();

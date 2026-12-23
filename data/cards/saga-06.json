@@ -16259,7 +16259,8 @@
       "n": 2,
       "to": "subject"
      }
-    ]
+    ],
+    "spiritOnly": true
    }
   ]
  },

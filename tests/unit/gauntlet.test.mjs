@@ -15,10 +15,14 @@ test('GA-01 eight opponents, win unlocks the next, loss does not, a game counts 
     BS.G.over = true; BS.G.winner = 'opponent'; BS.gauntletOver(); out.afterLoss = BS.gauntletLoad().next;
     BS.gauntletStart(); await new Promise(r => setTimeout(r, 800));
     BS.G.over = true; BS.G.winner = 'player'; BS.gauntletOver(); BS.gauntletOver(); out.afterWin = BS.gauntletLoad().next;
-    out.html = BS.gauntletHTML().includes('Quiet Tide');
+    out.html = BS.gauntletHTML().includes('Quiet Tide') && BS.gauntletHTML().includes('Boss: +1 Life, +1 core');
+    localStorage.setItem('aeterna.gauntlet.v1', JSON.stringify({ next: 7, clears: 0 }));
+    BS.gauntletStart(); await new Promise(r => setTimeout(r, 800));
+    out.boss = [BS.G.p.opponent.life, BS.G.p.opponent.reserve.n - BS.G.p.player.reserve.n, BS.G.meta.cpu];
     return out;
   });
   assert.equal(r.n, 8); assert.equal(r.start, 0); assert.match(r.cpu, /Ember Scout/); assert.equal(r.lvl, 'easy'); assert.equal(r.afterLoss, 0);
   assert.equal(r.afterWin, 1); assert.ok(r.html);
+  assert.deepEqual(r.boss.slice(0, 2), [6, 1]); assert.match(r.boss[2], /Aeterna Sovereign · Refined Wing/);
   assert.deepEqual(errors, []); await ctx.close();
 });

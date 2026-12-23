@@ -278,8 +278,8 @@ TAG_SEL, TAG, tagCheck, tagToggle, tagStart, tagNext, tagOver
 ## apps/web/src/14d-stats.js (22 lines, ~0.5k tokens) — v0.228.0 (CrossOver gap plan, D11): LIFETIME COUNTERS for achievements that the 100-match history cannot hold: total wins and matches, wins per
 STATS_KEY, statsLoad, statsSave, deckColorOf, statsBump, statsFlag
 
-## apps/web/src/14e-gauntlet.js (56 lines, ~1.3k tokens) — v0.228.0 (CrossOver gap plan, D10): GAUNTLET. Eight named CPU opponents in a fixed order, each with a fixed ready-made deck, a play style and a
-GAUNTLET_KEY, GAUNTLET, GAUNT, gauntletLoad, gauntletSave, gauntletDecks, gauntletStart, gauntletOver, gauntletPortrait, gauntletHTML
+## apps/web/src/14e-gauntlet.js (59 lines, ~1.5k tokens) — v0.228.0 (CrossOver gap plan, D10): GAUNTLET. Eight named CPU opponents in a fixed order, each with a fixed ready-made deck, a play style and a
+GAUNTLET_KEY, GAUNTLET, GAUNT, gauntletLoad, gauntletSave, bossText, gauntletDecks, gauntletStart, gauntletOver, gauntletPortrait, gauntletHTML
 
 ## apps/web/src/14f-timer.js (46 lines, ~1.1k tokens) — v0.228.0 (CrossOver gap plan, D12): TURN TIMER (Settings > Turn timer: Off / 60 / 120 / 180 s). It counts down your own turn in a small chip in the
 TMR, timerOn, timerTick, MCLK_BONUS, MCLK, mclkTick
@@ -314,7 +314,7 @@ DECK_LINK_MAX, deckShareLink, deckFromHash, deckLinkImport
 ## apps/web/src/14p-run.js (98 lines, ~1.9k tokens) — 2026-12-23: RUN (draft). Start with a ready-made deck, beat seven CPU opponents in a row. After each win pick one of three complete
 RUN_KEY, RUNM, runLoad, runSave, runComplete, runRand, runSwap, runOffers, runNew, runResult, runPickCard, runStart, runOver, runHTML
 
-## packages/engine/src/match/15-match.js (78 lines, ~2k tokens) — MATCH START / END
+## packages/engine/src/match/15-match.js (82 lines, ~2.2k tokens) — MATCH START / END
 closeMatch, startNewGame, matchSummary
 
 ## packages/engine/src/match/15b-replay.js (165 lines, ~3.8k tokens) — REPLAY RECORDS (v0.85.0, phase F4 = monorepo step M4 part 1; docs/ai/monorepo-plan.md "Design" 2)
