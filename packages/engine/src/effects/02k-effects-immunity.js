@@ -21,19 +21,19 @@ const trashSafe = (t, c) => {
 /* v158 Camou N: an opposing Spirit effect can't target this Spirit unless its owner pays N costs; shortcut: the payment is not modelled, so it is never targetable by Spirit effects. */
 const camouBlocks = (owner, t, c) => !!c.src && !!CARDS[c.src.id] && CARDS[c.src.id].type === 'Spirit' && c.p !== owner && flagActive(owner, 'CAMOU', t);
 /* v0.257 Official Rule Manual [Eternal] 17.0 p.40: Ultimates are not Spirits, "effects that target Spirits do not affect Ultimates" (cards on the Field and cores still count).
-   Card-level reading: a source whose text names opposing Spirits and never an Ultimate, an opposing card or the opposing Field can't pick an Ultimate.
-   shortcut: a card whose text prints both "Spirit" and "Spirit/Ultimate" keeps the old reach for all its effects; split by clause if that matters. */
-const spiritOnlyMemo = new Map();
-const spiritOnly = id => { let v = spiritOnlyMemo.get(id); if (v === undefined) { const t = (CARDS[id] && CARDS[id].desc) || ''; const q = t.replace(/[^.\n]*\b(?:unaffected|by opposing)\b[^.\n]*effects[^.\n]*/gi, '');      // "by opposing Spirit/Ultimate effects" names sources, not targets
-  v = /opposing (?:(?!Zone|Life|Hand|Deck|Trash|\bthis\b|\byour?\b)[^.\n]){0,60}?Spirit/i.test(q) && !/Ultimate|opposing card|opposing Field|opposing core|cards? on the Field|cores? on the Field/i.test(q); spiritOnlyMemo.set(id, v); } return v; };
-/* The same rule on the owner's side ("Even if the effect is beneficial to you"): a source that speaks of "your ... Spirit" and never of an Ultimate
-   does not reach your Ultimates through passive bonuses, "all your Spirits" bonuses or target lists. The source itself is never excluded. */
-const ownSpiritMemo = new Map();
-function notForUlt(src, t) {
+   A source whose text names Spirits and never an Ultimate, a card or a core on the Field can't pick an Ultimate. v0.258: a card that names both
+   is judged by the resolving effect's own sentence (`raw`), so only its Spirit-only effects skip Ultimates. */
+const ultFree = t => !/Ultimate|opposing card|opposing Field|opposing core|cards? on (your |the )?Field|cores? on (your |the )?Field/i.test(t);
+const oppSpiritText = t => { const q = t.replace(/[^.\n]*\b(?:unaffected|by opposing)\b[^.\n]*effects[^.\n]*/gi, '');      // "by opposing Spirit/Ultimate effects" names sources, not targets
+  return /opposing (?:(?!Zone|Life|Hand|Deck|Trash|\bthis\b|\byour?\b)[^.\n]){0,60}?Spirit/i.test(q) && ultFree(q); };
+const ownSpiritText = t => /your [^.\n]{0,60}?Spirit/i.test(t) && ultFree(t);
+const textMemo = new Map();
+const cardSays = (test, id) => { const k = test.name + id; let v = textMemo.get(k); if (v === undefined) { v = test((CARDS[id] && CARDS[id].desc) || ''); textMemo.set(k, v); } return v; };
+const spiritOnly = (id, raw) => cardSays(oppSpiritText, id) || (!!raw && oppSpiritText(raw));
+/* The same rule on the owner's side ("Even if the effect is beneficial to you"). The source itself is never excluded. */
+function notForUlt(src, t, raw) {
   if (!src || !t || src === t || !CARDS[t.id] || CARDS[t.id].type !== 'Ultimate') return false;
-  let v = ownSpiritMemo.get(src.id);
-  if (v === undefined) { const d = (CARDS[src.id] && CARDS[src.id].desc) || ''; v = /your [^.\n]{0,60}?Spirit/i.test(d) && !/Ultimate|cards? on (your|the) Field|cores? on (your|the) Field/i.test(d); ownSpiritMemo.set(src.id, v); }
-  return v;
+  return cardSays(ownSpiritText, src.id) || (!!raw && ownSpiritText(raw));
 }
 function wrapImmunity(actions) {
 for (const A of actions) {
@@ -45,9 +45,9 @@ for (const A of actions) {
     const a = rest.find(x => x && typeof x === 'object' && typeof x.do === 'string');
     const opp = G.p[other(c.p.key)], oppField = fieldList(opp);
     return L.filter(x => !(x && ((G.p.player.trash.includes(x) || G.p.opponent.trash.includes(x)) && trashSafe(x, c)))
-      && !(x && oppField.includes(x) && CARDS[x.id].type === 'Ultimate' && c.src && spiritOnly(c.src.id))
+      && !(x && oppField.includes(x) && CARDS[x.id].type === 'Ultimate' && c.src && spiritOnly(c.src.id, c.raw))
       && !(x && !(a && a.ignoreImmune === true) && oppField.includes(x) && (fxImmune(opp, x, c) || camouBlocks(opp, x, c)))
-      && !(x && fieldList(c.p).includes(x) && notForUlt(c.src, x))
+      && !(x && fieldList(c.p).includes(x) && notForUlt(c.src, x, c.raw))
       && !(x && !(a && a.ignoreImmune === true) && c.src !== x && fieldList(c.p).includes(x) && flagActive(c.p, 'UNAFFECTED', x, e => e.exceptOwn === true)));      // v566 exceptOwn: also the owner's other effects skip it
   };
   A.cands.immunityWrapped = true;

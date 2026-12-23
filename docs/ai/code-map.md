@@ -23,8 +23,8 @@ VERSION, ENGINE_FP, CARDS, defCard, TRAIN, PRESET_DECK
 ## packages/engine/src/core/01a-card-pack.js (167 lines, ~2.4k tokens) — CARD PACK CODEC (v0.51.0; this part must load before 03-imported-cards.js: its consts are used at load): compact, synchronous format of the built-in card pack
 packBlockOf, packCards, unpackCards, INF_LBASE, INF_LEXT, INF_DBASE, INF_DEXT, INF_ORDER, inflateRaw, packBytes, loadFlavor, loadPack
 
-## packages/engine/src/effects/02a-effects-base.js (450 lines, ~15k tokens) — EFFECT ENGINE
-FX_COND_KEYS, FX_TRIGGERS, FX_TRIGGER_TEXT, BR_IDX, fxEntries, nexusDeathHears, fxMatch, oppAttackLock, symZeroLocked, burstLocked, cantAttack, canBlockState, drawLocked, fxIf, fxNoText, ctrlCount, spiritCount, PER_TYPES, perOk, onlyCol, perCount, ownerOf, STATIC_FLAGS, fxImmune, fxImmune0, unaffectedBy, drawPlusOf, attackLifeLocked, deckDiscardLocked, bpCompareLocked, flagActiveField, coreSafeMode, coreTakeCap, costDestroyBonus, coresSent, rumblePlusOf, staticBp, blocksAsAtkOn, exhaustCostRelief, activeLowAtk, lowAtkLocked, takeFromVoid, releaseCores, removeNexus, fxPickTarget, SOUL_SRC, hasMatch
+## packages/engine/src/effects/02a-effects-base.js (452 lines, ~15k tokens) — EFFECT ENGINE
+FX_COND_KEYS, FX_TRIGGERS, FX_TRIGGER_TEXT, BR_IDX, fxEntries, nexusDeathHears, fxMatch, oppAttackLock, symZeroLocked, burstLocked, cantAttack, canBlockState, drawLocked, fxIf, fxNoText, ctrlCount, spiritCount, PER_TYPES, perOk, onlyCol, perCount, ownerOf, STATIC_FLAGS, FX_CUR, ultOutOfReach, fxImmune, fxImmune0, unaffectedBy, drawPlusOf, attackLifeLocked, deckDiscardLocked, bpCompareLocked, flagActiveField, coreSafeMode, coreTakeCap, costDestroyBonus, coresSent, rumblePlusOf, staticBp, blocksAsAtkOn, exhaustCostRelief, activeLowAtk, lowAtkLocked, takeFromVoid, releaseCores, removeNexus, fxPickTarget, SOUL_SRC, hasMatch
 
 ## packages/engine/src/effects/02aa-effects-zones.js (74 lines, ~1.8k tokens)
 toSoulState, chooseCard, bounceCard, shedBrave, braveStayOffer, underHas
@@ -60,7 +60,7 @@ hsCost, highSpeedOK, fsNexus, highSpeedSources, highSpeedSummon, cpuHighSpeed, _
 accelList, accelCost, accelMainStep, accelOK, accelSources, accelLabel, useAccel, removedSummonable, summonFromRemoved, immortalCands, immortalOffer, humanAccel, cpuAccelScore, cpuAccelMain, cpuAccelFlash, cpuSilverWheel
 
 ## packages/engine/src/effects/02k-effects-immunity.js (63 lines, ~1.5k tokens)
-trashSafe, camouBlocks, spiritOnlyMemo, spiritOnly, ownSpiritMemo, notForUlt, wrapImmunity, ifWhy, fxImmuneWhy
+trashSafe, camouBlocks, ultFree, oppSpiritText, ownSpiritText, textMemo, cardSays, spiritOnly, notForUlt, wrapImmunity, ifWhy, fxImmuneWhy
 
 ## packages/engine/src/effects/02l-effects-invoke.js (269 lines, ~7.2k tokens) — v0.68 INVOKE (Standard activations): "{{Invoke|Flash}}" / "{{Invoke|Main}}" + "<cost> ▶ <effect>".
 INVOKE_WHEN, INVOKE_COSTS, invokeMatchOK, invokeParse, invokeWhenOK, exhaustOwnCands, returnOwnCands, discardCands, invokeCostOK, payInvokeCost, usedThisBattle, markUsedBattle, bpBattle, addBattleBp, invokeCostText, ownTargetCands, cpuInvokeOK
