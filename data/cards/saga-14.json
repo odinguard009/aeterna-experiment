@@ -20613,15 +20613,43 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After your Life is reduced}}",
-   "Draw a card. After this effect resolves, summon this card without paying the cost.",
-   "[LV1][LV2][LV3] Flash - Awaken",
-   "You can send any number of cores from your Spirits to this Spirit."
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "cpuSkip": true,
+    "optional": true,
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "AWAKEN"
+     }
+    ]
+   }
   ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "DRAW",
+     "n": 1
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  },
  {
   "id": "BSC42-009",
@@ -20706,17 +20734,45 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After your Life is reduced}}",
-   "Summon this card without paying the cost.",
-   "[LV1][LV2][LV3]",
-   "For each Spirit you control, all your Spirits gain +1000 BP.",
-   "[LV2][LV3] (When Attacks)",
-   "Destroy an opposing Nexus."
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "per": {
+     "type": "Spirit"
+    },
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     }
+    ]
+   }
   ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  },
  {
   "id": "BSC42-011",
@@ -21932,15 +21988,43 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned)",
-   "During this turn, all your \"Jade Thunder\"/\"Shellman\" family Spirits gain +3000 BP.",
-   "[LV1][LV2] (Your Attack Step)",
-   "While your 7000 BP or more Spirit is attacking, the opponent can't activate Burst effects."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 3000,
+      "to": "own",
+      "match": {
+       "family": [
+        "Jade Thunder",
+        "Shellman"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_OPP_BURST",
+    "mode": "attacking",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "bpGe": 7000
+    }
+   }
+  ]
  },
  {
   "id": "BSC42-035",
@@ -22858,15 +22942,44 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Accel|Cost 1}}",
-   "During this turn, give an opposing Spirit -3000 BP. After this effect resolves, put this card face-up onto the Removed Zone.",
-   "[LV1][LV2][LV3]",
-   "When your Cost 2 Spirits are destroyed, you can draw a card."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 1,
+    "timing": [
+     "FLASH"
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 3000
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_DIED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "optional": true,
+    "match": {
+     "costIn": [
+      2
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "BSC42-054",
@@ -23294,15 +23407,38 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Accel|Cost 1}}",
-   "During this turn, give a Spirit +3000 BP. After this effect resolves, put this card face-up onto the Removed Zone.",
-   "[LV1][LV2] (When Summoned)",
-   "Discard a card from the opposing decktop."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 1,
+    "timing": [
+     "FLASH"
+    ],
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 3000,
+      "to": "pick"
+     }
+    ]
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": 1
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC42-063",
@@ -24127,15 +24263,38 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Main",
-   "Discard your entire Hand. Then, draw a card for each card in the opposing Hand.",
-   "Flash",
-   "Exhaust an opposing Spirit."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "R",
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "DISCARD_ALL_HAND"
+      },
+      {
+       "do": "DRAW",
+       "perOppHand": true
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "EXHAUST_OPP",
+       "n": 1
+      }
+     ]
+    }
+   }
+  }
  },
  {
   "id": "BSC42-085",
@@ -25340,18 +25499,41 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After your Life is reduced}}",
-   "Summon this card without paying the cost. Then, destroy four opposing 12000 BP or less Spirits/Ultimates, and when destroys, draw two cards.",
-   "[LV2][LV3] (When Attacks)",
-   "Destroy an opposing Nexus."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "R",
   "collab": [
    "Godzilla"
-  ]
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     }
+    ]
+   }
+  ],
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "DESTROY",
+     "bpLe": 12000,
+     "n": 4,
+     "thenDraw": 2
+    }
+   ]
+  }
  },
  {
   "id": "CB28-016",
@@ -28192,17 +28374,50 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned)",
-   "You can put a core from the Void to this Spirit.",
-   "During Brave [LV2] (When Attacks)",
-   "Return an opposing Spirit to the Hand, and when returns, you can put a core from the Void to this Spirit."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Gundam"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit"
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
   ]
  },
  {
@@ -33946,17 +34161,85 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned/Attacks)",
-   "Your counter +1. Then, if you control any \"DGP\", return an opposing Nexus to the deckbottom, and when returns, return an opposing Spirit to the Hand.",
-   "[LV2] (Your End Step)",
-   "Refresh all your Spirits."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "nexus",
+      "if": {
+       "controlName": "DGP"
+      }
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "if": {
+       "prev": true,
+       "controlName": "DGP"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "nexus",
+      "if": {
+       "controlName": "DGP"
+      }
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "if": {
+       "prev": true,
+       "controlName": "DGP"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "all": true
+     }
+    ]
+   }
   ]
  },
  {

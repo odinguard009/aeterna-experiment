@@ -1,5 +1,48 @@
 [
  {
+  "id": "CB29-010",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "braved": true,
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit"
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "CB29-044",
   "brave": {
    "bp": 3000,

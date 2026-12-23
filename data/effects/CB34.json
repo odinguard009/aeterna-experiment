@@ -1,5 +1,52 @@
 [
  {
+  "id": "CB34-033",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "if": {
+       "not": {
+        "counterGe": 6
+       }
+      }
+     },
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1,
+      "if": {
+       "counterGe": 6
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "CB34-055",
   "brave": {
    "bp": 3000,

@@ -36,31 +36,32 @@
    the Soul Core goes only when no normal core is left on the target (house reading of "the opponent chooses": nobody gives up the Soul Core first). */
 (() => {
   const O = FX_ACTIONS.OPP_CORES_TO_RESERVE, oChk = O.chk, oTxt = O.txt, oCands = O.cands, oCan = O.can, oRun = O.run;
-  const NEW = ['costLe', 'exhaustedOnly', 'coresLe', 'keepOne', 'untilOne', 'upgrade', 'fighting', 'eachPer', 'eachLegacy', 'blockerOnly'];      // v0.196 fighting: "an opposing attacking/blocking Spirit"; v191 blockerOnly: "an opposing blocking Spirit"
+  const NEW = ['costLe', 'exhaustedOnly', 'coresLe', 'keepOne', 'untilOne', 'upgrade', 'fighting', 'eachPer', 'eachLegacy', 'blockerOnly', 'toVoid'];      // v0.196 fighting: "an opposing attacking/blocking Spirit"; v191 blockerOnly: "an opposing blocking Spirit"
   const upOk = u => u == null || (typeof u === 'object' && ['oppReserveGe3', 'viaFC'].includes(u.when) && (u.anyTarget == null || u.anyTarget === true) && (u.soul == null || u.soul === true) && (u.anyTarget === true || u.soul === true));
   const upOn = (c, a) => !!a.upgrade && (a.upgrade.when === 'viaFC' ? !!(c.src && c.src.viaFC) : (c.opp.reserve.n + (c.opp.reserve.soul ? 1 : 0)) >= 3);
   const has = a => !!a && NEW.some(k => a[k] != null);
   const ok = a => ((a.targets === 1) || (a.targets >= 1 && a.targets <= 3)) && (a.costLe == null || (Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 30)) && (a.coresLe == null || (Number.isInteger(a.coresLe) && a.coresLe >= 1 && a.coresLe <= 10))
-    && [a.exhaustedOnly, a.keepOne, a.untilOne, a.fighting, a.eachLegacy, a.blockerOnly].every(v => v == null || v === true) && upOk(a.upgrade) && (a.eachPer == null || perOk(a.eachPer));
+    && [a.exhaustedOnly, a.keepOne, a.untilOne, a.fighting, a.eachLegacy, a.blockerOnly, a.toVoid].every(v => v == null || v === true) && upOk(a.upgrade) && (a.eachPer == null || perOk(a.eachPer));
   const base = a => { const o = Object.assign({}, a); for (const k of NEW) delete o[k]; if (a.untilOne) o.each = 1; return o; };
-  O.chk = a => a && a.allTargets ? oChk(a) : has(a) ? ok(a) && oChk(base(a)) : oChk(a);
+  O.chk = a => a && a.toVoid != null && (a.allTargets || a.upgrade || a.eachPerNexus) ? false : a && a.allTargets ? oChk(a) : has(a) ? ok(a) && oChk(base(a)) : oChk(a);
   O.cands = (c, a) => a && a.allTargets ? oCands(c, a) : has(a) ? (upOn(c, a) && a.upgrade.soul ? c.opp.spirits.filter(t => (t.cores > 0 || t.soul) && !fxImmune(c.opp, t)) : oCands(c)).filter(t => (a.costLe == null || ccost(CARDS[t.id], t) <= a.costLe) && (!a.exhaustedOnly || t.exhausted || (upOn(c, a) && a.upgrade.anyTarget))
     && (a.coresLe == null || totalCores(t) <= a.coresLe) && (!(a.keepOne || a.untilOne) || totalCores(t) > 1) && (!a.fighting || t === G.attacker || t === G.blocker) && (!a.blockerOnly || t === G.blocker)) : oCands(c);
   O.can = (c, a) => a && a.allTargets ? oCan(c, a) : has(a) ? O.cands(c, a).length > 0 : oCan(c, a);
   O.txt = a => a && a.allTargets ? oTxt(a) : has(a) ? (a.untilOne ? 'send cores from an opposing ' : `send ${a.each} core${a.each === 1 ? '' : 's'} from an opposing `)
     + [a.exhaustedOnly ? 'exhausted' : '', a.costLe != null ? 'Cost ' + a.costLe + ' or less' : ''].filter(Boolean).concat(a.blockerOnly ? 'blocking Spirit' : 'Spirit').join(' ')
-    + (a.coresLe != null ? ` with ${a.coresLe} core${a.coresLe === 1 ? '' : 's'} or less on it` : '') + ' to the Reserve'
+    + (a.coresLe != null ? ` with ${a.coresLe} core${a.coresLe === 1 ? '' : 's'} or less on it` : '') + (a.toVoid ? ' to the Void' : ' to the Reserve')
     + (a.untilOne ? ' until one core remains' : a.keepOne ? ' (not below one core)' : '') + (a.drawPerDepleted ? ', and draw a card if it is depleted' : '') : oTxt(a);
   O.run = async (c, a) => {
     if ((a && a.allTargets) || !has(a)) return oRun(c, a);
+    const dest = a.toVoid ? 'void' : 'reserve', put = n => { if (a.toVoid) c.opp.void += n; else c.opp.reserve.n += n; };      // v0.256 toVoid: "send a core ... to the Void" (a Soul Core never goes there)
     const L = O.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
     if (a.targets > 1) {      // v199 "target three Spirits" (one action, one core each)
       const T = await pickOppSpirits(c, L, a.targets, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the opposing Spirits to send cores from (glowing).`);
       let movedN = 0;
       for (const t of T) { const m = Math.max(0, Math.min(a.untilOne ? Math.max(0, t.cores - 1) : a.each + (a.eachPer ? perCount(c.p, a.eachPer) : 0) + (a.eachLegacy ? (c.src.legacyN || 0) : 0), t.cores, coreTakeCap(c.opp, t, Infinity))); if (!m) continue;      // v370 untilOne also with targets 2-3
-      coreEvN(c.opp, t.uid, 'reserve', m, false); t.cores -= m; c.opp.reserve.n += m; movedN += m; }
+      coreEvN(c.opp, t.uid, dest, m, false); t.cores -= m; put(m); movedN += m; }
       if (!movedN) { c.ctx.did = false; return; }
-      log(`${CARDS[c.src.id].name}: ${movedN} core${movedN === 1 ? '' : 's'} from ${poss(c.opp)} Spirits go to the Reserve.`); checkDepletion(c.opp); io.view({ type: 'board' }); return;
+      log(`${CARDS[c.src.id].name}: ${movedN} core${movedN === 1 ? '' : 's'} from ${poss(c.opp)} Spirits go to the ${a.toVoid ? 'Void' : 'Reserve'}.`); checkDepletion(c.opp); io.view({ type: 'board' }); return;
     }
     const [t] = await pickOppSpirits(c, L, 1, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the opposing Spirit to send cores from (glowing).`);
     if (!t) { c.ctx.did = false; return; }
@@ -73,8 +74,8 @@
     const floor = (a.keepOne || a.untilOne) ? totalCores(t) - 1 : Infinity;
     const m = Math.max(0, Math.min(a.untilOne ? Infinity : a.each + (a.eachPer ? perCount(c.p, a.eachPer) : 0) + (a.eachLegacy ? (c.src.legacyN || 0) : 0), t.cores, floor, coreTakeCap(c.opp, t, Infinity)));      // v137 eachPer: "send +1 core for each Spirit with X you control"; v190 CORE_SAFE
     if (!m) { c.ctx.did = false; return; }
-    coreEvN(c.opp, t.uid, 'reserve', m, false); t.cores -= m; c.opp.reserve.n += m;
-    log(`${CARDS[c.src.id].name}: ${m} core${m === 1 ? '' : 's'} from ${poss(c.opp)} ${CARDS[t.id].name} go to the Reserve.`);
+    coreEvN(c.opp, t.uid, dest, m, false); t.cores -= m; put(m);
+    log(`${CARDS[c.src.id].name}: ${m} core${m === 1 ? '' : 's'} from ${poss(c.opp)} ${CARDS[t.id].name} go to the ${a.toVoid ? 'Void' : 'Reserve'}.`);
     checkDepletion(c.opp);
     if (a.drawPerDepleted && !c.opp.spirits.includes(t)) { const k = draw(c.p, 1); log(`${who(c.p)} ${c.p.cpu ? 'draws' : 'draw'} ${k} card${k === 1 ? '' : 's'}.`); handUp(c.p, k); }
     io.view({ type: 'board' });

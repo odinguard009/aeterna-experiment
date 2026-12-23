@@ -10721,7 +10721,14 @@
    "yellow": 1
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   },
+   {
+    "cores": 7
+   }
+  ],
   "families": [
    "Grandwalker",
    "Celtica"
@@ -27685,15 +27692,56 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2]",
-   "Once per turn, when your Cost 4 or more \"Yomi\"-named Spirit is summoned, draw a card.",
-   "[LV1][LV2]",
-   "Once per turn, when your Cost 4 or more \"Kamiumi\"-named Spirit is summoned, put a core from the Void to this Spirit."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "once": true,
+    "onceKey": "yomi",
+    "match": {
+     "name": [
+      "Yomi"
+     ],
+     "costGe": 4,
+     "type": "Spirit"
+    }
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ],
+    "once": true,
+    "onceKey": "kamiumi",
+    "match": {
+     "name": [
+      "Kamiumi"
+     ],
+     "costGe": 4,
+     "type": "Spirit"
+    }
+   }
+  ]
  },
  {
   "id": "BSC47-RV002",
@@ -28949,15 +28997,41 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Attacks)",
-   "You can discard a Cost 4 or less Magic card on the opposing Field.",
-   "[LV2] (When Attacks)",
-   "If (Soul Core) is on this Spirit, and your Hand is five or less, draw two cards."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DISCARD_FIELD_MAGIC",
+      "costLe": 4
+     }
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     }
+    ],
+    "if": {
+     "selfSoul": true,
+     "handLe": 5
+    }
+   }
+  ]
  },
  {
   "id": "BSC48-002",
@@ -37092,15 +37166,61 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Deployed)",
-   "You can discard two cards from your decktop. Or, you can draw a card.",
-   "[LV2] (Your Attack Step)",
-   "When your Purple Spirit attacks, you can send a core from any opposing Spirits to the Reserve."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "MILL",
+         "n": 2
+        }
+       ],
+       [
+        {
+         "do": "DRAW",
+         "n": 1
+        }
+       ]
+      ]
+     }
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1
+     }
+    ],
+    "optional": true,
+    "match": {
+     "color": [
+      "purple"
+     ],
+     "noUlt": true
+    },
+    "if": {
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "BSC49-077",

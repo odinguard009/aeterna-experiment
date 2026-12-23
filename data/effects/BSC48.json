@@ -1,5 +1,41 @@
 [
  {
+  "id": "BSC48-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DISCARD_FIELD_MAGIC",
+      "costLe": 4
+     }
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     }
+    ],
+    "if": {
+     "selfSoul": true,
+     "handLe": 5
+    }
+   }
+  ]
+ },
+ {
   "id": "BSC48-004",
   "fxComplete": true,
   "effects": [
