@@ -54949,9 +54949,6 @@
   "A_BP_PLUS",
   "M_OPTIONAL"
  ],
- "CB23-057": [
-  "A_BP_PLUS"
- ],
  "CB23-058": [
   "K_BRAVE",
   "K_MIRAGE",
@@ -62096,13 +62093,6 @@
   "C_LIFE",
   "K_HIGH_SPEED"
  ],
- "BSC42-029": [
-  "A_REFRESH",
-  "A_REMOVED_ZONE",
-  "C_LEVEL",
-  "T_OPP_HAND_UP",
-  "T_OPP_REMOVED"
- ],
  "BSC42-030": [
   "A_REMOVED_ZONE",
   "C_LEVEL",
@@ -62159,24 +62149,6 @@
   "C_OPP_TURN",
   "K_HIGH_SPEED",
   "T_ALLY_LOST"
- ],
- "BSC42-044": [
-  "A_REFRESH",
-  "A_SUMMON_FREE",
-  "C_LEVEL",
-  "K_ARMOR",
-  "K_BURST",
-  "K_ULTIMATE",
-  "S_UNAFFECTED"
- ],
- "BSC42-045": [
-  "A_EXHAUST",
-  "A_REFRESH",
-  "A_VOID",
-  "C_LEVEL",
-  "C_ONCE",
-  "T_ALLY_BLOCKED",
-  "T_DESTROYED"
  ],
  "BSC42-046": [
   "A_REFRESH",
@@ -68244,13 +68216,6 @@
   "S_UNAFFECTED",
   "T_SUMMONED"
  ],
- "BSC43-012": [
-  "A_EXHAUST",
-  "A_SUMMON_FREE",
-  "A_VOID",
-  "C_LEVEL",
-  "T_SUMMONED"
- ],
  "BSC43-013": [
   "A_CORE_TO_SELF",
   "C_LEVEL",
@@ -68597,11 +68562,6 @@
   "M_OPTIONAL",
   "T_DESTROYED",
   "T_DESTROYED_OPP"
- ],
- "BSC43-058": [
-  "C_LEVEL",
-  "M_OPTIONAL",
-  "T_SUMMONED"
  ],
  "BSC43-059": [
   "A_SUMMON_FREE",
@@ -69632,12 +69592,6 @@
   "K_HIGH_SPEED",
   "T_ATTACKS"
  ],
- "BSC45-032": [
-  "A_BP_PLUS",
-  "C_LEVEL",
-  "K_HIGH_SPEED",
-  "T_DESTROYED"
- ],
  "BSC45-036": [
   "A_EXHAUST",
   "C_LEVEL",
@@ -70404,12 +70358,6 @@
   "C_ONCE",
   "M_OPTIONAL",
   "S_NO_RETURN",
-  "T_SUMMONED"
- ],
- "BSC46-023": [
-  "C_LEVEL",
-  "F_OTHER_NOSTACK",
-  "T_ALLY_SUMMONED",
   "T_SUMMONED"
  ],
  "BSC46-024": [
@@ -73469,24 +73417,6 @@
   "S_UNAFFECTED",
   "T_SUMMONED"
  ],
- "CB34-031": [
-  "A_BP_PLUS",
-  "A_CORE_TO_SELF",
-  "A_COUNTER",
-  "A_VOID",
-  "C_LEVEL",
-  "M_THEN",
-  "T_ATTACKS",
-  "T_SUMMONED"
- ],
- "CB34-032": [
-  "A_COUNTER",
-  "A_EXHAUST",
-  "C_LEVEL",
-  "K_HIGH_SPEED",
-  "M_THEN",
-  "T_SUMMONED"
- ],
  "CB34-034": [
   "A_COUNTER",
   "A_VOID",
@@ -73999,10 +73929,6 @@
   "A_DISCARD_HAND",
   "A_EXHAUST",
   "C_LEVEL"
- ],
- "CB34-RV011": [
-  "C_LEVEL",
-  "M_BY_DOING"
  ],
  "CB34-RV012": [
   "C_CONTROL",
@@ -78249,13 +78175,6 @@
   "K_HIGH_SPEED",
   "M_IF_YOU_DO",
   "M_OPTIONAL"
- ],
- "BSC49-024": [
-  "A_VOID",
-  "C_LEVEL",
-  "K_HIGH_SPEED",
-  "M_OPTIONAL",
-  "T_SUMMONED"
  ],
  "BSC49-025": [
   "A_CORE_TO_SELF",

@@ -23229,16 +23229,57 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Team: Absolutes]",
-   "[LV1][LV2] (When Summoned)",
-   "Put a core from the Void to any of your Spirit.",
-   "[LV2] Flash - (Either Attack Step)",
-   "Once per turn, by exhausting this Spirit, summon a Cost 3 or less Absolutes Spirit card from your Hand, without paying the cost."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     }
+    ],
+    "raw": "Put a core from the Void to any of your Spirit."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "types": [
+       "Spirit"
+      ],
+      "match": {
+       "team": "Absolutes",
+       "costLe": 3
+      }
+     }
+    ],
+    "raw": "Once per turn, by exhausting this Spirit, summon a Cost 3 or less Absolutes Spirit card from your Hand, without paying the cost.",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "optional": true,
+    "cost": {
+     "exhaustSelf": true
+    },
+    "if": {
+     "step": "ATTACK"
+    }
+   }
+  ]
  },
  {
   "id": "BSC43-013",
@@ -25366,14 +25407,55 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Teams: Hyakka Ryouran/Pretty Animals]",
-   "[LV1][LV2] (When Summoned/Attacks)",
-   "Once per turn, you can reveal two cards from your decktop. Among them, add a Hyakka Ryouran Spirit card to your Hand. Return any remaining cards to the decktop."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 2,
+      "match": {
+       "type": "Spirit",
+       "team": "Hyakka Ryouran"
+      },
+      "rest": "top"
+     }
+    ],
+    "raw": "Once per turn, you can reveal two cards from your decktop. Among them, add a Hyakka Ryouran Spirit card to your Hand. Return any remaining cards to the decktop.",
+    "once": true,
+    "onceKey": "BSC43-058",
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 2,
+      "match": {
+       "type": "Spirit",
+       "team": "Hyakka Ryouran"
+      },
+      "rest": "top"
+     }
+    ],
+    "raw": "Once per turn, you can reveal two cards from your decktop. Among them, add a Hyakka Ryouran Spirit card to your Hand. Return any remaining cards to the decktop.",
+    "once": true,
+    "onceKey": "BSC43-058",
+    "optional": true
+   }
+  ]
  },
  {
   "id": "BSC43-059",
@@ -30776,15 +30858,26 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - High Speed",
-   "This card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Spirit must also be from the Reserve.",
-   "[LV2][LV3] (When Destroyed)",
-   "During this turn, give all your Spirits +5000 BP."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 5000,
+      "to": "own"
+     }
+    ],
+    "raw": "During this turn, give all your Spirits +5000 BP."
+   }
+  ]
  },
  {
   "id": "BSC45-033",
@@ -35221,16 +35314,53 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Team: CoZ12]",
-   "[LV1][LV2] (When Summoned)",
-   "Send two cores from an opposing Spirit to the Reserve, and when depletes, draw a card.",
-   "[LV2]",
-   "When your other \"10th Diva\" or CoZ12 Spirit is summoned, send two cores from an opposing Spirit to the Reserve."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 2,
+      "drawPerDepleted": true
+     }
+    ],
+    "raw": "Send two cores from an opposing Spirit to the Reserve, and when depletes, draw a card."
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 2
+     }
+    ],
+    "raw": "When your other \"10th Diva\" or CoZ12 Spirit is summoned, send two cores from an opposing Spirit to the Reserve.",
+    "match": {
+     "anyOf": [
+      {
+       "name": [
+        "10th Diva"
+       ]
+      },
+      {
+       "team": "CoZ12"
+      }
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "BSC46-024",
@@ -49452,17 +49582,56 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned)",
-   "Your counter +1. Then, put a core from the Void to any of your Spirits. When summoned from the deck, this effect puts +1 core to Spirits.",
-   "[LV2] (When Attacks)",
-   "This Spirit gains +5000 BP."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "if": {
+       "not": {
+        "viaDeck": true
+       }
+      }
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 2,
+      "to": "anySpirit",
+      "if": {
+       "viaDeck": true
+      }
+     }
+    ],
+    "raw": "Your counter +1. Then, put a core from the Void to any of your Spirits. When summoned from the deck, this effect puts +1 core to Spirits."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "actions": [],
+    "raw": "This Spirit gains +5000 BP.",
+    "bp": 5000,
+    "to": "self",
+    "attackingOnly": true
+   }
   ]
  },
  {
@@ -49496,17 +49665,53 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - High Speed",
-   "This card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Spirit must also be from the Reserve.",
-   "[LV1][LV2] (When Summoned/Attacks)",
-   "Once per turn, your counter +1. Then, exhaust an opposing Spirit."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ],
+    "raw": "Once per turn, your counter +1. Then, exhaust an opposing Spirit.",
+    "once": true,
+    "onceKey": "CB34-032"
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ],
+    "raw": "Once per turn, your counter +1. Then, exhaust an opposing Spirit.",
+    "once": true,
+    "onceKey": "CB34-032"
+   }
   ]
  },
  {
@@ -51988,17 +52193,64 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (Your Draw Step)",
-   "By discarding an \"Orphnoch\"/\"Faiz\"/\"Kaixa\"/\"Delta\"-named card from your Hand, increase the amount of cards you draw by +2. This effect doesn't stack.",
-   "[LV2]",
-   "This Nexus' color and symbol are also treated as Red."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "DRAW_STEP",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "DISCARD_HAND",
+       "n": 1,
+       "match": {
+        "name": [
+         "Orphnoch",
+         "Faiz",
+         "Kaixa",
+         "Delta"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 2
+       }
+      ]
+     }
+    ],
+    "raw": "By discarding an \"Orphnoch\"/\"Faiz\"/\"Kaixa\"/\"Delta\"-named card from your Hand, increase the amount of cards you draw by +2. This effect doesn't stack.",
+    "optional": true,
+    "noStack": true,
+    "if": {
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "actions": [],
+    "raw": "This Nexus' color and symbol are also treated as Red.",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "colors": [
+     "red"
+    ],
+    "symbol": true,
+    "color": true
+   }
   ]
  },
  {

@@ -31,6 +31,46 @@
   ]
  },
  {
+  "id": "BSC49-024",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "orReserve": true
+     }
+    ],
+    "raw": "You can put a core from the Void to your Spirit/Reserve.",
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "orReserve": true
+     }
+    ],
+    "raw": "You can put a core from the Void to your Spirit/Reserve.",
+    "optional": true
+   }
+  ]
+ },
+ {
   "id": "BSC49-030",
   "fxComplete": true,
   "effects": [

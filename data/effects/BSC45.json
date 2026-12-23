@@ -169,6 +169,27 @@
   ]
  },
  {
+  "id": "BSC45-032",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 5000,
+      "to": "own"
+     }
+    ],
+    "raw": "During this turn, give all your Spirits +5000 BP."
+   }
+  ]
+ },
+ {
   "id": "BSC45-033",
   "fxComplete": true,
   "effects": [

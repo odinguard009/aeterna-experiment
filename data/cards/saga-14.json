@@ -21763,13 +21763,41 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3]",
-   "When either the opposing Hand increases, or cards are placed on the opposing Removed Zone, this Spirit can refresh."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "OPP_HAND_UP",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "raw": "When either the opposing Hand increases, or cards are placed on the opposing Removed Zone, this Spirit can refresh.",
+    "optional": true
+   },
+   {
+    "trigger": "OPP_REMOVED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "raw": "When either the opposing Hand increases, or cards are placed on the opposing Removed Zone, this Spirit can refresh.",
+    "optional": true
+   }
+  ]
  },
  {
   "id": "BSC42-030",
@@ -22521,15 +22549,48 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{Burst|After your Life is reduced}}",
-   "Refresh all your Spirits. After this effect resolves, summon this card without paying the cost.",
-   "[LV1][LV2][LV3] {{ua|Red/Purple/White}}",
-   "This Spirit is unaffected by opposing Red/Purple/White Spirit/Ultimate/Nexus/Magic effects."
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [],
+    "raw": "This Spirit is unaffected by opposing Red/Purple/White Spirit/Ultimate/Nexus/Magic effects.",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "from": {
+     "colors": [
+      "red",
+      "purple",
+      "white"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   }
   ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "REFRESH_SPIRIT",
+     "all": true
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  },
  {
   "id": "BSC42-045",
@@ -22563,15 +22624,48 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (Your Attack Step)",
-   "(Once per Turn: Same Name) When your Spirit is blocked, exhaust an opposing non-battling Spirit, and put two cores from the Void to this Spirit.",
-   "[LV2] (When Destroyed)",
-   "Refresh a Spirit you control."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 2,
+      "to": "self"
+     }
+    ],
+    "raw": "(Once per Turn: Same Name) When your Spirit is blocked, exhaust an opposing non-battling Spirit, and put two cores from the Void to this Spirit.",
+    "once": true,
+    "sameName": true,
+    "onceKey": "BSC42-045",
+    "if": {
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT"
+     }
+    ],
+    "raw": "Refresh a Spirit you control."
+   }
+  ]
  },
  {
   "id": "BSC42-046",

@@ -1,5 +1,57 @@
 [
  {
+  "id": "BSC43-012",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit"
+     }
+    ],
+    "raw": "Put a core from the Void to any of your Spirit."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "types": [
+       "Spirit"
+      ],
+      "match": {
+       "team": "Absolutes",
+       "costLe": 3
+      }
+     }
+    ],
+    "raw": "Once per turn, by exhausting this Spirit, summon a Cost 3 or less Absolutes Spirit card from your Hand, without paying the cost.",
+    "timing": [
+     "FLASH"
+    ],
+    "once": true,
+    "optional": true,
+    "cost": {
+     "exhaustSelf": true
+    },
+    "if": {
+     "step": "ATTACK"
+    }
+   }
+  ]
+ },
+ {
   "id": "BSC43-027",
   "fxComplete": false,
   "residual": [
@@ -19,6 +71,56 @@
      3,
      4
     ]
+   }
+  ]
+ },
+ {
+  "id": "BSC43-058",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 2,
+      "match": {
+       "type": "Spirit",
+       "team": "Hyakka Ryouran"
+      },
+      "rest": "top"
+     }
+    ],
+    "raw": "Once per turn, you can reveal two cards from your decktop. Among them, add a Hyakka Ryouran Spirit card to your Hand. Return any remaining cards to the decktop.",
+    "once": true,
+    "onceKey": "BSC43-058",
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 2,
+      "match": {
+       "type": "Spirit",
+       "team": "Hyakka Ryouran"
+      },
+      "rest": "top"
+     }
+    ],
+    "raw": "Once per turn, you can reveal two cards from your decktop. Among them, add a Hyakka Ryouran Spirit card to your Hand. Return any remaining cards to the decktop.",
+    "once": true,
+    "onceKey": "BSC43-058",
+    "optional": true
    }
   ]
  },

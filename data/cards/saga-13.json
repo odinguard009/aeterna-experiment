@@ -28219,18 +28219,47 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Main",
-   "Reveal two cards from your decktop. Add a Red/Purple card among them to your Hand. Discard any remaining cards.",
-   "Flash",
-   "During this turn, give a Spirit you control +3000 BP."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Evangelion"
-  ]
+  ],
+  "effects": [],
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "REVEAL_PICK",
+       "n": 2,
+       "match": {
+        "color": [
+         "red",
+         "purple"
+        ]
+       },
+       "rest": "trash"
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "BP_TARGET",
+       "n": 3000,
+       "to": "pick"
+      }
+     ]
+    }
+   }
+  }
  },
  {
   "id": "CB23-058",

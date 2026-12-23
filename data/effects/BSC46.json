@@ -1,5 +1,53 @@
 [
  {
+  "id": "BSC46-023",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 2,
+      "drawPerDepleted": true
+     }
+    ],
+    "raw": "Send two cores from an opposing Spirit to the Reserve, and when depletes, draw a card."
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 2
+     }
+    ],
+    "raw": "When your other \"10th Diva\" or CoZ12 Spirit is summoned, send two cores from an opposing Spirit to the Reserve.",
+    "match": {
+     "anyOf": [
+      {
+       "name": [
+        "10th Diva"
+       ]
+      },
+      {
+       "team": "CoZ12"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
   "id": "BSC46-042",
   "brave": {
    "bp": 5000,
