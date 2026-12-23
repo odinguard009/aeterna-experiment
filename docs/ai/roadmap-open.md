@@ -209,4 +209,5 @@ Sources and versions: table at the top of `docs/manual-notes.md`; audit: `python
 ## Rules gap: "Spirit" effects also reach Ultimates (found 2026-12-23)
 
 - Actions and flags that target or name `Spirit` (`DESTROY`, `BOUNCE_OPP`, `EXHAUST_OPP`, `CANT_BLOCK` "can't block opposing Spirits", ...) read `opp.spirits`, which holds Ultimates too. 963 complete cards print "opposing ... Spirit" without "/Ultimate", so they can also hit an Ultimate.
-- Not changed yet: it is engine-wide, moves CPU play and replays, and needs the rule source first (skill `bs-wiki-rules`). Do it as its own batch: one type filter in the shared target lists, `cpuRev` gate, a test per action.
+- Rule source (2026-12-23): Official Rule Manual [Eternal] Ver.17.0 p.40, "Ultimates on the Field are treated as a different card type from Spirits ... effects that target Spirits do not affect Ultimates" (`https://asia-en.battlespirits.com/pdf/official-rule-manual_eternal.pdf`).
+- Not changed yet: it is engine-wide and moves CPU play and replays. Do it as its own batch: one type filter in the shared target lists, `cpuRev` gate, a test per action.

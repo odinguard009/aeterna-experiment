@@ -90,7 +90,6 @@ Full notes: [CHANGELOG.md](CHANGELOG.md) (older: [CHANGELOG-archive.md](CHANGELO
 | v0.224.0 | 2026-11-09 | Owner review: Home tile icons inside their diamond, your sleeve on the PC board, sleeve colour over the whole card back, Active Effects shows whether a conditional effect is on, animations in order (Life break before the cores travel, cards slide) |
 | v0.223.0 | 2026-11-09 | Owner review: official card back as default sleeve, one animation at a time, slower speeds that really wait, core icons in both formats, Standard Burst / Soul State areas on request, no Easy tag, phone Home fixes |
 | v0.222.0 | 2026-11-08 | Owner review (b): card text icon repair (521 cards), effect order sheet, effect / Legacy confirms, card option buttons, status markers, Brave stack, can-act glow, reveal view, result screen, phone Home fixes, livelier battle animations |
-| v0.221.0 | 2026-11-08 | Owner UI review: Learn animation library, card option buttons, card detail with picture right, hovering PC hand, silhouette icons, Key Card (any card type), responsive Home and board, deck ring colours, merged ready decks, card-back sleeve |
 
 ## Architecture
 ```mermaid
