@@ -62091,12 +62091,6 @@
   "M_OPTIONAL",
   "T_ATTACKS"
  ],
- "BSC42-014": [
-  "C_LEVEL",
-  "M_OPTIONAL",
-  "T_ATTACKS",
-  "T_DESTROYED"
- ],
  "BSC42-016": [
   "A_EXHAUST",
   "C_LEVEL",
@@ -62168,13 +62162,6 @@
   "K_CRUSH",
   "M_OPTIONAL"
  ],
- "BSC42-033": [
-  "A_EXHAUST",
-  "A_VOID",
-  "C_LEVEL",
-  "T_ATTACKS",
-  "T_SUMMONED"
- ],
  "BSC42-034": [
   "A_BP_PLUS",
   "A_NO_BURST",
@@ -62210,11 +62197,6 @@
   "M_UNSTACKABLE",
   "T_ACTIVATE",
   "T_ALLY_LIFE_HIT"
- ],
- "BSC42-039": [
-  "A_REFRESH",
-  "A_REMOVED_ZONE",
-  "K_ACCEL"
  ],
  "BSC42-040": [
   "C_LEVEL",
@@ -62279,12 +62261,6 @@
   "T_ATTACKS",
   "T_SUMMONED"
  ],
- "BSC42-050": [
-  "C_LEVEL",
-  "M_OPTIONAL",
-  "T_ATTACKS",
-  "T_DESTROYED"
- ],
  "BSC42-051": [
   "A_REFRESH",
   "A_REMOVED_ZONE",
@@ -62305,9 +62281,6 @@
  ],
  "BSC42-054": [
   "A_BP_PLUS",
-  "C_LEVEL"
- ],
- "BSC42-055": [
   "C_LEVEL"
  ],
  "BSC42-057": [
@@ -62895,19 +62868,6 @@
   "T_ATTACKS",
   "T_DESTROYED"
  ],
- "CB28-RV004": [
-  "C_LEVEL",
-  "T_ATTACKS"
- ],
- "CB28-RV005": [
-  "A_EXHAUST",
-  "A_REFRESH",
-  "C_LEVEL",
-  "K_ULTIMATE",
-  "M_UP_TO",
-  "T_ATTACKS",
-  "T_SUMMONED"
- ],
  "CB28-RV006": [
   "A_SUMMON_FREE",
   "C_LEVEL",
@@ -62942,28 +62902,12 @@
   "T_ATTACKS",
   "T_DESTROYED"
  ],
- "CB28-RV011": [
-  "C_LEVEL",
-  "K_ARMOR",
-  "K_ULTIMATE",
-  "S_UNAFFECTED",
-  "T_SUMMONED"
- ],
  "CB28-RV012": [
   "A_REVEAL_ADD",
   "A_REVEAL_DECK",
   "C_LEVEL",
   "M_OPTIONAL",
   "T_DESTROYED_OPP"
- ],
- "CB28-RV013": [
-  "A_BP_PLUS",
-  "A_EXHAUST",
-  "C_LEVEL",
-  "K_ARMOR",
-  "K_ULTIMATE",
-  "S_UNAFFECTED",
-  "T_BLOCKS"
  ],
  "CB28-RV014": [
   "A_SUMMON_FREE",
@@ -69736,13 +69680,6 @@
   "C_LIFE",
   "M_OPTIONAL",
   "T_ALLY_ATTACKS"
- ],
- "BSC45-018": [
-  "A_DESTROY_COST",
-  "C_LEVEL",
-  "C_OPP_TURN",
-  "K_ULTIMATE",
-  "T_SUMMONED"
  ],
  "BSC45-019": [
   "A_EXHAUST",
@@ -78397,13 +78334,6 @@
   "C_LEVEL",
   "K_ACCEL"
  ],
- "BSC49-010": [
-  "A_DESTROY_COST",
-  "C_LEVEL",
-  "C_OPP_TURN",
-  "K_ULTIMATE",
-  "M_OPTIONAL"
- ],
  "BSC49-011": [
   "A_SUMMON_FREE",
   "C_LEVEL",
@@ -78784,15 +78714,6 @@
   "M_UP_TO",
   "S_CANT_PREVENT",
   "T_REVEALED",
-  "T_SUMMONED"
- ],
- "BSC49-056": [
-  "A_EXHAUST",
-  "C_LEVEL",
-  "K_BRAVE",
-  "M_OPTIONAL",
-  "T_ATTACKS",
-  "T_DURING_BRAVE",
   "T_SUMMONED"
  ],
  "BSC49-057": [

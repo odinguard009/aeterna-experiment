@@ -64,6 +64,56 @@
   ]
  },
  {
+  "id": "BSC45-018",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 90000
+     }
+    ],
+    "if": {
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
   "id": "BSC45-030",
   "fxComplete": true,
   "effects": [
