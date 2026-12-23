@@ -4,6 +4,13 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.255.0
+- Lane: K and tooling
+- **Cards:** 8 more complete cards (BSC42-020, BSC45-016, BSC45-017, BSC45-073, BSC48-004, BSC50-002, BS62-031, BS63-020); 3,280 complete.
+- **Fixed:** two card filters were ignored by the game: BS53-015 reacted to every attack instead of only a Spirit with no cores, and BS60-048 reacted to any "Golden Cloud" card instead of a Spirit or Nexus.
+- **CPU Hard:** the page no longer stops while it looks ahead (longest block 196 ms -> 61 ms in a headless match); same decisions.
+- Card input: `tools/card_batch.sh` runs every check a card batch needs.
+
 ## v0.254.0
 - Lane: U/I (CPU and animation audit)
 - **New:** Run (Draft) mode on the Play page: seven opponents in a row; after each win pick one of three complete cards; one loss ends the run. The deck slots are not touched.
