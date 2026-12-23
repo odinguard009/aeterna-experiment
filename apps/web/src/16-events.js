@@ -155,7 +155,7 @@ document.addEventListener('click', e => {
   else if (a === 'dbcard') dbTap(v);
   else if (a === 'dbinfo') showCardDetail(v, 'deck');
   else if (a === 'db-chip') { const i = v.indexOf(':'); dbToggle(v.slice(0, i), v.slice(i + 1)); }
-  else if (a === 'db-row') { const i = v.lastIndexOf(':'); dbChange(v.slice(0, i), Number(v.slice(i + 1))); }
+  else if (a === 'db-row') { const i = v.lastIndexOf(':'); const id = v.slice(0, i), d = Number(v.slice(i + 1)); if (!dbChange(id, d) && d > 0) showCardDetail(id, 'deck'); }      // refused: the card page says why (like a tap on the tile)
   else if (a === 'db-key') dbKey(v);
   else if (a === 'db-freset') dbResetFilters();
   else if (a === 'db-min') dbMinToggle();

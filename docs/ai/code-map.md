@@ -173,7 +173,7 @@ cpuPlayPickBest, CPU_CANDIDATE_SEAT, CPU_POLICY_LEGACY, CPU_POLICY_SMART, CPU_PO
 ## packages/engine/src/cpu/09d-cpu-lookahead.js (72 lines, ~1.2k tokens) — CPU LOOKAHEAD (2026-12-22, CPU plan P4): the attack decision by its result. Every option (each ready attacker, or stop) is
 CPU_ATTACK_PLAN, CPU_LOOK, lookHost, lookDeal, lookPlayOut, cpuLookAttack
 
-## apps/web/src/10-modals.js (284 lines, ~6.3k tokens) — MODALS (promise based)
+## apps/web/src/10-modals.js (285 lines, ~6.3k tokens) — MODALS (promise based)
 modalKind, modalBtns, MAG_D, SWORD_D, IC_D, icoSVG, IC_RE, iconize, paintModal, cbNorm, plainFx, cbMore, cardOfBtn, uiInfo, modal, PEEK, endPeek, paintPeek, startPeek, peekRefresh, closeModal, modalPress, PICK, clearPick, pickIcon, webPick, PAY_LAST, webPayment, webPlace
 
 ## apps/web/src/11-human.js (364 lines, ~9.8k tokens) — HUMAN ACTIONS: the dialogs of the human seat. Board actions are intent records (v0.84.0, F3 = M3 rest):
@@ -182,8 +182,8 @@ humanCan, legalityHTML, FX_KW_START, FX_LINE_STOP, TPL_NAMES, descVersions, desc
 ## apps/web/src/12-zones.js (138 lines, ~3.1k tokens) — ZONES, LOG, RULES COVERAGE
 openZoneModal, fieldFxRows, fxCondText, openFieldFx, openLogModal, showRules
 
-## apps/web/src/13-render.js (465 lines, ~12.2k tokens) — RENDERING
-fitHand, fitNxTags, nameHTML, isPC, applyLayout, _rz, colorVar, cardColors, isMulti, colorSty, symSlices, symCount, isUltimate, cardCls, rebMark, symBadgeHTML, HAND_TYPE_RANK, sortedHand, handCardHTML, gemsHTML, coreTagHTML, fieldCardHTML, rowHTML, burstAreaHTML, soulAreaHTML, PILL_FULL, SLOT_G, fieldSlots, fieldAreaHTML, zoneBox, pv, zoneChip, trashBox, pileHTML, lifePlate, resPlate, STEP_WARN, stepTargets, stepWarn, stepClick, SLEEVE_TINTS, SLEEVE_MUL, sleeveMul, CORE_LOOKS, SOUL_GLOW, deckLook, coreVars, SLEEVE_IMG, CARD_BACK_URL, loadCardBack, sleeveSrc, cssUrl, sleeveImgCss, applyLook, hintText, SHOW_SIDE, sideFmtStd, sideHidden, renderBoard, fitGems, render, CUE, fxCueReset, aeRibbon, aeStrip, fxCues, LOG_OPEN, updateLogDrawer, toggleFullscreen, toggleLog, magBtnHTML, liveStatusHTML, HIST_KEY, HISTORY, recordMatch, histHTML, lifeTxt, switchView, renderSettings, renderLobby
+## apps/web/src/13-render.js (468 lines, ~12.3k tokens) — RENDERING
+fitHand, fitNxTags, nameHTML, isPC, applyLayout, _rz, colorVar, cardColors, isMulti, colorSty, symSlices, symCount, isUltimate, cardCls, rebMark, symBadgeHTML, HAND_TYPE_RANK, sortedHand, handCardHTML, gemsHTML, coreTagHTML, fieldCardHTML, rowHTML, burstAreaHTML, soulAreaHTML, PILL_FULL, SLOT_G, fieldSlots, fieldAreaHTML, zoneBox, pv, zoneChip, trashBox, pileHTML, lifePlate, resPlate, STEP_WARN, stepTargets, stepWarn, stepClick, SLEEVE_TINTS, SLEEVE_MUL, sleeveMul, CORE_LOOKS, SOUL_GLOW, deckLook, coreVars, SLEEVE_IMG, CARD_BACK_URL, loadCardBack, sleeveSrc, cssUrl, sleeveImgCss, applyLook, hintText, SHOW_SIDE, sideFmtStd, sideHidden, renderBoard, fitGems, render, CUE, fxCueReset, aeRibbon, aeStrip, fxCues, LOG_OPEN, updateLogDrawer, toggleFullscreen, toggleLog, magBtnHTML, liveStatusHTML, HIST_KEY, HISTORY, recordMatch, histHTML, lifeTxt, matchOverlaysOff, switchView, renderSettings, renderLobby
 
 ## apps/web/src/13a-deckbuilder.js (573 lines, ~14.3k tokens) — DECK BUILDER (v0.53.0 redesign; list performance from v0.52.1)
 DB_COLORS, DB_TYPES, DB_COSTS, DB_GROUP_ALL, DB_TYPE_GROUPS, DB_GROUPS, RAINBOW, filterPipsHTML, filterTypesHTML, DB_BPS, DB_CORES, DB_FAMS, DB_ICONS, DB_VALS, dbVals, dbFamilies, ddMode, ddList, ddSel, ddSortDef, ddButton, ddMenuEl, ddPick, ddReset, DBF, DB_UNDO, DB_IO, dbArr, dbTypeOf, dbSetOf, dbFilterOK, dbPlusOK, dbGroupOK, DBV, DB_GAP, DB_COLL, dbIndex, dbSets, dbActiveCount, DB_RARITY_ORDER, DB_SORT_VAL, DB_SORT_KEYS, dbSortCmp, dbFilter, fxMarked, FX_MARK_LBL, fxMarkHTML, dbCardHTML, dbWindow, dbScroll, dbSearchInput, dbBar, DB_MIN, dbMinApply, dbMinToggle, dbMenu, dbDd, DB_TAB, dbTab, renderDbLook, dbCover, SLEEVE_BLOB, dbSleeveSet, dbSleeveClear, dbLook, dbToggle, dbResetFilters, DB_SAVE_T, dbSaved, dbNameCommit, dbNameInput, dbSave, dbSnap, dbCanAdd, dbChange, dbReplace, dbClear, dbUndo, dbRedo, dbTestHand, DB_SIZE_KEY, DB_SIZE, dbSize, dbFlyFrom, dbFlyTo, DB_LP, DB_PEEK, dbPeekHide, dbTap, dbKey, dbDetect, dbCsv, dbDeckPng, dbImport, dbExport, dbShareCode, dbShareResolve, dbShare, DB_COLCH, dbRingHTML, dbChips, DB_ODDS, dbOddsPct, dbOddsHTML, dbOddsRefresh, dbOddsKey, dbOddsRedraw, dbStatsHTML, dbRowsHTML, renderDbDeck, dbPlayNow, dbSheet, renderDeckBuilder
@@ -335,5 +335,5 @@ matchSnapshot, matchRestore
 ## packages/engine/src/match/15d-puzzle.js (71 lines, ~1.6k tokens) — v0.262 DAILY PUZZLE: "win this turn" from a stored board (also the scenario fixtures: 16-events.js loadScenario)
 buildBoard, exportBoard, puzzleSetup, puzzleRun
 
-## apps/web/src/16-events.js (372 lines, ~8k tokens) — EVENTS (delegation)
+## apps/web/src/16-events.js (372 lines, ~8.1k tokens) — EVENTS (delegation)
 hScrollable, HDRAG, GAME_ACTS, gameAct, replayOf, lastReplay, runReplay, loadScenario, testSetup, defBuiltin, BOOT_SPLASH_MS, LOADER_TPL, showLoading, hideLoading, toggleFullscreen, scenarioFromHash

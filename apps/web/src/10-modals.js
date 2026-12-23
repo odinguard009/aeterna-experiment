@@ -114,6 +114,7 @@ function modal(cfg) {
     /* v0.104.0 (A1e fix): only modals that stand for an engine decision go into the input record; UI-only dialogs
        (card menus, zone views, info/confirm prompts) are not part of a match's record, so replaying a record now hits
        exactly one recorded answer per engine prompt (a UI menu's answer used to close the replay's own modal and diverge). */
+    matchOverlaysOff(false);
     MODAL = { resolve: v => { if (!cfg.uiOnly) recIn({ m: v === undefined ? null : v }); resolve(v); }, cfg, stage: cfg.flash ? 0 : 1 };
     paintModal();
     if (/Flash Timing/.test(cfg.title || '')) aeRibbon('YOUR FLASH TIMING'); else if (/VICTORY|DEFEAT|MATCH OVER/.test(cfg.title || '')) aeRibbon(null);
@@ -159,7 +160,7 @@ function clearPick() {
 /* the field pick of a 'pick' decision (05b-decide.js); decide() throws ABORT when the match changed meanwhile */
 const pickIcon = html => html.replace(/^(\S+) /, (m, e) => IC_D[e] ? icoSVG(e, 'pk-ic') + ' ' : m);   // owner 2026-11-15: a leading emoji shows as its silhouette (local and online pick bars)
 function webPick(cfg) {
-  clearPick();
+  clearPick(); matchOverlaysOff(false);
   return new Promise(res => {
     PICK = { uids: new Set(cfg.uids), mark: cfg.mark, buttons: cfg.buttons || [], res };
     $('pick-text').innerHTML = pickIcon(String(cfg.text || ''));
