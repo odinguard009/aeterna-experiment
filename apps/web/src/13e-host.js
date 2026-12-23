@@ -43,11 +43,11 @@ function sendIntent(it) {
 }
 function webView(ev) {
   switch (ev && ev.type) {
-    case 'board': render(); break;
+    case 'board': reviewNote(); render(); break;
     case 'decks': renderLobby(); renderDeckBuilder(); break;
     case 'screen': switchView(ev.id); break;
     case 'reset': actFlush(); clearPick(); closeModal(null); break;
-    case 'matchEnd': actFlush(); if (!SIM) { resumeClear(); recordMatch(ev.winner); showGameOver(); } break;
+    case 'matchEnd': actFlush(); if (!SIM) { if (!G.puzzle) resumeClear(); recordMatch(ev.winner); showGameOver(); } break;
     case 'effect': effectPanel(ev); if (ev.uid != null && !SIM && cpuSide(ev.side)) focusNew(ev.uid); if (ev.magic) playedReveal(ev, 'MAGIC'); break;
     case 'played': playedReveal(ev, 'SUMMON'); break;
     case 'core': coreFly(ev); break;

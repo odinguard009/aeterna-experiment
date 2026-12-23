@@ -218,7 +218,7 @@ ONL_CFG, ONL_ACCOUNT, onlConfig, onlAccount, onlAccountHTML, renderOnlineLobby, 
 ## apps/web/src/13k-cardpanel.js (33 lines, ~0.7k tokens) — CARD PANEL (v0.122.0, U14b battle PC; docs/design/mockup-v14.html)
 PANEL_ID, CP_MIN, cpMinToggle, cardPanelHTML, panelCardOf
 
-## apps/web/src/13l-emote.js (75 lines, ~1.6k tokens) — EFFECT ACTIVE PANEL + EMOTICONS (v0.125.0, U14d2; docs/design/mockup-v14.html)
+## apps/web/src/13l-emote.js (76 lines, ~1.6k tokens) — EFFECT ACTIVE PANEL + EMOTICONS (v0.125.0, U14d2; docs/design/mockup-v14.html)
 EMOTES, EMOTE_GAP, EMOTE_AT, emoteLeft, EFF_MS, effectPanel, PLAYED_MS, playedReveal, emotePop, emoteSend, uiTakeBack
 
 ## apps/web/src/13m-lore.js (56 lines, ~1.8k tokens) — LORE (v0.131.0, U14g; docs/design/mockup-v14.html): the English flavor texts of the cards, read in order by series.
@@ -254,7 +254,7 @@ MARK_D, markSvg, flagSource, kBP, statusMarks, marksHTML, marksText, braveUnderH
 ## apps/web/src/13w-reveal.js (44 lines, ~0.9k tokens) — REVEAL VIEW (owner review 2026-11-08 (b), item 6; Aegis-style)
 REVEAL, REVEAL_MS, revealClose, revealView, revealTick, revealHold
 
-## apps/web/src/13x-result.js (62 lines, ~1.4k tokens) — RESULT SCREEN (owner review 2026-11-08 (b), item 7; Aegis layout, Aeterna style)
+## apps/web/src/13x-result.js (65 lines, ~1.4k tokens) — RESULT SCREEN (owner review 2026-11-08 (b), item 7; Aegis layout, Aeterna style)
 sideIds, deckTileHTML, resultHTML, deckOfMatchHTML, showGameOver, resultBtn
 
 ## apps/web/src/13y-alive.js (63 lines, ~1.3k tokens) — LIVELIER BATTLE (owner review 2026-11-08 (b), item 12; mood reference: Battle Spirits CrossOver gameplay footage)
@@ -314,6 +314,15 @@ DECK_LINK_MAX, deckShareLink, deckFromHash, deckLinkImport
 ## apps/web/src/14p-run.js (98 lines, ~1.9k tokens) — 2026-12-23: RUN (draft). Start with a ready-made deck, beat seven CPU opponents in a row. After each win pick one of three complete
 RUN_KEY, RUNM, runLoad, runSave, runComplete, runRand, runSwap, runOffers, runNew, runResult, runPickCard, runStart, runOver, runHTML
 
+## apps/web/src/14q-puzzle-data.js (33 lines, ~6.4k tokens)
+PUZZLES
+
+## apps/web/src/14r-puzzle.js (34 lines, ~0.6k tokens) — DAILY PUZZLE (v0.262): "win this turn". The board and the turn loop are in the engine (15d-puzzle.js), the boards in
+PUZZLE_KEY, puzzleDay, puzzleToday, puzzleLoad, puzzleSave, PUZZLE_DAY, puzzleStart, puzzleOver, puzzleHTML
+
+## apps/web/src/14s-review.js (35 lines, ~0.7k tokens) — AFTER A LOSS (v0.262): facts of the match, turn by turn, noted from the board views. It states what happened and never
+reviewNote, reviewFacts, reviewHTML, reviewShow
+
 ## packages/engine/src/match/15-match.js (82 lines, ~2.2k tokens) — MATCH START / END
 closeMatch, startNewGame, matchSummary
 
@@ -323,5 +332,8 @@ newPortRecord, portRecord, boardSnapshot, reportPackage, runPortRecord, takeBack
 ## packages/engine/src/match/15c-match-snapshot.js (62 lines, ~1k tokens) — MATCH SNAPSHOT (2026-12-21, CPU plan P2): a faithful copy of the live match state, and an in-place restore of it.
 matchSnapshot, matchRestore
 
-## apps/web/src/16-events.js (397 lines, ~8.7k tokens) — EVENTS (delegation)
+## packages/engine/src/match/15d-puzzle.js (71 lines, ~1.6k tokens) — v0.262 DAILY PUZZLE: "win this turn" from a stored board (also the scenario fixtures: 16-events.js loadScenario)
+buildBoard, exportBoard, puzzleSetup, puzzleRun
+
+## apps/web/src/16-events.js (372 lines, ~8k tokens) — EVENTS (delegation)
 hScrollable, HDRAG, GAME_ACTS, gameAct, replayOf, lastReplay, runReplay, loadScenario, testSetup, defBuiltin, BOOT_SPLASH_MS, LOADER_TPL, showLoading, hideLoading, toggleFullscreen, scenarioFromHash

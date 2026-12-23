@@ -104,7 +104,8 @@ const FONT_URL = /url\(data:font\/woff2;base64,[A-Za-z0-9+/=]+\)/g, SIDES_RE = /
 // 2026-11-08 owner review (b) (effect order sheet, effect / Legacy confirm, card option tags, status markers, result screen, animations): raised B01 1760 -> 1810, B02 465 -> 480, B04 265 -> 280 KB on purpose; 2026-11-09 the embedded card back: B01 -> 1850, B02 -> 505 KB.
 // 2026-11-29 (Aegis function plan: draw odds, take back, match clock, CPU audit, drag to play, skip empty steps, history tools): raised B02 580 -> 600 KB and B01 2100 -> 2200 KB on purpose (the page was 893 bytes over the old B01).
 // v0.228.0 (CrossOver gap plan): raised B01 1900 -> 2100 KB and B02 520 -> 580 KB on purpose: rules quiz bank, log explanations, tutorial, match formats, gauntlet.
-test('B01 index.html without the card pack stays under 2200 KB', () => assert.ok(Buffer.byteLength(noFont(code)) < 2200e3, Buffer.byteLength(noFont(code))));   // 2026-11-09: 1850 -> 1860 KB on purpose (smart CPU 09b + Manual payment dialog, about 14 KB); 2026-11-10: 1860 -> 1870 (why-log, report button, payment prefill)
+// 2026-12-24: raised B01 2200 -> 2210 KB on purpose (daily puzzle boards and the loss review; 0.8 KB over).
+test('B01 index.html without the card pack stays under 2210 KB', () => assert.ok(Buffer.byteLength(noFont(code)) < 2210e3, Buffer.byteLength(noFont(code))));   // 2026-11-09: 1850 -> 1860 KB on purpose (smart CPU 09b + Manual payment dialog, about 14 KB); 2026-11-10: 1860 -> 1870 (why-log, report button, payment prefill)
 // v0.186.0 (Brave costLe): raised B02 290 -> 292 KB on purpose: the Brave combine condition costLe (parser, braveFits, types) put the page 0.9 KB over the limit.
 // v0.188.0 (R2): raised B02 292 -> 294 KB on purpose: the Family list, BP / core and colour-mode filters (shared by the Deck Builder and the Library) put the page 0.04 KB over the limit.
 // v0.195.0 (Lane K): raised B02 294 -> 296 KB on purpose: viaLegacy and BOUNCE_OPP n/bpLe put the engine 0.01 KB over the limit.
@@ -132,7 +133,8 @@ test('B01 index.html without the card pack stays under 2200 KB', () => assert.ok
 // 2026-11-10 (lane-k merge): B01 1870 -> 1900 KB, B02 508 -> 520 KB on purpose (lane-k engine code, 500+ cards of effects).
 // 2026-11-10 (task A, Report button): raised B02 505 -> 508 KB on purpose (report package, board picture, Report buttons; 191 B over). Task H tries to bring it back.
 // 2026-12-23: raised B02 600 -> 606 KB on purpose (Run draft mode, cpuRev 8 and the animation catch-up; 403 B over).
-test('B02 index.html without the card pack, gzipped, stays under 606 KB', () => { const n = gzipSync(noFont(code), { level: 9 }).length; assert.ok(n < 606e3, n); });
+// 2026-12-24: raised B02 606 -> 612 KB on purpose (daily puzzle: 30 stored boards and the mode; 3.0 KB over).
+test('B02 index.html without the card pack, gzipped, stays under 612 KB', () => { const n = gzipSync(noFont(code), { level: 9 }).length; assert.ok(n < 612e3, n); });
 test('B03 the embedded card pack stays under 3.2 MB (room for all cards; never embed staging data; 2.1e6 -> 3.2e6 on 2026-11-04 after the master import)', () => assert.ok(packLen < 3.2e6, packLen));
 // v0.93.0 (U6): raised 90 -> 96 KB on purpose (roadmap item U allows it with a note): U6-U8 add the My decks page and the
 // deck builder restyle; unused rules were trimmed first in v0.92.0. The next raise needs the same kind of note.
