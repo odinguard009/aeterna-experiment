@@ -57,6 +57,25 @@ Facts from the repo today: about 12,270 of 15,548 cards are partial; 11,565 of t
 | I5 | Tests generated from the printed clause for newly completed cards (A4 of the older plan) | tests come from the text, not from recorded behaviour |
 Rule kept: a card marked complete that does not do what its text says is worse than a partial one, so I4 and I5 run before I1 to I3 are sped up. Start with I0 (measure only).
 
+## 3c. Card input, measured, and the way forward (2026-12-23, v0.254.0)
+
+Measured this day (method: read the data through the headless engine and run `compile_v2.run` on the cards):
+
+- Library: 3,280 complete, 12,248 partial; only 589 partial cards have any compiled effect. In the release-date scope (s0528all): 3,549 open.
+- Whole-sentence copying is not enough: 25,067 distinct sentence shapes on partial cards, 21,135 of them occur once; the 5,000 most frequent would complete 2,231 of 12,248.
+- The existing compiler fully compiles **15 of the 3,549** open cards. First reasons: unread wiki templates (`{{Contract}}` 410, `{{Mirage}}` 196, `{{Mani}}` 118, `{{mirage}}` 90, `{{Accel}}` 81), Magic without a Main/Flash split 193, `(Once per Turn: Same Name)` / `(Can't Stack)` heads 190. It was written for the staged export, not for the text now in `data/cards`. Only the first blocker per card was counted, so engine gaps hidden behind an unread template are not measured.
+- Accuracy today: of 733 complete cards with effects (no compiled note), the compiler also compiles 185, and only 19 are identical as JSON. Some differences are only form (`step: ATTACK` vs `attackStep`), some outputs have no `effects` entry where the shipped card has one (`ALSO_TREATED`; whether the compiler puts it elsewhere is not checked). Its output must not auto-complete a card.
+
+Steps, each with a gate (no cards-per-day figure before C3 has produced one):
+
+| Step | Work | Gate |
+|---|---|---|
+| C0 | One batch command: apply -> `fx_validate` -> wording check -> `clause_audit` -> `release_order.py` -> `dev_inventory --write` -> build -> `--check` -> lint -> `build.test.mjs`; tests find `python` on Windows | one command, green locally = green in CI for a card batch |
+| C1 | Input normaliser: read the current library text (templates, heads, Magic split) | fully compiled count on the 3,549 measured again |
+| C2 | Accuracy harness: compare with complete hand cards after normalising equal forms; render JSON back to words and compare turn, level, optional, once-per-turn, up-to / exact, own / opposing, cost, duration | every mismatch explained; a rule with an unexplained one never auto-completes |
+| C3 | Timed pilot on 30 random in-scope cards, two ways: compiler + full read, and model-drafted JSON + `fx_validate` + independent full read | minutes per correct card and wrong cards written down; adopt only a way with 0 wrong cards that is faster than hand work |
+| C4 | Resume Lane K with the adopted way, 30-50 cards per PR, release at +100; hand tests only for new mechanics | +100 complete per release |
+
 ## 4. Risks stated plainly
 - A clone by replay may be too slow on a phone; P2 measures it before anything is built on it.
 - Search on a phone competes with the UI; the time budget and a "no search on Easy" rule are part of P4.

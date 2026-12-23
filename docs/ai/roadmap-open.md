@@ -4,6 +4,8 @@ Read the lines for the colour or mechanic you touch before starting. Newest firs
 
 ## Current focus (owner order 2026-11-30): engine and card-effect input
 Owner: ignore real-device checks, PvP hosting and the UI audit findings until told to touch them. Lane K resumed by the owner (2026-12-22); CPU P3/P5 closed, no retry. Plans: `docs/ai/engine-and-bot-plan.md` (CPU steps P0-P8 and card-input steps I0-I5, each with a gate). Start order: I0 and P0 (measure only, no risk), RA-PENDING-REF (small rule check), then P2 (state clone) and I1 (mechanic-first batches); I4 (round-trip check) before any speed-up of input.
+**Next update plan (2026-12-23, after v0.254.0):** (1) v0.255.0: card-input tooling C0-C3 (`engine-and-bot-plan.md` 3c) and yield inside the Hard lookahead; re-measure the animation backlog and build one event queue only if the lag is still there. (2) Lane K with the adopted input way (batch 2: check how `LEAVES` really fires before changing data). (3) Named bosses, then daily puzzle and post-loss review. UI audit findings and PvP hosting stay paused.
+
 Disposition of the older open items (checked against this file 2026-11-30):
 - Done, delete when the PF lines below are next edited: BRAVE-LEAVE human choice (2026-11-15, `cpuRev` 3, test K37); Family direct reads (v0.237.0 part 1).
 - Decided 2026-12-22, delete at the next edit: RA-PENDING-REF. A destroyed card waiting for its own effect is not counted by "for each X you control" (no ruling says it is controlled); tests `tests/unit/pending_ref.test.mjs`. Change only on an official ruling.
