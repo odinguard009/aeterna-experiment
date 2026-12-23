@@ -47,6 +47,38 @@
   ]
  },
  {
+  "id": "CB25-026",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 1
+     },
+     {
+      "do": "REFRESH_SPIRIT",
+      "n": 1,
+      "match": {
+       "family": [
+        "Flash"
+       ]
+      },
+      "if": {
+       "attackStep": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to your Trash. Also, if it's either Attack Step, refresh a \"Flash\" family Spirit you control."
+   }
+  ]
+ },
+ {
   "id": "CB25-043",
   "brave": {
    "bp": 1000,

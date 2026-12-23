@@ -35607,16 +35607,65 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Team: CoZ12]",
-   "{{burst|After an opposing Spirit/Ultimate attacks}}",
-   "Summon this card without paying the cost.",
-   "[LV1][LV2][LV3] (When Summoned/Attacks)",
-   "Destroy an opposing Cost 5 or less Spirit, and when you couldn't destroy, put a core from the Void to any of your Spirits."
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "M",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 5
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "if": {
+       "prev": false
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Destroy an opposing Cost 5 or less Spirit, and when you couldn't destroy, put a core from the Void to any of your Spirits."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 5
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "if": {
+       "prev": false
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Destroy an opposing Cost 5 or less Spirit, and when you couldn't destroy, put a core from the Void to any of your Spirits."
+   }
   ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "burst": {
+   "when": "OPP_ATTACK",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  },
  {
   "id": "BSC46-026",

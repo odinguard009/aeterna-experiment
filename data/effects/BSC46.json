@@ -48,6 +48,66 @@
   ]
  },
  {
+  "id": "BSC46-025",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 5
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "if": {
+       "prev": false
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Destroy an opposing Cost 5 or less Spirit, and when you couldn't destroy, put a core from the Void to any of your Spirits."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 5
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "if": {
+       "prev": false
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Destroy an opposing Cost 5 or less Spirit, and when you couldn't destroy, put a core from the Void to any of your Spirits."
+   }
+  ],
+  "burst": {
+   "when": "OPP_ATTACK",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
+ },
+ {
   "id": "BSC46-042",
   "brave": {
    "bp": 5000,

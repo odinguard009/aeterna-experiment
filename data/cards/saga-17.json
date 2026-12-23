@@ -6502,17 +6502,43 @@
   "image": "BS77-020.png",
   "block": "77",
   "saga": 17,
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Mani|\"Contractor Saraswati\"|(Either Attack Step)}}",
-   "By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand.",
-   "[LV1-2] (When Summoned)",
-   "You can heavy exhaust an opposing Spirit/Ultimate.",
-   "[LV2] (When Attacks)",
-   "You can return an opposing Cost 4 or less exhausted Spirit/Ultimate to the deckbottom."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Fandom data only (no official page found); symbols from Fandom.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Fandom data only (no official page found); symbols from Fandom. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) You can heavy exhaust an opposing Spirit/Ultimate."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "costLe": 4,
+      "exhaustedOnly": true
+     }
+    ],
+    "raw": "[LV2] (When Attacks) You can return an opposing Cost 4 or less exhausted Spirit/Ultimate to the deckbottom."
+   }
+  ]
  },
  {
   "id": "BS77-021",

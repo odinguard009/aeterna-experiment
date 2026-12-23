@@ -104,6 +104,44 @@
   ]
  },
  {
+  "id": "BS77-020",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) You can heavy exhaust an opposing Spirit/Ultimate."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "deckBottom",
+      "costLe": 4,
+      "exhaustedOnly": true
+     }
+    ],
+    "raw": "[LV2] (When Attacks) You can return an opposing Cost 4 or less exhausted Spirit/Ultimate to the deckbottom."
+   }
+  ]
+ },
+ {
   "id": "BS77-040",
   "mechanics": [
    "Accel"

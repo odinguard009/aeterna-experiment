@@ -1,5 +1,51 @@
 [
  {
+  "id": "CB26-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "name": [
+        "WILD TIGER",
+        "BARNABY BROOKS Jr."
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void each to this Spirit and a “WILD TIGER”/“BARNABY BROOKS Jr.” you control."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "colors": [
+     "red"
+    ],
+    "symbol": true,
+    "raw": "[LV1][LV2] This Spirit's symbol is also treated as Red."
+   }
+  ]
+ },
+ {
   "id": "CB26-006",
   "fxComplete": true,
   "effects": [
