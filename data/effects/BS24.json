@@ -343,7 +343,8 @@
     "lv": [
      2
     ],
-    "raw": "[LV2] Curse (When Attacks) Destroy an opposing Spirit that blocked when the battle resolves at the end of battle."
+    "raw": "[LV2] Curse (When Attacks) Destroy an opposing Spirit that blocked when the battle resolves at the end of battle.",
+    "spiritOnly": true
    }
   ],
   "fxComplete": true
@@ -376,7 +377,8 @@
      2,
      3
     ],
-    "raw": "[LV1][LV2][LV3] Curse (When Attacks) Destroy an opposing Spirit that blocked when the battle resolves at the end of battle."
+    "raw": "[LV1][LV2][LV3] Curse (When Attacks) Destroy an opposing Spirit that blocked when the battle resolves at the end of battle.",
+    "spiritOnly": true
    },
    {
     "trigger": "DESTROYED",
@@ -1096,7 +1098,8 @@
       "symbolsGe": 2
      }
     ],
-    "raw": "[LV3][LV4] (When Attacks) Return an opposing Spirit with two or more symbols to the Hand."
+    "raw": "[LV3][LV4] (When Attacks) Return an opposing Spirit with two or more symbols to the Hand.",
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",

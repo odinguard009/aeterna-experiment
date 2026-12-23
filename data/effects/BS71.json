@@ -173,7 +173,8 @@
      }
     ],
     "raw": "{{Mirage|Cost 2 (}} During Set (When Set) (Once per Turn: Same Name) During this turn, every \"Weapon Insect\" family Spirit you control gains +1000 BP for each counter you have.",
-    "sameName": true
+    "sameName": true,
+    "spiritOnly": true
    }
   ],
   "fxComplete": true

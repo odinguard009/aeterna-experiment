@@ -686,7 +686,8 @@
       "do": "REFRESH"
      }
     ],
-    "raw": "[LV1][LV2][LV3] (Opposing Attack Step) When an opposing Spirit attacks, this Spirit can refresh."
+    "raw": "[LV1][LV2][LV3] (Opposing Attack Step) When an opposing Spirit attacks, this Spirit can refresh.",
+    "spiritOnly": true
    },
    {
     "trigger": "STATIC",
@@ -762,7 +763,8 @@
      "step": "MAIN",
      "oppTurn": false
     },
-    "raw": "[LV2] (Your Main Step) When your Spirit with Accel is summoned, put a core from the Void to this Spirit."
+    "raw": "[LV2] (Your Main Step) When your Spirit with Accel is summoned, put a core from the Void to this Spirit.",
+    "spiritOnly": true
    }
   ],
   "fxComplete": true
@@ -841,7 +843,8 @@
       ]
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks/Blocks) At the end of the battle, return an opposing Spirit to the Hand."
+    "raw": "[LV2][LV3] (When Attacks/Blocks) At the end of the battle, return an opposing Spirit to the Hand.",
+    "spiritOnly": true
    }
   ],
   "fxComplete": true

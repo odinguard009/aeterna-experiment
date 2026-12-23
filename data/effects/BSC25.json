@@ -385,7 +385,8 @@
       }
      }
     ],
-    "raw": "During Left Brave (When Attacks) By discarding an opposing Burst, during this turn, all your Spirits gain +5000 BP."
+    "raw": "During Left Brave (When Attacks) By discarding an opposing Burst, during this turn, all your Spirits gain +5000 BP.",
+    "spiritOnly": true
    }
   ]
  },

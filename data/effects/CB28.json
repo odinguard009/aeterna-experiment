@@ -242,7 +242,8 @@
       "kind": "spirit"
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Return an opposing Spirit to the Hand."
+    "raw": "[LV1][LV2] (When Summoned) Return an opposing Spirit to the Hand.",
+    "spiritOnly": true
    },
    {
     "trigger": "STATIC",

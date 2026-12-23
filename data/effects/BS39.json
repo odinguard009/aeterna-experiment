@@ -351,7 +351,8 @@
       "subject": true
      }
     ],
-    "raw": "[LV1][LV2][LV3] (Opposing Attack Step) When your \"Machine Beast\" family Spirit blocks, refresh that Spirit."
+    "raw": "[LV1][LV2][LV3] (Opposing Attack Step) When your \"Machine Beast\" family Spirit blocks, refresh that Spirit.",
+    "spiritOnly": true
    }
   ],
   "fxComplete": true
@@ -733,7 +734,8 @@
      }
     ],
     "braved": true,
-    "raw": "During Left/Right Brave (When Attacks) Destroy an opposing exhausted Spirit."
+    "raw": "During Left/Right Brave (When Attacks) Destroy an opposing exhausted Spirit.",
+    "spiritOnly": true
    }
   ]
  },

@@ -16,7 +16,8 @@
       "to": "pick"
      }
     ],
-    "raw": "Flash - {{Accel|Cost 1}} During this turn, give a Spirit +3000 BP. After this effect resolves, put this card onto the Removed Zone."
+    "raw": "Flash - {{Accel|Cost 1}} During this turn, give a Spirit +3000 BP. After this effect resolves, put this card onto the Removed Zone.",
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",

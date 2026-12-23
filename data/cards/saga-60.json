@@ -24653,7 +24653,8 @@
     "if": {
      "oppTurn": false
     },
-    "raw": "[LV2][LV3] (Your Turn) (Once per turn: same name) When one of your \"Spirit Armor\" and \"Scalostle\" family Brave cards in your Hand would be discarded by your effect, you can summon it instead of putting it in the Trash."
+    "raw": "[LV2][LV3] (Your Turn) (Once per turn: same name) When one of your \"Spirit Armor\" and \"Scalostle\" family Brave cards in your Hand would be discarded by your effect, you can summon it instead of putting it in the Trash.",
+    "spiritOnly": true
    }
   ]
  },
@@ -60376,7 +60377,8 @@
       "self": true
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) Once per turn, destroy an Exhausted opposing Spirit, and this Spirit Refreshes."
+    "raw": "[LV2][LV3] (When Attacks) Once per turn, destroy an Exhausted opposing Spirit, and this Spirit Refreshes.",
+    "spiritOnly": true
    }
   ]
  },

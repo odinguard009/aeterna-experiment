@@ -352,7 +352,8 @@
       "self": true
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) Once per turn, destroy an Exhausted opposing Spirit, and this Spirit Refreshes."
+    "raw": "[LV2][LV3] (When Attacks) Once per turn, destroy an Exhausted opposing Spirit, and this Spirit Refreshes.",
+    "spiritOnly": true
    }
   ]
  },

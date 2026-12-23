@@ -108,7 +108,8 @@
       "bpLe": 5000
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing 5000 BP or less Spirit."
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing 5000 BP or less Spirit.",
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -629,7 +630,8 @@
       "to": "anySpirit"
      }
     ],
-    "raw": "[LV2] (When Blocks) Put a core from the Void to any of your Spirits."
+    "raw": "[LV2] (When Blocks) Put a core from the Void to any of your Spirits.",
+    "spiritOnly": true
    },
    {
     "trigger": "STATIC",

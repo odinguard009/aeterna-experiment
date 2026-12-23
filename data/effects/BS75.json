@@ -1910,7 +1910,8 @@
      ],
      "costGe": 6
     },
-    "raw": "[LV3] (Can't Stack) All your Cost 6 or more \"Thunderive\" family Spirits gain an extra Yellow symbol."
+    "raw": "[LV3] (Can't Stack) All your Cost 6 or more \"Thunderive\" family Spirits gain an extra Yellow symbol.",
+    "spiritOnly": true
    }
   ]
  },

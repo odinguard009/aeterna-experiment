@@ -6179,7 +6179,8 @@
       "to": "attacker"
      }
     ],
-    "raw": "{{mirage|Cost 2 ( (Red Core))}} During Set (Your Attack Step) All your \"Primordial\" family Spirits gain +5000 BP."
+    "raw": "{{mirage|Cost 2 ( (Red Core))}} During Set (Your Attack Step) All your \"Primordial\" family Spirits gain +5000 BP.",
+    "spiritOnly": true
    },
    {
     "trigger": "ACTIVATE",
@@ -6755,7 +6756,8 @@
       "counterIfFamily": "Blade Beast"
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void each to two Green \"Devotee\"/\"Concluser\" family Spirits you control. When this effect puts any core to another \"Blade Beast\" family Spirit you control, your counter +1."
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void each to two Green \"Devotee\"/\"Concluser\" family Spirits you control. When this effect puts any core to another \"Blade Beast\" family Spirit you control, your counter +1.",
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -7067,7 +7069,8 @@
       "to": "anySpirit"
      }
     ],
-    "raw": "When your \"Blade Beast\" family Spirit is summoned during either Attack Step, you can pay one cost to summon this card from the Hand. When you've done so, your counter +1."
+    "raw": "When your \"Blade Beast\" family Spirit is summoned during either Attack Step, you can pay one cost to summon this card from the Hand. When you've done so, your counter +1.",
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -7157,7 +7160,8 @@
       }
      }
     ],
-    "raw": "{{Mirage|Cost 3 ( (Green Core))}} During Set (Your Attack Step) Once per turn, when cards are put onto the opposing Removed Zone, you can refresh a Green Cost 5 or more \"Blade Beast\" family Spirit you control."
+    "raw": "{{Mirage|Cost 3 ( (Green Core))}} During Set (Your Attack Step) Once per turn, when cards are put onto the opposing Removed Zone, you can refresh a Green Cost 5 or more \"Blade Beast\" family Spirit you control.",
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -7250,7 +7254,8 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) If you control any \"Contractor Hermes\", you can put two cores from the Void to any of your Spirits. Then, you can banish every card in the opposing Trash. When this effect banishes four or more cards, the opponent puts a card from their Hand to their Removed Zone."
+    "raw": "[LV1][LV2] (When Summoned) If you control any \"Contractor Hermes\", you can put two cores from the Void to any of your Spirits. Then, you can banish every card in the opposing Trash. When this effect banishes four or more cards, the opponent puts a card from their Hand to their Removed Zone.",
+    "spiritOnly": true
    },
    {
     "trigger": "OPP_REMOVED",
@@ -7415,7 +7420,8 @@
       "incNexus": true
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) (Once per Turn: Same Name) Put a core from the Void each to five \"Blade Beast\" family Spirits/Nexuses you control."
+    "raw": "[LV1][LV2] (When Summoned) (Once per Turn: Same Name) Put a core from the Void each to five \"Blade Beast\" family Spirits/Nexuses you control.",
+    "spiritOnly": true
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -7549,7 +7555,8 @@
       ]
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) You can return a card from the opposing Removed Zone to the deckbottom. When this effect returns a Cost 7 or more card, put two cores from the Void to your Spirits."
+    "raw": "[LV2][LV3] (When Attacks) You can return a card from the opposing Removed Zone to the deckbottom. When this effect returns a Cost 7 or more card, put two cores from the Void to your Spirits.",
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -7565,7 +7572,8 @@
       "voidN": 2
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) You can return a card from the opposing Removed Zone to the deckbottom. When this effect returns a Cost 7 or more card, put two cores from the Void to your Spirits."
+    "raw": "[LV2][LV3] (When Attacks) You can return a card from the opposing Removed Zone to the deckbottom. When this effect returns a Cost 7 or more card, put two cores from the Void to your Spirits.",
+    "spiritOnly": true
    }
   ],
   "manifest": {
@@ -9572,7 +9580,8 @@
       "n": 1
      }
     ],
-    "raw": "[LV1][LV2] (Your Attack Step) Once per turn, when your \"Primordial\"/\"Reptile Beast\" family Spirit attacks, if you have four counters or less, your counter +1. If you have five counters or more, +1 core to one of your \"Contractor Gaia\" Grandwalker Nexuses."
+    "raw": "[LV1][LV2] (Your Attack Step) Once per turn, when your \"Primordial\"/\"Reptile Beast\" family Spirit attacks, if you have four counters or less, your counter +1. If you have five counters or more, +1 core to one of your \"Contractor Gaia\" Grandwalker Nexuses.",
+    "spiritOnly": true
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -9602,7 +9611,8 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (Your Attack Step) Once per turn, when your \"Primordial\"/\"Reptile Beast\" family Spirit attacks, if you have four counters or less, your counter +1. If you have five counters or more, +1 core to one of your \"Contractor Gaia\" Grandwalker Nexuses."
+    "raw": "[LV1][LV2] (Your Attack Step) Once per turn, when your \"Primordial\"/\"Reptile Beast\" family Spirit attacks, if you have four counters or less, your counter +1. If you have five counters or more, +1 core to one of your \"Contractor Gaia\" Grandwalker Nexuses.",
+    "spiritOnly": true
    },
    {
     "trigger": "DESTROYED",
@@ -18241,7 +18251,8 @@
      }
     ],
     "raw": "{{Mirage|Cost 2 (}} During Set (When Set) (Once per Turn: Same Name) During this turn, every \"Weapon Insect\" family Spirit you control gains +1000 BP for each counter you have.",
-    "sameName": true
+    "sameName": true,
+    "spiritOnly": true
    }
   ],
   "fxComplete": true,
@@ -29712,7 +29723,8 @@
       "bpLe": 5000
      }
     ],
-    "raw": "Flash - {{Accel|Cost 4 ( (Red Core) (Six-Color Core))}} Destroy a 5000 BP or less Spirit. After this effect resolves, put this card onto the Removed Zone."
+    "raw": "Flash - {{Accel|Cost 4 ( (Red Core) (Six-Color Core))}} Destroy a 5000 BP or less Spirit. After this effect resolves, put this card onto the Removed Zone.",
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",

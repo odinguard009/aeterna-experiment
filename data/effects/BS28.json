@@ -150,7 +150,8 @@
       }
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) Destroy all opposing 3000 BP or less Spirits. If you have a Burst set, also, destroy an opposing Nexus."
+    "raw": "[LV2][LV3] (When Attacks) Destroy all opposing 3000 BP or less Spirits. If you have a Burst set, also, destroy an opposing Nexus.",
+    "spiritOnly": true
    }
   ],
   "fxComplete": true

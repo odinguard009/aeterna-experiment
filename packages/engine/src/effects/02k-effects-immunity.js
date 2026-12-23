@@ -22,7 +22,7 @@ const trashSafe = (t, c) => {
 const camouBlocks = (owner, t, c) => !!c.src && !!CARDS[c.src.id] && CARDS[c.src.id].type === 'Spirit' && c.p !== owner && flagActive(owner, 'CAMOU', t);
 /* v0.257 Official Rule Manual [Eternal] 17.0 p.40: Ultimates are not Spirits, "effects that target Spirits do not affect Ultimates" (cards on the Field and cores still count).
    A source whose text names Spirits and never an Ultimate, a card or a core on the Field can't pick an Ultimate. v0.258: a card that names both
-   is judged by the resolving effect's own sentence (`raw`), so only its Spirit-only effects skip Ultimates. */
+   has `spiritOnly` on its Spirit-only effects, so only those skip Ultimates. */
 const ultFree = t => !/Ultimate|opposing card|opposing Field|opposing core|cards? on (your |the )?Field|cores? on (your |the )?Field/i.test(t);
 const bareSpirit = t => t.replace(/\bthis (?:\w+ )?Spirit\b|\bSpirits? cards?\b/gi, '-');      // the source itself and cards in a Hand / Trash are no targets
 const ANY_SPIRIT = /(?:\bopposing|\ban?|\bone|\bevery|\ball|\btwo|\bthree) (?:(?!Zone|Life|Hand|Deck|Trash|\byour\b)[^.\n]){0,60}?Spirit/i;
@@ -31,14 +31,14 @@ const oppSpiritText = t => { const q = bareSpirit(t.replace(/[^.\n]*\b(?:unaffec
 const ownSpiritText = t => { const q = bareSpirit(t); return (/your [^.\n]{0,60}?Spirit|Spirits? you control/i.test(q) || /(?:\ban?|\bone) (?:(?!opposing|Zone|Life|Hand|Deck|Trash)[^.\n]){0,60}?Spirit/i.test(q)) && ultFree(q); };
 const textMemo = new Map();
 const cardSays = (test, id) => { const k = test.name + id; let v = textMemo.get(k); if (v === undefined) { v = test((CARDS[id] && CARDS[id].desc) || ''); textMemo.set(k, v); } return v; };
-const spiritOnly = (id, raw) => cardSays(oppSpiritText, id) || (!!raw && oppSpiritText(raw));
+const spiritOnly = (id, flag) => cardSays(oppSpiritText, id) || !!flag;
 /* The same rule on the owner's side ("Even if the effect is beneficial to you"). The source itself is never excluded. */
-function notForUlt(src, t, raw) {
+function notForUlt(src, t, flag) {
   if (!src || !t || src === t || !CARDS[t.id] || CARDS[t.id].type !== 'Ultimate') return false;
-  return cardSays(ownSpiritText, src.id) || (!!raw && ownSpiritText(raw));
+  return cardSays(ownSpiritText, src.id) || !!flag;
 }
 let FX_CUR = null;      // the context of the resolving effect, for actions that test immunity without passing it
-const ultOutOfReach = (owner, t, c) => !!c && !!c.p && !!c.src && c.p !== owner && !!CARDS[t.id] && CARDS[t.id].type === 'Ultimate' && spiritOnly(c.src.id, c.raw);
+const ultOutOfReach = (owner, t, c) => !!c && !!c.p && !!c.src && c.p !== owner && !!CARDS[t.id] && CARDS[t.id].type === 'Ultimate' && spiritOnly(c.src.id, c.spiritOnly);
 function wrapImmunity(actions) {
 for (const A of actions) {
   if (typeof A.cands !== 'function' || A.cands.immunityWrapped) continue;
@@ -49,9 +49,9 @@ for (const A of actions) {
     const a = rest.find(x => x && typeof x === 'object' && typeof x.do === 'string');
     const opp = G.p[other(c.p.key)], oppField = fieldList(opp);
     return L.filter(x => !(x && ((G.p.player.trash.includes(x) || G.p.opponent.trash.includes(x)) && trashSafe(x, c)))
-      && !(x && oppField.includes(x) && CARDS[x.id].type === 'Ultimate' && c.src && spiritOnly(c.src.id, c.raw))
+      && !(x && oppField.includes(x) && CARDS[x.id].type === 'Ultimate' && c.src && spiritOnly(c.src.id, c.spiritOnly))
       && !(x && !(a && a.ignoreImmune === true) && oppField.includes(x) && (fxImmune(opp, x, c) || camouBlocks(opp, x, c)))
-      && !(x && fieldList(c.p).includes(x) && notForUlt(c.src, x, c.raw))
+      && !(x && fieldList(c.p).includes(x) && notForUlt(c.src, x, c.spiritOnly))
       && !(x && !(a && a.ignoreImmune === true) && c.src !== x && fieldList(c.p).includes(x) && flagActive(c.p, 'UNAFFECTED', x, e => e.exceptOwn === true)));      // v566 exceptOwn: also the owner's other effects skip it
   };
   A.cands.immunityWrapped = true;

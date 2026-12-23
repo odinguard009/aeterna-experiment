@@ -1470,7 +1470,8 @@
       ]
      }
     ],
-    "raw": "[LV1][LV2] {{Seal|Constellation Seal}} (When Deployed) You can send the (Soul Core) from your \"Galaxian\"/\"Astral Soul\" family Spirit to your Life."
+    "raw": "[LV1][LV2] {{Seal|Constellation Seal}} (When Deployed) You can send the (Soul Core) from your \"Galaxian\"/\"Astral Soul\" family Spirit to your Life.",
+    "spiritOnly": true
    },
    {
     "trigger": "ALLY_SUMMONED",

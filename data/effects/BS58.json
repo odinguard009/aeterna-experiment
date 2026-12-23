@@ -515,7 +515,8 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned/Attacks) You can put a core from the Void to any Green/Yellow Spirit you control."
+    "raw": "[LV1][LV2] (When Summoned/Attacks) You can put a core from the Void to any Green/Yellow Spirit you control.",
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",

@@ -27,11 +27,11 @@ test('a Mirage that protects your Spirits does not protect your Ultimate', async
   assert.deepEqual(await run(`const fam = t => Object.keys(CARDS).find(k => CARDS[k].type === t && (CARDS[k].families || []).includes('Scarlet Flame'));
     const s = put(P, fam('Spirit'), 1), u = put(P, ult, 5); CARDS[ult].families = ['Scarlet Flame']; const m = mkInst('BS70-002'); P.mirage = m; m.mirage = true; return JSON.stringify([flagActive(P, 'NO_RETURN', s), flagActive(P, 'NO_RETURN', u)]);`), [true, false]);
 });
-// BS31-012 prints "Destroy two opposing 8000 BP or less Spirits" next to wording that names Ultimates: the sentence decides.
-test('a mixed card is judged by the resolving effect sentence', async () => {
+// BS31-012 prints "Destroy two opposing 8000 BP or less Spirits" next to wording that names Ultimates: its effect carries spiritOnly.
+test('a mixed card is judged by the resolving effect flag', async () => {
   assert.deepEqual(await run(`const c = { p: P, opp: O, src: mkInst('BS31-012'), ctx: {} }, x = put(O, ult, 5);
-    const L = raw => FX_ACTIONS.DESTROY.cands(Object.assign(c, { raw }), { do: 'DESTROY', bpLe: 99000 }).includes(x);
-    return JSON.stringify([L('Destroy two opposing Spirits.'), L('Destroy an opposing Spirit/Ultimate.')]);`), [false, true]);
+    const L = f => FX_ACTIONS.DESTROY.cands(Object.assign(c, { spiritOnly: f }), { do: 'DESTROY', bpLe: 99000 }).includes(x);
+    return JSON.stringify([L(CARDS['BS31-012'].effects[0].spiritOnly), L(false)]);`), [false, true]);
 });
 // actions that walk the opposing Spirits themselves call fxImmune without a context
 test('a resolving Spirit effect sees an Ultimate as out of reach, not a Spirit', async () => {
@@ -41,6 +41,13 @@ test('a resolving Spirit effect sees an Ultimate as out of reach, not a Spirit',
 // v0.259: wording without "opposing" or "your" ("Destroy a 5000 BP or less Spirit", "a Spirit you control") is Spirit-only too.
 test('"a Spirit" wording does not reach an Ultimate on either side', async () => {
   assert.deepEqual(await run(`const u = put(O, ult, 5), m = put(P, ult, 5);
-    const L = (id, t) => FX_ACTIONS.DESTROY.cands({ p: P, opp: O, src: mkInst(id), raw: (CARDS[id].effects.find(e => e.trigger === t) || {}).raw, ctx: {} }, { do: 'DESTROY', bpLe: 99000 }).includes(u);
+    const L = (id, t) => FX_ACTIONS.DESTROY.cands({ p: P, opp: O, src: mkInst(id), spiritOnly: (CARDS[id].effects.find(e => e.trigger === t) || {}).spiritOnly, ctx: {} }, { do: 'DESTROY', bpLe: 99000 }).includes(u);
     return JSON.stringify([L('BSC45-008', 'ACCEL'), L('BSC42-009', 'ATTACKS'), notForUlt(mkInst('CB25-026'), m), notForUlt(mkInst('BS72-054'), m)]);`), [false, false, true, false]);
+});
+// v0.259: the per-effect flag of a mixed card, through the real resolver: the flagged effect skips the Ultimate, the other reaches it.
+test('spiritOnly is per effect: the next effect of the same card reaches an Ultimate', async () => {
+  assert.deepEqual(await run(`const u = put(O, ult, 5), src = put(P, 'BS31-012', 1), out = [];
+    FX_ACTIONS.PROBE = { run: async c => { out.push(FX_ACTIONS.DESTROY.cands(c, { do: 'DESTROY', bpLe: 99000 }).includes(u)); } };
+    for (const e of [{ actions: [{ do: 'PROBE' }], spiritOnly: true }, { actions: [{ do: 'PROBE' }] }]) await runActions({ p: P, opp: O, src, ctx: {} }, e, 'ATTACKS');
+    return JSON.stringify(out);`), [false, true]);
 });

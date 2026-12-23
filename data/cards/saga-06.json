@@ -591,7 +591,8 @@
       "n": 2
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Destroy two opposing 8000 BP or less Spirits."
+    "raw": "[LV1][LV2] (When Summoned) Destroy two opposing 8000 BP or less Spirits.",
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",

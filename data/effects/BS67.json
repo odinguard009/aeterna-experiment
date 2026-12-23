@@ -70,7 +70,8 @@
       "n": 1
      }
     ],
-    "raw": "[LV1][LV2] (Your Attack Step) When your \"Judgment\" family Spirit attacks, your counter +1. Then, you can draw a card."
+    "raw": "[LV1][LV2] (Your Attack Step) When your \"Judgment\" family Spirit attacks, your counter +1. Then, you can draw a card.",
+    "spiritOnly": true
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -90,7 +91,8 @@
       "n": 1
      }
     ],
-    "raw": "[LV1][LV2] (Your Attack Step) When your \"Judgment\" family Spirit attacks, your counter +1. Then, you can draw a card."
+    "raw": "[LV1][LV2] (Your Attack Step) When your \"Judgment\" family Spirit attacks, your counter +1. Then, you can draw a card.",
+    "spiritOnly": true
    }
   ],
   "fxComplete": true
@@ -1022,7 +1024,8 @@
      }
     ],
     "braved": true,
-    "raw": "During Brave (When Blocks) Your counter +1, and put a core from the Void to any Spirit you control."
+    "raw": "During Brave (When Blocks) Your counter +1, and put a core from the Void to any Spirit you control.",
+    "spiritOnly": true
    }
   ],
   "fxComplete": true

@@ -186,7 +186,8 @@
       "bpLe": 7000
      }
     ],
-    "raw": "[LV1][LV2] (When Attacks) Your counter +1, and destroy an opposing 7000 BP or less Spirit. Then, (Once per Turn: Same Name) by sending your (Soul Core) to any \"Contractor Ometeotl\" Grandwalker Nexus, draw two cards."
+    "raw": "[LV1][LV2] (When Attacks) Your counter +1, and destroy an opposing 7000 BP or less Spirit. Then, (Once per Turn: Same Name) by sending your (Soul Core) to any \"Contractor Ometeotl\" Grandwalker Nexus, draw two cards.",
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -218,7 +219,8 @@
       ]
      }
     ],
-    "raw": "[LV1][LV2] (When Attacks) Your counter +1, and destroy an opposing 7000 BP or less Spirit. Then, (Once per Turn: Same Name) by sending your (Soul Core) to any \"Contractor Ometeotl\" Grandwalker Nexus, draw two cards."
+    "raw": "[LV1][LV2] (When Attacks) Your counter +1, and destroy an opposing 7000 BP or less Spirit. Then, (Once per Turn: Same Name) by sending your (Soul Core) to any \"Contractor Ometeotl\" Grandwalker Nexus, draw two cards.",
+    "spiritOnly": true
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -1309,7 +1311,8 @@
       "to": "anySpirit"
      }
     ],
-    "raw": "[LV2] (When Attacks) You can put two cores from the Void to any of your Spirits. Then, once per turn, you can refresh one of your Spirits."
+    "raw": "[LV2] (When Attacks) You can put two cores from the Void to any of your Spirits. Then, once per turn, you can refresh one of your Spirits.",
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -1323,7 +1326,8 @@
       "do": "REFRESH_SPIRIT"
      }
     ],
-    "raw": "[LV2] (When Attacks) You can put two cores from the Void to any of your Spirits. Then, once per turn, you can refresh one of your Spirits."
+    "raw": "[LV2] (When Attacks) You can put two cores from the Void to any of your Spirits. Then, once per turn, you can refresh one of your Spirits.",
+    "spiritOnly": true
    }
   ],
   "manifest": {

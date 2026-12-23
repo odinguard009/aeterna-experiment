@@ -7,7 +7,7 @@ Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.m
 ## v0.259.0
 - Lane: engine and K
 - **Fixed:** twelve cards marked complete did not have the data for a printed keyword, so High Speed (10 cards), Awaken (BSC45-008) or Mani (BS77-020) did nothing.
-- **Fixed (rules):** v0.258.0 said mixed Spirit / Ultimate cards were judged sentence by sentence; in the game they were not, because the sentences were not shipped. They are now, for effects that carry one (Magic and Burst blocks do not).
+- **Fixed (rules):** v0.258.0 said mixed Spirit / Ultimate cards were judged sentence by sentence; in the game they were not. Their Spirit-only effects now carry an explicit `spiritOnly` flag, checked by hand (54 effects; Magic and Burst blocks have none).
 - **Fixed (rules):** "a Spirit" and "Spirit you control" wording no longer reaches Ultimates.
 - **New:** "up to N" effects let you stop after the first target.
 - BSC50-016 is partial again (its Accel lasts one battle; not built). 3,374 complete cards.

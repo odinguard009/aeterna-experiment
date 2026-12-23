@@ -1138,7 +1138,8 @@
       "ask": true
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) By sending one core from any of your \"Contractor Nyx\" Grandwalker Nexus to the Void, during this turn, increase the LV cost of every opposing Cost 4 or less six-color Spirit/Nexus by +3."
+    "raw": "[LV2][LV3] (When Attacks) By sending one core from any of your \"Contractor Nyx\" Grandwalker Nexus to the Void, during this turn, increase the LV cost of every opposing Cost 4 or less six-color Spirit/Nexus by +3.",
+    "spiritOnly": true
    }
   ]
  },
@@ -7104,7 +7105,8 @@
       "n": 1
      }
     ],
-    "raw": "[LV2][LV3] (Your Attack Step) When the attack of your \"Fungal Tree\" family Spirit reduces the opposing Life, send an opposing Life to the Reserve."
+    "raw": "[LV2][LV3] (Your Attack Step) When the attack of your \"Fungal Tree\" family Spirit reduces the opposing Life, send an opposing Life to the Reserve.",
+    "spiritOnly": true
    }
   ],
   "burst": {
@@ -12114,7 +12116,8 @@
       "bpLe": 7000
      }
     ],
-    "raw": "[LV1][LV2] (When Attacks) Your counter +1, and destroy an opposing 7000 BP or less Spirit. Then, (Once per Turn: Same Name) by sending your (Soul Core) to any \"Contractor Ometeotl\" Grandwalker Nexus, draw two cards."
+    "raw": "[LV1][LV2] (When Attacks) Your counter +1, and destroy an opposing 7000 BP or less Spirit. Then, (Once per Turn: Same Name) by sending your (Soul Core) to any \"Contractor Ometeotl\" Grandwalker Nexus, draw two cards.",
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -12146,7 +12149,8 @@
       ]
      }
     ],
-    "raw": "[LV1][LV2] (When Attacks) Your counter +1, and destroy an opposing 7000 BP or less Spirit. Then, (Once per Turn: Same Name) by sending your (Soul Core) to any \"Contractor Ometeotl\" Grandwalker Nexus, draw two cards."
+    "raw": "[LV1][LV2] (When Attacks) Your counter +1, and destroy an opposing 7000 BP or less Spirit. Then, (Once per Turn: Same Name) by sending your (Soul Core) to any \"Contractor Ometeotl\" Grandwalker Nexus, draw two cards.",
+    "spiritOnly": true
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -14287,7 +14291,8 @@
       "to": "anySpirit"
      }
     ],
-    "raw": "[LV2] (When Attacks) You can put two cores from the Void to any of your Spirits. Then, once per turn, you can refresh one of your Spirits."
+    "raw": "[LV2] (When Attacks) You can put two cores from the Void to any of your Spirits. Then, once per turn, you can refresh one of your Spirits.",
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -14301,7 +14306,8 @@
       "do": "REFRESH_SPIRIT"
      }
     ],
-    "raw": "[LV2] (When Attacks) You can put two cores from the Void to any of your Spirits. Then, once per turn, you can refresh one of your Spirits."
+    "raw": "[LV2] (When Attacks) You can put two cores from the Void to any of your Spirits. Then, once per turn, you can refresh one of your Spirits.",
+    "spiritOnly": true
    }
   ],
   "manifest": {
@@ -23010,7 +23016,8 @@
      ],
      "costGe": 6
     },
-    "raw": "[LV3] (Can't Stack) All your Cost 6 or more \"Thunderive\" family Spirits gain an extra Yellow symbol."
+    "raw": "[LV3] (Can't Stack) All your Cost 6 or more \"Thunderive\" family Spirits gain an extra Yellow symbol.",
+    "spiritOnly": true
    }
   ],
   "bicon": [
@@ -33675,7 +33682,8 @@
      }
     ],
     "alsoBlocks": false,
-    "raw": "During Advent [LV3] (Your Turn) Every Spirit you control is unaffected by opposing Spirit/Nexus/Magic effects. {{Six Heaven Rush|6}} (Activate if you have six symbol colors) The symbols of your attacking Spirit are fixed as (Red Core) (Purple Core) (Green Core) (White Core) (Yellow Core) (Blue Core) (Red/Purple/Green/White/Yellow/Blue, one of each)."
+    "raw": "During Advent [LV3] (Your Turn) Every Spirit you control is unaffected by opposing Spirit/Nexus/Magic effects. {{Six Heaven Rush|6}} (Activate if you have six symbol colors) The symbols of your attacking Spirit are fixed as (Red Core) (Purple Core) (Green Core) (White Core) (Yellow Core) (Blue Core) (Red/Purple/Green/White/Yellow/Blue, one of each).",
+    "spiritOnly": true
    },
    {
     "trigger": "STATIC",
@@ -33805,7 +33813,8 @@
       "to": "pick"
      }
     ],
-    "raw": "Flash - {{Accel|Cost 1}} During this turn, give a Spirit +3000 BP. After this effect resolves, put this card onto the Removed Zone."
+    "raw": "Flash - {{Accel|Cost 1}} During this turn, give a Spirit +3000 BP. After this effect resolves, put this card onto the Removed Zone.",
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",

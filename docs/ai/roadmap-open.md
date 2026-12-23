@@ -212,7 +212,7 @@ Sources and versions: table at the top of `docs/manual-notes.md`; audit: `python
 - Rule source (2026-12-23): Official Rule Manual [Eternal] Ver.17.0 p.40, "Ultimates on the Field are treated as a different card type from Spirits ... effects that target Spirits do not affect Ultimates" (`https://asia-en.battlespirits.com/pdf/official-rule-manual_eternal.pdf`).
 - Not changed yet: it is engine-wide and moves CPU play and replays. Do it as its own batch: one type filter in the shared target lists, `cpuRev` gate, a test per action.
 
-**Mostly fixed (PR #52 and the follow-up):** cards whose text names only Spirits skip Ultimates in target lists (both sides), passive BP, static flags, extra symbols and "all your Spirits" BP. Counts ("for every Spirit") already skipped Ultimates (`perCount`, `ctrlCount`). v0.259.0: mixed cards are judged by the effect's own sentence where the effect carries one (not Magic / Burst blocks), and actions that test immunity skip Ultimates. Still open: the few readers of `p.spirits` that never test immunity (conditions, CPU scoring).
+**Mostly fixed (PR #52 and the follow-up):** cards whose text names only Spirits skip Ultimates in target lists (both sides), passive BP, static flags, extra symbols and "all your Spirits" BP. Counts ("for every Spirit") already skipped Ultimates (`perCount`, `ctrlCount`). v0.259.0: on mixed cards an effect with `spiritOnly` skips Ultimates (set by hand; not on Magic / Burst blocks; a new mixed card needs it set), and actions that test immunity skip Ultimates. Still open: the few readers of `p.spirits` that never test immunity (conditions, CPU scoring).
 
 ## Card trial (2026-12-23/24)
 40 cards done by hand (3,375 complete at v0.258.0); Lane K stays paused by the owner beyond this.

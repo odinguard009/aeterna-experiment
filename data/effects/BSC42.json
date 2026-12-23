@@ -754,7 +754,8 @@
      }
     ],
     "blockingOnly": true,
-    "raw": "[LV2] (When Blocks) When only the opposing Spirit is destroyed by BP comparison, this Spirit refreshes."
+    "raw": "[LV2] (When Blocks) When only the opposing Spirit is destroyed by BP comparison, this Spirit refreshes.",
+    "spiritOnly": true
    }
   ]
  },
