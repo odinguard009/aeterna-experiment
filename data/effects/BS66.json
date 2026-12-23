@@ -1417,7 +1417,8 @@
       "do": "REFRESH_ATTACKER_ONCE"
      }
     ],
-    "raw": "[LV2][LV3] (Your Attack Step) When your Spirits with \"Crush\"-named effects aren't blocked, they can refresh once per turn per Spirit."
+    "raw": "[LV2][LV3] (Your Attack Step) When your Spirits with \"Crush\"-named effects aren't blocked, they can refresh once per turn per Spirit.",
+    "spiritOnly": true
    }
   ]
  }

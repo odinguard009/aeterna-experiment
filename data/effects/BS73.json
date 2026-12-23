@@ -868,7 +868,8 @@
       "n": 1
      }
     ],
-    "raw": "[LV2][LV3] (Your Attack Step) When the attack of your \"Fungal Tree\" family Spirit reduces the opposing Life, send an opposing Life to the Reserve."
+    "raw": "[LV2][LV3] (Your Attack Step) When the attack of your \"Fungal Tree\" family Spirit reduces the opposing Life, send an opposing Life to the Reserve.",
+    "spiritOnly": true
    }
   ],
   "burst": {

@@ -15,7 +15,8 @@
       "costLe": 4
      }
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV1][LV2] (When Attacks) You can discard a Cost 4 or less Magic card on the opposing Field."
    },
    {
     "trigger": "ATTACKS",
@@ -31,7 +32,8 @@
     "if": {
      "selfSoul": true,
      "handLe": 5
-    }
+    },
+    "raw": "[LV2] (When Attacks) If (Soul Core) is on this Spirit, and your Hand is five or less, draw two cards."
    }
   ]
  },
@@ -76,7 +78,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) (Once per Turn: Same Name) You can return a \"Homura Toshiie\", or a Red \"Vassal\"/\"Lord\" family Brave card/Magic card, from your Trash to the Hand."
    },
    {
     "trigger": "STATIC",
@@ -1748,7 +1751,8 @@
      }
     ],
     "alsoBlocks": false,
-    "raw": "During Advent [LV3] (Your Turn) Every Spirit you control is unaffected by opposing Spirit/Nexus/Magic effects. {{Six Heaven Rush|6}} (Activate if you have six symbol colors) The symbols of your attacking Spirit are fixed as (Red Core) (Purple Core) (Green Core) (White Core) (Yellow Core) (Blue Core) (Red/Purple/Green/White/Yellow/Blue, one of each)."
+    "raw": "During Advent [LV3] (Your Turn) Every Spirit you control is unaffected by opposing Spirit/Nexus/Magic effects. {{Six Heaven Rush|6}} (Activate if you have six symbol colors) The symbols of your attacking Spirit are fixed as (Red Core) (Purple Core) (Green Core) (White Core) (Yellow Core) (Blue Core) (Red/Purple/Green/White/Yellow/Blue, one of each).",
+    "spiritOnly": true
    },
    {
     "trigger": "STATIC",

@@ -6179,7 +6179,8 @@
       "to": "attacker"
      }
     ],
-    "raw": "{{mirage|Cost 2 ( (Red Core))}} During Set (Your Attack Step) All your \"Primordial\" family Spirits gain +5000 BP."
+    "raw": "{{mirage|Cost 2 ( (Red Core))}} During Set (Your Attack Step) All your \"Primordial\" family Spirits gain +5000 BP.",
+    "spiritOnly": true
    },
    {
     "trigger": "ACTIVATE",
@@ -6755,7 +6756,8 @@
       "counterIfFamily": "Blade Beast"
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void each to two Green \"Devotee\"/\"Concluser\" family Spirits you control. When this effect puts any core to another \"Blade Beast\" family Spirit you control, your counter +1."
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void each to two Green \"Devotee\"/\"Concluser\" family Spirits you control. When this effect puts any core to another \"Blade Beast\" family Spirit you control, your counter +1.",
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -7067,7 +7069,8 @@
       "to": "anySpirit"
      }
     ],
-    "raw": "When your \"Blade Beast\" family Spirit is summoned during either Attack Step, you can pay one cost to summon this card from the Hand. When you've done so, your counter +1."
+    "raw": "When your \"Blade Beast\" family Spirit is summoned during either Attack Step, you can pay one cost to summon this card from the Hand. When you've done so, your counter +1.",
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -7157,7 +7160,8 @@
       }
      }
     ],
-    "raw": "{{Mirage|Cost 3 ( (Green Core))}} During Set (Your Attack Step) Once per turn, when cards are put onto the opposing Removed Zone, you can refresh a Green Cost 5 or more \"Blade Beast\" family Spirit you control."
+    "raw": "{{Mirage|Cost 3 ( (Green Core))}} During Set (Your Attack Step) Once per turn, when cards are put onto the opposing Removed Zone, you can refresh a Green Cost 5 or more \"Blade Beast\" family Spirit you control.",
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -7250,7 +7254,8 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) If you control any \"Contractor Hermes\", you can put two cores from the Void to any of your Spirits. Then, you can banish every card in the opposing Trash. When this effect banishes four or more cards, the opponent puts a card from their Hand to their Removed Zone."
+    "raw": "[LV1][LV2] (When Summoned) If you control any \"Contractor Hermes\", you can put two cores from the Void to any of your Spirits. Then, you can banish every card in the opposing Trash. When this effect banishes four or more cards, the opponent puts a card from their Hand to their Removed Zone.",
+    "spiritOnly": true
    },
    {
     "trigger": "OPP_REMOVED",
@@ -7415,7 +7420,8 @@
       "incNexus": true
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) (Once per Turn: Same Name) Put a core from the Void each to five \"Blade Beast\" family Spirits/Nexuses you control."
+    "raw": "[LV1][LV2] (When Summoned) (Once per Turn: Same Name) Put a core from the Void each to five \"Blade Beast\" family Spirits/Nexuses you control.",
+    "spiritOnly": true
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -7549,7 +7555,8 @@
       ]
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) You can return a card from the opposing Removed Zone to the deckbottom. When this effect returns a Cost 7 or more card, put two cores from the Void to your Spirits."
+    "raw": "[LV2][LV3] (When Attacks) You can return a card from the opposing Removed Zone to the deckbottom. When this effect returns a Cost 7 or more card, put two cores from the Void to your Spirits.",
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -7565,7 +7572,8 @@
       "voidN": 2
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) You can return a card from the opposing Removed Zone to the deckbottom. When this effect returns a Cost 7 or more card, put two cores from the Void to your Spirits."
+    "raw": "[LV2][LV3] (When Attacks) You can return a card from the opposing Removed Zone to the deckbottom. When this effect returns a Cost 7 or more card, put two cores from the Void to your Spirits.",
+    "spiritOnly": true
    }
   ],
   "manifest": {
@@ -9572,7 +9580,8 @@
       "n": 1
      }
     ],
-    "raw": "[LV1][LV2] (Your Attack Step) Once per turn, when your \"Primordial\"/\"Reptile Beast\" family Spirit attacks, if you have four counters or less, your counter +1. If you have five counters or more, +1 core to one of your \"Contractor Gaia\" Grandwalker Nexuses."
+    "raw": "[LV1][LV2] (Your Attack Step) Once per turn, when your \"Primordial\"/\"Reptile Beast\" family Spirit attacks, if you have four counters or less, your counter +1. If you have five counters or more, +1 core to one of your \"Contractor Gaia\" Grandwalker Nexuses.",
+    "spiritOnly": true
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -9602,7 +9611,8 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (Your Attack Step) Once per turn, when your \"Primordial\"/\"Reptile Beast\" family Spirit attacks, if you have four counters or less, your counter +1. If you have five counters or more, +1 core to one of your \"Contractor Gaia\" Grandwalker Nexuses."
+    "raw": "[LV1][LV2] (Your Attack Step) Once per turn, when your \"Primordial\"/\"Reptile Beast\" family Spirit attacks, if you have four counters or less, your counter +1. If you have five counters or more, +1 core to one of your \"Contractor Gaia\" Grandwalker Nexuses.",
+    "spiritOnly": true
    },
    {
     "trigger": "DESTROYED",
@@ -18241,7 +18251,8 @@
      }
     ],
     "raw": "{{Mirage|Cost 2 (}} During Set (When Set) (Once per Turn: Same Name) During this turn, every \"Weapon Insect\" family Spirit you control gains +1000 BP for each counter you have.",
-    "sameName": true
+    "sameName": true,
+    "spiritOnly": true
    }
   ],
   "fxComplete": true,
@@ -23246,7 +23257,7 @@
       "to": "anySpirit"
      }
     ],
-    "raw": "Put a core from the Void to any of your Spirit."
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to any of your Spirit."
    },
    {
     "trigger": "ACTIVATE",
@@ -23266,7 +23277,7 @@
       }
      }
     ],
-    "raw": "Once per turn, by exhausting this Spirit, summon a Cost 3 or less Absolutes Spirit card from your Hand, without paying the cost.",
+    "raw": "[LV2] Flash - (Either Attack Step) Once per turn, by exhausting this Spirit, summon a Cost 3 or less Absolutes Spirit card from your Hand, without paying the cost.",
     "timing": [
      "FLASH"
     ],
@@ -25428,7 +25439,6 @@
       "rest": "top"
      }
     ],
-    "raw": "Once per turn, you can reveal two cards from your decktop. Among them, add a Hyakka Ryouran Spirit card to your Hand. Return any remaining cards to the decktop.",
     "once": true,
     "onceKey": "BSC43-058",
     "optional": true
@@ -25450,7 +25460,6 @@
       "rest": "top"
      }
     ],
-    "raw": "Once per turn, you can reveal two cards from your decktop. Among them, add a Hyakka Ryouran Spirit card to your Hand. Return any remaining cards to the decktop.",
     "once": true,
     "onceKey": "BSC43-058",
     "optional": true
@@ -25984,7 +25993,8 @@
       "from": "hand"
      }
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can summon a \"10th Diva\" from your Hand, without paying the cost."
    },
    {
     "trigger": "ATTACKS",
@@ -26003,7 +26013,8 @@
       "anyType": true
      }
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV2][LV3] (When Attacks) You can return a \"10th Diva\" from your Trash to the Hand."
    }
   ]
  },
@@ -29513,7 +29524,7 @@
       "nexus": true
      }
     ],
-    "raw": "Destroy an opposing Nexus.",
+    "raw": "Flash - {{Accel|Cost 4 ( (Red Core) (Red Core) (Red Core))}} Destroy an opposing Nexus. After this effect resolves, put this card onto the Removed Zone.",
     "cost": 4,
     "timing": [
      "FLASH"
@@ -29529,7 +29540,6 @@
      2
     ],
     "actions": [],
-    "raw": "Your Red \"Devotee\"/\"Concluser\"/\"Terra Dragon\" family Spirits can't be returned to the Hand/Deck due to opposing effects.",
     "flag": "NO_RETURN",
     "to": "own",
     "match": {
@@ -29682,6 +29692,26 @@
   "rcode": "C",
   "effects": [
    {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "cpuSkip": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "AWAKEN"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
     "trigger": "ACCEL",
     "cost": 4,
     "timing": [
@@ -29693,7 +29723,8 @@
       "bpLe": 5000
      }
     ],
-    "raw": "Flash - {{Accel|Cost 4 ( (Red Core) (Six-Color Core))}} Destroy a 5000 BP or less Spirit. After this effect resolves, put this card onto the Removed Zone."
+    "raw": "Flash - {{Accel|Cost 4 ( (Red Core) (Six-Color Core))}} Destroy a 5000 BP or less Spirit. After this effect resolves, put this card onto the Removed Zone.",
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -30064,7 +30095,8 @@
     "if": {
      "oppTurn": false,
      "anyLifeLe": 3
-    }
+    },
+    "raw": "[LV2] (Your Attack Step) When your \"Blood Crystal\"/\"Zombie\" family Spirit attacks, if your Life or the opposing Life is three or less, you can send a core from any opposing Spirit to the Reserve."
    }
   ]
  },
@@ -30118,7 +30150,8 @@
       "do": "DESTROY",
       "bpLe": 90000
      }
-    ]
+    ],
+    "raw": "[LV2] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
    }
   ]
  },
@@ -30177,7 +30210,8 @@
       "do": "DESTROY",
       "bpLe": 90000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
    }
   ]
  },
@@ -30262,7 +30296,8 @@
     ],
     "if": {
      "oppTurn": false
-    }
+    },
+    "raw": "[LV2][LV3] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
    }
   ]
  },
@@ -30908,9 +30943,10 @@
       ]
      }
     ],
-    "raw": "Put a core from the Void to your Trash. Or, +1 core to a Green Grandwalker Nexus you control."
+    "raw": "[LV2] (When Attacks) Put a core from the Void to your Trash. Or, +1 core to a Green Grandwalker Nexus you control."
    }
-  ]
+  ],
+  "highSpeed": true
  },
  {
   "id": "BSC45-032",
@@ -30963,9 +30999,10 @@
       "to": "own"
      }
     ],
-    "raw": "During this turn, give all your Spirits +5000 BP."
+    "raw": "[LV2][LV3] (When Destroyed) During this turn, give all your Spirits +5000 BP."
    }
-  ]
+  ],
+  "highSpeed": true
  },
  {
   "id": "BSC45-033",
@@ -31021,7 +31058,8 @@
       "costLe": 6,
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "Flash - {{Accel|Cost 4 ( (Green Core) (Green Core))}} Return an opposing exhausted Cost 6 or less Spirit to the Hand. After this effect resolves, put this card onto the Removed Zone."
    }
   ]
  },
@@ -31143,7 +31181,8 @@
       "to": "self",
       "orReserve": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Put a core from the Void to either this Spirit or your Reserve."
    },
    {
     "trigger": "DESTROYED",
@@ -31155,7 +31194,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed) Exhaust an opposing Spirit."
    }
   ]
  },
@@ -31677,7 +31717,7 @@
       "kind": "spirit"
      }
     ],
-    "raw": "Return an opposing Spirit/Ultimate to the Hand.",
+    "raw": "Flash - {{Accel|Cost 4 ( (White Core) (White Core))}} Return an opposing Spirit/Ultimate to the Hand. After this effect resolves, put this card onto the Removed Zone.",
     "cost": 4,
     "timing": [
      "FLASH"
@@ -31703,7 +31743,7 @@
       "do": "REFRESH"
      }
     ],
-    "raw": "When only the opposing Spirit/Ultimate is destroyed via BP comparison, put a core from the Void to this Spirit. Then, this Spirit can refresh.",
+    "raw": "[LV1][LV2][LV3] (Either Attack Step) When only the opposing Spirit/Ultimate is destroyed via BP comparison, put a core from the Void to this Spirit. Then, this Spirit can refresh.",
     "if": {
      "step": "ATTACK"
     }
@@ -31758,7 +31798,6 @@
      3
     ],
     "actions": [],
-    "raw": "This Spirit is unaffected by opposing Purple/White/Blue Spirit/Ultimate/Nexus/Magic effects.",
     "flag": "UNAFFECTED",
     "to": "self",
     "from": {
@@ -31782,7 +31821,6 @@
      3
     ],
     "actions": [],
-    "raw": "This Spirit can block while exhausted.",
     "flag": "BLOCK_EXHAUSTED",
     "to": "self",
     "if": {
@@ -31803,7 +31841,7 @@
       "to": "self"
      }
     ],
-    "raw": "Also, when this Spirit blocks, put a core from the Void to this Spirit.",
+    "raw": "[LV2][LV3] (Opposing Attack Step) This Spirit can block while exhausted. Also, when this Spirit blocks, put a core from the Void to this Spirit.",
     "if": {
      "oppTurn": true
     }
@@ -32071,7 +32109,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Put a core from the Void to this Spirit. Or, return an opposing 3000 BP or less Spirit to the deckbottom."
    },
    {
     "trigger": "STATIC",
@@ -32085,7 +32124,8 @@
      "color": [
       "white"
      ]
-    }
+    },
+    "raw": "[LV2][LV3] Give every White Spirit you control +3000 BP."
    }
   ]
  },
@@ -32198,8 +32238,7 @@
     },
     "if": {
      "oppTurn": true
-    },
-    "raw": "[LV1][LV2] (Opposing Turn) This Spirit gains +1000 BP for each Spirit you control."
+    }
    },
    {
     "trigger": "STATIC",
@@ -32212,8 +32251,7 @@
     "if": {
      "oppTurn": true,
      "selfExhausted": false
-    },
-    "raw": "Also, this refreshed Spirit is unaffected by opposing effects."
+    }
    }
   ]
  },
@@ -33766,7 +33804,8 @@
     "optional": true,
     "if": {
      "oppTurn": true
-    }
+    },
+    "raw": "[LV1][LV2] (Opposing Turn) When your Life is reduced, you can put a core from the Void to your Reserve. Or, you can draw a card."
    },
    {
     "trigger": "END_STEP",
@@ -33779,7 +33818,8 @@
       "n": 10
      }
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV2] (Your End Step) You can refresh up to ten Spirits/Ultimates you control."
    }
   ]
  },
@@ -35570,7 +35610,7 @@
       "drawPerDepleted": true
      }
     ],
-    "raw": "Send two cores from an opposing Spirit to the Reserve, and when depletes, draw a card."
+    "raw": "[LV1][LV2] (When Summoned) Send two cores from an opposing Spirit to the Reserve, and when depletes, draw a card."
    },
    {
     "trigger": "ALLY_SUMMONED",
@@ -35584,7 +35624,6 @@
       "each": 2
      }
     ],
-    "raw": "When your other \"10th Diva\" or CoZ12 Spirit is summoned, send two cores from an opposing Spirit to the Reserve.",
     "match": {
      "anyOf": [
       {
@@ -35707,8 +35746,7 @@
        "prev": false
       }
      }
-    ],
-    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Destroy an opposing Cost 5 or less Spirit, and when you couldn't destroy, put a core from the Void to any of your Spirits."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -35730,8 +35768,7 @@
        "prev": false
       }
      }
-    ],
-    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Destroy an opposing Cost 5 or less Spirit, and when you couldn't destroy, put a core from the Void to any of your Spirits."
+    ]
    }
   ],
   "burst": {
@@ -37574,8 +37611,7 @@
       "targets": 1,
       "zeroDestroy": true
      }
-    ],
-    "raw": "During this turn, give an opposing Spirit -3000 BP, and destroy it when it is brought to 0 BP."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -37591,8 +37627,7 @@
       "targets": 1,
       "zeroDestroy": true
      }
-    ],
-    "raw": "During this turn, give an opposing Spirit -3000 BP, and destroy it when it is brought to 0 BP."
+    ]
    }
   ],
   "burst": {
@@ -49949,7 +49984,7 @@
       }
      }
     ],
-    "raw": "Your counter +1. Then, put a core from the Void to any of your Spirits. When summoned from the deck, this effect puts +1 core to Spirits."
+    "raw": "[LV1][LV2] (When Summoned) Your counter +1. Then, put a core from the Void to any of your Spirits. When summoned from the deck, this effect puts +1 core to Spirits."
    },
    {
     "trigger": "STATIC",
@@ -49957,7 +49992,6 @@
      2
     ],
     "actions": [],
-    "raw": "This Spirit gains +5000 BP.",
     "bp": 5000,
     "to": "self",
     "attackingOnly": true
@@ -50018,7 +50052,6 @@
       "n": 1
      }
     ],
-    "raw": "Once per turn, your counter +1. Then, exhaust an opposing Spirit.",
     "once": true,
     "onceKey": "CB34-032"
    },
@@ -50038,11 +50071,11 @@
       "n": 1
      }
     ],
-    "raw": "Once per turn, your counter +1. Then, exhaust an opposing Spirit.",
     "once": true,
     "onceKey": "CB34-032"
    }
-  ]
+  ],
+  "highSpeed": true
  },
  {
   "id": "CB34-033",
@@ -52559,7 +52592,7 @@
       ]
      }
     ],
-    "raw": "By discarding an \"Orphnoch\"/\"Faiz\"/\"Kaixa\"/\"Delta\"-named card from your Hand, increase the amount of cards you draw by +2. This effect doesn't stack.",
+    "raw": "[LV1][LV2] (Your Draw Step) By discarding an \"Orphnoch\"/\"Faiz\"/\"Kaixa\"/\"Delta\"-named card from your Hand, increase the amount of cards you draw by +2. This effect doesn't stack.",
     "optional": true,
     "noStack": true,
     "if": {
@@ -52572,7 +52605,6 @@
      2
     ],
     "actions": [],
-    "raw": "This Nexus' color and symbol are also treated as Red.",
     "flag": "ALSO_TREATED",
     "to": "self",
     "colors": [

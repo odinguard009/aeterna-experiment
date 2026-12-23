@@ -25,7 +25,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void each to your Trash and another \"Compass\" family Spirit/Nexus you control."
    },
    {
     "trigger": "ACTIVATE",
@@ -49,7 +50,8 @@
     ],
     "if": {
      "step": "ATTACK"
-    }
+    },
+    "raw": "[LV2] Flash - (Either Attack Step) By exhausting this Spirit, return an opposing Spirit to the Hand."
    }
   ]
  },
@@ -80,7 +82,7 @@
       "rest": "bottom"
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned/Advents) You can reveal three cards from your decktop. Among them, besides \"Immortal Justice Gundam\", add a \"Compass\" family card to the Hand. Return any remaining cards to the deckbottom."
+    "raw": "Flash - {{Contract Advent|Compass|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit."
    },
    {
     "trigger": "ADVENT",

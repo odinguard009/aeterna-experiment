@@ -11,7 +11,7 @@ async function runActions0(c, e, trg) {
   if (c.src && c.src.id) { let text = ''; try { text = fxDescribe(e); } catch (x) { /* an unknown action name: the strict / release handling below reports it */ } io.view({ type: 'effect', side: c.p.key, id: c.src.id, uid: c.src.uid, text, trg: trg || '' }); if (text && CARDS[c.src.id]) log(`Effect · ${who(c.p)}: ${CARDS[c.src.id].name}${trg ? ' (' + String(trg).toLowerCase().replace(/_/g, ' ') + ')' : ''} — ${text}`); }   // v0.125.0 U14d2: the Effect Active panel (display only, never changes the match)
   for (const a of e.actions) {
     if (G.over) return;
-    c.raw = e.raw; c.trg = trg;      // v578 which trigger this effect answers (VOID_TO_LIFE marks Holy Life)
+    c.spiritOnly = e.spiritOnly; c.trg = trg;      // v578 which trigger this effect answers (VOID_TO_LIFE marks Holy Life)
     c.ctx.prev = last; last = false; if (c.ctx.viaFC == null && c.src) c.ctx.viaFC = !!c.src.viaFC; if (c.ctx.viaHS == null && c.src) c.ctx.viaHS = !!c.src.viaHS; if (c.ctx.viaLegacy == null && c.src) c.ctx.viaLegacy = (c.src.legacyN || 0) > 0; if (c.ctx.viaMagirrate == null && c.src) c.ctx.viaMagirrate = !!c.src.viaMagirrate;
     if (!fieldList(c.p).includes(c.src) && trg !== 'SUMMONED' && a.do === 'REFRESH') continue;
     if (a.if && !fxIf(c.p, c.opp, a.if, c.src ? Object.assign({}, c.ctx, { selfUid: c.src.uid, selfInst: c.src }) : c.ctx)) { if (c.src && CARDS[c.src.id]) log(`Effect · ${CARDS[c.src.id].name} effect skipped: ${ifWhy(c.p, c.opp, a.if)}`); continue; }      // task B: the skipped effect says why (display only)

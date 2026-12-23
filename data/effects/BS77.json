@@ -139,7 +139,12 @@
     ],
     "raw": "[LV2] (When Attacks) You can return an opposing Cost 4 or less exhausted Spirit/Ultimate to the deckbottom."
    }
-  ]
+  ],
+  "manifest": {
+   "name": "Contractor Saraswati",
+   "counterGe": 0,
+   "turn": "EITHER_ATTACK"
+  }
  },
  {
   "id": "BS77-040",

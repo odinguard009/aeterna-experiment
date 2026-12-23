@@ -1837,7 +1837,8 @@
       }
      }
     ],
-    "raw": "{{Mirage|Cost 3 ( (Purple Core) (White Core))}} During Set (When Set) Discard a card from your decktop. If that's a Purple card, draw a card. If that's a White card, return an opposing Spirit to the Hand."
+    "raw": "{{Mirage|Cost 3 ( (Purple Core) (White Core))}} During Set (When Set) Discard a card from your decktop. If that's a Purple card, draw a card. If that's a White card, return an opposing Spirit to the Hand.",
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -5837,7 +5838,8 @@
       "costRank": "highest"
      }
     ],
-    "raw": "During OC & During Advent [LV1][LV2] (When Attacks) You can destroy an opposing Spirit with the highest cost."
+    "raw": "During OC & During Advent [LV1][LV2] (When Attacks) You can destroy an opposing Spirit with the highest cost.",
+    "spiritOnly": true
    }
   ],
   "contractAdvent": {
@@ -6040,7 +6042,8 @@
       "may": true
      }
     ],
-    "raw": "(Can't Stack) When your Blue Spirit Advent, you can return this card from the Trash to your Hand."
+    "raw": "(Can't Stack) When your Blue Spirit Advent, you can return this card from the Trash to your Hand.",
+    "spiritOnly": true
    },
    {
     "trigger": "SUMMONED",
@@ -10141,7 +10144,8 @@
       }
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) Your counters +2. Then, exhaust an opposing Spirit."
+    "raw": "[LV2][LV3] (When Attacks) Your counters +2. Then, exhaust an opposing Spirit.",
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -14889,7 +14893,8 @@
        "hasNameAny": "The PartnerWolf Lampo"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to this Spirit. Also, if you control any \"The PartnerWolf Lampo\", including being pre-advent, heavy exhaust two opposing Spirits."
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -14905,7 +14910,8 @@
       "do": "LIFE_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) While you have six counters or more, when this Spirit's attack reduces the opposing Life, send an opposing Life to the Reserve."
    }
   ]
  },
@@ -18525,7 +18531,8 @@
       "family": "Blood Crystal",
       "cores": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) You can discard a card from the decktop. If that's a \"Blood Crystal\" family card, send a core from any opposing Spirit to the Reserve."
    }
   ]
  },
@@ -25076,7 +25083,8 @@
     ],
     "if": {
      "step": "ATTACK"
-    }
+    },
+    "raw": "[LV1][LV2] Flash - (Either Attack Step) By exhausting this Nexus, return an opposing 5000 BP or less Spirit to the Hand."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -25103,7 +25111,8 @@
     },
     "if": {
      "oppTurn": false
-    }
+    },
+    "raw": "[LV2] (Your Attack Step) When your \"Monochrome Fantasia\" Spirit attacks, put a core from the Void to any of your “Diva” family Spirits."
    }
   ]
  },
@@ -33981,7 +33990,8 @@
       ]
      }
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV1][LV2] (When Attacks) By destroying an opposing Spirit with one core or less on it, draw a card."
    }
   ]
  },
@@ -34570,7 +34580,8 @@
     ],
     "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to your Trash. Also, if it's either Attack Step, refresh a \"Flash\" family Spirit you control."
    }
-  ]
+  ],
+  "highSpeed": true
  },
  {
   "id": "CB25-027",
@@ -37453,8 +37464,7 @@
     "colors": [
      "red"
     ],
-    "symbol": true,
-    "raw": "[LV1][LV2] This Spirit's symbol is also treated as Red."
+    "symbol": true
    }
   ]
  },

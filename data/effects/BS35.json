@@ -514,7 +514,8 @@
       "do": "REFRESH"
      }
     ],
-    "raw": "[LV1][LV2] (Opposing Attack Step) When an opposing Spirit attacks, this Spirit refreshes."
+    "raw": "[LV1][LV2] (Opposing Attack Step) When an opposing Spirit attacks, this Spirit refreshes.",
+    "spiritOnly": true
    }
   ],
   "fxComplete": true

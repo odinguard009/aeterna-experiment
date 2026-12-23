@@ -1775,7 +1775,8 @@
       "do": "REFRESH"
      }
     ],
-    "raw": "[LV1][LV2] (Opposing Attack Step) When an opposing Spirit attacks, this Spirit refreshes."
+    "raw": "[LV1][LV2] (Opposing Attack Step) When an opposing Spirit attacks, this Spirit refreshes.",
+    "spiritOnly": true
    }
   ],
   "fxComplete": true,
@@ -11269,7 +11270,8 @@
       "do": "REFRESH"
      }
     ],
-    "raw": "[LV1][LV2][LV3] (Opposing Attack Step) When an opposing Spirit attacks, this Spirit can refresh."
+    "raw": "[LV1][LV2][LV3] (Opposing Attack Step) When an opposing Spirit attacks, this Spirit can refresh.",
+    "spiritOnly": true
    },
    {
     "trigger": "STATIC",
@@ -11376,7 +11378,8 @@
      "step": "MAIN",
      "oppTurn": false
     },
-    "raw": "[LV2] (Your Main Step) When your Spirit with Accel is summoned, put a core from the Void to this Spirit."
+    "raw": "[LV2] (Your Main Step) When your Spirit with Accel is summoned, put a core from the Void to this Spirit.",
+    "spiritOnly": true
    }
   ],
   "fxComplete": true,
@@ -11556,7 +11559,8 @@
       ]
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks/Blocks) At the end of the battle, return an opposing Spirit to the Hand."
+    "raw": "[LV2][LV3] (When Attacks/Blocks) At the end of the battle, return an opposing Spirit to the Hand.",
+    "spiritOnly": true
    }
   ],
   "fxComplete": true,
@@ -18458,7 +18462,8 @@
       ]
      }
     ],
-    "raw": "[LV1][LV2] {{Seal|Constellation Seal}} (When Deployed) You can send the (Soul Core) from your \"Galaxian\"/\"Astral Soul\" family Spirit to your Life."
+    "raw": "[LV1][LV2] {{Seal|Constellation Seal}} (When Deployed) You can send the (Soul Core) from your \"Galaxian\"/\"Astral Soul\" family Spirit to your Life.",
+    "spiritOnly": true
    },
    {
     "trigger": "ALLY_SUMMONED",
@@ -21025,7 +21030,8 @@
       "subject": true
      }
     ],
-    "raw": "[LV1][LV2][LV3] (Opposing Attack Step) When your \"Machine Beast\" family Spirit blocks, refresh that Spirit."
+    "raw": "[LV1][LV2][LV3] (Opposing Attack Step) When your \"Machine Beast\" family Spirit blocks, refresh that Spirit.",
+    "spiritOnly": true
    }
   ],
   "fxComplete": true,
@@ -22155,7 +22161,8 @@
      }
     ],
     "braved": true,
-    "raw": "During Left/Right Brave (When Attacks) Destroy an opposing exhausted Spirit."
+    "raw": "During Left/Right Brave (When Attacks) Destroy an opposing exhausted Spirit.",
+    "spiritOnly": true
    }
   ]
  },
@@ -22622,8 +22629,7 @@
       "pay": false,
       "rest": "trash"
      }
-    ],
-    "raw": "[LV1][LV2] (Opposing Attack Step) When your Life is reduced by the opponent, you can reveal a card from your decktop. If that card is a Red \"God-King\"/\"Ten Crown\" family Spirit card, you can summon it without paying the cost. Discard any remaining cards."
+    ]
    },
    {
     "trigger": "ALLY_BLOCKED",
@@ -22642,8 +22648,7 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": false
-    },
-    "raw": "[LV2] (Your Attack Step) When your Spirit is blocked, draw a card."
+    }
    }
   ],
   "fxComplete": true,
@@ -27935,7 +27940,8 @@
       }
      }
     ],
-    "raw": "During Left Brave (When Attacks) By discarding an opposing Burst, during this turn, all your Spirits gain +5000 BP."
+    "raw": "During Left Brave (When Attacks) By discarding an opposing Burst, during this turn, all your Spirits gain +5000 BP.",
+    "spiritOnly": true
    }
   ]
  },

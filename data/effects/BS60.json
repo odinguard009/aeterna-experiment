@@ -1071,7 +1071,8 @@
       }
      }
     ],
-    "raw": "{{Mirage|Cost 3 ( (Purple Core) (White Core))}} During Set (When Set) Discard a card from your decktop. If that's a Purple card, draw a card. If that's a White card, return an opposing Spirit to the Hand."
+    "raw": "{{Mirage|Cost 3 ( (Purple Core) (White Core))}} During Set (When Set) Discard a card from your decktop. If that's a Purple card, draw a card. If that's a White card, return an opposing Spirit to the Hand.",
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -3473,7 +3474,8 @@
       "costRank": "highest"
      }
     ],
-    "raw": "During OC & During Advent [LV1][LV2] (When Attacks) You can destroy an opposing Spirit with the highest cost."
+    "raw": "During OC & During Advent [LV1][LV2] (When Attacks) You can destroy an opposing Spirit with the highest cost.",
+    "spiritOnly": true
    }
   ],
   "contractAdvent": {
@@ -3577,7 +3579,8 @@
       "may": true
      }
     ],
-    "raw": "(Can't Stack) When your Blue Spirit Advent, you can return this card from the Trash to your Hand."
+    "raw": "(Can't Stack) When your Blue Spirit Advent, you can return this card from the Trash to your Hand.",
+    "spiritOnly": true
    },
    {
     "trigger": "SUMMONED",

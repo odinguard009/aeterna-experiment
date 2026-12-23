@@ -78917,6 +78917,9 @@
   "T_ATTACKS",
   "T_SUMMONED"
  ],
+ "BSC50-016": [
+  "K_ACCEL"
+ ],
  "BSC50-017": [
   "A_DRAW_BOTTOM",
   "A_SYMBOL",

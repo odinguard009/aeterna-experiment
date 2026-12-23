@@ -822,7 +822,8 @@
      {
       "do": "EXHAUST_OPP",
       "n": 3,
-      "nexus": true
+      "nexus": true,
+      "upTo": true
      }
     ],
     "raw": "[LV1][LV2] (When Destroyed) Exhaust up to a total of three opposing Spirits/Nexuses."
@@ -15727,8 +15728,7 @@
       "do": "VOID_TO_RESERVE",
       "n": 1
      }
-    ],
-    "raw": "[LV1][LV2] When your Spirit is destroyed by the opponent, put a core from the Void to your Reserve."
+    ]
    },
    {
     "trigger": "OWN_LIFE_HIT",
@@ -15747,8 +15747,7 @@
      {
       "do": "REFRESH_SPIRIT"
      }
-    ],
-    "raw": "[LV2] (Opposing Attack Step) When an opposing Spirit's attack reduces your life, put a core from the Void to your Reserve, and refresh a Spirit you control."
+    ]
    }
   ]
  },

@@ -31,7 +31,7 @@
       "nexus": true
      }
     ],
-    "raw": "Destroy an opposing Nexus.",
+    "raw": "Flash - {{Accel|Cost 4 ( (Red Core) (Red Core) (Red Core))}} Destroy an opposing Nexus. After this effect resolves, put this card onto the Removed Zone.",
     "cost": 4,
     "timing": [
      "FLASH"
@@ -47,7 +47,6 @@
      2
     ],
     "actions": [],
-    "raw": "Your Red \"Devotee\"/\"Concluser\"/\"Terra Dragon\" family Spirits can't be returned to the Hand/Deck due to opposing effects.",
     "flag": "NO_RETURN",
     "to": "own",
     "match": {
@@ -68,6 +67,26 @@
   "fxComplete": true,
   "effects": [
    {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "cpuSkip": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "AWAKEN"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
     "trigger": "ACCEL",
     "cost": 4,
     "timing": [
@@ -79,7 +98,8 @@
       "bpLe": 5000
      }
     ],
-    "raw": "Flash - {{Accel|Cost 4 ( (Red Core) (Six-Color Core))}} Destroy a 5000 BP or less Spirit. After this effect resolves, put this card onto the Removed Zone."
+    "raw": "Flash - {{Accel|Cost 4 ( (Red Core) (Six-Color Core))}} Destroy a 5000 BP or less Spirit. After this effect resolves, put this card onto the Removed Zone.",
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -124,7 +144,8 @@
     "if": {
      "oppTurn": false,
      "anyLifeLe": 3
-    }
+    },
+    "raw": "[LV2] (Your Attack Step) When your \"Blood Crystal\"/\"Zombie\" family Spirit attacks, if your Life or the opposing Life is three or less, you can send a core from any opposing Spirit to the Reserve."
    }
   ]
  },
@@ -145,7 +166,8 @@
       "do": "DESTROY",
       "bpLe": 90000
      }
-    ]
+    ],
+    "raw": "[LV2] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
    }
   ]
  },
@@ -168,7 +190,8 @@
       "do": "DESTROY",
       "bpLe": 90000
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
    }
   ]
  },
@@ -218,7 +241,8 @@
     ],
     "if": {
      "oppTurn": false
-    }
+    },
+    "raw": "[LV2][LV3] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
    }
   ]
  },
@@ -284,9 +308,10 @@
       ]
      }
     ],
-    "raw": "Put a core from the Void to your Trash. Or, +1 core to a Green Grandwalker Nexus you control."
+    "raw": "[LV2] (When Attacks) Put a core from the Void to your Trash. Or, +1 core to a Green Grandwalker Nexus you control."
    }
-  ]
+  ],
+  "highSpeed": true
  },
  {
   "id": "BSC45-032",
@@ -305,9 +330,10 @@
       "to": "own"
      }
     ],
-    "raw": "During this turn, give all your Spirits +5000 BP."
+    "raw": "[LV2][LV3] (When Destroyed) During this turn, give all your Spirits +5000 BP."
    }
-  ]
+  ],
+  "highSpeed": true
  },
  {
   "id": "BSC45-033",
@@ -330,7 +356,8 @@
       "costLe": 6,
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "Flash - {{Accel|Cost 4 ( (Green Core) (Green Core))}} Return an opposing exhausted Cost 6 or less Spirit to the Hand. After this effect resolves, put this card onto the Removed Zone."
    }
   ]
  },
@@ -383,7 +410,8 @@
       "to": "self",
       "orReserve": true
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Attacks) Put a core from the Void to either this Spirit or your Reserve."
    },
    {
     "trigger": "DESTROYED",
@@ -395,7 +423,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Destroyed) Exhaust an opposing Spirit."
    }
   ]
  },
@@ -450,7 +479,7 @@
       "kind": "spirit"
      }
     ],
-    "raw": "Return an opposing Spirit/Ultimate to the Hand.",
+    "raw": "Flash - {{Accel|Cost 4 ( (White Core) (White Core))}} Return an opposing Spirit/Ultimate to the Hand. After this effect resolves, put this card onto the Removed Zone.",
     "cost": 4,
     "timing": [
      "FLASH"
@@ -476,7 +505,7 @@
       "do": "REFRESH"
      }
     ],
-    "raw": "When only the opposing Spirit/Ultimate is destroyed via BP comparison, put a core from the Void to this Spirit. Then, this Spirit can refresh.",
+    "raw": "[LV1][LV2][LV3] (Either Attack Step) When only the opposing Spirit/Ultimate is destroyed via BP comparison, put a core from the Void to this Spirit. Then, this Spirit can refresh.",
     "if": {
      "step": "ATTACK"
     }
@@ -495,7 +524,6 @@
      3
     ],
     "actions": [],
-    "raw": "This Spirit is unaffected by opposing Purple/White/Blue Spirit/Ultimate/Nexus/Magic effects.",
     "flag": "UNAFFECTED",
     "to": "self",
     "from": {
@@ -519,7 +547,6 @@
      3
     ],
     "actions": [],
-    "raw": "This Spirit can block while exhausted.",
     "flag": "BLOCK_EXHAUSTED",
     "to": "self",
     "if": {
@@ -540,7 +567,7 @@
       "to": "self"
      }
     ],
-    "raw": "Also, when this Spirit blocks, put a core from the Void to this Spirit.",
+    "raw": "[LV2][LV3] (Opposing Attack Step) This Spirit can block while exhausted. Also, when this Spirit blocks, put a core from the Void to this Spirit.",
     "if": {
      "oppTurn": true
     }
@@ -587,7 +614,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Put a core from the Void to this Spirit. Or, return an opposing 3000 BP or less Spirit to the deckbottom."
    },
    {
     "trigger": "STATIC",
@@ -601,7 +629,8 @@
      "color": [
       "white"
      ]
-    }
+    },
+    "raw": "[LV2][LV3] Give every White Spirit you control +3000 BP."
    }
   ]
  },
@@ -637,8 +666,7 @@
     },
     "if": {
      "oppTurn": true
-    },
-    "raw": "[LV1][LV2] (Opposing Turn) This Spirit gains +1000 BP for each Spirit you control."
+    }
    },
    {
     "trigger": "STATIC",
@@ -651,8 +679,7 @@
     "if": {
      "oppTurn": true,
      "selfExhausted": false
-    },
-    "raw": "Also, this refreshed Spirit is unaffected by opposing effects."
+    }
    }
   ]
  },
@@ -731,7 +758,8 @@
     "optional": true,
     "if": {
      "oppTurn": true
-    }
+    },
+    "raw": "[LV1][LV2] (Opposing Turn) When your Life is reduced, you can put a core from the Void to your Reserve. Or, you can draw a card."
    },
    {
     "trigger": "END_STEP",
@@ -744,7 +772,8 @@
       "n": 10
      }
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV2] (Your End Step) You can refresh up to ten Spirits/Ultimates you control."
    }
   ]
  },

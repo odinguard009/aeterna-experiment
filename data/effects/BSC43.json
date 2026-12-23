@@ -16,7 +16,7 @@
       "to": "anySpirit"
      }
     ],
-    "raw": "Put a core from the Void to any of your Spirit."
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to any of your Spirit."
    },
    {
     "trigger": "ACTIVATE",
@@ -36,7 +36,7 @@
       }
      }
     ],
-    "raw": "Once per turn, by exhausting this Spirit, summon a Cost 3 or less Absolutes Spirit card from your Hand, without paying the cost.",
+    "raw": "[LV2] Flash - (Either Attack Step) Once per turn, by exhausting this Spirit, summon a Cost 3 or less Absolutes Spirit card from your Hand, without paying the cost.",
     "timing": [
      "FLASH"
     ],
@@ -95,7 +95,6 @@
       "rest": "top"
      }
     ],
-    "raw": "Once per turn, you can reveal two cards from your decktop. Among them, add a Hyakka Ryouran Spirit card to your Hand. Return any remaining cards to the decktop.",
     "once": true,
     "onceKey": "BSC43-058",
     "optional": true
@@ -117,7 +116,6 @@
       "rest": "top"
      }
     ],
-    "raw": "Once per turn, you can reveal two cards from your decktop. Among them, add a Hyakka Ryouran Spirit card to your Hand. Return any remaining cards to the decktop.",
     "once": true,
     "onceKey": "BSC43-058",
     "optional": true
@@ -146,7 +144,8 @@
       "from": "hand"
      }
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can summon a \"10th Diva\" from your Hand, without paying the cost."
    },
    {
     "trigger": "ATTACKS",
@@ -165,7 +164,8 @@
       "anyType": true
      }
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV2][LV3] (When Attacks) You can return a \"10th Diva\" from your Trash to the Hand."
    }
   ]
  },

@@ -387,7 +387,8 @@
       "n": 5000
      }
     ],
-    "raw": "[LV2] (When Destroyed by the Opponent) During this turn, give an opposing Spirit -5000 BP."
+    "raw": "[LV2] (When Destroyed by the Opponent) During this turn, give an opposing Spirit -5000 BP.",
+    "spiritOnly": true
    },
    {
     "trigger": "STATIC",

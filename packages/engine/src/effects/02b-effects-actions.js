@@ -71,7 +71,7 @@ const FX_ACTIONS = {
       }
       if (a.n) {      // v0.195 "Target two opposing ... Spirits. Destroy them": up to n distinct targets (fewer when fewer qualify)
         const got = [];
-        for (let j = 0; j < a.n; j++) { const t = await fxPickTarget(c, FX_ACTIONS.DESTROY.cands(c, a).filter(x => !got.includes(x)), `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the opposing Spirit to destroy (${j + 1}/${a.n}, glowing).`); if (!t) break; got.push(t); }
+        for (let j = 0; j < a.n; j++) { if (a.upTo && j > 0 && (!FX_ACTIONS.DESTROY.cands(c, a).some(x => !got.includes(x)) || !await fxMore(c))) break; const t = await fxPickTarget(c, FX_ACTIONS.DESTROY.cands(c, a).filter(x => !got.includes(x)), `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the opposing Spirit to destroy (${j + 1}/${a.n}, glowing).`); if (!t) break; got.push(t); }
         if (!got.length) { c.ctx.did = false; return; }
         c.ctx.destroyedN = got.length;
         for (const t of got) { if (a.noFx) t.noFx = true; c.ctx.destroyedCost = CARDS[t.id].cost; removeSpirit(c.opp, t, 'destroyed', true); }

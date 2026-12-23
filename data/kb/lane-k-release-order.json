@@ -3,9 +3,9 @@
  "cutoff": "2022-05-28",
  "scope": {
   "total": 4652,
-  "complete": 1197,
+  "complete": 1196,
   "blocked": 1,
-  "open": 3454,
+  "open": 3455,
   "waves": 85,
   "outOfScope": 10612,
   "undatedCards": 284
@@ -3745,7 +3745,7 @@
    "code": "BSC50",
    "date": "2025-12-27",
    "total": 58,
-   "complete": 3,
+   "complete": 2,
    "blocked": [],
    "open": [
     "BSC50-001",
@@ -3761,6 +3761,7 @@
     "BSC50-013",
     "BSC50-014",
     "BSC50-015",
+    "BSC50-016",
     "BSC50-017",
     "BSC50-018",
     "BSC50-019",

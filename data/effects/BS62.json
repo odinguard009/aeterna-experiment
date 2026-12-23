@@ -450,7 +450,8 @@
        "hasNameAny": "The PartnerWolf Lampo"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to this Spirit. Also, if you control any \"The PartnerWolf Lampo\", including being pre-advent, heavy exhaust two opposing Spirits."
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -466,7 +467,8 @@
       "do": "LIFE_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) While you have six counters or more, when this Spirit's attack reduces the opposing Life, send an opposing Life to the Reserve."
    }
   ]
  },

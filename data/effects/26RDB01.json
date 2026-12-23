@@ -450,7 +450,8 @@
      {
       "do": "DESTROY",
       "n": 2,
-      "bpLe": 5000
+      "bpLe": 5000,
+      "upTo": true
      },
      {
       "do": "TRASH_CORES_TO",

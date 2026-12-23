@@ -58,7 +58,8 @@
       "targets": 1,
       "each": 2
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Send two cores from an opposing Spirit to the Reserve."
    }
   ]
  },
@@ -136,7 +137,8 @@
       "do": "REFRESH_SPIRIT",
       "all": true
      }
-    ]
+    ],
+    "raw": "[LV2] (Your End Step) Refresh all your Spirits."
    }
   ]
  },

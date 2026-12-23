@@ -25,8 +25,7 @@
       "rest": "bottom",
       "may": true
      }
-    ],
-    "raw": "Your counter +1. Then, you can reveal three cards from your decktop. Add a \"Godzilla\" among them to the Hand. Return any remaining cards to the deckbottom."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -39,8 +38,7 @@
       "n": 1,
       "to": "self"
      }
-    ],
-    "raw": "Put a core from the Void to this Spirit."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -52,7 +50,6 @@
       "do": "REFRESH"
      }
     ],
-    "raw": "Then, once per turn, if you have four counters or more, this Spirit can refresh.",
     "once": true,
     "if": {
      "counterGe": 4
@@ -75,7 +72,8 @@
       "do": "DESTROY",
       "nexus": true
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing Nexus."
    }
   ],
   "burst": {
@@ -133,8 +131,7 @@
      1,
      2,
      3
-    ],
-    "raw": "[LV1][LV2][LV3] When this Spirit is destroyed by opposing effects, it remains on the Field, exhausted."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -186,7 +183,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Draw a card."
    }
   ]
  },
@@ -207,7 +205,8 @@
       "bpLe": 7000,
       "n": 3
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Destroy three opposing 7000 BP or less Spirits/Ultimates."
    },
    {
     "trigger": "ATTACKS",
@@ -221,7 +220,8 @@
       "n": 2
      }
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV2][LV3] {{Assault|2}} (When Attacks) This Spirit can, up to twice per turn, be refreshed by exhausting one of your Nexuses."
    }
   ]
  },
@@ -241,7 +241,9 @@
       "to": "hand",
       "kind": "spirit"
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Return an opposing Spirit to the Hand.",
+    "spiritOnly": true
    },
    {
     "trigger": "STATIC",
@@ -354,7 +356,7 @@
       "rest": "bottom"
      }
     ],
-    "raw": "You can reveal four cards from your decktop. Add a \"MechaGodzilla\"/\"Type-3 Kiryu\"-named Spirit card among them to the Hand. Return any remaining cards to the deckbottom in any order.",
+    "raw": "[LV1][LV2] (When Deployed) You can reveal four cards from your decktop. Add a \"MechaGodzilla\"/\"Type-3 Kiryu\"-named Spirit card among them to the Hand. Return any remaining cards to the deckbottom in any order.",
     "optional": true
    },
    {
@@ -369,7 +371,7 @@
       "to": "anySpirit"
      }
     ],
-    "raw": "When your White Spirit blocks, put a core from the Void to any of your Spirits.",
+    "raw": "[LV2] (Opposing Attack Step) When your White Spirit blocks, put a core from the Void to any of your Spirits.",
     "match": {
      "color": [
       "white"

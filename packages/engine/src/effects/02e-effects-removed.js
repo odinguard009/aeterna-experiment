@@ -13,10 +13,12 @@ const _nm = c => CARDS[c.src.id].name;
 const handSafe = (h, o, c) => !!CARDS[h.id].handUnaffected || (!!o && handLocked(o, c, h));
 /* v0.58 STATIC HAND_UNAFFECTED: "your Hand is unaffected by opposing effects" while that Field card (level, condition) is active */
 const handLocked = (o, c, h) => !!c && c.p !== o && fieldList(o).some(f => flagActive(o, 'HAND_UNAFFECTED', f, e => !e.match || (!!h && fxMatch(CARDS[h.id], e.match))));      // v620 match: only matching Hand cards      // v0.47 Lightning Tempest: "this card in Hand/Removed Zone is unaffected by opposing effects"
-async function pickOppSpirits(c, L, n, text) {                       // up to n distinct targets; the CPU takes the strongest untapped ones first
+/* v0.258 "up to N": after the first target a human may stop (the CPU keeps taking targets) */
+const fxMore = async (c) => c.p.cpu !== false || !!await ask({ title: `✨ ${esc(c.src && CARDS[c.src.id] ? CARDS[c.src.id].name : 'Effect')}`, html: 'Target another one?', buttons: [{ label: 'Yes', cls: 'primary', value: true }, { label: 'No', cls: 'blue', value: false }] }, c.p.key);
+async function pickOppSpirits(c, L, n, text, upTo) {                       // up to n distinct targets; the CPU takes the strongest untapped ones first
   const out = [];
   for (let j = 0; j < n; j++) {
-    const left = L.filter(t => !out.includes(t)); if (!left.length) break;
+    const left = L.filter(t => !out.includes(t)); if (!left.length || (upTo && j > 0 && !await fxMore(c))) break;
     const t = c.p.cpu ? left.slice().sort((a, b) => (a.exhausted - b.exhausted) || (bpOf(b) - bpOf(a)) || (b.cores - a.cores))[0] : await fxPickTarget(c, left, text);
     if (!t) break; out.push(t);
   }
@@ -29,7 +31,7 @@ Object.assign(FX_ACTIONS, {
     can: (c, a) => FX_ACTIONS.EXHAUST_OPP.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.EXHAUST_OPP.cands(c, a); if (!L.length) { c.ctx.did = false; return; }
-      const T = await pickOppSpirits(c, L, a.n, `✨ <b>${esc(_nm(c))}</b><br>Tap the opposing Spirit to exhaust (glowing).`);
+      const T = await pickOppSpirits(c, L, a.n, `✨ <b>${esc(_nm(c))}</b><br>Tap the opposing Spirit to exhaust (glowing).`, a.upTo);
       if (!T.length) { c.ctx.did = false; return; }
       c.ctx.exhN = T.length; c.ctx.exhT = T; for (const t of T) { t.exhausted = true; log(`${_nm(c)}: ${poss(c.opp)} ${CARDS[t.id].name} is exhausted.`); }
       await fireFx(c.p, 'EXHAUSTED_FX', null, { side: 'opp', fxSrc: c.src });
@@ -54,7 +56,7 @@ Object.assign(FX_ACTIONS, {
     can: (c, a) => (a.per == null || perCount(c.p, a.per) > 0) && FX_ACTIONS.HEAVY_EXHAUST_OPP.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.HEAVY_EXHAUST_OPP.cands(c, a), nR = a.perRemoved ? Math.min(3, Math.floor((c.ctx.removedN || 0) / a.perRemoved)) : null; if (!L.length || nR === 0) { c.ctx.did = false; return; }
-      const T = await pickOppSpirits(c, L, nR != null ? nR : a.per ? Math.max(1, a.n * perCount(c.p, a.per)) : a.n, `✨ <b>${esc(_nm(c))}</b><br>Tap the opposing Spirit to Heavy Exhaust (glowing).`);
+      const T = await pickOppSpirits(c, L, nR != null ? nR : a.per ? Math.max(1, a.n * perCount(c.p, a.per)) : a.n, `✨ <b>${esc(_nm(c))}</b><br>Tap the opposing Spirit to Heavy Exhaust (glowing).`, a.upTo);
       if (!T.length) { c.ctx.did = false; return; }
       for (const t of T) { setHeavy(t); log(`${_nm(c)}: ${poss(c.opp)} ${CARDS[t.id].name} is heavy exhausted.`); }
       await fireFx(c.p, 'EXHAUSTED_FX', null, { side: 'opp', heavy: true, fxSrc: c.src });

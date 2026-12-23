@@ -209,7 +209,8 @@
       "family": "Blood Crystal",
       "cores": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) You can discard a card from the decktop. If that's a \"Blood Crystal\" family card, send a core from any opposing Spirit to the Reserve."
    }
   ]
  },

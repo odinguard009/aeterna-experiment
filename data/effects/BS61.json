@@ -429,7 +429,8 @@
       }
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) Your counters +2. Then, exhaust an opposing Spirit."
+    "raw": "[LV2][LV3] (When Attacks) Your counters +2. Then, exhaust an opposing Spirit.",
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",

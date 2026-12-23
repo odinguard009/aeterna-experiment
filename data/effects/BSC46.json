@@ -17,7 +17,7 @@
       "drawPerDepleted": true
      }
     ],
-    "raw": "Send two cores from an opposing Spirit to the Reserve, and when depletes, draw a card."
+    "raw": "[LV1][LV2] (When Summoned) Send two cores from an opposing Spirit to the Reserve, and when depletes, draw a card."
    },
    {
     "trigger": "ALLY_SUMMONED",
@@ -31,7 +31,6 @@
       "each": 2
      }
     ],
-    "raw": "When your other \"10th Diva\" or CoZ12 Spirit is summoned, send two cores from an opposing Spirit to the Reserve.",
     "match": {
      "anyOf": [
       {
@@ -71,8 +70,7 @@
        "prev": false
       }
      }
-    ],
-    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Destroy an opposing Cost 5 or less Spirit, and when you couldn't destroy, put a core from the Void to any of your Spirits."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -94,8 +92,7 @@
        "prev": false
       }
      }
-    ],
-    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Destroy an opposing Cost 5 or less Spirit, and when you couldn't destroy, put a core from the Void to any of your Spirits."
+    ]
    }
   ],
   "burst": {
@@ -183,8 +180,7 @@
       "targets": 1,
       "zeroDestroy": true
      }
-    ],
-    "raw": "During this turn, give an opposing Spirit -3000 BP, and destroy it when it is brought to 0 BP."
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -200,8 +196,7 @@
       "targets": 1,
       "zeroDestroy": true
      }
-    ],
-    "raw": "During this turn, give an opposing Spirit -3000 BP, and destroy it when it is brought to 0 BP."
+    ]
    }
   ],
   "burst": {

@@ -8010,7 +8010,8 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Put two cores from the Void to a Purple Spirit you control."
+    "raw": "[LV1][LV2] (When Summoned) Put two cores from the Void to a Purple Spirit you control.",
+    "spiritOnly": true
    },
    {
     "trigger": "STATIC",

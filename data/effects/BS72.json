@@ -337,7 +337,8 @@
       "ask": true
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) By sending one core from any of your \"Contractor Nyx\" Grandwalker Nexus to the Void, during this turn, increase the LV cost of every opposing Cost 4 or less six-color Spirit/Nexus by +3."
+    "raw": "[LV2][LV3] (When Attacks) By sending one core from any of your \"Contractor Nyx\" Grandwalker Nexus to the Void, during this turn, increase the LV cost of every opposing Cost 4 or less six-color Spirit/Nexus by +3.",
+    "spiritOnly": true
    }
   ]
  },

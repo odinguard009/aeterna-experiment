@@ -70,7 +70,8 @@
       "draw": 1,
       "discard": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card. Then, discard a card from your Hand."
    },
    {
     "trigger": "STATIC",

@@ -3317,7 +3317,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void each to your Trash and another \"Compass\" family Spirit/Nexus you control."
    },
    {
     "trigger": "ACTIVATE",
@@ -3341,7 +3342,8 @@
     ],
     "if": {
      "step": "ATTACK"
-    }
+    },
+    "raw": "[LV2] Flash - (Either Attack Step) By exhausting this Spirit, return an opposing Spirit to the Hand."
    }
   ]
  },
@@ -3407,7 +3409,7 @@
       "rest": "bottom"
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned/Advents) You can reveal three cards from your decktop. Among them, besides \"Immortal Justice Gundam\", add a \"Compass\" family card to the Hand. Return any remaining cards to the deckbottom."
+    "raw": "Flash - {{Contract Advent|Compass|(Your Turn)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit."
    },
    {
     "trigger": "ADVENT",
@@ -24651,7 +24653,8 @@
     "if": {
      "oppTurn": false
     },
-    "raw": "[LV2][LV3] (Your Turn) (Once per turn: same name) When one of your \"Spirit Armor\" and \"Scalostle\" family Brave cards in your Hand would be discarded by your effect, you can summon it instead of putting it in the Trash."
+    "raw": "[LV2][LV3] (Your Turn) (Once per turn: same name) When one of your \"Spirit Armor\" and \"Scalostle\" family Brave cards in your Hand would be discarded by your effect, you can summon it instead of putting it in the Trash.",
+    "spiritOnly": true
    }
   ]
  },
@@ -50020,7 +50023,8 @@
      }
     ]
    }
-  ]
+  ],
+  "highSpeed": true
  },
  {
   "id": "SD14-005",
@@ -60373,7 +60377,8 @@
       "self": true
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) Once per turn, destroy an Exhausted opposing Spirit, and this Spirit Refreshes."
+    "raw": "[LV2][LV3] (When Attacks) Once per turn, destroy an Exhausted opposing Spirit, and this Spirit Refreshes.",
+    "spiritOnly": true
    }
   ]
  },
@@ -61979,7 +61984,8 @@
     ],
     "raw": "[LV1][LV2] (When Summoned) During this turn, this Spirit gains +3000 BP."
    }
-  ]
+  ],
+  "highSpeed": true
  },
  {
   "id": "SD35-006",
@@ -83639,7 +83645,8 @@
       "draw": 1,
       "discard": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Draw a card. Then, discard a card from your Hand."
    },
    {
     "trigger": "STATIC",
@@ -84896,7 +84903,8 @@
       "diffName": true
      }
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add to the Hand a \"S.E.E.S.\"/\"Persona\" family card with a card name different to this Spirit's. Discard any remaining cards."
    }
   ]
  },

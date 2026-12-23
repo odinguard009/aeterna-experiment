@@ -240,7 +240,8 @@
      }
     ],
     "braved": true,
-    "raw": "When Braved [LV2] (When Brave Attacks) Return an opposing Cost 4 or less Spirit to the Hand."
+    "raw": "When Braved [LV2] (When Brave Attacks) Return an opposing Cost 4 or less Spirit to the Hand.",
+    "spiritOnly": true
    }
   ],
   "fxComplete": true
