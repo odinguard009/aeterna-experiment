@@ -28,7 +28,7 @@ Full notes: [CHANGELOG.md](CHANGELOG.md) (older: [CHANGELOG-archive.md](CHANGELO
 
 | Version | Date | Headline |
 |---|---|---|
-| v0.256.0 | 2026-12-23 | 47 more cards (3,335); 11 cards that lacked a printed level fixed |
+| v0.256.0 | 2026-12-23 | 47 more cards (3,335); 10 cards that lacked a printed level fixed |
 | v0.255.0 | 2026-12-23 | 8 more cards; two ignored card filters fixed; Hard CPU no longer freezes the page |
 | v0.254.0 | 2026-12-23 | Run (Draft) mode; smarter CPU attacks, guard and Nexuses; random CPU deck; animations keep up |
 | v0.253.5 | 2026-12-22 | Nexus lock stops every Nexus effect |

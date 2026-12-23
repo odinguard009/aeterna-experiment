@@ -7,7 +7,7 @@ Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.m
 ## v0.256.0
 - Lane: K
 - **Cards:** 47 more complete cards; 3,335 complete.
-- **Fixed:** 9 Nexus and Spirit cards lacked a printed level, so their higher-level effects could never work (BS61-CP04, BS61-CP05, BS62-CP04, BS73-CX02, SD63-RV001, SD57-RV002, SD64-RV002, SD64-RV004, SD57-006; levels read from the wiki). Two new cards had the same data gap and were fixed before release (BSC40-057, BSC45-087).
+- **Fixed:** 8 older Nexus and Spirit cards lacked a printed level (BS61-CP04, BS61-CP05, BS62-CP04, BS73-CX02, SD63-RV001, SD57-RV002, SD64-RV002, SD64-RV004; levels from the wiki, BS73-CX02 also from the official data): their higher-level effects or BP could not be reached. Two new cards had the same gap and were fixed before release (BSC40-057, BSC45-087).
 - **New in the engine:** "send a core from the opposing Spirit to the Void"; an effect filter by BP alone.
 - **Known gap:** effects that say "Spirit" only also reach Ultimates (`docs/ai/roadmap-open.md`).
 - Card input: `tools/card_worksheet.py` shows each open sentence next to the closest working card.

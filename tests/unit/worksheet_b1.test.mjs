@@ -170,10 +170,14 @@ test('BSC42-053 draws when a Cost 2 ally dies, not a Cost 3 one', async () => {
 test('BSC42-034 stops opposing Bursts only for a 7000 BP attacker', async () => {
   assert.deepEqual(await run(`const me = put(P, 'BSC42-034', 3); const e = CARDS['BSC42-034'].effects.find(x => x.flag === 'NO_OPP_BURST'); const small = put(P, vanilla, 1); return JSON.stringify([fxMatch(CARDS[small.id], e.match, small), e.match.bpGe]);`), [false, 7000]);
 });
-test('BS69-079 deploys only with Contractor Gaia', async () => {
-  assert.deepEqual(await run(`const a = CARDS['BS69-079'].magic.by.MAIN.actions[1]; return JSON.stringify([a.if.controlName, a.types]);`), ['Contractor Gaia', ['Nexus']]);
+test('BS69-079 deploys a Primordial Nexus only with Contractor Gaia', async () => {
+  const go = gaia => `const n = Object.keys(CARDS).find(k => CARDS[k].type === 'Nexus' && (CARDS[k].families || []).includes('Primordial')); const g = Object.keys(CARDS).find(k => CARDS[k].name.includes('Contractor Gaia') && CARDS[k].type !== 'Magic'); ${gaia ? 'put(P, g, 5);' : ''} P.hand = [mkInst(n)]; const src = mkInst('BS69-079'); for (const a of CARDS['BS69-079'].magic.by.MAIN.actions.slice(1)) { const ctx = {}; if (fxIf(P, O, a.if, ctx)) await FX_ACTIONS[a.do].run({ p: P, opp: O, src, ctx }, a); } return JSON.stringify([P.nexus.length]);`;
+  assert.deepEqual(await run(go(false)), [0]);
+  assert.deepEqual(await run(go(true)), [1]);
 });
-
+test('BSC42-034 matches a 7000 BP attacker', async () => {
+  assert.deepEqual(await run(`const me = put(P, 'BSC42-034', 3); const e = CARDS['BSC42-034'].effects.find(x => x.flag === 'NO_OPP_BURST'); return JSON.stringify([fxMatch(CARDS[me.id], e.match, me)]);`), [true]);
+});
 test('no complete Spirit or Nexus names a level it does not have', () => {
   // Gecko-Golem and The HellsoilKnight Corps print [LV3] on a two-level card (checked on the wiki).
   const dir = new URL('../../data/cards/', import.meta.url), bad = [];
