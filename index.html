@@ -3704,7 +3704,7 @@ function bindHost(h) {
    reduction: {color: n}         levels: [{cores, bp}]  (Nexus levels have no bp)
    --------------------------------------------------------------------- */
 const VERSION = '0.253.5';
-const ENGINE_FP = '29c7416a9e94';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
+const ENGINE_FP = 'b64690a233c9';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
 const CARDS = {};
 function defCard(o) {
   CARDS[o.id] = Object.assign({ type: 'Spirit', reduction: {}, symbols: 1, families: [], keywords: [], implemented: true, desc: 'Vanilla test card (no effect).', block: 'A' }, o);
@@ -13527,12 +13527,12 @@ function cpuLevelUp(p) {
   const keep = cpuPolicy(p).flashKeep(p);
   for (let g = 0; g < 30 && p.reserve.n > keep; g++) {
     let best = null;
-    for (const f of smartRev8(p) ? p.spirits.concat(p.nexus) : p.spirits) {      // cpuRev 8: Nexuses level too, after the Spirits
-      const k = lvIndex(f), L = CARDS[f.id].levels || [];
+    for (const f of p.spirits) {
+      const k = lvIndex(f), L = CARDS[f.id].levels;
       if (!L[k] || k + 1 >= L.length) continue;
       const need = L[k + 1].cores - totalCores(f);
       if (need <= 0 || need > p.reserve.n - keep) continue;
-      const gain = (L[k + 1].bp || 0) - (L[k].bp || 0), ratio = gain / need + (p.nexus.includes(f) ? 0 : cpuPolicy(p).levelFlip(p, f, gain));
+      const ratio = (L[k + 1].bp - L[k].bp) / need + cpuPolicy(p).levelFlip(p, f, L[k + 1].bp - L[k].bp);
       if (!best || ratio > best.ratio) best = { f, need, ratio };
     }
     if (!best) break;
@@ -13744,7 +13744,7 @@ function cpuPlayScore(p, h, W = cpuW(p)) {
 let FUZZ = {};
 /* owner 2026-11-15 (PF8 p): Easy no longer slips at random (it skipped lethal attacks and read as losing on purpose); Easy = the legacy CPU without the smart layer.
    G.cpuRev (rules revision, kept in records): 1 = before 2026-11-15 (Easy slips, legacy guard without lethal defence), 2 = v0.237.0, 3 = the human Brave stay prompt (BRAVE_STAY), 4 = Imagine Brave rules (isImagine, 06b-brave.js), 5 = Imagine side choice (askBraveSide), 6 = both players' triggers of one moment in one pool (fireFxBoth), 7 = the Hard level looks ahead before it attacks (09d).
-   8 = the smart CPU attacks as a group, keeps a reserve blocker, plays dear Nexuses, levels them and exhausts its weakest Spirit (2026-12-23).
+   8 = the smart CPU attacks as a group, keeps a reserve blocker, plays dear Nexuses and exhausts its weakest Spirit (2026-12-23).
    A record without cpuRev replays as 1, so old records replay as they were played. */
 const cpuSlips = p => !!(G && G.cpuRev < 2 && G.lvl === 'easy' && p.cpu && p.key === 'opponent' && rng() < 0.3);
 /* DECISION AUDIT (2026-11-29, Aegis function E4): a debug switch that records why the CPU chose what it chose. cpuAuditOn(true) starts a log;
@@ -13885,7 +13885,7 @@ function smartSwarm(p, ready, keep, W) {
 function smartGuardNeed(p) {
   if (SMART_OFF.guard) return legacyGuardNeed(p, cpuW(p));
   const o = G.p[other(p.key)], sy = o.spirits.filter(s => !cantAttack(o, s)).map(symOf).filter(x => x > 0).sort((a, b) => b - a);
-  if (smartRev8(p) && o.hand.length && sy.reduce((t, x) => t + x, 0) + 1 >= p.life) sy.push(1);
+  if (smartRev8(p) && G.format === 'standard' && o.hand.length && sy.reduce((t, x) => t + x, 0) + 1 >= p.life) sy.push(1);
   else if (!o.spirits.length) return 0;
   let k = 0;
   while (k < sy.length && sy.slice(k).reduce((t, x) => t + x, 0) >= p.life) k++;

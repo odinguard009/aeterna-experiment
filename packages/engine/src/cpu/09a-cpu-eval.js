@@ -49,7 +49,7 @@ function cpuPlayScore(p, h, W = cpuW(p)) {
 let FUZZ = {};
 /* owner 2026-11-15 (PF8 p): Easy no longer slips at random (it skipped lethal attacks and read as losing on purpose); Easy = the legacy CPU without the smart layer.
    G.cpuRev (rules revision, kept in records): 1 = before 2026-11-15 (Easy slips, legacy guard without lethal defence), 2 = v0.237.0, 3 = the human Brave stay prompt (BRAVE_STAY), 4 = Imagine Brave rules (isImagine, 06b-brave.js), 5 = Imagine side choice (askBraveSide), 6 = both players' triggers of one moment in one pool (fireFxBoth), 7 = the Hard level looks ahead before it attacks (09d).
-   8 = the smart CPU attacks as a group, keeps a reserve blocker, plays dear Nexuses, levels them and exhausts its weakest Spirit (2026-12-23).
+   8 = the smart CPU attacks as a group, keeps a reserve blocker, plays dear Nexuses and exhausts its weakest Spirit (2026-12-23).
    A record without cpuRev replays as 1, so old records replay as they were played. */
 const cpuSlips = p => !!(G && G.cpuRev < 2 && G.lvl === 'easy' && p.cpu && p.key === 'opponent' && rng() < 0.3);
 /* DECISION AUDIT (2026-11-29, Aegis function E4): a debug switch that records why the CPU chose what it chose. cpuAuditOn(true) starts a log;

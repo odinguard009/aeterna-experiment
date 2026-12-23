@@ -23,8 +23,9 @@ function smartSwarm(p, ready, keep, W) {
 function smartGuardNeed(p) {
   if (SMART_OFF.guard) return legacyGuardNeed(p, cpuW(p));
   const o = G.p[other(p.key)], sy = o.spirits.filter(s => !cantAttack(o, s)).map(symOf).filter(x => x > 0).sort((a, b) => b - a);
-  // cpuRev 8: the opponent can still summon one more attacker from its Hand when that one would be enough
-  if (smartRev8(p) && o.hand.length && sy.reduce((t, x) => t + x, 0) + 1 >= p.life) sy.push(1);
+  // cpuRev 8, Standard only: the opponent can still summon one more attacker from its Hand when that one would be enough
+  // (paired bench 2026-12-23: +5.5 points in Standard, -1.2 in Eternal)
+  if (smartRev8(p) && G.format === 'standard' && o.hand.length && sy.reduce((t, x) => t + x, 0) + 1 >= p.life) sy.push(1);
   else if (!o.spirits.length) return 0;
   let k = 0;
   while (k < sy.length && sy.slice(k).reduce((t, x) => t + x, 0) >= p.life) k++;

@@ -158,13 +158,13 @@ isMainStep, revertNexusSpirits, setStep, beginTurn, refreshStep, drawStep, endAt
 ## packages/engine/src/rules/08-battle.js (250 lines, ~6.7k tokens) — BATTLE
 successor, FLASH_PLAY_CAP, flashTiming, battleEndAttack, attackStepOver, doBattle, doBattleInner, maybeBurst, lifeFlashDiscard, maybeBurst1, burstFlash, flushBursts
 
-## packages/engine/src/cpu/09-cpu.js (181 lines, ~3.3k tokens) — CPU
+## packages/engine/src/cpu/09-cpu.js (181 lines, ~3.2k tokens) — CPU
 cpuCanPlay, cpuLevelUp, cpuBurstFlash, cpuFlashChoice, summonableOpts, cpuCastMain, cpuMain, cpuBrave, cpuAttack, startAttackFx, cpuTurn
 
 ## packages/engine/src/cpu/09a-cpu-eval.js (167 lines, ~3k tokens) — CPU EVALUATION POLICY (v0.32, Aegis study point 7)
 CPU_PROFILES, CPU_PROFILE_NAMES, CPU_SIM_PROFILES, cpuProfileName, cpuW, lifeValue, lifeLoss, symOf, unitValue, cpuEval, cpuPlayScore, FUZZ, cpuSlips, CPU_AUDIT, cpuAuditOn, cpuAuditLog, auditPush, fuzzPick, cpuPlayChoice, cpuKeepMagicOrPay, cpuLethal, guardNeed, lethalGuard, legacyGuardNeed, cpuFlashThreat, cpuAttackScore, legacyAttackScore, cpuAttackChoice, cpuBlockScore, cpuChooseBlock, setCpuProfile
 
-## packages/engine/src/cpu/09b-cpu-smart.js (77 lines, ~1.4k tokens) — SMART CPU (2026-11-09, roadmap A): rational play from public information only.
+## packages/engine/src/cpu/09b-cpu-smart.js (78 lines, ~1.5k tokens) — SMART CPU (2026-11-09, roadmap A): rational play from public information only.
 CPU_LEGACY, cpuSmart, smartRev8, smartSwarm, smartGuardNeed, smartAttackScore, smartBlockScore, smartFlashKeep, cpuBurstPick, smartWantsRedraw, smartLevelFlip
 
 ## packages/engine/src/cpu/09c-cpu-policy.js (59 lines, ~0.9k tokens) — CpuPolicy (2026-12-21, CPU plan P1): the decisions that differ between the legacy profile and the smart CPU, behind one
