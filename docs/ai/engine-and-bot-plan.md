@@ -81,6 +81,11 @@ Steps, each with a gate (no cards-per-day figure before C3 has produced one):
 - The 28 skips do not measure missing mechanics: the drafters were not allowed to set card-level head fields (13 skips) and many others say "not verified". Nothing from the skips was written to the ledger.
 - Next: parse the heads (`contractAdvent` first, then `burst`, `manifest`, `summonIf`) with code, gated on an exact match with the field on every complete card that has it; then rerun the same 28 cards with those heads in the packet, about 5 cards per agent, skips limited to "mechanic: <what>, nearest action checked" or "unsure".
 
+**After v0.255.0 (2026-12-23):** 10 of the 28 skipped cards were rerun (hand-picked, parsed heads, `fields` allowed): 2 usable drafts, one needed a fix (`notName` as a string). Haiku drafting is not the main route.
+- Clause-fragment reuse on the Lane K scope (markers and `C<n>` masked): 3,540 open, 96 made only of fragments already on complete cards; the best 400 new fragments complete 461. No shortcut to all cards.
+- First reading of the 30 pilot cards from their text (not checked against the engine): about 12 existing JSON is enough (4 done), 9 a parameter missing on an existing action (count per counter, "up to", grant to allies), 9 a new mechanic. No class dominates.
+- Method: per-card worksheet (closest complete card per clause) for the first class, measured in minutes and errors against batches 1-2; then one shared amount / "up to" resolver for the second. Also open: a scenario test helper; one search for existing open-source effect data (licence first).
+
 ## 4. Risks stated plainly
 - A clone by replay may be too slow on a phone; P2 measures it before anything is built on it.
 - Search on a phone competes with the UI; the time budget and a "no search on Easy" rule are part of P4.
