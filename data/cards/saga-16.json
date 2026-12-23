@@ -29082,15 +29082,71 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned)",
-   "(Once per Turn: Same Name) You can return a \"Homura Toshiie\", or a Red \"Vassal\"/\"Lord\" family Brave card/Magic card, from your Trash to the Hand.",
-   "[LV2]",
-   "All your \"Vassal\"/\"Lord\" & \"Emperor Beast\" family Spirits/Ultimates can't be returned to the Hand/Deck by opposing effects."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "anyType": true,
+      "n": 1,
+      "match": {
+       "anyOf": [
+        {
+         "name": [
+          "Homura Toshiie"
+         ]
+        },
+        {
+         "family": [
+          "Vassal",
+          "Lord"
+         ],
+         "color": [
+          "red"
+         ],
+         "typeAny": [
+          "Brave",
+          "Magic"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_RETURN",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "match": {
+     "family": [
+      "Vassal",
+      "Lord"
+     ],
+     "familyAll": [
+      "Emperor Beast"
+     ],
+     "typeAny": [
+      "Spirit",
+      "Ultimate"
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "BSC48-005",
@@ -38700,15 +38756,93 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (Your Attack Step)",
-   "When this Spirit, or your \"Astral Deity\" family Spirit attacks, if your Hand is five or less, and you control any \"Contractor Bashin Dan\", you can draw a card.",
-   "[LV2][LV3] (Your Attack Step)",
-   "When this Spirit, or your \"Astral Deity\" family Spirit attacks, you can send two cores from any opposing Grandwalker Nexuses to the Void."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "if": {
+     "handLe": 5,
+     "controlName": "Contractor Bashin Dan"
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "match": {
+     "family": [
+      "Astral Deity"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "handLe": 5,
+     "controlName": "Contractor Bashin Dan"
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 2,
+      "spread": true
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "match": {
+     "family": [
+      "Astral Deity"
+     ],
+     "type": "Spirit"
+    },
+    "actions": [
+     {
+      "do": "NEXUS_CORES_TO_VOID",
+      "family": "Grandwalker",
+      "n": 2,
+      "spread": true
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "BSC50-003",
