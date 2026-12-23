@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Worksheet for hand-writing a card: each open sentence with the closest sentences on complete cards and their effect JSON.
-`card_worksheet.py ID...`; `card_worksheet.py --pick N` lists the N open Lane K cards whose sentences are closest to proven ones."""
+`card_worksheet.py ID...`; `card_worksheet.py --draft ID...` prints a patch for k_sweep apply with every
+sentence filled into "raw" (the effect is copied from a complete card only when the wording matches, else TODO); ` `card_worksheet.py --pick N` lists the N open Lane K cards whose sentences are closest to proven ones."""
 import json, re, sys
 sys.path.insert(0, 'tools')
 import card_heads as h
@@ -48,6 +49,18 @@ def best(bank, s, n=2):
         if len(out) == n: break
     return out
 
+def draft(c, bank):
+    """one effect per printed sentence; the copy is a starting point, numbers and names still have to be read"""
+    add = []
+    for head, s in sentences(c):
+        top = best(bank, s, 1)
+        if top and top[0][0] >= 0.6 and len(top[0][3]) == 1:
+            sc, i, t, e = top[0]
+            add.append(dict(e[0], raw=s, _from=f'{i} {sc:.2f} differs={sorted(w for w in words(s) ^ words(t) if "_" not in w)}', _header=head))
+        else:
+            add.append({'trigger': 'TODO', 'actions': [], 'raw': s, '_header': head})
+    return {'add': add}
+
 def main(argv):
     cards = h.cards(); bank = proven(cards); by = {c['id']: c for c in cards}
     if argv[:1] == ['--pick']:
@@ -60,6 +73,8 @@ def main(argv):
             rank.append((min(best(bank, s, 1)[0][0] if best(bank, s, 1) else 0 for s in ss), c['id']))
         for sc, i in sorted(rank, reverse=True)[:int(argv[1])]: print(i, round(sc, 2))
         return
+    if argv[:1] == ['--draft']:
+        print(json.dumps({i: draft(by[i], bank) for i in argv[1:]}, ensure_ascii=False, indent=1)); return
     for i in argv:
         c = by[i]
         print(f"\n######## {i} {c['name']} [{c['type']}] cost {c.get('cost')} {c.get('families')}")

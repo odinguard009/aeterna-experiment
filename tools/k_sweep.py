@@ -5,7 +5,8 @@
       prints the next candidates (not yet in the ledger), one block per card: id, stats, compiled effects, printed text.
   python3 tools/k_sweep.py apply PATCH.json
       PATCH = { id: {"add": [effects appended], "set": [effects replaced], "magic": {...}, "burst": {...},
-                     "skip": "why it needs engine work" } }
+                     "engine": ["printed sentence a keyword already runs"], "skip": "why it needs engine work" } }
+      Every printed sentence must be inside some effect's "raw" or listed in "engine", or nothing is applied.
       A card with add/set/magic/burst becomes complete (fxComplete true, residual removed); a card with "skip" goes to the
       ledger data/kb/k-sweep.json so it is not listed again and its reason counts as demand for a mechanic.
   python3 tools/k_sweep.py apply PATCH.fx      (short form, card-input I3) one line per clause, lines of one card are appended:
@@ -102,13 +103,40 @@ def schema_errors(patch):
     r = subprocess.run(['node', '-e', js], input=json.dumps(patch), capture_output=True, text=True, encoding='utf-8', cwd=ROOT, check=True)
     return json.loads(r.stdout.strip().splitlines()[-1])
 
+def gate_errors(card, q, families, names):
+    """why this patch may not mark the card complete: a printed sentence without an effect, or a family / name no card has"""
+    import card_worksheet      # here, not on top: card_worksheet imports this module
+    flat = lambda t: re.sub(r'\s+', ' ', t or '').strip()
+    after = dict(card, effects=q.get('set', card.get('effects') or []) + q.get('add', []))
+    for k in ('magic', 'burst'):
+        if k in q: after[k] = q[k]
+    raws = [flat(e.get('raw')) for e in (after.get('effects') or []) + [after[k] for k in ('magic', 'burst') if after.get(k)]]
+    said = ' '.join(raws + [flat(x) for x in q.get('engine', [])])      # "engine": sentences a keyword or rule already runs
+    out = [f'no effect "raw" (or "engine" entry) holds: {s}' for _, s in card_worksheet.sentences(card) if flat(s) not in said]
+    def walk(v, k=''):
+        if isinstance(v, dict):
+            for a, b in v.items(): walk(b, a)
+        elif isinstance(v, list):
+            for b in v: walk(b, k)
+        elif isinstance(v, str):
+            if k in ('family', 'families', 'fam') and v not in families: out.append(f'no card has the family "{v}"')
+            if k in ('name', 'names', 'nameHas') and not any(v in n for n in names): out.append(f'no card name holds "{v}"')
+    walk([q.get(k) for k in ('set', 'add', 'magic', 'burst')])
+    return out
+
 def cmd_apply(path):
     raw = open(path, encoding='utf-8').read()
     if path.endswith('.json'): patch = json.loads(raw)
     else:
         patch = parse_short(raw); bad = schema_errors(patch)
         if bad: sys.exit('\n'.join(bad))
+    todo = [i for i, q in patch.items() if any(e.get('trigger') == 'TODO' or any(k.startswith('_') for k in e) for e in q.get('add', []) + q.get('set', []))]
+    if todo: sys.exit('draft not finished (remove "_from"/"_header" after reading each effect, no TODO): ' + ' '.join(todo))
     L = ledger(); files = load(); done = []; missing = set(patch)
+    every = [c for cards in files.values() for c in cards]
+    families = {f for c in every for f in c.get('families') or []}; names = {c.get('name') or '' for c in every}
+    bad = [f"{c['id']}: {e}" for c in every if c['id'] in patch and 'skip' not in patch[c['id']] for e in gate_errors(c, patch[c['id']], families, names)]
+    if bad: sys.exit('\n'.join(bad))      # nothing is written when one card fails
     for p, cards in files.items():
         dirty = False
         for c in cards:
