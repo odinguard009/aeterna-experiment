@@ -314,7 +314,7 @@ DECK_LINK_MAX, deckShareLink, deckFromHash, deckLinkImport
 ## apps/web/src/14p-run.js (98 lines, ~1.9k tokens) — 2026-12-23: RUN (draft). Start with a ready-made deck, beat seven CPU opponents in a row. After each win pick one of three complete
 RUN_KEY, RUNM, runLoad, runSave, runComplete, runRand, runSwap, runOffers, runNew, runResult, runPickCard, runStart, runOver, runHTML
 
-## apps/web/src/14q-puzzle-data.js (33 lines, ~12.1k tokens)
+## apps/web/src/14q-puzzle-data.js (33 lines, ~6.4k tokens)
 PUZZLES
 
 ## apps/web/src/14r-puzzle.js (34 lines, ~0.6k tokens) — DAILY PUZZLE (v0.262): "win this turn". The board and the turn loop are in the engine (15d-puzzle.js), the boards in

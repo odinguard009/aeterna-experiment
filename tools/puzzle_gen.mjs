@@ -54,6 +54,7 @@ if (process.argv[1] && process.argv[1].endsWith('puzzle_gen.mjs')) {
   for (let seed = first; found.length < want && seed < first + 1500; seed++) {
     for (const board of await candidates(seed, 'standard', decks)) {
       board.players.opponent.hand = []; delete board.players.opponent.burst;
+      for (const side of Object.values(board.players)) side.deck = side.deck.slice(0, 5);      // page size budget: the rest of a deck plays no part in one turn (the proof runs on this board)
       const pz = { id: 'p' + seed, format: 'standard', seed, board };
       let bad; try { bad = await puzzleProblem(pz); } catch (e) { bad = 'error: ' + e.message.slice(0, 80); }
       why[bad || 'kept'] = (why[bad || 'kept'] || 0) + 1;

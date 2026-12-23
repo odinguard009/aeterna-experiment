@@ -132,7 +132,8 @@ test('B01 index.html without the card pack stays under 2200 KB', () => assert.ok
 // 2026-11-10 (lane-k merge): B01 1870 -> 1900 KB, B02 508 -> 520 KB on purpose (lane-k engine code, 500+ cards of effects).
 // 2026-11-10 (task A, Report button): raised B02 505 -> 508 KB on purpose (report package, board picture, Report buttons; 191 B over). Task H tries to bring it back.
 // 2026-12-23: raised B02 600 -> 606 KB on purpose (Run draft mode, cpuRev 8 and the animation catch-up; 403 B over).
-test('B02 index.html without the card pack, gzipped, stays under 606 KB', () => { const n = gzipSync(noFont(code), { level: 9 }).length; assert.ok(n < 606e3, n); });
+// 2026-12-24: raised B02 606 -> 612 KB on purpose (daily puzzle: 30 stored boards and the mode; 3.0 KB over).
+test('B02 index.html without the card pack, gzipped, stays under 612 KB', () => { const n = gzipSync(noFont(code), { level: 9 }).length; assert.ok(n < 612e3, n); });
 test('B03 the embedded card pack stays under 3.2 MB (room for all cards; never embed staging data; 2.1e6 -> 3.2e6 on 2026-11-04 after the master import)', () => assert.ok(packLen < 3.2e6, packLen));
 // v0.93.0 (U6): raised 90 -> 96 KB on purpose (roadmap item U allows it with a note): U6-U8 add the My decks page and the
 // deck builder restyle; unused rules were trimmed first in v0.92.0. The next raise needs the same kind of note.
