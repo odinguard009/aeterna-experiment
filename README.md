@@ -17,7 +17,7 @@ A fan-made, single-file web simulator for a trading card game. You play against 
 Card images are not included; you can import your own in the game (Library).
 
 ## Status
-Current build: **v0.255.0** (15,548 of 15,550 cards playable, 3,335 complete). Download `aeterna-v0.255.0.html` from the [latest release](https://github.com/odinguard009/aeterna-experiment/releases/latest) and open it in Chrome or Edge; release notes are in [CHANGELOG.md](CHANGELOG.md).
+Current build: **v0.256.0** (15,548 of 15,550 cards playable, 3,335 complete). Download `aeterna-v0.256.0.html` from the [latest release](https://github.com/odinguard009/aeterna-experiment/releases/latest) and open it in Chrome or Edge; release notes are in [CHANGELOG.md](CHANGELOG.md).
 
 Next: card sessions that add the mechanics unlocking the most cards, alternating with the move to a TypeScript workspace (server and online play later). Open items: [`docs/ai/roadmap-open.md`](docs/ai/roadmap-open.md); progress page: [`docs/progress.html`](docs/progress.html); mind map: [`docs/roadmap.html`](docs/roadmap.html).
 
@@ -28,6 +28,7 @@ Full notes: [CHANGELOG.md](CHANGELOG.md) (older: [CHANGELOG-archive.md](CHANGELO
 
 | Version | Date | Headline |
 |---|---|---|
+| v0.256.0 | 2026-12-23 | 47 more cards (3,335); 11 cards that lacked a printed level fixed |
 | v0.255.0 | 2026-12-23 | 8 more cards; two ignored card filters fixed; Hard CPU no longer freezes the page |
 | v0.254.0 | 2026-12-23 | Run (Draft) mode; smarter CPU attacks, guard and Nexuses; random CPU deck; animations keep up |
 | v0.253.5 | 2026-12-22 | Nexus lock stops every Nexus effect |
