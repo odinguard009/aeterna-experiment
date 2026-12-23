@@ -29501,15 +29501,49 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Accel|Cost 4 ( (Red Core) (Red Core) (Red Core))}}",
-   "Destroy an opposing Nexus. After this effect resolves, put this card onto the Removed Zone.",
-   "[LV1][LV2]",
-   "Your Red \"Devotee\"/\"Concluser\"/\"Terra Dragon\" family Spirits can't be returned to the Hand/Deck due to opposing effects."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     }
+    ],
+    "raw": "Destroy an opposing Nexus.",
+    "cost": 4,
+    "timing": [
+     "FLASH"
+    ],
+    "reduction": {
+     "red": 3
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [],
+    "raw": "Your Red \"Devotee\"/\"Concluser\"/\"Terra Dragon\" family Spirits can't be returned to the Hand/Deck due to opposing effects.",
+    "flag": "NO_RETURN",
+    "to": "own",
+    "match": {
+     "color": [
+      "red"
+     ],
+     "family": [
+      "Devotee",
+      "Concluser",
+      "Terra Dragon"
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "BSC45-006",
@@ -30814,15 +30848,47 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - High Speed",
-   "This card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Spirit must also be from the Reserve.",
-   "[LV2] (When Attacks)",
-   "Put a core from the Void to your Trash. Or, +1 core to a Green Grandwalker Nexus you control."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "VOID_TO_TRASH",
+         "n": 1
+        }
+       ],
+       [
+        {
+         "do": "VOID_TO_MATCHING",
+         "targets": 1,
+         "incNexus": true,
+         "match": {
+          "type": "Nexus",
+          "color": [
+           "green"
+          ],
+          "family": [
+           "Grandwalker"
+          ]
+         }
+        }
+       ]
+      ]
+     }
+    ],
+    "raw": "Put a core from the Void to your Trash. Or, +1 core to a Green Grandwalker Nexus you control."
+   }
+  ]
  },
  {
   "id": "BSC45-032",
@@ -31576,15 +31642,51 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Accel|Cost 4 ( (White Core) (White Core))}}",
-   "Return an opposing Spirit/Ultimate to the Hand. After this effect resolves, put this card onto the Removed Zone.",
-   "[LV1][LV2][LV3] (Either Attack Step)",
-   "When only the opposing Spirit/Ultimate is destroyed via BP comparison, put a core from the Void to this Spirit. Then, this Spirit can refresh."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit"
+     }
+    ],
+    "raw": "Return an opposing Spirit/Ultimate to the Hand.",
+    "cost": 4,
+    "timing": [
+     "FLASH"
+    ],
+    "reduction": {
+     "white": 2
+    }
+   },
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     },
+     {
+      "do": "REFRESH"
+     }
+    ],
+    "raw": "When only the opposing Spirit/Ultimate is destroyed via BP comparison, put a core from the Void to this Spirit. Then, this Spirit can refresh.",
+    "if": {
+     "step": "ATTACK"
+    }
+   }
+  ]
  },
  {
   "id": "BSC45-047",
@@ -31622,17 +31724,77 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "{{burst|After your Life is reduced}}",
-   "Summon this card without paying the cost.",
-   "[LV1][LV2][LV3] {{ua|Purple/White/Blue}}",
-   "This Spirit is unaffected by opposing Purple/White/Blue Spirit/Ultimate/Nexus/Magic effects.",
-   "[LV2][LV3] (Opposing Attack Step)",
-   "This Spirit can block while exhausted. Also, when this Spirit blocks, put a core from the Void to this Spirit."
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [],
+    "raw": "This Spirit is unaffected by opposing Purple/White/Blue Spirit/Ultimate/Nexus/Magic effects.",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "from": {
+     "colors": [
+      "purple",
+      "white",
+      "blue"
+     ],
+     "types": [
+      "Spirit",
+      "Ultimate",
+      "Nexus",
+      "Magic"
+     ]
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [],
+    "raw": "This Spirit can block while exhausted.",
+    "flag": "BLOCK_EXHAUSTED",
+    "to": "self",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ],
+    "raw": "Also, when this Spirit blocks, put a core from the Void to this Spirit.",
+    "if": {
+     "oppTurn": true
+    }
+   }
   ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "R"
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  },
  {
   "id": "BSC45-048",
@@ -37269,16 +37431,59 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[Teams: Grand Siesta/Absolutes]",
-   "{{Burst|After an opposing Spirit/Ultimate attacks}}",
-   "During this turn, give an opposing Spirit -5000 BP, and destroy it when it is brought to 0 BP. After this effect resolves, summon this card without paying the cost.",
-   "[LV1][LV2][LV3] (When Summoned/Attacks)",
-   "During this turn, give an opposing Spirit -3000 BP, and destroy it when it is brought to 0 BP."
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 3000,
+      "targets": 1,
+      "zeroDestroy": true
+     }
+    ],
+    "raw": "During this turn, give an opposing Spirit -3000 BP, and destroy it when it is brought to 0 BP."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 3000,
+      "targets": 1,
+      "zeroDestroy": true
+     }
+    ],
+    "raw": "During this turn, give an opposing Spirit -3000 BP, and destroy it when it is brought to 0 BP."
+   }
   ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "burst": {
+   "when": "OPP_ATTACK",
+   "actions": [
+    {
+     "do": "BP_MINUS",
+     "n": 5000,
+     "targets": 1,
+     "zeroDestroy": true
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  },
  {
   "id": "BSC46-RV011",

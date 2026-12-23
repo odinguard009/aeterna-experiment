@@ -182,7 +182,7 @@ function turnAllStamp(i) {
   for (const e of L) {
     if (e.t !== G.turnNo || e.seen[i.uid] || !G.p[e.side].spirits.includes(i)) continue;
     e.seen[i.uid] = 1; const k = CARDS[i.id], q = e.pred;
-    if ((q.match && !fxMatch(k, q.match, i)) || (q.costLe != null && k.cost > q.costLe) || (q.costIn && !q.costIn.includes(k.cost)) || (e.imm && fxImmune(G.p[e.side], i, { p: G.p[e.by], src: e.src }))) continue;
+    if ((q.match && !fxMatch(k, q.match, i)) || notForUlt(e.src, i) || (q.costLe != null && k.cost > q.costLe) || (q.costIn && !q.costIn.includes(k.cost)) || (e.imm && fxImmune(G.p[e.side], i, { p: G.p[e.by], src: e.src }))) continue;
     const sp = e.spec;
     if (sp.bp) i.bpMod = (i.bpMod || 0) + sp.bp; else if (sp.noAB) { i.noAB = true; i.noABTurn = G.turnNo; } else if (sp.sym) { if (!i.symTurn || i.symTurn.turn !== G.turnNo) i.symTurn = { turn: G.turnNo, cols: [] }; i.symTurn.cols.push(sp.sym); } else for (const f in sp.sets) i[f] = sp.sets[f] === 'turn' ? G.turnNo : sp.sets[f];
     log(`${k.name} arrives under ${CARDS[e.src.id].name}'s effect on all Spirits this turn${sp.bp ? ` (${sp.bp > 0 ? '+' : ''}${sp.bp} BP)` : ''}.`);

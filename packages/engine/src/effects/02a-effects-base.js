@@ -294,7 +294,7 @@ function flagActiveField(owner, flag, subject, pred) {
       if (side !== owner ? e.to !== 'all' && e.to !== 'opp' : e.to === 'opp') continue;     
       if (e.lv && !e.lv.includes(L)) continue;
       if (e.oc && !ocActive(src)) continue;
-      if (e.to === 'own' || e.to === 'all' || e.to === 'opp' ? !fxMatch(CARDS[subject.id], e.match, subject) : src !== subject) continue;
+      if (e.to === 'own' || e.to === 'all' || e.to === 'opp' ? !fxMatch(CARDS[subject.id], e.match, subject) || notForUlt(src, subject) : src !== subject) continue;
       if (!fxIf(side, sideOpp, e.if, { selfInst: src })) continue;
       return true;
     }
@@ -372,7 +372,7 @@ function staticBp(i) {
       if (e.trigger !== 'STATIC' || !e.bp) continue;
       if (e.lv && !e.lv.includes(L)) continue;
       if (e.oc && !ocActive(src)) continue;
-      if ((e.to || 'self') === 'self' ? src !== i : (e.match != null && !fxMatch(CARDS[i.id], e.match, i))) continue;
+      if ((e.to || 'self') === 'self' ? src !== i : (e.match != null && !fxMatch(CARDS[i.id], e.match, i)) || notForUlt(src, i)) continue;
       if (e.other && src === i) continue;      // 2026-11 sweep: "all your other Spirits gain +N BP" (P084): the source itself is left out
       if (e.targetRefreshed && i.exhausted) continue;      // v132 "Spirits in refreshed state gain +N BP"
       if (e.attackingOnly && G.attacker !== i) continue;

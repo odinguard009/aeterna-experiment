@@ -1,5 +1,49 @@
 [
  {
+  "id": "BSC49-007",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 10000,
+      "thenDraw": 2
+     }
+    ],
+    "raw": "You can destroy an opposing 10000 BP or less Spirit, and when destroys, you can draw two cards.",
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "Astral Soul",
+        "Astral Deity",
+        "Galaxian"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "You can reveal three cards from your decktop. Among them, add a \"Astral Soul\"/ \"Astral Deity\"/ \"Galaxian\" family card to the Hand. Return any remaining cards to the deckbottom.",
+    "optional": true
+   }
+  ]
+ },
+ {
   "id": "BSC49-010",
   "fxComplete": true,
   "effects": [
@@ -236,12 +280,43 @@
    "bp": 3000,
    "costGe": 3
   },
-  "fxComplete": false,
-  "residual": [
-   "[LV1] (When Summoned)",
-   "You can return an \"Astral Soul\"/\"Astral Deity\"/\"Galaxian\" family Spirit card from your Trash to the Hand.",
-   "During Brave True-Curse (Your Turn)",
-   "When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1
+    ],
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "family": [
+        "Astral Soul",
+        "Astral Deity",
+        "Galaxian"
+       ],
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "You can return an \"Astral Soul\"/\"Astral Deity\"/\"Galaxian\" family Spirit card from your Trash to the Hand.",
+    "optional": true
+   },
+   {
+    "trigger": "LEAVES",
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 90000
+     }
+    ],
+    "raw": "When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate.",
+    "braved": true,
+    "if": {
+     "oppTurn": false
+    }
+   }
   ]
  },
  {

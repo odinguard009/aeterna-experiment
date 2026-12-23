@@ -18,3 +18,7 @@ test('an effect that targets opposing Spirits leaves an Ultimate alone', async (
 test('a card that names Ultimates still reaches them', async () => {
   assert.deepEqual(await run(`const x = put(O, ult, 5); const L = id => FX_ACTIONS.DESTROY.cands({ p: P, opp: O, src: mkInst(id), ctx: {} }, { do: 'DESTROY', bpLe: 99000 }).includes(x); return JSON.stringify([L('BS72-054'), L('CB28-RV011'), spiritOnly('BS72-054')]);`), [true, false, false]);
 });
+// BSC42-034: "all your "Jade Thunder"/"Shellman" family Spirits gain +3000 BP" - an Ultimate never gets it. BS72-054 names "Spirit/Ultimate".
+test('a bonus for your Spirits skips your Ultimate, a card naming Ultimates does not', async () => {
+  assert.deepEqual(await run(`const u = put(P, ult, 5), a = mkInst('BSC42-034'), b = mkInst('BS72-054'); return JSON.stringify([notForUlt(a, u), notForUlt(b, u), notForUlt(a, a)]);`), [true, false, false]);
+});

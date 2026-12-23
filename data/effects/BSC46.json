@@ -104,5 +104,59 @@
     }
    }
   ]
+ },
+ {
+  "id": "BSC46-RV010",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 3000,
+      "targets": 1,
+      "zeroDestroy": true
+     }
+    ],
+    "raw": "During this turn, give an opposing Spirit -3000 BP, and destroy it when it is brought to 0 BP."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 3000,
+      "targets": 1,
+      "zeroDestroy": true
+     }
+    ],
+    "raw": "During this turn, give an opposing Spirit -3000 BP, and destroy it when it is brought to 0 BP."
+   }
+  ],
+  "burst": {
+   "when": "OPP_ATTACK",
+   "actions": [
+    {
+     "do": "BP_MINUS",
+     "n": 5000,
+     "targets": 1,
+     "zeroDestroy": true
+    },
+    {
+     "do": "SUMMON_SELF"
+    }
+   ]
+  }
  }
 ]
