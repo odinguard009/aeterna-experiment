@@ -111,3 +111,22 @@ test('BS31-104 and SD45-013 give their BP to a Spirit, never to your Ultimate', 
     assert.deepEqual(await run(`const u = put(P, ult, 1); const e = ${e}; await runActions({ p: P, opp: O, src: mkInst('${id}'), ctx: {} }, e); const alone = u.bpMod || 0; const tid = Object.keys(CARDS).find(k => CARDS[k].type === 'Spirit' && !(CARDS[k].effects || []).length && !CARDS[k].brave && !CARDS[k].token), s = put(P, tid, 1); await runActions({ p: P, opp: O, src: mkInst('${id}'), ctx: {} }, e); return JSON.stringify([alone, u.bpMod || 0, (s.bpMod || 0) > 0]);`), [0, 0, true], id);
   }
 });
+
+// v0.264.2: the owner's side of the same rule, through the direct Magic path and the actions that walk your own field.
+test('a plain "give a Spirit +BP" Magic cannot be aimed at your own Ultimate', async () => {
+  assert.deepEqual(await run(`P.reserve.n = 20; const m = mkInst('BS02-093'); P.hand.push(m); const u = put(P, ult, 1); G.step = 4; const alone = [magicTargets(P, m, 'flash').length, magicUsable(P, m, 'flash')];
+    const tid = Object.keys(CARDS).find(k => CARDS[k].type === 'Spirit' && !(CARDS[k].effects || []).length && !CARDS[k].brave && !CARDS[k].token), s = put(P, tid, 1); return JSON.stringify([...alone, magicTargets(P, m, 'flash').map(x => x === s)]);`), [0, false, [true]]);
+  assert.equal(await run(`const u = put(P, ult, 1); return JSON.stringify(magicTargets(P, mkInst('BS29-073'), 'flash').includes(u));`), true, 'a "Spirit/Ultimate" card still reaches it');
+});
+test('refresh, core and destroy effects on "your Spirits" leave your Ultimate alone', async () => {
+  for (const [id, a] of [['BS01-142', { do: 'REFRESH_SPIRIT', all: true }], ['BS01-115', { do: 'RESERVE_TO_SPIRIT', n: 3 }], ['BS09-070', { do: 'OWN_CORES_TO_TRASH', total: 1 }], ['P16-16', { do: 'DESTROY_OWN_ALL' }]]) {
+    assert.deepEqual(await run(`const own = CARDS['${id}']; const e = [own.magic, ...Object.values((own.magic || {}).by || {}), own.burst, ...(own.effects || [])].flatMap(b => (b && b.actions) || []).find(x => x.do === '${a.do}') || ${JSON.stringify(a)};
+      P.reserve.n = 5; const u = put(P, ult, 1); u.exhausted = true; await runActions({ p: P, opp: O, src: mkInst('${id}'), ctx: {} }, { actions: [e] }); return JSON.stringify([P.spirits.includes(u), u.cores, u.exhausted]);`), [true, 1, true], a.do);
+  }
+});
+
+test('"when your Spirit attacks" is not set off by your Ultimate', async () => {
+  assert.deepEqual(await run(`const src = put(P, 'BS30-002', 1), u = put(P, ult, 1); const e = CARDS['BS30-002'].effects.find(x => x.trigger === 'ALLY_ATTACKS'); const keep = e.match; e.match = {}; let out;
+    try { const ask = t => fxValid({ owner: P, opp: O, f: src, idx: CARDS['BS30-002'].effects.indexOf(e), e: Object.assign({}, e, { lv: undefined, if: undefined }), trg: 'ALLY_ATTACKS', ctx: { attacker: t } });
+      const tid = Object.keys(CARDS).find(k => CARDS[k].type === 'Spirit' && !(CARDS[k].effects || []).length && !CARDS[k].brave && !CARDS[k].token); out = [ask(u), ask(put(P, tid, 1))]; } finally { e.match = keep; } return JSON.stringify(out);`), [false, true]);
+});

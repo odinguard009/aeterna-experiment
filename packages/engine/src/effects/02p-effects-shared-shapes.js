@@ -189,10 +189,10 @@ Object.assign(FX_ACTIONS, {
   /* v260 "Send up to N cores from your Reserve to a Spirit you control" (the Soul Core stays in the Reserve; the CPU gives all N) */
   RESERVE_TO_SPIRIT: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 5 && Object.keys(a).every(k => ['do', 'if', 'n'].includes(k)),
     txt: a => `send up to ${a.n} core${a.n === 1 ? '' : 's'} from your Reserve to one of your Spirits`,
-    cands: c => c.p.spirits,
-    can: c => c.p.reserve.n > 0 && c.p.spirits.length > 0,
+    cands: c => c.p.spirits.filter(x => spiritReach(c.p, x, c)),
+    can: c => c.p.reserve.n > 0 && c.p.spirits.some(x => spiritReach(c.p, x, c)),
     run: async (c, a) => {
-      const L = c.p.spirits; if (!L.length || c.p.reserve.n <= 0) { c.ctx.did = false; return; }
+      const L = c.p.spirits.filter(x => spiritReach(c.p, x, c)); if (!L.length || c.p.reserve.n <= 0) { c.ctx.did = false; return; }
       const t = await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the Spirit that receives up to ${a.n} core${a.n === 1 ? '' : 's'} from your Reserve (glowing).`);
       if (!t) { c.ctx.did = false; return; }
       const give = Math.min(a.n, c.p.reserve.n); c.p.reserve.n -= give; t.cores += give; c.ctx.did = true;
