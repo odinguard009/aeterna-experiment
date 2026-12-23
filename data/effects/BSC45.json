@@ -138,6 +138,31 @@
   ]
  },
  {
+  "id": "BSC45-033",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 4,
+    "timing": [
+     "FLASH"
+    ],
+    "reduction": {
+     "green": 2
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "costLe": 6,
+      "exhaustedOnly": true
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BSC45-034",
   "fxComplete": true,
   "effects": [
@@ -166,6 +191,39 @@
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Summoned) Put a core from the Void each to this Spirit and another \"Devotee\"/\"Concluser\" family Spirit you control."
+   }
+  ]
+ },
+ {
+  "id": "BSC45-035",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "orReserve": true
+     }
+    ]
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ]
    }
   ]
  },

@@ -31,6 +31,51 @@
   ]
  },
  {
+  "id": "BSC49-030",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ],
+    "optional": true,
+    "alsoBlocks": true
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "match": {
+     "family": [
+      "Astral Soul",
+      "Galaxian"
+     ]
+    },
+    "if": {
+     "oppTurn": true
+    },
+    "from": {
+     "types": [
+      "Brave",
+      "Nexus"
+     ]
+    }
+   }
+  ]
+ },
+ {
   "id": "BSC49-051",
   "brave": {
    "bp": 4000,

@@ -62029,12 +62029,6 @@
   "C_OPP_TURN",
   "K_ADVENT"
  ],
- "BSC42-004": [
-  "A_BP_PLUS",
-  "C_LEVEL",
-  "S_MUST_BLOCK",
-  "T_ATTACKS"
- ],
  "BSC42-005": [
   "A_BP_PLUS",
   "A_EXHAUST",
@@ -62088,12 +62082,6 @@
   "K_ACCEL",
   "K_ULTIMATE",
   "M_IF_YOU_DO",
-  "M_OPTIONAL",
-  "T_ATTACKS"
- ],
- "BSC42-016": [
-  "A_EXHAUST",
-  "C_LEVEL",
   "M_OPTIONAL",
   "T_ATTACKS"
  ],
@@ -62211,14 +62199,6 @@
   "K_HIGH_SPEED",
   "T_ALLY_LOST"
  ],
- "BSC42-043": [
-  "A_REFRESH",
-  "C_LEVEL",
-  "K_ARMOR",
-  "K_ULTIMATE",
-  "S_UNAFFECTED",
-  "T_BLOCKS"
- ],
  "BSC42-044": [
   "A_REFRESH",
   "A_SUMMON_FREE",
@@ -62301,15 +62281,6 @@
   "A_TRASH_TO_RESERVE",
   "C_LEVEL",
   "K_BURST"
- ],
- "BSC42-060": [
-  "A_RETURN_TRASH",
-  "A_SUMMON_FREE",
-  "A_TRASH_TO_RESERVE",
-  "C_LEVEL",
-  "K_BURST",
-  "M_OPTIONAL",
-  "T_SUMMONED"
  ],
  "BSC42-061": [
   "A_BP_MINUS",
@@ -69777,18 +69748,6 @@
   "A_BP_PLUS",
   "C_LEVEL",
   "K_HIGH_SPEED",
-  "T_DESTROYED"
- ],
- "BSC45-033": [
-  "A_EXHAUST",
-  "A_REMOVED_ZONE",
-  "K_ACCEL"
- ],
- "BSC45-035": [
-  "A_EXHAUST",
-  "A_VOID",
-  "C_LEVEL",
-  "T_ATTACKS",
   "T_DESTROYED"
  ],
  "BSC45-036": [
@@ -78489,15 +78448,6 @@
   "C_LEVEL",
   "C_ONCE",
   "M_OPTIONAL"
- ],
- "BSC49-030": [
-  "A_VOID",
-  "C_LEVEL",
-  "C_OPP_TURN",
-  "K_BRAVE",
-  "M_OPTIONAL",
-  "S_UNAFFECTED",
-  "T_ATTACKS"
  ],
  "BSC49-031": [
   "A_SUMMON_FREE",
