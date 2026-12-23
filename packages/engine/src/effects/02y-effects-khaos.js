@@ -280,7 +280,7 @@ FX_ACTIONS.BANISH_SELF = { chk: a => Object.keys(a).every(k => ['do', 'if'].incl
 
 /* v505 STATIC with zone:'mirage' ("During Set ..." statics, BS70-002): flagActive also reads the owner's set Mirage, to 'own' + match only (no level; the Mirage is not on the Field). */
 function flagActive(owner, flag, subject, pred) {
-  return flagActiveField(owner, flag, subject, pred) || (!!G && !!owner && !!subject && !!owner.mirage && !!owner.mirage.mirage && fxEntries(owner.mirage).some(({ e }) => e.trigger === 'STATIC' && e.zone === 'mirage' && e.flag === flag && e.to === 'own' && (!pred || pred(e)) && fxMatch(CARDS[subject.id], e.match) && fxIf(owner, G.p[other(owner.key)], e.if, { selfInst: owner.mirage })));
+  return flagActiveField(owner, flag, subject, pred) || (!!G && !!owner && !!subject && !!owner.mirage && !!owner.mirage.mirage && fxEntries(owner.mirage).some(({ e }) => e.trigger === 'STATIC' && e.zone === 'mirage' && e.flag === flag && e.to === 'own' && (!pred || pred(e)) && fxMatch(CARDS[subject.id], e.match) && !notForUlt(owner.mirage, subject) && fxIf(owner, G.p[other(owner.key)], e.if, { selfInst: owner.mirage })));
 }
 
 /* v506 OWN_DISCARD ("When your Hand is discarded via your <X> effect", BS65-003): fired by runActions after an action whose own effect moved cards from the Hand to the Trash; ctx.by = the effect's source (the trigger's match tests it), ctx.discarded = the cards.

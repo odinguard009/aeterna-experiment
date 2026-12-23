@@ -6,7 +6,7 @@ Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.m
 
 ## v0.257.0
 - Lane: engine and K
-- **Fixed (rules):** effects that name only Spirits no longer reach Ultimates (official rule manual 17.0 p.40): targets on both sides, passive BP, flags, extra symbols and "all your Spirits" bonuses. Still open: counts such as "for every Spirit", and cards that print both "Spirit" and "Spirit/Ultimate".
+- **Fixed (rules):** effects that name only Spirits no longer reach Ultimates (official rule manual 17.0 p.40): targets on both sides, passive BP, flags, extra symbols and "all your Spirits" bonuses. Still open: cards that print both "Spirit" and "Spirit/Ultimate" (counts such as "for every Spirit" already skipped Ultimates).
 - **Cards:** 21 more complete cards; 3,356 complete. CB28-RV019 and CB29-010 corrected (a missing Nexus level; an optional core gain).
 - **Card input:** `k_sweep apply` refuses a printed sentence without an effect and unknown families or names; `card_worksheet.py --draft` writes a patch to start from; `card_batch.sh` regenerates and checks every generated file; the build reads LF.
 
