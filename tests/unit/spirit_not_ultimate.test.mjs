@@ -22,3 +22,19 @@ test('a card that names Ultimates still reaches them', async () => {
 test('a bonus for your Spirits skips your Ultimate, a card naming Ultimates does not', async () => {
   assert.deepEqual(await run(`const u = put(P, ult, 5), a = mkInst('BSC42-034'), b = mkInst('BS72-054'); return JSON.stringify([notForUlt(a, u), notForUlt(b, u), notForUlt(a, a)]);`), [true, false, false]);
 });
+// BS70-002 (Mirage): "Your "Scarlet Flame" family Spirits can't be returned" - a Scarlet Flame Ultimate is not covered.
+test('a Mirage that protects your Spirits does not protect your Ultimate', async () => {
+  assert.deepEqual(await run(`const fam = t => Object.keys(CARDS).find(k => CARDS[k].type === t && (CARDS[k].families || []).includes('Scarlet Flame'));
+    const s = put(P, fam('Spirit'), 1), u = put(P, ult, 5); CARDS[ult].families = ['Scarlet Flame']; const m = mkInst('BS70-002'); P.mirage = m; m.mirage = true; return JSON.stringify([flagActive(P, 'NO_RETURN', s), flagActive(P, 'NO_RETURN', u)]);`), [true, false]);
+});
+// BS31-012 prints "Destroy two opposing 8000 BP or less Spirits" next to wording that names Ultimates: the sentence decides.
+test('a mixed card is judged by the resolving effect sentence', async () => {
+  assert.deepEqual(await run(`const c = { p: P, opp: O, src: mkInst('BS31-012'), ctx: {} }, x = put(O, ult, 5);
+    const L = raw => FX_ACTIONS.DESTROY.cands(Object.assign(c, { raw }), { do: 'DESTROY', bpLe: 99000 }).includes(x);
+    return JSON.stringify([L('Destroy two opposing Spirits.'), L('Destroy an opposing Spirit/Ultimate.')]);`), [false, true]);
+});
+// actions that walk the opposing Spirits themselves call fxImmune without a context
+test('a resolving Spirit effect sees an Ultimate as out of reach, not a Spirit', async () => {
+  assert.deepEqual(await run(`const u = put(O, ult, 5), s = put(O, 'CB28-RV011', 1); FX_CUR = { p: P, opp: O, src: mkInst('CB28-RV011'), ctx: {} };
+    const r = [fxImmune(O, u), fxImmune(O, s)]; FX_CUR = null; return JSON.stringify(r.concat(fxImmune(O, u)));`), [true, false, false]);
+});

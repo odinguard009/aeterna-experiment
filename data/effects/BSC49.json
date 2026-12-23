@@ -1,5 +1,60 @@
 [
  {
+  "id": "BSC49-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 1,
+    "timing": [
+     "FLASH"
+    ],
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 3000,
+      "to": "pick"
+     }
+    ],
+    "raw": "Flash - {{Accel|Cost 1}} During this turn, give a Spirit +3000 BP. After this effect resolves, put this card onto the Removed Zone."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "BP_TARGET",
+      "n": 3000,
+      "to": "self",
+      "battle": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Draw a card, and during this battle, this Spirit gains +3000 BP."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ULTRA_CLASH"
+     }
+    ],
+    "raw": "[LV2][LV3] Ultra Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
+   }
+  ]
+ },
+ {
   "id": "BSC49-007",
   "fxComplete": true,
   "effects": [
@@ -75,6 +130,70 @@
   ]
  },
  {
+  "id": "BSC49-015",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 4,
+    "timing": [
+     "FLASH"
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_OPP_OWN"
+     },
+     {
+      "do": "DESTROY_OWN",
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "Flash - {{Accel|Cost 4 ( (Purple Core) (Six-Color Core))}} The opponent destroys a Spirit they control. Then, you destroy a Spirit you control. After this effect resolves, put this card onto the Removed Zone."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can draw two cards."
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "anyType": true,
+      "match": {
+       "color": [
+        "purple"
+       ],
+       "family": [
+        "Devotee",
+        "Dark Snake"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV2][LV3] (When Destroyed) Return a Purple \"Devotee\"/\"Dark Snake\" family card from your Trash to the Hand."
+   }
+  ]
+ },
+ {
   "id": "BSC49-024",
   "fxComplete": true,
   "effects": [
@@ -111,6 +230,52 @@
     ],
     "raw": "You can put a core from the Void to your Spirit/Reserve.",
     "optional": true
+   }
+  ]
+ },
+ {
+  "id": "BSC49-028",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 4,
+    "timing": [
+     "FLASH"
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "match": {
+       "noBrave": true
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "Flash - {{Accel|Cost 4 ( (White Core) (Red Core) (Six-Color Core))}} By returning an opposing non-braved Spirit to the Hand, draw a card. After this effect resolves, put this card onto the Removed Zone."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "colors": [
+     "red"
+    ],
+    "symbol": true,
+    "color": true,
+    "raw": "[LV1][LV2] This Spirit's color and symbol are also treated as Red."
    }
   ]
  },
@@ -156,6 +321,98 @@
       "Nexus"
      ]
     }
+   }
+  ]
+ },
+ {
+  "id": "BSC49-034",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 6,
+    "timing": [
+     "FLASH"
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit"
+     }
+    ],
+    "raw": "Flash - {{Accel|Cost 6 ( (White Core) (White Core) (Six-Color Core))}} Return an opposing Spirit to the deckbottom. After this effect resolves, put this card onto the Removed Zone."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "types": [
+      "Spirit",
+      "Magic"
+     ]
+    },
+    "raw": "[LV1][LV2][LV3] This Spirit is unaffected by opposing Spirit/Magic effects."
+   },
+   {
+    "trigger": "OPP_ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ],
+    "raw": "[LV2][LV3] (Opposing Attack Step) When an opposing Spirit attacks, you can exhaust an opposing Spirit."
+   }
+  ]
+ },
+ {
+  "id": "BSC49-044",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 3,
+    "timing": [
+     "FLASH"
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costIn": [
+       3,
+       4
+      ],
+      "noFx": true
+     }
+    ],
+    "raw": "Flash - {{Accel|Cost 3 ( (Blue Core) (Red Core))}} Destroy an opposing Cost 3/4 Spirit, and the effects of the target destroyed by this effect can't activate. After this effect resolves, put this card onto the Removed Zone."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "colors": [
+     "red"
+    ],
+    "symbol": true,
+    "color": true,
+    "raw": "[LV1][LV2] This Spirit's symbol and color are also treated as Red."
    }
   ]
  },

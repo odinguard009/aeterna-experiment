@@ -56066,13 +56066,6 @@
   "M_THEN",
   "T_SUMMONED"
  ],
- "CB25-026": [
-  "A_REFRESH",
-  "A_VOID",
-  "C_LEVEL",
-  "K_HIGH_SPEED",
-  "T_SUMMONED"
- ],
  "CB25-027": [
   "A_EXHAUST",
   "A_REFRESH",
@@ -56669,12 +56662,6 @@
   "M_BY_DOING",
   "M_OPTIONAL",
   "M_UP_TO",
-  "T_SUMMONED"
- ],
- "CB26-001": [
-  "A_VOID",
-  "A_VOID_TO_MATCHING",
-  "C_LEVEL",
   "T_SUMMONED"
  ],
  "CB26-002": [
@@ -62025,12 +62012,6 @@
   "T_ATTACKS",
   "T_DESTROYED"
  ],
- "BSC42-009": [
-  "A_BP_PLUS",
-  "C_LEVEL",
-  "M_OPTIONAL",
-  "T_ATTACKS"
- ],
  "BSC42-011": [
   "A_TRASH_TO_RESERVE",
   "C_LEVEL",
@@ -62116,14 +62097,6 @@
   "K_BURST",
   "T_DESTROYED"
  ],
- "BSC42-036": [
-  "A_EXHAUST",
-  "A_REFRESH",
-  "A_REMOVED_ZONE",
-  "C_LEVEL",
-  "K_ACCEL",
-  "T_ATTACKS"
- ],
  "BSC42-037": [
   "A_LIFE_TO_RESERVE",
   "A_REMOVED_ZONE",
@@ -62189,13 +62162,6 @@
   "A_BP_PLUS",
   "C_LEVEL"
  ],
- "BSC42-057": [
-  "A_REFRESH",
-  "A_REMOVED_ZONE",
-  "A_TRASH_TO_RESERVE",
-  "C_LEVEL",
-  "K_ACCEL"
- ],
  "BSC42-058": [
   "C_LEVEL",
   "K_ACCEL",
@@ -62221,13 +62187,6 @@
  "BSC42-063": [
   "C_LEVEL",
   "K_CRUSH"
- ],
- "BSC42-064": [
-  "A_REMOVED_ZONE",
-  "C_LEVEL",
-  "K_ACCEL",
-  "K_CRUSH",
-  "T_ATTACKS"
  ],
  "BSC42-065": [
   "C_LEVEL",
@@ -62727,12 +62686,6 @@
   "A_SUMMON_FREE",
   "C_LEVEL",
   "M_OPTIONAL"
- ],
- "CB28-RV003": [
-  "A_EXHAUST",
-  "C_LEVEL",
-  "T_ATTACKS",
-  "T_DESTROYED"
  ],
  "CB28-RV006": [
   "A_SUMMON_FREE",
@@ -69406,17 +69359,6 @@
   "K_BRAVE",
   "S_UNAFFECTED"
  ],
- "BSC45-008": [
-  "A_AWAKEN",
-  "A_REMOVED_ZONE",
-  "C_LEVEL",
-  "K_ACCEL",
-  "K_ULTIMATE",
-  "M_OPTIONAL",
-  "S_CANT_PREVENT",
-  "S_MUST_BLOCK",
-  "T_ATTACKS"
- ],
  "BSC45-009": [
   "C_LEVEL",
   "M_BY_DOING",
@@ -69671,15 +69613,6 @@
   "M_OPTIONAL",
   "T_SUMMONED"
  ],
- "BSC45-054": [
-  "A_BP_PLUS",
-  "A_REFRESH",
-  "A_REMOVED_ZONE",
-  "C_LEVEL",
-  "C_OPP_TURN",
-  "K_ACCEL",
-  "S_UNAFFECTED"
- ],
  "BSC45-055": [
   "C_LEVEL",
   "K_ADVENT",
@@ -69837,11 +69770,6 @@
   "T_ALLY_BLOCKED",
   "T_ATTACKS",
   "T_SUMMONED"
- ],
- "BSC45-074": [
-  "A_REMOVED_ZONE",
-  "K_ACCEL",
-  "T_ACTIVATE"
  ],
  "BSC45-075": [
   "A_EXHAUST",
@@ -70318,13 +70246,6 @@
   "C_LEVEL",
   "M_OPTIONAL",
   "T_ATTACKS",
-  "T_SUMMONED"
- ],
- "BSC46-025": [
-  "A_SUMMON_FREE",
-  "A_VOID",
-  "C_LEVEL",
-  "K_ULTIMATE",
   "T_SUMMONED"
  ],
  "BSC46-026": [
@@ -77945,16 +77866,6 @@
   "K_ACCEL",
   "M_OPTIONAL"
  ],
- "BSC49-002": [
-  "A_BP_PLUS",
-  "A_REMOVED_ZONE",
-  "C_LEVEL",
-  "K_ACCEL",
-  "K_ULTIMATE",
-  "S_CANT_PREVENT",
-  "S_MUST_BLOCK",
-  "T_ATTACKS"
- ],
  "BSC49-003": [
   "A_SYMBOL",
   "C_LEVEL",
@@ -78030,18 +77941,6 @@
   "M_OPTIONAL",
   "T_ALLY_ATTACKS",
   "T_DESTROYED"
- ],
- "BSC49-015": [
-  "A_DRAW",
-  "A_REMOVED_ZONE",
-  "A_RETURN_TRASH",
-  "A_TRASH_TO_RESERVE",
-  "C_LEVEL",
-  "K_ACCEL",
-  "M_OPTIONAL",
-  "M_THEN",
-  "T_DESTROYED",
-  "T_SUMMONED"
  ],
  "BSC49-016": [
   "A_SUMMON_FREE",
@@ -78139,13 +78038,6 @@
   "T_DURING_BRAVE",
   "T_SUMMONED"
  ],
- "BSC49-028": [
-  "A_REMOVED_ZONE",
-  "C_LEVEL",
-  "K_ACCEL",
-  "K_BRAVE",
-  "M_BY_DOING"
- ],
  "BSC49-029": [
   "A_BP_PLUS",
   "A_EXHAUST",
@@ -78178,14 +78070,6 @@
   "M_OPTIONAL",
   "M_UNSTACKABLE",
   "T_ALLY_ATTACKS"
- ],
- "BSC49-034": [
-  "A_EXHAUST",
-  "A_REMOVED_ZONE",
-  "C_LEVEL",
-  "K_ACCEL",
-  "M_OPTIONAL",
-  "S_UNAFFECTED"
  ],
  "BSC49-035": [
   "A_BOUNCE",
@@ -78275,11 +78159,6 @@
   "M_OPTIONAL",
   "T_ATTACKS",
   "T_DURING_BRAVE"
- ],
- "BSC49-044": [
-  "A_REMOVED_ZONE",
-  "C_LEVEL",
-  "K_ACCEL"
  ],
  "BSC49-045": [
   "C_LEVEL",
@@ -78969,13 +78848,6 @@
   "K_ACCEL",
   "T_REVEALED"
  ],
- "BSC50-007": [
-  "A_REMOVED_ZONE",
-  "A_VOID",
-  "C_LEVEL",
-  "K_ACCEL",
-  "M_REPLACEMENT"
- ],
  "BSC50-008": [
   "A_VOID",
   "C_CONTROL",
@@ -79044,11 +78916,6 @@
   "M_UP_TO",
   "T_ATTACKS",
   "T_SUMMONED"
- ],
- "BSC50-016": [
-  "A_REMOVED_ZONE",
-  "C_LEVEL",
-  "K_ACCEL"
  ],
  "BSC50-017": [
   "A_DRAW_BOTTOM",
@@ -80779,15 +80646,6 @@
   "C_CONTROL",
   "K_ADVENT",
   "M_UP_TO",
-  "T_SUMMONED"
- ],
- "BS77-020": [
-  "A_EXHAUST",
-  "C_LEVEL",
-  "K_ULTIMATE",
-  "M_BY_DOING",
-  "M_OPTIONAL",
-  "T_ATTACKS",
   "T_SUMMONED"
  ],
  "BS77-021": [

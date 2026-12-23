@@ -33782,17 +33782,60 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Accel|Cost 1}}",
-   "During this turn, give a Spirit +3000 BP. After this effect resolves, put this card onto the Removed Zone.",
-   "[LV1][LV2][LV3] (When Attacks)",
-   "Draw a card, and during this battle, this Spirit gains +3000 BP.",
-   "[LV2][LV3] Ultra Clash (When Attacks)",
-   "Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 1,
+    "timing": [
+     "FLASH"
+    ],
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 3000,
+      "to": "pick"
+     }
+    ],
+    "raw": "Flash - {{Accel|Cost 1}} During this turn, give a Spirit +3000 BP. After this effect resolves, put this card onto the Removed Zone."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "BP_TARGET",
+      "n": 3000,
+      "to": "self",
+      "battle": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) Draw a card, and during this battle, this Spirit gains +3000 BP."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ULTRA_CLASH"
+     }
+    ],
+    "raw": "[LV2][LV3] Ultra Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
+   }
+  ]
  },
  {
   "id": "BSC49-003",
@@ -34432,17 +34475,69 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Accel|Cost 4 ( (Purple Core) (Six-Color Core))}}",
-   "The opponent destroys a Spirit they control. Then, you destroy a Spirit you control. After this effect resolves, put this card onto the Removed Zone.",
-   "[LV1][LV2][LV3] (When Summoned)",
-   "You can draw two cards.",
-   "[LV2][LV3] (When Destroyed)",
-   "Return a Purple \"Devotee\"/\"Dark Snake\" family card from your Trash to the Hand."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 4,
+    "timing": [
+     "FLASH"
+    ],
+    "actions": [
+     {
+      "do": "DESTROY_OPP_OWN"
+     },
+     {
+      "do": "DESTROY_OWN",
+      "match": {
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "Flash - {{Accel|Cost 4 ( (Purple Core) (Six-Color Core))}} The opponent destroys a Spirit they control. Then, you destroy a Spirit you control. After this effect resolves, put this card onto the Removed Zone."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 2
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can draw two cards."
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "anyType": true,
+      "match": {
+       "color": [
+        "purple"
+       ],
+       "family": [
+        "Devotee",
+        "Dark Snake"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV2][LV3] (When Destroyed) Return a Purple \"Devotee\"/\"Dark Snake\" family card from your Trash to the Hand."
+   }
+  ]
  },
  {
   "id": "BSC49-016",
@@ -35048,15 +35143,51 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Accel|Cost 4 ( (White Core) (Red Core) (Six-Color Core))}}",
-   "By returning an opposing non-braved Spirit to the Hand, draw a card. After this effect resolves, put this card onto the Removed Zone.",
-   "[LV1][LV2]",
-   "This Spirit's color and symbol are also treated as Red."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 4,
+    "timing": [
+     "FLASH"
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "match": {
+       "noBrave": true
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "Flash - {{Accel|Cost 4 ( (White Core) (Red Core) (Six-Color Core))}} By returning an opposing non-braved Spirit to the Hand, draw a card. After this effect resolves, put this card onto the Removed Zone."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "colors": [
+     "red"
+    ],
+    "symbol": true,
+    "color": true,
+    "raw": "[LV1][LV2] This Spirit's color and symbol are also treated as Red."
+   }
+  ]
  },
  {
   "id": "BSC49-029",
@@ -35356,17 +35487,58 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Accel|Cost 6 ( (White Core) (White Core) (Six-Color Core))}}",
-   "Return an opposing Spirit to the deckbottom. After this effect resolves, put this card onto the Removed Zone.",
-   "[LV1][LV2][LV3]",
-   "This Spirit is unaffected by opposing Spirit/Magic effects.",
-   "[LV2][LV3] (Opposing Attack Step)",
-   "When an opposing Spirit attacks, you can exhaust an opposing Spirit."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 6,
+    "timing": [
+     "FLASH"
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit"
+     }
+    ],
+    "raw": "Flash - {{Accel|Cost 6 ( (White Core) (White Core) (Six-Color Core))}} Return an opposing Spirit to the deckbottom. After this effect resolves, put this card onto the Removed Zone."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "from": {
+     "types": [
+      "Spirit",
+      "Magic"
+     ]
+    },
+    "raw": "[LV1][LV2][LV3] This Spirit is unaffected by opposing Spirit/Magic effects."
+   },
+   {
+    "trigger": "OPP_ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ],
+    "raw": "[LV2][LV3] (Opposing Attack Step) When an opposing Spirit attacks, you can exhaust an opposing Spirit."
+   }
+  ]
  },
  {
   "id": "BSC49-035",
@@ -35826,15 +35998,44 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Accel|Cost 3 ( (Blue Core) (Red Core))}}",
-   "Destroy an opposing Cost 3/4 Spirit, and the effects of the target destroyed by this effect can't activate. After this effect resolves, put this card onto the Removed Zone.",
-   "[LV1][LV2]",
-   "This Spirit's symbol and color are also treated as Red."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 3,
+    "timing": [
+     "FLASH"
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costIn": [
+       3,
+       4
+      ],
+      "noFx": true
+     }
+    ],
+    "raw": "Flash - {{Accel|Cost 3 ( (Blue Core) (Red Core))}} Destroy an opposing Cost 3/4 Spirit, and the effects of the target destroyed by this effect can't activate. After this effect resolves, put this card onto the Removed Zone."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "colors": [
+     "red"
+    ],
+    "symbol": true,
+    "color": true,
+    "raw": "[LV1][LV2] This Spirit's symbol and color are also treated as Red."
+   }
+  ]
  },
  {
   "id": "BSC49-045",
@@ -39354,15 +39555,52 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Accel|Cost 3 ( (Six-Color Core))}}",
-   "Put a core from the Void to your Trash. If you control any \"Bashin Dan\", instead, put a core from the Void to your Reserve. After this effect resolves, put this card onto the Removed Zone.",
-   "[LV1][LV2]",
-   "This Spirit's color and symbol are also treated as Red."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 3,
+    "timing": [
+     "FLASH"
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 1,
+      "if": {
+       "not": {
+        "controlName": "Bashin Dan"
+       }
+      }
+     },
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1,
+      "if": {
+       "controlName": "Bashin Dan"
+      }
+     }
+    ],
+    "raw": "Flash - {{Accel|Cost 3 ( (Six-Color Core))}} Put a core from the Void to your Trash. If you control any \"Bashin Dan\", instead, put a core from the Void to your Reserve. After this effect resolves, put this card onto the Removed Zone."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "colors": [
+     "red"
+    ],
+    "symbol": true,
+    "color": true,
+    "raw": "[LV1][LV2] This Spirit's color and symbol are also treated as Red."
+   }
+  ]
  },
  {
   "id": "BSC50-008",
@@ -39749,17 +39987,61 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Accel|Cost 4 ( (Yellow Core) (Six-Color Core))}}",
-   "During this battle, an \"Astral Deity\"/\"Galaxian\" family Spirit you control can't be blocked. After this effect resolves, put this card onto the Removed Zone.",
-   "[LV1][LV2][LV3]",
-   "This Spirit's color and symbol are also treated as Red.",
-   "[LV3]",
-   "This Spirit's color and symbol are also treated as Purple/White."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 4,
+    "timing": [
+     "FLASH"
+    ],
+    "actions": [
+     {
+      "do": "UNBLOCKABLE_PICK",
+      "match": {
+       "family": [
+        "Astral Deity",
+        "Galaxian"
+       ]
+      }
+     }
+    ],
+    "raw": "Flash - {{Accel|Cost 4 ( (Yellow Core) (Six-Color Core))}} During this battle, an \"Astral Deity\"/\"Galaxian\" family Spirit you control can't be blocked. After this effect resolves, put this card onto the Removed Zone."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "colors": [
+     "red"
+    ],
+    "symbol": true,
+    "color": true,
+    "raw": "[LV1][LV2][LV3] This Spirit's color and symbol are also treated as Red."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     3
+    ],
+    "colors": [
+     "purple",
+     "white"
+    ],
+    "symbol": true,
+    "color": true,
+    "raw": "[LV3] This Spirit's color and symbol are also treated as Purple/White."
+   }
+  ]
  },
  {
   "id": "BSC50-017",

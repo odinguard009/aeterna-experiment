@@ -122,6 +122,41 @@
   ]
  },
  {
+  "id": "CB28-RV003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_DESTROY",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "raw": "[LV1][LV2][LV3] When this Spirit is destroyed by opposing effects, it remains on the Field, exhausted."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 6000
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing 6000 BP or less Spirit, and draw a card."
+   }
+  ]
+ },
+ {
   "id": "CB28-RV004",
   "fxComplete": true,
   "effects": [

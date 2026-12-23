@@ -141,6 +141,46 @@
   }
  },
  {
+  "id": "BSC42-009",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpEqSelf": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) You can destroy a Spirit with the same BP as this Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 1000,
+      "to": "self",
+      "battle": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) During this battle, this Spirit can gain +1000 BP."
+   }
+  ]
+ },
+ {
   "id": "BSC42-010",
   "fxComplete": true,
   "effects": [
@@ -568,6 +608,40 @@
   ]
  },
  {
+  "id": "BSC42-036",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 4,
+    "timing": [
+     "FLASH"
+    ],
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1
+     }
+    ],
+    "raw": "Flash - {{Accel|Cost 4 ( (Green Core) (Six-Color Core))}} Heavy exhaust an opposing Spirit. After this effect resolves, put this card face-up onto the Removed Zone."
+   },
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "self": true
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks/Blocks) When only the opposing Spirit is destroyed via BP comparison, this Spirit refreshes."
+   }
+  ]
+ },
+ {
   "id": "BSC42-038",
   "fxComplete": true,
   "effects": [
@@ -875,6 +949,46 @@
   ]
  },
  {
+  "id": "BSC42-057",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 2,
+    "timing": [
+     "FLASH"
+    ],
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "n": 1,
+      "match": {
+       "costIn": [
+        2
+       ]
+      }
+     }
+    ],
+    "raw": "Flash - {{Accel|Cost 2 ( (Yellow Core))}} Refresh a Cost 2 Spirit you control. After this effect resolves, put this card face-up onto the Removed Zone."
+   },
+   {
+    "trigger": "OPP_START_ATTACK",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "TRASH_CORES_TO",
+      "n": 2,
+      "toSelf": true
+     }
+    ],
+    "raw": "[LV2][LV3] (Start of Opposing Attack Step) Send two cores from your Trash to this Spirit."
+   }
+  ]
+ },
+ {
   "id": "BSC42-060",
   "fxComplete": true,
   "effects": [
@@ -935,6 +1049,41 @@
       "n": 1
      }
     ]
+   }
+  ]
+ },
+ {
+  "id": "BSC42-064",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 6,
+    "timing": [
+     "FLASH"
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costRank": "highest"
+     }
+    ],
+    "raw": "Flash - {{Accel|Cost 6 ( (Blue Core) (Blue Core) (Six-Color Core))}} Destroy an opposing Spirit with the highest cost. After this effect resolves, put this card face-up onto the Removed Zone."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "CRUSH",
+      "n": "lv"
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard a number of cards equal to this Spirit's level from opposing decktop."
    }
   ]
  },

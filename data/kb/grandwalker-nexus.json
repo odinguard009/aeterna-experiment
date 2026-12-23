@@ -11213,7 +11213,6 @@
     "BS76-029",
     "BS76-062",
     "BS77-018",
-    "BS77-020",
     "BS77-021",
     "BS77-023",
     "BS77-063",
@@ -11254,7 +11253,6 @@
     "BS76-029",
     "BS76-062",
     "BS77-018",
-    "BS77-020",
     "BS77-021",
     "BS77-023",
     "BS77-063",
@@ -30222,7 +30220,7 @@
     "name": "The FlatSoundBeast Accidental Momon",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS77-021",
@@ -49701,7 +49699,7 @@
     "name": "The FlatSoundBeast Accidental Momon",
     "type": "Spirit",
     "cost": 3,
-    "complete": false
+    "complete": true
    },
    {
     "id": "BS77-021",
