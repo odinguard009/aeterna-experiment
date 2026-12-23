@@ -1,5 +1,38 @@
 [
  {
+  "id": "CB28-015",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "nexus": true
+     }
+    ]
+   }
+  ],
+  "burst": {
+   "when": "LIFE_DECREASE",
+   "actions": [
+    {
+     "do": "SUMMON_SELF"
+    },
+    {
+     "do": "DESTROY",
+     "bpLe": 12000,
+     "n": 4,
+     "thenDraw": 2
+    }
+   ]
+  }
+ },
+ {
   "id": "CB28-RV002",
   "fxComplete": true,
   "effects": [

@@ -43,6 +43,49 @@
   ]
  },
  {
+  "id": "CB24-033",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "coresLe": 2
+     },
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "toVoid": true
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "CB24-066",
   "brave": {
    "bp": 6000,

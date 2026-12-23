@@ -14,6 +14,57 @@
   ]
  },
  {
+  "id": "BSC47-RV001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "once": true,
+    "onceKey": "yomi",
+    "match": {
+     "name": [
+      "Yomi"
+     ],
+     "costGe": 4,
+     "type": "Spirit"
+    }
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     }
+    ],
+    "once": true,
+    "onceKey": "kamiumi",
+    "match": {
+     "name": [
+      "Kamiumi"
+     ],
+     "costGe": 4,
+     "type": "Spirit"
+    }
+   }
+  ]
+ },
+ {
   "id": "BSC47-RV003",
   "fxComplete": false,
   "residual": [

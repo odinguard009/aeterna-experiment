@@ -3288,17 +3288,61 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned)",
-   "Put a core from the Void each to your Trash and another \"Compass\" family Spirit/Nexus you control.",
-   "[LV2] Flash - (Either Attack Step)",
-   "By exhausting this Spirit, return an opposing Spirit to the Hand."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Gundam"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_MATCHING",
+      "targets": 1,
+      "other": true,
+      "incNexus": true,
+      "match": {
+       "family": [
+        "Compass"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "optional": true,
+    "lv": [
+     2
+    ],
+    "cost": {
+     "exhaustSelf": true
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit"
+     }
+    ],
+    "if": {
+     "step": "ATTACK"
+    }
+   }
   ]
  },
  {
@@ -76578,7 +76622,11 @@
    "blue": 1
   },
   "symbols": 0,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   }
+  ],
   "families": [
    "Primal"
   ],
@@ -76970,6 +77018,10 @@
    },
    {
     "cores": 2,
+    "bp": 3000
+   },
+   {
+    "cores": 4,
     "bp": 5000
    }
   ],
@@ -80740,7 +80792,10 @@
   "symbols": 1,
   "levels": [
    {
-    "cores": 2
+    "cores": 0
+   },
+   {
+    "cores": 1
    }
   ],
   "families": [],
@@ -81141,6 +81196,10 @@
    {
     "cores": 2,
     "bp": 2000
+   },
+   {
+    "cores": 4,
+    "bp": 3000
    }
   ],
   "families": [
@@ -81236,6 +81295,10 @@
    {
     "cores": 1,
     "bp": 4000
+   },
+   {
+    "cores": 2,
+    "bp": 5000
    },
    {
     "cores": 3,

@@ -437,5 +437,61 @@
    "During Brave (When Attacks)",
    "By discarding six cards from your decktop, this Spirit gains +6000 BP. When any \"Astral Deity\"/\"Galaxian\" family Spirit card is discarded via this effect, this Spirit refreshes."
   ]
+ },
+ {
+  "id": "BSC49-076",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "MILL",
+         "n": 2
+        }
+       ],
+       [
+        {
+         "do": "DRAW",
+         "n": 1
+        }
+       ]
+      ]
+     }
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1
+     }
+    ],
+    "optional": true,
+    "match": {
+     "color": [
+      "purple"
+     ],
+     "noUlt": true
+    },
+    "if": {
+     "oppTurn": false
+    }
+   }
+  ]
  }
 ]

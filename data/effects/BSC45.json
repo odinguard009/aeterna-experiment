@@ -20,6 +20,37 @@
   ]
  },
  {
+  "id": "BSC45-015",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1
+     }
+    ],
+    "optional": true,
+    "match": {
+     "family": [
+      "Blood Crystal",
+      "Zombie"
+     ],
+     "noUlt": true
+    },
+    "if": {
+     "oppTurn": false,
+     "anyLifeLe": 3
+    }
+   }
+  ]
+ },
+ {
   "id": "BSC45-016",
   "fxComplete": true,
   "effects": [
@@ -334,6 +365,55 @@
       }
      }
     ]
+   }
+  ]
+ },
+ {
+  "id": "BSC45-087",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "OWN_LIFE_HIT",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "VOID_TO_RESERVE",
+         "n": 1
+        }
+       ],
+       [
+        {
+         "do": "DRAW",
+         "n": 1
+        }
+       ]
+      ]
+     }
+    ],
+    "optional": true,
+    "if": {
+     "oppTurn": true
+    }
+   },
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "n": 10
+     }
+    ],
+    "optional": true
    }
   ]
  },

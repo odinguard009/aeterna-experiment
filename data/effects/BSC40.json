@@ -1,0 +1,61 @@
+[
+ {
+  "id": "BSC40-057",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "optional": true,
+    "lv": [
+     1,
+     2
+    ],
+    "cost": {
+     "exhaustSelf": true
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "bpLe": 5000
+     }
+    ],
+    "if": {
+     "step": "ATTACK"
+    }
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "family": [
+        "Diva"
+       ]
+      }
+     }
+    ],
+    "match": {
+     "name": [
+      "Monochrome Fantasia"
+     ],
+     "noUlt": true
+    },
+    "if": {
+     "oppTurn": false
+    }
+   }
+  ]
+ }
+]

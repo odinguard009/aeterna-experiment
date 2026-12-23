@@ -2225,6 +2225,57 @@
   "fxComplete": true
  },
  {
+  "id": "BS69-079",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "DRAW",
+       "n": 2
+      },
+      {
+       "do": "SUMMON_HAND",
+       "from": "hand",
+       "types": [
+        "Nexus"
+       ],
+       "match": {
+        "family": [
+         "Primordial"
+        ]
+       },
+       "if": {
+        "controlName": "Contractor Gaia"
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "BP_TARGET",
+       "n": 5000,
+       "to": "pick",
+       "match": {
+        "family": [
+         "Primordial"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
   "id": "BS69-085",
   "mechanics": [
    "Mirage"

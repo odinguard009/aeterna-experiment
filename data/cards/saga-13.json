@@ -12530,7 +12530,14 @@
    "red": 1
   },
   "symbols": 0,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   },
+   {
+    "cores": 1
+   }
+  ],
   "families": [
    "Scarlet Flame"
   ],
@@ -12588,7 +12595,14 @@
    "white": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   },
+   {
+    "cores": 1
+   }
+  ],
   "families": [
    "Silver Zero"
   ],
@@ -16869,7 +16883,14 @@
    "purple": 2
   },
   "symbols": 1,
-  "levels": [],
+  "levels": [
+   {
+    "cores": 0
+   },
+   {
+    "cores": 2
+   }
+  ],
   "families": [
    "Blood Crystal"
   ],
@@ -25013,6 +25034,9 @@
   "symbols": 0,
   "levels": [
    {
+    "cores": 0
+   },
+   {
     "cores": 2
    }
   ],
@@ -25024,15 +25048,64 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] Flash - (Either Attack Step)",
-   "By exhausting this Nexus, return an opposing 5000 BP or less Spirit to the Hand.",
-   "[LV2] (Your Attack Step)",
-   "When your \"Monochrome Fantasia\" Spirit attacks, put a core from the Void to any of your “Diva” family Spirits."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "once": false,
+    "optional": true,
+    "lv": [
+     1,
+     2
+    ],
+    "cost": {
+     "exhaustSelf": true
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "bpLe": 5000
+     }
+    ],
+    "if": {
+     "step": "ATTACK"
+    }
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "family": [
+        "Diva"
+       ]
+      }
+     }
+    ],
+    "match": {
+     "name": [
+      "Monochrome Fantasia"
+     ],
+     "noUlt": true
+    },
+    "if": {
+     "oppTurn": false
+    }
+   }
+  ]
  },
  {
   "id": "BSC40-058",
@@ -30261,17 +30334,50 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Attacks)",
-   "Destroy an opposing Spirit with two cores or less on it, and when destroys, return a Spirit card from your Trash to the Hand.",
-   "[LV3] (When Attacks)",
-   "Send a core from any opposing Spirit to the Void."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "coresLe": 2
+     },
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "type": "Spirit"
+      },
+      "if": {
+       "prev": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "toVoid": true
+     }
+    ]
+   }
   ]
  },
  {
