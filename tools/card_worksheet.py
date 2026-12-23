@@ -22,7 +22,7 @@ def sentences(c):
     for line in (c.get('residual') or (c.get('text') or '').split('\n')):
         line = line.strip()
         if not line: continue
-        if TRIG.match(line) and len(TRIG.sub('', line).strip('() ')) < 30: head = line; continue
+        if (TRIG.match(line) or line.startswith('During ')) and len(TRIG.sub('', line).strip('() ')) < 45 and not line.endswith('.'): head = line; continue
         for s in SPLIT.split(TRIG.sub('', line)):
             yield head, s
 
@@ -65,11 +65,13 @@ def main(argv):
         print(f"\n######## {i} {c['name']} [{c['type']}] cost {c.get('cost')} {c.get('families')}")
         for k in ('effects', 'magic', 'burst'):
             if c.get(k): print('  has', k, json.dumps(c[k], ensure_ascii=False)[:600])
+        print('  TEXT', c['text'].replace('\n', ' / '))
         for head, s in sentences(c):
             print(f'> {head} {s}')
             for sc, j, t, e in best(bank, s):
                 e = [{k: v for k, v in x.items() if k != 'raw'} for x in e]
-                print(f'    {sc:.2f} {j}: {t[:200]}\n         {json.dumps(e, ensure_ascii=False)[:420]}')
+                differ = sorted(w for w in words(s) ^ words(t) if '_' not in w)
+                print(f'    {sc:.2f} {j} differs={differ}: {t[:200]}\n         {json.dumps(e, ensure_ascii=False)[:420]}')
 
 if __name__ == '__main__':
     main(sys.argv[1:])

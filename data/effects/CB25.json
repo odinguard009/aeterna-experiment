@@ -1,5 +1,52 @@
 [
  {
+  "id": "CB25-014",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 1000,
+    "to": "own",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "family": [
+      "Tekkadan"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "DESTROY",
+       "coresLe": 1
+      },
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 1
+       }
+      ]
+     }
+    ],
+    "optional": true
+   }
+  ]
+ },
+ {
   "id": "CB25-043",
   "brave": {
    "bp": 1000,

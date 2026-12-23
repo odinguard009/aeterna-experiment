@@ -86,6 +86,8 @@ Steps, each with a gate (no cards-per-day figure before C3 has produced one):
 - First reading of the 30 pilot cards from their text (not checked against the engine): about 12 existing JSON is enough (4 done), 9 a parameter missing on an existing action (count per counter, "up to", grant to allies), 9 a new mechanic. No class dominates.
 - Method: per-card worksheet (closest complete card per clause) for the first class, measured in minutes and errors against batches 1-2; then one shared amount / "up to" resolver for the second. Also open: a scenario test helper; one search for existing open-source effect data (licence first).
 
+**Worksheet trial (2026-12-23):** 26 cards written by hand from `tools/card_worksheet.py`, each with a check in `tests/unit/worksheet_b1.test.mjs` (a few are data checks only). The first 19 took about 40 s each; these were the easiest cards, so do not project that pace. Errors found: three of my own test setups, no card error seen; "Spirit" effects reaching Ultimates is an older engine gap (`docs/ai/roadmap-open.md`). Method adopted for the easy pool; next: shared `upTo` / per-counter resolver.
+
 ## 4. Risks stated plainly
 - A clone by replay may be too slow on a phone; P2 measures it before anything is built on it.
 - Search on a phone competes with the UI; the time budget and a "no search on Easy" rule are part of P4.

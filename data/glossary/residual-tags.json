@@ -55977,11 +55977,6 @@
   "T_ATTACKS",
   "T_SUMMONED"
  ],
- "CB25-014": [
-  "A_BP_PLUS",
-  "C_LEVEL",
-  "T_ATTACKS"
- ],
  "CB25-015": [
   "A_MILL",
   "A_REFRESH",
@@ -64033,12 +64028,6 @@
   "T_ATTACKS",
   "T_SUMMONED"
  ],
- "CB30-013": [
-  "C_LEVEL",
-  "M_OPTIONAL",
-  "T_ATTACKS",
-  "T_SUMMONED"
- ],
  "CB30-014": [
   "A_COUNTER",
   "A_MILL",
@@ -68783,15 +68772,6 @@
   "T_ALLY_SUMMONED",
   "T_SUMMONED"
  ],
- "BSC43-069": [
-  "A_RETURN_TRASH",
-  "A_SUMMON_FREE",
-  "A_TRASH_TO_RESERVE",
-  "C_LEVEL",
-  "M_OPTIONAL",
-  "T_ATTACKS",
-  "T_SUMMONED"
- ],
  "BSC43-070": [
   "A_BOUNCE",
   "A_REFRESH",
@@ -69871,12 +69851,6 @@
   "C_LEVEL",
   "M_OPTIONAL",
   "T_DESTROYED_OPP"
- ],
- "BSC45-052": [
-  "A_BP_PLUS",
-  "A_VOID",
-  "C_LEVEL",
-  "T_ATTACKS"
  ],
  "BSC45-053": [
   "C_LEVEL",
@@ -94905,12 +94879,6 @@
   "T_ALLY_LIFE_HIT",
   "T_ATTACKS"
  ],
- "SD67-RV005": [
-  "C_LEVEL",
-  "K_ULTIMATE",
-  "M_THEN",
-  "T_SUMMONED"
- ],
  "SD67-X01": [
   "A_DESTROY_COST",
   "A_LIFE_TO_RESERVE",
@@ -95193,13 +95161,6 @@
   "M_THEN",
   "T_ATTACKS"
  ],
- "SD70-002": [
-  "A_REVEAL_ADD",
-  "A_REVEAL_DECK",
-  "C_LEVEL",
-  "M_OPTIONAL",
-  "T_SUMMONED"
- ],
  "SD70-003": [
   "A_COUNTER",
   "A_REVEAL_ADD",
@@ -95238,10 +95199,6 @@
   "M_THEN",
   "T_ATTACKS",
   "T_SUMMONED"
- ],
- "SD70-006": [
-  "A_BP_PLUS",
-  "C_LEVEL"
  ],
  "SD70-007": [
   "A_RETURN_TRASH",

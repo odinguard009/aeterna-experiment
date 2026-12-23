@@ -23,6 +23,51 @@
   ]
  },
  {
+  "id": "BSC43-069",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "name": [
+        "10th Diva"
+       ]
+      },
+      "from": "hand"
+     }
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "name": [
+        "10th Diva"
+       ]
+      },
+      "anyType": true
+     }
+    ],
+    "optional": true
+   }
+  ]
+ },
+ {
   "id": "BSC43-070",
   "brave": {
    "bp": 4000,

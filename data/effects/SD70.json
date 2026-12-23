@@ -1,0 +1,70 @@
+[
+ {
+  "id": "SD70-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "S.E.E.S.",
+        "Persona"
+       ]
+      },
+      "rest": "trash",
+      "diffName": true
+     }
+    ],
+    "optional": true
+   }
+  ]
+ },
+ {
+  "id": "SD70-006",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "own",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "S.E.E.S.",
+      "Persona"
+     ]
+    },
+    "if": {
+     "attackStep": true,
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "LV_PLUS",
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "family": [
+      "Persona"
+     ]
+    }
+   }
+  ]
+ }
+]

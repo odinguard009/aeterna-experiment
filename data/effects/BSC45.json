@@ -266,6 +266,56 @@
   ]
  },
  {
+  "id": "BSC45-052",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "VOID_TO_CARD",
+         "n": 1,
+         "to": "self"
+        }
+       ],
+       [
+        {
+         "do": "BOUNCE_OPP",
+         "to": "deckBottom",
+         "kind": "spirit",
+         "bpLe": 3000
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "bp": 3000,
+    "to": "own",
+    "lv": [
+     2,
+     3
+    ],
+    "match": {
+     "color": [
+      "white"
+     ]
+    }
+   }
+  ]
+ },
+ {
   "id": "BSC45-073",
   "fxComplete": true,
   "effects": [

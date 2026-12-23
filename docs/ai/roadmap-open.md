@@ -205,3 +205,8 @@ Sources and versions: table at the top of `docs/manual-notes.md`; audit: `python
 - CPU benchmark passed.
 - Online play is not required for v1.0.
 - At v1.0 the brand is restored (`python3 tools/brand.py --restore`) and the screenshots and link buttons return to the README.
+
+## Rules gap: "Spirit" effects also reach Ultimates (found 2026-12-23)
+
+- Actions and flags that target or name `Spirit` (`DESTROY`, `BOUNCE_OPP`, `EXHAUST_OPP`, `CANT_BLOCK` "can't block opposing Spirits", ...) read `opp.spirits`, which holds Ultimates too. 963 complete cards print "opposing ... Spirit" without "/Ultimate", so they can also hit an Ultimate.
+- Not changed yet: it is engine-wide, moves CPU play and replays, and needs the rule source first (skill `bs-wiki-rules`). Do it as its own batch: one type filter in the shared target lists, `cpuRev` gate, a test per action.

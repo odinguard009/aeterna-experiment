@@ -32624,17 +32624,70 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Summoned/Destroyed)",
-   "You can summon an \"El of the Wind\"/\"El of the Ground\" from your Hand/Trash by paying one cost.",
-   "[LV2] (When Attacks)",
-   "Send two cores from an opposing Spirit to the Reserve."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "name": [
+        "El of the Wind",
+        "El of the Ground"
+       ]
+      },
+      "from": "handOrTrash",
+      "pay": true,
+      "payN": 1
+     }
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "name": [
+        "El of the Wind",
+        "El of the Ground"
+       ]
+      },
+      "from": "handOrTrash",
+      "pay": true,
+      "payN": 1
+     }
+    ],
+    "optional": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 2
+     }
+    ]
+   }
   ]
  },
  {
