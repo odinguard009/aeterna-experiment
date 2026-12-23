@@ -33,7 +33,12 @@ function cpuEval(p, W = cpuW(p)) {
 /* Main Step: score one card in Hand that cpuCanPlay already accepted (0 or less = do not play) */
 function cpuPlayScore(p, h, W = cpuW(p)) {
   const c = CARDS[h.id], ec = effCost(p, c);
-  if (c.type === 'Nexus') return p.nexus.some(n => n.id === h.id) || ec > 2 ? 0 : 5 * W.nexus - W.coreUse * ec;     // a cheap new Nexus first (old CPU order)
+  if (c.type === 'Nexus') {
+    if (p.nexus.some(n => n.id === h.id)) return 0;
+    if (ec <= 2) return 5 * W.nexus - W.coreUse * ec;                                       // a cheap new Nexus first (old CPU order)
+    // cpuRev 8: a dearer Nexus is played after the Spirits, while the Flash cores stay (before: never)
+    return smartRev8(p) && reserveTotal(p) - ec >= smartFlashKeep(p) ? Math.max(0.5, W.nexus - W.coreUse * ec) : 0;
+  }
   if (c.type !== 'Spirit' && c.type !== 'Ultimate') return 0;
   const bp0 = (c.levels[0] && c.levels[0].bp) || 0;
   return W.spirit + W.bp * bp0 / 1000 + W.symbol * (c.symbols || 0) + W.cost * (c.cost || 0) + (c.cost || 0) * 0.05 - W.coreUse * ec;
@@ -44,6 +49,7 @@ function cpuPlayScore(p, h, W = cpuW(p)) {
 let FUZZ = {};
 /* owner 2026-11-15 (PF8 p): Easy no longer slips at random (it skipped lethal attacks and read as losing on purpose); Easy = the legacy CPU without the smart layer.
    G.cpuRev (rules revision, kept in records): 1 = before 2026-11-15 (Easy slips, legacy guard without lethal defence), 2 = v0.237.0, 3 = the human Brave stay prompt (BRAVE_STAY), 4 = Imagine Brave rules (isImagine, 06b-brave.js), 5 = Imagine side choice (askBraveSide), 6 = both players' triggers of one moment in one pool (fireFxBoth), 7 = the Hard level looks ahead before it attacks (09d).
+   8 = the smart CPU attacks as a group, keeps a reserve blocker, plays dear Nexuses, levels them and exhausts its weakest Spirit (2026-12-23).
    A record without cpuRev replays as 1, so old records replay as they were played. */
 const cpuSlips = p => !!(G && G.cpuRev < 2 && G.lvl === 'easy' && p.cpu && p.key === 'opponent' && rng() < 0.3);
 /* DECISION AUDIT (2026-11-29, Aegis function E4): a debug switch that records why the CPU chose what it chose. cpuAuditOn(true) starts a log;
@@ -127,6 +133,7 @@ function cpuAttackChoice(p) {
   if (ready.length <= keep) return null;
   let best = null; const aud = CPU_AUDIT ? [] : null;
   for (const a of ready) { const sc = cpuAttackScore(p, a, W); if (aud) aud.push({ x: a, sc }); if (sc > 0 && (!best || sc > best.sc)) best = { a, sc }; }
+  if (!best && smartRev8(p)) { const s = smartSwarm(p, ready, keep, W); if (s) best = { a: s, sc: 0 }; }
   if (aud) auditPush('attack', p, best && best.a, false, aud);
   return best ? best.a : null;
 }

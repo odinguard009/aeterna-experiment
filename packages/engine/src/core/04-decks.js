@@ -194,7 +194,7 @@ function loadPrebuilt(id) {
   PLAYER_DECK = cleanDeck(d.cards); if (SLOTS[ACTIVE_SLOT].name.startsWith('Deck ')) SLOTS[ACTIVE_SLOT].name = d.name.slice(0, 24); SLOTS[ACTIVE_SLOT].key = d.key || null; saveDeck(); return true;
 }
 let CPU_DECK_NAME = '', CPU_KEY = null;                 // CPU_KEY: the CPU seat's Key Card, resolved with the deck pick (v0.103.0)
-function cpuDeckFor(format) {                          // the CPU deck: the chosen one when legal in this format, else a random legal prebuilt deck
+function cpuDeckFor(format, seed) {                          // the CPU deck: the chosen one when legal in this format, else a random legal prebuilt deck
   const sel = SETTINGS.cpuDeck;
   if (sel === 'mine') { CPU_DECK_NAME = 'Mirror of ' + SLOTS[ACTIVE_SLOT].name; CPU_KEY = keyOfDeck(PLAYER_DECK, SLOTS[ACTIVE_SLOT] && SLOTS[ACTIVE_SLOT].key) || pickKey(PLAYER_DECK); return Object.assign({}, PLAYER_DECK); }
   /* Format legality comes from the cards themselves: a Standard deck is legal in Eternal and may serve as the Eternal CPU
@@ -205,7 +205,8 @@ function cpuDeckFor(format) {                          // the CPU deck: the chos
   const want = sel === 'random-eternal' ? 'eternal' : 'standard';   // v0.216 UI: "Random legal Eternal deck" / "Random legal Standard deck"; plain 'random' stays Standard
   let legal = PREBUILT.filter(d => usable(d) && !d.hidden && d.id !== 'train' && prebuiltFmt(d) === want);
   if (!legal.length) legal = PREBUILT.filter(d => usable(d) && !d.hidden && d.id !== 'train' && prebuiltFmt(d) === 'standard');   // Standard match + Eternal pick: Eternal decks are illegal, fall back      // the random pick only takes listed decks (hidden fixtures and the training deck stay selectable by id)
-  const d = legal.length ? legal[Math.floor(rng() * legal.length)] : PREBUILT[0];
+  // a match passes its seed: the pick must not draw from the match stream, or a replay (which passes the deck) would shuffle differently
+  const d = legal.length ? legal[seed != null ? (seed >>> 4) % legal.length : Math.floor(rng() * legal.length)] : PREBUILT[0];
   CPU_DECK_NAME = d.name; CPU_KEY = keyOfDeck(d.cards, d.key); return d.cards;
 }
 

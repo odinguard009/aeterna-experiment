@@ -12,12 +12,12 @@ function cpuLevelUp(p) {
   const keep = cpuPolicy(p).flashKeep(p);
   for (let g = 0; g < 30 && p.reserve.n > keep; g++) {
     let best = null;
-    for (const f of p.spirits) {
-      const k = lvIndex(f), L = CARDS[f.id].levels;
+    for (const f of smartRev8(p) ? p.spirits.concat(p.nexus) : p.spirits) {      // cpuRev 8: Nexuses level too, after the Spirits
+      const k = lvIndex(f), L = CARDS[f.id].levels || [];
       if (!L[k] || k + 1 >= L.length) continue;
       const need = L[k + 1].cores - totalCores(f);
       if (need <= 0 || need > p.reserve.n - keep) continue;
-      const ratio = (L[k + 1].bp - L[k].bp) / need + cpuPolicy(p).levelFlip(p, f, L[k + 1].bp - L[k].bp);
+      const gain = (L[k + 1].bp || 0) - (L[k].bp || 0), ratio = gain / need + (p.nexus.includes(f) ? 0 : cpuPolicy(p).levelFlip(p, f, gain));
       if (!best || ratio > best.ratio) best = { f, need, ratio };
     }
     if (!best) break;
