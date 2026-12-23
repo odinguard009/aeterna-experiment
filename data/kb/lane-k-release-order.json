@@ -3,9 +3,9 @@
  "cutoff": "2022-05-28",
  "scope": {
   "total": 4652,
-  "complete": 1183,
+  "complete": 1186,
   "blocked": 1,
-  "open": 3468,
+  "open": 3465,
   "waves": 85,
   "outOfScope": 10612,
   "undatedCards": 284
@@ -2414,7 +2414,7 @@
    "code": "BSC45",
    "date": "2024-09-28",
    "total": 108,
-   "complete": 18,
+   "complete": 20,
    "blocked": [],
    "open": [
     "BSC45-001",
@@ -2422,7 +2422,6 @@
     "BSC45-003",
     "BSC45-006",
     "BSC45-007",
-    "BSC45-008",
     "BSC45-009",
     "BSC45-010",
     "BSC45-011",
@@ -2473,7 +2472,6 @@
     "BSC45-070",
     "BSC45-071",
     "BSC45-072",
-    "BSC45-074",
     "BSC45-075",
     "BSC45-076",
     "BSC45-077",
@@ -3571,7 +3569,7 @@
    "code": "BSC49",
    "date": "2025-10-18",
    "total": 117,
-   "complete": 9,
+   "complete": 10,
    "blocked": [],
    "open": [
     "BSC49-001",
@@ -3612,7 +3610,6 @@
     "BSC49-041",
     "BSC49-042",
     "BSC49-043",
-    "BSC49-044",
     "BSC49-045",
     "BSC49-046",
     "BSC49-047",

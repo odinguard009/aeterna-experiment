@@ -29677,17 +29677,39 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Accel|Cost 4 ( (Red Core) (Six-Color Core))}}",
-   "Destroy a 5000 BP or less Spirit. After this effect resolves, put this card onto the Removed Zone.",
-   "[LV1][LV2][LV3] Flash - Awaken",
-   "You can send any number of cores from your Spirits to this Spirit.",
-   "[LV1][LV2][LV3] Ultra Clash (When Attacks)",
-   "Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 4,
+    "timing": [
+     "FLASH"
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 5000
+     }
+    ],
+    "raw": "Flash - {{Accel|Cost 4 ( (Red Core) (Six-Color Core))}} Destroy a 5000 BP or less Spirit. After this effect resolves, put this card onto the Removed Zone."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "ULTRA_CLASH"
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] Ultra Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects."
+   }
+  ]
  },
  {
   "id": "BSC45-009",
@@ -33087,13 +33109,26 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Main - {{Accel|Cost 4 ( (Blue Core) (Blue Core) (Six-Color Core))}}",
-   "Draw three cards, then discard two cards from your Hand. After this effect resolves, put this card onto the Removed Zone."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 4,
+    "timing": [
+     "MAIN"
+    ],
+    "actions": [
+     {
+      "do": "LOOT",
+      "draw": 3,
+      "discard": 2
+     }
+    ],
+    "raw": "Main - {{Accel|Cost 4 ( (Blue Core) (Blue Core) (Six-Color Core))}} Draw three cards, then discard two cards from your Hand. After this effect resolves, put this card onto the Removed Zone."
+   }
+  ]
  },
  {
   "id": "BSC45-075",

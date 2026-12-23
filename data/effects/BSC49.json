@@ -215,6 +215,45 @@
   ]
  },
  {
+  "id": "BSC49-044",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 3,
+    "timing": [
+     "FLASH"
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costIn": [
+       3,
+       4
+      ],
+      "noFx": true
+     }
+    ],
+    "raw": "Flash - {{Accel|Cost 3 ( (Blue Core) (Red Core))}} Destroy an opposing Cost 3/4 Spirit, and the effects of the target destroyed by this effect can't activate. After this effect resolves, put this card onto the Removed Zone."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "colors": [
+     "red"
+    ],
+    "symbol": true,
+    "color": true,
+    "raw": "[LV1][LV2] This Spirit's symbol and color are also treated as Red."
+   }
+  ]
+ },
+ {
   "id": "BSC49-051",
   "brave": {
    "bp": 4000,
