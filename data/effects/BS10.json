@@ -238,7 +238,8 @@
      {
       "do": "EXHAUST_OPP",
       "n": 3,
-      "nexus": true
+      "nexus": true,
+      "upTo": true
      }
     ],
     "raw": "[LV1][LV2] (When Destroyed) Exhaust up to a total of three opposing Spirits/Nexuses."

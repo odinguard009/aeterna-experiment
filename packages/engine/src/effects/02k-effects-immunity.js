@@ -24,9 +24,11 @@ const camouBlocks = (owner, t, c) => !!c.src && !!CARDS[c.src.id] && CARDS[c.src
    A source whose text names Spirits and never an Ultimate, a card or a core on the Field can't pick an Ultimate. v0.258: a card that names both
    is judged by the resolving effect's own sentence (`raw`), so only its Spirit-only effects skip Ultimates. */
 const ultFree = t => !/Ultimate|opposing card|opposing Field|opposing core|cards? on (your |the )?Field|cores? on (your |the )?Field/i.test(t);
-const oppSpiritText = t => { const q = t.replace(/[^.\n]*\b(?:unaffected|by opposing)\b[^.\n]*effects[^.\n]*/gi, '');      // "by opposing Spirit/Ultimate effects" names sources, not targets
-  return /opposing (?:(?!Zone|Life|Hand|Deck|Trash|\bthis\b|\byour?\b)[^.\n]){0,60}?Spirit/i.test(q) && ultFree(q); };
-const ownSpiritText = t => /your [^.\n]{0,60}?Spirit/i.test(t) && ultFree(t);
+const bareSpirit = t => t.replace(/\bthis (?:\w+ )?Spirit\b|\bSpirits? cards?\b/gi, '-');      // the source itself and cards in a Hand / Trash are no targets
+const ANY_SPIRIT = /(?:\bopposing|\ban?|\bone|\bevery|\ball|\btwo|\bthree) (?:(?!Zone|Life|Hand|Deck|Trash|\byour\b)[^.\n]){0,60}?Spirit/i;
+const oppSpiritText = t => { const q = bareSpirit(t.replace(/[^.\n]*\b(?:unaffected|by opposing)\b[^.\n]*effects[^.\n]*/gi, ''));      // "by opposing Spirit/Ultimate effects" names sources, not targets
+  return ANY_SPIRIT.test(q) && ultFree(q); };
+const ownSpiritText = t => { const q = bareSpirit(t); return (/your [^.\n]{0,60}?Spirit|Spirits? you control/i.test(q) || /(?:\ban?|\bone) (?:(?!opposing|Zone|Life|Hand|Deck|Trash)[^.\n]){0,60}?Spirit/i.test(q)) && ultFree(q); };
 const textMemo = new Map();
 const cardSays = (test, id) => { const k = test.name + id; let v = textMemo.get(k); if (v === undefined) { v = test((CARDS[id] && CARDS[id].desc) || ''); textMemo.set(k, v); } return v; };
 const spiritOnly = (id, raw) => cardSays(oppSpiritText, id) || (!!raw && oppSpiritText(raw));

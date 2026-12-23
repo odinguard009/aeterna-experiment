@@ -33,7 +33,7 @@
       }
      }
     ],
-    "raw": "Your counter +1. Then, put a core from the Void to any of your Spirits. When summoned from the deck, this effect puts +1 core to Spirits."
+    "raw": "[LV1][LV2] (When Summoned) Your counter +1. Then, put a core from the Void to any of your Spirits. When summoned from the deck, this effect puts +1 core to Spirits."
    },
    {
     "trigger": "STATIC",
@@ -41,7 +41,6 @@
      2
     ],
     "actions": [],
-    "raw": "This Spirit gains +5000 BP.",
     "bp": 5000,
     "to": "self",
     "attackingOnly": true
@@ -68,7 +67,6 @@
       "n": 1
      }
     ],
-    "raw": "Once per turn, your counter +1. Then, exhaust an opposing Spirit.",
     "once": true,
     "onceKey": "CB34-032"
    },
@@ -88,7 +86,6 @@
       "n": 1
      }
     ],
-    "raw": "Once per turn, your counter +1. Then, exhaust an opposing Spirit.",
     "once": true,
     "onceKey": "CB34-032"
    }
@@ -222,7 +219,7 @@
       ]
      }
     ],
-    "raw": "By discarding an \"Orphnoch\"/\"Faiz\"/\"Kaixa\"/\"Delta\"-named card from your Hand, increase the amount of cards you draw by +2. This effect doesn't stack.",
+    "raw": "[LV1][LV2] (Your Draw Step) By discarding an \"Orphnoch\"/\"Faiz\"/\"Kaixa\"/\"Delta\"-named card from your Hand, increase the amount of cards you draw by +2. This effect doesn't stack.",
     "optional": true,
     "noStack": true,
     "if": {
@@ -235,7 +232,6 @@
      2
     ],
     "actions": [],
-    "raw": "This Nexus' color and symbol are also treated as Red.",
     "flag": "ALSO_TREATED",
     "to": "self",
     "colors": [

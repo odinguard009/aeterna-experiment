@@ -47,7 +47,9 @@ export function packBlob(cards) {
 
 // What the game ships of a card: maintainer-only fields are dropped (`note`, and `raw` on each effect: tools/effect_raw.py).
 export function shipCard({ note, ...c }) {
-  return c.effects && c.effects.some((e) => 'raw' in e) ? { ...c, effects: c.effects.map(({ raw, ...e }) => e) } : c;
+  // v0.259: a card that also names Ultimates keeps the sentence of its Spirit-only effects (the engine judges those effects by it)
+  const keep = (e) => /Ultimate/i.test(c.text || '') && /Spirit/.test(e.raw || '') && !/Ultimate/i.test(e.raw || '');
+  return c.effects && c.effects.some((e) => 'raw' in e) ? { ...c, effects: c.effects.map((e) => { if (keep(e)) return e; const { raw, ...rest } = e; return rest; }) } : c;
 }
 
 // The joined game script of the given parts, with the card pack and the token cards filled in.

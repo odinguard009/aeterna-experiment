@@ -195,7 +195,8 @@
      1,
      2,
      3
-    ]
+    ],
+    "raw": "[LV1][LV2][LV3] For each Spirit you control, all your Spirits gain +1000 BP."
    },
    {
     "trigger": "ATTACKS",
@@ -208,7 +209,8 @@
       "do": "DESTROY",
       "nexus": true
      }
-    ]
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing Nexus."
    }
   ],
   "burst": {
@@ -236,7 +238,8 @@
       "n": 1
      }
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV1][LV2] (When Destroyed) You can draw a card."
    },
    {
     "trigger": "ATTACKS",
@@ -247,7 +250,8 @@
      {
       "do": "CURSE"
      }
-    ]
+    ],
+    "raw": "[LV2] Curse (When Attacks) Destroy an opposing Spirit that blocked when the battle resolves at the end of battle."
    }
   ]
  },
@@ -517,7 +521,6 @@
       "do": "REFRESH"
      }
     ],
-    "raw": "When either the opposing Hand increases, or cards are placed on the opposing Removed Zone, this Spirit can refresh.",
     "optional": true
    },
    {
@@ -532,7 +535,6 @@
       "do": "REFRESH"
      }
     ],
-    "raw": "When either the opposing Hand increases, or cards are placed on the opposing Removed Zone, this Spirit can refresh.",
     "optional": true
    }
   ]
@@ -552,7 +554,8 @@
       "do": "EXHAUST_OPP",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Exhaust an opposing Spirit."
    },
    {
     "trigger": "ATTACKS",
@@ -565,7 +568,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) Put a core from the Void to this Spirit."
    }
   ]
  },
@@ -591,7 +595,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) During this turn, all your \"Jade Thunder\"/\"Shellman\" family Spirits gain +3000 BP."
    },
    {
     "trigger": "STATIC",
@@ -687,7 +692,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "Flash - {{Accel|Cost 3 ( (White Core) (White Core))}} Refresh an \"Armed Machine\" family Spirit you control. After this effect resolves, put this card face-up onto the Removed Zone."
    }
   ]
  },
@@ -747,7 +753,8 @@
       "do": "REFRESH"
      }
     ],
-    "blockingOnly": true
+    "blockingOnly": true,
+    "raw": "[LV2] (When Blocks) When only the opposing Spirit is destroyed by BP comparison, this Spirit refreshes."
    }
   ]
  },
@@ -763,7 +770,6 @@
      3
     ],
     "actions": [],
-    "raw": "This Spirit is unaffected by opposing Red/Purple/White Spirit/Ultimate/Nexus/Magic effects.",
     "flag": "UNAFFECTED",
     "to": "self",
     "from": {
@@ -815,7 +821,7 @@
       "to": "self"
      }
     ],
-    "raw": "(Once per Turn: Same Name) When your Spirit is blocked, exhaust an opposing non-battling Spirit, and put two cores from the Void to this Spirit.",
+    "raw": "[LV1][LV2] (Your Attack Step) (Once per Turn: Same Name) When your Spirit is blocked, exhaust an opposing non-battling Spirit, and put two cores from the Void to this Spirit.",
     "once": true,
     "sameName": true,
     "onceKey": "BSC42-045",
@@ -833,7 +839,7 @@
       "do": "REFRESH_SPIRIT"
      }
     ],
-    "raw": "Refresh a Spirit you control."
+    "raw": "[LV2] (When Destroyed) Refresh a Spirit you control."
    }
   ]
  },
@@ -858,7 +864,8 @@
       ]
      }
     ],
-    "alsoBlocks": true
+    "alsoBlocks": true,
+    "raw": "[LV1][LV2][LV3] (When Attacks/Blocks) At the end of battle, destroy this Spirit."
    },
    {
     "trigger": "DESTROYED",
@@ -871,7 +878,8 @@
       "n": 1
      }
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV3] (When Destroyed) You can draw a card."
    }
   ]
  },
@@ -890,7 +898,8 @@
       "do": "BP_MINUS",
       "n": 3000
      }
-    ]
+    ],
+    "raw": "Flash - {{Accel|Cost 1}} During this turn, give an opposing Spirit -3000 BP. After this effect resolves, put this card face-up onto the Removed Zone."
    },
    {
     "trigger": "ALLY_DIED",
@@ -910,7 +919,8 @@
      "costIn": [
       2
      ]
-    }
+    },
+    "raw": "[LV1][LV2][LV3] When your Cost 2 Spirits are destroyed, you can draw a card."
    }
   ]
  },
@@ -1007,7 +1017,8 @@
       "anyType": true
      }
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV1][LV2] (When Summoned) You can return a Magic card from your Trash to the Hand."
    }
   ],
   "burst": {
@@ -1035,7 +1046,8 @@
       "n": 3000,
       "to": "pick"
      }
-    ]
+    ],
+    "raw": "Flash - {{Accel|Cost 1}} During this turn, give a Spirit +3000 BP. After this effect resolves, put this card face-up onto the Removed Zone."
    },
    {
     "trigger": "SUMMONED",
@@ -1048,7 +1060,8 @@
       "do": "CRUSH",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Discard a card from the opposing decktop."
    }
   ]
  },

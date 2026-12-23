@@ -12902,7 +12902,8 @@
       "do": "DESTROY",
       "n": 3,
       "bpLe": 7000,
-      "bpCounter": 1000
+      "bpCounter": 1000,
+      "upTo": true
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Summoned) You can destroy up to three opposing 7000 BP or less Spirit. For each counter you have, increase the limit of this \"BP Destruction effect\" by +1000."
@@ -16120,7 +16121,8 @@
      {
       "do": "DESTROY",
       "costLe": 3,
-      "n": 3
+      "n": 3,
+      "upTo": true
      },
      {
       "do": "VOID_TO_CARD",
@@ -16143,7 +16145,8 @@
      {
       "do": "DESTROY",
       "costLe": 3,
-      "n": 3
+      "n": 3,
+      "upTo": true
      },
      {
       "do": "VOID_TO_CARD",
@@ -29013,7 +29016,8 @@
       "costLe": 4
      }
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV1][LV2] (When Attacks) You can discard a Cost 4 or less Magic card on the opposing Field."
    },
    {
     "trigger": "ATTACKS",
@@ -29029,7 +29033,8 @@
     "if": {
      "selfSoul": true,
      "handLe": 5
-    }
+    },
+    "raw": "[LV2] (When Attacks) If (Soul Core) is on this Spirit, and your Hand is five or less, draw two cards."
    }
   ]
  },
@@ -29197,7 +29202,8 @@
        ]
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) (Once per Turn: Same Name) You can return a \"Homura Toshiie\", or a Red \"Vassal\"/\"Lord\" family Brave card/Magic card, from your Trash to the Hand."
    },
    {
     "trigger": "STATIC",
@@ -34075,7 +34081,7 @@
       "thenDraw": 2
      }
     ],
-    "raw": "You can destroy an opposing 10000 BP or less Spirit, and when destroys, you can draw two cards.",
+    "raw": "[LV1][LV2] (When Summoned) You can destroy an opposing 10000 BP or less Spirit, and when destroys, you can draw two cards.",
     "optional": true
    },
    {
@@ -34097,7 +34103,7 @@
       "rest": "bottom"
      }
     ],
-    "raw": "You can reveal three cards from your decktop. Among them, add a \"Astral Soul\"/ \"Astral Deity\"/ \"Galaxian\" family card to the Hand. Return any remaining cards to the deckbottom.",
+    "raw": "[LV2] (When Attacks) You can reveal three cards from your decktop. Among them, add a \"Astral Soul\"/ \"Astral Deity\"/ \"Galaxian\" family card to the Hand. Return any remaining cards to the deckbottom.",
     "optional": true
    }
   ]
@@ -34251,7 +34257,8 @@
     ],
     "if": {
      "oppTurn": false
-    }
+    },
+    "raw": "[LV2] True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate."
    }
   ]
  },
@@ -34945,7 +34952,6 @@
       "orReserve": true
      }
     ],
-    "raw": "You can put a core from the Void to your Spirit/Reserve.",
     "optional": true
    },
    {
@@ -34962,7 +34968,6 @@
       "orReserve": true
      }
     ],
-    "raw": "You can put a core from the Void to your Spirit/Reserve.",
     "optional": true
    }
   ],
@@ -35185,8 +35190,7 @@
      "red"
     ],
     "symbol": true,
-    "color": true,
-    "raw": "[LV1][LV2] This Spirit's color and symbol are also treated as Red."
+    "color": true
    }
   ]
  },
@@ -35290,7 +35294,8 @@
      }
     ],
     "optional": true,
-    "alsoBlocks": true
+    "alsoBlocks": true,
+    "raw": "[LV1][LV2] (When Attacks/Blocks) You can put a core from the Void to this Spirit."
    },
    {
     "trigger": "STATIC",
@@ -35521,8 +35526,7 @@
       "Spirit",
       "Magic"
      ]
-    },
-    "raw": "[LV1][LV2][LV3] This Spirit is unaffected by opposing Spirit/Magic effects."
+    }
    },
    {
     "trigger": "OPP_ATTACKS",
@@ -36033,8 +36037,7 @@
      "red"
     ],
     "symbol": true,
-    "color": true,
-    "raw": "[LV1][LV2] This Spirit's symbol and color are also treated as Red."
+    "color": true
    }
   ]
  },
@@ -36562,7 +36565,8 @@
       "n": 1
      }
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV1] (When Summoned) You can draw a card."
    },
    {
     "trigger": "ATTACKS",
@@ -36572,7 +36576,8 @@
       "do": "DESTROY",
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "raw": "During Brave (When Attacks) Destroy an opposing exhausted Spirit."
    }
   ]
  },
@@ -36674,7 +36679,7 @@
       }
      }
     ],
-    "raw": "You can return an \"Astral Soul\"/\"Astral Deity\"/\"Galaxian\" family Spirit card from your Trash to the Hand.",
+    "raw": "[LV1] (When Summoned) You can return an \"Astral Soul\"/\"Astral Deity\"/\"Galaxian\" family Spirit card from your Trash to the Hand.",
     "optional": true
    },
    {
@@ -36685,7 +36690,7 @@
       "bpLe": 90000
      }
     ],
-    "raw": "When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate.",
+    "raw": "During Brave True-Curse (Your Turn) When this Spirit would leave the Field due to the opponent, destroy an opposing Spirit/Ultimate.",
     "braved": true,
     "if": {
      "oppTurn": false
@@ -37492,7 +37497,8 @@
       ]
      }
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV1][LV2] (When Deployed) You can discard two cards from your decktop. Or, you can draw a card."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -37515,7 +37521,8 @@
     },
     "if": {
      "oppTurn": false
-    }
+    },
+    "raw": "[LV2] (Your Attack Step) When your Purple Spirit attacks, you can send a core from any opposing Spirits to the Reserve."
    }
   ]
  },
@@ -39598,8 +39605,7 @@
      "red"
     ],
     "symbol": true,
-    "color": true,
-    "raw": "[LV1][LV2] This Spirit's color and symbol are also treated as Red."
+    "color": true
    }
   ]
  },
@@ -40005,8 +40011,7 @@
      "red"
     ],
     "symbol": true,
-    "color": true,
-    "raw": "[LV1][LV2][LV3] This Spirit's color and symbol are also treated as Red."
+    "color": true
    },
    {
     "trigger": "STATIC",
@@ -40020,8 +40025,7 @@
      "white"
     ],
     "symbol": true,
-    "color": true,
-    "raw": "[LV3] This Spirit's color and symbol are also treated as Purple/White."
+    "color": true
    }
   ],
   "residual": [

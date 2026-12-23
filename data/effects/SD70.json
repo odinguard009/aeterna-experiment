@@ -23,7 +23,8 @@
       "diffName": true
      }
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add to the Hand a \"S.E.E.S.\"/\"Persona\" family card with a card name different to this Spirit's. Discard any remaining cards."
    }
   ]
  },

@@ -132,6 +132,7 @@ function parseEffects(arr) {
   for (const e of arr) {
     if (!e || typeof e !== 'object' || !FX_TRIGGERS.includes(e.trigger)) return { error: `effect trigger must be one of ${FX_TRIGGERS.join(', ')}` };
     const o = { trigger: e.trigger };
+    if (typeof e.raw === 'string') o.raw = e.raw.slice(0, 600);      // the printed sentence: the Spirit / Ultimate rule reads it (v0.259)
     if (e.lv != null) { if (!Array.isArray(e.lv) || !e.lv.length || e.lv.some(x => !Number.isInteger(x) || x < 1 || x > 6)) return { error: 'effect "lv" must be a list of levels 1-6' }; o.lv = e.lv.slice(); }
     if (e.caSrc != null) { if (e.caSrc !== true) return { error: 'effect "caSrc" must be true (Contract Pre-Advent: also an effect of the Spirit that Contract Advented onto this card)' }; o.caSrc = true; }
     if (e.oc != null) { if (e.oc !== true) return { error: 'effect "oc" must be true ([During OC], needs the card\'s "overCount")' }; o.oc = true; }

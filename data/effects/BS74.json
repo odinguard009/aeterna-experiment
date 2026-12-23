@@ -717,7 +717,8 @@
       "do": "DESTROY",
       "n": 3,
       "bpLe": 7000,
-      "bpCounter": 1000
+      "bpCounter": 1000,
+      "upTo": true
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Summoned) You can destroy up to three opposing 7000 BP or less Spirit. For each counter you have, increase the limit of this \"BP Destruction effect\" by +1000."
@@ -2250,7 +2251,8 @@
      {
       "do": "DESTROY",
       "costLe": 3,
-      "n": 3
+      "n": 3,
+      "upTo": true
      },
      {
       "do": "VOID_TO_CARD",
@@ -2273,7 +2275,8 @@
      {
       "do": "DESTROY",
       "costLe": 3,
-      "n": 3
+      "n": 3,
+      "upTo": true
      },
      {
       "do": "VOID_TO_CARD",

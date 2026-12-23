@@ -38,3 +38,9 @@ test('a resolving Spirit effect sees an Ultimate as out of reach, not a Spirit',
   assert.deepEqual(await run(`const u = put(O, ult, 5), s = put(O, 'CB28-RV011', 1); FX_CUR = { p: P, opp: O, src: mkInst('CB28-RV011'), ctx: {} };
     const r = [fxImmune(O, u), fxImmune(O, s)]; FX_CUR = null; return JSON.stringify(r.concat(fxImmune(O, u)));`), [true, false, false]);
 });
+// v0.259: wording without "opposing" or "your" ("Destroy a 5000 BP or less Spirit", "a Spirit you control") is Spirit-only too.
+test('"a Spirit" wording does not reach an Ultimate on either side', async () => {
+  assert.deepEqual(await run(`const u = put(O, ult, 5), m = put(P, ult, 5);
+    const L = (id, t) => FX_ACTIONS.DESTROY.cands({ p: P, opp: O, src: mkInst(id), raw: (CARDS[id].effects.find(e => e.trigger === t) || {}).raw, ctx: {} }, { do: 'DESTROY', bpLe: 99000 }).includes(u);
+    return JSON.stringify([L('BSC45-008', 'ACCEL'), L('BSC42-009', 'ATTACKS'), notForUlt(mkInst('CB25-026'), m), notForUlt(mkInst('BS72-054'), m)]);`), [false, false, true, false]);
+});

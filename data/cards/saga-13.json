@@ -14889,7 +14889,8 @@
        "hasNameAny": "The PartnerWolf Lampo"
       }
      }
-    ]
+    ],
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to this Spirit. Also, if you control any \"The PartnerWolf Lampo\", including being pre-advent, heavy exhaust two opposing Spirits."
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -14905,7 +14906,8 @@
       "do": "LIFE_TO_RESERVE",
       "n": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) While you have six counters or more, when this Spirit's attack reduces the opposing Life, send an opposing Life to the Reserve."
    }
   ]
  },
@@ -18525,7 +18527,8 @@
       "family": "Blood Crystal",
       "cores": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (When Attacks) You can discard a card from the decktop. If that's a \"Blood Crystal\" family card, send a core from any opposing Spirit to the Reserve."
    }
   ]
  },
@@ -25076,7 +25079,8 @@
     ],
     "if": {
      "step": "ATTACK"
-    }
+    },
+    "raw": "[LV1][LV2] Flash - (Either Attack Step) By exhausting this Nexus, return an opposing 5000 BP or less Spirit to the Hand."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -25103,7 +25107,8 @@
     },
     "if": {
      "oppTurn": false
-    }
+    },
+    "raw": "[LV2] (Your Attack Step) When your \"Monochrome Fantasia\" Spirit attacks, put a core from the Void to any of your “Diva” family Spirits."
    }
   ]
  },
@@ -33981,7 +33986,8 @@
       ]
      }
     ],
-    "optional": true
+    "optional": true,
+    "raw": "[LV1][LV2] (When Attacks) By destroying an opposing Spirit with one core or less on it, draw a card."
    }
   ]
  },
@@ -37454,8 +37460,7 @@
     "colors": [
      "red"
     ],
-    "symbol": true,
-    "raw": "[LV1][LV2] This Spirit's symbol is also treated as Red."
+    "symbol": true
    }
   ]
  },

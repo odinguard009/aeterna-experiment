@@ -1638,7 +1638,8 @@
     "actions": [
      {
       "do": "EXHAUST_OPP",
-      "n": 2
+      "n": 2,
+      "upTo": true
      }
     ],
     "raw": "[LV1][LV2] (When Destroyed) Exhaust up to two Spirits."

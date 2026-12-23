@@ -986,8 +986,7 @@
       "pay": false,
       "rest": "trash"
      }
-    ],
-    "raw": "[LV1][LV2] (Opposing Attack Step) When your Life is reduced by the opponent, you can reveal a card from your decktop. If that card is a Red \"God-King\"/\"Ten Crown\" family Spirit card, you can summon it without paying the cost. Discard any remaining cards."
+    ]
    },
    {
     "trigger": "ALLY_BLOCKED",
@@ -1006,8 +1005,7 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": false
-    },
-    "raw": "[LV2] (Your Attack Step) When your Spirit is blocked, draw a card."
+    }
    }
   ],
   "fxComplete": true

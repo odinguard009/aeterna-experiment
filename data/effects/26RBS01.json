@@ -4581,7 +4581,8 @@
      {
       "do": "EXHAUST_OPP",
       "n": 3,
-      "costLe": 3
+      "costLe": 3,
+      "upTo": true
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) You can target up to three opposing Cost 3 or less Spirits. Exhaust them."

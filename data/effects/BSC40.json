@@ -27,7 +27,8 @@
     ],
     "if": {
      "step": "ATTACK"
-    }
+    },
+    "raw": "[LV1][LV2] Flash - (Either Attack Step) By exhausting this Nexus, return an opposing 5000 BP or less Spirit to the Hand."
    },
    {
     "trigger": "ALLY_ATTACKS",
@@ -54,7 +55,8 @@
     },
     "if": {
      "oppTurn": false
-    }
+    },
+    "raw": "[LV2] (Your Attack Step) When your \"Monochrome Fantasia\" Spirit attacks, put a core from the Void to any of your “Diva” family Spirits."
    }
   ]
  }

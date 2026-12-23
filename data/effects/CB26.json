@@ -40,8 +40,7 @@
     "colors": [
      "red"
     ],
-    "symbol": true,
-    "raw": "[LV1][LV2] This Spirit's symbol is also treated as Red."
+    "symbol": true
    }
   ]
  },
