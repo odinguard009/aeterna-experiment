@@ -4,6 +4,16 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.254.0
+- Lane: U/I (CPU and animation audit)
+- **New:** Run (Draft) mode on the Play page: seven opponents in a row; after each win pick one of three complete cards; one loss ends the run. The deck slots are not touched.
+- **CPU:** attacks as a group past one big blocker; in Standard, keeps a blocker for a Spirit you may still summon when it is at low Life; plays Nexuses that cost 3 or more; exhausts its weakest Spirit to pay. Old records and replays keep the old rules (match hashes equal to the previous version).
+- **Changed:** the default CPU deck is now a random legal deck (a saved old default is moved to it once).
+- **Animation:** cues speed up when the picture falls behind the game; sounds and questions wait for the animation that led to them.
+- **Fixed:** a match against a random CPU deck replayed with a different shuffle.
+- **Fixed:** a turn-long effect lock could outlast the turn.
+- **Cards:** 6 more cards complete (BS61-BS64).
+
 ## v0.253.5
 - Lane: U/I (card audit)
 - **Fixed:** "until your next Start Step, the effects of every opposing Nexus can't activate" only stopped the opposing Nexus's activated abilities; its other effects kept working. All of them now stop (BS60-049, BS75-043, and the soul magic lock).

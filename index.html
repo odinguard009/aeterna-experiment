@@ -3703,8 +3703,8 @@ function bindHost(h) {
    type: 'Spirit' | 'Nexus' | 'Magic'      symbol: card color     symbols: number of symbols
    reduction: {color: n}         levels: [{cores, bp}]  (Nexus levels have no bp)
    --------------------------------------------------------------------- */
-const VERSION = '0.253.5';
-const ENGINE_FP = 'af99b58b4ced';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
+const VERSION = '0.254.0';
+const ENGINE_FP = 'c554cd5cf6c9';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
 const CARDS = {};
 function defCard(o) {
   CARDS[o.id] = Object.assign({ type: 'Spirit', reduction: {}, symbols: 1, families: [], keywords: [], implemented: true, desc: 'Vanilla test card (no effect).', block: 'A' }, o);
@@ -8042,7 +8042,7 @@ FX_ACTIONS.EXHAUST_OWN = {
   cands: (c, a) => c.p.spirits.filter(s => !s.exhausted && fxMatch(CARDS[s.id], a.match)),
   can: (c, a) => FX_ACTIONS.EXHAUST_OWN.cands(c, a).length > 0,
   run: async (c, a) => {
-    const L = FX_ACTIONS.EXHAUST_OWN.cands(c, a), t = L.length ? await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap one of your Spirits to exhaust.`) : null;
+    const L = FX_ACTIONS.EXHAUST_OWN.cands(c, a), t = L.length && smartRev8(c.p) ? L.slice().sort((x, y) => bpOf(x) - bpOf(y))[0] : L.length ? await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap one of your Spirits to exhaust.`) : null;
     if (!t) { c.ctx.did = false; return; }
     t.exhausted = true; log(`${CARDS[t.id].name} is exhausted.`);
   } };
@@ -11708,7 +11708,7 @@ function loadPrebuilt(id) {
   PLAYER_DECK = cleanDeck(d.cards); if (SLOTS[ACTIVE_SLOT].name.startsWith('Deck ')) SLOTS[ACTIVE_SLOT].name = d.name.slice(0, 24); SLOTS[ACTIVE_SLOT].key = d.key || null; saveDeck(); return true;
 }
 let CPU_DECK_NAME = '', CPU_KEY = null;                 // CPU_KEY: the CPU seat's Key Card, resolved with the deck pick (v0.103.0)
-function cpuDeckFor(format) {                          // the CPU deck: the chosen one when legal in this format, else a random legal prebuilt deck
+function cpuDeckFor(format, seed) {                          // the CPU deck: the chosen one when legal in this format, else a random legal prebuilt deck
   const sel = SETTINGS.cpuDeck;
   if (sel === 'mine') { CPU_DECK_NAME = 'Mirror of ' + SLOTS[ACTIVE_SLOT].name; CPU_KEY = keyOfDeck(PLAYER_DECK, SLOTS[ACTIVE_SLOT] && SLOTS[ACTIVE_SLOT].key) || pickKey(PLAYER_DECK); return Object.assign({}, PLAYER_DECK); }
   /* Format legality comes from the cards themselves: a Standard deck is legal in Eternal and may serve as the Eternal CPU
@@ -11719,7 +11719,7 @@ function cpuDeckFor(format) {                          // the CPU deck: the chos
   const want = sel === 'random-eternal' ? 'eternal' : 'standard';   // v0.216 UI: "Random legal Eternal deck" / "Random legal Standard deck"; plain 'random' stays Standard
   let legal = PREBUILT.filter(d => usable(d) && !d.hidden && d.id !== 'train' && prebuiltFmt(d) === want);
   if (!legal.length) legal = PREBUILT.filter(d => usable(d) && !d.hidden && d.id !== 'train' && prebuiltFmt(d) === 'standard');   // Standard match + Eternal pick: Eternal decks are illegal, fall back      // the random pick only takes listed decks (hidden fixtures and the training deck stay selectable by id)
-  const d = legal.length ? legal[Math.floor(rng() * legal.length)] : PREBUILT[0];
+  const d = legal.length ? legal[seed != null ? (seed >>> 4) % legal.length : Math.floor(rng() * legal.length)] : PREBUILT[0];
   CPU_DECK_NAME = d.name; CPU_KEY = keyOfDeck(d.cards, d.key); return d.cards;
 }
 
@@ -11729,10 +11729,11 @@ function cpuDeckFor(format) {                          // the CPU deck: the chos
 /* ---- settings (saved in this browser) ---- */
 const SET_KEY = 'bse.settings.v1';
 const PAY_DEFAULT = 'manual';      // new players pay by hand; the test copy of the game (tests/unit/lib/game.mjs) switches this to 'auto'
-const SETTINGS = Object.assign({ speed: 'normal', sound: false, cpuDeck: 'std03' }, (() => { try { const o = JSON.parse(localStorage.getItem(SET_KEY)); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } })());
+const SETTINGS = Object.assign({ speed: 'normal', sound: false, cpuDeck: 'random' }, (() => { try { const o = JSON.parse(localStorage.getItem(SET_KEY)); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } })());
 const SPEEDS = { slow: 2.4, normal: 1.25, fast: 0.55, instant: 0.08 };   // 2026-11-09 owner: Slow was still too fast (1.8 / 1 / .45 before)   // v0.138.0: every pause (CPU thinking, steps) and every animation scales by this factor
 if (!SPEEDS[SETTINGS.speed]) SETTINGS.speed = 'normal';
 SETTINGS.sound = SETTINGS.sound === true;
+if (!SETTINGS.deckMig) { SETTINGS.deckMig = 1; if (SETTINGS.cpuDeck === 'std03') SETTINGS.cpuDeck = 'random'; }
 function saveSettings() { try { localStorage.setItem(SET_KEY, JSON.stringify(SETTINGS)); } catch (e) { /* blocked */ } }
 let G = null, SESSION = 0, UID = 0, MODAL = null, REPLAY = null;
 const fnv = (h, t) => { let x = h == null ? 2166136261 : h; for (let i = 0; i < t.length; i++) { x ^= t.charCodeAt(i); x = Math.imul(x, 16777619) >>> 0; } return x >>> 0; };   // running hash of the whole log (history keeps only 300 lines)
@@ -13728,7 +13729,11 @@ function cpuEval(p, W = cpuW(p)) {
 /* Main Step: score one card in Hand that cpuCanPlay already accepted (0 or less = do not play) */
 function cpuPlayScore(p, h, W = cpuW(p)) {
   const c = CARDS[h.id], ec = effCost(p, c);
-  if (c.type === 'Nexus') return p.nexus.some(n => n.id === h.id) || ec > 2 ? 0 : 5 * W.nexus - W.coreUse * ec;     // a cheap new Nexus first (old CPU order)
+  if (c.type === 'Nexus') {
+    if (p.nexus.some(n => n.id === h.id)) return 0;
+    if (ec <= 2) return 5 * W.nexus - W.coreUse * ec;                                       // a cheap new Nexus first (old CPU order)
+    return smartRev8(p) && reserveTotal(p) - ec >= smartFlashKeep(p) ? Math.max(0.5, W.nexus - W.coreUse * ec) : 0;
+  }
   if (c.type !== 'Spirit' && c.type !== 'Ultimate') return 0;
   const bp0 = (c.levels[0] && c.levels[0].bp) || 0;
   return W.spirit + W.bp * bp0 / 1000 + W.symbol * (c.symbols || 0) + W.cost * (c.cost || 0) + (c.cost || 0) * 0.05 - W.coreUse * ec;
@@ -13739,6 +13744,7 @@ function cpuPlayScore(p, h, W = cpuW(p)) {
 let FUZZ = {};
 /* owner 2026-11-15 (PF8 p): Easy no longer slips at random (it skipped lethal attacks and read as losing on purpose); Easy = the legacy CPU without the smart layer.
    G.cpuRev (rules revision, kept in records): 1 = before 2026-11-15 (Easy slips, legacy guard without lethal defence), 2 = v0.237.0, 3 = the human Brave stay prompt (BRAVE_STAY), 4 = Imagine Brave rules (isImagine, 06b-brave.js), 5 = Imagine side choice (askBraveSide), 6 = both players' triggers of one moment in one pool (fireFxBoth), 7 = the Hard level looks ahead before it attacks (09d).
+   8 = the smart CPU attacks as a group, keeps a reserve blocker, plays dear Nexuses and exhausts its weakest Spirit (2026-12-23).
    A record without cpuRev replays as 1, so old records replay as they were played. */
 const cpuSlips = p => !!(G && G.cpuRev < 2 && G.lvl === 'easy' && p.cpu && p.key === 'opponent' && rng() < 0.3);
 /* DECISION AUDIT (2026-11-29, Aegis function E4): a debug switch that records why the CPU chose what it chose. cpuAuditOn(true) starts a log;
@@ -13822,6 +13828,7 @@ function cpuAttackChoice(p) {
   if (ready.length <= keep) return null;
   let best = null; const aud = CPU_AUDIT ? [] : null;
   for (const a of ready) { const sc = cpuAttackScore(p, a, W); if (aud) aud.push({ x: a, sc }); if (sc > 0 && (!best || sc > best.sc)) best = { a, sc }; }
+  if (!best && smartRev8(p)) { const s = smartSwarm(p, ready, keep, W); if (s) best = { a: s, sc: 0 }; }
   if (aud) auditPush('attack', p, best && best.a, false, aud);
   return best ? best.a : null;
 }
@@ -13861,12 +13868,28 @@ function setCpuProfile(name, side) {
    --------------------------------------------------------------------- */
 let CPU_LEGACY = {}, SMART_OFF = {};   // SMART_OFF: ablation switches of the benchmark (guard, attack, block, keep, burst, redraw)
 const cpuSmart = p => !!(G && G.smart && p && p.cpu && !CPU_LEGACY[p.key]);
+function smartRev8(p) { return cpuSmart(p) && G.cpuRev >= 8; }
+/* cpuRev 8: no single attack pays past a stronger blocker, but more attackers than blockers may. The defender is assumed to block
+   the attackers with the most symbols and to destroy the most valuable ones; the cheapest attacker goes first to draw the block. */
+function smartSwarm(p, ready, keep, W) {
+  if (SMART_OFF.attack) return null;
+  const o = G.p[other(p.key)], blockers = o.spirits.filter(s => !s.exhausted && !s.noAB), n = blockers.length;
+  const send = ready.filter(s => symOf(s) > 0).sort((a, b) => symOf(b) - symOf(a) || bpOf(b) - bpOf(a)).slice(0, Math.max(0, ready.length - keep));
+  if (!n || send.length <= n) return null;
+  const through = send.slice(n).reduce((t, s) => t + symOf(s), 0), top = Math.max(...blockers.map(bpOf));
+  const lost = send.filter(s => bpOf(s) < top).map(s => unitValue(s, W)).sort((a, b) => b - a).slice(0, n).reduce((t, v) => t + v, 0);
+  if (through < 2 || W.oppLife * lifeLoss(o.life, Math.min(through, o.life)) <= 1.5 * W.risk * W.unit * lost) return null;
+  return send.slice().sort((a, b) => unitValue(a, W) - unitValue(b, W))[0];
+}
 /* (a) defence: the fewest ready blockers so that the symbols left unblocked cannot take my Life (the opponent's best attackers get blocked first) */
 function smartGuardNeed(p) {
   if (SMART_OFF.guard) return legacyGuardNeed(p, cpuW(p));
-  const o = G.p[other(p.key)], n = o.spirits.filter(s => !cantAttack(o, s) && symOf(s) > 0).length, k = lethalGuard(p);
-  if (!o.spirits.length) return 0;
-  return Math.min(n, p.life <= 2 ? Math.max(k, 1) : k);
+  const o = G.p[other(p.key)], sy = o.spirits.filter(s => !cantAttack(o, s)).map(symOf).filter(x => x > 0).sort((a, b) => b - a);
+  if (smartRev8(p) && G.format === 'standard' && o.hand.length && sy.reduce((t, x) => t + x, 0) + 1 >= p.life) sy.push(1);
+  else if (!o.spirits.length) return 0;
+  let k = 0;
+  while (k < sy.length && sy.slice(k).reduce((t, x) => t + x, 0) >= p.life) k++;
+  return Math.min(sy.length, p.life <= 2 ? Math.max(k, 1) : k);
 }
 /* (b) attack only with a positive expected outcome: through no ready blocker, past weaker blockers, or a trade that kills a body worth more */
 function smartAttackScore(p, a, W) {
@@ -15161,7 +15184,7 @@ function aeRibbon(text, opt) {
   const r = document.createElement('div'); opt = opt || {};
   r.className = 'ae-rib' + (opt.cpu ? ' cpu' : '') + (opt.banner ? ' banner' : '');
   r.innerHTML = (opt.eyebrow ? `<span class="ae-rib-e">${esc(opt.eyebrow)}</span>` : '') + `<b>${esc(text)}</b>`;
-  const f = SPEEDS[SETTINGS.speed] || 1, ms = (opt.banner ? 1800 : 1200) * f, cut = aeRibbon.cut;
+  const f = spdF(), ms = (opt.banner ? 1800 : 1200) * f, cut = aeRibbon.cut;
   /* PF9 item 1 (owner 2026-11-15): the ribbon waits for its turn in the cue queue (it used to show at once, over the cues still playing). Revert: show at once, no aeGroup/aeSlot */
   const go = () => { if (aeRibbon.cut !== cut) return; clear(); L.appendChild(r); aeRibbon.t = setTimeout(() => r.remove(), ms);
     if (f !== 1 && r.getAnimations) r.getAnimations().forEach(a => { a.updatePlaybackRate(1 / f); }); };
@@ -15974,17 +15997,17 @@ function playChips(id, list, cur, act) {
   el.innerHTML = list.map(([v, l]) => `<button class="chip${v === cur ? ' on' : ''}" data-a="${act}" data-v="${v}" aria-pressed="${v === cur}">${esc(l)}</button>`).join('');
 }
 let PLAY_MODE = 'cpu';                                  // what Start does: 'cpu' (match), 'watch' (CPU vs CPU) or 'online' (online lobby)
-function playGo() { if (PLAY_MODE === 'watch') startNewGame({ watch: true }); else if (PLAY_MODE === 'online') { switchView('view-online'); renderOnlineLobby(); } else if (PLAY_MODE === 'tag') tagStart(); else if (PLAY_MODE === 'gauntlet') gauntletStart(); else startNewGame(); }
+function playGo() { if (PLAY_MODE === 'watch') startNewGame({ watch: true }); else if (PLAY_MODE === 'online') { switchView('view-online'); renderOnlineLobby(); } else if (PLAY_MODE === 'tag') tagStart(); else if (PLAY_MODE === 'gauntlet') gauntletStart(); else if (PLAY_MODE === 'run') runStart(); else startNewGame(); }
 function renderPlay() {
   if (typeof document === 'undefined' || !$('pl-style')) return;
-  const vsCpu = ['cpu', 'tag', 'gauntlet'].includes(PLAY_MODE);      // owner 2026-11-13: Opponent row, then a separate mode / extra-rules row for vs CPU
+  const vsCpu = ['cpu', 'tag', 'gauntlet', 'run'].includes(PLAY_MODE);      // owner 2026-11-13: Opponent row, then a separate mode / extra-rules row for vs CPU
   playChips('pl-mode', [['cpu', 'vs CPU'], ['online', 'vs Bot'], ['watch', 'CPU vs CPU']], vsCpu ? 'cpu' : PLAY_MODE, 'play-opp');
-  playChips('pl-rule', [['cpu', 'Single match'], ['tag', 'Best of 3 (Tag Battle)'], ['gauntlet', 'Gauntlet']], PLAY_MODE, 'play-mode');
+  playChips('pl-rule', [['cpu', 'Single match'], ['tag', 'Best of 3 (Tag Battle)'], ['gauntlet', 'Gauntlet'], ['run', 'Run (Draft)']], PLAY_MODE, 'play-mode');
   const rw = $('pl-rule-w'); if (rw) rw.hidden = !vsCpu;
   const sl = SLOTS[ACTIVE_SLOT], prof = SETTINGS.cpuRandom ? 'random' : cpuProfileName(null), lvl = SETTINGS.cpuLevel || 'normal', first = SETTINGS.firstTurn || 'coin';
   $('pl-stats').innerHTML = `<span><b>${HISTORY.length}</b> matches played</span>`;
   const sty = PLAY_STYLES.find(x => x[0] === prof) || PLAY_STYLES[0];
-  $('pl-sum').innerHTML = [['Deck', PLAY_MODE === 'tag' ? (TAG_SEL.length ? TAG_SEL.map(i => SLOTS[i].name).join(' + ') : 'Pick two decks') : sl ? sl.name : 'Deck'], ['Opponent', PLAY_MODE === 'watch' ? 'CPU vs CPU' : PLAY_MODE === 'online' ? 'Server bot' : PLAY_MODE === 'tag' ? 'Tag Battle · first to 2' : PLAY_MODE === 'gauntlet' ? GAUNTLET[Math.min(gauntletLoad().next, GAUNTLET.length - 1)].n : sty[1] + ' CPU · ' + cap(lvl)], ['Format', fmtTitle()], ['First Turn', (PLAY_FIRST.find(x => x[0] === first) || PLAY_FIRST[0])[1]], ['Speed', cap(SETTINGS.speed)]].map(([k, v]) => `<div class="sbox"><span>${k}</span><b>${esc(v)}</b></div>`).join('');
+  $('pl-sum').innerHTML = [['Deck', PLAY_MODE === 'run' ? 'Run deck' : PLAY_MODE === 'tag' ? (TAG_SEL.length ? TAG_SEL.map(i => SLOTS[i].name).join(' + ') : 'Pick two decks') : sl ? sl.name : 'Deck'], ['Opponent', PLAY_MODE === 'watch' ? 'CPU vs CPU' : PLAY_MODE === 'online' ? 'Server bot' : PLAY_MODE === 'tag' ? 'Tag Battle · first to 2' : PLAY_MODE === 'run' ? GAUNTLET[(runLoad().run || { stage: 0 }).stage].n : PLAY_MODE === 'gauntlet' ? GAUNTLET[Math.min(gauntletLoad().next, GAUNTLET.length - 1)].n : sty[1] + ' CPU · ' + cap(lvl)], ['Format', fmtTitle()], ['First Turn', (PLAY_FIRST.find(x => x[0] === first) || PLAY_FIRST[0])[1]], ['Speed', cap(SETTINGS.speed)]].map(([k, v]) => `<div class="sbox"><span>${k}</span><b>${esc(v)}</b></div>`).join('');
   $('play-decks').innerHTML = SLOTS.map((x, i) => { if (!dkListed(i)) return ''; const t = deckTotal(x.cards), ok = t && validateDeck(x.cards, FORMAT).ok, top = dkCover(x.cards, x.key || null, x.cover)[0];      // the same cover as the My decks tile (chosen cover, Key Card, key Nexus, most played)
     return `<button class="dbox${(PLAY_MODE === 'tag' ? TAG_SEL.includes(i) : i === ACTIVE_SLOT) ? ' on' : ''}" data-a="play-slot" data-v="${i}" aria-pressed="${PLAY_MODE === 'tag' ? TAG_SEL.includes(i) : i === ACTIVE_SLOT}">${top ? cardFaceHTML(CARDS[top], false) : '<div class="cf"></div>'}<b>${esc(x.name)}</b><small>${t}/40 · ${t ? (ok ? 'legal' : 'not ready') : 'empty'}</small></button>`; }).join('');
   $('pl-style').innerHTML = PLAY_STYLES.map(([v, l, d]) => `<button class="opt${v === prof ? ' on' : ''}" data-a="play-style" data-v="${v}" aria-pressed="${v === prof}"><span><b>${l}</b><span>${d}</span></span></button>`).join('');
@@ -15992,14 +16015,14 @@ function renderPlay() {
   playChips('pl-fmt', [['standard', 'Standard'], ['eternal', 'Eternal']], FORMAT, 'play-fmt');
   playChips('pl-first', PLAY_FIRST, first, 'play-first');
   playChips('pl-speed', PLAY_SPEEDS, SETTINGS.speed, 'play-speed');
-  const gb = $('pl-gauntlet'); if (gb) { gb.hidden = PLAY_MODE !== 'gauntlet'; if (PLAY_MODE === 'gauntlet') gb.innerHTML = '<div class="sec" style="margin:0 0 6px">Gauntlet</div>' + gauntletHTML(); }
+  const gb = $('pl-gauntlet'); if (gb) { gb.hidden = !['gauntlet', 'run'].includes(PLAY_MODE); if (!gb.hidden) gb.innerHTML = PLAY_MODE === 'run' ? '<div class="sec" style="margin:0 0 6px">Run</div>' + runHTML() : '<div class="sec" style="margin:0 0 6px">Gauntlet</div>' + gauntletHTML(); }
   $('pl-hints').setAttribute('aria-pressed', String(SETTINGS.hints !== false));
-  const ok = validateDeck(PLAYER_DECK).ok;
+  const ok = PLAY_MODE === 'run' || validateDeck(PLAYER_DECK).ok;
   document.querySelectorAll('#view-play .pl-start').forEach(b => b.classList.toggle('blocked', !ok));   // still clickable: start explains why
 }
 function playSet(kind, v) {
   if (kind === 'mode') PLAY_MODE = v;
-  else if (kind === 'opp') { if (!(v === 'cpu' && ['tag', 'gauntlet'].includes(PLAY_MODE))) PLAY_MODE = v; }      // vs CPU keeps the chosen mode
+  else if (kind === 'opp') { if (!(v === 'cpu' && ['tag', 'gauntlet', 'run'].includes(PLAY_MODE))) PLAY_MODE = v; }      // vs CPU keeps the chosen mode
   else if (kind === 'style' && v === 'random') { SETTINGS.cpuRandom = true; saveSettings(); }
   else if (kind === 'style' && CPU_PROFILES[v]) { SETTINGS.cpuRandom = false; setCpuProfile(v); }
   else if (kind === 'level' && PLAY_LEVELS.some(x => x[0] === v)) { SETTINGS.cpuLevel = v; saveSettings(); }
@@ -16152,6 +16175,12 @@ function webDecide(seat, d) {
     if (log.length < 400) log.push({ s: seat, kind: d.kind, cpuK: d.cpuK || null });
     return Promise.resolve(cpuAnswer(seat, d));
   }
+  /* 2026-12-23: a question opens after the cues that led to it (before: the Block question came before the attack was seen) */
+  const busy = d && d.kind !== 'action' && animIdle();
+  if (busy) { const s = SESSION; return busy.then(() => (s === SESSION ? askHuman(seat, d) : null)); }
+  return askHuman(seat, d);
+}
+function askHuman(seat, d) {
   switch (d && d.kind) {
     case 'choice':
       if (Array.isArray(d.order) && d.order.length) return webOrder(d);                         // 2026-11-08: the order sheet of simultaneous effects
@@ -16164,7 +16193,7 @@ function webDecide(seat, d) {
     default: return Promise.reject(new Error('unknown decision record: ' + JSON.stringify(d)));
   }
 }
-bindHost({ name: 'web', view: webView, decide: webDecide, hold: k => (k === 'reveal' ? revealHold() : k === 'anim' ? animIdle() : null), log(t) { const k = sfxOf(t); if (k) hapticFor(k); if (SETTINGS.sound) sfx(k); } });
+bindHost({ name: 'web', view: webView, decide: webDecide, hold: k => (k === 'reveal' ? revealHold() : k === 'anim' ? animIdle() : null), log(t) { const k = sfxOf(t); if (k) aeLater(() => { hapticFor(k); if (SETTINGS.sound) sfx(k); }); else if (SETTINGS.sound) sfx(k); } });
 /* ---------------------------------------------------------------------
    REPLAY VIEWER (v0.86.0, phase F4 part 2 = monorepo step M4 rest; formats: packages/engine/src/match/15b-replay.js)
    The last 3 finished matches keep their port record in the match history (Settings). "Watch" re-runs the record in
@@ -16235,7 +16264,13 @@ document.addEventListener('change', e => { const t = /** @type {HTMLInputElement
    them, so the engine and the CPU never slow down. Settings "Animations": Full / Reduced (fades only, no travel) / Off;
    reduced motion turns Full into Reduced; the default is Off under automation (tests) and nothing plays in sims (?sim=1).
    --------------------------------------------------------------------- */
-const spdF = () => SPEEDS[SETTINGS.speed] || 1;     // v0.138.0: Slow 1.8 / Normal 1 / Fast .45 / Instant .08 scales every cue below as it scales the engine's pauses
+const spdF = () => (SPEEDS[SETTINGS.speed] || 1) * aeTickPace();     // v0.138.0: Slow 1.8 / Normal 1 / Fast .45 / Instant .08 scales every cue below as it scales the engine's pauses
+/* 2026-12-23 catch-up: when the queue is behind the board (measured up to 5.8 s), new cues play faster so the picture does not trail the game */
+function aePace() { const lag = AE_END - performance.now(); return lag > 2500 ? 0.4 : lag > 1500 ? 0.6 : 1; }
+let AE_PACE = null;                                 // one factor for one update: delays, durations and slots of its cues must agree
+function aeTickPace() { if (AE_PACE === null) { AE_PACE = aePace(); Promise.resolve().then(() => { AE_PACE = null; }); } return AE_PACE; }
+/** run fn when the cues already queued have played (now when nothing is queued): sound belongs to the picture, not to the engine */
+function aeLater(fn) { const lag = AE_END - performance.now(); if (lag > 20 && !SIM && animMode() !== 'off') setTimeout(fn, lag); else fn(); }
 function animMode() {                              // v0.99 U8a: an explicit choice wins; only Auto (no choice) follows the device's reduced motion
   if (SETTINGS.speed === 'instant') return 'off';  // Instant plays no cue: the board just changes
   const m = SETTINGS.anim;
@@ -18292,6 +18327,7 @@ function deckOfMatchHTML(p) {
 }
 function showGameOver() {
   if (!G) return;
+  if (typeof runOver === 'function') { const t = runOver(); if (t) return t; }      // a stage of a Run
   if (typeof tagOver === 'function') { const t = tagOver(); if (t) return t; }
   if (typeof gauntletOver === 'function') { const t = gauntletOver(); if (t) return t; }      // a game of a Tag Battle: score and next game
   const W = !!G.watch, won = G.winner === 'player', draw = !G.winner;
@@ -19383,11 +19419,11 @@ setInterval(() => { try { if (PRAC && !PRAC.finished) practiceTick(); } catch (e
    v0.244 (unreleased, Aegis function U21): RESUME AN UNFINISHED MATCH. After every board action of a plain offline match against the CPU the match's port
    record is stored in this browser (one slot, overwritten each time, cleared when the match ends or you concede). The Home card "Last match" then offers
    "Resume": the engine replays the record from its seed (every answer of yours served from it, resumeMatch in 15b-replay.js) and you are asked the same
-   question you had open. Not saved: the guided match, the Gauntlet, Tag Battles, replays, online rooms and watch mode (their extra state is not in the record).
+   question you had open. Not saved: the guided match, the Gauntlet, a Run, Tag Battles, replays, online rooms and watch mode (their extra state is not in the record).
    Honest limit: a record is only as good as the build that made it; a record from another version is refused and dropped.
    --------------------------------------------------------------------- */
 const RESUME_KEY = 'aeterna.resume.v1';
-function resumeSaveable() { return !!(G && !G.over && !G.watch && !SIM && G.prec && !TUT && !TAG && !(GAUNT && GAUNT.g === G) && !(typeof ON !== 'undefined' && ON && ON.sock)); }
+function resumeSaveable() { return !!(G && !G.over && !G.watch && !SIM && G.prec && !TUT && !TAG && !(GAUNT && GAUNT.g === G) && !(RUNM && RUNM.g === G) && !(typeof ON !== 'undefined' && ON && ON.sock)); }
 function resumeSave() {
   if (!resumeSaveable()) return false;
   const rec = portRecord(); if (!rec || rec.final) return false;
@@ -19485,6 +19521,104 @@ async function deckLinkImport() {
 }
 setTimeout(() => { try { deckLinkImport(); } catch (e) { /* optional */ } }, 700);
 /* ---------------------------------------------------------------------
+   2026-12-23: RUN (draft). Start with a ready-made deck, beat seven CPU opponents in a row. After each win pick one of three complete
+   cards: it replaces three copies in the run deck. One loss ends the run. The run has its own storage key and never touches the deck
+   slots. Opponents are the first seven of the Gauntlet (names, levels, styles).
+   --------------------------------------------------------------------- */
+const RUN_KEY = 'aeterna.run.v1', RUN_LEN = 7;
+/** @type {any} */
+let RUNM = null;      // the running run match: { g }
+function runLoad() { try { const o = JSON.parse(localStorage.getItem(RUN_KEY)) || {}; return { run: o.run && o.run.deck ? o.run : null, best: o.best | 0, clears: o.clears | 0 }; } catch (e) { return { run: null, best: 0, clears: 0 }; } }
+function runSave(o) { try { localStorage.setItem(RUN_KEY, JSON.stringify(o)); } catch (e) { /* blocked: this visit only */ } }
+const runComplete = id => !!CARDS[id] && CARDS[id].implemented !== false && !CARDS[id].partial;
+/** a small own random stream: offers are fixed for a run and a stage (a reload cannot reroll), and the match stream is not touched */
+function runRand(seed) { let a = seed >>> 0 || 1; return () => { a = (Math.imul(a, 1664525) + 1013904223) >>> 0; return a / 4294967296; }; }
+/** the run deck after taking `id`: three copies of the closest cards (same type first, then cost) make room; null when not legal */
+function runSwap(cards, id, key, format = FORMAT) {
+  const c = CARDS[id], d = Object.assign({}, cards), n = Math.min(3, 3 - (d[id] || 0));
+  let left = n;
+  const out = Object.keys(d).filter(x => x !== id && x !== key && CARDS[x] && !CARDS[x].contract)
+    .sort((a, b) => (CARDS[a].type === c.type ? 0 : 1) - (CARDS[b].type === c.type ? 0 : 1) || Math.abs(CARDS[a].cost - c.cost) - Math.abs(CARDS[b].cost - c.cost) || (a < b ? -1 : 1));
+  for (const x of out) { while (left && d[x] > 0) { d[x]--; left--; } if (!d[x]) delete d[x]; if (!left) break; }
+  if (!n || left) return null;
+  d[id] = (d[id] || 0) + n;
+  return validateDeck(d, format).ok ? d : null;
+}
+/** three different complete cards of the deck's main colour that keep the deck legal */
+function runOffers(run, format = run.format) {
+  const count = {};
+  for (const [id, n] of Object.entries(run.deck)) if (CARDS[id]) count[CARDS[id].symbol] = (count[CARDS[id].symbol] || 0) + n;
+  const main = Object.keys(count).sort((a, b) => count[b] - count[a])[0];
+  const pool = Object.keys(CARDS).filter(id => { const c = CARDS[id]; return c.symbol === main && ['Spirit', 'Magic', 'Nexus'].includes(c.type) && !c.token && !c.contract && c.desc && runComplete(id) && !run.deck[id] && !legalityOf(id, format); }).sort();
+  const rnd = runRand(run.seed + run.stage * 7919), out = [], names = new Set();
+  for (let t = 0; t < 400 && out.length < 3 && pool.length; t++) {
+    const id = pool[Math.floor(rnd() * pool.length)];
+    if (!names.has(CARDS[id].name) && runSwap(run.deck, id, run.key, format)) { names.add(CARDS[id].name); out.push(id); }
+  }
+  return out;
+}
+/** a new run: a legal ready-made deck made of complete cards only */
+function runNew(seed, format = FORMAT) {
+  const all = gauntletDecks(format), full = all.filter(d => Object.keys(d.cards).every(runComplete));
+  const decks = full.length ? full : all;
+  if (!decks.length) return null;
+  const d = decks[seed % decks.length];
+  return { seed, format, stage: 0, name: d.name, deck: Object.assign({}, d.cards), key: keyOfDeck(d.cards, d.key), picks: [], pick: false };
+}
+/** book the result of the current stage: a win moves on (and owes a pick), anything else ends the run */
+function runResult(st, won) {
+  const r = st.run; if (!r) return st;
+  if (!won) return Object.assign(st, { run: null });
+  r.stage++; st.best = Math.max(st.best, r.stage);
+  if (r.stage >= RUN_LEN) { st.clears++; st.run = null; } else r.pick = true;
+  return st;
+}
+async function runPickCard() {
+  const st = runLoad(), r = st.run; if (!r || !r.pick) return;
+  const ids = runOffers(r);
+  if (ids.length) {
+    const v = await modal({ uiOnly: true, wide: true, noClose: true, title: `Run · choose a card (stage ${r.stage + 1}/${RUN_LEN})`,
+      html: `<p>It replaces three copies in your run deck.</p><div class="run-offers" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">${ids.map(id => `<div style="width:148px">${cardFaceHTML(CARDS[id], false)}<div class="mut" style="font-size:12px;white-space:pre-line">${esc(CARDS[id].desc)}</div></div>`).join('')}</div>`,
+      buttons: [...ids, 'skip'].map(id => ({ label: id === 'skip' ? 'Skip' : CARDS[id].name, cls: id === 'skip' ? '' : 'blue', value: id })) });
+    if (v == null) return;
+    const d = v === 'skip' ? null : runSwap(r.deck, v, r.key, r.format);
+    if (d) { r.deck = d; r.picks.push(v); }
+  }
+  r.pick = false; runSave(st); renderPlay();
+}
+async function runStart() {
+  const st = runLoad();
+  if (!st.run) { st.run = runNew(Date.now() >>> 0); if (!st.run) return info('Run', 'No ready-made deck is legal in this format.'); runSave(st); }
+  if (st.run.format !== FORMAT) return info('Run', `This run is in ${fmtName(st.run.format)}. Switch the format to continue it.`);
+  if (st.run.pick) await runPickCard();
+  const r = runLoad().run; if (!r || r.pick) return;
+  const o = GAUNTLET[r.stage], decks = gauntletDecks(), d = decks[(r.seed + r.stage * 3 + 1) % decks.length];
+  CPU_KEY = keyOfDeck(d.cards, d.key) || null; CPU_DECK_NAME = d.name; GAUNT = null;
+  const run = startNewGame({ deckA: Object.assign({}, r.deck), keyA: r.key, deckB: Object.assign({}, d.cards), keyB: CPU_KEY, lvl: o.lv, prof: o.prof, think: o.think, first: SETTINGS.firstTurn || 'coin' });
+  RUNM = { g: G, counted: null };
+  if (G && G.meta) { G.meta.you = `Run · ${r.name}`; G.meta.cpu = `${o.n} · ${d.name}`; }
+  run.catch(() => { /* the match was closed */ });
+}
+function runOver() {
+  const T = RUNM; if (!T || !G || T.g !== G || !G.over) return null;
+  const won = G.winner === 'player';
+  if (T.counted === null) { const st = runLoad(); T.counted = st.run ? st.run.stage : 0; runSave(runResult(st, won)); }
+  const st = runLoad(), fin = won && T.counted + 1 >= RUN_LEN;
+  return modal({ uiOnly: true, title: fin ? '🏆 RUN CLEARED' : won ? `🏆 Stage ${T.counted + 1} won` : '💀 Run over',
+    html: `<p>${fin ? 'You beat all seven opponents.' : won ? `Next: <b>${esc(GAUNTLET[T.counted + 1].n)}</b>.` : `You reached stage ${T.counted + 1}. Best: ${st.best} win${st.best === 1 ? '' : 's'}.`}</p>`,
+    buttons: [{ label: won && !fin ? 'Continue' : 'New Run', cls: 'primary', value: 'go' }, { label: 'Main Menu', value: 'lobby' }, { label: 'View Board', value: 'board' }] }).then(v => {
+    if (v === 'go') { resultBtn(false); runStart(); }
+    else if (v === 'lobby') { RUNM = null; SESSION++; clearPick(); G = null; resultBtn(false); switchView('view-lobby'); }
+    else resultBtn(true);
+  });
+}
+function runHTML() {
+  const st = runLoad(), r = st.run;
+  return `<div class="mut">${r ? `Stage <b>${r.stage + 1}/${RUN_LEN}</b> · ${esc(r.name)} · next: <b>${esc(GAUNTLET[r.stage].n)}</b>` : 'Start with a ready-made deck. After each win, add a new card. One loss ends the run.'}</div>`
+    + (r && r.picks.length ? `<div class="mut">Added: ${r.picks.map(id => esc(CARDS[id] ? CARDS[id].name : id)).join(', ')}</div>` : '')
+    + `<div class="mut">Best: ${st.best} win${st.best === 1 ? '' : 's'}${st.clears ? ` · cleared ${st.clears}×` : ''}</div>`;
+}
+/* ---------------------------------------------------------------------
    MATCH START / END
    --------------------------------------------------------------------- */
 /** v0.105.0 (M6 server prep): drops the running match - pending waits, port decisions and seat loops throw ABORT (the
@@ -19508,8 +19642,8 @@ async function startNewGame(opts) {
   const v = validateDeck(deckA);
   if (!v.ok && !SIM && !opts.deckA) { await info(`Your deck is not legal in ${fmtName(FORMAT)}`, esc(errSummary(v)) + (v.errors.length > 3 ? '<br>Open the Deck Builder to see all issues.' : '')); io.view({ type: 'screen', id: 'view-deckbuilder' }); return; }
   const my = SESSION;
-  const deckB = opts.deckB || (SIM ? (SIM_DECK_B || PRESET_DECK) : cpuDeckFor(FORMAT));
-  G = newGame(deckA, deckB, FORMAT); G.lvl = lvl; G.cpuRev = opts.cpuRev != null ? opts.cpuRev : 7; G.smart = opts.smart != null ? !!opts.smart : (!SIM && lvl !== 'easy');   // 2026-11-09: smart CPU (09b-cpu-smart.js); a recorded game without the flag replays with the old CPU
+  const deckB = opts.deckB || (SIM ? (SIM_DECK_B || PRESET_DECK) : cpuDeckFor(FORMAT, seed));
+  G = newGame(deckA, deckB, FORMAT); G.lvl = lvl; G.cpuRev = opts.cpuRev != null ? opts.cpuRev : 8; G.smart = opts.smart != null ? !!opts.smart : (!SIM && lvl !== 'easy');   // 2026-11-09: smart CPU (09b-cpu-smart.js); a recorded game without the flag replays with the old CPU
   G.payMode = SIM || opts.watch ? 'auto' : (opts.payMode || (SETTINGS.payMode || PAY_DEFAULT));   // 2026-11-09: Manual = the payment dialog always opens for the human; recorded for replay
   G.payPick = !SIM && !opts.watch && (opts.payPick != null ? !!opts.payPick : !!SETTINGS.payPick);   // 2026-11-08: the player chooses which cores pay (the setting); recorded so a replay asks the same questions
   const prof = CPU_PROFILES[opts.prof] ? opts.prof : (!SIM && opts.prof !== null && SETTINGS.cpuRandom ? CPU_PROFILE_NAMES[seed % CPU_PROFILE_NAMES.length] : null);   // v0.137.0: CPU Style "Random" = one fixed style per match, from the seed
@@ -20091,7 +20225,7 @@ function testSetup() {            // dev hook: a quiet board with no match loop 
   switchView('view-playmat'); render(); return G;
 }
 const defBuiltin = o => { defCard(o); BUILTIN_IDS.add(o.id); };      // test fixtures register through this so their ids stay reserved
-window.BS = { safePickHtml, showLoading, hideLoading, artPick, artPicked, artChoicesHTML, get CP_VIEW() { return CP_VIEW; }, artVEff, artAltCount, setArtOrig, ARTV, artVariants, setArtV, artVOf, variantUrl, timerTick, get TMR() { return TMR; }, GAUNTLET, gauntletLoad, gauntletStart, gauntletOver, gauntletHTML, get GAUNT() { return GAUNT; }, statsLoad, statsBump, statsFlag, deckColorOf, tagOverNext: () => tagNext(), tagCheck, tagToggle, tagStart, tagOver, get TAG() { return TAG; }, get TAG_SEL() { return TAG_SEL; }, tutStart, tutTick, get TUT() { return TUT; }, QUIZ_BANK, quizRound, openLogModal, whyFor, keyCut, playerFx, playerFxHTML, rebirthFlip, rebirthUnflip, rebirthSweep, rebirthTarget, fxMatch, rankOf, dailyMissions, setAvatar, get AVATAR() { return AVATAR; }, ACHIEVEMENTS, dayNo, bugURL, profileStats, cardOfDay, ART_ALT, setArt, cardPageHTML, DB_COLL, lore, loreSeries, renderLore, dbResetFilters, dbTap, dbRedo, dbSize, dbTestHand, get DB_SIZE() { return DB_SIZE; }, io, bindHost, removeCore, moveSoulTo, returnSoul, EMOTES, emoteLeft, emoteSend, setEmoteClock: f => { EMOTE_NOW = f; }, BAN_LIST_INFO, webPick, maxCopies, prebuiltLabel, fmtButton, defaultDeck, get CPU_DECK_NAME() { return CPU_DECK_NAME; }, SLEEVE_IMG, renderDecks, animMode, fxCueReset, aeQueueReset, aeRibbon, endOfBattle, MAT, matUse, setSection, navSync, renderHome, themePop, soulMagicOK, soulMagicHolder, soulMagicPick, THEME, THEME_COLS, setTheme, stepClick, stepTargets, get FX_STRICT() { return FX_STRICT; }, setFxStrict(v) { FX_STRICT = !!v; }, FX_WARNED, collectFx, setFuzz(o) { FUZZ = Object.assign({}, o || {}); }, get FUZZ() { return FUZZ; }, fuzzPick, ERR_LOG, errReport, onGameError, releaseStandby, leaveStandby, renderDeckBuilder, dbChange, dbUndo, dbSheet, DBF, dbSortCmp, get DB_UNDO() { return DB_UNDO.length; }, accelList, accelCost, accelOK, accelSources, useAccel, removedSummonable, summonFromRemoved, cpuAccelScore, cpuAccelMain, cpuAccelFlash, cpuSilverWheel, highSpeedOK, highSpeedSources, highSpeedSummon, cpuHighSpeed, isSealed, soulToLife, lifeTake, braveSummonedFx, abTaxOK, unblockableLow, activeLowAtk, fxValid, payBlockTax, payAtkTax, exhaustCostRelief, payAbTax, oppAttackHandFx, sentToTrashFx, magicFxAt, summonOK, lvNo, isUlt, noBlockActive, burstFlash, cpuBurstFlash, humanAttack, cpuAttack, attackStepOver, endAttackLocked, battleEndAttack, isGW, freeCores, moveCore, swapSoul, payCost, cpuCanPlay, coresAvailable, addCore, cpuKeepMagicOrPay, nameHTML, switchView, SET_KEY, dbFilterOK, cardColors, contractToDeck, redrawHand, cpuWantsRedraw, setHeavy, refreshOne, toRemoved, fxIf, burstLocked, drawPlusOf, costDestroyBonus, sendToken, canSendToken, tokenHome, attackSymbols, TOKEN_SUPPLY, isSpiritForm, ocActive, braveFits, braveTargets, isImagine, braveHosts, imagineFree, askBraveSide, braveAutoSide, fxEntries, combineBrave, braveSummon, separateBrave, canSeparate, braveRecheck, braveAfford, cpuBrave, handButtons, minCores, openFieldModal, cpuMain, VERSION, defBuiltin, beginTurn, endStep, newGame, takeFromVoid, checkDepletion, removeSpirit, lvIndex, mirageUsable, cpuCastMain, magicFx, magicText, costAltActive, flagActive, chargeAction, coresSent, startAttackFx, win, recordMatch, HISTORY: () => HISTORY, toggleLog, effectTextHTML, effectLines, titleCase, liveStatusHTML, openZoom, modal, closeModal, startPeek, SETTINGS, SLOTS: () => SLOTS, loadSlots, get ACTIVE_SLOT() { return ACTIVE_SLOT; }, switchSlot, loadPrebuilt, PREBUILT, cpuDeckFor, saveSettings, PACK_IDS, registerPack, clearImported, summonPaid, reviveTargets, doRevive, handUp, contractAdventTargets, doContractAdvent, manifestTargets, doManifest, soulCoreHolder, rng, seedRng, newSeed, runReplay, lastReplay, fireFxMulti, asResolving, replayOf, loadScenario, gameAct, matchSummary, get REPLAY() { return REPLAY; }, soulSource, soulToNexus, fxImmune, residualHTML, cardDetailHTML, setSimDeckB(d, key) { SIM_DECK_B = d; SIM_DECK_B_KEY = key || null; }, activatable, activateFx, cpuActivate, toSoulState, bounceCard, runActions, maybeBurst, flushBursts, summonFree, parseBurst, parseActionList, BURST_WHEN, fireFx, parseEffects, staticBp, FX_ACTIONS, removeNexus, magicUsable, magicTargets, castMagic, summonableOpts, flashTiming, cpuFlashChoice, setFormat, validateDeck, legalityOf, banStatus, get FORMAT() { return FORMAT; }, isPC, applyLayout, testSetup, mkInst, draw, keyOfDeck, pickKey, render, takeCores, IMG, cardImgSrc, imgCls, imgSty, importCards, importImages, textToDeck, deckToText, parseCard, loadImages, get PLAYER_DECK() { return PLAYER_DECK; }, get G() { return G; }, startNewGame, checkInvariants, CARDS, PRESET_DECK, humanCan, onNext, engineIdle, runPortRecord, viewerReplayOf, openViewer, replayFromRecord, portRecord, boardSnapshot, sendIntent, applyIntent, seatLoopOpen, cpuAnswer, INTENT_TYPES, cpuTurn, doBattle, summon, tributePay, effCost, effCostM, changeView, legacyPlan, legacyPay, canBlockState, blockedInferior, blockedByMark, canPlayCard, setBurst, fieldList, bpOf, setStep, get SESSION() { return SESSION; }, CPU_PROFILES, cpuProfileName, cpuEval, cpuPlayScore, cpuPlayChoice, cpuAuditOn, cpuAuditLog, cueTraceOn, cueTraceLog, cpuLethal, cpuAttackScore, cpuAttackChoice, cpuBlockScore, cpuChooseBlock, setCpuProfile, setSimProfiles(o) { CPU_SIM_PROFILES = Object.assign({}, o || {}); }, lifeValue, symbolAttrs, fieldSymbols, symbolsOn, reductionOf, extraReduction };
+window.BS = { runNew, runSwap, runOffers, runResult, runLoad, runStart, runComplete, safePickHtml, showLoading, hideLoading, artPick, artPicked, artChoicesHTML, get CP_VIEW() { return CP_VIEW; }, artVEff, artAltCount, setArtOrig, ARTV, artVariants, setArtV, artVOf, variantUrl, timerTick, get TMR() { return TMR; }, GAUNTLET, gauntletLoad, gauntletStart, gauntletOver, gauntletHTML, get GAUNT() { return GAUNT; }, statsLoad, statsBump, statsFlag, deckColorOf, tagOverNext: () => tagNext(), tagCheck, tagToggle, tagStart, tagOver, get TAG() { return TAG; }, get TAG_SEL() { return TAG_SEL; }, tutStart, tutTick, get TUT() { return TUT; }, QUIZ_BANK, quizRound, openLogModal, whyFor, keyCut, playerFx, playerFxHTML, rebirthFlip, rebirthUnflip, rebirthSweep, rebirthTarget, fxMatch, rankOf, dailyMissions, setAvatar, get AVATAR() { return AVATAR; }, ACHIEVEMENTS, dayNo, bugURL, profileStats, cardOfDay, ART_ALT, setArt, cardPageHTML, DB_COLL, lore, loreSeries, renderLore, dbResetFilters, dbTap, dbRedo, dbSize, dbTestHand, get DB_SIZE() { return DB_SIZE; }, io, bindHost, removeCore, moveSoulTo, returnSoul, EMOTES, emoteLeft, emoteSend, setEmoteClock: f => { EMOTE_NOW = f; }, BAN_LIST_INFO, webPick, maxCopies, prebuiltLabel, fmtButton, defaultDeck, get CPU_DECK_NAME() { return CPU_DECK_NAME; }, SLEEVE_IMG, renderDecks, animMode, fxCueReset, aeQueueReset, aeRibbon, endOfBattle, MAT, matUse, setSection, navSync, renderHome, themePop, soulMagicOK, soulMagicHolder, soulMagicPick, THEME, THEME_COLS, setTheme, stepClick, stepTargets, get FX_STRICT() { return FX_STRICT; }, setFxStrict(v) { FX_STRICT = !!v; }, FX_WARNED, collectFx, setFuzz(o) { FUZZ = Object.assign({}, o || {}); }, get FUZZ() { return FUZZ; }, fuzzPick, ERR_LOG, errReport, onGameError, releaseStandby, leaveStandby, renderDeckBuilder, dbChange, dbUndo, dbSheet, DBF, dbSortCmp, get DB_UNDO() { return DB_UNDO.length; }, accelList, accelCost, accelOK, accelSources, useAccel, removedSummonable, summonFromRemoved, cpuAccelScore, cpuAccelMain, cpuAccelFlash, cpuSilverWheel, highSpeedOK, highSpeedSources, highSpeedSummon, cpuHighSpeed, isSealed, soulToLife, lifeTake, braveSummonedFx, abTaxOK, unblockableLow, activeLowAtk, fxValid, payBlockTax, payAtkTax, exhaustCostRelief, payAbTax, oppAttackHandFx, sentToTrashFx, magicFxAt, summonOK, lvNo, isUlt, noBlockActive, burstFlash, cpuBurstFlash, humanAttack, cpuAttack, attackStepOver, endAttackLocked, battleEndAttack, isGW, freeCores, moveCore, swapSoul, payCost, cpuCanPlay, coresAvailable, addCore, cpuKeepMagicOrPay, nameHTML, switchView, SET_KEY, dbFilterOK, cardColors, contractToDeck, redrawHand, cpuWantsRedraw, setHeavy, refreshOne, toRemoved, fxIf, burstLocked, drawPlusOf, costDestroyBonus, sendToken, canSendToken, tokenHome, attackSymbols, TOKEN_SUPPLY, isSpiritForm, ocActive, braveFits, braveTargets, isImagine, braveHosts, imagineFree, askBraveSide, braveAutoSide, fxEntries, combineBrave, braveSummon, separateBrave, canSeparate, braveRecheck, braveAfford, cpuBrave, handButtons, minCores, openFieldModal, cpuMain, VERSION, defBuiltin, beginTurn, endStep, newGame, takeFromVoid, checkDepletion, removeSpirit, lvIndex, mirageUsable, cpuCastMain, magicFx, magicText, costAltActive, flagActive, chargeAction, coresSent, startAttackFx, win, recordMatch, HISTORY: () => HISTORY, toggleLog, effectTextHTML, effectLines, titleCase, liveStatusHTML, openZoom, modal, closeModal, startPeek, SETTINGS, SLOTS: () => SLOTS, loadSlots, get ACTIVE_SLOT() { return ACTIVE_SLOT; }, switchSlot, loadPrebuilt, PREBUILT, cpuDeckFor, saveSettings, PACK_IDS, registerPack, clearImported, summonPaid, reviveTargets, doRevive, handUp, contractAdventTargets, doContractAdvent, manifestTargets, doManifest, soulCoreHolder, rng, seedRng, newSeed, runReplay, lastReplay, fireFxMulti, asResolving, replayOf, loadScenario, gameAct, matchSummary, get REPLAY() { return REPLAY; }, soulSource, soulToNexus, fxImmune, residualHTML, cardDetailHTML, setSimDeckB(d, key) { SIM_DECK_B = d; SIM_DECK_B_KEY = key || null; }, activatable, activateFx, cpuActivate, toSoulState, bounceCard, runActions, maybeBurst, flushBursts, summonFree, parseBurst, parseActionList, BURST_WHEN, fireFx, parseEffects, staticBp, FX_ACTIONS, removeNexus, magicUsable, magicTargets, castMagic, summonableOpts, flashTiming, cpuFlashChoice, setFormat, validateDeck, legalityOf, banStatus, get FORMAT() { return FORMAT; }, isPC, applyLayout, testSetup, mkInst, draw, keyOfDeck, pickKey, render, takeCores, IMG, cardImgSrc, imgCls, imgSty, importCards, importImages, textToDeck, deckToText, parseCard, loadImages, get PLAYER_DECK() { return PLAYER_DECK; }, get G() { return G; }, startNewGame, checkInvariants, CARDS, PRESET_DECK, humanCan, onNext, engineIdle, runPortRecord, viewerReplayOf, openViewer, replayFromRecord, portRecord, boardSnapshot, sendIntent, applyIntent, seatLoopOpen, cpuAnswer, INTENT_TYPES, cpuTurn, doBattle, summon, tributePay, effCost, effCostM, changeView, legacyPlan, legacyPay, canBlockState, blockedInferior, blockedByMark, canPlayCard, setBurst, fieldList, bpOf, setStep, get SESSION() { return SESSION; }, CPU_PROFILES, cpuProfileName, cpuEval, cpuPlayScore, cpuPlayChoice, cpuAuditOn, cpuAuditLog, cueTraceOn, cueTraceLog, cpuLethal, cpuAttackScore, cpuAttackChoice, cpuBlockScore, cpuChooseBlock, setCpuProfile, setSimProfiles(o) { CPU_SIM_PROFILES = Object.assign({}, o || {}); }, lifeValue, symbolAttrs, fieldSymbols, symbolsOn, reductionOf, extraReduction };
 /* Owner 2026-11-15: one loading screen for every wait. showLoading(label) puts the opening screen (a copy kept at boot) over
    the page, hideLoading() fades it out; a lost wait never traps the page (auto-hide after LOADER_MAX_MS). */
 const BOOT_SPLASH_MS = 3000, LOADER_MAX_MS = 20000;

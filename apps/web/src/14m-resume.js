@@ -2,11 +2,11 @@
    v0.244 (unreleased, Aegis function U21): RESUME AN UNFINISHED MATCH. After every board action of a plain offline match against the CPU the match's port
    record is stored in this browser (one slot, overwritten each time, cleared when the match ends or you concede). The Home card "Last match" then offers
    "Resume": the engine replays the record from its seed (every answer of yours served from it, resumeMatch in 15b-replay.js) and you are asked the same
-   question you had open. Not saved: the guided match, the Gauntlet, Tag Battles, replays, online rooms and watch mode (their extra state is not in the record).
+   question you had open. Not saved: the guided match, the Gauntlet, a Run, Tag Battles, replays, online rooms and watch mode (their extra state is not in the record).
    Honest limit: a record is only as good as the build that made it; a record from another version is refused and dropped.
    --------------------------------------------------------------------- */
 const RESUME_KEY = 'aeterna.resume.v1';
-function resumeSaveable() { return !!(G && !G.over && !G.watch && !SIM && G.prec && !TUT && !TAG && !(GAUNT && GAUNT.g === G) && !(typeof ON !== 'undefined' && ON && ON.sock)); }
+function resumeSaveable() { return !!(G && !G.over && !G.watch && !SIM && G.prec && !TUT && !TAG && !(GAUNT && GAUNT.g === G) && !(RUNM && RUNM.g === G) && !(typeof ON !== 'undefined' && ON && ON.sock)); }
 function resumeSave() {
   if (!resumeSaveable()) return false;
   const rec = portRecord(); if (!rec || rec.final) return false;

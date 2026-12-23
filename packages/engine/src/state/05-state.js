@@ -4,10 +4,12 @@
 /* ---- settings (saved in this browser) ---- */
 const SET_KEY = 'bse.settings.v1';
 const PAY_DEFAULT = 'manual';      // new players pay by hand; the test copy of the game (tests/unit/lib/game.mjs) switches this to 'auto'
-const SETTINGS = Object.assign({ speed: 'normal', sound: false, cpuDeck: 'std03' }, (() => { try { const o = JSON.parse(localStorage.getItem(SET_KEY)); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } })());
+const SETTINGS = Object.assign({ speed: 'normal', sound: false, cpuDeck: 'random' }, (() => { try { const o = JSON.parse(localStorage.getItem(SET_KEY)); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } })());
 const SPEEDS = { slow: 2.4, normal: 1.25, fast: 0.55, instant: 0.08 };   // 2026-11-09 owner: Slow was still too fast (1.8 / 1 / .45 before)   // v0.138.0: every pause (CPU thinking, steps) and every animation scales by this factor
 if (!SPEEDS[SETTINGS.speed]) SETTINGS.speed = 'normal';
 SETTINGS.sound = SETTINGS.sound === true;
+// 2026-12-23: the old default opponent (std03) was saved with the settings; move it to a random deck once
+if (!SETTINGS.deckMig) { SETTINGS.deckMig = 1; if (SETTINGS.cpuDeck === 'std03') SETTINGS.cpuDeck = 'random'; }
 function saveSettings() { try { localStorage.setItem(SET_KEY, JSON.stringify(SETTINGS)); } catch (e) { /* blocked */ } }
 let G = null, SESSION = 0, UID = 0, MODAL = null, REPLAY = null;
 const fnv = (h, t) => { let x = h == null ? 2166136261 : h; for (let i = 0; i < t.length; i++) { x ^= t.charCodeAt(i); x = Math.imul(x, 16777619) >>> 0; } return x >>> 0; };   // running hash of the whole log (history keeps only 300 lines)

@@ -119,10 +119,10 @@ COLORS, BUILTIN_IDS, CARDS_KEY, IMPORTED, CARDS_VER, parseLevels, parseMagicOf, 
 ## packages/engine/src/core/03b-rebirth.js (55 lines, ~1.1k tokens)
 REBIRTH_B_IDS, registerRebirthB, rebirthTarget, rebirthFlip, rebirthUnflip, rebirthLeave, rebirthSweep
 
-## packages/engine/src/core/04-decks.js (211 lines, ~10.2k tokens) — DECK STORAGE AND VALIDATION
+## packages/engine/src/core/04-decks.js (212 lines, ~10.3k tokens) — DECK STORAGE AND VALIDATION
 deckTotal, cleanDeck, validateDeck, keyOfDeck, pickKey, fmtName, fmtButton, setFormat, errSummary, prebuiltDeck, stdDeck, eternalDeck, readyDeck, prebuiltFmt, prebuiltOrder, prebuiltLabel, PREBUILT, defaultDeck, SLOT_KEY, SLOTS, ACTIVE_SLOT, loadSlots, PLAYER_DECK, saveDeck, switchSlot, loadPrebuilt, CPU_DECK_NAME, cpuDeckFor
 
-## packages/engine/src/state/05-state.js (79 lines, ~1.6k tokens) — GAME STATE
+## packages/engine/src/state/05-state.js (81 lines, ~1.7k tokens) — GAME STATE
 SET_KEY, PAY_DEFAULT, SETTINGS, SPEEDS, saveSettings, G, fnv, recIn, SIM_DECK_B, SIM_DECK_B_KEY, SIM_HUMAN, DELAYS, THINK, CPU_LOOKING, delay, engineIdle, wait, log, mkInst, newPlayer, contractToDeck, redrawHand, cpuWantsRedraw, newGame
 
 ## packages/engine/src/state/05b-decide.js (167 lines, ~3.8k tokens) — DECISIONS (v0.83.0, phase F3 = monorepo step M3 part 1; docs/ai/monorepo-plan.md "Design" 1)
@@ -161,11 +161,11 @@ successor, FLASH_PLAY_CAP, flashTiming, battleEndAttack, attackStepOver, doBattl
 ## packages/engine/src/cpu/09-cpu.js (181 lines, ~3.2k tokens) — CPU
 cpuCanPlay, cpuLevelUp, cpuBurstFlash, cpuFlashChoice, summonableOpts, cpuCastMain, cpuMain, cpuBrave, cpuAttack, startAttackFx, cpuTurn
 
-## packages/engine/src/cpu/09a-cpu-eval.js (160 lines, ~2.9k tokens) — CPU EVALUATION POLICY (v0.32, Aegis study point 7)
+## packages/engine/src/cpu/09a-cpu-eval.js (167 lines, ~3k tokens) — CPU EVALUATION POLICY (v0.32, Aegis study point 7)
 CPU_PROFILES, CPU_PROFILE_NAMES, CPU_SIM_PROFILES, cpuProfileName, cpuW, lifeValue, lifeLoss, symOf, unitValue, cpuEval, cpuPlayScore, FUZZ, cpuSlips, CPU_AUDIT, cpuAuditOn, cpuAuditLog, auditPush, fuzzPick, cpuPlayChoice, cpuKeepMagicOrPay, cpuLethal, guardNeed, lethalGuard, legacyGuardNeed, cpuFlashThreat, cpuAttackScore, legacyAttackScore, cpuAttackChoice, cpuBlockScore, cpuChooseBlock, setCpuProfile
 
-## packages/engine/src/cpu/09b-cpu-smart.js (60 lines, ~1.1k tokens) — SMART CPU (2026-11-09, roadmap A): rational play from public information only.
-CPU_LEGACY, cpuSmart, smartGuardNeed, smartAttackScore, smartBlockScore, smartFlashKeep, cpuBurstPick, smartWantsRedraw, smartLevelFlip
+## packages/engine/src/cpu/09b-cpu-smart.js (78 lines, ~1.5k tokens) — SMART CPU (2026-11-09, roadmap A): rational play from public information only.
+CPU_LEGACY, cpuSmart, smartRev8, smartSwarm, smartGuardNeed, smartAttackScore, smartBlockScore, smartFlashKeep, cpuBurstPick, smartWantsRedraw, smartLevelFlip
 
 ## packages/engine/src/cpu/09c-cpu-policy.js (59 lines, ~0.9k tokens) — CpuPolicy (2026-12-21, CPU plan P1): the decisions that differ between the legacy profile and the smart CPU, behind one
 cpuPlayPickBest, CPU_CANDIDATE_SEAT, CPU_POLICY_LEGACY, CPU_POLICY_SMART, CPU_POLICY_HARD, cpuPolicy
@@ -182,7 +182,7 @@ humanCan, legalityHTML, FX_KW_START, FX_LINE_STOP, TPL_NAMES, descVersions, desc
 ## apps/web/src/12-zones.js (138 lines, ~3.1k tokens) — ZONES, LOG, RULES COVERAGE
 openZoneModal, fieldFxRows, fxCondText, openFieldFx, openLogModal, showRules
 
-## apps/web/src/13-render.js (465 lines, ~12.3k tokens) — RENDERING
+## apps/web/src/13-render.js (465 lines, ~12.2k tokens) — RENDERING
 fitHand, fitNxTags, nameHTML, isPC, applyLayout, _rz, colorVar, cardColors, isMulti, colorSty, symSlices, symCount, isUltimate, cardCls, rebMark, symBadgeHTML, HAND_TYPE_RANK, sortedHand, handCardHTML, gemsHTML, coreTagHTML, fieldCardHTML, rowHTML, burstAreaHTML, soulAreaHTML, PILL_FULL, SLOT_G, fieldSlots, fieldAreaHTML, zoneBox, pv, zoneChip, trashBox, pileHTML, lifePlate, resPlate, STEP_WARN, stepTargets, stepWarn, stepClick, SLEEVE_TINTS, SLEEVE_MUL, sleeveMul, CORE_LOOKS, SOUL_GLOW, deckLook, coreVars, SLEEVE_IMG, CARD_BACK_URL, loadCardBack, sleeveSrc, cssUrl, sleeveImgCss, applyLook, hintText, SHOW_SIDE, sideFmtStd, sideHidden, renderBoard, fitGems, render, CUE, fxCueReset, aeRibbon, aeStrip, fxCues, LOG_OPEN, updateLogDrawer, toggleFullscreen, toggleLog, magBtnHTML, liveStatusHTML, HIST_KEY, HISTORY, recordMatch, histHTML, lifeTxt, switchView, renderSettings, renderLobby
 
 ## apps/web/src/13a-deckbuilder.js (573 lines, ~14.3k tokens) — DECK BUILDER (v0.53.0 redesign; list performance from v0.52.1)
@@ -191,20 +191,20 @@ DB_COLORS, DB_TYPES, DB_COSTS, DB_GROUP_ALL, DB_TYPE_GROUPS, DB_GROUPS, RAINBOW,
 ## apps/web/src/13b-nav.js (121 lines, ~3.5k tokens) — APP NAVIGATION + HOME (v0.65.0, UI/UX overhaul U2; docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html)
 NAV_HIDDEN, MK_OFF, MK_TITLES, navSync, navTools, themePop, navTheme, navSound, navHistory, fmtTitle, MK_TILES, TILE_SVG, TILE_IC, renderHome, homeMoreReady, cardOfDay, MK_COL, mkMix, mkArt, mkFace, renderHomeMore
 
-## apps/web/src/13c-play.js (50 lines, ~1.5k tokens) — PLAY SETUP PAGE (v0.67.0, UI/UX overhaul U3; docs/DESIGN.md section 0 "Play = deck chip + mode cards + setup chips")
+## apps/web/src/13c-play.js (50 lines, ~1.6k tokens) — PLAY SETUP PAGE (v0.67.0, UI/UX overhaul U3; docs/DESIGN.md section 0 "Play = deck chip + mode cards + setup chips")
 PLAY_SPEEDS, PLAY_STYLES, PLAY_LEVELS, PLAY_FIRST, playChips, PLAY_MODE, playGo, renderPlay, playSet
 
 ## apps/web/src/13d-pages.js (73 lines, ~1.3k tokens) — SETTINGS, HOW TO PLAY, LIBRARY PAGES (v0.68.0, UI/UX overhaul U4; docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html "Settings")
 MAT_KEY, MAT, matUse, LOBBYBG_KEY, LOBBYBG, lobbyBgUse, lobbyBgSet, lobbyBgClear, shrinkMat, matSet, matClear, setMsg, setSection, renderSetPage
 
-## apps/web/src/13e-host.js (85 lines, ~1.5k tokens) — WEB HOST (v0.82.0, phase F2 = M2): the browser answers the engine's port (packages/protocol/src/00p-protocol.js).
-AUDIO, sfx, ACT, ACT_Q, actFlush, webAction, sendIntent, webView, sfxOf, choiceHTML, webDecide
+## apps/web/src/13e-host.js (91 lines, ~1.6k tokens) — WEB HOST (v0.82.0, phase F2 = M2): the browser answers the engine's port (packages/protocol/src/00p-protocol.js).
+AUDIO, sfx, ACT, ACT_Q, actFlush, webAction, sendIntent, webView, sfxOf, choiceHTML, webDecide, askHuman
 
 ## apps/web/src/13f-replay.js (61 lines, ~1.4k tokens) — REPLAY VIEWER (v0.86.0, phase F4 part 2 = monorepo step M4 rest; formats: packages/engine/src/match/15b-replay.js)
 rvName, rvCards, rvField, rvSideHTML, rvFrameHTML, openViewer, replayFromRecord, replayWatch, replaySave, replayOpenFile
 
-## apps/web/src/13g-anim.js (238 lines, ~5.3k tokens) — v0.92.0 U5b LIGHT BATTLE ANIMATIONS (roadmap item U, owner 2026-10-21; docs/DESIGN.md section 0, U5b)
-spdF, animMode, ANIM, rectOf, visEl, AE_END, CUE_TRACE, cueTraceOn, cueTraceLog, aeGroup, aeSlot, aeQueueReset, animIdle, anc, aeAt, placeR, aeFx, aeBeam, CF_SEEN, flyGem, coreEnd, CF_PEND, coreFly, cfFlush, coreFlows, drawFly, burstFlip, cpuSide, focusNew, aeSlides, keyCut, animCues
+## apps/web/src/13g-anim.js (244 lines, ~5.5k tokens) — v0.92.0 U5b LIGHT BATTLE ANIMATIONS (roadmap item U, owner 2026-10-21; docs/DESIGN.md section 0, U5b)
+spdF, aePace, AE_PACE, aeTickPace, aeLater, animMode, ANIM, rectOf, visEl, AE_END, CUE_TRACE, cueTraceOn, cueTraceLog, aeGroup, aeSlot, aeQueueReset, animIdle, anc, aeAt, placeR, aeFx, aeBeam, CF_SEEN, flyGem, coreEnd, CF_PEND, coreFly, cfFlush, coreFlows, drawFly, burstFlip, cpuSide, focusNew, aeSlides, keyCut, animCues
 
 ## apps/web/src/13h-decks.js (200 lines, ~5.7k tokens) — v0.93.0 U6 MY DECKS (docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html "My decks PC / phone")
 DK_MENU, dkCards, dkUsed, dkCap, dkGrow, dkFree, dkListed, dkFullMsg, dkStatus, dkColors, dkKeyNexus, dkCover, dkFront, dkFan, dkStats, dkAgo, dkTile, renderDecks, dkMenu, dkNewSlot, dkAct, RC_ID, openRecipe, RC_TYPES, renderRecipe
@@ -254,7 +254,7 @@ MARK_D, markSvg, flagSource, kBP, statusMarks, marksHTML, marksText, braveUnderH
 ## apps/web/src/13w-reveal.js (44 lines, ~0.9k tokens) — REVEAL VIEW (owner review 2026-11-08 (b), item 6; Aegis-style)
 REVEAL, REVEAL_MS, revealClose, revealView, revealTick, revealHold
 
-## apps/web/src/13x-result.js (61 lines, ~1.4k tokens) — RESULT SCREEN (owner review 2026-11-08 (b), item 7; Aegis layout, Aeterna style)
+## apps/web/src/13x-result.js (62 lines, ~1.4k tokens) — RESULT SCREEN (owner review 2026-11-08 (b), item 7; Aegis layout, Aeterna style)
 sideIds, deckTileHTML, resultHTML, deckOfMatchHTML, showGameOver, resultBtn
 
 ## apps/web/src/13y-alive.js (63 lines, ~1.3k tokens) — LIVELIER BATTLE (owner review 2026-11-08 (b), item 12; mood reference: Battle Spirits CrossOver gameplay footage)
@@ -310,6 +310,9 @@ BACKUP_SKIP, BACKUP_KEY, BACKUP_MAX, backupBuild, backupApply, backupSave, backu
 
 ## apps/web/src/14o-deck-link.js (35 lines, ~0.7k tokens) — v0.244 (unreleased, Aegis function U20, deck part): DECK SHARE LINK. My decks > a deck's menu > Copy share link puts `index.html#deck=<base64url>` on the
 DECK_LINK_MAX, deckShareLink, deckFromHash, deckLinkImport
+
+## apps/web/src/14p-run.js (98 lines, ~1.9k tokens) — 2026-12-23: RUN (draft). Start with a ready-made deck, beat seven CPU opponents in a row. After each win pick one of three complete
+RUN_KEY, RUNM, runLoad, runSave, runComplete, runRand, runSwap, runOffers, runNew, runResult, runPickCard, runStart, runOver, runHTML
 
 ## packages/engine/src/match/15-match.js (78 lines, ~2k tokens) — MATCH START / END
 closeMatch, startNewGame, matchSummary

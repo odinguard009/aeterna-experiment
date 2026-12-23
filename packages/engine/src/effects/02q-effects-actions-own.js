@@ -246,7 +246,7 @@ FX_ACTIONS.EXHAUST_OWN = {
   cands: (c, a) => c.p.spirits.filter(s => !s.exhausted && fxMatch(CARDS[s.id], a.match)),
   can: (c, a) => FX_ACTIONS.EXHAUST_OWN.cands(c, a).length > 0,
   run: async (c, a) => {
-    const L = FX_ACTIONS.EXHAUST_OWN.cands(c, a), t = L.length ? await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap one of your Spirits to exhaust.`) : null;
+    const L = FX_ACTIONS.EXHAUST_OWN.cands(c, a), t = L.length && smartRev8(c.p) ? L.slice().sort((x, y) => bpOf(x) - bpOf(y))[0] : L.length ? await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap one of your Spirits to exhaust.`) : null;
     if (!t) { c.ctx.did = false; return; }
     t.exhausted = true; log(`${CARDS[t.id].name} is exhausted.`);
   } };

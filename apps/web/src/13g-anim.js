@@ -7,7 +7,13 @@
    them, so the engine and the CPU never slow down. Settings "Animations": Full / Reduced (fades only, no travel) / Off;
    reduced motion turns Full into Reduced; the default is Off under automation (tests) and nothing plays in sims (?sim=1).
    --------------------------------------------------------------------- */
-const spdF = () => SPEEDS[SETTINGS.speed] || 1;     // v0.138.0: Slow 1.8 / Normal 1 / Fast .45 / Instant .08 scales every cue below as it scales the engine's pauses
+const spdF = () => (SPEEDS[SETTINGS.speed] || 1) * aeTickPace();     // v0.138.0: Slow 1.8 / Normal 1 / Fast .45 / Instant .08 scales every cue below as it scales the engine's pauses
+/* 2026-12-23 catch-up: when the queue is behind the board (measured up to 5.8 s), new cues play faster so the picture does not trail the game */
+function aePace() { const lag = AE_END - performance.now(); return lag > 2500 ? 0.4 : lag > 1500 ? 0.6 : 1; }
+let AE_PACE = null;                                 // one factor for one update: delays, durations and slots of its cues must agree
+function aeTickPace() { if (AE_PACE === null) { AE_PACE = aePace(); Promise.resolve().then(() => { AE_PACE = null; }); } return AE_PACE; }
+/** run fn when the cues already queued have played (now when nothing is queued): sound belongs to the picture, not to the engine */
+function aeLater(fn) { const lag = AE_END - performance.now(); if (lag > 20 && !SIM && animMode() !== 'off') setTimeout(fn, lag); else fn(); }
 function animMode() {                              // v0.99 U8a: an explicit choice wins; only Auto (no choice) follows the device's reduced motion
   if (SETTINGS.speed === 'instant') return 'off';  // Instant plays no cue: the board just changes
   const m = SETTINGS.anim;

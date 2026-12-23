@@ -70,6 +70,12 @@ function webDecide(seat, d) {
     if (log.length < 400) log.push({ s: seat, kind: d.kind, cpuK: d.cpuK || null });
     return Promise.resolve(cpuAnswer(seat, d));
   }
+  /* 2026-12-23: a question opens after the cues that led to it (before: the Block question came before the attack was seen) */
+  const busy = d && d.kind !== 'action' && animIdle();
+  if (busy) { const s = SESSION; return busy.then(() => (s === SESSION ? askHuman(seat, d) : null)); }
+  return askHuman(seat, d);
+}
+function askHuman(seat, d) {
   switch (d && d.kind) {
     case 'choice':
       if (Array.isArray(d.order) && d.order.length) return webOrder(d);                         // 2026-11-08: the order sheet of simultaneous effects
@@ -82,4 +88,4 @@ function webDecide(seat, d) {
     default: return Promise.reject(new Error('unknown decision record: ' + JSON.stringify(d)));
   }
 }
-bindHost({ name: 'web', view: webView, decide: webDecide, hold: k => (k === 'reveal' ? revealHold() : k === 'anim' ? animIdle() : null), log(t) { const k = sfxOf(t); if (k) hapticFor(k); if (SETTINGS.sound) sfx(k); } });
+bindHost({ name: 'web', view: webView, decide: webDecide, hold: k => (k === 'reveal' ? revealHold() : k === 'anim' ? animIdle() : null), log(t) { const k = sfxOf(t); if (k) aeLater(() => { hapticFor(k); if (SETTINGS.sound) sfx(k); }); else if (SETTINGS.sound) sfx(k); } });

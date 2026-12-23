@@ -6,12 +6,30 @@
    --------------------------------------------------------------------- */
 let CPU_LEGACY = {}, SMART_OFF = {};   // SMART_OFF: ablation switches of the benchmark (guard, attack, block, keep, burst, redraw)
 const cpuSmart = p => !!(G && G.smart && p && p.cpu && !CPU_LEGACY[p.key]);
+function smartRev8(p) { return cpuSmart(p) && G.cpuRev >= 8; }
+/* cpuRev 8: no single attack pays past a stronger blocker, but more attackers than blockers may. The defender is assumed to block
+   the attackers with the most symbols and to destroy the most valuable ones; the cheapest attacker goes first to draw the block. */
+function smartSwarm(p, ready, keep, W) {
+  if (SMART_OFF.attack) return null;
+  const o = G.p[other(p.key)], blockers = o.spirits.filter(s => !s.exhausted && !s.noAB), n = blockers.length;
+  const send = ready.filter(s => symOf(s) > 0).sort((a, b) => symOf(b) - symOf(a) || bpOf(b) - bpOf(a)).slice(0, Math.max(0, ready.length - keep));
+  if (!n || send.length <= n) return null;
+  const through = send.slice(n).reduce((t, s) => t + symOf(s), 0), top = Math.max(...blockers.map(bpOf));
+  const lost = send.filter(s => bpOf(s) < top).map(s => unitValue(s, W)).sort((a, b) => b - a).slice(0, n).reduce((t, v) => t + v, 0);
+  if (through < 2 || W.oppLife * lifeLoss(o.life, Math.min(through, o.life)) <= 1.5 * W.risk * W.unit * lost) return null;
+  return send.slice().sort((a, b) => unitValue(a, W) - unitValue(b, W))[0];
+}
 /* (a) defence: the fewest ready blockers so that the symbols left unblocked cannot take my Life (the opponent's best attackers get blocked first) */
 function smartGuardNeed(p) {
   if (SMART_OFF.guard) return legacyGuardNeed(p, cpuW(p));
-  const o = G.p[other(p.key)], n = o.spirits.filter(s => !cantAttack(o, s) && symOf(s) > 0).length, k = lethalGuard(p);
-  if (!o.spirits.length) return 0;
-  return Math.min(n, p.life <= 2 ? Math.max(k, 1) : k);
+  const o = G.p[other(p.key)], sy = o.spirits.filter(s => !cantAttack(o, s)).map(symOf).filter(x => x > 0).sort((a, b) => b - a);
+  // cpuRev 8, Standard only: the opponent can still summon one more attacker from its Hand when that one would be enough
+  // (paired bench 2026-12-23: +5.5 points in Standard, -1.2 in Eternal)
+  if (smartRev8(p) && G.format === 'standard' && o.hand.length && sy.reduce((t, x) => t + x, 0) + 1 >= p.life) sy.push(1);
+  else if (!o.spirits.length) return 0;
+  let k = 0;
+  while (k < sy.length && sy.slice(k).reduce((t, x) => t + x, 0) >= p.life) k++;
+  return Math.min(sy.length, p.life <= 2 ? Math.max(k, 1) : k);
 }
 /* (b) attack only with a positive expected outcome: through no ready blocker, past weaker blockers, or a trade that kills a body worth more */
 function smartAttackScore(p, a, W) {
