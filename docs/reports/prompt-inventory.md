@@ -184,7 +184,7 @@ Decision kinds the engine asks a host: 'choice', 'pick', 'payment', 'info', 'act
 ## packages/engine/src/rules/08-battle.js
 
 - 121: 💥
-- 187: 💥 Burst: …
+- 188: 💥 Burst: …
 
 ## packages/engine/src/state/05b-decide.js
 

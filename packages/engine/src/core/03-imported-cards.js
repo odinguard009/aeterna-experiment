@@ -51,6 +51,7 @@ function parseMagicOf(o, type, text, err2, int) {
       }
       if (m.rtn === true) magic.rtn = true;                  // v567 also without oppAttackHand (a Change used from the Trash goes back to the Trash)
       if (m.soulUse === true) magic.soulUse = true;         // v429 "You can use this card from Soul State"
+      if (spiritFlag(m.spiritOnly)) magic.spiritOnly = m.spiritOnly;
       if (m.noMain === true) magic.noMain = true;           // v0.44 "(Can't Use in Main)"
       if (m.once === true) magic.once = true;               // v303 "(This effect can only be used once per turn.)": one use per card name per turn
       if (m.trashUse != null) {                              // v0.47 "while you control X, you can use this card from the Trash" (+ "when used from the Trash, instead ...", then banish)
@@ -82,9 +83,10 @@ function parseMagicOf(o, type, text, err2, int) {
             const e2 = b && String(b.effect || '').toUpperCase();
             if (!b || !MAGIC_FX[e2]) { err2.push(`unknown "magic.by.${k}.effect"`); continue; }
             if (!int(Number(b.value == null ? 0 : b.value), 0, 99999)) { err2.push(`invalid "magic.by.${k}.value"`); continue; }
-            const o2 = { effect: e2, value: Number(b.value == null ? 0 : b.value) };
+            const o2 = /** @type {any} */ ({ effect: e2, value: Number(b.value == null ? 0 : b.value) });
             if (e2 === 'ACTIONS') { const r = parseActionList(Array.isArray(b.actions) ? b.actions : []); if (r.error || !r.actions.length) { err2.push(`"magic.by.${k}.actions": ` + (r.error || 'is empty')); continue; } o2.actions = r.actions; }
             if (b.match != null) { if (typeof b.match !== 'object' || [].concat(b.match.name || [], b.match.family || []).some(x => typeof x !== 'string')) { err2.push(`invalid "magic.by.${k}.match"`); continue; } o2.match = b.match; }
+            if (spiritFlag(b.spiritOnly)) o2.spiritOnly = b.spiritOnly;
             if (b.if != null) { const cr = parseCond(b.if); if (cr.error) { err2.push(cr.error); continue; } o2.if = cr.cond; }
             magic.by[k] = o2;
           }

@@ -13303,6 +13303,9 @@
   "fxComplete": true,
   "note": "",
   "magic": {
+   "spiritOnly": [
+    0
+   ],
    "timing": [
     "FLASH"
    ],

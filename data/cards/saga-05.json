@@ -4925,6 +4925,7 @@
   "block": "24",
   "saga": 5,
   "magic": {
+   "spiritOnly": true,
    "timing": [
     "FLASH"
    ],
@@ -13430,6 +13431,7 @@
    "Trigger Counter"
   ],
   "magic": {
+   "spiritOnly": true,
    "timing": [
     "FLASH"
    ],
@@ -13584,6 +13586,7 @@
    "Trigger Counter"
   ],
   "magic": {
+   "spiritOnly": true,
    "timing": [
     "FLASH"
    ],
@@ -25908,10 +25911,17 @@
   "block": "29",
   "saga": 5,
   "magic": {
+   "spiritOnly": true,
    "timing": [
     "FLASH"
    ],
-   "effect": "EXHAUST_OPP",
+   "effect": "ACTIONS",
+   "actions": [
+    {
+     "do": "EXHAUST_OPP",
+     "n": 1
+    }
+   ],
    "value": 0
   },
   "fxComplete": false,

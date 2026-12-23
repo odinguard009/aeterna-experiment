@@ -35,8 +35,8 @@ fxMatchExtra, FX_STRICT, FX_WARNED, fxUnknown
 ## packages/engine/src/effects/02b-effects-actions.js (148 lines, ~6.7k tokens)
 FX_ACTIONS
 
-## packages/engine/src/effects/02c-effects-parse.js (379 lines, ~13.9k tokens)
-canPlaceFree, canPlaceBraveFree, trashSummonLock, freeSummonLocked, summonFree, canPlacePaid, canPlaceBy, summonPaid, tributePay, summonBy, PER_TXT, fxDescribe, BURST_WHEN, parseCond, parseActionList, parseBurst, parseEffects
+## packages/engine/src/effects/02c-effects-parse.js (382 lines, ~13.9k tokens)
+canPlaceFree, canPlaceBraveFree, trashSummonLock, freeSummonLocked, summonFree, canPlacePaid, canPlaceBy, summonPaid, tributePay, summonBy, PER_TXT, fxDescribe, BURST_WHEN, parseCond, parseActionList, spiritFlag, parseBurst, parseEffects
 
 ## packages/engine/src/effects/02d-effects-resolve.js (532 lines, ~13.2k tokens)
 fxCan, FX_NOW, runActions, runActions0, fireFx, fireFxBoth, collectFx, handFlashLocked, fxValid, fireFxMulti, asResolving, flushDerived, confirmEffects, fxItem, zoneOfInst, resolvePool, soulCoreHolder, soulToTrash, isSealed, soulToLife, lifeTake, lifeTakeAsk, soulSource, soulToNexus, cadvFree, advTiming, soulAdventOK, cadvSources, contractAdventTargets, advNexus, caEntries, doContractAdvent, adventFieldCores, manifestTargets, maniAlt, doManifest, humanContractAdvent, humanManifest, cpuAdvents, onceKey, usedThisTurn, markUsed, revealedFx, handDiscardedFx, NB_IDX, actList, effAt, activatable, bpReachedCheck, FX_ACTIVE_BP, activateFx, cpuActivate, reviveKey, reviveTargets, doRevive, cpuRevive
@@ -110,7 +110,7 @@ coreFloorMark, lifeBedSave, coreMoveLocked, lifeSym2Cap, nexusGuarded, magicDisc
 ## packages/engine/src/effects/02za-generic-1.js (98 lines, ~2.8k tokens)
 advHandCands, canPlaceN, CHARGE_KINDS, chargeSum, chargeAction, heavyBusy, heavyLocked
 
-## packages/engine/src/core/03-imported-cards.js (276 lines, ~9k tokens) — IMPORTED CARD DATA
+## packages/engine/src/core/03-imported-cards.js (278 lines, ~9.1k tokens) — IMPORTED CARD DATA
 COLORS, BUILTIN_IDS, CARDS_KEY, IMPORTED, CARDS_VER, parseLevels, parseMagicOf, parseCard, registerImported, saveImported, importCards, clearImported, PACK_IDS, packCardNow, registerPack, TOKEN_IDS, registerTokens
 
 ## packages/engine/src/effects/03a-effects-immunity-final.js (3 lines, ~0.1k tokens)
@@ -155,7 +155,7 @@ burstWhenOf, NUM_WORD, textDataScreen
 ## packages/engine/src/rules/07-turn.js (109 lines, ~2.4k tokens) — TURN FLOW
 isMainStep, revertNexusSpirits, setStep, beginTurn, refreshStep, drawStep, endAttackFx, endMainHas, endMainFx, endStep, win, matchLoop, checkInvariants
 
-## packages/engine/src/rules/08-battle.js (250 lines, ~6.7k tokens) — BATTLE
+## packages/engine/src/rules/08-battle.js (251 lines, ~6.7k tokens) — BATTLE
 successor, FLASH_PLAY_CAP, flashTiming, battleEndAttack, attackStepOver, doBattle, doBattleInner, maybeBurst, lifeFlashDiscard, maybeBurst1, burstFlash, flushBursts
 
 ## packages/engine/src/cpu/09-cpu.js (181 lines, ~3.2k tokens) — CPU

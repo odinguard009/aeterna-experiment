@@ -882,6 +882,7 @@
    "Trigger Counter"
   ],
   "magic": {
+   "spiritOnly": true,
    "timing": [
     "FLASH"
    ],
@@ -924,6 +925,7 @@
    "Trigger Counter"
   ],
   "magic": {
+   "spiritOnly": true,
    "timing": [
     "FLASH"
    ],

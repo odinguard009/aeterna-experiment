@@ -1096,6 +1096,10 @@
  {
   "id": "BS55-067",
   "magic": {
+   "spiritOnly": [
+    0,
+    1
+   ],
    "timing": [
     "FLASH"
    ],

@@ -1384,6 +1384,9 @@
   ],
   "fxComplete": true,
   "magic": {
+   "spiritOnly": [
+    0
+   ],
    "timing": [
     "FLASH"
    ],

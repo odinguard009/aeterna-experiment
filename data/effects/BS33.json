@@ -581,6 +581,9 @@
      "value": 3000
     },
     "MAIN": {
+     "spiritOnly": [
+      1
+     ],
      "effect": "ACTIONS",
      "actions": [
       {

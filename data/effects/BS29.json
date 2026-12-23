@@ -1143,10 +1143,17 @@
  {
   "id": "BS29-076",
   "magic": {
+   "spiritOnly": true,
    "timing": [
     "FLASH"
    ],
-   "effect": "EXHAUST_OPP",
+   "effect": "ACTIONS",
+   "actions": [
+    {
+     "do": "EXHAUST_OPP",
+     "n": 1
+    }
+   ],
    "value": 0
   },
   "fxComplete": false,

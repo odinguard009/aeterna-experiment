@@ -66,3 +66,14 @@ test('spiritOnly can cover one action of an effect', async () => {
     await runActions({ p: P, opp: O, src, ctx: {} }, { actions: [{ do: 'PROBE' }, { do: 'PROBE' }], spiritOnly: [1] }, 'ATTACKS');
     return JSON.stringify([out, CARDS['BS69-026'].effects[1].spiritOnly]);`), [[false, true], [1]]);
 });
+
+// v0.263: Magic and Burst blocks of cards that also name Ultimates carry the flag too.
+const blocks = `const c = id => ({ p: P, opp: O, src: mkInst(id), ctx: {} }), u = put(O, ult, 5), s = put(O, 'CB28-RV011', 1);`;
+test('a mixed Magic card that says "opposing Spirit" leaves the Ultimate alone', async () => {
+  assert.deepEqual(await run(`${blocks} const m = CARDS['BS24-104'].magic; await MAGIC_FX.ACTIONS.apply(P, O, null, 0, m, c('BS24-104').src); return JSON.stringify([u.exhausted, s.exhausted]);`), [false, true]);
+});
+test('every flagged Magic and Burst block skips the Ultimate for the flagged actions only', async () => {
+  const got = await run(`const ids = ['BS24-104','BS26-078','BS26-083','BS29-076','BS32-073','BS33-082','BS41-044','BS53-071','BS55-067','BS58-079','BS60-097','BSC46-RV010','BS74-077','BSC48-055','SD24-014','SD25-007','SD65-RV002'];
+    return JSON.stringify(ids.filter(id => { const k = CARDS[id]; return !((k.magic && (k.magic.spiritOnly || (k.magic.by && k.magic.by.MAIN.spiritOnly))) || (k.burst && k.burst.spiritOnly)); }));`);
+  assert.deepEqual(got, []);
+});
