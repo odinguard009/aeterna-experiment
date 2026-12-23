@@ -20,6 +20,12 @@ const trashSafe = (t, c) => {
    entries (the flag makes it idempotent, so calling it more often costs nothing). */
 /* v158 Camou N: an opposing Spirit effect can't target this Spirit unless its owner pays N costs; shortcut: the payment is not modelled, so it is never targetable by Spirit effects. */
 const camouBlocks = (owner, t, c) => !!c.src && !!CARDS[c.src.id] && CARDS[c.src.id].type === 'Spirit' && c.p !== owner && flagActive(owner, 'CAMOU', t);
+/* v0.257 Official Rule Manual [Eternal] 17.0 p.40: Ultimates are not Spirits, "effects that target Spirits do not affect Ultimates" (cards on the Field and cores still count).
+   Card-level reading: a source whose text names opposing Spirits and never an Ultimate, an opposing card or the opposing Field can't pick an Ultimate.
+   shortcut: a card whose text prints both "Spirit" and "Spirit/Ultimate" keeps the old reach for all its effects; split by clause if that matters. */
+const spiritOnlyMemo = new Map();
+const spiritOnly = id => { let v = spiritOnlyMemo.get(id); if (v === undefined) { const t = (CARDS[id] && CARDS[id].desc) || ''; const q = t.replace(/[^.\n]*\b(?:unaffected|by opposing)\b[^.\n]*effects[^.\n]*/gi, '');      // "by opposing Spirit/Ultimate effects" names sources, not targets
+  v = /opposing [^.\n]{0,60}?Spirit/i.test(q) && !/Ultimate|opposing card|opposing Field/i.test(q); spiritOnlyMemo.set(id, v); } return v; };
 function wrapImmunity(actions) {
 for (const A of actions) {
   if (typeof A.cands !== 'function' || A.cands.immunityWrapped) continue;
@@ -30,6 +36,7 @@ for (const A of actions) {
     const a = rest.find(x => x && typeof x === 'object' && typeof x.do === 'string');
     const opp = G.p[other(c.p.key)], oppField = fieldList(opp);
     return L.filter(x => !(x && ((G.p.player.trash.includes(x) || G.p.opponent.trash.includes(x)) && trashSafe(x, c)))
+      && !(x && oppField.includes(x) && CARDS[x.id].type === 'Ultimate' && c.src && spiritOnly(c.src.id))
       && !(x && !(a && a.ignoreImmune === true) && oppField.includes(x) && (fxImmune(opp, x, c) || camouBlocks(opp, x, c)))
       && !(x && !(a && a.ignoreImmune === true) && c.src !== x && fieldList(c.p).includes(x) && flagActive(c.p, 'UNAFFECTED', x, e => e.exceptOwn === true)));      // v566 exceptOwn: also the owner's other effects skip it
   };
