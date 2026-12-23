@@ -109,6 +109,45 @@
   ]
  },
  {
+  "id": "CB23-057",
+  "fxComplete": true,
+  "effects": [],
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "REVEAL_PICK",
+       "n": 2,
+       "match": {
+        "color": [
+         "red",
+         "purple"
+        ]
+       },
+       "rest": "trash"
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "actions": [
+      {
+       "do": "BP_TARGET",
+       "n": 3000,
+       "to": "pick"
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
   "id": "CB23-X05",
   "brave": {
    "bp": 6000,

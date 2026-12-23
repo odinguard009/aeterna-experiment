@@ -1,5 +1,100 @@
 [
  {
+  "id": "CB34-031",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "if": {
+       "not": {
+        "viaDeck": true
+       }
+      }
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 2,
+      "to": "anySpirit",
+      "if": {
+       "viaDeck": true
+      }
+     }
+    ],
+    "raw": "Your counter +1. Then, put a core from the Void to any of your Spirits. When summoned from the deck, this effect puts +1 core to Spirits."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "actions": [],
+    "raw": "This Spirit gains +5000 BP.",
+    "bp": 5000,
+    "to": "self",
+    "attackingOnly": true
+   }
+  ]
+ },
+ {
+  "id": "CB34-032",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ],
+    "raw": "Once per turn, your counter +1. Then, exhaust an opposing Spirit.",
+    "once": true,
+    "onceKey": "CB34-032"
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ],
+    "raw": "Once per turn, your counter +1. Then, exhaust an opposing Spirit.",
+    "once": true,
+    "onceKey": "CB34-032"
+   }
+  ]
+ },
+ {
   "id": "CB34-033",
   "fxComplete": true,
   "effects": [
@@ -91,6 +186,63 @@
    "While braved to \"Rainbow Gotchard\", all your Spirit-condition \"Chemy\" Braves are unaffected by opposing effects of colors that those targets own.",
    "During Brave (Your Attack Step)",
    "When this Spirit, or your Spirit-condition \"Chemy\" Brave attacks, you can destroy an opposing Spirit with colors owned by that target."
+  ]
+ },
+ {
+  "id": "CB34-RV011",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DRAW_STEP",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "DISCARD_HAND",
+       "n": 1,
+       "match": {
+        "name": [
+         "Orphnoch",
+         "Faiz",
+         "Kaixa",
+         "Delta"
+        ]
+       }
+      },
+      "then": [
+       {
+        "do": "DRAW",
+        "n": 2
+       }
+      ]
+     }
+    ],
+    "raw": "By discarding an \"Orphnoch\"/\"Faiz\"/\"Kaixa\"/\"Delta\"-named card from your Hand, increase the amount of cards you draw by +2. This effect doesn't stack.",
+    "optional": true,
+    "noStack": true,
+    "if": {
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "actions": [],
+    "raw": "This Nexus' color and symbol are also treated as Red.",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "colors": [
+     "red"
+    ],
+    "symbol": true,
+    "color": true
+   }
   ]
  }
 ]

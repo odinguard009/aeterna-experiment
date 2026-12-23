@@ -1,0 +1,32 @@
+// Batch trial (2026-12-23): one behaviour check per card written from a draft.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { loadEngine } from '../../packages/engine/headless.mjs';
+
+const E = loadEngine({ format: 'eternal', fixtures: true });
+const run = async code => {
+  E.testSetup();
+  return JSON.parse(await E.__eval(`(async () => { const P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = 'player';
+    const vanilla = Object.keys(CARDS).find(k => CARDS[k].type === 'Spirit' && !(CARDS[k].effects || []).length && CARDS[k].levels[0].cores === 1 && CARDS[k].levels[0].bp <= 3000 && CARDS[k].cost <= 2);
+    const put = (p, id, cores) => { const x = mkInst(id); x.cores = cores; p.spirits.push(x); return x; };
+    ${code} })()`));
+};
+const t = (name, code, want) => test(name, async () => assert.deepEqual(await run(code), want));
+const fire = (id, cores) => `const me = put(P, '${id}', ${cores});`;
+const room = `for (let i = 0; i < 10; i++) P.deck.push(mkInst(vanilla));`;
+const pickId = expr => `Object.keys(CARDS).find(k => ${expr})`;
+
+t('BSC43-012 gives a core when summoned', `${fire('BSC43-012', 1)} await fireFx(P, 'SUMMONED', me, {}); return JSON.stringify([me.cores]);`, [2]);
+t('CB34-RV011 draws two by discarding a named card, nothing without one', `const me = mkInst('CB34-RV011'); P.nexus.push(me); ${room} P.hand = [mkInst(vanilla)]; await fireFx(P, 'DRAW_STEP', me, {}); const a = P.hand.length;
+  P.hand = [mkInst(${pickId("CARDS[k].name.includes('Faiz')")})]; await fireFx(P, 'DRAW_STEP', me, {}); return JSON.stringify([a, P.hand.length]);`, [1, 2]);
+t('CB23-057 main adds one red card and trashes the other', `const red = ${pickId("CARDS[k].symbol === 'red' && CARDS[k].type === 'Spirit'")}; P.hand = []; P.deck = [mkInst(red), mkInst(red)]; P.trash = [];
+  await runActions({ p: P, opp: O, src: mkInst('CB23-057'), ctx: {} }, CARDS['CB23-057'].magic.by.MAIN); return JSON.stringify([P.hand.length, P.trash.length]);`, [1, 1]);
+t('CB34-031 counts and gives one core; +5000 while attacking at LV2', `${fire('CB34-031', 3)} const c = P.count; await fireFx(P, 'SUMMONED', me, {}); const n = me.cores; const a = bpOf(me); G.attacker = me; return JSON.stringify([P.count - c, n, bpOf(me) - a]);`, [1, 4, 5000]);
+t('BSC42-029 refreshes when the opposing Hand grows', `${fire('BSC42-029', 1)} me.exhausted = true; await fireFx(P, 'OPP_HAND_UP', me, {}); return JSON.stringify([me.exhausted]);`, [false]);
+t('BSC42-044 is unaffected by opposing red, not by opposing green', `${fire('BSC42-044', 1)} const f = c => !!fxImmune(P, me, { p: O, src: mkInst(${pickId("CARDS[k].symbol === c && CARDS[k].type === 'Spirit'")}) }); return JSON.stringify([f('red'), f('green')]);`, [true, false]);
+t('BSC42-045 exhausts and gains two cores once when blocked', `${fire('BSC42-045', 1)} const a = put(O, vanilla, 1), b = put(O, vanilla, 1); for (let i = 0; i < 2; i++) await fireFx(P, 'ALLY_BLOCKED', me, { attacker: me, blocker: a }); return JSON.stringify([me.cores, [a, b].filter(x => x.exhausted).length]);`, [3, 1]);
+t('BSC45-032 gives your Spirits +5000 when destroyed at LV2', `const o = put(P, vanilla, 1), me = mkInst('BSC45-032'); me.cores = CARDS['BSC45-032'].levels[1].cores; me.lostLv = lvIndex(me); P.trash.push(me); const a = bpOf(o); await fireFx(P, 'DESTROYED', me, {}); return JSON.stringify([bpOf(o) - a]);`, [5000]);
+t('CB34-032 counts and exhausts only once per turn', `${fire('CB34-032', 1)} const a = put(O, vanilla, 1), b = put(O, vanilla, 1); const c = P.count; await fireFx(P, 'SUMMONED', me, {}); await fireFx(P, 'ATTACKS', me, { attacker: me }); return JSON.stringify([P.count - c, [a, b].filter(x => x.exhausted).length]);`, [1, 1]);
+t('BSC49-024 gains a core when summoned', `${fire('BSC49-024', 1)} const all = () => me.cores + reserveTotal(P), n = all(); await fireFx(P, 'SUMMONED', me, {}); return JSON.stringify([all() - n]);`, [1]);
+t('BSC43-058 takes one Hyakka Ryouran Spirit and returns the rest to the top', `${fire('BSC43-058', 1)} P.hand = []; P.deck = [mkInst(${pickId("CARDS[k].type === 'Spirit' && cardTeams(CARDS[k]).includes('Hyakka Ryouran')")}), mkInst(vanilla)]; await fireFx(P, 'SUMMONED', me, {}); return JSON.stringify([P.hand.length, P.deck.length]);`, [1, 1]);
+t('BSC46-023 sends two cores and draws for the depleted Spirit', `${fire('BSC46-023', 1)} ${room} put(O, vanilla, 2); const h = P.hand.length; await fireFx(P, 'SUMMONED', me, {}); return JSON.stringify([O.spirits.length, P.hand.length - h]);`, [0, 1]);
