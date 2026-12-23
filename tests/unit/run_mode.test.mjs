@@ -31,7 +31,7 @@ test('the Run chip starts a match with the run deck and leaves the deck slots al
     const run = BS.runLoad().run;
     renderPlay();
     return { panel: document.getElementById('pl-gauntlet').textContent.includes('Stage'), same: JSON.stringify(SLOTS) === slots,
-      deck: !!run && JSON.stringify(G.rec.deckA) === JSON.stringify(run.deck) };
+      deck: !!run && JSON.stringify(G.rec.deckA) === JSON.stringify(run.deck), saveable: resumeSaveable() };
   });
-  assert.deepEqual(r, { panel: true, same: true, deck: true });
+  assert.deepEqual(r, { panel: true, same: true, deck: true, saveable: false });   // a resumed stage would not be counted
 });

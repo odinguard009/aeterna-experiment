@@ -57,7 +57,7 @@ async function runPickCard() {
   if (ids.length) {
     const v = await modal({ uiOnly: true, wide: true, noClose: true, title: `Run · choose a card (stage ${r.stage + 1}/${RUN_LEN})`,
       html: `<p>It replaces three copies in your run deck.</p><div class="run-offers" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">${ids.map(id => `<div style="width:148px">${cardFaceHTML(CARDS[id], false)}<div class="mut" style="font-size:12px;white-space:pre-line">${esc(CARDS[id].desc)}</div></div>`).join('')}</div>`,
-      buttons: ids.map(id => ({ label: CARDS[id].name, cls: 'blue', value: id })).concat([{ label: 'Skip', value: 'skip' }]) });
+      buttons: [...ids, 'skip'].map(id => ({ label: id === 'skip' ? 'Skip' : CARDS[id].name, cls: id === 'skip' ? '' : 'blue', value: id })) });
     if (v == null) return;
     const d = v === 'skip' ? null : runSwap(r.deck, v, r.key, r.format);
     if (d) { r.deck = d; r.picks.push(v); }

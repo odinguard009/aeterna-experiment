@@ -99,34 +99,37 @@ CSS keyframes: 93
 | coin-spin | styles.css | 1194 |
 | aeMagic | styles.css | 1214 |
 
-Functions in 13g-anim.js: 27
+Functions in 13g-anim.js: 30
 
 | Function | Line | Comment above it |
 | --- | --- | --- |
 | spdF | 10 |  |
-| animMode | 11 |  |
-| rectOf | 19 |  |
-| visEl | 20 |  |
-| cueTraceOn | 29 |  |
-| cueTraceLog | 30 |  |
-| aeGroup | 31 |  |
-| aeSlot | 37 | delay (ms from now) of the current group, and book its cue until `end` ms after that start |
-| aeQueueReset | 44 | tests: drop the queue so the next cue starts at once (each test step checks its own cue) |
-| animIdle | 45 |  |
-| anc | 52 | PF9 item 2 (owner 2026-11-15): a card that has left the DOM gives null, so its waiting or showing cue is dropp |
-| aeAt | 53 |  |
-| placeR | 54 |  |
-| aeFx | 55 |  |
-| aeBeam | 72 |  |
-| flyGem | 81 |  |
-| coreEnd | 96 |  |
-| coreFly | 101 |  |
-| cfFlush | 107 |  |
-| coreFlows | 113 |  |
-| drawFly | 135 | v0.138.0: Draw Step, a card back slides from the deck to the hand (the opponent's pile to its hand pill) |
-| burstFlip | 145 |  |
-| cpuSide | 154 | v0.216.0 (owner): a card the CPU just put on the field scrolls into view (row and page), so you see what was p |
-| focusNew | 155 |  |
-| aeSlides | 161 |  |
-| keyCut | 173 |  |
-| animCues | 181 |  |
+| aePace | 12 | 2026-12-23 catch-up: when the queue is behind the board (measured up to 5.8 s), new cues play faster so the pi |
+| aeTickPace | 14 |  |
+| aeLater | 16 | run fn when the cues already queued have played (now when nothing is queued): sound belongs to the picture, no |
+| animMode | 17 |  |
+| rectOf | 25 |  |
+| visEl | 26 |  |
+| cueTraceOn | 35 |  |
+| cueTraceLog | 36 |  |
+| aeGroup | 37 |  |
+| aeSlot | 43 | delay (ms from now) of the current group, and book its cue until `end` ms after that start |
+| aeQueueReset | 50 | tests: drop the queue so the next cue starts at once (each test step checks its own cue) |
+| animIdle | 51 |  |
+| anc | 58 | PF9 item 2 (owner 2026-11-15): a card that has left the DOM gives null, so its waiting or showing cue is dropp |
+| aeAt | 59 |  |
+| placeR | 60 |  |
+| aeFx | 61 |  |
+| aeBeam | 78 |  |
+| flyGem | 87 |  |
+| coreEnd | 102 |  |
+| coreFly | 107 |  |
+| cfFlush | 113 |  |
+| coreFlows | 119 |  |
+| drawFly | 141 | v0.138.0: Draw Step, a card back slides from the deck to the hand (the opponent's pile to its hand pill) |
+| burstFlip | 151 |  |
+| cpuSide | 160 | v0.216.0 (owner): a card the CPU just put on the field scrolls into view (row and page), so you see what was p |
+| focusNew | 161 |  |
+| aeSlides | 167 |  |
+| keyCut | 179 |  |
+| animCues | 187 |  |

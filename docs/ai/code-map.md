@@ -281,9 +281,6 @@ STATS_KEY, statsLoad, statsSave, deckColorOf, statsBump, statsFlag
 ## apps/web/src/14e-gauntlet.js (56 lines, ~1.3k tokens) — v0.228.0 (CrossOver gap plan, D10): GAUNTLET. Eight named CPU opponents in a fixed order, each with a fixed ready-made deck, a play style and a
 GAUNTLET_KEY, GAUNTLET, GAUNT, gauntletLoad, gauntletSave, gauntletDecks, gauntletStart, gauntletOver, gauntletPortrait, gauntletHTML
 
-## apps/web/src/14f-run.js (98 lines, ~1.9k tokens) — 2026-12-23: RUN (draft). Start with a ready-made deck, beat seven CPU opponents in a row. After each win pick one of three complete
-RUN_KEY, RUNM, runLoad, runSave, runComplete, runRand, runSwap, runOffers, runNew, runResult, runPickCard, runStart, runOver, runHTML
-
 ## apps/web/src/14f-timer.js (46 lines, ~1.1k tokens) — v0.228.0 (CrossOver gap plan, D12): TURN TIMER (Settings > Turn timer: Off / 60 / 120 / 180 s). It counts down your own turn in a small chip in the
 TMR, timerOn, timerTick, MCLK_BONUS, MCLK, mclkTick
 
@@ -313,6 +310,9 @@ BACKUP_SKIP, BACKUP_KEY, BACKUP_MAX, backupBuild, backupApply, backupSave, backu
 
 ## apps/web/src/14o-deck-link.js (35 lines, ~0.7k tokens) — v0.244 (unreleased, Aegis function U20, deck part): DECK SHARE LINK. My decks > a deck's menu > Copy share link puts `index.html#deck=<base64url>` on the
 DECK_LINK_MAX, deckShareLink, deckFromHash, deckLinkImport
+
+## apps/web/src/14p-run.js (98 lines, ~1.9k tokens) — 2026-12-23: RUN (draft). Start with a ready-made deck, beat seven CPU opponents in a row. After each win pick one of three complete
+RUN_KEY, RUNM, runLoad, runSave, runComplete, runRand, runSwap, runOffers, runNew, runResult, runPickCard, runStart, runOver, runHTML
 
 ## packages/engine/src/match/15-match.js (78 lines, ~2k tokens) — MATCH START / END
 closeMatch, startNewGame, matchSummary
