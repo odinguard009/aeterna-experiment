@@ -191,7 +191,7 @@ DB_COLORS, DB_TYPES, DB_COSTS, DB_GROUP_ALL, DB_TYPE_GROUPS, DB_GROUPS, RAINBOW,
 ## apps/web/src/13b-nav.js (121 lines, ~3.5k tokens) — APP NAVIGATION + HOME (v0.65.0, UI/UX overhaul U2; docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html)
 NAV_HIDDEN, MK_OFF, MK_TITLES, navSync, navTools, themePop, navTheme, navSound, navHistory, fmtTitle, MK_TILES, TILE_SVG, TILE_IC, renderHome, homeMoreReady, cardOfDay, MK_COL, mkMix, mkArt, mkFace, renderHomeMore
 
-## apps/web/src/13c-play.js (50 lines, ~1.5k tokens) — PLAY SETUP PAGE (v0.67.0, UI/UX overhaul U3; docs/DESIGN.md section 0 "Play = deck chip + mode cards + setup chips")
+## apps/web/src/13c-play.js (50 lines, ~1.6k tokens) — PLAY SETUP PAGE (v0.67.0, UI/UX overhaul U3; docs/DESIGN.md section 0 "Play = deck chip + mode cards + setup chips")
 PLAY_SPEEDS, PLAY_STYLES, PLAY_LEVELS, PLAY_FIRST, playChips, PLAY_MODE, playGo, renderPlay, playSet
 
 ## apps/web/src/13d-pages.js (73 lines, ~1.3k tokens) — SETTINGS, HOW TO PLAY, LIBRARY PAGES (v0.68.0, UI/UX overhaul U4; docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html "Settings")
@@ -254,7 +254,7 @@ MARK_D, markSvg, flagSource, kBP, statusMarks, marksHTML, marksText, braveUnderH
 ## apps/web/src/13w-reveal.js (44 lines, ~0.9k tokens) — REVEAL VIEW (owner review 2026-11-08 (b), item 6; Aegis-style)
 REVEAL, REVEAL_MS, revealClose, revealView, revealTick, revealHold
 
-## apps/web/src/13x-result.js (61 lines, ~1.4k tokens) — RESULT SCREEN (owner review 2026-11-08 (b), item 7; Aegis layout, Aeterna style)
+## apps/web/src/13x-result.js (62 lines, ~1.4k tokens) — RESULT SCREEN (owner review 2026-11-08 (b), item 7; Aegis layout, Aeterna style)
 sideIds, deckTileHTML, resultHTML, deckOfMatchHTML, showGameOver, resultBtn
 
 ## apps/web/src/13y-alive.js (63 lines, ~1.3k tokens) — LIVELIER BATTLE (owner review 2026-11-08 (b), item 12; mood reference: Battle Spirits CrossOver gameplay footage)
@@ -280,6 +280,9 @@ STATS_KEY, statsLoad, statsSave, deckColorOf, statsBump, statsFlag
 
 ## apps/web/src/14e-gauntlet.js (56 lines, ~1.3k tokens) — v0.228.0 (CrossOver gap plan, D10): GAUNTLET. Eight named CPU opponents in a fixed order, each with a fixed ready-made deck, a play style and a
 GAUNTLET_KEY, GAUNTLET, GAUNT, gauntletLoad, gauntletSave, gauntletDecks, gauntletStart, gauntletOver, gauntletPortrait, gauntletHTML
+
+## apps/web/src/14f-run.js (98 lines, ~1.9k tokens) — 2026-12-23: RUN (draft). Start with a ready-made deck, beat seven CPU opponents in a row. After each win pick one of three complete
+RUN_KEY, RUNM, runLoad, runSave, runComplete, runRand, runSwap, runOffers, runNew, runResult, runPickCard, runStart, runOver, runHTML
 
 ## apps/web/src/14f-timer.js (46 lines, ~1.1k tokens) — v0.228.0 (CrossOver gap plan, D12): TURN TIMER (Settings > Turn timer: Off / 60 / 120 / 180 s). It counts down your own turn in a small chip in the
 TMR, timerOn, timerTick, MCLK_BONUS, MCLK, mclkTick

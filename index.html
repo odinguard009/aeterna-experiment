@@ -15997,17 +15997,17 @@ function playChips(id, list, cur, act) {
   el.innerHTML = list.map(([v, l]) => `<button class="chip${v === cur ? ' on' : ''}" data-a="${act}" data-v="${v}" aria-pressed="${v === cur}">${esc(l)}</button>`).join('');
 }
 let PLAY_MODE = 'cpu';                                  // what Start does: 'cpu' (match), 'watch' (CPU vs CPU) or 'online' (online lobby)
-function playGo() { if (PLAY_MODE === 'watch') startNewGame({ watch: true }); else if (PLAY_MODE === 'online') { switchView('view-online'); renderOnlineLobby(); } else if (PLAY_MODE === 'tag') tagStart(); else if (PLAY_MODE === 'gauntlet') gauntletStart(); else startNewGame(); }
+function playGo() { if (PLAY_MODE === 'watch') startNewGame({ watch: true }); else if (PLAY_MODE === 'online') { switchView('view-online'); renderOnlineLobby(); } else if (PLAY_MODE === 'tag') tagStart(); else if (PLAY_MODE === 'gauntlet') gauntletStart(); else if (PLAY_MODE === 'run') runStart(); else startNewGame(); }
 function renderPlay() {
   if (typeof document === 'undefined' || !$('pl-style')) return;
-  const vsCpu = ['cpu', 'tag', 'gauntlet'].includes(PLAY_MODE);      // owner 2026-11-13: Opponent row, then a separate mode / extra-rules row for vs CPU
+  const vsCpu = ['cpu', 'tag', 'gauntlet', 'run'].includes(PLAY_MODE);      // owner 2026-11-13: Opponent row, then a separate mode / extra-rules row for vs CPU
   playChips('pl-mode', [['cpu', 'vs CPU'], ['online', 'vs Bot'], ['watch', 'CPU vs CPU']], vsCpu ? 'cpu' : PLAY_MODE, 'play-opp');
-  playChips('pl-rule', [['cpu', 'Single match'], ['tag', 'Best of 3 (Tag Battle)'], ['gauntlet', 'Gauntlet']], PLAY_MODE, 'play-mode');
+  playChips('pl-rule', [['cpu', 'Single match'], ['tag', 'Best of 3 (Tag Battle)'], ['gauntlet', 'Gauntlet'], ['run', 'Run (Draft)']], PLAY_MODE, 'play-mode');
   const rw = $('pl-rule-w'); if (rw) rw.hidden = !vsCpu;
   const sl = SLOTS[ACTIVE_SLOT], prof = SETTINGS.cpuRandom ? 'random' : cpuProfileName(null), lvl = SETTINGS.cpuLevel || 'normal', first = SETTINGS.firstTurn || 'coin';
   $('pl-stats').innerHTML = `<span><b>${HISTORY.length}</b> matches played</span>`;
   const sty = PLAY_STYLES.find(x => x[0] === prof) || PLAY_STYLES[0];
-  $('pl-sum').innerHTML = [['Deck', PLAY_MODE === 'tag' ? (TAG_SEL.length ? TAG_SEL.map(i => SLOTS[i].name).join(' + ') : 'Pick two decks') : sl ? sl.name : 'Deck'], ['Opponent', PLAY_MODE === 'watch' ? 'CPU vs CPU' : PLAY_MODE === 'online' ? 'Server bot' : PLAY_MODE === 'tag' ? 'Tag Battle · first to 2' : PLAY_MODE === 'gauntlet' ? GAUNTLET[Math.min(gauntletLoad().next, GAUNTLET.length - 1)].n : sty[1] + ' CPU · ' + cap(lvl)], ['Format', fmtTitle()], ['First Turn', (PLAY_FIRST.find(x => x[0] === first) || PLAY_FIRST[0])[1]], ['Speed', cap(SETTINGS.speed)]].map(([k, v]) => `<div class="sbox"><span>${k}</span><b>${esc(v)}</b></div>`).join('');
+  $('pl-sum').innerHTML = [['Deck', PLAY_MODE === 'run' ? 'Run deck' : PLAY_MODE === 'tag' ? (TAG_SEL.length ? TAG_SEL.map(i => SLOTS[i].name).join(' + ') : 'Pick two decks') : sl ? sl.name : 'Deck'], ['Opponent', PLAY_MODE === 'watch' ? 'CPU vs CPU' : PLAY_MODE === 'online' ? 'Server bot' : PLAY_MODE === 'tag' ? 'Tag Battle · first to 2' : PLAY_MODE === 'run' ? GAUNTLET[(runLoad().run || { stage: 0 }).stage].n : PLAY_MODE === 'gauntlet' ? GAUNTLET[Math.min(gauntletLoad().next, GAUNTLET.length - 1)].n : sty[1] + ' CPU · ' + cap(lvl)], ['Format', fmtTitle()], ['First Turn', (PLAY_FIRST.find(x => x[0] === first) || PLAY_FIRST[0])[1]], ['Speed', cap(SETTINGS.speed)]].map(([k, v]) => `<div class="sbox"><span>${k}</span><b>${esc(v)}</b></div>`).join('');
   $('play-decks').innerHTML = SLOTS.map((x, i) => { if (!dkListed(i)) return ''; const t = deckTotal(x.cards), ok = t && validateDeck(x.cards, FORMAT).ok, top = dkCover(x.cards, x.key || null, x.cover)[0];      // the same cover as the My decks tile (chosen cover, Key Card, key Nexus, most played)
     return `<button class="dbox${(PLAY_MODE === 'tag' ? TAG_SEL.includes(i) : i === ACTIVE_SLOT) ? ' on' : ''}" data-a="play-slot" data-v="${i}" aria-pressed="${PLAY_MODE === 'tag' ? TAG_SEL.includes(i) : i === ACTIVE_SLOT}">${top ? cardFaceHTML(CARDS[top], false) : '<div class="cf"></div>'}<b>${esc(x.name)}</b><small>${t}/40 · ${t ? (ok ? 'legal' : 'not ready') : 'empty'}</small></button>`; }).join('');
   $('pl-style').innerHTML = PLAY_STYLES.map(([v, l, d]) => `<button class="opt${v === prof ? ' on' : ''}" data-a="play-style" data-v="${v}" aria-pressed="${v === prof}"><span><b>${l}</b><span>${d}</span></span></button>`).join('');
@@ -16015,14 +16015,14 @@ function renderPlay() {
   playChips('pl-fmt', [['standard', 'Standard'], ['eternal', 'Eternal']], FORMAT, 'play-fmt');
   playChips('pl-first', PLAY_FIRST, first, 'play-first');
   playChips('pl-speed', PLAY_SPEEDS, SETTINGS.speed, 'play-speed');
-  const gb = $('pl-gauntlet'); if (gb) { gb.hidden = PLAY_MODE !== 'gauntlet'; if (PLAY_MODE === 'gauntlet') gb.innerHTML = '<div class="sec" style="margin:0 0 6px">Gauntlet</div>' + gauntletHTML(); }
+  const gb = $('pl-gauntlet'); if (gb) { gb.hidden = !['gauntlet', 'run'].includes(PLAY_MODE); if (!gb.hidden) gb.innerHTML = PLAY_MODE === 'run' ? '<div class="sec" style="margin:0 0 6px">Run</div>' + runHTML() : '<div class="sec" style="margin:0 0 6px">Gauntlet</div>' + gauntletHTML(); }
   $('pl-hints').setAttribute('aria-pressed', String(SETTINGS.hints !== false));
-  const ok = validateDeck(PLAYER_DECK).ok;
+  const ok = PLAY_MODE === 'run' || validateDeck(PLAYER_DECK).ok;
   document.querySelectorAll('#view-play .pl-start').forEach(b => b.classList.toggle('blocked', !ok));   // still clickable: start explains why
 }
 function playSet(kind, v) {
   if (kind === 'mode') PLAY_MODE = v;
-  else if (kind === 'opp') { if (!(v === 'cpu' && ['tag', 'gauntlet'].includes(PLAY_MODE))) PLAY_MODE = v; }      // vs CPU keeps the chosen mode
+  else if (kind === 'opp') { if (!(v === 'cpu' && ['tag', 'gauntlet', 'run'].includes(PLAY_MODE))) PLAY_MODE = v; }      // vs CPU keeps the chosen mode
   else if (kind === 'style' && v === 'random') { SETTINGS.cpuRandom = true; saveSettings(); }
   else if (kind === 'style' && CPU_PROFILES[v]) { SETTINGS.cpuRandom = false; setCpuProfile(v); }
   else if (kind === 'level' && PLAY_LEVELS.some(x => x[0] === v)) { SETTINGS.cpuLevel = v; saveSettings(); }
@@ -18327,6 +18327,7 @@ function deckOfMatchHTML(p) {
 }
 function showGameOver() {
   if (!G) return;
+  if (typeof runOver === 'function') { const t = runOver(); if (t) return t; }      // a stage of a Run
   if (typeof tagOver === 'function') { const t = tagOver(); if (t) return t; }
   if (typeof gauntletOver === 'function') { const t = gauntletOver(); if (t) return t; }      // a game of a Tag Battle: score and next game
   const W = !!G.watch, won = G.winner === 'player', draw = !G.winner;
@@ -19101,6 +19102,104 @@ function gauntletPortrait(o) {
 function gauntletHTML() {
   const st = gauntletLoad();
   return GAUNTLET.map((o, i) => `<div class="drow${i === st.next ? ' on' : ''}" style="opacity:${i > st.next ? .45 : 1}">${gauntletPortrait(o)}<b>${i + 1}. ${esc(o.n)}</b> <span class="mut">${cap(o.lv)} · ${esc(o.say)}${i < st.next ? ' · ✓' : ''}</span></div>`).join('') + (st.clears ? `<div class="mut" style="margin-top:6px">Cleared ${st.clears} time${st.clears === 1 ? '' : 's'}.</div>` : '');
+}
+/* ---------------------------------------------------------------------
+   2026-12-23: RUN (draft). Start with a ready-made deck, beat seven CPU opponents in a row. After each win pick one of three complete
+   cards: it replaces three copies in the run deck. One loss ends the run. The run has its own storage key and never touches the deck
+   slots. Opponents are the first seven of the Gauntlet (names, levels, styles).
+   --------------------------------------------------------------------- */
+const RUN_KEY = 'aeterna.run.v1', RUN_LEN = 7;
+/** @type {any} */
+let RUNM = null;      // the running run match: { g }
+function runLoad() { try { const o = JSON.parse(localStorage.getItem(RUN_KEY)) || {}; return { run: o.run && o.run.deck ? o.run : null, best: o.best | 0, clears: o.clears | 0 }; } catch (e) { return { run: null, best: 0, clears: 0 }; } }
+function runSave(o) { try { localStorage.setItem(RUN_KEY, JSON.stringify(o)); } catch (e) { /* blocked: this visit only */ } }
+const runComplete = id => !!CARDS[id] && CARDS[id].implemented !== false && !CARDS[id].partial;
+/** a small own random stream: offers are fixed for a run and a stage (a reload cannot reroll), and the match stream is not touched */
+function runRand(seed) { let a = seed >>> 0 || 1; return () => { a = (Math.imul(a, 1664525) + 1013904223) >>> 0; return a / 4294967296; }; }
+/** the run deck after taking `id`: three copies of the closest cards (same type first, then cost) make room; null when not legal */
+function runSwap(cards, id, key, format = FORMAT) {
+  const c = CARDS[id], d = Object.assign({}, cards), n = Math.min(3, 3 - (d[id] || 0));
+  let left = n;
+  const out = Object.keys(d).filter(x => x !== id && x !== key && CARDS[x] && !CARDS[x].contract)
+    .sort((a, b) => (CARDS[a].type === c.type ? 0 : 1) - (CARDS[b].type === c.type ? 0 : 1) || Math.abs(CARDS[a].cost - c.cost) - Math.abs(CARDS[b].cost - c.cost) || (a < b ? -1 : 1));
+  for (const x of out) { while (left && d[x] > 0) { d[x]--; left--; } if (!d[x]) delete d[x]; if (!left) break; }
+  if (!n || left) return null;
+  d[id] = (d[id] || 0) + n;
+  return validateDeck(d, format).ok ? d : null;
+}
+/** three different complete cards of the deck's main colour that keep the deck legal */
+function runOffers(run, format = run.format) {
+  const count = {};
+  for (const [id, n] of Object.entries(run.deck)) if (CARDS[id]) count[CARDS[id].symbol] = (count[CARDS[id].symbol] || 0) + n;
+  const main = Object.keys(count).sort((a, b) => count[b] - count[a])[0];
+  const pool = Object.keys(CARDS).filter(id => { const c = CARDS[id]; return c.symbol === main && ['Spirit', 'Magic', 'Nexus'].includes(c.type) && !c.token && !c.contract && c.desc && runComplete(id) && !run.deck[id] && !legalityOf(id, format); }).sort();
+  const rnd = runRand(run.seed + run.stage * 7919), out = [], names = new Set();
+  for (let t = 0; t < 400 && out.length < 3 && pool.length; t++) {
+    const id = pool[Math.floor(rnd() * pool.length)];
+    if (!names.has(CARDS[id].name) && runSwap(run.deck, id, run.key, format)) { names.add(CARDS[id].name); out.push(id); }
+  }
+  return out;
+}
+/** a new run: a legal ready-made deck made of complete cards only */
+function runNew(seed, format = FORMAT) {
+  const all = gauntletDecks(format), full = all.filter(d => Object.keys(d.cards).every(runComplete));
+  const decks = full.length ? full : all;
+  if (!decks.length) return null;
+  const d = decks[seed % decks.length];
+  return { seed, format, stage: 0, name: d.name, deck: Object.assign({}, d.cards), key: keyOfDeck(d.cards, d.key), picks: [], pick: false };
+}
+/** book the result of the current stage: a win moves on (and owes a pick), anything else ends the run */
+function runResult(st, won) {
+  const r = st.run; if (!r) return st;
+  if (!won) return Object.assign(st, { run: null });
+  r.stage++; st.best = Math.max(st.best, r.stage);
+  if (r.stage >= RUN_LEN) { st.clears++; st.run = null; } else r.pick = true;
+  return st;
+}
+async function runPickCard() {
+  const st = runLoad(), r = st.run; if (!r || !r.pick) return;
+  const ids = runOffers(r);
+  if (ids.length) {
+    const v = await modal({ uiOnly: true, wide: true, noClose: true, title: `Run · choose a card (stage ${r.stage + 1}/${RUN_LEN})`,
+      html: `<p>It replaces three copies in your run deck.</p><div class="run-offers" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">${ids.map(id => `<div style="width:148px">${cardFaceHTML(CARDS[id], false)}<div class="mut" style="font-size:12px;white-space:pre-line">${esc(CARDS[id].desc)}</div></div>`).join('')}</div>`,
+      buttons: ids.map(id => ({ label: CARDS[id].name, cls: 'blue', value: id })).concat([{ label: 'Skip', value: 'skip' }]) });
+    if (v == null) return;
+    const d = v === 'skip' ? null : runSwap(r.deck, v, r.key, r.format);
+    if (d) { r.deck = d; r.picks.push(v); }
+  }
+  r.pick = false; runSave(st); renderPlay();
+}
+async function runStart() {
+  const st = runLoad();
+  if (!st.run) { st.run = runNew(Date.now() >>> 0); if (!st.run) return info('Run', 'No ready-made deck is legal in this format.'); runSave(st); }
+  if (st.run.format !== FORMAT) return info('Run', `This run is in ${fmtName(st.run.format)}. Switch the format to continue it.`);
+  if (st.run.pick) await runPickCard();
+  const r = runLoad().run; if (!r || r.pick) return;
+  const o = GAUNTLET[r.stage], decks = gauntletDecks(), d = decks[(r.seed + r.stage * 3 + 1) % decks.length];
+  CPU_KEY = keyOfDeck(d.cards, d.key) || null; CPU_DECK_NAME = d.name; GAUNT = null;
+  const run = startNewGame({ deckA: Object.assign({}, r.deck), keyA: r.key, deckB: Object.assign({}, d.cards), keyB: CPU_KEY, lvl: o.lv, prof: o.prof, think: o.think, first: SETTINGS.firstTurn || 'coin' });
+  RUNM = { g: G, counted: null };
+  if (G && G.meta) { G.meta.you = `Run · ${r.name}`; G.meta.cpu = `${o.n} · ${d.name}`; }
+  run.catch(() => { /* the match was closed */ });
+}
+function runOver() {
+  const T = RUNM; if (!T || !G || T.g !== G || !G.over) return null;
+  const won = G.winner === 'player';
+  if (T.counted === null) { const st = runLoad(); T.counted = st.run ? st.run.stage : 0; runSave(runResult(st, won)); }
+  const st = runLoad(), fin = won && T.counted + 1 >= RUN_LEN;
+  return modal({ uiOnly: true, title: fin ? '🏆 RUN CLEARED' : won ? `🏆 Stage ${T.counted + 1} won` : '💀 Run over',
+    html: `<p>${fin ? 'You beat all seven opponents.' : won ? `Next: <b>${esc(GAUNTLET[T.counted + 1].n)}</b>.` : `You reached stage ${T.counted + 1}. Best: ${st.best} win${st.best === 1 ? '' : 's'}.`}</p>`,
+    buttons: [{ label: won && !fin ? 'Continue' : 'New Run', cls: 'primary', value: 'go' }, { label: 'Main Menu', value: 'lobby' }, { label: 'View Board', value: 'board' }] }).then(v => {
+    if (v === 'go') { resultBtn(false); runStart(); }
+    else if (v === 'lobby') { RUNM = null; SESSION++; clearPick(); G = null; resultBtn(false); switchView('view-lobby'); }
+    else resultBtn(true);
+  });
+}
+function runHTML() {
+  const st = runLoad(), r = st.run;
+  return `<div class="mut">${r ? `Stage <b>${r.stage + 1}/${RUN_LEN}</b> · ${esc(r.name)} · next: <b>${esc(GAUNTLET[r.stage].n)}</b>` : 'Start with a ready-made deck. After each win, add a new card. One loss ends the run.'}</div>`
+    + (r && r.picks.length ? `<div class="mut">Added: ${r.picks.map(id => esc(CARDS[id] ? CARDS[id].name : id)).join(', ')}</div>` : '')
+    + `<div class="mut">Best: ${st.best} win${st.best === 1 ? '' : 's'}${st.clears ? ` · cleared ${st.clears}×` : ''}</div>`;
 }
 /* ---------------------------------------------------------------------
    v0.228.0 (CrossOver gap plan, D12): TURN TIMER (Settings > Turn timer: Off / 60 / 120 / 180 s). It counts down your own turn in a small chip in the
@@ -20126,7 +20225,7 @@ function testSetup() {            // dev hook: a quiet board with no match loop 
   switchView('view-playmat'); render(); return G;
 }
 const defBuiltin = o => { defCard(o); BUILTIN_IDS.add(o.id); };      // test fixtures register through this so their ids stay reserved
-window.BS = { safePickHtml, showLoading, hideLoading, artPick, artPicked, artChoicesHTML, get CP_VIEW() { return CP_VIEW; }, artVEff, artAltCount, setArtOrig, ARTV, artVariants, setArtV, artVOf, variantUrl, timerTick, get TMR() { return TMR; }, GAUNTLET, gauntletLoad, gauntletStart, gauntletOver, gauntletHTML, get GAUNT() { return GAUNT; }, statsLoad, statsBump, statsFlag, deckColorOf, tagOverNext: () => tagNext(), tagCheck, tagToggle, tagStart, tagOver, get TAG() { return TAG; }, get TAG_SEL() { return TAG_SEL; }, tutStart, tutTick, get TUT() { return TUT; }, QUIZ_BANK, quizRound, openLogModal, whyFor, keyCut, playerFx, playerFxHTML, rebirthFlip, rebirthUnflip, rebirthSweep, rebirthTarget, fxMatch, rankOf, dailyMissions, setAvatar, get AVATAR() { return AVATAR; }, ACHIEVEMENTS, dayNo, bugURL, profileStats, cardOfDay, ART_ALT, setArt, cardPageHTML, DB_COLL, lore, loreSeries, renderLore, dbResetFilters, dbTap, dbRedo, dbSize, dbTestHand, get DB_SIZE() { return DB_SIZE; }, io, bindHost, removeCore, moveSoulTo, returnSoul, EMOTES, emoteLeft, emoteSend, setEmoteClock: f => { EMOTE_NOW = f; }, BAN_LIST_INFO, webPick, maxCopies, prebuiltLabel, fmtButton, defaultDeck, get CPU_DECK_NAME() { return CPU_DECK_NAME; }, SLEEVE_IMG, renderDecks, animMode, fxCueReset, aeQueueReset, aeRibbon, endOfBattle, MAT, matUse, setSection, navSync, renderHome, themePop, soulMagicOK, soulMagicHolder, soulMagicPick, THEME, THEME_COLS, setTheme, stepClick, stepTargets, get FX_STRICT() { return FX_STRICT; }, setFxStrict(v) { FX_STRICT = !!v; }, FX_WARNED, collectFx, setFuzz(o) { FUZZ = Object.assign({}, o || {}); }, get FUZZ() { return FUZZ; }, fuzzPick, ERR_LOG, errReport, onGameError, releaseStandby, leaveStandby, renderDeckBuilder, dbChange, dbUndo, dbSheet, DBF, dbSortCmp, get DB_UNDO() { return DB_UNDO.length; }, accelList, accelCost, accelOK, accelSources, useAccel, removedSummonable, summonFromRemoved, cpuAccelScore, cpuAccelMain, cpuAccelFlash, cpuSilverWheel, highSpeedOK, highSpeedSources, highSpeedSummon, cpuHighSpeed, isSealed, soulToLife, lifeTake, braveSummonedFx, abTaxOK, unblockableLow, activeLowAtk, fxValid, payBlockTax, payAtkTax, exhaustCostRelief, payAbTax, oppAttackHandFx, sentToTrashFx, magicFxAt, summonOK, lvNo, isUlt, noBlockActive, burstFlash, cpuBurstFlash, humanAttack, cpuAttack, attackStepOver, endAttackLocked, battleEndAttack, isGW, freeCores, moveCore, swapSoul, payCost, cpuCanPlay, coresAvailable, addCore, cpuKeepMagicOrPay, nameHTML, switchView, SET_KEY, dbFilterOK, cardColors, contractToDeck, redrawHand, cpuWantsRedraw, setHeavy, refreshOne, toRemoved, fxIf, burstLocked, drawPlusOf, costDestroyBonus, sendToken, canSendToken, tokenHome, attackSymbols, TOKEN_SUPPLY, isSpiritForm, ocActive, braveFits, braveTargets, isImagine, braveHosts, imagineFree, askBraveSide, braveAutoSide, fxEntries, combineBrave, braveSummon, separateBrave, canSeparate, braveRecheck, braveAfford, cpuBrave, handButtons, minCores, openFieldModal, cpuMain, VERSION, defBuiltin, beginTurn, endStep, newGame, takeFromVoid, checkDepletion, removeSpirit, lvIndex, mirageUsable, cpuCastMain, magicFx, magicText, costAltActive, flagActive, chargeAction, coresSent, startAttackFx, win, recordMatch, HISTORY: () => HISTORY, toggleLog, effectTextHTML, effectLines, titleCase, liveStatusHTML, openZoom, modal, closeModal, startPeek, SETTINGS, SLOTS: () => SLOTS, loadSlots, get ACTIVE_SLOT() { return ACTIVE_SLOT; }, switchSlot, loadPrebuilt, PREBUILT, cpuDeckFor, saveSettings, PACK_IDS, registerPack, clearImported, summonPaid, reviveTargets, doRevive, handUp, contractAdventTargets, doContractAdvent, manifestTargets, doManifest, soulCoreHolder, rng, seedRng, newSeed, runReplay, lastReplay, fireFxMulti, asResolving, replayOf, loadScenario, gameAct, matchSummary, get REPLAY() { return REPLAY; }, soulSource, soulToNexus, fxImmune, residualHTML, cardDetailHTML, setSimDeckB(d, key) { SIM_DECK_B = d; SIM_DECK_B_KEY = key || null; }, activatable, activateFx, cpuActivate, toSoulState, bounceCard, runActions, maybeBurst, flushBursts, summonFree, parseBurst, parseActionList, BURST_WHEN, fireFx, parseEffects, staticBp, FX_ACTIONS, removeNexus, magicUsable, magicTargets, castMagic, summonableOpts, flashTiming, cpuFlashChoice, setFormat, validateDeck, legalityOf, banStatus, get FORMAT() { return FORMAT; }, isPC, applyLayout, testSetup, mkInst, draw, keyOfDeck, pickKey, render, takeCores, IMG, cardImgSrc, imgCls, imgSty, importCards, importImages, textToDeck, deckToText, parseCard, loadImages, get PLAYER_DECK() { return PLAYER_DECK; }, get G() { return G; }, startNewGame, checkInvariants, CARDS, PRESET_DECK, humanCan, onNext, engineIdle, runPortRecord, viewerReplayOf, openViewer, replayFromRecord, portRecord, boardSnapshot, sendIntent, applyIntent, seatLoopOpen, cpuAnswer, INTENT_TYPES, cpuTurn, doBattle, summon, tributePay, effCost, effCostM, changeView, legacyPlan, legacyPay, canBlockState, blockedInferior, blockedByMark, canPlayCard, setBurst, fieldList, bpOf, setStep, get SESSION() { return SESSION; }, CPU_PROFILES, cpuProfileName, cpuEval, cpuPlayScore, cpuPlayChoice, cpuAuditOn, cpuAuditLog, cueTraceOn, cueTraceLog, cpuLethal, cpuAttackScore, cpuAttackChoice, cpuBlockScore, cpuChooseBlock, setCpuProfile, setSimProfiles(o) { CPU_SIM_PROFILES = Object.assign({}, o || {}); }, lifeValue, symbolAttrs, fieldSymbols, symbolsOn, reductionOf, extraReduction };
+window.BS = { runNew, runSwap, runOffers, runResult, runLoad, runStart, runComplete, safePickHtml, showLoading, hideLoading, artPick, artPicked, artChoicesHTML, get CP_VIEW() { return CP_VIEW; }, artVEff, artAltCount, setArtOrig, ARTV, artVariants, setArtV, artVOf, variantUrl, timerTick, get TMR() { return TMR; }, GAUNTLET, gauntletLoad, gauntletStart, gauntletOver, gauntletHTML, get GAUNT() { return GAUNT; }, statsLoad, statsBump, statsFlag, deckColorOf, tagOverNext: () => tagNext(), tagCheck, tagToggle, tagStart, tagOver, get TAG() { return TAG; }, get TAG_SEL() { return TAG_SEL; }, tutStart, tutTick, get TUT() { return TUT; }, QUIZ_BANK, quizRound, openLogModal, whyFor, keyCut, playerFx, playerFxHTML, rebirthFlip, rebirthUnflip, rebirthSweep, rebirthTarget, fxMatch, rankOf, dailyMissions, setAvatar, get AVATAR() { return AVATAR; }, ACHIEVEMENTS, dayNo, bugURL, profileStats, cardOfDay, ART_ALT, setArt, cardPageHTML, DB_COLL, lore, loreSeries, renderLore, dbResetFilters, dbTap, dbRedo, dbSize, dbTestHand, get DB_SIZE() { return DB_SIZE; }, io, bindHost, removeCore, moveSoulTo, returnSoul, EMOTES, emoteLeft, emoteSend, setEmoteClock: f => { EMOTE_NOW = f; }, BAN_LIST_INFO, webPick, maxCopies, prebuiltLabel, fmtButton, defaultDeck, get CPU_DECK_NAME() { return CPU_DECK_NAME; }, SLEEVE_IMG, renderDecks, animMode, fxCueReset, aeQueueReset, aeRibbon, endOfBattle, MAT, matUse, setSection, navSync, renderHome, themePop, soulMagicOK, soulMagicHolder, soulMagicPick, THEME, THEME_COLS, setTheme, stepClick, stepTargets, get FX_STRICT() { return FX_STRICT; }, setFxStrict(v) { FX_STRICT = !!v; }, FX_WARNED, collectFx, setFuzz(o) { FUZZ = Object.assign({}, o || {}); }, get FUZZ() { return FUZZ; }, fuzzPick, ERR_LOG, errReport, onGameError, releaseStandby, leaveStandby, renderDeckBuilder, dbChange, dbUndo, dbSheet, DBF, dbSortCmp, get DB_UNDO() { return DB_UNDO.length; }, accelList, accelCost, accelOK, accelSources, useAccel, removedSummonable, summonFromRemoved, cpuAccelScore, cpuAccelMain, cpuAccelFlash, cpuSilverWheel, highSpeedOK, highSpeedSources, highSpeedSummon, cpuHighSpeed, isSealed, soulToLife, lifeTake, braveSummonedFx, abTaxOK, unblockableLow, activeLowAtk, fxValid, payBlockTax, payAtkTax, exhaustCostRelief, payAbTax, oppAttackHandFx, sentToTrashFx, magicFxAt, summonOK, lvNo, isUlt, noBlockActive, burstFlash, cpuBurstFlash, humanAttack, cpuAttack, attackStepOver, endAttackLocked, battleEndAttack, isGW, freeCores, moveCore, swapSoul, payCost, cpuCanPlay, coresAvailable, addCore, cpuKeepMagicOrPay, nameHTML, switchView, SET_KEY, dbFilterOK, cardColors, contractToDeck, redrawHand, cpuWantsRedraw, setHeavy, refreshOne, toRemoved, fxIf, burstLocked, drawPlusOf, costDestroyBonus, sendToken, canSendToken, tokenHome, attackSymbols, TOKEN_SUPPLY, isSpiritForm, ocActive, braveFits, braveTargets, isImagine, braveHosts, imagineFree, askBraveSide, braveAutoSide, fxEntries, combineBrave, braveSummon, separateBrave, canSeparate, braveRecheck, braveAfford, cpuBrave, handButtons, minCores, openFieldModal, cpuMain, VERSION, defBuiltin, beginTurn, endStep, newGame, takeFromVoid, checkDepletion, removeSpirit, lvIndex, mirageUsable, cpuCastMain, magicFx, magicText, costAltActive, flagActive, chargeAction, coresSent, startAttackFx, win, recordMatch, HISTORY: () => HISTORY, toggleLog, effectTextHTML, effectLines, titleCase, liveStatusHTML, openZoom, modal, closeModal, startPeek, SETTINGS, SLOTS: () => SLOTS, loadSlots, get ACTIVE_SLOT() { return ACTIVE_SLOT; }, switchSlot, loadPrebuilt, PREBUILT, cpuDeckFor, saveSettings, PACK_IDS, registerPack, clearImported, summonPaid, reviveTargets, doRevive, handUp, contractAdventTargets, doContractAdvent, manifestTargets, doManifest, soulCoreHolder, rng, seedRng, newSeed, runReplay, lastReplay, fireFxMulti, asResolving, replayOf, loadScenario, gameAct, matchSummary, get REPLAY() { return REPLAY; }, soulSource, soulToNexus, fxImmune, residualHTML, cardDetailHTML, setSimDeckB(d, key) { SIM_DECK_B = d; SIM_DECK_B_KEY = key || null; }, activatable, activateFx, cpuActivate, toSoulState, bounceCard, runActions, maybeBurst, flushBursts, summonFree, parseBurst, parseActionList, BURST_WHEN, fireFx, parseEffects, staticBp, FX_ACTIONS, removeNexus, magicUsable, magicTargets, castMagic, summonableOpts, flashTiming, cpuFlashChoice, setFormat, validateDeck, legalityOf, banStatus, get FORMAT() { return FORMAT; }, isPC, applyLayout, testSetup, mkInst, draw, keyOfDeck, pickKey, render, takeCores, IMG, cardImgSrc, imgCls, imgSty, importCards, importImages, textToDeck, deckToText, parseCard, loadImages, get PLAYER_DECK() { return PLAYER_DECK; }, get G() { return G; }, startNewGame, checkInvariants, CARDS, PRESET_DECK, humanCan, onNext, engineIdle, runPortRecord, viewerReplayOf, openViewer, replayFromRecord, portRecord, boardSnapshot, sendIntent, applyIntent, seatLoopOpen, cpuAnswer, INTENT_TYPES, cpuTurn, doBattle, summon, tributePay, effCost, effCostM, changeView, legacyPlan, legacyPay, canBlockState, blockedInferior, blockedByMark, canPlayCard, setBurst, fieldList, bpOf, setStep, get SESSION() { return SESSION; }, CPU_PROFILES, cpuProfileName, cpuEval, cpuPlayScore, cpuPlayChoice, cpuAuditOn, cpuAuditLog, cueTraceOn, cueTraceLog, cpuLethal, cpuAttackScore, cpuAttackChoice, cpuBlockScore, cpuChooseBlock, setCpuProfile, setSimProfiles(o) { CPU_SIM_PROFILES = Object.assign({}, o || {}); }, lifeValue, symbolAttrs, fieldSymbols, symbolsOn, reductionOf, extraReduction };
 /* Owner 2026-11-15: one loading screen for every wait. showLoading(label) puts the opening screen (a copy kept at boot) over
    the page, hideLoading() fades it out; a lost wait never traps the page (auto-hide after LOADER_MAX_MS). */
 const BOOT_SPLASH_MS = 3000, LOADER_MAX_MS = 20000;
