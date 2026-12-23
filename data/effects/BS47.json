@@ -1583,7 +1583,8 @@
        ]
       }
      }
-    ]
+    ],
+    "spiritOnly": true
    },
    {
     "trigger": "OPP_LEFT_BY_BURST",

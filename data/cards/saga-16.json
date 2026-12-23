@@ -6991,7 +6991,8 @@
       "do": "EXHAUST_FUNGAL_BEDS",
       "coresPer": 4
      }
-    ]
+    ],
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -7025,7 +7026,8 @@
       "do": "REFRESH_SPIRIT"
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks/Blocks) You can return an opposing exhausted Spirit/Ultimate to the deckbottom. Then, once per turn, you can refresh a Spirit you control."
+    "raw": "[LV2][LV3] (When Attacks/Blocks) You can return an opposing exhausted Spirit/Ultimate to the deckbottom. Then, once per turn, you can refresh a Spirit you control.",
+    "spiritOnly": true
    }
   ],
   "manifest": {
@@ -21746,7 +21748,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -21769,7 +21772,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "spiritOnly": true
    },
    {
     "trigger": "STATIC",

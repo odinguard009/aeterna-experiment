@@ -1164,7 +1164,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -1187,7 +1188,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "spiritOnly": true
    },
    {
     "trigger": "STATIC",

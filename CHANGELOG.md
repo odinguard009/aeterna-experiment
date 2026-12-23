@@ -4,6 +4,12 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.260.0
+- Lane: engine and UI
+- **New:** every Gauntlet opponent has its own ready-made deck; Gale Raider, Dusk Strategist and Aeterna Sovereign are bosses that start with an extra Reserve core and/or Life (shown in the list, on "Next opponent" and in the match log; recorded for replays).
+- **Fixed (rules):** more effects on mixed Spirit / Ultimate cards are flagged Spirit-only, a wrong flag on BS69-026 is removed, and the flag now also covers "at the end of the battle" actions. Still not covered: Magic and Burst blocks, and effects that print both kinds of target (BS46-10THX02 and others). The "up to" choice covers destroy and exhaust effects only.
+- Animation queue re-measured on a desktop: still up to 3.8 s behind (was 5.8 s); no change to the animations in this release.
+
 ## v0.259.0
 - Lane: engine and K
 - **Fixed:** twelve cards marked complete did not have the data for a printed keyword, so High Speed (10 cards), Awaken (BSC45-008) or Mani (BS77-020) did nothing.

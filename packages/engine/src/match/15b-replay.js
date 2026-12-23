@@ -16,7 +16,7 @@
 function newPortRecord(seed, deckA, deckB, watch, keyA, keyB) {
   const human = ['player', 'opponent'].filter(k => G.p[k] && !G.p[k].cpu);
   return { v: 2, build: VERSION, fp: ENGINE_FP, s: SESSION, seed, format: FORMAT, sim: SIM, watch: !!watch, deckA: Object.assign({}, deckA), deckB: Object.assign({}, deckB), human, lvl: G.lvl, cpuRev: G.cpuRev, smart: !!G.smart, payPick: !!G.payPick, payMode: G.payMode, first: G.rec.first, prof: G.rec.prof, keyA: keyA || null, keyB: keyB || null, keyW: KEY_WEIGHT,
-    cpu: SIM ? { profiles: Object.assign({}, CPU_SIM_PROFILES), fuzz: Object.assign({}, FUZZ), legacy: Object.assign({}, CPU_LEGACY) } : null, answers: [], wait: null };
+    cpu: SIM ? { profiles: Object.assign({}, CPU_SIM_PROFILES), fuzz: Object.assign({}, FUZZ), legacy: Object.assign({}, CPU_LEGACY) } : null, answers: [], wait: null, ...(G.rec.boss ? { boss: G.rec.boss } : {}) };
 }
 /** A copy of the current match's port record; `cut` when a decision is open now (the match waits for a host). */
 function portRecord() {
@@ -91,7 +91,7 @@ async function runPortRecord(rec, opts) {
   /** @type {PortRunResult} */
   let res;
   try {
-    startNewGame({ seed: rec.seed, deckA: rec.deckA, deckB: rec.deckB, noHistory: true, humanB: (rec.human || []).includes('opponent'), watch: !!rec.watch, keyA: rec.keyA, keyB: rec.keyB, lvl: rec.lvl || 'normal', cpuRev: rec.cpuRev || 1, smart: !!rec.smart, payPick: !!rec.payPick, payMode: rec.payMode || 'auto', first: rec.first || 'coin', prof: rec.prof || null }).catch(e => { if (e !== ABORT && errors.length < 3) errors.push(String(e && e.message)); });
+    startNewGame({ seed: rec.seed, deckA: rec.deckA, deckB: rec.deckB, noHistory: true, humanB: (rec.human || []).includes('opponent'), watch: !!rec.watch, keyA: rec.keyA, keyB: rec.keyB, lvl: rec.lvl || 'normal', cpuRev: rec.cpuRev || 1, smart: !!rec.smart, payPick: !!rec.payPick, payMode: rec.payMode || 'auto', first: rec.first || 'coin', prof: rec.prof || null, boss: rec.boss || null }).catch(e => { if (e !== ABORT && errors.length < 3) errors.push(String(e && e.message)); });
     while (!(G && G.over) && !stop && !errors.length && Date.now() - t0 < timeoutMs) await new Promise(r => setTimeout(r, 2));
     const over = !!(G && G.over), final = over ? matchSummary() : null, cut = G ? { log: G.hn || 0, hash: (G.hh >>> 0).toString(16) } : null;
     const same = !!(rec.final && final && ['winner', 'turn', 'log', 'hash'].every(k => rec.final[k] === final[k]));
@@ -153,7 +153,7 @@ function replayInto(rec, prefix, meta, human) {
     }
   });
   REPLAY = { fast: true, i: 0, port: true };
-  startNewGame({ seed: rec.seed, deckA: rec.deckA, deckB: rec.deckB, noHistory: true, humanB: human.includes('opponent'), watch: !!rec.watch, keyA: rec.keyA, keyB: rec.keyB, lvl: rec.lvl || 'normal', cpuRev: rec.cpuRev || 1, smart: !!rec.smart, payPick: !!rec.payPick, payMode: rec.payMode || 'auto', first: rec.first || 'coin', prof: rec.prof || null }).catch(e => { if (e !== ABORT) throw e; });
+  startNewGame({ seed: rec.seed, deckA: rec.deckA, deckB: rec.deckB, noHistory: true, humanB: human.includes('opponent'), watch: !!rec.watch, keyA: rec.keyA, keyB: rec.keyB, lvl: rec.lvl || 'normal', cpuRev: rec.cpuRev || 1, smart: !!rec.smart, payPick: !!rec.payPick, payMode: rec.payMode || 'auto', first: rec.first || 'coin', prof: rec.prof || null, boss: rec.boss || null }).catch(e => { if (e !== ABORT) throw e; });
   if (meta && G) G.meta = meta;                                // the history entry of the match stays the same one
 }
 /** Viewer replay (v 1) of a port record: board frames that play back in any later version without the engine. */

@@ -51,3 +51,11 @@ test('spiritOnly is per effect: the next effect of the same card reaches an Ulti
     for (const e of [{ actions: [{ do: 'PROBE' }], spiritOnly: true }, { actions: [{ do: 'PROBE' }] }]) await runActions({ p: P, opp: O, src, ctx: {} }, e, 'ATTACKS');
     return JSON.stringify(out);`), [false, true]);
 });
+// v0.260: the flag of an effect also covers what it queues for the end of the battle.
+test('spiritOnly is kept by an end-of-battle block', async () => {
+  assert.deepEqual(await run(`const src = put(P, 'BS31-012', 1), out = [];
+    FX_ACTIONS.PROBE = { run: async c => { out.push(!!c.spiritOnly); } };
+    G.battleNo = 1; const c = { p: P, opp: O, src, ctx: {} };
+    G.eob = []; await runActions(c, { actions: [{ do: 'END_BATTLE', then: [{ do: 'PROBE' }] }], spiritOnly: true }, 'ATTACKS'); await endOfBattle();
+    return JSON.stringify(out);`), [true]);
+});

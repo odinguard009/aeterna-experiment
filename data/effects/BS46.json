@@ -1019,7 +1019,8 @@
        ]
       }
      }
-    ]
+    ],
+    "spiritOnly": true
    },
    {
     "trigger": "ATTACKS",
@@ -1037,7 +1038,8 @@
       "each": 1
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) If you control any \"Antarc\"-named Ultimate/Nexus, send a core from any opposing Spirit to their Reserve."
+    "raw": "[LV2][LV3] (When Attacks) If you control any \"Antarc\"-named Ultimate/Nexus, send a core from any opposing Spirit to their Reserve.",
+    "spiritOnly": true
    }
   ]
  },
