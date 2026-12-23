@@ -26,6 +26,15 @@ const camouBlocks = (owner, t, c) => !!c.src && !!CARDS[c.src.id] && CARDS[c.src
 const spiritOnlyMemo = new Map();
 const spiritOnly = id => { let v = spiritOnlyMemo.get(id); if (v === undefined) { const t = (CARDS[id] && CARDS[id].desc) || ''; const q = t.replace(/[^.\n]*\b(?:unaffected|by opposing)\b[^.\n]*effects[^.\n]*/gi, '');      // "by opposing Spirit/Ultimate effects" names sources, not targets
   v = /opposing (?:(?!Zone|Life|Hand|Deck|Trash|\bthis\b|\byour?\b)[^.\n]){0,60}?Spirit/i.test(q) && !/Ultimate|opposing card|opposing Field|opposing core|cards? on the Field|cores? on the Field/i.test(q); spiritOnlyMemo.set(id, v); } return v; };
+/* The same rule on the owner's side ("Even if the effect is beneficial to you"): a source that speaks of "your ... Spirit" and never of an Ultimate
+   does not reach your Ultimates through passive bonuses, "all your Spirits" bonuses or target lists. The source itself is never excluded. */
+const ownSpiritMemo = new Map();
+function notForUlt(src, t) {
+  if (!src || !t || src === t || !CARDS[t.id] || CARDS[t.id].type !== 'Ultimate') return false;
+  let v = ownSpiritMemo.get(src.id);
+  if (v === undefined) { const d = (CARDS[src.id] && CARDS[src.id].desc) || ''; v = /your [^.\n]{0,60}?Spirit/i.test(d) && !/Ultimate|cards? on (your|the) Field|cores? on (your|the) Field/i.test(d); ownSpiritMemo.set(src.id, v); }
+  return v;
+}
 function wrapImmunity(actions) {
 for (const A of actions) {
   if (typeof A.cands !== 'function' || A.cands.immunityWrapped) continue;
@@ -38,6 +47,7 @@ for (const A of actions) {
     return L.filter(x => !(x && ((G.p.player.trash.includes(x) || G.p.opponent.trash.includes(x)) && trashSafe(x, c)))
       && !(x && oppField.includes(x) && CARDS[x.id].type === 'Ultimate' && c.src && spiritOnly(c.src.id))
       && !(x && !(a && a.ignoreImmune === true) && oppField.includes(x) && (fxImmune(opp, x, c) || camouBlocks(opp, x, c)))
+      && !(x && fieldList(c.p).includes(x) && notForUlt(c.src, x))
       && !(x && !(a && a.ignoreImmune === true) && c.src !== x && fieldList(c.p).includes(x) && flagActive(c.p, 'UNAFFECTED', x, e => e.exceptOwn === true)));      // v566 exceptOwn: also the owner's other effects skip it
   };
   A.cands.immunityWrapped = true;

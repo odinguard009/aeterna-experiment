@@ -3704,7 +3704,7 @@ function bindHost(h) {
    reduction: {color: n}         levels: [{cores, bp}]  (Nexus levels have no bp)
    --------------------------------------------------------------------- */
 const VERSION = '0.256.0';
-const ENGINE_FP = '8f356feedbfa';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
+const ENGINE_FP = '5a4306b61e26';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
 const CARDS = {};
 function defCard(o) {
   CARDS[o.id] = Object.assign({ type: 'Spirit', reduction: {}, symbols: 1, families: [], keywords: [], implemented: true, desc: 'Vanilla test card (no effect).', block: 'A' }, o);
@@ -4193,7 +4193,7 @@ function flagActiveField(owner, flag, subject, pred) {
       if (side !== owner ? e.to !== 'all' && e.to !== 'opp' : e.to === 'opp') continue;     
       if (e.lv && !e.lv.includes(L)) continue;
       if (e.oc && !ocActive(src)) continue;
-      if (e.to === 'own' || e.to === 'all' || e.to === 'opp' ? !fxMatch(CARDS[subject.id], e.match, subject) : src !== subject) continue;
+      if (e.to === 'own' || e.to === 'all' || e.to === 'opp' ? !fxMatch(CARDS[subject.id], e.match, subject) || notForUlt(src, subject) : src !== subject) continue;
       if (!fxIf(side, sideOpp, e.if, { selfInst: src })) continue;
       return true;
     }
@@ -4271,7 +4271,7 @@ function staticBp(i) {
       if (e.trigger !== 'STATIC' || !e.bp) continue;
       if (e.lv && !e.lv.includes(L)) continue;
       if (e.oc && !ocActive(src)) continue;
-      if ((e.to || 'self') === 'self' ? src !== i : (e.match != null && !fxMatch(CARDS[i.id], e.match, i))) continue;
+      if ((e.to || 'self') === 'self' ? src !== i : (e.match != null && !fxMatch(CARDS[i.id], e.match, i)) || notForUlt(src, i)) continue;
       if (e.other && src === i) continue;      // 2026-11 sweep: "all your other Spirits gain +N BP" (P084): the source itself is left out
       if (e.targetRefreshed && i.exhausted) continue;      // v132 "Spirits in refreshed state gain +N BP"
       if (e.attackingOnly && G.attacker !== i) continue;
@@ -5680,7 +5680,7 @@ function turnAllStamp(i) {
   for (const e of L) {
     if (e.t !== G.turnNo || e.seen[i.uid] || !G.p[e.side].spirits.includes(i)) continue;
     e.seen[i.uid] = 1; const k = CARDS[i.id], q = e.pred;
-    if ((q.match && !fxMatch(k, q.match, i)) || (q.costLe != null && k.cost > q.costLe) || (q.costIn && !q.costIn.includes(k.cost)) || (e.imm && fxImmune(G.p[e.side], i, { p: G.p[e.by], src: e.src }))) continue;
+    if ((q.match && !fxMatch(k, q.match, i)) || notForUlt(e.src, i) || (q.costLe != null && k.cost > q.costLe) || (q.costIn && !q.costIn.includes(k.cost)) || (e.imm && fxImmune(G.p[e.side], i, { p: G.p[e.by], src: e.src }))) continue;
     const sp = e.spec;
     if (sp.bp) i.bpMod = (i.bpMod || 0) + sp.bp; else if (sp.noAB) { i.noAB = true; i.noABTurn = G.turnNo; } else if (sp.sym) { if (!i.symTurn || i.symTurn.turn !== G.turnNo) i.symTurn = { turn: G.turnNo, cols: [] }; i.symTurn.cols.push(sp.sym); } else for (const f in sp.sets) i[f] = sp.sets[f] === 'turn' ? G.turnNo : sp.sets[f];
     log(`${k.name} arrives under ${CARDS[e.src.id].name}'s effect on all Spirits this turn${sp.bp ? ` (${sp.bp > 0 ? '+' : ''}${sp.bp} BP)` : ''}.`);
@@ -6450,6 +6450,15 @@ const camouBlocks = (owner, t, c) => !!c.src && !!CARDS[c.src.id] && CARDS[c.src
 const spiritOnlyMemo = new Map();
 const spiritOnly = id => { let v = spiritOnlyMemo.get(id); if (v === undefined) { const t = (CARDS[id] && CARDS[id].desc) || ''; const q = t.replace(/[^.\n]*\b(?:unaffected|by opposing)\b[^.\n]*effects[^.\n]*/gi, '');      // "by opposing Spirit/Ultimate effects" names sources, not targets
   v = /opposing (?:(?!Zone|Life|Hand|Deck|Trash|\bthis\b|\byour?\b)[^.\n]){0,60}?Spirit/i.test(q) && !/Ultimate|opposing card|opposing Field|opposing core|cards? on the Field|cores? on the Field/i.test(q); spiritOnlyMemo.set(id, v); } return v; };
+/* The same rule on the owner's side ("Even if the effect is beneficial to you"): a source that speaks of "your ... Spirit" and never of an Ultimate
+   does not reach your Ultimates through passive bonuses, "all your Spirits" bonuses or target lists. The source itself is never excluded. */
+const ownSpiritMemo = new Map();
+function notForUlt(src, t) {
+  if (!src || !t || src === t || !CARDS[t.id] || CARDS[t.id].type !== 'Ultimate') return false;
+  let v = ownSpiritMemo.get(src.id);
+  if (v === undefined) { const d = (CARDS[src.id] && CARDS[src.id].desc) || ''; v = /your [^.\n]{0,60}?Spirit/i.test(d) && !/Ultimate|cards? on (your|the) Field|cores? on (your|the) Field/i.test(d); ownSpiritMemo.set(src.id, v); }
+  return v;
+}
 function wrapImmunity(actions) {
 for (const A of actions) {
   if (typeof A.cands !== 'function' || A.cands.immunityWrapped) continue;
@@ -6462,6 +6471,7 @@ for (const A of actions) {
     return L.filter(x => !(x && ((G.p.player.trash.includes(x) || G.p.opponent.trash.includes(x)) && trashSafe(x, c)))
       && !(x && oppField.includes(x) && CARDS[x.id].type === 'Ultimate' && c.src && spiritOnly(c.src.id))
       && !(x && !(a && a.ignoreImmune === true) && oppField.includes(x) && (fxImmune(opp, x, c) || camouBlocks(opp, x, c)))
+      && !(x && fieldList(c.p).includes(x) && notForUlt(c.src, x))
       && !(x && !(a && a.ignoreImmune === true) && c.src !== x && fieldList(c.p).includes(x) && flagActive(c.p, 'UNAFFECTED', x, e => e.exceptOwn === true)));      // v566 exceptOwn: also the owner's other effects skip it
   };
   A.cands.immunityWrapped = true;
@@ -7845,7 +7855,7 @@ Object.assign(FX_ACTIONS, {
   BP_PLUS: { chk: a => Number.isInteger(a.n) && a.n >= 1000 && (a.perCrushed == null || (a.perCrushed === 'spirit' && (a.to || 'self') === 'self' && a.per == null && a.perReserve == null)) && ['self', 'attacker', 'own'].includes(a.to || 'self') && (a.pick == null || ((a.to || 'self') === 'own' && Number.isInteger(a.pick) && a.pick >= 1 && a.pick <= 3)) && (a.per == null || perOk(a.per)) && (a.perReserve == null || (a.perReserve === true && a.per == null && (a.to || 'self') === 'self')) && (a.pickPerLegacy == null || (a.pickPerLegacy === true && a.pick >= 1)) && (a.battle == null || ((a.battle === 'attacking' || a.battle === 'blocking') && a.to === 'own' && a.pick == null)),      // v195 pickPerLegacy: "for each EX Symbol banished via this Legacy, target +1 Spirits"
     txt: a => `${a.to === 'own' ? 'your matching Spirits' : a.to === 'attacker' ? 'the attacking Spirit' : 'this Spirit'} gain +${a.n} BP${a.per ? ' for each matching card you control' : ''} this turn`,
     run: async (c, a) => {
-      let L = (a.to || 'self') === 'self' ? [c.src] : a.to === 'attacker' ? (c.ctx.attacker ? [c.ctx.attacker] : []) : c.p.spirits.filter(s => fxMatch(CARDS[s.id], a.match, s) && (!a.battle || s === (a.battle === 'attacking' ? G.attacker : G.blocker)));      // v302 battle: only your Spirit currently attacking / blocking
+      let L = (a.to || 'self') === 'self' ? [c.src] : a.to === 'attacker' ? (c.ctx.attacker ? [c.ctx.attacker] : []) : c.p.spirits.filter(s => fxMatch(CARDS[s.id], a.match, s) && (!a.battle || s === (a.battle === 'attacking' ? G.attacker : G.blocker)) && !notForUlt(c.src, s));      // v302 battle: only your Spirit currently attacking / blocking
       const pickN = (a.pick || 0) + (a.pickPerLegacy ? (c.src.legacyN || 0) : 0);      // v195
       if (pickN && L.length > pickN) { const ch = []; while (ch.length < pickN) { const t = await fxPickTarget(c, L.filter(x => !ch.includes(x)), `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap up to ${pickN} of your Spirits (${ch.length} chosen) for +${a.n} BP.`); if (!t) break; ch.push(t); } L = ch; }      // v0.196 pick: "target up to N Spirits you control"
       const n = a.perCrushed ? a.n * (c.ctx.crushed || []).filter(x => ['Spirit', 'Ultimate', 'Token Spirit'].includes(CARDS[x.id].type)).length : a.perReserve ? a.n * c.p.reserve.n : a.per ? a.n * perCount(c.p, a.per, c.opp) : a.n;     // v0.72 per: counted when it resolves; v0.195 perReserve: cores in your Reserve
@@ -12571,7 +12581,7 @@ function extraSymbolsOf(owner, i) {
   }
   for (const src of fieldList(owner)) { const SL = lvNo(src);      // v358 to:'own' + match: "all your Cost 6 or more Thunderive Spirits gain an extra Yellow symbol"
     for (const { e } of fxEntries(src)) {
-      if (e.trigger !== 'STATIC' || e.flag !== 'EXTRA_SYMBOL' || e.to !== 'own' || (e.lv && !e.lv.includes(SL)) || !fxMatch(CARDS[i.id], e.match, i) || !fxIf(owner, opp, e.if, { selfInst: src })) continue;
+      if (e.trigger !== 'STATIC' || e.flag !== 'EXTRA_SYMBOL' || e.to !== 'own' || (e.lv && !e.lv.includes(SL)) || !fxMatch(CARDS[i.id], e.match, i) || notForUlt(src, i) || !fxIf(owner, opp, e.if, { selfInst: src })) continue;
       for (let k = 0; k < (e.n || 1); k++) out.push([e.color]); } }
   return out;
 }
