@@ -203,7 +203,7 @@ AUDIO, sfx, ACT, ACT_Q, actFlush, webAction, sendIntent, webView, sfxOf, choiceH
 ## apps/web/src/13f-replay.js (61 lines, ~1.4k tokens) — REPLAY VIEWER (v0.86.0, phase F4 part 2 = monorepo step M4 rest; formats: packages/engine/src/match/15b-replay.js)
 rvName, rvCards, rvField, rvSideHTML, rvFrameHTML, openViewer, replayFromRecord, replayWatch, replaySave, replayOpenFile
 
-## apps/web/src/13g-anim.js (244 lines, ~5.5k tokens) — v0.92.0 U5b LIGHT BATTLE ANIMATIONS (roadmap item U, owner 2026-10-21; docs/DESIGN.md section 0, U5b)
+## apps/web/src/13g-anim.js (245 lines, ~5.5k tokens) — v0.92.0 U5b LIGHT BATTLE ANIMATIONS (roadmap item U, owner 2026-10-21; docs/DESIGN.md section 0, U5b)
 spdF, aePace, AE_PACE, aeTickPace, aeLater, animMode, ANIM, rectOf, visEl, AE_END, CUE_TRACE, cueTraceOn, cueTraceLog, aeGroup, aeSlot, aeQueueReset, animIdle, anc, aeAt, placeR, aeFx, aeBeam, CF_SEEN, flyGem, coreEnd, CF_PEND, coreFly, cfFlush, coreFlows, drawFly, burstFlip, cpuSide, focusNew, aeSlides, keyCut, animCues
 
 ## apps/web/src/13h-decks.js (200 lines, ~5.7k tokens) — v0.93.0 U6 MY DECKS (docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html "My decks PC / phone")

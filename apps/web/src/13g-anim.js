@@ -36,13 +36,14 @@ function cueTraceOn(on) { CUE_TRACE = on ? [] : null; return CUE_TRACE; }
 function cueTraceLog() { return CUE_TRACE; }
 function aeGroup(key) {
   if (!AE_TICK) { AE_TICK = new Map(); Promise.resolve().then(() => { AE_TICK = null; AE_GRP = null; }); }
-  if (!AE_TICK.has(key)) AE_TICK.set(key, Math.max(performance.now(), AE_END));
+  if (!AE_TICK.has(key)) AE_TICK.set(key, null);      // v0.261: the start is fixed by the first cue booked; a group that books nothing must not hold an early start
   AE_GRP = key;
 }
 /** delay (ms from now) of the current group, and book its cue until `end` ms after that start */
 function aeSlot(dur) {
   if (!AE_GRP || !AE_TICK || !AE_TICK.has(AE_GRP)) aeGroup('g' + (++AE_SEQ));
-  const start = AE_TICK.get(AE_GRP); AE_END = Math.max(AE_END, start + dur);
+  let start = AE_TICK.get(AE_GRP); if (start == null) { start = Math.max(performance.now(), AE_END); AE_TICK.set(AE_GRP, start); }
+  AE_END = Math.max(AE_END, start + dur);
   if (CUE_TRACE && CUE_TRACE.length < 500) CUE_TRACE.push({ g: AE_GRP, start: Math.round(start), dur: Math.round(dur), wait: Math.max(0, Math.round(start - performance.now())) });
   return Math.max(0, start - performance.now());
 }
