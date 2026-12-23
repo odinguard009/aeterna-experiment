@@ -879,6 +879,9 @@
        "symColorsGe": 4
       }
      }
+    ],
+    "spiritOnly": [
+     1
     ]
    }
   ]

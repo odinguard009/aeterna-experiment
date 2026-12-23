@@ -4,6 +4,11 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.261.0
+- Lane: engine
+- **Fixed (rules):** effects with both kinds of target (BS46-10THX02, BS60-068, BS69-026) now keep only their "Spirit" half off Ultimates. Magic and Burst blocks are still not covered.
+- Animation queue traced on a desktop: late cues come from a full queue during CPU turns; no change.
+
 ## v0.260.0
 - Lane: engine and UI
 - **New:** every Gauntlet opponent has its own ready-made deck; Gale Raider, Dusk Strategist and Aeterna Sovereign are bosses that start with an extra Reserve core and/or Life (shown in the list, on "Next opponent" and in the match log; recorded for replays).

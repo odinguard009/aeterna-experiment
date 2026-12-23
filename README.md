@@ -17,7 +17,7 @@ A fan-made, single-file web simulator for a trading card game. You play against 
 Card images are not included; you can import your own in the game (Library).
 
 ## Status
-Current build: **v0.260.0** (15,548 of 15,550 cards playable, 3,374 complete). Download `aeterna-v0.260.0.html` from the [latest release](https://github.com/odinguard009/aeterna-experiment/releases/latest) and open it in Chrome or Edge; release notes are in [CHANGELOG.md](CHANGELOG.md).
+Current build: **v0.261.0** (15,548 of 15,550 cards playable, 3,374 complete). Download `aeterna-v0.261.0.html` from the [latest release](https://github.com/odinguard009/aeterna-experiment/releases/latest) and open it in Chrome or Edge; release notes are in [CHANGELOG.md](CHANGELOG.md).
 
 Next: card sessions that add the mechanics unlocking the most cards, alternating with the move to a TypeScript workspace (server and online play later). Open items: [`docs/ai/roadmap-open.md`](docs/ai/roadmap-open.md); progress page: [`docs/progress.html`](docs/progress.html); mind map: [`docs/roadmap.html`](docs/roadmap.html).
 
@@ -28,6 +28,7 @@ Full notes: [CHANGELOG.md](CHANGELOG.md) (older: [CHANGELOG-archive.md](CHANGELO
 
 | Version | Date | Headline |
 |---|---|---|
+| v0.261.0 | 2026-12-24 | One-action Spirit / Ultimate rule for mixed effects |
 | v0.260.0 | 2026-12-24 | Gauntlet bosses and signature decks, more Spirit / Ultimate fixes |
 | v0.259.0 | 2026-12-24 | Keyword data on 12 cards, Spirit / Ultimate rule, "up to" choice (3,374) |
 | v0.258.0 | 2026-12-24 | 19 more cards (3,375); mixed Spirit / Ultimate cards fixed |
@@ -89,7 +90,6 @@ Full notes: [CHANGELOG.md](CHANGELOG.md) (older: [CHANGELOG-archive.md](CHANGELO
 | v0.227.0 | 2026-11-10 | Merge wip/lane-k (schemas 579-583); invariant: no cores on Hand/Deck/Trash cards |
 | v0.226.1 | 2026-11-10 | Fix: returning opposing Spirits to the Hand releases their cores (referee seed 40125) |
 | v0.226.0 | 2026-11-10 | Report button, why-explanations in the log, card audit, referee checks, visual check tool, prefilled Manual payment dialog |
-| v0.225.0 | 2026-11-09 | Smarter CPU (Normal / Hard; Easy keeps the old one), Soul Core gem fix, Manual / Automatic payment setting (Manual is the default for new players) |
 
 ## Architecture
 ```mermaid

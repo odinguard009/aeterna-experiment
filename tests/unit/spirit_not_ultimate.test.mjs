@@ -59,3 +59,10 @@ test('spiritOnly is kept by an end-of-battle block', async () => {
     G.eob = []; await runActions(c, { actions: [{ do: 'END_BATTLE', then: [{ do: 'PROBE' }] }], spiritOnly: true }, 'ATTACKS'); await endOfBattle();
     return JSON.stringify(out);`), [true]);
 });
+// v0.261: BS69-026 "exhaust an opposing Spirit/Ultimate, and put a core ... to any of your Spirits": only the second part is Spirit-only.
+test('spiritOnly can cover one action of an effect', async () => {
+  assert.deepEqual(await run(`const src = put(P, 'BS31-012', 1), out = [];
+    FX_ACTIONS.PROBE = { run: async c => { out.push(!!c.spiritOnly); } };
+    await runActions({ p: P, opp: O, src, ctx: {} }, { actions: [{ do: 'PROBE' }, { do: 'PROBE' }], spiritOnly: [1] }, 'ATTACKS');
+    return JSON.stringify([out, CARDS['BS69-026'].effects[1].spiritOnly]);`), [[false, true], [1]]);
+});
