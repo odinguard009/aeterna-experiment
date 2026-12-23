@@ -38,8 +38,8 @@ FX_ACTIONS
 ## packages/engine/src/effects/02c-effects-parse.js (382 lines, ~13.9k tokens)
 canPlaceFree, canPlaceBraveFree, trashSummonLock, freeSummonLocked, summonFree, canPlacePaid, canPlaceBy, summonPaid, tributePay, summonBy, PER_TXT, fxDescribe, BURST_WHEN, parseCond, parseActionList, spiritFlag, parseBurst, parseEffects
 
-## packages/engine/src/effects/02d-effects-resolve.js (532 lines, ~13.2k tokens)
-fxCan, FX_NOW, runActions, runActions0, fireFx, fireFxBoth, collectFx, handFlashLocked, fxValid, fireFxMulti, asResolving, flushDerived, confirmEffects, fxItem, zoneOfInst, resolvePool, soulCoreHolder, soulToTrash, isSealed, soulToLife, lifeTake, lifeTakeAsk, soulSource, soulToNexus, cadvFree, advTiming, soulAdventOK, cadvSources, contractAdventTargets, advNexus, caEntries, doContractAdvent, adventFieldCores, manifestTargets, maniAlt, doManifest, humanContractAdvent, humanManifest, cpuAdvents, onceKey, usedThisTurn, markUsed, revealedFx, handDiscardedFx, NB_IDX, actList, effAt, activatable, bpReachedCheck, FX_ACTIVE_BP, activateFx, cpuActivate, reviveKey, reviveTargets, doRevive, cpuRevive
+## packages/engine/src/effects/02d-effects-resolve.js (534 lines, ~13.2k tokens)
+fxCan, FX_NOW, actionSpiritOnly, runActions, runActions0, fireFx, fireFxBoth, collectFx, handFlashLocked, fxValid, fireFxMulti, asResolving, flushDerived, confirmEffects, fxItem, zoneOfInst, resolvePool, soulCoreHolder, soulToTrash, isSealed, soulToLife, lifeTake, lifeTakeAsk, soulSource, soulToNexus, cadvFree, advTiming, soulAdventOK, cadvSources, contractAdventTargets, advNexus, caEntries, doContractAdvent, adventFieldCores, manifestTargets, maniAlt, doManifest, humanContractAdvent, humanManifest, cpuAdvents, onceKey, usedThisTurn, markUsed, revealedFx, handDiscardedFx, NB_IDX, actList, effAt, activatable, bpReachedCheck, FX_ACTIVE_BP, activateFx, cpuActivate, reviveKey, reviveTargets, doRevive, cpuRevive
 
 ## packages/engine/src/effects/02e-effects-removed.js (220 lines, ~6k tokens) — v0.38 GREEN (Contractor Hermes / Lionheart): Heavy Exhaust, the Removed Zone, exhaust effects, "the opponent can't activate Burst effects".
 setHeavy, refreshOne, toRemoved, fromHandRemoved, _nm, handSafe, handLocked, fxMore, pickOppSpirits, turnAll, turnAllStamp, turnAllSide, rumbleNOf
@@ -155,7 +155,7 @@ burstWhenOf, NUM_WORD, textDataScreen
 ## packages/engine/src/rules/07-turn.js (109 lines, ~2.4k tokens) — TURN FLOW
 isMainStep, revertNexusSpirits, setStep, beginTurn, refreshStep, drawStep, endAttackFx, endMainHas, endMainFx, endStep, win, matchLoop, checkInvariants
 
-## packages/engine/src/rules/08-battle.js (251 lines, ~6.7k tokens) — BATTLE
+## packages/engine/src/rules/08-battle.js (252 lines, ~6.8k tokens) — BATTLE
 successor, FLASH_PLAY_CAP, flashTiming, battleEndAttack, attackStepOver, doBattle, doBattleInner, maybeBurst, lifeFlashDiscard, maybeBurst1, burstFlash, flushBursts
 
 ## packages/engine/src/cpu/09-cpu.js (181 lines, ~3.2k tokens) — CPU
@@ -326,7 +326,7 @@ reviewNote, reviewFacts, reviewHTML, reviewButtons, reviewShow
 ## packages/engine/src/match/15-match.js (82 lines, ~2.2k tokens) — MATCH START / END
 closeMatch, startNewGame, matchSummary
 
-## packages/engine/src/match/15b-replay.js (174 lines, ~4k tokens) — REPLAY RECORDS (v0.85.0, phase F4 = monorepo step M4 part 1; docs/ai/monorepo-plan.md "Design" 2)
+## packages/engine/src/match/15b-replay.js (175 lines, ~4k tokens) — REPLAY RECORDS (v0.85.0, phase F4 = monorepo step M4 part 1; docs/ai/monorepo-plan.md "Design" 2)
 newPortRecord, portRecord, boardSnapshot, reportPackage, runPortRecord, takeBack, resumeMatch, retryMatch, replayInto, viewerReplayOf
 
 ## packages/engine/src/match/15c-match-snapshot.js (62 lines, ~1k tokens) — MATCH SNAPSHOT (2026-12-21, CPU plan P2): a faithful copy of the live match state, and an in-place restore of it.

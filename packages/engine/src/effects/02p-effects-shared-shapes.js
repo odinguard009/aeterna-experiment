@@ -222,7 +222,7 @@ Object.assign(FX_ACTIONS, {
       const nm = CARDS[c.src.id].name; let moved = 0;
       for (const q of [c.p, c.opp]) {
         for (let j = 0; j < a.total; j++) {
-          const L = q.spirits.filter(x => x.cores > 0); if (!L.length) break;
+          const L = q.spirits.filter(x => x.cores > 0 && !ultOutOfReach(q, x, c) && !(q === c.p && notForUlt(c.src, x, c.spiritOnly))); if (!L.length) break;
           const t = q.cpu ? L.slice().sort((x, y) => bpOf(x) - bpOf(y))[0] : await fxPickTarget({ p: q, opp: q === c.p ? c.opp : c.p, src: c.src, ctx: c.ctx }, L, `✨ <b>${esc(nm)}</b><br>Tap a Spirit of yours to send a core to the Trash (${j + 1}/${a.total}).`);
           if (!t) break;
           const m = Math.min(1, t.cores, coreTakeCap(q, t, 1)); if (!m) continue;

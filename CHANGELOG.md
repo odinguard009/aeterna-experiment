@@ -8,7 +8,8 @@ Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.m
 - Lane: UI
 - **New (Practice from turn):** Review can replay your match up to your last turn before the biggest hit and let you play on from there. It is practice: no history entry and no statistics.
 - **New:** the Review button after a lost game is now also on the Gauntlet, Run and Tag Battle result dialogs. While a Tag series is still open it has no Watch button (watching would drop the series).
-- Animation lag: a second experiment (catch-up per card group) on the same seeded match did not lower it (p90 2.8 s vs 2.7 s on a desktop) and was not kept.
+- **Fix (gap left by v0.263.0):** some actions choose their targets themselves ("destroy every Spirit", "the opponent destroys a Spirit they control", "each player sends cores from Spirits") and reached Ultimates; they skip them now. The CPU also no longer pays for a Magic or Burst whose only possible target is an Ultimate it cannot touch. All 17 flagged cards are now tested by behaviour.
+- Animation lag: a second experiment (catch-up per card group) on the same seeded match did not lower it (p90 2.8 s vs 2.6 s on a desktop; late cues did get shorter, 546 to 430 ms) and was not kept.
 
 ## v0.263.0
 - Lane: engine (rules)

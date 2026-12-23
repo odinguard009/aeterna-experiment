@@ -145,7 +145,7 @@ function retryMatch(rec, turn) {
   return { ok: true };
 }
 function replayInto(rec, prefix, meta, human, stopTurn) {
-  const fast = REPLAY;
+  const fast = REPLAY, practice = !!stopTurn || !!(G && G.practice);      // a taken-back practice stays practice
   SESSION++; io.view({ type: 'reset' });                       // the live host drops its open prompt before the replay host takes over
   let i = 0, live = null;
   const handBack = () => { bindHost(live); REPLAY = fast; };
@@ -164,6 +164,7 @@ function replayInto(rec, prefix, meta, human, stopTurn) {
   REPLAY = { fast: true, i: 0, port: true };
   startNewGame({ seed: rec.seed, deckA: rec.deckA, deckB: rec.deckB, noHistory: true, humanB: human.includes('opponent'), watch: !!rec.watch, keyA: rec.keyA, keyB: rec.keyB, lvl: rec.lvl || 'normal', cpuRev: rec.cpuRev || 1, smart: !!rec.smart, payPick: !!rec.payPick, payMode: rec.payMode || 'auto', first: rec.first || 'coin', prof: rec.prof || null, boss: rec.boss || null }).catch(e => { if (e !== ABORT) throw e; });
   if (meta && G) G.meta = meta;                                // the history entry of the match stays the same one
+  if (practice && G) G.practice = true;
 }
 /** Viewer replay (v 1) of a port record: board frames that play back in any later version without the engine. */
 async function viewerReplayOf(rec, opts) {

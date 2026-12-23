@@ -35,5 +35,5 @@ test('practice from a turn replays a finished match up to that turn and hands it
   assert.equal(asked.length, 1);
   assert.equal(asked[0][1], 'action');
   assert.ok(asked[0][2] >= 3, 'the first question to the live player is at turn 3 or later');
-  assert.deepEqual(JSON.parse(E.__eval(`JSON.stringify([G.over, G.active, G.turnNo === ${asked[0][2]}, !!G.meta])`)), [false, 'player', true, false]);
+  assert.deepEqual(JSON.parse(E.__eval(`JSON.stringify([G.over, G.active, G.turnNo === ${asked[0][2]}, !!G.meta, G.practice === true])`)), [false, 'player', true, false, true]);
 });
