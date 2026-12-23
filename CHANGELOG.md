@@ -4,6 +4,11 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.258.0
+- Lane: engine and K
+- **Fixed (rules):** a card that names both "Spirit" and "Spirit/Ultimate" is now judged sentence by sentence; effects that walk the opposing Spirits themselves skip Ultimates too; Mirage protections no longer cover your Ultimates.
+- **Cards:** 19 more complete cards, mostly Accel Spirits; 3,375 complete.
+
 ## v0.257.0
 - Lane: engine and K
 - **Fixed (rules):** effects that name only Spirits no longer reach Ultimates (official rule manual 17.0 p.40): targets on both sides, passive BP, flags, extra symbols and "all your Spirits" bonuses. Still open: cards that print both "Spirit" and "Spirit/Ultimate" (counts such as "for every Spirit" already skipped Ultimates).
