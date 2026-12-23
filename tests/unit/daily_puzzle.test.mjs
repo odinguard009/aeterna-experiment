@@ -32,6 +32,18 @@ test('every puzzle can be won this turn and not by attacking with everything', a
   for (const pz of PUZZLES) assert.equal(await puzzleProblem(pz), null, pz.id);
 });
 
+test('the win is there whatever the player chose in the match setup', async () => {
+  const player = { format: 'eternal', settings: { cpuProfile: 'defensive', cpuRandom: true, cpuLevel: 'hard' } };
+  for (const pz of PUZZLES) assert.equal(await puzzleProblem(pz, player), null, pz.id);
+});
+
+test('the CPU style, strength and Key Card do not come from the player settings', () => {
+  const E = engine(() => null);
+  E.__eval(`Object.assign(SETTINGS, { cpuProfile: 'defensive', cpuLevel: 'hard' }); THINK = 2`);
+  const got = JSON.parse(E.__eval(`puzzleSetup(${JSON.stringify(PUZZLES[0])}); JSON.stringify([cpuProfileName(G.p.opponent), G.lvl, THINK, G.format])`));
+  assert.deepEqual(got, ['balanced', 'normal', 1, 'standard']);
+});
+
 test('a board whose opponent cannot be beaten is rejected', async () => {
   const pz = structuredClone(PUZZLES[0]); pz.board.players.opponent.life = 40;
   assert.equal(await puzzleProblem(pz), 'the CPU cannot win it without drawing');

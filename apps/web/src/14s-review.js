@@ -26,7 +26,7 @@ function reviewHTML(L) {
     <table class="hist-table"><tr><th>Turn</th><th>Who</th><th>Your Life</th><th>CPU Life</th><th>Your attacks</th><th>Cores left</th></tr>${rows}</table>`;
 }
 async function reviewShow() {
-  const f = reviewFacts(G.turnStats), h = HISTORY[HISTORY.length - 1], port = h && h.port;
+  const f = reviewFacts(G.turnStats), h = HISTORY[HISTORY.length - 1], port = G.meta && G.meta.done && h && h.port;      // only this match's record, never an older one
   const v = await modal({ uiOnly: true, wide: true, title: 'Review', html: reviewHTML(G.turnStats),
     buttons: [{ label: 'Back', cls: 'primary', value: 'back' }, ...(port && f.worst ? [{ label: `Watch turn ${f.worst.t}`, value: 'watch' }] : [])] });
   if (v !== 'watch') { showGameOver(); return; }

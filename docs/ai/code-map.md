@@ -332,7 +332,7 @@ newPortRecord, portRecord, boardSnapshot, reportPackage, runPortRecord, takeBack
 ## packages/engine/src/match/15c-match-snapshot.js (62 lines, ~1k tokens) — MATCH SNAPSHOT (2026-12-21, CPU plan P2): a faithful copy of the live match state, and an in-place restore of it.
 matchSnapshot, matchRestore
 
-## packages/engine/src/match/15d-puzzle.js (68 lines, ~1.5k tokens) — v0.262 DAILY PUZZLE: "win this turn" from a stored board (also the scenario fixtures: 16-events.js loadScenario)
+## packages/engine/src/match/15d-puzzle.js (71 lines, ~1.6k tokens) — v0.262 DAILY PUZZLE: "win this turn" from a stored board (also the scenario fixtures: 16-events.js loadScenario)
 buildBoard, exportBoard, puzzleSetup, puzzleRun
 
 ## apps/web/src/16-events.js (372 lines, ~8k tokens) — EVENTS (delegation)

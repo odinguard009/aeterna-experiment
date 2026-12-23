@@ -54,7 +54,10 @@ function puzzleSetup(pz) {
   SESSION++; io.view({ type: 'reset' }); seedRng(pz.seed || 1); UID = 0;
   const base = (PREBUILT.find(d => d.id === 'std01') || { cards: PRESET_DECK }).cards;
   G = newGame(base, base, pz.format); G.puzzle = pz.id; G.lvl = 'normal'; G.cpuRev = 8; G.smart = true; G.busy = false; G.payMode = 'auto';
-  buildBoard(pz.board); G.active = 'player'; G.step = 4; G.p.player.cpu = false; G.p.opponent.cpu = true; G.p.player.name = 'You'; G.p.opponent.name = 'CPU';
+  buildBoard(pz.board); THINK = 1;
+  // every input of the CPU's choices is pinned, so the proven win exists whatever the player's settings are (style, level, format)
+  for (const k of ['player', 'opponent']) { G.p[k].cpuProfile = 'balanced'; G.p[k].keySpirit = null; }
+  G.active = 'player'; G.step = 4; G.p.player.cpu = false; G.p.opponent.cpu = true; G.p.player.name = 'You'; G.p.opponent.name = 'CPU';
 }
 /** One turn to win: the human's turn loop on the stored board; the opponent never gets a turn. */
 async function puzzleRun() {

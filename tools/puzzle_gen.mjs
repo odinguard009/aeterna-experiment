@@ -5,9 +5,11 @@ import { writeFileSync } from 'node:fs';
 import { loadEngine, playHeadless } from '../packages/engine/headless.mjs';
 
 const ENGINES = {};      // one engine per format: puzzleSetup starts a new session, and building the card pool each time is the slow part
-function checker(format) {
-  if (ENGINES[format]) return ENGINES[format];
-  const E = ENGINES[format] = loadEngine({ sim: false, format, fixtures: false });
+function checker(format, player) {
+  const id = format + JSON.stringify(player || 0);
+  if (ENGINES[id]) return ENGINES[id];
+  const E = ENGINES[id] = loadEngine({ sim: false, format: player ? player.format : format, fixtures: false });
+  if (player) E.__eval(`Object.assign(SETTINGS, ${JSON.stringify(player.settings)})`);
   let acts = 0;
   E.bindHost({ name: 'puzzle', view() {}, log() {}, async decide(seat, d) {
     const rec = JSON.parse(JSON.stringify(d));
@@ -21,8 +23,9 @@ function checker(format) {
 const quiet = p => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 8000))]);
 
 /** why a spec is not a puzzle, or null when it is one (tests/unit/daily_puzzle.test.mjs runs this on every shipped puzzle) */
-export async function puzzleProblem(pz) {
-  const E = checker(pz.format), lit = JSON.stringify(pz);
+/** `player`: {format, settings} of a player whose choices differ from the defaults (the win must still be there). */
+export async function puzzleProblem(pz, player) {
+  const E = checker(pz.format, player), lit = JSON.stringify(pz);
   E.__solver = true; E.__reset();
   const solved = await quiet(E.__eval(`(async () => { puzzleSetup(${lit}); const p = G.p.player, n = p.deck.length; await puzzleRun(); checkInvariants(); return G.over && G.winner === 'player' && p.deck.length === n; })()`)).finally(() => { E.__solver = false; });
   if (!solved) return 'the CPU cannot win it without drawing';

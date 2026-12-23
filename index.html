@@ -3704,7 +3704,7 @@ function bindHost(h) {
    reduction: {color: n}         levels: [{cores, bp}]  (Nexus levels have no bp)
    --------------------------------------------------------------------- */
 const VERSION = '0.262.0';
-const ENGINE_FP = 'e21c529076b6';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
+const ENGINE_FP = 'd1b963a96d2f';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
 const CARDS = {};
 function defCard(o) {
   CARDS[o.id] = Object.assign({ type: 'Spirit', reduction: {}, symbols: 1, families: [], keywords: [], implemented: true, desc: 'Vanilla test card (no effect).', block: 'A' }, o);
@@ -19759,7 +19759,7 @@ function reviewHTML(L) {
     <table class="hist-table"><tr><th>Turn</th><th>Who</th><th>Your Life</th><th>CPU Life</th><th>Your attacks</th><th>Cores left</th></tr>${rows}</table>`;
 }
 async function reviewShow() {
-  const f = reviewFacts(G.turnStats), h = HISTORY[HISTORY.length - 1], port = h && h.port;
+  const f = reviewFacts(G.turnStats), h = HISTORY[HISTORY.length - 1], port = G.meta && G.meta.done && h && h.port;      // only this match's record, never an older one
   const v = await modal({ uiOnly: true, wide: true, title: 'Review', html: reviewHTML(G.turnStats),
     buttons: [{ label: 'Back', cls: 'primary', value: 'back' }, ...(port && f.worst ? [{ label: `Watch turn ${f.worst.t}`, value: 'watch' }] : [])] });
   if (v !== 'watch') { showGameOver(); return; }
@@ -20119,7 +20119,9 @@ function puzzleSetup(pz) {
   SESSION++; io.view({ type: 'reset' }); seedRng(pz.seed || 1); UID = 0;
   const base = (PREBUILT.find(d => d.id === 'std01') || { cards: PRESET_DECK }).cards;
   G = newGame(base, base, pz.format); G.puzzle = pz.id; G.lvl = 'normal'; G.cpuRev = 8; G.smart = true; G.busy = false; G.payMode = 'auto';
-  buildBoard(pz.board); G.active = 'player'; G.step = 4; G.p.player.cpu = false; G.p.opponent.cpu = true; G.p.player.name = 'You'; G.p.opponent.name = 'CPU';
+  buildBoard(pz.board); THINK = 1;
+  for (const k of ['player', 'opponent']) { G.p[k].cpuProfile = 'balanced'; G.p[k].keySpirit = null; }
+  G.active = 'player'; G.step = 4; G.p.player.cpu = false; G.p.opponent.cpu = true; G.p.player.name = 'You'; G.p.opponent.name = 'CPU';
 }
 /** One turn to win: the human's turn loop on the stored board; the opponent never gets a turn. */
 async function puzzleRun() {
