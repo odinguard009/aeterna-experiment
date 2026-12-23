@@ -5791,7 +5791,10 @@
       }
      }
     ],
-    "raw": "Flash - {{Contract Advent|Azure Contract & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit."
+    "raw": "Flash - {{Contract Advent|Azure Contract & C3 or more|(Either Attack Step)}} By sending your (Soul Core) to the Trash, stack this from the Hand onto your target Spirit.",
+    "spiritOnly": [
+     1
+    ]
    },
    {
     "trigger": "ADVENT",

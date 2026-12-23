@@ -114,22 +114,22 @@ Functions in 13g-anim.js: 30
 | cueTraceLog | 36 |  |
 | aeGroup | 37 |  |
 | aeSlot | 43 | delay (ms from now) of the current group, and book its cue until `end` ms after that start |
-| aeQueueReset | 50 | tests: drop the queue so the next cue starts at once (each test step checks its own cue) |
-| animIdle | 51 |  |
-| anc | 58 | PF9 item 2 (owner 2026-11-15): a card that has left the DOM gives null, so its waiting or showing cue is dropp |
-| aeAt | 59 |  |
-| placeR | 60 |  |
-| aeFx | 61 |  |
-| aeBeam | 78 |  |
-| flyGem | 87 |  |
-| coreEnd | 102 |  |
-| coreFly | 107 |  |
-| cfFlush | 113 |  |
-| coreFlows | 119 |  |
-| drawFly | 141 | v0.138.0: Draw Step, a card back slides from the deck to the hand (the opponent's pile to its hand pill) |
-| burstFlip | 151 |  |
-| cpuSide | 160 | v0.216.0 (owner): a card the CPU just put on the field scrolls into view (row and page), so you see what was p |
-| focusNew | 161 |  |
-| aeSlides | 167 |  |
-| keyCut | 179 |  |
-| animCues | 187 |  |
+| aeQueueReset | 51 | tests: drop the queue so the next cue starts at once (each test step checks its own cue) |
+| animIdle | 52 |  |
+| anc | 59 | PF9 item 2 (owner 2026-11-15): a card that has left the DOM gives null, so its waiting or showing cue is dropp |
+| aeAt | 60 |  |
+| placeR | 61 |  |
+| aeFx | 62 |  |
+| aeBeam | 79 |  |
+| flyGem | 88 |  |
+| coreEnd | 103 |  |
+| coreFly | 108 |  |
+| cfFlush | 114 |  |
+| coreFlows | 120 |  |
+| drawFly | 142 | v0.138.0: Draw Step, a card back slides from the deck to the hand (the opponent's pile to its hand pill) |
+| burstFlip | 152 |  |
+| cpuSide | 161 | v0.216.0 (owner): a card the CPU just put on the field scrolls into view (row and page), so you see what was p |
+| focusNew | 162 |  |
+| aeSlides | 168 |  |
+| keyCut | 180 |  |
+| animCues | 188 |  |

@@ -851,7 +851,10 @@
       "to": "anySpirit"
      }
     ],
-    "raw": "When your \"Blade Beast\" family Spirit is summoned during either Attack Step, you can pay one cost to summon this card from the Hand. When you've done so, your counter +1."
+    "raw": "When your \"Blade Beast\" family Spirit is summoned during either Attack Step, you can pay one cost to summon this card from the Hand. When you've done so, your counter +1.",
+    "spiritOnly": [
+     1
+    ]
    },
    {
     "trigger": "ATTACKS",
@@ -871,6 +874,9 @@
       "n": 1,
       "to": "anySpirit"
      }
+    ],
+    "spiritOnly": [
+     1
     ]
    }
   ]
