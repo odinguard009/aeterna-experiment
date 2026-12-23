@@ -40,7 +40,7 @@ const run = (args) => { const x = spawnSync(process.execPath, args, { env, encod
 // BS_TIMES_OUT=<file>: also write a junit report there (per-test times, aggregated per file by tools/shard_times.mjs)
 const rep = process.env.BS_TIMES_OUT ? (mkdirSync('build', { recursive: true }), ['--test-reporter=tap', '--test-reporter-destination=stdout', '--test-reporter=junit', `--test-reporter-destination=${process.env.BS_TIMES_OUT}`]) : [];
 // 2026-11-02: a hung test used to freeze the whole step (spawnSync prints nothing until the child exits) until CI cancelled the job; now it fails by name after 5 min.
-const GUARD = ['--test-timeout=300000', '--test-force-exit'];
+const GUARD = ['--test-timeout=600000', '--test-force-exit'];      // 2026-12-23: was 300000; props.test.mjs takes 220-300 s and failed CI at the limit
 const r = run(['--test', ...GUARD, ...rep, `--test-concurrency=${conc}`, ...files]);
 const t = timingFiles.length ? run(['--test', ...GUARD, '--test-concurrency=1', ...timingFiles.map((f) => `tests/unit/${f}`)]) : { stdout: '', status: 0 };
 const failed = [];
