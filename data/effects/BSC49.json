@@ -170,6 +170,52 @@
   ]
  },
  {
+  "id": "BSC49-028",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 4,
+    "timing": [
+     "FLASH"
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "match": {
+       "noBrave": true
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "Flash - {{Accel|Cost 4 ( (White Core) (Red Core) (Six-Color Core))}} By returning an opposing non-braved Spirit to the Hand, draw a card. After this effect resolves, put this card onto the Removed Zone."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "colors": [
+     "red"
+    ],
+    "symbol": true,
+    "color": true,
+    "raw": "[LV1][LV2] This Spirit's color and symbol are also treated as Red."
+   }
+  ]
+ },
+ {
   "id": "BSC49-030",
   "fxComplete": true,
   "effects": [

@@ -62103,14 +62103,6 @@
   "K_BURST",
   "T_DESTROYED"
  ],
- "BSC42-036": [
-  "A_EXHAUST",
-  "A_REFRESH",
-  "A_REMOVED_ZONE",
-  "C_LEVEL",
-  "K_ACCEL",
-  "T_ATTACKS"
- ],
  "BSC42-037": [
   "A_LIFE_TO_RESERVE",
   "A_REMOVED_ZONE",
@@ -62176,13 +62168,6 @@
   "A_BP_PLUS",
   "C_LEVEL"
  ],
- "BSC42-057": [
-  "A_REFRESH",
-  "A_REMOVED_ZONE",
-  "A_TRASH_TO_RESERVE",
-  "C_LEVEL",
-  "K_ACCEL"
- ],
  "BSC42-058": [
   "C_LEVEL",
   "K_ACCEL",
@@ -62208,13 +62193,6 @@
  "BSC42-063": [
   "C_LEVEL",
   "K_CRUSH"
- ],
- "BSC42-064": [
-  "A_REMOVED_ZONE",
-  "C_LEVEL",
-  "K_ACCEL",
-  "K_CRUSH",
-  "T_ATTACKS"
  ],
  "BSC42-065": [
   "C_LEVEL",
@@ -78093,13 +78071,6 @@
   "T_DURING_BRAVE",
   "T_SUMMONED"
  ],
- "BSC49-028": [
-  "A_REMOVED_ZONE",
-  "C_LEVEL",
-  "K_ACCEL",
-  "K_BRAVE",
-  "M_BY_DOING"
- ],
  "BSC49-029": [
   "A_BP_PLUS",
   "A_EXHAUST",
@@ -78917,13 +78888,6 @@
   "C_LEVEL",
   "K_ACCEL",
   "T_REVEALED"
- ],
- "BSC50-007": [
-  "A_REMOVED_ZONE",
-  "A_VOID",
-  "C_LEVEL",
-  "K_ACCEL",
-  "M_REPLACEMENT"
  ],
  "BSC50-008": [
   "A_VOID",
