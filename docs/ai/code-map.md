@@ -59,8 +59,8 @@ hsCost, highSpeedOK, fsNexus, highSpeedSources, highSpeedSummon, cpuHighSpeed, _
 ## packages/engine/src/effects/02j-effects-accel.js (121 lines, ~2.2k tokens) — v0.50 KEYWORD EFFECTS part 2 (session D): Accel and Silver Wheel.
 accelList, accelCost, accelMainStep, accelOK, accelSources, accelLabel, useAccel, removedSummonable, summonFromRemoved, immortalCands, immortalOffer, humanAccel, cpuAccelScore, cpuAccelMain, cpuAccelFlash, cpuSilverWheel
 
-## packages/engine/src/effects/02k-effects-immunity.js (46 lines, ~1k tokens)
-trashSafe, camouBlocks, wrapImmunity, ifWhy, fxImmuneWhy
+## packages/engine/src/effects/02k-effects-immunity.js (53 lines, ~1.3k tokens)
+trashSafe, camouBlocks, spiritOnlyMemo, spiritOnly, wrapImmunity, ifWhy, fxImmuneWhy
 
 ## packages/engine/src/effects/02l-effects-invoke.js (269 lines, ~7.2k tokens) — v0.68 INVOKE (Standard activations): "{{Invoke|Flash}}" / "{{Invoke|Main}}" + "<cost> ▶ <effect>".
 INVOKE_WHEN, INVOKE_COSTS, invokeMatchOK, invokeParse, invokeWhenOK, exhaustOwnCands, returnOwnCands, discardCands, invokeCostOK, payInvokeCost, usedThisBattle, markUsedBattle, bpBattle, addBattleBp, invokeCostText, ownTargetCands, cpuInvokeOK

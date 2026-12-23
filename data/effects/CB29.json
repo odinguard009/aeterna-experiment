@@ -36,7 +36,8 @@
       "to": "self",
       "if": {
        "prev": true
-      }
+      },
+      "may": true
      }
     ]
    }

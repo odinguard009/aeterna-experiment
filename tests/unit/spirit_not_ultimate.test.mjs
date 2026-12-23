@@ -1,0 +1,20 @@
+// Official Rule Manual [Eternal] 17.0 p.40: effects that target Spirits do not affect Ultimates.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { loadEngine } from '../../packages/engine/headless.mjs';
+
+const E = loadEngine({ format: 'eternal', fixtures: true });
+const run = async code => {
+  E.testSetup();
+  return JSON.parse(await E.__eval(`(async () => { const P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = 'player';
+    const ult = Object.keys(CARDS).find(k => CARDS[k].type === 'Ultimate' && !(CARDS[k].effects || []).length && CARDS[k].cost <= 4);
+    const put = (p, id, cores) => { const x = mkInst(id); x.cores = cores; p.spirits.push(x); return x; };
+    ${code} })()`));
+};
+// CB28-RV011 targets an "opposing Spirit" (its Ultimate wording only names effect sources); BS72-054 targets "Spirit/Ultimate".
+test('an effect that targets opposing Spirits leaves an Ultimate alone', async () => {
+  assert.deepEqual(await run(`const me = put(P, 'CB28-RV011', 1); put(O, ult, 5); await fireFx(P, 'SUMMONED', me, {}); return JSON.stringify([O.spirits.length, spiritOnly('CB28-RV011')]);`), [1, true]);
+});
+test('a card that names Ultimates still reaches them', async () => {
+  assert.deepEqual(await run(`const x = put(O, ult, 5); const L = id => FX_ACTIONS.DESTROY.cands({ p: P, opp: O, src: mkInst(id), ctx: {} }, { do: 'DESTROY', bpLe: 99000 }).includes(x); return JSON.stringify([L('BS72-054'), L('CB28-RV011'), spiritOnly('BS72-054')]);`), [true, false, false]);
+});
