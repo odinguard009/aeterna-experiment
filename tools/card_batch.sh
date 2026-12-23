@@ -17,7 +17,7 @@ step "staging_sync"        python3 tools/staging_sync.py
 step "grandwalker_data"    python3 tools/grandwalker_data.py
 step "effect_view"         python3 tools/effect_view.py
 step "residual_tags"       python3 tools/residual_tags.py
-step "card_counts"         python3 tools/card_counts.py
+step "card_counts"         python3 tools/unlock_report.py
 step "release_order"       python3 tools/release_order.py
 step "dev_inventory"       node tools/dev_inventory.mjs --write
 # every unit test that names one of the cards runs too (K-1209 was missed without this)
