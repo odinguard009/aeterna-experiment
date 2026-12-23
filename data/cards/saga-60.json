@@ -24771,8 +24771,7 @@
   "contractAdvent": {
    "family": "Awakened Dragon",
    "counterGe": 4,
-   "turn": "EITHER",
-   "soulTo": true
+   "turn": "EITHER"
   },
   "effects": [
    {

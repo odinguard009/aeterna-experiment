@@ -12,6 +12,7 @@ step "build"               node tools/build.mjs
 [ ${#ids[@]} -gt 0 ] && { node tools/k_sweep_check.mjs "${ids[@]}" || fail=1; }
 step "fx_validate"         node tools/fx_validate.mjs --static
 step "clause_audit"        python3 tools/clause_audit.py --check
+step "card_heads"          python3 tools/card_heads.py --check
 step "staging_sync"        python3 tools/staging_sync.py
 step "grandwalker_data"    python3 tools/grandwalker_data.py
 step "release_order"       python3 tools/release_order.py
