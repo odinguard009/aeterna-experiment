@@ -428,6 +428,49 @@
   "fxComplete": true
  },
  {
+  "id": "BS62-031",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     },
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 2,
+      "if": {
+       "hasNameAny": "The PartnerWolf Lampo"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "self": true,
+    "lv": [
+     2
+    ],
+    "if": {
+     "counterGe": 6
+    },
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BS62-032",
   "mechanics": [
    "Burst"

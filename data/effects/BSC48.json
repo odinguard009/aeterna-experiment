@@ -1,5 +1,71 @@
 [
  {
+  "id": "BSC48-004",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "anyType": true,
+      "n": 1,
+      "match": {
+       "anyOf": [
+        {
+         "name": [
+          "Homura Toshiie"
+         ]
+        },
+        {
+         "family": [
+          "Vassal",
+          "Lord"
+         ],
+         "color": [
+          "red"
+         ],
+         "typeAny": [
+          "Brave",
+          "Magic"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "NO_RETURN",
+    "to": "own",
+    "lv": [
+     2
+    ],
+    "match": {
+     "family": [
+      "Vassal",
+      "Lord"
+     ],
+     "familyAll": [
+      "Emperor Beast"
+     ],
+     "typeAny": [
+      "Spirit",
+      "Ultimate"
+     ]
+    }
+   }
+  ]
+ },
+ {
   "id": "BSC48-009",
   "fxComplete": true,
   "burst": {

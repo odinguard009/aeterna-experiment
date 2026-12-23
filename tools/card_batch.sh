@@ -15,8 +15,13 @@ step "clause_audit"        python3 tools/clause_audit.py --check
 step "card_heads"          python3 tools/card_heads.py --check
 step "staging_sync"        python3 tools/staging_sync.py
 step "grandwalker_data"    python3 tools/grandwalker_data.py
+step "effect_view"         python3 tools/effect_view.py
+step "residual_tags"       python3 tools/residual_tags.py
+step "card_counts"         python3 tools/card_counts.py
 step "release_order"       python3 tools/release_order.py
 step "dev_inventory"       node tools/dev_inventory.mjs --write
+# every unit test that names one of the cards runs too (K-1209 was missed without this)
+if [ ${#ids[@]} -gt 0 ]; then while IFS= read -r f; do tests+=("$f"); done < <(grep -lF "$(printf "%s\n" "${ids[@]}")" tests/unit/*.test.mjs); fi
 step "build (regenerated)" node tools/build.mjs
 step "build --check"       node tools/build.mjs --check
 step "lint"                node tools/lint.mjs

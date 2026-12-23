@@ -182,6 +182,38 @@
   ]
  },
  {
+  "id": "BS63-020",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "NO_DESTROY_OPP",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "handGe": 5
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 1,
+      "family": "Blood Crystal",
+      "cores": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "BS63-021",
   "effects": [
    {
