@@ -885,6 +885,9 @@
   "id": "BS32-073",
   "fxComplete": true,
   "magic": {
+   "spiritOnly": [
+    0
+   ],
    "timing": [
     "FLASH"
    ],

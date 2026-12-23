@@ -106,6 +106,8 @@ function parseActionList(list) {                    // validates every action; a
   }
   return { actions: out };
 }
+/* v0.263 a Magic / Burst block of a card that also names Ultimates: true, or the action indices whose sentence says "Spirit" only */
+const spiritFlag = v => v === true || (Array.isArray(v) && v.length > 0 && v.every(Number.isInteger));
 function parseBurst(b) {
   if (!b || typeof b !== 'object' || Array.isArray(b)) return { error: '"burst" must be an object like {"when":"LIFE_DECREASE","actions":[...]}' };
   if (!Object.prototype.hasOwnProperty.call(BURST_WHEN, b.when)) return { error: `burst "when" must be one of ${Object.keys(BURST_WHEN).join(', ')}` };
@@ -113,6 +115,7 @@ function parseBurst(b) {
   const r = parseActionList(b.actions); if (r.error) return { error: 'burst: ' + r.error };
   const o = { when: b.when, actions: r.actions };
   if (b.if != null) { const c = parseCond(b.if); if (c.error) return { error: 'burst: ' + c.error }; o.if = c.cond; }
+  if (spiritFlag(b.spiritOnly)) o.spiritOnly = b.spiritOnly;
   if (b.noUlt === true) { if (b.when !== 'OPP_ATTACK') return { error: 'burst: "noUlt" only with OPP_ATTACK' }; o.noUlt = true; }   // v0.71
   if (b.soulAt != null) { if (!Number.isInteger(b.soulAt) || b.soulAt < 1 || b.soulAt > 10) return { error: 'burst: "soulAt" must be an integer 1-10' }; o.soulAt = b.soulAt; }   // v435 Soul Burst: cards needed in Soul State
   if (b.thenFlash === true) o.thenFlash = true;           // v0.44 "Then by paying the cost, activate this card's (Flash) effect"

@@ -55956,6 +55956,9 @@
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "U",
   "burst": {
+   "spiritOnly": [
+    0
+   ],
    "when": "LIFE_DECREASE",
    "actions": [
     {
@@ -56359,6 +56362,9 @@
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "U",
   "burst": {
+   "spiritOnly": [
+    0
+   ],
    "when": "LIFE_DECREASE",
    "actions": [
     {
@@ -82029,6 +82035,9 @@
    "value": 0,
    "by": {
     "MAIN": {
+     "spiritOnly": [
+      1
+     ],
      "effect": "ACTIONS",
      "value": 0,
      "actions": [

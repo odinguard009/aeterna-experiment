@@ -8781,6 +8781,9 @@
   "fxComplete": true,
   "note": "",
   "magic": {
+   "spiritOnly": [
+    0
+   ],
    "timing": [
     "FLASH"
    ],
@@ -12805,6 +12808,9 @@
      "value": 3000
     },
     "MAIN": {
+     "spiritOnly": [
+      1
+     ],
      "effect": "ACTIONS",
      "actions": [
       {

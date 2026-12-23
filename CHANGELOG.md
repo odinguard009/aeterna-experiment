@@ -4,6 +4,11 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.263.0
+- Lane: engine (rules)
+- **Fixed (rules):** 17 Magic and Burst cards that also name Ultimates could destroy, return or exhaust an opposing Ultimate with a sentence that says "Spirit" only (BS24-104, BS26-078, BS26-083, BS29-076, BS32-073, BS33-082, BS41-044, BS53-071, BS55-067, BS58-079, BS60-097, BSC46-RV010, BS74-077, BSC48-055, SD24-014, SD25-007, SD65-RV002). The flag is set by hand from the printed text, per action.
+- Checked: of the cards matched only by the wider "a/one Spirit" wording for your own side, none with an action on other cards of yours was wrongly skipping your Ultimate; Braves never combine with Ultimates here.
+
 ## v0.262.0
 - Lane: UI and engine
 - **New (Daily puzzle):** Play -> Daily puzzle: win in one turn from a set board, one per day, 30 boards that repeat. Each is taken from a simulated match and proved by a test: it can be won through the player's own turn loop without drawing, and attacking with everything does not win. The CPU has no Hand and no set Burst; only five deck cards per side are stored. Not counted in history or statistics; a saved match is kept; Undo restarts the puzzle.

@@ -50,6 +50,9 @@
   "id": "SD25-007",
   "fxComplete": true,
   "burst": {
+   "spiritOnly": [
+    0
+   ],
    "when": "LIFE_DECREASE",
    "actions": [
     {

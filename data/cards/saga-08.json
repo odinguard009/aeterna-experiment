@@ -8142,6 +8142,9 @@
    "Ultra Armor"
   ],
   "burst": {
+   "spiritOnly": [
+    0
+   ],
    "when": "OPP_SUMMON_FX",
    "actions": [
     {

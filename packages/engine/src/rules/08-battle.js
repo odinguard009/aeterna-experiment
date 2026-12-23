@@ -159,6 +159,7 @@ async function maybeBurst1(owner, trigger, ctx) {
     for (const a of def.actions) {
       if (G.over) break;
       c.ctx.prev = c.ctx.did !== false; c.ctx.did = true;      // v435 {prev:true} between Burst actions
+      c.spiritOnly = Array.isArray(def.spiritOnly) ? def.spiritOnly.includes(def.actions.indexOf(a)) : def.spiritOnly;
       if (a.if && !fxIf(owner, opp, a.if, c.ctx)) continue;
       await FX_ACTIONS[a.do].run(c, a);
       io.view({ type: 'board' });
