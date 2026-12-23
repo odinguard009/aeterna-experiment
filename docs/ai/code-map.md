@@ -38,8 +38,8 @@ FX_ACTIONS
 ## packages/engine/src/effects/02c-effects-parse.js (382 lines, ~13.9k tokens)
 canPlaceFree, canPlaceBraveFree, trashSummonLock, freeSummonLocked, summonFree, canPlacePaid, canPlaceBy, summonPaid, tributePay, summonBy, PER_TXT, fxDescribe, BURST_WHEN, parseCond, parseActionList, spiritFlag, parseBurst, parseEffects
 
-## packages/engine/src/effects/02d-effects-resolve.js (532 lines, ~13.2k tokens)
-fxCan, FX_NOW, runActions, runActions0, fireFx, fireFxBoth, collectFx, handFlashLocked, fxValid, fireFxMulti, asResolving, flushDerived, confirmEffects, fxItem, zoneOfInst, resolvePool, soulCoreHolder, soulToTrash, isSealed, soulToLife, lifeTake, lifeTakeAsk, soulSource, soulToNexus, cadvFree, advTiming, soulAdventOK, cadvSources, contractAdventTargets, advNexus, caEntries, doContractAdvent, adventFieldCores, manifestTargets, maniAlt, doManifest, humanContractAdvent, humanManifest, cpuAdvents, onceKey, usedThisTurn, markUsed, revealedFx, handDiscardedFx, NB_IDX, actList, effAt, activatable, bpReachedCheck, FX_ACTIVE_BP, activateFx, cpuActivate, reviveKey, reviveTargets, doRevive, cpuRevive
+## packages/engine/src/effects/02d-effects-resolve.js (534 lines, ~13.2k tokens)
+fxCan, FX_NOW, actionSpiritOnly, runActions, runActions0, fireFx, fireFxBoth, collectFx, handFlashLocked, fxValid, fireFxMulti, asResolving, flushDerived, confirmEffects, fxItem, zoneOfInst, resolvePool, soulCoreHolder, soulToTrash, isSealed, soulToLife, lifeTake, lifeTakeAsk, soulSource, soulToNexus, cadvFree, advTiming, soulAdventOK, cadvSources, contractAdventTargets, advNexus, caEntries, doContractAdvent, adventFieldCores, manifestTargets, maniAlt, doManifest, humanContractAdvent, humanManifest, cpuAdvents, onceKey, usedThisTurn, markUsed, revealedFx, handDiscardedFx, NB_IDX, actList, effAt, activatable, bpReachedCheck, FX_ACTIVE_BP, activateFx, cpuActivate, reviveKey, reviveTargets, doRevive, cpuRevive
 
 ## packages/engine/src/effects/02e-effects-removed.js (220 lines, ~6k tokens) — v0.38 GREEN (Contractor Hermes / Lionheart): Heavy Exhaust, the Removed Zone, exhaust effects, "the opponent can't activate Burst effects".
 setHeavy, refreshOne, toRemoved, fromHandRemoved, _nm, handSafe, handLocked, fxMore, pickOppSpirits, turnAll, turnAllStamp, turnAllSide, rumbleNOf
@@ -155,7 +155,7 @@ burstWhenOf, NUM_WORD, textDataScreen
 ## packages/engine/src/rules/07-turn.js (109 lines, ~2.4k tokens) — TURN FLOW
 isMainStep, revertNexusSpirits, setStep, beginTurn, refreshStep, drawStep, endAttackFx, endMainHas, endMainFx, endStep, win, matchLoop, checkInvariants
 
-## packages/engine/src/rules/08-battle.js (251 lines, ~6.7k tokens) — BATTLE
+## packages/engine/src/rules/08-battle.js (252 lines, ~6.8k tokens) — BATTLE
 successor, FLASH_PLAY_CAP, flashTiming, battleEndAttack, attackStepOver, doBattle, doBattleInner, maybeBurst, lifeFlashDiscard, maybeBurst1, burstFlash, flushBursts
 
 ## packages/engine/src/cpu/09-cpu.js (181 lines, ~3.2k tokens) — CPU
@@ -272,13 +272,13 @@ QUIZ_BANK, QUIZ_KEY, quizBest, quizSave, quizRound, quizPlay, renderQuiz
 ## apps/web/src/14b-tutorial.js (48 lines, ~1.2k tokens) — v0.228.0 (CrossOver gap plan, D5): GUIDED FIRST MATCH. A real match against the Easy CPU with a fixed seed, the Standard starter deck and you
 TUT_KEY, TUT, tutP, TUT_STEPS, tutDone, tutStart, tutRebase, tutSkip, tutExit, tutTick
 
-## apps/web/src/14c-match.js (70 lines, ~1.5k tokens) — v0.228.0 (CrossOver gap plan, D9): TAG BATTLE, a best-of-3 match with two decks per side against the CPU (Play page > Tag Battle).
+## apps/web/src/14c-match.js (71 lines, ~1.6k tokens) — v0.228.0 (CrossOver gap plan, D9): TAG BATTLE, a best-of-3 match with two decks per side against the CPU (Play page > Tag Battle).
 TAG_SEL, TAG, tagCheck, tagToggle, tagStart, tagNext, tagOver
 
 ## apps/web/src/14d-stats.js (22 lines, ~0.5k tokens) — v0.228.0 (CrossOver gap plan, D11): LIFETIME COUNTERS for achievements that the 100-match history cannot hold: total wins and matches, wins per
 STATS_KEY, statsLoad, statsSave, deckColorOf, statsBump, statsFlag
 
-## apps/web/src/14e-gauntlet.js (59 lines, ~1.5k tokens) — v0.228.0 (CrossOver gap plan, D10): GAUNTLET. Eight named CPU opponents in a fixed order, each with a fixed ready-made deck, a play style and a
+## apps/web/src/14e-gauntlet.js (60 lines, ~1.5k tokens) — v0.228.0 (CrossOver gap plan, D10): GAUNTLET. Eight named CPU opponents in a fixed order, each with a fixed ready-made deck, a play style and a
 GAUNTLET_KEY, GAUNTLET, GAUNT, gauntletLoad, gauntletSave, bossText, gauntletDecks, gauntletStart, gauntletOver, gauntletPortrait, gauntletHTML
 
 ## apps/web/src/14f-timer.js (46 lines, ~1.1k tokens) — v0.228.0 (CrossOver gap plan, D12): TURN TIMER (Settings > Turn timer: Off / 60 / 120 / 180 s). It counts down your own turn in a small chip in the
@@ -311,7 +311,7 @@ BACKUP_SKIP, BACKUP_KEY, BACKUP_MAX, backupBuild, backupApply, backupSave, backu
 ## apps/web/src/14o-deck-link.js (35 lines, ~0.7k tokens) — v0.244 (unreleased, Aegis function U20, deck part): DECK SHARE LINK. My decks > a deck's menu > Copy share link puts `index.html#deck=<base64url>` on the
 DECK_LINK_MAX, deckShareLink, deckFromHash, deckLinkImport
 
-## apps/web/src/14p-run.js (98 lines, ~1.9k tokens) — 2026-12-23: RUN (draft). Start with a ready-made deck, beat seven CPU opponents in a row. After each win pick one of three complete
+## apps/web/src/14p-run.js (99 lines, ~1.9k tokens) — 2026-12-23: RUN (draft). Start with a ready-made deck, beat seven CPU opponents in a row. After each win pick one of three complete
 RUN_KEY, RUNM, runLoad, runSave, runComplete, runRand, runSwap, runOffers, runNew, runResult, runPickCard, runStart, runOver, runHTML
 
 ## apps/web/src/14q-puzzle-data.js (33 lines, ~6.4k tokens)
@@ -320,14 +320,14 @@ PUZZLES
 ## apps/web/src/14r-puzzle.js (34 lines, ~0.6k tokens) — DAILY PUZZLE (v0.262): "win this turn". The board and the turn loop are in the engine (15d-puzzle.js), the boards in
 PUZZLE_KEY, puzzleDay, puzzleToday, puzzleLoad, puzzleSave, PUZZLE_DAY, puzzleStart, puzzleOver, puzzleHTML
 
-## apps/web/src/14s-review.js (35 lines, ~0.7k tokens) — AFTER A LOSS (v0.262): facts of the match, turn by turn, noted from the board views. It states what happened and never
-reviewNote, reviewFacts, reviewHTML, reviewShow
+## apps/web/src/14s-review.js (44 lines, ~0.9k tokens) — AFTER A LOSS (v0.262): facts of the match, turn by turn, noted from the board views. It states what happened and never
+reviewNote, reviewFacts, reviewHTML, reviewButtons, reviewShow
 
 ## packages/engine/src/match/15-match.js (82 lines, ~2.2k tokens) — MATCH START / END
 closeMatch, startNewGame, matchSummary
 
-## packages/engine/src/match/15b-replay.js (165 lines, ~3.8k tokens) — REPLAY RECORDS (v0.85.0, phase F4 = monorepo step M4 part 1; docs/ai/monorepo-plan.md "Design" 2)
-newPortRecord, portRecord, boardSnapshot, reportPackage, runPortRecord, takeBack, resumeMatch, replayInto, viewerReplayOf
+## packages/engine/src/match/15b-replay.js (175 lines, ~4k tokens) — REPLAY RECORDS (v0.85.0, phase F4 = monorepo step M4 part 1; docs/ai/monorepo-plan.md "Design" 2)
+newPortRecord, portRecord, boardSnapshot, reportPackage, runPortRecord, takeBack, resumeMatch, retryMatch, replayInto, viewerReplayOf
 
 ## packages/engine/src/match/15c-match-snapshot.js (62 lines, ~1k tokens) — MATCH SNAPSHOT (2026-12-21, CPU plan P2): a faithful copy of the live match state, and an in-place restore of it.
 matchSnapshot, matchRestore

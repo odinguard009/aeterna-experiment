@@ -3703,8 +3703,8 @@ function bindHost(h) {
    type: 'Spirit' | 'Nexus' | 'Magic'      symbol: card color     symbols: number of symbols
    reduction: {color: n}         levels: [{cores, bp}]  (Nexus levels have no bp)
    --------------------------------------------------------------------- */
-const VERSION = '0.263.0';
-const ENGINE_FP = 'fa414219ad43';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
+const VERSION = '0.264.0';
+const ENGINE_FP = 'b50ddb4ea5b7';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
 const CARDS = {};
 function defCard(o) {
   CARDS[o.id] = Object.assign({ type: 'Spirit', reduction: {}, symbols: 1, families: [], keywords: [], implemented: true, desc: 'Vanilla test card (no effect).', block: 'A' }, o);
@@ -4974,6 +4974,8 @@ function fxCan(c, e) { return e.actions.some(a => { const d = FX_ACTIONS[a.do]; 
 let FX_NOW = '';
 /* Manual FAQ "About Burst" Q4 (p. 70): a Burst set by an effect cannot answer a condition that same effect meets; the set actions mark it
    burstHold (maybeBurst1 skips it) and the mark ends here when the outermost run of that effect has resolved. */
+/** the Spirit-only flag of one action of a block: `spiritOnly` is true or the indices it covers */
+const actionSpiritOnly = (e, a) => (Array.isArray(e.spiritOnly) ? e.spiritOnly.includes(e.actions.indexOf(a)) : e.spiritOnly);
 async function runActions(c, e, trg) { c.raDepth = (c.raDepth || 0) + 1; const outer = FX_CUR; FX_CUR = c; try { return await runActions0(c, e, trg); } finally { FX_CUR = outer; if (!--c.raDepth && c.heldBurst) { c.heldBurst.burstHold = null; c.heldBurst = null; } } }
 async function runActions0(c, e, trg) {
   let last = false;
@@ -4981,7 +4983,7 @@ async function runActions0(c, e, trg) {
   if (c.src && c.src.id) { let text = ''; try { text = fxDescribe(e); } catch (x) { /* an unknown action name: the strict / release handling below reports it */ } io.view({ type: 'effect', side: c.p.key, id: c.src.id, uid: c.src.uid, text, trg: trg || '' }); if (text && CARDS[c.src.id]) log(`Effect · ${who(c.p)}: ${CARDS[c.src.id].name}${trg ? ' (' + String(trg).toLowerCase().replace(/_/g, ' ') + ')' : ''} — ${text}`); }   // v0.125.0 U14d2: the Effect Active panel (display only, never changes the match)
   for (const a of e.actions) {
     if (G.over) return;
-    c.spiritOnly = Array.isArray(e.spiritOnly) ? e.spiritOnly.includes(e.actions.indexOf(a)) : e.spiritOnly; c.trg = trg;      // v578 which trigger this effect answers (VOID_TO_LIFE marks Holy Life)
+    c.spiritOnly = actionSpiritOnly(e, a); c.trg = trg;      // v578 which trigger this effect answers (VOID_TO_LIFE marks Holy Life)
     c.ctx.prev = last; last = false; if (c.ctx.viaFC == null && c.src) c.ctx.viaFC = !!c.src.viaFC; if (c.ctx.viaHS == null && c.src) c.ctx.viaHS = !!c.src.viaHS; if (c.ctx.viaLegacy == null && c.src) c.ctx.viaLegacy = (c.src.legacyN || 0) > 0; if (c.ctx.viaMagirrate == null && c.src) c.ctx.viaMagirrate = !!c.src.viaMagirrate;
     if (!fieldList(c.p).includes(c.src) && trg !== 'SUMMONED' && a.do === 'REFRESH') continue;
     if (a.if && !fxIf(c.p, c.opp, a.if, c.src ? Object.assign({}, c.ctx, { selfUid: c.src.uid, selfInst: c.src }) : c.ctx)) { if (c.src && CARDS[c.src.id]) log(`Effect · ${CARDS[c.src.id].name} effect skipped: ${ifWhy(c.p, c.opp, a.if)}`); continue; }      // task B: the skipped effect says why (display only)
@@ -7448,7 +7450,7 @@ Object.assign(FX_ACTIONS, {
       const nm = CARDS[c.src.id].name; let moved = 0;
       for (const q of [c.p, c.opp]) {
         for (let j = 0; j < a.total; j++) {
-          const L = q.spirits.filter(x => x.cores > 0); if (!L.length) break;
+          const L = q.spirits.filter(x => x.cores > 0 && !ultOutOfReach(q, x, c) && !(q === c.p && notForUlt(c.src, x, c.spiritOnly))); if (!L.length) break;
           const t = q.cpu ? L.slice().sort((x, y) => bpOf(x) - bpOf(y))[0] : await fxPickTarget({ p: q, opp: q === c.p ? c.opp : c.p, src: c.src, ctx: c.ctx }, L, `✨ <b>${esc(nm)}</b><br>Tap a Spirit of yours to send a core to the Trash (${j + 1}/${a.total}).`);
           if (!t) break;
           const m = Math.min(1, t.cores, coreTakeCap(q, t, 1)); if (!m) continue;
@@ -8539,7 +8541,7 @@ Object.assign(FX_ACTIONS, {
     can: () => true,
     run: async (c, a) => {
       const hit = s => a.bpLe != null ? bpOf(s) <= a.bpLe : a.costLe != null ? CARDS[s.id].cost <= a.costLe : CARDS[s.id].cost === a.costIs, Q = a.opposing ? [c.opp] : [c.opp, c.p];
-      for (const q of Q) for (const s of q.spirits.filter(hit)) removeSpirit(q, s, 'destroyed', q === c.opp);
+      for (const q of Q) for (const s of q.spirits.filter(x => hit(x) && !ultOutOfReach(q, x, c) && !(q === c.p && notForUlt(c.src, x, c.spiritOnly)))) removeSpirit(q, s, 'destroyed', q === c.opp);      // this walks the field itself, so the Spirit-only rule is applied here
       for (const q of Q) checkDepletion(q);
     } },
   /* v0.183 (schema 45) "Destroy all Nexuses" (both sides) / "every Nexus on the opposing Field" / "every LV1 Nexus" / "all Nexuses with a core on them" */
@@ -8879,7 +8881,7 @@ FX_ACTIONS.DESTROY_OPP_OWN = {
   txt: () => 'the opponent destroys one Spirit they control',
   can: c => c.opp.spirits.length > 0,
   run: async (c, a) => {
-    const L = c.opp.spirits.slice(); if (!L.length) { c.ctx.did = false; return; }
+    const L = c.opp.spirits.filter(x => !ultOutOfReach(c.opp, x, c)); if (!L.length) { c.ctx.did = false; return; }
     const t = c.opp.cpu ? L.sort((x, y) => (bpOf(x) - bpOf(y)) || (x.cores - y.cores))[0]
       : await fxPickTarget(Object.assign({}, c, { p: c.opp }), L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Choose one of your Spirits to destroy (glowing).`);
     if (!t || !c.opp.spirits.includes(t)) { c.ctx.did = false; return; }
@@ -12951,7 +12953,7 @@ function magicUsable(p, inst, ctx, free) {   // free: "without paying the cost" 
   if (fm && fm.if && !fxIf(p, G.p[other(p.key)], fm.if)) return false;
   if (fm && fm.effect === 'ACTIONS') {                  // v0.41: usable when at least one action has its condition met and something to act on
     const c = { p, opp: G.p[other(p.key)], src: inst, ctx: {} };
-    const can = a => !FX_ACTIONS[a.do].can || FX_ACTIONS[a.do].can(c, a);
+    const can = a => { c.spiritOnly = actionSpiritOnly(fm, a); return !FX_ACTIONS[a.do].can || FX_ACTIONS[a.do].can(c, a); };
     if (fm.actions.some(a => a.cost && !can(a))) return false;   // v0.43: an action marked "cost" (e.g. "by discarding a Crimson from your Hand") must be payable
     if (p.cpu && !fm.actions.some(a => !a.cost && (!a.if || (!a.if.prev && fxIf(c.p, c.opp, a.if, c.ctx))) && can(a)) && !fm.actions.every(a => a.cost)) return false;
   }
@@ -13441,7 +13443,7 @@ async function maybeBurst1(owner, trigger, ctx) {
   const c = { p: owner, opp, src: b, ctx: Object.assign({}, ctx), burst: true, summoned: false };
   if (!fxIf(owner, opp, def.if)) return false;
   if (def.noUlt && ctx && ctx.attacker && CARDS[ctx.attacker.id].type === 'Ultimate') return false;   // v0.71 "After an opposing Spirit attacks" (not "Spirit/Ultimate")
-  if (!def.actions.some(a => !FX_ACTIONS[a.do].can || FX_ACTIONS[a.do].can(c, a))) return false;
+  if (!def.actions.some(a => { c.spiritOnly = actionSpiritOnly(def, a); return !FX_ACTIONS[a.do].can || FX_ACTIONS[a.do].can(c, a); })) return false;
   const use = owner.cpu ? true : (await ask({
     title: '💥 Burst', peek: true, wide: true, html: `${esc(CARDS[b.id].name)} can be activated (${esc(BURST_WHEN[def.when])}): ${esc(fxDescribe(def))}.`, cards: cardIds([b]),
     buttons: [{ label: 'Activate Burst', cls: 'primary', value: true }, { label: 'Keep it set', cls: 'cancel', value: false }]
@@ -13452,12 +13454,13 @@ async function maybeBurst1(owner, trigger, ctx) {
   log(`${who(owner)} ${owner.cpu ? 'activates' : 'activate'} Burst: ${CARDS[b.id].name}!`);
   io.view({ type: 'board' });
   G.resolving = (G.resolving || 0) + 1;
+  const outerFx = FX_CUR; FX_CUR = c;      // actions that walk the field read the resolving block's Spirit-only flag from here
   const oppBefore = opp.spirits.filter(x => CARDS[x.id].type !== 'Nexus');      // v440 OPP_LEFT_BY_BURST
   try {
     for (const a of def.actions) {
       if (G.over) break;
       c.ctx.prev = c.ctx.did !== false; c.ctx.did = true;      // v435 {prev:true} between Burst actions
-      c.spiritOnly = Array.isArray(def.spiritOnly) ? def.spiritOnly.includes(def.actions.indexOf(a)) : def.spiritOnly;
+      c.spiritOnly = actionSpiritOnly(def, a);
       if (a.if && !fxIf(owner, opp, a.if, c.ctx)) continue;
       await FX_ACTIONS[a.do].run(c, a);
       io.view({ type: 'board' });
@@ -13466,7 +13469,7 @@ async function maybeBurst1(owner, trigger, ctx) {
     if (def.thenFlash && !G.over) await burstFlash(owner, b);
     if (def.thenMain && !G.over) await burstFlash(owner, b, 'main');
   } finally {
-    G.resolving--;
+    G.resolving--; FX_CUR = outerFx;
     owner.limbo = null;
     if (!fieldList(owner).includes(b) && !owner.trash.includes(b) && !owner.hand.includes(b)) owner.trash.push(b);   // a used Magic / Spirit that was not summoned goes to the Trash
   }
@@ -18383,9 +18386,9 @@ function showGameOver() {
     uiOnly: true, wide: true,
     title: W ? '🏁 MATCH OVER' : draw ? '🏁 MATCH OVER · DRAW' : won ? '🏆 VICTORY' : '💀 DEFEAT', html: resultHTML(),
     buttons: [{ label: W ? 'Watch Again' : 'Rematch', cls: 'primary', value: 'again' }, { label: 'Change Deck', value: 'deck' }, { label: 'Main Menu', value: 'lobby' },
-      ...(!W && !won && !draw && G.turnStats ? [{ label: 'Review', value: 'review' }] : []),
+      ...reviewButtons(),
       { label: W ? "Player's Deck" : 'Your Deck', value: 'dk-you', cls: 'rs-sec' }, { label: "Opponent's Deck", value: 'dk-cpu', cls: 'rs-sec' }, { label: 'View Board', value: 'board', cls: 'rs-sec' },
-      { label: 'Save Replay', value: 'replay', cls: 'rs-sec', dis: !(HISTORY[hk] && HISTORY[hk].port) }, { label: 'Copy Log', value: 'log', cls: 'rs-sec' }, { label: 'Report', value: 'report', cls: 'rs-sec' }]
+      { label: 'Save Replay', value: 'replay', cls: 'rs-sec', dis: !(G.meta && G.meta.done && HISTORY[hk] && HISTORY[hk].port) }, { label: 'Copy Log', value: 'log', cls: 'rs-sec' }, { label: 'Report', value: 'report', cls: 'rs-sec' }]
   }).then(async v => {
     if (v === 'again') { resultBtn(false); startNewGame(W ? { watch: true } : undefined); }
     else if (v === 'lobby' || v === 'deck') { SESSION++; clearPick(); G = null; resultBtn(false); switchView(v === 'deck' ? 'view-decks' : 'view-lobby'); }
@@ -19066,9 +19069,10 @@ function tagOver() {
   const gameWord = G.winner === 'player' ? 'You won this game.' : G.winner === 'opponent' ? 'The CPU won this game.' : 'This game was a draw and will be replayed.';
   return modal({ uiOnly: true, title: T.over ? (won ? '🏆 TAG BATTLE WON' : T.wins.you === T.wins.cpu ? '🏁 TAG BATTLE · DRAW' : '💀 TAG BATTLE LOST') : `Tag Battle · ${line}`,
     html: `<p>${gameWord}</p><p><b>${line}</b>${T.over ? '' : ' · first to 2 wins'}</p>${T.over ? '' : '<p>A deck that has won cannot be used again by the same side.</p>'}`,
-    buttons: T.over ? [{ label: 'Play Again', cls: 'primary', value: 'again' }, { label: 'Main Menu', value: 'lobby' }, { label: 'View Board', value: 'board' }]
-      : [{ label: `Game ${T.game + 1}`, cls: 'primary', value: 'next' }, { label: 'Leave Match', value: 'lobby' }, { label: 'View Board', value: 'board' }] }).then(v => {
-    if (v === 'next') { resultBtn(false); tagNext(); }
+    buttons: T.over ? [{ label: 'Play Again', cls: 'primary', value: 'again' }, { label: 'Main Menu', value: 'lobby' }, { label: 'View Board', value: 'board' }, ...reviewButtons()]
+      : [{ label: `Game ${T.game + 1}`, cls: 'primary', value: 'next' }, { label: 'Leave Match', value: 'lobby' }, { label: 'View Board', value: 'board' }, ...reviewButtons()] }).then(v => {
+    if (v === 'review') reviewShow();
+    else if (v === 'next') { resultBtn(false); tagNext(); }
     else if (v === 'again') { resultBtn(false); const s = T.slots.slice(); TAG = null; TAG_SEL = s; tagStart(); }
     else if (v === 'lobby') { TAG = null; SESSION++; clearPick(); G = null; resultBtn(false); switchView('view-lobby'); }
     else resultBtn(true);
@@ -19137,8 +19141,9 @@ function gauntletOver() {
   const fin = won && T.i === GAUNTLET.length - 1;
   return modal({ uiOnly: true, title: won ? (fin ? '🏆 GAUNTLET CLEARED' : `🏆 ${o.n} defeated`) : G.winner ? `💀 ${o.n} wins` : '🏁 Draw',
     html: `<p>${fin ? 'You beat all eight opponents.' : won ? `Next: <b>${esc(GAUNTLET[T.i + 1].n)}</b>${bossText(GAUNTLET[T.i + 1]) ? ' (Boss: ' + bossText(GAUNTLET[T.i + 1]) + ')' : ''}.` : 'Try again, or change your deck first.'}</p>`,
-    buttons: [{ label: won && !fin ? 'Next Opponent' : fin ? 'Start Over' : 'Retry', cls: 'primary', value: 'go' }, { label: 'Main Menu', value: 'lobby' }, { label: 'View Board', value: 'board' }] }).then(v => {
-    if (v === 'go') { resultBtn(false); gauntletStart(); }
+    buttons: [{ label: won && !fin ? 'Next Opponent' : fin ? 'Start Over' : 'Retry', cls: 'primary', value: 'go' }, { label: 'Main Menu', value: 'lobby' }, ...reviewButtons(), { label: 'View Board', value: 'board' }] }).then(v => {
+    if (v === 'review') reviewShow();
+    else if (v === 'go') { resultBtn(false); gauntletStart(); }
     else if (v === 'lobby') { GAUNT = null; SESSION++; clearPick(); G = null; resultBtn(false); switchView('view-lobby'); }
     else resultBtn(true);
   });
@@ -19475,7 +19480,7 @@ setInterval(() => { try { if (PRAC && !PRAC.finished) practiceTick(); } catch (e
    Honest limit: a record is only as good as the build that made it; a record from another version is refused and dropped.
    --------------------------------------------------------------------- */
 const RESUME_KEY = 'aeterna.resume.v1';
-function resumeSaveable() { return !!(G && !G.over && !G.watch && !SIM && G.prec && !TUT && !TAG && !(GAUNT && GAUNT.g === G) && !(RUNM && RUNM.g === G) && !(typeof ON !== 'undefined' && ON && ON.sock)); }
+function resumeSaveable() { return !!(G && !G.over && !G.watch && !G.practice && !SIM && G.prec && !TUT && !TAG && !(GAUNT && GAUNT.g === G) && !(RUNM && RUNM.g === G) && !(typeof ON !== 'undefined' && ON && ON.sock)); }
 function resumeSave() {
   if (!resumeSaveable()) return false;
   const rec = portRecord(); if (!rec || rec.final) return false;
@@ -19658,8 +19663,9 @@ function runOver() {
   const st = runLoad(), fin = won && T.counted + 1 >= RUN_LEN;
   return modal({ uiOnly: true, title: fin ? '🏆 RUN CLEARED' : won ? `🏆 Stage ${T.counted + 1} won` : '💀 Run over',
     html: `<p>${fin ? 'You beat all seven opponents.' : won ? `Next: <b>${esc(GAUNTLET[T.counted + 1].n)}</b>.` : `You reached stage ${T.counted + 1}. Best: ${st.best} win${st.best === 1 ? '' : 's'}.`}</p>`,
-    buttons: [{ label: won && !fin ? 'Continue' : 'New Run', cls: 'primary', value: 'go' }, { label: 'Main Menu', value: 'lobby' }, { label: 'View Board', value: 'board' }] }).then(v => {
-    if (v === 'go') { resultBtn(false); runStart(); }
+    buttons: [{ label: won && !fin ? 'Continue' : 'New Run', cls: 'primary', value: 'go' }, { label: 'Main Menu', value: 'lobby' }, ...reviewButtons(), { label: 'View Board', value: 'board' }] }).then(v => {
+    if (v === 'review') reviewShow();
+    else if (v === 'go') { resultBtn(false); runStart(); }
     else if (v === 'lobby') { RUNM = null; SESSION++; clearPick(); G = null; resultBtn(false); switchView('view-lobby'); }
     else resultBtn(true);
   });
@@ -19754,7 +19760,8 @@ function reviewFacts(L) {
   let prev = L[0] && L[0].t === 1 ? 5 : L[0] ? L[0].me : 0, worst = null;
   for (const s of L) { const lost = prev - s.me; if (lost > 0 && (!worst || lost > worst.lost)) worst = { t: s.t, lost }; prev = s.me; }
   const mine = L.filter(s => s.mine);
-  return { from: L.length ? L[0].t : 0, worst, idle: mine.filter(s => s.t > 1 && !s.atk && s.ready > 0).map(s => s.t), spare: mine.filter(s => s.cores >= 3).map(s => s.t) };
+  const back = worst ? mine.filter(s => s.t < worst.t).pop() : null;      // your last turn before the biggest hit
+  return { from: L.length ? L[0].t : 0, worst, retry: back ? back.t : 0, idle: mine.filter(s => s.t > 1 && !s.atk && s.ready > 0).map(s => s.t), spare: mine.filter(s => s.cores >= 3).map(s => s.t) };
 }
 function reviewHTML(L) {
   const f = reviewFacts(L), turns = a => (a.length ? 'turn ' + a.join(', ') : 'none');
@@ -19764,10 +19771,18 @@ function reviewHTML(L) {
     <p>Your turns with a ready Spirit and no attack: <b>${turns(f.idle)}</b>.<br>Your turns that ended with 3 or more cores in the Reserve: <b>${turns(f.spare)}</b>.</p>
     <table class="hist-table"><tr><th>Turn</th><th>Who</th><th>Your Life</th><th>CPU Life</th><th>Your attacks</th><th>Cores left</th></tr>${rows}</table>`;
 }
+/** the Review button of every result dialog: only after a lost match with turn notes */
+const reviewButtons = () => (G && G.winner === 'opponent' && !G.watch && G.turnStats ? [{ label: 'Review', value: 'review' }] : []);
 async function reviewShow() {
-  const f = reviewFacts(G.turnStats), h = HISTORY[HISTORY.length - 1], port = G.meta && G.meta.done && h && h.port;      // only this match's record, never an older one
+  const f = reviewFacts(G.turnStats), h = HISTORY[HISTORY.length - 1], midSeries = typeof TAG !== 'undefined' && !!TAG && TAG.g === G && !TAG.over,      // watching would drop the running series
+    port = !midSeries && G.meta && G.meta.done && h && h.port;      // only this match's record, never an older one
   const v = await modal({ uiOnly: true, wide: true, title: 'Review', html: reviewHTML(G.turnStats),
-    buttons: [{ label: 'Back', cls: 'primary', value: 'back' }, ...(port && f.worst ? [{ label: `Watch turn ${f.worst.t}`, value: 'watch' }] : [])] });
+    buttons: [{ label: 'Back', cls: 'primary', value: 'back' }, ...(port && f.worst ? [{ label: `Watch turn ${f.worst.t}`, value: 'watch' }] : []), ...(port && f.retry ? [{ label: `Practice from turn ${f.retry}`, value: 'retry' }] : [])] });
+  if (v === 'retry') {
+    SESSION++; clearPick(); G = null; resultBtn(false);
+    if (port.format && port.format !== FORMAT) setFormat(port.format);
+    retryMatch(port, f.retry); return;
+  }
   if (v !== 'watch') { showGameOver(); return; }
   SESSION++; clearPick(); G = null; resultBtn(false); switchView('view-lobby');
   await replayFromRecord(port, f.worst.t);
@@ -19981,8 +19996,16 @@ function resumeMatch(rec, meta) {
   replayInto(rec, rec.answers.slice(), meta, rec.human || ['player']);
   return { ok: true };
 }
-function replayInto(rec, prefix, meta, human) {
-  const fast = REPLAY;
+/** v0.264 Practice from a turn of a finished match: the record is replayed up to the player's first action of turn `turn` (or later), then the
+ *  live host takes over. No history entry, no statistics: it is not the same match any more. */
+function retryMatch(rec, turn) {
+  if (G && !G.over) return { ok: false, reason: 'a match is open' };
+  if (!rec || rec.v !== 2 || !Array.isArray(rec.answers) || rec.seed == null || !rec.deckA || !rec.deckB || !(turn > 0)) return { ok: false, reason: 'no match record' };
+  replayInto(rec, rec.answers.slice(), null, rec.human || ['player'], turn);
+  return { ok: true };
+}
+function replayInto(rec, prefix, meta, human, stopTurn) {
+  const fast = REPLAY, practice = !!stopTurn || !!(G && G.practice);      // a taken-back practice stays practice
   SESSION++; io.view({ type: 'reset' });                       // the live host drops its open prompt before the replay host takes over
   let i = 0, live = null;
   const handBack = () => { bindHost(live); REPLAY = fast; };
@@ -19990,6 +20013,7 @@ function replayInto(rec, prefix, meta, human) {
     name: 'takeback', view() {}, log() {}, hold: () => null,
     decide(seat, d) {
       if (d && d.cpu) return Promise.resolve(cpuAnswer(seat, d));
+      if (stopTurn && d.kind === 'action' && d.turn >= stopTurn && human.includes(seat)) { handBack(); io.view({ type: 'board' }); return live.decide(seat, d); }
       while (i < prefix.length && !human.includes(prefix[i].s)) i++;
       const a = prefix[i];
       if (a && a.s === seat && a.k === d.kind) { i++; return Promise.resolve(a.v); }
@@ -20000,6 +20024,7 @@ function replayInto(rec, prefix, meta, human) {
   REPLAY = { fast: true, i: 0, port: true };
   startNewGame({ seed: rec.seed, deckA: rec.deckA, deckB: rec.deckB, noHistory: true, humanB: human.includes('opponent'), watch: !!rec.watch, keyA: rec.keyA, keyB: rec.keyB, lvl: rec.lvl || 'normal', cpuRev: rec.cpuRev || 1, smart: !!rec.smart, payPick: !!rec.payPick, payMode: rec.payMode || 'auto', first: rec.first || 'coin', prof: rec.prof || null, boss: rec.boss || null }).catch(e => { if (e !== ABORT) throw e; });
   if (meta && G) G.meta = meta;                                // the history entry of the match stays the same one
+  if (practice && G) G.practice = true;
 }
 /** Viewer replay (v 1) of a port record: board frames that play back in any later version without the engine. */
 async function viewerReplayOf(rec, opts) {

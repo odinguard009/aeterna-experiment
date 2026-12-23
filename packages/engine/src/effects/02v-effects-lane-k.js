@@ -5,7 +5,7 @@ FX_ACTIONS.DESTROY_OPP_OWN = {
   txt: () => 'the opponent destroys one Spirit they control',
   can: c => c.opp.spirits.length > 0,
   run: async (c, a) => {
-    const L = c.opp.spirits.slice(); if (!L.length) { c.ctx.did = false; return; }
+    const L = c.opp.spirits.filter(x => !ultOutOfReach(c.opp, x, c)); if (!L.length) { c.ctx.did = false; return; }
     const t = c.opp.cpu ? L.sort((x, y) => (bpOf(x) - bpOf(y)) || (x.cores - y.cores))[0]
       : await fxPickTarget(Object.assign({}, c, { p: c.opp }), L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Choose one of your Spirits to destroy (glowing).`);
     if (!t || !c.opp.spirits.includes(t)) { c.ctx.did = false; return; }

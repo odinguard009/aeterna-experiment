@@ -55,7 +55,7 @@ Object.assign(FX_ACTIONS, {
     can: () => true,
     run: async (c, a) => {
       const hit = s => a.bpLe != null ? bpOf(s) <= a.bpLe : a.costLe != null ? CARDS[s.id].cost <= a.costLe : CARDS[s.id].cost === a.costIs, Q = a.opposing ? [c.opp] : [c.opp, c.p];
-      for (const q of Q) for (const s of q.spirits.filter(hit)) removeSpirit(q, s, 'destroyed', q === c.opp);
+      for (const q of Q) for (const s of q.spirits.filter(x => hit(x) && !ultOutOfReach(q, x, c) && !(q === c.p && notForUlt(c.src, x, c.spiritOnly)))) removeSpirit(q, s, 'destroyed', q === c.opp);      // this walks the field itself, so the Spirit-only rule is applied here
       for (const q of Q) checkDepletion(q);
     } },
   /* v0.183 (schema 45) "Destroy all Nexuses" (both sides) / "every Nexus on the opposing Field" / "every LV1 Nexus" / "all Nexuses with a core on them" */

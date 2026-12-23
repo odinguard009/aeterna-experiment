@@ -6,7 +6,7 @@
    Honest limit: a record is only as good as the build that made it; a record from another version is refused and dropped.
    --------------------------------------------------------------------- */
 const RESUME_KEY = 'aeterna.resume.v1';
-function resumeSaveable() { return !!(G && !G.over && !G.watch && !SIM && G.prec && !TUT && !TAG && !(GAUNT && GAUNT.g === G) && !(RUNM && RUNM.g === G) && !(typeof ON !== 'undefined' && ON && ON.sock)); }
+function resumeSaveable() { return !!(G && !G.over && !G.watch && !G.practice && !SIM && G.prec && !TUT && !TAG && !(GAUNT && GAUNT.g === G) && !(RUNM && RUNM.g === G) && !(typeof ON !== 'undefined' && ON && ON.sock)); }
 function resumeSave() {
   if (!resumeSaveable()) return false;
   const rec = portRecord(); if (!rec || rec.final) return false;

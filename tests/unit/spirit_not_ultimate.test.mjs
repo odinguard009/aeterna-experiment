@@ -77,3 +77,29 @@ test('every flagged Magic and Burst block skips the Ultimate for the flagged act
     return JSON.stringify(ids.filter(id => { const k = CARDS[id]; return !((k.magic && (k.magic.spiritOnly || (k.magic.by && k.magic.by.MAIN.spiritOnly))) || (k.burst && k.burst.spiritOnly)); }));`);
   assert.deepEqual(got, []);
 });
+
+// v0.264: every flagged block, by behaviour: against one plain Ultimate (safe) and one plain Spirit (still hit), the Burst ones through the real Burst path.
+const probe = (id, type, flagged) => run(`const tid = Object.keys(CARDS).find(k => CARDS[k].type === '${type}' && !(CARDS[k].effects || []).length && !CARDS[k].brave && !CARDS[k].token && CARDS[k].cost <= 4);
+  const keep = CARDS[tid].levels, kw = CARDS[tid].keywords; CARDS[tid].levels = [{ cores: 1, bp: 2000 }]; if ('${id}' === 'BS33-082') CARDS[tid].keywords = ['Rush'];
+  const x = put(O, tid, 1), c = CARDS['${id}'], burst = !!(c.burst && c.burst.spiritOnly), blk = burst ? c.burst : (c.magic.by ? c.magic.by.MAIN : c.magic), was = blk.spiritOnly;
+  if (!${flagged}) delete blk.spiritOnly;
+  const src = mkInst('${id}'); src.soulPaid = '${id}' !== 'BS32-073'; for (let i = 0; i < 4; i++) P.deck.push(mkInst(tid)); P.reserve.n = 20;
+  const state = () => JSON.stringify([x.cores, x.exhausted, x.bpMod || 0, O.spirits.includes(x)]), before = state();
+  try { if (burst) { P.burst = src; await maybeBurst1(P, c.burst.when, { force: true, attacker: x, subject: x }); } else await runActions({ p: P, opp: O, src, ctx: { selfInst: src } }, { actions: blk.actions, spiritOnly: blk.spiritOnly }); }
+  finally { blk.spiritOnly = was; CARDS[tid].levels = keep; CARDS[tid].keywords = kw; }
+  return JSON.stringify(state() !== before);`);
+test('each flagged Magic and Burst card leaves an Ultimate alone and still hits a Spirit', async () => {
+  for (const id of ['BS24-104', 'BS26-078', 'BS26-083', 'BS29-076', 'BS32-073', 'BS33-082', 'BS41-044', 'BS53-071', 'BS55-067', 'BS58-079', 'BS60-097', 'BSC46-RV010', 'BS74-077', 'BSC48-055', 'SD24-014', 'SD25-007', 'SD65-RV002']) {
+    assert.equal(await probe(id, 'Ultimate', true), false, id + ' reaches an Ultimate');
+    assert.equal(await probe(id, 'Spirit', true), true, id + ' no longer hits a Spirit');
+    if (!['BS41-044', 'BS60-097'].includes(id)) assert.equal(await probe(id, 'Ultimate', false), true, id + ': without the flag the setup must reach the Ultimate');
+  }
+});
+test('the CPU does not pay for a Spirit-only Magic when only an Ultimate could be hit', async () => {
+  assert.deepEqual(await run(`P.reserve.n = 20; const m = mkInst('BS26-078'); P.hand.push(m); put(O, ult, 5); G.step = 4; const a = magicUsable(P, m, 'flash'); put(O, 'CB28-RV011', 1); return JSON.stringify([a, magicUsable(P, m, 'flash')]);`), [false, true]);
+});
+test('actions that walk the field themselves skip an Ultimate under the Spirit-only rule', async () => {
+  for (const [id, a] of [['BS01-125', { do: 'DESTROY_OPP_OWN' }], ['BS01-087', { do: 'BOTH_CORES_TO_TRASH', total: 1 }]]) {
+    assert.deepEqual(await run(`const u = put(O, ult, 1); await runActions({ p: P, opp: O, src: mkInst('${id}'), ctx: {} }, { actions: [${JSON.stringify(a)}] }); return JSON.stringify([O.spirits.includes(u), u.cores]);`), [true, 1], a.do);
+  }
+});

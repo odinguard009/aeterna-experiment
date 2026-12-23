@@ -4,6 +4,13 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.264.0
+- Lane: UI
+- **New (Practice from turn):** Review can replay your match up to your last turn before the biggest hit and let you play on from there. It is practice: no history entry and no statistics.
+- **New:** the Review button after a lost game is now also on the Gauntlet, Run and Tag Battle result dialogs. While a Tag series is still open it has no Watch button (watching would drop the series).
+- **Fix (gap left by v0.263.0):** some actions choose their targets themselves ("destroy every Spirit", "the opponent destroys a Spirit they control", "each player sends cores from Spirits") and reached Ultimates; they skip them now. The CPU also no longer pays for a Magic or Burst whose only possible target is an Ultimate it cannot touch. All 17 flagged cards are now tested by behaviour.
+- Animation lag: a second experiment (catch-up per card group) on the same seeded match did not lower it (p90 2.8 s vs 2.6 s on a desktop; late cues did get shorter, 546 to 430 ms) and was not kept.
+
 ## v0.263.0
 - Lane: engine (rules)
 - **Fixed (rules):** 17 Magic and Burst cards that also name Ultimates could destroy, return or exhaust an opposing Ultimate with a sentence that says "Spirit" only (BS24-104, BS26-078, BS26-083, BS29-076, BS32-073, BS33-082, BS41-044, BS53-071, BS55-067, BS58-079, BS60-097, BSC46-RV010, BS74-077, BSC48-055, SD24-014, SD25-007, SD65-RV002). The flag is set by hand from the printed text, per action.
