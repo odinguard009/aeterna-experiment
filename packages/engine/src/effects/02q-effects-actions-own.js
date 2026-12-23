@@ -58,7 +58,7 @@ Object.assign(FX_ACTIONS, {
     run: async (c, a) => {
       if (a.all) {      // v307 "Refresh all <match> Spirits" (both: either player's)
         const sides = a.both ? [c.p, c.opp] : [c.p]; let n = 0;
-        for (const pl of sides) for (const t of pl.spirits.filter(s => s.exhausted && (!a.match || fxMatch(CARDS[s.id], a.match, s)))) { refreshOne(t); n++; log(`${CARDS[t.id].name} is refreshed.`); if (a.noAttack) t.noAtkTurn = G.turnNo; await fireFx(pl, 'REFRESHED', t, {}); }      // v382 noAttack with all: "the Spirits refreshed by this effect can't attack this turn"
+        for (const pl of sides) for (const t of pl.spirits.filter(s => s.exhausted && spiritReach(pl, s, c) && (!a.match || fxMatch(CARDS[s.id], a.match, s)))) { refreshOne(t); n++; log(`${CARDS[t.id].name} is refreshed.`); if (a.noAttack) t.noAtkTurn = G.turnNo; await fireFx(pl, 'REFRESHED', t, {}); }      // v382 noAttack with all: "the Spirits refreshed by this effect can't attack this turn"
         if (a.drawGe && n >= a.drawGe) await FX_ACTIONS.DRAW.run(c, { do: 'DRAW', n: 1 });      // v311 "when N or more Spirits are refreshed by this effect, draw a card"
         if (!n) c.ctx.did = false; return;
       }

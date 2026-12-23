@@ -32175,7 +32175,8 @@
   "rcode": "C",
   "magic": {
    "spiritOnly": [
-    0
+    0,
+    1
    ],
    "timing": [
     "FLASH"

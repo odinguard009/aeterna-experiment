@@ -37,6 +37,8 @@ function notForUlt(src, t, flag) {
   if (!src || !t || src === t || !CARDS[t.id] || CARDS[t.id].type !== 'Ultimate') return false;
   return cardSays(ownSpiritText, src.id) || !!flag;
 }
+/** field walkers: may the resolving effect touch this Spirit-form card of `q` (either side)? */
+const spiritReach = (q, t, c) => !ultOutOfReach(q, t, c) && !(c && q === c.p && notForUlt(c.src, t, c.spiritOnly));
 let FX_CUR = null;      // the context of the resolving effect, for actions that test immunity without passing it
 const ultOutOfReach = (owner, t, c) => !!c && !!c.p && !!c.src && c.p !== owner && !!CARDS[t.id] && CARDS[t.id].type === 'Ultimate' && spiritOnly(c.src.id, c.spiritOnly);
 function wrapImmunity(actions) {

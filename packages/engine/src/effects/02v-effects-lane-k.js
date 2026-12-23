@@ -93,11 +93,11 @@ FX_ACTIONS.DRAW_BOTH = {
 /* v277 OWN_CORES_TO_TRASH {total} / OPP_SELF_CORES_TO_TRASH {total}: "By sending N cores from your Spirits to the Trash, ..." (cost; ctx.did = false when your Spirits hold fewer than N)
    and "The opponent sends N cores from their Spirits to their Trash" (the opponent chooses; the CPU gives up cores from its lowest-BP Spirit first). */
 async function coresFromSpirits(c, q, total, exact) {
-  const nm = CARDS[c.src.id].name, held = () => q.spirits.reduce((n, x) => n + Math.max(0, x.cores), 0);
+  const nm = CARDS[c.src.id].name, held = () => q.spirits.reduce((n, x) => n + (spiritReach(q, x, c) ? Math.max(0, x.cores) : 0), 0);
   if (exact && held() < total) return 0;
   let moved = 0;
   for (let j = 0; j < total; j++) {
-    const L = q.spirits.filter(x => x.cores > 0); if (!L.length) break;
+    const L = q.spirits.filter(x => x.cores > 0 && spiritReach(q, x, c)); if (!L.length) break;
     const t = q.cpu ? L.slice().sort((x, y) => bpOf(x) - bpOf(y))[0] : await fxPickTarget({ p: q, opp: q === c.p ? c.opp : c.p, src: c.src, ctx: c.ctx }, L, `✨ <b>${esc(nm)}</b><br>Tap a Spirit of yours to send a core to the Trash (${j + 1}/${total}).`);
     if (!t) break;
     const m = Math.min(1, t.cores, coreTakeCap(q, t, 1)); if (!m) continue;

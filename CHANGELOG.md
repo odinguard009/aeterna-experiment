@@ -4,6 +4,10 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.264.2
+- Lane: rules
+- **Fix (v0.264.1 covered only part of this):** plain "give a Spirit +N BP" Magic (for example BS02-093) could still be aimed at your own Ultimate, and so could refresh / core / destroy effects on "your Spirits". "When your ... Spirit attacks / is summoned" effects are no longer set off by your Ultimate. Cards that name Ultimates are unchanged; BSC48-055 is flagged for its core bonus.
+
 ## v0.264.1
 - Lane: rules
 - **Fix:** effects that give BP to one of your Spirits could still pick your own Ultimate. Spirit-only wording now applies there too; BS31-104 and SD45-013 are flagged for it (they name Ultimates in another part of their text).

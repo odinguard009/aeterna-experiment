@@ -471,7 +471,7 @@ function magicTargets(p, inst, ctx) {                    // null = no target nee
   const m = magicFx(CARDS[inst.id], ctx); if (!m || !m.effect) return null;
   const fx = MAGIC_FX[m.effect]; if (!fx.side) return null;
   const q = fx.side === 'opp' ? G.p[other(p.key)] : p;
-  return q.spirits.filter(sp => fx.ok(sp, m.value, m) && !(q !== p && fxImmune(q, sp, { p, src: inst })));   // v0.58: unaffected opposing Spirits are no target
+  return q.spirits.filter(sp => fx.ok(sp, m.value, m) && !(q === p && notForUlt(inst, sp, m.spiritOnly)) && !(q !== p && fxImmune(q, sp, { p, src: inst })));   // v0.58: unaffected opposing Spirits are no target; v0.264.2: "your Spirit" wording keeps off your Ultimate
 }
 /* v0.64 Soul Magic (Standard CR 12-2-1-2; Q&A 31159-31161): "If you control any <colour> symbol, you can use it with just the Soul Core".
    The Soul Core must be where costs are paid from (Reserve or a Field card, not the Life or Trash); the Spirit that shows the

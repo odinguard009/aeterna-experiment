@@ -96,7 +96,7 @@ Object.assign(FX_ACTIONS, {
   DESTROY_OWN_ALL: { chk: a => a.besides === true && a.nexus === true && Object.keys(a).every(k => ['do', 'if', 'besides', 'nexus'].includes(k)),
     txt: () => 'besides this Spirit, destroy all your Spirits and Nexuses', can: () => true,
     run: async (c, a) => {
-      for (const s of c.p.spirits.filter(x => x !== c.src)) removeSpirit(c.p, s, 'destroyed', false);
+      for (const s of c.p.spirits.filter(x => x !== c.src && spiritReach(c.p, x, c))) removeSpirit(c.p, s, 'destroyed', false);
       for (const n of c.p.nexus.slice()) removeNexus(c.p, n, 'destroyed');
       checkDepletion(c.p); log(`${CARDS[c.src.id].name}: ${poss(c.p)} other Spirits and Nexuses are destroyed.`); io.view({ type: 'board' });
     } } });
