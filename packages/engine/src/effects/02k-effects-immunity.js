@@ -25,7 +25,7 @@ const camouBlocks = (owner, t, c) => !!c.src && !!CARDS[c.src.id] && CARDS[c.src
    shortcut: a card whose text prints both "Spirit" and "Spirit/Ultimate" keeps the old reach for all its effects; split by clause if that matters. */
 const spiritOnlyMemo = new Map();
 const spiritOnly = id => { let v = spiritOnlyMemo.get(id); if (v === undefined) { const t = (CARDS[id] && CARDS[id].desc) || ''; const q = t.replace(/[^.\n]*\b(?:unaffected|by opposing)\b[^.\n]*effects[^.\n]*/gi, '');      // "by opposing Spirit/Ultimate effects" names sources, not targets
-  v = /opposing [^.\n]{0,60}?Spirit/i.test(q) && !/Ultimate|opposing card|opposing Field/i.test(q); spiritOnlyMemo.set(id, v); } return v; };
+  v = /opposing (?:(?!Zone|Life|Hand|Deck|Trash|\bthis\b|\byour?\b)[^.\n]){0,60}?Spirit/i.test(q) && !/Ultimate|opposing card|opposing Field|opposing core|cards? on the Field|cores? on the Field/i.test(q); spiritOnlyMemo.set(id, v); } return v; };
 function wrapImmunity(actions) {
 for (const A of actions) {
   if (typeof A.cands !== 'function' || A.cands.immunityWrapped) continue;

@@ -112,7 +112,7 @@ def gate_errors(card, q, families, names):
         if k in q: after[k] = q[k]
     raws = [flat(e.get('raw')) for e in (after.get('effects') or []) + [after[k] for k in ('magic', 'burst') if after.get(k)]]
     said = ' '.join(raws + [flat(x) for x in q.get('engine', [])])      # "engine": sentences a keyword or rule already runs
-    out = [f'no effect "raw" (or "engine" entry) holds: {s}' for _, s in card_worksheet.sentences(card) if flat(s) not in said]
+    out = [f'no effect "raw" (or "engine" entry) holds: {s}' for _, s in card_worksheet.sentences(dict(card, residual=None)) if flat(s) not in said]
     def walk(v, k=''):
         if isinstance(v, dict):
             for a, b in v.items(): walk(b, a)
@@ -128,8 +128,9 @@ def cmd_apply(path):
     raw = open(path, encoding='utf-8').read()
     if path.endswith('.json'): patch = json.loads(raw)
     else:
-        patch = parse_short(raw); bad = schema_errors(patch)
-        if bad: sys.exit('\n'.join(bad))
+        patch = parse_short(raw)
+    bad = schema_errors({i: {'add': q.get('set', []) + q.get('add', [])} for i, q in patch.items()})
+    if bad: sys.exit('\n'.join(bad))
     todo = [i for i, q in patch.items() if any(e.get('trigger') == 'TODO' or any(k.startswith('_') for k in e) for e in q.get('add', []) + q.get('set', []))]
     if todo: sys.exit('draft not finished (remove "_from"/"_header" after reading each effect, no TODO): ' + ' '.join(todo))
     L = ledger(); files = load(); done = []; missing = set(patch)

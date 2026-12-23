@@ -54,9 +54,10 @@ def draft(c, bank):
     add = []
     for head, s in sentences(c):
         top = best(bank, s, 1)
-        if top and top[0][0] >= 0.6 and len(top[0][3]) == 1:
+        if top and top[0][0] >= 0.6 and len(top[0][3]) == 1 and 'trigger' in top[0][3][0]:      # magic / burst blocks have their own keys
             sc, i, t, e = top[0]
-            add.append(dict(e[0], raw=s, _from=f'{i} {sc:.2f} differs={sorted(w for w in words(s) ^ words(t) if "_" not in w)}', _header=head))
+            lv = [int(x) for x in re.findall(r'\[LV(\d)\]', head)]
+            add.append(dict({k: v for k, v in e[0].items() if k != 'lv'}, **({'lv': lv} if lv else {}), raw=s, _from=f'{i} {sc:.2f} differs={sorted(w for w in words(s) ^ words(t) if "_" not in w)}', _header=head))
         else:
             add.append({'trigger': 'TODO', 'actions': [], 'raw': s, '_header': head})
     return {'add': add}
@@ -70,7 +71,7 @@ def main(argv):
             if c.get('fxComplete') or c['id'] not in S or c['id'] in skip: continue
             ss = [s for _, s in sentences(c)]
             if not 1 <= len(ss) <= 3: continue
-            rank.append((min(best(bank, s, 1)[0][0] if best(bank, s, 1) else 0 for s in ss), c['id']))
+            rank.append((min((b[0][0] if b else 0) for b in (best(bank, s, 1) for s in ss)), c['id']))
         for sc, i in sorted(rank, reverse=True)[:int(argv[1])]: print(i, round(sc, 2))
         return
     if argv[:1] == ['--draft']:
