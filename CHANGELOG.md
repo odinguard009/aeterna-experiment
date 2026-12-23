@@ -4,6 +4,12 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.262.0
+- Lane: UI and engine
+- **New (Daily puzzle):** Play -> Daily puzzle: win in one turn from a set board, one per day, 30 boards that repeat. Each is taken from a simulated match and proved by a test: it can be won through the player's own turn loop without drawing, and attacking with everything does not win. The CPU has no Hand and no set Burst; only five deck cards per side are stored. Not counted in history or statistics; a saved match is kept; Undo restarts the puzzle.
+- **New (after a loss):** the result screen of a single match has Review: Life turn by turn, the biggest hit on you, your turns with a ready Spirit and no attack, turns ending with 3+ cores in the Reserve, and Watch from the turn of the biggest hit. It states facts only and does not judge a move. Gauntlet, Run and Tag losses do not have it yet.
+- The gzip size budget of the page went from 606 to 612 KB, the raw one from 2200 to 2210 KB (the puzzle boards, the mode and the review).
+
 ## v0.261.0
 - Lane: engine
 - **Fixed (rules):** effects with both kinds of target (BS46-10THX02, BS60-068, BS69-026) now keep only their "Spirit" half off Ultimates. Magic and Burst blocks are still not covered.

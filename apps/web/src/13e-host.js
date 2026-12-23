@@ -43,7 +43,7 @@ function sendIntent(it) {
 }
 function webView(ev) {
   switch (ev && ev.type) {
-    case 'board': render(); break;
+    case 'board': reviewNote(); render(); break;
     case 'decks': renderLobby(); renderDeckBuilder(); break;
     case 'screen': switchView(ev.id); break;
     case 'reset': actFlush(); clearPick(); closeModal(null); break;

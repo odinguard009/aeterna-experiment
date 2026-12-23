@@ -254,7 +254,7 @@ MARK_D, markSvg, flagSource, kBP, statusMarks, marksHTML, marksText, braveUnderH
 ## apps/web/src/13w-reveal.js (44 lines, ~0.9k tokens) — REVEAL VIEW (owner review 2026-11-08 (b), item 6; Aegis-style)
 REVEAL, REVEAL_MS, revealClose, revealView, revealTick, revealHold
 
-## apps/web/src/13x-result.js (63 lines, ~1.4k tokens) — RESULT SCREEN (owner review 2026-11-08 (b), item 7; Aegis layout, Aeterna style)
+## apps/web/src/13x-result.js (65 lines, ~1.4k tokens) — RESULT SCREEN (owner review 2026-11-08 (b), item 7; Aegis layout, Aeterna style)
 sideIds, deckTileHTML, resultHTML, deckOfMatchHTML, showGameOver, resultBtn
 
 ## apps/web/src/13y-alive.js (63 lines, ~1.3k tokens) — LIVELIER BATTLE (owner review 2026-11-08 (b), item 12; mood reference: Battle Spirits CrossOver gameplay footage)
@@ -319,6 +319,9 @@ PUZZLES
 
 ## apps/web/src/14r-puzzle.js (34 lines, ~0.6k tokens) — DAILY PUZZLE (v0.262): "win this turn". The board and the turn loop are in the engine (15d-puzzle.js), the boards in
 PUZZLE_KEY, puzzleDay, puzzleToday, puzzleLoad, puzzleSave, PUZZLE_DAY, puzzleStart, puzzleOver, puzzleHTML
+
+## apps/web/src/14s-review.js (35 lines, ~0.7k tokens) — AFTER A LOSS (v0.262): facts of the match, turn by turn, noted from the board views. It states what happened and never
+reviewNote, reviewFacts, reviewHTML, reviewShow
 
 ## packages/engine/src/match/15-match.js (82 lines, ~2.2k tokens) — MATCH START / END
 closeMatch, startNewGame, matchSummary

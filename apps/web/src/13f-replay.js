@@ -26,9 +26,9 @@ function rvFrameHTML(R, i) {
     <div class="rv-note">Replay of build v${esc(R.build || '?')}, seed ${esc(String(R.seed))}.</div>`;
 }
 /** Plays a viewer replay (v 1) back: step frame by frame or turn by turn; no engine involved. */
-async function openViewer(R) {
+async function openViewer(R, turn) {
   if (!R || R.v !== 1 || R.kind !== 'aeterna-viewer' || !Array.isArray(R.frames) || !R.frames.length) { await uiInfo('Replay', 'This file holds no replay frames.'); return; }
-  let i = 0;
+  let i = Math.max(0, R.frames.findIndex(f => f.t === turn));
   const last = R.frames.length - 1, start = k => { let j = k; while (j > 0 && R.frames[j - 1].t === R.frames[k].t) j--; return j; };
   for (;;) {
     const v = await modal({ uiOnly: true, title: '▶ Replay', wide: true, html: rvFrameHTML(R, i), buttons: [
@@ -44,11 +44,11 @@ async function openViewer(R) {
   }
 }
 /** Re-runs a port record (or a fuzz case) in this page's engine and opens its viewer replay. */
-async function replayFromRecord(rec) {
+async function replayFromRecord(rec, turn) {
   if (G && !G.over) { await uiInfo('Replay', 'Finish or leave the current match first.'); return; }
   const r = await viewerReplayOf(rec, { close: true, timeoutMs: 30000 });
   if (!r.ok) { await uiInfo('Replay not possible', esc(r.reason)); return; }
-  await openViewer(r.replay);
+  await openViewer(r.replay, turn);
 }
 function replayWatch(k) { const h = HISTORY[k]; if (h && h.port) replayFromRecord(h.port); }
 function replaySave(k) { const h = HISTORY[k]; if (h && h.port) downloadText(`aeterna-match-${new Date(h.t).toISOString().slice(0, 10)}-${h.port.seed}.json`, JSON.stringify(h.port)); }
