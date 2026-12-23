@@ -35,6 +35,8 @@ function notForUlt(src, t, raw) {
   if (!src || !t || src === t || !CARDS[t.id] || CARDS[t.id].type !== 'Ultimate') return false;
   return cardSays(ownSpiritText, src.id) || (!!raw && ownSpiritText(raw));
 }
+let FX_CUR = null;      // the context of the resolving effect, for actions that test immunity without passing it
+const ultOutOfReach = (owner, t, c) => !!c && !!c.p && !!c.src && c.p !== owner && !!CARDS[t.id] && CARDS[t.id].type === 'Ultimate' && spiritOnly(c.src.id, c.raw);
 function wrapImmunity(actions) {
 for (const A of actions) {
   if (typeof A.cands !== 'function' || A.cands.immunityWrapped) continue;
