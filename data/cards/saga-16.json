@@ -34965,7 +34965,8 @@
     "raw": "You can put a core from the Void to your Spirit/Reserve.",
     "optional": true
    }
-  ]
+  ],
+  "highSpeed": true
  },
  {
   "id": "BSC49-025",
@@ -39987,29 +39988,10 @@
   "bicon": [
    "12"
   ],
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "effects": [
-   {
-    "trigger": "ACCEL",
-    "cost": 4,
-    "timing": [
-     "FLASH"
-    ],
-    "actions": [
-     {
-      "do": "UNBLOCKABLE_PICK",
-      "match": {
-       "family": [
-        "Astral Deity",
-        "Galaxian"
-       ]
-      }
-     }
-    ],
-    "raw": "Flash - {{Accel|Cost 4 ( (Yellow Core) (Six-Color Core))}} During this battle, an \"Astral Deity\"/\"Galaxian\" family Spirit you control can't be blocked. After this effect resolves, put this card onto the Removed Zone."
-   },
    {
     "trigger": "STATIC",
     "flag": "ALSO_TREATED",
@@ -40041,6 +40023,9 @@
     "color": true,
     "raw": "[LV3] This Spirit's color and symbol are also treated as Purple/White."
    }
+  ],
+  "residual": [
+   "The Accel (a Spirit cannot be blocked during this battle only) is not built."
   ]
  },
  {

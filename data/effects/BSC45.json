@@ -68,6 +68,27 @@
   "fxComplete": true,
   "effects": [
    {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "once": false,
+    "cpuSkip": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "AWAKEN"
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "raw": "[LV1][LV2][LV3] Flash - Awaken You can send any number of cores from your Spirits to this Spirit."
+   },
+   {
     "trigger": "ACCEL",
     "cost": 4,
     "timing": [
@@ -286,7 +307,8 @@
     ],
     "raw": "Put a core from the Void to your Trash. Or, +1 core to a Green Grandwalker Nexus you control."
    }
-  ]
+  ],
+  "highSpeed": true
  },
  {
   "id": "BSC45-032",
@@ -307,7 +329,8 @@
     ],
     "raw": "During this turn, give all your Spirits +5000 BP."
    }
-  ]
+  ],
+  "highSpeed": true
  },
  {
   "id": "BSC45-033",

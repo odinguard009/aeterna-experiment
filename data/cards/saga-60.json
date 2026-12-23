@@ -50020,7 +50020,8 @@
      }
     ]
    }
-  ]
+  ],
+  "highSpeed": true
  },
  {
   "id": "SD14-005",
@@ -61979,7 +61980,8 @@
     ],
     "raw": "[LV1][LV2] (When Summoned) During this turn, this Spirit gains +3000 BP."
    }
-  ]
+  ],
+  "highSpeed": true
  },
  {
   "id": "SD35-006",

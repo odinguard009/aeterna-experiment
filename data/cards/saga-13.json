@@ -34570,7 +34570,8 @@
     ],
     "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to your Trash. Also, if it's either Attack Step, refresh a \"Flash\" family Spirit you control."
    }
-  ]
+  ],
+  "highSpeed": true
  },
  {
   "id": "CB25-027",

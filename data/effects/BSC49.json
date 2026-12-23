@@ -231,7 +231,8 @@
     "raw": "You can put a core from the Void to your Spirit/Reserve.",
     "optional": true
    }
-  ]
+  ],
+  "highSpeed": true
  },
  {
   "id": "BSC49-028",
