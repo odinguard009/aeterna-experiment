@@ -3703,8 +3703,8 @@ function bindHost(h) {
    type: 'Spirit' | 'Nexus' | 'Magic'      symbol: card color     symbols: number of symbols
    reduction: {color: n}         levels: [{cores, bp}]  (Nexus levels have no bp)
    --------------------------------------------------------------------- */
-const VERSION = '0.263.0';
-const ENGINE_FP = 'fa414219ad43';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
+const VERSION = '0.264.0';
+const ENGINE_FP = 'ad85ae3250cc';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
 const CARDS = {};
 function defCard(o) {
   CARDS[o.id] = Object.assign({ type: 'Spirit', reduction: {}, symbols: 1, families: [], keywords: [], implemented: true, desc: 'Vanilla test card (no effect).', block: 'A' }, o);
@@ -18383,7 +18383,7 @@ function showGameOver() {
     uiOnly: true, wide: true,
     title: W ? '🏁 MATCH OVER' : draw ? '🏁 MATCH OVER · DRAW' : won ? '🏆 VICTORY' : '💀 DEFEAT', html: resultHTML(),
     buttons: [{ label: W ? 'Watch Again' : 'Rematch', cls: 'primary', value: 'again' }, { label: 'Change Deck', value: 'deck' }, { label: 'Main Menu', value: 'lobby' },
-      ...(!W && !won && !draw && G.turnStats ? [{ label: 'Review', value: 'review' }] : []),
+      ...reviewButtons(),
       { label: W ? "Player's Deck" : 'Your Deck', value: 'dk-you', cls: 'rs-sec' }, { label: "Opponent's Deck", value: 'dk-cpu', cls: 'rs-sec' }, { label: 'View Board', value: 'board', cls: 'rs-sec' },
       { label: 'Save Replay', value: 'replay', cls: 'rs-sec', dis: !(HISTORY[hk] && HISTORY[hk].port) }, { label: 'Copy Log', value: 'log', cls: 'rs-sec' }, { label: 'Report', value: 'report', cls: 'rs-sec' }]
   }).then(async v => {
@@ -19066,9 +19066,10 @@ function tagOver() {
   const gameWord = G.winner === 'player' ? 'You won this game.' : G.winner === 'opponent' ? 'The CPU won this game.' : 'This game was a draw and will be replayed.';
   return modal({ uiOnly: true, title: T.over ? (won ? '🏆 TAG BATTLE WON' : T.wins.you === T.wins.cpu ? '🏁 TAG BATTLE · DRAW' : '💀 TAG BATTLE LOST') : `Tag Battle · ${line}`,
     html: `<p>${gameWord}</p><p><b>${line}</b>${T.over ? '' : ' · first to 2 wins'}</p>${T.over ? '' : '<p>A deck that has won cannot be used again by the same side.</p>'}`,
-    buttons: T.over ? [{ label: 'Play Again', cls: 'primary', value: 'again' }, { label: 'Main Menu', value: 'lobby' }, { label: 'View Board', value: 'board' }]
-      : [{ label: `Game ${T.game + 1}`, cls: 'primary', value: 'next' }, { label: 'Leave Match', value: 'lobby' }, { label: 'View Board', value: 'board' }] }).then(v => {
-    if (v === 'next') { resultBtn(false); tagNext(); }
+    buttons: T.over ? [{ label: 'Play Again', cls: 'primary', value: 'again' }, { label: 'Main Menu', value: 'lobby' }, { label: 'View Board', value: 'board' }, ...reviewButtons()]
+      : [{ label: `Game ${T.game + 1}`, cls: 'primary', value: 'next' }, { label: 'Leave Match', value: 'lobby' }, { label: 'View Board', value: 'board' }, ...reviewButtons()] }).then(v => {
+    if (v === 'review') reviewShow();
+    else if (v === 'next') { resultBtn(false); tagNext(); }
     else if (v === 'again') { resultBtn(false); const s = T.slots.slice(); TAG = null; TAG_SEL = s; tagStart(); }
     else if (v === 'lobby') { TAG = null; SESSION++; clearPick(); G = null; resultBtn(false); switchView('view-lobby'); }
     else resultBtn(true);
@@ -19137,8 +19138,9 @@ function gauntletOver() {
   const fin = won && T.i === GAUNTLET.length - 1;
   return modal({ uiOnly: true, title: won ? (fin ? '🏆 GAUNTLET CLEARED' : `🏆 ${o.n} defeated`) : G.winner ? `💀 ${o.n} wins` : '🏁 Draw',
     html: `<p>${fin ? 'You beat all eight opponents.' : won ? `Next: <b>${esc(GAUNTLET[T.i + 1].n)}</b>${bossText(GAUNTLET[T.i + 1]) ? ' (Boss: ' + bossText(GAUNTLET[T.i + 1]) + ')' : ''}.` : 'Try again, or change your deck first.'}</p>`,
-    buttons: [{ label: won && !fin ? 'Next Opponent' : fin ? 'Start Over' : 'Retry', cls: 'primary', value: 'go' }, { label: 'Main Menu', value: 'lobby' }, { label: 'View Board', value: 'board' }] }).then(v => {
-    if (v === 'go') { resultBtn(false); gauntletStart(); }
+    buttons: [{ label: won && !fin ? 'Next Opponent' : fin ? 'Start Over' : 'Retry', cls: 'primary', value: 'go' }, { label: 'Main Menu', value: 'lobby' }, ...reviewButtons(), { label: 'View Board', value: 'board' }] }).then(v => {
+    if (v === 'review') reviewShow();
+    else if (v === 'go') { resultBtn(false); gauntletStart(); }
     else if (v === 'lobby') { GAUNT = null; SESSION++; clearPick(); G = null; resultBtn(false); switchView('view-lobby'); }
     else resultBtn(true);
   });
@@ -19658,8 +19660,9 @@ function runOver() {
   const st = runLoad(), fin = won && T.counted + 1 >= RUN_LEN;
   return modal({ uiOnly: true, title: fin ? '🏆 RUN CLEARED' : won ? `🏆 Stage ${T.counted + 1} won` : '💀 Run over',
     html: `<p>${fin ? 'You beat all seven opponents.' : won ? `Next: <b>${esc(GAUNTLET[T.counted + 1].n)}</b>.` : `You reached stage ${T.counted + 1}. Best: ${st.best} win${st.best === 1 ? '' : 's'}.`}</p>`,
-    buttons: [{ label: won && !fin ? 'Continue' : 'New Run', cls: 'primary', value: 'go' }, { label: 'Main Menu', value: 'lobby' }, { label: 'View Board', value: 'board' }] }).then(v => {
-    if (v === 'go') { resultBtn(false); runStart(); }
+    buttons: [{ label: won && !fin ? 'Continue' : 'New Run', cls: 'primary', value: 'go' }, { label: 'Main Menu', value: 'lobby' }, ...reviewButtons(), { label: 'View Board', value: 'board' }] }).then(v => {
+    if (v === 'review') reviewShow();
+    else if (v === 'go') { resultBtn(false); runStart(); }
     else if (v === 'lobby') { RUNM = null; SESSION++; clearPick(); G = null; resultBtn(false); switchView('view-lobby'); }
     else resultBtn(true);
   });
@@ -19764,8 +19767,11 @@ function reviewHTML(L) {
     <p>Your turns with a ready Spirit and no attack: <b>${turns(f.idle)}</b>.<br>Your turns that ended with 3 or more cores in the Reserve: <b>${turns(f.spare)}</b>.</p>
     <table class="hist-table"><tr><th>Turn</th><th>Who</th><th>Your Life</th><th>CPU Life</th><th>Your attacks</th><th>Cores left</th></tr>${rows}</table>`;
 }
+/** the Review button of every result dialog: only after a lost match with turn notes */
+const reviewButtons = () => (G && G.winner === 'opponent' && !G.watch && G.turnStats ? [{ label: 'Review', value: 'review' }] : []);
 async function reviewShow() {
-  const f = reviewFacts(G.turnStats), h = HISTORY[HISTORY.length - 1], port = G.meta && G.meta.done && h && h.port;      // only this match's record, never an older one
+  const f = reviewFacts(G.turnStats), h = HISTORY[HISTORY.length - 1], midSeries = typeof TAG !== 'undefined' && !!TAG && TAG.g === G && !TAG.over,      // watching would drop the running series
+    port = !midSeries && G.meta && G.meta.done && h && h.port;      // only this match's record, never an older one
   const v = await modal({ uiOnly: true, wide: true, title: 'Review', html: reviewHTML(G.turnStats),
     buttons: [{ label: 'Back', cls: 'primary', value: 'back' }, ...(port && f.worst ? [{ label: `Watch turn ${f.worst.t}`, value: 'watch' }] : [])] });
   if (v !== 'watch') { showGameOver(); return; }

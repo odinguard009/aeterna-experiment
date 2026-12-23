@@ -4,6 +4,11 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.264.0
+- Lane: UI
+- **New:** the Review button after a lost game is now also on the Gauntlet, Run and Tag Battle result dialogs. While a Tag series is still open it has no Watch button (watching would drop the series).
+- Animation lag: a second experiment (catch-up per card group) on the same seeded match did not lower it (p90 2.8 s vs 2.7 s on a desktop) and was not kept.
+
 ## v0.263.0
 - Lane: engine (rules)
 - **Fixed (rules):** 17 Magic and Burst cards that also name Ultimates could destroy, return or exhaust an opposing Ultimate with a sentence that says "Spirit" only (BS24-104, BS26-078, BS26-083, BS29-076, BS32-073, BS33-082, BS41-044, BS53-071, BS55-067, BS58-079, BS60-097, BSC46-RV010, BS74-077, BSC48-055, SD24-014, SD25-007, SD65-RV002). The flag is set by hand from the printed text, per action.

@@ -60,9 +60,10 @@ function tagOver() {
   const gameWord = G.winner === 'player' ? 'You won this game.' : G.winner === 'opponent' ? 'The CPU won this game.' : 'This game was a draw and will be replayed.';
   return modal({ uiOnly: true, title: T.over ? (won ? '🏆 TAG BATTLE WON' : T.wins.you === T.wins.cpu ? '🏁 TAG BATTLE · DRAW' : '💀 TAG BATTLE LOST') : `Tag Battle · ${line}`,
     html: `<p>${gameWord}</p><p><b>${line}</b>${T.over ? '' : ' · first to 2 wins'}</p>${T.over ? '' : '<p>A deck that has won cannot be used again by the same side.</p>'}`,
-    buttons: T.over ? [{ label: 'Play Again', cls: 'primary', value: 'again' }, { label: 'Main Menu', value: 'lobby' }, { label: 'View Board', value: 'board' }]
-      : [{ label: `Game ${T.game + 1}`, cls: 'primary', value: 'next' }, { label: 'Leave Match', value: 'lobby' }, { label: 'View Board', value: 'board' }] }).then(v => {
-    if (v === 'next') { resultBtn(false); tagNext(); }
+    buttons: T.over ? [{ label: 'Play Again', cls: 'primary', value: 'again' }, { label: 'Main Menu', value: 'lobby' }, { label: 'View Board', value: 'board' }, ...reviewButtons()]
+      : [{ label: `Game ${T.game + 1}`, cls: 'primary', value: 'next' }, { label: 'Leave Match', value: 'lobby' }, { label: 'View Board', value: 'board' }, ...reviewButtons()] }).then(v => {
+    if (v === 'review') reviewShow();
+    else if (v === 'next') { resultBtn(false); tagNext(); }
     else if (v === 'again') { resultBtn(false); const s = T.slots.slice(); TAG = null; TAG_SEL = s; tagStart(); }
     else if (v === 'lobby') { TAG = null; SESSION++; clearPick(); G = null; resultBtn(false); switchView('view-lobby'); }
     else resultBtn(true);

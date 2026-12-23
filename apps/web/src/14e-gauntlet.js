@@ -39,8 +39,9 @@ function gauntletOver() {
   const fin = won && T.i === GAUNTLET.length - 1;
   return modal({ uiOnly: true, title: won ? (fin ? '🏆 GAUNTLET CLEARED' : `🏆 ${o.n} defeated`) : G.winner ? `💀 ${o.n} wins` : '🏁 Draw',
     html: `<p>${fin ? 'You beat all eight opponents.' : won ? `Next: <b>${esc(GAUNTLET[T.i + 1].n)}</b>${bossText(GAUNTLET[T.i + 1]) ? ' (Boss: ' + bossText(GAUNTLET[T.i + 1]) + ')' : ''}.` : 'Try again, or change your deck first.'}</p>`,
-    buttons: [{ label: won && !fin ? 'Next Opponent' : fin ? 'Start Over' : 'Retry', cls: 'primary', value: 'go' }, { label: 'Main Menu', value: 'lobby' }, { label: 'View Board', value: 'board' }] }).then(v => {
-    if (v === 'go') { resultBtn(false); gauntletStart(); }
+    buttons: [{ label: won && !fin ? 'Next Opponent' : fin ? 'Start Over' : 'Retry', cls: 'primary', value: 'go' }, { label: 'Main Menu', value: 'lobby' }, ...reviewButtons(), { label: 'View Board', value: 'board' }] }).then(v => {
+    if (v === 'review') reviewShow();
+    else if (v === 'go') { resultBtn(false); gauntletStart(); }
     else if (v === 'lobby') { GAUNT = null; SESSION++; clearPick(); G = null; resultBtn(false); switchView('view-lobby'); }
     else resultBtn(true);
   });

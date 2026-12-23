@@ -272,13 +272,13 @@ QUIZ_BANK, QUIZ_KEY, quizBest, quizSave, quizRound, quizPlay, renderQuiz
 ## apps/web/src/14b-tutorial.js (48 lines, ~1.2k tokens) — v0.228.0 (CrossOver gap plan, D5): GUIDED FIRST MATCH. A real match against the Easy CPU with a fixed seed, the Standard starter deck and you
 TUT_KEY, TUT, tutP, TUT_STEPS, tutDone, tutStart, tutRebase, tutSkip, tutExit, tutTick
 
-## apps/web/src/14c-match.js (70 lines, ~1.5k tokens) — v0.228.0 (CrossOver gap plan, D9): TAG BATTLE, a best-of-3 match with two decks per side against the CPU (Play page > Tag Battle).
+## apps/web/src/14c-match.js (71 lines, ~1.6k tokens) — v0.228.0 (CrossOver gap plan, D9): TAG BATTLE, a best-of-3 match with two decks per side against the CPU (Play page > Tag Battle).
 TAG_SEL, TAG, tagCheck, tagToggle, tagStart, tagNext, tagOver
 
 ## apps/web/src/14d-stats.js (22 lines, ~0.5k tokens) — v0.228.0 (CrossOver gap plan, D11): LIFETIME COUNTERS for achievements that the 100-match history cannot hold: total wins and matches, wins per
 STATS_KEY, statsLoad, statsSave, deckColorOf, statsBump, statsFlag
 
-## apps/web/src/14e-gauntlet.js (59 lines, ~1.5k tokens) — v0.228.0 (CrossOver gap plan, D10): GAUNTLET. Eight named CPU opponents in a fixed order, each with a fixed ready-made deck, a play style and a
+## apps/web/src/14e-gauntlet.js (60 lines, ~1.5k tokens) — v0.228.0 (CrossOver gap plan, D10): GAUNTLET. Eight named CPU opponents in a fixed order, each with a fixed ready-made deck, a play style and a
 GAUNTLET_KEY, GAUNTLET, GAUNT, gauntletLoad, gauntletSave, bossText, gauntletDecks, gauntletStart, gauntletOver, gauntletPortrait, gauntletHTML
 
 ## apps/web/src/14f-timer.js (46 lines, ~1.1k tokens) — v0.228.0 (CrossOver gap plan, D12): TURN TIMER (Settings > Turn timer: Off / 60 / 120 / 180 s). It counts down your own turn in a small chip in the
@@ -311,7 +311,7 @@ BACKUP_SKIP, BACKUP_KEY, BACKUP_MAX, backupBuild, backupApply, backupSave, backu
 ## apps/web/src/14o-deck-link.js (35 lines, ~0.7k tokens) — v0.244 (unreleased, Aegis function U20, deck part): DECK SHARE LINK. My decks > a deck's menu > Copy share link puts `index.html#deck=<base64url>` on the
 DECK_LINK_MAX, deckShareLink, deckFromHash, deckLinkImport
 
-## apps/web/src/14p-run.js (98 lines, ~1.9k tokens) — 2026-12-23: RUN (draft). Start with a ready-made deck, beat seven CPU opponents in a row. After each win pick one of three complete
+## apps/web/src/14p-run.js (99 lines, ~1.9k tokens) — 2026-12-23: RUN (draft). Start with a ready-made deck, beat seven CPU opponents in a row. After each win pick one of three complete
 RUN_KEY, RUNM, runLoad, runSave, runComplete, runRand, runSwap, runOffers, runNew, runResult, runPickCard, runStart, runOver, runHTML
 
 ## apps/web/src/14q-puzzle-data.js (33 lines, ~6.4k tokens)
@@ -320,8 +320,8 @@ PUZZLES
 ## apps/web/src/14r-puzzle.js (34 lines, ~0.6k tokens) — DAILY PUZZLE (v0.262): "win this turn". The board and the turn loop are in the engine (15d-puzzle.js), the boards in
 PUZZLE_KEY, puzzleDay, puzzleToday, puzzleLoad, puzzleSave, PUZZLE_DAY, puzzleStart, puzzleOver, puzzleHTML
 
-## apps/web/src/14s-review.js (35 lines, ~0.7k tokens) — AFTER A LOSS (v0.262): facts of the match, turn by turn, noted from the board views. It states what happened and never
-reviewNote, reviewFacts, reviewHTML, reviewShow
+## apps/web/src/14s-review.js (38 lines, ~0.8k tokens) — AFTER A LOSS (v0.262): facts of the match, turn by turn, noted from the board views. It states what happened and never
+reviewNote, reviewFacts, reviewHTML, reviewButtons, reviewShow
 
 ## packages/engine/src/match/15-match.js (82 lines, ~2.2k tokens) — MATCH START / END
 closeMatch, startNewGame, matchSummary
