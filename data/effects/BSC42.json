@@ -141,6 +141,46 @@
   }
  },
  {
+  "id": "BSC42-009",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpEqSelf": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) You can destroy a Spirit with the same BP as this Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 1000,
+      "to": "self",
+      "battle": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) During this battle, this Spirit can gain +1000 BP."
+   }
+  ]
+ },
+ {
   "id": "BSC42-010",
   "fxComplete": true,
   "effects": [

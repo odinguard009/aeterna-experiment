@@ -62012,12 +62012,6 @@
   "T_ATTACKS",
   "T_DESTROYED"
  ],
- "BSC42-009": [
-  "A_BP_PLUS",
-  "C_LEVEL",
-  "M_OPTIONAL",
-  "T_ATTACKS"
- ],
  "BSC42-011": [
   "A_TRASH_TO_RESERVE",
   "C_LEVEL",
@@ -62692,12 +62686,6 @@
   "A_SUMMON_FREE",
   "C_LEVEL",
   "M_OPTIONAL"
- ],
- "CB28-RV003": [
-  "A_EXHAUST",
-  "C_LEVEL",
-  "T_ATTACKS",
-  "T_DESTROYED"
  ],
  "CB28-RV006": [
   "A_SUMMON_FREE",
@@ -69624,15 +69612,6 @@
   "K_ULTIMATE",
   "M_OPTIONAL",
   "T_SUMMONED"
- ],
- "BSC45-054": [
-  "A_BP_PLUS",
-  "A_REFRESH",
-  "A_REMOVED_ZONE",
-  "C_LEVEL",
-  "C_OPP_TURN",
-  "K_ACCEL",
-  "S_UNAFFECTED"
  ],
  "BSC45-055": [
   "C_LEVEL",
@@ -77963,18 +77942,6 @@
   "T_ALLY_ATTACKS",
   "T_DESTROYED"
  ],
- "BSC49-015": [
-  "A_DRAW",
-  "A_REMOVED_ZONE",
-  "A_RETURN_TRASH",
-  "A_TRASH_TO_RESERVE",
-  "C_LEVEL",
-  "K_ACCEL",
-  "M_OPTIONAL",
-  "M_THEN",
-  "T_DESTROYED",
-  "T_SUMMONED"
- ],
  "BSC49-016": [
   "A_SUMMON_FREE",
   "C_LEVEL",
@@ -78103,14 +78070,6 @@
   "M_OPTIONAL",
   "M_UNSTACKABLE",
   "T_ALLY_ATTACKS"
- ],
- "BSC49-034": [
-  "A_EXHAUST",
-  "A_REMOVED_ZONE",
-  "C_LEVEL",
-  "K_ACCEL",
-  "M_OPTIONAL",
-  "S_UNAFFECTED"
  ],
  "BSC49-035": [
   "A_BOUNCE",
@@ -78957,11 +78916,6 @@
   "M_UP_TO",
   "T_ATTACKS",
   "T_SUMMONED"
- ],
- "BSC50-016": [
-  "A_REMOVED_ZONE",
-  "C_LEVEL",
-  "K_ACCEL"
  ],
  "BSC50-017": [
   "A_DRAW_BOTTOM",

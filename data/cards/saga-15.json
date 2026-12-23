@@ -32166,15 +32166,56 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": false,
-  "residual": [
-   "Flash - {{Accel|Cost 1 }}",
-   "During this turn, give one of your Spirits +3000 BP. After this effect resolves, put this card onto the Removed Zone.",
-   "[LV1][LV2] (Opposing Turn)",
-   "This Spirit gains +1000 BP for each Spirit you control. Also, this refreshed Spirit is unaffected by opposing effects."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ACCEL",
+    "cost": 1,
+    "timing": [
+     "FLASH"
+    ],
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 3000,
+      "to": "pick"
+     }
+    ],
+    "raw": "Flash - {{Accel|Cost 1 }} During this turn, give one of your Spirits +3000 BP. After this effect resolves, put this card onto the Removed Zone."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "bp": 1000,
+    "to": "self",
+    "per": {
+     "type": "Spirit"
+    },
+    "if": {
+     "oppTurn": true
+    },
+    "raw": "[LV1][LV2] (Opposing Turn) This Spirit gains +1000 BP for each Spirit you control."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "oppTurn": true,
+     "selfExhausted": false
+    },
+    "raw": "Also, this refreshed Spirit is unaffected by opposing effects."
+   }
+  ]
  },
  {
   "id": "BSC45-055",

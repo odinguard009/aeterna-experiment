@@ -20687,15 +20687,45 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Attacks)",
-   "You can destroy a Spirit with the same BP as this Spirit.",
-   "[LV1][LV2][LV3] (When Attacks)",
-   "During this battle, this Spirit can gain +1000 BP."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpEqSelf": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) You can destroy a Spirit with the same BP as this Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 1000,
+      "to": "self",
+      "battle": true
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Attacks) During this battle, this Spirit can gain +1000 BP."
+   }
+  ]
  },
  {
   "id": "BSC42-010",
@@ -26754,17 +26784,42 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3]",
-   "When this Spirit is destroyed by opposing effects, it remains on the Field, exhausted.",
-   "[LV2][LV3] (When Attacks)",
-   "Destroy an opposing 6000 BP or less Spirit, and draw a card."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "collab": [
    "Godzilla"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_DESTROY",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "raw": "[LV1][LV2][LV3] When this Spirit is destroyed by opposing effects, it remains on the Field, exhausted."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLe": 6000
+     },
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing 6000 BP or less Spirit, and draw a card."
+   }
   ]
  },
  {
