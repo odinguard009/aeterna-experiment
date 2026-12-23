@@ -225,7 +225,7 @@ FX_ACTIONS.NEXUS_AS_SPIRIT = {
 /* v0.169 REFRESH_SPIRIT n (1-3): "Target up to two <X> you control. Refresh them." (each pick is a still-exhausted matching Spirit); all: "Refresh all your <X> Spirits." */
 (() => {
   const R = FX_ACTIONS.REFRESH_SPIRIT, rChk = R.chk, rTxt = R.txt, rRun = R.run;
-  R.chk = a => (a.n == null || (Number.isInteger(a.n) && a.n >= 1 && a.n <= 3)) && (a.all == null || a.all === true) && (!(a.all && a.n != null)) && rChk(a);
+  R.chk = a => (a.n == null || (Number.isInteger(a.n) && a.n >= 1 && a.n <= 10)) && (a.all == null || a.all === true) && (!(a.all && a.n != null)) && rChk(a);
   R.txt = a => a.all ? `refresh all your ${a.match ? 'matching ' : ''}Spirits` : a.n > 1 ? `refresh up to ${a.n} of your ${a.match ? 'matching ' : ''}Spirits` : rTxt(a);
   R.run = async (c, a) => {
     if (a.all) return rRun(c, a);

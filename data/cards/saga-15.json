@@ -33445,7 +33445,7 @@
     "actions": [
      {
       "do": "REFRESH_SPIRIT",
-      "all": true
+      "n": 10
      }
     ],
     "optional": true
