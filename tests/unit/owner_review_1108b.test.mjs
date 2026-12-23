@@ -164,6 +164,7 @@ test('RB-09 animations: Off leaves nothing running on the battle screen; Full ad
     BS.testSetup(); const G = BS.G, P = G.p.player; G.active = P.key; BS.setStep(4);
     const sp = Object.keys(BS.CARDS).filter(k => BS.CARDS[k].type === 'Spirit' && BS.CARDS[k].levels && BS.CARDS[k].levels[0].bp);
     const a = BS.mkInst(sp[1]); a.cores = 1; P.spirits.push(a); BS.render(); BS.render();
+    await new Promise(res => setTimeout(res, 400));   // a dialog's 280 ms pop-in from page load is not a battle animation
     const running = () => document.getAnimations().filter(x => x.playState === 'running').length;
     const off = { mode: animMode(), running: running(), idle: !!document.getElementById('ae-idle') };
     SETTINGS.anim = 'full'; BS.render();
