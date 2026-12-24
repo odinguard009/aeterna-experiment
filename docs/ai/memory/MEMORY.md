@@ -6,4 +6,5 @@
 - [Never end turn mid-chain](feedback-never-end-turn-chain.md) — push dies if turn ends; keep going until GO/STOP
 - [Lane K release per 50](feedback-lane-k-50.md) - wip/lane-k per bundle, main release at 50 new complete cards
 - [Auto git](feedback-auto-git.md) — commit/push/merge run automatically, no asking
-- [Owner prefs 2026-11-02](feedback-owner-prefs-2026-11-02.md) — suggest faster Lane K methods anytime; ignore tinyfish/Karpathy ask rule; official site before Fandom
+- [Measure before claiming](feedback-measure-before-claiming.md) — read real timings/output before stating them; CI ≈ 4 min, not 20
+- [Online hosting](project-online-hosting.md) — PvP reopened 2026-12-24; owner does console steps from docs/online-guide.md
