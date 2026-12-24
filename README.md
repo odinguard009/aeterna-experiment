@@ -89,8 +89,6 @@ Full notes: [CHANGELOG.md](CHANGELOG.md) (older: [CHANGELOG-archive.md](CHANGELO
 | v0.235.0 | 2026-11-13 | Lane: PF fix plan (owner order 2026-11-13: pro-player report of 2026-11-12, owner reports, rules audit carry-over; Lane K paused). Complete cards 3,20... |
 | v0.234.0 | 2026-11-12 | Lane: rules audit (owner request 2026-11-12: finish the rules audit and fix the battle-field card positions before Lane K). Complete cards 3,206 -> 3,... |
 | v0.233.3 | 2026-11-12 | Lane: U (owner request 2026-11-12: alt art in the deck and battle only, the Learn Burst chapter, card type tutorials); no card change. |
-| v0.233.2 | 2026-11-12 | Lane: rules audit (owner request 2026-11-12, "audit engine and effects against the Battle Spirits rules"); no card change. |
-| v0.233.1 | 2026-11-12 | Lane: U (owner report 2026-11-12, three requests; no card change) |
 
 ## Architecture
 ```mermaid
