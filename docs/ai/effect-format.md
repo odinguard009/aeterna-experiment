@@ -684,3 +684,4 @@ Test FS02 (`tests/unit/fx_schema.test.mjs`) compares the schema with the live en
 - v648 (Lane K): `OPP_CORES_TO_RESERVE` takes `toVoid: true` ("send a core ... to the Void"; a Soul Core never goes there; not with allTargets, upgrade or eachPerNexus). `match.bpGe` counts as a match key, so a filter of BP alone is accepted. `REFRESH_SPIRIT` `n` goes up to 10.
 
 - Schema 654 (2026-12-24): match key `heavy: true` (heavily exhausted), condition `ctrlFamily.withMirage`.
+- Schema 655 (2026-12-24): condition `anyHeavy`.

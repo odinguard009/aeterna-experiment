@@ -1712,6 +1712,38 @@
   ]
  },
  {
+  "id": "BS69-057",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self"
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "if": {
+       "anyHeavy": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) (Once per Turn: Same Name) You can put a core from the Void to this Spirit. If you or the opponent controls any heavily exhausted Spirits/Ultimates, this effect can put +1 core."
+   }
+  ]
+ },
+ {
   "id": "BS69-058",
   "effects": [
    {
@@ -1768,6 +1800,80 @@
   "fxComplete": true
  },
  {
+  "id": "BS69-059",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "EXHAUSTED_FX",
+    "exSide": "own",
+    "heavyOnly": true,
+    "optional": true,
+    "match": {
+     "family": [
+      "Roaring Azure"
+     ]
+    },
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 1,
+      "match": {
+       "color": "blue",
+       "family": [
+        "Devotee",
+        "Roaring Azure",
+        "Grandwalker"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "[LV1][LV2] (Can't Stack) When your \"Roaring Azure\" family Spirit heavy exhausts, you can reveal a card from your decktop. If that's a Blue \"Devotee\"/\"Roaring Azure\"/\"Grandwalker\" family card, add it to the Hand. Return any remaining cards to the deckbottom.",
+    "lv": [
+     1,
+     2
+    ],
+    "noStack": true
+   }
+  ]
+ },
+ {
+  "id": "BS69-060",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "EXHAUSTED_FX",
+    "exSide": "own",
+    "heavyOnly": true,
+    "optional": true,
+    "match": {
+     "family": [
+      "Roaring Azure"
+     ]
+    },
+    "actions": [
+     {
+      "do": "MILL_OPP",
+      "n": 2
+     },
+     {
+      "do": "BP_TARGET",
+      "n": 3000,
+      "to": "pick",
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] When your \"Roaring Azure\" family Spirit heavy exhausts, you can discard two cards from the opposing decktop. When you've done so, during this turn, give one of your Spirits +3000 BP.",
+    "lv": [
+     1,
+     2
+    ]
+   }
+  ]
+ },
+ {
   "id": "BS69-061",
   "effects": [
    {
@@ -1784,12 +1890,39 @@
      }
     ],
     "raw": "[LV2][LV3] (When Attacks) Draw two cards, then discard two cards from your Hand."
+   },
+   {
+    "trigger": "EXHAUSTED_FX",
+    "exSide": "own",
+    "heavyOnly": true,
+    "optional": true,
+    "match": {
+     "family": [
+      "Devotee",
+      "Concluser"
+     ]
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anySpirit",
+      "match": {
+       "family": [
+        "Roaring Azure"
+       ]
+      }
+     }
+    ],
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "noStack": true
    }
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (Can't Stack) When your \"Devotee\"/\"Concluser\" family Spirit heavily exhausts, you can put a core from the Void to any of your \"Roaring Azure\" family Spirits."
-  ]
+  "fxComplete": true
  },
  {
   "id": "BS69-062",
@@ -2305,6 +2438,47 @@
    "Flash",
    "Return an opposing Spirit/Ultimate to the Hand."
   ]
+ },
+ {
+  "id": "BS69-090",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "REFRESH_SPIRIT",
+     "n": 3,
+     "match": {
+      "family": [
+       "Roaring Azure"
+      ]
+     }
+    },
+    {
+     "do": "REFRESH_SPIRIT",
+     "n": 3,
+     "match": {
+      "family": [
+       "Roaring Azure"
+      ]
+     },
+     "if": {
+      "counterGe": 8
+     }
+    }
+   ],
+   "raw": "While you or the opponent controls any heavily exhausted Spirits/Ultimates, this card in Hand becomes Cost 4.  Flash Refresh up to three \"Roaring Azure\" family Spirits you control. Then, if you have eight counters or more, refresh up to three \"Roaring Azure\" family Spirits you control."
+  },
+  "handCost": {
+   "n": 4,
+   "if": {
+    "anyHeavy": true
+   }
+  }
  },
  {
   "id": "BS69-CP01",

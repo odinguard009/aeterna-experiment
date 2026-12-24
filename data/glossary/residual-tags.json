@@ -65706,40 +65706,6 @@
   "M_OPTIONAL",
   "T_DESTROYED"
  ],
- "BS69-057": [
-  "A_CORE_TO_SELF",
-  "A_EXHAUST",
-  "A_VOID",
-  "C_LEVEL",
-  "C_ONCE",
-  "K_ULTIMATE",
-  "M_OPTIONAL",
-  "T_SUMMONED"
- ],
- "BS69-059": [
-  "A_EXHAUST",
-  "C_LEVEL",
-  "F_OTHER_NOSTACK",
-  "K_GRANDWALKER",
-  "M_OPTIONAL",
-  "M_UNSTACKABLE"
- ],
- "BS69-060": [
-  "A_BP_PLUS",
-  "A_DISCARD_OPP",
-  "A_EXHAUST",
-  "C_LEVEL",
-  "M_IF_YOU_DO",
-  "M_OPTIONAL"
- ],
- "BS69-061": [
-  "A_EXHAUST",
-  "A_VOID",
-  "C_LEVEL",
-  "F_OTHER_NOSTACK",
-  "M_OPTIONAL",
-  "M_UNSTACKABLE"
- ],
  "BS69-062": [
   "A_DESTROY_COST",
   "A_EXHAUST",
@@ -65923,13 +65889,6 @@
   "M_IF_YOU_DO",
   "M_OPTIONAL",
   "M_TRASH_TRIGGER"
- ],
- "BS69-090": [
-  "A_EXHAUST",
-  "A_REFRESH",
-  "K_ULTIMATE",
-  "M_THEN",
-  "M_UP_TO"
  ],
  "BS69-CX02": [
   "T_ALLY_SUMMONED"
