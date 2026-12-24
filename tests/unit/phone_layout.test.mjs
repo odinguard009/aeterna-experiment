@@ -161,3 +161,13 @@ test('PL-10 Resume and Backup work with no match open', async () => {
   assert.match(await page.evaluate(() => document.querySelector('#action-modal.active')?.innerText || ''), /cannot be resumed|not an unfinished/i);   // the handler ran and refused the stub record
   assert.deepEqual(errors, []); await ctx.close();
 });
+
+test('PL-11 on a phone the tutorial text uses the width of its bar', async () => {
+  const { ctx, page, errors } = await board(360, 740);
+  const r = await page.evaluate(() => {
+    const b = document.createElement('div'); b.id = 'tut-bar'; b.innerHTML = '<small>Lesson 1 / 7</small><p>Welcome. You go first. Choose Keep Hand when asked, then press NEXT to walk through your steps.</p><span><button class="btn">Skip Step</button><button class="btn">Exit</button></span>'; document.body.appendChild(b);
+    const p = b.querySelector('p').getBoundingClientRect(), s = b.querySelector('span').getBoundingClientRect();
+    return { ratio: p.width / b.getBoundingClientRect().width, below: s.top >= p.bottom - 1 };
+  });
+  assert.ok(r.ratio > 0.85 && r.below, JSON.stringify(r)); assert.deepEqual(errors, []); await ctx.close();
+});
