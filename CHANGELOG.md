@@ -4,6 +4,13 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.265.1
+- Lane: UI
+- **Fix:** v0.265.0 shipped with a failed Regression run: in phone landscape it hid the "EMPTY" / count labels of the Burst and Soul State areas. They are back, sized to the small card.
+- **Fix:** in phone landscape the Deck Builder type and cost chips no longer run over the deck panel.
+- Checked in emulated sizes only. Deck Builder: element boxes compared with v0.264.2 (first 700 elements, phone deck sheet closed); not compared with v0.240.
+- Revert: revert this release commit.
+
 ## v0.265.0
 - Lane: UI
 - **Fix (owner report: parts of the game misplaced on phones).** Landscape: dialog buttons no longer cover what the dialog asks (payment steppers were hidden at 640x360); the Burst and Soul State areas and "BURST SET" fit their boxes; the Deck Builder lists (Deck List, Stats, Look) have a usable height; page headers no longer break word by word. Portrait: stat pills never cut their words; the Field effects button no longer lies on a card.

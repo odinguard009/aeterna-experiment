@@ -37,7 +37,12 @@ test('PL-02 Burst and Soul State stay inside their field, and the Burst tag insi
         const r = e.getBoundingClientRect(), b = e.parentElement.getBoundingClientRect(); return r.top < b.top - 1 || r.bottom > b.bottom + 1; }).map(e => e.className);
       const tags = [...document.querySelectorAll('#view-playmat .ba-card .btag')];
       for (const t of tags) { const r = t.getBoundingClientRect(), c = t.parentElement.getBoundingClientRect(); if (t.scrollWidth > t.clientWidth + 1 || r.left < c.left - 3 || r.right > c.right + 3) bad.push(`tag ${t.scrollWidth}/${t.clientWidth}`); }
-      return tags.length ? bad : ['no tag']; });
+      const labs = [...document.querySelectorAll('#view-playmat .ba-lab.empty')];
+      for (const l of labs) { const r = l.getBoundingClientRect(), c = l.parentElement.querySelector('.ba-card').getBoundingClientRect(); if (!r.width || !/EMPTY/.test(l.innerText) || l.scrollWidth > l.clientWidth + 2 || Math.abs((r.top + r.bottom) - (c.top + c.bottom)) > 8) bad.push(`label ${l.innerText} ${l.scrollWidth}/${l.clientWidth} ${Math.round(r.top)}/${Math.round(c.top)}`); }
+      const M = Object.keys(BS.CARDS).find(k => BS.CARDS[k].type === 'Magic');
+      for (const burst of [false, true]) { const P = BS.G.p.player; P.mirage = BS.mkInst(M); P.burst = burst ? BS.mkInst(M) : null; BS.render();
+        for (const t of document.querySelectorAll('#view-playmat .ba-card .btag')) { const r = t.getBoundingClientRect(), c = t.parentElement.getBoundingClientRect(); if (t.scrollWidth > t.clientWidth + 1 || r.left < c.left - 3 || r.right > c.right + 3) bad.push(`${t.textContent} ${t.scrollWidth}/${t.clientWidth}`); } }
+      return tags.length && labs.length ? bad : ['no tag or label']; });
     assert.deepEqual(out, [], `${w}x${h}`); await ctx.close();
   }
 });
@@ -85,14 +90,29 @@ test('PL-06 a refused "+" in the Deck Builder opens the card, instead of doing n
   assert.equal(r, true); await ctx.close();
 });
 
-test('PL-07 in landscape every Deck Builder tab has a usable height, and the search box stays usable', async () => {
-  const { ctx, page } = await board(812, 375);
-  const r = await page.evaluate(async () => {
-    BS.closeModal(null); BS.switchView('view-deckbuilder'); await new Promise(res => setTimeout(res, 300));
-    const heights = [...document.querySelectorAll('#db-deck .dpane')].map(p => parseFloat(getComputedStyle(p).minHeight) || 0);
-    return { heights, search: document.getElementById('db-search').getBoundingClientRect().width };
-  });
-  assert.equal(r.heights.length, 3); assert.ok(r.heights.every(x => x >= 150), JSON.stringify(r)); assert.ok(r.search >= 135, JSON.stringify(r)); await ctx.close();
+test('PL-07 in landscape every Deck Builder tab shows its pane, clear of the Save row; the search box stays usable', async () => {
+  for (const [w, h] of [[812, 375], [1024, 640]]) {
+    const { ctx, page } = await board(w, h);
+    const r = await page.evaluate(async () => {
+      const wait = ms => new Promise(res => setTimeout(res, ms)), out = { search: 0, panes: [] };
+      BS.closeModal(null); BS.switchView('view-deckbuilder'); await wait(300);
+      out.search = document.getElementById('db-search').getBoundingClientRect().width;
+      const edge = document.getElementById('db-deck').getBoundingClientRect().left;
+      out.spill = [...document.querySelectorAll('#view-deckbuilder button')].filter(e => !e.closest('#db-deck')).filter(e => { const r = e.getBoundingClientRect(); return r.width && r.left < edge && r.right > edge + 1; }).length
+        + [...document.querySelectorAll('#db-types button, #db-costs button')].filter(e => e.getBoundingClientRect().right > edge + 1).length;
+      for (const t of ['list', 'curve', 'look']) {
+        document.querySelector(`#db-deck [data-a="db-tab"][data-v="${t}"]`)?.click(); await wait(200);
+        const pane = document.querySelector(`#db-deck .dpane[data-pane="${t}"]`); pane.scrollIntoView({ block: 'center' }); await wait(100);
+        const p = pane.getBoundingClientRect(), x = p.left + p.width / 2;
+        const shown = [.15, .5, .85].every(f => pane.contains(document.elementFromPoint(x, p.top + p.height * f)));
+        out.panes.push({ t, h: Math.round(p.height), shown });
+      }
+      return out;
+    });
+    assert.ok(r.search >= 135, `${w}x${h} ${r.search}`); assert.equal(r.spill, 0, `${w}x${h} chips over the deck panel`);
+    assert.ok(r.panes.every(p => p.h >= 150 && p.shown), `${w}x${h} ${JSON.stringify(r.panes)}`);
+    await page.screenshot({ path: `build/pilot/pl07-${w}.png` }); await ctx.close();
+  }
 });
 
 test('PL-08 two drawn copies of a card never share a gradient id (a hidden first copy left black skies)', async () => {
