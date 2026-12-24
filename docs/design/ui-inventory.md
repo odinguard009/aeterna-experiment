@@ -1,6 +1,6 @@
 # Aeterna UI inventory (owner request 2026-10-22: "list semua jenis UI yang dibutuhkan, sampai yang terkecil")
 
-One home for the complete UI list. Structure from `docs/DESIGN.md`; build target code from `docs/ai/code-map.md` (`apps/web/src/*`). Status: **shipped** = in the game (U1-U8 + fixes, v0.63.0-v0.102.0); **v12** = proposed in `mockup-v12.html` (open in a browser; not yet built anywhere); **deferred** = waits until the owner lifts "Deferred UI" (`docs/ai/roadmap-open.md` item L); **open** = no proposal yet. V12 items are proposals only — nothing is chosen until the owner approves the mockup.
+One home for the complete UI list. Structure from `docs/DESIGN.md`; build target code from `docs/ai/code-map.md` (`apps/web/src/*`). Status: **shipped** = in the game (U1-U8 + fixes, v0.63.0-v0.102.0); **v12** = proposed in mockup-v12 (removed in v0.269.0, in git history) (open in a browser; not yet built anywhere); **deferred** = waits until the owner lifts "Deferred UI" (`docs/ai/roadmap-open.md` item L); **open** = no proposal yet. V12 items are proposals only — nothing is chosen until the owner approves the mockup.
 
 ## A. Shell and navigation
 | Piece | Where | Status |

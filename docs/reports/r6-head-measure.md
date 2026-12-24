@@ -1,6 +1,6 @@
 # R6 - measure before building the head parser (2026-10-29)
 
-Command: `python3 tools/r6_head_measure.py` (reuses `pack_measure.py`: the head is swapped for a head the compiler reads, then the card is recompiled).
+Command: r6_head_measure (removed in v0.269.0, in git history) (reuses `pack_measure.py`: the head is swapped for a head the compiler reads, then the card is recompiled).
 
 | Measure | Cards |
 |---|---|

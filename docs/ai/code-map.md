@@ -269,8 +269,8 @@ IMG, IDB, normKey, idbOpen, idbTx, setImg, loadImages, shrinkImage, stripExt, fi
 ## apps/web/src/14a-quiz.js (99 lines, ~4.2k tokens) — v0.228.0 (CrossOver gap plan, D4): RULES QUIZ on the Learn page. 63 multiple-choice questions in three levels, written in our own words from
 QUIZ_BANK, QUIZ_KEY, quizBest, quizSave, quizRound, quizPlay, renderQuiz
 
-## apps/web/src/14b-tutorial.js (48 lines, ~1.2k tokens) — v0.228.0 (CrossOver gap plan, D5): GUIDED FIRST MATCH. A real match against the Easy CPU with a fixed seed, the Standard starter deck and you
-TUT_KEY, TUT, tutP, TUT_STEPS, tutDone, tutStart, tutRebase, tutSkip, tutExit, tutTick
+## apps/web/src/14b-tutorial.js (47 lines, ~1.2k tokens) — v0.228.0 (CrossOver gap plan, D5): GUIDED FIRST MATCH. A real match against the Easy CPU with a fixed seed, the Standard starter deck and you
+TUT_KEY, TUT, tutP, TUT_STEPS, tutStart, tutRebase, tutSkip, tutExit, tutTick
 
 ## apps/web/src/14c-match.js (71 lines, ~1.6k tokens) — v0.228.0 (CrossOver gap plan, D9): TAG BATTLE, a best-of-3 match with two decks per side against the CPU (Play page > Tag Battle).
 TAG_SEL, TAG, tagCheck, tagToggle, tagStart, tagNext, tagOver

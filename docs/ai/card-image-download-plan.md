@@ -19,6 +19,37 @@ It adds to `docs/reports/card-image-plan.md` (how pictures reach the game today:
 
 So the wiki alone cannot give every card. The wiki is the first source, as the owner asked; the official site fills the 2,330 gaps and replaces wiki pictures that are too small.
 
+## English pictures from the owner's laptop (added 2026-12-24)
+
+The owner has a folder of card pictures with the text translated into English and wants them in the Library as one more picture to choose. The folder was only read, nothing in it was changed; its path is not written here because this repository is public.
+
+| Question | Result |
+|---|---|
+| Picture files | 19,495 (PNG and JPG, 17 saga folders); the whole folder is 6.3 GB with sounds and module files |
+| Size of a picture | 395 of 400 sampled files are about 350 px wide, 5 about 300 px |
+| Card found from the file name alone | 17,047 |
+| Card found from the folder's own list (set + name) | 1,032 more |
+| **Still open** | **1,416** (7%): spelling differs ("Tha Ganryujima Island"), or the list gives no set number ("Revival", "Tournament Prizes") |
+| **Cards with at least one English picture** | **14,474 of 15,548** (93%); 2,585 cards have two or more |
+| Largest gaps | 26RBS03 (113 cards) and BS77 (76): newer than the folder |
+| Look at 17 pictures, one per saga | all have English card text, right card each time; one still had its Japanese name |
+
+These are matches by name and list. Apart from the 17 pictures nobody has compared picture and card yet.
+
+The messy names are no blocker: every saga folder has a `buildFile.xml` (it is a VASSAL module) that lists each picture with its set, colour, type and card name. Our own `image` field already uses the same names.
+
+Steps, before the wiki download because no download is needed:
+1. **Match list** (no copy yet): every file with its card id, version and the way it was matched. File name and `buildFile.xml` must agree; when they do not, the file goes on the review list.
+2. **Review list** for the 1,416 open files and all conflicts: spelling help from the wiki names, then by eye on contact sheets (picture beside the card name and number). A file that stays unclear is left out and listed, never guessed.
+3. **Copy and rename** into the new image folder; the owner's originals stay untouched. Names: `<SET>/<card-id>_en.webp`, further versions `_en2`, `_en3`. The label (Secret, Parallel, Revival, reprint set) goes into the manifest. Files marked "dummy" are left out when a real one exists.
+4. **Format:** WebP at the original width (never enlarged). The text is small, so quality 80 is compared with 75 on 20 pictures first. By the measurement below about 45-55 KB each, so roughly 0.9 to 1 GB in all.
+5. **Check:** contact sheet of 200 random pictures against name and number; no picture used for two different cards.
+6. **Game:** a choice "English" in the picture list of each card (it already exists for other versions) and one setting "Prefer English pictures". The Deck Builder's look stays as it is. Without an English picture the normal one is shown.
+
+Points to know:
+- The module's list names its translators and editors. Before anything is made public they should be asked and credited; until then the pictures can be used from the laptop through the existing image import.
+- The text on a picture can be older than the game's own text. The game follows its card data, never the picture.
+
 ## Format and size
 
 WebP, 430 px wide, quality 75. Sample of 40 main pictures and 25 other versions, re-encoded with Chrome:
@@ -39,15 +70,15 @@ AVIF would be smaller, but no AVIF encoder is available on this PC (npm and pip 
 | Kind | File | Example |
 |---|---|---|
 | Main picture | `<SET>/<card-id>.webp` | `BS76/BS76-001.webp` |
-| Other versions | `<SET>/<card-id>_v<N>.webp`, N = place in `art-variants.json` | `BS50/BS50-X12_v2.webp` |
+| Other versions | `<SET>/<card-id>_v<N>.webp`, N = place in `data/index/art-variants.json` | `BS50/BS50-X12_v2.webp` |
 | Back of a Rebirth card | `<SET>/<card-id>B.webp` (the name the game already uses) | |
 
 One folder per set: GitHub allows at most 3,000 files in one folder. The card id is the only key; the wiki name never appears in a file name.
-`manifest.json` has one line per file: card id, version, label ("Secret Rare", "Full Art by ..."), source address, source SHA-1, width, height, bytes. The number N of a version never changes once given: new versions are added at the end.
+A manifest file has one line per file: card id, version, label ("Secret Rare", "Full Art by ..."), source address, source SHA-1, width, height, bytes. The number N of a version never changes once given: new versions are added at the end.
 
 ## Steps
 
-1. **Tool** `tools/card_images.py` with `list`, `get`, `check`. Resolves each card in this order: `image` field, `<card-id>.png/.jpg`, name without punctuation, the picture on the card's own wiki page, official site. Encoding goes through the Chrome that the tests already use, so nothing is installed.
+1. **Tool** (new, card_images.py in tools/) with `list`, `get`, `check`. Resolves each card in this order: `image` field, `<card-id>.png/.jpg`, name without punctuation, the picture on the card's own wiki page, official site. Encoding goes through the Chrome that the tests already use, so nothing is installed.
 2. **List only.** Write the manifest without downloading. Stop if two different cards point to one file and are not a reprint of each other (112 files are shared now; each must be explained).
 3. **Trial with one set** (BS76, 116 cards and 81 other versions): download, build a contact sheet with the card id under each picture, and look at it.
 4. **Full run**, saved to `card-images/` on the laptop (in `.gitignore`). One request at a time, at most 3 per second: 2.3 hours at the very least for 24,573 pictures (not measured on a long run). It continues where it stopped, writes to a temporary name first, checks the wiki SHA-1, and tries a failed picture three times before it goes on the `missing` list.

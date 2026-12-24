@@ -1,6 +1,6 @@
 # Card audit, November 2026 (task C)
 
-Method: `tools/card_audit_screen.py` compares the numbers and quantifiers ("each", "all", "up to", "every") in the printed text with the effect JSON.
+Method: card_audit_screen (removed in v0.269.0, in git history) compares the numbers and quantifiers ("each", "all", "up to", "every") in the printed text with the effect JSON.
 Scope: all 408 cards of the ready-made decks (Standard and Eternal) were screened; 52 were flagged and read by hand against the effect JSON (first 18 earlier, the other 34 in this pass).
 A second scan over every complete card looked for colour qualifiers that the effect data dropped.
 

@@ -7,14 +7,14 @@ A fan-made, single-file web simulator for a trading card game. You play against 
 **Contents:** [What it does](#what-it-does) · [Status](#status) · [Version history](#version-history) · [Architecture](#architecture) · [Development](#development) · [Disclaimer](#disclaimer)
 
 ## What it does
-- Play a full match against the CPU on PC (playmat layout) or phone (stacked layout), from one HTML file with no install and no network.
+- Play a full match against the CPU on PC (playmat layout) or phone (stacked layout), from one HTML file with no install; the downloaded file needs no network.
 - Card pool: the library holds 15,550 cards (15,548 playable) and loads from a compact built-in pack; the cards whose effects are wired and tested are playable (count below).
 - Deck builder with filters, cost curve, ready-made decks and format legality.
 - Standard (the default) and Eternal (preview: most Eternal cards are still partial) formats with the ban list, and the ten official Standard starter decks; the rules follow the official manuals, with sources and open points tracked in `docs/manual-notes.md`.
 - Data-driven rules engine: card effects are data (triggers, actions, conditions), compiled from card text and checked by tests.
 - Seeded matches and replays: any match can be replayed from its seed and inputs; a CPU-vs-CPU fuzzer hunts rare bugs.
 
-Card images are not included; you can import your own in the game (Library).
+Card images are not in this repository or the file. The web version shows official art, loaded from the official card site; you can also import your own images (Library).
 
 ## Status
 Current build: **v0.268.0** (15,548 of 15,550 cards playable, 3,357 complete). Download `aeterna-v0.268.0.html` from the [latest release](https://github.com/odinguard009/aeterna-experiment/releases/latest) and open it in Chrome or Edge; release notes are in [CHANGELOG.md](CHANGELOG.md).

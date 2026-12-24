@@ -2,7 +2,7 @@
 
 Owner request, 2026-11-29: study the Aegis repo again and compare it with Aeterna, especially the code structure and the
 engine data for the game and for card effects; Aeterna should be as tidy and as well structured as the Aegis repo.
-Companion of `aegis-missing-functions.md` (player functions) and `aegis-adoption-plan.md` (earlier map).
+Companion of `aegis-missing-functions.md` (player functions).
 
 How this was checked: the Aegis clone (vinicius3333/aegis-digimon-tcg, `develop` at 2c42498d, no new commits since the
 last read) was read for folder layout, file counts, the card-effect type files, sample card modules, AGENTS.md and the
