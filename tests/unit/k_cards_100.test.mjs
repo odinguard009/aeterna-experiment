@@ -300,3 +300,14 @@ test('K-1095 BS74-X15 Lv4: reveal two, up to two Contractor Mitra / Awakened Dra
     await BS.fireFx(P, 'ATTACKS', x, { attacker: x, subject: x }); return { soul: P.soulState.length - s0 }; })()`);
   assert.equal(r.soul, 2, JSON.stringify(r));
 });
+
+test('K-1201 BS65-010 Gaswallow: when an Infernal Contract Spirit would leave by an opposing effect it is summoned from the Trash for 1 cost; not for another family', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = O.key; G.step = 2; G.fxBy = O.key;
+    const g = BS.mkInst('BS65-010'); P.hand = []; P.trash = [g]; P.nexus = []; O.spirits = []; P.reserve.n = 10;
+    const other = BS.mkInst('BS75-046'); other.cores = 1; const s = BS.mkInst('BS65-019'); s.cores = 1; P.spirits = [other, s];
+    BS.removeSpirit(P, other, 'destroyed'); await BS.flushBursts(); const wrong = P.spirits.includes(g);
+    BS.removeSpirit(P, s, 'destroyed'); await BS.flushBursts();
+    return { wrong, onField: P.spirits.includes(g), inTrash: P.trash.includes(g), partial: BS.CARDS['BS65-010'].partial }; })()`);
+  assert.equal(r.partial, false, JSON.stringify(r)); assert.equal(r.wrong, false, JSON.stringify(r)); assert.equal(r.onField, true, JSON.stringify(r)); assert.equal(r.inTrash, false, JSON.stringify(r));
+});

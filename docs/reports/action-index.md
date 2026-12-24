@@ -311,19 +311,19 @@
 
 | Action | Line | Fields | Also in |
 |---|---|---|---|
-| BOUNCE_PER_SYMCOLOR | 113 | trashCoresIf |  |
-| BURST_SPIRIT_PUNISH | 220 |  |  |
-| DESTROY_OPP_GW_NEXUS | 255 | n, notFamily |  |
-| DESTROY_OWN_ALL | 96 | besides, nexus |  |
-| DISCARD_DOWN_TO | 173 | n |  |
+| BOUNCE_PER_SYMCOLOR | 116 | trashCoresIf |  |
+| BURST_SPIRIT_PUNISH | 223 |  |  |
+| DESTROY_OPP_GW_NEXUS | 258 | n, notFamily |  |
+| DESTROY_OWN_ALL | 99 | besides, nexus |  |
+| DISCARD_DOWN_TO | 176 | n |  |
 | LIFE_TO_RESERVE_PER_CAB | 24 |  |  |
-| NO_BURST_TYPE_BATTLE | 309 | type |  |
-| OPP_HAND_DISCARD_LOOK | 189 | n |  |
-| OPP_SPIRITS_CORES_TRASH | 131 | cores, lifeIf, spirits |  |
-| REBIRTH_FLIP | 234 | ask, coresGe, countLe, lifeTrashSym, trimLv1 |  |
-| REFRESH_PER_SYMCOLOR | 158 |  |  |
-| SUMMON_DISCARDED | 206 | match |  |
-| VOID_TO_BRAVE_SPIRIT | 299 | family |  |
+| NO_BURST_TYPE_BATTLE | 312 | type |  |
+| OPP_HAND_DISCARD_LOOK | 192 | n |  |
+| OPP_SPIRITS_CORES_TRASH | 134 | cores, lifeIf, spirits |  |
+| REBIRTH_FLIP | 237 | ask, coresGe, countLe, lifeTrashSym, trimLv1 |  |
+| REFRESH_PER_SYMCOLOR | 161 |  |  |
+| SUMMON_DISCARDED | 209 | match |  |
+| VOID_TO_BRAVE_SPIRIT | 302 | family |  |
 
 ## effects/02x-effects-soul-magic.js (34)
 
