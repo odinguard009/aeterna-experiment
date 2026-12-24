@@ -704,12 +704,41 @@
      3
     ],
     "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard a number of cards equal to this Spirit's level from opposing decktop."
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "MILL_OPP",
+      "n": 3
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_LEAVES",
+    "other": true,
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit"
+    },
+    "actions": [
+     {
+      "do": "MILL_OPP",
+      "n": 3
+     }
+    ]
    }
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] When your Spirits would leave the Field due to the opponent, discard three cards from the opposing decktop."
-  ]
+  "fxComplete": true
  },
  {
   "id": "BS67-048",

@@ -61402,9 +61402,6 @@
   "K_ULTIMATE",
   "T_START_ATTACK"
  ],
- "BS67-047": [
-  "C_LEVEL"
- ],
  "BS67-048": [
   "A_DESTROY_NEXUS",
   "A_NO_BURST",
@@ -74798,13 +74795,6 @@
   "M_THEN",
   "S_UNAFFECTED",
   "T_ATTACKS"
- ],
- "BS73-001": [
-  "A_COUNTER",
-  "A_REVEAL_DECK",
-  "C_LEVEL",
-  "M_BY_DOING",
-  "T_SUMMONED"
  ],
  "BS73-002": [
   "A_COUNTER",
@@ -94494,12 +94484,6 @@
   "M_OPTIONAL",
   "T_ATTACKS",
   "T_SUMMONED"
- ],
- "SD68-005": [
-  "A_REVEAL_DECK",
-  "K_GRANDWALKER",
-  "M_OPTIONAL",
-  "M_THEN"
  ],
  "SD68-006": [
   "A_CORE_TO_SELF",

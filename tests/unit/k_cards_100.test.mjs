@@ -311,3 +311,26 @@ test('K-1201 BS65-010 Gaswallow: when an Infernal Contract Spirit would leave by
     return { wrong, onField: P.spirits.includes(g), inTrash: P.trash.includes(g), partial: BS.CARDS['BS65-010'].partial }; })()`);
   assert.equal(r.partial, false, JSON.stringify(r)); assert.equal(r.wrong, false, JSON.stringify(r)); assert.equal(r.onField, true, JSON.stringify(r)); assert.equal(r.inTrash, false, JSON.stringify(r));
 });
+
+const kBoard = async body => { const { page } = await sharedBoard(); return page.evaluate(`(async () => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key; G.step = 2;
+  const put = (id, cores) => { const c = BS.mkInst(id); c.cores = cores; return c; }; P.spirits = []; P.nexus = []; P.hand = []; O.spirits = []; O.nexus = []; P.reserve.n = 10; P.count = 0; ${body} })()`); };
+
+test('K-1203 BS67-047 Zara\'ashi: three opposing deck cards are discarded when your Spirit, or this one, would leave by an opposing effect; not otherwise', async () => {
+  const r = await kBoard(`const z = put('BS67-047', 1), s = put('BS01-001', 1); P.spirits = [z, s]; O.deck = Array.from({ length: 20 }, () => BS.mkInst('BS01-002'));
+    G.fxBy = null; BS.removeSpirit(P, put('BS01-001', 1), 'destroyed', 'battle'); await BS.flushBursts(); const battle = 20 - O.deck.length;
+    G.fxBy = O.key; BS.removeSpirit(P, s, 'destroyed'); await BS.flushBursts(); const ally = 20 - O.deck.length;
+    BS.removeSpirit(P, z, 'destroyed'); await BS.flushBursts(); return { battle, ally, self: 20 - O.deck.length, partial: BS.CARDS['BS67-047'].partial };`);
+  assert.deepEqual(r, { battle: 0, ally: 3, self: 6, partial: false });
+});
+
+test('K-1204 BS73-001 Dramaru X: paying 2 reveals five, adds a Souldragon and raises the counter; without cores nothing happens', async () => {
+  const run = res => kBoard(`const d = put('BS73-001', 1); P.spirits = [d]; P.reserve.n = ${res}; const t = BS.mkInst('SJ15-20'); P.deck = [t].concat(Array.from({ length: 4 }, () => BS.mkInst('BS01-002')));
+    await BS.fireFx(P, 'SUMMONED', d); await BS.flushBursts(); return { added: P.hand.includes(t), count: P.count, partial: BS.CARDS['BS73-001'].partial };`);
+  assert.deepEqual(await run(10), { added: true, count: 1, partial: false }); assert.deepEqual(await run(0), { added: false, count: 0, partial: false });
+});
+
+test('K-1205 SD68-005 Star Dragon Draw: draws one, then adds one Apollon Nexus or Concluser Spirit out of four revealed', async () => {
+  const r = await kBoard(`const m = BS.mkInst('SD68-005'); P.hand = [m]; const t = BS.mkInst('BS69-X01'), o = () => BS.mkInst('BS01-002'); P.deck = [o(), o(), o(), t, o()];
+    P.reserve.n = 10; G.step = 4; await BS.castMagic(P, { inst: m, ctx: {} }); await BS.flushBursts(); return { added: P.hand.includes(t), hand: P.hand.length, deck: P.deck.length, partial: BS.CARDS['SD68-005'].partial };`);
+  assert.deepEqual(r, { added: true, hand: 2, deck: 3, partial: false });
+});
