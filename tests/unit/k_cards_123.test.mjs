@@ -89,3 +89,16 @@ test('K-1821 BS19-060 stops only White Bursts', async () => {
     return [burstKindLocked(O, b('white')), burstKindLocked(O, b('red')), burstKindLocked(P, b('white'))];`);
   assert.deepEqual(r, [true, false, false], JSON.stringify(r));
 });
+
+test('K-1822 BS74-AX01 banishes the Soul Core from the game: the match check accepts it; a Soul Core lost any other way is still an error', async () => {
+  const r = await run(`P.reserve.soul = true; O.reserve.soul = true; for (const p of [P, O]) { p.life = 3; p.lifeSoul = false; p.trashCores.soul = false; } const s = put(P, 'BS74-AX01', 5), soulErr = () => { try { checkInvariants(); return ''; } catch (e) { return String(e.message).startsWith('Soul Core count') ? 'soul' : 'other'; } };
+    for (const p of [P, O]) { p.made = p.life + p.reserve.n + p.trashCores.n + p.count + p.void + fieldList(p).reduce((a, i) => a + i.cores, 0); }
+    P.reserve.soul = false; const lost = soulErr(); P.reserve.soul = true; await runActions({ p: P, opp: O, src: s, ctx: {}, trg: 'ATTACKS' }, { actions: [{ do: 'SOUL_DRIVE_VOID', match: { name: ['Contractor Ometeotl'] }, n: 2 }] }, 'ATTACKS'); return [lost, P.reserve.soul, P.soulGone, O.life, soulErr() !== 'soul'];`);
+  assert.deepEqual(r, ['soul', false, true, 1, true], JSON.stringify(r));
+});
+
+test('K-1823 26RBS01-X17 (When Summoned): a core from the Void to each of up to two Blue Nexuses; a Nexus of another colour and a Spirit get none', async () => {
+  const r = await run(`const nx = c => Object.keys(BS.CARDS).filter(i => BS.CARDS[i].type === 'Nexus' && !BS.CARDS[i].colors && BS.CARDS[i].symbol === c); const b = nx('blue'), a1 = put(P, b[0]), a2 = put(P, b[1]), red = put(P, nx('red')[0]), x = put(P, '26RBS01-X17', 3), other = put(P, 'BS01-001');
+    await BS.fireFx(P, 'SUMMONED', x, { subject: x }); return [a1.cores, a2.cores, red.cores, x.cores, other.cores];`);
+  assert.deepEqual(r, [2, 2, 1, 3, 1], JSON.stringify(r));
+});
