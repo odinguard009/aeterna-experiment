@@ -1,0 +1,21 @@
+# Yellow: STAR ANIS (Collab Starter 26RSD12)
+# Source: https://www.battlespirits.com/product/starter/starter-26rsd12.php (fetched 2026-12-24)
+# 40 cards as published.
+3 26RSD12-001   # ［Starlight Academy Uniform］Hoshimiya Ichigo
+2 26RSD12-002   # ［Pink Star Coord］Hoshimiya Ichigo
+3 26RSD12-003   # ［Starlight Academy Uniform］Kiriya Aoi
+2 26RSD12-004   # ［Blue Star Coord］Kiriya Aoi
+3 26RSD12-005   # ［Starlight Academy Uniform］Shibuki Ran
+2 26RSD12-006   # ［Purple Star Coord］Shibuki Ran
+2 26RSD12-007   # ［Yellow Star Coord］Arisugawa Otome
+2 26RSD12-008   # ［Green Star Coord］Toudou Yurika
+2 26RSD12-009   # ［Lime Star Coord］Kitaouji Sakura
+2 26RSD12-010   # ［Orange Star Coord］Ichinose Kaede
+2 26RSD12-011   # ［Red Star Coord］Kanzaki Mizuki
+2 26RSD12-X01   # ［Aurora Kiss Coord］Hoshimiya Ichigo
+2 26RSD12-X02   # ［Milky Way Cosmic Coord］Kiriya Aoi
+2 26RSD12-X03   # ［Rose Bonbon Coord］Shibuki Ran
+2 26RSD12-012   # Mitsuishi Orihime
+3 26RSD12-013   # STAR ANIS
+2 26RSD12-014   # STAR ANIS, Start!
+2 26RSD12-015   # Shipboard Finale ☆

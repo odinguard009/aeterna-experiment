@@ -822,12 +822,12 @@ test('K-1758 BS60-019 per-Bat GW destroy + pay-1 summon from Trash; DEPLOY_SELF_
       await BS.fireFx(P, 'ATTACKS', x, { attacker: x }); await BS.flushBursts(); return [P.spirits.length, P.reserve.n]; };
     ${setup} const pr = BS.mkInst('BS69-026'); P.hand = [pr]; P.spirits = []; P.nexus = []; P.reserve.n = 2; P.reserve.soul = false;
     const paidN = BS.FX_ACTIONS.DEPLOY_SELF_PAID.can({ p: P, opp: O, src: pr, ctx: {} }, { costN: 1 });
-    return { b0: await sum(0), b1: await sum(1), b2: await sum(2), a2: await att(2), a1: await att(1), paidN, partial: BS.CARDS['BS60-019'] && BS.CARDS['BS60-019'].partial };
+    return { b0: await sum(0), b1: await sum(1), b2: await sum(2), a2: await att(2), a1: await att(1), a0: await att(0), paidN, partial: BS.CARDS['BS60-019'] && BS.CARDS['BS60-019'].partial };
   })()`);
   const j = JSON.stringify(r);
   assert.equal(r.partial, false, j);
   assert.equal(r.b0, 0, j); assert.equal(r.b1, 2, j); assert.equal(r.b2, 4, j);
-  assert.deepEqual(r.a2, [2, 0], j); assert.equal(r.a1[0], 1, j);
+  assert.deepEqual(r.a2, [2, 0], j); assert.equal(r.a1[0], 2, j); assert.equal(r.a0[0], 1, j);      // v0.270.0: only the printed price of one (+1 core on the card) is asked: one Reserve core and the spare core of the attacker are enough; the spare core alone is not
   assert.equal(r.paidN, true, j);
 });
 

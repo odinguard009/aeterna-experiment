@@ -183,7 +183,8 @@
       "zeroDestroy": true
      }
     ],
-    "spiritOnly": true
+    "spiritOnly": true,
+    "raw": "{{Burst|After an opposing Spirit/Ultimate attacks}} During this turn, give an opposing Spirit -5000 BP, and destroy it when it is brought to 0 BP. After this effect resolves, summon this card without paying the cost."
    },
    {
     "trigger": "ATTACKS",
@@ -200,7 +201,8 @@
       "zeroDestroy": true
      }
     ],
-    "spiritOnly": true
+    "spiritOnly": true,
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) During this turn, give an opposing Spirit -3000 BP, and destroy it when it is brought to 0 BP."
    }
   ],
   "burst": {

@@ -225,3 +225,6 @@ Sources and versions: table at the top of `docs/manual-notes.md`; audit: `python
 
 ## Level data (checked 2026-12-23)
 A first scan listed 24 cards with effects above their level list; it was wrong: Ultimate levels start at LV3, and Mirage effects ignore levels. Only CB28-RV019 was truncated (fixed in v0.257.0).
+
+## Known simplification (v0.270.0)
+- 26RCB02-053 LV2 "can't be targeted by opposing Magic" runs as "unaffected by opposing Magic" (same reading as `MAGIC_SHIELD`): Magic without a target is stopped too.

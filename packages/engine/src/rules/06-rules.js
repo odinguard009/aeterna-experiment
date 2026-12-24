@@ -91,7 +91,7 @@ function lvIndex(i) {
 }
 function bpOf(i) { const k = lvIndex(i); if (k < 0) return 0; const b = i.asSpirit ? (i.gpBp || (k ? 7000 : 5000)) : CARDS[i.id].levels[k].bp; if (b == null) return 0; const m = bpMods(i);
   return Math.max(0, i.bpSet && G && i.bpSet.t === G.turnNo ? i.bpSet.n + m - i.bpSet.m : b + m); }      // v584 BP_SET: "becomes N BP this turn" replaces the printed BP; BP changes after it still count
-const bpMods = i => turnAllStamp(i) + (i.bpMod || 0) + bpBattle(i) + staticBp(i) + braveBp(i) + (ocActive(i) ? CARDS[i.id].overCount.bp : 0);
+const bpMods = i => turnAllStamp(i) + (i.bpMod || 0) + (i.bpStep && G && i.bpStep.t === G.turnNo && i.bpStep.s === G.step ? i.bpStep.n : 0) + bpBattle(i) + staticBp(i) + braveBp(i) + (ocActive(i) ? CARDS[i.id].overCount.bp : 0);
 /* Over Count (Eternal manual p. 60): active while the owner's Count meets the card's OC condition, whatever the Spirit's Lv; adds its BP like a combined Brave */
 function ocActive(i) { const oc = CARDS[i.id] && CARDS[i.id].overCount; if (!oc || !G) return false; const o = ownerOf(i); return !!o && o.count >= oc.count; }
 /* Tokens (Eternal manual p. 56-57 + official "How to Use Token Cards" page): prepared outside the Deck before the game (no limit per kind,
@@ -162,7 +162,7 @@ function extraSymbolsOf(owner, i) {
 /* symbols usable for cost reduction: Field cards only (not Soul State, p. 55, unless the card being paid says so; not the Burst Area, p. 49) */
 function fieldSymbols(p, withSoulState, withStandby) {     // withStandby: cost reduction also counts cards waiting in Standby (v0.57.0)
   const out = [];
-  for (const i of fieldList(p).concat(withSoulState ? p.soulState : [], withStandby ? (p.standby || []) : [])) for (const a of alsoSyms(i, (symReplaced(p, i) ? [] : CARDS[i.id].type === 'Ultimate' && G ? symbolAttrs(CARDS[i.id]).map(a => a.concat(ultSymbolExtra(p, CARDS[i.id]).filter(c => !a.includes(c)))) : symbolAttrs(CARDS[i.id])).concat(i.brave ? symbolAttrs(CARDS[i.brave.id]) : [], symTurnCols(i).map(k => [k]), fieldList(p).includes(i) ? extraSymbolsOf(p, i) : []))) out.push(a);
+  for (const i of fieldList(p).concat(withSoulState ? p.soulState : [], withStandby ? (p.standby || []) : [])) if (!(SUM_CARD && p.simul && p.simul.includes(i))) for (const a of alsoSyms(i, (symReplaced(p, i) ? [] : CARDS[i.id].type === 'Ultimate' && G ? symbolAttrs(CARDS[i.id]).map(a => a.concat(ultSymbolExtra(p, CARDS[i.id]).filter(c => !a.includes(c)))) : symbolAttrs(CARDS[i.id])).concat(i.brave ? symbolAttrs(CARDS[i.brave.id]) : [], symTurnCols(i).map(k => [k]), fieldList(p).includes(i) ? extraSymbolsOf(p, i) : []))) out.push(a);
   return out;
 }
 function symbolsOn(p, withSoulState) {        // count per attribute (a two-attribute symbol counts in both)
@@ -214,7 +214,7 @@ function summonSymbols(p, card) {
   for (const src of fieldList(p)) {
     const L = lvNo(src);
     for (const { e } of fxEntries(src)) {
-      if (e.trigger !== 'STATIC' || e.flag !== 'SUMMON_SYMBOL' || (e.lv && !e.lv.includes(L)) || !fxMatch(card, e.match) || !fxIf(p, opp, e.if)) continue;
+      if (e.trigger !== 'STATIC' || e.flag !== 'SUMMON_SYMBOL' || (e.lv && !e.lv.includes(L)) || !fxMatch(card, e.match) || !fxIf(p, opp, e.if, { selfInst: src })) continue;
       const k = e.perSpirit ? p.spirits.filter(s => fxMatch(CARDS[s.id], e.perSpirit)).length : e.n || 1;
       for (let i = 0; i < k; i++) out.push([e.color]);
     }
@@ -324,7 +324,7 @@ function removeSpirit(p, s, why, byOpponent) {
   if (why === 'destroyed' && byOpponent !== 'battle' && G && G.fxBy && G.fxBy !== p.key && p.spirits.includes(s) && flagActive(p, 'REMAIN_DESTROY', s, unprevPred)) { s.exhausted = true; log(`${CARDS[s.id].name} remains on the Field, exhausted.`); return; }      // v404 "can remain on the Field, exhausted"
   if ((why === 'destroyed' || why === 'depleted') && leaveHook(p, s, why, byOpponent === 'battle')) return;      // v422
   const lv = p.spirits.includes(s) ? lvIndex(s) : -1;
-  const kill = why === 'destroyed' && byOpponent !== 'battle' && !!G && !!G.evQ && !!G.fxBy && G.fxBy !== p.key && fieldList(G.p[G.fxBy]).some(f => fxEntries(f).some(({ e }) => e.trigger === 'OPP_DESTROYED_FX')),      // v0.196 someone can react to "opposing Spirits destroyed by your effect"
+  const kill = (why === 'destroyed' || why === 'depleted') && byOpponent !== 'battle' && !!G && !!G.evQ && !!G.fxBy && G.fxBy !== p.key && fieldList(G.p[G.fxBy]).some(f => fxEntries(f).some(({ e }) => e.trigger === 'OPP_DESTROYED_FX')),      // v0.196 someone can react to "opposing Spirits destroyed by your effect"
     bp0 = kill ? bpOf(s) : 0, bpAt = why === 'destroyed' ? bpOf(s) : 0;      // v192 OPP_DIED carries the BP it had when it was destroyed
   if (!removeFrom(p.spirits, s)) return;
   if (why === 'destroyed' && CARDS[s.id].type === 'Nexus' && nexusDeathHears(p)) G.evQ.push({ type: 'NEXUS_DIED', key: p.key, inst: s, byBattle: byOpponent === 'battle' });      // v223      // v189 "your Spirits that are originally Nexuses are destroyed"
@@ -335,14 +335,15 @@ function removeSpirit(p, s, why, byOpponent) {
     p.ownFxDestroyCards.push({ color: (k.colors && k.colors.length ? k.colors : [k.symbol])[0] || 'none', triggers: (k.effects || []).map(e => e.trigger) });
   }
   s.lostFxSrc = G && G.fxBy === p.key && G.fxSrc ? G.fxSrc : null;      // v0.197 condition byOwnFx (the card of the own effect that removed it)
-  if (why === 'destroyed' && G) p.lostSpiritTurn = G.turnNo;
+  if (why === 'destroyed' && G) { p.lostSpiritTurn = G.turnNo; turnNote(p, 'lost', s); }
+  if (why === 'depleted') fxLeft(p, 'depleted');
   if (why === 'destroyed' && G && G.evQ && !s.token && allyDiedHears(p)) G.evQ.push({ type: 'DIED', key: p.key, inst: s, byBattle: byOpponent === 'battle', byOpp: byOpponent === 'battle' || (!!G.fxBy && G.fxBy !== p.key) });      // v155 ALLY_DIED; v191 byBattle ("destroyed via BP comparison")
   if (why === 'destroyed' && G && G.evQ && oppDiedHears(p)) G.evQ.push({ type: 'OPP_DIED', key: p.key, inst: s, bp: bpAt });      // v192 OPP_DIED ("When opposing Spirits are destroyed", any cause)
-  if (kill) G.evQ.push({ type: 'FXKILL', key: G.fxBy, bp: bp0, src: G.fxSrc || null });
+  if (kill) G.evQ.push({ type: 'FXKILL', key: G.fxBy, bp: bp0, src: G.fxSrc || null, depl: why === 'depleted' });
   s.lostLv = lv; s.soulLost = s.soul;      // v0.176: the Soul Core it held when it left ("If (Soul Core) is on this Spirit" in a Destroyed trigger)
   const oppFx = byOpponent === true || (byOpponent !== 'battle' && !!G && !!G.fxBy && G.fxBy !== p.key);   // v0.73: by an opposing effect (byOpponent 'battle' = BP comparison)
   const depl = why === 'depleted' && oppFx;      // v0.177: depleted by an opposing effect wakes only the "(When Depleted/Destroyed by the Opponent)" effects (alsoDepleted)
-  if ((why === 'destroyed' || depl) && !s.noFx && G && G.evQ && (CARDS[s.id].effects || []).some(e => e.trigger === 'DESTROYED' && (!depl || e.alsoDepleted))) G.evQ.push({ type: 'DESTROYED', key: p.key, inst: s, byOpp: !!byOpponent || depl, byOppFx: oppFx, depl });
+  if ((why === 'destroyed' || depl) && !s.noFx && G && G.evQ && (CARDS[s.id].effects || []).concat((s.grantFx || []).filter(g => g.turnNo === G.turnNo).map(g => g.e)).some(e => e.trigger === 'DESTROYED' && (!depl || e.alsoDepleted))) G.evQ.push({ type: 'DESTROYED', key: p.key, inst: s, byOpp: !!byOpponent || depl, byOppFx: oppFx, depl });
   leaveEvent(p, s, !!byOpponent || oppFx, oppFx);   // (When Destroyed), manual p. 31; noFx = "the effects of the destroyed target can't activate"
   delete s.noFx;
   s.lostCores = s.cores;      // v279 "the number of cores that were on this Spirit when it was destroyed"

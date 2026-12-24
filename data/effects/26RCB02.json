@@ -1,0 +1,3738 @@
+[
+ {
+  "id": "26RCB02-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "family": [
+        "Idol"
+       ],
+       "hasEx": true
+      },
+      "rest": "bottom",
+      "discard": true
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "if": {
+       "prev": true,
+       "selfLvGe": 2
+      }
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) You can reveal three cards from your decktop. Discard an \"Idol\" family card with EX Symbol among them. Return any remaining cards to the deckbottom in any order."
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "depletedByFam": "Idol"
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "self": true
+     }
+    ],
+    "raw": "[LV1-2] (Your End Step) If any opposing Spirit was depleted by your \"Idol\" family effect this turn, refresh this Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "if": {
+     "ctrl": {
+      "n": 1,
+      "type": "Spirit",
+      "family": "Idol",
+      "colors": [
+       "purple"
+      ],
+      "other": true,
+      "nexus": true
+     }
+    },
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1
+     }
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) Besides this Spirit, if you control any Purple \"Idol\" family Spirit/Nexus, target an opposing Spirit. Send a core, besides (Soul Core), from it to the Reserve."
+   }
+  ],
+  "trueRelease": true
+ },
+ {
+  "id": "26RCB02-004",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 3,
+      "exhaustedOnly": true
+     }
+    ],
+    "raw": "[LV2] (True Release) (When Destroyed) Target an opposing exhausted Cost 3 or less Spirit. Destroy it."
+   }
+  ],
+  "trueRelease": true
+ },
+ {
+  "id": "26RCB02-005",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "ctrl": {
+      "n": 1,
+      "type": "Spirit",
+      "family": "Idol",
+      "colors": [
+       "purple"
+      ],
+      "other": true,
+      "nexus": true
+     }
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) Besides this Spirit, if you control any Purple \"Idol\" family Spirit/Nexus, draw a card."
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-006",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 3,
+      "exhaustedOnly": true
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) Target an opposing exhausted Cost 3 or less Spirit. Destroy it."
+   },
+   {
+    "trigger": "OPP_DESTROYED_FX",
+    "lv": [
+     2
+    ],
+    "alsoDepleted": true,
+    "bySrc": {
+     "family": [
+      "Idol"
+     ]
+    },
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "noStack": true,
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 1
+     }
+    ],
+    "raw": "[LV2] (True Release) (Your Turn) (CSOPT) When opposing Spirits are depleted/destroyed by your \"Idol\" family effect, you can discard a card from your decktop."
+   }
+  ],
+  "trueRelease": true
+ },
+ {
+  "id": "26RCB02-007",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 3000,
+      "to": "pick",
+      "match": {
+       "family": [
+        "Idol"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1-2] (When Destroyed) Target one of your \"Idol\" family Spirits. During this turn, give it +3000 BP."
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-008",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "ctrl": {
+      "n": 1,
+      "type": "Spirit",
+      "family": "Idol",
+      "colors": [
+       "purple"
+      ],
+      "other": true,
+      "nexus": true
+     }
+    },
+    "actions": [
+     {
+      "do": "TARGET_OPP",
+      "by": "opp",
+      "exhausted": true,
+      "then": {
+       "do": "OPP_CORES_TO_RESERVE",
+       "targets": 1,
+       "each": 1,
+       "soulToo": true
+      }
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) Besides this Spirit, if you control any Purple \"Idol\" family Spirit/Nexus, the opponent targets an exhausted Spirit they control. Send a core from it to the Reserve. (The opponent chooses which core to send)"
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-009",
+  "mechanics": [
+   "Encore"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "TARGET_OPP",
+      "by": "opp",
+      "noSoul": true,
+      "then": {
+       "do": "OPP_CORES_TO_RESERVE",
+       "targets": 1,
+       "each": 1,
+       "soulToo": true
+      }
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) The opponent targets a Spirit they control with no (Soul Core) on it. Send a core from it to the Reserve."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "invoke": true,
+    "timing": [
+     "MAIN"
+    ],
+    "once": true,
+    "cost": {
+     "coreFromOwn": {
+      "match": {
+       "name": [
+        "Kanzaki Mizuki"
+       ]
+      },
+      "exhausted": true
+     }
+    },
+    "actions": [
+     {
+      "do": "ACTIVATE_SUMMONED",
+      "self": true
+     }
+    ],
+    "raw": "[LV2] {{Encore|\"Kanzaki Mizuki\"}} {{Invoke|Main}} (Once Per Turn) Send a core from any of your exhausted \"Kanzaki Mizuki\" to the Trash ▶ Activate one of this Spirit's When Summoned effects."
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-010",
+  "fxComplete": true,
+  "legacyExFor": {
+   "family": "Idol"
+  }
+ },
+ {
+  "id": "26RCB02-011",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "END_STEP",
+    "zone": "trash",
+    "noStack": true,
+    "optional": true,
+    "if": {
+     "ctrl": {
+      "n": 1,
+      "type": "Spirit",
+      "family": "Idol",
+      "colors": [
+       "purple"
+      ],
+      "exhausted": true
+     }
+    },
+    "actions": [
+     {
+      "do": "SUMMON_SELF_TRASH_PAID"
+     }
+    ],
+    "raw": "(Your End Step) (Can't Stack) If you control any exhausted Purple \"Idol\" family Spirit, you can summon this card from the Trash."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "bp": 2000,
+    "to": "self",
+    "attackingOnly": true
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-012",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "TARGET_OWN",
+      "op": "bp",
+      "bp": 3000,
+      "names": [
+       "Daichi Nono",
+       "Shirakaba Risa"
+      ]
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) Target your \"Daichi Nono\" and \"Shirakaba Risa\", one of each. During this turn, give them +3000 BP."
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-013",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "TARGET_OWN",
+      "op": "fx",
+      "names": [
+       "Daichi Nono",
+       "Shirakaba Risa"
+      ],
+      "fx": {
+       "trigger": "ALLY_BLOCKED",
+       "self": true,
+       "actions": [
+        {
+         "do": "OPP_CORES_TO_RESERVE",
+         "targets": 1,
+         "each": 2,
+         "soulToo": true,
+         "costLe": 6,
+         "exhaustedOnly": true
+        }
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) Target your \"Daichi Nono\" and \"Shirakaba Risa\", one of each. During this turn, give them: \" (During Attack) When blocked, target an opposing exhausted Cost 6 or less Spirit. Send two cores from it to the Reserve. (The opponent chooses which cores to send)\"."
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "self": true,
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "name": [
+        "Shirakaba Risa"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV2] (During Attack) When this Spirit reduces the opposing Life, you can target a \"Shirakaba Risa\" in your Trash. Return it to the Hand."
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-014",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "TARGET_OWN",
+      "op": "bp",
+      "bp": 3000,
+      "names": [
+       "Daichi Nono",
+       "Shirakaba Risa"
+      ]
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) Target your \"Daichi Nono\" and \"Shirakaba Risa\", one of each. During this turn, give them +3000 BP."
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-015",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 2,
+      "match": {
+       "color": "purple",
+       "family": [
+        "Idol"
+       ]
+      },
+      "rest": "bottom",
+      "discard": true
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) You can reveal two cards from your decktop. You can discard a Purple \"Idol\" family card among them. Return any remaining cards to the deckbottom in any order."
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "self": true,
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "name": [
+        "Daichi Nono"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV2] (During Attack) When this Spirit reduces the opposing Life, you can target a \"Daichi Nono\" in your Trash. Return it to the Hand."
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-016",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Toudou Yurika"
+       ]
+      },
+      "rest": "bottom",
+      "orMatch": {
+       "team": "Tristar"
+      },
+      "diffName": true
+     }
+    ],
+    "raw": "[LV1-2] (When Destroyed) You can reveal three cards from your decktop. Among them, add either a \"Toudou Yurika\", or a Tristar card with a name different from this Spirit's to the Hand. Return any remaining cards to the deckbottom in any order."
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-017",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "allHave": {
+      "family": "Idol"
+     }
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) If all your Spirits/Nexuses have the \"Idol\" family, put a core from the Void to your Trash."
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-018",
+  "fxComplete": true,
+  "costAlt": {
+   "cost": 2,
+   "if": {
+    "ctrl": {
+     "n": 1,
+     "type": "Spirit",
+     "family": "Idol",
+     "colors": [
+      "green"
+     ]
+    }
+   }
+  },
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "viaDeck": true
+    },
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "name": [
+        "Let's Do Our Purin Best"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) When summoned from the deck, target one \"Let's Do Our Purin Best\" in your Trash. Return it to the Hand."
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-019",
+  "mechanics": [
+   "Encore"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 1,
+      "match": {
+       "color": "green",
+       "family": [
+        "Idol"
+       ],
+       "type": "Spirit"
+      },
+      "diffName": true,
+      "pay": true
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) You can reveal one card from your decktop. If that's a Green \"Idol\" family Spirit card with a name different from this Spirit's, you can summon it. Return any remaining card to the deckbottom."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "invoke": true,
+    "timing": [
+     "MAIN"
+    ],
+    "once": true,
+    "cost": {
+     "coreFromOwn": {
+      "match": {
+       "name": [
+        "Arisugawa Otome"
+       ]
+      },
+      "exhausted": true
+     }
+    },
+    "actions": [
+     {
+      "do": "ACTIVATE_SUMMONED",
+      "self": true
+     }
+    ],
+    "raw": "[LV2] {{Encore|\"Arisugawa Otome\"}} {{Invoke|Main}} (Once Per Turn) Send a core from any of your exhausted \"Arisugawa Otome\" to the Trash ▶ Activate one of this Spirit's When Summoned effects."
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-021",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "bp": 1000,
+    "to": "own",
+    "match": {
+     "color": "green",
+     "family": [
+      "Idol"
+     ]
+    },
+    "if": {
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "bp": 2000,
+    "to": "self",
+    "blockingOnly": true
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-022",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "ctrl": {
+      "n": 1,
+      "type": "Spirit",
+      "family": "Idol",
+      "colors": [
+       "green"
+      ],
+      "other": true,
+      "nexus": true
+     }
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_RESERVE",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) Besides this Spirit, if you control any Green \"Idol\" family Spirit/Nexus, put a core from the Void to your Reserve."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "bp": 1000,
+    "to": "self",
+    "per": {
+     "type": "Spirit",
+     "family": "Idol"
+    },
+    "besides": true,
+    "attackingOnly": true
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-023",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "costLe": 3
+     }
+    ],
+    "raw": "[LV1-2] (When Destroyed) You can target an opposing Cost 3 or less Spirit. Exhaust it."
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-024",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1,
+      "costLe": 4,
+      "exhaustedOnly": true
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) Target an opposing Cost 4 or less exhausted Spirit. Heavy exhaust it."
+   },
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "if": {
+     "oppExhaustedGe": 1
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "self": true
+     }
+    ],
+    "raw": "[LV2] (Your End Step) If the opponent controls any exhausted Spirit, this Spirit can refresh."
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-025",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "if": {
+     "ctrl": {
+      "n": 3,
+      "type": "Spirit",
+      "family": "Idol"
+     }
+    },
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "noSoul": true
+     }
+    ],
+    "raw": "[LV1-2] (When Attacks) If you control three or more \"Idol\" family Spirits, you can target an opposing Spirit without (Soul Core) on it. Exhaust it."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "bp": 3000,
+    "to": "self",
+    "attackingOnly": true
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-026",
+  "mechanics": [
+   "Legacy"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) You can target an opposing Spirit. Exhaust it."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "if": {
+     "allHave": {
+      "family": "Idol",
+      "color": "green"
+     }
+    },
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1,
+      "costLe": 5,
+      "exhaustedOnly": true
+     }
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) If all your Spirits/Nexuses are Green with the \"Idol\" family, you can target an opposing Cost 5 or less exhausted Spirit. Heavy exhaust it."
+   }
+  ],
+  "trueRelease": true,
+  "legacy": true
+ },
+ {
+  "id": "26RCB02-027",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     2
+    ],
+    "self": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "ACTIVATE_SUMMONED",
+      "match": {
+       "color": "green",
+       "family": [
+        "Idol"
+       ],
+       "costLe": 4,
+       "type": "Spirit"
+      }
+     }
+    ],
+    "raw": "[LV2] (During Attack) When blocked, you can target one of your Cost 4 or less Green \"Idol\" family Spirits. Activate one of its When Summoned effects."
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-028",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "oppChooses": true
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) The opponent targets a refreshed Spirit they control. Exhaust it."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "bp": 3000,
+    "to": "self",
+    "attackingOnly": true,
+    "if": {
+     "ctrl": {
+      "n": 1,
+      "type": "Spirit",
+      "name": [
+       "Kitaouji Sakura",
+       "Kurisu Kokone"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-029",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "bp": 4000,
+    "to": "self",
+    "attackingOnly": true,
+    "if": {
+     "ctrl": {
+      "n": 3,
+      "type": "Spirit",
+      "family": "Idol"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-030",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 4000,
+      "to": "pick",
+      "match": {
+       "family": [
+        "Idol"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) Target one of your \"Idol\" family Spirits. During this turn, give it +4000 BP."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "if": {
+     "ctrl": {
+      "n": 1,
+      "type": "Spirit",
+      "name": [
+       "Fujiwara Miyabi"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "BP_PLUS",
+      "n": 1000,
+      "to": "own"
+     }
+    ],
+    "raw": "[LV2] (When Attacks) If you control any \"Fujiwara Miyabi\", during this turn, all your Spirits gain +1000 BP."
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-031",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "TARGET_OWN",
+      "op": "bp",
+      "bp": 2000,
+      "match": {
+       "color": "green"
+      }
+     },
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "may": true,
+      "if": {
+       "pickedBpGe": 10000
+      }
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) Target one of your Green Spirits. During this turn, give it +2000 BP. Then, if it has 10000 BP or more, you can target an opposing Spirit. Exhaust it."
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-032",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "TARGET_OWN",
+      "op": "bp",
+      "bp": 2000,
+      "n": 2,
+      "match": {
+       "family": [
+        "Idol"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) Target two of your \"Idol\" family Spirits. During this turn, give them +2000 BP."
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "noStack": true,
+    "match": {
+     "color": "green",
+     "family": [
+      "Idol"
+     ],
+     "type": "Spirit",
+     "bpGe": 10000
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1,
+      "oppChooses": true
+     }
+    ],
+    "raw": "[LV2] (Your Attack Step) (Can't Stack) When your Green \"Idol\" family Spirit with 10000 BP or more attacks, the opponent targets a refreshed Spirit they control. Exhaust it."
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-033",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 2000,
+      "to": "pick",
+      "match": {
+       "name": [
+        "Naughty Detective"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) Target one of your \"Naughty Detective\" Spirits. During this turn, give it +2000 BP."
+   }
+  ],
+  "trueRelease": true
+ },
+ {
+  "id": "26RCB02-034",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "allHave": {
+      "family": "Idol"
+     }
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) If all your Spirits/Nexuses have the \"Idol\" family, put a core from the Void to your Trash."
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-035",
+  "mechanics": [
+   "Encore"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "TARGET_OWN",
+      "op": "bpOrRefresh",
+      "bp": 2000,
+      "match": {
+       "color": "white",
+       "family": [
+        "Idol"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) Target one of your White \"Idol\" family Spirits. If it's refreshed, during this turn, give it +2000 BP. If it's exhausted, refresh it."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "invoke": true,
+    "timing": [
+     "MAIN"
+    ],
+    "once": true,
+    "cost": {
+     "coreFromOwn": {
+      "match": {
+       "name": [
+        "Oozora Akari"
+       ]
+      },
+      "exhausted": true
+     }
+    },
+    "actions": [
+     {
+      "do": "ACTIVATE_SUMMONED",
+      "self": true
+     }
+    ],
+    "raw": "[LV2] {{Encore|\"Oozora Akari\"}} {{Invoke|Main}} (Once Per Turn) Send a core from any of your exhausted \"Oozora Akari\" to the Trash ▶ Activate one of this Spirit's When Summoned effects."
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-036",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "ctrl": {
+      "n": 1,
+      "type": "Spirit",
+      "family": "Idol",
+      "colors": [
+       "white"
+      ],
+      "other": true,
+      "nexus": true
+     }
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "spirit",
+      "costLe": 3
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) Besides this Spirit, if you control any White \"Idol\" family Spirit/Nexus, target an opposing Cost 3 or less Spirit. Return it to the deckbottom."
+   },
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     2
+    ],
+    "noStack": true,
+    "optional": true,
+    "if": {
+     "returnedByFam": "Idol"
+    },
+    "actions": [
+     {
+      "do": "HAND_TO_REMOVED",
+      "match": {
+       "color": "white",
+       "family": [
+        "Idol"
+       ]
+      }
+     },
+     {
+      "do": "DRAW",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV2] (True Release) (Your End Step) (Can't Stack) If any opposing Spirit/Nexus was returned to the Hand or Deck by your \"Idol\" family effects, you can banish a White \"Idol\" family card in your Hand. If banished, draw a card."
+   }
+  ],
+  "trueRelease": true
+ },
+ {
+  "id": "26RCB02-038",
+  "mechanics": [
+   "Encore"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 2,
+      "match": {
+       "color": "white",
+       "family": [
+        "Idol"
+       ],
+       "typeAny": [
+        "Nexus",
+        "Magic"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) You can reveal two cards from your decktop. Among them, add a White \"Idol\" family Nexus card/Magic card to the Hand. Return any remaining cards to the deckbottom in any order."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "invoke": true,
+    "timing": [
+     "MAIN"
+    ],
+    "once": true,
+    "cost": {
+     "coreFromOwn": {
+      "match": {
+       "name": [
+        "Hikami Sumire"
+       ]
+      },
+      "exhausted": true
+     }
+    },
+    "actions": [
+     {
+      "do": "ACTIVATE_SUMMONED",
+      "self": true
+     }
+    ],
+    "raw": "[LV2] {{Encore|\"Hikami Sumire\"}} {{Invoke|Main}} (Once Per Turn) Send a core from any of your exhausted \"Hikami Sumire\" to the Trash ▶ Activate one of this Spirit's When Summoned effects."
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-039",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "color": "white",
+       "family": [
+        "Idol"
+       ],
+       "type": "Spirit"
+      },
+      "rest": "bottom",
+      "diffName": true,
+      "max": 2
+     },
+     {
+      "do": "HAND_DOWN_TO_OPP",
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) You can reveal three cards from your decktop. Among them, add two White \"Idol\" family Spirit cards with a name different from this Spirit's to the Hand. Return any remaining cards to the deckbottom in any order. If one or more cards were added, return cards from your Hand to the deckbottom until the number of cards in your Hand is equal or inferior to the opponent's."
+   },
+   {
+    "trigger": "ALLY_SUMMON_FX",
+    "lv": [
+     2
+    ],
+    "match": {
+     "color": "white",
+     "family": [
+      "Idol"
+     ],
+     "type": "Spirit"
+    },
+    "once": true,
+    "sameName": true,
+    "noStack": true,
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT"
+     }
+    ],
+    "raw": "[LV2] (Your Turn) (CSOPT) When you activate the When Summoned effect of your White \"Idol\" family Spirits, target one of your Spirits. Refresh it."
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-040",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "bp": 1000,
+    "to": "self",
+    "blockingOnly": true
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "TARGET_OWN",
+      "op": "refresh",
+      "names": [
+       "Oozora Akari",
+       "Hikami Sumire"
+      ]
+     }
+    ],
+    "raw": "[LV2] (When Blocks) You can target your \"Oozora Akari\" and \"Hikami Sumire\", one of each. Refresh them."
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-041",
+  "mechanics": [
+   "Encore"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "ctrl": {
+      "n": 1,
+      "type": "Spirit",
+      "family": "Idol",
+      "colors": [
+       "white"
+      ],
+      "other": true,
+      "nexus": true
+     }
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "bpLe": 4000
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) Besides this Spirit, if you control any White \"Idol\" family Spirit/Nexus, target an opposing 4000 BP or less Spirit. Return it to the Hand."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "invoke": true,
+    "timing": [
+     "MAIN"
+    ],
+    "once": true,
+    "cost": {
+     "coreFromOwn": {
+      "match": {
+       "name": [
+        "Shinjou Hinaki"
+       ]
+      },
+      "exhausted": true
+     }
+    },
+    "actions": [
+     {
+      "do": "ACTIVATE_SUMMONED",
+      "self": true
+     }
+    ],
+    "raw": "[LV2] (True Release) {{Encore|\"Shinjou Hinaki\"}} {{Invoke|Main}} (Once Per Turn) Send a core from any of your exhausted \"Shinjou Hinaki\" to the Trash ▶ Activate one of this Spirit's When Summoned effects."
+   }
+  ],
+  "trueRelease": true
+ },
+ {
+  "id": "26RCB02-042",
+  "mechanics": [
+   "Legacy"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "ctrl": {
+      "n": 1,
+      "type": "Spirit",
+      "family": "Idol",
+      "colors": [
+       "white"
+      ],
+      "other": true,
+      "nexus": true
+     }
+    },
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "deckBottom",
+      "kind": "nexus",
+      "costLe": 4,
+      "noTR": true
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) Besides this Spirit, if you control any White \"Idol\" family Spirit/Nexus, target an opposing Cost 4 or less Nexus that isn't during True Release. Return it to the deckbottom."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "bp": 1000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Idol"
+     ]
+    },
+    "noStack": true,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   }
+  ],
+  "legacy": true
+ },
+ {
+  "id": "26RCB02-043",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "ctrl": {
+      "n": 1,
+      "type": "Spirit",
+      "family": "Idol",
+      "colors": [
+       "white"
+      ],
+      "other": true,
+      "nexus": true
+     }
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) Besides this Spirit, if you control any White \"Idol\" family Spirit/Nexus, put a core from the Void to your Trash."
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-044",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "bp": 1000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Idol"
+     ]
+    },
+    "noStack": true,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "bpLe": 3000
+     }
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) You can target an opposing 3000 BP or less Spirit. Return it to the Hand."
+   }
+  ],
+  "trueRelease": true
+ },
+ {
+  "id": "26RCB02-045",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 2000,
+      "to": "pick",
+      "if": {
+       "ctrl": [
+        {
+         "n": 1,
+         "type": "Spirit",
+         "name": "Oozora Akari"
+        }
+       ]
+      }
+     },
+     {
+      "do": "BP_TARGET",
+      "n": 1000,
+      "to": "pick",
+      "if": {
+       "not": {
+        "ctrl": [
+         {
+          "n": 1,
+          "type": "Spirit",
+          "name": "Oozora Akari"
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) Target one of your Spirits. During this turn, give it +1000 BP. If you control any \"Oozora Akari\", give it +2000 BP instead."
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-046",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN"
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "cost": {
+     "exhaustSelf": true
+    },
+    "if": {
+     "ctrl": [
+      {
+       "n": 1,
+       "type": "Spirit",
+       "name": "Amahane Madoka"
+      }
+     ]
+    },
+    "actions": [
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 1
+     },
+     {
+      "do": "REFRESH_SPIRIT",
+      "self": true,
+      "if": {
+       "lifeLe": 3
+      }
+     }
+    ],
+    "raw": "[LV1-2] {{Invoke|Main}} (Once Per Turn) If you control any \"Amahane Madoka\", exhaust this Spirit ▶ Put a core from the Void to your Trash. Then, if your Life is at three or less, refresh this Spirit."
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     2
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "bpLe": 4000
+     }
+    ],
+    "raw": "[LV2] (During Attack) When this Spirit's attack reduces the opposing Life, target an opposing 4000 BP or less Spirit. Return it to the Hand."
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-047",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "handLe": 2
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "HAND_TO_BOTTOM",
+      "n": 1,
+      "forced": true,
+      "if": {
+       "not": {
+        "ctrl": [
+         {
+          "n": 1,
+          "type": "Spirit",
+          "name": "Hikami Sumire"
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) If your Hand is two or less, draw a card, then return a card from your Hand to the deckbottom. If you control any \"Hikami Sumire\", you don't return card from Hand to the deckbottom."
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-048",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "if": {
+     "ctrl": {
+      "n": 1,
+      "type": "Spirit",
+      "name": "Kurosawa Rin",
+      "exhausted": true
+     }
+    },
+    "actions": [
+     {
+      "do": "DRAW_TO",
+      "n": 3
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) If you control any exhausted \"Kurosawa Rin\", you can draw until your Hand is three."
+   },
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     2
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "bpLe": 4000
+     }
+    ],
+    "raw": "[LV2] (During Attack) When blocked, target an opposing 4000 BP or less Spirit. Return it to the Hand."
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-049",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "FLASH"
+    ],
+    "lv": [
+     2
+    ],
+    "once": false,
+    "when": "duringBlock",
+    "cost": {
+     "returnSelf": true
+    },
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "match": {
+       "name": [
+        "Hikami Sumire"
+       ],
+       "type": "Spirit"
+      },
+      "pay": true,
+      "reduceAll": true,
+      "may": true
+     }
+    ],
+    "raw": "[LV2] (During Block) {{Invoke|Flash}} Return this Spirit to the deckbottom ▶ You can summon a \"Hikami Sumire\" from your Hand, treating all reduction symbols as fulfilled."
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-050",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "if": {
+     "ctrl": {
+      "n": 1,
+      "type": "Spirit",
+      "family": "Idol",
+      "colors": [
+       "white"
+      ],
+      "other": true,
+      "nexus": true
+     }
+    },
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 4,
+      "match": {
+       "color": "white",
+       "type": "Nexus"
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) Besides this Spirit, if you control any White \"Idol\" family Spirit/Nexus, you can reveal four cards from your decktop. Add a White Nexus card from among them to your Hand. Return any remaining cards to the deckbottom in any order."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "bp": 2000,
+    "to": "self",
+    "blockingOnly": true
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-051",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "match": {
+     "name": [
+      "Hoshimiya Ichigo",
+      "Shibuki Ran",
+      "Arisugawa Otome",
+      "Toudou Yurika"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "self": true
+     }
+    ],
+    "raw": "[LV2] (Your Attack Step) (Once Per Turn) When your \"Hoshimiya Ichigo\"/\"Shibuki Ran\"/\"Arisugawa Otome\"/\"Toudou Yurika\" is blocked, refresh this Spirit."
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-052",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 2000,
+      "to": "pick",
+      "match": {
+       "name": [
+        "Hoshimiya Ichigo",
+        "Kiriya Aoi",
+        "Shibuki Ran"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1-2] (Start of Your Attack Step) Target one of your \"Hoshimiya Ichigo\"/\"Kiriya Aoi\"/\"Shibuki Ran\". During this turn, give it +2000 BP."
+   },
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "name": [
+        "Kiriya Aoi",
+        "Shibuki Ran"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV2] (True Release) (Your End Step) You can target one of your \"Kiriya Aoi\"/\"Shibuki Ran\". Refresh it."
+   }
+  ],
+  "trueRelease": true
+ },
+ {
+  "id": "26RCB02-053",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "color": "yellow",
+       "family": [
+        "Idol"
+       ],
+       "type": "Magic"
+      }
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) Target a Yellow \"Idol\" family Magic card in your Trash. Return it to the Hand."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "UNAFFECTED",
+    "to": "self",
+    "from": {
+     "types": [
+      "Magic"
+     ]
+    },
+    "if": {
+     "ctrl": [
+      {
+       "n": 1,
+       "type": "Spirit",
+       "name": "Hoshimiya Ichigo"
+      },
+      {
+       "n": 1,
+       "type": "Spirit",
+       "name": "Shibuki Ran"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-054",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 4000,
+      "zeroDestroy": true,
+      "if": {
+       "ctrl": {
+        "n": 1,
+        "type": "Spirit",
+        "family": "Idol",
+        "colors": [
+         "yellow"
+        ],
+        "other": true,
+        "nexus": true
+       }
+      }
+     },
+     {
+      "do": "BP_MINUS",
+      "n": 2000,
+      "zeroDestroy": true,
+      "if": {
+       "not": {
+        "ctrl": {
+         "n": 1,
+         "type": "Spirit",
+         "family": "Idol",
+         "colors": [
+          "yellow"
+         ],
+         "other": true,
+         "nexus": true
+        }
+       }
+      }
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) Target an opposing Spirit. During this turn, give it -2000 BP. Besides this Spirit, if you control any Yellow \"Idol\" family Spirit/Nexus, give it -4000 instead. Then, if it has 0 BP, destroy it."
+   },
+   {
+    "trigger": "BLOCKS",
+    "lv": [
+     2
+    ],
+    "if": {
+     "ctrl": {
+      "n": 1,
+      "type": "Spirit",
+      "name": [
+       "Hoshimiya Ichigo",
+       "Kiriya Aoi"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 3000,
+      "zeroDestroy": true,
+      "attackingOnly": true
+     }
+    ],
+    "raw": "[LV2] (True Release) (When Blocks) If you control any \"Hoshimiya Ichigo\"/\"Kiriya Aoi\", target an opposing attacking Spirit. During this turn, give it -3000 BP. Then, if it has 0 BP, destroy it."
+   }
+  ],
+  "trueRelease": true
+ },
+ {
+  "id": "26RCB02-055",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     1,
+     2
+    ],
+    "match": {
+     "color": "purple",
+     "family": [
+      "Idol"
+     ],
+     "type": "Spirit"
+    },
+    "once": true,
+    "sameName": true,
+    "noStack": true,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "TARGET_OPP",
+      "coresGe": 2,
+      "then": {
+       "do": "OPP_CORES_TO_RESERVE",
+       "targets": 1,
+       "each": 1,
+       "soulToo": true
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "OPP_START_ATTACK",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 3000,
+      "to": "pick",
+      "match": {
+       "name": [
+        "Kanzaki Mizuki"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV2] (Start of Opposing Attack Step) Target one of your \"Kanzaki Mizuki\". During this turn, give it +3000 BP."
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-056",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 2,
+      "match": {
+       "name": [
+        "Toudou Yurika",
+        "Ichinose Kaede",
+        "Kanzaki Mizuki"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "[LV1-2] (When Deployed) You can reveal two cards from your decktop. Among them, add a \"Toudou Yurika\"/\"Ichinose Kaede\"/\"Kanzaki Mizuki\" to the Hand. Return any remaining cards to the deckbottom in any order."
+   },
+   {
+    "trigger": "OWN_LIFE_HIT",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "noStack": true,
+    "if": {
+     "oppTurn": true
+    },
+    "actions": [
+     {
+      "do": "REVEAL_DISCARD",
+      "match": {
+       "family": [
+        "Idol"
+       ],
+       "hasEx": true
+      }
+     }
+    ],
+    "raw": "[LV2] (Opposing Turn) (CSOPT) When your Life is reduced, you can reveal a card from your decktop. If that's an \"Idol\" family card with EX Symbol, discard it. Return any remaining card to the decktop or deckbottom."
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-057",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "bp": 2000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Idol"
+     ],
+     "viaDeckTurn": true
+    },
+    "if": {
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "if": {
+     "ctrl": {
+      "n": 2,
+      "type": "Spirit",
+      "exhausted": true
+     }
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "family": [
+        "Idol"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV2] (Your End Step) If you control two or more exhausted Spirits, you can target one of your \"Idol\" family Spirits. Refresh it."
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-058",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 2,
+      "match": {
+       "name": [
+        "Arisugawa Otome",
+        "Kitaouji Sakura",
+        "Kamiya Shion"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "[LV1-2] (When Deployed) You can reveal two cards from your decktop. Among them, add a \"Arisugawa Otome\"/\"Kitaouji Sakura\"/\"Kamiya Shion\" to the Hand. Return any remaining cards to the deckbottom in any order."
+   },
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     2
+    ],
+    "noStack": true,
+    "actions": [
+     {
+      "do": "TARGET_OWN",
+      "op": "bp",
+      "bp": 2000,
+      "names": [
+       "Arisugawa Otome",
+       "Kitaouji Sakura",
+       "Kamiya Shion"
+      ]
+     }
+    ],
+    "raw": "[LV2] (Start of Your Attack Step) (Can't Stack) Target your \"Arisugawa Otome\" and \"Kitaouji Sakura\" and \"Kamiya Shion\", one of each. During this turn, give them +2000 BP."
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-059",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "bp": 1000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Idol"
+     ]
+    },
+    "if": {
+     "oppTurn": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "bp": 1000,
+    "to": "own",
+    "match": {
+     "name": [
+      "Oozora Akari"
+     ]
+    },
+    "if": {
+     "oppTurn": true
+    }
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "FLASH"
+    ],
+    "lv": [
+     2
+    ],
+    "once": true,
+    "when": "yourAttack",
+    "cost": {
+     "exhaustOwn": {
+      "kind": "spirit",
+      "match": {
+       "family": [
+        "Idol"
+       ]
+      }
+     }
+    },
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 3000,
+      "to": "pick"
+     }
+    ],
+    "raw": "[LV2] (Your Attack Step) {{Invoke|Flash}} (Once Per Turn) Exhaust one of your \"Idol\" family Spirits ▶ Target one of your Spirits. During this turn, give it +3000 BP."
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-060",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 2,
+      "match": {
+       "name": [
+        "Oozora Akari",
+        "Hikami Sumire",
+        "Shinjou Hinaki"
+       ],
+       "color": "white"
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "[LV1-2] (When Deployed) You can reveal two cards from your decktop. Among them, add a White \"Oozora Akari\"/\"Hikami Sumire\"/\"Shinjou Hinaki\" to the Hand. Return any remaining cards to the deckbottom in any order."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "FLASH"
+    ],
+    "lv": [
+     2
+    ],
+    "once": false,
+    "when": "oppAttack",
+    "cost": {
+     "exhaustOwn": {
+      "kind": "spirit",
+      "match": {
+       "family": [
+        "Idol"
+       ]
+      }
+     }
+    },
+    "actions": [
+     {
+      "do": "TARGET_OPP",
+      "refreshed": true,
+      "costLe": 7,
+      "mark": "noLifeBattle"
+     }
+    ],
+    "raw": "[LV2] (Opposing Attack Step) {{Invoke|Flash}} Exhaust one of your \"Idol\" family Spirits ▶ Target an opposing Cost 7 or less refreshed Spirit. During this battle, your Life can't be reduced by it."
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-061",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 2,
+      "match": {
+       "name": [
+        "Hoshimiya Ichigo",
+        "Kiriya Aoi",
+        "Shibuki Ran"
+       ],
+       "color": "yellow"
+      },
+      "rest": "bottom"
+     }
+    ],
+    "raw": "[LV1-2] (When Deployed) You can reveal two cards from your decktop. Among them, add a Yellow \"Hoshimiya Ichigo\"/\"Kiriya Aoi\"/\"Shibuki Ran\" to the Hand. Return any remaining cards to the deckbottom in any order."
+   },
+   {
+    "trigger": "OPP_REFRESHED",
+    "lv": [
+     2
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    },
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 4000,
+      "to": "pick",
+      "match": {
+       "name": [
+        "Hoshimiya Ichigo",
+        "Kiriya Aoi",
+        "Shibuki Ran"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV2] (Opposing Attack Step) When opposing Spirit refreshes, target one of your \"Hoshimiya Ichigo\"/\"Kiriya Aoi\"/\"Shibuki Ran\". During this turn, give it +4000 BP."
+   }
+  ]
+ },
+ {
+  "id": "26RCB02-062",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "CHOOSE_ONE",
+     "options": [
+      [
+       {
+        "do": "OPP_CORES_TO_RESERVE",
+        "targets": 1,
+        "each": 1,
+        "fighting": true
+       }
+      ],
+      [
+       {
+        "do": "TARGET_OPP",
+        "fighting": true,
+        "soul": true,
+        "need": {
+         "ctrl": [
+          {
+           "n": 1,
+           "type": "Spirit",
+           "name": "Toudou Yurika"
+          }
+         ]
+        },
+        "mark": "soulToReserve"
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "26RCB02-063",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "TARGET_OWN",
+       "op": "fx",
+       "names": [
+        "Toudou Yurika",
+        "Ichinose Kaede",
+        "Kanzaki Mizuki"
+       ],
+       "fx": {
+        "trigger": "DESTROYED",
+        "actions": [
+         {
+          "do": "OPP_CORES_TO_RESERVE",
+          "targets": 1,
+          "each": 1,
+          "soulToo": true
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "BP_TARGET",
+       "n": 2000,
+       "to": "pick"
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "26RCB02-064",
+  "mechanics": [
+   "Soul Magic"
+  ],
+  "fxComplete": true,
+  "soulMagic": "purple",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "OPP_CORES_TO_RESERVE",
+     "targets": 2,
+     "each": 2,
+     "soulToo": true,
+     "costLe": 4,
+     "if": {
+      "ctrl": [
+       {
+        "n": 1,
+        "type": "Spirit",
+        "family": "Idol",
+        "nexus": true
+       },
+       {
+        "n": 1,
+        "type": "Spirit",
+        "name": "Toudou Yurika",
+        "costGe": 4
+       },
+       {
+        "n": 1,
+        "type": "Spirit",
+        "name": "Ichinose Kaede",
+        "costGe": 4
+       },
+       {
+        "n": 1,
+        "type": "Spirit",
+        "name": "Kanzaki Mizuki",
+        "costGe": 4
+       }
+      ]
+     }
+    },
+    {
+     "do": "OPP_CORES_TO_RESERVE",
+     "targets": 2,
+     "each": 1,
+     "soulToo": true,
+     "costLe": 4,
+     "if": {
+      "ctrl": {
+       "n": 1,
+       "type": "Spirit",
+       "family": "Idol",
+       "nexus": true
+      },
+      "not": {
+       "ctrl": [
+        {
+         "n": 1,
+         "type": "Spirit",
+         "name": "Toudou Yurika",
+         "costGe": 4
+        },
+        {
+         "n": 1,
+         "type": "Spirit",
+         "name": "Ichinose Kaede",
+         "costGe": 4
+        },
+        {
+         "n": 1,
+         "type": "Spirit",
+         "name": "Kanzaki Mizuki",
+         "costGe": 4
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "26RCB02-065",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "TARGET_OWN",
+       "op": "fx",
+       "names": [
+        "Kamiya Shion",
+        "Kiriya Aoi"
+       ],
+       "fx": {
+        "trigger": "ALLY_BLOCKED",
+        "self": true,
+        "optional": true,
+        "actions": [
+         {
+          "do": "HEAVY_EXHAUST_OPP",
+          "n": 1
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "BP_TARGET",
+       "n": 2000,
+       "to": "pick"
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "26RCB02-066",
+  "mechanics": [
+   "Soul Magic"
+  ],
+  "fxComplete": true,
+  "soulMagic": "green",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "HEAVY_EXHAUST_OPP",
+     "n": 1,
+     "costLe": 4
+    },
+    {
+     "do": "HEAVY_EXHAUST_OPP",
+     "n": 1,
+     "costLe": 7,
+     "if": {
+      "ctrl": [
+       {
+        "n": 1,
+        "type": "Spirit",
+        "name": "Arisugawa Otome",
+        "costGe": 4
+       },
+       {
+        "n": 1,
+        "type": "Spirit",
+        "name": "Kitaouji Sakura",
+        "costGe": 4
+       },
+       {
+        "n": 1,
+        "type": "Spirit",
+        "name": "Kamiya Shion",
+        "costGe": 4
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "26RCB02-067",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "TARGET_OPP",
+     "attacking": true,
+     "refreshed": true,
+     "costLe": 7,
+     "need": {
+      "ctrl": {
+       "n": 1,
+       "type": "Spirit",
+       "family": "Idol",
+       "nexus": true,
+       "colors": [
+        "white"
+       ]
+      }
+     },
+     "then": {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit"
+     }
+    },
+    {
+     "do": "TARGET_OPP",
+     "attacking": true,
+     "exhausted": true,
+     "costLe": 7,
+     "need": {
+      "ctrl": {
+       "n": 1,
+       "type": "Spirit",
+       "family": "Idol",
+       "nexus": true,
+       "colors": [
+        "white"
+       ]
+      }
+     },
+     "mark": "noLifeBattle"
+    }
+   ]
+  }
+ },
+ {
+  "id": "26RCB02-068",
+  "mechanics": [
+   "Soul Magic"
+  ],
+  "fxComplete": true,
+  "soulMagic": "white",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BOUNCE_OPP",
+     "to": "deckBottom",
+     "kind": "spirit",
+     "costLe": 7,
+     "if": {
+      "ctrl": [
+       {
+        "n": 1,
+        "type": "Spirit",
+        "family": "Idol",
+        "nexus": true,
+        "colors": [
+         "white"
+        ]
+       },
+       {
+        "n": 1,
+        "type": "Spirit",
+        "name": "Oozora Akari",
+        "costGe": 4
+       },
+       {
+        "n": 1,
+        "type": "Spirit",
+        "name": "Hikami Sumire",
+        "costGe": 4
+       },
+       {
+        "n": 1,
+        "type": "Spirit",
+        "name": "Shinjou Hinaki",
+        "costGe": 4
+       }
+      ]
+     }
+    },
+    {
+     "do": "BOUNCE_OPP",
+     "to": "deckBottom",
+     "kind": "spirit",
+     "costLe": 3,
+     "if": {
+      "ctrl": {
+       "n": 1,
+       "type": "Spirit",
+       "family": "Idol",
+       "nexus": true,
+       "colors": [
+        "white"
+       ]
+      },
+      "not": {
+       "ctrl": [
+        {
+         "n": 1,
+         "type": "Spirit",
+         "name": "Oozora Akari",
+         "costGe": 4
+        },
+        {
+         "n": 1,
+         "type": "Spirit",
+         "name": "Hikami Sumire",
+         "costGe": 4
+        },
+        {
+         "n": 1,
+         "type": "Spirit",
+         "name": "Shinjou Hinaki",
+         "costGe": 4
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "26RCB02-069",
+  "mechanics": [
+   "Soul Magic"
+  ],
+  "fxComplete": true,
+  "soulMagic": "yellow",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "TARGET_OWN",
+     "op": "refresh",
+     "names": [
+      "Hoshimiya Ichigo",
+      "Kiriya Aoi",
+      "Shibuki Ran"
+     ],
+     "match": {
+      "familyAll": [
+       "Stage Style"
+      ]
+     },
+     "noAttackLe": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "26RCB02-X01",
+  "mechanics": [
+   "Legacy"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 1
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "soulToo": true,
+      "untilOne": true,
+      "if": {
+       "milledFamily": "Idol"
+      }
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) Discard a card from your decktop. If the discarded card has the \"Idol\" family, target an opposing Spirit. Send cores from it to the Reserve until one core remains on it. (The opponent chooses which cores to send)"
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "if": {
+     "ctrl": {
+      "n": 1,
+      "type": "Spirit",
+      "name": [
+       "Ichinose Kaede",
+       "Kanzaki Mizuki"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "soulToo": true
+     }
+    ],
+    "raw": "[LV2] (When Attacks) If you control any \"Ichinose Kaede\"/\"Kanzaki Mizuki\", target an opposing Spirit. Send a core from it to the Reserve. (The opponent chooses which core to send)"
+   }
+  ],
+  "legacy": true
+ },
+ {
+  "id": "26RCB02-X02",
+  "mechanics": [
+   "Legacy"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "allHave": {
+      "family": "Idol"
+     }
+    },
+    "actions": [
+     {
+      "do": "MILL",
+      "n": 2
+     },
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "color": "purple",
+       "family": [
+        "Idol"
+       ],
+       "type": "Spirit"
+      },
+      "milled": true,
+      "diffName": true
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) If all your Spirits/Nexuses have the \"Idol\" family, discard two cards from your decktop. Then, target a Purple \"Idol\" family Spirit card discarded that has a name different from this Spirit's. Return it to the Hand."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "FLASH"
+    ],
+    "lv": [
+     2
+    ],
+    "once": false,
+    "when": "duringAttackBlock",
+    "actions": [
+     {
+      "do": "TARGET_OPP",
+      "fighting": true,
+      "coresLe": 2,
+      "then": {
+       "do": "DESTROY",
+       "coresLe": 2
+      }
+     }
+    ],
+    "raw": "[LV2] (True Release) (During Attack/Block) {{Invoke|Flash}} Target an opposing attacking/blocking Spirit with two cores or less on it. Destroy it."
+   }
+  ],
+  "trueRelease": true,
+  "legacy": true
+ },
+ {
+  "id": "26RCB02-X03",
+  "mechanics": [
+   "Legacy"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "soulToo": true,
+      "untilOne": true,
+      "costLe": 7
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "soulToo": true,
+      "untilOne": true,
+      "costLe": 7,
+      "if": {
+       "legacyFam": "Idol"
+      }
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "soulToo": true,
+      "untilOne": true,
+      "costLe": 7,
+      "if": {
+       "legacyFam": "Idol"
+      }
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) Target an opposing Cost 7 or less Spirit. Send cores from it to the Reserve until one core remains on it. If any \"Idol\" family card is banished via this Legacy, these occur three times. (The opponent chooses which cores to send)"
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "BLOCK_TAX",
+    "to": "own",
+    "kind": "spiritCore",
+    "match": {
+     "color": "purple",
+     "family": [
+      "Idol"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ],
+  "trueRelease": true,
+  "legacy": true
+ },
+ {
+  "id": "26RCB02-X04",
+  "mechanics": [
+   "Legacy"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 3,
+      "maxSummon": 2,
+      "match": {
+       "color": "green",
+       "family": [
+        "Idol"
+       ],
+       "type": "Spirit"
+      },
+      "diffName": true,
+      "pay": true
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) You can reveal three cards from your decktop. Among them, summon up to two Green \"Idol\" family Spirit cards with a name different from this Spirit's. Return any remaining cards to the deckbottom in any order."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "TARGET_OPP",
+      "nPer": {
+       "per": {
+        "type": "Spirit",
+        "name": [
+         "Arisugawa Otome",
+         "Kitaouji Sakura",
+         "Kamiya Shion"
+        ]
+       },
+       "n": 3
+      },
+      "noSoul": true,
+      "refreshed": true,
+      "then": {
+       "do": "EXHAUST_OPP",
+       "n": 1,
+       "noSoul": true
+      }
+     }
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) You can target an opposing Spirit without (Soul Core) on it for every three \"Arisugawa Otome\"/\"Kitaouji Sakura\"/\"Kamiya Shion\" you control. Exhaust them."
+   }
+  ],
+  "trueRelease": true,
+  "legacy": true
+ },
+ {
+  "id": "26RCB02-X05",
+  "mechanics": [
+   "Legacy"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_MATCHING",
+      "targets": 2,
+      "match": {
+       "name": [
+        "Arisugawa Otome",
+        "Kitaouji Sakura",
+        "Kamiya Shion"
+       ]
+      },
+      "other": true
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) Besides this Spirit, target two of your \"Arisugawa Otome\"/\"Kitaouji Sakura\"/\"Kamiya Shion\". Put one core from the Void to each of them."
+   },
+   {
+    "trigger": "ALLY_SUMMONED",
+    "lv": [
+     2
+    ],
+    "other": true,
+    "match": {
+     "family": [
+      "Idol"
+     ],
+     "type": "Spirit"
+    },
+    "optional": true,
+    "once": true,
+    "sameName": true,
+    "noStack": true,
+    "if": {
+     "oppTurn": false,
+     "ctrl": {
+      "n": 3,
+      "type": "Spirit"
+     }
+    },
+    "actions": [
+     {
+      "do": "EXHAUST_OPP",
+      "n": 1
+     }
+    ],
+    "raw": "[LV2] (True Release) (Your Turn) (CSOPT) Besides this Spirit, when your \"Idol\" family Spirits are summoned, if you control three or more Spirits, you can target an opposing Spirit. Exhaust it."
+   }
+  ],
+  "trueRelease": true,
+  "legacy": true
+ },
+ {
+  "id": "26RCB02-X06",
+  "mechanics": [
+   "Legacy"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "if": {
+     "ctrl": {
+      "n": 1,
+      "type": "Spirit",
+      "exhausted": true
+     }
+    },
+    "actions": [
+     {
+      "do": "HEAVY_EXHAUST_OPP",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) If you control any exhausted Spirit, you can target an opposing Spirit. Heavy exhaust it."
+   },
+   {
+    "trigger": "BATTLE_WIN",
+    "lv": [
+     2
+    ],
+    "attackingOnly": true,
+    "actions": [
+     {
+      "do": "LIFE_TO_RESERVE",
+      "n": 1
+     }
+    ],
+    "raw": "[LV2] (True Release) (During Attack) When only the opposing Spirit is destroyed by comparing BP, send an opposing Life to the Reserve."
+   }
+  ],
+  "trueRelease": true,
+  "legacy": true
+ },
+ {
+  "id": "26RCB02-X07",
+  "mechanics": [
+   "Legacy"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "count": 3,
+      "if": {
+       "ctrl": [
+        {
+         "n": 1,
+         "type": "Spirit",
+         "name": "Hikami Sumire",
+         "costGe": 4
+        },
+        {
+         "n": 1,
+         "type": "Spirit",
+         "name": "Shinjou Hinaki",
+         "costGe": 4
+        }
+       ]
+      }
+     },
+     {
+      "do": "REFRESH_SPIRIT",
+      "if": {
+       "not": {
+        "ctrl": [
+         {
+          "n": 1,
+          "type": "Spirit",
+          "name": "Hikami Sumire",
+          "costGe": 4
+         },
+         {
+          "n": 1,
+          "type": "Spirit",
+          "name": "Shinjou Hinaki",
+          "costGe": 4
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "raw": "[LV1-2] (Your End Step) You can target one of your Spirits. Refresh it. If you control Cost 4 or more \"Hikami Sumire\" and \"Shinjou Hinaki\", target three Spirits instead."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "spirit",
+      "bpLe": 4000,
+      "bpPer": {
+       "n": 2000,
+       "per": {
+        "type": "Spirit",
+        "colors": [
+         "white"
+        ],
+        "state": "exhausted"
+       }
+      }
+     }
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) Target an opposing 4000 BP or less Spirit. Return it to the Hand. For each exhausted White Spirit you control, the targeting BP gets +2000."
+   }
+  ],
+  "trueRelease": true,
+  "legacy": true
+ },
+ {
+  "id": "26RCB02-X08",
+  "mechanics": [
+   "Legacy"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 1,
+      "match": {
+       "family": [
+        "Idol"
+       ]
+      },
+      "rest": "bottom",
+      "peek": true
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "to": "hand",
+      "kind": "any",
+      "bpLe": 6000,
+      "if": {
+       "prev": true
+      }
+     },
+     {
+      "do": "CANT_BE_BLOCKED_BY",
+      "bpGe": 10000,
+      "if": {
+       "selfLvGe": 2,
+       "pickedMatch": {
+        "name": [
+         "Oozora Akari",
+         "Shinjou Hinaki"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "trueRelease": true,
+  "legacy": true
+ },
+ {
+  "id": "26RCB02-X09",
+  "mechanics": [
+   "Legacy"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "if": {
+     "ctrl": {
+      "n": 1,
+      "type": "Spirit",
+      "family": "Idol",
+      "colors": [
+       "white"
+      ],
+      "other": true,
+      "nexus": true
+     }
+    },
+    "actions": [
+     {
+      "do": "TARGET_OPP",
+      "n": 2,
+      "bpLe": 4000,
+      "then": {
+       "do": "BOUNCE_OPP",
+       "to": "deckBottom",
+       "kind": "spirit",
+       "bpLe": 4000
+      }
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) Besides this Spirit, if you control any White \"Idol\" family Spirit/Nexus, target two opposing 4000 BP or less Spirits. Return them to the deckbottom in any order."
+   },
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "TARGET_OWN",
+      "op": "bp",
+      "bp": 2000,
+      "step": true,
+      "n": 3,
+      "match": {
+       "family": [
+        "Idol"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV2] (True Release) (Start of Your Attack Step) Target three of your \"Idol\" family Spirits. During this step, they gain +2000 BP."
+   }
+  ],
+  "trueRelease": true,
+  "legacy": true
+ },
+ {
+  "id": "26RCB02-X10",
+  "mechanics": [
+   "Legacy"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "START_ATTACK",
+    "lv": [
+     1,
+     2
+    ],
+    "noStack": true,
+    "actions": [
+     {
+      "do": "TARGET_OWN",
+      "op": "fx",
+      "names": [
+       "Hoshimiya Ichigo",
+       "Kiriya Aoi",
+       "Shibuki Ran"
+      ],
+      "fx": {
+       "trigger": "OPP_DIED",
+       "match": {
+        "bpLe": 6000
+       },
+       "once": true,
+       "if": {
+        "selfAttacking": true
+       },
+       "actions": [
+        {
+         "do": "REFRESH_SPIRIT",
+         "self": true
+        }
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1-2] (Start of Your Attack Step) (Can't Stack) Target your \"Hoshimiya Ichigo\" and \"Kiriya Aoi\" and \"Shibuki Ran\", one of each. During this turn, give them: \" (During Attack) (Once Per Turn) When opposing 6000 BP or less Spirits are destroyed, refresh this Spirit.\""
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "self": true,
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "self": true
+     }
+    ],
+    "raw": "[LV2] (True Release) (During Attack) (Once Per Turn) When this Spirit reduces the opposing Life, refresh this Spirit."
+   }
+  ],
+  "trueRelease": true,
+  "legacy": true
+ },
+ {
+  "id": "26RCB02-X11",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "name": [
+        "Hoshimiya Ichigo",
+        "Shibuki Ran"
+       ]
+      },
+      "rest": "bottom",
+      "also": {
+       "color": "yellow",
+       "family": [
+        "Idol"
+       ],
+       "type": "Magic"
+      }
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) You can reveal three cards from your decktop. Among them, add a \"Hoshimiya Ichigo\"/\"Shibuki Ran\", and a Yellow \"Idol\" family Magic card to the Hand. Return any remaining cards to the deckbottom in any order."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "TARGET_OPP",
+      "nPer": {
+       "per": {
+        "type": "Spirit",
+        "colors": [
+         "yellow"
+        ],
+        "family": "Idol"
+       },
+       "n": 3
+      },
+      "mark": "noBlockBattle"
+     }
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) For every three Yellow \"Idol\" family Spirits you control, target an opposing Spirit. During this battle, they can't block."
+   }
+  ],
+  "trueRelease": true
+ },
+ {
+  "id": "26RCB02-X12",
+  "mechanics": [
+   "Legacy"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 3000,
+      "zeroDestroy": true,
+      "targets": 2
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) Target two opposing Spirits. During this turn, give them -3000 BP. Then, if they have 0 BP, destroy them."
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     2
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 2000,
+      "zeroDestroy": true,
+      "targets": 2
+     }
+    ],
+    "raw": "[LV2] (True Release) (During Attack) When this Spirit reduces the opposing Life, target two opposing Spirits. During this turn, give them -2000 BP. Then, if they have 0 BP, destroy them."
+   }
+  ],
+  "trueRelease": true,
+  "legacy": true
+ }
+]

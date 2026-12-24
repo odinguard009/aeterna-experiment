@@ -780,7 +780,8 @@
       "do": "EXHAUST_OPP",
       "n": 2
      }
-    ]
+    ],
+    "raw": "[LV1-2] (During Attack) When blocked, you can target two opposing Spirits. Exhaust them."
    },
    {
     "trigger": "ALLY_LIFE_HIT",
@@ -803,7 +804,8 @@
        }
       ]
      }
-    ]
+    ],
+    "raw": "[LV2] (During Attack) When this Spirit's attack reduces the opposing Life, if you pay two costs, the opponent returns a card from their Hand to the deckbottom."
    }
   ]
  },
@@ -1306,14 +1308,15 @@
     "optional": true,
     "actions": [
      {
-      "do": "REVEAL_SUMMON",
+      "do": "REVEAL_DEPLOY",
       "n": 2,
-      "count": 1,
       "match": {
+       "type": "Spirit",
        "team": "Blue Beat",
        "costLe": 5
       },
-      "diffName": true
+      "diffName": true,
+      "pay": true
      }
     ],
     "raw": "[LV2] (When Attacks) If (Soul Core) is in your Reserve, you can reveal two cards from your decktop. Among them, you can summon one Cost 5 or less Blue Beat Spirit card with a card name different from this Spirit's. Return any remaining cards to the deckbottom in any order."
@@ -2632,7 +2635,8 @@
        "type": "Spirit",
        "team": "Blue Beat",
        "costLe": 5
-      }
+      },
+      "pay": true
      }
     ],
     "raw": "[LV1-2] (When Attacks) If (Soul Core) is in your Reserve, you can reveal three cards from your decktop. Among them, summon up to two Cost 5 or less Blue Beat Spirit cards. Return any remaining cards to the deckbottom in any order."

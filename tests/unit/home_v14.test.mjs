@@ -7,10 +7,13 @@ let ctx, page;
 after(async () => { if (ctx) await ctx.close(); await closeBrowser(); });
 const open = async (vp) => { ctx = await (await getBrowser()).newContext(vp); page = await ctx.newPage(); await page.goto(GAME_URL); await page.waitForFunction(() => !!window.BS); };
 
-test('HM1 Card of the Day is stable within a day, changes the next day and opens the card', async () => {
+test('HM1 Card of the Day changes at 00:00, 08:00 and 16:00 local time, counts down, and opens the card', async () => {
   await open({ viewport: { width: 1366, height: 768 } });
-  const r = await page.evaluate(() => { const d = new Date(Date.UTC(2026, 9, 26, 3)), e = new Date(Date.UTC(2026, 9, 26, 20)), f = new Date(Date.UTC(2026, 9, 27, 3)); return [BS.cardOfDay(d) === BS.cardOfDay(e), BS.cardOfDay(d) !== BS.cardOfDay(f), !!CARDS[BS.cardOfDay()]]; });
-  assert.deepEqual(r, [true, true, true]);
+  const r = await page.evaluate(() => { const at = (h, m = 0, s = 0, day = 26) => BS.cardOfDay(new Date(2026, 9, day, h, m, s));
+    return [at(0) === at(7, 59, 59), at(8) === at(15, 59, 59), at(16) === at(23, 59, 59), new Set([at(0), at(8), at(16), at(0, 0, 0, 27)]).size, !!CARDS[BS.cardOfDay()]]; });
+  assert.deepEqual(r, [true, true, true, 4, true]);
+  const t0 = await page.locator('#cd').textContent(); assert.match(t0, /^0[0-8]:\d\d:\d\d$/);
+  await page.waitForFunction(t => document.getElementById('cd').textContent !== t, t0, { timeout: 5000 });
   await page.click('#cotd .cfw'); await page.waitForSelector('#view-card.active');   // v0.141.0: the card opens its page, like the mockup
   assert.equal(await page.locator('#cotd [data-a="dbcard"]').count(), 1); await page.evaluate(() => BS.switchView('view-lobby'));
 });

@@ -85,7 +85,7 @@ async function doBattleInner(attKey, att) {
     await flushBursts();
     return;
   }
-  const shield = (D.symShield && D.symShield.turn === G.turnNo && (D.symShield.b == null || D.symShield.b === G.battleNo) && (D.symShield.printed ? !fxNoText(CARDS[att.id]) : attackSymbols(att) >= D.symShield.ge)) || (att.lifeShield && att.lifeShield.turn === G.turnNo && att.lifeShield.key === D.key) || attackLifeLocked(att) || (D.costShield && D.costShield.turn === G.turnNo && CARDS[att.id].cost >= D.costShield.ge) || (D.coreShield && D.coreShield.turn === G.turnNo && (D.coreShield.b == null || D.coreShield.b === G.battleNo) && (D.coreShield.brave ? !!att.brave : D.coreShield.ge ? totalCores(att) >= D.coreShield.ge : totalCores(att) === D.coreShield.cores));      // v0.199 LIFE_CORE_SHIELD      // v0.186 NO_ATTACK_LIFE      // v0.89 S1 LIFE_SHIELD: "your Life can't be reduced by its attack"
+  const shield = (D.symShield && D.symShield.turn === G.turnNo && (D.symShield.b == null || D.symShield.b === G.battleNo) && (D.symShield.printed ? !fxNoText(CARDS[att.id]) : attackSymbols(att) >= D.symShield.ge)) || (att.lifeShield && att.lifeShield.turn === G.turnNo && att.lifeShield.key === D.key && (att.lifeShield.b == null || att.lifeShield.b === G.battleNo)) || attackLifeLocked(att) || (D.costShield && D.costShield.turn === G.turnNo && CARDS[att.id].cost >= D.costShield.ge) || (D.coreShield && D.coreShield.turn === G.turnNo && (D.coreShield.b == null || D.coreShield.b === G.battleNo) && (D.coreShield.brave ? !!att.brave : D.coreShield.ge ? totalCores(att) >= D.coreShield.ge : totalCores(att) === D.coreShield.cores));      // v0.199 LIFE_CORE_SHIELD      // v0.186 NO_ATTACK_LIFE      // v0.89 S1 LIFE_SHIELD: "your Life can't be reduced by its attack"
   const bedSave = !shield && await lifeBedSave(D, A, att);      // v525 STATIC LIFE_BED_SAVE
   const lifePlus = (() => { if (!A) return 0; let n = 0; const oppp = D;      // v222 STATIC LIFE_HIT_PLUS
     for (const f of fieldList(A)) { const L = lvNo(f); for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'LIFE_HIT_PLUS'
@@ -218,8 +218,10 @@ async function flushBursts() {                         // queued Bursts and even
     } else if (ev.type === 'REMOVED') {
       { const q = G.p[other(ev.key)]; if (q.burst && CARDS[q.burst.id].burst && CARDS[q.burst.id].burst.also && CARDS[q.burst.id].burst.also.when === 'OPP_REMOVED') G.burstQ.push({ key: q.key, when: 'OPP_REMOVED' }); }      // v497 "When cards are put onto the opposing Removed Zone, you can immediately activate this set card"
       await fireFx(G.p[other(ev.key)], 'OPP_REMOVED', null, {});
+    } else if (ev.type === 'OPP_REFRESHED') {
+      await fireFx(G.p[other(ev.key)], 'OPP_REFRESHED', null, { subject: ev.inst });      // 02zb
     } else if (ev.type === 'FXKILL') {
-      await fireFx(G.p[ev.key], 'OPP_DESTROYED_FX', null, { bp: ev.bp, fxSrc: ev.src });
+      await fireFx(G.p[ev.key], 'OPP_DESTROYED_FX', null, { bp: ev.bp, fxSrc: ev.src, depl: !!ev.depl });
     } else if (ev.type === 'DIED') {
       await fireFx(G.p[ev.key], 'ALLY_DIED', null, { subject: ev.inst, byBattle: !!ev.byBattle, byOpp: !!ev.byOpp });
       await fireFxBoth([G.p.player, G.p.opponent].map(q => ({ owner: q, trigger: 'SPIRIT_DIED', src: null, ctx: { subject: ev.inst, byBattle: !!ev.byBattle } })));      // v240 "when any Spirit is destroyed"      // v191 byBattle: "destroyed via BP comparison"

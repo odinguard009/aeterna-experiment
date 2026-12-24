@@ -1,0 +1,19 @@
+# Blue: Stormland (Anime Starter 26RSD11)
+# Source: https://www.battlespirits.com/product/starter/starter-26rsd11.php (fetched 2026-12-24)
+# 40 cards as published.
+3 26RSD11-001   # Lycoperun
+3 26RSD11-002   # Scut-Worm
+3 26RSD11-003   # Bobblue
+3 26RSD11-004   # Ceram-Byceeda
+2 26RSD11-005   # Dill-Smash
+2 26RSD11-006   # Amorpho-Venus
+2 26RSD11-007   # Tricorn Atlas
+3 26RSD11-008   # Scissors Rhaelus
+2 26RSD11-X01   # The CherryTreeDivinePrincess Selvaris
+2 26RSD11-X02   # The ConqueringMasterSwordsman Carvajal-Grub
+2 26RSD11-009   # The Temple of Avarice
+3 26RSD11-010   # The Cherry Tree Barrier
+2 26RBS01-107   # The Seed-Showering Giant Tree
+3 26RSD11-011   # Flower Telling
+3 26RSD11-012   # Leaves Dagger
+2 26RSD06-013   # Stem Lance

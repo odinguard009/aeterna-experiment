@@ -16,8 +16,8 @@ const recipes = () => readdirSync(join(ROOT, 'data/decks')).filter(f => /^standa
   return { f, id: 'std' + /26rsd(\d\d)/.exec(f)[1], rec };
 });
 
-test('S97-1 the ten Standard starters are in PREBUILT with the full official recipe (40 cards each)', async () => {
-  const r = recipes(); assert.equal(r.length, 10);
+test('S97-1 the twelve Standard starters are in PREBUILT with the full official recipe (40 cards each)', async () => {
+  const r = recipes(); assert.equal(r.length, 12);
   const got = await ev(() => BS.PREBUILT.filter(d => d.kind === 'starter' && d.format === 'standard').map(d => [d.id, d.recipe]));
   assert.deepEqual(got.map(x => x[0]), r.map(x => x.id));
   for (const [i, [, rec]] of got.entries()) { assert.deepEqual(rec, r[i].rec, r[i].f); assert.equal(Object.values(rec).reduce((a, b) => a + b, 0), 40, r[i].f); }

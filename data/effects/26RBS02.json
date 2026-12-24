@@ -3534,7 +3534,8 @@
       "targets": 2,
       "each": 1
      }
-    ]
+    ],
+    "raw": "[LV2] (During Attack) When blocked, target two opposing Spirits. Send one core each from them to the Reserve. (The opponent choses which cores to send)"
    }
   ]
  },
@@ -3562,7 +3563,8 @@
       "each": 1,
       "if": {
        "prev": true
-      }
+      },
+      "soulToo": true
      }
     ],
     "raw": "[LV1-2] (When Summoned) You can target one of your Spirits with When Destroyed effects. Destroy it. If you've done so, target an opposing Spirit. Send a core from it to the Reserve. (The opponent chooses which cores to send)"
@@ -3617,7 +3619,8 @@
       "eachLegacy": true,
       "if": {
        "prev": true
-      }
+      },
+      "soulToo": true
      }
     ],
     "raw": "[LV1-2] (When Summoned) You can target one of your Spirits. Destroy it. If you've done so, target an opposing Spirit. Send a core from it to the Reserve. For each EX symbol banished via this Legacy, send +1 core. (The opponent chooses which cores to send)"

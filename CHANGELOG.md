@@ -4,6 +4,19 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.270.0
+- **Three newest Standard sets added: 26RSD11, 26RSD12 and 26RCB02 (113 cards, all with their effects).** Stats were compared with the official card pages, effects with the official Japanese text, and a second reader checked every card. 26RSD12 and 26RCB02 go on sale on 2026-12-26. Complete cards: 3,357 -> 3,470.
+- **Six ready-made decks**: the starter decks 26RSD11 and 26RSD12 and the four official 26RCB02 recipes (40 cards each, legal in Standard).
+- **Card Of The Day changes every 8 hours** (00:00, 08:00 and 16:00 on your device's clock), with a running countdown.
+- **Fix:** 26RDB01-039, 26RDB01-X06 and BS16-078 summoned for free; the cost is paid now, as the official Q&A says. Two Spirits summoned by one effect are paid at the same time, so neither lowers the cost of the other.
+- **Fix:** on 18 older cards the opponent chooses which core leaves; the Soul Core can now go when it is the only core left.
+- **Fix:** effects with a fixed or fully reduced summon cost ask only for that cost, not for the full one. An activated When Summoned effect that says "you can" can be declined.
+- **Fix:** when a Spirit summoned from revealed cards also reveals cards, the remaining cards of the first reveal are no longer lost.
+- `tools/missing_sets.py` lists official Standard sets that are not in the game.
+- Known simplification: 26RCB02-053 LV2 ("can't be targeted by opposing Magic") is run as "unaffected by opposing Magic".
+- Checked: 54 tests for the new sets; 144 effects run once by force without an error (13 changed nothing on that board); 76 CPU matches ran to the end, 36 of them with the new decks. Nothing was tested on a real phone, and the CPU was not tuned for the new cards.
+- Revert: revert this release's merge commit.
+
 ## v0.269.0
 - **Printed symbols fixed on 2,081 cards (549 of them marked complete).** Most of these cards had 0 symbols in the game: their attacks took no Life and they did not reduce costs. The first data import had missed one way the wiki writes its icons. Colours (379 cards) and reduction icons (553 cards) were corrected in the same way. The colour reduction icons agree with the official list for all 8,628 cards that are on it; the symbols come from the wiki and were compared with a few card pictures only. 39 cards whose wiki entries disagree were left as they are.
 - **Effects and timing** of the complete cards were compared with the official Japanese text: levels, "once per turn" limits, exhaust events, Rush symbols, Core Charge targets. Where a printed effect does not fully run, the card is marked partial again. Complete cards: 3,398 -> 3,357.

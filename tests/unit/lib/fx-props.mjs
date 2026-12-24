@@ -400,6 +400,21 @@ function simple(card, a) {
   }
 }
 
+/* v0.270.0 shapes: this Spirit refreshes itself; core removal that may take the Soul Core; +BP for your matching Spirits */
+function extraCase(card, a) {
+  if (a.do === 'REFRESH_SPIRIT' && a.self === true && only(a, ['self']) && card.type === 'Spirit') return { onField: true, body: `const o = sp(${J(FILL)}, P, 1); src.exhausted = true; o.exhausted = true; await run(src, RA); return !src.exhausted && o.exhausted ? '' : 'self exhausted ' + src.exhausted + ', other ' + o.exhausted;` };
+  if (a.do === 'OPP_CORES_TO_RESERVE' && a.soulToo && only(a, ['soulToo', 'targets', 'each', 'costLe', 'coresLe', 'untilOne', 'exhaustedOnly'])) {
+    const T = a.costLe != null ? sid(a.costLe, 1000) : FILL;
+    return { fix: a.costLe != null ? [{ cost: a.costLe, bp: 1000 }, { cost: a.costLe + 1, bp: 1000 }] : [], body: `const mk = (id, n) => { const i = sp(id, O, n); i.soul = true; i.exhausted = ${a.exhaustedOnly ? 'true' : 'false'}; return i; };
+      ${a.costLe != null ? `const out = mk(${J(sid(a.costLe + 1, 1000))}, 1);` : 'const out = null;'} const L = []; for (let j = 0; j < A.targets; j++) L.push(mk(${J(T)}, A.untilOne ? 2 : A.each - 1));
+      await run(src, RA); if (out && (out.cores !== 1 || !out.soul)) return 'a Spirit outside the filter lost a core';
+      return A.untilOne ? (L.every(x => x.cores === 0 && x.soul) ? '' : 'the Soul Core has to be the last core') : L.every(x => gone(x)) && O.reserve.soul ? '' : 'the Soul Core stayed';` };
+  }
+  if (a.do === 'TARGET_OWN' && a.op === 'bp' && a.match && okMatch(a.match) && a.match.type !== 'Nexus' && only(a, ['op', 'bp', 'match', 'n', 'step'])) return { fix: [{ m: a.match }], body: `const L = []; for (let j = 0; j < (A.n || 1) + 1; j++) L.push(sp(${J(mid(a.match))}, P, 1)); const b = L.map(x => BS.bpOf(x)); await run(src, RA);
+      const up = L.filter((x, j) => BS.bpOf(x) === b[j] + A.bp).length; return up === (A.n || 1) ? '' : up + ' Spirits got the BP';` };
+  return null;
+}
+
 /** The generated case for one action of a card: { name, fix, onField, body } or { skip: shape }. */
 export function caseFor(card, ei, ai, a) {
   let r;
@@ -409,7 +424,7 @@ export function caseFor(card, ei, ai, a) {
   else if (a.do === 'HEAVY_EXHAUST_OPP') r = exhaustCase(a, true);
   else if (a.do === 'BOUNCE_OPP') r = bounceCase(a);
   else if (a.do === 'BP_MINUS') r = bpMinusCase(a);
-  else r = simple(card, a);
+  else r = extraCase(card, a) || simple(card, a);
   if (!r) return { skip: shapeOf(a), id: card.id };
   const A = Object.fromEntries(Object.entries(a).filter(([k]) => k !== 'if'));
   return { name: `${card.id} e${ei}.a${ai} ${shapeOf(a)}`, id: card.id, fix: r.fix || [], onField: !!r.onField,

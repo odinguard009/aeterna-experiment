@@ -1,0 +1,18 @@
+# Official ready deck: Soleil (26RCB02)
+# Source: https://www.battlespirits.com/feature/structure/26RCB02/deck_02.php (fetched 2026-12-24)
+# 40 cards as published; Key Spirit 26RCB02-X10.
+2 26RCB02-052   # ［Sunshine Coord］Hoshimiya Ichigo
+3 26RCB02-054   # ［Sunset Coord］Shibuki Ran
+3 26RCB02-X10   # ［Star Festival Coord］Hoshimiya Ichigo
+3 26RCB02-X11   # ［Kaleido Mirror Coord］Kiriya Aoi
+3 26RCB02-X12   # ［Multicolor Halter Coord］Shibuki Ran
+3 26RSD12-003   # ［Starlight Academy Uniform］Kiriya Aoi
+3 26RSD12-X01   # ［Aurora Kiss Coord］Hoshimiya Ichigo
+1 26RSD12-X02   # ［Milky Way Cosmic Coord］Kiriya Aoi
+3 26RSD12-X03   # ［Rose Bonbon Coord］Shibuki Ran
+3 26RCB02-061   # Soleil
+3 26RSD12-012   # Mitsuishi Orihime
+3 26RSD12-013   # STAR ANIS
+3 26RCB02-069   # Soleil Rising!
+1 26RSD12-015   # Shipboard Finale ☆
+3 26RSD12-014   # STAR ANIS, Start!

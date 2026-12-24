@@ -57,9 +57,9 @@ Object.assign(FX_ACTIONS, {
     can: c => c.opp.deck.length > 0,
     run: async (c, a) => {
       const n = a.n === 'lv' ? (fieldList(c.p).includes(c.src) ? lvNo(c.src) : 0) : a.perKeyword ? a.n * c.p.spirits.filter(x => cardHasKeyword(CARDS[x.id], a.perKeyword)).length : a.n;
-      const top = c.opp.deck.splice(0, Math.min(n, c.opp.deck.length)); if (!top.length) { c.ctx.did = false; return; }
+      const top = c.opp.deck.splice(0, Math.min(n > 0 ? n + millOppPlus(c.p, c.src) : n, c.opp.deck.length)); if (!top.length) { c.ctx.did = false; return; }
       for (const x of top) c.opp.trash.push(x);
-      c.ctx.crushed = top;
+      c.ctx.crushed = top; turnNote(c.p, 'milled', c.src);
       log(`${_nmK(c)}: Crush discards ${top.length} card${top.length === 1 ? '' : 's'} from ${poss(c.opp)} Deck (${top.map(x => CARDS[x.id].name).join(', ')}).`);
       io.view({ type: 'board' });
     } },
@@ -72,7 +72,7 @@ Object.assign(FX_ACTIONS, {
     run: async (c) => {
       c.ctx.utHit = false; c.ctx.utCost = 0;
       const x = c.opp.deck.shift(); if (!x) { c.ctx.did = false; log(`${_nmK(c)}: Ultimate Trigger - the opposing deck is empty, no hit.`); return; }
-      c.opp.trash.push(x);
+      c.opp.trash.push(x); turnNote(c.p, 'milled', c.src);
       const k = CARDS[x.id], hit = k.cost < CARDS[c.src.id].cost;
       c.ctx.utHit = hit; c.ctx.utCost = k.cost; c.ctx.did = hit;
       log(`${_nmK(c)}: Ultimate Trigger sends ${k.name} (cost ${k.cost}) from ${poss(c.opp)} Deck to the Trash - ${hit ? 'hit!' : 'no hit.'}`);

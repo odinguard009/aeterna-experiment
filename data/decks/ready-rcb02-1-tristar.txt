@@ -1,0 +1,17 @@
+# Official ready deck: Tristar (26RCB02)
+# Source: https://www.battlespirits.com/feature/structure/26RCB02/deck_01.php (fetched 2026-12-24)
+# 40 cards as published; Key Spirit 26RCB02-X01.
+3 26RCB02-002   # ［Block Check Coord］Toudou Yurika
+3 26RCB02-003   # ［Cyan Trio Coord］Toudou Yurika
+3 26RCB02-004   # ［Starlight Academy Uniform］Ichinose Kaede
+3 26RCB02-006   # ［Yellow Trio Coord］Ichinose Kaede
+3 26RCB02-007   # ［Starlight Academy Uniform］Kanzaki Mizuki
+2 26RCB02-008   # ［Party Queen Coord］Kanzaki Mizuki
+2 26RCB02-009   # ［Magenta Trio Coord］Kanzaki Mizuki
+3 26RCB02-X01   # ［Goth Magic Coord］Toudou Yurika
+3 26RCB02-X02   # ［Pierrot Carnival Coord］Ichinose Kaede
+3 26RCB02-X03   # ［Royal Moon Coord］Kanzaki Mizuki
+3 26RCB02-055   # Tsukikage Honoka
+3 26RCB02-056   # Tristar
+3 26RCB02-062   # I'll Drink Your Blood
+3 26RCB02-064   # Tristar Take Off ☆

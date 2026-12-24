@@ -98331,6 +98331,488 @@
   "M_OPTIONAL",
   "S1_ALL_HAVE"
  ],
+ "26RCB02-001": [],
+ "26RCB02-002": [
+  "T_SUMMONED",
+  "A_REVEAL_DECK",
+  "C_LEVEL",
+  "M_OPTIONAL",
+  "A_REVEAL_ADD"
+ ],
+ "26RCB02-003": [
+  "T_ATTACKS",
+  "A_REFRESH",
+  "C_CONTROL",
+  "C_LEVEL"
+ ],
+ "26RCB02-004": [
+  "A_EXHAUST",
+  "C_LEVEL",
+  "T_DESTROYED"
+ ],
+ "26RCB02-005": [
+  "T_SUMMONED",
+  "C_CONTROL"
+ ],
+ "26RCB02-006": [
+  "T_SUMMONED",
+  "A_EXHAUST",
+  "C_OPP_TURN",
+  "C_LEVEL",
+  "M_OPTIONAL"
+ ],
+ "26RCB02-007": [
+  "A_BP_PLUS",
+  "T_DESTROYED"
+ ],
+ "26RCB02-008": [
+  "T_SUMMONED",
+  "A_EXHAUST",
+  "C_CONTROL"
+ ],
+ "26RCB02-009": [
+  "T_SUMMONED",
+  "A_EXHAUST",
+  "C_LEVEL",
+  "K_STANDARD_INVOKE"
+ ],
+ "26RCB02-010": [],
+ "26RCB02-011": [
+  "A_BP_PLUS",
+  "A_EXHAUST",
+  "C_LEVEL",
+  "M_OPTIONAL",
+  "M_UNSTACKABLE",
+  "F_OTHER_NOSTACK"
+ ],
+ "26RCB02-012": [
+  "T_SUMMONED",
+  "A_BP_PLUS"
+ ],
+ "26RCB02-013": [
+  "T_SUMMONED",
+  "T_ALLY_LIFE_HIT",
+  "A_EXHAUST",
+  "C_LEVEL",
+  "M_OPTIONAL"
+ ],
+ "26RCB02-014": [
+  "T_SUMMONED",
+  "A_BP_PLUS"
+ ],
+ "26RCB02-015": [
+  "T_SUMMONED",
+  "T_ALLY_LIFE_HIT",
+  "C_LEVEL",
+  "M_OPTIONAL"
+ ],
+ "26RCB02-016": [
+  "A_REVEAL_DECK",
+  "T_DESTROYED",
+  "M_OPTIONAL",
+  "A_REVEAL_ADD"
+ ],
+ "26RCB02-017": [
+  "T_SUMMONED",
+  "A_VOID",
+  "S1_ALL_HAVE"
+ ],
+ "26RCB02-018": [
+  "T_SUMMONED",
+  "C_CONTROL"
+ ],
+ "26RCB02-019": [
+  "T_SUMMONED",
+  "A_EXHAUST",
+  "C_LEVEL",
+  "M_OPTIONAL",
+  "K_STANDARD_INVOKE"
+ ],
+ "26RCB02-020": [],
+ "26RCB02-021": [
+  "A_BP_PLUS",
+  "C_OPP_TURN",
+  "C_LEVEL"
+ ],
+ "26RCB02-022": [
+  "T_SUMMONED",
+  "A_BP_PLUS",
+  "A_VOID",
+  "C_CONTROL",
+  "C_LEVEL"
+ ],
+ "26RCB02-023": [
+  "A_EXHAUST",
+  "T_DESTROYED",
+  "M_OPTIONAL"
+ ],
+ "26RCB02-024": [
+  "T_SUMMONED",
+  "A_REFRESH",
+  "A_EXHAUST",
+  "C_LEVEL"
+ ],
+ "26RCB02-025": [
+  "T_ATTACKS",
+  "A_BP_PLUS",
+  "A_EXHAUST",
+  "C_LEVEL",
+  "M_OPTIONAL"
+ ],
+ "26RCB02-026": [
+  "T_SUMMONED",
+  "T_ATTACKS",
+  "A_EXHAUST",
+  "C_LEVEL",
+  "M_OPTIONAL"
+ ],
+ "26RCB02-027": [
+  "T_SUMMONED",
+  "C_LEVEL",
+  "M_OPTIONAL"
+ ],
+ "26RCB02-028": [
+  "T_SUMMONED",
+  "A_BP_PLUS",
+  "A_REFRESH",
+  "A_EXHAUST",
+  "C_LEVEL"
+ ],
+ "26RCB02-029": [
+  "A_BP_PLUS",
+  "C_LEVEL"
+ ],
+ "26RCB02-030": [
+  "T_SUMMONED",
+  "T_ATTACKS",
+  "A_BP_PLUS",
+  "C_LEVEL"
+ ],
+ "26RCB02-031": [
+  "T_SUMMONED",
+  "A_BP_PLUS",
+  "A_EXHAUST",
+  "M_OPTIONAL",
+  "M_THEN"
+ ],
+ "26RCB02-032": [
+  "T_SUMMONED",
+  "A_BP_PLUS",
+  "A_REFRESH",
+  "A_EXHAUST",
+  "C_LEVEL",
+  "M_UNSTACKABLE",
+  "F_OTHER_NOSTACK"
+ ],
+ "26RCB02-033": [
+  "T_ATTACKS",
+  "A_BP_PLUS",
+  "C_LEVEL"
+ ],
+ "26RCB02-034": [
+  "T_SUMMONED",
+  "A_VOID",
+  "S1_ALL_HAVE"
+ ],
+ "26RCB02-035": [
+  "T_SUMMONED",
+  "A_BP_PLUS",
+  "A_REFRESH",
+  "A_EXHAUST",
+  "C_LEVEL",
+  "K_STANDARD_INVOKE"
+ ],
+ "26RCB02-036": [
+  "T_SUMMONED",
+  "A_BANISH",
+  "C_CONTROL",
+  "C_LEVEL",
+  "M_OPTIONAL",
+  "M_UNSTACKABLE",
+  "F_OTHER_NOSTACK"
+ ],
+ "26RCB02-037": [],
+ "26RCB02-038": [
+  "T_SUMMONED",
+  "A_EXHAUST",
+  "C_LEVEL",
+  "M_OPTIONAL",
+  "K_STANDARD_INVOKE"
+ ],
+ "26RCB02-039": [
+  "T_SUMMONED",
+  "A_REFRESH",
+  "A_REVEAL_DECK",
+  "C_OPP_TURN",
+  "C_LEVEL",
+  "M_OPTIONAL",
+  "A_REVEAL_ADD"
+ ],
+ "26RCB02-040": [
+  "A_BP_PLUS",
+  "A_REFRESH",
+  "C_LEVEL",
+  "T_BLOCKS",
+  "M_OPTIONAL"
+ ],
+ "26RCB02-041": [
+  "T_SUMMONED",
+  "A_EXHAUST",
+  "C_CONTROL",
+  "C_LEVEL",
+  "K_STANDARD_INVOKE"
+ ],
+ "26RCB02-042": [
+  "T_SUMMONED",
+  "A_BP_PLUS",
+  "C_CONTROL",
+  "C_LEVEL",
+  "M_UNSTACKABLE",
+  "F_OTHER_NOSTACK"
+ ],
+ "26RCB02-043": [
+  "T_SUMMONED",
+  "A_VOID",
+  "C_CONTROL"
+ ],
+ "26RCB02-044": [
+  "T_ATTACKS",
+  "A_BP_PLUS",
+  "C_LEVEL",
+  "M_OPTIONAL",
+  "M_UNSTACKABLE",
+  "F_OTHER_NOSTACK"
+ ],
+ "26RCB02-045": [
+  "T_SUMMONED",
+  "A_BP_PLUS",
+  "M_REPLACEMENT"
+ ],
+ "26RCB02-046": [
+  "T_ALLY_LIFE_HIT",
+  "A_REFRESH",
+  "A_VOID",
+  "A_EXHAUST",
+  "C_LIFE",
+  "C_LEVEL",
+  "M_THEN",
+  "K_STANDARD_INVOKE"
+ ],
+ "26RCB02-047": [
+  "T_SUMMONED"
+ ],
+ "26RCB02-048": [
+  "T_SUMMONED",
+  "A_EXHAUST",
+  "C_LEVEL",
+  "M_OPTIONAL"
+ ],
+ "26RCB02-049": [
+  "C_LEVEL",
+  "M_OPTIONAL",
+  "K_STANDARD_INVOKE"
+ ],
+ "26RCB02-050": [
+  "T_SUMMONED",
+  "A_BP_PLUS",
+  "A_REVEAL_DECK",
+  "C_CONTROL",
+  "C_LEVEL",
+  "M_OPTIONAL"
+ ],
+ "26RCB02-051": [
+  "T_ALLY_BLOCKED",
+  "A_REFRESH",
+  "C_LEVEL"
+ ],
+ "26RCB02-052": [
+  "T_START_ATTACK",
+  "A_BP_PLUS",
+  "A_REFRESH",
+  "C_LEVEL",
+  "M_OPTIONAL"
+ ],
+ "26RCB02-053": [
+  "T_SUMMONED",
+  "C_LEVEL"
+ ],
+ "26RCB02-054": [
+  "T_SUMMONED",
+  "C_CONTROL",
+  "C_LEVEL",
+  "T_BLOCKS",
+  "M_THEN",
+  "M_REPLACEMENT",
+  "A_BP_MINUS"
+ ],
+ "26RCB02-055": [
+  "T_ALLY_BLOCKED",
+  "A_BP_PLUS",
+  "C_LEVEL"
+ ],
+ "26RCB02-056": [
+  "C_OPP_TURN",
+  "C_LEVEL",
+  "M_OPTIONAL"
+ ],
+ "26RCB02-057": [
+  "A_BP_PLUS",
+  "A_REFRESH",
+  "A_EXHAUST",
+  "C_OPP_TURN",
+  "C_LEVEL",
+  "M_OPTIONAL"
+ ],
+ "26RCB02-058": [
+  "T_START_ATTACK",
+  "A_BP_PLUS",
+  "C_LEVEL",
+  "M_OPTIONAL",
+  "M_UNSTACKABLE",
+  "F_OTHER_NOSTACK"
+ ],
+ "26RCB02-059": [
+  "A_BP_PLUS",
+  "A_EXHAUST",
+  "C_OPP_TURN",
+  "C_LEVEL",
+  "K_STANDARD_INVOKE"
+ ],
+ "26RCB02-060": [
+  "A_REFRESH",
+  "A_EXHAUST",
+  "C_LEVEL",
+  "M_OPTIONAL",
+  "K_STANDARD_INVOKE"
+ ],
+ "26RCB02-061": [
+  "A_BP_PLUS",
+  "A_REFRESH",
+  "C_LEVEL",
+  "M_OPTIONAL"
+ ],
+ "26RCB02-062": [
+  "C_CONTROL"
+ ],
+ "26RCB02-063": [
+  "A_BP_PLUS",
+  "T_DESTROYED"
+ ],
+ "26RCB02-064": [
+  "A_CORE_TO_SELF",
+  "K_STANDARD_SUCCESSION"
+ ],
+ "26RCB02-065": [
+  "A_BP_PLUS",
+  "A_EXHAUST",
+  "M_OPTIONAL"
+ ],
+ "26RCB02-066": [
+  "A_EXHAUST",
+  "K_STANDARD_SUCCESSION",
+  "M_THEN"
+ ],
+ "26RCB02-067": [
+  "A_REFRESH",
+  "A_EXHAUST"
+ ],
+ "26RCB02-068": [
+  "K_STANDARD_SUCCESSION",
+  "M_REPLACEMENT"
+ ],
+ "26RCB02-069": [
+  "A_REFRESH",
+  "K_STANDARD_SUCCESSION"
+ ],
+ "26RCB02-X01": [
+  "T_SUMMONED",
+  "T_ATTACKS",
+  "C_LEVEL"
+ ],
+ "26RCB02-X02": [
+  "T_SUMMONED",
+  "C_LEVEL",
+  "M_THEN",
+  "A_MILL",
+  "K_STANDARD_INVOKE",
+  "S1_ALL_HAVE"
+ ],
+ "26RCB02-X03": [
+  "T_SUMMONED",
+  "A_BANISH",
+  "C_LEVEL",
+  "S_OPP_NO_BLOCK"
+ ],
+ "26RCB02-X04": [
+  "T_SUMMONED",
+  "T_ATTACKS",
+  "A_REVEAL_DECK",
+  "A_EXHAUST",
+  "C_LEVEL",
+  "M_OPTIONAL",
+  "M_UP_TO",
+  "A_REVEAL_ADD"
+ ],
+ "26RCB02-X05": [
+  "T_SUMMONED",
+  "A_VOID",
+  "A_EXHAUST",
+  "C_OPP_TURN",
+  "C_LEVEL",
+  "M_OPTIONAL"
+ ],
+ "26RCB02-X06": [
+  "T_SUMMONED",
+  "A_LIFE_TO_RESERVE",
+  "A_EXHAUST",
+  "C_LEVEL",
+  "M_OPTIONAL"
+ ],
+ "26RCB02-X07": [
+  "T_ATTACKS",
+  "A_REFRESH",
+  "A_EXHAUST",
+  "C_LEVEL",
+  "M_OPTIONAL",
+  "M_REPLACEMENT"
+ ],
+ "26RCB02-X08": [
+  "T_ATTACKS",
+  "T_REVEALED",
+  "C_LEVEL",
+  "M_OPTIONAL"
+ ],
+ "26RCB02-X09": [
+  "T_SUMMONED",
+  "T_START_ATTACK",
+  "A_BP_PLUS",
+  "C_CONTROL",
+  "C_LEVEL"
+ ],
+ "26RCB02-X10": [
+  "T_START_ATTACK",
+  "T_ALLY_LIFE_HIT",
+  "A_REFRESH",
+  "C_LEVEL",
+  "M_UNSTACKABLE",
+  "F_OTHER_NOSTACK"
+ ],
+ "26RCB02-X11": [
+  "T_SUMMONED",
+  "T_ATTACKS",
+  "A_REVEAL_DECK",
+  "C_LEVEL",
+  "M_OPTIONAL",
+  "A_REVEAL_ADD",
+  "S_OPP_NO_BLOCK"
+ ],
+ "26RCB02-X12": [
+  "T_SUMMONED",
+  "T_ALLY_LIFE_HIT",
+  "C_LEVEL",
+  "M_THEN",
+  "A_BP_MINUS"
+ ],
  "26RDB01-001": [
   "A_BP_PLUS",
   "A_EXHAUST",
@@ -99577,6 +100059,188 @@
   "M_UP_TO",
   "M_REPLACEMENT",
   "A_SEND_TOKEN"
+ ],
+ "26RSD11-001": [
+  "C_LEVEL",
+  "T_DESTROYED"
+ ],
+ "26RSD11-002": [
+  "A_BP_PLUS"
+ ],
+ "26RSD11-003": [
+  "A_VOID",
+  "C_LEVEL",
+  "T_DESTROYED",
+  "K_RUMBLE"
+ ],
+ "26RSD11-004": [
+  "C_LEVEL",
+  "T_DESTROYED",
+  "K_RUMBLE"
+ ],
+ "26RSD11-005": [
+  "T_SUMMONED",
+  "T_ATTACKS",
+  "A_VOID",
+  "C_LEVEL"
+ ],
+ "26RSD11-006": [
+  "A_REFRESH",
+  "A_EXHAUST",
+  "A_DISCARD_OPP",
+  "C_LEVEL",
+  "M_OPTIONAL",
+  "K_STANDARD_INVOKE"
+ ],
+ "26RSD11-007": [],
+ "26RSD11-008": [
+  "T_ATTACKS",
+  "A_BP_PLUS"
+ ],
+ "26RSD11-009": [
+  "A_DISCARD_OPP",
+  "A_SYMBOL",
+  "C_LEVEL",
+  "A_SYMBOL_PLUS"
+ ],
+ "26RSD11-010": [
+  "T_ALLY_LIFE_HIT",
+  "C_LEVEL",
+  "K_STANDARD_INVOKE",
+  "K_RUMBLE"
+ ],
+ "26RSD11-011": [
+  "A_BP_PLUS"
+ ],
+ "26RSD11-012": [
+  "A_EXHAUST",
+  "K_STANDARD_SUCCESSION",
+  "M_OPTIONAL",
+  "M_THEN"
+ ],
+ "26RSD11-X01": [
+  "T_ATTACKS",
+  "A_BP_PLUS",
+  "A_DISCARD_OPP",
+  "C_LEVEL",
+  "M_UNSTACKABLE",
+  "M_REPLACEMENT",
+  "F_OTHER_NOSTACK"
+ ],
+ "26RSD11-X02": [
+  "T_SUMMONED",
+  "A_DISCARD_OPP",
+  "C_LEVEL",
+  "M_REPLACEMENT",
+  "K_RUMBLE"
+ ],
+ "26RSD12-001": [
+  "A_BP_PLUS",
+  "C_LEVEL"
+ ],
+ "26RSD12-002": [
+  "T_SUMMONED",
+  "A_BP_PLUS",
+  "A_REFRESH",
+  "A_EXHAUST",
+  "C_LEVEL",
+  "K_STANDARD_INVOKE"
+ ],
+ "26RSD12-003": [
+  "T_SUMMONED",
+  "A_REVEAL_DECK",
+  "M_OPTIONAL",
+  "A_REVEAL_ADD"
+ ],
+ "26RSD12-004": [
+  "A_BP_PLUS",
+  "C_LEVEL"
+ ],
+ "26RSD12-005": [
+  "T_SUMMONED",
+  "C_LEVEL",
+  "M_OPTIONAL",
+  "M_THEN",
+  "A_BP_MINUS"
+ ],
+ "26RSD12-006": [
+  "A_BP_PLUS",
+  "C_LEVEL",
+  "M_THEN",
+  "A_BP_MINUS"
+ ],
+ "26RSD12-007": [
+  "A_EXHAUST",
+  "A_SYMBOL",
+  "C_LEVEL",
+  "A_SYMBOL_PLUS"
+ ],
+ "26RSD12-008": [
+  "T_ATTACKS",
+  "A_BP_PLUS",
+  "C_LEVEL",
+  "M_THEN",
+  "M_UP_TO",
+  "A_BP_MINUS"
+ ],
+ "26RSD12-009": [
+  "A_BP_PLUS",
+  "C_LEVEL"
+ ],
+ "26RSD12-010": [
+  "A_EXHAUST",
+  "C_CONTROL"
+ ],
+ "26RSD12-011": [
+  "T_SUMMONED",
+  "T_ALLY_ATTACKS",
+  "C_LEVEL",
+  "M_THEN",
+  "A_BP_MINUS"
+ ],
+ "26RSD12-012": [
+  "A_BP_PLUS",
+  "A_EXHAUST",
+  "C_LEVEL",
+  "K_STANDARD_INVOKE"
+ ],
+ "26RSD12-013": [
+  "A_BANISH",
+  "A_BP_PLUS",
+  "C_LEVEL",
+  "M_OPTIONAL"
+ ],
+ "26RSD12-014": [
+  "T_START_ATTACK",
+  "A_RETURN_TRASH",
+  "M_OPTIONAL",
+  "M_THEN",
+  "M_UNSTACKABLE",
+  "F_OTHER_NOSTACK",
+  "A_BP_MINUS"
+ ],
+ "26RSD12-015": [
+  "K_STANDARD_SUCCESSION",
+  "M_THEN",
+  "A_BP_MINUS"
+ ],
+ "26RSD12-X01": [
+  "T_ATTACKS",
+  "A_BP_PLUS",
+  "A_REFRESH",
+  "C_LEVEL"
+ ],
+ "26RSD12-X02": [
+  "T_SUMMONED",
+  "A_BP_PLUS",
+  "C_LEVEL"
+ ],
+ "26RSD12-X03": [
+  "T_ATTACKS",
+  "T_ALLY_LIFE_HIT",
+  "C_LEVEL",
+  "M_THEN",
+  "A_BP_MINUS"
  ],
  "BS01-093": [
   "T_ATTACKS",

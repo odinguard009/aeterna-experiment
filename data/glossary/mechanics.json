@@ -2292,5 +2292,18 @@
   "prep": {
    "rules": "Spirit usable as Magic for the Change cost; the cast replaces one of the owner's Spirits. Rebirth is a separate mechanic and is not in the engine."
   }
+ },
+ {
+  "id": "kw:encore",
+  "name": "Encore",
+  "status": "partial",
+  "glossary": [],
+  "prep": {
+   "rules": "26RSD12 / 26RCB02 (2026-12-26): (Encore: \"<name>\") heads an Invoke whose cost sends a core from one of your exhausted <name> Spirits to the Trash and activates one of this Spirit's (When Summoned) effects",
+   "data": "6 cards, all Diva Starlight",
+   "lever": ""
+  },
+  "note": "official card text, both products",
+  "verified": true
  }
 ]

@@ -1,0 +1,735 @@
+[
+ {
+  "id": "26RSD12-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "bp": 2000,
+    "to": "self",
+    "blockingOnly": true
+   }
+  ],
+  "trueRelease": true
+ },
+ {
+  "id": "26RSD12-002",
+  "mechanics": [
+   "Encore"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "TARGET_OWN",
+      "op": "bpOrRefresh",
+      "bp": 3000,
+      "match": {
+       "color": "yellow",
+       "family": [
+        "Idol"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) Target one of your Yellow \"Idol\" family Spirits. If it's refreshed, during this turn, give it +3000 BP. If it's exhausted, refresh it."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "lv": [
+     2
+    ],
+    "invoke": true,
+    "timing": [
+     "MAIN"
+    ],
+    "once": true,
+    "cost": {
+     "coreFromOwn": {
+      "match": {
+       "name": [
+        "Hoshimiya Ichigo"
+       ]
+      },
+      "exhausted": true
+     }
+    },
+    "actions": [
+     {
+      "do": "ACTIVATE_SUMMONED",
+      "self": true
+     }
+    ],
+    "raw": "[LV2] {{Encore|\"Hoshimiya Ichigo\"}} {{Invoke|Main}} (Once Per Turn) Send a core from any of your exhausted \"Hoshimiya Ichigo\" to the Trash ▶ Activate one of this Spirit's When Summoned effects."
+   }
+  ]
+ },
+ {
+  "id": "26RSD12-003",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 3,
+      "match": {
+       "color": "yellow",
+       "family": [
+        "Idol"
+       ],
+       "type": "Spirit"
+      },
+      "rest": "bottom",
+      "diffName": true
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) You can reveal three cards from your decktop. Among them, add a Yellow \"Idol\" family Spirit card with a name different from this Spirit's to the Hand. Return any remaining cards to the deckbottom in any order."
+   }
+  ]
+ },
+ {
+  "id": "26RSD12-004",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "bp": 1000,
+    "to": "own",
+    "match": {
+     "color": "yellow",
+     "family": [
+      "Idol"
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "bp": 1000,
+    "to": "own",
+    "match": {
+     "team": "STAR ANIS"
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "26RSD12-005",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 1,
+      "match": {
+       "family": [
+        "Idol"
+       ]
+      },
+      "rest": "either",
+      "peek": true
+     },
+     {
+      "do": "BP_MINUS",
+      "n": 2000,
+      "zeroDestroy": true,
+      "if": {
+       "prev": true,
+       "selfLvGe": 2
+      }
+     }
+    ],
+    "raw": "[LV2] When this Spirit's When Summoned effect returned an \"Idol\" family card to the deck, target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
+   }
+  ]
+ },
+ {
+  "id": "26RSD12-006",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ALLY_BLOCKED",
+    "lv": [
+     1,
+     2
+    ],
+    "self": true,
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 2000,
+      "zeroDestroy": true
+     }
+    ],
+    "raw": "[LV1-2] (During Attack) When blocked, target an opposing Spirit. During this turn, give it -2000 BP. Then, if it has 0 BP, destroy it."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "bp": 1000,
+    "to": "own",
+    "match": {
+     "color": "yellow",
+     "family": [
+      "Idol"
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "bp": 1000,
+    "to": "own",
+    "match": {
+     "team": "STAR ANIS"
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "26RSD12-007",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "SUMMON_SYMBOL",
+    "to": "own",
+    "color": "yellow",
+    "match": {
+     "type": "Spirit",
+     "team": "STAR ANIS"
+    },
+    "if": {
+     "selfExhausted": true,
+     "step": "MAIN",
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "26RSD12-008",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "TARGET_OPP",
+      "n": 3,
+      "upTo": true,
+      "costLe": 3,
+      "then": {
+       "do": "BP_MINUS",
+       "n": 1000,
+       "zeroDestroy": true
+      }
+     }
+    ],
+    "raw": "[LV1-2] (When Attacks) Target up to three opposing Cost 3 or less Spirits. During this turn, give them -1000 BP. Then, if they have 0 BP, destroy them."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 2000,
+      "to": "self",
+      "battle": true,
+      "per": {
+       "type": "Spirit",
+       "side": "opp",
+       "bpLe": 3000
+      }
+     }
+    ],
+    "raw": "[LV2] (When Attacks) For each opposing 3000 BP or less Spirit, during this battle, this Spirit gains +2000 BP."
+   }
+  ]
+ },
+ {
+  "id": "26RSD12-009",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "bp": 1000,
+    "to": "own",
+    "match": {
+     "team": "STAR ANIS"
+    },
+    "if": {
+     "step": "ATTACK"
+    }
+   }
+  ]
+ },
+ {
+  "id": "26RSD12-010",
+  "fxComplete": true,
+  "reduceIf": {
+   "ctrl": {
+    "n": 1,
+    "type": "Spirit",
+    "team": "STAR ANIS",
+    "exhausted": true
+   }
+  }
+ },
+ {
+  "id": "26RSD12-011",
+  "mechanics": [
+   "Legacy"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "TARGET_OPP",
+      "lv": 1,
+      "mark": "noBlockTurn"
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) Target an opposing LV1 Spirit. During this turn, it can't block."
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "match": {
+     "type": "Spirit",
+     "team": "STAR ANIS",
+     "costGe": 4
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "TARGET_OPP",
+      "lv": 2,
+      "then": {
+       "do": "BP_MINUS",
+       "n": 4000,
+       "zeroDestroy": true
+      }
+     }
+    ],
+    "raw": "[LV2] (True Release) (Your Attack Step) (Once Per Turn) When your Cost 4 or more STAR ANIS Spirit attacks, target an opposing LV2 Spirit. During this turn, give it -4000 BP. Then, if it has 0 BP, destroy it."
+   }
+  ],
+  "trueRelease": true,
+  "legacy": true
+ },
+ {
+  "id": "26RSD12-012",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "FLASH"
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "once": false,
+    "when": "oppAttack",
+    "cost": {
+     "exhaustSelf": true
+    },
+    "actions": [
+     {
+      "do": "BP_TARGET",
+      "n": 2000,
+      "to": "pick",
+      "match": {
+       "family": [
+        "Idol"
+       ]
+      },
+      "battle": true
+     }
+    ]
+   },
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN"
+    ],
+    "lv": [
+     2
+    ],
+    "once": false,
+    "cost": {
+     "destroySelf": true
+    },
+    "if": {
+     "lostFam": "Idol"
+    },
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "color": "yellow",
+       "family": [
+        "Idol"
+       ],
+       "type": "Spirit"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "26RSD12-013",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "HAND_TO_REMOVED",
+      "match": {
+       "family": [
+        "Idol"
+       ]
+      }
+     },
+     {
+      "do": "REVEAL_PICK",
+      "n": 2,
+      "match": {
+       "color": "yellow",
+       "family": [
+        "Idol"
+       ]
+      },
+      "rest": "bottom",
+      "may": true,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1-2] (When Deployed) You can banish an \"Idol\" family card from your Hand. If banished, you can reveal two cards from your decktop. Among them, add a Yellow \"Idol\" family card to the Hand. Return any remaining cards to the deckbottom in any order."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "bp": 1000,
+    "to": "own",
+    "match": {
+     "family": [
+      "Idol"
+     ]
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "26RSD12-014",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "START_ATTACK",
+    "zone": "trash",
+    "noStack": true,
+    "optional": true,
+    "if": {
+     "ctrl": {
+      "n": 2,
+      "type": "Spirit",
+      "family": "Idol"
+     }
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ],
+    "raw": "(Start of Your Attack Step) (Can't Stack) If you control two or more \"Idol\" family Spirits, you can return this card from the Trash to the Hand."
+   }
+  ],
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "BP_MINUS",
+     "n": 2000,
+     "zeroDestroy": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "26RSD12-015",
+  "mechanics": [
+   "Soul Magic"
+  ],
+  "fxComplete": true,
+  "soulMagic": "yellow",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "TARGET_OPP",
+     "n": 1,
+     "plusPer": {
+      "type": "Spirit",
+      "colors": [
+       "yellow"
+      ],
+      "family": "Idol"
+     },
+     "then": {
+      "do": "BP_MINUS",
+      "n": 2000,
+      "zeroDestroy": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "26RSD12-X01",
+  "mechanics": [
+   "Legacy"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "bp": 2000,
+    "to": "self",
+    "per": {
+     "type": "Spirit",
+     "name": [
+      "Hoshimiya Ichigo",
+      "Kiriya Aoi",
+      "Shibuki Ran"
+     ]
+    },
+    "attackingOnly": true
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "if": {
+     "ctrl": {
+      "n": 3,
+      "type": "Spirit",
+      "family": "Idol",
+      "colors": [
+       "yellow"
+      ]
+     }
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "self": true
+     }
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) (Once Per Turn) If you control three or more Yellow \"Idol\" family Spirits, this Spirit refreshes."
+   }
+  ],
+  "trueRelease": true,
+  "legacy": true
+ },
+ {
+  "id": "26RSD12-X02",
+  "mechanics": [
+   "Legacy"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "UNBLOCKABLE_PICK",
+      "match": {
+       "color": "yellow",
+       "family": [
+        "Idol"
+       ]
+      },
+      "bpLe": 10000
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) Target a Yellow \"Idol\" family Spirit you control. During this turn, it can't be blocked by opposing 10000 BP or less Spirits."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "bp": 2000,
+    "to": "self",
+    "fightingOnly": true
+   }
+  ],
+  "trueRelease": true,
+  "legacy": true
+ },
+ {
+  "id": "26RSD12-X03",
+  "mechanics": [
+   "Legacy"
+  ],
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "TARGET_OPP",
+      "by": "opp",
+      "then": {
+       "do": "BP_MINUS",
+       "n": 4000,
+       "zeroDestroy": true
+      }
+     }
+    ],
+    "raw": "[LV1-2] (When Attacks) The opponent targets a Spirit they control. During this turn, give it -4000 BP. Then, if it has 0 BP, destroy it."
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     2
+    ],
+    "once": true,
+    "match": {
+     "color": "yellow",
+     "family": [
+      "Idol"
+     ],
+     "type": "Spirit"
+    },
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 4000,
+      "zeroDestroy": true
+     }
+    ],
+    "raw": "[LV2] (Your Attack Step) (Once Per Turn) When your Yellow \"Idol\" family Spirit reduces the opposing Life, target an opposing Spirit. During this turn, give it -4000 BP. Then, if it has 0 BP, destroy it."
+   }
+  ],
+  "legacy": true
+ }
+]

@@ -6978,7 +6978,7 @@
       "n": 3
      }
     ],
-    "raw": "Flash - (Either Attack Step) You can summon this card from the Hand. When summoning via this effect, by destroying any number of your \"Fungal Bed\", for each target destroyed, treat as up to one cost being paid from your Reserve."
+    "raw": "[LV1][LV2] (When Summoned/Attacks) You can exhaust an opposing Spirit. During this turn, the target exhausted by this effect can't have its core brought to less than three by the opponent."
    },
    {
     "trigger": "ATTACKS",

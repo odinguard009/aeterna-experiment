@@ -28,6 +28,7 @@ function bounceCard(owner, t, to) {                   // return a field card to 
   const wasSpirit = owner.spirits.includes(t); if (wasSpirit) t.lostLv = lvIndex(t);
   if (wasSpirit && G && G.fxBy && G.fxBy !== owner.key && (flagActive(owner, 'REMAIN_RETURN', t) || leaveHook(owner, t, 'returned', false))) { t.exhausted = true; log(`${CARDS[t.id].name} remains on the Field, exhausted.`); return; }      // v404
   if (!removeFrom(owner.spirits, t)) removeFrom(owner.nexus, t);
+  fxLeft(owner, 'returned');
   if (wasSpirit && G && G.fxBy && G.fxBy !== owner.key) { t.noFx = bounceLocked(owner); leaveEvent(owner, t, true, true); delete t.noFx; }   // v0.73 LEAVES: returned by an opposing effect
   releaseCores(owner, t);
   t.cores = 0; t.soul = false; t.exhausted = false; t.heavy = false; t.noAB = false; t.bpMod = 0; t.viaFC = false; t.viaHS = false; t.legacyN = 0; t.viaFx = false;

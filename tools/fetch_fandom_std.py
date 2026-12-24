@@ -18,7 +18,8 @@ API = 'https://battle-spirits.fandom.com/api.php'
 UA = 'aeterna-card-data/1.0 (read-only, batched)'
 # Standard block A sets (priority_report.py STANDARD_SETS, set pages on the wiki)
 SETS = ['26RSD01', '26RSD02', '26RSD03', '26RSD04', '26RSD05', '26RSD06', '26RBS01', '26RSD07', '26RCB01',
-        '26RBS02', '26RDB01', '26RSD08', '26RSD09', '26RSD10', '26RBS03']
+        '26RBS02', '26RDB01', '26RSD08', '26RSD09', '26RSD10', '26RBS03',
+        '26RSD11', '26RSD12', '26RCB02']
 COLORS = ['Red', 'Purple', 'Green', 'White', 'Yellow', 'Blue']
 
 

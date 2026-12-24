@@ -940,7 +940,8 @@
       "targets": 1,
       "each": 1,
       "untilOne": true,
-      "costLe": 5
+      "costLe": 5,
+      "soulToo": true
      }
     ],
     "raw": "[LV2] (When Attacks) Target an opposing Cost 5 or less Spirit. Send cores from it to the Reserve until one core remains. (The opponent chooses which cores to send)"

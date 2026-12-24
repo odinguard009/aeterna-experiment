@@ -1,0 +1,17 @@
+# Official ready deck: Luminas (26RCB02)
+# Source: https://www.battlespirits.com/feature/structure/26RCB02/deck_04.php (fetched 2026-12-24)
+# 40 cards as published; Key Spirit 26RCB02-X07.
+3 26RCB02-034   # ［Starlight Academy Uniform］Oozora Akari
+3 26RCB02-035   # ［Pink King Mouse Coord］Oozora Akari
+3 26RCB02-036   # ［Armeria Prism Coord］Oozora Akari
+3 26RCB02-038   # ［Odile Swan Coord］Hikami Sumire
+3 26RCB02-039   # ［Lilac Prism Coord］Hikami Sumire
+3 26RCB02-042   # ［Marguerite Prism Coord］Shinjou Hinaki
+1 26RCB02-043   # ［Starlight Academy Uniform］Kurebayashi Juri
+3 26RCB02-X07   # ［Odette Swan Coord］Oozora Akari
+3 26RCB02-X08   # ［Snow Princess Coord］Hikami Sumire
+3 26RCB02-X09   # ［Clara Carol Coord］Shinjou Hinaki
+3 26RCB02-059   # Sena Tsubasa
+3 26RCB02-060   # Luminas
+3 26RCB02-067   # Oozora Weather
+3 26RCB02-068   # Who's That Shining So Brilliantly? It's Luminas!

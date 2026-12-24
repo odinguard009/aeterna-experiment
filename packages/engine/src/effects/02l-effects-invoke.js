@@ -18,7 +18,7 @@ const INVOKE_WHEN = {
   duringBlock: (p, f) => !!G.blocker && G.blocker === f,           // (During Block): while this Spirit is blocking
   duringAttackBlock: (p, f) => (!!G.attacker && G.attacker === f) || (!!G.blocker && G.blocker === f),
 };
-const INVOKE_COSTS = ['pay', 'exhaustSelf', 'destroySelf', 'exhaustOwn', 'discard', 'returnSelf', 'returnOwn', 'destroyOwn', 'soulToTrash'];      // v0.184: returnSelf / returnOwn = "Return <this / one of your X> to the deckbottom"
+const INVOKE_COSTS = ['pay', 'exhaustSelf', 'destroySelf', 'exhaustOwn', 'discard', 'returnSelf', 'returnOwn', 'destroyOwn', 'soulToTrash', 'coreFromOwn', 'exhaustSelfOr'];      // v0.184: returnSelf / returnOwn = "Return <this / one of your X> to the deckbottom"
 const invokeMatchOK = m => m == null || (typeof m === 'object' && (m.family == null || (Array.isArray(m.family) && m.family.length > 0 && m.family.every(x => typeof x === 'string' && x)))
   && (m.name == null || (Array.isArray(m.name) && m.name.length > 0 && m.name.every(x => typeof x === 'string' && x)))      // v0.169: a card-name list ("Kamen Rider Bravo")
   && (m.costGe == null || Number.isInteger(m.costGe)) && (m.costLe == null || Number.isInteger(m.costLe)) && (m.costIn == null || (Array.isArray(m.costIn) && m.costIn.length > 0 && m.costIn.every(Number.isInteger))) && (m.type == null || ['Spirit', 'Nexus', 'Magic', 'Ultimate'].includes(m.type)) && (m.color == null || COLORS.includes(m.color)) && (m.tr == null || m.tr === true));
@@ -31,6 +31,7 @@ function invokeParse(e, o) {
   if (e.cost == null) return null;
   const c = e.cost;
   if (typeof c !== 'object' || Object.keys(c).length !== 1 || !INVOKE_COSTS.includes(Object.keys(c)[0])) return `Invoke "cost" must have exactly one of ${INVOKE_COSTS.join(', ')}`;
+  if (invokeCost2(c) && !INVOKE_COSTS2[invokeCost2(c)].ok(c[invokeCost2(c)])) return `Invoke cost "${invokeCost2(c)}" is malformed`;      // 02zb
   if (c.pay != null && !(Number.isInteger(c.pay) && c.pay >= 1 && c.pay <= 5)) return 'Invoke cost "pay" must be 1-5';
   if ((c.exhaustSelf != null && c.exhaustSelf !== true) || (c.destroySelf != null && c.destroySelf !== true)) return 'Invoke cost exhaustSelf / destroySelf must be true';
   if (c.returnSelf != null && c.returnSelf !== true) return 'Invoke cost returnSelf must be true';
@@ -44,7 +45,7 @@ function invokeParse(e, o) {
 }
 const invokeWhenOK = (p, f, w) => !w || (!!G && !!INVOKE_WHEN[w] && INVOKE_WHEN[w](p, f));
 const exhaustOwnCands = (p, f, x) => (x.kind === 'nexus' ? p.nexus : p.spirits).filter(t => !t.exhausted && fxMatch(CARDS[t.id], x.match));
-const returnOwnCands = (p, x) => (x.kind === 'nexus' ? p.nexus : p.spirits).filter(t => fxMatch(CARDS[t.id], x.match));
+const returnOwnCands = (p, x) => (x.kind === 'nexus' ? p.nexus : p.spirits).filter(t => fxMatch(CARDS[t.id], x.match) && !(x.nonBlocking && t === G.blocker));      // nonBlocking: "one of your Spirits that isn't blocking"
 const discardCands = (p, x) => p.hand.filter(h => fxMatch(CARDS[h.id], x.match));
 /* v224 STATIC COST_RELIEF, v661 forTeam ("when you would pay costs via your <team> effects, you can exhaust this Nexus: treat one cost as paid"; Can't Stack:
    one Nexus per payment). costReliefNexus: the Nexus that could be used for a payment by an effect of src; costRelief asks the human, the CPU uses it. */
@@ -82,6 +83,7 @@ const exhaustedLater = (by, src, T) => { G.derivedQ = (G.derivedQ || []).concat(
 function invokeCostOK(p, f, c) {
   if (!c) return true;
   if (c.pay) return coresForFx(p, f) >= c.pay;
+  if (invokeCost2(c)) return INVOKE_COSTS2[invokeCost2(c)].cands(p, f, c[invokeCost2(c)]).length > 0;
   if (c.exhaustSelf) return !f.exhausted;
   if (c.destroySelf) return p.spirits.includes(f) || p.nexus.includes(f);
   if (c.exhaustOwn) return exhaustOwnCands(p, f, c.exhaustOwn).length >= (c.exhaustOwn.n || 1);
@@ -95,6 +97,7 @@ function invokeCostOK(p, f, c) {
 /* pays the cost (exhaustSelf was already paid by activateFx); false = could not be paid in full, nothing else happens */
 async function payInvokeCost(p, f, c) {
   if (!c || c.exhaustSelf) return true;
+  if (invokeCost2(c)) return payInvokeCost2(p, f, c);
   const nm = CARDS[f.id].name;
   if (c.pay) {
     const relief = await costRelief(p, f), need = Math.max(0, c.pay - relief);
@@ -156,7 +159,7 @@ function markUsedBattle(f, idx) { f.fxBattle = f.fxBattle || {}; f.fxBattle[idx]
 /* "during this battle" BP: counted while that battle lasts (G.battleNo and an attacker) */
 const bpBattle = i => (i.bpB && G && G.attacker && i.bpB.b === G.battleNo ? i.bpB.n : 0);
 function addBattleBp(s, n) { if (!(s.bpB && s.bpB.b === G.battleNo)) s.bpB = { n: 0, b: G.battleNo }; s.bpB.n += n; }
-const invokeCostText = c => !c ? '' : c.pay ? `pay ${c.pay} cost${c.pay === 1 ? '' : 's'}` : c.exhaustSelf ? 'exhaust this card' : c.destroySelf ? 'destroy this card'
+const invokeCostText = c => !c ? '' : invokeCost2(c) ? INVOKE_COSTS2[invokeCost2(c)].txt(c[invokeCost2(c)]) : c.pay ? `pay ${c.pay} cost${c.pay === 1 ? '' : 's'}` : c.exhaustSelf ? 'exhaust this card' : c.destroySelf ? 'destroy this card'
   : c.exhaustOwn ? `exhaust one of your ${c.exhaustOwn.match && c.exhaustOwn.match.family ? '"' + c.exhaustOwn.match.family.join('"/"') + '" ' : ''}${c.exhaustOwn.kind === 'nexus' ? 'Nexuses' : 'Spirits'}`
   : c.returnSelf ? 'return this card to the deckbottom' : c.returnOwn ? `return one of your ${c.returnOwn.match && c.returnOwn.match.family ? '"' + c.returnOwn.match.family.join('"/"') + '" ' : ''}${c.returnOwn.kind === 'nexus' ? 'Nexuses' : 'Spirits'} to the ${c.returnOwn.toHand ? 'Hand' : 'deckbottom'}`
   : c.destroyOwn ? `destroy one of your ${c.destroyOwn.match && c.destroyOwn.match.family ? '"' + c.destroyOwn.match.family.join('"/"') + '" ' : ''}${c.destroyOwn.kind === 'nexus' ? 'Nexuses' : 'Spirits'}`
@@ -211,7 +214,7 @@ Object.assign(FX_ACTIONS, {
   D.txt = a => anyB(a) ? 'destroy 1 opposing exhausted Spirit/Ultimate' + (a.thenDraw ? ', then draw ' + a.thenDraw : '') + (a.noFx ? "; the effects of the destroyed target can't activate" : '') : dTxt(a) + (a.exhaustedOnly ? ' (exhausted only)' : '');
   const B = FX_ACTIONS.BOUNCE_OPP, bChk = B.chk, bCands = B.cands, bTxt = B.txt;
   B.chk = a => (a.bpLe == null || (Number.isInteger(a.bpLe) && a.bpLe >= 0)) && (a.attackingOnly == null || a.attackingOnly === true) && bChk(a);
-  B.cands = (c, a) => bCands(c, a).filter(t => (a.bpLe == null || bpOf(t) <= a.bpLe + (a.bpPer ? a.bpPer.n * c.p.spirits.filter(x => cardHasKeyword(CARDS[x.id], a.bpPer.keyword)).length : 0)) && (!a.attackingOnly || t === G.attacker));
+  B.cands = (c, a) => bCands(c, a).filter(t => (a.bpLe == null || bpOf(t) <= a.bpLe + (a.bpPer ? bpPerN(c, a.bpPer) : 0)) && (!a.attackingOnly || t === G.attacker));
   B.txt = a => bTxt(a).replace(/^return an opposing /, `return an opposing ${a.attackingOnly ? 'attacking ' : ''}`) + (a.bpLe != null ? ` (${a.bpLe} BP or less)` : '');
 })();
 /* v0.169 "Target one of your "X". Send a core, besides <Soul Core>, from this Spirit to it, and during this battle, it gains +N BP." = BP_TARGET (to:pick, battle) with coreFromSelf:
@@ -238,7 +241,7 @@ Object.assign(FX_ACTIONS, {
 /* CPU: use an Invoke only when it clearly helps (timing is 'MAIN' or 'FLASH'; in a Flash Timing G.attacker / G.blocker are the fighters) */
 function cpuInvokeOK(p, f, e, timing) {
   const c = e.cost || {}, acts = e.actions.map(a => a.do), opp = G.p[other(p.key)];
-  if (c.pay && coresAvailable(p) - c.pay < 1) return false;
+  if ((c.pay && coresAvailable(p) - c.pay < 1) || !cpuCostOK2(p, f, c)) return false;
   const rt = e.actions.find(x => x.do === 'RETURN_TRASH'), mine = CARDS[f.id].cost;
   const better = !!rt && p.trash.some(t => (rt.anyType || CARDS[t.id].type === 'Spirit') && fxMatch(CARDS[t.id], rt.match) && CARDS[t.id].cost > mine);
   if (c.destroySelf && !acts.some(x => x === 'DESTROY' || x === 'BOUNCE_OPP') && !better) return false;     // trade the card for an opposing card, or for a stronger card from the Trash (A6 note)
@@ -258,7 +261,7 @@ function cpuInvokeOK(p, f, e, timing) {
     if (timing !== 'FLASH' || G.active !== p.key || !G.attacker || G.blocker) return false;
     return !opp.spirits.some(s => !s.exhausted && !s.noAB);      // the extra symbol only matters if the attack goes through
   }
-  return acts.every(x => ['DRAW', 'DESTROY', 'BOUNCE_OPP', 'RETURN_TRASH', 'REFRESH', 'REFRESH_SPIRIT', 'VOID_TO_RESERVE', 'VOID_TO_CARD', 'EXHAUST_OPP', 'HEAVY_EXHAUST_OPP', 'BP_MINUS', 'OPP_CORES_TO_RESERVE', 'NEXUS_AS_SPIRIT'].includes(x));      // v189 NEXUS_AS_SPIRIT (X15 "treated as a Spirit this step")
+  return acts.every(x => ['DRAW', 'DESTROY', 'BOUNCE_OPP', 'RETURN_TRASH', 'REFRESH', 'REFRESH_SPIRIT', 'VOID_TO_RESERVE', 'VOID_TO_CARD', 'EXHAUST_OPP', 'HEAVY_EXHAUST_OPP', 'BP_MINUS', 'OPP_CORES_TO_RESERVE', 'NEXUS_AS_SPIRIT', 'ACTIVATE_SUMMONED', 'MILL_OPP', 'TARGET_OPP'].includes(x));      // v189 NEXUS_AS_SPIRIT (X15 "treated as a Spirit this step")
 }
 /* v0.68 "Target an opposing Spirit. During this turn, give it -N BP. Then, if it has 0 BP, destroy it." (BP_MINUS zeroDestroy):
    in Standard a Spirit at 0 BP is not destroyed by the rules (Eternal manual FAQ p. 68, as in v0.55), only by this text */

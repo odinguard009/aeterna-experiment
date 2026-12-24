@@ -1,0 +1,243 @@
+/* Generic actions, conditions and marks added for the Standard sets 26RSD11, 26RSD12 and 26RCB02 (schema 662). */
+/* What an effect of a player did this turn: G.p[x].turnNotes = {t, L: [{k, fam}]}.
+   k 'milled' (own effects discarded from the opposing Deck), 'depleted' / 'returned' (an opposing card left through an own effect; fam = the families of
+   the card whose effect it was), 'lost' (an own Spirit was destroyed, any cause; fam = its own families). Read by the conditions below. */
+function turnNote(p, k, inst) {
+  if (!p || !G) return;
+  if (!p.turnNotes || p.turnNotes.t !== G.turnNo) p.turnNotes = { t: G.turnNo, L: [] };
+  p.turnNotes.L.push({ k, fam: inst && CARDS[inst.id] ? (CARDS[inst.id].families || []).slice() : [] });
+}
+const turnNoted = (p, k, fam) => !!G && !!p.turnNotes && p.turnNotes.t === G.turnNo && p.turnNotes.L.some(x => x.k === k && (!fam || x.fam.includes(fam)));
+const fxLeft = (owner, k) => { if (G && G.fxBy && G.fxBy !== owner.key) turnNote(G.p[G.fxBy], k, G.fxSrc); };
+
+FX_TRIGGERS.push('ALLY_SUMMON_FX', 'OPP_REFRESHED'); STATIC_FLAGS.push('MILL_OPP_PLUS');
+Object.assign(FX_TRIGGER_TEXT, { ALLY_SUMMON_FX: 'When your Spirit activates its When Summoned effect', OPP_REFRESHED: 'When an opposing Spirit refreshes' });
+/* conditions: milledOppTurn (bool), depletedByFam / returnedByFam / lostFam / legacyFam ("<family>"), pickedMatch {match}, pickedBpGe */
+const FX_COND2 = {
+  milledOppTurn: { ok: v => typeof v === 'boolean', is: (o, v) => turnNoted(o, 'milled') === v },
+  depletedByFam: { ok: v => typeof v === 'string' && !!v, is: (o, v) => turnNoted(o, 'depleted', v) },
+  returnedByFam: { ok: v => typeof v === 'string' && !!v, is: (o, v) => turnNoted(o, 'returned', v) },
+  lostFam: { ok: v => typeof v === 'string' && !!v, is: (o, v) => turnNoted(o, 'lost', v) },
+  legacyFam: { ok: v => typeof v === 'string' && !!v, is: (o, v, x) => !!x && !!x.selfInst && (x.selfInst.legacyN || 0) > 0 && (x.selfInst.legacyCards || []).some(id => (CARDS[id].families || []).includes(v)) },
+  pickedMatch: { ok: v => hasMatch(v), is: (o, v, x) => !!x && !!x.picked && fxMatch(CARDS[x.picked.id], v, x.picked) },
+  pickedBpGe: { ok: v => Number.isInteger(v) && v >= 1000, is: (o, v, x) => !!x && !!x.picked && o.spirits.includes(x.picked) && bpOf(x.picked) >= v },
+};
+for (const k of Object.keys(FX_COND2)) FX_COND_KEYS.add(k);
+const cond2Ok = (k, v) => Object.prototype.hasOwnProperty.call(FX_COND2, k) && FX_COND2[k].ok(v);
+const cond2Is = (owner, c, ctx) => Object.keys(c).every(k => !Object.prototype.hasOwnProperty.call(FX_COND2, k) || FX_COND2[k].is(owner, c[k], ctx));
+
+/* STATIC MILL_OPP_PLUS {n} ("all your Spirits discard +N cards from the opposing Deck via their effects"): only when at least one card is discarded (Q31968). */
+function millOppPlus(p, src) {
+  if (!G || !src || CARDS[src.id].type !== 'Spirit') return 0;
+  const opp = G.p[other(p.key)]; let n = 0;
+  for (const f of fieldList(p)) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'MILL_OPP_PLUS' && (!e.lv || e.lv.includes(lvNo(f))) && fxIf(p, opp, e.if, { selfInst: f })) n += e.n || 1;
+  return n;
+}
+/* RUMBLE_BONUS {n}: "target your attacking Spirit; during this battle, the number of its Rumble gets +n" (added before the blocker's cost is subtracted) */
+FX_ACTIONS.RUMBLE_BONUS = { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 5 && Object.keys(a).every(k => ['do', 'if', 'n'].includes(k)),
+  txt: a => `during this battle, the Rumble number of your attacking Spirit gets +${a.n}`,
+  can: c => !!G.attacker && c.p.spirits.includes(G.attacker) && cardHasKeyword(CARDS[G.attacker.id], 'Rumble'),
+  run: async (c, a) => { const t = G.attacker; if (!FX_ACTIONS.RUMBLE_BONUS.can(c)) { c.ctx.did = false; return; } t.rumbleB = { b: G.battleNo, n: (t.rumbleB && t.rumbleB.b === G.battleNo ? t.rumbleB.n : 0) + a.n }; log(`${_nm(c)}: the Rumble number of ${CARDS[t.id].name} gets +${a.n} during this battle.`); } };
+const rumbleBonus = s => (s && s.rumbleB && s.rumbleB.b === G.battleNo ? s.rumbleB.n : 0);
+
+/* TARGET_OPP {n, upTo, nPer: {per, n}, plusPer: per, by: 'opp', <filters>, need: <condition>, then: <one action> | mark}: "Target N opposing Spirits <filter>. <do this to them>."
+   The targets are picked once (by: 'opp' = the opponent chooses); `then` is any action on opposing Spirits, run once per target with only that Spirit as candidate (ctx.only).
+   mark: noBlockTurn / noBlockBattle "it can't block", noLifeBattle "during this battle, your Life can't be reduced by it", soulToReserve "send its Soul Core to the Reserve". */
+const TARGET_FILTERS = {
+  costLe: (t, v) => ccost(CARDS[t.id], t) <= v, bpLe: (t, v) => bpOf(t) <= v, lv: (t, v) => lvNo(t) === v, coresGe: (t, v) => totalCores(t) >= v, coresLe: (t, v) => totalCores(t) <= v,
+  noSoul: t => !t.soul, soul: t => !!t.soul, exhausted: t => !!t.exhausted, refreshed: t => !t.exhausted, fighting: t => t === G.attacker || t === G.blocker, attacking: t => t === G.attacker,
+};
+const TARGET_MARKS = {
+  noBlockTurn: { txt: "can't block during this turn", go: t => { t.noBlockT = G.turnNo; } },
+  noBlockBattle: { txt: "can't block during this battle", go: t => { t.noBlockB = G.battleNo; } },
+  noLifeBattle: { txt: "can't reduce your Life during this battle", go: (t, c) => { t.lifeShield = { turn: G.turnNo, key: c.p.key, b: G.battleNo }; } },
+  soulToReserve: { txt: 'loses its Soul Core to the Reserve', go: (t, c) => { if (!t.soul) return; coreEvN(c.opp, t.uid, 'reserve', 0, true); t.soul = false; c.opp.reserve.soul = true; checkDepletion(c.opp); } },
+};
+FX_ACTIONS.TARGET_OPP = {
+  chk: a => Object.entries(a).every(([k, v]) => k === 'do' || k === 'if' || (k in TARGET_FILTERS ? (/(Le|Ge|^lv)$/.test(k) ? Number.isInteger(v) && v >= 0 : v === true)
+    : k === 'n' ? Number.isInteger(v) && v >= 1 && v <= 3 : k === 'upTo' ? v === true : k === 'by' ? v === 'opp' : k === 'nPer' ? !!v && perOk(v.per) && Number.isInteger(v.n) && v.n >= 1 && v.n <= 5 : k === 'plusPer' ? perOk(v)
+    : k === 'need' ? !!v && !parseCond(v).error : k === 'mark' ? v in TARGET_MARKS && a.then == null : k === 'then' ? !!v && v.do !== 'TARGET_OPP' && v.do !== 'BY' && !parseActionList([v]).error : false)) && (a.then != null || a.mark != null),
+  txt: a => `${a.by ? 'the opponent targets' : 'target'} ${a.nPer ? 'an opposing Spirit for every ' + a.nPer.n + ' matching Spirits you control' : a.n > 1 ? (a.upTo ? 'up to ' : '') + a.n + ' opposing Spirits' : 'an opposing Spirit'}${a.exhausted ? ' (exhausted)' : a.refreshed ? ' (refreshed)' : ''}${a.costLe != null ? ' of cost ' + a.costLe + ' or less' : ''}${a.coresGe ? ' with ' + a.coresGe + ' or more cores' : ''}: ${a.mark ? 'it ' + TARGET_MARKS[a.mark].txt : FX_ACTIONS[a.then.do].txt(a.then)}`,
+  cands: (c, a) => c.opp.spirits.filter(t => Object.keys(TARGET_FILTERS).every(k => a[k] == null || TARGET_FILTERS[k](t, a[k]))),
+  count: (c, a) => (a.nPer ? Math.floor(perCount(c.p, a.nPer.per, c.opp) / a.nPer.n) : a.n || 1) + (a.plusPer ? perCount(c.p, a.plusPer, c.opp) : 0),
+  can: (c, a) => FX_ACTIONS.TARGET_OPP.count(c, a) > 0 && (!a.need || fxIf(c.p, c.opp, a.need, { selfInst: c.src, selfUid: c.src.uid })) && FX_ACTIONS.TARGET_OPP.cands(c, a).length > 0,
+  run: async (c, a) => {
+    if (!FX_ACTIONS.TARGET_OPP.can(c, a)) { c.ctx.did = false; return; }
+    const L = FX_ACTIONS.TARGET_OPP.cands(c, a), n = Math.min(L.length, FX_ACTIONS.TARGET_OPP.count(c, a)), T = [];
+    if (a.by) for (let j = 0; j < n; j++) {      // the CPU gives up its weakest Spirits
+      const R = L.filter(t => !T.includes(t)), t = c.opp.cpu ? R.slice().sort((x, y) => (bpOf(x) - bpOf(y)) || (x.cores - y.cores))[0] : await fxPickTarget(Object.assign({}, c, { p: c.opp, opp: c.p }), R, `✨ <b>${esc(_nm(c))}</b><br>The opponent's effect: choose one of your Spirits (glowing).`);
+      if (!t) break; T.push(t);
+    } else T.push(...await pickOppSpirits(c, L, n, `✨ <b>${esc(_nm(c))}</b><br>Tap the opposing Spirit${n > 1 ? 's' : ''} to target (glowing).`, a.upTo));
+    let did = false;
+    for (const t of T) {
+      if (G.over || !c.opp.spirits.includes(t)) continue;
+      if (a.mark) { TARGET_MARKS[a.mark].go(t, c); log(`${_nm(c)}: ${poss(c.opp)} ${CARDS[t.id].name} ${TARGET_MARKS[a.mark].txt}.`); did = true; continue; }
+      const keep = c.ctx.only; c.ctx.only = [t]; c.ctx.did = true;
+      try { if (!FX_ACTIONS[a.then.do].can || FX_ACTIONS[a.then.do].can(c, a.then)) await FX_ACTIONS[a.then.do].run(c, a.then); else c.ctx.did = false; } finally { c.ctx.only = keep; }
+      if (c.ctx.did !== false) did = true;
+    }
+    c.ctx.did = did; io.view({ type: 'board' });
+  } };
+
+/* TARGET_OWN {names, match, n, op, bp, fx, noAttackLe}: "Target your "A" and "B", one of each" (names: one Spirit per name, the ones you have) or n (1-3) matching Spirits.
+   op: 'bp' (+bp this turn; step: true = during this step only), 'refresh', 'bpOrRefresh' ("if it's refreshed, +N BP this turn; if it's exhausted, refresh it"), 'fx' (gives an effect this turn).
+   noAttackLe (with refresh): "if N or less Spirits were targeted, they can't attack this turn" (Q31984: also one that was already refreshed). */
+FX_ACTIONS.TARGET_OWN = {
+  chk: a => Object.keys(a).every(k => ['do', 'if', 'names', 'match', 'n', 'op', 'bp', 'fx', 'step', 'noAttackLe'].includes(k)) && (a.step == null || (a.step === true && a.op === 'bp')) && ['bp', 'refresh', 'bpOrRefresh', 'fx'].includes(a.op) && (a.match == null || hasMatch(a.match)) && (a.n == null || (Number.isInteger(a.n) && a.n >= 1 && a.n <= 3 && !a.names))
+    && (a.names == null || (Array.isArray(a.names) && a.names.length >= 2 && a.names.length <= 4 && a.names.every(x => typeof x === 'string' && x))) && (/^bp/.test(a.op) ? Number.isInteger(a.bp) && a.bp >= 1000 : a.bp == null)
+    && (a.op === 'fx' ? !!a.fx && a.fx.trigger !== 'STATIC' && !parseEffects([a.fx]).error : a.fx == null) && (a.noAttackLe == null || (a.op === 'refresh' && Number.isInteger(a.noAttackLe))),
+  txt: a => `target ${a.names ? 'your ' + a.names.map(x => '"' + x + '"').join(' and ') + ', one of each' : a.n > 1 ? a.n + ' of your matching Spirits' : 'one of your matching Spirits'}: ${a.op === 'bp' ? '+' + a.bp + ' BP this ' + (a.step ? 'step' : 'turn') : a.op === 'refresh' ? 'refresh' : a.op === 'fx' ? 'it gains an effect this turn' : '+' + a.bp + ' BP this turn if it is refreshed, refresh it if it is exhausted'}`,
+  cands: (c, a) => ownTargetCands(c, { match: a.match }).filter(s => !a.names || a.names.some(n => CARDS[s.id].name.includes(n))),
+  can: (c, a) => { const L = FX_ACTIONS.TARGET_OWN.cands(c, a); return a.op === 'refresh' ? L.some(s => s.exhausted) : L.length > 0; },
+  run: async (c, a) => {
+    const L = FX_ACTIONS.TARGET_OWN.cands(c, a), T = [], worth = s => (a.op === 'refresh' || a.op === 'bpOrRefresh' ? (s.exhausted ? 1e6 : 0) : 0) + bpOf(s);
+    const groups = a.names ? a.names.map(n => () => L.filter(s => CARDS[s.id].name.includes(n) && !T.includes(s))) : Array.from({ length: a.n || 1 }, () => () => L.filter(s => !T.includes(s)));
+    for (let j = 0; j < groups.length; j++) {
+      const R = groups[j](); if (!R.length) continue;
+      const t = R.length === 1 ? R[0] : c.p.cpu ? R.slice().sort((x, y) => worth(y) - worth(x))[0] : await fxPickTarget(c, R, `✨ <b>${esc(_nm(c))}</b><br>Tap one of your ${a.names ? '"' + esc(a.names[j]) + '"' : 'Spirits'} (glowing).`);
+      if (t) T.push(t);
+    }
+    if (!T.length) { c.ctx.did = false; return; }
+    c.ctx.picked = T[0];
+    for (const t of T) {
+      const up = a.op === 'refresh' || (a.op === 'bpOrRefresh' && t.exhausted);
+      if (a.op === 'fx') { const e = parseEffects([a.fx]).effects[0]; (t.grantFx = (t.grantFx || []).filter(g => g.until === 'battle' ? g.battleNo === G.battleNo : g.turnNo === G.turnNo)).push({ e, until: 'turn', turnNo: G.turnNo, battleNo: G.battleNo }); log(`${_nm(c)}: ${CARDS[t.id].name} gains an effect this turn.`); }
+      else if (a.step) { const o = t.bpStep; t.bpStep = { t: G.turnNo, s: G.step, n: a.bp + (o && o.t === G.turnNo && o.s === G.step ? o.n : 0) }; log(`${_nm(c)}: ${CARDS[t.id].name} gains +${a.bp} BP this step.`); }
+      else if (!up) { t.bpMod = (t.bpMod || 0) + a.bp; log(`${_nm(c)}: ${CARDS[t.id].name} gains +${a.bp} BP this turn.`); }
+      else if (t.exhausted) { refreshOne(t); log(`${CARDS[t.id].name} is refreshed.`); await fireFx(c.p, 'REFRESHED', t, {}); }
+      if (a.noAttackLe != null && T.length <= a.noAttackLe) { t.noAtkTurn = G.turnNo; log(`${CARDS[t.id].name} can't attack this turn.`); }
+    }
+    io.view({ type: 'board' });
+  } };
+
+/* REVEAL_DISCARD {match}: "reveal a card from your decktop; if it's a <match> card, discard it. Return the rest to the decktop or deckbottom" */
+FX_ACTIONS.REVEAL_DISCARD = { chk: a => hasMatch(a.match) && Object.keys(a).every(k => ['do', 'if', 'match'].includes(k)),
+  txt: () => 'reveal a card from your decktop; discard it if it matches, else return it to the decktop or the deckbottom', can: c => c.p.deck.length > 0,
+  run: async (c, a) => {
+    c.p.revealed = c.p.deck.splice(0, 1); const x = c.p.revealed[0]; if (!x) { c.ctx.did = false; return; }
+    log(`${_nm(c)}: ${who(c.p)} ${c.p.cpu ? 'reveals' : 'reveal'} ${CARDS[x.id].name}.`); io.view({ type: 'board' }); await revealedFx(c.p); c.p.revealed.length = 0; c.ctx.picked = x;
+    if (fxMatch(CARDS[x.id], a.match)) { c.p.trash.push(x); log(`${_nm(c)}: ${CARDS[x.id].name} is discarded.`); io.view({ type: 'board' }); return; }
+    c.ctx.did = false;
+    const top = !c.p.cpu && (await ask({ title: `✨ ${_nm(c)}`, peek: true, html: 'Return the revealed card to the top or the bottom of your Deck?', cards: cardIds([x]), buttons: [{ label: 'Decktop', cls: 'primary', value: true }, { label: 'Deckbottom', cls: 'blue', value: false }] }, c.p.key)) === true;
+    if (top) c.p.deck.unshift(x); else c.p.deck.push(x);
+  } };
+/* HAND_DOWN_TO_OPP: "return cards from your Hand to the deckbottom in any order until it has as many cards as the opposing Hand or less" */
+FX_ACTIONS.HAND_DOWN_TO_OPP = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'return cards from your Hand to the deckbottom until you have no more than the opponent',
+  can: c => c.p.hand.length > c.opp.hand.length,
+  run: async c => {
+    let k = 0;
+    while (c.p.hand.length > c.opp.hand.length) {
+      const L = c.p.hand, d = (c.p.cpu ? L.slice().sort((x, y) => CARDS[x.id].cost - CARDS[y.id].cost)[0] : await chooseCard(c, L, `✨ ${_nm(c)}`, `Return a card from your Hand to the deckbottom (${L.length - c.opp.hand.length} left).`, false)) || L[0];
+      removeFrom(c.p.hand, d); c.p.deck.push(d); k++;
+    }
+    if (!k) { c.ctx.did = false; return; }
+    log(`${_nm(c)}: ${k} card${k === 1 ? '' : 's'} from ${poss(c.p)} Hand return to the deckbottom.`); io.view({ type: 'board' });
+  } };
+/* SUMMON_SELF_TRASH_PAID: "you can summon this card from the Trash" (its cost is paid as usual) */
+FX_ACTIONS.SUMMON_SELF_TRASH_PAID = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'summon this card from the Trash (paying its cost)',
+  can: c => c.p.trash.includes(c.src) && !trashLocked(c.src) && canPlacePaid(c.p, c.src),
+  run: async c => { c.ctx.did = FX_ACTIONS.SUMMON_SELF_TRASH_PAID.can(c) && !!(await summonPaid(c.p, c.src)); } };
+
+/* ACTIVATE_SUMMONED self: "activate one of this Spirit's When Summoned effects" (Encore). Whoever activates it, the effect's own condition must hold and ALLY_SUMMON_FX hears it. */
+(() => {
+  const A = FX_ACTIONS.ACTIVATE_SUMMONED, chk = A.chk, cands = A.cands, txt = A.txt;
+  A.eff = (c, t) => fxEntries(t).map(x => x.e).find(e => e.trigger === 'SUMMONED' && !(e.lv && !e.lv.includes(lvNo(t))) && !e.alsoAdvent && fxIf(c.p, c.opp, e.if, { selfInst: t, selfUid: t.uid }) && fxCan({ p: c.p, opp: c.opp, src: t, ctx: { selfInst: t, selfUid: t.uid } }, e));
+  A.chk = a => a.self === true ? a.match == null : a.self == null && chk(a);
+  A.txt = a => a.self ? "activate one of this Spirit's When Summoned effects" : txt(a);
+  A.cands = (c, a) => a.self ? [c.src].filter(s => c.p.spirits.includes(s) && !s.noFx && !!A.eff(c, s)) : cands(c, a);
+})();
+/* the activated effect itself says "you can": a human may decline it */
+const yesNo = async (c, t, e) => c.p.cpu !== false || !!(await ask({ title: `✨ ${CARDS[t.id].name}`, peek: true, cards: cardIds([t]), html: `<span class="fx-tag fxt-opt">Optional</span> You can ${esc(fxDescribe(e))}.`,
+  buttons: [{ label: 'Yes · Use Effect', cls: 'primary', value: true }, { label: 'No · Skip', cls: 'cancel', value: false }] }, c.p.key));
+/* ALLY_SUMMON_FX "when your <match> Spirit activates its When Summoned effect": queued behind the effect that just resolved */
+function summonFxDone(p, s) {
+  if (!G || G.over || !fieldList(p).some(f => fxEntries(f).some(({ e }) => e.trigger === 'ALLY_SUMMON_FX'))) return;
+  G.derivedQ = (G.derivedQ || []).concat([{ owner: p, trigger: 'ALLY_SUMMON_FX', src: null, ctx: { subject: s } }]);
+}
+/* OPP_REFRESHED "when an opposing Spirit refreshes" (from exhausted to refreshed) */
+function refreshedEv(t) {
+  const o = ownerOf(t); if (!o || !G.evQ || CARDS[t.id].type !== 'Spirit') return;
+  if (fieldList(G.p[other(o.key)]).some(f => fxEntries(f).some(({ e }) => e.trigger === 'OPP_REFRESHED'))) G.evQ.push({ type: 'OPP_REFRESHED', key: o.key, inst: t });
+}
+
+/* bpPer {n, keyword | per}: "for each <Spirit with X | exhausted White Spirit> you control, the targeting BP gets +n" */
+const bpPerN = (c, q) => q.n * (q.per ? perCount(c.p, q.per, c.opp) : c.p.spirits.filter(x => cardHasKeyword(CARDS[x.id], q.keyword)).length);
+/* EXHAUST_OWN_NEXUS {match}: "target one of your <X> Nexuses. Exhaust it" (then {if: {prev: true}}) */
+FX_ACTIONS.EXHAUST_OWN_NEXUS = { chk: a => Object.keys(a).every(k => ['do', 'if', 'may', 'match'].includes(k)) && (a.match == null || hasMatch(a.match)), txt: () => 'exhaust one of your matching Nexuses',
+  cands: (c, a) => c.p.nexus.filter(n => !n.exhausted && fxMatch(CARDS[n.id], a.match, n)), can: (c, a) => FX_ACTIONS.EXHAUST_OWN_NEXUS.cands(c, a).length > 0,
+  run: async (c, a) => {
+    const L = FX_ACTIONS.EXHAUST_OWN_NEXUS.cands(c, a), t = !L.length ? null : c.p.cpu ? L[0] : await fxPickTarget(c, L, `✨ <b>${esc(_nm(c))}</b><br>Tap one of your Nexuses to exhaust (glowing).`);
+    if (!t) { c.ctx.did = false; return; } t.exhausted = true; log(`${_nm(c)}: ${CARDS[t.id].name} is exhausted.`); io.view({ type: 'board' });
+  } };
+/* OPP_CORES_TO_RESERVE soulToo: true = "(The opponent chooses which core to send)" without "besides (Soul Core)": the Soul Core goes when no normal core is left, so a
+   Spirit that holds only the Soul Core can be targeted and depleted. The opponent is assumed to keep the Soul Core as long as possible. */
+(() => {
+  const O = FX_ACTIONS.OPP_CORES_TO_RESERVE, chk = O.chk, cands = O.cands, can = O.can, run = O.run, txt = O.txt, KEYS = ['do', 'if', 'may', 'cost', 'soulToo', 'targets', 'each', 'costLe', 'coresLe', 'exhaustedOnly', 'blockerOnly', 'fighting', 'untilOne', 'eachPer', 'eachLegacy'];
+  const strip = a => { const o = Object.assign({}, a); delete o.soulToo; return o; };
+  O.chk = a => a.soulToo == null ? chk(a) : a.soulToo === true && Object.keys(a).every(k => KEYS.includes(k)) && Number.isInteger(a.targets) && chk(strip(a));
+  O.txt = a => txt(a && a.soulToo ? strip(a) : a);
+  O.cands = (c, a) => !a || !a.soulToo ? cands(c, a) : c.opp.spirits.filter(t => totalCores(t) > (a.untilOne ? 1 : 0) && !fxImmune(c.opp, t) && (a.costLe == null || ccost(CARDS[t.id], t) <= a.costLe) && (a.coresLe == null || totalCores(t) <= a.coresLe)
+    && (!a.exhaustedOnly || t.exhausted) && (!a.blockerOnly || t === G.blocker) && (!a.fighting || t === G.attacker || t === G.blocker));
+  O.can = (c, a) => !a || !a.soulToo ? can(c, a) : O.cands(c, a).length > 0;
+  O.run = async (c, a) => {
+    if (!a.soulToo) return run(c, a);
+    const L = O.cands(c, a), T = L.length ? await pickOppSpirits(c, L, a.targets, `✨ <b>${esc(_nm(c))}</b><br>Tap the opposing Spirit${a.targets > 1 ? 's' : ''} to send cores from (glowing).`) : []; let moved = 0;
+    for (const t of T) {
+      const all = totalCores(t), n = Math.min(a.untilOne ? all - 1 : a.each + (a.eachPer ? perCount(c.p, a.eachPer) : 0) + (a.eachLegacy ? c.src.legacyN || 0 : 0), all, coreSafeMode(c.opp, t) ? coreTakeCap(c.opp, t, Infinity) : Infinity);
+      if (n < 1) continue;
+      const m = Math.min(n, t.cores), soul = n > m && !!t.soul;
+      coreEvN(c.opp, t.uid, 'reserve', m, soul); t.cores -= m; c.opp.reserve.n += m; if (soul) { t.soul = false; c.opp.reserve.soul = true; }
+      moved += n; log(`${_nm(c)}: ${n} core${n === 1 ? '' : 's'}${soul ? ' (with the Soul Core)' : ''} from ${poss(c.opp)} ${CARDS[t.id].name} go to the Reserve.`);
+    }
+    if (!moved) { c.ctx.did = false; return; }
+    checkDepletion(c.opp); io.view({ type: 'board' });
+  };
+})();
+
+/* Invoke costs of these sets (called from 02l):
+   coreFromOwn {match, exhausted}: "Send a core from one of your exhausted <X> to the Trash"; exhaustSelfOr {kind, match}: "Exhaust this Spirit or one of your <X>" */
+const INVOKE_COSTS2 = {
+  coreFromOwn: { ok: v => !!v && invokeMatchOK(v.match) && (v.exhausted == null || v.exhausted === true) && Object.keys(v).every(k => ['match', 'exhausted'].includes(k)),
+    cands: (p, f, v) => p.spirits.filter(s => totalCores(s) > 0 && (!v.exhausted || s.exhausted) && fxMatch(CARDS[s.id], v.match, s)),
+    txt: v => `send a core from one of your ${v.exhausted ? 'exhausted ' : ''}${v.match && v.match.name ? '"' + v.match.name.join('"/"') + '"' : 'Spirits'} to the Trash`,
+    pay: async (p, f, t) => { const soul = t.cores < 1; coreEvN(p, t.uid, 'trash', soul ? 0 : 1, soul); if (soul) { t.soul = false; p.trashCores.soul = true; } else { t.cores--; p.trashCores.n++; } log(`${CARDS[f.id].name}: a core from ${CARDS[t.id].name} goes to the Trash (cost).`); checkDepletion(p); },
+    best: L => L.slice().sort((a, b) => (spare(b) - spare(a)) || (bpOf(a) - bpOf(b)))[0], ask: 'Tap the Spirit that sends a core to the Trash (the cost).' },
+  exhaustSelfOr: { ok: v => !!v && ['nexus', 'spirit'].includes(v.kind) && invokeMatchOK(v.match) && Object.keys(v).every(k => ['kind', 'match'].includes(k)),
+    cands: (p, f, v) => (f.exhausted ? [] : [f]).concat(exhaustOwnCands(p, f, v).filter(t => t !== f)),
+    txt: () => 'exhaust this card or one of your matching cards',
+    pay: async (p, f, t) => { t.exhausted = true; if (p.spirits.includes(t)) exhaustedLater(p, f, [t]); log(`${CARDS[f.id].name}: ${CARDS[t.id].name} is exhausted (cost).`); },
+    best: (L, f) => L.find(t => t !== f) || L[0], ask: 'Tap the card to exhaust (the cost).' },
+};
+const invokeCost2 = c => c && Object.keys(INVOKE_COSTS2).find(k => c[k] != null);
+async function payInvokeCost2(p, f, c) {
+  const k = invokeCost2(c), D = INVOKE_COSTS2[k], L = D.cands(p, f, c[k]); if (!L.length) return false;
+  const t = p.cpu ? D.best(L, f) : await fxPickTarget({ p, opp: G.p[other(p.key)], src: f, ctx: {} }, L, `✨ <b>${esc(CARDS[f.id].name)}</b><br>${D.ask}`);
+  if (!t) return false;
+  await D.pay(p, f, t); return true;
+}
+/* the CPU uses an Encore when the paying Spirit keeps its Lv1 cores */
+const cpuCostOK2 = (p, f, c) => { const k = invokeCost2(c); return !k || (k === 'coreFromOwn' ? INVOKE_COSTS2[k].cands(p, f, c[k]).some(s => spare(s) >= 1) : INVOKE_COSTS2[k].cands(p, f, c[k]).some(t => t !== f || G.active !== p.key)); };
+
+/* STATIC BLOCK_TAX kind 'spiritCore' (26RCB02-X03, Q31985): "the opponent can't block unless they send a core from their Spirits to the Reserve"; not the blocker's only core */
+const taxCoreCands = (D, s) => D.spirits.filter(x => (x === s ? totalCores(x) > 1 : totalCores(x) > 0));
+function blockTaxStatic(att) {
+  const A = ownerOf(att), opp = A && G.p[other(A.key)];
+  return !!A && fieldList(A).some(f => fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'BLOCK_TAX' && e.kind === 'spiritCore' && (!e.lv || e.lv.includes(lvNo(f))) && fxIf(A, opp, e.if || {}, { selfInst: f }) && fxMatch(CARDS[att.id], e.match, att)));
+}
+async function payTaxCore(D, att, s) {
+  const L = taxCoreCands(D, s); if (!L.length) return false;
+  const t = D.cpu ? L.slice().sort((a, b) => (spare(b) - spare(a)) || (bpOf(a) - bpOf(b)))[0] : await fxPickTarget({ p: D, opp: G.p[other(D.key)], src: att, ctx: {} }, L, `🛡 <b>${esc(CARDS[s.id].name)}</b><br>Tap the Spirit that sends a core to the Reserve, so that it can block.`);
+  if (!t) return false;
+  const soul = t.cores < 1; coreEvN(D, t.uid, 'reserve', soul ? 0 : 1, soul);
+  if (soul) { t.soul = false; D.reserve.soul = true; } else { t.cores--; D.reserve.n++; }
+  log(`${who(D)} ${D.cpu ? 'sends' : 'send'} a core from ${CARDS[t.id].name} to the Reserve to block.`); checkDepletion(D); io.view({ type: 'board' });
+  return D.spirits.includes(s);
+}
+/* card field legacyExFor {family}: "when you activate the Legacy of your <family> card, the symbol of this card in the Trash can be treated as an EX Symbol" (26RCB02-010) */
+const legacyExFor = (t, card) => { const x = CARDS[t.id] && CARDS[t.id].legacyExFor; return !!x && (card.families || []).includes(x.family); };
+/* BOUNCE_OPP noTR: true = "target an opposing Nexus that isn't during True Release" (26RCB02-042) */
+(() => {
+  const B = FX_ACTIONS.BOUNCE_OPP, chk = B.chk, cands = B.cands;
+  B.chk = a => (a.noTR == null || (a.noTR === true && a.kind === 'nexus')) && chk(a);
+  B.cands = (c, a) => cands(c, a).filter(t => !a.noTR || !(CARDS[t.id].trueRelease && lvNo(t) >= 2));
+})();

@@ -71,6 +71,7 @@
   "reduceIf",
   "reduceAllSlotsGe",
   "reducePerOppReserve",
+  "legacyExFor",
   "shamanReduction",
   "colorlessIf",
   "leaveSummon",

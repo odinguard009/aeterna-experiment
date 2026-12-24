@@ -11995,7 +11995,8 @@
       "type": "Spirit",
       "color": "green"
      },
-     "from": "hand"
+     "from": "hand",
+     "pay": true
     }
    ],
    "thenFlash": true
