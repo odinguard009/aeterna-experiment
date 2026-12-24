@@ -57790,9 +57790,6 @@
   "C_ONCE",
   "M_OPTIONAL"
  ],
- "BS64-002": [
-  "C_LEVEL"
- ],
  "BS64-003": [
   "A_COUNTER",
   "A_SOUL_STATE",
@@ -61471,10 +61468,6 @@
   "K_ADVENT",
   "M_OPTIONAL",
   "T_SUMMONED"
- ],
- "BS67-055": [
-  "C_CONTROL",
-  "K_MIRAGE"
  ],
  "BS67-056": [
   "A_DISCARD_OPP",
@@ -66352,7 +66345,6 @@
   "M_THEN",
   "T_SUMMONED"
  ],
- "BS70-037": [],
  "BS70-038": [
   "A_EXHAUST",
   "C_CONTROL",
@@ -66564,10 +66556,6 @@
   "M_OPTIONAL",
   "T_ATTACKS",
   "T_SUMMONED"
- ],
- "BS70-060": [
-  "A_EXHAUST",
-  "C_LEVEL"
  ],
  "BS70-061": [
   "A_COUNTER",
