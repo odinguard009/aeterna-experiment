@@ -268,8 +268,8 @@ test('RC-03 one board update plays in order: destruction, Life break, then the c
     const seen = {}, t0 = performance.now(), mark = k => { if (seen[k] == null) seen[k] = Math.round(performance.now() - t0); };
     new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.classList) for (const k of ['ae-a-die', 'ae-a-shard', 'ae-a-fly']) if (n.classList.contains(k)) mark(k); }).observe(document.getElementById('ae-fx'), { childList: true });
     P.spirits = [b]; P.life -= 1; P.reserve.n += 1; BS.render();
-    const eb = document.querySelector(`[data-a="field"][data-v$=":${b.uid}"]`); const slide = eb.getAnimations().find(x => x.effect.getKeyframes()[0].transform.startsWith('translate'));
-    if (slide) seen.slide = Math.round(slide.effect.getTiming().delay);
+    const eb = document.querySelector(`[data-a="field"][data-v$=":${b.uid}"]`); const slide = eb.getAnimations().find(x => x.id === 'slide');
+    await Promise.resolve(); if (slide) seen.slide = Math.round(performance.now() - t0 + slide.effect.getTiming().delay);      // on the same clock as the marks, also on a busy machine
     await new Promise(res => setTimeout(res, 3000));
     return seen;
   });

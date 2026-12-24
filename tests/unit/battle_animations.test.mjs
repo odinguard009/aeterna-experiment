@@ -220,3 +220,24 @@ test('PF9-2b a core gem reads its start point when its turn comes, not when it w
   });
   assert.equal(r, 400 + 20 - 10);
 });
+
+// owner 2026-12-25: cards moved while another card was still animated (the row scrolled at once; a second board update lost the waiting cues; a slide undid the turn of an exhausted card)
+test('AC-1 a card holds its place and its turn until its own step, also when the board is drawn again; a destroyed card stays until its destruction', async () => {
+  const { page, errors } = await open('phone');
+  const r = await page.evaluate(async () => {
+    const G = BS.testSetup(), O = G.p.opponent, id = Object.keys(BS.CARDS).find(i => BS.CARDS[i].type === 'Spirit' && BS.isSpiritForm(BS.CARDS[i])), mk = () => { const f = BS.mkInst(id); f.cores = 1; return f; };
+    O.cpu = true; O.spirits = [mk(), mk(), mk(), mk()]; O.spirits[1].exhausted = true; BS.SETTINGS.anim = 'full'; BS.SETTINGS.speed = 'normal'; BS.render();
+    const el = f => document.querySelector(`[data-a="field"][data-v$=":${f.uid}"]`), at = f => { const b = el(f).getBoundingClientRect(); return { x: b.x + b.width / 2, w: b.width }; }, [a, b, c, d] = O.spirits;
+    await new Promise(x => setTimeout(x, 700)); BS.aeQueueReset();
+    aeGroup('busy'); aeSlot(900);                                  // another cue is playing
+    const was = [at(b), at(c)], far = mk(); O.spirits = [b, c, d, far]; BS.render();      // a leaves, a new card arrives out of view
+    const moved = () => [at(b), at(c)].map((p, i) => Math.max(Math.abs(p.x - was[i].x), Math.abs(p.w - was[i].w)));
+    const out = { first: moved(), ghost: document.querySelectorAll('#ae-fx .ae-a-ghost').length, hidden: getComputedStyle(el(far)).opacity };
+    BS.render(); BS.render(); await new Promise(x => setTimeout(x, 300)); out.again = moved(); out.hidden2 = getComputedStyle(el(far)).opacity;
+    await new Promise(x => setTimeout(x, 3500)); const row = el(far).closest('[data-scroll]').getBoundingClientRect(), f = el(far).getBoundingClientRect();
+    out.end = { moved: Math.max(...moved()) > 10, seen: f.left >= row.left - 2 && f.right <= row.right + 2, opacity: getComputedStyle(el(far)).opacity, ghost: document.querySelectorAll('#ae-fx .ae-a-ghost').length, left: el(b).getAnimations().length };
+    return out;
+  });
+  assert.ok(Math.max(...r.first, ...r.again) < 3, JSON.stringify(r)); assert.equal(r.ghost, 1); assert.equal(r.hidden, '0'); assert.equal(r.hidden2, '0');
+  assert.deepEqual(r.end, { moved: true, seen: true, opacity: '1', ghost: 0, left: 0 }); assert.deepEqual(errors, []);
+});

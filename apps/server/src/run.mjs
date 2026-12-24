@@ -86,7 +86,8 @@ export async function startServer({ port = 0, server = null, origin = null, maxR
   const forfeit = (room, loser) => {
     const h = running(room); if (!h) return;
     const summary = { winner: loser === 'player' ? 'opponent' : 'player', turn: h.E.G ? h.E.G.turnNo : null, forfeit: loser };
-    toRoom(room, { t: 'over', summary });
+    const record = h.E.portRecord();
+    for (const c of subsIn(room.id)) if (c.ws.readyState === 1) c.ws.send(JSON.stringify({ t: 'over', summary, ...(c.key ? { record } : {}) }));
     (async () => recordMatch(room, h, summary))().catch(e => console.error('[store] ' + String(e && e.message)));
     endRoom(room);
   };

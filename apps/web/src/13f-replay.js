@@ -57,6 +57,6 @@ async function replayOpenFile(file) {
   let o = null;
   try { o = JSON.parse(await readFileText(file)); } catch (e) { await uiInfo('Replay', 'Could not read that file.'); return; }
   if (o && o.v === 1 && o.kind === 'aeterna-viewer') await openViewer(o);
-  else await replayFromRecord(o);
+  else await replayFromRecord(o, undefined, o && o.seat);
 }
 document.addEventListener('change', e => { const t = /** @type {HTMLInputElement} */ (e.target); if (t.id === 'in-replay' && t.files && t.files[0]) { const f = t.files[0]; t.value = ''; replayOpenFile(f); } });

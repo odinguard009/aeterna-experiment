@@ -45,6 +45,7 @@ async function startNewGame(opts) {
   io.view({ type: 'screen', id: 'view-playmat' });
   io.view({ type: 'board' });
   try {
+    const gate = SIM || opts.noHistory ? null : io.hold('start'); if (gate) { await gate; if (SESSION !== my) return; }      // the host's opening screen; replays and servers have none
     let first;
     if (SIM || W) { first = rng() < 0.5 ? 'player' : 'opponent'; if (W) log('Watching: the CPU plays both sides.'); log(`${G.p[first].name} goes first.`); }
     else if (firstOpt !== 'coin') { first = firstOpt === 'me' ? 'player' : 'opponent'; log(first === 'player' ? 'You go first (set in the match setup).' : 'The CPU goes first (set in the match setup).'); }

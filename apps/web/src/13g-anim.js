@@ -56,7 +56,8 @@ function animIdle() {                               // a promise that resolves w
 /* owner 2026-11-15: a cue is anchored to its card. `r` may be a function (see anc) that reads the card's rect when the cue really starts
    (cues wait in the queue while rows re-centre or scroll) and again on every frame while it shows, so a moving card never leaves its cue behind. */
 /* PF9 item 2 (owner 2026-11-15): a card that has left the DOM gives null, so its waiting or showing cue is dropped instead of playing on the empty spot (was: the old rect). Revert: `|| fb` for a missing element */
-const anc = (uid, fb) => () => { const e = document.querySelector(`[data-a="field"][data-v$=":${uid}"]`); return e ? rectOf(e) || fb : null; };
+/* online play (2026-12-25): the online board marks its cards and zones with ofield / ozone, so every selector here ends with $= and serves both boards */
+const anc = (uid, fb) => () => { const e = document.querySelector(`[data-a$="field"][data-v$=":${uid}"]`); return e ? rectOf(e) || fb : null; };
 const aeAt = (r, f) => typeof r === 'function' ? () => { const q = r(); return q && (f ? f(q) : q); } : f && r ? f(r) : r;   // a rect or a live getter, mapped by f
 const placeR = (d, r) => { d.style.left = r.x + 'px'; d.style.top = r.y + 'px'; d.style.width = r.w + 'px'; d.style.height = r.h + 'px'; };
 function aeFx(cls, r, html, ms, place) {
@@ -100,7 +101,7 @@ function flyGem(a, b, side, soul, nth) {            // a, b: rects or live gette
   };
   if (q > 4) setTimeout(go, q); else go();
 }
-const coreEnd = (x, side) => ['reserve', 'void', 'trash', 'life', 'count'].includes(x) ? rectOf(visEl(`[data-a="zone"][data-v="${side}:${x}"]`)) : rectOf(document.querySelector(`[data-a="field"][data-v$=":${x}"]`));
+const coreEnd = (x, side) => ['reserve', 'void', 'trash', 'life', 'count'].includes(x) ? rectOf(visEl(`[data-a$="zone"][data-v="${side}:${x}"]`)) : rectOf(document.querySelector(`[data-a$="field"][data-v$=":${x}"]`));
 /* 2026-11-09 owner: engine core cues wait for the board update that follows them, so they play in the order of the update
    (the attack, a destruction, the Life break first; then the cores travel), not before it. Ends are read again after the redraw,
    so a gem lands where its card now stands; with no redraw within 250 ms they play anyway. */
@@ -121,7 +122,7 @@ function coreFlows(prev, now, full) {
   if (!full) return;
   for (const side of ['player', 'opponent']) {
     const src = [], dst = [], P = prev.zn[side], N = now.zn[side];
-    for (const z of ['reserve', 'trash', 'void', 'count', 'life']) { const d = N[z] - P[z]; if (d) (d < 0 ? src : dst).push({ id: z, n: Math.abs(d), r: () => rectOf(visEl(`[data-a="zone"][data-v="${side}:${z}"]`)) }); }
+    for (const z of ['reserve', 'trash', 'void', 'count', 'life']) { const d = N[z] - P[z]; if (d) (d < 0 ? src : dst).push({ id: z, n: Math.abs(d), r: () => rectOf(visEl(`[data-a$="zone"][data-v="${side}:${z}"]`)) }); }
     const uids = new Set(); for (const m of [prev.cards, now.cards]) for (const [u, c] of m) if (c.k === side) uids.add(u);
     for (const u of uids) {
       const a = prev.cards.get(u), b = now.cards.get(u), d = (b ? b.co : 0) - (a ? a.co : 0);
@@ -141,7 +142,7 @@ function coreFlows(prev, now, full) {
 /* v0.138.0: Draw Step, a card back slides from the deck to the hand (the opponent's pile to its hand pill) */
 function drawFly(ev) {
   if (SIM || animMode() !== 'full') return;
-  const ends = () => [rectOf(visEl(`[data-a="zone"][data-v="${ev.side}:deck"]`)), ev.side === 'player' ? rectOf(visEl('.hand-area')) : rectOf(visEl('.opp-hand-pill'))], L = $('ae-fx'); if (!L || ends().some(x => !x)) return;
+  const ends = () => [rectOf(visEl(`[data-a$="zone"][data-v="${ev.side}:deck"]`)), ev.side === 'player' ? rectOf(visEl('.hand-area')) : rectOf(visEl('.opp-hand-pill'))], L = $('ae-fx'); if (!L || ends().some(x => !x)) return;
   const d = document.createElement('div'); d.className = 'ae-a-flyc' + (ev.side === 'opponent' ? ' cpu' : '');
   aeGroup('draw' + ev.side); const f = spdF(), q = aeSlot(460 * f);
   const go = () => { const [a, b] = ends(); if (!a || !b) return;      // PF9 item 2: read when the card starts to fly
@@ -149,32 +150,17 @@ function drawFly(ev) {
     run.onfinish = () => d.remove(); setTimeout(() => d.remove(), 900 * f); };
   if (q > 4) setTimeout(go, q); else go();
 }
-function burstFlip(ev) {
+const burstRect = side => [...document.querySelectorAll('#view-playmat .ba-card.set-burst')].map(rectOf).find(r => r && (side === 'opponent') === (r.y + r.h / 2 < innerHeight / 2));
+function burstFlip(ev, r = burstRect(ev.side)) {
   if (SIM || animMode() !== 'full' || !CARDS[ev.id]) return;
-  const mid = innerHeight / 2, all = [...document.querySelectorAll('#view-playmat .ba-card.set-burst')].map(rectOf).filter(r => r && (ev.side === 'opponent') === (r.y + r.h / 2 < mid));
-  const r = all[0], L = $('ae-fx'); if (!r || !L) return;
+  const L = $('ae-fx'); if (!r || !L) return;
   aeGroup('burst' + ev.side); const d = aeFx('ae-a-flip', { x: r.x - r.w * .3, y: r.y - r.h * .3, w: r.w * 1.6, h: r.h * 1.6 }, cardFaceHTML(CARDS[ev.id], true), 800);
   aliveBurst({ x: r.x - r.w * .5, y: r.y - r.h * .5, w: r.w * 2, h: r.h * 2 }, '#ffd56b', true);
   if (d) d.style.setProperty('--w', Math.round(r.w * 1.6) + 'px');
 }
 /* v0.216.0 (owner): a card the CPU just put on the field scrolls into view (row and page), so you see what was played; SIM and Off mode never reach this */
 const cpuSide = k => !!(G && G.p[k] && G.p[k].cpu);      // owner 2026-11-13 (PF7.3): a CPU side's acting card; both sides in Watch CPU vs CPU
-function focusNew(uid) {
-  const e = document.querySelector(`[data-a="field"][data-v$=":${uid}"]`); if (!e || !e.scrollIntoView) return;
-  try { e.scrollIntoView({ behavior: animMode() === 'full' ? 'smooth' : 'auto', inline: 'center', block: 'nearest' }); } catch (_) { /* old WebView: skip */ }
-}
-/** 2026-11-09 owner: Field cards that moved (a card left or arrived beside them) slide from the old place to the new one, in their own
-    step after the destructions, instead of jumping (FLIP: the card is drawn at its old place until its turn in the queue) */
-function aeSlides(prev, now) {
-  const f = spdF(), mv = [];
-  for (const [uid, c] of now.cards) { const o = prev.cards.get(uid); if (!o || !o.r || !c.r) continue;
-    const dx = (o.r.x + o.r.w / 2) - (c.r.x + c.r.w / 2), dy = (o.r.y + o.r.h / 2) - (c.r.y + c.r.h / 2);
-    if (Math.abs(dx) > 3 || Math.abs(dy) > 3) mv.push({ uid, dx, dy }); }
-  if (!mv.length) return;
-  const ms = (isPC() ? 320 : 520) * f;   // owner 2026-11-15 (PF8 n): phone rows re-centre, so the slide is slower there to stay readable
-  aeGroup('slide'); const q = aeSlot(ms);
-  for (const m of mv) { const e = document.querySelector(`[data-a="field"][data-v$=":${m.uid}"]`); if (e && e.animate) e.animate([{ transform: `translate(${Math.round(m.dx)}px,${Math.round(m.dy)}px)` }, { transform: 'translate(0,0)' }], { duration: ms, delay: q, fill: 'backwards', easing: 'cubic-bezier(.3,.1,.2,1)', composite: 'add' }); }
-}
+function focusNew(uid) { aeKeep(); aeShow([uid]); aeSettle(); }      // 13za-anchor.js: the row slides there when its turn comes
 /** v0.228.0 (CrossOver gap plan, D7): the first time a side's Key Card enters the Field a banner crosses the screen (card art, name, "KEY CARD"), once per match
     and side, ~1.5 s at Normal (it follows the speed setting; Reduced / Off / Instant show none). Original CSS only; display only, input is never blocked. */
 function keyCut(uid, k) {
@@ -189,16 +175,23 @@ function animCues() {
   if (SIM || !G) { ANIM = null; return; }
   const mode = animMode(), cards = new Map();
   if (mode === 'off') { ANIM = null; return; }
+  const old = ANIM && ANIM.g === G ? ANIM : null, seen = [];
+  if (old) for (const k of ['player', 'opponent']) if (cpuSide(k)) for (const f of fieldList(G.p[k])) if (!old.cards.has(f.uid) || (G.attacker && G.attacker.uid === f.uid && old.att !== f.uid)) seen.push(f.uid);
+  aeCarry(); aeShow(seen);      // before the places are measured
   for (const k of ['player', 'opponent']) for (const f of fieldList(G.p[k])) {
     const c = CARDS[f.id]; if (!c) continue;
-    cards.set(f.uid, { k, co: (f.cores || 0) + (f.soul ? 1 : 0), ex: f.heavy ? 180 : f.exhausted ? 90 : 0, bp: isSpiritForm(c) ? bpOf(f) : null, lv: isSpiritForm(c) ? lvNo(f) : null, r: rectOf(document.querySelector(`[data-a="field"][data-v$=":${f.uid}"]`)) });
+    cards.set(f.uid, { k, id: f.id, co: (f.cores || 0) + (f.soul ? 1 : 0), ex: f.heavy ? 180 : f.exhausted ? 90 : 0, bp: isSpiritForm(c) ? bpOf(f) : null, lv: isSpiritForm(c) ? lvNo(f) : null, r: rectOf(document.querySelector(`[data-a$="field"][data-v$=":${f.uid}"]`)) });
   }
   const zn = {}; for (const k of ['player', 'opponent']) { const p = G.p[k]; zn[k] = { reserve: p.reserve.n + (p.reserve.soul ? 1 : 0), trash: p.trashCores.n + (p.trashCores.soul ? 1 : 0), void: p.void, count: p.count, life: p.life }; }
   const now = { g: G, cards, zn, hand: new Set(G.p.player.hand.map(h => h.uid)), life: { player: G.p.player.life, opponent: G.p.opponent.life },
     att: G.attacker ? G.attacker.uid : null, blk: G.blocker ? G.blocker.uid : null };
   const prev = ANIM; ANIM = now;
-  if (!prev || prev.g !== G || G.over) { for (const k in CF_SEEN) delete CF_SEEN[k]; CF_PEND = []; clearTimeout(CF_T); CF_T = 0; return; }      // the first board of a match sets the baseline
-  const full = mode === 'full';
+  if (!prev || prev.g !== G || G.over) { for (const k in CF_SEEN) delete CF_SEEN[k]; CF_PEND = []; clearTimeout(CF_T); CF_T = 0; aeSettle(); return; }      // the first board of a match sets the baseline
+  animPlay(prev, now, mode === 'full');
+}
+/** Plays the difference of two boards. net: the online board; nothing on that way may read G (an offline match can still be open behind it). */
+function animPlay(prev, now, full, net) {
+  const cards = now.cards;
   /* 2026-11-09 owner: one board update plays in the order things happen: attack, new cards, destructions, the remaining cards
      sliding to their new places, the Life break, then the cores travelling (engine cues first, then the other net moves), and last
      the changes on each card (exhaust, level, BP). Each step is its own group in the queue (aeGroup), so they never overlap. */
@@ -206,37 +199,37 @@ function animCues() {
     const a = cards.get(now.att);
     if (a) {
       const t = now.blk && cards.get(now.blk), def = a.k === 'player' ? 'opponent' : 'player';
-      if (cpuSide(a.k)) focusNew(now.att);      // owner 2026-11-13 (PF7.3): the attacker comes into view too
-      aeGroup('att' + now.att); const lr = rectOf(visEl(`[data-a="zone"][data-v="${def}:life"]`));
-      aeBeam(anc(now.att, a.r), t ? anc(now.blk, t.r) : () => rectOf(visEl(`[data-a="zone"][data-v="${def}:life"]`)) || lr, a.k === 'opponent', !full);
+      aeGroup('att' + now.att); const lr = rectOf(visEl(`[data-a$="zone"][data-v="${def}:life"]`));
+      aeBeam(anc(now.att, a.r), t ? anc(now.blk, t.r) : () => rectOf(visEl(`[data-a$="zone"][data-v="${def}:life"]`)) || lr, a.k === 'opponent', !full);
     }
   }
-  const gone = [...prev.cards.keys()].some(u => !cards.has(u));
-  if (full && !gone) aeSlides(prev, now);         // a card arrives: the others make room first, then it appears
-  for (const [uid, c] of cards) if (!prev.cards.has(uid)) { aeGroup('c' + uid); aeFx('ae-a-sum' + (c.k === 'opponent' ? ' cpu' : ''), anc(uid, c.r), '', 500); if (cpuSide(c.k)) focusNew(uid); if (full) keyCut(uid, c.k); }
+  const gone = [...prev.cards.keys()].some(u => !cards.has(u)), kept = AE_KEEP;
+  if (!gone) aeSettle();         // a card arrives: the others make room first, then it appears
+  for (const [uid, c] of cards) if (!prev.cards.has(uid)) { aeGroup('c' + uid); aeFx('ae-a-sum' + (c.k === 'opponent' ? ' cpu' : ''), anc(uid, c.r), '', 500); if (full && !net) keyCut(uid, c.k); }
   for (const [uid, o] of prev.cards) if (!cards.has(uid)) {
     aeGroup('d' + uid); aeFx('ae-a-die', o.r, '', 550);
-    if (!full || !o.r) continue;                    // v0.124.0 U14d: flash, shards and dust where the card stood
+    if (!full || !o.r) continue;
+    aeGhost(o, kept && kept.get(uid));              // v0.124.0 U14d: flash, shards and dust where the card stood
     aeFx('ae-a-flash', o.r, '', 350);
     for (let i = 0; i < 6; i++) {
       const d = aeFx('ae-a-card-shard', { x: o.r.x + o.r.w / 2 - 6, y: o.r.y + o.r.h / 2 - 6, w: 12, h: 12 }, '', 700), a = i * Math.PI / 3 + 0.3;
       if (d) { d.style.setProperty('--dx', Math.round(Math.cos(a) * 54) + 'px'); d.style.setProperty('--dy', Math.round(Math.sin(a) * 54 + 10) + 'px'); }
     }
   }
-  if (full && gone) aeSlides(prev, now);          // a card left: it breaks first, then the others close the gap
+  if (gone) aeSettle();          // a card left: it breaks first, then the others close the gap
   for (const k of ['player', 'opponent']) {
     if (!(now.life[k] < prev.life[k])) continue;
-    const r = () => rectOf(visEl(`[data-a="zone"][data-v="${k}:life"]`)); if (!r()) continue; aeGroup('l' + k);      // PF9 item 2: follows the Life box
+    const r = () => rectOf(visEl(`[data-a$="zone"][data-v="${k}:life"]`)); if (!r()) continue; aeGroup('l' + k);      // PF9 item 2: follows the Life box
     if (!full) { aeFx('ae-a-hit', r, '', 450); continue; }
     for (let i = 0; i < 6; i++) {
       const d = aeFx('ae-a-shard', aeAt(r, q => ({ x: q.x + q.w / 2 - 5, y: q.y + q.h / 2 - 5, w: 10, h: 10 })), '', 650);
       if (d) { const a = i * Math.PI / 3 + 0.4; d.style.setProperty('--dx', Math.round(Math.cos(a) * 42) + 'px'); d.style.setProperty('--dy', Math.round(Math.sin(a) * 42) + 'px'); }
     }
   }
-  cfFlush(); coreFlows(prev, now, full); for (const k in CF_SEEN) delete CF_SEEN[k];
+  if (!net) cfFlush(); coreFlows(prev, now, full); for (const k in CF_SEEN) delete CF_SEEN[k];
   for (const [uid, c] of cards) {
     const o = prev.cards.get(uid); if (!o) continue; aeGroup('c' + uid);
-    if (full && c.ex !== o.ex) { const e = document.querySelector(`[data-a="field"][data-v$=":${uid}"]`); if (e && e.animate) e.animate([{ transform: `rotate(${o.ex}deg)` }, { transform: `rotate(${c.ex}deg)` }], { duration: 280 * spdF(), delay: aeSlot(280 * spdF()), fill: 'backwards', easing: 'ease-out' }); }   // one Refresh = one level (180 -> 90 -> 0)
+    if (full && c.ex !== o.ex) { const e = document.querySelector(`[data-a$="field"][data-v$=":${uid}"]`), run = e && e.getAnimations().find(a => a.id === 'turn'), from = run ? /** @type {KeyframeEffect} */ (run.effect).getKeyframes()[0].transform : `rotate(${o.ex}deg)`; if (run) run.cancel();      /* a second turn before the first was shown: one turn */ if (e && e.animate) e.animate([{ transform: from }, { transform: `rotate(${c.ex}deg)` }], { id: 'turn', duration: 280 * spdF(), delay: aeSlot(280 * spdF()), fill: 'backwards', easing: 'ease-out' }); }   // one Refresh = one level (180 -> 90 -> 0)
     if (c.lv != null && o.lv != null && c.lv > o.lv) aeFx('ae-a-lv', anc(uid, c.r), '', 600);
     if (c.bp != null && o.bp != null && c.bp !== o.bp) aeFx('ae-a-bp' + (c.bp < o.bp ? ' down' : ''), anc(uid, c.r), `${c.bp > o.bp ? '+' : '−'}${Math.abs(c.bp - o.bp)}`, 650);
   }

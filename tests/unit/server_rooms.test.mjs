@@ -107,6 +107,33 @@ test('M6-24 frames on the wire: the seat sees its own side only, the spectator o
   assert.ok(withHand > 0, 'the seat saw its own hand ids at least once');
 });
 
+test('ON22 cues: both sides and a watcher get the same list of what happened, only cards the public log names, and the attacks', async () => {
+  const seen = { attack: 0, effect: 0, played: 0 }, shape = { attack: ['blk', 'side', 'type', 'uid'], effect: ['id', 'magic', 'side', 'text', 'trg', 'type'], played: ['id', 'side', 'type'], burst: ['id', 'side', 'type'], reveal: ['ids', 'side', 'src', 'type'] };
+  for (const [seed, deck, deckB] of [[4, 'std01', 'std03'], [9, 'std05', 'std02'], [12, 'std04', 'std06']]) {
+    const E = roomEngine(), views = [];
+    const H = newRoomHost(E, { send: (msg, key) => { if (msg.t === 'view') views.push({ key, m: msg }); } });
+    for (const k of ['player', 'opponent', null]) H.register(k);
+    assert.equal(H.start({ seed, deck, deckB, humanB: true }).ok, true);
+    await scriptToOver(H);
+    const of = key => views.filter(v => v.key === key).map(v => v.m.cues || []);
+    assert.deepEqual(of('player'), of('opponent')); assert.deepEqual(of('player'), of(null));
+    const log = new Set(); let attacks = 0;
+    for (const { key, m } of views) {
+      if (key !== null) continue;
+      for (const l of m.frame.log) log.add(l);
+      for (const c of m.cues || []) {
+        assert.ok(shape[c.type], 'unknown cue ' + c.type); assert.deepEqual(Object.keys(c).filter(k => !shape[c.type].includes(k)), [], c.type);
+        if (c.type in seen) seen[c.type]++;
+        if (c.type === 'attack') { if (!c.blk) attacks++; continue; }
+        for (const id of c.ids || [c.id]) assert.ok([...log].some(l => l.includes(E.CARDS[id].name)), `${c.type} shows ${id}, which the log does not name`);
+      }
+    }
+    assert.ok(attacks > 0);
+  }
+  for (const k in seen) assert.ok(seen[k] > 0, 'no ' + k);
+  console.log('cues', JSON.stringify(seen));
+});
+
 test('M6-27 room host: onOver fires once at the end with the summary and the v2 record (the M7 store hook)', async () => {
   const E = roomEngine();
   const calls = [];

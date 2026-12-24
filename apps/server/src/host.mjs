@@ -23,14 +23,28 @@ export function newRoomHost(E, opts) {
     E, started: null, over: false, error: null, summary: null, record: null, open: null, saved: null, timedOut: 0, flushes: 0,
     start: null, answer: null, answerCPU: null, snapshot: null, pending: null, register: null, unregister: null, stop: null
   };
-  let dirty = false, flushTimer = null;
+  let dirty = false, flushTimer = null, cues = [], fight = '';
+  /** What both players see happen between two frames (one frame can hold a whole turn of the bot). Built field by field from this list: no other record leaves the server,
+   *  and each one names only cards the public log names too. */
+  const CUES = {
+    effect: e => (e.text ? { id: e.id, text: e.text, trg: e.trg, ...(e.magic ? { magic: true } : {}) } : null),
+    played: e => ({ id: e.id }), burst: e => ({ id: e.id }), reveal: e => ({ ids: e.ids, src: e.src })
+  };
+  const cue = c => { cues.push(c); if (cues.length > 24) cues.shift(); };
+  const note = ev => {
+    if (Object.hasOwn(CUES, ev.type)) { const c = CUES[ev.type](ev); if (c) cue({ type: ev.type, side: ev.side, ...c }); return; }
+    const G = ev.type === 'board' ? E.G : null; if (!G) return;
+    const a = G.attacker, b = G.blocker, now = a ? a.uid + '|' + (b ? b.uid : '') : '';
+    if (now && now !== fight) cue({ type: 'attack', side: G.p.player.spirits.includes(a) ? 'player' : 'opponent', uid: a.uid, ...(b ? { blk: b.uid } : {}) });
+    fight = now;
+  };
 
   const frameGuard = key => {
     const bad = leaks(frameFor(E, key), key);
     if (bad.length) { H.error = 'view guard: ' + bad.join('; '); return true; }   // a broken frame is dropped, never sent
     return false;
   };
-  const pushFrame = key => { if (!E.G || frameGuard(key)) return; send({ t: 'view', frame: frameFor(E, key) }, key); H.flushes++; };
+  const pushFrame = (key, seen) => { if (!E.G || frameGuard(key)) return; send({ t: 'view', frame: frameFor(E, key), ...(seen && seen.length ? { cues: seen } : {}) }, key); H.flushes++; };
   const broadcast = msg => { for (const key of viewers) send(msg, key); };
 
   const flush = () => {
@@ -38,18 +52,19 @@ export function newRoomHost(E, opts) {
     if (!dirty) return;
     dirty = false;
     if (!E.G) return;
+    const seen = cues; cues = [];
     if (E.G.over && !H.over) {
       H.over = true;
       H.summary = E.matchSummary();
       try { H.record = E.portRecord(); } catch (e) { H.record = null; H.error = H.error || 'record: ' + e.message; }
-      broadcast({ t: 'over', summary: H.summary });
+      for (const key of viewers) send({ t: 'over', summary: H.summary, ...(key ? { record: H.record } : {}) }, key);      // the two players get the record (decks, replay); a watcher does not
       // M7: the finished match is handed to the room's recorder (run.mjs writes it to the store). It is
       // fire-and-forget here - the summary/record are already broadcast - and H.saved lets a test await it.
       H.saved = onOver
         ? Promise.resolve().then(() => onOver(H)).catch(e => { H.error = H.error || 'onOver: ' + (e && e.message ? e.message : String(e)); return null; })
         : Promise.resolve(null);
     }
-    for (const key of viewers) pushFrame(key);
+    for (const key of viewers) pushFrame(key, seen);
   };
   const schedule = () => { dirty = true; if (!flushTimer) flushTimer = setTimeout(flush, 0); };
 
@@ -79,6 +94,7 @@ export function newRoomHost(E, opts) {
     view(ev) {
       if (!ev || !E.VIEW_TYPES.includes(ev.type)) { H.error = 'unknown view record ' + JSON.stringify(ev); return; }   // never throw inside the engine's sync path
       if (ev.type === 'acted') broadcast({ t: 'acted', seat: ev.seat, ok: !!ev.ok, ...(ev.why ? { why: String(ev.why) } : {}) });   // v0.108.0 (M8): the online client learns an intent was refused
+      note(ev);
       schedule();
     },
     log() {},

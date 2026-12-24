@@ -10,15 +10,17 @@ test('FA-01 an effect of a CPU-side field card scrolls it into view; the same on
   const page = await ctx.newPage(); await page.goto(GAME_URL); await page.waitForFunction(() => !!window.BS);
   const r = await page.evaluate(() => {
     BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent, id = Object.keys(BS.CARDS).find(k => BS.CARDS[k].type === 'Spirit');
-    const a = BS.mkInst(id), b = BS.mkInst(id); a.cores = 1; b.cores = 1; O.spirits.push(a); P.spirits.push(b); BS.render();
+    const row = p => { for (let i = 0; i < 9; i++) { const f = BS.mkInst(id); f.cores = 1; p.spirits.push(f); } return p.spirits; }, os = row(O), a = os[8], b = row(P)[8]; BS.render();      // nine cards: the last one is outside the row
+    document.querySelectorAll('[data-scroll]').forEach(e => { e.scrollLeft = 0; });
     const seen = [], orig = Element.prototype.scrollIntoView;
     Element.prototype.scrollIntoView = function () { seen.push(this.dataset.v || ''); };
     const fire = (side, uid) => { seen.length = 0; BS.io.view({ type: 'effect', side, id, uid, text: 'x', trg: '' }); return seen.slice(); };
-    const out = { cpu: fire('opponent', a.uid), human: fire('player', b.uid) };
+    const first = os.find(f => { const e = [...document.querySelectorAll('[data-v]')].find(x => x.dataset.v.endsWith(':' + f.uid)), q = e && e.getBoundingClientRect(); return q && q.left > 40 && q.right < innerWidth - 40; });
+    const out = { shown: first && fire('opponent', first.uid), cpu: fire('opponent', a.uid), human: fire('player', b.uid) };
     P.cpu = true; out.watch = fire('player', b.uid);      // Watch CPU vs CPU: your side is a CPU side too
     Element.prototype.scrollIntoView = orig; return out;
   });
-  assert.equal(r.cpu.length, 1); assert.match(r.cpu[0], /^opponent:/);
+  assert.deepEqual(r.shown, [], 'a card that is fully visible moves nothing (v0.274.0)'); assert.equal(r.cpu.length, 1); assert.match(r.cpu[0], /^opponent:/);
   assert.deepEqual(r.human, [], 'a human-side card never pulls the view');
   assert.equal(r.watch.length, 1); assert.match(r.watch[0], /^player:/);
   await ctx.close();

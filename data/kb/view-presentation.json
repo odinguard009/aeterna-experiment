@@ -76,6 +76,7 @@
   },
   "holds": {
     "reveal": "the host shows the revealed cards; the engine goes on when the player has seen them",
-    "anim": "the host's animations play out before the engine moves on (web: animIdle)"
+    "anim": "the host's animations play out before the engine moves on (web: animIdle)",
+    "start": "the opening screen of a match has been shown (web: gateOpen; replays, sims and servers have none)"
   }
 }

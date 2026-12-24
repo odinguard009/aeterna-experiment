@@ -338,7 +338,7 @@ function fitGems() {
     let z = 1; while (z > .45 && (h.scrollWidth > h.clientWidth + 1 || h.scrollHeight > h.clientHeight + 1 || h.offsetWidth > box.clientWidth + 1)) { z -= .1; h.style.zoom = String(z); }
   });
 }
-function render() { renderBoard(); updateLogDrawer(); fxCues(); animCues(); fitGems(); aliveIdle(); if (typeof tutTick === 'function') tutTick(); const rb = $('rs-reopen'); if (rb && !(G && G.over)) rb.remove(); }
+function render() { aeKeep(); renderBoard(); updateLogDrawer(); fxCues(); animCues(); fitGems(); aliveIdle(); if (typeof tutTick === 'function') tutTick(); const rb = $('rs-reopen'); if (rb && !(G && G.over)) rb.remove(); }
 /* ---- v0.91.0 U5: one shared overlay layer #ae-fx (index.template.html) above the board, under every dialog, never hit by a tap.
    Ribbons (turn, Main / Attack step, your Flash Timing) and the match-start banner with the motto run about 1.2 s, one at a time;
    the block strip stays while the block pick is open. Sims (?sim=1) draw nothing; reduced motion keeps them static (CSS). U5b adds the animations. */

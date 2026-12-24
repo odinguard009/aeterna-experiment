@@ -200,20 +200,23 @@ PLAY_SPEEDS, PLAY_STYLES, PLAY_LEVELS, PLAY_FIRST, playChips, randOn, startRando
 ## apps/web/src/13d-pages.js (73 lines, ~1.3k tokens) — SETTINGS, HOW TO PLAY, LIBRARY PAGES (v0.68.0, UI/UX overhaul U4; docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html "Settings")
 MAT_KEY, MAT, matUse, LOBBYBG_KEY, LOBBYBG, lobbyBgUse, lobbyBgSet, lobbyBgClear, shrinkMat, matSet, matClear, setMsg, setSection, renderSetPage
 
-## apps/web/src/13e-host.js (91 lines, ~1.6k tokens) — WEB HOST (v0.82.0, phase F2 = M2): the browser answers the engine's port (packages/protocol/src/00p-protocol.js).
-AUDIO, sfx, ACT, ACT_Q, actFlush, webAction, sendIntent, webView, sfxOf, choiceHTML, webDecide, askHuman
+## apps/web/src/13e-host.js (92 lines, ~1.6k tokens) — WEB HOST (v0.82.0, phase F2 = M2): the browser answers the engine's port (packages/protocol/src/00p-protocol.js).
+AUDIO, sfx, ACT, ACT_Q, actFlush, webAction, sendIntent, webView, logSound, sfxOf, choiceHTML, webDecide, askHuman
 
 ## apps/web/src/13f-replay.js (62 lines, ~1.5k tokens) — REPLAY VIEWER (v0.86.0, phase F4 part 2 = monorepo step M4 rest; formats: packages/engine/src/match/15b-replay.js)
 rvName, rvCards, rvField, rvSideHTML, rvFrameHTML, openViewer, replayFromRecord, replayWatch, replaySave, replayOpenFile
 
-## apps/web/src/13g-anim.js (245 lines, ~5.5k tokens) — v0.92.0 U5b LIGHT BATTLE ANIMATIONS (roadmap item U, owner 2026-10-21; docs/DESIGN.md section 0, U5b)
-spdF, aePace, AE_PACE, aeTickPace, aeLater, animMode, ANIM, rectOf, visEl, AE_END, CUE_TRACE, cueTraceOn, cueTraceLog, aeGroup, aeSlot, aeQueueReset, animIdle, anc, aeAt, placeR, aeFx, aeBeam, CF_SEEN, flyGem, coreEnd, CF_PEND, coreFly, cfFlush, coreFlows, drawFly, burstFlip, cpuSide, focusNew, aeSlides, keyCut, animCues
+## apps/web/src/13g-anim.js (238 lines, ~5.4k tokens) — v0.92.0 U5b LIGHT BATTLE ANIMATIONS (roadmap item U, owner 2026-10-21; docs/DESIGN.md section 0, U5b)
+spdF, aePace, AE_PACE, aeTickPace, aeLater, animMode, ANIM, rectOf, visEl, AE_END, CUE_TRACE, cueTraceOn, cueTraceLog, aeGroup, aeSlot, aeQueueReset, animIdle, anc, aeAt, placeR, aeFx, aeBeam, CF_SEEN, flyGem, coreEnd, CF_PEND, coreFly, cfFlush, coreFlows, drawFly, burstRect, burstFlip, cpuSide, focusNew, keyCut, animCues, animPlay
 
 ## apps/web/src/13h-decks.js (200 lines, ~5.7k tokens) — v0.93.0 U6 MY DECKS (docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html "My decks PC / phone")
 DK_MENU, dkCards, dkUsed, dkCap, dkGrow, dkFree, dkListed, dkFullMsg, dkStatus, dkColors, dkKeyNexus, dkCover, dkFront, dkFan, dkStats, dkAgo, dkTile, renderDecks, dkMenu, dkNewSlot, dkAct, RC_ID, openRecipe, RC_TYPES, renderRecipe
 
-## apps/web/src/13i-online.js (600 lines, ~11.7k tokens) — ONLINE CLIENT (v0.108.0, roadmap M8 part 1; docs/ai/monorepo-plan.md M8)
-ONL_DEF, onlineViewFrame, ONL_NAMES, onlineLine, onlineLines, onlineMe, ON, ONL_AUTO, onlineWsBase, onlineAvailable, onlineLifeTxt, onlineLifePlate, onlineResPlate, onlineFieldCard, onlineHandCard, onlineRow, onlineFieldArea, renderOnlineStatus, onlineInvite, renderOnline, onlineSend, onlineIntent, onlineAnswer, onlineDecide, safePickHtml, onlinePick, clearOnlinePick, onlinePickButton, onlinePayment, onlinePayButton, onlineHandMenu, onlineFieldTap, onlineFieldMenu, onlineZoneMenu, onlineLog, ONL_KEY, onlineSaved, onlineKeep, onlineDropAsk, onlineDisconnect, onlineLeave, onlineLeaveAsk, onlineFail, onlineNextRoom, onlineOver, onlineMsg, onlineOpen, onlineLost, ONL_SAY, onlineSayPop, onlineSay, onlineMute, onlineSaid, onlineWho, onlineClock, onlineCheck, connectOnline, onlineRejoin, onlineClosedText, onlineOrigin, onlineRoomCode, onlineStart, IMGDL, downloadAllImages
+## apps/web/src/13i-online.js (626 lines, ~12.4k tokens) — ONLINE CLIENT (v0.108.0, roadmap M8 part 1; docs/ai/monorepo-plan.md M8)
+ONL_DEF, onlineViewFrame, ONL_NAMES, onlineLine, onlineLines, onlineMe, ON, onlineBoard, ONL_LAG, onlineShow, ONL_AUTO, onlineWsBase, onlineAvailable, onlineLifeTxt, onlineLifePlate, onlineResPlate, onlineFieldCard, onlineHandCard, onlineRow, onlineFieldArea, onlineInvite, renderOnline, onlineSend, onlineIntent, onlineAnswer, onlineDecide, safePickHtml, onlinePick, clearOnlinePick, onlinePickButton, onlinePayment, onlinePayButton, onlineHandMenu, onlineFieldTap, onlineFieldMenu, onlineZoneMenu, onlineLog, ONL_KEY, onlineSaved, onlineKeep, onlineDropAsk, onlineDisconnect, onlineLeave, onlineLeaveAsk, onlineFail, onlineNextRoom, onlineEnd, onlineMsg, onlineOpen, onlineLost, ONL_SAY, onlineSayPop, onlineSay, onlineMute, onlineSaid, onlineWho, onlineClock, onlineCheck, connectOnline, onlineRejoin, onlineClosedText, onlineOrigin, onlineRoomCode, onlineStart, IMGDL, downloadAllImages
+
+## apps/web/src/13ib-online-wait.js (54 lines, ~1.2k tokens) — GATE OPEN (owner 2026-12-25): before an offline match the Aeterna gate builds itself once, the call "Gate Open! Release!" appears and a fact stays below it;
+ONL_FACT_MS, ONL_FACTS, ONL_FACT_I, onlineFact, gateArt, GATE_MS, gateOpen, renderOnlineStatus
 
 ## apps/web/src/13j-online-lobby.js (213 lines, ~4.3k tokens) — ONLINE LOBBY + ACCOUNT (v0.109.0, roadmap M8 part 2; docs/ai/monorepo-plan.md M8)
 ONL_CFG, ONL_ACCOUNT, onlConfig, onlAccount, onlAccountHTML, renderOnlineLobby, onlQuick, onlFriendNew, onlFind, onlBot, onlRoomGo, ONL_ROOMS_T, onlRooms, onlFriendJoin, onlJoin, onlLogin, onlLogout, ONL_DECKS, onlGet, onlMine, onlDecksDraw, onlAsk, onlDeckSave, onlDeckGet, onlDeckDel, onlReplay, onlSignIn, onlPost, onlRename, onlDelete, onlInvite
@@ -236,8 +239,11 @@ profileStats, renderGlossary
 ## apps/web/src/13p-bugreport.js (56 lines, ~1.1k tokens) — REPORT A BUG (v0.134.0, U14i): a form on every page that opens a pre-filled "new issue" page of the repository. The player sends it
 BUG_REPO, BUG_LABEL, bugURL, bugOpen, bugNote, bugFile, bugSend, reportDevice, reportId, reportOpen
 
-## apps/web/src/13q-progress.js (65 lines, ~2.4k tokens) — PROGRESS (v0.134.0, U15): rank, daily missions, achievements and avatars. Everything is derived from the saved match history on this
-RANKS, AVATARS, AVATAR_KEY, AVATAR, dayNo, MISSIONS, ACHIEVEMENTS, rankOf, dailyMissions, setAvatar, avatarDialog, historyDialog, renderProfilePage
+## apps/web/src/13q-progress.js (56 lines, ~1.8k tokens) — PROGRESS (v0.134.0, U15): rank, daily missions and achievements (the avatar: 13qa-avatar.js). Everything is derived from the saved match history on this
+RANKS, dayNo, MISSIONS, ACHIEVEMENTS, rankOf, dailyMissions, matchRowsHTML, historyDialog, renderProfilePage
+
+## apps/web/src/13qa-avatar.js (69 lines, ~2k tokens) — PROFILE PICTURE (owner review 2026-12-25): an icon cut out of the X-Rare card an anime character played, or a picture of your own, with a frame and a
+AVATARS, AV_FRAMES, AV_FILTERS, AVATAR_KEY, AVPIC, avStored, avStore, avId, AVATAR, avOpen, avatarInner, avatarCls, avatarHTML, avatarSync, avatarChanged, setAvatar, setAvatarLook, avatarUse, avatarUpload, avatarSay, avatarDialogHTML, avatarDialog
 
 ## apps/web/src/13r-learn.js (64 lines, ~2.7k tokens) — LEARN (v0.137.0, mockup parity): short chapters (25 since 2026-11-13) with saved progress, a Continue button and a searchable glossary.
 LEARN_KEY, LEARN_CHAPS, learnDone, learnSave, learnNext, renderLearn, learnOpen
@@ -257,16 +263,22 @@ MARK_D, markSvg, flagSource, kBP, statusMarks, marksHTML, marksText, braveUnderH
 ## apps/web/src/13w-reveal.js (44 lines, ~0.9k tokens) — REVEAL VIEW (owner review 2026-11-08 (b), item 6; Aegis-style)
 REVEAL, REVEAL_MS, revealClose, revealView, revealTick, revealHold
 
-## apps/web/src/13x-result.js (85 lines, ~1.9k tokens) — RESULT SCREEN (owner review 2026-11-08 (b), item 7; Aegis layout, Aeterna style)
-sideIds, deckTileHTML, resultHTML, randOf, sameDeck, deckOfMatchHTML, rsRows, resultFit, showGameOver, resultBtn
+## apps/web/src/13x-result.js (90 lines, ~2k tokens) — RESULT SCREEN (owner review 2026-11-08 (b), item 7; Aegis layout, Aeterna style)
+sideIds, deckTileHTML, resultData, resultHTML, randOf, sameDeck, deckOfMatchHTML, deckListHTML, rsRows, resultFit, showGameOver, resultBtn
 
-## apps/web/src/13y-alive.js (63 lines, ~1.3k tokens) — LIVELIER BATTLE (owner review 2026-11-08 (b), item 12; mood reference: Battle Spirits CrossOver gameplay footage)
+## apps/web/src/13xa-result-online.js (50 lines, ~1.4k tokens) — ONLINE RESULT (owner review 2026-12-25): the same result screen as against the CPU (13x-result.js), filled from the last board, and from the match record
+deckNameOf, onlineNote, onlineResultData, onlineLeft, onlineOver, onlineReport
+
+## apps/web/src/13y-alive.js (63 lines, ~1.2k tokens) — LIVELIER BATTLE (owner review 2026-11-08 (b), item 12; mood reference: Battle Spirits CrossOver gameplay footage)
 ALIVE_ANIMS, aliveRun, fieldEl, aliveBurst, animAlive, aliveIdle
 
 ## apps/web/src/13z-why.js (42 lines, ~1.3k tokens) — v0.228.0 (CrossOver gap plan, D3/D6): "why did that happen?" for the game log.
 LOG_WHY, whyFor, logRowsHTML, whyToggle
 
-## apps/web/src/14-images.js (348 lines, ~7.7k tokens) — CARD IMAGES
+## apps/web/src/13za-anchor.js (62 lines, ~1.2k tokens) — ANCHORED CARDS (owner review 2026-12-25): a Field card never moves before its turn.
+AE_KEEP, fieldEls, uidOf, isSlide, aeKeep, aeCarry, aeShow, aeSettle, aeGhost
+
+## apps/web/src/14-images.js (349 lines, ~7.8k tokens) — CARD IMAGES
 IMG, IDB, normKey, idbOpen, idbTx, setImg, loadImages, shrinkImage, stripExt, findCardByFile, fileCandidates, cardsByKey, ambiguousMsg, findCardByKey, importImages, clearImages, IMG_BAD, ART_REV, cardImgSrc, imgCls, imgSty, refreshViews, libMsg, renderLibrary, LIBV, LIB_GAP, libSetOf, LIBF, LIB_SIZES, libActive, libFilter, libBar, libMenu, libTool, altBadgeHTML, libCardHTML, libWindow, renderLibraryGrid, libScroll, libSearchInput, deckToText, textToDeck, downloadText, readFileText, libAction
 
 ## apps/web/src/14a-quiz.js (99 lines, ~4.2k tokens) — v0.228.0 (CrossOver gap plan, D4): RULES QUIZ on the Learn page. 63 multiple-choice questions in three levels, written in our own words from
@@ -287,7 +299,7 @@ GAUNTLET_KEY, GAUNTLET, GAUNT, gauntletLoad, gauntletSave, bossText, gauntletDec
 ## apps/web/src/14f-timer.js (46 lines, ~1.1k tokens) — v0.228.0 (CrossOver gap plan, D12): TURN TIMER (Settings > Turn timer: Off / 60 / 120 / 180 s). It counts down your own turn in a small chip in the
 TMR, timerOn, timerTick, MCLK_BONUS, MCLK, mclkTick
 
-## apps/web/src/14g-drag.js (41 lines, ~0.8k tokens) — v0.244 (unreleased, Aegis function U2): DRAG TO PLAY. Press a card in your hand and drag it up (about 70 px, more upward than sideways); when you let go
+## apps/web/src/14g-drag.js (42 lines, ~0.8k tokens) — v0.244 (unreleased, Aegis function U2): DRAG TO PLAY. Press a card in your hand and drag it up (about 70 px, more upward than sideways); when you let go
 DRAGP, DRAGP_PX, dragPlayAction, dragPlayEnd
 
 ## apps/web/src/14h-autoskip.js (17 lines, ~0.4k tokens) — v0.244 (unreleased, Aegis function U24): AUTO-SKIP of an empty Attack Step. Settings > Skip empty steps (Off / On, Off by default). When your Attack Step
@@ -299,7 +311,7 @@ histDeckStats, histCSV, histDeckStatsHTML, histExport
 ## apps/web/src/14j-replay-keep.js (47 lines, ~1.1k tokens) — v0.244 (unreleased, Aegis function U13): REPLAY LIBRARY. The match history keeps the port record of only the last 3 matches; KEEP (Settings > History)
 KEEP_KEY, replayKeepLoad, replayKeepStore, replayKeepAdd, replayKeepSetNote, replayKeepRemove, replayKeepHTML, replayKeepAct
 
-## apps/web/src/14k-comfort.js (86 lines, ~1.6k tokens) — v0.244 (unreleased, Aegis functions U7, U8, U9, U23): COMFORT. Display and input only; the rules and the port record are untouched.
+## apps/web/src/14k-comfort.js (88 lines, ~1.6k tokens) — v0.244 (unreleased, Aegis functions U7, U8, U9, U23): COMFORT. Display and input only; the rules and the port record are untouched.
 HAPTIC_PATTERN, hapticFor, WARNED, warnOnce, ATTN, attentionTick, PAD_MAP, PAD_DOWN, padAct, padTick, supportMissing, supportNotice, padHintTick, handKeyOpen
 
 ## apps/web/src/14l-practice.js (48 lines, ~1.2k tokens) — v0.244 (unreleased, Aegis function U18): PRACTICE BOARDS in Learn. A chapter with a practice (Summoning, Level up, Attacking, Magic) gets a "Practice" button: it
@@ -323,10 +335,10 @@ PUZZLES
 ## apps/web/src/14r-puzzle.js (34 lines, ~0.6k tokens) — DAILY PUZZLE (v0.262): "win this turn". The board and the turn loop are in the engine (15d-puzzle.js), the boards in
 PUZZLE_KEY, puzzleDay, puzzleToday, puzzleLoad, puzzleSave, PUZZLE_DAY, puzzleStart, puzzleOver, puzzleHTML
 
-## apps/web/src/14s-review.js (44 lines, ~0.9k tokens) — AFTER A LOSS (v0.262): facts of the match, turn by turn, noted from the board views. It states what happened and never
-reviewNote, reviewFacts, reviewHTML, reviewButtons, reviewShow
+## apps/web/src/14s-review.js (49 lines, ~1k tokens) — AFTER A LOSS (v0.262): facts of the match, turn by turn, noted from the board views. It states what happened and never
+reviewNote, reviewFacts, reviewHTML, reviewButtons, reviewDialog, reviewShow
 
-## packages/engine/src/match/15-match.js (82 lines, ~2.2k tokens) — MATCH START / END
+## packages/engine/src/match/15-match.js (83 lines, ~2.2k tokens) — MATCH START / END
 closeMatch, startNewGame, matchSummary
 
 ## packages/engine/src/match/15b-replay.js (175 lines, ~4k tokens) — REPLAY RECORDS (v0.85.0, phase F4 = monorepo step M4 part 1; docs/ai/monorepo-plan.md "Design" 2)
@@ -338,5 +350,5 @@ matchSnapshot, matchRestore
 ## packages/engine/src/match/15d-puzzle.js (71 lines, ~1.6k tokens) — v0.262 DAILY PUZZLE: "win this turn" from a stored board (also the scenario fixtures: 16-events.js loadScenario)
 buildBoard, exportBoard, puzzleSetup, puzzleRun
 
-## apps/web/src/16-events.js (404 lines, ~8.6k tokens) — EVENTS (delegation)
+## apps/web/src/16-events.js (412 lines, ~8.9k tokens) — EVENTS (delegation)
 hScrollable, HDRAG, GAME_ACTS, gameAct, replayOf, lastReplay, runReplay, loadScenario, testSetup, defBuiltin, BOOT_ANIM_MS, LOADER_TPL, showLoading, hideLoading, toggleFullscreen, scenarioFromHash

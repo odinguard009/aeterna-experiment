@@ -57,7 +57,7 @@ ${tail(`${r.stdout}${r.stderr}`, 8)}`);
 run(['tools/compiler_wiring.mjs'], {});                       // rewrites docs/reports/compiler-wiring.md (commit it when it changes)
 
 const failure = (name, out) => {
-  const fails = out.split('\n').filter((l) => /^not ok|^# (pass|fail)|Error|error:/.test(l));
+  const fails = out.split('\n').filter((l) => /^not ok|^✖|^[#ℹ] (pass|fail)|Error|error:/.test(l));
   return `[loop] ${name} FAILED\n${(fails.length ? fails.slice(0, 20).join('\n') : tail(out, 15))}`;
 };
 

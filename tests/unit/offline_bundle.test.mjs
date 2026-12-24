@@ -17,7 +17,7 @@ const hits = s => (s.match(NET) || []).length;
 const parts = srcParts(ROOT).map(p => ({ ...p, src: readFileSync(join(ROOT, p.rel), 'utf8') }));
 // The only sources allowed to reach the network: the online match terminal and the lobby/account panel beside it. Both are
 // reached only from the Play page's ONLINE mode (13i/13j), never from a local match, so a plain file:// game stays offline.
-const ONLINE = ['13i-online.js', '13j-online-lobby.js'];
+const ONLINE = ['13i-online.js', '13j-online-lobby.js', '13xa-result-online.js'];      // 13xa: Rematch on the online result
 const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
 
 test('OB-01 the engine and protocol parts never touch the network or eval', () => {

@@ -3,7 +3,7 @@
    VICTORY / DEFEAT / DRAW / MATCH OVER, the reason (the last log line), both decks with their Key Card, stat tiles from the real game
    state only (turns, Life left on both sides, cards left in each Deck, cards in each Trash), and the actions: Rematch, Change Deck,
    Main Menu, Your Deck, Opponent's Deck, View Board (closes it; a button on the board reopens it), Save Replay, Copy Log.
-   The online result (13i-online.js onlineOver) keeps its short dialog: the online client holds no full board state to count from.
+   The online result (13xa-result-online.js) is the same screen, filled from the last board and the match record.
    --------------------------------------------------------------------- */
 function sideIds(p) {                                    // every card of one side in this match (its whole deck), one entry per copy
   const L = [].concat(p.deck, p.hand, p.trash, fieldList(p), p.soulState || [], p.removed || [], p.burst ? [p.burst] : [], p.mirage ? [p.mirage] : []);
@@ -14,25 +14,29 @@ function deckTileHTML(label, name, key) {
   const k = key && CARDS[key];
   return `<div class="rs-deck"><span class="rs-dk-art">${k ? cardFaceHTML(k, false) : ''}</span><span class="rs-dk-tx"><small>${esc(label)}</small><b>${esc(name || '—')}</b></span></div>`;
 }
-function resultHTML() {
-  const P = G.p.player, O = G.p.opponent, W = !!G.watch, draw = !G.winner, won = G.winner === 'player';
-  const big = W ? 'MATCH OVER' : draw ? 'DRAW' : won ? 'VICTORY' : 'DEFEAT';
+/** The facts of the finished offline match for resultHTML; onlineResultData gives the same shape. */
+function resultData() {
+  const P = G.p.player, W = !!G.watch;
   const pk = randOf() != null ? P.keySpirit : typeof keyOfDeck === 'function' && typeof PLAYER_DECK !== 'undefined' && SLOTS[ACTIVE_SLOT] ? keyOfDeck(PLAYER_DECK, SLOTS[ACTIVE_SLOT].key) : null;
   const rd = randOf() ? PREBUILT.find(d => d.id === randOf()) : null;      // a watched match keeps no G.meta: the names come from the seats
-  const you = G.meta ? G.meta.you : rd ? rd.name : W && SLOTS[ACTIVE_SLOT] ? SLOTS[ACTIVE_SLOT].name : '';
+  return { W, draw: !G.winner, won: G.winner === 'player', why: G.last || '', you: G.meta ? G.meta.you : rd ? rd.name : W && SLOTS[ACTIVE_SLOT] ? SLOTS[ACTIVE_SLOT].name : '', youKey: pk,
+    foe: G.meta ? G.meta.cpu : W && typeof CPU_DECK_NAME !== 'undefined' ? CPU_DECK_NAME : '', foeKey: typeof CPU_KEY !== 'undefined' ? CPU_KEY : null, turn: G.turnNo, tiles: [P.life, G.p.opponent.life, P.deck.length, P.trash.length] };
+}
+function resultHTML(d = resultData()) {
   const tile = (n, l) => `<div class="rs-tile"><b>${n}</b><small>${esc(l)}</small></div>`;
-  return `<div class="rs ${W ? 'watch' : draw ? 'draw' : won ? 'win' : 'lose'}">
-    <div class="rs-sub">Match complete</div><div class="rs-big">${big}</div><div class="rs-why">${esc(G.last || '')}</div>
-    <div class="rs-decks">${deckTileHTML(W ? 'Player deck' : 'Your deck', you, pk)}<span class="rs-vs">VS</span>${deckTileHTML('Opp. deck', G.meta ? G.meta.cpu : W && typeof CPU_DECK_NAME !== 'undefined' ? CPU_DECK_NAME : '', typeof CPU_KEY !== 'undefined' ? CPU_KEY : null)}</div>
-    <div class="rs-tiles">${tile(G.turnNo, 'Turns')}${tile(P.life, W ? 'Player Life' : 'Your Life')}${tile(O.life, 'Opp. Life')}${tile(P.deck.length, 'Deck Left')}${tile(P.trash.length, 'In Trash')}</div>
+  return `<div class="rs ${d.W ? 'watch' : d.draw ? 'draw' : d.won ? 'win' : 'lose'}">
+    <div class="rs-sub">Match complete</div><div class="rs-big">${d.W ? 'MATCH OVER' : d.draw ? 'DRAW' : d.won ? 'VICTORY' : 'DEFEAT'}</div><div class="rs-why">${esc(d.why)}</div>
+    <div class="rs-decks">${deckTileHTML(d.W ? 'Player deck' : 'Your deck', d.you, d.youKey)}<span class="rs-vs">VS</span>${deckTileHTML('Opp. deck', d.foe, d.foeKey)}</div>
+    <div class="rs-tiles">${tile(d.turn, 'Turns')}${tile(d.tiles[0], d.W ? 'Player Life' : 'Your Life')}${tile(d.tiles[1], 'Opp. Life')}${tile(d.tiles[2], 'Deck Left')}${tile(d.tiles[3], 'In Trash')}</div>
   </div>`;
 }
 const randOf = () => G.meta && G.meta.rand != null ? G.meta.rand : G.rand;      // undefined: not a Random Legal Deck match
 const sameDeck = (a, b) => Object.keys(a).length === Object.keys(b).length && Object.keys(a).every(id => a[id] === b[id]);
-function deckOfMatchHTML(p) {
-  const counts = {}; for (const id of sideIds(p)) counts[id] = (counts[id] || 0) + 1;
+const deckOfMatchHTML = p => deckListHTML(sideIds(p));
+function deckListHTML(all) {      // all: one id per copy
+  const counts = {}; for (const id of all) counts[id] = (counts[id] || 0) + 1;
   const ids = Object.keys(counts).sort((a, b) => (CARDS[a].cost || 0) - (CARDS[b].cost || 0) || CARDS[a].name.localeCompare(CARDS[b].name));
-  return `<p class="rs-dl-n">${sideIds(p).length} cards</p>` + cardStripHTML(ids, '');
+  return `<p class="rs-dl-n">${all.length} cards</p>` + cardStripHTML(ids, '');
 }
 /* the quiet extras: rows of three, and the rest in rows of two, so no row has a hole */
 const rsRows = L => { const wide = [0, 4, 2][L.length % 3]; return L.map((b, i) => Object.assign(b, { cls: 'rs-sec' + (i >= L.length - wide ? ' rs-half' : '') })); };
@@ -76,10 +80,11 @@ function showGameOver() {
     else resultBtn(true);                              // View Board or the close button: the final board stays, a button reopens this screen
   });
 }
-function resultBtn(on) {
+/** The button on the last board that opens the result again; reopen: the online result */
+function resultBtn(on, reopen = null) {
   const old = $('rs-reopen'); if (old) old.remove();
-  if (!on || !G || !G.over) return;
+  if (!on || (!reopen && (!G || !G.over))) return;
   const b = document.createElement('button'); b.id = 'rs-reopen'; b.className = 'modal-btn primary'; b.type = 'button'; b.textContent = 'Match Result';
-  b.addEventListener('click', () => { b.remove(); showGameOver(); });
+  b.addEventListener('click', () => { b.remove(); if (reopen) reopen(); else showGameOver(); });
   const pm = $('view-playmat'); if (pm) pm.appendChild(b);
 }

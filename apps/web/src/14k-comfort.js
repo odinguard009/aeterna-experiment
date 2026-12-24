@@ -75,7 +75,9 @@ setInterval(() => { try { padHintTick(); } catch (e) { /* optional */ } }, 1000)
 
 /* U7 keyboard: in a match, the keys 1-9 open the menu of the nth card in your hand (the same menu a tap opens; a drag-free way to play from the keyboard) */
 function handKeyOpen(n) {
-  if (!G || G.over || G.watch || SIM || !$('view-playmat').classList.contains('active') || $('action-modal').classList.contains('active') || PICK || PEEK) return false;
+  if (SIM || !$('view-playmat').classList.contains('active') || $('action-modal').classList.contains('active') || PICK || PEEK) return false;
+  if (ON.frame) { const u = !ON.pick && ON.myTurn && (ON.frame.p.player.hu || [])[n - 1]; if (u) onlineHandMenu(String(u)); return !!u; }
+  if (!G || G.over || G.watch) return false;
   const inst = G.p.player.hand[n - 1]; if (!inst) return false;
   openHandModal(inst.uid); return true;
 }
