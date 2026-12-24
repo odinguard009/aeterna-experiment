@@ -64,7 +64,7 @@ test('IM05 the error order is the order parseCard reports: fatal fields first, t
     'type "Nope" is not supported yet (only Spirit, Nexus, Magic, Brave and Ultimate)',
     'invalid color "pink"',
     'invalid "cost" (0-30)',
-    'invalid "symbols" (0-5)',
+    'invalid "symbols" (0-6)',
     '"levels" must be a list of 1-6 levels'
   ]);   // the fatal list stops before the Magic section runs, exactly as before the split
 });

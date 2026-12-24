@@ -610,6 +610,23 @@
   "fxComplete": false,
   "residual": [
    "[LV1][LV2][LV3] {{SSoul|Red/Yellow}} When you're summoning an Ultimate card, this Spirit gains / (an extra Red/Yellow symbol)."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "red"
+    ]
+   }
   ]
  },
  {

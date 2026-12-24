@@ -121,7 +121,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -231,7 +231,7 @@
    "green": 1,
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -304,7 +304,7 @@
   "reduction": {
    "red": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -464,7 +464,7 @@
   "reduction": {
    "red": 4
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -530,7 +530,7 @@
   "reduction": {
    "red": 4
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -570,7 +570,7 @@
   "color": "purple",
   "cost": 0,
   "reduction": {},
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -621,7 +621,7 @@
   "reduction": {
    "purple": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -674,7 +674,7 @@
   "reduction": {
    "purple": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -709,7 +709,7 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -771,7 +771,7 @@
   "reduction": {
    "purple": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -888,7 +888,7 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -971,7 +971,7 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -1446,12 +1446,20 @@
   "name_jp": "千年獣ベヒモス・シダー",
   "type": "Spirit",
   "color": "green",
+  "colors": [
+   "green",
+   "yellow"
+  ],
   "cost": 9,
   "reduction": {
    "green": 3,
    "yellow": 3
   },
   "symbols": 2,
+  "symbolColors": [
+   "green",
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -1758,10 +1766,6 @@
   "mechanics": [
    "Heavy Armor"
   ],
-  "colors": [
-   "white",
-   "red"
-  ],
   "effects": [
    {
     "trigger": "STATIC",
@@ -1805,6 +1809,21 @@
       "Magic"
      ]
     }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "red"
+    ]
    }
   ],
   "fxComplete": true,
@@ -2338,7 +2357,9 @@
   "type": "Spirit",
   "color": "blue",
   "cost": 0,
-  "reduction": {},
+  "reduction": {
+   "blue": 1
+  },
   "symbols": 1,
   "levels": [
    {
@@ -4364,12 +4385,20 @@
   "name_jp": "万本槍の古戦場",
   "type": "Nexus",
   "color": "purple",
+  "colors": [
+   "purple",
+   "white"
+  ],
   "cost": 6,
   "reduction": {
    "purple": 3,
    "white": 2
   },
   "symbols": 2,
+  "symbolColors": [
+   "purple",
+   "white"
+  ],
   "levels": [
    {
     "cores": 0
@@ -4561,7 +4590,7 @@
   "reduction": {
    "yellow": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -5426,6 +5455,10 @@
   "name_jp": "アルティメット・ジークフリーデン",
   "type": "Ultimate",
   "color": "red",
+  "colors": [
+   "red",
+   "white"
+  ],
   "cost": 7,
   "reduction": {
    "red": 2,
@@ -6202,7 +6235,7 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -9102,12 +9135,20 @@
   "name_jp": "甲竜の狩り場",
   "type": "Nexus",
   "color": "white",
+  "colors": [
+   "white",
+   "blue"
+  ],
   "cost": 4,
   "reduction": {
    "white": 2,
    "blue": 1
   },
   "symbols": 2,
+  "symbolColors": [
+   "blue",
+   "white"
+  ],
   "levels": [
    {
     "cores": 0
@@ -10832,7 +10873,7 @@
   "reduction": {
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -11342,12 +11383,20 @@
   "name_jp": "オニキスドラゴン・ライダー",
   "type": "Spirit",
   "color": "white",
+  "colors": [
+   "white",
+   "blue"
+  ],
   "cost": 8,
   "reduction": {
    "white": 4,
    "blue": 2
   },
   "symbols": 2,
+  "symbolColors": [
+   "blue",
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -13159,7 +13208,7 @@
    "white": 1,
    "ultimate": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -13754,6 +13803,10 @@
   "name_jp": "アルティメット・ラグナ・ロック",
   "type": "Ultimate",
   "color": "white",
+  "colors": [
+   "white",
+   "green"
+  ],
   "cost": 8,
   "reduction": {
    "white": 2,
@@ -14340,12 +14393,20 @@
   "name_jp": "ヒアデス・ドラゴン",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "green"
+  ],
   "cost": 8,
   "reduction": {
    "red": 2,
    "green": 2
   },
   "symbols": 2,
+  "symbolColors": [
+   "green",
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -15624,9 +15685,22 @@
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Clauses authored by hand in Lane K (v0.202.0).",
   "rcode": "C",
-  "colors": [
-   "yellow",
-   "red"
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "red"
+    ]
+   }
   ]
  },
  {
@@ -17407,12 +17481,20 @@
   "name_jp": "天空を貫くバリスタ",
   "type": "Nexus",
   "color": "red",
+  "colors": [
+   "red",
+   "green"
+  ],
   "cost": 4,
   "reduction": {
    "red": 2,
    "green": 1
   },
   "symbols": 2,
+  "symbolColors": [
+   "green",
+   "red"
+  ],
   "levels": [
    {
     "cores": 0
@@ -18060,7 +18142,7 @@
   "reduction": {
    "yellow": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -18239,7 +18321,7 @@
   "reduction": {
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -18327,7 +18409,7 @@
    "red": 1,
    "ultimate": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -18425,7 +18507,7 @@
    "purple": 1,
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -18482,7 +18564,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -18521,7 +18603,7 @@
   "reduction": {
    "red": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -18581,7 +18663,7 @@
    "red": 3,
    "ultimate": 1
   },
-  "symbols": 0,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -18620,7 +18702,7 @@
   "reduction": {
    "red": 4
   },
-  "symbols": 0,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -18695,7 +18777,7 @@
   "color": "purple",
   "cost": 0,
   "reduction": {},
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -18852,7 +18934,7 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -18888,7 +18970,7 @@
   "reduction": {
    "purple": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -18946,7 +19028,7 @@
   "reduction": {
    "purple": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -19049,7 +19131,7 @@
   "reduction": {
    "purple": 4
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -19093,7 +19175,7 @@
    "purple": 3,
    "ultimate": 1
   },
-  "symbols": 0,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -19133,7 +19215,7 @@
   "reduction": {
    "ultimate": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -19169,7 +19251,7 @@
   "reduction": {
    "green": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -19349,7 +19431,7 @@
   "reduction": {
    "green": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -19401,7 +19483,7 @@
   "reduction": {
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -19479,7 +19561,7 @@
    "green": 3,
    "ultimate": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -19518,7 +19600,7 @@
    "green": 3,
    "ultimate": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -19561,7 +19643,7 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -19607,7 +19689,7 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -19650,7 +19732,7 @@
   "reduction": {
    "white": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -19728,7 +19810,7 @@
    "white": 2,
    "ultimate": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -19768,7 +19850,7 @@
   "reduction": {
    "white": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -19881,7 +19963,7 @@
    "white": 3,
    "ultimate": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -19920,7 +20002,7 @@
   "reduction": {
    "white": 4
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -20020,16 +20102,29 @@
   "mechanics": [
    "Spirit Soul"
   ],
-  "colors": [
-   "yellow",
-   "red"
-  ],
   "fxComplete": false,
   "residual": [
    "[LV1][LV2][LV3] {{SSoul|Red/Yellow}} When you're summoning an Ultimate card, this Spirit gains / (an extra Red/Yellow symbol)."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "red"
+    ]
+   }
+  ]
  },
  {
   "id": "BS28-038",
@@ -20041,7 +20136,7 @@
   "reduction": {
    "yellow": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -20257,7 +20352,7 @@
   "reduction": {
    "yellow": 5
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -20301,7 +20396,7 @@
   "reduction": {
    "yellow": 4
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -20345,7 +20440,7 @@
   "reduction": {
    "blue": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -20381,7 +20476,7 @@
   "reduction": {
    "blue": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -20422,7 +20517,7 @@
    "blue": 1,
    "ultimate": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -20555,7 +20650,7 @@
    "blue": 3,
    "ultimate": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -20591,7 +20686,7 @@
   "reduction": {
    "blue": 5
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -20626,7 +20721,7 @@
   "reduction": {
    "blue": 4
   },
-  "symbols": 0,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -20662,7 +20757,7 @@
    "red": 2,
    "ultimate": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -20828,7 +20923,7 @@
   "reduction": {
    "purple": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -21167,7 +21262,7 @@
    "yellow": 2,
    "ultimate": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -21223,7 +21318,7 @@
    "blue": 2,
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -21494,7 +21589,7 @@
   "reduction": {
    "green": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -21526,7 +21621,7 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -21590,7 +21685,7 @@
   "reduction": {
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 2,
   "levels": [
    {
     "cores": 0
@@ -21993,7 +22088,7 @@
   "reduction": {
    "green": 3
   },
-  "symbols": 0,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -22032,7 +22127,7 @@
   "reduction": {
    "white": 3
   },
-  "symbols": 0,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -22132,7 +22227,7 @@
    "purple": 5,
    "ultimate": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -22290,7 +22385,7 @@
   "reduction": {
    "yellow": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -22347,7 +22442,7 @@
    "blue": 3,
    "ultimate": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -22694,7 +22789,7 @@
   "reduction": {
    "red": 6
   },
-  "symbols": 0,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -22757,7 +22852,7 @@
   "color": "purple",
   "cost": 1,
   "reduction": {},
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -22923,7 +23018,7 @@
    "purple": 2,
    "ultimate": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -22965,7 +23060,7 @@
   "reduction": {
    "purple": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -23022,7 +23117,7 @@
   "reduction": {
    "purple": 6
   },
-  "symbols": 0,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -23101,7 +23196,7 @@
    "green": 1,
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -23261,7 +23356,7 @@
    "green": 2,
    "ultimate": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -23582,7 +23677,7 @@
    "white": 2,
    "ultimate": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -23683,7 +23778,7 @@
   "reduction": {
    "white": 6
   },
-  "symbols": 0,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -23847,7 +23942,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -23887,7 +23982,7 @@
    "yellow": 2,
    "ultimate": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -23930,7 +24025,7 @@
    "yellow": 3,
    "ultimate": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -23973,7 +24068,7 @@
   "reduction": {
    "yellow": 6
   },
-  "symbols": 0,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -24194,7 +24289,7 @@
   "reduction": {
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -24238,7 +24333,7 @@
    "blue": 2,
    "ultimate": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -24280,7 +24375,7 @@
   "reduction": {
    "blue": 6
   },
-  "symbols": 0,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -24393,7 +24488,7 @@
    "green": 1,
    "red": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -24470,7 +24565,7 @@
    "purple": 1,
    "ultimate": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -24522,7 +24617,7 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -24576,7 +24671,7 @@
    "green": 1,
    "ultimate": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -24629,7 +24724,7 @@
    "green": 2,
    "ultimate": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -24782,7 +24877,7 @@
    "yellow": 1,
    "ultimate": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -24835,7 +24930,7 @@
    "red": 2,
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -24891,7 +24986,7 @@
    "yellow": 4,
    "ultimate": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -25033,7 +25128,7 @@
    "blue": 2,
    "ultimate": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -25081,7 +25176,7 @@
   "reduction": {
    "blue": 4
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -25611,7 +25706,7 @@
   "reduction": {
    "purple": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -25739,7 +25834,7 @@
   "reduction": {
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -26165,7 +26260,7 @@
   "reduction": {
    "yellow": 5
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -26210,7 +26305,7 @@
    "blue": 4,
    "ultimate": 2
   },
-  "symbols": 0,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -28528,9 +28623,20 @@
   "name_jp": "調査員見習いロロ",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 3,
   "reduction": {},
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -28559,7 +28665,27 @@
    "[LV1][LV2][LV3] This Spirit's symbol is also treated as Purple/Green/White/Yellow/Blue."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "colors": [
+     "purple",
+     "green",
+     "white",
+     "yellow",
+     "blue"
+    ]
+   }
+  ]
  },
  {
   "id": "BS30-041",
@@ -29303,6 +29429,14 @@
   "name_jp": "究極なる女王アンターク",
   "type": "Ultimate",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 6,
   "reduction": {
    "red": 1,
@@ -29990,6 +30124,14 @@
   "name_jp": "逆転大陸",
   "type": "Nexus",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 3,
   "reduction": {
    "red": 1,
@@ -30000,6 +30142,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 0
@@ -30565,6 +30710,10 @@
    "ultimate": 1
   },
   "symbols": 2,
+  "symbolColors": [
+   "purple",
+   "ultimate"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -30618,7 +30767,7 @@
    "yellow": 3,
    "ultimate": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -30672,7 +30821,11 @@
    "blue": 4,
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 2,
+  "symbolColors": [
+   "blue",
+   "ultimate"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -32224,7 +32377,7 @@
   "reduction": {
    "yellow": 5
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -32750,7 +32903,7 @@
   "reduction": {
    "yellow": 4
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -32787,7 +32940,7 @@
   "reduction": {
    "yellow": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -32823,7 +32976,7 @@
   "reduction": {
    "yellow": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -32854,7 +33007,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -32885,7 +33038,7 @@
   "reduction": {
    "yellow": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -35388,7 +35541,7 @@
   "reduction": {
    "yellow": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -35608,7 +35761,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -35644,7 +35797,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -35675,7 +35828,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -35706,7 +35859,7 @@
   "reduction": {
    "yellow": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 10
@@ -35919,7 +36072,7 @@
   "reduction": {
    "yellow": 5
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -36665,6 +36818,9 @@
    "white": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -37020,7 +37176,7 @@
   "reduction": {
    "green": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -37060,6 +37216,9 @@
    "green": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -37103,6 +37262,9 @@
    "red": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -37637,7 +37799,7 @@
   "reduction": {
    "white": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -37674,7 +37836,7 @@
   "reduction": {
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 3
@@ -37709,7 +37871,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -37740,7 +37902,7 @@
   "reduction": {
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -37771,7 +37933,7 @@
   "reduction": {
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -37802,7 +37964,7 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -37833,7 +37995,7 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 4
@@ -38174,7 +38336,11 @@
    "red": 5,
    "purple": 1
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "purple",
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -38258,7 +38424,7 @@
   "reduction": {
    "white": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,

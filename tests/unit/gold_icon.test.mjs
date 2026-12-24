@@ -18,7 +18,7 @@ test('no card data carries a raw "gold" reduction key', () => {
   for (const c of staged.concat(curated)) assert.ok(!('gold' in (c.reduction || {})), c.id);
 });
 test('reduction keys are colours, ultimate or god (the official fields supply both special icons)', () => {
-  for (const c of staged.concat(curated)) for (const k of Object.keys(c.reduction || {})) assert.ok(COLORS.includes(k) || k === 'ultimate' || k === 'god', `${c.id} ${k}`);
+  for (const c of staged.concat(curated)) for (const k of Object.keys(c.reduction || {})) assert.ok(COLORS.includes(k) || k === 'ultimate' || k === 'god' || k === 'all', `${c.id} ${k}`);
 });
 test('the four cards named in the roadmap carry their Ultimate reduction symbols (BS74-X14 promoted to the game data in v0.46.0)', () => {
   const by = Object.fromEntries(staged.concat(curated).map(c => [c.id, c]));

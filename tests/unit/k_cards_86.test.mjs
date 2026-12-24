@@ -8,7 +8,7 @@ after(async () => { await closeBrowser(); });
 test('K-860 BS58-001 data: complete, Mirage cost 4, one MIRAGE_SET effect', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(() => { const c = BS.CARDS['BS58-001']; return [c.partial || false, c.mirage && c.mirage.cost, (c.effects || []).map(e => e.trigger)]; });
-  assert.deepEqual(r, [false, 4, ['MIRAGE_SET']], JSON.stringify(r));
+  assert.deepEqual(r, [false, 4, ['MIRAGE_SET', 'STATIC']], JSON.stringify(r));
 });
 
 test('K-861 MIRAGE_SET: fires only from the set Mirage; destroys an opposing Nexus and draws', async () => {

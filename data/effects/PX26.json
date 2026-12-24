@@ -1,0 +1,32 @@
+[
+ {
+  "id": "PX26-02",
+  "fxComplete": false,
+  "residual": [
+   "A copy of this card revealed from your deck by your effect can be set.",
+   "(Once per turn: same name) When your \"Bannerace\"/\"Ten Crown\"/\"God-Emperor\" family Spirit attacks, this set card can be activated immediately.",
+   "Soul Burst: After your or the opponent's Seal - Draw a card and put one core from the Void to your Reserve. After this effect resolves, summon this card without paying the cost.",
+   "[LV2][LV3]",
+   "This Spirit's symbols are also treated as Red/Purple/Green/White/Blue."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "symbol": true,
+    "colors": [
+     "red",
+     "purple",
+     "green",
+     "white",
+     "blue"
+    ]
+   }
+  ]
+ }
+]

@@ -495,6 +495,29 @@
   ]
  },
  {
+  "id": "BS43-037",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (Your Main Step) When you're summoning a \"Vanity Deity\" family Spirit card from your Hand, it is treated as Cost 5."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "purple"
+    ]
+   }
+  ]
+ },
+ {
   "id": "BS43-038",
   "mechanics": [
    "Accel"
@@ -1014,6 +1037,25 @@
    "This set card/card in Trash is unaffected by any effects.",
    "{{Burst|After your Life is reduced}} Summon this card without paying the cost. Then, either draw a card, or put a core from the Void to your Reserve. When this battle ends, end the Attack Step.",
    "[LV1][LV2] This Spirit's symbol is also treated as Red/Purple/Green/Yellow/Blue."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "red",
+     "purple",
+     "green",
+     "yellow",
+     "blue"
+    ]
+   }
   ]
  },
  {

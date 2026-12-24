@@ -24,7 +24,7 @@ test('K-539 BS10-114 Main: destroys an opposing Brave Spirit only', async () => 
     const G = BS.G, P = G.p.player, O = G.p.opponent;
     const cast = async (id, timing) => { const m = BS.mkInst(id); return BS.runActions({ p: P, opp: O, src: m, ctx: {} }, { actions: BS.CARDS[id].magic.by[timing].actions }); };
     G.step = 4; G.active = P.key;
-    const brave = BS.mkInst('BS12-051'); brave.cores = 1; O.spirits.push(brave);      // type Brave, Spirit condition
+    const brave = BS.mkInst('BS01-001'); brave.cores = 1; brave.brave = BS.mkInst('BS12-051'); O.spirits.push(brave);      // Brave Spirit = a Spirit with a Brave (official text)
     const plain = window.SC.oppA;
     await cast('BS10-114', 'MAIN');
     return [O.spirits.includes(brave), O.spirits.includes(plain)];

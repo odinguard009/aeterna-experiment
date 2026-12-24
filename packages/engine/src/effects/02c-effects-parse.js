@@ -209,6 +209,7 @@ function parseEffects(arr) {
         if (!Array.isArray(e.colors) || !e.colors.length || e.colors.length > 7 || !e.colors.every(c => COLORS.includes(c) || (c === 'ultimate' && e.symbol === true && e.color !== true))) return { error: 'ALSO_TREATED needs "colors" (the six colours; "ultimate" with symbol only)' };
         if (e.symbol !== true && e.color !== true) return { error: 'ALSO_TREATED needs "symbol":true and/or "color":true' };
         if (e.match != null || (e.to != null && e.to !== 'self')) return { error: 'ALSO_TREATED is applies to this card only (an `if` is allowed)' };
+        if (e.summoning != null) { if (!hasMatch(e.summoning) || e.symbol !== true) return { error: 'ALSO_TREATED "summoning" must be a match (with "symbol")' }; o.summoning = e.summoning; }      // v661 only while such a card is being paid for
         o.colors = e.colors.slice(); o.to = 'self'; if (e.symbol === true) o.symbol = true; if (e.color === true) o.color = true;
       }
       if (e.flag === 'EXTRA_SYMBOL') {                            // v193 "this Nexus gains an extra Blue symbol" (a conditional extra Field symbol)

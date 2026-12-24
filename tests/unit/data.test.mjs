@@ -26,7 +26,7 @@ test('D04 cost and symbols are whole numbers >= 0', () => {
   for (const c of cards) { assert.ok(Number.isInteger(c.cost) && c.cost >= 0, c.id); assert.ok(Number.isInteger(c.symbols) && c.symbols >= 0, c.id); }
 });
 test('D05 reduction uses known colours (or the god / Ultimate symbol) and whole numbers >= 1', () => {
-  for (const c of cards) for (const [k, n] of Object.entries(c.reduction)) { assert.ok(COLORS.has(k) || k === 'god' || k === 'ultimate', `${c.id} ${k}`); assert.ok(Number.isInteger(n) && n >= 1, `${c.id} ${k}=${n}`); }
+  for (const c of cards) for (const [k, n] of Object.entries(c.reduction)) { assert.ok(COLORS.has(k) || k === 'god' || k === 'ultimate' || k === 'all', `${c.id} ${k}`); assert.ok(Number.isInteger(n) && n >= 1, `${c.id} ${k}=${n}`); }
 });
 test('D06 Spirit levels: core thresholds strictly ascending, BP never negative', () => {
   for (const c of cards.filter(x => x.type === 'Spirit')) {

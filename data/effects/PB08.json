@@ -81,5 +81,30 @@
    "bp": 7000,
    "costGe": 3
   }
+ },
+ {
+  "id": "PB08-X02",
+  "fxComplete": false,
+  "residual": [
+   "Core Charge: (\"Kaiju\"/\"Seijin\"/\"Belial\"/\"Zetton\" & Cost 3 or more) (Purple & Thing & Brave) ◆When you summon/advent a target Spirit/Brave, you can +1 core to this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the Trash. For each target card among them, +1 core to this Nexus.",
+   "[LV1][LV2] This Nexus' symbol is also treated as Red.",
+   "{{gp|2}} [LV1][LV2] Flash - (Your Attack Step) (Send two cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit with [LV1][LV2] 3000 BP, and can only be destroyed by Grandwalker Nexuses.",
+   "Grand Field [LV2] Flash - (Either Attack Step) Once per turn, you can discard a \"Kaiju\"/\"Seijin\"/\"Zetton\" Spirit card from your Hand, and destroy an opposing Spirit with a BP equal or inferior to the LV1 BP of the discarded card."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "red"
+    ]
+   }
+  ]
  }
 ]

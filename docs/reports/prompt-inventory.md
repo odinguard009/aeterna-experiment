@@ -176,8 +176,8 @@ Decision kinds the engine asks a host: 'choice', 'pick', 'payment', 'info', 'act
 
 ## packages/engine/src/rules/06-rules.js
 
-- 538: 🧊
-- 577: ✨
+- 539: 🧊
+- 578: ✨
 
 ## packages/engine/src/rules/06b-brave.js
 

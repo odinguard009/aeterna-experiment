@@ -372,6 +372,21 @@
     "to": "self",
     "perSymbolColors": true,
     "raw": "[LV1][LV2][LV3] For each symbol color you have, this Spirit gains +2000 BP."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "red"
+    ]
    }
   ]
  },
@@ -551,7 +566,23 @@
      "zeroDestroy": true
     }
    ]
-  }
+  },
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "white"
+    ]
+   }
+  ]
  },
  {
   "id": "BS34-043",

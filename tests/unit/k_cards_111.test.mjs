@@ -196,7 +196,7 @@ test('K-1161 BSC48-009: destroys a 1-symbol Spirit/Nexus, draws, Burst summons i
   const r = await page.evaluate(`(async () => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key; G.step = 5;
     const K = BS.CARDS['BSC48-009'], E = K.effects;
     const me = BS.mkInst('BSC48-009'); me.cores = 3; P.spirits = [me];
-    const w = BS.mkInst(Object.keys(BS.CARDS).find(k => BS.CARDS[k].type === 'Spirit' && !BS.CARDS[k].token && (BS.CARDS[k].symbols || []).length <= 1 && BS.CARDS[k].cost <= 3)); w.cores = 1; O.spirits = [w];
+    const w = BS.mkInst(Object.keys(BS.CARDS).find(k => BS.CARDS[k].type === 'Spirit' && !BS.CARDS[k].token && BS.CARDS[k].symbols === 1 && BS.CARDS[k].levels.length && BS.CARDS[k].cost <= 3)); w.cores = 1; O.spirits = [w];
     await BS.runActions({ p: P, opp: O, src: me, ctx: {} }, { actions: E[0].actions });
     const destroyed = O.spirits.length === 0;
     const h = P.hand.length; P.deck = P.deck.length ? P.deck : [BS.mkInst(w.id)];

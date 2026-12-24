@@ -117,13 +117,13 @@ function parseCard(o) {
   if (colors && !colors.includes(symbol)) err.push('"color" must be one of "colors"');
   if (!COLORS.includes(symbol)) err.push(`invalid color "${symbol}"`);
   const cost = Number(o.cost); if (!int(cost, 0, 30)) err.push('invalid "cost" (0-30)');
-  let symbols = o.symbols == null ? 1 : Number(o.symbols); if (!int(symbols, 0, 5)) err.push('invalid "symbols" (0-5)');
+  let symbols = o.symbols == null ? 1 : Number(o.symbols); if (!int(symbols, 0, 6)) err.push('invalid "symbols" (0-6)');
   const rebirthTo = o.rebirthTo == null ? undefined : String(o.rebirthTo).trim();     // Rebirth card: id of its rebirth side
   if (rebirthTo === '') err.push('invalid "rebirthTo" (card id of the rebirth side)');
   let symbolColors;              // optional: one colour per symbol (mixed colours, "ultimate" = Ultimate symbol)
   if (o.symbolColors != null) {
     const sc = Array.isArray(o.symbolColors) ? o.symbolColors.map(x => String(x).toLowerCase()) : null;
-    if (!sc || !sc.length || sc.length > 5 || sc.some(x => !(COLORS.includes(x) || SYMBOL_KINDS.includes(x) || (x.startsWith('god-') && COLORS.includes(x.slice(4)))))) err.push('invalid "symbolColors" (1-5 of ' + COLORS.join('/') + '/ultimate/god/god-<colour>)');
+    if (!sc || !sc.length || sc.length > 6 || sc.some(x => !(COLORS.includes(x) || SYMBOL_KINDS.includes(x) || (x.startsWith('god-') && COLORS.includes(x.slice(4)))))) err.push('invalid "symbolColors" (1-6 of ' + COLORS.join('/') + '/ultimate/god/god-<colour>)');
     else { symbolColors = sc; symbols = sc.length; }
   }
   const reduction = {};

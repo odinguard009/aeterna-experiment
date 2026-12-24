@@ -56,6 +56,21 @@
      }
     ],
     "raw": "[LV2][LV3] (When Destroyed by the Opponent) Return an opposing exhausted Spirit to the deckbottom."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "white"
+    ]
    }
   ]
  },

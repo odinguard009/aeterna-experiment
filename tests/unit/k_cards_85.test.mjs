@@ -272,9 +272,9 @@ test('K-952 BS21-079/BS08-077 let exhausted Spirits block this turn (picked one 
 
 test('K-953 BS05-030 (LV2) makes Ice Princess Spirit cards in hand cost 5, only at LV2', async () => {
   const { page } = await sharedBoard();
-  const r = await page.evaluate(`(async () => { BS.testSetup(); const P = BS.G.p.player; P.cpu = true; P.nexus.length = 0;
+  const r = await page.evaluate(`(async () => { BS.testSetup(); const P = BS.G.p.player; P.cpu = true; P.nexus.length = 0; P.spirits = [];
     const ip = Object.keys(BS.CARDS).find(k => BS.CARDS[k].type === 'Spirit' && BS.CARDS[k].cost >= 7 && (BS.CARDS[k].families || []).includes('Ice Princess'));
-    const z = BS.mkInst(ip); P.hand = [z]; P.reserve.n = 6; const base = BS.canPlayCard(P, z);
+    const z = BS.mkInst(ip); P.hand = [z]; P.reserve.n = 5; const base = BS.canPlayCard(P, z);
     const s = BS.mkInst('BS05-030'); s.cores = 1; P.spirits = [s]; const lv1 = BS.canPlayCard(P, z);
     s.cores = 2; const lv2 = BS.canPlayCard(P, z); return [!!ip, base, lv1, lv2]; })()`);
   assert.ok(r[0], JSON.stringify(r)); assert.deepEqual(r.slice(1), [false, false, true], JSON.stringify(r));
@@ -1160,8 +1160,8 @@ test('K-1039 BS41-083 summons a Cost 6 or less Pirate Spirit from the Hand free 
 test('K-1040 BS47-001 puts a Void core only on a Red Grandwalker Nexus when it attacks or blocks at LV3', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; P.spirits.length = 0;
-    const a = BS.mkInst('BS47-001'); a.cores = 3; P.spirits.push(a); const x = BS.mkInst('BS01-112'); x.cores = 1; const g = BS.mkInst('BS44-CP02'); g.cores = 1; P.nexus = [x, g];
+    const a = BS.mkInst('BS47-001'); a.cores = 3; P.spirits.push(a); const x = BS.mkInst('BS01-112'); x.cores = 1; const g = BS.mkInst(Object.keys(BS.CARDS).find(k => BS.CARDS[k].type === 'Nexus' && !BS.CARDS[k].colors && BS.CARDS[k].symbol === 'red' && BS.CARDS[k].families.includes('Grandwalker'))); g.cores = 1; const six = BS.mkInst('BS44-CP02'); six.cores = 1; P.nexus = [x, six, g];
     G.void = Math.max(G.void || 0, 3); P.void = Math.max(P.void || 0, 3); const out = [];
-    for (const t of ['ATTACKS', 'BLOCKS']) { await BS.fireFx(P, t, a, { subject: a }); } return [x.cores, g.cores]; })()`);
-  assert.deepEqual(r, [1, 3], JSON.stringify(r));
+    for (const t of ['ATTACKS', 'BLOCKS']) { await BS.fireFx(P, t, a, { subject: a }); } return [x.cores, six.cores, g.cores]; })()`);
+  assert.deepEqual(r, [1, 1, 3], JSON.stringify(r));
 });

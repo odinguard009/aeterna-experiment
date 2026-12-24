@@ -94,8 +94,8 @@ test('K-1134 SD35-006 when destroyed by the opponent returns an exhausted opposi
 
 test('K-1135 SD25-002 carries the block and no-destroy flags and the White colour', async () => {
   const { page } = await sharedBoard();
-  const r = await page.evaluate(`(() => { BS.testSetup(); const c = BS.CARDS['SD25-002']; return { impl: c.implemented === true, colors: c.colors, flags: c.effects.map(e => e.flag) }; })()`);
-  assert.equal(r.impl, true, JSON.stringify(r)); assert.deepEqual(r.colors, ['red', 'white']); assert.deepEqual(r.flags, ['BLOCK_EXHAUSTED', 'NO_DESTROY_OPP']);
+  const r = await page.evaluate(`(() => { BS.testSetup(); const c = BS.CARDS['SD25-002']; return { impl: c.implemented === true, flags: c.effects.map(e => e.flag) }; })()`);
+  assert.equal(r.impl, true, JSON.stringify(r)); assert.deepEqual(r.flags, ['BLOCK_EXHAUSTED', 'NO_DESTROY_OPP', 'ALSO_TREATED']);
 });
 
 test('K-1136 IGNORE_SUMMON_COND lets a Cost 7 Ultimate be summoned without its condition', async () => {

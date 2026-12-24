@@ -1,0 +1,34 @@
+[
+ {
+  "id": "PX25-06",
+  "fxComplete": false,
+  "residual": [
+   "Flash - {{Mani|Contract Grandwalker Nexus & C2 or more|(Either Attack Step)}}",
+   "By sending your (Soul Core) to the Trash, pay one cost from the target to summon this card from the Hand.",
+   "{{Unleash|1|Contract}} [LV1][LV2][LV3] (When Manifests)",
+   "Draw a card. Then, you can send a core from any of your Contract Grandwalker Nexus to this Spirit. When you've done so, if it's the opposing Attack Step, during this battle, the effects of an opposing Spirit/Ultimate/Nexus can't activate, and when this battle ends, end the Attack Step.",
+   "[LV1][LV2][LV3]",
+   "This Spirit's symbol is also treated as Red/Purple/Green/Yellow/Blue."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "colors": [
+     "red",
+     "purple",
+     "green",
+     "yellow",
+     "blue"
+    ]
+   }
+  ]
+ }
+]

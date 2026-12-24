@@ -1,0 +1,27 @@
+[
+ {
+  "id": "SD51-CP01",
+  "fxComplete": false,
+  "residual": [
+   "Core Charge: (Astral Dragon/Avatar & Cost 3 or more) ◆When you summon/advent a target Spirit, you can +1 core to this Nexus. ◆When this Nexus is deployed, if you do not control a Grandwalker Nexus with the same card name, you can send three cards from your decktop to the trash. For each target card among them, +1 core to this Nexus.",
+   "[LV1][LV2] This Nexus' symbol is also treated as Red.",
+   "{{gs|2}} [LV1][LV2] Flash - (Either Attack Step) (Once per turn, send two cores from this Nexus to the Void) Send a core from any opposing Spirit/Ultimate to the Trash.",
+   "Grand Field [LV2] (Either Attack Step) When the opponent uses a Magic card, before its effect activates, by banishing four \"Superstar\" family cards from your Trash, immediately negate that effect."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "red"
+    ]
+   }
+  ]
+ }
+]

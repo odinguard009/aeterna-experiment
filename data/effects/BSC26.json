@@ -68,6 +68,32 @@
   ]
  },
  {
+  "id": "BSC26-019",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (Your Attack Step)",
+   "When your Red Spirit attacks, return an opposing Spirit with a BP equal or inferior to that Spirit's to the Hand.",
+   "[LV2][LV3] (Your Attack Step)",
+   "When your White Spirit attacks, draw a card.",
+   "[LV3]",
+   "This Spirit's symbol is also treated as White."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     3
+    ],
+    "symbol": true,
+    "colors": [
+     "white"
+    ]
+   }
+  ]
+ },
+ {
   "id": "BSC26-035",
   "fxComplete": true,
   "effects": [

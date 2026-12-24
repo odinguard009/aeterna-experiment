@@ -83,5 +83,30 @@
     }
    }
   ]
+ },
+ {
+  "id": "CB01-027",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned)",
+   "By destroying an opposing exhausted Cost 6 or less Spirit, put a core from the Void to this Spirit.",
+   "[LV1][LV2]",
+   "This Spirit's symbol is also treated as White."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "white"
+    ]
+   }
+  ]
  }
 ]

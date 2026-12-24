@@ -1,5 +1,28 @@
 [
  {
+  "id": "SD60-001",
+  "fxComplete": false,
+  "residual": [
+   "{{Mirage|Cost 3 ((Purple Core)(White Core))}} During Set (Opposing Attack Step) Your Life can't be reduced by attacks of opposing Spirits/Ultimates with one core on them.",
+   "[LV1][LV2] This Spirit's symbol is also treated as White."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "white"
+    ]
+   }
+  ]
+ },
+ {
   "id": "SD60-007",
   "fxComplete": false,
   "residual": [
@@ -10,6 +33,33 @@
    "bp": 3000,
    "costGe": 3
   }
+ },
+ {
+  "id": "SD60-CP01",
+  "fxComplete": false,
+  "residual": [
+   "GWrule",
+   "Core Charge: (Purple/White & Proximate/Astroblazer & Cost 3 or more, \"Bladra\") ◆When you summon/advent a target Spirit, you can put one core from the Void onto this Nexus. ◆When this Nexus is deployed, if you don't control a Nexus with the same card name as this card, you can send three cards from your decktop to the Trash.",
+   "For each target card among them, place one core from the Void onto this Nexus.",
+   "[LV1][LV2] This Nexus's symbol is also treated as White.",
+   "[LV1][LV2] (When Deployed) Draw a card, and put two cores from the Void to this Nexus.",
+   "{{gs|4}} [LV2] Flash - (Either Attack Step) (Once per turn, send four cores from this Nexus to the Void) Send two cores from an opposing Spirit/Ultimate to the Reserve. Or, return an opposing Spirit/Ultimate to the Hand."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "white"
+    ]
+   }
+  ]
  },
  {
   "id": "SD60-RV001",

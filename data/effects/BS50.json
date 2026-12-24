@@ -1252,6 +1252,22 @@
    "[LV1][LV2] This Nexus' symbol is also treated as Purple/Yellow.",
    "{{gs|6}} [LV1][LV2] Flash - (Your Attack Step) (Once per turn, send six cores from this Nexus to the Void) Summon any number of \"Evil Shadow\"/\"Youkai\" family cards from your Trash, up to a total of Cost 4, without paying the cost. This effect doesn't trigger Core Charge.",
    "Grand Field [LV2] (Your Turn) When Spirits are summoned via your effects, you can send a core from any opposing Spirit/Ultimate to their Reserve."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "purple",
+     "yellow"
+    ]
+   }
   ]
  },
  {

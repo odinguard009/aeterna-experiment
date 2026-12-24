@@ -347,94 +347,21 @@
    },
    {
     "trigger": "STATIC",
-    "flag": "SUMMON_SYMBOL",
-    "to": "own",
+    "flag": "ALSO_TREATED",
+    "to": "self",
     "lv": [
      1
     ],
-    "color": "red",
-    "n": 1,
-    "match": {
-     "name": [
-      "God-Sechs",
-      "Six Heaven"
-     ]
-    }
-   },
-   {
-    "trigger": "STATIC",
-    "flag": "SUMMON_SYMBOL",
-    "to": "own",
-    "lv": [
-     1
+    "symbol": true,
+    "colors": [
+     "red",
+     "purple",
+     "green",
+     "white",
+     "yellow",
+     "blue"
     ],
-    "color": "purple",
-    "n": 1,
-    "match": {
-     "name": [
-      "God-Sechs",
-      "Six Heaven"
-     ]
-    }
-   },
-   {
-    "trigger": "STATIC",
-    "flag": "SUMMON_SYMBOL",
-    "to": "own",
-    "lv": [
-     1
-    ],
-    "color": "green",
-    "n": 1,
-    "match": {
-     "name": [
-      "God-Sechs",
-      "Six Heaven"
-     ]
-    }
-   },
-   {
-    "trigger": "STATIC",
-    "flag": "SUMMON_SYMBOL",
-    "to": "own",
-    "lv": [
-     1
-    ],
-    "color": "white",
-    "n": 1,
-    "match": {
-     "name": [
-      "God-Sechs",
-      "Six Heaven"
-     ]
-    }
-   },
-   {
-    "trigger": "STATIC",
-    "flag": "SUMMON_SYMBOL",
-    "to": "own",
-    "lv": [
-     1
-    ],
-    "color": "yellow",
-    "n": 1,
-    "match": {
-     "name": [
-      "God-Sechs",
-      "Six Heaven"
-     ]
-    }
-   },
-   {
-    "trigger": "STATIC",
-    "flag": "SUMMON_SYMBOL",
-    "to": "own",
-    "lv": [
-     1
-    ],
-    "color": "blue",
-    "n": 1,
-    "match": {
+    "summoning": {
      "name": [
       "God-Sechs",
       "Six Heaven"

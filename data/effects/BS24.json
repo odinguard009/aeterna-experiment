@@ -659,6 +659,21 @@
       "Magic"
      ]
     }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "red"
+    ]
    }
   ],
   "fxComplete": true

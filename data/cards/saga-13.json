@@ -1769,12 +1769,19 @@
   "name_jp": "隠者騎士ライネリオ",
   "type": "Spirit",
   "color": "purple",
+  "colors": [
+   "purple",
+   "white"
+  ],
   "cost": 6,
   "reduction": {
    "purple": 2,
    "white": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -7792,6 +7799,14 @@
   "name_jp": "オラクルXXI オーバーワールド",
   "type": "Magic",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 4,
   "reduction": {
    "red": 1,
@@ -8850,11 +8865,27 @@
   "name_jp": "オラクル二十一柱 0 ザ・フール",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 4,
   "reduction": {
    "blue": 1
   },
-  "symbols": 1,
+  "symbols": 6,
+  "symbolColors": [
+   "blue",
+   "green",
+   "purple",
+   "red",
+   "white",
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -8896,6 +8927,14 @@
   "name_jp": "オラクル0 オーバーフール",
   "type": "Magic",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 3,
   "reduction": {},
   "symbols": 0,
@@ -12151,6 +12190,11 @@
   "name_jp": "希望の三連星",
   "type": "Nexus",
   "color": "red",
+  "colors": [
+   "red",
+   "yellow",
+   "blue"
+  ],
   "cost": 3,
   "reduction": {
    "red": 1,
@@ -12158,6 +12202,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 0
@@ -12543,7 +12590,7 @@
   "reduction": {
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -13128,6 +13175,11 @@
   "name_jp": "ムゲンドラゴン・ザ・トリニティスター",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "yellow",
+   "blue"
+  ],
   "cost": 10,
   "reduction": {
    "red": 2,
@@ -13135,6 +13187,11 @@
    "blue": 2
   },
   "symbols": 3,
+  "symbolColors": [
+   "blue",
+   "red",
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -17008,7 +17065,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [],
   "families": [
    "Golden Cloud"
@@ -21427,9 +21484,20 @@
   "name_jp": "審判の日",
   "type": "Nexus",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 2,
   "reduction": {},
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 0
@@ -21454,7 +21522,26 @@
   "bicon": [
    "9"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "purple",
+     "green",
+     "white",
+     "yellow",
+     "blue"
+    ]
+   }
+  ]
  },
  {
   "id": "BS63-082",
@@ -21693,6 +21780,14 @@
   "name_jp": "フェイタルジャッジ",
   "type": "Magic",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 4,
   "reduction": {
    "red": 2
@@ -21721,6 +21816,14 @@
   "name_jp": "オラクルXX オーバージャッジメント",
   "type": "Magic",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 7,
   "reduction": {
    "red": 1,
@@ -22306,6 +22409,14 @@
   "name_jp": "オラクル二十一柱 XX ザ・ジャッジメント",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 7,
   "reduction": {
    "red": 1,
@@ -22316,6 +22427,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "god"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -25091,7 +25205,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -25179,7 +25293,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -26046,6 +26160,9 @@
    "red": 4
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -26196,6 +26313,9 @@
    "purple": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -26245,6 +26365,9 @@
    "purple": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -26296,6 +26419,9 @@
    "purple": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -26396,6 +26522,9 @@
    "purple": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -26502,6 +26631,9 @@
    "red": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -26907,6 +27039,9 @@
    "red": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -27143,6 +27278,9 @@
    "purple": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -27201,7 +27339,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -27248,7 +27386,10 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 0,
@@ -27300,7 +27441,10 @@
    "red": 2,
    "blue": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 0,
@@ -27351,7 +27495,7 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -27398,7 +27542,7 @@
   "reduction": {
    "purple": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -27443,7 +27587,7 @@
   "reduction": {
    "purple": 6
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -27491,7 +27635,7 @@
    "red": 1,
    "purple": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -27537,7 +27681,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -27577,7 +27721,7 @@
   "reduction": {
    "red": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -27620,7 +27764,7 @@
    "purple": 1,
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -27657,7 +27801,7 @@
   "reduction": {
    "purple": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -27694,7 +27838,7 @@
   "reduction": {
    "purple": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -27731,7 +27875,7 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [],
   "families": [],
   "text": "{{mirage|Cost 2 ( (Purple Core))}}\nDuring Set (Your Main Step)\n(Once per Turn: Same Name) You can discard a Purple-only \"NERV\" family card from your Hand. When you've done so, draw two cards.\n\n[LV1] (Your Main Step)\n(Once per Turn: Same Name) You can return an \"Ikari Gendo\"/\"Unit-13\"/\"The Spear of Longinus\"/\"Additional Impact\" from your Trash to the Hand.",
@@ -27766,7 +27910,10 @@
    "purple": 1,
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 2
@@ -27808,7 +27955,10 @@
    "purple": 1,
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 2
@@ -27851,7 +28001,7 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -27894,7 +28044,11 @@
    "purple": 2,
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 2,
+  "symbolColors": [
+   "purple",
+   "red"
+  ],
   "levels": [
    {
     "cores": 1
@@ -27975,7 +28129,10 @@
   "reduction": {
    "red": 3
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 0
@@ -28718,7 +28875,7 @@
   "reduction": {
    "purple": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -28765,7 +28922,10 @@
   "reduction": {
    "purple": 3
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 0,
@@ -28814,7 +28974,7 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [],
   "families": [],
   "text": "{{mirage|Cost 3 ( (Purple Core) (Purple Core))}}\nDuring Set (Either Attack Step)\nWhen your “Unit-01” would leave the Field due to opposing effects, by sending a core from your Life to that “Unit-01”, the “Unit-01” that has core put on it remains on the Field, exhausted.\n\n[LV1]\n(Can't Stack) The effect of your “Ikari Shinji” can draw +1 card.",
@@ -28953,6 +29113,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -29352,6 +29515,9 @@
    "purple": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -30483,6 +30649,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -30898,7 +31067,11 @@
    "purple": 4,
    "white": 2
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "purple",
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -30955,6 +31128,9 @@
    "red": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -31054,6 +31230,9 @@
    "blue": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -31383,6 +31562,9 @@
    "white": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -31432,6 +31614,9 @@
    "red": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -31529,6 +31714,9 @@
    "purple": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -31583,6 +31771,9 @@
    "white": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -31782,6 +31973,9 @@
    "purple": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -31887,7 +32081,11 @@
    "blue": 2,
    "purple": 2
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "blue",
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -31942,6 +32140,9 @@
    "red": 4
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -32004,6 +32205,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -32064,6 +32268,9 @@
    "blue": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -32120,7 +32327,7 @@
   "reduction": {
    "red": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -32256,7 +32463,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -32294,7 +32501,10 @@
    "red": 1,
    "blue": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1
@@ -32337,7 +32547,7 @@
    "blue": 1,
    "purple": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -32682,7 +32892,11 @@
    "purple": 4,
    "green": 2
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "green",
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -32736,7 +32950,10 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 0
@@ -32784,7 +33001,10 @@
    "red": 1,
    "blue": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 0
@@ -32835,7 +33055,10 @@
   "reduction": {
    "purple": 3
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 0
@@ -32879,7 +33102,10 @@
   "color": "blue",
   "cost": 2,
   "reduction": {},
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 0
@@ -32985,7 +33211,7 @@
   "reduction": {
    "red": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -33141,6 +33367,9 @@
    "blue": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -33248,7 +33477,11 @@
    "blue": 3,
    "purple": 3
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "blue",
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -33303,7 +33536,7 @@
   "reduction": {
    "blue": 6
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -35424,7 +35657,7 @@
   "color": "red",
   "cost": 1,
   "reduction": {},
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -35470,7 +35703,7 @@
   "reduction": {
    "red": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -35516,7 +35749,7 @@
   "reduction": {
    "red": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -35561,7 +35794,7 @@
   "reduction": {
    "red": 4
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -35607,7 +35840,7 @@
   "reduction": {
    "red": 4
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -35700,7 +35933,7 @@
   "reduction": {
    "purple": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -35790,7 +36023,7 @@
   "reduction": {
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -35836,7 +36069,7 @@
   "reduction": {
    "green": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -35880,7 +36113,7 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -36064,7 +36297,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -36110,7 +36343,7 @@
   "reduction": {
    "yellow": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -36156,7 +36389,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -36196,7 +36429,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -36236,7 +36469,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -36276,7 +36509,7 @@
   "reduction": {
    "red": 4
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 7
@@ -36316,7 +36549,7 @@
   "reduction": {
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -36359,7 +36592,7 @@
   "reduction": {
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -36398,7 +36631,7 @@
   "reduction": {
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -36440,7 +36673,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -36480,7 +36713,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -36519,7 +36752,10 @@
   "reduction": {
    "red": 3
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 0
@@ -36566,7 +36802,10 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 0
@@ -37686,6 +37925,9 @@
    "red": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -37729,6 +37971,26 @@
   "rcode": "C",
   "collab": [
    "Tiger & Bunny"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "colors": [
+     "red",
+     "purple",
+     "white",
+     "yellow",
+     "blue"
+    ]
+   }
   ]
  },
  {
@@ -37973,6 +38235,9 @@
    "green": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -38261,6 +38526,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -38507,6 +38775,9 @@
    "white": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -38792,6 +39063,9 @@
    "white": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -39046,6 +39320,9 @@
    "red": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -39294,6 +39571,9 @@
    "green": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -39537,6 +39817,9 @@
    "green": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -39784,6 +40067,9 @@
    "yellow": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -40027,6 +40313,9 @@
    "yellow": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -40265,6 +40554,9 @@
    "white": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -40510,6 +40802,9 @@
    "white": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -40856,7 +41151,11 @@
    "green": 2,
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 2,
+  "symbolColors": [
+   "green",
+   "red"
+  ],
   "levels": [
    {
     "cores": 1
@@ -40900,7 +41199,11 @@
    "white": 2,
    "blue": 1
   },
-  "symbols": 0,
+  "symbols": 2,
+  "symbolColors": [
+   "blue",
+   "white"
+  ],
   "levels": [
    {
     "cores": 2
@@ -40944,7 +41247,11 @@
    "red": 2,
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 2,
+  "symbolColors": [
+   "red",
+   "white"
+  ],
   "levels": [
    {
     "cores": 2
@@ -40985,7 +41292,7 @@
   "reduction": {
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -41022,7 +41329,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -41059,7 +41366,7 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -41448,6 +41755,9 @@
    "red": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -41504,6 +41814,9 @@
    "blue": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -41560,6 +41873,9 @@
    "white": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -41762,7 +42078,11 @@
    "green": 3,
    "red": 3
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "green",
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -41817,7 +42137,11 @@
    "white": 3,
    "blue": 3
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "blue",
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -41872,7 +42196,11 @@
    "red": 3,
    "white": 3
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "red",
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -42701,7 +43029,7 @@
   "reduction": {
    "white": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -42746,7 +43074,7 @@
   "reduction": {
    "white": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -42838,7 +43166,7 @@
   "reduction": {
    "yellow": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -42883,7 +43211,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -42924,7 +43252,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -42964,7 +43292,10 @@
   "reduction": {
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 0
@@ -43014,7 +43345,10 @@
   "reduction": {
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 0

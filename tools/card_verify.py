@@ -8,6 +8,7 @@ Sections: the card as the game has it (data/cards, or staged in data/import), th
 differ from it (data/sources; `session_start.sh --with-sources` or `git sparse-checkout add data/sources` when missing),
 the rule chunks its keywords point to (docs/rules/kb.json, cite them in the test as `id@pin`) and the tests that already
 name the card. Exit 0 when the card exists, 1 when it is in neither data/cards nor data/import."""
+import card_symbols
 import glob, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -27,7 +28,7 @@ KEYWORDS = [
     (r'[Bb]y doing', ['ETR:faq.effects-q5']), (r'[Ii]f you do', ['ETR:faq.effects-q6']), (r'once per turn', ['ETR:faq.effects-q9']),
     (r'\bblock', ['ETR:battle.block']), (r'Void', ['STD:4-8']),
 ]
-FIELDS = ['type', 'color', 'cost', 'reduction', 'symbols', 'families', 'levels']
+FIELDS = ['type', 'color', 'cost', 'families', 'levels']      # symbols, reduction and colours: data/sources/fandom-symbols.tsv (card_symbols.py); the export misses many of them
 
 
 def rows(pattern):
@@ -63,10 +64,6 @@ def norm(field, v):
         return None
     if field == 'color':
         return str(v).lower()
-    if field == 'symbols':
-        return sum(v.values()) if isinstance(v, dict) else v
-    if field == 'reduction':
-        return {k.lower(): n for k, n in v.items() if n} if isinstance(v, dict) else v
     if field == 'levels':
         return [(l.get('cores'), l.get('bp')) for l in v]
     if field == 'families':
@@ -96,6 +93,7 @@ def dossier(cid):
             a, b = norm(f, c.get(f)), norm(f, s.get(f))
             if b not in (None, {}, []) and a != b:
                 diffs.append({'field': f, 'game': a, 'export': b})
+        diffs += [{'field': k, 'game': c.get(k), 'export': v} for k, v in card_symbols.change(c, card_symbols.tables())[0].items()]
         if text_of(c) != text_of(s):
             diffs.append({'field': 'text', 'game': text_of(c)[:200], 'export': text_of(s)[:200]})
     tests = []

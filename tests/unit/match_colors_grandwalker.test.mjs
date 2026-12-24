@@ -1,16 +1,15 @@
-// D3: the match keys `colors` (BS21-066) and `grandwalker` (BS69-027) are read by fxMatch. Before, no code read them, so
-// "Return all White/Blue Nexus cards" matched every Nexus and "Green-only Grandwalker Nexus" matched any green-only Nexus.
+// D3: the match key `grandwalker` (BS69-027) is read by fxMatch. Before, no code read it, so "Green-only Grandwalker Nexus" matched any
+// green-only Nexus. BS21-066 "White/Blue Nexus cards" is the ordinary `color` list (either colour).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { sharedBoard } from './lib/node_board.mjs';
 
-test('MG01 colors: a White/Blue Nexus matches, a red-only, a white-only and a six-colour Nexus do not', async () => {
+test('MG01 White/Blue Nexus = a White Nexus or a Blue Nexus (official text: white/blue); a red-only Nexus does not match', async () => {
   const { page } = await sharedBoard();
-  const r = await page.evaluate(`(() => { const C = BS.CARDS, nex = Object.keys(C).filter(k => C[k].type === 'Nexus'), m = { type: 'Nexus', colors: ['white', 'blue'] };
-    const cols = k => C[k].colors || [C[k].symbol];
-    const wb = nex.find(k => cols(k).length === 2 && cols(k).includes('white') && cols(k).includes('blue')), six = nex.find(k => cols(k).length === 6), red = nex.find(k => cols(k).length === 1 && cols(k)[0] === 'red'), white = nex.find(k => cols(k).length === 1 && cols(k)[0] === 'white');
-    return { wb: BS.fxMatch(C[wb], m), red: BS.fxMatch(C[red], m), white: BS.fxMatch(C[white], m), plain: BS.fxMatch(C[red], { type: 'Nexus' }), six: BS.fxMatch(C[six], m), order: BS.fxMatch(C[wb], { colors: ['blue', 'white'] }) }; })()`);
-  assert.deepEqual(r, { wb: true, red: false, white: false, plain: true, six: false, order: true });
+  const r = await page.evaluate(`(() => { const C = BS.CARDS, nex = Object.keys(C).filter(k => C[k].type === 'Nexus'), m = { type: 'Nexus', color: ['white', 'blue'] };
+    const cols = k => C[k].colors || [C[k].symbol], only = c => C[nex.find(k => cols(k).join() === c)];
+    return { white: BS.fxMatch(only('white'), m), blue: BS.fxMatch(only('blue'), m), red: BS.fxMatch(only('red'), m), six: BS.fxMatch(C[nex.find(k => cols(k).length === 6)], m), card: JSON.stringify(C['BS21-066'].effects[0].actions[0].match.color) }; })()`);
+  assert.deepEqual(r, { white: true, blue: true, red: false, six: true, card: '["white","blue"]' });
 });
 
 test('MG02 grandwalker: a Grandwalker Nexus matches, an ordinary Nexus and a Spirit do not', async () => {

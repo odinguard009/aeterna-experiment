@@ -925,7 +925,8 @@
       ],
       "match": {
        "name": [
-        "HeavenlyDemon"
+        "HeavenlyDemon",
+        "Tenma Nobunaga"
        ]
       },
       "pay": false
@@ -947,11 +948,26 @@
       ],
       "match": {
        "name": [
-        "HeavenlyDemon"
+        "HeavenlyDemon",
+        "Tenma Nobunaga"
        ]
       },
       "pay": false
      }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "red"
     ]
    }
   ],
@@ -1631,6 +1647,22 @@
   "rebirthTo": "BS55-TCP10B",
   "mechanics": [
    "Rebirth"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "colors": [
+     "yellow"
+    ]
+   }
   ]
  },
  {
@@ -1747,6 +1779,58 @@
    "[LV1][LV2] This Nexus's original symbols are also treated as Green and Purple, one of each color.",
    "{{gs|4}} [LV1][LV2] Flash - (Either Attack Step) (Once per turn, send four cores from this Nexus to the Void) Summon a Cost 3/5/7 \"Yomi\"/\"Kamiumi\" from your Trash, without paying the cost. This effect doesn't trigger Core Charge.",
    "Grand Field [LV2] (Your Attack Step) While your \"Spiritual Beast\"/\"Plant Spirit\" family Spirit is attacking, the opponent can't activate Burst effects."
+  ]
+ },
+ {
+  "id": "BS55-XX02",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] This Spirit's symbol are also treated as Green/Blue.",
+   "[LV1][LV2][LV3] While you have a set card, neither player's Burst can be discarded nor returned to their Hand/Deck.",
+   "[LV1][LV2][LV3] While your Life is three or more, this Spirit can't attack and is unaffected by opposing effects."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "colors": [
+     "green",
+     "blue"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BS55-XX03",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] This Spirit's symbol are also treated as Purple/Yellow.",
+   "[LV1][LV2][LV3] For both players, \"Can't activate Burst\"/\"Burst effects can't activate\" effects can't be used.",
+   "[LV1][LV2][LV3] While your Life is three or more, this Spirit can't attack and is unaffected by opposing effects."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "colors": [
+     "purple",
+     "yellow"
+    ]
+   }
   ]
  }
 ]

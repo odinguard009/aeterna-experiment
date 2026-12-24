@@ -116,6 +116,26 @@
   "fxComplete": true
  },
  {
+  "id": "BS12-009",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "white"
+    ]
+   }
+  ]
+ },
+ {
   "id": "BS12-013",
   "mechanics": [
    "Immortality"
@@ -276,6 +296,19 @@
       "Magic"
      ]
     }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "color": true,
+    "colors": [
+     "red"
+    ]
    }
   ],
   "fxComplete": true

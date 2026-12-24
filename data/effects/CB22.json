@@ -1,5 +1,32 @@
 [
  {
+  "id": "CB22-003",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned)",
+   "Put a core from the Void to any \"Trigger\"/\"Tiga\"/\"Zett\"-named Spirit you control.",
+   "[LV1][LV2]",
+   "This Spirit's symbol is also treated as Blue.",
+   "[LV2] (When Attacks)",
+   "Destroy an opposing 5000 BP or less Spirit."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "blue"
+    ]
+   }
+  ]
+ },
+ {
   "id": "CB22-050",
   "brave": {
    "bp": 3000,

@@ -39,8 +39,8 @@ test('K-515 BS21-066 (When Summoned): all matching White/Blue Nexuses return fro
     const brave = BS.mkInst('BS21-066'); brave.cores = 1; P.spirits.push(brave);
     G.step = 4; G.active = P.key;
     await BS.fireFx(P, 'SUMMONED', brave);
-    const inHand = P.hand.filter(x => ['CB26-068', 'CB33-063'].includes(x.id)).length;      // D3: real White/Blue Nexuses; a red, a purple and a six-colour Nexus and a Spirit stay
-    return [inHand, ['26RBS01-092', 'BS44-X08', 'SJ19-03', '26RBS01-004'].every(id => P.trash.some(x => x.id === id))];
+    const inHand = P.hand.filter(x => ['CB26-068', 'CB33-063', 'SJ19-03'].includes(x.id)).length;      // two White/Blue Nexuses and a six-colour one; a red and a purple Nexus and a Spirit stay
+    return [inHand, ['26RBS01-092', 'BS44-X08', '26RBS01-004'].every(id => P.trash.some(x => x.id === id))];
   }, SPEC('lv-cores-and-trash-all'));
-  assert.deepEqual(r, [2, true], JSON.stringify(r));
+  assert.deepEqual(r, [3, true], JSON.stringify(r));
 });

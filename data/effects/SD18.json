@@ -1,5 +1,25 @@
 [
  {
+  "id": "SD18-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "color": true,
+    "colors": [
+     "green"
+    ]
+   }
+  ]
+ },
+ {
   "id": "SD18-002",
   "fxComplete": true,
   "effects": [

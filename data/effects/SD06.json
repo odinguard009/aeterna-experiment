@@ -43,6 +43,26 @@
   ]
  },
  {
+  "id": "SD06-008",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "color": true,
+    "colors": [
+     "red"
+    ]
+   }
+  ]
+ },
+ {
   "id": "SD06-013",
   "fxComplete": false,
   "magic": {
@@ -80,7 +100,7 @@
     {
      "do": "DESTROY",
      "match": {
-      "type": "Brave"
+      "hasBrave": true
      }
     }
    ]

@@ -381,7 +381,7 @@ test('K-1734 BS60-074 Ederra: Deployed counts and destroys a 5000 BP Spirit; LV2
 test('K-1735 BS60-086: Flash destroys a one-symbol Spirit (not a no-symbol one); paying a Life core instead destroys a two-symbol Spirit without a Burst; Cost 2 in the attack step at 2 Lives', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => {
-    const sp = n => Object.keys(BS.CARDS).find(id => id.startsWith('BS') && BS.CARDS[id].type === 'Spirit' && !BS.CARDS[id].token && (BS.CARDS[id].levels || []).length && !(BS.CARDS[id].effects || []).length && (BS.CARDS[id].symbols || 0) === n);
+    const sp = n => Object.keys(BS.CARDS).find(id => id.startsWith('BS') && BS.CARDS[id].type === 'Spirit' && !BS.CARDS[id].token && (BS.CARDS[id].levels || []).length && !(BS.CARDS[id].effects || []).length && (BS.CARDS[id].symbols || 0) === n) || Object.keys(BS.CARDS).find(id => BS.CARDS[id].type === 'Brave' && n === 0 && !BS.CARDS[id].symbols && (BS.CARDS[id].levels || []).length && !(BS.CARDS[id].effects || []).length);
     const bu = Object.keys(BS.CARDS).find(id => BS.CARDS[id].burst && BS.CARDS[id].burst.when === 'LIFE_DECREASE' && !BS.CARDS[id].burst.if && BS.CARDS[id].burst.actions.map(a => a.do).join() === 'SUMMON_SELF');
     const cast = async (ids, noBurst) => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = O.key; G.step = 5;
       const L = ids.map(id => { const s = BS.mkInst(id); s.cores = 1; return s; }); O.spirits = L.slice(); P.life = 5; P.burst = BS.mkInst(bu);

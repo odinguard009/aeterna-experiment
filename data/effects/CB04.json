@@ -1,5 +1,64 @@
 [
  {
+  "id": "CB04-034",
+  "fxComplete": false,
+  "residual": [
+   "Flash - (Either Attack Step)",
+   "You can summon this Spirit card from your Trash. In that case, the cost of this Spirit and the cores to be put on this Spirit must be paid or moved from your Reserve.",
+   "[LV1][LV2][LV3] (When Attacks/Blocks)",
+   "Send two cores from an opposing Spirit to their Reserve. When this effect depletes any Spirit, draw a card.",
+   "[LV2][LV3]",
+   "This Spirit's symbol is also treated as Purple."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "symbol": true,
+    "colors": [
+     "purple"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CB04-052",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3]",
+   "This Spirit's symbol is also treated as Red/Purple/Green/White/Blue.",
+   "[LV2][LV3] (When Attacks)",
+   "During this turn, give an opposing Spirit -6000 BP. Destroy the Spirit when its BP was brought to 0 by this effect.",
+   "[LV3] (When Attacks)",
+   "When opposing Spirit is destroyed by this Spirit's effect, this Spirit refreshes."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "colors": [
+     "red",
+     "purple",
+     "green",
+     "white",
+     "blue"
+    ]
+   }
+  ]
+ },
+ {
   "id": "CB04-056",
   "brave": {
    "bp": 3000,

@@ -45,6 +45,36 @@
   ]
  },
  {
+  "id": "CB26-005",
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After an opposing Spirit's (When Summoned/Advents) effect resolves}}",
+   "You can discard your entire Hand. When any \"NEXT\" family card is discarded via this effect, draw a card for each card in the opposing Hand. After this effect resolves, summon this card without paying the cost.",
+   "[LV1][LV2][LV3]",
+   "This Spirit's symbol is also treated as Red/Purple/White/Yellow/Blue."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "colors": [
+     "red",
+     "purple",
+     "white",
+     "yellow",
+     "blue"
+    ]
+   }
+  ]
+ },
+ {
   "id": "CB26-006",
   "fxComplete": true,
   "effects": [

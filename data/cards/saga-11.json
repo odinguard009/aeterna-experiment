@@ -940,10 +940,6 @@
   "mechanics": [
    "Sound Speed"
   ],
-  "colors": [
-   "green",
-   "red"
-  ],
   "fxComplete": false,
   "residual": [
    "When this card is revealed from the deck by your Green Spirit effect, if your Hand is five or less, you can add it to the Hand.",
@@ -953,7 +949,23 @@
   "bicon": [
    "7"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "red"
+    ]
+   }
+  ]
  },
  {
   "id": "BS52-021",
@@ -1771,12 +1783,19 @@
   "name_jp": "天照機巧・第三位オモイカネ",
   "type": "Spirit",
   "color": "white",
+  "colors": [
+   "white",
+   "red"
+  ],
   "cost": 6,
   "reduction": {
    "white": 2,
    "red": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -3517,7 +3536,7 @@
    "red": 2,
    "god": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -3561,7 +3580,7 @@
    "purple": 2,
    "god": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -3604,7 +3623,7 @@
    "purple": 2,
    "god": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -3648,7 +3667,7 @@
    "green": 2,
    "god": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -3693,7 +3712,7 @@
    "white": 2,
    "god": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -3737,7 +3756,7 @@
    "yellow": 2,
    "god": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -3780,7 +3799,7 @@
    "yellow": 2,
    "god": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -3979,7 +3998,7 @@
   "color": "red",
   "cost": 0,
   "reduction": {},
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -4276,7 +4295,7 @@
   "reduction": {
    "blue": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -4313,6 +4332,14 @@
   "name_jp": "選ばれし探索者アレックス",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 4,
   "reduction": {
    "red": 1,
@@ -4323,6 +4350,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -4355,7 +4385,26 @@
   "bicon": [
    "10"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "red",
+     "purple",
+     "green",
+     "yellow",
+     "blue"
+    ]
+   }
+  ]
  },
  {
   "id": "BS52-RV008",
@@ -5015,6 +5064,14 @@
   "name_jp": "導きの少女ヴィーナ",
   "type": "Nexus",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 1,
   "reduction": {},
   "symbols": 0,
@@ -5057,6 +5114,14 @@
   "name_jp": "ゴッドブレイク",
   "type": "Magic",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 3,
   "reduction": {
    "red": 1,
@@ -5097,6 +5162,14 @@
   "name_jp": "三賢神ホルミス",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 3,
   "reduction": {
    "red": 1,
@@ -5107,6 +5180,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "god"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -5146,6 +5222,14 @@
   "name_jp": "三賢神ラルヴァンダード",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 3,
   "reduction": {
    "red": 1,
@@ -5156,6 +5240,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "god"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -5196,6 +5283,14 @@
   "name_jp": "三賢神グシュナサフ",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 3,
   "reduction": {
    "red": 1,
@@ -5206,6 +5301,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "god"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -5658,12 +5756,19 @@
   "name_jp": "機導大将軍 ムラマサ・ドラゴン",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "white"
+  ],
   "cost": 7,
   "reduction": {
    "red": 3,
    "white": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -9934,6 +10039,14 @@
   "name_jp": "創醒の宝珠ヘキサ・タリスマン",
   "type": "Brave",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 2,
   "reduction": {},
   "symbols": 0,
@@ -10020,9 +10133,21 @@
   "name_jp": "三災獣・地災ビヒモドス",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 12,
   "reduction": {},
   "symbols": 2,
+  "symbolColors": [
+   "god",
+   "god"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -10063,9 +10188,21 @@
   "name_jp": "三災獣・海災ディザイアタン",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 12,
   "reduction": {},
   "symbols": 2,
+  "symbolColors": [
+   "god",
+   "god"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -10106,9 +10243,21 @@
   "name_jp": "三災獣・空災デスト・ジーズ",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 12,
   "reduction": {},
   "symbols": 2,
+  "symbolColors": [
+   "god",
+   "god"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -14786,6 +14935,10 @@
   "name_jp": "聖龍帝の大創界石",
   "type": "Nexus",
   "color": "red",
+  "colors": [
+   "red",
+   "blue"
+  ],
   "cost": 4,
   "reduction": {
    "red": 1,
@@ -14832,6 +14985,10 @@
   "name_jp": "魔術皇の大創界石",
   "type": "Nexus",
   "color": "purple",
+  "colors": [
+   "purple",
+   "yellow"
+  ],
   "cost": 2,
   "reduction": {
    "purple": 1,
@@ -14877,6 +15034,10 @@
   "name_jp": "凶虎王の大創界石",
   "type": "Nexus",
   "color": "green",
+  "colors": [
+   "green",
+   "white"
+  ],
   "cost": 2,
   "reduction": {
    "green": 1,
@@ -15318,6 +15479,14 @@
   "name_jp": "零ノ障壁",
   "type": "Magic",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 4,
   "reduction": {
    "white": 2
@@ -15351,12 +15520,23 @@
   "name_jp": "三天神デイブレイカー",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 8,
   "reduction": {
    "red": 3,
    "purple": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "god"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -15400,12 +15580,23 @@
   "name_jp": "三天神ヌーンタイド",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 8,
   "reduction": {
    "green": 3,
    "blue": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "god"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -15459,12 +15650,23 @@
   "name_jp": "三天神サン・ダウン",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 8,
   "reduction": {
    "white": 3,
    "yellow": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "god"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -15602,7 +15804,7 @@
   "reduction": {
    "red": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -18358,7 +18560,7 @@
   "reduction": {
    "yellow": 4
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -18692,10 +18894,6 @@
   "image": "The Six Heaven Golem.jpg",
   "block": "55",
   "saga": 11,
-  "colors": [
-   "blue",
-   "red"
-  ],
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -18727,7 +18925,8 @@
       ],
       "match": {
        "name": [
-        "HeavenlyDemon"
+        "HeavenlyDemon",
+        "Tenma Nobunaga"
        ]
       },
       "pay": false
@@ -18749,11 +18948,26 @@
       ],
       "match": {
        "name": [
-        "HeavenlyDemon"
+        "HeavenlyDemon",
+        "Tenma Nobunaga"
        ]
       },
       "pay": false
      }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "red"
     ]
    }
   ],
@@ -19561,10 +19775,6 @@
   "image": "Swordoll.jpg",
   "block": "55",
   "saga": 11,
-  "colors": [
-   "purple",
-   "white"
-  ],
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); not yet checked against the card image.",
   "bicon": [
@@ -19650,7 +19860,7 @@
    "green": 1,
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -19669,10 +19879,6 @@
   "image": "The ForestBird Sekkohkiji.jpg",
   "block": "55",
   "saga": 11,
-  "colors": [
-   "green",
-   "red"
-  ],
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); not yet checked against the card image.",
   "bicon": [
@@ -20383,6 +20589,9 @@
    "white": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -20428,6 +20637,22 @@
   ],
   "reductionAlso": [
    "yellow"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "colors": [
+     "yellow"
+    ]
+   }
   ]
  },
  {
@@ -20546,12 +20771,19 @@
   "name_jp": "超覇王ロード・ドラゴン・零",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "white"
+  ],
   "cost": 9,
   "reduction": {
    "red": 3,
    "white": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -20867,6 +21099,10 @@
   "name_jp": "創界神イザナギ＆イザナミ",
   "type": "Nexus",
   "color": "green",
+  "colors": [
+   "green",
+   "purple"
+  ],
   "cost": 4,
   "reduction": {
    "green": 1,
@@ -20945,6 +21181,11 @@
   "name_jp": "未確認生態01シュレディンガー・ドラゴン",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "green",
+   "blue"
+  ],
   "cost": 4,
   "reduction": {
    "red": 2,
@@ -20952,6 +21193,9 @@
    "blue": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -20983,7 +21227,24 @@
   "bicon": [
    "7"
   ],
-  "rcode": "XX"
+  "rcode": "XX",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "colors": [
+     "green",
+     "blue"
+    ]
+   }
+  ]
  },
  {
   "id": "BS55-XX03",
@@ -20991,6 +21252,11 @@
   "name_jp": "未確認生態02ヴァールハイト・ドラゴン",
   "type": "Spirit",
   "color": "white",
+  "colors": [
+   "white",
+   "purple",
+   "yellow"
+  ],
   "cost": 4,
   "reduction": {
    "white": 2,
@@ -20998,6 +21264,9 @@
    "yellow": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -21029,7 +21298,24 @@
   "bicon": [
    "7"
   ],
-  "rcode": "XX"
+  "rcode": "XX",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "colors": [
+     "purple",
+     "yellow"
+    ]
+   }
+  ]
  },
  {
   "id": "BSC36-021",
@@ -25141,7 +25427,7 @@
    "red": 2,
    "purple": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -25184,7 +25470,7 @@
   "reduction": {
    "red": 4
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -25231,7 +25517,7 @@
   "reduction": {
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -25321,7 +25607,7 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -25364,7 +25650,7 @@
   "reduction": {
    "white": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -25593,7 +25879,7 @@
   "reduction": {
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -25639,7 +25925,7 @@
   "reduction": {
    "blue": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -25685,7 +25971,7 @@
   "reduction": {
    "blue": 4
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -25730,7 +26016,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -25775,7 +26061,7 @@
   "reduction": {
    "red": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -25817,7 +26103,7 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -25862,7 +26148,7 @@
   "reduction": {
    "white": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -25904,7 +26190,7 @@
   "reduction": {
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -26196,7 +26482,7 @@
   "reduction": {
    "red": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -26246,7 +26532,7 @@
   "reduction": {
    "white": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -26398,7 +26684,7 @@
   "reduction": {
    "blue": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -26448,6 +26734,9 @@
    "red": 5
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -27209,7 +27498,7 @@
   "reduction": {
    "yellow": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -28005,7 +28294,7 @@
   "color": "yellow",
   "cost": 10,
   "reduction": {},
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -29049,7 +29338,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -29088,7 +29377,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -29127,7 +29416,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -29166,7 +29455,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -29205,7 +29494,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -29244,7 +29533,10 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 0
@@ -29773,7 +30065,7 @@
   "reduction": {
    "yellow": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -29924,6 +30216,9 @@
    "red": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -30018,6 +30313,9 @@
    "red": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -31076,6 +31374,9 @@
    "green": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -31230,7 +31531,7 @@
   "reduction": {
    "purple": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -31275,7 +31576,7 @@
   "reduction": {
    "purple": 5
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -31422,6 +31723,9 @@
    "green": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -31953,6 +32257,9 @@
    "green": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -32808,6 +33115,9 @@
    "blue": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -32902,6 +33212,9 @@
    "blue": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -32956,6 +33269,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -33013,7 +33329,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -33057,7 +33373,7 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -33102,7 +33418,7 @@
   "reduction": {
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -33145,7 +33461,7 @@
   "reduction": {
    "yellow": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -33188,7 +33504,7 @@
   "reduction": {
    "purple": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -33225,7 +33541,7 @@
   "reduction": {
    "purple": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -33262,7 +33578,7 @@
   "reduction": {
    "green": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -33299,7 +33615,7 @@
   "reduction": {
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -33336,7 +33652,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -33574,7 +33890,10 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 0
@@ -33621,7 +33940,10 @@
   "reduction": {
    "purple": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 0
@@ -33669,7 +33991,10 @@
   "reduction": {
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 0
@@ -33720,7 +34045,10 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 0
@@ -33914,7 +34242,7 @@
   "reduction": {
    "green": 5
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -34018,6 +34346,9 @@
    "blue": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -36511,7 +36842,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -36603,7 +36934,7 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -36649,7 +36980,7 @@
   "reduction": {
    "purple": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -36739,7 +37070,7 @@
   "reduction": {
    "purple": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -36873,7 +37204,7 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -36919,7 +37250,7 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -36965,7 +37296,7 @@
   "reduction": {
    "white": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -37100,7 +37431,7 @@
   "reduction": {
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -37191,7 +37522,7 @@
   "reduction": {
    "purple": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -37233,7 +37564,7 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -37273,7 +37604,7 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 6
@@ -37315,7 +37646,7 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -37355,7 +37686,7 @@
   "reduction": {
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -37398,7 +37729,7 @@
   "reduction": {
    "blue": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -37437,7 +37768,10 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 0
@@ -37484,7 +37818,10 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 0
@@ -37724,7 +38061,7 @@
   "reduction": {
    "red": 6
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -37980,7 +38317,7 @@
   "reduction": {
    "blue": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -38030,7 +38367,7 @@
   "reduction": {
    "blue": 5
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -38171,6 +38508,9 @@
    "red": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -39637,7 +39977,7 @@
   "reduction": {
    "purple": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -40026,6 +40366,9 @@
    "green": 4
   },
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -40132,6 +40475,9 @@
    "purple": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -40804,7 +41150,7 @@
   "reduction": {
    "purple": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -40847,7 +41193,7 @@
   "reduction": {
    "purple": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -40894,7 +41240,7 @@
   "reduction": {
    "purple": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -40936,7 +41282,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -41028,7 +41374,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -41065,7 +41411,7 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -41102,7 +41448,7 @@
   "reduction": {
    "green": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -41669,7 +42015,10 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 0
@@ -41716,7 +42065,10 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 0
@@ -41763,7 +42115,10 @@
   "reduction": {
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 0
@@ -41960,7 +42315,7 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -42059,7 +42414,10 @@
   "color": "purple",
   "cost": 2,
   "reduction": {},
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 0
@@ -42194,6 +42552,14 @@
   "name_jp": "天魔王ゴッド・ゼクス -地ノ型-",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 9,
   "reduction": {
    "red": 2,
@@ -42201,6 +42567,9 @@
    "purple": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,

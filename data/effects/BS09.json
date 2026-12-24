@@ -1,5 +1,24 @@
 [
  {
+  "id": "BS09-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "color": true,
+    "colors": [
+     "blue"
+    ]
+   }
+  ]
+ },
+ {
   "id": "BS09-002",
   "effects": [
    {
@@ -183,6 +202,25 @@
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing 3000 BP or less Spirit, and two opposing Nexuses."
+   }
+  ]
+ },
+ {
+  "id": "BS09-010",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "color": true,
+    "colors": [
+     "red"
+    ]
    }
   ]
  },

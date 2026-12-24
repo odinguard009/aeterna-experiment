@@ -7,6 +7,22 @@
   "fxComplete": false,
   "residual": [
    "{{Mirage|Cost 2 ()}} During Set (Either Attack Step) When opposing White/Blue Spirits would refresh, you can destroy one of such 12000 BP or less Spirits, and the destroyed Spirit doesn't refresh. This effect can't be prevented by opposing effects."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "white"
+    ]
+   }
   ]
  },
  {
@@ -221,6 +237,22 @@
   "fxComplete": false,
   "residual": [
    "{{Mirage|Cost 3 ()}} During Set Once per turn, when your Green-only Spirits are destroyed by the opponent, put a core from the Void to your Spirit/Reserve."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "yellow"
+    ]
+   }
   ]
  },
  {
@@ -348,6 +380,22 @@
   "fxComplete": false,
   "residual": [
    "{{Mirage|Cost 3 ()}} During Set (Opposing Attack Step) Your Life can only be reduced by a total of one by the attacks of opposing Cost 4 or less Spirits/Ultimates per turn."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "red"
+    ]
+   }
   ]
  },
  {
@@ -506,6 +554,31 @@
   ]
  },
  {
+  "id": "BS57-042",
+  "fxComplete": false,
+  "residual": [
+   "This card is also treated as a Magic card.",
+   "Flash - (This effect can't be used while on the Field) During this turn, an opposing Spirit is fixed as zero symbols. Also, if you have a Green Mirage set, exhaust an opposing Spirit. After this effect resolves, instead of sending this card to the Trash, you can summon it without paying the cost."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "green"
+    ]
+   }
+  ]
+ },
+ {
   "id": "BS57-043",
   "fxComplete": false,
   "residual": [
@@ -569,6 +642,20 @@
      {
       "do": "SELF_TO_HAND"
      }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "purple"
     ]
    }
   ]
@@ -857,6 +944,21 @@
    "{{mirage|Cost 4 ()}} During Set (Your Attack Step) The opponent can't use Magic cards that don't share the same colors as the symbols on their Field.",
    "[LV1][LV2] This Nexus's symbol is also treated as Purple.",
    "[LV2] Flash - (Your Attack Step) By discarding a “Proximate” family card from your Hand, during this battle, a Purple/Blue “Astroblazer” family Spirit you control is fixed as having three Blue symbols."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "purple"
+    ]
+   }
   ]
  },
  {

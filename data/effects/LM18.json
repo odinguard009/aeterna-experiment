@@ -1,0 +1,26 @@
+[
+ {
+  "id": "LM18-G01",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) Put a core from the Void to this Spirit.",
+   "[LV1][LV2] This Spirit's symbol is also treated as Green.",
+   "[LV2] (Your Attack Step) When your \"Godzilla\"/\"Mothra\" Spirit attacks, you can target and attack an opposing Spirit/Ultimate."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "green"
+    ]
+   }
+  ]
+ }
+]

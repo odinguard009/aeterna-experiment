@@ -611,6 +611,30 @@
   ]
  },
  {
+  "id": "BS49-067",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned) Draw three cards. Then, discard two cards from your Hand. When this effect discards \"Terra Dragon\"/\"Ocean Emperor\" family Spirit cards, one of each, put a core from the Void to this Spirit.",
+   "[LV1][LV2][LV3] This Spirit's symbol is also treated as Red."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "colors": [
+     "red"
+    ]
+   }
+  ]
+ },
+ {
   "id": "BS49-069",
   "mechanics": [
    "Burst"
@@ -1348,6 +1372,22 @@
    "[LV1][LV2] This Nexus' symbol is also treated as Red/Blue.",
    "{{gs|3}} [LV1][LV2] Flash - (Either Attack Step) (Send three cores from this Nexus to the Void) Ignoring the cost of Braves, destroy an opposing Cost 6 or less Spirit/Ultimate.",
    "Grand Field [LV2] (Your Attack Step) The opponent can't end the Attack Step via effects. Also, at the end of your \"Terra Dragon\"/\"Ocean Emperor\" family Spirit's blocked battle, send an opposing Life to the Reserve."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "red",
+     "blue"
+    ]
+   }
   ]
  },
  {

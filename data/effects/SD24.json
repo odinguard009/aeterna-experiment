@@ -98,6 +98,35 @@
   ]
  },
  {
+  "id": "SD24-007",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] This Spirit's symbol is also treated as Purple/Green/White/Yellow/Blue.",
+   "[LV1][LV2][LV3] {{SSoul|∞}} When you are summoning an Ultimate card, this Spirit gains two extra symbols of the same color as the Ultimate card to be summoned.",
+   "[LV2][LV3] (When Battles) Draw a card from your deck. While you control any Ultimate, also, this Spirit gains +4000 BP."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "colors": [
+     "purple",
+     "green",
+     "white",
+     "yellow",
+     "blue"
+    ]
+   }
+  ]
+ },
+ {
   "id": "SD24-013",
   "mechanics": [
    "Burst"

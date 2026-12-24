@@ -54,7 +54,7 @@ test('C54-05 in the game: a destroyed Spirit draws, Attack Step BP only on your 
     await BS.flushBursts();
     const drew = P.hand.length - h;
     const fx = BS.CARDS['BS11-002'].effects.find(e => e.trigger === 'STATIC');
-    return { drew, trig: fx.trigger, cond: fx.if, colors: BS.CARDS['BS12-009'].colors };
+    return { drew, trig: fx.trigger, cond: fx.if, colors: (() => { const i = BS.mkInst('BS12-009'); i.cores = 1; P.spirits = [i]; return BS.symbolsOn(P); })() };
   });
-  assert.deepEqual(r, { drew: 3, trig: 'STATIC', cond: { attackStep: true, oppTurn: false }, colors: ['purple', 'white'] });
+  assert.deepEqual(r, { drew: 3, trig: 'STATIC', cond: { attackStep: true, oppTurn: false }, colors: { purple: 1, white: 1 } });
 });

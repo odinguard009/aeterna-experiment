@@ -1,5 +1,30 @@
 [
  {
+  "id": "CB32-003",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned/Attacks)",
+   "Once per turn, you can reveal three cards from your decktop. Among them, add a \"Belial\" to the Hand. Discard any remaining cards. Then, when summoned from the Trash, send two cores from one opposing Spirit to the Reserve.",
+   "[LV1][LV2]",
+   "This Spirit's symbol is also treated as Purple."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "purple"
+    ]
+   }
+  ]
+ },
+ {
   "id": "CB32-046",
   "brave": {
    "bp": 3000,
