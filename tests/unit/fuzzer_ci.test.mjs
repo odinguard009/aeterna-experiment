@@ -19,7 +19,7 @@ test('F598-02 the fuzz job runs tools/fuzz.mjs with the run count and a run-id s
   assert.ok(job.includes('::error::'), 'failing lines become annotations (raw logs are not readable from sessions)');
 });
 test('F598-03 new failing cases are kept as the run artifact fuzz-cases', () => {
-  assert.ok(job.includes('upload-artifact@v4'));
+  assert.ok(job.includes('actions/upload-artifact@'));
   assert.ok(job.includes('name: fuzz-cases'));
   assert.ok(job.includes('path: tests/fuzz-cases/*.json'));
   assert.ok(job.includes('if: failure()'));
