@@ -14,9 +14,9 @@ function dragPlayAction(p, inst) {
 }
 function dragPlayEnd(el) { if (el) { el.classList.remove('dp-on', 'dp-ready'); el.style.transform = ''; el.style.zIndex = ''; } document.body.classList.remove('dp-active'); DRAGP = null; }
 document.addEventListener('pointerdown', e => {
-  if (SETTINGS.dragPlay === 'off' || (e.pointerType === 'mouse' && e.button !== 0) || !G || G.over || G.watch || SIM) return;
-  const el = e.target instanceof Element ? /** @type {HTMLElement|null} */ (e.target.closest('#view-playmat .hand-area [data-a="hand"]')) : null;
-  if (!el) return;
+  if (SETTINGS.dragPlay === 'off' || (e.pointerType === 'mouse' && e.button !== 0) || SIM) return;
+  const el = e.target instanceof Element ? /** @type {HTMLElement|null} */ (e.target.closest('#view-playmat .hand-area [data-a$="hand"]')) : null;
+  if (!el || (el.dataset.a === 'ohand' ? !ON.myTurn : !G || G.over || G.watch)) return;
   DRAGP = { el, uid: Number(el.dataset.v), x: e.clientX, y: e.clientY, moved: false, id: e.pointerId };
 }, true);
 document.addEventListener('pointermove', e => {
@@ -32,6 +32,7 @@ document.addEventListener('pointerup', e => {
   const dy = e.clientY - d.y, hit = -dy >= DRAGP_PX;
   dragPlayEnd(d.el);
   DRAGP_SWALLOW = true; setTimeout(() => { DRAGP_SWALLOW = false; }, 0);   // the click that follows the release must not open the menu
+  if (hit && d.el.dataset.a === 'ohand') { onlineHandMenu(String(d.uid), true); return; }
   if (!hit || !G) return;
   const p = G.p.player, inst = p.hand.find(h => h.uid === d.uid); if (!inst) return;
   const v = dragPlayAction(p, inst);

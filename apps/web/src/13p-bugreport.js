@@ -23,7 +23,7 @@ function bugOpen(on) {
 function bugNote() { return ['bug-kind', 'bug-title', 'bug-text', 'bug-steps'].map(id => $(id).value.trim()).filter(Boolean).join('\n'); }
 /** Saves the Report file, or on a phone opens the share sheet. The file is .txt because browsers refuse to share .json; the content is the JSON package. */
 async function bugFile() {
-  const R = reportPackage(bugNote(), reportDevice()) || { v: 1, kind: 'aeterna-report', build: VERSION, format: FORMAT, device: reportDevice(), note: bugNote() };
+  const R = onlineReport(bugNote(), reportDevice()) || reportPackage(bugNote(), reportDevice()) || { v: 1, kind: 'aeterna-report', build: VERSION, format: FORMAT, device: reportDevice(), note: bugNote() };
   const name = `aeterna-report-${reportId(R)}.txt`, txt = JSON.stringify(R), f = new File([txt], name, { type: 'text/plain' }), nav = /** @type {any} */ (navigator);
   let how = 'saved to your downloads';
   try {
@@ -37,7 +37,7 @@ async function bugFile() {
 }
 function bugSend() {   // the three fields below are inputs of the form
   const view = (document.querySelector('.app-view.active') || {}).id || '';
-  const log = $('bug-log').checked && typeof G !== 'undefined' && G && G.history ? G.history.slice(-8).map(h => '- ' + String(h && h.text || h).replace(/<[^>]*>/g, '')).join('\n') : '';
+  const hist = ON.frame ? ON.frame.log : G && G.history, log = $('bug-log').checked && hist ? hist.slice(-8).map(h => '- ' + String(h && h.text || h).replace(/<[^>]*>/g, '')).join('\n') : '';
   const url = bugURL($('bug-kind').value, $('bug-title').value, $('bug-text').value, $('bug-info').checked, view, $('bug-steps').value, log);
   window.open(url, '_blank', 'noopener'); bugOpen(false); /** @type {any} */ ($("bug-form")).reset();
 }
@@ -49,8 +49,8 @@ function reportDevice() { return { w: innerWidth, h: innerHeight, dpr: devicePix
 const reportId = R => R.port ? `${R.port.seed}-t${R.turn}` : 'app';
 /** The Report button of a match: the form opens with the match named; the Report file holds the whole match. */
 function reportOpen() {
-  if (!G) return;
+  if (!G && !ON.frame) return;
   toggleLog(false);      // the log drawer lies above the form
   bugOpen(true); $('bug-log').checked = true;
-  if (!$('bug-title').value) $('bug-title').value = `Match report v${VERSION} turn ${G.turnNo}`;
+  if (!$('bug-title').value) $('bug-title').value = `Match report v${VERSION} turn ${ON.frame ? ON.frame.t : G.turnNo}`;
 }

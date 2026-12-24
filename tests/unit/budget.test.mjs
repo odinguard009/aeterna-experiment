@@ -108,7 +108,8 @@ const FONT_URL = /url\(data:font\/woff2;base64,[A-Za-z0-9+/=]+\)/g, SIDES_RE = /
 // 2026-12-24: raised B01 2210 -> 2220 KB on purpose (Lane K batch: heavy-exhaust, leave and mill-per-Spirit mechanics; 0.8 KB over).
 // 2026-12-24 (v0.269.0): raised B01 2220 -> 2240 KB on purpose (same reason as B02 below).
 // 2026-12-25 (v0.273.0): raised B01 2240 -> 2255 KB on purpose (online lobby: open rooms, account decks, match list, ready-made messages; 5.5 KB over).
-test('B01 index.html without the card pack stays under 2255 KB', () => assert.ok(Buffer.byteLength(noFont(code)) < 2255e3, Buffer.byteLength(noFont(code))));   // 2026-11-09: 1850 -> 1860 KB on purpose (smart CPU 09b + Manual payment dialog, about 14 KB); 2026-11-10: 1860 -> 1870 (why-log, report button, payment prefill)
+// 2026-12-25 (v0.274.0): raised B01 2255 -> 2290 KB and B02 630 -> 640 KB on purpose (online board cues, anchored cards, online result, waiting page with facts, profile pictures).
+test('B01 index.html without the card pack stays under 2290 KB', () => assert.ok(Buffer.byteLength(noFont(code)) < 2290e3, Buffer.byteLength(noFont(code))));   // 2026-11-09: 1850 -> 1860 KB on purpose (smart CPU 09b + Manual payment dialog, about 14 KB); 2026-11-10: 1860 -> 1870 (why-log, report button, payment prefill)
 // v0.186.0 (Brave costLe): raised B02 290 -> 292 KB on purpose: the Brave combine condition costLe (parser, braveFits, types) put the page 0.9 KB over the limit.
 // v0.188.0 (R2): raised B02 292 -> 294 KB on purpose: the Family list, BP / core and colour-mode filters (shared by the Deck Builder and the Library) put the page 0.04 KB over the limit.
 // v0.195.0 (Lane K): raised B02 294 -> 296 KB on purpose: viaLegacy and BOUNCE_OPP n/bpLe put the engine 0.01 KB over the limit.
@@ -140,7 +141,7 @@ test('B01 index.html without the card pack stays under 2255 KB', () => assert.ok
 // 2026-12-24: raised B02 612 -> 614 KB on purpose (v0.265 phone layout fixes; 224 B over).
 // 2026-12-24: raised B02 614 -> 617 KB on purpose (Random Legal Deck and copy to My Decks; loading animation gate).
 // 2026-12-24 (v0.269.0): raised B02 617 -> 625 KB on purpose (timing and "once" rules for Spirit exhaust events, cost relief, result on one page).
-test('B02 index.html without the card pack, gzipped, stays under 630 KB (625 -> 630 on 2026-12-25: find an opponent, open rooms, watching, clock)', () => { const n = gzipSync(noFont(code), { level: 9 }).length; assert.ok(n < 630e3, n); });
+test('B02 index.html without the card pack, gzipped, stays under 640 KB (625 -> 630 on 2026-12-25: find an opponent, open rooms, watching, clock)', () => { const n = gzipSync(noFont(code), { level: 9 }).length; assert.ok(n < 640e3, n); });
 test('B03 the embedded card pack stays under 3.2 MB (room for all cards; never embed staging data; 2.1e6 -> 3.2e6 on 2026-11-04 after the master import)', () => assert.ok(packLen < 3.2e6, packLen));
 // v0.93.0 (U6): raised 90 -> 96 KB on purpose (roadmap item U allows it with a note): U6-U8 add the My decks page and the
 // deck builder restyle; unused rules were trimmed first in v0.92.0. The next raise needs the same kind of note.

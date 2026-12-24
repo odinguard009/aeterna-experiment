@@ -57,7 +57,7 @@ export function newRoomHost(E, opts) {
       H.over = true;
       H.summary = E.matchSummary();
       try { H.record = E.portRecord(); } catch (e) { H.record = null; H.error = H.error || 'record: ' + e.message; }
-      broadcast({ t: 'over', summary: H.summary });
+      for (const key of viewers) send({ t: 'over', summary: H.summary, ...(key ? { record: H.record } : {}) }, key);      // the two players get the record (decks, replay); a watcher does not
       // M7: the finished match is handed to the room's recorder (run.mjs writes it to the store). It is
       // fire-and-forget here - the summary/record are already broadcast - and H.saved lets a test await it.
       H.saved = onOver

@@ -89,4 +89,4 @@ function askHuman(seat, d) {
     default: return Promise.reject(new Error('unknown decision record: ' + JSON.stringify(d)));
   }
 }
-bindHost({ name: 'web', view: webView, decide: webDecide, hold: k => (k === 'reveal' ? revealHold() : k === 'anim' ? animIdle() : null), log(t) { logSound(sfxOf(t)); } });
+bindHost({ name: 'web', view: webView, decide: webDecide, hold: k => (k === 'reveal' ? revealHold() : k === 'anim' ? animIdle() : k === 'start' ? gateOpen() : null), log(t) { logSound(sfxOf(t)); } });

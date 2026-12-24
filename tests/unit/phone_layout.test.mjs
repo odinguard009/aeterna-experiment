@@ -56,7 +56,10 @@ test('PL-03 the Field effects button lies on no card of your Field', async () =>
       return [...row.querySelectorAll('[data-a="field"]')].some(c => { const r = c.getBoundingClientRect(), right = Math.min(r.right, w.right); return right > b.left + 1 && r.left < b.right - 1 && r.bottom > b.top + 1 && r.top < b.bottom - 1; });
     });
   });
-  assert.equal(hit, false); await ctx.close();
+  assert.equal(hit, false);
+  // owner 2026-12-25: your row of cards is as wide as the row of the CPU
+  const w = await page.evaluate(() => ['player', 'opponent'].map(k => Math.round(document.querySelector(`#app .field-row[data-scroll^="${k}-"]`).clientWidth)));
+  assert.equal(w[0], w[1]); await ctx.close();
 });
 
 test('PL-04 on a low screen the dialog buttons leave the question visible', async () => {

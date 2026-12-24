@@ -158,6 +158,7 @@ async function twoPages(run) {
       await p.goto(`http://127.0.0.1:${s.httpPort}/`); await p.waitForFunction(() => !!window.BS && typeof BS.onlineRejoin === 'function');
     }
     const [a, b] = pages;
+    for (const p of pages) await p.evaluate(() => { SLOTS[ACTIVE_SLOT].key = Object.keys(PLAYER_DECK).find(i => BS.CARDS[i].type === 'Spirit'); return 1; });      // both decks have a marked Key Card
     await a.evaluate(() => { BS.onlineStart('PAIR-1', { pvp: true, seat: 'player' }); return 1; });
     await a.waitForFunction(() => { const o = BS.online(); return o && o.seat === 'player'; }, null, { timeout: 30000 });
     await b.evaluate(() => { BS.onlineStart('PAIR-1', { pvp: true, seat: 'opponent' }); return 1; });
@@ -319,8 +320,8 @@ test('ON19 browser: signed in, a deck goes to the account and comes back as a ne
   const { getBrowser, closeBrowser } = await import('./lib/game.mjs');
   const s = await serve({ port: 0 }), br = await getBrowser(), errors = [], extra = [], base = `http://127.0.0.1:${s.httpPort}`, p = await (await br.newContext()).newPage();
   p.on('pageerror', e => errors.push(e.message.slice(0, 200)));
-  const press = sel => p.evaluate(q => { document.querySelector(q).click(); return 1; }, sel), modalBtn = async re => { await p.waitForFunction(r => [...document.querySelectorAll('#action-modal button')].some(x => new RegExp(r, 'i').test(x.textContent)), re, { timeout: 10000 });      // the result opens after the last attack
-    return p.evaluate(r => { [...document.querySelectorAll('#action-modal button')].find(x => new RegExp(r, 'i').test(x.textContent)).click(); return 1; }, re); };
+  const press = sel => p.evaluate(q => { document.querySelector(q).click(); return 1; }, sel), modalBtn = async re => { await p.waitForFunction(r => [...document.querySelectorAll('#action-modal button')].some(x => new RegExp(r, 'i').test(x.textContent.trim())), re, { timeout: 10000 });      // the result opens after the last attack
+    return p.evaluate(r => { [...document.querySelectorAll('#action-modal button')].find(x => new RegExp(r, 'i').test(x.textContent.trim())).click(); return 1; }, re); };
   const ready = () => p.waitForFunction(() => !!window.BS && typeof BS.onlFind === 'function'), says = re => p.waitForFunction(r => new RegExp(r).test((document.getElementById('onl-decks-msg') || {}).textContent || ''), re, { timeout: 15000 });
   try {
     await p.goto(base + '/'); await ready();
@@ -341,7 +342,7 @@ test('ON19 browser: signed in, a deck goes to the account and comes back as a ne
 
     await p.evaluate(() => { BS.onlineAuto(true); BS.onlineStart(); return 1; });
     await p.waitForFunction(() => (BS.online() || {}).over, null, { timeout: 90000 });
-    await modalBtn('back to lobby');
+    await modalBtn('^online lobby$');
     await p.waitForSelector('[data-a="onl-replay"]', { state: 'attached', timeout: 20000 });
     assert.match(await p.evaluate(() => document.getElementById('onl-hist').textContent), /(Won|Lost) against the bot .* turns?/);
     await press('[data-a="onl-replay"]');
@@ -355,7 +356,7 @@ test('ON19 browser: signed in, a deck goes to the account and comes back as a ne
     await p.evaluate(() => { BS.onlineStart('PAIR-9', { pvp: true, seat: 'opponent' }); return 1; });
     await p.waitForFunction(() => { const o = BS.online(); return o && o.pvp && o.over && o.frame && o.frame.over; }, null, { timeout: 90000 });
     const end = await p.evaluate(() => { const f = BS.online().frame; return { won: f.w === 'player', me: f.p.player.life, them: f.p.opponent.life }; });
-    await modalBtn('back to lobby');
+    await modalBtn('^online lobby$');
     await p.waitForFunction(() => document.querySelectorAll('[data-a="onl-replay"]').length === 2, null, { timeout: 20000 });
     assert.match(await p.evaluate(() => document.querySelector('#onl-hist .srow').textContent), end.won ? /^Won against Player/ : /^Lost against Player/);
     await press('[data-a="onl-replay"]'); await p.waitForFunction(() => !!document.querySelector('#action-modal .rv-bar'), null, { timeout: 40000 }); await modalBtn('End');
@@ -410,7 +411,7 @@ test('ON23 browser: the online board shows attacks, played cards and effects fro
       BS.SETTINGS.anim = 'full'; view(raw);
       let log = fresh(); view(hit, attack); await sleep(60);
       const beam = document.querySelector('#ae-fx .ae-a-beam'), me = document.querySelector('[data-a="ofield"][data-v$=":901"]').getBoundingClientRect(), B = beam.getBoundingClientRect();
-      out.mine = { cpu: beam.classList.contains('cpu'), below: me.top > innerHeight / 2, from: Math.abs(parseFloat(beam.style.left) - (me.left + me.width / 2)) < 2, up: B.top < me.top, order: [...new Set(log.map(x => x.g))].slice(0, 2) };
+      out.mine = { cpu: beam.classList.contains('cpu'), below: me.top > document.querySelector('[data-a="ofield"][data-v$=":902"]').getBoundingClientRect().bottom, from: Math.abs(parseFloat(beam.style.left) - (me.left + me.width / 2)) < 2, up: B.top < me.top, order: [...new Set(log.map(x => x.g))].slice(0, 2) };
       view(raw); log = fresh(); view(next(f => { f.p.opponent.spirits = []; }), [{ type: 'effect', side: 'player', id, text: 'Destroy it.', trg: '', magic: true }, { type: 'effect', side: 'player', id, text: 'destroy it', trg: '' }]); await sleep(60);
       out.theirs = { panel: document.querySelector('.ae-eff-who').textContent, panels: document.querySelectorAll('.ae-eff').length, played: document.querySelector('.ae-magic-h small').textContent, dies: log.some(x => x.g === 'd901') };
       view(raw); log = fresh(); BS.onlineMsg({ t: 'welcome', token: o.token, seat: 'opponent', room: o.room }); view(hit, attack); out.back = log.length;
@@ -427,4 +428,78 @@ test('ON23 browser: the online board shows attacks, played cards and effects fro
     assert.deepEqual(r.theirs, { panel: 'Opponent', panels: 1, played: 'Opponent Casts:', dies: true });
     assert.equal(r.back, 0, 'a reconnect only sets the board'); assert.equal(r.off, 0);
   });
+});
+
+test('ON24 browser: a hand card dragged up is played online, a card with two ways to play opens its menu, a key opens the menu; nothing outside your turn', { skip: SKIP }, async () => {
+  await twoPages(async a => {
+    await a.evaluate(() => {
+      const o = BS.online(), all = Object.values(BS.CARDS), plain = all.find(c => c.type === 'Spirit' && BS.isSpiritForm(c) && !c.brave && !c.contractAdvent && !c.manifest && !BS.accelList(c).length), brave = all.find(c => c.brave && !BS.accelList(c).length);
+      o.sock.onmessage = null; o.decision = null; BS.closeModal(null); window.__sent = []; o.sock.send = x => window.__sent.push(JSON.parse(x));
+      const f = JSON.parse(JSON.stringify(o.frame)); f.st = 4; f.a = 'player'; f.p.player.hand = [plain.id, brave.id]; f.p.player.hu = [801, 802];
+      window.__turn = mine => { BS.onlineMsg({ t: 'view', frame: f }); if (mine) BS.onlineMsg({ t: 'decide', d: { kind: 'action', turn: f.t } }); };
+      window.__turn(true); return 1;
+    });
+    const drag = async uid => { const r = await (await a.$(`[data-a="ohand"][data-v="${uid}"]`)).boundingBox(), x = r.x + r.width / 2, y = r.y + Math.min(60, r.height / 2); await a.mouse.move(x, y); await a.mouse.down(); await a.mouse.move(x + 4, y - 60, { steps: 4 }); await a.mouse.move(x + 6, y - 120, { steps: 4 }); await a.mouse.up(); await a.waitForTimeout(80); };
+    const st = () => a.evaluate(() => ({ sent: window.__sent.splice(0).map(m => m.v), menu: document.querySelector('#action-modal').classList.contains('active') }));
+    await drag(801); assert.deepEqual(await st(), { sent: [{ type: 'summon', uid: 801 }], menu: false });
+    await drag(801); assert.deepEqual(await st(), { sent: [], menu: false }, 'not your move now');
+    await a.evaluate(() => { window.__turn(true); return 1; }); await drag(802); assert.deepEqual(await st(), { sent: [], menu: true });
+    await a.evaluate(() => { BS.closeModal(null); return 1; }); await a.keyboard.press('1'); await a.waitForTimeout(50); assert.equal((await st()).menu, true);
+  });
+});
+
+test('ON25 browser: the online result has what the result against the CPU has: both decks, numbers, board, replay file, log, report and review; a watcher gets no deck', { skip: SKIP }, async () => {
+  await twoPages(async (a, b, s) => {
+    const w = await (await a.context().browser().newContext()).newPage();
+    try {
+      await w.goto(`http://127.0.0.1:${s.httpPort}/`); await w.waitForFunction(() => !!window.BS && typeof BS.onlineStart === 'function');
+      await w.evaluate(() => { BS.onlineStart('PAIR-1', { watch: true, look: true }); return 1; }); await w.waitForFunction(() => !!(BS.online() || {}).frame, null, { timeout: 30000 });
+      for (const p of [a, b]) await p.evaluate(() => { BS.onlineAuto(true); const o = BS.online(); if (o.decision) o.sock.send(JSON.stringify({ t: 'answer', cpu: true })); return 1; });
+      const ps = [a, b, w], R = [];
+      for (const p of ps) { await p.waitForFunction(() => !!document.querySelector('#action-modal .rs'), null, { timeout: 90000 });
+        R.push(await p.evaluate(() => { const q = x => [...document.querySelectorAll('#action-modal ' + x)].map(e => e.textContent.trim()), f = BS.online().frame; return { big: q('.rs-big')[0], why: q('.rs-why')[0], decks: q('.rs-deck b'), art: document.querySelectorAll('#action-modal .rs-dk-art:not(:empty)').length, tiles: q('.rs-tile b').map(Number), want: [f.t, f.p.player.life, f.p.opponent.life, f.p.player.deck, f.p.player.trash.length], buttons: q('#modal-actions button').concat([...document.querySelectorAll('#modal-actions button')].map(x => x.textContent.trim())).filter((x, i, l) => l.indexOf(x) === i) }; })); }
+      const lost = R[0].big === 'DEFEAT' ? 0 : 1; assert.deepEqual([R[lost].big, R[1 - lost].big, R[2].big], ['DEFEAT', 'VICTORY', 'MATCH OVER']);
+      for (const r of R) assert.deepEqual(r.tiles, r.want);
+      const all = ['Rematch', 'Change Deck', 'Main Menu', 'Your Deck', 'Opp. Deck', 'View Board', 'Save Replay', 'Copy Log', 'Report', 'Online Lobby'];
+      assert.deepEqual([...R[1 - lost].buttons].sort(), [...all].sort()); assert.deepEqual([...R[lost].buttons].sort(), [...all, 'Review'].sort());
+      assert.deepEqual([...R[2].buttons].sort(), ['Change Deck', 'Copy Log', 'Main Menu', 'Online Lobby', 'View Board']);
+      assert.deepEqual(R.map(r => r.art), [2, 2, 0]); assert.match(R[1 - lost].why, /^You win:/);
+      const p = ps[lost], hit = re => p.evaluate(r => { [...document.querySelectorAll('#action-modal button')].find(x => new RegExp(r, 'i').test(x.textContent.trim())).click(); return 1; }, re), text = () => p.evaluate(() => document.querySelector('#action-modal').textContent);
+      await hit('^opp. deck$'); await p.waitForTimeout(150); assert.match(await text(), /40 cards/);
+      await hit('^(close|ok)$'); await p.waitForTimeout(150); await hit('^review$'); await p.waitForTimeout(150); assert.match(await text(), /Opp\. Life/);
+      await hit('^back$'); await p.waitForTimeout(150); await hit('^view board$'); await p.waitForTimeout(150);
+      assert.deepEqual(await p.evaluate(() => [document.querySelector('#action-modal').classList.contains('active'), !!document.getElementById('rs-reopen'), !!BS.online().frame]), [false, true, true]);
+      await p.evaluate(() => { document.getElementById('rs-reopen').click(); return 1; }); await p.waitForTimeout(150);
+      const [file] = await Promise.all([p.waitForEvent('download'), hit('^save replay$')]); const rec = JSON.parse((await import('node:fs')).readFileSync(await file.path(), 'utf8')); assert.equal(rec.v, 2); assert.equal(rec.seat, lost ? 'opponent' : 'player');
+      await p.waitForTimeout(150); await hit('^main menu$'); await p.waitForTimeout(150); assert.deepEqual(await p.evaluate(() => [document.querySelector('.app-view.active').id, !!BS.online().frame, !!document.getElementById('rs-reopen')]), ['view-lobby', false, false]);
+      // the saved file opens from the side of its player: at the end the loser has no Life left, at the bottom
+      await p.evaluate(o => { replayOpenFile(new File([JSON.stringify(o)], 'm.json')); return 1; }, rec); await p.waitForFunction(() => !!document.querySelector('#action-modal .rv-you'), null, { timeout: 60000 }); await hit('end'); await p.waitForTimeout(200);
+      assert.deepEqual(await p.evaluate(() => ['.rv-you', '.rv-cpu'].map(s => /Life (\d+)/.exec(document.querySelector('#action-modal ' + s).textContent)[1]).map(Number)), R[lost].want.slice(1, 3));
+    } finally { await w.context().close(); }
+  });
+});
+
+test('ON26 browser: the waiting page keeps its animation and fact when the message changes; the fact changes with the button', { skip: SKIP }, async () => {
+  const { getBrowser, closeBrowser, GAME_URL } = await import('./lib/game.mjs'), page = await (await getBrowser()).newPage(); await page.goto(GAME_URL); await page.waitForFunction(() => window.BS);
+  const r = await page.evaluate(() => {
+    const o = BS.online(); o.pvp = true; o.connecting = true; o.room = 'ABCD'; BS.switchView('view-playmat'); BS.renderOnline(); const svg = document.querySelector('.ld-art svg'), fact = document.getElementById('os-fact').textContent, t1 = document.getElementById('os-text').textContent;
+    o.connecting = false; BS.renderOnline(); const out = { t1, t2: document.getElementById('os-text').textContent, same: svg === document.querySelector('.ld-art svg'), fact: BS.ONL_FACTS.includes(fact) && fact === document.getElementById('os-fact').textContent, buttons: [...document.querySelectorAll('.os-wait [data-a]')].map(e => e.dataset.a) };
+    document.querySelector('[data-a="onl-fact"]').click(); out.next = document.getElementById('os-fact').textContent !== fact; return out;
+  });
+  assert.match(r.t1, /Connecting/); assert.match(r.t2, /Waiting for the other player.*ABCD/); assert.deepEqual([r.same, r.fact, r.next], [true, true, true]); assert.deepEqual(r.buttons, ['onl-invite', 'oleave', 'onl-fact']);
+  await page.close(); await closeBrowser();
+});
+
+test('GO1 browser: an offline match opens behind the gate: "Gate Open! Release!" and a fact, then it is gone and the match asks its first question; Off and a replay have no gate', async () => {
+  const { getBrowser, closeBrowser, GAME_URL } = await import('./lib/game.mjs'), page = await (await getBrowser()).newPage(); await page.goto(GAME_URL); await page.waitForFunction(() => window.BS);
+  const r = await page.evaluate(async () => {
+    const w = ms => new Promise(x => setTimeout(x, ms)), out = {}, open = () => document.querySelector('#action-modal').classList.contains('active');
+    Object.defineProperty(navigator, 'webdriver', { get: () => false }); BS.closeModal(null); BS.SETTINGS.firstTurn = 'coin';
+    BS.SETTINGS.anim = 'off'; BS.startNewGame(); await w(300); out.off = [!!document.getElementById('gate'), open()]; BS.closeModal(null);
+    BS.SETTINGS.anim = 'full'; const t0 = performance.now(); BS.startNewGame(); await w(300);
+    const g = document.getElementById('gate'); out.on = [g.querySelector('.gate-call').textContent, BS.ONL_FACTS.includes(g.querySelector('p').textContent), !!g.querySelector('svg'), open()];
+    while (!open() && performance.now() - t0 < 9000) await w(50); out.ms = performance.now() - t0; await w(700); out.gone = !document.getElementById('gate'); return out;
+  });
+  assert.deepEqual(r.off, [false, true]); assert.deepEqual(r.on, ['Gate Open! Release!', true, true, false]); assert.ok(r.ms > 4400 && r.ms < 8000, 'ms ' + r.ms); assert.equal(r.gone, true);
+  await page.close(); await closeBrowser();
 });

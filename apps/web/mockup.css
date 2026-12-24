@@ -967,7 +967,7 @@
 }
 @keyframes mk-stpflash{0%{filter:brightness(2.2);box-shadow:0 0 0 0 var(--turn,var(--you))}40%{filter:brightness(1.4);box-shadow:0 0 0 7px #0000}100%{filter:none}}
 .mk .band .steps{gap:3px}
-@container fr (max-width:700px){.mk .btool .r2{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden;touch-action:pan-x;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;padding:2px 14px 6px 2px;margin:0 -12px 0 0;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 0,#000 88%,transparent);scrollbar-width:none}
+@container fr (max-width:700px){.mk .btool .r2{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;padding:2px 14px 6px 2px;margin:0 -12px 0 0;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 0,#000 88%,transparent);scrollbar-width:none}
 .mk .btool .r2>*{flex:none!important;scroll-snap-align:start}
 .mk .btool .r2::-webkit-scrollbar{display:none}
 .mk .btool .r2::after{content:"";flex:none;width:18px}

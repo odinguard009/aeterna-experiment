@@ -4,6 +4,23 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.274.0
+- **The online board shows what happens**, as the offline one does: the attack arrow, played cards, effect cards, activated Bursts, revealed cards, destroyed cards, Life hits, cores that move, level and BP changes, and sounds. A watcher sees the names of the players on them. The result opens after the last attack.
+- **Drag to play and the keys 1-9** work in an online match too.
+- **Fix:** a Magic opened two effect cards with the same text, offline as well.
+- The server sends the events of a turn with each board; a test holds them against the public log, so no hidden card can appear in them.
+- **Online result screen** as against the CPU: reason, both decks with their Key Card, the five numbers, Rematch, Change Deck, Main Menu, both deck lists, View Board, Save Replay, Copy Log, Report and (after a loss) Review. A watcher sees the numbers but no deck list; a match that ended because somebody left has no replay. "Copy to My Decks" is not there: online you always play a deck of your own list, and offline that button belongs to a random deck.
+- **Cards wait for their turn:** a Field card stays where it is until the animation before it has finished, then slides to its place in its own step. Offline and online. In the measured CPU matches cards moved out of turn 60 to 266 times before; measured again, three of the four matches have none; in the fourth one card shifts 35 px once while a played card is shown.
+- **Phone: your Field is as wide as the CPU's.** The Field effects button moved to the caption line.
+- **Online waiting page:** the Aeterna gate animation and 18 facts about Battle Spirits, changing by themselves or with a button.
+- **Gate Open! Release!** Before an offline match the Aeterna gate builds itself once with a Battle Spirits fact below it (about 5 seconds, every start and rematch). Animations "Reduced" shows it still for 2 seconds, "Off" skips it.
+- **Library on a phone:** a swipe that starts on the filter rows scrolls the page again (the Deck Builder filter rows had the same lock).
+- **Profile:** recent matches are tidy rows that fit the phone.
+- **Profile picture:** 19 icons cut from X-Rare cards that anime characters play, 7 frames (four open with your rank), 6 filters, or a picture of your own (it stays on this device). The colour avatars are gone; an old choice becomes the first icon. Icons need the card pictures: the downloaded offline file shows a letter instead.
+- Checked: two browsers in tests, the offline animation tests, screenshots on PC and phone size, real touch events for the Library. Not checked: a real host, a slow connection, a real phone. Online play still opens only when the server is set up.
+- Known limit: when many things happen in a row online, attacks and effect cards are kept and the small cues are left out.
+- Revert: revert this release's merge commit (or `backup/pre-online-cues-20261225`).
+
 ## v0.273.0
 - **Decks in your account:** signed-in players save up to 8 decks on the server and copy them to another device. Copying always makes a new deck in My Decks; a saved deck is replaced only after a question.
 - **Your online matches:** the lobby lists the last 50 matches of a signed-in player with opponent, result and turns. A finished match played in the same version opens as a replay.

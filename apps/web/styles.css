@@ -143,7 +143,7 @@ html[data-ts="small"]{--t:.9;--tb:.92}html[data-ts="large"]{--t:1.15;--tb:1.12}h
   .field-row-wrapper { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; border-radius: 4px; background: rgba(0,0,0,0.15); overflow: hidden; }
   .row-header-badge { flex: none; font-size: calc(9.5px*var(--t)); font-weight: bold; color: var(--accent-text, var(--accent)); background: rgba(0,0,0,0.4); padding: 1px 6px; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center; }
 
-  .field-row { flex: 1; min-height: 0; display: flex; align-items: center; gap: 8px; padding: 2px 4px; overflow-x: auto; overflow-y: hidden; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+  .field-row { flex: 1; min-height: 0; display: flex; align-items: center; gap: 8px; padding: 2px 4px; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }      /* no snap and no smooth scroll: the browser moved cards on its own while others were animated (owner 2026-12-25) */
   .field-row > :first-child { margin-left: auto; }
   .field-row > :last-child { margin-right: auto; }
   .field-row::-webkit-scrollbar { display: none; }
@@ -642,9 +642,8 @@ html[data-ts="small"]{--t:.9;--tb:.92}html[data-ts="large"]{--t:1.15;--tb:1.12}h
   }
   /* four stat pills a row never cut their words ("Reserve" was clipped on 390-412 px phones) */
   @media (orientation: portrait) { html.layout-mobile #view-playmat .mobile-stats-bar { grid-template-columns: repeat(4, minmax(max-content, 1fr)); } }
-  /* the Field effects button gets its own strip at the right edge of your Field instead of lying on a card */
-  html.layout-mobile #view-playmat .field-row-wrapper:has([data-scroll^="player-"]) { padding-inline: 38px; }   /* both sides, so your Field stays centred under the CPU one */
-  html.layout-mobile #view-playmat .field-row-wrapper:has([data-scroll^="player-"]) > .row-header-badge { margin-inline: -38px; }   /* the caption keeps its corner */
+  /* a phone on its side has no caption line: both Fields keep a strip for the Field effects button, so they are equally wide */
+  @media (orientation: landscape) { html.layout-mobile #view-playmat .field-row-wrapper { padding-inline: 38px; } }
   /* v0.94.0 U7 deck builder in the mockup v11 style (apps/web/src/13a-deckbuilder.js): tokens, back to My decks, FILTERS with count, filter chips, panel tabs, Deck look */
   #view-deckbuilder{--bg-main:var(--ae-board2);--bg-panel:var(--ae-panel1);--accent:var(--you);--accent-text:var(--you-text);--text-main:var(--ae-text);--text-muted:var(--ae-text2);--border-line:var(--ae-line2);color:var(--ae-text);background:linear-gradient(180deg,var(--ae-board1),var(--ae-board2))}
   .db-back.ae-ghost{min-height:34px;padding:0 12px;flex:none}
@@ -1066,7 +1065,7 @@ html[data-ts="small"]{--t:.9;--tb:.92}html[data-ts="large"]{--t:1.15;--tb:1.12}h
   .ae-a-land.cpu { box-shadow: 0 0 0 2px var(--cpu), 0 0 14px var(--cpu); }
   @keyframes ae-land { from { opacity: .95; transform: scale(1); } to { opacity: 0; transform: scale(1.1); } }
   .ae-a-fly.soul { background: radial-gradient(circle at 40% 38%, var(--ae-soul1) 0 14%, var(--ae-soul2) 50%, var(--ae-soul3)); filter: drop-shadow(0 0 calc(var(--ae-glow, 3px) + 3px) var(--ae-soul2)); }
-  .ae-a-flip { overflow: hidden; animation: aeFlip .8s ease-out both; } .ae-a-flip .cface { width: 100%; height: 100%; }
+  .ae-a-flip { overflow: hidden; animation: aeFlip .8s ease-out both; } .ae-a-flip .cface { width: 100%; height: 100%; } .ae-a-ghost { overflow: hidden; border-radius: 4px; } .ae-a-ghost .cface { width: 100%; height: 100%; }
   @keyframes aeFlip { 0% { transform: perspective(500px) rotateY(90deg) scale(.6); opacity: 0; } 35% { transform: perspective(500px) rotateY(0) scale(1); opacity: 1; } 80% { opacity: 1; } 100% { transform: scale(1.05); opacity: 0; } }
 
   /* ---- U14e battle phone (v0.127.0) ---- */
@@ -1144,8 +1143,6 @@ html[data-ts="small"]{--t:.9;--tb:.92}html[data-ts="large"]{--t:1.15;--tb:1.12}h
   /* ---- U15 progress: rank, avatars, missions, achievements (v0.134.0) ---- */
     
    
-  .pg-av { width: 40px; height: 40px; flex: none; border: 0; background: var(--lc, var(--you)); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); cursor: pointer; }
-  span.pg-av { cursor: default; } .pg-avs { display: flex; flex-wrap: wrap; gap: 8px; } .pg-avs .pg-av.on { outline: 2px solid var(--ae-text); } .pg-avs .pg-av:disabled { opacity: .3; cursor: not-allowed; }
    
    
   .pf-h, #set-s-profile h3 { margin: 12px 0 6px; font-family: var(--f-display); font-size: calc(12px*var(--t)); color: var(--ae-text2); }
@@ -1164,24 +1161,24 @@ html[data-ts="small"]{--t:.9;--tb:.92}html[data-ts="large"]{--t:1.15;--tb:1.12}h
 #loader.now{transition:none}
 #loader:not(.play) svg *{animation:none!important}
 #loader.done{opacity:0;visibility:hidden;pointer-events:none}
-#loader svg{width:min(70vw,52vh,420px);height:auto;overflow:visible}
-#loader svg .ticks,svg .sun,svg .pillar,svg .nuki,svg .stub,svg .kasa,svg .tip,svg .pop{transform-box:fill-box}
-#loader .ring{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.3s cubic-bezier(.65,0,.35,1) .1s forwards}
-#loader .ring2{opacity:0;animation:fade .8s ease .9s forwards}
-#loader .ticks{opacity:0;transform-origin:center;animation:fade .9s ease 1s forwards}
-#loader .core{opacity:0;animation:fade 1s ease .6s forwards}
-#loader .sun{opacity:0;transform-origin:center;animation:fade 1s ease 1.8s forwards,breathe 3.6s ease-in-out 2.8s infinite}
-#loader .pillar{transform-origin:50% 100%;transform:scaleY(0);animation:rise .7s cubic-bezier(.2,.8,.2,1) 1.1s forwards}
-#loader .pillar.b{animation-delay:1.25s}
-#loader .nuki{transform-origin:center;transform:scaleX(0);animation:grow .5s ease-out 1.75s forwards}
-#loader .stub{transform-origin:50% 100%;transform:scaleY(0);animation:rise .3s ease-out 2s forwards}
-#loader .kasa{opacity:0;transform:translateY(-34px);animation:drop .7s cubic-bezier(.2,.9,.25,1.1) 2s forwards}
-#loader .tip{opacity:0;transform-origin:center;animation:pop .45s cubic-bezier(.2,1.6,.4,1) 2.5s forwards}
-#loader .pop{opacity:0;transform-origin:center;transform:scale(0);animation:pop .6s cubic-bezier(.2,1.5,.4,1) calc(2.3s + var(--i)*.14s) forwards}
-#loader .scan{opacity:0;animation:fade .8s ease 2.4s forwards}
-#loader .bar{width:min(60vw,240px);height:3px;border-radius:3px;background:#ffffff14;overflow:hidden;opacity:0;animation:fade .6s ease .5s forwards}
-#loader .bar i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--mint));transition:transform .35s ease}
-#loader .bar.indet i{width:38%;transform:none;animation:slide 1.4s ease-in-out infinite}
+:is(#loader,.ld-art) svg{width:min(70vw,52vh,420px);height:auto;overflow:visible}
+:is(#loader,.ld-art) svg .ticks,svg .sun,svg .pillar,svg .nuki,svg .stub,svg .kasa,svg .tip,svg .pop{transform-box:fill-box}
+:is(#loader,.ld-art) .ring{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.3s cubic-bezier(.65,0,.35,1) .1s forwards}
+:is(#loader,.ld-art) .ring2{opacity:0;animation:fade .8s ease .9s forwards}
+:is(#loader,.ld-art) .ticks{opacity:0;transform-origin:center;animation:fade .9s ease 1s forwards}
+:is(#loader,.ld-art) .core{opacity:0;animation:fade 1s ease .6s forwards}
+:is(#loader,.ld-art) .sun{opacity:0;transform-origin:center;animation:fade 1s ease 1.8s forwards,breathe 3.6s ease-in-out 2.8s infinite}
+:is(#loader,.ld-art) .pillar{transform-origin:50% 100%;transform:scaleY(0);animation:rise .7s cubic-bezier(.2,.8,.2,1) 1.1s forwards}
+:is(#loader,.ld-art) .pillar.b{animation-delay:1.25s}
+:is(#loader,.ld-art) .nuki{transform-origin:center;transform:scaleX(0);animation:grow .5s ease-out 1.75s forwards}
+:is(#loader,.ld-art) .stub{transform-origin:50% 100%;transform:scaleY(0);animation:rise .3s ease-out 2s forwards}
+:is(#loader,.ld-art) .kasa{opacity:0;transform:translateY(-34px);animation:drop .7s cubic-bezier(.2,.9,.25,1.1) 2s forwards}
+:is(#loader,.ld-art) .tip{opacity:0;transform-origin:center;animation:pop .45s cubic-bezier(.2,1.6,.4,1) 2.5s forwards}
+:is(#loader,.ld-art) .pop{opacity:0;transform-origin:center;transform:scale(0);animation:pop .6s cubic-bezier(.2,1.5,.4,1) calc(2.3s + var(--i)*.14s) forwards}
+:is(#loader,.ld-art) .scan{opacity:0;animation:fade .8s ease 2.4s forwards}
+:is(#loader,.ld-art) .bar{width:min(60vw,240px);height:3px;border-radius:3px;background:#ffffff14;overflow:hidden;opacity:0;animation:fade .6s ease .5s forwards}
+:is(#loader,.ld-art) .bar i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--mint));transition:transform .35s ease}
+:is(#loader,.ld-art) .bar.indet i{width:38%;transform:none;animation:slide 1.4s ease-in-out infinite}
 #loader .lbl{font-size:calc(11px*var(--t));letter-spacing:.42em;text-indent:.42em;font-weight:600;color:#9fb3ad;text-transform:uppercase;opacity:0;animation:fade .6s ease .5s forwards}
 #loader.quick .bar,#loader.quick .lbl{animation-delay:.15s}
 @keyframes draw{to{stroke-dashoffset:0}}
@@ -1192,7 +1189,7 @@ html[data-ts="small"]{--t:.9;--tb:.92}html[data-ts="large"]{--t:1.15;--tb:1.12}h
 @keyframes pop{60%{opacity:1}to{opacity:1;transform:scale(1)}}
 @keyframes breathe{50%{opacity:.55;transform:scale(1.12)}}
 @keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(265%)}}
-@media (prefers-reduced-motion:reduce){#loader *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}#loader .bar.indet i{animation:none;width:100%}}
+@media (prefers-reduced-motion:reduce){:is(#loader,.ld-art) *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}.bar.indet i{animation:none;width:100%}}
 .brand{display:inline-flex;align-items:center;gap:9px;margin-right:22px;cursor:pointer}
 .brand .lg{width:46px;height:39px;flex:none;filter:drop-shadow(0 0 6px var(--you-soft,#17b89955))}
 .mk .brand .logo{margin-right:0}

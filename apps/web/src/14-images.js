@@ -23,7 +23,7 @@ async function loadImages() {
   await new Promise(res => {
     try {
       const tx = IDB.transaction('img', 'readonly'), rq = tx.objectStore('img').openCursor();
-      rq.onsuccess = () => { const c = rq.result; if (c) { if (c.key === MAT_KEY) matUse(c.value); else if (c.key === LOBBYBG_KEY) lobbyBgUse(c.value); else if (/^~sleeve:\d$/.test(c.key)) { SLEEVE_IMG[+c.key.slice(8)] = URL.createObjectURL(c.value); SLEEVE_BLOB[+c.key.slice(8)] = c.value; } else if (CARDS[c.key]) setImg(c.key, c.value); c.continue(); } };   // v0.68.0: the playmat shares the store
+      rq.onsuccess = () => { const c = rq.result; if (c) { if (c.key === MAT_KEY) matUse(c.value); else if (c.key === LOBBYBG_KEY) lobbyBgUse(c.value); else if (c.key === AVATAR_IMG) avatarUse(c.value); else if (/^~sleeve:\d$/.test(c.key)) { SLEEVE_IMG[+c.key.slice(8)] = URL.createObjectURL(c.value); SLEEVE_BLOB[+c.key.slice(8)] = c.value; } else if (CARDS[c.key]) setImg(c.key, c.value); c.continue(); } };   // v0.68.0: the playmat shares the store
       tx.oncomplete = tx.onerror = tx.onabort = () => res();
     } catch (e) { res(); }
   });
@@ -77,7 +77,7 @@ async function importImages(files) {
   }
   return { ok, miss };
 }
-async function clearImages() { Object.keys(IMG).forEach(id => { URL.revokeObjectURL(IMG[id]); delete IMG[id]; }); await idbTx('readwrite', st => { st.clear(); if (MAT.blob) st.put(MAT.blob, MAT_KEY); if (LOBBYBG.blob) st.put(LOBBYBG.blob, LOBBYBG_KEY); for (const i of Object.keys(SLEEVE_BLOB)) st.put(SLEEVE_BLOB[i], '~sleeve:' + i); }); }   // the playmat is not a card image: it stays
+async function clearImages() { Object.keys(IMG).forEach(id => { URL.revokeObjectURL(IMG[id]); delete IMG[id]; }); await idbTx('readwrite', st => { st.clear(); if (MAT.blob) st.put(MAT.blob, MAT_KEY); if (LOBBYBG.blob) st.put(LOBBYBG.blob, LOBBYBG_KEY); if (AVPIC.blob) st.put(AVPIC.blob, AVATAR_IMG); for (const i of Object.keys(SLEEVE_BLOB)) st.put(SLEEVE_BLOB[i], '~sleeve:' + i); }); }   // the playmat is not a card image: it stays
 /* v0.112.0 (card images online): the card image URL for an id. The player's own image (IndexedDB
    blob) always wins; otherwise, when an online server is present, the official art mirrored at
    /assets/card-images/<card.id> (Aegis-style). v0.114.0: the key is the card id (not the Fandom
@@ -278,6 +278,7 @@ document.addEventListener('change', async e => {
   else if (t.id === 'db-name') { DB_NAME_SLOT = ACTIVE_SLOT; dbNameCommit(); saveDeck(); renderDeckBuilder(); }
   else if (t.id === 'db-preset') { const id = t.value; t.value = ''; if (id) { if (deckTotal(PLAYER_DECK) > 0) { const ok = await modal({ uiOnly: true, title: 'Replace this deck?', html: `Load "${esc((PREBUILT.find(d => d.id === id) || {}).name || id)}" into slot ${ACTIVE_SLOT + 1}? The current cards in the slot are replaced.`, buttons: [{ label: 'Replace', cls: 'primary', value: true }, { label: 'Cancel', cls: 'cancel', value: false }] }); if (!ok) return; } dbSnap(); loadPrebuilt(id); renderDeckBuilder(); } }
   else if (t.id === 'db-sl-up' && t.files && t.files[0]) { const f = t.files[0]; t.value = ''; await dbSleeveSet(f); }
+  else if (t.id === 'in-avatar' && t.files && t.files[0]) { const f = t.files[0]; t.value = ''; await avatarUpload(f); }
   else if (t.id === 'lobby-bg-up' && t.files && t.files[0]) { const f = t.files[0]; t.value = ''; await lobbyBgSet(f); }
   else if (t.id === 'set-mat' && t.files && t.files[0]) { const f = t.files[0]; t.value = ''; await matSet(f); }
   else if (t.id === 'set-speed') { SETTINGS.speed = SPEEDS[t.value] ? t.value : 'normal'; saveSettings(); }

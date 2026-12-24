@@ -8,3 +8,4 @@
 - [Auto git](feedback-auto-git.md) — commit/push/merge run automatically, no asking
 - [Measure before claiming](feedback-measure-before-claiming.md) — read real timings/output before stating them; CI ≈ 4 min, not 20
 - [Online hosting](project-online-hosting.md) — PvP reopened 2026-12-24; owner does console steps from docs/online-guide.md
+- [Legal handled by owner](feedback-legal-handled-by-owner.md) — no legal lectures; say a limit once, give an alternative

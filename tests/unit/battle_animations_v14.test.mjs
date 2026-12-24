@@ -29,11 +29,11 @@ test('AN02 the attack shows an arrow (thick, with a head) in Full', async () => 
 });
 test('AN03 exhausting turns the card 90 degrees, heavy exhaust 180, through a Web Animation; Reduced and Off do not animate', async () => {
   await setup('full');
-  const run = async (f) => { await page.evaluate(f); return page.evaluate(() => document.getAnimations().filter(x => x.effect && x.effect.target && x.effect.target.classList && x.effect.target.classList.contains('tcg-card')).map(x => x.effect.getKeyframes().map(k => k.transform).join('>'))); };
+  const run = async (f) => { await page.evaluate(f); return page.evaluate(() => document.getAnimations().filter(x => x.effect && x.effect.target && x.effect.target.classList && x.effect.target.classList.contains('tcg-card') && x.effect.getKeyframes()[0].transform).map(x => x.effect.getKeyframes().map(k => k.transform).join('>'))); };
   assert.deepEqual(await run(() => { window.__a.exhausted = true; BS.render(); }), ['rotate(0deg)>rotate(90deg)']);
-  await page.waitForTimeout(400);
+  await page.waitForTimeout(1500);      // the turn waits for the summon cues of the same card
   assert.deepEqual(await run(() => { window.__a.heavy = true; BS.render(); }), ['rotate(90deg)>rotate(180deg)']);
-  await page.waitForTimeout(400);
+  await page.waitForTimeout(1500);
   await page.evaluate(() => { BS.SETTINGS.anim = 'reduced'; window.__a.exhausted = false; window.__a.heavy = false; BS.render(); return 1; });
   assert.deepEqual(await page.evaluate(() => document.getAnimations().filter(x => x.effect && x.effect.target && x.effect.target.classList && x.effect.target.classList.contains('tcg-card')).length), 0);
 });

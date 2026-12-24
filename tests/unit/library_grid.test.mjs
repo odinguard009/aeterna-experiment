@@ -3,7 +3,7 @@
 // index and grid CSS, so it is UI-only: no engine or rules change.
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { getBrowser, closeBrowser, openGame } from './lib/game.mjs';
+import { getBrowser, closeBrowser, openGame, GAME_URL } from './lib/game.mjs';
 
 let ctx = null;
 after(async () => { if (ctx) await ctx.close(); await closeBrowser(); });
@@ -61,4 +61,17 @@ test('CIMG-1 the Library browse grid shows every card, filters by search and zoo
   assert.equal(zoom.active, true, 'the card page opened');
   assert.equal(zoom.hasFace, true, 'the page shows the card face');
   assert.deepEqual(g.errors, [], 'no page errors while browsing the Library grid');
+});
+
+test('CIMG-2 phone: a swipe that starts on the filter rows scrolls the page (it was locked to sideways)', async () => {
+  const b = await getBrowser(), cx = await b.newContext({ viewport: { width: 360, height: 780 }, isMobile: true, hasTouch: true }), page = await cx.newPage(); await page.goto(GAME_URL); await page.waitForFunction(() => window.BS);
+  await page.evaluate(() => { BS.closeModal(null); BS.switchView('view-library'); }); await page.waitForTimeout(300);
+  const cdp = await cx.newCDPSession(page), at = () => page.evaluate(() => { const r = document.querySelector('#lib-tbar .r2').getBoundingClientRect(); return [Math.round(document.querySelector('#view-library .pg').scrollTop), Math.round(r.left + 40), Math.round(r.top + r.height / 2)]; });
+  const swipe = async d => {
+    const [, x, y] = await at(); await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+    for (let k = 1; k <= 12; k++) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y + d * k / 12 }] }); await page.waitForTimeout(16); }
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await page.waitForTimeout(400); return (await at())[0];
+  };
+  const down = await swipe(-150), up = await swipe(100); assert.ok(down > 80, 'down ' + down); assert.ok(up < down - 60, 'up ' + up);
+  await page.addStyleTag({ content: '#lib-tbar .r2{touch-action:pan-x!important}' }); assert.equal(await swipe(-100), up, 'the old rule locks the page'); await cx.close();
 });

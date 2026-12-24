@@ -107,10 +107,10 @@ test('V155-10 batch 4 dialogs: Export has Text / Code / Image / CSV tabs, Import
     BS.closeModal ? BS.closeModal(null) : document.querySelector('#modal-actions .cancel').click(); await w(100);
     dbImport(); await w(100); const ta = document.getElementById('db-io'); ta.value = '3 Foo\n2 Bar'; ta.dispatchEvent(new Event('input')); out.fmt = document.getElementById('db-fmt').textContent;
     document.querySelector('#modal-actions .cancel').click(); await w(100);
-    avatarDialog(); await w(100); out.av = document.querySelectorAll('#modal-card-desc .pg-av').length; document.querySelector('#modal-actions .cancel').click(); await w(100);
+    avatarDialog(); await w(100); out.av = document.querySelectorAll('#modal-card-desc [data-a="avatar"]').length; document.querySelector('#modal-actions .cancel').click(); await w(100);
     historyDialog(); await w(100); out.hist = document.getElementById('modal-card-title').textContent; document.querySelector('#modal-actions .cancel').click();
     return out;
   });
   assert.equal(r.tabs, 'Text list|Deck code|Image|CSV'); assert.ok(r.csv && r.img && r.code, JSON.stringify(r));
-  assert.match(r.fmt, /Format detected: list · 2 lines/); assert.equal(r.av, 8); assert.equal(r.hist, 'Match history');
+  assert.match(r.fmt, /Format detected: list · 2 lines/); assert.equal(r.av, 19); assert.equal(r.hist, 'Match history');
 });

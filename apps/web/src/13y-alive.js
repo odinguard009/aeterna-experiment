@@ -23,11 +23,11 @@ function animAlive(prev, now) {
   for (const [uid, c] of now.cards) {
     const o = prev.cards.get(uid), el = fieldEl(uid); aeGroup('c' + uid);
     if (!o) {                                            // summon / deploy: drop in + light in the card's colour
-      aliveRun(el, [{ transform: 'translateY(-34px) scale(1.12)', opacity: 0 }, { transform: 'translateY(4px) scale(.98)', opacity: 1, offset: .7 }, { transform: 'none', opacity: 1 }], { duration: 460 });
-      const k = G && fieldList(G.p[c.k]).find(f => f.uid === uid), col = k && CARDS[k.id] ? `var(--color-${(CARDS[k.id].colors || [CARDS[k.id].symbol])[0]})` : '';
+      aliveRun(el, [{ translate: '0px -34px', scale: '1.12', opacity: 0 }, { translate: '0px 4px', scale: '.98', opacity: 1, offset: .7 }, { translate: '0px 0px', scale: '1', opacity: 1 }], { id: 'in', duration: 460 });
+      const k = CARDS[c.id], col = k ? `var(--color-${(k.colors || [k.symbol])[0]})` : '';
       aliveBurst(c.r, col, false, 500); continue;   // PF9 item 1: as long as the summon cue of its group, so the next group never starts under it (was 650). Revert: drop the 500
     }
-    if (c.lv != null && o.lv != null && c.lv > o.lv) aliveRun(el, [{ transform: 'scale(1)' }, { transform: 'scale(1.09)', offset: .4 }, { transform: 'scale(1)' }], { duration: 520 });
+    if (c.lv != null && o.lv != null && c.lv > o.lv) aliveRun(el, [{ scale: '1' }, { scale: '1.09', offset: .4 }, { scale: '1' }], { duration: 520 });
   }
   if (now.att && now.att !== prev.att) {                 // attack: a short dash toward the target and back
     aeGroup('att' + now.att);
@@ -36,7 +36,7 @@ function animAlive(prev, now) {
     const tr = t ? t.r : rectOf(visEl(`[data-a$="zone"][data-v="${def}:life"]`));
     if (a && a.r && tr) {
       const dx = (tr.x + tr.w / 2 - a.r.x - a.r.w / 2) * .18, dy = (tr.y + tr.h / 2 - a.r.y - a.r.h / 2) * .18;
-      aliveRun(el, [{ transform: 'none' }, { transform: `translate(${-dx * .25}px,${-dy * .25}px) scale(.97)`, offset: .25 }, { transform: `translate(${dx}px,${dy}px) scale(1.04)`, offset: .6 }, { transform: 'none' }], { duration: 520 });
+      aliveRun(el, [{ translate: '0px 0px', scale: '1' }, { translate: `${-dx * .25}px ${-dy * .25}px`, scale: '.97', offset: .25 }, { translate: `${dx}px ${dy}px`, scale: '1.04', offset: .6 }, { translate: '0px 0px', scale: '1' }], { duration: 520 });
     }
   }
   for (const k of ['player', 'opponent']) {              // Life hit: the Life box shakes
