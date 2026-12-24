@@ -5,7 +5,8 @@
    the server's HTTP API (apps/server/src/http.mjs) - the ws endpoint, /api/me, /api/login, /api/logout and the
    Discord OAuth redirect. The offline single-file game is untouched.
 
-   - Quick match: onlineStart() joins a fresh room (auto code).
+   - Find an opponent: the server pairs players (onlFind); open rooms can be joined or watched (onlRooms).
+   - Play the bot: onlineStart() joins a fresh room (auto code).
    - Private room: onlineStart(code) joins (or creates) that code - the room id is the shareable code.
    - Account: optional for casual play; magic-link sign-in (the server returns the link when no mailer runs),
      Google or Discord when the server configured it, rename, delete, and sign-out.
@@ -66,12 +67,34 @@ async function renderOnlineLobby() {
     ? 'Reachable'
     : (onlineOrigin() ? onlineClosedText() : 'Not available — the page is opened as a file.');
   if (acc) acc.innerHTML = onlAccountHTML();
+  onlRooms();
 }
 
 /* ---------- lobby actions (16-events.js) ---------- */
 async function onlQuick() { await onlineStart(); }
 /** Play a friend (Aegis parity P1): create a pvp room and wait as seat 1, or join a friend's room code as seat 2. */
-async function onlFriendNew() { await onlineStart(onlineRoomCode().toUpperCase().replace(/[^A-Z0-9-]/g, ''), { pvp: true, seat: 'player' }); }
+async function onlFriendNew() {
+  const open = /** @type {HTMLInputElement} */ ($('onl-open')).checked, clock = Number($('onl-time').value) || 120;
+  await onlineStart(onlineRoomCode().toUpperCase().replace(/[^A-Z0-9-]/g, ''), { pvp: true, seat: 'player', open, clock });
+}
+/** Meet someone: the server seats this player in the open room that waits longest, or opens one and waits. */
+async function onlFind() { await onlineStart('OPEN', { pvp: true, find: true }); }
+async function onlBot() { onlineLeave(); await onlineStart(); }
+async function onlRoomGo(id, look) { await onlineStart(id, look ? { pvp: true, look: true } : { pvp: true, seat: 'opponent' }); }
+/** The list of open rooms, read again every 10 seconds while the lobby is on screen. */
+let ONL_ROOMS_T = /** @type {any} */ (0);
+async function onlRooms() {
+  clearTimeout(ONL_ROOMS_T);
+  const el = $('onl-rooms'); if (!el || !ONL_CFG.serverOk) { if (el) el.innerHTML = '<div class="empty-note">No connection to the server.</div>'; return; }
+  try {
+    const list = (await (await fetch(onlineOrigin().replace(/\/+$/, '') + '/api/rooms', { cache: 'no-store' })).json()).rooms || [];
+    const ago = s => (s < 60 ? 'less than a minute' : `${Math.floor(s / 60)} min`);
+    el.innerHTML = list.map(r => `<div class="srow"><div class="tx"><b>${r.players.map(esc).join(' vs ')}</b><span>${r.state === 'waiting' ? `Waiting for ${ago(r.since)}` : 'Playing'} · Standard · ${Math.round(r.clock / 60)} min per decision</span></div><button class="ae-ghost" data-a="${r.state === 'waiting' ? 'onl-take' : 'onl-watch'}" data-v="${esc(r.id)}">${r.state === 'waiting' ? 'JOIN' : 'WATCH'}</button></div>`).join('')
+      || '<div class="empty-note">No open room right now. Press Find an opponent to open one.</div>';
+  } catch (e) { el.innerHTML = '<div class="empty-note">The list could not be loaded.</div>'; }
+  ONL_ROOMS_T = setTimeout(() => { if ($('view-online').classList.contains('active') && !document.hidden) onlRooms(); }, 10000);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && $('view-online').classList.contains('active')) onlRooms(); });
 async function onlFriendJoin() {
   const code = String(($('onl-friend-code') || {}).value || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 24);
   if (!code) { await uiInfo('Online', "Enter your friend's room code first."); return; }
@@ -139,5 +162,5 @@ setTimeout(() => {
 }, 400);
 /* expose hooks for the tests (16-events.js reassigns window.BS after this module loads). */
 Promise.resolve().then(() => {
-  if (window.BS) Object.assign(window.BS, { renderOnlineLobby, onlConfig, onlAccount, onlineAccount: () => ONL_ACCOUNT });
+  if (window.BS) Object.assign(window.BS, { renderOnlineLobby, onlRooms, onlFind, onlConfig, onlAccount, onlineAccount: () => ONL_ACCOUNT });
 });

@@ -14,7 +14,7 @@ const SKIP = ws ? false : 'ws is not installed here (CI runs it): npm install --
 
 function connect(url, join, opts = {}) {
   return new Promise((open, fail) => {
-    const c = { sock: new ws(url), msgs: [], token: null, hold: !!opts.hold, closed: false };
+    const c = { sock: new ws(url, opts.headers ? { headers: opts.headers } : undefined), msgs: [], token: null, hold: !!opts.hold, closed: false };
     c.send = m => c.sock.send(JSON.stringify(m));
     c.close = () => { if (!c.closed) { c.closed = true; c.sock.close(); } };
     c.sock.on('message', raw => {
@@ -198,4 +198,43 @@ test('ON10 the small card pool of the server holds every Standard-legal card and
   assert.ok(legal.length >= 787); assert.deepEqual(legal.filter(id => !std.CARDS[id]), []);
   for (const d of all.PREBUILT) if (BS.validateDeck(d.cards, 'standard').ok) assert.ok(std.__ctx.BS.validateDeck(d.cards, 'standard').ok && Object.keys(d.cards).every(id => std.CARDS[id]), d.id);
   assert.ok(Object.keys(std.CARDS).length < legal.length + 60, 'memory: the pool stays small');
+});
+
+test('ON11 find an opponent: the first one opens a listed room, the second one lands in it; the list shows it as playing and a watcher sees no hand', { skip: SKIP }, async () => {
+  const { startServer } = await import('../../apps/server/src/run.mjs');
+  const sv = await startServer({ port: 0 }), open = [];
+  try {
+    assert.deepEqual(sv.listRooms(), []);
+    const priv = await connect(sv.url, { room: 'SECRET', mode: 'pvp', seat: 'player', deck: 'std01' }, { hold: true }); open.push(priv);
+    await waitUntil(() => priv.token, 5000, 'a private room');
+    const a = await connect(sv.url, { find: true, deck: 'std01', clock: 60, displayName: 'Faker', accountId: '11111111-1111-4111-8111-111111111111' }, { hold: true }); open.push(a);
+    await waitUntil(() => a.token, 5000, 'seat 1');
+    const list = sv.listRooms(); assert.equal(list.length, 1, 'the private room is not listed');
+    assert.deepEqual({ ...list[0], since: 0 }, { id: a.msgs[0].room, state: 'waiting', clock: 60, since: 0, players: ['Guest'] }, 'a guest cannot bring a name or an account');
+    assert.equal(sv.rooms.rooms.get(list[0].id).seats.player.accountId, null);
+    const b = await connect(sv.url, { find: true, deck: 'std03' }, { hold: true }); open.push(b);
+    await waitUntil(() => b.token, 30000, 'seat 2');
+    assert.equal(b.msgs[0].room, a.msgs[0].room); assert.equal(b.msgs[0].seat, 'opponent');
+    await waitUntil(() => [a, b].some(c => c.msgs.some(x => x.t === 'decide')), 60000, 'the first question');
+    const q = [a, b].flatMap(c => c.msgs).find(x => x.t === 'decide'); assert.equal(q.ms, 60000, 'the question carries its clock');
+    assert.equal(sv.listRooms()[0].state, 'playing');
+    const w = await connect(sv.url, { room: list[0].id, watch: true, seat: 'player' }); open.push(w);
+    await waitUntil(() => w.msgs.some(x => x.t === 'view'), 5000, 'the watcher sees the board');
+    assert.equal(w.msgs[0].seat, null); for (const m of w.msgs) if (m.t === 'view') assert.deepEqual(leaks(m.frame, null), []);
+    const gone = await connect(sv.url, { room: 'NOPE', watch: true }); open.push(gone);
+    await waitUntil(() => errorsOf(gone).length, 5000, 'nothing to watch'); assert.ok(!sv.rooms.rooms.has('NOPE'), 'watching opens no room');
+  } finally { for (const c of open) c.close(); await sv.close(); }
+});
+
+test('ON12 one address holds two rooms at most; another address is not affected; an abandoned bot room gives its place back', { skip: SKIP }, async () => {
+  const { startServer } = await import('../../apps/server/src/run.mjs');
+  const sv = await startServer({ port: 0 }), open = [], from = ip => ({ hold: true, headers: { 'x-aeterna-ip': ip } });
+  const join = async (room, ip, more = { mode: 'pvp' }) => { const c = await connect(sv.url, { room, seat: 'player', deck: 'std01', ...more }, from(ip)); open.push(c); await waitUntil(() => c.token || errorsOf(c).length, 30000, room); return c; };
+  try {
+    const one = await join('A1', '10.0.0.1', {}); await join('A2', '10.0.0.1');
+    assert.match(errorsOf(await join('A3', '10.0.0.1'))[0].message, /already have 2 rooms/);
+    assert.ok((await join('B1', '10.0.0.2')).token, 'someone else can still open a room');
+    one.close(); await waitUntil(() => one.sock.readyState === 3, 5000, 'closed'); await sleep(100);
+    assert.ok((await join('A4', '10.0.0.1')).token); assert.ok(!sv.rooms.rooms.has('A1'));
+  } finally { for (const c of open) c.close(); await sv.close(); }
 });

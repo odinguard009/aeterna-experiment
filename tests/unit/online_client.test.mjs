@@ -255,6 +255,48 @@ test('ON07 browser: while the site has no server the lobby says that online play
   } finally { await p.close(); await closeBrowser(); await s.close(); }
 });
 
+test('ON13 browser: two players press FIND AN OPPONENT and meet; a third one sees the match in the list and watches it; the clock runs', { skip: SKIP }, async () => {
+  const { serve } = await import('../../apps/server/src/serve.mjs');
+  const { getBrowser, closeBrowser } = await import('./lib/game.mjs');
+  const s = await serve({ port: 0 }), br = await getBrowser(), pages = [], errors = [];
+  try {
+    for (let i = 0; i < 3; i++) {
+      const p = await (await br.newContext()).newPage(); pages.push(p); p.on('pageerror', e => errors.push(e.message.slice(0, 200)));
+      await p.goto(`http://127.0.0.1:${s.httpPort}/`); await p.waitForFunction(() => !!window.BS && typeof BS.onlFind === 'function');
+      await p.evaluate(() => { BS.switchView('view-online'); return 1; });
+    }
+    const [a, b, w] = pages, press = (p, sel) => p.evaluate(q => { document.querySelector(q).click(); return 1; }, sel);
+    await w.waitForFunction(() => /No open room/.test(document.getElementById('onl-rooms').textContent));
+    await press(a, '[data-a="onl-find"]');
+    await a.waitForFunction(() => /list of open rooms/.test(document.getElementById('app').textContent) && !!document.querySelector('[data-a="onl-bot"]'), null, { timeout: 30000 });
+    await w.evaluate(() => { BS.onlRooms(); return 1; }); await w.waitForSelector('[data-a="onl-take"]');
+    await press(b, '[data-a="onl-find"]');
+    for (const p of [a, b]) await p.waitForFunction(() => !!(BS.online() || {}).frame, null, { timeout: 60000 });
+    assert.deepEqual(await Promise.all([a, b].map(p => p.evaluate(() => BS.online().seat))), ['player', 'opponent']);
+    const until = Date.now() + 30000; let who = null;
+    while (!who && Date.now() < until) { for (const p of [a, b]) if (await asked(p)) who = p; await sleep(50); }
+    await who.waitForFunction(() => /^[12]:\d\d$/.test((document.querySelector('.onl-clock') || {}).textContent || ''), null, { timeout: 5000 });
+    await who.evaluate(() => { BS.online().due = Date.now() + 15000; return 1; });
+    await who.waitForFunction(() => /computer answers for you/.test((document.getElementById('onl-hurry') || {}).textContent || ''), null, { timeout: 5000 });
+    await w.evaluate(() => { BS.onlRooms(); return 1; }); await w.waitForSelector('[data-a="onl-watch"]'); await press(w, '[data-a="onl-watch"]');
+    await w.waitForFunction(() => /WATCHING/.test(document.getElementById('app').textContent), null, { timeout: 15000 });
+    assert.ok(await w.evaluate(() => { const x = document.getElementById('app').textContent; return !/YOUR FIELD/i.test(x) && /Player 1/.test(x) && /Player 2/.test(x); }), 'a watcher sees whose field it is, not "your field"');
+    assert.ok(!/undefined|NaN/.test(await w.evaluate(() => document.getElementById('app').textContent)));
+    for (const p of [a, b]) await p.evaluate(() => { BS.onlineAuto(true); const o = BS.online(); if (o.decision) o.sock.send(JSON.stringify({ t: 'answer', cpu: true })); return 1; });
+    await w.waitForFunction(() => /MATCH OVER/i.test(document.getElementById('action-modal').textContent), null, { timeout: 90000 });
+    assert.equal(await w.evaluate(() => localStorage.getItem('bse.online')), null, 'a watcher has no seat to come back to');
+    assert.deepEqual(errors, [], 'no page errors');
+  } finally { for (const p of pages) await p.context().close(); await closeBrowser(); await s.close(); }
+});
+
+test('ON14 the Pages proxy tells the server the real address and overwrites one that a browser made up', async () => {
+  const { toServer } = await import('../../functions/_proxy.js'), real = globalThis.fetch; let seen = null;
+  globalThis.fetch = async r => { seen = r; return new Response('ok'); };
+  try { await toServer({ request: new Request('https://x.example/api/rooms?a=1', { headers: { 'x-aeterna-ip': '1.1.1.1', 'CF-Connecting-IP': '9.9.9.9' } }), env: { AETERNA_SERVER: 'https://server.example' } }); }
+  finally { globalThis.fetch = real; }
+  assert.equal(seen.url, 'https://server.example/api/rooms?a=1'); assert.equal(seen.headers.get('x-aeterna-ip'), '9.9.9.9');
+});
+
 test('ON08 a dash as client id or secret means "not set": no button that leads to an error', { skip: SKIP }, async () => {
   const { serve } = await import('../../apps/server/src/serve.mjs');
   const keys = ['GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET', 'DISCORD_CLIENT_ID', 'DISCORD_CLIENT_SECRET'];

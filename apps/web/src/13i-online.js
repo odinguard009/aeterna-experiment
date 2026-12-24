@@ -14,7 +14,7 @@
      add/remove on the field. Accel, Contract Advent, Manifest and effect activations are the M8 follow-ups (the
      server would accept them too; they are only absent from this menu).
    --------------------------------------------------------------------- */
-const ONL_DEF = { sock: null, room: null, token: null, seat: null, want: 'player', pvp: false, frame: null, over: false, myTurn: false, decision: null, pick: null, connecting: false, base: null, names: null, peerGone: false, said: '', lostAt: 0, tries: 0, heard: 0, timer: null, watch: null };
+const ONL_DEF = { sock: null, room: null, token: null, seat: null, want: 'player', pvp: false, frame: null, over: false, myTurn: false, decision: null, pick: null, connecting: false, base: null, names: null, peerGone: false, said: '', lostAt: 0, tries: 0, heard: 0, timer: null, watch: null, look: false, find: false, open: false, clock: null, due: 0 };
 /** 2026-11-29 (Aegis parity P1): the board always draws "me" at the bottom as the `player` side. A seat-2 frame arrives from the engine's own point of view
  *  (me = `opponent`), so it is mirrored here once: the sides swap, `a` (active seat) and `w` (winner) follow. The seat-1 view is returned unchanged. */
 function onlineViewFrame(fr, seat) {
@@ -74,7 +74,7 @@ function onlineFieldArea(p, isPlayer) {
     const spiritRow = onlineRow('SPIRITS', k + '-spirits', k, sp, 'No Spirits');
     rows = isPlayer ? spiritRow + nexusRow : nexusRow + spiritRow;
   } else {
-    rows = onlineRow(isPlayer ? 'YOUR FIELD ↔' : ON.pvp ? 'OPPONENT FIELD ↔' : 'CPU FIELD ↔', k + '-field', k, sp.concat(nx), 'Empty field');
+    rows = onlineRow(ON.look ? `${esc(onlineWho(k).slice(0, 16))} ↔` : isPlayer ? 'YOUR FIELD ↔' : ON.pvp ? 'OPPONENT FIELD ↔' : 'CPU FIELD ↔', k + '-field', k, sp.concat(nx), 'Empty field');
   }
   const pill = (label, val, z, pre) => `<div class="stat-pill${z === 'life' || z === 'reserve' ? ' hl' : ''}" data-a="ozone" data-v="${k}:${z}">${label}: ${pre || ''}<b>${val}</b></div>`;
   const lifeGems = `<span class="gems sm">${gemsHTML(p.life - (p.ls ? 1 : 0), !!p.ls, 10)}</span>`;
@@ -101,8 +101,8 @@ function renderOnline() {
   const app = $('app'); if (!app) return;
   if (!ON.frame) {
     const wait = ON.pvp && !ON.connecting && !ON.lostAt;
-    renderOnlineStatus(ON.lostAt ? 'Connection lost. Reconnecting…' : ON.connecting ? 'Connecting to the server…' : ON.pvp ? `Waiting for the other player. Room code: ${ON.room}` : 'Waiting for the match…',
-      `<div class="set-acts">${wait ? '<button class="ae-ghost" data-a="onl-invite">COPY INVITE LINK</button>' : ''}<button class="ae-ghost" data-a="oleave">CANCEL</button></div>`);
+    renderOnlineStatus(ON.lostAt ? 'Connection lost. Reconnecting…' : ON.connecting ? 'Connecting to the server…' : ON.pvp ? `Waiting for the other player. ${ON.open ? 'Your room is in the list of open rooms.' : ''} Room code: ${ON.room}` : 'Waiting for the match…',
+      `<div class="set-acts">${wait ? '<button class="ae-ghost" data-a="onl-invite">COPY INVITE LINK</button>' : ''}${wait && ON.find ? '<button class="ae-ghost" data-a="onl-bot">PLAY THE BOT INSTEAD</button>' : ''}<button class="ae-ghost" data-a="oleave">CANCEL</button></div>`);
     return;
   }
   const f = ON.frame, P = f.p.player, O = f.p.opponent;
@@ -113,7 +113,7 @@ function renderOnline() {
   const handMain = ON.myTurn && (f.st === 4 || f.st === 6);
   const handCards = Array.isArray(P.hand) ? P.hand.map((id, i) => onlineHandCard(id, P.hu ? P.hu[i] : null, !handMain)).join('') : '';
   app.innerHTML = `
-    <header class="ae-head"><div class="ae-turn"><h1 translate="no">Aeterna</h1><span class="ae-ver">v${VERSION}</span>${f.over ? '' : `<span class="ae-turnno">${cpuTurn ? 'OPPONENT' : 'PLAYER'} TURN ${f.t}</span>`}</div><span class="ae-step"><span>${f.over ? 'GAME OVER' : esc(f.sn)}</span></span><span class="ae-fill"></span>
+    <header class="ae-head"><div class="ae-turn"><h1 translate="no">Aeterna</h1><span class="ae-ver">v${VERSION}</span>${f.over ? '' : `<span class="ae-turnno">${cpuTurn ? 'OPPONENT' : 'PLAYER'} TURN ${f.t}</span>`}</div><span class="ae-step"><span>${f.over ? 'GAME OVER' : esc(f.sn)}</span></span><span class="ae-fill"></span>${ON.look ? `<span class="onl-look">WATCHING<span class="who">: ${esc(onlineWho('opponent'))} (top) vs ${esc(onlineWho('player'))} (bottom)</span></span>` : ''}<span class="onl-clock" role="timer" hidden></span>
       <span class="ae-tools"><button class="btn-nav-small ae-btn" data-a="olog" title="Game log"><span>📜 LOG</span></button><button class="btn-nav-small ae-btn" data-a="oleave" title="Leave the online match"><span>EXIT TO LOBBY</span></button></span></header>
     <div class="playmat-layout">
       <div class="half-field">
@@ -154,7 +154,7 @@ function renderOnline() {
       <div class="hand-container-wrapper">
         <div class="pc-hand-flank side-you" data-a="ozone" data-v="player:removed"><div class="zone-label"><span>Banished</span></div><span class="sub-text">${pileHTML(P.removed.length)}</span></div>
         <div class="hand-area" data-scroll="hand">${handCards}</div>
-        <div class="pc-hand-flank side-you" data-a="ozone" data-v="player:hand"><div class="zone-label"><span>Hand Cnt</span></div><span class="sub-text">${pv(P.hand.length)}</span></div>
+        <div class="pc-hand-flank side-you" data-a="ozone" data-v="player:hand"><div class="zone-label"><span>Hand Cnt</span></div><span class="sub-text">${pv(Array.isArray(P.hand) ? P.hand.length : P.hand)}</span></div>
       </div>
     </div>`;
 }
@@ -370,7 +370,8 @@ function onlineDropAsk() {
   if (had && had.kind !== 'action' && MODAL) closeModal(null);
 }
 function onlineDisconnect() {
-  const s = ON.sock; ON.sock = null;
+  const s = ON.sock, hurry = $('onl-hurry'); ON.sock = null;
+  if (hurry) hurry.hidden = true;
   clearInterval(ON.watch); clearTimeout(ON.timer);
   if (s) try { s.onclose = null; s.close(); } catch (e) { /* already closed */ }
   onlineDropAsk();
@@ -383,7 +384,7 @@ function onlineLeave() {
   onlineDisconnect(); switchView('view-online');
 }
 async function onlineLeaveAsk() {
-  if (ON.pvp && ON.frame && !ON.over) {
+  if (ON.pvp && ON.frame && !ON.over && !ON.look) {
     const v = await modal({ uiOnly: true, title: 'Leave the match?', html: 'Your opponent wins if you leave now.', buttons: [{ label: 'Keep playing', cls: 'primary', value: null }, { label: 'Leave', cls: 'cancel', value: 'leave' }] });
     if (v !== 'leave') return;
   }
@@ -402,6 +403,11 @@ function onlineOver(summary) {
   const who = pvp && ON.names ? esc(ON.names[seat === 'player' ? 'opponent' : 'player'] || '') : '';
   const turns = s.turn != null ? ` in ${s.turn} turn${s.turn === 1 ? '' : 's'}` : '';
   const how = s.forfeit ? (youWon ? 'Your opponent left the match.' : 'You were away too long.') : `The match${who ? ' against ' + who : ''} ended${turns}.`;
+  if (ON.look) {
+    const won = onlineWho(s.winner);
+    modal({ uiOnly: true, title: 'MATCH OVER', html: s.winner ? `${esc(won)} won${s.forfeit ? ': the other player left' : turns}.` : 'The match ended.', buttons: [{ label: 'Back to Lobby', cls: 'primary', value: null }] }).then(() => { onlineDisconnect(); switchView('view-online'); });
+    return;
+  }
   onlineKeep(false); onlineDropAsk();
   modal({ uiOnly: true, title: youWon ? '🏆 VICTORY' : s.winner ? '💀 DEFEAT' : 'MATCH OVER', html: how, buttons: (s.forfeit ? [] : [{ label: 'Rematch', cls: 'primary', value: 'again' }]).concat([{ label: 'Back to Lobby', cls: 'cancel', value: 'lobby' }])
   }).then(v => {
@@ -413,11 +419,11 @@ function onlineOver(summary) {
 function onlineMsg(m) {
   ON.heard = Date.now();
   switch (m && m.t) {
-    case 'welcome': ON.token = m.token; ON.seat = m.seat; ON.lostAt = 0; ON.tries = 0; onlineKeep(true); if (ON.pvp && !ON.frame) { ON.connecting = false; renderOnline(); } break;      // a friend room waits for the second seat: no frame yet, so show the room code
+    case 'welcome': ON.token = m.token; ON.seat = m.seat; ON.room = m.room; if (m.seat) ON.want = m.seat; ON.lostAt = 0; ON.tries = 0; if (ON.token) onlineKeep(true); if (ON.pvp && !ON.frame) { ON.connecting = false; renderOnline(); } break;      // a friend room waits for the second seat: no frame yet, so show the room code
     case 'view': ON.frame = onlineViewFrame(m.frame, ON.seat); ON.connecting = false; renderOnline(); break;
     case 'names': ON.names = m; break;
     case 'peer': if (m.seat !== onlineMe()) { ON.peerGone = !m.on; renderOnline(); } break;
-    case 'decide': onlineDecide(m.d); break;
+    case 'decide': ON.due = m.ms != null ? Date.now() + m.ms : 0; onlineDecide(m.d); onlineClock(); break;
     case 'acted': if (!m.ok && !ON.over && m.seat === onlineMe()) { stepWarn(REFUSALS[m.why] || 'Illegal move', (ON.frame || {}).st || 0); renderOnline(); } break;
     case 'over': ON.over = true; ON.myTurn = false; onlineOver(m.summary); break;
     case 'note': onlineDropAsk(); ON.said = 'Your time ran out, so the computer answered for you.'; renderOnline(); break;
@@ -431,7 +437,7 @@ function onlineOpen() {
   ON.sock = sock; ON.heard = Date.now();
   sock.onopen = () => {
     hideLoading();
-    sock.send(JSON.stringify({ t: 'join', room: ON.room, seat: ON.want, mode: ON.pvp ? 'pvp' : undefined, token: ON.token || undefined, deck: PLAYER_DECK, key: (SLOTS[ACTIVE_SLOT] && SLOTS[ACTIVE_SLOT].key) || null }));
+    sock.send(JSON.stringify(ON.look ? { t: 'join', room: ON.room, watch: true } : { t: 'join', room: ON.room, seat: ON.want, find: (ON.find && !ON.token) || undefined, open: ON.open || undefined, clock: ON.clock || undefined, mode: ON.pvp ? 'pvp' : undefined, token: ON.token || undefined, deck: PLAYER_DECK, key: (SLOTS[ACTIVE_SLOT] && SLOTS[ACTIVE_SLOT].key) || null }));
   };
   sock.onmessage = ev => { if (ON.sock !== sock) return; let m = null; try { m = JSON.parse(String(ev.data)); } catch (e) { return; } onlineMsg(m); };
   sock.onerror = () => { /* the onclose follows */ };
@@ -442,21 +448,33 @@ function onlineLost() {
   const s = ON.sock; ON.sock = null;
   if (s) try { s.onclose = null; s.close(); } catch (e) { /* already closed */ }
   if (ON.over) return;
+  if (ON.look && ON.frame) { onlineFail('The connection to the match was lost.'); return; }
   if (!ON.token) { onlineFail('The server does not answer. It may be waking up: try again in a minute.'); return; }
   ON.lostAt = ON.lostAt || Date.now();
   if (Date.now() - ON.lostAt > ONL_RETRY_MS) { onlineFail('The connection was lost and could not be restored.'); return; }
-  onlineDropAsk(); renderOnline();
+  onlineDropAsk(); renderOnline(); onlineClock();
   clearTimeout(ON.timer); ON.timer = setTimeout(onlineOpen, Math.min(5000, 500 * 2 ** ON.tries++));
+}
+/** What a watcher calls a seat: the account name, or Player 1 / Player 2 for a guest. */
+const onlineWho = k => (ON.names && ON.names[k]) || (k === 'player' ? 'Player 1' : 'Player 2');
+/** The time left for the open question. The last 20 seconds are red and also shown above a dialog, which covers the header. */
+function onlineClock() {
+  const s = ON.decision && ON.due ? Math.max(0, Math.ceil((ON.due - Date.now()) / 1000)) : null, txt = s == null ? '' : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  const c = /** @type {HTMLElement|null} */ (dq('#app .onl-clock')); if (c) { c.hidden = s == null; c.textContent = txt; c.classList.toggle('low', s != null && s <= 20); }
+  let t = /** @type {HTMLElement|null} */ ($('onl-hurry')); const hurry = s != null && s <= 20;
+  if (!t && hurry) { t = document.createElement('div'); t.id = 'onl-hurry'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+  if (t) { t.hidden = !hurry; if (hurry) t.textContent = `${txt} left, then the computer answers for you`; }
 }
 /** Every few seconds, and when the page is shown again: a socket that has been silent too long is dead even if the browser has not noticed. */
 function onlineCheck() {
-  if (ON.sock && ON.token && !ON.over && Date.now() - ON.heard > ONL_SILENT_MS) onlineLost();
+  if (ON.sock && (ON.token || ON.look) && !ON.over && Date.now() - ON.heard > ONL_SILENT_MS) onlineLost();
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { onlineCheck(); if (ON.lostAt && !ON.sock) { ON.tries = 0; ON.lostAt = Date.now(); onlineLost(); } } });
 function connectOnline(base, roomId, o) {
   onlineDisconnect();
   ON = Object.assign({}, ONL_DEF, { base, room: roomId, connecting: true, pvp: !!(o && o.pvp), want: (o && o.seat) || 'player', token: (o && o.token) || null });
-  ON.watch = setInterval(onlineCheck, 5000);
+  ON.find = !!(o && o.find); ON.look = !!(o && o.look); ON.open = !!(o && (o.open || o.find)); ON.clock = (o && o.clock) || null;
+  ON.watch = setInterval(() => { onlineCheck(); onlineClock(); }, 1000);
   showLoading('Connecting');                                   // onlineDisconnect above hid it; hideLoading on open or fail
   switchView('view-playmat');
   renderOnlineStatus('Connecting to the server…');
@@ -490,7 +508,7 @@ async function onlineStart(code, o) {
     await uiInfo('Online', 'Online play needs the page served over http. Run the server (node apps/server/src/serve.mjs) and open http://localhost:8080 — or set an online server URL in Settings.');
     return;
   }
-  if (!validateDeck(PLAYER_DECK, 'standard').ok) {
+  if (!(o && o.look) && !validateDeck(PLAYER_DECK, 'standard').ok) {
     await uiInfo('Online', 'Your deck is not legal in Standard. Online rooms play Standard — make a legal deck first.');
     return;
   }

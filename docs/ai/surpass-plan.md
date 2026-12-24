@@ -18,12 +18,8 @@ Done in v0.271.0: one-address hosting, Google / Discord sign-in, invite link, re
 - After that, from a session: a real match between a PC and a phone over the public address; measure wake-up time, delay per move and memory with 1, 4 and 8 rooms.
 - **Gate:** 10 friend matches in a row on the public address end without a stuck match; a phone locked for 30 seconds comes back to its match.
 
-## Stage B: find each other (the largest gap)
-1. **Public room list**: "open room" switch at CREATE, list in the lobby with name, format and waiting time. Server: `GET /api/rooms` from the registry; names only, never decks.
-2. **Quick match with people**: joins the oldest open room; if nobody comes in 30 seconds, offers the server bot. The present button always gives the bot.
-3. **Turn clock on the board**: show the 120 seconds the server already uses, with a warning at 20; let the room choose 60 / 120 / none.
-4. **Limit per person**: at most 2 rooms per address or account. Must be in before strangers come (today one guest can fill all rooms).
-5. **Watch a match**: the server already streams spectator frames without hidden cards; add WATCH to the room list.
+## Stage B: find each other (built in v0.272.0; the gate needs the public address)
+Done: open rooms in the lobby (`GET /api/rooms`: names and room codes, never decks), find an opponent (the longest waiting room first, the bot offered while waiting), time per decision on the board (60 / 120 / 300 seconds; "no limit" is left out because a silent player would hold a room), at most 2 rooms per account or address, watching without hands.
 - **Gate:** two strangers find each other without a code; one address cannot take more than its share.
 
 ## Stage C: be good company
@@ -49,7 +45,7 @@ Daily puzzle with a shared result, weekly deck theme, season ladder for signed-i
 - A paid server before the free one is full: more than 8 matches at once, or the wake-up minute turns out to cost players.
 
 ## Order and the alpha
-Stage A belongs to the alpha: testers can play each other. Stages B and C start after the alpha exit in `v1-plan.md`, except B4 (limit per person), which must be in before the address is shared in public. Card and rule bugs always come first: correct cards are the lead we can prove.
+Stage A belongs to the alpha: testers can play each other. Stage B is built too, because the limit per person had to be in before the address is shared. Stage C starts after the alpha exit in `v1-plan.md`. Card and rule bugs always come first: correct cards are the lead we can prove.
 
 ## How we know
 Count per week from the `matches` table, without personal data: matches between people, matches against the bot, share of forfeits, and median turns. Compare the public room count there and here on the same day once a month.
