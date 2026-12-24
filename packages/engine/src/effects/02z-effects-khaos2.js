@@ -318,7 +318,7 @@ FX_ACTIONS.REVEAL_BED_SUMMON = { chk: a => Number.isInteger(a.n) && a.n >= 1 && 
       const t = await chooseCard(c, L, `✨ ${nm}`, 'Destroy a Fungal Bed to summon one of these? (Cancel to stop)', true); if (!t) break;
       removeFrom(c.p.revealed, t); c.p.hand.push(t); c.p.deckSum = t;
       removeNexus(c.p, beds[0], 'destroyed'); log(`${nm}: ${CARDS[beds[0].id].name} is destroyed.`);
-      if (await summonFree(c.p, t)) c.ctx.did = true; else { removeFrom(c.p.hand, t); c.p.revealed.push(t); break; }
+      const put = await summonFree(c.p, t); c.p.revealed = top; if (put) c.ctx.did = true; else { removeFrom(c.p.hand, t); c.p.revealed.push(t); break; }
     }
     const rest = c.p.revealed.splice(0); for (const x of rest) c.p.deck.push(x);
     if (rest.length) log(`${nm}: ${rest.length} card${rest.length === 1 ? '' : 's'} returned to the deckbottom.`);

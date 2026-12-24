@@ -3436,7 +3436,7 @@ function bindHost(h) {
    reduction: {color: n}         levels: [{cores, bp}]  (Nexus levels have no bp)
    --------------------------------------------------------------------- */
 const VERSION = '0.270.0';
-const ENGINE_FP = 'dade46084915';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
+const ENGINE_FP = 'df34ffa9056b';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
 const CARDS = {};
 function defCard(o) {
   CARDS[o.id] = Object.assign({ type: 'Spirit', reduction: {}, symbols: 1, families: [], keywords: [], implemented: true, desc: 'Vanilla test card (no effect).', block: 'A' }, o);
@@ -4350,7 +4350,7 @@ async function summonPaid(p, inst, opts) {                  // official: "summon
   let plan = null;
   if (wantPayChoice(p, c, L)) { plan = await askPayment(p, card, c, L); if (!plan) return false; }
   if (p.limbo === inst) p.limbo = null; trashSummonLock(p, inst); inst.viaDeck = p.deckSum === inst; p.deckSum = null;
-  summon(p, inst, plan, opts); if (!(opts && opts.noTribute)) await tributePay(p, inst); io.view({ type: 'board' }); await wait(350);
+  summon(p, inst, plan, opts); p.simul = null; if (!(opts && opts.noTribute)) await tributePay(p, inst); io.view({ type: 'board' }); await wait(350);
   if (!G.over && fieldList(p).includes(inst)) await fireFx(p, 'SUMMONED', inst, opts && opts.noFx ? { noSelfFx: true } : undefined);
   return true;
 }
@@ -7757,7 +7757,7 @@ Object.assign(FX_ACTIONS, {
         const L = c.p.revealed.filter(x => CARDS[x.id].type === 'Spirit' && fxMatch(CARDS[x.id], a.match) && !(a.diffName && CARDS[x.id].name === CARDS[c.src.id].name) && canPlaceFree(c.p, x)); if (!L.length) break;
         const t = await chooseCard(c, L, `✨ ${nm}`, 'Choose a revealed Spirit to summon.', true); if (!t) break;
         removeFrom(c.p.revealed, t); c.p.hand.push(t); c.p.deckSum = t;
-        if (await summonFree(c.p, t)) c.ctx.did = true; else { removeFrom(c.p.hand, t); c.p.revealed.push(t); break; }
+        const put = await summonFree(c.p, t); c.p.revealed = top; if (put) c.ctx.did = true; else { removeFrom(c.p.hand, t); c.p.revealed.push(t); break; }
       }
       const rest = c.p.revealed.splice(0); for (const x of rest) (a.rest ? c.p.trash : c.p.deck).push(x);
       if (rest.length) log(`${nm}: ${rest.length} card${rest.length === 1 ? '' : 's'} ${a.rest ? 'discarded' : 'returned to the deckbottom'}.`);
@@ -7929,13 +7929,13 @@ Object.assign(FX_ACTIONS, {
       const nm = CARDS[c.src.id].name, top = c.p.deck.splice(0, Math.min(a.n, c.p.deck.length)); c.p.revealed = top;
       log(`${nm}: ${who(c.p)} ${c.p.cpu ? 'reveals' : 'reveal'} ${top.map(x => CARDS[x.id].name).join(', ') || 'nothing'}.`); io.view({ type: 'board' });
       await revealedFx(c.p);
-      let k = 0; c.p.simul = [];      // cards summoned by one effect are paid for at the same time: no symbol of the first reduces the second (official Q31837)
-      for (let j = 0; j < (a.maxSummon || 1); j++) {
+      let k = 0; const paid = [];      // cards summoned by one effect are paid for at the same time: no symbol of the first reduces the second (official Q31837); summonPaid ends p.simul before the summoned card's own effects run
+      try { for (let j = 0; j < (a.maxSummon || 1); j++) {
+        c.p.simul = paid;
         const dep = await chooseCard(c, c.p.revealed.filter(x => fxMatch(CARDS[x.id], a.match) && (!a.diffName || CARDS[x.id].name !== nm) && (a.allowBrave && CARDS[x.id].type === 'Brave' ? canPlaceBraveFree(c.p, x) : canPlaceBy(c.p, x, a.pay))), `✨ ${nm}`, 'Choose a revealed card to summon/deploy' + (a.pay ? ' (you pay its cost).' : '.'), true);
         if (!dep) break;
-        removeFrom(c.p.revealed, dep); c.p.hand.push(dep); c.p.deckSum = dep; if (await summonBy(c.p, dep, a.pay)) { k++; c.p.simul.push(dep); } else { removeFrom(c.p.hand, dep); c.p.revealed.push(dep); break; }
-      }
-      c.p.simul = null;
+        removeFrom(c.p.revealed, dep); c.p.hand.push(dep); c.p.deckSum = dep; const put = await summonBy(c.p, dep, a.pay); c.p.revealed = top;      /* a reveal of the summoned card used the same zone */ if (put) { k++; paid.push(dep); } else { removeFrom(c.p.hand, dep); c.p.revealed.push(dep); break; }
+      } } finally { c.p.simul = null; }
       if (a.add && fieldList(c.p).concat(c.p.trash).includes(c.src) && lvNo(c.src) >= a.add.lv) {
         const t = await chooseCard(c, c.p.revealed.filter(x => fxMatch(CARDS[x.id], a.add.match)), `✨ ${nm}`, 'You can add a revealed matching card to your Hand.', true);
         if (t) { removeFrom(c.p.revealed, t); c.p.hand.push(t); handUp(c.p, 1); log(`${nm}: ${CARDS[t.id].name} is added to the Hand.`); k++; }
@@ -9669,7 +9669,7 @@ FX_ACTIONS.REVEAL_SUMMON_PAY = { chk: a => Object.keys(a).every(k => ['do', 'if'
     log(`${nm}: ${who(c.p)} ${c.p.cpu ? 'reveals' : 'reveal'} ${top.map(x => CARDS[x.id].name).join(', ') || 'nothing'}.`); io.view({ type: 'board' }); await revealedFx(c.p);
     const L = c.p.revealed.filter(x => CARDS[x.id].type === 'Spirit' && fxMatch(CARDS[x.id], a.match) && canPlacePaid(c.p, x));
     const t = L.length ? await chooseCard(c, L, `✨ ${nm}`, 'Pay the cost to summon one of these revealed Spirits?', true) : null;
-    if (t) { removeFrom(c.p.revealed, t); c.p.hand.push(t); c.p.deckSum = t; if (await summonPaid(c.p, t)) c.ctx.did = true; else { removeFrom(c.p.hand, t); c.p.revealed.push(t); } }
+    if (t) { removeFrom(c.p.revealed, t); c.p.hand.push(t); c.p.deckSum = t; const put = await summonPaid(c.p, t); c.p.revealed = top; if (put) c.ctx.did = true; else { removeFrom(c.p.hand, t); c.p.revealed.push(t); } }
     const rest = c.p.revealed.splice(0); for (const x of rest) c.p.deck.push(x);
   } };
 FX_ACTIONS.LIFE_COST_SHIELD = { chk: a => Object.keys(a).every(k => ['do', 'if', 'costGe'].includes(k)) && Number.isInteger(a.costGe) && a.costGe >= 1 && a.costGe <= 20,
@@ -10223,7 +10223,7 @@ FX_ACTIONS.REVEAL_SUMMON_PAY_ANY = { chk: a => Number.isInteger(a.pay) && a.pay 
       const t = c.p.cpu ? L[0] : await chooseCard(c, L, `✨ ${nm}`, `Pay ${a.pay} cost to summon one of these revealed Spirits?`, true); if (!t) break;
       if (a.pay && !(await payInvokeCost(c.p, c.src, { pay: a.pay }))) break;
       removeFrom(c.p.revealed, t); c.p.hand.push(t); c.p.deckSum = t;
-      if (await summonFree(c.p, t)) c.ctx.did = true; else { removeFrom(c.p.hand, t); c.p.revealed.push(t); break; }
+      const put = await summonFree(c.p, t); c.p.revealed = top; if (put) c.ctx.did = true; else { removeFrom(c.p.hand, t); c.p.revealed.push(t); break; }
     }
     const rest = c.p.revealed.splice(0); for (const x of rest) c.p.trash.push(x);
     if (rest.length) log(`${nm}: ${rest.length} revealed card${rest.length === 1 ? '' : 's'} discarded.`);
@@ -10884,7 +10884,7 @@ FX_ACTIONS.REVEAL_BED_SUMMON = { chk: a => Number.isInteger(a.n) && a.n >= 1 && 
       const t = await chooseCard(c, L, `✨ ${nm}`, 'Destroy a Fungal Bed to summon one of these? (Cancel to stop)', true); if (!t) break;
       removeFrom(c.p.revealed, t); c.p.hand.push(t); c.p.deckSum = t;
       removeNexus(c.p, beds[0], 'destroyed'); log(`${nm}: ${CARDS[beds[0].id].name} is destroyed.`);
-      if (await summonFree(c.p, t)) c.ctx.did = true; else { removeFrom(c.p.hand, t); c.p.revealed.push(t); break; }
+      const put = await summonFree(c.p, t); c.p.revealed = top; if (put) c.ctx.did = true; else { removeFrom(c.p.hand, t); c.p.revealed.push(t); break; }
     }
     const rest = c.p.revealed.splice(0); for (const x of rest) c.p.deck.push(x);
     if (rest.length) log(`${nm}: ${rest.length} card${rest.length === 1 ? '' : 's'} returned to the deckbottom.`);

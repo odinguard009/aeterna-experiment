@@ -11,9 +11,10 @@ Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.m
 - **Fix:** 26RDB01-039, 26RDB01-X06 and BS16-078 summoned for free; the cost is paid now, as the official Q&A says. Two Spirits summoned by one effect are paid at the same time, so neither lowers the cost of the other.
 - **Fix:** on 18 older cards the opponent chooses which core leaves; the Soul Core can now go when it is the only core left.
 - **Fix:** effects with a fixed or fully reduced summon cost ask only for that cost, not for the full one. An activated When Summoned effect that says "you can" can be declined.
+- **Fix:** when a Spirit summoned from revealed cards also reveals cards, the remaining cards of the first reveal are no longer lost.
 - `tools/missing_sets.py` lists official Standard sets that are not in the game.
 - Known simplification: 26RCB02-053 LV2 ("can't be targeted by opposing Magic") is run as "unaffected by opposing Magic".
-- Checked: 51 tests for the new sets; 144 effects run once by force without an error (13 changed nothing on that board); 76 CPU matches ran to the end, 36 of them with the new decks. Nothing was tested on a real phone, and the CPU was not tuned for the new cards.
+- Checked: 54 tests for the new sets; 144 effects run once by force without an error (13 changed nothing on that board); 76 CPU matches ran to the end, 36 of them with the new decks. Nothing was tested on a real phone, and the CPU was not tuned for the new cards.
 - Revert: revert this release's merge commit.
 
 ## v0.269.0

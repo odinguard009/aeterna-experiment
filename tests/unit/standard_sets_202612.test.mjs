@@ -5,7 +5,8 @@ import { readFileSync } from 'node:fs';
 import { loadEngine } from '../../packages/engine/headless.mjs';
 
 const E = loadEngine({ fixtures: true });
-E.bindHost({ decide: async (kind, spec) => (spec && spec.buttons && spec.buttons.length ? spec.buttons[0].value : (spec && spec.cands ? spec.cands[0] : true)) });
+const own = async (kind, spec) => { const f = E.__eval('globalThis.__decide || null'); return f ? f(kind, spec) : null; };      // a test may answer some questions itself
+E.bindHost({ decide: async (kind, spec) => await own(kind, spec) ?? (spec && spec.buttons && spec.buttons.length ? spec.buttons[0].value : (spec && spec.cands ? spec.cands[0] : true)) });
 const run = async body => JSON.parse(await E.__eval(`(async () => { const P = G.p.player, O = G.p.opponent; P.cpu = true; O.cpu = true; G.active = 'player'; G.step = 5; G.turnNo = 5;
   for (const q of [P, O]) { q.spirits = []; q.nexus = []; q.burst = null; q.trash = []; q.hand = []; q.removed = []; q.reserve.n = 0; q.reserve.soul = false; }
   const put = (p, id, cores, x) => { const s = mkInst(id); s.cores = cores == null ? 1 : cores; Object.assign(s, x || {}); p[CARDS[id].type === 'Nexus' ? 'nexus' : 'spirits'].push(s); return s; };
@@ -209,4 +210,19 @@ test('SS50 26RCB02-X04 LV2 targets only Spirits it can exhaust', async () => {
 });
 test('SS51 BS16-078 Burst: the Green Spirit from the Hand is paid (no "without paying the cost" in the text)', async () => {
   for (const [n, want] of [[0, 0], [12, 1]]) await ck(`P.reserve.n = ${n}; P.life = 2; P.hand = [mkInst(Object.keys(CARDS).find(k => { const c = CARDS[k]; return c.type === 'Spirit' && !(c.effects || []).length && c.symbol === 'green' && c.cost === 4; }))]; await runActions({ p: P, opp: O, src: mkInst('BS16-078'), ctx: {} }, { actions: CARDS['BS16-078'].burst.actions.filter(a => a.do === 'SUMMON_HAND') }, 'BURST'); ${J('P.spirits.length')}`, want);
+});
+test('SS52 a reveal inside a reveal (activated effect, not queued): 26RCB02-X04 summons 26RCB02-019, whose own reveal must not lose cards or stop the first effect', async () => {
+  for (const how of ["await fireFx(P, 'SUMMONED', s, {});", "await runActions({ p: P, opp: O, src: s, ctx: {} }, CARDS[Q + 'X04'].effects[0], 'ACTIVATE');"])
+    await ck(`P.reserve.n = 40; deck(P, [Q + '019', Q + '021', any(3), Q + '020', any(4)]); CARDS[Q + '019'].cost += 20; P.reserve.n = 99; const s = put(P, Q + 'X04', 1), one = effCost(P, CARDS[Q + '019']), two = effCost(P, CARDS[Q + '021']); let nest = 0; const D = FX_ACTIONS.REVEAL_DEPLOY, r0 = D.run; D.run = async (c, a) => { if (c.src.id === Q + '019') nest++; return r0(c, a); };
+      try { ${how} await flushBursts(); } finally { D.run = r0; CARDS[Q + '019'].cost -= 20; }
+      ${J("[nest, P.spirits.map(x => x.id).sort(), P.deck.length + P.spirits.length + P.hand.length + P.trash.length + P.revealed.length, P.revealed.length, P.simul || null]")}`, [1, ['26RCB02-019', '26RCB02-020', '26RCB02-021', '26RCB02-X04'], 6, 0, null], how);
+});
+test('SS53 an activated "you can" effect may be declined by a human: Encore (self) and another Spirit', async () => {
+  for (const [ans, want] of [[true, 2], [false, 1]]) for (const a of ['{ do: "ACTIVATE_SUMMONED", self: true }', '{ do: "ACTIVATE_SUMMONED", match: { type: "Spirit", family: ["Idol"] } }'])
+    await ck(`P.cpu = false; P.reserve.n = 20; let asked = 0; const F = FX_ACTIONS.ACTIVATE_SUMMONED; const s = put(P, Q + '019', 1); deck(P, [Q + '021', any(3)]); const c = { p: P, opp: O, src: s, ctx: {} };
+      globalThis.__decide = async (kind, spec) => { if (spec && spec.buttons && spec.buttons.some(b => /Skip/.test(b.label)) && /You can reveal/.test(spec.html || '')) { asked++; return ${ans}; } return null; };
+      await F.run(c, ${a}); await flushBursts(); globalThis.__decide = null; ${J('[P.spirits.length, asked, c.ctx.did === false]')}`, [want, 1, !ans], a + ans);
+});
+test('SS54 REVEAL_SUMMON (free): a reveal by the summoned Spirit does not swallow the other revealed cards', async () => {
+  await ck(`P.reserve.n = 40; deck(P, [Q + '019', any(3), any(4), any(5), any(2)]); const s = put(P, Q + 'X04', 1); await runActions({ p: P, opp: O, src: s, ctx: {} }, { actions: [{ do: 'REVEAL_SUMMON', n: 3, count: 1, match: { name: [CARDS[Q + '019'].name], type: 'Spirit' } }] }, 'ACTIVATE'); await flushBursts(); ${J('[P.spirits.length, P.deck.length, P.revealed.length]')}`, [2, 4, 0]);
 });

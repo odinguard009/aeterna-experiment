@@ -40,7 +40,7 @@ async function summonPaid(p, inst, opts) {                  // official: "summon
   let plan = null;
   if (wantPayChoice(p, c, L)) { plan = await askPayment(p, card, c, L); if (!plan) return false; }
   if (p.limbo === inst) p.limbo = null; trashSummonLock(p, inst); inst.viaDeck = p.deckSum === inst; p.deckSum = null;
-  summon(p, inst, plan, opts); if (!(opts && opts.noTribute)) await tributePay(p, inst); io.view({ type: 'board' }); await wait(350);
+  summon(p, inst, plan, opts); p.simul = null; if (!(opts && opts.noTribute)) await tributePay(p, inst); io.view({ type: 'board' }); await wait(350);
   if (!G.over && fieldList(p).includes(inst)) await fireFx(p, 'SUMMONED', inst, opts && opts.noFx ? { noSelfFx: true } : undefined);
   return true;
 }
