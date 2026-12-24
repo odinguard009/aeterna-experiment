@@ -629,7 +629,8 @@ html[data-ts="small"]{--t:.9;--tb:.92}html[data-ts="large"]{--t:1.15;--tb:1.12}h
   /* four stat pills a row never cut their words ("Reserve" was clipped on 390-412 px phones) */
   @media (orientation: portrait) { html.layout-mobile #view-playmat .mobile-stats-bar { grid-template-columns: repeat(4, minmax(max-content, 1fr)); } }
   /* the Field effects button gets its own strip at the right edge of your Field instead of lying on a card */
-  html.layout-mobile #view-playmat .field-row-wrapper:has([data-scroll^="player-"]) { padding-right: 38px; }
+  html.layout-mobile #view-playmat .field-row-wrapper:has([data-scroll^="player-"]) { padding-inline: 38px; }   /* both sides, so your Field stays centred under the CPU one */
+  html.layout-mobile #view-playmat .field-row-wrapper:has([data-scroll^="player-"]) > .row-header-badge { margin-inline: -38px; }   /* the caption keeps its corner */
   /* v0.94.0 U7 deck builder in the mockup v11 style (apps/web/src/13a-deckbuilder.js): tokens, back to My decks, FILTERS with count, filter chips, panel tabs, Deck look */
   #view-deckbuilder{--bg-main:var(--ae-board2);--bg-panel:var(--ae-panel1);--accent:var(--you);--accent-text:var(--you-text);--text-main:var(--ae-text);--text-muted:var(--ae-text2);--border-line:var(--ae-line2);color:var(--ae-text);background:linear-gradient(180deg,var(--ae-board1),var(--ae-board2))}
   .db-back.ae-ghost{min-height:34px;padding:0 12px;flex:none}

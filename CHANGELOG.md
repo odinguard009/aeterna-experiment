@@ -4,6 +4,15 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.265.2
+- Lane: UI
+- **Fix** (owner screenshots, phone): your Field and its EMPTY box sit in the middle again, in line with the opponent's side.
+- **Fix:** the "MATCH OVER" result title no longer splits into a right-aligned and a left-aligned word; the result subtitle and stat labels are centred too.
+- **Fix:** in the Key Card banner the name now sits centred under the picture (PC and phone).
+- **Fix:** **Resume** (unfinished match, Home) and **Backup** (Settings) did nothing when tapped; both buttons now work.
+- Checked in emulated sizes only, not on a real device.
+- Revert: revert this release commit.
+
 ## v0.265.1
 - Lane: UI
 - **Fix:** v0.265.0 shipped with a failed Regression run: in phone landscape it hid the "EMPTY" / count labels of the Burst and Soul State areas. They are back, sized to the small card.
