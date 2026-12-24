@@ -126,10 +126,12 @@
     "raw": "[LV2] (When Attacks) Your counter +1."
    }
   ],
-  "fxComplete": false,
-  "residual": [
-   "(Can't Stack) When your \"Infernal Contract\" family Spirits would leave the Field due to opposing effects, you can pay one cost to summon this card from the Trash."
-  ]
+  "fxComplete": true,
+  "leaveSummon": {
+   "family": "Infernal Contract",
+   "from": "trash",
+   "costN": 1
+  }
  },
  {
   "id": "BS65-013",

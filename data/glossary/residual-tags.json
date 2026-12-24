@@ -58926,11 +58926,6 @@
   "T_ADVENT",
   "T_ATTACKS"
  ],
- "BS65-010": [
-  "F_OTHER_NOSTACK",
-  "M_OPTIONAL",
-  "M_UNSTACKABLE"
- ],
  "BS65-011": [
   "A_COUNTER",
   "A_DISCARD_OPP",
