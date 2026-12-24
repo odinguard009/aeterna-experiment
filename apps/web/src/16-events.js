@@ -187,6 +187,9 @@ document.addEventListener('click', e => {
   else if (a === 'gloss') uiInfo(`Glossary: ${termCase(v)}`, esc(glossText(v) || 'No note for this word yet.'));
   else if (a === 'online') { switchView('view-online'); renderOnlineLobby(); }   // v0.109.0 M8 part 2: the online lobby (13j-online-lobby.js)
   else if (a === 'onl-quick') onlQuick();
+  else if (a === 'onl-find') onlFind();
+  else if (a === 'onl-bot') onlBot();
+  else if (a === 'onl-take' || a === 'onl-watch') onlRoomGo(v, a === 'onl-watch');
   else if (a === 'onl-join') onlJoin();
   else if (a === 'onl-friend-new') onlFriendNew();
   else if (a === 'onl-friend-join') onlFriendJoin();

@@ -55,6 +55,7 @@ Setelah Render selesai memulai ulang, tombol **Continue with Google** dan **Cont
 
 ## Batas versi gratis
 - Server tidur setelah 15 menit tanpa pemain. Pemain pertama menunggu sekitar satu menit.
+- Satu orang paling banyak punya 2 ruang sekaligus, supaya server tidak dipenuhi satu orang.
 - Paling banyak 8 pertandingan bersamaan (`MAX_ROOMS`). Batas ini bisa dinaikkan nanti kalau servernya kuat.
 - Server mulai ulang saat versi baru dirilis, dan pertandingan yang sedang berjalan hilang. Rilis sebaiknya saat sepi.
 

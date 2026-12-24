@@ -17,6 +17,7 @@
      GET  /api/login/discord           -> the Discord OAuth2 authorize URL (needs `discord`)
      GET  /api/login/discord/callback  -> exchanges the code, Set-Cookie, redirects to /
      GET  /api/login/google (+ /callback) -> the same with Google (needs `google`)
+     GET  /api/rooms             -> the open rooms: waiting for a player, or playing (to watch)
      GET  /api/me                -> the logged-in account, or 401
      POST /api/me {displayName}  -> change the name other players see
      POST /api/me/delete         -> delete the account and sign out
@@ -47,7 +48,7 @@ const readBody = (req) => new Promise((resolve) => {
  *          built client at / (M8 online client) when the server runs the web app itself; wsUrl is the room
  *          server's WebSocket endpoint, told to the client through /api/config.
  */
-export function createApi({ accounts, store = null, origin = 'http://localhost:8080', mailer = null, discord = null, google = null, staticHtml = null, privacyHtml = null, wsUrl = null, cardImages = null } = {}) {
+export function createApi({ accounts, store = null, origin = 'http://localhost:8080', mailer = null, discord = null, google = null, staticHtml = null, privacyHtml = null, wsUrl = null, cardImages = null, rooms = null } = {}) {
   if (!accounts || !accounts.requestLogin || !accounts.consumeLogin || !accounts.accountFromCookie) {
     throw new Error('createApi: an accounts service is required');
   }
@@ -73,6 +74,7 @@ export function createApi({ accounts, store = null, origin = 'http://localhost:8
 
       // M8 part 2: discord tells the online lobby whether to offer the "Continue with Discord" sign-in
       // (the OAuth routes answer 501 without a provider, so the client hides the button instead).
+      if (p === '/api/rooms' && m === 'GET') return send(res, 200, { ok: true, rooms: rooms ? rooms() : [] });      // open rooms: names and room codes, nothing of the decks
       if (p === '/api/config' && m === 'GET') return send(res, 200, { ok: true, wsUrl: (typeof wsUrl === 'function' ? wsUrl() : wsUrl) || null, discord: !!discord, google: !!google, email: !!mailer || !origin.startsWith('https://') });
 
       // M8 online client: the server serves the built single file at / and /index.html. Without a build it

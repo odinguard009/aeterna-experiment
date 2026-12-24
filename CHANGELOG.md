@@ -4,6 +4,16 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.272.0
+- **Find an opponent.** The online lobby seats you with the player who waits longest, or opens a room and waits; while you wait you can play the bot instead. "Quick match" is now called "Play the bot". Online play itself still opens only when the server is set up.
+- **Open rooms:** a list in the lobby with player name, waiting time and time per decision; join a waiting room or watch a running match. A watcher never sees a hand. A room for a friend stays out of the list unless "Show in Open Rooms" is ticked.
+- **Time per decision** is shown on the board; the last 20 seconds are red and also shown above a dialog. The person who creates a room chooses 1, 2 or 5 minutes.
+- **One person holds at most two rooms** (by account, or by address for a guest); a room nobody sits in gives its place back.
+- **Fix:** a guest could send the id or name of another account when joining a match. The server now takes both only from the sign-in. No public server was running, so nobody was affected.
+- Checked: three browsers find each other, play and watch a match to the end; the server rules in tests; screenshots on PC and phone size. Not checked: a real host, two strangers on the public address, a real phone.
+- Known limits: people behind one shared address count as one guest; a watcher reads "You" and "Opponent" in the step line and the log, meaning the lower and the upper player; no chat; a match that ends by leaving is not stored.
+- Revert: revert this release's merge commit.
+
 ## v0.271.0
 - **Online play is ready to host.** It is not open yet: the server has to be set up first (`docs/online-guide.md`, in Indonesian). Until then the lobby says that online play does not answer. Everything against the CPU works as before.
 - **Sign in with Google or Discord.** The first sign-in creates the account. Google is asked for no name and no email address. The player name can be changed and the account can be deleted in the lobby. Playing as a guest stays possible.

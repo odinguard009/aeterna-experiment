@@ -58,7 +58,7 @@ export function newRoomHost(E, opts) {
     d = JSON.parse(JSON.stringify(d));                         // the wire copy: the record is plain data by the protocol docs
     const opened = { seat, d, since: now(), timer: null };
     H.open = opened;
-    send({ t: 'decide', d }, seat);
+    send({ t: 'decide', d, ms: decideTimeoutMs }, seat);
     const v = await new Promise(res => {
       opened.resolve = null;
       if (decideTimeoutMs != null) opened.timer = setTimeout(() => {
@@ -136,7 +136,7 @@ export function newRoomHost(E, opts) {
     viewers.add(key);
     pushFrame(key);
     const o = H.pending();
-    if (o && o.seat === key) send({ t: 'decide', d: o.d }, key);
+    if (o && o.seat === key) send({ t: 'decide', d: o.d, ms: decideTimeoutMs == null ? null : Math.max(0, decideTimeoutMs - (now() - H.open.since)) }, key);
   };
   H.unregister = key => { viewers.delete(key === undefined ? null : key); };
   return H;

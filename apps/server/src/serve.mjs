@@ -71,8 +71,9 @@ export async function serve({
     : null);
   // v0.112.0 (card images online): the on-demand mirror for official card art (git-ignored cache dir).
   const cardImages = cardImageRoute({ mirrorDir: process.env.CARD_IMAGES_DIR || fileURLToPath(new URL('../.card-images', import.meta.url)) });
-  const api = createApi({ accounts: svc, store, origin: origin0, mailer, discord: discordProvider, google: googleProvider, staticHtml: CLIENT_HTML, privacyHtml: PRIVACY_HTML, cardImages });      // no wsUrl: the client uses /ws of the address it is on
-  const ws = await startServer({ server: api, origin: origin0, maxRooms, store, accounts: svc });
+  let ws = null;
+  const api = createApi({ rooms: () => (ws ? ws.listRooms() : []), accounts: svc, store, origin: origin0, mailer, discord: discordProvider, google: googleProvider, staticHtml: CLIENT_HTML, privacyHtml: PRIVACY_HTML, cardImages });      // no wsUrl: the client uses /ws of the address it is on
+  ws = await startServer({ server: api, origin: origin0, maxRooms, store, accounts: svc });
   await new Promise((res, rej) => { api.once('error', rej); api.listen(port0, '0.0.0.0', res); });
   ws.port = api.address().port; ws.url = `ws://127.0.0.1:${ws.port}/ws`;
   const close = async () => {

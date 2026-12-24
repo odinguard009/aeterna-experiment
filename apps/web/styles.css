@@ -61,6 +61,13 @@ html[data-ts="small"]{--t:.9;--tb:.92}html[data-ts="large"]{--t:1.15;--tb:1.12}h
   .db-odds-box .chip { max-width: 100%; }
   /* 2026-11-29 (P1): the online status screen (connecting / waiting for a friend) is centred and readable; revert: delete these two rules */
   .online-status { min-height: 60vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
+  .onl-opt { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; font-size: calc(13px*var(--t)); color: var(--ae-text2); }
+  .onl-opt input { width: 18px; height: 18px; accent-color: var(--you); }
+  .onl-clock, .onl-look { align-self: center; padding: 2px 8px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ae-text); }
+  html.layout-mobile .onl-look .who { display: none; }   /* the phone shows the names on the field labels */
+  .onl-clock.low { color: var(--cpu); }
+  .onl-clock[hidden], #onl-hurry[hidden] { display: none; }
+  #onl-hurry { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 100000; max-width: calc(100vw - 16px); padding: 6px 14px; background: #7a1f1f; color: #fff; font-weight: 700; text-align: center; pointer-events: none; }
   .online-status .set-acts { justify-content: center; margin-top: 18px; }
   .online-status .os-box { max-width: 520px; text-align: center; font-size: calc(18px*var(--t)); line-height: 1.5; color: var(--ae-text, #e8ecf1); overflow-wrap: anywhere; }
 
