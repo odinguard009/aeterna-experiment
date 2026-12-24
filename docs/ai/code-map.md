@@ -119,8 +119,8 @@ COLORS, BUILTIN_IDS, CARDS_KEY, IMPORTED, CARDS_VER, parseLevels, parseMagicOf, 
 ## packages/engine/src/core/03b-rebirth.js (55 lines, ~1.1k tokens)
 REBIRTH_B_IDS, registerRebirthB, rebirthTarget, rebirthFlip, rebirthUnflip, rebirthLeave, rebirthSweep
 
-## packages/engine/src/core/04-decks.js (212 lines, ~10.3k tokens) — DECK STORAGE AND VALIDATION
-deckTotal, cleanDeck, validateDeck, keyOfDeck, pickKey, fmtName, fmtButton, setFormat, errSummary, prebuiltDeck, stdDeck, eternalDeck, readyDeck, prebuiltFmt, prebuiltOrder, prebuiltLabel, PREBUILT, defaultDeck, SLOT_KEY, SLOTS, ACTIVE_SLOT, loadSlots, PLAYER_DECK, saveDeck, switchSlot, loadPrebuilt, CPU_DECK_NAME, cpuDeckFor
+## packages/engine/src/core/04-decks.js (220 lines, ~10.5k tokens) — DECK STORAGE AND VALIDATION
+deckTotal, cleanDeck, validateDeck, keyOfDeck, pickKey, fmtName, fmtButton, setFormat, errSummary, prebuiltDeck, stdDeck, eternalDeck, readyDeck, prebuiltFmt, prebuiltOrder, prebuiltLabel, PREBUILT, defaultDeck, SLOT_KEY, SLOTS, ACTIVE_SLOT, loadSlots, PLAYER_DECK, saveDeck, switchSlot, loadPrebuilt, randomDeckPool, CPU_DECK_NAME, cpuDeckFor
 
 ## packages/engine/src/state/05-state.js (81 lines, ~1.7k tokens) — GAME STATE
 SET_KEY, PAY_DEFAULT, SETTINGS, SPEEDS, saveSettings, G, fnv, recIn, SIM_DECK_B, SIM_DECK_B_KEY, SIM_HUMAN, DELAYS, THINK, CPU_LOOKING, delay, engineIdle, wait, log, mkInst, newPlayer, contractToDeck, redrawHand, cpuWantsRedraw, newGame
@@ -191,8 +191,8 @@ DB_COLORS, DB_TYPES, DB_COSTS, DB_GROUP_ALL, DB_TYPE_GROUPS, DB_GROUPS, RAINBOW,
 ## apps/web/src/13b-nav.js (121 lines, ~3.5k tokens) — APP NAVIGATION + HOME (v0.65.0, UI/UX overhaul U2; docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html)
 NAV_HIDDEN, MK_OFF, MK_TITLES, navSync, navTools, themePop, navTheme, navSound, navHistory, fmtTitle, MK_TILES, TILE_SVG, TILE_IC, renderHome, homeMoreReady, cardOfDay, MK_COL, mkMix, mkArt, mkFace, renderHomeMore
 
-## apps/web/src/13c-play.js (50 lines, ~1.6k tokens) — PLAY SETUP PAGE (v0.67.0, UI/UX overhaul U3; docs/DESIGN.md section 0 "Play = deck chip + mode cards + setup chips")
-PLAY_SPEEDS, PLAY_STYLES, PLAY_LEVELS, PLAY_FIRST, playChips, PLAY_MODE, playGo, renderPlay, playSet
+## apps/web/src/13c-play.js (64 lines, ~2.1k tokens) — PLAY SETUP PAGE (v0.67.0, UI/UX overhaul U3; docs/DESIGN.md section 0 "Play = deck chip + mode cards + setup chips")
+PLAY_SPEEDS, PLAY_STYLES, PLAY_LEVELS, PLAY_FIRST, playChips, randOn, startRandomDeck, PLAY_MODE, playGo, renderPlay, playSet
 
 ## apps/web/src/13d-pages.js (73 lines, ~1.3k tokens) — SETTINGS, HOW TO PLAY, LIBRARY PAGES (v0.68.0, UI/UX overhaul U4; docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html "Settings")
 MAT_KEY, MAT, matUse, LOBBYBG_KEY, LOBBYBG, lobbyBgUse, lobbyBgSet, lobbyBgClear, shrinkMat, matSet, matClear, setMsg, setSection, renderSetPage
@@ -254,8 +254,8 @@ MARK_D, markSvg, flagSource, kBP, statusMarks, marksHTML, marksText, braveUnderH
 ## apps/web/src/13w-reveal.js (44 lines, ~0.9k tokens) — REVEAL VIEW (owner review 2026-11-08 (b), item 6; Aegis-style)
 REVEAL, REVEAL_MS, revealClose, revealView, revealTick, revealHold
 
-## apps/web/src/13x-result.js (65 lines, ~1.4k tokens) — RESULT SCREEN (owner review 2026-11-08 (b), item 7; Aegis layout, Aeterna style)
-sideIds, deckTileHTML, resultHTML, deckOfMatchHTML, showGameOver, resultBtn
+## apps/web/src/13x-result.js (75 lines, ~1.6k tokens) — RESULT SCREEN (owner review 2026-11-08 (b), item 7; Aegis layout, Aeterna style)
+sideIds, deckTileHTML, resultHTML, randOf, sameDeck, deckOfMatchHTML, showGameOver, resultBtn
 
 ## apps/web/src/13y-alive.js (63 lines, ~1.3k tokens) — LIVELIER BATTLE (owner review 2026-11-08 (b), item 12; mood reference: Battle Spirits CrossOver gameplay footage)
 ALIVE_ANIMS, aliveRun, fieldEl, aliveBurst, animAlive, aliveIdle
@@ -335,5 +335,5 @@ matchSnapshot, matchRestore
 ## packages/engine/src/match/15d-puzzle.js (71 lines, ~1.6k tokens) — v0.262 DAILY PUZZLE: "win this turn" from a stored board (also the scenario fixtures: 16-events.js loadScenario)
 buildBoard, exportBoard, puzzleSetup, puzzleRun
 
-## apps/web/src/16-events.js (372 lines, ~8.1k tokens) — EVENTS (delegation)
+## apps/web/src/16-events.js (373 lines, ~8.1k tokens) — EVENTS (delegation)
 hScrollable, HDRAG, GAME_ACTS, gameAct, replayOf, lastReplay, runReplay, loadScenario, testSetup, defBuiltin, BOOT_SPLASH_MS, LOADER_TPL, showLoading, hideLoading, toggleFullscreen, scenarioFromHash

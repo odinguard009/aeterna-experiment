@@ -3153,7 +3153,7 @@ body.dp-active #view-playmat{overflow:visible}
       <div class="card stepc"><div class="row"><span class="no">1</span><b>Your deck</b><span class="grow"></span><button class="btn sm" data-a="go-decks">All decks</button></div>
         <div class="decksel scroll" id="play-decks"></div>
         <span id="lobby-deck" class="sub lobby-deck" role="status" style="font-size:.8em"></span>
-        <button class="btn sm" data-a="go-deck" style="align-self:flex-start">Edit deck</button></div>
+        <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm" data-a="go-deck">Edit deck</button><button class="chip" id="pl-rand" data-a="play-rand" aria-pressed="false">&#127922; Random Legal Deck</button></div></div>
       <div class="card stepc"><div class="row"><span class="no">2</span><b>Opponent</b></div>
         <div class="row" id="pl-mode" role="group" aria-label="Opponent" style="gap:6px;flex-wrap:wrap"></div>
         <div class="col" id="pl-rule-w" style="gap:6px"><span class="sub" style="font-size:.78em;font-weight:800;letter-spacing:.14em">MODE / EXTRA RULES</span>
@@ -3740,7 +3740,7 @@ function bindHost(h) {
    reduction: {color: n}         levels: [{cores, bp}]  (Nexus levels have no bp)
    --------------------------------------------------------------------- */
 const VERSION = '0.267.0';
-const ENGINE_FP = 'fc59d1ad43f8';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
+const ENGINE_FP = '8b5f504bc79d';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
 const CARDS = {};
 function defCard(o) {
   CARDS[o.id] = Object.assign({ type: 'Spirit', reduction: {}, symbols: 1, families: [], keywords: [], implemented: true, desc: 'Vanilla test card (no effect).', block: 'A' }, o);
@@ -11795,6 +11795,14 @@ function loadPrebuilt(id) {
   const d = PREBUILT.find(x => x.id === id); if (!d) return false;
   PLAYER_DECK = cleanDeck(d.cards); if (SLOTS[ACTIVE_SLOT].name.startsWith('Deck ')) SLOTS[ACTIVE_SLOT].name = d.name.slice(0, 24); SLOTS[ACTIVE_SLOT].key = d.key || null; saveDeck(); return true;
 }
+/* Random Legal Deck (owner 2026-12-24): your own legal slots plus every complete ready-made deck legal in the format. `id` is the
+   ready-made deck's id ('' for a slot of yours). The caller picks outside the match stream, so a replay shuffles the same. */
+function randomDeckPool(format) {
+  const legal = c => deckTotal(c) > 0 && validateDeck(c, format).ok;
+  const own = SLOTS.map((s, i) => ({ id: '', name: s.name, cards: i === ACTIVE_SLOT ? PLAYER_DECK : s.cards, key: s.key })).filter(d => legal(d.cards));
+  const ready = PREBUILT.filter(d => !d.hidden && !d.missing && d.id !== 'train' && legal(d.cards)).map(d => ({ id: d.id, name: d.name, cards: d.cards, key: d.key }));
+  return own.concat(ready).map(d => Object.assign(d, { key: keyOfDeck(d.cards, d.key) }));
+}
 let CPU_DECK_NAME = '', CPU_KEY = null;                 // CPU_KEY: the CPU seat's Key Card, resolved with the deck pick (v0.103.0)
 function cpuDeckFor(format, seed) {                          // the CPU deck: the chosen one when legal in this format, else a random legal prebuilt deck
   const sel = SETTINGS.cpuDeck;
@@ -16106,8 +16114,19 @@ function playChips(id, list, cur, act) {
   const el = $(id); if (!el) return;
   el.innerHTML = list.map(([v, l]) => `<button class="chip${v === cur ? ' on' : ''}" data-a="${act}" data-v="${v}" aria-pressed="${v === cur}">${esc(l)}</button>`).join('');
 }
+const randOn = () => !!SETTINGS.randomDeck && ['cpu', 'watch'].includes(PLAY_MODE);      // the other modes bring their own decks
+/** start a match with a random legal deck; `pick` replays the same one (Rematch). Your slots are never touched. */
+function startRandomDeck(watch, pick) {
+  if (!pick) { const pool = randomDeckPool(FORMAT); pick = pool[Math.floor(Math.random() * pool.length)]; }
+  if (!pick) { info('No legal deck', `No deck is legal in ${fmtName(FORMAT)}.`); return; }
+  const mirror = SETTINGS.cpuDeck === 'mine', deck = () => Object.assign({}, pick.cards);
+  startNewGame({ watch, deckA: deck(), keyA: pick.key, deckB: mirror ? deck() : undefined, keyB: mirror ? pick.key : undefined, first: SETTINGS.firstTurn || 'coin' });
+  if (!G) return;
+  G.rand = pick.id;                                      // startNewGame sets G before its first wait
+  if (G.meta) Object.assign(G.meta, { you: pick.name, rand: pick.id }, mirror ? { cpu: 'Mirror of ' + pick.name } : {});      // meta survives Resume
+}
 let PLAY_MODE = 'cpu';                                  // what Start does: 'cpu' (match), 'watch' (CPU vs CPU) or 'online' (online lobby)
-function playGo() { if (PLAY_MODE === 'watch') startNewGame({ watch: true }); else if (PLAY_MODE === 'online') { switchView('view-online'); renderOnlineLobby(); } else if (PLAY_MODE === 'tag') tagStart(); else if (PLAY_MODE === 'gauntlet') gauntletStart(); else if (PLAY_MODE === 'run') runStart(); else if (PLAY_MODE === 'puzzle') puzzleStart(); else startNewGame(); }
+function playGo() { if (randOn()) startRandomDeck(PLAY_MODE === 'watch'); else if (PLAY_MODE === 'watch') startNewGame({ watch: true }); else if (PLAY_MODE === 'online') { switchView('view-online'); renderOnlineLobby(); } else if (PLAY_MODE === 'tag') tagStart(); else if (PLAY_MODE === 'gauntlet') gauntletStart(); else if (PLAY_MODE === 'run') runStart(); else if (PLAY_MODE === 'puzzle') puzzleStart(); else startNewGame(); }
 function renderPlay() {
   if (typeof document === 'undefined' || !$('pl-style')) return;
   const vsCpu = ['cpu', 'tag', 'gauntlet', 'run', 'puzzle'].includes(PLAY_MODE);      // owner 2026-11-13: Opponent row, then a separate mode / extra-rules row for vs CPU
@@ -16117,9 +16136,9 @@ function renderPlay() {
   const sl = SLOTS[ACTIVE_SLOT], prof = SETTINGS.cpuRandom ? 'random' : cpuProfileName(null), lvl = SETTINGS.cpuLevel || 'normal', first = SETTINGS.firstTurn || 'coin';
   $('pl-stats').innerHTML = `<span><b>${HISTORY.length}</b> matches played</span>`;
   const sty = PLAY_STYLES.find(x => x[0] === prof) || PLAY_STYLES[0];
-  $('pl-sum').innerHTML = [['Deck', PLAY_MODE === 'puzzle' ? 'Puzzle board' : PLAY_MODE === 'run' ? 'Run deck' : PLAY_MODE === 'tag' ? (TAG_SEL.length ? TAG_SEL.map(i => SLOTS[i].name).join(' + ') : 'Pick two decks') : sl ? sl.name : 'Deck'], ['Opponent', PLAY_MODE === 'watch' ? 'CPU vs CPU' : PLAY_MODE === 'online' ? 'Server bot' : PLAY_MODE === 'tag' ? 'Tag Battle · first to 2' : PLAY_MODE === 'run' ? GAUNTLET[(runLoad().run || { stage: 0 }).stage].n : PLAY_MODE === 'gauntlet' ? GAUNTLET[Math.min(gauntletLoad().next, GAUNTLET.length - 1)].n : sty[1] + ' CPU · ' + cap(lvl)], ['Format', fmtTitle()], ['First Turn', (PLAY_FIRST.find(x => x[0] === first) || PLAY_FIRST[0])[1]], ['Speed', cap(SETTINGS.speed)]].map(([k, v]) => `<div class="sbox"><span>${k}</span><b>${esc(v)}</b></div>`).join('');
+  $('pl-sum').innerHTML = [['Deck', randOn() ? 'Random legal deck' : PLAY_MODE === 'puzzle' ? 'Puzzle board' : PLAY_MODE === 'run' ? 'Run deck' : PLAY_MODE === 'tag' ? (TAG_SEL.length ? TAG_SEL.map(i => SLOTS[i].name).join(' + ') : 'Pick two decks') : sl ? sl.name : 'Deck'], ['Opponent', PLAY_MODE === 'watch' ? 'CPU vs CPU' : PLAY_MODE === 'online' ? 'Server bot' : PLAY_MODE === 'tag' ? 'Tag Battle · first to 2' : PLAY_MODE === 'run' ? GAUNTLET[(runLoad().run || { stage: 0 }).stage].n : PLAY_MODE === 'gauntlet' ? GAUNTLET[Math.min(gauntletLoad().next, GAUNTLET.length - 1)].n : sty[1] + ' CPU · ' + cap(lvl)], ['Format', fmtTitle()], ['First Turn', (PLAY_FIRST.find(x => x[0] === first) || PLAY_FIRST[0])[1]], ['Speed', cap(SETTINGS.speed)]].map(([k, v]) => `<div class="sbox"><span>${k}</span><b>${esc(v)}</b></div>`).join('');
   $('play-decks').innerHTML = SLOTS.map((x, i) => { if (!dkListed(i)) return ''; const t = deckTotal(x.cards), ok = t && validateDeck(x.cards, FORMAT).ok, top = dkCover(x.cards, x.key || null, x.cover)[0];      // the same cover as the My decks tile (chosen cover, Key Card, key Nexus, most played)
-    return `<button class="dbox${(PLAY_MODE === 'tag' ? TAG_SEL.includes(i) : i === ACTIVE_SLOT) ? ' on' : ''}" data-a="play-slot" data-v="${i}" aria-pressed="${PLAY_MODE === 'tag' ? TAG_SEL.includes(i) : i === ACTIVE_SLOT}">${top ? cardFaceHTML(CARDS[top], false) : '<div class="cf"></div>'}<b>${esc(x.name)}</b><small>${t}/40 · ${t ? (ok ? 'legal' : 'not ready') : 'empty'}</small></button>`; }).join('');
+    return `<button class="dbox${(PLAY_MODE === 'tag' ? TAG_SEL.includes(i) : !randOn() && i === ACTIVE_SLOT) ? ' on' : ''}" data-a="play-slot" data-v="${i}" aria-pressed="${PLAY_MODE === 'tag' ? TAG_SEL.includes(i) : !randOn() && i === ACTIVE_SLOT}">${top ? cardFaceHTML(CARDS[top], false) : '<div class="cf"></div>'}<b>${esc(x.name)}</b><small>${t}/40 · ${t ? (ok ? 'legal' : 'not ready') : 'empty'}</small></button>`; }).join('');
   $('pl-style').innerHTML = PLAY_STYLES.map(([v, l, d]) => `<button class="opt${v === prof ? ' on' : ''}" data-a="play-style" data-v="${v}" aria-pressed="${v === prof}"><span><b>${l}</b><span>${d}</span></span></button>`).join('');
   $('pl-level').innerHTML = PLAY_LEVELS.map(([v, l]) => `<button data-a="play-level" data-v="${v}" aria-pressed="${v === lvl}" style="flex:1">${l}</button>`).join('');
   playChips('pl-fmt', [['standard', 'Standard'], ['eternal', 'Eternal']], FORMAT, 'play-fmt');
@@ -16127,7 +16146,9 @@ function renderPlay() {
   playChips('pl-speed', PLAY_SPEEDS, SETTINGS.speed, 'play-speed');
   const gb = $('pl-gauntlet'); if (gb) { gb.hidden = !['gauntlet', 'run', 'puzzle'].includes(PLAY_MODE); if (!gb.hidden) gb.innerHTML = PLAY_MODE === 'puzzle' ? '<div class="sec" style="margin:0 0 6px">Daily puzzle</div>' + puzzleHTML() : PLAY_MODE === 'run' ? '<div class="sec" style="margin:0 0 6px">Run</div>' + runHTML() : '<div class="sec" style="margin:0 0 6px">Gauntlet</div>' + gauntletHTML(); }
   $('pl-hints').setAttribute('aria-pressed', String(SETTINGS.hints !== false));
-  const ok = PLAY_MODE === 'run' || PLAY_MODE === 'puzzle' || validateDeck(PLAYER_DECK).ok;
+  const rb = $('pl-rand'); if (rb) { rb.hidden = !['cpu', 'watch'].includes(PLAY_MODE); rb.classList.toggle('on', randOn()); rb.setAttribute('aria-pressed', String(randOn())); }
+  if (randOn()) { const el = $('lobby-deck'); el.className = 'lobby-deck'; el.textContent = `Random deck: one of ${randomDeckPool(FORMAT).length} legal ${fmtName(FORMAT)} decks (yours and ready-made)`; }
+  const ok = randOn() || PLAY_MODE === 'run' || PLAY_MODE === 'puzzle' || validateDeck(PLAYER_DECK).ok;
   document.querySelectorAll('#view-play .pl-start').forEach(b => b.classList.toggle('blocked', !ok));   // still clickable: start explains why
 }
 function playSet(kind, v) {
@@ -16138,8 +16159,9 @@ function playSet(kind, v) {
   else if (kind === 'level' && PLAY_LEVELS.some(x => x[0] === v)) { SETTINGS.cpuLevel = v; saveSettings(); }
   else if (kind === 'first' && PLAY_FIRST.some(x => x[0] === v)) { SETTINGS.firstTurn = v; saveSettings(); }
   else if (kind === 'fmt') setFormat(v);
+  else if (kind === 'rand') { SETTINGS.randomDeck = !SETTINGS.randomDeck; saveSettings(); renderLobby(); return; }
   else if (kind === 'hints') { SETTINGS.hints = SETTINGS.hints === false; saveSettings(); }
-  else if (kind === 'slot') { if (PLAY_MODE === 'tag') tagToggle(Number(v)); else switchSlot(Number(v)); renderLobby(); return; }
+  else if (kind === 'slot') { if (PLAY_MODE !== 'tag') { SETTINGS.randomDeck = false; saveSettings(); } if (PLAY_MODE === 'tag') tagToggle(Number(v)); else switchSlot(Number(v)); renderLobby(); return; }
   else if (kind === 'speed' && SPEEDS[v]) { SETTINGS.speed = v; saveSettings(); }
   renderPlay();
 }
@@ -18424,7 +18446,7 @@ function deckTileHTML(label, name, key) {
 function resultHTML() {
   const P = G.p.player, O = G.p.opponent, W = !!G.watch, draw = !G.winner, won = G.winner === 'player';
   const big = W ? 'MATCH OVER' : draw ? 'DRAW' : won ? 'VICTORY' : 'DEFEAT';
-  const pk = typeof keyOfDeck === 'function' && typeof PLAYER_DECK !== 'undefined' && SLOTS[ACTIVE_SLOT] ? keyOfDeck(PLAYER_DECK, SLOTS[ACTIVE_SLOT].key) : null;
+  const pk = randOf() != null ? P.keySpirit : typeof keyOfDeck === 'function' && typeof PLAYER_DECK !== 'undefined' && SLOTS[ACTIVE_SLOT] ? keyOfDeck(PLAYER_DECK, SLOTS[ACTIVE_SLOT].key) : null;
   const tile = (n, l) => `<div class="rs-tile"><b>${n}</b><small>${esc(l)}</small></div>`;
   return `<div class="rs ${W ? 'watch' : draw ? 'draw' : won ? 'win' : 'lose'}">
     <div class="rs-sub">Match complete</div><div class="rs-big">${big}</div><div class="rs-why">${esc(G.last || '')}</div>
@@ -18432,6 +18454,8 @@ function resultHTML() {
     <div class="rs-tiles">${tile(G.turnNo, 'Turns')}${tile(P.life, W ? 'Player Life' : 'Your Life')}${tile(O.life, 'Opp. Life')}${tile(P.deck.length, W ? 'Player Deck' : 'Your Deck')}${tile(P.trash.length, W ? 'Player Trash' : 'Your Trash')}</div>
   </div>`;
 }
+const randOf = () => G.meta && G.meta.rand != null ? G.meta.rand : G.rand;      // undefined: not a Random Legal Deck match
+const sameDeck = (a, b) => Object.keys(a).length === Object.keys(b).length && Object.keys(a).every(id => a[id] === b[id]);
 function deckOfMatchHTML(p) {
   const counts = {}; for (const id of sideIds(p)) counts[id] = (counts[id] || 0) + 1;
   const ids = Object.keys(counts).sort((a, b) => (CARDS[a].cost || 0) - (CARDS[b].cost || 0) || CARDS[a].name.localeCompare(CARDS[b].name));
@@ -18445,15 +18469,23 @@ function showGameOver() {
   if (typeof gauntletOver === 'function') { const t = gauntletOver(); if (t) return t; }      // a game of a Tag Battle: score and next game
   const W = !!G.watch, won = G.winner === 'player', draw = !G.winner;
   const hk = HISTORY.length - 1;
+  const rid = randOf(), rd = rid ? PREBUILT.find(d => d.id === rid) : null;      // your own random deck is already in your list
+  const have = !!rd && SLOTS.some((s, i) => sameDeck(dkCards(i), cleanDeck(rd.cards)));
   return modal({
     uiOnly: true, wide: true,
     title: W ? '🏁 MATCH OVER' : draw ? '🏁 MATCH OVER · DRAW' : won ? '🏆 VICTORY' : '💀 DEFEAT', html: resultHTML(),
     buttons: [{ label: W ? 'Watch Again' : 'Rematch', cls: 'primary', value: 'again' }, { label: 'Change Deck', value: 'deck' }, { label: 'Main Menu', value: 'lobby' },
+      ...(rd ? [{ label: have ? 'In Your Decks \u2713' : 'Copy to My Decks', value: 'dk-copy', dis: have }] : []),
       ...reviewButtons(),
       { label: W ? "Player's Deck" : 'Your Deck', value: 'dk-you', cls: 'rs-sec' }, { label: "Opponent's Deck", value: 'dk-cpu', cls: 'rs-sec' }, { label: 'View Board', value: 'board', cls: 'rs-sec' },
       { label: 'Save Replay', value: 'replay', cls: 'rs-sec', dis: !(G.meta && G.meta.done && HISTORY[hk] && HISTORY[hk].port) }, { label: 'Copy Log', value: 'log', cls: 'rs-sec' }, { label: 'Report', value: 'report', cls: 'rs-sec' }]
   }).then(async v => {
-    if (v === 'again') { resultBtn(false); startNewGame(W ? { watch: true } : undefined); }
+    if (v === 'again') {
+      resultBtn(false);
+      if (rid != null) startRandomDeck(W, { id: rid, name: rd ? rd.name : G.meta ? G.meta.you : 'Random deck', cards: G.rec.deckA, key: G.p.player.keySpirit });
+      else startNewGame(W ? { watch: true } : undefined);
+    }
+    else if (v === 'dk-copy') { dkNewSlot(rd.name, rd.cards, true, rd.key); showGameOver(); }
     else if (v === 'lobby' || v === 'deck') { SESSION++; clearPick(); G = null; resultBtn(false); switchView(v === 'deck' ? 'view-decks' : 'view-lobby'); }
     else if (v === 'dk-you' || v === 'dk-cpu') { await uiInfo(v === 'dk-you' ? (W ? "Player's deck" : 'Your deck') : "Opponent's deck", deckOfMatchHTML(v === 'dk-you' ? G.p.player : G.p.opponent)); showGameOver(); }
     else if (v === 'review') await reviewShow();
@@ -20303,6 +20335,7 @@ document.addEventListener('click', e => {
   else if (a === 'play-first') playSet('first', v);
   else if (a === 'play-fmt') { playSet('fmt', v); renderLobby(); }
   else if (a === 'play-slot') playSet('slot', v);
+  else if (a === 'play-rand') playSet('rand');
   else if (a === 'play-hints') playSet('hints');
   else if (a === 'go-deck') switchView('view-deckbuilder');
   else if (a === 'db-tab') dbTab(v);
@@ -20515,7 +20548,7 @@ function testSetup() {            // dev hook: a quiet board with no match loop 
   switchView('view-playmat'); render(); return G;
 }
 const defBuiltin = o => { defCard(o); BUILTIN_IDS.add(o.id); };      // test fixtures register through this so their ids stay reserved
-window.BS = { puzzleStart, puzzleToday, runNew, runSwap, runOffers, runResult, runLoad, runStart, runComplete, safePickHtml, showLoading, hideLoading, artPick, artPicked, artChoicesHTML, get CP_VIEW() { return CP_VIEW; }, artVEff, artAltCount, setArtOrig, ARTV, artVariants, setArtV, artVOf, variantUrl, timerTick, get TMR() { return TMR; }, GAUNTLET, gauntletLoad, gauntletStart, gauntletOver, gauntletHTML, get GAUNT() { return GAUNT; }, statsLoad, statsBump, statsFlag, deckColorOf, tagOverNext: () => tagNext(), tagCheck, tagToggle, tagStart, tagOver, get TAG() { return TAG; }, get TAG_SEL() { return TAG_SEL; }, tutStart, tutTick, get TUT() { return TUT; }, QUIZ_BANK, quizRound, openLogModal, whyFor, keyCut, playerFx, playerFxHTML, rebirthFlip, rebirthUnflip, rebirthSweep, rebirthTarget, fxMatch, rankOf, dailyMissions, setAvatar, get AVATAR() { return AVATAR; }, ACHIEVEMENTS, dayNo, bugURL, profileStats, cardOfDay, ART_ALT, setArt, cardPageHTML, DB_COLL, lore, loreSeries, renderLore, dbResetFilters, dbTap, dbRedo, dbSize, dbTestHand, get DB_SIZE() { return DB_SIZE; }, io, bindHost, removeCore, moveSoulTo, returnSoul, EMOTES, emoteLeft, emoteSend, setEmoteClock: f => { EMOTE_NOW = f; }, BAN_LIST_INFO, webPick, maxCopies, prebuiltLabel, fmtButton, defaultDeck, get CPU_DECK_NAME() { return CPU_DECK_NAME; }, SLEEVE_IMG, renderDecks, animMode, fxCueReset, aeQueueReset, aeRibbon, endOfBattle, MAT, matUse, setSection, navSync, renderHome, themePop, soulMagicOK, soulMagicHolder, soulMagicPick, THEME, THEME_COLS, setTheme, stepClick, stepTargets, get FX_STRICT() { return FX_STRICT; }, setFxStrict(v) { FX_STRICT = !!v; }, FX_WARNED, collectFx, setFuzz(o) { FUZZ = Object.assign({}, o || {}); }, get FUZZ() { return FUZZ; }, fuzzPick, ERR_LOG, errReport, onGameError, releaseStandby, leaveStandby, renderDeckBuilder, dbChange, dbUndo, dbSheet, DBF, dbSortCmp, get DB_UNDO() { return DB_UNDO.length; }, accelList, accelCost, accelOK, accelSources, useAccel, removedSummonable, summonFromRemoved, cpuAccelScore, cpuAccelMain, cpuAccelFlash, cpuSilverWheel, highSpeedOK, highSpeedSources, highSpeedSummon, cpuHighSpeed, isSealed, soulToLife, lifeTake, braveSummonedFx, abTaxOK, unblockableLow, activeLowAtk, fxValid, payBlockTax, payAtkTax, exhaustCostRelief, payAbTax, oppAttackHandFx, sentToTrashFx, magicFxAt, summonOK, lvNo, isUlt, noBlockActive, burstFlash, cpuBurstFlash, humanAttack, cpuAttack, attackStepOver, endAttackLocked, battleEndAttack, isGW, freeCores, moveCore, swapSoul, payCost, cpuCanPlay, coresAvailable, addCore, cpuKeepMagicOrPay, nameHTML, switchView, SET_KEY, dbFilterOK, cardColors, contractToDeck, redrawHand, cpuWantsRedraw, setHeavy, refreshOne, toRemoved, fxIf, burstLocked, drawPlusOf, costDestroyBonus, sendToken, canSendToken, tokenHome, attackSymbols, TOKEN_SUPPLY, isSpiritForm, ocActive, braveFits, braveTargets, isImagine, braveHosts, imagineFree, askBraveSide, braveAutoSide, fxEntries, combineBrave, braveSummon, separateBrave, canSeparate, braveRecheck, braveAfford, cpuBrave, handButtons, minCores, openFieldModal, cpuMain, VERSION, defBuiltin, beginTurn, endStep, newGame, takeFromVoid, checkDepletion, removeSpirit, lvIndex, mirageUsable, cpuCastMain, magicFx, magicText, costAltActive, flagActive, chargeAction, coresSent, startAttackFx, win, recordMatch, HISTORY: () => HISTORY, toggleLog, effectTextHTML, effectLines, titleCase, liveStatusHTML, openZoom, modal, closeModal, startPeek, SETTINGS, SLOTS: () => SLOTS, loadSlots, get ACTIVE_SLOT() { return ACTIVE_SLOT; }, switchSlot, loadPrebuilt, PREBUILT, cpuDeckFor, saveSettings, PACK_IDS, registerPack, clearImported, summonPaid, reviveTargets, doRevive, handUp, contractAdventTargets, doContractAdvent, manifestTargets, doManifest, soulCoreHolder, rng, seedRng, newSeed, runReplay, lastReplay, fireFxMulti, asResolving, replayOf, loadScenario, gameAct, matchSummary, get REPLAY() { return REPLAY; }, soulSource, soulToNexus, fxImmune, residualHTML, cardDetailHTML, setSimDeckB(d, key) { SIM_DECK_B = d; SIM_DECK_B_KEY = key || null; }, activatable, activateFx, cpuActivate, toSoulState, bounceCard, runActions, maybeBurst, flushBursts, summonFree, parseBurst, parseActionList, BURST_WHEN, fireFx, parseEffects, staticBp, FX_ACTIONS, removeNexus, magicUsable, magicTargets, castMagic, summonableOpts, flashTiming, cpuFlashChoice, setFormat, validateDeck, legalityOf, banStatus, get FORMAT() { return FORMAT; }, isPC, applyLayout, testSetup, mkInst, draw, keyOfDeck, pickKey, render, takeCores, IMG, cardImgSrc, imgCls, imgSty, importCards, importImages, textToDeck, deckToText, parseCard, loadImages, get PLAYER_DECK() { return PLAYER_DECK; }, get G() { return G; }, startNewGame, checkInvariants, CARDS, PRESET_DECK, humanCan, onNext, engineIdle, runPortRecord, viewerReplayOf, openViewer, replayFromRecord, portRecord, boardSnapshot, sendIntent, applyIntent, seatLoopOpen, cpuAnswer, INTENT_TYPES, cpuTurn, doBattle, summon, tributePay, effCost, effCostM, changeView, legacyPlan, legacyPay, canBlockState, blockedInferior, blockedByMark, canPlayCard, setBurst, fieldList, bpOf, setStep, get SESSION() { return SESSION; }, CPU_PROFILES, cpuProfileName, cpuEval, cpuPlayScore, cpuPlayChoice, cpuAuditOn, cpuAuditLog, cueTraceOn, cueTraceLog, cpuLethal, cpuAttackScore, cpuAttackChoice, cpuBlockScore, cpuChooseBlock, setCpuProfile, setSimProfiles(o) { CPU_SIM_PROFILES = Object.assign({}, o || {}); }, lifeValue, symbolAttrs, fieldSymbols, symbolsOn, reductionOf, extraReduction };
+window.BS = { playSet, playGo, randomDeckPool, puzzleStart, puzzleToday, runNew, runSwap, runOffers, runResult, runLoad, runStart, runComplete, safePickHtml, showLoading, hideLoading, artPick, artPicked, artChoicesHTML, get CP_VIEW() { return CP_VIEW; }, artVEff, artAltCount, setArtOrig, ARTV, artVariants, setArtV, artVOf, variantUrl, timerTick, get TMR() { return TMR; }, GAUNTLET, gauntletLoad, gauntletStart, gauntletOver, gauntletHTML, get GAUNT() { return GAUNT; }, statsLoad, statsBump, statsFlag, deckColorOf, tagOverNext: () => tagNext(), tagCheck, tagToggle, tagStart, tagOver, get TAG() { return TAG; }, get TAG_SEL() { return TAG_SEL; }, tutStart, tutTick, get TUT() { return TUT; }, QUIZ_BANK, quizRound, openLogModal, whyFor, keyCut, playerFx, playerFxHTML, rebirthFlip, rebirthUnflip, rebirthSweep, rebirthTarget, fxMatch, rankOf, dailyMissions, setAvatar, get AVATAR() { return AVATAR; }, ACHIEVEMENTS, dayNo, bugURL, profileStats, cardOfDay, ART_ALT, setArt, cardPageHTML, DB_COLL, lore, loreSeries, renderLore, dbResetFilters, dbTap, dbRedo, dbSize, dbTestHand, get DB_SIZE() { return DB_SIZE; }, io, bindHost, removeCore, moveSoulTo, returnSoul, EMOTES, emoteLeft, emoteSend, setEmoteClock: f => { EMOTE_NOW = f; }, BAN_LIST_INFO, webPick, maxCopies, prebuiltLabel, fmtButton, defaultDeck, get CPU_DECK_NAME() { return CPU_DECK_NAME; }, SLEEVE_IMG, renderDecks, animMode, fxCueReset, aeQueueReset, aeRibbon, endOfBattle, MAT, matUse, setSection, navSync, renderHome, themePop, soulMagicOK, soulMagicHolder, soulMagicPick, THEME, THEME_COLS, setTheme, stepClick, stepTargets, get FX_STRICT() { return FX_STRICT; }, setFxStrict(v) { FX_STRICT = !!v; }, FX_WARNED, collectFx, setFuzz(o) { FUZZ = Object.assign({}, o || {}); }, get FUZZ() { return FUZZ; }, fuzzPick, ERR_LOG, errReport, onGameError, releaseStandby, leaveStandby, renderDeckBuilder, dbChange, dbUndo, dbSheet, DBF, dbSortCmp, get DB_UNDO() { return DB_UNDO.length; }, accelList, accelCost, accelOK, accelSources, useAccel, removedSummonable, summonFromRemoved, cpuAccelScore, cpuAccelMain, cpuAccelFlash, cpuSilverWheel, highSpeedOK, highSpeedSources, highSpeedSummon, cpuHighSpeed, isSealed, soulToLife, lifeTake, braveSummonedFx, abTaxOK, unblockableLow, activeLowAtk, fxValid, payBlockTax, payAtkTax, exhaustCostRelief, payAbTax, oppAttackHandFx, sentToTrashFx, magicFxAt, summonOK, lvNo, isUlt, noBlockActive, burstFlash, cpuBurstFlash, humanAttack, cpuAttack, attackStepOver, endAttackLocked, battleEndAttack, isGW, freeCores, moveCore, swapSoul, payCost, cpuCanPlay, coresAvailable, addCore, cpuKeepMagicOrPay, nameHTML, switchView, SET_KEY, dbFilterOK, cardColors, contractToDeck, redrawHand, cpuWantsRedraw, setHeavy, refreshOne, toRemoved, fxIf, burstLocked, drawPlusOf, costDestroyBonus, sendToken, canSendToken, tokenHome, attackSymbols, TOKEN_SUPPLY, isSpiritForm, ocActive, braveFits, braveTargets, isImagine, braveHosts, imagineFree, askBraveSide, braveAutoSide, fxEntries, combineBrave, braveSummon, separateBrave, canSeparate, braveRecheck, braveAfford, cpuBrave, handButtons, minCores, openFieldModal, cpuMain, VERSION, defBuiltin, beginTurn, endStep, newGame, takeFromVoid, checkDepletion, removeSpirit, lvIndex, mirageUsable, cpuCastMain, magicFx, magicText, costAltActive, flagActive, chargeAction, coresSent, startAttackFx, win, recordMatch, HISTORY: () => HISTORY, toggleLog, effectTextHTML, effectLines, titleCase, liveStatusHTML, openZoom, modal, closeModal, startPeek, SETTINGS, SLOTS: () => SLOTS, loadSlots, get ACTIVE_SLOT() { return ACTIVE_SLOT; }, switchSlot, loadPrebuilt, PREBUILT, cpuDeckFor, saveSettings, PACK_IDS, registerPack, clearImported, summonPaid, reviveTargets, doRevive, handUp, contractAdventTargets, doContractAdvent, manifestTargets, doManifest, soulCoreHolder, rng, seedRng, newSeed, runReplay, lastReplay, fireFxMulti, asResolving, replayOf, loadScenario, gameAct, matchSummary, get REPLAY() { return REPLAY; }, soulSource, soulToNexus, fxImmune, residualHTML, cardDetailHTML, setSimDeckB(d, key) { SIM_DECK_B = d; SIM_DECK_B_KEY = key || null; }, activatable, activateFx, cpuActivate, toSoulState, bounceCard, runActions, maybeBurst, flushBursts, summonFree, parseBurst, parseActionList, BURST_WHEN, fireFx, parseEffects, staticBp, FX_ACTIONS, removeNexus, magicUsable, magicTargets, castMagic, summonableOpts, flashTiming, cpuFlashChoice, setFormat, validateDeck, legalityOf, banStatus, get FORMAT() { return FORMAT; }, isPC, applyLayout, testSetup, mkInst, draw, keyOfDeck, pickKey, render, takeCores, IMG, cardImgSrc, imgCls, imgSty, importCards, importImages, textToDeck, deckToText, parseCard, loadImages, get PLAYER_DECK() { return PLAYER_DECK; }, get G() { return G; }, startNewGame, checkInvariants, CARDS, PRESET_DECK, humanCan, onNext, engineIdle, runPortRecord, viewerReplayOf, openViewer, replayFromRecord, portRecord, boardSnapshot, sendIntent, applyIntent, seatLoopOpen, cpuAnswer, INTENT_TYPES, cpuTurn, doBattle, summon, tributePay, effCost, effCostM, changeView, legacyPlan, legacyPay, canBlockState, blockedInferior, blockedByMark, canPlayCard, setBurst, fieldList, bpOf, setStep, get SESSION() { return SESSION; }, CPU_PROFILES, cpuProfileName, cpuEval, cpuPlayScore, cpuPlayChoice, cpuAuditOn, cpuAuditLog, cueTraceOn, cueTraceLog, cpuLethal, cpuAttackScore, cpuAttackChoice, cpuBlockScore, cpuChooseBlock, setCpuProfile, setSimProfiles(o) { CPU_SIM_PROFILES = Object.assign({}, o || {}); }, lifeValue, symbolAttrs, fieldSymbols, symbolsOn, reductionOf, extraReduction };
 /* Owner 2026-11-15: one loading screen for every wait. showLoading(label) puts the opening screen (a copy kept at boot) over
    the page, hideLoading() fades it out; a lost wait never traps the page (auto-hide after LOADER_MAX_MS). */
 const BOOT_SPLASH_MS = 3000, LOADER_MAX_MS = 20000;
