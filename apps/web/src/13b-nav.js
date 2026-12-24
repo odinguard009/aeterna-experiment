@@ -72,11 +72,15 @@ function renderHome() {
   if (homeMoreReady) renderHomeMore();
 }
 let homeMoreReady = false;
-function homeMore() { if (!homeMoreReady) { homeMoreReady = true; renderHomeMore(); } }      // the first Card of the Day inflates the flavor index: called once the opening logo is built (16-events.js), never while it plays
-// v0.133.0 U14h: Card of the Day (the same card all day, from the date), the missions and the last match
+function homeMore() { if (!homeMoreReady) { homeMoreReady = true; renderHomeMore(); if (!SIM) setInterval(cotdTick, 1000); } }      // the first Card of the Day inflates the flavor index: called once the opening logo is built (16-events.js), never while it plays
+// v0.133.0 U14h: Card of the Day, the missions and the last match. Owner 2026-12-24: three cards a day, a new one at 00:00, 08:00 and 16:00 local time
+const COTD_MS = 8 * 36e5, localMs = d => d.getTime() - d.getTimezoneOffset() * 6e4, cotdSlot = (d = new Date()) => Math.floor(localMs(d) / COTD_MS);
+const cotdLeft = (d = new Date()) => { const t = Math.floor((COTD_MS - localMs(d) % COTD_MS) / 1000); return [Math.floor(t / 3600), Math.floor(t % 3600 / 60), t % 60].map(n => String(n).padStart(2, '0')).join(':'); };
+let cotdShown = -1;
+function cotdTick() { const el = $('cd'); if (!el || document.hidden || !el.offsetParent) return; if (cotdSlot() !== cotdShown) renderHomeMore(); else el.textContent = cotdLeft(); }
 function cardOfDay(d = new Date()) {
   const ids = Object.keys(CARDS).filter(id => !TOKEN_IDS.has(id) && !id.startsWith('TRAIN-')).sort();      // code-unit order: a collator over 15k ids cost about 0.4 s on a phone at start-up      // TOKEN_IDS, not CARDS[id].token: reading every card would parse the whole lazy pack at start-up
-  return ids.length ? ids[(Math.floor(d.getTime() / 864e5) * 7919) % ids.length] : '';
+  return ids.length ? ids[(cotdSlot(d) * 7919) % ids.length] : '';
 }
 // v0.141.0: the mockup card face (generated art, cost gem, type chip, name, footer) for the Card of the Day; a real picture still wins
 const MK_COL = { red: ['r', '#e5484d'], purple: ['p', '#9b5de5'], green: ['g', '#2fbf71'], white: ['w', '#dfe6ee'], yellow: ['y', '#ffd447'], blue: ['b', '#3aa0ff'] };
@@ -101,15 +105,15 @@ function mkFace(card) {
 function renderHomeMore() {
   const id = cardOfDay(), c = CARDS[id], fl = c && lore()[id];
   const cf = c ? `<button class="cfw" style="border:0;background:none;padding:0" data-a="cp-open" data-v="${esc(id)}" aria-label="Open ${esc(c.name)}">${mkFace(c)}</button>` : '';
-  const left = (() => { const t = Math.max(0, Math.floor((864e5 - (Date.now() % 864e5)) / 1000)); return [Math.floor(t / 3600), Math.floor(t % 3600 / 60), t % 60].map(n => String(n).padStart(2, '0')).join(':'); })();
+  cotdShown = cotdSlot();
   const set = String(id).split('-')[0], sg = typeof sagaOf === 'function' ? sagaOf(set) : 0;     // owner review 2026-10-30: the card's name and series sit right under the heading
   const who = c ? `<div class="cd-who"><b class="cd-name" translate="no">${nameHTML(c.name, true)}</b><span class="cd-series">Series ${esc(set)}${sg ? ' · ' + esc(SAGA_NAMES[Number(sg) - 1] || '') : ''}</span></div>` : '';
   const btns = `<div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm pri" data-a="cp-open" data-v="${esc(id)}">Card Page</button><button class="btn sm" data-a="dbcard" data-v="${esc(id)}">+ Add To Deck</button></div>`;
-  const foot = `<span class="sub" style="font-size:.76em">New card at 00:00 UTC · in <span class="cd" id="cd">${left}</span></span>`;
+  const foot = `<span class="sub" style="font-size:.76em">New card at 00:00, 08:00 and 16:00 · in <span class="cd" id="cd">${cotdLeft()}</span></span>`;
   $('cotd').className = 'cotd' + (fl ? '' : ' solo');
   $('cotd').innerHTML = fl ? `${cf}<div class="card qb"><span class="eyebrow">Card Of The Day</span>${who}<div class="qm">“</div><div class="qt">${esc(fl).replace(/\n/g, '<br>')}</div><span class="mut" style="font-size:.8em">Flavor Text · ${esc(id)}</span>${btns}${foot}</div>`
     : `<div class="col cinfo"><span class="eyebrow">Card Of The Day</span>${c ? `${who}<span class="sub">No flavor text on this card.</span>${btns}` : ''}${foot}</div>${cf}`;
-  $('home-missions').innerHTML = dailyMissions().map(m => `<div class="mission"><span class="grow">${esc(titleCase(m.txt))}</span><div class="bar" style="max-width:90px"><i style="width:${Math.min(100, m.v / m.goal * 100)}%"></i></div><b style="width:36px;text-align:right">${m.v}/${m.goal}</b></div>`).join('') + '<span class="mut" style="font-size:.74em">Resets at 00:00 UTC.</span>';
+  $('home-missions').innerHTML = dailyMissions().map(m => `<div class="mission"><span class="grow">${esc(titleCase(m.txt))}</span><div class="bar" style="max-width:90px"><i style="width:${Math.min(100, m.v / m.goal * 100)}%"></i></div><b style="width:36px;text-align:right">${m.v}/${m.goal}</b></div>`).join('') + '<span class="mut" style="font-size:.74em">Resets at 00:00.</span>';
   const h = HISTORY && HISTORY[HISTORY.length - 1];
   $('home-last').innerHTML = (typeof resumeHomeHTML === 'function' ? resumeHomeHTML() : '') + (h ? `<div class="row"><span class="tag">${esc(h.won ? 'Win' : 'Loss')}</span><b>vs ${esc(h.cpu || 'CPU')}</b></div><span class="sub" style="font-size:.84em">Turn ${h.turns || '?'} · ${esc(h.you || '')}</span><button class="btn sm" style="align-self:flex-start" data-a="go-history">History</button>`
     : '<span class="sub" style="font-size:.84em">No match played yet.</span><button class="btn sm" style="align-self:flex-start" data-a="go-play">Play one</button>');
