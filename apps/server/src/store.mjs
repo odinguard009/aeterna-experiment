@@ -129,11 +129,11 @@ export function memoryStore() {
         const a = accounts.get(id); if (!a) return null;
         checkAccount({ ...a, displayName }); a.displayName = displayName; return clone(a);
       },
-      /** Deletes the account and what only belongs to it (the ON DELETE rules of the schema): sessions, login links, deck slots. */
+      /** Deletes the account and what only belongs to it (the ON DELETE rules of the schema): sessions, login links, deck slots. Its matches stay, without the name. */
       async remove(id) {
         if (!accounts.delete(id)) return false;
         for (const m of [logins, sessions, decks]) for (const [k, r] of m) if (r.accountId === id) m.delete(k);
-        for (const m of matches.values()) for (const s of m.seats) if (s.accountId === id) s.accountId = null;
+        for (const m of matches.values()) for (const s of m.seats) if (s.accountId === id) { s.accountId = null; s.displayName = 'Player'; }
         return true;
       },
     },

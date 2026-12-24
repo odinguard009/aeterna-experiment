@@ -69,6 +69,7 @@ box-shadow:0 2px 8px rgba(0,0,0,0.5);
 .db-odds-rd{display:flex;gap:6px;align-items:center;margin-top:8px;font-size:calc(12px*var(--t));}
 .db-odds-box .chip{max-width:100%;}
 .online-status{min-height:60vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;}
+.online-status .set-acts{justify-content:center;margin-top:18px;}
 .online-status .os-box{max-width:520px;text-align:center;font-size:calc(18px*var(--t));line-height:1.5;color:var(--ae-text,#e8ecf1);overflow-wrap:anywhere;}
 #view-deckbuilder{padding:10px;gap:8px;}
 .db-header{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;background:var(--ae-head);margin:-10px -10px 0;padding:8px 10px;box-shadow:inset 0 -1px 0 var(--ae-line2);}
@@ -2797,7 +2798,7 @@ html.layout-mobile .rs .rs-big{font-size:min(calc(34px*var(--t,1)),5.5vw)}
       <div class="col" id="set-menu" role="group" aria-label="Settings sections" style="gap:4px;position:sticky;top:0;align-self:start"><button class="opt on" data-a="set-sec" data-v="appearance" style="padding:10px 12px" aria-current="true"><b>Appearance</b></button><button class="opt" data-a="set-sec" data-v="game" style="padding:10px 12px"><b>Game</b></button><button class="opt" data-a="set-sec" data-v="sound" style="padding:10px 12px"><b>Animation And Sound</b></button><button class="opt" data-a="set-sec" data-v="access" style="padding:10px 12px"><b>Accessibility</b></button><button class="opt" data-a="set-sec" data-v="data" style="padding:10px 12px"><b>Cards And Saved Data</b></button><button class="opt" data-a="set-sec" data-v="history" style="padding:10px 12px"><b>Match history</b></button></div>
       <div class="card set-body" style="padding:6px 20px 14px">
         <section class="set-card" id="set-s-appearance" aria-label="Appearance"><div class="setrow"><div class="grow"><b id="set-l-mode">Mode</b><span class="sub" style="font-size:.84em">Dark or light board and menus.</span></div><div class="ctl"><span class="seg" id="set-mode" role="group" aria-labelledby="set-l-mode" style="border-color:var(--line2)"><button data-a="theme-mode" data-v="dark" aria-pressed="true">Dark</button><button data-a="theme-mode" data-v="light" aria-pressed="false">Light</button></span></div></div><div class="setrow"><div class="grow"><b id="set-l-color">Your colour</b><span class="sub" style="font-size:.84em">Marks your side: turn banner, zone tags, Life, card glow, buttons. Teal by default, or one of the eight card symbol colours.</span></div><div class="ctl"><div class="sws" id="set-color" role="group" aria-labelledby="set-l-color"></div></div></div><div class="setrow"><div class="grow"><b>Playmat image</b><span class="sub" style="font-size:.84em">Your own picture behind the battle board. It fills the board; edges are trimmed when the shape differs, the centre stays.</span></div><div class="ctl"><label class="btn sm ae-upl"><span>Upload</span><input id="set-mat" type="file" accept="image/*" aria-label="Upload playmat image" hidden></label><button class="btn sm" data-a="set-mat-clear" id="set-mat-clear">Remove</button></div></div><div class="setrow"><div class="grow"><b>CPU colour</b><span class="sub" style="font-size:.84em">Crimson; blue when your colour is red, so the two sides never match.</span></div><div class="ctl"><span class="set-val" id="set-cpucol">Crimson</span></div></div></section>
-        <section class="set-card" id="set-s-game" aria-label="Game" hidden><div class="setrow"><div class="grow"><b>Speed</b><span class="sub" style="font-size:.84em">Animation and CPU pause length.</span></div><div class="ctl"><select id="set-speed" class="in" aria-label="Game speed"><option value="slow">Slow</option><option value="normal">Normal</option><option value="fast">Fast</option><option value="instant">Instant</option></select></div></div><div class="setrow"><div class="grow"><b>Payment</b><span class="sub" style="font-size:.84em">Automatic: the game pays from the Reserve first and asks only when it is short. Manual: you choose the source of every payment and where the cores go (Reserve, field cards, Soul Core). Can be changed during a match.</span></div><div class="ctl"><select id="set-paypick" class="in" aria-label="Payment"><option value="manual">Manual</option><option value="auto">Automatic</option></select></div></div><div class="setrow"><div class="grow"><b>Alternative art</b><span class="sub" style="font-size:.84em">Prefer: cards that have an alternative picture (wiki gallery) show it everywhere, in the Library, the Deck Builder and in matches. A card page can keep one card on its original art. Needs card images on this device.</span></div><div class="ctl"><select id="set-altart" class="in" aria-label="Alternative art"><option value="off">Original art</option><option value="on">Prefer alternative art</option></select></div></div><div class="setrow"><div class="grow"><b>Turn timer</b><span class="sub" style="font-size:.84em">A countdown for each of your turns. When it ends, the turn is passed for you (the same moves you would make by pressing Next). It pauses while a question is open.</span></div><div class="ctl"><select id="set-timer" class="in" aria-label="Turn timer"><option value="0">Off</option><option value="60">60 seconds</option><option value="120">120 seconds</option><option value="180">180 seconds</option></select></div></div><div class="setrow"><div class="grow"><b>Match clock</b><span class="sub" style="font-size:.84em">A time bank for your whole side of the match, +10 seconds each time you end a turn. It runs only on your turn while nothing is open. At zero the match is lost on time. Off by default.</span></div><div class="ctl"><select id="set-mclock" class="in" aria-label="Match clock"><option value="0">Off</option><option value="10">10 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option></select></div></div><div class="setrow"><div class="grow"><b>Drag to play</b><span class="sub" style="font-size:.84em">Drag a card from your hand upward to play it when there is only one way to play it (summon, place a Nexus or cast a Magic card). Cards with a choice open the usual menu. Tapping still works.</span></div><div class="ctl"><select id="set-dragplay" class="in" aria-label="Drag to play"><option value="on">On</option><option value="off">Off</option></select></div></div><div class="setrow"><div class="grow"><b>Skip empty steps</b><span class="sub" style="font-size:.84em">When your Attack Step starts and none of your Spirits can attack, the step is ended for you (the same as pressing Next). Off by default.</span></div><div class="ctl"><select id="set-autoskip" class="in" aria-label="Skip empty steps"><option value="off">Off</option><option value="on">On</option></select></div></div><div class="setrow"><div class="grow"><b>Haptics</b><span class="sub" style="font-size:.84em">A short vibration on a hit, a destroyed Spirit, the end of the match and the low-time warning. Works on phones whose browser can vibrate (Android). Off by default.</span></div><div class="ctl"><select id="set-haptics" class="in" aria-label="Haptics"><option value="off">Off</option><option value="on">On</option></select></div></div><div class="setrow"><div class="grow"><b>Effect pop-ups</b><span class="sub" style="font-size:.84em">A short info card when a Spirit or card effect runs. It never asks anything and closes after 5 seconds or with its X.</span></div><div class="ctl"><select id="set-effpop" class="in" aria-label="Effect pop-ups"><option value="on">On</option><option value="off">Off</option></select></div></div><div class="setrow"><div class="grow"><b>Hand order</b><span class="sub" style="font-size:.84em">Sorts your hand on screen only (the game order is unchanged). Cost then type puts the cheapest cards first.</span></div><div class="ctl"><select id="set-handsort" class="in" aria-label="Hand order"><option value="off">As drawn</option><option value="cost">By cost</option><option value="type">By type</option><option value="both">Cost, then type</option></select></div></div><div class="setrow"><div class="grow"><b>Field order</b><span class="sub" style="font-size:.84em">Sorts the cards on your and the CPU's Field on screen only (the game order is unchanged). As played keeps each card in the slot it took.</span></div><div class="ctl"><select id="set-fieldsort" class="in" aria-label="Field order"><option value="off">As played</option><option value="cost">By cost</option><option value="type">By type</option><option value="both">Cost, then type</option></select></div></div><div class="setrow"><div class="grow"><b>Style</b><span class="sub" style="font-size:.84em">How the CPU weighs attacks, blocks and plays (balanced is the default).</span></div><div class="ctl"><select id="set-cpu" class="in" aria-label="CPU style"></select></div></div><div class="setrow"><div class="grow"><b>Server URL</b><span class="sub" style="font-size:.84em">Base address of the Aeterna server (http, no trailing slash). Leave empty to use this page's own address when the server serves it; the online room connects to the WebSocket one port up. Online rooms play Standard.</span></div><div class="ctl"><input id="set-online-url" aria-label="Online server URL" class="in" type="url" placeholder="http://localhost:8080" autocomplete="off" spellcheck="false"></div></div></section>
+        <section class="set-card" id="set-s-game" aria-label="Game" hidden><div class="setrow"><div class="grow"><b>Speed</b><span class="sub" style="font-size:.84em">Animation and CPU pause length.</span></div><div class="ctl"><select id="set-speed" class="in" aria-label="Game speed"><option value="slow">Slow</option><option value="normal">Normal</option><option value="fast">Fast</option><option value="instant">Instant</option></select></div></div><div class="setrow"><div class="grow"><b>Payment</b><span class="sub" style="font-size:.84em">Automatic: the game pays from the Reserve first and asks only when it is short. Manual: you choose the source of every payment and where the cores go (Reserve, field cards, Soul Core). Can be changed during a match.</span></div><div class="ctl"><select id="set-paypick" class="in" aria-label="Payment"><option value="manual">Manual</option><option value="auto">Automatic</option></select></div></div><div class="setrow"><div class="grow"><b>Alternative art</b><span class="sub" style="font-size:.84em">Prefer: cards that have an alternative picture (wiki gallery) show it everywhere, in the Library, the Deck Builder and in matches. A card page can keep one card on its original art. Needs card images on this device.</span></div><div class="ctl"><select id="set-altart" class="in" aria-label="Alternative art"><option value="off">Original art</option><option value="on">Prefer alternative art</option></select></div></div><div class="setrow"><div class="grow"><b>Turn timer</b><span class="sub" style="font-size:.84em">A countdown for each of your turns. When it ends, the turn is passed for you (the same moves you would make by pressing Next). It pauses while a question is open.</span></div><div class="ctl"><select id="set-timer" class="in" aria-label="Turn timer"><option value="0">Off</option><option value="60">60 seconds</option><option value="120">120 seconds</option><option value="180">180 seconds</option></select></div></div><div class="setrow"><div class="grow"><b>Match clock</b><span class="sub" style="font-size:.84em">A time bank for your whole side of the match, +10 seconds each time you end a turn. It runs only on your turn while nothing is open. At zero the match is lost on time. Off by default.</span></div><div class="ctl"><select id="set-mclock" class="in" aria-label="Match clock"><option value="0">Off</option><option value="10">10 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option></select></div></div><div class="setrow"><div class="grow"><b>Drag to play</b><span class="sub" style="font-size:.84em">Drag a card from your hand upward to play it when there is only one way to play it (summon, place a Nexus or cast a Magic card). Cards with a choice open the usual menu. Tapping still works.</span></div><div class="ctl"><select id="set-dragplay" class="in" aria-label="Drag to play"><option value="on">On</option><option value="off">Off</option></select></div></div><div class="setrow"><div class="grow"><b>Skip empty steps</b><span class="sub" style="font-size:.84em">When your Attack Step starts and none of your Spirits can attack, the step is ended for you (the same as pressing Next). Off by default.</span></div><div class="ctl"><select id="set-autoskip" class="in" aria-label="Skip empty steps"><option value="off">Off</option><option value="on">On</option></select></div></div><div class="setrow"><div class="grow"><b>Haptics</b><span class="sub" style="font-size:.84em">A short vibration on a hit, a destroyed Spirit, the end of the match and the low-time warning. Works on phones whose browser can vibrate (Android). Off by default.</span></div><div class="ctl"><select id="set-haptics" class="in" aria-label="Haptics"><option value="off">Off</option><option value="on">On</option></select></div></div><div class="setrow"><div class="grow"><b>Effect pop-ups</b><span class="sub" style="font-size:.84em">A short info card when a Spirit or card effect runs. It never asks anything and closes after 5 seconds or with its X.</span></div><div class="ctl"><select id="set-effpop" class="in" aria-label="Effect pop-ups"><option value="on">On</option><option value="off">Off</option></select></div></div><div class="setrow"><div class="grow"><b>Hand order</b><span class="sub" style="font-size:.84em">Sorts your hand on screen only (the game order is unchanged). Cost then type puts the cheapest cards first.</span></div><div class="ctl"><select id="set-handsort" class="in" aria-label="Hand order"><option value="off">As drawn</option><option value="cost">By cost</option><option value="type">By type</option><option value="both">Cost, then type</option></select></div></div><div class="setrow"><div class="grow"><b>Field order</b><span class="sub" style="font-size:.84em">Sorts the cards on your and the CPU's Field on screen only (the game order is unchanged). As played keeps each card in the slot it took.</span></div><div class="ctl"><select id="set-fieldsort" class="in" aria-label="Field order"><option value="off">As played</option><option value="cost">By cost</option><option value="type">By type</option><option value="both">Cost, then type</option></select></div></div><div class="setrow"><div class="grow"><b>Style</b><span class="sub" style="font-size:.84em">How the CPU weighs attacks, blocks and plays (balanced is the default).</span></div><div class="ctl"><select id="set-cpu" class="in" aria-label="CPU style"></select></div></div><div class="setrow"><div class="grow"><b>Server URL</b><span class="sub" style="font-size:.84em">Base address of the Aeterna server (http, no trailing slash). Leave empty to use this page's own address when the server serves it; Online rooms play Standard.</span></div><div class="ctl"><input id="set-online-url" aria-label="Online server URL" class="in" type="url" placeholder="http://localhost:8080" autocomplete="off" spellcheck="false"></div></div></section>
         <section class="set-card" id="set-s-sound" aria-label="Animation And Sound" hidden><div class="setrow"><div class="grow"><b>Animations</b><span class="sub" style="font-size:.84em">Attack beam, Life shatter and other short battle cues. Reduced keeps only fades. Auto follows the device's reduced-motion setting.</span></div><div class="ctl"><select id="set-anim" class="in" aria-label="Animations"><option value="auto">Auto (device)</option><option value="full">Full</option><option value="reduced">Reduced</option><option value="off">Off</option></select></div></div><div class="setrow"><div class="grow"><b>Sound effects</b><span class="sub" style="font-size:.84em">Short synthesized sounds for attacks, hits, summons and draws (no audio files).</span></div><div class="ctl"><select id="set-sound" class="in" aria-label="Sound"><option value="off">Off</option><option value="on">On</option></select></div></div></section>
         <section class="set-card" id="set-s-access" aria-label="Accessibility" hidden><div class="setrow"><div class="grow"><b>Long-press for card info</b><span class="sub" style="font-size:.84em">Deck builder on a touch screen: hold a card to read it instead of adding it.</span></div><div class="ctl"><select id="set-lp" class="in" aria-label="Long-press for card info"><option value="on">On</option><option value="off">Off</option></select></div></div><div class="setrow"><div class="grow"><b>Text size</b><span class="sub" style="font-size:.84em">Bigger text on the menu screens (Home, Decks, Library, Settings).</span></div><div class="ctl"><select id="set-ts" class="in" aria-label="Text size"><option value="small">Small</option><option value="normal">Medium</option><option value="large">Large</option><option value="larger">Extra large</option></select></div></div><div class="setrow"><div class="grow"><b>Colour-blind markers</b><span class="sub" style="font-size:.84em">Adds a shape to each card colour so colours are never the only signal.</span></div><div class="ctl"><select id="set-cb" class="in" aria-label="Colour-blind markers"><option value="off">Off</option><option value="on">On</option></select></div></div><div class="setrow"><div class="grow"><b>High contrast edges</b><span class="sub" style="font-size:.84em">Thicker card borders and focus rings.</span></div><div class="ctl"><select id="set-hc" class="in" aria-label="High contrast edges"><option value="off">Off</option><option value="on">On</option></select></div></div><div class="setrow"><div class="grow"><b>Keyboard shortcuts</b><span class="sub" style="font-size:.84em">Also opens with the ? key.</span></div><div class="ctl"><button class="btn sm" data-a="shortcuts">Show list</button></div></div></section>
         <section class="set-card" id="set-s-data" aria-label="Cards And Saved Data" hidden><div class="setrow"><div class="grow"><b>Your card images</b><span class="sub" style="font-size:.84em"><span id="set-imgs">Pictures you add in the Library. They stay on this device.</span></span></div><div class="ctl"><button class="btn sm" data-a="go-lib">Open Library</button></div></div><div class="setrow"><div class="grow"><b>Download all card pictures</b><span class="sub" style="font-size:.84em" id="set-dl-st" role="status">Saves every card's picture on this device so the art also works offline. Needs the picture server and some storage space (several hundred MB); you can stop and continue later.</span><progress id="set-dl-bar" value="0" max="1" hidden style="width:100%;height:8px;margin-top:6px"></progress></div><div class="ctl"><button class="btn sm" id="set-dl" data-a="set-dlimgs">Download</button></div></div><div class="setrow"><div class="grow"><b>Reset settings</b><span class="sub" style="font-size:.84em">Decks, imported cards, images and settings stay in this browser only. Reset puts speed, sound, CPU deck and CPU style back to the defaults.</span></div><div class="ctl"><button class="btn sm dng" data-a="set-reset">Reset</button></div></div></section>
@@ -2880,6 +2881,7 @@ html.layout-mobile .rs .rs-big{font-size:min(calc(34px*var(--t,1)),5.5vw)}
     </section>
     <section class="set-card" id="onl-account-card" aria-labelledby="onl-account-h"><h2 id="onl-account-h">ACCOUNT</h2><div id="onl-account" class="onl-account"></div></section>
     <h2 class="ae-sec"><span>MATCH</span></h2>
+    <section class="set-card" id="onl-rejoin" aria-label="Match in progress" hidden><div class="srow"><div class="tx"><b>Match in progress</b><span>You left the page during an online match. Come back before the seat is given up.</span></div><button class="ae-ghost" data-a="onl-rejoin">REJOIN</button></div></section>
     <div class="pl-modes">
       <button class="menu-btn primary ae-mode" data-a="onl-quick"><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span><span class="tx"><b>QUICK MATCH</b><span>Play vs the server bot in a fresh room</span></span><span class="chev" aria-hidden="true">›</span></button>
     </div>
@@ -16136,13 +16138,13 @@ function playGo() { if (randOn()) startRandomDeck(PLAY_MODE === 'watch'); else i
 function renderPlay() {
   if (typeof document === 'undefined' || !$('pl-style')) return;
   const vsCpu = ['cpu', 'tag', 'gauntlet', 'run', 'puzzle'].includes(PLAY_MODE);      // owner 2026-11-13: Opponent row, then a separate mode / extra-rules row for vs CPU
-  playChips('pl-mode', [['cpu', 'vs CPU'], ['online', 'vs Bot'], ['watch', 'CPU vs CPU']], vsCpu ? 'cpu' : PLAY_MODE, 'play-opp');
+  playChips('pl-mode', [['cpu', 'vs CPU'], ['online', 'Online'], ['watch', 'CPU vs CPU']], vsCpu ? 'cpu' : PLAY_MODE, 'play-opp');
   playChips('pl-rule', [['cpu', 'Single match'], ['tag', 'Best of 3 (Tag Battle)'], ['gauntlet', 'Gauntlet'], ['run', 'Run (Draft)'], ['puzzle', 'Daily puzzle']], PLAY_MODE, 'play-mode');
   const rw = $('pl-rule-w'); if (rw) rw.hidden = !vsCpu;
   const sl = SLOTS[ACTIVE_SLOT], prof = SETTINGS.cpuRandom ? 'random' : cpuProfileName(null), lvl = SETTINGS.cpuLevel || 'normal', first = SETTINGS.firstTurn || 'coin';
   $('pl-stats').innerHTML = `<span><b>${HISTORY.length}</b> matches played</span>`;
   const sty = PLAY_STYLES.find(x => x[0] === prof) || PLAY_STYLES[0];
-  $('pl-sum').innerHTML = [['Deck', randOn() ? 'Random legal deck' : PLAY_MODE === 'puzzle' ? 'Puzzle board' : PLAY_MODE === 'run' ? 'Run deck' : PLAY_MODE === 'tag' ? (TAG_SEL.length ? TAG_SEL.map(i => SLOTS[i].name).join(' + ') : 'Pick two decks') : sl ? sl.name : 'Deck'], ['Opponent', PLAY_MODE === 'watch' ? 'CPU vs CPU' : PLAY_MODE === 'online' ? 'Server bot' : PLAY_MODE === 'tag' ? 'Tag Battle · first to 2' : PLAY_MODE === 'run' ? GAUNTLET[(runLoad().run || { stage: 0 }).stage].n : PLAY_MODE === 'gauntlet' ? GAUNTLET[Math.min(gauntletLoad().next, GAUNTLET.length - 1)].n : sty[1] + ' CPU · ' + cap(lvl)], ['Format', fmtTitle()], ['First Turn', (PLAY_FIRST.find(x => x[0] === first) || PLAY_FIRST[0])[1]], ['Speed', cap(SETTINGS.speed)]].map(([k, v]) => `<div class="sbox"><span>${k}</span><b>${esc(v)}</b></div>`).join('');
+  $('pl-sum').innerHTML = [['Deck', randOn() ? 'Random legal deck' : PLAY_MODE === 'puzzle' ? 'Puzzle board' : PLAY_MODE === 'run' ? 'Run deck' : PLAY_MODE === 'tag' ? (TAG_SEL.length ? TAG_SEL.map(i => SLOTS[i].name).join(' + ') : 'Pick two decks') : sl ? sl.name : 'Deck'], ['Opponent', PLAY_MODE === 'watch' ? 'CPU vs CPU' : PLAY_MODE === 'online' ? 'Online: a friend or the bot' : PLAY_MODE === 'tag' ? 'Tag Battle · first to 2' : PLAY_MODE === 'run' ? GAUNTLET[(runLoad().run || { stage: 0 }).stage].n : PLAY_MODE === 'gauntlet' ? GAUNTLET[Math.min(gauntletLoad().next, GAUNTLET.length - 1)].n : sty[1] + ' CPU · ' + cap(lvl)], ['Format', fmtTitle()], ['First Turn', (PLAY_FIRST.find(x => x[0] === first) || PLAY_FIRST[0])[1]], ['Speed', cap(SETTINGS.speed)]].map(([k, v]) => `<div class="sbox"><span>${k}</span><b>${esc(v)}</b></div>`).join('');
   $('play-decks').innerHTML = SLOTS.map((x, i) => { if (!dkListed(i)) return ''; const t = deckTotal(x.cards), ok = t && validateDeck(x.cards, FORMAT).ok, top = dkCover(x.cards, x.key || null, x.cover)[0];      // the same cover as the My decks tile (chosen cover, Key Card, key Nexus, most played)
     return `<button class="dbox${(PLAY_MODE === 'tag' ? TAG_SEL.includes(i) : !randOn() && i === ACTIVE_SLOT) ? ' on' : ''}" data-a="play-slot" data-v="${i}" aria-pressed="${PLAY_MODE === 'tag' ? TAG_SEL.includes(i) : !randOn() && i === ACTIVE_SLOT}">${top ? cardFaceHTML(CARDS[top], false) : '<div class="cf"></div>'}<b>${esc(x.name)}</b><small>${t}/40 · ${t ? (ok ? 'legal' : 'not ready') : 'empty'}</small></button>`; }).join('');
   $('pl-style').innerHTML = PLAY_STYLES.map(([v, l, d]) => `<button class="opt${v === prof ? ' on' : ''}" data-a="play-style" data-v="${v}" aria-pressed="${v === prof}"><span><b>${l}</b><span>${d}</span></span></button>`).join('');
@@ -16854,7 +16856,7 @@ function renderRecipe() {
      add/remove on the field. Accel, Contract Advent, Manifest and effect activations are the M8 follow-ups (the
      server would accept them too; they are only absent from this menu).
    --------------------------------------------------------------------- */
-const ONL_DEF = { sock: null, room: null, token: null, seat: null, want: 'player', pvp: false, frame: null, over: false, myTurn: false, decision: null, pick: null, connecting: false };
+const ONL_DEF = { sock: null, room: null, token: null, seat: null, want: 'player', pvp: false, frame: null, over: false, myTurn: false, decision: null, pick: null, connecting: false, base: null, names: null, peerGone: false, said: '', lostAt: 0, tries: 0, heard: 0, timer: null, watch: null };
 /** 2026-11-29 (Aegis parity P1): the board always draws "me" at the bottom as the `player` side. A seat-2 frame arrives from the engine's own point of view
  *  (me = `opponent`), so it is mirrored here once: the sides swap, `a` (active seat) and `w` (winner) follow. The seat-1 view is returned unchanged. */
 function onlineViewFrame(fr, seat) {
@@ -16932,13 +16934,19 @@ function onlineFieldArea(p, isPlayer) {
   const body = `<div class="fc-body ${isPlayer ? '' : 'mir'}">${burstArea}<div class="fc-main">${oppHand}${rows}</div>${soulArea}</div>`;
   return `<div class="field-container-dual ${isPlayer ? 'side-you' : 'side-cpu'}">${isPlayer ? body + stats : stats + body}</div>`;
 }
-function renderOnlineStatus(text) {
+function renderOnlineStatus(text, more) {
   const app = $('app'); if (!app) return;
-  app.innerHTML = `<div class="online-status"><div class="os-box">${esc(text)}</div></div>`;
+  app.innerHTML = `<div class="online-status"><div class="os-box">${esc(text)}${more || ''}</div></div>`;
 }
+const onlineInvite = () => location.href.split('#')[0] + '#room=' + encodeURIComponent(ON.room || '');
 function renderOnline() {
   const app = $('app'); if (!app) return;
-  if (!ON.frame) { renderOnlineStatus(ON.connecting ? 'Connecting to the server…' : ON.pvp ? `Waiting for the other player. Room code: ${ON.room}` : 'Waiting for the match…'); return; }
+  if (!ON.frame) {
+    const wait = ON.pvp && !ON.connecting && !ON.lostAt;
+    renderOnlineStatus(ON.lostAt ? 'Connection lost. Reconnecting…' : ON.connecting ? 'Connecting to the server…' : ON.pvp ? `Waiting for the other player. Room code: ${ON.room}` : 'Waiting for the match…',
+      `<div class="set-acts">${wait ? '<button class="ae-ghost" data-a="onl-invite">COPY INVITE LINK</button>' : ''}<button class="ae-ghost" data-a="oleave">CANCEL</button></div>`);
+    return;
+  }
   const f = ON.frame, P = f.p.player, O = f.p.opponent;
   const cpuTurn = f.a !== 'player';
   const nextOff = !ON.myTurn || f.over;
@@ -16969,7 +16977,7 @@ function renderOnline() {
           <div class="phase-steps-container" data-scroll="phase"><div class="phase-steps">${stepChips}</div></div>
           <div class="next-btn-wrapper"><button class="inline-next-btn" data-a="onext" aria-label="Next step" ${nextOff ? 'disabled' : ''}><span class="ic">▶</span><span class="tx">NEXT</span></button></div>
         </div>
-        <div class="control-log-row" title="Last game log line">${esc(f.last || '')}</div>
+        <div class="control-log-row" title="Last game log line">${esc(ON.lostAt ? 'Connection lost. Reconnecting…' : ON.peerGone ? 'Your opponent lost the connection. They lose the match if they are not back in 90 seconds.' : ON.said || f.last || '')}</div>
         <div class="step-warn" role="status" aria-live="polite"${STEP_WARN && Date.now() - STEP_WARN.at < 2200 ? '' : ' hidden'}><b>ILLEGAL MOVE</b><span class="sw-t">${STEP_WARN ? esc(STEP_WARN.text) : ''}</span></div>
       </div>
       <div class="half-field">
@@ -16995,16 +17003,19 @@ function renderOnline() {
 
 /* ---------- decisions ---------- */
 function onlineSend(msg) { if (ON.sock && ON.sock.readyState === 1) ON.sock.send(JSON.stringify(msg)); }
-function onlineIntent(it) { ON.myTurn = false; renderOnline(); onlineSend({ t: 'answer', v: it }); }
+function onlineIntent(it) { ON.myTurn = false; ON.decision = null; renderOnline(); onlineSend({ t: 'answer', v: it }); }
+/** Answer a decision once, and only while it is still the open one: a dialog closed by a lost connection or a time-out answers nothing. */
+function onlineAnswer(d, v) { if (ON.decision !== d) return; ON.decision = null; onlineSend({ t: 'answer', v: v === undefined ? null : v }); }
 async function onlineDecide(d) {
-  ON.decision = d; ON.myTurn = d.kind === 'action'; renderOnline();
+  if (MODAL && ON.decision && ON.decision.kind !== 'action') onlineDropAsk();
+  ON.decision = d; ON.myTurn = d.kind === 'action'; if (ON.myTurn) ON.said = ''; renderOnline();
   if (ONL_AUTO) { onlineSend({ t: 'answer', cpu: true }); return; }   // tests: the server's own CPU policy answers every decision
   if (d.kind === 'choice') {
     const v = await modal({ title: d.title, html: choiceHTML(d), buttons: d.buttons, wide: d.wide });
-    onlineSend({ t: 'answer', v: v === undefined ? null : v });
+    onlineAnswer(d, v);
   } else if (d.kind === 'info') {
     await modal({ title: d.title, html: d.html, buttons: [{ label: 'Close', cls: 'cancel', value: null }] });
-    onlineSend({ t: 'answer', v: null });
+    onlineAnswer(d, null);
   } else if (d.kind === 'pick') await onlinePick(d);
   else if (d.kind === 'payment') await onlinePayment(d);
 }
@@ -17037,9 +17048,10 @@ function onlinePick(d) {
     renderOnline();
     aeStrip(/\bblock\b/i.test(d.text || '') && /attacks/.test(d.text || '') ? 'BLOCK?' : null);
   }).then(v => {
+    if (ON.pick) return;                                       // a newer pick already took over the bar
     document.documentElement.classList.remove('picking'); $('pick-bar').classList.remove('active'); aeStrip(null);
-    ON.pick = null; renderOnline();
-    onlineSend({ t: 'answer', v: v === undefined ? null : v });
+    if (ON.frame) renderOnline();
+    onlineAnswer(d, v);
   });
 }
 function clearOnlinePick() { const p = ON.pick; if (p) { ON.pick = null; p.res(null); } }
@@ -17051,7 +17063,7 @@ function onlinePickButton(i) {
 /** The payment plan dialog: Reserve, spare field cores and the Soul Core; the answer is the engine plan {reserve, by, rsoul?, fsoul?}. */
 async function onlinePayment(d) {
   const card = CARDS[d.card] || { name: String(d.card) }, c = Number(d.cost), L = Number(d.L || 0);
-  const p = ON.frame && ON.frame.p.player; if (!p) { onlineSend({ t: 'answer', v: null }); return; }
+  const p = ON.frame && ON.frame.p.player; if (!p) { onlineAnswer(d, null); return; }
   const fields = p.spirits.concat(p.nexus);
   const src = [{ key: 'reserve', label: 'Reserve', max: Math.max(0, p.res) }];
   for (const f of fields) {
@@ -17070,7 +17082,7 @@ async function onlinePayment(d) {
   };
   const cfg = Object.assign({ title: `Pay for ${card.name}`, src, sel, cost: c, total, build }, build());
   const v = await modal(cfg);
-  if (v !== 'ok') { onlineSend({ t: 'answer', v: null }); return; }
+  if (v !== 'ok') { onlineAnswer(d, null); return; }
   const plan = { reserve: sel.reserve || 0, by: {} };
   src.forEach(s => {
     if (!(sel[s.key] > 0)) return;
@@ -17078,7 +17090,7 @@ async function onlinePayment(d) {
     else if (s.key.startsWith('fsoul:')) plan.fsoul = Number(s.key.slice(6));
     else if (s.key.startsWith('f:')) plan.by[Number(s.key.slice(2))] = sel[s.key];
   });
-  onlineSend({ t: 'answer', v: plan });
+  onlineAnswer(d, plan);
 }
 function onlinePayButton(v) {
   const i = v.indexOf(':'), idx = Number(v.slice(0, i)), op = v.slice(i + 1);
@@ -17181,54 +17193,122 @@ function onlineLog() {
 }
 
 /* ---------- lifecycle ---------- */
+/* 2026-12-25: a phone that locks or changes network drops the socket. The seat token brings the player back to the same match: automatically while this page
+   is open, or with REJOIN in the lobby after a reload. The server keeps a dropped player's seat for 90 seconds in a match of two people. */
+const ONL_KEY = 'bse.online', ONL_RETRY_MS = 80000, ONL_SILENT_MS = 50000;      // the server speaks every 20 seconds
+function onlineSaved() {
+  try { const s = JSON.parse(localStorage.getItem(ONL_KEY)); return s && s.token && Date.now() - s.at < 10 * 60000 ? s : null; } catch (e) { return null; }
+}
+function onlineKeep(on) {
+  try { if (on) localStorage.setItem(ONL_KEY, JSON.stringify({ base: ON.base, room: ON.room, token: ON.token, seat: ON.seat, pvp: ON.pvp, at: Date.now() })); else localStorage.removeItem(ONL_KEY); } catch (e) { /* blocked: no rejoin after a reload */ }
+}
+/** Close what still waits for an answer; the server sends the open decision again after a rejoin. */
+function onlineDropAsk() {
+  const had = ON.decision; ON.decision = null; ON.myTurn = false;
+  clearOnlinePick();
+  if (had && had.kind !== 'action' && MODAL) closeModal(null);
+}
 function onlineDisconnect() {
   const s = ON.sock; ON.sock = null;
+  clearInterval(ON.watch); clearTimeout(ON.timer);
   if (s) try { s.onclose = null; s.close(); } catch (e) { /* already closed */ }
-  clearOnlinePick();
+  onlineDropAsk();
   hideLoading();
   ON = Object.assign({}, ONL_DEF);
 }
-async function onlineFail(msg) {
-  onlineDisconnect();
-  switchView('view-lobby'); renderLobby();
-  await uiInfo('Online', `The online match ended: ${esc(msg)}`);
+/** Leave on purpose: tell the server, so the other player does not wait. */
+function onlineLeave() {
+  onlineSend({ t: 'leave' }); onlineKeep(false);
+  onlineDisconnect(); switchView('view-online');
 }
+async function onlineLeaveAsk() {
+  if (ON.pvp && ON.frame && !ON.over) {
+    const v = await modal({ uiOnly: true, title: 'Leave the match?', html: 'Your opponent wins if you leave now.', buttons: [{ label: 'Keep playing', cls: 'primary', value: null }, { label: 'Leave', cls: 'cancel', value: 'leave' }] });
+    if (v !== 'leave') return;
+  }
+  onlineLeave();
+}
+async function onlineFail(msg) {
+  onlineKeep(false);
+  onlineDisconnect();
+  switchView('view-online');
+  await uiInfo('Online', esc(msg));
+}
+/** The next room code of a rematch: both players get the same one, each keeps the seat. */
+const onlineNextRoom = room => { const m = /^(.*)-R(\d+)$/.exec(room); return (m ? m[1] : room).slice(0, 19) + '-R' + (m ? Number(m[2]) + 1 : 2); };
 function onlineOver(summary) {
-  const youWon = summary && summary.winner === onlineMe();
-  const turns = summary && summary.turn != null ? ` in ${summary.turn} turn${summary.turn === 1 ? '' : 's'}` : '';
-  modal({ uiOnly: true, title: youWon ? '🏆 VICTORY' : '💀 DEFEAT', html: `The match ended${turns}.`, buttons: [
-    { label: 'Rematch', cls: 'primary', value: 'again' }, { label: 'Back to Lobby', cls: 'cancel', value: 'lobby' }]
+  const s = summary || {}, youWon = s.winner === onlineMe(), pvp = ON.pvp, room = ON.room, seat = onlineMe();
+  const who = pvp && ON.names ? esc(ON.names[seat === 'player' ? 'opponent' : 'player'] || '') : '';
+  const turns = s.turn != null ? ` in ${s.turn} turn${s.turn === 1 ? '' : 's'}` : '';
+  const how = s.forfeit ? (youWon ? 'Your opponent left the match.' : 'You were away too long.') : `The match${who ? ' against ' + who : ''} ended${turns}.`;
+  onlineKeep(false); onlineDropAsk();
+  modal({ uiOnly: true, title: youWon ? '🏆 VICTORY' : s.winner ? '💀 DEFEAT' : 'MATCH OVER', html: how, buttons: (s.forfeit ? [] : [{ label: 'Rematch', cls: 'primary', value: 'again' }]).concat([{ label: 'Back to Lobby', cls: 'cancel', value: 'lobby' }])
   }).then(v => {
-    const again = v === 'again';
     onlineDisconnect();
-    switchView('view-lobby'); renderLobby();
-    if (again) onlineStart();
+    switchView('view-online');
+    if (v === 'again') onlineStart(pvp ? onlineNextRoom(room) : undefined, pvp ? { pvp: true, seat } : undefined);
   });
 }
 function onlineMsg(m) {
+  ON.heard = Date.now();
   switch (m && m.t) {
-    case 'welcome': ON.token = m.token; ON.seat = m.seat; if (ON.pvp && !ON.frame) { ON.connecting = false; renderOnline(); } break;      // a friend room waits for the second seat: no frame yet, so show the room code
+    case 'welcome': ON.token = m.token; ON.seat = m.seat; ON.lostAt = 0; ON.tries = 0; onlineKeep(true); if (ON.pvp && !ON.frame) { ON.connecting = false; renderOnline(); } break;      // a friend room waits for the second seat: no frame yet, so show the room code
     case 'view': ON.frame = onlineViewFrame(m.frame, ON.seat); ON.connecting = false; renderOnline(); break;
+    case 'names': ON.names = m; break;
+    case 'peer': if (m.seat !== onlineMe()) { ON.peerGone = !m.on; renderOnline(); } break;
     case 'decide': onlineDecide(m.d); break;
     case 'acted': if (!m.ok && !ON.over && m.seat === onlineMe()) { stepWarn(REFUSALS[m.why] || 'Illegal move', (ON.frame || {}).st || 0); renderOnline(); } break;
     case 'over': ON.over = true; ON.myTurn = false; onlineOver(m.summary); break;
-    case 'note': break;                                          // a decision timed out and the bot answered it; nothing to show
-    case 'error': onlineFail(m.message || 'server error'); break;
+    case 'note': onlineDropAsk(); ON.said = 'Your time ran out, so the computer answered for you.'; renderOnline(); break;
+    case 'ping': onlineSend({ t: 'pong' }); break;
+    case 'error': if (m.fatal || !ON.frame || ON.lostAt) onlineFail(m.message || 'server error'); break;      // during a match an error only means that a late answer was not used
   }
 }
+function onlineOpen() {
+  let sock;
+  try { sock = new WebSocket(ON.base); } catch (e) { onlineFail('WebSocket is not available: ' + e.message); return; }
+  ON.sock = sock; ON.heard = Date.now();
+  sock.onopen = () => {
+    hideLoading();
+    sock.send(JSON.stringify({ t: 'join', room: ON.room, seat: ON.want, mode: ON.pvp ? 'pvp' : undefined, token: ON.token || undefined, deck: PLAYER_DECK, key: (SLOTS[ACTIVE_SLOT] && SLOTS[ACTIVE_SLOT].key) || null }));
+  };
+  sock.onmessage = ev => { if (ON.sock !== sock) return; let m = null; try { m = JSON.parse(String(ev.data)); } catch (e) { return; } onlineMsg(m); };
+  sock.onerror = () => { /* the onclose follows */ };
+  sock.onclose = () => { if (ON.sock === sock) onlineLost(); };
+}
+/** The socket is gone: come back with the seat token, more slowly each time, until the seat is lost. */
+function onlineLost() {
+  const s = ON.sock; ON.sock = null;
+  if (s) try { s.onclose = null; s.close(); } catch (e) { /* already closed */ }
+  if (ON.over) return;
+  if (!ON.token) { onlineFail('The server does not answer. It may be waking up: try again in a minute.'); return; }
+  ON.lostAt = ON.lostAt || Date.now();
+  if (Date.now() - ON.lostAt > ONL_RETRY_MS) { onlineFail('The connection was lost and could not be restored.'); return; }
+  onlineDropAsk(); renderOnline();
+  clearTimeout(ON.timer); ON.timer = setTimeout(onlineOpen, Math.min(5000, 500 * 2 ** ON.tries++));
+}
+/** Every few seconds, and when the page is shown again: a socket that has been silent too long is dead even if the browser has not noticed. */
+function onlineCheck() {
+  if (ON.sock && ON.token && !ON.over && Date.now() - ON.heard > ONL_SILENT_MS) onlineLost();
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { onlineCheck(); if (ON.lostAt && !ON.sock) { ON.tries = 0; ON.lostAt = Date.now(); onlineLost(); } } });
 function connectOnline(base, roomId, o) {
   onlineDisconnect();
-  ON = Object.assign({}, ONL_DEF, { room: roomId, connecting: true, pvp: !!(o && o.pvp), want: (o && o.seat) || 'player' });
+  ON = Object.assign({}, ONL_DEF, { base, room: roomId, connecting: true, pvp: !!(o && o.pvp), want: (o && o.seat) || 'player', token: (o && o.token) || null });
+  ON.watch = setInterval(onlineCheck, 5000);
   showLoading('Connecting');                                   // onlineDisconnect above hid it; hideLoading on open or fail
   switchView('view-playmat');
   renderOnlineStatus('Connecting to the server…');
-  let sock;
-  try { sock = new WebSocket(base); } catch (e) { onlineFail('WebSocket is not available: ' + e.message); return; }
-  ON.sock = sock;
-  sock.onopen = () => { hideLoading(); sock.send(JSON.stringify({ t: 'join', room: ON.room, seat: ON.want, mode: ON.pvp ? 'pvp' : undefined, deck: PLAYER_DECK, key: (SLOTS[ACTIVE_SLOT] && SLOTS[ACTIVE_SLOT].key) || null })); };
-  sock.onmessage = ev => { let m = null; try { m = JSON.parse(String(ev.data)); } catch (e) { return; } onlineMsg(m); };
-  sock.onerror = () => { /* the onclose follows */ };
-  sock.onclose = () => { if (ON.sock === sock && !ON.over && !ON.connecting) onlineFail('the connection closed'); else if (ON.sock === sock && ON.connecting) onlineFail('the server is unreachable'); };
+  onlineOpen();
+}
+function onlineRejoin() {
+  const s = onlineSaved(); if (!s) { renderOnlineLobby(); return; }
+  SESSION++; clearPick(); closeModal(null); G = null;
+  connectOnline(s.base, s.room, { pvp: s.pvp, seat: s.seat, token: s.token });
+}
+function onlineClosedText() {
+  return /^https?:\/\/(localhost|127\.0\.0\.1)(:|$)/.test(onlineOrigin() || '') ? 'The server is unreachable. Start it with node apps/server/src/serve.mjs, or set a Server URL in Settings.'
+    : 'Online play does not answer right now. If the server was asleep, it needs about a minute to wake up: try again shortly.';
 }
 /** The http origin the online client talks to: SETTINGS.onlineUrl when set, else the page's own origin; null when the
  *  page is opened as a file. The lobby (13j-online-lobby.js) reuses it for /api/config, /api/me and the sign-in flow. */
@@ -17256,8 +17336,10 @@ async function onlineStart(code, o) {
   showLoading('Connecting');                                   // owner 2026-11-15: the loading screen covers the server wait
   try {
     const r = await fetch(origin.replace(/\/+$/, '') + '/api/config', { cache: 'no-store' });
-    if (r.ok) { const j = await r.json(); if (j && j.wsUrl) base = j.wsUrl; }
-  } catch (e) { /* offline or blocked: keep the derived endpoint */ }
+    const j = r.ok ? await r.json() : null;
+    if (!j || !j.ok) { hideLoading(); await uiInfo('Online', onlineClosedText()); return; }
+    if (j.wsUrl) base = j.wsUrl;
+  } catch (e) { hideLoading(); await uiInfo('Online', onlineClosedText()); return; }
   SESSION++; clearPick(); closeModal(null); G = null;
   connectOnline(base, code || onlineRoomCode(), o);
 }
@@ -17265,7 +17347,7 @@ async function onlineStart(code, o) {
    sorts before it), so the hooks attach on a microtask, once the whole script has finished running. */
 Promise.resolve().then(() => {
   if (window.BS) Object.assign(window.BS, {
-    onlineStart, onlineOrigin, onlineWsBase, onlineAvailable,
+    onlineStart, onlineRejoin, onlineLost, onlineSaved, onlineOrigin, onlineWsBase, onlineAvailable,
     online: () => ON,
     onlineAuto: on => { ONL_AUTO = !!on; return ONL_AUTO; }
   });
@@ -17313,7 +17395,7 @@ async function downloadAllImages(report) {
    - Quick match: onlineStart() joins a fresh room (auto code).
    - Private room: onlineStart(code) joins (or creates) that code - the room id is the shareable code.
    - Account: optional for casual play; magic-link sign-in (the server returns the link when no mailer runs),
-     Discord when the server configured it, and sign-out.
+     Google or Discord when the server configured it, rename, delete, and sign-out.
    --------------------------------------------------------------------- */
 let ONL_CFG = { wsUrl: null, discord: false, serverOk: false, checked: false };
 let ONL_ACCOUNT = null;
@@ -17324,7 +17406,7 @@ async function onlConfig() {
   if (!origin) { ONL_CFG = { wsUrl: null, discord: false, serverOk: false, checked: true, unreachable: true }; return ONL_CFG; }
   try {
     const r = await fetch(origin.replace(/\/+$/, '') + '/api/config', { cache: 'no-store' });
-    if (r.ok) { const j = await r.json(); ONL_CFG = { wsUrl: j.wsUrl || null, discord: !!j.discord, serverOk: true, checked: true }; }
+    if (r.ok) { const j = await r.json(); ONL_CFG = { wsUrl: j.wsUrl || null, discord: !!j.discord, google: !!j.google, email: !!j.email, serverOk: true, checked: true }; }
     else ONL_CFG = { wsUrl: null, discord: false, serverOk: false, checked: true };
   } catch (e) { ONL_CFG = { wsUrl: null, discord: false, serverOk: false, checked: true, unreachable: true }; }
   return ONL_CFG;
@@ -17342,15 +17424,17 @@ async function onlAccount() {
 /** The account panel HTML for the current server/account state. */
 function onlAccountHTML() {
   if (!ONL_CFG.serverOk) {
-    return `<div class="empty-note">${onlineOrigin() ? 'The server is unreachable — account sign-in needs the server.' : 'Run <code>node apps/server/src/serve.mjs</code> to use online play and accounts.'}</div>`;
+    return `<div class="empty-note">${onlineOrigin() ? esc(onlineClosedText()) : 'Run <code>node apps/server/src/serve.mjs</code> to use online play and accounts.'}</div>`;
   }
+  const msg = '<div id="onl-account-msg" class="lib-msg" role="status"></div>', privacy = '<a href="privacy.html" target="_blank" rel="noopener">Privacy</a>';
   if (ONL_ACCOUNT) {
-    return `<div class="srow"><div class="tx"><b>Signed in</b><span>${esc(ONL_ACCOUNT.displayName || ONL_ACCOUNT.email)}${ONL_ACCOUNT.email ? ' · ' + esc(ONL_ACCOUNT.email) : ''}</span></div><button class="ae-ghost" data-a="onl-logout">SIGN OUT</button></div>`;
+    return `<div class="srow"><div class="tx"><b>Signed in</b><span>${esc(ONL_ACCOUNT.displayName || ONL_ACCOUNT.email)}${ONL_ACCOUNT.email ? ' · ' + esc(ONL_ACCOUNT.email) : ''}</span></div><button class="ae-ghost" data-a="onl-logout">SIGN OUT</button></div>
+    <div class="srow"><div class="tx"><b>Player name</b><span>The name other players see. 1 to 24 characters.</span></div><span class="set-acts"><input id="onl-name" aria-label="Player name" class="sel" maxlength="24" value="${esc(ONL_ACCOUNT.displayName || '')}" autocomplete="off" spellcheck="false"><button class="ae-ghost" data-a="onl-rename">SAVE</button></span></div>
+    <div class="srow"><div class="tx"><b>Delete account</b><span>Removes your account and sign-ins from the server. Decks on this device stay. ${privacy}</span></div><button class="ae-ghost" data-a="onl-delete">DELETE</button></div>${msg}`;
   }
-  const discordBtn = ONL_CFG.discord ? `<button class="ae-ghost" data-a="onl-discord">CONTINUE WITH DISCORD</button>` : '';
-  return `<div class="srow"><div class="tx"><b>Not signed in</b><span>Optional for casual play. A one-time link signs you in — no password.</span></div></div>
-    <div class="srow"><input id="onl-email" aria-label="Email address" class="sel" type="email" placeholder="you@example.com" autocomplete="off" spellcheck="false"><button class="ae-ghost" data-a="onl-login">EMAIL ME A SIGN-IN LINK</button>${discordBtn}</div>
-    <div id="onl-account-msg" class="lib-msg" role="status"></div>`;
+  const btns = (ONL_CFG.google ? '<button class="ae-ghost" data-a="onl-google">CONTINUE WITH GOOGLE</button>' : '') + (ONL_CFG.discord ? '<button class="ae-ghost" data-a="onl-discord">CONTINUE WITH DISCORD</button>' : '');
+  return `<div class="srow"><div class="tx"><b>Not signed in</b><span>Optional: you can play as a guest. The first sign-in creates your account, without a password. ${privacy}</span></div>${btns ? `<span class="set-acts">${btns}</span>` : ''}</div>
+    ${ONL_CFG.email ? '<div class="srow"><input id="onl-email" aria-label="Email address" class="sel" type="email" placeholder="you@example.com" autocomplete="off" spellcheck="false"><button class="ae-ghost" data-a="onl-login">EMAIL ME A SIGN-IN LINK</button></div>' : ''}${msg}`;
 }
 /** Render the whole online lobby: the deck line, the server reachability and the account panel. */
 async function renderOnlineLobby() {
@@ -17361,12 +17445,13 @@ async function renderOnlineLobby() {
     el.textContent = v.ok ? `Your deck: ${deckTotal(PLAYER_DECK)} cards · legal in ${fmtName('standard')}` : `Your deck is not legal in Standard: ${errSummary(v)}`;
   }
   const acc = $('onl-account'); if (acc) acc.innerHTML = '<div class="empty-note">Loading…</div>';
-  const srv = $('onl-server'); if (srv) srv.textContent = 'Checking the server…';
+  const rj = $('onl-rejoin'); if (rj) rj.hidden = !onlineSaved();
+  const srv = $('onl-server'); if (srv) srv.textContent = 'Checking the server… (it may need a minute to wake up)';
   await onlConfig();
   await onlAccount();
   if (srv) srv.textContent = ONL_CFG.serverOk
-    ? 'Reachable · ' + (ONL_CFG.wsUrl || 'WebSocket endpoint from /api/config')
-    : (onlineOrigin() ? 'Unreachable — start it with node apps/server/src/serve.mjs, or set a Server URL in Settings.' : 'Not available — the page is opened as a file.');
+    ? 'Reachable'
+    : (onlineOrigin() ? onlineClosedText() : 'Not available — the page is opened as a file.');
   if (acc) acc.innerHTML = onlAccountHTML();
 }
 
@@ -17405,10 +17490,39 @@ async function onlLogout() {
   await onlAccount();
   const acc = $('onl-account'); if (acc) acc.innerHTML = onlAccountHTML();
 }
-function onlDiscord() {
+function onlSignIn(provider) {
   const origin = onlineOrigin();
-  if (origin) location.href = origin.replace(/\/+$/, '') + '/api/login/discord';
+  if (origin) location.href = origin.replace(/\/+$/, '') + '/api/login/' + provider;
 }
+/** POST JSON as the signed-in player; the answer, or null with the reason in the panel. */
+async function onlPost(path, body) {
+  let err = 'The server is unreachable.';
+  try {
+    const r = await fetch(onlineOrigin().replace(/\/+$/, '') + path, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const j = await r.json(); if (r.ok) return j;
+    err = String(j.error || err).replace(/^accounts: /, '');
+  } catch (e) { /* the text above */ }
+  const m = $('onl-account-msg'); if (m) m.textContent = err;
+  return null;
+}
+async function onlRename() {
+  const j = await onlPost('/api/me', { displayName: String(($('onl-name') || {}).value || '') }); if (!j) return;
+  ONL_ACCOUNT = j.account; $('onl-account').innerHTML = onlAccountHTML(); $('onl-account-msg').textContent = 'Name saved.';
+}
+async function onlDelete() {
+  const v = await modal({ uiOnly: true, title: 'Delete your account?', html: 'This cannot be undone. Your decks on this device stay.', buttons: [{ label: 'Keep the account', cls: 'primary', value: null }, { label: 'Delete', cls: 'cancel', value: 'del' }] });
+  if (v !== 'del' || !await onlPost('/api/me/delete', {})) return;
+  ONL_ACCOUNT = null; $('onl-account').innerHTML = onlAccountHTML(); $('onl-account-msg').textContent = 'Your account was deleted.';
+}
+async function onlInvite(b) {
+  try { await navigator.clipboard.writeText(onlineInvite()); b.textContent = 'LINK COPIED'; } catch (e) { uiInfo('Invite link', `<div style="overflow-wrap:anywhere">${esc(onlineInvite())}</div>`); }
+}
+/* An invite link (#room=CODE) opens the lobby with the friend's code filled in; the player still presses JOIN. */
+setTimeout(() => {
+  const m = /^#room=([A-Za-z0-9-]{1,24})$/.exec(location.hash || ''); if (!m) return;
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* file URLs may refuse */ }
+  switchView('view-online'); $('onl-friend-code').value = m[1].toUpperCase(); $('onl-friend-code').focus();
+}, 400);
 /* expose hooks for the tests (16-events.js reassigns window.BS after this module loads). */
 Promise.resolve().then(() => {
   if (window.BS) Object.assign(window.BS, { renderOnlineLobby, onlConfig, onlAccount, onlineAccount: () => ONL_ACCOUNT });
@@ -20472,7 +20586,7 @@ document.addEventListener('click', e => {
   else if (a === 'onl-friend-join') onlFriendJoin();
   else if (a === 'onl-login') onlLogin();
   else if (a === 'onl-logout') onlLogout();
-  else if (a === 'onl-discord') onlDiscord();
+  else if (a === 'onl-discord') onlSignIn('discord');
   else if (a === 'onl-reload') renderOnlineLobby();
   else if (a === 'olog') onlineLog();                                        // v0.110.0 M8 part 3: the online game log
   else if (a === 'onext') onlineIntent({ type: 'next' });
@@ -20482,7 +20596,12 @@ document.addEventListener('click', e => {
   else if (a === 'ozone') onlineZoneMenu(v);
   else if (a === 'opk') onlinePickButton(Number(v));
   else if (a === 'opay') onlinePayButton(v);
-  else if (a === 'oleave') { onlineDisconnect(); switchView('view-lobby'); renderLobby(); }
+  else if (a === 'oleave') onlineLeaveAsk();
+  else if (a === 'onl-google') onlSignIn('google');
+  else if (a === 'onl-rename') onlRename();
+  else if (a === 'onl-delete') onlDelete();
+  else if (a === 'onl-rejoin') onlineRejoin();
+  else if (a === 'onl-invite') onlInvite(el);
   else if (a === 'resume-go') resumeGo();
   else if (a === 'backup-save') { const n = backupSave(); uiInfo('Backup', `Saved ${n} item${n === 1 ? '' : 's'}. Keep the file somewhere safe.`); }
   else if (!G) return;
@@ -20641,7 +20760,7 @@ function toggleFullscreen() {
   const place = () => {
     if (!view.classList.contains('active')) return;
     const rows = document.querySelectorAll('#app .field-row-wrapper [data-scroll^="player-"]');
-    const w = rows.length ? rows[rows.length - 1].closest('.field-row-wrapper') : null; if (!w) return;
+    const w = rows.length ? rows[rows.length - 1].closest('.field-row-wrapper') : null; b.style.visibility = w && G ? '' : 'hidden'; if (!w) return;      // an online board has no local effect list
     const r = w.getBoundingClientRect(), vr = view.getBoundingClientRect();
     b.style.right = 'auto'; b.style.bottom = 'auto';
     b.style.left = Math.max(0, r.right - vr.left - b.offsetWidth - 2) + 'px';   b.style.top = Math.max(0, r.bottom - vr.top - b.offsetHeight - 6) + 'px';

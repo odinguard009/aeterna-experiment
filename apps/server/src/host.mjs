@@ -110,7 +110,7 @@ export function newRoomHost(E, opts) {
     E.startNewGame({ seed: cfg.seed != null ? ((cfg.seed >>> 0) || 1) : undefined, deckA: A, deckB: B, noHistory: true, humanB: !!cfg.humanB, nameB: cfg.nameB, payMode: 'auto', keyA: cfg.keyA != null ? cfg.keyA : null, keyB: cfg.keyB != null ? cfg.keyB : null }).catch(e => {
       if (e === E.ABORT || H.over) return;                     // H.stop aborts the match on purpose: not a room error
       H.error = 'match threw: ' + (e && e.message ? e.message : String(e));
-      broadcast({ t: 'error', message: H.error });
+      broadcast({ t: 'error', fatal: true, message: H.error });
     });
     return { ok: true };
   };

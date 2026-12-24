@@ -144,3 +144,94 @@ test('P1 browser: two served clients play a friend room to the end; seat 2 sees 
     await s.close();
   }
 });
+
+/** Two served pages in one friend room, nobody answers by itself; run(a, b, s) drives them. */
+async function twoPages(run) {
+  const { serve } = await import('../../apps/server/src/serve.mjs');
+  const { getBrowser, closeBrowser } = await import('./lib/game.mjs');
+  const s = await serve({ port: 0 }), pages = [], errors = [];
+  try {
+    const br = await getBrowser();
+    for (let i = 0; i < 2; i++) {
+      const p = await (await br.newContext()).newPage(); pages.push(p);
+      p.on('pageerror', e => errors.push(e.message.slice(0, 200)));
+      await p.goto(`http://127.0.0.1:${s.httpPort}/`); await p.waitForFunction(() => !!window.BS && typeof BS.onlineRejoin === 'function');
+    }
+    const [a, b] = pages;
+    await a.evaluate(() => { BS.onlineStart('PAIR-1', { pvp: true, seat: 'player' }); return 1; });
+    await a.waitForFunction(() => { const o = BS.online(); return o && o.seat === 'player'; }, null, { timeout: 30000 });
+    await b.evaluate(() => { BS.onlineStart('PAIR-1', { pvp: true, seat: 'opponent' }); return 1; });
+    for (const p of pages) await p.waitForFunction(() => !!(BS.online() || {}).frame, null, { timeout: 60000 });
+    await run(a, b, s);
+    assert.deepEqual(errors, [], 'no page errors');
+  } finally { for (const p of pages) await p.context().close(); await closeBrowser(); await s.close(); }
+}
+const asked = p => p.evaluate(() => { const d = BS.online().decision; return d ? d.kind : null; });
+
+test('ON04 browser: a dropped socket comes back by itself with the open question, and after a reload with REJOIN; the match then ends normally', { skip: SKIP }, async () => {
+  await twoPages(async (a, b) => {
+    const until = Date.now() + 30000; let who = null;
+    while (!who && Date.now() < until) { for (const p of [a, b]) if (await asked(p)) who = p; await sleep(50); }
+    assert.ok(who, 'one of the two is asked something');
+    const other = who === a ? b : a, kind = await asked(who);
+    await who.evaluate(() => { BS.online().sock.close(); return 1; });
+    await who.waitForFunction(() => BS.online().lostAt > 0);
+    await who.waitForFunction(k => { const o = BS.online(); return !o.lostAt && o.decision && o.decision.kind === k; }, kind, { timeout: 15000 });
+    await other.waitForFunction(() => BS.online().peerGone === false && !!BS.online().frame);
+
+    await who.reload(); await who.waitForFunction(() => !!window.BS && typeof BS.onlineRejoin === 'function');
+    await other.waitForFunction(() => BS.online().peerGone === true, null, { timeout: 10000 });
+    assert.match(await other.evaluate(() => document.getElementById('app').textContent), /lost the connection/);
+    await who.evaluate(() => { BS.switchView('view-online'); return 1; });
+    await who.waitForFunction(() => !document.getElementById('onl-rejoin').hidden, null, { timeout: 10000 });
+    await who.evaluate(() => { document.querySelector('[data-a="onl-rejoin"]').click(); return 1; });
+    await who.waitForFunction(k => { const o = BS.online(); return !!o.frame && o.decision && o.decision.kind === k; }, kind, { timeout: 15000 });
+
+    for (const p of [a, b]) await p.evaluate(() => { BS.onlineAuto(true); const o = BS.online(); if (o.decision) o.sock.send(JSON.stringify({ t: 'answer', cpu: true })); return 1; });
+    for (const p of [a, b]) await p.waitForFunction(() => { const o = BS.online(); return o && o.over; }, null, { timeout: 90000 });
+    assert.equal(await who.evaluate(() => BS.onlineSaved()), null, 'nothing to rejoin after the end');
+  });
+});
+
+test('ON05 browser: leaving a friend match asks first and then gives the win to the other player', { skip: SKIP }, async () => {
+  await twoPages(async (p1, p2) => {
+    const until = Date.now() + 30000; while (!await asked(p1) && !await asked(p2) && Date.now() < until) await sleep(50);
+    const [a, b] = await asked(p1) ? [p2, p1] : [p1, p2];      // a question covers the EXIT button, so the one who waits leaves
+    await a.evaluate(() => { document.querySelector('[data-a="oleave"]').click(); return 1; });
+    await a.waitForFunction(() => /Leave the match/i.test(document.getElementById('action-modal').textContent));
+    await a.evaluate(() => { [...document.querySelectorAll('#action-modal button')].find(x => /^leave$/i.test(x.textContent.trim())).click(); return 1; });
+    await b.waitForFunction(() => /VICTORY/.test(document.getElementById('action-modal').textContent), null, { timeout: 10000 });
+    assert.match(await b.evaluate(() => document.getElementById('action-modal').textContent), /opponent left/);
+  });
+});
+
+test('ON06 browser: sign in with Google, change the name, delete the account; an invite link fills in the room code', { skip: SKIP }, async () => {
+  const { serve } = await import('../../apps/server/src/serve.mjs');
+  const { getBrowser, closeBrowser } = await import('./lib/game.mjs');
+  let base = '';
+  const google = { newState: () => 'st.1', validState: x => x === 'st.1', authorizeUrl: st => `${base}/api/login/google/callback?code=c&state=${st}`, exchange: async () => ({ googleId: '1029384756' }) };      // stands in for Google: sends the browser straight back
+  const s = await serve({ port: 0, google });
+  base = `http://127.0.0.1:${s.httpPort}`;
+  const ctx = await (await getBrowser()).newContext(), p = await ctx.newPage();
+  const openLobby = async () => { await p.waitForFunction(() => !!window.BS && typeof BS.onlineRejoin === 'function'); await p.evaluate(() => { BS.switchView('view-online'); return 1; }); };
+  const text = () => p.evaluate(() => document.getElementById('onl-account').textContent);
+  try {
+    await p.goto(base + '/'); await openLobby();
+    await p.waitForSelector('[data-a="onl-google"]');
+    assert.equal(await p.$('[data-a="onl-discord"]'), null, 'no Discord button without Discord');
+    await Promise.all([p.waitForNavigation(), p.click('[data-a="onl-google"]')]);
+    await openLobby();
+    await p.waitForSelector('#onl-name', { state: 'visible' });
+    assert.match(await text(), /Player \d{4}/);
+    await p.fill('#onl-name', 'Odin <b>'); await p.click('[data-a="onl-rename"]');
+    await p.waitForFunction(() => /Name saved/.test(document.getElementById('onl-account').textContent));
+    assert.match(await text(), /Odin <b>/, 'the name is shown as text, not as markup');
+    await p.click('[data-a="onl-delete"]');
+    await p.waitForFunction(() => /Delete your account/i.test(document.getElementById('action-modal').textContent));
+    await p.evaluate(() => { [...document.querySelectorAll('#action-modal button')].find(x => /^delete$/i.test(x.textContent.trim())).click(); return 1; });
+    await p.waitForFunction(() => /Your account was deleted/.test(document.getElementById('onl-account').textContent));
+    assert.equal((await fetch(base + '/privacy.html')).status, 200);
+    await p.goto('about:blank'); await p.goto(base + '/#room=local-ab12cd');
+    await p.waitForFunction(() => document.getElementById('onl-friend-code').value === 'LOCAL-AB12CD' && document.getElementById('view-online').classList.contains('active'));
+  } finally { await ctx.close(); await closeBrowser(); await s.close(); }
+});

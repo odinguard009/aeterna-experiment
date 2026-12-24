@@ -109,3 +109,5 @@ jobs:
         run: sh db/migrate.sh
       - name: Store contract against Postgres
         run: node --test tests/unit/server_store_pg.test.mjs
+      - name: Online play through the Cloudflare Pages proxy (functions/) to the server and the database
+        run: node tools/check_proxy.mjs

@@ -89,7 +89,10 @@ export async function pgStore({ connectionString = process.env.DATABASE_URL, ssl
         const r = await q(`UPDATE accounts SET display_name = $2, updated_at = now() WHERE id = $1 RETURNING ${COLS}`, [id, displayName]);
         return account(row(r));
       },
-      async remove(id) { return (await q('DELETE FROM accounts WHERE id = $1', [id])).rowCount > 0; },      // sessions, links and decks go with it (ON DELETE CASCADE)
+      async remove(id) {
+        await q("UPDATE match_seats SET display_name = 'Player' WHERE account_id = $1", [id]);
+        return (await q('DELETE FROM accounts WHERE id = $1', [id])).rowCount > 0;
+      },      // sessions, links and decks go with it (ON DELETE CASCADE)
     },
     decks: {
       async put(d) {

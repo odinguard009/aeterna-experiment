@@ -24,6 +24,7 @@ export function roomOf(reg, id) {
   if (!id) return { ok: false, reason: 'room id required' };
   let room = reg.rooms.get(id);
   const created = !room;
+  if (created && msg.token) return { ok: false, reason: 'this match is over, or the server was restarted' };      // a rejoin never opens a new room
   if (!room) {
     // bot: the room's bot deck (a prebuilt id) - always concrete. The engine's own CPU pick (cpuDeckFor) can eat the
     // seed when the settings deck is illegal in the room format; the host demands deckB so the run replays it (M6-22).

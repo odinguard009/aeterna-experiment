@@ -192,7 +192,7 @@ document.addEventListener('click', e => {
   else if (a === 'onl-friend-join') onlFriendJoin();
   else if (a === 'onl-login') onlLogin();
   else if (a === 'onl-logout') onlLogout();
-  else if (a === 'onl-discord') onlDiscord();
+  else if (a === 'onl-discord') onlSignIn('discord');
   else if (a === 'onl-reload') renderOnlineLobby();
   else if (a === 'olog') onlineLog();                                        // v0.110.0 M8 part 3: the online game log
   else if (a === 'onext') onlineIntent({ type: 'next' });
@@ -202,7 +202,12 @@ document.addEventListener('click', e => {
   else if (a === 'ozone') onlineZoneMenu(v);
   else if (a === 'opk') onlinePickButton(Number(v));
   else if (a === 'opay') onlinePayButton(v);
-  else if (a === 'oleave') { onlineDisconnect(); switchView('view-lobby'); renderLobby(); }
+  else if (a === 'oleave') onlineLeaveAsk();
+  else if (a === 'onl-google') onlSignIn('google');
+  else if (a === 'onl-rename') onlRename();
+  else if (a === 'onl-delete') onlDelete();
+  else if (a === 'onl-rejoin') onlineRejoin();
+  else if (a === 'onl-invite') onlInvite(el);
   else if (a === 'resume-go') resumeGo();
   else if (a === 'backup-save') { const n = backupSave(); uiInfo('Backup', `Saved ${n} item${n === 1 ? '' : 's'}. Keep the file somewhere safe.`); }
   else if (!G) return;
@@ -363,7 +368,7 @@ function toggleFullscreen() {
   const place = () => {
     if (!view.classList.contains('active')) return;
     const rows = document.querySelectorAll('#app .field-row-wrapper [data-scroll^="player-"]');
-    const w = rows.length ? rows[rows.length - 1].closest('.field-row-wrapper') : null; if (!w) return;
+    const w = rows.length ? rows[rows.length - 1].closest('.field-row-wrapper') : null; b.style.visibility = w && G ? '' : 'hidden'; if (!w) return;      // an online board has no local effect list
     const r = w.getBoundingClientRect(), vr = view.getBoundingClientRect();
     b.style.right = 'auto'; b.style.bottom = 'auto';
     b.style.left = Math.max(0, r.right - vr.left - b.offsetWidth - 2) + 'px';   b.style.top = Math.max(0, r.bottom - vr.top - b.offsetHeight - 6) + 'px';

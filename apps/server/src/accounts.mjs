@@ -106,7 +106,7 @@ export function accounts({ store, now = () => Date.now(), origin = 'http://local
       if (!n || n.length > 24) throw new TypeError('accounts: a name needs 1 to 24 characters');
       return store.accounts.rename(accountId, n);
     },
-    /** Delete the account with its sessions and deck slots; finished matches keep only the name they were played under. */
+    /** Delete the account with its sessions and deck slots; its finished matches stay, without its name. */
     async remove(accountId) { return store.accounts.remove(accountId); },
 
     /** The account behind a request, or null. */
