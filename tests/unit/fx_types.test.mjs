@@ -15,7 +15,7 @@ test('FT01 the committed fx.d.ts is the one generated from the schema', () => {
 function tsc(src) {
   const dir = join(ROOT, 'build/fxtypes'); mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, 't.ts'), `import type { FxCard } from '../../packages/engine/types/fx';\n${src}\n`);
-  try { execFileSync(join(ROOT, 'node_modules/.bin/tsc'), ['--noEmit', '--strict', 'false', '--skipLibCheck', '--target', 'es2022', join(dir, 't.ts')], { stdio: 'pipe', encoding: 'utf8' }); return ''; }
+  try { execFileSync(process.execPath, [join(ROOT, 'node_modules/typescript/lib/tsc.js'), '--noEmit', '--strict', 'false', '--skipLibCheck', '--target', 'es2022', join(dir, 't.ts')], { stdio: 'pipe', encoding: 'utf8' }); return ''; }
   catch (e) { return String(e.stdout); }
 }
 
