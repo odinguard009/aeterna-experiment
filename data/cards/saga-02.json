@@ -42,7 +42,8 @@
     "color": true,
     "colors": [
      "white"
-    ]
+    ],
+    "symbol": true
    }
   ]
  },
@@ -978,7 +979,8 @@
     "color": true,
     "colors": [
      "purple"
-    ]
+    ],
+    "symbol": true
    }
   ]
  },
@@ -2428,7 +2430,8 @@
     "color": true,
     "colors": [
      "yellow"
-    ]
+    ],
+    "symbol": true
    }
   ]
  },
@@ -6843,7 +6846,8 @@
     "colors": [
      "red"
     ],
-    "color": true
+    "color": true,
+    "symbol": true
    },
    {
     "trigger": "STATIC",
@@ -6855,7 +6859,8 @@
     "colors": [
      "purple"
     ],
-    "color": true
+    "color": true,
+    "symbol": true
    },
    {
     "trigger": "STATIC",
@@ -6867,7 +6872,8 @@
     "colors": [
      "white"
     ],
-    "color": true
+    "color": true,
+    "symbol": true
    }
   ]
  },
@@ -10330,7 +10336,8 @@
     "color": true,
     "colors": [
      "red"
-    ]
+    ],
+    "symbol": true
    }
   ],
   "fxComplete": true,
@@ -17406,7 +17413,8 @@
     "colors": [
      "red"
     ],
-    "color": true
+    "color": true,
+    "symbol": true
    }
   ]
  },

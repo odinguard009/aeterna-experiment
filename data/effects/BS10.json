@@ -14,7 +14,8 @@
     "color": true,
     "colors": [
      "white"
-    ]
+    ],
+    "symbol": true
    }
   ]
  },
@@ -304,7 +305,8 @@
     "color": true,
     "colors": [
      "purple"
-    ]
+    ],
+    "symbol": true
    }
   ]
  },
@@ -782,7 +784,8 @@
     "color": true,
     "colors": [
      "yellow"
-    ]
+    ],
+    "symbol": true
    }
   ]
  },

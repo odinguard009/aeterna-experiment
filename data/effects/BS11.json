@@ -558,7 +558,8 @@
     "colors": [
      "red"
     ],
-    "color": true
+    "color": true,
+    "symbol": true
    },
    {
     "trigger": "STATIC",
@@ -570,7 +571,8 @@
     "colors": [
      "purple"
     ],
-    "color": true
+    "color": true,
+    "symbol": true
    },
    {
     "trigger": "STATIC",
@@ -582,7 +584,8 @@
     "colors": [
      "white"
     ],
-    "color": true
+    "color": true,
+    "symbol": true
    }
   ]
  },

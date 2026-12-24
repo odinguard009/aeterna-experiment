@@ -14,7 +14,8 @@
     "colors": [
      "blue"
     ],
-    "color": true
+    "color": true,
+    "symbol": true
    }
   ]
  },

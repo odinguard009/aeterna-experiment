@@ -14,7 +14,8 @@
     "color": true,
     "colors": [
      "blue"
-    ]
+    ],
+    "symbol": true
    }
   ]
  },
@@ -220,7 +221,8 @@
     "color": true,
     "colors": [
      "red"
-    ]
+    ],
+    "symbol": true
    }
   ]
  },
@@ -356,7 +358,8 @@
     "color": true,
     "colors": [
      "white"
-    ]
+    ],
+    "symbol": true
    }
   ]
  },
@@ -457,7 +460,8 @@
     "colors": [
      "white"
     ],
-    "color": true
+    "color": true,
+    "symbol": true
    }
   ]
  },
@@ -526,7 +530,8 @@
     "color": true,
     "colors": [
      "yellow"
-    ]
+    ],
+    "symbol": true
    }
   ]
  },
@@ -686,7 +691,8 @@
     "color": true,
     "colors": [
      "purple"
-    ]
+    ],
+    "symbol": true
    }
   ]
  },
@@ -719,7 +725,8 @@
     "colors": [
      "purple"
     ],
-    "color": true
+    "color": true,
+    "symbol": true
    }
   ]
  },
@@ -851,7 +858,8 @@
     "color": true,
     "colors": [
      "green"
-    ]
+    ],
+    "symbol": true
    }
   ]
  },

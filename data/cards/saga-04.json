@@ -12184,7 +12184,8 @@
     "color": true,
     "colors": [
      "red"
-    ]
+    ],
+    "symbol": true
    }
   ]
  },

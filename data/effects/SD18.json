@@ -15,7 +15,8 @@
     "color": true,
     "colors": [
      "green"
-    ]
+    ],
+    "symbol": true
    }
   ]
  },
@@ -34,7 +35,8 @@
     "colors": [
      "green"
     ],
-    "color": true
+    "color": true,
+    "symbol": true
    }
   ]
  },

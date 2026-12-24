@@ -17703,7 +17703,8 @@
     "colors": [
      "red"
     ],
-    "color": true
+    "color": true,
+    "symbol": true
    },
    {
     "trigger": "ATTACKS",

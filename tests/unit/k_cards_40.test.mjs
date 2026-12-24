@@ -49,11 +49,11 @@ test('K-420 the two colour-treatment Spirits count as both colours', async () =>
   const r = await page.evaluate(async spec => {
     const l = BS.loadScenario(spec); if (l.error) return ['scenario', l.error];
     const G = BS.G, P = G.p.player;
-    const D = window.SC.darkSqualo, red = i => BS.fxMatch(BS.CARDS[i.id], { color: 'red' }, i), sq = red(D), bl = red(window.SC.blueSpirit); D.cores = 1; const lv1 = red(D);
-    const syms = BS.symbolsOn(P);
+    const D = window.SC.darkSqualo, red = i => BS.fxMatch(BS.CARDS[i.id], { color: 'red' }, i), sq = red(D), bl = red(window.SC.blueSpirit); 
+    const syms = BS.symbolsOn(P); D.cores = 1; const lv1 = red(D);
     return [sq, bl, syms.blue, syms.red, lv1];
   }, SPEC('ivy-fourth-colors'));
   assert.deepEqual([r[0], r[1], r[4]], [true, true, false], JSON.stringify(r));      // Dark-Squalo is Red only at LV2
   assert.ok(r[2] >= 1, JSON.stringify(r));                 // Dark-Squalo counts as blue
-  assert.equal(r[3], 1, JSON.stringify(r));                // the symbol is also Red on Chocodra only; Dark-Squalo is a Red Spirit with a Blue symbol
+  assert.equal(r[3], 2, JSON.stringify(r));                // both symbols also count as Red (official Q4282, Q4283)
 });
