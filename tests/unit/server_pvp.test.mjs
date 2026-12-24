@@ -198,6 +198,9 @@ test('ON10 the small card pool of the server holds every Standard-legal card and
   assert.ok(legal.length >= 787); assert.deepEqual(legal.filter(id => !std.CARDS[id]), []);
   for (const d of all.PREBUILT) if (BS.validateDeck(d.cards, 'standard').ok) assert.ok(std.__ctx.BS.validateDeck(d.cards, 'standard').ok && Object.keys(d.cards).every(id => std.CARDS[id]), d.id);
   assert.ok(Object.keys(std.CARDS).length < legal.length + 60, 'memory: the pool stays small');
+  const vm = (await import('node:vm')).default; assert.deepEqual(legal.filter(id => vm.runInContext('maxCopies', all.__ctx)(id, 'standard') > 4), [], 'rooms.mjs drops a card with more than 4 copies');
+  const names = new Function('return ' + /const ONL_NAMES = (\[.*\]);/.exec((await import('node:fs')).readFileSync(new URL('../../apps/web/src/13i-online.js', import.meta.url), 'utf8'))[1])();
+  assert.deepEqual(Object.values(std.CARDS).map(c => c.name).filter(n => /\b(You|Your|Opponent)\b/.test(n) && !names.includes(n)), [], 'onlineLine would change such a name in the log');
 });
 
 test('ON11 find an opponent: the first one opens a listed room, the second one lands in it; the list shows it as playing and a watcher sees no hand', { skip: SKIP }, async () => {

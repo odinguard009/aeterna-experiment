@@ -178,16 +178,20 @@ export function createApi({ accounts, store = null, origin = 'http://localhost:8
         return replay ? send(res, 200, { record: replay.record }) : send(res, 404, { error: 'no replay of this match' });
       }
 
-      // decks in the account: a deck with the same name is replaced, else the first free slot is used
+      // decks in the account: a deck with the same name is replaced only on request (replace: true), else the first free slot is used
       if ((p === '/api/decks' || p === '/api/decks/delete') && m === 'POST') {
         if (!store) return send(res, 501, { error: 'no store configured' });
         if (!/^application\/json\b/.test(req.headers['content-type'] || '')) return send(res, 415, { error: 'send JSON' });
         const account = await accounts.accountFromCookie(req.headers.cookie);
         if (!account) return send(res, 401, { error: 'no session' });
         const body = await readBody(req), list = await store.decks.list(account.id);
-        if (p === '/api/decks/delete') await store.decks.remove(account.id, Number(body.slot) || 0);
+        if (p === '/api/decks/delete') {
+          if (!list.some((d) => d.id === body.id && d.slot === body.slot)) return send(res, 409, { error: 'this deck was changed on another device; the list is new now', stale: true });
+          await store.decks.remove(account.id, body.slot);
+        }
         else {
           const name = String(body.name || '').trim(), same = list.find((d) => d.name === name);
+          if (same && body.replace !== true) return send(res, 409, { error: 'a deck with this name is already saved', exists: true });      // the page asks first: its list can be older than a save from another device
           let slot = same ? same.slot : SLOT_RANGE.min;
           if (!same) while (list.some((d) => d.slot === slot)) slot++;
           if (slot > SLOT_RANGE.max) return send(res, 409, { error: `your account already holds ${SLOT_RANGE.max} decks; delete one first` });

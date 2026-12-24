@@ -158,13 +158,16 @@ test('API-D decks in the account: save, replace by name, 8 at most, delete; bad 
   const cookie = await login('decks@example.com'), save = (body, c = cookie) => j('/api/decks', { method: 'POST', body, cookie: c }), D = { format: 'standard', cards: { 'BS75-001': 3 } };
   assert.equal((await save({ name: 'A', ...D }, null)).status, 401);
   assert.deepEqual((await save({ name: 'A', ...D })).data.decks.map(d => [d.slot, d.name]), [[1, 'A']]);
-  const again = (await save({ name: 'A', format: 'eternal', cards: { 'BS75-002': 1 } })).data.decks; assert.equal(again.length, 1); assert.deepEqual(again[0].cards, { 'BS75-002': 1 });
+  const clash = await save({ name: 'A', ...D }); assert.equal(clash.status, 409); assert.equal(clash.data.exists, true, 'saved from another device in the meantime: ask first');
+  const again = (await save({ name: 'A', format: 'eternal', cards: { 'BS75-002': 1 }, replace: true })).data.decks; assert.equal(again.length, 1); assert.deepEqual(again[0].cards, { 'BS75-002': 1 });
   for (const n of 'BCDEFGH') assert.equal((await save({ name: n, ...D })).status, 200);
   assert.equal((await save({ name: 'I', ...D })).status, 409);
-  assert.equal((await j('/api/decks/delete', { method: 'POST', body: { slot: 3 }, cookie })).data.decks.length, 7);
+  const del = async slot => j('/api/decks/delete', { method: 'POST', body: { slot, id: (await j('/api/decks', { cookie })).data.decks.find(d => d.slot === slot).id }, cookie }), old = (await j('/api/decks', { cookie })).data.decks.find(d => d.slot === 3);
+  assert.equal((await del(3)).data.decks.length, 7);
   assert.equal((await save({ name: 'I', ...D })).data.decks.find(d => d.name === 'I').slot, 3, 'the free place is used');
-  await j('/api/decks/delete', { method: 'POST', body: { slot: 4 }, cookie });      // room for one more: the refusals below are about the input
-  for (const bad of [{ name: '', ...D }, { name: 'A', format: 'x', cards: {} }, { name: 'A', format: 'standard', cards: { X: -1 } }, { name: 'A', format: 'standard', cards: 'x' }]) assert.equal((await save(bad)).status, 400, JSON.stringify(bad));
+  const stale = await j('/api/decks/delete', { method: 'POST', body: { slot: 3, id: old.id }, cookie }); assert.equal(stale.status, 409, 'an old row does not delete the deck that has its place now'); assert.equal(stale.data.stale, true);
+  await del(4);      // room for one more: the refusals below are about the input
+  for (const bad of [{ name: '', ...D }, { name: 'Z', format: 'x', cards: {} }, { name: 'Z', format: 'standard', cards: { X: -1 } }, { name: 'Z', format: 'standard', cards: 'x' }]) assert.equal((await save(bad)).status, 400, JSON.stringify(bad));
   const form = await fetch(base + '/api/decks', { method: 'POST', headers: { 'Content-Type': 'text/plain', Cookie: cookie }, body: JSON.stringify({ name: 'A', ...D }) }); assert.equal(form.status, 415);
 });
 

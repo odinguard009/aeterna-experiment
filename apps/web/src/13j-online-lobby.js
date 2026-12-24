@@ -44,7 +44,7 @@ function onlAccountHTML() {
   if (ONL_ACCOUNT) {
     return `<div class="srow"><div class="tx"><b>Signed in</b><span>${esc(ONL_ACCOUNT.displayName || ONL_ACCOUNT.email)}${ONL_ACCOUNT.email ? ' · ' + esc(ONL_ACCOUNT.email) : ''}</span></div><button class="ae-ghost" data-a="onl-logout">SIGN OUT</button></div>
     <div class="srow"><div class="tx"><b>Player name</b><span>The name other players see. 1 to 24 characters.</span></div><span class="set-acts"><input id="onl-name" aria-label="Player name" class="sel" maxlength="24" value="${esc(ONL_ACCOUNT.displayName || '')}" autocomplete="off" spellcheck="false"><button class="ae-ghost" data-a="onl-rename">SAVE</button></span></div>
-    <div class="srow"><div class="tx"><b>Delete account</b><span>Removes your account and sign-ins from the server. Decks on this device stay. ${privacy}</span></div><button class="ae-ghost" data-a="onl-delete">DELETE</button></div>${msg}`;
+    <div class="srow"><div class="tx"><b>Delete account</b><span>Removes your account, your sign-ins and the decks saved in the account. Decks on this device stay. ${privacy}</span></div><button class="ae-ghost" data-a="onl-delete">DELETE</button></div>${msg}`;
   }
   const btns = (ONL_CFG.google ? '<button class="ae-ghost" data-a="onl-google">CONTINUE WITH GOOGLE</button>' : '') + (ONL_CFG.discord ? '<button class="ae-ghost" data-a="onl-discord">CONTINUE WITH DISCORD</button>' : '');
   return `<div class="srow"><div class="tx"><b>Not signed in</b><span>Optional: you can play as a guest. The first sign-in creates your account, without a password. ${privacy}</span></div>${btns ? `<span class="set-acts">${btns}</span>` : ''}</div>
@@ -131,14 +131,14 @@ async function onlLogout() {
 /* ---------- decks and matches of the signed-in player ---------- */
 let ONL_DECKS = [];
 const onlGet = async path => { const r = await fetch(onlineOrigin().replace(/\/+$/, '') + path, { cache: 'no-store', credentials: 'include' }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); };
-async function onlMine() {
+async function onlMine(msg) {
   const on = !!(ONL_CFG.serverOk && ONL_ACCOUNT);
   for (const id of ['onl-decks-card', 'onl-hist-card']) { const e = $(id); if (e) e.hidden = !on; }
   if (!on) return;
-  try { ONL_DECKS = (await onlGet('/api/decks')).decks; onlDecksDraw(); } catch (e) { $('onl-decks').innerHTML = '<div class="empty-note">Your decks could not be loaded.</div>'; }
+  try { ONL_DECKS = (await onlGet('/api/decks')).decks; onlDecksDraw(msg); } catch (e) { $('onl-decks').innerHTML = '<div class="empty-note">Your decks could not be loaded.</div>'; }
   try {
     const list = (await onlGet('/api/matches')).matches;
-    $('onl-hist').innerHTML = list.map(m => { const won = m.winner && m.winner === m.seat; return `<div class="srow"><div class="tx"><b>${m.winner ? (won ? 'Won' : 'Lost') : 'No winner'} against ${m.bot ? 'the bot (' + esc(m.vs) + ')' : esc(m.vs)}</b><span>${new Date(m.at).toLocaleString()}${m.turns != null ? ` · ${m.turns} turn${m.turns === 1 ? '' : 's'}` : ''}${m.replay ? '' : won ? ' · the other player left' : ' · you left'}${m.replay && m.build !== VERSION ? ' · replay only in v' + esc(m.build) : ''}</span></div>${m.replay && m.build === VERSION ? `<button class="ae-ghost" data-a="onl-replay" data-v="${esc(m.id)}">REPLAY</button>` : ''}</div>`; }).join('')
+    $('onl-hist').innerHTML = list.map(m => { const won = m.winner && m.winner === m.seat; return `<div class="srow"><div class="tx"><b>${m.winner ? (won ? 'Won' : 'Lost') : 'No winner'} against ${m.bot ? 'the bot (' + esc(m.vs) + ')' : esc(m.vs)}</b><span>${new Date(m.at).toLocaleString()}${m.turns != null ? ` · ${m.turns} turn${m.turns === 1 ? '' : 's'}` : ''}${m.replay ? '' : won ? ' · the other player left' : ' · you left'}${m.replay && m.build !== VERSION ? ' · replay only in v' + esc(m.build) : ''}</span></div>${m.replay && m.build === VERSION ? `<button class="ae-ghost" data-a="onl-replay" data-v="${esc(m.id)}:${esc(m.seat)}">REPLAY</button>` : ''}</div>`; }).join('')
       || '<div class="empty-note">No online match yet.</div>';
   } catch (e) { $('onl-hist').innerHTML = '<div class="empty-note">Your matches could not be loaded.</div>'; }
 }
@@ -151,8 +151,10 @@ const onlAsk = async (title, html, label) => (await modal({ uiOnly: true, title,
 async function onlDeckSave() {
   const sl = SLOTS[ACTIVE_SLOT], cards = Object.fromEntries(Object.entries(PLAYER_DECK).filter(e => e[1] > 0)), name = sl.name.trim() || 'Deck';
   if (!deckTotal(cards)) { $('onl-decks-msg').textContent = 'This deck is empty.'; return; }
-  if (ONL_DECKS.some(d => d.name === name) && !await onlAsk('Replace the saved deck?', `Your account already holds a deck named <b>${esc(name)}</b>.`, 'Replace')) return;
-  const j = await onlPost('/api/decks', { name, format: FORMAT, cards, keyCard: sl.key || null }, 'onl-decks-msg'); if (!j) return;
+  const save = replace => onlPost('/api/decks', { name, format: FORMAT, cards, keyCard: sl.key || null, replace }, 'onl-decks-msg');
+  let j = await save(false);
+  if (j && j.exists) { if (!await onlAsk('Replace the saved deck?', `Your account already holds a deck named <b>${esc(name)}</b>.`, 'Replace')) return onlMine(); j = await save(true); }
+  if (!j) return;
   ONL_DECKS = j.decks; onlDecksDraw(`${name} is saved in your account.`);
 }
 /** Always a new deck on this device: nothing here is overwritten. */
@@ -163,12 +165,14 @@ function onlDeckGet(slot) {
 }
 async function onlDeckDel(slot) {
   const d = ONL_DECKS.find(x => x.slot === slot); if (!d || !await onlAsk('Delete from your account?', `<b>${esc(d.name)}</b> is removed from the account. Decks on this device stay.`, 'Delete')) return;
-  const j = await onlPost('/api/decks/delete', { slot }, 'onl-decks-msg'); if (!j) return;
+  const j = await onlPost('/api/decks/delete', { slot, id: d.id }, 'onl-decks-msg'); if (!j) return;
+  if (j.stale) { onlMine('Not deleted: ' + j.error + '.'); return; }
   ONL_DECKS = j.decks; onlDecksDraw(`${d.name} was deleted from your account.`);
 }
-async function onlReplay(id) {
+async function onlReplay(v) {
+  const [id, seat] = String(v).split(':');
   let rec = null; try { rec = (await onlGet(`/api/matches/${encodeURIComponent(id)}/replay`)).record; } catch (e) { await uiInfo('Replay', 'The replay could not be loaded.'); return; }
-  await replayFromRecord(rec);
+  await replayFromRecord(rec, undefined, seat);
 }
 function onlSignIn(provider) {
   const origin = onlineOrigin();
@@ -179,7 +183,7 @@ async function onlPost(path, body, msgId = 'onl-account-msg') {
   let err = 'The server is unreachable.';
   try {
     const r = await fetch(onlineOrigin().replace(/\/+$/, '') + path, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-    const j = await r.json(); if (r.ok) return j;
+    const j = await r.json(); if (r.ok || j.exists || j.stale) return j;
     err = String(j.error || err).replace(/^(accounts|store): /, '');
   } catch (e) { /* the text above */ }
   const m = $(msgId); if (m) m.textContent = err;
@@ -190,7 +194,7 @@ async function onlRename() {
   ONL_ACCOUNT = j.account; $('onl-account').innerHTML = onlAccountHTML(); $('onl-account-msg').textContent = 'Name saved.';
 }
 async function onlDelete() {
-  const v = await modal({ uiOnly: true, title: 'Delete your account?', html: 'This cannot be undone. Your decks on this device stay.', buttons: [{ label: 'Keep the account', cls: 'primary', value: null }, { label: 'Delete', cls: 'cancel', value: 'del' }] });
+  const v = await modal({ uiOnly: true, title: 'Delete your account?', html: 'This cannot be undone. The decks saved in your account are deleted too. Your decks on this device stay.', buttons: [{ label: 'Keep the account', cls: 'primary', value: null }, { label: 'Delete', cls: 'cancel', value: 'del' }] });
   if (v !== 'del' || !await onlPost('/api/me/delete', {})) return;
   ONL_ACCOUNT = null; $('onl-account').innerHTML = onlAccountHTML(); $('onl-account-msg').textContent = 'Your account was deleted.'; onlMine();
 }
