@@ -18,7 +18,6 @@ const TUT_STEPS = [
   { t: 'Attack: press NEXT to reach the ATTACK step, tap a ready Spirit and choose Attack. The CPU decides whether to block.', can: () => tutP().spirits.some(s => !s.exhausted), done: () => G.battleNo > TUT.base.battle || G.p.opponent.life < TUT.base.oppLife },
   { t: 'That is the whole loop: Summon, Attack, Block, Life. Keep playing to win, or open Learn for the other chapters.', done: () => false },
 ];
-function tutDone() { try { return localStorage.getItem(TUT_KEY) === '1'; } catch (e) { return false; } }
 async function tutStart() {
   const d = PREBUILT.find(x => x.id === 'std02'); if (!d) return;
   TUT = { i: 0, g: null, base: { cores: 0, battle: 0, oppLife: 5 } };
