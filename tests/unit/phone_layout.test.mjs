@@ -125,3 +125,21 @@ test('PL-08 two drawn copies of a card never share a gradient id (a hidden first
   });
   assert.deepEqual([dup.dup, dup.broken], [[], 0]); assert.ok(dup.ids > 0); await ctx.close();
 });
+
+test('PL-09 your Field, the result title and the Key Card banner are centred', async () => {
+  const { ctx, page, errors } = await board(360, 740);
+  const r = await page.evaluate(async () => {
+    const wait = ms => new Promise(res => setTimeout(res, ms)), mid = e => { const b = e.getBoundingClientRect(); return b.left + b.width / 2; };
+    const P = BS.G.p.player, O = BS.G.p.opponent; P.spirits = []; P.nexus = []; P.burst = null; BS.render(); await wait(200);
+    const empty = [...document.querySelectorAll('#view-playmat [data-scroll^="player-"] *')].find(e => /^empty$/i.test(e.textContent.trim()) && e.getBoundingClientRect().width);
+    const field = Math.abs(mid(empty) - innerWidth / 2);
+    O.spirits = [O.spirits[0] || BS.mkInst(Object.keys(BS.CARDS)[0])]; BS.render(); await wait(200);
+    BS.win('player', 'test'); await wait(1200);
+    const big = document.querySelector('.rs-big'), range = document.createRange(); range.selectNodeContents(big);
+    const lines = [...range.getClientRects()].map(q => Math.abs(q.left + q.width / 2 - mid(big)));
+    const k = document.createElement('div'); k.className = 'ae-a-keycut'; k.style.cssText = 'left:0;top:100px;width:' + innerWidth + 'px;height:150px;animation:none'; k.innerHTML = '<i class="kc-art"></i><span class="kc-tx"><small>KEY CARD</small><b>Name</b></span>'; document.getElementById('ae-fx').appendChild(k);
+    const art = k.querySelector('.kc-art'), name = k.querySelector('b');
+    return { field, title: Math.max(...lines), art: Math.abs(mid(art) - innerWidth / 2), name: Math.abs(mid(name) - innerWidth / 2), below: name.getBoundingClientRect().top >= art.getBoundingClientRect().bottom };
+  });
+  assert.ok(r.field <= 3 && r.title <= 4 && r.art <= 4 && r.name <= 4 && r.below, JSON.stringify(r)); assert.deepEqual(errors, []); await ctx.close();
+});

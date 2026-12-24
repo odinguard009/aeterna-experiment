@@ -557,7 +557,7 @@ html #view-playmat .mobile-stats-bar{gap:1px;}
 html.layout-mobile #view-playmat .mobile-stats-bar .stat-pill{font-size:9px !important;padding-inline:1px;letter-spacing:0;gap:1px;}
 }
 @media (orientation:portrait){html.layout-mobile #view-playmat .mobile-stats-bar{grid-template-columns:repeat(4,minmax(max-content,1fr));}}
-html.layout-mobile #view-playmat .field-row-wrapper:has([data-scroll^="player-"]){padding-right:38px;}
+html.layout-mobile #view-playmat .field-row-wrapper:has([data-scroll^="player-"]){padding-inline:38px;}
 #view-deckbuilder{--bg-main:var(--ae-board2);--bg-panel:var(--ae-panel1);--accent:var(--you);--accent-text:var(--you-text);--text-main:var(--ae-text);--text-muted:var(--ae-text2);--border-line:var(--ae-line2);color:var(--ae-text);background:linear-gradient(180deg,var(--ae-board1),var(--ae-board2))}
 .db-back.ae-ghost{min-height:34px;padding:0 12px;flex:none}
 .db-save{font-weight:900;letter-spacing:.12em;background:var(--you);color:var(--you-ink);border-color:transparent}
@@ -3003,6 +3003,11 @@ body.dp-active #view-playmat{overflow:visible}
 .mk #view-deckbuilder #db-types,.mk #view-deckbuilder #db-costs{flex-wrap:wrap;min-width:0;max-width:100%}
 .mk .hdcard>.grow{flex:1 0 210px}
 }
+.rs,.rs .rs-sub,.rs .rs-big,.rs .rs-why,.rs .rs-tile small{text-align:center!important;text-align-last:center!important;hyphens:manual}
+.rs .rs-deck{text-align:left!important;text-align-last:left!important}
+.ae-a-keycut,.ae-a-keycut.cpu{flex-direction:column;justify-content:center;height:auto!important;padding:12px 6vw;gap:8px;text-align:center}
+.ae-a-keycut .kc-art{width:min(30vw,104px)}
+.ae-a-keycut .kc-tx{align-items:center;text-align:center}
 </style>
 </head>
 <body>
@@ -3732,8 +3737,8 @@ function bindHost(h) {
    type: 'Spirit' | 'Nexus' | 'Magic'      symbol: card color     symbols: number of symbols
    reduction: {color: n}         levels: [{cores, bp}]  (Nexus levels have no bp)
    --------------------------------------------------------------------- */
-const VERSION = '0.265.1';
-const ENGINE_FP = '89a87f2d0484';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
+const VERSION = '0.265.2';
+const ENGINE_FP = '9dadc6148d60';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
 const CARDS = {};
 function defCard(o) {
   CARDS[o.id] = Object.assign({ type: 'Spirit', reduction: {}, symbols: 1, families: [], keywords: [], implemented: true, desc: 'Vanilla test card (no effect).', block: 'A' }, o);

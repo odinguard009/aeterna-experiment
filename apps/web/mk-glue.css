@@ -897,3 +897,9 @@ body.dp-active #view-playmat{overflow:visible}
   .mk #view-deckbuilder #db-types,.mk #view-deckbuilder #db-costs{flex-wrap:wrap;min-width:0;max-width:100%}   /* the type and cost chips ran over the deck panel */
   .mk .hdcard>.grow{flex:1 0 210px}                                      /* the page title no longer breaks word by word */
 }
+/* v0.265.2 (owner screenshots): centred. Revert: delete from this line down. */
+.rs,.rs .rs-sub,.rs .rs-big,.rs .rs-why,.rs .rs-tile small{text-align:center!important;text-align-last:center!important;hyphens:manual}   /* "MATCH OVER" broke as a justified paragraph */
+.rs .rs-deck{text-align:left!important;text-align-last:left!important}
+.ae-a-keycut,.ae-a-keycut.cpu{flex-direction:column;justify-content:center;height:auto!important;padding:12px 6vw;gap:8px;text-align:center}   /* the Key Card name sits under its picture */
+.ae-a-keycut .kc-art{width:min(30vw,104px)}
+.ae-a-keycut .kc-tx{align-items:center;text-align:center}

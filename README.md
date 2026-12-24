@@ -17,7 +17,7 @@ A fan-made, single-file web simulator for a trading card game. You play against 
 Card images are not included; you can import your own in the game (Library).
 
 ## Status
-Current build: **v0.265.1** (15,548 of 15,550 cards playable, 3,374 complete). Download `aeterna-v0.265.1.html` from the [latest release](https://github.com/odinguard009/aeterna-experiment/releases/latest) and open it in Chrome or Edge; release notes are in [CHANGELOG.md](CHANGELOG.md).
+Current build: **v0.265.2** (15,548 of 15,550 cards playable, 3,374 complete). Download `aeterna-v0.265.2.html` from the [latest release](https://github.com/odinguard009/aeterna-experiment/releases/latest) and open it in Chrome or Edge; release notes are in [CHANGELOG.md](CHANGELOG.md).
 
 Next: card sessions that add the mechanics unlocking the most cards, alternating with the move to a TypeScript workspace (server and online play later). Open items: [`docs/ai/roadmap-open.md`](docs/ai/roadmap-open.md); progress page: [`docs/progress.html`](docs/progress.html); mind map: [`docs/roadmap.html`](docs/roadmap.html).
 
@@ -28,6 +28,7 @@ Full notes: [CHANGELOG.md](CHANGELOG.md) (older: [CHANGELOG-archive.md](CHANGELO
 
 | Version | Date | Headline |
 |---|---|---|
+| v0.265.2 | 2026-12-24 | Your Field, the "MATCH OVER" title and the Key Card name are centred |
 | v0.265.1 | 2026-12-24 | EMPTY / SET / Soul State labels back on low screens; Deck Builder chips stay in their column |
 | v0.265.0 | 2026-12-24 | Phone layout fixes: landscape dialogs, clipped labels, Deck Builder lists |
 | v0.264.2 | 2026-12-24 | "Your Spirit" effects leave your own Ultimate alone |
