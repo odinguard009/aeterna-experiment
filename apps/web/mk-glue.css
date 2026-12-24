@@ -885,3 +885,14 @@ body.dp-active #view-playmat{overflow:visible}
 
 #pad-hint{position:fixed;right:10px;bottom:10px;z-index:70;padding:4px 10px;border-radius:4px;background:#0b1217dd;border:1px solid #2a3b46;color:#cfe3ee;font:600 .72rem/1.2 system-ui,sans-serif;pointer-events:none}
 .rv-note{opacity:.8;font-size:.9em}
+/* v0.265 UI audit: narrow desktop and phone landscape. Revert: delete from this line down. */
+.mk .btool .r1{flex-wrap:wrap}
+.mk .btool .r1>.search{min-width:140px}                                  /* the search box was squeezed to a sliver under "Hide Filters" */
+#learn-bars span{white-space:nowrap}
+@media (max-height:560px) and (orientation:landscape){
+  .mk .bugfab{display:none!important}                                    /* it covered controls; the footer keeps its Report A Bug link */
+  .mk .foot{height:24px}
+  .mk .hdcard{padding:8px 16px}
+  .mk #view-deckbuilder .dpane{min-height:170px}   /* Deck List, Stats and Look had a 20 px window; the panel scrolls */
+  .mk .hdcard>.grow{flex:1 0 210px}                                      /* the page title no longer breaks word by word */
+}

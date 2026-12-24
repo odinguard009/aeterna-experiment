@@ -294,6 +294,7 @@ html[data-ts="small"]{--t:.9;--tb:.92}html[data-ts="large"]{--t:1.15;--tb:1.12}h
   .mull-card .cface { border-width: 1px; border-radius: 4px; }
   @media (max-height: 560px) and (orientation: landscape) { .mull-list { grid-template-columns: repeat(4, minmax(0, 78px)); } .mull-card .cface.ph .ph-txt { display: none; } }
   @media (max-width: 767px) { .mull-card .cface.ph { font-size: calc(7.5px*var(--t)); } .mull-card .cface.ph .ph-txt { display: none; } .mull-card { font-size: calc(8px*var(--t)); } }
+  .mull-card .nm wbr { display: none; }   /* a joined name stays on one line under the card (ellipsis) */
   .mull-card { cursor: zoom-in; text-align: center; font-size: calc(9px*var(--t)); }
   /* v0.27 card strip: card images of a zone or a choice, like the starting hand, scrolling sideways when they do not fit */
   .strip-head { text-align: left; font-size: calc(9.5px*var(--t)); font-weight: bold; color: var(--accent-text, var(--accent)); margin: 8px 2px 2px; }
@@ -607,6 +608,28 @@ html[data-ts="small"]{--t:.9;--tb:.92}html[data-ts="large"]{--t:1.15;--tb:1.12}h
   html.layout-mobile .modal-box { animation: sheetin .32s var(--ease, ease); }
   html.layout-mobile #action-modal .modal-btns { justify-content: stretch; } html.layout-mobile .modal-btn { flex: 1 1 120px; }
   @media (prefers-reduced-motion: reduce) { .modal-box { animation: none !important; } }
+  /* v0.265 phone fixes (owner report: misplaced board parts). Revert: delete this block. */
+  @media (max-height: 560px) and (orientation: landscape) {
+    /* dialogs: the buttons flow in rows, so they no longer cover what the dialog asks */
+    html #action-modal .modal-box { max-height: 96vh; padding-top: 10px; }
+    html #action-modal #modal-actions { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: stretch; gap: 4px; padding-block: 6px; max-height: 46vh; overflow-y: auto; }
+    html #action-modal #modal-actions .modal-btn { flex: 1 1 130px; width: auto; min-height: 34px; margin-top: 0; text-align: center; justify-content: center; }
+    html #action-modal .modal-desc { margin-bottom: 8px; }
+    html #action-modal .modal-box[data-kind="RESULT"] #modal-actions { position: static; max-height: none; overflow: visible; }
+    html #view-playmat .mobile-stats-bar { grid-template-columns: repeat(8, minmax(max-content, 1fr)); }
+    /* the Burst and Soul State areas fit the low field rows, so their names are no longer cut off */
+    html #view-playmat .burst-area .ba-card, html #view-playmat .soul-area .ba-card { width: auto; height: min(30px, 8dvh); }
+    html #view-playmat .burst-area .ba-lab, html #view-playmat .soul-area .ba-lab { display: none; }
+    html #view-playmat .burst-area .ba-card .btag { left: -2px; right: -2px; font-size: .68em; letter-spacing: 0; padding-inline: 0; white-space: normal; line-height: 1.1; }   /* "BURST SET" on two lines: the card is about 22 px wide */
+  }
+  @media (max-width: 699px) and (max-height: 560px) and (orientation: landscape) {   /* phones under 700 px wide: eight pills need tighter type */
+    html #view-playmat .mobile-stats-bar { gap: 1px; }
+    html.layout-mobile #view-playmat .mobile-stats-bar .stat-pill { font-size: 9px !important; padding-inline: 1px; letter-spacing: 0; gap: 1px; }
+  }
+  /* four stat pills a row never cut their words ("Reserve" was clipped on 390-412 px phones) */
+  @media (orientation: portrait) { html.layout-mobile #view-playmat .mobile-stats-bar { grid-template-columns: repeat(4, minmax(max-content, 1fr)); } }
+  /* the Field effects button gets its own strip at the right edge of your Field instead of lying on a card */
+  html.layout-mobile #view-playmat .field-row-wrapper:has([data-scroll^="player-"]) { padding-right: 38px; }
   /* v0.94.0 U7 deck builder in the mockup v11 style (apps/web/src/13a-deckbuilder.js): tokens, back to My decks, FILTERS with count, filter chips, panel tabs, Deck look */
   #view-deckbuilder{--bg-main:var(--ae-board2);--bg-panel:var(--ae-panel1);--accent:var(--you);--accent-text:var(--you-text);--text-main:var(--ae-text);--text-muted:var(--ae-text2);--border-line:var(--ae-line2);color:var(--ae-text);background:linear-gradient(180deg,var(--ae-board1),var(--ae-board2))}
   .db-back.ae-ghost{min-height:34px;padding:0 12px;flex:none}

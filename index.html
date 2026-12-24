@@ -271,6 +271,7 @@ html #action-modal #modal-actions.vlist .modal-btn.cancel{margin-top:6px;text-al
 .mull-card .cface{border-width:1px;border-radius:4px;}
 @media (max-height:560px) and (orientation:landscape){.mull-list{grid-template-columns:repeat(4,minmax(0,78px));}.mull-card .cface.ph .ph-txt{display:none;}}
 @media (max-width:767px){.mull-card .cface.ph{font-size:calc(7.5px*var(--t));}.mull-card .cface.ph .ph-txt{display:none;}.mull-card{font-size:calc(8px*var(--t));}}
+.mull-card .nm wbr{display:none;}
 .mull-card{cursor:zoom-in;text-align:center;font-size:calc(9px*var(--t));}
 .strip-head{text-align:left;font-size:calc(9.5px*var(--t));font-weight:bold;color:var(--accent-text,var(--accent));margin:8px 2px 2px;}
 .card-strip{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:4px 2px 8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;}
@@ -540,6 +541,23 @@ html.layout-mobile .modal-box{width:100%;max-width:none;max-height:86vh;padding-
 html.layout-mobile .modal-box{animation:sheetin .32s var(--ease,ease);}
 html.layout-mobile #action-modal .modal-btns{justify-content:stretch;}html.layout-mobile .modal-btn{flex:1 1 120px;}
 @media (prefers-reduced-motion:reduce){.modal-box{animation:none !important;}}
+@media (max-height:560px) and (orientation:landscape){
+html #action-modal .modal-box{max-height:96vh;padding-top:10px;}
+html #action-modal #modal-actions{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:stretch;gap:4px;padding-block:6px;max-height:46vh;overflow-y:auto;}
+html #action-modal #modal-actions .modal-btn{flex:1 1 130px;width:auto;min-height:34px;margin-top:0;text-align:center;justify-content:center;}
+html #action-modal .modal-desc{margin-bottom:8px;}
+html #action-modal .modal-box[data-kind="RESULT"] #modal-actions{position:static;max-height:none;overflow:visible;}
+html #view-playmat .mobile-stats-bar{grid-template-columns:repeat(8,minmax(max-content,1fr));}
+html #view-playmat .burst-area .ba-card,html #view-playmat .soul-area .ba-card{width:auto;height:min(30px,8dvh);}
+html #view-playmat .burst-area .ba-lab,html #view-playmat .soul-area .ba-lab{display:none;}
+html #view-playmat .burst-area .ba-card .btag{left:-2px;right:-2px;font-size:.68em;letter-spacing:0;padding-inline:0;white-space:normal;line-height:1.1;}
+}
+@media (max-width:699px) and (max-height:560px) and (orientation:landscape){
+html #view-playmat .mobile-stats-bar{gap:1px;}
+html.layout-mobile #view-playmat .mobile-stats-bar .stat-pill{font-size:9px !important;padding-inline:1px;letter-spacing:0;gap:1px;}
+}
+@media (orientation:portrait){html.layout-mobile #view-playmat .mobile-stats-bar{grid-template-columns:repeat(4,minmax(max-content,1fr));}}
+html.layout-mobile #view-playmat .field-row-wrapper:has([data-scroll^="player-"]){padding-right:38px;}
 #view-deckbuilder{--bg-main:var(--ae-board2);--bg-panel:var(--ae-panel1);--accent:var(--you);--accent-text:var(--you-text);--text-main:var(--ae-text);--text-muted:var(--ae-text2);--border-line:var(--ae-line2);color:var(--ae-text);background:linear-gradient(180deg,var(--ae-board1),var(--ae-board2))}
 .db-back.ae-ghost{min-height:34px;padding:0 12px;flex:none}
 .db-save{font-weight:900;letter-spacing:.12em;background:var(--you);color:var(--you-ink);border-color:transparent}
@@ -2974,6 +2992,16 @@ body.dp-active #view-playmat{overflow:visible}
 @media (max-width:700px){#practice-bar{top:calc(env(safe-area-inset-top,0px) + 100px);left:8px;right:8px;transform:none;max-width:none}}
 #pad-hint{position:fixed;right:10px;bottom:10px;z-index:70;padding:4px 10px;border-radius:4px;background:#0b1217dd;border:1px solid #2a3b46;color:#cfe3ee;font:600 .72rem/1.2 system-ui,sans-serif;pointer-events:none}
 .rv-note{opacity:.8;font-size:.9em}
+.mk .btool .r1{flex-wrap:wrap}
+.mk .btool .r1>.search{min-width:140px}
+#learn-bars span{white-space:nowrap}
+@media (max-height:560px) and (orientation:landscape){
+.mk .bugfab{display:none!important}
+.mk .foot{height:24px}
+.mk .hdcard{padding:8px 16px}
+.mk #view-deckbuilder .dpane{min-height:170px}
+.mk .hdcard>.grow{flex:1 0 210px}
+}
 </style>
 </head>
 <body>
@@ -3703,8 +3731,8 @@ function bindHost(h) {
    type: 'Spirit' | 'Nexus' | 'Magic'      symbol: card color     symbols: number of symbols
    reduction: {color: n}         levels: [{cores, bp}]  (Nexus levels have no bp)
    --------------------------------------------------------------------- */
-const VERSION = '0.264.2';
-const ENGINE_FP = '8b2e8bc90621';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
+const VERSION = '0.265.0';
+const ENGINE_FP = '95265af1c54a';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
 const CARDS = {};
 function defCard(o) {
   CARDS[o.id] = Object.assign({ type: 'Spirit', reduction: {}, symbols: 1, families: [], keywords: [], implemented: true, desc: 'Vanilla test card (no effect).', block: 'A' }, o);
@@ -14220,6 +14248,7 @@ function modal(cfg) {
     /* v0.104.0 (A1e fix): only modals that stand for an engine decision go into the input record; UI-only dialogs
        (card menus, zone views, info/confirm prompts) are not part of a match's record, so replaying a record now hits
        exactly one recorded answer per engine prompt (a UI menu's answer used to close the replay's own modal and diverge). */
+    matchOverlaysOff(false);
     MODAL = { resolve: v => { if (!cfg.uiOnly) recIn({ m: v === undefined ? null : v }); resolve(v); }, cfg, stage: cfg.flash ? 0 : 1 };
     paintModal();
     if (/Flash Timing/.test(cfg.title || '')) aeRibbon('YOUR FLASH TIMING'); else if (/VICTORY|DEFEAT|MATCH OVER/.test(cfg.title || '')) aeRibbon(null);
@@ -14265,7 +14294,7 @@ function clearPick() {
 /* the field pick of a 'pick' decision (05b-decide.js); decide() throws ABORT when the match changed meanwhile */
 const pickIcon = html => html.replace(/^(\S+) /, (m, e) => IC_D[e] ? icoSVG(e, 'pk-ic') + ' ' : m);   // owner 2026-11-15: a leading emoji shows as its silhouette (local and online pick bars)
 function webPick(cfg) {
-  clearPick();
+  clearPick(); matchOverlaysOff(false);
   return new Promise(res => {
     PICK = { uids: new Set(cfg.uids), mark: cfg.mark, buttons: cfg.buttons || [], res };
     $('pick-text').innerHTML = pickIcon(String(cfg.text || ''));
@@ -14540,8 +14569,11 @@ const residualHTML = card => (card.residual && card.residual.length ? '<br>Not i
 const ART_HEX = { red: '#d9383a', purple: '#9b51e0', green: '#27ae60', yellow: '#f5e50a', blue: '#2f80ed', white: '#e0e0e0', ultimate: '#d4af37', god: '#b8c4d6' };
 const ART_CACHE = new Map();
 function artMix(a, b, t) { const x = [1, 3, 5].map(i => parseInt(a.slice(i, i + 2), 16)), y = [1, 3, 5].map(i => parseInt(b.slice(i, i + 2), 16)); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join(''); }
+/* every drawn copy gets its own gradient ids: with a shared id the first copy wins, and one in a hidden panel paints nothing (black skies) */
+let ART_SEQ = 0;
+function artOwnIds(svg) { const n = '_' + (++ART_SEQ) + '"'; return svg.replace(/(id="m?g?a[^"]*)"/g, '$1' + n).replace(/(url\(#[^)]*)\)/g, '$1_' + ART_SEQ + ')'); }
 function cardArtSVG(card) {
-  const hit = ART_CACHE.get(card.id); if (hit) return hit;
+  const hit = ART_CACHE.get(card.id); if (hit) return artOwnIds(hit);
   let h = 7; for (const ch of card.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
   const r = () => { h = (h * 1664525 + 1013904223) >>> 0; return h / 4294967296; };
   const col = ART_HEX[card.symbol] || '#8a93a3', dk = artMix(col, '#000000', .78), md = artMix(col, '#000000', .5), lt = artMix(col, '#ffffff', .35), gid = 'ga' + (h % 1e6) + card.id.replace(/\W/g, '');
@@ -14560,7 +14592,7 @@ function cardArtSVG(card) {
   } else s += `<path d="M30 112 L30 60 L38 60 L38 44 L46 44 L46 30 L50 22 L54 30 L54 44 L62 44 L62 60 L70 60 L70 112Z" fill="${artMix(col, '#000000', .82)}" stroke="${lt}" stroke-width=".8"/><rect x="44" y="70" width="12" height="18" rx="6" fill="${lt}" opacity=".8"/>`;
   for (let i = 0; i < 14; i++) s += `<circle cx="${r() * 100}" cy="${r() * 90}" r="${r() * 1.1 + .3}" fill="#fff" opacity="${.3 + r() * .6}"/>`;
   const out = `<svg class="ph-art" viewBox="0 0 100 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg>`;
-  ART_CACHE.set(card.id, out); return out;
+  ART_CACHE.set(card.id, out); return artOwnIds(out);
 }
 /* owner 2026-11-15 (phone): a placeholder name with a word of 9+ letters gets a smaller size so it stays inside a narrow card */
 const phLong = n => (String(n).split(/\s+/).some(w => w.length >= 9) ? ' data-long="1"' : '');
@@ -15315,10 +15347,13 @@ function histHTML() {
 const lifeTxt = p => p.lifeSoul ? `${p.life - 1}+S` : String(p.life);   // v0.48: the Soul Core in Life (Sealed) shows as +S, like the Reserve
 
 /* ---------- lobby / deck builder ---------- */
+/** close what floats above the board: the emoticon picker, and (leaving the board) the turn ribbon */
+function matchOverlaysOff(ribbon) { const e = $('emote-pop'); if (e) e.remove(); if (ribbon) aeRibbon(null); }
 function switchView(id) {
   document.querySelectorAll('.app-view').forEach(e => e.classList.remove('active'));
   $(id).classList.add('active');
   navSync(id);
+  if (id !== 'view-playmat') matchOverlaysOff(true);      // v0.265 the turn ribbon and the emoticon picker belong to the board
   if (id === 'view-lobby' || id === 'view-play') renderLobby();
   if (id === 'view-online') renderOnlineLobby();                        // v0.109.0 M8 part 2: the online lobby + account (13j-online-lobby.js)
   if (id === 'view-deckbuilder') { dbSheet(''); renderDeckBuilder(); }
@@ -16004,7 +16039,7 @@ function mkArt(card, hex) {
   else if (card.type === 'Nexus') s += `<path d="M30 112 L30 60 L38 60 L38 44 L46 44 L46 30 L50 22 L54 30 L54 44 L62 44 L62 60 L70 60 L70 112Z" fill="${mkMix(hex, '#000000', .82)}" stroke="${lt}" stroke-width=".8"/><rect x="44" y="70" width="12" height="18" rx="6" fill="${lt}" opacity=".8"/>`;
   else { const w = 12 + r() * 10; s += `<polygon points="50,38 ${50 + w},58 ${68 + w},42 ${48 + w},80 56,96 44,96 ${52 - w},80 ${32 - w},42 ${50 - w},58" fill="${mkMix(hex, '#000000', .86)}" stroke="${lt}" stroke-width=".8"/><circle cx="46" cy="50" r="1.6" fill="${lt}"/><circle cx="54" cy="50" r="1.6" fill="${lt}"/>`; }
   for (let i = 0; i < 14; i++) s += `<circle cx="${r() * 100}" cy="${r() * 90}" r="${r() * 1.1 + .3}" fill="#fff" opacity="${.3 + r() * .6}"/>`;
-  return `<svg class="art" viewBox="0 0 100 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg>`;
+  return artOwnIds(`<svg class="art" viewBox="0 0 100 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg>`);
 }
 function mkFace(card) {
   if (cardImgSrc(card.id)) return cardFaceHTML(card, false);
@@ -20324,7 +20359,7 @@ document.addEventListener('click', e => {
   else if (a === 'dbcard') dbTap(v);
   else if (a === 'dbinfo') showCardDetail(v, 'deck');
   else if (a === 'db-chip') { const i = v.indexOf(':'); dbToggle(v.slice(0, i), v.slice(i + 1)); }
-  else if (a === 'db-row') { const i = v.lastIndexOf(':'); dbChange(v.slice(0, i), Number(v.slice(i + 1))); }
+  else if (a === 'db-row') { const i = v.lastIndexOf(':'); const id = v.slice(0, i), d = Number(v.slice(i + 1)); if (!dbChange(id, d) && d > 0) showCardDetail(id, 'deck'); }      // refused: the card page says why (like a tap on the tile)
   else if (a === 'db-key') dbKey(v);
   else if (a === 'db-freset') dbResetFilters();
   else if (a === 'db-min') dbMinToggle();

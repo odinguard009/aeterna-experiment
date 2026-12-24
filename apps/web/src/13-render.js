@@ -433,10 +433,13 @@ function histHTML() {
 const lifeTxt = p => p.lifeSoul ? `${p.life - 1}+S` : String(p.life);   // v0.48: the Soul Core in Life (Sealed) shows as +S, like the Reserve
 
 /* ---------- lobby / deck builder ---------- */
+/** close what floats above the board: the emoticon picker, and (leaving the board) the turn ribbon */
+function matchOverlaysOff(ribbon) { const e = $('emote-pop'); if (e) e.remove(); if (ribbon) aeRibbon(null); }
 function switchView(id) {
   document.querySelectorAll('.app-view').forEach(e => e.classList.remove('active'));
   $(id).classList.add('active');
   navSync(id);
+  if (id !== 'view-playmat') matchOverlaysOff(true);      // v0.265 the turn ribbon and the emoticon picker belong to the board
   if (id === 'view-lobby' || id === 'view-play') renderLobby();
   if (id === 'view-online') renderOnlineLobby();                        // v0.109.0 M8 part 2: the online lobby + account (13j-online-lobby.js)
   if (id === 'view-deckbuilder') { dbSheet(''); renderDeckBuilder(); }
