@@ -4,6 +4,17 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.269.0
+- **Printed symbols fixed on 2,081 cards (549 of them marked complete).** Most of these cards had 0 symbols in the game: their attacks took no Life and they did not reduce costs. The first data import had missed one way the wiki writes its icons. Colours (379 cards) and reduction icons (553 cards) were corrected in the same way. The colour reduction icons agree with the official list for all 8,628 cards that are on it; the symbols come from the wiki and were compared with a few card pictures only. 39 cards whose wiki entries disagree were left as they are.
+- **Effects and timing** of the complete cards were compared with the official Japanese text: levels, "once per turn" limits, exhaust events, Rush symbols, Core Charge targets. Where a printed effect does not fully run, the card is marked partial again. Complete cards: 3,398 -> 3,357.
+- **Fix:** "destroy a Brave Spirit" (5 cards) now hits a Spirit with a Brave. "Return a card from your Trash" returns the card type the text names. A text such as "White/Blue Nexus" means either colour. "Also treated as another colour" follows the printed level.
+- **Fix:** 26RBS01-X17, 26RCB01-057, BS31-041, BS55-061, P25-01, SD57-006; a Nexus treated as a Spirit follows its printed text; the ready-made deck Red Stella has its 40 cards.
+- **UI:** the summon caption stands on two centred lines, Match Over fits one page without scrolling, the game starts faster, Report can save a file without a GitHub account, Eternal is marked Preview.
+- Clean-up: 353 unused CSS rules, old design files, one-off tools and workflows removed.
+- Checked: every effect of the complete cards was run once by force on a test board (3,464 effects, no error; 284 changed nothing there, mostly because their condition was not met). That shows they run, not that each one is right in every situation. Four CPU matches were watched on emulated phone screens; nothing was tested on a real phone.
+- The CPU was not tuned again after the symbol fix, so older win-rate figures no longer apply. Recorded matches from older versions can end differently.
+- Revert: revert this release's merge commit.
+
 ## v0.268.0
 - **Random Legal Deck** (Play page, Your deck): each new match draws one of your legal decks or a ready-made deck legal in the chosen format. Your decks are not changed. Rematch keeps the drawn deck.
 - After a match with a ready-made random deck, **Copy to My Decks** saves its recipe.

@@ -17,7 +17,7 @@ A fan-made, single-file web simulator for a trading card game. You play against 
 Card images are not in this repository or the file. The web version shows official art, loaded from the official card site; you can also import your own images (Library).
 
 ## Status
-Current build: **v0.268.0** (15,548 of 15,550 cards playable, 3,357 complete). Download `aeterna-v0.268.0.html` from the [latest release](https://github.com/odinguard009/aeterna-experiment/releases/latest) and open it in Chrome or Edge; release notes are in [CHANGELOG.md](CHANGELOG.md).
+Current build: **v0.269.0** (15,548 of 15,550 cards playable, 3,357 complete). Download `aeterna-v0.269.0.html` from the [latest release](https://github.com/odinguard009/aeterna-experiment/releases/latest) and open it in Chrome or Edge; release notes are in [CHANGELOG.md](CHANGELOG.md).
 
 Next: card sessions that add the mechanics unlocking the most cards, alternating with the move to a TypeScript workspace (server and online play later). Open items: [`docs/ai/roadmap-open.md`](docs/ai/roadmap-open.md); progress page: [`docs/progress.html`](docs/progress.html); mind map: [`docs/roadmap.html`](docs/roadmap.html).
 
@@ -28,6 +28,7 @@ Full notes: [CHANGELOG.md](CHANGELOG.md) (older: [CHANGELOG-archive.md](CHANGELO
 
 | Version | Date | Headline |
 |---|---|---|
+| v0.269.0 | 2026-12-24 | Printed symbols fixed on 2,081 cards; effects and timing checked against the official text; faster start |
 | v0.268.0 | 2026-12-24 | Random Legal Deck with copy to My Decks; the loading animation plays to its end |
 | v0.267.0 | 2026-12-24 | 11 more cards complete (leave effects, team cards, destroy and summon effects) |
 | v0.266.0 | 2026-12-24 | 13 more cards complete (heavy exhaust, core floors, leave triggers); phone tutorial text |
@@ -89,7 +90,6 @@ Full notes: [CHANGELOG.md](CHANGELOG.md) (older: [CHANGELOG-archive.md](CHANGELO
 | v0.233.2 | 2026-11-12 | Lane: rules audit (owner request 2026-11-12, "audit engine and effects against the Battle Spirits rules"); no card change. |
 | v0.233.1 | 2026-11-12 | Lane: U (owner report 2026-11-12, three requests; no card change) |
 | v0.233.0 | 2026-11-12 | Lane: K (BS60 wave) + owner bug report 2026-11-12 (symbols, reduction, exhausted block). Early release at 67/100: card work is paused by the owner, an... |
-| v0.232.1 | 2026-11-11 | Lane: U/I (start-up time; no card change) |
 
 ## Architecture
 ```mermaid
