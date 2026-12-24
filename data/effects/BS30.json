@@ -593,6 +593,34 @@
   ]
  },
  {
+  "id": "BS30-040",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] (When Summoned) Besides [The InvestigatorTrainee Lolo], return from your Trash Red/Purple/Green/White/Yellow/Blue \"Investigator\" family Spirit cards, one of each, or a [The UltimateQueen Antarc] to the Hand.",
+   "[LV1][LV2][LV3] This Spirit's symbol is also treated as Purple/Green/White/Yellow/Blue."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "colors": [
+     "purple",
+     "green",
+     "white",
+     "yellow",
+     "blue"
+    ]
+   }
+  ]
+ },
+ {
   "id": "BS30-041",
   "mechanics": [
    "Ultimate Trigger"

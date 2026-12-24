@@ -65,12 +65,22 @@ function collectFx(ev) {
   if (trigger === 'ALLY_BLOCKED' || trigger === 'ALLY_ATTACKS' || trigger === 'ALLY_BLOCKS' || trigger === 'SILVER_WHEEL' || trigger === 'ALLY_SUMMONED' || trigger === 'ALLY_NEXUS_DESTROYED' || trigger === 'NEXUS_SOUL' || trigger === 'OPP_HAND_UP' || trigger === 'START_MAIN' || trigger === 'ALLY_BATTLE_END' || trigger === 'COUNTER_UP') for (const h of owner.hand) collect(trigger, h);           // zone:'hand' effects (e.g. deploy this from the Hand)
   if (trigger === 'SUMMONED' || trigger === 'ADVENT') for (const f of fieldList(owner)) collect('ALLY_SUMMONED', f);
   if (trigger === 'SUMMONED' || trigger === 'ADVENT') for (const f of fieldList(opp)) for (const { e, idx } of fxEntries(f)) if (e.trigger === 'OPP_SUMMONED') out.push({ owner: opp, opp: owner, f, idx, e, trg: 'OPP_SUMMONED', trigger, ctx });      // v515 Contract Field: the opponent's summon/deploy
-  if (out.some(i => i.e.noStack)) { const seen = new Set(); return out.filter(i => { if (!i.e.noStack) return true; const k = i.e.caInst ? CARDS[i.e.caInst.id].name + ':' + i.e.caJ : CARDS[i.f.id].name + ':' + i.idx; if (seen.has(k)) return false; seen.add(k); return true; }); }     // v0.40 (Can't Stack): the same-name effect works once
+  if (out.some(i => i.e.noStack)) {      // v0.40 (Can't Stack): the same-name effect works once; v661 a copy that can work now goes before one that cannot (its level, its condition)
+    const key = i => (i.e.caInst ? CARDS[i.e.caInst.id].name + ':' + i.e.caJ : CARDS[i.f.id].name + ':' + i.idx), pick = {};
+    for (const i of out) if (i.e.noStack) { const k = key(i); if (!pick[k] || (!fxValid(pick[k]) && fxValid(i))) pick[k] = i; }
+    return out.filter(i => !i.e.noStack || pick[key(i)] === i);
+  }
   return out;
 }
 /* v633 OPP_HAND_FLASH_ONLY (BS67-XV05 "(Your Turn) The opponent can't use cards from Hand outside Flash Timing"): true while p is not the
    turn player and the turn player controls that effect at its LV. Read by Hand-zone triggers (fxValid), LIFE_GUARD from the Hand and an effect's Contract Advent from the Hand. */
 function handFlashLocked(p) { const a = G && p && G.p[other(p.key)]; return !!a && G.active === a.key && fieldList(a).some(s => fxEntries(s).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'OPP_HAND_FLASH_ONLY' && (!e.lv || e.lv.includes(lvNo(s))))); }
+/* v661 exSide: whose Spirits ('any' = "your or the opposing Spirits", one event per effect); cause: whose effect ('own' unless exSide is 'own'; 'any' = also an attack or block) */
+function exhaustHeard(owner, e, ctx) {
+  const side = e.exSide || 'opp', cause = e.cause || (side === 'own' ? 'any' : 'own');
+  if (side === 'any' ? ctx.again : side !== ctx.side) return false;
+  return cause === 'any' || ctx.by === undefined || (cause === 'own' ? ctx.by === owner.key : !!ctx.by && ctx.by !== owner.key);
+}
 function fxValid(it) {
   const { owner, opp, f, idx, e, trg, ctx } = it, subj = ctx.subject || ctx.attacker;
   const isMir = trg === 'MIRAGE_OWN_LIFE' || trg === 'MIRAGE_OPP_LIFE' || trg === 'MIRAGE_SET' || e.zone === 'mirage';
@@ -98,12 +108,12 @@ function fxValid(it) {
   if (e.attackingOnly && (trg === 'BATTLE_WIN' || trg === 'ALLY_BATTLE_WIN') && !ctx.attacking) return false;     // v0.72 (During Attack) battle result: only as the attacker
   if (e.blockingOnly && (trg === 'BATTLE_WIN' || trg === 'ALLY_BATTLE_WIN') && ctx.attacking) return false;     // v0.74 (When Blocks) battle result: only as the blocker
   if (e.viaHoly && !ctx.holyLife) return false;      // v578 "Holy Life"-named effects only
-  if (trg === 'OPP_SUMMONED' && !(subj && fxMatch(CARDS[subj.id], e.match, subj) && (!e.costLeCounters || CARDS[subj.id].cost <= owner.count))) return false;      // v515 costLeCounters: cost <= your counters
+  if (trg === 'OPP_SUMMONED' && !(subj && fxMatch(CARDS[subj.id], e.match, subj) && (!e.costLeCounters || CARDS[subj.id].cost <= owner.count) && !(e.notBurstMani && subj.viaKind))) return false;      // v515 costLeCounters: cost <= your counters
   if (trg === 'ALLY_SUMMONED' && subj === f && CARDS[f.id].type === 'Nexus' && (e.actions || []).some(x => x.do === 'CORE_TO_SELF')) return false;      // PF1: a Nexus' Core Charge does not answer its own deploy (the deploy charge is its own effect)
-  if (trg === 'ALLY_SUMMONED' && subj && CARDS[subj.id].type === 'Brave' && !(e.match && e.match.type === 'Brave')) return false;     // a Brave summon is not a Spirit summon (manual p. 35)
+  if (trg === 'ALLY_SUMMONED' && subj && CARDS[subj.id].type === 'Brave' && !(e.match && (e.match.type === 'Brave' || (e.match.anyOf || []).some(x => x.type === 'Brave')))) return false;     // a Brave summon is not a Spirit summon (manual p. 35)
   if (trg === 'OWN_LIFE_HIT' && e.match && !(ctx.attacker && fxMatch(CARDS[ctx.attacker.id], e.match))) return false;      // v0.177 "by opposing Spirits / Ultimates"
   if (trg === 'EXHAUSTED_FX' && e.match && !(subj && fxMatch(CARDS[subj.id], e.match, subj))) return false;      // v220
-  if (trg === 'EXHAUSTED_FX' && (e.exSide || 'opp') !== ctx.side) return false;      // v155: side 'own' = the victim's side (ctx.subject = the exhausted Spirit)
+  if (trg === 'EXHAUSTED_FX' && !exhaustHeard(owner, e, ctx)) return false;      // v155: side 'own' = the victim's side (ctx.subject = the exhausted Spirit)
   if (trg === 'EXHAUSTED_FX' && e.heavyOnly && !ctx.heavy) return false;
   if (trg === 'ALLY_LEAVES' && !ctx.byOppFx && !(e.if && e.if.byOpp)) return false;      // 'due to an opposing effect' does not hear a battle loss
   if (trg === 'OPP_DESTROYED_FX' || trg === 'EXHAUSTED_FX') {      // v0.196 zeroBp: the destroyed Spirit had 0 BP; bySrc {type, family}: the destroying effect's own card
@@ -112,7 +122,7 @@ function fxValid(it) {
     if (e.bySrc && e.bySrc.self && ctx.fxSrc !== f) return false;      // v559 bySrc.self: destroyed by this very card's effect
     if (e.bySrc && !e.bySrc.self && !(sc && (!e.bySrc.type || sc.type === e.bySrc.type) && (!e.bySrc.family || (sc.families || []).some(x => e.bySrc.family.includes(x))))) return false;
   }
-  if (trg === 'BP_REACHED' && !(subj && bpOf(subj) >= e.bpGe && !(ctx.bpFrom >= e.bpGe))) return false;
+  if (trg === 'BP_REACHED' && !(e.rise ? ctx.plus : subj && bpOf(subj) >= e.bpGe && !(ctx.bpFrom >= e.bpGe))) return false;
   if (e.once && usedThisTurn(owner, f, idx, e)) return false;
   if (trg === 'DESTROYED' && ctx.byOppFx && flagActive(owner, 'OPP_DESTROY_NO_FX', f)) return false;      // v471 "effects of opposing Spirits destroyed by your effects can't activate"
   if (trg === 'DESTROYED' && ctx.depl && !e.alsoDepleted) return false;      // v0.177 a depletion is not a plain (When Destroyed)
@@ -462,14 +472,17 @@ function activatable(p, f, timing) {
   });
   return out;
 }
-/* v175 BP_REACHED: a BP boost made by an Activate/Invoke pushes a Spirit over a threshold; mode 'base' records the BP before, 'fire' fires for each Spirit that crossed */
-async function bpReachedCheck(p, mode) {
+/* v175 BP_REACHED: your Activate/Invoke or (v659) Magic changed BP; mode 'base' records the BP before, 'fire' fires for each Spirit whose BP rose.
+   `flash`: a Flash effect; `plus` = it gave BP+ itself (a higher level or a static BP is not a "BP+" effect) */
+async function bpReachedCheck(p, mode, flash) {
   if (!FX_ACTIVE_BP(p)) return;
   for (const s of p.spirits) {
-    if (mode === 'base') { s.bpSeen = bpOf(s); continue; }
+    const plusNow = turnAllStamp(s) + (s.bpMod || 0) + bpBattle(s);
+    if (mode === 'base') { s.bpSeen = bpOf(s); s.plusSeen = plusNow; continue; }
     const was = s.bpSeen == null ? Infinity : s.bpSeen, now = bpOf(s);
-    s.bpSeen = now;
-    if (now > was) await fireFx(p, 'BP_REACHED', s, { subject: s, bpFrom: was });
+    const plus = !!flash && s.plusSeen != null && plusNow > s.plusSeen;
+    s.bpSeen = now; s.plusSeen = plusNow;
+    if (now > was || plus) await fireFx(p, 'BP_REACHED', s, { subject: s, bpFrom: was, plus });
   }
 }
 const FX_ACTIVE_BP = p => fieldList(p).some(f => fxEntries(f).some(x => x.e.trigger === 'BP_REACHED'));
@@ -479,7 +492,7 @@ async function activateFx(p, f, idx) {
   const opp = G.p[other(p.key)];
   await bpReachedCheck(p, 'base');
   if (e.cost && e.cost.nexusToVoid) { f.cores -= e.cost.nexusToVoid; p.void += e.cost.nexusToVoid; nexusVoided(p, f.uid); log(`${card.name}: ${e.cost.nexusToVoid} cores are sent to the Void.`); }
-  if (e.cost && e.cost.exhaustSelf) { f.exhausted = true; log(`${card.name} is exhausted.`); }
+  if (e.cost && e.cost.exhaustSelf) { f.exhausted = true; exhaustedLater(p, f, [f]); log(`${card.name} is exhausted.`); }
   if (e.cost && e.cost.discardSelf && (p.fieldMag || []).includes(f)) { removeFrom(p.fieldMag, f); p.trash.push(f); log(`${card.name} is discarded from the Field.`); }
   if (e.invoke && !(await payInvokeCost(p, f, e.cost))) return false;      // v0.68: part A must resolve in full (Std FAQ on Effects Q11)
   if (e.oncePer === 'battle') markUsedBattle(f, idx); else markUsed(p, f, idx, e);      // marked after a paid cost (A7 review)
@@ -487,7 +500,7 @@ async function activateFx(p, f, idx) {
   await asResolving(() => runActions({ p, opp, src: f, ctx: {} }, e, 'ACTIVATE'));
   checkDepletion(p); checkDepletion(opp);
   if (e.invoke && !G.over && (e.timing || []).includes('FLASH')) await fireFx(p, 'FLASH_RESOLVED', null, { subject: f });      // v582 "after your Flash effect resolves" (Release)
-  if (!G.over) await bpReachedCheck(p, 'fire');
+  if (!G.over) await bpReachedCheck(p, 'fire', (e.timing || []).includes('FLASH'));
   if (e.invoke && !G.over && cardHasKeyword(card, 'Amplify') && e.actions.some(x => x.do === 'BP_TARGET' && x.per)) await fireFx(p, 'AMPLIFY', f, { subject: f });   // v0.197 "When your Spirit activates Amplify" (the per-count Invoke BP boost)
   if (e.cost && e.cost.exhaustSelf && !G.over) await fireFx(p, 'NEXUS_EXHAUST', f);   // v0.197 "When this Nexus exhausts" (Invoke / Activate cost only)
   if (e.silverWheel && !G.over) await fireFx(p, 'SILVER_WHEEL', f);   // v0.50: "when you activate Silver Wheel"

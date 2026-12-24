@@ -75,7 +75,8 @@
     "colors": [
      "red"
     ],
-    "color": true
+    "color": true,
+    "symbol": true
    }
   ]
  },

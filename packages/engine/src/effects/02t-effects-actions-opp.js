@@ -276,7 +276,7 @@ Object.assign(FX_ACTIONS, {
   /* v0.196 PAY_COST {n}: the "pay N cost" step of "you can pay one cost. If you've done so, ..." (BY.cost); the cores go to the Trash like an Invoke cost */
   PAY_COST: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 7,
     txt: a => `pay ${a.n} cost${a.n === 1 ? '' : 's'}`,
-    can: (c, a) => coresAvailable(c.p) >= a.n,
+    can: (c, a) => coresForFx(c.p, c.src) >= a.n,
     run: async (c, a) => { if (!(await payInvokeCost(c.p, c.src, { pay: a.n }))) c.ctx.did = false; } },
   /* v257 CHOOSE_ONE {options:[[actions],[actions]]}: "Do A. Or, do B." The player picks one list (the CPU takes the first one that can run); each list is 1-2 plain actions. */
   CHOOSE_ONE: { chk: a => Array.isArray(a.options) && a.options.length >= 2 && a.options.length <= 3 && a.options.every(o => Array.isArray(o) && o.length >= 1 && o.length <= 2 && o.every(x => x && x.do !== 'BY' && x.do !== 'CHOOSE_ONE' && x.if == null) && !parseActionList(o).error) && (a.onceOpt == null || (Number.isInteger(a.onceOpt) && a.onceOpt >= 0 && a.onceOpt < a.options.length)) && Object.keys(a).every(k => ['do', 'if', 'options', 'onceOpt'].includes(k)),      // v627 onceOpt: that option only once per turn per card ("Or, once per turn, ...")

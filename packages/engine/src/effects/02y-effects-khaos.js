@@ -311,7 +311,7 @@ FX_ACTIONS.SOUL_DRIVE_VOID = { chk: a => hasMatch(a.match) && Number.isInteger(a
     const L = c.p.nexus.filter(n => !n.soul && fxMatch(CARDS[n.id], a.match));
     if (!c.p.cpu && !(await ask({ title: `✨ ${nm}`, peek: true, html: L.length ? `Soul Drive: send your Soul Core to ${esc(CARDS[L[0].id].name)}?` : 'Soul Drive: banish your Soul Core from the game?', buttons: [{ label: 'Soul Drive', cls: 'purple', value: true }, { label: 'Skip', cls: 'cancel', value: false }] }, c.p.key))) return;
     if (L.length) { if (!(await soulToNexus(c.p, L[0]))) return; }
-    else { if (src === 'trash') c.p.trashCores.soul = false; else if (src === 'reserve') c.p.reserve.soul = false; else src.soul = false; log(`${poss(c.p)} Soul Core is banished from the game.`); io.view({ type: 'board' }); }
+    else { if (src === 'trash') c.p.trashCores.soul = false; else if (src === 'reserve') c.p.reserve.soul = false; else src.soul = false; c.p.soulGone = true; log(`${poss(c.p)} Soul Core is banished from the game.`); io.view({ type: 'board' }); }
     c.ctx.did = true; await oppLifeToVoid(c, a.n, nm);
   } };
 
@@ -353,7 +353,7 @@ FX_ACTIONS.DESTROY_FUNGAL_BED = { chk: a => Object.keys(a).every(k => ['do', 'if
     if (!t) { c.ctx.did = false; return; }
     log(`${_nm(c)}: ${CARDS[t.id].name} is destroyed.`); removeNexus(c.p, t, 'destroyed'); c.ctx.did = true; io.view({ type: 'board' }); } };
 FX_ACTIONS.EXHAUST_SUBJECT = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'exhaust that card', can: c => !!c.ctx.subject,
-  run: async c => { const t = c.ctx.subject; c.ctx.did = false; if (!t || t.exhausted) return; t.exhausted = true; c.ctx.did = true; log(`${_nm(c)}: ${CARDS[t.id].name} is exhausted.`); io.view({ type: 'board' }); } };
+  run: async c => { const t = c.ctx.subject; c.ctx.did = false; if (!t || t.exhausted) return; t.exhausted = true; c.ctx.did = true; log(`${_nm(c)}: ${CARDS[t.id].name} is exhausted.`); io.view({ type: 'board' }); await exhaustedFx(c.p, c.src, [t]); } };
 FX_TRIGGER_TEXT.OPP_SUMMONED = 'When the opponent summons or deploys';
 /* v516 SEND_TOKEN_IF_BANISHED {costGe, token, n}: "when this effect banished any Cost <costGe> or more card, you can send out up to n <token> Tokens" (BS73-027; after REMOVE_OPP_TRASH, which keeps ctx.removedCards). */
 FX_ACTIONS.SEND_TOKEN_IF_BANISHED = { chk: a => Number.isInteger(a.costGe) && a.costGe >= 1 && a.costGe <= 20 && typeof a.token === 'string' && Number.isInteger(a.n) && a.n >= 1 && a.n <= 3 && Object.keys(a).every(k => ['do', 'if', 'costGe', 'token', 'n'].includes(k)),

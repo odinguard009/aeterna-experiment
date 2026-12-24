@@ -1068,7 +1068,8 @@
     ],
     "optional": true,
     "match": {
-     "costGe": 3
+     "costGe": 3,
+     "type": "Spirit"
     },
     "actions": [
      {
@@ -1629,7 +1630,8 @@
     ],
     "optional": true,
     "match": {
-     "costGe": 3
+     "costGe": 3,
+     "type": "Spirit"
     },
     "actions": [
      {

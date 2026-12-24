@@ -99,7 +99,7 @@ function dkMenu(i) {
 }
 function dkNewSlot(name, cards, keep, key) {        // the first free slot (made active unless keep); false when every slot is in use and no more can open
   const i = dkFree();
-  if (i < 0) { dkFullMsg(); return false; }
+  if (i < 0) { dkFullMsg(); return false; }      // the result screen asks dkFree() first: it must wait for this message
   const sl = { name: (name || SLOTS[i].name).slice(0, 24), cards: cleanDeck(cards || {}), used: true };
   const k = keyOfDeck(sl.cards, key); if (k) sl.key = k;   // copied starters / duplicates bring their Key Card (v0.103.0)
   if (keep) { SLOTS[i] = sl; if (i === ACTIVE_SLOT) PLAYER_DECK = Object.assign({}, sl.cards); saveDeck(); return true; }   // the active slot's cards live in PLAYER_DECK: without this saveDeck() wiped the copy

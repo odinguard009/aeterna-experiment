@@ -1,6 +1,6 @@
 /* ---------------------------------------------------------------------
    REPORT A BUG (v0.134.0, U14i): a form on every page that opens a pre-filled "new issue" page of the repository. The player sends it
-   with their own GitHub login; no token or server is involved and nothing is sent from here. Display only: nothing touches the rules.
+   with their own GitHub login, or (v0.269) saves / shares a Report file, which needs no login; no token or server is involved. Display only: nothing touches the rules.
    --------------------------------------------------------------------- */
 const BUG_REPO = 'https://github.com/odinguard009/aeterna-experiment/issues/new';
 const BUG_LABEL = { bug: 'bug', display: 'bug', card: 'card data', idea: 'idea' };
@@ -17,7 +17,23 @@ Screen: ${innerWidth}x${innerHeight}` : '';
 function bugOpen(on) {
   const o = $('bug-overlay'); if (!o) return;
   o.hidden = !on;
-  if (on) $('bug-title').focus();
+  if (on) { $('bug-done').textContent = ''; $('bug-title').focus(); }
+}
+/** The words of the form as one note for the Report file. */
+function bugNote() { return ['bug-kind', 'bug-title', 'bug-text', 'bug-steps'].map(id => $(id).value.trim()).filter(Boolean).join('\n'); }
+/** Saves the Report file, or on a phone opens the share sheet. The file is .txt because browsers refuse to share .json; the content is the JSON package. */
+async function bugFile() {
+  const R = reportPackage(bugNote(), reportDevice()) || { v: 1, kind: 'aeterna-report', build: VERSION, format: FORMAT, device: reportDevice(), note: bugNote() };
+  const name = `aeterna-report-${reportId(R)}.txt`, txt = JSON.stringify(R), f = new File([txt], name, { type: 'text/plain' }), nav = /** @type {any} */ (navigator);
+  let how = 'saved to your downloads';
+  try {
+    if (!('ontouchstart' in window) || !nav.canShare || !nav.canShare({ files: [f] })) throw new Error('no share sheet');
+    await nav.share({ files: [f], title: 'Aeterna report' }); how = 'shared';
+  } catch (e) {
+    if (e && /** @type {any} */ (e).name === 'AbortError') return;      // the player closed the share sheet
+    downloadText(name, txt);
+  }
+  $('bug-done').textContent = `Report file ${how}: ${name}`;
 }
 function bugSend() {   // the three fields below are inputs of the form
   const view = (document.querySelector('.app-view.active') || {}).id || '';
@@ -26,28 +42,15 @@ function bugSend() {   // the three fields below are inputs of the form
   window.open(url, '_blank', 'noopener'); bugOpen(false); /** @type {any} */ ($("bug-form")).reset();
 }
 /* ---------------------------------------------------------------------
-   REPORT BUTTON (v0.226.0, task A): one tap in a match (log drawer) or on the result screen saves a report package (.json: replay record, last 30
-   log lines, board, version/format/pay mode/device, optional note) and a board picture (.png drawn from the board data, no personal data), then
-   opens a pre-filled GitHub "new issue" page (online). `node tools/replay_report.mjs <file>` replays the package in the headless engine.
+   REPORT BUTTON (v0.226.0, task A; v0.269 one form): in a match (log drawer) or on the result screen it opens the form above. The Report file holds the
+   replay record, last 30 log lines, board, version / format / pay mode / device and the note. `node tools/replay_report.mjs <file>` replays it headless.
    --------------------------------------------------------------------- */
-function reportDevice() { return { w: innerWidth, h: innerHeight, dpr: devicePixelRatio || 1, touch: 'ontouchstart' in window, ua: String(navigator.userAgent || '').slice(0, 160) }; }
-/** A plain picture of the board (both sides, last log lines) as a PNG data URL. */
-function reportPicture(R) {
-  const c = document.createElement('canvas'), W = 900, side = s => [`${s.name}: Life ${s.life} · Reserve ${s.res} · Trash cores ${s.tc} · Count ${s.count} · Deck ${s.deck}`,
-    'Spirits: ' + (s.spirits.map(f => `${rvName(f.id)} Lv${f.lv} ${f.bp}BP ${f.c}c${f.x ? ' (exh)' : ''}`).join(' | ') || '-'), 'Nexus: ' + (s.nexus.map(f => rvName(f.id)).join(' | ') || '-')];
-  const lines = [`Aeterna v${R.build} · ${R.format} · pay ${R.payMode} · turn ${R.turn} · ${R.step}${R.over ? ' · match over' : ''}`, ...side(R.board.p.opponent), '', ...side(R.board.p.player), '', 'Log:', ...R.log.slice(-12).map(l => l.replace(/<[^>]*>/g, ''))];
-  c.width = W; c.height = 24 + lines.length * 22; const x = c.getContext('2d');
-  x.fillStyle = '#10141c'; x.fillRect(0, 0, c.width, c.height); x.fillStyle = '#e8ecf4'; x.font = '15px sans-serif';
-  lines.forEach((l, i) => x.fillText(l.slice(0, 120), 12, 28 + i * 22));
-  return c.toDataURL('image/png');
-}
-function downloadURL(name, url) { const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
-/** Builds, saves and (online) opens the report. note: the player's optional words. Returns the package. */
-function reportMake(note) {
-  const R = reportPackage(note, reportDevice()); if (!R) return null;
-  const id = `${R.port ? R.port.seed : 'x'}-t${R.turn}`;
-  downloadText(`aeterna-report-${id}.json`, JSON.stringify(R));
-  try { downloadURL(`aeterna-report-${id}.png`, reportPicture(R)); } catch (e) { /* canvas blocked: the .json still holds the whole state */ }
-  if (navigator.onLine !== false) window.open(bugURL('bug', `Match report v${R.build} turn ${R.turn}`, (R.note || 'Describe what went wrong here.') + `\n\nAttach the two downloaded files aeterna-report-${id}.json and .png.`, true, 'match', '', R.log.slice(-8).join('\n')), '_blank', 'noopener');
-  return R;
+function reportDevice() { return { w: innerWidth, h: innerHeight, dpr: devicePixelRatio || 1, touch: 'ontouchstart' in window, boot: BOOT_MS, ua: String(navigator.userAgent || '').slice(0, 160) }; }
+const reportId = R => R.port ? `${R.port.seed}-t${R.turn}` : 'app';
+/** The Report button of a match: the form opens with the match named; the Report file holds the whole match. */
+function reportOpen() {
+  if (!G) return;
+  toggleLog(false);      // the log drawer lies above the form
+  bugOpen(true); $('bug-log').checked = true;
+  if (!$('bug-title').value) $('bug-title').value = `Match report v${VERSION} turn ${G.turnNo}`;
 }

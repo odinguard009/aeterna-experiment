@@ -2,7 +2,7 @@
    TURN FLOW
    --------------------------------------------------------------------- */
 const isMainStep = () => !!G && (G.step === 4 || (G.format === 'standard' && G.step === 6));   // moved from 11-human.js (v0.82.0)
-function revertNexusSpirits() { for (const k of ['player', 'opponent']) { const q = G.p[k]; for (const i of q.spirits.filter(x => x.asSpirit && !(x.gpBp && x.gp === G.turnNo))) { delete i.asSpirit; delete i.gpBp; delete i.gp; delete i.gpNoRefresh; q.spirits.splice(q.spirits.indexOf(i), 1); q.nexus.push(i); } } }      // v154
+function revertNexusSpirits(battle) { for (const k of ['player', 'opponent']) { const q = G.p[k]; for (const i of q.spirits.filter(x => x.asSpirit && (!battle || x.asBattle) && !(x.gpBp && x.gp === G.turnNo))) { delete i.asSpirit; delete i.asBattle; delete i.gpBp; delete i.gp; delete i.gpNoRefresh; q.spirits.splice(q.spirits.indexOf(i), 1); q.nexus.push(i); } } }      // v154
 function setStep(i) { revertNexusSpirits(); G.step = i; checkDepletion(G.p.player); checkDepletion(G.p.opponent); io.view({ type: 'board' }); }
 async function beginTurn(key) {
   const p = G.p[key];
@@ -89,7 +89,7 @@ function checkInvariants() {
     const normal = p.life - (p.lifeSoul ? 1 : 0) + p.reserve.n + p.trashCores.n + p.count + p.void + fc;
     if (normal !== p.made) throw new Error(`Core mismatch for ${p.name}: ${normal}`);
     const soul = (p.reserve.soul ? 1 : 0) + (p.lifeSoul ? 1 : 0) + (p.trashCores.soul ? 1 : 0) + fieldList(p).filter(i => i.soul).length;
-    if (soul !== 1) throw new Error(`Soul Core count for ${p.name}: ${soul}`);
+    if (soul !== (p.soulGone ? 0 : 1)) throw new Error(`Soul Core count for ${p.name}: ${soul}`);
     const cards = p.deck.length + p.hand.length + p.spirits.filter(i => !i.token).length + p.nexus.filter(i => !i.token).length + p.soulState.length + p.standby.length + p.trash.length + p.removed.length + (p.burst ? 1 : 0) + (p.mirage ? 1 : 0) + (p.fieldMag ? p.fieldMag.length : 0) + (p.limbo ? 1 : 0) + p.revealed.length + fieldList(p).reduce((s, i) => s + i.under.length, 0) + new Set(fieldList(p).filter(i => i.brave).map(i => i.brave)).size;      // an Imagine Brave combined on both sides is one card held by two hosts (06b-brave.js)
     if (cards !== p.deckSize) throw new Error(`Card mismatch for ${p.name}: ${cards} vs ${p.deckSize}`);
     for (const s of p.spirits) if (totalCores(s) < CARDS[s.id].levels[0].cores) throw new Error(`Undepleted spirit ${CARDS[s.id].name}`);

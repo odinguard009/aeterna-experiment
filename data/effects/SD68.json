@@ -43,7 +43,7 @@
  },
  {
   "id": "SD68-RV001",
-  "fxComplete": true,
+  "fxComplete": false,
   "effects": [
    {
     "trigger": "ATTACKS",
@@ -64,6 +64,9 @@
     ],
     "raw": "[LV1][LV2][LV3] (When Attacks) Draw a card, and destroy an opposing 3000 BP or less Spirit."
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  }
 ]

@@ -85,7 +85,8 @@
     "colors": [
      "yellow"
     ],
-    "color": true
+    "color": true,
+    "symbol": true
    }
   ]
  },

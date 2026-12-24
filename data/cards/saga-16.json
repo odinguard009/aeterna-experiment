@@ -257,7 +257,7 @@
    "red": 1,
    "god": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -622,7 +622,7 @@
    "red": 3,
    "god": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -892,7 +892,6 @@
     "lv": [
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "CORE_TO_NEXUS",
@@ -2724,7 +2723,8 @@
       }
      }
     ],
-    "raw": "[LV2] (Your Main Step) (Once per Turn: Same Name) You can exhaust one of your \"Contractor Nuadha\" Grandwalker Nexuses. When you've done so, you can summon from your Trash a \"Scalostle\" family Brave card with a cost equal or inferior to your number of counters without paying the cost, directly braving it to your Spirit/Grandwalker Nexus."
+    "raw": "[LV2] (Your Main Step) (Once per Turn: Same Name) You can exhaust one of your \"Contractor Nuadha\" Grandwalker Nexuses. When you've done so, you can summon from your Trash a \"Scalostle\" family Brave card with a cost equal or inferior to your number of counters without paying the cost, directly braving it to your Spirit/Grandwalker Nexus.",
+    "once": true
    }
   ],
   "bicon": [
@@ -4245,8 +4245,18 @@
   "name_jp": "キズナフィールド",
   "type": "Magic",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 3,
-  "reduction": {},
+  "reduction": {
+   "all": 2
+  },
   "symbols": 0,
   "levels": [],
   "families": [
@@ -4522,15 +4532,6 @@
        ],
        "costGe": 3,
        "type": "Spirit"
-      },
-      {
-       "family": [
-        "Darkling",
-        "Primordial",
-        "Concluser"
-       ],
-       "costGe": 3,
-       "type": "Ultimate"
       },
       {
        "family": [
@@ -5064,12 +5065,24 @@
   "name_jp": "創神剣アンサラー",
   "type": "Brave",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 5,
   "reduction": {
-   "red": 1,
-   "god": 1
+   "all": 1,
+   "god": 1,
+   "red": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "god"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -5108,9 +5121,22 @@
   "name_jp": "月光魔神",
   "type": "Brave",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 5,
-  "reduction": {},
+  "reduction": {
+   "all": 3
+  },
   "symbols": 1,
+  "symbolColors": [
+   "god"
+  ],
   "levels": [
    {
     "cores": 0,
@@ -5472,7 +5498,11 @@
       "n": 1
      }
     ],
-    "raw": "[LV2] (Your Attack Step) (Can't Stack) When your \"Rekka\" family Spirit destroys any opposing Spirits, you can draw a card."
+    "raw": "[LV2] (Your Attack Step) (Can't Stack) When your \"Rekka\" family Spirit destroys any opposing Spirits, you can draw a card.",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
    }
   ]
  },
@@ -5483,7 +5513,10 @@
   "type": "Spirit",
   "color": "red",
   "cost": 4,
-  "reduction": {},
+  "reduction": {
+   "god": 1,
+   "red": 2
+  },
   "symbols": 1,
   "levels": [
    {
@@ -6276,7 +6309,8 @@
       "minOppHandRemoved": 5,
       "lockOppDraw": "purple"
      }
-    ]
+    ],
+    "onceKey": "jump"
    },
    {
     "trigger": "OPP_HAND_UP",
@@ -6293,7 +6327,8 @@
       "minOppHandRemoved": 5,
       "lockOppDraw": "purple"
      }
-    ]
+    ],
+    "onceKey": "jump"
    },
    {
     "trigger": "SUMMONED",
@@ -6509,7 +6544,9 @@
   "type": "Spirit",
   "color": "green",
   "cost": 4,
-  "reduction": {},
+  "reduction": {
+   "green": 2
+  },
   "symbols": 1,
   "levels": [
    {
@@ -6786,7 +6823,10 @@
   "type": "Spirit",
   "color": "green",
   "cost": 6,
-  "reduction": {},
+  "reduction": {
+   "god": 1,
+   "green": 2
+  },
   "symbols": 1,
   "levels": [
    {
@@ -7375,7 +7415,8 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Attacks/Blocks) You can put a core from the Void to this Spirit. Then, once per turn, if you have six or more counters, refresh a Cost 5 or less \"Machine Beast\" family Spirit you control."
+    "raw": "[LV1][LV2] (When Attacks/Blocks) You can put a core from the Void to this Spirit. Then, once per turn, if you have six or more counters, refresh a Cost 5 or less \"Machine Beast\" family Spirit you control.",
+    "onceKey": "ab"
    },
    {
     "trigger": "BLOCKS",
@@ -7412,7 +7453,8 @@
        "costLe": 5
       }
      }
-    ]
+    ],
+    "onceKey": "ab"
    }
   ],
   "fxComplete": true,
@@ -7873,7 +7915,10 @@
       "n": 2,
       "spread": true
      }
-    ]
+    ],
+    "if": {
+     "step": "ATTACK"
+    }
    }
   ]
  },
@@ -9354,7 +9399,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "cause": "any"
    },
    {
     "trigger": "STATIC",
@@ -9592,6 +9638,9 @@
       "Prismwing"
      ],
      "costGe": 7
+    },
+    "if": {
+     "step": "ATTACK"
     }
    },
    {
@@ -10134,8 +10183,18 @@
   "name_jp": "キズナバースト",
   "type": "Magic",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 4,
-  "reduction": {},
+  "reduction": {
+   "all": 2
+  },
   "symbols": 0,
   "levels": [],
   "families": [
@@ -10483,7 +10542,7 @@
   "reduction": {
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -10530,6 +10589,9 @@
    "god": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 0
@@ -10613,25 +10675,18 @@
         "Concluser"
        ],
        "costGe": 3,
-       "type": "Spirit"
+       "typeAny": [
+        "Spirit",
+        "Nexus"
+       ]
       },
       {
-       "family": [
-        "Fungal Tree",
-        "Devotee",
-        "Concluser"
-       ],
-       "costGe": 3,
-       "type": "Ultimate"
-      },
-      {
-       "family": [
-        "Fungal Tree",
-        "Devotee",
-        "Concluser"
-       ],
-       "costGe": 3,
-       "type": "Nexus"
+       "type": "Nexus",
+       "keywordAny": [
+        "Rebirth",
+        "Zero Rebirth",
+        "Sortie Rebirth"
+       ]
       }
      ]
     },
@@ -10664,26 +10719,15 @@
           "Devotee",
           "Concluser"
          ],
-         "costGe": 3,
-         "type": "Spirit"
+         "costGe": 3
         },
         {
-         "family": [
-          "Fungal Tree",
-          "Devotee",
-          "Concluser"
-         ],
-         "costGe": 3,
-         "type": "Ultimate"
-        },
-        {
-         "family": [
-          "Fungal Tree",
-          "Devotee",
-          "Concluser"
-         ],
-         "costGe": 3,
-         "type": "Nexus"
+         "type": "Nexus",
+         "keywordAny": [
+          "Rebirth",
+          "Zero Rebirth",
+          "Sortie Rebirth"
+         ]
         }
        ]
       }
@@ -10747,7 +10791,11 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "if": {
+     "oppTurn": true
+    },
+    "notBurstMani": true
    }
   ],
   "revive": true
@@ -10803,16 +10851,18 @@
         "Concluser"
        ],
        "costGe": 3,
-       "type": "Spirit"
+       "typeAny": [
+        "Spirit",
+        "Nexus"
+       ]
       },
       {
-       "family": [
-        "Prismwing",
-        "Devotee",
-        "Concluser"
-       ],
-       "costGe": 3,
-       "type": "Ultimate"
+       "type": "Nexus",
+       "keywordAny": [
+        "Rebirth",
+        "Zero Rebirth",
+        "Sortie Rebirth"
+       ]
       }
      ]
     },
@@ -10844,17 +10894,15 @@
           "Devotee",
           "Concluser"
          ],
-         "costGe": 3,
-         "type": "Spirit"
+         "costGe": 3
         },
         {
-         "family": [
-          "Prismwing",
-          "Devotee",
-          "Concluser"
-         ],
-         "costGe": 3,
-         "type": "Ultimate"
+         "type": "Nexus",
+         "keywordAny": [
+          "Rebirth",
+          "Zero Rebirth",
+          "Sortie Rebirth"
+         ]
         }
        ]
       }
@@ -10914,12 +10962,20 @@
   "name_jp": "氣廻の契約神ヤマトタケル",
   "type": "Nexus",
   "color": "blue",
+  "colors": [
+   "blue",
+   "white"
+  ],
   "cost": 4,
   "reduction": {
    "blue": 1,
    "white": 1
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "god-blue",
+   "god-white"
+  ],
   "levels": [],
   "families": [
    "Grandwalker",
@@ -11213,7 +11269,10 @@
   "type": "Spirit",
   "color": "red",
   "cost": 7,
-  "reduction": {},
+  "reduction": {
+   "god": 1,
+   "red": 4
+  },
   "symbols": 1,
   "levels": [
    {
@@ -11271,7 +11330,9 @@
   "type": "Spirit",
   "color": "green",
   "cost": 8,
-  "reduction": {},
+  "reduction": {
+   "green": 3
+  },
   "symbols": 1,
   "levels": [
    {
@@ -11736,9 +11797,22 @@
   "name_jp": "筆頭近侍フォレスト・オーキッド",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 5,
-  "reduction": {},
+  "reduction": {
+   "all": 3
+  },
   "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -13577,12 +13651,19 @@
   "name_jp": "黄泉ノ樹獣ライウングマ",
   "type": "Spirit",
   "color": "purple",
+  "colors": [
+   "purple",
+   "green"
+  ],
   "cost": 7,
   "reduction": {
    "purple": 3,
    "green": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -13803,7 +13884,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "onceKey": "sa"
    },
    {
     "trigger": "ATTACKS",
@@ -13819,7 +13901,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "onceKey": "sa"
    }
   ],
   "mirage": {
@@ -14557,7 +14640,8 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (Your Main Step) (Once per Turn: Same Name) If you control any \"Contractor Mitra\", by letting this Spirit enter Soul State, your counter +1, and put a core from the Void to your Reserve."
+    "raw": "[LV1][LV2] (Your Main Step) (Once per Turn: Same Name) If you control any \"Contractor Mitra\", by letting this Spirit enter Soul State, your counter +1, and put a core from the Void to your Reserve.",
+    "once": true
    }
   ],
   "fxComplete": true,
@@ -15183,7 +15267,7 @@
    "Devotee",
    "Awakened Dragon"
   ],
-  "text": "(Flash) Contract Advent: Awakened Dragon & C3 or more (Either Attack Step) By sending your Soul Core to the Trash, stack this from your Hand onto your target Spirit. [LV1][LV2][LV3] (When Advents/Attacks) You can send all cores from an opposing Grandwalker Nexus to the Void. Then, if you have three or more cards in Soul State, you can return an opposing Spirit/Nexus to the deckbottom. [LV3] (When Attacks/Blocks) Once per turn, this Spirit refreshes.",
+  "text": "(Flash) Contract Advent: Awakened Dragon & C3 or more (Either Attack Step) By sending your Soul Core to the Trash, stack this from your Hand onto your target Spirit. [LV1][LV2][LV3] (When Advents/Attacks) You can send all cores from an opposing Grandwalker Nexus to the Void. Then, if you have three or more cards in Soul State, you can return an opposing Spirit/Nexus to the deckbottom. [LV2][LV3] (When Attacks/Blocks) Once per turn, this Spirit refreshes.",
   "image": "BS74-048.png",
   "block": "74",
   "saga": 16,
@@ -15233,11 +15317,12 @@
       }
      }
     ],
-    "raw": "(Flash) Contract Advent: Awakened Dragon & C3 or more (Either Attack Step) By sending your Soul Core to the Trash, stack this from your Hand onto your target Spirit. [LV1][LV2][LV3] (When Advents/Attacks) You can send all cores from an opposing Grandwalker Nexus to the Void. Then, if you have three or more cards in Soul State, you can return an opposing Spirit/Nexus to the deckbottom. [LV3] (When Attacks/Blocks) Once per turn, this Spirit refreshes."
+    "raw": "(Flash) Contract Advent: Awakened Dragon & C3 or more (Either Attack Step) By sending your Soul Core to the Trash, stack this from your Hand onto your target Spirit. [LV1][LV2][LV3] (When Advents/Attacks) You can send all cores from an opposing Grandwalker Nexus to the Void. Then, if you have three or more cards in Soul State, you can return an opposing Spirit/Nexus to the deckbottom. [LV2][LV3] (When Attacks/Blocks) Once per turn, this Spirit refreshes."
    },
    {
     "trigger": "ATTACKS",
     "lv": [
+     2,
      3
     ],
     "once": true,
@@ -15247,7 +15332,7 @@
      }
     ],
     "alsoBlocks": true,
-    "raw": "(Flash) Contract Advent: Awakened Dragon & C3 or more (Either Attack Step) By sending your Soul Core to the Trash, stack this from your Hand onto your target Spirit. [LV1][LV2][LV3] (When Advents/Attacks) You can send all cores from an opposing Grandwalker Nexus to the Void. Then, if you have three or more cards in Soul State, you can return an opposing Spirit/Nexus to the deckbottom. [LV3] (When Attacks/Blocks) Once per turn, this Spirit refreshes."
+    "raw": "(Flash) Contract Advent: Awakened Dragon & C3 or more (Either Attack Step) By sending your Soul Core to the Trash, stack this from your Hand onto your target Spirit. [LV1][LV2][LV3] (When Advents/Attacks) You can send all cores from an opposing Grandwalker Nexus to the Void. Then, if you have three or more cards in Soul State, you can return an opposing Spirit/Nexus to the deckbottom. [LV2][LV3] (When Attacks/Blocks) Once per turn, this Spirit refreshes."
    }
   ],
   "fxComplete": true,
@@ -15363,7 +15448,7 @@
    "Devotee",
    "Awakened Dragon"
   ],
-  "text": "When summoning this card, you can also reduce the cost with symbols of your cards in Soul State. [LV2][LV3] (When Attacks/Blocks) Return an opposing Spirit/Ultimate to the deckbottom. When this effect returns, this Spirit can refresh. [LV3] (Your Attack Step) While your \"Awakened Dragon\" family Spirit/Ultimate is attacking, the opponent can not end the Attack Step via effects.",
+  "text": "When summoning this card, you can also reduce the cost with symbols of your cards in Soul State. [LV1][LV2][LV3] (When Attacks/Blocks) Return an opposing Spirit/Ultimate to the deckbottom. When this effect returns, this Spirit can refresh. [LV2][LV3] (Your Attack Step) While your \"Awakened Dragon\" family Spirit/Ultimate is attacking, the opponent can not end the Attack Step via effects.",
   "image": "BS74-050.png",
   "block": "74",
   "saga": 16,
@@ -15372,6 +15457,7 @@
    {
     "trigger": "ATTACKS",
     "lv": [
+     1,
      2,
      3
     ],
@@ -15390,12 +15476,13 @@
      }
     ],
     "alsoBlocks": true,
-    "raw": "When summoning this card, you can also reduce the cost with symbols of your cards in Soul State. [LV2][LV3] (When Attacks/Blocks) Return an opposing Spirit/Ultimate to the deckbottom. When this effect returns, this Spirit can refresh. [LV3] (Your Attack Step) While your \"Awakened Dragon\" family Spirit/Ultimate is attacking, the opponent can not end the Attack Step via effects."
+    "raw": "When summoning this card, you can also reduce the cost with symbols of your cards in Soul State. [LV1][LV2][LV3] (When Attacks/Blocks) Return an opposing Spirit/Ultimate to the deckbottom. When this effect returns, this Spirit can refresh. [LV2][LV3] (Your Attack Step) While your \"Awakened Dragon\" family Spirit/Ultimate is attacking, the opponent can not end the Attack Step via effects."
    },
    {
     "trigger": "STATIC",
     "flag": "NO_END_ATTACK",
     "lv": [
+     2,
      3
     ],
     "to": "own",
@@ -16073,12 +16160,19 @@
   "name_jp": "鳥獣氣兵・捌號ルリバード",
   "type": "Spirit",
   "color": "blue",
+  "colors": [
+   "blue",
+   "white"
+  ],
   "cost": 3,
   "reduction": {
    "blue": 1,
    "white": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -16884,7 +16978,8 @@
       }
      }
     ],
-    "raw": "[LV1] (Opposing Turn) (Can't Stack) When the opposing Hand increases via an opposing effect, you can destroy this Nexus. When you've done so, for each card increased, the opponent shows and returns a card from their Hand to the deckbottom."
+    "raw": "[LV1] (Opposing Turn) (Can't Stack) When the opposing Hand increases via an opposing effect, you can destroy this Nexus. When you've done so, for each card increased, the opponent shows and returns a card from their Hand to the deckbottom.",
+    "noStack": true
    }
   ]
  },
@@ -16977,6 +17072,10 @@
    "blue": 2
   },
   "symbols": 2,
+  "symbolColors": [
+   "blue",
+   "white"
+  ],
   "levels": [
    {
     "cores": 0
@@ -17688,8 +17787,18 @@
   "name_jp": "キズナリターン",
   "type": "Magic",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 2,
-  "reduction": {},
+  "reduction": {
+   "all": 1
+  },
   "symbols": 0,
   "levels": [],
   "families": [
@@ -17720,7 +17829,7 @@
   "reduction": {
    "green": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -17915,7 +18024,8 @@
       "do": "DESTROY",
       "symbolsLe": 1
      }
-    ]
+    ],
+    "once": false
    },
    {
     "trigger": "ACTIVATE",
@@ -18140,7 +18250,8 @@
      {
       "do": "CONTRACT_FIELD_ADVENT"
      }
-    ]
+    ],
+    "once": true
    },
    {
     "trigger": "ACTIVATE",
@@ -18164,7 +18275,8 @@
       },
       "orReturn": true
      }
-    ]
+    ],
+    "once": false
    }
   ],
   "fxComplete": true,
@@ -18181,12 +18293,19 @@
   "name_jp": "四十四代目異牙忍頭首シシノビ",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "green"
+  ],
   "cost": 7,
   "reduction": {
    "red": 3,
    "green": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -18921,12 +19040,19 @@
   "name_jp": "鳥獣氣兵・零號キリンジ",
   "type": "Spirit",
   "color": "blue",
+  "colors": [
+   "blue",
+   "white"
+  ],
   "cost": 5,
   "reduction": {
    "blue": 2,
    "white": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -19019,11 +19145,22 @@
   "name_jp": "戦国神龍ブレイジング・ソウルドラゴン",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 10,
   "reduction": {
    "red": 6
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -21269,7 +21406,7 @@
   "reduction": {
    "green": 6
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -21368,7 +21505,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "once": true
    }
   ],
   "fxComplete": true,
@@ -22065,12 +22203,19 @@
   "name_jp": "白銀の煌騎士ホワイトモノケイロス",
   "type": "Spirit",
   "color": "white",
+  "colors": [
+   "white",
+   "green"
+  ],
   "cost": 8,
   "reduction": {
    "green": 3,
    "white": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -23062,7 +23207,8 @@
      "costGe": 6
     },
     "raw": "[LV3] (Can't Stack) All your Cost 6 or more \"Thunderive\" family Spirits gain an extra Yellow symbol.",
-    "spiritOnly": true
+    "spiritOnly": true,
+    "noStack": true
    }
   ],
   "bicon": [
@@ -24118,7 +24264,8 @@
       }
      }
     ],
-    "raw": "[LV2] Flash - (Either Attack Step) By exhausting this Nexus, return five of your \"Awakened Dragon\" family cards in Soul State to the deckbottom. When you've done so, reveal five cards from your decktop. You can pay one cost to summon an \"Awakened Dragon\" family card from among them by paying one cost. Return any remaining cards to the deckbottom."
+    "raw": "[LV2] Flash - (Either Attack Step) By exhausting this Nexus, return five of your \"Awakened Dragon\" family cards in Soul State to the deckbottom. When you've done so, reveal five cards from your decktop. You can pay one cost to summon an \"Awakened Dragon\" family card from among them by paying one cost. Return any remaining cards to the deckbottom.",
+    "once": false
    }
   ]
  },
@@ -24243,7 +24390,12 @@
       "symbolsGe": 2,
       "battle": true
      }
-    ]
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    },
+    "once": false
    },
    {
     "trigger": "STATIC",
@@ -24527,9 +24679,14 @@
   "name": "Star Intention",
   "type": "Magic",
   "color": "red",
+  "colors": [
+   "red",
+   "white"
+  ],
   "cost": 5,
   "symbols": 1,
   "reduction": {
+   "all": 2,
    "red": 1,
    "white": 1
   },
@@ -25022,8 +25179,18 @@
   "name_jp": "キズナミスト",
   "type": "Magic",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 4,
-  "reduction": {},
+  "reduction": {
+   "all": 2
+  },
   "symbols": 0,
   "levels": [],
   "families": [
@@ -25353,7 +25520,7 @@
   "reduction": {
    "purple": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -25402,7 +25569,7 @@
   "reduction": {
    "green": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -25970,12 +26137,19 @@
   "name_jp": "忍頭領ソウルドラゴン・焔影",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "green"
+  ],
   "cost": 6,
   "reduction": {
    "red": 2,
    "green": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -26297,7 +26471,8 @@
       }
      }
     ],
-    "raw": "(Flash)(Either Attack Step)(Once per Turn: Same Name) By discarding this card from the Hand, send your Soul Core to any \"Contractor Ometeotl\" Grandwalker Nexus. When you've done so, if you have eight counters or more, you can summon this discarded card, treating all summon costs as paid. Soul Unleash: 1+ Soul Core [LV1][LV2][LV3](When Summoned/Attacks) Once per turn, you can destroy an opposing Spirit/Ultimate. Then, you can send the Soul Core and one core from your \"Contractor Ometeotl\" Grandwalker Nexus to this Spirit. When you've done so, negate an opposing active White Magic effect, besides any on-field effects."
+    "raw": "(Flash)(Either Attack Step)(Once per Turn: Same Name) By discarding this card from the Hand, send your Soul Core to any \"Contractor Ometeotl\" Grandwalker Nexus. When you've done so, if you have eight counters or more, you can summon this discarded card, treating all summon costs as paid. Soul Unleash: 1+ Soul Core [LV1][LV2][LV3](When Summoned/Attacks) Once per turn, you can destroy an opposing Spirit/Ultimate. Then, you can send the Soul Core and one core from your \"Contractor Ometeotl\" Grandwalker Nexus to this Spirit. When you've done so, negate an opposing active White Magic effect, besides any on-field effects.",
+    "onceKey": "sa"
    },
    {
     "trigger": "ATTACKS",
@@ -26328,7 +26503,8 @@
       }
      }
     ],
-    "raw": "(Flash)(Either Attack Step)(Once per Turn: Same Name) By discarding this card from the Hand, send your Soul Core to any \"Contractor Ometeotl\" Grandwalker Nexus. When you've done so, if you have eight counters or more, you can summon this discarded card, treating all summon costs as paid. Soul Unleash: 1+ Soul Core [LV1][LV2][LV3](When Summoned/Attacks) Once per turn, you can destroy an opposing Spirit/Ultimate. Then, you can send the Soul Core and one core from your \"Contractor Ometeotl\" Grandwalker Nexus to this Spirit. When you've done so, negate an opposing active White Magic effect, besides any on-field effects."
+    "raw": "(Flash)(Either Attack Step)(Once per Turn: Same Name) By discarding this card from the Hand, send your Soul Core to any \"Contractor Ometeotl\" Grandwalker Nexus. When you've done so, if you have eight counters or more, you can summon this discarded card, treating all summon costs as paid. Soul Unleash: 1+ Soul Core [LV1][LV2][LV3](When Summoned/Attacks) Once per turn, you can destroy an opposing Spirit/Ultimate. Then, you can send the Soul Core and one core from your \"Contractor Ometeotl\" Grandwalker Nexus to this Spirit. When you've done so, negate an opposing active White Magic effect, besides any on-field effects.",
+    "onceKey": "sa"
    }
   ],
   "fxComplete": true
@@ -26533,12 +26709,20 @@
   "name_jp": "白銀の終焉騎神ラグナ・ロック",
   "type": "Spirit",
   "color": "green",
+  "colors": [
+   "green",
+   "white"
+  ],
   "cost": 9,
   "reduction": {
    "green": 3,
    "white": 3
   },
   "symbols": 2,
+  "symbolColors": [
+   "green",
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -26912,6 +27096,7 @@
   "color": "purple",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "purple": 1
   },
   "symbols": 0,
@@ -26940,6 +27125,7 @@
   "color": "red",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "red": 1
   },
   "symbols": 0,
@@ -26976,6 +27162,7 @@
   "color": "green",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "green": 1
   },
   "symbols": 0,
@@ -27005,6 +27192,7 @@
   "color": "white",
   "cost": 5,
   "reduction": {
+   "all": 1,
    "white": 3
   },
   "symbols": 0,
@@ -27496,7 +27684,7 @@
    "yellow": 1,
    "god": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -27540,7 +27728,11 @@
    "green": 1,
    "purple": 1
   },
-  "symbols": 0,
+  "symbols": 2,
+  "symbolColors": [
+   "god-green",
+   "god-purple"
+  ],
   "levels": [
    {
     "cores": 0
@@ -27590,7 +27782,7 @@
   "reduction": {
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -27635,7 +27827,7 @@
   "reduction": {
    "yellow": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -27680,7 +27872,7 @@
   "reduction": {
    "blue": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -28282,7 +28474,7 @@
   "reduction": {
    "blue": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -28606,7 +28798,9 @@
   "type": "Magic",
   "color": "yellow",
   "cost": 4,
-  "reduction": {},
+  "reduction": {
+   "all": 2
+  },
   "symbols": 0,
   "levels": [],
   "families": [
@@ -28829,6 +29023,9 @@
    "god": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -28932,7 +29129,11 @@
    "yellow": 4,
    "god": 1
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "purple",
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -28981,7 +29182,7 @@
    "blue": 4,
    "god": 1
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -29468,8 +29669,9 @@
   "color": "red",
   "cost": 6,
   "reduction": {
-   "red": 1,
+   "all": 1,
    "purple": 1,
+   "red": 1,
    "white": 1
   },
   "symbols": 1,
@@ -29595,6 +29797,7 @@
   "color": "purple",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "purple": 1
   },
   "symbols": 1,
@@ -29703,6 +29906,7 @@
   "color": "purple",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "purple": 1,
    "white": 1
   },
@@ -30342,6 +30546,7 @@
   "color": "white",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "white": 1
   },
   "symbols": 1,
@@ -30584,6 +30789,7 @@
   "color": "yellow",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "yellow": 1
   },
   "symbols": 1,
@@ -30983,8 +31189,13 @@
   "type": "Spirit",
   "color": "red",
   "cost": 4,
-  "reduction": {},
+  "reduction": {
+   "all": 2
+  },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -31029,7 +31240,26 @@
    "This Spirit's symbol is also treated as Purple/Green/White/Yellow/Blue."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "symbol": true,
+    "colors": [
+     "purple",
+     "green",
+     "white",
+     "yellow",
+     "blue"
+    ]
+   }
+  ]
  },
  {
   "id": "BSC48-030",
@@ -31041,7 +31271,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -31083,7 +31313,7 @@
    "red": 2,
    "god": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -31126,7 +31356,7 @@
   "reduction": {
    "purple": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -31171,7 +31401,7 @@
    "green": 2,
    "god": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -31215,7 +31445,7 @@
    "white": 2,
    "god": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -31258,7 +31488,7 @@
    "white": 3,
    "god": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -31303,7 +31533,7 @@
    "yellow": 2,
    "god": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -31348,7 +31578,7 @@
    "yellow": 3,
    "god": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -31392,7 +31622,7 @@
    "blue": 2,
    "god": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -31437,7 +31667,7 @@
    "red": 1,
    "purple": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -31539,7 +31769,7 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -31579,7 +31809,7 @@
   "reduction": {
    "purple": 4
   },
-  "symbols": 0,
+  "symbols": 2,
   "levels": [
    {
     "cores": 0
@@ -31618,7 +31848,7 @@
   "reduction": {
    "white": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -31657,7 +31887,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -31696,7 +31926,7 @@
   "reduction": {
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -31735,7 +31965,7 @@
   "reduction": {
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -31777,7 +32007,7 @@
    "blue": 2,
    "god": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -31813,7 +32043,7 @@
   "reduction": {
    "blue": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -31854,7 +32084,11 @@
    "yellow": 1,
    "blue": 1
   },
-  "symbols": 0,
+  "symbols": 2,
+  "symbolColors": [
+   "blue",
+   "green"
+  ],
   "levels": [
    {
     "cores": 0
@@ -31984,7 +32218,7 @@
   "color": "red",
   "cost": 5,
   "reduction": {
-   "red": 4
+   "red": 3
   },
   "symbols": 0,
   "levels": [],
@@ -32048,6 +32282,7 @@
   "color": "purple",
   "cost": 5,
   "reduction": {
+   "all": 1,
    "purple": 1,
    "white": 1
   },
@@ -32126,6 +32361,7 @@
   "color": "white",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "white": 2
   },
   "symbols": 0,
@@ -32478,7 +32714,10 @@
    "red": 1,
    "god": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 0
@@ -32523,7 +32762,10 @@
    "blue": 1,
    "god": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 0
@@ -32564,8 +32806,13 @@
   "type": "Nexus",
   "color": "red",
   "cost": 4,
-  "reduction": {},
-  "symbols": 0,
+  "reduction": {
+   "all": 3
+  },
+  "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 0
@@ -32638,7 +32885,8 @@
       "Clever Machine",
       "Machine Beast"
      ],
-     "costGe": 3
+     "costGe": 3,
+     "type": "Spirit"
     },
     "actions": [
      {
@@ -32710,7 +32958,7 @@
   "reduction": {
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -32748,8 +32996,13 @@
   "type": "Nexus",
   "color": "red",
   "cost": 2,
-  "reduction": {},
-  "symbols": 0,
+  "reduction": {
+   "all": 1
+  },
+  "symbols": 1,
+  "symbolColors": [
+   "god-white"
+  ],
   "levels": [
    {
     "cores": 0
@@ -32786,30 +33039,15 @@
     ],
     "optional": true,
     "match": {
-     "anyOf": [
-      {
-       "family": [
-        "Heavenly Demon King",
-        "Evil Shadow",
-        "Clever Machine",
-        "Machine Beast",
-        "Vassal"
-       ],
-       "costGe": 2,
-       "type": "Spirit"
-      },
-      {
-       "family": [
-        "Heavenly Demon King",
-        "Evil Shadow",
-        "Clever Machine",
-        "Machine Beast",
-        "Vassal"
-       ],
-       "costGe": 2,
-       "type": "Ultimate"
-      }
-     ]
+     "family": [
+      "Heavenly Demon King",
+      "Evil Shadow",
+      "Clever Machine",
+      "Machine Beast",
+      "Vassal"
+     ],
+     "costGe": 2,
+     "type": "Spirit"
     },
     "actions": [
      {
@@ -32948,7 +33186,7 @@
   "reduction": {
    "blue": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -33037,7 +33275,7 @@
   "reduction": {
    "red": 6
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -33325,10 +33563,14 @@
   "color": "red",
   "cost": 8,
   "reduction": {
-   "white": 2,
-   "purple": 2
+   "all": 2,
+   "purple": 2,
+   "white": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -33456,11 +33698,16 @@
   "color": "red",
   "cost": 10,
   "reduction": {
-   "red": 1,
+   "all": 3,
    "purple": 1,
+   "red": 1,
    "white": 1
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "red",
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -33610,7 +33857,7 @@
   "reduction": {
    "red": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -33650,8 +33897,13 @@
   "type": "Spirit",
   "color": "red",
   "cost": 12,
-  "reduction": {},
+  "reduction": {
+   "all": 6
+  },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -33816,6 +34068,7 @@
   "color": "red",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "red": 1
   },
   "symbols": 1,
@@ -33909,6 +34162,7 @@
   "color": "red",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "red": 1
   },
   "symbols": 1,
@@ -33958,6 +34212,7 @@
   "color": "red",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "red": 1
   },
   "symbols": 1,
@@ -34006,6 +34261,7 @@
   "color": "red",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "red": 1
   },
   "symbols": 1,
@@ -34101,8 +34357,9 @@
   "color": "red",
   "cost": 4,
   "reduction": {
-   "red": 2,
-   "blue": 1
+   "all": 1,
+   "blue": 1,
+   "red": 2
   },
   "symbols": 1,
   "levels": [
@@ -34149,6 +34406,7 @@
   "color": "red",
   "cost": 5,
   "reduction": {
+   "all": 1,
    "red": 2
   },
   "symbols": 1,
@@ -34226,9 +34484,10 @@
   "color": "red",
   "cost": 6,
   "reduction": {
+   "all": 1,
    "red": 3
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -34317,7 +34576,9 @@
   "type": "Spirit",
   "color": "purple",
   "cost": 2,
-  "reduction": {},
+  "reduction": {
+   "all": 1
+  },
   "symbols": 1,
   "levels": [
    {
@@ -34380,6 +34641,7 @@
   "color": "purple",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "purple": 1
   },
   "symbols": 1,
@@ -34425,6 +34687,7 @@
   "color": "purple",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "purple": 1
   },
   "symbols": 1,
@@ -34471,6 +34734,7 @@
   "color": "purple",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "purple": 2
   },
   "symbols": 1,
@@ -34514,6 +34778,7 @@
   "color": "purple",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "purple": 1,
    "white": 1
   },
@@ -34564,6 +34829,7 @@
   "color": "purple",
   "cost": 5,
   "reduction": {
+   "all": 1,
    "purple": 2
   },
   "symbols": 1,
@@ -34664,6 +34930,7 @@
   "color": "purple",
   "cost": 5,
   "reduction": {
+   "all": 1,
    "purple": 2
   },
   "symbols": 1,
@@ -34710,6 +34977,7 @@
   "color": "purple",
   "cost": 6,
   "reduction": {
+   "all": 2,
    "purple": 2
   },
   "symbols": 1,
@@ -34759,6 +35027,7 @@
   "color": "purple",
   "cost": 7,
   "reduction": {
+   "all": 2,
    "purple": 3
   },
   "symbols": 1,
@@ -34888,6 +35157,7 @@
   "color": "green",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "green": 1
   },
   "symbols": 1,
@@ -34933,6 +35203,7 @@
   "color": "green",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "green": 1
   },
   "symbols": 1,
@@ -34976,6 +35247,7 @@
   "color": "green",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "green": 2
   },
   "symbols": 1,
@@ -35019,6 +35291,7 @@
   "color": "green",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "green": 1
   },
   "symbols": 1,
@@ -35091,6 +35364,7 @@
   "color": "green",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "green": 2,
    "purple": 1
   },
@@ -35136,6 +35410,7 @@
   "color": "green",
   "cost": 6,
   "reduction": {
+   "all": 1,
    "green": 3
   },
   "symbols": 1,
@@ -35184,6 +35459,7 @@
   "color": "green",
   "cost": 6,
   "reduction": {
+   "all": 1,
    "green": 3
   },
   "symbols": 1,
@@ -35312,6 +35588,7 @@
   "color": "white",
   "cost": 2,
   "reduction": {
+   "all": 1,
    "white": 1
   },
   "symbols": 1,
@@ -35361,6 +35638,7 @@
   "color": "white",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "white": 1
   },
   "symbols": 1,
@@ -35440,6 +35718,7 @@
   "color": "white",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "white": 2
   },
   "symbols": 1,
@@ -35527,8 +35806,9 @@
   "color": "white",
   "cost": 4,
   "reduction": {
-   "white": 2,
-   "red": 1
+   "all": 1,
+   "red": 1,
+   "white": 2
   },
   "symbols": 1,
   "levels": [
@@ -35575,6 +35855,7 @@
   "color": "white",
   "cost": 5,
   "reduction": {
+   "all": 1,
    "white": 2
   },
   "symbols": 1,
@@ -35663,6 +35944,7 @@
   "color": "white",
   "cost": 6,
   "reduction": {
+   "all": 1,
    "white": 2
   },
   "symbols": 1,
@@ -35713,6 +35995,7 @@
   "color": "yellow",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "yellow": 1
   },
   "symbols": 1,
@@ -35760,6 +36043,7 @@
   "color": "yellow",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "yellow": 2
   },
   "symbols": 1,
@@ -35809,6 +36093,7 @@
   "color": "yellow",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "yellow": 1
   },
   "symbols": 1,
@@ -35856,6 +36141,7 @@
   "color": "yellow",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "yellow": 2
   },
   "symbols": 1,
@@ -35903,6 +36189,7 @@
   "color": "yellow",
   "cost": 5,
   "reduction": {
+   "all": 1,
    "yellow": 1
   },
   "symbols": 1,
@@ -35948,6 +36235,7 @@
   "color": "yellow",
   "cost": 5,
   "reduction": {
+   "all": 1,
    "yellow": 2
   },
   "symbols": 1,
@@ -35995,6 +36283,7 @@
   "color": "yellow",
   "cost": 7,
   "reduction": {
+   "all": 1,
    "yellow": 3
   },
   "symbols": 1,
@@ -36040,6 +36329,7 @@
   "color": "yellow",
   "cost": 7,
   "reduction": {
+   "all": 2,
    "yellow": 3
   },
   "symbols": 1,
@@ -36159,6 +36449,7 @@
   "color": "blue",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "blue": 1
   },
   "symbols": 1,
@@ -36200,6 +36491,7 @@
   "color": "blue",
   "cost": 5,
   "reduction": {
+   "all": 1,
    "blue": 2,
    "red": 1
   },
@@ -36246,6 +36538,7 @@
   "color": "blue",
   "cost": 5,
   "reduction": {
+   "all": 1,
    "blue": 2,
    "white": 1
   },
@@ -36291,6 +36584,7 @@
   "color": "blue",
   "cost": 6,
   "reduction": {
+   "all": 1,
    "blue": 2
   },
   "symbols": 1,
@@ -36334,6 +36628,7 @@
   "color": "blue",
   "cost": 6,
   "reduction": {
+   "all": 1,
    "blue": 3
   },
   "symbols": 1,
@@ -36422,9 +36717,10 @@
   "color": "red",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -36465,9 +36761,10 @@
   "color": "red",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -36509,9 +36806,10 @@
   "color": "red",
   "cost": 5,
   "reduction": {
+   "all": 1,
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -36553,7 +36851,7 @@
    "red": 2,
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -36593,10 +36891,11 @@
   "color": "red",
   "cost": 5,
   "reduction": {
+   "all": 1,
    "red": 2,
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -36745,7 +37044,7 @@
    "purple": 1,
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -36816,9 +37115,10 @@
   "color": "purple",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "purple": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -36857,6 +37157,7 @@
   "color": "purple",
   "cost": 5,
   "reduction": {
+   "all": 1,
    "purple": 2,
    "red": 1
   },
@@ -36991,7 +37292,7 @@
    "green": 1,
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -37041,6 +37342,7 @@
   "color": "green",
   "cost": 5,
   "reduction": {
+   "all": 2,
    "green": 1,
    "white": 1
   },
@@ -37130,6 +37432,7 @@
   "color": "white",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "white": 1
   },
   "symbols": 0,
@@ -37172,6 +37475,7 @@
   "color": "white",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "white": 1,
    "yellow": 1
   },
@@ -37215,8 +37519,9 @@
   "color": "white",
   "cost": 5,
   "reduction": {
-   "white": 1,
-   "green": 1
+   "all": 2,
+   "green": 1,
+   "white": 1
   },
   "symbols": 0,
   "levels": [
@@ -37301,10 +37606,11 @@
   "color": "yellow",
   "cost": 5,
   "reduction": {
-   "yellow": 2,
-   "white": 1
+   "all": 1,
+   "white": 1,
+   "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -37345,10 +37651,11 @@
   "color": "yellow",
   "cost": 5,
   "reduction": {
-   "yellow": 2,
-   "white": 1
+   "all": 1,
+   "white": 1,
+   "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -37390,7 +37697,7 @@
    "blue": 1,
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -37430,10 +37737,11 @@
   "color": "blue",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "blue": 1,
    "green": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -37476,7 +37784,7 @@
    "blue": 2,
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -37515,9 +37823,10 @@
   "color": "red",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -37558,7 +37867,7 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -37644,9 +37953,10 @@
   "color": "green",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -37686,7 +37996,7 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -37725,9 +38035,10 @@
   "color": "white",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -37767,7 +38078,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -37805,9 +38116,10 @@
   "color": "yellow",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "yellow": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -37847,7 +38159,7 @@
   "reduction": {
    "yellow": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -37887,7 +38199,7 @@
   "reduction": {
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -37927,7 +38239,7 @@
   "reduction": {
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -37967,7 +38279,7 @@
   "reduction": {
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -38007,7 +38319,7 @@
   "reduction": {
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 2,
   "levels": [
    {
     "cores": 0
@@ -38045,6 +38357,7 @@
   "color": "red",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "red": 1
   },
   "symbols": 0,
@@ -38077,6 +38390,7 @@
   "color": "red",
   "cost": 5,
   "reduction": {
+   "all": 1,
    "red": 2
   },
   "symbols": 0,
@@ -38111,8 +38425,9 @@
   "color": "red",
   "cost": 5,
   "reduction": {
-   "red": 2,
-   "blue": 1
+   "all": 1,
+   "blue": 1,
+   "red": 2
   },
   "symbols": 0,
   "levels": [],
@@ -38145,6 +38460,7 @@
   "color": "purple",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "purple": 1
   },
   "symbols": 0,
@@ -38177,6 +38493,7 @@
   "color": "green",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "green": 1
   },
   "symbols": 0,
@@ -38241,6 +38558,7 @@
   "color": "green",
   "cost": 5,
   "reduction": {
+   "all": 1,
    "green": 3
   },
   "symbols": 0,
@@ -38274,6 +38592,7 @@
   "color": "white",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "white": 1
   },
   "symbols": 0,
@@ -38373,7 +38692,9 @@
   "type": "Magic",
   "color": "yellow",
   "cost": 4,
-  "reduction": {},
+  "reduction": {
+   "all": 1
+  },
   "symbols": 0,
   "levels": [],
   "families": [
@@ -38405,6 +38726,7 @@
   "color": "yellow",
   "cost": 5,
   "reduction": {
+   "all": 1,
    "yellow": 2
   },
   "symbols": 0,
@@ -38438,6 +38760,7 @@
   "color": "yellow",
   "cost": 8,
   "reduction": {
+   "all": 1,
    "yellow": 2
   },
   "symbols": 0,
@@ -38503,6 +38826,7 @@
   "color": "blue",
   "cost": 5,
   "reduction": {
+   "all": 1,
    "blue": 2
   },
   "symbols": 0,
@@ -38536,6 +38860,7 @@
   "color": "blue",
   "cost": 5,
   "reduction": {
+   "all": 1,
    "blue": 3
   },
   "symbols": 0,
@@ -38567,7 +38892,9 @@
   "type": "Spirit",
   "color": "red",
   "cost": 12,
-  "reduction": {},
+  "reduction": {
+   "all": 6
+  },
   "symbols": 1,
   "levels": [
    {
@@ -38611,8 +38938,10 @@
   "type": "Nexus",
   "color": "red",
   "cost": 4,
-  "reduction": {},
-  "symbols": 0,
+  "reduction": {
+   "all": 2
+  },
+  "symbols": 2,
   "levels": [
    {
     "cores": 0
@@ -38659,8 +38988,13 @@
   "type": "Nexus",
   "color": "red",
   "cost": 4,
-  "reduction": {},
+  "reduction": {
+   "all": 3
+  },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 0
@@ -38713,6 +39047,7 @@
   "color": "red",
   "cost": 7,
   "reduction": {
+   "all": 1,
    "red": 3
   },
   "symbols": 1,
@@ -38760,6 +39095,7 @@
   "color": "red",
   "cost": 8,
   "reduction": {
+   "all": 1,
    "red": 5
   },
   "symbols": 1,
@@ -38809,6 +39145,7 @@
   "color": "purple",
   "cost": 6,
   "reduction": {
+   "all": 1,
    "purple": 2
   },
   "symbols": 1,
@@ -38860,6 +39197,7 @@
   "color": "purple",
   "cost": 7,
   "reduction": {
+   "all": 1,
    "purple": 4
   },
   "symbols": 1,
@@ -38904,6 +39242,7 @@
   "color": "green",
   "cost": 6,
   "reduction": {
+   "all": 1,
    "green": 3
   },
   "symbols": 1,
@@ -38948,6 +39287,7 @@
   "color": "green",
   "cost": 6,
   "reduction": {
+   "all": 1,
    "green": 3
   },
   "symbols": 1,
@@ -38998,6 +39338,7 @@
   "color": "white",
   "cost": 7,
   "reduction": {
+   "all": 1,
    "white": 4
   },
   "symbols": 1,
@@ -39047,6 +39388,7 @@
   "color": "white",
   "cost": 8,
   "reduction": {
+   "all": 1,
    "white": 5
   },
   "symbols": 1,
@@ -39096,6 +39438,7 @@
   "color": "yellow",
   "cost": 6,
   "reduction": {
+   "all": 1,
    "yellow": 2
   },
   "symbols": 1,
@@ -39147,6 +39490,7 @@
   "color": "yellow",
   "cost": 7,
   "reduction": {
+   "all": 1,
    "yellow": 3
   },
   "symbols": 1,
@@ -39195,6 +39539,7 @@
   "color": "blue",
   "cost": 5,
   "reduction": {
+   "all": 1,
    "blue": 2
   },
   "symbols": 1,
@@ -39243,6 +39588,7 @@
   "color": "blue",
   "cost": 8,
   "reduction": {
+   "all": 1,
    "blue": 4
   },
   "symbols": 1,
@@ -39506,8 +39852,9 @@
   "color": "red",
   "cost": 4,
   "reduction": {
-   "red": 2,
-   "blue": 1
+   "all": 1,
+   "blue": 1,
+   "red": 2
   },
   "symbols": 1,
   "levels": [
@@ -39557,7 +39904,11 @@
    "red": 3,
    "white": 3
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "red",
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -39727,6 +40078,7 @@
   "color": "green",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "green": 1,
    "white": 1
   },
@@ -39988,6 +40340,7 @@
   "color": "white",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "white": 2,
    "yellow": 1
   },
@@ -40031,6 +40384,7 @@
   "color": "white",
   "cost": 6,
   "reduction": {
+   "all": 1,
    "white": 3
   },
   "symbols": 1,
@@ -40150,8 +40504,9 @@
   "color": "yellow",
   "cost": 3,
   "reduction": {
-   "yellow": 1,
-   "white": 1
+   "all": 1,
+   "white": 1,
+   "yellow": 1
   },
   "symbols": 1,
   "levels": [
@@ -40245,6 +40600,7 @@
   "color": "red",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "red": 1,
    "white": 1
   },
@@ -40289,6 +40645,7 @@
   "color": "purple",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "purple": 1,
    "white": 2
   },
@@ -40332,10 +40689,11 @@
   "color": "purple",
   "cost": 5,
   "reduction": {
+   "all": 1,
    "purple": 2,
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -40375,10 +40733,11 @@
   "color": "green",
   "cost": 5,
   "reduction": {
+   "all": 1,
    "green": 1,
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -40418,10 +40777,11 @@
   "color": "green",
   "cost": 5,
   "reduction": {
+   "all": 1,
    "green": 1,
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -40462,9 +40822,10 @@
   "color": "white",
   "cost": 5,
   "reduction": {
+   "all": 1,
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -40506,10 +40867,11 @@
   "color": "white",
   "cost": 5,
   "reduction": {
-   "white": 2,
-   "red": 1
+   "all": 1,
+   "red": 1,
+   "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -40549,8 +40911,9 @@
   "color": "white",
   "cost": 5,
   "reduction": {
-   "white": 2,
-   "red": 1
+   "all": 1,
+   "red": 1,
+   "white": 2
   },
   "symbols": 0,
   "levels": [
@@ -40593,10 +40956,11 @@
   "color": "white",
   "cost": 5,
   "reduction": {
-   "white": 1,
-   "red": 2
+   "all": 1,
+   "red": 2,
+   "white": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -40635,10 +40999,11 @@
   "color": "yellow",
   "cost": 5,
   "reduction": {
-   "yellow": 1,
-   "red": 2
+   "all": 1,
+   "red": 2,
+   "yellow": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -40676,10 +41041,11 @@
   "color": "blue",
   "cost": 5,
   "reduction": {
+   "all": 1,
    "blue": 1,
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -40718,10 +41084,11 @@
   "color": "blue",
   "cost": 5,
   "reduction": {
+   "all": 1,
    "blue": 1,
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -40762,7 +41129,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -40800,9 +41167,10 @@
   "color": "purple",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "purple": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -40840,9 +41208,10 @@
   "color": "white",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -40944,6 +41313,7 @@
   "color": "red",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "red": 1
   },
   "symbols": 0,
@@ -40975,6 +41345,7 @@
   "color": "red",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "red": 2
   },
   "symbols": 0,
@@ -41008,6 +41379,7 @@
   "color": "red",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "red": 2
   },
   "symbols": 0,
@@ -41230,6 +41602,7 @@
   "color": "white",
   "cost": 4,
   "reduction": {
+   "all": 2,
    "white": 1
   },
   "symbols": 0,
@@ -41296,6 +41669,9 @@
    "god": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 0
@@ -41341,6 +41717,9 @@
    "god": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 0
@@ -41384,7 +41763,7 @@
   "reduction": {
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -41429,7 +41808,7 @@
   "reduction": {
    "purple": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -41472,7 +41851,7 @@
   "reduction": {
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -41517,7 +41896,11 @@
   "reduction": {
    "red": 5
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "blue",
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -41613,8 +41996,9 @@
   "color": "red",
   "cost": 6,
   "reduction": {
-   "red": 3,
-   "blue": 1
+   "all": 1,
+   "blue": 1,
+   "red": 3
   },
   "symbols": 1,
   "levels": [
@@ -41710,9 +42094,10 @@
   "color": "purple",
   "cost": 7,
   "reduction": {
+   "all": 1,
    "purple": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,

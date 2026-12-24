@@ -317,7 +317,6 @@
      2
     ],
     "optional": true,
-    "noStack": true,
     "match": {
      "family": [
       "ZEZTZ"
@@ -333,7 +332,9 @@
       "targets": 1,
       "each": 1
      }
-    ]
+    ],
+    "once": true,
+    "sameName": true
    }
   ],
   "fxComplete": true

@@ -99,14 +99,15 @@ test('K-872 BS03-104 draws when a vanilla Spirit is destroyed in an Attack Step 
   const r = await page.evaluate(`(async () => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true;
     const n = BS.mkInst('BS03-104'); n.cores = 1; P.nexus = [n]; const out = [];
     const v = BS.mkInst('BS01-001'), t = BS.mkInst('BS31-008'); P.deck = [1,2,3].map(() => BS.mkInst('BS01-001')); G.step = 5; G.active = P.key;
-    let h = P.hand.length; await BS.fireFx(P, 'ALLY_DIED', null, { subject: v }); out.push(P.hand.length - h);
-    h = P.hand.length; await BS.fireFx(P, 'ALLY_DIED', null, { subject: t }); out.push(P.hand.length - h);
+    let h = P.hand.length; await BS.fireFx(P, 'ALLY_DIED', null, { subject: v, byBattle: true }); out.push(P.hand.length - h);
+    h = P.hand.length; await BS.fireFx(P, 'ALLY_DIED', null, { subject: v }); out.push(P.hand.length - h);      // by an effect: no draw
+    h = P.hand.length; await BS.fireFx(P, 'ALLY_DIED', null, { subject: t, byBattle: true }); out.push(P.hand.length - h);
     const e = BS.mkInst('BS01-001'); e.cores = 1; O.spirits = [e];
     await BS.fireFx(P, 'ALLY_BATTLE_WIN', null, { subject: v, attacking: true }); out.push(!!e.exhausted);
     n.cores = 3; await BS.fireFx(P, 'ALLY_BATTLE_WIN', null, { subject: t, attacking: true }); out.push(!!e.exhausted);
     await BS.fireFx(P, 'ALLY_BATTLE_WIN', null, { subject: v, attacking: true }); out.push(!!e.exhausted);
     return out; })()`);
-  assert.deepEqual(r, [1, 0, false, false, true], JSON.stringify(r));
+  assert.deepEqual(r, [1, 0, 0, false, false, true], JSON.stringify(r));
 });
 
 test('K-873 BS05-058 gives Evil Shadow Spirits +2000 BP in the own Attack Step and exhausts an opposing Spirit in the Start Step while one is controlled (LV2)', async () => {

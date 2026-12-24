@@ -1382,23 +1382,6 @@
     "raw": "[LV1][LV2] (When Summoned) If you have a Burst set, put two cores from the Void to your Reserve."
    },
    {
-    "trigger": "SUMMONED",
-    "lv": [
-     1,
-     2
-    ],
-    "actions": [
-     {
-      "do": "VOID_TO_RESERVE",
-      "n": 2,
-      "if": {
-       "burstSet": true
-      }
-     }
-    ],
-    "raw": "[LV1][LV2] (When Summoned) If you have a Burst set, put two cores from the Void to your Reserve."
-   },
-   {
     "trigger": "STATIC",
     "bp": 1000,
     "perReserve": true,
@@ -1427,7 +1410,7 @@
   "reduction": {
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -2055,7 +2038,7 @@
   "color": "yellow",
   "cost": 1,
   "reduction": {},
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -5610,7 +5593,7 @@
   "reduction": {
    "purple": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -5651,7 +5634,7 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -6016,7 +5999,7 @@
   "reduction": {
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -6639,7 +6622,7 @@
   "reduction": {
    "yellow": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -7639,7 +7622,7 @@
   "reduction": {
    "red": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -10728,7 +10711,7 @@
   "reduction": {
    "yellow": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -14188,7 +14171,6 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "REFRESH_SPIRIT",
@@ -17010,12 +16992,20 @@
   "name_jp": "冥怪傑ゾロ",
   "type": "Spirit",
   "color": "purple",
+  "colors": [
+   "purple",
+   "red"
+  ],
   "cost": 12,
   "reduction": {
    "purple": 2,
    "red": 2
   },
   "symbols": 2,
+  "symbolColors": [
+   "purple",
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -17419,12 +17409,20 @@
   "name_jp": "翼の覇獣スパ・ルーダ",
   "type": "Spirit",
   "color": "green",
+  "colors": [
+   "green",
+   "blue"
+  ],
   "cost": 12,
   "reduction": {
    "green": 2,
    "blue": 2
   },
   "symbols": 2,
+  "symbolColors": [
+   "blue",
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -17693,13 +17691,6 @@
   "image": "Armadidragon.jpg",
   "block": "18",
   "saga": 3,
-  "colors": [
-   "white",
-   "red"
-  ],
-  "symbolColors": [
-   "white"
-  ],
   "effects": [
    {
     "trigger": "STATIC",
@@ -17712,7 +17703,8 @@
     "colors": [
      "red"
     ],
-    "color": true
+    "color": true,
+    "symbol": true
    },
    {
     "trigger": "ATTACKS",
@@ -18227,12 +18219,20 @@
   "name_jp": "ドクトル・ファウスト",
   "type": "Spirit",
   "color": "yellow",
+  "colors": [
+   "yellow",
+   "white"
+  ],
   "cost": 12,
   "reduction": {
    "yellow": 2,
    "white": 2
   },
   "symbols": 2,
+  "symbolColors": [
+   "white",
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -19735,12 +19735,20 @@
   "name_jp": "超覇王ロード・ドラゴン・セイバー",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "white"
+  ],
   "cost": 10,
   "reduction": {
    "red": 3,
    "white": 3
   },
   "symbols": 2,
+  "symbolColors": [
+   "red",
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,

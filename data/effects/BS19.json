@@ -960,7 +960,8 @@
     ],
     "actions": [
      {
-      "do": "NO_BURST_BATTLE"
+      "do": "NO_BURST_BATTLE",
+      "color": "white"
      }
     ],
     "raw": "[LV1][LV2] (When Attacks) The opponent can't activate their White Burst. {{Rush|Red}} (While you have a Red symbol, the following effect activates next) : Draw a card."

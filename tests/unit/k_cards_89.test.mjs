@@ -40,8 +40,8 @@ test('K-919 SD03-003 attack +2000; K-920 SD03-007 also counts as Red', async () 
     const s = BS.mkInst('SD03-003'); s.cores = 1; P.spirits.push(s);
     const b0 = BS.bpOf(s);
     await BS.fireFx(P, 'ATTACKS', s, {});
-    const c = BS.CARDS['SD03-007'];
-    return { d: BS.bpOf(s) - b0, colors: c.colors };
+    const d = BS.bpOf(s) - b0, c = BS.mkInst('SD03-007'); c.cores = 1; P.spirits = [c];
+    return { d, colors: ['blue', 'red', 'green'].filter(x => BS.fxMatch(BS.CARDS[c.id], { color: x }, c)) };
   });
   assert.equal(r.d, 2000, JSON.stringify(r));
   assert.deepEqual(r.colors, ['blue', 'red'], JSON.stringify(r));
@@ -95,13 +95,13 @@ test('K-923 SD attack-draw cards draw one at their Lv; SD17-001/SD06-008 are als
     }
     P.spirits.length = 0; const lo = BS.mkInst('SD06-002'); lo.cores = 1; P.spirits.push(lo);
     const h = P.hand.length; await BS.fireFx(P, 'ATTACKS', lo, {}); out.lv1 = P.hand.length - h;
-    out.c1 = BS.CARDS['SD17-001'].colors; out.c2 = BS.CARDS['SD06-008'].colors;
+    const is = (id, color) => { const i = BS.mkInst(id); i.cores = 1; P.spirits = [i]; return BS.fxMatch(BS.CARDS[id], { color }, i); }; out.c1 = is('SD17-001', 'green'); out.c2 = is('SD06-008', 'red');
     return out;
   });
   const j = JSON.stringify(r);
   for (const id of ['SD06-002', 'SD10-003', 'SD19-003', 'SD42-002', 'SD37-001']) assert.equal(r[id], 1, j);
   assert.equal(r.lv1, 0, j);
-  assert.ok(r.c1.includes('green') && r.c2.includes('red'), j);
+  assert.ok(r.c1 && r.c2, j);
 });
 
 test('K-924 SD13-001: when destroyed, destroys an exhausted cost<=3 foe only', async () => {

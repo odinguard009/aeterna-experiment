@@ -40,5 +40,5 @@ test('K-1106 BS21-084 Main: a Spirit is treated as highest level; two cards with
   const { page } = await sharedBoard();
   const r = await page.evaluate(run('BS21-084', `const s = BS.mkInst('BS01-001'); s.cores = 1; P.spirits = [s]; P.deck = [1,2,3].map(() => BS.mkInst('BS01-001')); P.hand = [];`));
   assert.equal(r.impl, true, JSON.stringify(r));
-  assert.equal(r.hand, 0, JSON.stringify(r));   // no Red + Purple symbols on the Field: no draw
+  assert.equal(r.hand, 1, JSON.stringify(r));   // one Red symbol: the Red line draws, the Purple line does not
 });

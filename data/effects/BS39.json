@@ -62,6 +62,21 @@
      }
     ],
     "raw": "[LV2][LV3] (When Attacks) Destroy an opposing 6000 BP or less Spirit."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "white"
+    ]
    }
   ],
   "fxComplete": false,
@@ -78,6 +93,29 @@
   "residual": [
    "{{Burst|After Spirits/Braves are summoned by an opposing effect}} Destroy every opposing Spirit/Brave summoned by the effect which activated this Burst. After this effect resolves, summon this card without paying the cost.",
    "[LV2][LV3] (Your Attack Step) All your \"God-King\"/\"Ten Crown\" family Spirits gain an extra Red symbol."
+  ]
+ },
+ {
+  "id": "BS39-010",
+  "fxComplete": false,
+  "residual": [
+   "[LV2] When you {{Seal|Seal}}, during this turn, a \"God-King\" family Spirit you control gains +10000 BP."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "green"
+    ]
+   }
   ]
  },
  {
@@ -429,6 +467,29 @@
   ]
  },
  {
+  "id": "BS39-033",
+  "fxComplete": false,
+  "residual": [
+   "During Seal [LV2] Your \"Monkey\"-named Spirits can't be returned to the Hand/deck by opposing effects."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "blue"
+    ]
+   }
+  ]
+ },
+ {
   "id": "BS39-035",
   "effects": [
    {
@@ -516,12 +577,15 @@
       "do": "REFRESH_SPIRIT",
       "self": true,
       "if": {
-       "hasSymbol": "green",
+       "hasSymbol": [
+        "green",
+        "green"
+       ],
        "firstAttack": true
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) By destroying an opposing Cost 2/4 Spirit, put a core from the Void to this Spirit. {{Rush|Green}} (While you have Green symbols, the following effect activates next) : If this was the first attack of your turn, this Spirit refreshes."
+    "raw": "[LV1][LV2][LV3] (When Attacks) By destroying an opposing Cost 2/4 Spirit, put a core from the Void to this Spirit. {{Rush|Green}} (While you have Green symbols, the following effect activates next) Green + Green: If this was the first attack of your turn, this Spirit refreshes."
    }
   ]
  },
@@ -580,11 +644,14 @@
       "kind": "spirit",
       "exhaustedOnly": true,
       "if": {
-       "hasSymbol": "green"
+       "hasSymbol": [
+        "green",
+        "green"
+       ]
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Destroy an opposing Cost 5 or less Spirit. {{Rush|Green}} (While you have Green symbols, the following effects activate next) : Put a core from the Void to this Spirit. : Return an opposing exhausted Spirit to the deckbottom."
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Destroy an opposing Cost 5 or less Spirit. {{Rush|Green}} (While you have Green symbols, the following effects activate next) Green: Put a core from the Void to this Spirit. Green + Green: Return an opposing exhausted Spirit to the deckbottom."
    },
    {
     "trigger": "ATTACKS",
@@ -612,7 +679,10 @@
       "kind": "spirit",
       "exhaustedOnly": true,
       "if": {
-       "hasSymbol": "green"
+       "hasSymbol": [
+        "green",
+        "green"
+       ]
       }
      }
     ]

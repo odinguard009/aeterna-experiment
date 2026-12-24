@@ -3071,6 +3071,10 @@
    "ultimate": 2
   },
   "symbols": 2,
+  "symbolColors": [
+   "ultimate",
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -3123,6 +3127,9 @@
    "ultimate": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "god"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -4205,7 +4212,9 @@
   "type": "Spirit",
   "color": "purple",
   "cost": 7,
-  "reduction": {},
+  "reduction": {
+   "god": 4
+  },
   "symbols": 1,
   "levels": [
    {
@@ -4246,7 +4255,9 @@
   "type": "Spirit",
   "color": "yellow",
   "cost": 6,
-  "reduction": {},
+  "reduction": {
+   "god": 3
+  },
   "symbols": 1,
   "levels": [
    {
@@ -4292,7 +4303,9 @@
   "type": "Spirit",
   "color": "blue",
   "cost": 8,
-  "reduction": {},
+  "reduction": {
+   "god": 3
+  },
   "symbols": 1,
   "levels": [
    {
@@ -5221,6 +5234,14 @@
   "name_jp": "神話宝剣グラン・デーヴァ",
   "type": "Brave",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 4,
   "reduction": {
    "red": 1,
@@ -5231,6 +5252,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "god"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -5321,7 +5345,10 @@
         },
         {
          "color": "red",
-         "type": "Brave"
+         "type": "Brave",
+         "family": [
+          "God Arms"
+         ]
         }
        ]
       },
@@ -5347,11 +5374,15 @@
         "Celeste",
         "Avatar"
        ],
-       "costGe": 3
+       "costGe": 3,
+       "type": "Spirit"
       },
       {
        "color": "red",
-       "type": "Brave"
+       "type": "Brave",
+       "family": [
+        "God Arms"
+       ]
       }
      ]
     },
@@ -5361,8 +5392,7 @@
       "n": 1,
       "max": 15
      }
-    ],
-    "once": true
+    ]
    },
    {
     "trigger": "STATIC",
@@ -5399,7 +5429,8 @@
       "bp": 3000
      }
     ],
-    "raw": "{{gp|2}} [LV1][LV2] Flash - (Your Attack Step) (Send two cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit with [LV1][LV2] 3000 BP, and can only be destroyed by Grandwalker Nexuses."
+    "raw": "{{gp|2}} [LV1][LV2] Flash - (Your Attack Step) (Send two cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit with [LV1][LV2] 3000 BP, and can only be destroyed by Grandwalker Nexuses.",
+    "once": false
    },
    {
     "trigger": "ACTIVATE",
@@ -5424,7 +5455,8 @@
        ]
       }
      }
-    ]
+    ],
+    "once": false
    }
   ]
  },
@@ -5488,7 +5520,10 @@
         },
         {
          "color": "purple",
-         "type": "Brave"
+         "type": "Brave",
+         "family": [
+          "God Arms"
+         ]
         }
        ]
       },
@@ -5514,11 +5549,15 @@
         "Celeste",
         "Avatar"
        ],
-       "costGe": 3
+       "costGe": 3,
+       "type": "Spirit"
       },
       {
        "color": "purple",
-       "type": "Brave"
+       "type": "Brave",
+       "family": [
+        "God Arms"
+       ]
       }
      ]
     },
@@ -5528,8 +5567,7 @@
       "n": 1,
       "max": 15
      }
-    ],
-    "once": true
+    ]
    },
    {
     "trigger": "STATIC",
@@ -5567,7 +5605,8 @@
      }
     ],
     "raw": "{{gp|2}} [LV1][LV2] Flash - (Your Attack Step) (Send two cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit with [LV1][LV2] 3000 BP, and can only be destroyed by Grandwalker Nexuses.",
-    "spiritOnly": true
+    "spiritOnly": true,
+    "once": false
    },
    {
     "trigger": "ACTIVATE",
@@ -5646,11 +5685,22 @@
   "name_jp": "光導女神グラン・リリア",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 6,
   "reduction": {
    "god": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "god"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -5701,6 +5751,14 @@
   "name_jp": "創界神リリア",
   "type": "Nexus",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 2,
   "reduction": {},
   "symbols": 1,
@@ -7612,6 +7670,10 @@
   "name_jp": "重殻騎士ガンゾウム",
   "type": "Spirit",
   "color": "green",
+  "colors": [
+   "green",
+   "white"
+  ],
   "cost": 8,
   "reduction": {
    "green": 4,
@@ -7619,6 +7681,10 @@
    "god": 1
   },
   "symbols": 2,
+  "symbolColors": [
+   "green",
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -8915,12 +8981,19 @@
   "name_jp": "カイエンハイドラ",
   "type": "Spirit",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red"
+  ],
   "cost": 5,
   "reduction": {
    "blue": 2,
    "red": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -8951,7 +9024,23 @@
   "bicon": [
    "6"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "colors": [
+     "red"
+    ]
+   }
+  ]
  },
  {
   "id": "BS49-068",
@@ -9833,6 +9922,10 @@
   "name_jp": "スサノヲの轟天神殿",
   "type": "Nexus",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red"
+  ],
   "cost": 4,
   "reduction": {
    "blue": 1,
@@ -9840,6 +9933,10 @@
    "god": 1
   },
   "symbols": 2,
+  "symbolColors": [
+   "blue",
+   "red"
+  ],
   "levels": [
    {
     "cores": 0
@@ -10048,6 +10145,14 @@
   "name_jp": "ガーデニアフィールド",
   "type": "Magic",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 3,
   "reduction": {
    "yellow": 1,
@@ -10085,7 +10190,9 @@
   "type": "Spirit",
   "color": "red",
   "cost": 7,
-  "reduction": {},
+  "reduction": {
+   "god": 4
+  },
   "symbols": 1,
   "levels": [
    {
@@ -10133,7 +10240,9 @@
   "type": "Spirit",
   "color": "green",
   "cost": 6,
-  "reduction": {},
+  "reduction": {
+   "god": 3
+  },
   "symbols": 1,
   "levels": [
    {
@@ -10176,7 +10285,9 @@
   "type": "Spirit",
   "color": "white",
   "cost": 7,
-  "reduction": {},
+  "reduction": {
+   "god": 4
+  },
   "symbols": 1,
   "levels": [
    {
@@ -10226,7 +10337,7 @@
    "red": 1,
    "god": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -10269,7 +10380,7 @@
    "red": 2,
    "god": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -11044,6 +11155,10 @@
   "name_jp": "銀河星剣グランシャリオ",
   "type": "Brave",
   "color": "red",
+  "colors": [
+   "red",
+   "white"
+  ],
   "cost": 4,
   "reduction": {
    "red": 1,
@@ -11051,6 +11166,9 @@
    "god": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -11185,7 +11303,10 @@
         },
         {
          "color": "white",
-         "type": "Brave"
+         "type": "Brave",
+         "family": [
+          "God Arms"
+         ]
         }
        ]
       },
@@ -11211,11 +11332,15 @@
         "Celeste",
         "Avatar"
        ],
-       "costGe": 3
+       "costGe": 3,
+       "type": "Spirit"
       },
       {
        "color": "white",
-       "type": "Brave"
+       "type": "Brave",
+       "family": [
+        "God Arms"
+       ]
       }
      ]
     },
@@ -11225,8 +11350,7 @@
       "n": 1,
       "max": 15
      }
-    ],
-    "once": true
+    ]
    },
    {
     "trigger": "STATIC",
@@ -11263,7 +11387,8 @@
       "bp": 3000
      }
     ],
-    "raw": "{{gs|3}} [LV2] Flash - (Either Attack Step) (Send three cores from this Nexus to the Void) Refresh either this Nexus, or an \"Armored Dragon\" family Spirit you control."
+    "raw": "{{gs|3}} [LV2] Flash - (Either Attack Step) (Send three cores from this Nexus to the Void) Refresh either this Nexus, or an \"Armored Dragon\" family Spirit you control.",
+    "once": false
    },
    {
     "trigger": "ACTIVATE",
@@ -11289,7 +11414,8 @@
       }
      }
     ],
-    "raw": "{{gs|3}} [LV2] Flash - (Either Attack Step) (Send three cores from this Nexus to the Void) Refresh either this Nexus, or an \"Armored Dragon\" family Spirit you control."
+    "raw": "{{gs|3}} [LV2] Flash - (Either Attack Step) (Send three cores from this Nexus to the Void) Refresh either this Nexus, or an \"Armored Dragon\" family Spirit you control.",
+    "once": false
    }
   ]
  },
@@ -11299,6 +11425,10 @@
   "name_jp": "創界神スサノヲ",
   "type": "Nexus",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red"
+  ],
   "cost": 3,
   "reduction": {
    "blue": 1,
@@ -11336,7 +11466,23 @@
   "bicon": [
    "6"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "red",
+     "blue"
+    ]
+   }
+  ]
  },
  {
   "id": "BS49-XX01",
@@ -13948,12 +14094,19 @@
   "name_jp": "十王ヘンジョウ",
   "type": "Spirit",
   "color": "yellow",
+  "colors": [
+   "yellow",
+   "purple"
+  ],
   "cost": 4,
   "reduction": {
    "yellow": 2,
    "purple": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -14175,12 +14328,19 @@
   "name_jp": "十王ショコウ",
   "type": "Spirit",
   "color": "yellow",
+  "colors": [
+   "yellow",
+   "purple"
+  ],
   "cost": 5,
   "reduction": {
    "yellow": 2,
    "purple": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -14547,12 +14707,19 @@
   "name_jp": "三ツ首恐竜ロマレオノアラガミ",
   "type": "Spirit",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red"
+  ],
   "cost": 4,
   "reduction": {
    "blue": 1,
    "red": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -15163,6 +15330,10 @@
   "name_jp": "ツクヨミの陰陽神殿",
   "type": "Nexus",
   "color": "purple",
+  "colors": [
+   "purple",
+   "yellow"
+  ],
   "cost": 4,
   "reduction": {
    "purple": 1,
@@ -15170,6 +15341,10 @@
    "god": 1
   },
   "symbols": 2,
+  "symbolColors": [
+   "purple",
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 0
@@ -15594,7 +15769,9 @@
   "type": "Spirit",
   "color": "red",
   "cost": 8,
-  "reduction": {},
+  "reduction": {
+   "god": 4
+  },
   "symbols": 1,
   "levels": [
    {
@@ -15641,7 +15818,9 @@
   "type": "Spirit",
   "color": "purple",
   "cost": 6,
-  "reduction": {},
+  "reduction": {
+   "god": 3
+  },
   "symbols": 1,
   "levels": [
    {
@@ -15687,7 +15866,9 @@
   "type": "Spirit",
   "color": "white",
   "cost": 8,
-  "reduction": {},
+  "reduction": {
+   "god": 4
+  },
   "symbols": 1,
   "levels": [
    {
@@ -15733,6 +15914,14 @@
   "name_jp": "天翔ける創界神アレックス",
   "type": "Nexus",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 2,
   "reduction": {},
   "symbols": 1,
@@ -15800,8 +15989,7 @@
       "n": 1,
       "max": 5
      }
-    ],
-    "once": true
+    ]
    },
    {
     "trigger": "ACTIVATE",
@@ -15824,7 +16012,8 @@
       "bp": 3000
      }
     ],
-    "raw": "{{gp|3}} [LV1][LV2] Flash - (Your Attack Step) (Send three cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit with [LV1][LV2] 3000 BP, and can only be destroyed by Grandwalker Nexuses."
+    "raw": "{{gp|3}} [LV1][LV2] Flash - (Your Attack Step) (Send three cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit with [LV1][LV2] 3000 BP, and can only be destroyed by Grandwalker Nexuses.",
+    "once": false
    },
    {
     "trigger": "ACTIVATE",
@@ -16877,6 +17066,10 @@
   "name_jp": "創界神ツクヨミ",
   "type": "Nexus",
   "color": "purple",
+  "colors": [
+   "purple",
+   "yellow"
+  ],
   "cost": 3,
   "reduction": {
    "purple": 1,
@@ -16914,7 +17107,23 @@
   "bicon": [
    "6"
   ],
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "purple",
+     "yellow"
+    ]
+   }
+  ]
  },
  {
   "id": "BS50-X12",
@@ -16976,7 +17185,10 @@
         },
         {
          "color": "white",
-         "type": "Brave"
+         "type": "Brave",
+         "family": [
+          "God Arms"
+         ]
         }
        ]
       },
@@ -17002,11 +17214,15 @@
         "Celeste",
         "Avatar"
        ],
-       "costGe": 3
+       "costGe": 3,
+       "type": "Spirit"
       },
       {
        "color": "white",
-       "type": "Brave"
+       "type": "Brave",
+       "family": [
+        "God Arms"
+       ]
       }
      ]
     },
@@ -17016,8 +17232,7 @@
       "n": 1,
       "max": 15
      }
-    ],
-    "once": true
+    ]
    },
    {
     "trigger": "STATIC",
@@ -17054,7 +17269,8 @@
       "noRefresh": true
      }
     ],
-    "raw": "{{gp|3}} [LV1][LV2] Flash - (Either Attack Step) (Send three cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit with LV1/LV2 3000 BP that can't be refreshed, and can only be destroyed by Grandwalker Nexuses."
+    "raw": "{{gp|3}} [LV1][LV2] Flash - (Either Attack Step) (Send three cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit with LV1/LV2 3000 BP that can't be refreshed, and can only be destroyed by Grandwalker Nexuses.",
+    "once": false
    },
    {
     "trigger": "STATIC",
@@ -17136,12 +17352,23 @@
   "name_jp": "全能龍神グラン・ロロ・ドラゴレオン",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 7,
   "reduction": {
    "red": 2,
    "god": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "god"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -17185,6 +17412,14 @@
   "name_jp": "創界神ゼウス＝ロロ",
   "type": "Nexus",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 2,
   "reduction": {},
   "symbols": 1,
@@ -18183,6 +18418,7 @@
   "color": "purple",
   "cost": 4,
   "reduction": {
+   "god": 1,
    "purple": 2
   },
   "symbols": 1,
@@ -19745,10 +19981,6 @@
   "image": "Defender ShiningHeavenCleverMachine Futodama.png",
   "block": "51",
   "saga": 10,
-  "colors": [
-   "white",
-   "red"
-  ],
   "effects": [
    {
     "trigger": "STATIC",
@@ -19797,6 +20029,21 @@
      "step": "ATTACK",
      "oppTurn": true
     }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "red"
+    ]
    }
   ],
   "fxComplete": true,
@@ -20337,12 +20584,19 @@
   "name_jp": "十王シンコウ",
   "type": "Spirit",
   "color": "yellow",
+  "colors": [
+   "yellow",
+   "purple"
+  ],
   "cost": 4,
   "reduction": {
    "yellow": 1,
    "purple": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -21179,11 +21433,22 @@
   "name_jp": "エイジスの盾",
   "type": "Brave",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 5,
   "reduction": {
    "god": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "god"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -21228,6 +21493,10 @@
   "name_jp": "アマテラスの太陽神殿",
   "type": "Nexus",
   "color": "red",
+  "colors": [
+   "red",
+   "white"
+  ],
   "cost": 4,
   "reduction": {
    "red": 1,
@@ -21235,6 +21504,10 @@
    "god": 1
   },
   "symbols": 2,
+  "symbolColors": [
+   "red",
+   "white"
+  ],
   "levels": [
    {
     "cores": 0
@@ -21600,7 +21873,9 @@
   "type": "Spirit",
   "color": "green",
   "cost": 6,
-  "reduction": {},
+  "reduction": {
+   "god": 3
+  },
   "symbols": 1,
   "levels": [
    {
@@ -21645,7 +21920,9 @@
   "type": "Spirit",
   "color": "yellow",
   "cost": 6,
-  "reduction": {},
+  "reduction": {
+   "god": 3
+  },
   "symbols": 1,
   "levels": [
    {
@@ -21691,7 +21968,9 @@
   "type": "Spirit",
   "color": "blue",
   "cost": 5,
-  "reduction": {},
+  "reduction": {
+   "god": 3
+  },
   "symbols": 1,
   "levels": [
    {
@@ -21736,9 +22015,23 @@
   "name_jp": "超龍騎神グラン・サジット・ノヴァ",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 12,
-  "reduction": {},
+  "reduction": {
+   "god": 6
+  },
   "symbols": 2,
+  "symbolColors": [
+   "god",
+   "god"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -21788,6 +22081,10 @@
    "god": 3
   },
   "symbols": 2,
+  "symbolColors": [
+   "god",
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -22939,11 +23236,22 @@
   "name_jp": "創世の槍＆創世の盾",
   "type": "Brave",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 4,
   "reduction": {
    "god": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "god"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -22981,6 +23289,10 @@
   "name_jp": "創界神アマテラス",
   "type": "Nexus",
   "color": "red",
+  "colors": [
+   "red",
+   "white"
+  ],
   "cost": 3,
   "reduction": {
    "red": 1,
@@ -23158,6 +23470,14 @@
   "name_jp": "創世神龍ユナイト・ロロ・ドラゴン",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 8,
   "reduction": {
    "red": 1,
@@ -23168,6 +23488,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "god"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -23210,6 +23533,14 @@
   "name_jp": "創界神アレックス＝ロロ",
   "type": "Nexus",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 3,
   "reduction": {},
   "symbols": 1,
@@ -23277,7 +23608,11 @@
     "match": {
      "anyOf": [
       {
-       "costGe": 3
+       "costGe": 3,
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
       },
       {
        "type": "Ultimate"
@@ -23998,6 +24333,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -24194,7 +24532,7 @@
    "red": 2,
    "god": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -24237,7 +24575,7 @@
    "purple": 2,
    "god": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -24280,7 +24618,7 @@
    "green": 2,
    "god": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -24325,7 +24663,7 @@
    "ultimate": 1,
    "god": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -24369,7 +24707,7 @@
    "yellow": 2,
    "god": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -25565,7 +25903,7 @@
   "reduction": {
    "yellow": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -26351,7 +26689,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -26385,7 +26723,10 @@
   "reduction": {
    "yellow": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 0
@@ -26428,7 +26769,10 @@
   "reduction": {
    "yellow": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 0
@@ -27322,7 +27666,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -27775,7 +28119,7 @@
   "reduction": {
    "yellow": 6
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -29226,6 +29570,9 @@
    "blue": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -29815,7 +30162,7 @@
   "reduction": {
    "purple": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -30673,7 +31020,7 @@
   "reduction": {
    "yellow": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -30811,7 +31158,7 @@
   "reduction": {
    "blue": 5
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -30857,7 +31204,7 @@
   "reduction": {
    "red": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -31168,7 +31515,7 @@
   "reduction": {
    "yellow": 4
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -31212,7 +31559,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -31249,7 +31596,7 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -31286,7 +31633,7 @@
   "reduction": {
    "yellow": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -31419,7 +31766,10 @@
   "reduction": {
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 0
@@ -31474,7 +31824,10 @@
   "reduction": {
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 0
@@ -31529,7 +31882,10 @@
   "reduction": {
    "yellow": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 0
@@ -31582,7 +31938,10 @@
   "color": "red",
   "cost": 2,
   "reduction": {},
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 0
@@ -31894,6 +32253,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -31939,6 +32301,26 @@
   "rcode": "X",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "colors": [
+     "red",
+     "purple",
+     "white",
+     "yellow",
+     "blue"
+    ]
+   }
   ]
  },
  {
@@ -31951,7 +32333,11 @@
   "reduction": {
    "yellow": 6
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "yellow",
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -34211,6 +34597,9 @@
    "green": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -35111,7 +35500,7 @@
   "reduction": {
    "purple": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -35200,7 +35589,7 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -35288,7 +35677,7 @@
   "reduction": {
    "purple": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -35326,7 +35715,7 @@
   "reduction": {
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -35369,7 +35758,10 @@
    "yellow": 1,
    "blue": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 2
@@ -35768,7 +36160,7 @@
   "reduction": {
    "purple": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -35918,6 +36310,9 @@
   "cost": 13,
   "reduction": {},
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -36607,6 +37002,9 @@
    "red": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -36663,6 +37061,9 @@
    "green": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -36718,6 +37119,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -36781,6 +37185,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -36845,6 +37252,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -36904,7 +37314,10 @@
    "red": 1,
    "purple": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 0
@@ -36954,7 +37367,10 @@
    "purple": 1,
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 0
@@ -37004,7 +37420,10 @@
    "green": 1,
    "blue": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 0
@@ -37054,7 +37473,10 @@
    "blue": 1,
    "green": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 0
@@ -37211,6 +37633,9 @@
    "green": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -37507,6 +37932,9 @@
    "purple": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -37884,6 +38312,9 @@
    "red": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -37938,7 +38369,7 @@
   "reduction": {
    "purple": 6
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -37988,7 +38419,11 @@
    "purple": 4,
    "red": 2
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "purple",
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -38092,6 +38527,9 @@
    "purple": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -38146,6 +38584,9 @@
    "purple": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -38250,7 +38691,7 @@
   "reduction": {
    "green": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -38395,7 +38836,7 @@
   "reduction": {
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -38440,7 +38881,7 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -38485,7 +38926,7 @@
   "reduction": {
    "white": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -38530,7 +38971,7 @@
   "reduction": {
    "white": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -38575,7 +39016,7 @@
   "reduction": {
    "purple": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 7
@@ -38613,7 +39054,10 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 0
@@ -38661,7 +39105,10 @@
    "red": 1,
    "purple": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 0
@@ -38702,6 +39149,21 @@
   "rcode": "CP",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "purple"
+    ]
+   }
   ]
  },
  {
@@ -38714,7 +39176,10 @@
   "reduction": {
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 0
@@ -38762,7 +39227,10 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 0
@@ -38807,7 +39275,10 @@
   "color": "red",
   "cost": 2,
   "reduction": {},
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 0
@@ -38865,6 +39336,9 @@
    "purple": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -38913,7 +39387,7 @@
   "reduction": {
    "red": 6
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -38966,6 +39440,9 @@
    "red": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -39066,7 +39543,7 @@
   "reduction": {
    "white": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,

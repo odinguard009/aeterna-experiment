@@ -21,25 +21,26 @@ test('K-373 data: the bundle cards carry their printed clauses', async () => {
   ], JSON.stringify(r));
 });
 
-test('K-374 26RCB01-057 LV1-2 (Your Attack Step): a GAIM Spirit whose BP rose draws when the Hand is four or less', async () => {
+test('K-374 26RCB01-057 LV1-2 (Your Attack Step): a BP+ Flash effect on a GAIM Spirit draws once per turn with four or less cards in Hand', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(async spec => {
-    const l = BS.loadScenario(spec); if (l.error) return ['scenario', l.error];
-    const G = BS.G, P = G.p.player, t = window.SC.sakura, gaim = window.SC.gaim;
-    G.step = 5; G.active = P.key;
-    const h0 = P.hand.length;
-    await BS.fireFx(P, 'BP_REACHED', gaim, { subject: gaim, bpFrom: 0 });      // the engine fires from the Spirit that crossed
-    const on = P.hand.length - h0;
-    const other = BS.mkInst('26RBS01-004'); other.cores = 1; P.spirits.push(other);      // not a GAIM Spirit: nothing
-    const h1 = P.hand.length;
-    await BS.fireFx(P, 'BP_REACHED', other, { subject: other, bpFrom: 0 });
-    const off = P.hand.length - h1;
-    for (let i = 0; i < 4; i++) P.hand.push(BS.mkInst('26RBS01-005'));                    // Hand five: nothing
-    const h2 = P.hand.length;
-    await BS.fireFx(P, 'BP_REACHED', gaim, { subject: gaim, bpFrom: 0 });
-    return [on, off, P.hand.length - h2];
+    const out = {};
+    // 26RBS03-093 Luminous Recovery, Flash: BP+3000 to one Spirit (a real cast; the old test fired the trigger by hand with BP 0 before and hid that it never fired)
+    const run = async (who, extra, ctx, times = 1, nexus = true) => {
+      const l = BS.loadScenario(spec); if (l.error) return l.error;
+      const G = BS.G, P = G.p.player; G.step = 5; G.active = P.key; P.cpu = true; if (!nexus) P.nexus = P.nexus.filter(n => n.id !== '26RCB01-057');
+      const other = BS.mkInst('26RBS01-004'); other.cores = 1; P.spirits.push(other);
+      const t = who === 'gaim' ? P.spirits.find(s => s.id === '26RCB01-001') : other;
+      P.spirits = [t]; for (let i = 0; i < extra; i++) P.hand.push(BS.mkInst('26RBS01-005'));
+      let d = 0;
+      for (let k = 0; k < times; k++) { const m = BS.mkInst('26RBS03-093'); P.hand.push(m); const h = P.hand.length, bp = BS.bpOf(t); await BS.castMagic(P, { inst: m, target: null, plan: null, ctx, free: true }); if (ctx === 'flash' && BS.bpOf(t) !== bp + 3000) return 'no BP+'; d += P.hand.length - (h - 1); }
+      return d;
+    };
+    out.gaim = await run('gaim', 0, 'flash'); out.other = await run('other', 0, 'flash'); out.five = await run('gaim', 5, 'flash');
+    out.twice = await run('gaim', 0, 'flash', 2); out.main = await run('gaim', 0, 'main'); out.noNexus = await run('gaim', 0, 'flash', 1, false);
+    return out;
   }, SPEC('sakura-and-zekuga'));
-  assert.deepEqual(r, [1, 0, 0], JSON.stringify(r));
+  assert.deepEqual(r, { gaim: 1, other: 0, five: 0, twice: 1, main: 0, noNexus: 0 }, JSON.stringify(r));
 });
 
 test('K-375 26RCB01-057 LV2 (Your End Step): up to two Trash cores go to a Kamen Rider Gaim', async () => {

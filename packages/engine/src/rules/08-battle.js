@@ -25,7 +25,7 @@ function battleEndAttack() {                          // v0.43 "when this battle
   G.attackEnded = G.turnNo; log('The battle ends, and with it the Attack Step.');
 }
 const attackStepOver = () => !!G && G.attackEnded === G.turnNo;
-async function doBattle(attKey, att) { try { G.eob = []; G.battleMagic = []; G.battleResolved = false; await doBattleInner(attKey, att); if (G && !G.over && G.eob && G.eob.length) await endOfBattle(); const a2 = G && G.attacker; if (a2 && !G.over && G.p[attKey].spirits.includes(a2)) await fireFx(G.p[attKey], 'ALLY_BATTLE_END', null, { subject: a2, attacker: a2 }); } finally { if (G) { G.eob = null; G.battleMagic = null; G.battleResolved = false; battleEndAttack(); G.attacker = null; G.blocker = null; G.noBurst = null; G.noBurstType = null; G.noFlash = null; for (const k of ['player', 'opponent']) for (const f of fieldList(G.p[k])) { f.symBattle = 0; f.symLockBattle = null; f.symLockN = 0; } } }
+async function doBattle(attKey, att) { try { G.eob = []; G.battleMagic = []; G.battleResolved = false; await doBattleInner(attKey, att); if (G && !G.over && G.eob && G.eob.length) await endOfBattle(); const a2 = G && G.attacker; if (a2 && !G.over && G.p[attKey].spirits.includes(a2)) await fireFx(G.p[attKey], 'ALLY_BATTLE_END', null, { subject: a2, attacker: a2 }); } finally { if (G) { G.eob = null; G.battleMagic = null; G.battleResolved = false; revertNexusSpirits(true); battleEndAttack(); G.attacker = null; G.blocker = null; G.noBurst = null; G.noBurstType = null; G.noFlash = null; for (const k of ['player', 'opponent']) for (const f of fieldList(G.p[k])) { f.symBattle = 0; f.symLockBattle = null; f.symLockN = 0; } } }
   if (G && !G.over && G.braveLater && G.braveLater.length) for (const e of G.braveLater.splice(0)) await braveStayOffer(G.p[e.key], e.inst, e.zone);      // BRAVE-LEAVE: a Brave that stayed and kept fighting is asked after the battle
 }
 async function doBattleInner(attKey, att) {
@@ -38,7 +38,7 @@ async function doBattleInner(attKey, att) {
   log(`${who(A)} ${A.cpu ? 'attacks' : 'attack'} with ${CARDS[att.id].name} (${bpOf(att)} BP).`);
   G.attacker = att;
   io.view({ type: 'board' }); await wait(450);
-  await fireFxMulti([{ owner: A, trigger: 'ATTACKS', src: att, ctx: { attacker: att } }, { owner: A, trigger: 'ALLY_ATTACKS', src: att, ctx: { attacker: att } }, { owner: D, trigger: 'OPP_ATTACKS', src: att, ctx: { attacker: att } }]);   // one simultaneous pool
+  await fireFxMulti([{ owner: A, trigger: 'ATTACKS', src: att, ctx: { attacker: att } }, { owner: A, trigger: 'ALLY_ATTACKS', src: att, ctx: { attacker: att } }, { owner: D, trigger: 'OPP_ATTACKS', src: att, ctx: { attacker: att } }].concat(exhaustedEvs(null, null, [att], att.heavy)));   // one simultaneous pool
   if (G.over) { G.attacker = null; return; }
   if (A.spirits.includes(att)) { await maybeBurst(D, 'OPP_ATTACK', { attacker: att }); await flushBursts(); if (G.over) { G.attacker = null; return; }
     if (A.spirits.includes(att)) { await maybeBurst(A, 'ALLY_ATTACK', { subject: att, attacker: att }); await flushBursts(); if (G.over) { G.attacker = null; return; } } }   // v427 burst.also ALLY_ATTACK (BS75-051)   // v0.71 Burst "After an opposing Spirit attacks": after the attack's (When Attacks) effects
@@ -62,12 +62,12 @@ async function doBattleInner(attKey, att) {
   if (blk && !atkT && !(await payAbTax(D, blk, 'block'))) blk = null;
   if (blk && !atkT && !(await payBlockTax(D, att, blk))) blk = null;
   if (blk) {
-    G.blocker = blk;
+    G.blocker = blk; const tired = exhaustedEvs(null, null, [blk].concat(team).filter((x, i, L) => !x.exhausted && L.indexOf(x) === i));      // v661 the block declaration exhausts them
     if (atkT) { blk.exhausted = true; log(`${CARDS[att.id].name} attacks ${CARDS[blk.id].name} (${bpOf(blk)} BP) directly.`); }      // official Q&A BS59-011 / Q31705: the targeted Spirit is treated as declaring a block, so a refreshed one is exhausted (it cannot block again this turn)
     else { blk.exhausted = true; for (const x of team) x.exhausted = true; D.blocksThisTurn = (D.blocksThisTurn || 0) + 1;
     log(`${who(D)} ${D.cpu ? 'blocks' : 'block'} with ${CARDS[blk.id].name} (${bpOf(blk)} BP).`);
     io.view({ type: 'board' }); await wait(450);
-    await fireFxMulti([{ owner: A, trigger: 'ALLY_BLOCKED', src: att, ctx: { attacker: att, blocker: blk } }, { owner: D, trigger: 'BLOCKS', src: blk, ctx: { attacker: att, blocker: blk } }, { owner: D, trigger: 'ALLY_BLOCKS', src: blk, ctx: { attacker: att, blocker: blk, subject: blk } }].concat(team.filter(x => x !== blk).map(x => ({ owner: D, trigger: 'BLOCKS', src: x, ctx: { attacker: att, blocker: x } })))); }   // manual p. 30: one pool after the block
+    await fireFxMulti([{ owner: A, trigger: 'ALLY_BLOCKED', src: att, ctx: { attacker: att, blocker: blk } }, { owner: D, trigger: 'BLOCKS', src: blk, ctx: { attacker: att, blocker: blk } }, { owner: D, trigger: 'ALLY_BLOCKS', src: blk, ctx: { attacker: att, blocker: blk, subject: blk } }].concat(team.filter(x => x !== blk).map(x => ({ owner: D, trigger: 'BLOCKS', src: x, ctx: { attacker: att, blocker: x } })), tired)); }   // manual p. 30: one pool after the block
     if (G.over) return;
     [att, blk] = await flashTiming(attKey, att, blk);
     if (G.over) return;
@@ -129,12 +129,14 @@ async function lifeFlashDiscard(owner) {
   io.view({ type: 'board' });
   return true;
 }
+/* v575 per-type lock (BS71-CX03); v661 per-colour lock (NO_BURST_BATTLE color, BS19-060) */
+const burstKindLocked = (p, b) => { const k = G.noBurstType, c = CARDS[b.id]; return !!k && k.key === p.key && (k.color ? (c.colors || [c.color || c.symbol]).includes(k.color) : c.type === k.type); };
 async function maybeBurst1(owner, trigger, ctx) {
   if (trigger === 'LIFE_DECREASE' && !(ctx && ctx.selfCost) && G && !G.over) await lifeHandFx(owner);      // v411 magic.lifeHand
   const b = (ctx && ctx.fromSoul) || owner.burst; if (!b || b.mirage || b.burstHold || !G || G.over) return false;      // burstHold: FAQ Burst Q4 (runActions)
   if (G.noBurst === owner.key) return false;           // v0.38 "the opponent can't activate Burst effects" (this battle)
   if (burstLocked(owner)) return false;      // v340 static NO_OPP_BURST
-  if (G.noBurstType && G.noBurstType.key === owner.key && CARDS[b.id].type === G.noBurstType.type) return false;      // v575 per-type lock (BS71-CX03)
+  if (burstKindLocked(owner, b)) return false;
   const def = CARDS[b.id].burst, opp = G.p[other(owner.key)];
   if (def && def.when === 'LIFE_ANY' && (trigger === 'LIFE_DECREASE' || trigger === 'OPP_LIFE_DECREASE')) trigger = 'LIFE_ANY'; else if (trigger === 'OPP_LIFE_DECREASE') return false;
   const when = def && ((def.when === 'OPP_SUMMON_ADV_FX' && (trigger === 'OPP_SUMMON_FX' || trigger === 'OPP_ADVENT_FX')) || (def.when === 'ALLY_LOST' && (trigger === 'ALLY_DESTROYED' || trigger === 'ALLY_LOST'))) ? def.when : trigger;   // v0.71 "(When Summoned/Advents)" Burst condition

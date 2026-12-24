@@ -994,7 +994,8 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "once": true
    }
   ],
   "fxComplete": true,
@@ -1913,7 +1914,8 @@
      "costGe": 6
     },
     "raw": "[LV3] (Can't Stack) All your Cost 6 or more \"Thunderive\" family Spirits gain an extra Yellow symbol.",
-    "spiritOnly": true
+    "spiritOnly": true,
+    "noStack": true
    }
   ]
  },
@@ -2434,7 +2436,8 @@
       }
      }
     ],
-    "raw": "[LV2] Flash - (Either Attack Step) By exhausting this Nexus, return five of your \"Awakened Dragon\" family cards in Soul State to the deckbottom. When you've done so, reveal five cards from your decktop. You can pay one cost to summon an \"Awakened Dragon\" family card from among them by paying one cost. Return any remaining cards to the deckbottom."
+    "raw": "[LV2] Flash - (Either Attack Step) By exhausting this Nexus, return five of your \"Awakened Dragon\" family cards in Soul State to the deckbottom. When you've done so, reveal five cards from your decktop. You can pay one cost to summon an \"Awakened Dragon\" family card from among them by paying one cost. Return any remaining cards to the deckbottom.",
+    "once": false
    }
   ]
  },
@@ -2501,7 +2504,12 @@
       "symbolsGe": 2,
       "battle": true
      }
-    ]
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": true
+    },
+    "once": false
    },
    {
     "trigger": "STATIC",
@@ -3447,7 +3455,8 @@
       }
      }
     ],
-    "raw": "(Flash)(Either Attack Step)(Once per Turn: Same Name) By discarding this card from the Hand, send your Soul Core to any \"Contractor Ometeotl\" Grandwalker Nexus. When you've done so, if you have eight counters or more, you can summon this discarded card, treating all summon costs as paid. Soul Unleash: 1+ Soul Core [LV1][LV2][LV3](When Summoned/Attacks) Once per turn, you can destroy an opposing Spirit/Ultimate. Then, you can send the Soul Core and one core from your \"Contractor Ometeotl\" Grandwalker Nexus to this Spirit. When you've done so, negate an opposing active White Magic effect, besides any on-field effects."
+    "raw": "(Flash)(Either Attack Step)(Once per Turn: Same Name) By discarding this card from the Hand, send your Soul Core to any \"Contractor Ometeotl\" Grandwalker Nexus. When you've done so, if you have eight counters or more, you can summon this discarded card, treating all summon costs as paid. Soul Unleash: 1+ Soul Core [LV1][LV2][LV3](When Summoned/Attacks) Once per turn, you can destroy an opposing Spirit/Ultimate. Then, you can send the Soul Core and one core from your \"Contractor Ometeotl\" Grandwalker Nexus to this Spirit. When you've done so, negate an opposing active White Magic effect, besides any on-field effects.",
+    "onceKey": "sa"
    },
    {
     "trigger": "ATTACKS",
@@ -3478,7 +3487,8 @@
       }
      }
     ],
-    "raw": "(Flash)(Either Attack Step)(Once per Turn: Same Name) By discarding this card from the Hand, send your Soul Core to any \"Contractor Ometeotl\" Grandwalker Nexus. When you've done so, if you have eight counters or more, you can summon this discarded card, treating all summon costs as paid. Soul Unleash: 1+ Soul Core [LV1][LV2][LV3](When Summoned/Attacks) Once per turn, you can destroy an opposing Spirit/Ultimate. Then, you can send the Soul Core and one core from your \"Contractor Ometeotl\" Grandwalker Nexus to this Spirit. When you've done so, negate an opposing active White Magic effect, besides any on-field effects."
+    "raw": "(Flash)(Either Attack Step)(Once per Turn: Same Name) By discarding this card from the Hand, send your Soul Core to any \"Contractor Ometeotl\" Grandwalker Nexus. When you've done so, if you have eight counters or more, you can summon this discarded card, treating all summon costs as paid. Soul Unleash: 1+ Soul Core [LV1][LV2][LV3](When Summoned/Attacks) Once per turn, you can destroy an opposing Spirit/Ultimate. Then, you can send the Soul Core and one core from your \"Contractor Ometeotl\" Grandwalker Nexus to this Spirit. When you've done so, negate an opposing active White Magic effect, besides any on-field effects.",
+    "onceKey": "sa"
    }
   ],
   "fxComplete": true

@@ -21,7 +21,7 @@
  },
  {
   "id": "SD67-RV002",
-  "fxComplete": true,
+  "fxComplete": false,
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -44,11 +44,14 @@
   "highSpeed": true,
   "mechanics": [
    "High Speed"
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
   "id": "SD67-RV003",
-  "fxComplete": true,
+  "fxComplete": false,
   "effects": [
    {
     "trigger": "BLOCKS",
@@ -71,6 +74,9 @@
     ],
     "raw": "[LV1][LV2] (When Blocks) This Spirit gains +3000 BP. Also, if your Life is at three or less, this Spirit gains +3000 BP."
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -112,7 +118,7 @@
  },
  {
   "id": "SD67-RV006",
-  "fxComplete": true,
+  "fxComplete": false,
   "magic": {
    "timing": [
     "FLASH"
@@ -140,6 +146,9 @@
      ]
     }
    ]
-  }
+  },
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
  }
 ]

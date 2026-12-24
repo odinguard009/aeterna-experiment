@@ -35,7 +35,7 @@ test('K-1002 BS75-043 Vajdraco: without an Indra core nothing happens', async ()
 test('K-1003 BS75-069 Charged Crystal Cave: Flash symbol shield and Trash symbols for Thunderive cards', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => { BS.testSetup(); const G = BS.G, P = G.p.player; P.cpu = true;
-    const c = BS.CARDS['BS75-069'];
+    const c = BS.CARDS['BS75-069']; G.step = 5; G.active = G.p.opponent.key;      // (Opposing Attack Step)
     const n = BS.mkInst('BS75-069'); n.cores = 2; P.nexus = [n];
     const idx = BS.activatable(P, n, 'FLASH').map(x => x.idx);
     await BS.activateFx(P, n, idx[0]);

@@ -27,16 +27,25 @@
   "image": "Shamcaesar.png",
   "block": "10",
   "saga": 2,
-  "colors": [
-   "red",
-   "white"
-  ],
-  "symbolColors": [
-   "red"
-  ],
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "color": true,
+    "colors": [
+     "white"
+    ],
+    "symbol": true
+   }
+  ]
  },
  {
   "id": "BS10-002",
@@ -935,6 +944,9 @@
    "green": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -955,9 +967,21 @@
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Colour treatment authored by hand in Lane K (2026-11-01): the printed permanent \"also treated as\" clause is stored as the card colours list.",
   "rcode": "C",
-  "colors": [
-   "green",
-   "purple"
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "color": true,
+    "colors": [
+     "purple"
+    ],
+    "symbol": true
+   }
   ]
  },
  {
@@ -1881,7 +1905,7 @@
   "color": "yellow",
   "cost": 0,
   "reduction": {},
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -1934,7 +1958,7 @@
   "reduction": {
    "yellow": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -2001,7 +2025,7 @@
   "reduction": {
    "yellow": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -2133,7 +2157,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -2388,16 +2412,28 @@
   "image": "The BattleBeast Raygallop.jpg",
   "block": "10",
   "saga": 2,
-  "colors": [
-   "blue",
-   "yellow"
-  ],
   "symbolColors": [
    "blue"
   ],
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "color": true,
+    "colors": [
+     "yellow"
+    ],
+    "symbol": true
+   }
+  ]
  },
  {
   "id": "BS10-052",
@@ -2849,7 +2885,7 @@
    "red": 2,
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -4923,7 +4959,7 @@
       {
        "do": "DESTROY",
        "match": {
-        "type": "Brave"
+        "hasBrave": true
        }
       }
      ]
@@ -5651,7 +5687,9 @@
   "type": "Spirit",
   "color": "purple",
   "cost": 2,
-  "reduction": {},
+  "reduction": {
+   "purple": 1
+  },
   "symbols": 1,
   "levels": [
    {
@@ -6285,7 +6323,7 @@
   "reduction": {
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -6808,7 +6846,8 @@
     "colors": [
      "red"
     ],
-    "color": true
+    "color": true,
+    "symbol": true
    },
    {
     "trigger": "STATIC",
@@ -6820,7 +6859,8 @@
     "colors": [
      "purple"
     ],
-    "color": true
+    "color": true,
+    "symbol": true
    },
    {
     "trigger": "STATIC",
@@ -6832,7 +6872,8 @@
     "colors": [
      "white"
     ],
-    "color": true
+    "color": true,
+    "symbol": true
    }
   ]
  },
@@ -9242,7 +9283,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -9369,7 +9410,7 @@
   "reduction": {
    "red": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -9425,7 +9466,7 @@
   "reduction": {
    "red": 3
   },
-  "symbols": 0,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -9470,7 +9511,7 @@
   "reduction": {
    "red": 5
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -9561,13 +9602,25 @@
   "image": "Swordoll.jpg",
   "block": "12",
   "saga": 2,
-  "colors": [
-   "purple",
-   "white"
-  ],
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) and smoke-checked; not yet checked against the card image.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "white"
+    ]
+   }
+  ]
  },
  {
   "id": "BS12-010",
@@ -10252,13 +10305,6 @@
   "mechanics": [
    "Heavy Armor"
   ],
-  "colors": [
-   "white",
-   "red"
-  ],
-  "symbolColors": [
-   "white"
-  ],
   "effects": [
    {
     "trigger": "STATIC",
@@ -10278,6 +10324,20 @@
       "Magic"
      ]
     }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "color": true,
+    "colors": [
+     "red"
+    ],
+    "symbol": true
    }
   ],
   "fxComplete": true,
@@ -10709,7 +10769,9 @@
   "type": "Spirit",
   "color": "yellow",
   "cost": 1,
-  "reduction": {},
+  "reduction": {
+   "yellow": 3
+  },
   "symbols": 1,
   "levels": [
    {
@@ -11018,12 +11080,20 @@
   "name_jp": "天王神龍スレイ・カエルス",
   "type": "Spirit",
   "color": "yellow",
+  "colors": [
+   "yellow",
+   "white"
+  ],
   "cost": 6,
   "reduction": {
    "yellow": 2,
    "white": 2
   },
   "symbols": 2,
+  "symbolColors": [
+   "white",
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -11380,7 +11450,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -17046,7 +17116,7 @@
    "green": 1,
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -17343,7 +17413,8 @@
     "colors": [
      "red"
     ],
-    "color": true
+    "color": true,
+    "symbol": true
    }
   ]
  },
@@ -17438,7 +17509,7 @@
    "purple": 2,
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -17514,7 +17585,7 @@
    "white": 2,
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -17570,7 +17641,7 @@
    "yellow": 2,
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -17606,7 +17677,7 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -17637,7 +17708,7 @@
   "reduction": {
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -17668,7 +17739,7 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2

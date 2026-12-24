@@ -894,6 +894,33 @@
   ]
  },
  {
+  "id": "BS63-081",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] This Nexus' symbol is also treated as Purple/Green/White/Yellow/Blue.",
+   "[LV2] (Once per Turn: Same Name) When your “Judgment” family Spirit is summoned/Advent, your counter +1, draw a card, and put a core from the Void to this Nexus."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "purple",
+     "green",
+     "white",
+     "yellow",
+     "blue"
+    ]
+   }
+  ]
+ },
+ {
   "id": "BS63-082",
   "mechanics": [
    "Burst"
@@ -1006,7 +1033,7 @@
  },
  {
   "id": "BS63-CP10",
-  "fxComplete": true,
+  "fxComplete": false,
   "magic": {
    "timing": [
     "MAIN",
@@ -1030,7 +1057,10 @@
      "value": 3000
     }
    }
-  }
+  },
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
  },
  {
   "id": "BS63-CP11",

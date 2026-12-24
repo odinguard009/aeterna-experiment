@@ -136,7 +136,7 @@ test('PL-09 your Field, the result title and the Key Card banner are centred', a
     const caps = [...document.querySelectorAll('#view-playmat .row-header-badge span:first-child')].filter(e => e.getBoundingClientRect().width).map(e => e.getBoundingClientRect().left), labels = Math.max(...caps) - Math.min(...caps);
     O.spirits = [O.spirits[0] || BS.mkInst(Object.keys(BS.CARDS)[0])]; BS.render(); await wait(200);
     BS.win('player', 'test'); await wait(1200);
-    const big = document.querySelector('.rs-big'); big.textContent = 'MATCH OVER'; big.style.width = '200px'; big.style.marginInline = 'auto';   /* the owner's phone wraps it (larger system font) */
+    const big = document.querySelector('.rs-big'); big.textContent = 'MATCH OVER'; big.style.width = '200px'; big.style.whiteSpace = 'normal'; big.style.marginInline = 'auto';   /* the owner's phone wraps it (larger system font) */
     const tl = document.querySelectorAll('.rs-tile small')[1]; tl.textContent = 'Player Life'; tl.style.width = '60px'; const tr = document.createRange(); tr.selectNodeContents(tl); const tile = Math.max(...[...tr.getClientRects()].map(q => Math.abs(q.left + q.width / 2 - mid(tl))));
     const range = document.createRange(); range.selectNodeContents(big);
     const lines = [...range.getClientRects()].map(q => Math.abs(q.left + q.width / 2 - mid(big)));
@@ -170,4 +170,36 @@ test('PL-11 on a phone the tutorial text uses the width of its bar', async () =>
     return { ratio: p.width / b.getBoundingClientRect().width, below: s.top >= p.bottom - 1 };
   });
   assert.ok(r.ratio > 0.85 && r.below, JSON.stringify(r)); assert.deepEqual(errors, []); await ctx.close();
+});
+
+test('PL-13 the match result fits one page without scrolling, its button rows have no hole, and a watched match names its decks', async () => {
+  for (const [w, h, ts] of [[360, 640, ''], [412, 797, 'larger'], [360, 520, 'larger'], [640, 360, 'larger']]) {
+    const { ctx, page, errors } = await board(w, h);
+    const r = await page.evaluate(async ts => {
+      if (ts) document.documentElement.dataset.ts = ts;
+      const G = BS.G; G.meta = null; G.watch = true; G.rand = PREBUILT[0].id; G.winner = 'opponent'; G.over = true; G.last = "CPU wins: Your deck's Life reached 0.";
+      showGameOver(); await new Promise(res => setTimeout(res, 700));
+      const box = document.querySelector('#action-modal .modal-box'), act = document.getElementById('modal-actions').getBoundingClientRect(), rows = {};
+      for (const b of document.querySelectorAll('#modal-actions .modal-btn')) { const q = b.getBoundingClientRect(), k = Math.round(q.top); rows[k] = Math.max(rows[k] || 0, q.right); }
+      const ends = Object.values(rows), q = box.getBoundingClientRect();
+      return { scroll: box.scrollHeight - box.clientHeight, inside: q.top >= 0 && q.bottom <= innerHeight + 1 && act.bottom <= innerHeight + 1, even: Math.max(...ends) - Math.min(...ends), name: document.querySelector('.rs-dk-tx b').textContent, title: document.querySelector('.rs-big').getClientRects().length,
+        cut: [...box.querySelectorAll('.modal-btn')].filter(b => b.scrollWidth > b.clientWidth + 1).map(b => b.textContent) };
+    }, ts);
+    assert.ok(r.scroll <= 1 && r.inside && r.even <= 2 && r.name.length > 2, `${w}x${h}: ${JSON.stringify(r)}`); assert.deepEqual(r.cut, []); assert.deepEqual(errors, []); await ctx.close();
+  }
+});
+
+test('PL-14 the summon caption: who acts on line one, the card name on line two, both centred', async () => {
+  const { ctx, page, errors } = await board(360, 740);
+  const r = await page.evaluate(async () => {
+    BS.G.watch = true; SETTINGS.anim = 'full'; const out = [];      // also in a watched match (owner, 2026-12-24)
+    for (const [side, kind] of [['player', 'SUMMON'], ['opponent', 'MAGIC']]) {
+      for (let i = 0; i < 200 && document.querySelector('.ae-magic'); i++) await new Promise(res => setTimeout(res, 50));
+      playedReveal({ id: '26RCB01-041', side }, kind); for (let i = 0; i < 200 && !document.querySelector('.ae-magic-h'); i++) await new Promise(res => setTimeout(res, 50));
+      const [a, b] = document.querySelectorAll('.ae-magic-h > *'), mid = e => { const g = document.createRange(); g.selectNodeContents(e); return Math.max(...[...g.getClientRects()].map(q => Math.abs(q.left + q.width / 2 - innerWidth / 2))); };
+      out.push([a.textContent, b.textContent === BS.CARDS['26RCB01-041'].name, b.getBoundingClientRect().top >= a.getBoundingClientRect().bottom, mid(a) <= 4 && mid(b) <= 4]);
+    }
+    return out;
+  });
+  assert.deepEqual(r, [['You Summon:', true, true, true], ['CPU Casts:', true, true, true]], JSON.stringify(r)); assert.deepEqual(errors, []); await ctx.close();
 });

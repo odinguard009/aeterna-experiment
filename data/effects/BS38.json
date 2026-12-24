@@ -201,7 +201,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Send a core from any opposing Spirits to the Reserve. If you control any Ultimate, instead, send three cores from an opposing Spirit to their Reserve."
+    "raw": "[LV1][LV2] (When Summoned) Send a core from any opposing Spirits to the Reserve. If you control any Ultimate, instead, send three cores from an opposing Spirit to their Reserve."
    }
   ],
   "fxComplete": true
@@ -601,6 +601,30 @@
      }
     ],
     "raw": "[LV1][LV2] {{Meal|Cost 2/4/6}} (When Summoned) You can reveal two cards from your decktop. Among them, you can summon one Cost 2/4/6 \"Drifting Spirit\" family Spirit card, without paying the cost. Discard any unsummoned or remaining cards."
+   }
+  ]
+ },
+ {
+  "id": "BS38-037",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] When summoning [The MonkeyTwelveGodKing Hanumerlin] from your Hand, for each card in your Removed Zone, its cost gets -1."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "blue"
+    ]
    }
   ]
  },
@@ -1160,6 +1184,29 @@
   }
  },
  {
+  "id": "BS38-RV001",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (Your Main Step) When you are summoning an originally Cost 7 or more Spirit card from the Hand, this Spirit gains two extra Red symbols."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "white"
+    ]
+   }
+  ]
+ },
+ {
   "id": "BS38-RV002",
   "mechanics": [
    "Accel"
@@ -1222,6 +1269,29 @@
   "residual": [
    "Flash - Soul Swift (Either Attack Step) You can summon this Spirit card from your Hand by using (Soul Core) from the Reserve to pay the entire summon cost and cores from the Reserve to put onto it.",
    "[LV2][LV3] (When Attacks/Blocks) Once per turn, refresh a Spirit with \"High Speed\"/\"Swift\"-named effects you control."
+  ]
+ },
+ {
+  "id": "BS38-RV011",
+  "fxComplete": false,
+  "residual": [
+   "During Seal This Spirit/Spirit card gains the \"Ten Crown\" family."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "red"
+    ]
+   }
   ]
  },
  {

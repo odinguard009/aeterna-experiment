@@ -32,6 +32,7 @@ test('LOAD-3: at a real start the logo build runs only after boot and ends befor
   await page.addInitScript(() => {
     Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false });
     new MutationObserver(() => {
+      if (document.querySelector('#cotd .cfw') && window.__logo == null) { const l = document.getElementById('loader'); window.__logo = l ? l.getAnimations({ subtree: true }).filter(a => a.effect.target instanceof SVGElement && a.effect.getTiming().iterations !== Infinity && a.playState === 'running').length : 0; }
       const d = document.getElementById('loader');
       if (d && d.classList.contains('done') && !window.__left) window.__left = d.getAnimations({ subtree: true }).filter(a => a.effect.target instanceof SVGElement && a.effect.getTiming().iterations !== Infinity).map(a => a.playState);
     }).observe(document, { subtree: true, childList: true, attributes: true });
@@ -41,6 +42,10 @@ test('LOAD-3: at a real start the logo build runs only after boot and ends befor
   const left = await page.evaluate(() => window.__left);
   assert.ok(left.length > 5, 'the build animated');
   assert.ok(left.every(s => s === 'finished'), 'nothing cut off: ' + left.join());
+  await page.waitForFunction(() => window.__logo != null, null, { timeout: 5000 });
+  assert.equal(await page.evaluate(() => window.__logo), 0, 'the Card of the Day is not built while the logo plays');
+  assert.equal(await page.evaluate(() => document.querySelectorAll('#play-cpu option').length), 0, 'the CPU deck list waits for the Play page');
+  assert.ok(await page.evaluate(() => { BS.switchView('view-play'); return document.querySelectorAll('#play-cpu option').length; }) > 50);
   await page.waitForFunction(() => !document.getElementById('loader'), null, { timeout: 5000 });
   assert.equal(await page.evaluate(() => { BS.showLoading('x'); return document.getElementById('loader').classList.contains('play'); }), true, 'later waits show the built logo');
   await page.close();

@@ -791,6 +791,37 @@
   ]
  },
  {
+  "id": "BSC48-029",
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|s|After your Life is reduced}}",
+   "Draw a card. After this effect resolves, summon this card without paying the cost.",
+   "[LV1][LV2][LV3] (When Summoned)",
+   "You can reveal five cards from your decktop. Among them, add a Soul Burst card, and a \"Catalyst\" family card to the Hand. Return any remaining cards to the deckbottom.",
+   "[LV2][LV3]",
+   "This Spirit's symbol is also treated as Purple/Green/White/Yellow/Blue."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "symbol": true,
+    "colors": [
+     "purple",
+     "green",
+     "white",
+     "yellow",
+     "blue"
+    ]
+   }
+  ]
+ },
+ {
   "id": "BSC48-030",
   "brave": {
    "bp": 4000,
@@ -1274,7 +1305,8 @@
       "Clever Machine",
       "Machine Beast"
      ],
-     "costGe": 3
+     "costGe": 3,
+     "type": "Spirit"
     },
     "actions": [
      {
@@ -1348,30 +1380,15 @@
     ],
     "optional": true,
     "match": {
-     "anyOf": [
-      {
-       "family": [
-        "Heavenly Demon King",
-        "Evil Shadow",
-        "Clever Machine",
-        "Machine Beast",
-        "Vassal"
-       ],
-       "costGe": 2,
-       "type": "Spirit"
-      },
-      {
-       "family": [
-        "Heavenly Demon King",
-        "Evil Shadow",
-        "Clever Machine",
-        "Machine Beast",
-        "Vassal"
-       ],
-       "costGe": 2,
-       "type": "Ultimate"
-      }
-     ]
+     "family": [
+      "Heavenly Demon King",
+      "Evil Shadow",
+      "Clever Machine",
+      "Machine Beast",
+      "Vassal"
+     ],
+     "costGe": 2,
+     "type": "Spirit"
     },
     "actions": [
      {

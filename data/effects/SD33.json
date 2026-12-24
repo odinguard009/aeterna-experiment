@@ -142,7 +142,7 @@
         "do": "DESTROY",
         "bpLe": 9000,
         "match": {
-         "type": "Brave"
+         "hasBrave": true
         }
        }
       ]

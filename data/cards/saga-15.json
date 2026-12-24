@@ -327,7 +327,9 @@
   "type": "Spirit",
   "color": "red",
   "cost": 4,
-  "reduction": {},
+  "reduction": {
+   "all": 2
+  },
   "symbols": 1,
   "levels": [
    {
@@ -1634,7 +1636,9 @@
   "type": "Spirit",
   "color": "green",
   "cost": 3,
-  "reduction": {},
+  "reduction": {
+   "all": 2
+  },
   "symbols": 1,
   "levels": [
    {
@@ -3271,7 +3275,7 @@
   "color": "blue",
   "cost": 1,
   "reduction": {},
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -3370,7 +3374,7 @@
   "reduction": {
    "blue": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -3529,7 +3533,9 @@
   "type": "Spirit",
   "color": "blue",
   "cost": 6,
-  "reduction": {},
+  "reduction": {
+   "all": 3
+  },
   "symbols": 1,
   "levels": [
    {
@@ -4564,26 +4570,13 @@
     ],
     "optional": true,
     "match": {
-     "anyOf": [
-      {
-       "family": [
-        "Puppet Beast",
-        "Devotee",
-        "Concluser"
-       ],
-       "costGe": 3,
-       "type": "Spirit"
-      },
-      {
-       "family": [
-        "Puppet Beast",
-        "Devotee",
-        "Concluser"
-       ],
-       "costGe": 3,
-       "type": "Ultimate"
-      }
-     ]
+     "family": [
+      "Puppet Beast",
+      "Devotee",
+      "Concluser"
+     ],
+     "costGe": 3,
+     "type": "Spirit"
     },
     "actions": [
      {
@@ -5204,7 +5197,7 @@
   "reduction": {
    "blue": 5
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -5265,9 +5258,23 @@
   "name_jp": "フェイタル・ジャッジメント",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 13,
-  "reduction": {},
+  "reduction": {
+   "all": 6
+  },
   "symbols": 2,
+  "symbolColors": [
+   "blue",
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -6491,7 +6498,9 @@
   "type": "Spirit",
   "color": "purple",
   "cost": 5,
-  "reduction": {},
+  "reduction": {
+   "all": 3
+  },
   "symbols": 1,
   "levels": [
    {
@@ -7599,6 +7608,7 @@
   "color": "green",
   "cost": 7,
   "reduction": {
+   "all": 2,
    "green": 2
   },
   "symbols": 1,
@@ -8177,7 +8187,9 @@
   "type": "Spirit",
   "color": "white",
   "cost": 6,
-  "reduction": {},
+  "reduction": {
+   "all": 3
+  },
   "symbols": 1,
   "levels": [
    {
@@ -8595,7 +8607,9 @@
   "type": "Spirit",
   "color": "yellow",
   "cost": 4,
-  "reduction": {},
+  "reduction": {
+   "all": 2
+  },
   "symbols": 1,
   "levels": [
    {
@@ -9422,7 +9436,9 @@
   "type": "Spirit",
   "color": "blue",
   "cost": 6,
-  "reduction": {},
+  "reduction": {
+   "all": 3
+  },
   "symbols": 1,
   "levels": [
    {
@@ -9772,7 +9788,9 @@
   "type": "Nexus",
   "color": "red",
   "cost": 3,
-  "reduction": {},
+  "reduction": {
+   "all": 2
+  },
   "symbols": 0,
   "levels": [
    {
@@ -10027,7 +10045,9 @@
   "type": "Nexus",
   "color": "green",
   "cost": 4,
-  "reduction": {},
+  "reduction": {
+   "all": 3
+  },
   "symbols": 0,
   "levels": [
    {
@@ -10312,7 +10332,9 @@
   "type": "Nexus",
   "color": "blue",
   "cost": 3,
-  "reduction": {},
+  "reduction": {
+   "all": 2
+  },
   "symbols": 0,
   "levels": [
    {
@@ -10852,15 +10874,6 @@
       },
       {
        "family": [
-        "Reptile Beast",
-        "Primordial",
-        "Concluser"
-       ],
-       "costGe": 3,
-       "type": "Ultimate"
-      },
-      {
-       "family": [
         "Primordial"
        ],
        "type": "Nexus"
@@ -10992,7 +11005,8 @@
       }
      }
     ],
-    "raw": "{{cs|4}} [LV2] Flash - (Either Attack Step) (Send four cores from this Nexus to the Void) Destroy a Nexus you or the opponent controls, and when destroys, if your counter is six or more, you can refresh a \"Primordial\" family Spirit you control."
+    "raw": "{{cs|4}} [LV2] Flash - (Either Attack Step) (Send four cores from this Nexus to the Void) Destroy a Nexus you or the opponent controls, and when destroys, if your counter is six or more, you can refresh a \"Primordial\" family Spirit you control.",
+    "once": false
    }
   ],
   "revive": true,
@@ -12240,7 +12254,8 @@
       "moreRevealOnly": true
      }
     ],
-    "raw": "[LV2] (Either Attack Step) When your Nexuses would leave the Field, you can draw a card."
+    "raw": "[LV2] (Either Attack Step) When your Nexuses would leave the Field, you can draw a card.",
+    "onceKey": "sa"
    },
    {
     "trigger": "ATTACKS",
@@ -12266,7 +12281,8 @@
       },
       "moreRevealOnly": true
      }
-    ]
+    ],
+    "onceKey": "sa"
    },
    {
     "trigger": "ALLY_NEXUS_DESTROYED",
@@ -12279,7 +12295,10 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "if": {
+     "step": "ATTACK"
+    }
    }
   ]
  },
@@ -12364,6 +12383,7 @@
   "color": "red",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "red": 2
   },
   "symbols": 1,
@@ -12547,7 +12567,9 @@
   "type": "Spirit",
   "color": "red",
   "cost": 5,
-  "reduction": {},
+  "reduction": {
+   "all": 3
+  },
   "symbols": 1,
   "levels": [
    {
@@ -13317,7 +13339,9 @@
   "type": "Spirit",
   "color": "green",
   "cost": 3,
-  "reduction": {},
+  "reduction": {
+   "all": 1
+  },
   "symbols": 1,
   "levels": [
    {
@@ -14202,6 +14226,7 @@
   "color": "white",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "white": 1
   },
   "symbols": 1,
@@ -14745,6 +14770,7 @@
   "color": "yellow",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "yellow": 1
   },
   "symbols": 1,
@@ -15495,6 +15521,7 @@
   "color": "blue",
   "cost": 7,
   "reduction": {
+   "all": 2,
    "blue": 2
   },
   "symbols": 1,
@@ -15706,7 +15733,9 @@
   "type": "Nexus",
   "color": "purple",
   "cost": 5,
-  "reduction": {},
+  "reduction": {
+   "all": 2
+  },
   "symbols": 0,
   "levels": [
    {
@@ -15872,7 +15901,9 @@
   "type": "Nexus",
   "color": "white",
   "cost": 4,
-  "reduction": {},
+  "reduction": {
+   "all": 3
+  },
   "symbols": 0,
   "levels": [
    {
@@ -15946,7 +15977,9 @@
   "type": "Nexus",
   "color": "yellow",
   "cost": 4,
-  "reduction": {},
+  "reduction": {
+   "all": 3
+  },
   "symbols": 0,
   "levels": [
    {
@@ -16018,11 +16051,23 @@
   "name_jp": "ネオ・マザーコア",
   "type": "Nexus",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 4,
   "reduction": {
+   "all": 1,
    "god": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 0
@@ -16055,6 +16100,7 @@
   "color": "red",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "red": 1
   },
   "symbols": 0,
@@ -16365,6 +16411,7 @@
   "color": "blue",
   "cost": 4,
   "reduction": {
+   "all": 2,
    "blue": 1
   },
   "symbols": 0,
@@ -16425,7 +16472,7 @@
   "reduction": {
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -16588,7 +16635,7 @@
    "purple": 3,
    "god": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -16683,7 +16730,9 @@
   "type": "Spirit",
   "color": "yellow",
   "cost": 6,
-  "reduction": {},
+  "reduction": {
+   "all": 4
+  },
   "symbols": 1,
   "levels": [
    {
@@ -17059,11 +17108,18 @@
   "name_jp": "銀輪剣シルバーウィール",
   "type": "Brave",
   "color": "white",
+  "colors": [
+   "white",
+   "purple"
+  ],
   "cost": 5,
   "reduction": {
    "white": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -17106,9 +17162,22 @@
   "name_jp": "天地創杖ディアスティマ",
   "type": "Brave",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 5,
-  "reduction": {},
+  "reduction": {
+   "all": 3
+  },
   "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -17189,6 +17258,7 @@
   "color": "red",
   "cost": 8,
   "reduction": {
+   "all": 2,
    "red": 3
   },
   "symbols": 2,
@@ -17236,12 +17306,21 @@
   "name_jp": "終焉の騎神ラグナ・ロックXV",
   "type": "Spirit",
   "color": "green",
+  "colors": [
+   "green",
+   "white"
+  ],
   "cost": 9,
   "reduction": {
+   "all": 1,
    "green": 2,
    "white": 2
   },
   "symbols": 2,
+  "symbolColors": [
+   "green",
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -17285,6 +17364,7 @@
   "color": "green",
   "cost": 10,
   "reduction": {
+   "all": 3,
    "green": 3
   },
   "symbols": 1,
@@ -17368,6 +17448,7 @@
   "color": "white",
   "cost": 8,
   "reduction": {
+   "all": 3,
    "white": 3
   },
   "symbols": 1,
@@ -19691,6 +19772,10 @@
   "name_jp": "ハイエボ・レヴィアタン",
   "type": "Spirit",
   "color": "yellow",
+  "colors": [
+   "yellow",
+   "blue"
+  ],
   "cost": 7,
   "reduction": {
    "blue": 1,
@@ -19698,6 +19783,9 @@
    "god": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -22290,7 +22378,7 @@
    "yellow": 1,
    "god": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -24076,7 +24164,7 @@
   "reduction": {
    "yellow": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -26321,7 +26409,7 @@
   "reduction": {
    "yellow": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -26362,7 +26450,7 @@
   "reduction": {
    "yellow": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -26405,7 +26493,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -26439,7 +26527,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -26872,7 +26960,10 @@
   "reduction": {
    "yellow": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "god-yellow"
+  ],
   "levels": [
    {
     "cores": 0
@@ -27047,7 +27138,7 @@
   "reduction": {
    "yellow": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -27646,7 +27737,7 @@
   "reduction": {
    "yellow": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -28510,7 +28601,7 @@
   "reduction": {
    "purple": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -28554,7 +28645,7 @@
   "reduction": {
    "green": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -28598,7 +28689,7 @@
   "reduction": {
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -28642,7 +28733,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -28686,7 +28777,7 @@
   "reduction": {
    "blue": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -29453,7 +29544,7 @@
   "reduction": {
    "yellow": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -29634,6 +29725,7 @@
   "color": "red",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "red": 1
   },
   "symbols": 1,
@@ -29680,6 +29772,7 @@
   "color": "red",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "red": 1
   },
   "symbols": 1,
@@ -29813,6 +29906,7 @@
   "color": "red",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "red": 2
   },
   "symbols": 1,
@@ -29859,6 +29953,7 @@
   "color": "red",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "red": 2
   },
   "symbols": 1,
@@ -29908,6 +30003,7 @@
   "color": "red",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "red": 2
   },
   "symbols": 1,
@@ -30046,6 +30142,7 @@
   "color": "red",
   "cost": 5,
   "reduction": {
+   "all": 1,
    "red": 2
   },
   "symbols": 1,
@@ -30095,6 +30192,7 @@
   "color": "red",
   "cost": 6,
   "reduction": {
+   "all": 1,
    "red": 2
   },
   "symbols": 1,
@@ -30144,6 +30242,7 @@
   "color": "red",
   "cost": 6,
   "reduction": {
+   "all": 1,
    "red": 2
   },
   "symbols": 1,
@@ -30195,7 +30294,11 @@
    "red": 2,
    "blue": 2
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "blue",
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -30246,6 +30349,7 @@
   "color": "red",
   "cost": 7,
   "reduction": {
+   "all": 1,
    "red": 3
   },
   "symbols": 1,
@@ -30413,6 +30517,7 @@
   "color": "purple",
   "cost": 2,
   "reduction": {
+   "all": 1,
    "purple": 1
   },
   "symbols": 1,
@@ -30472,7 +30577,9 @@
   "type": "Spirit",
   "color": "purple",
   "cost": 3,
-  "reduction": {},
+  "reduction": {
+   "all": 1
+  },
   "symbols": 1,
   "levels": [
    {
@@ -30559,6 +30666,7 @@
   "color": "purple",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "purple": 1
   },
   "symbols": 1,
@@ -30605,6 +30713,7 @@
   "color": "purple",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "purple": 1
   },
   "symbols": 1,
@@ -30647,6 +30756,7 @@
   "color": "purple",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "purple": 2
   },
   "symbols": 1,
@@ -30694,6 +30804,7 @@
   "color": "purple",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "purple": 2
   },
   "symbols": 1,
@@ -30738,6 +30849,7 @@
   "color": "purple",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "purple": 2
   },
   "symbols": 1,
@@ -30781,6 +30893,7 @@
   "color": "purple",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "purple": 2
   },
   "symbols": 1,
@@ -30824,6 +30937,7 @@
   "color": "purple",
   "cost": 5,
   "reduction": {
+   "all": 1,
    "purple": 2
   },
   "symbols": 1,
@@ -30873,6 +30987,7 @@
   "color": "purple",
   "cost": 5,
   "reduction": {
+   "all": 1,
    "purple": 2,
    "red": 2
   },
@@ -30925,7 +31040,11 @@
    "purple": 2,
    "red": 2
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "purple",
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -30976,6 +31095,7 @@
   "color": "purple",
   "cost": 7,
   "reduction": {
+   "all": 2,
    "purple": 3
   },
   "symbols": 1,
@@ -31025,9 +31145,10 @@
   "color": "purple",
   "cost": 10,
   "reduction": {
+   "all": 3,
    "purple": 3
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -31205,7 +31326,9 @@
   "type": "Spirit",
   "color": "green",
   "cost": 2,
-  "reduction": {},
+  "reduction": {
+   "all": 1
+  },
   "symbols": 1,
   "levels": [
    {
@@ -31262,6 +31385,7 @@
   "color": "green",
   "cost": 2,
   "reduction": {
+   "all": 1,
    "green": 1
   },
   "symbols": 1,
@@ -31503,6 +31627,7 @@
   "color": "green",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "green": 1
   },
   "symbols": 1,
@@ -31545,6 +31670,7 @@
   "color": "green",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "green": 1
   },
   "symbols": 1,
@@ -31657,6 +31783,7 @@
   "color": "green",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "green": 1
   },
   "symbols": 1,
@@ -31700,6 +31827,7 @@
   "color": "green",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "green": 2
   },
   "symbols": 1,
@@ -31787,7 +31915,11 @@
    "green": 2,
    "white": 2
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "green",
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -31838,6 +31970,7 @@
   "color": "green",
   "cost": 7,
   "reduction": {
+   "all": 2,
    "green": 3
   },
   "symbols": 1,
@@ -32114,6 +32247,7 @@
   "color": "white",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "white": 1
   },
   "symbols": 1,
@@ -32163,6 +32297,7 @@
   "color": "white",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "white": 1
   },
   "symbols": 1,
@@ -32209,6 +32344,7 @@
   "color": "white",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "white": 1
   },
   "symbols": 1,
@@ -32255,6 +32391,7 @@
   "color": "white",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "white": 2
   },
   "symbols": 1,
@@ -32298,6 +32435,7 @@
   "color": "white",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "white": 1
   },
   "symbols": 1,
@@ -32387,6 +32525,7 @@
   "color": "white",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "white": 2
   },
   "symbols": 1,
@@ -32431,6 +32570,7 @@
   "color": "white",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "white": 2
   },
   "symbols": 1,
@@ -32516,7 +32656,11 @@
    "white": 2,
    "yellow": 2
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "white",
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -32567,6 +32711,7 @@
   "color": "white",
   "cost": 6,
   "reduction": {
+   "all": 2,
    "white": 2
   },
   "symbols": 1,
@@ -32661,9 +32806,10 @@
   "color": "white",
   "cost": 10,
   "reduction": {
+   "all": 3,
    "white": 3
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -32789,6 +32935,7 @@
   "color": "yellow",
   "cost": 2,
   "reduction": {
+   "all": 1,
    "yellow": 1
   },
   "symbols": 1,
@@ -32876,6 +33023,7 @@
   "color": "yellow",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "yellow": 1
   },
   "symbols": 1,
@@ -32922,6 +33070,7 @@
   "color": "yellow",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "yellow": 1
   },
   "symbols": 1,
@@ -33016,6 +33165,7 @@
   "color": "yellow",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "yellow": 2
   },
   "symbols": 1,
@@ -33064,6 +33214,7 @@
   "color": "yellow",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "yellow": 2
   },
   "symbols": 1,
@@ -33111,8 +33262,9 @@
   "color": "yellow",
   "cost": 5,
   "reduction": {
-   "yellow": 3,
-   "purple": 1
+   "all": 1,
+   "purple": 1,
+   "yellow": 3
   },
   "symbols": 1,
   "levels": [
@@ -33158,6 +33310,7 @@
   "color": "yellow",
   "cost": 6,
   "reduction": {
+   "all": 1,
    "yellow": 2
   },
   "symbols": 1,
@@ -33210,7 +33363,11 @@
    "yellow": 2,
    "purple": 2
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "purple",
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -33261,6 +33418,7 @@
   "color": "yellow",
   "cost": 7,
   "reduction": {
+   "all": 2,
    "yellow": 2
   },
   "symbols": 1,
@@ -33310,9 +33468,10 @@
   "color": "yellow",
   "cost": 10,
   "reduction": {
+   "all": 3,
    "yellow": 3
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -33467,6 +33626,7 @@
   "color": "blue",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "blue": 1
   },
   "symbols": 1,
@@ -33514,6 +33674,7 @@
   "color": "blue",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "blue": 1
   },
   "symbols": 1,
@@ -33556,6 +33717,7 @@
   "color": "blue",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "blue": 1
   },
   "symbols": 1,
@@ -33641,6 +33803,7 @@
   "color": "blue",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "blue": 2
   },
   "symbols": 1,
@@ -33685,6 +33848,7 @@
   "color": "blue",
   "cost": 5,
   "reduction": {
+   "all": 1,
    "blue": 2
   },
   "symbols": 1,
@@ -33734,6 +33898,7 @@
   "color": "blue",
   "cost": 6,
   "reduction": {
+   "all": 1,
    "blue": 2
   },
   "symbols": 1,
@@ -33786,7 +33951,11 @@
    "blue": 2,
    "green": 2
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "blue",
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -33835,6 +34004,7 @@
   "color": "blue",
   "cost": 7,
   "reduction": {
+   "all": 1,
    "blue": 2
   },
   "symbols": 1,
@@ -33881,9 +34051,10 @@
   "color": "blue",
   "cost": 10,
   "reduction": {
+   "all": 3,
    "blue": 3
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -33929,9 +34100,10 @@
   "color": "red",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -33965,9 +34137,10 @@
   "color": "purple",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "purple": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -34001,9 +34174,10 @@
   "color": "green",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -34081,9 +34255,10 @@
   "color": "white",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -34117,9 +34292,10 @@
   "color": "yellow",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "yellow": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -34154,9 +34330,10 @@
   "color": "yellow",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -34192,7 +34369,7 @@
   "reduction": {
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 3
@@ -34226,9 +34403,10 @@
   "color": "blue",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "blue": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -34262,9 +34440,10 @@
   "color": "blue",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "blue": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 3
@@ -34298,6 +34477,7 @@
   "color": "red",
   "cost": 5,
   "reduction": {
+   "all": 1,
    "red": 1
   },
   "symbols": 0,
@@ -34329,6 +34509,7 @@
   "color": "purple",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "purple": 2
   },
   "symbols": 0,
@@ -34360,6 +34541,7 @@
   "color": "white",
   "cost": 3,
   "reduction": {
+   "all": 1,
    "white": 1
   },
   "symbols": 0,
@@ -34392,6 +34574,7 @@
   "color": "yellow",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "yellow": 1
   },
   "symbols": 0,
@@ -34456,6 +34639,7 @@
   "color": "blue",
   "cost": 4,
   "reduction": {
+   "all": 1,
    "blue": 1
   },
   "symbols": 0,
@@ -34488,6 +34672,7 @@
   "color": "red",
   "cost": 7,
   "reduction": {
+   "all": 2,
    "red": 3
   },
   "symbols": 1,
@@ -34536,6 +34721,7 @@
   "color": "purple",
   "cost": 7,
   "reduction": {
+   "all": 1,
    "purple": 3
   },
   "symbols": 1,
@@ -34585,6 +34771,7 @@
   "color": "green",
   "cost": 6,
   "reduction": {
+   "all": 1,
    "green": 3
   },
   "symbols": 1,
@@ -34630,6 +34817,7 @@
   "color": "white",
   "cost": 7,
   "reduction": {
+   "all": 2,
    "white": 2
   },
   "symbols": 1,
@@ -34679,6 +34867,7 @@
   "color": "yellow",
   "cost": 7,
   "reduction": {
+   "all": 2,
    "yellow": 3
   },
   "symbols": 1,
@@ -34727,6 +34916,7 @@
   "color": "blue",
   "cost": 6,
   "reduction": {
+   "all": 2,
    "blue": 2
   },
   "symbols": 1,
@@ -35009,7 +35199,7 @@
   "reduction": {
    "yellow": 3
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -35199,7 +35389,7 @@
   "reduction": {
    "yellow": 3
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -36042,7 +36232,7 @@
   "reduction": {
    "yellow": 3
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -36790,7 +36980,7 @@
   "reduction": {
    "yellow": 5
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -36829,7 +37019,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -36866,7 +37056,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -37326,7 +37516,10 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "god-yellow"
+  ],
   "levels": [
    {
     "cores": 0
@@ -38143,7 +38336,7 @@
   "reduction": {
    "yellow": 3
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -38241,7 +38434,7 @@
   "reduction": {
    "yellow": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -38391,7 +38584,10 @@
   "reduction": {
    "yellow": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 0
@@ -38433,7 +38629,7 @@
   "reduction": {
    "yellow": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -38868,7 +39064,11 @@
    "purple": 3,
    "red": 3
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "purple",
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -39065,6 +39265,9 @@
    "purple": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -39668,6 +39871,9 @@
    "purple": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -39777,6 +39983,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -40209,7 +40418,11 @@
   "reduction": {
    "green": 5
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "green",
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -40358,7 +40571,10 @@
    "green": 3,
    "purple": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -40411,7 +40627,7 @@
   "reduction": {
    "purple": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -40450,7 +40666,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -40537,7 +40753,7 @@
   "reduction": {
    "green": 6
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -40694,7 +40910,11 @@
   "reduction": {
    "yellow": 5
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "yellow",
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -40806,6 +41026,9 @@
    "purple": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -40855,6 +41078,9 @@
    "purple": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -40904,6 +41130,9 @@
    "purple": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -40940,6 +41169,21 @@
   "rcode": "C",
   "collab": [
    "Ultraman"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "purple"
+    ]
+   }
   ]
  },
  {
@@ -40954,6 +41198,9 @@
    "purple": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -41010,6 +41257,9 @@
    "white": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -41062,6 +41312,9 @@
    "purple": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -41118,6 +41371,9 @@
    "white": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -41174,6 +41430,9 @@
    "white": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -41280,6 +41539,9 @@
    "purple": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -41336,6 +41598,9 @@
    "purple": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -41390,6 +41655,9 @@
    "purple": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -41445,6 +41713,9 @@
    "purple": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -41503,6 +41774,9 @@
    "purple": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -42181,7 +42455,7 @@
   "reduction": {
    "green": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -42613,7 +42887,7 @@
   "reduction": {
    "white": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -43134,7 +43408,7 @@
    "red": 1,
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -43172,7 +43446,11 @@
    "red": 2,
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 2,
+  "symbolColors": [
+   "purple",
+   "red"
+  ],
   "levels": [],
   "families": [],
   "text": "{{mirage|Cost 3 ( (Red Core) (Purple Core))}}\nDuring Set Flash - (Your Attack Step)\nOnce per turn, you can summon a Red/Purple \"Kaiju\"/\"Zetton\" from your Hand/Trash. This effect doesn't trigger Core Charge.\n\n[LV1]\nYour \"Kaiju\"/\"Belial\"/\"Zetton\" Spirits can't be returned to the Hand/Deck by opposing effects.",
@@ -43210,7 +43488,7 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -43247,7 +43525,7 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [],
   "families": [],
   "text": "{{mirage|Cost 2 ( (Purple Core))}}\nDuring Set (Your Main Step)\nYou can pay two costs to summon one of your \"Geed\" Contract Cards from Soul State/pre-advent condition. When you've done so, draw a card.\n\n[LV1] (Your Attack Step)\nWhen your \"Geed\"/\"Zero\"/\"Zett\" attacks, by discarding a card from your Hand, during this battle, that target's color is treated as colorless. When you've done so, if your counter is four or more, you can send cores from an opposing Spirit to the Reserve until one core remains.",
@@ -43281,7 +43559,7 @@
   "reduction": {
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -43523,6 +43801,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -43577,6 +43858,9 @@
    "purple": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -43680,6 +43964,9 @@
    "white": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -43819,7 +44106,10 @@
    "red": 1,
    "purple": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 0
@@ -43869,6 +44159,9 @@
    "white": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -43925,6 +44218,9 @@
    "purple": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -43980,7 +44276,7 @@
   "reduction": {
    "purple": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -44030,7 +44326,7 @@
   "reduction": {
    "green": 5
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -44179,7 +44475,11 @@
   "reduction": {
    "blue": 6
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "blue",
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -44237,6 +44537,9 @@
    "blue": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -44292,6 +44595,9 @@
    "red": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -44349,6 +44655,9 @@
    "purple": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -44406,6 +44715,9 @@
    "purple": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -44511,6 +44823,9 @@
    "green": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -44615,6 +44930,9 @@
    "red": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -44770,6 +45088,9 @@
    "red": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -44822,6 +45143,9 @@
    "red": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -44878,6 +45202,9 @@
    "red": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -45033,6 +45360,9 @@
    "white": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -45085,6 +45415,9 @@
    "white": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -45142,6 +45475,9 @@
    "white": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -45290,6 +45626,9 @@
    "purple": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -45342,6 +45681,9 @@
    "purple": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -45396,6 +45738,9 @@
    "purple": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -45544,6 +45889,9 @@
    "white": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -45596,6 +45944,9 @@
    "white": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -45648,6 +45999,9 @@
    "white": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -45704,6 +46058,9 @@
    "white": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -45760,6 +46117,9 @@
    "white": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -45913,6 +46273,9 @@
    "yellow": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -45965,6 +46328,9 @@
    "yellow": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -46021,6 +46387,9 @@
    "yellow": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -46077,6 +46446,9 @@
    "yellow": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -46369,6 +46741,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -46422,6 +46797,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -46523,6 +46901,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -46574,6 +46955,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -46677,6 +47061,9 @@
    "red": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -46730,6 +47117,9 @@
    "red": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -46829,6 +47219,9 @@
   "cost": 0,
   "reduction": {},
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -46926,6 +47319,9 @@
    "purple": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -47024,6 +47420,9 @@
    "purple": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -47075,6 +47474,9 @@
    "purple": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -47175,6 +47577,9 @@
    "purple": 4
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -47229,7 +47634,11 @@
   "reduction": {
    "purple": 5
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "blue",
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -47427,7 +47836,10 @@
   "reduction": {
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [],
   "families": [
    "Persona",
@@ -47468,7 +47880,10 @@
   "reduction": {
    "blue": 3
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 2
@@ -47512,7 +47927,7 @@
   "reduction": {
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -47552,7 +47967,7 @@
   "reduction": {
    "blue": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -47591,7 +48006,10 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [],
   "families": [
    "Shadow",
@@ -47632,7 +48050,10 @@
   "reduction": {
    "purple": 3
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1
@@ -48060,7 +48481,10 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 0
@@ -48112,7 +48536,11 @@
    "blue": 3,
    "purple": 2
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "blue",
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -48170,6 +48598,9 @@
    "green": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -48226,7 +48657,11 @@
    "blue": 3,
    "red": 1
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "blue",
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -48283,6 +48718,9 @@
    "red": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -48339,7 +48777,11 @@
    "blue": 3,
    "white": 1
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "blue",
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -48395,7 +48837,11 @@
    "blue": 3,
    "white": 1
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "blue",
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -48452,6 +48898,9 @@
    "white": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -48556,7 +49005,10 @@
   "reduction": {
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 0
@@ -48603,7 +49055,11 @@
    "blue": 3,
    "white": 1
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "blue",
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -48658,7 +49114,7 @@
   "reduction": {
    "blue": 5
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -49316,6 +49772,9 @@
    "purple": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -49370,6 +49829,9 @@
    "white": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -49607,6 +50069,9 @@
    "purple": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -49662,6 +50127,9 @@
    "purple": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -49968,6 +50436,9 @@
    "red": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -50025,6 +50496,9 @@
    "red": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -50131,7 +50605,7 @@
   "reduction": {
    "purple": 5
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -50670,6 +51144,9 @@
    "purple": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -50774,6 +51251,9 @@
    "purple": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -51275,6 +51755,9 @@
    "blue": 4
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -51381,6 +51864,9 @@
    "blue": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -51434,6 +51920,9 @@
    "blue": 6
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -51536,7 +52025,10 @@
   "reduction": {
    "blue": 4
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -51582,7 +52074,10 @@
   "reduction": {
    "blue": 4
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -51635,7 +52130,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -51677,7 +52172,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -51719,7 +52214,7 @@
   "reduction": {
    "green": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -51833,7 +52328,10 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 0
@@ -51879,7 +52377,10 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 0
@@ -51926,7 +52427,10 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 0
@@ -51973,7 +52477,10 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 0
@@ -52020,7 +52527,10 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 0
@@ -52061,6 +52571,21 @@
   "rcode": "CP",
   "collab": [
    "Kamen Rider"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "purple"
+    ]
+   }
   ]
  },
  {
@@ -52073,7 +52598,10 @@
   "reduction": {
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 0
@@ -52169,6 +52697,9 @@
    "purple": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -52550,6 +53081,9 @@
    "purple": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -52599,6 +53133,9 @@
    "purple": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -52697,6 +53234,9 @@
    "purple": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -52751,7 +53291,7 @@
   "reduction": {
    "red": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -52792,7 +53332,10 @@
    "purple": 2,
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 0
@@ -52951,6 +53494,9 @@
    "blue": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -53007,6 +53553,9 @@
    "purple": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -53108,7 +53657,7 @@
   "reduction": {
    "green": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -53209,6 +53758,9 @@
    "blue": 6
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -53268,7 +53820,11 @@
    "green": 3,
    "purple": 3
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "green",
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,

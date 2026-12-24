@@ -308,6 +308,7 @@
   "effects": [
    {
     "trigger": "SUMMONED",
+    "optional": true,
     "lv": [
      1,
      2
@@ -1046,11 +1047,9 @@
    {
     "trigger": "BATTLE_WIN",
     "lv": [
-     1,
      2
     ],
     "blockingOnly": true,
-    "optional": true,
     "actions": [
      {
       "do": "BOUNCE_OPP",
@@ -2114,7 +2113,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": false
-    }
+    },
+    "noStack": true
    }
   ],
   "fxComplete": true
@@ -2129,7 +2129,10 @@
      1,
      2
     ],
-    "bpGe": 1000,
+    "rise": true,
+    "once": true,
+    "sameName": true,
+    "optional": true,
     "match": {
      "family": [
       "GAIM"
@@ -2214,7 +2217,8 @@
       },
       "rest": "bottom"
      }
-    ]
+    ],
+    "sameName": true
    }
   ]
  },
@@ -2247,7 +2251,6 @@
      2
     ],
     "once": true,
-    "noStack": true,
     "optional": true,
     "match": {
      "keyword": "Level Up"
@@ -2258,7 +2261,9 @@
       "n": 1
      }
     ],
-    "raw": "[LV1-2] (Your Attack Step) All your attacking \"EX-AID\" family Spirits gain +1000 BP."
+    "raw": "[LV1-2] (Your Attack Step) All your attacking \"EX-AID\" family Spirits gain +1000 BP.",
+    "sameName": true,
+    "onceKey": "ab"
    },
    {
     "trigger": "ALLY_BLOCKS",
@@ -2266,7 +2271,6 @@
      2
     ],
     "once": true,
-    "noStack": true,
     "optional": true,
     "match": {
      "keyword": "Level Up"
@@ -2277,7 +2281,9 @@
       "n": 1
      }
     ],
-    "raw": "[LV2] (Either Attack Step) (CSOPT) When your Spirit with Level Up attacks/blocks, you can put a core from the Void to your Trash."
+    "raw": "[LV2] (Either Attack Step) (CSOPT) When your Spirit with Level Up attacks/blocks, you can put a core from the Void to your Trash.",
+    "sameName": true,
+    "onceKey": "ab"
    }
   ]
  },
@@ -3021,7 +3027,8 @@
      "allHave": {
       "family": "EX-AID",
       "spiritsOnly": true
-     }
+     },
+     "step": "ATTACK"
     }
    },
    {

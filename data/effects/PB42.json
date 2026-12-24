@@ -1,0 +1,72 @@
+[
+ {
+  "id": "PB42-001",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) You can draw a card. Then, including being in Soul State, if you control any \"Gavv\", by -2 your counters, draw a card from the deckbottom.",
+   "[LV1][LV2] This Spirit's symbol is also treated as Yellow."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "yellow"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "PB42-006",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned) You can reveal three cards from your decktop. Among them, add a \"Gavv\" Nexus card, and a \"Confection\" family card, besides any \"Chocodon Form\", to the Hand. Discard any remaining cards.",
+   "[LV1][LV2] This Spirit's symbol is also treated as Purple."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "purple"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "PB42-008",
+  "fxComplete": false,
+  "residual": [
+   "(Can't Stack) When this card is sent to the Trash by the effect of your \"Henshin!! Kamen Rider Gavv\", or discarded from the Hand by your \"Kamen\" & \"Confection\" family effect, you can deploy it.",
+   "[LV1][LV2] This Nexus' symbol is also treated as Yellow.",
+   "[LV2] (Either Attack Step) (Once per Turn: Same Name) When your counter is reduced and is five or more, you can send the (Soul Core) from your Trash to \"Gavv\"."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "yellow"
+    ]
+   }
+  ]
+ }
+]

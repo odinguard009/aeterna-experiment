@@ -13,9 +13,9 @@ test('a Lv1-2 card treated as another colour and symbol has both', () => {
     assert.deepEqual(treated(id, lv1, 'symbol'), [col], id);
   }
 });
-test('"treated as a Red Spirit" gives the colour, not the symbol; SJ13-16 only at Lv2', () => {
+test('"treated as a Red Spirit" gives the colour and its symbols (official Q2649); SJ13-16 only at Lv2', () => {
   assert.deepEqual(treated('BSC05-010', 1, 'color'), ['red']);
-  assert.deepEqual(treated('BSC05-010', 1, 'symbol'), []);
+  assert.deepEqual(treated('BSC05-010', 1, 'symbol'), ['red']);
   assert.deepEqual(treated('SJ13-16', 1, 'color'), []);
   assert.deepEqual(treated('SJ13-16', 3, 'color'), ['yellow']);
 });

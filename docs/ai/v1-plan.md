@@ -1,6 +1,6 @@
 # Plan to the alpha test and v1.0 (audit of 2026-12-24, v0.268.0)
 
-Status: proposal. The owner confirms the defaults in "Owner decisions"; nothing here is started. No dates are promised.
+Status (2026-12-24, v0.269.0): phase 1 is done except the phone check on a real device (only emulated screens were checked). The defaults in "Owner decisions" are used. No dates are promised.
 
 ## Audit result
 Checked in this session: local clone, GitHub repo, live site, engine data, start-up trace, 77 CPU matches. Not checked: a real phone, a full accessibility pass, unused CSS in matches and on PC, admin-only GitHub settings.

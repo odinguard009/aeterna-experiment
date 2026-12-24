@@ -17,8 +17,29 @@
   ]
  },
  {
-  "id": "SD64-RV003",
+  "id": "SD64-RV002",
   "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "white"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD64-RV003",
+  "fxComplete": false,
   "effects": [
    {
     "trigger": "ATTACKS",
@@ -45,11 +66,14 @@
     ],
     "raw": "[LV1][LV2][LV3] (When Attacks) This Spirit gains +3000 BP. While you control any Ultimate, also, this Spirit gains +3000 BP."
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
   "id": "SD64-RV004",
-  "fxComplete": true,
+  "fxComplete": false,
   "effects": [
    {
     "trigger": "STATIC",
@@ -90,11 +114,14 @@
     "symbol": true,
     "color": true
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
   "id": "SD64-RV005",
-  "fxComplete": true,
+  "fxComplete": false,
   "effects": [
    {
     "trigger": "ATTACKS",
@@ -122,11 +149,14 @@
     ],
     "raw": "[LV1][LV2][LV3] (When Battles) Destroy an opposing 3000 BP or less Spirit. If you control any Ultimate, also, draw a card."
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
   "id": "SD64-RV009",
-  "fxComplete": true,
+  "fxComplete": false,
   "magic": {
    "timing": [
     "MAIN",
@@ -160,11 +190,14 @@
      "value": 1000
     }
    }
-  }
+  },
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
  },
  {
   "id": "SD64-RV010",
-  "fxComplete": true,
+  "fxComplete": false,
   "magic": {
    "timing": [
     "FLASH"
@@ -186,6 +219,9 @@
      }
     }
    ]
-  }
+  },
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
  }
 ]

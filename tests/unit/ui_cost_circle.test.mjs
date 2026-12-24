@@ -99,7 +99,7 @@ test('S13 symbolColors sets the symbol count used by the rules', async () => {
   assert.deepEqual(r, [2, 3, 1]);
 });
 test('S14 invalid symbolColors are rejected at import', async () => {
-  const r = await ev(() => [['pink'], [], 'red', ['red', 'red', 'red', 'red', 'red', 'red']].map(sc => (BS.parseCard({ id: 'U32-BAD', name: 'Bad', type: 'Spirit', color: 'red', cost: 1, symbolColors: sc, levels: [{ cores: 1, bp: 1000 }] }).errors || []).some(e => /symbolColors/.test(e))));
+  const r = await ev(() => [['pink'], [], 'red', ['red', 'red', 'red', 'red', 'red', 'red', 'red']].map(sc => (BS.parseCard({ id: 'U32-BAD', name: 'Bad', type: 'Spirit', color: 'red', cost: 1, symbolColors: sc, levels: [{ cores: 1, bp: 1000 }] }).errors || []).some(e => /symbolColors/.test(e))));
   assert.deepEqual(r, [true, true, true, true]);
 });
 test('S15 cards without symbolColors keep their printed colour and count (built-in pack unchanged)', async () => {

@@ -1,5 +1,29 @@
 [
  {
+  "id": "SD62-006",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned/Attacks) You can put a core from the Void to this Spirit.",
+   "[LV1][LV2] This Spirit's symbol is also treated as Red.",
+   "[LV1][LV2] A.T. Field (When Attacks/Blocks) This Spirit is unaffected by opposing effects, except those of the opposing Spirit with (Soul Core) on it."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "red"
+    ]
+   }
+  ]
+ },
+ {
   "id": "SD62-010",
   "fxComplete": false,
   "residual": [

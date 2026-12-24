@@ -8,6 +8,7 @@
 // 2026-11-12: yellow vs mitra (seed 7) re-pinned 'fb4f22de' -> '2280fe28' after the Void gates were removed (VOID_TO_LIFE, SUMMON_SELF_PAY, VOID_TO_NEXUS_*, VOID_SPLIT_SELF_GW, LEAVE_VOID_LIFE, Rebirth Count +1: the Void is unlimited); winner unchanged, the action that shifted it was not bisected.
 // 2026-11-12 (v0.233.2): seed 11 re-pinned 'player' / '15d4bfc' -> 'opponent' / '6029246d' after the Soul Core on a Grandwalker Nexus stopped paying costs (rules audit RA-03); checked: reverting only that engine change gives the old pin back.
 // 2026-11-13 (PF1): all six re-pinned after '+N core' / Core Charge took cores from the Void instead of the Reserve and a Nexus' Core Charge stopped answering its own deploy (winners unchanged; seeds 3 and 11 pick counts changed with the extra cores; seed 8 summon 9 -> 8 because a Magic is no longer a summon option).
+// 2026-12-24 (v0.269.0): seed 11 '95ba4830' -> 'e0457ce9' and yellow vs mitra '8b914b6' -> 'f5432e9c' after card data and exhaust / once rules were corrected from the official text (winners and pick counts unchanged; which card shifted it was not bisected).
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { playHeadless, firstAnswer, loadEngine } from '../../packages/engine/headless.mjs';
@@ -20,7 +21,7 @@ test('M6-01 CPU decisions answer the port with the unchanged CPU policy: sims st
     [2, 'opponent', '1959edc4', { block: 0, summon: 8, activate: 4, revive: 0, advent: 1, brave: 5, attack: 10 }],
     [3, 'player', '2cc3a5ce', { block: 3, summon: 14, activate: 10, revive: 0, advent: 1, brave: 6, attack: 13 }],
     [8, 'player', 'e490564c', { block: 2, summon: 8, activate: 4, revive: 0, advent: 0, brave: 6, attack: 12 }],   // 2026-11-15: lethal defence (cpuRev 2), was 9eea206d
-    [11, 'opponent', '95ba4830', { block: 2, summon: 10, activate: 3, revive: 0, advent: 0, brave: 6, attack: 9 }],
+    [11, 'opponent', 'e0457ce9', { block: 2, summon: 10, activate: 3, revive: 0, advent: 0, brave: 6, attack: 9 }],
   ]) {
     const r = await playHeadless({ seed });
     assert.deepEqual(r.errors, [], 'seed ' + seed);
@@ -34,7 +35,7 @@ test('M6-01 CPU decisions answer the port with the unchanged CPU policy: sims st
 
 test('M6-02 a human seat vs CPU: the CPU defender block pick reaches the host as a cpu-marked record and the match is unchanged', async () => {
   for (const [deckA, deckB, seed, winner, hash, asks] of [
-    ['yellow', 'mitra', 7, 'player', '8b914b6', 1],
+    ['yellow', 'mitra', 7, 'player', 'f5432e9c', 1],
     ['mitra', 'yellow', 10, 'opponent', '16d52596', 3],
   ]) {
     const r = await playHeadless({ seed, deckA, deckB, human: true });

@@ -182,10 +182,7 @@
       "kind": "spirit",
       "costLe": 5,
       "if": {
-       "hasSymbol": [
-        "white",
-        "yellow"
-       ]
+       "hasSymbol": "white"
       }
      },
      {
@@ -195,15 +192,12 @@
        2
       ],
       "if": {
-       "hasSymbol": [
-        "white",
-        "yellow"
-       ]
+       "hasSymbol": "yellow"
       }
      }
     ],
     "braved": true,
-    "raw": "When Braved [LV2][LV3] (When Brave Attacks) Destroy an opposing exhausted Spirit. {{Rush|White/Yellow}} (While you have a White/Yellow symbol, the following effect activates next) : Return an opposing Cost 5 or less Spirit to the Hand. : This Spirit can't be blocked by opposing LV1/LV2 Spirits."
+    "raw": "When Braved [LV2][LV3] (When Brave Attacks) Destroy an opposing exhausted Spirit. {{Rush|White/Yellow}} (While you have a White/Yellow symbol, the following effect activates next) White: Return an opposing Cost 5 or less Spirit to the Hand. Yellow: This Spirit can't be blocked by opposing LV1/LV2 Spirits."
    }
   ],
   "fxComplete": true
@@ -766,10 +760,7 @@
       "do": "VOID_TO_SELF",
       "n": 1,
       "if": {
-       "hasSymbol": [
-        "green",
-        "white"
-       ]
+       "hasSymbol": "green"
       }
      },
      {
@@ -778,14 +769,11 @@
       "kind": "spirit",
       "bpLe": 4000,
       "if": {
-       "hasSymbol": [
-        "green",
-        "white"
-       ]
+       "hasSymbol": "white"
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Blocks) Return a Yellow Magic card from your Trash to the Hand. {{Rush|Green/White}} (While you have Green/White symbols, the following effects activate next) : Put a core from the Void to this Spirit. : Return an opposing 4000 BP or less Spirit to the Hand."
+    "raw": "[LV1][LV2] (When Blocks) Return a Yellow Magic card from your Trash to the Hand. {{Rush|Green/White}} (While you have Green/White symbols, the following effects activate next) Green: Put a core from the Void to this Spirit. White: Return an opposing 4000 BP or less Spirit to the Hand."
    }
   ]
  },
@@ -912,24 +900,18 @@
       "do": "DESTROY",
       "nexus": true,
       "if": {
-       "hasSymbol": [
-        "red",
-        "purple"
-       ]
+       "hasSymbol": "red"
       }
      },
      {
       "do": "DRAW",
       "n": 1,
       "if": {
-       "hasSymbol": [
-        "red",
-        "purple"
-       ]
+       "hasSymbol": "purple"
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Destroy an opposing Cost 3 Spirit. {{Rush|Red/Purple}} (While you have a Red/Purple symbol, the following effect activates next) : Destroy an opposing Nexus. : Draw a card."
+    "raw": "[LV1][LV2] (When Summoned) Destroy an opposing Cost 3 Spirit. {{Rush|Red/Purple}} (While you have a Red/Purple symbol, the following effect activates next) Red: Destroy an opposing Nexus. Purple: Draw a card."
    }
   ],
   "fxComplete": true
@@ -937,7 +919,21 @@
  {
   "id": "BS21-051",
   "fxComplete": true,
-  "effects": null
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     2
+    ],
+    "color": true,
+    "colors": [
+     "red"
+    ],
+    "symbol": true
+   }
+  ]
  },
  {
   "id": "BS21-053",
@@ -1184,7 +1180,7 @@
       "all": true,
       "match": {
        "type": "Nexus",
-       "colors": [
+       "color": [
         "white",
         "blue"
        ]
@@ -1454,20 +1450,14 @@
        "do": "DRAW",
        "n": 1,
        "if": {
-        "hasSymbol": [
-         "red",
-         "purple"
-        ]
+        "hasSymbol": "red"
        }
       },
       {
        "do": "DRAW",
        "n": 1,
        "if": {
-        "hasSymbol": [
-         "red",
-         "purple"
-        ]
+        "hasSymbol": "purple"
        }
       }
      ]

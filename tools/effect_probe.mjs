@@ -4,8 +4,10 @@
 // (ctx.did === false), how often it ran but changed nothing on the board (a stub or a dropped clause), and every exception.
 // A complete card whose actions never ran, always do nothing or throw is a candidate for "written complete but not really in the engine".
 //   node tools/effect_probe.mjs [--sweeps 3] [--format eternal|standard] [--cpu] [--out file.json]
+//   --rich: cards whose effects never ran enter the Field by themselves at their highest level, with extra Life, cores and Count, in decks of one Family;
+//           --ids file.json (a list, or an --out file with neverIds) probes only those cards. Not a legal match: use it to reach effects, not to judge play.
 //   (default: fuzzed seats = random legal choices, which reaches many more effects than the CPU; --cpu uses the smart CPU on both seats)
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { playHeadless, loadEngine } from '../packages/engine/headless.mjs';
 
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
@@ -60,27 +62,38 @@ const onEngine = E => {
 // most cards are otherwise never drawn). The board is still legal (hand size is not capped by the invariants checked here).
 const BOOST = process.argv.includes('--boost');
 const boost = E => { E.__eval(`(() => { const P = __PROBE; if (P.boostTurn === G.turnNo) return; P.boostTurn = G.turnNo; for (const k of ['player', 'opponent']) { const p = G.p[k]; let n = 0; for (let i = 0; i < p.deck.length && n < 4 && p.hand.length < 10; i++) if (!P.seen(p.deck[i].id)) { p.hand.push(p.deck.splice(i, 1)[0]); n++; i--; } } })()`); };
+const RICH = process.argv.includes('--rich');
+const rich = E => { E.__eval(`(() => { const P = __PROBE; if (P.boostTurn === G.turnNo) return; P.boostTurn = G.turnNo; for (const k of ['player', 'opponent']) { const p = G.p[k];
+  const add = (o, f, to) => { const d = Math.max(0, to - o[f]); o[f] += d; p.made += d; }; add(p, 'life', 5); add(p.reserve, 'n', 12); add(p, 'count', 12); let n = 0;
+  for (let i = 0; i < p.deck.length && n < 3; i++) { const f = p.deck[i], c = CARDS[f.id]; if (P.seen(f.id)) continue; n++; p.deck.splice(i--, 1);
+    if (['Spirit', 'Ultimate', 'Nexus'].includes(c.type) && p.spirits.length < 8) { f.cores = Math.max(1, ...(c.levels || []).map(l => l.cores || 0)) + 1; p.made += f.cores; f.summonedTurn = 0; (c.type === 'Nexus' ? p.nexus : p.spirits).push(f); } else p.hand.push(f); } } })()`); };
 const ROUNDS = Number(arg('--rounds', 1));   // rounds > 1: after each round only the cards that never ran are put into new decks
 const hasFx = id => (C[id].effects || []).length || C[id].burst || C[id].type === 'Magic';
-let D = decks();
+const IDS = arg('--ids', null) ? (x => x.neverIds || x)(JSON.parse(readFileSync(arg('--ids'), 'utf8'))).filter(i => C[i]) : null;
+/** --rich: decks of cards that share their first Family (most conditions name it), then colour */
+function richDecks(ids) { const key = i => ((C[i].families || [])[0] || 'zz') + '|' + (C[i].color || C[i].symbol || ''), l = shuffle([...ids]).sort((a, b) => (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0)), out = []; for (let i = 0; i < l.length; i += 20) { const d = {}; for (const id of l.slice(i, i + 20)) d[id] = 2; while (Object.keys(d).length < 20) d[pool[Math.floor(rnd() * pool.length)]] = 2; out.push(d); } if (out.length % 2) out.push(out[0]); return out; }
+const mk = (ids, n) => (RICH ? richDecks(ids || pool) : decks(ids, n));
+let D = mk(IDS || undefined);
 if (process.argv.includes('--dump')) { console.log(JSON.stringify({ seed: 70000 + FROM, deckA: D[FROM], deckB: D[FROM + 1] })); process.exit(0); }
 let matches = 0, bad = []; const cases = [];
 const t0 = Date.now();
 for (let round = 0; round < ROUNDS; round++) {
-  if (round > 0) { const left = pool.filter(id => hasFx(id) && !stats[id]); if (!left.length) break; D = decks(left, 1); console.error(`round ${round + 1}: ${left.length} cards left`); }
+  if (round > 0) { const left = (IDS || pool).filter(id => hasFx(id) && !stats[id]); if (!left.length) break; D = mk(left, 1); console.error(`round ${round + 1}: ${left.length} cards left`); }
   for (let i = round ? 0 : FROM; i + 1 < D.length && i < TO; i += 2) {
     probe.last.length = 0;
     probe.boostTurn = -1;
-    const r = await playHeadless({ seed: 70000 + round * 1000 + i, deckA: D[i], deckB: D[i + 1], format: FORMAT, timeoutMs: 60000, fuzz: CPU ? null : { player: true, opponent: true }, smart: CPU ? true : null, onEngine, onBoard: BOOST ? boost : null });
+    if (process.env.PROBE_TRACE) console.error(`match ${matches} seed ${70000 + round * 1000 + i} heap ${process.memoryUsage().heapUsed >> 20} MB`);
+    const r = await playHeadless({ seed: 70000 + round * 1000 + i, deckA: D[i], deckB: D[i + 1], format: FORMAT, timeoutMs: 60000, fuzz: CPU ? null : { player: true, opponent: true }, smart: CPU ? true : null, onEngine, onBoard: RICH ? rich : BOOST ? boost : null });
     matches++;
-    if (r.errors.length) cases.push({ seed: 70000 + round * 1000 + i, deckA: D[i], deckB: D[i + 1], boost: BOOST });
+    if (r.errors.length) cases.push({ seed: 70000 + round * 1000 + i, deckA: D[i], deckB: D[i + 1], boost: BOOST, rich: RICH });
+    if (r.errors.length && process.env.PROBE_TRACE) console.error('ERR ' + String(r.errors[0]).slice(0, 300));
     if (r.errors.length) bad.push(`${70000 + round * 1000 + i}: ${String(r.errors[0]).slice(0, 200)} | last: ${probe.last.join(' ')}`);
     if (matches % 20 === 0) console.error(`${matches} matches, ${Math.round((Date.now() - t0) / 1000)} s`);
   }
 }
 
 // verdicts over the complete cards that have effects
-const withFx = pool.filter(hasFx);
+const withFx = (IDS || pool).filter(hasFx);
 const never = [], allNoop = [], errs = [];
 for (const id of withFx) {
   const s = stats[id];

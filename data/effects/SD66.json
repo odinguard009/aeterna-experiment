@@ -62,7 +62,7 @@
  },
  {
   "id": "SD66-RV003",
-  "fxComplete": true,
+  "fxComplete": false,
   "effects": [
    {
     "trigger": "ACTIVATE",
@@ -103,6 +103,9 @@
   ],
   "mechanics": [
    "Awaken"
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -127,7 +130,10 @@
     }
    }
   },
-  "fxComplete": true
+  "fxComplete": false,
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
  },
  {
   "id": "SD66-RV005",
@@ -159,6 +165,9 @@
     }
    }
   },
-  "fxComplete": true
+  "fxComplete": false,
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
  }
 ]

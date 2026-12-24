@@ -192,8 +192,7 @@ Object.assign(FX_ACTIONS, {      // v282 "Exhaust opposing Spirits until they co
       const T = await pickOppSpirits(c, L, k, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the opposing Spirits to exhaust (glowing).`);
       if (!T.length) return;
       for (const t of T) { t.exhausted = true; log(`${CARDS[c.src.id].name}: ${poss(c.opp)} ${CARDS[t.id].name} is exhausted.`); }
-      c.ctx.did = true; await fireFx(c.p, 'EXHAUSTED_FX', null, { side: 'opp', fxSrc: c.src });
-      for (const t of T) await fireFx(c.opp, 'EXHAUSTED_FX', null, { side: 'own', subject: t, fxSrc: c.src });
+      c.ctx.did = true; await exhaustedFx(c.p, c.src, T);
       io.view({ type: 'board' });
     } },
 });

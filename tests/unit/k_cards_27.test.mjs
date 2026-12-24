@@ -33,7 +33,7 @@ test('K-369 26RBS02-073 (When Attacks): every Nexus exhausts and one Cost 4 or l
   assert.deepEqual(r, [2, 0], JSON.stringify(r));
 });
 
-test('K-370 26RBS02-073 LV2: a Cyantree Nexus becomes a LV1 5000 BP Spirit with a core from the Reserve', async () => {
+test('K-370 26RBS02-073 LV2: a Cyantree Nexus becomes a Spirit (LV2 7000 BP) with cores from the Reserve', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(async spec => {
     const l = BS.loadScenario(spec); if (l.error) return ['scenario', l.error];
@@ -44,7 +44,7 @@ test('K-370 26RBS02-073 LV2: a Cyantree Nexus becomes a LV1 5000 BP Spirit with 
     const made = P.spirits.filter(s => s.asSpirit);
     return [n0 - P.nexus.length, made.length, made.length ? BS.bpOf(made[0]) : -1, r0 - P.reserve.n];
   }, SPEC('ordolily-and-noa'));
-  assert.deepEqual(r, [1, 1, 5000, 1], JSON.stringify(r));
+  assert.deepEqual(r, [1, 1, 7000, 2], JSON.stringify(r));      // "one or more cores": the CPU fills LV2 when the Reserve has them
 });
 
 test('K-371 26RDB01-X02 LV1-2 (When Summoned): three or more Legacy-banished Red Stella cards destroy opposing Spirits up to 10000 BP', async () => {

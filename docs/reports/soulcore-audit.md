@@ -6,7 +6,7 @@ is the reference for where the icon is printed.
 
 - Fixed (re-run on v0.204.1, 2026-11-02): `python3 tools/restore_soulcore.py --apply` put "(Soul Core)" back into `text` and
   `residual` (1,494 rows across `data/cards` and `data/import`), only where the gap count equals the missing icon count or the
-  surrounding words identify the gap. `python3 tools/restore_soulcore_manual.py` then fixed 12 cards by hand (24 rows):
+  surrounding words identify the gap. A one-time script (removed in v0.269.0, in git history) then fixed 12 cards by hand (24 rows):
   non-breaking-space gaps and two-icon clauses (BS31-088, BS31-X04, BS32-071, BS32-X01, BS33-062, BS74-062 and the Reverse
   Contract Advent cards BS64-X01/X03, BS65-X02/X04, BS66-X05, BS67-X07). Both tools are idempotent; run them after every import.
 - No text gap left to fill: 36 cards. 32 are Soul Magic Magic cards (the printed "use with only the Soul Core" reminder is the

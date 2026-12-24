@@ -1,7 +1,8 @@
 // v0.134.0 U14i: the Report a Bug form opens a pre-filled GitHub issue page; nothing else is sent.
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { getBrowser, closeBrowser, GAME_URL } from './lib/game.mjs';
+import { readFileSync } from 'node:fs';
+import { getBrowser, closeBrowser, openGame, GAME_URL } from './lib/game.mjs';
 
 let ctx, page;
 after(async () => { if (ctx) await ctx.close(); await closeBrowser(); });
@@ -41,4 +42,22 @@ test('BR3 phone: the form fits and the page does not scroll sideways', async () 
   await page.click('.phonebar .pb-bug');      // PF9 item 6: on a phone the bug button sits in the top bar (the floating one covered content)
   const r = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, vw: innerWidth, fit: document.querySelector('#bug-form').getBoundingClientRect().width <= innerWidth }));
   assert.equal(r.sw, r.vw); assert.equal(r.fit, true);
+});
+test('BR-file: the Report file works without GitHub, on any page and in a match; closing the share sheet saves nothing', async () => {
+  const { page: pg, errors } = await openGame();
+  const grab = async () => { const [d] = await Promise.all([pg.waitForEvent('download'), pg.click('[data-a="bug-file"]')]); return [d.suggestedFilename(), JSON.parse(readFileSync(await d.path(), 'utf8'))]; };
+  await pg.evaluate(() => { window.open = () => { throw new Error('no GitHub page'); }; BS.switchView('view-library'); });
+  await pg.click('#mk-bugfab'); await pg.fill('#bug-text', 'Filter is hidden');
+  const [n1, a] = await grab();
+  assert.equal(n1, 'aeterna-report-app.txt'); assert.match(a.note, /Filter is hidden/); assert.equal(a.kind, 'aeterna-report'); assert.equal(a.port, undefined);
+  assert.match(await pg.textContent('#bug-done'), /saved to your downloads/);
+  await pg.keyboard.press('Escape');
+  await pg.evaluate(() => { BS.testSetup(); BS.reportOpen(); });
+  assert.match(await pg.inputValue('#bug-title'), /^Match report v/);
+  const [, b] = await grab();
+  assert.ok(b.board && b.build && Array.isArray(b.log), 'the match is in the file');
+  const none = await pg.evaluate(async () => { document.getElementById('bug-done').textContent = ''; window.ontouchstart = null; navigator.canShare = () => true; navigator.share = async () => { throw new DOMException('x', 'AbortError'); }; await BS.bugFile(); return document.getElementById('bug-done').textContent; });
+  assert.equal(none, '');
+  assert.deepEqual(errors, []);
+  await pg.close();
 });

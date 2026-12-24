@@ -169,7 +169,6 @@
      1,
      2
     ],
-    "optional": true,
     "if": {
      "oppExhaustedGe": 3
     },
@@ -203,7 +202,10 @@
       },
       "n": 1
      }
-    ]
+    ],
+    "if": {
+     "step": "ATTACK"
+    }
    }
   ]
  },

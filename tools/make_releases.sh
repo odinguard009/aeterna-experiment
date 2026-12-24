@@ -22,10 +22,8 @@ top="${versions[-1]}"
 
 # newest first-parent commit (at or before HEAD_SHA) for each package.json version
 declare -A COMMIT
-for c in $(git rev-list --first-parent "$HEAD_SHA"); do
-  v=$(git show "$c:package.json" 2>/dev/null | sed -nE 's/^\s*"version": "([^"]+)".*/\1/p' | head -1)
-  [ -n "$v" ] && [ -z "${COMMIT[$v]:-}" ] && COMMIT[$v]=$c
-done
+while read -r c v; do [ -n "${COMMIT[$v]:-}" ] || COMMIT[$v]=$c; done < <(git rev-list --first-parent "$HEAD_SHA" | awk '{print $1 ":package.json " $1}' |
+  git cat-file --batch='@@ %(rest)' | awk '/^@@ / {c = $2; next} c && /^[ \t]*"version": "/ {split($0, a, "\""); print c, a[4]; c = ""}')      # one git call for the whole history (four processes per commit took minutes on Windows)
 
 made=0; skipped=0; out="${RUNNER_TEMP:-build}/releases"; mkdir -p "$out"
 for v in "${versions[@]}"; do

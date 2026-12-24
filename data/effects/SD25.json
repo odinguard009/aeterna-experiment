@@ -29,6 +29,50 @@
      2,
      3
     ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "white"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SD25-004",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3] This Spirit's symbol is also treated as Red/Purple/Green/White/Yellow.",
+   "[LV1][LV2][LV3] {{SSoul|∞}} When you are summoning an Ultimate card, this Spirit gains two symbols of the same color as the Ultimate card to be summoned.",
+   "[LV2][LV3] (When Battles) Draw a card from your deck, and destroy an opposing 3000 BP or less Spirit."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "colors": [
+     "red",
+     "purple",
+     "green",
+     "white",
+     "yellow"
+    ]
    }
   ]
  },

@@ -1,7 +1,28 @@
 [
  {
-  "id": "PC02-RV002",
+  "id": "PC02-RV001",
   "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "red"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "PC02-RV002",
+  "fxComplete": false,
   "magic": {
    "timing": [
     "FLASH"
@@ -15,6 +36,9 @@
      "zeroDestroy": true
     }
    ]
-  }
+  },
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
  }
 ]

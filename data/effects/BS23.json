@@ -364,10 +364,7 @@
       "do": "DESTROY",
       "bpLe": 4000,
       "if": {
-       "hasSymbol": [
-        "red",
-        "white"
-       ]
+       "hasSymbol": "red"
       }
      },
      {
@@ -375,14 +372,11 @@
       "to": "hand",
       "kind": "nexus",
       "if": {
-       "hasSymbol": [
-        "red",
-        "white"
-       ]
+       "hasSymbol": "white"
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Destroyed) Put a core from the Void to this Spirit. {{Rush|Red/White}} (While you have Red/White symbols, the following effects activate next) : Destroy an opposing 4000 BP or less Spirit. : Return an opposing Nexus to the Hand."
+    "raw": "[LV1][LV2] (When Destroyed) Put a core from the Void to this Spirit. {{Rush|Red/White}} (While you have Red/White symbols, the following effects activate next) Red: Destroy an opposing 4000 BP or less Spirit. White: Return an opposing Nexus to the Hand."
    }
   ]
  },
@@ -465,10 +459,7 @@
       "do": "DRAW",
       "n": 1,
       "if": {
-       "hasSymbol": [
-        "purple",
-        "green"
-       ]
+       "hasSymbol": "purple"
       }
      },
      {
@@ -476,14 +467,11 @@
       "n": 1,
       "to": "self",
       "if": {
-       "hasSymbol": [
-        "purple",
-        "green"
-       ]
+       "hasSymbol": "green"
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Blocks) This Spirit gains +3000 BP. {{Rush|Purple/Green}} (While you have a Purple/Green symbol, the following effect activates next) : Draw a card from your deck. : Put a core from the Void to this Spirit."
+    "raw": "[LV1][LV2][LV3] (When Blocks) This Spirit gains +3000 BP. {{Rush|Purple/Green}} (While you have a Purple/Green symbol, the following effect activates next) Purple: Draw a card from your deck. Green: Put a core from the Void to this Spirit."
    }
   ],
   "fxComplete": true
@@ -1012,19 +1000,13 @@
      "costLe": 7,
      "exhaustedOnly": true,
      "if": {
-      "hasSymbol": [
-       "purple",
-       "green"
-      ]
+      "hasSymbol": "purple"
      }
     },
     {
      "do": "NO_BURST_BATTLE",
      "if": {
-      "hasSymbol": [
-       "purple",
-       "green"
-      ]
+      "hasSymbol": "green"
      }
     }
    ]

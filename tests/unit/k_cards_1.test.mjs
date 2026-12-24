@@ -192,11 +192,11 @@ test('K-110 EXHAUSTED_FX: X09 exhausts (then heavy exhausts) an opposing Spirit;
   const r = await page.evaluate(`(async () => { ${SETUP}
     const x9 = BS.mkInst('26RBS02-X09'), gr = BS.mkInst('26RBS02-037'), em = BS.mkInst('26RBS02-X07'); for (const s of [x9, gr, em]) { s.cores = 6; P.spirits.push(s); }
     const v = BS.mkInst('26RBS01-001'); v.cores = 1; v.exhausted = false; O.spirits.push(v);
-    const t0 = P.trashCores.n; G.active = P.key; G.turnNo = G.turnNo || 1;
-    await BS.fireFx(P, 'ATTACKS', x9, { attacker: x9 });
-    return [!!v.exhausted, !!v.heavy, P.trashCores.n - t0, [x9, gr, em].reduce((s, i) => s + (i.bpMod || 0), 0)]; })()`);
+    const t0 = P.trashCores.n; G.active = P.key; G.step = 5; G.battleNo = 3; G.attacker = x9; G.turnNo = G.turnNo || 1; const bp = () => [x9, gr, em].reduce((s, i) => s + BS.bpOf(i), 0), b0 = bp();
+    await BS.fireFx(P, 'ATTACKS', x9, { attacker: x9 }); const up = bp() - b0; G.battleNo = 4;
+    return [!!v.exhausted, !!v.heavy, P.trashCores.n - t0, up, bp() - b0]; })()`);
   assert.deepEqual(r.slice(0, 3), [true, true, 1], JSON.stringify(r));
-  assert.ok(r[3] >= 2000, JSON.stringify(r));
+  assert.ok(r[3] >= 2000 && r[4] === 0, JSON.stringify(r));      // "during this battle"
 });
 
 test('K-111 26RBS02-078 Great Shield of Bubbles: green Floodragon Life hit heavy-exhausts an exhausted Cost 5- Spirit; LV2 returns Rapid Ripper from the Trash when a Spirit effect exhausts', async () => {
@@ -234,6 +234,24 @@ test('K-112 NEXUS_AS_SPIRIT: 086 (Invoke) and 069 (core from this Spirit) turn a
   assert.deepEqual(r.back, [true, true, true], JSON.stringify(r));
   assert.equal(r.ok2, true, JSON.stringify(r));
   assert.deepEqual(r.two, [true, 2], JSON.stringify(r));
+});
+
+test('K-112b Nexus as a Spirit, printed details: any of your Nexuses (069), the number of cores you choose (066), only during the battle (092)', async () => {
+  const { page } = await sharedBoard();
+  const r = await page.evaluate(`(async () => {
+    const setup = cpu => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = cpu; P.spirits = []; P.nexus = []; P.hand = []; P.reserve.n = 5; P.reserve.soul = false; G.active = O.key; G.step = 5; return { G, P, O }; };
+    const put = (z, id, n) => { const i = BS.mkInst(id); i.cores = n; z.push(i); return i; };
+    const out = {};
+    { const { P } = setup(true); const other = Object.keys(BS.CARDS).find(id => BS.CARDS[id].type === 'Nexus' && /^26/.test(id) && !(BS.CARDS[id].families || []).includes('Cyantree'));
+      const sp = put(P.spirits, '26RBS02-069', 3), n = put(P.nexus, other, 0); out.any = await BS.activateFx(P, sp, BS.CARDS['26RBS02-069'].effects.findIndex(e => e.invoke)) && P.spirits.includes(n) && n.cores === 1; }
+    const act = (P, O, src, a) => BS.runActions({ p: P, opp: O, src, ctx: {} }, { actions: [a] }, 'DESTROYED');
+    const a66 = BS.CARDS['26RBS02-066'].effects[0].actions[0], a92 = BS.CARDS['26RBS02-092'].magic.actions[0];
+    { const { P, O } = setup(true); const n = put(P.nexus, '26RBS02-086', 0); await act(P, O, BS.mkInst('26RBS02-066'), a66); out.cpu = [BS.bpOf(n), n.cores + P.reserve.n]; }
+    { const { P, O } = setup(false); const n = put(P.nexus, '26RBS02-086', 0); const was = BS.io.decide; BS.io.decide = async (seat, d) => { out.labels = d.buttons.map(x => x.label); return 2; }; await act(P, O, BS.mkInst('26RBS02-066'), a66); BS.io.decide = was; out.human = [n.cores, P.reserve.n]; }
+    { const { G, P, O } = setup(true); P.reserve.n = 0; const n = put(P.nexus, '26RBS02-086', 0); await act(P, O, BS.mkInst('26RBS02-066'), a66); out.none = P.nexus.includes(n); }
+    { const { G, P, O } = setup(true); G.active = P.key; O.cpu = true; O.spirits = []; O.hand = []; O.burst = null; const n = put(P.nexus, '26RBS02-086', 0), n2 = put(P.nexus, '26RBS02-086', 1), at = put(P.spirits, '26RBS02-013', 1); await act(P, O, BS.mkInst('26RBS02-092'), a92); const during = P.spirits.filter(s => s.asSpirit).length; await BS.doBattle(P.key, at); out.battle = [during, P.spirits.filter(s => s.asSpirit).length, P.nexus.length]; }
+    return out; })()`);
+  assert.deepEqual(r, { any: true, cpu: [7000, 5], labels: ['1', '2', '3', '4', '5'], human: [2, 3], none: true, battle: [1, 0, 2] }, JSON.stringify(r));
 });
 
 test('K-113 zone:trash triggers: 032 returns from the Trash on a heavy exhaust only while a Floodragon Spirit/Nexus is controlled; 012 returns when a Thunder Dragon Spirit is destroyed (once per turn per name)', async () => {

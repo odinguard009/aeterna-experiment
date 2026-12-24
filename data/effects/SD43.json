@@ -204,7 +204,7 @@
  },
  {
   "id": "SD43-RV004",
-  "fxComplete": true,
+  "fxComplete": false,
   "brave": {
    "bp": 4000,
    "costGe": 3
@@ -225,6 +225,9 @@
     "braved": true,
     "raw": "When Braved (When Attacks) Draw a card, and destroy an opposing 4000 BP or less Spirit."
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  }
 ]

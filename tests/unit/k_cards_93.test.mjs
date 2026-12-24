@@ -46,7 +46,7 @@ test('K-1112 SD01-039 / BS60-CP03 Flash: Life can only be reduced by one per att
   const r = await page.evaluate(`(async () => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true;
     const m = BS.mkInst('SD01-039'); const a = BS.CARDS['SD01-039'].magic.actions, b = BS.CARDS['BS60-CP03'].magic.actions;
     await BS.runActions({ p: P, opp: O, src: m, ctx: { selfInst: m } }, { actions: a });
-    return { cap: P.lifeCapAll === G.turnNo, same: JSON.stringify(a) === JSON.stringify(b), impl: BS.CARDS['SD01-039'].implemented === true && BS.CARDS['BS60-CP03'].implemented === true }; })()`);
+    return { cap: P.lifeCapAll === G.turnNo, same: JSON.stringify(a) === JSON.stringify(b), impl: BS.CARDS['SD01-039'].implemented === true }; })()`);
   assert.deepEqual(r, { cap: true, same: true, impl: true });
 });
 

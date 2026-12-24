@@ -33,10 +33,11 @@ function ignoreSumCond(p, card) {
   return false;
 }
 /* v384 STATIC ALSO_TREATED (to self): "this Spirit's color and symbol are also treated as <colours>": symbol:true / color:true add them to the symbols / colours; level-gated, Field only */
+let SUM_CARD = null;      // the card whose cost is worked out now (ALSO_TREATED `summoning`: "when you're summoning a <match> card, this Nexus's symbols are also treated as ...", SD57-006)
 function alsoTreated(i, what) {      // v417: a STATIC ALSO_TREATED may carry an `if` ("while you control a Purple Grandstone Nexus")
   if (!G || !i || !CARDS[i.id] || !(fieldList(G.p.player).includes(i) || fieldList(G.p.opponent).includes(i))) return [];
   const L = lvNo(i), out = [], own = fieldList(G.p.player).includes(i) ? G.p.player : G.p.opponent;
-  for (const { e } of fxEntries(i)) if (e.trigger === 'STATIC' && e.flag === 'ALSO_TREATED' && e[what] && (!e.lv || e.lv.includes(L)) && (!e.if || fxIf(own, G.p[other(own.key)], e.if, { selfInst: i, srcInst: i }))) for (const c of e.colors) if (!out.includes(c)) out.push(c);
+  for (const { e } of fxEntries(i)) if (e.trigger === 'STATIC' && e.flag === 'ALSO_TREATED' && e[what] && (!e.summoning || (SUM_CARD && fxMatch(SUM_CARD, e.summoning))) && (!e.lv || e.lv.includes(L)) && (!e.if || fxIf(own, G.p[other(own.key)], e.if, { selfInst: i, srcInst: i }))) for (const c of e.colors) if (!out.includes(c)) out.push(c);
   return out;
 }
 const alsoSyms = (i, arr) => { const x = alsoTreated(i, 'symbol'); return x.length ? arr.map(a => a.concat(x.filter(c => !a.includes(c)))) : arr; };
@@ -150,9 +151,11 @@ function extraSymbolsOf(owner, i) {
     if (e.to === 'own') continue;
     for (let k = 0; k < (e.n || 1); k++) out.push([e.color]);
   }
+  const seen = new Set();      // v661 (Can't Stack): one copy per card name
   for (const src of fieldList(owner)) { const SL = lvNo(src);      // v358 to:'own' + match: "all your Cost 6 or more Thunderive Spirits gain an extra Yellow symbol"
     for (const { e } of fxEntries(src)) {
       if (e.trigger !== 'STATIC' || e.flag !== 'EXTRA_SYMBOL' || e.to !== 'own' || (e.lv && !e.lv.includes(SL)) || !fxMatch(CARDS[i.id], e.match, i) || notForUlt(src, i) || !fxIf(owner, opp, e.if, { selfInst: src })) continue;
+      if (e.noStack) { const nk = CARDS[src.id].name; if (seen.has(nk)) continue; seen.add(nk); }
       for (let k = 0; k < (e.n || 1); k++) out.push([e.color]); } }
   return out;
 }
@@ -249,7 +252,7 @@ function summonDiscountOf(p, card) {             // v391 STATIC SUMMON_DISCOUNT:
 }
 const trashSymsOn = (p, card) => !!card && (card.trashSymbols || (!!G && fieldList(p).some(f => { const L = lvNo(f); return fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'TRASH_SYMBOLS' && (!e.lv || e.lv.includes(L)) && (!e.match || fxMatch(card, e.match))); })) || !!(card.trashSymbolsIf && (p.attacksThisTurn || 0) >= card.trashSymbolsIf.attacksGe));      // v192 trashSymbolsIf {attacksGe: "if you've made N or more attacks this turn"}
 function effCost(p, card) {                       // cost reduction is mandatory when possible
-  const syms = fieldSymbols(p, card.soulReduce, true);
+  let syms; SUM_CARD = card; try { syms = fieldSymbols(p, card.soulReduce, true); } finally { SUM_CARD = null; }
   if (trashSymsOn(p, card)) for (const t of p.trash) for (const x of symbolAttrs(CARDS[t.id])) syms.push(x);   // v0.47 Lightning Tempest: "you can also use symbols from your Trash to reduce the cost; v192 trashSymbolsIf {attacksGe} ("if you've made N or more attacks this turn")
   for (const x of summonSymbols(p, card)) syms.push(x);
   symFixedOnSummon(p, card, syms);
@@ -423,7 +426,7 @@ function summon(p, inst, plan, opts) {
   removeFrom(p.hand, inst); removeFrom(p.soulState, inst); removeFrom(p.removed, inst); removeFrom(p.trash, inst); inst.inSoulState = false; inst.mirage = false; inst.fxUsed = {};   // Contract FAQ Q3: a new summon resets 'once per turn'; v0.50: Accel Spirits are summoned from the Removed Zone; v0.183 Immortality from the Trash
   const q = plan && plan.place && isSpiritForm(card) && validPlace(p, plan, card.levels[0].cores) ? plan.place : null;      // Manual placement, checked against the state before the payment
   const soulPaid = payCost(p, c, plan);
-  inst.viaFC = false; inst.viaHS = false; inst.viaFx = false; inst.soulPaid = soulPaid; inst.soulLost = false; inst.cores = 0; inst.soul = false; inst.exhausted = false; inst.heavy = false; inst.noAB = false; inst.summonedTurn = G.turnNo; inst.bpMod = 0;
+  inst.viaFC = false; inst.viaHS = false; inst.viaFx = false; inst.viaKind = null; inst.soulPaid = soulPaid; inst.soulLost = false; inst.cores = 0; inst.soul = false; inst.exhausted = false; inst.heavy = false; inst.noAB = false; inst.summonedTurn = G.turnNo; inst.bpMod = 0;
   if (isSpiritForm(card)) {
     let got;
     if (q) {
@@ -558,6 +561,7 @@ async function castMagic(p, ch) {                         // ch = { inst, target
   io.view({ type: 'effect', side: p.key, id: inst.id, text: String(magicText(card)).replace(/^(\[[^\]]*\])+ /, '').slice(0, 200), trg: '', magic: true });   // v0.205.2: the Effect Active panel also shows a cast Magic (display only)
   checkDepletion(p);
   const fromBurst = p.limbo === inst;                       // v0.44: cast from the Burst (burstFlash); maybeBurst moves it to the Trash afterwards
+  await bpReachedCheck(p, 'base');
   const prevLimbo = p.limbo; if (!fromBurst) p.limbo = inst;   // the card being resolved is in no zone: count it while its effect runs (SIM invariants)
   try {
     if (!fromBurst && await magicWallNegate(p, opp, inst)) { /* v392 negated */ }
@@ -583,6 +587,7 @@ async function castMagic(p, ch) {                         // ch = { inst, target
     p.magicTurn.cards.push(inst.id);
     await fireFx(p, 'MAGIC_USED', null, { subject: inst });
     if (ch.ctx === 'flash') await fireFx(p, 'FLASH_RESOLVED', null, { subject: inst });      // v582 "after your Flash effect resolves" (Release)
+    if (!G.over) await bpReachedCheck(p, 'fire', ch.ctx === 'flash');
     await fireFx(opp, 'OPP_MAGIC_USED', null, { subject: inst });      // v284 "when the opponent uses a Magic card"
   }
   checkDepletion(p); checkDepletion(opp);

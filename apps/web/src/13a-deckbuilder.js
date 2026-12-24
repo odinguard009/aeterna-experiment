@@ -130,7 +130,7 @@ const DB_SORT_VAL = {
   type: c => { const i = DB_TYPES.indexOf(dbTypeOf(c)); return i < 0 ? null : i; },
   bp: c => c.levels && c.levels[0] ? c.levels[0].bp : null,
   cores: c => c.levels && c.levels[0] ? c.levels[0].cores : null,
-  red: c => c.reduction ? DB_COLORS.reduce((n, k) => n + (c.reduction[k] || 0), 0) : null,
+  red: c => c.reduction ? Object.values(c.reduction).reduce((a, b) => a + b, 0) : null,
   family: c => (c.families || [])[0] || null,
   complete: c => fxMarked(c) ? 1 : 0,
   rarity: c => c.rcode ? (DB_RARITY_ORDER.indexOf(c.rcode) + 1 || 99) : null,

@@ -13,4 +13,5 @@ python3 tools/rule_coverage.py --write   # docs/reports/rule-coverage.md
 node tools/dev_inventory.mjs --write     # docs/reports/animation-inventory.md, prompt-inventory.md
 python3 tools/unlock_report.py        # docs/reports/card-counts.json (complete count)
 python3 tools/residual_tags.py      # data/glossary/residual-tags.json, docs/reports/residual-blockers.md
+python3 tools/release_order.py > /dev/null      # data/kb/lane-k-release-order.json, docs/reports/lane-k-release-order.md
 node tools/build.mjs                # index.html, docs/ai/code-map.md, docs/progress.html

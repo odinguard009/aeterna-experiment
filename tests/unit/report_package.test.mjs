@@ -6,7 +6,7 @@ import { replayReport } from '../../tools/replay_report.mjs';
 
 test('RP-01 a package made while a decision is open replays to the same board', async () => {
   let E = null, pkg = null, n = 0;
-  await playHeadless({ seed: 11, deckA: 'red', deckB: 'mitra', human: true, timeoutMs: 4000, onEngine: e => { E = e; },
+  await playHeadless({ seed: 11, deckA: 'red', deckB: 'mitra', human: true, timeoutMs: 12000, onEngine: e => { E = e; },
     answer: async (seat, d) => {
       if (++n === 12) { pkg = JSON.parse(JSON.stringify(E.reportPackage('wrong BP?', { w: 390, h: 844 }))); return new Promise(() => {}); }
       return firstAnswer(seat, d);

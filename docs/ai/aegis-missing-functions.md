@@ -1,8 +1,8 @@
 # Aegis functions that Aeterna does not have (non-PvP), and the plan to add them all
 
 Owner request, 2026-11-29: list what Aegis has that Aeterna lacks after studying the Aegis codebase, apply all of it,
-pause PvP, engine functions and user facilities first. Builds on `aegis-feature-gap.md` (37 items, wider) and
-`aegis-adoption-plan.md` (subsystem map). PvP, social, ranked and tournaments are paused after v0.241.0 (Play a friend).
+pause PvP, engine functions and user facilities first. It replaces three
+earlier Aegis plans, removed in v0.269.0 (in git history). PvP, social, ranked and tournaments are paused after v0.241.0 (Play a friend).
 
 ## How this was checked
 Aegis clone at `2c42498d` (1.85.1-beta): file names of every web subsystem (`game`, `screens`, `home`, `account`,

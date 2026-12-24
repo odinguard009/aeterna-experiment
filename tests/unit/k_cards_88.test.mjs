@@ -61,15 +61,15 @@ test('K-897 BS35-026: opposing non-Green Spirits summoned by an effect enter exh
   assert.equal(r.a, true, m); assert.equal(r.b, false, m); assert.equal(r.own, false, m);
 });
 
-test('K-898 BS22-011: when destroyed, destroys an opposing exhausted Brave of cost 12 or less, not a Spirit', async () => {
+test('K-898 BS22-011: when destroyed, destroys an opposing exhausted Brave Spirit of cost 12 or less, not a Spirit without a Brave', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(async () => {
     BS.testSetup(); BS.SETTINGS.speed = 'instant';
     const G = BS.G, P = G.p.player, O = G.p.opponent; G.active = P.key; P.cpu = true; P.spirits.length = 0; O.spirits.length = 0;
     const s = BS.mkInst('BS22-011'); s.cores = 0; s.lostLv = 0; P.trash = [s];
     const sp = BS.mkInst('BS22-011'); sp.cores = 1; sp.exhausted = true;
-    const br = BS.mkInst('BS21-064'); br.cores = 1; br.exhausted = true;
-    const fresh = BS.mkInst('BS21-064'); fresh.cores = 1;
+    const br = BS.mkInst('BS01-001'); br.brave = BS.mkInst('BS21-064'); br.cores = 1; br.exhausted = true;
+    const fresh = BS.mkInst('BS01-001'); fresh.brave = BS.mkInst('BS21-064'); fresh.cores = 1;
     O.spirits.push(sp, br, fresh);
     await BS.fireFx(P, 'DESTROYED', s, { subject: s });
     return { sp: O.spirits.includes(sp), br: O.spirits.includes(br), fresh: O.spirits.includes(fresh) };
@@ -237,7 +237,7 @@ test('K-906 BS19-111 and BS22-075 Rush parts run only while the Field has the sy
   assert.equal(r['BS22-075blue'], 0, m); assert.equal(r['BS22-075red'], 1, m);
 });
 
-test('K-907 BS58-079 Rush destroys an Ultimate with 3+ cores only with a purple symbol', async () => {
+test('K-907 BS58-079 Rush destroys an Ultimate with 3+ cores only with two purple symbols', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(async () => {
     BS.testSetup(); BS.SETTINGS.speed = 'instant';
@@ -247,7 +247,7 @@ test('K-907 BS58-079 Rush destroys an Ultimate with 3+ cores only with a purple 
     const out = {};
     for (const [tag, withSym, cores] of [['sym3', true, 3], ['sym2', true, 2], ['nosym3', false, 3]]) {
       P.spirits.length = 0; O.spirits.length = 0; O.nexus.length = 0;
-      if (withSym) { const s = BS.mkInst(pur); s.cores = 2; P.spirits.push(s); }
+      if (withSym) { for (let i = 0; i < 2; i++) { const s = BS.mkInst(pur); s.cores = 2; P.spirits.push(s); } }
       const u = BS.mkInst(ult); u.cores = cores; O.spirits.push(u);
       const m = BS.mkInst('BS58-079');
       await BS.runActions({ p: P, opp: O, src: m, ctx: { selfInst: m } }, { actions: BS.CARDS['BS58-079'].magic.actions.slice(2) });
@@ -301,14 +301,14 @@ test('K-909 BS22-083 discards the opposing Burst only with a white symbol', asyn
   assert.deepEqual(r.sym, [0, false], m); assert.deepEqual(r.nosym, [0, true], m);
 });
 
-test('K-910 BS23-080 Rush destroys an exhausted cost<=7 foe only with purple and green symbols', async () => {
+test('K-910 BS23-080 Rush destroys an exhausted cost<=7 foe with a purple symbol, no green one needed', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(async () => {
     BS.testSetup(); BS.SETTINGS.speed = 'instant';
     const G = BS.G, P = G.p.player, O = G.p.opponent; G.active = P.key; P.cpu = true; O.cpu = true;
     const find = col => Object.keys(BS.CARDS).find(id => /^BS0/.test(id) && BS.CARDS[id].type === 'Spirit' && BS.CARDS[id].symbol === col && BS.CARDS[id].symbols >= 1);
     const out = {};
-    for (const [tag, cols] of [['both', ['purple', 'green']], ['one', ['purple']]]) {
+    for (const [tag, cols] of [['both', ['purple', 'green']], ['one', ['purple']], ['green', ['green']]]) {
       P.spirits.length = 0; O.spirits.length = 0;
       for (const c of cols) { const s = BS.mkInst(find(c)); s.cores = 2; P.spirits.push(s); }
       const f = BS.mkInst('BS01-002'); f.cores = 1; f.exhausted = true; O.spirits.push(f);
@@ -319,7 +319,7 @@ test('K-910 BS23-080 Rush destroys an exhausted cost<=7 foe only with purple and
     return out;
   });
   const m = JSON.stringify(r);
-  assert.equal(r.both, 0, m); assert.equal(r.one, 1, m);
+  assert.deepEqual([r.both, r.one, r.green], [0, 0, 1], m);
 });
 
 test('K-911 alsoMagic: a Spirit with a Magic Flash is usable only from the Hand, only in Flash, and ends in the Trash', async () => {

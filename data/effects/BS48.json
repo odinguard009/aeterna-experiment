@@ -1239,7 +1239,10 @@
         },
         {
          "color": "red",
-         "type": "Brave"
+         "type": "Brave",
+         "family": [
+          "God Arms"
+         ]
         }
        ]
       },
@@ -1265,11 +1268,15 @@
         "Celeste",
         "Avatar"
        ],
-       "costGe": 3
+       "costGe": 3,
+       "type": "Spirit"
       },
       {
        "color": "red",
-       "type": "Brave"
+       "type": "Brave",
+       "family": [
+        "God Arms"
+       ]
       }
      ]
     },
@@ -1279,8 +1286,7 @@
       "n": 1,
       "max": 15
      }
-    ],
-    "once": true
+    ]
    },
    {
     "trigger": "STATIC",
@@ -1317,7 +1323,8 @@
       "bp": 3000
      }
     ],
-    "raw": "{{gp|2}} [LV1][LV2] Flash - (Your Attack Step) (Send two cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit with [LV1][LV2] 3000 BP, and can only be destroyed by Grandwalker Nexuses."
+    "raw": "{{gp|2}} [LV1][LV2] Flash - (Your Attack Step) (Send two cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit with [LV1][LV2] 3000 BP, and can only be destroyed by Grandwalker Nexuses.",
+    "once": false
    },
    {
     "trigger": "ACTIVATE",
@@ -1342,7 +1349,8 @@
        ]
       }
      }
-    ]
+    ],
+    "once": false
    }
   ]
  },
@@ -1376,7 +1384,10 @@
         },
         {
          "color": "purple",
-         "type": "Brave"
+         "type": "Brave",
+         "family": [
+          "God Arms"
+         ]
         }
        ]
       },
@@ -1402,11 +1413,15 @@
         "Celeste",
         "Avatar"
        ],
-       "costGe": 3
+       "costGe": 3,
+       "type": "Spirit"
       },
       {
        "color": "purple",
-       "type": "Brave"
+       "type": "Brave",
+       "family": [
+        "God Arms"
+       ]
       }
      ]
     },
@@ -1416,8 +1431,7 @@
       "n": 1,
       "max": 15
      }
-    ],
-    "once": true
+    ]
    },
    {
     "trigger": "STATIC",
@@ -1455,7 +1469,8 @@
      }
     ],
     "raw": "{{gp|2}} [LV1][LV2] Flash - (Your Attack Step) (Send two cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit with [LV1][LV2] 3000 BP, and can only be destroyed by Grandwalker Nexuses.",
-    "spiritOnly": true
+    "spiritOnly": true,
+    "once": false
    },
    {
     "trigger": "ACTIVATE",

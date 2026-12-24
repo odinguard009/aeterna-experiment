@@ -14,7 +14,8 @@
     "colors": [
      "blue"
     ],
-    "color": true
+    "color": true,
+    "symbol": true
    }
   ]
  },
@@ -54,7 +55,7 @@
  },
  {
   "id": "SD02-010",
-  "fxComplete": true,
+  "fxComplete": false,
   "effects": [
    {
     "trigger": "ATTACKS",
@@ -113,6 +114,9 @@
   ],
   "mechanics": [
    "Assault"
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {

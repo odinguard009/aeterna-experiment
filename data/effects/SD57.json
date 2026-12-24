@@ -347,94 +347,21 @@
    },
    {
     "trigger": "STATIC",
-    "flag": "SUMMON_SYMBOL",
-    "to": "own",
+    "flag": "ALSO_TREATED",
+    "to": "self",
     "lv": [
      1
     ],
-    "color": "red",
-    "n": 1,
-    "match": {
-     "name": [
-      "God-Sechs",
-      "Six Heaven"
-     ]
-    }
-   },
-   {
-    "trigger": "STATIC",
-    "flag": "SUMMON_SYMBOL",
-    "to": "own",
-    "lv": [
-     1
+    "symbol": true,
+    "colors": [
+     "red",
+     "purple",
+     "green",
+     "white",
+     "yellow",
+     "blue"
     ],
-    "color": "purple",
-    "n": 1,
-    "match": {
-     "name": [
-      "God-Sechs",
-      "Six Heaven"
-     ]
-    }
-   },
-   {
-    "trigger": "STATIC",
-    "flag": "SUMMON_SYMBOL",
-    "to": "own",
-    "lv": [
-     1
-    ],
-    "color": "green",
-    "n": 1,
-    "match": {
-     "name": [
-      "God-Sechs",
-      "Six Heaven"
-     ]
-    }
-   },
-   {
-    "trigger": "STATIC",
-    "flag": "SUMMON_SYMBOL",
-    "to": "own",
-    "lv": [
-     1
-    ],
-    "color": "white",
-    "n": 1,
-    "match": {
-     "name": [
-      "God-Sechs",
-      "Six Heaven"
-     ]
-    }
-   },
-   {
-    "trigger": "STATIC",
-    "flag": "SUMMON_SYMBOL",
-    "to": "own",
-    "lv": [
-     1
-    ],
-    "color": "yellow",
-    "n": 1,
-    "match": {
-     "name": [
-      "God-Sechs",
-      "Six Heaven"
-     ]
-    }
-   },
-   {
-    "trigger": "STATIC",
-    "flag": "SUMMON_SYMBOL",
-    "to": "own",
-    "lv": [
-     1
-    ],
-    "color": "blue",
-    "n": 1,
-    "match": {
+    "summoning": {
      "name": [
       "God-Sechs",
       "Six Heaven"
@@ -506,7 +433,8 @@
       "Clever Machine",
       "Machine Beast"
      ],
-     "costGe": 3
+     "costGe": 3,
+     "type": "Spirit"
     },
     "actions": [
      {
@@ -603,7 +531,7 @@
  },
  {
   "id": "SD57-RV002",
-  "fxComplete": true,
+  "fxComplete": false,
   "effects": [
    {
     "trigger": "STATIC",
@@ -632,11 +560,14 @@
     "symbol": true,
     "color": true
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
   "id": "SD57-RV003",
-  "fxComplete": true,
+  "fxComplete": false,
   "magic": {
    "timing": [
     "FLASH"
@@ -667,6 +598,9 @@
     "symbol": true,
     "color": true
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {

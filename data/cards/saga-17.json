@@ -1365,12 +1365,19 @@
   "name_jp": "白銀の煌樹ガブノハシ",
   "type": "Spirit",
   "color": "green",
+  "colors": [
+   "green",
+   "white"
+  ],
   "cost": 3,
   "reduction": {
    "green": 1,
    "white": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -3738,12 +3745,20 @@
   "name_jp": "白銀の賢者の樹の実",
   "type": "Nexus",
   "color": "white",
+  "colors": [
+   "white",
+   "green"
+  ],
   "cost": 6,
   "reduction": {
    "white": 2,
    "green": 1
   },
   "symbols": 2,
+  "symbolColors": [
+   "green",
+   "white"
+  ],
   "levels": [
    {
     "cores": 0
@@ -3996,7 +4011,9 @@
   "color": "red",
   "cost": 2,
   "symbols": 1,
-  "reduction": {},
+  "reduction": {
+   "all": 1
+  },
   "levels": [],
   "families": [
    "Astral Dragon"
@@ -4645,7 +4662,7 @@
   "reduction": {
    "purple": 5
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -4791,7 +4808,7 @@
   "reduction": {
    "yellow": 5
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -5410,6 +5427,10 @@
    "green": 2
   },
   "symbols": 2,
+  "symbolColors": [
+   "green",
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -5721,9 +5742,22 @@
   "name_jp": "絶風魔神",
   "type": "Brave",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 5,
-  "reduction": {},
+  "reduction": {
+   "all": 3
+  },
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 0,
@@ -5763,8 +5797,18 @@
   "name_jp": "ドライビングフォース",
   "type": "Magic",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 3,
-  "reduction": {},
+  "reduction": {
+   "all": 2
+  },
   "symbols": 0,
   "levels": [],
   "families": [
@@ -6368,7 +6412,9 @@
   "type": "Spirit",
   "color": "purple",
   "cost": 8,
-  "reduction": {},
+  "reduction": {
+   "purple": 4
+  },
   "symbols": 1,
   "levels": [
    {
@@ -6676,7 +6722,9 @@
   "type": "Spirit",
   "color": "green",
   "cost": 8,
-  "reduction": {},
+  "reduction": {
+   "green": 4
+  },
   "symbols": 1,
   "levels": [
    {
@@ -7612,7 +7660,9 @@
   "type": "Nexus",
   "color": "purple",
   "cost": 3,
-  "reduction": {},
+  "reduction": {
+   "purple": 2
+  },
   "symbols": 1,
   "levels": [],
   "families": [
@@ -7852,7 +7902,9 @@
   "type": "Magic",
   "color": "red",
   "cost": 3,
-  "reduction": {},
+  "reduction": {
+   "all": 2
+  },
   "symbols": 0,
   "levels": [],
   "families": [
@@ -8161,8 +8213,10 @@
   "type": "Nexus",
   "color": "purple",
   "cost": 2,
-  "reduction": {},
-  "symbols": 0,
+  "reduction": {
+   "purple": 1
+  },
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -8200,8 +8254,10 @@
   "type": "Nexus",
   "color": "green",
   "cost": 2,
-  "reduction": {},
-  "symbols": 0,
+  "reduction": {
+   "green": 1
+  },
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -8239,8 +8295,10 @@
   "type": "Nexus",
   "color": "white",
   "cost": 2,
-  "reduction": {},
-  "symbols": 0,
+  "reduction": {
+   "white": 1
+  },
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -8612,8 +8670,8 @@
   "color": "purple",
   "cost": 6,
   "reduction": {
-   "purple": 2,
-   "god": 2
+   "god": 1,
+   "purple": 2
   },
   "symbols": 1,
   "levels": [

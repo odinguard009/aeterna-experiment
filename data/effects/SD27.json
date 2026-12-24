@@ -1,5 +1,34 @@
 [
  {
+  "id": "SD27-004",
+  "fxComplete": false,
+  "residual": [
+   "The cost of this Spirit card in Hand is the same as the number of your Lives.",
+   "[LV1][LV2][LV3] (When Summoned) You can summon any number of \"Galaxian\" family Brave cards from your Hand, without paying the cost.",
+   "[LV1][LV2][LV3] This Spirit's symbol is also treated as Purple/Green/White/Yellow/Blue."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "colors": [
+     "purple",
+     "green",
+     "white",
+     "yellow",
+     "blue"
+    ]
+   }
+  ]
+ },
+ {
   "id": "SD27-006",
   "fxComplete": false,
   "residual": [

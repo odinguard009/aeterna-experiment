@@ -14,7 +14,7 @@ test('K-413 data: both Eternal cards carry their printed clauses', async () => {
     const g = BS.CARDS['BS41-013'], m = BS.CARDS['BS16-081'];
     return [g.implemented === true, g.effects.map(e => e.trigger).join(','), m.implemented === true, m.magic.timing.join('+'), m.magic.by.MAIN.actions.map(a => a.do).join(',')];
   });
-  assert.deepEqual(r, [true, 'BLOCKS,DESTROYED', true, 'MAIN+FLASH', 'DISCARD_ALL_HAND,DRAW'], JSON.stringify(r));
+  assert.deepEqual(r, [true, 'BLOCKS,DESTROYED,STATIC', true, 'MAIN+FLASH', 'DISCARD_ALL_HAND,DRAW'], JSON.stringify(r));
 });
 
 test('K-414 BS41-013: the colour and symbol are also White', async () => {
@@ -22,9 +22,9 @@ test('K-414 BS41-013: the colour and symbol are also White', async () => {
   const r = await page.evaluate(async spec => {
     const l = BS.loadScenario(spec); if (l.error) return ['scenario', l.error];
     const G = BS.G, P = G.p.player;
-    return [BS.CARDS['BS41-013'].colors, BS.symbolAttrs(BS.CARDS['BS41-013'])[0], BS.symbolsOn(P).purple, BS.symbolsOn(P).white];
+    return [BS.CARDS['BS41-013'].colors, BS.fxMatch(BS.CARDS['BS41-013'], { color: 'white' }, P.spirits.find(s => s.id === 'BS41-013')), BS.symbolsOn(P).purple, BS.symbolsOn(P).white];
   }, SPEC('grudge-and-oz'));
-  assert.deepEqual(r, [['purple', 'white'], ['purple', 'white'], 1, 1], JSON.stringify(r));
+  assert.deepEqual(r, [null, true, 1, 1], JSON.stringify(r));
 });
 
 test('K-415 BS41-013 LV2: it draws when it blocks and when it is destroyed', async () => {

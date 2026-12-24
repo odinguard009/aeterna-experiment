@@ -14,7 +14,7 @@ test('K-477 data: both Eternal cards carry their printed clauses', async () => {
     const c = BS.CARDS[id];
     return [id, c.implemented === true, (c.effects || []).map(e => e.trigger + (e.bp ? ':' + e.bp : '')).join(',')];
   }));
-  assert.deepEqual(r, [['BS10-018', true, 'DESTROYED'], ['BS34-033', true, 'STATIC:2000']], JSON.stringify(r));
+  assert.deepEqual(r, [['BS10-018', true, 'DESTROYED'], ['BS34-033', true, 'STATIC:2000,STATIC']], JSON.stringify(r));
 });
 
 test('K-478 BS10-018 (When Destroyed): exhausts up to three opposing Spirits and Nexuses', async () => {

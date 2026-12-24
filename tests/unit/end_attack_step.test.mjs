@@ -43,9 +43,9 @@ test('E06 the CPU attacker never ends its own Attack Step with it', async () => 
   const r = await ev(`G.attacker = sp('${EK}'); hd('${MD}', P); hd('${CR}', P); const ch = BS.cpuFlashChoice(P, 'player', G.attacker, null); G.attacker = null; return ch;`);
   assert.equal(r, null);
 });
-test('E07 Sunya Lv3 attacking: the opponent cannot end the Attack Step (Lv2: it can)', async () => {
+test('E07 Sunya Lv2 / Lv3 attacking: the opponent cannot end the Attack Step (Lv1: it can)', async () => {
   const r = await ev(`const s = sp('${SUNYA}', P, 4); G.attacker = s; const m = hd('${MD}', O); hd('${CR}', O);
-    const lv3 = [BS.endAttackLocked(O), BS.magicUsable(O, m, 'flash')]; s.cores = 2; const lv2 = [BS.endAttackLocked(O), BS.magicUsable(O, m, 'flash')]; G.attacker = null; return [lv3, lv2];`);
+    const lv3 = [BS.endAttackLocked(O), BS.magicUsable(O, m, 'flash')]; s.cores = 1; const lv2 = [BS.endAttackLocked(O), BS.magicUsable(O, m, 'flash')]; G.attacker = null; return [lv3, lv2];`);
   assert.deepEqual(r, [[true, false], [false, true]]);
 });
 test("E08 the lock only stops the opponent: Sunya's owner may still end its own Attack Step", async () => {
@@ -71,7 +71,7 @@ test('E12 an unpaid cost stops the effect: no discard possible, the Attack Step 
   assert.equal(r, null);
 });
 test('E13 action definitions: END_ATTACK_AFTER_BATTLE needs a battle; NO_END_ATTACK is a known STATIC flag', async () => {
-  const r = await g.page.evaluate(() => { BS.testSetup(); const a = BS.FX_ACTIONS.END_ATTACK_AFTER_BATTLE; return [a.chk({}), a.can({ p: BS.G.p.opponent }, {}), BS.CARDS['BS74-050'].effects.some(e => e.flag === 'NO_END_ATTACK' && e.lv.join() === '3')]; });
+  const r = await g.page.evaluate(() => { BS.testSetup(); const a = BS.FX_ACTIONS.END_ATTACK_AFTER_BATTLE; return [a.chk({}), a.can({ p: BS.G.p.opponent }, {}), BS.CARDS['BS74-050'].effects.some(e => e.flag === 'NO_END_ATTACK' && e.lv.join() === '2,3')]; });
   assert.deepEqual(r, [true, false, true]);
 });
 test('E14 the CPU defender keeps it when no other attacker is ready', async () => {

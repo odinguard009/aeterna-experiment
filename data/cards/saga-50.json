@@ -6214,7 +6214,6 @@
      2
     ],
     "once": true,
-    "noStack": true,
     "optional": true,
     "match": {
      "keyword": "Shamanism"
@@ -6229,7 +6228,8 @@
       "n": 1
      }
     ],
-    "raw": "[LV2] (Your Attack Step) (CSOPT) When the opposing Life is reduced by your Spirit with Shamanism, you can draw a card."
+    "raw": "[LV2] (Your Attack Step) (CSOPT) When the opposing Life is reduced by your Spirit with Shamanism, you can draw a card.",
+    "sameName": true
    }
   ]
  },
@@ -6778,7 +6778,8 @@
       "toAttacker": true
      }
     ],
-    "raw": "[LV2] (True Release) (Your Attack Step) (CSOPT) At the end of battle of your Spirit with Amplify, target one of your attacking Spirits. Send a core, besides (Soul Core), from your Trash to it."
+    "raw": "[LV2] (True Release) (Your Attack Step) (CSOPT) At the end of battle of your Spirit with Amplify, target one of your attacking Spirits. Send a core, besides (Soul Core), from your Trash to it.",
+    "sameName": true
    }
   ]
  },
@@ -6830,7 +6831,9 @@
       }
      }
     ],
-    "raw": "[LV1-2] (Opposing Attack Step) (CSOPT) When you use a Magic card, you can target a \"Topaz\" family Spirit you control. Refresh it."
+    "raw": "[LV1-2] (Opposing Attack Step) (CSOPT) When you use a Magic card, you can target a \"Topaz\" family Spirit you control. Refresh it.",
+    "once": true,
+    "sameName": true
    },
    {
     "trigger": "ACTIVATE",
@@ -6839,7 +6842,7 @@
      "FLASH"
     ],
     "when": "oppAttack",
-    "once": true,
+    "once": false,
     "lv": [
      2
     ],
@@ -6905,7 +6908,6 @@
      2
     ],
     "once": true,
-    "noStack": true,
     "optional": true,
     "match": {
      "type": "Magic"
@@ -6922,7 +6924,8 @@
       "battle": true
      }
     ],
-    "raw": "[LV1-2] (Opposing Attack Step) (CSOPT) When you use a Magic card, you can target one of your Spirits. During this battle, give it +2000 BP."
+    "raw": "[LV1-2] (Opposing Attack Step) (CSOPT) When you use a Magic card, you can target one of your Spirits. During this battle, give it +2000 BP.",
+    "sameName": true
    },
    {
     "trigger": "MAGIC_USED",
@@ -6930,7 +6933,6 @@
      2
     ],
     "once": true,
-    "noStack": true,
     "match": {
      "type": "Magic",
      "family": [
@@ -6947,7 +6949,8 @@
       "n": 1
      }
     ],
-    "raw": "[LV2] (Your Turn) (CSOPT) When you use a \"Topaz\" family Magic card, if your Hand is five or less, draw a card."
+    "raw": "[LV2] (Your Turn) (CSOPT) When you use a \"Topaz\" family Magic card, if your Hand is five or less, draw a card.",
+    "sameName": true
    }
   ]
  },
@@ -7001,7 +7004,6 @@
     "lv": [
      2
     ],
-    "once": true,
     "bySrc": {
      "type": "Magic",
      "family": [
@@ -7203,26 +7205,6 @@
   "block": "A",
   "saga": 50,
   "effects": [
-   {
-    "trigger": "DESTROYED",
-    "lv": [
-     1,
-     2
-    ],
-    "actions": [
-     {
-      "do": "BP_TARGET",
-      "n": 3000,
-      "to": "pick",
-      "match": {
-       "family": [
-        "Ferobeast"
-       ]
-      }
-     }
-    ],
-    "raw": "[LV1-2] (When Destroyed) Target one of your \"Ferobeast\" family Spirits. During this turn, give it +3000 BP."
-   },
    {
     "trigger": "DESTROYED",
     "lv": [
@@ -9827,7 +9809,6 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "GRANT_FLAG",
@@ -10194,7 +10175,8 @@
       }
      }
     ],
-    "raw": "[LV1-2] (Start of Your Attack Step) (Can't Stack) Target one of your Spirits with Clash. During this turn, when only the opposing Spirit is destroyed by comparing BP with it, draw a card."
+    "raw": "[LV1-2] (Start of Your Attack Step) (Can't Stack) Target one of your Spirits with Clash. During this turn, when only the opposing Spirit is destroyed by comparing BP with it, draw a card.",
+    "noStack": true
    }
   ],
   "fxComplete": true,
@@ -10316,7 +10298,6 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "BP_PLUS",
@@ -11571,7 +11552,8 @@
       ],
       "is": true,
       "withNexus": true
-     }
+     },
+     "oppTurn": false
     },
     "actions": [
      {
@@ -11942,9 +11924,15 @@
      {
       "do": "BP_TARGET",
       "n": 2000,
-      "to": "pick"
+      "to": "pick",
+      "battle": true
      }
-    ]
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    },
+    "exSide": "any"
    }
   ]
  },
@@ -12182,22 +12170,6 @@
   "block": "A",
   "saga": 50,
   "effects": [
-   {
-    "trigger": "SUMMONED",
-    "lv": [
-     1,
-     2
-    ],
-    "actions": [
-     {
-      "do": "BOUNCE_OPP",
-      "to": "hand",
-      "kind": "spirit",
-      "bpLe": 3000
-     }
-    ],
-    "raw": "[LV1-2] (When Summoned) Target an opposing 3000 BP or less Spirit. Return it to the Hand."
-   },
    {
     "trigger": "SUMMONED",
     "lv": [
@@ -12840,7 +12812,8 @@
       }
      }
     ],
-    "raw": "[LV2] When this Spirit is exhausted by an opposing effect, target an exhausted \"Wailwraith\"/ \"Hexcraft\" family Spirit you control. Refresh it."
+    "raw": "[LV2] When this Spirit is exhausted by an opposing effect, target an exhausted \"Wailwraith\"/ \"Hexcraft\" family Spirit you control. Refresh it.",
+    "cause": "opp"
    }
   ]
  },
@@ -13416,7 +13389,6 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "BP_MINUS",
@@ -14094,9 +14066,7 @@
      {
       "do": "NEXUS_AS_SPIRIT",
       "match": {
-       "family": [
-        "Cyantree"
-       ]
+       "type": "Nexus"
       },
       "sendCore": "src"
      }
@@ -14175,7 +14145,8 @@
       "n": 6
      }
     ],
-    "raw": "[LV2] (Your Attack Step) (Can't Stack) When the attack of your Spirit with Rumble reduces the opposing Life, discard six cards from the opposing decktop."
+    "raw": "[LV2] (Your Attack Step) (Can't Stack) When the attack of your Spirit with Rumble reduces the opposing Life, discard six cards from the opposing decktop.",
+    "noStack": true
    }
   ],
   "keywords": [
@@ -14520,7 +14491,6 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "GRANT_FLAG",
@@ -14541,8 +14511,7 @@
      {
       "do": "BP_TARGET",
       "n": 5000,
-      "to": "pick",
-      "battle": true
+      "to": "pick"
      }
     ],
     "raw": "[LV2] (Your Attack Step) When only the opposing Spirit is destroyed by comparing BP with your Spirit, target one of your Spirits. During this turn, give it +5000 BP."
@@ -14589,7 +14558,6 @@
      1,
      2
     ],
-    "optional": true,
     "if": {
      "trashNoEx": true
     },
@@ -14607,7 +14575,6 @@
      2
     ],
     "noStack": true,
-    "optional": true,
     "if": {
      "ownDestroyedTurn": {
       "hasTrigger": "DESTROYED"
@@ -14718,7 +14685,6 @@
      2
     ],
     "once": true,
-    "noStack": true,
     "match": {
      "color": "green",
      "family": [
@@ -14733,7 +14699,8 @@
       "costLe": 5
      }
     ],
-    "raw": "[LV1-2] (Your Attack Step) (CSOPT) When your Green \"Primeval Floodragon\" family Spirit reduces the opposing Life, target an opposing Cost 5 or less exhausted Spirit. Heavy exhaust it."
+    "raw": "[LV1-2] (Your Attack Step) (CSOPT) When your Green \"Primeval Floodragon\" family Spirit reduces the opposing Life, target an opposing Cost 5 or less exhausted Spirit. Heavy exhaust it.",
+    "sameName": true
    },
    {
     "trigger": "EXHAUSTED_FX",
@@ -14755,7 +14722,11 @@
       }
      }
     ],
-    "raw": "[LV2] (Your Turn) (Once Per Turn) When Spirits you or the opponent controls are exhausted by your Spirit effects, target a \"Rapid Ripper\" in your Trash. Return it to your Hand."
+    "raw": "[LV2] (Your Turn) (Once Per Turn) When Spirits you or the opponent controls are exhausted by your Spirit effects, target a \"Rapid Ripper\" in your Trash. Return it to your Hand.",
+    "exSide": "any",
+    "if": {
+     "oppTurn": false
+    }
    }
   ]
  },
@@ -15029,7 +15000,6 @@
      2
     ],
     "once": true,
-    "noStack": true,
     "match": {
      "family": [
       "Wailwraith",
@@ -15047,7 +15017,8 @@
       }
      }
     ],
-    "raw": "[LV2] (True Release) (Your Attack Step) (CSOPT) When you make the second or subsequent attack of the turn, and the Spirit that attacks has the \"Wailwraith\"/\"Hexcraft\" family, target a Cost 4 or less Spirit card in your Trash. Return it to the Hand."
+    "raw": "[LV2] (True Release) (Your Attack Step) (CSOPT) When you make the second or subsequent attack of the turn, and the Spirit that attacks has the \"Wailwraith\"/\"Hexcraft\" family, target a Cost 4 or less Spirit card in your Trash. Return it to the Hand.",
+    "sameName": true
    }
   ]
  },
@@ -15114,7 +15085,8 @@
     },
     "if": {
      "byOpp": true,
-     "idle": true
+     "idle": true,
+     "step": "ATTACK"
     },
     "actions": [
      {
@@ -15718,6 +15690,7 @@
      "match": {
       "type": "Nexus"
      },
+     "battle": true,
      "sendCore": "reserve"
     },
     {
@@ -16177,7 +16150,6 @@
      2
     ],
     "noStack": true,
-    "optional": true,
     "if": {
      "ownDestroyedTurn": {
       "color": "purple"
@@ -16346,7 +16318,6 @@
      2
     ],
     "once": true,
-    "noStack": true,
     "optional": true,
     "actions": [
      {
@@ -16354,7 +16325,12 @@
       "n": 1
      }
     ],
-    "raw": "[LV1-2] (Your Turn) (CSOPT) When your Spirits or the opposing Spirits are exhausted via your effect, you can put a core from the Void to your Trash."
+    "raw": "[LV1-2] (Your Turn) (CSOPT) When your Spirits or the opposing Spirits are exhausted via your effect, you can put a core from the Void to your Trash.",
+    "sameName": true,
+    "exSide": "any",
+    "if": {
+     "oppTurn": false
+    }
    }
   ]
  },
@@ -16518,7 +16494,11 @@
       "n": 1,
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "exSide": "any",
+    "if": {
+     "oppTurn": false
+    }
    }
   ]
  },
@@ -16986,7 +16966,6 @@
      2
     ],
     "self": true,
-    "optional": true,
     "actions": [
      {
       "do": "RETURN_TRASH",
@@ -17075,8 +17054,7 @@
      "originalNexus": true
     },
     "if": {
-     "step": "ATTACK",
-     "oppTurn": false
+     "step": "ATTACK"
     },
     "actions": [
      {
@@ -18530,7 +18508,8 @@
      ]
     },
     "if": {
-     "step": "ATTACK"
+     "step": "ATTACK",
+     "oppTurn": false
     },
     "actions": [
      {
@@ -18539,7 +18518,9 @@
       "each": 1
      }
     ],
-    "raw": "[LV1-2] (Your Attack Step) (CSOPT) When your \"Dark Puce\" family Spirit is destroyed, target an opposing Spirit. Send a core, besides (Soul Core), from it to the Reserve."
+    "raw": "[LV1-2] (Your Attack Step) (CSOPT) When your \"Dark Puce\" family Spirit is destroyed, target an opposing Spirit. Send a core, besides (Soul Core), from it to the Reserve.",
+    "once": true,
+    "sameName": true
    },
    {
     "trigger": "ATTACKS",
@@ -19988,7 +19969,6 @@
     ],
     "self": true,
     "once": true,
-    "optional": true,
     "if": {
      "selfExhausted": false
     },
@@ -21214,7 +21194,6 @@
      2
     ],
     "self": true,
-    "optional": true,
     "actions": [
      {
       "do": "BP_MINUS",
@@ -21230,7 +21209,6 @@
      2
     ],
     "optional": true,
-    "noStack": true,
     "other": true,
     "if": {
      "step": "ATTACK",
@@ -21251,7 +21229,9 @@
       "do": "RETURN_SUBJECT"
      }
     ],
-    "raw": "[LV2] (True Release) (Opposing Attack Step) (CSOPT) Besides this Spirit, when your Cost 6/8 \"Topaz\" family Spirits are destroyed, you can target one of the destroyed Spirits. Return it to the Hand."
+    "raw": "[LV2] (True Release) (Opposing Attack Step) (CSOPT) Besides this Spirit, when your Cost 6/8 \"Topaz\" family Spirits are destroyed, you can target one of the destroyed Spirits. Return it to the Hand.",
+    "once": true,
+    "sameName": true
    }
   ],
   "bicon": [
@@ -21875,7 +21855,7 @@
      "MAIN",
      "FLASH"
     ],
-    "when": "duringAttackBlock",
+    "when": "eitherAttack",
     "once": true,
     "lv": [
      2
@@ -22718,7 +22698,9 @@
       ]
      }
     ],
-    "raw": "[LV1-2] (Opposing Turn) (CSOPT) When your \"Topaz\" family Spirits are destroyed by an opposing effect, reveal a card from your decktop. If that's a Cost 2/4/6/8 Yellow Spirit card, add it to the Hand; if it's a Cost 1/3/5/7 card, destroy this Nexus. Return any remaining card to the deckbottom."
+    "raw": "[LV1-2] (Opposing Turn) (CSOPT) When your \"Topaz\" family Spirits are destroyed by an opposing effect, reveal a card from your decktop. If that's a Cost 2/4/6/8 Yellow Spirit card, add it to the Hand; if it's a Cost 1/3/5/7 card, destroy this Nexus. Return any remaining card to the deckbottom.",
+    "once": true,
+    "sameName": true
    },
    {
     "trigger": "OWN_LIFE_HIT",
@@ -22743,7 +22725,9 @@
       }
      }
     ],
-    "raw": "[LV2] (True Release) (Opposing Attack Step) (CSOPT) When your Life is reduced, you can target one of your Cost 2/4/6/8 Spirits. Refresh it."
+    "raw": "[LV2] (True Release) (Opposing Attack Step) (CSOPT) When your Life is reduced, you can target one of your Cost 2/4/6/8 Spirits. Refresh it.",
+    "once": true,
+    "sameName": true
    }
   ]
  },
@@ -23067,7 +23051,8 @@
       "to": "deckBottom"
      }
     ],
-    "raw": "[LV2] (Your Attack Step) (CSOPT) When your Blue Spirits with no printed effects reduce the opposing Life, if your Hand is four or less, draw two cards, then return a card from your Hand to the deckbottom."
+    "raw": "[LV2] (Your Attack Step) (CSOPT) When your Blue Spirits with no printed effects reduce the opposing Life, if your Hand is four or less, draw two cards, then return a card from your Hand to the deckbottom.",
+    "sameName": true
    }
   ]
  },
@@ -24013,7 +23998,8 @@
       "n": 1
      }
     ],
-    "raw": "[LV2] (True Release) (During Attack) At the end of battle, send an opposing Life to Reserve. You can only use this effect of the same card name once per turn."
+    "raw": "[LV2] (True Release) (During Attack) At the end of battle, send an opposing Life to Reserve. You can only use this effect of the same card name once per turn.",
+    "sameName": true
    }
   ]
  },
@@ -24230,7 +24216,6 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "CORES_ANY_TO_RESERVE",
@@ -24592,7 +24577,8 @@
       }
      }
     ],
-    "raw": "[LV2] (True Release) (When Attacks/Blocks) (Once Per Turn) You can show a \"Leucomyst\"/ \"Wollaguard\" family card from your Hand to the opponent and return it to the deckbottom. If returned, draw a card. When you draw, if your Hand is two or less, draw two cards instead."
+    "raw": "[LV2] (True Release) (When Attacks/Blocks) (Once Per Turn) You can show a \"Leucomyst\"/ \"Wollaguard\" family card from your Hand to the opponent and return it to the deckbottom. If returned, draw a card. When you draw, if your Hand is two or less, draw two cards instead.",
+    "onceKey": "ab"
    },
    {
     "trigger": "BLOCKS",
@@ -24621,7 +24607,8 @@
       }
      }
     ],
-    "raw": "[LV2] (True Release) (When Attacks/Blocks) (Once Per Turn) You can show a \"Leucomyst\"/ \"Wollaguard\" family card from your Hand to the opponent and return it to the deckbottom. If returned, draw a card. When you draw, if your Hand is two or less, draw two cards instead."
+    "raw": "[LV2] (True Release) (When Attacks/Blocks) (Once Per Turn) You can show a \"Leucomyst\"/ \"Wollaguard\" family card from your Hand to the opponent and return it to the deckbottom. If returned, draw a card. When you draw, if your Hand is two or less, draw two cards instead.",
+    "onceKey": "ab"
    }
   ]
  },
@@ -24685,7 +24672,9 @@
       "costLe": 4
      }
     ],
-    "raw": "[LV1-2] (Your Attack Step) (CSOPT) At the end of the battle of your refreshed White Spirit, target an opposing Cost 4 or less Spirit. Return it to the deckbottom."
+    "raw": "[LV1-2] (Your Attack Step) (CSOPT) At the end of the battle of your refreshed White Spirit, target an opposing Cost 4 or less Spirit. Return it to the deckbottom.",
+    "once": true,
+    "sameName": true
    },
    {
     "trigger": "ATTACKS",
@@ -24769,7 +24758,6 @@
     "lv": [
      2
     ],
-    "optional": true,
     "match": {
      "family": [
       "Wailwraith",
@@ -25743,6 +25731,7 @@
   "effects": [
    {
     "trigger": "SUMMONED",
+    "optional": true,
     "lv": [
      1,
      2
@@ -27144,11 +27133,9 @@
    {
     "trigger": "BATTLE_WIN",
     "lv": [
-     1,
      2
     ],
     "blockingOnly": true,
-    "optional": true,
     "actions": [
      {
       "do": "BOUNCE_OPP",
@@ -29213,7 +29200,8 @@
     "if": {
      "step": "ATTACK",
      "oppTurn": false
-    }
+    },
+    "noStack": true
    }
   ],
   "fxComplete": true,
@@ -29269,7 +29257,10 @@
      1,
      2
     ],
-    "bpGe": 1000,
+    "rise": true,
+    "once": true,
+    "sameName": true,
+    "optional": true,
     "match": {
      "family": [
       "GAIM"
@@ -29387,7 +29378,8 @@
       },
       "rest": "bottom"
      }
-    ]
+    ],
+    "sameName": true
    }
   ]
  },
@@ -29452,7 +29444,6 @@
      2
     ],
     "once": true,
-    "noStack": true,
     "optional": true,
     "match": {
      "keyword": "Level Up"
@@ -29463,7 +29454,9 @@
       "n": 1
      }
     ],
-    "raw": "[LV1-2] (Your Attack Step) All your attacking \"EX-AID\" family Spirits gain +1000 BP."
+    "raw": "[LV1-2] (Your Attack Step) All your attacking \"EX-AID\" family Spirits gain +1000 BP.",
+    "sameName": true,
+    "onceKey": "ab"
    },
    {
     "trigger": "ALLY_BLOCKS",
@@ -29471,7 +29464,6 @@
      2
     ],
     "once": true,
-    "noStack": true,
     "optional": true,
     "match": {
      "keyword": "Level Up"
@@ -29482,7 +29474,9 @@
       "n": 1
      }
     ],
-    "raw": "[LV2] (Either Attack Step) (CSOPT) When your Spirit with Level Up attacks/blocks, you can put a core from the Void to your Trash."
+    "raw": "[LV2] (Either Attack Step) (CSOPT) When your Spirit with Level Up attacks/blocks, you can put a core from the Void to your Trash.",
+    "sameName": true,
+    "onceKey": "ab"
    }
   ]
  },
@@ -30783,7 +30777,8 @@
      "allHave": {
       "family": "EX-AID",
       "spiritsOnly": true
-     }
+     },
+     "step": "ATTACK"
     }
    },
    {
@@ -31531,7 +31526,6 @@
     "lv": [
      2
     ],
-    "optional": true,
     "if": {
      "ctrl": {
       "type": "Spirit",
@@ -31677,7 +31671,6 @@
     "lv": [
      2
     ],
-    "optional": true,
     "if": {
      "byOpp": true,
      "allHave": {
@@ -33684,7 +33677,6 @@
     "lv": [
      2
     ],
-    "optional": true,
     "if": {
      "soulInReserve": true
     },
@@ -34433,10 +34425,7 @@
     "flag": "COST_RELIEF",
     "to": "own",
     "n": 1,
-    "if": {
-     "step": "ATTACK",
-     "oppTurn": false
-    }
+    "forTeam": "Green Wave"
    },
    {
     "trigger": "STATIC",
@@ -34517,7 +34506,6 @@
       "do": "BP_TARGET",
       "n": 2000,
       "to": "pick",
-      "battle": true,
       "attacking": true,
       "match": {
        "team": "Blue Beat"
@@ -40262,7 +40250,8 @@
       "n": 1
      }
     ],
-    "raw": "[LV2] (True Release)During Attack (Can't Stack) When you use a \"Thunder Dragon\" family Magic card, draw a card."
+    "raw": "[LV2] (True Release)During Attack (Can't Stack) When you use a \"Thunder Dragon\" family Magic card, draw a card.",
+    "noStack": true
    }
   ],
   "fxComplete": true,
@@ -40544,7 +40533,9 @@
       "n": 1
      }
     ],
-    "raw": "[LV2] (True Release) (Your Attack Step) (CSOPT) When you destroy any opposing 0 BP Spirit via your Spirit effects, draw a card."
+    "raw": "[LV2] (True Release) (Your Attack Step) (CSOPT) When you destroy any opposing 0 BP Spirit via your Spirit effects, draw a card.",
+    "once": true,
+    "sameName": true
    }
   ]
  },
@@ -42664,7 +42655,6 @@
      2
     ],
     "optional": true,
-    "noStack": true,
     "match": {
      "family": [
       "ZEZTZ"
@@ -42680,7 +42670,9 @@
       "targets": 1,
       "each": 1
      }
-    ]
+    ],
+    "once": true,
+    "sameName": true
    }
   ],
   "collab": [
@@ -43169,7 +43161,6 @@
      1,
      2
     ],
-    "optional": true,
     "if": {
      "ctrl": {
       "type": "Spirit",
@@ -43197,7 +43188,6 @@
      2
     ],
     "self": true,
-    "optional": true,
     "if": {
      "lifeLe": 2
     },
@@ -45647,7 +45637,6 @@
      1,
      2
     ],
-    "optional": true,
     "if": {
      "oppExhaustedGe": 3
     },
@@ -45681,7 +45670,10 @@
       },
       "n": 1
      }
-    ]
+    ],
+    "if": {
+     "step": "ATTACK"
+    }
    }
   ]
  },

@@ -156,6 +156,7 @@
   "color": "purple",
   "cost": 6,
   "reduction": {
+   "god": 1,
    "purple": 3
   },
   "symbols": 1,
@@ -198,6 +199,7 @@
   "color": "green",
   "cost": 6,
   "reduction": {
+   "god": 1,
    "green": 3
   },
   "symbols": 1,
@@ -286,6 +288,7 @@
   "color": "yellow",
   "cost": 6,
   "reduction": {
+   "god": 1,
    "yellow": 3
   },
   "symbols": 1,
@@ -329,6 +332,7 @@
   "cost": 6,
   "reduction": {
    "blue": 2,
+   "god": 1,
    "red": 1
   },
   "symbols": 1,
@@ -371,9 +375,10 @@
   "color": "blue",
   "cost": 5,
   "reduction": {
-   "blue": 2
+   "blue": 2,
+   "god": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -671,9 +676,20 @@
   "name_jp": "「運命の図柄を描く者」ラケシス",
   "type": "Spirit",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow"
+  ],
   "cost": 9,
   "reduction": {},
   "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -706,9 +722,23 @@
   "name_jp": "九神龍「闘」アラバスター",
   "type": "Spirit",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow"
+  ],
   "cost": 10,
-  "reduction": {},
-  "symbols": 1,
+  "reduction": {
+   "god": 4
+  },
+  "symbols": 2,
+  "symbolColors": [
+   "god",
+   "god"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -746,6 +776,14 @@
   "name_jp": "アイリエッタ・ラッシュ",
   "type": "Nexus",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow"
+  ],
   "cost": 2,
   "reduction": {},
   "symbols": 0,
@@ -782,6 +820,14 @@
   "name_jp": "アッシュ・クロード",
   "type": "Nexus",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow"
+  ],
   "cost": 2,
   "reduction": {},
   "symbols": 0,
@@ -818,6 +864,14 @@
   "name_jp": "ノノイン・ニルオン",
   "type": "Nexus",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow"
+  ],
   "cost": 2,
   "reduction": {},
   "symbols": 0,
@@ -855,6 +909,14 @@
   "name_jp": "ヒナリア・ダーケンド",
   "type": "Nexus",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow"
+  ],
   "cost": 2,
   "reduction": {},
   "symbols": 0,
@@ -1363,7 +1425,7 @@
   "reduction": {
    "green": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -1537,7 +1599,7 @@
   "color": "purple",
   "cost": 10,
   "reduction": {
-   "purple": 6
+   "purple": 5
   },
   "symbols": 2,
   "levels": [
@@ -1583,7 +1645,10 @@
   "reduction": {
    "red": 3
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 0
@@ -1619,12 +1684,19 @@
   "name_jp": "リイン・ジーヴル",
   "type": "Nexus",
   "color": "green",
+  "colors": [
+   "green",
+   "yellow"
+  ],
   "cost": 3,
   "reduction": {
    "yellow": 1,
    "green": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 0
@@ -1650,7 +1722,22 @@
    "{{gs|4}} [LV2] Flash - (Either Attack Step) (Once per turn, send four cores from this Nexus to the Void) Refresh a \"Winged Beast\"/\"Hunter Beast\" family Spirit you control."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "CP"
+  "rcode": "CP",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "green"
+    ]
+   }
+  ]
  },
  {
   "id": "BS60-CP01",
@@ -1669,7 +1756,7 @@
   "image": "BS60-CP01.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Reprint of BS04-094 (same name and stats), added v0.210.0 from the official product list.",
   "magic": {
    "timing": [
@@ -1682,7 +1769,10 @@
      "do": "DISCARD_ANY_CORES"
     }
    ]
-  }
+  },
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
  },
  {
   "id": "BS60-CP02",
@@ -1692,7 +1782,7 @@
   "color": "green",
   "cost": 6,
   "reduction": {
-   "green": 2
+   "green": 3
   },
   "symbols": 0,
   "levels": [],
@@ -1701,7 +1791,7 @@
   "image": "BS60-CP02.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Reprint of BS03-129 (same name and stats), added v0.210.0 from the official product list. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "magic": {
    "timing": [
@@ -1716,7 +1806,10 @@
      "sameFamily": true
     }
    ]
-  }
+  },
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
  },
  {
   "id": "BS60-CP03",
@@ -1735,7 +1828,7 @@
   "image": "BS60-CP03.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "CP",
   "magic": {
@@ -1749,7 +1842,10 @@
      "do": "LIFE_CAP_ALL"
     }
    ]
-  }
+  },
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
  },
  {
   "id": "BS61-CP02",
@@ -1856,7 +1952,7 @@
   "reduction": {
    "white": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -1973,7 +2069,7 @@
   "reduction": {
    "red": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -2059,7 +2155,7 @@
   "reduction": {
    "green": 6
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -2189,7 +2285,7 @@
   "reduction": {
    "blue": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -2319,7 +2415,7 @@
   "reduction": {
    "green": 3
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -2362,7 +2458,7 @@
   "reduction": {
    "white": 3
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -2487,6 +2583,14 @@
   "name_jp": "オラクル二十一柱 VI ザ・ラバーズ",
   "type": "Spirit",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow"
+  ],
   "cost": 7,
   "reduction": {
    "red": 1,
@@ -2497,6 +2601,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "god"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -2539,6 +2646,14 @@
   "name_jp": "オラクルVI オーバーラバーズ",
   "type": "Magic",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow"
+  ],
   "cost": 7,
   "reduction": {
    "red": 1,
@@ -2574,6 +2689,7 @@
   "color": "green",
   "cost": 6,
   "reduction": {
+   "god": 2,
    "green": 2
   },
   "symbols": 1,
@@ -2595,7 +2711,7 @@
   "image": "BS69-CP01.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "CP",
   "effects": [
@@ -2620,6 +2736,9 @@
     ],
     "raw": "[LV1][LV2] (When Attacks) If you control two or more \"Winged Dragon\" family Spirits, this Spirit gains +1000 BP."
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -2628,9 +2747,22 @@
   "name_jp": "フルアーマーケロロドラゴン",
   "type": "Spirit",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow"
+  ],
   "cost": 7,
-  "reduction": {},
+  "reduction": {
+   "god": 4
+  },
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -2669,8 +2801,17 @@
   "name_jp": "激覇ウォール",
   "type": "Magic",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow"
+  ],
   "cost": 5,
   "reduction": {
+   "all": 2,
    "red": 1
   },
   "symbols": 0,
@@ -2698,9 +2839,10 @@
   "color": "red",
   "cost": 3,
   "reduction": {
+   "god": 1,
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -2736,9 +2878,10 @@
   "color": "purple",
   "cost": 6,
   "reduction": {
+   "god": 1,
    "purple": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -2776,7 +2919,7 @@
   "reduction": {
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -2813,9 +2956,10 @@
   "color": "white",
   "cost": 4,
   "reduction": {
+   "god": 1,
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -2855,7 +2999,7 @@
   "reduction": {
    "yellow": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -2891,9 +3035,10 @@
   "color": "blue",
   "cost": 4,
   "reduction": {
-   "blue": 2
+   "blue": 2,
+   "god": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -2930,9 +3075,15 @@
   "color": "red",
   "cost": 8,
   "reduction": {
-   "red": 4
+   "god": 1,
+   "red": 4,
+   "ultimate": 1
   },
   "symbols": 2,
+  "symbolColors": [
+   "red",
+   "ultimate"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -3045,7 +3196,9 @@
   "color": "purple",
   "cost": 8,
   "reduction": {
-   "purple": 3
+   "god": 1,
+   "purple": 3,
+   "ultimate": 1
   },
   "symbols": 1,
   "levels": [
@@ -3181,9 +3334,13 @@
   "color": "green",
   "cost": 3,
   "reduction": {
+   "god": 1,
    "green": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 0
@@ -3866,7 +4023,7 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -3913,7 +4070,7 @@
   "reduction": {
    "white": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -3959,7 +4116,7 @@
   "reduction": {
    "white": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -4003,7 +4160,7 @@
   "reduction": {
    "white": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -4049,7 +4206,7 @@
   "reduction": {
    "white": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -4094,7 +4251,7 @@
   "reduction": {
    "white": 4
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -4141,7 +4298,7 @@
   "reduction": {
    "white": 4
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -4224,7 +4381,7 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -4549,7 +4706,7 @@
    "yellow": 1,
    "blue": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -5397,10 +5554,13 @@
   "image": "EX001.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Product-only card (v0.210.0): stats and Japanese text from the official card database; vanilla card (no printed ability), symbols unverified.",
   "rcode": "EX",
-  "reductionAllColors": true
+  "reductionAllColors": true,
+  "residual": [
+   "\"neither player's Burst can be discarded nor returned\" and \"unaffected by opposing Burst effects\" are not built"
+  ]
  },
  {
   "id": "EX002",
@@ -5806,7 +5966,7 @@
   "reduction": {
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -5935,12 +6095,20 @@
   "name_jp": "幻羅獅龍アポロドラゴン・デネボラ",
   "type": "Spirit",
   "color": "purple",
+  "colors": [
+   "purple",
+   "red"
+  ],
   "cost": 9,
   "reduction": {
    "red": 3,
    "purple": 3
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "purple",
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -5982,7 +6150,7 @@
   "reduction": {
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -6236,7 +6404,7 @@
   "reduction": {
    "purple": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -6775,7 +6943,7 @@
   "image": "EX13-03.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones.",
   "rcode": "EX",
   "effects": [
@@ -6810,6 +6978,9 @@
   ],
   "mechanics": [
    "Accel"
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -6924,9 +7095,12 @@
     "raw": "[LV2][LV3] Holy Life (When Attacks) When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
    }
   ],
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Reprint of BS39-RV018 (same name and stats), added v0.210.0 from the official product list. Completed in the Lane K sweep (2026-11): same printed text as BS39-RV018, effects copied from it.",
-  "rcode": "C"
+  "rcode": "C",
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
  },
  {
   "id": "EX13-06",
@@ -7225,7 +7399,7 @@
   "reduction": {
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -7612,7 +7786,7 @@
   "reduction": {
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -8011,7 +8185,8 @@
   "color": "red",
   "cost": 3,
   "reduction": {
-   "red": 1
+   "red": 1,
+   "ultimate": 1
   },
   "symbols": 1,
   "levels": [
@@ -8370,12 +8545,19 @@
   "name_jp": "ゴジラ（対モスラ）",
   "type": "Spirit",
   "color": "green",
+  "colors": [
+   "green",
+   "red"
+  ],
   "cost": 3,
   "reduction": {
    "red": 1,
    "green": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -8401,7 +8583,22 @@
    "[LV2] (Your Attack Step) When your \"Godzilla\"/\"Mothra\" Spirit attacks, you can target and attack an opposing Spirit/Ultimate."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "LM"
+  "rcode": "LM",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "green"
+    ]
+   }
+  ]
  },
  {
   "id": "LM18-G02",
@@ -8489,12 +8686,19 @@
   "name_jp": "ゴジラ（vsデストロイア）",
   "type": "Spirit",
   "color": "purple",
+  "colors": [
+   "purple",
+   "red"
+  ],
   "cost": 9,
   "reduction": {
    "red": 4,
    "purple": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -8531,12 +8735,19 @@
   "name_jp": "ゴジラ（×メカゴジラ）",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "white"
+  ],
   "cost": 5,
   "reduction": {
    "red": 2,
    "white": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -8577,7 +8788,7 @@
   "reduction": {
    "red": 6
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -8614,6 +8825,14 @@
   "name_jp": "無人在来線爆弾",
   "type": "Magic",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow"
+  ],
   "cost": 5,
   "reduction": {
    "red": 3,
@@ -8644,7 +8863,7 @@
    "red": 1,
    "purple": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -8828,12 +9047,19 @@
   "name_jp": "ウルトラマンオーブダークノワールブラックシュバルツ",
   "type": "Spirit",
   "color": "blue",
+  "colors": [
+   "blue",
+   "purple"
+  ],
   "cost": 7,
   "reduction": {
    "blue": 2,
    "purple": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -8874,7 +9100,7 @@
   "reduction": {
    "blue": 6
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -8915,7 +9141,10 @@
   "reduction": {
    "blue": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 0
@@ -9000,10 +9229,13 @@
   "image": "P001.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Reprint of EX001 (same name, text and stats in the master database); added by tools/import_master.py.",
   "rcode": "P",
-  "reductionAllColors": true
+  "reductionAllColors": true,
+  "residual": [
+   "\"neither player's Burst can be discarded nor returned\" and \"unaffected by opposing Burst effects\" are not built"
+  ]
  },
  {
   "id": "P002",
@@ -10197,7 +10429,7 @@
   "reduction": {
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -10416,7 +10648,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -10452,7 +10684,7 @@
   "reduction": {
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -10760,7 +10992,7 @@
   "reduction": {
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -10891,7 +11123,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -11807,7 +12039,7 @@
   "reduction": {
    "red": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -12835,7 +13067,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -12954,7 +13186,7 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -12990,7 +13222,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -13095,7 +13327,11 @@
    "red": 1,
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 2,
+  "symbolColors": [
+   "red",
+   "white"
+  ],
   "levels": [
    {
     "cores": 2
@@ -13130,7 +13366,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -13477,7 +13713,7 @@
   "reduction": {
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -13550,7 +13786,7 @@
   "reduction": {
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -13886,7 +14122,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -14233,7 +14469,11 @@
    "red": 2,
    "blue": 1
   },
-  "symbols": 0,
+  "symbols": 2,
+  "symbolColors": [
+   "blue",
+   "red"
+  ],
   "levels": [
    {
     "cores": 1
@@ -14268,7 +14508,7 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -14840,7 +15080,7 @@
    "yellow": 1,
    "blue": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -15235,7 +15475,7 @@
   "reduction": {
    "red": 6
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -16471,6 +16711,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -16718,7 +16961,7 @@
   "reduction": {
    "blue": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -16834,7 +17077,7 @@
   "reduction": {
    "green": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -16969,7 +17212,7 @@
   "reduction": {
    "blue": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -17363,7 +17606,7 @@
   "reduction": {
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -17531,6 +17774,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -17629,7 +17875,15 @@
    "yellow": 1,
    "blue": 1
   },
-  "symbols": 1,
+  "symbols": 6,
+  "symbolColors": [
+   "blue",
+   "green",
+   "purple",
+   "red",
+   "white",
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -17793,7 +18047,7 @@
   "reduction": {
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -17957,7 +18211,10 @@
    "yellow": 1,
    "blue": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 2
@@ -18208,7 +18465,7 @@
    "purple": 2,
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -18684,12 +18941,19 @@
   "name_jp": "オファニモン フォールダウンモード",
   "type": "Spirit",
   "color": "purple",
+  "colors": [
+   "purple",
+   "yellow"
+  ],
   "cost": 8,
   "reduction": {
    "yellow": 3,
    "purple": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -18728,6 +18992,14 @@
   "name_jp": "ラグエルモン",
   "type": "Spirit",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow"
+  ],
   "cost": 5,
   "reduction": {
    "red": 1,
@@ -18738,6 +19010,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -18777,8 +19052,8 @@
   "color": "white",
   "cost": 8,
   "reduction": {
-   "white": 4,
-   "red": 2
+   "red": 2,
+   "white": 5
   },
   "symbols": 1,
   "levels": [
@@ -18827,7 +19102,10 @@
    "green": 1,
    "blue": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -18878,7 +19156,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -19260,6 +19538,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -19582,6 +19863,9 @@
    "blue": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -19634,6 +19918,9 @@
    "white": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -19789,7 +20076,8 @@
   "color": "blue",
   "cost": 7,
   "reduction": {
-   "blue": 3
+   "blue": 3,
+   "ultimate": 2
   },
   "symbols": 1,
   "levels": [
@@ -19835,6 +20123,9 @@
    "white": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -19886,9 +20177,10 @@
   "color": "red",
   "cost": 4,
   "reduction": {
+   "god": 1,
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -19924,6 +20216,7 @@
   "color": "green",
   "cost": 7,
   "reduction": {
+   "god": 1,
    "green": 2,
    "red": 2
   },
@@ -20017,6 +20310,7 @@
   "color": "green",
   "cost": 4,
   "reduction": {
+   "god": 1,
    "green": 2
   },
   "symbols": 0,
@@ -20106,6 +20400,9 @@
    "god": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -20156,6 +20453,7 @@
   "color": "purple",
   "cost": 3,
   "reduction": {
+   "god": 1,
    "purple": 1,
    "red": 1,
    "yellow": 1
@@ -20428,6 +20726,14 @@
   "name_jp": "ユナイトカウンター",
   "type": "Magic",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow"
+  ],
   "cost": 4,
   "reduction": {
    "red": 1,
@@ -20542,6 +20848,9 @@
    "god": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -20844,7 +21153,10 @@
    "yellow": 1,
    "blue": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "god"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -21240,6 +21552,9 @@
    "red": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -21668,10 +21983,13 @@
   "bicon": [
    "7"
   ],
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum). Completed in the Lane K sweep (2026-11): same printed text as EX001, effects copied from it.",
   "rcode": "P",
-  "reductionAllColors": true
+  "reductionAllColors": true,
+  "residual": [
+   "\"neither player's Burst can be discarded nor returned\" and \"unaffected by opposing Burst effects\" are not built"
+  ]
  },
  {
   "id": "P21-01",
@@ -21772,7 +22090,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -21985,6 +22303,9 @@
    "white": 4
   },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -22447,7 +22768,7 @@
   "reduction": {
    "white": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -22496,6 +22817,9 @@
    "red": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -22639,7 +22963,7 @@
   "reduction": {
    "purple": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -22824,6 +23148,9 @@
    "red": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -23416,7 +23743,7 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -23740,7 +24067,9 @@
   "type": "Magic",
   "color": "red",
   "cost": 4,
-  "reduction": {},
+  "reduction": {
+   "all": 2
+  },
   "symbols": 0,
   "levels": [],
   "families": [],
@@ -23872,7 +24201,9 @@
   "type": "Spirit",
   "color": "red",
   "cost": 4,
-  "reduction": {},
+  "reduction": {
+   "all": 2
+  },
   "symbols": 1,
   "levels": [
    {
@@ -23967,6 +24298,9 @@
    "green": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -24352,6 +24686,9 @@
    "red": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -24399,8 +24736,13 @@
   "type": "Spirit",
   "color": "red",
   "cost": 7,
-  "reduction": {},
+  "reduction": {
+   "all": 3
+  },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -24529,8 +24871,14 @@
   "type": "Spirit",
   "color": "red",
   "cost": 9,
-  "reduction": {},
-  "symbols": 1,
+  "reduction": {
+   "all": 5
+  },
+  "symbols": 2,
+  "symbolColors": [
+   "red",
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -24603,7 +24951,7 @@
   "families": [
    "Scalostle"
   ],
-  "text": "[LV1][LV2][LV3] (When Attacks)\nDestroy an opposing Cost 3 or less Spirit/Ultimate. For each of your \"Scalostle\" family Braves, increase this \"Cost Destruction effect\" limit by +1.\n\n[LV2][LV3] (Your Turn)\n(Once per turn: same name) When one of your \"Spirit Armor\" and \"Scalostle\" family Brave cards in your Hand would be discarded by your effect, you can summon it instead of putting it in the Trash.",
+  "text": "[LV1][LV2][LV3] (When Attacks)\nDestroy an opposing Cost 3 or less Spirit/Ultimate. For each of your \"Scalostle\" family Braves, increase this \"Cost Destruction effect\" limit by +1.\n\n[LV2][LV3] (Your Turn)\n(Once per turn: same name) When one of your \"Spirit Arms\" and \"Scalostle\" family Brave cards in your Hand would be discarded by your effect, you can summon it instead of putting it in the Trash.",
   "image": "P25-01.png",
   "block": "P",
   "saga": 60,
@@ -24643,9 +24991,9 @@
       "do": "SUMMON_DISCARDED",
       "match": {
        "type": "Brave",
-       "family": [
-        "Scalostle",
-        "Spirit Armor"
+       "familyAll": [
+        "Spirit Arms",
+        "Scalostle"
        ]
       }
      }
@@ -24653,7 +25001,7 @@
     "if": {
      "oppTurn": false
     },
-    "raw": "[LV2][LV3] (Your Turn) (Once per turn: same name) When one of your \"Spirit Armor\" and \"Scalostle\" family Brave cards in your Hand would be discarded by your effect, you can summon it instead of putting it in the Trash.",
+    "raw": "[LV2][LV3] (Your Turn) (Once per turn: same name) When one of your \"Spirit Arms\" and \"Scalostle\" family Brave cards in your Hand would be discarded by your effect, you can summon it instead of putting it in the Trash.",
     "spiritOnly": true
    }
   ]
@@ -25065,10 +25413,14 @@
   "color": "yellow",
   "cost": 7,
   "reduction": {
-   "yellow": 2,
-   "blue": 2
+   "all": 1,
+   "blue": 2,
+   "yellow": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -25118,7 +25470,7 @@
    "red": 1,
    "purple": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -25154,9 +25506,10 @@
   "color": "white",
   "cost": 3,
   "reduction": {
+   "god": 1,
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -25194,7 +25547,7 @@
    "yellow": 1,
    "purple": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -25266,6 +25619,7 @@
   "color": "red",
   "cost": 3,
   "reduction": {
+   "god": 1,
    "red": 1
   },
   "symbols": 1,
@@ -25345,8 +25699,9 @@
   "color": "red",
   "cost": 5,
   "reduction": {
-   "red": 2,
-   "green": 1
+   "god": 1,
+   "green": 1,
+   "red": 2
   },
   "symbols": 1,
   "levels": [
@@ -25506,12 +25861,19 @@
   "name_jp": "ゴジラ（2004）",
   "type": "Spirit",
   "color": "green",
+  "colors": [
+   "green",
+   "red"
+  ],
   "cost": 8,
   "reduction": {
    "red": 4,
    "green": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -25552,7 +25914,7 @@
   "reduction": {
    "red": 3
   },
-  "symbols": 0,
+  "symbols": 2,
   "levels": [
    {
     "cores": 0
@@ -25588,6 +25950,7 @@
   "color": "red",
   "cost": 5,
   "reduction": {
+   "god": 1,
    "red": 2
   },
   "symbols": 0,
@@ -25948,12 +26311,19 @@
   "name_jp": "ベリアル融合獣スカルゴモラ",
   "type": "Spirit",
   "color": "purple",
+  "colors": [
+   "purple",
+   "red"
+  ],
   "cost": 6,
   "reduction": {
    "red": 2,
    "purple": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -26161,12 +26531,19 @@
   "name_jp": "宇宙忍者バルタン星人 [2]",
   "type": "Spirit",
   "color": "green",
+  "colors": [
+   "green",
+   "purple"
+  ],
   "cost": 4,
   "reduction": {
    "purple": 1,
    "green": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -26303,7 +26680,7 @@
    "purple": 2,
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -26372,12 +26749,19 @@
   "name_jp": "EXゴモラ",
   "type": "Spirit",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red"
+  ],
   "cost": 8,
   "reduction": {
    "blue": 3,
    "red": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -26419,7 +26803,7 @@
   "reduction": {
    "blue": 6
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -26456,13 +26840,21 @@
   "name_jp": "ベリアル融合獣ペダニウムゼットン",
   "type": "Spirit",
   "color": "purple",
+  "colors": [
+   "purple",
+   "red"
+  ],
   "cost": 9,
   "reduction": {
    "red": 3,
    "purple": 2,
    "white": 1
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "purple",
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -26500,12 +26892,19 @@
   "name_jp": "悪の権化 ウルトラマンベリアル",
   "type": "Nexus",
   "color": "purple",
+  "colors": [
+   "purple",
+   "red"
+  ],
   "cost": 3,
   "reduction": {
    "purple": 1,
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 0
@@ -26530,7 +26929,22 @@
    "Grand Field [LV2] Flash - (Either Attack Step) Once per turn, you can discard a \"Kaiju\"/\"Seijin\"/\"Zetton\" Spirit card from your Hand, and destroy an opposing Spirit with a BP equal or inferior to the LV1 BP of the discarded card."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "X"
+  "rcode": "X",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "red"
+    ]
+   }
+  ]
  },
  {
   "id": "PB09-001",
@@ -26678,7 +27092,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [],
   "families": [
    "Primal",
@@ -27064,7 +27478,9 @@
   "type": "Spirit",
   "color": "purple",
   "cost": 8,
-  "reduction": {},
+  "reduction": {
+   "purple": 3
+  },
   "symbols": 1,
   "levels": [
    {
@@ -27422,7 +27838,7 @@
   "reduction": {
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -27765,6 +28181,9 @@
    "red": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -27809,7 +28228,11 @@
    "blue": 3,
    "red": 3
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "blue",
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -27855,7 +28278,7 @@
   "reduction": {
    "blue": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -28602,7 +29025,7 @@
   "reduction": {
    "yellow": 3
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -28876,7 +29299,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -28913,7 +29336,7 @@
   "reduction": {
    "yellow": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -29146,7 +29569,7 @@
   "reduction": {
    "blue": 6
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -29188,7 +29611,7 @@
   "reduction": {
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -29686,7 +30109,7 @@
   "reduction": {
    "yellow": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -29812,9 +30235,10 @@
   "color": "red",
   "cost": 8,
   "reduction": {
+   "god": 2,
    "red": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -29881,7 +30305,7 @@
   "reduction": {
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -29911,7 +30335,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -29941,7 +30365,7 @@
   "reduction": {
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -29970,6 +30394,14 @@
   "name_jp": "レジェンド立花 ～そして伝説へ～",
   "type": "Magic",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow"
+  ],
   "cost": 12,
   "reduction": {
    "red": 1,
@@ -30004,6 +30436,14 @@
   "name_jp": "快晴のカリスマ 超アグレッシブちゅるぱ",
   "type": "Spirit",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow"
+  ],
   "cost": 8,
   "reduction": {
    "red": 1,
@@ -30014,6 +30454,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -30268,7 +30711,7 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones.",
   "rcode": "PB",
   "effects": [
@@ -30290,6 +30733,9 @@
     ],
     "raw": "[LV2] (Opposing Start Step) If you control only Yellow Spirits/Nexuses, send two cores from your Trash to your Reserve."
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -30485,7 +30931,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -30713,7 +31159,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -30754,7 +31200,7 @@
   "reduction": {
    "yellow": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -30879,7 +31325,7 @@
    "yellow": 5,
    "green": 1
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -30918,6 +31364,14 @@
   "name_jp": "ペンタンシルクハット",
   "type": "Brave",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow"
+  ],
   "cost": 3,
   "reduction": {
    "yellow": 2
@@ -30957,11 +31411,22 @@
   "name_jp": "三愚鳥ラルペンタンダード",
   "type": "Spirit",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow"
+  ],
   "cost": 3,
   "reduction": {
    "yellow": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -31194,6 +31659,9 @@
    "purple": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -31243,12 +31711,19 @@
   "name_jp": "ウルトラマンゼット デルタライズクロー [4]",
   "type": "Spirit",
   "color": "purple",
+  "colors": [
+   "purple",
+   "white"
+  ],
   "cost": 8,
   "reduction": {
    "white": 3,
    "purple": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -31281,6 +31756,10 @@
   "name_jp": "ゼスティウムデスバースト",
   "type": "Magic",
   "color": "purple",
+  "colors": [
+   "purple",
+   "white"
+  ],
   "cost": 5,
   "reduction": {
    "white": 3,
@@ -31308,11 +31787,18 @@
   "name_jp": "新世代ウルトラマンアーク",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "white"
+  ],
   "cost": 4,
   "reduction": {
    "red": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -31350,12 +31836,19 @@
   "name_jp": "暗黒大皇帝カイザーダークネス",
   "type": "Spirit",
   "color": "purple",
+  "colors": [
+   "purple",
+   "red"
+  ],
   "cost": 9,
   "reduction": {
    "red": 4,
    "purple": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -31477,12 +31970,20 @@
   "name_jp": "ウルトラマンジード ギャラクシーライジング",
   "type": "Spirit",
   "color": "purple",
+  "colors": [
+   "purple",
+   "white"
+  ],
   "cost": 5,
   "reduction": {
-   "white": 2,
-   "purple": 1
+   "all": 1,
+   "purple": 1,
+   "white": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -31524,7 +32025,7 @@
    "purple": 1,
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -31562,7 +32063,7 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -31590,12 +32091,19 @@
   "name_jp": "ウルトラマンオーブダークノワールブラックシュバルツ",
   "type": "Spirit",
   "color": "blue",
+  "colors": [
+   "blue",
+   "purple"
+  ],
   "cost": 8,
   "reduction": {
    "blue": 3,
    "purple": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -31634,6 +32142,7 @@
   "color": "blue",
   "cost": 5,
   "reduction": {
+   "all": 2,
    "blue": 1
   },
   "symbols": 0,
@@ -31698,12 +32207,20 @@
   "name_jp": "ウルトラマンゼット デスシウムライズクロー",
   "type": "Spirit",
   "color": "purple",
+  "colors": [
+   "purple",
+   "white"
+  ],
   "cost": 9,
   "reduction": {
    "white": 4,
    "purple": 1
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "purple",
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -31740,7 +32257,10 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 0
@@ -31772,12 +32292,19 @@
   "name_jp": "仮面ライダーヴラム プリンカスタム",
   "type": "Spirit",
   "color": "purple",
+  "colors": [
+   "purple",
+   "yellow"
+  ],
   "cost": 4,
   "reduction": {
    "purple": 2,
    "yellow": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -31802,7 +32329,22 @@
    "[LV1][LV2] This Spirit's symbol is also treated as Yellow."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PB"
+  "rcode": "PB",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "yellow"
+    ]
+   }
+  ]
  },
  {
   "id": "PB42-002",
@@ -31810,12 +32352,19 @@
   "name_jp": "仮面ライダーガヴ ザクザクチップスフォーム",
   "type": "Spirit",
   "color": "purple",
+  "colors": [
+   "purple",
+   "yellow"
+  ],
   "cost": 4,
   "reduction": {
    "purple": 2,
    "yellow": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -31849,12 +32398,19 @@
   "name_jp": "仮面ライダーガヴ ケーキングフォーム",
   "type": "Spirit",
   "color": "purple",
+  "colors": [
+   "purple",
+   "yellow"
+  ],
   "cost": 5,
   "reduction": {
    "purple": 2,
    "yellow": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -31888,12 +32444,19 @@
   "name_jp": "仮面ライダーヴラム アラモードモード",
   "type": "Spirit",
   "color": "purple",
+  "colors": [
+   "purple",
+   "yellow"
+  ],
   "cost": 8,
   "reduction": {
    "purple": 2,
    "yellow": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -31930,12 +32493,19 @@
   "name_jp": "仮面ライダーガヴ ブリザードソルベフォーム",
   "type": "Spirit",
   "color": "purple",
+  "colors": [
+   "purple",
+   "yellow"
+  ],
   "cost": 8,
   "reduction": {
    "purple": 2,
    "yellow": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -31969,12 +32539,19 @@
   "name_jp": "仮面ライダーヴァレン チョコドンフォーム",
   "type": "Spirit",
   "color": "purple",
+  "colors": [
+   "purple",
+   "yellow"
+  ],
   "cost": 3,
   "reduction": {
    "yellow": 1,
    "purple": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -31999,7 +32576,22 @@
    "[LV1][LV2] This Spirit's symbol is also treated as Purple."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PB"
+  "rcode": "PB",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "purple"
+    ]
+   }
+  ]
  },
  {
   "id": "PB42-007",
@@ -32007,12 +32599,19 @@
   "name_jp": "仮面ライダーヴァレン フラッペカスタム",
   "type": "Spirit",
   "color": "purple",
+  "colors": [
+   "purple",
+   "yellow"
+  ],
   "cost": 6,
   "reduction": {
    "yellow": 2,
    "purple": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -32051,12 +32650,19 @@
   "name_jp": "ブルキャンバギー",
   "type": "Nexus",
   "color": "purple",
+  "colors": [
+   "purple",
+   "yellow"
+  ],
   "cost": 3,
   "reduction": {
    "purple": 1,
    "yellow": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 0
@@ -32080,7 +32686,22 @@
    "[LV2] (Either Attack Step) (Once per Turn: Same Name) When your counter is reduced and is five or more, you can send the (Soul Core) from your Trash to \"Gavv\"."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "PB"
+  "rcode": "PB",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "yellow"
+    ]
+   }
+  ]
  },
  {
   "id": "PB42-009",
@@ -32088,12 +32709,19 @@
   "name_jp": "変身!! 仮面ライダーガヴ",
   "type": "Nexus",
   "color": "purple",
+  "colors": [
+   "purple",
+   "yellow"
+  ],
   "cost": 3,
   "reduction": {
    "purple": 1,
    "yellow": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 0
@@ -32126,6 +32754,10 @@
   "name_jp": "ガヴ",
   "type": "Magic",
   "color": "purple",
+  "colors": [
+   "purple",
+   "yellow"
+  ],
   "cost": 3,
   "reduction": {
    "purple": 1,
@@ -32193,9 +32825,22 @@
   "name_jp": "仮面ライダーディケイド コンプリートフォーム21",
   "type": "Spirit",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow"
+  ],
   "cost": 10,
-  "reduction": {},
+  "reduction": {
+   "all": 6
+  },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -32236,7 +32881,10 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 0
@@ -32269,6 +32917,10 @@
   "name_jp": "変身!! 仮面ライダーリバイ＆仮面ライダーバイス",
   "type": "Nexus",
   "color": "blue",
+  "colors": [
+   "blue",
+   "purple"
+  ],
   "cost": 1,
   "reduction": {},
   "symbols": 0,
@@ -32308,7 +32960,10 @@
   "reduction": {
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 0
@@ -32347,6 +33002,9 @@
    "yellow": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -32393,12 +33051,19 @@
   "name_jp": "仮面ライダーガヴ アメイジングミフォーム",
   "type": "Spirit",
   "color": "purple",
+  "colors": [
+   "purple",
+   "yellow"
+  ],
   "cost": 5,
   "reduction": {
    "purple": 2,
    "yellow": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -32432,12 +33097,20 @@
   "name_jp": "仮面ライダーガヴ オーバーモード",
   "type": "Spirit",
   "color": "purple",
+  "colors": [
+   "purple",
+   "yellow"
+  ],
   "cost": 9,
   "reduction": {
    "purple": 2,
    "yellow": 2
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "purple",
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -32471,12 +33144,19 @@
   "name_jp": "仮面ライダーガヴ マスターモード",
   "type": "Spirit",
   "color": "purple",
+  "colors": [
+   "purple",
+   "yellow"
+  ],
   "cost": 9,
   "reduction": {
    "purple": 3,
    "yellow": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -33110,7 +33790,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -33144,7 +33824,10 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 0
@@ -33245,7 +33928,7 @@
   "reduction": {
    "yellow": 6
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -33289,7 +33972,7 @@
   "reduction": {
    "yellow": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -33564,7 +34247,7 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -33618,11 +34301,18 @@
   "name_jp": "仮面ライダークウガ アルティメットフォーム(ダークアイズVer.)",
   "type": "Spirit",
   "color": "purple",
+  "colors": [
+   "purple",
+   "red"
+  ],
   "cost": 10,
   "reduction": {
    "red": 6
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -33658,12 +34348,20 @@
   "name_jp": "仮面ライダーアークワン [2]",
   "type": "Spirit",
   "color": "green",
+  "colors": [
+   "green",
+   "purple"
+  ],
   "cost": 8,
   "reduction": {
    "purple": 3,
    "green": 3
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "green",
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -33744,7 +34442,7 @@
   "reduction": {
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -33781,7 +34479,7 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -33819,7 +34517,7 @@
   "reduction": {
    "white": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -33857,7 +34555,7 @@
   "reduction": {
    "white": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -33895,7 +34593,10 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 0
@@ -33929,12 +34630,19 @@
   "name_jp": "ホースオルフェノク 疾走態",
   "type": "Spirit",
   "color": "purple",
+  "colors": [
+   "purple",
+   "red"
+  ],
   "cost": 8,
   "reduction": {
    "purple": 3,
    "red": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -33977,7 +34685,10 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 0
@@ -34011,11 +34722,18 @@
   "name_jp": "変身!! 仮面ライダーW",
   "type": "Nexus",
   "color": "green",
+  "colors": [
+   "green",
+   "purple"
+  ],
   "cost": 3,
   "reduction": {
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 0
@@ -34052,7 +34770,7 @@
   "reduction": {
    "white": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -34304,7 +35022,7 @@
   "reduction": {
    "yellow": 5
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -34487,7 +35205,7 @@
   "reduction": {
    "yellow": 5
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -34536,7 +35254,7 @@
   "reduction": {
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -34568,7 +35286,7 @@
    "blue": 3,
    "ultimate": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -34736,7 +35454,7 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones.",
   "rcode": "PC",
   "effects": [
@@ -34767,6 +35485,9 @@
     "symbol": true,
     "color": true
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -35028,8 +35749,7 @@
   "color": "yellow",
   "cost": 1,
   "reduction": {
-   "yellow": 1,
-   "red": 1
+   "yellow": 1
   },
   "symbols": 1,
   "levels": [
@@ -35056,9 +35776,22 @@
   "fxComplete": true,
   "note": "Reprint of BS27-034 (same name and stats), added v0.210.0 from the official product list.",
   "rcode": "C",
-  "colors": [
-   "yellow",
-   "red"
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "red"
+    ]
+   }
   ]
  },
  {
@@ -35080,7 +35813,7 @@
   "image": "PC02-RV002.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "PC",
   "magic": {
@@ -35096,7 +35829,10 @@
      "zeroDestroy": true
     }
    ]
-  }
+  },
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
  },
  {
   "id": "PC02-X01",
@@ -35399,7 +36135,7 @@
   "color": "blue",
   "cost": 20,
   "reduction": {},
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -35632,11 +36368,18 @@
   "name_jp": "トリガートゥルース [2]",
   "type": "Spirit",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red"
+  ],
   "cost": 9,
   "reduction": {
    "blue": 5
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -35718,13 +36461,22 @@
   "name_jp": "ウルトラマンゼット デルタライズクロー [3]",
   "type": "Spirit",
   "color": "blue",
+  "colors": [
+   "blue",
+   "purple",
+   "white"
+  ],
   "cost": 9,
   "reduction": {
    "blue": 4,
    "white": 1,
    "purple": 1
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "blue",
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -35804,6 +36556,10 @@
   "name_jp": "エヴァンゲリオン 零号機（改）＆2号機 獣化第2形態（第1種）",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "yellow"
+  ],
   "cost": 5,
   "reduction": {
    "red": 2,
@@ -35811,6 +36567,9 @@
    "green": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -35849,12 +36608,19 @@
   "name_jp": "エヴァンゲリオン 零号機＆初号機",
   "type": "Spirit",
   "color": "purple",
+  "colors": [
+   "purple",
+   "yellow"
+  ],
   "cost": 4,
   "reduction": {
    "purple": 2,
    "red": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -35935,7 +36701,7 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -36010,7 +36776,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -36064,9 +36830,24 @@
   "name_jp": "無限の力",
   "type": "Nexus",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow"
+  ],
   "cost": 4,
-  "reduction": {},
-  "symbols": 0,
+  "reduction": {
+   "all": 1,
+   "ultimate": 2
+  },
+  "symbols": 2,
+  "symbolColors": [
+   "red",
+   "ultimate"
+  ],
   "levels": [
    {
     "cores": 1
@@ -36093,8 +36874,19 @@
   "name_jp": "バディとの絆",
   "type": "Magic",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow"
+  ],
   "cost": 10,
-  "reduction": {},
+  "reduction": {
+   "all": 1,
+   "ultimate": 1
+  },
   "symbols": 0,
   "levels": [],
   "families": [
@@ -36478,7 +37270,7 @@
   "reduction": {
    "yellow": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -36565,7 +37357,7 @@
   "reduction": {
    "yellow": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -36877,12 +37669,20 @@
   "name_jp": "斎藤さん",
   "type": "Nexus",
   "color": "green",
+  "colors": [
+   "green",
+   "red"
+  ],
   "cost": 4,
   "reduction": {
    "green": 2,
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 2,
+  "symbolColors": [
+   "green",
+   "red"
+  ],
   "levels": [],
   "families": [],
   "text": "{{Mirage|Cost 2}}\nDuring Set\nOnce per turn, when opposing Spirits/Nexuses would leave the Field, or become heavily exhausted due to your effects or your Spirits, you can send the (Soul Core) from your Trash any of your \"NEXT\" family Spirits.\n\n[LV1]\nWhen your \"WILD TIGER\"/\"BARNABY BROOKS Jr.\" would leave the Field due to the opponent, besides (Soul Core), by sending three cores from your Trash to the Void, up to two of those Spirits remain on the Field in the same condition.",
@@ -36907,7 +37707,7 @@
   "reduction": {
    "green": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 3
@@ -36938,7 +37738,7 @@
   "reduction": {
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -36968,12 +37768,19 @@
   "name_jp": "鏑木・T・虎徹＆バーナビー・ブルックス Jr. [2]",
   "type": "Spirit",
   "color": "green",
+  "colors": [
+   "green",
+   "red"
+  ],
   "cost": 3,
   "reduction": {
    "green": 1,
    "red": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -37005,12 +37812,19 @@
   "name_jp": "WILD TIGER＆BARNABY BROOKS Jr. [2]",
   "type": "Spirit",
   "color": "green",
+  "colors": [
+   "green",
+   "red"
+  ],
   "cost": 8,
   "reduction": {
    "green": 3,
    "red": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -37047,12 +37861,19 @@
   "name_jp": "ジェットジャガー -ver.JA02-",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "white"
+  ],
   "cost": 5,
   "reduction": {
    "red": 3,
    "white": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -37089,12 +37910,19 @@
   "name_jp": "3式機龍 -エヴァンゲリオン 試験初号機仕様-",
   "type": "Spirit",
   "color": "purple",
+  "colors": [
+   "purple",
+   "white"
+  ],
   "cost": 6,
   "reduction": {
    "white": 3,
    "purple": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -37133,12 +37961,19 @@
   "name_jp": "3式機龍〈改〉 高機動型 -エヴァンゲリオン 正規実用型 2号機仕様-",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "white"
+  ],
   "cost": 7,
   "reduction": {
    "white": 4,
    "red": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -37177,9 +38012,16 @@
   "name_jp": "第4の使徒＆サイボーグ怪獣ガイガン",
   "type": "Spirit",
   "color": "blue",
+  "colors": [
+   "blue",
+   "white"
+  ],
   "cost": 5,
   "reduction": {},
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -37218,9 +38060,16 @@
   "name_jp": "第6の使徒＆超翔竜メガギラス",
   "type": "Spirit",
   "color": "blue",
+  "colors": [
+   "blue",
+   "green"
+  ],
   "cost": 7,
   "reduction": {},
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -37302,12 +38151,19 @@
   "name_jp": "使徒の王 キングギドラ",
   "type": "Spirit",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red"
+  ],
   "cost": 8,
   "reduction": {
    "red": 5,
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -37345,12 +38201,19 @@
   "name_jp": "エヴァンゲリオン初号機“G”覚醒形態",
   "type": "Spirit",
   "color": "purple",
+  "colors": [
+   "purple",
+   "red"
+  ],
   "cost": 9,
   "reduction": {
    "purple": 3,
    "red": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -37389,12 +38252,19 @@
   "name_jp": "惣流・アスカ・ラングレー [セカンドチルドレン]",
   "type": "Brave",
   "color": "purple",
+  "colors": [
+   "purple",
+   "red"
+  ],
   "cost": 4,
   "reduction": {
    "red": 2,
    "purple": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 0,
@@ -37429,12 +38299,19 @@
   "name_jp": "綾波レイ [ファーストチルドレン]",
   "type": "Brave",
   "color": "purple",
+  "colors": [
+   "purple",
+   "red"
+  ],
   "cost": 3,
   "reduction": {
    "purple": 1,
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 0,
@@ -37468,12 +38345,19 @@
   "name_jp": "碇シンジ [サードチルドレン]",
   "type": "Brave",
   "color": "purple",
+  "colors": [
+   "purple",
+   "red"
+  ],
   "cost": 4,
   "reduction": {
    "purple": 2,
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 0,
@@ -37507,12 +38391,19 @@
   "name_jp": "シンジくん江",
   "type": "Nexus",
   "color": "purple",
+  "colors": [
+   "purple",
+   "red"
+  ],
   "cost": 4,
   "reduction": {
    "red": 2,
    "purple": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1
@@ -37539,6 +38430,10 @@
   "name_jp": "瞬間、心、重ねて",
   "type": "Magic",
   "color": "purple",
+  "colors": [
+   "purple",
+   "red"
+  ],
   "cost": 4,
   "reduction": {
    "red": 2,
@@ -37567,12 +38462,19 @@
   "name_jp": "エヴァンゲリオン弐号機",
   "type": "Spirit",
   "color": "purple",
+  "colors": [
+   "purple",
+   "red"
+  ],
   "cost": 6,
   "reduction": {
    "red": 2,
    "purple": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -37611,12 +38513,19 @@
   "name_jp": "エヴァンゲリオン初号機",
   "type": "Spirit",
   "color": "purple",
+  "colors": [
+   "purple",
+   "red"
+  ],
   "cost": 6,
   "reduction": {
    "purple": 2,
    "red": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -37654,12 +38563,19 @@
   "name_jp": "エヴァンゲリオン零号機・改",
   "type": "Spirit",
   "color": "purple",
+  "colors": [
+   "purple",
+   "red"
+  ],
   "cost": 7,
   "reduction": {
    "purple": 3,
    "red": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -38163,7 +39079,11 @@
    "red": 3,
    "white": 3
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "red",
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -38988,7 +39908,7 @@
   "reduction": {
    "white": 3
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -39154,7 +40074,7 @@
   "reduction": {
    "red": 3
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -39504,7 +40424,7 @@
   "color": "yellow",
   "cost": 8,
   "reduction": {
-   "yellow": 4
+   "yellow": 5
   },
   "symbols": 1,
   "levels": [
@@ -39640,7 +40560,7 @@
   "reduction": {
    "red": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -39687,7 +40607,7 @@
   "reduction": {
    "green": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -39734,7 +40654,7 @@
   "reduction": {
    "purple": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -39782,7 +40702,7 @@
   "reduction": {
    "yellow": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -39829,7 +40749,7 @@
   "reduction": {
    "white": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -39876,7 +40796,7 @@
   "reduction": {
    "blue": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -40273,7 +41193,7 @@
   "reduction": {
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -40326,7 +41246,7 @@
   "reduction": {
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -40379,7 +41299,7 @@
   "reduction": {
    "green": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -40432,7 +41352,7 @@
   "reduction": {
    "purple": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -40484,7 +41404,7 @@
   "reduction": {
    "blue": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -40537,7 +41457,7 @@
   "reduction": {
    "yellow": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -40588,10 +41508,15 @@
   "color": "red",
   "cost": 4,
   "reduction": {
-   "red": 1,
-   "purple": 1
+   "god": 1,
+   "purple": 1,
+   "red": 1
   },
-  "symbols": 0,
+  "symbols": 2,
+  "symbolColors": [
+   "god",
+   "red"
+  ],
   "levels": [
    {
     "cores": 0
@@ -40630,7 +41555,7 @@
    "purple": 1,
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -40685,6 +41610,9 @@
    "white": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -40825,7 +41753,10 @@
   "reduction": {
    "red": 3
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 0
@@ -40868,7 +41799,10 @@
   "reduction": {
    "yellow": 3
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 0
@@ -40912,7 +41846,10 @@
    "blue": 3,
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 0
@@ -40956,7 +41893,10 @@
    "purple": 2,
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 0
@@ -41000,7 +41940,10 @@
    "white": 2,
    "purple": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 0
@@ -41045,7 +41988,10 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 0
@@ -41088,7 +42034,10 @@
   "reduction": {
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 0
@@ -41131,7 +42080,10 @@
   "reduction": {
    "red": 3
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 0
@@ -41173,7 +42125,10 @@
   "reduction": {
    "white": 3
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 0
@@ -41216,7 +42171,10 @@
   "reduction": {
    "purple": 3
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 0
@@ -41259,7 +42217,10 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 0
@@ -41596,7 +42557,9 @@
   "type": "Nexus",
   "color": "red",
   "cost": 2,
-  "reduction": {},
+  "reduction": {
+   "all": 1
+  },
   "symbols": 0,
   "levels": [
    {
@@ -41644,7 +42607,9 @@
   "type": "Nexus",
   "color": "red",
   "cost": 2,
-  "reduction": {},
+  "reduction": {
+   "all": 1
+  },
   "symbols": 0,
   "levels": [
    {
@@ -41696,7 +42661,10 @@
   "reduction": {
    "purple": 3
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 0
@@ -41739,7 +42707,10 @@
   "reduction": {
    "yellow": 3
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 0
@@ -41782,7 +42753,10 @@
   "reduction": {
    "green": 3
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 0
@@ -41825,7 +42799,10 @@
   "reduction": {
    "blue": 3
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 0
@@ -41868,7 +42845,10 @@
   "reduction": {
    "white": 3
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 0
@@ -41913,6 +42893,9 @@
    "yellow": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -41961,8 +42944,13 @@
   "type": "Spirit",
   "color": "red",
   "cost": 4,
-  "reduction": {},
+  "reduction": {
+   "all": 3
+  },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -42015,8 +43003,13 @@
   "type": "Spirit",
   "color": "red",
   "cost": 3,
-  "reduction": {},
+  "reduction": {
+   "all": 3
+  },
   "symbols": 1,
+  "symbolColors": [
+   "god"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -42068,8 +43061,13 @@
   "type": "Spirit",
   "color": "red",
   "cost": 4,
-  "reduction": {},
+  "reduction": {
+   "all": 3
+  },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -42113,7 +43111,27 @@
    "This Spirit's symbol is also treated as Red/Purple/Green/Yellow/Blue."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page).",
-  "rcode": "PX"
+  "rcode": "PX",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "colors": [
+     "red",
+     "purple",
+     "green",
+     "yellow",
+     "blue"
+    ]
+   }
+  ]
  },
  {
   "id": "PX26-01",
@@ -42123,10 +43141,14 @@
   "color": "red",
   "cost": 4,
   "reduction": {
-   "yellow": 1,
-   "green": 1
+   "all": 1,
+   "green": 1,
+   "yellow": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -42180,8 +43202,13 @@
   "type": "Spirit",
   "color": "red",
   "cost": 4,
-  "reduction": {},
+  "reduction": {
+   "all": 2
+  },
   "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -42225,7 +43252,26 @@
    "This Spirit's symbols are also treated as Red/Purple/Green/White/Blue."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text translated by hand from the Japanese official text (unofficial wording).",
-  "rcode": "PX"
+  "rcode": "PX",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     2,
+     3
+    ],
+    "symbol": true,
+    "colors": [
+     "red",
+     "purple",
+     "green",
+     "white",
+     "blue"
+    ]
+   }
+  ]
  },
  {
   "id": "PX26-03",
@@ -42561,8 +43607,13 @@
   "type": "Spirit",
   "color": "red",
   "cost": 3,
-  "reduction": {},
+  "reduction": {
+   "all": 1
+  },
   "symbols": 1,
+  "symbolColors": [
+   "god"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -42611,7 +43662,7 @@
   "reduction": {
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -42697,7 +43748,7 @@
   "color": "red",
   "cost": 12,
   "reduction": {},
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -42976,8 +44027,13 @@
   "type": "Nexus",
   "color": "red",
   "cost": 8,
-  "reduction": {},
-  "symbols": 0,
+  "reduction": {
+   "all": 6
+  },
+  "symbols": 1,
+  "symbolColors": [
+   "god"
+  ],
   "levels": [
    {
     "cores": 0
@@ -43356,7 +44412,7 @@
   "reduction": {
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -44036,7 +45092,7 @@
   "image": "SD01-018.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Completed in the Lane K sweep (2026-11): same printed text as BS44-RV003, effects copied from it.",
   "rcode": "R",
   "effects": [
@@ -44091,6 +45147,9 @@
      }
     ]
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -44521,7 +45580,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -44550,7 +45609,7 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -44579,7 +45638,7 @@
   "reduction": {
    "purple": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -44608,7 +45667,7 @@
   "reduction": {
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 3
@@ -44637,7 +45696,7 @@
   "reduction": {
    "green": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -44666,7 +45725,7 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -44996,7 +46055,8 @@
     "colors": [
      "blue"
     ],
-    "color": true
+    "color": true,
+    "symbol": true
    }
   ]
  },
@@ -45353,7 +46413,7 @@
   "image": "SD02-010.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Completed in the Lane K sweep (2026-11): same printed text as BS44-RV006, effects copied from it.",
   "rcode": "M",
   "effects": [
@@ -45414,6 +46474,9 @@
   ],
   "mechanics": [
    "Assault"
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -45468,7 +46531,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -45497,7 +46560,7 @@
   "reduction": {
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -45526,7 +46589,7 @@
   "reduction": {
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 3
@@ -45884,7 +46947,7 @@
   "color": "red",
   "cost": 2,
   "reduction": {
-   "red": 2
+   "red": 1
   },
   "symbols": 1,
   "levels": [
@@ -46130,9 +47193,21 @@
   "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
-  "colors": [
-   "blue",
-   "red"
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "red"
+    ]
+   }
   ]
  },
  {
@@ -46251,7 +47326,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -46361,7 +47436,7 @@
    "blue": 2,
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -46397,7 +47472,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -46426,7 +47501,7 @@
   "reduction": {
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -46512,8 +47587,8 @@
   "color": "red",
   "cost": 5,
   "reduction": {
-   "red": 2,
-   "white": 1
+   "blue": 1,
+   "red": 2
   },
   "symbols": 0,
   "levels": [],
@@ -46705,6 +47780,10 @@
   "name_jp": "極帝龍騎ジーク・クリムゾン",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "purple"
+  ],
   "cost": 6,
   "reduction": {
    "red": 3,
@@ -46754,6 +47833,10 @@
   "name_jp": "極帝龍騎ジーク・クリムゾン",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "purple"
+  ],
   "cost": 6,
   "reduction": {
    "red": 3,
@@ -46803,6 +47886,10 @@
   "name_jp": "極帝龍騎ジーク・クリムゾン",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "purple"
+  ],
   "cost": 6,
   "reduction": {
    "red": 3,
@@ -46852,6 +47939,10 @@
   "name_jp": "極帝龍騎ジーク・クリムゾン",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "purple"
+  ],
   "cost": 6,
   "reduction": {
    "red": 3,
@@ -46905,7 +47996,7 @@
   "reduction": {
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -47273,9 +48364,22 @@
   "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
-  "colors": [
-   "white",
-   "red"
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "color": true,
+    "colors": [
+     "red"
+    ],
+    "symbol": true
+   }
   ]
  },
  {
@@ -47366,7 +48470,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -47397,7 +48501,7 @@
   "reduction": {
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 3
@@ -47517,7 +48621,7 @@
     {
      "do": "DESTROY",
      "match": {
-      "type": "Brave"
+      "hasBrave": true
      }
     }
    ]
@@ -47903,7 +49007,11 @@
    "red": 2,
    "white": 2
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "red",
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -48483,7 +49591,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -48512,7 +49620,7 @@
   "reduction": {
    "red": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -48707,7 +49815,7 @@
   "reduction": {
    "red": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -49196,7 +50304,7 @@
   "reduction": {
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -49225,7 +50333,7 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -50881,7 +51989,7 @@
   "reduction": {
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -50979,9 +52087,22 @@
   "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: hand translation); effects not wired yet, symbols unverified;",
   "rcode": "C",
-  "colors": [
-   "red",
-   "green"
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "color": true,
+    "colors": [
+     "green"
+    ],
+    "symbol": true
+   }
   ]
  },
  {
@@ -51031,7 +52152,8 @@
     "colors": [
      "green"
     ],
-    "color": true
+    "color": true,
+    "symbol": true
    }
   ]
  },
@@ -51491,7 +52613,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -51516,12 +52638,20 @@
   "name_jp": "黄昏の暗黒銀河",
   "type": "Nexus",
   "color": "green",
+  "colors": [
+   "green",
+   "red"
+  ],
   "cost": 5,
   "reduction": {
    "red": 2,
    "green": 1
   },
-  "symbols": 0,
+  "symbols": 2,
+  "symbolColors": [
+   "green",
+   "red"
+  ],
   "levels": [
    {
     "cores": 2
@@ -51776,9 +52906,22 @@
   "saga": 60,
   "fxComplete": true,
   "note": "Reprint of SD17-001 (same name on the Fandom set page); added by tools/master/resolve_stubs.py.",
-  "colors": [
-   "red",
-   "green"
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "color": true,
+    "colors": [
+     "green"
+    ],
+    "symbol": true
+   }
   ]
  },
  {
@@ -51827,7 +52970,8 @@
     "colors": [
      "green"
     ],
-    "color": true
+    "color": true,
+    "symbol": true
    }
   ]
  },
@@ -52278,7 +53422,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -52302,12 +53446,20 @@
   "name_jp": "黄昏の暗黒銀河",
   "type": "Nexus",
   "color": "green",
+  "colors": [
+   "green",
+   "red"
+  ],
   "cost": 5,
   "reduction": {
    "red": 2,
    "green": 1
   },
-  "symbols": 0,
+  "symbols": 2,
+  "symbolColors": [
+   "green",
+   "red"
+  ],
   "levels": [
    {
     "cores": 2
@@ -52601,9 +53753,22 @@
   "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "U",
-  "colors": [
-   "red",
-   "white"
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "white"
+    ]
+   }
   ]
  },
  {
@@ -53027,7 +54192,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -53058,7 +54223,7 @@
   "reduction": {
    "red": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -53799,7 +54964,7 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -53828,7 +54993,7 @@
   "reduction": {
    "white": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -54532,7 +55697,7 @@
   "reduction": {
    "green": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -54561,7 +55726,7 @@
   "reduction": {
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 3
@@ -55716,11 +56881,22 @@
   "name_jp": "ムゲンドラゴン・ノヴァ",
   "type": "Spirit",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow"
+  ],
   "cost": 5,
   "reduction": {
    "red": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -55750,7 +56926,27 @@
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "U",
-  "reductionAllColors": true
+  "reductionAllColors": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "colors": [
+     "purple",
+     "green",
+     "white",
+     "yellow",
+     "blue"
+    ]
+   }
+  ]
  },
  {
   "id": "SD24-008",
@@ -55802,7 +56998,8 @@
   "color": "blue",
   "cost": 6,
   "reduction": {
-   "blue": 3
+   "blue": 3,
+   "ultimate": 1
   },
   "symbols": 1,
   "levels": [
@@ -55884,7 +57081,7 @@
   "reduction": {
    "blue": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -55913,7 +57110,7 @@
   "reduction": {
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -56152,10 +57349,6 @@
   "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "U",
-  "colors": [
-   "red",
-   "white"
-  ],
   "effects": [
    {
     "trigger": "STATIC",
@@ -56182,6 +57375,21 @@
     "lv": [
      2,
      3
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "white"
     ]
    }
   ]
@@ -56232,11 +57440,22 @@
   "name_jp": "メテオドライアン",
   "type": "Spirit",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow"
+  ],
   "cost": 5,
   "reduction": {
    "blue": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -56266,7 +57485,27 @@
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "U",
-  "reductionAllColors": true
+  "reductionAllColors": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "colors": [
+     "red",
+     "purple",
+     "green",
+     "white",
+     "yellow"
+    ]
+   }
+  ]
  },
  {
   "id": "SD25-005",
@@ -56608,7 +57847,8 @@
   "color": "red",
   "cost": 4,
   "reduction": {
-   "red": 2
+   "red": 2,
+   "ultimate": 1
   },
   "symbols": 1,
   "levels": [
@@ -56644,7 +57884,8 @@
   "color": "red",
   "cost": 5,
   "reduction": {
-   "red": 2
+   "red": 2,
+   "ultimate": 1
   },
   "symbols": 1,
   "levels": [
@@ -56697,7 +57938,8 @@
   "color": "red",
   "cost": 6,
   "reduction": {
-   "red": 3
+   "red": 3,
+   "ultimate": 2
   },
   "symbols": 1,
   "levels": [
@@ -56738,7 +57980,8 @@
   "color": "red",
   "cost": 3,
   "reduction": {
-   "red": 1
+   "red": 1,
+   "ultimate": 1
   },
   "symbols": 1,
   "levels": [
@@ -56814,7 +58057,8 @@
   "color": "red",
   "cost": 5,
   "reduction": {
-   "red": 2
+   "red": 2,
+   "ultimate": 1
   },
   "symbols": 1,
   "levels": [
@@ -56891,7 +58135,8 @@
   "color": "red",
   "cost": 4,
   "reduction": {
-   "red": 2
+   "red": 2,
+   "ultimate": 1
   },
   "symbols": 0,
   "levels": [
@@ -56930,7 +58175,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -56959,7 +58204,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 3
@@ -57038,7 +58283,8 @@
   "color": "red",
   "cost": 4,
   "reduction": {
-   "red": 2
+   "red": 2,
+   "ultimate": 1
   },
   "symbols": 0,
   "levels": [],
@@ -57063,7 +58309,8 @@
   "color": "red",
   "cost": 5,
   "reduction": {
-   "red": 3
+   "red": 3,
+   "ultimate": 1
   },
   "symbols": 0,
   "levels": [],
@@ -57089,7 +58336,8 @@
   "color": "red",
   "cost": 7,
   "reduction": {
-   "red": 4
+   "red": 4,
+   "ultimate": 1
   },
   "symbols": 1,
   "levels": [
@@ -57131,9 +58379,10 @@
   "color": "red",
   "cost": 5,
   "reduction": {
-   "red": 2
+   "red": 2,
+   "ultimate": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -57284,9 +58533,20 @@
   "name_jp": "時の監視者ホロロ・ギウム",
   "type": "Spirit",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow"
+  ],
   "cost": 5,
   "reduction": {},
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -57316,7 +58576,27 @@
    "[LV1][LV2][LV3] This Spirit's symbol is also treated as Purple/Green/White/Yellow/Blue."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "M"
+  "rcode": "M",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "colors": [
+     "purple",
+     "green",
+     "white",
+     "yellow",
+     "blue"
+    ]
+   }
+  ]
  },
  {
   "id": "SD27-005",
@@ -57366,8 +58646,18 @@
   "name_jp": "光導星剣ゾディアックソード",
   "type": "Brave",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow"
+  ],
   "cost": 3,
-  "reduction": {},
+  "reduction": {
+   "ultimate": 1
+  },
   "symbols": 0,
   "levels": [
    {
@@ -57504,7 +58794,8 @@
   "color": "red",
   "cost": 9,
   "reduction": {
-   "red": 4
+   "red": 4,
+   "ultimate": 2
   },
   "symbols": 1,
   "levels": [
@@ -57779,7 +59070,8 @@
   "color": "green",
   "cost": 3,
   "reduction": {
-   "green": 1
+   "green": 1,
+   "ultimate": 1
   },
   "symbols": 1,
   "levels": [
@@ -57864,7 +59156,8 @@
   "color": "green",
   "cost": 6,
   "reduction": {
-   "green": 3
+   "green": 3,
+   "ultimate": 1
   },
   "symbols": 1,
   "levels": [
@@ -57944,7 +59237,9 @@
   "type": "Brave",
   "color": "green",
   "cost": 2,
-  "reduction": {},
+  "reduction": {
+   "ultimate": 1
+  },
   "symbols": 0,
   "levels": [
    {
@@ -57979,7 +59274,8 @@
   "color": "green",
   "cost": 3,
   "reduction": {
-   "green": 1
+   "green": 1,
+   "ultimate": 1
   },
   "symbols": 0,
   "levels": [
@@ -58018,7 +59314,7 @@
   "reduction": {
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -58096,7 +59392,8 @@
   "color": "green",
   "cost": 5,
   "reduction": {
-   "green": 2
+   "green": 2,
+   "ultimate": 1
   },
   "symbols": 0,
   "levels": [],
@@ -58600,7 +59897,7 @@
   "families": [
    "War Dragon"
   ],
-  "text": "[LV1][LV2][LV3] (When Attacks)\nDestroy an opposing Nexus. If this Spirit has (Soul Core)(Soul Core) on it, also, destroy an opposing 8000 BP or less Spirit/Ultimate.",
+  "text": "[LV2][LV3] (When Attacks)\nDestroy an opposing Nexus. If this Spirit has (Soul Core)(Soul Core) on it, also, destroy an opposing 8000 BP or less Spirit/Ultimate.",
   "image": "SD29-009.png",
   "block": "P",
   "saga": 60,
@@ -58611,7 +59908,6 @@
    {
     "trigger": "ATTACKS",
     "lv": [
-     1,
      2,
      3
     ],
@@ -58628,7 +59924,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing Nexus. If this Spirit has (Soul Core)(Soul Core) on it, also, destroy an opposing 8000 BP or less Spirit/Ultimate."
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing Nexus. If this Spirit has (Soul Core)(Soul Core) on it, also, destroy an opposing 8000 BP or less Spirit/Ultimate."
    }
   ]
  },
@@ -58683,7 +59979,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -58712,7 +60008,7 @@
   "reduction": {
    "red": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -59657,7 +60953,7 @@
   "reduction": {
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -60131,7 +61427,7 @@
    "red": 1,
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -60193,7 +61489,7 @@
    "red": 1,
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -60319,12 +61615,19 @@
   "name_jp": "黒皇武将ダークネス・グリフォン",
   "type": "Spirit",
   "color": "purple",
+  "colors": [
+   "purple",
+   "white"
+  ],
   "cost": 9,
   "reduction": {
    "purple": 2,
    "white": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -60394,6 +61697,14 @@
   "name_jp": "天魔王ゴッド・ゼクス",
   "type": "Spirit",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow"
+  ],
   "cost": 8,
   "reduction": {
    "white": 2,
@@ -60401,6 +61712,9 @@
    "red": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -60908,7 +62222,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -60950,7 +62264,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -61010,7 +62324,7 @@
         "do": "DESTROY",
         "bpLe": 9000,
         "match": {
-         "type": "Brave"
+         "hasBrave": true
         }
        }
       ]
@@ -61104,7 +62418,7 @@
   "reduction": {
    "red": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -61626,7 +62940,7 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -61729,7 +63043,7 @@
    "purple": 2,
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -62029,10 +63343,6 @@
   "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
-  "colors": [
-   "green",
-   "white"
-  ],
   "effects": [
    {
     "trigger": "END_STEP",
@@ -62066,6 +63376,21 @@
      }
     ],
     "raw": "[LV2][LV3] (When Destroyed by the Opponent) Return an opposing exhausted Spirit to the deckbottom."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "white"
+    ]
    }
   ]
  },
@@ -62195,7 +63520,7 @@
    "green": 2,
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -62234,7 +63559,7 @@
   "reduction": {
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -62401,6 +63726,10 @@
   "name_jp": "バーゴイル",
   "type": "Ultimate",
   "color": "green",
+  "colors": [
+   "green",
+   "red"
+  ],
   "cost": 3,
   "reduction": {
    "red": 1,
@@ -62465,6 +63794,10 @@
   "name_jp": "ビートルゴン",
   "type": "Ultimate",
   "color": "green",
+  "colors": [
+   "green",
+   "red"
+  ],
   "cost": 3,
   "reduction": {
    "red": 1,
@@ -62505,10 +63838,15 @@
   "name_jp": "闇騎士ダスクドラゴン",
   "type": "Ultimate",
   "color": "green",
+  "colors": [
+   "green",
+   "red"
+  ],
   "cost": 6,
   "reduction": {
+   "green": 1,
    "red": 2,
-   "green": 1
+   "ultimate": 1
   },
   "symbols": 1,
   "levels": [
@@ -62552,9 +63890,13 @@
   "color": "green",
   "cost": 4,
   "reduction": {
-   "green": 2
+   "green": 2,
+   "ultimate": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -62590,10 +63932,11 @@
   "color": "red",
   "cost": 4,
   "reduction": {
+   "green": 1,
    "red": 1,
-   "green": 1
+   "ultimate": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -62648,8 +63991,9 @@
   "color": "red",
   "cost": 5,
   "reduction": {
+   "green": 1,
    "red": 2,
-   "green": 1
+   "ultimate": 1
   },
   "symbols": 1,
   "levels": [
@@ -62692,7 +64036,8 @@
   "color": "red",
   "cost": 8,
   "reduction": {
-   "red": 3
+   "red": 3,
+   "ultimate": 3
   },
   "symbols": 1,
   "levels": [
@@ -62733,6 +64078,10 @@
   "name_jp": "甲殻伯メタリフェル",
   "type": "Ultimate",
   "color": "green",
+  "colors": [
+   "green",
+   "red"
+  ],
   "cost": 9,
   "reduction": {
    "green": 3,
@@ -63196,7 +64545,7 @@
   "reduction": {
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -63225,7 +64574,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -63766,7 +65115,7 @@
   "reduction": {
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -64359,7 +65708,7 @@
   "reduction": {
    "white": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -64397,7 +65746,7 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -64862,7 +66211,7 @@
    "red": 2,
    "green": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -64895,12 +66244,19 @@
   "name_jp": "忍頭領ソウルドラゴン・焔影",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "green"
+  ],
   "cost": 6,
   "reduction": {
    "red": 2,
    "green": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -64950,6 +66306,9 @@
    "green": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -65335,7 +66694,7 @@
   "reduction": {
    "purple": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -66051,7 +67410,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -66090,7 +67449,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -66504,12 +67863,19 @@
   "name_jp": "仮面ライダービルド ラビットタンクフォーム",
   "type": "Spirit",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red"
+  ],
   "cost": 3,
   "reduction": {
    "red": 1,
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -66553,6 +67919,9 @@
    "green": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -66602,6 +67971,9 @@
    "green": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -66829,6 +68201,7 @@
   "color": "white",
   "cost": 3,
   "reduction": {
+   "god": 1,
    "white": 1
   },
   "symbols": 1,
@@ -66966,6 +68339,9 @@
    "red": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -67039,6 +68415,7 @@
   "color": "white",
   "cost": 5,
   "reduction": {
+   "god": 1,
    "white": 2
   },
   "symbols": 0,
@@ -67079,7 +68456,7 @@
    "blue": 2,
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -67384,7 +68761,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -67399,7 +68776,7 @@
   "image": "SD43-RV004.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "brave": {
@@ -67422,6 +68799,9 @@
     "braved": true,
     "raw": "When Braved (When Attacks) Draw a card, and destroy an opposing 4000 BP or less Spirit."
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -67432,6 +68812,7 @@
   "color": "red",
   "cost": 6,
   "reduction": {
+   "god": 2,
    "red": 3
   },
   "symbols": 1,
@@ -67474,6 +68855,7 @@
   "color": "white",
   "cost": 6,
   "reduction": {
+   "god": 2,
    "white": 3
   },
   "symbols": 1,
@@ -67570,6 +68952,7 @@
   "color": "red",
   "cost": 3,
   "reduction": {
+   "god": 1,
    "red": 1,
    "white": 1
   },
@@ -67613,6 +68996,7 @@
   "color": "red",
   "cost": 6,
   "reduction": {
+   "god": 1,
    "red": 2,
    "white": 1
   },
@@ -67719,6 +69103,7 @@
   "color": "white",
   "cost": 4,
   "reduction": {
+   "god": 1,
    "white": 2
   },
   "symbols": 1,
@@ -67758,8 +69143,9 @@
   "color": "white",
   "cost": 6,
   "reduction": {
-   "white": 2,
-   "red": 1
+   "god": 1,
+   "red": 1,
+   "white": 2
   },
   "symbols": 1,
   "levels": [
@@ -67804,7 +69190,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -67833,7 +69219,7 @@
   "reduction": {
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -67912,7 +69298,7 @@
    "red": 1,
    "god": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -67957,7 +69343,7 @@
    "white": 1,
    "god": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -67999,7 +69385,9 @@
   "color": "red",
   "cost": 5,
   "reduction": {
-   "red": 2
+   "god": 1,
+   "red": 2,
+   "white": 1
   },
   "symbols": 1,
   "levels": [
@@ -68102,9 +69490,10 @@
   "color": "red",
   "cost": 5,
   "reduction": {
+   "god": 1,
    "red": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -68139,7 +69528,8 @@
   "color": "white",
   "cost": 6,
   "reduction": {
-   "white": 6
+   "god": 1,
+   "white": 3
   },
   "symbols": 1,
   "levels": [
@@ -68178,6 +69568,7 @@
   "color": "red",
   "cost": 8,
   "reduction": {
+   "god": 2,
    "red": 4
   },
   "symbols": 1,
@@ -68222,6 +69613,7 @@
   "color": "white",
   "cost": 8,
   "reduction": {
+   "god": 2,
    "white": 4
   },
   "symbols": 1,
@@ -68486,12 +69878,19 @@
   "name_jp": "オメガモン [2]",
   "type": "Spirit",
   "color": "purple",
+  "colors": [
+   "purple",
+   "red"
+  ],
   "cost": 8,
   "reduction": {
    "red": 3,
    "purple": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -68712,7 +70111,7 @@
    "red": 2,
    "purple": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -68745,7 +70144,7 @@
    "purple": 1,
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -69167,12 +70566,20 @@
   "name_jp": "オメガモン マーシフルモード",
   "type": "Spirit",
   "color": "purple",
+  "colors": [
+   "purple",
+   "red"
+  ],
   "cost": 12,
   "reduction": {
    "red": 3,
    "purple": 3
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "purple",
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -69215,6 +70622,7 @@
   "color": "red",
   "cost": 3,
   "reduction": {
+   "god": 1,
    "red": 1
   },
   "symbols": 1,
@@ -69252,6 +70660,7 @@
   "color": "red",
   "cost": 3,
   "reduction": {
+   "god": 1,
    "red": 1,
    "white": 1
   },
@@ -69386,6 +70795,7 @@
   "color": "red",
   "cost": 8,
   "reduction": {
+   "god": 1,
    "red": 3,
    "white": 2
   },
@@ -69430,6 +70840,7 @@
   "color": "white",
   "cost": 3,
   "reduction": {
+   "god": 1,
    "white": 1
   },
   "symbols": 1,
@@ -69465,12 +70876,19 @@
   "name_jp": "鋼鉄雷機士ティグリゴレウス",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "white"
+  ],
   "cost": 4,
   "reduction": {
    "white": 2,
    "red": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -69514,7 +70932,7 @@
    "red": 1,
    "god": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -69557,6 +70975,7 @@
   "color": "red",
   "cost": 5,
   "reduction": {
+   "god": 1,
    "red": 2,
    "white": 1
   },
@@ -69597,6 +71016,7 @@
   "color": "red",
   "cost": 7,
   "reduction": {
+   "god": 1,
    "red": 3,
    "white": 1
   },
@@ -69639,12 +71059,20 @@
   "name_jp": "鋼鉄雷王イグリディオス・Z",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "white"
+  ],
   "cost": 7,
   "reduction": {
-   "white": 3,
-   "red": 2
+   "god": 1,
+   "red": 2,
+   "white": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -69722,6 +71150,7 @@
   "color": "green",
   "cost": 3,
   "reduction": {
+   "god": 1,
    "green": 1
   },
   "symbols": 1,
@@ -69800,6 +71229,7 @@
   "color": "green",
   "cost": 4,
   "reduction": {
+   "god": 1,
    "green": 1
   },
   "symbols": 1,
@@ -69840,6 +71270,7 @@
   "color": "green",
   "cost": 6,
   "reduction": {
+   "god": 1,
    "green": 3
   },
   "symbols": 1,
@@ -69878,6 +71309,7 @@
   "color": "green",
   "cost": 5,
   "reduction": {
+   "god": 1,
    "green": 2
   },
   "symbols": 1,
@@ -69917,6 +71349,7 @@
   "color": "green",
   "cost": 6,
   "reduction": {
+   "god": 1,
    "green": 3
   },
   "symbols": 1,
@@ -69963,7 +71396,7 @@
    "green": 1,
    "god": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -70006,6 +71439,7 @@
   "color": "green",
   "cost": 4,
   "reduction": {
+   "god": 1,
    "green": 1
   },
   "symbols": 1,
@@ -70086,7 +71520,8 @@
   "color": "green",
   "cost": 7,
   "reduction": {
-   "green": 4
+   "god": 1,
+   "green": 5
   },
   "symbols": 1,
   "levels": [
@@ -70165,6 +71600,7 @@
   "color": "red",
   "cost": 3,
   "reduction": {
+   "god": 1,
    "red": 1
   },
   "symbols": 1,
@@ -70205,6 +71641,7 @@
   "color": "red",
   "cost": 3,
   "reduction": {
+   "god": 1,
    "red": 1
   },
   "symbols": 1,
@@ -70241,6 +71678,7 @@
   "color": "red",
   "cost": 4,
   "reduction": {
+   "god": 1,
    "red": 2
   },
   "symbols": 1,
@@ -70277,6 +71715,7 @@
   "color": "red",
   "cost": 4,
   "reduction": {
+   "god": 1,
    "red": 2
   },
   "symbols": 1,
@@ -70314,6 +71753,7 @@
   "color": "red",
   "cost": 4,
   "reduction": {
+   "god": 1,
    "red": 2
   },
   "symbols": 1,
@@ -70350,6 +71790,7 @@
   "color": "red",
   "cost": 5,
   "reduction": {
+   "god": 1,
    "red": 2
   },
   "symbols": 1,
@@ -70386,6 +71827,7 @@
   "color": "red",
   "cost": 5,
   "reduction": {
+   "god": 1,
    "red": 3
   },
   "symbols": 1,
@@ -70464,6 +71906,7 @@
   "color": "red",
   "cost": 7,
   "reduction": {
+   "god": 1,
    "red": 4
   },
   "symbols": 1,
@@ -70505,9 +71948,10 @@
   "color": "red",
   "cost": 4,
   "reduction": {
+   "god": 1,
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -70553,6 +71997,7 @@
   "color": "white",
   "cost": 3,
   "reduction": {
+   "god": 1,
    "white": 1
   },
   "symbols": 0,
@@ -70590,6 +72035,7 @@
   "color": "red",
   "cost": 4,
   "reduction": {
+   "god": 1,
    "red": 1
   },
   "symbols": 0,
@@ -70615,6 +72061,7 @@
   "color": "red",
   "cost": 4,
   "reduction": {
+   "god": 1,
    "red": 2
   },
   "symbols": 0,
@@ -70639,6 +72086,7 @@
   "color": "red",
   "cost": 6,
   "reduction": {
+   "god": 1,
    "red": 3
   },
   "symbols": 1,
@@ -70679,9 +72127,22 @@
   "name_jp": "大神剣アラマンディー",
   "type": "Brave",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow"
+  ],
   "cost": 4,
-  "reduction": {},
-  "symbols": 0,
+  "reduction": {
+   "god": 2
+  },
+  "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -70714,9 +72175,19 @@
   "name_jp": "創界神ブラフマー",
   "type": "Nexus",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow"
+  ],
   "cost": 2,
-  "reduction": {},
-  "symbols": 0,
+  "reduction": {
+   "god": 1
+  },
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -70749,7 +72220,9 @@
   "type": "Spirit",
   "color": "red",
   "cost": 4,
-  "reduction": {},
+  "reduction": {
+   "god": 2
+  },
   "symbols": 1,
   "levels": [
    {
@@ -70785,7 +72258,9 @@
   "type": "Spirit",
   "color": "red",
   "cost": 5,
-  "reduction": {},
+  "reduction": {
+   "god": 3
+  },
   "symbols": 1,
   "levels": [
    {
@@ -70825,7 +72300,9 @@
   "type": "Spirit",
   "color": "white",
   "cost": 3,
-  "reduction": {},
+  "reduction": {
+   "god": 2
+  },
   "symbols": 1,
   "levels": [
    {
@@ -70861,7 +72338,9 @@
   "type": "Spirit",
   "color": "white",
   "cost": 6,
-  "reduction": {},
+  "reduction": {
+   "god": 3
+  },
   "symbols": 1,
   "levels": [
    {
@@ -70902,9 +72381,22 @@
   "name_jp": "十二星槍ゾディアックランサー",
   "type": "Brave",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow"
+  ],
   "cost": 5,
-  "reduction": {},
-  "symbols": 0,
+  "reduction": {
+   "god": 3
+  },
+  "symbols": 1,
+  "symbolColors": [
+   "god"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -70941,6 +72433,7 @@
   "color": "red",
   "cost": 5,
   "reduction": {
+   "god": 1,
    "red": 2
   },
   "symbols": 0,
@@ -70966,6 +72459,7 @@
   "color": "white",
   "cost": 4,
   "reduction": {
+   "god": 1,
    "white": 2
   },
   "symbols": 0,
@@ -70991,6 +72485,7 @@
   "color": "red",
   "cost": 3,
   "reduction": {
+   "god": 1,
    "red": 1
   },
   "symbols": 1,
@@ -71032,6 +72527,7 @@
   "color": "red",
   "cost": 6,
   "reduction": {
+   "god": 1,
    "red": 2,
    "white": 2
   },
@@ -71075,7 +72571,9 @@
   "type": "Spirit",
   "color": "white",
   "cost": 8,
-  "reduction": {},
+  "reduction": {
+   "god": 3
+  },
   "symbols": 1,
   "levels": [
    {
@@ -71116,9 +72614,22 @@
   "name_jp": "光星神ゾディアック・レムリア",
   "type": "Spirit",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow"
+  ],
   "cost": 7,
-  "reduction": {},
+  "reduction": {
+   "god": 4
+  },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -71156,9 +72667,19 @@
   "name_jp": "光導創神アポローン",
   "type": "Nexus",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow"
+  ],
   "cost": 2,
-  "reduction": {},
-  "symbols": 0,
+  "reduction": {
+   "god": 1
+  },
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -71807,7 +73328,10 @@
   "reduction": {
    "yellow": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 0
@@ -71847,7 +73371,10 @@
   "reduction": {
    "yellow": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 0
@@ -72035,7 +73562,7 @@
   "reduction": {
    "yellow": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -72366,7 +73893,7 @@
    "red": 1,
    "purple": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -72448,12 +73975,19 @@
   "name_jp": "ヴィオレ魔ゐ -魔族side-",
   "type": "Nexus",
   "color": "purple",
+  "colors": [
+   "purple",
+   "red"
+  ],
   "cost": 3,
   "reduction": {
    "purple": 1,
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 0
@@ -72479,7 +74013,22 @@
    "Grand Field [LV2] (Either Attack Step) When the opponent uses a Magic card, before its effect activates, by banishing four \"Superstar\" family cards from your Trash, immediately negate that effect."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "CP"
+  "rcode": "CP",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "red"
+    ]
+   }
+  ]
  },
  {
   "id": "SD51-X01",
@@ -72491,7 +74040,7 @@
   "reduction": {
    "red": 5
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -72573,12 +74122,23 @@
   "name_jp": "超星使徒スピッツァードラゴン",
   "type": "Spirit",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow"
+  ],
   "cost": 6,
   "reduction": {
    "red": 2,
    "purple": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -72828,7 +74388,7 @@
   "color": "white",
   "cost": 4,
   "reduction": {
-   "white": 2
+   "white": 3
   },
   "symbols": 1,
   "levels": [
@@ -73024,7 +74584,7 @@
   "color": "white",
   "cost": 5,
   "reduction": {
-   "white": 3
+   "white": 4
   },
   "symbols": 1,
   "levels": [
@@ -73122,7 +74682,7 @@
    "white": 2,
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -73163,7 +74723,7 @@
    "white": 2,
    "blue": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -73203,7 +74763,7 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -73238,7 +74798,7 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -73932,7 +75492,7 @@
   "reduction": {
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -73967,7 +75527,7 @@
   "reduction": {
    "blue": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -74548,7 +76108,7 @@
    "red": 2,
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -74629,7 +76189,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -74664,7 +76224,7 @@
   "reduction": {
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -74703,7 +76263,7 @@
   "reduction": {
    "red": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -74798,7 +76358,7 @@
   "reduction": {
    "red": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -75113,6 +76673,7 @@
   "color": "red",
   "cost": 5,
   "reduction": {
+   "god": 1,
    "red": 3
   },
   "symbols": 1,
@@ -75151,6 +76712,7 @@
   "color": "red",
   "cost": 5,
   "reduction": {
+   "god": 1,
    "red": 2,
    "yellow": 1
   },
@@ -75193,8 +76755,9 @@
   "color": "red",
   "cost": 6,
   "reduction": {
-   "red": 3,
-   "blue": 1
+   "blue": 1,
+   "god": 1,
+   "red": 3
   },
   "symbols": 1,
   "levels": [
@@ -75235,6 +76798,7 @@
   "color": "red",
   "cost": 8,
   "reduction": {
+   "god": 1,
    "red": 4
   },
   "symbols": 1,
@@ -75280,7 +76844,10 @@
    "yellow": 1,
    "blue": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "god"
+  ],
   "levels": [
    {
     "cores": 1
@@ -75414,6 +76981,9 @@
    "red": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "god"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -75464,9 +77034,17 @@
   "name_jp": "放浪の創界神ロロ",
   "type": "Nexus",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow"
+  ],
   "cost": 2,
   "reduction": {},
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -75651,7 +77229,10 @@
    "red": 1,
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 0
@@ -75745,7 +77326,7 @@
   "image": "SD56-RV002.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "effects": [
@@ -75766,6 +77347,9 @@
      "burstSet": true
     }
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -75906,7 +77490,7 @@
    "red": 1,
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -75938,7 +77522,7 @@
    "white": 1,
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -75976,7 +77560,7 @@
   "image": "SD56-RV008.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "burst": {
@@ -76000,11 +77584,14 @@
     {
      "do": "DESTROY",
      "match": {
-      "type": "Brave"
+      "hasBrave": true
      }
     }
    ]
-  }
+  },
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
  },
  {
   "id": "SD56-RV010",
@@ -76085,12 +77672,20 @@
   "name_jp": "超覇王ロード・ドラゴン・セイバーX",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "white"
+  ],
   "cost": 10,
   "reduction": {
    "red": 3,
    "white": 3
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "red",
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -76360,12 +77955,23 @@
   "name_jp": "ロクテンヘッド",
   "type": "Spirit",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow"
+  ],
   "cost": 3,
   "reduction": {
    "purple": 1,
    "white": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -76460,6 +78066,14 @@
   "name_jp": "ロクテン・コンジュラー",
   "type": "Spirit",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow"
+  ],
   "cost": 4,
   "reduction": {
    "red": 1,
@@ -76467,6 +78081,9 @@
    "white": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -76571,7 +78188,7 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -76641,7 +78258,7 @@
    "yellow": 1,
    "blue": 1
   },
-  "symbols": 0,
+  "symbols": 2,
   "levels": [
    {
     "cores": 0
@@ -76699,94 +78316,21 @@
    },
    {
     "trigger": "STATIC",
-    "flag": "SUMMON_SYMBOL",
-    "to": "own",
+    "flag": "ALSO_TREATED",
+    "to": "self",
     "lv": [
      1
     ],
-    "color": "red",
-    "n": 1,
-    "match": {
-     "name": [
-      "God-Sechs",
-      "Six Heaven"
-     ]
-    }
-   },
-   {
-    "trigger": "STATIC",
-    "flag": "SUMMON_SYMBOL",
-    "to": "own",
-    "lv": [
-     1
+    "symbol": true,
+    "colors": [
+     "red",
+     "purple",
+     "green",
+     "white",
+     "yellow",
+     "blue"
     ],
-    "color": "purple",
-    "n": 1,
-    "match": {
-     "name": [
-      "God-Sechs",
-      "Six Heaven"
-     ]
-    }
-   },
-   {
-    "trigger": "STATIC",
-    "flag": "SUMMON_SYMBOL",
-    "to": "own",
-    "lv": [
-     1
-    ],
-    "color": "green",
-    "n": 1,
-    "match": {
-     "name": [
-      "God-Sechs",
-      "Six Heaven"
-     ]
-    }
-   },
-   {
-    "trigger": "STATIC",
-    "flag": "SUMMON_SYMBOL",
-    "to": "own",
-    "lv": [
-     1
-    ],
-    "color": "white",
-    "n": 1,
-    "match": {
-     "name": [
-      "God-Sechs",
-      "Six Heaven"
-     ]
-    }
-   },
-   {
-    "trigger": "STATIC",
-    "flag": "SUMMON_SYMBOL",
-    "to": "own",
-    "lv": [
-     1
-    ],
-    "color": "yellow",
-    "n": 1,
-    "match": {
-     "name": [
-      "God-Sechs",
-      "Six Heaven"
-     ]
-    }
-   },
-   {
-    "trigger": "STATIC",
-    "flag": "SUMMON_SYMBOL",
-    "to": "own",
-    "lv": [
-     1
-    ],
-    "color": "blue",
-    "n": 1,
-    "match": {
+    "summoning": {
      "name": [
       "God-Sechs",
       "Six Heaven"
@@ -76811,6 +78355,10 @@
      "type": "Spirit"
     }
    }
+  ],
+  "symbolColors": [
+   "blue",
+   "green"
   ]
  },
  {
@@ -76819,13 +78367,24 @@
   "name_jp": "天魔 信長",
   "type": "Nexus",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow"
+  ],
   "cost": 4,
   "reduction": {
    "red": 1,
    "purple": 1,
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 0
@@ -76887,7 +78446,8 @@
       "Clever Machine",
       "Machine Beast"
      ],
-     "costGe": 3
+     "costGe": 3,
+     "type": "Spirit"
     },
     "actions": [
      {
@@ -77056,7 +78616,7 @@
   "bicon": [
    "7"
   ],
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones.",
   "rcode": "C",
   "effects": [
@@ -77087,6 +78647,9 @@
     "symbol": true,
     "color": true
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -77122,7 +78685,7 @@
   "bicon": [
    "7"
   ],
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones.",
   "rcode": "C",
   "magic": {
@@ -77155,6 +78718,9 @@
     "symbol": true,
     "color": true
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -77287,12 +78853,19 @@
   "name_jp": "クィーン・お市",
   "type": "Spirit",
   "color": "purple",
+  "colors": [
+   "purple",
+   "white"
+  ],
   "cost": 7,
   "reduction": {
    "purple": 2,
    "white": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -77331,6 +78904,14 @@
   "name_jp": "天魔王ゴッド・ゼクス -影ノ型-",
   "type": "Spirit",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow"
+  ],
   "cost": 4,
   "reduction": {
    "red": 1,
@@ -77338,6 +78919,9 @@
    "white": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -77924,7 +79508,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -78010,7 +79594,10 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 0
@@ -78253,7 +79840,7 @@
   "reduction": {
    "purple": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": null
@@ -78333,7 +79920,10 @@
   "reduction": {
    "purple": 3
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 0
@@ -78479,7 +80069,7 @@
   "bicon": [
    "8"
   ],
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones.",
   "rcode": "C",
   "effects": [
@@ -78494,6 +80084,9 @@
   ],
   "mechanics": [
    "Immortality"
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -78667,12 +80260,19 @@
   "name_jp": "ハーミット・ポーン",
   "type": "Spirit",
   "color": "purple",
+  "colors": [
+   "purple",
+   "white"
+  ],
   "cost": 1,
   "reduction": {
    "purple": 1,
    "white": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -78698,7 +80298,22 @@
    "[LV1][LV2] This Spirit's symbol is also treated as White."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "white"
+    ]
+   }
+  ]
  },
  {
   "id": "SD60-002",
@@ -78909,7 +80524,7 @@
    "purple": 2,
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -78948,7 +80563,7 @@
    "purple": 1,
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [],
   "families": [],
   "text": "{{Mirage|Cost 3 ((Purple Core)(White Core))}}\nDuring Set (Opposing Attack Step)\nYour Life can't be reduced by attacks of opposing Spirits/Ultimates with one core on them.\n\n[LV1] (When Deployed)\nBy discarding a card from your Hand, draw a card.",
@@ -79020,12 +80635,19 @@
   "name_jp": "ガレット・レヴォ[バトルスピリッツミラージュ]",
   "type": "Nexus",
   "color": "purple",
+  "colors": [
+   "purple",
+   "white"
+  ],
   "cost": 5,
   "reduction": {
    "purple": 2,
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 0
@@ -79051,7 +80673,22 @@
    "{{gs|4}} [LV2] Flash - (Either Attack Step) (Once per turn, send four cores from this Nexus to the Void) Send two cores from an opposing Spirit/Ultimate to the Reserve. Or, return an opposing Spirit/Ultimate to the Hand."
   ],
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "CP"
+  "rcode": "CP",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "white"
+    ]
+   }
+  ]
  },
  {
   "id": "SD60-RV001",
@@ -79145,7 +80782,7 @@
   "bicon": [
    "8"
   ],
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones.",
   "rcode": "C",
   "effects": [
@@ -79162,6 +80799,9 @@
      "step": "MAIN"
     }
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -79205,12 +80845,19 @@
   "name_jp": "冥神機ヤヴン・ハール",
   "type": "Spirit",
   "color": "purple",
+  "colors": [
+   "purple",
+   "white"
+  ],
   "cost": 7,
   "reduction": {
    "purple": 3,
    "white": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -79519,7 +81166,7 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": null
@@ -79597,7 +81244,10 @@
   "reduction": {
    "white": 3
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 0
@@ -80034,6 +81684,10 @@
   "name_jp": "エヴァンゲリオン 局地仕様 仮設5号機",
   "type": "Spirit",
   "color": "green",
+  "colors": [
+   "green",
+   "red"
+  ],
   "cost": 5,
   "reduction": {
    "green": 1,
@@ -80041,6 +81695,9 @@
    "purple": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -80069,6 +81726,21 @@
   "rcode": "C",
   "collab": [
    "Evangelion"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "red"
+    ]
+   }
   ]
  },
  {
@@ -80077,9 +81749,16 @@
   "name_jp": "エヴァンゲリオン 試作零号機 -凍結中-",
   "type": "Spirit",
   "color": "purple",
+  "colors": [
+   "purple",
+   "yellow"
+  ],
   "cost": 0,
   "reduction": {},
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -80111,12 +81790,19 @@
   "name_jp": "エヴァンゲリオン 試作零号機 -ヤシマ作戦-",
   "type": "Spirit",
   "color": "purple",
+  "colors": [
+   "purple",
+   "yellow"
+  ],
   "cost": 3,
   "reduction": {
    "purple": 1,
    "red": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -80156,12 +81842,19 @@
   "name_jp": "エヴァンゲリオン 試作零号機（改）",
   "type": "Spirit",
   "color": "purple",
+  "colors": [
+   "purple",
+   "yellow"
+  ],
   "cost": 4,
   "reduction": {
    "purple": 2,
    "red": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -80248,7 +81941,7 @@
    "red": 2,
    "purple": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -80290,7 +81983,7 @@
    "purple": 2,
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -80327,6 +82020,10 @@
   "name_jp": "綾波レイ",
   "type": "Brave",
   "color": "purple",
+  "colors": [
+   "purple",
+   "yellow"
+  ],
   "cost": 3,
   "reduction": {
    "purple": 1
@@ -80368,12 +82065,19 @@
   "name_jp": "特務機関NERV",
   "type": "Nexus",
   "color": "purple",
+  "colors": [
+   "purple",
+   "red"
+  ],
   "cost": 4,
   "reduction": {
    "purple": 2,
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [],
   "families": [
    "NERV"
@@ -80399,6 +82103,10 @@
   "name_jp": "人類補完計画",
   "type": "Magic",
   "color": "purple",
+  "colors": [
+   "purple",
+   "red"
+  ],
   "cost": 4,
   "reduction": {
    "red": 1,
@@ -80479,6 +82187,14 @@
   "name_jp": "A.T.フィールド全開！",
   "type": "Magic",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow"
+  ],
   "cost": 4,
   "reduction": {
    "white": 2
@@ -80507,12 +82223,20 @@
   "name_jp": "葛城ミサト",
   "type": "Nexus",
   "color": "purple",
+  "colors": [
+   "purple",
+   "red"
+  ],
   "cost": 5,
   "reduction": {
    "red": 2,
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 2,
+  "symbolColors": [
+   "purple",
+   "red"
+  ],
   "levels": [
    {
     "cores": 0
@@ -80765,12 +82489,20 @@
   "name_jp": "創界神ガレット＆ヴァルト",
   "type": "Nexus",
   "color": "red",
+  "colors": [
+   "red",
+   "white"
+  ],
   "cost": 5,
   "reduction": {
    "white": 2,
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 2,
+  "symbolColors": [
+   "red",
+   "white"
+  ],
   "levels": [
    {
     "cores": 0
@@ -80826,7 +82558,7 @@
   "bicon": [
    "8"
   ],
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones.",
   "rcode": "C",
   "effects": [
@@ -80867,6 +82599,9 @@
     ],
     "raw": "[LV1][LV2] (Opposing Turn) When the opposing Hand increases via an opposing effect, for each card increased, the opponent discards a card from their Hand."
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -80877,7 +82612,10 @@
   "color": "red",
   "cost": 3,
   "reduction": {},
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [],
   "families": [
    "Proximate",
@@ -81004,7 +82742,8 @@
   "color": "red",
   "cost": 8,
   "reduction": {
-   "red": 4
+   "red": 4,
+   "ultimate": 1
   },
   "symbols": 1,
   "levels": [
@@ -81040,6 +82779,11 @@
   "name_jp": "トリニティスター",
   "type": "Magic",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "yellow"
+  ],
   "cost": 4,
   "reduction": {
    "red": 1,
@@ -81232,9 +82976,22 @@
   "fxComplete": true,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
-  "colors": [
-   "red",
-   "white"
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "white"
+    ]
+   }
   ]
  },
  {
@@ -81269,7 +83026,7 @@
   "image": "SD64-RV003.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "effects": [
@@ -81298,6 +83055,9 @@
     ],
     "raw": "[LV1][LV2][LV3] (When Attacks) This Spirit gains +3000 BP. While you control any Ultimate, also, this Spirit gains +3000 BP."
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -81332,7 +83092,7 @@
   "image": "SD64-RV004.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "effects": [
@@ -81375,6 +83135,9 @@
     "symbol": true,
     "color": true
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -81409,7 +83172,7 @@
   "image": "SD64-RV005.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "effects": [
@@ -81439,6 +83202,9 @@
     ],
     "raw": "[LV1][LV2][LV3] (When Battles) Destroy an opposing 3000 BP or less Spirit. If you control any Ultimate, also, draw a card."
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -81489,7 +83255,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [],
   "families": [
    "Incarnate"
@@ -81516,7 +83282,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -81556,7 +83322,7 @@
   "image": "SD64-RV009.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "magic": {
@@ -81592,7 +83358,10 @@
      "value": 1000
     }
    }
-  }
+  },
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
  },
  {
   "id": "SD64-RV010",
@@ -81613,7 +83382,7 @@
   "image": "SD64-RV010.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "magic": {
@@ -81637,7 +83406,10 @@
      }
     }
    ]
-  }
+  },
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
  },
  {
   "id": "SD64-X01",
@@ -81686,7 +83458,8 @@
   "color": "red",
   "cost": 5,
   "reduction": {
-   "red": 1
+   "red": 1,
+   "ultimate": 2
   },
   "symbols": 1,
   "levels": [
@@ -81728,7 +83501,8 @@
   "color": "purple",
   "cost": 3,
   "reduction": {
-   "purple": 1
+   "purple": 1,
+   "ultimate": 1
   },
   "symbols": 1,
   "levels": [
@@ -81766,7 +83540,8 @@
   "color": "purple",
   "cost": 6,
   "reduction": {
-   "purple": 1
+   "purple": 1,
+   "ultimate": 2
   },
   "symbols": 1,
   "levels": [
@@ -81805,7 +83580,8 @@
   "color": "green",
   "cost": 4,
   "reduction": {
-   "green": 1
+   "green": 1,
+   "ultimate": 1
   },
   "symbols": 1,
   "levels": [
@@ -81847,7 +83623,8 @@
   "color": "blue",
   "cost": 4,
   "reduction": {
-   "blue": 1
+   "blue": 1,
+   "ultimate": 2
   },
   "symbols": 1,
   "levels": [
@@ -81883,9 +83660,22 @@
   "name_jp": "辺獄の四塔",
   "type": "Nexus",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow"
+  ],
   "cost": 3,
-  "reduction": {},
-  "symbols": 0,
+  "reduction": {
+   "ultimate": 2
+  },
+  "symbols": 1,
+  "symbolColors": [
+   "ultimate"
+  ],
   "levels": [
    {
     "cores": 1
@@ -81956,8 +83746,14 @@
   "name_jp": "バーゴイル",
   "type": "Ultimate",
   "color": "green",
+  "colors": [
+   "green",
+   "red"
+  ],
   "cost": 3,
-  "reduction": {},
+  "reduction": {
+   "ultimate": 1
+  },
   "symbols": 1,
   "levels": [
    {
@@ -81978,7 +83774,7 @@
   "image": "SD65-RV001.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified; Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "effects": [
@@ -82012,7 +83808,10 @@
   ],
   "summonIf": {
    "lifeGe": 2
-  }
+  },
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
  },
  {
   "id": "SD65-RV002",
@@ -82021,7 +83820,9 @@
   "type": "Magic",
   "color": "red",
   "cost": 4,
-  "reduction": {},
+  "reduction": {
+   "ultimate": 2
+  },
   "symbols": 0,
   "levels": [],
   "families": [
@@ -82031,7 +83832,7 @@
   "image": "SD65-RV002.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "magic": {
@@ -82069,7 +83870,10 @@
      "value": 2000
     }
    }
-  }
+  },
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
  },
  {
   "id": "SD65-RV003",
@@ -82080,7 +83884,7 @@
   "cost": 5,
   "reduction": {
    "red": 2,
-   "ultimate": 1
+   "ultimate": 2
   },
   "symbols": 0,
   "levels": [],
@@ -82160,9 +83964,10 @@
   "color": "red",
   "cost": 8,
   "reduction": {
-   "red": 1
+   "red": 1,
+   "ultimate": 5
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -82203,7 +84008,8 @@
   "color": "purple",
   "cost": 4,
   "reduction": {
-   "purple": 1
+   "purple": 1,
+   "ultimate": 2
   },
   "symbols": 1,
   "levels": [
@@ -82246,7 +84052,8 @@
   "color": "green",
   "cost": 7,
   "reduction": {
-   "green": 1
+   "green": 1,
+   "ultimate": 3
   },
   "symbols": 1,
   "levels": [
@@ -82289,7 +84096,8 @@
   "color": "blue",
   "cost": 6,
   "reduction": {
-   "blue": 1
+   "blue": 1,
+   "ultimate": 2
   },
   "symbols": 1,
   "levels": [
@@ -82611,7 +84419,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -82642,7 +84450,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [],
   "families": [
    "Scarlet Flame"
@@ -82890,7 +84698,7 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones.",
   "rcode": "C",
   "effects": [
@@ -82933,6 +84741,9 @@
   ],
   "mechanics": [
    "Awaken"
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -82943,7 +84754,7 @@
   "color": "red",
   "cost": 2,
   "reduction": {
-   "red": 2
+   "red": 1
   },
   "symbols": 0,
   "levels": [],
@@ -82972,9 +84783,12 @@
     }
    }
   },
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Reprint of BS02-088 (same name and stats), added v0.210.0 from the official product list.",
-  "rcode": "C"
+  "rcode": "C",
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
  },
  {
   "id": "SD66-RV005",
@@ -82984,7 +84798,7 @@
   "color": "red",
   "cost": 7,
   "reduction": {
-   "red": 2
+   "red": 3
   },
   "symbols": 0,
   "levels": [],
@@ -83021,9 +84835,12 @@
     }
    }
   },
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Reprint of BS02-091 (same name and stats), added v0.210.0 from the official product list.",
-  "rcode": "R"
+  "rcode": "R",
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
  },
  {
   "id": "SD66-X01",
@@ -83075,7 +84892,10 @@
   "type": "Ultimate",
   "color": "purple",
   "cost": 7,
-  "reduction": {},
+  "reduction": {
+   "all": 2,
+   "ultimate": 2
+  },
   "symbols": 1,
   "levels": [
    {
@@ -83116,7 +84936,8 @@
   "color": "green",
   "cost": 4,
   "reduction": {
-   "green": 1
+   "green": 1,
+   "ultimate": 1
   },
   "symbols": 1,
   "levels": [
@@ -83154,7 +84975,10 @@
   "type": "Ultimate",
   "color": "white",
   "cost": 4,
-  "reduction": {},
+  "reduction": {
+   "all": 1,
+   "ultimate": 2
+  },
   "symbols": 1,
   "levels": [
    {
@@ -83194,7 +85018,9 @@
   "type": "Ultimate",
   "color": "yellow",
   "cost": 2,
-  "reduction": {},
+  "reduction": {
+   "all": 1
+  },
   "symbols": 1,
   "levels": [
    {
@@ -83233,8 +85059,18 @@
   "name_jp": "アルティメット・ムゲンドラゴン・コズモ",
   "type": "Ultimate",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow"
+  ],
   "cost": 5,
-  "reduction": {},
+  "reduction": {
+   "ultimate": 3
+  },
   "symbols": 1,
   "levels": [
    {
@@ -83271,8 +85107,13 @@
   "type": "Nexus",
   "color": "blue",
   "cost": 3,
-  "reduction": {},
-  "symbols": 0,
+  "reduction": {
+   "all": 1
+  },
+  "symbols": 1,
+  "symbolColors": [
+   "ultimate"
+  ],
   "levels": [
    {
     "cores": 1
@@ -83299,9 +85140,23 @@
   "name_jp": "宇宙ステーション・キラボシ",
   "type": "Nexus",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow"
+  ],
   "cost": 3,
-  "reduction": {},
-  "symbols": 0,
+  "reduction": {
+   "all": 1,
+   "ultimate": 1
+  },
+  "symbols": 1,
+  "symbolColors": [
+   "ultimate"
+  ],
   "levels": [],
   "families": [
    "Incarnate"
@@ -83325,7 +85180,10 @@
   "type": "Magic",
   "color": "red",
   "cost": 4,
-  "reduction": {},
+  "reduction": {
+   "all": 1,
+   "ultimate": 1
+  },
   "symbols": 0,
   "levels": [],
   "families": [
@@ -83362,7 +85220,10 @@
   "type": "Ultimate",
   "color": "red",
   "cost": 6,
-  "reduction": {},
+  "reduction": {
+   "all": 1,
+   "ultimate": 3
+  },
   "symbols": 1,
   "levels": [
    {
@@ -83399,6 +85260,7 @@
   "color": "red",
   "cost": 2,
   "reduction": {
+   "all": 1,
    "ultimate": 1
   },
   "symbols": 1,
@@ -83484,7 +85346,9 @@
   "type": "Spirit",
   "color": "green",
   "cost": 3,
-  "reduction": {},
+  "reduction": {
+   "ultimate": 1
+  },
   "symbols": 1,
   "levels": [
    {
@@ -83503,7 +85367,7 @@
   "image": "SD67-RV002.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "effects": [
@@ -83528,6 +85392,9 @@
   "highSpeed": true,
   "mechanics": [
    "High Speed"
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -83537,7 +85404,10 @@
   "type": "Spirit",
   "color": "white",
   "cost": 1,
-  "reduction": {},
+  "reduction": {
+   "all": 1,
+   "ultimate": 1
+  },
   "symbols": 1,
   "levels": [
    {
@@ -83556,7 +85426,7 @@
   "image": "SD67-RV003.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "effects": [
@@ -83581,6 +85451,9 @@
     ],
     "raw": "[LV1][LV2] (When Blocks) This Spirit gains +3000 BP. Also, if your Life is at three or less, this Spirit gains +3000 BP."
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -83635,7 +85508,10 @@
   "type": "Spirit",
   "color": "blue",
   "cost": 4,
-  "reduction": {},
+  "reduction": {
+   "all": 1,
+   "ultimate": 2
+  },
   "symbols": 1,
   "levels": [
    {
@@ -83702,7 +85578,10 @@
   "type": "Magic",
   "color": "red",
   "cost": 7,
-  "reduction": {},
+  "reduction": {
+   "all": 1,
+   "ultimate": 2
+  },
   "symbols": 0,
   "levels": [],
   "families": [
@@ -83712,7 +85591,7 @@
   "image": "SD67-RV006.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "magic": {
@@ -83742,7 +85621,10 @@
      ]
     }
    ]
-  }
+  },
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
  },
  {
   "id": "SD67-X01",
@@ -83752,7 +85634,8 @@
   "color": "red",
   "cost": 8,
   "reduction": {
-   "red": 1
+   "red": 1,
+   "ultimate": 3
   },
   "symbols": 1,
   "levels": [
@@ -83833,6 +85716,7 @@
   "color": "red",
   "cost": 3,
   "reduction": {
+   "god": 1,
    "red": 1
   },
   "symbols": 1,
@@ -83870,6 +85754,7 @@
   "color": "red",
   "cost": 4,
   "reduction": {
+   "god": 1,
    "red": 2
   },
   "symbols": 1,
@@ -83907,6 +85792,7 @@
   "color": "red",
   "cost": 5,
   "reduction": {
+   "god": 1,
    "red": 2
   },
   "symbols": 1,
@@ -84045,7 +85931,7 @@
    "yellow": 1,
    "blue": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -84074,7 +85960,7 @@
   "reduction": {
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -84143,7 +86029,7 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones.",
   "rcode": "C",
   "effects": [
@@ -84166,6 +86052,9 @@
     ],
     "raw": "[LV1][LV2][LV3] (When Attacks) Draw a card, and destroy an opposing 3000 BP or less Spirit."
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -84359,9 +86248,10 @@
   "color": "red",
   "cost": 8,
   "reduction": {
+   "god": 1,
    "red": 3
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -84402,6 +86292,7 @@
   "color": "red",
   "cost": 3,
   "reduction": {
+   "god": 1,
    "red": 1
   },
   "symbols": 1,
@@ -84438,6 +86329,7 @@
   "color": "red",
   "cost": 3,
   "reduction": {
+   "god": 1,
    "red": 1
   },
   "symbols": 1,
@@ -84475,6 +86367,7 @@
   "color": "red",
   "cost": 5,
   "reduction": {
+   "god": 1,
    "red": 2
   },
   "symbols": 1,
@@ -84516,6 +86409,7 @@
   "color": "red",
   "cost": 7,
   "reduction": {
+   "god": 1,
    "red": 3
   },
   "symbols": 1,
@@ -84556,6 +86450,7 @@
   "color": "red",
   "cost": 3,
   "reduction": {
+   "god": 1,
    "red": 1
   },
   "symbols": 0,
@@ -84593,6 +86488,7 @@
   "color": "red",
   "cost": 4,
   "reduction": {
+   "god": 1,
    "red": 2
   },
   "symbols": 0,
@@ -84804,9 +86700,10 @@
   "color": "red",
   "cost": 8,
   "reduction": {
+   "god": 1,
    "red": 3
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -84847,9 +86744,10 @@
   "color": "red",
   "cost": 4,
   "reduction": {
+   "god": 1,
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -84882,11 +86780,18 @@
   "name_jp": "オルフェウス",
   "type": "Spirit",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red"
+  ],
   "cost": 4,
   "reduction": {
    "blue": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -85020,12 +86925,19 @@
   "name_jp": "イオ",
   "type": "Spirit",
   "color": "blue",
+  "colors": [
+   "blue",
+   "green"
+  ],
   "cost": 4,
   "reduction": {
    "blue": 2,
    "green": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -85059,12 +86971,19 @@
   "name_jp": "イシス",
   "type": "Spirit",
   "color": "blue",
+  "colors": [
+   "blue",
+   "green"
+  ],
   "cost": 5,
   "reduction": {
    "blue": 2,
    "green": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -85212,12 +87131,19 @@
   "name_jp": "ヘルメス",
   "type": "Spirit",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red"
+  ],
   "cost": 5,
   "reduction": {
    "blue": 2,
    "red": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -85251,12 +87177,19 @@
   "name_jp": "トリスメギストス",
   "type": "Spirit",
   "color": "blue",
+  "colors": [
+   "blue",
+   "red"
+  ],
   "cost": 7,
   "reduction": {
    "blue": 3,
    "red": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -85294,7 +87227,7 @@
   "reduction": {
    "blue": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -85326,7 +87259,7 @@
   "reduction": {
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [],
   "families": [
    "S.E.E.S.",
@@ -85424,12 +87357,19 @@
   "name_jp": "［死神］タナトス",
   "type": "Spirit",
   "color": "blue",
+  "colors": [
+   "blue",
+   "purple"
+  ],
   "cost": 8,
   "reduction": {
    "blue": 3,
    "purple": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -85803,7 +87743,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -85882,7 +87822,7 @@
   "reduction": {
    "purple": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -85918,7 +87858,7 @@
   "reduction": {
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -85954,7 +87894,7 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -85990,7 +87930,7 @@
   "reduction": {
    "yellow": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -86026,7 +87966,7 @@
   "reduction": {
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -86380,7 +88320,8 @@
     "colors": [
      "yellow"
     ],
-    "color": true
+    "color": true,
+    "symbol": true
    }
   ]
  },
@@ -86629,7 +88570,7 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -87465,7 +89406,7 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -87501,7 +89442,7 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -87944,7 +89885,7 @@
   "reduction": {
    "red": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -88752,7 +90693,11 @@
    "red": 2,
    "white": 2
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "purple",
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -88813,7 +90758,7 @@
   "reduction": {
    "red": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -88902,7 +90847,7 @@
    "green": 1,
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -89284,7 +91229,7 @@
    "blue": 2,
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -90007,7 +91952,7 @@
   "reduction": {
    "red": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -90198,6 +92143,9 @@
    "red": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -90251,6 +92199,9 @@
   "cost": 2,
   "reduction": {},
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -90500,7 +92451,11 @@
    "red": 3,
    "green": 3
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "green",
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -90559,6 +92514,9 @@
    "god": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "god"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -90617,7 +92575,7 @@
   "reduction": {
    "god": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0
@@ -90673,7 +92631,10 @@
    "yellow": 1,
    "blue": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "god"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -91005,6 +92966,10 @@
    "purple": 3
   },
   "symbols": 2,
+  "symbolColors": [
+   "purple",
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -91055,6 +93020,10 @@
    "white": 3
   },
   "symbols": 2,
+  "symbolColors": [
+   "red",
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -91105,6 +93074,10 @@
    "green": 3
   },
   "symbols": 2,
+  "symbolColors": [
+   "green",
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -91155,6 +93128,10 @@
    "blue": 3
   },
   "symbols": 2,
+  "symbolColors": [
+   "blue",
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -91205,6 +93182,10 @@
    "yellow": 3
   },
   "symbols": 2,
+  "symbolColors": [
+   "red",
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -91253,7 +93234,7 @@
   "reduction": {
    "red": 6
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -91644,7 +93625,11 @@
    "red": 2,
    "white": 2
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "red",
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -91729,7 +93714,7 @@
   "reduction": {
    "yellow": 3
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -92426,7 +94411,15 @@
    "yellow": 1,
    "blue": 1
   },
-  "symbols": 1,
+  "symbols": 6,
+  "symbolColors": [
+   "blue",
+   "green",
+   "purple",
+   "red",
+   "white",
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -92596,6 +94589,9 @@
    "yellow": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -92643,6 +94639,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -92780,7 +94779,7 @@
   "reduction": {
    "red": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -92820,7 +94819,7 @@
   "reduction": {
    "blue": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -92904,7 +94903,7 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -92940,7 +94939,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -93030,6 +95029,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,

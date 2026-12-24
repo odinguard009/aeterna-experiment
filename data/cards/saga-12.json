@@ -4398,11 +4398,18 @@
   "name_jp": "宇宙大海晶ヴァルダルム",
   "type": "Spirit",
   "color": "blue",
+  "colors": [
+   "blue",
+   "purple"
+  ],
   "cost": 8,
   "reduction": {
    "blue": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -4551,7 +4558,7 @@
    "red": 1,
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -4573,10 +4580,6 @@
   "mechanics": [
    "Mirage"
   ],
-  "colors": [
-   "red",
-   "white"
-  ],
   "fxComplete": false,
   "residual": [
    "{{Mirage|Cost 2 ()}} During Set (Either Attack Step) When opposing White/Blue Spirits would refresh, you can destroy one of such 12000 BP or less Spirits, and the destroyed Spirit doesn't refresh. This effect can't be prevented by opposing effects."
@@ -4585,7 +4588,23 @@
   "bicon": [
    "8"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "white"
+    ]
+   }
+  ]
  },
  {
   "id": "BS57-002",
@@ -5547,10 +5566,6 @@
   "mechanics": [
    "Mirage"
   ],
-  "colors": [
-   "green",
-   "yellow"
-  ],
   "fxComplete": false,
   "residual": [
    "{{Mirage|Cost 3 ()}} During Set Once per turn, when your Green-only Spirits are destroyed by the opponent, put a core from the Void to your Spirit/Reserve."
@@ -5559,7 +5574,23 @@
   "bicon": [
    "8"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "yellow"
+    ]
+   }
+  ]
  },
  {
   "id": "BS57-022",
@@ -5919,10 +5950,6 @@
   "mechanics": [
    "Mirage"
   ],
-  "colors": [
-   "white",
-   "red"
-  ],
   "fxComplete": false,
   "residual": [
    "{{Mirage|Cost 3 ()}} During Set (Opposing Attack Step) Your Life can only be reduced by a total of one by the attacks of opposing Cost 4 or less Spirits/Ultimates per turn."
@@ -5931,7 +5958,23 @@
   "bicon": [
    "8"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "red"
+    ]
+   }
+  ]
  },
  {
   "id": "BS57-029",
@@ -6562,10 +6605,6 @@
   "image": "BS57 042.png",
   "block": "57",
   "saga": 12,
-  "colors": [
-   "yellow",
-   "green"
-  ],
   "fxComplete": false,
   "residual": [
    "This card is also treated as a Magic card.",
@@ -6575,7 +6614,24 @@
   "bicon": [
    "8"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "green"
+    ]
+   }
+  ]
  },
  {
   "id": "BS57-044",
@@ -6786,10 +6842,6 @@
   "image": "BS57 048.png",
   "block": "57",
   "saga": 12,
-  "colors": [
-   "blue",
-   "purple"
-  ],
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. LEAVES + SELF_TO_HAND (the Spirit returns from the Standby wait; schema 341).",
   "bicon": [
@@ -6810,6 +6862,20 @@
      {
       "do": "SELF_TO_HAND"
      }
+    ]
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "purple"
     ]
    }
   ]
@@ -7255,7 +7321,7 @@
    "white": 4,
    "ultimate": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -7512,7 +7578,7 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [],
   "families": [
    "Proximate",
@@ -7813,12 +7879,19 @@
   "name_jp": "パイレーツミラージュ",
   "type": "Nexus",
   "color": "blue",
+  "colors": [
+   "blue",
+   "purple"
+  ],
   "cost": 4,
   "reduction": {
    "blue": 2,
    "purple": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 0
@@ -7845,7 +7918,22 @@
   "bicon": [
    "8"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "purple"
+    ]
+   }
+  ]
  },
  {
   "id": "BS57-073",
@@ -8274,7 +8362,7 @@
   "reduction": {
    "purple": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -8321,7 +8409,7 @@
   "reduction": {
    "white": 4
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -8366,7 +8454,7 @@
   "reduction": {
    "yellow": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -9300,10 +9388,6 @@
   "mechanics": [
    "Mirage"
   ],
-  "colors": [
-   "red",
-   "green"
-  ],
   "mirage": {
    "cost": 4
   },
@@ -9318,6 +9402,20 @@
      }
     ],
     "raw": "{{Mirage|Cost 4 ( (Red Core) (Red Core) (Green Core))}} During Set (When Set) Destroy an opposing Nexus, and when destroys, draw a card."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "green"
+    ]
    }
   ],
   "fxComplete": true,
@@ -9430,10 +9528,6 @@
   "image": "BS58 003.png",
   "block": "58",
   "saga": 12,
-  "colors": [
-   "red",
-   "white"
-  ],
   "fxComplete": false,
   "residual": [
    "[LV1][LV2][LV3] (Your Attack Step) Every Red “Proximate”/“Astroblazer” family Spirit you control gains +4000 BP. While you have a Mirage set, change the \"+4000 BP” text of this effect to “+8000 BP”.",
@@ -9443,7 +9537,24 @@
   "bicon": [
    "8"
   ],
-  "rcode": "M"
+  "rcode": "M",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "white"
+    ]
+   }
+  ]
  },
  {
   "id": "BS58-004",
@@ -9958,7 +10069,7 @@
    "Astroblazer",
    "Evil Shadow"
   ],
-  "text": "[LV1][LV2] (When Summoned)\nDraw a card.\n{{Rush|White}}\n(While you have White symbols, the following effect activates next)\n: For each two cards in the opposing Hand, put a core from the Void to this Spirit. This Rush can only be used once per turn.\n\n[LV2] (When Attacks)\nDestroy an opposing Spirit with two cores or less on it.",
+  "text": "[LV1][LV2] (When Summoned)\nDraw a card.\n{{Rush|White}}\n(While you have White symbols, the following effect activates next) White + White: For each two cards in the opposing Hand, put a core from the Void to this Spirit. This Rush can only be used once per turn.\n\n[LV2] (When Attacks)\nDestroy an opposing Spirit with two cores or less on it.",
   "image": null,
   "block": "58",
   "saga": 12,
@@ -9978,7 +10089,7 @@
       "n": 1
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Draw a card. {{Rush|White}} (While you have White symbols, the following effect activates next) : For each two cards in the opposing Hand, put a core from the Void to this Spirit. This Rush can only be used once per turn."
+    "raw": "[LV1][LV2] (When Summoned) Draw a card. {{Rush|White}} (While you have White symbols, the following effect activates next) White + White: For each two cards in the opposing Hand, put a core from the Void to this Spirit. This Rush can only be used once per turn."
    },
    {
     "trigger": "SUMMONED",
@@ -9994,11 +10105,14 @@
       "to": "self",
       "perOppHandPairs": true,
       "if": {
-       "hasSymbol": "white"
+       "hasSymbol": [
+        "white",
+        "white"
+       ]
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Draw a card. {{Rush|White}} (While you have White symbols, the following effect activates next) : For each two cards in the opposing Hand, put a core from the Void to this Spirit. This Rush can only be used once per turn."
+    "raw": "[LV1][LV2] (When Summoned) Draw a card. {{Rush|White}} (While you have White symbols, the following effect activates next) White + White: For each two cards in the opposing Hand, put a core from the Void to this Spirit. This Rush can only be used once per turn."
    },
    {
     "trigger": "ATTACKS",
@@ -10027,12 +10141,19 @@
   "name_jp": "バル・マスケ 辺境伯 宇宙海賊のザイツ",
   "type": "Spirit",
   "color": "purple",
+  "colors": [
+   "purple",
+   "blue"
+  ],
   "cost": 5,
   "reduction": {
    "purple": 2,
    "blue": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -10227,10 +10348,6 @@
   "image": "BS58 019.png",
   "block": "58",
   "saga": 12,
-  "colors": [
-   "green",
-   "yellow"
-  ],
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. LEAVES + SELF_TO_HAND, then exhaust if a Mirage is set (mirageSet condition, schema 341).",
   "bicon": [
@@ -10261,6 +10378,20 @@
      }
     ],
     "raw": "[LV2] When this Spirit would leave the Field due to an opposing effect, you can return it to the Hand. When you've done so, if you have a Mirage set, exhaust an opposing Spirit."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "yellow"
+    ]
    }
   ]
  },
@@ -10352,10 +10483,6 @@
   "image": "BS58 021.png",
   "block": "58",
   "saga": 12,
-  "colors": [
-   "green",
-   "red"
-  ],
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
   "bicon": [
@@ -10389,6 +10516,20 @@
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) Put a core from the Void each to your Reserve and a Red/Green \"Astroblazer\" family Spirit you control."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "red"
+    ]
    }
   ]
  },
@@ -10506,7 +10647,7 @@
    "Proximate",
    "Blade Beast"
   ],
-  "text": "[LV1][LV2] (When Attacks)\nBanish up to five cards from your Trash or the opposing Trash.\n{{Rush|Red}}\n(While you have a Red symbol, the following effect activate next)\n: Draw a card.\n: Destroy an opposing Nexus.",
+  "text": "[LV1][LV2] (When Attacks)\nBanish up to five cards from your Trash or the opposing Trash.\n{{Rush|Red}}\n(While you have a Red symbol, the following effect activate next) Red: Draw a card. Red + Red: Destroy an opposing Nexus.",
   "image": "BS58 024 - Copia.png",
   "block": "58",
   "saga": 12,
@@ -10542,11 +10683,14 @@
       "do": "DESTROY",
       "nexus": true,
       "if": {
-       "hasSymbol": "red"
+       "hasSymbol": [
+        "red",
+        "red"
+       ]
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Attacks) Banish up to five cards from your Trash or the opposing Trash. {{Rush|Red}} (While you have a Red symbol, the following effect activate next) : Draw a card. : Destroy an opposing Nexus."
+    "raw": "[LV1][LV2] (When Attacks) Banish up to five cards from your Trash or the opposing Trash. {{Rush|Red}} (While you have a Red symbol, the following effect activate next) Red: Draw a card. Red + Red: Destroy an opposing Nexus."
    }
   ]
  },
@@ -10706,10 +10850,6 @@
   "mechanics": [
    "Whirlwind"
   ],
-  "colors": [
-   "green",
-   "yellow"
-  ],
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -10768,6 +10908,20 @@
      }
     ],
     "raw": "[LV2] {{ww|2}} (When Attacks) Heavy exhaust two opposing Spirits/Ultimates. heb"
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "yellow"
+    ]
    }
   ],
   "fxComplete": true,
@@ -12757,6 +12911,10 @@
    "red": 1
   },
   "symbols": 2,
+  "symbolColors": [
+   "green",
+   "red"
+  ],
   "levels": [
    {
     "cores": 0
@@ -12908,6 +13066,10 @@
   "name_jp": "星と獣の創界石",
   "type": "Nexus",
   "color": "red",
+  "colors": [
+   "red",
+   "green"
+  ],
   "cost": 3,
   "reduction": {
    "red": 1,
@@ -12956,6 +13118,10 @@
   "name_jp": "騎士と機械の創界石",
   "type": "Nexus",
   "color": "white",
+  "colors": [
+   "white",
+   "purple"
+  ],
   "cost": 3,
   "reduction": {
    "white": 1,
@@ -13293,7 +13459,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "Flash\nReturn an opposing Spirit/Nexus to the Hand.\n{{Rush|Purple}}\n(While you have Purple symbols, the following effects activates next)\n: Draw a card.\n: Destroy an opposing Ultimate with three cores or more on it.",
+  "text": "Flash\nReturn an opposing Spirit/Nexus to the Hand.\n{{Rush|Purple}}\n(While you have Purple symbols, the following effects activates next) Purple: Draw a card. Purple + Purple: Destroy an opposing Ultimate with three cores or more on it.",
   "image": "BS58 079.png",
   "block": "58",
   "saga": 12,
@@ -13329,7 +13495,10 @@
      "ultimate": true,
      "ultCoresGe": 3,
      "if": {
-      "hasSymbol": "purple"
+      "hasSymbol": [
+       "purple",
+       "purple"
+      ]
      }
     }
    ]
@@ -13517,7 +13686,7 @@
   "reduction": {
    "purple": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -13564,7 +13733,7 @@
   "reduction": {
    "white": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -14558,7 +14727,7 @@
    "Proximate",
    "Astral Dragon"
   ],
-  "text": "[LV2][LV3] Ultra Clash (When Attacks)\nOpposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects.\n{{Rush|Red/Green}}\n(While you have Red/Green symbols, the following effect activates next)\n: This Spirit gains +5000 BP.\n: If this is the first attack of your turn, this Spirit refreshes.",
+  "text": "[LV2][LV3] Ultra Clash (When Attacks)\nOpposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects.\n{{Rush|Red/Green}}\n(While you have Red/Green symbols, the following effect activates next) Red + Red: This Spirit gains +5000 BP. Green + Green: If this is the first attack of your turn, this Spirit refreshes.",
   "image": "BS59 001.png",
   "block": "59",
   "saga": 12,
@@ -14588,7 +14757,7 @@
       "if": {
        "hasSymbol": [
         "red",
-        "green"
+        "red"
        ]
       }
      },
@@ -14596,14 +14765,14 @@
       "do": "REFRESH",
       "if": {
        "hasSymbol": [
-        "red",
+        "green",
         "green"
        ],
        "firstBattle": true
       }
      }
     ],
-    "raw": "[LV2][LV3] Ultra Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects. {{Rush|Red/Green}} (While you have Red/Green symbols, the following effect activates next) : This Spirit gains +5000 BP. : If this is the first attack of your turn, this Spirit refreshes."
+    "raw": "[LV2][LV3] Ultra Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects. {{Rush|Red/Green}} (While you have Red/Green symbols, the following effect activates next) Red + Red: This Spirit gains +5000 BP. Green + Green: If this is the first attack of your turn, this Spirit refreshes."
    }
   ]
  },
@@ -15811,7 +15980,7 @@
    "Astroblazer",
    "Blade Beast"
   ],
-  "text": "Main - {{Accel|Cost 3 ( (Green Core))}}\nPut a core from the Void to your Reserve. After this effect resolves, put this card face-up onto your Removed Zone.\n\n[LV1][LV2][LV3] (When Attacks)\nReturn two opposing exhausted Spirits to the deckbottom.\n{{Rush|Red}}\n(While you have a Red symbol, the following effect activates next)\n: Destroy two opposing 12000 BP or less Spirits.",
+  "text": "Main - {{Accel|Cost 3 ( (Green Core))}}\nPut a core from the Void to your Reserve. After this effect resolves, put this card face-up onto your Removed Zone.\n\n[LV1][LV2][LV3] (When Attacks)\nReturn two opposing exhausted Spirits to the deckbottom.\n{{Rush|Red}}\n(While you have a Red symbol, the following effect activates next) Red + Red: Destroy two opposing 12000 BP or less Spirits.",
   "image": "BS59 026.png",
   "block": "59",
   "saga": 12,
@@ -15860,18 +16029,24 @@
       "do": "DESTROY",
       "bpLe": 12000,
       "if": {
-       "hasSymbol": "red"
+       "hasSymbol": [
+        "red",
+        "red"
+       ]
       }
      },
      {
       "do": "DESTROY",
       "bpLe": 12000,
       "if": {
-       "hasSymbol": "red"
+       "hasSymbol": [
+        "red",
+        "red"
+       ]
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) Return two opposing exhausted Spirits to the deckbottom. {{Rush|Red}} (While you have a Red symbol, the following effect activates next) : Destroy two opposing 12000 BP or less Spirits."
+    "raw": "[LV1][LV2][LV3] (When Attacks) Return two opposing exhausted Spirits to the deckbottom. {{Rush|Red}} (While you have a Red symbol, the following effect activates next) Red + Red: Destroy two opposing 12000 BP or less Spirits."
    }
   ],
   "fxComplete": true,
@@ -16505,10 +16680,6 @@
   "mechanics": [
    "Mirage"
   ],
-  "colors": [
-   "yellow",
-   "green"
-  ],
   "fxComplete": false,
   "residual": [
    "{{Mirage|Cost 3 ()}} During Set (Your Turn) While you control any Green/Yellow “Oracle”-named Spirit, you can increase the number of cards drawn by your effects by +1."
@@ -16517,7 +16688,25 @@
   "bicon": [
    "8"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "green"
+    ]
+   }
+  ]
  },
  {
   "id": "BS59-039",
@@ -16864,7 +17053,7 @@
    "Proximate",
    "Hunter Beast"
   ],
-  "text": "[LV1][LV2][LV3][LV4] (When Summoned/Attacks)\nDuring this turn, give an opposing Spirit -3000 BP, and destroy it when its BP is brought to 0.\n{{Rush|Green}}\n(While you have Green symbols, the following effect activates next)\n: Put a core from the Void to this Spirit.",
+  "text": "[LV1][LV2][LV3][LV4] (When Summoned/Attacks)\nDuring this turn, give an opposing Spirit -3000 BP, and destroy it when its BP is brought to 0.\n{{Rush|Green}}\n(While you have Green symbols, the following effect activates next) Green + Green: Put a core from the Void to this Spirit.",
   "image": "BS59 045.png",
   "block": "59",
   "saga": 12,
@@ -16897,7 +17086,10 @@
       "n": 1,
       "to": "self",
       "if": {
-       "hasSymbol": "green"
+       "hasSymbol": [
+        "green",
+        "green"
+       ]
       }
      }
     ]
@@ -16921,7 +17113,10 @@
       "n": 1,
       "to": "self",
       "if": {
-       "hasSymbol": "green"
+       "hasSymbol": [
+        "green",
+        "green"
+       ]
       }
      }
     ]
@@ -17297,12 +17492,19 @@
   "name_jp": "宇宙海賊 鎖剣のソー・ジャルカ",
   "type": "Spirit",
   "color": "blue",
+  "colors": [
+   "blue",
+   "purple"
+  ],
   "cost": 5,
   "reduction": {
    "blue": 2,
    "purple": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -17625,12 +17827,20 @@
   "name_jp": "サンライズミラージュ",
   "type": "Nexus",
   "color": "red",
+  "colors": [
+   "red",
+   "green"
+  ],
   "cost": 4,
   "reduction": {
    "red": 1,
    "green": 1
   },
   "symbols": 2,
+  "symbolColors": [
+   "green",
+   "red"
+  ],
   "levels": [
    {
     "cores": 0
@@ -17664,12 +17874,20 @@
   "name_jp": "クリスタルミラージュ",
   "type": "Nexus",
   "color": "purple",
+  "colors": [
+   "purple",
+   "white"
+  ],
   "cost": 4,
   "reduction": {
    "purple": 1,
    "white": 1
   },
   "symbols": 2,
+  "symbolColors": [
+   "purple",
+   "white"
+  ],
   "levels": [
    {
     "cores": 0
@@ -17858,7 +18076,7 @@
   "reduction": {
    "blue": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [],
   "families": [
    "Chrownos"
@@ -17925,11 +18143,22 @@
   "name_jp": "ゾディアックミラージュ",
   "type": "Nexus",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 3,
   "reduction": {
    "red": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 0
@@ -18263,6 +18492,14 @@
   "name_jp": "オラクルX オーバーホイール・オブ・フォーチュン",
   "type": "Magic",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 4,
   "reduction": {
    "red": 1,
@@ -18372,7 +18609,7 @@
   "bicon": [
    "8"
   ],
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones.",
   "rcode": "CP",
   "effects": [
@@ -18435,6 +18672,9 @@
   ],
   "mechanics": [
    "Rush"
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -18787,7 +19027,7 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -18927,7 +19167,7 @@
   "reduction": {
    "red": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -18974,7 +19214,7 @@
   "reduction": {
    "green": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -19021,7 +19261,7 @@
   "reduction": {
    "blue": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -19538,6 +19778,14 @@
   "name_jp": "オラクル二十一柱 X ザ・ホイール・オブ・フォーチュン",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 5,
   "reduction": {
    "red": 1,
@@ -19548,6 +19796,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -19588,11 +19839,22 @@
   "name_jp": "創界神クロノス",
   "type": "Nexus",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 4,
   "reduction": {
    "blue": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 0
@@ -19674,6 +19936,14 @@
   "name_jp": "世界の救世主ヴィーナ",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 5,
   "reduction": {
    "red": 1,
@@ -19684,6 +19954,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -22129,7 +22402,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [],
   "families": [
    "Diva"
@@ -22162,7 +22435,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -22198,7 +22471,10 @@
   "reduction": {
    "yellow": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 0
@@ -22446,7 +22722,7 @@
   "reduction": {
    "yellow": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -23284,6 +23560,9 @@
    "purple": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -23326,6 +23605,23 @@
   "rcode": "C",
   "collab": [
    "Ultraman"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "colors": [
+     "purple",
+     "white"
+    ]
+   }
   ]
  },
  {
@@ -23725,6 +24021,9 @@
    "purple": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -23778,6 +24077,9 @@
    "purple": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -23922,7 +24224,7 @@
   "reduction": {
    "red": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -24255,6 +24557,9 @@
    "red": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -24304,7 +24609,10 @@
   "type": "Spirit",
   "color": "purple",
   "cost": 7,
-  "reduction": {},
+  "reduction": {
+   "purple": 3,
+   "red": 1
+  },
   "symbols": 1,
   "levels": [
    {
@@ -24415,6 +24723,9 @@
    "red": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -24617,6 +24928,9 @@
    "purple": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -24764,12 +25078,20 @@
   "name_jp": "特空機4号ウルトロイドゼロ",
   "type": "Spirit",
   "color": "white",
+  "colors": [
+   "white",
+   "purple"
+  ],
   "cost": 7,
   "reduction": {
    "white": 4,
    "purple": 1
   },
   "symbols": 2,
+  "symbolColors": [
+   "purple",
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -25013,6 +25335,9 @@
    "white": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -25048,6 +25373,21 @@
   "rcode": "C",
   "collab": [
    "Ultraman"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "white"
+    ]
+   }
   ]
  },
  {
@@ -25389,7 +25729,7 @@
    "purple": 1,
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -25435,7 +25775,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [],
   "families": [],
   "text": "{{Mirage|Cost 3 ( (Red Core) (Red Core))}}\nDuring Set (Your Attack Step)\nWhen opposing Spirits are destroyed, you can put two cores, besides (Soul Core), from your Trash to any \"New Generation\"-named Spirits you control.\n\nDuring Set Flash - (Your Attack Step)\nBy discarding this Mirage, refresh a \"New Generation\"-named Spirit you control.\n\n[LV1] (Your Attack Step)\nWhen your \"New Generation\"-named Spirit attacks, draw a card. This effect doesn't stack.",
@@ -25472,7 +25812,7 @@
    "purple": 1,
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [],
   "families": [],
   "text": "{{mirage|Cost 3 ( (Purple Core) (Red Core))}}\nDuring Set (Either Attack Step)\nWhen your \"Ultra Kaiju 2020\"-named Spirit would leave the Field due to the opponent, draw a card. Then, you can pay one cost to summon a Cost 8 or less \"Ultra Kaiju 2020\"-named Spirit card from your Hand/Removed Zone.\n\n[LV1] (Your Attack Step)\nWhile your \"Ultra Kaiju 2020\"-named Spirit is attacking, the opponent can't end the attack step with effects.",
@@ -25506,7 +25846,7 @@
   "reduction": {
    "white": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [],
   "families": [],
   "text": "{{Mirage|Cost 3 ( (White Core) (White Core)}}\nDuring Set (Your Attack Step)\nWhen your White \"Zett\"-named Spirit attacks, activate a (When Summoned) effect of any Cost 6 or less \"Special Aircraft\"-named Spirit you control.\n\n[LV1] (Opposing Attack Step)\nYour life can only be reduced by one per turn by attacks of opposing Cost 4 or less Spirits.",
@@ -25540,7 +25880,7 @@
   "reduction": {
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [],
   "families": [],
   "text": "{{Mirage|Cost 3 ( (Blue Core) (Blue Core))}}\nDuring Set (Your Attack Step)\nWhen your \"Tiga\"/\"Dyna\"/\"Gaia\"-named Spirit attacks, put a core from the Void to that Spirit.\n\n[LV1] (Your Attack Step)\nWhen your \"Tiga\"/\"Dyna\"/\"Gaia\"-named Spirit attacks, destroy an opposing Spirit with a cost equal or inferior to that Spirit's.",
@@ -25574,7 +25914,10 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 0
@@ -25622,7 +25965,10 @@
   "reduction": {
    "white": 3
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 0
@@ -25668,7 +26014,10 @@
   "reduction": {
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 0
@@ -25896,7 +26245,7 @@
   "color": "red",
   "cost": 11,
   "reduction": {},
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -26000,6 +26349,9 @@
    "purple": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -26042,6 +26394,22 @@
   "rcode": "X",
   "collab": [
    "Ultraman"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "colors": [
+     "purple"
+    ]
+   }
   ]
  },
  {
@@ -26104,7 +26472,7 @@
   "reduction": {
    "blue": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -26155,7 +26523,10 @@
   "reduction": {
    "blue": 3
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 0
@@ -26450,6 +26821,9 @@
    "green": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -26646,6 +27020,9 @@
    "white": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -26794,6 +27171,9 @@
    "purple": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -27143,6 +27523,9 @@
    "red": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -27192,6 +27575,9 @@
    "red": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -27287,6 +27673,9 @@
    "red": 4
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -27338,6 +27727,9 @@
    "white": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -27384,6 +27776,9 @@
    "red": 4
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -27432,6 +27827,9 @@
    "purple": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -27486,6 +27884,9 @@
    "purple": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -27540,6 +27941,9 @@
    "purple": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -28252,7 +28656,7 @@
   "reduction": {
    "purple": 6
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -28347,7 +28751,11 @@
   "reduction": {
    "red": 6
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "red",
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -28406,6 +28814,9 @@
    "blue": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -28465,6 +28876,9 @@
    "purple": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -28756,6 +29170,9 @@
    "yellow": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -28901,6 +29318,9 @@
    "yellow": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -28951,6 +29371,9 @@
    "yellow": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -28996,6 +29419,9 @@
    "yellow": 4
   },
   "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -29524,6 +29950,9 @@
    "purple": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -29580,6 +30009,9 @@
    "blue": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -29635,6 +30067,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -29786,6 +30221,9 @@
    "red": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -29844,6 +30282,9 @@
    "red": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -30718,7 +31159,7 @@
   "reduction": {
    "red": 6
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -31453,6 +31894,9 @@
    "yellow": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -31503,6 +31947,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -31556,6 +32003,9 @@
    "purple": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -31614,6 +32064,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -31671,7 +32124,7 @@
   "reduction": {
    "red": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -31922,7 +32375,10 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 0
@@ -31969,7 +32425,10 @@
   "color": "green",
   "cost": 2,
   "reduction": {},
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 0
@@ -32018,7 +32477,10 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 0
@@ -32171,6 +32633,9 @@
    "purple": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -32225,7 +32690,7 @@
   "reduction": {
    "white": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -32280,6 +32745,9 @@
    "purple": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -32328,7 +32796,10 @@
   "color": "red",
   "cost": 2,
   "reduction": {},
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 0
@@ -33039,6 +33510,9 @@
    "purple": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -33090,6 +33564,9 @@
    "purple": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -33240,6 +33717,9 @@
    "purple": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -33495,7 +33975,7 @@
   "reduction": {
    "purple": 6
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -33595,6 +34075,9 @@
    "red": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -33647,6 +34130,9 @@
    "red": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -33700,6 +34186,9 @@
   "cost": 9,
   "reduction": {},
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -33923,6 +34412,9 @@
   "cost": 3,
   "reduction": {},
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -34059,6 +34551,9 @@
   "cost": 6,
   "reduction": {},
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -34206,7 +34701,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -34301,7 +34796,7 @@
   "reduction": {
    "purple": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -34346,7 +34841,7 @@
    "purple": 2,
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -34390,7 +34885,7 @@
   "reduction": {
    "purple": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -34432,7 +34927,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -34474,7 +34969,7 @@
   "reduction": {
    "red": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [],
   "families": [
    "WILLE"
@@ -34556,7 +35051,7 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -34641,7 +35136,7 @@
    "purple": 2,
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -34762,12 +35257,19 @@
   "name_jp": "綾波レイ -制服-",
   "type": "Nexus",
   "color": "yellow",
+  "colors": [
+   "yellow",
+   "purple"
+  ],
   "cost": 4,
   "reduction": {
    "purple": 2,
    "red": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 0
@@ -34884,7 +35386,11 @@
   "reduction": {
    "purple": 3
   },
-  "symbols": 0,
+  "symbols": 2,
+  "symbolColors": [
+   "purple",
+   "purple"
+  ],
   "levels": [
    {
     "cores": 0
@@ -35245,7 +35751,7 @@
   "reduction": {
    "purple": 5
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -35296,7 +35802,11 @@
   "reduction": {
    "purple": 5
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "purple",
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -35348,7 +35858,7 @@
    "red": 1,
    "purple": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -35394,7 +35904,7 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -35440,7 +35950,10 @@
    "purple": 3,
    "red": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 0,
@@ -35490,7 +36003,7 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [],
   "families": [
    "NERV"
@@ -35525,6 +36038,9 @@
   "cost": 0,
   "reduction": {},
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -35570,6 +36086,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -35623,6 +36142,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -35660,6 +36182,21 @@
   "rcode": "C",
   "collab": [
    "Ultraman"
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "blue"
+    ]
+   }
   ]
  },
  {
@@ -35674,6 +36211,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -35727,6 +36267,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -35776,6 +36319,9 @@
    "blue": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -35829,6 +36375,9 @@
    "blue": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -35878,6 +36427,9 @@
    "purple": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -35935,6 +36487,9 @@
    "blue": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -36369,6 +36924,9 @@
    "white": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -36420,6 +36978,9 @@
    "purple": 4
   },
   "symbols": 1,
+  "symbolColors": [
+   "purple"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -37706,6 +38267,9 @@
    "white": 4
   },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -37759,6 +38323,9 @@
    "red": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -37812,6 +38379,9 @@
    "red": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -37861,6 +38431,9 @@
    "red": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -37914,7 +38487,10 @@
    "red": 1,
    "blue": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -37960,7 +38536,7 @@
   "reduction": {
    "white": 4
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -38006,7 +38582,11 @@
    "red": 2,
    "blue": 1
   },
-  "symbols": 0,
+  "symbols": 2,
+  "symbolColors": [
+   "blue",
+   "red"
+  ],
   "levels": [
    {
     "cores": 2
@@ -38049,7 +38629,7 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [],
   "families": [],
   "text": "{{Mirage|Cost 2 ( (Purple Core))}}\nDuring Set\nWhen cards are being banished from your deck, you can add a \"Thor\"-named card and an \"Infernal Lord\" & \"Fighting Spirit\" family card among them to your Hand, instead of banishing them.\n\n[LV1]\nWhen cards are banished from your deck, for each card banished, you can send a core from a single opposing Cost 4 or less Grandwalker Nexus to the Void.",
@@ -38083,7 +38663,7 @@
   "reduction": {
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -38121,7 +38701,11 @@
    "red": 2,
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 2,
+  "symbolColors": [
+   "blue",
+   "red"
+  ],
   "levels": [
    {
     "cores": 0
@@ -38172,7 +38756,10 @@
   "reduction": {
    "green": 3
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 0
@@ -38219,7 +38806,10 @@
   "reduction": {
    "white": 3
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 0
@@ -38440,7 +39030,11 @@
    "blue": 2,
    "purple": 1
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "blue",
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -38594,7 +39188,7 @@
   "reduction": {
    "green": 6
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -38697,6 +39291,9 @@
    "red": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "blue"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -38747,6 +39344,9 @@
   "cost": 2,
   "reduction": {},
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,

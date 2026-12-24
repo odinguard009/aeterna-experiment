@@ -119,7 +119,6 @@
    {
     "trigger": "ATTACKS",
     "lv": [
-     1,
      2,
      3
     ],
@@ -136,7 +135,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing Nexus. If this Spirit has (Soul Core)(Soul Core) on it, also, destroy an opposing 8000 BP or less Spirit/Ultimate."
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing Nexus. If this Spirit has (Soul Core)(Soul Core) on it, also, destroy an opposing 8000 BP or less Spirit/Ultimate."
    }
   ]
  },

@@ -449,18 +449,13 @@ html.layout-mobile .cd-split .art-thumb{width:clamp(96px,32vw,140px)}
 @keyframes coin-land-h{from{transform:translateY(-14px) rotateY(0)}to{transform:rotateY(1080deg)}}
 @keyframes coin-land-t{from{transform:translateY(-14px) rotateY(0)}to{transform:rotateY(1260deg)}}
 @media (prefers-reduced-motion:reduce){.coin-d.coin-q,.coin-d.coin-h{animation:none}.coin-d.coin-t{animation:none;transform:rotateY(180deg)}}
-.coin-btn-ic{display:inline-block;width:1.25em;height:1.25em;border-radius:50%;margin-right:.45em;vertical-align:-.25em;flex:none}
 /* no coloured "tip" on the slanted (parallelogram) housings: the inset left stripe showed as a green / red / colour triangle at the corner.
    Content and state stay; a selected or done item keeps a full thin outline instead of the stripe */
 .mk .drow{box-shadow:none;border-left:0;padding-left:10px}
 .mk .flv{box-shadow:none;border-left:0}
 .mk .toast{border-left:0}
-.mk .efi.run{box-shadow:0 0 0 1px var(--you)}
 .ae-eff{box-shadow:0 6px 18px #0008}.ae-eff.cpu{box-shadow:0 6px 18px #0008}
 .lore-item{box-shadow:inset 0 0 0 1px var(--ae-line)}
-.hm-cotd,.hm-deck{box-shadow:none}.hm-deck.on{box-shadow:inset 0 0 0 2px var(--you)}
-.gl-item{box-shadow:inset 0 0 0 1px var(--ae-line2)}
-.pg-list li{box-shadow:none}.pg-list li.done{box-shadow:inset 0 0 0 1px var(--you)}
 .dk-tile.on{box-shadow:inset 0 0 0 2px var(--you)}
 html.layout-pc .set-menu button[aria-current="true"]{box-shadow:inset 0 0 0 1px var(--you)}
 .rv-side.rv-you,.rv-side.rv-cpu{border-left:0}
@@ -477,7 +472,7 @@ body[data-view="view-deckbuilder"].mk .bugfab{display:none!important}
 [data-mode="light"] .mk .ring.low b{color:#7a5a00}[data-mode="light"] .mk .ring.ok b{color:#0f6038}[data-mode="light"] .mk .ring.bad b{color:#b3202b}
 /* one casing rule for every label (owner review): the first letter of each word is a capital, as on the other labels of the app;
    running text (descriptions, effect text, card text in a card button) keeps normal sentence case */
-.mk .chip,.mk .vc,.mk summary,.mk section.card>b,.mk .dbox b,.mk .dk-add b,.mk .opt b,#gl-list .card>b,.modal-btn,.btn-nav-small,.mk .btn,.mk .tile2 b,.mk .pip span,.mk .seg button,.glossary-pill,.modal-card-title{text-transform:capitalize}
+.mk .chip,.mk .vc,.mk summary,.mk section.card>b,.mk .dbox b,.mk .dk-add b,.mk .opt b,.modal-btn,.btn-nav-small,.mk .btn,.mk .tile2 b,.mk .pip span,.mk .seg button,.glossary-pill,.modal-card-title{text-transform:capitalize}
 #modal-actions .modal-btn.cardbtn,#modal-actions .modal-btn.cardbtn *{text-transform:none}
 /* text that fits its housing (owner review): the home / learn tiles carried 12 px labels in 70 px tiles; one size per group, scaled with the window */
 .mk .tile2{font-size:calc(clamp(13px,1.15vw,17px)*var(--t));min-height:72px}
@@ -512,7 +507,7 @@ html.layout-pc #view-lobby .herotop>.l{padding-top:clamp(18px,3.2cqw,46px)}
 /* top bar: the tools never wrap or squeeze; on a narrower window the theme switch shows only the active mode */
 .mk .nav{min-width:0}
 .mk .nav>*{flex:none}
-.mk .nav .ae-toggle,.mk .nav .seg{white-space:nowrap;flex-wrap:nowrap}
+.mk .nav .seg{white-space:nowrap;flex-wrap:nowrap}
 @container fr (min-width:701px) and (max-width:980px){.mk .nav{gap:4px;padding:0 12px}.mk .nv{padding:0 10px;letter-spacing:.08em}}
 .mk .nav .ibtn svg.ic{width:18px;height:18px;margin:0}
 @container fr (min-width:701px) and (max-width:880px){
@@ -705,7 +700,8 @@ html.layout-mobile .rs-decks{grid-template-columns:1fr;gap:6px}html.layout-mobil
 #action-modal .modal-box[data-kind="RESULT"] #modal-actions{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 #action-modal .modal-box[data-kind="RESULT"] #modal-actions .modal-btn.primary{grid-column:1/-1}
 #action-modal .modal-box[data-kind="RESULT"] #modal-actions .modal-btn{grid-column:span 3}   /* owner 2026-11-15 (PF8 f): Rematch full width, Change Deck + Main Menu, then a quiet row of extras */
-#action-modal .modal-box[data-kind="RESULT"] #modal-actions .modal-btn.rs-sec{grid-column:span 2;min-height:30px;padding:4px 6px;font-size:calc(11px*var(--t,1));font-weight:600;background:transparent;box-shadow:inset 0 0 0 1px var(--ae-line2,#ffffff22);opacity:.85}
+#action-modal .modal-box[data-kind="RESULT"] #modal-actions .modal-btn.rs-half{grid-column:span 3!important}
+#action-modal .modal-box[data-kind="RESULT"] #modal-actions .modal-btn.rs-sec{grid-column:span 2;min-height:36px;padding:4px 6px;white-space:nowrap;font-size:calc(11px*var(--t,1));font-weight:600;background:transparent;box-shadow:inset 0 0 0 1px var(--ae-line2,#ffffff22);opacity:.85}
 #rs-reopen{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:95;min-width:180px;width:auto}
 .rs-dl-n{margin:0 0 6px;opacity:.75}
 @keyframes rsPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
@@ -731,7 +727,7 @@ html:not(.layout-pc) #view-lobby .hero.scroll{padding-bottom:calc(88px + env(saf
 #ae-idle i{position:absolute;left:var(--x);top:50%;width:4px;height:4px;border-radius:50%;background:var(--s);box-shadow:0 0 8px 2px color-mix(in srgb,var(--s) 60%,transparent);opacity:0;animation:aeDrift var(--d) linear var(--w) infinite}
 @keyframes aeDrift{0%{opacity:0;transform:translateY(calc(var(--y) * 40vh)) scale(.6)}15%{opacity:.45}85%{opacity:.3}100%{opacity:0;transform:translateY(calc(var(--y) * -10vh)) scale(1)}}
 @media (prefers-reduced-motion:reduce){#ae-idle{display:none}#ae-fx .ae-rib::after{animation:none;display:none}}
-html.anim-off #view-playmat .step-chip.active,html.anim-off .mk .stp.on,html.anim-off #ae-idle i{animation:none!important}
+html.anim-off #view-playmat .step-chip.active,html.anim-off #ae-idle i{animation:none!important}
 .fxo-row:focus-visible,.ae-reveal .rv-card:focus-visible{outline:2px solid var(--you);outline-offset:2px}
 .rs-tile b,.fxo-count{font-variant-numeric:tabular-nums}
 .rs-big{text-wrap:balance}
@@ -905,3 +901,19 @@ body.dp-active #view-playmat{overflow:visible}
 .ae-a-keycut .kc-tx{align-items:center;text-align:center}
 /* v0.266: the tutorial text takes the full width on a narrow screen, its buttons go below. Revert: delete this line. */
 @media (max-width:600px){#tut-bar{grid-template-columns:1fr}#tut-bar span{justify-content:flex-end}}
+/* Match result on one page (owner 2026-12-24): title on one line, decks side by side, even rows of buttons, no scrolling. --rs-z comes from resultFit() (13x). Revert: delete this block. */
+.modal-box[data-kind="RESULT"]:has(.rs) :is(.modal-desc,#modal-actions){zoom:var(--rs-z,1)}
+.rs .rs-big{white-space:nowrap}
+.rs .rs-decks{align-items:stretch}.rs .rs-vs{align-self:center}
+.rs .rs-dk-tx b{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.2}
+html.layout-mobile #action-modal .modal-box[data-kind="RESULT"]:has(.rs){max-height:100dvh;padding-top:14px}
+html.layout-mobile .modal-box[data-kind="RESULT"]:has(.rs) .modal-desc{margin-bottom:8px;max-height:none}
+html.layout-mobile .rs .rs-big{font-size:min(calc(46px*var(--t,1)),11.5vw)}
+html.layout-mobile .rs .rs-decks{grid-template-columns:1fr 1fr;gap:6px;margin-top:0}
+@media (max-height:560px) and (orientation:landscape){
+  html.layout-mobile #action-modal .modal-box[data-kind="RESULT"]:has(.rs){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px;align-items:center;padding-bottom:10px}
+  html.layout-mobile #action-modal .modal-box[data-kind="RESULT"]:has(.rs)::before{grid-column:1/-1}
+  html.layout-mobile #action-modal .modal-box[data-kind="RESULT"]:has(.rs) .modal-desc{margin:0}
+  html.layout-mobile #action-modal .modal-box[data-kind="RESULT"]:has(.rs) #modal-actions{display:grid;margin:0;padding:0;background:none}
+  html.layout-mobile .rs .rs-big{font-size:min(calc(34px*var(--t,1)),5.5vw)}
+}

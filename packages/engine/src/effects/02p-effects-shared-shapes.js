@@ -108,8 +108,7 @@ function allHaveOK(owner, q) {
       if (!t) break;
       hit.push(t); t.exhausted = true; if (a.heavy) setHeavy(t); log(`${CARDS[c.src.id].name}: ${poss(c.opp)} ${CARDS[t.id].name} is ${a.heavy ? 'heavy ' : ''}exhausted (the opponent chose it).`);
     }
-    await fireFx(c.p, 'EXHAUSTED_FX', null, { side: 'opp', heavy: !!a.heavy, fxSrc: c.src });
-    for (const t of hit) await fireFx(c.opp, 'EXHAUSTED_FX', null, { side: 'own', subject: t, heavy: !!a.heavy, fxSrc: c.src });
+    await exhaustedFx(c.p, c.src, hit, !!a.heavy);
   };
   const H = FX_ACTIONS.HEAVY_EXHAUST_OPP, hChk = H.chk, hCands = H.cands, hRun = H.run, hTxt = H.txt;
   H.chk = a => hChk(a) && (a.oppChooses == null || a.oppChooses === true);
@@ -125,8 +124,7 @@ function allHaveOK(owner, q) {
       hit.push(t); setHeavy(t); log(`${CARDS[c.src.id].name}: ${poss(c.opp)} ${CARDS[t.id].name} is heavy exhausted (the opponent chose it).`);
     }
     if (!hit.length) { c.ctx.did = false; return; }
-    await fireFx(c.p, 'EXHAUSTED_FX', null, { side: 'opp', heavy: true, fxSrc: c.src });
-    for (const t of hit) await fireFx(c.opp, 'EXHAUSTED_FX', null, { side: 'own', subject: t, heavy: true, fxSrc: c.src });
+    await exhaustedFx(c.p, c.src, hit, true);
   };
   const R = FX_ACTIONS.BOUNCE_OPP, rChk = R.chk, rCands = R.cands, rTxt = R.txt;
   const lv1Lim = (c, m) => { const L = c.p.spirits.filter(f => fxMatch(CARDS[f.id], m)).map(f => ((CARDS[f.id].levels || [])[0] || {}).bp || 0); return L.length ? Math.max(...L) : -1; };
@@ -329,8 +327,7 @@ Object.assign(FX_ACTIONS, {
       const L = FX_ACTIONS.EXHAUST_ALL_OPP.cands(c, a);
       if (!L.length) { c.ctx.did = false; return; }
       for (const t of L) { t.exhausted = true; log(`${CARDS[t.id].name} is exhausted.`); }
-      const sides = a.both ? [c.p, c.opp] : [c.opp];
-      for (const q of sides) { for (const t of L) if (q.spirits.includes(t)) await fireFx(q, 'EXHAUSTED_FX', null, { side: q === c.p ? 'own' : 'opp', subject: t, fxSrc: c.src }); }
+      await exhaustedFx(c.p, c.src, L);
       io.view({ type: 'board' });
     } },
   /* v227 "Draw until you have N cards in Hand." */

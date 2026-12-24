@@ -82,7 +82,7 @@ Object.assign(FX_ACTIONS, {
   /* v0.33 effects of a card that is not on the field: revealed from the deck, or in the Hand */
   RETURN_TRASH: { chk: a => !!a.match && hasMatch(a.match) && (a.all == null || a.all === true) && (a.n == null || (Number.isInteger(a.n) && a.n >= 1 && a.n <= 5 && a.all == null)) && (a.diffName == null || a.diffName === true) && (a.milled == null || a.milled === true) && (a.toTop == null || a.toTop === true) && (a.toBottom == null || (a.toBottom === true && a.n != null && a.toTop == null && a.handIfAtk == null)) && (a.handIfAtk == null || (a.handIfAtk >= 2 && a.handIfAtk <= 5 && a.toTop === true)) && (a.from == null || (a.from === 'removed' && a.toTop == null && a.toBottom == null && a.milled == null)),      // PF5.5 from 'removed': "return a <match> card from your Removed Zone to the Hand" (BS51-040, BSC44-RV001, BS39-039)      // v0.168: any match shape (colour, cost, keyword), not only a name or family
     txt: a => `return a matching ${a.anyType ? 'card' : 'Spirit'} from your ${a.from === 'removed' ? 'Removed Zone' : 'Trash'} to your Hand`,
-    cands: (c, a) => (a.from === 'removed' ? c.p.removed : c.p.trash).filter(t => (a.anyType || CARDS[t.id].type === 'Spirit') && fxMatch(CARDS[t.id], a.match) && !(a.diffName && CARDS[t.id].name === CARDS[c.src.id].name) && (!a.milled || (c.ctx.milled || []).includes(t))),      // v0.196 milled: only cards the earlier MILL sent to the Trash; v0.195 diffName: "besides <this card's name>" / "a different name to this Spirit's"
+    cands: (c, a) => (a.from === 'removed' ? c.p.removed : c.p.trash).filter(t => (a.anyType || (a.match && (a.match.type || a.match.typeAny)) || CARDS[t.id].type === 'Spirit') && fxMatch(CARDS[t.id], a.match) && !(a.diffName && CARDS[t.id].name === CARDS[c.src.id].name) && (!a.milled || (c.ctx.milled || []).includes(t))),      // v0.196 milled: only cards the earlier MILL sent to the Trash; v0.195 diffName: "besides <this card's name>" / "a different name to this Spirit's"
     can: (c, a) => FX_ACTIONS.RETURN_TRASH.cands(c, a).length > 0,
     run: async (c, a) => {
       const L = FX_ACTIONS.RETURN_TRASH.cands(c, a); if (!L.length) return;
@@ -202,21 +202,31 @@ Object.assign(FX_ACTIONS, {
     } }
 });
 
-/* v154 NEXUS_AS_SPIRIT: "(send a core to) one of your Nexuses; during this step it doesn't activate its Nexus effects and is treated as a Spirit with LV1 5000 BP, LV2 7000 BP". The Nexus moves into p.spirits with i.asSpirit until the step ends (revertNexusSpirits in setStep). {self?, match?, sendCore?: 'reserve'|'src'} */
+/* v154 NEXUS_AS_SPIRIT: "(send a core to) one of your Nexuses; during this step it doesn't activate its Nexus effects and is treated as a Spirit with LV1 5000 BP, LV2 7000 BP". The Nexus moves into p.spirits with i.asSpirit until the step ends (revertNexusSpirits in setStep). {self?, match?, sendCore?: 'reserve'|'src', battle?: until the battle ends}.
+   v660 sendCore 'reserve' = "send one or more cores from your Field/Reserve": you choose how many; the CPU sends enough for LV2 when the Reserve has them */
 FX_ACTIONS.NEXUS_AS_SPIRIT = {
-  chk: a => (a.self == null || a.self === true) && (a.match == null || hasMatch(a.match)) && (a.sendCore == null || a.sendCore === 'reserve' || a.sendCore === 'src') && (a.self === true || !!a.match) && (a.n == null || (Number.isInteger(a.n) && a.n >= 1 && a.n <= 3)),      // v214 n: up to N
+  chk: a => (a.self == null || a.self === true) && (a.match == null || hasMatch(a.match)) && (a.sendCore == null || a.sendCore === 'reserve' || a.sendCore === 'src') && (a.self === true || !!a.match) && (a.battle == null || a.battle === true) && (a.n == null || (Number.isInteger(a.n) && a.n >= 1 && a.n <= 3)),      // v214 n: up to N
   txt: a => `${a.sendCore ? 'send a core to ' : ''}${a.self ? 'this Nexus' : 'one of your Nexuses'}; this step it is treated as a Spirit with LV1 5000 BP, LV2 7000 BP`,
   cands: (c, a) => a.self ? c.p.nexus.filter(x => x === c.src) : c.p.nexus.filter(x => fxMatch(CARDS[x.id], a.match, x)),      // v189 match.coresGe "with one or more core on it"
-  can: (c, a) => FX_ACTIONS.NEXUS_AS_SPIRIT.cands(c, a).length > 0 && (a.sendCore !== 'reserve' || c.p.reserve.n > 0) && (a.sendCore !== 'src' || (c.p.spirits.includes(c.src) && c.src.cores > 0)),
+  can: (c, a) => FX_ACTIONS.NEXUS_AS_SPIRIT.cands(c, a).length > 0 && (a.sendCore !== 'reserve' || FX_ACTIONS.NEXUS_AS_SPIRIT.room(c.p) > 0) && (a.sendCore !== 'src' || (c.p.spirits.includes(c.src) && c.src.cores > 0)),
+  room: (p, t) => p.reserve.n + (p.reserve.soul ? 1 : 0) + fieldList(p).reduce((n, f) => n + (f === t || isGW(f) ? 0 : Math.max(0, Math.min(spare(f), f.cores))), 0),
+  send: async (c, t) => {
+    const P = c.p, room = FX_ACTIONS.NEXUS_AS_SPIRIT.room(P, t), L = CARDS[t.id].levels, lv2 = L[1] ? L[1].cores - t.cores - (t.soul ? 1 : 0) : 0, cap = Math.min(room, Math.max(1, lv2, 5));
+    if (cap < 1) return false;
+    let n = lv2 > 1 && P.reserve.n >= lv2 ? lv2 : 1;
+    if (!P.cpu) n = cap < 2 ? 1 : await ask({ title: `✨ ${esc(CARDS[c.src.id].name)}`, html: `How many cores to send to ${esc(CARDS[t.id].name)}?${lv2 > 0 ? ` ${lv2} more for LV2 (7000 BP).` : ''}`, buttons: Array.from({ length: cap }, (_, j) => ({ label: String(j + 1), cls: j ? 'blue' : 'primary', value: j + 1 })) }, P.key) || 1;
+    const got = takeCores(P, n, t.uid); t.cores += got.n; if (got.soul) t.soul = true;
+    checkDepletion(P); return got.n > 0 || got.soul;
+  },
   run: async (c, a) => {
     const N = a.n || 1, done = [];
     for (let j = 0; j < N; j++) {
       const L = FX_ACTIONS.NEXUS_AS_SPIRIT.cands(c, a).filter(x => !done.includes(x)); if (!L.length) break;
       const t = L.length === 1 ? L[0] : await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the Nexus that is treated as a Spirit this step (glowing).`);
       if (!t) break;
-      if (a.sendCore === 'reserve') { if (!addCore(c.p, t)) break; }
+      if (a.sendCore === 'reserve') { if (!(await FX_ACTIONS.NEXUS_AS_SPIRIT.send(c, t))) break; }
       else if (a.sendCore === 'src') { if (!(c.src.cores > 0)) break; c.src.cores--; t.cores++; }
-      c.p.nexus.splice(c.p.nexus.indexOf(t), 1); c.p.spirits.push(t); t.asSpirit = true; done.push(t);
+      c.p.nexus.splice(c.p.nexus.indexOf(t), 1); c.p.spirits.push(t); t.asSpirit = true; if (a.battle) t.asBattle = true; done.push(t);
       log(`${CARDS[t.id].name} is treated as a Spirit this step.`);
     }
     c.ctx.did = done.length > 0;
@@ -248,7 +258,7 @@ FX_ACTIONS.EXHAUST_OWN = {
   run: async (c, a) => {
     const L = FX_ACTIONS.EXHAUST_OWN.cands(c, a), t = L.length && smartRev8(c.p) ? L.slice().sort((x, y) => bpOf(x) - bpOf(y))[0] : L.length ? await fxPickTarget(c, L, `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap one of your Spirits to exhaust.`) : null;
     if (!t) { c.ctx.did = false; return; }
-    t.exhausted = true; log(`${CARDS[t.id].name} is exhausted.`);
+    t.exhausted = true; log(`${CARDS[t.id].name} is exhausted.`); await exhaustedFx(c.p, c.src, [t]);
   } };
 /* This part loads after 02k, whose load-time pass wraps every action's cands() with the immunity
    filter (trash-safe cards, opposing cards unaffected by this effect). Run it again so the entries

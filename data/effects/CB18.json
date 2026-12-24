@@ -16,6 +16,35 @@
   ]
  },
  {
+  "id": "CB18-008",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2][LV3]",
+   "This Spirit's symbol is also treated as Purple/White.",
+   "[LV1][LV2][LV3]",
+   "Once per turn, when this Spirit would leave the Field by opposing effects, it can remain on the Field, exhausted.",
+   "[LV2][LV3] (When Attacks/Blocks)",
+   "Put a core from the Void to this Spirit."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "colors": [
+     "purple",
+     "white"
+    ]
+   }
+  ]
+ },
+ {
   "id": "CB18-012",
   "mechanics": [
    "Rebirth"
@@ -96,6 +125,31 @@
   ]
  },
  {
+  "id": "CB18-043",
+  "fxComplete": false,
+  "residual": [
+   "[LV1][LV2] (When Summoned/Destroyed)",
+   "You can reveal two cards from your decktop. Among them, add an \"Ultraman\"-named card to the Hand. Discard any remaining cards. This effect can only be used once per turn.",
+   "[LV1][LV2]",
+   "This Spirit's symbol is also treated as White."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "white"
+    ]
+   }
+  ]
+ },
+ {
   "id": "CB18-044",
   "fxComplete": false,
   "residual": [
@@ -137,6 +191,34 @@
    "While braved to an originally Cost 3 or less Spirit, draw a card and return this Brave to the Hand.",
    "During Brave (When Attacks)",
    "Send all cores from an opposing Cost 3 or less Grandwalker Nexus to the Void, and for each core sent, send a core from a single opposing Spirit to the Reserve."
+  ]
+ },
+ {
+  "id": "CB18-X04",
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After the opposing Hand increases via an opposing effect}}",
+   "For each opposing card increased when this Burst activates, return an opposing Spirit/Ultimate/Nexus to the deckbottom. After this effect resolves, summon this card without paying the cost.",
+   "[LV1][LV2][LV3]",
+   "This Spirit's symbol is also treated as Purple.",
+   "[LV2][LV3] (When Attacks/Blocks)",
+   "Send cores from an opposing Spirit/Ultimate to the Reserve until only one core remains. Also, once per turn, refresh this Spirit."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "colors": [
+     "purple"
+    ]
+   }
   ]
  }
 ]

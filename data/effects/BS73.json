@@ -121,7 +121,11 @@
       "n": 1
      }
     ],
-    "raw": "[LV2] (Your Attack Step) (Can't Stack) When your \"Rekka\" family Spirit destroys any opposing Spirits, you can draw a card."
+    "raw": "[LV2] (Your Attack Step) (Can't Stack) When your \"Rekka\" family Spirit destroys any opposing Spirits, you can draw a card.",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
    }
   ]
  },
@@ -298,7 +302,8 @@
       "minOppHandRemoved": 5,
       "lockOppDraw": "purple"
      }
-    ]
+    ],
+    "onceKey": "jump"
    },
    {
     "trigger": "OPP_HAND_UP",
@@ -315,7 +320,8 @@
       "minOppHandRemoved": 5,
       "lockOppDraw": "purple"
      }
-    ]
+    ],
+    "onceKey": "jump"
    },
    {
     "trigger": "SUMMONED",
@@ -1018,7 +1024,8 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Attacks/Blocks) You can put a core from the Void to this Spirit. Then, once per turn, if you have six or more counters, refresh a Cost 5 or less \"Machine Beast\" family Spirit you control."
+    "raw": "[LV1][LV2] (When Attacks/Blocks) You can put a core from the Void to this Spirit. Then, once per turn, if you have six or more counters, refresh a Cost 5 or less \"Machine Beast\" family Spirit you control.",
+    "onceKey": "ab"
    },
    {
     "trigger": "BLOCKS",
@@ -1055,7 +1062,8 @@
        "costLe": 5
       }
      }
-    ]
+    ],
+    "onceKey": "ab"
    }
   ],
   "fxComplete": true
@@ -1207,7 +1215,10 @@
       "n": 2,
       "spread": true
      }
-    ]
+    ],
+    "if": {
+     "step": "ATTACK"
+    }
    }
   ]
  },
@@ -1908,7 +1919,8 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "cause": "any"
    },
    {
     "trigger": "STATIC",
@@ -2028,6 +2040,9 @@
       "Prismwing"
      ],
      "costGe": 7
+    },
+    "if": {
+     "step": "ATTACK"
     }
    },
    {
@@ -2553,25 +2568,18 @@
         "Concluser"
        ],
        "costGe": 3,
-       "type": "Spirit"
+       "typeAny": [
+        "Spirit",
+        "Nexus"
+       ]
       },
       {
-       "family": [
-        "Fungal Tree",
-        "Devotee",
-        "Concluser"
-       ],
-       "costGe": 3,
-       "type": "Ultimate"
-      },
-      {
-       "family": [
-        "Fungal Tree",
-        "Devotee",
-        "Concluser"
-       ],
-       "costGe": 3,
-       "type": "Nexus"
+       "type": "Nexus",
+       "keywordAny": [
+        "Rebirth",
+        "Zero Rebirth",
+        "Sortie Rebirth"
+       ]
       }
      ]
     },
@@ -2604,26 +2612,15 @@
           "Devotee",
           "Concluser"
          ],
-         "costGe": 3,
-         "type": "Spirit"
+         "costGe": 3
         },
         {
-         "family": [
-          "Fungal Tree",
-          "Devotee",
-          "Concluser"
-         ],
-         "costGe": 3,
-         "type": "Ultimate"
-        },
-        {
-         "family": [
-          "Fungal Tree",
-          "Devotee",
-          "Concluser"
-         ],
-         "costGe": 3,
-         "type": "Nexus"
+         "type": "Nexus",
+         "keywordAny": [
+          "Rebirth",
+          "Zero Rebirth",
+          "Sortie Rebirth"
+         ]
         }
        ]
       }
@@ -2687,7 +2684,11 @@
        "prev": true
       }
      }
-    ]
+    ],
+    "if": {
+     "oppTurn": true
+    },
+    "notBurstMani": true
    }
   ],
   "revive": true
@@ -2717,16 +2718,18 @@
         "Concluser"
        ],
        "costGe": 3,
-       "type": "Spirit"
+       "typeAny": [
+        "Spirit",
+        "Nexus"
+       ]
       },
       {
-       "family": [
-        "Prismwing",
-        "Devotee",
-        "Concluser"
-       ],
-       "costGe": 3,
-       "type": "Ultimate"
+       "type": "Nexus",
+       "keywordAny": [
+        "Rebirth",
+        "Zero Rebirth",
+        "Sortie Rebirth"
+       ]
       }
      ]
     },
@@ -2758,17 +2761,15 @@
           "Devotee",
           "Concluser"
          ],
-         "costGe": 3,
-         "type": "Spirit"
+         "costGe": 3
         },
         {
-         "family": [
-          "Prismwing",
-          "Devotee",
-          "Concluser"
-         ],
-         "costGe": 3,
-         "type": "Ultimate"
+         "type": "Nexus",
+         "keywordAny": [
+          "Rebirth",
+          "Zero Rebirth",
+          "Sortie Rebirth"
+         ]
         }
        ]
       }

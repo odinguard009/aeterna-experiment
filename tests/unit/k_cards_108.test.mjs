@@ -137,7 +137,7 @@ test('K-1099 BS69-042 Brachiores-Titan: costs 4 with three Primordial Spirits/Ne
     P.nexus = [BS.mkInst('BS69-068'), BS.mkInst('BS69-072')]; P.spirits = [BS.mkInst('BS69-007')];
     const three = BS.effCost(P, BS.CARDS['BS69-042']);
     return { base, three, partial: BS.CARDS['BS69-042'].partial }; })()`);
-  assert.equal(r.partial, false, JSON.stringify(r)); assert.equal(r.base, 6, JSON.stringify(r)); assert.equal(r.three, 4, JSON.stringify(r));
+  assert.equal(r.partial, false, JSON.stringify(r)); assert.equal(r.base, 6, JSON.stringify(r)); assert.equal(r.three, 1, JSON.stringify(r));      // Cost 4; the two Sealed Lands fulfil one reduction symbol each and the Spirit's Red symbol the third (six-colour reduction)
 });
 
 test('K-1100 BS69-049 Lovolgis: Attacks gives -5000 BP twice with four counters; zero BP returns the Spirit to the deckbottom', async () => {

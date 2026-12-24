@@ -555,6 +555,21 @@
      "step": "ATTACK",
      "oppTurn": true
     }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "red"
+    ]
    }
   ],
   "fxComplete": true
@@ -1466,7 +1481,11 @@
     "match": {
      "anyOf": [
       {
-       "costGe": 3
+       "costGe": 3,
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
       },
       {
        "type": "Ultimate"

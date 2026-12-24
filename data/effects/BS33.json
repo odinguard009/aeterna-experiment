@@ -231,21 +231,6 @@
    },
    {
     "trigger": "STATIC",
-    "flag": "UNAFFECTED",
-    "to": "self",
-    "lv": [
-     1,
-     2
-    ],
-    "from": {
-     "types": [
-      "Spirit",
-      "Brave"
-     ]
-    }
-   },
-   {
-    "trigger": "STATIC",
     "flag": "ALSO_TREATED",
     "to": "self",
     "lv": [

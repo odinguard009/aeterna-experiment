@@ -22,7 +22,7 @@
       "if": {
        "hasSymbol": [
         "red",
-        "green"
+        "red"
        ]
       }
      },
@@ -30,14 +30,14 @@
       "do": "REFRESH",
       "if": {
        "hasSymbol": [
-        "red",
+        "green",
         "green"
        ],
        "firstBattle": true
       }
      }
     ],
-    "raw": "[LV2][LV3] Ultra Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects. {{Rush|Red/Green}} (While you have Red/Green symbols, the following effect activates next) : This Spirit gains +5000 BP. : If this is the first attack of your turn, this Spirit refreshes."
+    "raw": "[LV2][LV3] Ultra Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects. {{Rush|Red/Green}} (While you have Red/Green symbols, the following effect activates next) Red + Red: This Spirit gains +5000 BP. Green + Green: If this is the first attack of your turn, this Spirit refreshes."
    }
   ]
  },
@@ -416,18 +416,24 @@
       "do": "DESTROY",
       "bpLe": 12000,
       "if": {
-       "hasSymbol": "red"
+       "hasSymbol": [
+        "red",
+        "red"
+       ]
       }
      },
      {
       "do": "DESTROY",
       "bpLe": 12000,
       "if": {
-       "hasSymbol": "red"
+       "hasSymbol": [
+        "red",
+        "red"
+       ]
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) Return two opposing exhausted Spirits to the deckbottom. {{Rush|Red}} (While you have a Red symbol, the following effect activates next) : Destroy two opposing 12000 BP or less Spirits."
+    "raw": "[LV1][LV2][LV3] (When Attacks) Return two opposing exhausted Spirits to the deckbottom. {{Rush|Red}} (While you have a Red symbol, the following effect activates next) Red + Red: Destroy two opposing 12000 BP or less Spirits."
    }
   ],
   "fxComplete": true
@@ -621,6 +627,24 @@
   "fxComplete": false,
   "residual": [
    "{{Mirage|Cost 3 ()}} During Set (Your Turn) While you control any Green/Yellow “Oracle”-named Spirit, you can increase the number of cards drawn by your effects by +1."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "green"
+    ]
+   }
   ]
  },
  {
@@ -750,7 +774,10 @@
       "n": 1,
       "to": "self",
       "if": {
-       "hasSymbol": "green"
+       "hasSymbol": [
+        "green",
+        "green"
+       ]
       }
      }
     ]
@@ -774,7 +801,10 @@
       "n": 1,
       "to": "self",
       "if": {
-       "hasSymbol": "green"
+       "hasSymbol": [
+        "green",
+        "green"
+       ]
       }
      }
     ]
@@ -1186,7 +1216,7 @@
  },
  {
   "id": "BS59-CP03",
-  "fxComplete": true,
+  "fxComplete": false,
   "effects": [
    {
     "trigger": "ATTACKS",
@@ -1247,6 +1277,36 @@
   ],
   "mechanics": [
    "Rush"
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
+ },
+ {
+  "id": "BS59-CP08",
+  "fxComplete": false,
+  "residual": [
+   "GWrule",
+   "Core Charge: (Winged Beast/Hunter Beast/Proximate/Astroblazer & Cost 3 or more) ◆When you summon/advent a target Spirit, you can put one core from the Void onto this Nexus. ◆When this Nexus is deployed, if you don't control a Nexus with the same card name as this card, you can send three cards from your decktop to the Trash.",
+   "For each target card among them, put one core from the Void onto this Nexus.",
+   "[LV1][LV2] This Nexus's symbol is also treated as Green.",
+   "Grand Field [LV1][LV2] (Your Attack Step) Your LV4 Green/Yellow Spirits can't be blocked. Also, while those Spirits are attacking, cores on opposing Spirits/Grandwalker Nexuses can't be moved.",
+   "{{gs|4}} [LV2] Flash - (Either Attack Step) (Once per turn, send four cores from this Nexus to the Void) Refresh a \"Winged Beast\"/\"Hunter Beast\" family Spirit you control."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "colors": [
+     "green"
+    ]
+   }
   ]
  },
  {

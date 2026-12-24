@@ -2521,7 +2521,7 @@
   "families": [
    "Drifting Spirit"
   ],
-  "text": "[LV1][LV2] {{Meal|Cost 6 or less}} (When Summoned)\nYou can reveal two cards from your decktop. Among them, you can summon one Cost 6 or less \"Drifting Spirit\" family Spirit card, without paying the cost. Discard any unsummoned or remaining cards.",
+  "text": "[LV1][LV2][LV3] {{Meal|Cost 6 or less}} (When Summoned)\nYou can reveal two cards from your decktop. Among them, you can summon one Cost 6 or less \"Drifting Spirit\" family Spirit card, without paying the cost. Discard any unsummoned or remaining cards.",
   "image": "BS35-050 (Fixed).png",
   "block": "35",
   "saga": 7,
@@ -2536,7 +2536,8 @@
     "trigger": "SUMMONED",
     "lv": [
      1,
-     2
+     2,
+     3
     ],
     "optional": true,
     "actions": [
@@ -2554,7 +2555,7 @@
       "rest": "trash"
      }
     ],
-    "raw": "[LV1][LV2] {{Meal|Cost 6 or less}} (When Summoned) You can reveal two cards from your decktop. Among them, you can summon one Cost 6 or less \"Drifting Spirit\" family Spirit card, without paying the cost. Discard any unsummoned or remaining cards."
+    "raw": "[LV1][LV2][LV3] {{Meal|Cost 6 or less}} (When Summoned) You can reveal two cards from your decktop. Among them, you can summon one Cost 6 or less \"Drifting Spirit\" family Spirit card, without paying the cost. Discard any unsummoned or remaining cards."
    }
   ]
  },
@@ -3657,7 +3658,7 @@
   "image": "BS35-074 (Fixed).jpg",
   "block": "35",
   "saga": 7,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
   "rcode": "C",
   "effects": [
@@ -3675,6 +3676,9 @@
      2
     ]
    }
+  ],
+  "residual": [
+   "LV2: \"When your Life is reduced, send the (Soul Core) from your Trash to any of your War Dragon family Spirits\" is not built"
   ]
  },
  {
@@ -4713,6 +4717,14 @@
   "name_jp": "玉帝龍ダイテイオウ",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 12,
   "reduction": {
    "red": 1,
@@ -4723,6 +4735,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -5316,6 +5331,14 @@
   "name_jp": "天魔王ゴッド・ゼクス -終ノ型-",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 12,
   "reduction": {
    "red": 1,
@@ -5326,6 +5349,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -5723,12 +5749,20 @@
   "name_jp": "五賢龍帝ハドリアヌス",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "blue"
+  ],
   "cost": 7,
   "reduction": {
    "red": 3,
    "blue": 1
   },
   "symbols": 2,
+  "symbolColors": [
+   "blue",
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -5762,12 +5796,20 @@
   "name_jp": "五賢龍帝ピウス",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "white"
+  ],
   "cost": 8,
   "reduction": {
    "red": 3,
    "white": 1
   },
   "symbols": 2,
+  "symbolColors": [
+   "red",
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -5805,12 +5847,20 @@
   "name_jp": "五賢龍帝ネルウァ",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "green"
+  ],
   "cost": 9,
   "reduction": {
    "red": 3,
    "green": 1
   },
   "symbols": 2,
+  "symbolColors": [
+   "green",
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -5844,12 +5894,20 @@
   "name_jp": "五賢龍帝トラヤヌス",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "yellow"
+  ],
   "cost": 10,
   "reduction": {
    "red": 3,
    "yellow": 1
   },
   "symbols": 2,
+  "symbolColors": [
+   "red",
+   "yellow"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -8823,12 +8881,20 @@
   "name_jp": "五賢龍帝アウレリウス",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "purple"
+  ],
   "cost": 12,
   "reduction": {
    "red": 5,
    "purple": 1
   },
   "symbols": 2,
+  "symbolColors": [
+   "purple",
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -9213,13 +9279,25 @@
   "image": "BS37-001.jpg",
   "block": "37",
   "saga": 7,
-  "colors": [
-   "red",
-   "white"
-  ],
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) and smoke-checked; not yet checked against the card image.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "white"
+    ]
+   }
+  ]
  },
  {
   "id": "BS37-002",
@@ -9298,10 +9376,6 @@
   "image": "BS37-003.jpg",
   "block": "37",
   "saga": 7,
-  "colors": [
-   "red",
-   "white"
-  ],
   "effects": [
    {
     "trigger": "ATTACKS",
@@ -9318,6 +9392,21 @@
      }
     ],
     "raw": "[LV1][LV2][LV3] (When Attacks/Blocks) Draw a card."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "white"
+    ]
    }
   ],
   "fxComplete": false,
@@ -11249,10 +11338,6 @@
   "mechanics": [
    "Ultra Armor"
   ],
-  "colors": [
-   "white",
-   "red"
-  ],
   "effects": [
    {
     "trigger": "OPP_ATTACKS",
@@ -11295,6 +11380,21 @@
       "Magic"
      ]
     }
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "red"
+    ]
    }
   ],
   "fxComplete": true,
@@ -13082,12 +13182,19 @@
   "name_jp": "加速癸鳥エアイレイザー",
   "type": "Spirit",
   "color": "green",
+  "colors": [
+   "green",
+   "white"
+  ],
   "cost": 5,
   "reduction": {
    "green": 2,
    "white": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -13939,7 +14046,7 @@
   "families": [
    "Evil Shadow"
   ],
-  "text": "[LV1][LV2][LV3] (When Summoned)\nSend a core from any opposing Spirits to the Reserve. If you control any Ultimate, instead, send three cores from an opposing Spirit to their Reserve.",
+  "text": "[LV1][LV2] (When Summoned)\nSend a core from any opposing Spirits to the Reserve. If you control any Ultimate, instead, send three cores from an opposing Spirit to their Reserve.",
   "image": "BS38-013.jpg",
   "block": "38",
   "saga": 7,
@@ -13976,7 +14083,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Send a core from any opposing Spirits to the Reserve. If you control any Ultimate, instead, send three cores from an opposing Spirit to their Reserve."
+    "raw": "[LV1][LV2] (When Summoned) Send a core from any opposing Spirits to the Reserve. If you control any Ultimate, instead, send three cores from an opposing Spirit to their Reserve."
    }
   ],
   "fxComplete": true,
@@ -15197,16 +15304,29 @@
   "image": "BS38-037.jpg",
   "block": "38",
   "saga": 7,
-  "colors": [
-   "yellow",
-   "blue"
-  ],
   "fxComplete": false,
   "residual": [
    "[LV1][LV2][LV3] When summoning [The MonkeyTwelveGodKing Hanumerlin] from your Hand, for each card in your Removed Zone, its cost gets -1."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "blue"
+    ]
+   }
+  ]
  },
  {
   "id": "BS38-038",
@@ -17207,16 +17327,28 @@
   "image": "Chamaeleopus.png",
   "block": "38",
   "saga": 7,
-  "colors": [
-   "red",
-   "white"
-  ],
   "fxComplete": false,
   "residual": [
    "[LV1][LV2] (Your Main Step) When you are summoning an originally Cost 7 or more Spirit card from the Hand, this Spirit gains two extra Red symbols."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "white"
+    ]
+   }
+  ]
  },
  {
   "id": "BS38-RV002",
@@ -17638,16 +17770,28 @@
   "image": "Igua-Buggy.jpg",
   "block": "38",
   "saga": 7,
-  "colors": [
-   "white",
-   "red"
-  ],
   "fxComplete": false,
   "residual": [
    "During Seal This Spirit/Spirit card gains the \"Ten Crown\" family."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "red"
+    ]
+   }
+  ]
  },
  {
   "id": "BS38-RV012",
@@ -18173,7 +18317,7 @@
    "purple": 2,
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -18253,7 +18397,7 @@
    "yellow": 2,
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -19842,10 +19986,6 @@
   "image": "BS39-005.jpg",
   "block": "39",
   "saga": 7,
-  "colors": [
-   "red",
-   "white"
-  ],
   "effects": [
    {
     "trigger": "ATTACKS",
@@ -19860,6 +20000,21 @@
      }
     ],
     "raw": "[LV2][LV3] (When Attacks) Destroy an opposing 6000 BP or less Spirit."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "white"
+    ]
    }
   ],
   "fxComplete": false,
@@ -20064,16 +20219,28 @@
   "image": "BS39-010.jpg",
   "block": "39",
   "saga": 7,
-  "colors": [
-   "purple",
-   "green"
-  ],
   "fxComplete": false,
   "residual": [
    "[LV2] When you {{Seal|Seal}}, during this turn, a \"God-King\" family Spirit you control gains +10000 BP."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "green"
+    ]
+   }
+  ]
  },
  {
   "id": "BS39-011",
@@ -21244,16 +21411,28 @@
   "image": "BS39-033.jpg",
   "block": "39",
   "saga": 7,
-  "colors": [
-   "yellow",
-   "blue"
-  ],
   "fxComplete": false,
   "residual": [
    "During Seal [LV2] Your \"Monkey\"-named Spirits can't be returned to the Hand/deck by opposing effects."
   ],
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "blue"
+    ]
+   }
+  ]
  },
  {
   "id": "BS39-034",
@@ -21674,7 +21853,7 @@
    "Fusion Beast",
    "Blade Beast"
   ],
-  "text": "[LV1][LV2][LV3] (When Attacks)\nBy destroying an opposing Cost 2/4 Spirit, put a core from the Void to this Spirit.\n{{Rush|Green}}\n(While you have Green symbols, the following effect activates next)\n: If this was the first attack of your turn, this Spirit refreshes.",
+  "text": "[LV1][LV2][LV3] (When Attacks)\nBy destroying an opposing Cost 2/4 Spirit, put a core from the Void to this Spirit.\n{{Rush|Green}}\n(While you have Green symbols, the following effect activates next) Green + Green: If this was the first attack of your turn, this Spirit refreshes.",
   "image": "BS39-043.jpg",
   "block": "39",
   "saga": 7,
@@ -21712,12 +21891,15 @@
       "do": "REFRESH_SPIRIT",
       "self": true,
       "if": {
-       "hasSymbol": "green",
+       "hasSymbol": [
+        "green",
+        "green"
+       ],
        "firstAttack": true
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) By destroying an opposing Cost 2/4 Spirit, put a core from the Void to this Spirit. {{Rush|Green}} (While you have Green symbols, the following effect activates next) : If this was the first attack of your turn, this Spirit refreshes."
+    "raw": "[LV1][LV2][LV3] (When Attacks) By destroying an opposing Cost 2/4 Spirit, put a core from the Void to this Spirit. {{Rush|Green}} (While you have Green symbols, the following effect activates next) Green + Green: If this was the first attack of your turn, this Spirit refreshes."
    }
   ]
  },
@@ -21839,7 +22021,7 @@
    "Fusion Beast",
    "Blade Beast"
   ],
-  "text": "[LV1][LV2][LV3] (When Summoned/Attacks)\nDestroy an opposing Cost 5 or less Spirit.\n{{Rush|Green}}\n(While you have Green symbols, the following effects activate next)\n: Put a core from the Void to this Spirit.\n: Return an opposing exhausted Spirit to the deckbottom.\n\n[LV2][LV3]\nThis Spirit's color and symbol are also treated as Green.",
+  "text": "[LV1][LV2][LV3] (When Summoned/Attacks)\nDestroy an opposing Cost 5 or less Spirit.\n{{Rush|Green}}\n(While you have Green symbols, the following effects activate next) Green: Put a core from the Void to this Spirit. Green + Green: Return an opposing exhausted Spirit to the deckbottom.\n\n[LV2][LV3]\nThis Spirit's color and symbol are also treated as Green.",
   "image": "BS39-046.jpg",
   "block": "39",
   "saga": 7,
@@ -21876,11 +22058,14 @@
       "kind": "spirit",
       "exhaustedOnly": true,
       "if": {
-       "hasSymbol": "green"
+       "hasSymbol": [
+        "green",
+        "green"
+       ]
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Destroy an opposing Cost 5 or less Spirit. {{Rush|Green}} (While you have Green symbols, the following effects activate next) : Put a core from the Void to this Spirit. : Return an opposing exhausted Spirit to the deckbottom."
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Destroy an opposing Cost 5 or less Spirit. {{Rush|Green}} (While you have Green symbols, the following effects activate next) Green: Put a core from the Void to this Spirit. Green + Green: Return an opposing exhausted Spirit to the deckbottom."
    },
    {
     "trigger": "ATTACKS",
@@ -21908,7 +22093,10 @@
       "kind": "spirit",
       "exhaustedOnly": true,
       "if": {
-       "hasSymbol": "green"
+       "hasSymbol": [
+        "green",
+        "green"
+       ]
       }
      }
     ]
@@ -22794,12 +22982,20 @@
   "name_jp": "No.41 サポートセレブレーション",
   "type": "Nexus",
   "color": "blue",
+  "colors": [
+   "blue",
+   "green"
+  ],
   "cost": 4,
   "reduction": {
    "blue": 1,
    "green": 1
   },
   "symbols": 2,
+  "symbolColors": [
+   "blue",
+   "green"
+  ],
   "levels": [
    {
     "cores": 0
@@ -24634,12 +24830,20 @@
   "name_jp": "そびえる机山群",
   "type": "Nexus",
   "color": "red",
+  "colors": [
+   "red",
+   "white"
+  ],
   "cost": 4,
   "reduction": {
    "red": 1,
    "white": 1
   },
   "symbols": 2,
+  "symbolColors": [
+   "red",
+   "white"
+  ],
   "levels": [
    {
     "cores": 0
@@ -24731,12 +24935,20 @@
   "name_jp": "終末描かれしキャンバス",
   "type": "Nexus",
   "color": "purple",
+  "colors": [
+   "purple",
+   "green"
+  ],
   "cost": 4,
   "reduction": {
    "purple": 1,
    "green": 1
   },
   "symbols": 2,
+  "symbolColors": [
+   "green",
+   "purple"
+  ],
   "levels": [
    {
     "cores": 0
@@ -25614,6 +25826,14 @@
   "name_jp": "起源神皇龍ダイオリジン",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 8,
   "reduction": {
    "red": 1,
@@ -25624,6 +25844,9 @@
    "blue": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -25664,6 +25887,14 @@
   "name_jp": "光導神ゾディアック・ピオーズ",
   "type": "Spirit",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 12,
   "reduction": {
    "red": 1,
@@ -25674,6 +25905,10 @@
    "blue": 1
   },
   "symbols": 2,
+  "symbolColors": [
+   "purple",
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -25716,6 +25951,14 @@
   "name_jp": "邪神皇デスピアズ",
   "type": "Ultimate",
   "color": "red",
+  "colors": [
+   "red",
+   "purple",
+   "green",
+   "white",
+   "yellow",
+   "blue"
+  ],
   "cost": 6,
   "reduction": {
    "ultimate": 3
@@ -27078,7 +27321,7 @@
    "red": 2,
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -27119,7 +27362,7 @@
    "red": 2,
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -27160,7 +27403,7 @@
    "red": 3,
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -27201,7 +27444,7 @@
    "purple": 2,
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -27242,7 +27485,7 @@
    "purple": 2,
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -27304,7 +27547,7 @@
    "purple": 2,
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -27345,7 +27588,7 @@
    "purple": 3,
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -27386,7 +27629,7 @@
    "green": 2,
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -27427,7 +27670,7 @@
    "green": 3,
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -27468,7 +27711,7 @@
    "green": 3,
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -27508,7 +27751,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -27539,7 +27782,7 @@
   "reduction": {
    "purple": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -27570,7 +27813,7 @@
   "reduction": {
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -27885,7 +28128,7 @@
    "red": 2,
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -27956,7 +28199,7 @@
    "green": 2,
    "blue": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 0,
@@ -28630,7 +28873,7 @@
   "reduction": {
    "red": 5
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -28675,6 +28918,9 @@
    "purple": 2
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -28716,7 +28962,11 @@
    "red": 4,
    "purple": 1
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "purple",
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -28759,6 +29009,9 @@
    "white": 3
   },
   "symbols": 1,
+  "symbolColors": [
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -28795,7 +29048,21 @@
    "This Spirit's symbol is also treated as White."
   ],
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "M"
+  "rcode": "M",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     3
+    ],
+    "symbol": true,
+    "colors": [
+     "white"
+    ]
+   }
+  ]
  },
  {
   "id": "BSC26-020",
@@ -29216,6 +29483,9 @@
    "red": 1
   },
   "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -29370,7 +29640,7 @@
   "color": "white",
   "cost": 3,
   "reduction": {
-   "white": 2
+   "white": 1
   },
   "symbols": 1,
   "levels": [
@@ -29616,7 +29886,7 @@
   "reduction": {
    "white": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -29696,7 +29966,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -29728,7 +29998,11 @@
    "red": 2,
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 2,
+  "symbolColors": [
+   "green",
+   "red"
+  ],
   "levels": [
    {
     "cores": 1
@@ -29763,7 +30037,7 @@
   "reduction": {
    "green": 1
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 5
@@ -29794,7 +30068,7 @@
   "reduction": {
    "white": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -29946,7 +30220,11 @@
    "red": 2,
    "green": 2
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "green",
+   "red"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -29994,7 +30272,7 @@
   "reduction": {
    "green": 6
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -30077,7 +30355,11 @@
    "white": 3,
    "red": 3
   },
-  "symbols": 1,
+  "symbols": 2,
+  "symbolColors": [
+   "red",
+   "white"
+  ],
   "levels": [
    {
     "cores": 1,
@@ -30685,7 +30967,7 @@
   "reduction": {
    "yellow": 4
   },
-  "symbols": 1,
+  "symbols": 2,
   "levels": [
    {
     "cores": 1,
@@ -32180,7 +32462,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -32217,7 +32499,7 @@
   "reduction": {
    "yellow": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1,
@@ -32253,7 +32535,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -32285,7 +32567,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -32317,7 +32599,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -32349,7 +32631,7 @@
   "reduction": {
    "yellow": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -33016,7 +33298,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -33046,7 +33328,7 @@
   "reduction": {
    "red": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -33076,7 +33358,7 @@
   "reduction": {
    "red": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -33107,7 +33389,11 @@
    "red": 2,
    "purple": 1
   },
-  "symbols": 0,
+  "symbols": 2,
+  "symbolColors": [
+   "purple",
+   "red"
+  ],
   "levels": [
    {
     "cores": 2
@@ -33144,7 +33430,7 @@
   "reduction": {
    "purple": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 3
@@ -33175,7 +33461,11 @@
    "purple": 2,
    "white": 1
   },
-  "symbols": 0,
+  "symbols": 2,
+  "symbolColors": [
+   "purple",
+   "white"
+  ],
   "levels": [
    {
     "cores": 1
@@ -33209,7 +33499,7 @@
   "reduction": {
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 1
@@ -33239,7 +33529,7 @@
   "reduction": {
    "green": 2
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -33269,7 +33559,7 @@
   "reduction": {
    "yellow": 3
   },
-  "symbols": 0,
+  "symbols": 1,
   "levels": [
    {
     "cores": 2
@@ -33299,7 +33589,10 @@
   "reduction": {
    "ultimate": 2
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "ultimate"
+  ],
   "levels": [
    {
     "cores": 2
@@ -33342,7 +33635,10 @@
    "yellow": 1,
    "blue": 1
   },
-  "symbols": 0,
+  "symbols": 1,
+  "symbolColors": [
+   "green"
+  ],
   "levels": [
    {
     "cores": 1

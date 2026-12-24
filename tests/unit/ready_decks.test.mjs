@@ -32,10 +32,10 @@ test('RD-1 the 26 official ready decks are in PREBUILT with their published reci
   }
 });
 
-test('RD-2 the published recipes are 40 cards, except the two pages that publish 41 / 37 cards', async () => {
+test('RD-2 the published recipes are 40 cards, except the page that publishes 41 cards', async () => {
   const r = await ev(() => BS.PREBUILT.filter(d => d.kind === 'ready').map(d => [d.id, Object.values(d.recipe).reduce((a, b) => a + b, 0)]));
   const odd = r.filter(x => x[1] !== 40);
-  assert.deepEqual(odd, [['rbs01-5', 41], ['rdb01-1', 37]], 'battlespirits.com publishes 41 cards for 26RBS01 #5 and 37 for 26RDB01 #1');
+  assert.deepEqual(odd, [['rbs01-5', 41]], 'battlespirits.com publishes 41 cards for 26RBS01 #5');
 });
 
 test('RD-3 every complete ready deck validates as Standard; all published cards are in the library after the 2026-11-01 playable pass', async () => {
@@ -44,10 +44,10 @@ test('RD-3 every complete ready deck validates as Standard; all published cards 
   assert.deepEqual(missing, [], 'the playable pass put every ready-deck card in the library');
   for (const [id, miss, v, label] of r) {
     if (miss > 0) assert.match(label, new RegExp(`\\(incomplete, ${miss} missing\\)`));
-    else if (id !== 'rdb01-1') assert.ok(v.ok, `${id}: ${v.errors.join(' / ')}`);   // rdb01-1 is 37 cards as published
+    else assert.ok(v.ok, `${id}: ${v.errors.join(' / ')}`);
   }
   assert.equal(r.filter(x => x[1] === 0).length, 26, 'all 26 published recipes are fully in the library');
-  assert.deepEqual(r.filter(x => x[1] === 0 && !x[2].ok).map(x => x[0]), ['rdb01-1'], 'only the 37-card published recipe is short of 40');
+  assert.deepEqual(r.filter(x => x[1] === 0 && !x[2].ok).map(x => x[0]), [], 'every published recipe is a legal Standard deck');
 });
 
 test('RD-4 the six hand-made colour / Contract decks are hidden fixtures, not ready-made decks', async () => {

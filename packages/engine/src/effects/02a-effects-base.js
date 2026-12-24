@@ -30,11 +30,11 @@ function fxEntries(f) {
 const nexusDeathHears = p => !!G && !!G.evQ && fieldList(p).concat(p.hand, p.trash).some(f => fxEntries(f).some(({ e }) => e.trigger === 'ALLY_NEXUS_DESTROYED'));
 function fxMatch(card, m, inst) {
   if (m && m.anyOf) return m.anyOf.some(x => fxMatch(card, x, inst));      // v420 OR of match objects
-  if (!m || (!m.name && !m.underName && !m.notName && !m.notColor && !m.bpBoosted && !m.family && !m.familyAll && !m.keyword && !m.keywordAny && !m.notKeyword && !m.noText && !m.hasTrigger && m.costGe == null && m.costLe == null && !m.costIn && !m.type && !m.color && !m.noUlt && !m.team && m.symbolsGe == null && m.symbolsLe == null && m.redColorsGe == null && m.colorsGe == null && !m.hasBrave && !m.noBrave && !m.hasBurst && !m.noBurst && m.bpLe == null && m.bpGe == null && m.exhausted == null && m.heavy == null && m.cantAB == null && m.hasSoul == null && m.advented == null && m.coresGe == null && m.coresLe == null && !m.originalNexus && !m.colors && !m.grandwalker)) return true;      // v214 originalNexus is not an empty match
+  if (!m || (!m.name && !m.underName && !m.notName && !m.notColor && !m.bpBoosted && !m.family && !m.familyAll && !m.keyword && !m.keywordAny && !m.notKeyword && !m.noText && !m.hasTrigger && m.costGe == null && m.costLe == null && !m.costIn && !m.type && !m.typeAny && !m.color && !m.noUlt && !m.team && m.symbolsGe == null && m.symbolsLe == null && m.redColorsGe == null && m.colorsGe == null && !m.hasBrave && !m.noBrave && !m.hasBurst && !m.noBurst && m.bpLe == null && m.bpGe == null && m.exhausted == null && m.heavy == null && m.cantAB == null && m.hasSoul == null && m.advented == null && m.coresGe == null && m.coresLe == null && !m.originalNexus && !m.grandwalker)) return true;      // v214 originalNexus is not an empty match
   if (m.notName && [].concat(m.notName).some(n => card.name.toLowerCase().includes(n.toLowerCase()))) return false;
   if (m.bpBoosted && !(inst && lvIndex(inst) >= 0 && bpOf(inst) > (card.levels[lvIndex(inst)].bp || 0))) return false;
   if (m.noUlt && card.type === 'Ultimate') return false;
-  if ((m.colors || m.grandwalker || m.heavy) && !fxMatchExtra(card, m, inst)) return false;      // D3: 02ab
+  if ((m.grandwalker || m.heavy) && !fxMatchExtra(card, m, inst)) return false;      // D3: 02ab
   if (m.notColor && [].concat(m.notColor).some(x => (card.colors || [card.symbol]).concat(inst ? alsoTreated(inst, 'color') : []).includes(x))) return false;
   if (m.mono === true && (card.colors || [card.symbol]).length !== 1) return false;
   if (m.color && ![].concat(m.color).some(x => (card.colors || [card.symbol]).concat(inst ? alsoTreated(inst, 'color') : []).includes(x))) return false;
@@ -60,7 +60,7 @@ function fxMatch(card, m, inst) {
   if (m.noBrave && inst && inst.brave) return false;
   if (m.hasBrave && !(inst && inst.brave)) return false;
   if (m.colorsGe != null && !((card.colors || [card.symbol]).length >= m.colorsGe)) return false;
-  if (m.redColorsGe != null && !(Object.keys(card.reduction || {}).length >= m.redColorsGe)) return false;
+  if (m.redColorsGe != null && !((card.reduction || {}).all ? 6 >= m.redColorsGe : COLORS.filter(k => (card.reduction || {})[k]).length >= m.redColorsGe)) return false;
   if (m.symbolsGe != null && !((card.symbols || 0) >= m.symbolsGe)) return false;
   if (m.symbolsLe != null && !((card.symbols || 0) <= m.symbolsLe)) return false;      // v595
   if (m.familyAll && !m.familyAll.every(n => cfam(card, inst).includes(n))) return false;
@@ -146,7 +146,7 @@ function fxIf(owner, opp, c, ctx) {
   if (c.byOppFx != null && !!(ctx && ctx.byOppFx) !== c.byOppFx) return false;            // v0.73 "destroyed by / would leave the Field due to opposing effects" (not BP comparison)
   if (c.byBattle != null && !!(ctx && ctx.byBattle) !== c.byBattle) return false;          // v191 "destroyed via BP comparison"
   if (c.symColorsGe != null && !(COLORS.filter(k => (symbolsOn(owner)[k] || 0) >= 1).length + (c.symColorsPlain ? 0 : grandFieldColors(owner)) >= c.symColorsGe)) return false;   // v387 Six Heaven Rush: "two or more symbol colors"
-  if (c.hasSymbol != null && ![].concat(c.hasSymbol).every(k => (symbolsOn(owner)[k] || 0) >= 1)) return false;   // v0.55 Rush: a Field symbol of that colour
+  if (c.hasSymbol != null && ![].concat(c.hasSymbol).every((k, i, a) => (symbolsOn(owner)[k] || 0) >= a.filter(x => x === k).length)) return false;   // v0.55 Rush: a Field symbol of that colour; v661 ['red','red'] = two of them
   if (c.onlySymbols != null) { const sy = symbolsOn(owner); if (!((sy[c.onlySymbols] || 0) >= 1) || Object.keys(sy).some(k => k !== c.onlySymbols && sy[k] > 0)) return false; }      // v0.179 "only White symbols on your Field" (at least one, none of another colour)
   if (c.firstBlock != null && ((owner.blocksThisTurn || 0) <= 1) !== c.firstBlock) return false;      // v0.196 (counter bumped when the block is declared; BLOCKS fires after)
   if (c.firstAttack != null && ((owner.attacksThisTurn || 0) <= 1) !== c.firstAttack) return false;
@@ -401,23 +401,6 @@ function blocksAsAtkOn(owner, s) {
     && (!e.lv || e.lv.includes(lvNo(f))) && (!e.to || e.to !== 'self' || f === s) && (!e.oc || ocActive(f)) && fxIf(owner, opp, e.if, { selfInst: f })
     && (!e.match || fxMatch(CARDS[s.id], e.match, s))));
 }
-/* v224 STATIC COST_RELIEF: exhaust one of your Nexuses ("when you would pay costs via your X effects") to treat one cost as paid.
-   Can't Stack: one relief per turn per card. */
-function exhaustCostRelief(p, exclude) {
-  if (!G) return 0;
-  const opp = G.p[other(p.key)];
-  for (const f of p.nexus) {
-    if (f === exclude || f.exhausted) continue;
-    const L = lvNo(f);
-    for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'COST_RELIEF' && (!e.lv || e.lv.includes(L)) && (!e.oc || ocActive(f))
-      && f.coReliefTurn !== G.turnNo && (!e.match || fxMatch(CARDS[f.id], e.match, f)) && fxIf(p, opp, e.if || {}, { selfInst: f })) {
-      f.exhausted = true; f.coReliefTurn = G.turnNo;
-      log(`${CARDS[f.id].name} is exhausted: one cost is treated as paid.`);
-      return e.n || 1;
-    }
-  }
-  return 0;
-}
 function activeLowAtk() {
   if (!G) return 0;
   let lim = 0;
@@ -449,4 +432,4 @@ async function fxPickTarget(c, cands, text) {      // v574: fxPickRaw (02w) is t
   return t && c.src && c.ctx && !c.ctx.tenmaDone ? tenmaRedirect(c, t) : t;
 }
 const SOUL_SRC = ['self', 'hand', 'trash', 'handOrTrash', 'reveal', 'trashOrUnder'];
-const hasMatch = m => !!m && (m.anyOf || m.name || m.underName || m.notName || m.bpBoosted || m.family || m.costGe != null || m.costLe != null || m.costIn || m.type || m.typeAny || m.color || m.notColor || m.familyAll || m.keyword || m.keywordAny || m.notKeyword || m.noText || m.hasTrigger || m.team || m.coresGe != null || m.coresLe != null || m.originalNexus || m.symbolsGe != null || m.symbolsLe != null || m.bpGe != null || m.hasBrave || m.noBrave || m.hasBurst || m.noBurst || m.cantAB || m.colors || m.grandwalker);      // v300 symbolsGe counts as a match key
+const hasMatch = m => !!m && (m.anyOf || m.name || m.underName || m.notName || m.bpBoosted || m.family || m.costGe != null || m.costLe != null || m.costIn || m.type || m.typeAny || m.color || m.notColor || m.familyAll || m.keyword || m.keywordAny || m.notKeyword || m.noText || m.hasTrigger || m.team || m.coresGe != null || m.coresLe != null || m.originalNexus || m.symbolsGe != null || m.symbolsLe != null || m.bpGe != null || m.hasBrave || m.noBrave || m.hasBurst || m.noBurst || m.cantAB || m.grandwalker);      // v300 symbolsGe counts as a match key

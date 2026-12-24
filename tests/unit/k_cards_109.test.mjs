@@ -139,9 +139,10 @@ test('K-1116 BS70-004 Nogihara Geozard: reveals two (three at six counters), add
     await BS.fireFx(P, 'SUMMONED', a, { subject: a }); const first = { hand: P.hand.length, trash: P.trash.length };
     P.onceUsed = {}; a.fxUsed = {}; P.count = 6; P.hand = []; P.trash = []; P.deck = [BS.mkInst(any), BS.mkInst(any), BS.mkInst(nxId), BS.mkInst(any)];
     await BS.fireFx(P, 'SUMMONED', a, { subject: a }); const second = { hand: P.hand.length, trash: P.trash.length };
-    P.hand = []; P.deck = [BS.mkInst(any), BS.mkInst(any)]; const nx = BS.mkInst(nxId); P.nexus = [nx]; await BS.fireFx(P, 'ALLY_NEXUS_DESTROYED', a, { subject: nx });
-    return { first, second, drew: P.hand.length, partial: BS.CARDS['BS70-004'].partial }; })()`);
-  assert.equal(r.partial, false, JSON.stringify(r)); assert.deepEqual(r.first, { hand: 0, trash: 2 }, JSON.stringify(r)); assert.deepEqual(r.second, { hand: 1, trash: 2 }, JSON.stringify(r)); assert.equal(r.drew, 1, JSON.stringify(r));
+    P.hand = []; P.deck = [BS.mkInst(any), BS.mkInst(any)]; const nx = BS.mkInst(nxId); P.nexus = [nx]; await BS.fireFx(P, 'ALLY_NEXUS_DESTROYED', a, { subject: nx }); const main = P.hand.length;      // (Either Attack Step)
+    G.step = 5; await BS.fireFx(P, 'ALLY_NEXUS_DESTROYED', a, { subject: nx });
+    return { first, second, main, drew: P.hand.length, partial: BS.CARDS['BS70-004'].partial }; })()`);
+  assert.equal(r.partial, false, JSON.stringify(r)); assert.deepEqual(r.first, { hand: 0, trash: 2 }, JSON.stringify(r)); assert.deepEqual(r.second, { hand: 1, trash: 2 }, JSON.stringify(r)); assert.equal(r.main, 0); assert.equal(r.drew, 1, JSON.stringify(r));
 });
 
 test('K-1117 BS70-048 HighEvo-Frost: Attacks gives a counter and adds a revealed Burst card; its Burst returns a LV2 Spirit to the deckbottom and summons itself', async () => {

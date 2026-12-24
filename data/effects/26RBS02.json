@@ -121,7 +121,6 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "GRANT_FLAG",
@@ -332,7 +331,8 @@
       }
      }
     ],
-    "raw": "[LV1-2] (Start of Your Attack Step) (Can't Stack) Target one of your Spirits with Clash. During this turn, when only the opposing Spirit is destroyed by comparing BP with it, draw a card."
+    "raw": "[LV1-2] (Start of Your Attack Step) (Can't Stack) Target one of your Spirits with Clash. During this turn, when only the opposing Spirit is destroyed by comparing BP with it, draw a card.",
+    "noStack": true
    }
   ],
   "fxComplete": true
@@ -390,7 +390,6 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "BP_PLUS",
@@ -996,7 +995,8 @@
       ],
       "is": true,
       "withNexus": true
-     }
+     },
+     "oppTurn": false
     },
     "actions": [
      {
@@ -1210,9 +1210,15 @@
      {
       "do": "BP_TARGET",
       "n": 2000,
-      "to": "pick"
+      "to": "pick",
+      "battle": true
      }
-    ]
+    ],
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    },
+    "exSide": "any"
    }
   ]
  },
@@ -1324,22 +1330,6 @@
  {
   "id": "26RBS02-041",
   "effects": [
-   {
-    "trigger": "SUMMONED",
-    "lv": [
-     1,
-     2
-    ],
-    "actions": [
-     {
-      "do": "BOUNCE_OPP",
-      "to": "hand",
-      "kind": "spirit",
-      "bpLe": 3000
-     }
-    ],
-    "raw": "[LV1-2] (When Summoned) Target an opposing 3000 BP or less Spirit. Return it to the Hand."
-   },
    {
     "trigger": "SUMMONED",
     "lv": [
@@ -1685,7 +1675,8 @@
       }
      }
     ],
-    "raw": "[LV2] When this Spirit is exhausted by an opposing effect, target an exhausted \"Wailwraith\"/ \"Hexcraft\" family Spirit you control. Refresh it."
+    "raw": "[LV2] When this Spirit is exhausted by an opposing effect, target an exhausted \"Wailwraith\"/ \"Hexcraft\" family Spirit you control. Refresh it.",
+    "cause": "opp"
    }
   ]
  },
@@ -1976,7 +1967,6 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "BP_MINUS",
@@ -2331,9 +2321,7 @@
      {
       "do": "NEXUS_AS_SPIRIT",
       "match": {
-       "family": [
-        "Cyantree"
-       ]
+       "type": "Nexus"
       },
       "sendCore": "src"
      }
@@ -2379,7 +2367,8 @@
       "n": 6
      }
     ],
-    "raw": "[LV2] (Your Attack Step) (Can't Stack) When the attack of your Spirit with Rumble reduces the opposing Life, discard six cards from the opposing decktop."
+    "raw": "[LV2] (Your Attack Step) (Can't Stack) When the attack of your Spirit with Rumble reduces the opposing Life, discard six cards from the opposing decktop.",
+    "noStack": true
    }
   ],
   "keywords": [
@@ -2564,7 +2553,6 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "GRANT_FLAG",
@@ -2585,8 +2573,7 @@
      {
       "do": "BP_TARGET",
       "n": 5000,
-      "to": "pick",
-      "battle": true
+      "to": "pick"
      }
     ],
     "raw": "[LV2] (Your Attack Step) When only the opposing Spirit is destroyed by comparing BP with your Spirit, target one of your Spirits. During this turn, give it +5000 BP."
@@ -2603,7 +2590,6 @@
      1,
      2
     ],
-    "optional": true,
     "if": {
      "trashNoEx": true
     },
@@ -2621,7 +2607,6 @@
      2
     ],
     "noStack": true,
-    "optional": true,
     "if": {
      "ownDestroyedTurn": {
       "hasTrigger": "DESTROYED"
@@ -2673,7 +2658,6 @@
      2
     ],
     "once": true,
-    "noStack": true,
     "match": {
      "color": "green",
      "family": [
@@ -2688,7 +2672,8 @@
       "costLe": 5
      }
     ],
-    "raw": "[LV1-2] (Your Attack Step) (CSOPT) When your Green \"Primeval Floodragon\" family Spirit reduces the opposing Life, target an opposing Cost 5 or less exhausted Spirit. Heavy exhaust it."
+    "raw": "[LV1-2] (Your Attack Step) (CSOPT) When your Green \"Primeval Floodragon\" family Spirit reduces the opposing Life, target an opposing Cost 5 or less exhausted Spirit. Heavy exhaust it.",
+    "sameName": true
    },
    {
     "trigger": "EXHAUSTED_FX",
@@ -2710,7 +2695,11 @@
       }
      }
     ],
-    "raw": "[LV2] (Your Turn) (Once Per Turn) When Spirits you or the opponent controls are exhausted by your Spirit effects, target a \"Rapid Ripper\" in your Trash. Return it to your Hand."
+    "raw": "[LV2] (Your Turn) (Once Per Turn) When Spirits you or the opponent controls are exhausted by your Spirit effects, target a \"Rapid Ripper\" in your Trash. Return it to your Hand.",
+    "exSide": "any",
+    "if": {
+     "oppTurn": false
+    }
    }
   ]
  },
@@ -2865,7 +2854,6 @@
      2
     ],
     "once": true,
-    "noStack": true,
     "match": {
      "family": [
       "Wailwraith",
@@ -2883,7 +2871,8 @@
       }
      }
     ],
-    "raw": "[LV2] (True Release) (Your Attack Step) (CSOPT) When you make the second or subsequent attack of the turn, and the Spirit that attacks has the \"Wailwraith\"/\"Hexcraft\" family, target a Cost 4 or less Spirit card in your Trash. Return it to the Hand."
+    "raw": "[LV2] (True Release) (Your Attack Step) (CSOPT) When you make the second or subsequent attack of the turn, and the Spirit that attacks has the \"Wailwraith\"/\"Hexcraft\" family, target a Cost 4 or less Spirit card in your Trash. Return it to the Hand.",
+    "sameName": true
    }
   ]
  },
@@ -2921,7 +2910,8 @@
     },
     "if": {
      "byOpp": true,
-     "idle": true
+     "idle": true,
+     "step": "ATTACK"
     },
     "actions": [
      {
@@ -3303,6 +3293,7 @@
      "match": {
       "type": "Nexus"
      },
+     "battle": true,
      "sendCore": "reserve"
     },
     {
@@ -3582,7 +3573,6 @@
      2
     ],
     "noStack": true,
-    "optional": true,
     "if": {
      "ownDestroyedTurn": {
       "color": "purple"
@@ -3689,7 +3679,6 @@
      2
     ],
     "once": true,
-    "noStack": true,
     "optional": true,
     "actions": [
      {
@@ -3697,7 +3686,12 @@
       "n": 1
      }
     ],
-    "raw": "[LV1-2] (Your Turn) (CSOPT) When your Spirits or the opposing Spirits are exhausted via your effect, you can put a core from the Void to your Trash."
+    "raw": "[LV1-2] (Your Turn) (CSOPT) When your Spirits or the opposing Spirits are exhausted via your effect, you can put a core from the Void to your Trash.",
+    "sameName": true,
+    "exSide": "any",
+    "if": {
+     "oppTurn": false
+    }
    }
   ]
  },
@@ -3798,7 +3792,11 @@
       "n": 1,
       "exhaustedOnly": true
      }
-    ]
+    ],
+    "exSide": "any",
+    "if": {
+     "oppTurn": false
+    }
    }
   ]
  },
@@ -4073,7 +4071,6 @@
      2
     ],
     "self": true,
-    "optional": true,
     "actions": [
      {
       "do": "RETURN_TRASH",
@@ -4130,8 +4127,7 @@
      "originalNexus": true
     },
     "if": {
-     "step": "ATTACK",
-     "oppTurn": false
+     "step": "ATTACK"
     },
     "actions": [
      {

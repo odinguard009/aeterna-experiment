@@ -12,10 +12,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: wip/lane-k
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: ${{ github.ref_name }}
           path: main-tools
@@ -26,7 +26,7 @@ jobs:
         run: |
           w=$(git log -1 --format=%ct); m=$(git -C main-tools log -1 --format=%ct)
           if [ "$w" -lt "$m" ]; then echo "wip/lane-k ($(git log -1 --format=%h)) is older than main ($(git -C main-tools log -1 --format=%h)): nothing new to test"; echo "run=0" >> "$GITHUB_OUTPUT"; else echo "run=1" >> "$GITHUB_OUTPUT"; fi
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         if: steps.fresh.outputs.run == '1'
         with:
           node-version: 22

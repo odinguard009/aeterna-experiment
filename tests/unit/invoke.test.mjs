@@ -103,7 +103,7 @@ test('INV68-08 Pay three costs: needs three cores (Reserve or Field); Once Per B
   const r = await ev(`const s = sp('T68-PAY', P, 1), att = sp('T68-FOE', P, 1); G.step = 5; G.attacker = att; G.battleNo = 1; P.reserve.n = 0;
     const i = BS.CARDS['T68-PAY'].effects.findIndex(e => e.invoke); const poor = BS.activatable(P, s, 'FLASH').length; P.reserve.n = 4;
     const ok = await BS.activateFx(P, s, i); const bp = BS.bpOf(att), trash = P.trashCores.n, same = BS.activatable(P, s, 'FLASH').length;
-    G.battleNo = 2; const next = BS.activatable(P, s, 'FLASH').length; return [poor, ok, bp, trash, P.reserve.n, same, next];`);
+    const left = P.reserve.n; P.reserve.n = 3; const same2 = BS.activatable(P, s, 'FLASH').length; G.battleNo = 2; const next = BS.activatable(P, s, 'FLASH').length; return [poor, ok, bp, trash, left, same + same2, next];`);
   assert.deepEqual(r, [0, true, 5000, 3, 1, 0, 1]);
 });
 test('INV68-09 Destroy this Spirit as the cost: it is destroyed first, then the effect resolves; Main only', async () => {

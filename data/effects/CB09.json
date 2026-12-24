@@ -112,5 +112,37 @@
    "Flash - (Either Attack Step)",
    "You can summon this card from the Removed Zone, without paying the cost."
   ]
+ },
+ {
+  "id": "CB09-X06",
+  "fxComplete": false,
+  "residual": [
+   "{{Burst|After an opposing Spirit/Ultimate attacks}}",
+   "Put two cores from the Void to any \"Kamen\" family Spirits you control. After this effect resolves, summon this card without paying the cost.",
+   "[LV1][LV2][LV3]",
+   "This Spirit's symbol is also treated as Red/Purple/White/Yellow/Blue.",
+   "[LV2][LV3] (When Attacks/Blocks)",
+   "Destroy an opposing 5000 BP or less Spirit. Increase the limit of this \"BP Destruction Effect\" by +1000 for each \"Kamen\" family Spirit you control."
+  ],
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "symbol": true,
+    "colors": [
+     "red",
+     "purple",
+     "white",
+     "yellow",
+     "blue"
+    ]
+   }
+  ]
  }
 ]

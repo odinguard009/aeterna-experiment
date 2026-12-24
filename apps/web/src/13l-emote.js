@@ -34,6 +34,7 @@ const PLAYED_MS = 2000; let PLAYED_Q = [];
 /* PF9 item 1 (owner 2026-11-15, one animation at a time): the reveal takes its own slot in the cue queue (aeGroup/aeSlot, 13g-anim.js), so it never plays
    over a summon, a core flight or a ribbon and the engine waits for it; its length follows the Speed setting. PLAYED_Q lists the reveals still waiting.
    Revert: restore the PLAYED_ON / playedNext queue of v0.238.0 */
+const playedHead = (side, kind) => { const v = kind === 'MAGIC' ? 'Cast' : 'Summon'; return side === 'opponent' ? `CPU ${v}s:` : `You ${v}:`; };
 function playedReveal(ev, kind) {
   if (SIM || animMode() === 'off' || !CARDS[ev.id]) return;
   const L = $('ae-fx'); if (!L) return;
@@ -42,7 +43,7 @@ function playedReveal(ev, kind) {
   const go = () => {
     const i = PLAYED_Q.indexOf(it); if (i >= 0) PLAYED_Q.splice(i, 1);
     const c = CARDS[ev.id], d = document.createElement('div'); d.className = 'ae-magic' + (ev.side === 'opponent' ? ' cpu' : '') + (animMode() === 'full' ? '' : ' calm'); d.dataset.kind = kind;
-    d.innerHTML = `<div class="ae-magic-card">${cardFaceHTML(c, true)}</div><div class="ae-magic-h">${ev.side === 'opponent' ? 'CPU' : 'YOU'} · ${kind} · ${esc(c.name)}</div>`;
+    d.innerHTML = `<div class="ae-magic-card">${cardFaceHTML(c, true)}</div><div class="ae-magic-h"><small>${playedHead(ev.side, kind)}</small><b>${esc(c.name)}</b></div>`;
     L.appendChild(d); setTimeout(() => d.remove(), ms);
     if (f !== 1 && d.getAnimations) d.getAnimations().forEach(a => { a.updatePlaybackRate(1 / f); });
   };

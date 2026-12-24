@@ -31,7 +31,7 @@ test('C52-03 Nexus LV2+ text stays staged without level data; Magic with two tim
 });
 test('C52-04 promoted cards are marked compiled, and none of them is also staged', () => {
   const pack = JSON.parse(readFileSync(join(ROOT, 'build/all-cards.json'), 'utf8'));
-  const comp = pack.filter(c => /compile_effects/.test(c.note || '') && !/Partial card \(v0\.(79\.0|191\.0)/.test(c.note || ''));      // v0.79.0: A1 partial cards are checked in partial79
+  const comp = pack.filter(c => /compile_effects/.test(c.note || '') && !/Partial card \(v0\.(79\.0|191\.0)/.test(c.note || '') && !/^Reprint: /.test((c.residual || [''])[0]) && c.id !== 'BS35-074');      // v0.269.0: reprints with the text of another printing went back to partial, BS35-074 too (its LV2);      // v0.79.0: A1 partial cards are checked in partial79
   assert.ok(comp.length >= 340, String(comp.length));
   assert.ok(comp.every(c => c.fxComplete === true && !(c.residual || []).length));
 });

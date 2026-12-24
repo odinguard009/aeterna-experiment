@@ -43,6 +43,26 @@
   ]
  },
  {
+  "id": "SD03-007",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "symbol": true,
+    "color": true,
+    "colors": [
+     "red"
+    ]
+   }
+  ]
+ },
+ {
   "id": "SD03-008",
   "fxComplete": true,
   "effects": [

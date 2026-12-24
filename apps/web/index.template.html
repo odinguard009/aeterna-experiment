@@ -166,7 +166,7 @@
         <span class="sub" style="font-size:.78em;font-weight:800;letter-spacing:.14em">CPU DECK</span>
         <select id="play-cpu" class="in" aria-label="CPU deck"></select></div>
       <div class="card stepc"><div class="row"><span class="no">3</span><b>Rules</b></div>
-        <span class="sub" style="font-size:.78em;font-weight:800;letter-spacing:.14em">FORMAT</span><div class="row" id="pl-fmt" role="group" aria-label="Format" style="gap:6px;flex-wrap:wrap"></div>
+        <span class="sub" style="font-size:.78em;font-weight:800;letter-spacing:.14em">FORMAT</span><div class="row" id="pl-fmt" role="group" aria-label="Format" style="gap:6px;flex-wrap:wrap"></div><span class="sub" id="pl-fmt-note" style="font-size:.8em" hidden>Preview: the effects of some Eternal cards are not finished yet.</span>
         <span class="sub" style="font-size:.78em;font-weight:800;letter-spacing:.14em">FIRST TURN</span><div class="row" id="pl-first" role="group" aria-label="First turn" style="gap:6px;flex-wrap:wrap"></div>
         <span class="sub" style="font-size:.78em;font-weight:800;letter-spacing:.14em">GAME SPEED</span><div class="row" id="pl-speed" role="group" aria-label="Game speed" style="gap:6px;flex-wrap:wrap"></div>
         <div class="setrow" style="border:0;padding:4px 0"><div class="grow"><b>Learning hints</b><span class="sub" style="font-size:.8em">Shows what you can do now.</span></div><button class="sw2" id="pl-hints" data-a="play-hints" aria-label="Learning hints"></button></div></div></div>
@@ -303,14 +303,15 @@
 <div id="bug-overlay" class="bug-ov" role="dialog" aria-modal="true" aria-labelledby="bug-h" hidden>
   <form class="modal-box bug-box" id="bug-form" autocomplete="off">
     <h2 class="modal-title" id="bug-h">Report a Bug</h2>
-    <p class="bug-note">Opens a pre-filled issue on GitHub. You send it with your own GitHub login; nothing leaves this device until you do.</p>
+    <p class="bug-note">No GitHub account? Tap Report File and send that file to the person who invited you. Nothing leaves this device until you send it.</p>
     <label>Type<select id="bug-kind" class="sel"><option value="bug">Bug</option><option value="display">Display or layout problem</option><option value="card">Wrong card text or effect</option><option value="idea">Idea</option></select></label>
     <label>Summary<input id="bug-title" class="se" maxlength="100" required></label>
     <label>What happened<textarea id="bug-text" rows="4" maxlength="1500"></textarea></label>
     <label>Steps to reproduce (optional)<textarea id="bug-steps" rows="3" maxlength="800" placeholder="1. Open … 2. Tap …"></textarea></label>
     <label class="bug-chk"><input type="checkbox" id="bug-info" checked> Add version, page and screen size</label>
     <label class="bug-chk"><input type="checkbox" id="bug-log"> Add the last lines of the match log (during a match)</label>
-    <div class="modal-btns"><button type="button" class="modal-btn cancel" data-a="bug-close">Cancel</button><button type="submit" class="modal-btn primary">Open on GitHub</button></div>
+    <div class="modal-btns"><button type="button" class="modal-btn cancel" data-a="bug-close">Cancel</button><button type="submit" class="modal-btn">Open on GitHub</button><button type="button" class="modal-btn primary" data-a="bug-file">Report File</button></div>
+    <p class="bug-note" id="bug-done" role="status"></p>
   </form>
 </div>
 <div id="ae-fx" aria-hidden="true"><div class="ae-strip" hidden></div></div>

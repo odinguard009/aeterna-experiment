@@ -7,7 +7,7 @@ import { existsSync } from 'node:fs';
 
 const FULL = process.argv.includes('--full');
 // GUARDS (2026-10-30): the two files that failed most often in the ~20 min pre-push (FX coverage floor, flag lists), ~15 s here instead.
-const SMOKE = ['build', 'data', 'pack', 'budget', 'engine', 'fx_generated_cases', 'strict_effects'].map((f) => `tests/unit/${f}.test.mjs`);
+const SMOKE = ['build', 'data', 'pack', 'budget', 'engine', 'fx_generated_cases', 'strict_effects', 'offline_bundle', 'dev_inventory', 'fandom_import'].map((f) => `tests/unit/${f}.test.mjs`);
 // v0.199.1 (2026-10-31): budget.test.mjs has wall-clock limits (B09-B12); beside fx_generated_cases it measured 3.2-3.7 s for the 3 s page-ready budget, so the loop failed on Windows. Run it alone, as tools/quick-tests.mjs already does (TIMING).
 const TIMING = new Set(['tests/unit/budget.test.mjs']);
 const SMOKE_FAST = SMOKE.filter((f) => !TIMING.has(f));
