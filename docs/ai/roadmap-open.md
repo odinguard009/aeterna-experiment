@@ -2,6 +2,8 @@
 
 Read the lines for the colour or mechanic you touch before starting. Newest first. When an item is finished, delete it here.
 
+**Plan to the alpha test and v1.0 (2026-12-24, proposal): `docs/ai/v1-plan.md`.**
+
 ## Current focus (owner order 2026-11-30): engine and card-effect input
 - Card input, v0.266.0 batch (2026-12-24): 13 cards in about two hours of one session, roughly 10 minutes a card including engine fields and tests. What worked: grouping by shared hook (heavy exhaust gave 5 cards). Next groups: BS66-055 (mill per opposing Spirit), SD67-008 (conditional `noFx`), BS65-038 / BS66-042 (remain on the Field; "opponent" includes battle, "opposing effects" does not). Parked: face-up deck card (BS67-037, BS67-040, BS69-045), no engine support yet.
 Owner: ignore real-device checks, PvP hosting and the UI audit findings until told to touch them. Lane K resumed by the owner (2026-12-22); CPU P3/P5 closed, no retry. Plans: `docs/ai/engine-and-bot-plan.md` (CPU steps P0-P8 and card-input steps I0-I5, each with a gate). Start order: I0 and P0 (measure only, no risk), RA-PENDING-REF (small rule check), then P2 (state clone) and I1 (mechanic-first batches); I4 (round-trip check) before any speed-up of input.
