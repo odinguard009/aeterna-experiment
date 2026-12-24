@@ -88,17 +88,18 @@ export async function startServer({ port = 0, server = null, origin = null, maxR
     if (!room.seats.player || (room.mode === 'pvp' && !room.seats.opponent)) return null;      // a pvp match starts when both seats are claimed
     let h = hosts.get(room.id);
     if (!h) {
-      h = newRoomHost(loadEngine({ sim: false, format }), { send: route(room), decideTimeoutMs, onOver: hh => recordMatch(room, hh) });
+      h = newRoomHost(loadEngine({ sim: false, format, pool: format === 'standard' ? 'standard' : 'all' }), { send: route(room), decideTimeoutMs, onOver: hh => recordMatch(room, hh) });
       hosts.set(room.id, h);
       const s = room.seats.player;
       const o = room.mode === 'pvp' ? room.seats.opponent : null;
-      for (const x of [s, o]) if (x && typeof x.deck === 'object' && !h.E.__ctx.BS.validateDeck(x.deck, format).ok) {      // the page checks this too, but a page can be changed
+      for (const x of [s, o]) if (x && typeof x.deck === 'object' && !(Object.keys(x.deck).every(id => h.E.CARDS[id]) && h.E.__ctx.BS.validateDeck(x.deck, format).ok)) {      // the page checks this too, but a page can be changed
         toRoom(room, { t: 'error', fatal: true, message: `the deck of ${x === s ? 'player 1' : 'player 2'} is not legal in ${format}` });
         endRoom(room); return null;
       }
       for (const c of subsIn(room.id)) h.register(c.key);      // everyone watching gets the first frame
       if (o) toRoom(room, { t: 'names', player: s.displayName || null, opponent: o.displayName || null });
-      h.start(o ? { deck: s.deck, deckB: o.deck, humanB: true, nameB: o.displayName, keyA: s.key, keyB: o.key, seed: room.seed } : { deck: s.deck, deckB: room.bot, keyA: s.key, seed: room.seed });
+      // no name goes into the engine: it would land in the stored record (which outlives the account) and in the text of questions
+      h.start(o ? { deck: s.deck, deckB: o.deck, humanB: true, keyA: s.key, keyB: o.key, seed: room.seed } : { deck: s.deck, deckB: room.bot, keyA: s.key, seed: room.seed });
     }
     return h;
   };

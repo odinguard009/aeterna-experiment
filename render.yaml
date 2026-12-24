@@ -6,8 +6,8 @@ services:
     plan: free
     branch: main
     autoDeployTrigger: checksPass
-    buildCommand: cd apps/server && npm install --omit=dev
-    startCommand: node apps/server/src/serve.mjs
+    buildCommand: cd apps/server && npm install --omit=dev && cd ../.. && node -e "import('./tools/build.mjs').then(m => m.allCards())"
+    startCommand: node --max-old-space-size=300 --max-semi-space-size=4 apps/server/src/serve.mjs      # 512 MB host; measured by tools/check_memory.mjs in CI
     healthCheckPath: /health
     envVars:
       - key: NODE_VERSION

@@ -20,7 +20,7 @@ async function onlConfig() {
   try {
     const r = await fetch(origin.replace(/\/+$/, '') + '/api/config', { cache: 'no-store' });
     if (r.ok) { const j = await r.json(); ONL_CFG = { wsUrl: j.wsUrl || null, discord: !!j.discord, google: !!j.google, email: !!j.email, serverOk: true, checked: true }; }
-    else ONL_CFG = { wsUrl: null, discord: false, serverOk: false, checked: true };
+    else ONL_CFG = { wsUrl: null, discord: false, serverOk: false, checked: true, closed: /not open/.test((await r.json()).error || '') };
   } catch (e) { ONL_CFG = { wsUrl: null, discord: false, serverOk: false, checked: true, unreachable: true }; }
   return ONL_CFG;
 }

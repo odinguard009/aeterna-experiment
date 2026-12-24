@@ -58,15 +58,16 @@ export async function serve({
   }
   const svc = accounts({ store, origin: origin0, mailer, secure: origin0.startsWith('https://') });
   // A Discord provider exists only when the deployment configured it; the routes answer 501 otherwise.
-  const discordProvider = discord || (process.env.DISCORD_CLIENT_ID && process.env.DISCORD_CLIENT_SECRET
+  const set = k => { const v = String(process.env[k] || '').trim(); return v && v !== '-' ? v : null; };      // "-" is the guide's "not yet" for a host that wants every field filled
+  const discordProvider = discord || (set('DISCORD_CLIENT_ID') && set('DISCORD_CLIENT_SECRET')
     ? discordOAuth({
-        clientId: process.env.DISCORD_CLIENT_ID,
-        clientSecret: process.env.DISCORD_CLIENT_SECRET,
+        clientId: set('DISCORD_CLIENT_ID'),
+        clientSecret: set('DISCORD_CLIENT_SECRET'),
         redirectUri: process.env.DISCORD_REDIRECT_URI || `${origin0}/api/login/discord/callback`,
       })
     : null);
-  const googleProvider = google || (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET
-    ? googleOAuth({ clientId: process.env.GOOGLE_CLIENT_ID, clientSecret: process.env.GOOGLE_CLIENT_SECRET, redirectUri: `${origin0}/api/login/google/callback` })
+  const googleProvider = google || (set('GOOGLE_CLIENT_ID') && set('GOOGLE_CLIENT_SECRET')
+    ? googleOAuth({ clientId: set('GOOGLE_CLIENT_ID'), clientSecret: set('GOOGLE_CLIENT_SECRET'), redirectUri: `${origin0}/api/login/google/callback` })
     : null);
   // v0.112.0 (card images online): the on-demand mirror for official card art (git-ignored cache dir).
   const cardImages = cardImageRoute({ mirrorDir: process.env.CARD_IMAGES_DIR || fileURLToPath(new URL('../.card-images', import.meta.url)) });

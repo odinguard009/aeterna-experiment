@@ -159,6 +159,43 @@ test('ON03 limits: a full server refuses a new room but not a rejoin, an unwatch
     const c = await connect(sv.url, { room: 'F3', seat: 'player', deck: { 'BS75-001': 3 } }); open.push(c);
     await waitUntil(() => errorsOf(c).length, 60000, 'an illegal deck is refused');
     assert.match(errorsOf(c)[0].message, /not legal in standard/);
+    const { std } = await poolOf(), stranger = { ...std.PREBUILT.find(x => x.id === 'std01').cards, 'BS01-001': 3 };
+    const d = await connect(sv.url, { room: 'F4', seat: 'player', deck: stranger }); open.push(d);
+    await waitUntil(() => errorsOf(d).length, 60000, 'a card outside the pool is refused, not ignored');
+    assert.match(errorsOf(d)[0].message, /not legal in standard/);
     assert.equal(sv.rooms.rooms.size, 0);
   } finally { for (const c of open) c.close(); await sv.close(); }
+});
+
+test('ON09 the names of signed-in players never enter the engine: not in a frame or a question, not in the stored record', { skip: SKIP }, async () => {
+  const { startServer } = await import('../../apps/server/src/run.mjs');
+  const { memoryStore } = await import('../../apps/server/src/store.mjs');
+  const store = memoryStore(), N1 = '<b>Zorblax', N2 = '<svg onload=x>', ids = { one: '11111111-1111-4111-8111-111111111111', two: '22222222-2222-4222-8222-222222222222' };
+  await store.accounts.create({ id: ids.one, googleId: '1000001', displayName: N1 }); await store.accounts.create({ id: ids.two, googleId: '1000002', displayName: N2 });
+  let next = ids.one;
+  const sv = await startServer({ port: 0, store, accounts: { accountFromCookie: async () => store.accounts.get(next) } }), open = [];
+  try {
+    const a = await connect(sv.url, { room: 'N1', mode: 'pvp', seat: 'player', deck: 'std01', seed: 3 }); open.push(a);
+    await waitUntil(() => a.token, 5000, 'seat 1'); next = ids.two;
+    const b = await connect(sv.url, { room: 'N1', seat: 'opponent', deck: 'std03' }); open.push(b);
+    await waitUntil(() => a.msgs.some(x => x.t === 'over') && b.msgs.some(x => x.t === 'over'), 90000, 'the match ends');
+    assert.equal(a.msgs.find(x => x.t === 'names').opponent, N2, 'the page gets the names on their own');
+    const seen = JSON.stringify([...a.msgs, ...b.msgs].filter(x => x.t !== 'names')), saved = await sv.savedOf('N1');
+    for (const bad of ['Zorblax', 'onload=x']) { assert.ok(!seen.includes(bad)); assert.ok(!JSON.stringify(saved.replay).includes(bad)); }
+    assert.equal(saved.seats[1].displayName, N2);
+    await store.accounts.remove(ids.two);
+    assert.ok(!JSON.stringify(await store.matches.get(saved.id)).includes('onload=x'), 'after deleting the account the name is gone');
+  } finally { for (const c of open) c.close(); await sv.close(); }
+});
+
+async function poolOf() {
+  const { loadEngine } = await import('../../packages/engine/headless.mjs');
+  return { all: loadEngine({ sim: false, format: 'standard', fixtures: false }), std: loadEngine({ sim: false, format: 'standard', pool: 'standard' }) };
+}
+test('ON10 the small card pool of the server holds every Standard-legal card and every card of the legal ready-made decks, and little else', async () => {
+  const { all, std } = await poolOf(), ids = Object.keys(all.CARDS), BS = all.__ctx.BS;
+  const legal = ids.filter(id => BS.standardLegal(id));
+  assert.ok(legal.length >= 787); assert.deepEqual(legal.filter(id => !std.CARDS[id]), []);
+  for (const d of all.PREBUILT) if (BS.validateDeck(d.cards, 'standard').ok) assert.ok(std.__ctx.BS.validateDeck(d.cards, 'standard').ok && Object.keys(d.cards).every(id => std.CARDS[id]), d.id);
+  assert.ok(Object.keys(std.CARDS).length < legal.length + 60, 'memory: the pool stays small');
 });

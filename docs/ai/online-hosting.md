@@ -18,11 +18,11 @@ Owner setup (once):
 
 ## Online server (since v0.271.0)
 
-Owner's steps in Indonesian: `docs/online-guide.md`. Decision 2026-12-24: the game stays on Cloudflare Pages; the Node server runs on Render (free, `render.yaml`), Postgres on Neon (free). The port to Durable Objects was dropped: one engine needs about 190 MB, more than a Worker gets (128 MB).
+Owner's steps in Indonesian: `docs/online-guide.md`. Decision 2026-12-24: the game stays on Cloudflare Pages; the Node server runs on Render (free, `render.yaml`), Postgres on Neon (free). The port to Durable Objects was dropped: it was planned with the full card pool in mind, and Node is what the tests run.
 
 - **One address.** `functions/api/[[path]].js` and `functions/ws.js` (shared code `functions/_proxy.js`) pass `/api/*` and `/ws` to the server in the Pages variable `AETERNA_SERVER`. So the session cookie is first-party, saved decks stay at their address, and the sign-in callbacks are `https://aeterna-experiment.pages.dev/api/login/<google|discord>/callback`. Without the variable the answer is 503 and the lobby says that online play does not answer.
 - **Checked** by `tools/check_proxy.mjs` (CI job `db`): the Pages runtime of wrangler in front of the server, with page, sign-in, cookie, POST and a WebSocket match. A deployment on Cloudflare and Render was not checked.
-- **Server settings:** `ORIGIN` (public address, no slash), `DATABASE_URL`, `DATABASE_SSL=1`, `MAX_ROOMS` (8 for 512 MB: about 190 MB for the first room, 30 MB for each further one), and the client ids and secrets. Migrations run at start (`store.migrate()`, same table and checksums as `db/migrate.sh`).
+- **Server settings:** `ORIGIN` (public address, no slash), `DATABASE_URL`, `DATABASE_SSL=1`, `MAX_ROOMS` (8). Rooms load only the Standard cards (`loadEngine({ pool: 'standard' })`): about 7 MB of data per room instead of 95 MB with all cards. The start command limits the heap; `tools/check_memory.mjs` runs 8 rooms and 24 replacements in a 512 MB container in CI, and the client ids and secrets. Migrations run at start (`store.migrate()`, same table and checksums as `db/migrate.sh`).
 - **Accounts:** Google with scope `openid` only (no name, no email), Discord with `identify`. Email sign-in is off on a public host because no mailer is set.
 - **Rooms:** a question is answered by the bot after 120 seconds. A dropped player has 90 seconds to come back (seat token, automatic on the page, REJOIN after a reload), then loses. A room nobody watches ends after 5 minutes. A restart ends every running match.
 

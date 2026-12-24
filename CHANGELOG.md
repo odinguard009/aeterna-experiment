@@ -11,7 +11,7 @@ Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.m
 - **Play a friend:** an invite link that fills in the room code, a CANCEL button while waiting, and Rematch with the same friend. Before, Rematch started a match against the bot.
 - **Fix:** an answer that came after the 120-second limit ended the whole online match. It is ignored now, and the board says that the computer answered for you.
 - The Play page calls the online choice "Online" instead of "vs Bot".
-- Server: one port for page, API and WebSocket; at most 8 rooms at once; rooms nobody uses end by themselves; decks are checked before a match starts; database updates run at start. The Cloudflare site passes `/api` and `/ws` to the server, so saved decks stay at their address.
+- Server: one port for page, API and WebSocket; at most 8 rooms at once; rooms nobody uses end by themselves; decks are checked before a match starts; a room loads only the Standard cards (about 7 MB instead of 95 MB each), so eight rooms fit a free host; database updates run at start. The Cloudflare site passes `/api` and `/ws` to the server, so saved decks stay at their address.
 - New privacy page (`/privacy.html`) and a plan for what comes next (`docs/ai/surpass-plan.md`).
 - Checked: two browsers play a whole match, drop, reload and return; sign-in with stand-ins for Google and Discord; the database in CI; the Cloudflare part in Cloudflare's own local runtime. Not checked: the real Google and Discord sign-in, a real host, a real phone.
 - Known limits: no limit of rooms per person, no public room list or chat, a match that ends by leaving is not stored.

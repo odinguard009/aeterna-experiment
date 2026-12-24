@@ -34,6 +34,7 @@ export async function pgStore({ connectionString = process.env.DATABASE_URL, ssl
   if (!connectionString) throw new Error('store-pg: no connection string (set DATABASE_URL or pass connectionString)');
   const { Pool } = await loadPg();
   const pool = new Pool({ connectionString, ssl });
+  pool.on('error', e => console.error('[store] idle database connection lost: ' + e.message));      // the host closes idle connections; without a listener that ends the process and every match
   const q = (text, params) => pool.query(text, params);
   const tx = async (fn) => {
     const c = await pool.connect();

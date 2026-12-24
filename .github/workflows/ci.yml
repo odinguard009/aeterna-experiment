@@ -111,3 +111,7 @@ jobs:
         run: node --test tests/unit/server_store_pg.test.mjs
       - name: Online play through the Cloudflare Pages proxy (functions/) to the server and the database
         run: node tools/check_proxy.mjs
+      - name: Eight rooms and 24 replacements fit the free host (512 MB)
+        run: docker run --rm --memory 512m --memory-swap 512m -v "$PWD:/app" -w /app node:22-slim node --max-old-space-size=300 --max-semi-space-size=4 tools/check_memory.mjs 8 24
+      - name: The same host has 0.1 CPU (how long two rooms take)
+        run: docker run --rm --memory 512m --memory-swap 512m --cpus 0.1 -v "$PWD:/app" -w /app node:22-slim node --max-old-space-size=300 --max-semi-space-size=4 tools/check_memory.mjs 2 0

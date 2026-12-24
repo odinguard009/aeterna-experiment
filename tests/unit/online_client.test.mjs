@@ -179,6 +179,8 @@ test('ON04 browser: a dropped socket comes back by itself with the open question
     await who.waitForFunction(k => { const o = BS.online(); return !o.lostAt && o.decision && o.decision.kind === k; }, kind, { timeout: 15000 });
     await other.waitForFunction(() => BS.online().peerGone === false && !!BS.online().frame);
 
+    // a long match: the server's ping keeps the rejoin note fresh
+    assert.ok(await who.evaluate(() => { const s = JSON.parse(localStorage.getItem('bse.online')); s.at -= 3600000; localStorage.setItem('bse.online', JSON.stringify(s)); const old = BS.onlineSaved(); BS.onlineMsg({ t: 'ping' }); return old === null && !!BS.onlineSaved(); }));
     await who.reload(); await who.waitForFunction(() => !!window.BS && typeof BS.onlineRejoin === 'function');
     await other.waitForFunction(() => BS.online().peerGone === true, null, { timeout: 10000 });
     assert.match(await other.evaluate(() => document.getElementById('app').textContent), /lost the connection/);
@@ -189,7 +191,7 @@ test('ON04 browser: a dropped socket comes back by itself with the open question
 
     for (const p of [a, b]) await p.evaluate(() => { BS.onlineAuto(true); const o = BS.online(); if (o.decision) o.sock.send(JSON.stringify({ t: 'answer', cpu: true })); return 1; });
     for (const p of [a, b]) await p.waitForFunction(() => { const o = BS.online(); return o && o.over; }, null, { timeout: 90000 });
-    assert.equal(await who.evaluate(() => BS.onlineSaved()), null, 'nothing to rejoin after the end');
+    assert.equal(await who.evaluate(() => { BS.onlineMsg({ t: 'ping' }); return BS.onlineSaved(); }), null, 'nothing to rejoin after the end, also when a late ping arrives');
   });
 });
 
@@ -234,4 +236,29 @@ test('ON06 browser: sign in with Google, change the name, delete the account; an
     await p.goto('about:blank'); await p.goto(base + '/#room=local-ab12cd');
     await p.waitForFunction(() => document.getElementById('onl-friend-code').value === 'LOCAL-AB12CD' && document.getElementById('view-online').classList.contains('active'));
   } finally { await ctx.close(); await closeBrowser(); await s.close(); }
+});
+
+test('ON07 browser: while the site has no server the lobby says that online play is not open, not that it is asleep', { skip: SKIP }, async () => {
+  const { serve } = await import('../../apps/server/src/serve.mjs');
+  const { getBrowser, closeBrowser } = await import('./lib/game.mjs');
+  const { toServer } = await import('../../functions/_proxy.js');
+  const s = await serve({ port: 0 }), p = await (await getBrowser()).newPage();
+  try {
+    const closed = await toServer({ request: new Request('https://x.example/api/config'), env: {} });
+    assert.equal(closed.status, 503); const body = await closed.text();
+    await p.route('**/api/config', r => r.fulfill({ status: 503, contentType: 'application/json', body }));
+    await p.goto(`http://127.0.0.1:${s.httpPort}/`); await p.waitForFunction(() => !!window.BS && typeof BS.onlineRejoin === 'function');
+    await p.evaluate(() => { BS.switchView('view-online'); return 1; });
+    await p.waitForFunction(() => /not open yet/.test(document.getElementById('onl-account').textContent) && /not open yet/.test(document.getElementById('onl-server').textContent));
+    await p.evaluate(() => { BS.onlineStart(); return 1; });
+    await p.waitForFunction(() => /not open yet/.test(document.getElementById('action-modal').textContent));
+  } finally { await p.close(); await closeBrowser(); await s.close(); }
+});
+
+test('ON08 a dash as client id or secret means "not set": no button that leads to an error', { skip: SKIP }, async () => {
+  const { serve } = await import('../../apps/server/src/serve.mjs');
+  const keys = ['GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET', 'DISCORD_CLIENT_ID', 'DISCORD_CLIENT_SECRET'];
+  const cfg = async v => { for (const k of keys) process.env[k] = v; const s = await serve({ port: 0 }); try { return await (await fetch(`http://127.0.0.1:${s.httpPort}/api/config`)).json(); } finally { await s.close(); for (const k of keys) delete process.env[k]; } };
+  const off = await cfg('-'), on = await cfg('abc');
+  assert.deepEqual([off.google, off.discord, on.google, on.discord], [false, false, true, true]);
 });

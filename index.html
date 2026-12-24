@@ -17260,7 +17260,7 @@ function onlineMsg(m) {
     case 'acted': if (!m.ok && !ON.over && m.seat === onlineMe()) { stepWarn(REFUSALS[m.why] || 'Illegal move', (ON.frame || {}).st || 0); renderOnline(); } break;
     case 'over': ON.over = true; ON.myTurn = false; onlineOver(m.summary); break;
     case 'note': onlineDropAsk(); ON.said = 'Your time ran out, so the computer answered for you.'; renderOnline(); break;
-    case 'ping': onlineSend({ t: 'pong' }); break;
+    case 'ping': onlineSend({ t: 'pong' }); if (ON.token && !ON.over) onlineKeep(true); break;      // keeps REJOIN alive in a long match
     case 'error': if (m.fatal || !ON.frame || ON.lostAt) onlineFail(m.message || 'server error'); break;      // during a match an error only means that a late answer was not used
   }
 }
@@ -17307,6 +17307,7 @@ function onlineRejoin() {
   connectOnline(s.base, s.room, { pvp: s.pvp, seat: s.seat, token: s.token });
 }
 function onlineClosedText() {
+  if (ONL_CFG.closed) return 'Online play is not open yet. Everything against the CPU works without it.';
   return /^https?:\/\/(localhost|127\.0\.0\.1)(:|$)/.test(onlineOrigin() || '') ? 'The server is unreachable. Start it with node apps/server/src/serve.mjs, or set a Server URL in Settings.'
     : 'Online play does not answer right now. If the server was asleep, it needs about a minute to wake up: try again shortly.';
 }
@@ -17336,7 +17337,7 @@ async function onlineStart(code, o) {
   showLoading('Connecting');                                   // owner 2026-11-15: the loading screen covers the server wait
   try {
     const r = await fetch(origin.replace(/\/+$/, '') + '/api/config', { cache: 'no-store' });
-    const j = r.ok ? await r.json() : null;
+    const j = await r.json(); ONL_CFG.closed = /not open/.test(j.error || '');      // the site answers this itself while no server is set
     if (!j || !j.ok) { hideLoading(); await uiInfo('Online', onlineClosedText()); return; }
     if (j.wsUrl) base = j.wsUrl;
   } catch (e) { hideLoading(); await uiInfo('Online', onlineClosedText()); return; }
@@ -17347,7 +17348,7 @@ async function onlineStart(code, o) {
    sorts before it), so the hooks attach on a microtask, once the whole script has finished running. */
 Promise.resolve().then(() => {
   if (window.BS) Object.assign(window.BS, {
-    onlineStart, onlineRejoin, onlineLost, onlineSaved, onlineOrigin, onlineWsBase, onlineAvailable,
+    onlineStart, onlineRejoin, onlineLost, onlineSaved, onlineMsg, onlineOrigin, onlineWsBase, onlineAvailable,
     online: () => ON,
     onlineAuto: on => { ONL_AUTO = !!on; return ONL_AUTO; }
   });
@@ -17407,7 +17408,7 @@ async function onlConfig() {
   try {
     const r = await fetch(origin.replace(/\/+$/, '') + '/api/config', { cache: 'no-store' });
     if (r.ok) { const j = await r.json(); ONL_CFG = { wsUrl: j.wsUrl || null, discord: !!j.discord, google: !!j.google, email: !!j.email, serverOk: true, checked: true }; }
-    else ONL_CFG = { wsUrl: null, discord: false, serverOk: false, checked: true };
+    else ONL_CFG = { wsUrl: null, discord: false, serverOk: false, checked: true, closed: /not open/.test((await r.json()).error || '') };
   } catch (e) { ONL_CFG = { wsUrl: null, discord: false, serverOk: false, checked: true, unreachable: true }; }
   return ONL_CFG;
 }
