@@ -1,12 +1,12 @@
 # Plan to the alpha test and v1.0 (audit of 2026-12-24, v0.268.0)
 
-Status (2026-12-24, v0.269.0): phase 1 is done except the phone check on a real device (only emulated screens were checked). The defaults in "Owner decisions" are used. No dates are promised.
+Status (2026-12-24, v0.270.0): the three missing Standard sets are in; PvP was reopened by the owner. Phase 1 is done except the phone check on a real device (only emulated screens were checked). The defaults in "Owner decisions" are used. No dates are promised.
 
 ## Audit result
 Checked in this session: local clone, GitHub repo, live site, engine data, start-up trace, 77 CPU matches. Not checked: a real phone, a full accessibility pass, unused CSS in matches and on PC, admin-only GitHub settings.
 
 Good:
-- All 674 Standard cards of our copy of the official list are in the game (newer sets are missing, see the comparison below) and marked complete (flag in the data; see finding 1 for the limit of that flag).
+- All 674 Standard cards of our copy of the official list are in the game (the three newer sets followed in v0.270.0) and marked complete (flag in the data; see finding 1 for the limit of that flag).
 - 77 CPU matches with 35 Standard ready-made decks: 0 stuck, 0 errors, 0 invariant breaks. CI and Regression of v0.268.0 are green; the live site serves v0.268.0.
 - Rules audit: 351 items, 0 conflicts, 6 open rows; none is a known wrong Standard rule (2 are backlog text, 4 are Eternal or citation rows).
 
@@ -63,7 +63,7 @@ Seen as a guest: lobby, card pool, ban lists, deck builder, about 25 s of one ma
 |---|---|---|
 | Playing people | Live rooms (61 Eternal rooms at one moment), room codes, watching, chat, timers, optional undo | Rooms, codes, accounts and watching exist in `apps/server` and `13i` / `13j`, not hosted; no chat, timers, public room list or undo in a match |
 | Playing alone | No CPU opponent seen | CPU, daily puzzle, review, tutorial, offline file |
-| Standard cards | 800, with 26RSD11 / 26RSD12 / 26RCB02 (the last two on sale 2026-12-26) | 674; these three sets are missing, also in `data/sources/official-fields.json` |
+| Standard cards | 800, with 26RSD11 / 26RSD12 / 26RCB02 (the last two on sale 2026-12-26) | 787 since v0.270.0 (674 before; the three sets were missing), also in `data/sources/official-fields.json` |
 | Eternal | Up to BS39 (5,714 cards), rooms per era with that era's official ban list | All eras playable, most cards partial; one current ban list |
 
 Order to adopt (nothing here is started):

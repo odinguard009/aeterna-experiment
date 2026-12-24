@@ -2273,6 +2273,18 @@
 "26RCB01 OVER SECRET Version"
 ]
 ],
+"26RCB02-013":[
+[
+"Devil Nono FA.jpg",
+"Full Art by ikuyoan"
+]
+],
+"26RCB02-015":[
+[
+"Devil Risa FA.jpg",
+"Full Art by ikuyoan"
+]
+],
 "26RDB01-002":[
 [
 "26RDB01-002-SCR.png",
@@ -3341,6 +3353,24 @@
 [
 "26RSD10-013-03S.png",
 "26RBS03 Full Art Secret Version"
+]
+],
+"26RSD11-003":[
+[
+"26RSD11-003-P.png",
+"Batter's Cup Promo"
+]
+],
+"26RSD11-009":[
+[
+"26RSD11-009-P.png",
+"Batter's Cup Promo"
+]
+],
+"26RSD11-X01":[
+[
+"Selvaris FA.jpg",
+"Full Art by Adachi Yosuke"
 ]
 ],
 "BS01-011":[
@@ -29953,24 +29983,6 @@
 "BSC51 Full Alt Art by Adachi Yosuke"
 ]
 ],
-"BSC35-A005":[
-[
-"Lilac Sumire.jpg",
-"Full illustration by Nakashima Tai link="
-]
-],
-"BSC35-A006":[
-[
-"Armeria Akari.jpg",
-"Full illustration by Nakashima Tai link="
-]
-],
-"BSC35-A007":[
-[
-"Marguerite Hinaki.jpg",
-"Full illustration by Tai Nakashima link="
-]
-],
 "BSC35-A011":[
 [
 "WM.jpg",
@@ -30496,6 +30508,12 @@
 "BSC40-014":[
 [
 "BSC40-014-PB38.png",
+"PB38 Version"
+]
+],
+"BSC40-015":[
+[
+"BSC40-015-PB38.png",
 "PB38 Version"
 ]
 ],
@@ -45169,36 +45187,16 @@
 "PB06 Version"
 ]
 ],
-"SD50-001":[
-[
-"AcademyAoi.jpeg",
-"Full Illustration by ue link="
-]
-],
 "SD50-002":[
 [
 "SD50-002-PB29.png",
 "PB29 Reprint"
-],
-[
-"MilkyWayAoi.jpeg",
-"Full Illustration by ue"
-]
-],
-"SD50-003":[
-[
-"UniformOtome.jpeg",
-"Full Illustration by Kito link="
 ]
 ],
 "SD50-004":[
 [
 "SD50-004-PB29.png",
 "PB29 Reprint"
-],
-[
-"TropicalOtome.jpeg",
-"Full Illustration by Kito"
 ]
 ],
 "SD50-006":[
@@ -45635,6 +45633,10 @@
 [
 "SD55-011-C47.png",
 "BSC47 version Block 12"
+],
+[
+"SD55-011b-C47.png",
+"BSC47 Secret"
 ]
 ],
 "SD55-013":[
