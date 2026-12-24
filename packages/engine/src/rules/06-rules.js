@@ -558,6 +558,7 @@ async function castMagic(p, ch) {                         // ch = { inst, target
   io.view({ type: 'effect', side: p.key, id: inst.id, text: String(magicText(card)).replace(/^(\[[^\]]*\])+ /, '').slice(0, 200), trg: '', magic: true });   // v0.205.2: the Effect Active panel also shows a cast Magic (display only)
   checkDepletion(p);
   const fromBurst = p.limbo === inst;                       // v0.44: cast from the Burst (burstFlash); maybeBurst moves it to the Trash afterwards
+  await bpReachedCheck(p, 'base');
   const prevLimbo = p.limbo; if (!fromBurst) p.limbo = inst;   // the card being resolved is in no zone: count it while its effect runs (SIM invariants)
   try {
     if (!fromBurst && await magicWallNegate(p, opp, inst)) { /* v392 negated */ }
@@ -583,6 +584,7 @@ async function castMagic(p, ch) {                         // ch = { inst, target
     p.magicTurn.cards.push(inst.id);
     await fireFx(p, 'MAGIC_USED', null, { subject: inst });
     if (ch.ctx === 'flash') await fireFx(p, 'FLASH_RESOLVED', null, { subject: inst });      // v582 "after your Flash effect resolves" (Release)
+    if (!G.over) await bpReachedCheck(p, 'fire', ch.ctx === 'flash');
     await fireFx(opp, 'OPP_MAGIC_USED', null, { subject: inst });      // v284 "when the opponent uses a Magic card"
   }
   checkDepletion(p); checkDepletion(opp);

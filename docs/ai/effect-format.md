@@ -688,3 +688,4 @@ Test FS02 (`tests/unit/fx_schema.test.mjs`) compares the schema with the live en
 - Schema 656 (2026-12-24): `MILL_OPP` `perOppMatch`/`each`, `DESTROY` `noFxIf`, `REMAIN_MILL_OPP` `every`/`battle`/`if`.
 - Schema 657 (2026-12-24): condition `ownCtrlMatch`.
 - Schema 658 (2026-12-24): `REVEAL_DEPLOY` `rest: "bottom"`.
+- Schema 659 (2026-12-24): `BP_REACHED` `rise: true` instead of `bpGe` (any BP+ given by your own Flash effect); `BP_REACHED` is also checked after your Magic.

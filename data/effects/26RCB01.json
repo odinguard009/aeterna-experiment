@@ -2129,7 +2129,10 @@
      1,
      2
     ],
-    "bpGe": 1000,
+    "rise": true,
+    "once": true,
+    "sameName": true,
+    "optional": true,
     "match": {
      "family": [
       "GAIM"

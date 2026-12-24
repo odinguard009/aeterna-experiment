@@ -27,7 +27,7 @@ test('RD-2: a random start leaves your decks alone; the result screen copies the
   assert.ok(r.rand, 'a ready-made deck was drawn');
   assert.equal(r.you, r.ready);
   assert.equal(r.same, before);
-  await page.evaluate(async () => { const G = BS.G; BS.closeModal(null); await new Promise(r => setTimeout(r, 300)); G.winner = 'player'; G.over = true; showGameOver(); });
+  await page.evaluate(async () => { const G = BS.G; for (let i = 0; i < 50 && !G.next; i++) { BS.closeModal(null); await new Promise(r => setTimeout(r, 100)); } BS.closeModal(null); await new Promise(r => setTimeout(r, 300)); G.winner = 'player'; G.over = true; showGameOver(); });
   const copy = page.getByRole('button', { name: 'Copy to My Decks' });
   await copy.click({ timeout: 10000 });
   await page.getByRole('button', { name: /In Your Decks/ }).waitFor({ timeout: 5000 });
@@ -42,5 +42,12 @@ test('RD-3 (negative): picking a deck turns Random off', async () => {
   const r = await page.evaluate(() => { BS.playSet('rand'); const on = !!BS.SETTINGS.randomDeck; BS.playSet('slot', '0'); return [on, !!BS.SETTINGS.randomDeck]; });
   assert.deepEqual(r, [true, false]);
   assert.deepEqual(errors, []);
+  await page.close();
+});
+
+test('RD-4: every listed Standard ready-made deck is complete and legal (Red Stella lacked three copies of 26RDB01-049)', async () => {
+  const { page } = await openGame('', true);
+  const bad = await page.evaluate(() => BS.PREBUILT.filter(d => !d.hidden && (d.format || 'eternal') === 'standard').filter(d => d.missing || !BS.validateDeck(d.cards, 'standard').ok).map(d => d.id));
+  assert.deepEqual(bad, []);
   await page.close();
 });

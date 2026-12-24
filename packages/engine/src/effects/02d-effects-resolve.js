@@ -112,7 +112,7 @@ function fxValid(it) {
     if (e.bySrc && e.bySrc.self && ctx.fxSrc !== f) return false;      // v559 bySrc.self: destroyed by this very card's effect
     if (e.bySrc && !e.bySrc.self && !(sc && (!e.bySrc.type || sc.type === e.bySrc.type) && (!e.bySrc.family || (sc.families || []).some(x => e.bySrc.family.includes(x))))) return false;
   }
-  if (trg === 'BP_REACHED' && !(subj && bpOf(subj) >= e.bpGe && !(ctx.bpFrom >= e.bpGe))) return false;
+  if (trg === 'BP_REACHED' && !(e.rise ? ctx.plus : subj && bpOf(subj) >= e.bpGe && !(ctx.bpFrom >= e.bpGe))) return false;
   if (e.once && usedThisTurn(owner, f, idx, e)) return false;
   if (trg === 'DESTROYED' && ctx.byOppFx && flagActive(owner, 'OPP_DESTROY_NO_FX', f)) return false;      // v471 "effects of opposing Spirits destroyed by your effects can't activate"
   if (trg === 'DESTROYED' && ctx.depl && !e.alsoDepleted) return false;      // v0.177 a depletion is not a plain (When Destroyed)
@@ -462,14 +462,17 @@ function activatable(p, f, timing) {
   });
   return out;
 }
-/* v175 BP_REACHED: a BP boost made by an Activate/Invoke pushes a Spirit over a threshold; mode 'base' records the BP before, 'fire' fires for each Spirit that crossed */
-async function bpReachedCheck(p, mode) {
+/* v175 BP_REACHED: your Activate/Invoke or (v659) Magic changed BP; mode 'base' records the BP before, 'fire' fires for each Spirit whose BP rose.
+   `flash`: a Flash effect; `plus` = it gave BP+ itself (a higher level or a static BP is not a "BP+" effect) */
+async function bpReachedCheck(p, mode, flash) {
   if (!FX_ACTIVE_BP(p)) return;
   for (const s of p.spirits) {
-    if (mode === 'base') { s.bpSeen = bpOf(s); continue; }
+    const plusNow = turnAllStamp(s) + (s.bpMod || 0) + bpBattle(s);
+    if (mode === 'base') { s.bpSeen = bpOf(s); s.plusSeen = plusNow; continue; }
     const was = s.bpSeen == null ? Infinity : s.bpSeen, now = bpOf(s);
-    s.bpSeen = now;
-    if (now > was) await fireFx(p, 'BP_REACHED', s, { subject: s, bpFrom: was });
+    const plus = !!flash && s.plusSeen != null && plusNow > s.plusSeen;
+    s.bpSeen = now; s.plusSeen = plusNow;
+    if (now > was || plus) await fireFx(p, 'BP_REACHED', s, { subject: s, bpFrom: was, plus });
   }
 }
 const FX_ACTIVE_BP = p => fieldList(p).some(f => fxEntries(f).some(x => x.e.trigger === 'BP_REACHED'));
@@ -487,7 +490,7 @@ async function activateFx(p, f, idx) {
   await asResolving(() => runActions({ p, opp, src: f, ctx: {} }, e, 'ACTIVATE'));
   checkDepletion(p); checkDepletion(opp);
   if (e.invoke && !G.over && (e.timing || []).includes('FLASH')) await fireFx(p, 'FLASH_RESOLVED', null, { subject: f });      // v582 "after your Flash effect resolves" (Release)
-  if (!G.over) await bpReachedCheck(p, 'fire');
+  if (!G.over) await bpReachedCheck(p, 'fire', (e.timing || []).includes('FLASH'));
   if (e.invoke && !G.over && cardHasKeyword(card, 'Amplify') && e.actions.some(x => x.do === 'BP_TARGET' && x.per)) await fireFx(p, 'AMPLIFY', f, { subject: f });   // v0.197 "When your Spirit activates Amplify" (the per-count Invoke BP boost)
   if (e.cost && e.cost.exhaustSelf && !G.over) await fireFx(p, 'NEXUS_EXHAUST', f);   // v0.197 "When this Nexus exhausts" (Invoke / Activate cost only)
   if (e.silverWheel && !G.over) await fireFx(p, 'SILVER_WHEEL', f);   // v0.50: "when you activate Silver Wheel"
