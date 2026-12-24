@@ -682,3 +682,6 @@ Test FS02 (`tests/unit/fx_schema.test.mjs`) compares the schema with the live en
 - v651: effect field `spiritOnly: true`: this effect's sentence says "Spirit" only, on a card that also names Ultimates, so it never reaches an Ultimate (set by hand from the printed sentence; `raw` is a heuristic and is not read by the engine). v650 (`raw` read by the engine) was never released.
 - v649: `DESTROY`, `EXHAUST_OPP` and `HEAVY_EXHAUST_OPP` honour `upTo: true` ("up to N"): after the first target a human may stop; the CPU keeps taking targets.
 - v648 (Lane K): `OPP_CORES_TO_RESERVE` takes `toVoid: true` ("send a core ... to the Void"; a Soul Core never goes there; not with allTargets, upgrade or eachPerNexus). `match.bpGe` counts as a match key, so a filter of BP alone is accepted. `REFRESH_SPIRIT` `n` goes up to 10.
+
+- Schema 654 (2026-12-24): match key `heavy: true` (heavily exhausted), condition `ctrlFamily.withMirage`.
+- Schema 655 (2026-12-24): condition `anyHeavy`.

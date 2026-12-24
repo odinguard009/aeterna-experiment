@@ -23,22 +23,22 @@ VERSION, ENGINE_FP, CARDS, defCard, TRAIN, PRESET_DECK
 ## packages/engine/src/core/01a-card-pack.js (167 lines, ~2.4k tokens) — CARD PACK CODEC (v0.51.0; this part must load before 03-imported-cards.js: its consts are used at load): compact, synchronous format of the built-in card pack
 packBlockOf, packCards, unpackCards, INF_LBASE, INF_LEXT, INF_DBASE, INF_DEXT, INF_ORDER, inflateRaw, packBytes, loadFlavor, loadPack
 
-## packages/engine/src/effects/02a-effects-base.js (450 lines, ~15k tokens) — EFFECT ENGINE
+## packages/engine/src/effects/02a-effects-base.js (451 lines, ~15k tokens) — EFFECT ENGINE
 FX_COND_KEYS, FX_TRIGGERS, FX_TRIGGER_TEXT, BR_IDX, fxEntries, nexusDeathHears, fxMatch, oppAttackLock, symZeroLocked, burstLocked, cantAttack, canBlockState, drawLocked, fxIf, fxNoText, ctrlCount, spiritCount, PER_TYPES, perOk, onlyCol, perCount, ownerOf, STATIC_FLAGS, fxImmune, fxImmune0, unaffectedBy, drawPlusOf, attackLifeLocked, deckDiscardLocked, bpCompareLocked, flagActiveField, coreSafeMode, coreTakeCap, costDestroyBonus, coresSent, rumblePlusOf, staticBp, blocksAsAtkOn, exhaustCostRelief, activeLowAtk, lowAtkLocked, takeFromVoid, releaseCores, removeNexus, fxPickTarget, SOUL_SRC, hasMatch
 
 ## packages/engine/src/effects/02aa-effects-zones.js (74 lines, ~1.8k tokens)
 toSoulState, chooseCard, bounceCard, shedBrave, braveStayOffer, underHas
 
-## packages/engine/src/effects/02ab-effects-match-extra.js (20 lines, ~0.4k tokens)
+## packages/engine/src/effects/02ab-effects-match-extra.js (21 lines, ~0.4k tokens)
 fxMatchExtra, FX_STRICT, FX_WARNED, fxUnknown
 
 ## packages/engine/src/effects/02b-effects-actions.js (148 lines, ~6.7k tokens)
 FX_ACTIONS
 
-## packages/engine/src/effects/02c-effects-parse.js (382 lines, ~13.9k tokens)
+## packages/engine/src/effects/02c-effects-parse.js (382 lines, ~14k tokens)
 canPlaceFree, canPlaceBraveFree, trashSummonLock, freeSummonLocked, summonFree, canPlacePaid, canPlaceBy, summonPaid, tributePay, summonBy, PER_TXT, fxDescribe, BURST_WHEN, parseCond, parseActionList, spiritFlag, parseBurst, parseEffects
 
-## packages/engine/src/effects/02d-effects-resolve.js (535 lines, ~13.2k tokens)
+## packages/engine/src/effects/02d-effects-resolve.js (536 lines, ~13.3k tokens)
 fxCan, FX_NOW, actionSpiritOnly, runActions, runActions0, fireFx, fireFxBoth, collectFx, handFlashLocked, fxValid, fireFxMulti, asResolving, flushDerived, confirmEffects, fxItem, zoneOfInst, resolvePool, soulCoreHolder, soulToTrash, isSealed, soulToLife, lifeTake, lifeTakeAsk, soulSource, soulToNexus, cadvFree, advTiming, soulAdventOK, cadvSources, contractAdventTargets, advNexus, caEntries, doContractAdvent, adventFieldCores, manifestTargets, maniAlt, doManifest, humanContractAdvent, humanManifest, cpuAdvents, onceKey, usedThisTurn, markUsed, revealedFx, handDiscardedFx, NB_IDX, actList, effAt, activatable, bpReachedCheck, FX_ACTIVE_BP, activateFx, cpuActivate, reviveKey, reviveTargets, doRevive, cpuRevive
 
 ## packages/engine/src/effects/02e-effects-removed.js (220 lines, ~6k tokens) — v0.38 GREEN (Contractor Hermes / Lionheart): Heavy Exhaust, the Removed Zone, exhaust effects, "the opponent can't activate Burst effects".
@@ -104,7 +104,7 @@ magicFromSoul, magicSoulSrc, fromCols, soulBurstCheck, isGwNexus, gwNexusCount, 
 ## packages/engine/src/effects/02y-effects-khaos.js (456 lines, ~14.7k tokens)
 burstSetSafe, pickFightingBlocker, coreSafeEvery, removedLocked, burstOnDiscard, removedDrawLocked, noMagicHit, freeRed, costPerCount, nexusSwapSave, flagActive, ownDiscardCheck, isFungalBed, fungalBeds, useFungalBeds, magicToTrash, bedPay, _sendBedToken, _deployPool
 
-## packages/engine/src/effects/02z-effects-khaos2.js (339 lines, ~9.8k tokens)
+## packages/engine/src/effects/02z-effects-khaos2.js (339 lines, ~9.9k tokens)
 coreFloorMark, lifeBedSave, coreMoveLocked, lifeSym2Cap, nexusGuarded, magicDiscount, cfam, ccost, magicRest, _csEff, _chgView, changeView, effCostM, _chgCands, changeRep, allyLeaves, bedsGeOk, _sendTokenBed, flashCostLocked, exhUnprev
 
 ## packages/engine/src/effects/02za-generic-1.js (98 lines, ~2.8k tokens)

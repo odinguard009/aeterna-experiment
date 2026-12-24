@@ -1,5 +1,47 @@
 [
  {
+  "id": "SD68-005",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DRAW",
+     "n": 1
+    },
+    {
+     "do": "REVEAL_PICK",
+     "n": 4,
+     "match": {
+      "anyOf": [
+       {
+        "type": "Nexus",
+        "family": [
+         "Grandwalker"
+        ],
+        "name": [
+         "Apollon"
+        ]
+       },
+       {
+        "type": "Spirit",
+        "family": [
+         "Concluser"
+        ]
+       }
+      ]
+     },
+     "rest": "bottom",
+     "may": true
+    }
+   ]
+  }
+ },
+ {
   "id": "SD68-RV001",
   "fxComplete": true,
   "effects": [

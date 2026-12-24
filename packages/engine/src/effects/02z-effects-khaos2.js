@@ -284,8 +284,8 @@ FX_ACTIONS.DESTROY_OPP_SPIRIT_AND_GW = { chk: a => Object.keys(a).every(k => ['d
 
 /* v567 trigger ALLY_LEAVES (BSC48-P25-05): "when your <family> Spirits would leave the Field due to an opposing effect" (match on the leaving Spirit). Fires after the leave like LEAVES (the effect is a reaction here, not a replacement). */
 FX_TRIGGER_TEXT.ALLY_LEAVES = 'When your X Spirits would leave the Field due to an opposing effect';
-function allyLeaves(p, s, byOppFx) {
-  if (byOppFx && G && G.evQ && fieldList(p).some(f => fxEntries(f).some(({ e }) => e.trigger === 'ALLY_LEAVES'))) G.evQ.push({ type: 'ALLY_LEAVES', key: p.key, inst: s });
+function allyLeaves(p, s, byOpp, byOppFx) {      // v0.266: an entry with if.byOpp ('due to the opponent') also hears a battle loss
+  if (byOpp && G && G.evQ && fieldList(p).some(f => fxEntries(f).some(({ e }) => e.trigger === 'ALLY_LEAVES' && (byOppFx || (e.if && e.if.byOpp))))) G.evQ.push({ type: 'ALLY_LEAVES', key: p.key, inst: s, byOppFx: !!byOppFx });
 }
 /* v579 condition bedsGe N: "if you control N or more Fungal Bed" */
 function bedsGeOk(p, n) { return p.nexus.filter(x => !x.noFx && isFungalBed(x)).length >= n; }

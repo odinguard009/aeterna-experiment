@@ -4,6 +4,15 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.266.0
+- Lane: K + UI
+- **13 more cards complete** (3,374 → 3,387): BS65-010, BS67-047, BS73-001, SD68-005, BS64-002, BS67-055, BS70-037, BS70-060, BS69-057, BS69-059, BS69-060, BS69-061, BS69-090.
+- Engine: match key `heavy` (heavily exhausted), condition `anyHeavy`, `ctrlFamily.withMirage`, a card summoned from the Trash when a Spirit would leave (BS65-010), and an ally-leave effect worded "due to the opponent" also hears a battle loss.
+- **Fix:** on phones the tutorial text uses the full width and its buttons sit below.
+- Each new card has a test; the UI was checked in emulated sizes only, not on a real device.
+- Not done: most open cards need new mechanics (face-up deck cards among them); see `docs/ai/roadmap-open.md`.
+- Revert: revert this release's merge commit.
+
 ## v0.265.2
 - Lane: UI
 - **Fix** (owner screenshots, phone): your Field and its EMPTY box sit in the middle again, in line with the opponent's side.

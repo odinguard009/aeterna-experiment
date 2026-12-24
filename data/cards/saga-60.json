@@ -83948,12 +83948,47 @@
   "image": "SD68-005.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": false,
-  "residual": [
-   "Main Draw a card. Then, you can reveal four cards from your decktop. Among them, add either an \"Apollon\" Grandwalker Nexus card, or a \"Concluser\" family Spirit card to the Hand. Return any remaining cards to the deckbottom."
-  ],
-  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
-  "rcode": "R"
+  "fxComplete": true,
+  "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified; Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "R",
+  "magic": {
+   "timing": [
+    "MAIN"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DRAW",
+     "n": 1
+    },
+    {
+     "do": "REVEAL_PICK",
+     "n": 4,
+     "match": {
+      "anyOf": [
+       {
+        "type": "Nexus",
+        "family": [
+         "Grandwalker"
+        ],
+        "name": [
+         "Apollon"
+        ]
+       },
+       {
+        "type": "Spirit",
+        "family": [
+         "Concluser"
+        ]
+       }
+      ]
+     },
+     "rest": "bottom",
+     "may": true
+    }
+   ]
+  }
  },
  {
   "id": "SD68-006",

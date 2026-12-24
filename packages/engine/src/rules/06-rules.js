@@ -311,7 +311,7 @@ function checkDepletion(p) {                       // Depletion is not Destructi
    effect leaves by an opposing effect (destroyed, depleted, returned, removed) or by BP comparison; the card waits in Standby (Trash) or
    resolves from its new zone (Hand / Deck), as (When Destroyed) does (house reading: the effect resolves just after it left). */
 function leaveEvent(p, s, byOpp, byOppFx) {
-  allyLeaves(p, s, byOppFx);
+  allyLeaves(p, s, byOpp, byOppFx);
   if (!byOpp || s.noFx || !G || !G.evQ || !(CARDS[s.id].effects || []).some(e => e.trigger === 'LEAVES')) return;
   G.evQ.push({ type: 'LEAVES', key: p.key, inst: s, byOppFx: !!byOppFx });
 }

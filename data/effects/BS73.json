@@ -1,5 +1,50 @@
 [
  {
+  "id": "BS73-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "BY",
+      "cost": {
+       "do": "PAY_COST",
+       "n": 2
+      },
+      "then": [
+       {
+        "do": "REVEAL_PICK",
+        "n": 5,
+        "match": {
+         "name": [
+          "Sengoku-Gurendragon",
+          "Samurai-Dragon",
+          "Souldragon"
+         ]
+        },
+        "rest": "bottom"
+       },
+       {
+        "do": "COUNTER",
+        "n": 1,
+        "if": {
+         "prev": true
+        }
+       }
+      ]
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) By paying two costs, reveal five cards from your decktop. Among them, add a \"Sengoku-Gurendragon\"/\"Samurai-Dragon/\"Souldragon\" to the Hand. Return any remaining cards to the deckbottom. When cards are added to the Hand via this effect, your counter +1."
+   }
+  ]
+ },
+ {
   "id": "BS73-002",
   "mechanics": [
    "Mirage"

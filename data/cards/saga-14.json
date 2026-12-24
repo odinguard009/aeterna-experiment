@@ -66,15 +66,40 @@
   "image": "BS64-002.png",
   "block": "64",
   "saga": 14,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] The number of cores on this Spirit and your Red \"Siegfried\" can't be brought to two or less due to opposing effects."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CORE_SAFE",
+    "mode": "floor3",
+    "lv": [
+     1,
+     2
+    ],
+    "to": "self"
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CORE_SAFE",
+    "mode": "floor3",
+    "lv": [
+     1,
+     2
+    ],
+    "to": "own",
+    "match": {
+     "name": [
+      "Siegfried"
+     ],
+     "color": "red"
+    }
+   }
+  ]
  },
  {
   "id": "BS64-003",
@@ -17395,13 +17420,45 @@
      3
     ],
     "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard a number of cards equal to this Spirit's level from opposing decktop."
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "MILL_OPP",
+      "n": 3
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_LEAVES",
+    "other": true,
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit"
+    },
+    "actions": [
+     {
+      "do": "MILL_OPP",
+      "n": 3
+     }
+    ],
+    "if": {
+     "byOpp": true
+    }
    }
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] When your Spirits would leave the Field due to the opponent, discard three cards from the opposing decktop."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "10"
   ],
@@ -17778,15 +17835,25 @@
     "raw": "[LV2] (Your Attack Step) When your \"Judgment\" family Spirit attacks, destroy an opposing Spirit/Ultimate with the lowest cost."
    }
   ],
-  "fxComplete": false,
-  "residual": [
-   "When summoning this card from the Hand, if you control any \"Judgment\" family Spirit/Nexus/Mirage, this card becomes Cost 4."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "handCost": {
+   "n": 4,
+   "if": {
+    "ctrlFamily": {
+     "any": [
+      "Judgment"
+     ],
+     "is": true,
+     "withNexus": true,
+     "withMirage": true
+    }
+   }
+  }
  },
  {
   "id": "BS67-056",

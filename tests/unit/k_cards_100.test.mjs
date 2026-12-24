@@ -311,3 +311,76 @@ test('K-1201 BS65-010 Gaswallow: when an Infernal Contract Spirit would leave by
     return { wrong, onField: P.spirits.includes(g), inTrash: P.trash.includes(g), partial: BS.CARDS['BS65-010'].partial }; })()`);
   assert.equal(r.partial, false, JSON.stringify(r)); assert.equal(r.wrong, false, JSON.stringify(r)); assert.equal(r.onField, true, JSON.stringify(r)); assert.equal(r.inTrash, false, JSON.stringify(r));
 });
+
+const kBoard = async body => { const { page } = await sharedBoard(); return page.evaluate(`(async () => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key; G.step = 2;
+  const put = (id, cores) => { const c = BS.mkInst(id); c.cores = cores; return c; }; P.spirits = []; P.nexus = []; P.hand = []; O.spirits = []; O.nexus = []; P.reserve.n = 10; P.count = 0; ${body} })()`); };
+
+test('K-1203 BS67-047 Zara\'ashi: three opposing deck cards are discarded when your Spirit, or this one, would leave by an opposing effect; a battle loss counts too', async () => {
+  const r = await kBoard(`const z = put('BS67-047', 1), s = put('BS01-001', 1); P.spirits = [z, s]; O.deck = Array.from({ length: 20 }, () => BS.mkInst('BS01-002'));
+    G.fxBy = null; const w = put('BS01-001', 1); P.spirits.push(w); BS.removeSpirit(P, w, 'destroyed', 'battle'); await BS.flushBursts(); const battle = 20 - O.deck.length; O.deck = Array.from({ length: 20 }, () => BS.mkInst('BS01-002'));
+    G.fxBy = O.key; BS.removeSpirit(P, s, 'destroyed'); await BS.flushBursts(); const ally = 20 - O.deck.length;
+    BS.removeSpirit(P, z, 'destroyed'); await BS.flushBursts(); return { battle, ally, self: 20 - O.deck.length, partial: BS.CARDS['BS67-047'].partial };`);
+  assert.deepEqual(r, { battle: 3, ally: 3, self: 6, partial: false });
+});
+
+test('K-1204 BS73-001 Dramaru X: paying 2 reveals five, adds a Souldragon and raises the counter; without cores nothing happens', async () => {
+  const run = res => kBoard(`const d = put('BS73-001', 1); P.spirits = [d]; P.reserve.n = ${res}; const t = BS.mkInst('SJ15-20'); P.deck = [t].concat(Array.from({ length: 4 }, () => BS.mkInst('BS01-002')));
+    await BS.fireFx(P, 'SUMMONED', d); await BS.flushBursts(); return { added: P.hand.includes(t), count: P.count, partial: BS.CARDS['BS73-001'].partial };`);
+  assert.deepEqual(await run(10), { added: true, count: 1, partial: false }); assert.deepEqual(await run(0), { added: false, count: 0, partial: false });
+});
+
+test('K-1205 SD68-005 Star Dragon Draw: draws one, then adds one Apollon Nexus or Concluser Spirit out of four revealed', async () => {
+  const r = await kBoard(`const m = BS.mkInst('SD68-005'); P.hand = [m]; const t = BS.mkInst('BS69-X01'), o = () => BS.mkInst('BS01-002'); P.deck = [o(), o(), o(), t, o()];
+    P.reserve.n = 10; G.step = 4; await BS.castMagic(P, { inst: m, ctx: {} }); await BS.flushBursts(); return { added: P.hand.includes(t), hand: P.hand.length, deck: P.deck.length, partial: BS.CARDS['SD68-005'].partial };`);
+  assert.deepEqual(r, { added: true, hand: 2, deck: 3, partial: false });
+});
+
+test('K-1206 BS70-037 Disel and BS64-002 Firemingbird: opposing effects leave at least three cores on the named Spirits only', async () => {
+  const r = await kBoard(`const d = put('BS70-037', 4), f = put('BS64-002', 4), o = put('BS01-001', 4); P.spirits = [d, f, o]; G.fxBy = O.key;
+    const got = [d, f, o].map(x => BS.coreSafeMode(P, x)); G.fxBy = P.key; return { opp: got, own: BS.coreSafeMode(P, f), partial: [BS.CARDS['BS70-037'].partial, BS.CARDS['BS64-002'].partial] };`);
+  assert.deepEqual(r, { opp: ['floor3', 'floor3', null], own: null, partial: [false, false] });
+});
+
+test('K-1207 BS70-060 Servakya: a heavily exhausted Roaring Azure Spirit counts as its highest level, a merely exhausted one does not', async () => {
+  const r = await kBoard(`const s = put('BS70-060', 1); P.spirits = [s]; const ready = BS.lvNo(s); s.exhausted = true; const ex = BS.lvNo(s); s.heavy = true; return { ready, ex, heavy: BS.lvNo(s), partial: BS.CARDS['BS70-060'].partial };`);
+  assert.equal(r.partial, false); assert.equal(r.ready, 1); assert.equal(r.ex, 1); assert.ok(r.heavy > 1, JSON.stringify(r));
+});
+
+test('K-1208 BS67-055 Jawson: costs 4 from the Hand only with a Judgment card on the Field or as a Mirage', async () => {
+  const r = await kBoard(`const c = BS.CARDS['BS67-055'], none = BS.handCostSet(P, c); const j = Object.keys(BS.CARDS).find(i => (BS.CARDS[i].families || []).includes('Judgment') && BS.CARDS[i].type === 'Spirit' && i !== 'BS67-055');
+    P.spirits = [put(j, 1)]; const field = BS.handCostSet(P, c); P.spirits = []; P.mirage = BS.mkInst(j); const mirage = BS.handCostSet(P, c); P.mirage = null; return { none, field, mirage, partial: c.partial };`);
+  assert.deepEqual(r, { none: null, field: 4, mirage: 4, partial: false });
+});
+
+test('K-1209 negatives of the v0.266 batch: own effects, opposing-effects wording, no matching card, the other Apollon branch, a non-red Siegfried', async () => {
+  const r = await kBoard(`const z = put('BS67-047', 1), s = put('BS01-001', 1); P.spirits = [z, s]; O.deck = Array.from({ length: 20 }, () => BS.mkInst('BS01-002'));
+    G.fxBy = P.key; BS.removeSpirit(P, s, 'destroyed'); await BS.flushBursts(); const ownFx = 20 - O.deck.length; G.fxBy = null;
+    const y = put('BS60-082', 1); const yk = Object.keys(BS.CARDS).find(i => BS.CARDS[i].type === 'Spirit' && JSON.stringify(BS.CARDS[i].colors || [BS.CARDS[i].symbol]) === '["yellow"]' && !(BS.CARDS[i].effects || []).length); const s2 = put(yk, 1); P.spirits = [y, s2]; const life = P.life; BS.removeSpirit(P, s2, 'destroyed', 'battle'); await BS.flushBursts(); const yellow = P.life - life;
+    const d = put('BS73-001', 1); P.spirits = [d]; P.reserve.n = 10; P.count = 0; P.deck = Array.from({ length: 5 }, () => BS.mkInst('BS01-002')); await BS.fireFx(P, 'SUMMONED', d); await BS.flushBursts(); const count = P.count;
+    const m = BS.mkInst('SD68-005'); P.hand = [m]; const ap = BS.mkInst('BS44-X07'), o = () => BS.mkInst('BS01-002'); P.deck = [o(), o(), o(), ap, o()]; P.reserve.n = 10; G.step = 4; await BS.castMagic(P, { inst: m, ctx: {} }); await BS.flushBursts(); const apollon = P.hand.includes(ap);
+    const f = put('BS64-002', 4); const sig = c => Object.keys(BS.CARDS).find(i => BS.CARDS[i].type === 'Spirit' && BS.CARDS[i].name.includes('Siegfried') && (BS.CARDS[i].colors || [BS.CARDS[i].symbol]).includes('red') === c);
+    const red = put(sig(true), 4), other = sig(false) ? put(sig(false), 4) : null; P.spirits = [f, red].concat(other ? [other] : []); G.fxBy = O.key;
+    return { ownFx, yellow, count, apollon, red: BS.coreSafeMode(P, red), other: other ? BS.coreSafeMode(P, other) : null };`);
+  assert.deepEqual(r, { ownFx: 0, yellow: 0, count: 0, apollon: true, red: 'floor3', other: null });
+});
+
+const heavyMine = `const hit = async t => { const src = BS.mkInst('BS01-002'); src.cores = 1; G.fxBy = O.key; await BS.runActions({ p: O, opp: P, src, ctx: {} }, { actions: [{ do: 'HEAVY_EXHAUST_OPP', n: 1 }] }); G.fxBy = null; await BS.flushBursts(); };`;
+
+test('K-1210 BS69-059/060/061: when your Roaring Azure / Devotee Spirit is heavily exhausted by the opponent each reacts; another family does not', async () => {
+  const run = (id, other) => kBoard(`${heavyMine} const s = put('${id}', 1); P.spirits = [s]; ${other ? "P.spirits = [s]; s.heavy = true; s.exhausted = true; const o = put('BS01-001', 1); P.spirits.push(o);" : ''}
+    O.deck = Array.from({ length: 10 }, () => BS.mkInst('BS01-002')); const top = BS.mkInst('BS69-057'); P.deck = [top, BS.mkInst('BS01-002')]; const cores = s.cores, bp = BS.bpOf(s);
+    await hit(); return { mill: 10 - O.deck.length, added: P.hand.includes(top), core: s.cores - cores, partial: BS.CARDS['${id}'].partial };`);
+  assert.deepEqual(await run('BS69-060'), { mill: 2, added: false, core: 0, partial: false });
+  assert.deepEqual(await run('BS69-061'), { mill: 0, added: false, core: 1, partial: false });
+  assert.deepEqual(await run('BS69-059'), { mill: 0, added: true, core: 0, partial: false });
+  assert.deepEqual(await run('BS69-060', true), { mill: 0, added: false, core: 0, partial: false });
+});
+
+test('K-1211 BS69-057 Pinscher gets one more core while anything is heavily exhausted; BS69-090 costs 4 then and refreshes six with eight counters', async () => {
+  const r = await kBoard(`const run = async heavy => { const s = put('BS69-057', 1), o = put('BS01-001', 1); o.heavy = o.exhausted = heavy; P.spirits = [s]; O.spirits = [o]; G.turnNo++; await BS.fireFx(P, 'SUMMONED', s); await BS.flushBursts(); return s.cores - 1; };
+    const without = await run(false), withH = await run(true); const c = BS.CARDS['BS69-090']; O.spirits = []; P.spirits = []; const cost = BS.handCostSet(P, c);
+    const heavy = () => { const x = put('BS69-060', 1); x.exhausted = true; x.heavy = true; return x; }; P.spirits = [heavy()]; const costH = BS.handCostSet(P, c);
+    const cast = async count => { P.spirits = [0, 1, 2, 3, 4, 5].map(() => { const x = put('BS69-060', 1); x.exhausted = true; return x; }); P.count = count; const m = BS.mkInst('BS69-090'); P.hand = [m]; P.reserve.n = 12; G.step = 5; G.attacker = null; await BS.runActions({ p: P, opp: O, src: m, ctx: {} }, BS.CARDS['BS69-090'].magic); return P.spirits.filter(x => !x.exhausted).length; };
+    return { without, withH, cost, costH, three: await cast(0), six: await cast(8), partial: [BS.CARDS['BS69-057'].partial, c.partial] };`);
+  assert.deepEqual(r, { without: 1, withH: 2, cost: null, costH: 4, three: 3, six: 6, partial: [false, false] });
+});

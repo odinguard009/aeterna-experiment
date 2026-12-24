@@ -805,7 +805,7 @@
   "mechanics": [
    "Silver Wheel"
   ],
-  "fxComplete": false,
+  "fxComplete": true,
   "effects": [
    {
     "trigger": "ACTIVATE",
@@ -834,10 +834,22 @@
      }
     ],
     "raw": "[LV1][LV2] Flash - Silver Wheel You can exhaust this Spirit. When you've done so, if you control any \"Contractor Brigit\", return an opposing Cost 3 or less Spirit/Ultimate to the deckbottom."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CORE_SAFE",
+    "mode": "floor3",
+    "lv": [
+     1,
+     2
+    ],
+    "to": "own",
+    "match": {
+     "family": [
+      "Frostling"
+     ]
+    }
    }
-  ],
-  "residual": [
-   "LV1-2: the cores on your Frostling Spirits can't be brought below three by opposing effects"
   ]
  },
  {
@@ -1203,12 +1215,24 @@
      }
     ],
     "raw": "[LV2] (When Attacks) Draw two cards, then discard two cards from your Hand."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "TREAT_HIGHEST",
+    "lv": [
+     1,
+     2
+    ],
+    "to": "own",
+    "match": {
+     "family": [
+      "Roaring Azure"
+     ],
+     "heavy": true
+    }
    }
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] All your heavily exhausted \"Roaring Azure\" family Spirits are treated as being on their highest levels."
-  ]
+  "fxComplete": true
  },
  {
   "id": "BS70-062",

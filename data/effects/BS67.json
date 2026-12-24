@@ -704,12 +704,44 @@
      3
     ],
     "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard a number of cards equal to this Spirit's level from opposing decktop."
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "MILL_OPP",
+      "n": 3
+     }
+    ]
+   },
+   {
+    "trigger": "ALLY_LEAVES",
+    "other": true,
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "match": {
+     "type": "Spirit"
+    },
+    "actions": [
+     {
+      "do": "MILL_OPP",
+      "n": 3
+     }
+    ],
+    "if": {
+     "byOpp": true
+    }
    }
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] When your Spirits would leave the Field due to the opponent, discard three cards from the opposing decktop."
-  ]
+  "fxComplete": true
  },
  {
   "id": "BS67-048",
@@ -816,10 +848,20 @@
     "raw": "[LV2] (Your Attack Step) When your \"Judgment\" family Spirit attacks, destroy an opposing Spirit/Ultimate with the lowest cost."
    }
   ],
-  "fxComplete": false,
-  "residual": [
-   "When summoning this card from the Hand, if you control any \"Judgment\" family Spirit/Nexus/Mirage, this card becomes Cost 4."
-  ]
+  "fxComplete": true,
+  "handCost": {
+   "n": 4,
+   "if": {
+    "ctrlFamily": {
+     "any": [
+      "Judgment"
+     ],
+     "is": true,
+     "withNexus": true,
+     "withMirage": true
+    }
+   }
+  }
  },
  {
   "id": "BS67-056",
