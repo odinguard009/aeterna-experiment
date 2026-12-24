@@ -90,7 +90,6 @@ Full notes: [CHANGELOG.md](CHANGELOG.md) (older: [CHANGELOG-archive.md](CHANGELO
 | v0.232.1 | 2026-11-11 | Lane: U/I (start-up time; no card change) |
 | v0.232.0 | 2026-11-11 | Lane: K (sweep batches 7-9; no UI change) |
 | v0.231.0 | 2026-11-11 | Lane: K (the sweep continues; no UI change) |
-| v0.230.0 | 2026-11-11 | Lane: K + U/I (owner order 2026-11-11: backup first, then a broad upgrade run in one session; subagents were tried, used up the usage limit within min... |
 
 ## Architecture
 ```mermaid
