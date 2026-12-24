@@ -155,8 +155,11 @@ const residualHTML = card => (card.residual && card.residual.length ? '<br>Not i
 const ART_HEX = { red: '#d9383a', purple: '#9b51e0', green: '#27ae60', yellow: '#f5e50a', blue: '#2f80ed', white: '#e0e0e0', ultimate: '#d4af37', god: '#b8c4d6' };
 const ART_CACHE = new Map();
 function artMix(a, b, t) { const x = [1, 3, 5].map(i => parseInt(a.slice(i, i + 2), 16)), y = [1, 3, 5].map(i => parseInt(b.slice(i, i + 2), 16)); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join(''); }
+/* every drawn copy gets its own gradient ids: with a shared id the first copy wins, and one in a hidden panel paints nothing (black skies) */
+let ART_SEQ = 0;
+function artOwnIds(svg) { const n = '_' + (++ART_SEQ) + '"'; return svg.replace(/(id="m?g?a[^"]*)"/g, '$1' + n).replace(/(url\(#[^)]*)\)/g, '$1_' + ART_SEQ + ')'); }
 function cardArtSVG(card) {
-  const hit = ART_CACHE.get(card.id); if (hit) return hit;
+  const hit = ART_CACHE.get(card.id); if (hit) return artOwnIds(hit);
   let h = 7; for (const ch of card.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
   const r = () => { h = (h * 1664525 + 1013904223) >>> 0; return h / 4294967296; };
   const col = ART_HEX[card.symbol] || '#8a93a3', dk = artMix(col, '#000000', .78), md = artMix(col, '#000000', .5), lt = artMix(col, '#ffffff', .35), gid = 'ga' + (h % 1e6) + card.id.replace(/\W/g, '');
@@ -175,7 +178,7 @@ function cardArtSVG(card) {
   } else s += `<path d="M30 112 L30 60 L38 60 L38 44 L46 44 L46 30 L50 22 L54 30 L54 44 L62 44 L62 60 L70 60 L70 112Z" fill="${artMix(col, '#000000', .82)}" stroke="${lt}" stroke-width=".8"/><rect x="44" y="70" width="12" height="18" rx="6" fill="${lt}" opacity=".8"/>`;
   for (let i = 0; i < 14; i++) s += `<circle cx="${r() * 100}" cy="${r() * 90}" r="${r() * 1.1 + .3}" fill="#fff" opacity="${.3 + r() * .6}"/>`;
   const out = `<svg class="ph-art" viewBox="0 0 100 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg>`;
-  ART_CACHE.set(card.id, out); return out;
+  ART_CACHE.set(card.id, out); return artOwnIds(out);
 }
 /* owner 2026-11-15 (phone): a placeholder name with a word of 9+ letters gets a smaller size so it stays inside a narrow card */
 const phLong = n => (String(n).split(/\s+/).some(w => w.length >= 9) ? ' data-long="1"' : '');

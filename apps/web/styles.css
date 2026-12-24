@@ -620,7 +620,11 @@ html[data-ts="small"]{--t:.9;--tb:.92}html[data-ts="large"]{--t:1.15;--tb:1.12}h
     /* the Burst and Soul State areas fit the low field rows, so their names are no longer cut off */
     html #view-playmat .burst-area .ba-card, html #view-playmat .soul-area .ba-card { width: auto; height: min(30px, 8dvh); }
     html #view-playmat .burst-area .ba-lab, html #view-playmat .soul-area .ba-lab { display: none; }
-    html #view-playmat .burst-area .btag { font-size: 1em; letter-spacing: 0; padding-inline: 0; }
+    html #view-playmat .burst-area .ba-card .btag { left: -2px; right: -2px; font-size: .68em; letter-spacing: 0; padding-inline: 0; white-space: normal; line-height: 1.1; }   /* "BURST SET" on two lines: the card is about 22 px wide */
+  }
+  @media (max-width: 699px) and (max-height: 560px) and (orientation: landscape) {   /* phones under 700 px wide: eight pills need tighter type */
+    html #view-playmat .mobile-stats-bar { gap: 1px; }
+    html.layout-mobile #view-playmat .mobile-stats-bar .stat-pill { font-size: 9px !important; padding-inline: 1px; letter-spacing: 0; gap: 1px; }
   }
   /* four stat pills a row never cut their words ("Reserve" was clipped on 390-412 px phones) */
   @media (orientation: portrait) { html.layout-mobile #view-playmat .mobile-stats-bar { grid-template-columns: repeat(4, minmax(max-content, 1fr)); } }

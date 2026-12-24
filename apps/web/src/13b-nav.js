@@ -90,7 +90,7 @@ function mkArt(card, hex) {
   else if (card.type === 'Nexus') s += `<path d="M30 112 L30 60 L38 60 L38 44 L46 44 L46 30 L50 22 L54 30 L54 44 L62 44 L62 60 L70 60 L70 112Z" fill="${mkMix(hex, '#000000', .82)}" stroke="${lt}" stroke-width=".8"/><rect x="44" y="70" width="12" height="18" rx="6" fill="${lt}" opacity=".8"/>`;
   else { const w = 12 + r() * 10; s += `<polygon points="50,38 ${50 + w},58 ${68 + w},42 ${48 + w},80 56,96 44,96 ${52 - w},80 ${32 - w},42 ${50 - w},58" fill="${mkMix(hex, '#000000', .86)}" stroke="${lt}" stroke-width=".8"/><circle cx="46" cy="50" r="1.6" fill="${lt}"/><circle cx="54" cy="50" r="1.6" fill="${lt}"/>`; }
   for (let i = 0; i < 14; i++) s += `<circle cx="${r() * 100}" cy="${r() * 90}" r="${r() * 1.1 + .3}" fill="#fff" opacity="${.3 + r() * .6}"/>`;
-  return `<svg class="art" viewBox="0 0 100 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg>`;
+  return artOwnIds(`<svg class="art" viewBox="0 0 100 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg>`);
 }
 function mkFace(card) {
   if (cardImgSrc(card.id)) return cardFaceHTML(card, false);

@@ -4,6 +4,14 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.265.0
+- Lane: UI
+- **Fix (owner report: parts of the game misplaced on phones).** Landscape: dialog buttons no longer cover what the dialog asks (payment steppers were hidden at 640x360); the Burst and Soul State areas and "BURST SET" fit their boxes; the Deck Builder lists (Deck List, Stats, Look) have a usable height; page headers no longer break word by word. Portrait: stat pills never cut their words; the Field effects button no longer lies on a card.
+- **Fix:** the emoticon picker and the turn banner no longer stay over a dialog or another screen; a refused "+" in the Deck Builder opens the card (which says why); card art keeps its sky when the same card is also in a hidden panel; a long joined card name stays on one line in the hand dialog; the search box on narrow desktop and landscape is no longer a sliver.
+- **Deck Builder look (frozen v0.240):** element positions are identical to v0.264.2 at 1366x768 and at 320, 360, 390 and 412 px portrait; only the squeezed cases above change.
+- **Checked in emulated phone sizes, not on a real device.** Still open: the "+2K" Brave badge sits partly outside its card; landscape field cards are very small; the animation lag.
+- Revert: revert this release commit (CSS blocks are marked "v0.265").
+
 ## v0.264.2
 - Lane: rules
 - **Fix (v0.264.1 covered only part of this):** plain "give a Spirit +N BP" Magic (for example BS02-093) could still be aimed at your own Ultimate, and so could refresh / core / destroy effects on "your Spirits". "When your ... Spirit attacks / is summoned" effects are no longer set off by your Ultimate. Cards that name Ultimates are unchanged; BSC48-055 is flagged for its core bonus.
