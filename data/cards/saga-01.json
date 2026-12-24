@@ -40329,9 +40329,20 @@
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Colour treatment authored by hand in Lane K (2026-11-01): the printed permanent \"also treated as\" clause is stored as the card colours list.",
   "rcode": "C",
-  "colors": [
-   "green",
-   "white"
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "color": true,
+    "colors": [
+     "white"
+    ]
+   }
   ]
  },
  {
@@ -40777,9 +40788,20 @@
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Colour treatment authored by hand in Lane K (2026-11-01): the printed permanent \"also treated as\" clause is stored as the card colours list.",
   "rcode": "C",
-  "colors": [
-   "white",
-   "yellow"
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "color": true,
+    "colors": [
+     "yellow"
+    ]
+   }
   ]
  },
  {
@@ -41238,9 +41260,20 @@
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Colour treatment authored by hand in Lane K (2026-11-01): the printed permanent \"also treated as\" clause is stored as the card colours list.",
   "rcode": "C",
-  "colors": [
-   "yellow",
-   "purple"
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "color": true,
+    "colors": [
+     "purple"
+    ]
+   }
   ]
  },
  {
@@ -41707,9 +41740,20 @@
   "fxComplete": true,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Colour treatment authored by hand in Lane K (2026-11-01): the printed permanent \"also treated as\" clause is stored as the card colours list.",
   "rcode": "C",
-  "colors": [
-   "blue",
-   "green"
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "color": true,
+    "colors": [
+     "green"
+    ]
+   }
   ]
  },
  {

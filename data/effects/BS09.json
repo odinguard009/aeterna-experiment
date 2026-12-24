@@ -342,6 +342,25 @@
   ]
  },
  {
+  "id": "BS09-019",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "color": true,
+    "colors": [
+     "white"
+    ]
+   }
+  ]
+ },
+ {
   "id": "BS09-020",
   "effects": [
    {
@@ -493,6 +512,25 @@
   ]
  },
  {
+  "id": "BS09-028",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "color": true,
+    "colors": [
+     "yellow"
+    ]
+   }
+  ]
+ },
+ {
   "id": "BS09-029",
   "effects": [
    {
@@ -631,6 +669,25 @@
   "residual": [
    "{{Tribute|Cost 3 or more &rarr; Void}} After paying for the summoning cost, you must send all cores from a Cost 3 or more Spirit you control to the Void.",
    "[LV1][LV2][LV3] The attacks of Cost 4 or less Spirits can't reduce either player's Life."
+  ]
+ },
+ {
+  "id": "BS09-037",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "color": true,
+    "colors": [
+     "purple"
+    ]
+   }
   ]
  },
  {
@@ -777,6 +834,25 @@
   "residual": [
    "{{Tribute|Cost 3 or more &rarr; Void}} After paying for the summoning cost, you must send all cores from a Cost 3 or more Spirit you control to the Void.",
    "[LV1][LV2][LV3] (Your Attack Step) All opposing Spirits that are blocking your Spirits are treated as LV1."
+  ]
+ },
+ {
+  "id": "BS09-046",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "ALSO_TREATED",
+    "to": "self",
+    "lv": [
+     1,
+     2
+    ],
+    "color": true,
+    "colors": [
+     "green"
+    ]
+   }
   ]
  },
  {
