@@ -2470,8 +2470,7 @@
       "counterGe": 8
      }
     }
-   ],
-   "raw": "While you or the opponent controls any heavily exhausted Spirits/Ultimates, this card in Hand becomes Cost 4.  Flash Refresh up to three \"Roaring Azure\" family Spirits you control. Then, if you have eight counters or more, refresh up to three \"Roaring Azure\" family Spirits you control."
+   ]
   },
   "handCost": {
    "n": 4,

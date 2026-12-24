@@ -34,9 +34,9 @@ function fxMatch(card, m, inst) {
   if (m.notName && [].concat(m.notName).some(n => card.name.toLowerCase().includes(n.toLowerCase()))) return false;
   if (m.bpBoosted && !(inst && lvIndex(inst) >= 0 && bpOf(inst) > (card.levels[lvIndex(inst)].bp || 0))) return false;
   if (m.noUlt && card.type === 'Ultimate') return false;
-  if ((m.colors || m.grandwalker) && !fxMatchExtra(card, m)) return false;      // D3: 02ab
+  if ((m.colors || m.grandwalker || m.heavy) && !fxMatchExtra(card, m, inst)) return false;      // D3: 02ab
   if (m.notColor && [].concat(m.notColor).some(x => (card.colors || [card.symbol]).concat(inst ? alsoTreated(inst, 'color') : []).includes(x))) return false;
-  if (m.mono === true && (card.colors || [card.symbol]).length !== 1) return false;      // '<colour>-only': a multi-colour or six-colour card never qualifies (Effects FAQ Q13, manual p. 64)
+  if (m.mono === true && (card.colors || [card.symbol]).length !== 1) return false;
   if (m.color && ![].concat(m.color).some(x => (card.colors || [card.symbol]).concat(inst ? alsoTreated(inst, 'color') : []).includes(x))) return false;
   if (m.costGe != null && ccost(card, inst) < m.costGe) return false;
   if (m.costLe != null && ccost(card, inst) > m.costLe) return false;
@@ -53,7 +53,6 @@ function fxMatch(card, m, inst) {
   if (m.underName && !underHas(inst, m.underName)) return false;
   if (m.advented != null && !(inst && !!(inst.under || []).length === m.advented)) return false;      // v609 "During Advent": the Spirit has pre-advent cards
   if (m.exhausted != null && !(inst && !!inst.exhausted === m.exhausted)) return false;
-  if (m.heavy != null && !(inst && !!inst.heavy === m.heavy)) return false;      // v0.266 'heavily exhausted'
   if (m.cantAB && !(inst && inst.noAB)) return false;      // v422 "under can't attack/block effects"
   if (m.bpLe != null && !(inst && bpOf(inst) <= m.bpLe)) return false;
   if (m.noBurst && (card.burst || /\{\{Burst\|/.test(card.desc || card.text || ''))) return false;
@@ -142,7 +141,7 @@ function fxIf(owner, opp, c, ctx) {
   if (c.oppNexusGe != null && !(opp.nexus.length >= c.oppNexusGe)) return false;           // v0.40: "if the opponent controls any Nexus"
   if (c.oppRemovedGe != null && !(opp.removed.length >= c.oppRemovedGe)) return false;      // v0.38: cards in the opposing Removed Zone
   if (c.oppRemovedSpirit != null && opp.removed.some(t => ['Spirit', 'Ultimate'].includes(CARDS[t.id].type)) !== c.oppRemovedSpirit) return false;
-  if (c.anyHeavy != null && owner.spirits.concat(opp.spirits).some(x => x.heavy) !== c.anyHeavy) return false;      // v0.266 'you or the opponent controls any heavily exhausted'
+  if (c.anyHeavy != null && owner.spirits.concat(opp.spirits).some(x => x.heavy) !== c.anyHeavy) return false;
   if (c.byOpp != null && !!(ctx && ctx.byOpp) !== c.byOpp) return false;                  // v0.55 "(When Destroyed by the Opponent)"
   if (c.byOppFx != null && !!(ctx && ctx.byOppFx) !== c.byOppFx) return false;            // v0.73 "destroyed by / would leave the Field due to opposing effects" (not BP comparison)
   if (c.byBattle != null && !!(ctx && ctx.byBattle) !== c.byBattle) return false;          // v191 "destroyed via BP comparison"
@@ -245,7 +244,7 @@ const spiritCount = q => q.spirits.filter(f => CARDS[f.id].type !== 'Ultimate').
 const PER_TYPES = ['Spirit', 'Nexus', 'Hand', 'NexusBrave', 'Counter', 'NameAll', 'SpiritNexus', 'Milled'];      // v264 'Hand': cards in the Hand (side 'opp' = the opposing Hand), no other filter
 const perOk = q => !!q && typeof q === 'object' && PER_TYPES.includes(q.type) && (q.colors == null || (Array.isArray(q.colors) && q.colors.length && q.colors.every(x => COLORS.includes(x))))
   && (q.family == null || typeof q.family === 'string' || (Array.isArray(q.family) && q.family.length > 0 && q.family.every(x => typeof x === 'string'))) && (q.name == null || typeof q.name === 'string') && (q.keyword == null || typeof q.keyword === 'string') && (q.team == null || typeof q.team === 'string') && (q.max == null || (Number.isInteger(q.max) && q.max >= 1 && q.max <= 10)) && (q.side == null || q.side === 'own' || q.side === 'opp') && (q.costLe == null || (Number.isInteger(q.costLe) && q.costLe >= 0 && q.costLe <= 30)) && (q.costGe == null || (Number.isInteger(q.costGe) && q.costGe >= 0 && q.costGe <= 30)) && (q.state == null || q.state === 'exhausted' || q.state === 'refreshed');      // v235 side/costLe/costGe; v254 state
-const onlyCol = (k, col) => { const L = k.colors || [k.symbol]; return L.length === 1 && L[0] === col; };      // '<colour>-only' (Effects FAQ Q13): .symbol is the first colour of a multi-colour card
+const onlyCol = (k, col) => { const L = k.colors || [k.symbol]; return L.length === 1 && L[0] === col; };
 const perCount = (owner, q, opp, ctx) => { const o = q.side === 'opp' && opp ? opp : owner; if (q.type === 'Milled') return ((ctx && ctx.milled) || []).filter(x => !q.family || fxMatch(CARDS[x.id], { family: [].concat(q.family) })).length;      // v618 cards this effect discarded from the deck
   if (q.type === 'Hand') return Math.min(q.max != null ? q.max : Infinity, o.hand.length); if (q.type === 'Counter') return Math.min(q.max != null ? q.max : Infinity, (q.side === 'opp' && opp ? opp : owner).count); if (q.type === 'NameAll') { const F = fieldList(o); return F.concat(q.noSoul ? [] : o.soulState, ...F.map(f => f.under || [])).filter(f => CARDS[f.id].name.includes(q.name)).length; }      // v611 named cards incl. Soul State/pre-advent; v622 noSoul: pre-advent only
   if (q.type === 'NexusBrave') return Math.min(q.max != null ? q.max : Infinity, o.nexus.filter(f => f.brave).length); return Math.min(q.max != null ? q.max : Infinity, (q.type === 'Nexus' ? o.nexus : o.spirits.filter(f => CARDS[f.id].type !== 'Ultimate').concat(q.type === 'SpiritNexus' ? o.nexus : [])).filter(f => { const k = CARDS[f.id];
@@ -375,7 +374,7 @@ function staticBp(i) {
       if (e.lv && !e.lv.includes(L)) continue;
       if (e.oc && !ocActive(src)) continue;
       if ((e.to || 'self') === 'self' ? src !== i : (e.match != null && !fxMatch(CARDS[i.id], e.match, i)) || notForUlt(src, i, e.spiritOnly)) continue;
-      if (e.other && src === i) continue;      // 2026-11 sweep: "all your other Spirits gain +N BP" (P084): the source itself is left out
+      if (e.other && src === i) continue;
       if (e.targetRefreshed && i.exhausted) continue;      // v132 "Spirits in refreshed state gain +N BP"
       if (e.attackingOnly && G.attacker !== i) continue;
       if (e.blockingOnly && G.blocker !== i) continue;           // v0.159 (During Block)
