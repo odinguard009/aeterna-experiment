@@ -1,0 +1,51 @@
+[
+ {
+  "id": "26RSD11-003",
+  "mechanics": [
+   "Rumble"
+  ],
+  "fxComplete": false
+ },
+ {
+  "id": "26RSD11-004",
+  "mechanics": [
+   "Rumble"
+  ],
+  "fxComplete": false
+ },
+ {
+  "id": "26RSD11-005",
+  "mechanics": [
+   "Rumble"
+  ],
+  "fxComplete": false
+ },
+ {
+  "id": "26RSD11-007",
+  "mechanics": [
+   "Legacy"
+  ],
+  "fxComplete": false
+ },
+ {
+  "id": "26RSD11-008",
+  "mechanics": [
+   "Legacy"
+  ],
+  "fxComplete": false
+ },
+ {
+  "id": "26RSD11-012",
+  "mechanics": [
+   "Soul Magic"
+  ],
+  "fxComplete": false
+ },
+ {
+  "id": "26RSD11-X02",
+  "mechanics": [
+   "Legacy"
+  ],
+  "fxComplete": false
+ }
+]

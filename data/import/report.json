@@ -1,6 +1,6 @@
 {
  "stats": {
-  "cards": 5900,
+  "cards": 6013,
   "per_saga": {
    "1": 451,
    "2": 246,
@@ -18,7 +18,8 @@
    "14": 408,
    "15": 312,
    "16": 251,
-   "17": 104
+   "17": 104,
+   "50": 113
   },
   "tokens": 3,
   "missing_page": 3,
@@ -26,13 +27,13 @@
   "nexus_levels_added": 628,
   "nexus_levels_missing": 37,
   "merged": 99,
-  "image_problems": 381,
+  "image_problems": 469,
   "brave_unparsed": 149,
   "ut_lines_added": 106,
   "odd_reduction": 739,
   "brave_no_data": 2,
   "ut_lines_missing": 1,
-  "without_image": 379
+  "without_image": 467
  },
  "tokens": [
   "BS73-T001",
@@ -5527,6 +5528,446 @@
    "id": "BS77-RV004",
    "name": "The FortyFourthMachine Glorious-Racoon",
    "problem": "no image"
+  },
+  {
+   "id": "26RSD11-001",
+   "name": "Lycoperun",
+   "problem": "no image"
+  },
+  {
+   "id": "26RSD11-002",
+   "name": "Scut-Worm",
+   "problem": "no image"
+  },
+  {
+   "id": "26RSD11-003",
+   "name": "Bobblue",
+   "problem": "no image"
+  },
+  {
+   "id": "26RSD11-004",
+   "name": "Ceram-Byceeda",
+   "problem": "no image"
+  },
+  {
+   "id": "26RSD11-005",
+   "name": "Dill-Smash",
+   "problem": "no image"
+  },
+  {
+   "id": "26RSD11-006",
+   "name": "Amorpho-Venus",
+   "problem": "no image"
+  },
+  {
+   "id": "26RSD11-007",
+   "name": "Tricorn Atlas",
+   "problem": "no image"
+  },
+  {
+   "id": "26RSD11-008",
+   "name": "Scissors Rhaelus",
+   "problem": "no image"
+  },
+  {
+   "id": "26RSD11-009",
+   "name": "The Temple of Avarice",
+   "problem": "no image"
+  },
+  {
+   "id": "26RSD11-010",
+   "name": "The Cherry Tree Barrier",
+   "problem": "no image"
+  },
+  {
+   "id": "26RSD11-011",
+   "name": "Flower Telling",
+   "problem": "no image"
+  },
+  {
+   "id": "26RSD11-012",
+   "name": "Leaves Dagger",
+   "problem": "no image"
+  },
+  {
+   "id": "26RSD11-X01",
+   "name": "The CherryTreeDivinePrincess Selvaris",
+   "problem": "no image"
+  },
+  {
+   "id": "26RSD11-X02",
+   "name": "The ConqueringMasterSwordsman Carvajal-Grub",
+   "problem": "no image"
+  },
+  {
+   "id": "26RSD12-001",
+   "name": "［Starlight Academy Uniform］Hoshimiya Ichigo",
+   "problem": "no image"
+  },
+  {
+   "id": "26RSD12-003",
+   "name": "［Starlight Academy Uniform］Kiriya Aoi",
+   "problem": "no image"
+  },
+  {
+   "id": "26RSD12-005",
+   "name": "［Starlight Academy Uniform］Shibuki Ran",
+   "problem": "no image"
+  },
+  {
+   "id": "26RSD12-013",
+   "name": "STAR ANIS",
+   "problem": "no image"
+  },
+  {
+   "id": "26RSD12-014",
+   "name": "STAR ANIS, Start!",
+   "problem": "no image"
+  },
+  {
+   "id": "26RSD12-015",
+   "name": "Shipboard Finale ☆",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-001",
+   "name": "［Starlight Academy Uniform］Toudou Yurika",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-002",
+   "name": "［Block Check Coord］Toudou Yurika",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-003",
+   "name": "［Cyan Trio Coord］Toudou Yurika",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-004",
+   "name": "［Starlight Academy Uniform］Ichinose Kaede",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-005",
+   "name": "［Pony Land Coord］Ichinose Kaede",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-006",
+   "name": "［Yellow Trio Coord］Ichinose Kaede",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-007",
+   "name": "［Starlight Academy Uniform］Kanzaki Mizuki",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-008",
+   "name": "［Party Queen Coord］Kanzaki Mizuki",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-009",
+   "name": "［Magenta Trio Coord］Kanzaki Mizuki",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-010",
+   "name": "［Starlight Academy Uniform］Minowa Hikari",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-011",
+   "name": "［Nocturne Coord］Minowa Hikari",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-012",
+   "name": "［Starlight Academy Uniform］Daichi Nono",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-013",
+   "name": "［Baby Devil Coord］Daichi Nono",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-014",
+   "name": "［Starlight Academy Uniform］Shirakaba Risa",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-015",
+   "name": "［Secret Devil Coord］Shirakaba Risa",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-016",
+   "name": "［Cyan Trio Coord］Shibuki Ran",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-017",
+   "name": "［Starlight Academy Uniform］Arisugawa Otome",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-018",
+   "name": "［Happy Funky Coord］Arisugawa Otome",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-019",
+   "name": "［Dreamy Candy Coord］Arisugawa Otome",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-020",
+   "name": "［Starlight Academy Uniform］Kitaouji Sakura",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-021",
+   "name": "［Fairytale Coord］Kitaouji Sakura",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-022",
+   "name": "［Lime Candy Coord］Kitaouji Sakura",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-023",
+   "name": "［Starlight Academy Uniform］Kamiya Shion",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-024",
+   "name": "［Naughty Detective］Kamiya Shion",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-025",
+   "name": "［Blue Candy Coord］Kamiya Shion",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-026",
+   "name": "［Pilot Girl Coord］Kamiya Shion",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-027",
+   "name": "［Himezakura Private Girls' Academy Uniform］Fujiwara Miyabi",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-028",
+   "name": "［Peony Pattern Heavenly Coord］Fujiwara Miyabi",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-029",
+   "name": "［Étoile Academy Uniform］Kurisu Kokone",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-030",
+   "name": "［Retro Star Coord］Kurisu Kokone",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-031",
+   "name": "［Naniwa World's No. 1 Academy Uniform］Dojima Nina",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-032",
+   "name": "［Pastel Panic Coord］Dojima Nina",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-033",
+   "name": "［Naughty Detective］Kiriya Aoi",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-034",
+   "name": "［Starlight Academy Uniform］Oozora Akari",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-035",
+   "name": "［Pink King Mouse Coord］Oozora Akari",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-037",
+   "name": "［Starlight Academy Uniform］Hikami Sumire",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-038",
+   "name": "［Odile Swan Coord］Hikami Sumire",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-040",
+   "name": "［Starlight Academy Uniform］Shinjou Hinaki",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-041",
+   "name": "［Rothbart Neon Coord］Shinjou Hinaki",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-043",
+   "name": "［Starlight Academy Uniform］Kurebayashi Juri",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-044",
+   "name": "［Flounce Swallow Coord］Kurebayashi Juri",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-045",
+   "name": "［Starlight Academy Uniform］Kurosawa Rin",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-046",
+   "name": "［Stardom Rabbit Coord］Kurosawa Rin",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-047",
+   "name": "［Starlight Academy Uniform］Amahane Madoka",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-048",
+   "name": "［Blue Fata Coord］Amahane Madoka",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-049",
+   "name": "［Starlight Academy Uniform］Hattori Yuu",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-050",
+   "name": "［Hattori Tourism］Hattori Yuu",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-051",
+   "name": "［Phantom Lady Coord］Hoshimiya Ichigo",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-055",
+   "name": "Tsukikage Honoka",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-056",
+   "name": "Tristar",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-058",
+   "name": "Powapowa-Puririn",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-059",
+   "name": "Sena Tsubasa",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-060",
+   "name": "Luminas",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-061",
+   "name": "Soleil",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-062",
+   "name": "I'll Drink Your Blood",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-063",
+   "name": "Triangle Shiny Light",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-064",
+   "name": "Tristar Take Off ☆",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-065",
+   "name": "Naughty Detective",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-066",
+   "name": "Let's Do Our Purin Best",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-067",
+   "name": "Oozora Weather",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-068",
+   "name": "Who's That Shining So Brilliantly? It's Luminas!",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-069",
+   "name": "Soleil Rising!",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-X06",
+   "name": "［Military Coord］Masquerade",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-X07",
+   "name": "［Odette Swan Coord］Oozora Akari",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-X08",
+   "name": "［Snow Princess Coord］Hikami Sumire",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-X09",
+   "name": "［Clara Carol Coord］Shinjou Hinaki",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-X11",
+   "name": "［Kaleido Mirror Coord］Kiriya Aoi",
+   "problem": "no image"
+  },
+  {
+   "id": "26RCB02-X12",
+   "name": "［Multicolor Halter Coord］Shibuki Ran",
+   "problem": "no image"
   }
  ],
  "brave_unparsed": [
@@ -10230,16 +10671,5 @@
  ],
  "ut_lines_missing": [
   "BS66-059"
- ],
- "number_conflicts": [
-  {
-   "id": "BS73-AX03",
-   "names": [
-    "The HeavenlyDemonKing God-Sechs -Type Force-",
-    "The RevelationGreatDeity Ultimate-Amaterasu-Dragon"
-   ],
-   "kept": "The HeavenlyDemonKing God-Sechs -Type Force-"
-  }
- ],
- "level_problems": []
+ ]
 }
