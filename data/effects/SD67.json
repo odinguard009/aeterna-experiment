@@ -1,5 +1,25 @@
 [
  {
+  "id": "SD67-008",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "bpLe": 10000,
+     "noFxIf": {
+      "hasName": "Mugen"
+     }
+    }
+   ]
+  }
+ },
+ {
   "id": "SD67-RV002",
   "fxComplete": true,
   "effects": [

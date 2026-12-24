@@ -60303,14 +60303,6 @@
   "M_OPTIONAL",
   "T_ADVENT"
  ],
- "BS66-042": [
-  "A_DISCARD_OPP",
-  "A_EXHAUST",
-  "A_SOUL_STATE",
-  "C_CONTROL",
-  "C_LEVEL",
-  "M_OPTIONAL"
- ],
  "BS66-043": [
   "A_BANISH",
   "A_COUNTER",
@@ -60435,12 +60427,6 @@
   "K_BURST_THEN_MAIN",
   "M_OPTIONAL",
   "M_UP_TO",
-  "T_SUMMONED"
- ],
- "BS66-055": [
-  "A_COUNTER",
-  "C_LEVEL",
-  "K_ULTIMATE",
   "T_SUMMONED"
  ],
  "BS66-056": [
@@ -94330,11 +94316,6 @@
   "M_OPTIONAL",
   "T_ALLY_SUMMONED",
   "T_MIRAGE_LIFE"
- ],
- "SD67-008": [
-  "A_SOUL_STATE",
-  "C_CONTROL",
-  "K_ULTIMATE"
  ],
  "SD67-CP01": [
   "A_AWAKEN",

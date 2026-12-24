@@ -64,7 +64,8 @@ const FX_ACTIONS = {
       }
       if (a.all) {      // v0.75 "Destroy every / all opposing <bound> Spirits": every candidate at once
         const L = FX_ACTIONS.DESTROY.cands(c, a).slice(); if (!L.length) { c.ctx.did = false; return; }
-        for (const t of L) { if (a.noFx) t.noFx = true; removeSpirit(c.opp, t, 'destroyed', true); }
+        const noFx = a.noFx || (!!a.noFxIf && fxIf(c.p, c.opp, a.noFxIf, {}));
+        for (const t of L) { if (noFx) t.noFx = true; removeSpirit(c.opp, t, 'destroyed', true); }
         checkDepletion(c.opp); c.ctx.destroyedN = L.length;
         if (a.thenDraw) { const k = draw(c.p, a.thenDraw); log(`${who(c.p)} ${c.p.cpu ? 'draws' : 'draw'} ${k} card${k === 1 ? '' : 's'}.`); handUp(c.p, k); }
         return;
@@ -74,14 +75,15 @@ const FX_ACTIONS = {
         for (let j = 0; j < a.n; j++) { if (a.upTo && j > 0 && (!FX_ACTIONS.DESTROY.cands(c, a).some(x => !got.includes(x)) || !await fxMore(c))) break; const t = await fxPickTarget(c, FX_ACTIONS.DESTROY.cands(c, a).filter(x => !got.includes(x)), `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the opposing Spirit to destroy (${j + 1}/${a.n}, glowing).`); if (!t) break; got.push(t); }
         if (!got.length) { c.ctx.did = false; return; }
         c.ctx.destroyedN = got.length;
-        for (const t of got) { if (a.noFx) t.noFx = true; c.ctx.destroyedCost = CARDS[t.id].cost; removeSpirit(c.opp, t, 'destroyed', true); }
+        const noFxG = a.noFx || (!!a.noFxIf && fxIf(c.p, c.opp, a.noFxIf, {}));
+        for (const t of got) { if (noFxG) t.noFx = true; c.ctx.destroyedCost = CARDS[t.id].cost; removeSpirit(c.opp, t, 'destroyed', true); }
         checkDepletion(c.opp);
         if (a.thenDraw) { const k = draw(c.p, a.thenDraw); log(`${who(c.p)} ${c.p.cpu ? 'draws' : 'draw'} ${k} card${k === 1 ? '' : 's'}.`); handUp(c.p, k); }
         return;
       }
       const t = await fxPickTarget(c, FX_ACTIONS.DESTROY.cands(c, a), c.burst ? `💥 <b>Choose a target</b><br>Tap the opposing ${a.nexus ? 'Nexus' : 'Spirit'} to destroy (glowing).` : `✨ <b>${esc(CARDS[c.src.id].name)}</b><br>Tap the opposing ${a.nexus ? 'Nexus' : 'Spirit'} to destroy (glowing).`);
       if (!t) { c.ctx.did = false; return; }
-      if (a.noFx) t.noFx = true;
+      if (a.noFx || (!!a.noFxIf && fxIf(c.p, c.opp, a.noFxIf, {}))) t.noFx = true;
       if (!a.nexus) c.ctx.destroyedCost = ccost(CARDS[t.id], t);
       if (a.nexus) removeNexus(c.opp, t, 'destroyed'); else { removeSpirit(c.opp, t, 'destroyed', true); checkDepletion(c.opp); }
       if (a.thenDraw) { const k = draw(c.p, a.thenDraw); log(`${who(c.p)} ${c.p.cpu ? 'draws' : 'draw'} ${k} card${k === 1 ? '' : 's'}.`); handUp(c.p, k); }
