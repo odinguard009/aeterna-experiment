@@ -619,7 +619,7 @@ html[data-ts="small"]{--t:.9;--tb:.92}html[data-ts="large"]{--t:1.15;--tb:1.12}h
     html #view-playmat .mobile-stats-bar { grid-template-columns: repeat(8, minmax(max-content, 1fr)); }
     /* the Burst and Soul State areas fit the low field rows, so their names are no longer cut off */
     html #view-playmat .burst-area .ba-card, html #view-playmat .soul-area .ba-card { width: auto; height: min(30px, 8dvh); }
-    html #view-playmat .burst-area .ba-lab, html #view-playmat .soul-area .ba-lab { display: none; }
+    html #view-playmat .burst-area .ba-lab, html #view-playmat .soul-area .ba-lab { top: auto; bottom: 0; aspect-ratio: auto; height: min(30px, 8dvh); font-size: .7em; }   /* EMPTY / "2 IN" sit on the small card */
     html #view-playmat .burst-area .ba-card .btag { left: -2px; right: -2px; font-size: .68em; letter-spacing: 0; padding-inline: 0; white-space: normal; line-height: 1.1; }   /* "BURST SET" on two lines: the card is about 22 px wide */
   }
   @media (max-width: 699px) and (max-height: 560px) and (orientation: landscape) {   /* phones under 700 px wide: eight pills need tighter type */

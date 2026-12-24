@@ -894,5 +894,6 @@ body.dp-active #view-playmat{overflow:visible}
   .mk .foot{height:24px}
   .mk .hdcard{padding:8px 16px}
   .mk #view-deckbuilder .dpane{min-height:170px}   /* Deck List, Stats and Look had a 20 px window; the panel scrolls */
+  .mk #view-deckbuilder #db-types,.mk #view-deckbuilder #db-costs{flex-wrap:wrap;min-width:0;max-width:100%}   /* the type and cost chips ran over the deck panel */
   .mk .hdcard>.grow{flex:1 0 210px}                                      /* the page title no longer breaks word by word */
 }
