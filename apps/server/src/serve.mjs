@@ -9,9 +9,10 @@
    a domain and the email sender stay the owner's decision (docs/ai/monorepo-plan.md).
 
    Usage:
-     node apps/server/src/serve.mjs                        # memory store, ws on PORT+1
+     node apps/server/src/serve.mjs                        # memory store; the page, the API and the WebSocket share PORT
      DATABASE_URL=postgres://... node apps/server/src/serve.mjs
-     DISCORD_CLIENT_ID=.. DISCORD_CLIENT_SECRET=.. DISCORD_REDIRECT_URI=.. node apps/server/src/serve.mjs
+     DISCORD_CLIENT_ID / DISCORD_CLIENT_SECRET, GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET   # sign-in; the callback is ORIGIN/api/login/<provider>/callback
+     ORIGIN=https://...   # the address players open;  MAX_ROOMS=8
    --------------------------------------------------------------------- */
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -21,24 +22,27 @@ import { startServer } from './run.mjs';
 import { memoryStore } from './store.mjs';
 import { accounts } from './accounts.mjs';
 import { discordOAuth } from './oauth-discord.mjs';
+import { googleOAuth } from './oauth-google.mjs';
 
 // M8 online client: the server serves the built single file (the repo root index.html) at /, so `node
 // apps/server/src/serve.mjs` alone is enough to open the online client in a browser. Absent (not built), the
 // API still answers JSON at / and the ws server still runs; the offline file is untouched either way.
-const CLIENT_HTML = (() => {
+const readPage = rel => {
   try {
-    const path = fileURLToPath(new URL('../../../index.html', import.meta.url));
+    const path = fileURLToPath(new URL(rel, import.meta.url));
     return existsSync(path) ? readFileSync(path, 'utf8') : null;
   } catch (e) { return null; }
-})();
+};
+const CLIENT_HTML = readPage('../../../index.html'), PRIVACY_HTML = readPage('../../web/privacy.html');
 
 export async function serve({
   port = Number(process.env.PORT) || 8080,
-  wsPort = (Number(process.env.WS_PORT) || Number(process.env.PORT) || 8080) + 1,
   databaseUrl = process.env.DATABASE_URL || null,
   origin = process.env.ORIGIN || `http://localhost:${port}`,
   mailer = null,
   discord = null,
+  google = null,
+  maxRooms = Number(process.env.MAX_ROOMS) || 8,
 } = {}) {
   const port0 = Number(port) || 0;
   const origin0 = origin.replace(/\/+$/, '');
@@ -47,6 +51,8 @@ export async function serve({
   if (databaseUrl) {
     const { pgStore } = await import('./store-pg.mjs');
     store = await pgStore({ connectionString: databaseUrl, ssl: process.env.DATABASE_SSL === '1' });
+    const done = await store.migrate();
+    if (done.length) console.log('[serve] database migrations applied: ' + done.join(', '));
   } else {
     store = memoryStore();
   }
@@ -59,12 +65,15 @@ export async function serve({
         redirectUri: process.env.DISCORD_REDIRECT_URI || `${origin0}/api/login/discord/callback`,
       })
     : null);
-  // M8: the ws server starts first so its endpoint (ws.url) is told to the client through /api/config.
-  const ws = await startServer({ port: Number(wsPort) || 0, store, accounts: svc });
+  const googleProvider = google || (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET
+    ? googleOAuth({ clientId: process.env.GOOGLE_CLIENT_ID, clientSecret: process.env.GOOGLE_CLIENT_SECRET, redirectUri: `${origin0}/api/login/google/callback` })
+    : null);
   // v0.112.0 (card images online): the on-demand mirror for official card art (git-ignored cache dir).
   const cardImages = cardImageRoute({ mirrorDir: process.env.CARD_IMAGES_DIR || fileURLToPath(new URL('../.card-images', import.meta.url)) });
-  const api = createApi({ accounts: svc, store, origin: origin0, mailer, discord: discordProvider, staticHtml: CLIENT_HTML, wsUrl: ws.url, cardImages });
+  const api = createApi({ accounts: svc, store, origin: origin0, mailer, discord: discordProvider, google: googleProvider, staticHtml: CLIENT_HTML, privacyHtml: PRIVACY_HTML, cardImages });      // no wsUrl: the client uses /ws of the address it is on
+  const ws = await startServer({ server: api, origin: origin0, maxRooms, store, accounts: svc });
   await new Promise((res, rej) => { api.once('error', rej); api.listen(port0, '0.0.0.0', res); });
+  ws.port = api.address().port; ws.url = `ws://127.0.0.1:${ws.port}/ws`;
   const close = async () => {
     await ws.close();
     await new Promise(res => api.close(res));
@@ -75,5 +84,5 @@ export async function serve({
 
 // Run directly: `node apps/server/src/serve.mjs`.
 if (process.argv[1] && import.meta.url === new URL('file://' + process.argv[1]).href) {
-  serve().then(({ httpPort, wsPort }) => console.log(`[serve] http :${httpPort} ws :${wsPort}`)).catch(e => { console.error('[serve] ' + (e && e.message)); process.exit(1); });
+  serve().then(({ httpPort }) => console.log(`[serve] http and ws :${httpPort}`)).catch(e => { console.error('[serve] ' + (e && e.message)); process.exit(1); });
 }

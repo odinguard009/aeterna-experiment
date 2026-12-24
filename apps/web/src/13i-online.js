@@ -27,16 +27,15 @@ const onlineMe = () => ON.seat || 'player';
 let ON = Object.assign({}, ONL_DEF);
 let ONL_AUTO = false;                       // the test/automation flag survives connectOnline's ON reset
 
-/** The WebSocket base for the server: SETTINGS.onlineUrl when set, else the page's own origin; the ws port is the http
- *  port + 1 (serve.mjs binds ws on PORT+1). Returns null when the page is opened as a file (no server to reach). */
+/** The WebSocket base for the server: SETTINGS.onlineUrl when set, else the page's own origin; the server shares
+ *  one port for the page, the API and /ws. Returns null when the page is opened as a file (no server to reach). */
 function onlineWsBase() {
   const origin = SETTINGS.onlineUrl ? SETTINGS.onlineUrl : (location.protocol === 'http:' || location.protocol === 'https:' ? location.origin : null);
   if (!origin) return null;
   let u;
   try { u = new URL(origin); } catch (e) { return null; }
   const proto = u.protocol === 'https:' ? 'wss:' : 'ws:';
-  const port = u.port ? Number(u.port) + 1 : (u.protocol === 'https:' ? 443 : 80) + 1;
-  return `${proto}//${u.hostname}:${port}`;
+  return `${proto}//${u.host}/ws`;
 }
 function onlineAvailable() { return !!onlineWsBase(); }
 

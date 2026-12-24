@@ -108,7 +108,8 @@ test('API07 the Discord OAuth routes: authorize redirects to the provider; the c
     const state = loc.searchParams.get('state');
     assert.equal(discord.validState(state), true);
 
-    const cb = await fetch(b + '/api/login/discord/callback?code=c&state=' + encodeURIComponent(state), { redirect: 'manual' });
+    const cb = await fetch(b + '/api/login/discord/callback?code=c&state=' + encodeURIComponent(state), { redirect: 'manual', headers: { Cookie: start.headers.get('set-cookie').split(';')[0] } });
+    assert.equal((await fetch(b + '/api/login/discord/callback?code=c&state=' + encodeURIComponent(state), { redirect: 'manual' })).status, 400, 'a valid state without the cookie of this browser is refused');
     assert.equal(cb.status, 302);
     assert.equal(cb.headers.get('location'), '/');
     const cookie = cb.headers.get('set-cookie').split(';')[0];
@@ -129,13 +130,13 @@ test('API08 without a Discord provider the OAuth routes answer 501, never crash'
 
 test('API09 /api/config reports the ws endpoint and whether Discord sign-in is offered', async () => {
   // The base server has no ws URL and no Discord provider.
-  assert.deepEqual((await j('/api/config')).data, { ok: true, wsUrl: null, discord: false });
+  assert.deepEqual((await j('/api/config')).data, { ok: true, wsUrl: null, discord: false, google: false, email: true });
   const discord = discordOAuth({ clientId: 'cid', clientSecret: 'secret', redirectUri: 'https://play.example/cb' });
   const srv = createApi({ accounts: svc, store, origin: 'http://127.0.0.1', discord, wsUrl: 'ws://127.0.0.1:9000' });
   await new Promise((res) => srv.listen(0, '127.0.0.1', res));
   try {
     const b = `http://127.0.0.1:${srv.address().port}`;
-    assert.deepEqual(await fetch(b + '/api/config').then((r) => r.json()), { ok: true, wsUrl: 'ws://127.0.0.1:9000', discord: true });
+    assert.deepEqual(await fetch(b + '/api/config').then((r) => r.json()), { ok: true, wsUrl: 'ws://127.0.0.1:9000', discord: true, google: false, email: true });
   } finally {
     await new Promise((res) => srv.close(res));
   }

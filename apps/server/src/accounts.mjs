@@ -91,13 +91,23 @@ export function accounts({ store, now = () => Date.now(), origin = 'http://local
      *  for the user, so the callback goes straight to a session cookie. */
     async loginWithDiscord({ discordId, username } = {}) {
       if (typeof discordId !== 'string' || discordId.length < 5 || discordId.length > 40) throw new TypeError('accounts: a valid discordId is required');
-      let account = await store.accounts.byLogin({ discordId });
-      if (!account) account = await store.accounts.create({ id: cryptoId(), discordId, displayName: (username || 'Discord user').slice(0, 40) });
-      const sessionToken = newToken();
-      const expiresAt = iso(now() + sessionTtlMs);
-      await store.auth.putSession({ tokenHash: hashToken(sessionToken), accountId: account.id, expiresAt });
-      return { account, session: { token: sessionToken, expiresAt }, cookie: cookieFor(sessionToken, sessionTtlMs) };
+      return openFor({ discordId }, username || 'Discord user');
     },
+
+    /** Google: the same, by the OpenID "sub". Google is not asked for a name, so the account starts as "Player 1234". */
+    async loginWithGoogle({ googleId } = {}) {
+      if (typeof googleId !== 'string' || !/^[0-9A-Za-z._-]{5,64}$/.test(googleId)) throw new TypeError('accounts: a valid googleId is required');
+      return openFor({ googleId }, 'Player ' + (1000 + randomBytes(2).readUInt16BE() % 9000));
+    },
+
+    /** The name other players see: 1-24 visible characters. */
+    async rename(accountId, name) {
+      const n = String(name == null ? '' : name).replace(/[\p{C}\p{Zl}\p{Zp}]/gu, '').replace(/\s+/g, ' ').trim();
+      if (!n || n.length > 24) throw new TypeError('accounts: a name needs 1 to 24 characters');
+      return store.accounts.rename(accountId, n);
+    },
+    /** Delete the account with its sessions and deck slots; finished matches keep only the name they were played under. */
+    async remove(accountId) { return store.accounts.remove(accountId); },
 
     /** The account behind a request, or null. */
     async accountFromCookie(header) {
@@ -117,6 +127,19 @@ export function accounts({ store, now = () => Date.now(), origin = 'http://local
     async signOutEverywhere(accountId) { return store.auth.dropAccountSessions(accountId); },
     cookieFor,
   };
+
+  /** Find or create the account of a proved identity ({ discordId } or { googleId }) and open a session. */
+  async function openFor(who, name) {
+    let account = await store.accounts.byLogin(who);
+    if (!account) {
+      try { account = await store.accounts.create({ id: cryptoId(), ...who, displayName: name.slice(0, 40) }); }
+      catch (e) { account = await store.accounts.byLogin(who); if (!account) throw e; }      // two first logins at the same moment: the second one finds the row of the first
+    }
+    const sessionToken = newToken();
+    const expiresAt = iso(now() + sessionTtlMs);
+    await store.auth.putSession({ tokenHash: hashToken(sessionToken), accountId: account.id, expiresAt });
+    return { account, session: { token: sessionToken, expiresAt }, cookie: cookieFor(sessionToken, sessionTtlMs) };
+  }
 
   function cookieFor(token, ttlMs) {
     const bits = [`${COOKIE}=${encodeURIComponent(token)}`, 'Path=/', 'HttpOnly', 'SameSite=Lax', `Max-Age=${Math.floor(ttlMs / 1000)}`];

@@ -20,8 +20,9 @@ RUN cd apps/server && npm install --omit=dev
 COPY packages ./packages
 COPY apps ./apps
 COPY data/cards ./data/cards
+COPY db ./db
 COPY tools ./tools
 
 ENV PORT=8080
-EXPOSE 8080 8081
+EXPOSE 8080
 CMD ["node", "apps/server/src/serve.mjs"]

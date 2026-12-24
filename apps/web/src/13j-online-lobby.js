@@ -97,7 +97,7 @@ async function onlLogin() {
 }
 async function onlLogout() {
   const origin = onlineOrigin();
-  try { await fetch(origin.replace(/\/+$/, '') + '/api/logout', { method: 'POST' }); } catch (e) { /* offline */ }
+  try { await fetch(origin.replace(/\/+$/, '') + '/api/logout', { method: 'POST', credentials: 'include' }); } catch (e) { /* offline */ }
   await onlAccount();
   const acc = $('onl-account'); if (acc) acc.innerHTML = onlAccountHTML();
 }

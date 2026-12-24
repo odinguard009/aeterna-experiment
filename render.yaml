@@ -1,0 +1,30 @@
+# Render Blueprint of the match server (free plan). Steps for the owner: docs/online-guide.md. The secrets (sync: false) are typed on Render, never here.
+services:
+  - type: web
+    name: aeterna-server
+    runtime: node
+    plan: free
+    branch: main
+    autoDeployTrigger: checksPass
+    buildCommand: cd apps/server && npm install --omit=dev
+    startCommand: node apps/server/src/serve.mjs
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_SSL
+        value: "1"
+      - key: MAX_ROOMS
+        value: "8"
+      - key: ORIGIN
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: DISCORD_CLIENT_ID
+        sync: false
+      - key: DISCORD_CLIENT_SECRET
+        sync: false
