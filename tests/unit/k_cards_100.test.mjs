@@ -315,12 +315,12 @@ test('K-1201 BS65-010 Gaswallow: when an Infernal Contract Spirit would leave by
 const kBoard = async body => { const { page } = await sharedBoard(); return page.evaluate(`(async () => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key; G.step = 2;
   const put = (id, cores) => { const c = BS.mkInst(id); c.cores = cores; return c; }; P.spirits = []; P.nexus = []; P.hand = []; O.spirits = []; O.nexus = []; P.reserve.n = 10; P.count = 0; ${body} })()`); };
 
-test('K-1203 BS67-047 Zara\'ashi: three opposing deck cards are discarded when your Spirit, or this one, would leave by an opposing effect; not otherwise', async () => {
+test('K-1203 BS67-047 Zara\'ashi: three opposing deck cards are discarded when your Spirit, or this one, would leave by an opposing effect; a battle loss counts too', async () => {
   const r = await kBoard(`const z = put('BS67-047', 1), s = put('BS01-001', 1); P.spirits = [z, s]; O.deck = Array.from({ length: 20 }, () => BS.mkInst('BS01-002'));
-    G.fxBy = null; BS.removeSpirit(P, put('BS01-001', 1), 'destroyed', 'battle'); await BS.flushBursts(); const battle = 20 - O.deck.length;
+    G.fxBy = null; const w = put('BS01-001', 1); P.spirits.push(w); BS.removeSpirit(P, w, 'destroyed', 'battle'); await BS.flushBursts(); const battle = 20 - O.deck.length; O.deck = Array.from({ length: 20 }, () => BS.mkInst('BS01-002'));
     G.fxBy = O.key; BS.removeSpirit(P, s, 'destroyed'); await BS.flushBursts(); const ally = 20 - O.deck.length;
     BS.removeSpirit(P, z, 'destroyed'); await BS.flushBursts(); return { battle, ally, self: 20 - O.deck.length, partial: BS.CARDS['BS67-047'].partial };`);
-  assert.deepEqual(r, { battle: 0, ally: 3, self: 6, partial: false });
+  assert.deepEqual(r, { battle: 3, ally: 3, self: 6, partial: false });
 });
 
 test('K-1204 BS73-001 Dramaru X: paying 2 reveals five, adds a Souldragon and raises the counter; without cores nothing happens', async () => {
