@@ -30,7 +30,7 @@ function fxEntries(f) {
 const nexusDeathHears = p => !!G && !!G.evQ && fieldList(p).concat(p.hand, p.trash).some(f => fxEntries(f).some(({ e }) => e.trigger === 'ALLY_NEXUS_DESTROYED'));
 function fxMatch(card, m, inst) {
   if (m && m.anyOf) return m.anyOf.some(x => fxMatch(card, x, inst));      // v420 OR of match objects
-  if (!m || (!m.name && !m.underName && !m.notName && !m.notColor && !m.bpBoosted && !m.family && !m.familyAll && !m.keyword && !m.keywordAny && !m.notKeyword && !m.noText && !m.hasTrigger && m.costGe == null && m.costLe == null && !m.costIn && !m.type && !m.color && !m.noUlt && !m.team && m.symbolsGe == null && m.symbolsLe == null && m.redColorsGe == null && m.colorsGe == null && !m.hasBrave && !m.noBrave && !m.hasBurst && !m.noBurst && m.bpLe == null && m.bpGe == null && m.exhausted == null && m.cantAB == null && m.hasSoul == null && m.advented == null && m.coresGe == null && m.coresLe == null && !m.originalNexus && !m.colors && !m.grandwalker)) return true;      // v214 originalNexus is not an empty match
+  if (!m || (!m.name && !m.underName && !m.notName && !m.notColor && !m.bpBoosted && !m.family && !m.familyAll && !m.keyword && !m.keywordAny && !m.notKeyword && !m.noText && !m.hasTrigger && m.costGe == null && m.costLe == null && !m.costIn && !m.type && !m.color && !m.noUlt && !m.team && m.symbolsGe == null && m.symbolsLe == null && m.redColorsGe == null && m.colorsGe == null && !m.hasBrave && !m.noBrave && !m.hasBurst && !m.noBurst && m.bpLe == null && m.bpGe == null && m.exhausted == null && m.heavy == null && m.cantAB == null && m.hasSoul == null && m.advented == null && m.coresGe == null && m.coresLe == null && !m.originalNexus && !m.colors && !m.grandwalker)) return true;      // v214 originalNexus is not an empty match
   if (m.notName && [].concat(m.notName).some(n => card.name.toLowerCase().includes(n.toLowerCase()))) return false;
   if (m.bpBoosted && !(inst && lvIndex(inst) >= 0 && bpOf(inst) > (card.levels[lvIndex(inst)].bp || 0))) return false;
   if (m.noUlt && card.type === 'Ultimate') return false;
@@ -53,6 +53,7 @@ function fxMatch(card, m, inst) {
   if (m.underName && !underHas(inst, m.underName)) return false;
   if (m.advented != null && !(inst && !!(inst.under || []).length === m.advented)) return false;      // v609 "During Advent": the Spirit has pre-advent cards
   if (m.exhausted != null && !(inst && !!inst.exhausted === m.exhausted)) return false;
+  if (m.heavy != null && !(inst && !!inst.heavy === m.heavy)) return false;      // v0.266 'heavily exhausted'
   if (m.cantAB && !(inst && inst.noAB)) return false;      // v422 "under can't attack/block effects"
   if (m.bpLe != null && !(inst && bpOf(inst) <= m.bpLe)) return false;
   if (m.noBurst && (card.burst || /\{\{Burst\|/.test(card.desc || card.text || ''))) return false;
@@ -225,7 +226,7 @@ function fxIf(owner, opp, c, ctx) {
   if (c.oppLifeGe != null && opp.life < c.oppLifeGe) return false;      // v230 "the opposing Life is N or more"
   if (c.blocksGe != null && owner.spirits.filter(f => (CARDS[f.id].effects || []).some(x => x.trigger === 'BLOCKS')).length < c.blocksGe) return false;      // v218 "three or more Spirits with When Blocks effects"
   if (c.idle != null && !!(G && ctx && (ctx.subject === G.attacker || ctx.subject === G.blocker)) === c.idle) return false;     
-  if (c.ctrlFamily != null && (c.ctrlFamily.withNexus ? fieldList(owner) : owner.spirits).some(f => (!c.ctrlFamily.soul || f.soul) && c.ctrlFamily.any.some(x => cfam(CARDS[f.id], f).includes(x))) !== c.ctrlFamily.is) return false;   // v0.89 S1 "if you control any X/Y family Spirit"
+  if (c.ctrlFamily != null && (c.ctrlFamily.withNexus ? fieldList(owner) : owner.spirits).concat(c.ctrlFamily.withMirage && owner.mirage ? [owner.mirage] : []).some(f => (!c.ctrlFamily.soul || f.soul) && c.ctrlFamily.any.some(x => cfam(CARDS[f.id], f).includes(x))) !== c.ctrlFamily.is) return false;   // v0.89 S1 "if you control any X/Y family Spirit"
   if (c.magicUsed != null && !(owner.magicTurn && owner.magicTurn.turn === G.turnNo && owner.magicTurn.cards.some(id => fxMatch(CARDS[id], c.magicUsed)))) return false;   // v0.116 "if you used a <family>/<colour> Magic card this turn"
   return true;
 }

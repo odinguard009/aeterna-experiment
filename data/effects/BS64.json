@@ -1,5 +1,37 @@
 [
  {
+  "id": "BS64-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "flag": "CORE_SAFE",
+    "mode": "floor3",
+    "lv": [
+     1,
+     2
+    ],
+    "to": "self"
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "CORE_SAFE",
+    "mode": "floor3",
+    "lv": [
+     1,
+     2
+    ],
+    "to": "own",
+    "match": {
+     "name": [
+      "Siegfried"
+     ],
+     "color": "red"
+    }
+   }
+  ]
+ },
+ {
   "id": "BS64-004",
   "mechanics": [
    "Contract Advent"

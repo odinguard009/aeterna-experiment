@@ -334,3 +334,20 @@ test('K-1205 SD68-005 Star Dragon Draw: draws one, then adds one Apollon Nexus o
     P.reserve.n = 10; G.step = 4; await BS.castMagic(P, { inst: m, ctx: {} }); await BS.flushBursts(); return { added: P.hand.includes(t), hand: P.hand.length, deck: P.deck.length, partial: BS.CARDS['SD68-005'].partial };`);
   assert.deepEqual(r, { added: true, hand: 2, deck: 3, partial: false });
 });
+
+test('K-1206 BS70-037 Disel and BS64-002 Firemingbird: opposing effects leave at least three cores on the named Spirits only', async () => {
+  const r = await kBoard(`const d = put('BS70-037', 4), f = put('BS64-002', 4), o = put('BS01-001', 4); P.spirits = [d, f, o]; G.fxBy = O.key;
+    const got = [d, f, o].map(x => BS.coreSafeMode(P, x)); G.fxBy = P.key; return { opp: got, own: BS.coreSafeMode(P, f), partial: [BS.CARDS['BS70-037'].partial, BS.CARDS['BS64-002'].partial] };`);
+  assert.deepEqual(r, { opp: ['floor3', 'floor3', null], own: null, partial: [false, false] });
+});
+
+test('K-1207 BS70-060 Servakya: a heavily exhausted Roaring Azure Spirit counts as its highest level, a merely exhausted one does not', async () => {
+  const r = await kBoard(`const s = put('BS70-060', 1); P.spirits = [s]; const ready = BS.lvNo(s); s.exhausted = true; const ex = BS.lvNo(s); s.heavy = true; return { ready, ex, heavy: BS.lvNo(s), partial: BS.CARDS['BS70-060'].partial };`);
+  assert.equal(r.partial, false); assert.equal(r.ready, 1); assert.equal(r.ex, 1); assert.ok(r.heavy > 1, JSON.stringify(r));
+});
+
+test('K-1208 BS67-055 Jawson: costs 4 from the Hand only with a Judgment card on the Field or as a Mirage', async () => {
+  const r = await kBoard(`const c = BS.CARDS['BS67-055'], none = BS.handCostSet(P, c); const j = Object.keys(BS.CARDS).find(i => (BS.CARDS[i].families || []).includes('Judgment') && BS.CARDS[i].type === 'Spirit' && i !== 'BS67-055');
+    P.spirits = [put(j, 1)]; const field = BS.handCostSet(P, c); P.spirits = []; P.mirage = BS.mkInst(j); const mirage = BS.handCostSet(P, c); P.mirage = null; return { none, field, mirage, partial: c.partial };`);
+  assert.deepEqual(r, { none: null, field: 4, mirage: 4, partial: false });
+});
