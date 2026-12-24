@@ -32,7 +32,8 @@ export function checkAccount(a) {
   if (!isStr(a.id, 8, 64)) fail('account id must be a uuid string');
   if (a.email != null && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(a.email))) fail('account email is not an address');
   if (a.discordId != null && !isStr(String(a.discordId), 5, 40)) fail('account discordId must be 5-40 characters');
-  if (a.email == null && a.discordId == null) fail('an account needs an email or a discordId to be reachable');
+  if (a.googleId != null && !isStr(String(a.googleId), 5, 64)) fail('account googleId must be 5-64 characters');
+  if (a.email == null && a.discordId == null && a.googleId == null) fail('an account needs an email or a discordId or a googleId to be reachable');
   if (!isStr(a.displayName, 1, 40)) fail('account displayName must be 1-40 characters');
   return a;
 }
@@ -109,20 +110,32 @@ export function memoryStore() {
     kind: 'memory',
     accounts: {
       async create(a) {
-        const acc = { email: null, discordId: null, ...checkAccount(a) };
+        const acc = { email: null, discordId: null, googleId: null, ...checkAccount(a) };
         if (accounts.has(acc.id)) fail('account id already exists: ' + acc.id);
         for (const other of accounts.values()) {
           if (acc.email != null && other.email === acc.email) fail('email already registered');
           if (acc.discordId != null && other.discordId === acc.discordId) fail('discordId already registered');
+          if (acc.googleId != null && other.googleId === acc.googleId) fail('googleId already registered');
         }
         accounts.set(acc.id, clone(acc));
         return clone(acc);
       },
-      async byLogin({ email = null, discordId = null } = {}) {
-        for (const a of accounts.values()) if ((email && a.email === email) || (discordId && a.discordId === discordId)) return clone(a);
+      async byLogin({ email = null, discordId = null, googleId = null } = {}) {
+        for (const a of accounts.values()) if ((email && a.email === email) || (discordId && a.discordId === discordId) || (googleId && a.googleId === googleId)) return clone(a);
         return null;
       },
       async get(id) { return accounts.has(id) ? clone(accounts.get(id)) : null; },
+      async rename(id, displayName) {
+        const a = accounts.get(id); if (!a) return null;
+        checkAccount({ ...a, displayName }); a.displayName = displayName; return clone(a);
+      },
+      /** Deletes the account and what only belongs to it (the ON DELETE rules of the schema): sessions, login links, deck slots. Its matches stay, without the name. */
+      async remove(id) {
+        if (!accounts.delete(id)) return false;
+        for (const m of [logins, sessions, decks]) for (const [k, r] of m) if (r.accountId === id) m.delete(k);
+        for (const m of matches.values()) for (const s of m.seats) if (s.accountId === id) { s.accountId = null; s.displayName = 'Player'; }
+        return true;
+      },
     },
     decks: {
       async put(d) {

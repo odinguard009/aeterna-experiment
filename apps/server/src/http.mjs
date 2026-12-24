@@ -16,12 +16,19 @@
      GET  /api/login?t=<token>   -> redeems the link, Set-Cookie, redirects to /
      GET  /api/login/discord           -> the Discord OAuth2 authorize URL (needs `discord`)
      GET  /api/login/discord/callback  -> exchanges the code, Set-Cookie, redirects to /
+     GET  /api/login/google (+ /callback) -> the same with Google (needs `google`)
      GET  /api/me                -> the logged-in account, or 401
+     POST /api/me {displayName}  -> change the name other players see
+     POST /api/me/delete         -> delete the account and sign out
+     GET  /privacy.html          -> what the server stores
      POST /api/logout            -> drops the session cookie
      GET  /api/decks             -> the account's deck slots (401 without a session)
      GET  /api/matches           -> the account's match history, newest first
    --------------------------------------------------------------------- */
 import http from 'node:http';
+import { gzipSync } from 'node:zlib';
+import { createHash } from 'node:crypto';
+import { readCookie } from './accounts.mjs';
 
 const JSON_HEAD = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };
 const send = (res, code, body, headers = {}) => {
@@ -40,10 +47,13 @@ const readBody = (req) => new Promise((resolve) => {
  *          built client at / (M8 online client) when the server runs the web app itself; wsUrl is the room
  *          server's WebSocket endpoint, told to the client through /api/config.
  */
-export function createApi({ accounts, store = null, origin = 'http://localhost:8080', mailer = null, discord = null, staticHtml = null, wsUrl = null, cardImages = null } = {}) {
+export function createApi({ accounts, store = null, origin = 'http://localhost:8080', mailer = null, discord = null, google = null, staticHtml = null, privacyHtml = null, wsUrl = null, cardImages = null } = {}) {
   if (!accounts || !accounts.requestLogin || !accounts.consumeLogin || !accounts.accountFromCookie) {
     throw new Error('createApi: an accounts service is required');
   }
+  const providers = { discord, google };
+  const page = staticHtml ? { gz: gzipSync(staticHtml), tag: '"' + createHash('sha256').update(staticHtml).digest('hex').slice(0, 24) + '"' } : null;      // about 6 MB as text: sent compressed, and not again when unchanged
+  if (google && typeof accounts.loginWithGoogle !== 'function') throw new Error('createApi: Google sign-in needs accounts.loginWithGoogle');
   if (discord && typeof accounts.loginWithDiscord !== 'function') {
     throw new Error('createApi: Discord OAuth needs accounts.loginWithDiscord');
   }
@@ -63,17 +73,22 @@ export function createApi({ accounts, store = null, origin = 'http://localhost:8
 
       // M8 part 2: discord tells the online lobby whether to offer the "Continue with Discord" sign-in
       // (the OAuth routes answer 501 without a provider, so the client hides the button instead).
-      if (p === '/api/config' && m === 'GET') return send(res, 200, { ok: true, wsUrl: wsUrl || null, discord: !!discord });
+      if (p === '/api/config' && m === 'GET') return send(res, 200, { ok: true, wsUrl: (typeof wsUrl === 'function' ? wsUrl() : wsUrl) || null, discord: !!discord, google: !!google, email: !!mailer || !origin.startsWith('https://') });
 
       // M8 online client: the server serves the built single file at / and /index.html. Without a build it
       // answers a small JSON banner (the API routes below are unaffected; /health stays the liveness probe).
       if ((p === '/' || p === '/index.html') && m === 'GET') {
         if (staticHtml) {
-          res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
-          return res.end(staticHtml);
+          const h = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', ETag: page.tag, Vary: 'Accept-Encoding' };
+          if (req.headers['if-none-match'] === page.tag) { res.writeHead(304, h); return res.end(); }
+          const gz = /\bgzip\b/.test(req.headers['accept-encoding'] || '');
+          res.writeHead(200, gz ? { ...h, 'Content-Encoding': 'gzip' } : h);
+          return res.end(gz ? page.gz : staticHtml);
         }
         if (p === '/') return send(res, 200, { ok: true, service: 'aeterna-server', note: 'no client build served (run tools/build.mjs)' });
       }
+
+      if (p === '/privacy.html' && m === 'GET' && privacyHtml) { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); return res.end(privacyHtml); }
 
       if (p === '/api/login' && m === 'POST') {
         const body = await readBody(req);
@@ -92,23 +107,26 @@ export function createApi({ accounts, store = null, origin = 'http://localhost:8
         return res.end();
       }
 
-      // Discord OAuth: start the dance, then its callback. Both need the provider; without one the
-      // route answers 501 (the store and the accounts service keep working with magic links alone).
-      if (p === '/api/login/discord' && m === 'GET') {
-        if (!discord) return send(res, 501, { error: 'Discord OAuth is not configured' });
-        res.writeHead(302, { Location: discord.authorizeUrl(discord.newState()) });
-        return res.end();
-      }
-      if (p === '/api/login/discord/callback' && m === 'GET') {
-        if (!discord) return send(res, 501, { error: 'Discord OAuth is not configured' });
-        const code = url.searchParams.get('code');
-        const state = url.searchParams.get('state');
-        if (!code || !state || !discord.validState(state)) return send(res, 400, { error: 'bad Discord callback (missing or bad code/state)' });
+      // OAuth (Discord, Google): start the dance, then its callback. Without the provider the route answers 501.
+      // The state also sits in a short-lived cookie, so a callback link made in another browser signs nobody in.
+      const oa = /^\/api\/login\/(discord|google)(\/callback)?$/.exec(p);
+      if (oa && m === 'GET') {
+        const provider = providers[oa[1]], name = oa[1] === 'google' ? 'Google' : 'Discord';
+        if (!provider) return send(res, 501, { error: name + ' OAuth is not configured' });
+        const stateCookie = (v, age) => `aeterna_oauth=${v}; Path=/api/login; HttpOnly; SameSite=Lax; Max-Age=${age}${origin.startsWith('https://') ? '; Secure' : ''}`;
+        if (!oa[2]) {
+          const state = provider.newState();
+          res.writeHead(302, { Location: provider.authorizeUrl(state), 'Set-Cookie': stateCookie(state, 600), 'Cache-Control': 'no-store' });
+          return res.end();
+        }
+        const code = url.searchParams.get('code'), state = url.searchParams.get('state');
+        if (url.searchParams.get('error')) { res.writeHead(302, { Location: '/', 'Set-Cookie': stateCookie('', 0) }); return res.end(); }      // the player pressed Cancel
+        if (!code || !state || !provider.validState(state) || readCookie(req.headers.cookie, 'aeterna_oauth') !== state) return send(res, 400, { error: `bad ${name} callback (missing or bad code/state); start the sign-in again` });
         let user;
-        try { user = await discord.exchange(code); }
-        catch (e) { return send(res, 401, { error: String(e && e.message) }); }
-        const out = await accounts.loginWithDiscord(user);
-        res.writeHead(302, { Location: '/', 'Set-Cookie': out.cookie });
+        try { user = await provider.exchange(code); }
+        catch (e) { console.error('[login] ' + String(e && e.message)); return send(res, 401, { error: name + ' did not confirm the sign-in; try again' }); }
+        const out = await (oa[1] === 'google' ? accounts.loginWithGoogle(user) : accounts.loginWithDiscord(user));
+        res.writeHead(302, { Location: '/', 'Set-Cookie': [out.cookie, stateCookie('', 0)], 'Cache-Control': 'no-store' });
         return res.end();
       }
 
@@ -116,6 +134,17 @@ export function createApi({ accounts, store = null, origin = 'http://localhost:8
         const account = await accounts.accountFromCookie(req.headers.cookie);
         return account ? send(res, 200, { account: { id: account.id, email: account.email, displayName: account.displayName } })
           : send(res, 401, { error: 'no session' });
+      }
+
+      if ((p === '/api/me' || p === '/api/me/delete') && m === 'POST') {
+        // a cross-site form can only send text/plain or form data, so asking for JSON (plus SameSite=Lax) keeps other sites out
+        if (!/^application\/json\b/.test(req.headers['content-type'] || '')) return send(res, 415, { error: 'send JSON' });
+        const account = await accounts.accountFromCookie(req.headers.cookie);
+        if (!account) return send(res, 401, { error: 'no session' });
+        const body = await readBody(req);
+        if (p === '/api/me') { const a = await accounts.rename(account.id, body.displayName); return send(res, 200, { account: { id: a.id, email: a.email, displayName: a.displayName } }); }
+        await accounts.remove(account.id);
+        return send(res, 200, { ok: true }, { 'Set-Cookie': accounts.cookieFor('', 0) });
       }
 
       if (p === '/api/logout' && m === 'POST') {

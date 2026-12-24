@@ -21,7 +21,7 @@ import { mindmapStale, writeMindmap } from './gen_mindmap.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const rd = p => readFileSync(join(ROOT, p), 'utf8').replace(/\r\n/g, '\n');      // LF on read: a CRLF working copy must build the same index.html (and ENGINE_FP) as CI
-const allCards = () => JSON.parse(readFileSync(ensureAllCards(ROOT), 'utf8'));   // build/all-cards.json, written here when missing or stale
+export const allCards = () => JSON.parse(readFileSync(ensureAllCards(ROOT), 'utf8'));   // build/all-cards.json, written here when missing or stale
 
 // v0.99.0 (U8a, stylesheet budget B04): drop the spaces next to { } ; and after : and , outside strings; descendant-selector
 // spaces and the spaces inside values (calc, font shorthands) stay, so the rules mean the same

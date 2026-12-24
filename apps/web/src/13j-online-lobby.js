@@ -8,7 +8,7 @@
    - Quick match: onlineStart() joins a fresh room (auto code).
    - Private room: onlineStart(code) joins (or creates) that code - the room id is the shareable code.
    - Account: optional for casual play; magic-link sign-in (the server returns the link when no mailer runs),
-     Discord when the server configured it, and sign-out.
+     Google or Discord when the server configured it, rename, delete, and sign-out.
    --------------------------------------------------------------------- */
 let ONL_CFG = { wsUrl: null, discord: false, serverOk: false, checked: false };
 let ONL_ACCOUNT = null;
@@ -19,8 +19,8 @@ async function onlConfig() {
   if (!origin) { ONL_CFG = { wsUrl: null, discord: false, serverOk: false, checked: true, unreachable: true }; return ONL_CFG; }
   try {
     const r = await fetch(origin.replace(/\/+$/, '') + '/api/config', { cache: 'no-store' });
-    if (r.ok) { const j = await r.json(); ONL_CFG = { wsUrl: j.wsUrl || null, discord: !!j.discord, serverOk: true, checked: true }; }
-    else ONL_CFG = { wsUrl: null, discord: false, serverOk: false, checked: true };
+    if (r.ok) { const j = await r.json(); ONL_CFG = { wsUrl: j.wsUrl || null, discord: !!j.discord, google: !!j.google, email: !!j.email, serverOk: true, checked: true }; }
+    else ONL_CFG = { wsUrl: null, discord: false, serverOk: false, checked: true, closed: /not open/.test((await r.json()).error || '') };
   } catch (e) { ONL_CFG = { wsUrl: null, discord: false, serverOk: false, checked: true, unreachable: true }; }
   return ONL_CFG;
 }
@@ -37,15 +37,17 @@ async function onlAccount() {
 /** The account panel HTML for the current server/account state. */
 function onlAccountHTML() {
   if (!ONL_CFG.serverOk) {
-    return `<div class="empty-note">${onlineOrigin() ? 'The server is unreachable — account sign-in needs the server.' : 'Run <code>node apps/server/src/serve.mjs</code> to use online play and accounts.'}</div>`;
+    return `<div class="empty-note">${onlineOrigin() ? esc(onlineClosedText()) : 'Run <code>node apps/server/src/serve.mjs</code> to use online play and accounts.'}</div>`;
   }
+  const msg = '<div id="onl-account-msg" class="lib-msg" role="status"></div>', privacy = '<a href="privacy.html" target="_blank" rel="noopener">Privacy</a>';
   if (ONL_ACCOUNT) {
-    return `<div class="srow"><div class="tx"><b>Signed in</b><span>${esc(ONL_ACCOUNT.displayName || ONL_ACCOUNT.email)}${ONL_ACCOUNT.email ? ' · ' + esc(ONL_ACCOUNT.email) : ''}</span></div><button class="ae-ghost" data-a="onl-logout">SIGN OUT</button></div>`;
+    return `<div class="srow"><div class="tx"><b>Signed in</b><span>${esc(ONL_ACCOUNT.displayName || ONL_ACCOUNT.email)}${ONL_ACCOUNT.email ? ' · ' + esc(ONL_ACCOUNT.email) : ''}</span></div><button class="ae-ghost" data-a="onl-logout">SIGN OUT</button></div>
+    <div class="srow"><div class="tx"><b>Player name</b><span>The name other players see. 1 to 24 characters.</span></div><span class="set-acts"><input id="onl-name" aria-label="Player name" class="sel" maxlength="24" value="${esc(ONL_ACCOUNT.displayName || '')}" autocomplete="off" spellcheck="false"><button class="ae-ghost" data-a="onl-rename">SAVE</button></span></div>
+    <div class="srow"><div class="tx"><b>Delete account</b><span>Removes your account and sign-ins from the server. Decks on this device stay. ${privacy}</span></div><button class="ae-ghost" data-a="onl-delete">DELETE</button></div>${msg}`;
   }
-  const discordBtn = ONL_CFG.discord ? `<button class="ae-ghost" data-a="onl-discord">CONTINUE WITH DISCORD</button>` : '';
-  return `<div class="srow"><div class="tx"><b>Not signed in</b><span>Optional for casual play. A one-time link signs you in — no password.</span></div></div>
-    <div class="srow"><input id="onl-email" aria-label="Email address" class="sel" type="email" placeholder="you@example.com" autocomplete="off" spellcheck="false"><button class="ae-ghost" data-a="onl-login">EMAIL ME A SIGN-IN LINK</button>${discordBtn}</div>
-    <div id="onl-account-msg" class="lib-msg" role="status"></div>`;
+  const btns = (ONL_CFG.google ? '<button class="ae-ghost" data-a="onl-google">CONTINUE WITH GOOGLE</button>' : '') + (ONL_CFG.discord ? '<button class="ae-ghost" data-a="onl-discord">CONTINUE WITH DISCORD</button>' : '');
+  return `<div class="srow"><div class="tx"><b>Not signed in</b><span>Optional: you can play as a guest. The first sign-in creates your account, without a password. ${privacy}</span></div>${btns ? `<span class="set-acts">${btns}</span>` : ''}</div>
+    ${ONL_CFG.email ? '<div class="srow"><input id="onl-email" aria-label="Email address" class="sel" type="email" placeholder="you@example.com" autocomplete="off" spellcheck="false"><button class="ae-ghost" data-a="onl-login">EMAIL ME A SIGN-IN LINK</button></div>' : ''}${msg}`;
 }
 /** Render the whole online lobby: the deck line, the server reachability and the account panel. */
 async function renderOnlineLobby() {
@@ -56,12 +58,13 @@ async function renderOnlineLobby() {
     el.textContent = v.ok ? `Your deck: ${deckTotal(PLAYER_DECK)} cards · legal in ${fmtName('standard')}` : `Your deck is not legal in Standard: ${errSummary(v)}`;
   }
   const acc = $('onl-account'); if (acc) acc.innerHTML = '<div class="empty-note">Loading…</div>';
-  const srv = $('onl-server'); if (srv) srv.textContent = 'Checking the server…';
+  const rj = $('onl-rejoin'); if (rj) rj.hidden = !onlineSaved();
+  const srv = $('onl-server'); if (srv) srv.textContent = 'Checking the server… (it may need a minute to wake up)';
   await onlConfig();
   await onlAccount();
   if (srv) srv.textContent = ONL_CFG.serverOk
-    ? 'Reachable · ' + (ONL_CFG.wsUrl || 'WebSocket endpoint from /api/config')
-    : (onlineOrigin() ? 'Unreachable — start it with node apps/server/src/serve.mjs, or set a Server URL in Settings.' : 'Not available — the page is opened as a file.');
+    ? 'Reachable'
+    : (onlineOrigin() ? onlineClosedText() : 'Not available — the page is opened as a file.');
   if (acc) acc.innerHTML = onlAccountHTML();
 }
 
@@ -97,14 +100,43 @@ async function onlLogin() {
 }
 async function onlLogout() {
   const origin = onlineOrigin();
-  try { await fetch(origin.replace(/\/+$/, '') + '/api/logout', { method: 'POST' }); } catch (e) { /* offline */ }
+  try { await fetch(origin.replace(/\/+$/, '') + '/api/logout', { method: 'POST', credentials: 'include' }); } catch (e) { /* offline */ }
   await onlAccount();
   const acc = $('onl-account'); if (acc) acc.innerHTML = onlAccountHTML();
 }
-function onlDiscord() {
+function onlSignIn(provider) {
   const origin = onlineOrigin();
-  if (origin) location.href = origin.replace(/\/+$/, '') + '/api/login/discord';
+  if (origin) location.href = origin.replace(/\/+$/, '') + '/api/login/' + provider;
 }
+/** POST JSON as the signed-in player; the answer, or null with the reason in the panel. */
+async function onlPost(path, body) {
+  let err = 'The server is unreachable.';
+  try {
+    const r = await fetch(onlineOrigin().replace(/\/+$/, '') + path, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const j = await r.json(); if (r.ok) return j;
+    err = String(j.error || err).replace(/^accounts: /, '');
+  } catch (e) { /* the text above */ }
+  const m = $('onl-account-msg'); if (m) m.textContent = err;
+  return null;
+}
+async function onlRename() {
+  const j = await onlPost('/api/me', { displayName: String(($('onl-name') || {}).value || '') }); if (!j) return;
+  ONL_ACCOUNT = j.account; $('onl-account').innerHTML = onlAccountHTML(); $('onl-account-msg').textContent = 'Name saved.';
+}
+async function onlDelete() {
+  const v = await modal({ uiOnly: true, title: 'Delete your account?', html: 'This cannot be undone. Your decks on this device stay.', buttons: [{ label: 'Keep the account', cls: 'primary', value: null }, { label: 'Delete', cls: 'cancel', value: 'del' }] });
+  if (v !== 'del' || !await onlPost('/api/me/delete', {})) return;
+  ONL_ACCOUNT = null; $('onl-account').innerHTML = onlAccountHTML(); $('onl-account-msg').textContent = 'Your account was deleted.';
+}
+async function onlInvite(b) {
+  try { await navigator.clipboard.writeText(onlineInvite()); b.textContent = 'LINK COPIED'; } catch (e) { uiInfo('Invite link', `<div style="overflow-wrap:anywhere">${esc(onlineInvite())}</div>`); }
+}
+/* An invite link (#room=CODE) opens the lobby with the friend's code filled in; the player still presses JOIN. */
+setTimeout(() => {
+  const m = /^#room=([A-Za-z0-9-]{1,24})$/.exec(location.hash || ''); if (!m) return;
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* file URLs may refuse */ }
+  switchView('view-online'); $('onl-friend-code').value = m[1].toUpperCase(); $('onl-friend-code').focus();
+}, 400);
 /* expose hooks for the tests (16-events.js reassigns window.BS after this module loads). */
 Promise.resolve().then(() => {
   if (window.BS) Object.assign(window.BS, { renderOnlineLobby, onlConfig, onlAccount, onlineAccount: () => ONL_ACCOUNT });

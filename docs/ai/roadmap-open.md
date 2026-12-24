@@ -228,3 +228,7 @@ A first scan listed 24 cards with effects above their level list; it was wrong: 
 
 ## Known simplification (v0.270.0)
 - 26RCB02-053 LV2 "can't be targeted by opposing Magic" runs as "unaffected by opposing Magic" (same reading as `MAGIC_SHIELD`): Magic without a target is stopped too.
+
+## Online play (v0.271.0)
+- Ready to host; the owner's steps are in `docs/online-guide.md`, the technical side in `docs/ai/online-hosting.md`, what comes next in `docs/ai/surpass-plan.md`.
+- Open: no limit of rooms per person (needed before the address is public); a match that ends by leaving is not stored; the online board has no effect log, arrows or animations; nothing was measured on a real host yet.

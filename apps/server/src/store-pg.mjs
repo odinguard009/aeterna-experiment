@@ -12,6 +12,9 @@
      * writes of one match (the row, its two seats and the replay) are one
        transaction, so a half-recorded match cannot exist.
    --------------------------------------------------------------------- */
+import { readFileSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
 import { checkAccount, checkDeckSlot, checkMatch, checkAuthRow } from './store.mjs';
 
 const clone = (v) => JSON.parse(JSON.stringify(v));
@@ -31,6 +34,7 @@ export async function pgStore({ connectionString = process.env.DATABASE_URL, ssl
   if (!connectionString) throw new Error('store-pg: no connection string (set DATABASE_URL or pass connectionString)');
   const { Pool } = await loadPg();
   const pool = new Pool({ connectionString, ssl });
+  pool.on('error', e => console.error('[store] idle database connection lost: ' + e.message));      // the host closes idle connections; without a listener that ends the process and every match
   const q = (text, params) => pool.query(text, params);
   const tx = async (fn) => {
     const c = await pool.connect();
@@ -39,30 +43,57 @@ export async function pgStore({ connectionString = process.env.DATABASE_URL, ssl
     finally { c.release(); }
   };
   const row = (r) => (r.rows.length ? r.rows[0] : null);
-  const account = (r) => (r ? { id: r.id, email: r.email, discordId: r.discord_id, displayName: r.display_name } : null);
+  const account = (r) => (r ? { id: r.id, email: r.email, discordId: r.discord_id, googleId: r.google_id, displayName: r.display_name } : null);
+  const COLS = 'id, email, discord_id, google_id, display_name';
   const slot = (r) => ({ id: r.id, accountId: r.account_id, slot: r.slot, name: r.name, format: r.format, cards: r.cards, keyCard: r.key_card, sleeve: r.sleeve });
 
   return {
     kind: 'postgres',
+    /** Apply db/migrations/*.sql that are not recorded yet: the same table, order and checksum rule as db/migrate.sh, for a host without psql. */
+    async migrate(dir = fileURLToPath(new URL('../../../db/migrations/', import.meta.url))) {
+      const done = [], c = await pool.connect();
+      try {
+        await c.query("SELECT pg_advisory_lock(hashtext('aeterna_migrations'))");
+        await c.query('CREATE TABLE IF NOT EXISTS schema_migrations (version integer PRIMARY KEY, name text NOT NULL, checksum text NOT NULL, applied_at timestamptz NOT NULL DEFAULT now())');
+        for (const f of readdirSync(dir).filter((x) => x.endsWith('.sql')).sort()) {
+          const sql = readFileSync(dir + f, 'utf8'), sum = createHash('sha256').update(sql).digest('hex'), version = Number(f.split('_')[0]);
+          const have = row(await c.query('SELECT checksum FROM schema_migrations WHERE version = $1', [version]));
+          if (have && have.checksum !== sum) throw new Error(`store-pg: ${f} was applied with another content; write a new migration instead of editing an applied one`);
+          if (have) continue;
+          await c.query(sql);
+          await c.query('INSERT INTO schema_migrations (version, name, checksum) VALUES ($1,$2,$3)', [version, f, sum]);
+          done.push(f);
+        }
+      } finally { try { await c.query("SELECT pg_advisory_unlock(hashtext('aeterna_migrations'))"); } catch (e) { /* the connection is gone */ } c.release(); }
+      return done;
+    },
     /** Close the pool (the server calls this on shutdown; tests call it in after()). */
     async close() { await pool.end(); },
     accounts: {
       async create(a) {
-        const acc = { email: null, discordId: null, ...checkAccount(a) };
-        const r = await q(`INSERT INTO accounts (id, email, discord_id, display_name) VALUES ($1,$2,$3,$4)
-                           RETURNING id, email, discord_id, display_name`, [acc.id, acc.email, acc.discordId, acc.displayName]);
+        const acc = { email: null, discordId: null, googleId: null, ...checkAccount(a) };
+        const r = await q(`INSERT INTO accounts (id, email, discord_id, google_id, display_name) VALUES ($1,$2,$3,$4,$5) RETURNING ${COLS}`, [acc.id, acc.email, acc.discordId, acc.googleId, acc.displayName]);
         return account(row(r));
       },
-      async byLogin({ email = null, discordId = null } = {}) {
-        if (!email && !discordId) return null;
-        const r = await q(`SELECT id, email, discord_id, display_name FROM accounts
-                           WHERE ($1::text IS NOT NULL AND email = $1::text) OR ($2::text IS NOT NULL AND discord_id = $2::text) LIMIT 1`, [email, discordId]);
+      async byLogin({ email = null, discordId = null, googleId = null } = {}) {
+        if (!email && !discordId && !googleId) return null;
+        const r = await q(`SELECT ${COLS} FROM accounts
+                           WHERE ($1::text IS NOT NULL AND email = $1::text) OR ($2::text IS NOT NULL AND discord_id = $2::text)
+                              OR ($3::text IS NOT NULL AND google_id = $3::text) LIMIT 1`, [email, discordId, googleId]);
         return account(row(r));
       },
       async get(id) {
-        const r = await q('SELECT id, email, discord_id, display_name FROM accounts WHERE id = $1', [id]);
+        const r = await q(`SELECT ${COLS} FROM accounts WHERE id = $1`, [id]);
         return account(row(r));
       },
+      async rename(id, displayName) {
+        const r = await q(`UPDATE accounts SET display_name = $2, updated_at = now() WHERE id = $1 RETURNING ${COLS}`, [id, displayName]);
+        return account(row(r));
+      },
+      async remove(id) {
+        await q("UPDATE match_seats SET display_name = 'Player' WHERE account_id = $1", [id]);
+        return (await q('DELETE FROM accounts WHERE id = $1', [id])).rowCount > 0;
+      },      // sessions, links and decks go with it (ON DELETE CASCADE)
     },
     decks: {
       async put(d) {

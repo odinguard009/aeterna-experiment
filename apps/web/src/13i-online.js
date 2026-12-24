@@ -14,7 +14,7 @@
      add/remove on the field. Accel, Contract Advent, Manifest and effect activations are the M8 follow-ups (the
      server would accept them too; they are only absent from this menu).
    --------------------------------------------------------------------- */
-const ONL_DEF = { sock: null, room: null, token: null, seat: null, want: 'player', pvp: false, frame: null, over: false, myTurn: false, decision: null, pick: null, connecting: false };
+const ONL_DEF = { sock: null, room: null, token: null, seat: null, want: 'player', pvp: false, frame: null, over: false, myTurn: false, decision: null, pick: null, connecting: false, base: null, names: null, peerGone: false, said: '', lostAt: 0, tries: 0, heard: 0, timer: null, watch: null };
 /** 2026-11-29 (Aegis parity P1): the board always draws "me" at the bottom as the `player` side. A seat-2 frame arrives from the engine's own point of view
  *  (me = `opponent`), so it is mirrored here once: the sides swap, `a` (active seat) and `w` (winner) follow. The seat-1 view is returned unchanged. */
 function onlineViewFrame(fr, seat) {
@@ -27,16 +27,15 @@ const onlineMe = () => ON.seat || 'player';
 let ON = Object.assign({}, ONL_DEF);
 let ONL_AUTO = false;                       // the test/automation flag survives connectOnline's ON reset
 
-/** The WebSocket base for the server: SETTINGS.onlineUrl when set, else the page's own origin; the ws port is the http
- *  port + 1 (serve.mjs binds ws on PORT+1). Returns null when the page is opened as a file (no server to reach). */
+/** The WebSocket base for the server: SETTINGS.onlineUrl when set, else the page's own origin; the server shares
+ *  one port for the page, the API and /ws. Returns null when the page is opened as a file (no server to reach). */
 function onlineWsBase() {
   const origin = SETTINGS.onlineUrl ? SETTINGS.onlineUrl : (location.protocol === 'http:' || location.protocol === 'https:' ? location.origin : null);
   if (!origin) return null;
   let u;
   try { u = new URL(origin); } catch (e) { return null; }
   const proto = u.protocol === 'https:' ? 'wss:' : 'ws:';
-  const port = u.port ? Number(u.port) + 1 : (u.protocol === 'https:' ? 443 : 80) + 1;
-  return `${proto}//${u.hostname}:${port}`;
+  return `${proto}//${u.host}/ws`;
 }
 function onlineAvailable() { return !!onlineWsBase(); }
 
@@ -93,13 +92,19 @@ function onlineFieldArea(p, isPlayer) {
   const body = `<div class="fc-body ${isPlayer ? '' : 'mir'}">${burstArea}<div class="fc-main">${oppHand}${rows}</div>${soulArea}</div>`;
   return `<div class="field-container-dual ${isPlayer ? 'side-you' : 'side-cpu'}">${isPlayer ? body + stats : stats + body}</div>`;
 }
-function renderOnlineStatus(text) {
+function renderOnlineStatus(text, more) {
   const app = $('app'); if (!app) return;
-  app.innerHTML = `<div class="online-status"><div class="os-box">${esc(text)}</div></div>`;
+  app.innerHTML = `<div class="online-status"><div class="os-box">${esc(text)}${more || ''}</div></div>`;
 }
+const onlineInvite = () => location.href.split('#')[0] + '#room=' + encodeURIComponent(ON.room || '');
 function renderOnline() {
   const app = $('app'); if (!app) return;
-  if (!ON.frame) { renderOnlineStatus(ON.connecting ? 'Connecting to the server…' : ON.pvp ? `Waiting for the other player. Room code: ${ON.room}` : 'Waiting for the match…'); return; }
+  if (!ON.frame) {
+    const wait = ON.pvp && !ON.connecting && !ON.lostAt;
+    renderOnlineStatus(ON.lostAt ? 'Connection lost. Reconnecting…' : ON.connecting ? 'Connecting to the server…' : ON.pvp ? `Waiting for the other player. Room code: ${ON.room}` : 'Waiting for the match…',
+      `<div class="set-acts">${wait ? '<button class="ae-ghost" data-a="onl-invite">COPY INVITE LINK</button>' : ''}<button class="ae-ghost" data-a="oleave">CANCEL</button></div>`);
+    return;
+  }
   const f = ON.frame, P = f.p.player, O = f.p.opponent;
   const cpuTurn = f.a !== 'player';
   const nextOff = !ON.myTurn || f.over;
@@ -130,7 +135,7 @@ function renderOnline() {
           <div class="phase-steps-container" data-scroll="phase"><div class="phase-steps">${stepChips}</div></div>
           <div class="next-btn-wrapper"><button class="inline-next-btn" data-a="onext" aria-label="Next step" ${nextOff ? 'disabled' : ''}><span class="ic">▶</span><span class="tx">NEXT</span></button></div>
         </div>
-        <div class="control-log-row" title="Last game log line">${esc(f.last || '')}</div>
+        <div class="control-log-row" title="Last game log line">${esc(ON.lostAt ? 'Connection lost. Reconnecting…' : ON.peerGone ? 'Your opponent lost the connection. They lose the match if they are not back in 90 seconds.' : ON.said || f.last || '')}</div>
         <div class="step-warn" role="status" aria-live="polite"${STEP_WARN && Date.now() - STEP_WARN.at < 2200 ? '' : ' hidden'}><b>ILLEGAL MOVE</b><span class="sw-t">${STEP_WARN ? esc(STEP_WARN.text) : ''}</span></div>
       </div>
       <div class="half-field">
@@ -156,16 +161,19 @@ function renderOnline() {
 
 /* ---------- decisions ---------- */
 function onlineSend(msg) { if (ON.sock && ON.sock.readyState === 1) ON.sock.send(JSON.stringify(msg)); }
-function onlineIntent(it) { ON.myTurn = false; renderOnline(); onlineSend({ t: 'answer', v: it }); }
+function onlineIntent(it) { ON.myTurn = false; ON.decision = null; renderOnline(); onlineSend({ t: 'answer', v: it }); }
+/** Answer a decision once, and only while it is still the open one: a dialog closed by a lost connection or a time-out answers nothing. */
+function onlineAnswer(d, v) { if (ON.decision !== d) return; ON.decision = null; onlineSend({ t: 'answer', v: v === undefined ? null : v }); }
 async function onlineDecide(d) {
-  ON.decision = d; ON.myTurn = d.kind === 'action'; renderOnline();
+  if (MODAL && ON.decision && ON.decision.kind !== 'action') onlineDropAsk();
+  ON.decision = d; ON.myTurn = d.kind === 'action'; if (ON.myTurn) ON.said = ''; renderOnline();
   if (ONL_AUTO) { onlineSend({ t: 'answer', cpu: true }); return; }   // tests: the server's own CPU policy answers every decision
   if (d.kind === 'choice') {
     const v = await modal({ title: d.title, html: choiceHTML(d), buttons: d.buttons, wide: d.wide });
-    onlineSend({ t: 'answer', v: v === undefined ? null : v });
+    onlineAnswer(d, v);
   } else if (d.kind === 'info') {
     await modal({ title: d.title, html: d.html, buttons: [{ label: 'Close', cls: 'cancel', value: null }] });
-    onlineSend({ t: 'answer', v: null });
+    onlineAnswer(d, null);
   } else if (d.kind === 'pick') await onlinePick(d);
   else if (d.kind === 'payment') await onlinePayment(d);
   // kind 'action': the board is live - NEXT, step chips, hand and field taps answer with intents.
@@ -199,9 +207,10 @@ function onlinePick(d) {
     renderOnline();
     aeStrip(/\bblock\b/i.test(d.text || '') && /attacks/.test(d.text || '') ? 'BLOCK?' : null);
   }).then(v => {
+    if (ON.pick) return;                                       // a newer pick already took over the bar
     document.documentElement.classList.remove('picking'); $('pick-bar').classList.remove('active'); aeStrip(null);
-    ON.pick = null; renderOnline();
-    onlineSend({ t: 'answer', v: v === undefined ? null : v });
+    if (ON.frame) renderOnline();
+    onlineAnswer(d, v);
   });
 }
 function clearOnlinePick() { const p = ON.pick; if (p) { ON.pick = null; p.res(null); } }
@@ -213,7 +222,7 @@ function onlinePickButton(i) {
 /** The payment plan dialog: Reserve, spare field cores and the Soul Core; the answer is the engine plan {reserve, by, rsoul?, fsoul?}. */
 async function onlinePayment(d) {
   const card = CARDS[d.card] || { name: String(d.card) }, c = Number(d.cost), L = Number(d.L || 0);
-  const p = ON.frame && ON.frame.p.player; if (!p) { onlineSend({ t: 'answer', v: null }); return; }
+  const p = ON.frame && ON.frame.p.player; if (!p) { onlineAnswer(d, null); return; }
   const fields = p.spirits.concat(p.nexus);
   const src = [{ key: 'reserve', label: 'Reserve', max: Math.max(0, p.res) }];
   for (const f of fields) {
@@ -233,7 +242,7 @@ async function onlinePayment(d) {
   // the payment state rides MODAL.cfg so the +/- buttons (data-a="opay") can update and repaint it
   const cfg = Object.assign({ title: `Pay for ${card.name}`, src, sel, cost: c, total, build }, build());
   const v = await modal(cfg);
-  if (v !== 'ok') { onlineSend({ t: 'answer', v: null }); return; }
+  if (v !== 'ok') { onlineAnswer(d, null); return; }
   const plan = { reserve: sel.reserve || 0, by: {} };
   src.forEach(s => {
     if (!(sel[s.key] > 0)) return;
@@ -241,7 +250,7 @@ async function onlinePayment(d) {
     else if (s.key.startsWith('fsoul:')) plan.fsoul = Number(s.key.slice(6));
     else if (s.key.startsWith('f:')) plan.by[Number(s.key.slice(2))] = sel[s.key];
   });
-  onlineSend({ t: 'answer', v: plan });
+  onlineAnswer(d, plan);
 }
 function onlinePayButton(v) {
   const i = v.indexOf(':'), idx = Number(v.slice(0, i)), op = v.slice(i + 1);
@@ -345,54 +354,123 @@ function onlineLog() {
 }
 
 /* ---------- lifecycle ---------- */
+/* 2026-12-25: a phone that locks or changes network drops the socket. The seat token brings the player back to the same match: automatically while this page
+   is open, or with REJOIN in the lobby after a reload. The server keeps a dropped player's seat for 90 seconds in a match of two people. */
+const ONL_KEY = 'bse.online', ONL_RETRY_MS = 80000, ONL_SILENT_MS = 50000;      // the server speaks every 20 seconds
+function onlineSaved() {
+  try { const s = JSON.parse(localStorage.getItem(ONL_KEY)); return s && s.token && Date.now() - s.at < 10 * 60000 ? s : null; } catch (e) { return null; }
+}
+function onlineKeep(on) {
+  try { if (on) localStorage.setItem(ONL_KEY, JSON.stringify({ base: ON.base, room: ON.room, token: ON.token, seat: ON.seat, pvp: ON.pvp, at: Date.now() })); else localStorage.removeItem(ONL_KEY); } catch (e) { /* blocked: no rejoin after a reload */ }
+}
+/** Close what still waits for an answer; the server sends the open decision again after a rejoin. */
+function onlineDropAsk() {
+  const had = ON.decision; ON.decision = null; ON.myTurn = false;
+  clearOnlinePick();
+  if (had && had.kind !== 'action' && MODAL) closeModal(null);
+}
 function onlineDisconnect() {
   const s = ON.sock; ON.sock = null;
+  clearInterval(ON.watch); clearTimeout(ON.timer);
   if (s) try { s.onclose = null; s.close(); } catch (e) { /* already closed */ }
-  clearOnlinePick();
+  onlineDropAsk();
   hideLoading();
   ON = Object.assign({}, ONL_DEF);
 }
-async function onlineFail(msg) {
-  onlineDisconnect();
-  switchView('view-lobby'); renderLobby();
-  await uiInfo('Online', `The online match ended: ${esc(msg)}`);
+/** Leave on purpose: tell the server, so the other player does not wait. */
+function onlineLeave() {
+  onlineSend({ t: 'leave' }); onlineKeep(false);
+  onlineDisconnect(); switchView('view-online');
 }
+async function onlineLeaveAsk() {
+  if (ON.pvp && ON.frame && !ON.over) {
+    const v = await modal({ uiOnly: true, title: 'Leave the match?', html: 'Your opponent wins if you leave now.', buttons: [{ label: 'Keep playing', cls: 'primary', value: null }, { label: 'Leave', cls: 'cancel', value: 'leave' }] });
+    if (v !== 'leave') return;
+  }
+  onlineLeave();
+}
+async function onlineFail(msg) {
+  onlineKeep(false);
+  onlineDisconnect();
+  switchView('view-online');
+  await uiInfo('Online', esc(msg));
+}
+/** The next room code of a rematch: both players get the same one, each keeps the seat. */
+const onlineNextRoom = room => { const m = /^(.*)-R(\d+)$/.exec(room); return (m ? m[1] : room).slice(0, 19) + '-R' + (m ? Number(m[2]) + 1 : 2); };
 function onlineOver(summary) {
-  const youWon = summary && summary.winner === onlineMe();
-  const turns = summary && summary.turn != null ? ` in ${summary.turn} turn${summary.turn === 1 ? '' : 's'}` : '';
-  modal({ uiOnly: true, title: youWon ? '🏆 VICTORY' : '💀 DEFEAT', html: `The match ended${turns}.`, buttons: [
-    { label: 'Rematch', cls: 'primary', value: 'again' }, { label: 'Back to Lobby', cls: 'cancel', value: 'lobby' }]
+  const s = summary || {}, youWon = s.winner === onlineMe(), pvp = ON.pvp, room = ON.room, seat = onlineMe();
+  const who = pvp && ON.names ? esc(ON.names[seat === 'player' ? 'opponent' : 'player'] || '') : '';
+  const turns = s.turn != null ? ` in ${s.turn} turn${s.turn === 1 ? '' : 's'}` : '';
+  const how = s.forfeit ? (youWon ? 'Your opponent left the match.' : 'You were away too long.') : `The match${who ? ' against ' + who : ''} ended${turns}.`;
+  onlineKeep(false); onlineDropAsk();
+  modal({ uiOnly: true, title: youWon ? '🏆 VICTORY' : s.winner ? '💀 DEFEAT' : 'MATCH OVER', html: how, buttons: (s.forfeit ? [] : [{ label: 'Rematch', cls: 'primary', value: 'again' }]).concat([{ label: 'Back to Lobby', cls: 'cancel', value: 'lobby' }])
   }).then(v => {
-    const again = v === 'again';
     onlineDisconnect();
-    switchView('view-lobby'); renderLobby();
-    if (again) onlineStart();
+    switchView('view-online');
+    if (v === 'again') onlineStart(pvp ? onlineNextRoom(room) : undefined, pvp ? { pvp: true, seat } : undefined);
   });
 }
 function onlineMsg(m) {
+  ON.heard = Date.now();
   switch (m && m.t) {
-    case 'welcome': ON.token = m.token; ON.seat = m.seat; if (ON.pvp && !ON.frame) { ON.connecting = false; renderOnline(); } break;      // a friend room waits for the second seat: no frame yet, so show the room code
+    case 'welcome': ON.token = m.token; ON.seat = m.seat; ON.lostAt = 0; ON.tries = 0; onlineKeep(true); if (ON.pvp && !ON.frame) { ON.connecting = false; renderOnline(); } break;      // a friend room waits for the second seat: no frame yet, so show the room code
     case 'view': ON.frame = onlineViewFrame(m.frame, ON.seat); ON.connecting = false; renderOnline(); break;
+    case 'names': ON.names = m; break;
+    case 'peer': if (m.seat !== onlineMe()) { ON.peerGone = !m.on; renderOnline(); } break;
     case 'decide': onlineDecide(m.d); break;
     case 'acted': if (!m.ok && !ON.over && m.seat === onlineMe()) { stepWarn(REFUSALS[m.why] || 'Illegal move', (ON.frame || {}).st || 0); renderOnline(); } break;
     case 'over': ON.over = true; ON.myTurn = false; onlineOver(m.summary); break;
-    case 'note': break;                                          // a decision timed out and the bot answered it; nothing to show
-    case 'error': onlineFail(m.message || 'server error'); break;
+    case 'note': onlineDropAsk(); ON.said = 'Your time ran out, so the computer answered for you.'; renderOnline(); break;
+    case 'ping': onlineSend({ t: 'pong' }); if (ON.token && !ON.over) onlineKeep(true); break;      // keeps REJOIN alive in a long match
+    case 'error': if (m.fatal || !ON.frame || ON.lostAt) onlineFail(m.message || 'server error'); break;      // during a match an error only means that a late answer was not used
   }
 }
+function onlineOpen() {
+  let sock;
+  try { sock = new WebSocket(ON.base); } catch (e) { onlineFail('WebSocket is not available: ' + e.message); return; }
+  ON.sock = sock; ON.heard = Date.now();
+  sock.onopen = () => {
+    hideLoading();
+    sock.send(JSON.stringify({ t: 'join', room: ON.room, seat: ON.want, mode: ON.pvp ? 'pvp' : undefined, token: ON.token || undefined, deck: PLAYER_DECK, key: (SLOTS[ACTIVE_SLOT] && SLOTS[ACTIVE_SLOT].key) || null }));
+  };
+  sock.onmessage = ev => { if (ON.sock !== sock) return; let m = null; try { m = JSON.parse(String(ev.data)); } catch (e) { return; } onlineMsg(m); };
+  sock.onerror = () => { /* the onclose follows */ };
+  sock.onclose = () => { if (ON.sock === sock) onlineLost(); };
+}
+/** The socket is gone: come back with the seat token, more slowly each time, until the seat is lost. */
+function onlineLost() {
+  const s = ON.sock; ON.sock = null;
+  if (s) try { s.onclose = null; s.close(); } catch (e) { /* already closed */ }
+  if (ON.over) return;
+  if (!ON.token) { onlineFail('The server does not answer. It may be waking up: try again in a minute.'); return; }
+  ON.lostAt = ON.lostAt || Date.now();
+  if (Date.now() - ON.lostAt > ONL_RETRY_MS) { onlineFail('The connection was lost and could not be restored.'); return; }
+  onlineDropAsk(); renderOnline();
+  clearTimeout(ON.timer); ON.timer = setTimeout(onlineOpen, Math.min(5000, 500 * 2 ** ON.tries++));
+}
+/** Every few seconds, and when the page is shown again: a socket that has been silent too long is dead even if the browser has not noticed. */
+function onlineCheck() {
+  if (ON.sock && ON.token && !ON.over && Date.now() - ON.heard > ONL_SILENT_MS) onlineLost();
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { onlineCheck(); if (ON.lostAt && !ON.sock) { ON.tries = 0; ON.lostAt = Date.now(); onlineLost(); } } });
 function connectOnline(base, roomId, o) {
   onlineDisconnect();
-  ON = Object.assign({}, ONL_DEF, { room: roomId, connecting: true, pvp: !!(o && o.pvp), want: (o && o.seat) || 'player' });
+  ON = Object.assign({}, ONL_DEF, { base, room: roomId, connecting: true, pvp: !!(o && o.pvp), want: (o && o.seat) || 'player', token: (o && o.token) || null });
+  ON.watch = setInterval(onlineCheck, 5000);
   showLoading('Connecting');                                   // onlineDisconnect above hid it; hideLoading on open or fail
   switchView('view-playmat');
   renderOnlineStatus('Connecting to the server…');
-  let sock;
-  try { sock = new WebSocket(base); } catch (e) { onlineFail('WebSocket is not available: ' + e.message); return; }
-  ON.sock = sock;
-  sock.onopen = () => { hideLoading(); sock.send(JSON.stringify({ t: 'join', room: ON.room, seat: ON.want, mode: ON.pvp ? 'pvp' : undefined, deck: PLAYER_DECK, key: (SLOTS[ACTIVE_SLOT] && SLOTS[ACTIVE_SLOT].key) || null })); };
-  sock.onmessage = ev => { let m = null; try { m = JSON.parse(String(ev.data)); } catch (e) { return; } onlineMsg(m); };
-  sock.onerror = () => { /* the onclose follows */ };
-  sock.onclose = () => { if (ON.sock === sock && !ON.over && !ON.connecting) onlineFail('the connection closed'); else if (ON.sock === sock && ON.connecting) onlineFail('the server is unreachable'); };
+  onlineOpen();
+}
+function onlineRejoin() {
+  const s = onlineSaved(); if (!s) { renderOnlineLobby(); return; }
+  SESSION++; clearPick(); closeModal(null); G = null;
+  connectOnline(s.base, s.room, { pvp: s.pvp, seat: s.seat, token: s.token });
+}
+function onlineClosedText() {
+  if (ONL_CFG.closed) return 'Online play is not open yet. Everything against the CPU works without it.';
+  return /^https?:\/\/(localhost|127\.0\.0\.1)(:|$)/.test(onlineOrigin() || '') ? 'The server is unreachable. Start it with node apps/server/src/serve.mjs, or set a Server URL in Settings.'
+    : 'Online play does not answer right now. If the server was asleep, it needs about a minute to wake up: try again shortly.';
 }
 /** The http origin the online client talks to: SETTINGS.onlineUrl when set, else the page's own origin; null when the
  *  page is opened as a file. The lobby (13j-online-lobby.js) reuses it for /api/config, /api/me and the sign-in flow. */
@@ -416,13 +494,15 @@ async function onlineStart(code, o) {
     await uiInfo('Online', 'Your deck is not legal in Standard. Online rooms play Standard — make a legal deck first.');
     return;
   }
-  // The server is authoritative for its own WebSocket endpoint (it can bind any port); ask it first, then fall back to origin + 1.
+  // Ask the server first: it can name another WebSocket endpoint, and on a free host this request is what wakes it up.
   let base = onlineWsBase();
   showLoading('Connecting');                                   // owner 2026-11-15: the loading screen covers the server wait
   try {
     const r = await fetch(origin.replace(/\/+$/, '') + '/api/config', { cache: 'no-store' });
-    if (r.ok) { const j = await r.json(); if (j && j.wsUrl) base = j.wsUrl; }
-  } catch (e) { /* offline or blocked: keep the derived endpoint */ }
+    const j = await r.json(); ONL_CFG.closed = /not open/.test(j.error || '');      // the site answers this itself while no server is set
+    if (!j || !j.ok) { hideLoading(); await uiInfo('Online', onlineClosedText()); return; }
+    if (j.wsUrl) base = j.wsUrl;
+  } catch (e) { hideLoading(); await uiInfo('Online', onlineClosedText()); return; }
   SESSION++; clearPick(); closeModal(null); G = null;
   connectOnline(base, code || onlineRoomCode(), o);
 }
@@ -430,7 +510,7 @@ async function onlineStart(code, o) {
    sorts before it), so the hooks attach on a microtask, once the whole script has finished running. */
 Promise.resolve().then(() => {
   if (window.BS) Object.assign(window.BS, {
-    onlineStart, onlineOrigin, onlineWsBase, onlineAvailable,
+    onlineStart, onlineRejoin, onlineLost, onlineSaved, onlineMsg, onlineOrigin, onlineWsBase, onlineAvailable,
     online: () => ON,
     onlineAuto: on => { ONL_AUTO = !!on; return ONL_AUTO; }
   });

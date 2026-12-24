@@ -20,12 +20,12 @@ const match = (over = {}) => ({
 
 test('SV01 an account needs a reachable login, a display name and a unique email', async () => {
   const s = memoryStore();
-  assert.deepEqual(await s.accounts.create(ACC), { ...ACC, discordId: null });
+  assert.deepEqual(await s.accounts.create(ACC), { ...ACC, discordId: null, googleId: null });
   assert.equal((await s.accounts.byLogin({ email: ACC.email })).id, ACC.id);
   assert.equal((await s.accounts.byLogin({ discordId: 'nope' })), null);
   await assert.rejects(() => s.accounts.create({ ...ACC, id: GUEST.id }), /email already registered/);
   await assert.rejects(() => s.accounts.create({ id: GUEST.id, displayName: 'No login' }), /needs an email or a discordId/);
-  assert.deepEqual(await s.accounts.create(GUEST), { ...GUEST, email: null });
+  assert.deepEqual(await s.accounts.create(GUEST), { ...GUEST, email: null, googleId: null });
   assert.equal((await s.accounts.byLogin({ discordId: GUEST.discordId })).id, GUEST.id);
 });
 

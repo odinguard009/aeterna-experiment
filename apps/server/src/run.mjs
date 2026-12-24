@@ -19,12 +19,16 @@ import { newRegistry, joinRoom } from './rooms.mjs';
 import { newRoomHost } from './host.mjs';
 import { loadEngine } from '../../../packages/engine/headless.mjs';
 
-export async function startServer({ port = 0, registry = null, decideTimeoutMs = 120000, format = 'standard', store = null, accounts = null } = {}) {
+/* Limits for a small server (a room is one engine, about 30 MB): maxRooms rooms at once, a room nobody watches ends after idleMs, a finished one after overMs;
+   in a room of two people a player who leaves, or is gone for awayMs, loses the match (it is not written to the store: its record has no end).
+   shortcut: no limit per person, so one guest can fill every room; add one when the server is open to strangers. */
+export async function startServer({ port = 0, server = null, origin = null, maxRooms = 50, idleMs = 5 * 60000, overMs = 2 * 60000, sweepMs = 20000, awayMs = 90000, registry = null, decideTimeoutMs = 120000, format = 'standard', store = null, accounts = null } = {}) {
   let mod;
   try { mod = await import('ws'); } catch (e) { throw new Error('apps/server: the ws package is not installed (CI installs it with npm install --no-save ws)'); }
   const reg = registry || newRegistry();
-  const wss = new mod.WebSocketServer({ port });
-  const listening = new Promise(res => wss.once('listening', res));
+  // `server`: share the port of the HTTP API (a host gives one port); without it the rooms open their own port
+  const wss = new mod.WebSocketServer(server ? { server, maxPayload: 65536 } : { port, maxPayload: 65536 });
+  const listening = server ? Promise.resolve() : new Promise(res => wss.once('listening', res));
   const hosts = new Map();                                    // roomId -> the room host (one engine per room)
   const subs = new Set();                                     // { ws, roomId, key, seat, token }
   const subsIn = roomId => [...subs].filter(c => c.roomId === roomId);
@@ -35,6 +39,8 @@ export async function startServer({ port = 0, registry = null, decideTimeoutMs =
   /** The account behind a socket: the session cookie of the ws upgrade request, resolved through the accounts
    *  service. Nothing a client sends is trusted for this - the id only ever comes from here (accounts.mjs rule). */
   const accountOf = req => {
+    const from = req && req.headers && req.headers.origin;      // a page of another site plays as a guest: it must not use the player's cookie
+    if (from && from !== origin && from.replace(/^https?:\/\//, '') !== req.headers.host) return Promise.resolve(null);
     if (!accounts || typeof accounts.accountFromCookie !== 'function') return Promise.resolve(null);
     return Promise.resolve()
       .then(() => accounts.accountFromCookie(req && req.headers && req.headers.cookie))
@@ -70,39 +76,85 @@ export async function startServer({ port = 0, registry = null, decideTimeoutMs =
     };
     return store.matches.record(match);
   };
+  const toRoom = (room, msg, but) => { const data = JSON.stringify(msg); for (const c of subsIn(room.id)) if (c !== but && c.ws.readyState === 1) c.ws.send(data); };
+  const running = room => { const h = hosts.get(room.id); return room.mode === 'pvp' && h && !h.over ? h : null; };
+  const present = (room, seat) => subsIn(room.id).some(c => c.key === seat);
+  const forfeit = (room, loser) => {
+    const h = running(room); if (!h) return;
+    toRoom(room, { t: 'over', summary: { winner: loser === 'player' ? 'opponent' : 'player', turn: h.E.G ? h.E.G.turn : null, forfeit: loser } });
+    endRoom(room);
+  };
   const ensureStarted = room => {
     if (!room.seats.player || (room.mode === 'pvp' && !room.seats.opponent)) return null;      // a pvp match starts when both seats are claimed
     let h = hosts.get(room.id);
     if (!h) {
-      h = newRoomHost(loadEngine({ sim: false, format }), { send: route(room), decideTimeoutMs, onOver: hh => recordMatch(room, hh) });
+      h = newRoomHost(loadEngine({ sim: false, format, pool: format === 'standard' ? 'standard' : 'all' }), { send: route(room), decideTimeoutMs, onOver: hh => recordMatch(room, hh) });
       hosts.set(room.id, h);
-      for (const c of subsIn(room.id)) h.register(c.key);      // everyone watching gets the first frame
       const s = room.seats.player;
       const o = room.mode === 'pvp' ? room.seats.opponent : null;
-      h.start(o ? { deck: s.deck, deckB: o.deck, humanB: true, nameB: o.displayName, keyA: s.key, keyB: o.key, seed: room.seed } : { deck: s.deck, deckB: room.bot, keyA: s.key, seed: room.seed });
+      for (const x of [s, o]) if (x && typeof x.deck === 'object' && !(Object.keys(x.deck).every(id => h.E.CARDS[id]) && h.E.__ctx.BS.validateDeck(x.deck, format).ok)) {      // the page checks this too, but a page can be changed
+        toRoom(room, { t: 'error', fatal: true, message: `the deck of ${x === s ? 'player 1' : 'player 2'} is not legal in ${format}` });
+        endRoom(room); return null;
+      }
+      for (const c of subsIn(room.id)) h.register(c.key);      // everyone watching gets the first frame
+      if (o) toRoom(room, { t: 'names', player: s.displayName || null, opponent: o.displayName || null });
+      // no name goes into the engine: it would land in the stored record (which outlives the account) and in the text of questions
+      h.start(o ? { deck: s.deck, deckB: o.deck, humanB: true, keyA: s.key, keyB: o.key, seed: room.seed } : { deck: s.deck, deckB: room.bot, keyA: s.key, seed: room.seed });
     }
     return h;
   };
+  const endRoom = room => { const h = hosts.get(room.id); if (h) h.stop(); hosts.delete(room.id); reg.rooms.delete(room.id); for (const c of subs) if (c.roomId === room.id) { c.roomId = null; subs.delete(c); } };
+  const sweep = () => {
+    const t = Date.now();
+    for (const room of [...reg.rooms.values()]) {
+      const h = hosts.get(room.id);
+      if (h && h.over) { room.overAt = room.overAt || t; if (t - room.overAt > overMs) endRoom(room); continue; }
+      if (running(room)) {
+        room.away = room.away || {};
+        const gone = ['player', 'opponent'].filter(k => { if (present(room, k)) room.away[k] = 0; else room.away[k] = room.away[k] || t; return room.away[k] && t - room.away[k] > awayMs; });
+        if (gone.length === 1) { forfeit(room, gone[0]); continue; }
+      }
+      if (subsIn(room.id).length) room.idleAt = null; else { room.idleAt = room.idleAt || t; if (t - room.idleAt > idleMs) endRoom(room); }
+    }
+    for (const c of wss.clients) {      // a phone that lost its network never says goodbye: no sign of life for three rounds means gone
+      if (t - (c.seenAt || t) > 3 * sweepMs) { c.terminate(); continue; }
+      if (c.readyState === 1) { c.ping(); c.send('{"t":"ping"}'); }      // the text one is for the page: it cannot see protocol pings, and it keeps proxies from closing a silent socket
+    }
+  };
+  const sweeper = setInterval(sweep, sweepMs); sweeper.unref();
   wss.on('connection', (ws, req) => {
     const c = { ws, roomId: null, key: null, seat: null, token: null };
-    const detach = () => { if (c.roomId) { const h = hosts.get(c.roomId); if (h) h.unregister(c.key); } subs.delete(c); };
+    const detach = () => {
+      const room = c.roomId && reg.rooms.get(c.roomId);
+      subs.delete(c); c.roomId = null;
+      if (!room || present(room, c.key)) return;      // the same seat may already be back on a new socket
+      const h = hosts.get(room.id); if (h) h.unregister(c.key);
+      if (c.seat && running(room)) toRoom(room, { t: 'peer', seat: c.seat, on: false });
+    };
+    ws.seenAt = Date.now();
+    ws.on('pong', () => { ws.seenAt = Date.now(); });
     ws.on('close', detach);
     ws.on('error', detach);
     ws.on('message', raw => {
+      ws.seenAt = Date.now();
       let m;
       try { m = JSON.parse(String(raw)); } catch (e) { ws.send(JSON.stringify({ t: 'error', message: 'bad json: ' + e.message })); return; }
       if (!m || typeof m !== 'object' || !m.t) return ws.send(JSON.stringify({ t: 'error', message: 'a message needs a t field' }));
       if (m.t === 'join') {
         accountOf(req).then(account => {
+          const id = String(m.room || '').trim().slice(0, 64);
+          if (!reg.rooms.has(id) && reg.rooms.size >= maxRooms) return ws.send(JSON.stringify({ t: 'error', message: 'the server is full right now; try again in a few minutes' }));
           const j = joinRoom(reg, account ? Object.assign({}, m, { accountId: account.id, displayName: account.displayName }) : m);
           if (!j.ok) return ws.send(JSON.stringify({ t: 'error', message: j.reason }));
           const prior = hosts.get(j.room.id);                  // the decide re-delivery only happens for an already-started room (see below)
-          const h0 = hosts.get(c.roomId);
-          if (h0) h0.unregister(c.key);                        // a second join of the same socket switches rooms
+          detach();                                            // a second join of the same socket switches rooms
+          if (ws.readyState !== 1) return;                     // it closed while the account was looked up
           c.roomId = j.room.id; c.key = j.viewerKey; c.seat = j.seat; c.token = j.token;
           subs.add(c);
           ws.send(JSON.stringify({ t: 'welcome', room: j.room.id, seat: j.seat, token: j.token, seats: j.seats }));
           const h = ensureStarted(j.room);
+          if (j.again) toRoom(j.room, { t: 'peer', seat: j.seat, on: true }, c);
+          if (h && prior === h && j.room.mode === 'pvp') ws.send(JSON.stringify({ t: 'names', player: j.room.seats.player.displayName, opponent: j.room.seats.opponent.displayName }));
           if (h && prior === h) h.register(c.key);             // a fresh start already registered every room sub (incl. the joiner): no double decide
         }).catch(() => ws.send(JSON.stringify({ t: 'error', message: 'account lookup failed' })));
         return;
@@ -113,13 +165,15 @@ export async function startServer({ port = 0, registry = null, decideTimeoutMs =
         const r = m.cpu ? h.answerCPU(c.seat) : h.answer(c.seat, m.v);
         if (!r.ok) ws.send(JSON.stringify({ t: 'error', message: r.reason }));
       } else if (m.t === 'leave') {
+        const room = c.roomId && reg.rooms.get(c.roomId), seat = c.seat;
         detach();
+        if (room && seat) { if (running(room)) forfeit(room, seat); else if (room.mode !== 'pvp' || !hosts.has(room.id)) endRoom(room); }      // nobody can take the seat again: free the engine now
       }
     });
   });
   await listening;
-  const p = wss.address().port;
+  const p = server ? null : wss.address().port;
   // ws's close() waits until every client is gone; a room host may still hold a socket, so the closer terminates
   // the clients itself - the server then settles and the process can exit on its own (tests and CI).
-  return { url: 'ws://127.0.0.1:' + p, port: p, rooms: reg, close: () => { for (const h of hosts.values()) h.stop(); for (const c of subs) try { c.ws.terminate(); } catch (e) { /* already gone */ } return new Promise(res => wss.close(res)); }, recordOf: roomId => { const h = hosts.get(String(roomId)); return h ? h.record : null; }, savedOf: roomId => { const h = hosts.get(String(roomId)); return h ? h.saved : null; } };
+  return { url: 'ws://127.0.0.1:' + p, port: p, rooms: reg, sweep, close: () => { clearInterval(sweeper); for (const h of hosts.values()) h.stop(); for (const c of subs) try { c.ws.terminate(); } catch (e) { /* already gone */ } return new Promise(res => wss.close(res)); }, recordOf: roomId => { const h = hosts.get(String(roomId)); return h ? h.record : null; }, savedOf: roomId => { const h = hosts.get(String(roomId)); return h ? h.saved : null; } };
 }

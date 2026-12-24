@@ -15,7 +15,8 @@
 // of undefined lets the engine's port answerer cpuAnswer() decide (firstAnswer does so for actions and payments), so the
 // CPU plays that seat through the port; human: 'pass' ends every turn of that seat at once.
 import vm from 'node:vm';
-import { engineScript } from '../../tools/build.mjs';
+import { readFileSync } from 'node:fs';
+import { engineScript, allCards } from '../../tools/build.mjs';
 
 export const WEB_GAPS = [];
 
@@ -34,12 +35,22 @@ const EXPORTS = `
   get G() { return G; }, get SIM() { return SIM; } };
 `;
 
-let SCRIPT = null;   // the joined script is the same for every match of a process: build it once
-function script() { return SCRIPT || (SCRIPT = new vm.Script(engineScript() + EXPORTS, { filename: 'aeterna-engine.js' })); }
+const SCRIPTS = {};   // the joined script is the same for every match of a process: build it once per card pool
+/* pool 'standard' (server rooms, 2026-12-25): only the Standard cards and every card their data names. The full pool costs about 95 MB per engine, too much for
+   several rooms on a small server. A card outside the pool does not exist in that engine, so its deck check must refuse unknown ids (apps/server/src/run.mjs). */
+export function standardPool(cards) {
+  const byId = new Map(cards.map(c => [c.id, c])), keep = new Set(cards.filter(c => STANDARD.includes(String(c.block).toUpperCase())).map(c => c.id));
+  for (const id of keep) for (const m of JSON.stringify(byId.get(id)).matchAll(/"([A-Z0-9]+-[A-Z0-9]+)"/g)) if (byId.has(m[1])) keep.add(m[1]);      // a Set visits what is added while it runs
+  return cards.filter(c => keep.has(c.id));
+}
+const STANDARD = JSON.parse(/const STANDARD_BLOCKS = (\[[^\]]*\])/.exec(readFileSync(new URL('./src/core/00-config.js', import.meta.url), 'utf8'))[1].replace(/'/g, '"'));
+function script(pool) {
+  return SCRIPTS[pool] || (SCRIPTS[pool] = new vm.Script(engineScript(pool === 'standard' ? { cards: standardPool(allCards()) } : {}) + EXPORTS, { filename: 'aeterna-engine.js' }));
+}
 
 /** A fresh engine in its own vm context (no DOM). Returns the export object (live getters for G). */
 // format: the headless host plays Eternal unless told otherwise (the game's own default is Standard since v0.97.0; recorded matches and the sims were made under Eternal rules).
-export function loadEngine({ sim = true, format = 'eternal', fixtures = false } = {}) {      // fixtures: register the vanilla Training cards (a sim always has them; the server's rooms never do)
+export function loadEngine({ sim = true, format = 'eternal', fixtures = false, pool = 'all' } = {}) {      // fixtures: register the vanilla Training cards (a sim always has them; the server's rooms never do)
   const store = new Map([['bse.format', format]]);
   const ctx = {
     console, setTimeout, clearTimeout, setInterval, clearInterval, queueMicrotask, structuredClone, URLSearchParams, TextDecoder, TextEncoder, atob, btoa,
@@ -50,7 +61,7 @@ export function loadEngine({ sim = true, format = 'eternal', fixtures = false } 
   };
   for (const n of WEB_GAPS) ctx[n] = () => { throw new Error(`headless: the engine called the web prompt ${n}() (M3 routes it through io.decide)`); };
   vm.createContext(ctx);
-  script().runInContext(ctx);
+  script(pool).runInContext(ctx);
   // BS: the explicit exports first, then any engine top-level name (function, let, const) looked up inside the context, so a test written against the page hook finds bpOf, fieldList, ...
   ctx.BS = new Proxy(ctx.__engine, { get: (t, k) => { if (k in t || typeof k !== 'string' || !/^[A-Za-z_$][\w$]*$/.test(k)) return t[k]; try { return vm.runInContext(k, ctx); } catch (e) { return undefined; } } });
   // the Node twin of the page hook window.BS (tests/unit/lib/node_board.mjs)

@@ -4,6 +4,19 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.271.0
+- **Online play is ready to host.** It is not open yet: the server has to be set up first (`docs/online-guide.md`, in Indonesian). Until then the lobby says that online play does not answer. Everything against the CPU works as before.
+- **Sign in with Google or Discord.** The first sign-in creates the account. Google is asked for no name and no email address. The player name can be changed and the account can be deleted in the lobby. Playing as a guest stays possible.
+- **Lost connections:** the page returns to the running match by itself with the open question, and REJOIN in the lobby brings you back after a reload. The other player sees that you are gone; after 90 seconds, or when you leave, they win.
+- **Play a friend:** an invite link that fills in the room code, a CANCEL button while waiting, and Rematch with the same friend. Before, Rematch started a match against the bot.
+- **Fix:** an answer that came after the 120-second limit ended the whole online match. It is ignored now, and the board says that the computer answered for you.
+- The Play page calls the online choice "Online" instead of "vs Bot".
+- Server: one port for page, API and WebSocket; at most 8 rooms at once; rooms nobody uses end by themselves; decks are checked before a match starts; a room loads only the Standard cards (about 7 MB instead of 95 MB each), so eight rooms fit a free host; database updates run at start. The Cloudflare site passes `/api` and `/ws` to the server, so saved decks stay at their address.
+- New privacy page (`/privacy.html`) and a plan for what comes next (`docs/ai/surpass-plan.md`).
+- Checked: two browsers play a whole match, drop, reload and return; sign-in with stand-ins for Google and Discord; the database in CI; the Cloudflare part in Cloudflare's own local runtime. Not checked: the real Google and Discord sign-in, a real host, a real phone.
+- Known limits: no limit of rooms per person, no public room list or chat, a match that ends by leaving is not stored.
+- Revert: revert this release's merge commit. The database migration 0003 only adds a column.
+
 ## v0.270.0
 - **Three newest Standard sets added: 26RSD11, 26RSD12 and 26RCB02 (113 cards, all with their effects).** Stats were compared with the official card pages, effects with the official Japanese text, and a second reader checked every card. 26RSD12 and 26RCB02 go on sale on 2026-12-26. Complete cards: 3,357 -> 3,470.
 - **Six ready-made decks**: the starter decks 26RSD11 and 26RSD12 and the four official 26RCB02 recipes (40 cards each, legal in Standard).

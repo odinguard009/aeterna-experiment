@@ -2,7 +2,7 @@
 
 Owner: "saya juga ingin membuat aeterna menjadi seperti itu" (Aegis: TypeScript monorepo, server/client split, Docker, Postgres) and "saya ingin repo kita bisa menjadi lebih rapi dan lebih baik dari aegis". Answers of 2026-10-17:
 - **Product:** online PvP with a server **and** the offline single-file game vs CPU (PC + phone) stay.
-- **Hosting:** none yet. Build and test the server and database code locally and in CI; deployment waits for the owner.
+- **Hosting:** Cloudflare Pages + Render + Neon (2026-12-24, `online-hosting.md`); the owner's steps are in `docs/online-guide.md`.
 - **Order:** step by step, alternating: one migration session, then one card session (cards unlocked per token), Opus for all.
 
 ## Measured starting point (v0.59.1)

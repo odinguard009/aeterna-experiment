@@ -4,6 +4,7 @@
    the server's bot (the engine marks it cpu, answered through the port with cpuAnswer); spectators join with no seat
    and are streamed seat-filtered frames (src/views.mjs). No engine, no packages here: tests run this file standalone.
    --------------------------------------------------------------------- */
+import { randomBytes } from 'node:crypto';
 /** A fresh room registry (pure data; the ws wrapper owns transports). */
 export function newRegistry() {
   return { rooms: new Map(), seq: 0 };
@@ -23,6 +24,7 @@ export function roomOf(reg, id) {
   if (!id) return { ok: false, reason: 'room id required' };
   let room = reg.rooms.get(id);
   const created = !room;
+  if (created && msg.token) return { ok: false, reason: 'this match is over, or the server was restarted' };      // a rejoin never opens a new room
   if (!room) {
     // bot: the room's bot deck (a prebuilt id) - always concrete. The engine's own CPU pick (cpuDeckFor) can eat the
     // seed when the settings deck is illegal in the room format; the host demands deckB so the run replays it (M6-22).
@@ -56,7 +58,7 @@ export function roomOf(reg, id) {
       if (created) reg.rooms.delete(id);                     // a fresh room that never claimed its seat does not linger
       return { ok: false, reason: 'the ' + seat + ' seat needs a deck (a prebuilt deck id or a card map)' };
     }
-    const token = 'r' + room.seq + '-' + Math.random().toString(36).slice(2, 12);
+    const token = 'r' + room.seq + '-' + randomBytes(18).toString('base64url');
     // accountId/displayName are optional and only ever resolved server-side (run.mjs passes them from the
     // session cookie, never from the wire): a guest seat keeps both null and records with a "Player" name.
     room.seats[seat] = {

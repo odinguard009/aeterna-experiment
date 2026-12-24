@@ -112,3 +112,32 @@ test('SP05 login tokens are single use and sessions are keyed by their hash', { 
   // the FK keeps a token from pointing at nothing (delete cascades with the account)
   await assert.rejects(() => s.auth.putLogin({ tokenHash: hashToken('orphan-' + uid()), accountId: uid(), expiresAt: later }), /foreign key|violates/i);
 });
+
+test('SP06 Google id, rename and delete: sessions and decks go, a finished match stays without the name', { skip: SKIP }, async () => {
+  const s = await pg(), googleId = '1' + uid().replace(/\D/g, '').padEnd(12, '7').slice(0, 12), id = uid();
+  await s.accounts.create({ id, googleId, displayName: 'Player 1234' });
+  assert.equal((await s.accounts.byLogin({ googleId })).id, id);
+  assert.equal((await s.accounts.rename(id, 'Odin G')).displayName, 'Odin G');
+  await assert.rejects(() => s.accounts.create({ id: uid(), googleId, displayName: 'Dup' }), /duplicate key/);
+  const m = await s.matches.record({ id: uid(), roomCode: 'GOOG1', format: 'standard', seed: 7, deckA: DECK, deckB: DECK, build: '0.271.0', winner: 'player', turns: 3,
+    seats: [{ seat: 'player', accountId: id, displayName: 'Odin G' }, { seat: 'opponent', displayName: 'CPU', isBot: true }], replay: { record: { v: 2 }, logHash: 'deadbeef' } });
+  await s.auth.putSession({ tokenHash: 'a'.repeat(64), accountId: id, expiresAt: new Date(Date.now() + 60000).toISOString() });
+  assert.equal(await s.accounts.remove(id), true);
+  assert.equal(await s.accounts.get(id), null);
+  assert.equal(await s.auth.session('a'.repeat(64)), null);
+  const seat = (await s.matches.get(m.id)).seats.find((x) => x.seat === 'player');
+  assert.equal(seat.accountId, null); assert.equal(seat.displayName, 'Player');
+});
+
+test('SP07 migrate(): nothing to do after db/migrate.sh (same checksums); every migration on an empty schema, once', { skip: SKIP }, async () => {
+  const s = await pg();
+  assert.deepEqual(await s.migrate(), [], 'the shell runner and the server agree on what is applied');
+  const { pgStore } = await import('../../apps/server/src/store-pg.mjs'), { default: PG } = await import('pg');
+  const c = new PG.Client({ connectionString: process.env.DATABASE_URL }), schema = 'fresh_' + uid().slice(0, 8);
+  await c.connect(); await c.query(`CREATE SCHEMA ${schema}`);
+  const f = await pgStore({ connectionString: process.env.DATABASE_URL + `?options=-c%20search_path%3D${schema}` });
+  try {
+    assert.ok((await f.migrate()).includes('0003_google.sql'));
+    assert.deepEqual(await f.migrate(), []);
+  } finally { await f.close(); await c.query(`DROP SCHEMA ${schema} CASCADE`); await c.end(); }
+});

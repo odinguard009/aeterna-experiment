@@ -35,7 +35,7 @@ Postgres 16. Schema: `db/migrations/0001_init.sql`. Runner: `db/migrate.sh`. Loc
 
 | Table | Holds | Key columns | Written by | Read by |
 |---|---|---|---|---|
-| `accounts` | A player account, optional (guests may play) | `id`, `email` or `discord_id` (unique, at least one), `display_name` | the server on first login | login, the lobby |
+| `accounts` | A player account, optional (guests may play) | `id`, `email`, `discord_id` or `google_id` (unique, at least one), `display_name` | the server on first login | login, the lobby |
 | `deck_slots` | The server-side twin of the local deck slots | `(account_id, slot)`, `format`, `cards` (id -> copies), `key_card`, `sleeve` | the deck editor when signed in | deck list, match start |
 | `matches` | One played match | `format`, `seed`, `deck_a`, `deck_b`, `key_a`, `key_b`, `build`, `winner`, `turns` | the room host when a match ends | match history, bench marks |
 | `match_seats` | One row per seat, guest-friendly | `(match_id, seat)`, `account_id` (nullable), `display_name`, `is_bot` | the room host at match start | history, per-account records |
