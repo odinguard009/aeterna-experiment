@@ -43,7 +43,7 @@ function onlineBoard(f) {
     const p = f.p[k]; life[k] = p.life; zn[k] = { reserve: p.res + p.rs, trash: p.tc + p.ts, void: p.void, count: p.count, life: p.life };
     for (const x of p.spirits.concat(p.nexus)) { const sp = CARDS[x.id] && isSpiritForm(CARDS[x.id]); cards.set(x.uid, { k, id: x.id, ex: x.h ? 180 : x.x ? 90 : 0, co: x.c + x.s, bp: sp ? x.bp : null, lv: sp ? x.lv : null, r: rectOf(fieldEl(x.uid)) }); }
   }
-  return { cards, zn, life, hand: new Set(), att: null, blk: null };
+  return { cards, zn, life, hand: new Set(), att: null, blk: null, key: { player: f.p.player.ks, opponent: f.p.opponent.ks } };
 }
 const ONL_LAG = 2500;      // ms: when the cues are this far behind the board, only attacks and effect cards are added
 /** The next frame: draw it at once, then show what happened since the last one (m.cues in the order of the engine, then the difference of the two boards). The first
@@ -61,7 +61,7 @@ function onlineShow(m) {
     if (c.type === 'effect') { effectPanel(ev); if (c.magic && !late()) playedReveal(ev, 'MAGIC'); }
     else if (c.type === 'reveal') { if (ON.look || side === 'opponent') revealView(ev); }      // your own cards come with the question about them
     else if (!on) continue;
-    else if (c.type === 'attack') { const def = side === 'player' ? 'opponent' : 'player'; aeGroup('att' + c.uid + '|' + c.blk); aeBeam(at(c.uid), c.blk ? at(c.blk) : () => rectOf(visEl(`[data-a$="zone"][data-v="${def}:life"]`)), side === 'opponent', animMode() !== 'full'); }
+    else if (c.type === 'attack') { const def = side === 'player' ? 'opponent' : 'player'; aeGroup('att' + c.uid + '|' + c.blk); aeBeam(at(c.uid), c.blk ? at(c.blk) : () => rectOf(visEl(`[data-a$="zone"][data-v="${def}:life"]`)), side === 'opponent', animMode() !== 'full', !!c.blk); }
     else if (c.type === 'burst') burstFlip(ev, set[side]);
     else if (c.type === 'played' && !late()) playedReveal(ev, 'SUMMON');
   }
@@ -464,7 +464,7 @@ function onlineMsg(m) {
     case 'peer': if (m.seat !== onlineMe()) { ON.peerGone = !m.on; renderOnline(); } break;
     case 'decide': ON.due = m.ms != null ? Date.now() + m.ms : 0; onlineDecide(m.d); onlineClock(); break;
     case 'acted': if (!m.ok && !ON.over && m.seat === onlineMe()) { stepWarn(REFUSALS[m.why] || 'Illegal move', (ON.frame || {}).st || 0); renderOnline(); } break;
-    case 'over': ON.over = true; ON.myTurn = false; if (!ON.look) { onlineKeep(false); onlineDropAsk(); } onlineEnd(ON, Object.assign({ record: m.record }, m.summary)); break;
+    case 'over': ON.over = true; ON.won = !!(m.summary && m.summary.winner === onlineMe()); ON.myTurn = false; if (!ON.look) { onlineKeep(false); onlineDropAsk(); } onlineEnd(ON, Object.assign({ record: m.record }, m.summary)); break;
     case 'note': onlineDropAsk(); ON.said = 'Your time ran out, so the computer answered for you.'; renderOnline(); break;
     case 'ping': onlineSend({ t: 'pong' }); if (ON.token && !ON.over) onlineKeep(true); break;      // keeps REJOIN alive in a long match
     case 'error': if (m.fatal || !ON.frame || ON.lostAt) onlineFail(m.message || 'server error'); break;      // during a match an error only means that a late answer was not used

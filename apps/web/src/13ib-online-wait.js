@@ -40,7 +40,7 @@ function gateOpen() {
   const g = document.createElement('div'); g.id = 'gate'; g.className = 'mk' + (m === 'full' ? '' : ' still'); g.setAttribute('role', 'status');
   ONL_FACT_I = (ONL_FACT_I + 1) % ONL_FACTS.length;
   g.innerHTML = `<div class="ld-art">${gateArt()}</div><div class="gate-call" translate="no"><span>Gate Open!</span> <span>Release!</span></div><section class="os-fact card" aria-label="Did you know?"><b>Did you know?</b><p>${esc(ONL_FACTS[ONL_FACT_I])}</p></section>`;
-  document.body.appendChild(g);
+  document.body.appendChild(g); if (m === 'full') { snd('gate'); if (SND.ac) { musicStop(.5); SND.hold = performance.now() + GATE_MS - 300; } }
   return new Promise(res => setTimeout(() => { g.classList.add('done'); res(); setTimeout(() => g.remove(), 450); }, m === 'full' ? GATE_MS : 2200));
 }
 function renderOnlineStatus(text, more = '') {

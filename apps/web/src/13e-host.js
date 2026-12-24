@@ -4,18 +4,7 @@
    open the modal, the field pick or the payment dialog of 10-modals.js; the action decision waits for the human's next intent.
    --------------------------------------------------------------------- */
 document.title = 'Aeterna - Engine v' + VERSION;
-let AUDIO = null;
-function sfx(kind) {                                   // tiny synthesized sounds, no files
-  if (!SETTINGS.sound || SIM) return;
-  try {
-    AUDIO = AUDIO || new (window.AudioContext || (/** @type {any} */ (window)).webkitAudioContext)();
-    const tones = { attack: [330, 0.09, 'square'], hit: [150, 0.14, 'sawtooth'], destroy: [90, 0.2, 'sawtooth'], summon: [520, 0.1, 'triangle'], card: [700, 0.04, 'sine'], win: [880, 0.35, 'triangle'], lose: [110, 0.4, 'sine'], warn: [440, 0.16, 'square'], turn: [660, 0.25, 'triangle'] }[kind];
-    if (!tones) return;
-    const o = AUDIO.createOscillator(), g = AUDIO.createGain(); o.type = tones[2]; o.frequency.value = tones[0];
-    g.gain.setValueAtTime(0.06, AUDIO.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, AUDIO.currentTime + tones[1]);
-    o.connect(g); g.connect(AUDIO.destination); o.start(); o.stop(AUDIO.currentTime + tones[1] + 0.02);
-  } catch (e) { /* audio blocked */ }
-}
+/* sfx(kind): 13va-audio.js */
 /* showGameOver: the result screen, apps/web/src/13x-result.js (owner review 2026-11-08 b) */
 /* Board actions (v0.84.0, F3 = M3 rest): the engine asks the human seat for its next action (decision kind "action");
    buttons answer it with an intent (sendIntent). An intent sent while the engine is still running the previous one waits
@@ -58,7 +47,7 @@ function webView(ev) {
     default: throw new Error('unknown view record: ' + JSON.stringify(ev));
   }
 }
-const logSound = k => { if (k) aeLater(() => { hapticFor(k); if (SETTINGS.sound) sfx(k); }); else if (SETTINGS.sound) sfx(k); };
+const logSound = k => { if (k) aeLater(() => { hapticFor(k); if (animMode() === 'off') sfx(k); }); };      // with animations the cue makes the sound (cueSnd, 13va-audio.js)
 const sfxOf = t => /^Effect · /.test(t) ? '' : (/attacks with/.test(t) ? 'attack' : /destroyed|depleted/.test(t) ? 'destroy' : /lose[s]? \d+ Life/.test(t) ? 'hit' : /summon|deploy/.test(t) ? 'summon' : /draw/.test(t) ? 'card' : '');
 function choiceHTML(d) {
   if (!d.cards || !d.cards.length) return d.html || '';

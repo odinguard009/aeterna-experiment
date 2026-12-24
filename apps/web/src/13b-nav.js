@@ -38,8 +38,7 @@ function navTheme(key, val) {
   if (typeof renderSettings === 'function' && $('view-settings').classList.contains('active')) renderSettings();
 }
 function navSound() {
-  SETTINGS.sound = !SETTINGS.sound; saveSettings(); navTools();
-  if (SETTINGS.sound) sfx('summon');
+  const on = !(SETTINGS.sound || SETTINGS.music); SETTINGS.music = on; sndSet('sound', on);
   if ($('view-settings').classList.contains('active')) renderSettings();
 }
 function navHistory() {

@@ -299,7 +299,7 @@ document.addEventListener('change', async e => {
   else if (t.id === 'set-ts') { if (TEXT_SIZES.includes(t.value) && t.value !== 'normal') SETTINGS.textSize = t.value; else delete SETTINGS.textSize; saveSettings(); applyTextSize(); }
   else if (t.id === 'set-cb' || t.id === 'set-hc') { const k = t.id === 'set-cb' ? 'cbShapes' : 'hiContrast'; if (t.value === 'on') SETTINGS[k] = true; else delete SETTINGS[k]; saveSettings(); applyAccess(); }
   else if (t.id === 'set-lp') { if (t.value === 'off') SETTINGS.longpress = 'off'; else delete SETTINGS.longpress; saveSettings(); }
-  else if (t.id === 'set-sound') { SETTINGS.sound = t.value === 'on'; saveSettings(); navTools(); if (SETTINGS.sound) sfx('summon'); }
+  else if (t.id === 'set-sound') { sndSet('sound', t.value === 'on'); snd('summon'); }
   else if (t.id === 'db-cstatus' || t.id === 'db-fmt') { DBF[t.id === 'db-fmt' ? 'fmt' : 'status'] = t.value; $('db-card-list').scrollTop = 0; renderDeckBuilder(); }
   else if (t.id === 'lib-status') { LIBF.complete = t.value === 'complete'; LIBF.partly = t.value === 'partial'; $('lib-grid').scrollTop = 0; renderLibrary(); }
   else if (t.id === 'lib-fmt') { LIBF.fmt = t.value; $('lib-grid').scrollTop = 0; renderLibrary(); }
