@@ -153,7 +153,7 @@ test('RB-08 result screen: title, reason, both decks, five stat tiles; View Boar
     out.again = document.querySelector('#action-modal .modal-box').dataset.kind; BS.closeModal(null); return out;
   });
   assert.equal(r.kind, 'RESULT'); assert.equal(r.big, 'VICTORY'); assert.match(r.why, /Life reaches 0/); assert.deepEqual(r.decks, ['Deck A', 'Deck B']); assert.equal(r.tiles, 5);
-  for (const b of ['Rematch', 'Change Deck', 'Main Menu', 'Your Deck', "Opponent's Deck", 'View Board', 'Save Replay', 'Copy Log']) assert.ok(r.btns.includes(b), b);
+  for (const b of ['Rematch', 'Change Deck', 'Main Menu', 'Your Deck', 'Opp. Deck', 'View Board', 'Save Replay', 'Copy Log']) assert.ok(r.btns.includes(b), b);
   assert.equal(r.reopen, true); assert.equal(r.closed, true); assert.equal(r.again, 'RESULT');
   assert.deepEqual(errors, []); await ctx.close();
 });
@@ -290,6 +290,6 @@ test('PF8-f result screen: Rematch full width, Change Deck + Main Menu, six quie
   });
   await ctx.close();
   assert.ok(errors.length === 0, 'page errors: ' + errors.join(' | '));
-  assert.deepEqual(r.sec, ['Your Deck', "Opponent's Deck", 'View Board', 'Save Replay', 'Copy Log', 'Report']);
+  assert.deepEqual(r.sec, ['Your Deck', 'Opp. Deck', 'View Board', 'Save Replay', 'Copy Log', 'Report']);
   assert.ok(r.main > r.half && r.half > r.third, 'three sizes: ' + JSON.stringify(r));
 });

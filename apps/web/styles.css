@@ -1233,7 +1233,10 @@ html[data-hc] :focus-visible{outline:3px solid #fff;outline-offset:2px;box-shado
 #ae-fx .ae-magic-card { width: min(46vw, 250px); aspect-ratio: 5 / 7; border-radius: 10px; box-shadow: 0 0 0 3px var(--you), 0 0 40px var(--you), 0 14px 40px #000a; overflow: hidden; }
 #ae-fx .ae-magic.cpu .ae-magic-card { box-shadow: 0 0 0 3px var(--cpu), 0 0 40px var(--cpu), 0 14px 40px #000a; }
 #ae-fx .ae-magic-card .cface { width: 100%; height: 100%; }
-#ae-fx .ae-magic-h { padding: 4px 12px; font-size: calc(12px*var(--t)); font-weight: 900; letter-spacing: .12em; background: #000b; color: #fff; border-radius: 3px; }
+#ae-fx .ae-magic-h { display: flex; flex-direction: column; align-items: center; gap: 3px; box-sizing: border-box; max-width: min(92vw, 560px); padding: 8px 18px; background: #000c; color: #fff; border-radius: 3px; }
+#ae-fx .ae-magic-h small, #ae-fx .ae-magic-h b { text-align: center !important; text-align-last: center !important; hyphens: manual; text-wrap: balance; }   /* owner 2026-12-24: "You Summon:" on line one, the card name on line two, both centred */
+#ae-fx .ae-magic-h small { font-size: calc(11px*var(--t)); font-weight: 800; letter-spacing: .1em; opacity: .8; }
+#ae-fx .ae-magic-h b { font-size: calc(14px*var(--t)); font-weight: 900; letter-spacing: .02em; line-height: 1.25; }
 @keyframes aeMagic { 0% { opacity: 0; transform: scale(.6); } 14% { opacity: 1; transform: scale(1.04); } 22% { transform: scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: scale(1.02); } }
 #ae-fx .ae-magic.calm { animation-name: aeFade; animation-duration: 2s; }
 

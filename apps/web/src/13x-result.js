@@ -18,11 +18,13 @@ function resultHTML() {
   const P = G.p.player, O = G.p.opponent, W = !!G.watch, draw = !G.winner, won = G.winner === 'player';
   const big = W ? 'MATCH OVER' : draw ? 'DRAW' : won ? 'VICTORY' : 'DEFEAT';
   const pk = randOf() != null ? P.keySpirit : typeof keyOfDeck === 'function' && typeof PLAYER_DECK !== 'undefined' && SLOTS[ACTIVE_SLOT] ? keyOfDeck(PLAYER_DECK, SLOTS[ACTIVE_SLOT].key) : null;
+  const rd = randOf() ? PREBUILT.find(d => d.id === randOf()) : null;      // a watched match keeps no G.meta: the names come from the seats
+  const you = G.meta ? G.meta.you : rd ? rd.name : W && SLOTS[ACTIVE_SLOT] ? SLOTS[ACTIVE_SLOT].name : '';
   const tile = (n, l) => `<div class="rs-tile"><b>${n}</b><small>${esc(l)}</small></div>`;
   return `<div class="rs ${W ? 'watch' : draw ? 'draw' : won ? 'win' : 'lose'}">
     <div class="rs-sub">Match complete</div><div class="rs-big">${big}</div><div class="rs-why">${esc(G.last || '')}</div>
-    <div class="rs-decks">${deckTileHTML(W ? 'Player deck' : 'Your deck', G.meta ? G.meta.you : '', pk)}<span class="rs-vs">VS</span>${deckTileHTML("Opponent's deck", G.meta ? G.meta.cpu : '', typeof CPU_KEY !== 'undefined' ? CPU_KEY : null)}</div>
-    <div class="rs-tiles">${tile(G.turnNo, 'Turns')}${tile(P.life, W ? 'Player Life' : 'Your Life')}${tile(O.life, 'Opp. Life')}${tile(P.deck.length, W ? 'Player Deck' : 'Your Deck')}${tile(P.trash.length, W ? 'Player Trash' : 'Your Trash')}</div>
+    <div class="rs-decks">${deckTileHTML(W ? 'Player deck' : 'Your deck', you, pk)}<span class="rs-vs">VS</span>${deckTileHTML('Opp. deck', G.meta ? G.meta.cpu : W && typeof CPU_DECK_NAME !== 'undefined' ? CPU_DECK_NAME : '', typeof CPU_KEY !== 'undefined' ? CPU_KEY : null)}</div>
+    <div class="rs-tiles">${tile(G.turnNo, 'Turns')}${tile(P.life, W ? 'Player Life' : 'Your Life')}${tile(O.life, 'Opp. Life')}${tile(P.deck.length, 'Deck Left')}${tile(P.trash.length, 'In Trash')}</div>
   </div>`;
 }
 const randOf = () => G.meta && G.meta.rand != null ? G.meta.rand : G.rand;      // undefined: not a Random Legal Deck match
@@ -32,6 +34,14 @@ function deckOfMatchHTML(p) {
   const ids = Object.keys(counts).sort((a, b) => (CARDS[a].cost || 0) - (CARDS[b].cost || 0) || CARDS[a].name.localeCompare(CARDS[b].name));
   return `<p class="rs-dl-n">${sideIds(p).length} cards</p>` + cardStripHTML(ids, '');
 }
+/* the quiet extras: rows of three, and the rest in rows of two, so no row has a hole */
+const rsRows = L => { const wide = [0, 4, 2][L.length % 3]; return L.map((b, i) => Object.assign(b, { cls: 'rs-sec' + (i >= L.length - wide ? ' rs-half' : '') })); };
+/* the whole result fits one screen without scrolling (owner 2026-12-24): a small screen or a large system font shrinks it step by step */
+function resultFit() {
+  const box = /** @type {HTMLElement} */ (document.querySelector('#action-modal.active .modal-box[data-kind="RESULT"]')); if (!box || !box.querySelector('.rs')) return;
+  for (let z = 1; z >= .55; z -= .05) { box.style.setProperty('--rs-z', z.toFixed(2)); if (box.scrollHeight <= box.clientHeight + 1) break; }
+}
+window.addEventListener('resize', resultFit);
 function showGameOver() {
   if (!G) return;
   if (G.puzzle) return puzzleOver();
@@ -42,14 +52,14 @@ function showGameOver() {
   const hk = HISTORY.length - 1;
   const rid = randOf(), rd = rid ? PREBUILT.find(d => d.id === rid) : null;      // your own random deck is already in your list
   const have = !!rd && SLOTS.some((s, i) => sameDeck(dkCards(i), cleanDeck(rd.cards)));
+  setTimeout(resultFit, 0);
   return modal({
     uiOnly: true, wide: true,
     title: W ? '🏁 MATCH OVER' : draw ? '🏁 MATCH OVER · DRAW' : won ? '🏆 VICTORY' : '💀 DEFEAT', html: resultHTML(),
-    buttons: [{ label: W ? 'Watch Again' : 'Rematch', cls: 'primary', value: 'again' }, { label: 'Change Deck', value: 'deck' }, { label: 'Main Menu', value: 'lobby' },
-      ...(rd ? [{ label: have ? 'In Your Decks \u2713' : 'Copy to My Decks', value: 'dk-copy', dis: have }] : []),
-      ...reviewButtons(),
-      { label: W ? "Player's Deck" : 'Your Deck', value: 'dk-you', cls: 'rs-sec' }, { label: "Opponent's Deck", value: 'dk-cpu', cls: 'rs-sec' }, { label: 'View Board', value: 'board', cls: 'rs-sec' },
-      { label: 'Save Replay', value: 'replay', cls: 'rs-sec', dis: !(G.meta && G.meta.done && HISTORY[hk] && HISTORY[hk].port) }, { label: 'Copy Log', value: 'log', cls: 'rs-sec' }, { label: 'Report', value: 'report', cls: 'rs-sec' }]
+    buttons: [{ label: W ? 'Watch Again' : 'Rematch', cls: 'primary', value: 'again' }, { label: 'Change Deck', value: 'deck' }, { label: 'Main Menu', value: 'lobby' }, ...rsRows([
+      { label: W ? 'Player Deck' : 'Your Deck', value: 'dk-you' }, { label: 'Opp. Deck', value: 'dk-cpu' }, { label: 'View Board', value: 'board' },
+      { label: 'Save Replay', value: 'replay', dis: !(G.meta && G.meta.done && HISTORY[hk] && HISTORY[hk].port) }, { label: 'Copy Log', value: 'log' }, { label: 'Report', value: 'report' },
+      ...reviewButtons(), ...(rd ? [{ label: have ? 'In Your Decks \u2713' : 'Copy to My Decks', value: 'dk-copy', dis: have }] : [])])]
   }).then(async v => {
     if (v === 'again') {
       resultBtn(false);
