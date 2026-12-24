@@ -193,6 +193,14 @@ function loadPrebuilt(id) {
   const d = PREBUILT.find(x => x.id === id); if (!d) return false;
   PLAYER_DECK = cleanDeck(d.cards); if (SLOTS[ACTIVE_SLOT].name.startsWith('Deck ')) SLOTS[ACTIVE_SLOT].name = d.name.slice(0, 24); SLOTS[ACTIVE_SLOT].key = d.key || null; saveDeck(); return true;
 }
+/* Random Legal Deck (owner 2026-12-24): your own legal slots plus every complete ready-made deck legal in the format. `id` is the
+   ready-made deck's id ('' for a slot of yours). The caller picks outside the match stream, so a replay shuffles the same. */
+function randomDeckPool(format) {
+  const legal = c => deckTotal(c) > 0 && validateDeck(c, format).ok;
+  const own = SLOTS.map((s, i) => ({ id: '', name: s.name, cards: i === ACTIVE_SLOT ? PLAYER_DECK : s.cards, key: s.key })).filter(d => legal(d.cards));
+  const ready = PREBUILT.filter(d => !d.hidden && !d.missing && d.id !== 'train' && legal(d.cards)).map(d => ({ id: d.id, name: d.name, cards: d.cards, key: d.key }));
+  return own.concat(ready).map(d => Object.assign(d, { key: keyOfDeck(d.cards, d.key) }));
+}
 let CPU_DECK_NAME = '', CPU_KEY = null;                 // CPU_KEY: the CPU seat's Key Card, resolved with the deck pick (v0.103.0)
 function cpuDeckFor(format, seed) {                          // the CPU deck: the chosen one when legal in this format, else a random legal prebuilt deck
   const sel = SETTINGS.cpuDeck;

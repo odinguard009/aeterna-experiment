@@ -1148,10 +1148,11 @@ html[data-ts="small"]{--t:.9;--tb:.92}html[data-ts="large"]{--t:1.15;--tb:1.12}h
 /* v0.139.0 U16: loading screen + header logo */
 #loader{--bg:#0d1015;--teal:var(--lg1);--mint:var(--lg2);--ink:#eef1f5;z-index:9999;position:fixed;inset:0;display:grid;place-items:center;align-content:center;gap:28px;background:radial-gradient(ellipse at 50% 42%,#14221f 0,var(--bg) 62%);transition:opacity .6s ease,visibility .6s}
 #loader.now{transition:none}
+#loader:not(.play) svg *{animation:none!important}
 #loader.done{opacity:0;visibility:hidden;pointer-events:none}
 #loader svg{width:min(70vw,52vh,420px);height:auto;overflow:visible}
 #loader svg .ticks,svg .sun,svg .pillar,svg .nuki,svg .stub,svg .kasa,svg .tip,svg .pop{transform-box:fill-box}
-#loader .ring{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.3s cubic-bezier(.65,0,.35,1) .1s forwards,glow 3.2s ease-in-out 1.6s infinite}
+#loader .ring{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.3s cubic-bezier(.65,0,.35,1) .1s forwards}
 #loader .ring2{opacity:0;animation:fade .8s ease .9s forwards}
 #loader .ticks{opacity:0;transform-origin:center;animation:fade .9s ease 1s forwards}
 #loader .core{opacity:0;animation:fade 1s ease .6s forwards}
@@ -1162,7 +1163,7 @@ html[data-ts="small"]{--t:.9;--tb:.92}html[data-ts="large"]{--t:1.15;--tb:1.12}h
 #loader .stub{transform-origin:50% 100%;transform:scaleY(0);animation:rise .3s ease-out 2s forwards}
 #loader .kasa{opacity:0;transform:translateY(-34px);animation:drop .7s cubic-bezier(.2,.9,.25,1.1) 2s forwards}
 #loader .tip{opacity:0;transform-origin:center;animation:pop .45s cubic-bezier(.2,1.6,.4,1) 2.5s forwards}
-#loader .pop{opacity:0;transform-origin:center;transform:scale(0);animation:pop .6s cubic-bezier(.2,1.5,.4,1) calc(2.3s + var(--i)*.14s) forwards,flash 3.6s ease-in-out calc(3.4s + var(--i)*.5s) infinite}
+#loader .pop{opacity:0;transform-origin:center;transform:scale(0);animation:pop .6s cubic-bezier(.2,1.5,.4,1) calc(2.3s + var(--i)*.14s) forwards}
 #loader .scan{opacity:0;animation:fade .8s ease 2.4s forwards}
 #loader .bar{width:min(60vw,240px);height:3px;border-radius:3px;background:#ffffff14;overflow:hidden;opacity:0;animation:fade .6s ease .5s forwards}
 #loader .bar i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--mint));transition:transform .35s ease}
@@ -1175,9 +1176,7 @@ html[data-ts="small"]{--t:.9;--tb:.92}html[data-ts="large"]{--t:1.15;--tb:1.12}h
 @keyframes grow{to{transform:scaleX(1)}}
 @keyframes drop{to{opacity:1;transform:none}}
 @keyframes pop{60%{opacity:1}to{opacity:1;transform:scale(1)}}
-@keyframes glow{50%{filter:drop-shadow(0 0 8px color-mix(in srgb,var(--lg1) 67%,transparent))}}
 @keyframes breathe{50%{opacity:.55;transform:scale(1.12)}}
-@keyframes flash{0%,88%,100%{filter:none}94%{filter:brightness(1.5) drop-shadow(0 0 6px #fff8)}}
 @keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(265%)}}
 @media (prefers-reduced-motion:reduce){#loader *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}#loader .bar.indet i{animation:none;width:100%}}
 .brand{display:inline-flex;align-items:center;gap:9px;margin-right:22px;cursor:pointer}

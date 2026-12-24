@@ -4,6 +4,13 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.268.0
+- **Random Legal Deck** (Play page, Your deck): each new match draws one of your legal decks or a ready-made deck legal in the chosen format. Your decks are not changed. Rematch keeps the drawn deck.
+- After a match with a ready-made random deck, **Copy to My Decks** saves its recipe.
+- **Loading screen**: the logo animation starts only after boot work, always plays to its end (about 3 s), and has fewer effects that repaint every frame. Removed: the slow orbit rotation and the moving glow.
+- Limit: with the CPU slowed 4x in a test browser, boot alone took about 6 s, so the 5 s target was not met there. Not measured on a real phone.
+- Revert: revert this release's merge commit.
+
 ## v0.267.0
 - Lane: K
 - **11 more cards complete**: BS66-042, BS66-055, SD67-008, BSC43-043, BSC43-041, BS67-025, BSC42-007, BSC42-068, BS63-001, BSC49-005, BS65-026.
