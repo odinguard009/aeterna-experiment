@@ -245,7 +245,7 @@
   "families": [
    "Terra Dragon"
   ],
-  "text": "[LV1][LV2] (When Summoned)\nDestroy an opposing 2000 BP or less Spirit.\n{{Rush|Green}}\n(While you have Green symbols, the following effect activates next)\n: Exhaust an opposing non-braved Spirit.\n: Put a core from the Void to any of your Red Spirits.",
+  "text": "[LV1][LV2] (When Summoned)\nDestroy an opposing 2000 BP or less Spirit.\n{{Rush|Green}}\n(While you have Green symbols, the following effect activates next) Green: Exhaust an opposing non-braved Spirit. Green + Green: Put a core from the Void to any of your Red Spirits.",
   "image": "Allocanonsaurus.jpg",
   "block": "24",
   "saga": 5,
@@ -283,11 +283,14 @@
        ]
       },
       "if": {
-       "hasSymbol": "green"
+       "hasSymbol": [
+        "green",
+        "green"
+       ]
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Destroy an opposing 2000 BP or less Spirit. {{Rush|Green}} (While you have Green symbols, the following effect activates next) : Exhaust an opposing non-braved Spirit. : Put a core from the Void to any of your Red Spirits."
+    "raw": "[LV1][LV2] (When Summoned) Destroy an opposing 2000 BP or less Spirit. {{Rush|Green}} (While you have Green symbols, the following effect activates next) Green: Exhaust an opposing non-braved Spirit. Green + Green: Put a core from the Void to any of your Red Spirits."
    }
   ]
  },
@@ -5056,7 +5059,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "Flash\nReturn an opposing Spirit to the Hand.\n{{Rush|Purple}}\n(While you have a Purple symbol, the following effect activates next)\n: Send a core from any opposing Spirits to their Reserve.\n: Draw a card.",
+  "text": "Flash\nReturn an opposing Spirit to the Hand.\n{{Rush|Purple}}\n(While you have a Purple symbol, the following effect activates next) Purple: Send a core from any opposing Spirits to their Reserve. Purple + Purple: Draw a card.",
   "image": "Dream Nebula.jpg",
   "block": "24",
   "saga": 5,
@@ -5087,7 +5090,10 @@
      "do": "DRAW",
      "n": 1,
      "if": {
-      "hasSymbol": "purple"
+      "hasSymbol": [
+       "purple",
+       "purple"
+      ]
      }
     }
    ]
@@ -6855,7 +6861,7 @@
   "families": [
    "Blade Insect"
   ],
-  "text": "Flash - High Speed\nThis Spirit card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Spirit must also be from the Reserve.\n\n[LV1][LV2][LV3] (When Attacks)\nThis Spirit gains +5000 BP\n{{Rush|Red/Yellow}}\n(While you have a Red/Yellow symbol, the following effect activates next)\n: Destroy an opposing Nexus.\n: This Spirit can't be blocked by opposing LV1 Spirits.",
+  "text": "Flash - High Speed\nThis Spirit card in Hand can be summoned by paying the cost with cores in the Reserve. In this case, cores to be put on this Spirit must also be from the Reserve.\n\n[LV1][LV2][LV3] (When Attacks)\nThis Spirit gains +5000 BP\n{{Rush|Red/Yellow}}\n(While you have a Red/Yellow symbol, the following effect activates next) Red: Destroy an opposing Nexus. Yellow: This Spirit can't be blocked by opposing LV1 Spirits.",
   "image": "The BladeEmperorInsect GrandeKuwaga.jpg",
   "block": "25",
   "saga": 5,
@@ -6880,10 +6886,7 @@
       "do": "DESTROY",
       "nexus": true,
       "if": {
-       "hasSymbol": [
-        "red",
-        "yellow"
-       ]
+       "hasSymbol": "red"
       }
      },
      {
@@ -6892,14 +6895,11 @@
        1
       ],
       "if": {
-       "hasSymbol": [
-        "red",
-        "yellow"
-       ]
+       "hasSymbol": "yellow"
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) This Spirit gains +5000 BP {{Rush|Red/Yellow}} (While you have a Red/Yellow symbol, the following effect activates next) : Destroy an opposing Nexus. : This Spirit can't be blocked by opposing LV1 Spirits."
+    "raw": "[LV1][LV2][LV3] (When Attacks) This Spirit gains +5000 BP {{Rush|Red/Yellow}} (While you have a Red/Yellow symbol, the following effect activates next) Red: Destroy an opposing Nexus. Yellow: This Spirit can't be blocked by opposing LV1 Spirits."
    }
   ],
   "fxComplete": true,
@@ -7617,7 +7617,7 @@
   "families": [
    "Imaginary Beast"
   ],
-  "text": "[LV1][LV2][LV3] Holy Life (When Attacks)\nWhen this Spirit's attack reduces the opposing Life, put a core from the Void to your Life.\n\n[LV2][LV3] (When Destroyed by the Opponent)\nDraw a card.\n{{Rush|Green}}\n(While you have a Green symbol, the following effect activates next)\n: Put two cores from the Void to your Reserve.",
+  "text": "[LV1][LV2][LV3] Holy Life (When Attacks)\nWhen this Spirit's attack reduces the opposing Life, put a core from the Void to your Life.\n\n[LV2][LV3] (When Destroyed by the Opponent)\nDraw a card.\n{{Rush|Green}}\n(While you have a Green symbol, the following effect activates next) Green + Green: Put two cores from the Void to your Reserve.",
   "image": "Calydon.jpg",
   "block": "25",
   "saga": 5,
@@ -7659,11 +7659,14 @@
       "do": "VOID_TO_RESERVE",
       "n": 2,
       "if": {
-       "hasSymbol": "green"
+       "hasSymbol": [
+        "green",
+        "green"
+       ]
       }
      }
     ],
-    "raw": "[LV2][LV3] (When Destroyed by the Opponent) Draw a card. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) : Put two cores from the Void to your Reserve."
+    "raw": "[LV2][LV3] (When Destroyed by the Opponent) Draw a card. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) Green + Green: Put two cores from the Void to your Reserve."
    }
   ],
   "fxComplete": true,
@@ -7854,7 +7857,7 @@
    "Armored Dragon",
    "Artificial Soldier"
   ],
-  "text": "[LV1][LV2][LV3] (Your Main Step)\nThis Spirit gains two White symbols.",
+  "text": "[LV1][LV2] (Your Main Step)\nThis Spirit gains two White symbols.",
   "image": null,
   "block": "25",
   "saga": 5,
@@ -7866,8 +7869,7 @@
     "trigger": "STATIC",
     "lv": [
      1,
-     2,
-     3
+     2
     ],
     "flag": "EXTRA_SYMBOL",
     "color": "white",
@@ -14193,7 +14195,7 @@
    "Astral Guardian",
    "Ancient Dragon"
   ],
-  "text": "[LV1][LV2] (When Summoned)\nBy destroying an opposing 5000 BP or less Spirit, draw a card.\n{{Rush|Green}}\n(While you have Green symbols, the following effects activate next)\n: Put a core from Void to this Spirit.\n: Put a core from Void to this Spirit.\n\nWhen Braved [LV2] (When Attacks)\nThis Spirit gains +3000 BP.",
+  "text": "[LV1][LV2] (When Summoned)\nBy destroying an opposing 5000 BP or less Spirit, draw a card.\n{{Rush|Green}}\n(While you have Green symbols, the following effects activate next) Green: Put a core from Void to this Spirit. Green + Green: Put a core from Void to this Spirit.\n\nWhen Braved [LV2] (When Attacks)\nThis Spirit gains +3000 BP.",
   "image": "The WiseDragon Chiron.png",
   "block": "27",
   "saga": 5,
@@ -14229,14 +14231,25 @@
      },
      {
       "do": "VOID_TO_CARD",
-      "n": 2,
+      "n": 1,
       "to": "self",
       "if": {
        "hasSymbol": "green"
       }
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "if": {
+       "hasSymbol": [
+        "green",
+        "green"
+       ]
+      }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) By destroying an opposing 5000 BP or less Spirit, draw a card. {{Rush|Green}} (While you have Green symbols, the following effects activate next) : Put a core from Void to this Spirit. : Put a core from Void to this Spirit."
+    "raw": "[LV1][LV2] (When Summoned) By destroying an opposing 5000 BP or less Spirit, draw a card. {{Rush|Green}} (While you have Green symbols, the following effects activate next) Green: Put a core from Void to this Spirit. Green + Green: Put a core from Void to this Spirit."
    }
   ],
   "fxComplete": true,
@@ -15069,7 +15082,7 @@
    "Astral Guardian",
    "Shellman"
   ],
-  "text": "[LV1][LV2][LV3] (When Summoned)\nPut three cores from the Void to this Spirit.\n\n[LV2][LV3] (When Attacks)\nThis Spirit gains +10000 BP.\n{{Rush|Red}}\n(While you have a Red symbol, the following effect activates next)\n: Draw two cards.",
+  "text": "[LV1][LV2][LV3] (When Summoned)\nPut three cores from the Void to this Spirit.\n\n[LV2][LV3] (When Attacks)\nThis Spirit gains +10000 BP.\n{{Rush|Red}}\n(While you have a Red symbol, the following effect activates next) Red + Red: Draw two cards.",
   "image": "The GoldenShellEmperor Rosenberg.png",
   "block": "27",
   "saga": 5,
@@ -15108,11 +15121,14 @@
       "do": "DRAW",
       "n": 2,
       "if": {
-       "hasSymbol": "red"
+       "hasSymbol": [
+        "red",
+        "red"
+       ]
       }
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) This Spirit gains +10000 BP. {{Rush|Red}} (While you have a Red symbol, the following effect activates next) : Draw two cards."
+    "raw": "[LV2][LV3] (When Attacks) This Spirit gains +10000 BP. {{Rush|Red}} (While you have a Red symbol, the following effect activates next) Red + Red: Draw two cards."
    }
   ],
   "fxComplete": true,
@@ -19220,7 +19236,7 @@
   "families": [
    "Imp"
   ],
-  "text": "[LV1][LV2] (When Summoned)\nPut a core from the Void to any Red Spirit you control.\n{{Rush|Red}}\n(While you have a Red symbol, the following effect activates next)\n: Destroy an opposing Nexus.\n: Destroy an opposing 4000 BP or less Spirit.",
+  "text": "[LV1][LV2] (When Summoned)\nPut a core from the Void to any Red Spirit you control.\n{{Rush|Red}}\n(While you have a Red symbol, the following effect activates next) Red: Destroy an opposing Nexus. Red + Red: Destroy an opposing 4000 BP or less Spirit.",
   "image": "Tanugurin.jpg",
   "block": "28",
   "saga": 5,
@@ -19254,11 +19270,14 @@
       "do": "DESTROY",
       "bpLe": 4000,
       "if": {
-       "hasSymbol": "red"
+       "hasSymbol": [
+        "red",
+        "red"
+       ]
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to any Red Spirit you control. {{Rush|Red}} (While you have a Red symbol, the following effect activates next) : Destroy an opposing Nexus. : Destroy an opposing 4000 BP or less Spirit."
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to any Red Spirit you control. {{Rush|Red}} (While you have a Red symbol, the following effect activates next) Red: Destroy an opposing Nexus. Red + Red: Destroy an opposing 4000 BP or less Spirit."
    }
   ],
   "fxComplete": true,

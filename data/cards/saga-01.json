@@ -16071,7 +16071,8 @@
      "noText": true
     },
     "if": {
-     "step": "ATTACK"
+     "step": "ATTACK",
+     "byBattle": true
     },
     "actions": [
      {
@@ -16093,8 +16094,23 @@
     },
     "actions": [
      {
-      "do": "EXHAUST_OPP",
-      "n": 1
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "EXHAUST_OPP",
+         "n": 1
+        }
+       ],
+       [
+        {
+         "do": "EXHAUST_OWN",
+         "match": {
+          "type": "Spirit"
+         }
+        }
+       ]
+      ]
      }
     ]
    }
@@ -18619,7 +18635,7 @@
   "families": [
    "Ogre Wizard"
   ],
-  "text": "Jap Version = [LV1][LV2][LV3] Curse (When Attacks) Destroy an opposing Spirit that blocked when the battle resolves at the end of battle.",
+  "text": "Jap Version = [LV2][LV3] Curse (When Attacks) Destroy an opposing Spirit that blocked when the battle resolves at the end of battle.",
   "image": "Skulldemon.jpg",
   "block": "04",
   "saga": 1,
@@ -18632,11 +18648,10 @@
      }
     ],
     "lv": [
-     1,
      2,
      3
     ],
-    "raw": "[LV1][LV2][LV3] Curse (When Attacks) Destroy an opposing Spirit that blocked when the battle resolves at the end of battle."
+    "raw": "[LV2][LV3] Curse (When Attacks) Destroy an opposing Spirit that blocked when the battle resolves at the end of battle."
    }
   ],
   "fxComplete": true,
@@ -29107,7 +29122,7 @@
   "families": [
    "Magician"
   ],
-  "text": "Jap Version = [LV1][LV2][LV2] (When Attacks) For each \"Arcana\"-named Spirit you control, this Spirit gains +1000 BP.\n\n [LV3] Brilliance (When Attacks) At the end of the battle, return every Magic card you used during this battle to your Hand.",
+  "text": "Jap Version = [LV1][LV2][LV3] (When Attacks) For each \"Arcana\"-named Spirit you control, this Spirit gains +1000 BP.\n\n [LV3] Brilliance (When Attacks) At the end of the battle, return every Magic card you used during this battle to your Hand.",
   "image": "ArcanaKnight-Hex.jpg",
   "block": "06",
   "saga": 1,
@@ -29117,7 +29132,7 @@
     "lv": [
      1,
      2,
-     2
+     3
     ],
     "actions": [
      {
@@ -29129,7 +29144,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2][LV2] (When Attacks) For each \"Arcana\"-named Spirit you control, this Spirit gains +1000 BP."
+    "raw": "[LV1][LV2][LV3] (When Attacks) For each \"Arcana\"-named Spirit you control, this Spirit gains +1000 BP."
    },
    {
     "trigger": "ATTACKS",

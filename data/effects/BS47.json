@@ -1528,7 +1528,8 @@
     "optional": true,
     "match": {
      "costGe": 3,
-     "hasBurst": true
+     "hasBurst": true,
+     "type": "Spirit"
     },
     "actions": [
      {
@@ -1584,7 +1585,8 @@
       }
      }
     ],
-    "spiritOnly": true
+    "spiritOnly": true,
+    "once": false
    },
    {
     "trigger": "OPP_LEFT_BY_BURST",
@@ -1639,7 +1641,8 @@
     "optional": true,
     "match": {
      "costGe": 3,
-     "hasBurst": true
+     "hasBurst": true,
+     "type": "Spirit"
     },
     "actions": [
      {
@@ -1672,7 +1675,8 @@
       "thenSet": true
      }
     ],
-    "raw": "{{gs|3}} [LV1][LV2] Flash - (Either Attack Step) (Send three cores from this Nexus to the Void) Immediately activate one of your set Bursts. After that Burst activates, you can set a Burst card from your Hand."
+    "raw": "{{gs|3}} [LV1][LV2] Flash - (Either Attack Step) (Send three cores from this Nexus to the Void) Immediately activate one of your set Bursts. After that Burst activates, you can set a Burst card from your Hand.",
+    "once": false
    },
    {
     "trigger": "STATIC",

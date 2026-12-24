@@ -4564,26 +4564,13 @@
     ],
     "optional": true,
     "match": {
-     "anyOf": [
-      {
-       "family": [
-        "Puppet Beast",
-        "Devotee",
-        "Concluser"
-       ],
-       "costGe": 3,
-       "type": "Spirit"
-      },
-      {
-       "family": [
-        "Puppet Beast",
-        "Devotee",
-        "Concluser"
-       ],
-       "costGe": 3,
-       "type": "Ultimate"
-      }
-     ]
+     "family": [
+      "Puppet Beast",
+      "Devotee",
+      "Concluser"
+     ],
+     "costGe": 3,
+     "type": "Spirit"
     },
     "actions": [
      {
@@ -10852,15 +10839,6 @@
       },
       {
        "family": [
-        "Reptile Beast",
-        "Primordial",
-        "Concluser"
-       ],
-       "costGe": 3,
-       "type": "Ultimate"
-      },
-      {
-       "family": [
         "Primordial"
        ],
        "type": "Nexus"
@@ -10992,7 +10970,8 @@
       }
      }
     ],
-    "raw": "{{cs|4}} [LV2] Flash - (Either Attack Step) (Send four cores from this Nexus to the Void) Destroy a Nexus you or the opponent controls, and when destroys, if your counter is six or more, you can refresh a \"Primordial\" family Spirit you control."
+    "raw": "{{cs|4}} [LV2] Flash - (Either Attack Step) (Send four cores from this Nexus to the Void) Destroy a Nexus you or the opponent controls, and when destroys, if your counter is six or more, you can refresh a \"Primordial\" family Spirit you control.",
+    "once": false
    }
   ],
   "revive": true,
@@ -12240,7 +12219,8 @@
       "moreRevealOnly": true
      }
     ],
-    "raw": "[LV2] (Either Attack Step) When your Nexuses would leave the Field, you can draw a card."
+    "raw": "[LV2] (Either Attack Step) When your Nexuses would leave the Field, you can draw a card.",
+    "onceKey": "sa"
    },
    {
     "trigger": "ATTACKS",
@@ -12266,7 +12246,8 @@
       },
       "moreRevealOnly": true
      }
-    ]
+    ],
+    "onceKey": "sa"
    },
    {
     "trigger": "ALLY_NEXUS_DESTROYED",
@@ -12279,7 +12260,10 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "if": {
+     "step": "ATTACK"
+    }
    }
   ]
  },

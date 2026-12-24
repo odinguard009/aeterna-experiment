@@ -1274,7 +1274,8 @@
       "Clever Machine",
       "Machine Beast"
      ],
-     "costGe": 3
+     "costGe": 3,
+     "type": "Spirit"
     },
     "actions": [
      {
@@ -1348,30 +1349,15 @@
     ],
     "optional": true,
     "match": {
-     "anyOf": [
-      {
-       "family": [
-        "Heavenly Demon King",
-        "Evil Shadow",
-        "Clever Machine",
-        "Machine Beast",
-        "Vassal"
-       ],
-       "costGe": 2,
-       "type": "Spirit"
-      },
-      {
-       "family": [
-        "Heavenly Demon King",
-        "Evil Shadow",
-        "Clever Machine",
-        "Machine Beast",
-        "Vassal"
-       ],
-       "costGe": 2,
-       "type": "Ultimate"
-      }
-     ]
+     "family": [
+      "Heavenly Demon King",
+      "Evil Shadow",
+      "Clever Machine",
+      "Machine Beast",
+      "Vassal"
+     ],
+     "costGe": 2,
+     "type": "Spirit"
     },
     "actions": [
      {

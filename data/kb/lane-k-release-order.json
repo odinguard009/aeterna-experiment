@@ -3,9 +3,9 @@
  "cutoff": "2022-05-28",
  "scope": {
   "total": 4652,
-  "complete": 1220,
+  "complete": 1195,
   "blocked": 1,
-  "open": 3431,
+  "open": 3456,
   "waves": 85,
   "outOfScope": 10612,
   "undatedCards": 284
@@ -16,7 +16,7 @@
    "code": "BS60",
    "date": "2022-05-28",
    "total": 118,
-   "complete": 83,
+   "complete": 80,
    "blocked": [
     "BS60-056"
    ],
@@ -45,6 +45,9 @@
     "BS60-093",
     "BS60-095",
     "BS60-098",
+    "BS60-CP01",
+    "BS60-CP02",
+    "BS60-CP03",
     "BS60-CX01",
     "BS60-CX02",
     "BS60-X01",
@@ -61,7 +64,7 @@
    "code": "SD64",
    "date": "2022-06-25",
    "total": 16,
-   "complete": 6,
+   "complete": 1,
    "blocked": [],
    "open": [
     "SD64-001",
@@ -70,9 +73,14 @@
     "SD64-CP01",
     "SD64-CX01",
     "SD64-RV001",
+    "SD64-RV003",
+    "SD64-RV004",
+    "SD64-RV005",
     "SD64-RV006",
     "SD64-RV007",
     "SD64-RV008",
+    "SD64-RV009",
+    "SD64-RV010",
     "SD64-X01"
    ]
   },
@@ -80,13 +88,14 @@
    "code": "PC01",
    "date": "2022-06-25",
    "total": 7,
-   "complete": 1,
+   "complete": 0,
    "blocked": [],
    "open": [
     "PC01-001",
     "PC01-CP01",
     "PC01-CX01",
     "PC01-RV001",
+    "PC01-RV002",
     "PC01-RV003",
     "PC01-X01"
    ]
@@ -95,13 +104,14 @@
    "code": "PC02",
    "date": "2022-06-25",
    "total": 7,
-   "complete": 2,
+   "complete": 1,
    "blocked": [],
    "open": [
     "PC02-001",
     "PC02-002",
     "PC02-CP01",
     "PC02-CX01",
+    "PC02-RV002",
     "PC02-X01"
    ]
   },
@@ -196,7 +206,7 @@
    "code": "BS61",
    "date": "2022-08-27",
    "total": 94,
-   "complete": 8,
+   "complete": 6,
    "blocked": [],
    "open": [
     "BS61-001",
@@ -271,6 +281,8 @@
     "BS61-CP01",
     "BS61-CP02",
     "BS61-CP03",
+    "BS61-CP04",
+    "BS61-CP05",
     "BS61-CP06",
     "BS61-CX01",
     "BS61-CX02",
@@ -426,7 +438,7 @@
    "code": "BS62",
    "date": "2022-10-29",
    "total": 94,
-   "complete": 8,
+   "complete": 7,
    "blocked": [],
    "open": [
     "BS62-001",
@@ -500,6 +512,7 @@
     "BS62-CP01",
     "BS62-CP02",
     "BS62-CP03",
+    "BS62-CP04",
     "BS62-CP05",
     "BS62-CP06",
     "BS62-CX01",
@@ -715,7 +728,7 @@
    "code": "BS63",
    "date": "2023-01-28",
    "total": 115,
-   "complete": 8,
+   "complete": 7,
    "blocked": [],
    "open": [
     "BS63-002",
@@ -810,6 +823,7 @@
     "BS63-CP07",
     "BS63-CP08",
     "BS63-CP09",
+    "BS63-CP10",
     "BS63-CP11",
     "BS63-CP12",
     "BS63-CX01",
@@ -963,7 +977,7 @@
    "code": "SD65",
    "date": "2023-04-29",
    "total": 15,
-   "complete": 2,
+   "complete": 0,
    "blocked": [],
    "open": [
     "SD65-001",
@@ -973,6 +987,8 @@
     "SD65-005",
     "SD65-006",
     "SD65-CX01",
+    "SD65-RV001",
+    "SD65-RV002",
     "SD65-RV003",
     "SD65-RVX01",
     "SD65-X01",
@@ -1302,7 +1318,7 @@
    "code": "SD66",
    "date": "2023-09-23",
    "total": 17,
-   "complete": 4,
+   "complete": 1,
    "blocked": [],
    "open": [
     "SD66-001",
@@ -1317,6 +1333,9 @@
     "SD66-CX01",
     "SD66-RV001",
     "SD66-RV002",
+    "SD66-RV003",
+    "SD66-RV004",
+    "SD66-RV005",
     "SD66-X01"
    ]
   },
@@ -1324,7 +1343,7 @@
    "code": "SD67",
    "date": "2023-09-23",
    "total": 17,
-   "complete": 5,
+   "complete": 2,
    "blocked": [],
    "open": [
     "SD67-001",
@@ -1337,7 +1356,10 @@
     "SD67-CP01",
     "SD67-CX01",
     "SD67-RV001",
+    "SD67-RV002",
+    "SD67-RV003",
     "SD67-RV004",
+    "SD67-RV006",
     "SD67-X01"
    ]
   },
@@ -1979,7 +2001,7 @@
    "code": "SD68",
    "date": "2024-03-30",
    "total": 14,
-   "complete": 2,
+   "complete": 1,
    "blocked": [],
    "open": [
     "SD68-001",
@@ -1989,6 +2011,7 @@
     "SD68-006",
     "SD68-007",
     "SD68-CX01",
+    "SD68-RV001",
     "SD68-RV002",
     "SD68-RV003",
     "SD68-RV004",
@@ -2207,7 +2230,7 @@
    "code": "BS69",
    "date": "2024-07-27",
    "total": 107,
-   "complete": 39,
+   "complete": 38,
    "blocked": [],
    "open": [
     "BS69-003",
@@ -2265,6 +2288,7 @@
     "BS69-087",
     "BS69-088",
     "BS69-089",
+    "BS69-CP01",
     "BS69-CP02",
     "BS69-CX02",
     "BS69-CX03",
@@ -2591,13 +2615,14 @@
    "code": "PB39",
    "date": "2024-10-31",
    "total": 20,
-   "complete": 2,
+   "complete": 1,
    "blocked": [],
    "open": [
     "PB39-001",
     "PB39-002",
     "PB39-003",
     "PB39-CX01",
+    "PB39-RV001",
     "PB39-RV002",
     "PB39-RV003",
     "PB39-RV004",

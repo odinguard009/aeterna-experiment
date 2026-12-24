@@ -353,7 +353,7 @@ FX_ACTIONS.DESTROY_FUNGAL_BED = { chk: a => Object.keys(a).every(k => ['do', 'if
     if (!t) { c.ctx.did = false; return; }
     log(`${_nm(c)}: ${CARDS[t.id].name} is destroyed.`); removeNexus(c.p, t, 'destroyed'); c.ctx.did = true; io.view({ type: 'board' }); } };
 FX_ACTIONS.EXHAUST_SUBJECT = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => 'exhaust that card', can: c => !!c.ctx.subject,
-  run: async c => { const t = c.ctx.subject; c.ctx.did = false; if (!t || t.exhausted) return; t.exhausted = true; c.ctx.did = true; log(`${_nm(c)}: ${CARDS[t.id].name} is exhausted.`); io.view({ type: 'board' }); } };
+  run: async c => { const t = c.ctx.subject; c.ctx.did = false; if (!t || t.exhausted) return; t.exhausted = true; c.ctx.did = true; log(`${_nm(c)}: ${CARDS[t.id].name} is exhausted.`); io.view({ type: 'board' }); await exhaustedFx(c.p, c.src, [t]); } };
 FX_TRIGGER_TEXT.OPP_SUMMONED = 'When the opponent summons or deploys';
 /* v516 SEND_TOKEN_IF_BANISHED {costGe, token, n}: "when this effect banished any Cost <costGe> or more card, you can send out up to n <token> Tokens" (BS73-027; after REMOVE_OPP_TRASH, which keeps ctx.removedCards). */
 FX_ACTIONS.SEND_TOKEN_IF_BANISHED = { chk: a => Number.isInteger(a.costGe) && a.costGe >= 1 && a.costGe <= 20 && typeof a.token === 'string' && Number.isInteger(a.n) && a.n >= 1 && a.n <= 3 && Object.keys(a).every(k => ['do', 'if', 'costGe', 'token', 'n'].includes(k)),

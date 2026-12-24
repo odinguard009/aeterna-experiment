@@ -1382,23 +1382,6 @@
     "raw": "[LV1][LV2] (When Summoned) If you have a Burst set, put two cores from the Void to your Reserve."
    },
    {
-    "trigger": "SUMMONED",
-    "lv": [
-     1,
-     2
-    ],
-    "actions": [
-     {
-      "do": "VOID_TO_RESERVE",
-      "n": 2,
-      "if": {
-       "burstSet": true
-      }
-     }
-    ],
-    "raw": "[LV1][LV2] (When Summoned) If you have a Burst set, put two cores from the Void to your Reserve."
-   },
-   {
     "trigger": "STATIC",
     "bp": 1000,
     "perReserve": true,
@@ -14188,7 +14171,6 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "REFRESH_SPIRIT",

@@ -179,12 +179,12 @@ test('BSC42-034 matches a 7000 BP attacker', async () => {
   assert.deepEqual(await run(`const me = put(P, 'BSC42-034', 3); const e = CARDS['BSC42-034'].effects.find(x => x.flag === 'NO_OPP_BURST'); return JSON.stringify([fxMatch(CARDS[me.id], e.match, me)]);`), [true]);
 });
 test('no complete Spirit or Nexus names a level it does not have', () => {
-  // Gecko-Golem and The HellsoilKnight Corps print [LV3] on a two-level card (checked on the wiki).
+  // v0.269.0: BS25-044 and BS38-013 had [LV3] from the wiki; the official text says LV2.
   const dir = new URL('../../data/cards/', import.meta.url), bad = [];
   for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.json'))) for (const c of JSON.parse(fs.readFileSync(new URL(f, dir), 'utf8'))) {
     if (!['Spirit', 'Nexus'].includes(c.type) || !c.fxComplete) continue;
     const m = [...(c.text || '').matchAll(/\[LV(\d)\]/g)].map(x => +x[1]);
     if (m.length && Math.max(...m) > (c.levels || []).length) bad.push(c.id);
   }
-  assert.deepEqual(bad.sort(), ['BS25-044', 'BS38-013']);
+  assert.deepEqual(bad.sort(), []);
 });

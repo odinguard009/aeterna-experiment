@@ -146,7 +146,7 @@ function fxIf(owner, opp, c, ctx) {
   if (c.byOppFx != null && !!(ctx && ctx.byOppFx) !== c.byOppFx) return false;            // v0.73 "destroyed by / would leave the Field due to opposing effects" (not BP comparison)
   if (c.byBattle != null && !!(ctx && ctx.byBattle) !== c.byBattle) return false;          // v191 "destroyed via BP comparison"
   if (c.symColorsGe != null && !(COLORS.filter(k => (symbolsOn(owner)[k] || 0) >= 1).length + (c.symColorsPlain ? 0 : grandFieldColors(owner)) >= c.symColorsGe)) return false;   // v387 Six Heaven Rush: "two or more symbol colors"
-  if (c.hasSymbol != null && ![].concat(c.hasSymbol).every(k => (symbolsOn(owner)[k] || 0) >= 1)) return false;   // v0.55 Rush: a Field symbol of that colour
+  if (c.hasSymbol != null && ![].concat(c.hasSymbol).every((k, i, a) => (symbolsOn(owner)[k] || 0) >= a.filter(x => x === k).length)) return false;   // v0.55 Rush: a Field symbol of that colour; v661 ['red','red'] = two of them
   if (c.onlySymbols != null) { const sy = symbolsOn(owner); if (!((sy[c.onlySymbols] || 0) >= 1) || Object.keys(sy).some(k => k !== c.onlySymbols && sy[k] > 0)) return false; }      // v0.179 "only White symbols on your Field" (at least one, none of another colour)
   if (c.firstBlock != null && ((owner.blocksThisTurn || 0) <= 1) !== c.firstBlock) return false;      // v0.196 (counter bumped when the block is declared; BLOCKS fires after)
   if (c.firstAttack != null && ((owner.attacksThisTurn || 0) <= 1) !== c.firstAttack) return false;
@@ -400,23 +400,6 @@ function blocksAsAtkOn(owner, s) {
   return fieldList(owner).some(f => fxEntries(f).some(({ e }) => e.trigger === 'STATIC' && e.flag === 'BLOCKS_AS_ATTACKS'
     && (!e.lv || e.lv.includes(lvNo(f))) && (!e.to || e.to !== 'self' || f === s) && (!e.oc || ocActive(f)) && fxIf(owner, opp, e.if, { selfInst: f })
     && (!e.match || fxMatch(CARDS[s.id], e.match, s))));
-}
-/* v224 STATIC COST_RELIEF: exhaust one of your Nexuses ("when you would pay costs via your X effects") to treat one cost as paid.
-   Can't Stack: one relief per turn per card. */
-function exhaustCostRelief(p, exclude) {
-  if (!G) return 0;
-  const opp = G.p[other(p.key)];
-  for (const f of p.nexus) {
-    if (f === exclude || f.exhausted) continue;
-    const L = lvNo(f);
-    for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'COST_RELIEF' && (!e.lv || e.lv.includes(L)) && (!e.oc || ocActive(f))
-      && f.coReliefTurn !== G.turnNo && (!e.match || fxMatch(CARDS[f.id], e.match, f)) && fxIf(p, opp, e.if || {}, { selfInst: f })) {
-      f.exhausted = true; f.coReliefTurn = G.turnNo;
-      log(`${CARDS[f.id].name} is exhausted: one cost is treated as paid.`);
-      return e.n || 1;
-    }
-  }
-  return 0;
 }
 function activeLowAtk() {
   if (!G) return 0;

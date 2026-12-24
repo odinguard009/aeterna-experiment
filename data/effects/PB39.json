@@ -1,7 +1,7 @@
 [
  {
   "id": "PB39-RV001",
-  "fxComplete": true,
+  "fxComplete": false,
   "effects": [
    {
     "trigger": "OPP_START_STEP",
@@ -21,6 +21,9 @@
     ],
     "raw": "[LV2] (Opposing Start Step) If you control only Yellow Spirits/Nexuses, send two cores from your Trash to your Reserve."
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {

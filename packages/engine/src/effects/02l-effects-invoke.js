@@ -46,9 +46,42 @@ const invokeWhenOK = (p, f, w) => !w || (!!G && !!INVOKE_WHEN[w] && INVOKE_WHEN[
 const exhaustOwnCands = (p, f, x) => (x.kind === 'nexus' ? p.nexus : p.spirits).filter(t => !t.exhausted && fxMatch(CARDS[t.id], x.match));
 const returnOwnCands = (p, x) => (x.kind === 'nexus' ? p.nexus : p.spirits).filter(t => fxMatch(CARDS[t.id], x.match));
 const discardCands = (p, x) => p.hand.filter(h => fxMatch(CARDS[h.id], x.match));
+/* v224 STATIC COST_RELIEF, v661 forTeam ("when you would pay costs via your <team> effects, you can exhaust this Nexus: treat one cost as paid"; Can't Stack:
+   one Nexus per payment). costReliefNexus: the Nexus that could be used for a payment by an effect of src; costRelief asks the human, the CPU uses it. */
+function costReliefNexus(p, src) {
+  if (!G || !src) return null;
+  for (const f of p.nexus) if (f !== src && !f.exhausted) for (const { e } of fxEntries(f)) if (e.trigger === 'STATIC' && e.flag === 'COST_RELIEF' && (!e.lv || e.lv.includes(lvNo(f))) && (!e.oc || ocActive(f))
+    && cardTeams(CARDS[src.id]).includes(e.forTeam) && fxIf(p, G.p[other(p.key)], e.if || {}, { selfInst: f })) return { f, n: e.n || 1 };
+  return null;
+}
+/* what can pay for an effect of src: its own cores are never taken (payInvokeCost), so they do not count */
+const coresForFx = (p, src) => { const r = costReliefNexus(p, src); return coresAvailable(p) - (fieldList(p).includes(src) ? freeTotal(src) : 0) + (r ? r.n : 0); };
+async function costRelief(p, src) {
+  const r = costReliefNexus(p, src); if (!r) return 0;
+  const nm = CARDS[r.f.id].name;
+  if (!p.cpu && !(await ask({ title: `✨ ${esc(nm)}`, peek: true, html: `Exhaust ${esc(nm)} to treat ${r.n} cost as paid?`, buttons: [{ label: 'Exhaust it', cls: 'primary', value: true }, { label: 'Pay in full', cls: 'cancel', value: false }] }, p.key))) return 0;
+  r.f.exhausted = true; log(`${nm} is exhausted: one cost is treated as paid.`);
+  return r.n;
+}
+/* v661 "when Spirits are exhausted": the events of one exhaust. by = the player whose effect did it (the part before the Invoke arrow is an effect too,
+   Standard manual, FAQ on effects Q11), null = an attack or block declaration (Comprehensive Rules, Categories of Effects). The other side of each
+   victim hears side 'opp' once, the victim's owner hears side 'own' per Spirit; `again` = by's player already heard this same exhaust. */
+function exhaustedEvs(by, src, T, heavy) {
+  const evs = [], k = by ? by.key : null; let told = false;
+  for (const q of by ? [G.p[other(by.key)], by] : [G.p.player, G.p.opponent]) {
+    const V = T.filter(t => q.spirits.includes(t)); if (!V.length) continue;
+    const add = (owner, ctx) => { evs.push({ owner, trigger: 'EXHAUSTED_FX', src: null, ctx: Object.assign({ fxSrc: src, by: k, heavy: !!heavy, again: owner === by && told }, ctx) }); if (owner === by) told = true; };
+    add(G.p[other(q.key)], { side: 'opp' });
+    for (const t of V) add(q, { side: 'own', subject: t });
+  }
+  return evs;
+}
+async function exhaustedFx(by, src, T, heavy) { for (const x of exhaustedEvs(by, src, T, heavy)) await fireFx(x.owner, x.trigger, x.src, x.ctx); }
+/* exhausted while a cost is paid: it is heard after the whole effect has resolved */
+const exhaustedLater = (by, src, T) => { G.derivedQ = (G.derivedQ || []).concat(exhaustedEvs(by, src, T)); };
 function invokeCostOK(p, f, c) {
   if (!c) return true;
-  if (c.pay) return coresAvailable(p) >= c.pay;
+  if (c.pay) return coresForFx(p, f) >= c.pay;
   if (c.exhaustSelf) return !f.exhausted;
   if (c.destroySelf) return p.spirits.includes(f) || p.nexus.includes(f);
   if (c.exhaustOwn) return exhaustOwnCands(p, f, c.exhaustOwn).length >= (c.exhaustOwn.n || 1);
@@ -64,7 +97,7 @@ async function payInvokeCost(p, f, c) {
   if (!c || c.exhaustSelf) return true;
   const nm = CARDS[f.id].name;
   if (c.pay) {
-    const relief = exhaustCostRelief(p, f), need = Math.max(0, c.pay - relief);      // v224 COST_RELIEF
+    const relief = await costRelief(p, f), need = Math.max(0, c.pay - relief);
     if (reserveTotal(p) + fieldList(p).reduce((n, i) => n + (i.uid === f.uid ? 0 : freeTotal(i)), 0) < need) return false;      // the source's own cores are never taken, so they must not count here
     const got = takeCores(p, need, f.uid);      // Reserve first, never the Invoke source itself (A7 review); the cores go to the Trash
     if (got.n + (got.soul ? 1 : 0) < need) return false;
@@ -100,7 +133,7 @@ async function payInvokeCost(p, f, c) {
       const t = p.cpu ? L.slice().sort((a, b) => +(a === f) - +(b === f) || (a.cores - b.cores))[0]
         : await fxPickTarget({ p, opp: G.p[other(p.key)], src: f, ctx: {} }, L, `✨ <b>${esc(nm)}</b><br>Tap one of your refreshed ${c.exhaustOwn.kind === 'nexus' ? 'Nexuses' : 'Spirits'} to exhaust (the cost).`);
       if (!t) return false;
-      t.exhausted = true; log(`${nm}: ${CARDS[t.id].name} is exhausted (cost).`);
+      t.exhausted = true; exhaustedLater(p, f, [t]); log(`${nm}: ${CARDS[t.id].name} is exhausted (cost).`);
     }
     return true;
   }

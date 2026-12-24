@@ -150,9 +150,11 @@ function extraSymbolsOf(owner, i) {
     if (e.to === 'own') continue;
     for (let k = 0; k < (e.n || 1); k++) out.push([e.color]);
   }
+  const seen = new Set();      // v661 (Can't Stack): one copy per card name
   for (const src of fieldList(owner)) { const SL = lvNo(src);      // v358 to:'own' + match: "all your Cost 6 or more Thunderive Spirits gain an extra Yellow symbol"
     for (const { e } of fxEntries(src)) {
       if (e.trigger !== 'STATIC' || e.flag !== 'EXTRA_SYMBOL' || e.to !== 'own' || (e.lv && !e.lv.includes(SL)) || !fxMatch(CARDS[i.id], e.match, i) || notForUlt(src, i) || !fxIf(owner, opp, e.if, { selfInst: src })) continue;
+      if (e.noStack) { const nk = CARDS[src.id].name; if (seen.has(nk)) continue; seen.add(nk); }
       for (let k = 0; k < (e.n || 1); k++) out.push([e.color]); } }
   return out;
 }
@@ -423,7 +425,7 @@ function summon(p, inst, plan, opts) {
   removeFrom(p.hand, inst); removeFrom(p.soulState, inst); removeFrom(p.removed, inst); removeFrom(p.trash, inst); inst.inSoulState = false; inst.mirage = false; inst.fxUsed = {};   // Contract FAQ Q3: a new summon resets 'once per turn'; v0.50: Accel Spirits are summoned from the Removed Zone; v0.183 Immortality from the Trash
   const q = plan && plan.place && isSpiritForm(card) && validPlace(p, plan, card.levels[0].cores) ? plan.place : null;      // Manual placement, checked against the state before the payment
   const soulPaid = payCost(p, c, plan);
-  inst.viaFC = false; inst.viaHS = false; inst.viaFx = false; inst.soulPaid = soulPaid; inst.soulLost = false; inst.cores = 0; inst.soul = false; inst.exhausted = false; inst.heavy = false; inst.noAB = false; inst.summonedTurn = G.turnNo; inst.bpMod = 0;
+  inst.viaFC = false; inst.viaHS = false; inst.viaFx = false; inst.viaKind = null; inst.soulPaid = soulPaid; inst.soulLost = false; inst.cores = 0; inst.soul = false; inst.exhausted = false; inst.heavy = false; inst.noAB = false; inst.summonedTurn = G.turnNo; inst.bpMod = 0;
   if (isSpiritForm(card)) {
     let got;
     if (q) {

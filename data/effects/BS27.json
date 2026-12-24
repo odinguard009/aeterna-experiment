@@ -84,14 +84,25 @@
      },
      {
       "do": "VOID_TO_CARD",
-      "n": 2,
+      "n": 1,
       "to": "self",
       "if": {
        "hasSymbol": "green"
       }
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "if": {
+       "hasSymbol": [
+        "green",
+        "green"
+       ]
+      }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) By destroying an opposing 5000 BP or less Spirit, draw a card. {{Rush|Green}} (While you have Green symbols, the following effects activate next) : Put a core from Void to this Spirit. : Put a core from Void to this Spirit."
+    "raw": "[LV1][LV2] (When Summoned) By destroying an opposing 5000 BP or less Spirit, draw a card. {{Rush|Green}} (While you have Green symbols, the following effects activate next) Green: Put a core from Void to this Spirit. Green + Green: Put a core from Void to this Spirit."
    }
   ],
   "fxComplete": true
@@ -290,11 +301,14 @@
       "do": "DRAW",
       "n": 2,
       "if": {
-       "hasSymbol": "red"
+       "hasSymbol": [
+        "red",
+        "red"
+       ]
       }
      }
     ],
-    "raw": "[LV2][LV3] (When Attacks) This Spirit gains +10000 BP. {{Rush|Red}} (While you have a Red symbol, the following effect activates next) : Draw two cards."
+    "raw": "[LV2][LV3] (When Attacks) This Spirit gains +10000 BP. {{Rush|Red}} (While you have a Red symbol, the following effect activates next) Red + Red: Draw two cards."
    }
   ],
   "fxComplete": true

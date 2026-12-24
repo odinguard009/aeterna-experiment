@@ -216,7 +216,7 @@
       "n": 1
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Draw a card. {{Rush|White}} (While you have White symbols, the following effect activates next) : For each two cards in the opposing Hand, put a core from the Void to this Spirit. This Rush can only be used once per turn."
+    "raw": "[LV1][LV2] (When Summoned) Draw a card. {{Rush|White}} (While you have White symbols, the following effect activates next) White + White: For each two cards in the opposing Hand, put a core from the Void to this Spirit. This Rush can only be used once per turn."
    },
    {
     "trigger": "SUMMONED",
@@ -232,11 +232,14 @@
       "to": "self",
       "perOppHandPairs": true,
       "if": {
-       "hasSymbol": "white"
+       "hasSymbol": [
+        "white",
+        "white"
+       ]
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Draw a card. {{Rush|White}} (While you have White symbols, the following effect activates next) : For each two cards in the opposing Hand, put a core from the Void to this Spirit. This Rush can only be used once per turn."
+    "raw": "[LV1][LV2] (When Summoned) Draw a card. {{Rush|White}} (While you have White symbols, the following effect activates next) White + White: For each two cards in the opposing Hand, put a core from the Void to this Spirit. This Rush can only be used once per turn."
    },
    {
     "trigger": "ATTACKS",
@@ -434,11 +437,14 @@
       "do": "DESTROY",
       "nexus": true,
       "if": {
-       "hasSymbol": "red"
+       "hasSymbol": [
+        "red",
+        "red"
+       ]
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Attacks) Banish up to five cards from your Trash or the opposing Trash. {{Rush|Red}} (While you have a Red symbol, the following effect activate next) : Draw a card. : Destroy an opposing Nexus."
+    "raw": "[LV1][LV2] (When Attacks) Banish up to five cards from your Trash or the opposing Trash. {{Rush|Red}} (While you have a Red symbol, the following effect activate next) Red: Draw a card. Red + Red: Destroy an opposing Nexus."
    }
   ]
  },
@@ -1410,7 +1416,10 @@
      "ultimate": true,
      "ultCoresGe": 3,
      "if": {
-      "hasSymbol": "purple"
+      "hasSymbol": [
+       "purple",
+       "purple"
+      ]
      }
     }
    ]

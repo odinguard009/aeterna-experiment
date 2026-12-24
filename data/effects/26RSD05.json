@@ -129,7 +129,8 @@
       "n": 1
      }
     ],
-    "raw": "[LV2] (True Release)During Attack (Can't Stack) When you use a \"Thunder Dragon\" family Magic card, draw a card."
+    "raw": "[LV2] (True Release)During Attack (Can't Stack) When you use a \"Thunder Dragon\" family Magic card, draw a card.",
+    "noStack": true
    }
   ],
   "fxComplete": true
@@ -286,7 +287,9 @@
       "n": 1
      }
     ],
-    "raw": "[LV2] (True Release) (Your Attack Step) (CSOPT) When you destroy any opposing 0 BP Spirit via your Spirit effects, draw a card."
+    "raw": "[LV2] (True Release) (Your Attack Step) (CSOPT) When you destroy any opposing 0 BP Spirit via your Spirit effects, draw a card.",
+    "once": true,
+    "sameName": true
    }
   ]
  },

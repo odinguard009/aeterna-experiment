@@ -502,7 +502,6 @@
      1,
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "REFRESH_SPIRIT",

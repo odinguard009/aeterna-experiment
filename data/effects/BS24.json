@@ -124,11 +124,14 @@
        ]
       },
       "if": {
-       "hasSymbol": "green"
+       "hasSymbol": [
+        "green",
+        "green"
+       ]
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Destroy an opposing 2000 BP or less Spirit. {{Rush|Green}} (While you have Green symbols, the following effect activates next) : Exhaust an opposing non-braved Spirit. : Put a core from the Void to any of your Red Spirits."
+    "raw": "[LV1][LV2] (When Summoned) Destroy an opposing 2000 BP or less Spirit. {{Rush|Green}} (While you have Green symbols, the following effect activates next) Green: Exhaust an opposing non-braved Spirit. Green + Green: Put a core from the Void to any of your Red Spirits."
    }
   ]
  },
@@ -1754,7 +1757,10 @@
      "do": "DRAW",
      "n": 1,
      "if": {
-      "hasSymbol": "purple"
+      "hasSymbol": [
+       "purple",
+       "purple"
+      ]
      }
     }
    ]

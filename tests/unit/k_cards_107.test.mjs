@@ -70,11 +70,11 @@ test('K-1075 BS44-RV006 Attacks destroys one opposing Spirit of each cost 1/3/5/
   assert.equal(r.partial, false, JSON.stringify(r)); assert.deepEqual(r.left, [r.keep], JSON.stringify(r));
 });
 
-test('K-1076 BS44-X03 / BS46-X03 data: Flash Advent family Blade Beast, unaffected static, complete', async () => {
+test('K-1076 BS44-X03 / BS46-X03 data: Flash Advent family Blade Beast, unaffected static; BS46-X03 is partial (Advent only at the start of the Attack Step is not built)', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(() => { const a = BS.CARDS['BS44-X03'], b = BS.CARDS['BS46-X03'];
     return { a: a.contractAdvent, b: b.contractAdvent, ap: a.partial, bp: b.partial, un: a.effects.some(e => e.flag === 'UNAFFECTED') }; })()`);
-  assert.equal(r.ap, false, JSON.stringify(r)); assert.equal(r.bp, false, JSON.stringify(r)); assert.equal(r.un, true);
+  assert.equal(r.ap, false, JSON.stringify(r)); assert.equal(r.bp, true, JSON.stringify(r)); assert.equal(r.un, true);
   assert.equal(r.a.costGe, 6); assert.equal(r.b.costGe, 5); assert.equal(r.a.family, 'Blade Beast');
 });
 

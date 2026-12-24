@@ -2772,7 +2772,7 @@
    "Astroblazer",
    "Blade Beast"
   ],
-  "text": "[LV1][LV2][LV3] (When Summoned)\nPut a core from the Void to any Red-Green Dual Color Grandstone Nexus you control.\n\n[LV2][LV3] (Your Attack Step)\n(Can't Stack) When your Spirit attacks, you can set an \"Astral Dragon\"/\"Blade Beast\" family Mirage card from your Hand, without paying the cost.\n{{Rush|Red}}\n(While you have Red symbols, the following effect activate next)\n: Destroy an opposing Spirit with the highest BP.",
+  "text": "[LV1][LV2][LV3] (When Summoned)\nPut a core from the Void to any Red-Green Dual Color Grandstone Nexus you control.\n\n[LV2][LV3] (Your Attack Step)\n(Can't Stack) When your Spirit attacks, you can set an \"Astral Dragon\"/\"Blade Beast\" family Mirage card from your Hand, without paying the cost.\n{{Rush|Red}}\n(While you have Red symbols, the following effect activate next) Red + Red + Red: Destroy an opposing Spirit with the highest BP.",
   "image": "BS60 032.png",
   "block": "60",
   "saga": 13,
@@ -2839,11 +2839,15 @@
       "do": "DESTROY",
       "bpRank": "highest",
       "if": {
-       "hasSymbol": "red"
+       "hasSymbol": [
+        "red",
+        "red",
+        "red"
+       ]
       }
      }
     ],
-    "raw": "[LV2][LV3] (Your Attack Step) (Can't Stack) When your Spirit attacks, you can set an \"Astral Dragon\"/\"Blade Beast\" family Mirage card from your Hand, without paying the cost. {{Rush|Red}} (While you have Red symbols, the following effect activate next) : Destroy an opposing Spirit with the highest BP."
+    "raw": "[LV2][LV3] (Your Attack Step) (Can't Stack) When your Spirit attacks, you can set an \"Astral Dragon\"/\"Blade Beast\" family Mirage card from your Hand, without paying the cost. {{Rush|Red}} (While you have Red symbols, the following effect activate next) Red + Red + Red: Destroy an opposing Spirit with the highest BP."
    }
   ]
  },
@@ -12558,7 +12562,7 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones.",
   "rcode": "CP",
   "effects": [
@@ -12592,6 +12596,9 @@
      "oppTurn": false
     }
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -12623,7 +12630,7 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones.",
   "rcode": "CP",
   "effects": [
@@ -12653,6 +12660,9 @@
     ],
     "raw": "[LV2] (Opposing Turn) When the opponent draws outside of Draw Step, you can draw a card."
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -16913,7 +16923,7 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones.",
   "rcode": "CP",
   "effects": [
@@ -16951,6 +16961,9 @@
     ],
     "raw": "[LV2] (Your Attack Step) When your \"Zombie\" family Spirit attacks, send a core from any opposing Spirits to the Reserve."
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -21807,7 +21820,7 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones.",
   "rcode": "CP",
   "magic": {
@@ -21833,7 +21846,10 @@
      "value": 3000
     }
    }
-  }
+  },
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
  },
  {
   "id": "BS63-CX01",

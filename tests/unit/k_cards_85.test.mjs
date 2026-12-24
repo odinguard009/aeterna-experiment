@@ -703,8 +703,8 @@ test('K-992 NO_OPP_BURST locks the opponent Burst only while a matching Spirit a
 
 test('K-993 Rush burst-lock cards: BS41-RV005 and BS19-060 have the NO_BURST_BATTLE and red-gated effects', async () => {
   const { page } = await sharedBoard();
-  const r = await page.evaluate(`(() => { const sh = id => BS.CARDS[id].effects.map(e => e.trigger + ':' + (e.if ? e.if.hasSymbol : '-') + ':' + e.actions.map(a => a.do).join('+')).join('|'); return [sh('BS41-RV005'), sh('BS19-060')]; })()`);
-  assert.deepEqual(r, ['ATTACKS:-:NO_BURST_BATTLE|BLOCKS:-:NO_BURST_BATTLE|ATTACKS:red:DESTROY+BP_PLUS|BLOCKS:red:DESTROY+BP_PLUS', 'ATTACKS:-:NO_BURST_BATTLE|ATTACKS:red:DRAW'], JSON.stringify(r));
+  const r = await page.evaluate(`(() => { const sh = id => BS.CARDS[id].effects.map(e => e.trigger + ':' + (e.if ? e.if.hasSymbol : '-') + ':' + e.actions.map(a => a.do + (a.if ? '/' + a.if.hasSymbol : '') + (a.color ? '/' + a.color : '')).join('+')).join('|'); return [sh('BS41-RV005'), sh('BS19-060')]; })()`);
+  assert.deepEqual(r, ['ATTACKS:-:NO_BURST_BATTLE|BLOCKS:-:NO_BURST_BATTLE|ATTACKS:-:DESTROY/red+BP_PLUS/red,red|BLOCKS:-:DESTROY/red+BP_PLUS/red,red', 'ATTACKS:-:NO_BURST_BATTLE/white|ATTACKS:red:DRAW'], JSON.stringify(r));
 });
 
 test('K-994 NO_RETURN statics for BS06-005 (Terra Dragon) and BS42-015 (VioletCorpse, own attack step)', async () => {

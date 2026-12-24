@@ -1632,26 +1632,13 @@
     ],
     "optional": true,
     "match": {
-     "anyOf": [
-      {
-       "family": [
-        "Puppet Beast",
-        "Devotee",
-        "Concluser"
-       ],
-       "costGe": 3,
-       "type": "Spirit"
-      },
-      {
-       "family": [
-        "Puppet Beast",
-        "Devotee",
-        "Concluser"
-       ],
-       "costGe": 3,
-       "type": "Ultimate"
-      }
-     ]
+     "family": [
+      "Puppet Beast",
+      "Devotee",
+      "Concluser"
+     ],
+     "costGe": 3,
+     "type": "Spirit"
     },
     "actions": [
      {

@@ -17,7 +17,7 @@ test('K-1715 REFRESH_SPIRIT sameFamily (BS60-CP02 / BSC05-024 "Target a family")
       return L.map(s => !s.exhausted); };
     const magic = null;
     return { n: A.length, B, same: await run(A, magic), mixed: await run([A[0], A[1], B], magic), plain: await run([A[0], A[1], B], { do: 'REFRESH_SPIRIT', count: 3 }),
-      ok: BS.CARDS['BS60-CP02'].partial === false && BS.CARDS['BSC05-024'].partial === false, chk: BS.FX_ACTIONS.REFRESH_SPIRIT.chk({ sameFamily: true }) };
+      ok: BS.CARDS['BSC05-024'].partial === false, chk: BS.FX_ACTIONS.REFRESH_SPIRIT.chk({ sameFamily: true }) };
   })()`);
   const j = JSON.stringify(r);
   assert.equal(r.n, 3, j); assert.ok(r.B, j); assert.ok(r.ok, j);
@@ -840,15 +840,15 @@ test('K-1759 BS60-032: set a matching Mirage from the Hand, Rush Red destroys th
     const sp = id => BS.CARDS[id].type === 'Spirit' && !(BS.CARDS[id].effects || []).length && !BS.CARDS[id].token && BS.CARDS[id].levels.length;
     const lo = ids.find(id => sp(id) && BS.CARDS[id].levels[0].bp <= 3000), hi = ids.find(id => sp(id) && BS.CARDS[id].levels[0].bp >= 8000), red = ids.find(id => sp(id) && (BS.CARDS[id].colors || [BS.CARDS[id].symbol]).join() === 'red' && BS.CARDS[id].symbols === 1);
     if (!lo || !hi || !red || !other || !(mir('Blade Beast') || mir('Astral Dragon'))) return { ids: [lo, hi, red, other, mir('Blade Beast')] };
-    const go = async m => { ${setup} const x = BS.mkInst('BS60-032'), rd = BS.mkInst(red); x.cores = 3; rd.cores = 1; P.spirits = [x, rd]; P.mirage = null; const h = BS.mkInst(m); P.hand = [h];
+    const go = async (m, rush) => { ${setup} const x = BS.mkInst('BS60-032'), rd = BS.mkInst(red); x.cores = 3; rd.cores = 1; P.spirits = [x, rd].concat(rush ? [BS.mkInst(red), BS.mkInst(red)] : []); P.spirits.forEach(s => { s.cores = s.cores || 1; }); P.mirage = null; const h = BS.mkInst(m); P.hand = [h];
       const a = BS.mkInst(lo), b = BS.mkInst(hi); a.cores = 1; b.cores = 1; O.spirits = [a, b];
       await BS.fireFx(P, 'ALLY_ATTACKS', x, { attacker: x }); await BS.flushBursts(); return [P.mirage === h, O.spirits.includes(b), O.spirits.includes(a)]; };
     const m = BS.CARDS['BS60-032'].effects[0].actions[0].match, nx = c => ({ name: 'X', type: 'Nexus', families: ['Grandstone'], colors: c, symbol: c[0] });
-    return { ok: await go(mir('Blade Beast') || mir('Astral Dragon')), no: await go(other), rg: BS.fxMatch(nx(['red', 'green']), m), rb: BS.fxMatch(nx(['red', 'blue']), m), r: BS.fxMatch(nx(['red']), m), partial: BS.CARDS['BS60-032'].partial };
+    return { ok: await go(mir('Blade Beast') || mir('Astral Dragon'), true), no: await go(other, true), one: await go(other), rg: BS.fxMatch(nx(['red', 'green']), m), rb: BS.fxMatch(nx(['red', 'blue']), m), r: BS.fxMatch(nx(['red']), m), partial: BS.CARDS['BS60-032'].partial };
   })()`);
   const j = JSON.stringify(r);
   assert.equal(r.partial, false, j);
-  assert.deepEqual(r.ok, [true, false, true], j); assert.deepEqual(r.no, [false, false, true], j);
+  assert.deepEqual(r.ok, [true, false, true], j); assert.deepEqual(r.no, [false, false, true], j); assert.equal(r.one[1], true, j);      // Red + Red + Red
   assert.deepEqual([r.rg, r.rb, r.r], [true, false, false], j);
 });
 

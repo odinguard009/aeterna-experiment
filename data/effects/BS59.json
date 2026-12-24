@@ -22,7 +22,7 @@
       "if": {
        "hasSymbol": [
         "red",
-        "green"
+        "red"
        ]
       }
      },
@@ -30,14 +30,14 @@
       "do": "REFRESH",
       "if": {
        "hasSymbol": [
-        "red",
+        "green",
         "green"
        ],
        "firstBattle": true
       }
      }
     ],
-    "raw": "[LV2][LV3] Ultra Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects. {{Rush|Red/Green}} (While you have Red/Green symbols, the following effect activates next) : This Spirit gains +5000 BP. : If this is the first attack of your turn, this Spirit refreshes."
+    "raw": "[LV2][LV3] Ultra Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects. {{Rush|Red/Green}} (While you have Red/Green symbols, the following effect activates next) Red + Red: This Spirit gains +5000 BP. Green + Green: If this is the first attack of your turn, this Spirit refreshes."
    }
   ]
  },
@@ -416,18 +416,24 @@
       "do": "DESTROY",
       "bpLe": 12000,
       "if": {
-       "hasSymbol": "red"
+       "hasSymbol": [
+        "red",
+        "red"
+       ]
       }
      },
      {
       "do": "DESTROY",
       "bpLe": 12000,
       "if": {
-       "hasSymbol": "red"
+       "hasSymbol": [
+        "red",
+        "red"
+       ]
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) Return two opposing exhausted Spirits to the deckbottom. {{Rush|Red}} (While you have a Red symbol, the following effect activates next) : Destroy two opposing 12000 BP or less Spirits."
+    "raw": "[LV1][LV2][LV3] (When Attacks) Return two opposing exhausted Spirits to the deckbottom. {{Rush|Red}} (While you have a Red symbol, the following effect activates next) Red + Red: Destroy two opposing 12000 BP or less Spirits."
    }
   ],
   "fxComplete": true
@@ -750,7 +756,10 @@
       "n": 1,
       "to": "self",
       "if": {
-       "hasSymbol": "green"
+       "hasSymbol": [
+        "green",
+        "green"
+       ]
       }
      }
     ]
@@ -774,7 +783,10 @@
       "n": 1,
       "to": "self",
       "if": {
-       "hasSymbol": "green"
+       "hasSymbol": [
+        "green",
+        "green"
+       ]
       }
      }
     ]
@@ -1186,7 +1198,7 @@
  },
  {
   "id": "BS59-CP03",
-  "fxComplete": true,
+  "fxComplete": false,
   "effects": [
    {
     "trigger": "ATTACKS",
@@ -1247,6 +1259,9 @@
   ],
   "mechanics": [
    "Rush"
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {

@@ -1722,11 +1722,15 @@
       "do": "DESTROY",
       "bpRank": "highest",
       "if": {
-       "hasSymbol": "red"
+       "hasSymbol": [
+        "red",
+        "red",
+        "red"
+       ]
       }
      }
     ],
-    "raw": "[LV2][LV3] (Your Attack Step) (Can't Stack) When your Spirit attacks, you can set an \"Astral Dragon\"/\"Blade Beast\" family Mirage card from your Hand, without paying the cost. {{Rush|Red}} (While you have Red symbols, the following effect activate next) : Destroy an opposing Spirit with the highest BP."
+    "raw": "[LV2][LV3] (Your Attack Step) (Can't Stack) When your Spirit attacks, you can set an \"Astral Dragon\"/\"Blade Beast\" family Mirage card from your Hand, without paying the cost. {{Rush|Red}} (While you have Red symbols, the following effect activate next) Red + Red + Red: Destroy an opposing Spirit with the highest BP."
    }
   ]
  },
@@ -4708,7 +4712,7 @@
  },
  {
   "id": "BS60-CP01",
-  "fxComplete": true,
+  "fxComplete": false,
   "magic": {
    "timing": [
     "FLASH"
@@ -4720,11 +4724,14 @@
      "do": "DISCARD_ANY_CORES"
     }
    ]
-  }
+  },
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
  },
  {
   "id": "BS60-CP02",
-  "fxComplete": true,
+  "fxComplete": false,
   "magic": {
    "timing": [
     "FLASH"
@@ -4738,11 +4745,14 @@
      "sameFamily": true
     }
    ]
-  }
+  },
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
  },
  {
   "id": "BS60-CP03",
-  "fxComplete": true,
+  "fxComplete": false,
   "magic": {
    "timing": [
     "FLASH"
@@ -4754,7 +4764,10 @@
      "do": "LIFE_CAP_ALL"
     }
    ]
-  }
+  },
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
  },
  {
   "id": "BS60-CX03",

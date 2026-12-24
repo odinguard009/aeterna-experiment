@@ -516,12 +516,15 @@
       "do": "REFRESH_SPIRIT",
       "self": true,
       "if": {
-       "hasSymbol": "green",
+       "hasSymbol": [
+        "green",
+        "green"
+       ],
        "firstAttack": true
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) By destroying an opposing Cost 2/4 Spirit, put a core from the Void to this Spirit. {{Rush|Green}} (While you have Green symbols, the following effect activates next) : If this was the first attack of your turn, this Spirit refreshes."
+    "raw": "[LV1][LV2][LV3] (When Attacks) By destroying an opposing Cost 2/4 Spirit, put a core from the Void to this Spirit. {{Rush|Green}} (While you have Green symbols, the following effect activates next) Green + Green: If this was the first attack of your turn, this Spirit refreshes."
    }
   ]
  },
@@ -580,11 +583,14 @@
       "kind": "spirit",
       "exhaustedOnly": true,
       "if": {
-       "hasSymbol": "green"
+       "hasSymbol": [
+        "green",
+        "green"
+       ]
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Destroy an opposing Cost 5 or less Spirit. {{Rush|Green}} (While you have Green symbols, the following effects activate next) : Put a core from the Void to this Spirit. : Return an opposing exhausted Spirit to the deckbottom."
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Destroy an opposing Cost 5 or less Spirit. {{Rush|Green}} (While you have Green symbols, the following effects activate next) Green: Put a core from the Void to this Spirit. Green + Green: Return an opposing exhausted Spirit to the deckbottom."
    },
    {
     "trigger": "ATTACKS",
@@ -612,7 +618,10 @@
       "kind": "spirit",
       "exhaustedOnly": true,
       "if": {
-       "hasSymbol": "green"
+       "hasSymbol": [
+        "green",
+        "green"
+       ]
       }
      }
     ]

@@ -936,7 +936,7 @@
     "lv": [
      1,
      2,
-     2
+     3
     ],
     "actions": [
      {
@@ -948,7 +948,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2][LV2] (When Attacks) For each \"Arcana\"-named Spirit you control, this Spirit gains +1000 BP."
+    "raw": "[LV1][LV2][LV3] (When Attacks) For each \"Arcana\"-named Spirit you control, this Spirit gains +1000 BP."
    },
    {
     "trigger": "ATTACKS",

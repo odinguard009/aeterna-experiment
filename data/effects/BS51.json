@@ -1466,7 +1466,11 @@
     "match": {
      "anyOf": [
       {
-       "costGe": 3
+       "costGe": 3,
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
+       ]
       },
       {
        "type": "Ultimate"

@@ -1,7 +1,7 @@
 [
  {
   "id": "SD65-RV001",
-  "fxComplete": true,
+  "fxComplete": false,
   "effects": [
    {
     "trigger": "SUMMONED",
@@ -33,11 +33,14 @@
   ],
   "summonIf": {
    "lifeGe": 2
-  }
+  },
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
  },
  {
   "id": "SD65-RV002",
-  "fxComplete": true,
+  "fxComplete": false,
   "magic": {
    "timing": [
     "MAIN",
@@ -73,7 +76,10 @@
      "value": 2000
     }
    }
-  }
+  },
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
  },
  {
   "id": "SD65-RV003",

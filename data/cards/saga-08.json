@@ -10973,7 +10973,7 @@
    "Shellman",
    "Parasite"
   ],
-  "text": "[LV1][LV2] (When Attacks/Blocks)\nThe opponent can't activate their Bursts.\n{{Rush|Red}}\n(While you have Red symbols, the following effects activate next)\n: Destroy an opposing Spirit with a BP equal or inferior to this Spirit's.\n: This Spirit gains +10000 BP.",
+  "text": "[LV1][LV2] (When Attacks/Blocks)\nThe opponent can't activate their Bursts.\n{{Rush|Red}}\n(While you have Red symbols, the following effects activate next) Red: Destroy an opposing Spirit with a BP equal or inferior to this Spirit's. Red + Red: This Spirit gains +10000 BP.",
   "image": "The Yojinbo Antman.jpg",
   "block": "41",
   "saga": 8,
@@ -10998,7 +10998,7 @@
       "do": "NO_BURST_BATTLE"
      }
     ],
-    "raw": "[LV1][LV2] (When Attacks/Blocks) The opponent can't activate their Bursts. {{Rush|Red}} (While you have Red symbols, the following effects activate next) : Destroy an opposing Spirit with a BP equal or inferior to this Spirit's. : This Spirit gains +10000 BP."
+    "raw": "[LV1][LV2] (When Attacks/Blocks) The opponent can't activate their Bursts. {{Rush|Red}} (While you have Red symbols, the following effects activate next) Red: Destroy an opposing Spirit with a BP equal or inferior to this Spirit's. Red + Red: This Spirit gains +10000 BP."
    },
    {
     "trigger": "BLOCKS",
@@ -11018,21 +11018,27 @@
      1,
      2
     ],
-    "if": {
-     "hasSymbol": "red"
-    },
     "actions": [
      {
       "do": "DESTROY",
-      "bpLeSelf": true
+      "bpLeSelf": true,
+      "if": {
+       "hasSymbol": "red"
+      }
      },
      {
       "do": "BP_PLUS",
       "n": 10000,
-      "to": "self"
+      "to": "self",
+      "if": {
+       "hasSymbol": [
+        "red",
+        "red"
+       ]
+      }
      }
     ],
-    "raw": "[LV1][LV2] (When Attacks/Blocks) The opponent can't activate their Bursts. {{Rush|Red}} (While you have Red symbols, the following effects activate next) : Destroy an opposing Spirit with a BP equal or inferior to this Spirit's. : This Spirit gains +10000 BP."
+    "raw": "[LV1][LV2] (When Attacks/Blocks) The opponent can't activate their Bursts. {{Rush|Red}} (While you have Red symbols, the following effects activate next) Red: Destroy an opposing Spirit with a BP equal or inferior to this Spirit's. Red + Red: This Spirit gains +10000 BP."
    },
    {
     "trigger": "BLOCKS",
@@ -11040,18 +11046,24 @@
      1,
      2
     ],
-    "if": {
-     "hasSymbol": "red"
-    },
     "actions": [
      {
       "do": "DESTROY",
-      "bpLeSelf": true
+      "bpLeSelf": true,
+      "if": {
+       "hasSymbol": "red"
+      }
      },
      {
       "do": "BP_PLUS",
       "n": 10000,
-      "to": "self"
+      "to": "self",
+      "if": {
+       "hasSymbol": [
+        "red",
+        "red"
+       ]
+      }
      }
     ]
    }

@@ -371,11 +371,14 @@
       "do": "DESTROY",
       "bpLe": 4000,
       "if": {
-       "hasSymbol": "red"
+       "hasSymbol": [
+        "red",
+        "red"
+       ]
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to any Red Spirit you control. {{Rush|Red}} (While you have a Red symbol, the following effect activates next) : Destroy an opposing Nexus. : Destroy an opposing 4000 BP or less Spirit."
+    "raw": "[LV1][LV2] (When Summoned) Put a core from the Void to any Red Spirit you control. {{Rush|Red}} (While you have a Red symbol, the following effect activates next) Red: Destroy an opposing Nexus. Red + Red: Destroy an opposing 4000 BP or less Spirit."
    }
   ],
   "fxComplete": true

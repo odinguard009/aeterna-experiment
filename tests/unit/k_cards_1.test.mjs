@@ -192,11 +192,11 @@ test('K-110 EXHAUSTED_FX: X09 exhausts (then heavy exhausts) an opposing Spirit;
   const r = await page.evaluate(`(async () => { ${SETUP}
     const x9 = BS.mkInst('26RBS02-X09'), gr = BS.mkInst('26RBS02-037'), em = BS.mkInst('26RBS02-X07'); for (const s of [x9, gr, em]) { s.cores = 6; P.spirits.push(s); }
     const v = BS.mkInst('26RBS01-001'); v.cores = 1; v.exhausted = false; O.spirits.push(v);
-    const t0 = P.trashCores.n; G.active = P.key; G.turnNo = G.turnNo || 1;
-    await BS.fireFx(P, 'ATTACKS', x9, { attacker: x9 });
-    return [!!v.exhausted, !!v.heavy, P.trashCores.n - t0, [x9, gr, em].reduce((s, i) => s + (i.bpMod || 0), 0)]; })()`);
+    const t0 = P.trashCores.n; G.active = P.key; G.step = 5; G.battleNo = 3; G.attacker = x9; G.turnNo = G.turnNo || 1; const bp = () => [x9, gr, em].reduce((s, i) => s + BS.bpOf(i), 0), b0 = bp();
+    await BS.fireFx(P, 'ATTACKS', x9, { attacker: x9 }); const up = bp() - b0; G.battleNo = 4;
+    return [!!v.exhausted, !!v.heavy, P.trashCores.n - t0, up, bp() - b0]; })()`);
   assert.deepEqual(r.slice(0, 3), [true, true, 1], JSON.stringify(r));
-  assert.ok(r[3] >= 2000, JSON.stringify(r));
+  assert.ok(r[3] >= 2000 && r[4] === 0, JSON.stringify(r));      // "during this battle"
 });
 
 test('K-111 26RBS02-078 Great Shield of Bubbles: green Floodragon Life hit heavy-exhausts an exhausted Cost 5- Spirit; LV2 returns Rapid Ripper from the Trash when a Spirit effect exhausts', async () => {

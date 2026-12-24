@@ -9958,7 +9958,7 @@
    "Astroblazer",
    "Evil Shadow"
   ],
-  "text": "[LV1][LV2] (When Summoned)\nDraw a card.\n{{Rush|White}}\n(While you have White symbols, the following effect activates next)\n: For each two cards in the opposing Hand, put a core from the Void to this Spirit. This Rush can only be used once per turn.\n\n[LV2] (When Attacks)\nDestroy an opposing Spirit with two cores or less on it.",
+  "text": "[LV1][LV2] (When Summoned)\nDraw a card.\n{{Rush|White}}\n(While you have White symbols, the following effect activates next) White + White: For each two cards in the opposing Hand, put a core from the Void to this Spirit. This Rush can only be used once per turn.\n\n[LV2] (When Attacks)\nDestroy an opposing Spirit with two cores or less on it.",
   "image": null,
   "block": "58",
   "saga": 12,
@@ -9978,7 +9978,7 @@
       "n": 1
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Draw a card. {{Rush|White}} (While you have White symbols, the following effect activates next) : For each two cards in the opposing Hand, put a core from the Void to this Spirit. This Rush can only be used once per turn."
+    "raw": "[LV1][LV2] (When Summoned) Draw a card. {{Rush|White}} (While you have White symbols, the following effect activates next) White + White: For each two cards in the opposing Hand, put a core from the Void to this Spirit. This Rush can only be used once per turn."
    },
    {
     "trigger": "SUMMONED",
@@ -9994,11 +9994,14 @@
       "to": "self",
       "perOppHandPairs": true,
       "if": {
-       "hasSymbol": "white"
+       "hasSymbol": [
+        "white",
+        "white"
+       ]
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Draw a card. {{Rush|White}} (While you have White symbols, the following effect activates next) : For each two cards in the opposing Hand, put a core from the Void to this Spirit. This Rush can only be used once per turn."
+    "raw": "[LV1][LV2] (When Summoned) Draw a card. {{Rush|White}} (While you have White symbols, the following effect activates next) White + White: For each two cards in the opposing Hand, put a core from the Void to this Spirit. This Rush can only be used once per turn."
    },
    {
     "trigger": "ATTACKS",
@@ -10506,7 +10509,7 @@
    "Proximate",
    "Blade Beast"
   ],
-  "text": "[LV1][LV2] (When Attacks)\nBanish up to five cards from your Trash or the opposing Trash.\n{{Rush|Red}}\n(While you have a Red symbol, the following effect activate next)\n: Draw a card.\n: Destroy an opposing Nexus.",
+  "text": "[LV1][LV2] (When Attacks)\nBanish up to five cards from your Trash or the opposing Trash.\n{{Rush|Red}}\n(While you have a Red symbol, the following effect activate next) Red: Draw a card. Red + Red: Destroy an opposing Nexus.",
   "image": "BS58 024 - Copia.png",
   "block": "58",
   "saga": 12,
@@ -10542,11 +10545,14 @@
       "do": "DESTROY",
       "nexus": true,
       "if": {
-       "hasSymbol": "red"
+       "hasSymbol": [
+        "red",
+        "red"
+       ]
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Attacks) Banish up to five cards from your Trash or the opposing Trash. {{Rush|Red}} (While you have a Red symbol, the following effect activate next) : Draw a card. : Destroy an opposing Nexus."
+    "raw": "[LV1][LV2] (When Attacks) Banish up to five cards from your Trash or the opposing Trash. {{Rush|Red}} (While you have a Red symbol, the following effect activate next) Red: Draw a card. Red + Red: Destroy an opposing Nexus."
    }
   ]
  },
@@ -13293,7 +13299,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "Flash\nReturn an opposing Spirit/Nexus to the Hand.\n{{Rush|Purple}}\n(While you have Purple symbols, the following effects activates next)\n: Draw a card.\n: Destroy an opposing Ultimate with three cores or more on it.",
+  "text": "Flash\nReturn an opposing Spirit/Nexus to the Hand.\n{{Rush|Purple}}\n(While you have Purple symbols, the following effects activates next) Purple: Draw a card. Purple + Purple: Destroy an opposing Ultimate with three cores or more on it.",
   "image": "BS58 079.png",
   "block": "58",
   "saga": 12,
@@ -13329,7 +13335,10 @@
      "ultimate": true,
      "ultCoresGe": 3,
      "if": {
-      "hasSymbol": "purple"
+      "hasSymbol": [
+       "purple",
+       "purple"
+      ]
      }
     }
    ]
@@ -14558,7 +14567,7 @@
    "Proximate",
    "Astral Dragon"
   ],
-  "text": "[LV2][LV3] Ultra Clash (When Attacks)\nOpposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects.\n{{Rush|Red/Green}}\n(While you have Red/Green symbols, the following effect activates next)\n: This Spirit gains +5000 BP.\n: If this is the first attack of your turn, this Spirit refreshes.",
+  "text": "[LV2][LV3] Ultra Clash (When Attacks)\nOpposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects.\n{{Rush|Red/Green}}\n(While you have Red/Green symbols, the following effect activates next) Red + Red: This Spirit gains +5000 BP. Green + Green: If this is the first attack of your turn, this Spirit refreshes.",
   "image": "BS59 001.png",
   "block": "59",
   "saga": 12,
@@ -14588,7 +14597,7 @@
       "if": {
        "hasSymbol": [
         "red",
-        "green"
+        "red"
        ]
       }
      },
@@ -14596,14 +14605,14 @@
       "do": "REFRESH",
       "if": {
        "hasSymbol": [
-        "red",
+        "green",
         "green"
        ],
        "firstBattle": true
       }
      }
     ],
-    "raw": "[LV2][LV3] Ultra Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects. {{Rush|Red/Green}} (While you have Red/Green symbols, the following effect activates next) : This Spirit gains +5000 BP. : If this is the first attack of your turn, this Spirit refreshes."
+    "raw": "[LV2][LV3] Ultra Clash (When Attacks) Opposing Spirits/Ultimates must block if possible. This effect can't be prevented by opposing effects. {{Rush|Red/Green}} (While you have Red/Green symbols, the following effect activates next) Red + Red: This Spirit gains +5000 BP. Green + Green: If this is the first attack of your turn, this Spirit refreshes."
    }
   ]
  },
@@ -15811,7 +15820,7 @@
    "Astroblazer",
    "Blade Beast"
   ],
-  "text": "Main - {{Accel|Cost 3 ( (Green Core))}}\nPut a core from the Void to your Reserve. After this effect resolves, put this card face-up onto your Removed Zone.\n\n[LV1][LV2][LV3] (When Attacks)\nReturn two opposing exhausted Spirits to the deckbottom.\n{{Rush|Red}}\n(While you have a Red symbol, the following effect activates next)\n: Destroy two opposing 12000 BP or less Spirits.",
+  "text": "Main - {{Accel|Cost 3 ( (Green Core))}}\nPut a core from the Void to your Reserve. After this effect resolves, put this card face-up onto your Removed Zone.\n\n[LV1][LV2][LV3] (When Attacks)\nReturn two opposing exhausted Spirits to the deckbottom.\n{{Rush|Red}}\n(While you have a Red symbol, the following effect activates next) Red + Red: Destroy two opposing 12000 BP or less Spirits.",
   "image": "BS59 026.png",
   "block": "59",
   "saga": 12,
@@ -15860,18 +15869,24 @@
       "do": "DESTROY",
       "bpLe": 12000,
       "if": {
-       "hasSymbol": "red"
+       "hasSymbol": [
+        "red",
+        "red"
+       ]
       }
      },
      {
       "do": "DESTROY",
       "bpLe": 12000,
       "if": {
-       "hasSymbol": "red"
+       "hasSymbol": [
+        "red",
+        "red"
+       ]
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) Return two opposing exhausted Spirits to the deckbottom. {{Rush|Red}} (While you have a Red symbol, the following effect activates next) : Destroy two opposing 12000 BP or less Spirits."
+    "raw": "[LV1][LV2][LV3] (When Attacks) Return two opposing exhausted Spirits to the deckbottom. {{Rush|Red}} (While you have a Red symbol, the following effect activates next) Red + Red: Destroy two opposing 12000 BP or less Spirits."
    }
   ],
   "fxComplete": true,
@@ -16864,7 +16879,7 @@
    "Proximate",
    "Hunter Beast"
   ],
-  "text": "[LV1][LV2][LV3][LV4] (When Summoned/Attacks)\nDuring this turn, give an opposing Spirit -3000 BP, and destroy it when its BP is brought to 0.\n{{Rush|Green}}\n(While you have Green symbols, the following effect activates next)\n: Put a core from the Void to this Spirit.",
+  "text": "[LV1][LV2][LV3][LV4] (When Summoned/Attacks)\nDuring this turn, give an opposing Spirit -3000 BP, and destroy it when its BP is brought to 0.\n{{Rush|Green}}\n(While you have Green symbols, the following effect activates next) Green + Green: Put a core from the Void to this Spirit.",
   "image": "BS59 045.png",
   "block": "59",
   "saga": 12,
@@ -16897,7 +16912,10 @@
       "n": 1,
       "to": "self",
       "if": {
-       "hasSymbol": "green"
+       "hasSymbol": [
+        "green",
+        "green"
+       ]
       }
      }
     ]
@@ -16921,7 +16939,10 @@
       "n": 1,
       "to": "self",
       "if": {
-       "hasSymbol": "green"
+       "hasSymbol": [
+        "green",
+        "green"
+       ]
       }
      }
     ]
@@ -18372,7 +18393,7 @@
   "bicon": [
    "8"
   ],
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones.",
   "rcode": "CP",
   "effects": [
@@ -18435,6 +18456,9 @@
   ],
   "mechanics": [
    "Rush"
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {

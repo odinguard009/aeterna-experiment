@@ -9,7 +9,7 @@ after(closeBrowser);
 const V = JSON.parse(readFileSync(new URL('../../data/index/art-variants.json', import.meta.url), 'utf8'));
 
 test('AA01 the audit tool finds no data errors in the alt-art index', () => {
-  const out = execFileSync('python3', ['tools/audit_alt_art.py', '--check'], { cwd: new URL('../../', import.meta.url).pathname }).toString();
+  const out = execFileSync('python3', ['tools/audit_alt_art.py', '--check'], { cwd: new URL('../../', import.meta.url) }).toString();
   assert.match(out, /errors=0/);
 });
 

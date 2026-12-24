@@ -286,10 +286,7 @@
       "do": "DESTROY",
       "nexus": true,
       "if": {
-       "hasSymbol": [
-        "red",
-        "yellow"
-       ]
+       "hasSymbol": "red"
       }
      },
      {
@@ -298,14 +295,11 @@
        1
       ],
       "if": {
-       "hasSymbol": [
-        "red",
-        "yellow"
-       ]
+       "hasSymbol": "yellow"
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) This Spirit gains +5000 BP {{Rush|Red/Yellow}} (While you have a Red/Yellow symbol, the following effect activates next) : Destroy an opposing Nexus. : This Spirit can't be blocked by opposing LV1 Spirits."
+    "raw": "[LV1][LV2][LV3] (When Attacks) This Spirit gains +5000 BP {{Rush|Red/Yellow}} (While you have a Red/Yellow symbol, the following effect activates next) Red: Destroy an opposing Nexus. Yellow: This Spirit can't be blocked by opposing LV1 Spirits."
    }
   ],
   "fxComplete": true
@@ -572,11 +566,14 @@
       "do": "VOID_TO_RESERVE",
       "n": 2,
       "if": {
-       "hasSymbol": "green"
+       "hasSymbol": [
+        "green",
+        "green"
+       ]
       }
      }
     ],
-    "raw": "[LV2][LV3] (When Destroyed by the Opponent) Draw a card. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) : Put two cores from the Void to your Reserve."
+    "raw": "[LV2][LV3] (When Destroyed by the Opponent) Draw a card. {{Rush|Green}} (While you have a Green symbol, the following effect activates next) Green + Green: Put two cores from the Void to your Reserve."
    }
   ],
   "fxComplete": true
@@ -600,8 +597,7 @@
     "trigger": "STATIC",
     "lv": [
      1,
-     2,
-     3
+     2
     ],
     "flag": "EXTRA_SYMBOL",
     "color": "white",

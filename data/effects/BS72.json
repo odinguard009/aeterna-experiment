@@ -245,7 +245,6 @@
     "lv": [
      2
     ],
-    "optional": true,
     "actions": [
      {
       "do": "CORE_TO_NEXUS",
@@ -845,7 +844,8 @@
       }
      }
     ],
-    "raw": "[LV2] (Your Main Step) (Once per Turn: Same Name) You can exhaust one of your \"Contractor Nuadha\" Grandwalker Nexuses. When you've done so, you can summon from your Trash a \"Scalostle\" family Brave card with a cost equal or inferior to your number of counters without paying the cost, directly braving it to your Spirit/Grandwalker Nexus."
+    "raw": "[LV2] (Your Main Step) (Once per Turn: Same Name) You can exhaust one of your \"Contractor Nuadha\" Grandwalker Nexuses. When you've done so, you can summon from your Trash a \"Scalostle\" family Brave card with a cost equal or inferior to your number of counters without paying the cost, directly braving it to your Spirit/Grandwalker Nexus.",
+    "once": true
    }
   ]
  },
@@ -1560,15 +1560,6 @@
        ],
        "costGe": 3,
        "type": "Spirit"
-      },
-      {
-       "family": [
-        "Darkling",
-        "Primordial",
-        "Concluser"
-       ],
-       "costGe": 3,
-       "type": "Ultimate"
       },
       {
        "family": [

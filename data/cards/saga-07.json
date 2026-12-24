@@ -2521,7 +2521,7 @@
   "families": [
    "Drifting Spirit"
   ],
-  "text": "[LV1][LV2] {{Meal|Cost 6 or less}} (When Summoned)\nYou can reveal two cards from your decktop. Among them, you can summon one Cost 6 or less \"Drifting Spirit\" family Spirit card, without paying the cost. Discard any unsummoned or remaining cards.",
+  "text": "[LV1][LV2][LV3] {{Meal|Cost 6 or less}} (When Summoned)\nYou can reveal two cards from your decktop. Among them, you can summon one Cost 6 or less \"Drifting Spirit\" family Spirit card, without paying the cost. Discard any unsummoned or remaining cards.",
   "image": "BS35-050 (Fixed).png",
   "block": "35",
   "saga": 7,
@@ -2536,7 +2536,8 @@
     "trigger": "SUMMONED",
     "lv": [
      1,
-     2
+     2,
+     3
     ],
     "optional": true,
     "actions": [
@@ -2554,7 +2555,7 @@
       "rest": "trash"
      }
     ],
-    "raw": "[LV1][LV2] {{Meal|Cost 6 or less}} (When Summoned) You can reveal two cards from your decktop. Among them, you can summon one Cost 6 or less \"Drifting Spirit\" family Spirit card, without paying the cost. Discard any unsummoned or remaining cards."
+    "raw": "[LV1][LV2][LV3] {{Meal|Cost 6 or less}} (When Summoned) You can reveal two cards from your decktop. Among them, you can summon one Cost 6 or less \"Drifting Spirit\" family Spirit card, without paying the cost. Discard any unsummoned or remaining cards."
    }
   ]
  },
@@ -3657,7 +3658,7 @@
   "image": "BS35-074 (Fixed).jpg",
   "block": "35",
   "saga": 7,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image.",
   "rcode": "C",
   "effects": [
@@ -3675,6 +3676,9 @@
      2
     ]
    }
+  ],
+  "residual": [
+   "LV2: \"When your Life is reduced, send the (Soul Core) from your Trash to any of your War Dragon family Spirits\" is not built"
   ]
  },
  {
@@ -13939,7 +13943,7 @@
   "families": [
    "Evil Shadow"
   ],
-  "text": "[LV1][LV2][LV3] (When Summoned)\nSend a core from any opposing Spirits to the Reserve. If you control any Ultimate, instead, send three cores from an opposing Spirit to their Reserve.",
+  "text": "[LV1][LV2] (When Summoned)\nSend a core from any opposing Spirits to the Reserve. If you control any Ultimate, instead, send three cores from an opposing Spirit to their Reserve.",
   "image": "BS38-013.jpg",
   "block": "38",
   "saga": 7,
@@ -13976,7 +13980,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned) Send a core from any opposing Spirits to the Reserve. If you control any Ultimate, instead, send three cores from an opposing Spirit to their Reserve."
+    "raw": "[LV1][LV2] (When Summoned) Send a core from any opposing Spirits to the Reserve. If you control any Ultimate, instead, send three cores from an opposing Spirit to their Reserve."
    }
   ],
   "fxComplete": true,
@@ -21674,7 +21678,7 @@
    "Fusion Beast",
    "Blade Beast"
   ],
-  "text": "[LV1][LV2][LV3] (When Attacks)\nBy destroying an opposing Cost 2/4 Spirit, put a core from the Void to this Spirit.\n{{Rush|Green}}\n(While you have Green symbols, the following effect activates next)\n: If this was the first attack of your turn, this Spirit refreshes.",
+  "text": "[LV1][LV2][LV3] (When Attacks)\nBy destroying an opposing Cost 2/4 Spirit, put a core from the Void to this Spirit.\n{{Rush|Green}}\n(While you have Green symbols, the following effect activates next) Green + Green: If this was the first attack of your turn, this Spirit refreshes.",
   "image": "BS39-043.jpg",
   "block": "39",
   "saga": 7,
@@ -21712,12 +21716,15 @@
       "do": "REFRESH_SPIRIT",
       "self": true,
       "if": {
-       "hasSymbol": "green",
+       "hasSymbol": [
+        "green",
+        "green"
+       ],
        "firstAttack": true
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) By destroying an opposing Cost 2/4 Spirit, put a core from the Void to this Spirit. {{Rush|Green}} (While you have Green symbols, the following effect activates next) : If this was the first attack of your turn, this Spirit refreshes."
+    "raw": "[LV1][LV2][LV3] (When Attacks) By destroying an opposing Cost 2/4 Spirit, put a core from the Void to this Spirit. {{Rush|Green}} (While you have Green symbols, the following effect activates next) Green + Green: If this was the first attack of your turn, this Spirit refreshes."
    }
   ]
  },
@@ -21839,7 +21846,7 @@
    "Fusion Beast",
    "Blade Beast"
   ],
-  "text": "[LV1][LV2][LV3] (When Summoned/Attacks)\nDestroy an opposing Cost 5 or less Spirit.\n{{Rush|Green}}\n(While you have Green symbols, the following effects activate next)\n: Put a core from the Void to this Spirit.\n: Return an opposing exhausted Spirit to the deckbottom.\n\n[LV2][LV3]\nThis Spirit's color and symbol are also treated as Green.",
+  "text": "[LV1][LV2][LV3] (When Summoned/Attacks)\nDestroy an opposing Cost 5 or less Spirit.\n{{Rush|Green}}\n(While you have Green symbols, the following effects activate next) Green: Put a core from the Void to this Spirit. Green + Green: Return an opposing exhausted Spirit to the deckbottom.\n\n[LV2][LV3]\nThis Spirit's color and symbol are also treated as Green.",
   "image": "BS39-046.jpg",
   "block": "39",
   "saga": 7,
@@ -21876,11 +21883,14 @@
       "kind": "spirit",
       "exhaustedOnly": true,
       "if": {
-       "hasSymbol": "green"
+       "hasSymbol": [
+        "green",
+        "green"
+       ]
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Destroy an opposing Cost 5 or less Spirit. {{Rush|Green}} (While you have Green symbols, the following effects activate next) : Put a core from the Void to this Spirit. : Return an opposing exhausted Spirit to the deckbottom."
+    "raw": "[LV1][LV2][LV3] (When Summoned/Attacks) Destroy an opposing Cost 5 or less Spirit. {{Rush|Green}} (While you have Green symbols, the following effects activate next) Green: Put a core from the Void to this Spirit. Green + Green: Return an opposing exhausted Spirit to the deckbottom."
    },
    {
     "trigger": "ATTACKS",
@@ -21908,7 +21918,10 @@
       "kind": "spirit",
       "exhaustedOnly": true,
       "if": {
-       "hasSymbol": "green"
+       "hasSymbol": [
+        "green",
+        "green"
+       ]
       }
      }
     ]

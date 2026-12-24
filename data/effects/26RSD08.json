@@ -36,7 +36,6 @@
      1,
      2
     ],
-    "optional": true,
     "if": {
      "ctrl": {
       "type": "Spirit",
@@ -64,7 +63,6 @@
      2
     ],
     "self": true,
-    "optional": true,
     "if": {
      "lifeLe": 2
     },

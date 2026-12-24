@@ -2879,7 +2879,8 @@
     ],
     "actions": [
      {
-      "do": "NO_BURST_BATTLE"
+      "do": "NO_BURST_BATTLE",
+      "color": "white"
      }
     ],
     "raw": "[LV1][LV2] (When Attacks) The opponent can't activate their White Burst. {{Rush|Red}} (While you have a Red symbol, the following effect activates next) : Draw a card."
@@ -10207,7 +10208,7 @@
    "Fencer",
    "Zombie"
   ],
-  "text": "[LV1][LV2][LV3] (When Summoned)\nDraw a card.\n\nWhen Braved [LV2][LV3] (When Brave Attacks)\nDestroy an opposing exhausted Spirit.\n{{Rush|White/Yellow}}\n(While you have a White/Yellow symbol, the following effect activates next)\n: Return an opposing Cost 5 or less Spirit to the Hand.\n: This Spirit can't be blocked by opposing LV1/LV2 Spirits.",
+  "text": "[LV1][LV2][LV3] (When Summoned)\nDraw a card.\n\nWhen Braved [LV2][LV3] (When Brave Attacks)\nDestroy an opposing exhausted Spirit.\n{{Rush|White/Yellow}}\n(While you have a White/Yellow symbol, the following effect activates next) White: Return an opposing Cost 5 or less Spirit to the Hand. Yellow: This Spirit can't be blocked by opposing LV1/LV2 Spirits.",
   "image": "BS21-015.jpg",
   "block": "21",
   "saga": 4,
@@ -10247,10 +10248,7 @@
       "kind": "spirit",
       "costLe": 5,
       "if": {
-       "hasSymbol": [
-        "white",
-        "yellow"
-       ]
+       "hasSymbol": "white"
       }
      },
      {
@@ -10260,15 +10258,12 @@
        2
       ],
       "if": {
-       "hasSymbol": [
-        "white",
-        "yellow"
-       ]
+       "hasSymbol": "yellow"
       }
      }
     ],
     "braved": true,
-    "raw": "When Braved [LV2][LV3] (When Brave Attacks) Destroy an opposing exhausted Spirit. {{Rush|White/Yellow}} (While you have a White/Yellow symbol, the following effect activates next) : Return an opposing Cost 5 or less Spirit to the Hand. : This Spirit can't be blocked by opposing LV1/LV2 Spirits."
+    "raw": "When Braved [LV2][LV3] (When Brave Attacks) Destroy an opposing exhausted Spirit. {{Rush|White/Yellow}} (While you have a White/Yellow symbol, the following effect activates next) White: Return an opposing Cost 5 or less Spirit to the Hand. Yellow: This Spirit can't be blocked by opposing LV1/LV2 Spirits."
    }
   ],
   "fxComplete": true,
@@ -11728,7 +11723,7 @@
   "families": [
    "Imaginary Beast"
   ],
-  "text": "[LV1][LV2] (When Blocks)\nReturn a Yellow Magic card from your Trash to the Hand.\n{{Rush|Green/White}}\n(While you have Green/White symbols, the following effects activate next)\n: Put a core from the Void to this Spirit.\n: Return an opposing 4000 BP or less Spirit to the Hand.",
+  "text": "[LV1][LV2] (When Blocks)\nReturn a Yellow Magic card from your Trash to the Hand.\n{{Rush|Green/White}}\n(While you have Green/White symbols, the following effects activate next) Green: Put a core from the Void to this Spirit. White: Return an opposing 4000 BP or less Spirit to the Hand.",
   "image": "BS21-044.jpg",
   "block": "21",
   "saga": 4,
@@ -11759,10 +11754,7 @@
       "do": "VOID_TO_SELF",
       "n": 1,
       "if": {
-       "hasSymbol": [
-        "green",
-        "white"
-       ]
+       "hasSymbol": "green"
       }
      },
      {
@@ -11771,14 +11763,11 @@
       "kind": "spirit",
       "bpLe": 4000,
       "if": {
-       "hasSymbol": [
-        "green",
-        "white"
-       ]
+       "hasSymbol": "white"
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Blocks) Return a Yellow Magic card from your Trash to the Hand. {{Rush|Green/White}} (While you have Green/White symbols, the following effects activate next) : Put a core from the Void to this Spirit. : Return an opposing 4000 BP or less Spirit to the Hand."
+    "raw": "[LV1][LV2] (When Blocks) Return a Yellow Magic card from your Trash to the Hand. {{Rush|Green/White}} (While you have Green/White symbols, the following effects activate next) Green: Put a core from the Void to this Spirit. White: Return an opposing 4000 BP or less Spirit to the Hand."
    }
   ]
  },
@@ -12062,7 +12051,7 @@
   "families": [
    "Fusion Beast"
   ],
-  "text": "[LV1][LV2] (When Summoned)\nDestroy an opposing Cost 3 Spirit.\n{{Rush|Red/Purple}}\n(While you have a Red/Purple symbol, the following effect activates next)\n: Destroy an opposing Nexus.\n: Draw a card.",
+  "text": "[LV1][LV2] (When Summoned)\nDestroy an opposing Cost 3 Spirit.\n{{Rush|Red/Purple}}\n(While you have a Red/Purple symbol, the following effect activates next) Red: Destroy an opposing Nexus. Purple: Draw a card.",
   "image": "BS21-050.jpg",
   "block": "21",
   "saga": 4,
@@ -12087,24 +12076,18 @@
       "do": "DESTROY",
       "nexus": true,
       "if": {
-       "hasSymbol": [
-        "red",
-        "purple"
-       ]
+       "hasSymbol": "red"
       }
      },
      {
       "do": "DRAW",
       "n": 1,
       "if": {
-       "hasSymbol": [
-        "red",
-        "purple"
-       ]
+       "hasSymbol": "purple"
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Summoned) Destroy an opposing Cost 3 Spirit. {{Rush|Red/Purple}} (While you have a Red/Purple symbol, the following effect activates next) : Destroy an opposing Nexus. : Draw a card."
+    "raw": "[LV1][LV2] (When Summoned) Destroy an opposing Cost 3 Spirit. {{Rush|Red/Purple}} (While you have a Red/Purple symbol, the following effect activates next) Red: Destroy an opposing Nexus. Purple: Draw a card."
    }
   ],
   "fxComplete": true,
@@ -13446,7 +13429,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "Main - During this turn, treat a Spirit you control as being at its highest level.\n{{Rush|Red/Purple}}\n(While you have Red/Purple symbols, the following effects activate next)\n: Draw a card from your deck.\n : Draw a card from your deck.\n\n Flash - During this turn, give a Spirit +3000 BP.",
+  "text": "Main - During this turn, treat a Spirit you control as being at its highest level.\n{{Rush|Red/Purple}}\n(While you have Red/Purple symbols, the following effects activate next) Red: Draw a card from your deck. Purple: Draw a card from your deck.\n\n Flash - During this turn, give a Spirit +3000 BP.",
   "image": "BS21-084.jpg",
   "block": "21",
   "saga": 4,
@@ -13471,20 +13454,14 @@
        "do": "DRAW",
        "n": 1,
        "if": {
-        "hasSymbol": [
-         "red",
-         "purple"
-        ]
+        "hasSymbol": "red"
        }
       },
       {
        "do": "DRAW",
        "n": 1,
        "if": {
-        "hasSymbol": [
-         "red",
-         "purple"
-        ]
+        "hasSymbol": "purple"
        }
       }
      ]
@@ -19078,7 +19055,7 @@
   "families": [
    "Imp"
   ],
-  "text": "[LV1][LV2] (When Destroyed) Put a core from the Void to this Spirit.\n{{Rush|Red/White}}\n(While you have Red/White symbols, the following effects activate next)\n: Destroy an opposing 4000 BP or less Spirit.\n : Return an opposing Nexus to the Hand.",
+  "text": "[LV1][LV2] (When Destroyed) Put a core from the Void to this Spirit.\n{{Rush|Red/White}}\n(While you have Red/White symbols, the following effects activate next) Red: Destroy an opposing 4000 BP or less Spirit. White: Return an opposing Nexus to the Hand.",
   "image": "BS23-021.jpg",
   "block": "23",
   "saga": 4,
@@ -19100,10 +19077,7 @@
       "do": "DESTROY",
       "bpLe": 4000,
       "if": {
-       "hasSymbol": [
-        "red",
-        "white"
-       ]
+       "hasSymbol": "red"
       }
      },
      {
@@ -19111,14 +19085,11 @@
       "to": "hand",
       "kind": "nexus",
       "if": {
-       "hasSymbol": [
-        "red",
-        "white"
-       ]
+       "hasSymbol": "white"
       }
      }
     ],
-    "raw": "[LV1][LV2] (When Destroyed) Put a core from the Void to this Spirit. {{Rush|Red/White}} (While you have Red/White symbols, the following effects activate next) : Destroy an opposing 4000 BP or less Spirit. : Return an opposing Nexus to the Hand."
+    "raw": "[LV1][LV2] (When Destroyed) Put a core from the Void to this Spirit. {{Rush|Red/White}} (While you have Red/White symbols, the following effects activate next) Red: Destroy an opposing 4000 BP or less Spirit. White: Return an opposing Nexus to the Hand."
    }
   ]
  },
@@ -19412,7 +19383,7 @@
   "families": [
    "Machine Beast"
   ],
-  "text": "[LV1][LV2][LV3] (When Blocks) This Spirit gains +3000 BP.\n{{Rush|Purple/Green}}\n(While you have a Purple/Green symbol, the following effect activates next)\n: Draw a card from your deck.\n : Put a core from the Void to this Spirit.",
+  "text": "[LV1][LV2][LV3] (When Blocks) This Spirit gains +3000 BP.\n{{Rush|Purple/Green}}\n(While you have a Purple/Green symbol, the following effect activates next) Purple: Draw a card from your deck. Green: Put a core from the Void to this Spirit.",
   "image": "BS23-028.jpg",
   "block": "23",
   "saga": 4,
@@ -19433,10 +19404,7 @@
       "do": "DRAW",
       "n": 1,
       "if": {
-       "hasSymbol": [
-        "purple",
-        "green"
-       ]
+       "hasSymbol": "purple"
       }
      },
      {
@@ -19444,14 +19412,11 @@
       "n": 1,
       "to": "self",
       "if": {
-       "hasSymbol": [
-        "purple",
-        "green"
-       ]
+       "hasSymbol": "green"
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Blocks) This Spirit gains +3000 BP. {{Rush|Purple/Green}} (While you have a Purple/Green symbol, the following effect activates next) : Draw a card from your deck. : Put a core from the Void to this Spirit."
+    "raw": "[LV1][LV2][LV3] (When Blocks) This Spirit gains +3000 BP. {{Rush|Purple/Green}} (While you have a Purple/Green symbol, the following effect activates next) Purple: Draw a card from your deck. Green: Put a core from the Void to this Spirit."
    }
   ],
   "fxComplete": true,
@@ -21528,7 +21493,7 @@
   "symbols": 0,
   "levels": [],
   "families": [],
-  "text": "Flash\nReturn an opposing Spirit to the Hand.\n{{Rush|Purple/Green}}\n(While you have Purple/Green symbols, the following effect activate next)\n: Destroy an opposing exhausted Cost 7 or less Spirit.\n : During this battle, the opponent can't activate Bursts.",
+  "text": "Flash\nReturn an opposing Spirit to the Hand.\n{{Rush|Purple/Green}}\n(While you have Purple/Green symbols, the following effect activate next) Purple: Destroy an opposing exhausted Cost 7 or less Spirit. Green: During this battle, the opponent can't activate Bursts.",
   "image": "BS23-080.jpg",
   "block": "23",
   "saga": 4,
@@ -21554,19 +21519,13 @@
      "costLe": 7,
      "exhaustedOnly": true,
      "if": {
-      "hasSymbol": [
-       "purple",
-       "green"
-      ]
+      "hasSymbol": "purple"
      }
     },
     {
      "do": "NO_BURST_BATTLE",
      "if": {
-      "hasSymbol": [
-       "purple",
-       "green"
-      ]
+      "hasSymbol": "green"
      }
     }
    ]

@@ -108,7 +108,7 @@ Object.assign(FX_ACTIONS, {
   /* v438 ACTIVATE_SET_BURST {thenSet}: "Immediately activate one of your set Bursts" (Grandwalker Kei): ignores the Burst's own timing (force), its other conditions still apply; thenSet = "after that Burst activates, you can set a Burst card from your Hand" */
   ACTIVATE_SET_BURST: { chk: a => Object.keys(a).every(k => ['do', 'if', 'thenSet', 'match'].includes(k)) && (a.thenSet == null || a.thenSet === true) && (a.match == null || hasMatch(a.match)),      // v636 match: "one of your set <X> family Bursts"
     txt: a => 'immediately activate your set ' + (a.match ? 'matching ' : '') + 'Burst' + (a.thenSet ? '; after that you can set a Burst card from your Hand' : ''),
-    can: (c, a) => !!c.p.burst && !c.p.burst.mirage && !!CARDS[c.p.burst.id].burst && (!a || !a.match || fxMatch(CARDS[c.p.burst.id], a.match)) && !burstLocked(c.p) && G.noBurst !== c.p.key && !(G.noBurstType && G.noBurstType.key === c.p.key && CARDS[c.p.burst.id].type === G.noBurstType.type),
+    can: (c, a) => !!c.p.burst && !c.p.burst.mirage && !!CARDS[c.p.burst.id].burst && (!a || !a.match || fxMatch(CARDS[c.p.burst.id], a.match)) && !burstLocked(c.p) && G.noBurst !== c.p.key && !burstKindLocked(c.p, c.p.burst),
     run: async (c, a) => {
       const b = c.p.burst; if (!b || b.mirage || (a.match && !fxMatch(CARDS[b.id], a.match))) { c.ctx.did = false; return; }
       const ok = await maybeBurst1(c.p, 'FORCE', { force: true }); c.ctx.did = ok; if (!ok || !a.thenSet || G.over) return;
@@ -271,7 +271,7 @@ async function coreWatchEnd(m, src) {
   for (const s of [G.p.player, G.p.opponent]) for (const sp of s.spirits) {
     if (!m.has(sp) || sp.cores <= m.get(sp) || sp.exhausted || !flagActive(s, 'EXHAUST_ON_CORE_PUT', sp)) continue;
     sp.exhausted = true; log(`${CARDS[sp.id].name} is exhausted (cores were put onto it).`);
-    await fireFx(G.p[other(s.key)], 'EXHAUSTED_FX', null, { side: 'opp', fxSrc: src }); await fireFx(s, 'EXHAUSTED_FX', null, { side: 'own', subject: sp, fxSrc: src });
+    const by = [s, G.p[other(s.key)]].find(q => fieldList(q).some(f => fxEntries(f).some(({ e }) => e.flag === 'EXHAUST_ON_CORE_PUT' && (!e.lv || e.lv.includes(lvNo(f)))))) || s; await exhaustedFx(by, src, [sp]);      // the effect that exhausts is the Nexus's own
   }
 }
 

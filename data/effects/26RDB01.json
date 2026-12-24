@@ -335,7 +335,6 @@
     "lv": [
      2
     ],
-    "optional": true,
     "if": {
      "ctrl": {
       "type": "Spirit",
@@ -410,7 +409,6 @@
     "lv": [
      2
     ],
-    "optional": true,
     "if": {
      "byOpp": true,
      "allHave": {
@@ -1376,7 +1374,6 @@
     "lv": [
      2
     ],
-    "optional": true,
     "if": {
      "soulInReserve": true
     },
@@ -1787,10 +1784,7 @@
     "flag": "COST_RELIEF",
     "to": "own",
     "n": 1,
-    "if": {
-     "step": "ATTACK",
-     "oppTurn": false
-    }
+    "forTeam": "Green Wave"
    },
    {
     "trigger": "STATIC",
@@ -1839,7 +1833,6 @@
       "do": "BP_TARGET",
       "n": 2000,
       "to": "pick",
-      "battle": true,
       "attacking": true,
       "match": {
        "team": "Blue Beat"

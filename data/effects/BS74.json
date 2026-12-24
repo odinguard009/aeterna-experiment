@@ -1046,7 +1046,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "onceKey": "sa"
    },
    {
     "trigger": "ATTACKS",
@@ -1062,7 +1063,8 @@
       "n": 1,
       "to": "self"
      }
-    ]
+    ],
+    "onceKey": "sa"
    }
   ],
   "mirage": {
@@ -1449,7 +1451,8 @@
       }
      }
     ],
-    "raw": "[LV1][LV2] (Your Main Step) (Once per Turn: Same Name) If you control any \"Contractor Mitra\", by letting this Spirit enter Soul State, your counter +1, and put a core from the Void to your Reserve."
+    "raw": "[LV1][LV2] (Your Main Step) (Once per Turn: Same Name) If you control any \"Contractor Mitra\", by letting this Spirit enter Soul State, your counter +1, and put a core from the Void to your Reserve.",
+    "once": true
    }
   ],
   "fxComplete": true
@@ -1785,11 +1788,12 @@
       }
      }
     ],
-    "raw": "(Flash) Contract Advent: Awakened Dragon & C3 or more (Either Attack Step) By sending your Soul Core to the Trash, stack this from your Hand onto your target Spirit. [LV1][LV2][LV3] (When Advents/Attacks) You can send all cores from an opposing Grandwalker Nexus to the Void. Then, if you have three or more cards in Soul State, you can return an opposing Spirit/Nexus to the deckbottom. [LV3] (When Attacks/Blocks) Once per turn, this Spirit refreshes."
+    "raw": "(Flash) Contract Advent: Awakened Dragon & C3 or more (Either Attack Step) By sending your Soul Core to the Trash, stack this from your Hand onto your target Spirit. [LV1][LV2][LV3] (When Advents/Attacks) You can send all cores from an opposing Grandwalker Nexus to the Void. Then, if you have three or more cards in Soul State, you can return an opposing Spirit/Nexus to the deckbottom. [LV2][LV3] (When Attacks/Blocks) Once per turn, this Spirit refreshes."
    },
    {
     "trigger": "ATTACKS",
     "lv": [
+     2,
      3
     ],
     "once": true,
@@ -1799,7 +1803,7 @@
      }
     ],
     "alsoBlocks": true,
-    "raw": "(Flash) Contract Advent: Awakened Dragon & C3 or more (Either Attack Step) By sending your Soul Core to the Trash, stack this from your Hand onto your target Spirit. [LV1][LV2][LV3] (When Advents/Attacks) You can send all cores from an opposing Grandwalker Nexus to the Void. Then, if you have three or more cards in Soul State, you can return an opposing Spirit/Nexus to the deckbottom. [LV3] (When Attacks/Blocks) Once per turn, this Spirit refreshes."
+    "raw": "(Flash) Contract Advent: Awakened Dragon & C3 or more (Either Attack Step) By sending your Soul Core to the Trash, stack this from your Hand onto your target Spirit. [LV1][LV2][LV3] (When Advents/Attacks) You can send all cores from an opposing Grandwalker Nexus to the Void. Then, if you have three or more cards in Soul State, you can return an opposing Spirit/Nexus to the deckbottom. [LV2][LV3] (When Attacks/Blocks) Once per turn, this Spirit refreshes."
    }
   ],
   "fxComplete": true,
@@ -1859,6 +1863,7 @@
    {
     "trigger": "ATTACKS",
     "lv": [
+     1,
      2,
      3
     ],
@@ -1877,12 +1882,13 @@
      }
     ],
     "alsoBlocks": true,
-    "raw": "When summoning this card, you can also reduce the cost with symbols of your cards in Soul State. [LV2][LV3] (When Attacks/Blocks) Return an opposing Spirit/Ultimate to the deckbottom. When this effect returns, this Spirit can refresh. [LV3] (Your Attack Step) While your \"Awakened Dragon\" family Spirit/Ultimate is attacking, the opponent can not end the Attack Step via effects."
+    "raw": "When summoning this card, you can also reduce the cost with symbols of your cards in Soul State. [LV1][LV2][LV3] (When Attacks/Blocks) Return an opposing Spirit/Ultimate to the deckbottom. When this effect returns, this Spirit can refresh. [LV2][LV3] (Your Attack Step) While your \"Awakened Dragon\" family Spirit/Ultimate is attacking, the opponent can not end the Attack Step via effects."
    },
    {
     "trigger": "STATIC",
     "flag": "NO_END_ATTACK",
     "lv": [
+     2,
      3
     ],
     "to": "own",
@@ -2653,7 +2659,8 @@
       }
      }
     ],
-    "raw": "[LV1] (Opposing Turn) (Can't Stack) When the opposing Hand increases via an opposing effect, you can destroy this Nexus. When you've done so, for each card increased, the opponent shows and returns a card from their Hand to the deckbottom."
+    "raw": "[LV1] (Opposing Turn) (Can't Stack) When the opposing Hand increases via an opposing effect, you can destroy this Nexus. When you've done so, for each card increased, the opponent shows and returns a card from their Hand to the deckbottom.",
+    "noStack": true
    }
   ]
  },
@@ -3388,7 +3395,8 @@
       "do": "DESTROY",
       "symbolsLe": 1
      }
-    ]
+    ],
+    "once": false
    },
    {
     "trigger": "ACTIVATE",
@@ -3566,7 +3574,8 @@
      {
       "do": "CONTRACT_FIELD_ADVENT"
      }
-    ]
+    ],
+    "once": true
    },
    {
     "trigger": "ACTIVATE",
@@ -3590,7 +3599,8 @@
       },
       "orReturn": true
      }
-    ]
+    ],
+    "once": false
    }
   ],
   "fxComplete": true,

@@ -1238,7 +1238,8 @@
      "noText": true
     },
     "if": {
-     "step": "ATTACK"
+     "step": "ATTACK",
+     "byBattle": true
     },
     "actions": [
      {
@@ -1260,8 +1261,23 @@
     },
     "actions": [
      {
-      "do": "EXHAUST_OPP",
-      "n": 1
+      "do": "CHOOSE_ONE",
+      "options": [
+       [
+        {
+         "do": "EXHAUST_OPP",
+         "n": 1
+        }
+       ],
+       [
+        {
+         "do": "EXHAUST_OWN",
+         "match": {
+          "type": "Spirit"
+         }
+        }
+       ]
+      ]
      }
     ]
    }

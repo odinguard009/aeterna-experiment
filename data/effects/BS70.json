@@ -195,7 +195,8 @@
       "moreRevealOnly": true
      }
     ],
-    "raw": "[LV2] (Either Attack Step) When your Nexuses would leave the Field, you can draw a card."
+    "raw": "[LV2] (Either Attack Step) When your Nexuses would leave the Field, you can draw a card.",
+    "onceKey": "sa"
    },
    {
     "trigger": "ATTACKS",
@@ -221,7 +222,8 @@
       },
       "moreRevealOnly": true
      }
-    ]
+    ],
+    "onceKey": "sa"
    },
    {
     "trigger": "ALLY_NEXUS_DESTROYED",
@@ -234,7 +236,10 @@
       "do": "DRAW",
       "n": 1
      }
-    ]
+    ],
+    "if": {
+     "step": "ATTACK"
+    }
    }
   ]
  },

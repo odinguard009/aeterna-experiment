@@ -982,7 +982,7 @@
  },
  {
   "id": "BS61-CP04",
-  "fxComplete": true,
+  "fxComplete": false,
   "effects": [
    {
     "trigger": "DRAW_STEP",
@@ -1014,11 +1014,14 @@
      "oppTurn": false
     }
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
   "id": "BS61-CP05",
-  "fxComplete": true,
+  "fxComplete": false,
   "effects": [
    {
     "trigger": "STATIC",
@@ -1046,6 +1049,9 @@
     ],
     "raw": "[LV2] (Opposing Turn) When the opponent draws outside of Draw Step, you can draw a card."
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {

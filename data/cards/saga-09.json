@@ -4503,7 +4503,8 @@
     ],
     "optional": true,
     "match": {
-     "costGe": 3
+     "costGe": 3,
+     "type": "Spirit"
     },
     "actions": [
      {
@@ -5773,7 +5774,8 @@
     ],
     "optional": true,
     "match": {
-     "costGe": 3
+     "costGe": 3,
+     "type": "Spirit"
     },
     "actions": [
      {
@@ -11417,7 +11419,8 @@
     ],
     "optional": true,
     "match": {
-     "costGe": 3
+     "costGe": 3,
+     "type": "Spirit"
     },
     "actions": [
      {
@@ -13434,7 +13437,7 @@
   "image": "The GrandInvestigator SteelMaiden010 Ione.jpg",
   "block": "46",
   "saga": 9,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); not yet checked against the card image.",
   "bicon": [
    "5"
@@ -13455,6 +13458,9 @@
      ]
     }
    }
+  ],
+  "residual": [
+   "LV2: \"the opponent can't put cores, besides (Soul Core), to the Life via effects\" is not built"
   ]
  },
  {
@@ -16948,7 +16954,7 @@
   "mechanics": [
    "Advent"
   ],
-  "fxComplete": true,
+  "fxComplete": false,
   "effects": [
    {
     "trigger": "ATTACKS",
@@ -16980,7 +16986,10 @@
    "family": "Blade Beast",
    "costGe": 5,
    "turn": "YOURS"
-  }
+  },
+  "residual": [
+   "Advent only at the start of your Attack Step; the engine offers it in your whole turn."
+  ]
  },
  {
   "id": "BS46-X04",
@@ -17512,6 +17521,10 @@
       {
        "family": [
         "Investigator"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
        ]
       },
       {
@@ -17563,7 +17576,8 @@
       }
      }
     ],
-    "raw": "{{gs|3}} [LV1][LV2] Flash - (Either Attack Step) (Send three cores from this Nexus to the Void) Refresh either a Cost 7 or less Ultimate you control, or an \"Investigator\" family Spirit you control, and put a core from the Void to the refreshed Ultimate/Spirit."
+    "raw": "{{gs|3}} [LV1][LV2] Flash - (Either Attack Step) (Send three cores from this Nexus to the Void) Refresh either a Cost 7 or less Ultimate you control, or an \"Investigator\" family Spirit you control, and put a core from the Void to the refreshed Ultimate/Spirit.",
+    "once": false
    },
    {
     "trigger": "STATIC",
@@ -23645,7 +23659,8 @@
     "optional": true,
     "match": {
      "costGe": 3,
-     "hasBurst": true
+     "hasBurst": true,
+     "type": "Spirit"
     },
     "actions": [
      {
@@ -23701,7 +23716,8 @@
       }
      }
     ],
-    "spiritOnly": true
+    "spiritOnly": true,
+    "once": false
    },
    {
     "trigger": "OPP_LEFT_BY_BURST",
@@ -23782,7 +23798,8 @@
     "optional": true,
     "match": {
      "costGe": 3,
-     "hasBurst": true
+     "hasBurst": true,
+     "type": "Spirit"
     },
     "actions": [
      {
@@ -23815,7 +23832,8 @@
       "thenSet": true
      }
     ],
-    "raw": "{{gs|3}} [LV1][LV2] Flash - (Either Attack Step) (Send three cores from this Nexus to the Void) Immediately activate one of your set Bursts. After that Burst activates, you can set a Burst card from your Hand."
+    "raw": "{{gs|3}} [LV1][LV2] Flash - (Either Attack Step) (Send three cores from this Nexus to the Void) Immediately activate one of your set Bursts. After that Burst activates, you can set a Burst card from your Hand.",
+    "once": false
    },
    {
     "trigger": "STATIC",

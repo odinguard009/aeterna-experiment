@@ -9,7 +9,7 @@ test('K-1046 BS58-014 Vanderas: Summoned draws a card; the White Rush puts a cor
     const any = Object.keys(BS.CARDS).find(k => BS.CARDS[k].type === 'Spirit' && !BS.CARDS[k].token);
     O.hand = [1, 2, 3, 4, 5].map(() => BS.mkInst(any));
     const wk = Object.keys(BS.CARDS).find(k => BS.CARDS[k].type === 'Spirit' && !BS.CARDS[k].token && (BS.CARDS[k].symbols || 0) >= 1 && (BS.CARDS[k].colors || [BS.CARDS[k].symbol]).includes('white'));
-    P.nexus = []; const w = BS.mkInst(wk); w.cores = 1; P.spirits.push(w);
+    P.nexus = []; for (let i = 0; i < 2; i++) { const w = BS.mkInst(wk); w.cores = 1; P.spirits.push(w); }      // White + White
     P.reserve.n = 0; P.void = 4; const h0 = P.hand.length;
     await BS.fireFx(P, 'SUMMONED', v, { subject: v }); const c1 = v.cores; await BS.fireFx(P, 'SUMMONED', v, { subject: v });
     return { drew: P.hand.length - h0, partial: BS.CARDS['BS58-014'].partial, c1, c2: v.cores, fx: BS.CARDS['BS58-014'].effects.length }; })()`);
@@ -28,10 +28,10 @@ test('K-1047 BS58-025 Leodoros: Attacks puts two Void cores on Spirits; with a R
   assert.equal(r.partial, false, JSON.stringify(r)); assert.equal(r.put, 2, JSON.stringify(r)); assert.equal(r.ultra, true, JSON.stringify(r));
 });
 
-test('K-1048 BS59-001 Helmet-Streamer-Dragon: Attacks sets Ultra Clash; with Red and Green symbols it gains +5000 BP and refreshes on the first battle only', async () => {
+test('K-1048 BS59-001 Helmet-Streamer-Dragon: Attacks sets Ultra Clash; with two Red and two Green symbols it gains +5000 BP and refreshes on the first battle only', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(`(async () => { BS.testSetup(); const G = BS.G, P = G.p.player, O = G.p.opponent; P.cpu = O.cpu = true; G.active = P.key; G.step = 5; G.fxBy = P.key;
-    const h = BS.mkInst('BS59-001'); h.cores = 4; const a = BS.mkInst(${symSpirit('red')}), b = BS.mkInst(${symSpirit('green')}); P.spirits = [h, a, b]; O.spirits = []; G.attacker = h; G.battleNo = 1;
+    const h = BS.mkInst('BS59-001'); h.cores = 4; const a = BS.mkInst(${symSpirit('red')}), b = BS.mkInst(${symSpirit('green')}); a.cores = b.cores = 1; const a2 = BS.mkInst(a.id), b2 = BS.mkInst(b.id); a2.cores = b2.cores = 1; P.spirits = [h, a, a2, b, b2]; O.spirits = []; G.attacker = h; G.battleNo = 1;
     const bp0 = BS.bpOf(h); h.exhausted = true;
     await BS.fireFx(P, 'ATTACKS', h, { attacker: h, subject: h });
     const first = { bp: BS.bpOf(h) - bp0, ref: !h.exhausted, ultra: h.ultraB === 1 };
@@ -236,10 +236,11 @@ test('K-1064 BS75-044 Manevajra: an opposing destroy sends one Life core to a Th
     BS.removeSpirit(P, t, 'destroyed', true);
     const stay = P.spirits.includes(t), life1 = P.life, cores = t.cores;
     P.nexus = [BS.mkInst('BS75-068')]; P.nexus[0].cores = 1; P.spirits = [t]; P.void = 3; P.life = 1; P.nexus[0].leaveTurn = 0;
+    BS.removeSpirit(P, t, 'destroyed', true); const oppTurn = P.life; G.active = P.key; P.spirits = [t];      // (Your Turn) only
     BS.removeSpirit(P, t, 'destroyed', true); const life2 = P.life; P.spirits = [t]; BS.removeSpirit(P, t, 'destroyed', true);
-    return { stay, life1, cores, life2, life3: P.life, p44: BS.CARDS['BS75-044'].partial, p68: BS.CARDS['BS75-068'].partial, cx: BS.CARDS['${INDRA}'].partial }; })()`);
+    return { stay, life1, cores, oppTurn, life2, life3: P.life, p44: BS.CARDS['BS75-044'].partial, p68: BS.CARDS['BS75-068'].partial, cx: BS.CARDS['${INDRA}'].partial }; })()`);
   assert.equal(r.stay, true, JSON.stringify(r)); assert.equal(r.life1, 4, JSON.stringify(r)); assert.equal(r.cores, 2, JSON.stringify(r));
-  assert.equal(r.life2, 2, JSON.stringify(r)); assert.equal(r.life3, 2, JSON.stringify(r));
+  assert.equal(r.oppTurn, 1, JSON.stringify(r)); assert.equal(r.life2, 2, JSON.stringify(r)); assert.equal(r.life3, 2, JSON.stringify(r));
   assert.equal(r.p44, false); assert.equal(r.p68, false); assert.equal(r.cx, false);
 });
 

@@ -1669,7 +1669,7 @@
   "image": "BS60-CP01.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Reprint of BS04-094 (same name and stats), added v0.210.0 from the official product list.",
   "magic": {
    "timing": [
@@ -1682,7 +1682,10 @@
      "do": "DISCARD_ANY_CORES"
     }
    ]
-  }
+  },
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
  },
  {
   "id": "BS60-CP02",
@@ -1701,7 +1704,7 @@
   "image": "BS60-CP02.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Reprint of BS03-129 (same name and stats), added v0.210.0 from the official product list. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "magic": {
    "timing": [
@@ -1716,7 +1719,10 @@
      "sameFamily": true
     }
    ]
-  }
+  },
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
  },
  {
   "id": "BS60-CP03",
@@ -1735,7 +1741,7 @@
   "image": "BS60-CP03.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "CP",
   "magic": {
@@ -1749,7 +1755,10 @@
      "do": "LIFE_CAP_ALL"
     }
    ]
-  }
+  },
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
  },
  {
   "id": "BS61-CP02",
@@ -2595,7 +2604,7 @@
   "image": "BS69-CP01.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "CP",
   "effects": [
@@ -2620,6 +2629,9 @@
     ],
     "raw": "[LV1][LV2] (When Attacks) If you control two or more \"Winged Dragon\" family Spirits, this Spirit gains +1000 BP."
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -5397,10 +5409,13 @@
   "image": "EX001.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Product-only card (v0.210.0): stats and Japanese text from the official card database; vanilla card (no printed ability), symbols unverified.",
   "rcode": "EX",
-  "reductionAllColors": true
+  "reductionAllColors": true,
+  "residual": [
+   "\"neither player's Burst can be discarded nor returned\" and \"unaffected by opposing Burst effects\" are not built"
+  ]
  },
  {
   "id": "EX002",
@@ -6775,7 +6790,7 @@
   "image": "EX13-03.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones.",
   "rcode": "EX",
   "effects": [
@@ -6810,6 +6825,9 @@
   ],
   "mechanics": [
    "Accel"
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -6924,9 +6942,12 @@
     "raw": "[LV2][LV3] Holy Life (When Attacks) When this Spirit's attack reduces the opposing Life, put a core from the Void to your Life."
    }
   ],
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Reprint of BS39-RV018 (same name and stats), added v0.210.0 from the official product list. Completed in the Lane K sweep (2026-11): same printed text as BS39-RV018, effects copied from it.",
-  "rcode": "C"
+  "rcode": "C",
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
  },
  {
   "id": "EX13-06",
@@ -9000,10 +9021,13 @@
   "image": "P001.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Reprint of EX001 (same name, text and stats in the master database); added by tools/import_master.py.",
   "rcode": "P",
-  "reductionAllColors": true
+  "reductionAllColors": true,
+  "residual": [
+   "\"neither player's Burst can be discarded nor returned\" and \"unaffected by opposing Burst effects\" are not built"
+  ]
  },
  {
   "id": "P002",
@@ -21668,10 +21692,13 @@
   "bicon": [
    "7"
   ],
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). English text from the Fandom page of the same card; its Japanese text differs slightly from the official text (reprint or erratum). Completed in the Lane K sweep (2026-11): same printed text as EX001, effects copied from it.",
   "rcode": "P",
-  "reductionAllColors": true
+  "reductionAllColors": true,
+  "residual": [
+   "\"neither player's Burst can be discarded nor returned\" and \"unaffected by opposing Burst effects\" are not built"
+  ]
  },
  {
   "id": "P21-01",
@@ -30268,7 +30295,7 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones.",
   "rcode": "PB",
   "effects": [
@@ -30290,6 +30317,9 @@
     ],
     "raw": "[LV2] (Opposing Start Step) If you control only Yellow Spirits/Nexuses, send two cores from your Trash to your Reserve."
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -34736,7 +34766,7 @@
   "bicon": [
    "9"
   ],
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones.",
   "rcode": "PC",
   "effects": [
@@ -34767,6 +34797,9 @@
     "symbol": true,
     "color": true
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -35080,7 +35113,7 @@
   "image": "PC02-RV002.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "PC",
   "magic": {
@@ -35096,7 +35129,10 @@
      "zeroDestroy": true
     }
    ]
-  }
+  },
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
  },
  {
   "id": "PC02-X01",
@@ -44036,7 +44072,7 @@
   "image": "SD01-018.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Completed in the Lane K sweep (2026-11): same printed text as BS44-RV003, effects copied from it.",
   "rcode": "R",
   "effects": [
@@ -44091,6 +44127,9 @@
      }
     ]
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -45353,7 +45392,7 @@
   "image": "SD02-010.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Completed in the Lane K sweep (2026-11): same printed text as BS44-RV006, effects copied from it.",
   "rcode": "M",
   "effects": [
@@ -45414,6 +45453,9 @@
   ],
   "mechanics": [
    "Assault"
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -58600,7 +58642,7 @@
   "families": [
    "War Dragon"
   ],
-  "text": "[LV1][LV2][LV3] (When Attacks)\nDestroy an opposing Nexus. If this Spirit has (Soul Core)(Soul Core) on it, also, destroy an opposing 8000 BP or less Spirit/Ultimate.",
+  "text": "[LV2][LV3] (When Attacks)\nDestroy an opposing Nexus. If this Spirit has (Soul Core)(Soul Core) on it, also, destroy an opposing 8000 BP or less Spirit/Ultimate.",
   "image": "SD29-009.png",
   "block": "P",
   "saga": 60,
@@ -58611,7 +58653,6 @@
    {
     "trigger": "ATTACKS",
     "lv": [
-     1,
      2,
      3
     ],
@@ -58628,7 +58669,7 @@
       }
      }
     ],
-    "raw": "[LV1][LV2][LV3] (When Attacks) Destroy an opposing Nexus. If this Spirit has (Soul Core)(Soul Core) on it, also, destroy an opposing 8000 BP or less Spirit/Ultimate."
+    "raw": "[LV2][LV3] (When Attacks) Destroy an opposing Nexus. If this Spirit has (Soul Core)(Soul Core) on it, also, destroy an opposing 8000 BP or less Spirit/Ultimate."
    }
   ]
  },
@@ -67399,7 +67440,7 @@
   "image": "SD43-RV004.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "brave": {
@@ -67422,6 +67463,9 @@
     "braved": true,
     "raw": "When Braved (When Attacks) Draw a card, and destroy an opposing 4000 BP or less Spirit."
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -75745,7 +75789,7 @@
   "image": "SD56-RV002.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "effects": [
@@ -75766,6 +75810,9 @@
      "burstSet": true
     }
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -75976,7 +76023,7 @@
   "image": "SD56-RV008.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "burst": {
@@ -76004,7 +76051,10 @@
      }
     }
    ]
-  }
+  },
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
  },
  {
   "id": "SD56-RV010",
@@ -76887,7 +76937,8 @@
       "Clever Machine",
       "Machine Beast"
      ],
-     "costGe": 3
+     "costGe": 3,
+     "type": "Spirit"
     },
     "actions": [
      {
@@ -77056,7 +77107,7 @@
   "bicon": [
    "7"
   ],
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones.",
   "rcode": "C",
   "effects": [
@@ -77087,6 +77138,9 @@
     "symbol": true,
     "color": true
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -77122,7 +77176,7 @@
   "bicon": [
    "7"
   ],
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones.",
   "rcode": "C",
   "magic": {
@@ -77155,6 +77209,9 @@
     "symbol": true,
     "color": true
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -78479,7 +78536,7 @@
   "bicon": [
    "8"
   ],
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones.",
   "rcode": "C",
   "effects": [
@@ -78494,6 +78551,9 @@
   ],
   "mechanics": [
    "Immortality"
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -79145,7 +79205,7 @@
   "bicon": [
    "8"
   ],
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones.",
   "rcode": "C",
   "effects": [
@@ -79162,6 +79222,9 @@
      "step": "MAIN"
     }
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -80826,7 +80889,7 @@
   "bicon": [
    "8"
   ],
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones.",
   "rcode": "C",
   "effects": [
@@ -80867,6 +80930,9 @@
     ],
     "raw": "[LV1][LV2] (Opposing Turn) When the opposing Hand increases via an opposing effect, for each card increased, the opponent discards a card from their Hand."
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -81269,7 +81335,7 @@
   "image": "SD64-RV003.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "effects": [
@@ -81298,6 +81364,9 @@
     ],
     "raw": "[LV1][LV2][LV3] (When Attacks) This Spirit gains +3000 BP. While you control any Ultimate, also, this Spirit gains +3000 BP."
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -81332,7 +81401,7 @@
   "image": "SD64-RV004.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "effects": [
@@ -81375,6 +81444,9 @@
     "symbol": true,
     "color": true
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -81409,7 +81481,7 @@
   "image": "SD64-RV005.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "effects": [
@@ -81439,6 +81511,9 @@
     ],
     "raw": "[LV1][LV2][LV3] (When Battles) Destroy an opposing 3000 BP or less Spirit. If you control any Ultimate, also, draw a card."
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -81556,7 +81631,7 @@
   "image": "SD64-RV009.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "magic": {
@@ -81592,7 +81667,10 @@
      "value": 1000
     }
    }
-  }
+  },
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
  },
  {
   "id": "SD64-RV010",
@@ -81613,7 +81691,7 @@
   "image": "SD64-RV010.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "magic": {
@@ -81637,7 +81715,10 @@
      }
     }
    ]
-  }
+  },
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
  },
  {
   "id": "SD64-X01",
@@ -81978,7 +82059,7 @@
   "image": "SD65-RV001.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified; Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "rcode": "C",
   "effects": [
@@ -82012,7 +82093,10 @@
   ],
   "summonIf": {
    "lifeGe": 2
-  }
+  },
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
  },
  {
   "id": "SD65-RV002",
@@ -82031,7 +82115,7 @@
   "image": "SD65-RV002.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "magic": {
@@ -82069,7 +82153,10 @@
      "value": 2000
     }
    }
-  }
+  },
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
  },
  {
   "id": "SD65-RV003",
@@ -82890,7 +82977,7 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Symbols unverified (not on the official page). Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones.",
   "rcode": "C",
   "effects": [
@@ -82933,6 +83020,9 @@
   ],
   "mechanics": [
    "Awaken"
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -82972,9 +83062,12 @@
     }
    }
   },
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Reprint of BS02-088 (same name and stats), added v0.210.0 from the official product list.",
-  "rcode": "C"
+  "rcode": "C",
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
  },
  {
   "id": "SD66-RV005",
@@ -83021,9 +83114,12 @@
     }
    }
   },
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Reprint of BS02-091 (same name and stats), added v0.210.0 from the official product list.",
-  "rcode": "R"
+  "rcode": "R",
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
  },
  {
   "id": "SD66-X01",
@@ -83503,7 +83599,7 @@
   "image": "SD67-RV002.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "effects": [
@@ -83528,6 +83624,9 @@
   "highSpeed": true,
   "mechanics": [
    "High Speed"
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -83556,7 +83655,7 @@
   "image": "SD67-RV003.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "effects": [
@@ -83581,6 +83680,9 @@
     ],
     "raw": "[LV1][LV2] (When Blocks) This Spirit gains +3000 BP. Also, if your Life is at three or less, this Spirit gains +3000 BP."
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {
@@ -83712,7 +83814,7 @@
   "image": "SD67-RV006.png",
   "block": "P",
   "saga": 60,
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Product-only card (v0.210.0): stats and text from the official card database (English: Fandom wiki); effects not wired yet, symbols unverified;",
   "rcode": "C",
   "magic": {
@@ -83742,7 +83844,10 @@
      ]
     }
    ]
-  }
+  },
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
+  ]
  },
  {
   "id": "SD67-X01",
@@ -84143,7 +84248,7 @@
   "bicon": [
    "11"
   ],
-  "fxComplete": true,
+  "fxComplete": false,
   "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Replaces a v0.210.0 clone whose stats differed from the official data. Effect data carried over from the earlier clone (same printed text); stats are the official ones.",
   "rcode": "C",
   "effects": [
@@ -84166,6 +84271,9 @@
     ],
     "raw": "[LV1][LV2][LV3] (When Attacks) Draw a card, and destroy an opposing 3000 BP or less Spirit."
    }
+  ],
+  "residual": [
+   "Reprint: the English text and effects here are from another printing of this card; the official text of this printing differs (data/sources/official-extra.json)."
   ]
  },
  {

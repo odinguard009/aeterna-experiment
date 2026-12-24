@@ -302,7 +302,7 @@
  },
  {
   "id": "BS46-043",
-  "fxComplete": true,
+  "fxComplete": false,
   "effects": [
    {
     "trigger": "STATIC",
@@ -318,6 +318,9 @@
      ]
     }
    }
+  ],
+  "residual": [
+   "LV2: \"the opponent can't put cores, besides (Soul Core), to the Life via effects\" is not built"
   ]
  },
  {
@@ -1320,7 +1323,7 @@
   "mechanics": [
    "Advent"
   ],
-  "fxComplete": true,
+  "fxComplete": false,
   "effects": [
    {
     "trigger": "ATTACKS",
@@ -1352,7 +1355,10 @@
    "family": "Blade Beast",
    "costGe": 5,
    "turn": "YOURS"
-  }
+  },
+  "residual": [
+   "Advent only at the start of your Attack Step; the engine offers it in your whole turn."
+  ]
  },
  {
   "id": "BS46-X04",
@@ -1514,6 +1520,10 @@
       {
        "family": [
         "Investigator"
+       ],
+       "typeAny": [
+        "Spirit",
+        "Ultimate"
        ]
       },
       {
@@ -1565,7 +1575,8 @@
       }
      }
     ],
-    "raw": "{{gs|3}} [LV1][LV2] Flash - (Either Attack Step) (Send three cores from this Nexus to the Void) Refresh either a Cost 7 or less Ultimate you control, or an \"Investigator\" family Spirit you control, and put a core from the Void to the refreshed Ultimate/Spirit."
+    "raw": "{{gs|3}} [LV1][LV2] Flash - (Either Attack Step) (Send three cores from this Nexus to the Void) Refresh either a Cost 7 or less Ultimate you control, or an \"Investigator\" family Spirit you control, and put a core from the Void to the refreshed Ultimate/Spirit.",
+    "once": false
    },
    {
     "trigger": "STATIC",

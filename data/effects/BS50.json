@@ -931,8 +931,7 @@
       "n": 1,
       "max": 5
      }
-    ],
-    "once": true
+    ]
    },
    {
     "trigger": "ACTIVATE",
@@ -955,7 +954,8 @@
       "bp": 3000
      }
     ],
-    "raw": "{{gp|3}} [LV1][LV2] Flash - (Your Attack Step) (Send three cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit with [LV1][LV2] 3000 BP, and can only be destroyed by Grandwalker Nexuses."
+    "raw": "{{gp|3}} [LV1][LV2] Flash - (Your Attack Step) (Send three cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit with [LV1][LV2] 3000 BP, and can only be destroyed by Grandwalker Nexuses.",
+    "once": false
    },
    {
     "trigger": "ACTIVATE",
@@ -1284,7 +1284,10 @@
         },
         {
          "color": "white",
-         "type": "Brave"
+         "type": "Brave",
+         "family": [
+          "God Arms"
+         ]
         }
        ]
       },
@@ -1310,11 +1313,15 @@
         "Celeste",
         "Avatar"
        ],
-       "costGe": 3
+       "costGe": 3,
+       "type": "Spirit"
       },
       {
        "color": "white",
-       "type": "Brave"
+       "type": "Brave",
+       "family": [
+        "God Arms"
+       ]
       }
      ]
     },
@@ -1324,8 +1331,7 @@
       "n": 1,
       "max": 15
      }
-    ],
-    "once": true
+    ]
    },
    {
     "trigger": "STATIC",
@@ -1362,7 +1368,8 @@
       "noRefresh": true
      }
     ],
-    "raw": "{{gp|3}} [LV1][LV2] Flash - (Either Attack Step) (Send three cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit with LV1/LV2 3000 BP that can't be refreshed, and can only be destroyed by Grandwalker Nexuses."
+    "raw": "{{gp|3}} [LV1][LV2] Flash - (Either Attack Step) (Send three cores from this Nexus to the Void) During this turn, this Nexus is also treated as a Spirit with LV1/LV2 3000 BP that can't be refreshed, and can only be destroyed by Grandwalker Nexuses.",
+    "once": false
    },
    {
     "trigger": "STATIC",

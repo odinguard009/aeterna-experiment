@@ -1220,7 +1220,10 @@
         },
         {
          "color": "white",
-         "type": "Brave"
+         "type": "Brave",
+         "family": [
+          "God Arms"
+         ]
         }
        ]
       },
@@ -1246,11 +1249,15 @@
         "Celeste",
         "Avatar"
        ],
-       "costGe": 3
+       "costGe": 3,
+       "type": "Spirit"
       },
       {
        "color": "white",
-       "type": "Brave"
+       "type": "Brave",
+       "family": [
+        "God Arms"
+       ]
       }
      ]
     },
@@ -1260,8 +1267,7 @@
       "n": 1,
       "max": 15
      }
-    ],
-    "once": true
+    ]
    },
    {
     "trigger": "STATIC",
@@ -1298,7 +1304,8 @@
       "bp": 3000
      }
     ],
-    "raw": "{{gs|3}} [LV2] Flash - (Either Attack Step) (Send three cores from this Nexus to the Void) Refresh either this Nexus, or an \"Armored Dragon\" family Spirit you control."
+    "raw": "{{gs|3}} [LV2] Flash - (Either Attack Step) (Send three cores from this Nexus to the Void) Refresh either this Nexus, or an \"Armored Dragon\" family Spirit you control.",
+    "once": false
    },
    {
     "trigger": "ACTIVATE",
@@ -1324,7 +1331,8 @@
       }
      }
     ],
-    "raw": "{{gs|3}} [LV2] Flash - (Either Attack Step) (Send three cores from this Nexus to the Void) Refresh either this Nexus, or an \"Armored Dragon\" family Spirit you control."
+    "raw": "{{gs|3}} [LV2] Flash - (Either Attack Step) (Send three cores from this Nexus to the Void) Refresh either this Nexus, or an \"Armored Dragon\" family Spirit you control.",
+    "once": false
    }
   ]
  },

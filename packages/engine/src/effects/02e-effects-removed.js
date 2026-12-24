@@ -34,8 +34,7 @@ Object.assign(FX_ACTIONS, {
       const T = await pickOppSpirits(c, L, a.n, `✨ <b>${esc(_nm(c))}</b><br>Tap the opposing Spirit to exhaust (glowing).`, a.upTo);
       if (!T.length) { c.ctx.did = false; return; }
       c.ctx.exhN = T.length; c.ctx.exhT = T; for (const t of T) { t.exhausted = true; log(`${_nm(c)}: ${poss(c.opp)} ${CARDS[t.id].name} is exhausted.`); }
-      await fireFx(c.p, 'EXHAUSTED_FX', null, { side: 'opp', fxSrc: c.src });
-      for (const t of T) await fireFx(c.opp, 'EXHAUSTED_FX', null, { side: 'own', subject: t, fxSrc: c.src });
+      await exhaustedFx(c.p, c.src, T);
     } },
   /* v0.55 BP minus: "during this turn, give an opposing Spirit/Ultimate -N BP". Lasts until the end of the turn (bpMod is cleared in
      beginTurn); BP never shows below 0 (Standard CR 1-4-6). A Spirit at 0 BP is NOT destroyed by a rule (Eternal manual FAQ p. 68);
@@ -59,8 +58,7 @@ Object.assign(FX_ACTIONS, {
       const T = await pickOppSpirits(c, L, nR != null ? nR : a.per ? Math.max(1, a.n * perCount(c.p, a.per)) : a.n, `✨ <b>${esc(_nm(c))}</b><br>Tap the opposing Spirit to Heavy Exhaust (glowing).`, a.upTo);
       if (!T.length) { c.ctx.did = false; return; }
       for (const t of T) { setHeavy(t); log(`${_nm(c)}: ${poss(c.opp)} ${CARDS[t.id].name} is heavy exhausted.`); }
-      await fireFx(c.p, 'EXHAUSTED_FX', null, { side: 'opp', heavy: true, fxSrc: c.src });
-      for (const t of T) await fireFx(c.opp, 'EXHAUSTED_FX', null, { side: 'own', subject: t, heavy: true, fxSrc: c.src });
+      await exhaustedFx(c.p, c.src, T, true);
     } },
   /* v198 EXHAUST_EITHER "Target an opposing Spirit. If it is refreshed, exhaust it; if it's exhausted, heavy exhaust it" */
   EXHAUST_EITHER: { chk: a => (a.match == null || hasMatch(a.match)) && (a.costLe == null || (Number.isInteger(a.costLe) && a.costLe >= 0 && a.costLe <= 20)),
@@ -74,8 +72,7 @@ Object.assign(FX_ACTIONS, {
       if (!t.exhausted) { t.exhausted = true; log(`${_nm(c)}: ${poss(c.opp)} ${CARDS[t.id].name} is exhausted.`); }
       else { setHeavy(t); log(`${_nm(c)}: ${poss(c.opp)} ${CARDS[t.id].name} is heavy exhausted.`); }
       io.view({ type: 'board' });
-      await fireFx(c.p, 'EXHAUSTED_FX', null, { side: 'opp', heavy: t.heavy, fxSrc: c.src });
-      await fireFx(c.opp, 'EXHAUSTED_FX', null, { side: 'own', subject: t, heavy: t.heavy, fxSrc: c.src });
+      await exhaustedFx(c.p, c.src, [t], t.heavy);
     } },
   /* "put a random card from the opposing Hand onto their Removed Zone" (the cards are kept in ctx.removedCards / ctx.removedN) */
   REMOVE_OPP_HAND: { chk: a => Number.isInteger(a.n) && a.n >= 1 && a.n <= 10 && (a.toSize == null || (Number.isInteger(a.toSize) && a.toSize >= 0 && a.toSize <= 10)) && (a.counterIfCostLe == null || (a.counterIfCostLe && Number.isInteger(a.counterIfCostLe.cost) && Number.isInteger(a.counterIfCostLe.n) && a.counterIfCostLe.n >= 1 && a.counterIfCostLe.n <= 5)),
@@ -165,9 +162,9 @@ Object.assign(FX_ACTIONS, {
       if (bonus) await FX_ACTIONS.COUNTER.run(c, { n: 1 });
     } },
   /* "during this battle, the opponent can't activate Burst effects" (cleared when the battle ends) */
-  NO_BURST_BATTLE: { chk: () => true, txt: () => "during this battle, the opponent can't activate Burst effects",
+  NO_BURST_BATTLE: { chk: a => a.color == null || COLORS.includes(a.color), txt: a => `during this battle, the opponent can't activate ${a.color ? cap(a.color) + ' ' : ''}Burst effects`,
     can: () => !!G && !!G.attacker,
-    run: async c => { G.noBurst = c.opp.key; log(`${_nm(c)}: ${poss(c.opp)} Burst effects cannot be activated during this battle.`); } }
+    run: async (c, a) => { if (a && a.color) G.noBurstType = { key: c.opp.key, color: a.color }; else G.noBurst = c.opp.key; log(`${_nm(c)}: ${poss(c.opp)} ${a && a.color ? cap(a.color) + ' ' : ''}Burst effects cannot be activated during this battle.`); } }
 });
 /* "During this turn, <do X> to all (your / opposing) Spirits" also reaches Spirits that come onto that side's Field later in the turn
    (Eternal manual p. 67, FAQ "About Targeting Effects" Q4; p. 68, FAQ "About 'BP+' and 'BP-' effects" Q3); a "Then, if 0 BP, destroy" part

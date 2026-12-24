@@ -12,7 +12,8 @@ async function summonFree(p, inst, opts) {           // summon/deploy without pa
   if (freeSummonLocked(p, inst)) { log(`${card.name}: its original cost must be paid to be summoned.`); return summonPaid(p, inst, { ...opts, costN: card.cost }); }
   trashSummonLock(p, inst); inst.viaDeck = p.deckSum === inst; p.deckSum = null;      // v614 "if summoned from the deck" (revealed/discarded decktop summons mark p.deckSum)
   removeFrom(p.hand, inst); removeFrom(p.soulState, inst); removeFrom(p.trash, inst); removeFrom(p.standby, inst); inst.inSoulState = false; inst.fxUsed = {}; if (p.limbo === inst) p.limbo = null;       // a Burst card that is summoned leaves the resolving zone
-  inst.viaFC = !!(opts && opts.formChange); inst.viaHS = false; inst.legacyN = 0; inst.viaFx = true; if (opts && opts.viaShaman) inst.viaShamanTurn = G.turnNo;      // v201 Shamanism summon mark inst.soulPaid = false; inst.soulLost = false; inst.mirage = false; inst.cores = 0; inst.soul = false; inst.exhausted = false; inst.heavy = false; inst.noAB = false; inst.summonedTurn = G.turnNo; inst.bpMod = 0;
+  inst.viaFC = !!(opts && opts.formChange); inst.viaHS = false; inst.legacyN = 0; inst.viaFx = true; if (opts && opts.viaShaman) inst.viaShamanTurn = G.turnNo;      // v201 Shamanism summon mark
+  inst.viaKind = opts && opts.manifest ? 'mani' : FX_CUR && FX_CUR.burst && FX_CUR.p === p ? 'burst' : null; inst.soulPaid = false; inst.soulLost = false; inst.mirage = false; inst.cores = 0; inst.soul = false; inst.exhausted = false; inst.heavy = false; inst.noAB = false; inst.summonedTurn = G.turnNo; inst.bpMod = 0;
   if (card.type === 'Spirit' || card.type === 'Brave' || card.type === 'Ultimate') {
     if (opts && opts.soul) inst.soul = true;                                   // v0.46 Ultra Manifest: the Soul Core is already on this card
     const got = takeCores(p, Math.max(0, card.levels[0].cores - (inst.soul ? 1 : 0)), inst.uid);
@@ -65,7 +66,7 @@ function parseCond(c) {
     const okInt = ['oppCounterLe', 'symColorsGe', 'oppLifeGe', 'blocksGe', 'oppExhaustedGe', 'oppReserveGe', 'reserveGe', 'handLe', 'handGe', 'lifeLe', 'anyLifeLe', 'counterGe', 'bedsGe', 'soulGe', 'oppHandGe', 'voidGe', 'soulLe', 'putGe', 'lifeGe', 'oppRemovedGe', 'removedGe', 'oppSpiritsLe', 'oppNexusGe', 'oppTrashGe', 'selfBpGe', 'blockerBpLe', 'attackerCostLe', 'oppRefreshedLe', 'legacyGe', 'crushedSpiritGe', 'selfLvGe', 'selfReductionGe', 'underCostGe'].includes(k) && Number.isInteger(v);
     const okStr = ((k === 'controlName' || k === 'controlLv2' || k === 'hasName' || k === 'soulOn' || k === 'selfNameHas' || k === 'nexusBraved' || k === 'pickedKeyword' || k === 'pickedFamily' || k === 'underFamily' || k === 'underName' || k === 'milledFamily' || k === 'hasNameAny' || k === 'hasNameUnder' || k === 'attackerKeyword' || k === 'blockerKeyword') && typeof v === 'string' && v.length > 0 && v.length <= 60)
       || (k === 'controlName' && Array.isArray(v) && v.length > 1 && v.length <= 4 && v.every(y => typeof y === 'string' && y.length > 0 && y.length <= 60));
-    const okCol = (k === 'trashAllColor' && COLORS.includes(v)) || k === 'hasSymbol' && (COLORS.includes(v) || (Array.isArray(v) && v.length >= 2 && v.length <= 3 && new Set(v).size === v.length && v.every(y => COLORS.includes(y))));      // v0.184: a list = all of those symbols
+    const okCol = (k === 'trashAllColor' && COLORS.includes(v)) || k === 'hasSymbol' && (COLORS.includes(v) || (Array.isArray(v) && v.length >= 2 && v.length <= 3 && v.every(y => COLORS.includes(y))));      // v0.184: a list = all of those symbols
     const okStep = k === 'step' && STEPS.includes(v);
     const okBool = (k === 'anyHeavy' || k === 'counterGeOpp' || k === 'viaDeck' || k === 'advented' || k === 'symColorsPlain' || k === 'srcSoul' || k === 'subjViaEffect' || k === 'outsideDraw' || k === 'firstBattle' || k === 'idle' || k === 'depleted' || k === 'attackerRefreshed' || k === 'selfExhausted' || k === 'soulInTrash' || k === 'soulInReserve' || k === 'byOpp' || k === 'byOppFx' || k === 'utHit' || k === 'prev' || k === 'sealed' || k === 'oppTurn' || k === 'attackStep' || k === 'selfAttacking' || k === 'selfBlocked' || k === 'sameLvBattle' || k === 'firstAttack' || k === 'firstBlock' || k === 'oppRemovedSpirit' || k === 'oppNoAB' || k === 'oppAllCantAB' || k === 'burstSet' || k === 'mirageSet' || k === 'oppBurstSet' || k === 'soulPaid' || k === 'selfSoul' || k === 'fewerSpirits' || k === 'viaFormChange' || k === 'viaHS' || k === 'viaLegacy' || k === 'viaMagirrate' || k === 'viaEffect' || k === 'oppLostByFx' || k === 'oppDepleted' || k === 'ownLostSpirit' || k === 'oppLifeReduced' || k === 'byBattle' || k === 'trashNoEx' || k === 'handLeOpp') && typeof v === 'boolean';
     const okNexus = k === 'nexusGe' && v && typeof v === 'object' && (v.n == null || (Number.isInteger(v.n) && v.n >= 1 && v.n <= 5)) && (v.colors == null || (Array.isArray(v.colors) && v.colors.length && v.colors.every(y => COLORS.includes(y))))
@@ -212,7 +213,7 @@ function parseEffects(arr) {
       }
       if (e.flag === 'EXTRA_SYMBOL') {                            // v193 "this Nexus gains an extra Blue symbol" (a conditional extra Field symbol)
         if (!COLORS.includes(e.color)) return { error: 'EXTRA_SYMBOL needs a "color"' };
-        o.color = e.color; o.n = Number.isInteger(e.n) && e.n >= 1 && e.n <= (e.replace === true ? 6 : 3) ? e.n : 1; if (e.replace === true && e.to !== 'own') o.replace = true;      // v555 replace: "change this Spirit's symbols to N <colour> symbols"
+        o.color = e.color; o.n = Number.isInteger(e.n) && e.n >= 1 && e.n <= (e.replace === true ? 6 : 3) ? e.n : 1; if (e.noStack === true && e.to === 'own') o.noStack = true; if (e.replace === true && e.to !== 'own') o.replace = true;      // v555 replace: "change this Spirit's symbols to N <colour> symbols"
       }
       if (e.flag === 'SUMMON_DISCOUNT') {                         // v391 "when you're summoning <match>, its cost gets -N" (own field; summonDiscountOf in effCost)
         if (!Number.isInteger(e.n) || e.n < 1 || e.n > 3) return { error: 'SUMMON_DISCOUNT needs a whole-number "n" (1-3)' };
@@ -303,7 +304,8 @@ function parseEffects(arr) {
       }
       if (e.flag === 'COST_RELIEF') {                             // v224 "when you would pay costs via your X effects, you can exhaust this Nexus: treat one cost as paid"
         if (!Number.isInteger(e.n) || e.n < 1 || e.n > 2) return { error: 'COST_RELIEF needs a whole-number "n" (1-2)' };
-        o.n = e.n;
+        if (typeof e.forTeam !== 'string' || !e.forTeam) return { error: 'COST_RELIEF needs "forTeam" (the team whose effects are paid for)' };
+        o.n = e.n; o.forTeam = e.forTeam;
       }
       if (e.flag === 'UNAFFECTED' && e.from != null) {               // v0.58 Armor / Heavy Armor / Ultra Armor / "unaffected by opposing <colour> <types> effects"
         const f = e.from, TY = ['Spirit', 'Brave', 'Nexus', 'Magic', 'Ultimate'];
@@ -333,16 +335,16 @@ function parseEffects(arr) {
       o.actions = ar.actions;
       if (e.braved === true) o.braved = true; if (e.braveSide != null) { if (!e.braved || (e.braveSide !== 'L' && e.braveSide !== 'R')) return { error: '"braveSide" is L or R on a braved effect' }; o.braveSide = e.braveSide; }      // Imagine Brave side effects (06b-brave.js)
       if (typeof e.subjBraved === 'string' && e.subjBraved && e.trigger === 'ALLY_ATTACKS') o.subjBraved = e.subjBraved;   // v0.45: "when your <family> Brave Spirit attacks" (Agateram Unleash)                      // [During Brave]: only while a Brave is combined with this Spirit (v0.37)
-      if (e.optional) o.optional = true; if (e.once) o.once = true; if (e.sameName) o.sameName = true; if (e.alsoAdvent && e.trigger === 'SUMMONED') o.alsoAdvent = true; if (e.self && (e.trigger === 'EXHAUSTED_FX' || e.trigger === 'SOUL_PLACED' || e.trigger === 'ALLY_LIFE_HIT' || e.trigger === 'ALLY_BLOCKED' || e.trigger === 'ALLY_BATTLE_END')) o.self = true;
+      if (e.optional) o.optional = true; if (e.once) o.once = true; if (e.sameName) { if (!e.once) return { error: '"sameName" needs "once": true (it only widens Once Per Turn to the card name)' }; o.sameName = true; } if (e.alsoAdvent && e.trigger === 'SUMMONED') o.alsoAdvent = true; if (e.self && (e.trigger === 'EXHAUSTED_FX' || e.trigger === 'SOUL_PLACED' || e.trigger === 'ALLY_LIFE_HIT' || e.trigger === 'ALLY_BLOCKED' || e.trigger === 'ALLY_BATTLE_END')) o.self = true;
       if (e.other === true && /^(ALLY_|RUMBLE_DISCARD$)/.test(e.trigger)) o.other = true; if (e.exOnly === true && e.trigger === 'RUMBLE_DISCARD') o.exOnly = true;      // v0.185 Rumble discard: exOnly = at least one discarded card has an EX Symbol; other = besides the Rumble's own Spirit
       if (e.diffName === true && /^ALLY_/.test(e.trigger)) o.diffName = true;      // v0.197 "with a different name from this Spirit's"
-      if (e.costLeCounters === true) o.costLeCounters = true;
+      if (e.costLeCounters === true) o.costLeCounters = true; if (e.notBurstMani === true && e.trigger === 'OPP_SUMMONED') o.notBurstMani = true;
       if (e.viaHoly === true && e.trigger === 'LIFE_UP') o.viaHoly = true;      // v578 LIFE_UP only via Holy Life
       if (e.noStack === true) o.noStack = true;      // v0.40: "your other X" / "(Can't Stack)"
       if (e.attackingOnly === true && (e.trigger === 'BATTLE_WIN' || e.trigger === 'ALLY_BATTLE_WIN')) o.attackingOnly = true;   // v0.72 (During Attack): only as the attacker
       if (e.blockingOnly === true && (e.trigger === 'BATTLE_WIN' || e.trigger === 'ALLY_BATTLE_WIN')) o.blockingOnly = true;   // v0.74 (When Blocks) battle result: only as the blocker
       if (e.alsoBlocks && e.trigger === 'ATTACKS') o.alsoBlocks = true; if (e.alsoDepleted === true && e.trigger === 'DESTROYED') o.alsoDepleted = true;      // v0.177 "(When Depleted/Destroyed by the Opponent)"
-      if (e.trigger === 'EXHAUSTED_FX' && (e.exSide === 'own' || e.exSide === 'opp')) o.exSide = e.exSide;      // v0.199 "your Spirits" / "the opposing Spirits" exhausted by your effect
+      if (e.trigger === 'EXHAUSTED_FX') { if (['own', 'opp', 'any'].includes(e.exSide)) o.exSide = e.exSide; if (['own', 'opp', 'any'].includes(e.cause)) o.cause = e.cause; }      // v0.199 "your Spirits" / "the opposing Spirits" exhausted by your effect
       if (e.trigger === 'EXHAUSTED_FX' && e.match != null) { if (!hasMatch(e.match)) return { error: 'EXHAUSTED_FX "match" must look like {"family":["Cyantree"]}' }; o.match = e.match; }      // v220
       if (e.trigger === 'OPP_DESTROYED_FX' || e.trigger === 'EXHAUSTED_FX') {      // v0.196 "When opposing Spirits are destroyed by your effect"
         if (e.zeroBp === true) o.zeroBp = true;

@@ -862,7 +862,8 @@
     "trigger": "SUMMONED",
     "lv": [
      1,
-     2
+     2,
+     3
     ],
     "optional": true,
     "actions": [
@@ -880,7 +881,7 @@
       "rest": "trash"
      }
     ],
-    "raw": "[LV1][LV2] {{Meal|Cost 6 or less}} (When Summoned) You can reveal two cards from your decktop. Among them, you can summon one Cost 6 or less \"Drifting Spirit\" family Spirit card, without paying the cost. Discard any unsummoned or remaining cards."
+    "raw": "[LV1][LV2][LV3] {{Meal|Cost 6 or less}} (When Summoned) You can reveal two cards from your decktop. Among them, you can summon one Cost 6 or less \"Drifting Spirit\" family Spirit card, without paying the cost. Discard any unsummoned or remaining cards."
    }
   ]
  },
@@ -1250,7 +1251,7 @@
  },
  {
   "id": "BS35-074",
-  "fxComplete": true,
+  "fxComplete": false,
   "effects": [
    {
     "trigger": "STATIC",
@@ -1266,6 +1267,9 @@
      2
     ]
    }
+  ],
+  "residual": [
+   "LV2: \"When your Life is reduced, send the (Soul Core) from your Trash to any of your War Dragon family Spirits\" is not built"
   ]
  },
  {

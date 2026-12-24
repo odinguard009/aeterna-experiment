@@ -3150,7 +3150,6 @@
      2
     ],
     "once": true,
-    "noStack": true,
     "optional": true,
     "match": {
      "keyword": "Shamanism"
@@ -3165,7 +3164,8 @@
       "n": 1
      }
     ],
-    "raw": "[LV2] (Your Attack Step) (CSOPT) When the opposing Life is reduced by your Spirit with Shamanism, you can draw a card."
+    "raw": "[LV2] (Your Attack Step) (CSOPT) When the opposing Life is reduced by your Spirit with Shamanism, you can draw a card.",
+    "sameName": true
    }
   ]
  },
@@ -3511,7 +3511,8 @@
       "toAttacker": true
      }
     ],
-    "raw": "[LV2] (True Release) (Your Attack Step) (CSOPT) At the end of battle of your Spirit with Amplify, target one of your attacking Spirits. Send a core, besides (Soul Core), from your Trash to it."
+    "raw": "[LV2] (True Release) (Your Attack Step) (CSOPT) At the end of battle of your Spirit with Amplify, target one of your attacking Spirits. Send a core, besides (Soul Core), from your Trash to it.",
+    "sameName": true
    }
   ]
  },
@@ -3539,7 +3540,9 @@
       }
      }
     ],
-    "raw": "[LV1-2] (Opposing Attack Step) (CSOPT) When you use a Magic card, you can target a \"Topaz\" family Spirit you control. Refresh it."
+    "raw": "[LV1-2] (Opposing Attack Step) (CSOPT) When you use a Magic card, you can target a \"Topaz\" family Spirit you control. Refresh it.",
+    "once": true,
+    "sameName": true
    },
    {
     "trigger": "ACTIVATE",
@@ -3548,7 +3551,7 @@
      "FLASH"
     ],
     "when": "oppAttack",
-    "once": true,
+    "once": false,
     "lv": [
      2
     ],
@@ -3580,7 +3583,6 @@
      2
     ],
     "once": true,
-    "noStack": true,
     "optional": true,
     "match": {
      "type": "Magic"
@@ -3597,7 +3599,8 @@
       "battle": true
      }
     ],
-    "raw": "[LV1-2] (Opposing Attack Step) (CSOPT) When you use a Magic card, you can target one of your Spirits. During this battle, give it +2000 BP."
+    "raw": "[LV1-2] (Opposing Attack Step) (CSOPT) When you use a Magic card, you can target one of your Spirits. During this battle, give it +2000 BP.",
+    "sameName": true
    },
    {
     "trigger": "MAGIC_USED",
@@ -3605,7 +3608,6 @@
      2
     ],
     "once": true,
-    "noStack": true,
     "match": {
      "type": "Magic",
      "family": [
@@ -3622,7 +3624,8 @@
       "n": 1
      }
     ],
-    "raw": "[LV2] (Your Turn) (CSOPT) When you use a \"Topaz\" family Magic card, if your Hand is five or less, draw a card."
+    "raw": "[LV2] (Your Turn) (CSOPT) When you use a \"Topaz\" family Magic card, if your Hand is five or less, draw a card.",
+    "sameName": true
    }
   ]
  },
@@ -3652,7 +3655,6 @@
     "lv": [
      2
     ],
-    "once": true,
     "bySrc": {
      "type": "Magic",
      "family": [
@@ -3767,26 +3769,6 @@
  {
   "id": "26RBS01-108",
   "effects": [
-   {
-    "trigger": "DESTROYED",
-    "lv": [
-     1,
-     2
-    ],
-    "actions": [
-     {
-      "do": "BP_TARGET",
-      "n": 3000,
-      "to": "pick",
-      "match": {
-       "family": [
-        "Ferobeast"
-       ]
-      }
-     }
-    ],
-    "raw": "[LV1-2] (When Destroyed) Target one of your \"Ferobeast\" family Spirits. During this turn, give it +3000 BP."
-   },
    {
     "trigger": "DESTROYED",
     "lv": [

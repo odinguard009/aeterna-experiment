@@ -12,12 +12,12 @@ CSS keyframes: 91
 | rvIn | mk-glue.css | 683 |
 | rvOut | mk-glue.css | 684 |
 | rvCard | mk-glue.css | 685 |
-| rsPop | mk-glue.css | 711 |
-| aeBurst | mk-glue.css | 726 |
-| aeSweep | mk-glue.css | 729 |
-| aeDrift | mk-glue.css | 732 |
-| kc-in | mk-glue.css | 804 |
-| kc-in-r | mk-glue.css | 805 |
+| rsPop | mk-glue.css | 712 |
+| aeBurst | mk-glue.css | 727 |
+| aeSweep | mk-glue.css | 730 |
+| aeDrift | mk-glue.css | 733 |
+| kc-in | mk-glue.css | 805 |
+| kc-in-r | mk-glue.css | 806 |
 | mk-foil | mockup.css | 131 |
 | mk-shake | mockup.css | 164 |
 | mk-pulse | mockup.css | 166 |
@@ -95,7 +95,7 @@ CSS keyframes: 91
 | breathe | styles.css | 1179 |
 | slide | styles.css | 1180 |
 | coin-spin | styles.css | 1217 |
-| aeMagic | styles.css | 1237 |
+| aeMagic | styles.css | 1240 |
 
 Functions in 13g-anim.js: 30
 
