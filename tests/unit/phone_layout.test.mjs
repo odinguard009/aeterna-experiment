@@ -133,13 +133,16 @@ test('PL-09 your Field, the result title and the Key Card banner are centred', a
     const P = BS.G.p.player, O = BS.G.p.opponent; P.spirits = []; P.nexus = []; P.burst = null; BS.render(); await wait(200);
     const empty = [...document.querySelectorAll('#view-playmat [data-scroll^="player-"] *')].find(e => /^empty$/i.test(e.textContent.trim()) && e.getBoundingClientRect().width);
     const field = Math.abs(mid(empty) - innerWidth / 2);
+    const caps = [...document.querySelectorAll('#view-playmat .row-header-badge span:first-child')].filter(e => e.getBoundingClientRect().width).map(e => e.getBoundingClientRect().left), labels = Math.max(...caps) - Math.min(...caps);
     O.spirits = [O.spirits[0] || BS.mkInst(Object.keys(BS.CARDS)[0])]; BS.render(); await wait(200);
     BS.win('player', 'test'); await wait(1200);
-    const big = document.querySelector('.rs-big'), range = document.createRange(); range.selectNodeContents(big);
+    const big = document.querySelector('.rs-big'); big.textContent = 'MATCH OVER'; big.style.width = '200px'; big.style.marginInline = 'auto';   /* the owner's phone wraps it (larger system font) */
+    const tl = document.querySelectorAll('.rs-tile small')[1]; tl.textContent = 'Player Life'; tl.style.width = '60px'; const tr = document.createRange(); tr.selectNodeContents(tl); const tile = Math.max(...[...tr.getClientRects()].map(q => Math.abs(q.left + q.width / 2 - mid(tl))));
+    const range = document.createRange(); range.selectNodeContents(big);
     const lines = [...range.getClientRects()].map(q => Math.abs(q.left + q.width / 2 - mid(big)));
     const k = document.createElement('div'); k.className = 'ae-a-keycut'; k.style.cssText = 'left:0;top:100px;width:' + innerWidth + 'px;height:150px;animation:none'; k.innerHTML = '<i class="kc-art"></i><span class="kc-tx"><small>KEY CARD</small><b>Name</b></span>'; document.getElementById('ae-fx').appendChild(k);
     const art = k.querySelector('.kc-art'), name = k.querySelector('b');
-    return { field, title: Math.max(...lines), art: Math.abs(mid(art) - innerWidth / 2), name: Math.abs(mid(name) - innerWidth / 2), below: name.getBoundingClientRect().top >= art.getBoundingClientRect().bottom };
+    return { field, labels, tile, wrapped: lines.length, title: Math.max(...lines), art: Math.abs(mid(art) - innerWidth / 2), name: Math.abs(mid(name) - innerWidth / 2), below: name.getBoundingClientRect().top >= art.getBoundingClientRect().bottom };
   });
-  assert.ok(r.field <= 3 && r.title <= 4 && r.art <= 4 && r.name <= 4 && r.below, JSON.stringify(r)); assert.deepEqual(errors, []); await ctx.close();
+  assert.ok(r.labels <= 2 && r.tile <= 4 && r.wrapped >= 2 && r.field <= 3 && r.title <= 4 && r.art <= 4 && r.name <= 4 && r.below, JSON.stringify(r)); assert.deepEqual(errors, []); await ctx.close();
 });
