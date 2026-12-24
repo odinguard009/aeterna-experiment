@@ -15,7 +15,7 @@ test('FA-01 an effect of a CPU-side field card scrolls it into view; the same on
     const seen = [], orig = Element.prototype.scrollIntoView;
     Element.prototype.scrollIntoView = function () { seen.push(this.dataset.v || ''); };
     const fire = (side, uid) => { seen.length = 0; BS.io.view({ type: 'effect', side, id, uid, text: 'x', trg: '' }); return seen.slice(); };
-    const first = os.find(f => { const e = document.querySelector(`[data-v="opponent:${f.uid}"]`).getBoundingClientRect(); return e.left > 40 && e.right < innerWidth - 40; });
+    const first = os.find(f => { const e = [...document.querySelectorAll('[data-v]')].find(x => x.dataset.v.endsWith(':' + f.uid)), q = e && e.getBoundingClientRect(); return q && q.left > 40 && q.right < innerWidth - 40; });
     const out = { shown: first && fire('opponent', first.uid), cpu: fire('opponent', a.uid), human: fire('player', b.uid) };
     P.cpu = true; out.watch = fire('player', b.uid);      // Watch CPU vs CPU: your side is a CPU side too
     Element.prototype.scrollIntoView = orig; return out;
