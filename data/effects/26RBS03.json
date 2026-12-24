@@ -409,7 +409,8 @@
       "targets": 1,
       "each": 1,
       "untilOne": true,
-      "coresLe": 3
+      "coresLe": 3,
+      "soulToo": true
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) Target an opposing Spirit with three cores or less on it. Send cores from it to the Reserve until one core remains. (The opponent chooses which cores to send)"
@@ -568,7 +569,8 @@
       "costLe": 3,
       "if": {
        "oppTurn": false
-      }
+      },
+      "soulToo": true
      },
      {
       "do": "OPP_CORES_TO_RESERVE",
@@ -577,7 +579,8 @@
       "costLe": 3,
       "if": {
        "oppTurn": true
-      }
+      },
+      "soulToo": true
      }
     ],
     "raw": "[LV1-2] (When Destroyed) Target an opposing Cost 3 or less Spirit. Send a core each from it to the Reserve. If it's the opposing turn, target three Spirits instead. (The opponent chooses which cores to send)"
@@ -750,7 +753,8 @@
      {
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 1,
-      "each": 1
+      "each": 1,
+      "soulToo": true
      },
      {
       "do": "DRAW",
@@ -2599,7 +2603,8 @@
       "costLe": 6,
       "if": {
        "prev": true
-      }
+      },
+      "soulToo": true
      }
     ],
     "raw": "[LV2] (True Release) (Opposing Attack Step) When your Life is reduced, you can exhaust this Nexus. If exhausted, target an opposing Cost 6 or less Spirit. Send cores from it to the Reserve until one core remains on it. (The opponent chooses which cores to send)"
@@ -3687,7 +3692,8 @@
       "each": 1,
       "if": {
        "pickedFamily": "Dark Puce"
-      }
+      },
+      "soulToo": true
      }
     ],
     "raw": "[LV1-2] (When Summoned) You can reveal three cards from your decktop. Discard a Spirit card among them. Return any remaining cards to the deckbottom in any order. Then, if the discarded card has the \"Dark Puce\" family, target an opposing Spirit. Send a core from it to the Reserve. (The opponent chooses which cores to send)"

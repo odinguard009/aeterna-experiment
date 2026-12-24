@@ -69,12 +69,13 @@ async function endOfBattle() {
       continue;
     }
     if (q.rumble) {
-      let n = q.rumble;
+      let n = q.rumble + rumbleBonus(q.src);
       const b = G.blocker;
       if (b && q.opp.trash.includes(b) && CARDS[b.id].type === 'Spirit') n -= CARDS[b.id].cost;   // FAQ 31592/31621: only a Spirit blocker in the Trash reduces the mill
       if (n <= 0) { log(`${name}: Rumble discards nothing (the blocker's cost covers it).`); continue; }
-      const top = q.opp.deck.splice(0, Math.min(n, q.opp.deck.length));
+      const top = q.opp.deck.splice(0, Math.min(n + millOppPlus(q.p, q.src), q.opp.deck.length));
       for (const x of top) q.opp.trash.push(x);
+      if (top.length) turnNote(q.p, 'milled', q.src);
       log(`${name}: Rumble discards ${top.length} card${top.length === 1 ? '' : 's'} from ${poss(q.opp)} Deck.`);
       io.view({ type: 'board' });
       await fireFx(q.p, 'RUMBLE_DISCARD', q.src, { subject: q.src, exCount: top.filter(x => CARDS[x.id].exSymbols > 0).length });      // v0.185 "When cards are discarded by your Rumble"

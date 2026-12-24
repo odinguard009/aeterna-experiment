@@ -1250,8 +1250,7 @@
       "max": 15,
       "fresh": true
      }
-    ],
-    "raw": "{{gs|2}} [LV2] Flash - (Either Attack Step) (Send two cores from this Nexus to the Void) Summon a \"Creation\" family card from your Hand/Removed Zone."
+    ]
    },
    {
     "trigger": "ALLY_SUMMONED",
@@ -1395,8 +1394,7 @@
       "max": 15,
       "fresh": true
      }
-    ],
-    "raw": "Grand Field [LV2] Flash - (Either Attack Step) Once per turn, by putting a card from your Hand face-down onto the Removed Zone, destroy an opposing Spirit/Ultimate with three or less cores on it."
+    ]
    },
    {
     "trigger": "ALLY_SUMMONED",

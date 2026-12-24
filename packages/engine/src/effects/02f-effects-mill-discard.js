@@ -20,9 +20,10 @@ Object.assign(FX_ACTIONS, {
     run: async (c, a) => {
       if (deckDiscardLocked()) { c.ctx.did = false; log(`${_pn(c)}: cards can't be discarded from a Deck.`); return; }
       if (c.opp.deck.length) await deckSummonOffer(c.opp, c.opp.hand.concat(c.opp.trash));      // v544 "can be summoned when your Deck would be discarded" (Hand/Trash)
-      const top = c.opp.deck.splice(0, Math.min(a.perLostCores ? (c.src.lostCores || 0) : a.perOppHand ? c.opp.hand.length : a.n + (a.perCounterMax ? Math.min(c.p.count || 0, a.perCounterMax) : 0), c.opp.deck.length)); if (!top.length) { c.ctx.did = false; return; }
+      const top = c.opp.deck.splice(0, Math.min(a.perLostCores ? (c.src.lostCores || 0) : a.perOppHand ? c.opp.hand.length : a.n + (a.perCounterMax ? Math.min(c.p.count || 0, a.perCounterMax) : 0) + millOppPlus(c.p, c.src), c.opp.deck.length)); if (!top.length) { c.ctx.did = false; return; }
       await deckSummonOffer(c.opp, top.slice(), top);      // v544 "would be discarded by an opposing Deck-discarding effect, before sending it to the Trash, you can summon it"
       for (const x of top) c.opp.trash.push(x);
+      c.ctx.crushed = top; turnNote(c.p, 'milled', c.src);
       log(`${_pn(c)}: ${top.length} card${top.length === 1 ? '' : 's'} from the opposing Deck go to the Trash.`);
       io.view({ type: 'board' });
     } },

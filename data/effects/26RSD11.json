@@ -1,51 +1,538 @@
 [
  {
+  "id": "26RSD11-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "MILL_OPP",
+      "n": 2
+     }
+    ],
+    "raw": "[LV2] (When Destroyed) Discard two cards from the opposing decktop."
+   }
+  ]
+ },
+ {
+  "id": "26RSD11-002",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "bp": 2000,
+    "to": "self",
+    "blockingOnly": true
+   }
+  ]
+ },
+ {
   "id": "26RSD11-003",
   "mechanics": [
    "Rumble"
   ],
-  "fxComplete": false
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_TRASH",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1-2] (When Destroyed) Put a core from the Void to your Trash."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "RUMBLE",
+      "n": 3
+     }
+    ],
+    "raw": "[LV2] {{Rumble|3}} During Attack At the end of battle, discard three cards from the opposing decktop. For each cost of the Spirit card that blocked in the opposing Trash, it discards -1 card."
+   }
+  ]
  },
  {
   "id": "26RSD11-004",
   "mechanics": [
    "Rumble"
   ],
-  "fxComplete": false
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "RUMBLE",
+      "n": 4
+     }
+    ],
+    "raw": "[LV1-2] {{Rumble|4}} During Attack At the end of battle, discard four cards from the opposing decktop. For each cost of the Spirit card that blocked in the opposing Trash, it discards -1 card."
+   },
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "MILL_OPP",
+      "n": 4
+     }
+    ],
+    "raw": "[LV2] (True Release) (When Destroyed) Discard four cards from the opposing decktop."
+   }
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RSD11-005",
   "mechanics": [
    "Rumble"
   ],
-  "fxComplete": false
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "anyNexus",
+      "match": {
+       "color": "blue"
+      }
+     }
+    ]
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "MILL_OPP",
+      "n": 4
+     }
+    ],
+    "raw": "[LV2] (True Release) (When Attacks) Discard four cards from the opposing decktop."
+   }
+  ],
+  "trueRelease": true
+ },
+ {
+  "id": "26RSD11-006",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "MAIN",
+     "FLASH"
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "cost": {
+     "exhaustSelfOr": {
+      "kind": "nexus",
+      "match": {
+       "color": "blue"
+      }
+     }
+    },
+    "actions": [
+     {
+      "do": "MILL_OPP",
+      "n": 1
+     }
+    ],
+    "raw": "[LV1-2] {{Invoke|Flash}} (Once Per Turn) Exhaust this Spirit, or one of your Blue Nexuses ▶ Discard a card from the opposing decktop."
+   },
+   {
+    "trigger": "END_STEP",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "if": {
+     "milledOppTurn": true
+    },
+    "actions": [
+     {
+      "do": "REFRESH_SPIRIT",
+      "match": {
+       "family": [
+        "Stormland"
+       ]
+      }
+     }
+    ],
+    "raw": "[LV2] (True Release) (Your End Step) If any card was discarded from the opposing deck by your effect this turn, you can target one of your \"Stormland\" family Spirits. Refresh it."
+   }
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RSD11-007",
   "mechanics": [
    "Legacy"
   ],
-  "fxComplete": false
+  "fxComplete": true,
+  "legacy": true
  },
  {
   "id": "26RSD11-008",
   "mechanics": [
    "Legacy"
   ],
-  "fxComplete": false
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1,
+     2
+    ],
+    "alsoBlocks": true,
+    "actions": [
+     {
+      "do": "MILL_OPP",
+      "n": 1
+     },
+     {
+      "do": "BP_TARGET",
+      "n": 3000,
+      "to": "self",
+      "battle": true,
+      "if": {
+       "crushedSpiritGe": 1
+      }
+     }
+    ],
+    "raw": "[LV1-2] (When Attacks/Blocks) Discard one card from the opposing decktop. If a Spirit card is discarded, during this battle, this Spirit gains +3000 BP."
+   }
+  ],
+  "legacy": true
+ },
+ {
+  "id": "26RSD11-009",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "flag": "SUMMON_SYMBOL",
+    "to": "own",
+    "color": "blue",
+    "match": {
+     "type": "Spirit",
+     "family": [
+      "Stormland"
+     ],
+     "costGe": 6
+    },
+    "raw": "[LV1-2] When you're summoning a Cost 6 or more \"Stormland\" family Spirit card, this Nexus gains an extra Blue symbol."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     2
+    ],
+    "flag": "MILL_OPP_PLUS",
+    "to": "own",
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "26RSD11-010",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ACTIVATE",
+    "invoke": true,
+    "timing": [
+     "FLASH"
+    ],
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "when": "oppAttack",
+    "cost": {
+     "destroyOwn": {
+      "kind": "spirit",
+      "match": {
+       "family": [
+        "Cyantree",
+        "Stormland"
+       ]
+      },
+      "nonBlocking": true
+     }
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 3
+     }
+    ],
+    "raw": "[LV1-2] (Opposing Attack Step) {{Invoke|Flash}} (Once Per Turn) Destroy one of your non-blocking \"Cyantree\"/\"Stormland\" family Spirits ▶ Target an opposing Cost 3 or less Spirit. Destroy it."
+   },
+   {
+    "trigger": "ALLY_LIFE_HIT",
+    "lv": [
+     2
+    ],
+    "match": {
+     "type": "Spirit",
+     "keyword": "Rumble"
+    },
+    "once": true,
+    "sameName": true,
+    "noStack": true,
+    "if": {
+     "step": "ATTACK",
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "RUMBLE_BONUS",
+      "n": 2
+     }
+    ],
+    "raw": "[LV2] (Your Attack Step) (CSOPT) When the attack of your Spirit with Rumble reduces the opposing Life, target one of your attacking Spirits. During this battle, the number specified by its Rumble gets +2."
+   }
+  ]
+ },
+ {
+  "id": "26RSD11-011",
+  "fxComplete": true,
+  "magic": {
+   "timing": [
+    "MAIN",
+    "FLASH"
+   ],
+   "effect": null,
+   "value": 0,
+   "by": {
+    "MAIN": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "REVEAL_PICK",
+       "n": 5,
+       "match": {
+        "type": "Nexus",
+        "family": [
+         "Cyantree",
+         "Stormland"
+        ]
+       },
+       "rest": "bottom"
+      }
+     ]
+    },
+    "FLASH": {
+     "effect": "ACTIONS",
+     "value": 0,
+     "actions": [
+      {
+       "do": "BP_TARGET",
+       "n": 3000,
+       "to": "pick"
+      }
+     ]
+    }
+   }
+  }
  },
  {
   "id": "26RSD11-012",
   "mechanics": [
    "Soul Magic"
   ],
-  "fxComplete": false
+  "fxComplete": true,
+  "soulMagic": "blue",
+  "magic": {
+   "timing": [
+    "FLASH"
+   ],
+   "effect": "ACTIONS",
+   "value": 0,
+   "actions": [
+    {
+     "do": "DESTROY",
+     "costLe": 3
+    },
+    {
+     "do": "EXHAUST_OWN_NEXUS",
+     "match": {
+      "color": "blue"
+     },
+     "may": true
+    },
+    {
+     "do": "DESTROY",
+     "costLe": 5,
+     "if": {
+      "prev": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "26RSD11-X01",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "bp": 1000,
+    "to": "own",
+    "match": {
+     "color": "blue",
+     "type": "Spirit"
+    },
+    "noStack": true,
+    "if": {
+     "milledOppTurn": false
+    },
+    "raw": "[LV1-2] (Can't Stack) All your Blue Spirits gain +1000 BP. If any card was discarded from the opposing deck by your effect this turn, gain +2000 BP instead."
+   },
+   {
+    "trigger": "STATIC",
+    "lv": [
+     1,
+     2
+    ],
+    "bp": 2000,
+    "to": "own",
+    "match": {
+     "color": "blue",
+     "type": "Spirit"
+    },
+    "noStack": true,
+    "if": {
+     "milledOppTurn": true
+    },
+    "raw": "[LV1-2] (Can't Stack) All your Blue Spirits gain +1000 BP. If any card was discarded from the opposing deck by your effect this turn, gain +2000 BP instead."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "alsoBlocks": true,
+    "actions": [
+     {
+      "do": "MILL_OPP",
+      "n": 1
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 4,
+      "if": {
+       "crushedSpiritGe": 1,
+       "oppTurn": false,
+       "step": "ATTACK"
+      }
+     }
+    ],
+    "raw": "[LV2] (True Release) (When Attacks/Blocks) Discard a card from the opposing decktop. If it's your Attack Step and a Spirit card is discarded, target an opposing Cost 4 or less Spirit. Destroy it."
+   }
+  ],
+  "trueRelease": true
  },
  {
   "id": "26RSD11-X02",
   "mechanics": [
    "Legacy"
   ],
-  "fxComplete": false
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 6,
+      "if": {
+       "milledOppTurn": true
+      }
+     },
+     {
+      "do": "DESTROY",
+      "costLe": 4,
+      "if": {
+       "milledOppTurn": false
+      }
+     }
+    ],
+    "raw": "[LV1-2] (When Summoned) Target an opposing Cost 4 or less Spirit. Destroy it. If any card was discarded from the opposing deck by your effect this turn, the targeting cost becomes 6 or less instead."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "RUMBLE",
+      "n": 7
+     }
+    ],
+    "raw": "[LV2] (True Release) {{Rumble|7}} During Attack At the end of battle, discard seven cards from the opposing decktop. For each cost of the Spirit card that blocked in the opposing Trash, it discards -1 card."
+   }
+  ],
+  "trueRelease": true,
+  "legacy": true
  }
 ]

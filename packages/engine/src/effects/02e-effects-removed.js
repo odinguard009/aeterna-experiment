@@ -6,7 +6,7 @@
    --------------------------------------------------------------------- */
 function setHeavy(t) { t.exhausted = true; t.heavy = true; }
 function refreshOne(t) { if (t.gpNoRefresh || (G && ownerOf(t) && flagActiveField(ownerOf(t), 'NO_REFRESH', t)) || heavyLocked(t)) return;      // v551 STATIC NO_REFRESH (to:'opp'): "every opposing Spirit/Ultimate/Grandwalker Nexus can't refresh"
-  if (t.heavy) t.heavy = false; else t.exhausted = false; }          // one Refresh: Heavy Exhaust -> Exhaust, Exhaust -> Ready
+  if (t.heavy) t.heavy = false; else { const was = t.exhausted; t.exhausted = false; if (was) refreshedEv(t); } }          // one Refresh: Heavy Exhaust -> Exhaust, Exhaust -> Ready
 function toRemoved(owner, card) { owner.removed.push(card); if (G && G.evQ && !G.over) G.evQ.push({ type: 'REMOVED', key: owner.key }); }
 function fromHandRemoved(owner, card) { removeFrom(owner.hand, card); toRemoved(owner, card); }
 const _nm = c => CARDS[c.src.id].name;
@@ -211,7 +211,7 @@ FX_ACTIONS.SACRIFICE_RUMBLE = {
     const n = rumbleNOf(c.p, t);
     log(`${CARDS[c.src.id].name}: ${poss(c.p)} ${CARDS[t.id].name} is destroyed.`);
     removeSpirit(c.p, t, 'destroyed', false); checkDepletion(c.p);
-    if (!deckDiscardLocked()) { const top = c.opp.deck.splice(0, Math.min(n, c.opp.deck.length)); for (const x of top) c.opp.trash.push(x); log(`${CARDS[c.src.id].name}: ${top.length} card${top.length === 1 ? '' : 's'} from the opposing Deck go to the Trash.`); }
+    if (!deckDiscardLocked()) { const top = c.opp.deck.splice(0, Math.min(n, c.opp.deck.length)); for (const x of top) c.opp.trash.push(x); if (top.length) turnNote(c.p, 'milled', c.src); log(`${CARDS[c.src.id].name}: ${top.length} card${top.length === 1 ? '' : 's'} from the opposing Deck go to the Trash.`); }
     io.view({ type: 'board' });
   } };
 

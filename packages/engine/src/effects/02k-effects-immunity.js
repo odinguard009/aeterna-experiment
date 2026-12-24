@@ -50,7 +50,8 @@ for (const A of actions) {
     if (!Array.isArray(L) || !c || !c.p || !G) return L;
     const a = rest.find(x => x && typeof x === 'object' && typeof x.do === 'string');
     const opp = G.p[other(c.p.key)], oppField = fieldList(opp);
-    return L.filter(x => !(x && ((G.p.player.trash.includes(x) || G.p.opponent.trash.includes(x)) && trashSafe(x, c)))
+    const only = c.ctx && c.ctx.only;      // TARGET_OPP (02zb): the targets are already chosen
+    return L.filter(x => !(only && !only.includes(x)) && !(x && ((G.p.player.trash.includes(x) || G.p.opponent.trash.includes(x)) && trashSafe(x, c)))
       && !(x && oppField.includes(x) && CARDS[x.id].type === 'Ultimate' && c.src && spiritOnly(c.src.id, c.spiritOnly))
       && !(x && !(a && a.ignoreImmune === true) && oppField.includes(x) && (fxImmune(opp, x, c) || camouBlocks(opp, x, c)))
       && !(x && fieldList(c.p).includes(x) && notForUlt(c.src, x, c.spiritOnly))

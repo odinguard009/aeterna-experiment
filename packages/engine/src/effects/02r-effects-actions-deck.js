@@ -59,12 +59,13 @@ Object.assign(FX_ACTIONS, {
       const nm = CARDS[c.src.id].name, top = c.p.deck.splice(0, Math.min(a.n, c.p.deck.length)); c.p.revealed = top;
       log(`${nm}: ${who(c.p)} ${c.p.cpu ? 'reveals' : 'reveal'} ${top.map(x => CARDS[x.id].name).join(', ') || 'nothing'}.`); io.view({ type: 'board' });
       await revealedFx(c.p);
-      let k = 0;
+      let k = 0; c.p.simul = [];      // cards summoned by one effect are paid for at the same time: no symbol of the first reduces the second (official Q31837)
       for (let j = 0; j < (a.maxSummon || 1); j++) {
         const dep = await chooseCard(c, c.p.revealed.filter(x => fxMatch(CARDS[x.id], a.match) && (!a.diffName || CARDS[x.id].name !== nm) && (a.allowBrave && CARDS[x.id].type === 'Brave' ? canPlaceBraveFree(c.p, x) : canPlaceBy(c.p, x, a.pay))), `✨ ${nm}`, 'Choose a revealed card to summon/deploy' + (a.pay ? ' (you pay its cost).' : '.'), true);
         if (!dep) break;
-        removeFrom(c.p.revealed, dep); c.p.hand.push(dep); c.p.deckSum = dep; if (await summonBy(c.p, dep, a.pay)) k++; else { removeFrom(c.p.hand, dep); c.p.revealed.push(dep); break; }
+        removeFrom(c.p.revealed, dep); c.p.hand.push(dep); c.p.deckSum = dep; if (await summonBy(c.p, dep, a.pay)) { k++; c.p.simul.push(dep); } else { removeFrom(c.p.hand, dep); c.p.revealed.push(dep); break; }
       }
+      c.p.simul = null;
       if (a.add && fieldList(c.p).concat(c.p.trash).includes(c.src) && lvNo(c.src) >= a.add.lv) {
         const t = await chooseCard(c, c.p.revealed.filter(x => fxMatch(CARDS[x.id], a.add.match)), `✨ ${nm}`, 'You can add a revealed matching card to your Hand.', true);
         if (t) { removeFrom(c.p.revealed, t); c.p.hand.push(t); handUp(c.p, 1); log(`${nm}: ${CARDS[t.id].name} is added to the Hand.`); k++; }

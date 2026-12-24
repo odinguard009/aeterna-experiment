@@ -564,7 +564,8 @@
       "targets": 1,
       "each": 1,
       "untilOne": true,
-      "costLe": 5
+      "costLe": 5,
+      "soulToo": true
      }
     ],
     "raw": "[LV2] (When Attacks) Target an opposing Cost 5 or less Spirit. Send cores from it to the Reserve until one core remains. (The opponent chooses which cores to send)"
@@ -783,7 +784,8 @@
      {
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 1,
-      "each": 1
+      "each": 1,
+      "soulToo": true
      }
     ],
     "raw": "[LV1][LV2] (When Summoned) Target an opposing Spirit. Send one core from it to the Reserve. (The opponent chooses which core to send.)"
@@ -3196,7 +3198,8 @@
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 1,
       "each": 1,
-      "blockerOnly": true
+      "blockerOnly": true,
+      "soulToo": true
      }
     ]
    },
@@ -3898,7 +3901,8 @@
      "each": 2,
      "if": {
       "prev": true
-     }
+     },
+     "soulToo": true
     }
    ]
   },
@@ -4496,7 +4500,8 @@
        "type": "Spirit",
        "keyword": "Shamanism"
       },
-      "costLe": 5
+      "costLe": 5,
+      "soulToo": true
      }
     ],
     "raw": "[LV2] (True Release) (When Attacks) Target an opposing Cost 5 or less Spirit. For each Spirit with Shamanism you control, send a core from it to the Reserve. (The opponent chooses which cores to send)"
@@ -4526,7 +4531,8 @@
      {
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 3,
-      "each": 1
+      "each": 1,
+      "soulToo": true
      }
     ],
     "raw": "[LV1-2] (When Summoned) Target up to three opposing Spirits. Send one core from each of them to the Reserve. (The opponent chooses which cores to send.)"

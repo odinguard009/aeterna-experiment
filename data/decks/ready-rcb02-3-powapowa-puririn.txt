@@ -1,0 +1,17 @@
+# Official ready deck: Powapowa-Puririn (26RCB02)
+# Source: https://www.battlespirits.com/feature/structure/26RCB02/deck_03.php (fetched 2026-12-24)
+# 40 cards as published; Key Spirit 26RCB02-X04.
+3 26RCB02-017   # ［Starlight Academy Uniform］Arisugawa Otome
+3 26RCB02-018   # ［Happy Funky Coord］Arisugawa Otome
+3 26RCB02-019   # ［Dreamy Candy Coord］Arisugawa Otome
+3 26RCB02-021   # ［Fairytale Coord］Kitaouji Sakura
+3 26RCB02-022   # ［Lime Candy Coord］Kitaouji Sakura
+3 26RCB02-023   # ［Starlight Academy Uniform］Kamiya Shion
+1 26RCB02-024   # ［Naughty Detective］Kamiya Shion
+3 26RCB02-025   # ［Blue Candy Coord］Kamiya Shion
+3 26RCB02-026   # ［Pilot Girl Coord］Kamiya Shion
+3 26RCB02-X04   # ［Tropical Basket Coord］Arisugawa Otome
+3 26RCB02-X05   # ［Blooming Coord］Kitaouji Sakura
+3 26RCB02-X06   # ［Military Coord］Masquerade
+3 26RCB02-058   # Powapowa-Puririn
+3 26RCB02-066   # Let's Do Our Purin Best

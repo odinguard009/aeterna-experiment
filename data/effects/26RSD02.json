@@ -248,7 +248,8 @@
       "targets": 1,
       "each": 1,
       "untilOne": true,
-      "costLe": 3
+      "costLe": 3,
+      "soulToo": true
      }
     ]
    }
@@ -366,7 +367,8 @@
     {
      "do": "OPP_CORES_TO_RESERVE",
      "targets": 1,
-     "each": 2
+     "each": 2,
+     "soulToo": true
     }
    ]
   },
@@ -390,7 +392,8 @@
       "do": "OPP_CORES_TO_RESERVE",
       "targets": 1,
       "each": 1,
-      "untilOne": true
+      "untilOne": true,
+      "soulToo": true
      }
     ]
    },
@@ -436,7 +439,8 @@
          "exhausted": true
         }
        }
-      }
+      },
+      "soulToo": true
      },
      {
       "do": "OPP_CORES_TO_RESERVE",
@@ -449,7 +453,8 @@
         "family": "Bloodrouse",
         "exhausted": true
        }
-      }
+      },
+      "soulToo": true
      }
     ],
     "raw": "[LV1-2] (When Summoned) Target an opposing Spirit. Send a total of two cores from it to the Reserve. If you control any exhausted \"Bloodrouse\" family Spirit, target up to two Spirits instead. (The opponent chooses which cores to send.)"

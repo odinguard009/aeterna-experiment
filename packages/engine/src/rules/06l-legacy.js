@@ -6,7 +6,7 @@
 function legacyPlan(p, card, syms, extra) {
   if (!card || !card.legacy || !p || costAltActive(p, card) || p.legacyOff === card.id) return null;
   const slots = []; for (const [k, n] of Object.entries(card.reduction || {})) for (let i = 0; i < n; i++) slots.push(k);
-  const pool = p.trash.filter(t => hasExSym(t));
+  const pool = p.trash.filter(t => hasExSym(t) || legacyExFor(t, card));
   if (!slots.length || !pool.length) return null;
   syms = syms || fieldSymbols(p, card.soulReduce, true).concat(trashSymsOn(p, card) ? p.trash.flatMap(t => symbolAttrs(CARDS[t.id])) : []);
   const fits = (k, a) => (k === 'all' ? a.some(x => COLORS.includes(x)) : a.includes(k));

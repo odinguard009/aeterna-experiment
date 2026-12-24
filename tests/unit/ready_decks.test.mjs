@@ -20,15 +20,15 @@ const files = () => readdirSync(join(ROOT, 'data/decks')).filter(f => /^ready-(r
   return { f, id, rec };
 });
 
-test('RD-1 the 26 official ready decks are in PREBUILT with their published recipe and source URL', async () => {
-  const fs = files(); assert.equal(fs.length, 26);
+test('RD-1 the 30 official ready decks are in PREBUILT with their published recipe and source URL', async () => {
+  const fs = files(); assert.equal(fs.length, 30);
   const got = await ev(() => BS.PREBUILT.filter(d => d.kind === 'ready').map(d => ({ id: d.id, name: d.name, recipe: d.recipe, source: d.source, key: d.key, format: d.format, hidden: !!d.hidden })));
   assert.deepEqual(got.map(d => d.id), fs.map(f => f.id));
   for (const [i, d] of got.entries()) {
     assert.deepEqual(d.recipe, fs[i].rec, fs[i].f);
     assert.equal(d.format, 'standard'); assert.equal(d.hidden, false);
     assert.match(d.source, /^https:\/\/www\.battlespirits\.com\/feature\/structure\/[0-9A-Za-z]+\/deck_\d\d\.php$/);
-    assert.match(d.name, /\((26RBS01|26RBS02|26RBS03|26RCB01|26RDB01)\)$/);
+    assert.match(d.name, /\((26RBS01|26RBS02|26RBS03|26RCB01|26RCB02|26RDB01)\)$/);
   }
 });
 
@@ -46,7 +46,7 @@ test('RD-3 every complete ready deck validates as Standard; all published cards 
     if (miss > 0) assert.match(label, new RegExp(`\\(incomplete, ${miss} missing\\)`));
     else assert.ok(v.ok, `${id}: ${v.errors.join(' / ')}`);
   }
-  assert.equal(r.filter(x => x[1] === 0).length, 26, 'all 26 published recipes are fully in the library');
+  assert.equal(r.filter(x => x[1] === 0).length, 30, 'all 30 published recipes are fully in the library');
   assert.deepEqual(r.filter(x => x[1] === 0 && !x[2].ok).map(x => x[0]), [], 'every published recipe is a legal Standard deck');
 });
 
