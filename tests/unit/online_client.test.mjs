@@ -313,3 +313,54 @@ test('ON08 a dash as client id or secret means "not set": no button that leads t
   const off = await cfg('-'), on = await cfg('abc');
   assert.deepEqual([off.google, off.discord, on.google, on.discord], [false, false, true, true]);
 });
+
+test('ON19 browser: signed in, a deck goes to the account and comes back as a new deck; a finished match is listed and its replay opens', { skip: SKIP }, async () => {
+  const { serve } = await import('../../apps/server/src/serve.mjs');
+  const { getBrowser, closeBrowser } = await import('./lib/game.mjs');
+  const s = await serve({ port: 0 }), br = await getBrowser(), errors = [], base = `http://127.0.0.1:${s.httpPort}`, p = await (await br.newContext()).newPage();
+  p.on('pageerror', e => errors.push(e.message.slice(0, 200)));
+  const press = sel => p.evaluate(q => { document.querySelector(q).click(); return 1; }, sel), modalBtn = re => p.evaluate(r => { [...document.querySelectorAll('#action-modal button')].find(x => new RegExp(r, 'i').test(x.textContent)).click(); return 1; }, re);
+  const ready = () => p.waitForFunction(() => !!window.BS && typeof BS.onlFind === 'function'), says = re => p.waitForFunction(r => new RegExp(r).test((document.getElementById('onl-decks-msg') || {}).textContent || ''), re, { timeout: 15000 });
+  try {
+    await p.goto(base + '/'); await ready();
+    await p.evaluate(() => { BS.switchView('view-online'); return 1; });
+    await p.waitForFunction(() => /No open room/.test(document.getElementById('onl-rooms').textContent));
+    assert.equal(await p.evaluate(() => document.getElementById('onl-decks-card').hidden && document.getElementById('onl-hist-card').hidden), true, 'a guest sees neither');
+    const { url } = await (await fetch(base + '/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: 'odin@example.com' }) })).json();
+    await p.goto(base + '/api/login?t=' + encodeURIComponent(new URL(url, base).searchParams.get('t'))); await ready();
+    await p.evaluate(() => { BS.switchView('view-online'); return 1; });
+    await p.waitForSelector('[data-a="onl-deck-save"]', { state: 'attached', timeout: 15000 });
+    await press('[data-a="onl-deck-save"]'); await says('is saved');
+    await press('[data-a="onl-deck-save"]'); await p.waitForFunction(() => /Replace the saved deck/i.test(document.getElementById('action-modal').textContent)); await modalBtn('^replace$'); await says('is saved');
+    assert.equal(await p.evaluate(() => document.querySelectorAll('[data-a="onl-deck-get"]').length), 1, 'the same name is one deck');
+    const slots = () => p.evaluate(() => BS.SLOTS().filter(x => Object.keys(x.cards || {}).length).length), before = await slots();
+    await press('[data-a="onl-deck-get"]'); await says('now in My Decks'); assert.equal(await slots(), before + 1, 'a new deck, nothing overwritten');
+    await press('[data-a="onl-deck-del"]'); await p.waitForFunction(() => /Delete from your account/i.test(document.getElementById('action-modal').textContent)); await modalBtn('^delete$'); await says('was deleted');
+    assert.equal(await p.evaluate(() => document.querySelectorAll('[data-a="onl-deck-get"]').length), 0);
+
+    await p.evaluate(() => { BS.onlineAuto(true); BS.onlineStart(); return 1; });
+    await p.waitForFunction(() => (BS.online() || {}).over, null, { timeout: 90000 });
+    await modalBtn('back to lobby');
+    await p.waitForSelector('[data-a="onl-replay"]', { state: 'attached', timeout: 20000 });
+    assert.match(await p.evaluate(() => document.getElementById('onl-hist').textContent), /(Won|Lost) against the bot .* turns?/);
+    await press('[data-a="onl-replay"]');
+    await p.waitForFunction(() => /Replay/i.test(document.getElementById('action-modal').textContent) && !!document.querySelector('#action-modal .rv-bar'), null, { timeout: 40000 });
+    assert.deepEqual(errors, []);
+  } finally { await p.context().close(); await closeBrowser(); await s.close(); }
+});
+
+test('ON20 browser: a ready-made line shows on both sides; muting hides the other one only', { skip: SKIP }, async () => {
+  await twoPages(async (a, b) => {
+    const press = (p, sel) => p.evaluate(q => { document.querySelector(q).click(); return 1; }, sel), text = p => p.evaluate(() => [...document.querySelectorAll('.onl-bubble')].map(e => e.textContent).join('|'));
+    await press(a, '[data-a="osay"]'); await a.evaluate(() => { document.getElementById('app').click(); return 1; }); assert.equal(await a.evaluate(() => !document.getElementById('onl-say-pop')), true, 'a tap beside the menu closes it');
+    await press(a, '[data-a="osay"]'); await press(a, '[data-a="osay-pick"][data-v="1"]');
+    await b.waitForFunction(() => /Opponent: Good luck!/.test((document.querySelector('.onl-bubble.up') || {}).textContent || ''), null, { timeout: 5000 });
+    assert.equal(await text(a), 'You: Good luck!'); assert.equal(await a.evaluate(() => !document.getElementById('onl-say-pop')), true);
+    await press(a, '[data-a="osay"]'); await press(a, '[data-a="osay-mute"]');
+    assert.match(await a.evaluate(() => document.querySelector('[data-a="osay-mute"]').textContent), /off/);
+    await a.waitForFunction(() => !document.querySelector('.onl-bubble'), null, { timeout: 8000 });
+    await press(b, '[data-a="osay"]'); await press(b, '[data-a="osay-pick"][data-v="7"]');
+    await b.waitForFunction(() => /You: Good game!/.test((document.querySelector('.onl-bubble.me') || {}).textContent || ''), null, { timeout: 5000 });
+    await sleep(300); assert.equal(await text(a), '', 'muted');
+  });
+});

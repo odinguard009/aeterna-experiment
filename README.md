@@ -17,7 +17,7 @@ A fan-made, single-file web simulator for a trading card game. You play against 
 Card images are not in this repository or the file. The web version shows official art, loaded from the official card site; you can also import your own images (Library).
 
 ## Status
-Current build: **v0.272.0** (15,661 of 15,663 cards playable, 3,470 complete). Download `aeterna-v0.272.0.html` from the [latest release](https://github.com/odinguard009/aeterna-experiment/releases/latest) and open it in Chrome or Edge; release notes are in [CHANGELOG.md](CHANGELOG.md).
+Current build: **v0.273.0** (15,661 of 15,663 cards playable, 3,470 complete). Download `aeterna-v0.273.0.html` from the [latest release](https://github.com/odinguard009/aeterna-experiment/releases/latest) and open it in Chrome or Edge; release notes are in [CHANGELOG.md](CHANGELOG.md).
 
 Next: card sessions that add the mechanics unlocking the most cards, alternating with the move to a TypeScript workspace (server and online play later). Open items: [`docs/ai/roadmap-open.md`](docs/ai/roadmap-open.md); progress page: [`docs/progress.html`](docs/progress.html); mind map: [`docs/roadmap.html`](docs/roadmap.html).
 
@@ -28,6 +28,7 @@ Full notes: [CHANGELOG.md](CHANGELOG.md) (older: [CHANGELOG-archive.md](CHANGELO
 
 | Version | Date | Headline |
 |---|---|---|
+| v0.273.0 | 2026-12-25 | Decks in the account, online match list with replays, ready-made messages; opens once the server is set up |
 | v0.272.0 | 2026-12-25 | Find an opponent, open rooms, watching, time per decision, two rooms per person; opens once the server is set up |
 | v0.271.0 | 2026-12-25 | Online play ready to host: Google / Discord sign-in, reconnect, invite link; opens once the server is set up |
 | v0.270.0 | 2026-12-24 | Three newest Standard sets (113 cards), six ready-made decks, Card Of The Day every 8 hours |
@@ -88,7 +89,6 @@ Full notes: [CHANGELOG.md](CHANGELOG.md) (older: [CHANGELOG-archive.md](CHANGELO
 | v0.235.2 | 2026-11-13 | Lane: PF fix plan, leftovers (owner order 2026-11-13; Lane K stays paused). No card change: complete 3,213, playable 15,548 / 15,550. |
 | v0.235.1 | 2026-11-13 | Lane: PF fix plan, second part (owner order 2026-11-13). No card change: complete 3,213, playable 15,548 / 15,550. |
 | v0.235.0 | 2026-11-13 | Lane: PF fix plan (owner order 2026-11-13: pro-player report of 2026-11-12, owner reports, rules audit carry-over; Lane K paused). Complete cards 3,20... |
-| v0.234.0 | 2026-11-12 | Lane: rules audit (owner request 2026-11-12: finish the rules audit and fix the battle-field card positions before Lane K). Complete cards 3,206 -> 3,... |
 
 ## Architecture
 ```mermaid

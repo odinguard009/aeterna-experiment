@@ -114,7 +114,7 @@ function renderOnline() {
   const handCards = Array.isArray(P.hand) ? P.hand.map((id, i) => onlineHandCard(id, P.hu ? P.hu[i] : null, !handMain)).join('') : '';
   app.innerHTML = `
     <header class="ae-head"><div class="ae-turn"><h1 translate="no">Aeterna</h1><span class="ae-ver">v${VERSION}</span>${f.over ? '' : `<span class="ae-turnno">${cpuTurn ? 'OPPONENT' : 'PLAYER'} TURN ${f.t}</span>`}</div><span class="ae-step"><span>${f.over ? 'GAME OVER' : esc(f.sn)}</span></span><span class="ae-fill"></span>${ON.look ? `<span class="onl-look">WATCHING<span class="who">: ${esc(onlineWho('opponent'))} (top) vs ${esc(onlineWho('player'))} (bottom)</span></span>` : ''}<span class="onl-clock" role="timer" hidden></span>
-      <span class="ae-tools"><button class="btn-nav-small ae-btn" data-a="olog" title="Game log"><span>📜 LOG</span></button><button class="btn-nav-small ae-btn" data-a="oleave" title="Leave the online match"><span>EXIT TO LOBBY</span></button></span></header>
+      <span class="ae-tools">${ON.pvp && !ON.look && !f.over ? '<button class="btn-nav-small ae-btn onl-say" data-a="osay" title="Say something" aria-label="Say something" aria-haspopup="dialog"><span aria-hidden="true">💬</span></button>' : ''}<button class="btn-nav-small ae-btn" data-a="olog" title="Game log"><span>📜 LOG</span></button><button class="btn-nav-small ae-btn" data-a="oleave" title="Leave the online match"><span>EXIT TO LOBBY</span></button></span></header>
     <div class="playmat-layout">
       <div class="half-field">
         <div class="side-flank-pc">
@@ -370,7 +370,8 @@ function onlineDropAsk() {
   if (had && had.kind !== 'action' && MODAL) closeModal(null);
 }
 function onlineDisconnect() {
-  const s = ON.sock, hurry = $('onl-hurry'); ON.sock = null;
+  const s = ON.sock, hurry = $('onl-hurry'), say = $('onl-say-pop'); ON.sock = null;
+  if (say) say.remove();
   if (hurry) hurry.hidden = true;
   clearInterval(ON.watch); clearTimeout(ON.timer);
   if (s) try { s.onclose = null; s.close(); } catch (e) { /* already closed */ }
@@ -422,6 +423,7 @@ function onlineMsg(m) {
     case 'welcome': ON.token = m.token; ON.seat = m.seat; ON.room = m.room; if (m.seat) ON.want = m.seat; ON.lostAt = 0; ON.tries = 0; if (ON.token) onlineKeep(true); if (ON.pvp && !ON.frame) { ON.connecting = false; renderOnline(); } break;      // a friend room waits for the second seat: no frame yet, so show the room code
     case 'view': ON.frame = onlineViewFrame(m.frame, ON.seat); ON.connecting = false; renderOnline(); break;
     case 'names': ON.names = m; break;
+    case 'say': onlineSaid(m); break;
     case 'peer': if (m.seat !== onlineMe()) { ON.peerGone = !m.on; renderOnline(); } break;
     case 'decide': ON.due = m.ms != null ? Date.now() + m.ms : 0; onlineDecide(m.d); onlineClock(); break;
     case 'acted': if (!m.ok && !ON.over && m.seat === onlineMe()) { stepWarn(REFUSALS[m.why] || 'Illegal move', (ON.frame || {}).st || 0); renderOnline(); } break;
@@ -454,6 +456,25 @@ function onlineLost() {
   if (Date.now() - ON.lostAt > ONL_RETRY_MS) { onlineFail('The connection was lost and could not be restored.'); return; }
   onlineDropAsk(); renderOnline(); onlineClock();
   clearTimeout(ON.timer); ON.timer = setTimeout(onlineOpen, Math.min(5000, 500 * 2 ** ON.tries++));
+}
+/* Ready-made lines: only a number travels, so nobody can send a text of their own. The server (run.mjs, SAY_N / SAY_GAP_MS) allows one every 3 seconds. */
+const ONL_SAY = ['Hello!', 'Good luck!', 'Nice move!', 'Thinking…', 'One moment, please', 'Oops!', 'Thanks!', 'Good game!'];
+function onlineSayPop() {
+  const old = $('onl-say-pop'); if (old) { old.remove(); return; }
+  const p = document.createElement('div'); p.id = 'onl-say-pop'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Say something');
+  p.innerHTML = ONL_SAY.map((s, i) => `<button data-a="osay-pick" data-v="${i}">${esc(s)}</button>`).join('') + `<button class="mute" data-a="osay-mute" aria-pressed="${!!SETTINGS.onlMute}">${SETTINGS.onlMute ? 'Messages of others: off' : 'Messages of others: on'}</button>`;
+  document.body.appendChild(p); const b = p.querySelector('button'); if (b) b.focus({ preventScroll: true });
+}
+document.addEventListener('click', e => { const p = $('onl-say-pop'), t = /** @type {HTMLElement} */ (e.target); if (p && t.isConnected && !p.contains(t) && !t.closest('[data-a="osay"]')) p.remove(); });
+function onlineSay(i) { onlineSend({ t: 'say', i }); const p = $('onl-say-pop'); if (p) p.remove(); }
+function onlineMute() { if (SETTINGS.onlMute) delete SETTINGS.onlMute; else SETTINGS.onlMute = true; saveSettings(); onlineSayPop(); onlineSayPop(); }
+function onlineSaid(m) {
+  const mine = !ON.look && m.seat === onlineMe(), up = m.seat !== onlineMe();
+  if (!ONL_SAY[m.i] || (!mine && SETTINGS.onlMute)) return;
+  document.querySelectorAll(up ? '.onl-bubble.up' : '.onl-bubble.me').forEach(e => e.remove());
+  const d = document.createElement('div'); d.className = 'onl-bubble ' + (up ? 'up' : 'me'); d.setAttribute('role', 'status');
+  d.textContent = `${mine ? 'You' : ON.look ? onlineWho(m.seat) : (ON.names && ON.names[m.seat]) || 'Opponent'}: ${ONL_SAY[m.i]}`;
+  document.body.appendChild(d); setTimeout(() => d.remove(), 4000);
 }
 /** What a watcher calls a seat: the account name, or Player 1 / Player 2 for a guest. */
 const onlineWho = k => (ON.names && ON.names[k]) || (k === 'player' ? 'Player 1' : 'Player 2');

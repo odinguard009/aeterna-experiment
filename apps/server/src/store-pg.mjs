@@ -112,6 +112,7 @@ export async function pgStore({ connectionString = process.env.DATABASE_URL, ssl
         const r = await q('SELECT id, account_id, slot, name, format, cards, key_card, sleeve FROM deck_slots WHERE account_id = $1 ORDER BY slot', [accountId]);
         return r.rows.map(slot);
       },
+      async remove(accountId, slotNo) { return (await q('DELETE FROM deck_slots WHERE account_id = $1 AND slot = $2', [accountId, slotNo])).rowCount > 0; },
     },
     // login tokens and sessions: hashes only, expiry checked by the query that reads them
     auth: {
@@ -170,10 +171,11 @@ export async function pgStore({ connectionString = process.env.DATABASE_URL, ssl
       },
       async listOf(accountId, { limit = 20 } = {}) {
         const n = Math.max(1, Math.min(100, limit));
-        const r = await q(`SELECT m.id, m.format, m.seed, m.build, m.winner, m.turns, m.started_at, m.ended_at
-                           FROM matches m JOIN match_seats s ON s.match_id = m.id
+        const r = await q(`SELECT m.id, m.format, m.build, m.winner, m.turns, m.started_at AS at, s.seat, o.display_name AS vs, o.is_bot AS bot,
+                                  EXISTS (SELECT 1 FROM match_replays p WHERE p.match_id = m.id) AS replay
+                           FROM matches m JOIN match_seats s ON s.match_id = m.id JOIN match_seats o ON o.match_id = m.id AND o.seat <> s.seat
                            WHERE s.account_id = $1 ORDER BY m.started_at DESC LIMIT $2`, [accountId, n]);
-        return r.rows;
+        return r.rows.map((x) => ({ ...x, at: new Date(x.at).toISOString() }));
       },
       async replay(id) {
         const r = await q('SELECT record, log_hash FROM match_replays WHERE match_id = $1', [id]);

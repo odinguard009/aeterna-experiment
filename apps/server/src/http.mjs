@@ -24,11 +24,13 @@
      GET  /privacy.html          -> what the server stores
      POST /api/logout            -> drops the session cookie
      GET  /api/decks             -> the account's deck slots (401 without a session)
-     GET  /api/matches           -> the account's match history, newest first
+     POST /api/decks             -> save a deck {name, format, cards, keyCard}; /api/decks/delete {slot}
+     GET  /api/matches           -> the account's match history, newest first; /api/matches/<id>/replay
    --------------------------------------------------------------------- */
 import http from 'node:http';
 import { gzipSync } from 'node:zlib';
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
+import { SLOT_RANGE } from './store.mjs';
 import { readCookie } from './accounts.mjs';
 
 const JSON_HEAD = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };
@@ -163,6 +165,35 @@ export function createApi({ accounts, store = null, origin = 'http://localhost:8
         if (!account) return send(res, 401, { error: 'no session' });
         if (p === '/api/decks') return send(res, 200, { decks: await store.decks.list(account.id) });
         return send(res, 200, { matches: await store.matches.listOf(account.id, { limit: 50 }) });
+      }
+
+      // the replay of a finished match, only for the two who played it (it shows both hands)
+      const rp = /^\/api\/matches\/([0-9a-f-]{36})\/replay$/.exec(p);
+      if (rp && m === 'GET') {
+        if (!store) return send(res, 501, { error: 'no store configured' });
+        const account = await accounts.accountFromCookie(req.headers.cookie);
+        if (!account) return send(res, 401, { error: 'no session' });
+        const match = await store.matches.get(rp[1]), mine = match && match.seats.some((s) => s.accountId === account.id);
+        const replay = mine ? await store.matches.replay(rp[1]) : null;
+        return replay ? send(res, 200, { record: replay.record }) : send(res, 404, { error: 'no replay of this match' });
+      }
+
+      // decks in the account: a deck with the same name is replaced, else the first free slot is used
+      if ((p === '/api/decks' || p === '/api/decks/delete') && m === 'POST') {
+        if (!store) return send(res, 501, { error: 'no store configured' });
+        if (!/^application\/json\b/.test(req.headers['content-type'] || '')) return send(res, 415, { error: 'send JSON' });
+        const account = await accounts.accountFromCookie(req.headers.cookie);
+        if (!account) return send(res, 401, { error: 'no session' });
+        const body = await readBody(req), list = await store.decks.list(account.id);
+        if (p === '/api/decks/delete') await store.decks.remove(account.id, Number(body.slot) || 0);
+        else {
+          const name = String(body.name || '').trim(), same = list.find((d) => d.name === name);
+          let slot = same ? same.slot : SLOT_RANGE.min;
+          if (!same) while (list.some((d) => d.slot === slot)) slot++;
+          if (slot > SLOT_RANGE.max) return send(res, 409, { error: `your account already holds ${SLOT_RANGE.max} decks; delete one first` });
+          await store.decks.put({ id: same ? same.id : randomUUID(), accountId: account.id, slot, name, format: body.format, cards: body.cards, keyCard: body.keyCard || null });
+        }
+        return send(res, 200, { decks: await store.decks.list(account.id) });
       }
 
       return send(res, 404, { error: 'not found' });

@@ -75,6 +75,12 @@ box-shadow:0 2px 8px rgba(0,0,0,0.5);
 html.layout-mobile .onl-look .who{display:none;}
 .onl-clock.low{color:var(--cpu);}
 .onl-clock[hidden],#onl-hurry[hidden]{display:none;}
+#onl-say-pop{position:fixed;right:8px;top:48px;z-index:60;width:320px;max-width:calc(100vw - 16px);display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:8px;background:var(--ae-panel1);color:var(--ae-text);box-shadow:inset 0 0 0 1px var(--you);}
+#onl-say-pop button{min-height:40px;padding:0 12px;text-align:left;font:inherit;color:inherit;background:var(--ae-chip);border:0;cursor:pointer;}
+#onl-say-pop button:focus-visible{outline:2px solid var(--you);outline-offset:-2px;}
+#onl-say-pop .mute{grid-column:1 / -1;color:var(--ae-text2);}
+.onl-bubble{position:fixed;left:50%;transform:translateX(-50%);z-index:99999;width:max-content;max-width:calc(100vw - 24px);padding:8px 16px;background:var(--ae-panel1);color:var(--ae-text);font-weight:700;box-shadow:inset 0 0 0 1px var(--you),0 6px 20px #0008;pointer-events:none;}
+.onl-bubble.up{top:104px;box-shadow:inset 0 0 0 1px var(--cpu),0 6px 20px #0008;}.onl-bubble.me{bottom:130px;}
 #onl-hurry{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:100000;max-width:calc(100vw - 16px);padding:6px 14px;background:#7a1f1f;color:#fff;font-weight:700;text-align:center;pointer-events:none;}
 .online-status .set-acts{justify-content:center;margin-top:18px;}
 .online-status .os-box{max-width:520px;text-align:center;font-size:calc(18px*var(--t));line-height:1.5;color:var(--ae-text,#e8ecf1);overflow-wrap:anywhere;}
@@ -2906,6 +2912,8 @@ html.layout-mobile .rs .rs-big{font-size:min(calc(34px*var(--t,1)),5.5vw)}
         <span class="set-acts"><input id="onl-code" aria-label="Room code" class="sel" maxlength="16" placeholder="e.g. ABC123" autocomplete="off" spellcheck="false"><button class="ae-ghost" data-a="onl-join">JOIN</button></span></div>
       <div class="srow"><div class="tx"><b>Server</b><span id="onl-server">Checking the server…</span></div><button class="ae-ghost" data-a="onl-reload">REFRESH</button></div>
     </section>
+    <section class="set-card" id="onl-decks-card" aria-labelledby="onl-decks-h" hidden><h2 id="onl-decks-h">DECKS IN YOUR ACCOUNT</h2><div id="onl-decks"></div></section>
+    <section class="set-card" id="onl-hist-card" aria-labelledby="onl-hist-h" hidden><h2 id="onl-hist-h">YOUR ONLINE MATCHES</h2><div id="onl-hist"></div></section>
   </main>
 </div>
 
@@ -3446,8 +3454,8 @@ function bindHost(h) {
    type: 'Spirit' | 'Nexus' | 'Magic'      symbol: card color     symbols: number of symbols
    reduction: {color: n}         levels: [{cores, bp}]  (Nexus levels have no bp)
    --------------------------------------------------------------------- */
-const VERSION = '0.272.0';
-const ENGINE_FP = 'b5b55676be36';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
+const VERSION = '0.273.0';
+const ENGINE_FP = '2c8d299ca644';   // B2: build.mjs replaces it with a hash of the engine and protocol parts; records carry it, a replay says when the engine changed
 const CARDS = {};
 function defCard(o) {
   CARDS[o.id] = Object.assign({ type: 'Spirit', reduction: {}, symbols: 1, families: [], keywords: [], implemented: true, desc: 'Vanilla test card (no effect).', block: 'A' }, o);
@@ -16965,7 +16973,7 @@ function renderOnline() {
   const handCards = Array.isArray(P.hand) ? P.hand.map((id, i) => onlineHandCard(id, P.hu ? P.hu[i] : null, !handMain)).join('') : '';
   app.innerHTML = `
     <header class="ae-head"><div class="ae-turn"><h1 translate="no">Aeterna</h1><span class="ae-ver">v${VERSION}</span>${f.over ? '' : `<span class="ae-turnno">${cpuTurn ? 'OPPONENT' : 'PLAYER'} TURN ${f.t}</span>`}</div><span class="ae-step"><span>${f.over ? 'GAME OVER' : esc(f.sn)}</span></span><span class="ae-fill"></span>${ON.look ? `<span class="onl-look">WATCHING<span class="who">: ${esc(onlineWho('opponent'))} (top) vs ${esc(onlineWho('player'))} (bottom)</span></span>` : ''}<span class="onl-clock" role="timer" hidden></span>
-      <span class="ae-tools"><button class="btn-nav-small ae-btn" data-a="olog" title="Game log"><span>📜 LOG</span></button><button class="btn-nav-small ae-btn" data-a="oleave" title="Leave the online match"><span>EXIT TO LOBBY</span></button></span></header>
+      <span class="ae-tools">${ON.pvp && !ON.look && !f.over ? '<button class="btn-nav-small ae-btn onl-say" data-a="osay" title="Say something" aria-label="Say something" aria-haspopup="dialog"><span aria-hidden="true">💬</span></button>' : ''}<button class="btn-nav-small ae-btn" data-a="olog" title="Game log"><span>📜 LOG</span></button><button class="btn-nav-small ae-btn" data-a="oleave" title="Leave the online match"><span>EXIT TO LOBBY</span></button></span></header>
     <div class="playmat-layout">
       <div class="half-field">
         <div class="side-flank-pc">
@@ -17218,7 +17226,8 @@ function onlineDropAsk() {
   if (had && had.kind !== 'action' && MODAL) closeModal(null);
 }
 function onlineDisconnect() {
-  const s = ON.sock, hurry = $('onl-hurry'); ON.sock = null;
+  const s = ON.sock, hurry = $('onl-hurry'), say = $('onl-say-pop'); ON.sock = null;
+  if (say) say.remove();
   if (hurry) hurry.hidden = true;
   clearInterval(ON.watch); clearTimeout(ON.timer);
   if (s) try { s.onclose = null; s.close(); } catch (e) { /* already closed */ }
@@ -17270,6 +17279,7 @@ function onlineMsg(m) {
     case 'welcome': ON.token = m.token; ON.seat = m.seat; ON.room = m.room; if (m.seat) ON.want = m.seat; ON.lostAt = 0; ON.tries = 0; if (ON.token) onlineKeep(true); if (ON.pvp && !ON.frame) { ON.connecting = false; renderOnline(); } break;      // a friend room waits for the second seat: no frame yet, so show the room code
     case 'view': ON.frame = onlineViewFrame(m.frame, ON.seat); ON.connecting = false; renderOnline(); break;
     case 'names': ON.names = m; break;
+    case 'say': onlineSaid(m); break;
     case 'peer': if (m.seat !== onlineMe()) { ON.peerGone = !m.on; renderOnline(); } break;
     case 'decide': ON.due = m.ms != null ? Date.now() + m.ms : 0; onlineDecide(m.d); onlineClock(); break;
     case 'acted': if (!m.ok && !ON.over && m.seat === onlineMe()) { stepWarn(REFUSALS[m.why] || 'Illegal move', (ON.frame || {}).st || 0); renderOnline(); } break;
@@ -17302,6 +17312,25 @@ function onlineLost() {
   if (Date.now() - ON.lostAt > ONL_RETRY_MS) { onlineFail('The connection was lost and could not be restored.'); return; }
   onlineDropAsk(); renderOnline(); onlineClock();
   clearTimeout(ON.timer); ON.timer = setTimeout(onlineOpen, Math.min(5000, 500 * 2 ** ON.tries++));
+}
+/* Ready-made lines: only a number travels, so nobody can send a text of their own. The server (run.mjs, SAY_N / SAY_GAP_MS) allows one every 3 seconds. */
+const ONL_SAY = ['Hello!', 'Good luck!', 'Nice move!', 'Thinking…', 'One moment, please', 'Oops!', 'Thanks!', 'Good game!'];
+function onlineSayPop() {
+  const old = $('onl-say-pop'); if (old) { old.remove(); return; }
+  const p = document.createElement('div'); p.id = 'onl-say-pop'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Say something');
+  p.innerHTML = ONL_SAY.map((s, i) => `<button data-a="osay-pick" data-v="${i}">${esc(s)}</button>`).join('') + `<button class="mute" data-a="osay-mute" aria-pressed="${!!SETTINGS.onlMute}">${SETTINGS.onlMute ? 'Messages of others: off' : 'Messages of others: on'}</button>`;
+  document.body.appendChild(p); const b = p.querySelector('button'); if (b) b.focus({ preventScroll: true });
+}
+document.addEventListener('click', e => { const p = $('onl-say-pop'), t = /** @type {HTMLElement} */ (e.target); if (p && t.isConnected && !p.contains(t) && !t.closest('[data-a="osay"]')) p.remove(); });
+function onlineSay(i) { onlineSend({ t: 'say', i }); const p = $('onl-say-pop'); if (p) p.remove(); }
+function onlineMute() { if (SETTINGS.onlMute) delete SETTINGS.onlMute; else SETTINGS.onlMute = true; saveSettings(); onlineSayPop(); onlineSayPop(); }
+function onlineSaid(m) {
+  const mine = !ON.look && m.seat === onlineMe(), up = m.seat !== onlineMe();
+  if (!ONL_SAY[m.i] || (!mine && SETTINGS.onlMute)) return;
+  document.querySelectorAll(up ? '.onl-bubble.up' : '.onl-bubble.me').forEach(e => e.remove());
+  const d = document.createElement('div'); d.className = 'onl-bubble ' + (up ? 'up' : 'me'); d.setAttribute('role', 'status');
+  d.textContent = `${mine ? 'You' : ON.look ? onlineWho(m.seat) : (ON.names && ON.names[m.seat]) || 'Opponent'}: ${ONL_SAY[m.i]}`;
+  document.body.appendChild(d); setTimeout(() => d.remove(), 4000);
 }
 /** What a watcher calls a seat: the account name, or Player 1 / Player 2 for a guest. */
 const onlineWho = k => (ON.names && ON.names[k]) || (k === 'player' ? 'Player 1' : 'Player 2');
@@ -17482,7 +17511,7 @@ async function renderOnlineLobby() {
     ? 'Reachable'
     : (onlineOrigin() ? onlineClosedText() : 'Not available — the page is opened as a file.');
   if (acc) acc.innerHTML = onlAccountHTML();
-  onlRooms();
+  onlRooms(); onlMine();
 }
 
 /* ---------- lobby actions (16-events.js) ---------- */
@@ -17540,20 +17569,63 @@ async function onlLogout() {
   try { await fetch(origin.replace(/\/+$/, '') + '/api/logout', { method: 'POST', credentials: 'include' }); } catch (e) { /* offline */ }
   await onlAccount();
   const acc = $('onl-account'); if (acc) acc.innerHTML = onlAccountHTML();
+  onlMine();
+}
+/* ---------- decks and matches of the signed-in player ---------- */
+let ONL_DECKS = [];
+const onlGet = async path => { const r = await fetch(onlineOrigin().replace(/\/+$/, '') + path, { cache: 'no-store', credentials: 'include' }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); };
+async function onlMine() {
+  const on = !!(ONL_CFG.serverOk && ONL_ACCOUNT);
+  for (const id of ['onl-decks-card', 'onl-hist-card']) { const e = $(id); if (e) e.hidden = !on; }
+  if (!on) return;
+  try { ONL_DECKS = (await onlGet('/api/decks')).decks; onlDecksDraw(); } catch (e) { $('onl-decks').innerHTML = '<div class="empty-note">Your decks could not be loaded.</div>'; }
+  try {
+    const list = (await onlGet('/api/matches')).matches;
+    $('onl-hist').innerHTML = list.map(m => { const won = m.winner && m.winner === m.seat; return `<div class="srow"><div class="tx"><b>${m.winner ? (won ? 'Won' : 'Lost') : 'No winner'} against ${m.bot ? 'the bot (' + esc(m.vs) + ')' : esc(m.vs)}</b><span>${new Date(m.at).toLocaleString()}${m.turns != null ? ` · ${m.turns} turn${m.turns === 1 ? '' : 's'}` : ''}${m.replay ? '' : won ? ' · the other player left' : ' · you left'}${m.replay && m.build !== VERSION ? ' · replay only in v' + esc(m.build) : ''}</span></div>${m.replay && m.build === VERSION ? `<button class="ae-ghost" data-a="onl-replay" data-v="${esc(m.id)}">REPLAY</button>` : ''}</div>`; }).join('')
+      || '<div class="empty-note">No online match yet.</div>';
+  } catch (e) { $('onl-hist').innerHTML = '<div class="empty-note">Your matches could not be loaded.</div>'; }
+}
+function onlDecksDraw(msg) {
+  $('onl-decks').innerHTML = `<div class="srow"><div class="tx"><b>${esc(SLOTS[ACTIVE_SLOT].name)}</b><span>Your active deck on this device. The account holds up to 8 decks.</span></div><button class="ae-ghost" data-a="onl-deck-save">SAVE TO ACCOUNT</button></div>`
+    + ONL_DECKS.map(d => `<div class="srow"><div class="tx"><b>${esc(d.name)}</b><span>${deckTotal(d.cards)} cards · ${esc(fmtName(d.format))}</span></div><span class="set-acts"><button class="ae-ghost" data-a="onl-deck-get" data-v="${d.slot}" aria-label="Copy ${esc(d.name)} to My Decks">COPY TO MY DECKS</button><button class="ae-ghost" data-a="onl-deck-del" data-v="${d.slot}" aria-label="Delete ${esc(d.name)} from the account">DELETE</button></span></div>`).join('')
+    + `<div id="onl-decks-msg" class="lib-msg" role="status">${esc(msg || '')}</div>`;
+}
+const onlAsk = async (title, html, label) => (await modal({ uiOnly: true, title, html, buttons: [{ label: 'Cancel', cls: 'primary', value: null }, { label, cls: 'cancel', value: 'yes' }] })) === 'yes';
+async function onlDeckSave() {
+  const sl = SLOTS[ACTIVE_SLOT], cards = Object.fromEntries(Object.entries(PLAYER_DECK).filter(e => e[1] > 0)), name = sl.name.trim() || 'Deck';
+  if (!deckTotal(cards)) { $('onl-decks-msg').textContent = 'This deck is empty.'; return; }
+  if (ONL_DECKS.some(d => d.name === name) && !await onlAsk('Replace the saved deck?', `Your account already holds a deck named <b>${esc(name)}</b>.`, 'Replace')) return;
+  const j = await onlPost('/api/decks', { name, format: FORMAT, cards, keyCard: sl.key || null }, 'onl-decks-msg'); if (!j) return;
+  ONL_DECKS = j.decks; onlDecksDraw(`${name} is saved in your account.`);
+}
+/** Always a new deck on this device: nothing here is overwritten. */
+function onlDeckGet(slot) {
+  const d = ONL_DECKS.find(x => x.slot === slot); if (!d || !dkNewSlot(d.name, d.cards, true, d.keyCard)) return;
+  const lost = deckTotal(d.cards) - deckTotal(cleanDeck(d.cards));
+  onlDecksDraw(`${d.name} is now in My Decks.${lost ? ` ${lost} cards are unknown to this version and were left out.` : ''}`);
+}
+async function onlDeckDel(slot) {
+  const d = ONL_DECKS.find(x => x.slot === slot); if (!d || !await onlAsk('Delete from your account?', `<b>${esc(d.name)}</b> is removed from the account. Decks on this device stay.`, 'Delete')) return;
+  const j = await onlPost('/api/decks/delete', { slot }, 'onl-decks-msg'); if (!j) return;
+  ONL_DECKS = j.decks; onlDecksDraw(`${d.name} was deleted from your account.`);
+}
+async function onlReplay(id) {
+  let rec = null; try { rec = (await onlGet(`/api/matches/${encodeURIComponent(id)}/replay`)).record; } catch (e) { await uiInfo('Replay', 'The replay could not be loaded.'); return; }
+  await replayFromRecord(rec);
 }
 function onlSignIn(provider) {
   const origin = onlineOrigin();
   if (origin) location.href = origin.replace(/\/+$/, '') + '/api/login/' + provider;
 }
 /** POST JSON as the signed-in player; the answer, or null with the reason in the panel. */
-async function onlPost(path, body) {
+async function onlPost(path, body, msgId = 'onl-account-msg') {
   let err = 'The server is unreachable.';
   try {
     const r = await fetch(onlineOrigin().replace(/\/+$/, '') + path, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     const j = await r.json(); if (r.ok) return j;
-    err = String(j.error || err).replace(/^accounts: /, '');
+    err = String(j.error || err).replace(/^(accounts|store): /, '');
   } catch (e) { /* the text above */ }
-  const m = $('onl-account-msg'); if (m) m.textContent = err;
+  const m = $(msgId); if (m) m.textContent = err;
   return null;
 }
 async function onlRename() {
@@ -17563,7 +17635,7 @@ async function onlRename() {
 async function onlDelete() {
   const v = await modal({ uiOnly: true, title: 'Delete your account?', html: 'This cannot be undone. Your decks on this device stay.', buttons: [{ label: 'Keep the account', cls: 'primary', value: null }, { label: 'Delete', cls: 'cancel', value: 'del' }] });
   if (v !== 'del' || !await onlPost('/api/me/delete', {})) return;
-  ONL_ACCOUNT = null; $('onl-account').innerHTML = onlAccountHTML(); $('onl-account-msg').textContent = 'Your account was deleted.';
+  ONL_ACCOUNT = null; $('onl-account').innerHTML = onlAccountHTML(); $('onl-account-msg').textContent = 'Your account was deleted.'; onlMine();
 }
 async function onlInvite(b) {
   try { await navigator.clipboard.writeText(onlineInvite()); b.textContent = 'LINK COPIED'; } catch (e) { uiInfo('Invite link', `<div style="overflow-wrap:anywhere">${esc(onlineInvite())}</div>`); }
@@ -20634,6 +20706,13 @@ document.addEventListener('click', e => {
   else if (a === 'onl-quick') onlQuick();
   else if (a === 'onl-find') onlFind();
   else if (a === 'onl-bot') onlBot();
+  else if (a === 'osay') onlineSayPop();
+  else if (a === 'osay-pick') onlineSay(Number(v));
+  else if (a === 'osay-mute') onlineMute();
+  else if (a === 'onl-deck-save') onlDeckSave();
+  else if (a === 'onl-deck-get') onlDeckGet(Number(v));
+  else if (a === 'onl-deck-del') onlDeckDel(Number(v));
+  else if (a === 'onl-replay') onlReplay(v);
   else if (a === 'onl-take' || a === 'onl-watch') onlRoomGo(v, a === 'onl-watch');
   else if (a === 'onl-join') onlJoin();
   else if (a === 'onl-friend-new') onlFriendNew();

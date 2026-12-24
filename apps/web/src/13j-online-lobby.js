@@ -67,7 +67,7 @@ async function renderOnlineLobby() {
     ? 'Reachable'
     : (onlineOrigin() ? onlineClosedText() : 'Not available — the page is opened as a file.');
   if (acc) acc.innerHTML = onlAccountHTML();
-  onlRooms();
+  onlRooms(); onlMine();
 }
 
 /* ---------- lobby actions (16-events.js) ---------- */
@@ -126,20 +126,63 @@ async function onlLogout() {
   try { await fetch(origin.replace(/\/+$/, '') + '/api/logout', { method: 'POST', credentials: 'include' }); } catch (e) { /* offline */ }
   await onlAccount();
   const acc = $('onl-account'); if (acc) acc.innerHTML = onlAccountHTML();
+  onlMine();
+}
+/* ---------- decks and matches of the signed-in player ---------- */
+let ONL_DECKS = [];
+const onlGet = async path => { const r = await fetch(onlineOrigin().replace(/\/+$/, '') + path, { cache: 'no-store', credentials: 'include' }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); };
+async function onlMine() {
+  const on = !!(ONL_CFG.serverOk && ONL_ACCOUNT);
+  for (const id of ['onl-decks-card', 'onl-hist-card']) { const e = $(id); if (e) e.hidden = !on; }
+  if (!on) return;
+  try { ONL_DECKS = (await onlGet('/api/decks')).decks; onlDecksDraw(); } catch (e) { $('onl-decks').innerHTML = '<div class="empty-note">Your decks could not be loaded.</div>'; }
+  try {
+    const list = (await onlGet('/api/matches')).matches;
+    $('onl-hist').innerHTML = list.map(m => { const won = m.winner && m.winner === m.seat; return `<div class="srow"><div class="tx"><b>${m.winner ? (won ? 'Won' : 'Lost') : 'No winner'} against ${m.bot ? 'the bot (' + esc(m.vs) + ')' : esc(m.vs)}</b><span>${new Date(m.at).toLocaleString()}${m.turns != null ? ` · ${m.turns} turn${m.turns === 1 ? '' : 's'}` : ''}${m.replay ? '' : won ? ' · the other player left' : ' · you left'}${m.replay && m.build !== VERSION ? ' · replay only in v' + esc(m.build) : ''}</span></div>${m.replay && m.build === VERSION ? `<button class="ae-ghost" data-a="onl-replay" data-v="${esc(m.id)}">REPLAY</button>` : ''}</div>`; }).join('')
+      || '<div class="empty-note">No online match yet.</div>';
+  } catch (e) { $('onl-hist').innerHTML = '<div class="empty-note">Your matches could not be loaded.</div>'; }
+}
+function onlDecksDraw(msg) {
+  $('onl-decks').innerHTML = `<div class="srow"><div class="tx"><b>${esc(SLOTS[ACTIVE_SLOT].name)}</b><span>Your active deck on this device. The account holds up to 8 decks.</span></div><button class="ae-ghost" data-a="onl-deck-save">SAVE TO ACCOUNT</button></div>`
+    + ONL_DECKS.map(d => `<div class="srow"><div class="tx"><b>${esc(d.name)}</b><span>${deckTotal(d.cards)} cards · ${esc(fmtName(d.format))}</span></div><span class="set-acts"><button class="ae-ghost" data-a="onl-deck-get" data-v="${d.slot}" aria-label="Copy ${esc(d.name)} to My Decks">COPY TO MY DECKS</button><button class="ae-ghost" data-a="onl-deck-del" data-v="${d.slot}" aria-label="Delete ${esc(d.name)} from the account">DELETE</button></span></div>`).join('')
+    + `<div id="onl-decks-msg" class="lib-msg" role="status">${esc(msg || '')}</div>`;
+}
+const onlAsk = async (title, html, label) => (await modal({ uiOnly: true, title, html, buttons: [{ label: 'Cancel', cls: 'primary', value: null }, { label, cls: 'cancel', value: 'yes' }] })) === 'yes';
+async function onlDeckSave() {
+  const sl = SLOTS[ACTIVE_SLOT], cards = Object.fromEntries(Object.entries(PLAYER_DECK).filter(e => e[1] > 0)), name = sl.name.trim() || 'Deck';
+  if (!deckTotal(cards)) { $('onl-decks-msg').textContent = 'This deck is empty.'; return; }
+  if (ONL_DECKS.some(d => d.name === name) && !await onlAsk('Replace the saved deck?', `Your account already holds a deck named <b>${esc(name)}</b>.`, 'Replace')) return;
+  const j = await onlPost('/api/decks', { name, format: FORMAT, cards, keyCard: sl.key || null }, 'onl-decks-msg'); if (!j) return;
+  ONL_DECKS = j.decks; onlDecksDraw(`${name} is saved in your account.`);
+}
+/** Always a new deck on this device: nothing here is overwritten. */
+function onlDeckGet(slot) {
+  const d = ONL_DECKS.find(x => x.slot === slot); if (!d || !dkNewSlot(d.name, d.cards, true, d.keyCard)) return;
+  const lost = deckTotal(d.cards) - deckTotal(cleanDeck(d.cards));
+  onlDecksDraw(`${d.name} is now in My Decks.${lost ? ` ${lost} cards are unknown to this version and were left out.` : ''}`);
+}
+async function onlDeckDel(slot) {
+  const d = ONL_DECKS.find(x => x.slot === slot); if (!d || !await onlAsk('Delete from your account?', `<b>${esc(d.name)}</b> is removed from the account. Decks on this device stay.`, 'Delete')) return;
+  const j = await onlPost('/api/decks/delete', { slot }, 'onl-decks-msg'); if (!j) return;
+  ONL_DECKS = j.decks; onlDecksDraw(`${d.name} was deleted from your account.`);
+}
+async function onlReplay(id) {
+  let rec = null; try { rec = (await onlGet(`/api/matches/${encodeURIComponent(id)}/replay`)).record; } catch (e) { await uiInfo('Replay', 'The replay could not be loaded.'); return; }
+  await replayFromRecord(rec);
 }
 function onlSignIn(provider) {
   const origin = onlineOrigin();
   if (origin) location.href = origin.replace(/\/+$/, '') + '/api/login/' + provider;
 }
 /** POST JSON as the signed-in player; the answer, or null with the reason in the panel. */
-async function onlPost(path, body) {
+async function onlPost(path, body, msgId = 'onl-account-msg') {
   let err = 'The server is unreachable.';
   try {
     const r = await fetch(onlineOrigin().replace(/\/+$/, '') + path, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     const j = await r.json(); if (r.ok) return j;
-    err = String(j.error || err).replace(/^accounts: /, '');
+    err = String(j.error || err).replace(/^(accounts|store): /, '');
   } catch (e) { /* the text above */ }
-  const m = $('onl-account-msg'); if (m) m.textContent = err;
+  const m = $(msgId); if (m) m.textContent = err;
   return null;
 }
 async function onlRename() {
@@ -149,7 +192,7 @@ async function onlRename() {
 async function onlDelete() {
   const v = await modal({ uiOnly: true, title: 'Delete your account?', html: 'This cannot be undone. Your decks on this device stay.', buttons: [{ label: 'Keep the account', cls: 'primary', value: null }, { label: 'Delete', cls: 'cancel', value: 'del' }] });
   if (v !== 'del' || !await onlPost('/api/me/delete', {})) return;
-  ONL_ACCOUNT = null; $('onl-account').innerHTML = onlAccountHTML(); $('onl-account-msg').textContent = 'Your account was deleted.';
+  ONL_ACCOUNT = null; $('onl-account').innerHTML = onlAccountHTML(); $('onl-account-msg').textContent = 'Your account was deleted.'; onlMine();
 }
 async function onlInvite(b) {
   try { await navigator.clipboard.writeText(onlineInvite()); b.textContent = 'LINK COPIED'; } catch (e) { uiInfo('Invite link', `<div style="overflow-wrap:anywhere">${esc(onlineInvite())}</div>`); }

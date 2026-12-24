@@ -50,6 +50,7 @@ test('SP02 deck slots are one row per (account, slot) and survive a re-save', { 
   assert.equal(list[0].name, 'Red v2');
   assert.deepEqual(list[0].sleeve, { tint: 'jade' });
   assert.equal(list[0].id, first.id, 'the upsert updates the existing row, it does not replace its id');
+  assert.equal(await s.decks.remove(acc.id, 2), true); assert.equal(await s.decks.remove(acc.id, 2), false); assert.deepEqual(await s.decks.list(acc.id), []);
 });
 
 test('SP03 a match, its seats and its replay are recorded in one transaction', { skip: SKIP }, async () => {
@@ -71,6 +72,8 @@ test('SP03 a match, its seats and its replay are recorded in one transaction', {
   assert.deepEqual(await s.matches.replay(id), { record: { v: 2, seed: 11, decisions: [] }, logHash: 'feedface' });
   const hist = await s.matches.listOf(acc.id, { limit: 5 });
   assert.ok(hist.some((h) => h.id === id), 'the match shows in the seat history');
+  const { at, ...line } = hist.find((h) => h.id === id); assert.ok(Date.parse(at) > 0);
+  assert.deepEqual(line, { id, format: 'standard', build: '0.106.0', winner: 'opponent', turns: 12, seat: 'player', vs: 'CPU', bot: true, replay: true }, 'the same line as the memory store');
   assert.equal(await s.matches.replay(uid()), null);
   await assert.rejects(() => s.matches.record({ ...m }), /duplicate key|already recorded/);
 });

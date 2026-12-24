@@ -264,3 +264,35 @@ test('ON14 joining from the open rooms list: a room that is gone or taken is ref
     assert.match(errorsOf(await go({ room, seat: 'opponent', mode: 'pvp', take: true, deck: 'std03' }))[0].message, /someone else/);
   } finally { for (const c of open) c.close(); await sv.close(); }
 });
+
+test('ON17 a match that ends because somebody left is stored: the winner, the turn, no replay', { skip: SKIP }, async () => {
+  const { startServer } = await import('../../apps/server/src/run.mjs'), { memoryStore } = await import('../../apps/server/src/store.mjs');
+  const store = memoryStore(), seen = [], rec = store.matches.record; store.matches.record = async m => { const r = await rec(m); seen.push(r); return r; };
+  const sv = await startServer({ port: 0, store }), open = [];
+  try {
+    const a = await connect(sv.url, { room: 'L1', mode: 'pvp', seat: 'player', deck: 'std01' }, { hold: true }); open.push(a); await waitUntil(() => a.token, 5000, 'seat 1');
+    const b = await connect(sv.url, { room: 'L1', mode: 'pvp', seat: 'opponent', deck: 'std03' }, { hold: true }); open.push(b); await waitUntil(() => b.msgs.some(m => m.t === 'view'), 30000, 'the match runs');
+    a.sock.send(JSON.stringify({ t: 'leave' }));
+    await waitUntil(() => seen.length && b.msgs.some(m => m.t === 'over'), 10000, 'the store write');
+    assert.equal(seen[0].winner, 'opponent'); assert.equal(seen[0].replay, null); assert.equal(typeof seen[0].turns, 'number'); assert.ok(Object.keys(seen[0].deckB).length > 5);
+    assert.equal(b.msgs.find(m => m.t === 'over').summary.turn, seen[0].turns);
+  } finally { for (const c of open) c.close(); await sv.close(); }
+});
+
+test('ON18 ready-made lines: only a number inside the list, one every few seconds, only from the two players', { skip: SKIP }, async () => {
+  const { startServer, SAY_N } = await import('../../apps/server/src/run.mjs');
+  const src = (await import('node:fs')).readFileSync(new URL('../../apps/web/src/13i-online.js', import.meta.url), 'utf8');
+  assert.equal(new Function('return ' + /const ONL_SAY = (\[.*\]);/.exec(src)[1])().length, SAY_N, 'page and server know the same lines');
+  const sv = await startServer({ port: 0 }), open = [], says = c => c.msgs.filter(m => m.t === 'say').map(({ seat, i }) => ({ seat, i }));
+  try {
+    const a = await connect(sv.url, { room: 'S1', mode: 'pvp', seat: 'player', deck: 'std01' }, { hold: true }); open.push(a); await waitUntil(() => a.token, 5000, 'seat 1');
+    const b = await connect(sv.url, { room: 'S1', mode: 'pvp', seat: 'opponent', deck: 'std03' }, { hold: true }); open.push(b); await waitUntil(() => b.token, 30000, 'seat 2');
+    const w = await connect(sv.url, { room: 'S1', watch: true }, { hold: true }); open.push(w); await waitUntil(() => w.msgs.some(m => m.t === 'welcome'), 5000, 'watcher');
+    for (const m of [{ t: 'say', i: 99 }, { t: 'say', i: '1' }, { t: 'say', i: -1 }, { t: 'say', text: 'free text' }, { t: 'say', i: 1, text: 'x' }, { t: 'say', i: 2 }]) a.sock.send(JSON.stringify(m));
+    w.sock.send(JSON.stringify({ t: 'say', i: 3 }));
+    b.sock.send(JSON.stringify({ t: 'say', i: 0 }));
+    await waitUntil(() => says(a).length >= 2 && says(w).length >= 2, 5000, 'two lines'); await sleep(150);
+    for (const c of [a, b, w]) assert.deepEqual(says(c).sort((x, y) => x.i - y.i), [{ seat: 'opponent', i: 0 }, { seat: 'player', i: 1 }]);
+    assert.ok(!JSON.stringify(b.msgs.filter(m => m.t === 'say')).includes('text'));
+  } finally { for (const c of open) c.close(); await sv.close(); }
+});

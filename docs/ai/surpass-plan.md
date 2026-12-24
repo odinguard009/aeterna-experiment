@@ -23,15 +23,15 @@ Done: open rooms in the lobby (`GET /api/rooms`: names and room codes, never dec
 - **Gate:** two strangers find each other without a code; one address cannot take more than its share.
 
 ## Stage C: be good company
-1. **Preset messages first** ("Good luck", "Good game", "Thinking"), with mute. Free chat only later, with report and block, because it needs someone who moderates.
+1. **Preset messages**: done in v0.273.0 (eight lines, mute). Free chat only later, with report and block, because it needs someone who moderates.
 2. **Undo by agreement**: the engine replays its input record, so undo = replay without the last decision after the other player says yes. Only when no hidden card was shown since.
 3. **Rematch** exists; add best of 3.
 4. **Online board as good as the offline one**: effect log, attack arrows, animations and drag to play exist offline only; move them to frames one by one, with a test each.
-5. **Match history and replay** in the account: `GET /api/matches` exists, the page does not show it yet.
+5. **Match history and replay**: done in v0.273.0 (replay only in the version that played the match).
 - **Gate:** a new player finishes an online match without asking how; every online board action also exists offline and the other way round.
 
 ## Stage D: decks and formats
-1. **Decks in the account** (`/api/decks` exists, 8 slots): save and load across devices, with "keep both" on a conflict.
+1. **Decks in the account**: done in v0.273.0 (8 decks; copying never overwrites a local deck).
 2. **Eternal online**, by era (BS01 up to a chosen set, with that era's ban list): a small pool can be completed, "all of Eternal" (12,125 partial cards) cannot. First era: the one that needs the fewest cards to complete. Data source for old ban lists: official announcements; an era without a sourced list is not offered.
 3. **New Standard sets on the day of sale**: `tools/missing_sets.py --online` before every release. Next: 26RBS04, 2027-01-23.
 4. Card page: Japanese text and a link to the official page.
@@ -45,7 +45,7 @@ Daily puzzle with a shared result, weekly deck theme, season ladder for signed-i
 - A paid server before the free one is full: more than 8 matches at once, or the wake-up minute turns out to cost players.
 
 ## Order and the alpha
-Stage A belongs to the alpha: testers can play each other. Stage B is built too, because the limit per person had to be in before the address is shared. Stage C starts after the alpha exit in `v1-plan.md`. Card and rule bugs always come first: correct cards are the lead we can prove.
+Stage A belongs to the alpha: testers can play each other. Stage B is built too, because the limit per person had to be in before the address is shared. The parts of stages C and D that need no testers (messages, history, account decks) are built; the rest starts after the alpha exit in `v1-plan.md`. Card and rule bugs always come first: correct cards are the lead we can prove.
 
 ## How we know
 Count per week from the `matches` table, without personal data: matches between people, matches against the bot, share of forfeits, and median turns. Compare the public room count there and here on the same day once a month.

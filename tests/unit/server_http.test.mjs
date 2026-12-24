@@ -153,3 +153,30 @@ test('login link is never handed back on an https origin without a mailer (and n
     assert.equal(await st.accounts.byLogin({ email: 'victim@example.com' }), null);
   } finally { await new Promise((res) => sv.close(res)); }
 });
+
+test('API-D decks in the account: save, replace by name, 8 at most, delete; bad input and other sites are refused', async () => {
+  const cookie = await login('decks@example.com'), save = (body, c = cookie) => j('/api/decks', { method: 'POST', body, cookie: c }), D = { format: 'standard', cards: { 'BS75-001': 3 } };
+  assert.equal((await save({ name: 'A', ...D }, null)).status, 401);
+  assert.deepEqual((await save({ name: 'A', ...D })).data.decks.map(d => [d.slot, d.name]), [[1, 'A']]);
+  const again = (await save({ name: 'A', format: 'eternal', cards: { 'BS75-002': 1 } })).data.decks; assert.equal(again.length, 1); assert.deepEqual(again[0].cards, { 'BS75-002': 1 });
+  for (const n of 'BCDEFGH') assert.equal((await save({ name: n, ...D })).status, 200);
+  assert.equal((await save({ name: 'I', ...D })).status, 409);
+  assert.equal((await j('/api/decks/delete', { method: 'POST', body: { slot: 3 }, cookie })).data.decks.length, 7);
+  assert.equal((await save({ name: 'I', ...D })).data.decks.find(d => d.name === 'I').slot, 3, 'the free place is used');
+  await j('/api/decks/delete', { method: 'POST', body: { slot: 4 }, cookie });      // room for one more: the refusals below are about the input
+  for (const bad of [{ name: '', ...D }, { name: 'A', format: 'x', cards: {} }, { name: 'A', format: 'standard', cards: { X: -1 } }, { name: 'A', format: 'standard', cards: 'x' }]) assert.equal((await save(bad)).status, 400, JSON.stringify(bad));
+  const form = await fetch(base + '/api/decks', { method: 'POST', headers: { 'Content-Type': 'text/plain', Cookie: cookie }, body: JSON.stringify({ name: 'A', ...D }) }); assert.equal(form.status, 415);
+});
+
+test('API-M the match history hides decks and foreign ids; a replay is only for the two who played', async () => {
+  const cookie = await login('hist@example.com'), other = await login('stranger@example.com'), me = await svc.accountFromCookie(cookie);
+  const m = (id, turns, more = {}) => ({ id, format: 'standard', seed: 5, deckA: { 'BS75-001': 3 }, deckB: { 'BS75-002': 3 }, build: '0.1.0', winner: 'opponent', turns, seats: [{ seat: 'player', displayName: 'Ann' }, { seat: 'opponent', accountId: me.id, displayName: 'Me' }], replay: { record: { v: 2 }, logHash: 'deadbeef' }, ...more });
+  const A = 'cccccccc-cccc-4ccc-8ccc-cccccccccccc', B = 'dddddddd-dddd-4ddd-8ddd-dddddddddddd';
+  await store.matches.record(m(A, 9)); await store.matches.record(m(B, 2, { replay: null }));
+  const list = (await j('/api/matches', { cookie })).data.matches;
+  assert.deepEqual(list.map(({ at, ...x }) => x), [{ id: B, format: 'standard', build: '0.1.0', winner: 'opponent', turns: 2, seat: 'opponent', vs: 'Ann', bot: false, replay: false }, { id: A, format: 'standard', build: '0.1.0', winner: 'opponent', turns: 9, seat: 'opponent', vs: 'Ann', bot: false, replay: true }], 'newest first');
+  assert.ok(list.every(x => Date.parse(x.at) > 0));
+  assert.deepEqual((await j(`/api/matches/${A}/replay`, { cookie })).data, { record: { v: 2 } });
+  assert.equal((await j(`/api/matches/${B}/replay`, { cookie })).status, 404);
+  assert.equal((await j(`/api/matches/${A}/replay`, { cookie: other })).status, 404); assert.equal((await j(`/api/matches/${A}/replay`)).status, 401);
+});

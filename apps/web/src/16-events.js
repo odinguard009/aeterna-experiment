@@ -189,6 +189,13 @@ document.addEventListener('click', e => {
   else if (a === 'onl-quick') onlQuick();
   else if (a === 'onl-find') onlFind();
   else if (a === 'onl-bot') onlBot();
+  else if (a === 'osay') onlineSayPop();
+  else if (a === 'osay-pick') onlineSay(Number(v));
+  else if (a === 'osay-mute') onlineMute();
+  else if (a === 'onl-deck-save') onlDeckSave();
+  else if (a === 'onl-deck-get') onlDeckGet(Number(v));
+  else if (a === 'onl-deck-del') onlDeckDel(Number(v));
+  else if (a === 'onl-replay') onlReplay(v);
   else if (a === 'onl-take' || a === 'onl-watch') onlRoomGo(v, a === 'onl-watch');
   else if (a === 'onl-join') onlJoin();
   else if (a === 'onl-friend-new') onlFriendNew();
