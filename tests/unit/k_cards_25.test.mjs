@@ -78,7 +78,7 @@ test('K-361 26RBS02-X18 LV1-2: a blocked Spirit that is originally a Nexus also 
   assert.equal(r, 1, String(r));      // one of the two Cost 4/5 Spirits is destroyed
 });
 
-test('K-362 26RBS02-X18 LV2: two Cyantree Nexuses become LV1 5000 BP Spirits with a core from the Reserve', async () => {
+test('K-362 26RBS02-X18 LV2: two Cyantree Nexuses become Spirits with cores from the Reserve', async () => {
   const { page } = await sharedBoard();
   const r = await page.evaluate(async spec => {
     const l = BS.loadScenario(spec); if (l.error) return ['scenario', l.error];
@@ -91,5 +91,5 @@ test('K-362 26RBS02-X18 LV2: two Cyantree Nexuses become LV1 5000 BP Spirits wit
   }, SPEC('surge-and-gaogazan'));
   assert.deepEqual(r[0], 2, JSON.stringify(r));
   assert.deepEqual(r[1], 2, JSON.stringify(r));
-  assert.deepEqual(r[2], [5000, 7000], JSON.stringify(r));      // LV1 5000 BP / LV2 7000 BP (the Surge Nexus already had 3 cores)
+  assert.deepEqual(r[2], [7000, 7000], JSON.stringify(r));      // schema 660: "one or more cores", so the CPU fills LV2 from its Reserve (the Surge Nexus already had 3 cores)
 });

@@ -2331,9 +2331,7 @@
      {
       "do": "NEXUS_AS_SPIRIT",
       "match": {
-       "family": [
-        "Cyantree"
-       ]
+       "type": "Nexus"
       },
       "sendCore": "src"
      }
@@ -3303,6 +3301,7 @@
      "match": {
       "type": "Nexus"
      },
+     "battle": true,
      "sendCore": "reserve"
     },
     {

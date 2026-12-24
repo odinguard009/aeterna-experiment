@@ -22,12 +22,12 @@ test('RD-1: the pool holds only legal decks of the chosen format: yours and comp
 test('RD-2: a random start leaves your decks alone; the result screen copies the recipe once', async () => {
   const { page, errors } = await openGame();
   const before = await page.evaluate(() => JSON.stringify([BS.SLOTS(), BS.ACTIVE_SLOT, BS.PLAYER_DECK]));
-  await page.evaluate(() => { const n = BS.randomDeckPool("eternal").length; crypto.getRandomValues = a => { a[0] = n - 1; return a; }; BS.playSet("rand"); BS.playGo(); });
+  await page.evaluate(() => { const n = BS.randomDeckPool("eternal").length; crypto.getRandomValues = a => { a[0] = n - 1; return a; }; BS.SETTINGS.firstTurn = "me"; BS.playSet("rand"); BS.playGo(); });
   const r = await page.evaluate(() => ({ rand: BS.G.rand, you: BS.G.meta.you, ready: BS.PREBUILT.find(d => d.id === BS.G.rand)?.name, same: JSON.stringify([BS.SLOTS(), BS.ACTIVE_SLOT, BS.PLAYER_DECK]) }));
   assert.ok(r.rand, 'a ready-made deck was drawn');
   assert.equal(r.you, r.ready);
   assert.equal(r.same, before);
-  await page.evaluate(async () => { const G = BS.G; for (let i = 0; i < 50 && !G.next; i++) { BS.closeModal(null); await new Promise(r => setTimeout(r, 100)); } BS.closeModal(null); await new Promise(r => setTimeout(r, 300)); G.winner = 'player'; G.over = true; showGameOver(); });
+  await page.evaluate(async () => { const G = BS.G; for (let i = 0; i < 15; i++) { BS.closeModal(false); await new Promise(r => setTimeout(r, 100)); } BS.closeModal(null); await new Promise(r => setTimeout(r, 300)); G.winner = 'player'; G.over = true; showGameOver(); });
   const copy = page.getByRole('button', { name: 'Copy to My Decks' });
   await copy.click({ timeout: 10000 });
   await page.getByRole('button', { name: /In Your Decks/ }).waitFor({ timeout: 5000 });

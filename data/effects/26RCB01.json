@@ -308,6 +308,7 @@
   "effects": [
    {
     "trigger": "SUMMONED",
+    "optional": true,
     "lv": [
      1,
      2

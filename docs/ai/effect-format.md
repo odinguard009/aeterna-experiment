@@ -689,3 +689,4 @@ Test FS02 (`tests/unit/fx_schema.test.mjs`) compares the schema with the live en
 - Schema 657 (2026-12-24): condition `ownCtrlMatch`.
 - Schema 658 (2026-12-24): `REVEAL_DEPLOY` `rest: "bottom"`.
 - Schema 659 (2026-12-24): `BP_REACHED` `rise: true` instead of `bpGe` (any BP+ given by your own Flash effect); `BP_REACHED` is also checked after your Magic.
+- Schema 660 (2026-12-24): `NEXUS_AS_SPIRIT` `battle: true`; `sendCore: "reserve"` asks for the number of cores (Field and Reserve).
