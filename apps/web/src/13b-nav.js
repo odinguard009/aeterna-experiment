@@ -69,10 +69,10 @@ function renderHome() {
   $('home-tiles').innerHTML = MK_TILES.map(x => `<button class="card tile2" data-a="${x[2]}"><span class="ic">${TILE_IC[x[0]] || icoSVG(x[0]) || esc(x[0])}</span><span><b>${x[1]}</b><span>${esc(x[3]())}</span></span></button>`).join('');
   $('home-ver').textContent = 'Aeterna v' + VERSION;
   if ($('home-ver2')) $('home-ver2').textContent = 'Aeterna v' + VERSION;
-  if (homeMoreReady) renderHomeMore();                  // the first Card of the Day waits for the first paint: it inflates the flavor index
-  else requestAnimationFrame(() => setTimeout(() => { homeMoreReady = true; renderHomeMore(); }));
+  if (homeMoreReady) renderHomeMore();
 }
 let homeMoreReady = false;
+function homeMore() { if (!homeMoreReady) { homeMoreReady = true; renderHomeMore(); } }      // the first Card of the Day inflates the flavor index: called once the opening logo is built (16-events.js), never while it plays
 // v0.133.0 U14h: Card of the Day (the same card all day, from the date), the missions and the last match
 function cardOfDay(d = new Date()) {
   const ids = Object.keys(CARDS).filter(id => !TOKEN_IDS.has(id) && !id.startsWith('TRAIN-')).sort();      // code-unit order: a collator over 15k ids cost about 0.4 s on a phone at start-up      // TOKEN_IDS, not CARDS[id].token: reading every card would parse the whole lazy pack at start-up

@@ -38,7 +38,8 @@ function renderPlay() {
     return `<button class="dbox${(PLAY_MODE === 'tag' ? TAG_SEL.includes(i) : !randOn() && i === ACTIVE_SLOT) ? ' on' : ''}" data-a="play-slot" data-v="${i}" aria-pressed="${PLAY_MODE === 'tag' ? TAG_SEL.includes(i) : !randOn() && i === ACTIVE_SLOT}">${top ? cardFaceHTML(CARDS[top], false) : '<div class="cf"></div>'}<b>${esc(x.name)}</b><small>${t}/40 · ${t ? (ok ? 'legal' : 'not ready') : 'empty'}</small></button>`; }).join('');
   $('pl-style').innerHTML = PLAY_STYLES.map(([v, l, d]) => `<button class="opt${v === prof ? ' on' : ''}" data-a="play-style" data-v="${v}" aria-pressed="${v === prof}"><span><b>${l}</b><span>${d}</span></span></button>`).join('');
   $('pl-level').innerHTML = PLAY_LEVELS.map(([v, l]) => `<button data-a="play-level" data-v="${v}" aria-pressed="${v === lvl}" style="flex:1">${l}</button>`).join('');
-  playChips('pl-fmt', [['standard', 'Standard'], ['eternal', 'Eternal']], FORMAT, 'play-fmt');
+  playChips('pl-fmt', [['standard', 'Standard'], ['eternal', 'Eternal · Preview']], FORMAT, 'play-fmt');
+  $('pl-fmt-note').hidden = FORMAT !== 'eternal';
   playChips('pl-first', PLAY_FIRST, first, 'play-first');
   playChips('pl-speed', PLAY_SPEEDS, SETTINGS.speed, 'play-speed');
   const gb = $('pl-gauntlet'); if (gb) { gb.hidden = !['gauntlet', 'run', 'puzzle'].includes(PLAY_MODE); if (!gb.hidden) gb.innerHTML = PLAY_MODE === 'puzzle' ? '<div class="sec" style="margin:0 0 6px">Daily puzzle</div>' + puzzleHTML() : PLAY_MODE === 'run' ? '<div class="sec" style="margin:0 0 6px">Run</div>' + runHTML() : '<div class="sec" style="margin:0 0 6px">Gauntlet</div>' + gauntletHTML(); }

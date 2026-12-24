@@ -3163,7 +3163,7 @@ body.dp-active #view-playmat{overflow:visible}
         <span class="sub" style="font-size:.78em;font-weight:800;letter-spacing:.14em">CPU DECK</span>
         <select id="play-cpu" class="in" aria-label="CPU deck"></select></div>
       <div class="card stepc"><div class="row"><span class="no">3</span><b>Rules</b></div>
-        <span class="sub" style="font-size:.78em;font-weight:800;letter-spacing:.14em">FORMAT</span><div class="row" id="pl-fmt" role="group" aria-label="Format" style="gap:6px;flex-wrap:wrap"></div>
+        <span class="sub" style="font-size:.78em;font-weight:800;letter-spacing:.14em">FORMAT</span><div class="row" id="pl-fmt" role="group" aria-label="Format" style="gap:6px;flex-wrap:wrap"></div><span class="sub" id="pl-fmt-note" style="font-size:.8em" hidden>Preview: the effects of some Eternal cards are not finished yet.</span>
         <span class="sub" style="font-size:.78em;font-weight:800;letter-spacing:.14em">FIRST TURN</span><div class="row" id="pl-first" role="group" aria-label="First turn" style="gap:6px;flex-wrap:wrap"></div>
         <span class="sub" style="font-size:.78em;font-weight:800;letter-spacing:.14em">GAME SPEED</span><div class="row" id="pl-speed" role="group" aria-label="Game speed" style="gap:6px;flex-wrap:wrap"></div>
         <div class="setrow" style="border:0;padding:4px 0"><div class="grow"><b>Learning hints</b><span class="sub" style="font-size:.8em">Shows what you can do now.</span></div><button class="sw2" id="pl-hints" data-a="play-hints" aria-label="Learning hints"></button></div></div></div>
@@ -3300,14 +3300,15 @@ body.dp-active #view-playmat{overflow:visible}
 <div id="bug-overlay" class="bug-ov" role="dialog" aria-modal="true" aria-labelledby="bug-h" hidden>
   <form class="modal-box bug-box" id="bug-form" autocomplete="off">
     <h2 class="modal-title" id="bug-h">Report a Bug</h2>
-    <p class="bug-note">Opens a pre-filled issue on GitHub. You send it with your own GitHub login; nothing leaves this device until you do.</p>
+    <p class="bug-note">No GitHub account? Tap Report File and send that file to the person who invited you. Nothing leaves this device until you send it.</p>
     <label>Type<select id="bug-kind" class="sel"><option value="bug">Bug</option><option value="display">Display or layout problem</option><option value="card">Wrong card text or effect</option><option value="idea">Idea</option></select></label>
     <label>Summary<input id="bug-title" class="se" maxlength="100" required></label>
     <label>What happened<textarea id="bug-text" rows="4" maxlength="1500"></textarea></label>
     <label>Steps to reproduce (optional)<textarea id="bug-steps" rows="3" maxlength="800" placeholder="1. Open … 2. Tap …"></textarea></label>
     <label class="bug-chk"><input type="checkbox" id="bug-info" checked> Add version, page and screen size</label>
     <label class="bug-chk"><input type="checkbox" id="bug-log"> Add the last lines of the match log (during a match)</label>
-    <div class="modal-btns"><button type="button" class="modal-btn cancel" data-a="bug-close">Cancel</button><button type="submit" class="modal-btn primary">Open on GitHub</button></div>
+    <div class="modal-btns"><button type="button" class="modal-btn cancel" data-a="bug-close">Cancel</button><button type="submit" class="modal-btn">Open on GitHub</button><button type="button" class="modal-btn primary" data-a="bug-file">Report File</button></div>
+    <p class="bug-note" id="bug-done" role="status"></p>
   </form>
 </div>
 <div id="ae-fx" aria-hidden="true"><div class="ae-strip" hidden></div></div>
@@ -15418,7 +15419,7 @@ function renderLobby() {
   const v = validateDeck(PLAYER_DECK), el = $('lobby-deck');
   el.className = 'lobby-deck' + (v.ok ? '' : ' bad');
   el.textContent = v.ok ? `Your deck: ${v.total} cards · legal in ${fmtName(FORMAT)}` : `Your deck is not legal in ${fmtName(FORMAT)}: ${errSummary(v)}`;
-  if ($('play-cpu')) {
+  if ($('play-cpu') && $('view-play').classList.contains('active')) {      // reads every ready-made deck: only when the Play page is open, not at start-up
     $('play-cpu').innerHTML = [...prebuiltOrder(FORMAT).map(({ d }) => `<option value="${d.id}">${esc(prebuiltLabel(d))}${validateDeck(d.cards, FORMAT).ok ? (d.missing ? ' (random instead)' : '') : ' (not legal in ' + fmtName(FORMAT) + ': random instead)'}</option>`), '<option value="random-standard">Random legal Standard deck</option>', '<option value="random-eternal">Random legal Eternal deck</option>', '<option value="random">Random legal deck</option>', '<option value="mine">Mirror: copy of your deck</option>'].join('');
     $('play-cpu').value = SETTINGS.cpuDeck;
   }
@@ -16066,10 +16067,10 @@ function renderHome() {
   $('home-tiles').innerHTML = MK_TILES.map(x => `<button class="card tile2" data-a="${x[2]}"><span class="ic">${TILE_IC[x[0]] || icoSVG(x[0]) || esc(x[0])}</span><span><b>${x[1]}</b><span>${esc(x[3]())}</span></span></button>`).join('');
   $('home-ver').textContent = 'Aeterna v' + VERSION;
   if ($('home-ver2')) $('home-ver2').textContent = 'Aeterna v' + VERSION;
-  if (homeMoreReady) renderHomeMore();                  // the first Card of the Day waits for the first paint: it inflates the flavor index
-  else requestAnimationFrame(() => setTimeout(() => { homeMoreReady = true; renderHomeMore(); }));
+  if (homeMoreReady) renderHomeMore();
 }
 let homeMoreReady = false;
+function homeMore() { if (!homeMoreReady) { homeMoreReady = true; renderHomeMore(); } }      // the first Card of the Day inflates the flavor index: called once the opening logo is built (16-events.js), never while it plays
 function cardOfDay(d = new Date()) {
   const ids = Object.keys(CARDS).filter(id => !TOKEN_IDS.has(id) && !id.startsWith('TRAIN-')).sort();      // code-unit order: a collator over 15k ids cost about 0.4 s on a phone at start-up      // TOKEN_IDS, not CARDS[id].token: reading every card would parse the whole lazy pack at start-up
   return ids.length ? ids[(Math.floor(d.getTime() / 864e5) * 7919) % ids.length] : '';
@@ -16154,7 +16155,8 @@ function renderPlay() {
     return `<button class="dbox${(PLAY_MODE === 'tag' ? TAG_SEL.includes(i) : !randOn() && i === ACTIVE_SLOT) ? ' on' : ''}" data-a="play-slot" data-v="${i}" aria-pressed="${PLAY_MODE === 'tag' ? TAG_SEL.includes(i) : !randOn() && i === ACTIVE_SLOT}">${top ? cardFaceHTML(CARDS[top], false) : '<div class="cf"></div>'}<b>${esc(x.name)}</b><small>${t}/40 · ${t ? (ok ? 'legal' : 'not ready') : 'empty'}</small></button>`; }).join('');
   $('pl-style').innerHTML = PLAY_STYLES.map(([v, l, d]) => `<button class="opt${v === prof ? ' on' : ''}" data-a="play-style" data-v="${v}" aria-pressed="${v === prof}"><span><b>${l}</b><span>${d}</span></span></button>`).join('');
   $('pl-level').innerHTML = PLAY_LEVELS.map(([v, l]) => `<button data-a="play-level" data-v="${v}" aria-pressed="${v === lvl}" style="flex:1">${l}</button>`).join('');
-  playChips('pl-fmt', [['standard', 'Standard'], ['eternal', 'Eternal']], FORMAT, 'play-fmt');
+  playChips('pl-fmt', [['standard', 'Standard'], ['eternal', 'Eternal · Preview']], FORMAT, 'play-fmt');
+  $('pl-fmt-note').hidden = FORMAT !== 'eternal';
   playChips('pl-first', PLAY_FIRST, first, 'play-first');
   playChips('pl-speed', PLAY_SPEEDS, SETTINGS.speed, 'play-speed');
   const gb = $('pl-gauntlet'); if (gb) { gb.hidden = !['gauntlet', 'run', 'puzzle'].includes(PLAY_MODE); if (!gb.hidden) gb.innerHTML = PLAY_MODE === 'puzzle' ? '<div class="sec" style="margin:0 0 6px">Daily puzzle</div>' + puzzleHTML() : PLAY_MODE === 'run' ? '<div class="sec" style="margin:0 0 6px">Run</div>' + runHTML() : '<div class="sec" style="margin:0 0 6px">Gauntlet</div>' + gauntletHTML(); }
@@ -16745,7 +16747,7 @@ function dkMenu(i) {
 }
 function dkNewSlot(name, cards, keep, key) {        // the first free slot (made active unless keep); false when every slot is in use and no more can open
   const i = dkFree();
-  if (i < 0) { dkFullMsg(); return false; }
+  if (i < 0) { dkFullMsg(); return false; }      // the result screen asks dkFree() first: it must wait for this message
   const sl = { name: (name || SLOTS[i].name).slice(0, 24), cards: cleanDeck(cards || {}), used: true };
   const k = keyOfDeck(sl.cards, key); if (k) sl.key = k;   // copied starters / duplicates bring their Key Card (v0.103.0)
   if (keep) { SLOTS[i] = sl; if (i === ACTIVE_SLOT) PLAYER_DECK = Object.assign({}, sl.cards); saveDeck(); return true; }   // the active slot's cards live in PLAYER_DECK: without this saveDeck() wiped the copy
@@ -17738,7 +17740,7 @@ function renderGlossary() {
 }
 /* ---------------------------------------------------------------------
    REPORT A BUG (v0.134.0, U14i): a form on every page that opens a pre-filled "new issue" page of the repository. The player sends it
-   with their own GitHub login; no token or server is involved and nothing is sent from here. Display only: nothing touches the rules.
+   with their own GitHub login, or (v0.269) saves / shares a Report file, which needs no login; no token or server is involved. Display only: nothing touches the rules.
    --------------------------------------------------------------------- */
 const BUG_REPO = 'https://github.com/odinguard009/aeterna-experiment/issues/new';
 const BUG_LABEL = { bug: 'bug', display: 'bug', card: 'card data', idea: 'idea' };
@@ -17755,7 +17757,23 @@ Screen: ${innerWidth}x${innerHeight}` : '';
 function bugOpen(on) {
   const o = $('bug-overlay'); if (!o) return;
   o.hidden = !on;
-  if (on) $('bug-title').focus();
+  if (on) { $('bug-done').textContent = ''; $('bug-title').focus(); }
+}
+/** The words of the form as one note for the Report file. */
+function bugNote() { return ['bug-kind', 'bug-title', 'bug-text', 'bug-steps'].map(id => $(id).value.trim()).filter(Boolean).join('\n'); }
+/** Saves the Report file, or on a phone opens the share sheet. The file is .txt because browsers refuse to share .json; the content is the JSON package. */
+async function bugFile() {
+  const R = reportPackage(bugNote(), reportDevice()) || { v: 1, kind: 'aeterna-report', build: VERSION, format: FORMAT, device: reportDevice(), note: bugNote() };
+  const name = `aeterna-report-${reportId(R)}.txt`, txt = JSON.stringify(R), f = new File([txt], name, { type: 'text/plain' }), nav = /** @type {any} */ (navigator);
+  let how = 'saved to your downloads';
+  try {
+    if (!('ontouchstart' in window) || !nav.canShare || !nav.canShare({ files: [f] })) throw new Error('no share sheet');
+    await nav.share({ files: [f], title: 'Aeterna report' }); how = 'shared';
+  } catch (e) {
+    if (e && /** @type {any} */ (e).name === 'AbortError') return;      // the player closed the share sheet
+    downloadText(name, txt);
+  }
+  $('bug-done').textContent = `Report file ${how}: ${name}`;
 }
 function bugSend() {   // the three fields below are inputs of the form
   const view = (document.querySelector('.app-view.active') || {}).id || '';
@@ -17764,30 +17782,17 @@ function bugSend() {   // the three fields below are inputs of the form
   window.open(url, '_blank', 'noopener'); bugOpen(false); /** @type {any} */ ($("bug-form")).reset();
 }
 /* ---------------------------------------------------------------------
-   REPORT BUTTON (v0.226.0, task A): one tap in a match (log drawer) or on the result screen saves a report package (.json: replay record, last 30
-   log lines, board, version/format/pay mode/device, optional note) and a board picture (.png drawn from the board data, no personal data), then
-   opens a pre-filled GitHub "new issue" page (online). `node tools/replay_report.mjs <file>` replays the package in the headless engine.
+   REPORT BUTTON (v0.226.0, task A; v0.269 one form): in a match (log drawer) or on the result screen it opens the form above. The Report file holds the
+   replay record, last 30 log lines, board, version / format / pay mode / device and the note. `node tools/replay_report.mjs <file>` replays it headless.
    --------------------------------------------------------------------- */
-function reportDevice() { return { w: innerWidth, h: innerHeight, dpr: devicePixelRatio || 1, touch: 'ontouchstart' in window, ua: String(navigator.userAgent || '').slice(0, 160) }; }
-/** A plain picture of the board (both sides, last log lines) as a PNG data URL. */
-function reportPicture(R) {
-  const c = document.createElement('canvas'), W = 900, side = s => [`${s.name}: Life ${s.life} · Reserve ${s.res} · Trash cores ${s.tc} · Count ${s.count} · Deck ${s.deck}`,
-    'Spirits: ' + (s.spirits.map(f => `${rvName(f.id)} Lv${f.lv} ${f.bp}BP ${f.c}c${f.x ? ' (exh)' : ''}`).join(' | ') || '-'), 'Nexus: ' + (s.nexus.map(f => rvName(f.id)).join(' | ') || '-')];
-  const lines = [`Aeterna v${R.build} · ${R.format} · pay ${R.payMode} · turn ${R.turn} · ${R.step}${R.over ? ' · match over' : ''}`, ...side(R.board.p.opponent), '', ...side(R.board.p.player), '', 'Log:', ...R.log.slice(-12).map(l => l.replace(/<[^>]*>/g, ''))];
-  c.width = W; c.height = 24 + lines.length * 22; const x = c.getContext('2d');
-  x.fillStyle = '#10141c'; x.fillRect(0, 0, c.width, c.height); x.fillStyle = '#e8ecf4'; x.font = '15px sans-serif';
-  lines.forEach((l, i) => x.fillText(l.slice(0, 120), 12, 28 + i * 22));
-  return c.toDataURL('image/png');
-}
-function downloadURL(name, url) { const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
-/** Builds, saves and (online) opens the report. note: the player's optional words. Returns the package. */
-function reportMake(note) {
-  const R = reportPackage(note, reportDevice()); if (!R) return null;
-  const id = `${R.port ? R.port.seed : 'x'}-t${R.turn}`;
-  downloadText(`aeterna-report-${id}.json`, JSON.stringify(R));
-  try { downloadURL(`aeterna-report-${id}.png`, reportPicture(R)); } catch (e) { /* canvas blocked: the .json still holds the whole state */ }
-  if (navigator.onLine !== false) window.open(bugURL('bug', `Match report v${R.build} turn ${R.turn}`, (R.note || 'Describe what went wrong here.') + `\n\nAttach the two downloaded files aeterna-report-${id}.json and .png.`, true, 'match', '', R.log.slice(-8).join('\n')), '_blank', 'noopener');
-  return R;
+function reportDevice() { return { w: innerWidth, h: innerHeight, dpr: devicePixelRatio || 1, touch: 'ontouchstart' in window, boot: BOOT_MS, ua: String(navigator.userAgent || '').slice(0, 160) }; }
+const reportId = R => R.port ? `${R.port.seed}-t${R.turn}` : 'app';
+/** The Report button of a match: the form opens with the match named; the Report file holds the whole match. */
+function reportOpen() {
+  if (!G) return;
+  toggleLog(false);      // the log drawer lies above the form
+  bugOpen(true); $('bug-log').checked = true;
+  if (!$('bug-title').value) $('bug-title').value = `Match report v${VERSION} turn ${G.turnNo}`;
 }
 /* ---------------------------------------------------------------------
    PROGRESS (v0.134.0, U15): rank, daily missions, achievements and avatars. Everything is derived from the saved match history on this
@@ -18498,12 +18503,12 @@ function showGameOver() {
       if (rid != null) startRandomDeck(W, { id: rid, name: rd ? rd.name : G.meta ? G.meta.you : 'Random deck', cards: G.rec.deckA, key: G.p.player.keySpirit });
       else startNewGame(W ? { watch: true } : undefined);
     }
-    else if (v === 'dk-copy') { dkNewSlot(rd.name, rd.cards, true, rd.key); showGameOver(); }
+    else if (v === 'dk-copy') { if (dkFree() < 0) await dkFullMsg(); else dkNewSlot(rd.name, rd.cards, true, rd.key); showGameOver(); }
     else if (v === 'lobby' || v === 'deck') { SESSION++; clearPick(); G = null; resultBtn(false); switchView(v === 'deck' ? 'view-decks' : 'view-lobby'); }
     else if (v === 'dk-you' || v === 'dk-cpu') { await uiInfo(v === 'dk-you' ? (W ? "Player's deck" : 'Your deck') : "Opponent's deck", deckOfMatchHTML(v === 'dk-you' ? G.p.player : G.p.opponent)); showGameOver(); }
     else if (v === 'review') await reviewShow();
     else if (v === 'replay') { replaySave(hk); showGameOver(); }
-    else if (v === 'report') { reportMake(''); showGameOver(); }
+    else if (v === 'report') { reportOpen(); showGameOver(); }
     else if (v === 'log') { try { await navigator.clipboard.writeText(G.history.join('\n')); } catch (e) { /* clipboard blocked */ } showGameOver(); }
     else resultBtn(true);                              // View Board or the close button: the final board stays, a button reopens this screen
   });
@@ -20395,7 +20400,7 @@ document.addEventListener('click', e => {
   else if (a === 'cp-min') cpMinToggle();
   else if (a === 'log-close') toggleLog(false);
   else if (a === 'log-why') { el.classList.toggle('open'); }
-  else if (a === 'report-make') reportMake('');
+  else if (a === 'report-make') reportOpen();
   else if (a === 'log-copy') {      // owner review 2026-10-27: copy the whole match log as plain text
     const txt = G ? G.history.join('\n') : '', b = $('log-copy');
     (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => 'Copied', () => 'Select + copy').then(m => { if (b) { b.textContent = m; setTimeout(() => { b.textContent = 'Copy'; }, 1500); } });
@@ -20455,6 +20460,7 @@ document.addEventListener('click', e => {
   else if (a === 'avatar') { setAvatar(v); renderProfilePage(); if (MODAL && MODAL.cfg.title === 'Choose your avatar') closeModal(null); }
   else if (a === 'bug-open') bugOpen(true);
   else if (a === 'bug-close') bugOpen(false);
+  else if (a === 'bug-file') bugFile();
   else if (a === 'zoominfo') return;
   else if (a === 'zoomclose') $('zoom-overlay').classList.remove('active');
   else if (a === 'gloss') uiInfo(`Glossary: ${termCase(v)}`, esc(glossText(v) || 'No note for this word yet.'));
@@ -20561,11 +20567,11 @@ function testSetup() {            // dev hook: a quiet board with no match loop 
   switchView('view-playmat'); render(); return G;
 }
 const defBuiltin = o => { defCard(o); BUILTIN_IDS.add(o.id); };      // test fixtures register through this so their ids stay reserved
-window.BS = { playSet, playGo, randomDeckPool, puzzleStart, puzzleToday, runNew, runSwap, runOffers, runResult, runLoad, runStart, runComplete, safePickHtml, showLoading, hideLoading, artPick, artPicked, artChoicesHTML, get CP_VIEW() { return CP_VIEW; }, artVEff, artAltCount, setArtOrig, ARTV, artVariants, setArtV, artVOf, variantUrl, timerTick, get TMR() { return TMR; }, GAUNTLET, gauntletLoad, gauntletStart, gauntletOver, gauntletHTML, get GAUNT() { return GAUNT; }, statsLoad, statsBump, statsFlag, deckColorOf, tagOverNext: () => tagNext(), tagCheck, tagToggle, tagStart, tagOver, get TAG() { return TAG; }, get TAG_SEL() { return TAG_SEL; }, tutStart, tutTick, get TUT() { return TUT; }, QUIZ_BANK, quizRound, openLogModal, whyFor, keyCut, playerFx, playerFxHTML, rebirthFlip, rebirthUnflip, rebirthSweep, rebirthTarget, fxMatch, rankOf, dailyMissions, setAvatar, get AVATAR() { return AVATAR; }, ACHIEVEMENTS, dayNo, bugURL, profileStats, cardOfDay, ART_ALT, setArt, cardPageHTML, DB_COLL, lore, loreSeries, renderLore, dbResetFilters, dbTap, dbRedo, dbSize, dbTestHand, get DB_SIZE() { return DB_SIZE; }, io, bindHost, removeCore, moveSoulTo, returnSoul, EMOTES, emoteLeft, emoteSend, setEmoteClock: f => { EMOTE_NOW = f; }, BAN_LIST_INFO, webPick, maxCopies, prebuiltLabel, fmtButton, defaultDeck, get CPU_DECK_NAME() { return CPU_DECK_NAME; }, SLEEVE_IMG, renderDecks, animMode, fxCueReset, aeQueueReset, aeRibbon, endOfBattle, MAT, matUse, setSection, navSync, renderHome, themePop, soulMagicOK, soulMagicHolder, soulMagicPick, THEME, THEME_COLS, setTheme, stepClick, stepTargets, get FX_STRICT() { return FX_STRICT; }, setFxStrict(v) { FX_STRICT = !!v; }, FX_WARNED, collectFx, setFuzz(o) { FUZZ = Object.assign({}, o || {}); }, get FUZZ() { return FUZZ; }, fuzzPick, ERR_LOG, errReport, onGameError, releaseStandby, leaveStandby, renderDeckBuilder, dbChange, dbUndo, dbSheet, DBF, dbSortCmp, get DB_UNDO() { return DB_UNDO.length; }, accelList, accelCost, accelOK, accelSources, useAccel, removedSummonable, summonFromRemoved, cpuAccelScore, cpuAccelMain, cpuAccelFlash, cpuSilverWheel, highSpeedOK, highSpeedSources, highSpeedSummon, cpuHighSpeed, isSealed, soulToLife, lifeTake, braveSummonedFx, abTaxOK, unblockableLow, activeLowAtk, fxValid, payBlockTax, payAtkTax, exhaustCostRelief, payAbTax, oppAttackHandFx, sentToTrashFx, magicFxAt, summonOK, lvNo, isUlt, noBlockActive, burstFlash, cpuBurstFlash, humanAttack, cpuAttack, attackStepOver, endAttackLocked, battleEndAttack, isGW, freeCores, moveCore, swapSoul, payCost, cpuCanPlay, coresAvailable, addCore, cpuKeepMagicOrPay, nameHTML, switchView, SET_KEY, dbFilterOK, cardColors, contractToDeck, redrawHand, cpuWantsRedraw, setHeavy, refreshOne, toRemoved, fxIf, burstLocked, drawPlusOf, costDestroyBonus, sendToken, canSendToken, tokenHome, attackSymbols, TOKEN_SUPPLY, isSpiritForm, ocActive, braveFits, braveTargets, isImagine, braveHosts, imagineFree, askBraveSide, braveAutoSide, fxEntries, combineBrave, braveSummon, separateBrave, canSeparate, braveRecheck, braveAfford, cpuBrave, handButtons, minCores, openFieldModal, cpuMain, VERSION, defBuiltin, beginTurn, endStep, newGame, takeFromVoid, checkDepletion, removeSpirit, lvIndex, mirageUsable, cpuCastMain, magicFx, magicText, costAltActive, flagActive, chargeAction, coresSent, startAttackFx, win, recordMatch, HISTORY: () => HISTORY, toggleLog, effectTextHTML, effectLines, titleCase, liveStatusHTML, openZoom, modal, closeModal, startPeek, SETTINGS, SLOTS: () => SLOTS, loadSlots, get ACTIVE_SLOT() { return ACTIVE_SLOT; }, switchSlot, loadPrebuilt, PREBUILT, cpuDeckFor, saveSettings, PACK_IDS, registerPack, clearImported, summonPaid, reviveTargets, doRevive, handUp, contractAdventTargets, doContractAdvent, manifestTargets, doManifest, soulCoreHolder, rng, seedRng, newSeed, runReplay, lastReplay, fireFxMulti, asResolving, replayOf, loadScenario, gameAct, matchSummary, get REPLAY() { return REPLAY; }, soulSource, soulToNexus, fxImmune, residualHTML, cardDetailHTML, setSimDeckB(d, key) { SIM_DECK_B = d; SIM_DECK_B_KEY = key || null; }, activatable, activateFx, cpuActivate, toSoulState, bounceCard, runActions, maybeBurst, flushBursts, summonFree, parseBurst, parseActionList, BURST_WHEN, fireFx, parseEffects, staticBp, FX_ACTIONS, removeNexus, magicUsable, magicTargets, castMagic, summonableOpts, flashTiming, cpuFlashChoice, setFormat, validateDeck, legalityOf, banStatus, get FORMAT() { return FORMAT; }, isPC, applyLayout, testSetup, mkInst, draw, keyOfDeck, pickKey, render, takeCores, IMG, cardImgSrc, imgCls, imgSty, importCards, importImages, textToDeck, deckToText, parseCard, loadImages, get PLAYER_DECK() { return PLAYER_DECK; }, get G() { return G; }, startNewGame, checkInvariants, CARDS, PRESET_DECK, humanCan, onNext, engineIdle, runPortRecord, viewerReplayOf, openViewer, replayFromRecord, portRecord, boardSnapshot, sendIntent, applyIntent, seatLoopOpen, cpuAnswer, INTENT_TYPES, cpuTurn, doBattle, summon, tributePay, effCost, effCostM, changeView, legacyPlan, legacyPay, canBlockState, blockedInferior, blockedByMark, canPlayCard, setBurst, fieldList, bpOf, setStep, get SESSION() { return SESSION; }, CPU_PROFILES, cpuProfileName, cpuEval, cpuPlayScore, cpuPlayChoice, cpuAuditOn, cpuAuditLog, cueTraceOn, cueTraceLog, cpuLethal, cpuAttackScore, cpuAttackChoice, cpuBlockScore, cpuChooseBlock, setCpuProfile, setSimProfiles(o) { CPU_SIM_PROFILES = Object.assign({}, o || {}); }, lifeValue, symbolAttrs, fieldSymbols, symbolsOn, reductionOf, extraReduction };
+window.BS = { reportOpen, bugFile, playSet, playGo, randomDeckPool, puzzleStart, puzzleToday, runNew, runSwap, runOffers, runResult, runLoad, runStart, runComplete, safePickHtml, showLoading, hideLoading, artPick, artPicked, artChoicesHTML, get CP_VIEW() { return CP_VIEW; }, artVEff, artAltCount, setArtOrig, ARTV, artVariants, setArtV, artVOf, variantUrl, timerTick, get TMR() { return TMR; }, GAUNTLET, gauntletLoad, gauntletStart, gauntletOver, gauntletHTML, get GAUNT() { return GAUNT; }, statsLoad, statsBump, statsFlag, deckColorOf, tagOverNext: () => tagNext(), tagCheck, tagToggle, tagStart, tagOver, get TAG() { return TAG; }, get TAG_SEL() { return TAG_SEL; }, tutStart, tutTick, get TUT() { return TUT; }, QUIZ_BANK, quizRound, openLogModal, whyFor, keyCut, playerFx, playerFxHTML, rebirthFlip, rebirthUnflip, rebirthSweep, rebirthTarget, fxMatch, rankOf, dailyMissions, setAvatar, get AVATAR() { return AVATAR; }, ACHIEVEMENTS, dayNo, bugURL, profileStats, cardOfDay, ART_ALT, setArt, cardPageHTML, DB_COLL, lore, loreSeries, renderLore, dbResetFilters, dbTap, dbRedo, dbSize, dbTestHand, get DB_SIZE() { return DB_SIZE; }, io, bindHost, removeCore, moveSoulTo, returnSoul, EMOTES, emoteLeft, emoteSend, setEmoteClock: f => { EMOTE_NOW = f; }, BAN_LIST_INFO, webPick, maxCopies, prebuiltLabel, fmtButton, defaultDeck, get CPU_DECK_NAME() { return CPU_DECK_NAME; }, SLEEVE_IMG, renderDecks, animMode, fxCueReset, aeQueueReset, aeRibbon, endOfBattle, MAT, matUse, setSection, navSync, renderHome, themePop, soulMagicOK, soulMagicHolder, soulMagicPick, THEME, THEME_COLS, setTheme, stepClick, stepTargets, get FX_STRICT() { return FX_STRICT; }, setFxStrict(v) { FX_STRICT = !!v; }, FX_WARNED, collectFx, setFuzz(o) { FUZZ = Object.assign({}, o || {}); }, get FUZZ() { return FUZZ; }, fuzzPick, ERR_LOG, errReport, onGameError, releaseStandby, leaveStandby, renderDeckBuilder, dbChange, dbUndo, dbSheet, DBF, dbSortCmp, get DB_UNDO() { return DB_UNDO.length; }, accelList, accelCost, accelOK, accelSources, useAccel, removedSummonable, summonFromRemoved, cpuAccelScore, cpuAccelMain, cpuAccelFlash, cpuSilverWheel, highSpeedOK, highSpeedSources, highSpeedSummon, cpuHighSpeed, isSealed, soulToLife, lifeTake, braveSummonedFx, abTaxOK, unblockableLow, activeLowAtk, fxValid, payBlockTax, payAtkTax, exhaustCostRelief, payAbTax, oppAttackHandFx, sentToTrashFx, magicFxAt, summonOK, lvNo, isUlt, noBlockActive, burstFlash, cpuBurstFlash, humanAttack, cpuAttack, attackStepOver, endAttackLocked, battleEndAttack, isGW, freeCores, moveCore, swapSoul, payCost, cpuCanPlay, coresAvailable, addCore, cpuKeepMagicOrPay, nameHTML, switchView, SET_KEY, dbFilterOK, cardColors, contractToDeck, redrawHand, cpuWantsRedraw, setHeavy, refreshOne, toRemoved, fxIf, burstLocked, drawPlusOf, costDestroyBonus, sendToken, canSendToken, tokenHome, attackSymbols, TOKEN_SUPPLY, isSpiritForm, ocActive, braveFits, braveTargets, isImagine, braveHosts, imagineFree, askBraveSide, braveAutoSide, fxEntries, combineBrave, braveSummon, separateBrave, canSeparate, braveRecheck, braveAfford, cpuBrave, handButtons, minCores, openFieldModal, cpuMain, VERSION, defBuiltin, beginTurn, endStep, newGame, takeFromVoid, checkDepletion, removeSpirit, lvIndex, mirageUsable, cpuCastMain, magicFx, magicText, costAltActive, flagActive, chargeAction, coresSent, startAttackFx, win, recordMatch, HISTORY: () => HISTORY, toggleLog, effectTextHTML, effectLines, titleCase, liveStatusHTML, openZoom, modal, closeModal, startPeek, SETTINGS, SLOTS: () => SLOTS, loadSlots, get ACTIVE_SLOT() { return ACTIVE_SLOT; }, switchSlot, loadPrebuilt, PREBUILT, cpuDeckFor, saveSettings, PACK_IDS, registerPack, clearImported, summonPaid, reviveTargets, doRevive, handUp, contractAdventTargets, doContractAdvent, manifestTargets, doManifest, soulCoreHolder, rng, seedRng, newSeed, runReplay, lastReplay, fireFxMulti, asResolving, replayOf, loadScenario, gameAct, matchSummary, get REPLAY() { return REPLAY; }, soulSource, soulToNexus, fxImmune, residualHTML, cardDetailHTML, setSimDeckB(d, key) { SIM_DECK_B = d; SIM_DECK_B_KEY = key || null; }, activatable, activateFx, cpuActivate, toSoulState, bounceCard, runActions, maybeBurst, flushBursts, summonFree, parseBurst, parseActionList, BURST_WHEN, fireFx, parseEffects, staticBp, FX_ACTIONS, removeNexus, magicUsable, magicTargets, castMagic, summonableOpts, flashTiming, cpuFlashChoice, setFormat, validateDeck, legalityOf, banStatus, get FORMAT() { return FORMAT; }, isPC, applyLayout, testSetup, mkInst, draw, keyOfDeck, pickKey, render, takeCores, IMG, cardImgSrc, imgCls, imgSty, importCards, importImages, textToDeck, deckToText, parseCard, loadImages, get PLAYER_DECK() { return PLAYER_DECK; }, get G() { return G; }, startNewGame, checkInvariants, CARDS, PRESET_DECK, humanCan, onNext, engineIdle, runPortRecord, viewerReplayOf, openViewer, replayFromRecord, portRecord, boardSnapshot, sendIntent, applyIntent, seatLoopOpen, cpuAnswer, INTENT_TYPES, cpuTurn, doBattle, summon, tributePay, effCost, effCostM, changeView, legacyPlan, legacyPay, canBlockState, blockedInferior, blockedByMark, canPlayCard, setBurst, fieldList, bpOf, setStep, get SESSION() { return SESSION; }, CPU_PROFILES, cpuProfileName, cpuEval, cpuPlayScore, cpuPlayChoice, cpuAuditOn, cpuAuditLog, cueTraceOn, cueTraceLog, cpuLethal, cpuAttackScore, cpuAttackChoice, cpuBlockScore, cpuChooseBlock, setCpuProfile, setSimProfiles(o) { CPU_SIM_PROFILES = Object.assign({}, o || {}); }, lifeValue, symbolAttrs, fieldSymbols, symbolsOn, reductionOf, extraReduction };
 /* Owner 2026-11-15: one loading screen for every wait. showLoading(label) puts the opening screen (a copy kept at boot) over
    the page, hideLoading() fades it out; a lost wait never traps the page (auto-hide after LOADER_MAX_MS). */
 const BOOT_ANIM_MS = 2800, BOOT_MAX_MS = 5000, LOADER_MAX_MS = 20000;
-let LOADER_TPL = /** @type {HTMLElement|null} */ (null), LOADER_T = /** @type {any} */ (0);
+let LOADER_TPL = /** @type {HTMLElement|null} */ (null), LOADER_T = /** @type {any} */ (0), BOOT_MS = 0;      // BOOT_MS: when the opening screen went away (in the Report file)
 function showLoading(label = 'Loading') {
   if (!LOADER_TPL) return;
   clearTimeout(LOADER_T);
@@ -20580,6 +20586,8 @@ function hideLoading() {
   clearTimeout(LOADER_T);
   const ld = $('loader'); if (!ld || ld.classList.contains('done')) return;
   ld.classList.add('done');
+  if (!BOOT_MS) BOOT_MS = Math.round(performance.now());
+  setTimeout(() => homeMore(), 0);
   setTimeout(() => { if (ld.classList.contains('done')) ld.remove(); }, 700);
 }
 navSync();
@@ -20590,7 +20598,7 @@ if (SIM) startNewGame();
   const ld = $('loader');
   if (ld) {
     LOADER_TPL = /** @type {HTMLElement} */ (ld.cloneNode(true));
-    if (SIM || navigator.webdriver || animMode() !== 'full') ld.remove();
+    if (SIM || navigator.webdriver || animMode() !== 'full') { ld.remove(); requestAnimationFrame(() => setTimeout(homeMore)); }
     else {
       let started = false;
       const go = () => {
@@ -20602,13 +20610,13 @@ if (SIM) startNewGame();
         build.forEach(a => { a.playbackRate = end / ms; });
         const bar = $('bar'), f = $('fill');
         if (bar && f) { bar.classList.remove('indet'); f.style.transition = `transform ${ms}ms linear`; requestAnimationFrame(() => { f.style.transform = 'scaleX(1)'; }); }
-        Promise.all(build.map(a => a.finished)).then(() => setTimeout(hideLoading, 150), hideLoading);
+        Promise.all(build.map(a => a.finished)).then(() => setTimeout(() => { homeMore(); hideLoading(); }, 50), hideLoading);
         setTimeout(hideLoading, ms + 2000);      // never trap the page
       };
       requestAnimationFrame(() => requestAnimationFrame(go));
       setTimeout(go, 1500);                      // a background tab gets no animation frame
     }
-  }
+  } else requestAnimationFrame(() => setTimeout(homeMore));
 }
 
 /* Full screen (owner request 2026-11-01): the button sits next to the colour picker; browsers without the API (iPhone Safari) hide it. */

@@ -56,12 +56,12 @@ function showGameOver() {
       if (rid != null) startRandomDeck(W, { id: rid, name: rd ? rd.name : G.meta ? G.meta.you : 'Random deck', cards: G.rec.deckA, key: G.p.player.keySpirit });
       else startNewGame(W ? { watch: true } : undefined);
     }
-    else if (v === 'dk-copy') { dkNewSlot(rd.name, rd.cards, true, rd.key); showGameOver(); }
+    else if (v === 'dk-copy') { if (dkFree() < 0) await dkFullMsg(); else dkNewSlot(rd.name, rd.cards, true, rd.key); showGameOver(); }
     else if (v === 'lobby' || v === 'deck') { SESSION++; clearPick(); G = null; resultBtn(false); switchView(v === 'deck' ? 'view-decks' : 'view-lobby'); }
     else if (v === 'dk-you' || v === 'dk-cpu') { await uiInfo(v === 'dk-you' ? (W ? "Player's deck" : 'Your deck') : "Opponent's deck", deckOfMatchHTML(v === 'dk-you' ? G.p.player : G.p.opponent)); showGameOver(); }
     else if (v === 'review') await reviewShow();
     else if (v === 'replay') { replaySave(hk); showGameOver(); }
-    else if (v === 'report') { reportMake(''); showGameOver(); }
+    else if (v === 'report') { reportOpen(); showGameOver(); }
     else if (v === 'log') { try { await navigator.clipboard.writeText(G.history.join('\n')); } catch (e) { /* clipboard blocked */ } showGameOver(); }
     else resultBtn(true);                              // View Board or the close button: the final board stays, a button reopens this screen
   });

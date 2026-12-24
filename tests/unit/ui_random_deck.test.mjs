@@ -51,3 +51,17 @@ test('RD-4: every listed Standard ready-made deck is complete and legal (Red Ste
   assert.deepEqual(bad, []);
   await page.close();
 });
+
+test('RD-5: with every slot in use, Copy to My Decks shows the message and then the result again', async () => {
+  const { page, errors } = await openGame();
+  await page.evaluate(() => { BS.SETTINGS.firstTurn = 'me'; BS.playSet('rand'); const n = BS.randomDeckPool('eternal').length; crypto.getRandomValues = a => { a[0] = n - 1; return a; }; BS.playGo(); });
+  await page.evaluate(async () => { for (let i = 0; i < 15; i++) { BS.closeModal(false); await new Promise(r => setTimeout(r, 100)); }
+    const L = BS.SLOTS(); while (L.length < 100) L.push({ name: 'Deck ' + (L.length + 1), cards: {} });      // a guest has at most 100 slots
+    L.forEach((s, i) => { s.used = true; s.cards = { '26RSD01-001': 1 + i % 3 }; }); BS.G.winner = 'player'; BS.G.over = true; showGameOver(); });
+  await page.getByRole('button', { name: 'Copy to My Decks' }).click({ timeout: 10000 });
+  await page.getByText('No free deck slot').first().waitFor({ timeout: 5000 });
+  await page.getByRole('button', { name: 'Close', exact: true }).last().click();
+  await page.getByRole('button', { name: 'Copy to My Decks' }).waitFor({ timeout: 5000 });
+  assert.deepEqual(errors, []);
+  await page.close();
+});
