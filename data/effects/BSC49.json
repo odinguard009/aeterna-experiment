@@ -56,6 +56,68 @@
   ]
  },
  {
+  "id": "BSC49-005",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2
+    ],
+    "once": true,
+    "sameName": true,
+    "optional": true,
+    "actions": [
+     {
+      "do": "RETURN_TRASH",
+      "match": {
+       "anyOf": [
+        {
+         "type": "Spirit"
+        },
+        {
+         "type": "Brave"
+        },
+        {
+         "family": [
+          "Galaxian"
+         ]
+        }
+       ]
+      },
+      "anyType": true
+     }
+    ],
+    "raw": "[LV1][LV2] (When Summoned) (Once per Turn: Same Name) You can return a Spirit card/Brave card, or a \"Galaxian\" family card from your Trash to the Hand."
+   },
+   {
+    "trigger": "ALLY_ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "match": {
+     "family": [
+      "Astral Soul",
+      "Galaxian",
+      "Emperor Beast"
+     ]
+    },
+    "if": {
+     "oppTurn": false
+    },
+    "actions": [
+     {
+      "do": "DESTROY",
+      "bpLeAttacker": true
+     }
+    ],
+    "raw": "[LV2] (Your Attack Step) When your \"Astral Soul\"/ \"Galaxian\"/ \"Emperor Beast\" family Spirit attacks, you can destroy an opposing Spirit with a BP equal or inferior to the target's."
+   }
+  ]
+ },
+ {
   "id": "BSC49-007",
   "fxComplete": true,
   "effects": [

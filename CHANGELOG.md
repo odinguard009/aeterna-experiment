@@ -4,6 +4,13 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.267.0
+- Lane: K
+- **11 more cards complete**: BS66-042, BS66-055, SD67-008, BSC43-043, BSC43-041, BS67-025, BSC42-007, BSC42-068, BS63-001, BSC49-005, BS65-026.
+- Engine: `MILL_OPP` per opposing Spirit, conditional "effects can't activate" on destroy, remain-on-Field by discarding (also against battle losses), condition `ownCtrlMatch`, revealed cards can return to the deckbottom after a free summon.
+- Each new card has a test. Nothing here was played on a real device.
+- Revert: revert this release's merge commit.
+
 ## v0.266.0
 - Lane: K + UI
 - **13 more cards complete** (3,374 → 3,387): BS65-010, BS67-047, BS73-001, SD68-005, BS64-002, BS67-055, BS70-037, BS70-060, BS69-057, BS69-059, BS69-060, BS69-061, BS69-090.

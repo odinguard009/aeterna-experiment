@@ -6105,15 +6105,39 @@
    "High Speed"
   ],
   "highSpeed": true,
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Attacks/Blocks) You can reveal a card from your decktop. If that's a “Gataru”/“Grün∴Baum\" Spirit card, you can summon it without paying the cost. Return any remaining cards to the deckbottom."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "10"
   ],
-  "rcode": "C"
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "alsoBlocks": true,
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "REVEAL_DEPLOY",
+      "n": 1,
+      "match": {
+       "type": "Spirit",
+       "name": [
+        "Gataru",
+        "Grün∴Baum"
+       ]
+      },
+      "pay": false,
+      "rest": "bottom"
+     }
+    ],
+    "raw": "[LV1][LV2] (When Attacks/Blocks) You can reveal a card from your decktop. If that's a “Gataru”/“Grün∴Baum\" Spirit card, you can summon it without paying the cost. Return any remaining cards to the deckbottom."
+   }
+  ]
  },
  {
   "id": "BS65-027",
@@ -16310,13 +16334,33 @@
      }
     ],
     "raw": "[LV1][LV2] (When Blocks) Your counter +2."
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "if": {
+     "hasName": "Petit Stark"
+    },
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 5,
+      "match": {
+       "family": [
+        "Silver Zero"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ]
    }
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] When this Spirit would leave the Field due to the opponent, including being in Soul State/pre-advent condition, if you control any \"Petit Stark\", you can reveal five cards from your decktop. Add a \"Silver Zero\" family card among them to the Hand. Return any remaining cards to the deckbottom."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "10"
   ],
@@ -20675,15 +20719,59 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] (When Destroyed)",
-   "You can summon a Cost 5/6/7 Purple Spirit card from your Trash, without paying the cost.",
-   "[LV2] (When Attacks)",
-   "Draw a card. Then, if you control any Purple Spirit, you can send a core from any opposing Spirit to the Reserve."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "trash",
+      "match": {
+       "type": "Spirit",
+       "color": "purple",
+       "costIn": [
+        5,
+        6,
+        7
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) You can summon a Cost 5/6/7 Purple Spirit card from your Trash, without paying the cost."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "if": {
+       "ownCtrlMatch": {
+        "type": "Spirit",
+        "color": "purple"
+       }
+      }
+     }
+    ],
+    "raw": "[LV2] (When Attacks) Draw a card. Then, if you control any Purple Spirit, you can send a core from any opposing Spirit to the Reserve."
+   }
+  ]
  },
  {
   "id": "BSC42-008",
@@ -24023,17 +24111,65 @@
   "bicon": [
    "10"
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1] (When Attacks)",
-   "You can destroy an opposing Cost 1 or less Spirit, and when destroys, put a core from the Void to this Spirit.",
-   "[LV2] (When Attacks)",
-   "You can destroy every opposing Cost 2 or less Spirit.",
-   "[LV3] (When Attacks)",
-   "You can destroy an opposing Cost 3 or less Spirit."
-  ],
-  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet.",
-  "rcode": "C"
+  "fxComplete": true,
+  "note": "Added by tools/import_master.py from the master database (data/master): official card database + Fandom wiki; effects not wired yet. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
+  "rcode": "C",
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1
+    ],
+    "optional": true,
+    "spiritOnly": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1] (When Attacks) You can destroy an opposing Cost 1 or less Spirit, and when destroys, put a core from the Void to this Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "spiritOnly": true,
+    "actions": [
+     {
+      "do": "DESTROY_EVERY",
+      "costLe": 2,
+      "opposing": true
+     }
+    ],
+    "raw": "[LV2] (When Attacks) You can destroy every opposing Cost 2 or less Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3
+    ],
+    "optional": true,
+    "spiritOnly": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 3
+     }
+    ],
+    "raw": "[LV3] (When Attacks) You can destroy an opposing Cost 3 or less Spirit."
+   }
+  ]
  },
  {
   "id": "BSC42-069",

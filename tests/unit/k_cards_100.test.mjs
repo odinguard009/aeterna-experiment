@@ -403,3 +403,53 @@ test('K-1213 BS66-055 destroys cheap Spirits then mills three per opposing Cost 
     return { left, mill, count, without: await cast(false), withM: await cast(true), partial: [BS.CARDS['BS66-055'].partial, BS.CARDS['SD67-008'].partial] };`);
   assert.deepEqual(r, { left: 1, mill: 0, count: 1, without: { gone: true, silenced: false }, withM: { gone: true, silenced: true }, partial: [false, false] });
 });
+
+const pick = `const find = f => Object.keys(BS.CARDS).find(i => f(BS.CARDS[i])); const vanilla = () => BS.mkInst('BS01-002');`;
+
+test('K-1214 BSC43-043/041: the Producer gets two cores and an opposing Spirit returns; a Producer is deployed free and a card drawn', async () => {
+  const r = await kBoard(`${pick} const a = put('BSC43-043', 1), px = put('BSC33-CP01', 0), t = put('BS01-001', 1); P.spirits = [a]; P.nexus = [px]; O.spirits = [t];
+    await BS.fireFx(P, 'SUMMONED', a); await BS.flushBursts(); const cores = px.cores, returned = O.hand.includes(t);
+    const b = put('BSC43-041', 1), h = BS.mkInst('BSC33-CP02'), d = BS.mkInst('BS01-002'); P.spirits = [b]; P.nexus = []; P.hand = [h]; P.deck = [vanilla(), d]; const reserve = P.reserve.n;
+    await BS.fireFx(P, 'SUMMONED', b); await BS.flushBursts(); return { cores, returned, deployed: P.nexus.includes(h), paid: reserve - P.reserve.n, drew: P.hand.includes(d), partial: [BS.CARDS['BSC43-043'].partial, BS.CARDS['BSC43-041'].partial] };`);
+  assert.deepEqual(r, { cores: 2, returned: true, deployed: true, paid: 0, drew: true, partial: [false, false] });
+});
+
+test('K-1215 BS67-025 and BSC42-007: the leave reveal needs Petit Stark; the purple Spirit returns free from the Trash', async () => {
+  const r = await kBoard(`${pick} const hit = find(c => (c.families || []).includes('Silver Zero') && c.type === 'Spirit'), stark = find(c => c.name.includes('Petit Stark'));
+    const run = async has => { const s = put('BS67-025', 1); P.spirits = has ? [s, put(stark, 3)] : [s]; P.hand = []; const t = BS.mkInst(hit); P.deck = [t, vanilla(), vanilla(), vanilla(), vanilla()]; G.fxBy = null; BS.removeSpirit(P, s, 'destroyed', 'battle'); await BS.flushBursts(); return P.hand.includes(t); };
+    const without = await run(false), withS = await run(true);
+    const d = put('BSC42-007', 1), five = find(c => c.type === 'Spirit' && c.cost === 5 && (c.colors || [c.symbol]).join() === 'purple' && !(c.effects || []).length), m = BS.mkInst(five); P.spirits = [d]; P.trash = [m]; BS.removeSpirit(P, d, 'destroyed', 'battle'); await BS.flushBursts();
+    return { without, withS, back: P.spirits.includes(m), partial: [BS.CARDS['BS67-025'].partial, BS.CARDS['BSC42-007'].partial] };`);
+  assert.deepEqual(r, { without: false, withS: true, back: true, partial: [false, false] });
+});
+
+test('K-1216 BSC42-068 destroys by level; BS63-001 returns on a Blade Contract advent; BSC49-005 returns a Spirit and punishes a weaker one', async () => {
+  const r = await kBoard(`${pick} const a = put('BSC42-068', 1), t = put('BS01-001', 1); P.spirits = [a]; O.spirits = [t]; await BS.fireFx(P, 'ATTACKS', a); await BS.flushBursts(); const lv1 = { gone: !O.spirits.includes(t), core: a.cores - 1 };
+    const blade = find(c => (c.families || []).includes('Blade Contract') && c.type === 'Spirit'), self = BS.mkInst('BS63-001'); const b = put(blade, 1); P.spirits = [b]; P.trash = [self]; P.hand = []; await BS.fireFx(P, 'ADVENT', b); await BS.flushBursts(); const adv = P.hand.includes(self);
+    const c = put('BSC49-005', 1), back = BS.mkInst('BS01-001'); P.spirits = [c]; P.trash = [back]; P.hand = []; await BS.fireFx(P, 'SUMMONED', c); await BS.flushBursts(); const ret = P.hand.includes(back);
+    return { lv1, adv, ret, partial: ['BSC42-068', 'BS63-001', 'BSC49-005'].map(i => BS.CARDS[i].partial) };`);
+  assert.deepEqual(r, { lv1: { gone: true, core: 1 }, adv: true, ret: true, partial: [false, false, false] });
+});
+
+test('K-1217 the other clauses of BSC42-007/068, BS63-001, BSC49-005 and BSC43-043, with their negatives', async () => {
+  const r = await kBoard(`${pick} const oppT = (id, cores) => { const t = put(id, cores); O.spirits = [t]; return t; };
+    const d = put('BSC42-007', 3), purple = find(c => c.type === 'Spirit' && (c.colors || [c.symbol]).join() === 'purple' && !(c.effects || []).length);
+    let t = oppT('BS01-001', 2); P.spirits = [d]; P.deck = [vanilla(), vanilla()]; await BS.fireFx(P, 'ATTACKS', d); await BS.flushBursts(); const none = t.cores;
+    P.spirits = [d, put(purple, 1)]; t = oppT('BS01-001', 2); await BS.fireFx(P, 'ATTACKS', d); await BS.flushBursts(); const withPurple = t.cores;
+    const lv = async (cores) => { const a = put('BSC42-068', cores); P.spirits = [a]; const x = oppT('BS01-001', 1); await BS.fireFx(P, 'ATTACKS', a); await BS.flushBursts(); return !O.spirits.includes(x); };
+    const two = await lv(BS.CARDS['BSC42-068'].levels[1].cores), three = await lv(BS.CARDS['BSC42-068'].levels[2].cores);
+    const k = put('BS63-001', 3); P.spirits = [k]; P.hand = []; const top = vanilla(); P.deck = [top]; await BS.fireFx(P, 'ATTACKS', k); await BS.flushBursts(); const noBladra = P.hand.includes(top);
+    P.spirits = [k, put(find(c => c.name.includes("Wanderer Dan's Bladra")), 3)]; await BS.fireFx(P, 'ATTACKS', k); await BS.flushBursts(); const bladra = P.hand.includes(top);
+    const g = put('BSC49-005', 3), att = put(find(c => (c.families || []).includes('Galaxian') && c.type === 'Spirit'), 6); P.spirits = [g, att]; t = oppT('BS01-001', 1); G.attacker = att; await BS.fireFx(P, 'ALLY_ATTACKS', att, { attacker: att }); await BS.flushBursts(); const punished = !O.spirits.includes(t); G.attacker = null;
+    const an = put('BSC43-043', 6), diva = put('BSC43-001', 1); P.spirits = [an, diva]; t = oppT('BS01-001', 1); G.step = 5; G.attacker = an;
+    await BS.runActions({ p: P, opp: O, src: an, ctx: {} }, BS.CARDS['BSC43-043'].effects.find(e => e.trigger === 'ACTIVATE')); await BS.flushBursts();
+    return { none, withPurple, two, three, noBladra, bladra, punished, zapped: !O.spirits.includes(t), act: BS.CARDS['BSC43-043'].effects.some(e => e.trigger === 'ACTIVATE' && e.invoke && e.cost && e.cost.exhaustOwn && e.cost.exhaustOwn.match.name[0] === '10th Diva') };`);
+  assert.deepEqual(r, { none: 2, withPurple: 1, two: true, three: true, noBladra: false, bladra: true, punished: true, zapped: true, act: true });
+});
+
+test('K-1202 BS65-026 King Arbol: attacking, a revealed Gataru Spirit is summoned free; any other card goes to the deckbottom', async () => {
+  const run = top => kBoard(`const a = put('BS65-026', 1); P.spirits = [a]; const t = BS.mkInst('${top}'); P.deck = [t, BS.mkInst('BS01-002')];
+    await BS.fireFx(P, 'ATTACKS', a); await BS.flushBursts(); return { on: P.spirits.includes(t), bottom: P.deck.at(-1) === t, partial: BS.CARDS['BS65-026'].partial };`);
+  assert.deepEqual(await run('BS61-X04'), { on: true, bottom: false, partial: false });
+  assert.deepEqual(await run('BS01-001'), { on: false, bottom: true, partial: false });
+});

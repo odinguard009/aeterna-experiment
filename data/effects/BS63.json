@@ -1,5 +1,44 @@
 [
  {
+  "id": "BS63-001",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "zone": "trash",
+    "optional": true,
+    "noStack": true,
+    "match": {
+     "family": [
+      "Blade Contract"
+     ]
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ],
+    "raw": "(Can't Stack) When your \"Blade Contract\" family Spirit Advent, you can return this card from the Trash to your Hand."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "if": {
+     "hasName": "Wanderer Dan's Bladra"
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV2] (When Attacks) Including being in pre-advent condition, if you control any \"Wanderer Dan's Bladra\", draw a card."
+   }
+  ]
+ },
+ {
   "id": "BS63-002",
   "mechanics": [
    "Contract Advent"
