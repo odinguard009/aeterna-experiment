@@ -229,9 +229,6 @@ A first scan listed 24 cards with effects above their level list; it was wrong: 
 ## Known simplification (v0.270.0)
 - 26RCB02-053 LV2 "can't be targeted by opposing Magic" runs as "unaffected by opposing Magic" (same reading as `MAGIC_SHIELD`): Magic without a target is stopped too.
 
-## Online play, handoff (2026-12-24, branch `wip/online-202612`, not released)
-- Decision: the game stays on Cloudflare Pages; `functions/api` and `functions/ws.js` pass `/api/*` and `/ws` to the match server (`render.yaml`, Render free) named by the Pages variable `AETERNA_SERVER`; accounts in a free Postgres (Neon). One address: first-party cookie, saved decks stay. The proxy was never run on Cloudflare.
-- Written: one port for page, API and WebSocket; Google (`oauth-google.mjs`, scope `openid` only) beside Discord; state bound to a cookie; rename and delete account; migration 0003 and `store.migrate()`; room cap, idle clean-up, ping; crypto room tokens.
-- Left: tests for Google sign-in, rename / delete, room cap, sweep and `migrate()` (CI db job); lobby: Google button, name change, delete account, hide the email row when `/api/config` says `email: false`; automatic reconnect with the seat token and a pong answer; `apps/web/privacy.html` (also copied by deploy-pages.yml); `docs/online-guide.md` with the owner's steps (Neon, Render, Google, Discord, Cloudflare variable).
-- Measured: one engine about 190 MB, each further room about 30 MB, so 8 rooms on 512 MB.
-- Also asked by the owner: a detailed plan to surpass the other simulator (comparison in `docs/ai/v1-plan.md`).
+## Online play (v0.271.0)
+- Ready to host; the owner's steps are in `docs/online-guide.md`, the technical side in `docs/ai/online-hosting.md`, what comes next in `docs/ai/surpass-plan.md`.
+- Open: no limit of rooms per person (needed before the address is public); a match that ends by leaving is not stored; the online board has no effect log, arrows or animations; nothing was measured on a real host yet.

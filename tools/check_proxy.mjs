@@ -30,10 +30,10 @@ try {
     const sock = new WebSocket(PAGES.replace('http', 'ws') + '/ws', { headers: { Cookie: cookie, Origin: PAGES } }), seen = [];
     setTimeout(() => rej(new Error('no match over the proxy; got ' + JSON.stringify(seen))), 60000).unref();
     sock.on('open', () => sock.send(JSON.stringify({ t: 'join', room: 'PROXY', seat: 'player', deck: 'std01' })));
-    sock.on('message', (m) => { const t = JSON.parse(String(m)).t; seen.push(t); if (t === 'decide') { sock.close(); res(seen); } });
+    sock.on('message', (m) => { const t = JSON.parse(String(m)).t; seen.push(t); if (seen.includes('decide') && seen.includes('view')) { sock.close(); res(seen); }      // the first question can come before the first board });
     sock.on('error', rej);
   });
-  assert.ok(got.includes('welcome') && got.includes('view'));
+  assert.equal(got[0], 'welcome');
   assert.ok(s.ws.rooms.rooms.get('PROXY').seats.player.accountId, 'the socket is signed in through the proxy');
   console.log('proxy check ok'); code = 0;
 } catch (e) { console.error(e); } finally { try { process.kill(-w.pid); } catch (e) { /* already gone */ } }

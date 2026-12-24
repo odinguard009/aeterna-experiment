@@ -17,7 +17,7 @@ A fan-made, single-file web simulator for a trading card game. You play against 
 Card images are not in this repository or the file. The web version shows official art, loaded from the official card site; you can also import your own images (Library).
 
 ## Status
-Current build: **v0.270.0** (15,661 of 15,663 cards playable, 3,470 complete). Download `aeterna-v0.270.0.html` from the [latest release](https://github.com/odinguard009/aeterna-experiment/releases/latest) and open it in Chrome or Edge; release notes are in [CHANGELOG.md](CHANGELOG.md).
+Current build: **v0.271.0** (15,661 of 15,663 cards playable, 3,470 complete). Download `aeterna-v0.271.0.html` from the [latest release](https://github.com/odinguard009/aeterna-experiment/releases/latest) and open it in Chrome or Edge; release notes are in [CHANGELOG.md](CHANGELOG.md).
 
 Next: card sessions that add the mechanics unlocking the most cards, alternating with the move to a TypeScript workspace (server and online play later). Open items: [`docs/ai/roadmap-open.md`](docs/ai/roadmap-open.md); progress page: [`docs/progress.html`](docs/progress.html); mind map: [`docs/roadmap.html`](docs/roadmap.html).
 
@@ -28,6 +28,7 @@ Full notes: [CHANGELOG.md](CHANGELOG.md) (older: [CHANGELOG-archive.md](CHANGELO
 
 | Version | Date | Headline |
 |---|---|---|
+| v0.271.0 | 2026-12-25 | Online play ready to host: Google / Discord sign-in, reconnect, invite link; opens once the server is set up |
 | v0.270.0 | 2026-12-24 | Three newest Standard sets (113 cards), six ready-made decks, Card Of The Day every 8 hours |
 | v0.269.0 | 2026-12-24 | Printed symbols fixed on 2,081 cards; effects and timing checked against the official text; faster start |
 | v0.268.0 | 2026-12-24 | Random Legal Deck with copy to My Decks; the loading animation plays to its end |

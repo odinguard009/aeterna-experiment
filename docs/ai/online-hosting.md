@@ -1,6 +1,6 @@
 # Online hosting (Cloudflare)
 
-Owner decision 2026-10-24: host on Cloudflare — Pages for the static single-file game, Workers + Durable Objects + D1 for the online server later. The card-images feature is no longer gated off until v1.0.
+Owner decision 2026-10-24: host on Cloudflare — Pages for the static single-file game, the server plan of that day (Workers + Durable Objects + D1) was replaced on 2026-12-24, see below. The card-images feature is no longer gated off until v1.0.
 
 ## Static game (now)
 
@@ -16,9 +16,15 @@ Owner setup (once):
    - `CLOUDFLARE_ACCOUNT_ID` = the account id
 5. Run "Deploy Pages" once (Actions > Deploy Pages > Run workflow). The first run creates the Pages project `aeterna-experiment` automatically. The game goes live at `aeterna-experiment.pages.dev`; attach a custom domain in the Pages project when wanted.
 
-## Online server (M8, later)
+## Online server (since v0.271.0)
 
-`apps/server` is Node + WebSocket + Postgres today. On Cloudflare the free path is a port to Workers + Durable Objects (WebSocket rooms via the Hibernation API) + D1 (SQLite), or keep Postgres through Hyperdrive to Neon. The persistence layer is decided in the M8 porting session; no deploy until the owner connects the account.
+Owner's steps in Indonesian: `docs/online-guide.md`. Decision 2026-12-24: the game stays on Cloudflare Pages; the Node server runs on Render (free, `render.yaml`), Postgres on Neon (free). The port to Durable Objects was dropped: one engine needs about 190 MB, more than a Worker gets (128 MB).
+
+- **One address.** `functions/api/[[path]].js` and `functions/ws.js` (shared code `functions/_proxy.js`) pass `/api/*` and `/ws` to the server in the Pages variable `AETERNA_SERVER`. So the session cookie is first-party, saved decks stay at their address, and the sign-in callbacks are `https://aeterna-experiment.pages.dev/api/login/<google|discord>/callback`. Without the variable the answer is 503 and the lobby says that online play does not answer.
+- **Checked** by `tools/check_proxy.mjs` (CI job `db`): the Pages runtime of wrangler in front of the server, with page, sign-in, cookie, POST and a WebSocket match. A deployment on Cloudflare and Render was not checked.
+- **Server settings:** `ORIGIN` (public address, no slash), `DATABASE_URL`, `DATABASE_SSL=1`, `MAX_ROOMS` (8 for 512 MB: about 190 MB for the first room, 30 MB for each further one), and the client ids and secrets. Migrations run at start (`store.migrate()`, same table and checksums as `db/migrate.sh`).
+- **Accounts:** Google with scope `openid` only (no name, no email), Discord with `identify`. Email sign-in is off on a public host because no mailer is set.
+- **Rooms:** a question is answered by the bot after 120 seconds. A dropped player has 90 seconds to come back (seat token, automatic on the page, REJOIN after a reload), then loses. A room nobody watches ends after 5 minutes. A restart ends every running match.
 
 ## Card images
 

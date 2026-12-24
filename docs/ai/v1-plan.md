@@ -52,7 +52,7 @@ Exit: at least 5 testers, at least 3 phone models, and 7 days in a row with no o
 
 ## Phase 4: after v1.0
 - Eternal ready-made decks one by one, starting with SD03, SD17, SD18 and SD29 (7 partial cards each). About 10 minutes a card was measured on 2026-12-24, so all 12,125 partial cards are not a v1.0 goal.
-- Offline web version, animation backlog, Spirit / Ultimate rest, Imagine Braves, CSS consolidation, PvP hosting.
+- Offline web version, animation backlog, Spirit / Ultimate rest, Imagine Braves, CSS consolidation.
 - Stop tracking `index.html` (deploy, release and tests depend on it). Rewriting old history needs a force-push and is excluded.
 - Cleanup of merged branches, old workflows and local garbage after the owner's yes; `wip/lane-k*` and `parked/*` stay.
 
@@ -66,16 +66,16 @@ Seen as a guest: lobby, card pool, ban lists, deck builder, about 25 s of one ma
 | Standard cards | 800, with 26RSD11 / 26RSD12 / 26RCB02 (the last two on sale 2026-12-26) | 787 since v0.270.0 (674 before; the three sets were missing), also in `data/sources/official-fields.json` |
 | Eternal | Up to BS39 (5,714 cards), rooms per era with that era's official ban list | All eras playable, most cards partial; one current ban list |
 
-Order to adopt (nothing here is started):
+Order to adopt (1 done in v0.270.0; the detailed plan is `surpass-plan.md`):
 1. **The three missing Standard sets**, before the alpha: v1.0 means "Standard complete". Next set: 26RBS04, 2027-01-23. Add a check that lists official sets missing from the game.
-2. **Online rooms**: host the existing server. Waits for the owner (hosting is paused; terms and privacy text needed). Then public room list, timers, chat with report / mute, undo by agreement.
+2. **Online rooms**: ready to host since v0.271.0 (`docs/online-guide.md`, owner's steps). What follows: `surpass-plan.md`.
 3. **Era formats for Eternal** (BS01 up to a chosen era, with its ban list): smaller card pools, so an era can be completed one by one.
 4. **Smaller things**: link to the official page and the Japanese text on a card.
 
 ## Owner decisions (default when nothing is said)
 | Decision | Default |
 |---|---|
-| v1.0 scope | Standard complete; Eternal stays "Preview"; no PvP |
+| v1.0 scope | Standard complete; Eternal stays "Preview"; online play against friends once the owner has hosted it |
 | Name and address in the alpha | Keep the codename and the current address. The original names plus official art on a public site raise the takedown risk; a new address loses saved decks unless testers use Backup |
 | Official art on the public site | Keep it for the alpha; decide again before v1.0 |
 | Card order after v1.0 | Eternal ready-made decks first (changes order S-0528) |
