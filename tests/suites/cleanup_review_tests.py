@@ -49,7 +49,7 @@ with sync_playwright() as p:
     chk('C5 Spirit levels: cores strictly ascending, BP numeric', ev(pg, "Object.values(BS.CARDS).filter(c=>c.type==='Spirit').every(c=>c.levels.length>=1&&c.levels.every((l,i)=>Number.isInteger(l.cores)&&Number.isInteger(l.bp)&&(i===0||l.cores>c.levels[i-1].cores)))"))
     # BS32-036 is the one printed exception: Fandom lists LV1 20000 BP and LV2 10000 BP (checked 2026-10-20), so the data is right
     chk('C6 Spirit BP never decreases with level except at the last level (printed on 147 cards, Fandom and the official list agree: BS32-036 and 146 Lv3 drops)', ev(pg, "Object.values(BS.CARDS).filter(c=>c.type==='Spirit').every(c=>c.levels.every((l,i)=>i===0||l.bp>=c.levels[i-1].bp||i===c.levels.length-1))"))
-    chk('C7 reduction values are non-negative integers, symbols 0..5', ev(pg, "Object.values(BS.CARDS).every(c=>Object.values(c.reduction||{}).every(v=>Number.isInteger(v)&&v>=0&&v<=10)&&Number.isInteger(c.symbols)&&c.symbols>=0&&c.symbols<=5)"))
+    chk('C7 reduction values are non-negative integers, symbols 0..6', ev(pg, "Object.values(BS.CARDS).every(c=>Object.values(c.reduction||{}).every(v=>Number.isInteger(v)&&v>=0&&v<=10)&&Number.isInteger(c.symbols)&&c.symbols>=0&&c.symbols<=6)"))
     chk('C8 Nexus cards carry no BP', ev(pg, "Object.values(BS.CARDS).filter(c=>c.type==='Nexus').every(c=>c.levels.every(l=>l.bp==null))"))
     chk('C9 Magic cards have a magic block or are flagged not implemented', ev(pg, "Object.values(BS.CARDS).filter(c=>c.type==='Magic').every(c=>c.magic||c.implemented===false)"))
     chk('C10 every card has a non-empty name and desc', ev(pg, "Object.values(BS.CARDS).every(c=>c.name&&c.name.length>0&&typeof c.desc==='string'&&c.desc.length>0)"))

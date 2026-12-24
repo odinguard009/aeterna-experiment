@@ -63,7 +63,7 @@ Seen as a guest: lobby, card pool, ban lists, deck builder, about 25 s of one ma
 |---|---|---|
 | Playing people | Live rooms (61 Eternal rooms at one moment), room codes, watching, chat, timers, optional undo | Rooms, codes, accounts and watching exist in `apps/server` and `13i` / `13j`, not hosted; no chat, timers, public room list or undo in a match |
 | Playing alone | No CPU opponent seen | CPU, daily puzzle, review, tutorial, offline file |
-| Standard cards | 800, with 26RSD11 / 26RSD12 / 26RCB02 (the last two on sale 2026-12-26) | 674; these three sets are missing, also in `official-fields.json` |
+| Standard cards | 800, with 26RSD11 / 26RSD12 / 26RCB02 (the last two on sale 2026-12-26) | 674; these three sets are missing, also in `data/sources/official-fields.json` |
 | Eternal | Up to BS39 (5,714 cards), rooms per era with that era's official ban list | All eras playable, most cards partial; one current ban list |
 
 Order to adopt (nothing here is started):
