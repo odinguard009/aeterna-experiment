@@ -6,7 +6,7 @@ Status (2026-12-24, v0.269.0): phase 1 is done except the phone check on a real 
 Checked in this session: local clone, GitHub repo, live site, engine data, start-up trace, 77 CPU matches. Not checked: a real phone, a full accessibility pass, unused CSS in matches and on PC, admin-only GitHub settings.
 
 Good:
-- All 674 Standard cards of the official list are in the game and marked complete (flag in the data; see finding 1 for the limit of that flag).
+- All 674 Standard cards of our copy of the official list are in the game (newer sets are missing, see the comparison below) and marked complete (flag in the data; see finding 1 for the limit of that flag).
 - 77 CPU matches with 35 Standard ready-made decks: 0 stuck, 0 errors, 0 invariant breaks. CI and Regression of v0.268.0 are green; the live site serves v0.268.0.
 - Rules audit: 351 items, 0 conflicts, 6 open rows; none is a known wrong Standard rule (2 are backlog text, 4 are Eternal or citation rows).
 
@@ -55,6 +55,22 @@ Exit: at least 5 testers, at least 3 phone models, and 7 days in a row with no o
 - Offline web version, animation backlog, Spirit / Ultimate rest, Imagine Braves, CSS consolidation, PvP hosting.
 - Stop tracking `index.html` (deploy, release and tests depend on it). Rewriting old history needs a force-push and is excluded.
 - Cleanup of merged branches, old workflows and local garbage after the owner's yes; `wip/lane-k*` and `parked/*` stay.
+
+## Comparison with bs.quensonwai.com (2026-12-24, v1.19.1 there)
+Seen as a guest: lobby, card pool, ban lists, deck builder, about 25 s of one match on PC and one phone screenshot. Older notes than 1.19 were not read, and the correctness of its card effects was not tested.
+
+| Topic | There | Aeterna v0.269.0 |
+|---|---|---|
+| Playing people | Live rooms (61 Eternal rooms at one moment), room codes, watching, chat, timers, optional undo | Rooms, codes, accounts and watching exist in `apps/server` and `13i` / `13j`, not hosted; no chat, timers, public room list or undo in a match |
+| Playing alone | No CPU opponent seen | CPU, daily puzzle, review, tutorial, offline file |
+| Standard cards | 800, with 26RSD11 / 26RSD12 / 26RCB02 (the last two on sale 2026-12-26) | 674; these three sets are missing, also in `official-fields.json` |
+| Eternal | Up to BS39 (5,714 cards), rooms per era with that era's official ban list | All eras playable, most cards partial; one current ban list |
+
+Order to adopt (nothing here is started):
+1. **The three missing Standard sets**, before the alpha: v1.0 means "Standard complete". Next set: 26RBS04, 2027-01-23. Add a check that lists official sets missing from the game.
+2. **Online rooms**: host the existing server. Waits for the owner (hosting is paused; terms and privacy text needed). Then public room list, timers, chat with report / mute, undo by agreement.
+3. **Era formats for Eternal** (BS01 up to a chosen era, with its ban list): smaller card pools, so an era can be completed one by one.
+4. **Smaller things**: link to the official page and the Japanese text on a card.
 
 ## Owner decisions (default when nothing is said)
 | Decision | Default |
