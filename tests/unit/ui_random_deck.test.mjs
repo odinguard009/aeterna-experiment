@@ -22,7 +22,7 @@ test('RD-1: the pool holds only legal decks of the chosen format: yours and comp
 test('RD-2: a random start leaves your decks alone; the result screen copies the recipe once', async () => {
   const { page, errors } = await openGame();
   const before = await page.evaluate(() => JSON.stringify([BS.SLOTS(), BS.ACTIVE_SLOT, BS.PLAYER_DECK]));
-  await page.evaluate(() => { Math.random = () => 0.99; BS.playSet('rand'); BS.playGo(); });
+  await page.evaluate(() => { const n = BS.randomDeckPool("eternal").length; crypto.getRandomValues = a => { a[0] = n - 1; return a; }; BS.playSet("rand"); BS.playGo(); });
   const r = await page.evaluate(() => ({ rand: BS.G.rand, you: BS.G.meta.you, ready: BS.PREBUILT.find(d => d.id === BS.G.rand)?.name, same: JSON.stringify([BS.SLOTS(), BS.ACTIVE_SLOT, BS.PLAYER_DECK]) }));
   assert.ok(r.rand, 'a ready-made deck was drawn');
   assert.equal(r.you, r.ready);

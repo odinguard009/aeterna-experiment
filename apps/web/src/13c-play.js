@@ -14,7 +14,7 @@ function playChips(id, list, cur, act) {
 const randOn = () => !!SETTINGS.randomDeck && ['cpu', 'watch'].includes(PLAY_MODE);      // the other modes bring their own decks
 /** start a match with a random legal deck; `pick` replays the same one (Rematch). Your slots are never touched. */
 function startRandomDeck(watch, pick) {
-  if (!pick) { const pool = randomDeckPool(FORMAT); pick = pool[Math.floor(Math.random() * pool.length)]; }
+  if (!pick) { const pool = randomDeckPool(FORMAT); pick = pool[newSeed() % pool.length]; }      // newSeed, not Math.random: OB-04
   if (!pick) { info('No legal deck', `No deck is legal in ${fmtName(FORMAT)}.`); return; }
   const mirror = SETTINGS.cpuDeck === 'mine', deck = () => Object.assign({}, pick.cards);
   startNewGame({ watch, deckA: deck(), keyA: pick.key, deckB: mirror ? deck() : undefined, keyB: mirror ? pick.key : undefined, first: SETTINGS.firstTurn || 'coin' });
