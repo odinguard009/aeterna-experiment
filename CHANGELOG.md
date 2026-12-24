@@ -11,7 +11,7 @@ Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.m
 - **One person holds at most two rooms** (by account, or by address for a guest); a room nobody sits in gives its place back.
 - **Fix:** a guest could send the id or name of another account when joining a match. The server now takes both only from the sign-in. No public server was running, so nobody was affected.
 - Checked: three browsers find each other, play and watch a match to the end; the server rules in tests; screenshots on PC and phone size. Not checked: a real host, two strangers on the public address, a real phone.
-- Known limits: people behind one shared address count as one guest; no chat; a match that ends by leaving is not stored.
+- Known limits: people behind one shared address count as one guest; a watcher reads "You" and "Opponent" in the step line and the log, meaning the lower and the upper player; no chat; a match that ends by leaving is not stored.
 - Revert: revert this release's merge commit.
 
 ## v0.271.0

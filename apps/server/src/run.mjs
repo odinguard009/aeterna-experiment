@@ -85,6 +85,12 @@ export async function startServer({ port = 0, server = null, origin = null, maxR
     toRoom(room, { t: 'over', summary: { winner: loser === 'player' ? 'opponent' : 'player', turn: h.E.G ? h.E.G.turn : null, forfeit: loser } });
     endRoom(room);
   };
+  /** The page checks a deck too, but a page can be changed. Checked before the seat is given, so a bad deck never ends the room of the player who waits in it. */
+  let ref = null;
+  const legal = (deck, E = ref || (ref = loadEngine({ sim: false, format, pool: format === 'standard' ? 'standard' : 'all' }))) => {
+    const cards = typeof deck === 'string' ? (E.PREBUILT.find(d => d.id === deck) || {}).cards : deck;
+    return !!cards && typeof cards === 'object' && Object.keys(cards).every(id => E.CARDS[id]) && E.__ctx.BS.validateDeck(cards, format).ok;
+  };
   const ensureStarted = room => {
     if (!room.seats.player || (room.mode === 'pvp' && !room.seats.opponent)) return null;      // a pvp match starts when both seats are claimed
     let h = hosts.get(room.id);
@@ -93,7 +99,7 @@ export async function startServer({ port = 0, server = null, origin = null, maxR
       hosts.set(room.id, h);
       const s = room.seats.player;
       const o = room.mode === 'pvp' ? room.seats.opponent : null;
-      for (const x of [s, o]) if (x && typeof x.deck === 'object' && !(Object.keys(x.deck).every(id => h.E.CARDS[id]) && h.E.__ctx.BS.validateDeck(x.deck, format).ok)) {      // the page checks this too, but a page can be changed
+      for (const x of [s, o]) if (x && typeof x.deck === 'object' && !legal(x.deck, h.E)) {      // the seat keeps a trimmed copy of the deck (rooms.mjs), so the copy is checked too
         toRoom(room, { t: 'error', fatal: true, message: `the deck of ${x === s ? 'player 1' : 'player 2'} is not legal in ${format}` });
         endRoom(room); return null;
       }
@@ -162,11 +168,18 @@ export async function startServer({ port = 0, server = null, origin = null, maxR
           if (m.watch) {
             if (fresh) return refuse('this match is over');
             m.seat = undefined;
-            if (subsIn(id).filter(x => !x.seat).length >= maxWatchers) return refuse('too many people are watching this match');
           }
+          if (m.take && fresh) return refuse('this room is gone: the other player left it');      // a row of the open rooms list can be some seconds old
+          if (!fresh && m.seat && !m.token && reg.rooms.get(id).seats[m.seat]) return refuse('someone else already sits in this room');
+          if (!m.seat && subsIn(id).filter(x => !x.seat).length >= maxWatchers) return refuse('too many people are watching this match');
+          if (m.seat && !m.token && m.deck && !legal(m.deck)) return refuse(`this deck is not legal in ${format}`);
           if (fresh && by) {
-            for (const x of [...reg.rooms.values()]) if (x.by === by && !running(x) && !subsIn(x.id).length) endRoom(x);      // their own rooms that nobody sits in any more
-            if ([...reg.rooms.values()].filter(x => x.by === by).length >= perPerson) return refuse(`you already have ${perPerson} rooms open; finish or leave one first`);
+            const mine = [...reg.rooms.values()].filter(x => x.by === by && !(hosts.get(x.id) || {}).over);      // a finished match is no longer theirs to end
+            while (mine.length >= perPerson) {      // only at the limit: people can share an address, and one who is away for a moment wants to come back
+              const i = mine.findIndex(x => !running(x) && !subsIn(x.id).length);
+              if (i < 0) return refuse(`you already have ${perPerson} rooms open; finish or leave one first`);
+              endRoom(mine.splice(i, 1)[0]);
+            }
           }
           if (fresh && reg.rooms.size >= maxRooms) return ws.send(JSON.stringify({ t: 'error', message: 'the server is full right now; try again in a few minutes' }));
           const j = joinRoom(reg, Object.assign({}, m, { accountId: account ? account.id : null, displayName: account ? account.displayName : null }));      // never from the message: a guest must not play under another account

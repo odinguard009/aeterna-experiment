@@ -54,7 +54,7 @@ test('P1 CI: two human sockets play a pvp room to the end; each sees only its ow
     assert.deepEqual(b.msgs[0].seats, { player: true, opponent: true });
     const c3 = await connect(sv.url, { room: 'P1', seat: 'opponent', deck: 'std02' }); open.push(c3);
     await waitUntil(() => errorsOf(c3).length > 0, 30000, 'a third claim is refused');
-    assert.match(errorsOf(c3)[0].message, /seat taken/);
+    assert.match(errorsOf(c3)[0].message, /already sits in this room/);
     await waitUntil(() => a.msgs.some(x => x.t === 'over') && b.msgs.some(x => x.t === 'over'), 60000, 'both seats saw the match end');
     assert.equal(errorsOf(a).length + errorsOf(b).length, 0, 'no server errors: ' + JSON.stringify([...errorsOf(a), ...errorsOf(b)]));
     assert.ok(a.msgs.some(x => x.t === 'decide') && b.msgs.some(x => x.t === 'decide'), 'both seats were asked decisions');
@@ -235,6 +235,32 @@ test('ON12 one address holds two rooms at most; another address is not affected;
     assert.match(errorsOf(await join('A3', '10.0.0.1'))[0].message, /already have 2 rooms/);
     assert.ok((await join('B1', '10.0.0.2')).token, 'someone else can still open a room');
     one.close(); await waitUntil(() => one.sock.readyState === 3, 5000, 'closed'); await sleep(100);
+    await join('B2', '10.0.0.3'); assert.ok(sv.rooms.rooms.has('A1'), 'someone who is away keeps the room while others open theirs');
     assert.ok((await join('A4', '10.0.0.1')).token); assert.ok(!sv.rooms.rooms.has('A1'));
+  } finally { for (const c of open) c.close(); await sv.close(); }
+});
+
+test('ON13 a finished match does not count against its player, also while somebody still looks at the result', { skip: SKIP }, async () => {
+  const { startServer } = await import('../../apps/server/src/run.mjs');
+  const sv = await startServer({ port: 0 }), open = [], headers = { 'x-aeterna-ip': '10.0.0.9' };
+  try {
+    for (const room of ['D1', 'D2']) { const c = await connect(sv.url, { room, seat: 'player', deck: 'std01' }, { headers }); open.push(c); await waitUntil(() => c.msgs.some(m => m.t === 'over'), 120000, 'the end of ' + room); }
+    const c = await connect(sv.url, { room: 'D3', seat: 'player', deck: 'std01' }, { hold: true, headers }); open.push(c);
+    await waitUntil(() => c.token || errorsOf(c).length, 30000, 'a third room'); assert.deepEqual(errorsOf(c), []);
+  } finally { for (const c of open) c.close(); await sv.close(); }
+});
+
+test('ON14 joining from the open rooms list: a room that is gone or taken is refused and none is created; a bad deck does not end the room of the one who waits', { skip: SKIP }, async () => {
+  const { startServer } = await import('../../apps/server/src/run.mjs');
+  const sv = await startServer({ port: 0 }), open = [];
+  const go = async m => { const c = await connect(sv.url, m, { hold: true }); open.push(c); await waitUntil(() => c.token || errorsOf(c).length, 30000, JSON.stringify(m).slice(0, 80)); return c; };
+  try {
+    const stale = await go({ room: 'OPEN-GONE', seat: 'opponent', mode: 'pvp', take: true, deck: 'std03' });
+    assert.match(errorsOf(stale)[0].message, /room is gone/); assert.equal(sv.rooms.rooms.size, 0, 'no ghost room');
+    const host = await go({ find: true, deck: 'std01' }), room = host.msgs[0].room;
+    for (const deck of [{ '26RSD01-001': 3 }, 'no-such-deck']) assert.match(errorsOf(await go({ find: true, deck }))[0].message, /not legal in standard/);
+    await sleep(100); assert.deepEqual(errorsOf(host), []); assert.equal(sv.listRooms()[0].state, 'waiting', 'the host still waits');
+    assert.equal((await go({ room, seat: 'opponent', mode: 'pvp', take: true, deck: 'std03' })).msgs[0].seat, 'opponent');
+    assert.match(errorsOf(await go({ room, seat: 'opponent', mode: 'pvp', take: true, deck: 'std03' }))[0].message, /someone else/);
   } finally { for (const c of open) c.close(); await sv.close(); }
 });

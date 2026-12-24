@@ -14,7 +14,7 @@
      add/remove on the field. Accel, Contract Advent, Manifest and effect activations are the M8 follow-ups (the
      server would accept them too; they are only absent from this menu).
    --------------------------------------------------------------------- */
-const ONL_DEF = { sock: null, room: null, token: null, seat: null, want: 'player', pvp: false, frame: null, over: false, myTurn: false, decision: null, pick: null, connecting: false, base: null, names: null, peerGone: false, said: '', lostAt: 0, tries: 0, heard: 0, timer: null, watch: null, look: false, find: false, open: false, clock: null, due: 0 };
+const ONL_DEF = { sock: null, room: null, token: null, seat: null, want: 'player', pvp: false, frame: null, over: false, myTurn: false, decision: null, pick: null, connecting: false, base: null, names: null, peerGone: false, said: '', lostAt: 0, tries: 0, heard: 0, timer: null, watch: null, look: false, find: false, take: false, open: false, clock: null, due: 0 };
 /** 2026-11-29 (Aegis parity P1): the board always draws "me" at the bottom as the `player` side. A seat-2 frame arrives from the engine's own point of view
  *  (me = `opponent`), so it is mirrored here once: the sides swap, `a` (active seat) and `w` (winner) follow. The seat-1 view is returned unchanged. */
 function onlineViewFrame(fr, seat) {
@@ -437,7 +437,7 @@ function onlineOpen() {
   ON.sock = sock; ON.heard = Date.now();
   sock.onopen = () => {
     hideLoading();
-    sock.send(JSON.stringify(ON.look ? { t: 'join', room: ON.room, watch: true } : { t: 'join', room: ON.room, seat: ON.want, find: (ON.find && !ON.token) || undefined, open: ON.open || undefined, clock: ON.clock || undefined, mode: ON.pvp ? 'pvp' : undefined, token: ON.token || undefined, deck: PLAYER_DECK, key: (SLOTS[ACTIVE_SLOT] && SLOTS[ACTIVE_SLOT].key) || null }));
+    sock.send(JSON.stringify(ON.look ? { t: 'join', room: ON.room, watch: true } : { t: 'join', room: ON.room, seat: ON.want, find: (ON.find && !ON.token) || undefined, take: (ON.take && !ON.token) || undefined, open: ON.open || undefined, clock: ON.clock || undefined, mode: ON.pvp ? 'pvp' : undefined, token: ON.token || undefined, deck: PLAYER_DECK, key: (SLOTS[ACTIVE_SLOT] && SLOTS[ACTIVE_SLOT].key) || null }));
   };
   sock.onmessage = ev => { if (ON.sock !== sock) return; let m = null; try { m = JSON.parse(String(ev.data)); } catch (e) { return; } onlineMsg(m); };
   sock.onerror = () => { /* the onclose follows */ };
@@ -473,7 +473,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) { on
 function connectOnline(base, roomId, o) {
   onlineDisconnect();
   ON = Object.assign({}, ONL_DEF, { base, room: roomId, connecting: true, pvp: !!(o && o.pvp), want: (o && o.seat) || 'player', token: (o && o.token) || null });
-  ON.find = !!(o && o.find); ON.look = !!(o && o.look); ON.open = !!(o && (o.open || o.find)); ON.clock = (o && o.clock) || null;
+  ON.find = !!(o && o.find); ON.take = !!(o && o.take); ON.look = !!(o && o.look); ON.open = !!(o && (o.open || o.find)); ON.clock = (o && o.clock) || null;
   ON.watch = setInterval(() => { onlineCheck(); onlineClock(); }, 1000);
   showLoading('Connecting');                                   // onlineDisconnect above hid it; hideLoading on open or fail
   switchView('view-playmat');

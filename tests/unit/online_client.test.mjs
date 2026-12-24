@@ -177,6 +177,7 @@ test('ON04 browser: a dropped socket comes back by itself with the open question
     await who.evaluate(() => { BS.online().sock.close(); return 1; });
     await who.waitForFunction(() => BS.online().lostAt > 0);
     await who.waitForFunction(k => { const o = BS.online(); return !o.lostAt && o.decision && o.decision.kind === k; }, kind, { timeout: 15000 });
+    const left = await who.evaluate(() => BS.online().due - Date.now()); assert.ok(left > 60000 && left < 120000, 'the question that comes again carries the rest of its clock: ' + left);
     await other.waitForFunction(() => BS.online().peerGone === false && !!BS.online().frame);
 
     // a long match: the server's ping keeps the rejoin note fresh
@@ -255,7 +256,7 @@ test('ON07 browser: while the site has no server the lobby says that online play
   } finally { await p.close(); await closeBrowser(); await s.close(); }
 });
 
-test('ON13 browser: two players press FIND AN OPPONENT and meet; a third one sees the match in the list and watches it; the clock runs', { skip: SKIP }, async () => {
+test('ON15 browser: two players press FIND AN OPPONENT and meet; a third one sees the match in the list and watches it; the clock runs', { skip: SKIP }, async () => {
   const { serve } = await import('../../apps/server/src/serve.mjs');
   const { getBrowser, closeBrowser } = await import('./lib/game.mjs');
   const s = await serve({ port: 0 }), br = await getBrowser(), pages = [], errors = [];
@@ -270,6 +271,14 @@ test('ON13 browser: two players press FIND AN OPPONENT and meet; a third one see
     await press(a, '[data-a="onl-find"]');
     await a.waitForFunction(() => /list of open rooms/.test(document.getElementById('app').textContent) && !!document.querySelector('[data-a="onl-bot"]'), null, { timeout: 30000 });
     await w.evaluate(() => { BS.onlRooms(); return 1; }); await w.waitForSelector('[data-a="onl-take"]');
+    await press(a, '[data-a="onl-bot"]');      // tired of waiting: the bot instead, and the open room is gone
+    await a.waitForFunction(() => { const o = BS.online(); return !!o.frame && !o.pvp; }, null, { timeout: 30000 });
+    assert.deepEqual((await (await fetch(`http://127.0.0.1:${s.httpPort}/api/rooms`)).json()).rooms, []);
+    await press(w, '[data-a="onl-take"]');      // the row is old by now
+    await w.waitForFunction(() => /room is gone/.test(document.getElementById('action-modal').textContent), null, { timeout: 15000 });
+    await w.evaluate(() => { document.querySelector('#action-modal button').click(); return 1; });
+    await press(a, '[data-a="oleave"]'); await press(a, '[data-a="onl-find"]');
+    await a.waitForFunction(() => BS.online().pvp && !!BS.online().token, null, { timeout: 30000 });
     await press(b, '[data-a="onl-find"]');
     for (const p of [a, b]) await p.waitForFunction(() => !!(BS.online() || {}).frame, null, { timeout: 60000 });
     assert.deepEqual(await Promise.all([a, b].map(p => p.evaluate(() => BS.online().seat))), ['player', 'opponent']);
@@ -289,7 +298,7 @@ test('ON13 browser: two players press FIND AN OPPONENT and meet; a third one see
   } finally { for (const p of pages) await p.context().close(); await closeBrowser(); await s.close(); }
 });
 
-test('ON14 the Pages proxy tells the server the real address and overwrites one that a browser made up', async () => {
+test('ON16 the Pages proxy tells the server the real address and overwrites one that a browser made up', async () => {
   const { toServer } = await import('../../functions/_proxy.js'), real = globalThis.fetch; let seen = null;
   globalThis.fetch = async r => { seen = r; return new Response('ok'); };
   try { await toServer({ request: new Request('https://x.example/api/rooms?a=1', { headers: { 'x-aeterna-ip': '1.1.1.1', 'CF-Connecting-IP': '9.9.9.9' } }), env: { AETERNA_SERVER: 'https://server.example' } }); }

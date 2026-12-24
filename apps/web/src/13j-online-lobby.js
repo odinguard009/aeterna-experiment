@@ -80,12 +80,12 @@ async function onlFriendNew() {
 /** Meet someone: the server seats this player in the open room that waits longest, or opens one and waits. */
 async function onlFind() { await onlineStart('OPEN', { pvp: true, find: true }); }
 async function onlBot() { onlineLeave(); await onlineStart(); }
-async function onlRoomGo(id, look) { await onlineStart(id, look ? { pvp: true, look: true } : { pvp: true, seat: 'opponent' }); }
+async function onlRoomGo(id, look) { await onlineStart(id, look ? { pvp: true, look: true } : { pvp: true, seat: 'opponent', take: true }); }
 /** The list of open rooms, read again every 10 seconds while the lobby is on screen. */
 let ONL_ROOMS_T = /** @type {any} */ (0);
 async function onlRooms() {
   clearTimeout(ONL_ROOMS_T);
-  const el = $('onl-rooms'); if (!el || !ONL_CFG.serverOk) { if (el) el.innerHTML = '<div class="empty-note">No connection to the server.</div>'; return; }
+  const el = $('onl-rooms'); if (!el || !ONL_CFG.serverOk) { if (el) el.innerHTML = `<div class="empty-note">${onlineOrigin() ? esc(onlineClosedText()) : 'Open rooms need the server.'}</div>`; return; }
   try {
     const list = (await (await fetch(onlineOrigin().replace(/\/+$/, '') + '/api/rooms', { cache: 'no-store' })).json()).rooms || [];
     const ago = s => (s < 60 ? 'less than a minute' : `${Math.floor(s / 60)} min`);
