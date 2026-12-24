@@ -574,12 +574,23 @@
      3
     ],
     "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard a number of cards equal to this Spirit's level from opposing decktop."
+   },
+   {
+    "trigger": "STATIC",
+    "flag": "REMAIN_MILL_OPP",
+    "every": true,
+    "battle": true,
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "if": {
+     "hasName": "Petit Shack"
+    }
    }
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] When this Spirit would leave the Field due to the opponent, including being in Soul State/pre-advent condition, if you control any \"Petit Shack\", you can discard a card from the opposing decktop. When this effect discards, this Spirit remains on the Field, exhausted."
-  ]
+  "fxComplete": true
  },
  {
   "id": "BS66-044",
@@ -701,12 +712,36 @@
      3
     ],
     "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard a number of cards equal to this Spirit's level from opposing decktop."
+   },
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "COUNTER",
+      "n": 1
+     },
+     {
+      "do": "DESTROY_EVERY",
+      "costLe": 8,
+      "opposing": true
+     },
+     {
+      "do": "MILL_OPP",
+      "perOppMatch": {
+       "costLe": 8
+      },
+      "each": 3
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) Your counter +1, and destroy every opposing Cost 8 or less Spirit/Ultimate. After this effect resolves, ignoring the cost of Braves, for each Cost 8 or less Spirit/Ultimate the opponent controls, discard three cards from the opposing decktop."
    }
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2][LV3] (When Summoned) Your counter +1, and destroy every opposing Cost 8 or less Spirit/Ultimate. After this effect resolves, ignoring the cost of Braves, for each Cost 8 or less Spirit/Ultimate the opponent controls, discard three cards from the opposing decktop."
-  ]
+  "fxComplete": true
  },
  {
   "id": "BS66-056",

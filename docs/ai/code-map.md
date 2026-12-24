@@ -32,10 +32,10 @@ toSoulState, chooseCard, bounceCard, shedBrave, braveStayOffer, underHas
 ## packages/engine/src/effects/02ab-effects-match-extra.js (21 lines, ~0.4k tokens)
 fxMatchExtra, FX_STRICT, FX_WARNED, fxUnknown
 
-## packages/engine/src/effects/02b-effects-actions.js (148 lines, ~6.7k tokens)
+## packages/engine/src/effects/02b-effects-actions.js (150 lines, ~6.8k tokens)
 FX_ACTIONS
 
-## packages/engine/src/effects/02c-effects-parse.js (382 lines, ~14k tokens)
+## packages/engine/src/effects/02c-effects-parse.js (383 lines, ~14k tokens)
 canPlaceFree, canPlaceBraveFree, trashSummonLock, freeSummonLocked, summonFree, canPlacePaid, canPlaceBy, summonPaid, tributePay, summonBy, PER_TXT, fxDescribe, BURST_WHEN, parseCond, parseActionList, spiritFlag, parseBurst, parseEffects
 
 ## packages/engine/src/effects/02d-effects-resolve.js (536 lines, ~13.3k tokens)
@@ -83,7 +83,7 @@ voidCore
 ## packages/engine/src/effects/02r-effects-actions-deck.js (147 lines, ~5.3k tokens)
 
 
-## packages/engine/src/effects/02s-effects-actions-soul.js (257 lines, ~7.1k tokens)
+## packages/engine/src/effects/02s-effects-actions-soul.js (258 lines, ~7.1k tokens)
 leaveHook, sealHolder
 
 ## packages/engine/src/effects/02t-effects-actions-opp.js (336 lines, ~9.3k tokens)
@@ -104,7 +104,7 @@ magicFromSoul, magicSoulSrc, fromCols, soulBurstCheck, isGwNexus, gwNexusCount, 
 ## packages/engine/src/effects/02y-effects-khaos.js (456 lines, ~14.7k tokens)
 burstSetSafe, pickFightingBlocker, coreSafeEvery, removedLocked, burstOnDiscard, removedDrawLocked, noMagicHit, freeRed, costPerCount, nexusSwapSave, flagActive, ownDiscardCheck, isFungalBed, fungalBeds, useFungalBeds, magicToTrash, bedPay, _sendBedToken, _deployPool
 
-## packages/engine/src/effects/02z-effects-khaos2.js (339 lines, ~9.9k tokens)
+## packages/engine/src/effects/02z-effects-khaos2.js (346 lines, ~10.1k tokens)
 coreFloorMark, lifeBedSave, coreMoveLocked, lifeSym2Cap, nexusGuarded, magicDiscount, cfam, ccost, magicRest, _csEff, _chgView, changeView, effCostM, _chgCands, changeRep, allyLeaves, bedsGeOk, _sendTokenBed, flashCostLocked, exhUnprev
 
 ## packages/engine/src/effects/02za-generic-1.js (98 lines, ~2.8k tokens)

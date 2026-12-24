@@ -337,3 +337,10 @@ FX_ACTIONS.SELF_UNAFFECTED_TURN = { chk: a => Object.keys(a).every(k => ['do', '
 /* v582 NO_LOSE_NEXT_TURN: "(Once per Game: Same Name) until the End Step of your next turn, even if your deck is zero or your Life becomes zero, you won't lose the game" (win() in 07-turn reads noLoseThru). BS73-TX04B */
 FX_ACTIONS.NO_LOSE_NEXT_TURN = { chk: a => Object.keys(a).every(k => ['do', 'if'].includes(k)), txt: () => "until the End Step of your next turn you won't lose even if your deck or Life is zero (once per game, same name)", can: c => !(c.p.onceGame && c.p.onceGame['noLose:' + CARDS[c.src.id].name]),
   run: async c => { const k = 'noLose:' + CARDS[c.src.id].name; c.p.onceGame = c.p.onceGame || {}; if (c.p.onceGame[k]) { c.ctx.did = false; return; } c.p.onceGame[k] = true; c.p.noLoseThru = G.turnNo + 2; c.ctx.did = true; log(`${poss(c.p)} won't lose until the End Step of the next turn.`); } };
+/* v0.267 MILL_OPP perOppMatch {match, each}: "for each <match> Spirit/Ultimate the opponent controls, discard <each> cards from the opposing decktop" (cost = printed cost, Braves ignored). */
+(() => {
+  const M = FX_ACTIONS.MILL_OPP, mChk = M.chk, mTxt = M.txt, mRun = M.run;
+  M.chk = a => a.perOppMatch != null ? (a.n == null && hasMatch(a.perOppMatch) && Number.isInteger(a.each) && a.each >= 1 && a.each <= 5 && Object.keys(a).every(k => ['do', 'perOppMatch', 'each', 'if'].includes(k))) : mChk(a);
+  M.txt = a => a.perOppMatch ? `send ${a.each} cards from the top of the opposing Deck to the Trash for each matching opposing Spirit` : mTxt(a);
+  M.run = async (c, a) => { if (a.perOppMatch == null) return mRun(c, a); const n = c.opp.spirits.filter(x => fxMatch(CARDS[x.id], a.perOppMatch)).length * a.each; if (!n) { c.ctx.did = false; return; } return mRun(c, { do: 'MILL_OPP', n }); };
+})();

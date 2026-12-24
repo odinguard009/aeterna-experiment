@@ -384,3 +384,22 @@ test('K-1211 BS69-057 Pinscher gets one more core while anything is heavily exha
     return { without, withH, cost, costH, three: await cast(0), six: await cast(8), partial: [BS.CARDS['BS69-057'].partial, c.partial] };`);
   assert.deepEqual(r, { without: 1, withH: 2, cost: null, costH: 4, three: 3, six: 6, partial: [false, false] });
 });
+
+test('K-1212 BS66-042 Chaindober: with Petit Shack it discards one and stays, also against a battle loss and more than once; without it, it leaves', async () => {
+  const r = await kBoard(`const d = put('BS66-042', 1); P.spirits = [d]; O.deck = Array.from({ length: 10 }, () => BS.mkInst('BS01-002')); G.fxBy = null;
+    BS.removeSpirit(P, d, 'destroyed', 'battle'); await BS.flushBursts(); const without = { on: P.spirits.includes(d), mill: 10 - O.deck.length };
+    const e = put('BS66-042', 1); P.spirits = [e, put('BS66-CX03', 3)];
+    BS.removeSpirit(P, e, 'destroyed', 'battle'); G.fxBy = O.key; BS.removeSpirit(P, e, 'destroyed'); await BS.flushBursts(); return { without, on: P.spirits.includes(e), ex: !!e.exhausted, mill: 10 - O.deck.length, partial: BS.CARDS['BS66-042'].partial };`);
+  assert.deepEqual(r, { without: { on: false, mill: 0 }, on: true, ex: true, mill: 2, partial: false });
+});
+
+test('K-1213 BS66-055 destroys cheap Spirits then mills three per opposing Cost 8 or less left; SD67-008 silences the destroyed Spirit only with Mugen', async () => {
+  const r = await kBoard(`const m = put('BS66-055', 1); P.spirits = [m]; const big = Object.keys(BS.CARDS).find(i => BS.CARDS[i].type === 'Spirit' && BS.CARDS[i].cost >= 9);
+    O.spirits = [put('BS01-001', 1), put(big, 9)]; O.deck = Array.from({ length: 12 }, () => BS.mkInst('BS01-002')); await BS.fireFx(P, 'SUMMONED', m); await BS.flushBursts();
+    const left = O.spirits.length, mill = 12 - O.deck.length, count = P.count;
+    const mugen = Object.keys(BS.CARDS).find(i => BS.CARDS[i].name.includes('Mugen') && BS.CARDS[i].type === 'Spirit');
+    const cast = async has => { P.spirits = has ? [put(mugen, 3)] : []; const t = put('BS01-001', 1); O.spirits = [t]; let seen; const real = BS.CARDS['BS01-001']; const src = BS.mkInst('SD67-008'); G.fxBy = P.key;
+      const spy = []; Object.defineProperty(t, 'noFx', { configurable: true, set(v) { spy.push(v); }, get() { return spy.at(-1); } }); await BS.runActions({ p: P, opp: O, src, ctx: {} }, BS.CARDS['SD67-008'].magic); return { gone: !O.spirits.includes(t), silenced: spy.includes(true) }; };
+    return { left, mill, count, without: await cast(false), withM: await cast(true), partial: [BS.CARDS['BS66-055'].partial, BS.CARDS['SD67-008'].partial] };`);
+  assert.deepEqual(r, { left: 1, mill: 0, count: 1, without: { gone: true, silenced: false }, withM: { gone: true, silenced: true }, partial: [false, false] });
+});
