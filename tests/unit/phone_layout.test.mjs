@@ -146,3 +146,18 @@ test('PL-09 your Field, the result title and the Key Card banner are centred', a
   });
   assert.ok(r.labels <= 2 && r.tile <= 4 && r.wrapped >= 2 && r.field <= 3 && r.title <= 4 && r.art <= 4 && r.name <= 4 && r.below, JSON.stringify(r)); assert.deepEqual(errors, []); await ctx.close();
 });
+
+test('PL-10 Resume and Backup work with no match open', async () => {
+  const { ctx, page, errors } = await board(360, 740);
+  await page.evaluate(() => { BS.G = null; });
+  await page.reload(); await page.waitForFunction(() => !!window.BS);
+  await page.evaluate(() => { BS.closeModal(null); window.__hit = []; window.resumeSeen = 0; BS.switchView('view-settings'); });
+  const dl = page.waitForEvent('download', { timeout: 5000 });
+  await page.evaluate(() => document.querySelector('[data-a="backup-save"]').click());
+  assert.match((await dl).suggestedFilename(), /\.json$/);
+  await page.evaluate(() => { BS.closeModal(null); localStorage.setItem('aeterna.resume.v1', JSON.stringify({ build: document.querySelector('#home-ver').textContent.split('v').pop(), t: Date.now(), turn: 1, rec: { v: 2 } })); BS.switchView('view-lobby'); });
+  await page.evaluate(() => document.querySelector('[data-a="resume-go"]').click());
+  await page.waitForTimeout(400);
+  assert.match(await page.evaluate(() => document.querySelector('#action-modal.active')?.innerText || ''), /cannot be resumed|not an unfinished/i);   // the handler ran and refused the stub record
+  assert.deepEqual(errors, []); await ctx.close();
+});

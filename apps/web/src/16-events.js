@@ -201,6 +201,8 @@ document.addEventListener('click', e => {
   else if (a === 'opk') onlinePickButton(Number(v));
   else if (a === 'opay') onlinePayButton(v);
   else if (a === 'oleave') { onlineDisconnect(); switchView('view-lobby'); renderLobby(); }
+  else if (a === 'resume-go') resumeGo();
+  else if (a === 'backup-save') { const n = backupSave(); uiInfo('Backup', `Saved ${n} item${n === 1 ? '' : 's'}. Keep the file somewhere safe.`); }
   else if (!G) return;
   else if (a === 'field' && PICK) { const u = Number(v.split(':')[2]); if (PICK.uids.has(u)) PICK.res(u); }
   else if (a === 'log') openLogModal();
@@ -217,8 +219,6 @@ function gameAct(a, v) {
   else if (a === 'field') { const [k, kind, u] = v.split(':'); openFieldModal(k, kind, Number(u)); }
   else if (a === 'zone') { const [k, z] = v.split(':'); openZoneModal(k, z); }
   else if (a === 'next') onNext();
-  else if (a === 'resume-go') resumeGo();
-  else if (a === 'backup-save') { const n = backupSave(); uiInfo('Backup', `Saved ${n} item${n === 1 ? '' : 's'}. Keep the file somewhere safe.`); }
   else if (a === 'leave' && G && G.over) { SESSION++; clearPick(); G = null; switchView('view-lobby'); }   // v0.216 UI: after the game ended the button reads Lobby and leaves without asking
   else if (a === 'leave' && G && G.puzzle) { SESSION++; clearPick(); G = null; switchView('view-lobby'); }      // a puzzle is not a match: nothing to concede
   else if (a === 'leave') {

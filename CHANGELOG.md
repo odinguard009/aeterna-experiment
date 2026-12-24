@@ -9,6 +9,7 @@ Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.m
 - **Fix** (owner screenshots, phone): your Field and its EMPTY box sit in the middle again, in line with the opponent's side.
 - **Fix:** the "MATCH OVER" result title no longer splits into a right-aligned and a left-aligned word; the result subtitle and stat labels are centred too.
 - **Fix:** in the Key Card banner the name now sits centred under the picture (PC and phone).
+- **Fix:** **Resume** (unfinished match, Home) and **Backup** (Settings) did nothing when tapped; both buttons now work.
 - Checked in emulated sizes only, not on a real device.
 - Revert: revert this release commit.
 
