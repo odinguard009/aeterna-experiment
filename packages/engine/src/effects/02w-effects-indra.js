@@ -32,13 +32,16 @@ FX_ACTIONS.LIFE_TO_RESERVE_PER_CAB = { chk: a => Object.keys(a).every(k => ['do'
   } };
 
 /* v426 BS75-049 Airavajdra: "When your <family> Spirits would leave the Field due to opposing effects, you can summon this card from the Hand" (queued by leaveHook, answered after the effect) */
+/* leaveSummon {family, from?: 'trash' (default: Hand), costN?: a fixed cost (default: the card's cost)} */
+const leaveSummonFits = (p, h, s) => { const L = CARDS[h.id].leaveSummon; return !!L && h !== s && (L.from === 'trash' ? p.trash : p.hand).includes(h) && (CARDS[s.id].families || []).includes(L.family); };
 async function leaveSummonOffer(p, s) {
   if (!G || G.over) return;
-  for (const h of p.hand.slice()) {
-    const k = CARDS[h.id]; if (!k.leaveSummon || !(CARDS[s.id].families || []).includes(k.leaveSummon.family) || !p.hand.includes(h) || !summonOK(p, k) || !canPlacePaid(p, h)) continue;
-    if (!p.cpu && !await ask({ title: `✨ ${k.name}`, peek: true, html: `${esc(CARDS[s.id].name)} would leave the Field due to an opposing effect. Summon ${esc(k.name)} from your Hand (paying its cost, Trash symbols can reduce it)?`, cards: cardIds([h]), buttons: [{ label: 'Summon', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, p.key)) continue;
-    log(`${k.name}: summoned from the Hand as ${CARDS[s.id].name} would leave the Field.`);
-    await summonPaid(p, h); return;
+  for (const h of p.hand.concat(p.trash)) {
+    const k = CARDS[h.id], L = k.leaveSummon; if (!leaveSummonFits(p, h, s) || !summonOK(p, k) || !canPlacePaid(p, h) || (L.costN != null && reserveTotal(p) < L.costN + minCores(k))) continue;
+    const zone = L.from === 'trash' ? 'Trash' : 'Hand', price = L.costN != null ? `paying ${L.costN} cost` : 'paying its cost, Trash symbols can reduce it';
+    if (!p.cpu && !await ask({ title: `✨ ${k.name}`, peek: true, html: `${esc(CARDS[s.id].name)} would leave the Field due to an opposing effect. Summon ${esc(k.name)} from your ${zone} (${price})?`, cards: cardIds([h]), buttons: [{ label: 'Summon', cls: 'primary', value: true }, { label: 'No', cls: 'cancel', value: false }] }, p.key)) continue;
+    log(`${k.name}: summoned from the ${zone} as ${CARDS[s.id].name} would leave the Field.`);
+    await summonPaid(p, h, L.costN != null ? { costN: L.costN } : undefined); return;
   }
 }
 
