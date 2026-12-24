@@ -200,20 +200,20 @@ PLAY_SPEEDS, PLAY_STYLES, PLAY_LEVELS, PLAY_FIRST, playChips, randOn, startRando
 ## apps/web/src/13d-pages.js (73 lines, ~1.3k tokens) — SETTINGS, HOW TO PLAY, LIBRARY PAGES (v0.68.0, UI/UX overhaul U4; docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html "Settings")
 MAT_KEY, MAT, matUse, LOBBYBG_KEY, LOBBYBG, lobbyBgUse, lobbyBgSet, lobbyBgClear, shrinkMat, matSet, matClear, setMsg, setSection, renderSetPage
 
-## apps/web/src/13e-host.js (91 lines, ~1.6k tokens) — WEB HOST (v0.82.0, phase F2 = M2): the browser answers the engine's port (packages/protocol/src/00p-protocol.js).
-AUDIO, sfx, ACT, ACT_Q, actFlush, webAction, sendIntent, webView, sfxOf, choiceHTML, webDecide, askHuman
+## apps/web/src/13e-host.js (92 lines, ~1.6k tokens) — WEB HOST (v0.82.0, phase F2 = M2): the browser answers the engine's port (packages/protocol/src/00p-protocol.js).
+AUDIO, sfx, ACT, ACT_Q, actFlush, webAction, sendIntent, webView, logSound, sfxOf, choiceHTML, webDecide, askHuman
 
 ## apps/web/src/13f-replay.js (62 lines, ~1.5k tokens) — REPLAY VIEWER (v0.86.0, phase F4 part 2 = monorepo step M4 rest; formats: packages/engine/src/match/15b-replay.js)
 rvName, rvCards, rvField, rvSideHTML, rvFrameHTML, openViewer, replayFromRecord, replayWatch, replaySave, replayOpenFile
 
-## apps/web/src/13g-anim.js (245 lines, ~5.5k tokens) — v0.92.0 U5b LIGHT BATTLE ANIMATIONS (roadmap item U, owner 2026-10-21; docs/DESIGN.md section 0, U5b)
-spdF, aePace, AE_PACE, aeTickPace, aeLater, animMode, ANIM, rectOf, visEl, AE_END, CUE_TRACE, cueTraceOn, cueTraceLog, aeGroup, aeSlot, aeQueueReset, animIdle, anc, aeAt, placeR, aeFx, aeBeam, CF_SEEN, flyGem, coreEnd, CF_PEND, coreFly, cfFlush, coreFlows, drawFly, burstFlip, cpuSide, focusNew, aeSlides, keyCut, animCues
+## apps/web/src/13g-anim.js (252 lines, ~5.7k tokens) — v0.92.0 U5b LIGHT BATTLE ANIMATIONS (roadmap item U, owner 2026-10-21; docs/DESIGN.md section 0, U5b)
+spdF, aePace, AE_PACE, aeTickPace, aeLater, animMode, ANIM, rectOf, visEl, AE_END, CUE_TRACE, cueTraceOn, cueTraceLog, aeGroup, aeSlot, aeQueueReset, animIdle, anc, aeAt, placeR, aeFx, aeBeam, CF_SEEN, flyGem, coreEnd, CF_PEND, coreFly, cfFlush, coreFlows, drawFly, burstRect, burstFlip, cpuSide, focusNew, aeSlides, keyCut, animCues, animPlay
 
 ## apps/web/src/13h-decks.js (200 lines, ~5.7k tokens) — v0.93.0 U6 MY DECKS (docs/DESIGN.md section 0, mockup docs/design/mockup-v11.html "My decks PC / phone")
 DK_MENU, dkCards, dkUsed, dkCap, dkGrow, dkFree, dkListed, dkFullMsg, dkStatus, dkColors, dkKeyNexus, dkCover, dkFront, dkFan, dkStats, dkAgo, dkTile, renderDecks, dkMenu, dkNewSlot, dkAct, RC_ID, openRecipe, RC_TYPES, renderRecipe
 
-## apps/web/src/13i-online.js (600 lines, ~11.7k tokens) — ONLINE CLIENT (v0.108.0, roadmap M8 part 1; docs/ai/monorepo-plan.md M8)
-ONL_DEF, onlineViewFrame, ONL_NAMES, onlineLine, onlineLines, onlineMe, ON, ONL_AUTO, onlineWsBase, onlineAvailable, onlineLifeTxt, onlineLifePlate, onlineResPlate, onlineFieldCard, onlineHandCard, onlineRow, onlineFieldArea, renderOnlineStatus, onlineInvite, renderOnline, onlineSend, onlineIntent, onlineAnswer, onlineDecide, safePickHtml, onlinePick, clearOnlinePick, onlinePickButton, onlinePayment, onlinePayButton, onlineHandMenu, onlineFieldTap, onlineFieldMenu, onlineZoneMenu, onlineLog, ONL_KEY, onlineSaved, onlineKeep, onlineDropAsk, onlineDisconnect, onlineLeave, onlineLeaveAsk, onlineFail, onlineNextRoom, onlineOver, onlineMsg, onlineOpen, onlineLost, ONL_SAY, onlineSayPop, onlineSay, onlineMute, onlineSaid, onlineWho, onlineClock, onlineCheck, connectOnline, onlineRejoin, onlineClosedText, onlineOrigin, onlineRoomCode, onlineStart, IMGDL, downloadAllImages
+## apps/web/src/13i-online.js (638 lines, ~12.6k tokens) — ONLINE CLIENT (v0.108.0, roadmap M8 part 1; docs/ai/monorepo-plan.md M8)
+ONL_DEF, onlineViewFrame, ONL_NAMES, onlineLine, onlineLines, onlineMe, ON, onlineBoard, ONL_LAG, onlineShow, ONL_AUTO, onlineWsBase, onlineAvailable, onlineLifeTxt, onlineLifePlate, onlineResPlate, onlineFieldCard, onlineHandCard, onlineRow, onlineFieldArea, renderOnlineStatus, onlineInvite, renderOnline, onlineSend, onlineIntent, onlineAnswer, onlineDecide, safePickHtml, onlinePick, clearOnlinePick, onlinePickButton, onlinePayment, onlinePayButton, onlineHandMenu, onlineFieldTap, onlineFieldMenu, onlineZoneMenu, onlineLog, ONL_KEY, onlineSaved, onlineKeep, onlineDropAsk, onlineDisconnect, onlineLeave, onlineLeaveAsk, onlineFail, onlineNextRoom, onlineEnd, onlineOver, onlineMsg, onlineOpen, onlineLost, ONL_SAY, onlineSayPop, onlineSay, onlineMute, onlineSaid, onlineWho, onlineClock, onlineCheck, connectOnline, onlineRejoin, onlineClosedText, onlineOrigin, onlineRoomCode, onlineStart, IMGDL, downloadAllImages
 
 ## apps/web/src/13j-online-lobby.js (213 lines, ~4.3k tokens) — ONLINE LOBBY + ACCOUNT (v0.109.0, roadmap M8 part 2; docs/ai/monorepo-plan.md M8)
 ONL_CFG, ONL_ACCOUNT, onlConfig, onlAccount, onlAccountHTML, renderOnlineLobby, onlQuick, onlFriendNew, onlFind, onlBot, onlRoomGo, ONL_ROOMS_T, onlRooms, onlFriendJoin, onlJoin, onlLogin, onlLogout, ONL_DECKS, onlGet, onlMine, onlDecksDraw, onlAsk, onlDeckSave, onlDeckGet, onlDeckDel, onlReplay, onlSignIn, onlPost, onlRename, onlDelete, onlInvite

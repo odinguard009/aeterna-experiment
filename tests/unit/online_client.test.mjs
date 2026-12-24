@@ -319,7 +319,8 @@ test('ON19 browser: signed in, a deck goes to the account and comes back as a ne
   const { getBrowser, closeBrowser } = await import('./lib/game.mjs');
   const s = await serve({ port: 0 }), br = await getBrowser(), errors = [], extra = [], base = `http://127.0.0.1:${s.httpPort}`, p = await (await br.newContext()).newPage();
   p.on('pageerror', e => errors.push(e.message.slice(0, 200)));
-  const press = sel => p.evaluate(q => { document.querySelector(q).click(); return 1; }, sel), modalBtn = re => p.evaluate(r => { [...document.querySelectorAll('#action-modal button')].find(x => new RegExp(r, 'i').test(x.textContent)).click(); return 1; }, re);
+  const press = sel => p.evaluate(q => { document.querySelector(q).click(); return 1; }, sel), modalBtn = async re => { await p.waitForFunction(r => [...document.querySelectorAll('#action-modal button')].some(x => new RegExp(r, 'i').test(x.textContent)), re, { timeout: 10000 });      // the result opens after the last attack
+    return p.evaluate(r => { [...document.querySelectorAll('#action-modal button')].find(x => new RegExp(r, 'i').test(x.textContent)).click(); return 1; }, re); };
   const ready = () => p.waitForFunction(() => !!window.BS && typeof BS.onlFind === 'function'), says = re => p.waitForFunction(r => new RegExp(r).test((document.getElementById('onl-decks-msg') || {}).textContent || ''), re, { timeout: 15000 });
   try {
     await p.goto(base + '/'); await ready();
@@ -391,5 +392,39 @@ test('ON21 browser: the second player reads the log from their own side; a watch
     for (const p of [a, b]) await p.waitForFunction(() => (BS.online() || {}).over && BS.online().frame.over, null, { timeout: 90000 });
     const end = p => p.evaluate(() => ({ won: BS.online().frame.w === 'player', last: BS.online().frame.log.filter(l => / wins?: /.test(l)).pop() })), [x, y] = [await end(a), await end(b)];
     assert.notEqual(x.won, y.won); for (const e of [x, y]) assert.match(e.last, e.won ? /^You win:/ : /^Opponent wins:/);
+  });
+});
+
+test('ON23 browser: the online board shows attacks, played cards and effects from the reader\'s side; a reconnect, Off and a match left open behind it show nothing', { skip: SKIP }, async () => {
+  await twoPages(async (a, b) => {
+    const r = await b.evaluate(async () => {
+      const sleep = ms => new Promise(x => setTimeout(x, ms)), o = BS.online(); o.sock.onmessage = null;      // this page now gets only the messages of this test
+      BS.testSetup();                                                             // a local match stays open behind the online one
+      const id = Object.keys(BS.CARDS).find(i => BS.CARDS[i].type === 'Spirit' && BS.isSpiritForm(BS.CARDS[i])), raw = JSON.parse(JSON.stringify(o.frame)), card = uid => ({ id, uid, c: 1, s: 0, x: 0, h: 0, lv: 1, bp: 1000 });
+      raw.p = { player: raw.p.opponent, opponent: raw.p.player }; raw.over = false;      // as the server sends it: this page is seat 2
+      raw.p.opponent.spirits = [card(901)]; raw.p.player.spirits = [card(902)];
+      const next = f => { const x = JSON.parse(JSON.stringify(raw)); f(x); return x; }, view = (frame, cues) => BS.onlineMsg({ t: 'view', frame, cues });
+      const fresh = () => { document.querySelectorAll('#ae-fx > :not(.ae-strip)').forEach(e => e.remove()); BS.aeQueueReset(); return BS.cueTraceOn(true); };
+      const hit = next(f => { f.p.player.life--; }), attack = [{ type: 'attack', side: 'opponent', uid: 901 }], out = {};
+      if (o.decision) { o.decision = null; BS.closeModal(null); }
+      BS.SETTINGS.anim = 'full'; view(raw);
+      let log = fresh(); view(hit, attack); await sleep(60);
+      const beam = document.querySelector('#ae-fx .ae-a-beam'), me = document.querySelector('[data-a="ofield"][data-v$=":901"]').getBoundingClientRect(), B = beam.getBoundingClientRect();
+      out.mine = { cpu: beam.classList.contains('cpu'), below: me.top > innerHeight / 2, from: Math.abs(parseFloat(beam.style.left) - (me.left + me.width / 2)) < 2, up: B.top < me.top, order: [...new Set(log.map(x => x.g))].slice(0, 2) };
+      view(raw); log = fresh(); view(next(f => { f.p.opponent.spirits = []; }), [{ type: 'effect', side: 'player', id, text: 'Destroy it.', trg: '', magic: true }, { type: 'effect', side: 'player', id, text: 'destroy it', trg: '' }]); await sleep(60);
+      out.theirs = { panel: document.querySelector('.ae-eff-who').textContent, panels: document.querySelectorAll('.ae-eff').length, played: document.querySelector('.ae-magic-h small').textContent, dies: log.some(x => x.g === 'd901') };
+      view(raw); log = fresh(); BS.onlineMsg({ t: 'welcome', token: o.token, seat: 'opponent', room: o.room }); view(hit, attack); out.back = log.length;
+      view(raw); BS.SETTINGS.anim = 'off'; log = fresh(); view(hit, attack); out.off = log.length;
+      // a person's browser: the server sends the result just before the last board, and the last attack is still seen first
+      Object.defineProperty(navigator, 'webdriver', { get: () => false }); BS.SETTINGS.anim = 'full'; view(raw); fresh();
+      const open = () => /DEFEAT|VICTORY/.test((document.querySelector('#action-modal') || {}).textContent || ''), t0 = performance.now();
+      BS.onlineMsg({ t: 'over', summary: { winner: 'opponent', turn: 5 } }); view(hit, attack); await sleep(300); out.early = open();
+      while (!open() && performance.now() - t0 < 5000) await sleep(20); out.result = open() && performance.now() - t0 < 2600;
+      return out;
+    });
+    assert.equal(r.early, false); assert.equal(r.result, true);
+    assert.deepEqual(r.mine, { cpu: false, below: true, from: true, up: true, order: ['att901|undefined', 'lopponent'] });
+    assert.deepEqual(r.theirs, { panel: 'Opponent', panels: 1, played: 'Opponent Casts:', dies: true });
+    assert.equal(r.back, 0, 'a reconnect only sets the board'); assert.equal(r.off, 0);
   });
 });

@@ -16,11 +16,11 @@ function effectPanel(ev) {
   const L = $('ae-fx'), c = CARDS[ev.id]; if (!L || !c) return;
   /** @type {HTMLElement} */ let st = $('ae-eff-stack'); if (!st) { st = document.createElement('div'); st.id = 'ae-eff-stack'; st.setAttribute('role', 'status'); st.setAttribute('aria-live', 'polite'); L.appendChild(st); }
   const text = String(ev.text || '').slice(0, 200), trg = (typeof FX_TRIGGER_TEXT !== 'undefined' && FX_TRIGGER_TEXT[ev.trg]) || '';
-  const dup = /** @type {HTMLElement[]} */ ([...st.children]).find(e => e.dataset.k === ev.id + '|' + text);        // the same effect again within 5 s refreshes its timer instead of stacking
+  const key = ev.id + '|' + text.toLowerCase().replace(/\.$/, ''), dup = /** @type {HTMLElement[]} */ ([...st.children]).find(e => e.dataset.k === key);        // the same effect again within 5 s refreshes its timer instead of stacking
   if (dup) { clearTimeout(+dup.dataset.t); dup.dataset.t = String(setTimeout(() => dup.remove(), EFF_MS)); const bar = /** @type {HTMLElement} */ (dup.querySelector('.ae-eff-bar')); if (bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; } return; }
   const max = isPC() ? 4 : 2; while (st.children.length >= max) st.firstElementChild.remove();
-  const d = document.createElement('div'); d.className = 'ae-eff' + (ev.side === 'opponent' ? ' cpu' : ''); d.dataset.k = ev.id + '|' + text;
-  d.innerHTML = `<span class="ae-eff-h"><span class="ae-eff-who">${ev.side === 'opponent' ? 'CPU' : 'YOU'}</span> ${trg ? esc(trg) : 'Effect'}</span><b>${esc(c.name)}</b><span class="ae-eff-t">${esc(text)}</span><button class="ae-eff-x" type="button" aria-label="Close this effect pop-up">✕</button><i class="ae-eff-bar" aria-hidden="true"></i>`;
+  const d = document.createElement('div'); d.className = 'ae-eff' + (ev.side === 'opponent' ? ' cpu' : ''); d.dataset.k = key;
+  d.innerHTML = `<span class="ae-eff-h"><span class="ae-eff-who">${ev.who ? esc(ev.who) : ev.side === 'opponent' ? 'CPU' : 'YOU'}</span> ${trg ? esc(trg) : 'Effect'}</span><b>${esc(c.name)}</b><span class="ae-eff-t">${esc(text)}</span><button class="ae-eff-x" type="button" aria-label="Close this effect pop-up">✕</button><i class="ae-eff-bar" aria-hidden="true"></i>`;
   d.querySelector('button').addEventListener('click', e => { e.stopPropagation(); clearTimeout(+d.dataset.t); d.remove(); });
   d.title = 'Tap to read the full card'; d.tabIndex = 0; d.setAttribute('role', 'button');      // owner 2026-10-30: a tap opens the full card (all its effects)
   const full = () => { clearTimeout(+d.dataset.t); d.remove(); openZoom(ev.id); };
@@ -34,7 +34,7 @@ const PLAYED_MS = 2000; let PLAYED_Q = [];
 /* PF9 item 1 (owner 2026-11-15, one animation at a time): the reveal takes its own slot in the cue queue (aeGroup/aeSlot, 13g-anim.js), so it never plays
    over a summon, a core flight or a ribbon and the engine waits for it; its length follows the Speed setting. PLAYED_Q lists the reveals still waiting.
    Revert: restore the PLAYED_ON / playedNext queue of v0.238.0 */
-const playedHead = (side, kind) => { const v = kind === 'MAGIC' ? 'Cast' : 'Summon'; return side === 'opponent' ? `CPU ${v}s:` : `You ${v}:`; };
+const playedHead = (side, kind, who) => { const v = kind === 'MAGIC' ? 'Cast' : 'Summon'; return who && who !== 'You' ? `${esc(who)} ${v}s:` : side === 'opponent' ? `CPU ${v}s:` : `You ${v}:`; };
 function playedReveal(ev, kind) {
   if (SIM || animMode() === 'off' || !CARDS[ev.id]) return;
   const L = $('ae-fx'); if (!L) return;
@@ -43,7 +43,7 @@ function playedReveal(ev, kind) {
   const go = () => {
     const i = PLAYED_Q.indexOf(it); if (i >= 0) PLAYED_Q.splice(i, 1);
     const c = CARDS[ev.id], d = document.createElement('div'); d.className = 'ae-magic' + (ev.side === 'opponent' ? ' cpu' : '') + (animMode() === 'full' ? '' : ' calm'); d.dataset.kind = kind;
-    d.innerHTML = `<div class="ae-magic-card">${cardFaceHTML(c, true)}</div><div class="ae-magic-h"><small>${playedHead(ev.side, kind)}</small><b>${esc(c.name)}</b></div>`;
+    d.innerHTML = `<div class="ae-magic-card">${cardFaceHTML(c, true)}</div><div class="ae-magic-h"><small>${playedHead(ev.side, kind, ev.who)}</small><b>${esc(c.name)}</b></div>`;
     L.appendChild(d); setTimeout(() => d.remove(), ms);
     if (f !== 1 && d.getAnimations) d.getAnimations().forEach(a => { a.updatePlaybackRate(1 / f); });
   };

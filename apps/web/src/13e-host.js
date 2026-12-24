@@ -58,6 +58,7 @@ function webView(ev) {
     default: throw new Error('unknown view record: ' + JSON.stringify(ev));
   }
 }
+const logSound = k => { if (k) aeLater(() => { hapticFor(k); if (SETTINGS.sound) sfx(k); }); else if (SETTINGS.sound) sfx(k); };
 const sfxOf = t => /^Effect · /.test(t) ? '' : (/attacks with/.test(t) ? 'attack' : /destroyed|depleted/.test(t) ? 'destroy' : /lose[s]? \d+ Life/.test(t) ? 'hit' : /summon|deploy/.test(t) ? 'summon' : /draw/.test(t) ? 'card' : '');
 function choiceHTML(d) {
   if (!d.cards || !d.cards.length) return d.html || '';
@@ -88,4 +89,4 @@ function askHuman(seat, d) {
     default: return Promise.reject(new Error('unknown decision record: ' + JSON.stringify(d)));
   }
 }
-bindHost({ name: 'web', view: webView, decide: webDecide, hold: k => (k === 'reveal' ? revealHold() : k === 'anim' ? animIdle() : null), log(t) { const k = sfxOf(t); if (k) aeLater(() => { hapticFor(k); if (SETTINGS.sound) sfx(k); }); else if (SETTINGS.sound) sfx(k); } });
+bindHost({ name: 'web', view: webView, decide: webDecide, hold: k => (k === 'reveal' ? revealHold() : k === 'anim' ? animIdle() : null), log(t) { logSound(sfxOf(t)); } });

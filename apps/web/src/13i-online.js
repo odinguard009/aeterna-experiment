@@ -14,7 +14,7 @@
      add/remove on the field. Accel, Contract Advent, Manifest and effect activations are the M8 follow-ups (the
      server would accept them too; they are only absent from this menu).
    --------------------------------------------------------------------- */
-const ONL_DEF = { sock: null, room: null, token: null, seat: null, want: 'player', pvp: false, frame: null, over: false, myTurn: false, decision: null, pick: null, connecting: false, base: null, names: null, peerGone: false, said: '', lostAt: 0, tries: 0, heard: 0, timer: null, watch: null, look: false, find: false, take: false, open: false, clock: null, due: 0 };
+const ONL_DEF = { sock: null, room: null, token: null, seat: null, want: 'player', pvp: false, frame: null, over: false, myTurn: false, decision: null, pick: null, connecting: false, base: null, names: null, peerGone: false, said: '', lostAt: 0, tries: 0, heard: 0, timer: null, watch: null, look: false, find: false, take: false, open: false, clock: null, due: 0, back: false };
 /** 2026-11-29 (Aegis parity P1): the board always draws "me" at the bottom as the `player` side. A seat-2 frame arrives from the engine's own point of view
  *  (me = `opponent`), so it is mirrored here once: the sides swap, `a` (active seat) and `w` (winner) follow. The seat-1 view is returned unchanged. */
 function onlineViewFrame(fr, seat, look) {
@@ -36,6 +36,35 @@ function onlineLine(t, you, opp) {
 const onlineLines = (fr, you, opp) => ({ last: onlineLine(fr.last, you, opp), log: fr.log && fr.log.map(l => onlineLine(l, you, opp)) });
 const onlineMe = () => ON.seat || 'player';
 let ON = Object.assign({}, ONL_DEF);
+/** One online frame in the shape the board cues compare (13g-anim.js animCues), with the places the cards have on the screen now. */
+function onlineBoard(f) {
+  const cards = new Map(), zn = {}, life = {};
+  for (const k of ['player', 'opponent']) {
+    const p = f.p[k]; life[k] = p.life; zn[k] = { reserve: p.res + p.rs, trash: p.tc + p.ts, void: p.void, count: p.count, life: p.life };
+    for (const x of p.spirits.concat(p.nexus)) { const sp = CARDS[x.id] && isSpiritForm(CARDS[x.id]); cards.set(x.uid, { k, co: x.c + x.s, bp: sp ? x.bp : null, lv: sp ? x.lv : null, r: rectOf(fieldEl(x.uid)) }); }
+  }
+  return { cards, zn, life, hand: new Set(), att: null, blk: null };
+}
+const ONL_LAG = 2500;      // ms: when the cues are this far behind the board, only attacks and effect cards are added
+/** The next frame: draw it at once, then show what happened since the last one (m.cues in the order of the engine, then the difference of the two boards). The first
+ *  frame of a match and the first one after a lost connection only set the board. */
+function onlineShow(m) {
+  const old = ON.back ? null : ON.frame, on = !!old && animMode() !== 'off', prev = on ? onlineBoard(old) : null, set = { player: burstRect('player'), opponent: burstRect('opponent') };
+  ON.back = false; ON.frame = onlineViewFrame(m.frame, ON.seat, ON.look); ON.connecting = false; renderOnline();
+  if (!old) return;
+  const f = ON.frame, now = on ? onlineBoard(f) : null, late = () => AE_END - performance.now() > ONL_LAG, at = u => { const c = now.cards.get(u) || prev.cards.get(u); return () => rectOf(fieldEl(u)) || (c && c.r); };
+  for (const c of m.cues || []) {
+    const side = ON.seat === 'opponent' && !ON.look ? (c.side === 'player' ? 'opponent' : 'player') : c.side, ev = Object.assign({}, c, { side, who: ON.look ? onlineWho(side) : side === 'player' ? 'You' : 'Opponent' });
+    if (c.type === 'effect') { effectPanel(ev); if (c.magic && !late()) playedReveal(ev, 'MAGIC'); }
+    else if (c.type === 'reveal') { if (ON.look || side === 'opponent') revealView(ev); }      // your own cards come with the question about them
+    else if (!on) continue;
+    else if (c.type === 'attack') { const def = side === 'player' ? 'opponent' : 'player'; aeGroup('att' + c.uid + '|' + c.blk); aeBeam(at(c.uid), c.blk ? at(c.blk) : () => rectOf(visEl(`[data-a$="zone"][data-v="${def}:life"]`)), side === 'opponent', animMode() !== 'full'); }
+    else if (c.type === 'burst') burstFlip(ev, set[side]);
+    else if (c.type === 'played' && !late()) playedReveal(ev, 'SUMMON');
+  }
+  for (const k of new Set((f.log || []).slice(Math.max(0, f.log.length - (f.n - old.n))).map(sfxOf))) if (k && f.n > old.n) logSound(k);
+  if (on && !late()) animPlay(prev, now, animMode() === 'full', true);
+}
 let ONL_AUTO = false;                       // the test/automation flag survives connectOnline's ON reset
 
 /** The WebSocket base for the server: SETTINGS.onlineUrl when set, else the page's own origin; the server shares
@@ -179,6 +208,10 @@ async function onlineDecide(d) {
   if (MODAL && ON.decision && ON.decision.kind !== 'action') onlineDropAsk();
   ON.decision = d; ON.myTurn = d.kind === 'action'; if (ON.myTurn) ON.said = ''; renderOnline();
   if (ONL_AUTO) { onlineSend({ t: 'answer', cpu: true }); return; }   // tests: the server's own CPU policy answers every decision
+  /* a question opens after the cues that led to it, but never more than a second later: the clock of the server is running */
+  const busy = d.kind !== 'action' && animIdle();
+  if (busy || (REVEAL && d.kind !== 'action')) { await Promise.race([REVEAL ? null : busy, new Promise(r => setTimeout(r, 1000))].filter(Boolean)); if (ON.decision !== d) return; }
+  if (d.kind !== 'action') revealClose();
   if (d.kind === 'choice') {
     const v = await modal({ title: d.title, html: choiceHTML(d), buttons: d.buttons, wide: d.wide });
     onlineAnswer(d, v);
@@ -410,6 +443,12 @@ async function onlineFail(msg) {
 }
 /** The next room code of a rematch: both players get the same one, each keeps the seat. */
 const onlineNextRoom = room => { const m = /^(.*)-R(\d+)$/.exec(room); return (m ? m[1] : room).slice(0, 19) + '-R' + (m ? Number(m[2]) + 1 : 2); };
+/** The server sends the result just before the last board: show the last attack first (at most 2 s), then the result. */
+async function onlineEnd(o, summary) {
+  await new Promise(r => setTimeout(r, 80));
+  const busy = animIdle(); if (busy) await Promise.race([busy, new Promise(r => setTimeout(r, 2000))]);
+  if (ON === o) onlineOver(summary);
+}
 function onlineOver(summary) {
   const s = summary || {}, youWon = s.winner === onlineMe(), pvp = ON.pvp, room = ON.room, seat = onlineMe();
   const who = pvp && ON.names ? esc(ON.names[seat === 'player' ? 'opponent' : 'player'] || '') : '';
@@ -420,7 +459,6 @@ function onlineOver(summary) {
     modal({ uiOnly: true, title: 'MATCH OVER', html: s.winner ? `${esc(won)} won${s.forfeit ? ': the other player left' : turns}.` : 'The match ended.', buttons: [{ label: 'Back to Lobby', cls: 'primary', value: null }] }).then(() => { onlineDisconnect(); switchView('view-online'); });
     return;
   }
-  onlineKeep(false); onlineDropAsk();
   modal({ uiOnly: true, title: youWon ? '🏆 VICTORY' : s.winner ? '💀 DEFEAT' : 'MATCH OVER', html: how, buttons: (s.forfeit ? [] : [{ label: 'Rematch', cls: 'primary', value: 'again' }]).concat([{ label: 'Back to Lobby', cls: 'cancel', value: 'lobby' }])
   }).then(v => {
     onlineDisconnect();
@@ -431,14 +469,14 @@ function onlineOver(summary) {
 function onlineMsg(m) {
   ON.heard = Date.now();
   switch (m && m.t) {
-    case 'welcome': ON.token = m.token; ON.seat = m.seat; ON.room = m.room; if (m.seat) ON.want = m.seat; ON.lostAt = 0; ON.tries = 0; if (ON.token) onlineKeep(true); if (ON.pvp && !ON.frame) { ON.connecting = false; renderOnline(); } break;      // a friend room waits for the second seat: no frame yet, so show the room code
-    case 'view': ON.frame = onlineViewFrame(m.frame, ON.seat, ON.look); ON.connecting = false; renderOnline(); break;
+    case 'welcome': ON.back = true; ON.token = m.token; ON.seat = m.seat; ON.room = m.room; if (m.seat) ON.want = m.seat; ON.lostAt = 0; ON.tries = 0; if (ON.token) onlineKeep(true); if (ON.pvp && !ON.frame) { ON.connecting = false; renderOnline(); } break;      // a friend room waits for the second seat: no frame yet, so show the room code
+    case 'view': onlineShow(m); break;
     case 'names': ON.names = m; break;
     case 'say': onlineSaid(m); break;
     case 'peer': if (m.seat !== onlineMe()) { ON.peerGone = !m.on; renderOnline(); } break;
     case 'decide': ON.due = m.ms != null ? Date.now() + m.ms : 0; onlineDecide(m.d); onlineClock(); break;
     case 'acted': if (!m.ok && !ON.over && m.seat === onlineMe()) { stepWarn(REFUSALS[m.why] || 'Illegal move', (ON.frame || {}).st || 0); renderOnline(); } break;
-    case 'over': ON.over = true; ON.myTurn = false; onlineOver(m.summary); break;
+    case 'over': ON.over = true; ON.myTurn = false; if (!ON.look) { onlineKeep(false); onlineDropAsk(); } onlineEnd(ON, m.summary); break;
     case 'note': onlineDropAsk(); ON.said = 'Your time ran out, so the computer answered for you.'; renderOnline(); break;
     case 'ping': onlineSend({ t: 'pong' }); if (ON.token && !ON.over) onlineKeep(true); break;      // keeps REJOIN alive in a long match
     case 'error': if (m.fatal || !ON.frame || ON.lostAt) onlineFail(m.message || 'server error'); break;      // during a match an error only means that a late answer was not used
