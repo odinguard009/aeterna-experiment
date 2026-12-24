@@ -103,6 +103,60 @@
   ]
  },
  {
+  "id": "BSC42-007",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "DESTROYED",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "trash",
+      "match": {
+       "type": "Spirit",
+       "color": "purple",
+       "costIn": [
+        5,
+        6,
+        7
+       ]
+      }
+     }
+    ],
+    "raw": "[LV1][LV2] (When Destroyed) You can summon a Cost 5/6/7 Purple Spirit card from your Trash, without paying the cost."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     },
+     {
+      "do": "OPP_CORES_TO_RESERVE",
+      "targets": 1,
+      "each": 1,
+      "if": {
+       "ownCtrlMatch": {
+        "type": "Spirit",
+        "color": "purple"
+       }
+      }
+     }
+    ],
+    "raw": "[LV2] (When Attacks) Draw a card. Then, if you control any Purple Spirit, you can send a core from any opposing Spirit to the Reserve."
+   }
+  ]
+ },
+ {
   "id": "BSC42-008",
   "fxComplete": true,
   "effects": [
@@ -1098,6 +1152,66 @@
      }
     ],
     "raw": "[LV1][LV2][LV3] Crush (When Attacks) Discard a number of cards equal to this Spirit's level from opposing decktop."
+   }
+  ]
+ },
+ {
+  "id": "BSC42-068",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     1
+    ],
+    "optional": true,
+    "spiritOnly": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 1
+     },
+     {
+      "do": "VOID_TO_CARD",
+      "n": 1,
+      "to": "self",
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1] (When Attacks) You can destroy an opposing Cost 1 or less Spirit, and when destroys, put a core from the Void to this Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "optional": true,
+    "spiritOnly": true,
+    "actions": [
+     {
+      "do": "DESTROY_EVERY",
+      "costLe": 2,
+      "opposing": true
+     }
+    ],
+    "raw": "[LV2] (When Attacks) You can destroy every opposing Cost 2 or less Spirit."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     3
+    ],
+    "optional": true,
+    "spiritOnly": true,
+    "actions": [
+     {
+      "do": "DESTROY",
+      "costLe": 3
+     }
+    ],
+    "raw": "[LV3] (When Attacks) You can destroy an opposing Cost 3 or less Spirit."
    }
   ]
  },

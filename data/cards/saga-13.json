@@ -17629,16 +17629,47 @@
   "image": "BS63-001.png",
   "block": "63",
   "saga": 13,
-  "fxComplete": false,
-  "residual": [
-   "(Can't Stack) When your \"Blade Contract\" family Spirit Advent, you can return this card from the Trash to your Hand.",
-   "[LV2] (When Attacks) Including being in pre-advent condition, if you control any \"Wanderer Dan's Bladra\", draw a card."
-  ],
-  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Partial card (v0.79.0, roadmap item A1): the printed paragraphs in \"residual\" do not run yet; the card shows a \"!\" mark in the Library and the deck builder.",
+  "fxComplete": true,
+  "note": "Stats and text from the owner-supplied Fandom export (owner decision 2026-10-14); effects compiled by tools/compile_effects.py (v0.52.0) with the v2 clause grammar of tools/compile_v2.py (v0.61.0) and smoke-checked; not yet checked against the card image. Completed by hand in the Lane K sweep (2026-11): every printed clause read against the effect JSON.",
   "bicon": [
    "9"
   ],
-  "rcode": "R"
+  "rcode": "R",
+  "effects": [
+   {
+    "trigger": "ADVENT",
+    "zone": "trash",
+    "optional": true,
+    "noStack": true,
+    "match": {
+     "family": [
+      "Blade Contract"
+     ]
+    },
+    "actions": [
+     {
+      "do": "TRASH_SELF_TO_HAND"
+     }
+    ],
+    "raw": "(Can't Stack) When your \"Blade Contract\" family Spirit Advent, you can return this card from the Trash to your Hand."
+   },
+   {
+    "trigger": "ATTACKS",
+    "lv": [
+     2
+    ],
+    "if": {
+     "hasName": "Wanderer Dan's Bladra"
+    },
+    "actions": [
+     {
+      "do": "DRAW",
+      "n": 1
+     }
+    ],
+    "raw": "[LV2] (When Attacks) Including being in pre-advent condition, if you control any \"Wanderer Dan's Bladra\", draw a card."
+   }
+  ]
  },
  {
   "id": "BS63-002",

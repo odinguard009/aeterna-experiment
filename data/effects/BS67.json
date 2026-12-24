@@ -348,12 +348,32 @@
      }
     ],
     "raw": "[LV1][LV2] (When Blocks) Your counter +2."
+   },
+   {
+    "trigger": "LEAVES",
+    "lv": [
+     1,
+     2
+    ],
+    "optional": true,
+    "if": {
+     "hasName": "Petit Stark"
+    },
+    "actions": [
+     {
+      "do": "REVEAL_PICK",
+      "n": 5,
+      "match": {
+       "family": [
+        "Silver Zero"
+       ]
+      },
+      "rest": "bottom"
+     }
+    ]
    }
   ],
-  "fxComplete": false,
-  "residual": [
-   "[LV1][LV2] When this Spirit would leave the Field due to the opponent, including being in Soul State/pre-advent condition, if you control any \"Petit Stark\", you can reveal five cards from your decktop. Add a \"Silver Zero\" family card among them to the Hand. Return any remaining cards to the deckbottom."
-  ]
+  "fxComplete": true
  },
  {
   "id": "BS67-026",

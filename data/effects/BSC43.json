@@ -75,6 +75,108 @@
   ]
  },
  {
+  "id": "BSC43-041",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "optional": true,
+    "actions": [
+     {
+      "do": "SUMMON_HAND",
+      "from": "hand",
+      "types": [
+       "Nexus"
+      ],
+      "match": {
+       "name": [
+        "Producer"
+       ]
+      }
+     },
+     {
+      "do": "DRAW_BOTTOM",
+      "n": 1,
+      "if": {
+       "prev": true
+      }
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) You can deploy a \"Producer\" from your Hand, without paying the cost. When you've done so, draw a card from the deckbottom."
+   }
+  ]
+ },
+ {
+  "id": "BSC43-043",
+  "fxComplete": true,
+  "effects": [
+   {
+    "trigger": "SUMMONED",
+    "lv": [
+     1,
+     2,
+     3
+    ],
+    "actions": [
+     {
+      "do": "VOID_TO_CARD",
+      "n": 2,
+      "to": "anyNexus",
+      "match": {
+       "name": [
+        "Producer"
+       ]
+      }
+     },
+     {
+      "do": "BOUNCE_OPP",
+      "kind": "spirit",
+      "to": "hand"
+     }
+    ],
+    "raw": "[LV1][LV2][LV3] (When Summoned) +2 cores to one of your \"Producer\" Grandwalker Nexuses. Then, return an opposing Spirit to the Hand."
+   },
+   {
+    "trigger": "ACTIVATE",
+    "timing": [
+     "FLASH"
+    ],
+    "lv": [
+     3
+    ],
+    "once": false,
+    "optional": true,
+    "cost": {
+     "exhaustOwn": {
+      "kind": "spirit",
+      "match": {
+       "name": [
+        "10th Diva"
+       ]
+      }
+     }
+    },
+    "if": {
+     "attackStep": true
+    },
+    "actions": [
+     {
+      "do": "BP_MINUS",
+      "n": 10000,
+      "zeroDestroy": true
+     }
+    ],
+    "raw": "[LV3] Flash - (Either Attack Step) By exhausting one of your \"10th Diva\", during this turn, give an opposing Spirit -10000 BP, and destroy it when it is brought to 0 BP.",
+    "invoke": true
+   }
+  ]
+ },
+ {
   "id": "BSC43-058",
   "fxComplete": true,
   "effects": [
