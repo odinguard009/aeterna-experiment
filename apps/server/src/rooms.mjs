@@ -43,7 +43,8 @@ export function roomOf(reg, id) {
     if (room.mode === 'pvp' && Object.values(room.seats).some(x => x && x.accountId && msg.accountId && x.accountId === msg.accountId)) return { ok: false, reason: 'this account already holds the other seat' };
     // v0.108.0 (M8 online client): the deck may be a prebuilt id (string) or the player's own card map
     // ({cardId: count}); an object is kept as-is so a custom deck plays through the room (host.mjs deckOf
-    // passes objects to the engine unchanged). A card map is capped at 120 entries and 4 copies per card.
+    // passes objects to the engine unchanged). A card map is capped at 120 entries and 4 copies per card
+    // (no Standard card allows more than 3, tested by ON10; raise the cap when Eternal goes online).
     let deck;
     if (typeof msg.deck === 'string') deck = String(msg.deck).slice(0, 80);
     else if (msg.deck && typeof msg.deck === 'object' && !Array.isArray(msg.deck)) {

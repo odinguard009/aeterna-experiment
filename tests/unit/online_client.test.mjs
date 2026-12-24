@@ -313,3 +313,83 @@ test('ON08 a dash as client id or secret means "not set": no button that leads t
   const off = await cfg('-'), on = await cfg('abc');
   assert.deepEqual([off.google, off.discord, on.google, on.discord], [false, false, true, true]);
 });
+
+test('ON19 browser: signed in, a deck goes to the account and comes back as a new deck; a finished match is listed and its replay opens, for the second player from their own side', { skip: SKIP }, async () => {
+  const { serve } = await import('../../apps/server/src/serve.mjs');
+  const { getBrowser, closeBrowser } = await import('./lib/game.mjs');
+  const s = await serve({ port: 0 }), br = await getBrowser(), errors = [], extra = [], base = `http://127.0.0.1:${s.httpPort}`, p = await (await br.newContext()).newPage();
+  p.on('pageerror', e => errors.push(e.message.slice(0, 200)));
+  const press = sel => p.evaluate(q => { document.querySelector(q).click(); return 1; }, sel), modalBtn = re => p.evaluate(r => { [...document.querySelectorAll('#action-modal button')].find(x => new RegExp(r, 'i').test(x.textContent)).click(); return 1; }, re);
+  const ready = () => p.waitForFunction(() => !!window.BS && typeof BS.onlFind === 'function'), says = re => p.waitForFunction(r => new RegExp(r).test((document.getElementById('onl-decks-msg') || {}).textContent || ''), re, { timeout: 15000 });
+  try {
+    await p.goto(base + '/'); await ready();
+    await p.evaluate(() => { BS.switchView('view-online'); return 1; });
+    await p.waitForFunction(() => /No open room/.test(document.getElementById('onl-rooms').textContent));
+    assert.equal(await p.evaluate(() => document.getElementById('onl-decks-card').hidden && document.getElementById('onl-hist-card').hidden), true, 'a guest sees neither');
+    const { url } = await (await fetch(base + '/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: 'odin@example.com' }) })).json();
+    await p.goto(base + '/api/login?t=' + encodeURIComponent(new URL(url, base).searchParams.get('t'))); await ready();
+    await p.evaluate(() => { BS.switchView('view-online'); return 1; });
+    await p.waitForSelector('[data-a="onl-deck-save"]', { state: 'attached', timeout: 15000 });
+    await press('[data-a="onl-deck-save"]'); await says('is saved');
+    await press('[data-a="onl-deck-save"]'); await p.waitForFunction(() => /Replace the saved deck/i.test(document.getElementById('action-modal').textContent)); await modalBtn('^replace$'); await says('is saved');
+    assert.equal(await p.evaluate(() => document.querySelectorAll('[data-a="onl-deck-get"]').length), 1, 'the same name is one deck');
+    const slots = () => p.evaluate(() => BS.SLOTS().filter(x => Object.keys(x.cards || {}).length).length), before = await slots();
+    await press('[data-a="onl-deck-get"]'); await says('now in My Decks'); assert.equal(await slots(), before + 1, 'a new deck, nothing overwritten');
+    await press('[data-a="onl-deck-del"]'); await p.waitForFunction(() => /Delete from your account/i.test(document.getElementById('action-modal').textContent)); await modalBtn('^delete$'); await says('was deleted');
+    assert.equal(await p.evaluate(() => document.querySelectorAll('[data-a="onl-deck-get"]').length), 0);
+
+    await p.evaluate(() => { BS.onlineAuto(true); BS.onlineStart(); return 1; });
+    await p.waitForFunction(() => (BS.online() || {}).over, null, { timeout: 90000 });
+    await modalBtn('back to lobby');
+    await p.waitForSelector('[data-a="onl-replay"]', { state: 'attached', timeout: 20000 });
+    assert.match(await p.evaluate(() => document.getElementById('onl-hist').textContent), /(Won|Lost) against the bot .* turns?/);
+    await press('[data-a="onl-replay"]');
+    await p.waitForFunction(() => /Replay/i.test(document.getElementById('action-modal').textContent) && !!document.querySelector('#action-modal .rv-bar'), null, { timeout: 40000 });
+    await modalBtn('^close$');
+
+    // as the second player of a match between people: the replay shows this player below, with the right result
+    const q = await (await br.newContext()).newPage(); extra.push(q);
+    await q.goto(base + '/'); await q.waitForFunction(() => !!window.BS && typeof BS.onlFind === 'function');
+    await q.evaluate(() => { BS.onlineAuto(true); BS.onlineStart('PAIR-9', { pvp: true, seat: 'player' }); return 1; }); await q.waitForFunction(() => !!(BS.online() || {}).token, null, { timeout: 30000 });
+    await p.evaluate(() => { BS.onlineStart('PAIR-9', { pvp: true, seat: 'opponent' }); return 1; });
+    await p.waitForFunction(() => { const o = BS.online(); return o && o.pvp && o.over && o.frame && o.frame.over; }, null, { timeout: 90000 });
+    const end = await p.evaluate(() => { const f = BS.online().frame; return { won: f.w === 'player', me: f.p.player.life, them: f.p.opponent.life }; });
+    await modalBtn('back to lobby');
+    await p.waitForFunction(() => document.querySelectorAll('[data-a="onl-replay"]').length === 2, null, { timeout: 20000 });
+    assert.match(await p.evaluate(() => document.querySelector('#onl-hist .srow').textContent), end.won ? /^Won against Player/ : /^Lost against Player/);
+    await press('[data-a="onl-replay"]'); await p.waitForFunction(() => !!document.querySelector('#action-modal .rv-bar'), null, { timeout: 40000 }); await modalBtn('End');
+    await p.waitForFunction(() => /Match over/.test(document.querySelector('#action-modal .rv-bar').textContent), null, { timeout: 5000 });
+    const shown = await p.evaluate(() => { const side = c => { const e = document.querySelector('#action-modal ' + c); return [e.querySelector('.rv-head').textContent, Number(e.querySelector('.rv-stats b').textContent)]; }; return { you: side('.rv-you'), cpu: side('.rv-cpu'), log: document.querySelector('#action-modal .rv-log').textContent }; });
+    assert.deepEqual(shown.you[0], 'You'); assert.equal(shown.cpu[0], 'Opponent'); assert.equal(shown.you[1] < shown.cpu[1], end.me < end.them, 'the sides are not swapped');
+    if (/wins?:/.test(shown.log)) assert.match(shown.log, end.won ? /^You win:/ : /^Opponent wins:/);
+    assert.deepEqual(errors, []);
+  } finally { for (const x of extra) await x.context().close(); await p.context().close(); await closeBrowser(); await s.close(); }
+});
+
+test('ON20 browser: a ready-made line shows on both sides; muting hides the other one only', { skip: SKIP }, async () => {
+  await twoPages(async (a, b) => {
+    const press = (p, sel) => p.evaluate(q => { document.querySelector(q).click(); return 1; }, sel), text = p => p.evaluate(() => [...document.querySelectorAll('.onl-bubble')].map(e => e.textContent).join('|'));
+    await press(a, '[data-a="osay"]'); await a.evaluate(() => { document.getElementById('app').click(); return 1; }); assert.equal(await a.evaluate(() => !document.getElementById('onl-say-pop')), true, 'a tap beside the menu closes it');
+    await press(a, '[data-a="osay"]'); await press(a, '[data-a="osay-pick"][data-v="1"]');
+    await b.waitForFunction(() => /Opponent: Good luck!/.test((document.querySelector('.onl-bubble.up') || {}).textContent || ''), null, { timeout: 5000 });
+    assert.equal(await text(a), 'You: Good luck!'); assert.equal(await a.evaluate(() => !document.getElementById('onl-say-pop')), true);
+    await press(a, '[data-a="osay"]'); await press(a, '[data-a="osay-mute"]');
+    assert.match(await a.evaluate(() => document.querySelector('[data-a="osay-mute"]').textContent), /off/);
+    await a.waitForFunction(() => !document.querySelector('.onl-bubble'), null, { timeout: 8000 });
+    await press(b, '[data-a="osay"]'); await press(b, '[data-a="osay-pick"][data-v="7"]');
+    await b.waitForFunction(() => /You: Good game!/.test((document.querySelector('.onl-bubble.me') || {}).textContent || ''), null, { timeout: 5000 });
+    await sleep(300); assert.equal(await text(a), '', 'muted');
+  });
+});
+
+test('ON21 browser: the second player reads the log from their own side; a watcher reads names', { skip: SKIP }, async () => {
+  await twoPages(async (a, b, s) => {
+    const L = await b.evaluate(() => { const f = (x, y, z) => BS.onlineLine(x, y, z), t = ['Opponent wins: Your Life reached 0.', "Opponent's Puffer is destroyed.", 'X: [Your End Step] refresh one of your Spirits.', 'Effect · You: Y — You may draw', "You cast I'll Drink Your Blood (paid 1)."];
+      return [t.map(x => f(x, 'Opponent', 'You')), f(t[0], 'Ann', 'Ben')]; });
+    assert.deepEqual(L, [["You win: Opponent's Life reached 0.", 'Your Puffer is destroyed.', 'X: [Your End Step] refresh one of your Spirits.', 'Effect · Opponent: Y — You may draw', "Opponent cast I'll Drink Your Blood (paid 1)."], "Ben wins: Ann's Life reached 0."]);
+    for (const p of [a, b]) await p.evaluate(() => { BS.onlineAuto(true); const o = BS.online(); if (o.decision) o.sock.send(JSON.stringify({ t: 'answer', cpu: true })); return 1; });
+    for (const p of [a, b]) await p.waitForFunction(() => (BS.online() || {}).over && BS.online().frame.over, null, { timeout: 90000 });
+    const end = p => p.evaluate(() => ({ won: BS.online().frame.w === 'player', last: BS.online().frame.log.filter(l => / wins?: /.test(l)).pop() })), [x, y] = [await end(a), await end(b)];
+    assert.notEqual(x.won, y.won); for (const e of [x, y]) assert.match(e.last, e.won ? /^You win:/ : /^Opponent wins:/);
+  });
+});

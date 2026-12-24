@@ -47,7 +47,8 @@ export function checkDeckSlot(d) {
   if (!isStr(d.name, 1, 60)) fail('deck slot name must be 1-60 characters');
   if (!FORMATS.includes(d.format)) fail('deck slot format must be one of ' + FORMATS.join('/'));
   if (!isObj(d.cards)) fail('deck slot cards must be a {cardId: copies} map');
-  for (const [k, v] of Object.entries(d.cards)) if (!isStr(k, 1, 40) || !Number.isInteger(v) || v < 1 || v > 3) fail(`deck slot card ${k}: copies must be 1-3`);
+  if (Object.keys(d.cards).length > 120) fail('deck slot has too many different cards');
+  for (const [k, v] of Object.entries(d.cards)) if (!isStr(k, 1, 40) || !Number.isInteger(v) || v < 1 || v > 99) fail(`deck slot card ${k}: copies must be 1-99`);      // shape only: some cards allow more than 3 copies, the deck rules are checked when a match starts
   if (d.keyCard != null && !isStr(d.keyCard, 1, 40)) fail('deck slot keyCard must be a card id');
   if (d.sleeve != null && !isObj(d.sleeve)) fail('deck slot sleeve must be an object');
   return d;
@@ -147,6 +148,7 @@ export function memoryStore() {
       async list(accountId) {
         return [...decks.values()].filter((d) => d.accountId === accountId).sort((a, b) => a.slot - b.slot).map(clone);
       },
+      async remove(accountId, slot) { return decks.delete(`${accountId}:${slot}`); },
     },
     // login tokens (magic links) and sessions: both single-purpose rows keyed by a token hash
     auth: {
@@ -187,16 +189,20 @@ export function memoryStore() {
         const match = checkMatch(m);
         if (matches.has(match.id)) fail('match id already recorded: ' + match.id);
         for (const s of match.seats) if (s.accountId != null && !accounts.has(s.accountId)) fail('match seat account does not exist: ' + s.accountId);
-        matches.set(match.id, clone({ seats: match.seats, replay: match.replay || null, ...match }));
-        return clone(matches.get(match.id));
+        matches.set(match.id, { at: new Date().toISOString(), seq: matches.size, ...clone({ seats: match.seats, replay: match.replay || null, ...match }) });
+        return clone(match);
       },
       async get(id) { return matches.has(id) ? clone(matches.get(id)) : null; },
+      /** The history of one account, newest first: how it ended and against whom, without decks, seeds or account ids of others. */
       async listOf(accountId, { limit = 20 } = {}) {
         return [...matches.values()]
           .filter((m) => m.seats.some((s) => s.accountId === accountId))
-          .sort((a, b) => (b.turns || 0) - (a.turns || 0) || (a.id < b.id ? -1 : 1))
+          .sort((a, b) => b.seq - a.seq)
           .slice(0, Math.max(1, Math.min(100, limit)))
-          .map(clone);
+          .map((m) => {
+            const me = m.seats.find((s) => s.accountId === accountId), o = m.seats.find((s) => s !== me);
+            return { id: m.id, format: m.format, build: m.build, winner: m.winner || null, turns: m.turns == null ? null : m.turns, at: m.at, seat: me.seat, vs: o.displayName, bot: o.isBot === true, replay: !!m.replay };
+          });
       },
       async replay(id) {
         const m = matches.get(id);

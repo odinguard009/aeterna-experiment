@@ -67,6 +67,12 @@ html[data-ts="small"]{--t:.9;--tb:.92}html[data-ts="large"]{--t:1.15;--tb:1.12}h
   html.layout-mobile .onl-look .who { display: none; }   /* the phone shows the names on the field labels */
   .onl-clock.low { color: var(--cpu); }
   .onl-clock[hidden], #onl-hurry[hidden] { display: none; }
+  #onl-say-pop { position: fixed; right: 8px; top: 48px; z-index: 60; width: 320px; max-width: calc(100vw - 16px); display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 8px; background: var(--ae-panel1); color: var(--ae-text); box-shadow: inset 0 0 0 1px var(--you); }
+  #onl-say-pop button { min-height: 40px; padding: 0 12px; text-align: left; font: inherit; color: inherit; background: var(--ae-chip); border: 0; cursor: pointer; }
+  #onl-say-pop button:focus-visible { outline: 2px solid var(--you); outline-offset: -2px; }
+  #onl-say-pop .mute { grid-column: 1 / -1; color: var(--ae-text2); }
+  .onl-bubble { position: fixed; left: 50%; transform: translateX(-50%); z-index: 99999; width: max-content; max-width: calc(100vw - 24px); padding: 8px 16px; background: var(--ae-panel1); color: var(--ae-text); font-weight: 700; box-shadow: inset 0 0 0 1px var(--you), 0 6px 20px #0008; pointer-events: none; }
+  .onl-bubble.up { top: 104px; box-shadow: inset 0 0 0 1px var(--cpu), 0 6px 20px #0008; } .onl-bubble.me { bottom: 130px; }
   #onl-hurry { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 100000; max-width: calc(100vw - 16px); padding: 6px 14px; background: #7a1f1f; color: #fff; font-weight: 700; text-align: center; pointer-events: none; }
   .online-status .set-acts { justify-content: center; margin-top: 18px; }
   .online-status .os-box { max-width: 520px; text-align: center; font-size: calc(18px*var(--t)); line-height: 1.5; color: var(--ae-text, #e8ecf1); overflow-wrap: anywhere; }

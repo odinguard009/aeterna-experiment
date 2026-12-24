@@ -4,6 +4,17 @@ Release notes, newest first. Each version also has a GitHub Release with the gam
 
 Older releases (v0.80.0 and earlier): [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
+## v0.273.0
+- **Decks in your account:** signed-in players save up to 8 decks on the server and copy them to another device. Copying always makes a new deck in My Decks; a saved deck is replaced only after a question.
+- **Your online matches:** the lobby lists the last 50 matches of a signed-in player with opponent, result and turns. A finished match played in the same version opens as a replay.
+- **Ready-made messages** in a match between people: eight lines such as "Good luck!", one every 3 seconds, with a switch that hides the lines of others. No free text, so nothing has to be moderated.
+- **Fix:** the second player of an online match read the log from the other side ("Opponent wins: Your Life reached 0" after winning). The lines now speak to the reader, and a watcher reads the names of the players.
+- **Fix:** a match that ends because somebody left is now stored too (winner and turn, without a replay), and the player who stays sees the turn. The match list of the server is sorted by time now (the version without a database sorted it by length) and no longer sends decks and account ids of others.
+- The privacy page names saved decks and replays.
+- Checked: browsers and the API in tests, both kinds of store, screenshots on PC and phone size. Not checked: a real host, a real phone. Online play still opens only when the server is set up.
+- Known limits: the ready-made messages cannot be opened while a question or the result covers the board; a watcher still sees "Player turn" and "Opponent turn" for the lower and the upper player.
+- Revert: revert this release's merge commit.
+
 ## v0.272.0
 - **Find an opponent.** The online lobby seats you with the player who waits longest, or opens a room and waits; while you wait you can play the bot instead. "Quick match" is now called "Play the bot". Online play itself still opens only when the server is set up.
 - **Open rooms:** a list in the lobby with player name, waiting time and time per decision; join a waiting room or watch a running match. A watcher never sees a hand. A room for a friend stays out of the list unless "Show in Open Rooms" is ticked.

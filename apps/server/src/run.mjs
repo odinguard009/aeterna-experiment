@@ -19,8 +19,11 @@ import { newRegistry, joinRoom } from './rooms.mjs';
 import { newRoomHost } from './host.mjs';
 import { loadEngine } from '../../../packages/engine/headless.mjs';
 
+/** Ready-made lines (the texts are in 13i-online.js, ONL_SAY) and the time between two of them. */
+export const SAY_N = 8, SAY_GAP_MS = 3000;
+
 /* Limits for a small server (a room is one engine, about 30 MB): maxRooms rooms at once, a room nobody watches ends after idleMs, a finished one after overMs;
-   in a room of two people a player who leaves, or is gone for awayMs, loses the match (it is not written to the store: its record has no end).
+   in a room of two people a player who leaves, or is gone for awayMs, loses the match (stored without a replay).
    A person (account, or address of a guest) holds at most perPerson rooms. shortcut: the address comes from a header of the Pages proxy, which someone who
    calls the server directly can fake; maxRooms still holds then. Add a shared secret between proxy and server if that is ever abused. */
 export async function startServer({ port = 0, server = null, origin = null, maxRooms = 50, idleMs = 5 * 60000, overMs = 2 * 60000, sweepMs = 20000, awayMs = 90000, perPerson = 2, maxWatchers = 20, registry = null, decideTimeoutMs = 120000, format = 'standard', store = null, accounts = null } = {}) {
@@ -50,9 +53,9 @@ export async function startServer({ port = 0, server = null, origin = null, maxR
   };
   /** A finished room writes its match + replay (the M7 store contract). A broken match (no record or summary)
    *  writes nothing - the host already recorded why in H.error. The replay keeps the 8-hex zero-padded log hash. */
-  const recordMatch = (room, h) => {
+  const recordMatch = (room, h, left = null) => {      // left: the summary of a match that ended because somebody left; its record is cut short, so it is stored without a replay
     if (!store || !store.matches) return Promise.resolve(null);
-    const rec = h.record, sum = h.summary;
+    const rec = left ? h.E.portRecord() : h.record, sum = left || h.summary;
     if (!rec || !sum) return Promise.resolve(null);
     const s = room.seats.player || {}, o = room.mode === 'pvp' ? (room.seats.opponent || {}) : null;
     const bot = (h.E && Array.isArray(h.E.PREBUILT) && h.E.PREBUILT.find(x => x.id === room.bot)) || null;
@@ -73,7 +76,7 @@ export async function startServer({ port = 0, server = null, origin = null, maxR
         o ? { seat: 'opponent', accountId: o.accountId || null, displayName: o.displayName || 'Player', isBot: false }
           : { seat: 'opponent', accountId: null, displayName: ((bot && bot.name) || room.bot).slice(0, 40), isBot: true },
       ],
-      replay: { record: rec, logHash: String(sum.hash).padStart(8, '0') },
+      replay: left ? null : { record: rec, logHash: String(sum.hash).padStart(8, '0') },
     };
     return store.matches.record(match);
   };
@@ -82,7 +85,9 @@ export async function startServer({ port = 0, server = null, origin = null, maxR
   const present = (room, seat) => subsIn(room.id).some(c => c.key === seat);
   const forfeit = (room, loser) => {
     const h = running(room); if (!h) return;
-    toRoom(room, { t: 'over', summary: { winner: loser === 'player' ? 'opponent' : 'player', turn: h.E.G ? h.E.G.turn : null, forfeit: loser } });
+    const summary = { winner: loser === 'player' ? 'opponent' : 'player', turn: h.E.G ? h.E.G.turnNo : null, forfeit: loser };
+    toRoom(room, { t: 'over', summary });
+    (async () => recordMatch(room, h, summary))().catch(e => console.error('[store] ' + String(e && e.message)));
     endRoom(room);
   };
   /** The page checks a deck too, but a page can be changed. Checked before the seat is given, so a bad deck never ends the room of the player who waits in it. */
@@ -196,6 +201,12 @@ export async function startServer({ port = 0, server = null, origin = null, maxR
           if (h && prior === h && j.room.mode === 'pvp') ws.send(JSON.stringify({ t: 'names', player: j.room.seats.player.displayName, opponent: j.room.seats.opponent.displayName }));
           if (h && prior === h) h.register(c.key);             // a fresh start already registered every room sub (incl. the joiner): no double decide
         }).catch(() => ws.send(JSON.stringify({ t: 'error', message: 'account lookup failed' })));
+        return;
+      }
+      if (m.t === 'say') {                                     // a ready-made line to the other player: a number, never text, so there is nothing to moderate
+        const room = c.roomId && reg.rooms.get(c.roomId), t = Date.now();
+        if (!room || !c.seat || room.mode !== 'pvp' || !Number.isInteger(m.i) || m.i < 0 || m.i >= SAY_N || t - (c.saidAt || 0) < SAY_GAP_MS) return;
+        c.saidAt = t; toRoom(room, { t: 'say', seat: c.seat, i: m.i });
         return;
       }
       if (m.t === 'answer') {

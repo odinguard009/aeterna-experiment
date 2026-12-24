@@ -17,12 +17,23 @@
 const ONL_DEF = { sock: null, room: null, token: null, seat: null, want: 'player', pvp: false, frame: null, over: false, myTurn: false, decision: null, pick: null, connecting: false, base: null, names: null, peerGone: false, said: '', lostAt: 0, tries: 0, heard: 0, timer: null, watch: null, look: false, find: false, take: false, open: false, clock: null, due: 0 };
 /** 2026-11-29 (Aegis parity P1): the board always draws "me" at the bottom as the `player` side. A seat-2 frame arrives from the engine's own point of view
  *  (me = `opponent`), so it is mirrored here once: the sides swap, `a` (active seat) and `w` (winner) follow. The seat-1 view is returned unchanged. */
-function onlineViewFrame(fr, seat) {
-  if (!fr || seat !== 'opponent') return fr;
+function onlineViewFrame(fr, seat, look) {
+  if (!fr) return fr;
+  if (look) return Object.assign({}, fr, onlineLines(fr, onlineWho('player'), onlineWho('opponent')));
+  if (seat !== 'opponent') return fr;
   const flip = k => (k === 'player' ? 'opponent' : k === 'opponent' ? 'player' : k);
   const me = Object.assign({}, fr.p.opponent, { name: 'You' }), them = Object.assign({}, fr.p.player, { name: 'Opponent' });
-  return Object.assign({}, fr, { a: flip(fr.a), w: flip(fr.w), p: { player: me, opponent: them } });
+  return Object.assign({}, fr, { a: flip(fr.a), w: flip(fr.w), p: { player: me, opponent: them } }, onlineLines(fr, 'Opponent', 'You'));
 }
+/** The engine writes its log for seat 1: "You" is seat 1, "Opponent" is seat 2. Here the two words get other names, for seat 2 and for watchers. Card text stays as it is:
+ *  what stands in [ ] and what follows the dash of an "Effect" line speaks to the owner of the card. shortcut: a card name with one of the two words must be in ONL_NAMES;
+ *  a test holds the Standard cards against it, so extend it when Eternal goes online. */
+const ONL_NAMES = ["I'll Drink Your Blood"];
+function onlineLine(t, you, opp) {
+  const s = String(t || ''), cut = /^Effect · /.test(s) ? s.indexOf(' — ') : -1, head = cut < 0 ? s : s.slice(0, cut), own = n => (n === 'You' ? 'Your' : n + "'s");
+  return head.replace(new RegExp(ONL_NAMES.join('|') + "|\\[[^\\]]*\\]|\\bYour\\b|\\bYou\\b|\\bOpponent's|\\bOpponent\\b", 'g'), w => (w[0] === '[' || ONL_NAMES.includes(w) ? w : w === 'Your' ? own(you) : w === 'You' ? you : w === 'Opponent' ? opp : own(opp))).replace(/^(You|.+?) wins?(?=:)/, (x, n) => (n === 'You' ? 'You win' : n + ' wins')) + (cut < 0 ? '' : s.slice(cut));
+}
+const onlineLines = (fr, you, opp) => ({ last: onlineLine(fr.last, you, opp), log: fr.log && fr.log.map(l => onlineLine(l, you, opp)) });
 const onlineMe = () => ON.seat || 'player';
 let ON = Object.assign({}, ONL_DEF);
 let ONL_AUTO = false;                       // the test/automation flag survives connectOnline's ON reset
@@ -114,7 +125,7 @@ function renderOnline() {
   const handCards = Array.isArray(P.hand) ? P.hand.map((id, i) => onlineHandCard(id, P.hu ? P.hu[i] : null, !handMain)).join('') : '';
   app.innerHTML = `
     <header class="ae-head"><div class="ae-turn"><h1 translate="no">Aeterna</h1><span class="ae-ver">v${VERSION}</span>${f.over ? '' : `<span class="ae-turnno">${cpuTurn ? 'OPPONENT' : 'PLAYER'} TURN ${f.t}</span>`}</div><span class="ae-step"><span>${f.over ? 'GAME OVER' : esc(f.sn)}</span></span><span class="ae-fill"></span>${ON.look ? `<span class="onl-look">WATCHING<span class="who">: ${esc(onlineWho('opponent'))} (top) vs ${esc(onlineWho('player'))} (bottom)</span></span>` : ''}<span class="onl-clock" role="timer" hidden></span>
-      <span class="ae-tools"><button class="btn-nav-small ae-btn" data-a="olog" title="Game log"><span>📜 LOG</span></button><button class="btn-nav-small ae-btn" data-a="oleave" title="Leave the online match"><span>EXIT TO LOBBY</span></button></span></header>
+      <span class="ae-tools">${ON.pvp && !ON.look && !f.over ? '<button class="btn-nav-small ae-btn onl-say" data-a="osay" title="Say something" aria-label="Say something" aria-haspopup="dialog"><span aria-hidden="true">💬</span></button>' : ''}<button class="btn-nav-small ae-btn" data-a="olog" title="Game log"><span>📜 LOG</span></button><button class="btn-nav-small ae-btn" data-a="oleave" title="Leave the online match"><span>EXIT TO LOBBY</span></button></span></header>
     <div class="playmat-layout">
       <div class="half-field">
         <div class="side-flank-pc">
@@ -370,7 +381,8 @@ function onlineDropAsk() {
   if (had && had.kind !== 'action' && MODAL) closeModal(null);
 }
 function onlineDisconnect() {
-  const s = ON.sock, hurry = $('onl-hurry'); ON.sock = null;
+  const s = ON.sock, hurry = $('onl-hurry'), say = $('onl-say-pop'); ON.sock = null;
+  if (say) say.remove();
   if (hurry) hurry.hidden = true;
   clearInterval(ON.watch); clearTimeout(ON.timer);
   if (s) try { s.onclose = null; s.close(); } catch (e) { /* already closed */ }
@@ -420,8 +432,9 @@ function onlineMsg(m) {
   ON.heard = Date.now();
   switch (m && m.t) {
     case 'welcome': ON.token = m.token; ON.seat = m.seat; ON.room = m.room; if (m.seat) ON.want = m.seat; ON.lostAt = 0; ON.tries = 0; if (ON.token) onlineKeep(true); if (ON.pvp && !ON.frame) { ON.connecting = false; renderOnline(); } break;      // a friend room waits for the second seat: no frame yet, so show the room code
-    case 'view': ON.frame = onlineViewFrame(m.frame, ON.seat); ON.connecting = false; renderOnline(); break;
+    case 'view': ON.frame = onlineViewFrame(m.frame, ON.seat, ON.look); ON.connecting = false; renderOnline(); break;
     case 'names': ON.names = m; break;
+    case 'say': onlineSaid(m); break;
     case 'peer': if (m.seat !== onlineMe()) { ON.peerGone = !m.on; renderOnline(); } break;
     case 'decide': ON.due = m.ms != null ? Date.now() + m.ms : 0; onlineDecide(m.d); onlineClock(); break;
     case 'acted': if (!m.ok && !ON.over && m.seat === onlineMe()) { stepWarn(REFUSALS[m.why] || 'Illegal move', (ON.frame || {}).st || 0); renderOnline(); } break;
@@ -454,6 +467,25 @@ function onlineLost() {
   if (Date.now() - ON.lostAt > ONL_RETRY_MS) { onlineFail('The connection was lost and could not be restored.'); return; }
   onlineDropAsk(); renderOnline(); onlineClock();
   clearTimeout(ON.timer); ON.timer = setTimeout(onlineOpen, Math.min(5000, 500 * 2 ** ON.tries++));
+}
+/* Ready-made lines: only a number travels, so nobody can send a text of their own. The server (run.mjs, SAY_N / SAY_GAP_MS) allows one every 3 seconds. */
+const ONL_SAY = ['Hello!', 'Good luck!', 'Nice move!', 'Thinking…', 'One moment, please', 'Oops!', 'Thanks!', 'Good game!'];
+function onlineSayPop() {
+  const old = $('onl-say-pop'); if (old) { old.remove(); return; }
+  const p = document.createElement('div'); p.id = 'onl-say-pop'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Say something');
+  p.innerHTML = ONL_SAY.map((s, i) => `<button data-a="osay-pick" data-v="${i}">${esc(s)}</button>`).join('') + `<button class="mute" data-a="osay-mute" aria-pressed="${!!SETTINGS.onlMute}">${SETTINGS.onlMute ? 'Messages of others: off' : 'Messages of others: on'}</button>`;
+  document.body.appendChild(p); const b = p.querySelector('button'); if (b) b.focus({ preventScroll: true });
+}
+document.addEventListener('click', e => { const p = $('onl-say-pop'), t = /** @type {HTMLElement} */ (e.target); if (p && t.isConnected && !p.contains(t) && !t.closest('[data-a="osay"]')) p.remove(); });
+function onlineSay(i) { onlineSend({ t: 'say', i }); const p = $('onl-say-pop'); if (p) p.remove(); }
+function onlineMute() { if (SETTINGS.onlMute) delete SETTINGS.onlMute; else SETTINGS.onlMute = true; saveSettings(); onlineSayPop(); onlineSayPop(); }
+function onlineSaid(m) {
+  const mine = !ON.look && m.seat === onlineMe(), up = m.seat !== onlineMe();
+  if (!ONL_SAY[m.i] || (!mine && SETTINGS.onlMute)) return;
+  document.querySelectorAll(up ? '.onl-bubble.up' : '.onl-bubble.me').forEach(e => e.remove());
+  const d = document.createElement('div'); d.className = 'onl-bubble ' + (up ? 'up' : 'me'); d.setAttribute('role', 'status');
+  d.textContent = `${mine ? 'You' : ON.look ? onlineWho(m.seat) : (ON.names && ON.names[m.seat]) || 'Opponent'}: ${ONL_SAY[m.i]}`;
+  document.body.appendChild(d); setTimeout(() => d.remove(), 4000);
 }
 /** What a watcher calls a seat: the account name, or Player 1 / Player 2 for a guest. */
 const onlineWho = k => (ON.names && ON.names[k]) || (k === 'player' ? 'Player 1' : 'Player 2');
@@ -527,7 +559,7 @@ async function onlineStart(code, o) {
 /* expose hooks for the tests and the console. 16-events.js reassigns window.BS after this module loads (this part
    sorts before it), so the hooks attach on a microtask, once the whole script has finished running. */
 Promise.resolve().then(() => {
-  if (window.BS) Object.assign(window.BS, {
+  if (window.BS) Object.assign(window.BS, { onlineLine,
     onlineStart, onlineRejoin, onlineLost, onlineSaved, onlineMsg, onlineOrigin, onlineWsBase, onlineAvailable,
     online: () => ON,
     onlineAuto: on => { ONL_AUTO = !!on; return ONL_AUTO; }

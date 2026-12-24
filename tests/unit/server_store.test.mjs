@@ -86,7 +86,7 @@ test('SV05 the shape checks reject the same things the SQL would, with a readabl
   assert.throws(() => checkAccount({ ...ACC, email: 'not-an-address' }), /not an address/);
   assert.throws(() => checkAccount({ ...ACC, displayName: '' }), /1-40 characters/);
   assert.throws(() => checkDeckSlot({ id: ACC.id, accountId: ACC.id, slot: 1, name: 'x', format: 'modern', cards: {} }), /format/);
-  assert.throws(() => checkDeckSlot({ id: ACC.id, accountId: ACC.id, slot: 1, name: 'x', format: 'eternal', cards: { 'BS75-001': 4 } }), /copies must be 1-3/);
+  assert.throws(() => checkDeckSlot({ id: ACC.id, accountId: ACC.id, slot: 1, name: 'x', format: 'eternal', cards: { 'BS75-001': 0 } }), /copies must be 1-99/);
   assert.throws(() => checkMatch(match({ seed: 0 })), /seed/);
   assert.throws(() => checkMatch(match({ deckB: null })), /both decks/);
   assert.throws(() => checkMatch(match({ replay: { record: null, logHash: 'x' } })), /port record/);

@@ -43,11 +43,12 @@ async function openViewer(R, turn) {
     else if (v === 'save') downloadText(`aeterna-viewer-${R.seed}.json`, JSON.stringify(R));
   }
 }
-/** Re-runs a port record (or a fuzz case) in this page's engine and opens its viewer replay. */
-async function replayFromRecord(rec, turn) {
+/** Re-runs a port record (or a fuzz case) in this page's engine and opens its viewer replay; seat 'opponent' shows an online match from the side of its second player. */
+async function replayFromRecord(rec, turn, seat) {
   if (G && !G.over) { await uiInfo('Replay', 'Finish or leave the current match first.'); return; }
   const r = await viewerReplayOf(rec, { close: true, timeoutMs: 30000 });
   if (!r.ok) { await uiInfo('Replay not possible', esc(r.reason)); return; }
+  if (seat === 'opponent') r.replay.frames = r.replay.frames.map(f => onlineViewFrame(f, seat));
   await openViewer(r.replay, turn);
 }
 function replayWatch(k) { const h = HISTORY[k]; if (h && h.port) replayFromRecord(h.port); }
