@@ -1,0 +1,150 @@
+# Full read of all complete cards against their text (2026-12-25)
+
+All 2,971 complete cards and the 10 Rebirth back faces were read. Every line below is a candidate; each one ends with a verdict: **fixed**, **cleared** (the data is right, with the reason), **partial** (the card is no longer marked complete) or **left** (a small known difference).
+
+- 26RBS01-X06 LV2: use STATIC LIFE_HIT_PLUS n1 to:self if oppDepleted (now an ATTACKS symbol, misses a depletion during the battle)
+- 26RBS02-055 LV2 "(During Attack)": if selfAttacking, not attackStep
+- 26RBS02-018 "you can reveal": optional
+- 26RBS01-026 oppLostByFx counts Nexus effects too ("by your Spirit/Magic effect")
+- soulToo missing on "(The opponent chooses which cores to send)": 26RBS02-X04 (both), 26RBS03-014, 26RBS03-077 (both), 26RSD02-010, -012, -X01
+- 26RBS02-073 LV2 START_ATTACK: also OPP_START_ATTACK ("Start of Either Attack Step"; pattern as BS74-037)
+- 26RBS02-X07 LV2 timing add MAIN ((Your Turn) Flash)
+- 26RBS02-X09 "Then, you can target": may on the second action, first one own may; also look at the 22 other "Then, you can" cards without may: BS37-031 BS56-015 BS61-008 BS63-021 BS66-085 BS67-005 BS68-CX03 BS69-028 BS69-X01 BS72-077 BS72-X07 BS73-006 BS73-023 BS73-025 BS73-027 BS73-CX01 BS75-004 BS75-009 BS75-076 BS75-CP05 BS76-006 BS76-060
+- 26RBS02-X16 LV2 "you can": optional
+- 26RBS02-066/-068/-073/-092/-X18 NEXUS_AS_SPIRIT: "one or more cores from your Field/Reserve": check what sendCore reserve does; -092 "you can"
+- 26RBS03-018 Shaman summons with DEPLOY_TRASH = free and no Shaman mark: use SUMMON_HAND from trash pay
+- 26RBS03-019 LV2 "a total of two cores from up to two": allow 2 from one
+- 26RBS03-031 LV2 heavy exhaust must be an attacking/blocking Spirit
+- 26RBS03-039 LV1-2 (During Attack) refresh: if selfAttacking
+- 26RBS03-067 LV1: does BY without ask force the Nexus destruction? ("you can")
+- 26RBS03-081 LV1 "destroyed by an opposing effect": byOppFx, not byOpp (battle). PATTERN: search "by an opposing effect" + byOpp
+- 26RBS03-093 Main once per turn counts a Flash use of the same card too (magicUsed)
+- 26RBS03-X06 LV2 "until one core, besides (Soul Core), remains": check untilOne with a Soul Core on it
+- 26RBS03-X08 LV1: the second target must be another Spirit
+- 26RCB01-013 LV1: "Spirit/Nexus": nexus:y missing. PATTERN: "Spirit/Nexus" + ctrl without nexus
+- 26RCB01-031 LV2 "you can": optional
+- 26RCB01-032 "target one of your blocking Spirits": pick lets any Spirit be chosen
+- 26RCB01-050 LV2 (During Attack) BLOCK_TAX on ALLY_ATTACKS without self: every ally attack is taxed. PATTERN: ALLY_ATTACKS without self/match where the text says (During Attack)
+- 26RCB01-X06: cost 5 only "when you would activate Form Change"; costAlt may also lower a normal summon: check
+- 26RDB01-010 mechanics has Clash, text has none: check JP
+- 26RDB01-042 "(Your Attack Step)" high speed: highSpeedIf lacks step ATTACK?
+- 26RDB01-061 with the Soul Core: Spirit/Nexus cards only (Magic now allowed)
+- 26RDB01-X02 LV2 symbol "during this battle": SYMBOL_PLUS n1, not SYMBOL_PLUS_TURN
+- 26RSD01-012 "Then, if you control": prev:y wrong? JP その後
+- 26RSD02-X02 LV1 total of two from up to two (2 from one allowed); LV2 "(During Attacks) if any opposing Spirit is depleted": checked only when it attacks. PATTERN: CANT_BE_BLOCKED_BY with if (26RBS03-045 too)
+- PATTERN "Then, if ..., you can": second part needs its own may (26RSD03-006)
+- 26RSD02-009 oppDepleted counts only your effects (text: any cause) minor
+- 26RSD04-012 Main: data asks White, text not: JP check
+- 26RSD04-X02 "you can return it to the deckbottom instead": may
+- 26RSD05-010 LV2 "via your Spirit effects": bySrc Spirit missing
+- 26RSD06-X01 LV2 BLOCK_TAX on ALLY_ATTACKS without self (same as 26RCB01-050)
+- 26RSD07-014 pickedKeyword "F Change": does it match mechanics "Form Change"?
+- 26RSD08-008 prev:y on "Then, if you control": JP check. PATTERN: "Then, if" + prev:y
+- 26RSD11-005 (and 26RDB01-010): mechanics name a keyword the text does not have. PATTERN over all cards
+- 26RSD10-X01 return a card: SHOW_RETURN shows it (minor)
+- BS75-042 text has Mirage cost 2: is there a `mirage` field?
+- BS75-035 / BS75-081 "Spirit/Nexus" bounced with kind:any: also takes Ultimates? 
+- PATTERN: BY without ask on "by ..., (optional cost)": BS75-030, BS75-081, BS75-X08, 26RBS03-067, 26RDB01-024 (optional on effect is fine)
+- BS76-006, BS75-X02 text_partial:y on a complete card: check printed text
+- (RETURN_TRASH without anyType is fine when match.type is given: 26RCB02-018/-053/26RSD08-X01 are OK)
+- PATTERN TRASH_CORES_TO without onlyCards while the text gives only cards as target (cores may go to the Reserve): 26RDB01-002, BS74-011
+- BS74-008, BS75-042: is `mirage` cost derived from text?
+- BS74-059 "After this effect resolves, you can draw": may
+- BS74-061 "summon by paying one cost": SUMMON_HAND pay:y = full cost? PATTERN "by paying one cost" / "pay one cost to summon" (BS74-047 SOUL_SUMMON)
+- BS74-X06 burst: summon even when no core is sent? JP check
+- PATTERN RETURN_TRASH without anyType and without match.type while the text says "card": BS73-048 burst, BS74-X07, BS75-008 ("Crimson")
+- PATTERN BP_MINUS without zeroDestroy/zeroBottom while the text destroys at 0 BP: BS73-048B
+- PATTERN BLOCK_TAX only wrong when the text says (During Attack); "(Your Attack Step)" = every ally attack is right
+- BS73-070 COST_PLUS only for refreshed Spirits in an Attack Step?
+- BS72-014 order: +5000 per Brave before the destruction
+- BS72-078 MAGIC_BOTTOM oppTurn:y while the text is unconditional
+- BS71-X09 LV2-3 "unless the opponent discards a Magic card, they can't block": asked once at START_ATTACK, should be per block
+- BS70-001 LV2 "Then, draw a card": prev:y after COUNTER (no draw when the counter is at its maximum). PATTERN COUNTER + prev
+- BS69-025 the added card must be Green
+- BS69-032 "any number of": REVEAL_DEPLOY without maxSummon = 1? PATTERN
+- PATTERN SYMBOL_PLUS_TURN while the text says "during this battle": BS69-X01, 26RDB01-X02
+- PATTERN LEAVES without if.byOpp/byOppFx while the text says "due to the opponent": BS67-025, BS67-047 (check whether LEAVES already means that)
+- PATTERN CRUSH n:1 while the text says "equal to this Spirit's level": BS66-067 (Brave)
+- PATTERN COUNTER followed by if:{prev:y}: BS66-002 BS67-027 BS65-040 BS64-010 BS62-014 BS61-023 BS70-001
+- PATTERN HEAVY_EXHAUST_OPP without nexus:y while the text says "Spirit/Nexus": BS60-028
+- PATTERN BOUNCE_OPP kind:any (also Ultimates?) while the text says "Spirit/Nexus": BS60-027 LV2, BS60-029, BS60-042
+- BS60-027 LV1 match also allows Grandstone; the text says Grandwalker Nexus
+- PATTERN mirage ACTIVATE FLASH "(Either Attack Step)" without if.attackStep: BS65-003, BS60-014
+- PATTERN "opposing Spirit" (no Ultimate) DESTROY/EXHAUST_OPP without match.type/noUlt/spiritOnly: BS62-011, BS61-008, BS63-019/-020 (check the engine default first)
+- BS60-048/-050 LEAVES "due to the opponent": same LEAVES pattern
+- BS60-094 Flash: BP_MINUS "destroy it when it reaches 0": BP_MINUS default? (BS73-048B pattern)
+- BS60-X08 OC Flash use pay:y while the text says nothing about cost? JP check
+- BS60-X08 ADVENT "summon any number of Golden Cloud Spirit cards": match without type Spirit
+- BS58-014 perOppHandPairs with n:5: check it is one core per pair
+- BS58-024 "banish up to five": REMOVE_TRASH_BOTH oneSide ok; may?
+- BS54-015 LV2 "+1 core" is a second action: no draw when it depletes, may pick another Spirit
+- PATTERN once:y on a whole effect while only the last part is "once per turn": BS54-037 LV2 (symbols), BS53-030 LV2 (no Burst)
+- PATTERN "two/three counters" as counterGe:2 (exact values? BS53-045 uses counterIn): BS53-030, BS53-034 (JP check)
+- BS53-037 LV2 the core is optional ("you can")
+- BS51-XX03 ALLY_SUMMONED once:y: the text has no limit; "no same-named Nexus" condition = fresh?
+- BS50-035 LV1 noStack missing (PATTERN "doesn't stack" / "Can't Stack" without noStack)
+- BS50-038 LV1 "(Opposing Attack Step)" missing (PATTERN step head without if)
+- BS50-042 "pay one cost": REVEAL_DEPLOY pay:y = full cost? (same PATTERN as "by paying one cost")
+- BS49-CP02 LV1 "opposing Burst can't activate via this effect" with a Green Grandwalker: not in the data
+- PATTERN match family [Grandwalker,Grandstone] while the text says Grandwalker only: BS49-027, BS60-027
+- BS55-RV002/-RV003 LEAVES "due to the opponent": LEAVES pattern
+- !! BS42-037 with the Soul Core gains Heavy Armor: Blue, the data gives a Blue SYMBOL (sure bug)
+- !! BS46-039 "by the Opponent" but no byOpp (PATTERN: text "(When ... Destroyed ... by the Opponent)" and DESTROYED without byOpp)
+- PATTERN OPP_HAND_UP "for each card increased": fires once per card? BS43-084, BS42-027
+- PATTERN ACCEL without reduction field while the head shows core icons: BS45-024 BS43-061 BS42-017 BS42-058
+- BS47-065 "Then, discard one card" also when the Life condition fails? JP
+- PATTERN Core Charge ALLY_SUMMONED once:y or not (BS47-XX02/-XX03/BS45-XX02/BS44-XX02/-CP02 have it; BS48-X08 etc. not): rule check
+- BS44-XX02 LV2 symbols only "(Your Main Step)": if missing
+- BS44-091 "Ignoring Brave's BP+": not in the data (PATTERN text "Ignoring Brave" BP + noBraveBp)
+- PATTERN "pay one cost": BS46-RV005, BS44-038
+- BS40-016 OPP_CORES_TO_TRASH total:10 may spread over several Spirits; the text says from ONE Spirit
+- PATTERN "Then" with if:{prev:y} (BS39-071 refresh, BS38-042/BS39-059/BS37-063/BS43-061 discard after draw: harmless)
+- ACCEL reduction missing also: BS39-RV007 BS39-RV018 BS37-005
+- !! BS31-112 "If there is [Soul Core] on any of your WisdomKing/Douji Spirits": the data only checks control, not the Soul Core (icon lost in the text). PATTERN text "there is  on" / "While  is" (lost Soul Core icon) without a soul condition
+- BS36-065/BS39-RV027/BS66-067 CRUSH used for a plain "discard N from the opposing decktop" without the Crush name: does it trigger Crush-named rules? should be MILL_OPP
+- BS30-017 "When summoned during (Either Attack Step)": if viaHS, should be attackStep
+- !? BS22-083 "This effect can't be used during Main Step" not in the data (is it read from the text? PATTERN)
+- BS21-001 ALLY_LOST: "Green Spirits" without noUlt, "doesn't stack" without noStack (PATTERN "doesn't stack")
+- BS27-008 REVEAL_DEPLOY without pay:n ("without paying the cost"): what is the default? PATTERN
+- BS22-X01 once:y on the whole trigger while only the refresh (needs a Green symbol) is once per turn: used up without the symbol? (PATTERN once + if in the action)
+- BS24-050 CRUSH n:1 for a plain discard (same question as BS36-065)
+- !! BS17-020 "Your opponent exhausts a Spirit they control": oppChooses:y missing (PATTERN "opponent exhausts/destroys/returns ... they control" without oppChooses)
+- BS19-072 VOID_TO_MATCHING targets:5 for "every Spirit with Rush": wrong with 6 or more (PATTERN targets:5 / "each to every/all")
+- PATTERN ALSO_TREATED symbol:y while the text names only the colour ("also treated as a Red Spirit"): BS21-051 BS18-032 (rule/JP check)
+- !! BS10-038 "Return every 4000 BP or less Spirit to the Hand" = both sides; the data returns only opposing Spirits (JP check; PATTERN "every/all ... Spirit" without "opposing" and BOUNCE_OPP/DESTROY all without both)
+- !! BS13-054 "The opponent exhaust two Spirits they control": oppChooses:y missing (same pattern as BS17-020)
+- ALSO_TREATED symbol:y with colour-only text also: BS12-025 BS11-033 BS10-001 BS10-021 BS10-051 (all the same way, so probably a rule decision: check once)
+- !? BS06-093 match keyword:Rage: do cards with Clash (the later name of Rage) match? PATTERN old keyword names in data (Rage, Boost ...) vs cardHasKeyword
+- !? BS08-069 "This effect can't be used during the Main Step" + "If you control two or more Spirits": check in DESTROY_OPP_DOWN_TO_OWN (with BS22-083)
+- BS08-022 "For each card the opponent draws": does OPP_DRAWS fire once per card or per effect? (with OPP_HAND_UP, BS31-042)
+- !! BS03-127 "Exhaust every 2000 BP or less Spirit" = both sides: both:y missing (BS14-028, BS20-027 have it; PATTERN with BS10-038)
+- !? "can't be used during/in (the) Main Step" also: BS04-089 BS02-097 (with BS22-083 BS08-069): is it read from the text?
+- minor: "destroy a Spirit" (any side) but the data targets only opposing: BS03-017 BS02-006
+- minor: "[LV2] High Speed" (BS01-068): the data allows High Speed at LV1 (JP / rule check)
+- minor "a Spirit" (any side) with an action for opposing only: BS01-024 BS01-036 BS01-090 BS01-112 BS01-129 BSC22-024 -036 -090 -128
+- !! PATTERN REFRESH_SPIRIT uses `n:` in some cards and `count:` in others (BSC45-087 n:10 "up to ten Spirits/Ultimates", BSC42-057 n:1): check which one the action reads, and whether Ultimates are allowed
+- PATTERN LEAVES without byOpp (True-Curse "due to the opponent"): BSC45-016 -017 -018 -073 BSC49-010 (check whether LEAVES is by definition opponent only)
+- PATTERN ACCEL without reduction: BSC42-036 -057 -064 BSC45-008 -074 BSC49-015
+- PATTERN CRUSH n:1 for a plain discard: BSC42-062
+- PATTERN BOUNCE_OPP kind:spirit while the text says "Spirit/Ultimate": BSC45-046 ACCEL
+- BSC42-045 "non-battling" missing on EXHAUST_OPP (minor)
+- BSC46-023 LV2 "your other": other:y missing, own summon triggers? (PATTERN "your other ... is summoned")
+- BSC48-011 "(Once per Turn: Same Name) ... draw two": once inside DISCARD_DRAW_FAMILY?
+- BSC48-012 set card unaffected: STATIC self with lv does nothing while set?
+- BSC48-016 LV2 Grandwalker match lacks family Heavenly Demon King
+- BSC48-XX01 ATTACKS spiritOnly:y while text includes Ultimate/Nexus (compare the ADVENT half)
+- BSC48-X08 "two cores from the opposing Field": Nexus cores included in OPP_CORES_TO_TRASH?
+- !! SD02-018 SD02-019 SD02-021 "opposing Spirits without Tribute": the data has no Tribute filter (BS09-072 shows how; PATTERN "without Tribute" in the text)
+- !? "| jpeffect =" as the card text of vanilla cards: EX003 P006 SD01-022 SD03-001 SD06-001 (PATTERN: the player would see this; text should be empty)
+- !? The SilverBrave Shield-Dragon: brave costGe 3 in EX011/SD05-EX011, 4 in P028 (same card, one is wrong)
+- SD01-005 NO_RETURN covers the deck too, the text only the Hand and only Spirit/Nexus/Magic effects (minor)
+- CB28-004 LV2 "this Spirit can refresh": not optional (minor)
+- CB13-002 "another Sleeves": is the destroyed Spirit still counted by ctrl?
+- PB44-RV006 "This card has Idol family": is the family in the data?
+- PATTERN ACCEL without reduction: BSC49-028 -034 -044 BSC50-007; PATTERN LEAVES: BSC49-058
+- !! SD34-004 LV1 DESTROYED alsoDepleted without if.byOpp ("by the Opponent"); PATTERN with BS46-039
+- !! SD34-004 LV2 STATIC to:own with if.selfSoul while the text says "on this Spirit": should be srcSoul (SD31-006 is right); PATTERN STATIC to:own + selfSoul (SD29-008 LV2 "Spirits with Soul Core on them" is the right use)
+- !? magic BP_PLUS value: does it allow an Ultimate? text "a Spirit/Ultimate": SD19-013 SD20-013 SD22-014; and "a Spirit" must not
+- PATTERN "| jpeffect =" text: SD20-001 SD43-RV001; PATTERN ACCEL without reduction: SD41-003
+- !? BS73-067B REBORN VOID_TO_CARD n1 self: no such text ("Count +1" = counter?); compare the other *B cards
+- !! BS73-048B BP_MINUS without zeroDestroy (text destroys at 0)
